@@ -143,11 +143,11 @@ Was: no description; .html
 built.html, plain.html
 
 ## lab/w-site-docs
-11 files, 0.0 MB.
+10 files, 0.0 MB.
 Was: The documents a website build needs (W-SITE-DOCS)
-README.md, proof-host-output.txt, proof-host.mjs, proof-output.txt,
-proof-remake-output.txt, proof-remake.mjs, proof-return-output.txt,
-proof-return.mjs, proof.mjs, return-points.md, search-lines-for-gate.json
+README.md, proof-host-output.txt, proof-host.mjs, proof-remake-output.txt,
+proof-remake.mjs, proof-return-output.txt, proof-return.mjs, proof.mjs,
+return-points.md, search-lines-for-gate.json
 
 ## lab/w-site-docs/samples
 1 files, 0.0 MB.

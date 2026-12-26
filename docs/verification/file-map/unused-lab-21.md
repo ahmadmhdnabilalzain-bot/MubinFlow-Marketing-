@@ -1,45 +1,5 @@
 # Unused: lab (21)
 
-## lab/w-gap-props/items/metal-toolbox
-1 files, 0.0 MB.
-Was: Metal Toolbox
-README.md
-
-## lab/w-gap-props/items/metal-trash-can
-1 files, 0.0 MB.
-Was: Metal Trash Can
-README.md
-
-## lab/w-gap-props/items/mid-century-lounge-chair
-1 files, 0.0 MB.
-Was: Mid Century Lounge Chair
-README.md
-
-## lab/w-gap-props/items/modern-arm-chair-01
-1 files, 0.0 MB.
-Was: Modern Arm Chair
-README.md
-
-## lab/w-gap-props/items/modern-ceiling-lamp-01
-1 files, 0.0 MB.
-Was: Modern Ceiling Lamp
-README.md
-
-## lab/w-gap-props/items/modern-coffee-table-01
-1 files, 0.0 MB.
-Was: Modern Coffee Table
-README.md
-
-## lab/w-gap-props/items/modern-coffee-table-02
-1 files, 0.0 MB.
-Was: Modern Coffee Table 02
-README.md
-
-## lab/w-gap-props/items/modern-wooden-cabinet
-1 files, 0.0 MB.
-Was: Modern Wooden Cabinet
-README.md
-
 ## lab/w-gap-props/items/modified-thermos
 1 files, 0.0 MB.
 Was: Modified Thermos
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/old-drill-press
 1 files, 0.0 MB.
 Was: Old Drill Press
+README.md
+
+## lab/w-gap-props/items/old-gas-mask
+1 files, 0.0 MB.
+Was: Old Gas Mask
+README.md
+
+## lab/w-gap-props/items/old-military-compressor
+1 files, 0.0 MB.
+Was: Old Military Compressor
+README.md
+
+## lab/w-gap-props/items/old-military-crate
+1 files, 0.0 MB.
+Was: Old Military Crate
+README.md
+
+## lab/w-gap-props/items/old-tyre
+1 files, 0.0 MB.
+Was: Old Tyre
+README.md
+
+## lab/w-gap-props/items/ornate-medieval-dagger
+1 files, 0.0 MB.
+Was: Ornate Medieval Dagger
+README.md
+
+## lab/w-gap-props/items/ornate-medieval-mace
+1 files, 0.0 MB.
+Was: Ornate Medieval Mace
+README.md
+
+## lab/w-gap-props/items/ornate-mirror-01
+1 files, 0.0 MB.
+Was: Ornate Mirror
+README.md
+
+## lab/w-gap-props/items/ornate-war-hammer
+1 files, 0.0 MB.
+Was: Ornate War Hammer
 README.md

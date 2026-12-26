@@ -1,45 +1,5 @@
 # Unused: lab (25)
 
-## lab/w-gap-props/items/utility-box-02
-1 files, 0.0 MB.
-Was: Utility Box
-README.md
-
-## lab/w-gap-props/items/vintage-binocular
-1 files, 0.0 MB.
-Was: Vintage Binoculars
-README.md
-
-## lab/w-gap-props/items/vintage-cabinet-01
-1 files, 0.0 MB.
-Was: Vintage Cabinet
-README.md
-
-## lab/w-gap-props/items/vintage-crutches-01
-1 files, 0.0 MB.
-Was: Vintage Crutches
-README.md
-
-## lab/w-gap-props/items/vintage-day-bed
-1 files, 0.0 MB.
-Was: Vintage Day Bed
-README.md
-
-## lab/w-gap-props/items/vintage-electric-kettle
-1 files, 0.0 MB.
-Was: Vintage Electric Kettle
-README.md
-
-## lab/w-gap-props/items/vintage-flashlight
-1 files, 0.0 MB.
-Was: Vintage Flashlight
-README.md
-
-## lab/w-gap-props/items/vintage-grandfather-clock-01
-1 files, 0.0 MB.
-Was: Vintage Grandfather Clock
-README.md
-
 ## lab/w-gap-props/items/vintage-hand-drill
 1 files, 0.0 MB.
 Was: Vintage Hand Drill
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/wooden-military-crate
 1 files, 0.0 MB.
 Was: Wooden Military Crate
+README.md
+
+## lab/w-gap-props/items/wooden-picnic-table
+1 files, 0.0 MB.
+Was: Wooden Picnic Table
+README.md
+
+## lab/w-gap-props/items/wooden-spoon
+1 files, 0.0 MB.
+Was: Wooden Spoon
+README.md
+
+## lab/w-gap-props/items/wooden-stool-01
+1 files, 0.0 MB.
+Was: Wooden Stool 01
+README.md
+
+## lab/w-gap-props/items/wooden-stool-02
+1 files, 0.0 MB.
+Was: Wooden Stool
+README.md
+
+## lab/w-gap-props/items/wooden-table-02
+1 files, 0.0 MB.
+Was: Wooden Table 02
+README.md
+
+## lab/w-gap-props/items/woodenchair-01
+1 files, 0.0 MB.
+Was: Wooden Chair
+README.md
+
+## lab/w-gap-props/items/woodentable-01
+1 files, 0.0 MB.
+Was: Wooden Table 01
+README.md
+
+## lab/w-gap-props/items/woodentable-02
+1 files, 0.0 MB.
+Was: Carved Round Wooden Stool
 README.md

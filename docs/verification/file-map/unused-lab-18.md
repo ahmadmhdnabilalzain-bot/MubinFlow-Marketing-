@@ -1,50 +1,5 @@
 # Unused: lab (18)
 
-## lab/w-gap-image-fx/src
-14 files, 1.2 MB.
-Was: no description; .jpg
-bottle.jpg, bust.jpg, dunes.jpg, eye.jpg, forest.jpg, heron.jpg,
-portrait.jpg, redwall.jpg, skater.jpg, softportrait.jpg, tiger.jpg,
-tower.jpg, tulips.jpg, water.jpg
-
-## lab/w-gap-lib-style/captures
-69 files, 2.2 MB.
-Was: no description; .webp
-scene-abstract-1440.webp, scene-abstract-390.webp, scene-arcade-1440.webp,
-scene-arcade-390.webp, scene-city-reduced.webp, scene-coast-1440.webp,
-scene-coast-390.webp, scene-dunes-1440.webp, scene-dunes-390.webp,
-scene-interior-1440.webp, scene-interior-390.webp, scene-sky-1440.webp,
-scene-sky-390.webp, scene-skyline-1440.webp, scene-skyline-390.webp,
-scene-studio-1440.webp, scene-studio-390.webp, scene-terrain-1440.webp,
-scene-terrain-390.webp, shader-lines-1-1440.webp, shader-lines-1-390.webp,
-shader-lines-2-1440.webp, shader-lines-2-390.webp, shader-lines-3-1440.webp,
-shader-lines-3-390.webp, shader-particles-1-1440.webp,
-shader-particles-1-390.webp, shader-particles-2-1440.webp,
-shader-particles-2-390.webp, shader-particles-3-1440.webp,
-shader-particles-3-390.webp, shader-ripples-1-1440.webp,
-shader-ripples-1-390.webp, shader-ripples-2-1440.webp,
-shader-ripples-2-390.webp, shader-ripples-3-1440.webp,
-shader-ripples-3-390.webp, shader-waves-1-1440.webp,
-shader-waves-1-390.webp, shader-waves-2-1440.webp, shader-waves-2-390.webp,
-shader-waves-3-1440.webp, shader-waves-3-390.webp, story-1440.webp,
-story-390.webp, story-noscript.webp, story-reduced.webp,
-style-atlas-bold-1440.webp, style-atlas-bold-390.webp,
-style-dune-minimal-1440.webp, style-dune-minimal-390.webp,
-style-gulf-editorial-1440.webp, style-gulf-editorial-390.webp,
-style-harbour-navy-1440.webp, style-harbour-navy-390.webp,
-style-lagoon-clinic-1440.webp, style-lagoon-clinic-390.webp,
-style-midnight-atelier-1440.webp, style-midnight-atelier-390.webp,
-style-orchard-fresh-1440.webp, style-orchard-fresh-390.webp,
-style-quiet-gallery-1440.webp, style-quiet-gallery-390.webp,
-style-rose-salon-1440.webp, style-rose-salon-390.webp,
-style-souk-ledger-1440.webp, style-souk-ledger-390.webp,
-style-void-signal-1440.webp, style-void-signal-390.webp
-
-## lab/w-gap-lib-style
-1 files, 0.0 MB.
-Was: no description; .json
-run.json
-
 ## lab/w-gap-logos
 8 files, 0.0 MB.
 Was: Live run, 2026-12-18 (w-gap logos)
@@ -272,6 +227,51 @@ Was: no description; .txt .png
 answers.txt, ours-1.png
 
 ## lab/w-gap-logos/pairs/mint-snowflake--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/node-chain--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/olive-diamonds--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/olive-flourish--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/olive-lattice--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/open-cube--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/orange-core--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/orange-loop--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/orange-splat--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/pale-drop--r5
 2 files, 0.0 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png

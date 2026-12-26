@@ -1,45 +1,5 @@
 # Unused: lab (23)
 
-## lab/w-gap-props/items/potted-plant-01
-1 files, 0.0 MB.
-Was: Potted Plant 01
-README.md
-
-## lab/w-gap-props/items/potted-plant-02
-1 files, 0.0 MB.
-Was: Potted Plant 02
-README.md
-
-## lab/w-gap-props/items/potted-plant-04
-1 files, 0.0 MB.
-Was: Potted Plant 04
-README.md
-
-## lab/w-gap-props/items/power-box-01
-1 files, 0.0 MB.
-Was: Power Box
-README.md
-
-## lab/w-gap-props/items/power-cell
-1 files, 0.0 MB.
-Was: HX Power Cell: Props
-README.md
-
-## lab/w-gap-props/items/projector-screen
-1 files, 0.0 MB.
-Was: Projector Screen
-README.md
-
-## lab/w-gap-props/items/propane-tank
-1 files, 0.0 MB.
-Was: Propane Tank
-README.md
-
-## lab/w-gap-props/items/propane-torch-02
-1 files, 0.0 MB.
-Was: Propane Torch 02
-README.md
-
 ## lab/w-gap-props/items/propane-torch
 1 files, 0.0 MB.
 Was: Propane Torch
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/service-pistol
 1 files, 0.0 MB.
 Was: Service Pistol
+README.md
+
+## lab/w-gap-props/items/shelf-01
+1 files, 0.0 MB.
+Was: Shelf
+README.md
+
+## lab/w-gap-props/items/ship-pinnace
+1 files, 0.0 MB.
+Was: Ship Pinnace
+README.md
+
+## lab/w-gap-props/items/shrub-01
+1 files, 0.0 MB.
+Was: Shrub 01
+README.md
+
+## lab/w-gap-props/items/shrub-02
+1 files, 0.0 MB.
+Was: Shrub 02
+README.md
+
+## lab/w-gap-props/items/shrub-03
+1 files, 0.0 MB.
+Was: Shrub 03
+README.md
+
+## lab/w-gap-props/items/shrub-04
+1 files, 0.0 MB.
+Was: Shrub 04
+README.md
+
+## lab/w-gap-props/items/shrub-sorrel-01
+1 files, 0.0 MB.
+Was: Shrub Sorrel
+README.md
+
+## lab/w-gap-props/items/side-table-01
+1 files, 0.0 MB.
+Was: Side Table
 README.md

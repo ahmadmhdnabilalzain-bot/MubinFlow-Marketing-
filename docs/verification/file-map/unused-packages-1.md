@@ -118,6 +118,11 @@ proof-web-b-strands.ts
 Was: Live proof of the families through the real renderer (4kg): real
 prove-families.ts
 
+## packages/studio/src/core
+3 files, 0.0 MB.
+Was: The bounce, stagger and grid sheets (see sheets.ts).
+sheets-more.ts, sheets-svg.ts, sheets.ts
+
 ## packages/vectorise/src
 1 files, 0.0 MB.
 Was: Hand the result to vector-kit: its clean-up, then it is ready for

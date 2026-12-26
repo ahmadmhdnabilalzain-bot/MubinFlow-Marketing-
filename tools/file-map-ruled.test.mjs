@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { edgesOf } from './lib/file-map/edges.mjs';
 import { repoOf } from './lib/file-map/repo.mjs';
-import { applyRuled, ruledFiles } from './lib/file-map/ruled.mjs';
+import { applyRuled, citedFiles, ruledFiles }
+  from './lib/file-map/ruled.mjs';
 import { deletionList } from './lib/file-map/stays.mjs';
 
 const judge = (files, rules) => {
@@ -126,4 +127,41 @@ test('a ruling that stops following a script still keeps its worker', () => {
     ['tools/lib/t/worker.mjs'],
     { goes: ['tools/'], stays: [], proven: {} });
   assert.deepEqual([...list], []);
+});
+
+test('a record the registers name, or a late dated one, stays', () => {
+  const v = 'docs/verification/';
+  const files = { 'LEDGER.md': `see ${v}a.txt`, 'org/r.json': '"b.txt"',
+    'org/file-map.json': `"${v}c.txt"`, [`${v}a.txt`]: '',
+    [`${v}b.txt`]: '', [`${v}c.txt`]: 'run on 2026-12-20',
+    [`${v}d.txt`]: 'Run of 2026-12-25', [`${v}2026-12-26-e.txt`]: '' };
+  const repo = repoOf(Object.keys(files), (p) => files[p]);
+  const cited = { under: v, by: ['LEDGER.md', 'org/**'],
+    not: ['org/file-map*'], dated: ['2026-12-25', '2026-12-26'] };
+  const all = Object.keys(files).filter((p) => p.startsWith(v));
+  assert.deepEqual([...citedFiles(repo, all, cited)].sort(),
+    [`${v}2026-12-26-e.txt`, `${v}a.txt`, `${v}b.txt`, `${v}d.txt`]);
+});
+
+// The lead's first ruling: these are never on the deletion list.
+test('screens, the website study and the ledger are never listed', () => {
+  const real = JSON.parse(fs.readFileSync('org/file-map-stays.json', 'utf8'));
+  const never = [
+    'lab/x/media/product-screens-broker/a.png',
+    'lab/x/media/product-screens/b.png',
+    'jobs/j/desktop/broker-home.png', 'lab/craft-layout/public/products/c.png',
+    'docs/briefs/site-v3-client/screens/projects/d.png',
+    'docs/handover/2026-12-23-study.md', 'docs/plan/website-rival-study.md',
+    'docs/briefs/w-sector-bar.md', 'docs/briefs/w-site-visitor.md',
+    'docs/briefs/attachments/site-study-list.md', 'org/sector-bar.json',
+    'lab/sector-bar-a/e.md', 'docs/briefs/w-broker-screens.md',
+    'skills/taste/library/sector-bars/f.md', 'spend/g.json', 'LEDGER.md',
+    'docs/history/h.md', 'docs/ledger/i.md', 'docs/owner-orders.md',
+    'packages/x/migrations/1.sql'];
+  const repo = repoOf(never, () => '');
+  const edges = (f) => edgesOf(repo, f);
+  const moved = applyRuled(repo, { unused: never, edges,
+    undecided: new Map() }, new Set(), real);
+  assert.deepEqual([...deletionList(repo, edges, moved.unused,
+    { ...real, gone: moved.gone })], []);
 });

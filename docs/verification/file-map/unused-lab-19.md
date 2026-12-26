@@ -1,50 +1,5 @@
 # Unused: lab (19)
 
-## lab/w-gap-logos/pairs/node-chain--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/olive-diamonds--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/olive-flourish--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/olive-lattice--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/open-cube--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/orange-core--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/orange-loop--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/orange-splat--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/pale-drop--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
 ## lab/w-gap-logos/pairs/pink-burst--r5
 2 files, 0.0 MB.
 Was: no description; .txt .png
@@ -276,3 +231,44 @@ answers.txt, ours.png
 2 files, 0.3 MB.
 Was: no description; .txt .png
 answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/credit-card--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/cube-box--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/hand--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/home-display--r1
+2 files, 0.2 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/night-laptop--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/slate-tablet--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/verdicts
+8 files, 0.0 MB.
+Was: no description; .json
+cap.json, coffee-pouch.json, credit-card.json, cube-box.json, hand.json,
+home-display.json, night-laptop.json, slate-tablet.json
+
+## lab/w-gap-props
+5 files, 0.3 MB.
+Was: w-gap-props: our 3D prop library and scene library (LEDGER 4oa)
+.gitignore, README.md, catalogue.json, live-run.md, sha256.json

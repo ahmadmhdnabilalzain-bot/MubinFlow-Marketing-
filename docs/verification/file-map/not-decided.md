@@ -2,10 +2,10 @@
 
 ## Stays
 
-112 files stay: source a loader may reach, with no proof that nothing does,
+105 files stay: source a loader may reach, with no proof that nothing does,
 and the notes of packages that stay.
 
-- apps/web: 8 source
+- apps/web: 4 source
 - packages/arabic-check: 1 source
 - packages/asset-pipe: 1 source
 - packages/brand-kit: 3 source
@@ -16,7 +16,7 @@ and the notes of packages that stay.
 - packages/mockup-studio: 2 source
 - packages/site-deploy: 11 source
 - packages/site-runtime: 43 source
-- packages/studio: 13 source
+- packages/studio: 10 source
 - packages/ui-library: 20 source
 
 ## 0 to decide

@@ -1,50 +1,5 @@
 # Unused: lab (9)
 
-## lab/lead-neon/jobs/internal/INT-lead-neon/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/pool-exam/logo-and-identity/2026-12-20
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
-## lab/pool-exam/logo-and-identity/2026-12-21
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
-## lab/pool-exam/logo-and-identity/2026-12-22-resit-logo-10
-2 files, 0.0 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
-## lab/pool-exam/logo-and-identity/2026-12-22
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
-## lab/pool-exam/logo-and-identity/2026-12-22b
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
-## lab/pool-exam/logo-and-identity/2026-12-22c
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
-## lab/pool-exam/seo-geo/2026-12-20
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
-## lab/pool-exam/seo-geo/2026-12-21
-2 files, 0.1 MB.
-Was: no description; .json .txt
-results.json, summary.txt
-
 ## lab/pool-exam/seo-geo/2026-12-22-resit-seo-08
 2 files, 0.0 MB.
 Was: no description; .json .txt
@@ -279,3 +234,44 @@ chat-log.txt
 3 files, 0.0 MB.
 Was: no description; .html .json
 guide-en.html, summary.json, task.json
+
+## lab/w-app-visual-2/art
+4 files, 0.3 MB.
+Was: no description; .jpg
+01.jpg, 02.jpg, 03.jpg, 04.jpg
+
+## lab/w-app-visual-2
+4 files, 0.0 MB.
+Was: Side-by-side sheets: ours | the like-for-like rival screen. The sheets
+compose.py, live-run.txt, make-runs.sh, shoot.mjs
+
+## lab/w-app-visual-2/jobs/internal/INT-app-art/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/w-app-visual
+4 files, 0.0 MB.
+Was: Before | after sheets of our own pictures, into the ignored
+.gitignore, compose.py, live-run.txt, quick.mjs
+
+## lab/w-app-visuals
+1 files, 0.0 MB.
+Was: W-APP-VISUALS: the app-look order
+README.md
+
+## lab/w-arabic-fix
+5 files, 0.0 MB.
+Was: w-arabic-fix: live run, 2026-12-18
+README.md, cost.json, record.mjs, run.mjs, transcript.json
+
+## lab/w-arabic-fix/proofs
+14 files, 0.0 MB.
+Was: no description; .txt
+1-direct-relay-fetch.txt, 10-fal-input-has-unknown-field.txt,
+11-fal-answer-drifts.txt, 12-direct-elevenlabs-call-back.txt,
+13-voice-off-by-default.txt, 14-armenian-read-as-arabic.txt,
+2-new-file-no-door.txt, 3-door-passes-arabic-letters.txt,
+4-door-passes-arabic-code.txt, 5-door-passes-arabic-audio-ask.txt,
+6-comments-count-as-code.txt, 7-moved-file-fails.txt,
+8-ts-adapter-skips-door.txt, 9-ts-door-passes-arabic.txt

@@ -1,54 +1,5 @@
 # Unused: lab (15)
 
-## lab/w-effects-beat/pairs/wobble--aceternity--wobble--r4
-1 files, 0.0 MB.
-Was: no description; .txt
-answers.txt
-
-## lab/w-effects-beat/pairs/wobble--aceternity--wobble--r5
-2 files, 0.4 MB.
-Was: no description; .txt .png
-answers.txt, ours-2.png
-
-## lab/w-effects-imagery
-5 files, 0.2 MB.
-Was: w-effects-imagery: the ten effects pairs we lost (2026-12-17)
-README.md, final-run.log, verdicts-final-a.json, verdicts-iter1.json,
-verdicts.json
-
-## lab/w-effects-imagery/jobs/internal/INT-effects-imagery-judge/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-effects-imagery/jobs/internal/INT-effects-imagery/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-effects-imagery/pairs/blob--horizonx--tools-cobalt-sphere
-15 files, 1.1 MB.
-Was: no description; .txt .png
-answers-r10.txt, answers-r11.txt, answers-r12.txt, answers-r13.txt,
-answers-r14.txt, answers-r15.txt, answers-r16.txt, answers-r17.txt,
-answers-r21.txt, answers-r22.txt, answers-r23.txt, answers-r9.txt,
-ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-effects-imagery/pairs/blob--lusion--hero-objects
-15 files, 3.0 MB.
-Was: no description; .txt .png
-answers-r10.txt, answers-r11.txt, answers-r12.txt, answers-r13.txt,
-answers-r14.txt, answers-r15.txt, answers-r16.txt, answers-r17.txt,
-answers-r21.txt, answers-r22.txt, answers-r23.txt, answers-r9.txt,
-ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-effects-imagery/pairs/chroma--horizonx--home-gallery
-12 files, 2.1 MB.
-Was: no description; .txt .png
-answers-r10.txt, answers-r11.txt, answers-r21.txt, answers-r22.txt,
-answers-r23.txt, answers-r6.txt, answers-r7.txt, answers-r8.txt,
-answers-r9.txt, ours-1.png, ours-2.png, ours-3.png
-
 ## lab/w-effects-imagery/pairs/film--horizonx--home-gallery
 15 files, 2.5 MB.
 Was: no description; .txt .png
@@ -273,5 +224,55 @@ answers.txt, ours-1.png, ours-2.png, ours-3.png
 
 ## lab/w-gap-cursors/pairs/cloth--r1
 4 files, 0.6 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/cloth--r2
+4 files, 0.5 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/cloth--r3
+4 files, 0.5 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/crosshair--r1
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/crosshair--r2
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/crosshair--r3
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/dot-grid-warp--r3
+4 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/dot-ring--r1
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/dot-ring--r2
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/dot-ring--r3
+4 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png, ours-2.png, ours-3.png
+
+## lab/w-gap-cursors/pairs/dot-trail--r3
+4 files, 0.0 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png, ours-2.png, ours-3.png

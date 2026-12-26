@@ -8,12 +8,6 @@ find-gone.mjs, genfilm-assemble-proof.mjs, genfilm-proof-b.mjs,
 genfilm-sound-proof.mjs, journeys-run.mjs, launch-run.mjs, logo-remake.mjs,
 nb3-request-sheets.mjs
 
-## tools/lead
-13 files, 0.0 MB.
-Was: Lead helpers
-finish.sh, fold.cjs, join.sh, offscreen.cjs, peek.sh, push.sh, regen.sh,
-resolve.py, sheet.py, shot.cjs, vitals.mjs, weigh.cjs, wide.cjs
-
 ## tools/live
 13 files, 0.1 MB.
 Was: Live proof of the no-drawn-background rule: the real website build of

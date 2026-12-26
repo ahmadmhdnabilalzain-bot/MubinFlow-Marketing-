@@ -22,3 +22,8 @@ support-read.ts, support-refund-draft.ts, support-seat-drafts.ts,
 u5-chat-run.ts, u5-guard.ts, u5-live-run.ts, u5-lock-run.ts, u5-read.ts,
 u5-services-run.ts, w-c7-door-run.ts, w-c8-chat-run.ts, w-c9-signed-in.ts,
 w-k-zip-reports-run.ts, wave1-launch-team-live.ts, wave1-screens-live.ts
+
+## apps/web/src/components/client
+2 files, 0.0 MB.
+Was: The launch screens' words. A message too long for one line of the
+copy-button.tsx, launch-words.ts

@@ -1,46 +1,5 @@
 # Unused: lab (10)
 
-## lab/w-app-visual-2/art
-4 files, 0.3 MB.
-Was: no description; .jpg
-01.jpg, 02.jpg, 03.jpg, 04.jpg
-
-## lab/w-app-visual-2
-4 files, 0.0 MB.
-Was: Side-by-side sheets: ours | the like-for-like rival screen. The sheets
-compose.py, live-run.txt, make-runs.sh, shoot.mjs
-
-## lab/w-app-visual-2/jobs/internal/INT-app-art/order-file
-1 files, 0.0 MB.
-Was: no description; .json
-cap.json
-
-## lab/w-app-visual
-4 files, 0.0 MB.
-Was: Before | after sheets of our own pictures, into the ignored
-.gitignore, compose.py, live-run.txt, quick.mjs
-
-## lab/w-app-visuals
-1 files, 0.0 MB.
-Was: W-APP-VISUALS: the app-look order
-README.md
-
-## lab/w-arabic-fix
-5 files, 0.0 MB.
-Was: w-arabic-fix: live run, 2026-12-18
-README.md, cost.json, record.mjs, run.mjs, transcript.json
-
-## lab/w-arabic-fix/proofs
-14 files, 0.0 MB.
-Was: no description; .txt
-1-direct-relay-fetch.txt, 10-fal-input-has-unknown-field.txt,
-11-fal-answer-drifts.txt, 12-direct-elevenlabs-call-back.txt,
-13-voice-off-by-default.txt, 14-armenian-read-as-arabic.txt,
-2-new-file-no-door.txt, 3-door-passes-arabic-letters.txt,
-4-door-passes-arabic-code.txt, 5-door-passes-arabic-audio-ask.txt,
-6-comments-count-as-code.txt, 7-moved-file-fails.txt,
-8-ts-adapter-skips-door.txt, 9-ts-door-passes-arabic.txt
-
 ## lab/w-arabic
 3 files, 0.0 MB.
 Was: Planted faults (LEDGER 4lc, 4me): break each rule of the Arabic gate on
@@ -117,16 +76,6 @@ card-en-430.png, card-en.html
 5 files, 0.0 MB.
 Was: Live run: brand source on website jobs (LEDGER 4lu, 4lc, 4kg)
 README.md, faults.mjs, faults.txt, output.txt, run.mjs
-
-## lab/w-broker-screens
-2 files, 0.0 MB.
-Was: w-broker-screens: real screens of MubinFlow - Insurance Brokers
-README.md, capture-broker.mjs
-
-## lab/w-broker-screens/proofs
-3 files, 0.0 MB.
-Was: no description; .txt
-fault-no-mark.txt, fault-test-unmarked.txt, pass-after-restore.txt
 
 ## lab/w-capture-fixes
 5 files, 0.0 MB.
@@ -279,3 +228,53 @@ claude-sonnet-web.jsonl, claude-sonnet.jsonl
 3 files, 0.0 MB.
 Was: no description; .jsonl .json
 members.jsonl, order.json, run.json
+
+## lab/w-council/attempts/client-zero-12-sonnet-no-json/agent-events
+2 files, 0.1 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-12-sonnet-no-json
+3 files, 0.0 MB.
+Was: no description; .jsonl .json
+members.jsonl, order.json, run.json
+
+## lab/w-council/attempts/client-zero-14-statement-deal/agent-events
+2 files, 0.3 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-14-statement-deal
+3 files, 0.0 MB.
+Was: no description; .jsonl .json
+members.jsonl, order.json, run.json
+
+## lab/w-council/attempts/client-zero-15-gemini-524/agent-events
+2 files, 0.3 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-15-gemini-524
+3 files, 0.0 MB.
+Was: no description; .jsonl .json
+members.jsonl, order.json, run.json
+
+## lab/w-council/attempts/client-zero-16-no-screen-deal/agent-events
+2 files, 0.3 MB.
+Was: no description; .jsonl
+claude-sonnet-web.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-16-no-screen-deal
+3 files, 0.0 MB.
+Was: no description; .jsonl .json
+members.jsonl, order.json, run.json
+
+## lab/w-council/attempts/client-zero-2-five-not-pickable/agent-events
+2 files, 0.2 MB.
+Was: no description; .jsonl
+claude-haiku.jsonl, claude-sonnet.jsonl
+
+## lab/w-council/attempts/client-zero-2-five-not-pickable
+3 files, 0.0 MB.
+Was: client-zero: refused
+five.md, members.jsonl, record.json

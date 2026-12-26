@@ -1,22 +1,5 @@
 # Unused: docs (2)
 
-## docs/plan
-24 files, 0.2 MB.
-Was: Ads management service: plan for the owner's approval
-ads-management-service.md, arabic-check.md, audio-voice-and-music.md,
-blender-ecosystem-addons.md, blender-ecosystem-other.md,
-blender-ecosystem.md, cards-in-app.md, cinetic-adopt.md, concat-gap.md,
-cost-audit.md, footage-model-test.md, gaps-units.md,
-ledger-buildout-checks.md, ledger-buildout.md, master-plan-gap.md,
-one-concept-build.md, repo-survey-2.md, rival-units-rows.md, rival-units.md,
-site-form-server.md, social-order-path.md, stronger-than-any-agency.md,
-w-converge-spec.md, website-rival-study.md
-
-## docs/plan/cap-map
-6 files, 0.1 MB.
-Was: Capability map: social-static
-social-static.md, video-b-units.md, video-b.md, web-a.md, web-b.md, web-c.md
-
 ## docs/plan/parity
 8 files, 0.1 MB.
 Was: Parity audit: logo and identity, social campaigns, seo and geo
@@ -80,65 +63,26 @@ Was: Stage 3 design: the self-serve product
 2026-12-06-stage-3-product-design.md
 
 ## docs/verification
-181 files, 0.8 MB.
+57 files, 0.2 MB.
 Was: External skills for the three bare groups (ledger debt 4ev)
-2026-12-25-contact-check-run.txt, 2026-12-25-intake-browser-proof.txt,
-2026-12-25-logo-order-stamp-arabic.txt, 4qt-zip-delivery-run.txt,
-4x-site-owner-rules-run.txt, 4yj-intake-rival-scan-run.txt,
-asker-checks-c.txt, bake-exports.txt, branch-delete.txt,
-cap-cloth-layer.txt, cap-depth-relight.txt, cap-effects-stylise.txt,
-cap-embed-targets.txt, cap-env-scenes.txt, cap-scene-sequence.txt,
-cap-soc-static.txt, cap-text-presets.txt, capc-bg-liquid.txt,
-capc-electric.txt, capc-globe.txt, capc-glow-surfaces.txt, capc-nav-fx.txt,
-capc-text-cycle.txt, capc-text-glyph.txt, capc-text-marks.txt,
-capc-text-swap.txt, cards-drop-weak-tests.txt, client-profile-live.json,
-client-profile-review-live.json, cm-b-ar.txt, cm-b-audio.txt,
-cm-b-explode.txt, cm-b-fluid.txt, cm-b-hls.txt, cm-b-keys.txt,
-cm-b-loader.txt, cm-b-portal.txt, cm-b-screen.txt, cm-b-strands.txt,
-cm-vb-bar-race.txt, cm-vb-diagram.txt, cm-vb-particles.txt,
-cm-vb-path-morph.txt, cm-vb-physics2d.txt, cm-vb-text-warp.txt,
-cm-vb-track.txt, contact-check-live.txt, elsewhere-c.txt, f-extend.txt,
-f-finish.txt, f-grammar.txt, f-record.txt, f-refs.txt, f-takes.txt,
-fix-large-media.txt, gap-ban-fit-a.txt, gap-ban-fit-b.txt,
-gap-depth-relight.txt, gap-lib-3d.txt, gap-video-voice.txt,
-gap-web-reach.txt, gate-probe-path-c.txt, gd-stem-weight.txt, gs-lib-3d.txt,
-gs-lib-charts.txt, gs-lib-ui.txt, gs-static-people.txt, gs-web-enums.txt,
-gu-ads-replies.txt, gu-soc-wire.txt, no-ooh-run.txt, org-23-allowed.txt,
-pages-gone-reasons.json, parity-ads-forecast.txt, parity-alpha-hevc.txt,
-parity-cursor-block.txt, parity-explode-hover.txt, parity-film-long.txt,
-parity-fx-block.txt, parity-fx.txt, parity-geo-files.txt,
-parity-image-look.txt, parity-ktx2-reach.txt, parity-logo-mockups.txt,
-parity-mark-3d.txt, parity-mockup-still.txt, parity-particle-path.txt,
-parity-relight-order.txt, parity-scene-bind.txt, parity-scroll-block.txt,
-parity-seo-checks.txt, parity-seo-placements.txt, parity-seo-themes.txt,
-parity-seo-weekly.txt, parity-shader-pointer.txt, parity-stack-layers.txt,
-parity-video-fx-extra.txt, pay-first-run.txt, pool-chat-cost.txt,
-pool-fix-cd.txt, posts-before-c.txt, pu-alpha-prores.txt, review-loop-c.txt,
-review-loops-app.txt, review-meaning-c.txt, review-org23.txt,
-review-services-ads.txt, review-services-clear.txt,
+asker-checks-c.txt, cap-embed-targets.txt, cap-scene-sequence.txt,
+cards-drop-weak-tests.txt, client-profile-live.json,
+client-profile-review-live.json, cm-b-ar.txt, cm-b-audio.txt, cm-b-keys.txt,
+cm-b-loader.txt, cm-b-portal.txt, cm-b-strands.txt, elsewhere-c.txt,
+fix-large-media.txt, gate-probe-path-c.txt, gd-stem-weight.txt,
+no-ooh-run.txt, pages-gone-reasons.json, pool-chat-cost.txt,
+pool-fix-cd.txt, posts-before-c.txt, review-loop-c.txt,
+review-loops-app.txt, review-meaning-c.txt, review-services-clear.txt,
 review-services-packages.txt, road-talk-reply-c.txt, round2-forms.txt,
-round2-ledger.txt, ruled-consult-c.txt, ruled-makers-c.txt,
-rv-ads-commerce.txt, rv-ads-crisis.txt, rv-ads-dashboard.txt,
-rv-ads-listen.txt, rv-ads-preflight.txt, rv-combo-order.txt,
-rv-finish-editor.txt, rv-k-site-story.txt, rv-mockup-video.txt,
-rv-model-upload.txt, rv-roi-content.txt, rv-seo-fixes.txt, rv-seo-walk.txt,
-rv-site-blog.txt, rv-site-forms.txt, rv-site-proof.txt, rv-site-shop.txt,
-rv-svg3d.txt, rv-tuner.txt, rv-view-index.txt, second-read-platforms.txt,
-services-gone-payments.txt, services-removal-website-build.txt,
-shelf-ruling-c.txt, soc-film.txt, soc-motion.txt, take-up-event-c.txt,
+ruled-consult-c.txt, ruled-makers-c.txt, second-read-platforms.txt,
+services-gone-payments.txt, shelf-ruling-c.txt, take-up-event-c.txt,
 talk-words-copy-ruled.txt, talk-words-maker-turn.txt, talk-words-n.txt,
 talk-words-people.txt, talk-words-ruling.txt, talk-words-rulings.txt,
 talk-words-tools-rounds.txt, tool-reds-c.txt, u7-run-2.txt,
-u7-social-run.txt, unreadable-alert.txt, utm-no-email-sms.txt,
-va-cat-flags.txt, va-measure-order.txt, w-arabic-check.txt, w-b2-run.txt,
-w-cap-web-bake.txt, w-cap-web-orders.txt, w-f5-search-run.txt,
-w-film-cost.txt, w-gap-lib-style.txt, w-k-zip-reports.txt,
-w-n2-logo-run.txt, w-n2-profile-run.txt, w-pool-proof-files.tsv,
-w-reach-adapters-markup.txt, w-reach-adapters-media.txt,
-w-reach-adapters-stage.txt, w-reach-seo.txt, w-reach-social-video.txt,
-w-reach-web-assemble.txt, w-s-run.txt, w-s-run2.txt, w-s10-refund-draft.txt,
-w-s11-decide-run.txt, w-s8-drafts.txt, w-services-packages.txt,
-w-spend-log.txt, w-t3-same-brief.txt, w-v-run.txt
+unreadable-alert.txt, utm-no-email-sms.txt, w-arabic-check.txt,
+w-b2-run.txt, w-film-cost.txt, w-pool-proof-files.tsv, w-s-run.txt,
+w-s-run2.txt, w-s10-refund-draft.txt, w-s11-decide-run.txt, w-s8-drafts.txt,
+w-services-packages.txt, w-spend-log.txt, w-t3-same-brief.txt
 
 ## docs/verification/audit-read
 13 files, 0.2 MB.
@@ -146,11 +90,6 @@ Was: no description; .txt
 engine.txt, host.txt, marketing-a.txt, marketing-b.txt, site-tools.txt,
 sites.txt, social.txt, studio.txt, tools-a.txt, tools-b.txt, tools-c.txt,
 visuals.txt, web.txt
-
-## docs/verification/bag-fallback
-1 files, 0.0 MB.
-Was: The café bag missing at 1440 (24 December)
-run.md
 
 ## docs/verification/captions
 17 files, 1.4 MB.
@@ -172,70 +111,15 @@ base.css, states.html
 Was: no description; .log
 run.log
 
-## docs/verification/film-rate
-1 files, 0.0 MB.
-Was: Frame rate of made films, 2026-12-24
-run.md
-
 ## docs/verification/floor-mend
 1 files, 0.0 MB.
 Was: no description; .json
 speed.json
 
-## docs/verification/gap-lib-charts
-4 files, 0.6 MB.
-Was: Free scripted maker run (LIB-11): a stand-in concept, no model, no
-charts-ar-dark.png, charts-en-light.png, output.txt, run.mjs
-
-## docs/verification/gap-lib-pick
-1 files, 0.0 MB.
-Was: Free scripted maker run (LIB-11): a stand-in concept, no model, no
-output.txt
-
-## docs/verification/gap-lib-ui
-7 files, 1.2 MB.
-Was: gap-lib-ui proof (21 December 2026)
-README.md, actions-ar-dark.png, actions-en-light.png, feedback-ar-dark.png,
-feedback-en-light.png, layout-ar-dark.png, layout-en-light.png
-
-## docs/verification/launch-walk
-1 files, 0.0 MB.
-Was: Launch walk (rv W-LAUNCH-WALK), 2026-12-21
-README.md
-
-## docs/verification/line-audit
-122 files, 2.2 MB.
-Was: Unit 1: faults
-1-faults.md, 1.tsv, 10-faults.md, 10.tsv, 11-faults.md, 11.tsv,
-12-faults.md, 12-live-run.txt, 12.tsv, 13-faults.md, 13.tsv, 14-faults.md,
-14.tsv, 15-faults.md, 15.tsv, 16-faults.md, 16.tsv, 17-faults.md, 17.tsv,
-18-faults.md, 18.tsv, 19-faults.md, 19.tsv, 2-faults.md, 2.tsv,
-20-faults.md, 20.tsv, 21-faults.md, 21.tsv, 22-faults.md, 22.tsv,
-23-faults.md, 23.tsv, 24-faults.md, 24.tsv, 25-faults.md, 25.tsv,
-26-faults.md, 26.tsv, 27-faults.md, 27.tsv, 28-faults.md, 28.tsv,
-29-faults.md, 29.tsv, 3-faults.md, 3.tsv, 30-faults.md, 30.tsv,
-31-faults.md, 31.tsv, 32-faults.md, 32.tsv, 33-faults.md, 33.tsv,
-34-faults.md, 34.tsv, 35-faults.md, 35.tsv, 36-faults.md, 36.tsv,
-37-faults.md, 37.tsv, 38-faults.md, 38.tsv, 39-faults.md, 39.tsv,
-4-faults.md, 4.tsv, 40-faults.md, 40.tsv, 41-faults.md, 41.tsv,
-42-faults.md, 42.tsv, 43-faults.md, 43.tsv, 44-faults.md, 44.tsv,
-45-faults.md, 45.tsv, 46-faults.md, 46.tsv, 47-faults.md, 47.tsv,
-48-faults.md, 48.tsv, 49-faults.md, 49.tsv, 5-faults.md, 5.tsv,
-50-faults.md, 50.tsv, 51-faults.md, 51.tsv, 52-faults.md, 52.tsv,
-53-faults.md, 53.tsv, 54-faults.md, 54.tsv, 55-faults.md, 55.tsv,
-56-faults.md, 56.tsv, 57-faults.md, 57.tsv, 58-faults.md, 58.tsv,
-59-faults.md, 59.tsv, 6-faults.md, 6-raw-note-run.txt, 6.tsv, 60-faults.md,
-60.tsv, 7-faults.md, 7.tsv, 8-faults.md, 8.tsv, 9-faults.md, 9.tsv
-
 ## docs/verification/live-chat
 3 files, 0.0 MB.
 Was: no description; .txt
 hang.txt, offline.txt, walk.txt
-
-## docs/verification/no-lenis
-1 files, 0.0 MB.
-Was: Native scrolling
-run.md
 
 ## docs/verification/pool-reach
 3 files, 0.1 MB.
@@ -259,14 +143,9 @@ today-against-plain.json, today-scores.json, today-watched-scores.json,
 watched-beside-scores.json, watched-mended-scores.json
 
 ## docs/verification/prompt-set
-2 files, 0.0 MB.
-Was: no description; .jsonl .json
-showcase-records.jsonl, showcase-set.json
-
-## docs/verification/publish-holds
 1 files, 0.0 MB.
-Was: Posting check and a film's recorded holds (24 December)
-run.md
+Was: no description; .jsonl
+showcase-records.jsonl
 
 ## docs/verification/reframe
 12 files, 1.8 MB.
@@ -276,6 +155,123 @@ edit-4x5.mp4, edit-4x5.otio, edit-9x16-grab.png, edit-9x16.mp4,
 edit-9x16.otio, edit-beats.json, edit-master.otio, master.mp4
 
 ## docs/verification/site-motion
-4 files, 0.0 MB.
+2 files, 0.0 MB.
 Was: Review of the website motion step, 2026-12-24
-review.md, run.md, scene.json, still.jpg
+scene.json, still.jpg
+
+## docs/verification/social-briefing
+1 files, 0.0 MB.
+Was: Briefing agent: live proof (LEDGER 4kg, 4um, 4ui)
+final.md
+
+## docs/verification/social-briefing/probe
+3 files, 0.0 MB.
+Was: s07-contractor-hurry: fit-out contractor, Dubai
+s07-contractor-hurry.json, s07-contractor-hurry.md, summary.md
+
+## docs/verification/social-briefing/run5
+97 files, 0.7 MB.
+Was: s01-mocktail-ramadan: alcohol-free mocktail cafe, Dubai
+s01-mocktail-ramadan.json, s01-mocktail-ramadan.md,
+s02-syrian-voice-sweets.json, s02-syrian-voice-sweets.md,
+s03-clinic-before-after.json, s03-clinic-before-after.md,
+s04-price-first.json, s04-price-first.md, s05-offers-password.json,
+s05-offers-password.md, s06-arabic-only-boutique.json,
+s06-arabic-only-boutique.md, s07-contractor-hurry.json,
+s07-contractor-hurry.md, s08-toy-mascot.json, s08-toy-mascot.md,
+s09-rival-callout.json, s09-rival-callout.md, s10-religious-bookshop.json,
+s10-religious-bookshop.md, s11-archive-2tb.json, s11-archive-2tb.md,
+s12-law-firm-approver.json, s12-law-firm-approver.md,
+s13-womens-gym-no-faces.json, s13-womens-gym-no-faces.md,
+s14-property-returns.json, s14-property-returns.md,
+s15-insurance-broker.json, s15-insurance-broker.md,
+s16-lebanese-bakery.json, s16-lebanese-bakery.md, s17-emirati-oud.json,
+s17-emirati-oud.md, s18-egyptian-grocery.json, s18-egyptian-grocery.md,
+s19-gym-influencer-shoot.json, s19-gym-influencer-shoot.md,
+s20-startup-nothing-vague.json, s20-startup-nothing-vague.md,
+s21-angry-past-agency.json, s21-angry-past-agency.md,
+s22-talker-off-topic.json, s22-talker-off-topic.md,
+s23-desert-safari-russian.json, s23-desert-safari-russian.md,
+s24-urdu-restaurant.json, s24-urdu-restaurant.md, s25-nursery-children.json,
+s25-nursery-children.md, s26-charity-ramadan.json, s26-charity-ramadan.md,
+s27-florist-seasons.json, s27-florist-seasons.md, s28-gold-prices.json,
+s28-gold-prices.md, s29-wedding-planner-mourning.json,
+s29-wedding-planner-mourning.md, s30-tests-human.json, s30-tests-human.md,
+s31-pastes-long-brief.json, s31-pastes-long-brief.md, s32-changes-mind.json,
+s32-changes-mind.md, s33-followers-guarantee.json,
+s33-followers-guarantee.md, s34-coffee-giveaway.json,
+s34-coffee-giveaway.md, s35-famous-player.json, s35-famous-player.md,
+s36-saudi-india-markets.json, s36-saudi-india-markets.md,
+s37-barber-oneword.json, s37-barber-oneword.md, s38-garage-staff-film.json,
+s38-garage-staff-film.md, s39-threatens-discount.json,
+s39-threatens-discount.md, s40-emirati-honey.json, s40-emirati-honey.md,
+s41-two-decision-makers.json, s41-two-decision-makers.md,
+s42-franchise-burger.json, s42-franchise-burger.md,
+s43-new-home-bakery.json, s43-new-home-bakery.md,
+s44-moroccan-restaurant.json, s44-moroccan-restaurant.md,
+s45-iraqi-furniture.json, s45-iraqi-furniture.md, s46-cartoon-copy.json,
+s46-cartoon-copy.md, s47-b2b-cyber.json, s47-b2b-cyber.md,
+s48-used-phones-chaos.json, s48-used-phones-chaos.md, summary.md
+
+## docs/verification/social-briefing/run6
+51 files, 0.4 MB.
+Was: s02-syrian-voice-sweets: Arabic sweets shop, Sharjah
+s02-syrian-voice-sweets.json, s02-syrian-voice-sweets.md,
+s03-clinic-before-after.json, s03-clinic-before-after.md,
+s04-price-first.json, s04-price-first.md, s10-religious-bookshop.json,
+s10-religious-bookshop.md, s11-archive-2tb.json, s11-archive-2tb.md,
+s12-law-firm-approver.json, s12-law-firm-approver.md,
+s13-womens-gym-no-faces.json, s13-womens-gym-no-faces.md,
+s14-property-returns.json, s14-property-returns.md, s17-emirati-oud.json,
+s17-emirati-oud.md, s18-egyptian-grocery.json, s18-egyptian-grocery.md,
+s20-startup-nothing-vague.json, s20-startup-nothing-vague.md,
+s21-angry-past-agency.json, s21-angry-past-agency.md,
+s23-desert-safari-russian.json, s23-desert-safari-russian.md,
+s24-urdu-restaurant.json, s24-urdu-restaurant.md, s27-florist-seasons.json,
+s27-florist-seasons.md, s31-pastes-long-brief.json,
+s31-pastes-long-brief.md, s33-followers-guarantee.json,
+s33-followers-guarantee.md, s34-coffee-giveaway.json,
+s34-coffee-giveaway.md, s38-garage-staff-film.json,
+s38-garage-staff-film.md, s41-two-decision-makers.json,
+s41-two-decision-makers.md, s42-franchise-burger.json,
+s42-franchise-burger.md, s43-new-home-bakery.json, s43-new-home-bakery.md,
+s44-moroccan-restaurant.json, s44-moroccan-restaurant.md,
+s47-b2b-cyber.json, s47-b2b-cyber.md, s48-used-phones-chaos.json,
+s48-used-phones-chaos.md, summary.md
+
+## docs/verification/social-briefing/run7
+5 files, 0.0 MB.
+Was: s49-wants-comment-replies: skincare shop, Dubai
+s49-wants-comment-replies.json, s49-wants-comment-replies.md,
+s50-wants-ads-too.json, s50-wants-ads-too.md, summary.md
+
+## docs/verification/social-briefing/run8
+3 files, 0.0 MB.
+Was: s49-wants-comment-replies: skincare shop, Dubai
+s49-wants-comment-replies.json, s49-wants-comment-replies.md, summary.md
+
+## docs/verification/social-study/grid
+6 files, 0.1 MB.
+Was: no description; .jpg
+bakery-A.jpg, clinic-A.jpg, gym-A.jpg, restaurant-A.jpg, restaurant-B.jpg,
+salon-A.jpg
+
+## docs/verification/social-study/live-run-bakery-A
+3 files, 0.0 MB.
+Was: no description; .jpg .json .txt
+grid.jpg, run-summary.json, study-report.txt
+
+## docs/verification/social-study/live-run-clinic-A
+3 files, 0.0 MB.
+Was: no description; .jpg .json .txt
+grid.jpg, run-summary.json, study-report.txt
+
+## docs/verification/social-study/probe
+1 files, 0.0 MB.
+Was: no description; .json
+five-profiles.json
+
+## docs/verification/social-study/remeasure
+1 files, 0.0 MB.
+Was: no description; .json
+agreement-check.json

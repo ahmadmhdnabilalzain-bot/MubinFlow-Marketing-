@@ -53,53 +53,6 @@ job.ts, order-file.md, record.mjs, validate.ts
 Was: no description; .json .jsonl
 costs.json, history.jsonl, job.json
 
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-sc
-29 files, 6.6 MB.
-Was: no description; .png .json
-broker-claims-desk-desktop.png, broker-claims-desk-phone.png,
-broker-client-360-desktop.png, broker-client-360-phone.png,
-broker-clients-desktop.png, broker-clients-phone.png,
-broker-commission-statements-desktop.png,
-broker-commission-statements-phone.png, broker-home-desktop.png,
-broker-home-phone.png, broker-motor-claim-desktop.png,
-broker-motor-claim-phone.png, broker-overdue-premiums-desktop.png,
-broker-overdue-premiums-phone.png, broker-policy-desktop.png,
-broker-policy-phone.png, broker-quote-compare-desktop.png,
-broker-quote-compare-phone.png, broker-quote-new-desktop.png,
-broker-quote-new-phone.png, broker-quotes-desktop.png,
-broker-quotes-phone.png, broker-renewals-desktop.png,
-broker-renewals-list-desktop.png, broker-renewals-list-phone.png,
-broker-renewals-phone.png, broker-tasks-desktop.png, broker-tasks-phone.png,
-inventory.json
-
-## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/media/product-sc
-51 files, 8.9 MB.
-Was: no description; .png .json
-checkout-hosted-payment-desktop.png, checkout-hosted-payment-phone.png,
-checkout-order-desktop.png, checkout-order-phone.png,
-checkout-tiers-desktop.png, checkout-tiers-phone.png,
-client-figures-desktop.png, client-figures-phone.png,
-client-home-desktop.png, client-home-phone.png, client-orders-desktop.png,
-client-orders-paid-desktop.png, client-orders-paid-phone.png,
-client-orders-phone.png, client-piece-returned-desktop.png,
-client-piece-returned-phone.png, client-plan-desktop.png,
-client-plan-phone.png, client-questions-desktop.png,
-client-questions-phone.png, client-setup-files-desktop.png,
-client-setup-files-phone.png, client-setup-platforms-desktop.png,
-client-setup-platforms-phone.png, client-waiting-desktop.png,
-client-waiting-phone.png, inventory.json, invoice-desktop.png,
-invoice-phone.png, operator-client-desktop.png, operator-client-phone.png,
-operator-client-strategy-doc-desktop.png,
-operator-client-strategy-doc-phone.png, operator-costs-desktop.png,
-operator-costs-phone.png, operator-first-shot-desktop.png,
-operator-first-shot-phone.png, operator-health-desktop.png,
-operator-health-phone.png, operator-home-desktop.png,
-operator-home-phone.png, operator-orders-desktop.png,
-operator-orders-phone.png, operator-standing-desktop.png,
-operator-standing-phone.png, sign-in-desktop.png, sign-in-phone.png,
-sign-up-desktop.png, sign-up-phone.png, signup-details-desktop.png,
-signup-details-phone.png
-
 ## lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/order-file
 3 files, 0.1 MB.
 Was: no description; .json
@@ -278,3 +231,45 @@ clay-render.html, package-lock.json, vite.config.js
 1 files, 1.6 MB.
 Was: no description; .hdr
 studio_small_09_1k.hdr
+
+## lab/craft-3d/public/models/camera
+2 files, 0.9 MB.
+Was: no description; .bin .gltf
+Camera_01.bin, Camera_01_1k.gltf
+
+## lab/craft-3d/public/models/camera/textures
+9 files, 1.6 MB.
+Was: no description; .jpg
+Camera_01_body_arm_1k.jpg, Camera_01_body_diff_1k.jpg,
+Camera_01_body_nor_gl_1k.jpg, Camera_01_lens_body_arm_1k.jpg,
+Camera_01_lens_body_diff_1k.jpg, Camera_01_lens_body_nor_gl_1k.jpg,
+Camera_01_strap_arm_1k.jpg, Camera_01_strap_diff_1k.jpg,
+Camera_01_strap_nor_gl_1k.jpg
+
+## lab/craft-3d/public/posters
+2 files, 0.1 MB.
+Was: no description; .jpg
+hero-desktop.jpg, hero-phone.jpg
+
+## lab/craft-3d/public/screens
+2 files, 0.2 MB.
+Was: no description; .jpg
+dashboard-desktop.jpg, dashboard-phone.jpg
+
+## lab/craft-3d/public/stills
+6 files, 0.1 MB.
+Was: no description; .jpg
+clay-0.jpg, clay-1.jpg, clay-2.jpg, clay-3.jpg, clay-4.jpg, clay-5.jpg
+
+## lab/craft-3d/shots
+30 files, 2.1 MB.
+Was: no description; .jpg
+01-studio-1440.jpg, 01-studio-375.jpg, 02-materials-1440.jpg,
+02-materials-375.jpg, 03-objects-1440.jpg, 03-objects-375.jpg,
+04-gltf-1440.jpg, 04-gltf-375.jpg, 05-screens-1440.jpg, 05-screens-375.jpg,
+06-post-1440.jpg, 06-post-375.jpg, 07-scroll-1440.jpg, 07-scroll-375.jpg,
+08-phone-1440.jpg, 08-phone-375.jpg, 09-poster-1440.jpg, 09-poster-375.jpg,
+10-perf-1440.jpg, 10-perf-375.jpg, 11-fan-1440.jpg, 11-fan-375.jpg,
+12-spring-books-1440.jpg, 12-spring-books-375.jpg, 13-wire-sphere-1440.jpg,
+13-wire-sphere-375.jpg, 14-frost-1440.jpg, 14-frost-375.jpg,
+15-clay-1440.jpg, 15-clay-375.jpg

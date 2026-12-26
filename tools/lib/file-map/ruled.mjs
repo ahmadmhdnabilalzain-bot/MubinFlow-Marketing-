@@ -43,13 +43,29 @@ export function ruledFiles(repo, edges, open, rules) {
   return { keep: new Set(open.filter((x) => keep.has(x))), gone, held };
 }
 
+/** Files under a folder that a register names, or that carry a late date
+ * in their name or first lines. */
+export function citedFiles(repo, open, rule) {
+  if (!rule) return new Set();
+  const skip = matching(repo, rule.not ?? []);
+  const texts = [...matching(repo, rule.by)].filter((f) => !skip.has(f))
+    .map((f) => repo.read(f));
+  const dated = (p) => rule.dated.some((d) => p.includes(d)
+    || repo.read(p).split('\n', 5).join('\n').includes(d));
+  return new Set(open.filter((p) => p.startsWith(rule.under)
+    && (dated(p) || texts.some((t) => writes(t, p)
+      || writes(t, path.posix.basename(p))))));
+}
+
 /** Moves the ruled files: kept ones join kept, gone ones join unused. */
 export function applyRuled(repo, map, kept, rules) {
   const unused = map.unused.filter((p) => !kept.has(p));
-  const { keep, gone, held } = ruledFiles(repo, map.edges,
-    [...unused, ...map.undecided.keys()],
+  const open = [...unused, ...map.undecided.keys()];
+  const { keep, gone, held } = ruledFiles(repo, map.edges, open,
     { keep: rules.keep ?? [], gone: rules.gone ?? [] });
-  for (const p of [...keep, ...held.keys()]) {
+  const cited = citedFiles(repo, open, rules.cited);
+  cited.forEach((p) => gone.delete(p));
+  for (const p of [...keep, ...held.keys(), ...cited]) {
     kept.add(p);
     map.undecided.delete(p);
   }

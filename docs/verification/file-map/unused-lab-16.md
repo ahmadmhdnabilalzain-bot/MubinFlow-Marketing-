@@ -1,55 +1,5 @@
 # Unused: lab (16)
 
-## lab/w-gap-cursors/pairs/cloth--r2
-4 files, 0.5 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/cloth--r3
-4 files, 0.5 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/crosshair--r1
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/crosshair--r2
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/crosshair--r3
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/dot-grid-warp--r3
-4 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/dot-ring--r1
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/dot-ring--r2
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/dot-ring--r3
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
-## lab/w-gap-cursors/pairs/dot-trail--r3
-4 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png, ours-2.png, ours-3.png
-
 ## lab/w-gap-cursors/pairs/eyes--r3
 4 files, 0.0 MB.
 Was: no description; .txt .png
@@ -278,3 +228,53 @@ spectral-split-default-look.jpg, stained-glass.jpg, stardust-rim.jpg,
 thermal.jpg, trace-motion-default-look.jpg, tulip-study.jpg,
 vhs-tracking.jpg, vignette-bloom.jpg, wave-lines.jpg, winged-reverie.jpg,
 xerox.jpg, zero-bloom.jpg
+
+## lab/w-gap-image-fx/pairs/amber-oil
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/anaglyph-3d
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/arena-glyph
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/ascii-art-generator
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/astral-dust
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/bit-plate
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/black-ice
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/braille-gradient
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/chroma-shift
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt
+
+## lab/w-gap-image-fx/pairs/chrome-scales-default-look
+1 files, 0.0 MB.
+Was: no description; .txt
+answers-r1.txt

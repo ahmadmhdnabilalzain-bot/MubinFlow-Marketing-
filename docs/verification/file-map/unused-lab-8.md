@@ -1,47 +1,5 @@
 # Unused: lab (8)
 
-## lab/craft-3d/public/models/camera
-2 files, 0.9 MB.
-Was: no description; .bin .gltf
-Camera_01.bin, Camera_01_1k.gltf
-
-## lab/craft-3d/public/models/camera/textures
-9 files, 1.6 MB.
-Was: no description; .jpg
-Camera_01_body_arm_1k.jpg, Camera_01_body_diff_1k.jpg,
-Camera_01_body_nor_gl_1k.jpg, Camera_01_lens_body_arm_1k.jpg,
-Camera_01_lens_body_diff_1k.jpg, Camera_01_lens_body_nor_gl_1k.jpg,
-Camera_01_strap_arm_1k.jpg, Camera_01_strap_diff_1k.jpg,
-Camera_01_strap_nor_gl_1k.jpg
-
-## lab/craft-3d/public/posters
-2 files, 0.1 MB.
-Was: no description; .jpg
-hero-desktop.jpg, hero-phone.jpg
-
-## lab/craft-3d/public/screens
-2 files, 0.2 MB.
-Was: no description; .jpg
-dashboard-desktop.jpg, dashboard-phone.jpg
-
-## lab/craft-3d/public/stills
-6 files, 0.1 MB.
-Was: no description; .jpg
-clay-0.jpg, clay-1.jpg, clay-2.jpg, clay-3.jpg, clay-4.jpg, clay-5.jpg
-
-## lab/craft-3d/shots
-30 files, 2.1 MB.
-Was: no description; .jpg
-01-studio-1440.jpg, 01-studio-375.jpg, 02-materials-1440.jpg,
-02-materials-375.jpg, 03-objects-1440.jpg, 03-objects-375.jpg,
-04-gltf-1440.jpg, 04-gltf-375.jpg, 05-screens-1440.jpg, 05-screens-375.jpg,
-06-post-1440.jpg, 06-post-375.jpg, 07-scroll-1440.jpg, 07-scroll-375.jpg,
-08-phone-1440.jpg, 08-phone-375.jpg, 09-poster-1440.jpg, 09-poster-375.jpg,
-10-perf-1440.jpg, 10-perf-375.jpg, 11-fan-1440.jpg, 11-fan-375.jpg,
-12-spring-books-1440.jpg, 12-spring-books-375.jpg, 13-wire-sphere-1440.jpg,
-13-wire-sphere-375.jpg, 14-frost-1440.jpg, 14-frost-375.jpg,
-15-clay-1440.jpg, 15-clay-375.jpg
-
 ## lab/craft-3d/src/demos
 15 files, 0.0 MB.
 Was: no description; .js
@@ -76,12 +34,6 @@ dashboard.html
 Was: node scripts/audit-phone.mjs [--ar]: measures each beat at 375 wide.
 1-type.html, 2-beats.html, 3-screens.html, 4-states.html, 5-choreo.html,
 6-phone.html, 7-rtl.html, package-lock.json, vite.config.js
-
-## lab/craft-layout/public/products
-6 files, 0.1 MB.
-Was: no description; .webp
-insurance-premiums.webp, insurance-quotes.webp, insurance-renewals.webp,
-marketing-questions.webp, marketing-setup.webp, marketing-work.webp
 
 ## lab/craft-layout/scripts
 4 files, 0.0 MB.
@@ -278,3 +230,48 @@ cap.json
 1 files, 0.0 MB.
 Was: no description; .json
 cap.json
+
+## lab/lead-neon/jobs/internal/INT-lead-neon/order-file
+1 files, 0.0 MB.
+Was: no description; .json
+cap.json
+
+## lab/pool-exam/logo-and-identity/2026-12-20
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
+## lab/pool-exam/logo-and-identity/2026-12-21
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
+## lab/pool-exam/logo-and-identity/2026-12-22-resit-logo-10
+2 files, 0.0 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
+## lab/pool-exam/logo-and-identity/2026-12-22
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
+## lab/pool-exam/logo-and-identity/2026-12-22b
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
+## lab/pool-exam/logo-and-identity/2026-12-22c
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
+## lab/pool-exam/seo-geo/2026-12-20
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt
+
+## lab/pool-exam/seo-geo/2026-12-21
+2 files, 0.1 MB.
+Was: no description; .json .txt
+results.json, summary.txt

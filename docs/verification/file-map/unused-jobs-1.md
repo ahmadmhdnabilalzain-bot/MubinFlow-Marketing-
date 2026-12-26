@@ -1,9 +1,9 @@
 # Unused: jobs (1)
 
 ## jobs/mubinflow-social-1/desktop
-4 files, 0.4 MB.
+2 files, 0.1 MB.
 Was: no description; .png .json
-broker-clients.png, broker-home.png, client-app.png, screens.json
+client-app.png, screens.json
 
 ## jobs/mubinflow-social-1
 1 files, 0.0 MB.

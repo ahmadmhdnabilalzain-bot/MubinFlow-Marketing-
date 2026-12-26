@@ -1,45 +1,5 @@
 # Unused: lab (24)
 
-## lab/w-gap-props/items/shelf-01
-1 files, 0.0 MB.
-Was: Shelf
-README.md
-
-## lab/w-gap-props/items/ship-pinnace
-1 files, 0.0 MB.
-Was: Ship Pinnace
-README.md
-
-## lab/w-gap-props/items/shrub-01
-1 files, 0.0 MB.
-Was: Shrub 01
-README.md
-
-## lab/w-gap-props/items/shrub-02
-1 files, 0.0 MB.
-Was: Shrub 02
-README.md
-
-## lab/w-gap-props/items/shrub-03
-1 files, 0.0 MB.
-Was: Shrub 03
-README.md
-
-## lab/w-gap-props/items/shrub-04
-1 files, 0.0 MB.
-Was: Shrub 04
-README.md
-
-## lab/w-gap-props/items/shrub-sorrel-01
-1 files, 0.0 MB.
-Was: Shrub Sorrel
-README.md
-
-## lab/w-gap-props/items/side-table-01
-1 files, 0.0 MB.
-Was: Side Table
-README.md
-
 ## lab/w-gap-props/items/side-table-tall-01
 1 files, 0.0 MB.
 Was: Side Table Tall
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/utility-box-01
 1 files, 0.0 MB.
 Was: Utility Box 01
+README.md
+
+## lab/w-gap-props/items/utility-box-02
+1 files, 0.0 MB.
+Was: Utility Box
+README.md
+
+## lab/w-gap-props/items/vintage-binocular
+1 files, 0.0 MB.
+Was: Vintage Binoculars
+README.md
+
+## lab/w-gap-props/items/vintage-cabinet-01
+1 files, 0.0 MB.
+Was: Vintage Cabinet
+README.md
+
+## lab/w-gap-props/items/vintage-crutches-01
+1 files, 0.0 MB.
+Was: Vintage Crutches
+README.md
+
+## lab/w-gap-props/items/vintage-day-bed
+1 files, 0.0 MB.
+Was: Vintage Day Bed
+README.md
+
+## lab/w-gap-props/items/vintage-electric-kettle
+1 files, 0.0 MB.
+Was: Vintage Electric Kettle
+README.md
+
+## lab/w-gap-props/items/vintage-flashlight
+1 files, 0.0 MB.
+Was: Vintage Flashlight
+README.md
+
+## lab/w-gap-props/items/vintage-grandfather-clock-01
+1 files, 0.0 MB.
+Was: Vintage Grandfather Clock
 README.md

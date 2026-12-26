@@ -1,46 +1,5 @@
 # Unused: lab (20)
 
-## lab/w-gap-mockups/pairs/credit-card--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/cube-box--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/hand--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/home-display--r1
-2 files, 0.2 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/night-laptop--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/slate-tablet--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/verdicts
-8 files, 0.0 MB.
-Was: no description; .json
-cap.json, coffee-pouch.json, credit-card.json, cube-box.json, hand.json,
-home-display.json, night-laptop.json, slate-tablet.json
-
-## lab/w-gap-props
-5 files, 0.3 MB.
-Was: w-gap-props: our 3D prop library and scene library (LEDGER 4oa)
-.gitignore, README.md, catalogue.json, live-run.md, sha256.json
-
 ## lab/w-gap-props/covers
 312 files, 0.7 MB.
 Was: no description; .webp
@@ -278,4 +237,44 @@ README.md
 ## lab/w-gap-props/items/metal-tool-chest
 1 files, 0.0 MB.
 Was: Metal Tool Chest
+README.md
+
+## lab/w-gap-props/items/metal-toolbox
+1 files, 0.0 MB.
+Was: Metal Toolbox
+README.md
+
+## lab/w-gap-props/items/metal-trash-can
+1 files, 0.0 MB.
+Was: Metal Trash Can
+README.md
+
+## lab/w-gap-props/items/mid-century-lounge-chair
+1 files, 0.0 MB.
+Was: Mid Century Lounge Chair
+README.md
+
+## lab/w-gap-props/items/modern-arm-chair-01
+1 files, 0.0 MB.
+Was: Modern Arm Chair
+README.md
+
+## lab/w-gap-props/items/modern-ceiling-lamp-01
+1 files, 0.0 MB.
+Was: Modern Ceiling Lamp
+README.md
+
+## lab/w-gap-props/items/modern-coffee-table-01
+1 files, 0.0 MB.
+Was: Modern Coffee Table
+README.md
+
+## lab/w-gap-props/items/modern-coffee-table-02
+1 files, 0.0 MB.
+Was: Modern Coffee Table 02
+README.md
+
+## lab/w-gap-props/items/modern-wooden-cabinet
+1 files, 0.0 MB.
+Was: Modern Wooden Cabinet
 README.md

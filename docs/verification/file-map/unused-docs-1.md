@@ -159,7 +159,7 @@ Was: no description; .txt
 59.txt, 6.txt, 60.txt, 7.txt, 8.txt, 9.txt
 
 ## docs/briefs
-260 files, 1.2 MB.
+259 files, 1.1 MB.
 Was: BM1 to BM5: the owner's reference accounts, studied in full
 benchmarks.md, best-tools.md, cap-a11y.md, cap-aiux.md, cap-camera.md,
 cap-depth.md, cap-domgl.md, cap-gpgpu.md, cap-imagery.md, cap-kinetic.md,
@@ -181,9 +181,9 @@ w-app-design.md, w-app-visual-2.md, w-app-visual.md, w-arabic-fix.md,
 w-arabic-pending.md, w-arabic.md, w-artifact-ids-2.md,
 w-assisted-connect.md, w-audit-finish.md, w-ban-attack.md,
 w-billing-jobs.md, w-blender-render-route.md, w-blender-runpod.md,
-w-brand-beat.md, w-brand-source.md, w-broker-screens.md, w-capture-fixes.md,
-w-card-redesign.md, w-cd-gemini.md, w-cd-judge.md, w-cd-route-review.md,
-w-cd-upgrade.md, w-chart-partials.md, w-chart-truth.md, w-claude-only.md,
+w-brand-beat.md, w-brand-source.md, w-capture-fixes.md, w-card-redesign.md,
+w-cd-gemini.md, w-cd-judge.md, w-cd-route-review.md, w-cd-upgrade.md,
+w-chart-partials.md, w-chart-truth.md, w-claude-only.md,
 w-clean-pool-cases.md, w-clean-pool-cheap.md, w-clean-pool-door.md,
 w-clean-pool-entry.md, w-clean-pool-making.md, w-clean-pool-rules.md,
 w-clean-pool-shape.md, w-clean-up.md, w-client-references.md,
@@ -251,16 +251,6 @@ run.json
 Was: W-G3: the SEO and GEO blacklist, as code (LEDGER 4tc)
 brief.md
 
-## docs/deploy
-1 files, 0.0 MB.
-Was: Memory and processor of the production host
-capacity.md
-
-## docs/flow-map
-1 files, 0.0 MB.
-Was: What a client's comment does (LEDGER 4zh)
-comments.md
-
 ## docs/handover
 3 files, 0.1 MB.
 Was: Code units at the move of 23 December (19:15Z)
@@ -271,3 +261,20 @@ Was: Code units at the move of 23 December (19:15Z)
 Was: Playbook: 3D and immersive website blocks (web-b), one recipe each
 cm-b-know.md, rv-k-roi-wording.md, rv-k-roi.md, rv-k-seo-fix.md,
 rv-k-site-commerce.md, rv-k-site-story.md
+
+## docs/plan
+23 files, 0.2 MB.
+Was: Ads management service: plan for the owner's approval
+ads-management-service.md, arabic-check.md, audio-voice-and-music.md,
+blender-ecosystem-addons.md, blender-ecosystem-other.md,
+blender-ecosystem.md, cards-in-app.md, cinetic-adopt.md, concat-gap.md,
+cost-audit.md, footage-model-test.md, gaps-units.md,
+ledger-buildout-checks.md, ledger-buildout.md, master-plan-gap.md,
+one-concept-build.md, repo-survey-2.md, rival-units-rows.md, rival-units.md,
+site-form-server.md, social-order-path.md, stronger-than-any-agency.md,
+w-converge-spec.md
+
+## docs/plan/cap-map
+6 files, 0.1 MB.
+Was: Capability map: social-static
+social-static.md, video-b-units.md, video-b.md, web-a.md, web-b.md, web-c.md

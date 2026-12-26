@@ -1,11 +1,11 @@
 # The deletion list by group
 
-9634 files, 572.0 MB. Nothing is deleted yet.
+9259 files, 551.4 MB. Nothing is deleted yet.
 
 Sentences come from each folder's notes or brief; the
 file names are in the unused-*.md pages.
 
-## Trial folders (lab/): 8184 files, 549.6 MB
+## Trial folders (lab/): 8092 files, 534.0 MB
 
 - **lab/w-effects-beat** (454, 109.2 MB)
   Live run comparing our effects with rival effects.
@@ -23,8 +23,6 @@ file names are in the unused-*.md pages.
   Ten effect pairs we had lost, redone with our own pictures.
 - **lab/cap-camera** (119, 18.0 MB)
   Camera movement demos for product reveals.
-- **lab/client-zero** (151, 16.5 MB)
-  MubinFlow run as its own first client: a website job, clean copy.
 - **lab/cap-scrollseq** (804, 13.5 MB)
   A self-made product film played frame by frame as the page scrolls.
 - **lab/cap-kinetic** (156, 12.6 MB)
@@ -57,10 +55,10 @@ file names are in the unused-*.md pages.
   Live run of the logo library judged against rivals.
 - **lab/w-gap-cursors** (274, 6.0 MB)
   Live run of our cursor effects, with rival pairs.
-- **lab/craft-layout** (64, 5.4 MB)
-  Trial pages for type, pacing, states and phone layout.
 - **lab/gaps** (83, 5.3 MB)
   Fault logs and screenshots from closing the first rule gaps (U01 to U07).
+- **lab/craft-layout** (58, 5.3 MB)
+  Trial pages for type, pacing, states and phone layout.
 - **lab/w-ui-floor** (265, 5.3 MB)
   References and captures for the interface quality floor.
 - **lab/w-component-library** (154, 5.2 MB)
@@ -97,6 +95,8 @@ file names are in the unused-*.md pages.
   Screenshots and judge report of the support screens.
 - **lab/w-hx-d3** (293, 1.4 MB)
   Third share of the editors and tools study.
+- **lab/client-zero** (71, 0.9 MB)
+  MubinFlow run as its own first client: a website job, clean copy.
 - **lab/w-brand-beat** (28, 0.9 MB)
   Live run building a whole brand kit for a made-up UAE business.
 - **lab/w-hx-a** (11, 0.9 MB)
@@ -150,12 +150,12 @@ file names are in the unused-*.md pages.
   Second share of the editors and tools study.
 - **lab/w-arabic-fix** (19, 36 KB)
   Live run making an Arabic voice sample and checking it.
-- **lab/w-site-docs** (12, 33 KB)
-  Proof of the documents a website build needs.
 - **lab/w-counted-gate** (6, 32 KB)
   Proof of the counted products rule at the gates.
 - **lab/w-domain-connect** (7, 30 KB)
   Read-only live run of connecting a client's domain.
+- **lab/w-site-docs** (11, 30 KB)
+  Proof of the documents a website build needs.
 - **lab/w-floor-gate** (26, 28 KB)
   Planted-fault proofs and live run of the floor gate.
 - **lab/w-floor-guide** (14, 25 KB)
@@ -196,8 +196,6 @@ file names are in the unused-*.md pages.
   Scripts that measured page speed on a graphics card machine.
 - **lab/w-rules-u06** (2, 9 KB)
   Live run of one unit of owner-rule checks.
-- **lab/w-broker-screens** (5, 8 KB)
-  Real screens of the Insurance Brokers product.
 - **lab/w-converge** (1, 7 KB)
   A replay of a floor run that kept refusing.
 - **lab/w-pay-hold-monthly** (4, 7 KB)
@@ -261,17 +259,17 @@ file names are in the unused-*.md pages.
 - **lab/w-cd-gemini** (1, 1 KB)
   Trial of the creative director running on Gemini.
 
-## Documents (docs/): 1263 files, 14.8 MB
+## Documents (docs/): 990 files, 10.2 MB
 
-- **docs/verification** (583, 10.0 MB)
+- **docs/verification** (314, 5.4 MB)
   Records of past checks and runs. Includes 122 line audit rows that the
   audit tool, which stays, reads: take them off the list if the audit is
   still used.
 - **docs/assessment** (238, 2.1 MB)
   Past exam and assessment scores and reports.
-- **docs/briefs** (363, 1.9 MB)
+- **docs/briefs** (362, 1.9 MB)
   Briefs of finished work units and their attachments.
-- **docs/plan** (38, 0.5 MB)
+- **docs/plan** (37, 0.5 MB)
   Old plans and parity studies; the current phase plan stays.
 - **docs/handover** (3, 69 KB)
   Old handover notes and a saved bundle of the app look.
@@ -289,25 +287,21 @@ file names are in the unused-*.md pages.
   Pictures proving order handling.
 - **docs/screens** (2, 7 KB)
   Two screens of the owner's pages.
-- **docs/flow-map** (1, 2 KB)
-  Comments on the flow map.
-- **docs/deploy** (1, 2 KB)
-  An old capacity note.
 
-## Job records (jobs/): 33 files, 6.9 MB
+## Job records (jobs/): 31 files, 6.6 MB
 
-- **jobs/mubinflow-social-1** (33, 6.9 MB)
+- **jobs/mubinflow-social-1** (31, 6.6 MB)
   Records and pictures of our first social job for ourselves.
 
-## Code (apps, packages, tools): 154 files, 0.7 MB
+## Code (apps, packages, tools): 146 files, 0.7 MB
 
-- **packages (proofs and demos)** (56, 0.3 MB)
+- **packages (proofs and demos)** (59, 0.3 MB)
   Proof, demo and live-run scripts inside packages, their pictures, and two
   dead source files with their test.
 - **apps/web/scripts** (46, 0.2 MB)
   One-off scripts of the web app: live runs, screenshots and seeds.
-- **tools** (51, 0.2 MB)
+- **tools** (38, 0.2 MB)
   One-off proof runs and the lead's own helper scripts (tools/lead/: finish,
   push, regen and others). Say if those helpers stay.
-- **apps (other)** (1, 21 KB)
+- **apps (other)** (3, 23 KB)
   One old sign-in screenshot, ruled gone by the lead.

@@ -61,7 +61,42 @@
   "packages/*/.gitignore",
   "apps/arabic-attest.md",
   "apps/web/.gitignore",
-  "apps/web/AGENTS.md"
+  "apps/web/AGENTS.md",
+  "docs/verification/line-audit/**",
+  "tools/lead/**",
+  "lab/w-broker-screens/**",
+  "docs/flow-map/comments.md",
+  "docs/deploy/capacity.md",
+  "docs/verification/**org-23*",
+  "docs/verification/org-23*/**",
+  "docs/verification/**join-combines*",
+  "docs/verification/join-combines*/**",
+  "docs/verification/**website-asks*",
+  "docs/verification/website-asks*/**",
+  "docs/verification/**tool-guides-audit*",
+  "docs/verification/tool-guides-audit*/**",
+  "apps/web/src/components/client/host-backup.tsx",
+  "apps/web/src/server/notify-run.ts",
+  "lab/**/product-screens*/**",
+  "jobs/**/broker-*",
+  "lab/craft-layout/public/products/**",
+  "docs/briefs/site-v3-client/screens/**",
+  "docs/handover/*study*",
+  "docs/plan/website-rival-study.md",
+  "docs/briefs/w-sector-bar*",
+  "docs/briefs/w-site-visitor*",
+  "docs/briefs/attachments/site-study*",
+  "org/sector-bar*",
+  "lab/sector-bar-*/**",
+  "docs/briefs/w-broker-screens.md",
+  "skills/taste/library/sector-bars/**",
+  "spend/**",
+  "LEDGER.md",
+  "docs/history/**",
+  "docs/ledger/**",
+  "docs/owner*",
+  "docs/owner*/**",
+  "**/migrations/**"
  ],
  "gone": [
   "apps/web/scripts/**",
@@ -70,6 +105,26 @@
   "packages/*/proof/**",
   "packages/site-runtime/demo/**",
   "docs/briefs/site-v3-client/runs/**",
-  "apps/web/lab/gaps/U01/signed-in.png"
- ]
+  "apps/web/lab/gaps/U01/signed-in.png",
+  "apps/web/src/components/client/copy-button.tsx",
+  "apps/web/src/components/client/launch-words.ts",
+  "packages/studio/src/core/sheets*.ts"
+ ],
+ "cited": {
+  "under": "docs/verification/",
+  "by": [
+   "LEDGER.md",
+   "HANDOVER.md",
+   "docs/owner*",
+   "docs/owner*/**",
+   "org/**"
+  ],
+  "not": [
+   "org/file-map*"
+  ],
+  "dated": [
+   "2026-12-25",
+   "2026-12-26"
+  ]
+ }
 }

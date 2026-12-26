@@ -1,45 +1,5 @@
 # Unused: lab (22)
 
-## lab/w-gap-props/items/old-gas-mask
-1 files, 0.0 MB.
-Was: Old Gas Mask
-README.md
-
-## lab/w-gap-props/items/old-military-compressor
-1 files, 0.0 MB.
-Was: Old Military Compressor
-README.md
-
-## lab/w-gap-props/items/old-military-crate
-1 files, 0.0 MB.
-Was: Old Military Crate
-README.md
-
-## lab/w-gap-props/items/old-tyre
-1 files, 0.0 MB.
-Was: Old Tyre
-README.md
-
-## lab/w-gap-props/items/ornate-medieval-dagger
-1 files, 0.0 MB.
-Was: Ornate Medieval Dagger
-README.md
-
-## lab/w-gap-props/items/ornate-medieval-mace
-1 files, 0.0 MB.
-Was: Ornate Medieval Mace
-README.md
-
-## lab/w-gap-props/items/ornate-mirror-01
-1 files, 0.0 MB.
-Was: Ornate Mirror
-README.md
-
-## lab/w-gap-props/items/ornate-war-hammer
-1 files, 0.0 MB.
-Was: Ornate War Hammer
-README.md
-
 ## lab/w-gap-props/items/othonna-cerarioides
 1 files, 0.0 MB.
 Was: Othonna Cerarioides
@@ -278,4 +238,44 @@ README.md
 ## lab/w-gap-props/items/potion-shelf
 1 files, 0.0 MB.
 Was: HX Potion Shelf: Props
+README.md
+
+## lab/w-gap-props/items/potted-plant-01
+1 files, 0.0 MB.
+Was: Potted Plant 01
+README.md
+
+## lab/w-gap-props/items/potted-plant-02
+1 files, 0.0 MB.
+Was: Potted Plant 02
+README.md
+
+## lab/w-gap-props/items/potted-plant-04
+1 files, 0.0 MB.
+Was: Potted Plant 04
+README.md
+
+## lab/w-gap-props/items/power-box-01
+1 files, 0.0 MB.
+Was: Power Box
+README.md
+
+## lab/w-gap-props/items/power-cell
+1 files, 0.0 MB.
+Was: HX Power Cell: Props
+README.md
+
+## lab/w-gap-props/items/projector-screen
+1 files, 0.0 MB.
+Was: Projector Screen
+README.md
+
+## lab/w-gap-props/items/propane-tank
+1 files, 0.0 MB.
+Was: Propane Tank
+README.md
+
+## lab/w-gap-props/items/propane-torch-02
+1 files, 0.0 MB.
+Was: Propane Torch 02
 README.md

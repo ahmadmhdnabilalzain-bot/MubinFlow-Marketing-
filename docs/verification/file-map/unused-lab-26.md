@@ -1,45 +1,5 @@
 # Unused: lab (26)
 
-## lab/w-gap-props/items/wooden-picnic-table
-1 files, 0.0 MB.
-Was: Wooden Picnic Table
-README.md
-
-## lab/w-gap-props/items/wooden-spoon
-1 files, 0.0 MB.
-Was: Wooden Spoon
-README.md
-
-## lab/w-gap-props/items/wooden-stool-01
-1 files, 0.0 MB.
-Was: Wooden Stool 01
-README.md
-
-## lab/w-gap-props/items/wooden-stool-02
-1 files, 0.0 MB.
-Was: Wooden Stool
-README.md
-
-## lab/w-gap-props/items/wooden-table-02
-1 files, 0.0 MB.
-Was: Wooden Table 02
-README.md
-
-## lab/w-gap-props/items/woodenchair-01
-1 files, 0.0 MB.
-Was: Wooden Chair
-README.md
-
-## lab/w-gap-props/items/woodentable-01
-1 files, 0.0 MB.
-Was: Wooden Table 01
-README.md
-
-## lab/w-gap-props/items/woodentable-02
-1 files, 0.0 MB.
-Was: Carved Round Wooden Stool
-README.md
-
 ## lab/w-gap-props/items/woodentable-03
 1 files, 0.0 MB.
 Was: Wooden Table 03
@@ -275,5 +235,45 @@ answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
 
 ## lab/w-gap-shaders/pairs/copper-comets-048--r2
 4 files, 0.1 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/copper-comets-048--r3
+4 files, 0.1 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/copper-halftone-orbit-092--r2
+4 files, 0.1 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/copper-stripe-folds-216--r2
+4 files, 0.0 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/dusk-halo-093--r2
+4 files, 0.0 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/dusk-ripple-bands-194--r2
+4 files, 0.0 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/dusk-shafts-003--r2
+4 files, 0.1 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/dusk-wave-bands-247--r2
+4 files, 0.0 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/ember-old-television-146--r2
+4 files, 0.0 MB.
 Was: no description; .txt .webp
 answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
