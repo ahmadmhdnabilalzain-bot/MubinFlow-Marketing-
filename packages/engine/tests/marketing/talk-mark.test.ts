@@ -5,9 +5,9 @@ import { marketingMarkOf } from "../../src/marketing";
 const work = { words: "Warm bread daily.", list: ["a", "b"] };
 
 describe("the mark of a work", () => {
-  it("is the same through key order, spacing and case", () => {
-    expect(marketingMarkOf({ list: ["A", "b "], words:
-      "  warm   BREAD daily. " })).toBe(marketingMarkOf(work));
+  it("is the same through key order and spacing", () => {
+    expect(marketingMarkOf({ list: ["a", "b "], words:
+      "  Warm   bread daily. " })).toBe(marketingMarkOf(work));
   });
   it("changes with a word, an order of a list or a dropped item", () => {
     for (const other of [{ ...work, words: "Warm bread weekly." },

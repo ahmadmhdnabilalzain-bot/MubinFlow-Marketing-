@@ -25,7 +25,7 @@ Readonly<Record<MarketingTalkChannel, MarketingTalkAct>> = {
   override: "version",
   "attempt-judge": "attempt",
   "meeting-decisions": "meeting", "meeting-action": "meeting",
-  lesson: "changed", "intake-watch": "changed",
+  lesson: "changed", "intake-watch": "own",
   "intake-review": "own", "build-review": "own", "floor-guide": "own",
   "floor-judge": "own", "team-queue": "own", "arabic-approve": "own",
   "reader-panel": "own", "read-back-page": "own",

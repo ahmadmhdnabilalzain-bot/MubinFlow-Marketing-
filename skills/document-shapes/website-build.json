@@ -9,7 +9,7 @@
     {"heading": "Grade", "key": "grade"},
     {"heading": "Review loop", "key": "reviewLoop"}
   ],
-  "headerKeys": ["contentHash"],
+  "headerKeys": [],
   "body": {
     "type": "object",
     "properties": {
@@ -18,9 +18,8 @@
       "tracking": {"$ref": "#/$defs/__schema24"},
       "findingsOfTheLastRound": {"$ref": "#/$defs/__schema26"},
       "whatIsLeft": {"$ref": "#/$defs/__schema28"},
-      "contentHash": {"$ref": "#/$defs/__schema30"},
-      "grade": {"$ref": "#/$defs/__schema31"},
-      "reviewLoop": {"$ref": "#/$defs/__schema33"}
+      "grade": {"$ref": "#/$defs/__schema30"},
+      "reviewLoop": {"$ref": "#/$defs/__schema32"}
     },
     "required": [
       "round",
@@ -849,8 +848,7 @@
         "maxLength": 100000,
         "aim": 300
       },
-      "__schema30": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-      "__schema31": {
+      "__schema30": {
         "type": "object",
         "properties": {
           "level": {"type": "string", "enum": ["weekend", "agency-scale"]},
@@ -860,7 +858,7 @@
             "items": {
               "type": "object",
               "properties": {
-                "ref": {"$ref": "#/$defs/__schema32"},
+                "ref": {"$ref": "#/$defs/__schema31"},
                 "what": {
                   "type": "string",
                   "minLength": 1,
@@ -876,12 +874,12 @@
         "required": ["level", "premium", "authored3d"],
         "additionalProperties": false
       },
-      "__schema32": {
+      "__schema31": {
         "type": "string",
         "maxLength": 300,
         "pattern": "^(?!\\/)(?!.*\\.\\.)[a-z0-9_./-]+$"
       },
-      "__schema33": {
+      "__schema32": {
         "anyOf": [
           {
             "type": "object",
@@ -889,7 +887,7 @@
               "rounds": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema34"}
+                "items": {"$ref": "#/$defs/__schema33"}
               }
             },
             "required": ["rounds"],
@@ -910,7 +908,7 @@
           }
         ]
       },
-      "__schema34": {
+      "__schema33": {
         "type": "object",
         "properties": {
           "round": {
@@ -921,12 +919,12 @@
           "films": {
             "minItems": 2,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema32"}
+            "items": {"$ref": "#/$defs/__schema31"}
           },
           "referenceFilms": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema32"}
+            "items": {"$ref": "#/$defs/__schema31"}
           },
           "critique": {
             "type": "string",

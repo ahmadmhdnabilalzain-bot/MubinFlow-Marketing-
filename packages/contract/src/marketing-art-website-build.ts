@@ -106,9 +106,6 @@ const Body = z.strictObject({
   tracking: Tracking,
   findingsOfTheLastRound: Findings,
   whatIsLeft: Left,
-  /** SHA-256 of the built site's files. Written only by the runner that
-   * files a build, from the built folder; never by an agent. */
-  contentHash: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   ...marketingWebsiteGradeShape,
 });
 
@@ -139,4 +136,4 @@ export const MARKETING_WEBSITE_BUILD_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_BUILD_HEADER = ["contentHash"] as const;
+export const MARKETING_WEBSITE_BUILD_HEADER = [] as const;

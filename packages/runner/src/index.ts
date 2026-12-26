@@ -48,7 +48,7 @@ export {
 export type { RunnerExtra } from "./intake-agents";
 export { runnerIntakeLooker } from "./intake-looker";
 export {
-  INTAKE_WATCH_RULES, runnerIntakeWatch, runnerMailReader,
+  MARKETING_WATCH_RULES, runnerIntakeWatch, runnerMailReader,
 } from "./intake-watch";
 export { runnerIntakeSeats } from "./intake-seats";
 export { runnerPositioningResearch } from "./positioning-seat";

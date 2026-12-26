@@ -14,13 +14,19 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
 import {
-  marketingCloseStep, marketingReopenStep, marketingStartJobStep,
+  marketingCloseStep, marketingLogIn, marketingReopenStep,
+  marketingStartJobStep,
   type MarketingJobEnv, type MarketingStepKey,
 } from "./job";
 import {
   marketingDoneAdjustment,
 } from "./job-launch";
-import { marketingBuildTalk, type MarketingBuildMove } from "./talks-s";
+import {
+  marketingBuildRef, marketingBuildUnproven,
+} from "./build-new";
+import {
+  marketingBuildTalk, marketingBuildTalkId, type MarketingBuildMove,
+} from "./talks-s";
 
 const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
 /** Who makes a build and who reviews it, from the roster. */
@@ -130,11 +136,21 @@ async function makeStarted(env: MarketingJobEnv, k: K,
 
 /** The talk of this round's check (the closed loop). */
 async function told(env: MarketingJobEnv, k: K,
-  move: MarketingBuildMove, words: string): A {
+  move: MarketingBuildMove, words: string, handed?: string): A {
   const r = await marketingBuildTalk(env.store, { ...k, now: env.now(),
-    maker: MARKETING_BUILD_MAKER, reviewer: MARKETING_BUILD_REVIEWER },
-  move, words);
+    maker: MARKETING_BUILD_MAKER, reviewer: MARKETING_BUILD_REVIEWER,
+    handed }, move, words);
   return r.ok ? marketingOk() : marketingRefuse(r.code, r.message);
+}
+
+/** The hash of the build handed over, kept beside the verdict. */
+async function judged(env: MarketingJobEnv, k: K, by: MarketingJobBy,
+  handed: string, verdict: string): A {
+  const r = await env.store.transaction(k.client, (tx) =>
+    marketingLogIn(tx, env.now, { client: k.client, job: k.job, by,
+      kind: "adjustment", ref: marketingBuildRef(handed),
+      what: `Round ${k.round}: ${verdict} on this build` }));
+  return r.ok ? marketingOk() : r;
 }
 
 /** The reviewer's step of a round: started, or opened again after a
@@ -155,10 +171,13 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
  * the round is done with the change (`made`) on record, and the build
  * goes back to the client. Otherwise the round stays open and a talk
  * with the maker opens: the reviewer's later pass confirms it, a new
- * ask reopens it. */
+ * ask reopens it. `handed` is the hash of the build the code handed the
+ * reviewer. After a ruling against, a pass of an unchanged build closes
+ * nothing: `held` says why, and the account manager is told. */
 export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
   k: K, by: MarketingJobBy, verdict: "approved" | "changes-asked",
-  words: string, made = words): A<{ backToClient: boolean }> {
+  words: string, made = words, handed?: string):
+  A<{ backToClient: boolean; held?: string }> {
   if (by.kind !== "agent" || by.id !== MARKETING_BUILD_REVIEWER) {
     return marketingRefuse("not-the-reviewer",
       `only the ${MARKETING_BUILD_REVIEWER} reviews the change`);
@@ -168,6 +187,17 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
     return marketingRefuse("no-words",
       "give the verdict in your own words: what you saw, what to change");
   }
+  const held = verdict !== "approved" ? null
+    : await marketingBuildUnproven(env.store, k.client, k.job,
+      marketingBuildTalkId(k.client, k.job, k.round), handed);
+  if (handed !== undefined) {
+    const j = await judged(env, k, by, handed, verdict);
+    if (!j.ok) return j;
+  }
+  if (held !== null) {
+    const t = await told(env, k, "passed", words, handed);
+    return t.ok ? marketingOk({ backToClient: false, held }) : t;
+  }
   const closed = await marketingCloseStep(env,
     key(k, "review", MARKETING_BUILD_REVIEWER), by, verdict);
   if (!closed.ok) return closed;
@@ -175,7 +205,7 @@ export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
     const t = await told(env, k, "asked", words);
     return t.ok ? marketingOk({ backToClient: false }) : t;
   }
-  const t = await told(env, k, "passed", words);
+  const t = await told(env, k, "passed", words, handed);
   if (!t.ok) return t;
   const done = await marketingDoneAdjustment(env, by,
     { client: k.client, jobNumber: k.job, round: k.round }, made);

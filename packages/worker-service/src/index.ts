@@ -76,6 +76,7 @@ export { scriptWindow, SCRIPT_DAYS } from "./social-script";
 export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";
+export { claudeWatchAfter, watchAfterHook } from "./watch-after-hook";
 export { claudeSeatDrafter } from "./support-draft";
 export {
   recordClientAct as recordSearchAct,
