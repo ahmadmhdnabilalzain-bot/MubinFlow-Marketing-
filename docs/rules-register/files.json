@@ -43097,32 +43097,6 @@
    ]
   },
   {
-   "id": "packages/worker-service/src/order-held.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a row that outlived its answer is a new hold, never the ",
-    "old one"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/order-held-handup.test.ts"
-   ]
-  },
-  {
-   "id": "packages/worker-service/src/order-held.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a row that outlived its answer is a new hold, never the ",
-    "old one"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/worker-service/tests/order-held-handup.test.ts"
-   ]
-  },
-  {
    "id": "packages/worker-service/src/order-holding.ts",
    "rules": 1,
    "kinds": "all",
