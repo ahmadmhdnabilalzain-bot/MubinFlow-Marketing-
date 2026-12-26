@@ -95,4 +95,28 @@ describe("the brief the agents write is found, and payment is asked", () => {
       }
       await w.h.close();
     }, 120_000);
+
+  it("the same service bought again: its own yes, both briefs stand",
+    async () => {
+      const { w, client, order } = await orderedBy("organic-social");
+      await walkBrief(w, client);
+      await approveWaiting(w, client);
+      expect((await askPay(w, client, order)).ok).toBe(true);
+      const two = await w.s.flow.choose(client, "standard",
+        { start: "2027-02-01", days: 30 }, "organic-social");
+      if (!two.ok) throw new Error(two.message);
+      await w.s.book.saveOrder({ ...two.order, package: 1 });
+      expect((await askPay(w, client, two.order.id)).ok).toBe(false);
+      await signedChat(w, client, two.order.id, "organic-social");
+      await walkBrief(w, client);
+      await approveWaiting(w, client);
+      const asked = await askPay(w, client, two.order.id);
+      expect(asked.ok, JSON.stringify(asked)).toBe(true);
+      for (const id of [order, two.order.id]) {
+        expect((await w.s.book.order(client, id))?.briefYes).toBeDefined();
+        expect(await storeBriefConfirmed(w.h.ports.store)(client, { id }))
+          .toBe(true);
+      }
+      await w.h.close();
+    }, 120_000);
 });

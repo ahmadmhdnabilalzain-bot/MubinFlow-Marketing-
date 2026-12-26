@@ -155,7 +155,6 @@ export type SocialRecord = { step: string; since: string;
     /** The earliest day a video may be placed (4xa). */
     videoFrom: string };
   /** When the client was asked who buys (4zd). */
-  buyerAsked?: string;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
   /** When the last post was approved, by the client or by silence. */
   allApprovedAt?: string;
@@ -218,7 +217,6 @@ export interface SocialOrderPorts {
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
-  buyerGaps?(client: string, order: string): Promise<string[]>;
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):

@@ -43729,7 +43729,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/social-buyer-wait.test.ts",
     "packages/worker-service/tests/social-month-kit.ts"
    ]
   },

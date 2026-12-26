@@ -11,6 +11,7 @@ import { FORM } from "./ads-drive";
 import {
   marketingIntakeChat, marketingMeter,
   marketingOrchestrator, type MarketingPorts,
+  marketingFixture,
 } from "../../packages/marketing/src/marketing";
 import {
   MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
@@ -24,7 +25,9 @@ import { marketingApproveDocument } from
 import { POSITIONING, wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 import { spendGates } from "../../packages/worker-service/src";
-import type { World } from "./world";
+import { storeBriefConfirmed } from "../../packages/signup/src";
+import { handInAdFiles } from "./ad-files";
+import { openAsApp, type World } from "./world";
 
 /** The odd word of a field: nothing else says it. */
 export const odd = (field: string) => `zq${field.toLowerCase()}zq`;
@@ -33,28 +36,29 @@ export const odd = (field: string) => `zq${field.toLowerCase()}zq`;
 const SITE = "flourandfig.ae";
 
 /** What the client answers, line by line, in the words they say it. */
-export const answersOf = (s: MarketingIntakeService) => allOf(s, [])
-  .map((f) => f.field === "site"
-    ? { field: "site", value: s === "website" ? "none" : SITE }
+export const answersOf = (s: MarketingIntakeService, site = SITE) =>
+  allOf(s, []).map((f) => f.field === "site"
+    ? { field: "site", value: s === "website" ? "none" : site }
     : ["motion", "testimonials", "notReady"].includes(f.field) ? f
       : { field: f.field,
         value: inFull(s, f.field, `We say ${odd(f.field)} here`) });
 
 /** Their messages after the first: the whole list, then the close. */
-const wordsOf = (s: MarketingIntakeService) => ["We bake cakes.",
-  `Calm music, like @flourandfig. ${answersOf(s)
+const wordsOf = (s: MarketingIntakeService, site: string) => [
+  "We bake cakes.", `Calm music, like @flourandfig. ${answersOf(s, site)
     .map((f) => f.value).join(". ")}`, "Nothing else."];
 
 /** The order's form as the client answers it in the chat. */
-const FORMS: Partial<Record<MarketingIntakeService,
-  Record<string, unknown>>> = {
+// read when asked: ads-drive and this file import each other
+const formsOf = (): Partial<Record<MarketingIntakeService,
+  Record<string, unknown>>> => ({
   "organic-social": { platforms: [{ platform: "instagram",
     handle: "flourandfig" }], goal: "enquiries", package: 1,
     languages: ["en"] },
   "search-optimisation": { site: SITE, sector: "food", areas: ["dubai"],
     goals: ["calls"], languages: ["en"] },
   "paid-social": { ...FORM, tier: "start" },
-};
+});
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 
@@ -63,19 +67,19 @@ const BRAND = { kind: "existing", confirmedByClient: true,
   colours: [{ hex: "0E3A53", from: "client-upload" }],
   fonts: [], tone: [] };
 
-function turnsOf(s: MarketingIntakeService) {
+function turnsOf(s: MarketingIntakeService, site: string) {
   const list = ["a short list"];
   return [{ say: "What do you do?" },
     { say: "Anything more?", sector: SECTOR, social: { material: ["shop"],
       music: "calm", voiceover: "none", nothingElse: true } },
     { say: "We deliver: a short list. Shall I send it?",
-      floor: answersOf(s), sector: SECTOR,
+      floor: answersOf(s, site), sector: SECTOR,
       brief: [{ heading: "The business", text: "A home bakery." }],
       deliverables: list, ready: true,
       benchmarks: [{ handle: "@flourandfig", platform: "instagram",
         like: "warm close photos" }],
       assets: { copy: false, photos: true, logo: true },
-      ...(FORMS[s] ? { orderForm: FORMS[s] } : {}),
+      ...(formsOf()[s] ? { orderForm: formsOf()[s] } : {}),
       positioning: { ...POSITIONING, notYet: [{
         say: `We say ${odd("notReady")}`, source: "client:notReady" }] },
       // they have a logo (no website is paid without one)
@@ -86,8 +90,12 @@ function turnsOf(s: MarketingIntakeService) {
 
 /** The client answers, says yes and the intake is handed over. */
 export async function signedChat(w: World, client: string, order: string,
-  service: MarketingIntakeService) {
-  const turns = turnsOf(service);
+  service: MarketingIntakeService, site = SITE,
+  o: { social?: object; heard?: { ok: boolean }[];
+    orderForm?: object } = {}) {
+  const turns = turnsOf(service, site);
+  if (o.social) Object.assign(turns[1]!, { social: o.social });
+  if (o.orderForm) Object.assign(turns[2]!, { orderForm: o.orderForm });
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: opening(async () => wholeTurn(turns[Math.min(n++,
@@ -96,17 +104,22 @@ export async function signedChat(w: World, client: string, order: string,
     social: socialChatPort(socialFormRecords(w.h)!),
     forms: chatFormsPort(w.h) });
   const ref = service === "website" ? client : `${client}/${service}`;
-  const st = await chat.start({ client, order, service });
-  if (!st.ok) throw new Error(st.message);
-  for (const words of wordsOf(service)) {
-    const said = await chat.reply(ref, words);
-    if (!said.ok) throw new Error(said.message);
+  // a journey that has already talked in the chat goes on from there
+  const held = await chat.state(ref);
+  if (!held.ok || held.record.order !== order) {
+    const st = await chat.start({ client, order, service });
+    if (!st.ok) throw new Error(st.message);
+    for (const words of wordsOf(service, site)) {
+      const said = await chat.reply(ref, words);
+      o.heard?.push(said);
+      if (!said.ok) throw new Error(said.message);
+    }
   }
   const yes = await chat.approve(ref);
   if (!yes.ok) {
-    const held = await chat.state(ref);
-    throw new Error(`${yes.message} ${held.ok
-      ? held.record.notice ?? "" : ""}`);
+    const after = await chat.state(ref);
+    throw new Error(`${yes.message} ${after.ok
+      ? after.record.notice ?? "" : ""}`);
   }
   const hand = await chat.handOver(ref);
   if (!hand.ok) throw new Error(hand.message);
@@ -179,3 +192,30 @@ export async function clientYes(w: World, client: string,
       signer: { userId: "u-1", name: "Noor", role: "client-owner" } }));
   if (!r.ok) throw new Error(r.message);
 }
+
+/** A signed-up client's whole road to the link, as the door wants it: a
+ * profile, the files an ads order starts from, the chat's list, the yes,
+ * the brief signed and approved. Nothing is loosened for a test. */
+export async function saidYes(w: World, client: string,
+  order: { id: string; service?: string | undefined }, site?: string) {
+  const signed = storeBriefConfirmed(w.h.ports.store);
+  if (await signed(client, order)) return;
+  const service = (order.service ?? "website") as MarketingIntakeService;
+  const opened = await w.h.ports.store.get(client, "switch", client);
+  if (!opened.ok) await openAsApp(w, client);
+  await w.h.ports.store.create(client, "content-choice",
+    { ...marketingFixture("content-choice"), client } as never);
+  if (service === "paid-social") await handInAdFiles(w, client, ["meta"]);
+  if (!(await w.s.book.order(client, order.id))?.briefYes) {
+    await signedChat(w, client, order.id, service, site);
+  }
+  await walkBrief(w, client);
+  const briefs = await w.h.ports.store.list(client, "document",
+    (d) => d.envelope.artifact === "client-brief"
+      && d.envelope.status === "signed-off" && !d.envelope.clientApproval);
+  if (!briefs.ok) throw new Error(briefs.message);
+  for (const r of briefs.records) {
+    await clientYes(w, client, r.record.envelope.version);
+  }
+}
+
