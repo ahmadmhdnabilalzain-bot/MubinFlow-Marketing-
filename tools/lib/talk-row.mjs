@@ -12,6 +12,9 @@ import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
 const INSIDE = new Set(['docs', 'talks', 'arabic-talk', 'people']);
 
+/** No job can be known: never a folder's name. */
+export const NO_JOB = 'job unknown';
+
 /** The job of a talk's home: { dir, order }. The folder holding the order,
  * else the job folder itself, whose rows go to held.json. */
 function jobOf({ file, job }) {
@@ -22,10 +25,10 @@ function jobOf({ file, job }) {
     if (!fs.existsSync(order)) continue;
     const got = JSON.parse(fs.readFileSync(order, 'utf8'));
     const number = job ?? got.jobNumber;
-    return { dir: at, order: number ?? got.orderId ?? path.basename(at),
+    return { dir: at, order: number ?? got.orderId ?? NO_JOB,
       guessed: !number };
   }
-  return { dir: own, order: job ?? path.basename(own), guessed: !job };
+  return { dir: own, order: job ?? NO_JOB, guessed: !job };
 }
 
 // a road that keys its rows by piece says how: two pieces' talks share ids
@@ -34,12 +37,13 @@ const matterOf = (home, talk) => home.key?.(talk.id) ?? talk.id;
 function rowsAt(home) {
   if (home.on) {
     return { on: home.on,
-      order: home.job ?? home.on.jobNumber ?? home.on.orderId };
+      order: home.job ?? home.on.jobNumber ?? home.on.orderId
+        ?? NO_JOB };
   }
   if (home.dir) {
-    return { dir: home.dir, order: home.job ?? path.basename(home.dir) };
+    return { dir: home.dir, order: home.job ?? NO_JOB };
   }
-  if (home.rows) return { file: home.rows, order: home.job };
+  if (home.rows) return { file: home.rows, order: home.job ?? NO_JOB };
   return jobOf(home);
 }
 

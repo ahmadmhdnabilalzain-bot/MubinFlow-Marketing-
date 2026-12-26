@@ -67,7 +67,8 @@ export function fileHeldIn(dir, row) {
   const order = path.join(dir, 'order.json');
   if (fs.existsSync(order)) return fileHeld(order, row);
   const file = path.join(dir, 'held.json');
-  const rows = added(heldList(file) ?? [], row);
+  // the filer's job names a broken list's row: none is guessed
+  const rows = added(heldList(file, row.order) ?? [], row);
   if (!rows) return;
   const next = rows;
   fs.mkdirSync(dir, { recursive: true });
