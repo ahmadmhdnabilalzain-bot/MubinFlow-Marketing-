@@ -62,20 +62,21 @@ function withReason(dir, matter, order, row, talks, reason) {
  * matter. Where what is true has changed, the row says it now, keeps what
  * it said before in `history` and takes a new time: news to the alarm. */
 export function tellHeld(dir, matter, why, order,
-  seat = 'quality-reviewer', talks) {
+  seat = 'quality-reviewer', talks, more = {}) {
   const door = doorRow(dir, matter, order);
   if (door) return withReason(dir, matter, order, door, talks, why);
   const file = fileIn(dir, 'held.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  return withFile(file, () => fileRow(file, { matter, why, order, seat }));
+  return withFile(file,
+    () => fileRow(file, { matter, why, order, seat, more }));
 }
 
 /** The work's own row in `file`, read and written under its lock. */
-function fileRow(file, { matter, why, order, seat }) {
+function fileRow(file, { matter, why, order, seat, more }) {
   const rows = heldList(file, order) ?? [];
   const had = rows.find((r) => r.matter === matter);
-  const now = heldRow({ order, matter, seat, why,
-    at: new Date().toISOString() });
+  const now = { ...heldRow({ order, matter, seat, why,
+    at: new Date().toISOString() }), ...more };
   if (had && had.why === now.why && had.seat === seat) return had;
   const row = had ? { ...had, ...now, history: [...had.history ?? [],
     { why: had.why, at: had.at }] } : now;

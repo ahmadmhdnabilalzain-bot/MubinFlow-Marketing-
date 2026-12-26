@@ -74,7 +74,8 @@ export function fileHeldIn(dir, row) {
   const file = path.join(dir, 'held.json');
   fs.mkdirSync(dir, { recursive: true });
   withFile(file, () => {
-    const rows = added(heldList(file) ?? [], row);
+    // the filer's job names a broken list's row: none is guessed
+    const rows = added(heldList(file, row.order) ?? [], row);
     if (rows) writeList(file, rows);
   });
 }

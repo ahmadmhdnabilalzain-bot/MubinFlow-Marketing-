@@ -133,14 +133,14 @@ const SAY_TASK = 'You wrote the module again after the review below. Say '
 
 /** The developer's own answer where the module came with none: the
  * second ask, and silence again stops the run. */
-async function wordsOf({ ctx, deps, models }, faults, made) {
+async function wordsOf({ ctx, deps, models, silence }, faults, made) {
   const said = await asked(ctx, deps, 'web-developer', models.draft,
     ['live-3d-scene'], `${SAY_TASK}\n\n${faults.join('\n')}\n\n${
       made.code}`);
   const words = String(jsonOf(said.text, 'the answer').words ?? '').trim();
-  if (!words) throw new Error('talk: web-developer gave no words, asked '
-    + 'twice');
-  return words;
+  if (words) return words;
+  await silence('web-developer');
+  throw new Error('talk: web-developer gave no words, asked twice');
 }
 
 /** The reviewer's own yes or no on the module written after a ruling. */
@@ -171,6 +171,14 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
 async function moduleTalk(run, first, kept) {
   const { ctx, deps, models } = run;
   const box = { now: first };
+  const base = `${ctx.jobNumber}/module/${first.id}`;
+  // its silence is filed as the engine files one: told, and asked again
+  run = { ...run, silence: async (who) => {
+    latestTalk(kept.talks, base).turns.push({ by: who, kind: 'event',
+      text: `${who} gave no confirmation.`, at: new Date().toISOString(),
+      refusal: true, silent: true });
+    await kept.save();
+  } };
   let faults = [];
   const look = async () => {
     const seen = await reviewFaults(ctx, deps, box.now, models);
@@ -183,7 +191,7 @@ async function moduleTalk(run, first, kept) {
     step: 'website-interaction-module', door: deps.ask ?? claudeAsk }),
   onModule(run, box, () => faults, kept.save));
   const spec = {
-    base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
+    base, channel: 'module-review',
     opener: 'quality-reviewer', answerer: 'web-developer',
     about: `A module was handed over for: ${first.need.what}`,
     event: 'opener', look, save: kept.save,

@@ -7,6 +7,7 @@ import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
+import { NO_JOB, jobName } from './job-name.mjs';
 import { homeOf } from './talk-home.mjs';
 import { afterTalk, joinRows } from './held-join.mjs';
 import { held } from './talk-ruling.mjs';
@@ -26,10 +27,10 @@ function jobOf({ file, job }) {
     if (!fs.existsSync(order)) continue;
     const got = JSON.parse(fs.readFileSync(order, 'utf8'));
     const number = job ?? got.jobNumber;
-    return { dir: at, order: number ?? got.orderId ?? path.basename(at),
+    return { dir: at, order: number ?? got.orderId ?? jobName(at),
       guessed: !number };
   }
-  return { dir: own, order: job ?? path.basename(own), guessed: !job };
+  return { dir: own, order: job ?? jobName(own), guessed: !job };
 }
 
 // a road that keys its rows by piece says how: two pieces' talks share ids
@@ -38,12 +39,14 @@ const matterOf = (home, talk) => home.key?.(talk.id) ?? talk.id;
 function rowsAt(home) {
   if (home.on) {
     return { on: home.on,
-      order: home.job ?? home.on.jobNumber ?? home.on.orderId };
+      order: home.job ?? home.on.jobNumber ?? home.on.orderId
+        ?? NO_JOB };
   }
   if (home.dir) {
-    return { dir: home.dir, order: home.job ?? path.basename(home.dir) };
+    return { dir: home.dir, order: home.job ?? jobName(home.dir) };
   }
-  if (home.rows) return { file: home.rows, order: home.job };
+  if (home.rows) return { file: home.rows,
+      order: home.job ?? jobName(path.dirname(home.rows)) };
   return jobOf(home);
 }
 
