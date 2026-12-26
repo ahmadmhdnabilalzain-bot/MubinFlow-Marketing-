@@ -31727,9 +31727,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3203",
+   "id": "org/knowledge-map.json:3207",
    "file": "org/knowledge-map.json",
-   "line": 3203,
+   "line": 3207,
    "words": [
     "\"why\": \"what each message between agents must hold: the ",
     "door reads it\""
@@ -31742,27 +31742,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3215",
+   "id": "org/knowledge-map.json:3219",
    "file": "org/knowledge-map.json",
-   "line": 3215,
+   "line": 3219,
    "words": [
     "\"why\": \"what each talk channel must hand over: data a gate ",
     "reads\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3395",
-   "file": "org/knowledge-map.json",
-   "line": 3395,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31805,6 +31790,21 @@
    "id": "org/knowledge-map.json:3407",
    "file": "org/knowledge-map.json",
    "line": 3407,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3411",
+   "file": "org/knowledge-map.json",
+   "line": 3411,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""

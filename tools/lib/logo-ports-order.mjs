@@ -2,6 +2,7 @@
 // the route writer through the five-step loop, the approval and reader
 // seats, and the symbol road's picture and judge. Every call is metered
 // in the order's job folder; while a hold stands they refuse.
+import { atHome } from './talk-home.mjs';
 import './logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -108,6 +109,7 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   const ask = orderAsk(call, orderFile);
   const at = path.join(dir, 'brief-talks.json');
   const { talks, save } = talksAt(at);
+  atHome(talks, { file: at, job });
   fs.mkdirSync(jobDir, { recursive: true });
   return () => writeBrief({ id: `${job}:logo-brief`, facts, job, agents: AGENTS,
     talks, save,
