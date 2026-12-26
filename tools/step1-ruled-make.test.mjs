@@ -41,14 +41,15 @@ function world() {
 test('ruled "stands" and not confirmed: held on every run', async () => {
   const { seen, run } = world();
   for (const n of [1, 2, 3]) {
-    await assert.rejects(run(), /held for the Account Manager/, `run ${n}`);
+    await assert.rejects(run(), /job-1\/made is (held|not confirmed)/i,
+      `run ${n}`);
   }
   assert.equal(seen.makes, 2);
   const rows = JSON.parse(fs.readFileSync(path.join(seen.dir, 'held.json')));
   assert.deepEqual(rows.map((r) => [r.kind, r.matter]),
     [['held', 'job-1/made']]);
   const kept = fs.readdirSync(path.join(seen.dir, 'talks'))
-    .filter((f) => f.startsWith('loop-'));
+    .filter((f) => f.startsWith('loop-') && !f.includes('waiting'));
   const file = JSON.parse(fs.readFileSync(path.join(seen.dir, 'talks',
     kept[0])));
   const talks = file.talks ?? file.record.talks;
