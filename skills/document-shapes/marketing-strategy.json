@@ -1119,55 +1119,13 @@
           "contributionPerSale": {
             "anyOf": [
               {"$ref": "#/$defs/__schema21"},
-              {"$ref": "#/$defs/__schema39"},
-              {
-                "type": "object",
-                "properties": {
-                  "assumed": {"$ref": "#/$defs/__schema21"},
-                  "basis": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 300
-                  },
-                  "source": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 200
-                  },
-                  "date": {"$ref": "#/$defs/__schema2"}
-                },
-                "required": ["assumed", "basis", "source", "date"],
-                "additionalProperties": false
-              }
+              {"$ref": "#/$defs/__schema39"}
             ]
           },
           "firstSaleContribution": {
             "anyOf": [
               {"$ref": "#/$defs/__schema21"},
-              {"$ref": "#/$defs/__schema39"},
-              {
-                "type": "object",
-                "properties": {
-                  "assumed": {"$ref": "#/$defs/__schema21"},
-                  "basis": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 300
-                  },
-                  "source": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 200
-                  },
-                  "date": {"$ref": "#/$defs/__schema2"}
-                },
-                "required": ["assumed", "basis", "source", "date"],
-                "additionalProperties": false
-              }
+              {"$ref": "#/$defs/__schema39"}
             ]
           },
           "breakEvenReturnOnAdSpend": {

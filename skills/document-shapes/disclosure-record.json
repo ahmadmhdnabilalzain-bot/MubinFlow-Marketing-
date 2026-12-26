@@ -791,7 +791,7 @@
           },
           "howKnown": {
             "type": "string",
-            "enum": ["read in file", "read on page", "assumed"]
+            "enum": ["read in file", "read on page", "asked"]
           }
         },
         "required": [

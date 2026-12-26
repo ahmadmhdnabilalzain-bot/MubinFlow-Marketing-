@@ -1886,9 +1886,9 @@
  {"dir":"templates","files":[
   {"file":
    "disclosure-record.md",
-   "hash":"h62af09d4f6",
+   "hash":"h23d39dd4ec",
    "tags":[
-   "record","date","read","client","page","version","file","line"
+   "record","date","read","client","file","page","version","line"
   ],"sections":[
    [1,1,"Template: disclosure record"]
   ]},
