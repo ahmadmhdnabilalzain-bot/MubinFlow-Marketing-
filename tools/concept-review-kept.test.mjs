@@ -30,3 +30,30 @@ test('a stopped run buys no second review of one version', async () => {
   assert.equal(again.code, 0, again.out);
   assert.deepEqual(asks.seen.slice(paid).map((t) => t.slice(0, 60)), []);
 });
+
+test('a stopped run of any order takes up its approved review: nothing '
+  + 'is judged again', async () => {
+  const w = await prepare('rv-taken-up');
+  const order = JSON.parse(fs.readFileSync(w.file, 'utf8'));
+  order.freshEyes = { sector: ['software'], offer: ['system'] };
+  const before = `${JSON.stringify(order, null, 2)}\n`;
+  fs.writeFileSync(w.file, before);
+  const kept = await keptOf();
+  const one = versioned(good(w, kept));
+  const fine = JSON.stringify(Object.fromEntries(kept.slice(0, 5).map((c) =>
+    [c.id, { sector: 'Software', offer: 'business systems' }])));
+  const asks = scriptedAsk(['approved', 'approved']);
+  const read = [];
+  const ask = (q) => {
+    if (!/^Below are the first screens/.test(q.task)) return asks.ask(q);
+    read.push(q.task);
+    return Promise.resolve({ text: fine, costUsd: 0.01, model: 'x' });
+  };
+  const first = await make(w, {}, inOrder(submit(one)), ask);
+  assert.equal(first.code, 0, first.out);
+  fs.writeFileSync(w.file, before);
+  const paid = [read.length, asks.seen.length];
+  const again = await make(w, {}, inOrder(submit(one)), ask);
+  assert.equal(again.code, 0, again.out);
+  assert.deepEqual([read.length, asks.seen.length], paid);
+});

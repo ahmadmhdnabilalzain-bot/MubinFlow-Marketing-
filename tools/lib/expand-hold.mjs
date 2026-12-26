@@ -45,6 +45,20 @@ export function spendLift(order, runsDir, version, cfg = loopConfig(),
     ownerLift: lift, docVersion: version, reviews }, null, 1));
 }
 
+/** Keeps the reviews read so far for a run that stops; a lift spent on
+ * this version stays on the record. */
+export function keepReviews(runsDir, version, reviews) {
+  const file = path.join(runsDir, LOOP_FILE);
+  let was = {};
+  try { was = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
+  fs.mkdirSync(runsDir, { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({
+    ...(was.docVersion === version ? { ownerLift: was.ownerLift } : {}),
+    docVersion: version, reviews }, null, 1));
+}
+
 /** The reviews already paid for up to this version of the document.
  * `reviews`: [{ text, abs, costUsd }]; `of`: the version the last one
  * read; `sentBack`: it asked for changes on this very version, so the
