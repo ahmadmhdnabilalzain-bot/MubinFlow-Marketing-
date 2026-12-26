@@ -2,6 +2,7 @@
 // arrives, by a print of the whole request: a run whose save is refused
 // (the order moved) reads it back, and nothing is bought twice. Gone once
 // the run has saved. A silent or broken answer is never kept.
+import { keptPaid } from './needed-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,9 +15,10 @@ const fileOf = (dir, asked) => path.join(dir, 'paid-answers', `${
 /** The answer to `asked`: the one kept, else `call()`'s. */
 export async function paid(c, asked, call) {
   const file = fileOf(c.dir, asked);
-  if (fs.existsSync(file)) {
+  const had = keptPaid(file, 'kept answer', { dir: c.dir });
+  if (had !== null) {
     c.used.add(file);
-    return fs.readFileSync(file, 'utf8');
+    return had.toString('utf8');
   }
   const got = await call();
   if (objectOf(got).value || saidWords(got)) {

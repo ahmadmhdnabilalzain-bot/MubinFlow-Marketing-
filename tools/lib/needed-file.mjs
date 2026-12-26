@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fileHeld, fileHeldIn, rowGone, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
+import { jobName } from './job-name.mjs';
 import { parseJson } from './own-record.mjs';
 
 const MATTER = 'unreadable-files';
@@ -134,5 +135,40 @@ export function keptOrWait(file, what) {
   } catch (e) {
     throw Object.assign(new Error(`${e.message}: put it back; the film `
       + 'waits until then'), { unprepared: true });
+  }
+}
+
+/** The one look at a kept paid result before anything is bought: only a
+ * file that is not there is absent (null). Any other fault is thrown, with
+ * one row on `at` ({ order } file or job { dir }) until the file reads. */
+export function keptPaid(file, what, at, read = (bytes) => bytes) {
+  try {
+    const bytes = keptBytes(file, what);
+    const got = bytes === null ? null : read(bytes);
+    keptRow(at, file, []);
+    return got;
+  } catch (e) {
+    const said = e.message.startsWith('unreadable: ') ? e.message
+      : `unreadable: the ${what} ${file} cannot be read (${e.message})`;
+    keptRow(at, file, [`${said}: put it back or mend it; nothing is bought `
+      + 'until then']);
+    throw Object.assign(new Error(said, { cause: e }),
+      { unreadable: true, unprepared: true });
+  }
+}
+
+/** keptPaid() for a record kept as JSON. */
+export const keptJson = (file, what, at) => keptPaid(file, what, at,
+  (bytes) => parseJson(bytes.toString('utf8')));
+
+function keptRow(at, file, faults) {
+  if (!at) return;
+  const dir = at.dir ?? path.dirname(at.order);
+  const matter = `kept:${path.basename(file)}`;
+  try {
+    if (at.order) holdFor(at.order, jobName(dir), faults, matter);
+    else holdIn(dir, jobName(dir), faults, matter);
+  } catch {
+    // a folder nobody may write in takes no row: the fault is still thrown
   }
 }

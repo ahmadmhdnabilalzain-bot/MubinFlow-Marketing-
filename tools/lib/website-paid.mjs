@@ -7,6 +7,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { keptJson, keptPaid } from './needed-file.mjs';
 import { dirOf } from './make-util.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(JSON.stringify(v))
@@ -24,12 +25,12 @@ function store(orderFile, step) {
   // found when used: a refusal before any call needs no order file
   const folder = () => path.join(dirOf(orderFile), 'paid', step);
   const at = (key, ext) => path.join(folder(), `${key}.${ext}`);
+  const row = orderFile && { order: orderFile };
   return {
     read(key) {
-      return fs.existsSync(at(key, 'json'))
-        ? JSON.parse(fs.readFileSync(at(key, 'json'), 'utf8')) : null;
+      return keptJson(at(key, 'json'), 'kept paid answer', row);
     },
-    bytes: (key) => fs.readFileSync(at(key, 'bin')),
+    bytes: (key) => keptPaid(at(key, 'bin'), 'kept paid picture', row),
     /** The record is written last: a half-written entry is not read. */
     write(key, value, bytes) {
       fs.mkdirSync(folder(), { recursive: true });
@@ -112,7 +113,8 @@ export async function paidOnce(orderFile, step, make) {
     return r;
   } catch (e) {
     // our own refusal of an answer: the next run asks for a new one
-    if (!e?.[SEAM]) kept.clear();
+    // a kept answer that cannot be read is bought once: it stays
+    if (!e?.[SEAM] && !e?.unreadable) kept.clear();
     throw e;
   }
 }

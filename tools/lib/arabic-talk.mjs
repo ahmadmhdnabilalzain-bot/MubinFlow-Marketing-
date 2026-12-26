@@ -2,6 +2,7 @@
 // of Arabic reads what an agent or its gate made of it, the Arabic seat
 // answers what is open, and the manager above both rules after three
 // rounds. No work goes on while the talk is not confirmed.
+import { keptJson } from './needed-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -172,8 +173,7 @@ export const writerGate = (gate, opts) => async (sent, ...rest) => {
   const held = placed(where, sent);
   const file = path.join(dir, `talk-arabic-gate-${shaOf([writer, sent])}`
     + '.json');
-  let kept = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  let kept = keptJson(file, 'kept Arabic talk', { dir });
   if (!kept) {
     const r = await gate(sent, ...rest);
     if (r.approved && (!changes || changed(sent, r).length === 0)) {
