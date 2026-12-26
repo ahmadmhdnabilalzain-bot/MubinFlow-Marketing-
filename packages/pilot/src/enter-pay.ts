@@ -5,7 +5,9 @@ import { marketingPeriodOf } from "@payroll/contract";
 import {
   marketingMoneyToFils,
 } from "@payroll/engine/marketing";
-import { marketingRecordPlanPayment } from "@payroll/marketing/marketing";
+import {
+  marketingRecordPaidBudget, marketingRecordPaidYes,
+} from "@payroll/marketing/marketing";
 import type { Decisions } from "./decisions";
 import type { Pilot } from "./host";
 
@@ -34,7 +36,8 @@ export async function pilotPay(p: Pilot, d: Decisions, at: string):
   const event = { id: `practice-${d.period}`, amountFils: fils };
   await store.create(d.client, "signup-payment", { id: event.id,
     client: d.client, order, kind: "paid", amountFils: fils, at });
-  const made = await marketingRecordPlanPayment(store,
+  const made = await marketingRecordPaidBudget(store,
     { client: d.client, order, event, at });
+  await marketingRecordPaidYes(store, { client: d.client, order, at });
   return made.ok ? { ok: true, amountFils: fils } : made;
 }

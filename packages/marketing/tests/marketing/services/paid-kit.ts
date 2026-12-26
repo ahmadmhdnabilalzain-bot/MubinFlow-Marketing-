@@ -2,7 +2,7 @@
 // client's yes to the whole brief and the payment, as in the real flow.
 import { marketingPeriodFrom } from "@payroll/contract";
 import {
-  marketingRecordPlanPayment,
+  marketingRecordPaidBudget,
 } from "../../../src/marketing/services/pay-period";
 
 export const PERIOD = "2026-12-01-31d";
@@ -74,7 +74,7 @@ export async function paidPlan(r: Rig) {
     event.id, client: r.client, order, kind: "paid",
     amountFils: event.amountFils, at });
   if (!paid.ok) throw new Error(paid.message);
-  const made = await marketingRecordPlanPayment(store,
+  const made = await marketingRecordPaidBudget(store,
     { client: r.client, order, event, at });
   if (!made.ok) throw new Error(made.why);
 }

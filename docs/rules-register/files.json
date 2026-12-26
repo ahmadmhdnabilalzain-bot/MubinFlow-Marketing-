@@ -30519,19 +30519,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/pay-period.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* the payment event, never for an order that is not paid, ",
-    "with the"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/services/paid-kit.ts"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/period-at.ts",
    "rules": 1,
    "kinds": "all",
@@ -34568,7 +34555,7 @@
   },
   {
    "id": "packages/pay-stripe/src/index.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// authentication page allows it) and never in an address. ",
@@ -36296,7 +36283,7 @@
   },
   {
    "id": "packages/signup/src/callback.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* no `startedAt` (the first call threw), so it must keep ",

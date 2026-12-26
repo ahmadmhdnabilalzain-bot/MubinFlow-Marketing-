@@ -14,7 +14,9 @@ import {
   openAdsOrder, type AdsPorts, type JobEnv,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
-import { marketingRecordPaidBudget } from "@payroll/marketing/marketing";
+import {
+  marketingRecordPaidBudget, marketingRecordPaidYes,
+} from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { tellReceived } from "./order-received";
@@ -199,6 +201,9 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         + "payment event is on record for this order: nothing is paid" };
       // said at payment, whatever the work does next
       await tellReceived(h, client, order);
+      // paid and said yes to: level 1, before any work is run
+      await marketingRecordPaidYes(h.ports.store,
+        { client, order, at: h.time.iso() });
       let first: string | undefined, again = false;
       const said: string[] = [];
       for (const ev of events) {
