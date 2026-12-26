@@ -339,3 +339,19 @@ for (const [name, next] of [['a full stop', [`${BAD[0]}.`, BAD[1]]],
     assert.equal(b.read().briefArabic, undefined);
   });
 }
+
+const gone = () => {
+  throw Object.assign(new Error('ENOENT'), { code: 'ENOENT',
+    path: 'org/pack.md' });
+};
+for (const m of ['maker', 'read', 'rule']) {
+  test(`a file of ours missing at the ${m}: the row says so`, async () => {
+    const stand = seats({ ruledRoad: true, odd: { [m]: gone } });
+    const b = bench(stand);
+    await assert.rejects(b.run(), /ENOENT/);
+    const [row] = b.rows();
+    assert.match(row.why, /a file of ours is missing: org\/pack\.md/i);
+    assert.equal(row.seat, 'operations-manager');
+    assert.equal(b.rows().length, 1);
+  });
+}
