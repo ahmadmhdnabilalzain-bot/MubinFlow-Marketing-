@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeOrderFile } from './hand-edit.mjs';
+import { NO_JOB } from './job-name.mjs';
 import { heldList, writeList } from './held-list.mjs';
 
 /** The order's own folder and, where there is one, its job's. */
@@ -31,8 +32,11 @@ const rowsIn = (file, job) => {
   return Array.isArray(v) ? v : [];
 };
 /** A row holds the order it names, whichever folder it lies in. */
+// only the order's own folders are read, so a row with no known job there
+// is this order's: the folder holds, number or none
+const unknown = (r) => !r.order || r.order === NO_JOB;
 const isOf = (job) => (r) => r.kind === 'held'
-  && (!job || r.order === job);
+  && (!job || r.order === job || unknown(r));
 
 export function openRows(orderFile, job) {
   return [...(read(orderFile)?.approvals ?? []),

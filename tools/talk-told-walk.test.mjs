@@ -140,7 +140,7 @@ const NO_ORDER = ['held-list.mjs', 'talk-row.mjs'];
 test('by source: who files a row with no job known is named', () => {
   const got = fs.readdirSync(LIB, { recursive: true }).map(String)
     .filter((f) => f.endsWith('.mjs') && !SKIP.test(f))
-    .filter((f) => /\bNO_JOB\b|order: order \?\? 'none'|order: null/
-      .test(read(f))).sort();
+    .filter((f) => /from '\.\/job-name\.mjs'/.test(read(f))
+      && /jobName\(|\?\? NO_JOB/.test(read(f))).sort();
   assert.deepEqual(got, NO_ORDER);
 });

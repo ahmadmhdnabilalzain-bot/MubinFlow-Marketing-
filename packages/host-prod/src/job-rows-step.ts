@@ -70,7 +70,8 @@ async function tell(h: ProdHost, root: string, file: string) {
     if (open.length) return;
     const at = h.time.iso();
     await raise(h, client, `${prefixOf(file)}${at}`, "a held list",
-      `the held list ${file} cannot be read: ${(e as Error).message}`, at);
+      `the held list ${file} cannot be read; this ends when it reads, or `
+      + `when answered: ${(e as Error).message}`, at);
     return;
   }
   for (const { record, version } of open) {

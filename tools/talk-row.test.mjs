@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { openRows } from './lib/held-rows.mjs';
 import { fileTalks, received } from './lib/talk-seat.mjs';
 import { cleared } from './lib/talk-maker.mjs';
 import { LATER, settle, talksAt } from './lib/talks.mjs';
@@ -74,12 +75,33 @@ test('a talk held by silence: its row, though the caller handles it',
     assert.equal(rows(other).length, 1);
   });
 
-test('a job folder with no order keeps the row in held.json', async () => {
-  const dir = job(false);
-  await assert.rejects(silent(dir), /confirmed/);
-  assert.equal(rows(dir)[0].order, path.basename(dir));
-  assert.ok(!fs.existsSync(path.join(dir, 'order.json')));
-});
+/** A folder with no order under a jobs root. */
+function folder(under, name) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-'));
+  const dir = path.join(root, under, name);
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+test('an internal job folder with no order keeps the row under its number',
+  async () => {
+    const dir = folder('internal', 'INT-j1');
+    await assert.rejects(silent(dir), /confirmed/);
+    assert.equal(rows(dir)[0].order, 'INT-j1');
+    assert.ok(!fs.existsSync(path.join(dir, 'order.json')));
+  });
+
+test('any other folder with no order: job unknown, held by the folder',
+  async () => {
+    const dir = folder('clients', 'bakery-J007');
+    await assert.rejects(silent(dir), /confirmed/);
+    assert.equal(rows(dir)[0].order, 'job unknown');
+    const order = path.join(dir, 'order.json');
+    assert.equal(openRows(order, 'C-0001-J001').length, 1);
+    const other = folder('clients', 'other');
+    assert.equal(openRows(path.join(other, 'order.json'), 'job unknown')
+      .length, 0);
+  });
 
 test('a talk filed nowhere is refused aloud, never silently', async () => {
   const talks = [];
