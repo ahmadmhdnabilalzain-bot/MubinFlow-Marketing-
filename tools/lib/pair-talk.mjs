@@ -115,6 +115,8 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   // filed again need no talk, new points are a new one
   const ruled = had?.ruler && !unsettled(had);
   if (ruled && (passed || had.turns.some((x) => x.text === words))) {
+    // a run that died after closing left the row
+    handInRow(had, maker, job);
     return had;
   }
   // a version still found wanting is the judge's no, in its filed words

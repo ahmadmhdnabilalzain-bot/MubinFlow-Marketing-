@@ -187,6 +187,8 @@ export async function mediaTalk({ a, text, returned, say }) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });
     fs.writeFileSync(spent, takeOf(a.media));
   }
+  // a met ruling keeps no row, whichever run met it or died doing so
+  for (const met of talks.filter((t) => t.acted)) rowGone(a.order, met.id);
   holdFor(a, talk, unlifted);
   if (talk?.state === 'confirmed' && !owed(talk) && !unlifted) {
     rowGone(a.order, base);
