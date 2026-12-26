@@ -106,9 +106,10 @@ test('parallel asks are all in flight: a throw leaves each suspect',
 
 test('a run killed after being given the answer: bought anew', () => {
   const script = path.join(dir, 'killed.mjs');
-  fs.writeFileSync(script, `import { claudeAsk } from '${import.meta.dirname}/lib/claude-ask.mjs';
-import { withUsage } from '${import.meta.dirname}/lib/usage.mjs';
-import { command } from '${import.meta.dirname}/lib/paid-answers.mjs';
+  const lib = `${import.meta.dirname}/lib`;
+  fs.writeFileSync(script, `import { claudeAsk } from '${lib}/claude-ask.mjs';
+import { withUsage } from '${lib}/usage.mjs';
+import { command } from '${lib}/paid-answers.mjs';
 await command(async () => {
   await withUsage({ job: 'INT-unread', step: 'kill', role: 'logo-designer',
     service: 'logo-and-identity' }, () => claudeAsk({ model:
