@@ -129,7 +129,8 @@ export function peopleTalks({ job, dir, ask }) {
     if (!ordered(t) || !usedUp(base)) return;
     const why = 'the work is still refused after two takes made on the '
       + `ruling: ${ruledRefusals(dir, base).at(-1).words}`;
-    throw heldError(tellHeld(dir, base, why, job), how(base));
+    throw heldError(tellHeld(dir, base, why, job, undefined, store.talks),
+      how(base));
   };
   /** A take made on the ruling acts it only on the judge's own yes. */
   const judgeRuled = async (due, verdict, version, base) => {
@@ -194,8 +195,8 @@ export function peopleTalks({ job, dir, ask }) {
     unanswered(key, slot, e) {
       const base = idOf(key);
       if (!NO_ANSWER.test(e.message) || !loseRelease(dir, base, slot)) return;
-      throw heldError(tellHeld(dir, base,
-        'released, tried, nothing came back', job), how(base));
+      throw heldError(tellHeld(dir, base, 'released, tried, nothing came back',
+        job, undefined, store.talks), how(base));
     },
     /** A picture no ruling lifts: never to be filed for use. */
     barred: (bytes) => barred(dir, bytes),
@@ -209,8 +210,8 @@ export function peopleTalks({ job, dir, ask }) {
         && !barred(dir, took.bytes) ? took : undefined;
     },
     /** Tells the Account Manager, once, why this work is held. */
-    told: ({ key, why }) => tellHeld(dir, idOf(key), why,
-      job),
+    told: ({ key, why }) => tellHeld(dir, idOf(key), why, job, undefined,
+      store.talks),
     async heard({ key, verdict, bytes, carried, prompt }) {
       const version = hash(bytes);
       const base = idOf(key);

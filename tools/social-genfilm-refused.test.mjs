@@ -232,7 +232,11 @@ test('a replaced shot whose talk is not confirmed holds the film', async () => {
     assert.match(r.got.error ?? '', /not confirmed/, `run ${n}`);
   }
   assert.deepEqual((await film()).bought, []);
-  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'people',
-    'held.json'), 'utf8'));
+  const rows = openRows(path.join(dir, 'order.json'));
   assert.equal(rows.length, 1);
+  const { matter } = rows[0];
+  assert.equal(rows[0].why, `Talk ${matter} is held: talk ${matter}: `
+    + 'quality-reviewer with generation-specialist is answered, not '
+    + 'confirmed (quality-reviewer still asks: I do not have it.). shot s2 is '
+    + 'left out, but its talk is not confirmed.');
 });

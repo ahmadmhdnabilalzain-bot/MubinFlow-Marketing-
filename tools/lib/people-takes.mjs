@@ -4,6 +4,8 @@
 // told once, in `people/held.json`, why the work is held.
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
+import { atHome, fromList } from './talk-home.mjs';
+import { talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -42,12 +44,24 @@ const doorRow = (dir, matter, order) => openRows(
   || r.matter.startsWith(`${matter}#`))
   && r.why.startsWith(`Talk ${r.matter} is held: `));
 
+/** Hands the step's reason to the door through the talk's home: its row
+ * says it after the door's own sentence. */
+function withReason(dir, matter, order, row, talks, reason) {
+  const talk = talks?.find((t) => t.id === row.matter);
+  if (!talk) return row;
+  const own = atHome([talk], { dir, job: order, reason });
+  fromList(own, talk);
+  talkRow(talk);
+  return doorRow(dir, matter, order) ?? row;
+}
+
 /** The row a held work ends on. A held talk has the door's row and no
- * second one; a hold for another reason files its own, once a matter. */
+ * second one, told why; a hold for another reason files its own, once a
+ * matter. */
 export function tellHeld(dir, matter, why, order,
-  seat = 'quality-reviewer') {
+  seat = 'quality-reviewer', talks) {
   const door = doorRow(dir, matter, order);
-  if (door) return door;
+  if (door) return withReason(dir, matter, order, door, talks, why);
   const file = fileIn(dir, 'held.json');
   const rows = rowsIn(file);
   const had = rows.find((r) => r.matter === matter);

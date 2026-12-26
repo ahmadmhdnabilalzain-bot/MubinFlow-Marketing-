@@ -30,7 +30,8 @@ function holdRow({ record, dir, id, job, shots, fault, held }, ruling,
   const why = [held(unmet).message, ruling && `ruled: ${ruling}`,
     `changed: ${JSON.stringify(record.recut)}`, takes].filter(Boolean)
     .join('; ');
-  return heldError(tellHeld(dir, `film-bar/${id}`, why, job, OPENER));
+  return heldError(tellHeld(dir, `film-bar/${id}`, why, job, OPENER,
+    record.talks));
 }
 
 /** One go of the makers at `points`: their words, and `what` they changed

@@ -110,9 +110,13 @@ export async function placeShot(o, { prompt, uploads = [], piece }) {
   let t;
   const takes = [];
   const held = talk.gate(key);
+  // one wording of one hold, on the run that made it and on every rerun
+  const unmet = (words) => `the judge did not confirm the scene; ruled: ${
+    words}`;
   if (held.order && !held.releases && !files.filed?.('place')) {
-    throw heldError(talk.told({ key,
-      why: `the scene is held under a ruling: ${held.order}` }), held.how);
+    const words = talk.ruledOn(key)?.words;
+    throw heldError(talk.told({ key, why: words ? unmet(words)
+      : `the scene is held: ${held.order}` }), held.how);
   }
   const turns = [['place', ''], ['place-again', EMPTY_WORDS],
     ...Array.from({ length: held.releases }, (_, n) =>
@@ -160,8 +164,7 @@ export async function placeShot(o, { prompt, uploads = [], piece }) {
   }
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
-    const why = ruled
-      ? `the judge did not confirm the scene; ruled: ${ruled}`
+    const why = ruled ? unmet(ruled)
       : 'the scene asked with nobody in it still shows people';
     throw heldError(talk.told({ key, why }), held.how);
   }

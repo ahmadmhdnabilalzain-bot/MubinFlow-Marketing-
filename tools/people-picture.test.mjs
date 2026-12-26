@@ -120,8 +120,8 @@ test('a scene of a person with nobody accepted on file is refused',
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
     const sizes = [];
     const door = testDoor(dir, sizes);
-    await assert.rejects(door.make({ prompt: 'a desk', ratio: '4:5' }),
-      /no cast id was given/);
+    await assert.rejects(door.make({ prompt: 'a desk', ratio: '4:5',
+      piece: 'p1 cover' }), /no cast id was given/);
     await assert.rejects(door.edit({ prompt: 'a desk', ratio: '4:5',
         piece: 'p1 cover',
       refs: [], character: 'char-none' }), /no accepted person on file/);

@@ -37,7 +37,11 @@ test('a take the judge still refuses does not act the ruling', async () => {
   const { hear, first, held } = await ruledWork();
   assert.equal(await hear(no), ORDER);
   assert.equal(first().acted, undefined);
-  assert.deepEqual(held(), []);
+  // the talk is ruled and not acted on: the door's one row says so
+  const { id } = first();
+  assert.deepEqual(held().map((r) => r.why), [`Talk ${id} is held: talk ${
+    id}: quality-reviewer with generation-specialist is ruled and not acted `
+    + 'on.']);
 });
 
 test('the judge\'s yes on a new take acts it, in the judge\'s words',
