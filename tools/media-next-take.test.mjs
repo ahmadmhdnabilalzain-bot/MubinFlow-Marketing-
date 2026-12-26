@@ -44,12 +44,18 @@ test('the take made after a late yes is judged', async () => {
     await main(argv, { ask });
     process.exitCode = 0;
   };
-  for (let i = 0; i < 4; i += 1) await run();
+  // a new take for each round until the manager has ruled
+  for (let i = 0; i < 6; i += 1) {
+    at('a.png', `take ${i}`);
+    await run();
+    if (state.asks.some((t) => t.includes('this ruling'))) break;
+  }
+  assert.ok(state.asks.some((t) => t.includes('this ruling')), 'no ruling');
   state.yes = true;
   releaseFile(at('J1-pictures.talks.json'), '', 'clock',
     'J1/pictures/media-review', [], true);
   // the next take is in place by the run that gets the yes
-  at('a.png', 'take two');
+  at('a.png', 'the next take');
   const before = { reviews: state.reviews.length, asks: state.asks.length };
   await run();
   await run();
@@ -58,6 +64,6 @@ test('the take made after a late yes is judged', async () => {
   // and the one who refused is asked whether it meets the ruling
   const after = state.asks.slice(before.asks);
   assert.ok(after.some((t) => t.includes('Recut it.')
-    && t.includes('"settled"')), `take two was passed over: ${
+    && t.includes('"settled"')), `the next take was passed over: ${
     after.map((t) => t.slice(0, 40)).join(' | ')}`);
 });
