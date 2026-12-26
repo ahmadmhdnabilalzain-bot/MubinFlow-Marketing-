@@ -66,12 +66,16 @@ async function writeScript(how) {
   await settleScript({ ...again, got, save });
   console.log(JSON.stringify(got.script, null, 1), got.reading,
     got.mendRefused ?? '');
+  // a talk left open ends this step as it ends `board` and `page`
+  confirmed();
 }
 
 // no frame is paid for and no page is shown while a talk is open
 function confirmed() {
   const open = scriptHolds(json(path.join(dir, 'script.json')));
-  if (open.length) throw new Error(`${open.join('; ')}: run mend`);
+  if (open.length) {
+    throw new Error(`the script's talk is held: ${open.join('; ')}: run mend`);
+  }
 }
 
 async function board(only) {
