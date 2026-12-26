@@ -38,7 +38,6 @@ import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { supersede, file } from './visual-flow-filing.mjs';
-import { homedOrder } from './paper.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -278,8 +277,7 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   if (gate.length) return refuse(gate.map((r) => `${r.rule}: ${r.why}`));
   const order = deps.read(fileName);
   // nothing is judged, or paid for, on a file that cannot be read
-  const unread = holdFor(fileName, opts['job-number'], unreadFaults(
-    homedOrder(order, fileName)));
+  const unread = holdFor(fileName, opts['job-number'], unreadFaults(order));
   if (unread.length) return refuse(unread);
   const life = lifeOf(artifact, order, deps);
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;

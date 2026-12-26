@@ -7,7 +7,6 @@ import { refusedIds, usableUploads } from './client-pictures.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { paperPath } from './paper.mjs';
 
 const EXT = ['.png', '.jpg', '.jpeg', '.webp', '.gif'];
 const IMAGE = /\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)(\?.*)?$/i;
@@ -19,8 +18,8 @@ const stem = (n) => n.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
 /** Folders where a screen file may be: the order's `screensDir`, the
  * `uploads` folder beside the signed intake and that intake's own. */
 export function screenFolders(order, opts = {}) {
-  const signed = order?.intake?.file;
-  const intake = signed ? path.dirname(paperPath(order, signed)) : null;
+  const intake = order?.intake?.file ? path.dirname(path.resolve(
+    order.intake.file)) : null;
   return [opts['screens-dir'], order?.screensDir,
     intake && path.join(intake, 'uploads'), intake]
     .filter(Boolean).map((d) => path.resolve(d));
@@ -30,8 +29,8 @@ export function screenFolders(order, opts = {}) {
 function intakeUploads(order) {
   if (order?.intake?.kind !== 'chat') return [];
   try {
-    const file = paperPath(order, order.intake.file);
-    return usableUploads(JSON.parse(fs.readFileSync(file, 'utf8')).uploads);
+    return usableUploads(JSON.parse(fs.readFileSync(path.resolve(
+      order.intake.file), 'utf8')).uploads);
   } catch { return []; }
 }
 

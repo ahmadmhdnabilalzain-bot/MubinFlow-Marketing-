@@ -10,10 +10,8 @@ import { pickProblems } from './step-loop.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 import { keepShown } from './option-keep.mjs';
 import { keepOrderFile } from './order-profile.mjs';
-import { homedOrder } from './paper.mjs';
 
-const read = (p) => homedOrder(
-  JSON.parse(fs.readFileSync(p, 'utf8')), p);
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(
   keepOrderFile(p, v), null, 2)
   + '\n');

@@ -5,7 +5,6 @@
 // is sent back with the answer. Pure but for the intake file it reads.
 import fs from 'node:fs';
 import path from 'node:path';
-import { paperPath } from './paper.mjs';
 
 /** Answers the read must carry, with the words a read line about it
  * would use (a line that says `Not known` and uses one is a fault). */
@@ -21,7 +20,7 @@ const CARRIED = {
 export function answersOf(order) {
   if (order?.intake?.kind !== 'chat' || !order.intake.file) return {};
   try {
-    const s = JSON.parse(fs.readFileSync(paperPath(order, order.intake.file),
+    const s = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
       'utf8'));
     return Object.fromEntries(Object.entries(s.floor ?? {})
       .map(([k, a]) => [k, String(a?.value ?? '').trim()])

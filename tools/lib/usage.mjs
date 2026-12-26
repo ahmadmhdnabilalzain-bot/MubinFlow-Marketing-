@@ -22,7 +22,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { papersUnread } from "./needed-file.mjs";
-import { orderFileInHand } from "./paper.mjs";
+import { orderFileInHand } from "./sector-bar-door.mjs";
 import { parseJson } from "./own-record.mjs";
 import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
   from "./claude-pair.mjs";

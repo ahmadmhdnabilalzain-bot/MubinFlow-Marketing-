@@ -18,7 +18,6 @@ import {
 import { changeDossier } from './client-dossier.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { refusals, signedIntake } from './client-pictures.mjs';
-import { paperPath } from './paper.mjs';
 
 // from the file's address: the app's bundle has no dirname
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -125,7 +124,7 @@ function intakeFacts(order) {
   const ref = `the signed intake of order ${jobOf(order)}`;
   const from = { kind: 'form', ref };
   const file = order.intake?.kind === 'chat' && order.intake.file
-    && paperPath(order, order.intake.file);
+    && path.resolve(order.intake.file);
   // what they amended since is later than what the intake says
   const signed = file && !list(order.amendments).length
     && fs.existsSync(file)

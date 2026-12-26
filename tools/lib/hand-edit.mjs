@@ -9,7 +9,6 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { keepOrderFile } from './order-profile.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { homedOrder } from './paper.mjs';
 
 /** False once any file of the record was changed outside the flow. */
 export const madeByAgent = (rec) => !rec?.handEdited?.length;
@@ -129,7 +128,6 @@ function stampNew(file, order) {
 
 export function readOrderFile(file) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  homedOrder(order, file);
   if (recordsIn(order).length) {
     markHandEdits(path.dirname(path.resolve(file)), order);
   }

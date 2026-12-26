@@ -1,7 +1,6 @@
 // LEDGER 5bf: the languages of an order are the ones the client chose.
 // Nothing here assumes, adds or drops a language.
 import fs from 'node:fs';
-import { paperPath } from './paper.mjs';
 
 const WORDS = [['en', /english/i], ['ar', /arabic/i]];
 
@@ -38,8 +37,7 @@ export const languagesIn = (answer) => WORDS
 /** The answer the signed chat intake of an order holds. */
 export function intakeAnswer(order) {
   if (order?.intake?.kind !== 'chat' || !order.intake.file) return '';
-  return answerIn(JSON.parse(fs.readFileSync(
-    paperPath(order, order.intake.file), 'utf8')));
+  return answerIn(JSON.parse(fs.readFileSync(order.intake.file, 'utf8')));
 }
 
 /** The order's languages, else the client's answer at intake; empty

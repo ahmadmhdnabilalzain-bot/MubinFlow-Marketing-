@@ -12,7 +12,6 @@ import { liveOnly } from './live-only.mjs';
 import { wordmarkFile } from './preview-image.mjs';
 import { screenFile, screenNames } from './preview-screens.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import { paperPath } from './paper.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const SCREEN_IDS = ['broker-home', 'broker-insurance',
@@ -31,7 +30,7 @@ function footerOf(intake) {
 /** The facts of the order's records the picture is held to. */
 export function cardFacts(order) {
   const file = order.intake?.file;
-  const intake = file ? ownRecord(paperPath(order, file)) : {};
+  const intake = file ? ownRecord(path.resolve(file)) : {};
   // named by the order and gone: never "no footer, nothing to hold to"
   if (!intake) throw new Error(`the intake ${file} cannot be read: gone`);
   const t = slotTable(order);

@@ -19,7 +19,6 @@ import { rivalsOf } from './concept-rivals.mjs';
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import { paperPath } from './paper.mjs';
 
 /** The sheet is at most this many bytes, and so is its test. */
 export const SHEET_MAX_BYTES = 8 * 1024;
@@ -54,7 +53,7 @@ const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); }
 export function briefWords(order) {
   const rec = list(order?.records).find((r) => r.artifact
     === 'client-brief' && r.files?.[0]);
-  const body = rec ? read(paperPath(order, rec.files[0])).body ?? {} : {};
+  const body = rec ? read(rec.files[0]).body ?? {} : {};
   const b = intakeOf(order).brief ?? {};
   const first = (...c) => c.map(text).find((s) => s.trim()) ?? '';
   return {

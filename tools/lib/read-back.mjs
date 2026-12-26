@@ -22,7 +22,6 @@ import {
 } from './read-back-facts.mjs';
 import { owedState, pageTalk } from './read-back-talk.mjs';
 import { talkProblems } from './talks.mjs';
-import { paperPath } from './paper.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message'];
@@ -38,7 +37,7 @@ const list = (v) => [...new Set((v ?? []).map((x) => String(x).trim()))]
 
 const intakeOf = (order) => {
   try {
-    return JSON.parse(fs.readFileSync(paperPath(order, order.intake.file),
+    return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
       'utf8'));
   } catch { return undefined; }
 };

@@ -13,12 +13,10 @@ import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { clientLangOf } from './read-back.mjs';
 import { currentArabic, linesOfBody } from './brief-arabic.mjs';
-import { homedOrder } from './paper.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
-const read = (p) => homedOrder(
-  parseJson(fs.readFileSync(p, 'utf8')), p);
+const read = (p) => parseJson(fs.readFileSync(p, 'utf8'));
 let busy = Promise.resolve();
 
 /** The read-back page counts only when it was made after the client

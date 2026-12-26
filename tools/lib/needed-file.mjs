@@ -3,18 +3,28 @@
 // It never reads as "nothing there".
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { parseJson } from './own-record.mjs';
-import { homedOrder, paperPath } from './paper.mjs';
 
 const MATTER = 'unreadable-files';
 
-/** Why the paper an order names cannot be read, or null. A `.json` must
- * also parse. `order` says whose it is. */
-export function unreadOf(what, file, order) {
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+
+/** Where a file the order names lies: the one place its readers open it,
+ * from the repository's root, where the flow runs and names it. Nowhere
+ * else is looked, so no other file of the same name ever stands in. */
+export const atRoot = (file) => path.resolve(ROOT, file);
+
+/** Why `file` cannot be read, or null. A `.json` must also parse. */
+export function unreadOf(what, file) {
   try {
-    const text = fs.readFileSync(paperPath(order, file), 'utf8');
+    // a flow files a paper under its folder: a bare name is nobody's
+    if (!path.isAbsolute(file) && path.dirname(file) === '.') {
+      throw new Error('it names no folder');
+    }
+    const text = fs.readFileSync(atRoot(file), 'utf8');
     if (!text.trim()) throw new Error('it is empty');
     if (file.endsWith('.json')) parseJson(text);
     return null;
@@ -41,15 +51,15 @@ export const neededFiles = (order) => [
 export function featuresOf(order) {
   const file = order?.productFeatures?.file;
   if (!file) return { features: {}, unread: [] };
-  const why = unreadOf('product features', file, order);
+  const why = unreadOf('product features', file);
   if (why) return { features: {}, unread: [why] };
-  const got = parseJson(fs.readFileSync(paperPath(order, file), 'utf8'));
+  const got = parseJson(fs.readFileSync(atRoot(file), 'utf8'));
   return { features: got.features ?? {}, unread: [] };
 }
 
 /** Why a paper the order names cannot be read; [] where all can. */
 export const unreadFaults = (order) => neededFiles(order)
-  .map(([what, f]) => unreadOf(what, f, order)).filter(Boolean);
+  .map(([what, f]) => unreadOf(what, f)).filter(Boolean);
 
 const rowsOn = (file) => (parseJson(fs.readFileSync(file, 'utf8'))
   .approvals ?? []).filter((r) => r.kind === 'held' && r.matter === MATTER);
@@ -84,6 +94,5 @@ export function papersUnread(orderFile, job) {
     // no order here, or one its own readers refuse
     return [];
   }
-  return holdFor(orderFile, job,
-    unreadFaults(homedOrder(order, orderFile)));
+  return holdFor(orderFile, job, unreadFaults(order));
 }

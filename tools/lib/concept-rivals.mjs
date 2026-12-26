@@ -6,7 +6,6 @@
 // same way. Rivals are never named on a page.
 import fs from 'node:fs';
 import path from 'node:path';
-import { paperPath } from './paper.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); }
@@ -41,7 +40,7 @@ export const scanFits = (order, r) => !r.for
  * { readOn, rivals: [{ name, line }], craft: [{ name, note }] }. */
 export function rivalsOf(order) {
   const f = order?.rivals?.file ?? (order?.intake?.file ? path.join(
-    path.dirname(paperPath(order, order.intake.file)), 'rivals.json') : '');
+    path.dirname(path.resolve(order.intake.file)), 'rivals.json') : '');
   const filed = f ? read(f) : {};
   const r = scanFits(order, filed) ? filed : {};
   return { readOn: r.readOn ?? '', rivals: list(r.rivals),

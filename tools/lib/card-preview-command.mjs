@@ -24,7 +24,6 @@ import { STILL_WAITS, stillOnly } from './still-only.mjs';
 import { choiceOf, gateProblems } from './screen-choice-command.mjs';
 import { withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import { homedOrder } from './paper.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['website-guide', 'judge:picture-product',
@@ -161,8 +160,7 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
     return refuse('REFUSED: a paid run needs --job-number (its spend line)');
   }
   const order = io.read(orderFile);
-  const unread = holdFor(orderFile, opts['job-number'], unreadFaults(
-    homedOrder(order, orderFile)));
+  const unread = holdFor(orderFile, opts['job-number'], unreadFaults(order));
   if (unread.length) return refuse(`REFUSED: ${unread.join('; ')}`);
   const { cards, i } = inputsOf(orderFile, opts, order);
   const model = readerModel();

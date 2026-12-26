@@ -5,8 +5,7 @@
 // constants of one client. A fact the order does not store is not
 // guessed: its check stays silent. Pure but for reading the order files.
 import fs from 'node:fs';
-import { filedFile, unreadOf } from './needed-file.mjs';
-import { paperPath } from './paper.mjs';
+import { atRoot, filedFile, unreadOf } from './needed-file.mjs';
 import { parseJson } from './own-record.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -17,13 +16,12 @@ const keyOf = (s) => words(s).replace(/\bmubinflow\b/g, ' ')
   .replace(/^\s*for\b/, '').replace(/\s+/g, ' ').trim();
 const names = (s, k) => k !== '' && ` ${words(s)} `.includes(` ${k} `);
 
-const readJson = (f, order) => {
-  try {
-    return parseJson(fs.readFileSync(paperPath(order, f), 'utf8'));
-  } catch { return null; }
+const readJson = (f) => {
+  try { return parseJson(fs.readFileSync(atRoot(f), 'utf8')); }
+  catch { return null; }
 };
-const readText = (f, order) => {
-  try { return fs.readFileSync(paperPath(order, f), 'utf8'); } catch {
+const readText = (f) => {
+  try { return fs.readFileSync(atRoot(f), 'utf8'); } catch {
     return '';
   }
 };
@@ -55,11 +53,11 @@ const langsOf = (s) => LANGS.filter(([, re]) => re.test(String(s ?? '')))
 export function signedFactsOf(order) {
   const facts = {};
   const sheet = filedFile(order, 'website-brief');
-  const unread = [sheet && unreadOf('signed website sheet', sheet, order),
-    order?.intake?.file && unreadOf('intake', order.intake.file, order)]
+  const unread = [sheet && unreadOf('signed website sheet', sheet),
+    order?.intake?.file && unreadOf('intake', order.intake.file)]
     .filter(Boolean);
   if (unread.length > 0) facts.unread = unread;
-  const body = sheet ? readJson(sheet, order)?.body : null;
+  const body = sheet ? readJson(sheet)?.body : null;
   if (body) {
     const pages = list(body.pages).map((p) => p.name).filter(Boolean);
     if (pages.length > 0) facts.pages = pages;
@@ -68,9 +66,8 @@ export function signedFactsOf(order) {
   }
   const file = order?.intake?.file;
   if (!file) return facts;
-  const raw = readText(file, order);
-  const intake = order.intake.kind === 'stand-in' ? null
-    : readJson(file, order);
+  const raw = readText(file);
+  const intake = order.intake.kind === 'stand-in' ? null : readJson(file);
   const rows = tableActions(intake ? [...Object.values(intake.brief ?? {}),
     ...list(intake.deliverables?.list)].join('\n') : raw);
   if (rows.length > 0) facts.actions = rows;

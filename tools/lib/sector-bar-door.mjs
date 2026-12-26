@@ -14,7 +14,6 @@ import { barFirst } from './sector-bar-wins.mjs';
 import { GUIDE_ONLY, studiesProblem, withoutHousekeeping }
   from './sector-bar-studies.mjs';
 import { currentScope } from './judging-hold.mjs';
-import { orderFiles } from './paper.mjs';
 
 export class BarRefusal extends Error {
   constructor(m) { super(`sector bar refused: ${m}`); }
@@ -38,6 +37,10 @@ export const withSectorBar = (read, fn) => store.run(read, fn);
 export const withOrderFile = (file, fn) => orderFiles.run(file,
   () => withSectorBar(() => readOrderAt(file), fn));
 
+const orderFiles = new AsyncLocalStorage();
+/** The file of the order in hand, where the caller named one. */
+export const orderFileInHand = () => orderFiles.getStore()
+  ?? process.env.MF_ORDER_FILE;
 
 function readOrderAt(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {

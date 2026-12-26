@@ -18,7 +18,6 @@ import {
 import { dossierOfOrder, orderProfileBlock } from './client-dossier.mjs';
 import { withoutGone } from './client-dossier-gone.mjs';
 import { lessonContext } from './lesson-context.mjs';
-import { paperPath } from './paper.mjs';
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
 const fileOf = (f) => {
@@ -66,8 +65,7 @@ export function patternLine(order) {
 
 /** The intake the order holds, as an object ({} when unreadable). */
 export function intakeOf(order) {
-  try { return JSON.parse(fileOf(order?.intake?.file
-    ? paperPath(order, order.intake.file) : '')); } catch {
+  try { return JSON.parse(fileOf(order?.intake?.file ?? '')); } catch {
     return {};
   }
 }
@@ -103,8 +101,7 @@ export function contextParts(order, { rework = false } = {}) {
       deliverables: i.deliverables?.list ?? [] }),
     study: rework ? 'a full rework: the current site is read for '
       + 'facts only (see the council packet)' : study,
-    talk: talkNamed(talkOf(i, order?.intake?.file
-      && paperPath(order, order.intake.file)),
+    talk: talkNamed(talkOf(i, order?.intake?.file),
       amendmentsOf(order).map((a) => a.said),
       changeListText(order, i).split('\n')),
     read: read || 'none recorded',
@@ -153,8 +150,7 @@ export function orderContext(order, opts = {}) {
 export function orderContextProblems(order) {
   const i = intakeOf(order);
   const out = [];
-  const chat = order?.intake?.kind === 'chat' && order.intake.file;
-  if (chat && talkOf(i, paperPath(order, chat))
+  if (order?.intake?.kind === 'chat' && talkOf(i, order.intake.file)
     === 'none recorded') {
     out.push('the onboarding transcript is not readable beside the '
       + 'signed intake (transcript.md)');

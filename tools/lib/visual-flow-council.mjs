@@ -23,7 +23,6 @@ import {
 import { isUncapped } from './claude-uncapped.mjs';
 import { councilAgain, keepSuperseded, withoutCouncil } from
   './council-redo.mjs';
-import { paperPath } from './paper.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const BENCH = 'docs/references/owner-concepts/gemini-five.md';
@@ -147,7 +146,7 @@ export async function councilInput(order, opts) {
   const { marketingStatementsOfRead } = await import(
     '../../packages/marketing/src/marketing/index.ts');
   const own = order.intake?.kind === 'stand-in';
-  const file = paperPath(order, order.intake.file);
+  const file = path.resolve(order.intake.file);
   const signed = own ? null : json(file);
   const raw = own ? fs.readFileSync(file, 'utf8') : text(signed.brief);
   const scope = await scopeOf(order, opts, signed, raw,
@@ -180,7 +179,7 @@ export async function councilInput(order, opts) {
 export async function floorReady(order, rootDir = floorRootOf()) {
   const { marketingReadCouncilFloor } = await import(
     '../../packages/runner/src/council-core.ts');
-  const file = paperPath(order, order.intake?.file ?? './.');
+  const file = path.resolve(order.intake?.file ?? '.');
   const own = order.intake?.kind === 'stand-in';
   const sector = !fs.existsSync(file) ? '' : own
     ? fs.readFileSync(file, 'utf8')
