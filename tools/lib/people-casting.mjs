@@ -14,7 +14,8 @@ import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
 import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
-import { pictureKey, TAKES } from './people-takes.mjs';
+import { TAKES } from './people-takes.mjs';
+import { ORDER_CAST, pictureKey } from './picture-identity.mjs';
 
 /** One plain reference view, taken again in the judge's words until it
  * is accepted (two takes), edited from the views before it. */
@@ -25,8 +26,9 @@ async function viewOf(o, { bible, id, view, before, scene }) {
     finalSize: undefined, enlarge: null };
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
   // the scene only sets the backdrop: a view serves every piece's scene
-  const key = pictureKey({ ...own, uploads: before,
-    words: `view ${id} ${view.id} ${bibleText(bible)}` });
+  const key = pictureKey({ piece: ORDER_CAST, who: `${id} ${view.id}`,
+    model: own.model, ratio: own.ratio, words: bibleText(bible),
+    uploads: before });
   const files = takeFiles(o.dir, key);
   // two paid takes a view over all runs; past them a person releases one
   const held = talk.gate(key);
@@ -38,6 +40,7 @@ async function viewOf(o, { bible, id, view, before, scene }) {
   let order = held.order;
   for (let n = 0; n < TAKES + held.releases; n += 1) {
     const turn = `cast-${view.id}-${n}`;
+    if (n >= TAKES && !files.filed?.(turn) && !talk.spend(key, turn)) break;
     order ??= talk.gate(key).order;
     const carried = files.filed?.(turn) ? undefined : order;
     const asked = carried ? ruledTake(task, before, carried,

@@ -81,7 +81,9 @@ test('4k: a take is counted before it is paid: a crash gives none back',
   });
 
 /** The people talks of a picture ruled against, with `rows` released. */
-const ruledTalk = (rows) => ({ heard: async () => 'Show one hand only.',
+let used = 0;
+const ruledTalk = (rows) => ({ spend: () => used++ < rows,
+  lifted: () => undefined, heard: async () => 'Show one hand only.',
   gate: () => ({ order: 'Show one hand only.', releases: rows,
     how: 'a person releases one take' }), told: () => null,
   spent: async () => 'Show one hand only.',

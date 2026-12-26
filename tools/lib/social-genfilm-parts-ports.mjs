@@ -75,8 +75,9 @@ export function partsPorts(o, judges = filmJudges(o)) {
       return r.text;
     },
     async picture({ kind, prompt, refs = [], shape = REEL,
-      same = refs.length > 0, files, lines }) {
-      const got = await takeOf({ ...own, ...inShape(shape) }, {
+      same = refs.length > 0, files, lines,
+      piece }) {
+      const got = await takeOf({ ...own, ...inShape(shape), piece }, {
         task: prompt, people: kind === 'cast', files, lines,
         role: same ? 'The reference picture shows the same person or room. '
           : '',

@@ -134,6 +134,8 @@ export async function shootJudged(ports) {
   for (const [n, kind] of kinds.entries()) {
     const was = t;
     const order = was.order ?? ports.gate().order;
+    if (!ports.files?.filed?.(`released-${n + 1}`)
+      && ports.spend?.(`released-${n + 1}`) === false) break;
     t = await run(`released-${n + 1}`,
       ...released(ports, was, kind, order));
     if (t.verdict.believed) return done(t, kind === 'faceless');

@@ -63,6 +63,8 @@ function bought(dir, id) {
       return [...new Set([...Object.keys(now), ...Object.keys(last.parts)])]
         .filter((k) => now[k] !== last.parts[k]);
     },
+    /** Whether this film's own record says it bought `key`. */
+    has: (slot, key) => Boolean(was[slot]?.keys.includes(key)),
     add(slot, key, args) {
       was[slot] = { keys: [...(was[slot]?.keys ?? []), key],
         parts: partsOf(args) };
@@ -84,11 +86,15 @@ export function paidOnce(d, dir, id = 'film') {
   const past = bought(dir, id);
   const wrapped = PAID.filter((n) => d[n]).map((name) => [name,
     async (args) => {
-      const key = keyOf(name, args);
+      // a shot is judged, so it is this film's alone; one this film's own
+      // record bought under the bare ask is still its own
+      const bare = keyOf(name, args);
+      const key = name !== 'shot' || past.has(`shot ${args.shot ?? ''}`
+        .trim(), bare) ? bare : sha(`${id} ${bare}`);
       let had = taken(entry(key));
       if (name === 'shot') {
         const { start: _first, ...rest } = args;
-        const words = keyOf(name, rest);
+        const words = sha(`${id} ${keyOf(name, rest)}`);
         const held = !had && args.start && memo.heldFor(args.shot, words);
         // accepted last run: kept, though the frame it opens on is new
         had ??= held ? taken(entry(held)) : null;

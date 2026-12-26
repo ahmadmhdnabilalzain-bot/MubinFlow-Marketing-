@@ -19,8 +19,9 @@ import { LATER, settle, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { atHome } from './talk-home.mjs';
-import { keepRefused, refuseRuled, refusedTake, releasesOf, ruledRefusals,
-  tellHeld } from './people-takes.mjs';
+import { refuseRuled, ruledRefusals, tellHeld } from './people-takes.mjs';
+import { bar, barred, keepRefused, refusedTake, releasesOf, spendRelease }
+  from './picture-identity.mjs';
 import { rowGoneIn } from './held-file.mjs';
 
 const JUDGE = 'quality-reviewer';
@@ -78,7 +79,11 @@ export function peopleTalks({ job, dir, ask }) {
   const door = ({ agent: _a, ...q }) => meteredAsk(job, ask)({
     step: 'talk', files: [], ...q });
   const seats = doorSeats(door, RULING);
-  const idOf = (key) => `${job}/people-${hash(String(key))}`;
+  const idOf = (key) => `${job}/made-${hash(String(key))}`;
+  // talks of an order already running, filed before each thing had its own
+  // key: whose they are is not guessed, so nothing is bought beside one
+  const oldKeyed = () => store.talks.some((t) =>
+    t.id.startsWith(`${job}/people-`) && !goesOn(t));
   // a refusal the look gave no words for (code's age finding among them)
   const judgeLine = async ({ believed, youngest }) => {
     const s = await agentSeat(JUDGE);
@@ -162,12 +167,33 @@ export function peopleTalks({ job, dir, ask }) {
      * be carried out, the takes a person released, and how to release. */
     gate(key) {
       const base = idOf(key);
-      const rows = releasesOf(dir, base);
       const t = talksUnder(store.talks, base).at(-1);
-      return { order: ordered(t), releases: rows.length,
+      // a release under a ruling nobody confirmed waits, unspent
+      const waiting = Boolean(t && t.state !== 'confirmed'
+        && t.turns.some((x) => x.kind === 'ruling'));
+      const old = oldKeyed();
+      const rows = waiting || old ? [] : releasesOf(dir, base);
+      const order = old ? 'a talk of this order is filed under an old key'
+        : ordered(t) ?? (waiting ? ruledText(t) : undefined);
+      return { order, releases: rows.length,
         refused: refusedTake(dir, base),
         spent: Boolean(ordered(t)) && usedUp(base),
-        kinds: rows.map((r) => r.take ?? 'change'), how: how(base) };
+        kinds: rows.map((r) => r.take ?? 'change'),
+        how: waiting ? 'the release waits, unspent, until the ruling is '
+          + `confirmed; ${how(base)}` : how(base) };
+    },
+    /** True once a released make, spending that release. */
+    spend: (key, slot) => spendRelease(dir, idOf(key), slot),
+    /** A picture no ruling lifts: never to be filed for use. */
+    barred: (bytes) => barred(dir, bytes),
+    /** The one take a ruling lets stand: the last refused, refused for
+     * taste by its own verdict. Undefined keeps the work held. */
+    lifted(key) {
+      const base = idOf(key);
+      const t = talksUnder(store.talks, base).at(-1);
+      const took = refusedTake(dir, base);
+      return t?.stands === true && goesOn(t) && took?.taste
+        && !barred(dir, took.bytes) ? took : undefined;
     },
     /** Tells the Account Manager, once, why this work is held. */
     told: ({ key, why }) => tellHeld(dir, idOf(key), why,
@@ -175,9 +201,11 @@ export function peopleTalks({ job, dir, ask }) {
     async heard({ key, verdict, bytes, carried, prompt }) {
       const version = hash(bytes);
       const base = idOf(key);
-      if (!verdict.believed && !verdict.underage && prompt) {
-        keepRefused(dir, base, { bytes, prompt,
+      if (!verdict.believed) {
+        keepRefused(dir, base, { bytes, prompt, taste: verdict.taste,
+          underage: verdict.underage,
           why: verdict.words || verdict.change || '' });
+        if (verdict.underage || verdict.taste === false) bar(dir, bytes);
       }
       const tag = versionTag(version);
       takes.set(base, takeWork(`${tag} the take judged last`, bytes));

@@ -33,6 +33,7 @@ export function refusals({ dir, id, entry }) {
     fs.rmSync(`${entry(key)}.${x}`, { force: true }));
   const fresh = new Set();
   return {
+    film: id,
     /** A shot was asked: `words` name the ask but for its first frame. */
     asked(shot, key, words) {
       asked.set(shot, [...asked.get(shot) ?? [], { key, words }]);

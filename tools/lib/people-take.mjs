@@ -45,7 +45,7 @@ export async function takeOf(o, { task, uploads, people = true,
     // the role words of the references stand in the reviewed prompt, and
     // a banned word goes back to the writer: code edits nothing after
     // a picture of another size or from other references is another work
-    of: [ratio, model, ...uploads.map((u) => sha(u.bytes))],
+    of: [o.piece ?? '', ratio, model, ...uploads.map((u) => sha(u.bytes))],
     fixed: [...(head && uploads.length ? [head] : []), ...lines],
     // pictures the writer is shown; the image model has `uploads` only
     ...(files.length && { files }),

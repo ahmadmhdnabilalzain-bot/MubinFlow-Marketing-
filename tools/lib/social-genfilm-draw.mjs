@@ -9,7 +9,8 @@ import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { sizeOf } from './social-genfilm-rules.mjs';
 import { heldError } from './held-row.mjs';
 import { ruledTake } from './people-brief.mjs';
-import { pictureKey } from './people-takes.mjs';
+import { pictureKey } from './picture-identity.mjs';
+import { pictureModel } from './people-render.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
@@ -33,21 +34,14 @@ const onFile = (dir, f) => typeof f === 'string'
   && fs.existsSync(path.join(dir, f));
 
 /** Whether one more take of a picture may be bought: two in all runs
- * (4k), and one for each release a person wrote for its talk. */
-function mayTake(k, row) {
-  const gate = k.d.parts.talk?.gate(row.talk);
+ * (4k), and one for each release spent on it. Under a ruling that does not
+ * stand, only a released one. */
+function mayTake(k, name, row) {
+  const talk = k.d.parts.talk;
+  const gate = talk?.gate(row.talk);
   if (gate?.spent) return false;
-  const rows = () => Object.values(k.made.takes)
-    .filter((r) => r.talk === row.talk);
-  // ruled that it does not stand: each make is one a person released,
-  // whichever picture of the talk takes it
-  if (gate?.order) {
-    return rows().reduce((n, r) => n + (r.released ?? 0), 0) < gate.releases;
-  }
-  if (row.n < PICTURE_TAKES) return true;
-  const over = rows()
-    .reduce((sum, r) => sum + Math.max(0, r.n - PICTURE_TAKES), 0);
-  return over < (gate?.releases ?? 0);
+  if (!gate?.order && row.n < PICTURE_TAKES) return true;
+  return Boolean(gate?.releases && talk.spend(row.talk, `${name}#${row.n}`));
 }
 
 /** No take is left: the manager rules on the talk. A picture ruled to
@@ -56,10 +50,8 @@ function mayTake(k, row) {
 async function spentOn(k, what, row) {
   const talk = k.d.parts.talk;
   await talk?.spent({ key: row.talk });
-  // only a no of taste is lifted, as for a place picture
-  if (row.taste && talk?.ruledOn(row.talk)?.stands) {
-    return talk.gate(row.talk).refused.bytes;
-  }
+  const took = talk?.lifted(row.talk);
+  if (took) return took.bytes;
   const gate = k.d.parts.talk?.gate(row.talk);
   const ruled = gate?.order && gate.order !== row.why
     ? `; the manager ruled: ${gate.order}` : '';
@@ -89,36 +81,41 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   refs = [] }) {
   k.made.takes ??= {};
   const { width, height } = shapeOfFilm(k.film);
-  const talk = pictureKey({ ratio: `${width}x${height}`,
-    words: `${kind} ${prompt}`, uploads: refs.map((bytes) => ({ bytes })) });
+  // the tries of a lead's face are one cast member
+  const talk = pictureKey({ piece: k.id,
+    model: pictureModel('cast', { width, height }),
+    ratio: `${width}x${height}`,
+    who: name.replace(/-try-\d+(?=\.png$)/, ''), words: `${kind} ${prompt}`,
+    uploads: refs.map((bytes) => ({ bytes })) });
   const row = k.made.takes[name] ??= { talk, n: 0 };
   // other inputs are another talk; what this picture was paid stays counted
   if (row.talk !== talk) {
-    Object.assign(row, { talk, why: undefined, taste: undefined,
-      released: 0 });
+    Object.assign(row, { talk, why: undefined });
   }
   let had = k.d.parts.talk?.gate(row.talk).order ?? null;
-  while (mayTake(k, row)) {
+  while (mayTake(k, name, row)) {
     const ask = nextAsk(k, row, prompt, refs, had);
     row.n += 1;
-    if (had) row.released = (row.released ?? 0) + 1;
     k.keep();
     k.pay(k.d.parts.price, `${kind} picture`);
     const got = await k.d.parts.picture({ kind, entry, ...ask,
-      same: refs.length > 0, shape: shapeOfFilm(k.film) });
+      same: refs.length > 0, piece: k.id, shape: shapeOfFilm(k.film) });
     const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
     had = await k.d.parts.talk?.heard({ key: row.talk, verdict: v,
       bytes: got.bytes, carried: had,
       prompt: got.prompt ?? ask.prompt }) ?? null;
     if (v.believed) return got.bytes;
     row.why = had ?? v.change;
-    row.taste = v.taste === true;
     k.keep();
   }
   return spentOn(k, what, row);
 }
 
+/** The last door: what no ruling lifts is never filed for use. */
 const put = (k, name, bytes) => {
+  if (k.d.parts.talk?.barred?.(bytes)) {
+    throw new Held(`${name} was refused for what no ruling lifts`);
+  }
   fs.writeFileSync(path.join(k.dir, name), bytes);
   return name;
 };

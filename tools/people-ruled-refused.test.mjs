@@ -179,7 +179,8 @@ test('a casting release for one age opens nothing for another', async () => {
 
 test('a refused take cut off while being filed leaves none, never a torn '
   + 'one', async (t) => {
-  const { keepRefused, refusedTake } = await import('./lib/people-takes.mjs');
+  const { keepRefused, refusedTake } =
+    await import('./lib/picture-identity.mjs');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'torn-'));
   const write = fs.writeFileSync;
   // the run dies with half of the words written
@@ -213,3 +214,19 @@ for (const [kind, more] of [['shot', {}], ['place', { people: false }]]) {
     assert.equal(w.renders.length, paid, 'no more paid makes');
   });
 }
+
+test('two posts with the same person and words: a release of one buys the '
+  + 'other nothing', async () => {
+  const w = world();
+  const person = await w.door.person(who, 'a woman at a desk');
+  w.refuse();
+  const make = (piece) => w.door.make({ prompt: 'a desk', ratio: '4:5',
+    character: person.id, piece });
+  await assert.rejects(make('post-1'));
+  w.release();
+  const before = w.renders.length;
+  await make('post-2').catch(() => {});
+  const made = w.renders.slice(before);
+  assert.equal(made.length, 2, 'its own two takes, none released');
+  for (const r of made) assert.deepEqual(refusedUpload(r), []);
+});
