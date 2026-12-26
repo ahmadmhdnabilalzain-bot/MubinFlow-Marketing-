@@ -23,16 +23,18 @@ export const returnedBy = (text) => ([...text.matchAll(
   /^\W*Verdict:\s*(pass|returned)\W*$/gim)].at(-1)?.[1] ?? 'returned')
   .toLowerCase() === 'returned';
 
+/** True where the review's last verdict line says it is not passed. */
+const returnedSaid = (text) => /^(returned|changes-asked)$/i.test([
+  ...text.matchAll(
+    /^\W*Verdict:\s*(pass|approved|returned|changes-asked)\W*$/gim)]
+  .at(-1)?.[1] ?? '');
+
 /** The line of a review that passed with nothing ever refused. */
 const NO_TALK = 'none nothing-refused';
 
 /** The footer line that says where the review's talk stands. */
-// a returned review passed by the manager's word, not by new work: the
-// reader of the footer is told
-const passed = (talk, returned) => (returned && talk.state === 'confirmed'
-  && talk.stands === true ? 'ruled' : talk.state);
-export const talkLine = (talk, returned) => (talk ? `Talk: ${talk.id} ${
-  !talk.acted && ruledStop(talk) ? 'stopped' : passed(talk, returned)}\n`
+export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
+  !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
   : `Talk: ${NO_TALK}\n`);
 
 /** The maker's own work on a new ruling: it has the whole of it and writes
@@ -139,8 +141,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, base);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
-    line: `${await owedWith(talk, a, say, asked)}${
-      talkLine(talk, returned)}` };
+    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
@@ -148,9 +149,11 @@ export async function mediaTalk({ a, text, returned, say }) {
 export function reviewTalkFault(text) {
   const m = /(?:^|\n)Talk: (\S+) (\S+)\s*$/.exec(text);
   if (!m) return 'the review file has no Talk: line';
-  if (`${m[1]} ${m[2]}` === NO_TALK || m[2] === 'confirmed') return '';
-  // a ruling lifts taste alone: the review keeps what is hard
-  if (m[2] === 'ruled') return cannotLift(text);
+  if (`${m[1]} ${m[2]}` === NO_TALK) return '';
+  // whatever way its talk ended, a returned review keeps what is hard
+  if (m[2] === 'confirmed') {
+    return returnedSaid(text.slice(0, m.index)) ? cannotLift(text) : '';
+  }
   return m[2] === 'stopped' ? `the ruling of talk ${m[1]} stops the work`
     : `talk ${m[1]} is ${m[2]}, not confirmed`;
 }
