@@ -3,6 +3,7 @@
 // taken away. A floor piece goes by its verdict file (talk-reopen.mjs),
 // which asks its maker; one still held keeps its row under a new time.
 // `said.clock`: nobody answered; a silent talk is only asked again.
+import { owesPiece } from './floor-hold.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { reopenAny } from '../talk-reopen.mjs';
@@ -112,8 +113,9 @@ export async function releaseRow(orderFile, job, said, seats) {
     if (waiting(floorTalk(file)) === 'ask') {
       await reopenAny({ file, words, by, clock: said.clock }, seats);
     }
-    // its row stays until a word has come
-    stillHeld ||= !!waiting(floorTalk(file));
+    // its row stays until a word has come, and until the new piece passes
+    const now = floorTalk(file);
+    stillHeld ||= !!waiting(now) || owesPiece(now);
   }
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {

@@ -103,7 +103,10 @@ test('still bad: held with one row, reopened by a person, tried again',
     const orderFile = path.join(s.dir, 'order.json');
     fs.writeFileSync(orderFile, JSON.stringify({ sector: 'software' }));
     finish(a, { ...verdict(s.talk), orderFile });
-    assert.equal(fs.existsSync(row), false);
+    // ruled, and no road starts its maker: the row asks for the new piece
+    const waits = JSON.parse(fs.readFileSync(row, 'utf8'));
+    assert.equal(waits.length, 1);
+    assert.match(waits[0].why, /hands in a new piece/);
     const bad = await s.judge(5, { mended: 'I moved it.' });
     finish(a, { ...verdict(bad), orderFile });
     finish(a, { ...verdict(bad), orderFile });
