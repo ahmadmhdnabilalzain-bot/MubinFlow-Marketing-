@@ -7,6 +7,7 @@ import { createCanvas } from "@napi-rs/canvas";
 import { loadFixture }
   from "../../../packages/contract/tests/marketing-fixture";
 import { html } from "./home-orders-kit";
+import { handOut } from "../src/server/release-ref";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
 
 const hoisted = vi.hoisted(() => ({ seat: null as unknown }));
@@ -66,6 +67,15 @@ describe("a picture of an unpaid order", () => {
     await markPaid(w.kit, w.orderId, true);
     expect(await finish({ ref, export: "1" })).toContain("data:image/");
     expect((await file()).status).toBe(200);
+  }, 60_000);
+  it("is marked on that page until approved", async () => {
+    await markPaid(w.kit, w.orderId, true);
+    const got = await handOut("client", CLIENT, ref);
+    if (got === null || got === "clean") throw new Error(String(got));
+    const read = await w.kit.ports.files.read(CLIENT, ref);
+    if (!read.ok) throw new Error(read.message);
+    expect(Buffer.from(got.bytes).equals(Buffer.from(read.bytes)))
+      .toBe(false);
   }, 60_000);
   it("leaves by neither while the order waits", async () => {
     await markPaid(w.kit, w.orderId, false);
