@@ -2,6 +2,7 @@
 // used it (its own work needs it) confirms the exact version, or asks
 // the maker back. One call a reader for all its waiting documents.
 // An order with a signed document not confirmed is not delivered.
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readAs, writeRead } from './file-lock.mjs';
@@ -218,6 +219,8 @@ async function talkOf(c, talks, h, first, hold) {
     rule: (x) => quietly(c, x.ruler, () => answered(seatCall(c, x.ruler,
       `${about(x)}\n\nRule on it. ${RULE_ASK}`))),
     // one road a talk: a website document is made again by make
+    // the clock's next run is the maker's: waiting for it files no row
+    nextRun: true,
     act: PRODUCER[h.artifact] ? async () => LATER : nextRound(c, h, {
       record: textOf(c.dir, h, Infinity),
       silent: (id, who, text) => { mute = { who, text }; },
@@ -262,6 +265,8 @@ async function run(file, opts, deps) {
     // refused where another writer moved the file since it was read
     save: () => writeRead(file, order,
       `${JSON.stringify(order, null, 2)}\n`) };
+  atHome(order.talks, { on: order, job: c.job ?? order.jobNumber
+    ?? order.orderId ?? path.basename(c.dir) });
   const had = hadOf(order);
   const waiting = handOvers(order).filter((h) => !had(h, h.reader)
     && (!deps.only || deps.only.has(idOf(h, h.reader))));

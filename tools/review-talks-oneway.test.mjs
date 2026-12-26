@@ -40,7 +40,9 @@ async function make(confirm, rule = () => STOP, log = []) {
   log);
   const run = generate(job({ kind: "picture", madeBy: "gateway",
     premakeConfig: openGate() }), { config: config(false), model,
-    part: { save: (p) => { part = structuredClone(p); }, done: () => {} },
+    part: { save: (p) => { part = structuredClone(p); },
+      done: () => {}, job: 'J-test',
+      rows: fs.mkdtempSync(path.join(os.tmpdir(), 'oneway-')) },
     render: async () => { renders.push(1); return { content: "made",
       model: "m", files: [{ name: "x.png", bytes: Buffer.from("x") }] }; } });
   return { run, renders, log, saved: () => part };

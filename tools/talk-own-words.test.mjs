@@ -5,11 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { openRows } from './lib/held-rows.mjs';
 import { test } from 'node:test';
 import { clearCarried } from './lib/app-look/carried.mjs';
 import { lookSeats, pointsOf } from './lib/app-look/review.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 import { openGate } from './lib/pre-make.mjs';
@@ -64,7 +65,7 @@ test('a no closes nothing: the maker is sent those words', async () => {
 test('silence is asked twice, then the run stops and nothing closes',
   async () => {
     const asked = [];
-    const talks = [];
+    const talks = jobTalks();
     await assert.rejects(mend(talks, seats({ [MAKE]: ['Done.'],
       [DIR]: [''] }, asked)), /settled nor open|confirmation/);
     assert.equal(asked.filter((a) => a === DIR).length, 2);
@@ -88,7 +89,7 @@ test('a held fault already mended closes only on the director\'s yes',
     const remade = [];
     let looks = 0;
     const points = await clearCarried(['clipped'], { id: 'J/held',
-      talks: [], save: () => {}, look: async () => [],
+      talks: jobTalks(), save: () => {}, look: async () => [],
       remake: async (l) => { remade.push(l); looks += 1; },
       up: seats({ [MAKE]: ['I moved it.'], [DIR]: [
         no('It is still clipped.'), yes('Whole now.')] }) });
@@ -129,6 +130,7 @@ async function place(people, judge,
       files: [Buffer.concat([PNG, Buffer.from([take])])] }) });
   let error = null;
   const shot = await door.edit({ prompt: 'a shop shelf', ratio: '4:5',
+      piece: 'p1 cover',
     people: false, refs: [] }).catch((e) => { error = e; });
   const talks = storeOf(dir).talks;
   return { talks, asked, error, dir, shot, bought: take };
@@ -236,8 +238,13 @@ test('a silent judge stops the place shot after two asks', async () => {
 test('a judge\'s no on the last take goes to the manager, no third take',
   async () => {
     const got = await place([false, true], () => no('A hand at the edge.'));
-    assert.equal(said(got),
-      'The judge did not confirm the scene; ruled: No person.');
+    const { id } = got.talks[0];
+    const why = `Talk ${id} is held: talk ${id}: quality-reviewer with `
+      + 'generation-specialist is ruled and not acted on: the ruling is "No '
+      + 'person.". the judge did not confirm the scene; ruled: No person.';
+    assert.equal(said(got), why);
+    assert.deepEqual(openRows(path.join(got.dir, 'order.json'))
+      .map((r) => r.why), [why]);
     assert.equal(got.talks[0].state, 'confirmed');
     assert.equal(got.bought, 2);
     const again = await place([false, true], () => no('x'), got.dir);

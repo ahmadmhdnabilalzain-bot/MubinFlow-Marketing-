@@ -3,6 +3,7 @@
 // or says why not and gets it again. The page goes nowhere until the
 // account manager has confirmed it, or the manager above both has ruled
 // and both have it.
+import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { dataOf, modelOfSeat, ruleAndHave, seatTalk }
   from './talk-say.mjs';
@@ -37,6 +38,9 @@ export const owedState = (r) => (r?.talks?.some(unsettled) && r.factsHash
 export async function pageTalk(io, deps, state) {
   // the page is read anew where the facts changed; the talks are kept
   state.talks ??= [];
+  if (io.order) {
+    atHome(state.talks, { ...(io.rows ?? { on: {} }), job: io.order });
+  }
   const hold = () => deps.hold?.(state);
   // the talk on file comes before the page: only its word is asked
   // no job number, no row to file: a talk is then only the seats' matter

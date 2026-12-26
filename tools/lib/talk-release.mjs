@@ -5,10 +5,12 @@
 // `said.clock`: nobody answered; a silent talk is only asked again.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
+import { afterRelease } from './held-join.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
@@ -63,18 +65,21 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
     || !fs.readFileSync(file, 'utf8').includes('"turns"')) return done;
   const before = done.length;
   const how = { words, by, clock, matter, wanted: onMatter(matter) };
-  let kept;
-  try {
-    kept = readKept(file, null);
-  } catch {
-    // an unreadable file holds its own row; it takes no words
-    return done;
-  }
-  const value = released(kept, how, done);
-  if (done.length > before) {
-    keepJson(file, value);
-    refreshTalks(file);
-  }
+  // read and written under one hold of the lock: nothing slips between
+  withFile(file, () => {
+    let kept;
+    try {
+      kept = readKept(file, null);
+    } catch {
+      // an unreadable file holds its own row; it takes no words
+      return;
+    }
+    const value = released(kept, how, done);
+    if (done.length > before) {
+      keepJson(file, value);
+      refreshTalks(file);
+    }
+  });
   return done;
 }
 
@@ -123,5 +128,5 @@ export async function releaseRow(orderFile, job, said, seats) {
     }
   }
   changeRows(orderFile, job, matter, (r) => (stillHeld
-    ? { ...r, at: new Date().toISOString() } : null));
+    ? { ...r, at: new Date().toISOString() } : afterRelease(r)));
 }

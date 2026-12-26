@@ -6,7 +6,7 @@
   "\"stands\" lets nothing through there. But hand-over.mjs DOES lift",
   "(the reader's objection) and waits for may-lift: not settled."],
  "lifts": {
-  "tools/lib/people-door.mjs": ["taste",
+  "tools/lib/people-talk.mjs": ["taste",
     "the judge's no of taste on a take; code refusals never reach",
     "it"],
   "tools/lib/cards-talk.mjs": ["quality",
@@ -82,7 +82,7 @@
   "tools/lib/made-talk.mjs",
   "tools/lib/make-talk.mjs",
   "tools/lib/people-shoot.mjs",
-  "tools/lib/people-talk.mjs",
+  "tools/lib/people-store.mjs",
   "tools/lib/rule-talks.mjs",
   "tools/lib/site-ruled.mjs",
   "tools/lib/social-genfilm-mend.mjs",

@@ -131,7 +131,7 @@ export async function socialOrderWiring({ records, profile = records,
         () => channelSeat(claudeAsk, modelOfAgent(role))(task, channel));
       return under('marketing-strategist', 'social-positioning',
         () => drafter({ ask: claudeAsk, research, brief, say,
-          ...orderTalks(base, c, o) })(asked));
+          ...orderTalks(base, c, o, jobName(o)) })(asked));
     });
   // who buys is known to every seat, drafted when nobody said (4zd)
   const briefOf = async (c, o) => {

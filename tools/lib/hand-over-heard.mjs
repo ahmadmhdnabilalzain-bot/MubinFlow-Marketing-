@@ -5,6 +5,7 @@
 // the talk is over.
 import fs from 'node:fs';
 import { rowsOff } from './held-file.mjs';
+import { afterTalk } from './held-join.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { filed } from './talk-rework.mjs';
 import { failedTries, held, reasked, silentHeld }
@@ -84,12 +85,26 @@ export function followRows(order, job) {
   const mine = (order.talks ?? [])
     .filter((t) => t.id.startsWith('hand-over/'));
   for (const t of mine.filter(held)) {
-    noteTalk(t, { on: order, order: job }, t.id);
-    const row = order.approvals.find((r) => r.matter === t.id);
-    if (wasRuled(t) && waits(t) && row) row.why = whyOf(t);
+    const own = () => order.approvals?.find((r) => r.matter === t.id
+      && r.talk === t.id);
+    const spoken = wasRuled(t) && waits(t);
+    // a row already in the clock's words is not filed again: one alarm
+    if (!(spoken && own()?.why === whyOf(t))) {
+      noteTalk(t, { on: order, order: job }, t.id);
+    }
+    const row = own();
+    // the talk's own words for it: they die with the talk
+    if (spoken && row && !row.reasons) {
+      Object.assign(row, { why: whyOf(t), owner: 'door' });
+    }
   }
-  rowsOff(order, mine.filter((t) => !held(t) && !unsettled(t))
-    .map((t) => t.id));
+  const closed = mine.filter((t) => !held(t) && !unsettled(t))
+    .map((t) => t.id);
+  if (order.approvals?.some((r) => closed.includes(r.talk))) {
+    order.approvals = order.approvals.flatMap((r) =>
+      (closed.includes(r.talk) ? afterTalk(r) ?? [] : [r]));
+  }
+  rowsOff(order, closed);
   return JSON.stringify(order.approvals ?? []) !== before;
 }
 
@@ -98,7 +113,9 @@ export function heldBy(lock) {
   let who = 'another process';
   let since = 'now';
   try {
-    who = fs.readFileSync(lock, 'utf8').trim();
+    // the lock names its holder by process id (file-lock.mjs)
+    const mark = fs.readFileSync(lock, 'utf8').trim();
+    who = /"pid":(\d+)/.exec(mark)?.[1] ?? mark;
     since = fs.statSync(lock).mtime.toISOString();
   } catch { /* given back meanwhile */ }
   return `hand-over: held by run ${who} since ${since}; nothing was asked `

@@ -25,9 +25,11 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
+import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
+import { readAs, writeRead } from './file-lock.mjs';
 import { parseJson } from './own-record.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
@@ -86,8 +88,11 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
 export function readKept(file, empty) {
-  if (!fs.existsSync(file)) return empty;
-  try { return parseJson(fs.readFileSync(file, 'utf8')); } catch (e) {
+  if (!fs.existsSync(file)) return readAs(empty, '');
+  try {
+    const filedBytes = fs.readFileSync(file, 'utf8');
+    return readAs(homed(parseJson(filedBytes, file), file), filedBytes);
+  } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });
   }
@@ -96,12 +101,13 @@ export function readKept(file, empty) {
 /** Files `value` whole: a reader meets the old file or the new one. */
 export function keepJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeAtomic(file, `${JSON.stringify(value, null, 1)}\n`);
+  writeRead(file, value, `${JSON.stringify(value, null, 1)}\n`);
+  homed(value, file);
 }
 
 /** The talks filed at `file` (a list), and how they are saved. */
 export function talksAt(file) {
-  const talks = readKept(file, []);
+  const talks = atHome(readKept(file, []), { file });
   return { talks, save: () => keepJson(file, talks) };
 }
 
@@ -298,20 +304,39 @@ export async function settle(talks, spec,
     talks[i] = t;
     await kept(talks, i, spec);
   };
-  while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
-    const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
-      talks[i], spec, at, file);
-    if (m === LATER) break;
-    if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
-    talks[i] = m.talk;
-    // where a client waits, the matter goes up before the third round
-    const again = m.talk.turns.filter((x) => x.kind === 'again').length;
-    if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
-      talks[i] = r.marketingTalkRaise(m.talk).talk;
-    }
-    await kept(talks, i, spec);
-    if (m.stop) throw new Error(m.stop);
-    if (m.held) break;
+  try {
+    await moves();
+  } finally {
+    // however the road then stops (a throw, an exit code, a printed
+    // line): a talk left ruled or silent has told, a closed one is off
+    fromList(talks, talks[i]);
+    // a row on the order in memory is saved with it
+    if (told(talks[i], spec)) await spec.save?.();
   }
   return talks[i];
+
+  async function moves() {
+    while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
+      const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
+        talks[i], spec, at, file);
+      if (m === LATER) break;
+      if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
+      talks[i] = m.talk;
+      // where a client waits, the matter goes up before the third round
+      const again = m.talk.turns.filter((x) => x.kind === 'again').length;
+      if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
+        talks[i] = r.marketingTalkRaise(m.talk).talk;
+      }
+      await kept(talks, i, spec);
+      if (m.stop) throw new Error(m.stop);
+      if (m.held) break;
+    }
+  }
+}
+
+function told(t, { nextRun }) {
+  if (!unsettled(t)) return rowClosed(t);
+  if (t.ruler === undefined && !silentHeld(t)) return false;
+  talkRow(t, { nextRun });
+  return Boolean(homeOf(t)?.on);
 }

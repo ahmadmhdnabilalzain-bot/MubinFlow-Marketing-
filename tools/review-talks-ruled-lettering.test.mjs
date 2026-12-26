@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import './lib/logo-tsx.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { talksAt, upSeats } from './lib/judge-talk.mjs';
 import { letteringFiles } from './lib/logo-symbol-ports.mjs';
 import { options } from './lib/lettering-draw.mjs';
@@ -21,7 +21,7 @@ const [first, ...others] = options('inter', 'Zaytoon');
 const [other] = others;
 
 async function run(takes) {
-  const talks = [];
+  const talks = jobTalks();
   const tasks = [];
   let drawn = 0;
   const got = await letterName({ name: 'Zaytoon', face: 'inter', talks,
@@ -67,7 +67,7 @@ test('a ruled drawing the judge keeps refusing is not used', async () => {
  * the judge never likes it and the ruling lets it stand. */
 function inFolder() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lettering-rows-'));
-  const w = { talks: [], kept: new Map(), has: false, drawn: 0 };
+  const w = { talks: jobTalks(), kept: new Map(), has: false, drawn: 0 };
   w.go = () => letterName({ name: 'Zaytoon', face: 'inter', talks: w.talks,
     job: 'INT-1', dir,
     made: { get: (k) => w.kept.get(k), put: (k, v) => w.kept.set(k, v) },
@@ -121,7 +121,7 @@ test('held, released, the same drawing goes on and the row goes',
   });
 
 test('a drawing a talk has taken is not drawn or judged again', async () => {
-  const talks = [];
+  const talks = jobTalks();
   const kept = new Map();
   let calls = 0;
   const go = () => letterName({ name: 'Zaytoon', face: 'inter', talks,
@@ -176,7 +176,7 @@ test('a kept drawing counts only for the brief it was drawn from',
     say(signed, { envelope: { date: '1' }, body: { brief: 'a cafe' } });
     let drawn = 0;
     let judgedOn = 0;
-    const talks = [];
+    const talks = jobTalks();
     const go = () => letterName({ name: 'Zaytoon', face: 'inter', talks,
       made: letteringFiles({ dir, orderFile }).made,
       ask: async () => {

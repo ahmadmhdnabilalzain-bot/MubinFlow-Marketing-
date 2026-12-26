@@ -1,9 +1,9 @@
 // Runs the real chat ask and its reply talk for the chat-reply channel.
 import 'tsx';
-import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { counted } from './calls.mjs';
 import { chatAsk } from '../lib/gen-loop-chat.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { talkProblems } from '../lib/talks.mjs';
