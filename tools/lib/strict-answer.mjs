@@ -9,9 +9,8 @@ const plain = (v) => v !== null && typeof v === 'object'
   && !Array.isArray(v);
 const LONE = /^[\W_]*(true|false|null|undefined|nan)[\W_]*$/i;
 const FENCE = /^```[a-z]*\s*|\s*```$/gi;
-/** A remark in brackets before the object, never a list of objects. */
-const REMARK = /^(\[[^\]{}]*\]\s*)+(?=[^\s,\]])/;
-const REFUSAL = /^(errors?|refusal|refused)$/i;
+const ERROR = /^(errors?|error_?message|refusal|refused)$/i;
+const PIECE = ['piece', 'pieceId', 'piece_id'];
 /** The keys under which a row given as an object holds its words. */
 const WORDED = ['text', 'why', 'fault', 'reason'];
 
@@ -62,39 +61,75 @@ function twice(text) {
   return false;
 }
 
-/** The one object in an answer's text, fenced, inside a sentence or after
- * a bracketed remark; a list is no object. */
+/** What stands outside the object, without fences and one [tag]. */
+const outside = (s) => s.replace(/```[a-z]*/gi, ' ').trim()
+  .replace(/^\[[^\]{}]*\]/, '').trim();
+const short = (s) => /^[\p{L}\p{N}'\u2019 .:!-]*$/u.test(s)
+  && s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 3;
+/** One lead-in that ends with a colon right before the object. */
+const leadIn = (s) => /^[^.!?\n{}[\]]*:$/.test(s);
+
+/** The one object in an answer's text. Beside it only a fence, one [tag],
+ * up to three words or a lead-in: any other sentence may take the verdict
+ * back, so the answer is unread. A list is no object. */
 function found(answer) {
-  const whole = answer.trim().replace(FENCE, '').trim();
-  if (Array.isArray(parsed(whole))) return {};
-  const text = /\{[\s\S]*\}/.exec(whole.replace(REMARK, ''))?.[0];
-  return { text, value: text === undefined ? undefined : parsed(text) };
+  const whole = answer.trim();
+  if (Array.isArray(parsed(whole.replace(FENCE, '').trim()))) return {};
+  const from = whole.indexOf('{');
+  const to = whole.lastIndexOf('}');
+  if (from < 0 || to < from) return {};
+  const before = outside(whole.slice(0, from));
+  const after = outside(whole.slice(to + 1));
+  if (!(short(before) || leadIn(before)) || !short(after)) {
+    return { why: 'words stand beside the object' };
+  }
+  const text = whole.slice(from, to + 1);
+  return { text, value: parsed(text) };
 }
 
 /** An error or refusal field with anything in it. */
 const says = (v) => !(v === null || v === undefined || v === false
   || v === '' || (typeof v === 'object' && !Object.keys(v).length));
 
+/** The field by which an object declares that it failed. */
+const failure = (o) => Object.entries(o).find(([k, v]) =>
+  (ERROR.test(k) && says(v))
+  || (/^failed$/i.test(k) && (v === true || v === 'true'))
+  || (/^status$/i.test(k) && /^(error|failed)$/i.test(String(v))))?.[0];
+
+/** A declared failure at the top or one level down. */
+const declared = (value) => failure(value) ?? Object.values(value)
+  .flat().filter(plain).map(failure).find(Boolean);
+
 /** The one JSON object of `answer` (its text, or the object already read),
- * reporting no error or refusal. Other keys than those asked are left
- * alone. -> { value } or unreadable. */
-export function objectOf(answer) {
+ * declaring no failure and naming no other piece than `piece`. Other keys
+ * than those asked are left alone. -> { value } or unreadable. */
+export function objectOf(answer, { piece } = {}) {
   let value = answer;
   if (typeof answer === 'string') {
     const got = found(answer);
+    if (got.why) return unreadable(got.why);
     ({ value } = got);
     if (value !== undefined && twice(got.text)) {
       return unreadable('a name is answered twice');
     }
   }
   if (!plain(value)) return unreadable('no JSON object');
-  const bad = Object.keys(value).find((k) => REFUSAL.test(k)
-    && says(value[k]));
-  if (bad) {
-    return unreadable(`it reports ${bad}: ${JSON.stringify(value[bad])}`);
+  const names = Object.keys(value).map((k) => k.toLowerCase());
+  if (new Set(names).size < names.length) {
+    return unreadable('a name is answered twice');
   }
+  const bad = declared(value);
+  if (bad) return unreadable(`it declares a failure: ${bad}`);
+  const other = piece !== undefined && PIECE.find((k) => value[k]
+    !== undefined && String(value[k]) !== String(piece));
+  if (other) return unreadable(`it names another piece: ${value[other]}`);
   return { value };
 }
+
+/** A score: a JSON number from 0 to 100. */
+export const scoreOf = (v) => (typeof v === 'number' && v >= 0 && v <= 100
+  ? v : undefined);
 
 /** The rows of `v` as a real list; throws the reason where it is not one.
  * `row(item)` gives the row as taken, or undefined where it is not well
@@ -121,8 +156,9 @@ const verdictBy = (lists) => (Object.values(lists)
 /** `{"<key>": {"<id>": [faults]}}`, every id of `ids` answered once and no
  * other; an empty list passes it on purpose.
  * -> { kind, faults: { id: [words] }, value } or unreadable. */
-export function readFaultsById(answer, ids, { key = 'faults', row } = {}) {
-  const got = objectOf(answer);
+export function readFaultsById(answer, ids, { key = 'faults', row,
+  piece } = {}) {
+  const got = objectOf(answer, { piece });
   if (!got.value) return got;
   const by = got.value[key];
   if (!plain(by)) return unreadable(`"${key}" is not an object of lists`);
@@ -140,8 +176,8 @@ export function readFaultsById(answer, ids, { key = 'faults', row } = {}) {
 /** An answer of named fault lists: every one of `names` must be a real
  * list, empty said on purpose. `rows[name]` reads that list's rows.
  * -> { kind, lists: { name: [] }, value }. */
-export function readFaultLists(answer, names, { rows = {} } = {}) {
-  const got = objectOf(answer);
+export function readFaultLists(answer, names, { rows = {}, piece } = {}) {
+  const got = objectOf(answer, { piece });
   if (!got.value) return got;
   return strictly(() => {
     const lists = Object.fromEntries(names.map((n) => [n,
@@ -152,8 +188,8 @@ export function readFaultLists(answer, names, { rows = {} } = {}) {
 
 /** `{"<key>": true|false, "words": "..."}` -> { kind: 'passed'|'no',
  * words, value } or unreadable. "true" as text is no flag. */
-export function readSaid(answer, { key = 'settled' } = {}) {
-  const got = objectOf(answer);
+export function readSaid(answer, { key = 'settled', piece } = {}) {
+  const got = objectOf(answer, { piece });
   if (!got.value) return got;
   const flag = got.value[key];
   if (typeof flag !== 'boolean') {

@@ -4,6 +4,7 @@
 // told once, in `people/held.json`, why the work is held.
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
+import { withFile } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -42,13 +43,16 @@ export function refuseRuled(dir, talk, version, words) {
 /** Files that a work is held, once a talk; `matter` is the talk's id. */
 export function tellHeld(dir, matter, why, order,
   seat = 'quality-reviewer', more = {}) {
-  const file = fileIn(dir, 'held.json');
-  const rows = heldList(file, order) ?? [];
-  const had = rows.find((r) => r.matter === matter);
-  if (had) return had;
-  const row = { ...heldRow({ order, matter, seat, why,
-    at: new Date().toISOString() }), ...more };
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeList(file, [...rows, row]);
-  return row;
+  // read and written under the one lock: two processes lose no row
+  return withFile(fileIn(dir, 'held.json'), () => {
+    const file = fileIn(dir, 'held.json');
+    const rows = heldList(file, order) ?? [];
+    const had = rows.find((r) => r.matter === matter);
+    if (had) return had;
+    const row = { ...heldRow({ order, matter, seat, why,
+      at: new Date().toISOString() }), ...more };
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    writeList(file, [...rows, row]);
+    return row;
+  });
 }

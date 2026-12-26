@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { faultWords, objectOf, readFaultLists, readFaultsById, readSaid,
-  rowsOf, saidWords, wholeOf } from './lib/strict-answer.mjs';
+  rowsOf, saidWords, scoreOf, wholeOf } from './lib/strict-answer.mjs';
 
 const EMPTY = [{}, '{}', { error: 'x' }, '{"error":"x"}', [], '[]', '',
   'no json', null, undefined, true, 'true', '...'];
@@ -19,8 +19,8 @@ const lists = (a) => readFaultLists(a, ['lost', 'wrong']);
 const shapes = (value) => {
   const text = JSON.stringify({ ...value, notes: 'one more key' });
   return [{ ...value, notes: 'x' }, text, `\`\`\`json\n${text}\n\`\`\``,
-    `Here is my answer:\n${text}\nI hope it helps.`,
-    `[looked at all four]\n${text}`];
+    `Here is my answer:\n${text}`, `${text}\nThank you.`,
+    `json ${text}`, `[judge]\n${text}`];
 };
 
 test('readFaultsById takes its good answer in every shape', () => {
@@ -95,5 +95,30 @@ test('a yes or no is a real flag with words of its own', () => {
   }
   for (const no of [0, -1, 1.5, 'two', '', null]) {
     assert.equal(wholeOf(no), undefined, String(no));
+  }
+});
+
+test('a declared failure or words beside the object are unread', () => {
+  const yes = { settled: true, words: 'ok' };
+  const text = JSON.stringify(yes);
+  const bad = [{ ...yes, failed: true }, { ...yes, status: 'error' },
+    { ...yes, status: 'failed' }, { ...yes, meta: { error: 'x' } },
+    { ...yes, error_message: 'no file' }, { ...yes, errors: ['x'] },
+    { ...yes, Settled: false }, `I could not open the frames. ${text}`,
+    `${text} but I only saw the first page`, `${text}\nI hope it helps.`,
+    `I could not see it, so here: more. ${text}`];
+  assert.deepEqual(kinds(readSaid, bad), all(bad.length));
+  assert.equal(readSaid({ ...yes, error: null, status: 'done' }).kind,
+    'passed');
+  assert.equal(readSaid({ ...yes, piece: 'p2' }, { piece: 'p1' }).kind,
+    'unreadable');
+  assert.equal(readSaid({ ...yes, piece: 'p1' }, { piece: 'p1' }).kind,
+    'passed');
+});
+
+test('a score is a number from 0 to 100', () => {
+  assert.deepEqual([0, 95, 100].map(scoreOf), [0, 95, 100]);
+  for (const no of ['95', 1e9, -1, NaN, null, true]) {
+    assert.equal(scoreOf(no), undefined, String(no));
   }
 });
