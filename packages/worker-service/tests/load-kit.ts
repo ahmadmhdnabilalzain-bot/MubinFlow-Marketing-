@@ -254,8 +254,8 @@ async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
   let moved = 0;
   for (const [artifact, version] of best) {
     const doc = { session, client, artifact, version };
-    await svc.queue.approveDocument(doc);
-    const out = await svc.queue.releaseDocument(doc);
+    await svc.queue.approveDocument!(doc);
+    const out = await svc.queue.releaseDocument!(doc);
     if (!out.ok) refusals.push(`plan ${JSON.stringify(out).slice(0, 200)}`);
     else moved = 1;
   }
