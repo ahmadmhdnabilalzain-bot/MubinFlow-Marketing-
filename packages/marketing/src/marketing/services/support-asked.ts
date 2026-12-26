@@ -18,14 +18,12 @@ export const marketingSupportLine = (s: string) =>
 export const marketingSupportSaid = (d: { en: string; ar: string }) =>
   marketingSpoken(d.en) && marketingSpoken(d.ar);
 
-/** A seat that answers with no words is asked again, three times in
- * all; nothing is drafted for it. */
+/** One asking; one that throws is a failed answer like any other. */
 export async function marketingSupportAsked(draft: MarketingSupportDrafter,
   ask: MarketingSupportAsk) {
-  let d = await draft(ask);
-  for (let n = 1; n < MARKETING_TALK_ASKS && d.ok
-    && !marketingSupportSaid(d); n += 1) {
-    d = await draft(ask);
+  try {
+    return await draft(ask);
+  } catch (e) {
+    return { ok: false as const, message: String(e), code: undefined };
   }
-  return d;
 }

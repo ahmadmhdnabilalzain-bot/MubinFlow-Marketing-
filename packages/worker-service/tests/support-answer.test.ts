@@ -89,7 +89,9 @@ describe("the seat's draft", () => {
     expect(readDraft('Here: {"en":"Hi","ar":"مرحبا","settled":true}'))
       .toEqual({ ok: true, en: "Hi", ar: "مرحبا", settled: true });
     expect(readDraft("no json")).toBeNull();
-    expect(readDraft('{"en":"","ar":"x","settled":true}')).toBeNull();
+    // empty words are an answer with nothing in it, not a failed call
+    expect(readDraft('{"en":"","ar":"x","settled":true}'))
+      .toEqual({ ok: true, en: "", ar: "x", settled: true });
     expect(readDraft('{"en":"a","ar":"b"}')).toBeNull();
   });
   it("tells the last seat the owner decides money and exceptions", () => {

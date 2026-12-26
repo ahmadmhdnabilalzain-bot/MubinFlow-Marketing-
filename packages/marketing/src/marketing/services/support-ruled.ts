@@ -7,7 +7,7 @@ import type {
 } from "@payroll/contract";
 import {
   marketingMarkOf, marketingTalkFile, marketingTalkFiled, marketingTalkRetries,
-  marketingTalkSilent, marketingTalkUnheard, marketingTalkUnmet,
+  marketingTalkUnheard, marketingTalkUnmet,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
@@ -21,7 +21,9 @@ import {
   marketingSupportOwnerLine, marketingSupportSay,
   type MarketingSupportWords,
 } from "./support-words";
-import { marketingSupportHeld } from "./support-reask";
+import {
+  marketingSupportDue, marketingSupportFailed, marketingSupportHeld,
+} from "./support-reask";
 import { marketingActRead } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 
@@ -42,9 +44,11 @@ export async function marketingSupportRuled(env: Env,
   draft: MarketingSupportDrafter, e: MarketingSupportEntry,
   prior: readonly MarketingSupportReply[], t: MarketingTalk,
   version: number): Promise<boolean> {
-  const spent = marketingTalkSilent(t, t.to) || marketingTalkUnmet(t)
+  const spent = marketingTalkUnmet(t)
     >= MARKETING_TALK_ROUNDS * (1 + marketingTalkRetries(t));
+  // a failed or empty asking is counted, and the clock holds the next
   if (!marketingTalkFiled(t) && !spent
+    && marketingSupportDue(marketingSupportFailed(t), env.now())
     && !await drafted(env, draft, e, prior, t, version)) return false;
   return marketingSupportHeld(env.store, e, t.to, env.now(),
     "ruled against, and no new reply is sent yet");
@@ -57,10 +61,10 @@ async function drafted(env: Env, draft: MarketingSupportDrafter,
     matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
     order: e.order, message: e.message, from: t.asker, final: true,
     note: noted(t) });
-  // refused before it was asked: the next pass asks
-  if (!d.ok) return true;
+  // refused before the call, for its spend cap: nothing was asked
+  if (!d.ok && d.code === "over-cap") return true;
   const now = env.now();
-  if (!marketingSupportSaid(d)) {
+  if (!d.ok || !marketingSupportSaid(d)) {
     const w = await env.store.replace(e.client, "consult",
       marketingTalkUnheard(t, t.to, now), version);
     return w.ok;

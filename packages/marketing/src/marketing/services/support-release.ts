@@ -18,6 +18,7 @@ import {
   marketingSupportBanned, marketingSupportRuled,
 } from "./support-ruled";
 import { marketingSupportByPerson } from "./support-by-person";
+import { marketingSupportStopped } from "./support-matter";
 import {
   marketingTalkDue, type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -25,8 +26,10 @@ import {
 export const marketingSupportQueue = async (env: { store: MarketingStore;
   now: () => string }, e: MarketingSupportEntry, id: string,
 text: { en: string; ar: string }) => {
-  // the door that sends: marks alone never reach a client
+  // the door that sends: marks alone never reach a client, and the
+  // matter is looked at right before anything is queued
   if (marketingSupportBlank(text)) return false;
+  if (await marketingSupportStopped(env.store, e)) return true;
   const m = await env.store.create(e.client, "client-message", {
     id, client: e.client, direction: "out", state: "queued",
     reason: "support-reply", text, to: e.email, at: env.now() });

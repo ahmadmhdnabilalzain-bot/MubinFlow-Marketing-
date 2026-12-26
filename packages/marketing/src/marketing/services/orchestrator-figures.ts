@@ -8,7 +8,8 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import {
-  marketingAskDue, marketingAskKey, marketingKeyOf, marketingReplyTodo,
+  marketingAskDue, marketingAskKey, marketingKeyOf, marketingLateTodo,
+  marketingReplyTodo,
 } from "./support-row";
 
 const GULF_MS = 4 * 3_600_000;
@@ -84,6 +85,7 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   if (a.draft) return marketingReplyTodo(a);
   const up = a.escalatedAt === undefined ? ""
     : " It was not answered in time and has been sent up to you.";
+  if (a.shelf === "chat") return marketingLateTodo(a);
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `

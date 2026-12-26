@@ -166,6 +166,7 @@ export * from "./client-send";
 export * from "./client-record";
 export * from "./step-agents";
 export * from "./job-adjust";
+export type { MarketingBuildMove } from "./talks-s";
 export * from "./job-request-routing";
 export * from "./adjust-chat";
 export * from "./concept-chat";

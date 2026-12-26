@@ -60,14 +60,16 @@ export const MarketingPassedWords = z.strictObject({ lang: Lang,
  * the line about management; the matter is in the owner's queue.
  * `deferred`: the reply was refused over its spend cap (try later). */
 export const MarketingSupportReply = z.strictObject({
-  id: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}\/[rc][1-9]$/),
+  id: z.string().regex(
+    /^sp-[a-z0-9][a-z0-9-]{0,60}\/([rc][1-9]|s[1-9]-\d{1,4})$/),
   entry: z.string().regex(/^sp-[a-z0-9][a-z0-9-]{0,60}$/),
   client: MarketingClientId,
   round: z.number().int().min(1).max(9),
   seat: Seat,
   outcome: z.enum(["answered", "escalated", "held", "deferred", "owner"]),
-  /** `deferred`: the reply was refused over its spend cap; not tried
-   * again before this instant. Its id ends in `/c<n>`, not `/r<n>`. */
+  /** `deferred`: not tried again before this instant: refused over its
+   * spend cap (id ends in `/c<n>`), or the seat gave nothing usable
+   * (`/s<round>-<n>`). */
   until: Timestamp.optional(),
   /** The queued message, when one was queued. */
   message: text(1, 120).optional(),
