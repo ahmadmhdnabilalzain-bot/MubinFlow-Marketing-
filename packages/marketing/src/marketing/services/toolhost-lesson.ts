@@ -10,6 +10,9 @@ import {
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
+import {
+  changedAsRuled, lessonProposers, lessonTalkId,
+} from "./lesson-talks";
 import { marketingTalkTell } from "./talks-s";
 import {
   marketingLessonDue, marketingMayDecide, marketingMayPropose,
@@ -103,7 +106,7 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
     : "retired" as const;
   // an approval waits for each proposer's yes before it is in force
   const waitsFor = status === "approved"
-    ? proposers(l, run.agent).map((who) => talkId(run.client, l.id,
+    ? lessonProposers(l, run.agent).map((who) => lessonTalkId(run.client, l.id,
       status, who)) : [];
   const { waitsFor: _w, ...was } = l;
   const w = lessons.replace({ ...was, status, decidedBy: run.agent,
@@ -114,31 +117,11 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
   const a = await marketingAuditMove(ports, run.client, run.agent,
     ["lesson", l.id, i.decision]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);
+  if (!await changedAsRuled(env, l, status, now.instant)) {
+    return marketingToolNo("store-failed", "nobody was asked to read it");
+  }
   const t = await toldProposers(env, l, i, status, now.instant);
   return t ?? marketingOk({ output: { id: l.id, status, notice: NOTICE } });
-}
-
-const proposers = (l: MarketingLesson, decider: string) =>
-  [...new Set([l.proposedBy, ...(l.askedBy ?? [])])]
-    .filter((who) => who !== decider);
-const talkId = (client: string, lesson: string, status: string,
-  who: string) =>
-  marketingKeyedId("talk-lesson", client, lesson, status, who);
-
-/** A proposer's yes: the approval it waited for is one talk nearer. */
-export function marketingLessonConfirmed(env: MarketingToolEnv,
-  talk: string) {
-  const lessons = store(env);
-  if (!lessons) return;
-  for (const l of lessons.list(env.run.client)) {
-    if (!l.waitsFor?.includes(talk)) continue;
-    const { waitsFor, ...rest } = l;
-    const left = waitsFor.filter((x) => x !== talk);
-    const w = lessons.replace({ ...rest,
-      ...(left.length > 0 ? { waitsFor: left } : {}) });
-    if (!w.ok) throw new Error(`lesson ${l.id} not put in force: `
-      + w.message);
-  }
 }
 
 /** Each agent that proposed the lesson is told the decision and
@@ -147,9 +130,9 @@ async function toldProposers(env: MarketingToolEnv, l: MarketingLesson,
   i: MarketingLessonDecideInput, status: string, now: string):
   Promise<MarketingToolAnswer | null> {
   const { run, ports } = env;
-  for (const who of proposers(l, run.agent)) {
+  for (const who of lessonProposers(l, run.agent)) {
     const r = await marketingTalkTell(ports.store, {
-      id: talkId(run.client, l.id, status, who),
+      id: lessonTalkId(run.client, l.id, status, who),
       client: run.client, channel: "lesson", opener: who, to: run.agent,
       jobNumber: run.task.jobNumber,
       // the decision is an event; the answer is the decider's own reason

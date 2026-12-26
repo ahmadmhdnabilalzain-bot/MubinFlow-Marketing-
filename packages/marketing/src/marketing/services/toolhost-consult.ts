@@ -19,7 +19,7 @@ import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import {
   marketingActDue, marketingActHeld,
 } from "./talks-acted";
-import { marketingLessonConfirmed } from "./toolhost-lesson";
+import { marketingLessonConfirmed } from "./lesson-talks";
 import { marketingMeetingRefiled } from "./talks-meeting-again";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
