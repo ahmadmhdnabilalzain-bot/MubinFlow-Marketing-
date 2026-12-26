@@ -43,7 +43,8 @@ describe("a held matter's row", () => {
       .toEqual([undefined, AT, got.record.answerBy]);
     expect(row!.history).toHaveLength(1);
   });
-  const answered = async (waitsOn?: "act-owed", words = "Seen.") => {
+  const answered = async (waitsOn?: "act-owed" | "ads-over-budget",
+    words = "Seen.") => {
     const w = world();
     const raise = (why: string, at = AT) => marketingHeldAlarm(w.s, C,
       "m1", "the matter", why, at, undefined, "account-manager", waitsOn);
@@ -85,22 +86,29 @@ describe("a held matter's row", () => {
       expect([row!.figures, row!.answer, row!.raisedAt])
         .toEqual(["the disk is full", undefined, AT]);
     });
-  it("lets an owed act sleep a day, then asks once with a new deadline",
-    async () => {
-      const w = await answered("act-owed", "Held until Monday.");
+  it.each(["act-owed", "ads-over-budget"] as const)(
+    "lets %s sleep a day, then asks once with a new deadline",
+    async (kind) => {
+      const w = await answered(kind, "Held until Monday.");
       const at = (h: number) =>
         new Date(Date.parse(AT) + h * 3_600_000).toISOString();
       for (const h of [1, 12, 23]) {
-        expect((await w.raise("changed", at(h))).answer).toBeDefined();
+        expect((await w.raise("first", at(h))).answer).toBeDefined();
       }
-      const open = await w.raise("changed", at(24));
+      const open = await w.raise("first", at(24));
       expect([open.answer, open.raisedAt]).toEqual([undefined, AT]);
       expect(open.answerBy > at(24)).toBe(true);
       for (const h of [25, 49, 73]) {
-        expect(await w.raise("changed", at(h))).toMatchObject(
+        expect(await w.raise("first", at(h))).toMatchObject(
           { answerBy: open.answerBy, history: open.history });
       }
     });
+  it("opens a sleeping act at once when its matter changes", async () => {
+    const w = await answered("act-owed");
+    const open = await w.raise("second", AT);
+    expect([open.answer, open.figures]).toEqual([undefined, "second"]);
+    expect(open.history).toHaveLength(1);
+  });
   it("goes up again after it was sent up, closed and reopened",
     async () => {
       const w = world();

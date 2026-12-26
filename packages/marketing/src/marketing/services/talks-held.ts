@@ -33,29 +33,31 @@ type WaitsOn = MarketingAlarm["waitsOn"];
 const talkOver = (t: MarketingTalk) =>
   t.state === "confirmed" && !marketingTalkDue(t);
 
-/** Each reason a row waits on: when the sweep ends it, and when one a
- * person answered opens again. A reason with no line here (a thing not
- * sent, not there, not begun, or told once) is closed only by the code
- * that sees it done. */
+/** A reason with no line in ENDS (a thing not sent, not there, not begun,
+ * or told once) is closed only by the code that sees it done. */
 const DAY_MS = 86_400_000;
-type Rule = { over: (t: MarketingTalk) => boolean;
-  again: (was: MarketingAlarm, now: MarketingAlarm) => boolean };
+/** `over`: the talk's state in which the sweep closes the row; without
+ * it only the raiser does. `repeats`: answered and still so, it is asked
+ * again a day later, for money waits on it. */
+type Rule = { over?: (t: MarketingTalk) => boolean; repeats: boolean };
 const ENDS: Record<NonNullable<WaitsOn>, Rule> = {
-  // the answer releases the talk and a later hold has its own name: a
-  // shelf may tell of this one before it has read that answer
-  "talk-open": { over: talkOver, again: () => false },
-  // money waits on it: an answer lets it sleep a day, whatever it says
-  "act-owed": { over: talkOver, again: (was, now) =>
-    Date.parse(now.raisedAt) - Date.parse(was.answer!.at) >= DAY_MS },
+  "talk-open": { over: talkOver, repeats: false },
+  "act-owed": { over: talkOver, repeats: true },
+  // a lowered budget the campaign does not yet keep to
+  "ads-over-budget": { repeats: true },
 };
 
-/** Whether a row a person answered opens again. A talk's hold does not:
- * the answer releases it, and a shelf may tell of it before reading that
- * answer. A row with no reason opens when it says something new. */
+/** Whether a row a person answered opens again: it now says another
+ * thing, or its kind repeats and a day has passed. A talk's hold does
+ * not: the answer releases it, and a shelf may tell of it before reading
+ * that answer. */
 function opensAgain(was: MarketingAlarm, now: MarketingAlarm) {
   if (now.subject.startsWith("talk ")) return false;
-  return now.waitsOn ? ENDS[now.waitsOn].again(was, now)
-    : was.figures !== now.figures || was.clientWords !== now.clientWords;
+  if (was.figures !== now.figures || was.clientWords !== now.clientWords) {
+    return true;
+  }
+  return now.waitsOn !== undefined && ENDS[now.waitsOn].repeats
+    && Date.parse(now.raisedAt) - Date.parse(was.answer!.at) >= DAY_MS;
 }
 
 /** `was` brought up to what `now` says. The same matter keeps its first
@@ -77,7 +79,9 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
     delete kept.escalatedTo;
   }
   // asked again after an answer: a deadline from now, not one long past
-  if (was.answer && now.waitsOn === "act-owed") kept.answerBy = now.answerBy;
+  if (was.answer && now.waitsOn && ENDS[now.waitsOn].repeats) {
+    kept.answerBy = now.answerBy;
+  }
   return { ...kept, figures: now.figures, clientWords: now.clientWords,
     ...history.length ? { history } : {},
     ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };
@@ -253,7 +257,7 @@ export async function marketingTalkRowsOver(store: MarketingStoreOps,
       row.subject.split(" #")[0] === `talk ${c.id}`
       || row.subject === marketingTalkActSubject(c)
       || row.subject === `act ${c.consultTask}`);
-    if (!t || !ENDS[row.waitsOn!].over(t)) continue;
+    if (!t || !ENDS[row.waitsOn!].over?.(t)) continue;
     if (!await marketingHeldOver(store, client, row.subject,
       `talk ${t.id} is confirmed`, at)) {
       throw new Error(`talk-held/${row.subject} could not be closed`);
