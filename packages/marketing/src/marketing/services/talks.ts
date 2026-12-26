@@ -79,8 +79,10 @@ async function park(store: MarketingStore, task: MarketingTask):
 
 /** Whether a talk holds the delivery of job `job`, which is order
  * `order` (null: the job could not be read, so nothing is let by). */
-function holds(c: MarketingTalk & { order?: string | undefined },
-  job: string | undefined, order: string | null | undefined) {
+function holds(c: MarketingTalk & { order?: string | undefined;
+  housekeeping?: true | undefined }, job: string | undefined,
+order: string | null | undefined) {
+  if (c.housekeeping) return false;
   // no job yet: a named order is let by another job's or order's talk;
   // asked of the whole client, every talk counts
   if (job === undefined) {

@@ -12,6 +12,10 @@ import { marketingSurveyFigures }
   from "../../../src/marketing/services/survey-figures";
 import { marketingToolPublic }
   from "../../../src/marketing/services/toolhost-public";
+import { marketingTalkHold }
+  from "../../../src/marketing/services/talks";
+import { marketingAlarmUp }
+  from "../../../src/marketing/services/talks-alarm";
 import { t9Rig } from "./t9-kit";
 
 const C = "demo-bakery";
@@ -70,6 +74,20 @@ describe("a price table too old to read with", () => {
       expect(got.talks[0]).toMatchObject({ channel: "escalation" });
       expect(JSON.stringify(got.talks[0])).toContain("operations-manager");
     });
+
+  it("holds no delivery or closing, unlike any other alarm", async () => {
+    const { b, ports } = await rig();
+    await b.open(INSTA);
+    expect((await alarms(ports)).talks).toHaveLength(1);
+    expect(await marketingTalkHold(ports.store, C)).toBeNull();
+    expect(await marketingTalkHold(ports.store, C, undefined, "o1"))
+      .toBeNull();
+    await marketingAlarmUp(ports.store, { client: C, kind: "post-behind",
+      subject: "p1", figures: "low", answerBy: "2026-12-08T09:00:00.000Z",
+      raisedAt: "2026-12-07T09:00:00.000Z", clientWords: "Low.",
+      owner: "account-manager" }, "2026-12-07T09:00:00.000Z");
+    expect(await marketingTalkHold(ports.store, C)).toContain("1 talk(s)");
+  });
 
   it("does the same for the team's figures tool", async () => {
     const { ports } = await rig();
