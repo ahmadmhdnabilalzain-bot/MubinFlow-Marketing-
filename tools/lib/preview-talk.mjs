@@ -7,7 +7,8 @@ import { ruledText } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
+import { agentSeat, doorSeats, filedAs, laterAnswer, metByWork, settleSoFar,
+  talkFor,
   spokeOf,
   talksAt, talksUnder, versionTag, wasRuled } from './talk-seats.mjs';
 import { askerCheck } from './talk-seat.mjs';
@@ -118,6 +119,10 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
         .digest('hex')}`;
       last = { text: prompt ?? judged,
         files: [{ name: 'preview.png', bytes }] };
+      if (passed) {
+        await metByWork(store.talks, store.save,
+          'New work came on the ruling: the creative director passed it.');
+      }
       const { id, open } = talkFor(store.talks, root, version);
       if (passed && !open) return;
       // a picture the talk has spoken of, read again, says nothing new

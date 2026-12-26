@@ -15,10 +15,10 @@ import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
 import { best, bought, declare, fitting, gated, heldOf, keptSeat, mayBuy,
-  noSpentRow, owed, paidOf, print, REFUSED_TOO, refusedToo, refusedWork,
+  noSpentRow, owed, paidOf, print, refusedToo, refusedWork, releasedNote,
   refuseGate, releases, spentRow } from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { doorSeats, takable } from './talk-seats.mjs';
+import { doorSeats, metByWork, takable } from './talk-seats.mjs';
 import { writerModel } from './card-prompt-write.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
@@ -279,7 +279,13 @@ async function shownRow(card, k, d, paid, mine) {
   fs.copyFileSync(path.join(k.out, shown.file), png);
   recordMade(png, shown);
   const why = shown.released && !shown.faults.length ? [] : against(shown);
-  if (why.length && mine().some((p) => p.released)) why.push(REFUSED_TOO);
+  const note = why.length && releasedNote(paid);
+  if (note) why.push(note);
+  if (!why.length) {
+    const store = talksAt(k.talks);
+    await metByWork(store.talks, store.save,
+      'New work came on the ruling: the reader passed it.');
+  }
   if (!why.length && owed(paid, [k.talks])) {
     paid.taken = (paid.taken ?? 0) + 1;
     paid.save();

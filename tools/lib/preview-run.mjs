@@ -277,7 +277,9 @@ async function rounds(c, i, d, k) {
     k.fix = r.fix;
     if (r.kind === 'ruled') {
       // a ruled concept buys no further picture but a release's one
-      if (!owed(k.paid, k.talks())) {
+      // pictures on file the talk has not judged are still looked at
+      if (!owed(k.paid, k.talks())
+        && !mine(k).filter((p) => p.file)[k.round]) {
         k.ruled = true;
         break;
       }

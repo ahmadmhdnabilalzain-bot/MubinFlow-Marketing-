@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { recordMade } from './picture-record.mjs';
-import { fitting, mayBuy, print, REFUSED_TOO, spentRow }
+import { fitting, mayBuy, print, releasedNote, spentRow }
   from './paid-pictures.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 
@@ -27,8 +27,8 @@ export const spentAt = (c, i, k) => ({ job: i.job, dir: k.dir,
 export function told(c, i, k, reasons) {
   const gate = k.paid.gate?.drawn === k.drawn;
   if (!k.ruled && !gate && mayBuy(k.paid, k.drawn, k.talks())) return;
-  if (k.paid.pictures.some((p) => p.released)
-    && !reasons.includes(REFUSED_TOO)) reasons.push(REFUSED_TOO);
+  const note = releasedNote(k.paid);
+  if (note && !reasons.includes(note)) reasons.push(note);
   spentRow({ ...spentAt(c, i, k), ledger: k.paid.file,
     why: `the preview of concept ${c.id} is held, ${gate
       ? 'its prompt was refused twice and a release writes it once more'

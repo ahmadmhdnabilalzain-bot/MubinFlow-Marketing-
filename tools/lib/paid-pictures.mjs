@@ -138,13 +138,24 @@ export async function bought(paid, a, buy) {
 }
 
 export const REFUSED_TOO = 'the take a person released was refused too';
+const LOST_TOO = 'the take a person released was paid for and never '
+  + 'arrived';
 
-/** What a held talk's row adds where a released take was judged and did
- * not pass. */
-export const refusedToo = (paid) => (paid?.pictures.some((p) => p.released
-  && (p.faults?.length || (p.judged
-    && p.judged.verdict.outcome !== 'pass')))
-  ? ` (${REFUSED_TOO})` : '');
+/** What became of a released take that did not pass: refused, or paid for
+ * and never arrived. '' where there is none or it is not yet judged. */
+export function releasedNote(paid) {
+  const last = paid?.pictures.findLast((p) => p.released);
+  if (!last) return '';
+  if (!last.file) return LOST_TOO;
+  return last.faults?.length || (last.judged
+    && last.judged.verdict.outcome !== 'pass') ? REFUSED_TOO : '';
+}
+
+/** The same, as a held talk's row adds it. */
+export const refusedToo = (paid) => {
+  const note = releasedNote(paid);
+  return note ? ` (${note})` : '';
+};
 
 /** The refused picture and the prompt it was made from, for the maker. */
 export function refusedWork(paid, entry) {

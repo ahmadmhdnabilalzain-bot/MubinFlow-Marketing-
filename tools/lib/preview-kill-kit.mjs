@@ -13,8 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 const KIT = fileURLToPath(new URL('../fixtures/preview-kill-run.mjs',
   import.meta.url));
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'kill-'));
-const run = (kind, dir, story, nth = 0) => new Promise((done) => {
+export const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'kill-'));
+export const run = (kind, dir, story, nth = 0) => new Promise((done) => {
   const p = spawn(process.execPath, ['--import', 'tsx', KIT, kind, dir,
     story, String(nth)], { env: { ...process.env,
     MF_JOBS_ROOT: path.join(dir, 'jobs') } });
@@ -22,10 +22,11 @@ const run = (kind, dir, story, nth = 0) => new Promise((done) => {
   p.stderr.on('data', (x) => { err += x; });
   p.on('close', (status) => done({ status, err }));
 });
-const out = (dir) => JSON.parse(fs.readFileSync(`${dir}.out`, 'utf8'));
-const count = (dir) => fs.readFileSync(path.join(dir, 'calls.log'), 'utf8')
+export const out = (dir) => JSON.parse(fs.readFileSync(`${dir}.out`, 'utf8'));
+export const count = (dir) =>
+  fs.readFileSync(path.join(dir, 'calls.log'), 'utf8')
   .trim().split('\n').reduce((a, k) => ({ ...a, [k]: (a[k] ?? 0) + 1 }), {});
-const rows = (dir) => fs.readdirSync(dir, { recursive: true })
+export const rows = (dir) => fs.readdirSync(dir, { recursive: true })
   .filter((f) => /(^|\/)(held|order)\.json$/.test(f))
   .flatMap((f) => {
     const v = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
