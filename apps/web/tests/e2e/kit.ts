@@ -23,6 +23,15 @@ export function makeRun(): string {
   return folder;
 }
 
+/** Gives a run folder its paid orders: accounts are connected only for
+ * what a paid order names. */
+export function addPaidOrders(folder: string): string {
+  const r = spawnSync("npx", ["tsx", "scripts/add-paid-order.ts", folder],
+    { cwd: WEB, encoding: "utf8" });
+  if (r.status !== 0) throw new Error(r.stderr || r.stdout);
+  return folder;
+}
+
 export type { Server };
 
 /** Starts the application on a folder, on a free port of its own, and

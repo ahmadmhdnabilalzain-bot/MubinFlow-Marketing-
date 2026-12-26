@@ -18,12 +18,13 @@ import { postHandler } from "../src/schedule-post-handler";
 import { scheduleOrderJobs } from "../src/schedule-order";
 import type { SocialRecord } from "../src/social-order-types";
 import { spendGates } from "../src/spend-gate";
+import { agreed } from "./agreed-kit";
 import { ACCOUNTS } from "./schedule-kit";
 import { addClient, movingClock, open } from "./kit";
 
 const NOW = "2026-12-21T06:00:00Z";
 const REC: ScheduleOrderRecord = { profileId: "p1",
-  platforms: ["instagram"], campaign: true, periodStart: "2026-12-01",
+  campaign: true, periodStart: "2026-12-01",
   periodDays: 30, contentOrder: "s1", campaignBudget: { dailyAed: 50,
     days: 4, sendsTo: "https://bakery.example/menu", objective:
     "engagement" } };
@@ -44,6 +45,7 @@ function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
     r.headers.authorization ?? "", method: r.method }); return fake.http(r); };
   const queue: { uniqueKey?: string | undefined }[] = [];
   const d: ScheduleDoors = { records, http, now: () => NOW,
+    ports: agreed("s1"),
     settings: { agencyAccountIds: ["ours1"], zernio: { keySecret: "zernio-key",
       redirectUrl: "https://app.example/linked", live: o.live ?? true } },
     secrets: { get: async (n) => n === "zernio-key"
@@ -55,8 +57,7 @@ function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
       : { ok: true },
     enqueue: async (u) => { queue.push(u); } };
   const seed = async () => {
-    await records.put(ORDERS, "demo-bakery/o1", { ...REC,
-      ...(o.platforms ? { platforms: o.platforms } : {}) });
+    await records.put(ORDERS, "demo-bakery/o1", REC);
     if (!o.noForm) await records.put("social-form", "demo-bakery/s1", {
       platforms: (o.platforms ?? ["instagram"]).map((x) => ({
         platform: x, handle: "" })), goal: "g", package: 1, answers: {} });
@@ -494,5 +495,36 @@ describe("no social form on the order (4uk)", () => {
       expect(t.fake.calls.filter((c) => c.method !== "GET")).toEqual([]);
       expect(await t.records.get("schedule-order", "demo-bakery/o1"))
         .toBeUndefined();
+    });
+});
+
+describe("a link is asked only for what the client said yes to", () => {
+  const rewritten = async (t: ReturnType<typeof setup>) => {
+    await t.seed();
+    await t.records.put("social-form", "demo-bakery/s1", { platforms: [
+      { platform: "instagram", handle: "" },
+      { platform: "linkedin", handle: "" }], goal: "g", package: 1,
+    answers: {} });
+    return (await schedulePorts(t.d)).config("demo-bakery", "o1");
+  };
+  it("a form changed after the yes changes no link", async () => {
+    const t = setup();
+    t.d.ports = agreed("s1", { held: ["instagram"] });
+    expect((await rewritten(t)).platforms).toEqual(["instagram"]);
+  });
+  it("an older order keeps its yes when the chat moved on", async () => {
+    const t = setup();
+    t.d.ports = agreed("s2", { held: ["linkedin"] });
+    const newer = t.d.ports.store.get;
+    const older = agreed("s1", { kept: ["instagram"] }).store.get;
+    t.d.ports.store.get = ((c, k, key) => k === "signup-order"
+      ? older(c, k, key) : newer(c, k, key)) as typeof newer;
+    expect((await rewritten(t)).platforms).toEqual(["instagram"]);
+  });
+  it.each([{ state: "awaiting-payment" }, { yes: false }])(
+    "no paid order or no yes (%o): no platform", async (o) => {
+      const t = setup();
+      t.d.ports = agreed("s1", o);
+      expect((await rewritten(t)).platforms).toEqual([]);
     });
 });

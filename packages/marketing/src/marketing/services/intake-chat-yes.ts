@@ -6,16 +6,28 @@ import type { MarketingStore } from "../ports";
 
 export type MarketingOrderYes = { at: string; by: string; hash: string };
 
+/** The platforms a form ticks; none when it lists none. */
+export function marketingFormPlatforms(form: unknown):
+  string[] | undefined {
+  const rows = (form as { platforms?: unknown } | undefined)?.platforms;
+  if (!Array.isArray(rows)) return undefined;
+  return rows.map((p) => (p as { platform?: unknown })?.platform)
+    .filter((p): p is string => typeof p === "string");
+}
+
 /** False only when the order is on file and the write was refused. A
  * chat with no order on file yet has nothing to mark. */
 export async function marketingYesOnOrder(
   store: Pick<MarketingStore, "get" | "replace">, client: string,
-  order: string, yes: MarketingOrderYes | null): Promise<boolean> {
+  order: string, yes: MarketingOrderYes | null,
+  form?: unknown): Promise<boolean> {
   const r = await store.get(client, "signup-order", order);
   if (!r.ok) return true;
   const { briefYes: _was, ...rest } = r.record;
+  const platforms = marketingFormPlatforms(form);
   const w = await store.replace(client, "signup-order",
-    yes ? { ...rest, briefYes: yes } : rest, r.version);
+    yes ? { ...rest, briefYes: { ...yes,
+      ...(platforms ? { platforms } : {}) } } : rest, r.version);
   return w.ok;
 }
 

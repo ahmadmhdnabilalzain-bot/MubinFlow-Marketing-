@@ -210,7 +210,7 @@ describe("the return from the ads connect marks the account", () => {
         username: "bake", owned: true }];
       expect(await a.linked(CLIENT, ORDER)).toEqual(only);
       expect(await a.returned(CLIENT, { profileId: "prof-1",
-        accountId: "tt1" })).toBe(true);
+        accountId: "tt1" }, async () => true)).toBe(true);
       // marked by the return, the plain-named one still names no ads
       // platform of v2, so nothing is added
       expect(await a.linked(CLIENT, ORDER)).toEqual(only);
@@ -219,10 +219,15 @@ describe("the return from the ads connect marks the account", () => {
     const a = port();
     const before = await a.linked(CLIENT, ORDER);
     expect(await a.returned(CLIENT, { profileId: "prof-9",
-      accountId: "tt1" })).toBe(false);
+      accountId: "tt1" }, async () => true)).toBe(false);
     expect(await a.returned("another", { profileId: "prof-1",
-      accountId: "tt1" })).toBe(false);
+      accountId: "tt1" }, async () => true)).toBe(false);
     expect(await a.linked(CLIENT, ORDER)).toEqual(before);
+  });
+  it("marks nothing for an order that is not paid (5dq)", async () => {
+    const a = port();
+    expect(await a.returned(CLIENT, { profileId: "prof-1",
+      accountId: "tt1" }, async () => false)).toBe(false);
   });
 });
 
