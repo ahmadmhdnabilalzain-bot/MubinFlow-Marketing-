@@ -9,7 +9,8 @@ import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { carryTalks, fileCardRows, heldAsFiled, talkReply, talkWaits }
+import { carryTalks, fileCardRows, heldAsFiled, reworkAgain,
+  talkReply, talkWaits }
   from './card-talk-step.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
 import { parseCards } from './concept-cards.mjs';
@@ -76,7 +77,7 @@ async function cardsStep({ file, deps, jobNumber }) {
   const before = filed(file);
   const waits = heldAsFiled(file, before, jobNumber);
   if (waits) return fail('failed', waits);
-  const asked = askedAfresh(before);
+  const asked = reworkAgain(askedAfresh(before), before, file, jobNumber);
   const d = { models: deps.models, job: jobNumber, jobsRoot: deps.jobsRoot,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
       call), deps.models, asked) };

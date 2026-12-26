@@ -8,6 +8,7 @@ import { seatsOf } from './concept-cards.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { rankSystem, SHOW } from './concept-select.mjs';
+import { unsettled } from './talk-state.mjs';
 
 const NO_ANSWER = /reader gave no answer/;
 
@@ -28,9 +29,9 @@ export function refusedParts(rec) {
  * counts, so a stopped run replays what it already paid for. */
 export function askedAfresh(before) {
   const asked = { ...before?.asked };
-  // a ruled talk still waiting asks nothing afresh: its ruling stands
-  if (before?.status === 'held' && !(before.talks ?? []).some((t) => t.state
-    !== 'confirmed' && t.turns.some((x) => x.kind === 'ruling'))) {
+  // a ruled talk still unsettled asks nothing afresh: its ruling stands
+  if (before?.status === 'held' && !(before.talks ?? []).some((t) =>
+    unsettled(t) && t.turns.some((x) => x.kind === 'ruling'))) {
     for (const p of refusedParts(before)) asked[p] = (asked[p] ?? 0) + 1;
   }
   return asked;
@@ -45,7 +46,12 @@ export function afreshAsk(ask, journal, models, asked) {
     // the rule read and a card's correction are their own parts: neither
     // is a writer's first call, and both replay as they are
     if (isRuleSystem(q.system)) return 'rules';
-    if (MEND.test(q.task)) return 'mend';
+    // a ruled rework is its card's own part: a release asks it again
+    if (MEND.test(q.task)) {
+      const id = /Ruling to follow[\s\S]*?/.test(q.task)
+        && /"id":\s*"(card-[\w-]+)"/.exec(q.task)?.[1];
+      return id ? `rework:${id}` : 'mend';
+    }
     if (q.system === FRESH_SYSTEM) return 'reader';
     if (q.system === rankSystem) return 'ranker';
     const tag = tags.get(/Your lens: ([\w-]+)\./.exec(q.system)?.[1]);

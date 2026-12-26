@@ -58,6 +58,19 @@ const word = (d) => async (t) => {
   return { confirmed: v.settled, words: v.words };
 };
 
+/** `asked`, with the rework of each card whose ruled talk came to nothing
+ * and whose row has since been released marked to be asked again. */
+export function reworkAgain(asked, before, file, job) {
+  const open = new Set(openRows(file, job).map((r) => r.matter));
+  const card = `${job}/card-`;
+  for (const t of (before?.talks ?? []).filter((x) => stuck(x)
+    && x.id.startsWith(card) && !open.has(x.id))) {
+    const part = `rework:${t.id.slice(card.length)}`;
+    asked[part] = (asked[part] ?? 0) + 1;
+  }
+  return asked;
+}
+
 /** `rec` with every waiting talk of the record on file that this run did
  * not take up: a filed talk never leaves the record unconfirmed. One whose
  * card now has a score is put to the ranker for its word. */

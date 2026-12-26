@@ -10,6 +10,8 @@ import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { releaseAll } from './lib/card-release-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
 
@@ -38,7 +40,9 @@ function order(seat) {
   };
   const ask = async (q) => {
     const have = q.task.includes(HAVE_ASK);
-    calls.push(have ? 'have' : `${q.channel} ${q.task.slice(0, 60)}`);
+    const rework = q.task.includes('Ruling to follow');
+    calls.push(have ? 'have' : rework ? 'rework'
+      : `${q.channel} ${q.task.slice(0, 60)}`);
     if (have) return { text: seat.yes, costUsd: 0 };
     // the dropper's check of its own taken-back drop
     if (q.task.startsWith('Confirm or not.')) {
@@ -48,7 +52,6 @@ function order(seat) {
     if (q.task.startsWith(TALK_FORM.rule)) {
       return { text: ruled('rule.', seat.stands), costUsd: 0 };
     }
-    const rework = q.task.includes('Ruling to follow');
     if (rework && seat.die) throw new Error('the run stopped here');
     const r = mark(q, await deps.ask(q));
     return rework && !seat.stuck ? { ...r, text: r.text
@@ -64,7 +67,7 @@ function order(seat) {
       rows: (JSON.parse(fs.readFileSync(file, 'utf8')).approvals ?? [])
         .filter((x) => x.kind === 'held') };
   };
-  return { run, calls, release: () => releaseAll(file) };
+  return { run, calls, file, release: () => releaseAll(file) };
 }
 
 /** A headline of a card a clean run keeps. */
@@ -135,3 +138,37 @@ test('a rework that comes to nothing: ten runs, no call', async () => {
   if (first.ok) assert.ok(!kept.includes(seat.low), 'the ruled card shipped');
   else assert.ok(first.rows.length > 0, 'held with no row');
 });
+
+/** The Account Manager's answer to every open row, by the real release. */
+async function answerAll(file) {
+  for (const r of openRows(file, 'job-1')) {
+    await releaseRow(file, 'job-1', { matter: r.matter, words: 'Again.',
+      by: 'account-manager' });
+  }
+}
+
+for (const complies of [true, false]) {
+  test(`released, the stuck writer is asked again: complies ${complies}`,
+    async () => {
+      const seat = { yes: had('I have it.'), stands: false, stuck: true,
+        low: await victim() };
+      const { run, file } = order(seat);
+      await run();
+      seat.stuck = !complies;
+      await answerAll(file);
+      const next = await run();
+      assert.equal(next.calls.filter((c) => c === 'rework').length, 1,
+        'the writer was not asked again, alone');
+      assert.equal(next.calls.filter((c) => c === 'have'
+        || c.includes(TALK_FORM.rule.slice(0, 30))).length, 0);
+      if (complies) {
+        assert.ok(next.calls.some((c) => c.startsWith('cards-review')),
+          'the changed card did not go to its judge');
+        assert.ok(!next.rows.some((r) => r.matter.includes('/card-')));
+        return;
+      }
+      assert.equal(next.ok, false);
+      assert.ok(next.rows.length > 0, 'held with no row');
+      assert.deepEqual((await run()).calls, []);
+    });
+}
