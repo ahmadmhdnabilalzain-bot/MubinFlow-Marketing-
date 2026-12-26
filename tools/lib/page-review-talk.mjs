@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 // The page-review channel (org/talk-channels.json): a page the reviewer
 // refused is a talk with the maker of the site. The maker answers with
 // the next build; the reviewer's own verdict on that build confirms or
@@ -5,14 +6,16 @@
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
+import { textParts } from './page-seen-code.mjs';
+import { seenDiff, seenOf } from './page-seen.mjs';
+import { buildSystem } from '../media-review.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
-import { buildOf } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { goesOn } from './talk-state.mjs';
+import { goesOn, waits } from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -42,6 +45,184 @@ export function pageHeld(file, jobNumber) {
   }
 }
 
+const BUILDS = /\[build [^\]]+\]/g;
+
+const folderOf = (file, buildDir) =>
+  path.resolve(path.dirname(file), buildDir);
+
+/** No honest answer to what a visitor sees of a build. */
+export class CannotSay extends Error {}
+
+/** What a visitor sees of one built folder, looked at once a step. */
+async function looked({ file, looks = new Map(), deps }, dir) {
+  if (!looks.has(dir)) {
+    looks.set(dir, (deps?.seen ?? seenOf)(dir,
+      { keep: path.join(path.dirname(file), 'looks') }));
+  }
+  const seen = await looks.get(dir);
+  if (seen.cannot) throw new CannotSay(seen.cannot);
+  return { ...seen, dir };
+}
+
+const PICTURE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
+
+/** The pictures that are other than they were, each as it was and is: a
+ * view may hold neither. */
+function pictures(was, now) {
+  const at = (look, f) => {
+    const file = path.join(look.dir, f);
+    return fs.existsSync(file) ? fs.readFileSync(file) : null;
+  };
+  return Object.keys({ ...was.code.text, ...now.code.text })
+    .filter((f) => PICTURE.test(f) && was.code.text[f] !== now.code.text[f])
+    .slice(0, 3).flatMap((f) => [['before', was], ['now', now]]
+      .map(([when, look]) => ({ name: `${when} ${f}`, bytes: at(look, f) }))
+      .filter((x) => x.bytes));
+}
+
+const newest = (order, file) =>
+  folderOf(file, buildRecordOf(order).rec.buildDir);
+
+const marked = (seen) => `[build sha256:${seen.mark}+${seen.code.print}]`;
+
+/** Each build a page was refused on, with what it was refused for. */
+export const refusedMarks = (order) => pageTalks(order)
+  .filter((t) => t.state !== 'confirmed' || t.stands === false)
+  .flatMap((t) => t.turns.flatMap((x) => x.text.match(BUILDS) ?? [])
+    .map((mark) => ({ mark, why: t.answer ?? t.question })));
+
+/** What a visitor sees of the newest build. */
+export const lookNow = (ctx, order) => looked(ctx, newest(order, ctx.file));
+
+/** The newest build of this mark still on disk, as seen. */
+export async function buildOfMark(ctx, order, is) {
+  const dirs = list(order.records)
+    .filter((r) => r.artifact === 'website-build' && r.buildDir)
+    .map((r) => folderOf(ctx.file, r.buildDir)).reverse();
+  for (const dir of dirs) {
+    const seen = await looked(ctx, dir).catch((e) => {
+      if (e instanceof CannotSay) return null;
+      throw e;
+    });
+    if (seen && is(marked(seen))) return seen;
+  }
+  return null;
+}
+
+/** The mark of the newest build in a talk: what shows of it, and its
+ * code without what says nothing. */
+export const buildMark = async (ctx, order) =>
+  marked(await looked(ctx, newest(order, ctx.file)));
+
+/** Held, and the Account Manager told, where a build cannot be read. */
+export function pageCannot({ file, jobNumber }, why) {
+  const said = `cannot say what a visitor sees of the build: ${why}`;
+  fileHeld(file, { order: jobNumber, matter: `page-review:${jobNumber}:seen`,
+    seat: MAKER, why: `the page is held: ${said}` });
+  return { ok: false, code: 'failed', told: true,
+    message: `page review: held: ${said}` };
+}
+
+/** The builds judged before a ruling that says "does not stand". */
+const ruledAgainst = (order) => new Set(pageTalks(order)
+  .filter((t) => t.stands === false)
+  .flatMap((t) => t.turns.slice(0, t.turns.findLastIndex(
+    (x) => x.kind === 'ruling')))
+  .flatMap((x) => x.text.match(BUILDS) ?? []));
+
+/** A ruling that says "does not stand" and is not yet met. */
+const owed = (order) => pageTalks(order).findLast((t) => wasRuled(t)
+  && t.stands === false && !t.acted);
+export const pageOwed = (order) => owed(order) !== undefined;
+
+/** A ruling a failed run left unmade is made before anything is judged,
+ * so no passing verdict is filed on pages it is about to refuse. */
+export async function pageRuleFirst({ file }, ask) {
+  const talks = list(readOrder(file).talks);
+  const t = pageTalks({ talks }).find((x) => x.ruler && !wasRuled(x));
+  if (!t) return;
+  const said = saying(ask);
+  const none = async () => null;
+  const built = buildRecordOf(readOrder(file)).rec.buildDir;
+  await settle(talks, { id: t.id, channel: 'page-review', opener: REVIEWER,
+    answerer: MAKER, act: none, again: none, read: none,
+    material: () => folderWork(t.turns.map((x) => x.text).join('\n'),
+      folderOf(file, built)),
+    rule: (x) => said(x.ruler, 'rule', JSON.stringify(x.turns)),
+    have: (who, x) => said(who, 'have', `--- the ruling ---\n${x.answer}`),
+    save: () => writeOrder(file, { ...readOrder(file), talks }) });
+}
+
+const MET = 'Answer with JSON only: {"met": true or false, "words": "why, '
+  + 'in your own words"}.';
+
+/** What changed since that build, in words and in pictures. */
+async function sinceRuled(ctx, order) {
+  const now = await looked(ctx, newest(order, ctx.file));
+  const against = ruledAgainst(order);
+  const was = await buildOfMark(ctx, order, (m) => against.has(m));
+  const diff = was ? seenDiff(was, now) : null;
+  const names = diff ? ['changed', 'added', 'removed']
+    .map((k) => `${k}: ${diff[k].join(', ') || 'none'}`).join('\n')
+    : 'the ruled build is no longer on disk';
+  const views = diff ? [...diff.changed, ...diff.added]
+    .map((k) => k.split(' ')[0]) : Object.keys(now.views);
+  const picture = (name, shot) => ({ name, bytes: fs.readFileSync(shot) });
+  // what a pointer or an opening brings up now and did not before
+  const states = (k) => (now.views[k]?.states ?? []).filter((x) => !(was
+    ?.views[k]?.states ?? []).some((y) => y.hash === x.hash)).slice(0, 2)
+    .map((x) => picture(`now ${k} ${x.name}.png`, x.shot));
+  const files = views.slice(0, 6).flatMap((k) => [...[['before', was],
+    ['now', now]].filter(([, at]) => at?.views[k]?.shot).map(([when, at]) =>
+    picture(`${when} ${k}.png`, at.views[k].shot)), ...states(k)]);
+  if (was) files.push(...pictures(was, now));
+  const unshown = now.unshown?.length
+    ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
+  const read = was ? textParts(was.code.text, now.code.text)
+    : { parts: [], files: [], tooLong: false };
+  return { files, text: `${names}${unshown}`, read };
+}
+
+/** Whether the newest build meets the ruling still owed, in the
+ * reviewer's own words; null where none is owed. */
+export async function pageMet(ctx, ask) {
+  const order = readOrder(ctx.file);
+  const talk = owed(order);
+  if (!talk) return null;
+  const since = await sinceRuled(ctx, order);
+  const { parts, files, tooLong } = since.read;
+  if (tooLong) return unread(ctx, files);
+  // changed text is read to its end, an asking a part; one fault is a fault
+  const lines = parts.length ? parts.map((x, i) => `\nText files, the lines `
+    + `that differ, part ${i + 1} of ${parts.length}:\n${x}`) : [''];
+  let got;
+  for (const part of lines) {
+    const reply = await ask(REVIEWER, { step: 'met', files: since.files,
+      system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
+      task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
+        + `changed ---\n${since.text}${part}\nDoes the page as it now is meet `
+        + 'the ruling?' });
+    got = metOf(reply.text);
+    if (!got.met) break;
+  }
+  return got;
+}
+
+/** More than can be read is never passed: the Account Manager is told. */
+function unread({ file, jobNumber }, files) {
+  const words = `the changed text is too long to be read: ${files.join(', ')}`;
+  fileHeld(file, { order: jobNumber, matter: `page-review:${jobNumber}:text`,
+    seat: MAKER, why: `the page is held: ${words}` });
+  return { met: false, words };
+}
+
+function metOf(text) {
+  let o;
+  try { o = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); } catch { o = {}; }
+  const words = typeof o.words === 'string' ? o.words.trim() : '';
+  return { met: o.met === true && words !== '', words };
+}
+
 /** A page ruled on and not confirmed by both: the missing yes is asked in
  * its time and its held row filed. Why it still holds the order, else
  * null: nothing is sent back and nothing goes on meanwhile. */
@@ -49,7 +230,8 @@ export async function pageUnended({ file, jobNumber }, ask) {
   const order = readOrder(file);
   const talks = list(order.talks);
   const ids = new Set(pageTalks(order)
-    .filter((t) => wasRuled(t) && !goesOn(t)).map((t) => t.id));
+    .filter((t) => wasRuled(t) && !goesOn(t) && !waits(t))
+    .map((t) => t.id));
   if (!ids.size) return null;
   const said = saying(ask);
   try {
@@ -71,7 +253,8 @@ const saying = (ask) => async (role, move, task) => (await ask(role, {
 
 /** Moves the page's talk by the review `seen` of one build; returns the
  * ruling when the talk went up. `ask(role, q)`: one metered seat call. */
-export async function pageTalk({ file, jobNumber }, seen, ask) {
+export async function pageTalk(ctx, seen, ask) {
+  const { file, jobNumber } = ctx;
   const order = readOrder(file);
   const talks = list(order.talks);
   const at = talks.findIndex((t) => t.channel === 'page-review'
@@ -80,7 +263,7 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
   const passed = () => rowGone(file, `page-review:${jobNumber}:`);
   if (at < 0 && seen.outcome === 'pass') return passed();
   // the built files, so the same files built again are no new build
-  const stamp = `[build ${buildOf(order, file).sha256}]`;
+  const stamp = await buildMark(ctx, order);
   const id = at >= 0 ? talks[at].id
     : `page-review:${jobNumber}:${pageTalks(order).length + 1}`;
   const said = saying(ask);
@@ -93,6 +276,8 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
     read: () => ({ settled: seen.outcome === 'pass', words: seen.words }),
     again: (_open, t) => (t.turns.some((x) => x.text.includes(stamp)) ? null
       : { event: `New ${stamp}.` }),
+    // on a ruled page only a changed build the reviewer says meets it
+    act: async () => (seen.met ? { event: `New ${stamp}.` } : null),
     rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),
