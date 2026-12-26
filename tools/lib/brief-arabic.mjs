@@ -12,7 +12,8 @@
 import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
-import { briefTalkProblems, confirmBrief, isRefused, takeOver }
+import { isRefused } from './brief-arabic-print.mjs';
+import { briefTalkProblems, confirmBrief, takeOver }
   from './brief-arabic-talk.mjs';
 import { changeRows } from './held-rows.mjs';
 
@@ -109,7 +110,7 @@ export async function briefArabic(order, lines, version, deps) {
   const ar = [...draft.ar];
   const marks = () => ({ briefArabicRefused: kept.refused,
     briefArabicTalk: { sha, made: kept.made, yes: kept.yes,
-      fault: kept.fault } });
+      fault: kept.fault, no: kept.no } });
   const held = () => ({ ...order, talks: kept.talks, ...marks(),
     briefArabicDraft: { sha, ar, open: kept.open } });
   if (gone.length) deps.keep?.(held());

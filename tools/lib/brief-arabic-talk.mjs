@@ -4,16 +4,18 @@
 // The askings, the clock, the manager and the tries are the shared road's
 // (talks.mjs, talk-ruling, talk-unfinished); this file says what each
 // seat is asked and keeps the print of what was refused and confirmed.
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
+import { isRefused, printOf, refusedPrint } from './brief-arabic-print.mjs';
+import { fileHeld } from './held-file.mjs';
 import { changeRows } from './held-rows.mjs';
+import { cannotLift } from './may-lift.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { silent } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { noteTalk, unfinished } from './talk-unfinished.mjs';
-import { LATER, RULE_ASK, ruleOf, settle, talkProblems, unsettled }
+import { LATER, RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
 
 const ORG = new URL('../../org/artifacts.json', import.meta.url);
@@ -44,18 +46,6 @@ export function takeOver(talks, sha, at = new Date().toISOString()) {
 /** Why the brief's Arabic talk still holds; [] when it does not. */
 export const briefTalkProblems = (order) => talkProblems((order.talks ?? [])
   .filter((t) => t.id.startsWith(PREFIX)));
-
-const sha = (text) => crypto.createHash('sha256').update(text)
-  .digest('hex').slice(0, 16);
-/** The print of one Arabic text: a yes is for this text alone. */
-export const printOf = (ar) => sha(ar.join('\n').normalize('NFC'));
-/** The print a refusal hangs on: vowel marks, stretching, unseen signs
- * and spacing make no new text. */
-export const refusedPrint = (ar) => sha(ar.join('\n').normalize('NFC')
-  .replace(/[\p{Cf}\u0640\u064B-\u065F\u0670]/gu, '')
-  .replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').trim());
-export const isRefused = (list, ar) => list.some((r) => r.print
-  === refusedPrint(ar));
 
 function refuse(run, why) {
   if (!ar0(run) || isRefused(run.kept.refused, run.ar)) return;
@@ -91,13 +81,22 @@ async function reading(run, t) {
   const open = new Set(kept.open.map((o) => o.id));
   const sent = lines.map((en, i) => ({ id: `line-${i + 1}`, en, ar: ar[i] }))
     .filter((l) => !open.size || open.has(l.id));
+  // the same text back is no work: the writer's no stands, unbought
+  if (kept.no?.print === printOf(ar)
+    && !t.turns.slice(-2).some((x) => x.released)) {
+    kept.made = undefined;
+    return { settled: false, words: kept.no.words };
+  }
   const v = await receipt(t, () => textOf(run, { seat: briefWriter(),
     system: `${CONFIRM}${before(run)}`, task: JSON.stringify(sent) }),
   run.save,
   briefWriter(), readingOf(sent.map((l) => l.id)));
   if (v === LATER) return LATER;
   kept.open = v.open;
-  if (!v.settled) kept.made = undefined;
+  if (!v.settled) {
+    kept.made = undefined;
+    kept.no = { print: printOf(ar), words: v.words };
+  }
   return { settled: v.settled, words: v.words };
 }
 
@@ -145,10 +144,11 @@ async function remake(run, ruling = '', unrefused = !run.ar.length) {
 
 /** The maker's answer in a round, or LATER where it gave none: two tries
  * a run, then the clock. */
-function answered(run, t) {
+async function answered(run, t) {
   t.asks = { [run.seat]: 1, ...t.asks };
-  return receipt(t, async () => (await remake(run)
+  const theirs = await receipt(t, async () => (await remake(run)
     ? '' : JSON.stringify(run.ar)), run.save, run.seat, (x) => x || undefined);
+  return theirs;
 }
 
 /** The maker's work on the ruling, with the ruling and the refused text
@@ -168,18 +168,6 @@ const ruledWork = (run) => Object.assign(async (order) => {
   return { event: NEW_WORK };
 }, { counted: true });
 
-/** A ruling never files Arabic the writer refused: where the manager lets
- * it stand, the words are filed and a new text is still needed. */
-const HARD = 'Arabic the writer refused is never filed: a new Arabic text '
-  + 'is needed.';
-async function ruledOn(run, t) {
-  const text = await said(run, t.ruler, 'rule', `${JSON.stringify(
-    { turns: t.turns, open: run.kept.open })}\n${HARD}\n${RULE_ASK}`);
-  const v = ruleOf(text);
-  return v?.stands ? JSON.stringify({ stands: false,
-    words: `${HARD} The manager said: ${v.words}` }) : text;
-}
-
 /** The writer checks the ruled work; a no refuses that text for good. */
 const writerChecks = (run) => async (t) => {
   const { kept, ar, lines } = run;
@@ -194,17 +182,28 @@ const writerChecks = (run) => async (t) => {
   return yes;
 };
 
+/** A ruling never files Arabic the writer refused (may-lift.mjs): the
+ * manager's words are filed as said, and beside them what code does. */
+const NOT_LIFTED = `${cannotLift([{ finding: 'the writer refused this '
+  + 'Arabic', kind: 'text-arabic' }])} (a new Arabic text)`;
+
+/** True where `t` ended on a "stands" over text the writer refused. */
+const overRefused = (run, t) => Boolean(t && !unsettled(t) && t.ruler
+  && t.stands !== false && run.kept.no?.print === printOf(run.ar));
+
 const spec = (run, id) => ({
   id: `${PREFIX}${id}`, channel: CHANNEL, opener: briefWriter(),
   answerer: run.seat, about: 'the Arabic of the brief says what was meant',
   save: run.save, handedOver: true,
   // no draft yet: the maker's first text is its first answer
-  ...(run.ar.length ? { event: 'opener', answer: JSON.stringify(run.ar) }
-    : {}),
+  event: run.ar.length ? 'opener' : 'answerer',
+  ...(run.ar.length ? { answer: JSON.stringify(run.ar) } : {}),
   material: () => JSON.stringify(run.ar),
   read: (t) => reading(run, t),
   again: (_, t) => answered(run, t),
-  rule: (t) => ruledOn(run, t),
+  rule: (t) => said(run, t.ruler, 'rule', `${JSON.stringify(
+    { turns: t.turns, open: run.kept.open })}\nArabic the writer refused `
+    + `is never filed by a ruling.\n${RULE_ASK}`),
   act: checked(ruledWork(run), writerChecks(run)),
   have: (who, t) => said(run, who, 'have', `--- the ruling ---\n${t.answer}`),
 });
@@ -226,6 +225,41 @@ async function rowFor(run, t, rows) {
   }
 }
 
+/** The maker writes one more after a "stands" that lifted nothing: the
+ * new text gets a talk of its own. A second time, or none, is held with
+ * its row. */
+async function oneMore(run, t, all, rows, id, settled) {
+  const { ar } = run;
+  const i = run.kept.talks.findIndex((x) => x.id === t.id);
+  if (!t.turns.some((x) => x.hard)) {
+    run.kept.talks[i] = { ...t, turns: [...t.turns, { by: t.to,
+      kind: 'event', text: NOT_LIFTED, at: new Date().toISOString(),
+      hard: true }] };
+    refuse(run, NOT_LIFTED);
+    await run.save();
+  }
+  const hold = (why) => {
+    if (rows?.file) {
+      fileHeld(rows.file, { order: rows.order, matter: t.id,
+        seat: run.seat, why: `${t.id} is held: ${why}` });
+    }
+    throw new Error(`brief-arabic: ${why}`);
+  };
+  if (all().filter((x) => x.turns.some((y) => y.hard)).length > 1) {
+    hold(NOT_LIFTED);
+  }
+  const ruling = t.turns.findLast((x) => x.kind === 'ruling').text;
+  // the refused text is no work already made; a new one saved before a
+  // death is
+  if (isRefused(run.kept.refused, ar)) run.kept.made = undefined;
+  const why = await remake(run, `The ruling, which you follow: ${ruling}. `
+    + `${NOT_LIFTED}\nThe refused text: ${JSON.stringify(ar)}`, true);
+  if (why) hold(`${NOT_LIFTED}; ${why}`);
+  const next = await settled(`${id}#${all().length + 1}`);
+  if (overRefused(run, next)) hold(NOT_LIFTED);
+  return next;
+}
+
 /** `ar`, drafted where empty and mended in place until the writer
  * confirms it. `kept`: { talks, open, refused, made, yes, fault }, saved
  * by `save` after every move. `rows`: { file, order }, where a hold files
@@ -244,19 +278,26 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   // the yes is filed with the turn that confirms, on the text confirmed
   run.save = async () => {
     const last = mine();
-    if (last && !unsettled(last)) kept.yes = printOf(ar);
+    if (last && !unsettled(last) && !overRefused(run, last)) {
+      kept.yes = printOf(ar);
+    }
     await save?.();
   };
-  let t = mine();
-  if (!(t && !unsettled(t) && kept.yes === printOf(ar))) {
+  const settled = async (name) => {
     try {
-      t = await settle(kept.talks, spec(run, talkId));
+      return await settle(kept.talks, spec(run, name));
     } catch (e) {
       if (mine() && talkProblems([mine()]).length) {
         await rowFor(run, mine(), rows);
       }
       throw e;
     }
+  };
+  let t = mine();
+  if (!(t && !unsettled(t) && kept.yes === printOf(ar))) {
+    if (!overRefused(run, t)) t = await settled(talkId);
+    if (overRefused(run, t)) t = await oneMore(run, t, all, rows, id,
+      settled);
   }
   await rowFor(run, t, rows);
   const open = talkProblems([t]);

@@ -8,9 +8,14 @@
     "To move by merge 3: intake-chat-guard.ts (browser unit) and",
     "intake-lines.ts (intake list unit): a refusal in the chat goes by",
     "meaning, by the agent, words only as a hint.",
-    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning."
+    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning.",
+    "tools/lib/strict-answer.mjs: the shape of a reply, not its meaning.",
+    "tools/lib/hard-words.mjs: a hit holds a finding from a ruling.",
+    "It drops no work: the net may hold too much (the lead, LEDGER 5dp)."
   ],
   "files": [
+    "tools/lib/strict-answer.mjs",
+    "tools/lib/hard-words.mjs",
     "packages/ai-visibility/src/llms-txt.ts",
     "packages/arabic-gate/src/protocol.ts",
     "packages/asset-pipe/src/fetch.ts",

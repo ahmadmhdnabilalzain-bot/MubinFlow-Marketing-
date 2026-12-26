@@ -260,4 +260,26 @@ test('"stands" never files Arabic the writer refused', async (t) => {
   const b = bench(stand);
   await later(t, b, 165, LINES);
   assert.notEqual(b.read().briefArabic?.ar, BAD.join('\n'));
+  const [first] = b.read().talks;
+  assert.equal(first.stands, true, 'the manager\'s word is rewritten');
+  assert.ok(first.turns.some((x) => x.kind === 'ruling'
+    && x.text === 'It goes as it is.'));
+  assert.ok(first.turns.some((x) => /a new Arabic text/.test(x.text)));
+});
+
+test('after "stands" the maker writes one more, and it is read', async (t) => {
+  clock(t);
+  const stand = seats({ ruledRoad: true,
+    odd: { rule: () => ruled('It goes as it is.', true),
+      read: (q) => say(!q.task.includes('سيئ')) } });
+  const b = bench(stand);
+  const r = await later(t, b, 3, LINES);
+  assert.equal(r.briefArabic?.ar, GOOD.join('\n'), String(r));
+  assert.deepEqual(b.rows(), []);
+});
+
+test('the same text back in a round is not read again', async () => {
+  const stand = seats({ ruledRoad: true });
+  await bench(stand).run();
+  assert.equal(stand.count('read'), 1);
 });

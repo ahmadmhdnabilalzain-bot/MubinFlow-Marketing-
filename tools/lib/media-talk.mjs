@@ -106,13 +106,13 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 }, { counted: true });
 
 /** The piece judged, by its own files: their paths from the order's
- * folder. A long one is cut to its tail with a print of the whole. */
+ * folder. A long list is named by its print. */
 function pieceOf(a) {
   const root = path.dirname(path.resolve(a.order ?? a.out));
   const name = a.media.map((f) => path.relative(root, path.resolve(f)))
     .sort().join('+').replace(/[\s:#@]+/g, '_') || a.step;
-  return name.length <= 60 ? name : `${name.slice(-48)}~${
-    createHash('sha256').update(name).digest('hex').slice(0, 11)}`;
+  return name.length <= 60 ? name : `paths~${
+    createHash('sha256').update(name).digest('hex').slice(0, 16)}`;
 }
 
 /** The talk base of this judgement: the piece's open or ruled talk, else

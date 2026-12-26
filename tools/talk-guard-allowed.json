@@ -56,6 +56,10 @@
     "line": "again: (_open, t) => mend(run, t),",
     "reason": "The turn is the seat's mended lines." },
   {
+    "file": "tools/lib/brief-arabic-talk.mjs",
+    "line": "again: (_, t) => answered(run, t),",
+    "reason": "The turn is the Arabic seat's lines, as it gave them." },
+  {
     "file": "tools/lib/make-signoff.mjs",
     "line": "round: 1, done: true, talks: [],",
     "reason":
