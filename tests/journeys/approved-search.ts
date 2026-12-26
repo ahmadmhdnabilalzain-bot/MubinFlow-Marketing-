@@ -27,6 +27,9 @@ export function approveSearchArabic(gated: string[]) {
   const tools = read("records/client_search.tools.json");
   Object.assign(seat, { lines, textHash });
   seat.rounds.at(-1).textHash = textHash;
+  // the copy holds no retired rows; the filed mark names the old text
+  delete seat.retired;
+  delete tools.retired;
   Object.assign(tools, { lines, textHash, findings: [],
     tools: tools.tools.map((t: object) => ({ ...t, findings: 0 })) });
   expect(marketingArabicRecordProblems(seat, lines)).toEqual([]);
