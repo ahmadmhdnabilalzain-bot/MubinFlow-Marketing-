@@ -3,6 +3,7 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { talkRow } from './talk-row.mjs';
 import { waitingAt } from './waiting-work.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,6 +82,7 @@ export async function askerCheck(t, ask, work, save, by = t.asker) {
 export class TalkHeld extends Error {
   constructor(talk, why, cause) {
     super(why, { cause });
+    talkRow(talk); // the one door: every held throw tells someone
     this.name = 'TalkHeld';
     this.talk = talk;
   }
@@ -152,6 +154,8 @@ export async function received(talks, { prefix, channel, maker, director,
       (task) => say(maker, 'confirm', task, channel),
       { work: material(), said }, save)),
     ...bossTalk(say) }));
+  // a caller that handles it keeps the row, not the throw
+  if (handlesHeld && unsettled(talk)) talkRow(talk);
   return handlesHeld ? talk : unheld(talk);
 }
 

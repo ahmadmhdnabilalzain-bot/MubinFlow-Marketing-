@@ -25,6 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { homed, rowClosed } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -85,7 +86,9 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
  * be read may hold a talk, so nothing starts over on it. */
 export function readKept(file, empty) {
   if (!fs.existsSync(file)) return empty;
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+  try {
+    return homed(JSON.parse(fs.readFileSync(file, 'utf8')), file);
+  } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });
   }
@@ -95,6 +98,7 @@ export function readKept(file, empty) {
 export function keepJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   writeAtomic(file, `${JSON.stringify(value, null, 1)}\n`);
+  homed(value, file);
 }
 
 /** The talks filed at `file` (a list), and how they are saved. */
@@ -290,5 +294,6 @@ export async function settle(talks, spec,
     if (m.stop) throw new Error(m.stop);
     if (m.held) break;
   }
+  if (!unsettled(talks[i])) rowClosed(talks[i]);
   return talks[i];
 }
