@@ -198,41 +198,55 @@ async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
   else delete r.s.overBudget;
 }
 
+export type Raise = { from: number; to: number };
+
+/** A month's budget raised since the order closed, from the lowest sum
+ * since; none once a new order runs the platforms. */
+export async function closedRaise(e: JobEnv, p: AdsPorts, client: string,
+  order: string, plan: AdsPlan, closed: { at: string; lowest?: number }):
+  Promise<Raise | undefined> {
+  const form = (await p.order.config(client, order)).form;
+  const to = form?.adBudget.monthlyAed ?? 0;
+  const from = closed.lowest = Math.min(closed.lowest ?? plan.monthlyAed,
+    to);
+  if (to <= from) return undefined;
+  for (const pp of plan.platforms) {
+    if (await runsAnew({ e, p, client, order }, pp.platform, closed.at)) {
+      return undefined;
+    }
+  }
+  return { from, to };
+}
+
 /** A closed order's row ends with its campaign's confirmed pause; until
- * then it says the pause is not confirmed. */
+ * then it says the pause is not confirmed, and any raise. True where the
+ * row is left open. */
 export async function budgetClosed(e: JobEnv, p: AdsPorts,
-  campaigns: Switch[], at: string) {
+  campaigns: Switch[], at: string, raise: Raise | undefined) {
   const { client, order, platform: x } = campaigns[0]!;
   const subject = subjectOf(order, x);
-  if (!(await rowOf(e, client, subject)).ok) return;
+  if (!(await rowOf(e, client, subject)).ok) return false;
   const each = await Promise.all(campaigns.map((c) => confirmed(p, c)));
   if (each.every(Boolean)) {
-    return endRow(e, client, subject,
+    await endRow(e, client, subject,
       "the campaign is paused: the order is closed", at);
+    return false;
   }
   await tellRow(e, client, subject, at, { agreedAed: 0, repeats: true,
     noRun: "stopped", figures: "the order is closed and the pause is not "
-      + `confirmed: the campaign may still spend (order ${order}, ${x})` });
+      + `confirmed: the campaign may still spend (order ${order}, ${x})`
+      + (raise ? `; ${raiseSays(raise.from, raise.to, "month")}` : "") });
+  return true;
 }
 
-/** A budget raised after the order closed starts nothing: one row says a
- * new order is needed; it goes if the raise is undone or a new order runs. */
-export async function raisedAfterClose(e: JobEnv, p: AdsPorts, client: string,
-  order: string, plan: AdsPlan, closed: { at: string; lowest?: number },
-  at: string) {
-  const form = (await p.order.config(client, order)).form;
-  const monthly = form?.adBudget.monthlyAed ?? 0;
+/** A raise on a closed order starts nothing: where no campaign's own row
+ * carries it, one row says a new order is needed. */
+export async function raisedAfterClose(e: JobEnv, client: string,
+  order: string, raise: Raise | undefined, at: string) {
   const subject = subjectOf(order, "closed");
-  // the lowest sum since the close: any higher one is a raise
-  closed.lowest = Math.min(closed.lowest ?? plan.monthlyAed, monthly);
-  let raised = monthly > closed.lowest;
-  for (const pp of plan.platforms) {
-    raised &&= !await runsAnew({ e, p, client, order }, pp.platform,
-      closed.at);
-  }
-  if (!raised) {
+  if (!raise) {
     return endRow(e, client, subject, "no raise is left to see to", at);
   }
   await tellRow(e, client, subject, at, { agreedAed: 0, repeats: false,
-    noRun: "stopped", figures: closedSays(order, closed.lowest, monthly) });
+    noRun: "stopped", figures: closedSays(order, raise.from, raise.to) });
 }
