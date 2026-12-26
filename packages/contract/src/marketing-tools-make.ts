@@ -8,8 +8,17 @@ import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import { MarketingPieceKey } from "./marketing-tools-media";
 
 /** The documents of a task in which `web-developer` may make: the
- * pictures of its own landing page build. */
-export const MARKETING_MAKE_WEB_ARTIFACTS = ["landing-page-build"] as const;
+ * pictures of its own website build. */
+export const MARKETING_MAKE_WEB_ARTIFACTS = ["website-build"] as const;
+
+/** A website build is made once and its task carries no key: the site is
+ * one piece, so its plan and its limits are held under this name. */
+export const MARKETING_SITE_PIECE = "website";
+
+/** The piece a task works on: its key, or the site of a website build. */
+export const marketingTaskPiece = (t: { artifact: string;
+  key?: string | undefined }): string | undefined => t.key
+  ?? (t.artifact === "website-build" ? MARKETING_SITE_PIECE : undefined);
 
 /** The roles that may call each act. The one who makes is not the one
  * who accepts what was made. */

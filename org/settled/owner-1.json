@@ -8,20 +8,20 @@
    "n": 1,
    "question": "How many pieces are in each social package?",
    "answer": [
-    "Package 1: 16 a month. Package 2: 30 (6 static, 8 carousel, 16",
-    "video; 8 motion and 8 cinematic unless the client picks)."
+    "Package 1: 12 a month. Package 2: 24 (6 static, 6 carousel, 12",
+    "video; 6 motion and 6 cinematic unless the client picks)."
    ],
    "condition": [
     "Client orders. The owner's test orders (4yu, 4yy) have their",
     "own."
    ],
-   "authority": "LEDGER 4wn",
-   "date": "2026-12-21",
+   "authority": "LEDGER 5dj",
+   "date": "2026-12-25",
    "places": [
     {
      "where": "org/ledger-scope.json:1178",
      "says": "weekly: 4 or 7 pieces",
-     "becomes": "16 and 30 a month"
+     "becomes": "12 and 24 a month"
     },
     {
      "where": "org/ledger-scope.json:1569",
@@ -31,12 +31,12 @@
     {
      "where": "skills/client-onboarding/frameworks/scope-and-rounds.md:19",
      "says": "4 or 7 pieces a week",
-     "becomes": "16 or 30 a month"
+     "becomes": "12 or 24 a month"
     },
     {
      "where": "skills/social-media-manager/playbooks/monthly-calendar.md:6",
      "says": "4 or 7 pieces a week",
-     "becomes": "16 or 30 a month"
+     "becomes": "12 or 24 a month"
     }
    ]
   },
@@ -167,51 +167,6 @@
    ]
   },
   {
-   "n": 5,
-   "question": "What is charged for a shoot, and can one be ordered?",
-   "answer": [
-    "No shoot can be ordered until enough talent is registered.",
-    "When it can: the shooter's price plus 20 per cent."
-   ],
-   "condition": "Talent sign-up is open at launch.",
-   "authority": "LEDGER 4wc, 4gc, 4hp, 4ml",
-   "date": "2026-12-21",
-   "places": [
-    {
-     "where": "org/ledger-scope.json:1133",
-     "says": "offer a shoot; charge as stated, not x5",
-     "becomes": "no offer until talent; price plus 20 per cent"
-    }
-   ]
-  },
-  {
-   "n": 6,
-   "question": "Is any client money ever returned on UGC?",
-   "answer": [
-    "The client's held payment is reversed when no creator's work",
-    "is approved; nothing delivered is refunded."
-   ],
-   "condition": "UGC only; not at launch (4wc).",
-   "authority": "LEDGER 4nq over 4gb; 4no",
-   "date": "2026-12-17",
-   "owner_to_decide": [
-    "Confirm the 3-day full refund (4gb) still stands as the one",
-    "exception. Recommend yes, as a reversal."
-   ],
-   "places": [
-    {
-     "where": "org/ledger-scope.json:1363",
-     "says": "no credits or refunds on any service",
-     "becomes": "add UGC case"
-    },
-    {
-     "where": "org/ledger-scope.json:1141",
-     "says": "no reply in 3 days: refund in full",
-     "becomes": "say reversal"
-    }
-   ]
-  },
-  {
    "n": 7,
    "question": "Does a client's silence count as approval?",
    "answer": [
@@ -315,7 +270,7 @@
      "becomes": "4yj for websites"
     },
     {
-     "where": "skills/trend-analyst/playbooks/read-named-accounts.md:11",
+     "where": "skills/trends/playbooks/read-named-accounts.md:11",
      "says": "five leaders",
      "becomes": "say which list"
     }
@@ -573,13 +528,6 @@
      "where": "skills/client-onboarding/frameworks/scope-and-rounds.md:23",
      "says": "all in one, and plus full rework",
      "becomes": "after decision"
-    },
-    {
-     "where": [
-      "skills/account-manager/playbooks/standalone-service-orders.md:11"
-     ],
-     "says": "both offered",
-     "becomes": "after decision"
     }
    ]
   },
@@ -776,19 +724,19 @@
    "what": "Module direction document",
    "ledger": "1b",
    "state": "used",
-   "where": "docs/direction/2026-12-06-owner-direction.md"
+   "where": "LEDGER.md 5de and 5di"
   },
   {
    "what": "31-section media creator blueprint",
    "ledger": "4x",
    "state": "used",
-   "where": "docs/direction/2026-12-06-owner-direction-27-blueprint.md"
+   "where": "docs/history/chat-owner-2026-12-06-27-blueprint.md"
   },
   {
    "what": "Three senior capability files",
    "ledger": "4cc",
    "state": "filed as the minimum",
-   "where": "docs/direction/2026-12-10-owner-direction-58.md"
+   "where": "docs/history/chat-owner-2026-12-10-58.md"
   },
   {
    "what": "25 Instagram reference accounts",
@@ -812,13 +760,7 @@
    "what": "Designrush business cards",
    "ledger": "4ed",
    "state": "used",
-   "where": "skills/business-kit-designer/sources.md"
-  },
-  {
-   "what": "Envato brochure gallery",
-   "ledger": "4ee",
-   "state": "kept as inspiration; subscription left out (4eh)",
-   "where": "skills/business-kit-designer/frameworks/brochure-library.md"
+   "where": "skills/business-kit/sources.md"
   },
   {
    "what": "Behance, Magnific, BrandPacks, Dribbble",
@@ -866,13 +808,13 @@
    "what": "horizonx.so and its beat-it blueprint",
    "ledger": "4ng, 4nl",
    "state": "used",
-   "where": "docs/direction/horizonx-blueprint.md"
+   "where": "docs/history/chat-owner-horizonx-blueprint.md"
   },
   {
    "what": "Autonomous AI Company build plan",
    "ledger": "4nn",
    "state": "partly (debt row)",
-   "where": "docs/direction/master-build-plan.md"
+   "where": "docs/history/chat-owner-master-build-plan.md"
   },
   {
    "what": "shadcn/ui and Aceternity UI",

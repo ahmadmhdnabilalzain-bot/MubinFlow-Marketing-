@@ -43,7 +43,7 @@ holds is "on the account, not wired into the app".
 - **Harbour Roast**: a global coffee chain, run in the Gulf by a
   regional franchise partner. Brief: open a flagship in Dubai and
   relaunch the loyalty app in the region: launch event, social and
-  community, influencer programme, CRM journeys for app members,
+  community,
   local search and maps, crisis readiness (a boycott call trends on
   social in week two).
 
@@ -74,7 +74,7 @@ buy) with a rough cost band where one exists. Write
    x 5, costed line by line), access checklist, onboarding pack,
    Arabic brand sheet, strategy, creative direction, content
    calendar, paid media plan, community rules (and the crisis reply
-   for Harbour Roast), lifecycle map (Harbour Roast), five finished
+   for Harbour Roast), five finished
    copy deliverables in Arabic and English, design and video
    deliverables as production specs (nothing generated: no credits),
    a campaign build, and the first-month report with stated

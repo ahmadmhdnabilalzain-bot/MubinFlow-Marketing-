@@ -32,6 +32,8 @@ import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
 import { dirOf, docOf, refuse, uae } from './make-util.mjs';
+import { modelOfAgent }
+  from './seat-model.mjs';
 
 export const SITE_DOCS = ['website-brief', 'measurement-plan',
   'arabic-brand-sheet', 'website-copy'];
@@ -174,7 +176,7 @@ async function reopened(w, fileName, order, wait, deps, loop) {
 }
 
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
-  model: artifact === 'website-copy' ? 'claude-sonnet-5-6' : 'code',
+  model: artifact === 'website-copy' ? modelOfAgent('copywriter') : 'code',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
     endedAt: new Date().toISOString() } });
 
@@ -226,9 +228,7 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
     + `the ruling on talk ${first.id}${failed ? ` (${failed})` : ''}`;
   // a try still left: the next run takes it, nobody is told yet
   if (held(first)) {
-    rowOn(order, { matter: first.id,
-      order: order.jobNumber ?? order.orderId,
-      seat: first.to, why });
+    rowOn(order, { matter: first.id, order: base.job, seat: first.to, why });
   }
   waits(order, fileName, deps, artifact, why);
   return refuse([why]);

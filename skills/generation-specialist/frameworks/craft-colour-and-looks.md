@@ -7,11 +7,11 @@ to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Read when a plan must ask models for footage that grades well, and
-state the look the grade will give. The colourist's own numbers (looks
+state the look the grade will give. The film editor's own numbers (looks
 by sector, skin range, generated-footage faults) are in
-`../../colourist/frameworks/looks-by-sector.md`,
-`../../colourist/frameworks/skin-tone-range.md` and
-`../../colourist/frameworks/generated-footage-faults.md`; this file
+`../../colour-grading/frameworks/looks-by-sector.md`,
+`../../colour-grading/frameworks/skin-tone-range.md` and
+`../../colour-grading/frameworks/generated-footage-faults.md`; this file
 adds the maker's side and the matching of shots. Numbered lines:
 [index](craft-camera-colour-index.md).
 
@@ -20,7 +20,7 @@ adds the maker's side and the matching of shots. Numbered lines:
 Grading has two jobs: correct the picture so it is true, then give it
 a look [S40217]. A look built on an uncorrected shot is wrong
 everywhere. The maker's job is to give the grade a clean, true start;
-the colourist's job is the look [judgment].
+the film editor's job is the look [judgment].
 
 Rules of the lines (ids CAM-CL):
 
@@ -28,7 +28,7 @@ Rules of the lines (ids CAM-CL):
   clips: a neutral, gradable base ("natural colour, true white
   balance, soft contrast, detail kept in highlights and shadows"),
   not a finished look baked into the pixels.
-- CAM-CL-2. Name the look in the plan as numbers the colourist can
+- CAM-CL-2. Name the look in the plan as numbers the film editor can
   use (white point, contrast, saturation, tone push), then use words
   in the prompt that point the same way, but lightly.
 - CAM-CL-3. One look per film. Every shot of a film is graded into

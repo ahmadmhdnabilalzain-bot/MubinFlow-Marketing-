@@ -10,7 +10,7 @@ promises a Gulf-quality result: every Arabic claim below is untested.
 ## Choosing (by the job)
 
 - A cut-out with alpha: Nano Banana 3 with a transparent background, or
-  the compositor's cut-out playbook; check the decoded alpha.
+  the compositing pack's cut-out playbook; check the decoded alpha.
 - Make a voice sound like another: ElevenLabs voice changer v2. Avoid
   promising an Arabic or Gulf accent: none is offered.
 

@@ -22,7 +22,7 @@ test('web floor checks go to web pages only', () => {
     assert.doesNotMatch(block(kind), /^- (speed|phone|nav|layout)-/m, kind);
     assert.match(block(kind), /^- colour-text-contrast:/m, kind);
   }
-  for (const kind of ['page', 'card-page', 'concept']) {
+  for (const kind of ['page', 'concept']) {
     assert.match(block(kind), /^- speed-lcp:/m, kind);
     assert.match(block(kind), /^- nav-phone-menu:/m, kind);
   }

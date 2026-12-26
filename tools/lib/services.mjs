@@ -4,9 +4,7 @@ import { KEBAB } from './util.mjs';
 
 export const SERVICE_IDS = ['always', 'organic-social', 'paid',
   'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
-  'email-and-messaging', 'conversion', 'website', 'agency-only',
-  'logo-identity', 'standalone'];
-export const AGENCY_ONLY = 'agency-only';
+  'website', 'logo-identity'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -20,9 +18,6 @@ function serviceProblems(services) {
     if (!SERVICE_IDS.includes(s.id)) out.push(`${at}: not a known service`);
     if (typeof s.available !== 'boolean') {
       out.push(`${at}: available is missing or not true or false`);
-    }
-    if (s.id === AGENCY_ONLY && s.available !== false) {
-      out.push(`${at}: agency-only is never available`);
     }
     if (!Array.isArray(s.artifacts)) out.push(`${at}: artifacts is not a list`);
   }
@@ -41,7 +36,7 @@ function partProblems(services) {
     const at = `service ${s.id}`;
     const known = new Set(services.map((x) => x.id));
     for (const x of list(s.inScopeWhenAny)) {
-      if (!known.has(x) || x === AGENCY_ONLY || x === s.id) {
+      if (!known.has(x) || x === s.id) {
         out.push(`${at}: inScopeWhenAny "${x}" is not another service`);
       }
     }
@@ -80,9 +75,6 @@ function coverProblems(services, arts) {
     if (!svc) out.push(`artifact ${a.id}: in no service`);
     if (typeof a.inProduct !== 'boolean') {
       out.push(`artifact ${a.id}: inProduct is missing or not true or false`);
-    } else if (svc && (svc === AGENCY_ONLY) === a.inProduct) {
-      out.push(`artifact ${a.id}: inProduct ${a.inProduct} but service `
-        + `is ${svc}`);
     }
   }
   for (const a of home.keys()) {
@@ -98,7 +90,7 @@ function holdsProblems(at, n, known) {
     return [`${at}: holdsWhen must be "agent", "plan", "client" or a `
       + "list of services"];
   }
-  return h.filter((x) => !known.has(x) || x === AGENCY_ONLY)
+  return h.filter((x) => !known.has(x))
     .map((x) => `${at}: holdsWhen "${x}" is not a service in scope`);
 }
 

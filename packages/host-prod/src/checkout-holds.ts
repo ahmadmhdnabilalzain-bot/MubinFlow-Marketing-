@@ -8,7 +8,8 @@ import { adsFormGate } from "./ads-checkout";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { socialDialectWait } from "./social-dialect";
-import { socialFormRecords } from "./social-form";
+import { readSearchForm, searchFormRecords } from "./search-form";
+import { readSocialForm, socialFormRecords } from "./social-form";
 
 type Store = ProdHost["ports"]["store"];
 type Order = { id: string; service?: string | undefined;
@@ -27,6 +28,25 @@ async function arabicLogoWait(store: Store, client: string, o: Order) {
   const asked = languagesAsked(r.record.floor["language"]?.value);
   return asked && !asked.includes("en")
     ? { code: "arabic-logo-not-ready", message: ARABIC_LOGO } : undefined;
+}
+
+const FILL = { "organic-social": "Your content order needs its form "
+  + "first: your platforms and handles, your goal and your package. "
+  + "Fill it in, then pay.", "search-optimisation": "Your search order "
+  + "needs its form first: your site, sector, areas, goals and "
+  + "languages. Fill it in, then pay." };
+
+/** LEDGER 5dp: the till asks for the form itself, not only the page. */
+async function formWait(prod: ProdHost | undefined, client: string,
+  o: Order) {
+  const read = o.service === "organic-social" ? readSocialForm
+    : o.service === "search-optimisation" ? readSearchForm : undefined;
+  if (!read) return undefined;
+  const records = o.service === "organic-social" ? socialFormRecords(prod)
+    : searchFormRecords(prod);
+  if (!records || await read(records, client, o.id)) return undefined;
+  return { code: "form-not-filled",
+    message: FILL[o.service as keyof typeof FILL] };
 }
 
 /** A practice client: its profile is marked a sample. No client can
@@ -61,7 +81,9 @@ export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
     readyToPay: async (client: string, o: Order) =>
       await ads?.readyToPay(client, o)
       ?? await socialDialectWait(store, forms, client, o)
-      ?? await arabicLogoWait(store, client, o),
+      ?? await arabicLogoWait(store, client, o)
+      // last: a form cures none of the holds above
+      ?? await formWait(prod, client, o),
     ...(ads ? { opened: ads.opened } : {}),
   };
 }

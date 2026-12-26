@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"817e7feaab",
+   "hash":"h54f9de1352",
    "tags":[
    "reads","public","credits","call","data","endpoint","paid","posts"
   ],"sections":[
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "ad-libraries.md",
-   "hash":"6167f5a4e5",
+   "hash":"h5f56741fca",
    "tags":[
    "libraries","advertisers","searched","commercial","country","dates",
    "region","company"
@@ -31,22 +31,22 @@
   ]},
   {"file":
    "adapter.md",
-   "hash":"25fd6df634",
+   "hash":"h61823349bf",
    "tags":[
-   "posts","instagram","read","credit","facebook","pages","count","lives"
+   "posts","instagram","read","pages","count","credit","facebook","lives"
   ],"sections":[
    [1,1,"The product's adapter"],
-   [12,2,"What the port returns"],
-   [31,2,"How it works today"],
-   [46,2,"Mapping and gaps (built; field names await a live check)"],
-   [73,2,"The trend reader (code read 2026-12-14)"],
-   [96,2,"Choosing"],
-   [106,2,"Gaps and decisions"],
-   [129,2,"Traps"]
+   [13,2,"What the port returns"],
+   [32,2,"How it works today"],
+   [47,2,"Mapping and gaps (built; field names await a live check)"],
+   [74,2,"The trend reader (code read 2026-12-14)"],
+   [97,2,"Choosing"],
+   [107,2,"Gaps and decisions"],
+   [133,2,"Traps"]
   ]},
   {"file":
    "bulk-and-pagination.md",
-   "hash":"5f10d3b102",
+   "hash":"h5f10d3b102",
    "tags":[
    "cursor","page","posts","comments","stop","credit","item","ceiling"
   ],"sections":[
@@ -62,7 +62,7 @@
   ]},
   {"file":
    "credits-and-costs.md",
-   "hash":"9095e2592e",
+   "hash":"h9095e2592e",
    "tags":[
    "credits","costs","page","cache","limits","read","endpoints",
    "instagram"
@@ -78,7 +78,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"887a196083",
+   "hash":"h887a196083",
    "tags":[
    "retry","instagram","empty","once","posts","record","costs","page"
   ],"sections":[
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "facebook.md",
-   "hash":"0350cb9d57",
+   "hash":"h0350cb9d57",
    "tags":[
    "posts","pages","facebook","reels","comments","count","groups",
    "profile"
@@ -107,7 +107,7 @@
   ]},
   {"file":
    "how-the-api-works.md",
-   "hash":"b768ddb056",
+   "hash":"hb768ddb056",
    "tags":[
    "cache","endpoint","credits","read","true","fields","post","requests"
   ],"sections":[
@@ -125,7 +125,7 @@
   ]},
   {"file":
    "instagram.md",
-   "hash":"a5d7e4c561",
+   "hash":"ha5d7e4c561",
    "tags":[
    "counts","play","posts","instagram","profile","reels","comment","page"
   ],"sections":[
@@ -140,7 +140,7 @@
   ]},
   {"file":
    "integrations.md",
-   "hash":"86b7f13bfb",
+   "hash":"h86b7f13bfb",
    "tags":[
    "agent","credits","pack","owner","skill","spends","vendor's","claude"
   ],"sections":[
@@ -156,7 +156,7 @@
   ]},
   {"file":
    "linkedin.md",
-   "hash":"93fecdd4db",
+   "hash":"h93fecdd4db",
    "tags":[
    "posts","page","company","linkedin","search","count","profile",
    "reactions"
@@ -170,7 +170,7 @@
   ]},
   {"file":
    "other-platforms.md",
-   "hash":"a9130dc5f0",
+   "hash":"ha9130dc5f0",
    "tags":[
    "page","platforms","search","posts","credit","profile","comment",
    "count"
@@ -186,7 +186,7 @@
   ]},
   {"file":
    "reading-the-data.md",
-   "hash":"8e6da40bef",
+   "hash":"h8e6da40bef",
    "tags":[
    "post","count","view","public","instagram","judgment","missing",
    "times"
@@ -204,9 +204,9 @@
   ]},
   {"file":
    "recipes-community.md",
-   "hash":"064f51662a",
+   "hash":"h00c1fe28da",
    "tags":[
-   "comments","posts","reads","reply","recipe","arabic","question","page"
+   "comments","posts","reads","reply","arabic","question","recipe","page"
   ],"sections":[
    [1,1,"Community recipes"],
    [10,2,"What comments are available"],
@@ -214,14 +214,13 @@
    [34,2,"Recipe 2: what the audience asks (rival or category)"],
    [52,2,"Recipe 3: sentiment, honestly"],
    [63,2,"Recipe 4: crisis watch"],
-   [73,2,"Recipe 5: creator comment health"],
-   [82,2,"Handling people's data"],
-   [92,2,"Traps"],
-   [104,2,"Choosing"]
+   [73,2,"Handling people's data"],
+   [83,2,"Traps"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "recipes-competitors.md",
-   "hash":"c5539b3ee4",
+   "hash":"ha308669c33",
    "tags":[
    "posts","recipe","plays","rival","followers","last","credits","median"
   ],"sections":[
@@ -238,7 +237,7 @@
   ]},
   {"file":
    "recipes-trends.md",
-   "hash":"07308acfbe",
+   "hash":"ha31717dd1c",
    "tags":[
    "trend","search","post","read","recipe","count","sound","videos"
   ],"sections":[
@@ -256,7 +255,7 @@
   ]},
   {"file":
    "routes.md",
-   "hash":"327670a1ff",
+   "hash":"h327670a1ff",
    "tags":[
    "tiktok","instagram","need","posts","facebook","followers","endpoint",
    "profile"
@@ -268,7 +267,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"162594bf47",
+   "hash":"h162594bf47",
    "tags":[
    "creators","https","title","published","publisher","retrieved",
    "supports","tier"
@@ -317,7 +316,7 @@
   ]},
   {"file":
    "terms-and-privacy.md",
-   "hash":"e806830179",
+   "hash":"hf584f62539",
    "tags":[
    "terms","data","compliance","publicly","read","vendor's","platforms",
    "vendor"
@@ -333,7 +332,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"3b18eef1b1",
+   "hash":"h3b18eef1b1",
    "tags":[
    "videos","count","posted","comment","region","profile","credit","page"
   ],"sections":[
@@ -348,7 +347,7 @@
   ]},
   {"file":
    "uae-use.md",
-   "hash":"4f4359875b",
+   "hash":"hb0fc84f27a",
    "tags":[
    "read","arabic","region","library","name","time","country","meta"
   ],"sections":[
@@ -365,9 +364,9 @@
   ]},
   {"file":
    "x-twitter.md",
-   "hash":"5bedb641a5",
+   "hash":"hf511a435e2",
    "tags":[
-   "posting","read","count","search","tweets","text","threads","verified"
+   "posting","read","count","search","social","tweets","text","threads"
   ],"sections":[
    [1,1,"X, Threads, Bluesky and Truth Social"],
    [7,2,"X"],
@@ -379,7 +378,7 @@
   ]},
   {"file":
    "youtube.md",
-   "hash":"8234f5d6bc",
+   "hash":"h8234f5d6bc",
    "tags":[
    "videos","youtube","channel","comment","caption","counts","search",
    "shorts"

@@ -96,7 +96,7 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   both point that way.
 - Community language (Urdu, Malayalam, Tagalog): fits WhatsApp and
   video where the client can staff replies; not a fit as a static
-  billboard language, where Arabic and English are the baseline.
+  public-sign language, where Arabic and English are the baseline.
 - Separate Arabic and English files: fits video and stories; one
   stacked bilingual asset fits static print and signs.
 - Rule: pick the language of the buyer at home, then the legal

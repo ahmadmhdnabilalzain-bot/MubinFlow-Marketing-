@@ -24,8 +24,8 @@ map ends with "Ranked units", which names the topics.
 - F1: summary unit 1 (graphic-designer units 1 and 2) plus unit 14
   (design tools without Adobe: Inkscape, Krita, GIMP, Scribus,
   FontForge, Figma's free tier, Canva). Pack `skills/graphic-designer/`.
-- F2: summary unit 2 (business-kit-designer units 1 and 2). Pack
-  `skills/business-kit-designer/`.
+- F2: summary unit 2 (logo-designer units 1 and 2). Pack
+  `skills/business-kit/`.
 - F3: summary unit 3 (social-media-manager units 1 and 3). Pack
   `skills/social-media-manager/`.
 - F4: summary unit 4 (web-developer units 4 and 5). Pack

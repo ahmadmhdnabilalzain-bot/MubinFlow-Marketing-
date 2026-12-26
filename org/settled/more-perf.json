@@ -63,37 +63,6 @@
      ]
     }
    ]
-  },
-  {
-   "id": "unsold-email-agent",
-   "kind": "conflict",
-   "question": [
-    "Is a CRM-email hand-off made when email campaigns are not sold?"
-   ],
-   "answer": [
-    "Open. The packs say a client's own sends only; the hand-off rows",
-    "stay because the artifact rules demand them."
-   ],
-   "condition": [
-    "Pack validation fails when the consumer row is missing."
-   ],
-   "authority": [
-    "org/settled/README.md lists what we sell; org artifact rules still",
-    "name crm-email-specialist as a consumer."
-   ],
-   "date": "2026-12-24",
-   "places": [
-    {
-     "file": "skills/performance-lead/templates/budget-allocation.md",
-     "line": 108,
-     "says": [
-      "crm-email-specialist: notes on the client's own sends only"
-     ],
-     "becomes": [
-      "Lead decides whether the consumer is dropped from org data."
-     ]
-    }
-   ]
   }
  ]
 }

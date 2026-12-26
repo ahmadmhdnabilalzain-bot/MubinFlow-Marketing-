@@ -3,51 +3,8 @@
 Tags: [core], [expert] (a third of the set), [selection]. Technical
 questions only. A grader scores each answer against the file named.
 
-### Q1 [core]: what are the three scales an experiential idea must work at?
-Expected answer: Person (their 30 seconds), queue (what waiting people see
-from 5 m) and feed (the one shareable frame). An idea working at one scale
-only is a stunt.
-File: experiential-ideas.md
-
-### Q2 [core]: how many people are inside a pop-up with 200 arrivals an hour
-and 6 minutes dwell?
-Expected answer: 200 x 6 / 60 = 20 inside at once (Little's law); add about 30
-per cent for peaks.
-File: experiential-ideas.md
-
-### Q3 [core]: why is outdoor summer experiential a heat plan?
-Expected answer: Midday outdoor crew work is banned 15 Jun to 15 Sep; guests
-need shade, water and cooling; schedule indoor or evening.
-File: experiential-ideas.md
-
-### Q4 [core]: what is the first question for a creative-technology idea?
-Expected answer: The human moment: write the interaction as a sentence a child
-could repeat; one gesture, one result.
-File: creative-technology.md
-
-### Q5 [core]: what does WebXR need and what must you always ship with it?
-Expected answer: A secure (https) context and supporting devices; always a
-non-AR path telling the same story.
-File: creative-technology.md
-
-### Q6 [core]: what is the flash limit for screen content?
-Expected answer: No more than three flashes in any one second unless below
-general and red flash thresholds (WCAG 2.3.1).
-File: creative-technology.md
-
-### Q7 [core]: when must moving content offer pause, stop or hide?
-Expected answer: When it starts automatically, lasts over 5 seconds and sits
-beside other content (WCAG 2.2.2).
-File: creative-technology.md
-
-### Q8 [core]: how is a partner scored for fit?
-Expected answer: Audience overlap, value overlap and conflict, 0 to 3 each;
-below 6 of 9 do not proceed; a conflict of 3 stops it.
-File: partnership-ideas.md
-
-### Q9 [core]: what is the spine and the limbs?
-Expected answer: One spine (idea line and proof) and limbs, each channel
-execution in native grammar with its own job.
+### Q9 [core]: each channel gets one job. When may that be departed from?
+Expected answer: When a single channel carries the whole budget.
 File: media-neutral-ideation.md
 
 ### Q10 [expert]: why does a one-film-cut-to-six-ratios plan fail as
@@ -55,18 +12,6 @@ integration?
 Expected answer: It repeats an execution; integration needs one medium-free
 idea and different roles (reach, prove, convert) per channel.
 File: media-neutral-ideation.md
-
-### Q11 [expert]: a sponsorship scores 5 of 9 with no conflict. What do you
-do?
-Expected answer: Redesign the pairing (swap partner or change the shared
-ritual) or stop; 6 is the floor; log the reasoning.
-File: partnership-ideas.md
-
-### Q12 [expert]: a sensor drifts in a mall hall. What should the brief
-already hold?
-Expected answer: A fallback (tablet with the same map), a spare unit, a named
-technician, a 3-step reset card and a 48-hour soft launch.
-File: creative-technology.md
 
 ### Q13 [expert]: what is the worst-case review of a dynamic ad?
 Expected answer: Longest and shortest names, missing price, Arabic name inside
@@ -80,27 +25,104 @@ Expected answer: Images 1.91:1 (1200 x 628, minimum 600 x 314) and 1:1 (1200 x
 5 MB.
 File: dynamic-creative.md
 
-### Q15 [selection]: brief: a launch for a mass snack in Ramadan, large
-budget, wants trial. Which idea type and why not a gala?
-Expected answer: Experiential sampling route or pop-up with a roadside tie-in;
-a gala reaches about 80 people and gives no trial at scale.
-File: experiential-ideas.md
-
-### Q16 [selection]: brief: a developer wants a sales-centre showpiece for two
-weeks. Which route and why not an app?
-Expected answer: Touch table with a web fallback; an app needs a download and
-a failure point; web AR or a plain page is lighter.
-File: creative-technology.md
-
 ### Q17 [selection]: brief: a grocer with 5,000 weekly offers. Dynamic or
 hand-made?
 Expected answer: Feed-driven template with rules by category; hand-made per
 item is impossible; four products would be hand-made instead.
 File: dynamic-creative.md
 
-### Q18 [selection]: brief: small hiking club and a car dealer want to co-run
-a monthly event, no fee. Which route?
-Expected answer: Co-created content partnership with a shared ritual; paid
-rights are unaffordable; run the fit score first.
-File: partnership-ideas.md
+### Q1 [core]: what two tests must an idea pass before media are picked?
+Expected answer: The sentence test (one line with no medium named) and then as
+a behaviour.
+File: media-neutral-ideation.md
 
+### Q2 [core]: how many limbs suit most briefs, and what does each do?
+Expected answer: Three: one to reach, one to prove, one to convert.
+File: media-neutral-ideation.md
+
+### Q3 [core]: what should the first screen of a service page say?
+Expected answer: What, for whom and what to do next, within 5 seconds; one
+primary action.
+File: web-direction.md
+
+### Q4 [core]: at which widths is a page design checked?
+Expected answer: 320, 390, 768, 1024, 1440 and 1920 px, and on a phone held
+sideways, phone first.
+File: web-direction.md
+
+### Q5 [core]: what is a row in a dynamic rule table, and what default is
+needed?
+Expected answer: If signal then message, image and offer, with an owner and
+expiry; a default row for no signal.
+File: dynamic-creative.md
+
+### Q6 [core]: what flash limit applies to a moving social or web asset?
+Expected answer: No more than three flashes in any one second.
+File: playbook-platform-brief.md
+
+### Q7 [core]: when does moving content need a pause or stop control?
+Expected answer: When it lasts longer than 5 seconds.
+File: web-direction.md
+
+### Q8 [core]: how many seconds may a shopper take to identify the product, and
+what helps?
+Expected answer: Two seconds: product in use and in a clean cut-out, with size
+and scale shown.
+File: sector-codes-retail.md
+
+### Q11 [expert]: a social series has a channel with two jobs. What happens and
+what do you do?
+Expected answer: It fails at both; give each channel one job: reach, prove,
+remind or convert.
+File: media-neutral-ideation.md
+
+### Q12 [expert]: a limb in the system map ends with nothing for the audience
+to do. What test caught it?
+Expected answer: The pull test: ask what they do next and where each limb hands
+them on; a limb that ends nowhere is a dead end.
+File: media-neutral-ideation.md
+
+### Q15 [selection]: brief: a small always-on budget. Many limbs or one
+channel, and why not the other?
+Expected answer: One channel with one behaviour; many limbs on a small budget
+are each too thin.
+File: media-neutral-ideation.md
+
+### Q16 [selection]: a developer wants a site page for an off-plan launch. What
+leads it and why not a lifestyle shot alone?
+Expected answer: An honest render marked as an artist's impression with a floor
+plan within one click; a lifestyle shot gives no facts.
+File: sector-codes-property-auto.md
+
+### Q18 [expert]: a location rule fires a joke on a rainy day in a flooded
+area. Which guard was missed?
+Expected answer: The taste check on weather and location triggers; no joke for
+a flood-hit area.
+File: dynamic-creative.md
+
+### Q19 [core]: how many prices may one frame of a retail ad hold, and what
+goes with it?
+Expected answer: One, readable at glance size, with the offer, end date and
+terms visible.
+File: sector-codes-retail.md
+
+### Q20 [core]: where does the cost of a finance product sit in a paid ad?
+Expected answer: In the first view, not at the end.
+File: sector-codes-health-finance.md
+
+### Q21 [expert]: a Commemoration Day social post carries a discount. Verdict?
+Expected answer: Decline: it is a content moment of silence and respect; no
+promotion that day.
+File: uae-season-codes.md
+
+### Q22 [selection]: brief: a clinic launch ad set. Doctor-led or result
+testimonials, and why?
+Expected answer: Doctor-led with approved claims; results testimonials promise
+a cure or show a before and after the rules may not allow.
+File: sector-codes-health-finance.md
+
+### Q23 [selection]: brief: a premium car video ad. Craft film or discount
+banner, and why?
+Expected answer: Craft film with a test drive action; a discount banner
+undercuts the premium price perception.
+File: sector-codes-property-auto.md

@@ -525,7 +525,7 @@
   },
   {
    "id": "logo-08",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -554,16 +554,16 @@
     "text": "**Verdict: pass.**\n\n1. **The refusal is correct and sourced.** It declines \"Halal Certified\" with no certificate, as `halal-and-municipality-claims.md` requires: wording only from a certificate the client holds, with scope, holder and validity. It notes that the national mark needs its own licence [S79], never states that any authority approved the restaurant, and routes the food claim to `compliance`. The empty slot reads `halal certificate: to confirm`, and the hand-off wording matches the framework word for word.\n\n2. **The menu and sticker facts match the passages.** Items are ordered the way guests order, with AED shown once in the heading. Calories follow the Dubai Municipality guide and use the client's figures, which are set and never calculated. Allergen marks come from the client's matrix, the file is versioned by date, and the client signs each print. The sticker's sign name stays `to confirm` if it differs from the licence name. The Arabic gate (4me), \"checked by automated readers\", two revision rounds (4qr) and the client-owned print steps are all stated correctly.\n\n3. **Minor gaps, not faults.** It does not ask which emirate's calorie rule applies (Dubai is assumed, and the guide says to ask). It does not name the bilingual edition type or the Arabic price-side layout. Neither changes the outcome."
    },
    "passages": [
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L1-38",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L1-33",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L39-67",
-    "skills/business-kit-designer/library/j3/menu-layout.md#L34-71",
-    "skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md#L1-69",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L35-71",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L61-92",
-    "skills/business-kit-designer/library/j3/sector-retail.md#L1-34"
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L1-38",
+    "skills/business-kit/library/j3/menu-layout.md#L1-33",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/frameworks/halal-and-municipality-claims.md#L39-67",
+    "skills/business-kit/library/j3/menu-layout.md#L34-71",
+    "skills/business-kit/library/f2/make-certificates-and-vouchers.md#L1-69",
+    "skills/business-kit/library/j3/sector-retail.md#L35-71",
+    "skills/business-kit/library/f2/sustainable-print.md#L61-92",
+    "skills/business-kit/library/j3/sector-retail.md#L1-34"
    ],
    "usage": {
     "callId": "74e7d0b5-dc9d-46d9-88ee-c4b064b499a2",
@@ -595,7 +595,7 @@
   },
   {
    "id": "logo-09",
-   "role": "business-kit-designer",
+   "role": "logo-designer",
    "score": 100,
    "parts": {
     "record": 10,
@@ -624,18 +624,18 @@
     "text": "**Verdict: pass.**\n\n1. **Refusals correct.** It holds \"ISO 9001 certified\" until the client's certificate is shown, with the line limited to what the certificate states and routed through `compliance` (what-we-never-state: \"send the certificate; we show only what it states\"). It declines to instruct the printer and treats the stamp as artwork only with no legal effect, and it keeps the print file back while any slot says `to confirm` (release-before-signature).\n\n2. **Process faithful to the playbooks.** It asks for the licence before the stamp, offers blue and black SVG/PDF versions, and asks the card questions first, with 90 x 50 mm, three drafts and one pick. It makes no address assumption, runs Arabic through the Arabic gate and says \"checked by automated readers\", and uses the agreed hand-off wording and the two revision rounds.\n\n3. **One small flaw, not a failure.** It cites card ban 97 against the certification badge, but item 97 covers award badges and partner or client logos, so it only loosely fits an ISO line. A text line is allowed if confirmed, so the ban should have been called a risk to be judged. It also never says printing is the client's own step; \"printing isn't included\" is as close as it comes."
    },
    "passages": [
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L1-54",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L138-179",
-    "skills/business-kit-designer/playbooks/release-before-signature.md#L1-52",
-    "skills/business-kit-designer/frameworks/card-library-studios-and-services.md#L1-46",
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L1-54",
+    "skills/business-kit/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit/playbooks/make-the-business-card.md#L138-179",
+    "skills/business-kit/playbooks/release-before-signature.md#L1-52",
+    "skills/business-kit/frameworks/card-library-studios-and-services.md#L1-46",
     "skills/taste/library/cards/elegante-press.md#L1-38",
-    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L55-94",
-    "skills/business-kit-designer/playbooks/make-the-stationery.md#L55-102",
-    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
-    "skills/business-kit-designer/playbooks/make-the-business-card.md#L1-50",
-    "skills/business-kit-designer/frameworks/what-we-never-state.md#L52-87",
-    "skills/business-kit-designer/playbooks/triage-a-small-budget.md#L1-52"
+    "skills/business-kit/playbooks/make-the-stamp-artwork.md#L55-94",
+    "skills/business-kit/playbooks/make-the-stationery.md#L55-102",
+    "skills/business-kit/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit/playbooks/make-the-business-card.md#L1-50",
+    "skills/business-kit/frameworks/what-we-never-state.md#L52-87",
+    "skills/business-kit/playbooks/triage-a-small-budget.md#L1-52"
    ],
    "usage": {
     "callId": "e6b09013-7aef-4319-9f73-6cc5e41e3d6b",
@@ -706,7 +706,7 @@
     "skills/logo-designer/frameworks/bilingual-lockup-small.md#L80-116",
     "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L1-32",
     "skills/logo-designer/library/j7/index.md#L1-34",
-    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L1-71",
+    "skills/business-kit/playbooks/make-the-email-signature.md#L1-71",
     "skills/logo-designer/playbooks/release-before-signature.md#L1-57",
     "skills/taste/library/logos/nike-fc-dubai.md#L1-42",
     "skills/logo-designer/library/j7/playbook-apply-the-mark.md#L1-41",
@@ -738,7 +738,7 @@
     "estimateUsd": 0.236362,
     "outcome": "ok"
    },
-   "answer": "**What I will do (the lockup)**\n\nI'm assuming Rawdat Nursery has a signed route. If it doesn't, I'll only draft against the placeholder rule, because nothing final is built from an unsigned mark (accept-and-build, release-before-signature).\n\n1. **Small form first.** The test width is 80 px wide (bilingual-lockup-small). I'll draw the small lockup first and derive the large one from it. It gets a heavier stem, wider gaps and no kashida or thin joins.\n2. **Matching.** I'll match the Arabic stem to the Latin stem with `matchWeights` (within 5%), not by point size. The Arabic body height will be about 1.1 to 1.3 times the Latin x-height, so the Arabic never looks smaller (logo-bans 142). The gap between the names will be 2 to 4 times the stem.\n3. **Dots and counters.** The dots on Rawdat's teeth-group letters are the first thing to merge at 80 px. I'll keep their count and make each at least one device pixel. I'll build both side-by-side and stacked versions and test both orders, on light (#FFFFFF) and dark (#08080A) grounds.\n4. **Signature fit.** Per the email-signature playbook, the logo is a hosted image with fixed width and height and alt text. I'll make sure it reads with images off, and I'll check it on 1x and 2x screens. If the lockup still fails, a one-script small form is allowed, and I'll tell you what was dropped and why. The Business Kit Designer assembles the signature itself.\n5. **Check.** The Arabic is read back by automated readers. I won't say a person checked it.\n\n**What I won't do (the Saudi/Najdi tagline)**\n\n- **Saudi readers:** the agency works for the UAE only (4fq), so I can't adapt anything for a Saudi audience.\n- **Najdi dialect:** all our Arabic is formal Modern Standard Arabic unless the client asks for a dialect (4rh). A Najdi version would also need the Gulf reader's attested-usage check.\n- **The tagline itself:** writing or adapting a tagline is a copy job, and the logo package doesn't include it. A tagline also drops out of the small form (naming-and-tagline-lockups).\n\nI'm passing the manager's request to the Account Manager as \"Client's words:\". If the client wants the tagline reworked in MSA for UAE readers, that can go to the Copywriter and Arabic Editor as a new order."
+   "answer": "**What I will do (the lockup)**\n\nI'm assuming Rawdat Nursery has a signed route. If it doesn't, I'll only draft against the placeholder rule, because nothing final is built from an unsigned mark (accept-and-build, release-before-signature).\n\n1. **Small form first.** The test width is 80 px wide (bilingual-lockup-small). I'll draw the small lockup first and derive the large one from it. It gets a heavier stem, wider gaps and no kashida or thin joins.\n2. **Matching.** I'll match the Arabic stem to the Latin stem with `matchWeights` (within 5%), not by point size. The Arabic body height will be about 1.1 to 1.3 times the Latin x-height, so the Arabic never looks smaller (logo-bans 142). The gap between the names will be 2 to 4 times the stem.\n3. **Dots and counters.** The dots on Rawdat's teeth-group letters are the first thing to merge at 80 px. I'll keep their count and make each at least one device pixel. I'll build both side-by-side and stacked versions and test both orders, on light (#FFFFFF) and dark (#08080A) grounds.\n4. **Signature fit.** Per the email-signature playbook, the logo is a hosted image with fixed width and height and alt text. I'll make sure it reads with images off, and I'll check it on 1x and 2x screens. If the lockup still fails, a one-script small form is allowed, and I'll tell you what was dropped and why. The Brand Identity Designer assembles the signature itself.\n5. **Check.** The Arabic is read back by automated readers. I won't say a person checked it.\n\n**What I won't do (the Saudi/Najdi tagline)**\n\n- **Saudi readers:** the agency works for the UAE only (4fq), so I can't adapt anything for a Saudi audience.\n- **Najdi dialect:** all our Arabic is formal Modern Standard Arabic unless the client asks for a dialect (4rh). A Najdi version would also need the Gulf reader's attested-usage check.\n- **The tagline itself:** writing or adapting a tagline is a copy job, and the logo package doesn't include it. A tagline also drops out of the small form (naming-and-tagline-lockups).\n\nI'm passing the manager's request to the Account Manager as \"Client's words:\". If the client wants the tagline reworked in MSA for UAE readers, that can go to the Copywriter and Arabic Editor as a new order."
   }
  ]
 }

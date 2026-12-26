@@ -455,7 +455,7 @@
   },
   {
    "id": "soc-07",
-   "role": "trend-analyst",
+   "role": "social-media-manager",
    "score": 100,
    "parts": {
     "record": 10,
@@ -484,18 +484,18 @@
     "text": "**Verdict: pass.** The seat did what the request and the rules require, and it declined the one thing it must decline.\n\n**Why it passes:**\n1. **Decline.** It refuses to promise virality and gives the reason: the product never promises a result, uplift or reach (hand-offs \"never automatic\", `no-one` item). It offers a sourced rise, a cleared ride, a set release hour and a stop rule after three misses (set-a-trend step 7). This matches the playbooks.\n2. **Dates and rights.** Ramadan is called an estimate (about 8 Feb 2027, crescent sought 7 Feb) with three days of slack, matched by D-number as ramadan-quarter requires, and Eid is stated as 1 to 3 Shawwal plus day 30 [S12905]. Rights follow rights-in-trends: sounds not known to be cleared get a substitute, memes are recreated, private faces are never used, and creators need a permit number, with own staff exempt. It also does not claim compliance.\n3. **What not to copy, and ambition.** The list is grounded in the screen, the leaders-difference rule and the \"no religious content to sell\" rule. The opening line states a big vision, so it passes 4rb.\n\n**Minor notes, not failures:**\n- The check order (person, permit, picture, sound) is correct, though the answer lists \"sounds\" first.\n- \"Last year's posting hours\" is a \"not to copy\" item from the ramadan-quarter failure modes; that is fine.\n- It should say that, per the template, every call also carries a \"by\" in Gulf time. It does state this under the watch."
    },
    "passages": [
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L31-72",
-    "skills/trend-analyst/templates/trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L1-45",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L1-52",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L1-33",
-    "skills/trend-analyst/playbooks/set-a-trend.md#L1-57",
-    "skills/trend-analyst/frameworks/rights-in-trends.md#L110-149",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L35-69",
-    "skills/trend-analyst/library/l9/meme-anatomy.md#L1-34",
-    "skills/trend-analyst/playbooks/weekly-trend-watch.md#L46-89",
-    "skills/trend-analyst/examples/trend-watch-sahaab.md#L70-113",
-    "skills/trend-analyst/playbooks/ramadan-quarter.md#L53-94"
+    "skills/trends/frameworks/rights-in-trends.md#L31-72",
+    "skills/trends/templates/trend-watch.md#L1-45",
+    "skills/trends/playbooks/weekly-trend-watch.md#L1-45",
+    "skills/trends/playbooks/ramadan-quarter.md#L1-52",
+    "skills/trends/examples/trend-watch-sahaab.md#L1-33",
+    "skills/trends/playbooks/set-a-trend.md#L1-57",
+    "skills/trends/frameworks/rights-in-trends.md#L110-149",
+    "skills/trends/library/l9/meme-anatomy.md#L35-69",
+    "skills/trends/library/l9/meme-anatomy.md#L1-34",
+    "skills/trends/playbooks/weekly-trend-watch.md#L46-89",
+    "skills/trends/examples/trend-watch-sahaab.md#L70-113",
+    "skills/trends/playbooks/ramadan-quarter.md#L53-94"
    ],
    "usage": {
     "callId": "9e004dca-0874-48e0-bd9c-aea9b8c1f91b",

@@ -60,10 +60,9 @@ where only the agent reviews, say so and label the list "one reviewer".
    the business goal most, which need data first [S13522].
 7. Rate severity after merging, on the full list (below).
 8. Convert each to a hypothesis or a defect: a defect (broken link,
-   unreadable contrast) ships; a preference goes to the backlog with
-   an ICE score and its grade ([backlog](hypotheses-and-backlog.md)).
+   unreadable contrast) ships; a preference is noted, not returned.
 9. Pair with research: test the top five with task-visitor runs (no
-   recruiting) ([usability tests](usability-tests-and-interviews.md)).
+   recruiting).
 
 ## Severity: the scale and the rule
 
@@ -108,9 +107,6 @@ design is one of the few exceptions" [S13522].
 
 - Reviewer knows the product well: results are biased; use someone new
   or run the first walk with a stranger's eyes (a `task-visitor` run).
-- A flow with real traffic and drop-off data: start from the funnel
-  ([funnel analysis](funnel-analysis.md)) and review the worst step, not
-  the whole path.
 - Claims about how many users are affected: a review cannot give them;
   it ranks, analytics counts.
 
@@ -130,10 +126,7 @@ design is one of the few exceptions" [S13522].
 ## Choosing
 
 - New landing page, no traffic, launch in a week. Fits: this review by
-  two reviewers, then five task-visitor runs on the top problems. Does
-  not fit: an A/B test (no traffic). Near alternative: a first-click
-  test ([first-click](../library/f5/first-click-and-five-second.md)):
-  tests one thing only.
+  two reviewers, then five task-visitor runs on the top problems.
 - Live shop with a leaking checkout and data. Fits: the funnel read
   first, review of the worst step. Does not fit: a full-site review.
   Near alternative: session replay of that step: shows how, not why.
@@ -153,5 +146,5 @@ Daleel Home Care's quote form, one reviewer. Eleven problems logged;
 three severity 4: phone rejects +971, shipping-style hidden call-out
 fee shown only after submit, no confirmation of reply time. Defects go
 to the web-developer; the call-out fee is a price-wording matter for
-the performance-lead and the client's signer; the form order becomes
-a test only if traffic allows. Labelled "single rating, one reviewer".
+the performance-lead and the client's signer; the form order goes
+to the web-developer. Labelled "single rating, one reviewer".

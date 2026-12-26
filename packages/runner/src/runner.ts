@@ -349,5 +349,5 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       cachedTokens: end.usage.cachedTokens },
     actualCost: end.costMicros, startedAt, endedAt,
     ...(reason ? { errorData: scrubText(reason).replace(/[^\x20-\x7e]/g,
-      "?").slice(0, 400) } : {}) });
+      "?") } : {}) });
 }

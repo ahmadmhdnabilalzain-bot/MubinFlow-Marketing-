@@ -6,21 +6,20 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
 ### 4av. More agents, and editing software of the first rank (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-41.md`.
+`docs/history/chat-owner-2026-12-06-41.md`.
 
 - **The roster is the lead's to extend** for the owner's aim.
-  The lead adds six, each with a senior pack of its own: a film
-  editor, a colourist, a sound designer and mixer, a compositor
-  for effects and clean-up (all under the creative director); a
-  trend and culture analyst (under the account manager); a
-  community manager (under the social media manager's lead).
+  The lead adds six seats, each with a senior pack of its own; their
+  work is now with the film editor (effects and clean-up, under the
+  creative director) and the social media manager (under the account
+  manager).
   They are briefed once the units now changing the roster's
   data have merged.
 
 ### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-42.md`.
+`docs/history/chat-owner-2026-12-06-42.md`.
 
 - **Papers.** The agency understands a client from its company
   profile, its trade licence and its website before it plans.
@@ -46,7 +45,7 @@ The owner's words are in
 ### 4ax. Rivals: the five leaders of the field in the city (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-43.md`.
+`docs/history/chat-owner-2026-12-06-43.md`.
 
 - **The rule.** For every client the agency names the five
   strongest businesses of the client's field in the client's
@@ -73,7 +72,7 @@ The owner's words are in
 ### 4ay. Film is judged by watching and hearing it whole (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-44.md`.
+`docs/history/chat-owner-2026-12-06-44.md`.
 
 - **The rule.** Whoever studies a rival's film, or judges ours,
   watches the whole film with its sound, cuts and effects. Still
@@ -94,7 +93,7 @@ The owner's words are in
 ### 4az. The client's part is the set-up only; full control (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-45.md`. He restates
+`docs/history/chat-owner-2026-12-06-45.md`. He restates
 earlier rulings (the checkboxes, the two budgets, the set-up
 screen of 4o) and corrects the lead:
 
@@ -126,7 +125,7 @@ screen of 4o) and corrects the lead:
 ### 4ba. The rival study is ours; a library by field (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-46.md`.
+`docs/history/chat-owner-2026-12-06-46.md`.
 
 - **Never shown to the client.** The study of a client's rivals
   is the agency's own working paper. It is not put in front of
@@ -155,7 +154,7 @@ The owner's words are in
 ### 4bb. The repository is the lead's to set up properly (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-47.md`.
+`docs/history/chat-owner-2026-12-06-47.md`.
 
 - **The lead may do what a proper repository needs**, while it
   stays public until the product is finished and running: the
@@ -173,7 +172,7 @@ The owner's words are in
 ### 4bc. A field is a speciality and a grade, never a sector (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-48.md`.
+`docs/history/chat-owner-2026-12-06-48.md`.
 
 - **The rule.** A client's rivals are the businesses its own
   customers would choose between: the same speciality (a pizza
@@ -192,7 +191,7 @@ The owner's words are in
 ### 4bd. Six phases, a proof at each, the best tools (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-49.md`.
+`docs/history/chat-owner-2026-12-06-49.md`.
 
 - **The product** is a fully automated marketing agency for every
   service (logos, websites, search, content and the rest), built
@@ -266,12 +265,12 @@ The owner's words are in
 The lead's call under 4av ("add whatever agent you think we need")
 and 4bd. The brief is `docs/briefs/p-roster-eight-agents.md`.
 
-- **Eight new agents**, twenty-six in all: a generation
-  specialist, a film editor, a colourist, a sound designer and
-  mixer and a compositor under the creative director; a quality
+- **Eight new agents**, twenty-six in all then: a generation
+  specialist and finishing seats (now the film editor) under the
+  creative director; a quality
   reviewer under the operations manager, so that the one who
-  judges is outside the department that made the piece; a trend
-  and culture analyst and a community manager under the account
+  judges is outside the department that made the piece; social media
+  seats (now the social media manager) under the account
   manager. The quality reviewer is the eighth, added to the seven
   of 4av and 4be because the owner's plan names a reviewer of
   what was generated and another of the finished film.
@@ -321,7 +320,7 @@ on each. None is proved by a live call yet.
 ### 4bh. The price, what a client sees, direct interfaces (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-50.md`.
+`docs/history/chat-owner-2026-12-07-50.md`.
 
 - **What a client is shown** is a breakdown by kind of piece
   with a count for each (posts, reels, stories and the like, with
@@ -339,7 +338,7 @@ The owner's words are in
 ### 4bi. Search work is priced apart, by the same rule (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-51.md`.
+`docs/history/chat-owner-2026-12-07-51.md`.
 
 - **Search optimisation is sold apart** from content, as its own
   line, and is priced by the same rule as 4bh: five times the
@@ -352,7 +351,7 @@ The owner's words are in
 ### 4bj. The example client, and no waiting for keys (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-52.md`.
+`docs/history/chat-owner-2026-12-07-52.md`.
 
 - **One client is the example for every phase.** The owner named
   it; its name and address stay outside the repository. Each
@@ -378,7 +377,7 @@ Api is basically for testing only."
 ### 4bl. Phase 1 is not accepted as it stands (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-53.md`. Phase 1's
+`docs/history/chat-owner-2026-12-07-53.md`. Phase 1's
 confirmation of 2026-12-07 is withdrawn until these hold on the
 example client.
 
@@ -403,7 +402,7 @@ example client.
 ### 4bm. Arabic content only on one of two grounds (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-54.md`.
+`docs/history/chat-owner-2026-12-07-54.md`.
 
 - **Arabic content is proposed and made only when** the client's
   own social accounts already carry posts in Arabic, as observed
@@ -431,7 +430,7 @@ and the cost definitely shouldnt be mentioned to the client".
 ### 4bo. Every option carries its total price (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-55.md`. This replaces
+`docs/history/chat-owner-2026-12-07-55.md`. This replaces
 "prices to follow" (the outcome of `claude/p2-costs-measured`).
 
 - **Each of the three options states its total price** for a
@@ -466,7 +465,7 @@ know already".
 ### 4bq. The five questions a client is asked (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-56.md`. This replaces
+`docs/history/chat-owner-2026-12-07-56.md`. This replaces
 the last point of 4bp: figures the client holds (enquiries,
 capacity, reply times) are not asked.
 
@@ -499,7 +498,7 @@ instead of chat questions".
 ### 4bs. Monthly terms, sign-up, the app's place and look (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-57.md`.
+`docs/history/chat-owner-2026-12-07-57.md`.
 
 - **Monthly only.** A client buys one month at a time. A week
   before the month ends the client is sent a reminder by email

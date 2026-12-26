@@ -8,8 +8,8 @@ misfit per channel, the choice between brand, activation and offer,
 the agency's AI-use rule for strategy outputs, a method for segment
 motives, and what free tools show and hide. Each method states its
 rule, starting point, when to depart, the trap and a Choosing part.
-Brand, research and strategy tools sit in the G9 group; B2B, retail
-and PR in the L3 group.
+Brand, research and strategy tools sit in the G9 group; B2B and retail in the
+L3 group.
 
 ## Methods
 

@@ -6,6 +6,7 @@
 // in all. Then the talk holds, no seat is called and the account manager
 // is told once. No talk closes without each side's own confirmation.
 import {
+  marketingSaid,
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm, marketingTalkDue, marketingTalkEvent,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkOpen,
@@ -15,7 +16,7 @@ import {
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
-import { marketingClip, marketingKeyedId } from "./common";
+import { marketingKeyedId } from "./common";
 import { marketingTalkHeldAlarm } from "./talks-held";
 
 /** What the seats say, in their own words; null when a seat gave nothing
@@ -49,10 +50,10 @@ export async function marketingTeamTalkOpen(store: MarketingStore, i: {
   const id = marketingTeamTalkId(i.client, i.key, i.filed);
   const t = marketingTalkEvent(marketingTalkOpen({ id, client: i.client,
     channel: "team-queue", opener: i.raiser, to: i.decider,
-    event: "answerer", question: marketingClip(i.matter, 400),
-    ...i.words === undefined ? {}
-      : { answered: marketingClip(i.words) } }, i.now),
-  i.decider, marketingClip(i.fact), i.now);
+    event: "answerer", question: marketingSaid(i.matter, i.decider),
+    ...i.words === undefined ? {} : { answered: marketingSaid(i.words,
+      i.decider) } }, i.now),
+  i.decider, marketingSaid(i.fact, i.decider), i.now);
   const r = await store.transaction(i.client, async (tx) => {
     const had = await tx.get(i.client, "consult", id);
     if (had.ok) return marketingOk({});
@@ -71,10 +72,11 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   const rules = !(t.state === "open" && t.ruler === undefined);
   if (rules && typeof said.stands !== "boolean") return "vague";
   const m = rules
-    ? marketingTalkRule(t, who, marketingClip(said.words), now, said.stands)
-    : marketingTalkAnswer(t, who, marketingClip(said.words), now);
+    ? marketingTalkRule(t, who, marketingSaid(said.words, who), now,
+      said.stands)
+    : marketingTalkAnswer(t, who, marketingSaid(said.words, who), now);
   return !m.ok || said.fact === undefined ? m : { ok: true,
-    talk: marketingTalkEvent(m.talk, who, marketingClip(said.fact), now) };
+    talk: marketingTalkEvent(m.talk, who, marketingSaid(said.fact, who), now) };
 }
 
 /** The next move of `t` by `who`; null when the seat gave nothing or
@@ -91,11 +93,11 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
     const c = await seats.confirm(t, who);
     if (c === null) return null;
     if (c.settled) {
-      return marketingTalkConfirm(t, who, marketingClip(c.words), now);
+      return marketingTalkConfirm(t, who, marketingSaid(c.words, who), now);
     }
     // after a ruling a "no" is kept, and the manager owes a new ruling
     return (t.ruler === undefined ? marketingTalkAgain
-      : marketingTalkRefused)(t, who, marketingClip(c.words), now);
+      : marketingTalkRefused)(t, who, marketingSaid(c.words, who), now);
   } catch (x) {
     console.error(`talk ${t.id}: ${who} was not moved: ${String(x)}`);
     return x instanceof MarketingTeamActFailed ? "undone" : null;
@@ -152,13 +154,13 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       return w.ok;
     };
     const asked = new Set<string>();
-    for (let who = next(t, asked); who; who = next(t, asked)) {
-      const m = await moveOf(t, who, seats, now);
+    for (let seat = next(t, asked); seat; seat = next(t, asked)) {
+      const m = await moveOf(t, seat, seats, now);
       if (m === "undone") break;
       if (m === null || m === "vague") {
-        asked.add(who);
+        asked.add(seat);
         const note = m === null ? marketingTalkUnheard : marketingTalkVague;
-        if (!await keep(note(t, who, now))) break;
+        if (!await keep(note(t, seat, now))) break;
         continue;
       }
       if (!m.ok) throw new Error(`talk ${t.id}: ${m.why}`);

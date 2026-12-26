@@ -25,7 +25,7 @@ const sharp = createRequire(path.join(ROOT,
   'packages/asset-pipe/package.json'))('sharp');
 
 test('4hv: the card asks face, QR, language, size; stamp in two', () => {
-  const card = read('skills/business-kit-designer/playbooks/'
+  const card = read('skills/business-kit/playbooks/'
     + 'make-the-business-card.md');
   for (const q of [/Faces: two by default/, /QR code or not/,
     /Language: the order's answer, asked of every client before work/,
@@ -35,9 +35,9 @@ test('4hv: the card asks face, QR, language, size; stamp in two', () => {
     /decode\s+the written code in code before hand-over/]) {
     assert.match(card, q);
   }
-  const src = read('skills/business-kit-designer/sources.md');
+  const src = read('skills/business-kit/sources.md');
   assert.match(src, /## S40609\n.*\n- publisher: Printo, UAE printer/);
-  const stamp = read('skills/business-kit-designer/playbooks/'
+  const stamp = read('skills/business-kit/playbooks/'
     + 'make-the-stamp-artwork.md');
   assert.match(stamp, /Deliver two versions, a blue and a black/);
   assert.match(stamp, /no licence, no stamp/);
@@ -104,20 +104,20 @@ test('4jn: judging packs link the website guide', () => {
 // names a lab/ run file. The list only shrinks.
 const LEGACY = new Set([
   "arabic-editor", "blender-b2", "blender-b3", "blender-b4",
-  "blender-mastery", "community-manager", "copywriter", "creative-director",
+  "blender-mastery", "community", "copywriter", "creative-director",
   "d17", "d2", "d38", "d4", "d48", "d5", "d8", "d9", "depth-d1", "depth-d19",
   "depth-d24", "depth-d26", "depth-d3", "depth-d41", "depth-d42", "depth-d6",
-  "depth-d77", "f1", "f2", "f3", "f4", "f5", "ffmpeg", "film-editor",
+  "depth-d77", "f1", "f2", "f3", "f4", "ffmpeg", "film-editor",
   "film-producer", "fix-0", "g1", "g10", "g11", "g12", "g2", "g3", "g4",
-  "g5", "g6", "g7", "g8", "g9", "generation-specialist", "graphic-designer",
+  "g7", "g8", "g9", "generation-specialist", "graphic-designer",
   "h3", "h4", "h5", "h7", "h9", "j1", "j10", "j2", "j3", "j4", "j5", "j6",
-  "j7", "j8", "j9", "l1", "l10", "l2", "l3", "l4", "l5", "l6", "l7", "l8",
-  "l9", "m1", "m10", "m11", "m13", "m14", "m15", "m16", "m17", "m2", "m3",
+  "j7", "j9", "l1", "l10", "l2", "l3", "l4", "l5", "l6", "l7", "l8",
+  "l9", "m1", "m10", "m11", "m13", "m15", "m16", "m17", "m3",
   "m4", "m5", "m6", "m7", "m8", "m9", "managing-director",
   "marketing-analyst", "marketing-strategist", "measured-qc", "meta-mastery",
   "operations-manager", "org-6", "org-7", "producer-h6", "project-manager",
   "quality-reviewer", "ref-edit", "review-method", "scheduling-bundles",
-  "sound-craft", "sound-designer", "t1", "t2", "t3", "t4", "web-w1",
+  "sound-craft", "sound-design", "t1", "t2", "t3", "t4", "web-w1",
   "web-w2", "web-w3", "web-w4", "web-w5", "web-w6",
 ].map((n) => `landed-${n}.test.mjs`));
 export const missingRuns = (name, text, has) => {
@@ -246,12 +246,14 @@ test('4la: no job, no call; failed call recorded; cap holds', async () => {
   globalThis.fetch = async () => { sent++; return new Response('{}',
     { status: 404 }); };
   try {
-    await assert.rejects(withUsage({ role: 'ai-visibility', root },
+    await assert.rejects(withUsage({ role: 'marketing-analyst',
+      use: 'engine-measure',
+      root },
       () => gatedFetch(GEM, ASK)), UsageRefusal);
     assert.match(lastRefusal(), /needs a job number/);
     assert.equal(sent, 0);
     const as = (fn) => withUsage({ job: 'INT-u10', step: 'review',
-      role: 'ai-visibility', root }, fn);
+      role: 'marketing-analyst', use: 'engine-measure', root }, fn);
     await as(() => gatedFetch(GEM, ASK));
     assert.equal(sent, 1);
     const [l] = readUsage(dir);

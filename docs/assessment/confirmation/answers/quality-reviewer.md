@@ -216,15 +216,15 @@ and -1 dBTP; the destination's own figure and tolerance come from its
 delivery line, which I do not have in front of me. Against -23 ±0.5 the
 spot is 0.6 LU hot: fail. True peak -1.5 is under the -1 ceiling: pass.
 The mix sheet says -23 and the export does not: report the difference to
-the sound designer. I never regrade or re-gain it. If the delivery line
+the film editor. I never regrade or re-gain it. If the delivery line
 sets a wider tolerance, the level passes; that is its call.
 
 Viewer: the frames viewer cannot hear. The watch-and-hear viewer says
 speech clear, 0.7 sure. I cite it by question and sureness. It is a
 model, so it does not replace the listen.
 
-Listen: a paid broadcast spot gets a human final listen. The sound
-designer who mixed it says it needs none; I do not accept that, and the
+Listen: a paid broadcast spot gets a human final listen. The film editor who
+mixed it says it needs none; I do not accept that, and the
 mixer cannot be the only listener. Route:
 - Listener: a named person who did not mix it: the account lead or a
   producer, and an Arabic speaker (the Arabic editor, or a native speaker
@@ -237,7 +237,7 @@ mixer cannot be the only listener. Route:
 - Write back: per item ok, or timecode and fault; checksum, devices,
   name, role, time.
 
-Order [judgment]: the sound designer fixes the level first, I re-measure,
+Order [judgment]: the film editor fixes the level first, I re-measure,
 then the listen is run once on the new export. A re-export needs a new
 listen of the changed range, the head and the tail.
 

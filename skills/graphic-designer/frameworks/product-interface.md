@@ -71,11 +71,6 @@ product, so it carries the same duty as a written claim
 - Frames and brand: the frame is the device owner's, so keep it plain.
   Do not recolour it, tilt it beyond what the owner allows, or mask it
   into the brand shape.
-- App store listings: screenshots come from the app's own UI [S64];
-  the first one to three show in search results where no preview video
-  plays [S64]. Google Play lets the owner add a feature graphic,
-  screenshots and videos, and grants Google a licence to reuse them in
-  promotion [S66]; so treat every store asset as public and approved.
   Sizes are in `platform-specs`.
 
 ## Dark mode, language, region

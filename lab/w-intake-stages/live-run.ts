@@ -45,7 +45,7 @@ const meter = { micros: 0, calls: 0 };
 /** One model session whose every run is a metered paid call. */
 const session: ModelSession = { run: (r) => {
   let end!: Awaited<ReturnType<ModelSession["run"]>>;
-  return withUsage({ job: "INT-w-intake-stages", step, role: "live-run",
+  return withUsage({ job: "INT-w-intake-stages", step, role: "client-onboarding",
     dir: path.join(HERE, "jobs") }, () => gatedCommand({
     provider: "anthropic", model: MODEL, estimateUsd: 0.12 }, async () => {
     end = await inner.run(r);

@@ -207,7 +207,10 @@ Paths the app writes and reads (set to a persistent disk):
   and name a client's own domain points at when the site is delivered
   by hosting. `MARKETING_OPERATIONS_EMAIL`: where the invitations go.
   **missing**
-- `MARKETING_CHAT_MODEL`: the model for the chat. **missing**
+- `MARKETING_CHAT`: `on` switches the chats on. **missing**
+- `MARKETING_SOCIAL`: `on` switches the social content order on.
+  **missing**. Neither takes a model: the old `..._MODEL` names are not
+  read, and a start that still has one says so in the log.
 - `MARKETING_LIMITS`: leave unset in production (shared limits in the
   database); `memory` is for one process only. **ready**
 - `MARKETING_BPY_PYTHON`, `MUBINFLOW_BPY_PYTHON`, `CHROMIUM_PATH`,

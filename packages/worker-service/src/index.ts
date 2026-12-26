@@ -152,6 +152,8 @@ export {
   type ReplyModel, type RepliesRun,
 } from "./ads-replies";
 export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
+export { REPLY_DOORS } from "./ads-reply-rules";
+export { PLATFORM_KEYS } from "./platform-names";
 export {
   marketingUseMailReader, plainProblems, checkClientMessage, queueClientMessage,
   type MarketingMailReader,
@@ -203,3 +205,4 @@ export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";
+export type { AdsFilled } from "./ads-talk";

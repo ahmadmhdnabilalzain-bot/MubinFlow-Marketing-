@@ -234,7 +234,7 @@ spring's peak.
   softens text for nothing.
 - Fonts: wait for them before frame 0 in every tool; a render started
   before the font loads falls back silently.
-- Alpha: render with alpha only when a compositor needs it; a plain MP4
+- Alpha: render with alpha only when compositing needs it; a plain MP4
   is smaller and plays everywhere.
 
 Traps: a clock read inside a component; a random value not seeded from

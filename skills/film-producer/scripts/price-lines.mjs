@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Prices lines by kind: an item of ours (sheet, generated) is sold at
 // the owner's price, given on the line, never cost x a number (4ml); a
-// generated line shows its cost as cost / 0.9; outside talent and
-// shoot lines are their price + 20% (4hp); pass-through at cost.
+// generated line shows its cost as cost / 0.9; pass-through at cost.
 // Usage: price-lines.mjs lines.json
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +16,6 @@ const owner = (l) => {
 const RULES = {
   sheet: (l) => owner(l),
   generated: (l) => owner(l),
-  shoot: (l) => l.cost * 1.2,
   'pass-through': (l) => l.cost,
 };
 

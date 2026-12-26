@@ -4,7 +4,7 @@ Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
 
 Read for: any film or still whose subject is a city, a skyline, a
 district or a large landscape, built and rendered by script on the
-rented GPU machine. Hand-offs to the compositor and the checks on the
+rented GPU machine. Hand-offs to compositing and the checks on the
 finished file are in playbook-3d-routes.md and judging-a-finish.md.
 
 Client pieces: the object comes from a generated, scanned or supplied
@@ -131,7 +131,7 @@ blender -b city.blend -E CYCLES -s 1 -e 450 -a \
 
 ## Step 10. Finish
 
-- Hand the frames to the compositor for haze, glow, grain, colour
+- Take the frames into compositing for haze, glow, grain, colour
   (three-d-compositor-handoffs.md, lens-and-finish-effects.md).
 - Judge against references by viewer; report measures and say what
   was not seen (judging-a-finish.md).

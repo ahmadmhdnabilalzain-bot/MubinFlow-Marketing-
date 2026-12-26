@@ -984,18 +984,6 @@
           "becomes": "state the client asked, or MSA"
         },
         {
-          "file": "skills/copywriter/examples/raha-reopening-platform.md",
-          "line": 23,
-          "says": "example writes Gulf warm unasked",
-          "becomes": "state client asked, or MSA"
-        },
-        {
-          "file": "skills/copywriter/examples/raha-reopening-platform.md",
-          "line": 84,
-          "says": "film voice in Gulf",
-          "becomes": "state client asked, or MSA"
-        },
-        {
           "file": [
             "skills/arabic-editor/frameworks/",
             "arabic-keywords-hashtags-handles.md"
@@ -1457,12 +1445,6 @@
           "line": 136,
           "says": "at most seven words",
           "becomes": "2 to 4 words"
-        },
-        {
-          "file": "skills/copywriter/playbooks/names-and-taglines.md",
-          "line": 54,
-          "says": "taglines at most seven words",
-          "becomes": "keep: a tagline is not a headline"
         }
       ]
     },
@@ -1607,12 +1589,6 @@
           "line": 88,
           "says": "no formula gives the margin",
           "becomes": "stands"
-        },
-        {
-          "file": "skills/copywriter/library/l8/brochure-deck-packaging.md",
-          "line": 29,
-          "says": "about 20 to 30 per cent wider",
-          "becomes": "say: set real text and measure"
         },
         {
           "file": [

@@ -20,7 +20,7 @@ licence for copying the full text was not confirmed.
 | video-preproduction | F | held | video-production preproduction |
 | beat-synced-picture-edit | D | held | reframe-and-beat-cuts |
 | camera-techniques | D | held | camera-movement-and-lenses |
-| color-grading | D | held | colour-grading, colourist |
+| color-grading | D | held | colour-grading, film-editor |
 | diffusers-motion-frame-clock | D | not needed | we run no diffusion |
 | expressionist-lighting | D | not needed | one historic style |
 | ffmpeg-transcoding-and-audio | D | held | ffmpeg |

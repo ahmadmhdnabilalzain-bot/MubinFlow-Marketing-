@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"085e329cbf",
+   "hash":"h085e329cbf",
    "tags":[
    "skills","file","read","scripts","agents","blender","folder","line"
   ],"sections":[
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "SKILL.md",
-   "hash":"1871319e2a",
+   "hash":"h1871319e2a",
    "tags":[
    "geometry","nodes","name","sockets","inputs","mesh","repeat","build"
   ],"sections":[
@@ -27,7 +27,7 @@
  {"dir":"references","files":[
   {"file":
    "recipes.md",
-   "hash":"0f9e4d3866",
+   "hash":"h0f9e4d3866",
    "tags":[
    "geometry","node","curve","float","names","dist","inst","json"
   ],"sections":[

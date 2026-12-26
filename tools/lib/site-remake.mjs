@@ -15,10 +15,12 @@ import { conceptOf } from './website-makers.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 export const REASON = 'source corrected before the client\'s approval';
 const ASK = 'The client asks: ';
+/** How our contact check words what it asks of the copywriter. */
+export const CHECK_ASK = 'Our contact check asks: ';
 
 export const asksOf = (envelope) => list(envelope?.openItems)
-  .filter((o) => o.item.startsWith(ASK))
-  .map((o) => o.item.slice(ASK.length));
+  .flatMap((o) => [ASK, CHECK_ASK].filter((p) => o.item.startsWith(p))
+    .map((p) => o.item.slice(p.length)));
 
 /** The waiting document's file, when its source no longer gives it. */
 export function staleFile(fileName, order, wait) {

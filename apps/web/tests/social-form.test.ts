@@ -4,6 +4,7 @@
 // 8,000 a month, no other price), the record written once per
 // order, a missing handle refused. The data path runs on a real host
 // folder; the page is rendered as the page is.
+import { marketingClientLine } from "@payroll/contract";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -17,6 +18,7 @@ import {
   checkSocialForm, piecesForPackage, readSocialForm, SOCIAL_GOALS,
   SOCIAL_PLATFORMS, writeSocialForm,
 } from "../../../packages/host-prod/src/social-form";
+import list from "../../../org/client-arabic/held-list.json";
 import { SOCIAL } from "../src/lib/platforms";
 import { CLIENT, jobWorld } from "./job-world";
 
@@ -93,10 +95,10 @@ describe("the checks", () => {
     expect(code({ package: 3 })).toBe("bad-package");
     expect(code({ package: 0 })).toBe("bad-package");
   });
-  it("sizes the month: 16 for package 1, 30 for package 2 (4wn)", () => {
-    expect(piecesForPackage(1, 28)).toBe(16);
-    expect(piecesForPackage(2, 28)).toBe(30);
-    expect(piecesForPackage(2, 90)).toBe(30);
+  it("sizes the month: 12 for package 1, 24 for package 2 (5dj)", () => {
+    expect(piecesForPackage(1, 28)).toBe(12);
+    expect(piecesForPackage(2, 28)).toBe(24);
+    expect(piecesForPackage(2, 90)).toBe(24);
   });
   it("takes a first day 5 working days after now and package 2's split (4wm, "
     + "4wn)", () => {
@@ -107,8 +109,8 @@ describe("the checks", () => {
     expect(code({ firstDay: "2026-12-28" })).toBe("ok");
     expect(code({ firstDay: "2026-12-25" })).toBe("bad-first-day");
     expect(code({ firstDay: "soon" })).toBe("bad-first-day");
-    expect(code({ videoSplit: { motion: 6, cinematic: 10 } })).toBe("ok");
-    expect(code({ videoSplit: { motion: 5, cinematic: 10 } }))
+    expect(code({ videoSplit: { motion: 4, cinematic: 8 } })).toBe("ok");
+    expect(code({ videoSplit: { motion: 5, cinematic: 8 } }))
       .toBe("bad-split");
     const c = checkSocialForm({ ...ok, videoSplit: { motion: 8,
       cinematic: 8 } } as never, now);
@@ -187,6 +189,10 @@ describe("the data path, for the seat's own order", () => {
   });
 });
 
+/** A line as the Arabic page must show it: its judged Arabic, or the
+ * English while it is held (4wa). */
+const ar = (k: string) => marketingClientLine(`app-start-social.${k}`).ar;
+
 /** A service folder where no form is filed yet. */
 const fresh = () => { process.env["MARKETING_SERVICE_FOLDER"] =
   fs.mkdtempSync(path.join(os.tmpdir(), "sform-page-")); };
@@ -211,8 +217,8 @@ describe("the page", () => {
     for (const g of SOCIAL_GOALS) expect(h).toContain(`value="${g}"`);
     expect(h).toContain('name="package" value="1"');
     expect(h).toContain('name="package" value="2"');
-    expect(plain(h)).toContain("Four posts a week");
-    expect(plain(h)).toContain("Seven posts a week");
+    expect(plain(h)).toContain("Three posts a week");
+    expect(plain(h)).toContain("Six posts a week");
   });
   it("shows the price of each package last, and no other price (4vf)",
     async () => {
@@ -241,9 +247,9 @@ describe("the page", () => {
     hoisted.lang.value = "ar";
     const h = await html();
     expect(h).toMatch(/[\u0600-\u06FF]/);
-    expect(plain(h)).toContain("تم الحفظ");
-    expect(plain(h)).toMatch(
-      /السعر\s*:\s*AED 5,000\.00\s*شهريًا، يُدفع مقدّمًا/);
+    expect(plain(h)).toContain(ar("saved"));
+    expect(plain(h)).toMatch(new RegExp(`${ar("your-price")
+    }\\s*:\\s*AED 5,000\\.00\\s*${ar("a-month-paid-in-advance")}`));
     expect(h).toContain('dir="ltr">AED 5,000.00</b>');
     expect(h).toContain('data-testid="pay-wait"');
   });
@@ -264,8 +270,8 @@ describe("the page", () => {
     const en = plain(await html({ r: "ok" }));
     expect(en).toContain("Your page study starts once payment is received");
     hoisted.lang.value = "ar";
-    const ar = plain(await html({ r: "ok" }));
-    expect(ar).toContain("تبدأ دراسة صفحتك فور استلام الدفعة");
+    const shown = plain(await html({ r: "ok" }));
+    expect(shown).toContain(ar("your-page-study-starts-once-payment"));
   });
   it("shows a refusal with the platform named and keeps the entries",
     async () => {
@@ -312,7 +318,7 @@ describe("words put in the address", () => {
   it("leaves the refusal's rule in the page's own words", async () => {
     fresh();
     expect(plain(await html({ e: "bad-split" })))
-      .toContain("They must add up to 16");
+      .toContain("They must add up to 12");
   });
 });
 

@@ -378,6 +378,6 @@ exit 0, no error in any package or in apps/web
 
 === generated files (npm run gen:check)
 The contract's ad platform list now names pinterest-ads, and the agent
-files embed it: `npm run gen:agents` rewrote 31 agent.md files (the
+files embed it: `npm run gen:agents` rewrote every agent.md file (the
 enum, nothing else), then every generated check is current.
 

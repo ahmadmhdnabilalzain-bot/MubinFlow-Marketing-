@@ -152,7 +152,7 @@
     },
     {
       "id": "pay-for-service",
-      "what": "Pay in full, in advance, for a standalone service",
+      "what": "Pay in full, in advance, for a service bought on its own",
       "owner": "account-manager",
       "kind": "paid",
       "level0": "person",
@@ -227,19 +227,6 @@
       "person": null,
       "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
-    },
-    {
-      "id": "show-service-update",
-      "what": "Show the client an update on the one service they bought",
-      "owner": "account-manager",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/project-manager/SKILL.md"]
     },
     {
       "id": "send-decline-to-client",

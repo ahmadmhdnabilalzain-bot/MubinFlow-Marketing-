@@ -44,7 +44,7 @@ const reasonFor = (notRead: unknown, label: string) => (k: string) => {
   const m = list.find((n) => typeof n.what === "string"
     && n.what.toLowerCase().includes(
       k.replace(/([A-Z])/g, " $1").trim().toLowerCase()));
-  return typeof m?.why === "string" ? m.why.slice(0, 280)
+  return typeof m?.why === "string" ? m.why
     : `${label} did not give ${k}`;
 };
 

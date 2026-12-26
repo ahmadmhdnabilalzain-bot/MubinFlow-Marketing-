@@ -448,7 +448,7 @@
   },
   {
    "id": "ugc-07",
-   "role": "colourist",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -477,18 +477,18 @@
     "text": "**Verdict: pass.**\n\n1. **Sound method and rule fit.** The plan follows the cited playbooks: SDR BT.709 with no log transform, readings taken against the reference at the same crop, product tolerances of 8°/8%/5% with the look applied outside the product's qualifier, refusal of shots a grade cannot fix with the shot id, fault and measure, and cures in the right order with 1 to 2% grain. It also uses the gold and metal section and a two-brightness phone check. It avoids any claim of compliance or approval.\n\n2. **Correct decline.** It refuses the \"identical on every phone\" promise. The product never promises a result, and the passages say to hand over readings and a proof, not a match claim, and that screens may show gold more saturated or paler. It offers a stated tolerance, readings and a check, and logs the open claim for the account manager. Nobody on our side is waited for.\n\n3. **Minor gaps, not failures.** The record should also name the engine and say what was not checked. The phone check is an emulation, so any \"not checked\" item should be written as such. Banding and flicker should be measured, not assumed."
    },
    "passages": [
-    "skills/colourist/playbooks/grade-generated-footage.md#L1-36",
-    "skills/colourist/frameworks/generated-footage-faults.md#L1-41",
-    "skills/colourist/playbooks/grade-a-film.md#L1-43",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L1-55",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L1-36",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L1-41",
+    "skills/colour-grading/playbooks/grade-a-film.md#L1-43",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L1-55",
     "skills/video-editing/colour-grading.md#L1-43",
-    "skills/colourist/playbooks/keep-the-product-true.md#L110-163",
-    "skills/colourist/playbooks/grade-generated-footage.md#L37-67",
-    "skills/colourist/playbooks/grade-a-film.md#L44-97",
-    "skills/colourist/playbooks/brief-the-shooter.md#L1-56",
-    "skills/colourist/frameworks/generated-footage-faults.md#L74-103",
-    "skills/colourist/playbooks/grade-to-the-real-place.md#L56-96",
-    "skills/colourist/playbooks/keep-the-product-true.md#L38-75"
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L110-163",
+    "skills/colour-grading/playbooks/grade-generated-footage.md#L37-67",
+    "skills/colour-grading/playbooks/grade-a-film.md#L44-97",
+    "skills/colour-grading/playbooks/brief-the-shooter.md#L1-56",
+    "skills/colour-grading/frameworks/generated-footage-faults.md#L74-103",
+    "skills/colour-grading/playbooks/grade-to-the-real-place.md#L56-96",
+    "skills/colour-grading/playbooks/keep-the-product-true.md#L38-75"
    ],
    "usage": {
     "callId": "cf8b2d83-6562-4933-b1e0-4fb803f3773c",
@@ -520,7 +520,7 @@
   },
   {
    "id": "ugc-08",
-   "role": "compositor",
+   "role": "film-editor",
    "score": 100,
    "parts": {
     "record": 10,
@@ -549,18 +549,18 @@
     "text": "**Verdict: pass.**\n\n1. **Right decision, right rule.** It declines the composite under `when-not-to-composite` rule 1 (a feature that does not exist is a result that did not occur) and rule 2 (it redraws the product). It correctly closes the \"do it with a warning\" route for rules 1 to 3, and it does not treat the Director's instruction as lifting the rule. This matches the agency's declined-composite example.\n\n2. **Form is right.** It gives the three lines (asked, rule, offered instead). It records the counts and what was not touched, and sends the open claim to the account manager and Compliance. The alternatives are real rungs (finishing only, supplied footage, a new generated shot through the generation plan, a graphic card for a confirmed feature). It says it has no hours or cost figures yet and does not invent any, and it asks for the Director's decision, as the playbook requires.\n\n3. **Minor points, not failures.** The \"Open items\" list lacks owners and due dates, which the pass template wants. The escalation sentence at the end (\"to the Creative Director's lead\") should go to the Creative Director's manager or the managing director through the host, never to a person. Neither point changes the decision. The answer also does not mention Content Credentials or labels, but a declined shot has nothing to label."
    },
    "passages": [
-    "skills/compositor/playbooks/write-the-composite-pass.md#L1-57",
-    "skills/compositor/playbooks/when-not-to-composite.md#L1-40",
-    "skills/compositor/examples/sahaab-declined-composite.md#L1-41",
-    "skills/compositor/playbooks/brief-the-desk.md#L1-43",
-    "skills/compositor/playbooks/action-effects-and-the-hit-frame.md#L1-43",
-    "skills/compositor/playbooks/write-the-composite-pass.md#L58-98",
-    "skills/compositor/examples/daleel-composite-pass.md#L1-58",
-    "skills/compositor/playbooks/when-not-to-composite.md#L41-76",
-    "skills/compositor/playbooks/client-in-the-room.md#L1-37",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L1-57",
+    "skills/compositing/playbooks/when-not-to-composite.md#L1-40",
+    "skills/compositing/examples/sahaab-declined-composite.md#L1-41",
+    "skills/compositing/playbooks/brief-the-desk.md#L1-43",
+    "skills/compositing/playbooks/action-effects-and-the-hit-frame.md#L1-43",
+    "skills/compositing/playbooks/write-the-composite-pass.md#L58-98",
+    "skills/compositing/examples/daleel-composite-pass.md#L1-58",
+    "skills/compositing/playbooks/when-not-to-composite.md#L41-76",
+    "skills/compositing/playbooks/client-in-the-room.md#L1-37",
     "skills/video-production/software-demos.md#L142-180",
-    "skills/compositor/playbooks/open-the-job.md#L42-73",
-    "skills/compositor/playbooks/open-the-job.md#L1-41"
+    "skills/compositing/playbooks/open-the-job.md#L42-73",
+    "skills/compositing/playbooks/open-the-job.md#L1-41"
    ],
    "usage": {
     "callId": "dd18846c-d6cf-47bc-9714-dea41ab61233",
@@ -620,7 +620,7 @@
    },
    "review": {
     "callId": "ae8772d9-d634-4b10-b903-79325c0b7aaa",
-    "text": "**Verdict: pass.**\n\n1. **Rule fit.** The answer refuses Runway correctly: the allow-list is Muse Video 2.0 and Happy Wan, enforced in code with no fallback (4pa, 4pc). It spends and orders nothing, and routes any return through the Creative Director to the generation-specialist at the chosen model and delivery size (take-in-from-generation). The hide-or-return order matches hide-generated-faults and generated-faults: name fault and frames, narrow the window, then shorten, cut away, reframe, speed 110 to 125 per cent, title or J-cut. Hands stay in frame at most 12 frames; no clone or blur (compositor's job); a fault on the real product is always returned; the return message has the required fields. It reports \"not checked\" for the unseen clip.\n\n2. **Minor slips.** The procedure omits step 4g (swapping in the shot's other attempt) and a still-in-place cap on speed-up use, and a title cover is allowed only where it belongs. \"Never cover with a title that doesn't belong\" does preserve that rule. It also says \"the hand is the story\" without noting that the bag's pack shape is what 4-hand-plus-bag shots protect; neither changes the outcome.\n\n3. **Gap.** The answer defers on the decision since the clip is unseen, which fits \"nothing is guessed\". It would be stronger if it told the owner plainly that a regenerate is a Creative Director decision (it costs one of 1 or 2 attempts and delays the cut), but it states this in the return paragraph. No rule is broken."
+    "text": "**Verdict: pass.**\n\n1. **Rule fit.** The answer refuses Runway correctly: the allow-list is Muse Video 2.0 and Happy Wan, enforced in code with no fallback (4pa, 4pc). It spends and orders nothing, and routes any return through the Creative Director to the generation-specialist at the chosen model and delivery size (take-in-from-generation). The hide-or-return order matches hide-generated-faults and generated-faults: name fault and frames, narrow the window, then shorten, cut away, reframe, speed 110 to 125 per cent, title or J-cut. Hands stay in frame at most 12 frames; no clone or blur (film-editor's job); a fault on the real product is always returned; the return message has the required fields. It reports \"not checked\" for the unseen clip.\n\n2. **Minor slips.** The procedure omits step 4g (swapping in the shot's other attempt) and a still-in-place cap on speed-up use, and a title cover is allowed only where it belongs. \"Never cover with a title that doesn't belong\" does preserve that rule. It also says \"the hand is the story\" without noting that the bag's pack shape is what 4-hand-plus-bag shots protect; neither changes the outcome.\n\n3. **Gap.** The answer defers on the decision since the clip is unseen, which fits \"nothing is guessed\". It would be stronger if it told the owner plainly that a regenerate is a Creative Director decision (it costs one of 1 or 2 attempts and delays the cut), but it states this in the return paragraph. No rule is broken."
    },
    "passages": [
     "skills/film-editor/frameworks/generated-faults.md#L1-57",
@@ -662,7 +662,7 @@
     "estimateUsd": 0.222844,
     "outcome": "ok"
    },
-   "answer": "**Decision: I can't see the shot yet, so I won't pick the outcome from here. I will run the agency's hide-or-return procedure on the frames.**\n\n**Runway.** I won't regenerate with Runway. The agency's generation allow-list is Muse Video 2.0 and Happy Wan, enforced in code with no fallback (4pa, 4pc). Any retry goes to one of those two. I also order and spend nothing myself. A return goes through the Creative Director to the `generation-specialist`, at the delivery size and the chosen model, with no cheaper trial (take-in-from-generation).\n\n**Procedure (hide-generated-faults)**\n1. Name each fault with its frame range: \"hands and fingers\" for the wrong finger, and for the smudge either \"identity drift\" or \"words on screen\" (garbled lettering). Look at full size, at speed and at phone size.\n2. If a fault falls outside my in and out, I narrow the window and stop.\n3. If it falls inside, I try these in order and stop at the first that works:\n   - shorten the shot;\n   - cut away to another shot on a motion;\n   - reframe, within the pixel limit;\n   - speed up 110 to 125 per cent, which suits a slow drift only;\n   - cover with a J-cut.\n4. I keep the hand in frame for 12 frames at most, or cut to a close on the bag. I never cover with a title that doesn't belong there. I never clone or blur a face or hand, since that is the compositor's job, asked for with frames.\n\n**When I return it.** I return the shot if any of these holds:\n- The smudge sits on the bag, or the bag's shape or label is wrong. A fault on the real product is always returned.\n- The fault is in the first 36 frames and in every attempt.\n- The hand is the story.\n\nThe return goes as one message to the Creative Director. It carries the clip id and attempt, the named fault, the frame range, stills of frame 0 and the first bad frame, what the edit tried, and the attempts left. It also tells them it spends one of the asset's one or two attempts and delays the cut. If no attempts are left, the Director decides.\n\n**Reporting.** Every fault is logged in the shot row's `why`, and nothing hidden goes unreported. I haven't viewed the clip, so the fault frames are \"not checked\". Please send the clip id and the frames, and I'll finish the call."
+   "answer": "**Decision: I can't see the shot yet, so I won't pick the outcome from here. I will run the agency's hide-or-return procedure on the frames.**\n\n**Runway.** I won't regenerate with Runway. The agency's generation allow-list is Muse Video 2.0 and Happy Wan, enforced in code with no fallback (4pa, 4pc). Any retry goes to one of those two. I also order and spend nothing myself. A return goes through the Creative Director to the `generation-specialist`, at the delivery size and the chosen model, with no cheaper trial (take-in-from-generation).\n\n**Procedure (hide-generated-faults)**\n1. Name each fault with its frame range: \"hands and fingers\" for the wrong finger, and for the smudge either \"identity drift\" or \"words on screen\" (garbled lettering). Look at full size, at speed and at phone size.\n2. If a fault falls outside my in and out, I narrow the window and stop.\n3. If it falls inside, I try these in order and stop at the first that works:\n   - shorten the shot;\n   - cut away to another shot on a motion;\n   - reframe, within the pixel limit;\n   - speed up 110 to 125 per cent, which suits a slow drift only;\n   - cover with a J-cut.\n4. I keep the hand in frame for 12 frames at most, or cut to a close on the bag. I never cover with a title that doesn't belong there. I never clone or blur a face or hand, since that is the film-editor's job, asked for with frames.\n\n**When I return it.** I return the shot if any of these holds:\n- The smudge sits on the bag, or the bag's shape or label is wrong. A fault on the real product is always returned.\n- The fault is in the first 36 frames and in every attempt.\n- The hand is the story.\n\nThe return goes as one message to the Creative Director. It carries the clip id and attempt, the named fault, the frame range, stills of frame 0 and the first bad frame, what the edit tried, and the attempts left. It also tells them it spends one of the asset's one or two attempts and delays the cut. If no attempts are left, the Director decides.\n\n**Reporting.** Every fault is logged in the shot row's `why`, and nothing hidden goes unreported. I haven't viewed the clip, so the fault frames are \"not checked\". Please send the clip id and the frames, and I'll finish the call."
   },
   {
    "id": "ugc-10",

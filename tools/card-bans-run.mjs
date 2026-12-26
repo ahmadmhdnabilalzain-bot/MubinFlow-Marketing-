@@ -4,7 +4,7 @@
 // languages are rendered as PDF and PNG into a folder to look at.
 //   node --import tsx tools/card-bans-run.mjs <out-dir> [--records-only]
 // `--records-only` runs the gates and writes no PDF or PNG (LEDGER 4dd).
-// The digital card pages and signatures are judged the same run.
+// The email signatures are judged the same run.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -104,10 +104,10 @@ for (const [name, edit] of Object.entries(plants)) {
   say(`  ${name}: ${[...new Set(f.map((x) => code(x)))].join(', ')}`);
 }
 
-// the digital card pages and the email signatures (ruling 1)
+// the email signatures (ruling 1)
 const recs = KIT.surfaceRecords(identity, sheet);
 const sg = surfaceBansGate(recs, !!sheet.store);
-say('\nSURFACES, Zaytoon Cafe: every card page and signature, en and ar');
+say('\nSURFACES, Zaytoon Cafe: every signature, en and ar');
 for (const [name, gate] of Object.entries(sg.byGate)) {
   say(`  gate ${name}: ${gate.length ? '' : 'pass'}`);
   for (const f of gate) say(`    ${f}`);
@@ -116,10 +116,9 @@ say(`  address without a store: ${[...new Set(surfaceBansGate(recs, false)
   .faults.map(code))].join(', ')}`);
 say(`faults in all: ${sg.faults.length}`);
 let missed = 0;
-for (const key of ['digital', 'signature']) {
+for (const key of ['signature']) {
   const items = [...SURFACE_GATES[key].page].map((n) => [n, {}]);
-  items.push(...SURFACE_GATES[key].pair.filter((n) => !(key === 'signature'
-    && n === 69)).map((n) => [n, { pair: true }]));
+  items.push(...SURFACE_GATES[key].pair.map((n) => [n, { pair: true }]));
   const bad = items.filter(([n, o]) => !plantFires(key, recs, n, o));
   missed += bad.length;
   say(`PLANTED faults in the real ${key} records: ${items.length - bad.length}`

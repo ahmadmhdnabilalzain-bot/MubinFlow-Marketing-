@@ -37,24 +37,7 @@
      ]
     }
    ],
-   "places": [
-    {
-     "dir": "skills/motion-design",
-     "file": "craft-faults-and-fixes.md",
-     "line": 37,
-     "says": [
-      "move in 0 to 2 frames after the voice word"
-     ]
-    },
-    {
-     "dir": "skills/motion-design",
-     "file": "kinetic-type.md",
-     "line": 115,
-     "says": [
-      "Words in at transcript start minus 2"
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "studio-drawn-liquid-and-3d",
@@ -85,16 +68,7 @@
    "authority": [
     "LEDGER 5bd"
    ],
-   "places": [
-    {
-     "dir": "skills/motion-design/library/styles",
-     "file": "depth-and-material.md",
-     "line": 51,
-     "says": [
-      "Build: liquid-flow or the liquid join; in code, blurred circles"
-     ]
-    }
-   ]
+   "places": []
   }
  ]
 }

@@ -1,4 +1,4 @@
-// The ads management order (LEDGER 4un, 4rw, 4ry): paid, it opens a
+// The ads management order (LEDGER 4un, 5di, 4ry): paid, it opens a
 // machine that links the client's own ad accounts, plans the client's
 // own budget, shows the creatives, builds every campaign PAUSED, asks
 // the client to approve the money, and only then starts. Silence may
@@ -10,7 +10,6 @@ import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
 } from "@payroll/engine/marketing";
-import { marketingToldCut } from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
 import {
@@ -181,9 +180,9 @@ async function launch(r: AdsRun): Promise<AdsGo> {
     .filter((c) => c.status === "approved").map((c) => ({
       id: `${r.order}/${c.creative.id}`, date: gulfDate(r.at),
       channel: c.creative.platform, format: "ad",
-      idea: marketingToldCut(wordsKept(c.creative.text), 120),
-      hook: marketingToldCut(wordsKept(c.creative.text)
-        .split(/(?<=[.!?\u061F])\s/)[0]!, 120) })));
+      idea: wordsKept(c.creative.text),
+      hook: wordsKept(c.creative.text)
+        .split(/(?<=[.!?\u061F])\s/)[0]! })));
   if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
   r.s.step = "running";
   return "next";
@@ -244,7 +243,7 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   if (x instanceof StrangerAccount) await tell(r,
     `not-yours/${x.platform}`, say.notYours(x.platform));
   s.failures[s.step] = n;
-  s.held[s.step] = [String((x as Error).message).slice(0, 200)];
+  s.held[s.step] = [String((x as Error).message)];
   if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
   await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
   return { job: `ads-order:${r.order}`, slot: s.step,

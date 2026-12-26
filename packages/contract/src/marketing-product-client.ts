@@ -47,9 +47,6 @@ export const MarketingClientProfile = z.strictObject({
   names: MarketingBilingualName,
   sector: text(1, 120),
   regulated: MarketingRegulatedAnswer,
-  /** How the client came: by itself (set-up only) or by a signed
-   * proposal. A client fact `came-by-proposal` follows from it. */
-  cameBy: z.enum(["self-serve", "proposal"]),
   /** A made-up client: it may be priced with demonstration costs. */
   sample: z.literal(true).optional(),
   /** The Arabic the client asked for (LEDGER 4rh); absent: formal. */
@@ -66,6 +63,8 @@ export type MarketingClientProfile = z.infer<typeof MarketingClientProfile>;
 /** What a file handed over is for. */
 export const MarketingFilePurpose = z.enum([
   "logo", "profile", "licence", "catalogue", "other",
+  // the client's own picture or film for their paid ads
+  "ad-media",
 ]);
 
 /** What a statement in the client's words is: a fact about the
@@ -289,7 +288,7 @@ export type MarketingTermsAcceptance =
 export const MARKETING_ACCESS_LINES = [
   "pages-and-profiles", "advertising-accounts", "analytics-and-tags",
   "search-console", "website-and-domain", "store-and-product-feed",
-  "customer-list-and-email", "crm-and-messaging", "brand-files",
+  "crm-and-messaging", "brand-files",
 ] as const;
 export type MarketingAccessLine = (typeof MARKETING_ACCESS_LINES)[number];
 
@@ -304,7 +303,6 @@ export const MARKETING_SETUP_ITEMS: readonly {
   { line: "search-console", ...both("item.search-console") },
   { line: "website-and-domain", ...both("item.website-and-domain") },
   { line: "store-and-product-feed", ...both("item.store-and-product-feed") },
-  { line: "customer-list-and-email", ...both("item.customer-list-and-email") },
   { line: "crm-and-messaging", ...both("item.crm-and-messaging") },
   { line: "brand-files", ...both("item.brand-files") },
 ];

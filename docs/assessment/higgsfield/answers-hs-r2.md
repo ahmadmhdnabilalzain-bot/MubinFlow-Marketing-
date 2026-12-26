@@ -77,7 +77,7 @@ Each shot ends in a stated state; shot 8's end state is a still held
 frame where the real sign is later composited.
 
 **Sound.** Native effects and ambience stay (the Happy Wan track).
-Music and any voice-over are laid apart by the sound designer, so the
+Music and any voice-over are laid apart by the film editor, so the
 prompt says "no music, no speech". A silence is named and timed
 (shot 6, about 1 s) because a model may fill it with a hum.
 

@@ -1,7 +1,7 @@
 // Builds before | after pictures of our own work into the ignored
 // folder lab/w-motion-email-visual/compare/ and writes compare.sha256.
 // No rival picture is fetched or composed here: the rivals' actual
-// video work and emails could not be obtained (see README), and a
+// video work could not be obtained (see README), and a
 // home-page crop or a cookie banner judges nothing (LEDGER 4mg).
 //   node lab/w-motion-email-visual/compose-side-by-side.mjs
 // Needs ImageMagick and the audit's before pictures
@@ -16,10 +16,6 @@ const out = L + 'compare/';
 mkdirSync(out, { recursive: true });
 const A = 'lab/w-visual-audit/shots/';
 const pairs = [
-  ['email-en-phone', A + 'email-en-phone.jpg',
-    L + 'shots/campaign-en-phone.jpg'],
-  ['email-ar-phone', A + 'email-ar-phone.jpg',
-    L + 'shots/campaign-ar-phone.jpg'],
   ['kinetic', A + 'social-kinetic-9x16.jpg', L + 'out/kinetic-9x16-b.jpg'],
   ['kinetic-ar', A + 'social-kinetic-ar-9x16.jpg',
     L + 'out/kinetic-ar-9x16-b.jpg'],

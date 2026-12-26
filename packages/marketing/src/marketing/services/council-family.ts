@@ -139,7 +139,7 @@ export function reworkStatementProblems(i: MarketingCouncilInput):
   return i.statements.flatMap((s) => {
     const q = oldCopyQuoted(s.text, copy, factsOf(i));
     return q === undefined ? [] : [`${s.id} quotes the current site's copy `
-      + `("${q.slice(0, 60)}"): a rework reads it for facts only`];
+      + `("${q}"): a rework reads it for facts only`];
   });
 }
 
@@ -153,7 +153,7 @@ i: MarketingCouncilInput): string[] {
     .flatMap((k) => {
       const q = oldCopyQuoted(d[k], copy, factsOf(i));
       return q === undefined ? [] : [`the ${k} quotes the current site's `
-        + `copy ("${q.slice(0, 60)}"): a rework reads it for facts only`];
+        + `copy ("${q}"): a rework reads it for facts only`];
     });
 }
 

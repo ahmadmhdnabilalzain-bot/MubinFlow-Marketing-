@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Use to check any rate card, insertion order, invoice or delivery
+Use to check any rate card, plan, invoice or delivery
 report with arithmetic before trusting it. Every formula is one line;
 each can be rearranged. Do the sum in AED, state whether VAT is in.
 Break-even targets are in [break-even](break-even.md); KPI definitions
@@ -43,10 +43,10 @@ for reports are in the [measurement pack](../../measurement/SKILL.md).
 
 1. AED 14,000 over 5,000,000 impressions: 14,000 / 5,000,000 x 1,000
    = AED 2.80 CPM.
-2. A sponsorship costs AED 60,000 for 1,500,000 impressions plus a
+2. A fixed-rate flight costs AED 60,000 for 1,500,000 impressions plus a
    bonus of 150,000. Rate on the contract: AED 40 CPM. Effective on
    all units served: 60,000 / 1,650,000 x 1,000 = AED 36.36 eCPM.
-   The bonus is 10% of the contract (see [terms](insertion-order.md)).
+   The bonus is 10% of the contract.
 3. 100,000 impressions, 26 clicks, no leads: CTR 0.026%. Doubling to
    200,000 gave 32 clicks. The creative or placement is the fault;
    buying more volume does not repair it. Change the creative first.

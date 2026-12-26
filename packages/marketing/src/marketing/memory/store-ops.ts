@@ -6,10 +6,10 @@ import {
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
-  marketingJobRule, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
-  marketingTalkEmpty, MARKETING_TALK_EMPTY,
-  marketingTalkDropped, MARKETING_TALK_KEPT,
-  marketingRefuse, marketingUpgradeStored,
+  marketingJobRule, marketingOk, marketingRefuse, marketingStoredRefusal,
+  marketingTalkNamed, MARKETING_TALK_UNHELD, marketingTalkEmpty,
+  MARKETING_TALK_EMPTY, marketingUpgradeStored, marketingTalkDropped,
+  MARKETING_TALK_KEPT,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
 } from "../ports";
@@ -51,6 +51,15 @@ function taken(data: MarketingClientData, c: string, key: string, r: any) {
       && o.stepId === r.stepId && o.attempt === r.attempt);
   }
   return false;
+}
+
+/** The refusal for a collection that holds a record no read takes. */
+function unread(data: MarketingClientData, c: string) {
+  for (const e of data.get(c)?.values() ?? []) {
+    const why = marketingStoredRefusal(c, e.record);
+    if (why) return no("invalid-record", why);
+  }
+  return null;
 }
 
 type Checked = { key: string; record: unknown };
@@ -134,6 +143,8 @@ export function marketingStoreOps(
       const bad = guard(client) ?? lower(key); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
+      const why = e && marketingStoredRefusal(c, e.record);
+      if (why) return no("invalid-record", why);
       return e ? marketingOk({ record: marketingCopy(
         marketingUpgradeStored(c, e.record)) as never,
         version: e.version }) : no("not-found", "no such record");
@@ -144,6 +155,8 @@ export function marketingStoreOps(
         && typeof filter !== "function")) {
         return no("invalid-record", "no such collection or filter");
       }
+      const why = unread(data(client), c);
+      if (why) return why;
       const rows = [...(data(client).get(c) ?? [])]
         .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
         .map(([, e]) => ({ record: marketingCopy(
@@ -157,6 +170,8 @@ export function marketingStoreOps(
       if (!defOf(c) || !marketingValidRange(q)) {
         return no("invalid-record", "no such collection or range");
       }
+      const why = unread(data(client), c);
+      if (why) return why;
       const rows = [...(data(client).get(c) ?? [])]
         .filter(([k]) => k >= q.from && k <= q.to)
         .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

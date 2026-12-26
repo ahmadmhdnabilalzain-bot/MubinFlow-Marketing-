@@ -1,0 +1,23 @@
+A module's yes is bound to its code: one job run five times through the
+real step, the real talk code and the real browser page check. The model
+seats are scripted; no paid call was made.
+
+## first run, code A, score 100
+  reviewer asked 1 time(s); faults []
+  J-1/module/a-lamp: confirmed, code ba24eff0
+## same code A again
+  reviewer asked 0 time(s); faults []
+  J-1/module/a-lamp: confirmed, code ba24eff0
+## changed code B, score 10
+  reviewer asked 3 time(s); faults []
+  J-1/module/a-lamp: confirmed, code ba24eff0
+  J-1/module/a-lamp#2: confirmed, code cbc48c40, ruled by operations-manager
+## same code B again
+  reviewer asked 0 time(s); faults []
+  J-1/module/a-lamp: confirmed, code ba24eff0
+  J-1/module/a-lamp#2: confirmed, code cbc48c40, ruled by operations-manager
+## code A again
+  reviewer asked 0 time(s); faults []
+  J-1/module/a-lamp: confirmed, code ba24eff0
+  J-1/module/a-lamp#2: confirmed, code cbc48c40, ruled by operations-manager
+browser page checks run: 7

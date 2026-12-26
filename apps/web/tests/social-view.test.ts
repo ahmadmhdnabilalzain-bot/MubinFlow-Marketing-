@@ -25,6 +25,7 @@ import {
 import { keepZip } from "../src/server/zip-store";
 import type { Seat } from "../src/server/seat";
 import { CLIENT, jobWorld } from "./job-world";
+import { asSold } from "./social-sold";
 
 // the route's seat is the one the test names in a header (the bearer
 // and cookie lookup itself is tested with the API)
@@ -85,7 +86,7 @@ beforeAll(async () => {
       return { ok: true, ref: keepZip(CLIENT, bytes), bytes: bytes.length,
         sha256: createHash("sha256").update(bytes).digest("hex") };
     } });
-  tick = socialTick(rec, ports, CLIENT);
+  tick = socialTick(rec, asSold(ports, 2), CLIENT);
 }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 

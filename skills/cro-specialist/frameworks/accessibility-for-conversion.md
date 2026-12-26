@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10.
 
-Use when auditing a page, writing a `landing-page-spec` or reviewing a
-build. Accessibility is a conversion issue: a visitor who cannot read
+Use when auditing a page, or
+reviewing a build. Accessibility is a conversion issue: a visitor who cannot
+read
 the button, reach the field or hear the error does not buy. The target
 here is WCAG 2.2 level AA [S95] as a quality bar we work towards.
 Never write that a page "is compliant" or "meets the law": only a
@@ -29,9 +30,7 @@ or page. Log each check with who did it and the date.
    public-body studies of what automated tools detect] Never stop at
    a score.
 3. Write each finding as: criterion, where, who it stops, fix, owner.
-4. Add the fix to the backlog with its ICE score, or ship it straight
-   when it is a defect and not a preference
-   ([backlog](../playbooks/hypotheses-and-backlog.md)).
+4. Record it as a finding with its owner.
 5. Refuse: a "fix" that adds an overlay widget and calls the page
    done; an overlay sits on top of the page and leaves the markup as
    it was, so keyboard and screen-reader faults remain. [judgment]

@@ -46,19 +46,19 @@ claims log. Forced alignment needs approved text; none exists.
 
 ### D8 What is a beat in frames at 96 BPM and 24 fps?
 24 x 60 / 96 = 15 frames; a bar is 60.
-`film-editor/frameworks/trailer-structure.md`
+`film-editor/frameworks/teaser-structure.md`
 
-### D9 (expert) A trailer flashes every hit, one every 6 frames at
+### D9 (expert) A teaser flashes every hit, one every 6 frames at
   24 fps. Is that acceptable?
 No: 24 / 6 = 4 flashes a second, over the limit of three. Flash every
 other hit, or hold the white over a third of a second.
-`film-editor/frameworks/trailer-structure.md` [S6] [S30]
+`film-editor/frameworks/teaser-structure.md` [S6] [S30]
 
-### D10 (selection) A 15-second social trailer with a name and a date.
+### D10 (selection) A 15-second social teaser with a name and a date.
   Which shape, and why not the full nine parts?
-Cold open, build, title drop, short montage, date. The studio mark and
+Cold open, build, title drop, short montage, date. The brand mark and
 silence do not fit in 15 seconds; a plain montage has no title drop.
-`film-editor/frameworks/trailer-structure.md`
+`film-editor/frameworks/teaser-structure.md`
 
 ### D11 After lock, a client wants one shot swapped for another of
   equal length and the same join. Allowed?

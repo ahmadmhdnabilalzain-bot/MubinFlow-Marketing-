@@ -46,7 +46,7 @@ const ctx: any = { planId, client: "cap-map", key: "proxy-injected", http,
   sleep: (ms: number) => new Promise((r) => setTimeout(r, ms)) };
 const transcribe = async (a: any) => {
   const j = readScribe(await withUsage({ job, step: "voice-takecheck",
-    role: "media-generation", planId }, () => scribeRun(a.bytes)));
+    role: "generation-specialist", planId }, () => scribeRun(a.bytes)));
   return { ok: true, cost: 0, costBasis: "usage", transcript: {
     service: "scribe", model: "scribe-v2", language: j.language,
     words: j.words, durationSeconds: j.seconds ?? 0 } };

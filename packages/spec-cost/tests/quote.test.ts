@@ -1,7 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { marketingProposalPrice } from "../../engine/src/marketing";
 import { costMonth, quotePieces, renderSheet } from "../src";
 import { CAROUSEL, PICTURE, REEL, SET } from "./kit";
+
+// the figures come from a frozen table: the real one holds none (5ca)
+vi.mock("../../../org/prices.json", () =>
+  import("../../engine/tests/marketing/frozen-prices.json"));
 
 const rate = { aedPerUsd: "3.6725" } as never;
 const quote = (set: typeof SET, specs = [REEL, CAROUSEL, PICTURE]) => {

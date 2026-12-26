@@ -152,7 +152,7 @@ export function healthPort(db: SqlRunner, bounds: KindBounds,
     } catch (e) {
       return { ok: false, code: "unavailable",
         message: `health could not be read: ${(e as Error).message}`
-          .slice(0, 200) };
+ };
     }
   } };
 }

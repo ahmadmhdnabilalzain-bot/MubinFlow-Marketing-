@@ -1,10 +1,10 @@
-# Iconography: icon systems, app icons and favicons
+# Iconography: icon systems and favicons
 
 Verified: 2026-12-13
 
 When you need X, read from the line of Y:
 - Drawing an icon set: "Building a set".
-- App icon, store icon, favicon sizes: "App icons and favicons".
+- Favicon and home-screen icon sizes: "Favicons".
 - Choosing outline, filled or duotone: "Choosing".
 - Checks before hand-off: "Checks".
 
@@ -47,14 +47,8 @@ the machine stranger test before drawing the set.
 Right to left: mirror icons whose direction means something (back
 arrow, list indent, send); do not mirror a clock, a logo or a tick.
 
-## App icons and favicons
+## Favicons
 
-- iOS and iPadOS: a single 1024 x 1024 px square, layered; the system
-  applies the rounded mask, so supply square layers with no baked
-  corners or shadows; dark and tinted variants are supported [S5117].
-- Android adaptive: foreground and background layers each 108 x 108
-  dp; the safe zone is the centre 66 x 66 dp, never clipped by any
-  maker's mask; no masks or shadows in the layers [S5116].
 - Browser: the code's favicon set (see
   [web brand assets](../../playbooks/web-brand-assets-and-icons.md));
   check at 16 px in a tab.
@@ -66,13 +60,13 @@ arrow, list indent, send); do not mirror a clock, a logo or a tick.
 ## Choosing
 
 - Outline icons: dense interfaces and small sizes; neutral. Not for
-  a playful consumer app that needs warmth.
+  a playful consumer site that needs warmth.
 - Filled icons: tab bars and selected states, strong at 16 to 20 px.
   Not for long lists; they feel heavy.
 - Duotone or colour: onboarding and marketing pages where the icon is
   a picture. Not in toolbars; colour competes with state.
-- Pictograms for print and signage: bold, filled, a clear space of one
-  stroke width; see `large-format-and-objects.md` for distance.
+- Pictograms for print: bold, filled, a clear space of one
+  stroke width.
 
 ## Checks
 

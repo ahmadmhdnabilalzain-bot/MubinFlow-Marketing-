@@ -93,7 +93,7 @@ async function custom(d: Deps, name: string, input: unknown):
     // answer (scrubbed like every answer is)
     const why = e instanceof Error ? e.message : String(e);
     r = { ok: false as const, code: "unavailable",
-      message: `the tool host failed: ${why.slice(0, 200)}` };
+      message: `the tool host failed: ${why}` };
   }
   if (!r.ok) {
     const body = { refused: true, code: r.code, message: r.message };

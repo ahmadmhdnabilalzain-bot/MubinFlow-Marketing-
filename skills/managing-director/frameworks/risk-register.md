@@ -29,9 +29,8 @@ owner, an indicator, a trigger and a response.
   request. Trigger: one. Response: refuse, write the four-line record the
   same day, ask counsel ([anti-bribery](anti-bribery-and-intermediaries.md)).
 - Synthetic voice or likeness without full written consent; AI figures
-  as customers; award entries without the client's authority
-  ([synthetic media](synthetic-media-and-awards.md)).
-- Influencer and endorsement disclosure; copyright and music rights.
+  as customers ([synthetic media](synthetic-media.md)).
+- Endorsement disclosure; copyright and music rights.
 
 ## Class 2: platform account risk
 

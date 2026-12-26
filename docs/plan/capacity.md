@@ -1,14 +1,14 @@
 # Capacity: how many clients at once, measured (W-CAPACITY)
 
-Owner rule 4wm: a whole social month (16 pieces for package 1, 30 for
-package 2, rule 4wn) is made within 24 hours of payment, for every
+Owner rule 4wm: a whole social month (12 pieces for package 1, 24 for
+package 2, rule 5dj) is made within 24 hours of payment, for every
 client, even when many pay on the same day. Free test: no paid call,
 no real order. Run read: 2026-12-21. Numbers are in
 `docs/verification/capacity.txt`.
 
-`org/packages.json` still says package 2 is 24 pieces; rule 4wn (newer)
-says 30 (6 static, 8 carousels, 8 motion, 8 cinematic). The harness
-uses 30. The file needs the lead's correction.
+The figures below were measured before rule 5dj, with a larger month
+for both packages than is sold now, so they are the harder case. They
+have not been measured again.
 
 ## What was driven
 
@@ -133,7 +133,7 @@ has room.
 Risk found, not changed: the orchestrator's `maxRuns` is 100 runs for
 one client and period (`services.ts`). A package 2 month needs about
 33 model runs in this plan; if each piece takes three or more agent
-runs in the real step loop, 30 pieces reach the bound. Read the real
+runs in the real step loop, the pieces of a month reach the bound. Read the real
 run count of one month before launch; a rule-keeping bound is the
 lead's decision (no gate or review rule was touched).
 
@@ -274,15 +274,15 @@ and replace the sizes.
 
 ## Round 2: runs, vendor gate, disk clean-up
 
-- **Package 2** says 30 pieces in `org/packages.json` already (checked).
+- **Package 2** says 24 pieces in `org/packages.json` (rule 5dj).
 - **Runs a month needs** (`packages/worker-service/src/month-runs.ts`).
   Per piece the code can ask for 1 make, 3 senior checks, 2 repairs
   and 2 revision rounds of 2 runs: 10 runs; a month adds about 10 for
-  set-up. Worst case for 30 pieces: 310 runs; with a retry for the 10%
-  that fail and 20% headroom, 450. Usually a month takes about 110
-  runs, so the old bound of 100 would have stopped a normal month. Set:
+  set-up. Worst case for 24 pieces: 250 runs; with a retry for the 10%
+  that fail and 20% headroom, 350. Usually a month takes about 90
+  runs, so the old bound of 100 would have stopped a hard month. Set:
   the orchestrator's `maxRuns` (host-prod `services.ts`) and the
-  service's `runsPerDay` are both 450; a test keeps them above the
+  service's `runsPerDay` are both 350; a test keeps them above the
   worst month of every package in `org/packages.json`. The turn
   pace (24 runs a turn) is unchanged. Whether every one of these
   runs is counted by the orchestrator was read from the code, not

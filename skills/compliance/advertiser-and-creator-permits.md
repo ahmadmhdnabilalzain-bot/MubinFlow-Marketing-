@@ -1,10 +1,10 @@
-# Permits for advertisers, creators and influencers
+# Permits for promotional posts
 
 Verified: 2026-12-11
 
-Use before briefing, paying or gifting a creator, before an employee or
-founder posts for the brand, and when a client asks "do we need a
-licence to post?". Rules here changed in 2025 and 2026; check dates.
+Use before an employee or founder posts for the brand, and when a client asks
+"do we need a licence to post?". Rules here changed in 2025 and 2026; check
+dates.
 
 ## Three different documents, often confused
 
@@ -16,8 +16,8 @@ licence to post?". Rules here changed in 2025 and 2026; check dates.
   regulation's list [S2].
 - Advertiser Permit: a permit issued to a natural person who provides
   advertising or media content, for or without compensation, on social
-  media and other modern technical means [S1]. This is what people
-  call the influencer licence.
+  media and other modern technical means [S1]. 
+  We book no influencers; a client's own booking is the client's.
 
 ## Legal basis
 
@@ -36,7 +36,7 @@ licence to post?". Rules here changed in 2025 and 2026; check dates.
 
 - Anyone in the UAE who creates promotional content online, paid or
   unpaid, including content made in exchange for free products or
-  services [S7]. Visiting influencers are covered [S7].
+  services [S7]. 
 - Exempt, per the NMA: individuals advertising their own products or
   services, or those of a company they own, through personal accounts;
   and under-18s making educational, sports, cultural or awareness
@@ -194,10 +194,8 @@ Council's PDF [S184]. Fines double on a repeat within one year
   licences are valid and no extra Dubai Media Council licence is needed
   [S6].
 - Abu Dhabi: a June 2024 circular of the Abu Dhabi Department of
-  Economic Development, as reported by the press, says an influencer
-  needs a licence from it to offer advertising services, and that
-  establishments need a permit for advertising and must check that the
-  influencer they contract holds a valid licence [S114]. Whether it
+  Economic Development, as reported by the press, says
+  establishments need a permit for advertising [S114]. Whether it
   still applies beside the federal permit is unconfirmed [unverified];
   ask the licensing authority before an Abu Dhabi campaign. The
   Creative Media Authority covers twofour54 freelancers
@@ -218,44 +216,15 @@ country is outside the agency's scope: say so and pass it to the
 account manager, who tells the client. Run
 [permit-chain-check.md](permit-chain-check.md) for every UAE creator.
 
-## Operating procedure before any creator work
-
-1. Ask for the permit number and the exact account that will publish.
-   Done when both are in the brief and match the profile. [judgment]
-2. Ask whether the creator is resident or visiting. A visitor needs
-   the visitor route [S7]. Done when stated in writing.
-3. Put into the contract: permit number and validity, the label and
-   disclosure rules [S2], the sector approval number where one is
-   needed, approval of copy before posting, takedown on request.
-   [judgment]
-4. Check the profile shows the permit number [S7].
-5. Record what was checked and when; permits can lapse. [judgment]
-
 ## When the standard move is wrong
 
 - "Gifted, so unpaid, so no permit": the definition covers content
   with or without compensation [S1][S7].
-- "The agency's licence covers its creators": the permit goes to a
-  natural person [S1]. Each posting individual needs their own.
 - "The founder posts for the brand on a personal account": exempt only
   while promoting own business or one they own [S4]. Sponsorship or
   other brands change that.
 - "The client's brand page counts as personal": not stated in the NMA
   text read [S4]. Ask the client in writing.
-
-## Worked example: Sahaab Skin Clinic (fictional)
-
-Faisal wants three Dubai creators to film laser hair removal results.
-
-1. Permits: each creator must hold one and post from the registered
-   account [S7]. Gifted treatments count as compensation. [judgment]
-2. Sector: clinic advertising needs approval from the relevant
-   authority first [S2]. Dr Reem signs claims; the approval number goes
-   in the brief. Before-and-after imagery is restricted (see the
-   healthcare file).
-3. Label and disclosure: "Ad" and the clinic relationship [S2].
-4. Stop: Faisal also wants his receptionist to post offers from her own account.
-   Employee posting is unclear [unverified]; ask the client in writing.
 
 ## Worked example: Daleel Home Care (fictional)
 
@@ -267,8 +236,7 @@ read. Ask the client in writing.
 
 ## Hold the item and ask the client in writing when
 
-- The poster is an employee, a brand account, a minor, or a creator
-  based abroad.
+- The poster is an employee, a brand account or a minor.
 - The permit number cannot be matched to the posting account.
 - A fee, fine or deadline is quoted by anyone but the regulator.
 - A notice from the NMA or a competent authority arrives.
@@ -276,25 +244,6 @@ read. Ask the client in writing.
 ## Choosing
 
 Pick the route by who posts and from which account.
-- Resident creator, sole-establishment licence, own account: permit
-  route; check number, licence, dates and activity (checks 1 to 4)
-  [S160][S171].
-- Visitor creator: only through an NMA-approved agency; write the
-  agency and its approval in the brief [S171].
-- Creator whose licence is held by a company or several shareholders:
-  does not qualify [S160]. Offer a different creator or a paid-media
-  route (brand posts it) only after the client's lawyer agrees
-  [judgment].
-- Founder promoting own company on a personal account: exempt [S4];
-  another brand in the post ends it.
-- Employee, brand account, minor or foreign creator: hold the item
-  and ask the client in writing.
-- Fine questions: quote a figure only from the dated table [S176].
-Traps
-- Taking a sourced fee, date or fine from a press page.
-- Treating a talent agency licence as the creator's permit.
-- Letting a permit lapse inside a paid whitelisting window.
-- Assuming "gifted" means "unpaid", so outside the rule.
-
-Guidance for marketers, not legal advice. On a matter of law the system
-leaves the claim out until the client's lawyer answers in writing.
+- Own business, own personal account: the exemption [S4].
+- Employee or brand account: stop and ask in writing.
+- We book no influencers; a client's own booking is the client's.

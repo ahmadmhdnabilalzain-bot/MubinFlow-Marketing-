@@ -42,7 +42,6 @@ The aspects, as the director judges them:
 
 Aspects each kind of piece carries:
 - page: hook, arc, brand, copy, proof, restraint
-- card-page: hook, arc, brand, copy, proof, restraint
 - post: hook, arc, brand, copy, proof, restraint
 - story: hook, arc, brand, copy, proof, restraint
 - ad: hook, arc, brand, copy, proof, restraint
@@ -138,8 +137,7 @@ Aspects each kind of piece carries:
 
 - [ ] A delivery spec names loudness (spot: programme, maximum
   short-term, true peak), and a code-built render has its command
-  reviewed ([short-form loudness](../frameworks/short-form-loudness.md),
-  [render plan](../frameworks/render-plan-review.md)).
+  reviewed ([short-form loudness](../frameworks/short-form-loudness.md)).
 - [ ] A site or app sign-off cites a sampled evaluation
   ([WCAG-EM](../frameworks/accessibility-evaluation.md)), never a
   compliance claim.

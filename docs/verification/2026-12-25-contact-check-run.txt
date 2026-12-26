@@ -1,0 +1,21 @@
+Contact check (tools/lib/contact-ways.mjs) on our own built site,
+jobs/mubinflow-ae-site/build. Code only: no specialist was run.
+
+pages 14, dead ends 0, pages the specialist must answer for 0
+ar/about.html ways=4 other=14
+ar/contact.html ways=6 other=14
+ar/index.html ways=5 other=20
+ar/insurance-brokers.html ways=5 other=14
+ar/marketing.html ways=3 other=16
+ar/privacy.html ways=3 other=22
+ar/terms.html ways=3 other=25
+en/about.html ways=4 other=14
+en/contact.html ways=6 other=14
+en/index.html ways=5 other=20
+en/insurance-brokers.html ways=5 other=14
+en/marketing.html ways=3 other=16
+en/privacy.html ways=3 other=22
+en/terms.html ways=3 other=25
+
+Not run: a live read by the Conversion Specialist and the director's
+signature (a model call; this unit was told to spend nothing).

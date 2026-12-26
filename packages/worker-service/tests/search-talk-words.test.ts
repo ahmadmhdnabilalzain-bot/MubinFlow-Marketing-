@@ -76,6 +76,8 @@ describe("the search talk holds only a seat's own words", () => {
     },
     rule: async () => ({ words: "Name the price.", drop: [],
       stands: false }),
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     have: async () => ({ confirmed: true, words: "I have it." }) };
     await run(o, p);
     expect(asked.at(-1)).toBe("Name the price.");

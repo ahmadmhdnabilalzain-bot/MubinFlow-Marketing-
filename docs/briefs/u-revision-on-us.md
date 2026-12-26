@@ -9,7 +9,7 @@ Report to the lead session `session_01CnH9wt6XhAcUhHV3HNiWX3` with
 Do not reuse branch `claude/u-free-revision`; it is dropped.
 
 Read first: `CLAUDE.md` (Worker, Everyone); `LEDGER.md` 4fu, 4ft,
-4gg; `skills/costing-analyst/frameworks/retries-and-rejects.md`.
+4gg; `skills/costing/frameworks/retries-and-rejects.md`.
 
 ## Decisions already made (owner, LEDGER 4gg)
 
@@ -50,7 +50,7 @@ Read first: `CLAUDE.md` (Worker, Everyone); `LEDGER.md` 4fu, 4ft,
 
 ## Scope
 
-In: `skills/costing-analyst/`, the free-revision lines of other packs
+In: `skills/costing/`, the free-revision lines of other packs
 (only where they price it), `skills/creative-director/frameworks/`
 `first-time-right.md`, three SKILL.md link lines, the two eval files.
 Out: everything else.

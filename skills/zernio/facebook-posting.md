@@ -29,7 +29,7 @@ the caps and the 368 block, read "Caps".
 
 - **Feed**: text, link, image, video or multi-image [S23][S24].
 - **Link carousel**: set in `facebookSettings` [S24].
-- **Reel**: `contentType: "reel"`, one vertical 9:16 video of 3 to 90
+- **Reel**: `contentType: "reel"`, one vertical 9:12 video of 3 to 90
   seconds; `title` is separate from the caption; `collaborators`
   invites up to 10 other Pages after publishing, and any rejected
   come back in `failedCollaborators` [S24].

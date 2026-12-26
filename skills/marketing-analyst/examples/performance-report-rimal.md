@@ -6,8 +6,8 @@
 - Status: draft
 - Sign-off: `account-manager`, not yet given
 - Period: 2026-W48
-- Built from: `paid-report` v1, `social-report` v1, `lifecycle-report` v1,
-  `publishing-log` v1; Shopify net revenue as the anchor
+- Built from: `paid-report` v1, `social-report` v1, `publishing-log` v1, Shopify
+  net revenue as the anchor
 
 ## Verdict
 Revenue is AED 61,200, AED 8,800 (+17%) above the mean of the four
@@ -91,4 +91,3 @@ confidence; due; signal (how we will know it worked).
 | `account-manager` | Use the verdict; nothing is sent | 2026-11-30 |
 | `performance-lead` | Decide the Meta and retargeting actions | 2026-12-02 |
 | `marketing-strategist` | Check the sale lift against strategy | 2026-12-04 |
-| `cro-specialist` | Use basket and conversion findings | 2026-12-04 |

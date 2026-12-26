@@ -53,24 +53,12 @@ as a costume [S67][S68].
    retail, concierge and digital, and boutiques run private events.
    Dates move; use the uae-market calendar and treat them as
    estimates until announced.
-6. **Creators and celebrities** (advice only: we sell no influencer
-   work). Choose for fit and for restraint:
-   a figure who would not be seen with a discount. Written licence,
-   approved wardrobe and product use, and the platform's paid-
-   partnership label; no ruler or royal likeness. A creator's
-   personal style may not drag the house into a category it avoids
-   (alcohol, gambling, political comment) [judgment].
-7. **Mass-premium differs.** A mass-premium brand (accessible price,
+6. **Mass-premium differs.** A mass-premium brand (accessible price,
    broad reach) may use offers, bundles, a visible price and a
    friendlier tone, but keeps one luxury cue (material, finish, light)
    so it does not slide into discount. A true luxury house should not
    copy its tactics; a mass-premium brand should not copy luxury's
    silence, because it has not earned the awareness [judgment].
-8. **Boutique and packaging** (advice only: we sell no packaging) are
-   media: the bag, the box and the
-   display are the campaign in the hand. Brief them in the same
-   system ([campaign systems](campaign-systems.md)).
-
 ## Arabic and audience
 
 - The Gulf luxury buyer is often bilingual and fluent in global
@@ -92,19 +80,16 @@ as a costume [S67][S68].
 - Overcrowded layouts after client notes add logos and offers.
 - Pace edited to feed algorithm: a luxury film with eight cuts in
   five seconds.
-- A creator who posts the house next to a promotion for a rival
-  brand or a discounted product.
 - A heritage date that the archive cannot support.
 - Arabic that is a literal translation of French or English copy.
 
 ## Rules to check
 
-compliance `media-content-standards.md`, `ip-and-likeness.md`
-(creators, likeness), `comparative-and-endorsements.md` (influencer
-disclosure), `consumer-protection.md` and
-`free-delivery-and-dated-claims.md` (any price or dated claim),
-`advertiser-and-creator-permits.md`. Sector facts: industry-playbooks
-`retail-and-online-stores.md` and `beauty-spa-fitness.md`.
+compliance `media-content-standards.md`, `ip-and-likeness.md` (likeness),
+`comparative-and-endorsements.md`, `consumer-protection.md` and
+`free-delivery-and-dated-claims.md` (any price or dated claim). Sector
+facts: industry-playbooks `retail-and-online-stores.md` and
+`beauty-spa-fitness.md`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
@@ -113,10 +98,9 @@ date read before acting.
 
 - copywriter `frameworks/sector-luxury.md`: voice, product
   and boutique copy, Arabic transcreation.
-- graphic-designer `frameworks/sector-luxury.md`: print,
-  packaging and display.
+- graphic-designer `frameworks/sector-luxury.md`: print
+  and display.
 - video-production: pace, light and craft filming.
-- social-media-manager: creator selection and paid-partnership labels.
 - arabic-editor: house wordmark and every Arabic line.
 
 ## What the sources add, read 14 Dec 2026
@@ -139,8 +123,6 @@ date read before acting.
   invent a heritage.
 - Regional capsule through a local maker: fits Ramadan and Eid gifting;
   a crescent on a global product is a costume.
-- Creator or celebrity: fits a figure who would not be seen with a
-  discount; written licence, paid-partnership label.
 - Clearance of stock: off brand channels, in a closed list.
 
 ## More traps

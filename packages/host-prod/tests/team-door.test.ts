@@ -49,7 +49,7 @@ describe("the queue and read-back seats at the knowledge door", () => {
   }, 120_000);
   it("opens the read-back's two seats over its intake", async () => {
     const read = await readerOf(env, { ...readBackJob("c"), capEnv: "X",
-      channel: "read-back" });
+      channel: "read-back", service: "website" });
     await withSectorBar(() => SECTOR, async () => {
       for (const role of ["account-manager", "client-onboarding"]) {
         await read!({ role, system: "Judge.", task: "x" });

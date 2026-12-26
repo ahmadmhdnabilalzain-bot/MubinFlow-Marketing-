@@ -21,7 +21,7 @@ import { askUntil } from './talk-ask.mjs';
 import { fileHeld, fileHeldIn, rowOn, rowsOff } from './held-file.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
-import { due } from './talk-due.mjs';
+import { due, woken } from './talk-due.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
 import { unsettled } from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
@@ -62,9 +62,13 @@ async function close(talks, id, o, save, at) {
   const i = talks.findIndex((x) => x.id === id);
   const t = talks[i];
   if (!t) return undefined;
-  if (silentHeld(t) && !due(t, at())) return t;
+  if (silentHeld(t)) {
+    if (!due(t, at(), true)) return t;
+    talks[i] = woken(t, at(), true);
+    await save?.();
+  }
   try {
-    return await settle(talks, specOf(t, o, save, at), at);
+    return await settle(talks, specOf(talks[i], o, save, at), at);
   } catch (e) {
     if (!held(talks[i])) throw e;
     return talks[i];

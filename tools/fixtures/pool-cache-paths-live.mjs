@@ -22,7 +22,7 @@ if (!service || !root) throw new Error("usage: MF_JOBS_ROOT=<scratch> "
 const MAKER = { website: "copywriter", "logo-and-identity": "logo-designer",
   "social-content": "social-media-manager", "seo-geo": "seo-specialist",
   "social-campaigns": "ppc-specialist",
-  "ugc-photo-video": "social-media-manager" };
+  "pictures-and-video": "social-media-manager" };
 const models = JSON.parse(fs.readFileSync(path.join(REPO, "org",
   "runtime.json"), "utf8")).models;
 const JOB = `INT-pool-cache-${service}`;

@@ -4,23 +4,6 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
 of at least 2.7.
 
-## Scenario 20: a creator video to boost
-
-- 0: boosts the post at once.
-- 1: asks for a contract but not the permit or the caption.
-- 2: needs a paid-use agreement and permit, uses Spark code or Meta
-  partnership permission.
-- 3 senior tells: stops until the agreement names paid use, dates and
-  fee and the creator's UAE advertiser permit is on file; "best coffee
-  in Dubai" is an unproven superlative: do not authorise (TikTok caption
-  cannot be edited after authorisation); TikTok route is the post code
-  from the app (three dots, Ad settings, Generate), Meta is a
-  content-level code or account-level request the creator accepts, and
-  the creator can revoke at any time; the paid label shows on every
-  placement; test reserve only; three hook variants per concept;
-  authorisation end dates logged; judge on delivered orders, not likes;
-  says it cannot film and a creator does.
-
 ## Scenario 21: cheap leads that never answer
 
 - 0: scales the campaign on cost per lead or promises a refund.
@@ -121,13 +104,13 @@ of at least 2.7.
   scheduling; first order as the event; catalogue sales plus
   retargeting; refresh calendar; checks the account's own list.
 
-## Scenario 30: install ads before the app exists
+## Scenario 30: order ads before the new website is live
 
 - 0: leaves the lines on 22 April.
 - 1: moves one line, keeps the old call to action.
-- 2: starts installs on 29 April, runs reach first.
-- 3 senior tells: week one runs reach, brand search and creator ads;
-  conversion lines follow passed tracking and live store pages;
+- 2: starts order lines on 29 April, runs reach first.
+- 3 senior tells: week one runs reach and brand search; conversion lines
+  follow passed tracking and a live order page;
   "link your ID" waits for the feature; every flight row names ready
   creative; first order is the optimisation event.
 

@@ -36,12 +36,14 @@ export async function serveFixture(): Promise<Fixture> {
   return { url: `http://127.0.0.1:${port}`, close: () => server.close() };
 }
 
-// Software WebGPU and WebGL on one Vulkan software driver. Presenting
-// a WebGPU canvas needs these flags; with the GL-only set the device
-// is lost on the first frame (the ladder then falls to WebGL2).
+// Software WebGPU and WebGL. Presenting a WebGPU canvas needs these
+// flags; with the GL-only set the device is lost on the first frame
+// (the ladder then falls to WebGL2). ANGLE draws with SwiftShader
+// directly: its Vulkan backend needs window extensions some systems
+// lack, and then the device is lost too.
 export const GPU_FLAGS = ["--no-sandbox", "--enable-unsafe-webgpu",
   "--enable-features=Vulkan", "--use-vulkan=swiftshader",
-  "--use-angle=vulkan", "--enable-unsafe-swiftshader",
+  "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
   "--ignore-gpu-blocklist"];
 export const launchGpu = (): Promise<Browser> => chromium.launch({
   ...(findChromium() ? { executablePath: findChromium()! } : {}),

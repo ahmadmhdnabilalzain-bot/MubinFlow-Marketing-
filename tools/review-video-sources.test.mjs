@@ -14,7 +14,7 @@ const STYLES = 'skills/motion-design/library/styles';
 const ADDED = [...fs.readdirSync(path.join(ROOT, STYLES))
   .map((f) => `${STYLES}/${f}`),
   'skills/film-editor/playbooks/read-a-films-style.md',
-  'skills/sound-designer/playbooks/tie-sound-to-picture.md'];
+  'skills/sound-design/playbooks/tie-sound-to-picture.md'];
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // as the door calls it for a step's row: the call's own words may only
 // add Arabic (tools/lib/model-door.mjs)
@@ -48,7 +48,7 @@ test('the reference and late-cut playbooks reach their calls', () => {
   assert.ok(step(['film-script'], 'edit it like this one').includes(
     'skills/film-editor/playbooks/read-a-films-style.md'));
   assert.ok(step(['music-sound'], 'a bed').includes(
-    'skills/sound-designer/playbooks/tie-sound-to-picture.md'));
+    'skills/sound-design/playbooks/tie-sound-to-picture.md'));
 });
 
 test('styles keep the owner film guide: 24 fps, titles move', () => {

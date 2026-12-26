@@ -16,7 +16,7 @@ const IDS = ["intake", "payment", "making",
   "first-day-moved", "scripts-open", "scripts-closed", "script-returned",
   "script-approved", "script-settled", "script-ready",
   "month-making-plan", "direction-choose", "direction-reminder",
-  "direction-chosen", "direction-silence", "answer", "wish-noted",
+  "direction-chosen", "direction-silence", "wish-noted",
   "wish-replaced", "fact-check", "comment-noted", "buyer-ask",
   "preview-wait", "revised-wait", "reminder-wait", "month-ready-wait",
   "month-reminder-wait", "direction-choose-wait",
@@ -53,6 +53,8 @@ export function makingLine(f: object, count: number): Words {
 
 /** The line `id` in both languages, its slots filled from `vars`. */
 export function socialLine(id: string, vars: Vars = {}): Words {
+  // the reader's own reply to a comment: its words, not a stored line
+  if (id === "answer") return asWritten(vars["answer"]);
   if (!(IDS as readonly string[]).includes(id)) {
     throw new Error(`no social line ${id}`);
   }
@@ -65,6 +67,11 @@ export function socialLine(id: string, vars: Vars = {}): Words {
   // Arabic day words only go where the Arabic is shown
   return { en: e.en, ar: e.ar === e.en ? e.en
     : marketingClientLine(key, fill("ar")).ar };
+}
+
+function asWritten(text: string | number | undefined): Words {
+  if (text === undefined) throw new Error("social line answer: no answer");
+  return { en: String(text), ar: String(text) };
 }
 
 export const socialLineIds = (): string[] => [...IDS];

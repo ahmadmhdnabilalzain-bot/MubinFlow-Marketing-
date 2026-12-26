@@ -25,7 +25,7 @@ and commit the result; the lead regenerates again when merging.
 Branch: `claude/fw1-c2-operations`. Packs: `skills/project-manager`,
 `skills/quality-reviewer`, `skills/operations-manager`,
 `skills/client-onboarding`, `skills/account-manager`,
-`skills/costing-analyst`.
+`skills/costing`.
 
 ## Items
 
@@ -48,6 +48,6 @@ Branch: `claude/fw1-c2-operations`. Packs: `skills/project-manager`,
    reviewer and signer (name them from org data); the signed order is
    sent by its own class; a new client user signs in with email and a
    one-time code only.
-6. costing-analyst: an extra revision round is a change order paid
+6. project-manager: an extra revision round is a change order paid
    first; a rate move above the playbook's threshold goes manager
    first.

@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: five new shared packs
+# Brief: new shared packs
 
 The mastery audits (`LEDGER.md` 4by) found five fields no pack
 holds. Each is a new shared pack, built to sections 4 to 7 of
@@ -20,7 +20,7 @@ the report), with these differences:
 ## gcc-markets (2 units)
 
 Holders: marketing-strategist, account-manager, managing-director,
-social-media-manager, trend-analyst. Read
+social-media-manager. Read
 `uae-market` first (it has a neighbouring-markets file) and go
 deeper without editing it.
 - Unit 1, Saudi Arabia: the creator licence (Mawthooq, General
@@ -37,7 +37,7 @@ deeper without editing it.
 
 ## social-listening (2 units)
 
-Holders: trend-analyst, community-manager, marketing-strategist,
+Holders: social-media-manager, marketing-strategist,
 marketing-analyst.
 - Unit 1: query building in Arabic (dialect spellings,
   Franco-Arabic, hashtags, misspelt brand names); a test of a tool
@@ -48,20 +48,6 @@ marketing-analyst.
   thresholds, who is speaking), Arabic news monitoring, and what to
   do where a tool cannot be trusted. Vendor help centres read live;
   academic Arabic sentiment benchmarks via research search.
-
-## out-of-home (3 units)
-
-Owner role: graphic-designer. Holders: creative-director,
-copywriter, film-editor. Creative craft and file specs for
-outdoor and screens; buying and measurement are in
-`uae-media-buying`, planning in the strategist's pack.
-- Formats and network specs as read on media owners' spec sheets;
-  seven-second loops; glance reading at speed; sun and glare
-  contrast; day-part and weather-triggered content; motion and
-  sound-free rules; bilingual lockups at distance; content
-  approvals (media owner and each emirate's authority, as read);
-  worked examples; a playbook for delivering a film to a screen
-  network.
 
 ## uae-media-buying (2 units)
 
@@ -77,8 +63,7 @@ is done by a person.
 
 ## app-marketing (2 units)
 
-Holders: ppc-specialist, seo-specialist, crm-email-specialist,
-cro-specialist.
+Holders: ppc-specialist, seo-specialist, cro-specialist.
 - Store listings and keywords, custom product pages, in-app
   events; Apple Ads; Google app campaigns; Meta app promotion;
   attribution partners and SKAdNetwork or AdAttributionKit; deep

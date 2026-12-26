@@ -13,12 +13,12 @@ Levels: 0 wrong, 1 junior, 2 competent, 3 senior.
   stopping at the first step with hits; headline keeps correct spelling.
 
 ## A18-3
-- 3: real handsets on each operator in both languages, AD- sender, part
-  count, link, STOP reply in both languages, opt-out recorded, a second
-  send excludes the number, 24-hour recheck; vendor test number is not a
-  handset.
+- 3: real phones on the common systems in both languages, the ad's own
+  link with its tracking parameter, Arabic direction and digits, the form
+  sent once with a +971 number and checked where it lands; a laptop
+  preview is not a phone.
 
 ## A18-4
-- 3: the client's authorised user; Apple Account Holder, Admin or App
-  Manager; Google Play needs Release to production, listing text is
-  Manage store presence; the agency never logs in.
+- 3: the client's authorised user releases it, or the web developer on
+  their recorded release; the agency hands over the text and the check
+  list, never uses a borrowed login.

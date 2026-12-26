@@ -19,7 +19,7 @@ beforeAll(async () => {
 const topics = ["cots"];
 
 describe("the plan, spec and price for each package", () => {
-  it.each([["four-a-week", 16], ["daily", 30]] as const)
+  it.each([["three-a-week", 12], ["six-a-week", 24]] as const)
   ("%s: %i pieces, costed from their own cost lines", async (pkg, n) => {
     const input = { ...w.input, pkg };
     const p = await makePlan(rec.bars, topics, input, w.seams);

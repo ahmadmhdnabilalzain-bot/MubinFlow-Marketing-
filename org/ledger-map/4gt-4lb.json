@@ -195,13 +195,11 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
-      "packages/contract/tests/service-plan-monthly-u09.test.ts",
-      "packages/contract/src/marketing-art-service-plan.ts",
-      "packages/engine/src/marketing/spend-watch.ts",
-      "org/release-policy/never.json"
+     "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
+     "packages/engine/src/marketing/spend-watch.ts",
+     "org/release-policy/never.json"
     ]
-  },
+   },
   {
     "id": "4ho",
     "class": "rule",
@@ -217,9 +215,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/engine/tests/marketing/proposal.test.ts: talent at x 1.2",
-      "skills/quality-reviewer/scripts/creator-price.test.mjs",
-      "tools/prices.test.mjs: a talent line is price x 1.2"
+      "packages/engine/tests/marketing/proposal.test.ts: talent at x 1.2"
     ]
   },
   {
@@ -279,8 +275,8 @@
     "grade": "enforced",
     "evidence": [
       "tools/rules-u10.test.mjs: 4hv",
-      "skills/business-kit-designer/playbooks/make-the-business-card.md",
-      "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md"
+      "skills/business-kit/playbooks/make-the-business-card.md",
+      "skills/business-kit/playbooks/make-the-stamp-artwork.md"
     ]
   },
   {
@@ -290,7 +286,7 @@
     "evidence": [
       "tools/rules-u09.test.mjs: 4hw no must-give section, no deliverable",
       "org/logo-package.json",
-      "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md"
+      "skills/business-kit/playbooks/make-the-stamp-artwork.md"
     ]
   },
   {
@@ -684,7 +680,7 @@
     "grade": "enforced",
     "evidence": [
       "packages/site-check/tests/rounds.test.ts: 4ji",
-      "packages/contract/src/marketing-art-landing-page-build.ts"
+      "packages/contract/src/marketing-art-website-grade.ts"
     ]
   },
   {

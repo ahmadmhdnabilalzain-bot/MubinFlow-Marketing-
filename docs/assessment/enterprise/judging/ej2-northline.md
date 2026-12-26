@@ -280,7 +280,7 @@ Because no media exists, the verdict is on the spec only.
    the design-systems pack.
 5. **Remove the generated-background fallback and settle the voice
    route.** Keep film real; recorded native talent for Arabic voice.
-   Belongs to: generation-specialist and sound-designer agents, and the
+   Belongs to: generation-specialist and sound-design agents, and the
    rights pack.
 
 Also noted, lower priority: gift and greeting posts are the weakest

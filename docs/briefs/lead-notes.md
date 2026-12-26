@@ -880,3 +880,22 @@ He asked. The causes, so the next lead does not repeat them:
   org/ledger-supersedes.json at once; run tools/ledger-*.test.mjs and
   tools/card-fidelity.test.mjs before any push, not regen alone.
 - What is replaced is deleted in the same work (5cx). Told twice by him.
+
+## 25 Dec, 03:00Z
+
+- LATER UNIT, not in his present order: a change a client asks for on a
+  finished website opens a round in the app, but nothing in the running app
+  gives that round to an agent; it waits until the adjust tool is run by
+  hand. Tell him when services are tested.
+- Prove a loop with the real runner: `talk_close` was built, tested, and on
+  no agent's list of tools. Only a live walk saw it.
+
+## 25 Dec, 03:40Z: the owner's order for the night
+
+Four tasks and nothing else: 1 the 23 agents, 2 the closed loops, 3 the
+five services, 4 an owner for every task (LEDGER 5di to 5dl). One to three:
+proof on the finished version, merge, the same proof on main. Then four,
+the same way. "you wont proceed with anything after that and wait for my
+5th task when i wake up." Paused units stay paused. No service is run.
+The Conversion Specialist stays ("Fine keep him"), checking that every
+website page leads visitors to contact or buy.

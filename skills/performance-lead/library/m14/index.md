@@ -5,7 +5,7 @@ Verified: 2026-12-14.
 Read for: the way in to what M14 added (4gt, 4gx): marketing mix
 modelling in practice, experiments at scale, creative testing at
 volume, auction and rival reading, dashboards, regulated advertisers,
-video and audio planning, the funnel hand-off to the CRO, the team
+video and audio planning, the funnel hand-off for page tests, the team
 and fees, and the choice of automation per platform. Each file states
 its rule, starting point, when to depart, the trap and a Choosing
 part. Meta builds, Google Ads settings and billing sit in the L1
@@ -27,7 +27,7 @@ files; tracking and alerts in the G1 files.
   health, finance or alcohol account is built.
 - [Video, CTV, audio, DOOH](video-ctv-audio.md): read for reach
   planning and brand-lift reading.
-- [Funnel and CRO hand-off](funnel-cro-handoff.md): read before asking
+- [Funnel hand-off](funnel-cro-handoff.md): read before asking
   for a page test and for ICE and PIE scoring.
 - [Team and commercial model](team-and-commercial.md): read for
   scorecards, interview tasks, fee types and conflicts.

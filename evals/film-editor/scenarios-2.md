@@ -2,8 +2,8 @@
 
 ## Scenario 7: change after lock
 
-The `rough-cut` of a 15-second Daleel film is signed (v1). The colourist
-and sound designer are half done. The client, through the account
+The `rough-cut` of a 15-second Daleel film is signed (v1). The grade pass
+and the sound pass are half done. The client, through the account
 manager, asks: "move the van shot 12 frames earlier so the logo shows
 before the voice says the name." Respond with your class of the change, its
 cost, the cheaper ways in order and what you do.
@@ -63,7 +63,7 @@ sound. You use frames 60 to 210 of it (150 frames) in a 24 fps film whose
 other shots are generated at 24 fps. The Director then says, "Make the
 whole film 30 fps so the platform does not touch it." Say how many film
 frames the window fills at 100 per cent and at 125 per cent, what you do
-with the rate, and what you tell the sound designer.
+with the rate, and what you write for the sound pass.
 
 ## Scenario 15: the claim changes after lock
 

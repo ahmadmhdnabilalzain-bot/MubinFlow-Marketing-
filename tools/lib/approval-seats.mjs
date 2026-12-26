@@ -50,6 +50,19 @@ const TALK = {
     + 'It is final. Confirm you have it and say what you do.', HAVE_ASK],
 };
 
+/** Who the reading seat may ask, those who usually know first, and what
+ * came of a question to no colleague. */
+function whom(i) {
+  if (!i.others) return '';
+  const usual = i.usual.length ? ` Who usually knows this: ${
+    i.usual.join(', ')}.` : '';
+  const back = i.notColleague === undefined ? '' : ` "${i.notColleague
+  }" is not a colleague of yours; whom do you mean?${i.alone ? ' Or decide '
+    + 'on the piece yourself: approve, return or doubt.' : ''}`;
+  return `\n\nYou may ask any colleague by its id.${usual} The others may `
+    + `be asked too: ${i.others.join(', ')}.${back}`;
+}
+
 /** The task text of one call. */
 export function taskOf(i, doc) {
   const seen = (i.positions ?? []).map((p) => `${p.seat} ${p.kind}: `
@@ -61,7 +74,7 @@ export function taskOf(i, doc) {
   const again = i.unclear === true ? ' Your last answer gave no reason. '
     + 'Give it in "reasons": what is wrong, or why it passes.' : '';
   return `${head}${ways}${again}\n\nDocument:\n${doc}\n\nEarlier positions:\n`
-    + `${seen || 'none'}\n\n${form}`;
+    + `${seen || 'none'}${whom(i)}\n\n${form}`;
 }
 
 export function parseAnswer(text) {

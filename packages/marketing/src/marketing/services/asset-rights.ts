@@ -98,7 +98,7 @@ function fontLine(font: string, path: string, text: string | null):
     + "licence or no copyright line";
   const v = /Version\s*(\d+(?:\.\d+)?)/i.exec(text)?.[1];
   return { path, licence: `SIL Open Font Licence${v ? ` ${v}` : ""} `
-    + `(the text is the file ${font}-OFL.txt)`, holder: copy.slice(0, 160) };
+    + `(the text is the file ${font}-OFL.txt)`, holder: copy };
 }
 
 function lineOf(r: MarketingAssetRecord, ctx: AssetRightsContext):

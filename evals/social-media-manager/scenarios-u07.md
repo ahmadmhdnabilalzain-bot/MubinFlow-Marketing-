@@ -38,5 +38,5 @@ asks for each child's photo.
 
 ## Case 7: Class seats, sign-ups, no-shows
 
-Jobs: fill 30 seats; newsletter sign-ups; cut dental no-shows. Report switched
+Jobs: fill 30 seats; account sign-ups; cut dental no-shows. Report switched
 from impressions to views, 2.4 times.

@@ -29,7 +29,7 @@ Time limit: 6 hours.
 # Unit: map the repository against the master build plan (LEDGER 4nn)
 
 ## Why
-The owner handed over `docs/direction/master-build-plan.md`, the
+The owner handed over `docs/history/chat-owner-master-build-plan.md`, the
 target picture of the company. Its section 18.4 asks for Phase 0
 first: know what exists before building more. Our rules stay in
 force (`LEDGER.md`); the plan is read with them.

@@ -6,35 +6,10 @@
 import { createHash } from "node:crypto";
 import {
   MARKETING_INTAKE_FIELDS, MarketingIntakeSet, marketingClientArabicShown,
-  marketingClientLine, marketingClientLineHeld,
+  marketingClientLine, marketingClientLineHeld, marketingIntakeComposed,
+  type MarketingIntakeFile,
   type MarketingIntakeQuestion, type MarketingIntakeService,
 } from "@payroll/contract";
-import website from "../../../../../org/intake/website.json";
-import organicSocial from "../../../../../org/intake/organic-social.json";
-import paid from "../../../../../org/intake/paid.json";
-import paidSocial from "../../../../../org/intake/paid-social.json";
-import paidSearch from "../../../../../org/intake/paid-search.json";
-import searchKeywords from "../../../../../org/intake/search-keywords.json";
-import searchOptimisation
-  from "../../../../../org/intake/search-optimisation.json";
-import emailAndMessaging
-  from "../../../../../org/intake/email-and-messaging.json";
-import conversion from "../../../../../org/intake/conversion.json";
-import logoIdentity from "../../../../../org/intake/logo-identity.json";
-
-const RAW: Record<MarketingIntakeService, unknown> = {
-  "website": website,
-  "organic-social": organicSocial,
-  "paid": paid,
-  "paid-social": paidSocial,
-  "paid-search": paidSearch,
-  "search-keywords": searchKeywords,
-  "search-optimisation": searchOptimisation,
-  "email-and-messaging": emailAndMessaging,
-  "conversion": conversion,
-  "logo-identity": logoIdentity,
-};
-
 const cache = new Map<string, MarketingIntakeSet>();
 
 type Row = Record<string, unknown>;
@@ -43,26 +18,28 @@ type Row = Record<string, unknown>;
  * (org/client-arabic/groups/intake-<service>.json), never from the set's
  * file: the lines of a text are the one stored line once its group has
  * passed, and the English lines until then. */
-function withArabic(service: string, raw: unknown): unknown {
-  const group = `intake-${service}`;
+function withArabic(file: string, raw: MarketingIntakeFile):
+MarketingIntakeFile {
+  const group = `intake-${file.startsWith("every") ? "every" : file}`;
   const shown = marketingClientArabicShown(group);
   const one = (key: string) => marketingClientLine(`${group}.${key}`).ar;
   // a held line (4wa) stays the English lines until its Arabic is written
   const lines = (key: string, en: unknown) => shown
     && !marketingClientLineHeld(`${group}.${key}`) ? [one(key)] : en;
-  const r = raw as Row;
-  const stages = (r.stages as Row[]).map((st) => ({ ...st,
-    title: { ...(st.title as Row), ar: one(`stage.${String(st.id)}`) },
-    questions: (st.questions as Row[]).map((q) => ({ ...q,
-      ar: lines(`q.${String(q.id)}`, q.en),
-      ...(q.choices === undefined ? {} : { choices:
-        (q.choices as Row[]).map((c, i) => ({ ...c,
-          ar: one(`q.${String(q.id)}.c${i}`) })) }) })) }));
-  const g = r.guardrails as Row;
-  const directions = (g.directions as Row[]).map((d) => ({ ...d,
-    ar: lines(`dir.${String(d.id)}`, d.en) }));
-  return { ...r, name: { ...(r.name as Row), ar: one("name") }, stages,
-    guardrails: { ...g, directions } };
+  const stages = raw.stages.map((st) => ({ ...st,
+    ...(st["title"] === undefined ? {} : { title: {
+      ...(st["title"] as Row), ar: one(`stage.${st.id}`) } }),
+    questions: st.questions.map((q) => ({ ...q,
+      ...(q["en"] === undefined ? {} : { ar: lines(`q.${q.id}`, q["en"]) }),
+      ...(q["choices"] === undefined ? {} : { choices:
+        (q["choices"] as Row[]).map((c, i) => ({ ...c,
+          ar: one(`q.${q.id}.c${i}`) })) }) })) }));
+  const g = raw["guardrails"] as Row | undefined;
+  if (g === undefined) return { ...raw, stages };
+  const directions = (g["directions"] as Row[]).map((d) => ({ ...d,
+    ar: lines(`dir.${String(d["id"])}`, d["en"]) }));
+  return { ...raw, name: { ...(raw["name"] as Row), ar: one("name") },
+    stages, guardrails: { ...g, directions } };
 }
 
 /** The question set of a service; throws when its file is not a set. */
@@ -71,7 +48,7 @@ MarketingIntakeSet {
   const held = cache.get(service);
   if (held) return held;
   const set = MarketingIntakeSet.parse(
-    withArabic(service, RAW[service]));
+    marketingIntakeComposed(service, withArabic));
   if (set.service !== service) {
     throw new Error(`org/intake/${service}.json is the set of ${
       set.service}`);

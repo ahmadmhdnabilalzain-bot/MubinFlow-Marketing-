@@ -27,7 +27,7 @@ CC0 audio) and https://github.com/wyzowl/sfx-kit (CC0). Done when:
 3. A composition or scene picks the pack in one place; tests render
    one cue list in all packs and check each file's length, level and
    that the packs differ measurably.
-4. `skills/sound-designer/frameworks/effects-vocabulary.md` gains
+4. `skills/sound-design/frameworks/effects-vocabulary.md` gains
    the meanings, packs, labels and how to choose a pack for a brand.
 
 ## Scope
@@ -37,20 +37,20 @@ existing files where needed), new tests in `packages/studio/tests/`,
 `effects-vocabulary.md`. Out: `packages/studio/src/index.ts` and
 `packages/studio/src/families/` (another worker owns them; put the
 exports you need in your report and the lead wires them),
-`packages/media-gen`, `skills/sound-designer/SKILL.md`,
+`packages/media-gen`, `skills/sound-design/SKILL.md`,
 `generated-audio-faults.md`, every other file.
 
 ## Checks to run
 
 `pnpm --filter @payroll/marketing-studio test` and `typecheck`,
-`node tools/validate-pack.mjs skills/sound-designer`,
+`node tools/validate-pack.mjs skills/sound-design`,
 `node tools/check-lines.mjs`, `npm run check`.
 
 ## Decisions made (all units)
 
 - Ideas come from open repositories named below. Read the README
   for the idea; copy no code, wording or sound files. Name each once
-  as an idea source in `skills/sound-designer/sources.md`.
+  as an idea source in `skills/sound-design/sources.md`.
 - Extend what exists; do not duplicate. Map the named files first
   and say in the report what you reused.
 - One correct path: no silent fallback; refuse with a reason.
@@ -59,7 +59,7 @@ exports you need in your report and the lead wires them),
 - Lines at most 80 characters, files under about 300 lines,
   functions under about 30. Packs follow
   `docs/standards/knowledge-pack.md`; evals go in new files only.
-- `skills/sound-designer/SKILL.md` belongs to another worker: do not
+- `skills/sound-design/SKILL.md` belongs to another worker: do not
   edit it; put the routing line you want in your report and the
   lead adds it.
 - `pnpm install --frozen-lockfile`, never `npm install`.

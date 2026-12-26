@@ -1,5 +1,5 @@
 // Applying search fixes through the access the client grants (LEDGER
-// 4rw, 4sm, 4kg). A fix is only ever a change the WordPress connector can
+// 5di, 4sm, 4kg). A fix is only ever a change the WordPress connector can
 // make, for a site the client connected with their own application
 // password: it is grounded in a finding of the audit, shown to the client
 // as a diff first, applied only after their yes for exactly those

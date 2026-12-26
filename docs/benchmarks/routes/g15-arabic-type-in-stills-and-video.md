@@ -14,14 +14,14 @@ characters, never a named real person (LEDGER 4cq).
 ## Route
 
 - Tool: never let an image model draw the Arabic. Generate the picture without
-  text, then set the Arabic in the compositor or Blender (EEVEE) with a real
+  text, then set the Arabic in the film editor or Blender (EEVEE) with a real
   Arabic font and shaping (HarfBuzz via the layout engine). Kinetic titles are
   animated from the shaped outlines.
 - Inputs from the client: logo files, brand fonts (Arabic and Latin) or a
   choice of two from our approved list.
 1. The copywriter writes the line; the gulf-reader runs the attested-usage
    check (`docs/briefs/arabic-proof.md`).
-2. The compositor sets the text, right to left, with joined letters. The
+2. The film editor sets the text, right to left, with joined letters. The
 arabic-editor checks letters, order, numbers and place names.
 3. Gemini reads a screenshot of every frame and returns the text it sees; it
 must match the script exactly (back-read by a second model family).
@@ -52,7 +52,7 @@ must match the script exactly (back-read by a second model family).
   text exactly: joined cursive letters, right to left, digits 30, 15 and 499
   right. The two faults it named were mine (the word for dirhams wrapped to
   its own line; the bilingual line ran left to right). Both are layout choices
-  the compositor fixes.
+  the film editor fixes.
 
 Result: This is our own dated test, not a provider sample, which is right here
 because the route avoids a model for the type. Route found stands.

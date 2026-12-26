@@ -1,177 +1,177 @@
 # Lane crm: files of the two packs. file | read whole | mended
-skills/crm-email-specialist/SKILL.md | whole | +15 -14 lines
-skills/crm-email-specialist/checklists/flow-go-live.md | whole | +2 -0 lines
-skills/crm-email-specialist/checklists/governance-review.md
+skills/crm-email/SKILL.md | whole | +15 -14 lines
+skills/crm-email/checklists/flow-go-live.md | whole | +2 -0 lines
+skills/crm-email/checklists/governance-review.md
   | whole | +4 -1 lines
-skills/crm-email-specialist/checklists/incident-containment.md
+skills/crm-email/checklists/incident-containment.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/checklists/pre-send.md | whole | +2 -0 lines
-skills/crm-email-specialist/checklists/signoff-review.md | whole | +2 -0 lines
-skills/crm-email-specialist/examples/daleel-renewal-email.md
+skills/crm-email/checklists/pre-send.md | whole | +2 -0 lines
+skills/crm-email/checklists/signoff-review.md | whole | +2 -0 lines
+skills/crm-email/examples/daleel-renewal-email.md
   | whole | +3 -1 lines
-skills/crm-email-specialist/examples/fanar-micro-budget.md | whole | +2 -0 lines
-skills/crm-email-specialist/examples/raha-kids-launch-send.md
+skills/crm-email/examples/fanar-micro-budget.md | whole | +2 -0 lines
+skills/crm-email/examples/raha-kids-launch-send.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/examples/rimal-assessment-lifecycle.md
+skills/crm-email/examples/rimal-assessment-lifecycle.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/examples/rimal-lifecycle-report.md
+skills/crm-email/examples/rimal-lifecycle-report.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/examples/rimal-roastery-flows.md
+skills/crm-email/examples/rimal-roastery-flows.md
   | whole | +3 -1 lines
-skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md
+skills/crm-email/examples/sahaab-whatsapp-campaign.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/examples/tharwa-nurture-scoring.md
+skills/crm-email/examples/tharwa-nurture-scoring.md
   | whole | +3 -1 lines
-skills/crm-email-specialist/frameworks/b2b-long-cycle-nurture.md
+skills/crm-email/frameworks/b2b-long-cycle-nurture.md
   | whole | no change
-skills/crm-email-specialist/frameworks/bimi-records.md | whole | no change
-skills/crm-email-specialist/frameworks/chatbots-ai-replies.md
+skills/crm-email/frameworks/bimi-records.md | whole | no change
+skills/crm-email/frameworks/chatbots-ai-replies.md
   | whole | no change
-skills/crm-email-specialist/frameworks/conversions-to-ad-platforms.md
+skills/crm-email/frameworks/conversions-to-ad-platforms.md
   | whole | no change
-skills/crm-email-specialist/frameworks/crm-bulk-and-flows.md | whole | no change
-skills/crm-email-specialist/frameworks/crm-data-model.md | whole | no change
-skills/crm-email-specialist/frameworks/crm-platforms-uae.md | whole | no change
-skills/crm-email-specialist/frameworks/dm-platform-limits.md
+skills/crm-email/frameworks/crm-bulk-and-flows.md | whole | no change
+skills/crm-email/frameworks/crm-data-model.md | whole | no change
+skills/crm-email/frameworks/crm-platforms-uae.md | whole | no change
+skills/crm-email/frameworks/dm-platform-limits.md
   | whole | +4 -4 lines
-skills/crm-email-specialist/frameworks/dmarc-reports.md | whole | +5 -4 lines
-skills/crm-email-specialist/frameworks/dmarc-rollout-and-reports.md
+skills/crm-email/frameworks/dmarc-reports.md | whole | +5 -4 lines
+skills/crm-email/frameworks/dmarc-rollout-and-reports.md
   | whole | no change
-skills/crm-email-specialist/frameworks/dynamic-content.md | whole | no change
-skills/crm-email-specialist/frameworks/email-authentication.md
+skills/crm-email/frameworks/dynamic-content.md | whole | no change
+skills/crm-email/frameworks/email-authentication.md
   | whole | no change
-skills/crm-email-specialist/frameworks/email-design.md | whole | no change
-skills/crm-email-specialist/frameworks/engagement-merges-and-rule-checks.md
+skills/crm-email/frameworks/email-design.md | whole | no change
+skills/crm-email/frameworks/engagement-merges-and-rule-checks.md
   | whole | no change
-skills/crm-email-specialist/frameworks/flow-timing.md | whole | no change
-skills/crm-email-specialist/frameworks/frequency-sunset.md | whole | no change
-skills/crm-email-specialist/frameworks/header-line-limits.md | whole | no change
-skills/crm-email-specialist/frameworks/health-reminders-recycled-numbers.md
+skills/crm-email/frameworks/flow-timing.md | whole | no change
+skills/crm-email/frameworks/frequency-sunset.md | whole | no change
+skills/crm-email/frameworks/header-line-limits.md | whole | no change
+skills/crm-email/frameworks/health-reminders-recycled-numbers.md
   | whole | no change
-skills/crm-email-specialist/frameworks/inline-images-cid.md | whole | no change
-skills/crm-email-specialist/frameworks/lead-source-taxonomy.md
+skills/crm-email/frameworks/inline-images-cid.md | whole | no change
+skills/crm-email/frameworks/lead-source-taxonomy.md
   | whole | no change
-skills/crm-email-specialist/frameworks/lifecycle-models.md | whole | no change
-skills/crm-email-specialist/frameworks/list-growth-optin.md | whole | no change
-skills/crm-email-specialist/frameworks/message-queue-and-stale-rules.md
+skills/crm-email/frameworks/lifecycle-models.md | whole | no change
+skills/crm-email/frameworks/list-growth-optin.md | whole | no change
+skills/crm-email/frameworks/message-queue-and-stale-rules.md
   | whole | no change
-skills/crm-email-specialist/frameworks/metrics-after-mpp.md | whole | no change
-skills/crm-email-specialist/frameworks/platform-braze-moengage.md
+skills/crm-email/frameworks/metrics-after-mpp.md | whole | no change
+skills/crm-email/frameworks/platform-braze-moengage.md
   | whole | no change
-skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md
+skills/crm-email/frameworks/platform-klaviyo-mailchimp.md
   | whole | +2 -3 lines
-skills/crm-email-specialist/frameworks/privacy-duties.md | whole | no change
-skills/crm-email-specialist/frameworks/refused-practices.md | whole | no change
-skills/crm-email-specialist/frameworks/rejection-codes.md | whole | no change
-skills/crm-email-specialist/frameworks/sales-marketing-sla.md
+skills/crm-email/frameworks/privacy-duties.md | whole | no change
+skills/crm-email/frameworks/refused-practices.md | whole | no change
+skills/crm-email/frameworks/rejection-codes.md | whole | no change
+skills/crm-email/frameworks/sales-marketing-sla.md
   | whole | no change
-skills/crm-email-specialist/frameworks/stop-rules.md | whole | no change
-skills/crm-email-specialist/frameworks/subject-lines.md | whole | no change
-skills/crm-email-specialist/frameworks/testing-small-lists.md
+skills/crm-email/frameworks/stop-rules.md | whole | no change
+skills/crm-email/frameworks/subject-lines.md | whole | no change
+skills/crm-email/frameworks/testing-small-lists.md
   | whole | no change
-skills/crm-email-specialist/frameworks/volume-ramp.md | whole | no change
-skills/crm-email-specialist/frameworks/whatsapp-cost-model.md
+skills/crm-email/frameworks/volume-ramp.md | whole | no change
+skills/crm-email/frameworks/whatsapp-cost-model.md
   | whole | +2 -2 lines
-skills/crm-email-specialist/library/e3/arabic-merge-fields.md
+skills/crm-email/library/e3/arabic-merge-fields.md
   | whole | +2 -2 lines
-skills/crm-email-specialist/library/e3/chatbot-voice-callback.md
+skills/crm-email/library/e3/chatbot-voice-callback.md
   | whole | +2 -2 lines
-skills/crm-email-specialist/library/e3/choosing-channel-and-flows.md
+skills/crm-email/library/e3/choosing-channel-and-flows.md
   | whole | +2 -1 lines
-skills/crm-email-specialist/library/e3/crm-calendar-uae.md | whole | +2 -1 lines
-skills/crm-email-specialist/library/e3/index.md | whole | no change
-skills/crm-email-specialist/library/e3/language-preference.md
+skills/crm-email/library/e3/crm-calendar-uae.md | whole | +2 -1 lines
+skills/crm-email/library/e3/index.md | whole | no change
+skills/crm-email/library/e3/language-preference.md
   | whole | +1 -1 lines
-skills/crm-email-specialist/library/e3/uae-benchmarks.md | whole | no change
-skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md
+skills/crm-email/library/e3/uae-benchmarks.md | whole | no change
+skills/crm-email/library/e3/uae-content-rules-playbook.md
   | whole | +10 -7 lines
-skills/crm-email-specialist/library/g6/accessible-email.md | whole | +2 -2 lines
-skills/crm-email-specialist/library/g6/build-and-test-an-email.md
+skills/crm-email/library/g6/accessible-email.md | whole | +2 -2 lines
+skills/crm-email/library/g6/build-and-test-an-email.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/library/g6/build-najd-dates-eid-email.md
+skills/crm-email/library/g6/build-najd-dates-eid-email.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/library/g6/bulk-sender-thresholds.md
+skills/crm-email/library/g6/bulk-sender-thresholds.md
   | whole | no change
-skills/crm-email-specialist/library/g6/email-attribution.md | whole | no change
-skills/crm-email-specialist/library/g6/email-client-rendering.md
+skills/crm-email/library/g6/email-attribution.md | whole | no change
+skills/crm-email/library/g6/email-client-rendering.md
   | whole | no change
-skills/crm-email-specialist/library/g6/esp-and-ip-choice.md | whole | no change
-skills/crm-email-specialist/library/g6/esp-reference.md | whole | no change
-skills/crm-email-specialist/library/g6/flow-holdouts.md | whole | no change
-skills/crm-email-specialist/library/g6/hubspot-reference.md | whole | no change
-skills/crm-email-specialist/library/g6/identity-and-cdp.md | whole | +1 -1 lines
-skills/crm-email-specialist/library/g6/inbox-placement-tests.md
+skills/crm-email/library/g6/esp-and-ip-choice.md | whole | no change
+skills/crm-email/library/g6/esp-reference.md | whole | no change
+skills/crm-email/library/g6/flow-holdouts.md | whole | no change
+skills/crm-email/library/g6/hubspot-reference.md | whole | no change
+skills/crm-email/library/g6/identity-and-cdp.md | whole | +1 -1 lines
+skills/crm-email/library/g6/inbox-placement-tests.md
   | whole | no change
-skills/crm-email-specialist/library/g6/index.md | whole | no change
-skills/crm-email-specialist/library/g6/integrations.md | whole | +2 -0 lines
-skills/crm-email-specialist/library/g6/mjml-build.md | whole | no change
-skills/crm-email-specialist/library/g6/pipeline-reporting.md | whole | no change
-skills/crm-email-specialist/library/g6/push-and-rcs.md | whole | no change
-skills/crm-email-specialist/library/g6/rtl-email-build.md | whole | no change
-skills/crm-email-specialist/library/g6/salesforce-reference.md
+skills/crm-email/library/g6/index.md | whole | no change
+skills/crm-email/library/g6/integrations.md | whole | +2 -0 lines
+skills/crm-email/library/g6/mjml-build.md | whole | no change
+skills/crm-email/library/g6/pipeline-reporting.md | whole | no change
+skills/crm-email/library/g6/push-and-rcs.md | whole | no change
+skills/crm-email/library/g6/rtl-email-build.md | whole | no change
+skills/crm-email/library/g6/salesforce-reference.md
   | whole | no change
-skills/crm-email-specialist/library/g6/send-time-method.md | whole | no change
-skills/crm-email-specialist/library/g6/spam-filter-model.md | whole | no change
-skills/crm-email-specialist/library/g6/transactional-and-newsletter.md
+skills/crm-email/library/g6/send-time-method.md | whole | no change
+skills/crm-email/library/g6/spam-filter-model.md | whole | no change
+skills/crm-email/library/g6/transactional-and-newsletter.md
   | whole | no change
-skills/crm-email-specialist/library/g6/whatsapp-template-api.md
+skills/crm-email/library/g6/whatsapp-template-api.md
   | whole | no change
-skills/crm-email-specialist/library/g6/wire-a-crm-flow.md | whole | +2 -0 lines
-skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md
+skills/crm-email/library/g6/wire-a-crm-flow.md | whole | +2 -0 lines
+skills/crm-email/library/g6/wire-baraka-studio-leads.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/library/g6/zoho-reference.md | whole | no change
-skills/crm-email-specialist/playbooks/assess-from-outside.md
+skills/crm-email/library/g6/zoho-reference.md | whole | no change
+skills/crm-email/playbooks/assess-from-outside.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/consent-and-preferences.md
+skills/crm-email/playbooks/consent-and-preferences.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/core-flows.md | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/crm-setup-clean.md | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/deliverability.md | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/dm-funnels.md | whole | +4 -0 lines
-skills/crm-email-specialist/playbooks/email-campaign.md | whole | +2 -3 lines
-skills/crm-email-specialist/playbooks/incident-misend-deliverability.md
+skills/crm-email/playbooks/core-flows.md | whole | +2 -0 lines
+skills/crm-email/playbooks/crm-setup-clean.md | whole | +2 -0 lines
+skills/crm-email/playbooks/deliverability.md | whole | +2 -0 lines
+skills/crm-email/playbooks/dm-funnels.md | whole | +4 -0 lines
+skills/crm-email/playbooks/email-campaign.md | whole | +2 -3 lines
+skills/crm-email/playbooks/incident-misend-deliverability.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/launch-send.md | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/lead-nurture-renewal.md
+skills/crm-email/playbooks/launch-send.md | whole | +2 -0 lines
+skills/crm-email/playbooks/lead-nurture-renewal.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/lead-scoring-routing.md
+skills/crm-email/playbooks/lead-scoring-routing.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/lifecycle-map.md | whole | +4 -3 lines
-skills/crm-email-specialist/playbooks/lifecycle-report.md | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/mentoring-governance.md
+skills/crm-email/playbooks/lifecycle-map.md | whole | +4 -3 lines
+skills/crm-email/playbooks/lifecycle-report.md | whole | +2 -0 lines
+skills/crm-email/playbooks/mentoring-governance.md
   | whole | +7 -4 lines
-skills/crm-email-specialist/playbooks/platform-build-handoff.md
+skills/crm-email/playbooks/platform-build-handoff.md
   | whole | +6 -8 lines
-skills/crm-email-specialist/playbooks/platform-migration.md
+skills/crm-email/playbooks/platform-migration.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/reporting-optimisation.md
+skills/crm-email/playbooks/reporting-optimisation.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/retention-loyalty.md | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/segmentation-personalisation.md
+skills/crm-email/playbooks/retention-loyalty.md | whole | +2 -0 lines
+skills/crm-email/playbooks/segmentation-personalisation.md
   | whole | +5 -3 lines
-skills/crm-email-specialist/playbooks/send-log-reconciliation.md
+skills/crm-email/playbooks/send-log-reconciliation.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/small-business-budget.md
+skills/crm-email/playbooks/small-business-budget.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/sms-marketing.md | whole | +7 -4 lines
-skills/crm-email-specialist/playbooks/upgrade-flow.md | whole | +2 -0 lines
-skills/crm-email-specialist/playbooks/whatsapp-marketing.md
+skills/crm-email/playbooks/sms-marketing.md | whole | +7 -4 lines
+skills/crm-email/playbooks/upgrade-flow.md | whole | +2 -0 lines
+skills/crm-email/playbooks/whatsapp-marketing.md
   | whole | +4 -5 lines
-skills/crm-email-specialist/scripts/email-check.mjs | whole | no change
-skills/crm-email-specialist/scripts/email-check.test.mjs | whole | no change
-skills/crm-email-specialist/scripts/merge-check.mjs | whole | no change
-skills/crm-email-specialist/scripts/merge-check.test.mjs | whole | no change
-skills/crm-email-specialist/scripts/win-probability-sim.mjs | whole | no change
-skills/crm-email-specialist/scripts/win-probability-sim.test.mjs
+skills/crm-email/scripts/email-check.mjs | whole | no change
+skills/crm-email/scripts/email-check.test.mjs | whole | no change
+skills/crm-email/scripts/merge-check.mjs | whole | no change
+skills/crm-email/scripts/merge-check.test.mjs | whole | no change
+skills/crm-email/scripts/win-probability-sim.mjs | whole | no change
+skills/crm-email/scripts/win-probability-sim.test.mjs
   | whole | no change
-skills/crm-email-specialist/sources.md | whole | no change
-skills/crm-email-specialist/templates/assessment-lifecycle.md
+skills/crm-email/sources.md | whole | no change
+skills/crm-email/templates/assessment-lifecycle.md
   | whole | +2 -0 lines
-skills/crm-email-specialist/templates/email-campaign.md | whole | +2 -0 lines
-skills/crm-email-specialist/templates/lifecycle-map.md | whole | +3 -1 lines
-skills/crm-email-specialist/templates/lifecycle-report.md | whole | +2 -0 lines
-skills/crm-email-specialist/tools.md | whole | +3 -14 lines
-skills/crm-email-specialist/uae.md | whole | +4 -5 lines
+skills/crm-email/templates/email-campaign.md | whole | +2 -0 lines
+skills/crm-email/templates/lifecycle-map.md | whole | +3 -1 lines
+skills/crm-email/templates/lifecycle-report.md | whole | +2 -0 lines
+skills/crm-email/tools.md | whole | +3 -14 lines
+skills/crm-email/uae.md | whole | +4 -5 lines
 skills/design-foundations/SKILL.md | whole | +6 -5 lines
 skills/design-foundations/experience/architecture-and-flows.md
   | whole | +16 -17 lines

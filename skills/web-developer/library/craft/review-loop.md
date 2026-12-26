@@ -96,7 +96,7 @@ progress against one yardstick.
 
 ## The record: `reviewLoop`
 
-In the `landing-page-build` record, one entry per counted round:
+In the `website-build` record, one entry per counted round:
 
 ```
 round: 2

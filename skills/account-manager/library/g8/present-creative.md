@@ -20,9 +20,8 @@ and is ready for a client decision.
    audience, the one thing the work must do, and the three criteria the
    work will be judged on. Ask the client to confirm or amend them
    before they decide [S6312].
-2. Set the reading: we hold no meetings; send the work in the client's
-   app, one clear page per route, with the decision asked in writing
-   ([remote meetings](remote-meetings.md) is advice only).
+2. Set the reading: we hold no meetings; send the work in the client's app, one
+   clear page per route, with the decision asked in writing.
 3. Open with the problem, not the pretty picture: the brief in two
    sentences, the insight, then the idea.
 4. Present the recommended route first, with its reason; show the

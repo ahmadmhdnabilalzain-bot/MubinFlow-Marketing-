@@ -102,13 +102,17 @@ describe("site_workspace", () => {
       expect((calls[0] as any).c).toEqual({ client: CLIENT,
         task: env.run.task.id });
     });
-  it("cuts a long file, and says so", async () => {
-    const { host } = fakeHost(() => "t");
+  it("gives a long file in parts, to its last character", async () => {
+    const { host, calls } = fakeHost(() => "t");
     const { env } = await direct("web-developer", host);
     const a = ask(await marketingToolWorkspace(env as never,
       { act: "read", path: "a.txt" }));
     expect(a.output.content).toHaveLength(12_000);
-    expect(a.output.cut).toMatch(/12000 characters of 15000/);
+    expect([a.output.part, a.output.parts]).toEqual([1, 2]);
+    const b = ask(await marketingToolWorkspace(env as never,
+      { act: "read", path: "a.txt", part: 2 }));
+    expect(a.output.content + b.output.content).toBe("x".repeat(15_000));
+    expect(calls).toHaveLength(1);
   });
   it.each([["over-quota", "over-quota"], ["refused", "action-refused"],
     ["not-ready", "not-ready"], ["over-size", "over-size"],

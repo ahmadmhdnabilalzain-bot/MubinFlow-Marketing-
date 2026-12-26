@@ -61,9 +61,7 @@ pilot's and the application's kits take it, and:
   secrets open, scripted otherwise (Stripe is the only provider, LEDGER
   4rj). `finishing`,
   `brandKit`.
-- Round 35 (HW1). `terms`: the service terms in force; the operator
-  sets them, and `hostServices(h).billing` refuses a paid service order
-  (`no-terms`) until they are set. `site`: the deploy options of
+- Round 35 (HW1). `site`: the deploy options of
   `site-deploy` and the purposes `site-host` and `site-integration`
   (open for one call each); on only with `site.on` and the staging
   login's two secrets, else the report names the missing one.
@@ -90,7 +88,7 @@ pilot's and the application's kits take it, and:
   vendors' limits and the model cost rows. Only an operator may, and
   each change is an entry in the operator's audit trail.
 - `src/study.ts`: the weekly trend watch is one `agent-run` unit for the
-  trend analyst, once for the week; the rivals' study builds the field
+  social media manager, once for the week; the rivals' study builds the field
   library's record on Google's maps source (when Google is on) and keeps
   it for the quarter.
 - The email and WhatsApp ledgers read by key only (one record for each

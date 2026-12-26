@@ -114,7 +114,7 @@ anecdote [judgment]. File: `cro-aware-layout.md`
 Who owns test design and the verdict on a test, and what does the designer
 supply?
 
-Expected answer: The cro-specialist and the measurement pack; the designer
+Expected answer: The ppc-specialist and the measurement pack; the designer
 supplies variants that differ in one field, with name, screenshot, hypothesis
 and stop rule. File: `cro-aware-layout.md`
 
@@ -246,27 +246,6 @@ Expected answer: Plus 30 to 50 per cent on layout for a designed Arabic
 version plus the automated Arabic meaning check; the sector adds compliance
 review and waiting
 of 1 to 3 working days [judgment]. File: `scope-and-estimate-design.md`
-
-### Q36
-When does the pack say a press check is needed?
-
-Expected answer: When colour or finish is the point of the job or the run is
-large; a short digital run with a signed proof may not need one [judgment].
-File: `press-and-screen-on-site.md`
-
-### Q37
-What does the agent do about a press check it cannot attend?
-
-Expected answer: Names the attendee and a stand-in, writes the check sheet,
-and judges the photographs and measured numbers they return, saying it did not
-see the sheet. File: `press-and-screen-on-site.md`
-
-### Q38
-What is tested first on an LED wall before the file is approved?
-
-Expected answer: A test card on the real screen at the real distance: grey
-ramp, brand colours, smallest text and safe area, day and night if outdoors.
-File: `press-and-screen-on-site.md`
 
 ### Q39
 A client runs a feed, a story and a wide display slot. How many designs

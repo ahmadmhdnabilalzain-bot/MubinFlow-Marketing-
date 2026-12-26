@@ -6,7 +6,7 @@ import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
 } from "@payroll/engine/marketing";
 import {
-  marketingAlarmUp, marketingAnswerAlarm, marketingToldCut,
+  marketingAlarmUp, marketingAnswerAlarm,
   marketingOk, marketingRefuse,
 } from "@payroll/marketing/marketing";
 import type { FigureDeps } from "./figures-deps";
@@ -21,8 +21,8 @@ export async function raiseAlarm(d: FigureDeps, client: string,
   return createOnce(d.store, client, "alarm", { client, kind, subject,
     ...(jobNumber === undefined ? {} : { jobNumber }),
     raisedAt: at, answerBy: marketingAnswerBy(at),
-    figures: marketingToldCut(figures, 400),
-    clientWords: marketingToldCut(marketingAlarmWords(kind, what), 400),
+    figures: figures,
+    clientWords: marketingAlarmWords(kind, what),
     owner: "account-manager" });
 }
 

@@ -26,10 +26,9 @@ makers start. `general` is not a sector.
 
 - The sector comes first (above); the code takes nothing else
   before it.
-- The required answers of the service's question set (for a website:
-  the contact, the site fact, the sector, the goal, the language, the
-  domain, the launch date and the rest). Record each as soon as the
-  client gives it.
+- Every line of the service's list (`questionSet`): each is in hand
+  before the client can pay. Record each as soon as it is; see
+  [staged questions](staged-questions.md) for how a line closes.
 - The scenario follows from the site fact: an address is an
   `upgrade`, `none` is a `new` site. See [upgrade](upgrade.md) and
   [new site](new-site.md).
@@ -40,20 +39,17 @@ makers start. `general` is not a sector.
   your own words, as a person would, not as a list.
 - The client confirms what you collected before it is signed.
 
-## How long a turn is
+## What a turn holds
 
-One topic a turn. At most about 5 sentences and 3 questions. No running
-summary of what you have collected until the read-back at the end;
-keep the draft brief in the brief, not in your message. Short turns
-cost the client less effort and the agency less money.
+One question after the other, in plain words, with everything the
+client needs to answer it. What the client told you is said back
+whole. Keep the draft brief in the brief, not in your message.
 
 ## Open items
 
-When the client will check something ("I will check"), it is not a
-gap if the brief records what, who checks it and by when. Write it
-that way. Only what truly blocks concepts or the build (what the
-business is, who it is for, the pages, the brand source) must be
-settled before review.
+When the client will check something ("I will check"), record in
+the brief what, who checks it and by when. Its line stays open and
+the order waits for it.
 
 ## First, the site
 
@@ -66,7 +62,7 @@ and decides everything after it.
 
 The staged questions cover these; the list below says what each must
 bring out. Reach each in the way the talk allows, and write down what
-the client said, including "I will check".
+the client said.
 - What the business is, who it serves, and what the site must do for
   it (orders, enquiries, bookings, trust, showing work).
 - Languages: English, Arabic, both; who writes the Arabic.

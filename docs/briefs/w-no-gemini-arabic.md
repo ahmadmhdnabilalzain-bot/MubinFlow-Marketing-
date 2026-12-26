@@ -87,7 +87,7 @@ plain reason when nothing else can do it (and list those in your
 report). Google picture and film generators (Nano Banana, Veo) stay:
 they are generation tools, not roles, but never with Arabic script.
 Agents other than the creative director keep pack knowledge about
-Gemini prices (the costing analyst) but no pack tells them to call it.
+Gemini prices (the project manager) but no pack tells them to call it.
 Guard (map as 4mo): the usage gateway refuses a Gemini call whose role
 is not `creative-director`, with a test; and a scan test fails on any
 Gemini call site outside an allow-list of creative-director call

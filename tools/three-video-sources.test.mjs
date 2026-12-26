@@ -24,8 +24,8 @@ const ENTRIES = {
     .map((f) => `${STYLES}/${f}`),
   'skills/film-editor':
     ['skills/film-editor/playbooks/read-a-films-style.md'],
-  'skills/sound-designer':
-    ['skills/sound-designer/playbooks/tie-sound-to-picture.md'],
+  'skills/sound-design':
+    ['skills/sound-design/playbooks/tie-sound-to-picture.md'],
 };
 
 /** The source block of `id` in a pack's sources.md. */

@@ -26,6 +26,7 @@ const deps = { read: () => structuredClone(order),
   write: (_f, o) => { order = o; }, needsOf };
 
 const PLAN = [
+  ['direction', 'website-concept'],
   ['creative', 'website-design', 'consult-disagree'],
   ['copy', 'website-copy', 'return-once'],
   ['arabic', 'arabic-brand-sheet'], ['brand', 'brand-guidelines'],

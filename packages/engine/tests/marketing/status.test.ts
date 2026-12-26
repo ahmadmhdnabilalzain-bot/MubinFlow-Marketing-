@@ -171,12 +171,6 @@ describe("release", () => {
     expect(r.ok && r.envelope.status).toBe("released");
     expect(r.ok && r.envelope.release?.level).toBe(1);
   });
-  it("releases a document with no signer from draft", () => {
-    const n = entries.find((x) => x.signOff === null && x.id === "proposal"
-      && approvalOf(x.id) === "always")!;
-    const own = { name: "F", role: "R", date: DAY0, proof: "P" };
-    expect(code(run(n, "draft", rel({ clientApproval: own })))).toBe("ok");
-  });
   it("refuses a draft that has a signer, and a released one", () => {
     const e = plain();
     expect(code(run(e, "draft", rel()))).toBe("wrong-status");
@@ -215,41 +209,6 @@ describe("release", () => {
       .toBe("standing-at-level-0");
     expect(code(run(e, "signed-off", rel({ level: 0 }), {}, sOff(e))))
       .toBe("ok");
-  });
-});
-
-describe("release of a document with no signer the client approves", () => {
-  const e = entries.find((x) => x.signOff === null
-    && approvalOf(x.id) === "always")!;
-  const ca = { name: "Faisal", role: "Owner", date: D1, proof: "Email" };
-  it("carries the client approval and ends released with both", () => {
-    const r = run(e, "draft", rel({ clientApproval: ca }));
-    expect(r.ok && r.envelope.status).toBe("released");
-    expect(r.ok && r.envelope.clientApproval).toEqual(ca);
-    expect(r.ok && r.envelope.release?.by).toBe("Layla");
-  });
-  it("is refused without the client's name, role, date and proof", () => {
-    expect(code(run(e, "draft", rel()))).toBe("client-approval-not-given");
-  });
-  it("dates the carried approval like any other step", () => {
-    const early = { ...ca, date: "2026-11-30" };
-    const late = { ...ca, date: "2027-01-01" };
-    expect(code(run(e, "draft", rel({ clientApproval: early }))))
-      .toBe("date-too-early");
-    expect(code(run(e, "draft", rel({ clientApproval: late }))))
-      .toBe("date-in-future");
-  });
-  it("is refused for a document that takes none", () => {
-    const p = plain();
-    expect(code(run(p, "signed-off", rel({ clientApproval: ca }), {},
-      sOff(p)))).toBe("client-approval-unexpected");
-    const n = noSigner();
-    expect(code(run(n, "draft", rel({ clientApproval: ca }))))
-      .toBe("released-by-show");
-  });
-  it("client-approve stays allowed from signed-off only", () => {
-    const move: MarketingMove = { kind: "client-approve", ...ca };
-    expect(code(run(e, "draft", move))).toBe("wrong-status");
   });
 });
 

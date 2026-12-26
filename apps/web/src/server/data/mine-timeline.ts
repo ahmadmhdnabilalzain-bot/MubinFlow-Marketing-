@@ -3,7 +3,7 @@
 // lib/order-timeline.ts; nothing else of a record leaves the server.
 import { marketingJobEventKey } from "@payroll/contract";
 import type { MarketingStoreOps } from "@payroll/marketing/marketing";
-import {
+import { beforePayment,
   forPayments, orderTimeline, type TimelineEntry, type TimelineRecords,
 } from "../../lib/order-timeline";
 import type { Service } from "../../lib/order-flows";
@@ -206,9 +206,10 @@ async function timelineOf(seat: Seat, s: Store, client: string,
   const ended = endedFrom(found.records.history ?? [],
     [...passed, ...all.map((e) => e.step)]);
   if (ended) passed.push("finished");
-  return { ended, entries: forPayments(all, paymentsOn()),
-    order: order?.id, job: job?.number ?? null,
-    owed: paymentsOn() && order !== undefined && !order.paidAt,
+  const owed = paymentsOn() && order !== undefined && !order.paidAt;
+  return { ended,
+    entries: forPayments(owed ? beforePayment(all) : all, paymentsOn()),
+    order: order?.id, job: job?.number ?? null, owed,
     website: service === "website", service,
     pay: paymentsOn() && order !== undefined,
     passed, withUs: own?.withUs ?? false };

@@ -15,6 +15,8 @@ const HOUR = 3_600_000;
 const make = (id: string, kind: SocialPiece["kind"]): SocialPiece => ({
   id, kind, platform: "instagram", day: "2026-12-23",
   caption: { en: `Fresh ${id}`, ar: `طازج ${id}` }, files: [`${id}.mp4`],
+  // a reel is a motion film as the studio records one
+  ...(kind === "reel" ? { film: { file: `${id}.mp4`, uses: {} } } : {}),
   standIn: false });
 
 type Row = { id: string; kind: string; status: string;
@@ -29,7 +31,12 @@ function rig(count: number, kinds: SocialPiece["kind"][]) {
   const ports: SocialOrderPorts = {
     orders: async () => ["o1"],
     facts: async () => ({ briefConfirmed: true, paid: true,
-      regulated: false, count, business: "Demo Bakery" }),
+      regulated: false, count, business: "Demo Bakery",
+      // the order bought the mix these pieces are (5dj)
+      perPeriod: Array.from({ length: count }, (_x, i) =>
+        kinds[i % kinds.length] === "reel" ? "motion" : "static")
+        .reduce((m, f) => ({ ...m, [f]: (m[f] ?? 0) + 1 }),
+          {} as Record<string, number>) }),
     makeSet: async (_c, _o, n) => { asked.push(n);
       return { ok: true, pieces: Array.from({ length: n }, (_x, i) =>
         make(`p${i + 1}`, kinds[i % kinds.length]!)) }; },

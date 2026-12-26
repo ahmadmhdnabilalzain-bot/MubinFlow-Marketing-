@@ -10,6 +10,10 @@
   ],
   "tools": "step record not done and order not delivered while a talk is open",
   "floor-write": "the guidelines are not written while a talk is open",
+  "plan-shown": [
+   "no ad plan or money ask reaches the client while its talk is not",
+   "confirmed"
+  ],
   "ad-shown": ["no ad is shown to the client while its talk is not confirmed"],
   "app-reply": [
    "a refused reply is never sent; order delivery and close refused while",
@@ -192,7 +196,7 @@
    "gate": "floor-write",
    "built": true,
    "opener": "the checking seat that refuses",
-   "answerer": "the creative director",
+   "answerer": "the writing seat, web-developer",
    "confirm": "the checker passes the revision; ruled after three",
    "sites": [
     "packages/marketing/src/marketing/services/floor-guide.ts",
@@ -319,7 +323,6 @@
     "tools/lib/social-pictures.mjs",
     "tools/lib/social-genfilm-ports.mjs",
     "tools/claude-seat.mjs",
-    "tools/profile-pictures.mjs",
     "tools/lib/gen-loop-talk.mjs",
     "tools/lib/gen-loop-answer.mjs",
     "tools/lib/gen-loop-lifecycle.mjs",
@@ -415,6 +418,20 @@
     "tools/lib/copy-review-command.mjs",
     "tools/lib/ask-again.mjs",
     "tools/lib/copy-review-talk.mjs"
+   ]
+  },
+  {
+   "id": "contact-check",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "the signer of the check, or the Conversion Specialist",
+   "answerer": "the specialist, or who must mend the page",
+   "confirm": "the opener's own yes on the audit or the mended page",
+   "sites": [
+    "tools/lib/contact-check.mjs",
+    "tools/lib/contact-talk.mjs",
+    "tools/talk-probes/contact-check.mjs"
    ]
   },
   {
@@ -1011,6 +1028,21 @@
    ]
   },
   {
+   "id": "click-cap",
+   "road": "app",
+   "about": "client",
+   "gate": "plan-shown",
+   "built": true,
+   "opener": "performance-lead, who receives the ad plan",
+   "answerer": "ppc-specialist, who sets the click cap with its reason",
+   "confirm": "the lead: confirms the cap and its reason, in its words",
+   "probe": "packages/worker-service/tests/ads-cap-talk.test.ts",
+   "sites": [
+    "packages/worker-service/src/ads-cap-talk.ts",
+    "packages/host-prod/src/ads-bidder.ts"
+   ]
+  },
+  {
    "id": "intake-watch",
    "road": "app",
    "about": "order",
@@ -1133,6 +1165,18 @@
   }
  ],
  "noTalk": [
+  {
+    "why": "the walks' stand-in for the model: it refuses or passes a call",
+    "files": ["tools/lib/stand-in-ask.mjs"]
+  },
+  {
+    "why": "marks a call as a ruling for the model door; it carries no words",
+    "files": ["packages/contract/src/ruling.ts"]
+  },
+  {
+    "why": "what a message must hold; its caller's channel does the asking",
+    "files": ["packages/contract/src/marketing-talk-content.ts"]
+  },
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
    "files": [
@@ -1317,6 +1361,8 @@
     "packages/site-runtime/src/scroll/frame.ts",
     "packages/viewer-frames/src/prompt.ts",
     "packages/web-capture/src/walk-keep.ts",
+    "packages/site-look/src/obey.ts",
+    "packages/site-look/src/read.ts",
     "packages/worker-service/src/figures-jobs.ts",
     "tools/lib/actions-scan.mjs",
     "tools/lib/client-questions.mjs",
@@ -1429,6 +1475,7 @@
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
     "tools/lib/open-talk-testkit.mjs",
+    "tools/lib/talk-bar-testkit.mjs",
     "tools/lib/talk-silent-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",

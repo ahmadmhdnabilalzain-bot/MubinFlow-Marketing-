@@ -1,3 +1,7 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
 /** A stand-in seat's yes to a ruling, as a real seat is asked to give it. */
 export const had = (words) => JSON.stringify({ confirmed: true, words });
 
@@ -23,4 +27,10 @@ export const ruleSeat = (q, words) => {
   }
   return /"stands"|"confirmed"/.test(asked) ? toTalk(asked, words, false)
     : JSON.stringify({ words });
+};
+
+/** Where a test's rule round files: a new job folder. */
+export const ruleFolder = () => {
+  const rows = fs.mkdtempSync(path.join(os.tmpdir(), 'rule-round-'));
+  return { kept: path.join(rows, 'rule-reads'), rows, job: 'INT-test' };
 };

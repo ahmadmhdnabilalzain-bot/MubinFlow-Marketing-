@@ -1,8 +1,7 @@
 # Category design and blue-ocean moves
 
-Use when the market is crowded and a client cannot win on price or
-features, or sells something people have no word for. Not as a naming
-exercise.
+Use when the market is crowded and a client cannot win on price or features, or
+sells something people have no word for. We name nothing.
 
 Verified: 2026-12-14 (the authors' own tool pages read that day
 [S18308]).
@@ -30,8 +29,7 @@ suffers a shared problem no category solves, and test it small first.
    factors.
 5. Name the category in the buyer's words. Category design is the
    work of framing and valuing a new category [S6419].
-6. Test: a landing page and ten interviews, then a pilot (see
-   [new offer stage-gate](new-offer-stage-gate.md)).
+6. Test: a landing page and ten interviews, then a pilot.
 
 ## Starting point and traps
 

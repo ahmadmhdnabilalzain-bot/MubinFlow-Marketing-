@@ -23,7 +23,7 @@ DESIGN
   refusal reads, and the function that runs it. conceptGateFaults and
   make's pre-sign-off check now run that list and nothing else.
 - New agent tool artifact_check (contract, tool host, runner rules,
-  31 agent files regenerated). It takes the input of artifact_submit
+  every agent file regenerated). It takes the input of artifact_submit
   and answers { clean, faults, stored: false }: every shape fault, the
   tool's own checks, and the step's gates, in one answer. It writes
   nothing and counts no revision. The host gives it the step's gates

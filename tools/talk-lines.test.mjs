@@ -13,8 +13,11 @@ const full = (kind, value = 'the handle on page two is bent left') =>
   ids(kind).map((p) => `${p.id}: ${p.as ? 'None: nothing on the piece'
     : value}`).join('\n');
 
+const EVERY = ['answer', 'approval', 'blocked', 'change', 'decision',
+  'disagree', 'matter', 'question', 'task', 'work'];
+
 test('a vague turn is refused, of every kind', () => {
-  assert.ok(kinds.length > 1, 'no kinds read');
+  assert.deepEqual([...kinds].sort(), EVERY);
   for (const kind of kinds) {
     assert.ok(lineHoles(kind, 'Make it more luxurious.').length, kind);
     assert.ok(lineHoles(kind, '').length, kind);
@@ -22,7 +25,7 @@ test('a vague turn is refused, of every kind', () => {
 });
 
 test('a whole turn of every kind passes, as asked', () => {
-  assert.ok(kinds.length > 1, 'no kinds read');
+  assert.deepEqual([...kinds].sort(), EVERY);
   for (const kind of kinds) {
     assert.deepEqual(lineHoles(kind, full(kind)), [], kind);
     for (const p of ids(kind)) {

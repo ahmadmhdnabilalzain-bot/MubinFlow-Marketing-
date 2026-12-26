@@ -10,7 +10,6 @@ import { type Qr, MIN_MODULE_MM, QUIET, qrColours, scanBack }
   from "./qr";
 import { bbox_ } from "./page-geom";
 import { mm } from "./page";
-import { parseVcard } from "./vcard";
 import { readZip, textOf } from "./zip";
 import { plain } from "./plain";
 import type { Lang } from "./types";
@@ -113,22 +112,6 @@ export function signatureCheck(name: string, html: string,
   const read = plain(html);
   for (const s of must) if (!read.includes(s)) bad.push(`${name}: no "${s}"`);
   return done(`signature:${name}`, bad, ["table, inline CSS, text"]);
-}
-
-export function vcardCheck(name: string, text: string,
-  names: string[]): Check {
-  const bad: string[] = [];
-  for (const ln of text.split("\r\n")) {
-    if (Buffer.byteLength(ln) > 75) bad.push(`${name}: a line over 75 octets`);
-  }
-  const p = parseVcard(text);
-  if (p[1]?.name !== "VERSION" || p[1].value !== "4.0") {
-    bad.push(`${name}: not version 4.0`);
-  }
-  const fn = p.filter((x) => x.name === "FN").map((x) => x.value);
-  for (const n of names) if (!fn.includes(n)) bad.push(`${name}: no FN ${n}`);
-  if (!p.some((x) => x.name === "TEL")) bad.push(`${name}: no phone`);
-  return done(`vcard:${name}`, bad, ["4.0, folded, names"]);
 }
 
 /** The code reads back, at level M or more, dark on light, big enough. */

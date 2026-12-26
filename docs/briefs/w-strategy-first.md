@@ -31,7 +31,7 @@ What was found in the code of a social order today:
 
 ## Goal
 
-1. **Trace** (no code): for each of the six services, the steps an order
+1. **Trace** (no code): for every service, the steps an order
    really runs from brief to finished piece; which step decides what is
    made and why; what it had in hand; which strategy documents the pool
    and the contract expect there; where the reason is lost. File it as

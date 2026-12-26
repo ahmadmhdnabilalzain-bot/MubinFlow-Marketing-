@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { knownSteps, unnamedProblem } from './lib/call-name.mjs';
+import { STEPS } from './lib/gen-loop-record.mjs';
 import { NO_OPEN_ASK } from './lib/open-talk.mjs';
 import { FRESH_SYSTEM, freshTask } from './lib/fresh-eyes.mjs';
 import { SYSTEM } from './lib/rule-reader.mjs';
@@ -47,17 +48,24 @@ test('own work names a known step whose result a row hands on', () => {
     /names both/);
 });
 
-test('the work data names real steps and rows, each closed run why',
-  () => {
-    const data = read('org/talk-work.json');
+test('every sold document is handed on, and no row is without a step',
+  (t) => {
+    const { handedOn, closed } = read('org/talk-work.json');
+    const sold = read('org/artifacts.json').artifacts
+      .filter((a) => a.inProduct).map((a) => a.id);
+    assert.deepEqual(sold.filter((id) => !(id in handedOn)), []);
+    // the other names are steps of the generation loop, never documents
+    const extra = Object.keys(handedOn).filter((k) => !sold.includes(k));
+    assert.deepEqual(extra.filter((k) => !STEPS.includes(k)), []);
     const ids = read('org/talk-channels.json').channels.map((c) => c.id);
-    assert.ok(Object.keys(data.handedOn).length >= 100);
-    assert.equal(data.closed.length, 3);
-    for (const [step, row] of Object.entries(data.handedOn)) {
+    for (const [step, row] of Object.entries(handedOn)) {
       assert.ok(knownSteps().includes(step), `${step} is no step`);
       assert.ok(ids.includes(row), `${step}: ${row} is no row`);
     }
-    for (const c of data.closed) assert.ok(c.reason.join(' ').length > 20);
+    assert.equal(closed.length, 3);
+    for (const c of closed) assert.ok(c.reason.join(' ').length > 20);
+    t.diagnostic(`${sold.length} sold documents handed on, `
+      + `${extra.length} loop steps`);
   });
 
 test('every agent of the roster is offered the open talk', async () => {

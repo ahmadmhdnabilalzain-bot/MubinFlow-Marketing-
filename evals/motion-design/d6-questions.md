@@ -129,7 +129,7 @@ brand work.
 File: `end-cards.md`
 
 ### Q23 (selection)
-An out-of-home loop: tap target or number or QR?
+A looping story with no link sticker: tap target or number or QR?
 Expected answer: Number or QR, because nothing can be tapped.
 File: `end-cards.md`
 

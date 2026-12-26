@@ -22,16 +22,6 @@ File: skills/marketing-analyst/frameworks/opportunity-sizing.md
 Expected: AED impact x confidence / effort in working days.
 File: skills/marketing-analyst/frameworks/opportunity-sizing.md
 
-### QB5: What spam rate should a sender stay below, and what is the
-  line never to reach?
-Expected: Below 0.10 per cent; never 0.30 per cent or more.
-File: skills/marketing-analyst/frameworks/list-health-and-deliverability.md
-
-### QB6: Why not report open rate?
-Expected: Apple Mail Privacy Protection loads mail in the background;
-  use clicks and downstream outcomes.
-File: skills/marketing-analyst/frameworks/list-health-and-deliverability.md
-
 ### QB7: Which list tests run weekly on a CRM list?
 Expected: Duplicates, invalid and risky addresses, suppression and
   consent, staleness and source (tests 15 to 18).

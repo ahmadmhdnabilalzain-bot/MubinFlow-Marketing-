@@ -45,6 +45,12 @@
   "concept-edit": "website"
  },
  "noRoad": {
+  "contact-check": {
+   "startedBy": "the website build, by tools/lib/sector-bar-step.mjs",
+   "why": "a held check is told in the step's message; no held row yet",
+   "servesClient": true,
+   "owner": "operations-manager"
+  },
   "templates-beat": {
    "startedBy": "the tech lead, by tools/templates-beat.mjs",
    "why": "a library check of our own templates",

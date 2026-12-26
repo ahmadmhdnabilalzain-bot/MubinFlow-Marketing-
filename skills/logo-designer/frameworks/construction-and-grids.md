@@ -88,9 +88,6 @@ working start tagged judgment. Do not quote one to a client as a rule.
   stroke 2 dp, outer corner radius 2 dp, inner corners square, and
   asks for icons on whole pixels [S15200]. A dense layout uses a 20 dp
   icon with a 16 dp live area [S15200].
-- Apple sets the app icon layout at 1024 by 1024 px for iOS, iPadOS,
-  macOS and visionOS, 1088 by 1088 for watchOS and 800 by 480 for
-  tvOS, and masks the corners itself [S15206].
 - A lockup is a fixed arrangement: its size, spacing and position are
   the lockup, so the grid belongs with it [S15202].
 - A logotype may be custom lettering, not the name typed in a font

@@ -80,7 +80,7 @@ rules in `community-rules`.
   or event keeps one on view past six months, so date every offer.
 - Photo plan. A real exterior photo for recognition, then a monthly
   batch (team, premises, work). Trap: stock images and heavy filters.
-- Review loop. The community-manager pack's reply-to-reviews playbook
+- Review loop. The community pack's reply-to-reviews playbook
   holds the policy side; this playbook only schedules it.
 
 ## Choosing

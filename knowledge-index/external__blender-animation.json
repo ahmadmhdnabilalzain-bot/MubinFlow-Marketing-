@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"8b19d41f50",
+   "hash":"h8b19d41f50",
    "tags":[
    "skills","file","scripts","read","agents","blender","folder","line"
   ],"sections":[
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "SKILL.md",
-   "hash":"85093d7cde",
+   "hash":"h85093d7cde",
    "tags":[
    "action","blend","poses","slots","target","blender","check","bake"
   ],"sections":[

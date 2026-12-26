@@ -36,7 +36,7 @@ export const guideJudged = (was: MarketingTalk | undefined,
 /** A round the reviewer never read (the draft or the call failed). */
 export const guideFault = (was: MarketingTalk | undefined, fact: string,
   at: string) => was && marketingTalkEvent(was, MARKETING_BUILD_MAKER,
-  fact.slice(0, 600), at);
+  fact, at);
 
 /** The rounds are used and the talk is not confirmed: up it goes. */
 export const guideRuled = (t: MarketingTalk, seats: MarketingTalkSeats,

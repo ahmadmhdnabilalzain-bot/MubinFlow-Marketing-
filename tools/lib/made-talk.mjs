@@ -3,7 +3,10 @@
 // and alone confirms. No make is bought past the two allowed: then the
 // maker answers in words. After three rounds the manager above both
 // rules whether the thing is used.
+import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
+import { unfinished } from './talk-unfinished.mjs';
+import { held } from './talk-ruling.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
@@ -61,6 +64,36 @@ function ruledRemake(ctx, make, seats, reviewer) {
   }, { counted: true });
 }
 
+/** The manager's ruling on a made thing; `left()`: a make can still be had. */
+const madeRule = (ask, left) => (t) => ask(t.ruler, 'rule', ruling(t.ruler,
+  `${TALK_FORM.rule}${RULED}${left() ? ONCE_MORE : NONE}\n\n`
+  + `--- the talk ---\n${said(t)}`), (reply) => reply);
+
+const asking = (seats) => (who, step, task, read) => spoken(
+  (words) => seats.say(who, step, words), task, read);
+
+/** A ruling given and not yet confirmed by both. */
+const unheard = (t) => t.state !== 'confirmed'
+  && t.turns.some((x) => x.kind === 'ruling');
+
+/** Such a make talk on file: only the confirmation that is missing is asked,
+ * before anything is made again; else TalkHeld. Carrying the ruling out,
+ * and any talk not yet ruled, are the make's own. */
+export function earlierMade(ctx, seats, left) {
+  const id = madeTalkId(ctx.job);
+  const { reviewer } = seatsOf(ctx);
+  const ask = asking(seats);
+  return unfinished({ talks: ctx.record.talks, save: seats.save,
+    ...rowsFor(ctx), matter: id,
+    // a confirmed talk stays in sight, so that its row is removed
+    // (one held for another reason is the make's own to refuse)
+    of: (t) => t.id === id && (unheard(t)
+      || (t.state === 'confirmed' && !held(t))),
+    rule: madeRule(ask, left),
+    have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
+      `--- the ruling ---\n${t.answer}`) });
+}
+
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
  * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points) }:
  * `rebuy` buys a new version where one is left: { words, bought }, or null;
@@ -71,8 +104,7 @@ export async function madeTalk(ctx, faults, make, seats) {
   const had = talks.find((t) => t.id === id);
   if (had && !unsettled(had)) return had;
   const { maker, reviewer } = seatsOf(ctx);
-  const ask = (who, step, task, read) => spoken(
-    (words) => seats.say(who, step, words), task, read);
+  const ask = asking(seats);
   const read = (t) => spoken((words) => seats.say(reviewer, 'confirm',
     words, make.made().files), `${make.sheet()}\n\n--- the talk ---\n${
     said(t)}`, verdict).then((v) => {
@@ -92,10 +124,7 @@ export async function madeTalk(ctx, faults, make, seats) {
     // a talk taken up keeps its question: a made thing not yet read has none
     about: had?.question ?? faults.map((f) => f.what).join('; '),
     read, again,
-    rule: (t) => ask(t.ruler, 'rule', ruling(t.ruler,
-      `${TALK_FORM.rule}${RULED}${make.left() ? ONCE_MORE : NONE}\n\n`
-      + `--- the talk ---\n${said(t)}`),
-    (reply) => reply),
+    rule: madeRule(ask, make.left),
     have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`),
     save: seats.save, act,

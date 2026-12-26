@@ -6,8 +6,8 @@ import path from "node:path";
 import type { MarketingItem, MarketingWeight } from "./types";
 
 export const WEB_DIR = "skills/web-library";
-export const SOUND_DIRS = ["skills/sound-designer/library/sound-craft",
-  "skills/sound-designer/library/hearing-accessibility"];
+export const SOUND_DIRS = ["skills/sound-design/library/sound-craft",
+  "skills/sound-design/library/hearing-accessibility"];
 
 const STACKS = ["three", "react", "svelte", "gsap", "ogl", "webgl",
   "css", "lenis", "vue", "astro", "next", "canvas", "video"];

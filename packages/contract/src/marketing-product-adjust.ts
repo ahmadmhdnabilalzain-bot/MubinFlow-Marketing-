@@ -6,7 +6,7 @@
 // agent; only a checked guide is kept for the next client.
 import { z } from "zod";
 import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
-import { MARKETING_RUNAWAY_CHARS, Timestamp, text }
+import { MARKETING_RUNAWAY_CHARS, Timestamp, text, said }
   from "./primitives";
 import { MarketingConsult } from "./marketing-consult";
 import { MarketingClientId } from "./marketing-product-ids";
@@ -78,7 +78,7 @@ export const MarketingGuideCheck = z.strictObject({
   round: z.number().int().min(1).max(MARKETING_TALK_ROUNDS), by: text(1, 60),
   passed: z.boolean(),
   steps: z.array(z.strictObject({ id: boundedText(1, 60, "id"), ok: z.boolean(),
-    note: text(1, 400) })),
+    note: said(1, 400) })),
   at: Timestamp,
 });
 export type MarketingGuideCheck = z.infer<typeof MarketingGuideCheck>;
@@ -101,7 +101,7 @@ export const MarketingGuideTask = z.strictObject({
   // bound: rule: 5dg, one check a round
   checks: z.array(MarketingGuideCheck).max(MARKETING_TALK_ROUNDS),
   openedAt: Timestamp, closedAt: Timestamp.optional(),
-  heldBecause: text(1, 600).optional(),
+  heldBecause: said(1, 600).optional(),
   /** The check as a talk between reviewer and drafter. */
   talk: MarketingConsult.optional(),
 });

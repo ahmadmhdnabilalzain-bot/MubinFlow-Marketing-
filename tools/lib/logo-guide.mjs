@@ -26,6 +26,8 @@ const T = {
     title: (n) => `Your ${n} logo and business kit: how to use it`,
     intro: 'Everything in this zip is yours to use. Here is how to print '
       + 'the cards, set up your e-mail signature and order your stamp.',
+    introPlain: 'Everything in this zip is yours to use. Here is how to '
+      + 'print the cards and set up your e-mail signature.',
     nav: 'Arabic', home: 'English',
     made: 'Made for you by MubinFlow - Marketing.',
     inside: ['logo/: your logo as svg, pdf and png, in English, Arabic, '
@@ -35,8 +37,11 @@ const T = {
       + 'with '
       + 'bleed and crop marks', 'signature/: your e-mail signature',
       'stamp/: your company stamp as vector files, round and rectangular, '
-      + 'in blue and in black', 'card/ and vcard/: your digital card',
-      'data-sheet.json: the details we used, as you confirmed them'],
+      + 'in blue and in black',
+      'data-sheet.json: the details we used, as you confirmed them',
+      'letterhead/: your letterhead as Word files, to type your letters in; '
+      + 'its print-ready PDF files are in print/',
+      'deck/: your presentation as PowerPoint files'],
     print: ['Business card size: 85 x 55 mm, with 3 mm bleed on every side '
       + '(the PDF files carry crop marks).', 'Send the print/ PDF files '
       + 'to your printer as they are. Ask for 350 gsm uncoated or silk '
@@ -78,26 +83,41 @@ const T = {
   ar: {
     title: (n) => A('title', { name: n }),
     intro: A('intro'),
+    introPlain: A('intro_plain'),
     nav: 'English',
     made: A('made'),
-    inside: AL('inside'), print: AL('print'), sig: AL('sig'),
+    inside: AL('inside'),
+    print: AL('print'), sig: AL('sig'),
     stamp: AL('stamp'), dos: AL('dos'), donts: AL('donts'),
     h: AL('h'),
   },
 };
 
+const ARABIC = /[\u0600-\u06FF]/;
+
+/** The opening line. A line still held in English is left off the
+ * Arabic page. */
+const introOf = (t, lang, stamp) => {
+  const line = stamp ? t.intro : t.introPlain;
+  return lang === 'ar' && !ARABIC.test(line) ? '' : line;
+};
+
 /** One page of the guide, in one language. */
-export function guidePage(lang, name, langs = ['en', 'ar']) {
+export function guidePage(lang, name, langs = ['en', 'ar'], stamp = true) {
   const t = T[lang], one = langs.length === 1;
   // a one-language kit holds no file of the other (5bf)
   const inside = one && lang === 'en' ? t.inside.map((x) => x.replace(
     'in English, Arabic, bilingual, stacked and mark-only',
     'in English, stacked and mark-only')) : t.inside;
-  const lists = [inside, t.print, t.sig, t.stamp, t.dos, t.donts];
+  // no stamp in the delivery: the guide promises none
+  const listed = stamp ? inside
+    : inside.filter((x) => !x.includes('stamp/:'));
+  const lists = [listed, t.print, t.sig, t.stamp, t.dos, t.donts];
   const sections = lists.map((items, i) => ({
-    heading: t.h[i], items: items.map(H.esc), ordered: i === 2 }));
+    heading: t.h[i], items: items.map(H.esc), ordered: i === 2 }))
+    .filter((_, i) => stamp || i !== 3);
   return H.renderPage({ lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
-    title: t.title(name), intro: t.intro, sections,
+    title: t.title(name), intro: introOf(t, lang, stamp), sections,
     after: [`<p lang="en" dir="ltr">Pantone references in `
       + `logo/print-colours.txt are ${SUGGESTED}.</p>`, `<p>${t.made}</p>`],
     nav: one ? [] : [{ href: lang === 'en' ? 'ar/index.html'
@@ -106,20 +126,26 @@ export function guidePage(lang, name, langs = ['en', 'ar']) {
 
 const pathOf = (l) => l === 'en' ? 'guide/index.html' : 'guide/ar/index.html';
 
-export const guideFiles = (name, langs) => langs.map((l) => ({
-  path: pathOf(l), bytes: Buffer.from(guidePage(l, name, langs)) }));
+export const guideFiles = (name, langs, stamp) => langs.map((l) => ({
+  path: pathOf(l),
+  bytes: Buffer.from(guidePage(l, name, langs, stamp)) }));
 
 /** README.txt of the logo zip, in the chosen languages (the Arabic
  * part only once it is gated, so no English is printed twice). */
 export function readme(name, paths, langs) {
   const L = (k) => groupLine('logo-guide', k, { name });
   const gated = L('readme_title').ar !== L('readme_title').en;
+  const stamp = paths.some((x) => x.startsWith('stamp/'));
   const ar = !langs.includes('ar') || !gated ? [] : [
-    L('readme_title').ar, L('readme_pointer').ar, '', L('readme_made').ar];
+    L('readme_title').ar,
+    L(stamp ? 'readme_pointer' : 'readme_plain').ar, '', L('readme_made').ar]
+    // a line still held in English is not said twice
+    .filter((x) => x === '' || ARABIC.test(x));
   const en = !langs.includes('en') ? [] : [
     `${name}: your logo and business kit`, '',
-    'Open guide/index.html first: it explains printing, your e-mail',
-    `signature and your stamp.${langs.includes('ar')
+    `Open guide/index.html first: it explains printing${stamp
+      ? ',' : ' and'} your e-mail`,
+    `signature${stamp ? ' and your stamp' : ''}.${langs.includes('ar')
       ? ' The Arabic guide is guide/ar/index.html.' : ''}`,
     '', 'Made for you by MubinFlow - Marketing.'];
   return [...en, ...(en.length && ar.length ? [''] : []), ...ar, '',

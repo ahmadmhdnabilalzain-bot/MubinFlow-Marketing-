@@ -38,7 +38,7 @@ bounce rate, and a list to exclude.
 ## Controls
 
 1. Add a hidden honeypot field and a minimum fill time on forms
-   (CRO or web developer builds it).
+   (the web developer builds it).
 2. Require a verified phone (one-time code) for high-value offers.
 3. Mark a lead as junk in the CRM and import junk and booked outcomes
    back so the algorithm stops seeking them

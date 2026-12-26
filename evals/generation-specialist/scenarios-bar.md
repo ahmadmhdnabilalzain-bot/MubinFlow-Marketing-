@@ -43,7 +43,7 @@ Client: Daleel Home Care. A 20-second ad has live footage of a technician at
 a villa door, shot at 25 fps with the key from the right. The editor wants a
 generated 4-second establishing view of the villa at golden hour and a
 generated ambience under it. Write the shot row and the brief to the editor,
-the colourist and the sound designer, and the accept rows.
+the film editor's grade and sound, and the accept rows.
 
 ## Scenario B6: nothing arrived
 

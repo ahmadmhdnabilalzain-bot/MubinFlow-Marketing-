@@ -99,6 +99,10 @@ const ruledOn = () => [1, 2].flatMap(() => [
   says(ruled('It goes on as it is.')), says(had('I have it.')),
   says(had('Had.'))]);
 
+const RETURNS = ['confirmed', 'confirmed'];
+const returnsOf = (o) => o.talks.filter((t) => t.channel === 'make-return')
+  .map((t) => t.state);
+
 const ROAD = { road: 'another-road', words: 'Lead with the opening hours.' };
 const reads = (o) => o.approvals.filter((a) => a.kind === 'second-read');
 
@@ -115,6 +119,8 @@ test('another road: remade once and signed by the final seat', async () => {
     && r.verdict === 'approved'));
   // the signer's own reading of the remake ends the talk
   assert.ok(b.order.talks.every((t) => t.state === 'confirmed'));
+  // each return is its own talk, ruled and had
+  assert.deepEqual(returnsOf(b.order), RETURNS);
   assert.equal(readTalk(b.order).turns.at(-1).text, 'my points are met');
 });
 
@@ -127,6 +133,7 @@ test('a second stop files nothing and says so for the owner', async () => {
   assert.equal(reads(b.order).length, 1);
   assert.ok(!b.order.records.some((r) => r.artifact === BRIEF));
   assert.equal(readTalk(b.order).state, 'confirmed');
+  assert.deepEqual(returnsOf(b.order), RETURNS);
 });
 
 test('a second stop goes its rounds to a ruling both confirm', async () => {

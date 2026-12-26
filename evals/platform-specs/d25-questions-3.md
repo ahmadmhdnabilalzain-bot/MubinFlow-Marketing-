@@ -3,20 +3,6 @@
 Answer from the pack alone. Dated 2026-12-14. Expert items are
 marked (expert); selection items (selection).
 
-### Q74 (selection)
-Roadside billboard: film or frame?
-
-Expected: Static or low motion frames with large type; not a 30-second film.
-
-File: ads/dooh.md
-
-### Q75 (expert)
-Silent video limits.
-
-Expected: 29.97 fps, MP4 or MOV, 7 MB, 8 10 15 or 30 seconds.
-
-File: ads/dooh.md
-
 ### Q76 (expert)
 What replaced standard enhancements?
 
@@ -102,27 +88,6 @@ Expected: Never for a film: 1080p is the ceiling, even on request.
 
 File: delivery-ceilings.md
 
-### Q88 (expert)
-Gmail clip thresholds.
-
-Expected: About 102 KB desktop, 20 KB iOS, 75 KB other mobile.
-
-File: email.md
-
-### Q89 (selection)
-Dark-sensitive brand?
-
-Expected: color-scheme light dark with tested pairs or light only.
-
-File: email.md
-
-### Q90 (expert)
-Bulk sender rule above 5,000 a day.
-
-Expected: One-click unsubscribe headers and monitor spam rate.
-
-File: email.md
-
 ### Q91 (expert)
 Which GOP serves several destinations?
 
@@ -185,24 +150,3 @@ Intervals.
 Expected: Paid 90 days; organic and API 180; email 180.
 
 File: refresh-procedure.md
-
-### Q100 (expert)
-Segment lengths.
-
-Expected: 160 and 153 for 7-bit; 70 and 67 for UCS2.
-
-File: sms-segments.md
-
-### Q101 (selection)
-Arabic offer to many numbers?
-
-Expected: 70 characters, one part.
-
-File: sms-segments.md
-
-### Q102 (expert)
-Effect of an emoji.
-
-Expected: The whole message becomes UCS2.
-
-File: sms-segments.md

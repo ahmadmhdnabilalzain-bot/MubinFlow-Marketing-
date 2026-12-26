@@ -22,6 +22,7 @@ const WORDS = new Set<string>([
   "over-budget-cap", "usage-unreadable", "usage-row-missing",
   "regulated-client", "regulated-flag-unreadable", "no-consent-on-record",
   "consent-unreadable", "first-use", "use-unreadable",
+  "no-list-is-used",
   "destination-unreadable", "new-destination", "consent-restored",
   "consent-added", "changed", "unreadable", "facts-not-valid",
   "audience-unreadable", "data-deletion-event", "not-classified",
