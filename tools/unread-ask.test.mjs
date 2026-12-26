@@ -117,6 +117,19 @@ test('held for an unread answer, then down: one row', async () => {
   await quietly(dir, 5);
 });
 
+test("one row, and its words follow the last true reason", async () => {
+  const dir = folder();
+  const why = () => rowsIn(dir).map((r) => r.why);
+  await passes(dir, async () => 'no', 0, 0);
+  assert.match(why()[0], /answer could not be used/);
+  await passes(dir, down([]), 5, 120);
+  assert.equal(why().length, 1);
+  assert.match(why()[0], /cannot be reached/);
+  await passes(dir, async () => 'no', 125, 800);
+  assert.equal(why().length, 1);
+  assert.match(why()[0], /answer could not be used/);
+});
+
 test('the row released, then down: called at once, one row', async () => {
   const dir = folder();
   await passes(dir, async () => 'no', 0, 0);

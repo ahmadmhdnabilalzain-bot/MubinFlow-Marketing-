@@ -98,7 +98,8 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
   /** The one row of a judge that cannot be reached. */
   const downRow = () => {
     const piece = pieceOf(matter, order);
-    const row = heldFor(root, matter) ?? tellHeld(root, matter,
+    // the one row says the last true reason (tellHeld keeps what it said)
+    const row = tellHeld(root, matter,
       `The judge of ${piece} of job ${order} cannot be reached; it is tried `
       + 'again every 6 hours by itself; nothing passed', order, seat,
       undefined, { clock: true });
