@@ -184,7 +184,10 @@ export function answerAll(waiting: readonly { kind: string;
   have: Decisions["decisions"]): Decisions["decisions"] {
   const out = [...have];
   for (const s of waiting) {
-    if (s.screen === "plan" && !out.some((d) => d.kind === "pay")) {
+    // the owner pays once the recommendation is approved, as a client
+    // pays after their choice is confirmed
+    if (s.artifact === "agency-recommendation"
+      && !out.some((d) => d.kind === "pay")) {
       out.push({ kind: "pay", id: "pay-1", by: "owner",
         at: new Date().toISOString() });
     }
