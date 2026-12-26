@@ -20,7 +20,8 @@ import { uae } from './make-util.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
 import { homed } from './talk-home.mjs';
 import { held as holds } from './talk-ruling.mjs';
-import { keepable, talkProblems } from './talks.mjs';
+import { keepable } from './talks.mjs';
+import { holding } from './contact-ruled.mjs';
 
 register();
 const c = await import('../../packages/contract/src/index.ts');
@@ -28,7 +29,7 @@ const c = await import('../../packages/contract/src/index.ts');
 const list = (v) => (Array.isArray(v) ? v : []);
 
 /** Why talks of this website still hold it: open, held or owed. */
-const owed = (order) => talkProblems(list(order.contactTalks));
+const owed = (order) => holding(list(order.contactTalks));
 
 /** The one question of every road out: true while a talk is open, held or
  * owed, or the newest build has no passing contact check. */

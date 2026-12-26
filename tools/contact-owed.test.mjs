@@ -131,3 +131,56 @@ test('a silent asker on a changed page: one row, the clock\'s', async () => {
     assert.equal(out.held[0].clock, true, `run ${n}`);
   }
 });
+
+/** The talk `pick` chooses, changed on file as the shared road would. */
+function onFile(w, pick, change) {
+  const order = read(w.file);
+  order.contactTalks = order.contactTalks.map((t) => (pick(t)
+    ? change(t) : t));
+  fs.writeFileSync(w.file, JSON.stringify(order));
+}
+
+/** Three runs: held, one row, nothing bought, no road to approval. */
+async function heldFree(w, what) {
+  const before = w.calls.length;
+  for (const n of [1, 2, 3]) {
+    const out = await w.run();
+    assert.notEqual(out.ok, true, `${what}, run ${n}: passed`);
+    assert.equal(w.rows().length, 1, `${what}, run ${n}: rows`);
+    assert.equal(contactDue(read(w.file)), true, `${what}, run ${n}`);
+    assert.notEqual(approveStep(w), 'approve', `${what}, run ${n}`);
+  }
+  assert.equal(w.calls.length, before, `${what}: bought`);
+}
+
+test('a talk ended as stopped never passes', async () => {
+  const w = site();
+  await w.toRuling();
+  const { id } = w.ruled();
+  onFile(w, (t) => t.id === id, (t) => ({ ...t,
+    stopped: new Date().toISOString() }));
+  await heldFree(w, 'stopped');
+  w.said['contact-check'] = NOTHING;
+  w.next();
+  await w.run();
+  assert.deepEqual(passes(w), [], 'a pass is filed over a stop');
+  assert.equal(w.rows().length, 1);
+});
+
+test('a ruling taken back after the page was let go holds it', async () => {
+  const w = await standing();
+  assert.deepEqual(await w.run(), { ok: true });
+  assert.equal(contactDue(read(w.file)), false);
+  onFile(w, (t) => t.stands === true, (t) => ({ ...t, stands: false,
+    turns: [...t.turns, { by: t.ruler, kind: 'ruling',
+      text: 'I take it back: say what the call does.',
+      at: new Date().toISOString() }] }));
+  assert.equal(contactDue(read(w.file)), true);
+  await heldFree(w, 'taken back');
+  w.said.ruled = { settled: true, words: 'It does.' };
+  w.said['contact-check'] = NOTHING;
+  w.page('Call us to book your table');
+  w.next();
+  assert.deepEqual(await w.run(), { ok: true });
+  assert.equal(w.rows().length, 0);
+});
