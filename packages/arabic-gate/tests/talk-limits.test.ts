@@ -42,8 +42,11 @@ it("keeps the working limits and the calls of one text", {
             c.rewrites += 1;
             return rewrite("a", "سجّل الدخول إلى حسابك.");
           }),
-          ruler: seat("ruler", () => JSON.stringify(
-            { stands: coin(), words: "So." })),
+          // the take-back is a question of its own, with its own field
+          ruler: seat("ruler", (task) => JSON.stringify(
+            task.includes("take your earlier decision back")
+              ? { takeBack: coin(), words: "So." }
+              : { stands: coin(), words: "So." })),
           talks: marketingTalkMemory(), runTools: async () => CLEAN,
           now: () => "2026-12-25T09:00:00.000Z" } as never);
       } catch { /* a talk held for a person ends the run */ }
@@ -53,7 +56,8 @@ it("keeps the working limits and the calls of one text", {
       }
       max.total = Math.max(max.total, total);
     }
-    // three rewrites, and the one a ruling sends back
-    expect(max).toEqual({ total: 37, editor: 6, second: 5, writer: 4,
-      ruler: 9, receipts: 18, rewrites: 4 });
+    // three rewrites, and the one a ruling sends back; a "stands" after
+    // "does not stand" costs the ruler one more question, the take-back
+    expect(max).toEqual({ total: 43, editor: 6, second: 5, writer: 4,
+      ruler: 13, receipts: 18, rewrites: 4 });
 });
