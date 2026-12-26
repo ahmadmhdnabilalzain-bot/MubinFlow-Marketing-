@@ -99,3 +99,34 @@ test('a film is compared again when the judge or its instructions change',
     await run('judge two');
     assert.equal(watched, 2);
   });
+
+test('a new round after a ruling is read once, though its text is the same',
+  async () => {
+    const dir = temp('paid-round-');
+    const doc = path.join(dir, 'sop.md');
+    fs.writeFileSync(doc, 'Step one.\n');
+    const file = path.join(dir, 'order.json');
+    const made = { kind: 'make', artifact: 'sop', role: 'copywriter',
+      files: [doc] };
+    fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1',
+      records: [made] }));
+    let asked = 0;
+    const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
+    const deps = { needsOf: () => ({ needs: [] }), read,
+      write: (f, o) => fs.writeFileSync(f, JSON.stringify(o)),
+      ask: async () => {
+        asked += 1;
+        return { verdict: 'approve', reasons: ['reads well'] };
+      } };
+    await approveCommand(file, 'sop', {}, deps);
+    const order = read();
+    order.records.push({ ...made, round: 2, reworked: 't1' });
+    deps.write(file, order);
+    const first = asked;
+    await approveCommand(file, 'sop', {}, deps);
+    const second = asked - first;
+    await approveCommand(file, 'sop', {}, deps);
+    process.exitCode = 0;
+    assert.ok(second > 0, 'the new round was never read');
+    assert.equal(asked - first, second, 'and it is read once');
+  });

@@ -33,10 +33,10 @@ export function documentMark(order, artifact) {
   const rec = documentOf(order, artifact);
   if (!rec) return undefined;
   const first = markOf(fs.readFileSync(rec.files[0], 'utf8'));
-  // one file keeps the mark its signatures already hold
-  return rec.files.length === 1 ? first : printOf(first, rec.files.slice(1)
-    .map((f) => [path.basename(f), fs.existsSync(f)
-      ? fs.readFileSync(f) : null]));
+  // one file, not made on a ruling, keeps the mark its signatures hold
+  if (rec.files.length === 1 && !rec.reworked) return first;
+  return printOf(first, rec.reworked, rec.round, rec.files.slice(1).map((f) =>
+    [path.basename(f), fs.existsSync(f) ? fs.readFileSync(f) : null]));
 }
 
 /** The approvals of `seat` filed since the last return of `artifact`. */
