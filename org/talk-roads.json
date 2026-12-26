@@ -2,6 +2,7 @@
  "v": 1,
  "roads": {
   "open-talk": "website",
+  "contact-check": "website",
   "make-judge": "website",
   "chat-reply": "website",
   "loop-review": "website",

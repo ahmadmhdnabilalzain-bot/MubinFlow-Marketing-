@@ -127,7 +127,7 @@ describe("a talk held by silence", () => {
       async () => { asks.push(1); return ""; }, (x) => x !== "");
     const first = await run(open(), at(0));
     let t = marketingTalkHold(first.t, to, "said nothing", at(0),
-      { silent: true });
+      true);
     expect([asks.length, marketingTalkStuck(t)]).toEqual([3, true]);
     expect(marketingTalkWakeAt(t)).toBe(at(10));
     t = marketingTalkWake(t, at(10));

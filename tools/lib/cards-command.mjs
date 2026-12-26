@@ -66,7 +66,9 @@ export async function cardsCommand(orderFile, opts, io) {
     return;
   }
   const d = { models, job: opts['job-number'] ?? 'rehearsal',
-    jobsRoot: process.env.MF_JOBS_ROOT,
+    // the rule read files its talks: without a jobs root, by the order
+    jobsRoot: process.env.MF_JOBS_ROOT
+      ?? path.join(path.dirname(orderFile), 'jobs'),
     ask: paid ? claudeAsk : standInAsk(order) };
   const rec = await runCards(order, d);
   file(opts.out, { mode: paid ? 'paid' : 'rehearsal', ...rec });

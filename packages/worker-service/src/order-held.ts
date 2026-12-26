@@ -2,9 +2,7 @@
 // held row and the order rests. An answer to the alarm starts it again,
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
-import {
-  marketingHeldAlarm,
-} from "@payroll/marketing/marketing";
+import { marketingHeldAlarm } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";

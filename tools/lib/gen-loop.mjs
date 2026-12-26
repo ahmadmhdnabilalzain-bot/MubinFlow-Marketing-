@@ -22,9 +22,11 @@ import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
-import { makeJudged, sheetTask } from "./gen-loop-make.mjs";
+import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
 import { partOf } from "./gen-loop-part.mjs";
+import { unsettled } from './talk-state.mjs';
+import { earlierMade } from './made-talk.mjs';
 import { claimGeneration } from "./generation-lift.mjs";
 import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
   from "./loop-record.mjs";
@@ -164,8 +166,11 @@ async function adjustStep(ctx, draft, review) {
 
 /** The review talk, filed with all it needs at every turn. */
 async function talked(ctx, review, first) {
-  const save = (text) => ctx.part?.save({ record: ctx.record, review, text,
-    prompt: ctx.prompt, planId: ctx.planId, extra: ctx.ports.keep?.() });
+  const save = (text) => {
+    ctx.saved = true;
+    ctx.part?.save({ record: ctx.record, review, text, prompt: ctx.prompt,
+      planId: ctx.planId, extra: ctx.ports.keep?.() });
+  };
   const text = await reviewTalk(ctx, review, first,
     { ask, applied, handed, save });
   mark(ctx.record, "adjust", "done");
@@ -199,11 +204,13 @@ const makeSteps = (ctx, save) => ({
     ? ctx.models.draft : ctx.models.review, task, files)), save },
 });
 
+/** The make talk is taken up from the sheet as it was made. */
+const makeSave = (ctx, text) => () => ctx.part?.save({ record: ctx.record,
+  stage: "make", text, prompt: ctx.prompt, planId: ctx.planId,
+  extra: ctx.ports.keep?.() });
+
 async function finalStep(ctx, adjusted, media) {
-  // the make talk is taken up from the sheet as it was made
-  const save = () => ctx.part?.save({ record: ctx.record, stage: "make",
-    text: adjusted, prompt: ctx.prompt, planId: ctx.planId,
-    extra: ctx.ports.keep?.() });
+  const save = makeSave(ctx, adjusted);
   const content = media ? (await makeJudged(ctx, adjusted,
     makeSteps(ctx, save))).content : adjusted;
   mark(ctx.record, "final", "done");
@@ -240,7 +247,17 @@ export async function generate(job, ports) {
   }
   const ctx = { job, cfg, ports, models, pool, record, media, prompt: {},
     part };
+  // what the part's file name does not carry of the work
+  ctx.of = sha(JSON.stringify([job.kind, job.inputs ?? null, record.pool,
+    models]));
   if (ctx.part?.had) return resumed(ctx, ctx.part.had);
+  // the same work, finished before, is taken up: nothing is paid again
+  const was = part?.finished?.(ctx.of);
+  if (was) {
+    ports.restore?.(was.extra);
+    return assertDeliverable({ content: was.content,
+      record: was.record });
+  }
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)
@@ -259,20 +276,41 @@ export async function generate(job, ports) {
 /** A run that died in the talk, taken up from its last turn. */
 async function resumed(ctx, had) {
   Object.assign(ctx.record, had.record);
+  ctx.saved = true;
   Object.assign(ctx, { prompt: had.prompt, planId: had.planId });
   ctx.ports.restore?.(had.extra);
-  if (had.stage === "make") return closed(ctx, had.text);
+  if (had.stage === "make") {
+    await heldMake(ctx, had.text);
+    return closed(ctx, had.text);
+  }
+  if (had.stage === "rules") return ended(ctx, had.text);
   return ended(ctx, await talked(ctx, had.review, had.text));
 }
 
 async function ended(ctx, talkedText) {
+  // filed before the rule read: a run held there drafts nothing again
+  if (!ctx.saved) {
+    ctx.part?.save({ record: ctx.record, stage: "rules", text: talkedText,
+      prompt: ctx.prompt, planId: ctx.planId, extra: ctx.ports.keep?.() });
+  }
   const adjusted = readsRules(ctx.cfg, ctx.ports)
     ? await ruleStep(ctx, talkedText, applied) : talkedText;
   return closed(ctx, adjusted);
 }
 
+/** The make talk on file: asked what it lacks; held, its row is filed. */
+const heldMake = (ctx, text) => earlierMade(ctx,
+  makeSteps(ctx, makeSave(ctx, text)).seats,
+  () => (ctx.record.makes?.length ?? 0) < MOST_MAKES);
+
 async function closed(ctx, adjusted) {
   const content = await finalStep(ctx, adjusted, ctx.media);
-  ctx.part?.done(ctx.record.talks);
+  // a part with a talk still open is kept: done, it would be made anew
+  if (!ctx.record.talks.some(unsettled)) {
+    ctx.part?.done(ctx.record.talks, { of: ctx.of, content,
+      record: ctx.record, extra: ctx.ports.keep?.() });
+  }
+  // the make's own talk, ending held, has its row filed at once
+  else await heldMake(ctx, adjusted);
   return assertDeliverable({ content, record: ctx.record });
 }

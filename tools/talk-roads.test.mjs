@@ -141,6 +141,7 @@ function readsBack(t, why) {
 
 test('a talk of every tools kind reads by the talk contract: held, asked '
   + 'again, released and held after a second read', () => {
+  assert.ok(tools.length > 0);
   for (const id of tools) {
     const t = { ...TEMPLATE, id: `${id}:1`, channel: id };
     const again = reasked(t, '2026-12-25T10:00:00.000Z');

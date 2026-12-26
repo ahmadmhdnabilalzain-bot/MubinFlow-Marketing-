@@ -103,7 +103,7 @@ const Turn = z.strictObject({
   released: z.boolean().optional(),
   /** A missing confirmation is asked again: askings new, tries kept. */
   reasked: z.boolean().optional(),
-  /** A hold for saying nothing: waking the seat lifts it. */
+  /** A hold for saying nothing: the only kind the clock wakes. */
   silent: z.boolean().optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;

@@ -30,6 +30,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
+import { due, woken } from './talk-due.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -144,13 +145,14 @@ export function haveOf(reply) {
       ? { unread: true } : {}) };
 }
 
-/** May a door keep `answer` to `asked`? A ruling or confirmation that
- * cannot be read is not kept: asking again must reach the seat. */
+/** May a door keep `answer` to `asked`? Only a ruling that can be read
+ * and a side's yes are kept: after anything else, asking again must reach
+ * the seat (a kept no would be replayed on a released talk). */
 export function keepable(asked, answer) {
   if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
   if (!asked.includes(HAVE_ASK)) return true;
   const h = haveOf(answer);
-  return !h.unread && h.words !== '';
+  return h.confirmed && !h.unread && h.words !== '';
 }
 
 export const words = (v, what) => {
@@ -260,6 +262,12 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
+  // a talk held by silence whose time has come is asked before anything;
+  // a call that only opens a talk has no one to ask
+  if ((spec.have || spec.read) && due(talks[i], at())) {
+    talks[i] = woken(talks[i], at());
+    await kept(talks, i, spec);
+  }
   // the caller has no try left: the manager rules now
   if (spec.spent && !talks[i].ruler && talks[i].state !== 'confirmed') {
     talks[i] = r.marketingTalkForced(talks[i]);

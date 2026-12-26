@@ -62,7 +62,8 @@ describe("the check of a changed site", () => {
 
 describe("the reading of a draft brief", () => {
   const at = { client: CLIENT, order: "ord-1", at:
-    "2026-12-26T09:00:00.000Z", enough: false, gaps: [] };
+    "2026-12-26T09:00:00.000Z", enough: false, gaps: [],
+    work: {} };
   it("opens no talk on a refusal with no words", async () => {
     const r = await m2aRig();
     await expect(marketingIntakeJudged(r.ports.store, at))

@@ -27,7 +27,8 @@ import {
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { judgeSet } from './concept-distinct-judge.mjs';
-import { hearConcept, heldBefore, liftRuled } from './concept-talk.mjs';
+import { fileRuledOut, hearConcept, heldBefore, liftRuled }
+  from './concept-talk.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
@@ -40,7 +41,8 @@ import {
 import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
-import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
+import { keepReviews, reviewBlock, reviewsOf, spendLift }
+  from './expand-hold.mjs';
 import { refiled, sealedVersion } from './seal-version.mjs';
 import { currentOf, runOne } from './visual-flow-make.mjs';
 import { logRuns, supersede } from './visual-flow-filing.mjs';
@@ -52,6 +54,7 @@ import {
 import {
   changedPaths, pointerOf, reviewPath, reviewShared,
 } from './make-concept-reviews.mjs';
+import { paidReview } from './concept-review-kept.mjs';
 import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
 import { barRecordOf, wired } from './concept-wire-run.mjs';
@@ -290,20 +293,26 @@ async function judge(w, order, base, deps, c) {
   }
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
-  const held = deps.ask ? null : cardHeld(order, base, deps, c);
+  const paid = paidReview(c.dir, ART, c.doc.record);
+  const held = deps.ask || paid.had ? null : cardHeld(order, base, deps, c);
   if (held) return { kind: 'held', fix: [held], whole: [held] };
   // a review already on file is never written over
   let n = c.reviews.length + 1;
   while (fs.existsSync(reviewPath(c.dir, ART, n))) n += 1;
-  const r = await review(order, base.job, c.doc, deps,
+  const r = paid.had ?? await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
-  c.reviews.push(r);
+  if (paid.had) n = c.reviews.length + 1;
+  else paid.keep(r);
+  c.reviews.push({ ...r });
   c.before = body;
   // the card path: the owner's lift covers this review and no other
-  if (cardPickOf(order)) {
-    spendLift(order, base.runsDir, c.doc.record.envelope.version,
-      deps.loopCfg, c.reviews.map((x) => rel(x.abs)));
+  const version = c.doc.record.envelope.version;
+  const files = c.reviews.map((x) => rel(x.abs));
+  if (cardPickOf(order) && !paid.had) {
+    spendLift(order, base.runsDir, version, deps.loopCfg, files);
   }
+  // no score is no verdict: it is asked again, never taken up
+  if (!r.unscored && !paid.had) keepReviews(base.runsDir, version, files);
   if (r.verdict === 'approved') return bySeat(c, deps, body);
   // a missing number is the reviewer's fault: no maker is paid for it
   if (r.unscored) return { kind: 'unscored' };
@@ -325,9 +334,9 @@ const revision = (start, c, fix) => ({ agent: 'creative-director',
 /** Takes up the reviews a stopped run already paid for: the maker
  * answers the last one first, or, when it already has, the next review
  * is a later one. */
-async function carryOn(w, order, base, c) {
+async function carryOn(w, base, c) {
   const none = { reviews: [], sentBack: false };
-  if (!c.doc || !cardPickOf(order)) return none;
+  if (!c.doc) return none;
   const had = reviewsOf(base.runsDir, c.doc.record.envelope.version,
     reviewPath(c.dir, ART, 1));
   if (had.reviews.length === 0) return none;
@@ -349,7 +358,7 @@ async function loop(w, order, life, base, deps, c) {
     (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
-  const had = await carryOn(w, order, base, c);
+  const had = await carryOn(w, base, c);
   if (had.sentBack) {
     next = revision(start, c, [pointerOf(c.reviews.length)]);
   }
@@ -390,8 +399,11 @@ async function loop(w, order, life, base, deps, c) {
       continue;
     }
     if (j.approved || up?.accept) return { runs, doc: c.doc };
-    if (up?.reject) return { runs, why: refusalOf(base, 'make-ruled-out: '
-      + 'the ruling on the open talk refuses this document', [up.reject]) };
+    if (up?.reject) {
+      fileRuledOut(c, base);
+      return { runs, why: refusalOf(base, 'make-ruled-out: the ruling on '
+        + 'the open talk refuses this document', [up.reject]) };
+    }
     const { kind, fix, whole } = j;
     if (kind === 'unscored') {
       return { runs, why: 'make-unscored: the review gave no `SCORE: '
@@ -402,10 +414,14 @@ async function loop(w, order, life, base, deps, c) {
       return { runs, why: refusalOf(base, 'make-lift-spent: the next '
         + 'review of this document is held, so nothing is filed', whole) };
     }
-    if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
-      `${ruled ? 'make-ruled-out' : 'make-out-of-step'}: ${ART} still fails `
-      + `after its ${kind} revision${REVISIONS[kind] > 1 ? 's' : ''}`
-      + `${ruled ? ' and the ruled one' : ''}, so nothing is filed`, whole) };
+    if (spent[kind] >= REVISIONS[kind]) {
+      if (ruled) fileRuledOut(c, base);
+      return { runs, why: refusalOf(base,
+        `${ruled ? 'make-ruled-out' : 'make-out-of-step'}: ${ART} still `
+        + `fails after its ${kind} revision${REVISIONS[kind] > 1 ? 's' : ''}`
+        + `${ruled ? ' and the ruled one' : ''}, so nothing is filed`,
+        whole) };
+    }
     spent[kind] += 1;
     next = revision(start, c, fix);
   }

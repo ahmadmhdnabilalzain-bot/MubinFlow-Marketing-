@@ -37,6 +37,8 @@ async function world() {
       calls.push("maker");
       return { words: seats.silent ? "" : "Mended.", drop: [] };
     },
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     store: async () => undefined };
   const records = sending(memoryRecords());
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",

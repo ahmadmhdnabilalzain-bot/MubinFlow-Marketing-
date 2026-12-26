@@ -27,11 +27,8 @@ async function word(o, seat, task) {
 
 const idOf = (s) => `rule-read:${s.draft.id}`;
 
-const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
-  id, channel: 'rule-read', opener: READER,
-  answerer: s.draft.by, about: s.about, save: o.save, handedOver: true,
-  material: () => s.draft.text,
-  read: async () => LATER, again: async () => LATER,
+/** The seats a ruling of this channel is made and confirmed by. */
+export const ruleSeats = (o) => ({
   rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${
       RULE_ASK}`, task: 'Two agents under you have not agreed after three '
@@ -39,8 +36,14 @@ const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
   have: async (who, t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${who} of a UAE marketing agency. ${HAVE_ASK}`,
     task: 'The ruling below is final. Confirm you have it and what you do.'
-      + `\n\n${said(t)}` })).text,
-  ...over });
+      + `\n\n${said(t)}` })).text });
+
+const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
+  id, channel: 'rule-read', opener: READER,
+  answerer: s.draft.by, about: s.about, save: o.save, handedOver: true,
+  material: () => s.draft.text,
+  read: async () => LATER, again: async () => LATER,
+  ...ruleSeats(o), ...over });
 
 const faultsOf = (r) => (r.findings.length ? r.findings
   : r.answers.filter((a) => a.breaks))
@@ -97,6 +100,14 @@ export async function hearRead(o, s, clear) {
     return clear || s.last.setAside ? confirmRead(o, s)
       : { settled: false, words: faultsOf(s.last) };
   } });
+}
+
+/** The rounds are over and the talk is not settled: the manager above
+ * both rules now, and each side confirms. */
+export async function closeRead(o, s) {
+  const t = s.talks.at(-1);
+  if (!t || !unsettled(t) || t.ruler) return;
+  await step(o, s, { spent: true }, t.id);
 }
 
 /** A ruling against the draft: the writer works once more under its

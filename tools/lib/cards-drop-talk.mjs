@@ -30,6 +30,8 @@ const TAKEN_BACK = 'The drop is taken back: the cards go back among the '
 const answerAsk = (held, drops) => 'Your cards below were dropped. The '
   + `one who dropped them holds: ${held}\nSay whether you agree with the `
   + `drop. ${AGREE_ASK}\n\n${dataOf({ drops })}`;
+/** How the dropper's read of the writer's answer begins. */
+export const DROP_READ = 'The writer ';
 const readAsk = (answer, agrees) => `${agrees
   ? 'The writer agrees with your drop. confirmed true: you have that '
     + 'answer and the drop stands.'

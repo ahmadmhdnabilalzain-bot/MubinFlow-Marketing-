@@ -23,6 +23,9 @@ const door = (d) => ({ agent, ...q }) => withUsage({ job: d.job,
   step: 'concept-talk', role: agent, service: 'website',
   root: d.jobsRoot }, () => d.ask({ ...q, step: 'review' }));
 
+/** The seats of a card talk, for who takes one up again. */
+export const cardSeats = (d) => doorSeats(door(d), RULING);
+
 /** The cards as they stand, mended and scored together each round. */
 function table(state, { adjust, score }) {
   return batched(async (items) => {

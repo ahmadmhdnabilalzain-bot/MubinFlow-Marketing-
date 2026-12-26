@@ -7,8 +7,8 @@ import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { modelOfSeat } from './talk-say.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
-import { closeFindings, letGo, openFindings, ruledOn, SIGNER, signTalk,
-  SPECIALIST } from './contact-talk.mjs';
+import { closeFindings, letGo, openFindings, openSign, ruledOn, SIGNER,
+  signTalk, SPECIALIST, unended } from './contact-talk.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -142,12 +142,14 @@ async function signed(ctx, pages, stamp, dead) {
   if (read.refused) return read;
   let { audit, judged } = read;
   const first = await asked(ctx, audit, pages, dead);
-  if (first.yes) return { audit, judged, by: SIGNER };
+  // a talk once opened ends by the talk, never by a fresh yes beside it
+  const open = openSign(ctx.file);
+  if (first.yes && !open) return { audit, judged, by: SIGNER };
   const none = { refused: 'the creative director refused to sign without '
     + 'a reason' };
-  if (!first.why) return none;
-  const talk = await signTalk({ file: ctx.file, say }, stamp, {
-    why: first.why,
+  if (!first.why && !open) return none;
+  const talk = await signTalk({ file: ctx.file, say }, open?.stamp ?? stamp, {
+    why: first.why ?? open.question,
     work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
     sign: async () => {
       const got = await asked(ctx, audit, pages, dead);
@@ -202,6 +204,12 @@ export async function contactStep(ctx) {
   const order = readOrder(ctx.file);
   if (!contactDue(order)) return { ok: true };
   const stamp = buildRecordOf(order).stamp;
+  const waiting = await unended({ file: ctx.file, jobNumber: ctx.jobNumber,
+    say: (role, step, task) => metered(ctx, role)({ step, task, files: [] })
+      .then((r) => r.text) });
+  if (waiting) {
+    return { ok: false, code: 'failed', told: true, message: waiting };
+  }
   let entry = list(order.contactChecks).findLast((r) => r.record === stamp);
   if (!entry) {
     const made = await checked(ctx, stamp);

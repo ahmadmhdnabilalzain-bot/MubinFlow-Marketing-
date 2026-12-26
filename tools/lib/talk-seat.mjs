@@ -3,6 +3,7 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
+import { waitingAt } from './waiting-work.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
@@ -64,12 +65,15 @@ const turn = (t, kind, text, more) => ({ by: t.asker, kind, text,
 
 /** The one who asked checks ruled work before its talk `t` closes, by
  * `ask(task)`: yes or no in its own words, filed on the talk; silent in
- * every asking is a no. */
-export async function askerCheck(t, ask, work, save) {
+ * every asking is a no. `by`: who takes it in the asker's place, where the
+ * asker wrote the work: nobody passes their own. */
+export async function askerCheck(t, ask, work, save, by = t.asker) {
   const v = await askUntil(t, t.asker,
     () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save);
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',
-    v?.words ?? SILENT, v?.settled ? {} : { refusal: true }));
+    v?.words ?? SILENT, { ...(v?.settled ? {}
+      : { refusal: true, ...(v ? {} : { silent: true }) }),
+    ...(by === t.asker ? {} : { by, takes: true }) }));
   return v?.settled === true;
 }
 
@@ -107,7 +111,8 @@ async function receipt(t, ask, save) {
   if (silentHeld(t)) return LATER;
   const v = await askUntil(t, t.asker, ask, verdict, save);
   if (v) return v;
-  t.turns.push(turn(t, 'event', SILENT, { refusal: true }));
+  t.turns.push(turn(t, 'event', SILENT, { refusal: true,
+    silent: true }));
   await save?.();
   return LATER;
 }
@@ -160,7 +165,10 @@ export function fileTalks(file) {
   if (!files.has(at) || !fs.existsSync(at)) {
     const kept = talksAt(at);
     const filed = () => (fs.existsSync(at) ? kept.talks : undefined);
-    files.set(at, { ...kept, filed });
+    // work made waits beside the talks, one file a kind
+    const beside = (kind) => waitingAt(at.replace(/(\.json)?$/,
+      `-${kind}-waiting.json`));
+    files.set(at, { ...kept, filed, beside });
   }
   return files.get(at);
 }

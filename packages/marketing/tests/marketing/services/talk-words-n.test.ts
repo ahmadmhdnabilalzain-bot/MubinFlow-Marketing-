@@ -14,7 +14,7 @@ import {
 } from "./intake-chat-kit";
 
 const AT = "2026-12-26T09:00:00.000Z";
-const at = { client: CLIENT, order: "ord-1", at: AT };
+const at = { client: CLIENT, order: "ord-1", at: AT, work: {} };
 
 async function refused() {
   const r = await m2aRig();

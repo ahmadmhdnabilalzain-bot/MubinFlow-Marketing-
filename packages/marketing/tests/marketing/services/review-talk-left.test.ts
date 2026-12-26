@@ -28,7 +28,7 @@ describe("an intake the client left", () => {
     const left = await job("ord-1");
     const other = await job("ord-2");
     await marketingIntakeJudged(store, { client: CLIENT, order: "ord-1",
-      enough: false, gaps: ["no audience"], at: AT });
+      enough: false, gaps: ["no audience"], work: {}, at: AT });
     expect(await marketingTalksTakeUp(store, CLIENT, LATER)).toBe(0);
     expect(await marketingTalkHold(store, CLIENT, other)).toBeNull();
     expect(await marketingTalkHold(store, CLIENT, left))

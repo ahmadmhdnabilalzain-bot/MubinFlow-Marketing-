@@ -241,7 +241,7 @@ export async function main(argv) {
   if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
     : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
-  if (v.talk && (waits(v.talk) || held(v.talk))) holdRuled(a, v.talk);
+  if (v.talk) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 

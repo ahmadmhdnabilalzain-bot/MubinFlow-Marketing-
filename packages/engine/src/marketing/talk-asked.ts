@@ -4,7 +4,7 @@ import type { MarketingTalk } from "./talks";
 import { marketingSaid } from "./talk-verdict";
 
 export type MarketingTalkTurn = NonNullable<MarketingTalk["turns"]>[number]
-  & { released?: boolean; refusal?: boolean };
+  & { released?: boolean; refusal?: boolean; reasked?: boolean };
 type Keep = (t: MarketingTalk) => void | Promise<void>;
 
 const ASKS = 3;
@@ -18,10 +18,11 @@ export function marketingTalkSince(t: MarketingTalk): MarketingTalkTurn[] {
 
 const SPOKEN = ["answer", "ruling", "confirm", "again"];
 
-/** A hold that stands: one for silence is lifted by waking that seat. */
+/** A hold that stands: one for silence is lifted by asking again, and a
+ * no never is. */
 export const marketingTalkStuck = (t: MarketingTalk): boolean =>
-  marketingTalkSince(t).some((x, i, all) => x.refusal && !(x.silent
-    && all.slice(i + 1).some((y) => y.reasked && y.by === x.by)));
+  marketingTalkSince(t).some((x, i, all) => x.refusal
+    && !(x.silent && all.slice(i + 1).some((y) => y.reasked)));
 
 /** Whether `by` may still be asked for `mark`: three times, and once
  * after a wake, until it next speaks. */
@@ -46,9 +47,9 @@ export function marketingTalkNote(t: MarketingTalk, by: string,
 
 /** `t` held until a person releases it, for `words`. */
 export const marketingTalkHold = (t: MarketingTalk, by: string,
-  words: string, at: string,
-  more: { silent?: boolean } = {}): MarketingTalk =>
-  marketingTalkNote(t, by, words, at, { refusal: true, ...more });
+  words: string, at: string, silent = false): MarketingTalk =>
+  marketingTalkNote(t, by, words, at,
+    { refusal: true, ...(silent && { silent }) });
 
 /** `by` asked for `what` until `ok`; `got` is null once its asks are
  * used up. */

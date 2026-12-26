@@ -26,6 +26,7 @@ const RULING = ' stands true: the picture is used; stands false: the '
 export const talkId = (step) => `${step}/picture`;
 export const talksOf = (order, step) => talksUnder(order.talks,
   talkId(step));
+import { unfinished } from './talk-unfinished.mjs';
 
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file) {
@@ -92,6 +93,22 @@ export async function reviewTalk(ctx, { version, ok, points }) {
     read: async (t) => (ok && !said ? seats.reread(t)
       : { settled: ok, words: said }),
     again: laterAnswer(version, drawn), ...seats });
+}
+
+/** A ruled talk a side has not confirmed: the missing yes is asked in its
+ * time and its held row filed. Why it still holds the step, else null. */
+export async function unended(ctx, id) {
+  const { file, step, jobNumber } = ctx;
+  const store = onOrder(file);
+  try {
+    await unfinished({ talks: store.talks, save: store.save, file,
+      order: jobNumber, matter: step, of: (t) => t.id === id,
+      ...doorSeats(door(ctx, readOrder(file)), RULING) });
+    return null;
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return e.message;
+  }
 }
 
 const COMPOSED_ASK = (points) => 'You asked for changes to a picture:\n'

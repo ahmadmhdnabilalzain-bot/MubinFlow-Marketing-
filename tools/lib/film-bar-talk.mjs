@@ -7,10 +7,12 @@
 import { heldError } from './held-row.mjs';
 import { TAKES, tellHeld } from './people-takes.mjs';
 import { EDITOR, remade, takesOf } from './film-remake.mjs';
+import path from 'node:path';
 import { LATER, settle, talkProblems } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
 import { fileWork } from './ruling-case.mjs';
 import { askerCheck, bossTalk, nextTalkId } from './talk-seat.mjs';
+import { rowGoneIn } from './held-file.mjs';
 
 export const OPENER = 'creative-director';
 
@@ -113,7 +115,7 @@ export async function barTalk(a) {
   const over = last?.state === 'confirmed' && last.ruler
     && last.stands !== false;
   const talk = over ? last : await settle(record.talks,
-    spec(a, nextTalkId(record.talks, 'film-bar')));
+    spec(a, nextTalkId(record.talks, `film-bar/${a.id}`)));
   if (a.changed) return { remake: true };
   const ruling = rulingOf(talk);
   // a ruled talk one side never confirmed holds the film, whatever it ruled
@@ -138,6 +140,7 @@ export async function barTalk(a) {
   const unsure = ruling && talk.stands === false && !talk.acted;
   // a talk left open holds as well, ruled or not
   const open = talkProblems([talk])[0];
-  return fault() || unsure || open
-    ? { hold: holdRow(a, ruling, open) } : {};
+  if (fault() || unsure || open) return { hold: holdRow(a, ruling, open) };
+  rowGoneIn(path.join(a.dir, 'people'), `film-bar/${a.id}`);
+  return {};
 }

@@ -80,6 +80,7 @@ async function choose(order, cards, sheet, d, prior) {
     costUsd: fresh.costUsd };
   const rank = await rankCards(order, fresh.stands, sheet.text, d, prior);
   return { ...fresh, ranked: rank.kept, below: rank.below,
+    unscored: rank.unscored,
     costUsd: fresh.costUsd + rank.costUsd };
 }
 
@@ -195,13 +196,16 @@ export function finish(order, rec, ch, cards) {
       filled: fillCard(words, t) };
   });
   const open = talkProblems(rec.talks);
-  const held = kept.length < SHOW || open.length > 0;
-  const why = [...open, ...rec.seats.filter((s) => s.error)
+  const blank = (ch.unscored ?? []).map((id) => `${id}: the ranker did not `
+    + 'score it');
+  const held = kept.length < SHOW || open.length > 0 || blank.length > 0;
+  const why = [...open, ...blank, ...rec.seats.filter((s) => s.error)
     .map((s) => `writer ${
       s.lens} (round ${s.round}): ${s.error}`),
   ...[...rec.gateDropped, ...rec.readerDropped, ...rec.judgeDropped]
     .map((x) => `${x.id}: ${x.faults[0]}`)];
   return { ...rec, status: held ? 'held' : 'ready',
+    ...(blank.length ? { unscored: ch.unscored } : {}),
     reasons: held ? [`${kept.length} of ${cards.length} cards survived; `
       + `${SHOW} are needed; no set is shown; after two remakes this is a `
       + 'matter for the team', ...why] : [],

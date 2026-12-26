@@ -40,7 +40,7 @@ describe("a later refusal", () => {
     const maker = { ports: r.ports, run: { client: CLIENT,
       agent: "generation-specialist", task: { period: "2026-12-01-31d",
         id: "00000000-0000-4000-8000-0000000000b2" } } } as never;
-    await marketingAttemptAnswered(maker, a, "I warmed the light.");
+    await marketingAttemptAnswered(maker, a, "I warmed the light.", []);
     await marketingAttemptVerdict(env, a, null, "It is warm now.");
     const ended = (await all(r, "attempt-judge"))[0];
     expect(ended?.state).toBe("confirmed");

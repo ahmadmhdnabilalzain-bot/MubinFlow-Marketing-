@@ -165,10 +165,10 @@ const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
     brief(t, x, `Answer it. ${FULL}`)),
   rule: (x) => colleague(t, x.ruler, brief(t, x, 'You are above both: '
     + `rule on it. ${RULE_ASK}`)),
-  act: newWords(list, talk.id, talk.answer,
-    (task, x) => colleague(t, x.to, brief(t, x, task)),
-    async (task) => (await turn(t, task)).text,
-    () => { t.talks.set(talk.id, list[0]); keep(t, list[0]); }),
+  act: newWords({ first: talk.answer,
+    ask: (task, x) => colleague(t, x.to, brief(t, x, task)),
+    check: async (task) => (await turn(t, task)).text,
+    save: () => { t.talks.set(talk.id, list[0]); keep(t, list[0]); } }),
   have: async (who, x) => (who === t.seat.id
     ? (await turn(t, `Talk ${x.id} was ruled on: ${x.answer}\n`
       + HAVE_ASK)).text

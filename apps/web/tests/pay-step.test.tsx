@@ -9,6 +9,7 @@ import en from "../src/messages/en.json";
 
 let lang: "en" | "ar" = "en";
 vi.mock("next-intl/server", () => ({
+  getLocale: async () => lang,
   getTranslations: async (ns: string) => {
     const m = ns.split(".").reduce((o, k) => o[k],
       (lang === "en" ? en : ar) as any) as Record<string, string>;
@@ -44,7 +45,7 @@ describe("the payment step", () => {
       expect(waiting, code).toContain(owed.includes(code)
         ? (l === "en" ? en : ar).signup.checkoutHeld.listNotComplete
         : m[code as "payments-off"]);
-      expect(waiting, code).toContain(m.waits);
+      expect(waiting, code).toContain("Work starts as soon as you pay.");
       expect(waiting, code).toContain(`data-code="${code}"`);
     }
   });

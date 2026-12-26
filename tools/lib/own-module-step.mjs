@@ -11,6 +11,8 @@ import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
   talksAt, upSeats }
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
+import { bound, closedOn, modulesWaiting, owedModules, putBack }
+  from './module-waiting.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -109,6 +111,7 @@ async function remade(run, need, faults) {
       continue;
     }
     inject(file, m.id, m.js);
+    run.waiting.keep(m);
     last = await deps.interact(file, { ...plan, needsModule: [] }, { root });
     if (!last.length) return m;
   }
@@ -151,6 +154,7 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
       && !await checked(run, t, box.now, order, save)) {
       throw new Error(t.turns.at(-1).text);
     }
+    box.read = box.now.code;
     return words;
   }, { free: true });
 
@@ -162,6 +166,7 @@ async function moduleTalk(run, first, kept) {
   const look = async () => {
     const seen = await reviewFaults(ctx, deps, box.now, models);
     faults = seen.faults.map((f) => `interaction: ${f}`);
+    box.read = box.now.code;
     // the talk holds the reviewer's own reply, never a line of ours
     return { settled: !faults.length, words: seen.reply };
   };
@@ -180,13 +185,15 @@ async function moduleTalk(run, first, kept) {
         event: 'The module was written again and passes the page check.' };
     },
     up };
-  try {
-    return { talk: await judgeTalk(kept.talks, spec), made: box.now };
-  } catch (e) {
-    const talk = latestTalk(kept.talks, spec.base);
-    if (!e.faults) return held(talk, box, e);
-    return spent(run, kept, { base: spec.base, up, box, why: e.message });
-  }
+  return bound(kept, spec.base, () => box.read, async () => {
+    try {
+      return { talk: await judgeTalk(kept.talks, spec), made: box.now };
+    } catch (e) {
+      const talk = latestTalk(kept.talks, spec.base);
+      if (!e.faults) return held(talk, box, e);
+      return spent(run, kept, { base: spec.base, up, box, why: e.message });
+    }
+  });
 }
 
 /** A ruled module that was not met stays held; any other stop is thrown. */
@@ -200,6 +207,7 @@ function held(talk, box, e) {
 async function spent(run, kept, { base, up, box, why }) {
   inject(run.file, box.now.id, box.now.js);
   const { id } = latestTalk(kept.talks, base);
+  box.read = box.now.code; // the manager rules on this version
   try {
     const talk = await raiseNow(kept.talks, id, { save: kept.save,
       up: { ...up, material: () => box.now.js },
@@ -215,14 +223,19 @@ async function reviewedAll(run, made) {
   const kept = talksAt(talkFileOf(run.ctx, run.file));
   const passed = [];
   for (const first of made) {
+    const had = closedOn(kept.talks,
+      `${run.ctx.jobNumber}/module/${first.id}`, first.code);
+    if (had?.dropped) return droppedBy(first);
+    if (had) {
+      passed.push(first);
+      continue;
+    }
     const got = await moduleTalk(run, first, kept);
     const open = talkProblems([got.talk]);
     if (open.length) return open.map((f) => `interaction: ${f}`);
     // other code since a ruling against it: the module goes on
     if (ruledStop(got.talk)) {
-      if (!ruledMet(got.talk)) {
-        return [`interaction: the ruling drops the module ${first.id}`];
-      }
+      if (!ruledMet(got.talk)) return droppedBy(first);
     }
     passed.push(got.made);
   }
@@ -231,7 +244,14 @@ async function reviewedAll(run, made) {
       .toISOString().slice(0, 10), order: 'a website order', bytes: m.js
       .length }, m.code, run.deps.catalogueRoot);
   }
+  // the same code is never written or reviewed again
+  run.waiting.put(passed.map((m) => ({ ...m, edited: false, filed: true })));
   return [];
+}
+
+/** The ruling ends the module; it stays kept, so a later run writes none. */
+function droppedBy(first) {
+  return [`interaction: the ruling drops the module ${first.id}`];
 }
 
 /** The live check with the written modules in the page. `deps.interact`
@@ -241,16 +261,38 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
   if (reviewHeld(cfg)) return ['interaction: a module needs its review and '
     + 'the review is held (4ts)'];
   const models = loopModels(cfg);
-  let last = [];
-  let made = [];
-  for (let n = 1; n <= TRIES; n += 1) {
-    ({ faults: last, made } = await attempt(ctx, deps, plan, file, root,
-      last, models));
-    if (!last.length) break;
+  const owed = () => owedModules(talkFileOf(ctx, file), ctx, file,
+    upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
+      step: 'website-interaction-module', door: deps.ask ?? claudeAsk })));
+  try {
+    await owed();
+  } catch (e) {
+    if (!e.held) throw e;
+    return [`interaction: ${e.message}`];
+  }
+  const faults = await madeAndReviewed({ ctx, deps, plan, file, root,
+    models });
+  // a talk left held files its row on the run that leaves it
+  await owed().catch((e) => { if (!e.held) throw e; });
+  return faults;
+}
+
+/** The modules written, or those waiting, then each one's talk. */
+async function madeAndReviewed(at) {
+  const { ctx, deps, plan, file, root, models } = at;
+  const waiting = modulesWaiting(talkFileOf(ctx, file), plan);
+  let { made, faults: last } = await putBack(at, waiting,
+    talksAt(talkFileOf(ctx, file)).talks);
+  for (let n = 1; !made && n <= TRIES; n += 1) {
+    const got = await attempt(ctx, deps, plan, file, root, last, models);
+    last = got.faults;
+    if (!last.length) made = got.made;
   }
   if (last.length) return last;
+  waiting.put(made);
+  const run = { ...at, waiting };
   try {
-    return await reviewedAll({ ctx, deps, plan, file, root, models }, made);
+    return await reviewedAll(run, made);
   } catch (e) {
     if (!e.faults) throw e;
     return e.faults;

@@ -138,9 +138,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       .catch(asError);
     if (j instanceof Error) return { error: j.message };
     const r: MarketingIntakeReview = { enough: j.enough,
-      gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean)
-        .slice(0, 3), later: (v.later ?? []).map((g) =>
-        marketingChatClean(g)).filter(Boolean).slice(0, 20),
+      gaps: v.gaps.map((g) => marketingChatClean(g)).filter(Boolean),
+      later: (v.later ?? []).map((g) => marketingChatClean(g))
+        .filter(Boolean),
       by: "account-manager",
       briefVersion: st.briefVersion,
       scenario: marketingChatScenario(st) ?? "new", at };

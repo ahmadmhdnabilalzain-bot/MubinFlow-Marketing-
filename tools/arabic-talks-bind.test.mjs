@@ -28,7 +28,8 @@ const gateRun = (o) => {
     heldBecause: o.approved ? undefined : 'licence line',
     lines: lines.map((l) => ({ ...l, ar: `${l.ar} .` })) });
   const dir = tmp();
-  return writerGate(gate, () => ({ writer: 'copywriter', dir, say }))(
+  return writerGate(gate, () => ({ writer: 'copywriter', dir, say,
+    piece: 'p' }))(
     [{ id: 'h1', en: 'Offer', ar: 'عرض' }]);
 };
 
