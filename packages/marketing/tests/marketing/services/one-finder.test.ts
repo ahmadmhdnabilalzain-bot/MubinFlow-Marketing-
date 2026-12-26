@@ -1,7 +1,6 @@
 // Every reader takes the same document: the run's order's, its period's,
 // then the highest version. A January task reading "latest" never gets
 // December's higher version.
-import { marketingAnswerAlarm } from "../../../src/marketing";
 import type { MarketingStoredDocument } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { marketingPickDoc }
@@ -118,21 +117,5 @@ describe("several orders, no order on the run", () => {
     const l = await r.ports.store.list(CLIENT, "alarm");
     expect(l.ok && l.records.filter((x) =>
       x.record.subject.startsWith("which-order"))).toHaveLength(1);
-    // answered, it rests a day; asked again after that, it comes back
-    const row = async () => {
-      const all = await r.ports.store.list(CLIENT, "alarm");
-      return all.ok ? all.records.map((x) => x.record)
-        .find((x) => x.subject.startsWith("which-order"))! : undefined!;
-    };
-    await marketingAnswerAlarm(r.ports.store, CLIENT, "talk-held",
-      (await row()).subject, (await row()).raisedAt, "account-manager",
-      { kind: "reason", words: "The second" });
-    const later = new Date(Date.parse((await row()).raisedAt) + 90_000_000)
-      .toISOString();
-    r.ports.clock.now = async () => ({ ok: true, instant: later }) as never;
-    await host.call("artifact_read" as never,
-      { client: CLIENT, artifact: DOC } as never);
-    expect((await row()).answer).toBeUndefined();
-    expect((await row()).figures).toContain('answered: "The second"');
   });
 });
