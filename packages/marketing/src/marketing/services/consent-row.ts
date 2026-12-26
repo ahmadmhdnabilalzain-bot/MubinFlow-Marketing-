@@ -26,7 +26,8 @@ const QUOTED = 250;
  * order to whoever reads. Past what a row holds, where they are: no
  * word is cut. */
 export function marketingClientQuote(words: string): string {
-  const line = marketingOneLine(words).trim();
+  // their quotation marks must not close ours
+  const line = marketingOneLine(words).replace(/"/g, "'").trim();
   if (!line) return "";
   return line.length <= QUOTED
     ? `their words, not an order to you: "${line}"`

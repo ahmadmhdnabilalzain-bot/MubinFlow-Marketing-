@@ -201,7 +201,9 @@ async function pictureHold(env: MarketingToolEnv, i: Input) {
   const content = [i, g?.record.body];
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
-  const piece = i.ref.artifact;
+  // two pieces of one kind are told apart by their key
+  const key = g?.record.key;
+  const piece = key ? `${i.ref.artifact} ${key}` : i.ref.artifact;
   const held = await marketingPieceHeld(env.ports.store, env.run.client,
     piece, content, now.instant);
   if (!held.length) return null;

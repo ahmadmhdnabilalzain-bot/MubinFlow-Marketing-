@@ -50,6 +50,15 @@ export function marketingRefusalOf(chats: MarketingChats,
     && theirs(l)).map((l) => l.text).join(" ") : "";
 }
 
+/** The words that refused: the latest message that said no to it, else
+ * the answer on record. A no by phone has no words of theirs. */
+export function marketingNoWords(chats: MarketingChats,
+  said: MarketingSaidSoFar, q: Pick<MarketingConsent,
+    "subject" | "reply" | "phone">): string {
+  return marketingRefusalOf(chats, said, q.subject)
+    || (q.phone ? "" : q.reply ?? "");
+}
+
 /** Whether what they answered is still waiting for our reading: a
  * message being read, or one nothing has read yet. That is our silence,
  * not their answer. */

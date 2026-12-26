@@ -9,7 +9,7 @@ import {
 import { marketingConsentSettle } from "./consent-record";
 import { marketingClientQuote } from "./consent-row";
 import {
-  marketingAgainst, marketingAnswerPending, marketingRefusalOf,
+  marketingAgainst, marketingAnswerPending, marketingNoWords, marketingRefusalOf,
   MARKETING_ASKING,
   MARKETING_STANDING,
   type MarketingSaidSoFar,
@@ -60,8 +60,8 @@ function verdict(all: readonly MarketingConsent[],
     if (latest.answer !== "yes") {
       const is = marketingAnswerPending(latest, chats, said)
         ? "unclear, still being read" : latest.answer;
-      const theirs = latest.answer === "no"
-        ? marketingClientQuote(latest.reply ?? "") : "";
+      const theirs = latest.answer === "no" ? marketingClientQuote(
+        marketingNoWords(chats, said, latest)) : "";
       return no(`the client's answer is ${is}${theirs
         ? ` (${theirs})` : ""}`, latest.answer === "no");
     }

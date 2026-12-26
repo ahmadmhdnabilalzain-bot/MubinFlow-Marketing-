@@ -51,7 +51,8 @@ async function made(said: string) {
   const answer = await host.call("release_request", UPDATE) as
     { ok: boolean; message: string };
   const rows = await r.ports.store.list(CLIENT, "alarm");
-  return { named, answer, rows: rows.ok ? rows.records.length : 0 };
+  const figures = rows.ok ? rows.records.map((x) => x.record.figures) : [];
+  return { named, answer, rows: figures.length, figures };
 }
 
 describe("release of made work", () => {
@@ -62,6 +63,12 @@ describe("release of made work", () => {
     expect(x.answer.message).toMatch(/shop-front/);
     expect(x.rows).toBe(1);
   });
+
+  it("names the piece by its key, so another's row is its own",
+    async () => {
+      const x = await made("no, take it down");
+      expect(x.figures[0]).toMatch(/^client-update 2026-W49 is held/);
+    });
 
   it("does not hold it on the client's yes", async () => {
     const x = await made("yes please");

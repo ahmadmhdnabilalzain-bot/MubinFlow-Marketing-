@@ -3,7 +3,9 @@
 // account manager gets one row that names it. No file is erased.
 import { marketingUsableMaterial } from "./consent-material";
 import { marketingPrint } from "./consent-record";
+import { marketingClientChats } from "./consent-chats";
 import { marketingClientQuote } from "./consent-row";
+import { marketingNoWords } from "./consent-state";
 import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore } from "../ports";
 
@@ -45,7 +47,12 @@ export async function marketingRefusedWords(store: MarketingStore,
   const no = all.records.map((x) => x.record).filter((r) =>
     r.answer === "no" && names.includes(r.took?.[0] ?? r.subject))
     .sort((a, b) => a.askedAt.localeCompare(b.askedAt)).at(-1);
-  return marketingClientQuote(no?.reply ?? "");
+  if (!no) return "";
+  const said = await store.list(client, "consent-said");
+  if (!said.ok) throw new Error(said.message);
+  return marketingClientQuote(marketingNoWords(
+    await marketingClientChats(store, client),
+    said.records.map((x) => x.record), no));
 }
 
 /** A new piece without the refused picture: its row is done. */
