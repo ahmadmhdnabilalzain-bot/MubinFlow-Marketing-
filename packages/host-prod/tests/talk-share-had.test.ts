@@ -1,6 +1,7 @@
 // A ruling in the read-back page and in the search change set: only
 // {"confirmed": true, words} closes it. A "no" is on file in the seat's
 // words and holds the work; the seat is asked again when it is taken up.
+import { HAVE_FORM } from "@payroll/marketing-worker-service";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -10,6 +11,7 @@ import { newSearchOrder, tickSearchOrder, type SearchOrder }
 import { describe, expect, it } from "vitest";
 import { checkedPage } from "../src/read-back-talk";
 import { searchDoors, type Ask } from "../src/search-doors";
+import { signed } from "./signed-store";
 
 const AT = () => "2026-12-25T08:00:00.000Z";
 const NO = '{"confirmed":false,"words":"I cannot work by this."}';
@@ -21,7 +23,7 @@ const seats = (had: string[], rules: boolean[] = []) => {
   const calls = { all: 0 };
   const ask: Ask = async (a) => {
     calls.all += 1;
-    if (a.system.startsWith("Say in one line")) return had.shift() ?? YES;
+    if (a.system === HAVE_FORM) return had.shift() ?? YES;
     if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
       return `{"send":${rules.shift() ?? true},"words":"So.","drop":[],`
         + `"stands":true}`;
@@ -49,6 +51,7 @@ const page = (ask: Ask, talks: MarketingTalk[]) => {
   // as the host does: the page is kept, and a later run is given it
   return () => checkedPage({ client: "c1", order: "O-1",
     facts: {} as never, corrections: [], talks, draft,
+    said: async () => "please",
     keep: async (p?: unknown) => void (draft = p ?? draft) } as never,
   { write: ask, check: ask }, AT);
 };
@@ -84,7 +87,7 @@ describe("a no to a ruling is filed, and the manager answers it", () => {
   it("search change set: held after its rounds, then no call", async () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), "tp-h-"));
     const { ask, calls } = never();
-    const ports = searchDoors({ ask, out });
+    const ports = searchDoors({ ask, store: signed, out });
     const o: SearchOrder = newSearchOrder("S-1", "c1",
       "https://client.example/", false, undefined, ["en", "ar"]);
     o.done = ["brief", "readback", "payment", "audit-technical",

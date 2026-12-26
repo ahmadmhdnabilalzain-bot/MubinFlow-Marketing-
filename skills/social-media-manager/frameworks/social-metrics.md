@@ -30,8 +30,6 @@ job is not on the list, name the decision the number will change.
   them offline and apart.
 - Recruiting: cost per qualified applicant (one who passes the
   screen); guardrails: answer inside 48 hours, applicants per post.
-- App installs: cost per install with the window stated; guardrail: a
-  later-use measure from the app pack's reading, not the install.
 - Enquiries or sales: cost per qualified enquiry or order; guardrail:
   the rate at which they close.
 - Filling seats or places (a class, an event): cost per booked seat

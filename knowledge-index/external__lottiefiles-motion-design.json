@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"0d99fc3384",
+   "hash":"h0d99fc3384",
    "tags":[
    "service","hosted","line","file","note","skills","bracketed",
    "published"
@@ -15,7 +15,7 @@
   ]},
   {"file":
    "SKILL.md",
-   "hash":"1cb2215d26",
+   "hash":"h1cb2215d26",
    "tags":[
    "reference","motion","director","easing","duration","patterns",
    "animations","scale"
@@ -47,7 +47,7 @@
  {"dir":"director","files":[
   {"file":
    "choreography.md",
-   "hash":"be16407968",
+   "hash":"hbe16407968",
    "tags":[
    "elements","motion","hero","stagger","direction","fade","speed",
    "starts"
@@ -70,7 +70,7 @@
   ]},
   {"file":
    "context-adaptation.md",
-   "hash":"836192ed0c",
+   "hash":"h836192ed0c",
    "tags":[
    "motion","opacity","width","stagger","types","animation","avoid",
    "duration"
@@ -88,7 +88,7 @@
   ]},
   {"file":
    "core-philosophy.md",
-   "hash":"8087191dd3",
+   "hash":"h8087191dd3",
    "tags":[
    "motion","ambient","pillars","secondary","action","curves","direct",
    "easing"
@@ -104,7 +104,7 @@
   ]},
   {"file":
    "decision-framework.md",
-   "hash":"12ae17d589",
+   "hash":"h12ae17d589",
    "tags":[
    "motion","level","purpose","scale","ambient","attention","decision",
    "dramatic"
@@ -124,7 +124,7 @@
   ]},
   {"file":
    "disney-principles.md",
-   "hash":"d67db28962",
+   "hash":"hd67db28962",
    "tags":[
    "timing","action","slow","appeal","elements","exaggeration","pose",
    "primary"
@@ -146,7 +146,7 @@
   ]},
   {"file":
    "emotion-mapping.md",
-   "hash":"91a4a65647",
+   "hash":"h91a4a65647",
    "tags":[
    "calm","confidence","curved","color","emotion","path","smooth",
    "transitions"
@@ -161,7 +161,7 @@
   ]},
   {"file":
    "motion-personality.md",
-   "hash":"0a00efebcf",
+   "hash":"h0a00efebcf",
    "tags":[
    "corporate","playful","energetic","premium","duration","easing",
    "overshoot","signature"
@@ -181,7 +181,7 @@
   ]},
   {"file":
    "narrative-structure.md",
-   "hash":"2fa8ad54fa",
+   "hash":"h2fa8ad54fa",
    "tags":[
    "action","primary","settle","settling","skip","anticipation",
    "direction","gathering"
@@ -201,7 +201,7 @@
  {"dir":"patterns","files":[
   {"file":
    "ambient-continuous.md",
-   "hash":"af48a34ad0",
+   "hash":"haf48a34ad0",
    "tags":[
    "element","opacity","ambient","background","cycle","gradient",
    "floating","layered"
@@ -221,7 +221,7 @@
   ]},
   {"file":
    "entrance-exit.md",
-   "hash":"2dafc3ee2e",
+   "hash":"h2dafc3ee2e",
    "tags":[
    "opacity","exit","entrance","scale","best","ease-in","ease-out",
    "direct"
@@ -246,7 +246,7 @@
   ]},
   {"file":
    "multi-element.md",
-   "hash":"c6e82b6bf0",
+   "hash":"hc6e82b6bf0",
    "tags":[
    "stagger","fade","content","ease-out","hero","ambient","delay","drop"
   ],"sections":[
@@ -270,7 +270,7 @@
   ]},
   {"file":
    "state-feedback.md",
-   "hash":"c9f171b466",
+   "hash":"hc9f171b466",
    "tags":[
    "scale","optional","overshoot","color","error","delay","ease-in-out",
    "opacity"
@@ -303,7 +303,7 @@
  {"dir":"reference","files":[
   {"file":
    "property-selection.md",
-   "hash":"7ce1478321",
+   "hash":"h7ce1478321",
    "tags":[
    "scale","position","opacity","color","rotation","meaning","property",
    "selection"
@@ -320,7 +320,7 @@
   ]},
   {"file":
    "quality-checklist.md",
-   "hash":"8bcf320fe1",
+   "hash":"h8bcf320fe1",
    "tags":[
    "elements","quality","animated","duration","missing","layers","motion",
    "same"
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "timing-easing-tables.md",
-   "hash":"25d21d285d",
+   "hash":"h25d21d285d",
    "tags":[
    "exit","standard","duration","easing","damping","dramatic","enter",
    "entrance"
@@ -358,7 +358,7 @@
   ]},
   {"file":
    "troubleshooting.md",
-   "hash":"3ea495e252",
+   "hash":"h3ea495e252",
    "tags":[
    "easing","duration","elements","feels","consistent","ease-out",
    "motion","overshoot"

@@ -21,8 +21,12 @@ describe("review-hscroll: a link already in view", () => {
     await p.waitForFunction(() =>
       document.getElementById("s")!.style.blockSize !== "");
     await p.evaluate("scrollTo(0, 150)");
-    await p.waitForTimeout(100);
-    await p.click("#a1", { position: { x: 5, y: 5 } });
+    // the track is placed a frame after the scroll: wait for that
+    await p.waitForFunction(() => /translate3d\(-[1-9]/.test(
+      document.getElementById("t")!.style.transform));
+    // the mouse itself: a locator's click scrolls the page to retry
+    const at = (await p.locator("#a1").boundingBox())!;
+    await p.mouse.click(at.x + 5, at.y + 5);
     await p.waitForTimeout(100);
     expect(await p.evaluate("[scrollY, document.activeElement.id]"))
       .toEqual([150, "a1"]);

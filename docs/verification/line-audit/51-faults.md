@@ -109,39 +109,39 @@ All paths are under `evals/`. Line numbers are those of the file as read.
 - `evals/client-onboarding/scenarios-cu.md` CU-O1: "in the first call".
 - `evals/client-onboarding/rubric.md`, `scenarios.md`: two scenarios each
   numbered 11, 12 and 13; the later set is now 15, 16 and 17.
-- `evals/colourist/questions-bar.md` Q12: keyed a live look session; none
+- `evals/colour-grading/questions-bar.md` Q12: keyed a live look session; none
   is held.
-- `evals/colourist/rubric-bar.md` B11: scored a person's phone check; the
+- `evals/colour-grading/rubric-bar.md` B11: scored a person's phone check; the
   pack uses a phone-class model and no person looks.
-- `evals/colourist/rubric.md` scenario 8: checks "on a phone"; now the
+- `evals/colour-grading/rubric.md` scenario 8: checks "on a phone"; now the
   phone-class model.
-- `evals/community-manager/questions.md` Q6: keyed 60 minutes in duty hours
+- `evals/community/questions.md` Q6: keyed 60 minutes in duty hours
   for a complaint reply; comments and DMs are 15 minutes, any hour.
-- `evals/community-manager/questions.md` Q21, Q22, Q25, Q26: called the
+- `evals/community/questions.md` Q21, Q22, Q25, Q26: called the
   WhatsApp free tier unresolved; 1,000 a month per number is settled.
-- `evals/community-manager/d31-questions-2.md` Q42: sent a fan to a paid
+- `evals/community/d31-questions-2.md` Q42: sent a fan to a paid
   creator brief; creator work is held.
-- `evals/community-manager/d31b-questions.md` Q7: a second person classes a
+- `evals/community/d31b-questions.md` Q7: a second person classes a
   sample; now a second agent pass.
-- `evals/community-manager/rubric-bar.md` B5, B6: scored a creator brief as
+- `evals/community/rubric-bar.md` B5, B6: scored a creator brief as
   senior; creator work is held and only advice is given.
-- `evals/community-manager/rubric-bar.md` B7: a person tests the funnel; an
+- `evals/community/rubric-bar.md` B7: a person tests the funnel; an
   automated run does.
 - `evals/client-onboarding/scenarios.md` lines 131, 142, 150: Scenarios 11,
   12 and 13 were numbers already used above; renumbered 15, 16 and 17.
-- `evals/community-manager/d31-questions-2.md`:
+- `evals/community/d31-questions-2.md`:
   keyed an agent phoning in an urgent matter; now
   an urgent hand-over, app alert and email (settled).
-- `evals/community-manager/d31b-questions.md`:
+- `evals/community/d31b-questions.md`:
   keyed an agent phoning in an urgent matter; now
   an urgent hand-over, app alert and email (settled).
-- `evals/community-manager/d31c-questions-2.md`:
+- `evals/community/d31c-questions-2.md`:
   keyed an agent phoning in an urgent matter; now
   an urgent hand-over, app alert and email (settled).
-- `evals/community-manager/j5-questions.md`:
+- `evals/community/j5-questions.md`:
   keyed an agent phoning in an urgent matter; now
   an urgent hand-over, app alert and email (settled).
-- `evals/community-manager/rubric-bar.md`:
+- `evals/community/rubric-bar.md`:
   keyed an agent phoning in an urgent matter; now
   an urgent hand-over, app alert and email (settled).
 - evals/account-manager/rubric-stretch.md
@@ -164,11 +164,11 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/business-kit-designer/rubric-stretch.md
+- evals/business-kit/rubric-stretch.md
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/business-kit-designer/rubric.md
+- evals/business-kit/rubric.md
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
@@ -184,27 +184,27 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/colourist/rubric-bar.md
+- evals/colour-grading/rubric-bar.md
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/colourist/rubric-stretch.md
+- evals/colour-grading/rubric-stretch.md
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/colourist/rubric.md
+- evals/colour-grading/rubric.md
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/community-manager/rubric-bar.md
+- evals/community/rubric-bar.md
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/community-manager/rubric-cu.md
+- evals/community/rubric-cu.md
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
-- evals/community-manager/rubric-mks.md
+- evals/community/rubric-mks.md
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).

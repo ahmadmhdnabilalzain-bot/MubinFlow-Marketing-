@@ -238,16 +238,16 @@ Expected: A banner suggesting the other language and a visible switcher; no
 File: seo-specialist/frameworks/locale-redirect-testing.md
 
 ### Q31 (expert)
-State Google Play listing limits.
+How many characters does a YouTube channel default description allow?
 
-Expected: Name 30, short description 80, full description 4,000 characters.
+Expected: At most 5,000.
 
 File: seo-specialist/frameworks/multi-channel-search-alignment.md
 
 ### Q32 (expert)
-State App Store keyword and promotional text limits.
+When is a surface not funded?
 
-Expected: Keywords up to 100 bytes; promotional text 170 characters;
-  description 4,000.
+Expected: When there is no evidence of demand on it: no query counts or
+video search terms.
 
 File: seo-specialist/frameworks/multi-channel-search-alignment.md

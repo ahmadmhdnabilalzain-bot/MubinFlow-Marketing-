@@ -8,7 +8,7 @@ A flow, page, form or interface you designed is at wireframe or
 high-fidelity stage and about to be handed to a developer or shown to
 the public. Studying a whole site's users, running a research
 programme or analysing a live test belong to the web-developer and
-cro-specialist packs; this is the check a designer makes of their own
+ppc-specialist packs; this is the check a designer makes of their own
 work, and the blind-visitor run that tests it (no people are asked).
 
 ## Inputs

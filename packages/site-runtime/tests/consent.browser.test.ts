@@ -61,7 +61,9 @@ describe("consent banner", () => {
   });
   it("works by keyboard alone, panel choice and Escape", async () => {
     const { c, p } = await open("en");
-    await p.locator("#cc-main .cm").waitFor();
+    // the notice takes focus a moment after it shows: start from there
+    await p.waitForFunction(() => document.activeElement?.closest(
+      "#cc-main .cm") != null);
     await p.keyboard.press("Tab");
     const first = await p.evaluate(() => document.activeElement?.textContent);
     expect(first).toBeTruthy();

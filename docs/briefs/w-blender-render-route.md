@@ -68,7 +68,7 @@ with code we already have. Done when:
 
 In: the files named above; `skills/generation-specialist/sources.md`
 if you cite a new source. Out: all code under `packages/` (read only),
-`site-v3/`, `skills/motion-design/`, `skills/sound-designer/`, every
+`site-v3/`, `skills/motion-design/`, `skills/sound-design/`, every
 other file.
 
 ## Decisions made

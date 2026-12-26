@@ -209,21 +209,18 @@ re-test date.
 File: evidence-table.md
 
 ### Q25
-Is the UAE listed for self-service ChatGPT ads, and what must be true of the
-advertiser?
+Does buying Google ads change the organic AI answer or citation?
 
-Expected: Yes, listed Available; the legal entity that advertises and is billed
-must be based in a listed country. Availability for advertisers is not the same
-as proof that UAE users see ads.
+Expected: No; ads do not change organic answers and organic citation does
+not change ad eligibility.
 
 File: paid-in-answers.md
 
 ### Q26
-A Dubai clinic and a Dubai restaurant both ask for ChatGPT ads. What does the
-ad policy mean for each?
+A client asks to be promised a position in AI Mode. Answer?
 
-Expected: Restaurant: consumer local service, can test. Clinic: healthcare ads
-outside the US are generally prohibited unless approved, so plan on none.
+Expected: No promise; keep Search, Shopping and Performance Max healthy and
+re-check the Google help page each quarter.
 
 File: paid-in-answers.md
 
@@ -246,10 +243,8 @@ mixed) and show mention, citation and accuracy by language, as ranges.
 File: measurement.md
 
 ### Q29
-Name two decision rules before a client spends on ChatGPT ads.
+A wrong price appears in an AI answer. Do you bid on the placement?
 
-Expected: Organic basics and landing page pass first; one capped test in the UAE
-with a wired conversion event; judge on cost per conversion after an agreed
-count, not a week of beta data; the client releases spend.
+Expected: No; use the wrong facts playbook, paid placement fixes no fact.
 
 File: paid-in-answers.md

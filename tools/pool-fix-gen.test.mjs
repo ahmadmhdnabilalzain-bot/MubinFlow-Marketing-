@@ -1,4 +1,4 @@
-// Pool fix FIX-GEN (docs/briefs/pool-fixes-rulings.md R2, R3, R4, R7):
+// Pool fix FIX-GEN (pool-fix rulings R2, R3, R4, R7):
 // the generation specialist and gemini packs teach only Nano Banana 3
 // through fal for pictures and Muse Video 2.0 and Happy Wan for film;
 // no other generator, no price table, no Arabic in an image prompt, no

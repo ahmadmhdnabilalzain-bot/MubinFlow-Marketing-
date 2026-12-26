@@ -68,7 +68,7 @@ and what the agent does about it. Owner-level decisions are marked.
 - Collect or use contact emails for outreach without the client's
   release and a lawful basis; the email finder gives creator,
   manager or booking addresses and no consent. [S13] Business
-  contact for a paid creator booking is the client's call, made through
+  contact for paying a creator is the client's call, made through
   the platform's own channel where possible.
 - Read minors' accounts: skip a profile that looks like a minor's,
   and stop if age signals say so [judgment].

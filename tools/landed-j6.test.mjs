@@ -46,13 +46,14 @@ test('playbooks have a gate, a Choosing part and an invented example', () => {
   }
 });
 
-test('sources S8200 to S8220 (less two) are listed and cited', () => {
+test('sources S8200 to S8220 (less three) are listed and cited', () => {
   const src = read(`${PACK}/sources.md`);
   const text = ALL.map((n) => read(`${LIB}/${n}.md`)).join('\n')
     + read('evals/logo-designer/j6-questions.md');
-  // S8216 and S8217 (value pricing, VAT) left with the price content (R2)
+  // S8216 and S8217 (value pricing, VAT) left with the price content (R2);
+  // S8203 (Android icon layers) left with the app store icons
   for (let i = 8200; i <= 8220; i++) {
-    if (i === 8216 || i === 8217) continue;
+    if ([8203, 8216, 8217].includes(i)) continue;
     assert.match(src, new RegExp(`^## S${i}$`, 'm'), `S${i} listed`);
     assert.match(text, new RegExp(`S${i}\\b`), `S${i} cited`);
   }
@@ -69,7 +70,7 @@ test('runs are stated and paid tools are marked for the owner', () => {
 
 test('the script has two tests per command and runs', () => {
   const t = read(`${PACK}/scripts/logo-checks.test.mjs`);
-  for (const cmd of ['ladder', 'contrast', 'safezone']) {
+  for (const cmd of ['ladder', 'contrast']) {
     const n = (t.match(new RegExp(`test\\('${cmd}:`, 'g')) || []).length;
     assert.ok(n >= 2, `${cmd} has ${n} tests`);
   }

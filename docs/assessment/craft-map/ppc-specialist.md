@@ -1,10 +1,12 @@
 # Craft map: ppc-specialist
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M2 (4gt, 4gw). Packs read: `ppc-specialist`, `ai-search`, `app-marketing`,
 `compliance`, `document-shapes`, `ecommerce`, `industry-playbooks`,
 `measurement`, `platform-specs`, `uae-market`, `uae-media-buying`.
 
-Topics: 82. Held: 79. Thin: 3. Missing: 0.
+Topics: 81. Held: 78. Thin: 3. Missing: 0.
 
 ## Sources the map is built from
 
@@ -73,8 +75,6 @@ missing is stated.
   `ppc-specialist/library/l2/display-and-remarketing.md`
 - Merchant Center, feeds and product data: **held**.
   `ppc-specialist/library/l2/merchant-center-feed.md`
-- App campaigns: **held**.
-  `ppc-specialist/library/l2/app-campaigns.md`
 - Local, call and lead-form assets: **held**.
   `ppc-specialist/library/l2/local-call-lead-assets.md`
 - Brand bidding and trademark policy: **held**.
@@ -83,8 +83,6 @@ missing is stated.
   `ppc-specialist/playbooks/search-term-waste-review.md`
 - Scripts, rules and the Google Ads API: **held**.
   `ppc-specialist/frameworks/api-automation.md`
-- Microsoft Advertising: **held**.
-  `ppc-specialist/library/l2/microsoft-ads-import.md`
 ### Social
 
 **Meta**
@@ -111,8 +109,6 @@ missing is stated.
   `meta-automation-controls.md`
 - Meta conversion API and pixel: **held**.
   `ppc-specialist/library/l2/meta-capi-quality.md`
-- Partnership and creator ads: **held**.
-  `ppc-specialist/playbooks/creator-spark-partnership-ads.md`
 
 **Other**
 
@@ -123,16 +119,8 @@ missing is stated.
 - LinkedIn ads (lead gen, ABM, document ads): **held**.
   `ppc-specialist/library/l2/linkedin-reference.md`
 - YouTube and connected TV: **held**.
-  `ppc-specialist/playbooks/demand-gen-youtube.md`,
-  `uae-media-buying/connected-tv.md`
-- Programmatic and DV360: **held**.
-  `ppc-specialist/library/l2/dv360-reference.md`
-- Retail media, marketplace ads and OOH linkups: **held**.
-  `ppc-specialist/playbooks/marketplace-ooh-linkups.md`, `ecommerce/noon-ads.md`
-- Direct publisher buys and sponsorships: **held**.
-  `ppc-specialist/playbooks/direct-publisher-buys.md`
-- Audio, podcast and radio digital: **held**. `uae-media-buying/audio-radio.md`
-- Pinterest, X and Reddit ads: **held**.
-  `ppc-specialist/library/l2/pinterest-x-reddit.md`
+  `ppc-specialist/playbooks/demand-gen-youtube.md`
+- X and Reddit ads: **held**.
+  `ppc-specialist/library/l2/x-reddit.md`
 
 Continues in ppc-specialist-2.md.

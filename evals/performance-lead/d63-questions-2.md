@@ -27,7 +27,7 @@ What does the MRC guideline need for a viewable video impression?
 
 Expected answer: Half the pixels in view for 2 continuous seconds (display:
 one second).
-File: `frameworks/guaranteed-buy-pacing.md`
+File: `ppc-specialist/playbooks/post-campaign-review.md`
 
 ### D63-Q35 (core)
 What does Meta's A/B test page say about budgets and informal testing?

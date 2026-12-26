@@ -214,7 +214,7 @@
             "estimates."
           ]
         },
-        "doneWhen": "the line appears in the ops-review."
+        "doneWhen": "the line appears in the weekly report."
       }
     ],
     "decisionPoints": [

@@ -245,6 +245,6 @@ skills/taste/slop-design-sound.md
 skills/taste/slop-english.md
 skills/taste/slop-picture-film.md
 skills/taste/sources.md
-skills/trend-analyst/SKILL.md
-skills/trend-analyst/checklists/pre-handoff.md
-skills/trend-analyst/checklists/trend-watch-review.md
+skills/trends/SKILL.md
+skills/trends/checklists/pre-handoff.md
+skills/trends/checklists/trend-watch-review.md

@@ -295,52 +295,52 @@ Line numbers are those of the text as read.
   answers; this is advice only". 5bf.
 - skills/creative-director/uae.md, line 90: said "a segmentation rule"; now "the
   same advice, worded as advice". 5bf.
-- skills/crm-email-specialist/SKILL.md, line 35: said "advice only, yet the
+- skills/crm-email/SKILL.md, line 35: said "advice only, yet the
   agent builds, routes and pauses on the client's platform, with the level set
   by the switch"; now "the columns apply only if the owner starts selling it".
   RULINGS: a client who runs email is not served; no send for anyone.
-- skills/crm-email-specialist/checklists/pre-send.md, line 52: said "a test send
+- skills/crm-email/checklists/pre-send.md, line 52: said "a test send
   to phones with no named runner"; now "the client's team runs it". the agents
   hold no phone.
-- skills/crm-email-specialist/examples/fanar-micro-budget.md, line 91: said "the
+- skills/crm-email/examples/fanar-micro-budget.md, line 91: said "the
   agent says it will build three messages"; now "they are the client's to
   build". 4uf: we build and send no campaign.
-- skills/crm-email-specialist/frameworks/bimi-records.md, line 77: said ""send a
+- skills/crm-email/frameworks/bimi-records.md, line 77: said ""send a
   seed to Gmail""; now "the client sends the seed". the agents send nothing.
-- skills/crm-email-specialist/frameworks/dm-platform-limits.md, line 99: said "a
-  social media manager's or community manager's operator builds it"; now "the
+- skills/crm-email/frameworks/dm-platform-limits.md, line 99: said "a
+  social media manager's or community's operator builds it"; now "the
   client's own person builds it". the agency has no operator and sells no DM
   funnel.
-- skills/crm-email-specialist/frameworks/dynamic-content.md, line 19: said
+- skills/crm-email/frameworks/dynamic-content.md, line 19: said
   ""send test emails with each variant... in English and Arabic""; now "the
   operator sends them, in the languages the client chose". no send tool; 5bf, no
   assumed language.
-- skills/crm-email-specialist/frameworks/dynamic-content.md, line 44: said
+- skills/crm-email/frameworks/dynamic-content.md, line 44: said
   "Massachusetts inside Canada as the example"; now "Abu Dhabi inside Dubai".
   UAE only.
-- skills/crm-email-specialist/frameworks/email-design.md, line 79: said ""Send
+- skills/crm-email/frameworks/email-design.md, line 79: said ""Send
   the live build to a seed list""; now "the client's operator sends it". the
   agent has no send tool and no phone.
-- skills/crm-email-specialist/frameworks/inline-images-cid.md, line 50: said
+- skills/crm-email/frameworks/inline-images-cid.md, line 50: said
   ""Send a seed to Gmail, Outlook and Apple Mail""; now "the client's operator
   sends it". the agent has no send tool.
-- skills/crm-email-specialist/frameworks/volume-ramp.md, line 144: said "day 2
+- skills/crm-email/frameworks/volume-ramp.md, line 144: said "day 2
   1,500 and day 3 2,250 to 3,100 clickers, "the rest by day 4""; now "1,000 a
   day for three days, then the opened tier". the example passed step 1's 500 to
   1,000 a day and ran out of clickers on day 3.
-- skills/crm-email-specialist/frameworks/whatsapp-cost-model.md, line 3: said "a
+- skills/crm-email/frameworks/whatsapp-cost-model.md, line 3: said "a
   sentence with no subject: "prices only on 1 January...""; now "Meta changes
   prices only on those dates". an agent could not tell who changes prices or
   what moves.
-- skills/crm-email-specialist/examples/rimal-roastery-flows.md, line 128: said
+- skills/crm-email/examples/rimal-roastery-flows.md, line 128: said
   to mail, or to plan a mail to, people for consent they had not given; now no
   consent, no mail, and consent is asked at the form, till or page
   (org/settled/README.md).
-- skills/crm-email-specialist/examples/tharwa-nurture-scoring.md, line 43: said
+- skills/crm-email/examples/tharwa-nurture-scoring.md, line 43: said
   to mail, or to plan a mail to, people for consent they had not given; now no
   consent, no mail, and consent is asked at the form, till or page
   (org/settled/README.md).
-- skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md, line 54:
+- skills/crm-email/frameworks/platform-klaviyo-mailchimp.md, line 54:
   said to mail, or to plan a mail to, people for consent they had not given; now
   no consent, no mail, and consent is asked at the form, till or page
   (org/settled/README.md).
@@ -383,20 +383,20 @@ Line numbers are those of the text as read.
 
 ## Sweep 8
 
-- skills/crm-email-specialist/SKILL.md line 27:
+- skills/crm-email/SKILL.md line 27:
   said: the lead signs off `email-campaign`; now: not listed; why: that
   artefact was deleted.
 
 ## Sweep 11
 
-- skills/crm-email-specialist/checklists/signoff-review.md line 5: said:
+- skills/crm-email/checklists/signoff-review.md line 5: said:
   or `email-campaign`; now: `lifecycle-map` only; why: artefact removed.
-- skills/crm-email-specialist/checklists/incident-containment.md line 41:
+- skills/crm-email/checklists/incident-containment.md line 41:
   said: the filled message in the playbook; now: what happened, the
   counts and what is stopped; why: that playbook was removed.
-- skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md line 1
+- skills/crm-email/examples/sahaab-whatsapp-campaign.md line 1
   and
-- skills/crm-email-specialist/examples/daleel-renewal-email.md line 1:
+- skills/crm-email/examples/daleel-renewal-email.md line 1:
   said: (`email-campaign`); now: no
   id; why: artefact removed.
 

@@ -64,7 +64,7 @@ stricter on a line the first read passed. Each row says which.
   confirm with the actor and client ...]"; "measured to 0.01 s"; "never
   sped past 1.1"; on-screen Arabic from the brand sheet).
 - Dialect names reference syntax: 2. The plate is image to video "from
-  the accepted still" and the bottle views go to the compositor, but no
+  the accepted still" and the bottle views go to the film editor, but no
   field or syntax for the bottle photographs is shown ("refs: composite
   source: the front photograph; two side views").
   `frameworks/higgsfield-recipe-seedance.md`.

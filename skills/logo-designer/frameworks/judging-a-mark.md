@@ -87,7 +87,7 @@ never a taste ("not modern").
 ## Worked mini-example
 
 Fictional client: Noor Dental, Sharjah, family dentistry, uses are
-a shop sign, an app icon and appointment cards. Direction A: a
+a shop sign, a home-screen icon and appointment cards. Direction A: a
 tooth outline with a sparkle, in teal, the Arabic name typeset
 below. Direction B: the Arabic نور (light) with the dot of the nun
 drawn as a small open ring, a light left on, the Latin set to the

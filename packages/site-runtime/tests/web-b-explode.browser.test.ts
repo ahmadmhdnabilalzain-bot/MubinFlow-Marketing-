@@ -73,7 +73,14 @@ async function stopAt(page: Pg, p: number, name?: string) {
   }, p);
   await page.evaluate(() => new Promise((r) =>
     requestAnimationFrame(() => requestAnimationFrame(r))));
-  const png = await page.screenshot({ type: "png" });
+  // the picture is read once it has stopped changing
+  let png = await page.screenshot({ type: "png" });
+  for (let i = 0; i < 20; i++) {
+    const next = await page.screenshot({ type: "png" });
+    const same = next.equals(png);
+    png = next;
+    if (same) break;
+  }
   if (PROOF && name) {
     mkdirSync(PROOF, { recursive: true });
     writeFileSync(join(PROOF, name), png);

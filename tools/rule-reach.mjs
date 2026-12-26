@@ -4,21 +4,23 @@
 // judge of a social film, a carousel, a website, a logo and an ad, and
 // searches it for every card of that service.
 //   node tools/rule-reach.mjs [--write]
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { JUDGE_SEAT } from "./lib/bar-judge.mjs";
 import { assemble, REPO } from "./lib/model-door.mjs";
 import { cardsFor } from "./lib/ledger-scope.mjs";
 
 export const REPORT = "docs/verification/rule-reach.txt";
 const seat = (role, ...actions) => ({ role, actions });
-const judge = (action) => ({ role: "judge", actions: [action],
-  stepKind: "review" });
+const judge = (action) => ({ role: JUDGE_SEAT, actions: [action],
+  stepKind: "review", blind: true });
 
 /** Piece -> its service and its maker, writer and judge seats. */
 export const PIECES = {
   film: { service: "social-content", seats: [
-    seat("media-generation", "film-shot"),
+    seat("generation-specialist", "film-shot"),
     seat("social-media-manager", "film-script"), judge("film-shot")] },
   carousel: { service: "social-content", seats: [
     seat("graphic-designer", "carousel"),
@@ -30,7 +32,7 @@ export const PIECES = {
     seat("logo-designer", "logo-mark"),
     seat("copywriter", "client-message"), judge("logo-mark")] },
   ad: { service: "social-campaigns", seats: [
-    seat("media-generation", "picture-product"),
+    seat("generation-specialist", "picture-product"),
     seat("copywriter", "ad-copy"), judge("ad-copy")] },
 };
 
@@ -46,7 +48,7 @@ export function reach(root = REPO) {
     const cards = cardsFor(root, p.service);
     const seats = p.seats.map((s) => {
       const door = assemble(s.role, root, { service: p.service,
-        actions: s.actions, stepKind: s.stepKind });
+        actions: s.actions, stepKind: s.stepKind, blind: s.blind });
       return { role: s.role, bytes: Buffer.byteLength(door.prefix),
         lost: missing(door.prefix, cards) };
     });

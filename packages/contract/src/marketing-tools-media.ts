@@ -52,13 +52,13 @@ export const MARKETING_SIZING_ASKER = "account-manager" as const;
 export const MARKETING_SIZING_READERS =
   ["marketing-strategist", "social-media-manager"] as const;
 
-/** The documents whose maker may call `media_render`. A landing page
- * build may render only the `shot` route (see `toolhost-render.ts`). */
+/** The documents whose maker may call `media_render`. A website build
+ * may render only the `shot` route (see `toolhost-render.ts`). */
 export const MARKETING_RENDER_ARTIFACTS =
   ["video-deliverable", "design-deliverable",
-    "landing-page-build"] as const;
+    "website-build"] as const;
 
-/** The one route a landing page build may render. */
+/** The one route a website build may render. */
 export const MARKETING_RENDER_WEB_ROUTE = "shot" as const;
 
 /** What one render may carry and how many one task may make. */

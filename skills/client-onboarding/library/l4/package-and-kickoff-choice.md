@@ -15,7 +15,7 @@ cases from "Choosing".
 
 Five services only: website, logo and brand kit, social content with
 scheduling, SEO and GEO, paid ads with replies. No all-in-one,
-pilot or tier package. Social content has two packages, 16 or 30 pieces a
+pilot or tier package. Social content has two packages, 12 or 24 pieces a
 month. Pick from the client's goal and capacity; if two services fit, take
 the smaller and add on evidence.
 

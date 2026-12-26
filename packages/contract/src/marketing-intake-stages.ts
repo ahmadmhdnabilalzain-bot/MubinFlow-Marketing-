@@ -7,14 +7,14 @@ import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 import { boundedData } from "./marketing-product-ids";
+import { marketingIntakeComposed } from "./marketing-intake-files";
+import { MARKETING_INTAKE_LINE } from "./marketing-intake-lines";
 
 /** Every service that has an order conversation: the one a client may
- * order, those listed as coming at sign-up, and the social and paid
- * services of org/services.json. */
+ * order, and the social and paid services of org/services.json. */
 export const MARKETING_INTAKE_SERVICES = ["website", "organic-social",
   "paid", "paid-social", "paid-search", "search-keywords",
-  "search-optimisation", "email-and-messaging", "conversion",
-  "logo-identity"] as const;
+  "search-optimisation", "logo-identity"] as const;
 export const MarketingIntakeService = z.enum(MARKETING_INTAKE_SERVICES);
 export type MarketingIntakeService = z.infer<typeof MarketingIntakeService>;
 
@@ -31,87 +31,35 @@ export const MARKETING_INTAKE_RECORDS = ["benchmarks", "assets",
 /** The kinds of asset a client may lack. */
 export const MARKETING_INTAKE_ASSET_KINDS = ["copy", "photos", "logo"] as const;
 
-/** Per service: the answers the order cannot move without (`required`,
- * the sector is a separate record, LEDGER 4ph, 4pi), and the ones asked
- * but may stay empty. `site`: the answer sets the scenario and runs the
- * survey. `brandSource`: the logo, colours and fonts are recorded. */
 /** The questions that carry who buys and why the client is stronger
- * (LEDGER 4zd, 4ze). The chat will not hand over without them; a signed
- * intake is not refused for lacking them, so one signed before the
- * questions existed still stands. */
+ * (LEDGER 4zd, 4ze). */
 export const MARKETING_CHAT_ASKED = ["buyer", "today", "annoys", "proof",
   "notReady"] as const;
 
-export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
-  site: boolean; brandSource: boolean;
-  required: readonly string[]; optional: readonly string[];
-}> = {
-  "conversion": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "pages", "numbers", "language", "tools",
-              "editor", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "traffic", "licence"] },
-  "email-and-messaging": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "channels", "list", "flows", "language",
-              "platform", "domain", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "licence"] },
-  "logo-identity": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "names", "usages", "language", "approver",
-              "files", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "avoid", "oldmark",
-              "rivalLogos", "legalName", "publicAddress",
-              "publicPhone", "publicEmail", "website", "about",
-              "services", "licenceNumber", "licence"] },
-  "organic-social": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "audience",
-              "whyUs", "feel", "channels", "cadence",
-              "language",
-              "community", "access", "approvals", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "licence"] },
-  "paid-search": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "services", "campaigns", "budget", "areas",
-              "language", "landing", "tracking", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "licence"] },
-  "paid-social": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "channels", "budget", "audience",
-              "language", "destination", "access", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "licence"] },
-  "paid": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "channels", "budget", "audience",
-              "language", "tracking", "access", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "licence"] },
-  "search-keywords": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "services", "areas", "language", "site",
-              "launch", "spellings"],
-    optional: [...MARKETING_CHAT_ASKED, "tools"] },
-  "search-optimisation": {
-    site: false, brandSource: false,
-    required: ["contact", "offer", "goal", "whyUs",
-              "feel", "site", "priorities", "locations",
-              "language", "access", "developer", "launch"],
-    optional: [...MARKETING_CHAT_ASKED, "licence"] },
-  "website": {
-    site: true, brandSource: true,
-    required: ["contact", "site", "offer", "action",
-              "whyUs", "feel", "pages", "tools", "language",
-              "domain", "launch", "enquiries"],
-    optional: [...MARKETING_CHAT_ASKED, "exports", "testimonials", "prices",
-              "traffic", "maintainer", "licence"] },
-};
+type Fields = { site: boolean; brandSource: boolean;
+  required: readonly string[]; optional: readonly string[] };
+
+/** The fields of a composed set: every line that is always needed, and
+ * the ones a stated reason lets be left out (LEDGER 5dq). */
+function fieldsOf(service: string): Fields {
+  const set = marketingIntakeComposed(service) as unknown as {
+    needs: { site: boolean; brandSource: boolean };
+    stages: { questions: { field?: string; required: boolean }[] }[] };
+  const lines = set.stages.flatMap((s) => s.questions)
+    .filter((q) => q.field !== undefined);
+  return { ...set.needs,
+    required: lines.filter((q) => q.required).map((q) => q.field!),
+    optional: lines.filter((q) => !q.required).map((q) => q.field!) };
+}
+
+/** Per service, read from its file: `required` are the lines the order
+ * cannot move without (the sector is a separate record, LEDGER 4ph),
+ * `optional` the ones a stated reason may leave out. `site`: the answer
+ * sets the scenario and runs the survey. `brandSource`: the logo,
+ * colours and fonts are recorded. */
+export const MARKETING_INTAKE_FIELDS = Object.fromEntries(
+  MARKETING_INTAKE_SERVICES.map((s) => [s, fieldsOf(s)])) as Record<
+    MarketingIntakeService, Fields>;
 
 const Lines = z.array(marketingData(200)).min(1);
 const Pair = z.strictObject({ en: Lines, ar: Lines });
@@ -132,6 +80,7 @@ export const MarketingIntakeQuestion = z.strictObject({
   choices: z.array(z.strictObject({ en: marketingData(120),
     ar: marketingData(120) })).min(2).optional(),
   en: Lines, ar: Lines,
+  ...MARKETING_INTAKE_LINE,
 }).refine((q) => (q.field === undefined) !== (q.records === undefined),
   { message: "a question has a field or records, not both" });
 export type MarketingIntakeQuestion = z.infer<typeof MarketingIntakeQuestion>;

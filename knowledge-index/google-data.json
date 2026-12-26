@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e7bf594ed4",
+   "hash":"h86d4b4310e",
    "tags":[
    "read","calls","places","field","quotas","data","figures","youtube"
   ],"sections":[
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "adapter-today.md",
-   "hash":"3fa6885b4b",
+   "hash":"h3fa6885b4b",
    "tags":[
    "read","call","page","refuses","google","adapter","address","category"
   ],"sections":[
@@ -31,7 +31,7 @@
   ]},
   {"file":
    "business-profile-performance-api.md",
-   "hash":"416f035130",
+   "hash":"h416f035130",
    "tags":[
    "business","clicks","calls","impressions","monthly","metric","search",
    "counts"
@@ -44,7 +44,7 @@
   ]},
   {"file":
    "pagespeed-api.md",
-   "hash":"a211ce1229",
+   "hash":"ha211ce1229",
    "tags":[
    "page","read","test","fields","request","first","measured","paint"
   ],"sections":[
@@ -60,7 +60,7 @@
   ]},
   {"file":
    "pagespeed-metrics.md",
-   "hash":"74f7d986a7",
+   "hash":"h74f7d986a7",
    "tags":[
    "field","page","data","good","answer","lighthouse","score","metrics"
   ],"sections":[
@@ -78,7 +78,7 @@
   ]},
   {"file":
    "pagespeed-recipes.md",
-   "hash":"96699e46fa",
+   "hash":"h96699e46fa",
    "tags":[
    "page","field","sites","data","origin","metrics","test","auditing"
   ],"sections":[
@@ -95,7 +95,7 @@
   ]},
   {"file":
    "places-cost-and-quota.md",
-   "hash":"74e4514664",
+   "hash":"h74e4514664",
    "tags":[
    "enterprise","free","pages","search","monthly","quota","account",
    "cost"
@@ -113,7 +113,7 @@
   ]},
   {"file":
    "places-details-photos.md",
-   "hash":"d2f60b63eb",
+   "hash":"hd2f60b63eb",
    "tags":[
    "photos","details","place","places","reviews","request","autocomplete",
    "image"
@@ -130,7 +130,7 @@
   ]},
   {"file":
    "places-errors.md",
-   "hash":"049b6ca977",
+   "hash":"h049b6ca977",
    "tags":[
    "invalid","argument","request","places","measured","pages","errors",
    "field"
@@ -145,7 +145,7 @@
   ]},
   {"file":
    "places-fields-and-skus.md",
-   "hash":"21325d4f2f",
+   "hash":"h21325d4f2f",
    "tags":[
    "places","fields","enterprise","search","free","atmosphere","tier",
    "details"
@@ -164,7 +164,7 @@
   ]},
   {"file":
    "places-map.md",
-   "hash":"407a446ddb",
+   "hash":"h407a446ddb",
    "tags":[
    "place","field","listing","places","search","calls","mask","name"
   ],"sections":[
@@ -178,7 +178,7 @@
   ]},
   {"file":
    "places-nearby-search.md",
-   "hash":"74ebf32316",
+   "hash":"h74ebf32316",
    "tags":[
    "places","radius","search","types","list","circle","page","default"
   ],"sections":[
@@ -195,7 +195,7 @@
   ]},
   {"file":
    "places-recipes.md",
-   "hash":"61215aed3d",
+   "hash":"h61215aed3d",
    "tags":[
    "places","query","category","arabic","district","name","page","sweep"
   ],"sections":[
@@ -211,7 +211,7 @@
   ]},
   {"file":
    "places-terms.md",
-   "hash":"03e46f9703",
+   "hash":"h03e46f9703",
    "tags":[
    "places","content","terms","reviews","google","allows","maps",
    "attributing"
@@ -231,7 +231,7 @@
   ]},
   {"file":
    "places-text-search.md",
-   "hash":"2d4641d7c5",
+   "hash":"h2d4641d7c5",
    "tags":[
    "places","pages","queries","names","s14307","category","check",
    "pagesize"
@@ -250,7 +250,7 @@
   ]},
   {"file":
    "places-types.md",
-   "hash":"4945d8d94f",
+   "hash":"h4945d8d94f",
    "tags":[
    "types","restaurant","table","places","primary","shopping","filter",
    "food"
@@ -265,7 +265,7 @@
   ]},
   {"file":
    "search-console-api.md",
-   "hash":"2acbb11652",
+   "hash":"h2acbb11652",
    "tags":[
    "query","property","page","data","filtered","search","date","grouped"
   ],"sections":[
@@ -277,7 +277,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"6db2c4e00f",
+   "hash":"h6db2c4e00f",
    "tags":[
    "google","developers","supports","https","published","tier","title",
    "publisher"
@@ -354,7 +354,7 @@
   ]},
   {"file":
    "youtube-channels-videos.md",
-   "hash":"02c3e2f831",
+   "hash":"h02c3e2f831",
    "tags":[
    "channels","videos","reads","list","youtube","contentdetails",
    "returned","figures"
@@ -370,7 +370,7 @@
   ]},
   {"file":
    "youtube-quota.md",
-   "hash":"336bfcdc28",
+   "hash":"h336bfcdc28",
    "tags":[
    "list","units","cost","call","page","videos","channels","quota"
   ],"sections":[
@@ -388,7 +388,7 @@
   ]},
   {"file":
    "youtube-recipes.md",
-   "hash":"2e95edb220",
+   "hash":"h2e95edb220",
    "tags":[
    "view","films","channel","median","read","client","public","window"
   ],"sections":[
@@ -405,7 +405,7 @@
   ]},
   {"file":
    "youtube-search-comments.md",
-   "hash":"a51e7c4d13",
+   "hash":"ha51e7c4d13",
    "tags":[
    "list","search","comments","videos","reads","relevance","order",
    "pages"
@@ -422,7 +422,7 @@
   ]},
   {"file":
    "youtube-terms-errors.md",
-   "hash":"00832626ab",
+   "hash":"h00832626ab",
    "tags":[
    "data","read","days","s14337","youtube","client","count","date"
   ],"sections":[

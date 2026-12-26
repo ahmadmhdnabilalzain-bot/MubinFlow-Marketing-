@@ -8,6 +8,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { claudeAsk } from "../../../tools/lib/claude-ask.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const jobs = mkdtempSync(path.join(tmpdir(), "measure-"));
@@ -25,7 +27,7 @@ for (const n of [0, 1, 2, 4]) {
     service: "website", role: "managing-director" },
   () => (claudeAsk as (o: unknown) =>
     Promise<{ costUsd: number; units: { tokensIn: number } }>)({
-    model: "claude-sonnet-5-6", system: "Answer with one word.",
+    model: SONNET, system: "Answer with one word.",
     task: "Reply with the single word OK. Do not describe anything.",
     files: files.slice(0, n) }));
   rows.push({ n, tokens: r.units.tokensIn, cost: r.costUsd });

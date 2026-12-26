@@ -52,7 +52,7 @@ another is edited.
 4. **Portfolio right**: the agency may show the work as a case unless
    the client opts out in the SOW; no figures or names without written
    consent. A claim in a case study needs the client's data (see
-   [synthetic media and awards](synthetic-media-and-awards.md)).
+   [synthetic media](synthetic-media.md)).
 
 Starting point for the payment trigger: assignment takes effect on
 receipt of payment in full; the full price is paid before work starts
@@ -102,9 +102,6 @@ Why not the others goes in the deal memo in one line.
 - **No training on client data**: the contract says client materials are
   not used to train a model unless the client agrees in writing, and
   names the tool settings used.
-- **Awards**: where a client wants to enter work, the disclosure of AI
-  use follows the jury's rules ([synthetic media and awards](
-  synthetic-media-and-awards.md)).
 - **Output indemnity**: decline an unlimited indemnity for AI output; the
   liability limit applies ([liability and insurance](
   liability-and-insurance.md)). Offer the checks and a remedy: replace

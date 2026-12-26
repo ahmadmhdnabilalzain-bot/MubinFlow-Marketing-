@@ -12,7 +12,7 @@ today. Its entry in `org/packs.json` is `kind: shared`.
   vse-cutting.md.
 - Proxies, frame rates, sync: vse-proxies-sync-framerates.md.
 - Limits against Resolve and Premiere: vse-versus-resolve-premiere.md.
-- Compositor keying, masks, rotoscoping: compositor-keying-masks.md.
+- Film Editor keying, masks, rotoscoping: compositor-keying-masks.md.
 - OpenColorIO, ACES, views, HDR: colour-ocio-aces.md.
 - Glow, grain, depth of field, motion blur, denoising, cheap tells:
   lens-and-finish-effects.md.
@@ -31,7 +31,7 @@ today. Its entry in `org/packs.json` is `kind: shared`.
 - Arabic and UAE: arabic-and-uae.md.
 - Every strip, effect, modifier property: strip-reference.md,
   effect-and-modifier-reference.md.
-- Every compositor node in 5.3.1 with sockets, defaults, choices:
+- Every compositing node in 5.3.1 with sockets, defaults, choices:
   compositor-nodes-color.md, compositor-nodes-alpha-math-filters.md,
   compositor-nodes-matte-transform.md, compositor-nodes-io.md.
 - Every Cycles, EEVEE, render, image, encoding and colour setting:
@@ -59,12 +59,12 @@ libraries installed in the container). Every script shown ran headless.
 - Grease pencil: three-d-grease-pencil.md.
 - Arabic and right-to-left text in 3D: three-d-arabic-text.md.
 - Render passes, camera match, product into live scenes:
-  three-d-compositor-handoffs.md.
+  three-d-compositing-handoffs.md.
 - Every abort met is listed in headless-troubleshooting.md, Part 2.
 
 Not tested: a Mantaflow fluid bake (fails in the module; the full
 application was not run), rendering on a GPU, EEVEE speed on a card,
-the GPU compositor, and the File Output node. Fluid cost is a method,
+the GPU compositing, and the File Output node. Fluid cost is a method,
 not a measurement.
 
 ## Method for the reference files

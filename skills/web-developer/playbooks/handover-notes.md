@@ -6,7 +6,7 @@ Verified: 2026-12-06
 own staff will make edits.
 **Inputs**: the build file, the `qa-report`, access list.
 **Output**: a single page of notes the client's staff can follow without
-you, attached to the `landing-page-build`.
+you, attached to the `website-build`.
 
 ## Steps
 

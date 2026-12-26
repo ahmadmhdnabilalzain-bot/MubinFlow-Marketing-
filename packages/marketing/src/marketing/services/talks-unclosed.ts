@@ -5,10 +5,9 @@
 // task.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkDue, marketingTalkWaits,
+  marketingTalkDue, marketingTalkFiled, marketingTalkWaits,
 } from "@payroll/engine/marketing";
 import type { MarketingNotify, MarketingStoreOps } from "../ports";
-import { marketingToldCut } from "./told-cut";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
 export const MARKETING_TALK_UNCLOSED = "ended with a talk still open";
@@ -23,14 +22,15 @@ export async function marketingTalksOwed(ops: MarketingStoreOps,
   const l = await ops.list(task.client, "consult", (c) =>
     (c.askerTask === task.id || c.consultTask === task.id)
     && (marketingTalkWaits(c).includes(task.agent)
-      || (marketingTalkDue(c) && c.to === task.agent)));
+      || (marketingTalkFiled(c) ? c.asker === task.agent
+        : marketingTalkDue(c) && c.to === task.agent)));
   return l.ok ? l.records.map((r) => r.record) : [];
 }
 
 /** A run's error text, marked with the talks it left owed. */
 export const marketingUnclosedMark = (ids: readonly string[],
-  why?: string) => marketingToldCut(`${MARKETING_TALK_UNCLOSED} `
-  + ids.join(" ") + (why ? `: ${why}` : ""), 500);
+  why?: string) => `${MARKETING_TALK_UNCLOSED} `
+  + ids.join(" ") + (why ? `: ${why}` : "");
 
 /** The runs of the seat that left this talk owed. */
 async function turnsUsed(ops: MarketingStoreOps, client: string,

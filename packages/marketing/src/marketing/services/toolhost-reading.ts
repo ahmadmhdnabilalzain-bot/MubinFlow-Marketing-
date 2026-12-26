@@ -42,7 +42,7 @@ function facts(d: Doc) {
 function outline(d: Doc) {
   const body = (d.body ?? {}) as Rec;
   const e = d.envelope;
-  return { sections: Object.keys(body).slice(0, 80).map((name) => ({
+  return { sections: Object.keys(body).map((name) => ({
     name, chars: len(body[name]) })),
   parts: [{ kind: "reviews", chars: len(e.reviews) },
     { kind: "ledger", chars: len(e.ledger ?? []) },

@@ -32,7 +32,7 @@ export const makingNow = () => store.getStore();
 
 /** The seat whose work a generation of this kind is. */
 const seatOf = (kind) => (kind === 'social' ? 'copywriter'
-  : 'media-generation');
+  : 'generation-specialist');
 
 /** The step's name: the kind, numbered from the second in one piece. */
 function stepOf(ctx, kind) {

@@ -1,18 +1,18 @@
 # Playbook: shoppable social and DM funnels to leads and checkouts
 
-Advice only for the shop, WhatsApp and flow set-up: not a service we
-sell. We send no campaign; comment and DM replies belong to the ads
-management service (4uo).
+We send no campaign; comment and DM replies belong to the ads management service
+(4uo).
 
 ## Trigger
 
 A client wants posts to produce leads or orders: a shop on Instagram,
 a catalogue, a "comment a word to get the link" mechanic, a WhatsApp
-flow. Craft owners: WhatsApp and DM flow design is in the
-crm-email-specialist pack (WhatsApp marketing); store and checkout are
+flow. Craft owners: DM limits are in
+[DM platform limits](../frameworks/dm-platform-limits.md);
+store and checkout are
 in the [ecommerce pack](../../ecommerce/SKILL.md) where held;
-comments and inbox rules are the community-manager's. The social
-manager owns the offer, the content that triggers it, the route and
+comments and inbox rules are in the community pack. You own the
+offer, the content that triggers it, the route and
 the numbers.
 
 ## What is available in the UAE (checked 2026-12-10)

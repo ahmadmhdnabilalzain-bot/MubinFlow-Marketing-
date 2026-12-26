@@ -191,7 +191,7 @@ export type MarketingLearningNote = z.infer<typeof MarketingLearningNote>;
 export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
   "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions",
-  "rounds-near", "rounds-limit", "talk-held"]);
+  "talk-held"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
 /** An alarm: one for each kind and subject, raised once. The account
@@ -209,7 +209,7 @@ export const MarketingAlarm = z.strictObject({
   clientWords: marketingProse(400),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
-  shelf: z.enum(["ads", "search", "run"]).optional(),
+  shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
   owner: MarketingAgentId,
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,

@@ -1,4 +1,4 @@
-// The body shared by the nine assessments of a new client, made from
+// The body shared by the seven assessments of a new client, made from
 // outside before any access is given, and the no-promise rule (the
 // agency promises no result of its own; see marketing-promises).
 import { z } from "zod";
@@ -193,7 +193,7 @@ export const MarketingAssessmentBody = marketingSection({
 });
 export type MarketingAssessmentBody = z.infer<typeof MarketingAssessmentBody>;
 
-/** Template heading -> body key, the same for all nine. */
+/** Template heading -> body key, the same for all seven. */
 export const MARKETING_ASSESSMENT_SECTIONS = {
   "Looked at": "looked",
   "Findings": "findings",

@@ -11,8 +11,8 @@ media that came from an AAF, and a path-only clip has no mob id. Ask the
 NLE for its own AAF.
 `film-editor/library/h9/interchange-reference.md` [S14901]
 
-### D2 (selection) A colourist needs picture only, a mixer needs Pro Tools,
-  a compositor needs a range. Which format each, and why not one for all?
+### D2 (selection) A grade needs picture only, a mixer needs Pro Tools,
+  compositing needs a range. Which format each, and why not one for all?
 EDL plus a reference render; the NLE's own AAF; an image sequence or clip
 with a frame list. One format cannot serve all: EDL drops audio, OTIO does
 not reach Pro Tools, AAF drops effects.
@@ -116,8 +116,8 @@ director's sign-off for a stylised film.
 
 ### D20 (selection) Two takes tie; one has a better look, one has the longer
   window and matches the grade. Which?
-The one that matches the grade and has the longer window; ask the
-colourist before spending an attempt.
+The one that matches the grade and has the longer window; test it
+in the grade before spending an attempt.
 `film-editor/playbooks/choose-takes.md`
 
 ### D21 Why is thinning every shot by a few frames rejected when a cut is 20
@@ -174,13 +174,7 @@ move the picture.
 ### D30 (expert) A realistic generated person speaks in the first person
   for a regulated client. Allowed?
 No. An obvious character with no claim to be real is allowed and labelled.
-`film-editor/playbooks/cut-creator-style.md`
-
-### D31 (selection) A 16:9 master goes to a cinema flat container. Pillarbox
-  or fill, and what does each cost?
-Pillarbox: 39 black columns a side, no scaling, no loss. Fill: a 4 per cent
-upscale and 3.9 per cent of the height cropped; titles must stay inside.
-`film-editor/frameworks/cinema-master-route.md`
+`film-editor/playbooks/cut-native-style.md`
 
 ### D32 (expert) A signed Arabic film is dubbed with a real doctor's face on
   screen and a generated voice. First move?

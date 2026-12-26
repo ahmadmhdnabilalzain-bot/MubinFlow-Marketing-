@@ -1,4 +1,4 @@
-// The guard on the public sign-up and join forms: a field no person
+// The guard on the public sign-up forms: a field no person
 // fills, and a count of posts for each address. No outside service and
 // no cost. A post that fails the guard is answered as if it had gone
 // through where that cannot be told apart (the program learns nothing),

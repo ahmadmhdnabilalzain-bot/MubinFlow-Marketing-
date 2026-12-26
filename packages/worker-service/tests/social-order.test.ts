@@ -30,6 +30,8 @@ function stub(o: { facts?: Partial<SocialFacts>; count?: number;
   const facts: SocialFacts = { briefConfirmed: true, paid: true,
     regulated: false, count: o.count ?? 3, business: "Kestrel Bakery",
     ...o.facts };
+  // the pieces here are posts: the order bought says so (5dj)
+  facts.perPeriod ??= { static: facts.count };
   const calls = { make: 0, senior: 0, repair: 0, revise: 0, deliver: 0 };
   const acts: ClientAct[] = [];
   let fails = o.deliverFails ?? 0;
@@ -235,7 +237,10 @@ describe("one free round of changes (5ba)", () => {
       expect(used.en).toMatch(/new post/);
       // English stands in while the group's Arabic is unapproved (4me);
       // the approved case is in social-order-arabic.test.ts
-      if (marketingClientArabicShown("social")) expect(used.ar).toMatch(AR);
+      if (marketingClientArabicShown("social")
+        && !marketingClientLineHeld("social.lines.revision-used")) {
+        expect(used.ar).toMatch(AR);
+      }
       else expect(used.ar).toBe(used.en);
     });
 });
@@ -292,5 +297,13 @@ describe("no message promises a person of ours (4qp)", () => {
       if (shown) expect(w.ar).toMatch(AR);
       else expect(w.ar).toBe(w.en);
     }
+  });
+});
+
+describe("the reply to a comment is sent as written (4zh)", () => {
+  it("is the same words in both, and refused when there are none", () => {
+    expect(socialLine("answer", { answer: "We open at 9." }))
+      .toEqual({ en: "We open at 9.", ar: "We open at 9." });
+    expect(() => socialLine("answer")).toThrow(/no answer/);
   });
 });

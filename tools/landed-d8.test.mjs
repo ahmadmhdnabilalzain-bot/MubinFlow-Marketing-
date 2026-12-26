@@ -7,7 +7,7 @@ const rd = (p) => readFileSync(p, 'utf8');
 const FILES = [
   ['skills/film-editor/frameworks/speed-and-time.md', 'S12700'],
   ['skills/film-editor/playbooks/auto-captions.md', 'S12701'],
-  ['skills/film-editor/frameworks/trailer-structure.md', '## Choosing'],
+  ['skills/film-editor/frameworks/teaser-structure.md', '## Choosing'],
   ['skills/film-editor/frameworks/picture-lock.md', '## Choosing'],
   ['skills/film-producer/frameworks/camera-and-lens-language.md',
     'S12710'],
@@ -39,11 +39,4 @@ test('evals hold selection and expert questions', () => {
     const t = rd(f);
     assert.ok(/\(selection\)/.test(t) && /\(expert\)/.test(t), f);
   }
-});
-
-test('the UAE attempt is recorded and gives no figure', () => {
-  const t = rd(
-    'skills/film-producer/library/m10/uae-rates-and-drones-today.md');
-  assert.ok(t.includes('Second attempt'));
-  assert.ok(!/AED\s*\d/.test(t));
 });

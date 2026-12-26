@@ -108,7 +108,7 @@ deepened. Examples, checklists and templates are not scored.
   lacks traps,dated src,rules
 - 1 library/l8/brochure-deck-packaging.md
   lacks traps,dated src,rules
-- 1 library/l8/case-study-and-white-paper.md
+- 1 library/l8/website-case-study.md
   lacks traps,dated src,rules
 - 2 library/l8/copy-operations-and-mentoring.md
   lacks traps,dated src
@@ -140,7 +140,7 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 1 playbooks/assess-new-client.md
   lacks Choosing,dated src,rules
-- 0 playbooks/brand-platform-and-launch-film.md
+- 0 playbooks/website-lines-and-social-film.md
   lacks Choosing,traps,dated src,rules
 - 2 playbooks/brand-voice-and-messaging.md
   left: Arabic tone research absent
@@ -276,7 +276,7 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: method file, no vendor settings; Choosing added
 - playbooks/mentoring-and-editing-writers.md: 1 to 2
   left: method file, no vendor settings; Choosing added
-- playbooks/brand-platform-and-launch-film.md: 0 to 2
+- playbooks/website-lines-and-social-film.md: 0 to 2
   left: speech pace still pack figure bounded by BBC page
 - library/l8/l8-store-listing-rasid.md: 0 to 3
   left: none
@@ -292,7 +292,7 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
 Still 0 or 1 after D56: frameworks/voice-of-customer already 2; library
 g2 g2-message-house, g2-offer-frames, message-house, competitor-message-map,
 copy-learning-log, insight-and-tension; l8 brochure-deck-packaging,
-case-study-and-white-paper, defend-and-concede, ghostwriting,
+website-case-study, defend-and-concede, ghostwriting,
 l8-board-and-lockup-sahaab, l8-case-study-najm. All are worked examples or
 method files with invented data and no vendor setting to read.
 

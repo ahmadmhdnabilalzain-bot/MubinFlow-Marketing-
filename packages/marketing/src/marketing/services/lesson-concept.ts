@@ -16,7 +16,6 @@ import { marketingTemplateRule } from "./lesson-match";
 import { marketingLessonKey, type MarketingLessonStore }
   from "./lesson-store";
 import { marketingShownByDocument } from "./shown-options";
-import { marketingToldCut } from "./told-cut";
 
 const ART = "website-concept";
 const WRITER = "creative-director";
@@ -33,7 +32,7 @@ const quotesOf = (c: MarketingWrittenConcept,
   ...comments.filter((m) => m.concept === c.id).map((m) =>
     `${c.id} point (${m.status}): ${m.point}${m.answer
       ? ` -> ${m.answer}` : ""}`),
-].map((q) => q.slice(0, 300)).slice(0, 10);
+].slice(0, 10);
 
 /** The concepts that teach something: rejected, dropped by the client, or
  * approved only after a comment was answered (what changed, and why it
@@ -137,7 +136,7 @@ export function marketingPictureLessons(store: MarketingLessonStore,
   for (const t of turnedDown) {
     const key = marketingLessonKey({ roles: ["generation-specialist"],
       artifacts: [art], ground: "taste" });
-    const quote = marketingToldCut(`${t.concept}: ${t.why}`, 300);
+    const quote = `${t.concept}: ${t.why}`;
     const open = store.open(client, key);
     if (open) {
       const r = store.replace({ ...open, quotes: [...(open.quotes ?? []),

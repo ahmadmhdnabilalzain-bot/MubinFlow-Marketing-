@@ -79,7 +79,7 @@ FAULTS = [
    'const MONEY = /^\\d{1,9}\\.\\d{2}$/;',
    (GUARD, ROOT)),
   ('guard-pack-says-cost-times-five',
-   'skills/costing-analyst/frameworks/price-rule.md',
+   'skills/costing/frameworks/price-rule.md',
    'An item in neither is not priced',
    'The price is the cost sheet x 5, rounded up to AED 10. FAULT\n'
    'An item in neither is not priced',

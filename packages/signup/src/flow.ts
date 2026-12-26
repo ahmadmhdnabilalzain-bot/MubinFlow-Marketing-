@@ -2,7 +2,6 @@
 // and accept the terms, choose a tier, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
 import {
-  MARKETING_SIGNUP_COMING,
   marketingOrderPlanKey, marketingPeriodKey, marketingPeriodOrderId,
 } from "@payroll/contract";
 import {
@@ -16,7 +15,8 @@ import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
-import { settleCovered, startPaid } from "./by-credit";
+import { settleCovered, startPaid, stillOwed } from "./by-credit";
+import { type ListMissing, tierServices } from "./list-door";
 import { changedOrder, releaseCredit, replaceOrder, unclaim }
   from "./replace";
 import { marketingPayAsk } from "./pay-ask";
@@ -47,7 +47,7 @@ export type FlowDeps = {
   strictJobs?: boolean;
   /** LEDGER 4re: whether the client of a job order has finished the
    * intake and confirmed the brief. Absent: not confirmed. */
-  briefConfirmed?: (client: string, order: Order) => Promise<boolean>;
+  listMissing?: ListMissing;
   /** WLA-06: a reason the order cannot be paid yet (a form that is
    * not filled), in plain words for the client, with its own code
    * when it is another hold; absent or undefined: nothing stands in
@@ -92,12 +92,15 @@ export function createFlow(d: FlowDeps) {
    * confirmed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
+    if (o.tier !== STUDY) {
+      const owed = await stillOwed(d, o);
+      if (owed) {
+        return { ...refuse(owed.code, owed.message),
+          ...(owed.short ? { short: owed.short } : {}) };
+      }
+    }
     if (o.service === undefined) return unsetTier(o);
-    const wait = await d.readyToPay?.(o.client, o);
-    if (typeof wait === "string") return refuse("form-not-filled", wait);
-    if (wait) return refuse(wait.code, wait.message);
     const ask = marketingPayAsk(o, {
-      briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
       paymentsOn: d.paymentsOn?.() ?? true,
       prices: d.prices ?? MARKETING_PRICE_TABLE,
       practice: await d.practice?.(o.client) ?? false });
@@ -153,14 +156,6 @@ export function createFlow(d: FlowDeps) {
       const r = await d.proof.check(proof, code);
       if (r.ok) verified.set(proof, r.email);
       return r;
-    },
-    /** Spends a proof once for the address it proved, for a sign-up
-     * that makes no client (talent, LEDGER 4wc): true the first time
-     * the proof is claimed for that address, never again. */
-    claim(proof: string, email: string): boolean {
-      if (!proof || verified.get(proof) !== email) return false;
-      verified.delete(proof);
-      return true;
     },
     /** Whether the proof was read back for this address (not spent). */
     proved: (proof: string, email: string) =>
@@ -224,10 +219,6 @@ export function createFlow(d: FlowDeps) {
       service?: string, changes?: string):
     Promise<R<{ order: Order; job?: string;
       watchedBy: MarketingStepAgent }>> {
-      if ((MARKETING_SIGNUP_COMING as readonly string[])
-        .includes(service ?? "")) {
-        return refuse("service-coming", "That service is coming soon.");
-      }
       // a social service is a month in full whatever days came with it
       // (LEDGER 4uo): the gate decides, not the page that sent the form
       const period = periodOfChoice(isMonthly(service)
@@ -299,7 +290,7 @@ export function createFlow(d: FlowDeps) {
       const open = had?.session && sameSum
         ? { session: had.session } : {};
       const order: Order = { ...draft, id, client, period, ...open,
-        ...(picked ? { service: picked } : {}), creditFils,
+        ...(picked ? { service: picked } : tierServices(t!)), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
         ...(closed.length ? { closedPages: closed } : {}),
         ...(had?.differs ? { differs: had.differs } : {}),
@@ -322,22 +313,23 @@ export function createFlow(d: FlowDeps) {
         throw e;
       });
       await d.opened?.(client, order);
-      if (creditFils === order.grossFils) {
-        await settleByCredit(client, id);
-      }
+      // credit is money taken: nothing starts while something is owed
+      const covered = creditFils === order.grossFils
+        && !(await stillOwed(d, order));
+      if (covered) await settleByCredit(client, id);
       // the pick opens the matching job, named by this order (4lm)
       const job = picked ? await d.book.openJob(client, id, picked,
         `Your ${picked}`) : null;
       // covered by credit: its work starts as a verified payment's does,
       // once its job stands; a failed start is made good by the runner
-      if (creditFils === order.grossFils) await startPaid(d, client, id);
+      if (covered) await startPaid(d, client, id);
       return { ok: true, order: (await d.book.order(client, id))!,
         ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },
     /** Whether the order may be paid now, or the code that says it
      * waits (LEDGER 4re): used by the page before it shows a button. */
     async payState(client: string, id: string):
-    Promise<R<object>> {
+    Promise<R<object> & { short?: number }> {
       const o = await d.book.order(client, id);
       if (!o) return refuse("no-order", "No such order.");
       if (o.state === "paid") return paidAlready();
@@ -362,10 +354,12 @@ export function createFlow(d: FlowDeps) {
       }
       const p = priced.order;
       const due = p.grossFils - p.creditFils;
-      // a practice order at 0 opens with no provider called (5ca)
-      if (p.grossFils === 0) {
+      // nothing to charge, a practice order at 0 (5ca) or one the study
+      // credit covers: it opens with no provider called
+      if (due === 0) {
         await d.book.amend(client, id, { lines: p.lines,
-          netFils: 0, grossFils: 0, creditFils: 0 });
+          netFils: p.netFils, grossFils: p.grossFils,
+          creditFils: p.creditFils });
         const free = await settleByCredit(client, id);
         if (!free.ok) return free;
         await startPaid(d, client, id);

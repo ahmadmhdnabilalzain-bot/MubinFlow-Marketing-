@@ -1,4 +1,4 @@
-// The ads run door over Zernio (LEDGER 4un, 4rw): what each campaign
+// The ads run door over Zernio (LEDGER 4un, 5di): what each campaign
 // spent and showed on a Gulf day, the pause, and the account's totals,
 // all through the connector and all in dirhams (a figure in another
 // currency is an error, never converted). A campaign is read or paused
@@ -15,8 +15,9 @@ import {
  * status change: Meta ads are `facebook`, X ads `twitter`). */
 export const ZERNIO_PLATFORM: Record<AdsPlatform, string> = {
   meta: "facebook", tiktok: "tiktok", google: "google",
+  youtube: "google",
   snapchat: "snapchat", linkedin: "linkedin", x: "twitter",
-  pinterest: "pinterest" };
+  reddit: "reddit" };
 
 /** What the door needs of the connector. */
 export interface ZernioRun {

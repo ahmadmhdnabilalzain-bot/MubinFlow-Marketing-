@@ -30,7 +30,7 @@ its line in the table. Put evals in `evals/<pack>/<unit>-questions.md`.
 - D25 (S14400+): platform-specs, app-marketing and ecommerce. Every
   size, length and limit read from the platform's own page today,
   dated, with the earlier reading kept as a dated line.
-- D26 (S14500+): video-editing, media-generation and out-of-home.
+- D26 (S14500+): video-editing and media-generation.
 - D27 (S14600+): elevenlabs, gemini, higgsfield, scrapecreators and
   zernio. Each setting from the vendor's own reference read today.
   Spend nothing: no paid call, no new account.

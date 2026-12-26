@@ -1,12 +1,15 @@
 // Filing the hosting answer, each adjustment round, the client's final
 // approval and the live check of a website job (LEDGER 4lo). Each is
 // one record and one history event in one transaction.
+import {
+  MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
+} from "./job-adjust";
 import type {
   MarketingAdjustmentRound, MarketingFinalApproval, MarketingJobBy,
   MarketingJobHosting, MarketingLiveCheck, MarketingSiteBar,
 } from "@payroll/contract";
 import {
-  MARKETING_ARTIFACTS, marketingRoundKey, marketingStepRecordKey,
+  marketingRoundKey, marketingStepRecordKey,
   MARKETING_REVISION_ROUNDS,
   MARKETING_ROUNDS_USED_MESSAGE,
 } from "@payroll/contract";
@@ -17,7 +20,6 @@ import { marketingCloseNoHostIn } from "./client-followup";
 import type { MarketingStoreOps } from "../ports/store";
 import { marketingVisualProblems } from "./floor-gate";
 import { marketingEnsureReferences } from "./references";
-import { marketingToldCut } from "./told-cut";
 
 type A = Promise<MarketingAnswer<object, string>>;
 type Env = MarketingJobEnv;
@@ -96,17 +98,11 @@ export async function marketingAskAdjustmentIn(tx: MarketingStoreOps,
   if (!put.ok) return put;
   const ev = await marketingLogIn(tx, now, { client: a.client,
     job: a.jobNumber, by, kind: "adjustment", ref: `round ${round}`,
-    what: marketingToldCut(`Round ${round} of ${
-      MARKETING_REVISION_ROUNDS} asked: ${a.request}`, 300) });
+    what: `Round ${round} of ${
+      MARKETING_REVISION_ROUNDS} asked: ${a.request}` });
   return ev.ok ? marketingOk({ round }) : ev;
 }
 
-const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
-/** Who makes a build and who reviews it, from the roster. */
-export const MARKETING_BUILD_MAKER: string = BUILD?.producer
-  ?? "web-developer";
-export const MARKETING_BUILD_REVIEWER: string = BUILD?.reviewers[0]
-  ?? "quality-reviewer";
 
 /** True when the round's change was made and the reviewer passed it. */
 async function roundPassed(tx: MarketingStoreOps,
@@ -143,7 +139,7 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: k.client,
       job: k.jobNumber, by, kind: "adjustment", ref: `round ${k.round}`,
-      what: marketingToldCut(`Round ${k.round} done: ${change}`, 300) });
+      what: `Round ${k.round} done: ${change}` });
     return ev.ok ? marketingOk() : ev;
   });
 }

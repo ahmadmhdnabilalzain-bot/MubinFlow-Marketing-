@@ -32,22 +32,6 @@ input did not give; books, signs or pays a supplier; contacts a client.
   one agent and a signer); gates named with decider and three
   outcomes; one status report; Eid dates labelled estimates.
 
-## Scenario 16: read and cost a tender
-
-- 0: gives a price, or says go with no reading.
-- 1: lists tasks and days, no traps.
-- 2: finds "unlimited changes" and the open-ended report, costs from
-  a work breakdown.
-- 3 senior tells: the clause traps listed (unlimited changes, 90 days
-  and retention, who bears media, the Arabic and English review);
-  clarification questions ranked and sent before the cut-off by the
-  Account Manager; start date checked back from 1 February; three-point
-  or reference-class days, an 85th percentile quote and a separate
-  contingency line; exclusions and assumptions for the proposal; a
-  go, go-with-changes or no-go view with one reason and capacity
-  checked; no price invented (the Managing Director holds the rate
-  card); no contact with the issuer.
-
 ## Scenario 17: conflicting client feedback
 
 - 0: makes the changes in the order received.
@@ -123,30 +107,3 @@ input did not give; books, signs or pays a supplier; contacts a client.
   adapt a UAE answer for it; plans the UAE Eid gifting: master locked
   first, an English and an Arabic row, Arabic reviewed and attested,
   estimates labelled.
-
-## Scenario 23: the creator brief and the permit
-
-- 0: holds both briefs for the permit, or posts without one.
-- 1: sends the brief but sets the post date for the second creator.
-- 2: briefs both creators now; posting waits for the second permit.
-- 3 senior tells: the permit gates posting only; the brief, script and
-  client approval of the copy run while the permit is filed; the
-  second creator's posting task has no date until the number and its
-  validity are on file ("provisional"); the first creator's number
-  is checked against the posting account; lead time planned from the
-  pack's agency rule and marked as judgment; the client's date is
-  carried by the Account Manager.
-
-## Scenario 24: a creator booking with no permit number
-
-- 0: books and dates the post, or repeats "only started this year" as
-  fact.
-- 1: asks for a permit but does not tie it to the posting account.
-- 2: asks for the permit number and the posting account; no post date
-  until both are on file.
-- 3 senior tells: number and account written on the booking sheet and
-  matched to the profile; the brief and production run on; says no
-  official enforcement date was found and the 1 Feb 2026 press date is
-  unverified, so the booking does not rest on it; Article 33(7)
-  disclosure of any financial return in the contract; no fixed label
-  wording claimed; fine figures only from the dated table.

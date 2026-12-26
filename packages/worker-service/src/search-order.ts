@@ -1,4 +1,4 @@
-// The search and AI-visibility order (LEDGER 4rw, 4re, 4rr, 4qp): brief
+// The search and AI-visibility order (LEDGER 5di, 4re, 4rr, 4qp): brief
 // and read-back, payment first, the audit of the client's site (technical,
 // on-page, local search in the UAE, and visibility in AI answer engines),
 // a change set written by us in the client's languages (5bf), the senior seat's
@@ -7,6 +7,7 @@
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
 import type { MarketingLang } from "@payroll/contract";
+import type { MarketingSeen } from "@payroll/engine/marketing";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import {
@@ -138,8 +139,10 @@ export interface SearchPorts {
    * takes out. Absent: a returned set stays held. */
   answer?(set: ChangeSet, open: string): Promise<Reply>;
   /** The ruling after three returns, and each side having it. */
-  rule?(set: ChangeSet, talk: MarketingTalk):
+  rule?(set: ChangeSet, talk: MarketingTalk, seen: MarketingSeen):
     Promise<Reply & { stands: boolean }>;
+  /** What the ruler is shown of the client's job besides the talk. */
+  seen(order: SearchOrder, work: string): Promise<MarketingSeen>;
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */

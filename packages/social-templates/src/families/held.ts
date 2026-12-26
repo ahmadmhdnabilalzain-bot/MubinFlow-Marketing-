@@ -19,7 +19,7 @@ export const HELD: Record<string, string> = {
   hearth: `${R} (imagery, originality)`,
   crumb: `${R} (English: imagery, originality)`,
   menu: `${R} (originality)`,
-  poster: SINGLE, collage: SINGLE, billboard: SINGLE,
+  poster: SINGLE, collage: SINGLE, slant: SINGLE,
   ledger: `${R} (imagery, originality)`,
   statement: `${R} (originality, imagery)`,
   panel: `${R} (imagery, originality)`,

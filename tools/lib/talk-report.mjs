@@ -1,7 +1,7 @@
 // The call table as written: totals per order, then each row.
 const PHASES = ['all', 'round', 'most'];
 const usd = (v) => `$${v.toFixed(2)}`;
-const code = (by) => ({ compositor: 'cmp', copywriter: 'cw' }[by]
+const code = (by) => ({ copywriter: 'cw' }[by]
   ?? by.split('-').map((w) => w[0]).join(''));
 const short = (m) => (m ?? '').replace('claude-', '')
   .replace(/-(\d)-(\d)$/, ' $1.$2');

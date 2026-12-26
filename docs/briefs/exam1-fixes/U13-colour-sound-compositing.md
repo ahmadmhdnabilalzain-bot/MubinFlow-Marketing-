@@ -33,9 +33,9 @@ framework.
 
 ## Files you own
 
-- skills/colourist/
-- skills/sound-designer/
-- skills/compositor/
+- skills/colour-grading/
+- skills/sound-design/
+- skills/compositing/
 - and their evals folders
 
 

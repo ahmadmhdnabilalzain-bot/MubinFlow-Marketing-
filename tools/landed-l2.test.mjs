@@ -5,9 +5,6 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { runScriptTests } from './lib/script-test.mjs';
 
-const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
-
 const PACK = "skills/ppc-specialist";
 const LIB = join(PACK, "library", "l2");
 const read = (p) => readFileSync(p, "utf8");
@@ -16,11 +13,11 @@ const flat = (s) => s.replace(/\s+/g, " ");
 const METHODS = [
   "google-account-campaign-settings", "google-assets-reference",
   "rsa-assets-and-ad-strength", "local-call-lead-assets",
-  "display-and-remarketing", "app-campaigns", "merchant-center-feed",
+  "display-and-remarketing", "merchant-center-feed",
   "google-editor-and-planners", "offline-conversion-import",
-  "microsoft-ads-import", "tiktok-ads-reference",
-  "snapchat-ads-reference", "linkedin-reference", "dv360-reference",
-  "pinterest-x-reddit", "meta-capi-quality",
+  "tiktok-ads-reference",
+  "snapchat-ads-reference", "linkedin-reference",
+  "x-reddit", "meta-capi-quality",
 ];
 const PLAYBOOKS = ["google-settings-audit", "other-channel-test-brief",
   "signal-quality-sprint"];
@@ -40,17 +37,13 @@ test("1 every topic has a file at the bar, with sources", () => {
   const src = read(join(PACK, "sources.md"));
   const ids = [...src.matchAll(/^## S(91\d\d)$/gm)].map((m) => m[1]);
   assert.ok(ids.length >= 40, `only ${ids.length} S91xx sources`);
-  const first = src.slice(src.indexOf("## S9100"));
-  assert.ok(!/retrieved: (?!2026-12-14)/.test(first));
+  const own = src.split(/^(?=## S)/m).filter((b) => /^## S91/.test(b));
+  assert.ok(!/retrieved: (?!2026-12-14)/.test(own.join("")));
 });
 
 test("2 runs are stated and paid tools marked", () => {
   assert.ok(flat(read(join(LIB, "rsa-assets-and-ad-strength.md")))
     .includes("Own run on 2026-12-14"));
-  assert.ok(flat(read(join(LIB, "dv360-reference.md")))
-    .match(OWN));
-  assert.ok(flat(read(join(LIB, "dv360-reference.md")))
-    .includes("Nothing here was run"));
 });
 
 test("3 playbooks have a gate; examples are invented UAE firms", () => {
@@ -117,11 +110,9 @@ test("8 craft map marks the filled topics held with a file", () => {
     + read("docs/assessment/craft-map/ppc-specialist-2.md"));
   for (const w of ["Display and remarketing: **held**",
     "Merchant Center, feeds and product data: **held**",
-    "App campaigns: **held**",
     "Local, call and lead-form assets: **held**",
-    "Microsoft Advertising: **held**",
     "Snapchat ads: **held**",
-    "Pinterest, X and Reddit ads: **held**",
+    "X and Reddit ads: **held**",
     "Offline conversion import and CRM sync: **held**"]) {
     assert.ok(map.includes(w), `map lacks "${w}"`);
   }

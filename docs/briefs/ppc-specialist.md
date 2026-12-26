@@ -80,7 +80,6 @@ Templates: `paid-media-plan`, `campaign-build`, `paid-report`.
 ## Artifacts
 
 Produces: `paid-media-plan`, `campaign-build`, `paid-report`.
-Uses: `experiment-plan` (owned by cro-specialist).
 Consumes: `marketing-strategy`, `budget-allocation`, `keyword-map`,
 `copy-deliverable`, `design-deliverable`, `measurement-plan`.
 Signed off by: performance-lead.

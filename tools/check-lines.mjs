@@ -8,11 +8,13 @@ export const MAX = 80;
 export const ROOTS = ['engines', 'skills', 'evals', 'org', 'tools', 'agents',
   'packages', 'apps', 'scripts', 'docs', 'protocol', 'knowledge-index',
   'tests'];
-// The owner's words are kept verbatim: never reflowed, never checked.
+// The owner's words are kept verbatim: never reflowed, never checked. They
+// are the files whose path starts with OWNER_WORDS.
 // site-v2/en and site-v2/ar are written by `npm run render` and are not in
 // git; their JSON-LD holds long strings that no line break can split.
 // packages/studio/assets is fetched or made on a machine (git-ignored).
-export const SKIP_PATHS = ['docs/direction', 'site-v2/en', 'site-v2/ar',
+export const OWNER_WORDS = 'docs/history/chat-owner-';
+export const SKIP_PATHS = ['site-v2/en', 'site-v2/ar',
   'packages/studio/assets'];
 // Skills copied from public sources keep their own text; a folder that
 // starts with "_" there is ours and is checked.
@@ -109,7 +111,8 @@ export function main(argv) {
       files.push(...listFiles(abs, (d) => skipped.has(d)));
     }
   }
-  for (const file of files) {
+  const owner = path.join(root, OWNER_WORDS);
+  for (const file of files.filter((f) => !f.startsWith(owner))) {
     const text = fs.readFileSync(file, 'utf8');
     for (const h of findLongLines(text, MAX, file)) {
       const rel = path.relative(root, file).split(path.sep).join('/');

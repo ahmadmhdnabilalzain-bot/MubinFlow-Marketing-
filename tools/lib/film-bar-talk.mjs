@@ -119,7 +119,9 @@ export async function barTalk(a) {
   if (a.changed) return { remake: true };
   const ruling = rulingOf(talk);
   // a ruled talk one side never confirmed holds the film, whatever it ruled
-  if (ruling && talk.state !== 'confirmed') return { hold: holdRow(a, ruling) };
+  if (ruling && talk.state !== 'confirmed') {
+    return { hold: holdRow(a, ruling, talkProblems([talk])[0]) };
+  }
   if (ruling && talk.stands !== false) {
     if (fault() && !record.recut.ruled) {
       const change = await work(a, orderText(linesOf(record, a.bar),

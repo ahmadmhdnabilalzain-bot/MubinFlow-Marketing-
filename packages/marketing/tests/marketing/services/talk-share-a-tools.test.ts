@@ -65,10 +65,10 @@ const HAND_IN: Record<string, () => Promise<[Ans, M2aRig]>> = {
       patches: [{ path: field, value }], used }), h.r];
   },
   review_record: async () => {
-    const h = await doing("quality-reviewer", "review", "proposal-draft",
+    const h = await doing("quality-reviewer", "review", "client-update",
       "in-review");
     return [await h.call("review_record", { client: CLIENT, used,
-      ref: { artifact: "proposal-draft", version: 1 } }), h.r];
+      ref: { artifact: "client-update", version: 1 } }), h.r];
   },
   signoff_decide: async () => {
     const h = await doing("account-manager", "sign-off",

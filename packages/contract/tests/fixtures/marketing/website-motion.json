@@ -18,11 +18,6 @@
         "by": "quality-reviewer",
         "verdict": "agree",
         "date": "2027-06-22"
-      },
-      {
-        "by": "cro-specialist",
-        "verdict": "agree",
-        "date": "2027-06-22"
       }
     ],
     "signOff": {
@@ -37,10 +32,6 @@
       }
     ],
     "handOff": [
-      {
-        "to": "cro-specialist",
-        "next": "Read the page with the motion"
-      },
       {
         "to": "seo-specialist",
         "next": "Read the page with the motion"
@@ -113,20 +104,6 @@
         "by": "quality-reviewer",
         "verdict": "agree",
         "note": "Smooth at 60 fps",
-        "date": "2027-06-22"
-      },
-      {
-        "concept": "both-depth",
-        "by": "cro-specialist",
-        "verdict": "change",
-        "note": "Cards hide the button",
-        "date": "2027-06-21"
-      },
-      {
-        "concept": "both-depth",
-        "by": "cro-specialist",
-        "verdict": "agree",
-        "note": "Cards moved clear",
         "date": "2027-06-22"
       },
       {

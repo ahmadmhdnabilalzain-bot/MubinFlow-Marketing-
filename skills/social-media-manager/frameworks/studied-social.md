@@ -103,9 +103,10 @@ numbered there and used below. All paths below are inside
 
 ## Case notes and entries
 
-The library holds no case films or entry notes; use it for the craft
+The library holds no case films or results notes; use it for the craft
 inside an idea. For the note itself, see
-[award craft](award-craft.md): one idea, an insight from the client's
+[idea tests](idea-tests-and-results-note.md):
+one idea, an insight from the client's
 own data, a mechanic the brand owns, a result with a control and a
 statement of what was real.
 

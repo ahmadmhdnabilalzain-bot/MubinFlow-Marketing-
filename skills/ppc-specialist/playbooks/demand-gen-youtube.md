@@ -65,10 +65,6 @@ wants to replace Display campaigns.
 - Measurement: brand, search and conversion lift exist for Demand Gen and
   YouTube; Brand Lift in Demand Gen is on an allowlist [S808]. Ask Google
   in writing before promising a study to a client.
-- Creator videos: the creator partnerships hub in Google Ads manages
-  sponsored creator video discovery and reporting for linked videos
-  [S809]; permits and paid-use clauses still apply
-  ([creator ads](creator-spark-partnership-ads.md)).
 - Display campaigns are moving into Demand Gen; Video action campaigns
   have been upgraded [S30][S809]. Do not build either as a new type.
 

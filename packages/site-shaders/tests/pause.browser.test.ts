@@ -31,7 +31,10 @@ async function open(lang: string, body: string): Promise<Page> {
 async function pages(lang: string): Promise<[string, Page][]> {
   const mount = await bundle('import { mount } from "./src/runtime";'
     + 'mount(document.getElementById("box")!, { preset: "orb", colours: '
-    + `${JSON.stringify(BRAND)} }, { webgl: true, reducedMotion: false });`);
+    // no frame budget here, as in the export below: on a loaded machine
+    // it swaps to the still picture and takes the button away
+    + `${JSON.stringify(BRAND)}, budget: { maxSlow: 31 } }, `
+    + "{ webgl: true, reducedMotion: false });");
   const bg = await bundle('import { mountShaderBg } from '
     + '"../site-runtime/src/shader-bg";mountShaderBg(document'
     + '.getElementById("box")!, { webgl: true, reducedMotion: false, '

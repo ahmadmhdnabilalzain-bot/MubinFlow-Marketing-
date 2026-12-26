@@ -155,8 +155,7 @@ describe("an alarm sent up", () => {
     const dir = path.resolve(__dirname, "../../../src/marketing/services");
     const callers = fs.readdirSync(dir).filter((f) => /marketingTalkHold\(/
       .test(fs.readFileSync(path.join(dir, f), "utf8"))).sort();
-    expect(callers).toEqual(["billing-order.ts", "job.ts", "talks.ts",
-      "zip-deliver.ts"]);
+    expect(callers).toEqual(["job.ts", "talks.ts", "zip-deliver.ts"]);
   });
 
   it("passes the channel's probe", async () => {

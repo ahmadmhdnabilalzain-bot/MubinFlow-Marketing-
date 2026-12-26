@@ -17,20 +17,26 @@ const get = (p: string) => kit.files.find((f) => f.path === p)!.bytes;
 describe("business kit", () => {
   it("makes every item in both editions", () => {
     const paths = kit.files.map((f) => f.path);
-    for (const p of ["profile/profile-en.pdf", "profile/profile-ar.pdf",
-      "profile/profile-en.docx", "profile/profile-ar.docx",
+    expect(paths.filter((p) => /profile/i.test(p))).toEqual([]);
+    for (const p of ["letterhead/letterhead-ar.docx",
+      "print/letterhead-en.pdf",
       "deck/deck-en.pptx", "deck/deck-ar.pptx",
       "letterhead/letterhead-en.docx", "print/letterhead-ar.pdf",
       "print/card-1-front-en.pdf", "print/card-1-back-ar.pdf",
-      "signature/email-signature-1.html", "vcard/1.vcf", "qr/site.svg",
+      "signature/email-signature-1.html", "qr/site.svg",
       "data-sheet.json"]) expect(paths).toContain(p);
+  });
+  it("makes no digital card: no page, tag record or contact file", () => {
+    expect(kit.files.map((f) => f.path)
+      .filter((p) => /^(card|nfc|vcard)\/|\.vcf$/.test(p)))
+      .toEqual([]);
   });
   it("passes every check, and the checks ran on every file", () => {
     expect(kit.checks.every((c) => c.ok)).toBe(true);
     const names = kit.checks.map((c) => c.name);
     for (const n of ["fonts-glyphs", "arabic-shaping", "links",
-      "pdf:profile-ar", "docx:profile-ar", "pptx:deck-ar",
-      "signature:sig-1", "vcard:vcard-1", "qr:site",
+      "docx:letterhead-ar", "pptx:deck-ar",
+      "signature:sig-1", "qr:site",
       "print:card-1-back-ar", "print:letterhead-en"]) {
       expect(names).toContain(n);
     }
@@ -53,6 +59,12 @@ describe("business kit", () => {
     expect(m.arabicLines.length).toBe(kit.arabic.length);
     expect(m.notice).toMatch(/No claim of compliance/);
   });
+  it("calls no presentation a company profile", () => {
+    for (const l of ["en", "ar"]) {
+      const body = textOf(readZip(get(`deck/deck-${l}.pptx`)));
+      expect(body).not.toMatch(/company profile|ملف الشركة/i);
+    }
+  });
   it("hashes each file in the manifest", () => {
     const m = JSON.parse(kit.manifest);
     expect(m.files.length).toBe(kit.files.length - 0);
@@ -62,14 +74,14 @@ describe("business kit", () => {
     const dir = mkdtempSync(join(tmpdir(), "bk-"));
     writeBusinessKit(kit, dir);
     expect(existsSync(join(dir, "manifest.json"))).toBe(true);
-    expect(readFileSync(join(dir, "vcard/1.vcf"), "utf8"))
-      .toContain("BEGIN:VCARD");
+    expect(readFileSync(join(dir, "signature/email-signature-1.html"),
+      "utf8")).toContain("<table");
   });
   it("opens the Arabic DOCX and deck right to left", () => {
-    const dx = textOf(readZip(get("profile/profile-ar.docx")));
+    const dx = textOf(readZip(get("letterhead/letterhead-ar.docx")));
     expect(dx).toMatch(/<w:bidi\/>/);
     expect(dx).toContain("كثبان للمقاولات");
-    const en = textOf(readZip(get("profile/profile-en.docx")));
+    const en = textOf(readZip(get("letterhead/letterhead-en.docx")));
     expect(en).not.toMatch(/<w:bidi\/>/);
     expect(textOf(readZip(get("deck/deck-ar.pptx")))).toMatch(/rtl="1"/);
   });

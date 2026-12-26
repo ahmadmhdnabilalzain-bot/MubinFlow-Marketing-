@@ -18,8 +18,7 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    length named, aim at 45. A
    film of 60 seconds or more is either teaching or a brand story
    (three acts with a want): write whichever the Creative Director's
-   brief asks, and for teaching use the
-   [long-form playbook](long-form-and-podcast-scripts.md). Done when
+   brief asks,. Done when
    seconds per beat are budgeted.
 2. **Write the hook as picture plus words.** The forms, the count rule
    and the window are in [hooks](../frameworks/verbal-hooks-retention.md)
@@ -108,8 +107,8 @@ the voice-over.
 - **Talking head vs voice-over**: talking head for trust (a doctor, a
   roaster); voice-over for demonstrations. With sound-off, add
   captions.
-- **UGC style vs polished**: UGC style for stage 1 to 2 prospecting;
-  polished for brand and stage 4 to 5 [judgment].
+- **phone-shot style vs polished**: phone-shot style for stage 1 to 2
+  prospecting; polished for brand and stage 4 to 5 [judgment].
 - **Humour**: only if the voice guide permits and the Arabic gate (4me)
   confirms it travels across nationalities in the UAE audience.
 - **Trending audio**: leave to the Social Media Manager; licensing

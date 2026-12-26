@@ -14,8 +14,8 @@ describe("when the HTML writer cannot run", () => {
       logo: false });
     const m = JSON.parse(k.manifest);
     expect(m.notes.join(" ")).toMatch(/classic writer used.*no renderer/);
-    expect(k.files.map((f) => f.path))
-      .not.toContain("profile/profile-bilingual.pdf");
+    expect(k.files.map((f) => f.path).filter((p) => /profile/.test(p)))
+      .toEqual([]);
     expect(k.checks.every((c) => c.ok)).toBe(true);
   }, 120000);
 });

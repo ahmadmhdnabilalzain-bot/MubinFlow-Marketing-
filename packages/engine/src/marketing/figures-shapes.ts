@@ -164,7 +164,7 @@ export function marketingWhyNotGiven(platform: string, figure: string,
   const words = figure.replace(/([A-Z])/g, " $1").toLowerCase();
   const hit = (said ?? []).find((n) => typeof n?.what === "string"
     && n.what.toLowerCase().includes(words));
-  return typeof hit?.why === "string" ? hit.why.slice(0, 280)
+  return typeof hit?.why === "string" ? hit.why
     : `${platform} gives no ${words} by day`;
 }
 

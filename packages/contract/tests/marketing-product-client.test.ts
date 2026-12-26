@@ -74,7 +74,7 @@ describe("client settings", () => {
 });
 describe("content choice", () => {
   checkRecord("content-choice", MarketingContentChoice, [
-    ["a kind outside the twelve", "kinds.0", "podcast"],
+    ["a kind outside the list", "kinds.0", "podcast"],
     ["no ticked kind", "kinds", []],
     ["a repeated kind", "kinds", ["image", "image"], "kinds"],
     ["no mode", "mode", undefined],

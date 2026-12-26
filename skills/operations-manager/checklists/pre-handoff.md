@@ -1,8 +1,8 @@
-# Checklist: pre-handoff for ops-review and sop
+# Checklist: pre-handoff for monthly operations figures and sop
 
 Each item passes or fails on evidence. Fix failures before sending.
 
-## ops-review
+## monthly operations figures
 - [ ] Every metric shows n, period, formula (definitions block).
 - [ ] Each metric can be recomputed from the log extract in the
       appendix.

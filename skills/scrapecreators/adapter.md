@@ -1,9 +1,10 @@
 # The product's adapter
 
-Verified: 2026-12-14 (against packages/public-provider)
+Verified: 2026-12-25 (against packages/public-provider)
 
 Where the code lives: `packages/public-provider`. It serves the port
-`MarketingPublicFigures` for `tiktok`, `instagram` and `facebook`
+`MarketingPublicFigures` for `tiktok`, `instagram`,
+`facebook`, `linkedin` (company pages), `youtube`, `x` and `snapchat`
 through the vendor's own API, off unless a key is stored.
 The owner dropped Apify (`LEDGER.md` 4bu); the Apify build is
 removed. The direct key is not yet released, so no live call has
@@ -97,7 +98,7 @@ read beside the figures port, by the same key path and bounds:
 
 - A rising-hashtag claim: two `tag` reads a week apart, distinct
   creators counted from the one-way keys, not names.
-- A sound check: `sound` read, then the sound designer for rights.
+- A sound check: `sound` read, then the film editor for rights.
 - A market question about a topic in the news: `news`, with the
   caution that it shows what ranks, not what people search for.
 - Not suited: a person-level question ("who posted this"); the reader
@@ -108,9 +109,12 @@ read beside the figures port, by the same key path and bounds:
 - Profiles: read them through the profile endpoints above. A
   figure that was not read goes in `notRead`; do not invent a
   follower count from a post `user` object without measuring it.
-- Platforms: the port serves three. X, YouTube and LinkedIn are
-  not in `SERVED` and the contract's platform list must grow before
-  they are returned.
+- LinkedIn gives no follower count; its posts come by page, seven at
+  most. X gives the account's most popular posts, not its latest, so
+  how often it posts cannot be read. Snapchat gives no posts. YouTube
+  is asked of Google first, and here only where Google is not
+  connected. A call records what it could cost; none of these four has
+  been called live.
 - Price table: done (credits per endpoint at USD 0.00188, read day,
   freshness guard).
 - Spend: `credits_charged` is read per call and settles

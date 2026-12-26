@@ -5,6 +5,7 @@ import type { Identity } from "@payroll/marketing-brand-kit";
 import { contrast } from "@payroll/marketing-brand-kit";
 import { onGround, tokensOf } from "./design";
 import type { View } from "./gate";
+import { phoneRun } from "./gate";
 import { label } from "./labels";
 import { dataUri, devicePng } from "./look";
 import { lockupItems } from "./page";
@@ -70,7 +71,7 @@ export function cardHtml(id: Identity, v: View, i: number, qr?: CardQr,
 export function letterheadHtml(id: Identity, v: View): string {
   const t = tokensOf(id);
   const [w, h] = A4_MM.map(pxOfMm) as [number, number];
-  const bits = [v.name, v.address, v.phones[0], v.email, v.web]
+  const bits = [v.name, v.address, phoneRun(v, v.phones[0]!), v.email, v.web]
     .filter((s): s is string => !!s).join("  |  ");
   const legal = [v.licence && `${label("licence", v.lang)}: ${v.licence}`,
     v.trn && `${label("trn", v.lang)}: ${v.trn}`].filter(Boolean)

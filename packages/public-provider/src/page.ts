@@ -12,11 +12,17 @@ export type Feed = { ok: true; items: Item[]; complete: boolean;
 export type FeedFail = PublicRefusal & { micros: number };
 
 const idOf = (i: Item) => String(i?.aweme_id ?? i?.code ?? i?.id
-  ?? i?.post_id ?? "");
+  ?? i?.post_id ?? i?.rest_id ?? "");
+/** LinkedIn serves at most seven pages; it gives no cursor. */
+const LINKEDIN_PAGES = 7;
 
 function params(p: Served, h: string, url: string, cursor?: string):
 Record<string, string> {
   if (p === "facebook") return { url, ...(cursor ? { cursor } : {}) };
+  if (p === "linkedin") return { url, page: cursor ?? "1" };
+  if (p === "x") return { handle: h };
+  if (p === "youtube") return { handle: h, sort: "latest",
+    ...(cursor ? { continuationToken: cursor } : {}) };
   const c = p === "tiktok" ? "max_cursor" : "next_max_id";
   return { handle: h, ...(cursor ? { [c]: cursor } : {}) };
 }
@@ -24,7 +30,7 @@ Record<string, string> {
 export async function readFeed(call: Caller, p: Served, h: string,
   url: string, since: number, pages: number, deadline: number):
 Promise<Feed | FeedFail> {
-  const ep = ENDPOINTS[p].posts;
+  const ep = ENDPOINTS[p].posts!;
   const seen = new Set<string>();
   const items: Item[] = [];
   let micros = 0, cursor: string | undefined, done = false, bad = 0;
@@ -39,7 +45,9 @@ Promise<Feed | FeedFail> {
     const fresh = listOf(p, r.body).filter((i) => !seen.has(idOf(i)));
     fresh.forEach((i) => seen.add(idOf(i)));
     items.push(...fresh);
-    cursor = nextOf(p, r.body);
+    cursor = p !== "linkedin" ? nextOf(p, r.body)
+      : fresh.length > 0 && n + 1 < LINKEDIN_PAGES ? String(n + 2)
+        : undefined;
     const last = fresh[fresh.length - 1];
     const t = last ? Date.parse(postTime(p, last) ?? "") : NaN;
     // Rule 1 (no cursor) or rule 2 (reached the since date); a page of

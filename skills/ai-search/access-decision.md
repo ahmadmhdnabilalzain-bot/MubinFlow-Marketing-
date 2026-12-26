@@ -117,9 +117,6 @@ The decision is the client's; you prepare it and they sign it off.
 
 ## More Choosing
 
-- Brief: brand with ads on ChatGPT. Do not block OAI-AdsBot: the ad
-  landing page check needs it [S14050]. Why not a blanket OpenAI
-  block.
 - Brief: legal or privacy duty to keep a section private. Login,
   not robots.txt, because user-fetch bots may not obey it [S14050].
   Why not a Disallow: it is a request.

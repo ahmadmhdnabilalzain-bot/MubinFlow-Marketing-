@@ -21,7 +21,7 @@ file is about units delivered against units contracted.
 ## Check order when delivery is low
 
 1. Plan and order: do the booked units, dates and budget match the
-   approved plan? A typing error on the IO explains many shortfalls.
+   approved plan? A typing error in the set-up explains many shortfalls.
 2. Dates and day-parting: does the start date follow the parent's start
    (see [trafficking](../playbooks/trafficking-and-tag-qa.md))?
 3. Creative: approved, loaded, assigned to the line, correct size.
@@ -45,12 +45,11 @@ publisher for that report [S307].
 
 ## Over-delivery
 
-1. Check the cap on the IO and who serves. With a third-party server
-   the bonus cap in the IAB and 4A's model terms (US, not UAE law) is
-   10% [S308].
-2. Ask the publisher to pause once the guaranteed level is reached;
-   notice in writing, and expect up to two days to stop [S308].
-3. Done when the units billed are at most the agreed cap.
+1. Check the campaign's daily and lifetime caps and who set them.
+2. Compare the month with the platform's own limit before calling it a
+   fault (Google caps a month at 30.4 times the daily budget).
+3. Done when the spend is inside the approved envelope or the client has
+   been told in writing.
 
 ## Over-narrow targeting test
 

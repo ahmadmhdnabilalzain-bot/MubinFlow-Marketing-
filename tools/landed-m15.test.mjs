@@ -143,6 +143,23 @@ test('6 index links every file; the Router has my item; cap holds', () => {
   }
 });
 
+// Held lines cut with their pages (5di); headers keep the first counts.
+const CUT = {
+  logo: ['Sonic logos and audio identity',
+    'Signage, vehicle and large-format application'],
+  cd: ['Briefing creators and freelancers',
+    'Media-neutral and integrated thinking',
+    'Experiential, activation and event ideas',
+    'Creative technology, interactive and installation',
+    'Brand partnerships and sponsorship ideas',
+    'Naming and brand architecture', 'Packaging direction',
+    'Retail, in-store and environmental design direction',
+    'Out-of-home and cinema creative',
+    'Email, web and app creative direction',
+    'Creator and influencer creative', 'Freelancers, studios and talent',
+    'Creative department finance and capacity'],
+};
+
 test('8 the maps mark my topics held and the counts match the lines', () => {
   for (const k of Object.keys(PACKS)) {
     const m = read(PACKS[k].map);
@@ -155,7 +172,9 @@ test('8 the maps mark my topics held and the counts match the lines', () => {
     const tree = m.slice(m.indexOf('## The tree'),
       m.indexOf('## Tools a top practitioner'));
     const n = (w) => (tree.match(new RegExp(`: ${w}\\b`, 'g')) || []).length;
-    assert.equal(n('held'), g('Held'), `${k} held lines`);
+    const cut = CUT[k] ?? [];
+    for (const t of cut) assert.ok(!tree.includes(`- ${t}`), `${k} ${t}`);
+    assert.equal(n('held') + cut.length, g('Held'), `${k} held lines`);
     assert.equal(n('thin'), g('Thin'));
     assert.equal(n('missing'), g('Missing'));
   }

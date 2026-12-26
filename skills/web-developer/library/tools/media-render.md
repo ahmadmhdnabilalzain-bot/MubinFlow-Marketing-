@@ -3,7 +3,7 @@
 Verified: 2026-12-24 against the contract and the tool host.
 
 Use it to render a 3D shot for your landing page build. In a
-`landing-page-build` task only the route `shot` is allowed; the other
+`website-build` task only the route `shot` is allowed; the other
 routes are for the video and design makers. Nothing is bought,
 published or sent. The shot text is on the
 [shot source page](shot-source.md).

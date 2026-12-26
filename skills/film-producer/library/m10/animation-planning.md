@@ -3,7 +3,7 @@
 Verified: 2026-12-14. Topic T74. The motion-design pack holds the
 making of motion pieces; the blender pack holds 3D set-up. This file is
 the producer's plan: stages, gates, and what changes cost. It gives no
-price: costing is the `costing-analyst` pack's, from quotes.
+price: costing is the `costing` pack's, from quotes.
 
 ## Stages, each with a gate
 
@@ -39,9 +39,8 @@ the number of places, the number of lines spoken on screen and the number
 of
 language versions. Each is a driver of time. A second of full animation
 costs more than a second of motion graphics; get quotes per second from
-two vendors on the same list (see the
-[rate table](../money-development/uae-rate-table.md)). Hiring a vendor
-spends money: the owner decides.
+two vendors on the same list. Hiring a vendor spends money: the owner
+decides.
 
 ## Trap
 

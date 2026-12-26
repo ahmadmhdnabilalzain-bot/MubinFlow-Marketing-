@@ -3,7 +3,7 @@
 Factual questions an agent must answer from the pack.
 
 ### Q1 What must be true before the managing-director signs the
-recommendation? `cost-model`
+recommendation? cost sheet
 is signed, the strategist's note is on file, and the packages carry
-no price figure; the cost-model is checked for margin. File:
+no price figure; the cost sheet is checked for margin. File:
 `checklists/signoff-recommendation.md`.

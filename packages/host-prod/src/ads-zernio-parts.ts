@@ -1,0 +1,106 @@
+// What each platform's ad needs beyond the words, or why it cannot be
+// had. Every field sent is one that Zernio's own page for the network
+// names (docs.zernio.com/platforms/snapchat-ads/create-ads,
+// /linkedin-ads/create-ads, /reddit-ads/create-ads and
+// /v2/ads/create-ad-account-ad, read 2026-12-25).
+import type {
+  AdsCreative, AdsMend, AdsPlatform,
+} from "@payroll/marketing-worker-service";
+import {
+  ADS_MEDIA, ADS_NAME_CAPS, adsSendsToSite,
+} from "@payroll/contract";
+import type { MarketingAdsForm } from "@payroll/contract";
+import { ALWAYS_CAPPED, apart, bodyOf, CAP } from "./ads-zernio-words";
+import type { ZernioPortDeps } from "./ads-zernio-port";
+
+const GOALS = { followers: "engagement", awareness: "awareness",
+  visits: "traffic" } as Record<string, string>;
+
+/** The longest business name each takes. Snapchat's is its page's; the
+ * other figure is ours. */
+/** The goal asked of the service and what it needs, or nothing: a goal
+ * is never turned into another. Leads need the client's instant form;
+ * Reddit has no engagement goal, so no follower ad is made there. */
+function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
+  const lead = form.goal === "enquiries" || form.goal === "bookings";
+  const to = form.destination;
+  if (lead) return platform === "meta" && to?.kind === "instant-form"
+    ? { goal: "lead_generation", leadGenFormId: to.formId } : undefined;
+  const goal = GOALS[form.goal];
+  if (platform === "reddit" && goal === "engagement") return undefined;
+  return goal ? { goal } : undefined;
+}
+
+export type Parts = { why: string; mend: AdsMend; parts?: never;
+  file?: never; video?: never; second?: never }
+  | { why?: never; mend?: never; parts: object; file?: string;
+    video?: boolean; second?: string };
+
+/** The network's own fields, over the words of one ad. Snapchat shows
+ * no body text, so its words are the headline; Reddit's title is the
+ * line a reader sees. Reddit's comments stay off: we have no door to
+ * answer them. */
+function fieldsOf(x: AdsPlatform, form: MarketingAdsForm, words: string,
+  name: string, site: string | undefined, id: string | undefined) {
+  const link = site ? { linkUrl: site } : {};
+  if (x === "snapchat") {
+    // awareness needs no link, and without one there is no button
+    return { headline: words, businessName: name,
+      ...(form.goal === "awareness" ? {} : link),
+      ...(id ? { identityId: id } : {}) };
+  }
+  if (x === "reddit") {
+    return { headline: words.replace(/\s*\n\s*/g, " "), ...link,
+      callToAction: "CONTACT_US", allowComments: false };
+  }
+  if (x === "linkedin") {
+    return { body: words, headline: name, ...link,
+      ...(site ? { callToAction: "SEE_MORE" } : {}),
+      ...(id ? { organizationId: id } : {}) };
+  }
+  return { body: words, ...(x === "x" ? {} : { headline: name }), ...link,
+    ...(x === "meta"
+      ? { callToAction: "CONTACT_US" } : {}) };
+}
+
+export async function partsOf(d: ZernioPortDeps, client: string,
+  order: string, form: MarketingAdsForm, c: AdsCreative): Promise<Parts> {
+  const b = await d.business(client), x = c.platform;
+  const made = goalOf(form, x);
+  if (!made) return { mend: "goal" as const, why: `an ad for the goal `
+    + `"${form.goal}" cannot be made on ${x}` };
+  const need = ADS_MEDIA[x];
+  if (need && !(c.media && need[c.media.kind])) {
+    return { mend: "media" as const,
+      why: `${x} needs your own ${need.needs} and none is stored` };
+  }
+  // checked before payment by the same rule
+  if (!b.site && adsSendsToSite(x, form.goal)) {
+    return { mend: "site" as const,
+      why: "there is no website address to send people to" };
+  }
+  if (need && !await d.address(client, c.media!.file)) {
+    // checked before payment: here it has gone since
+    return { mend: "media" as const, why: "your file is no longer there" };
+  }
+  const each = apart(c, form);
+  const body = each ? c.text.en : bodyOf(c, form);
+  const second = each ? c.text.ar : undefined;
+  const cap = ADS_NAME_CAPS[x] ?? 255;
+  if (x !== "x" && x !== "reddit" && b.name.length > cap) {
+    return { mend: "long" as const,
+      why: "your business name is too long to be shown on the ad" };
+  }
+  const two = !!(c.text.en && c.text.ar);
+  if ((ALWAYS_CAPPED.includes(x) || two) && [body, second ?? ""].some((t) =>
+    [...t].length > (CAP[x] ?? Infinity))) {
+    return { mend: "long" as const, why: `the words are too long for ${x}` };
+  }
+  const id = await d.identity?.(client, order, x);
+  return { ...(second ? { second } : {}),
+    parts: { ...made, ...fieldsOf(x, form, body, b.name, b.site, id) },
+    // the file's own name stands in what is remembered: its address is
+    // new at every call
+    ...(need ? { file: c.media!.file,
+      video: x !== "tiktok" && c.media!.kind === "video" } : {}) };
+}

@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 Use it when the identity will meet pictures: a site hero, a feed, a
 brochure, a shop wall. The mark is rarely seen alone; the pictures
-around it decide whether it reads as one brand. The logo designer
+around it decide whether it reads as one brand. The Brand Identity Designer
 writes the image rules that protect the mark; commissioning and
 directing a shoot belong to the creative director's photo direction
 file and the photographer's own pack (named, not linked here). We

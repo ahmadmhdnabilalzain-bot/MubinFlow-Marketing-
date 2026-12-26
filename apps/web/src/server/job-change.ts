@@ -14,8 +14,10 @@ import { loadServer } from "./load";
 import type { HostKit } from "./kit";
 import { sceneStandIn } from "./scene-standin";
 import { guardChange } from "./change-guard";
+import { withinChatScope } from "./scope-guard";
 import type { Seat } from "./seat";
 import { serviceOfJob, withUsage } from "../../../../tools/lib/usage.mjs";
+import { chatOn } from "./chat-on";
 
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
@@ -33,26 +35,30 @@ const noAgent: MarketingAdjustAgent = async () => {
 
 async function agentOf(): Promise<MarketingAdjustAgent> {
   if (slot.__mubinAdjust) return slot.__mubinAdjust;
-  const model = process.env["MARKETING_CHAT_MODEL"];
-  if (!model) return noAgent;
+    if (!chatOn()) return noAgent;
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  return (slot.__mubinAdjust = m.runnerAdjustAgentOf(model));
+  return (slot.__mubinAdjust = m.runnerAdjustAgentOf());
 }
 
 /** The client says something in the adjustment chat. A request outside
  * the order is recorded and answered with the plain line (LEDGER 4qy):
  * nothing is priced, quoted or paid. */
-export async function adjustSay(k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData, heard = false) {
-  const g = await guardChange(k, seat, client, job, text(f, "words"));
+export const adjustSay = (k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData, heard = false) =>
+  withinChatScope(job, text(f, "words"),
+    (words) => adjust(k, seat, client, job, words, heard));
+
+async function adjust(k: HostKit, seat: Seat, client: string,
+  job: string, words: string, heard: boolean) {
+  const g = await guardChange(k, seat, client, job, words);
   if (g) return g;
   const chat = marketingAdjustChat({ ports: k.ports,
     agent: await agentOf(), heard });
   // the call names its job, step and role: the door (4sk) needs them
   return withUsage({ job, step: "adjust-chat", role: "account-manager",
     service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
-    () => chat.reply(client, job, text(f, "words"), byClient(seat)));
+    () => chat.reply(client, job, words, byClient(seat)));
 }
 
 const sceneSlot = globalThis as unknown as { __mubinScene?: SceneAgent };
@@ -66,11 +72,10 @@ async function sceneAgentOf(): Promise<SceneAgent | null> {
   if (sceneSlot.__mubinScene) return sceneSlot.__mubinScene;
   const stand = sceneStandIn();
   if (stand) return (sceneSlot.__mubinScene = stand);
-  const model = process.env["MARKETING_CHAT_MODEL"];
-  if (!model) return null;
+    if (!chatOn()) return null;
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  return (sceneSlot.__mubinScene = m.runnerSceneAgentOf(model));
+  return (sceneSlot.__mubinScene = m.runnerSceneAgentOf());
 }
 
 /** Whether a seat can answer in the scene chat now: the host's own or
@@ -83,9 +88,13 @@ export const sceneReady = async () => (await sceneAgentOf()) !== null;
  * chat) and a confirmed request is one of the order's two rounds,
  * recorded in the order's own change path. The levers are the order's
  * tuner schema (colour, speed, density); nothing is priced here. */
-export async function sceneSay(k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData, heard = false) {
-  const words = text(f, "words");
+export const sceneSay = (k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData, heard = false) =>
+  withinChatScope(job, text(f, "words"),
+    (words) => scene(k, seat, client, job, words, heard));
+
+async function scene(k: HostKit, seat: Seat, client: string,
+  job: string, words: string, heard: boolean) {
   const g = await guardChange(k, seat, client, job, words);
   if (g) return g;
   const folder = process.env["MARKETING_TUNE_FOLDER"];

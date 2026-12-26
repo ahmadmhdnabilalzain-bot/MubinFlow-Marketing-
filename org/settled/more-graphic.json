@@ -10,7 +10,7 @@
     "playbook writes prompts before the quote and generates only after",
     "the client approves agency-recommendation."],
    "condition": ["Every service sold through an order."],
-   "authority": ["org/settled/ANSWERS.md, when does the client pay"],
+   "authority": ["org/settled/RULINGS.md, when does the client pay"],
    "date": "2026-12-24",
    "places": [
     {"file":

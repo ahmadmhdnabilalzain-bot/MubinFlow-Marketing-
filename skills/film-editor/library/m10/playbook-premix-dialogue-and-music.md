@@ -4,7 +4,7 @@ Verified: 2026-12-14. Topics T37, T38. Methods are ideas, not
 standards (4gx).
 
 Trigger: a cut with spoken lines and a music bed is ready for
-picture lock, and the sound designer has not yet started.
+picture lock, and the sound pass has not yet started.
 
 ## Brief to hand-in
 
@@ -52,8 +52,8 @@ settings.
 ## Choosing
 
 - **This playbook** fits a film under about two minutes with one voice;
-  does not fit a drama with many speakers, which belongs to a sound
-  designer from the start.
-- **Hand straight to the sound designer** fits a hero film with budget;
+  does not fit a drama with many speakers, which belongs in the
+  sound pass from the start.
+- **Go straight to the sound pass** fits a hero film with budget;
   the premix still saves them an hour.
 - **Skip the premix** fits a silent or music-only film.

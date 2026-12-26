@@ -140,7 +140,6 @@ checked in the platform preview before sign-off.
   seconds plus 0.3 seconds a word at least.
 - Logo animation: a 1.2-second reveal, then an end card held its reading
   time plus one second, never under two.
-- Sonic asset: a two-note crack sound at the roast-date reveal.
 - Subtitle rules: on every video, in the order's languages.
 
 ## Voice and messaging

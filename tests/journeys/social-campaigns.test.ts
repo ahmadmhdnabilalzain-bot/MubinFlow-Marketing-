@@ -1,5 +1,5 @@
-// The social scheduling and campaign management journey (LEDGER 4sy,
-// 4rw, 4re). Part one walks the real sign-up and stops at the first
+// The paid ads management journey (LEDGER 4sy,
+// 5di, 4re). Part one walks the real sign-up and stops at the first
 // step the code cannot take. Part two runs what exists after it: a
 // paid, approved piece scheduled at its Gulf time through the
 // recorded network connector, and refused when unpaid or unapproved.
@@ -84,7 +84,7 @@ describe("scheduling that exists", () => {
   };
   it("schedules a paid, approved piece at its Gulf time, and confirms",
     async () => {
-      const [spec] = await planPackage("twice-a-week", writer, {},
+      const [spec] = await planPackage("three-a-week", writer, {},
         ["x"], ["en", "ar"]);
       const p = pieceOf(spec!, "instagram");
       const { c, seams, log } = rig();
@@ -96,7 +96,7 @@ describe("scheduling that exists", () => {
       void confirmPublished;
     });
   it("refuses an unpaid period and an unapproved file", async () => {
-    const [spec] = await planPackage("twice-a-week", writer, {},
+    const [spec] = await planPackage("three-a-week", writer, {},
         ["x"], ["en", "ar"]);
     const p = pieceOf(spec!, "instagram");
     const slot = periodSlots(PERIOD, 1)[0]!;

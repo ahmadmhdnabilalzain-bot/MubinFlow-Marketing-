@@ -20,8 +20,7 @@
    "to get in touch."
   ],
   "logo.name": "Logo & Brand Identity",
-  "website.name": "Website Design & Build",
-  "profile.name": "Company Profile & Business Kit"
+  "website.name": "Website Design & Build"
  },
  "ar": {
   "search-optimisation.name": "SEO وGEO وAEO وAIO وSXO",
@@ -41,7 +40,6 @@
    "إلى التواصل."
   ],
   "logo.name": "الشعار والهوية البصرية",
-  "website.name": "تصميم وبناء المواقع",
-  "profile.name": "ملف الشركة وأدوات الأعمال"
+  "website.name": "تصميم وبناء المواقع"
  }
 }

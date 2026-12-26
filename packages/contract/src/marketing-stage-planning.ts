@@ -25,20 +25,10 @@ import {
   MarketingWorkRequest,
 } from "./marketing-art-work-request";
 
-import {
-  MARKETING_SERVICE_PLAN_HEADER,
-  MARKETING_SERVICE_PLAN_SECTIONS,
-  MarketingServicePlan,
-} from "./marketing-art-service-plan";
 // Artifact ids that belong in this map:
 // project-plan, status-report, task-log, work-request, request-routing.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_PLANNING = {
-  "service-plan": {
-    schema: MarketingServicePlan,
-    sections: MARKETING_SERVICE_PLAN_SECTIONS,
-    header: MARKETING_SERVICE_PLAN_HEADER,
-  },
   "request-routing": {
     schema: MarketingRequestRouting,
     sections: MARKETING_REQUEST_ROUTING_SECTIONS,

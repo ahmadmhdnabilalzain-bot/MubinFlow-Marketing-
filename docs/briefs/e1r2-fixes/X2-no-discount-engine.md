@@ -7,7 +7,7 @@ or Socratic setup hooks. Time limit 60 minutes. Sonnet.
 
 ## Goal
 
-The owner's price rule (LEDGER 4ch, 4bh) is the costing analyst's API
+The owner's price rule (LEDGER 4ch, 4bh) is the project manager's API
 cost sheet x 5, in AED, with no discount, floor, fee review or
 retention offer. The agents now say so (X1, merged). The engine still
 has `packages/engine/src/marketing/proposal-discount.ts`, which grants
@@ -37,9 +37,9 @@ longer describe a floor that limits a discount.
 - packages/engine/tests/marketing/proposal.test.ts (discount cases)
 - docs/verification/managing-director.md (the "stated both ways"
   finding: record it closed by X1 and X2)
-- docs/standards/skill-matrix-costing-analyst.md,
+- docs/standards/skill-matrix-costing.md,
   docs/standards/skill-matrix-managing-director.md (discount lines)
-- evals/costing-analyst/questions.md (lines 61 and 101-104: the
+- evals/costing/questions.md (lines 61 and 101-104: the
   answer becomes "no discount; the engine refuses one")
 
 Out of scope: everything else. If another file must change, stop and
@@ -52,7 +52,7 @@ report.
   typecheck if the full run is too slow)
 - the engine tests for marketing: run the engine package's test
   script filtered to tests/marketing (see packages/engine/package.json)
-- `node tools/validate-pack.mjs skills/costing-analyst`
+- `node tools/validate-pack.mjs skills/costing`
 - `node tools/validate-pack.mjs skills/managing-director`
 - Do not run the full `npm run check`.
 

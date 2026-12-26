@@ -19,8 +19,7 @@ campaign without enough conversion data or a pure traffic goal [S9002].
 
 Platform equivalents: TikTok offers Maximum Results (spend-based) and
 Target Cost per Result (goal-based) [S9011]; LinkedIn offers maximum
-delivery, cost cap and manual [S9012]; DV360 has its own automated
-strategies [S9014].
+delivery, cost cap and manual [S9012].
 
 ## The ladder (rule)
 

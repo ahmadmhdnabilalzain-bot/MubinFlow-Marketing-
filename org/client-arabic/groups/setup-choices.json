@@ -22,7 +22,6 @@
   "item.search-console": "Search console",
   "item.website-and-domain": "Website and domain",
   "item.store-and-product-feed": "Store and product feed",
-  "item.customer-list-and-email": "Customer list and email",
   "item.crm-and-messaging": "CRM and messaging platforms",
   "item.brand-files": "The brand's own files"
  },
@@ -49,9 +48,6 @@
   "item.search-console": "أداة بحث الموقع",
   "item.website-and-domain": "الموقع الإلكتروني والنطاق",
   "item.store-and-product-feed": "المتجر وقائمة المنتجات",
-  "item.customer-list-and-email": [
-   "قائمة العملاء والبريد الإلكتروني"
-  ],
   "item.crm-and-messaging": [
    "أنظمة إدارة العملاء ومنصات المراسلة"
   ],

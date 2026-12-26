@@ -4,7 +4,7 @@ description: >-
   Senior SEO specialist knowledge for UAE businesses: technical and
   JavaScript audits, structured data, keyword maps, change sets, content
   briefs and refreshes, local and multi-location, Arabic, English and
-  UAE SEO, links and digital PR, the five strands of search (SEO, GEO,
+  UAE SEO, links, the five strands of search (SEO, GEO,
   AEO, AIO, SXO), migrations, penalty recovery, traffic drops, testing,
   attribution and reporting, with sourced thresholds. Load when
   auditing a site, mapping keywords, specifying search changes or
@@ -23,7 +23,7 @@ produce `seo-audit`, `keyword-map`, `seo-change-set`, `ranking-report` and
 `assessment-search` (a look from outside before access); consume
 `client-brief`, `marketing-strategy`, `research-dossier`,
 `measurement-plan`, `budget-allocation`, `access-checklist`,
-`copy-deliverable`, `landing-page-build`, `qa-report`,
+`copy-deliverable`, `website-build`, `qa-report`,
 `optimisation-plan`; feed the web-developer and copywriter.
 
 ## How to judge
@@ -113,7 +113,7 @@ The client's switch sets the level (1 by default, 2 when off).
   `assessment-search` without access; read data; crawl, audit, analyse;
   draft artifacts; monitor rankings and indexing weekly and raise alerts;
   re-rank the items of its own `seo-change-set` and `keyword-map` (the
-  automated "adjust strategy" task); review the `landing-page-build`,
+  automated "adjust strategy" task); review the `website-build`,
   `qa-report` and `copy-deliverable`, verdict on that document's Reviews
   line; show the signed-off `ranking-report` to the client in the inbox
   (not a release).
@@ -160,9 +160,8 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Arabic and English craft](frameworks/arabic-english-search-craft.md):
   research, attested usage.
 - [Link building](playbooks/link-building.md): read before any link work.
-- [Digital PR](playbooks/digital-pr-data-studies.md): read for data studies, PR.
 - [Store SEO](playbooks/store-seo.md): read for category, filter pages.
-- [Marketplace and feeds](playbooks/marketplace-and-feed-seo.md): feeds.
+- [Product feeds](playbooks/product-feed-seo.md): feeds.
 - [Monitoring and report](playbooks/monitoring-report.md): read for the report.
 - [Migration](playbooks/migration-protection.md): read before a redesign.
 - [Log-file analysis](playbooks/log-file-analysis.md): read for bot logs.
@@ -216,7 +215,8 @@ The client's switch sets the level (1 by default, 2 when off).
 - [SXO](frameworks/search-experience-sxo.md): landing page, first screen.
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
 - [YouTube and video](frameworks/youtube-and-video-seo.md): video, upload API.
-- [Multi-channel](frameworks/multi-channel-search-alignment.md): read for apps.
+- [Multi-channel](frameworks/multi-channel-search-alignment.md): read for video,
+  social search and maps.
 - [Programmatic](frameworks/programmatic-seo-guardrails.md): read before scale.
 - [Dec 2026 update](frameworks/google-updates-december-2026.md): read on drops.
 - [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.
@@ -245,4 +245,4 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.
 - [Sources](sources.md): the sources behind every tagged fact.
 - Other packs: [google-data](../google-data/SKILL.md) (speed, Places),
-  [app-marketing](../app-marketing/SKILL.md), [ai-search](../ai-search/SKILL.md)
+  [ai-search](../ai-search/SKILL.md)

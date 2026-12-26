@@ -2,7 +2,7 @@ Pack lane: sound. One row a file: read whole or not, lines mended.
 Mended = lines added or rewritten against the lane base branch.
 "not whole" = only searched or read in part; hits seen were mended.
 
-## skills/sound-designer
+## skills/sound-design
 SKILL.md | whole | 10
 checklists/pre-handoff.md | whole | 2
 checklists/review-check.md | whole | 0
@@ -158,7 +158,7 @@ tool-map.md | whole | 2
 variants-and-sound-off.md | whole | 0
 worked-decisions-2.md | whole | 5
 worked-decisions.md | whole | 0
-## evals/sound-designer
+## evals/sound-design
 d9-questions.md | not whole | 8
 hearing-accessibility-questions.md | not whole | 0
 qf-questions.md | whole | 4

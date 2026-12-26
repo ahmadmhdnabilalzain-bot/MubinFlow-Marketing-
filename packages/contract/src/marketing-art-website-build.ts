@@ -8,6 +8,9 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import {
+  marketingCheckWebsiteGrade, marketingWebsiteGradeShape,
+} from "./marketing-art-website-grade";
 import { MarketingAgentId } from "./marketing-org";
 import { MarketingPointId, MarketingPointKind } from "./marketing-points";
 import {
@@ -103,6 +106,7 @@ const Body = z.strictObject({
   tracking: Tracking,
   findingsOfTheLastRound: Findings,
   whatIsLeft: Left,
+  ...marketingWebsiteGradeShape,
 });
 
 /** The body, with round 1 and the later rounds held to their rules. */
@@ -110,6 +114,7 @@ export const MarketingWebsiteBuildBody = Body.superRefine((b, ctx) => {
   const add: Issue = (path, message) =>
     ctx.addIssue({ code: "custom", path, message });
   checkFindings(b, add);
+  marketingCheckWebsiteGrade(b, add);
 });
 export type MarketingWebsiteBuildBody =
   z.infer<typeof MarketingWebsiteBuildBody>;
@@ -126,6 +131,8 @@ export const MARKETING_WEBSITE_BUILD_SECTIONS = {
   "Tracking": "tracking",
   "Findings of the last round": "findingsOfTheLastRound",
   "What is left": "whatIsLeft",
+  "Grade": "grade",
+  "Review loop": "reviewLoop",
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */

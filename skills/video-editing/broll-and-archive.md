@@ -7,7 +7,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 Read when covering narration or an interview with other footage, or
 reusing archive material. Cutaway craft is in cutting-craft.md;
 shot coverage is in choosing-takes.md; licences and consent are homes in
-video-production (`ugc-and-rights.md`, `permits-and-consent.md`) and the
+video-production (`permits-and-consent.md`) and the
 [compliance](../compliance/SKILL.md) pack. Inputs: transcript (1), frames
 (2), scopes (7), the library's tags. Numbers are starting points.
 [judgment]

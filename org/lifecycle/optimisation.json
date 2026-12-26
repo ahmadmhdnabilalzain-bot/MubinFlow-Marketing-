@@ -37,13 +37,6 @@
           "when": "the client runs that channel",
           "whenId": "channel-runs-organic-search",
           "holdsWhen": ["search-optimisation"]
-        },
-        {
-          "artifact": "lifecycle-report",
-          "status": "signed-off",
-          "when": "the client runs that channel",
-          "whenId": "channel-runs-lifecycle",
-          "holdsWhen": ["email-and-messaging"]
         }
       ],
       "cadence": "weekly",
@@ -57,13 +50,6 @@
         { "artifact": "performance-dashboard", "status": "draft" }
       ],
       "needsWhen": [
-        {
-          "artifact": "lifecycle-report",
-          "status": "signed-off",
-          "when": "the client runs that channel",
-          "whenId": "channel-runs-lifecycle",
-          "holdsWhen": ["email-and-messaging"]
-        },
         {
           "artifact": "paid-report",
           "status": "signed-off",
@@ -92,13 +78,6 @@
           "when": "the client runs that channel",
           "whenId": "channel-runs-paid",
           "holdsWhen": ["paid-social", "paid-search"]
-        },
-        {
-          "artifact": "lifecycle-report",
-          "status": "signed-off",
-          "when": "the client runs that channel",
-          "whenId": "channel-runs-lifecycle",
-          "holdsWhen": ["email-and-messaging"]
         }
       ],
       "cadence": "monthly",

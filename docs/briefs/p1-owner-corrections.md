@@ -14,7 +14,7 @@ message).
 | S | a short proposal that sells | `claude/p1-proposal` |
 
 Read first, both parts: `LEDGER.md` 4bl and
-`docs/direction/2026-12-07-owner-direction-53.md` (the owner's
+`docs/history/chat-owner-2026-12-07-53.md` (the owner's
 words: they are the goal); `LEDGER.md` 4ax, 4bc, 4be, 4bh;
 `docs/briefs/p-common.md` and what it names.
 
@@ -111,7 +111,7 @@ figures route and its `can`.
    is refused. Each setting is read where it acts: what a piece
    may state (the copy and the claims rules), where its call to
    act leads, the place a plan and a paid plan aim at, and who
-   answers (the reply rules of the community manager: with "the
+   answers (the reply rules of the social media manager: with "the
    client handles it" no reply or moderation step is given).
    Wire the readers you can reach in your files and list the
    rest for the lead.

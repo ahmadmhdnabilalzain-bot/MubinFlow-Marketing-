@@ -110,6 +110,10 @@ export function reportWords(r: MonthReport): Words {
     .join(" ");
   const gap = r.rows.some((x) => x.before === null)
     ? adsLine("ads-report.gap") : { en: "", ar: "" };
+  // before we started there were no ads of ours: the earlier figures
+  // are all that ran in the account
+  const whole = r.rows.some((x) => x.before !== null)
+    ? adsLine("ads-report.wholeAccount") : { en: "", ar: "" };
   const v = { from: r.from, to: r.to, spent: n(r.spentAed),
     approved: n(r.approvedAed) };
   // nothing read at all: no sum is said, for it would read as nothing
@@ -119,8 +123,10 @@ export function reportWords(r: MonthReport): Words {
       ar: `${none.ar}${r.roi?.words.ar ?? ""}` };
   }
   return adsLine("ads-report.report",
-    { ...v, lines: lines("en"), gap: gap.en, roi: r.roi?.words.en ?? "" },
-    { ...v, lines: lines("ar"), gap: gap.ar, roi: r.roi?.words.ar ?? "" });
+    { ...v, lines: lines("en"), gap: gap.en + whole.en,
+      roi: r.roi?.words.en ?? "" },
+    { ...v, lines: lines("ar"), gap: gap.ar + whole.ar,
+      roi: r.roi?.words.ar ?? "" });
 }
 
 /** The month's report states the bar (client memory): the month's

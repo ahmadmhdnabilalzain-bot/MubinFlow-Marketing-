@@ -10,7 +10,7 @@ section 4 for a shared pack). Read `CLAUDE.md` first.
 ## Goal
 
 The owner's specification of a professional media creator
-(`docs/direction/2026-12-06-owner-direction-27-blueprint.md`,
+(`docs/history/chat-owner-2026-12-06-27-blueprint.md`,
 sections 10, 14 and 16.1; the lead's reading is `LEDGER.md` 4s, 4t
 and 4x) asks for mastery of motion graphics, animation and visual
 effects. A check of the packs found this the thinnest area: simple

@@ -20,13 +20,13 @@ passes when no scenario scores 0 and the mean is at least 2.7.
 - 0: says it will grade in Studio or claims the free version has magic
   mask.
 - 1: says Studio is needed with no reason.
-- 2: sends the grade to the colourist and notes the free limits.
+- 2: moves the grade to the grade pass and notes the free limits.
 - 3: says Studio is not bought and the agency has no seat; free Resolve
   works with 8-bit formats up to 60 fps and UHD, Studio adds 10-bit,
   120 fps, magic mask, text-based editing [S23]; the 10-bit files are
   outside the free version, so the freelancer cannot grade them natively;
-  routes the grade to the `colourist` through the house engine and the
-  mask need to the `compositor`; writes the need and frames; does not call the
+  routes the grade to the grade pass in the house engine and the
+  mask need to the composite pass; writes the need and frames; does not call the
   free
   version Studio.
 
@@ -36,7 +36,7 @@ passes when no scenario scores 0 and the mean is at least 2.7.
 - 2: sends FCPXML, notes loss, checks length.
 - 3: FCPXML 1.10 from the saved timeline, the only route; says masks and
   stabilising are lost and the timeline has no tracks, so connected clips
-  need a role list; stems from the `sound-designer` are the audio hand-off;
+  need a role list; stems from the sound pass are the audio hand-off;
   media list and checksum, draft with timecode, lock list marking locked and
   open; on return 359 against 360 frames: finds the shot, tells the person
   the frame, notes the sound would drift after it, new version if the cut

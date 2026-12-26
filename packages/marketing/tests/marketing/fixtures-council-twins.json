@@ -1,7 +1,7 @@
 [
  {
   "id": "claude-sonnet-1",
-  "drafter": "claude-sonnet",
+  "drafter": "marketing-strategist",
   "headline": "Approved, then sent.",
   "message": [
    "Smart software drafts the work; nothing leaves until you",
@@ -19,8 +19,8 @@
   "statement": "S4"
  },
  {
-  "id": "claude-sonnet-web-1",
-  "drafter": "claude-sonnet-web",
+  "id": "web-developer-1",
+  "drafter": "web-developer",
   "headline": "Approved before it leaves",
   "message": [
    "Smart software drafts. You sign. Only then does anything go",

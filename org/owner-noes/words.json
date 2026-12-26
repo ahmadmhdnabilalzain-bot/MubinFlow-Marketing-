@@ -107,12 +107,12 @@
     "two live products"
    ],
    "block": {
-    "file": "tools/lib/gate-rules-concept.mjs",
-    "fn": "CONCEPT_GATES"
+    "file": "tools/lib/gate-rules-card.mjs",
+    "fn": "CARD_GATES"
    },
    "attempt": {
-    "file": "tools/concept-gate-wiring.test.mjs",
-    "test": "4ya: the registry refuses a coming-soon"
+    "file": "tools/gate-rules-card.test.mjs",
+    "test": "4ya: the card gate refuses a coming-soon"
    }
   },
   {

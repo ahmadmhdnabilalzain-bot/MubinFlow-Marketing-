@@ -88,8 +88,6 @@ Safe zone:
    the hour.
 
 ## Choosing
-- A creator post the client already has: Spark Ads from that post. Not a
-  Non-Spark upload that hides the creator (we book no creators).
 - Direct offers to young audiences in the UAE: Snapchat single video or
   Sponsored Snap with a clear reply path. Not a 60-second TV cut.
 - Arabic audience: use the right-to-left safe-zone templates for

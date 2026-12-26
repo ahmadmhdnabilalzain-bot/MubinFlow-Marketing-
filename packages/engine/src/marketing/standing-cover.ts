@@ -88,8 +88,7 @@ export const MARKETING_PLATFORM_WORDS: readonly string[] =
   ["platforms", "channels"];
 /** The stated words that name the items a record covers. */
 export const MARKETING_ITEM_WORDS: readonly string[] = ["slots",
-  "campaigns", "reply classes", "moderation classes",
-  "named pages"];
+  "campaigns", "reply classes", "moderation classes"];
 /** The stated words that are matched against nothing: limits, times,
  * rules, wording. */
 export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
@@ -97,9 +96,9 @@ export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
   "send times", "named recipients", "budget limits", "bid limits",
   "test reserve", "step size", "envelope", "documents", "recipients",
   "frequency",
-  "traffic share", "guardrails", "named pulls", "sources", "WIP caps",
+  "named pulls", "sources", "WIP caps",
   "queue rules", "extra checks", "signed wording",
-  "recipient", "schedule", "templates", "sizes", "languages"];
+  "templates", "sizes", "languages"];
 const PLATFORM_WORDS = [...MARKETING_PLATFORM_WORDS];
 const MODERATION = "moderation classes";
 const MODERATE_CLASS = "moderate-comment-in-listed-classes";

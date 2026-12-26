@@ -5,24 +5,24 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { tailAtNext } from
-  '../skills/sound-designer/scripts/mix-space.mjs';
+  '../skills/sound-design/scripts/mix-space.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
-const PACK = path.join(ROOT, 'skills/sound-designer');
+const PACK = path.join(ROOT, 'skills/sound-design');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const pack = (p) => read(`skills/sound-designer/${p}`);
+const pack = (p) => read(`skills/sound-design/${p}`);
 
-const PLAYBOOKS = ['adr-session', 'dialogue-premix',
+const PLAYBOOKS = ['dialogue-premix',
   'spectral-repair-and-restoration',
-  'podcast-and-audiobook-chain', 'field-recording', 'chant-and-singing']
+  'chant-and-singing']
   .map((n) => `library/sound-craft/${n}.md`)
   .concat(['library/hearing-accessibility/audio-description.md']);
 const FRAMEWORKS = ['hearing-masking-and-phase', 'mix-space-and-buses',
   'mastering-chain', 'plugin-chains', 'audio-open-tools',
   'daw-handover-reference', 'stem-separation-and-alignment',
   'synthesis-and-sample-sources', 'music-sources', 'uae-rights-tariffs',
-  'atmos-binaural-and-downmix', 'cinema-calibration', 'file-metadata']
+  'atmos-binaural-and-downmix', 'file-metadata']
   .map((n) => `library/sound-craft/${n}.md`);
 const ALL = [...PLAYBOOKS, ...FRAMEWORKS];
 
@@ -65,9 +65,10 @@ test('4: the script and its test exist and agree', () => {
 });
 
 test('5: 30+ keyed questions, a third expert, 6+ selection', () => {
-  const dir = path.join(ROOT, 'evals/sound-designer');
+  const dir = path.join(ROOT, 'evals/sound-design');
   const files = fs.readdirSync(dir).filter((f) =>
-    f.startsWith('sound-craft-questions'));
+    f === 'questions.md'
+      || f.startsWith('sound-craft-questions'));
   let n = 0; let expert = 0; let sel = 0;
   for (const f of files) {
     const t = fs.readFileSync(path.join(dir, f), 'utf8');
@@ -100,10 +101,11 @@ test('6: the index links every file; one Router item holds it', () => {
 });
 
 test('7: the craft map marks the filled topics held', () => {
-  const m = read('docs/assessment/craft-map/sound-designer.md');
-  for (const t of ['T01', 'T03', 'T05', 'T18', 'T19', 'T21', 'T22',
-    'T23', 'T31', 'T32', 'T39', 'T44', 'T45', 'T48', 'T49', 'T53',
-    'T54', 'T55', 'T58', 'T59', 'T64', 'T65', 'T66', 'T67', 'T68',
+  const m = read('docs/assessment/craft-map/sound-design.md');
+  // cut (5di): T22 ADR, T32 field recording, T55 cinema, T58 podcast
+  for (const t of ['T01', 'T03', 'T05', 'T18', 'T19', 'T21',
+    'T23', 'T31', 'T39', 'T44', 'T45', 'T48', 'T49', 'T53',
+    'T54', 'T59', 'T64', 'T65', 'T66', 'T67', 'T68',
     'T69', 'T70', 'T72']) {
     const line = m.split('\n').find((l) => l.startsWith(`- ${t} `));
     assert.ok(line, `${t} missing`);

@@ -45,7 +45,9 @@ attribution, ad rotation and conversion tracking [S9100].
 3. Devices: desktops, tablets, mobile; ads can be customised per
    device [S9100]. Starting point: all, then read the device split at
    30 conversions. Depart: a click-to-call service pauses desktop
-   only on evidence. Trap: Performance Max adds TV screens.
+   only on evidence. Trap: Performance Max adds TV screens. For a video buy,
+   read the share of impressions on TV screens against phones before
+   calling it a television buy.
 4. Locations: choose emirates or radius places, never "United Arab
    Emirates" by reflex [S9101]. Starting point: the emirates the
    business serves. Depart: a Dubai-only clinic targets Dubai and

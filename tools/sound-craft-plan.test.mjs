@@ -124,7 +124,7 @@ test('7: ten paraphrased questions reach the craft files in the top '
   + 'three', () => {
   const mine = new Set([...CRAFT_FILES, REVIEW_BAR]);
   for (const [kind, service, query] of Q) {
-    const got = retrieve({ services: [service], role: 'sound-designer',
+    const got = retrieve({ services: [service], role: 'film-editor',
       kind, query, limit: 3 });
     const top = [...new Set(got.map((p) => p.path))].slice(0, 3);
     assert.ok(top.some((p) => mine.has(p)), `${query}\n  got ${top}`);

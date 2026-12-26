@@ -4,7 +4,7 @@ Verified: 2026-12-14 (Adobe Help pages on creating brands and on the
 Premium plan read today; the plan comparison, storage limits and UAE
 price were not read, so none are quoted).
 
-Use when: a client's own staff will make posts, flyers or resizes
+Use when: a client's own staff will make posts or resizes
 from your templates and the brand must hold.
 Not for: print-ready CMYK work, long documents, Arabic lettering or
 logo work (see [print basics](../../frameworks/print.md) and
@@ -61,9 +61,9 @@ choice from "Choosing".
 - Client staff produce weekly social posts: Express with a brand and
   locked templates. Near alternative: Canva, when the client already
   pays for it; the brand rules stay the same.
-- A leaflet for press: Illustrator or InDesign. Not Express, because
+- A card or letterhead for press: Illustrator or InDesign. Not Express, because
   it cannot be preflighted as PDF/X.
-- A bilingual menu with Arabic lettering: a layout app and the Arabic
+- A bilingual card with Arabic lettering: a layout app and the Arabic
   gate. Not Express, because the Arabic is untested here.
 - A one-off ad resize across twelve sizes: the full app's artboards
   first; Express only if the client edits afterwards.

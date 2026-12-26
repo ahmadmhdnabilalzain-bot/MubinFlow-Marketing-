@@ -90,12 +90,6 @@ Input. The client asks for a bilingual carousel, three stories, two
 banner sizes and a printed bag insert in nine days, with four
 reviewers. Task: scope, estimate, phase and name the bottleneck.
 
-## Scenario B14: the press check nobody can attend (Rimal Roastery)
-
-Input. A first run of 3,000 bags with gold foil and an Arabic wordmark
-in spot UV. The client says "just approve the PDF; we are busy". Task:
-say what you need and who must do it; you cannot be there.
-
 ## Scenario B15: the design system nobody uses (Tharwa Advisory)
 
 Input. The kit has 19 colours in use across 30 posts; the library is

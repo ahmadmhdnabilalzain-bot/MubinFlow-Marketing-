@@ -3,15 +3,6 @@
 Each scenario gives the full input. The agent under test sees only the
 pack. Fixture clients are fictional.
 
-## Scenario 20: a creator video to boost
-
-Client: Rimal Roastery. A creator has posted a 15-second coffee video
-that is doing well organically. The founder says "boost it on TikTok
-and Instagram today". No written agreement covers paid use; the
-caption says "best coffee in Dubai". Task: say what happens before
-anything runs, how each platform's permission works, and what you
-brief for the next three videos.
-
 ## Scenario 21: cheap leads that never answer
 
 Client: Sahaab Skin Clinic. An Instagram instant-form laser campaign
@@ -76,16 +67,16 @@ Client: Northline Foods. The build lists objectives "Video views" and
 dayparting on a daily budget. Task: rewrite the build lines to current
 objectives and working controls, and say what you check in the account.
 
-## Scenario 30: install ads before the app exists
+## Scenario 30: order ads before the new website is live
 
-Client: Harbour Roast. The app relaunches on 29 April. The build starts
-App install lines on 22 April with "Get the app", and a link-your-old-ID
-ad for a feature not yet live. Task: re-time the lines and say what
-runs in the week before.
+Client: Harbour Roast. The new website with online ordering goes live on 29
+April. The build starts lines on 22 April with "Order online", and a
+link-your-loyalty-ID ad for a feature not yet live. Task: re-time the lines
+and say what runs in the week before.
 
 ## Scenario 31: a pause switch that covers two of five platforms
 
 Client: Harbour Roast. A crisis rule says the account manager can pause
-the Meta lines inside the hour. TikTok, Snapchat, YouTube, creator
-posts, retargeting and the app campaign are live or scheduled. Task:
-write the switch and say what you test before launch.
+the Meta lines inside the hour. TikTok, Snapchat, YouTube, retargeting and the
+search campaign are live or scheduled. Task: write the switch and say what you
+test before launch.
