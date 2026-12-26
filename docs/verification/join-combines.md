@@ -89,3 +89,19 @@ ruler 9, receipts 18 (they add to 43; no one run holds all of them).
 
 The "did the line change" check now uses the engine's one mark
 (marketingMarkOf, lead's ruling; talk-mark.ts brought as in 98418bbc12).
+
+## Release of a held talk, by service (lead's question)
+
+No second release code is needed; each service already has its road.
+
+| service | release in the product | test of the whole road |
+|---|---|---|
+| website | port release -> releaseRow | tools/website-held-bridge |
+| logo | releaseLogo -> releaseRow | tools/logo-held-bridge |
+| social content | releasePiece -> releaseRow | tools/social-held-bridge |
+| search | marketingTalkReleased | tests/talk-held-search-d |
+| paid ads | marketingTalkReleased | tests/talk-held-shelves-d |
+
+The first three are released by an answer to the talk-held alarm, or by
+the clock for a silent talk. website-held-bridge is new (the other four
+existed); it fails with the port's release switched off.
