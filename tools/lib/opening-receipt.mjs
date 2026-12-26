@@ -10,6 +10,7 @@ import { orderContext } from './order-context.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
 import { cleared } from './talk-maker.mjs';
+import { openingRow, openingRowsOff } from './opening-row.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -90,7 +91,11 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
         ...bossTalk((role, step, task) => say(role, step, task)) });
     }
     cleared(talk);
+    openingRowsOff(ctx, talks.map((t) => t.id)
+      .filter((id) => id.startsWith(`${prefix}#`)));
   } catch (e) {
+    openingRow(ctx, talks.findLast((t) => t.id.startsWith(`${prefix}#`)),
+      'website-build', talk?.to ?? DIRECTOR, e.message);
     return { refusal: { ok: false, code: 'failed', message: 'website-build: '
       + `the opening talk is not confirmed: ${e.message}` } };
   }
