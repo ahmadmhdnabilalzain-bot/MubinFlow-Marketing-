@@ -10,7 +10,7 @@ import { sizeOf } from './social-genfilm-rules.mjs';
 import { heldError } from './held-row.mjs';
 import { ruledTake } from './people-brief.mjs';
 import { pictureKey } from './picture-identity.mjs';
-import { takeFiles, turnTake } from './people-shoot.mjs';
+import { hearOnce, takeFiles, turnTake } from './people-shoot.mjs';
 import { pictureModel } from './people-render.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
@@ -104,13 +104,9 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const look = async (n, make) => {
     const t = await turnTake({ turn: `${n}`, files, make, carried: had,
       judge: (bytes) => parts.judge({ kind, bytes, entry }) });
-    // the talk hears a take once: a replay would open it again
-    if (!t.heard) {
-      had = await parts.talk?.heard({ key: talk, verdict: t.verdict,
-        bytes: t.bytes ?? `${name}#${n}`, carried: t.carried ?? null,
-        prompt: t.prompt }) ?? null;
-      files.file(`${n}`, { ...t, heard: true }, t.verdict);
-    }
+    had = await hearOnce(files, `${n}`, t, () => parts.talk?.heard({
+      key: talk, verdict: t.verdict, bytes: t.bytes ?? `${name}#${n}`,
+      carried: t.carried ?? null, prompt: t.prompt }), () => had) ?? null;
     if (!t.verdict.believed) row.why = had ?? t.verdict.change;
     k.keep();
     return t;

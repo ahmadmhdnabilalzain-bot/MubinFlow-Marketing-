@@ -86,6 +86,16 @@ export async function turnTake({ turn, make, judge, files = {}, keep,
   return { ...take, verdict, record, paid };
 }
 
+/** The talk hears a take once: a filed one read back says nothing again,
+ * so nothing is ruled twice. Gives the order that now holds, where one
+ * does: from `hear()`, or from `standing()` for a take already heard. */
+export async function hearOnce(files, turn, take, hear, standing) {
+  if (take.heard) return standing?.();
+  const order = await hear?.();
+  files?.file?.(turn, { ...take, heard: true }, take.verdict);
+  return order;
+}
+
 /** The one more take a release buys, after `was`. */
 function released(ports, was, kind, order) {
   const turn = { judge: ports.judgeFaceless ?? ports.judge };
@@ -111,9 +121,10 @@ export async function shootJudged(ports) {
     const t = await turnTake({ turn, make, judge, files: ports.files,
       keep: ports.keep, carried });
     // a ruling that the take does not stand orders the next one
-    const order = await ports.heard?.({ verdict: t.verdict,
-      bytes: t.bytes ?? turn, carried: t.carried ?? null,
-      prompt: t.prompt });
+    const order = await hearOnce(ports.files, turn, t,
+      () => ports.heard?.({ verdict: t.verdict, bytes: t.bytes ?? turn,
+        carried: t.carried ?? null, prompt: t.prompt }),
+      () => ports.gate?.().order);
     cost += t.paid;
     ruled = order ?? ruled;
     return { ...t, order };

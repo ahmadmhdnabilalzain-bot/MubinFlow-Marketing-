@@ -16,7 +16,7 @@ import { ageOf, judgeOf } from './people-verdict.mjs';
 import { needOf } from './people-render.mjs';
 import { pictureFor } from './people-size.mjs';
 import { makeReader, makeRewriter } from './people-read.mjs';
-import { keepTake, shootJudged, takeFiles, turnTake } from
+import { hearOnce, keepTake, shootJudged, takeFiles, turnTake } from
   './people-shoot.mjs';
 import { pictureKey, print } from './picture-identity.mjs';
 import { takeOf } from './people-take.mjs';
@@ -128,8 +128,9 @@ export async function placeShot(o, { prompt, uploads = [], piece }) {
     cost += t.paid;
     takes.push(t);
     if (t.verdict.passed) {
-      await talk.heard({ key, verdict: t.verdict, bytes: t.bytes,
-        carried: t.carried ?? null, prompt: t.prompt });
+      await hearOnce(files, turn, t, () => talk.heard({ key,
+        verdict: t.verdict, bytes: t.bytes, carried: t.carried ?? null,
+        prompt: t.prompt }));
     }
     if (t.verdict.believed) break;
   }

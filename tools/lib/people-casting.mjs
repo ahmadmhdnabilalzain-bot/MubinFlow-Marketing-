@@ -12,7 +12,8 @@ import { castFor } from './cast-of.mjs';
 import { peopleTalks } from './people-talk.mjs';
 import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
-import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
+import { hearOnce, keepTake, takeFiles, turnTake } from
+  './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
 import { TAKES } from './people-takes.mjs';
 import { ORDER_CAST, pictureKey } from './picture-identity.mjs';
@@ -51,9 +52,10 @@ async function viewOf(o, { bible, id, view, before, scene }) {
           : '' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
       keep: o.dir && ((t, v, at) => keepTake(o.dir, t, v, at)) });
-    order = await talk.heard({ key, verdict: last.verdict,
-      bytes: last.bytes ?? `${n}`, carried: last.carried ?? null,
-      prompt: last.prompt });
+    order = await hearOnce(files, turn, last, () => talk.heard({ key,
+      verdict: last.verdict, bytes: last.bytes ?? `${n}`,
+      carried: last.carried ?? null, prompt: last.prompt }),
+    () => talk.gate(key).order);
     if (last.verdict.believed) return { ...last, id: view.id };
     if (!order) task = changeTask(task, last.prompt, last.verdict.change);
   }
