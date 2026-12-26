@@ -29,6 +29,10 @@ for (const name of ['writeFileSync', 'renameSync', 'copyFileSync',
     if (to.startsWith(dir) && to !== log) {
       writes += 1;
       if (writes === Number(nth)) process.exit(9);
+      // or at the first write of a named file
+      if (process.env.DIE_AT && to.includes(process.env.DIE_AT)) {
+        process.exit(9);
+      }
     }
     return real.apply(fs, a);
   };

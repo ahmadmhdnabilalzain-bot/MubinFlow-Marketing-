@@ -24,7 +24,7 @@ export const run = (kind, dir, story, nth = 0) => new Promise((done) => {
 });
 export const out = (dir) => JSON.parse(fs.readFileSync(`${dir}.out`, 'utf8'));
 /** What the door's provider was sent, in a `door-` story. */
-const sent = (dir) => {
+export const sent = (dir) => {
   const log = path.join(dir, 'fal.log');
   return fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n')
     .filter(Boolean).length : undefined;

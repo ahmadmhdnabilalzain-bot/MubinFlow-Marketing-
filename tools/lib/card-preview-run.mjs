@@ -15,7 +15,7 @@ import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
 import { alone, best, bought, declare, fitting, gated, heldOf, keptSeat,
-  mayBuy, noGateRow, onShown,
+  mayBuy, noGateRow, onShown, refile,
   noSpentRow, gateRow, gateSaidNo, owed, paidOf,
   pendingOf, print, refusedToo, refusedWork, releasedNote, refuseGate,
   releases, spentRow }
@@ -79,8 +79,8 @@ async function attempt(card, k, d, paid, fix, forced) {
   const w = out ? await again(k, out) : await fresh(card, k, d, paid, fix,
     forced);
   if (!w) return null;
-  // the run cleared the card's folder: the record the door asks for
-  if (out) fileKept(k, out);
+  // the record its writer filed is this process's to file again
+  if (out) refile(out);
   k.sent = w.refs;
   k.sending = true;
   const img = await bought(paid, { drawn: k.drawn, prompt: w.prompt, forced,
@@ -99,9 +99,6 @@ async function attempt(card, k, d, paid, fix, forced) {
 /** The references of a take still out, as it was sent. */
 const again = async (k, take) => ({ prompt: take.prompt, keep: {},
   refs: await cropsOf(k, take.crops) });
-
-const fileKept = (k, take) => fs.writeFileSync(recordPath(k.dir),
-  `${JSON.stringify(take.record, null, 2)}\n`);
 
 const cropsOf = async (k, crops) => [k.refs[0], ...await Promise.all(k.ids
   .map(async (id, n) => ({ label: `screen ${id}`, bytes: await cropOf(

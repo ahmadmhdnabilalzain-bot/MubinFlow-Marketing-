@@ -14,6 +14,7 @@ import { keptAsk } from './bar-keep.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openCall } from './paid-job.mjs';
+import { fileRecord } from './prompt-record.mjs';
 import { claim, inProgress } from './paid-jobs.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
@@ -227,6 +228,14 @@ const rowsAt = ({ root, job, dir }) => (root && job
 
 /** A held talk has its own row, which is then the piece's one row. */
 export const noSpentRow = (a) => rowGoneIn(rowsAt(a), a.matter);
+
+/** The written record of a take, filed again for the gate exactly as its
+ * writer filed it, where its print still fits the words; a record missing
+ * or unfit is left for the gate to refuse, as ever. */
+export function refile(take) {
+  if (take.record?.promptSha === crypto.createHash('sha256')
+    .update(take.prompt).digest('hex')) fileRecord(take.record);
+}
 
 /** `ask()` about the picture at `file`, which is then as it was shown: what
  * is filed as made and passed is what the judge saw. */

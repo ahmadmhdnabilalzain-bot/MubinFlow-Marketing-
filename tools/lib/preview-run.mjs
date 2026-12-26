@@ -37,7 +37,7 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
 
 export { DETAIL, fixOf, plainOf, scoreOf };
 import { alone, bought, declare, gated, gateRow, gateSaidNo, noGateRow, onShown,
-  print,
+  print, refile,
   keptSeat, mayBuy, noSpentRow, owed, paidOf, pendingOf, refusedToo,
   refusedWork, refuseGate, releases, TRIES }
   from './paid-pictures.mjs';
@@ -103,7 +103,9 @@ async function writePrompt(c, i, d, k) {
         : ''}`);
     const got = h.faults.length ? h : await reviewed(c, i, d, k,
       { prompt: h.prompt, callId: r.callId, task });
-    if (!got.faults?.length) return { prompt: got.prompt };
+    if (!got.faults?.length) {
+      return { prompt: got.prompt, record: got.record };
+    }
     fix = [...k.fix, ...got.faults];
     k.faults = got.faults;
   }
@@ -191,6 +193,8 @@ async function make(c, i, d, k) {
     return { ...shown(k, had), had: true };
   }
   const out = pendingOf(k.paid, k.drawn);
+  // the record its writer filed is this process's to file again
+  if (out) refile(out);
   const w = out ? { prompt: out.prompt, planId: out.planId }
     : await writePrompt(c, i, d, k);
   filePrompts(k);
@@ -201,8 +205,8 @@ async function make(c, i, d, k) {
   }
   const img = await bought(k.paid, { drawn: k.drawn, prompt: w.prompt,
     forced: k.forced, talks: k.talks(), name: (n) => `make-${n}.png`,
-    keep: { planId: k.planId } }, (take) => d.image({ prompt: take.prompt,
-    refs: k.refs, planId: take.planId,
+    keep: { planId: k.planId, record: w.record } }, (take) => d.image({
+    prompt: take.prompt, refs: k.refs, planId: take.planId,
     work: `preview/${i.order.orderId}/${c.id}/${take.to}` }));
   noGateRow(gateAt(c, i, k));
   k.calls.image += 1;
