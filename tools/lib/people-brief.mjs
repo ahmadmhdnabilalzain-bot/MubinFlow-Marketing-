@@ -77,10 +77,8 @@ export const changeTask = (task, prompt, words) => `${task}\n\n--- the `
   + 'whole corrected prompt only.';
 
 /** A first take under a ruling: the manager's words, to be done. */
-export const ruledTask = (task, words, refused) => `${task}\n\n--- the `
-  + `manager ruled: do this ---\n${words}${refused
-    ? `\n\n--- the refused take was made from ---\n${refused}` : ''}`
-  + '\n\nAnswer with the whole prompt only.';
+export const ruledTask = (task, words) => `${task}\n\n--- the manager `
+  + `ruled: do this ---\n${words}\n\nAnswer with the whole prompt only.`;
 
 export const momentTask = (task, prompt) => `${task}\n\n--- this moment `
   + `never looked photographed ---\n${prompt}\n\nTake another moment of `

@@ -46,11 +46,6 @@ export function facelessTask(prompt, person, model) {
     : ' Any hands, sleeves or back are an adult\'s, modestly dressed.'}`;
 }
 
-/** The refused take, for the seat that writes the new prompt: never for
- * the picture maker. */
-const refusedPicture = (t) => (t?.bytes
-  ? [{ name: 'refused-take.png', bytes: t.bytes }] : []);
-
 const keyOf = (o, words, uploads) => `${o.model} ${o.ratio} ${words} ${
   uploads.map((u) => u.bytes?.length).join()}`;
 
@@ -71,9 +66,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
     spent: () => talk.spent({ key }),
     held: (why) => talk.told({ key, why }),
     first: (words) => take(words ? { task: ruledTask(task, words) } : {}),
-    // under a ruling the writer is also shown the take that was refused
-    change: (t, words, ruled) => take({ task: changeTask(task, t.prompt,
-      words), ...(ruled && { seen: refusedPicture(t) }) }),
+    change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
     faceless: () => take({ task: facelessTask(prompt, person, o.model),
       uploads: [], people: false }),
@@ -120,9 +113,8 @@ export async function placeShot(o, { prompt, uploads = [] }) {
       const look = passed ? await talk.looks(bytes) : { believed: false };
       return { underage: !seen.ok, ...seen, passed, ...look };
     }, make: () => takeOf(own, { task: carried
-      ? ruledTask(asked, carried, takes.at(-1)?.prompt) : asked,
-    ...(carried && { seen: refusedPicture(takes.at(-1)) }),
-    uploads, people: false, role: '' }) });
+      ? ruledTask(asked, carried) : asked, uploads, people: false,
+    role: '' }) });
     cost += t.paid;
     takes.push(t);
     if (t.verdict.passed) {
