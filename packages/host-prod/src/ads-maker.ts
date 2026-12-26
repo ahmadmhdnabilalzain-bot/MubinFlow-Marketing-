@@ -13,7 +13,7 @@ import {
   type MarketingPositioning,
 } from "@payroll/contract";
 import {
-  adWordsWhy, preflightMaker, type AdsFilled,
+  adWordsWhy, preflightMaker, type AdsFilled, type AdsTakeBack,
   type AdsCreative, type AdsPlan, type CreativeMaker, type JobEnv,
   type PanelRead,
 } from "@payroll/marketing-worker-service";
@@ -173,9 +173,8 @@ export function panelReadOver(ask: Ask): PanelRead {
  * reader door every reading fails, which holds each ad as a no. */
 export function preflightedMaker(e: Pick<JobEnv, "host" | "records">,
   maker: CreativeMaker, read: PanelRead | null, form: AdsFilled,
-  now: () => string):
-  CreativeMaker {
+  now: () => string, takeBack?: AdsTakeBack): CreativeMaker {
   return preflightMaker(e, maker, read ?? (async () => ({
     verdict: "failed", why: "no reader is joined", costMicros: 0 })),
-  form, now);
+  form, now, takeBack);
 }

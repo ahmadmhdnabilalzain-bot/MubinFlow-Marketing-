@@ -1,7 +1,8 @@
 // The id of a task, and the words of its `todo`: one task for each
 // client, document identity, step and version.
 import {
-  marketingTalkBookkeeping, type MarketingStep, type MarketingTalk,
+  marketingTalkBookkeeping, marketingTalkTakeBackOwed,
+  marketingTalkTakeBackQuestion, type MarketingStep, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
 
@@ -213,6 +214,14 @@ export function marketingTalkTodo(t: {
   cancelled?: { by: string; after: number } | undefined;
   question: string;
 }, who: string): string {
+  if (who === t.ruler
+    && marketingTalkTakeBackOwed(t as unknown as MarketingTalk)) {
+    return marketingFitTodo(marketingTalkTakeBackQuestion(
+      t as unknown as MarketingTalk).split("Reply with")[0]!
+      + `Answer with \`consult_answer\` (consult "${t.id}"), \`takeBack\` `
+      + "true or false and your words in `answer`. \"takeBack\" is true "
+      + "only where you take it back. ", "", marketingMoreOfTalk(t.id));
+  }
   const turns = t.turns;
   if (t.channel === "attempt-judge" && t.state === "open" && who === t.to) {
     return marketingFitTodo("The quality reviewer refused an attempt. "

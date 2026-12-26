@@ -52,6 +52,9 @@ export const MarketingConsultAnswerInput = z.strictObject({
   /** On a manager's ruling, and only there: false, the work does not
    * stand and its maker acts on the ruling first. */
   stands: z.boolean().optional(),
+  /** Only on the take-back question, asked of the manager: whether the
+   * earlier "does not stand" is taken back. */
+  takeBack: z.boolean().optional(),
 });
 export type MarketingConsultAnswerInput =
   z.infer<typeof MarketingConsultAnswerInput>;
@@ -85,7 +88,8 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "ad-reading", "intake-watch", "lesson", "build-review", "support",
   "contact-check", "click-cap"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
-export { MARKETING_SAY_FULL, MARKETING_SAY_RULING, MARKETING_TALK_ASKS,
+export { MARKETING_SAY_FULL, MARKETING_SAY_RULING,
+  MARKETING_SAY_TAKE_BACK, MARKETING_TALK_ASKS,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
   from "./marketing-rounds";
 

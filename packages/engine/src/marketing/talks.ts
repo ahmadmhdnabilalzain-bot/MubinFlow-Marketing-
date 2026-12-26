@@ -109,6 +109,8 @@ export const marketingTalkNoDue = (t: MarketingTalk) => {
 /** The agents whose move the talk waits for; [] when it has ended. */
 export function marketingTalkWaits(t: MarketingTalk): Agent[] {
   if (t.state === "confirmed" || marketingTalkBefore(t)) return [];
+  // nobody confirms past a take-back that is not answered
+  if (marketingTalkTakeBackOwed(t)) return [t.ruler!];
   if (t.ruler !== undefined) {
     if (!marketingTalkRuled(t)) return [t.ruler];
     // one who opened the talk and decided it confirms nothing of their own
@@ -153,6 +155,7 @@ export function marketingTalkHanded(t: MarketingTalk, fact: string,
 export function marketingTalkConfirm(t: MarketingTalk, by: string,
   line: string, at: string): MarketingTalkMove {
   if (t.state !== "answered") return no("nothing is answered to confirm");
+  if (marketingTalkTakeBackOwed(t)) return no(OWED);
   if (!marketingTalkWaits(t).includes(by as Agent)) {
     return no(`this talk does not wait for ${by}`);
   }
@@ -201,16 +204,38 @@ export function marketingTalkAgain(t: MarketingTalk, by: string,
 
 export function marketingTalkRule(t: MarketingTalk, by: string,
   text: string, at: string, stands?: boolean): MarketingTalkMove {
+  if (marketingTalkTakeBackOwed(t)) return no(OWED);
   if (t.ruler === undefined
     || (marketingTalkRuled(t) && !marketingTalkNoDue(t))) {
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  // "does not stand" stays in force: a "stands" given to another question
+  // is filed as an answer, and the take-back is asked as its own
+  if (t.stands === false && stands === true) {
+    return yes(add(add(t, t.ruler, "answer", text, at), t.ruler, "event",
+      TAKE_BACK_ASKED, at));
+  }
+  const kept = stands ?? t.stands;
   // a new ruling says for itself whether the work stands
   const { stands: _, ...was } = t;
   return yes({ ...add(was, t.ruler, "ruling", text, at), state: "answered",
     answer: text, answeredAt: at,
-    ...(stands === undefined ? {} : { stands }) });
+    ...(kept === undefined ? {} : { stands: kept }) });
+}
+
+export const TAKE_BACK_ASKED = "the earlier decision is asked about again";
+const OWED = "the take-back question is not answered yet";
+
+/** A "stands" came after "does not stand" and the manager has not said
+ * yet whether the earlier decision is taken back. A person's release
+ * drops the question, and the earlier decision stays. */
+export function marketingTalkTakeBackOwed(t: MarketingTalk): boolean {
+  const now = since(t);
+  const last = now.map((x) => x.kind === "ruling"
+    || (x.kind === "event" && (x.text === TAKE_BACK_ASKED
+      || x.text === RETRY))).lastIndexOf(true);
+  return now[last]?.text === TAKE_BACK_ASKED && now[last].kind === "event";
 }
 
 const SILENT = "gave no words when asked";
@@ -284,6 +309,7 @@ export const marketingTalkVague = (t: MarketingTalk, by: string,
 /** A note of the record's own, never a seat's matter. */
 export const marketingTalkBookkeeping = (x: MarketingTalkTurn) =>
   x.kind === "event" && (x.text === RETRY || x.reasked === true
+    || x.text === TAKE_BACK_ASKED
     || x.text.endsWith(` ${SILENT}`) || x.text.endsWith(` ${UNCLEAR}`));
 
 /** "Try again": every seat may be asked afresh, within the same limits.

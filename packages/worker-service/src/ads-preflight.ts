@@ -8,7 +8,9 @@
 import { createHash } from "node:crypto";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
-import { talkedAds, type AdsFilled, talkHeld } from "./ads-talk";
+import {
+  talkedAds, type AdsFilled, type AdsTakeBack, talkHeld,
+} from "./ads-talk";
 import type { CreativeMaker } from "./ads-preview";
 import { queueClientMessage } from "./client-messages";
 import { adsLine } from "./ads-lines";
@@ -154,8 +156,8 @@ function once(read: PanelRead): PanelRead {
  * ads come back best first. */
 export function preflightMaker(e: Env, inner: CreativeMaker,
   reader: PanelRead, form: AdsFilled,
-  now: () => string = () => new Date().toISOString()):
-  CreativeMaker {
+  now: () => string = () => new Date().toISOString(),
+  takeBack?: AdsTakeBack): CreativeMaker {
   return async (client, order, plan, change) => {
     // the cost of each reading is counted where it was first made
     let cost = 0;
@@ -169,7 +171,7 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
     const of = change ? `/${change.old.id}/${createHash("sha256")
       .update(change.note).digest("hex").slice(0, 16)}` : "";
     const { creatives: made, talks } = await talkedAds({ env: e, client,
-      order, plan, write: inner, read, now, form,
+      order, plan, write: inner, read, now, form, takeBack,
       key: `${client}/${order}/${plan.id}${of}` },
     () => inner(client, order, plan, change));
     const advice = { ...await preflight(read, made, plan.id, now(), talks),

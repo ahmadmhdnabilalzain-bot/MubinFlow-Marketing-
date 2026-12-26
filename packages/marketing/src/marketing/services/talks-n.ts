@@ -88,6 +88,7 @@ const INTAKE_ANSWERS = "client-onboarding";
 export type MarketingIntakeRuler = {
   rule: (t: MarketingTalk) => Promise<{ enough: boolean; words: string }>;
   have: MarketingTalkSeats["have"];
+  takeBack?: MarketingTalkSeats["takeBack"];
 };
 
 const intakeIds = (client: string, order: string) => (n: number) =>
@@ -172,6 +173,8 @@ export async function marketingIntakeJudged(store: MarketingStore,
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
     const seats: MarketingTalkSeats = { have: ruler.have,
+      ...(ruler.takeBack
+        ? { takeBack: marketingRuling(ruler.takeBack) } : {}),
       rule: marketingRuling(async (x) => {
         const r = await ruler.rule(x);
         return { words: r.words, stands: r.enough };

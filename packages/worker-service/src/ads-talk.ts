@@ -35,7 +35,11 @@ export type AdsTalks = { creatives: AdsCreative[];
   shown: string[] };
 export type AdsTalkRun = { env: Pick<JobEnv, "host" | "records">; key: string;
   client: string; order: string; plan: AdsPlan; write: CreativeMaker;
-  read: PanelRead; now: () => string; form: AdsFilled };
+  read: PanelRead; now: () => string; form: AdsFilled;
+  takeBack?: AdsTakeBack | undefined };
+/** The manager's raw reply to the take-back question. */
+export type AdsTakeBack = (role: string, question: string,
+  material: string) => Promise<unknown>;
 /** What the client typed in the order's ads form, question by answer. */
 export type AdsFilled = (order: string) => Promise<object | undefined>;
 
@@ -154,6 +158,9 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
       `${marketingSeenText(seen!)}\nThe talk:\n${history(x)}`);
       return { stands: got.clear, words: got.words };
     }),
+    ...(o.takeBack ? { takeBack: marketingRuling(async (x: MarketingTalk,
+      q: string) => o.takeBack!(x.ruler!, q,
+      `The talk:\n${history(x)}`)) } : {}),
     have: async (who, x) => {
       const ruling = `${x.id}#${x.turns!.filter((y) =>
         y.kind === "ruling").length}`;

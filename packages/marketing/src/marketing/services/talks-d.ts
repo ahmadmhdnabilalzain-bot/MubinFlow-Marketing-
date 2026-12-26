@@ -8,6 +8,8 @@
 import { marketingTalkWoken } from "./talks-wake";
 import {
   marketingSaid,
+  marketingTakeBackRead, marketingTalkTakeBack, marketingTalkTakeBackOwed,
+  marketingTalkTakeBackQuestion,
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm, marketingTalkDue, marketingTalkEvent,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkOpen,
@@ -30,6 +32,8 @@ export type MarketingTeamSeats = {
     Promise<{ words: string; fact?: string; stands?: boolean } | null>;
   confirm(t: MarketingTalk, seat: string):
     Promise<{ settled: boolean; words: string } | null>;
+  /** The manager's raw reply to the take-back question. */
+  takeBack?: (t: MarketingTalk, question: string) => Promise<unknown>;
 };
 
 /** The seat answered but what it decided could not be done: no fault of
@@ -86,6 +90,11 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
   Promise<MarketingTalkMove | "undone" | "vague" | null> {
   try {
+    if (marketingTalkTakeBackOwed(t) && who === t.ruler) {
+      const back = marketingTakeBackRead(await seats.takeBack?.(t,
+        marketingTalkTakeBackQuestion(t)));
+      return back && marketingTalkTakeBack(t, who, back, now);
+    }
     if ((t.state === "open" && t.ruler === undefined)
       || (who === t.ruler
         && (!marketingTalkRuled(t) || marketingTalkNoDue(t)))) {

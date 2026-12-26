@@ -144,6 +144,9 @@ export interface SearchPorts {
   /** What the ruler is shown of the client's job besides the talk. */
   seen(order: SearchOrder, work: string): Promise<MarketingSeen>;
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
+  /** The manager's raw reply to the take-back question. */
+  takeBack?(set: ChangeSet, talk: MarketingTalk, question: string):
+    Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
   storeZip?(order: SearchOrder, name: string, bytes: Uint8Array):

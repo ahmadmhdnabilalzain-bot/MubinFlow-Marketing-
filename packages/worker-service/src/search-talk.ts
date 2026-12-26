@@ -149,6 +149,8 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
       return { stands: got.stands, words: got.words };
     }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
+    ...(p.takeBack ? { takeBack: (t: MarketingTalk, q: string) =>
+      p.takeBack!(set(), t, q) } : {}),
   }, () => at);
   // a set ruled against is approved by the senior alone, on reading it
   const read = marketingTalkDue(talk)

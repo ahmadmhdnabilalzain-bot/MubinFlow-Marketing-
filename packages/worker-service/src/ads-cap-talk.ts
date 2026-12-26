@@ -90,6 +90,11 @@ async function ruled(o: Run) {
         material: `${history(t)}\n${shown(o)}` });
       return { stands: got.yes, words: got.words };
     }),
+    takeBack: marketingRuling(async (t: MarketingTalk, q: string) => {
+      const got = await seat(o, { role: t.ruler!, flag: "takeBack",
+        question: q, material: `${history(t)}\n${shown(o)}` });
+      return { takeBack: got.yes, words: got.words };
+    }),
     have: async (who, t) => {
       if (t.stands === false && !o.kept.redone) {
         await again(o, whole(t.turns.filter((x) => x.kind === "ruling")
