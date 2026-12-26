@@ -140,6 +140,8 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   const underage = !adultsSeen(a);
   return { believed: a.believed && !underage, tells, crops: crops.length,
     youngest: a.youngest ?? null, underage, words: said(a),
+    // asked where a ruling may lift a no of taste; never one of age
+    ...(a.taste !== undefined && { taste: a.taste === true && !underage }),
     change: underage ? ADULTS : a.change
       || tells.map((t) => `${t.where}: ${t.tell}`).join('; ') };
 }

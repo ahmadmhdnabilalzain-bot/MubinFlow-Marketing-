@@ -33,6 +33,7 @@ export function refusals({ dir, id, entry }) {
     fs.rmSync(`${entry(key)}.${x}`, { force: true }));
   const fresh = new Set();
   return {
+    film: id,
     /** A shot was asked: `words` name the ask but for its first frame. */
     asked(shot, key, words) {
       asked.set(shot, [...asked.get(shot) ?? [], { key, words }]);
@@ -50,6 +51,19 @@ export function refusals({ dir, id, entry }) {
       save();
     },
     mended: (key) => memo.mends[key] ?? [],
+    /** Takes back the change a released shot was to be made with: its ask
+     * got no answer. Gives that change, or undefined. */
+    unmend(release) {
+      for (const [key, list] of Object.entries(memo.mends)) {
+        const at = list.findIndex((m) => m.release === release);
+        if (at < 0) continue;
+        const [gone] = list.splice(at, 1);
+        memo.mends[key] = list;
+        save();
+        return gone;
+      }
+      return undefined;
+    },
     mend(key, shot, change) {
       (memo.mends[key] ??= []).push(change);
       memo.why[shot] = change.why;

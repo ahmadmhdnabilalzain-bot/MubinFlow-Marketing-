@@ -3,6 +3,9 @@
 // writes in the order's `people/releases.json`, and the Account Manager is
 // told once, in `people/held.json`, why the work is held.
 import { heldRow } from './held-row.mjs';
+import { openRows } from './held-rows.mjs';
+import { atHome, fromList } from './talk-home.mjs';
+import { talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -16,11 +19,7 @@ const fileIn = (dir, name) => path.join(dir, 'people', name);
 const rowsIn = (file) => (fs.existsSync(file)
   ? JSON.parse(fs.readFileSync(file, 'utf8')) : []);
 
-/** The releases a person wrote for one talk: rows { talk, by, on, take? },
- * `take` being 'change' (the default), 'fresh' or 'faceless'. */
-export const releasesOf = (dir, talk) => rowsIn(fileIn(dir,
-  'releases.json')).filter((r) => r.talk === talk && r.by?.trim()
-  && r.on?.trim());
+export { releasesOf } from './picture-identity.mjs';
 
 /** The row already filed on `matter`, or undefined. */
 export const heldFor = (dir, matter) => rowsIn(fileIn(dir, 'held.json'))
@@ -38,9 +37,31 @@ export function refuseRuled(dir, talk, version, words) {
 `);
 }
 
-/** Files that a work is held, once a talk; `matter` is the talk's id. */
+/** The row the talk door filed on this work's talk (`matter`, or a later
+ * talk `matter#n`). */
+const doorRow = (dir, matter, order) => openRows(
+  path.join(dir, 'order.json'), order).find((r) => (r.matter === matter
+  || r.matter.startsWith(`${matter}#`))
+  && r.why.startsWith(`Talk ${r.matter} is held: `));
+
+/** Hands the step's reason to the door through the talk's home: its row
+ * says it after the door's own sentence. */
+function withReason(dir, matter, order, row, talks, reason) {
+  const talk = talks?.find((t) => t.id === row.matter);
+  if (!talk) return row;
+  const own = atHome([talk], { dir, job: order, reason });
+  fromList(own, talk);
+  talkRow(talk);
+  return doorRow(dir, matter, order) ?? row;
+}
+
+/** The row a held work ends on. A held talk has the door's row and no
+ * second one, told why; a hold for another reason files its own, once a
+ * matter. */
 export function tellHeld(dir, matter, why, order,
-  seat = 'quality-reviewer') {
+  seat = 'quality-reviewer', talks) {
+  const door = doorRow(dir, matter, order);
+  if (door) return withReason(dir, matter, order, door, talks, why);
   const file = fileIn(dir, 'held.json');
   const rows = rowsIn(file);
   const had = rows.find((r) => r.matter === matter);

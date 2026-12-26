@@ -37,7 +37,7 @@ test('each frame runs draft, review, adjust around the render',
     const log = { asked: [], runs: 0 };
     const c = characterOf({ business: 'Kestrel Bakery', order: 'o1' });
     const set = await makePeopleSet({ character: c.character,
-      scenes: SCENES, ...door(false, log) });
+      scenes: SCENES, pieces: ['p1', 'p2'], ...door(false, log) });
     assert.equal(set.ok, true);
     assert.deepEqual(set.frames.map((f) => f.standIn), [false, false]);
     // the person's two views first, then the two scenes from them
@@ -52,7 +52,7 @@ test('planted: while the review is held no frame is final', async () => {
   const log = { asked: [], runs: 0 };
   const c = characterOf({ business: 'Kestrel Bakery', order: 'o1' });
   const set = await makePeopleSet({ character: c.character,
-    scenes: SCENES, ...door(true, log) });
+    scenes: SCENES, pieces: ['p1', 'p2'], ...door(true, log) });
   assert.deepEqual(set.frames.map((f) => f.standIn), [true, true]);
   assert.match(set.frames[0].why, /review held/);
 });
