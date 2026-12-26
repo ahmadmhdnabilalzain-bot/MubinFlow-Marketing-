@@ -199,6 +199,16 @@ describe("every way it can go differently", () => {
     expect(r.state.floor[touched]).toBeUndefined();
     expect(marketingIntakeOpen(r.state)).toContain(touched);
   });
+  it("and what hangs on those lines in turn", () => {
+    const floor = Object.fromEntries(["rebrand", "tradeName", "names"]
+      .map((f) => [f, { value: "one", at: AT }]));
+    const r = after(chat("website",
+      { floor: { ...floor, site: { value: "none", at: AT } } }),
+    [{ field: "rebrand", value: "a new name" }]);
+    expect(r.state.floor["tradeName"]).toBeUndefined();
+    expect(r.state.floor["names"]).toBeUndefined();
+    expect(r.state.ready).toBe(false);
+  });
   it("a client who goes quiet: kept, on hold, open where it stopped",
     () => {
       const r = after(chat(), [{ field: "contact",

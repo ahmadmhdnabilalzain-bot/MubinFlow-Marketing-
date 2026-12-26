@@ -178,19 +178,21 @@ string[] {
 }
 
 /** The floor after lines changed: what a changed line touches opens
- * again. */
+ * again, and what hangs on those in turn. */
 export function marketingReopened(service: MarketingIntakeService,
   was: MarketingIntakeChatState["floor"],
   now: MarketingIntakeChatState["floor"], given: ReadonlySet<string>):
 { floor: MarketingIntakeChatState["floor"]; opened: string[] } {
   const floor = { ...now };
   const opened: string[] = [];
-  for (const [field, at] of Object.entries(now)) {
-    if (was[field] === undefined || was[field].value === at.value) continue;
+  const queue = Object.entries(now).filter(([f, at]) =>
+    was[f] !== undefined && was[f].value !== at.value).map(([f]) => f);
+  for (const field of queue) {
     for (const t of marketingIntakeLine(service, field)?.touches ?? []) {
       if (floor[t] === undefined || given.has(t)) continue;
       delete floor[t];
       opened.push(t);
+      queue.push(t);
     }
   }
   return { floor, opened };
