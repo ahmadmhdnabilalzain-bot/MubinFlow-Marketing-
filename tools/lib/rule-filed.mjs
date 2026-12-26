@@ -1,7 +1,6 @@
 // The talk of a rule read, filed beside the draft it is about, as each turn
 // is made. A run that stopped or was held goes on with that draft: only the
 // missing confirmation is asked, and nothing is written again.
-import { keptRefused } from './lift-gate.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { ruleSeats } from './rule-talks.mjs';
@@ -63,7 +62,5 @@ export async function finishTalk(o, s) {
 /** The manager ruled that the draft stands as it is. */
 export const letStand = (s) => {
   const last = s.talks.at(-1);
-  // a rule finding is hard: the fresh reading of ruling 7 is not built yet
-  return last?.stands === true && !s.old?.has(last.id)
-    && !keptRefused(last);
+  return last?.stands === true && !s.old?.has(last.id);
 };

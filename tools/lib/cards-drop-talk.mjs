@@ -83,7 +83,7 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
         readAsk(answer, agreeOf(answer)), (x) => haveOf(x).words)).text);
       return { settled: reply.confirmed, words: reply.words };
     },
-    rule: seats.rule, have: seats.have,
+    rule: seats.rule, have: seats.have, lift: seats.lift, liftsOn: false,
     // the drop does not stand: the writer is told, and the cards come back
     act: checked(Object.assign(async (order) => ({ event: TAKEN_BACK,
       words: (await say(writer.role, own, answerAsk('The manager ruled that '

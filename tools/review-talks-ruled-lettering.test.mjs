@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import './lib/logo-tsx.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { talksAt, upSeats } from './lib/judge-talk.mjs';
 import { letteringFiles } from './lib/logo-symbol-ports.mjs';
 import { options } from './lib/lettering-draw.mjs';
@@ -77,8 +77,9 @@ function inFolder() {
         why: 'the cut leans like a leaf' });
     },
     judge: async () => ({ ok: false, reasons: ['weak'] }),
-    up: upSeats(async (_, c) => (c.task.startsWith(TALK_FORM.rule)
-      ? ruled('It stands.', true) : w.has ? had('I have it.')
+    up: upSeats(async (_, c) => lifting(c.task) ?? (c.task
+      .startsWith(TALK_FORM.rule) ? ruled('It stands.', true)
+      : w.has ? had('I have it.')
         : '{"confirmed":false,"words":"Say it again."}')) });
   w.rows = () => openRows(path.join(dir, 'order.json'), 'INT-1');
   w.done = () => fs.rmSync(dir, { recursive: true, force: true });

@@ -122,13 +122,15 @@ export function readingOf(task) {
 
 /** A judge that answers in data says its faults in these fields; the rest
  * is what it read off the work, not a finding. */
-const faultsIn = (text) => {
-  let o;
-  try { o = JSON.parse(text); } catch { return text; }
-  const rows = o?.faults ?? o?.adjustments;
-  if (!Array.isArray(rows)) return text;
-  return rows.map((x) => (typeof x === 'string' ? x
-    : Object.values(x ?? {}).join(', '))).join('\n');
+const faultsIn = (said) => {
+  let o = said;
+  try { o = typeof said === 'string' ? JSON.parse(said) : said; } catch {
+    return said;
+  }
+  if (typeof o !== 'object' || o === null) return String(said);
+  const rows = Array.isArray(o) ? o : o.faults ?? o.adjustments
+    ?? Object.values(o);
+  return (Array.isArray(rows) ? rows : [rows]).map(faultsIn).join('\n');
 };
 
 /** The reviewer's own words on the talk, whole. */

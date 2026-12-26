@@ -4,7 +4,9 @@
   "a take-back or a release, and what that lets through.",
   "two-marks: taste may be lifted (may-lift.mjs, lift-second.mjs).",
   "nothing: a ruling of \"stands\" lifts nothing there (lift-gate.mjs).",
-  "none: it lifts no refusal of a piece."
+  "none: it lifts no refusal of a piece; film-bar-talk.mjs holds every",
+ "film its bar still faults, whatever was ruled; rule-filed.mjs reads a",
+ "rule finding, which is hard and never cleared by \"stands\"."
  ],
  "lifts": {
   "tools/lib/media-talk.mjs": ["two-marks",
@@ -41,9 +43,6 @@
   "tools/lib/lettering-pick.mjs": ["nothing",
     "the judge's no on a drawing"
   ],
-  "tools/lib/film-bar-talk.mjs": ["nothing",
-    "the film bar's faults"
-  ],
   "tools/lib/build-ruled.mjs": ["nothing",
     "build-match faults over a build"
   ],
@@ -74,9 +73,6 @@
   "tools/lib/screen-choice.mjs": ["nothing",
     "a stranger reading not passed"
   ],
-  "tools/lib/rule-filed.mjs": ["nothing",
-    "a rule read's faults: the draft stands"
-  ],
   "tools/lib/cards-drop-talk.mjs": ["nothing",
     "a card drop taken back"
   ],
@@ -91,6 +87,8 @@
   ]
  },
  "none": [
+  "tools/lib/rule-filed.mjs",
+  "tools/lib/film-bar-talk.mjs",
   "tools/lib/judge-talk.mjs",
   "tools/lib/lift-gate.mjs",
   "tools/lib/adjust-check.mjs",

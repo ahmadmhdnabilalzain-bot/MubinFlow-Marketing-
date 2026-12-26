@@ -2,6 +2,7 @@
 // stand-in seats that never agree, so the talk goes up. A ruling that
 // stands lets the work go on as it is; one that does not stand makes the
 // maker act on it before anything goes on or is paid.
+import { lifting } from './lib/had-testkit.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -21,7 +22,8 @@ const WORDS = 'Change the second one before anything else.';
 function talk(stands, make) {
   const made = [];
   let ruled = false;
-  const say = (step) => {
+  const say = (step, task) => {
+    if (task && lifting(task)) return lifting(task);
     if (step === 'rule') {
       ruled = true;
       return JSON.stringify({ stands, words: WORDS });
@@ -72,7 +74,7 @@ async function campaign(stands) {
     option('The baker sleeps at last')] }));
   const got = await makeDirections({ model: 'm', brief: {}, talks: [],
     ask: async (q) => ({ text: t.maker(q.task) }),
-    say: async (role, step) => t.say(step) });
+    say: async (role, step, task) => t.say(step, task) });
   t.check(got, (r) => Number(r.options[0].say.split(' ')[2]));
 }
 
@@ -120,7 +122,7 @@ async function lock(stands) {
     const got = await lockStep({ w: { design: {} }, dir, model: 'm',
       take: '0123456789ab', talks: [],
       ask: async (q) => ({ text: t.maker(q.task) }),
-      say: async (role, step) => t.say(step) });
+      say: async (role, step, task) => t.say(step, task) });
     t.check(got);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }

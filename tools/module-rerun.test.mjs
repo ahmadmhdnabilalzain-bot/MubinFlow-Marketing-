@@ -44,7 +44,8 @@ function order() {
       loop: { ...c, reviewHold: { ...c.reviewHold, held: false, lifts: [] } },
       ask: async (q) => {
         const [kind, text] = reply(q, yes);
-        seen.push(kind);
+        // the two seats of a "stands" are no step of the module
+        if (kind !== 'lift') seen.push(kind);
         return { text, costUsd: 0 };
       } }, PLAN, file, dir);
   };

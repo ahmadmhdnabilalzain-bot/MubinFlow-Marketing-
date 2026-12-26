@@ -9,7 +9,7 @@ import path from 'node:path';
 import { makeDirections } from '../lib/social-directions.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
-import { had, ruled } from '../lib/had-testkit.mjs';
+import { had, lifting, ruled } from '../lib/had-testkit.mjs';
 
 const THREE = JSON.stringify({ pick: 1, options: [
   { say: 'Bread arrives before the first guest sits down', why: 'Mornings' },
@@ -22,7 +22,8 @@ function run({ takes, lost }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-talk-'));
   const file = path.join(dir, 'talks.json');
   let reads = 0;
-  const say = async (_role, step) => {
+  const say = async (_role, step, task) => {
+    if (task && lifting(task)) return lifting(task);
     if (step === 'have') return had('I have the ruling.');
     if (step === 'rule') return ruled('Work from the first direction.');
     if (step !== 'read') return 'Work from the first direction.';

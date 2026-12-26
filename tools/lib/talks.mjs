@@ -319,8 +319,9 @@ export async function settle(talks, spec,
 /** A confirmed "stands": whether it lifts is asked once, on the talk. */
 async function liftOn(talks, i, spec) {
   const t = talks[i];
-  if (!spec.lift || t.state !== 'confirmed' || t.stands !== true
-    || t.lifted !== undefined) return;
+  // `liftsOn`: the ruling that lifts, where "does not stand" is the one
+  if (!spec.lift || t.state !== 'confirmed'
+    || t.stands !== (spec.liftsOn ?? true) || t.lifted !== undefined) return;
   const work = await (spec.material ?? spec.work ?? spec.shown)?.();
   const got = await spec.lift(t, { work, save: () => kept(talks, i, spec) });
   if (got.waiting) return;

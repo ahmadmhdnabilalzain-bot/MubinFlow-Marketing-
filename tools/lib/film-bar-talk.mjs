@@ -4,7 +4,6 @@
 // one. After a ruling the maker works once more on all of it and the judge
 // confirms the changed film. Code writes no one's word, and no ruling lifts
 // the bar.
-import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { heldError } from './held-row.mjs';
 import { TAKES, tellHeld } from './people-takes.mjs';
 import { EDITOR, remade, takesOf } from './film-remake.mjs';
@@ -124,9 +123,6 @@ export async function barTalk(a) {
   // a ruled talk one side never confirmed holds the film, whatever it ruled
   if (ruling && talk.state !== 'confirmed') {
     return { hold: holdRow(a, ruling, talkProblems([talk])[0]) };
-  }
-  if (keptRefused(talk, { dir: a.dir, job: a.job })) {
-    return { hold: holdRow(a, ruling, whyRefused(talk.id)) };
   }
   if (ruling && talk.stands !== false) {
     if (fault() && !record.recut.ruled) {
