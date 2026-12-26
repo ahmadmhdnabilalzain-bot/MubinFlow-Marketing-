@@ -151,7 +151,7 @@ const passed = (file) => ruledOn(readOrder(file), 'build-match',
   buildRecordOf(readOrder(file)).stamp);
 
 /** The last comparison of the build as it stands, or null. */
-function standing(order, file) {
+export function standing(order, file) {
   const stamp = buildRecordOf(order).stamp;
   const sha = buildOf(order, file)?.sha256;
   return list(order.buildMatch).findLast((m) => m.record === stamp

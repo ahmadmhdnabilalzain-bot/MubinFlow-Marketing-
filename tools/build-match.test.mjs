@@ -14,6 +14,7 @@ import {
   approvedPictures, buildMatchProblems, fileSha, keptFrom, releaseProblems,
 } from './lib/build-match.mjs';
 import { compareBuild } from './lib/build-match-compare.mjs';
+import { buildMatchCommand } from './lib/build-match-command.mjs';
 import { pictureFingerprint } from './lib/card-pick.mjs';
 import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 
@@ -258,3 +259,25 @@ test('4qh: the judge sees phone and Arabic beside the approved picture',
     assert.match(m.seen.phone, /^sha256:/);
     assert.equal(m.seen.arabic, null);
   });
+
+test('the build-match command compares one build once', async () => {
+  const file = put('again.json', JSON.stringify({ ...owned(),
+    judgeBy: undefined, client: 'ownsite', jobNumber: 'J-1',
+    languages: ['en'],
+    intake: { kind: 'stand-in', file: put('brief.md', '# brief') } }));
+  let compared = 0;
+  const deps = { capture: shot,
+    read: () => JSON.parse(fs.readFileSync(file, 'utf8')),
+    write: (_f, o) => fs.writeFileSync(file, JSON.stringify(o)),
+    ask: async (a) => {
+      if (a.files?.some((f) => f.name === 'approved.png')) compared += 1;
+      return { model: 'm', costUsd: 0,
+        text: '{"verdict":"match","note":"ok"}' };
+    } };
+  const run = () => buildMatchCommand(file,
+    { version: '1', 'job-number': 'J-1' }, deps);
+  await run();
+  await run();
+  assert.equal(compared, 1, `one build was compared ${compared} times`);
+  assert.equal(deps.read().buildMatch.length, 1);
+});

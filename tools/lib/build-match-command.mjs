@@ -5,12 +5,32 @@
 // approval shut until a later one matches.
 import { fileMatch } from './build-match.mjs';
 import { compareBuild } from './build-match-compare.mjs';
+import { standing } from './build-match-step.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { buildTalks, matched } from './build-talk.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:page-layout'];
+
+/** A seat's comparison of this very build, on file, else null. */
+function onFile(order, file, opts) {
+  const was = ownerJudges(order) ? null : standing(order, file);
+  return was?.version === Number(opts.version)
+    && (!opts.concept || was.concept === opts.concept) ? was : null;
+}
+
+/** A new comparison, logged and filed on the order. */
+async function keep(file, order, entry, deps) {
+  const w = await openMakeHost(file, order);
+  try {
+    await logEvent(w, { kind: 'client', id: entry.by }, 'order-file',
+      undefined, 'build-match', `version ${entry.version} ${entry.verdict
+      } the approved picture of ${entry.concept}`);
+    deps.write(file, fileMatch(order, entry));
+  } finally { await w.close(); }
+}
 
 /** `deps`: { read, write, ask, capture }. */
 export async function buildMatchCommand(file, opts, deps) {
@@ -23,18 +43,14 @@ export async function buildMatchCommand(file, opts, deps) {
       root: process.env.MF_JOBS_ROOT, spend: order.spend },
     () => claudeAsk(a));
   });
-  let entry;
+  // what is on file is not bought again
+  const have = onFile(order, file, opts);
+  let entry = have;
   try {
-    entry = await compareBuild(order, file, opts,
+    entry ??= await compareBuild(order, file, opts,
       { ask, capture: deps.capture });
   } catch (e) { return refuse([e.message]); }
-  const w = await openMakeHost(file, order);
-  try {
-    await logEvent(w, { kind: 'client', id: entry.by }, 'order-file',
-      undefined, 'build-match', `version ${entry.version} ${entry.verdict
-      } the approved picture of ${entry.concept}`);
-    deps.write(file, fileMatch(order, entry));
-  } finally { await w.close(); }
+  if (!have) await keep(file, order, entry, deps);
   // unmetered here: the talk meters each call under the seat that speaks
   const speak = deps.ask ?? (async (a) =>
     (await import('./claude-ask.mjs')).claudeAsk(a));
