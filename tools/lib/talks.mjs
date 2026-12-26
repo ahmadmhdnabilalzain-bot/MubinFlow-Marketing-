@@ -88,8 +88,8 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
 export function readKept(file, empty) {
   if (!fs.existsSync(file)) return readAs(empty, '');
   try {
-    const text = fs.readFileSync(file, 'utf8');
-    return readAs(homed(JSON.parse(text), file), text);
+    const filedBytes = fs.readFileSync(file, 'utf8');
+    return readAs(homed(JSON.parse(filedBytes), file), filedBytes);
   } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });

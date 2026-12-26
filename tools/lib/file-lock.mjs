@@ -43,9 +43,9 @@ function gone(file) {
 }
 
 /** Creates `file` with its holder already in it; false when it is there. */
-function create(file, words) {
+function create(file, stamp) {
   const part = `${file}.${process.pid}.${randomUUID()}.new`;
-  fs.writeFileSync(part, words);
+  fs.writeFileSync(part, stamp);
   try {
     fs.linkSync(part, file);
     return true;
@@ -59,16 +59,16 @@ function create(file, words) {
 
 /** Replaces the lock of a holder that is gone. One taker at a time, and it
  * looks again once it may: another may have taken over meanwhile. */
-function takeOver(file, words) {
+function takeOver(file, stamp) {
   const note = `${file}.take`;
-  if (!create(note, words)) {
+  if (!create(note, stamp)) {
     if (gone(note)) fs.rmSync(note, { force: true });
     return false;
   }
   try {
     if (!gone(file)) return false;
     fs.rmSync(file, { force: true });
-    return create(file, words);
+    return create(file, stamp);
   } finally {
     fs.rmSync(note, { force: true });
   }
@@ -79,9 +79,9 @@ function takeOver(file, words) {
 export function tryLock(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const token = randomUUID();
-  const words = JSON.stringify({ pid: process.pid, host: os.hostname(),
+  const stamp = JSON.stringify({ pid: process.pid, host: os.hostname(),
     token });
-  if (!create(file, words) && !(gone(file) && takeOver(file, words))) {
+  if (!create(file, stamp) && !(gone(file) && takeOver(file, stamp))) {
     return null;
   }
   return () => {
