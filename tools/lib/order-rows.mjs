@@ -106,7 +106,10 @@ function talksNow(base, mine, disk, lost) {
   const there = byId(disk);
   const held = new Set(mine.map((t) => t.id));
   return [...mine.map((t) => talkNow(was.get(t.id), t, there.get(t.id),
-    lost)), ...disk.filter((t) => !held.has(t.id))];
+    lost)),
+  // one this writer removed stays removed, unless another changed it since
+  ...disk.filter((t) => !held.has(t.id)
+    && !(was.has(t.id) && same(t, was.get(t.id))))];
 }
 
 /** Makes the object `old` hold `next`: a caller may still hold `old`. */

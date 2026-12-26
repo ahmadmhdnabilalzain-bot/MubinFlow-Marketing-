@@ -194,3 +194,15 @@ test('no road lays a whole talk list on a fresh read', () => {
     && WHOLE.test(fs.readFileSync(new URL(f, lib), 'utf8'))), []);
   assert.match('write(file, { ...readOrder(file), talks })', WHOLE);
 });
+
+test('a talk its writer removed stays removed, one changed since stays', () => {
+  const file = order({ talks: [talk('start'), { ...talk('b'), id: 'u' }] });
+  const mine = readOrderFile(file);
+  const theirs = readOrderFile(file);
+  theirs.talks[1].turns.push({ by: 'b', kind: 'again', text: 'theirs' });
+  writeOrderFile(file, theirs);
+  mine.talks = [];
+  writeOrderFile(file, mine);
+  writeOrderFile(file, mine);
+  assert.deepEqual(onDisk(file).talks.map((t) => t.id), ['u']);
+});
