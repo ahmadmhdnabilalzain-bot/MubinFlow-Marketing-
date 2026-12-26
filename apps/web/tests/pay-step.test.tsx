@@ -35,7 +35,7 @@ describe("the payment step", () => {
     expect(ready).toContain(m.opens);
     expect(ready).toContain("<button");
     expect(ready).toContain(m.action);
-    for (const code of ["brief-not-confirmed", "payments-off",
+    for (const code of ["list-not-complete", "payments-off",
       "no-price"] as const) {
       const waiting = await html(code);
       expect(waiting, code).not.toContain("<button");
