@@ -174,7 +174,8 @@ export const handsOn = (r) => r.changesPiece || r.ideaRefused
  * { talks, save, id }, the record the talk is filed in. */
 export async function readComment({ ask, model, comment, piece, told,
   wishes = [], lessons = [], service, keep = {} }) {
-  const data = { service, comment: str(comment, 2000), piece, told,
+  // the client's words are never cut, here or in the handover
+  const data = { service, comment: str(comment), piece, told,
     earlierWishes: wishes.map((w) => ({ id: w.id, say: w.say })),
     openLessons: lessons.map((l) => ({ id: l.id, rule: l.rule })) };
   const named = (q) => ask({ channel: 'comment-reading', ...q });
@@ -202,7 +203,7 @@ export async function readComment({ ask, model, comment, piece, told,
   const talk = await seatTalk(talks, { id,
     channel: 'comment-reading', opener: maker, answerer: READER,
     event: 'answerer',
-    about: `The reading of this comment was handed on: ${str(comment, 300)}`,
+    about: `The reading of this comment was handed on: ${str(comment)}`,
     answer: JSON.stringify(reading), shown: () => reading,
     say: seatSay(named, 'comment-reading'),
     save: keep.save,
