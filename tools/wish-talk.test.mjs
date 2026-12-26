@@ -4,6 +4,7 @@ import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
+import { had } from './lib/had-testkit.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const check = (w) => wishFaults([SEE], w);
@@ -15,7 +16,7 @@ const say = async (seat, system) => {
     return JSON.stringify({ settled: true, words: DIRECTOR });
   }
   return system.includes('Rule on this talk') ? JSON.stringify(RULING)
-    : 'I have it.';
+    : had('I have it.');
 };
 
 test('code finds the breach as an event; the seats speak for themselves',

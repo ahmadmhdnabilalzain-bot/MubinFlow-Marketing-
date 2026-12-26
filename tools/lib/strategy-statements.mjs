@@ -8,7 +8,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { scopeOf } from './visual-flow-council.mjs';
-import { fileTalks, received } from './talk-seat.mjs';
+import { fileTalks, heldAnswer, received }
+  from './talk-seat.mjs';
 import { talkProblems } from './talks.mjs';
 
 const MIN = 10;
@@ -103,18 +104,28 @@ export async function strategyStatements(o, seat, gates, maker) {
     }
     return '';
   };
-  let said = await write('');
+  // the set is kept beside its talk: a held talk goes on with it
+  const shelf = fileTalks(path.join(o.out, 'talks.json'));
+  const kept = path.join(o.out, 'said.json');
+  const keep = (list) => {
+    fs.mkdirSync(o.out, { recursive: true });
+    fs.writeFileSync(kept, JSON.stringify(list));
+    return list;
+  };
+  let said = heldAnswer(shelf.talks, 'direction/statements')
+    ? JSON.parse(fs.readFileSync(kept, 'utf8')) : await write('');
   if (said !== '') {
-    record.talks = fileTalks(path.join(o.out, 'talks.json')).talks;
+    keep(said);
+    record.talks = shelf.talks;
     const redo = async (asked) => {
-      said = await write(` ${asked}`) || said;
+      said = keep(await write(` ${asked}`) || said);
     };
     const talk = await received(record.talks, {
       prefix: 'direction/statements',
       channel: 'direction', maker: 'creative-director',
       director: 'marketing-strategist',
       material: () => said.map((x) => x.text).join('\n'),
-      save: fileTalks(path.join(o.out, 'talks.json')).save,
+      save: shelf.save,
       redo: (q, ruled) => redo(`${ruled ? 'The ruling to follow'
         : 'The creative director asks'}: ${q}`),
       say: async (role, _step, words) => {

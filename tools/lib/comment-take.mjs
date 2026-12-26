@@ -92,7 +92,7 @@ async function failed(records, was, e, ask) {
   const row = await records.get(COMMENTS, keyOf(was.client, was.id)) ?? was;
   const tries = row.tries + 1;
   await records.put(COMMENTS, keyOf(row.client, row.id), { ...row, tries,
-    error: String(e.message ?? e).slice(0, 300) });
+    error: String(e.message ?? e) });
   if (tries >= MOST_TRIES) await giveUp(records, row, ask);
 }
 

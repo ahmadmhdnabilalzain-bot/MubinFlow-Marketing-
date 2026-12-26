@@ -18,7 +18,8 @@ async function ruledTalk(artifact) {
   await settle(talks, { id: `hand-over/${AT}>copywriter`,
     channel: 'hand-over', opener: 'copywriter', answerer: 'arabic-editor',
     about: 'The rule names no single reader.', answer: 'It does.',
-    handedOver: true, read: async () => ({ settled: false, words: 'No.' }),
+    handedOver: true, material: () => 'The sheet.',
+    read: async () => ({ settled: false, words: 'No.' }),
     again: async () => 'It does.', ruler: undefined, spent: true,
     rule: async () => ({ stands: false, words: RULING }), have: yes,
     act: async () => LATER, client: 'stand-in-marsa' });

@@ -127,3 +127,26 @@ test('30 hours with the clock releasing the row: the same asks', async (t) => {
   }
   assert.equal(w.count('contact-check'), 9);
 });
+
+test('silent ruler, 30 h by the clock: asks, one row', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2027, 0, 1) });
+  const w = site({ findings: [], said: { 'contact-rule': '',
+    'contact-sign': { sign: false, why: 'a page missed' } } });
+  const out = await w.run();
+  assert.equal(out.code, 'held');
+  assert.equal(out.held[0].clock, true);
+  let asks = w.count('contact-rule');
+  const all = w.calls.length;
+  for (const at of [10, 60, 360, 720, 1080, 1440, 1800]) {
+    t.mock.timers.setTime(Date.UTC(2027, 0, 1) + at * 60_000);
+    await releaseRow(w.file, 'J-1', { matter: w.rows()[0].matter,
+      words: 'The clock asks again.', by: 'operations-manager', clock: true });
+    assert.equal((await w.run()).code, 'held', `${at} min`);
+    assert.equal(w.rows().length, 1, `rows at ${at} min`);
+    assert.ok(w.count('contact-rule') > asks, `not asked at ${at} min`);
+    asks = w.count('contact-rule');
+  }
+  // only the ruler is asked again; nothing else is bought
+  assert.equal(w.calls.length - all, asks - 2);
+  console.log(`contact-rule asks in 30 h: ${asks}`);
+});

@@ -40,6 +40,12 @@ const held = (why) => Object.assign(new Error(`film held against the bar: `
 export const barRecord = (dir, id) => readKept(path.join(dir,
   `${id}-bar.json`), {});
 
+/** What was asked of this very film, on file with every line judged. */
+const judged = (was, film, asked, bar) => was.film === film
+  && was.asked === asked && bar.aspects.every(({ id }) =>
+    typeof was.aspects?.[id]?.pass === 'boolean'
+    && String(was.aspects[id].seen ?? '').trim() !== '');
+
 /** The film compared with the bar and the record filed beside it. The
  * judge's talk with the maker is kept in that record; a ruling never lifts
  * the bar. Returns { file, aspects }, { remake: true } where the makers
@@ -47,12 +53,18 @@ export const barRecord = (dir, id) => readKept(path.join(dir,
  * `shots` are the made shots, for the makers to work on. */
 export async function comparedWithBar({ out, id, dir, d, job, shots = [],
   bar = readBar() }) {
-  if (!d.compareBar) throw held('this host has no watch to compare with');
-  const got = await d.compareBar(out, bar.aspects.map((a) => ({ id: a.id,
-    bar: text(a.bar) })));
+  const lines = bar.aspects.map((a) => ({ id: a.id, bar: text(a.bar) }));
+  const film = hashOf(out);
+  const asked = createHash('sha256').update(JSON.stringify(lines))
+    .digest('hex');
   const name = `${id}-bar.json`;
   const was = barRecord(dir, id);
-  const record = { ledger: '5ar', film: hashOf(out),
+  const had = judged(was, film, asked, bar);
+  if (!had && !d.compareBar) {
+    throw held('this host has no watch to compare with');
+  }
+  const got = had ? was : await d.compareBar(out, lines);
+  const record = { ledger: '5ar', film, asked,
     fromFilms: bar.fromFilms, aspects: got.aspects, talks: was.talks ?? [],
     recut: was.recut ?? {} };
   const save = () => keepJson(path.join(dir, name), record);

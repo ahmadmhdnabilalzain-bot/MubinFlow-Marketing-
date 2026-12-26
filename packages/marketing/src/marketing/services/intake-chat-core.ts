@@ -11,6 +11,7 @@ import {
   type MarketingIntakeReview, adsMediaNote, adsNeedsNote,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
+import { marketingAnswerLost } from "./intake-lines";
 import { marketingChatApply } from "./intake-chat-apply";
 import { marketingLogoUnsaid } from "./intake-logo";
 import {
@@ -92,8 +93,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   };
   /** Writes the record only over the one this call read (`base`;
    * null: there was none), so a slow call never undoes a newer one. */
-  const save = (st: State, base: State | null) =>
-    d.ports.store.transaction(st.client, async (tx) => {
+  const save = async (st: State, base: State | null) => {
+    // an answer going missing closes the payment page first
+    const why = base && marketingAnswerLost(base, st)
+      ? await d.beforeChange?.() : undefined;
+    if (why) return marketingRefuse("payment-page-open", why);
+    return d.ports.store.transaction(st.client, async (tx) => {
       const key = marketingChatKey(st.client, st.service);
       const now = await tx.get(st.client, "intake-chat", key);
       const same = now.ok
@@ -103,8 +108,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         : marketingRefuse("changed", "the chat moved on meanwhile; "
           + "read it again and say it once more");
     });
+  };
   const failed = (w: { code: string; message: string }) => marketingRefuse(
-    w.code === "changed" ? "changed" : "store-failed", w.message);
+    w.code === "changed" || w.code === "payment-page-open" ? w.code
+      : "store-failed", w.message);
   async function keep(st: State, base: State | null) {
     const w = await save(st, base);
     return w.ok ? marketingOk({ state: st, say: lastSaid(st) }) : failed(w);

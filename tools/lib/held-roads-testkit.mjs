@@ -110,7 +110,7 @@ function filmBar() {
   const dir = tmp();
   let fault = 'the sound is thin';
   const record = { film: 'abc', recut: { ruled: 'done' },
-    talks: [{ id: 'film-bar:1',
+    talks: [{ id: 'film-bar/f1#1',
       channel: 'film-bar', state: 'confirmed', ruler: 'managing-director',
       stands: true, turns: [{ kind: 'ruling', text: 'Keep it.' }] }] };
   const run = () => barTalk({ record, dir, id: 'f1', job: 'J1', shots: [],

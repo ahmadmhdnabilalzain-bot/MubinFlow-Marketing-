@@ -1,7 +1,8 @@
 // The one place that knows, for each of a client's orders, what has
 // happened, what the checkout would take, and which step the client can
 // take now and where. Every screen asks it; none works it out alone.
-import { chatRouteOf, serviceChat } from "../../lib/service-chats";
+import { chatRouteOf, serviceChat, type ServiceChat }
+  from "../../lib/service-chats";
 import { stepsToCome } from "../../lib/order-timeline-view";
 import { owesAnswers, payMend } from "../../lib/pay-mend";
 import { isClientStep, stepOffer, type StepFacts }
@@ -23,6 +24,8 @@ export type NextStep = { id: string; line: "step" | "auto" | "flow";
 export type Answers = { count: number; href: string };
 export type OrderTruth = { ended?: Ended | undefined; payable: boolean;
   answers?: Answers | undefined;
+  /** The sentence of money held for this order. */
+  held?: string | undefined;
   step: NextStep | null; timeline?: ClientTimeline };
 
 const CHAT_ID: Record<string, string> = { website: "website",
@@ -32,16 +35,16 @@ const chatOf = (service: string) =>
 
 const node = () => loadServer<typeof Node>("service-timeline-node.ts");
 
-/** The names of the services an order is for; empty when unknown. */
-export async function orderName(client: string, order: string,
-  lang: "en" | "ar"): Promise<string> {
+/** The services of an order, in the order they were chosen. */
+export async function orderServices(client: string, order: string):
+  Promise<ServiceChat[]> {
   const o = await (await signupWorld()).book.order(client, order);
   const ids: readonly string[] = o?.service ? [o.service]
     : o?.orderedServices ?? [];
   return ids.flatMap((id) => {
     const s = serviceChat(CHAT_ID[id] ?? id);
-    return s ? [s.name[lang]] : [];
-  }).join(" · ");
+    return s ? [s] : [];
+  });
 }
 
 /** Whether the checkout would take a payment for this order now. */
@@ -52,15 +55,25 @@ export async function payableNow(client: string, order: string,
   return (await w.flow.payState(client, order)).ok;
 }
 
+/** The sentence kept with money that is held for this order. */
+export async function heldWhy(client: string, order: string):
+Promise<string | undefined> {
+  const w = await signupWorld();
+  return (await w.book.order(client, order))?.held?.why;
+}
+
 /** Why the checkout refuses a payment now, and where the client mends
  * it; nothing when it would take one. */
 export async function payNeed(seat: Seat, client: string,
   order: string): Promise<{ code: string; href: string | null;
-  short?: number } | undefined> {
+  short?: number; why?: string } | undefined> {
   const w = await signupWorld();
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
-  if (!owesAnswers(r.code)) return { code: r.code, href: null };
+  if (!owesAnswers(r.code)) {
+    return { code: r.code, href: null,
+      ...(r.code === "paid-waiting" ? { why: r.message } : {}) };
+  }
   const short = r.short ? { short: r.short } : {};
   // no service named: the client chat, which asks which one (4tz)
   const o = await w.book.order(client, order);
@@ -106,18 +119,20 @@ async function factsOf(seat: Seat, client: string, t: ClientTimeline,
 
 async function truthOfOne(seat: Seat, client: string, id: string,
   state: string, t: ClientTimeline | undefined): Promise<OrderTruth> {
+  const why = await heldWhy(client, id);
+  const held = why ? { held: why } : {};
   const payable = await payableNow(client, id, state);
   if (!t || t.ended || state === "refunded") {
-    return { ended: t?.ended, payable, step: null,
+    return { ...held, ended: t?.ended, payable, step: null,
       ...(t ? { timeline: t } : {}) };
   }
   const next = stepsToCome(t.entries, t)[0];
   if (!next || !t.service || !isClientStep(next.id)) {
-    return { payable, step: null, timeline: t };
+    return { ...held, payable, step: null, timeline: t };
   }
   const facts = await factsOf(seat, client, t, t.service, next.id,
     payable);
-  return { payable, timeline: t, step: { id: next.id, line: next.line,
+  return { ...held, payable, timeline: t, step: { id: next.id, line: next.line,
     href: stepOffer(next.id, facts) } };
 }
 

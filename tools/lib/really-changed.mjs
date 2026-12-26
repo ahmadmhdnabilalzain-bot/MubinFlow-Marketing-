@@ -4,9 +4,11 @@
 // composed and JSON written as text are all layout.
 import { createHash } from 'node:crypto';
 
-// layout that shows as nothing, every Unicode format character: soft
-// hyphen, joiners, direction marks. Only the comparison drops them.
-const INVISIBLE = /\p{Cf}/gu;
+// Unicode format characters show as nothing (hyphen, joiners, direction
+// marks), but for these signs, which are drawn and so count.
+const DRAWN = '\\u0600-\\u0605\\u06DD\\u070F\\u0890\\u0891\\u08E2'
+  + '\\u{110BD}\\u{110CD}';
+const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}`, 'gu');
 
 const inner = (text) => {
   if (!/^\s*[[{"]/.test(text)) return undefined;

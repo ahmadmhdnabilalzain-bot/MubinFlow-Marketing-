@@ -9,6 +9,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, mainText, makeRun, startApp, type Server }
   from "./kit";
+import { fileSocialForm } from "./order-kit";
 
 type Page = import("playwright").Page;
 const PORT = 3190;
@@ -57,34 +58,6 @@ async function signUp(p: Page, email: string, business: string) {
 
 /** A content order files its form first: it lands on it from the pick;
  * the chat says so when asked for early, and opens once it is filed. */
-async function fileSocialForm(p: Page) {
-  await p.waitForURL(/\/start\/social\?order=/, { timeout: 90_000 });
-  const here = p.url();
-  await p.goto(here.replace("/start/social", "/client/chat")
-    .replace(/\?order=.*/, "?service=social-content"));
-  await p.waitForSelector('[data-testid="chat-form"]',
-    { timeout: 90_000 });
-  await shot(p, "social-content-1b-form-first");
-  await p.click('[data-testid="form-link"]');
-  await p.waitForSelector('[data-testid="social-form"]',
-    { timeout: 90_000 });
-  await p.check("input[name=on-instagram]");
-  await p.fill("input[name=handle-instagram]", "walkcafe");
-  await p.check("input[name=goal][value=enquiries]");
-  await p.check("input[name=package][value='1']");
-  // 5bf: the client chooses the language of the posts
-  await p.check("input[name=languages][value=both]");
-  // 4wm: the client picks the first publishing day, no sooner than the
-  // earliest day the page offers
-  const earliest = await p.getAttribute("input[name=firstDay]", "min");
-  await p.fill("input[name=firstDay]", earliest ?? "");
-  await shot(p, "social-content-1c-form");
-  await p.click('[data-testid="social-form"] button[type=submit]');
-  await p.waitForSelector('[data-testid="done"]', { timeout: 60_000 });
-  await shot(p, "social-content-1d-form-saved");
-  await p.click('[data-testid="chat-link"]');
-}
-
 /** The site's progress while it builds: six stages, one current, and
  * the day it is expected; the private preview shows once a round of
  * the build exists. */
@@ -108,7 +81,7 @@ async function walk(s: typeof SERVICES[number]) {
   await p.fill("input[name=days]", "30");
   await p.check(`input[name=service][value=${s.intake}]`);
   await p.locator("button[name=tier]").first().click();
-  if (s.intake === "organic-social") await fileSocialForm(p);
+  if (s.intake === "organic-social") await fileSocialForm(p, shot);
   await p.waitForURL(/\/client\/chat/, { timeout: 90_000 });
   await mainText(p);
   // the chat of the service picked, not another's

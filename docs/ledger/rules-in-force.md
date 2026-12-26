@@ -2839,9 +2839,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ds: every order of the owner is written point by point in
   `docs/owner-orders.md` the moment it comes. A point is confirmed only when the
   lead has seen it in the code, run its test, searched for anything against it
-  and found it on main with green checks. The owner is given the list with what
-  is confirmed and what is not. No test the owner directs is run before all
-  these points pass again. No limit ends a conversation.
+  and found it on main with green checks. The owner gets the list, confirmed or
+  not. No test the owner directs is run before all these points pass again. No
+  limit ends a conversation.
 - 5dt: no agent, prompt, tool or step reads the old knowledge pool (`skills/`,
   its index and every copy). There is no switch and no way back to it. Its files
   stay until the owner says delete.
@@ -2863,4 +2863,14 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5dw: before payment only the first chat, its own study and the brief run. No
   concept, strategy, calendar, picture or other work starts, in any service,
   until that order is paid; then the concepts start by themselves.
-- 5dx: no work on cost figures, tables or estimates until the owner asks.
+- 5dx: no work on cost figures until the owner asks.
+- 5dy: the tool guides (docs/benchmarks/makers) stay and move to the new pool
+  after the five tasks. Every line in them that is not the maker's own is
+  checked first: its source, reason and truth today; the owner sees the list.
+- 5dz: no work on, or question about, the study and the pool before the five
+  tasks end.
+- 5ea: merge 2 lands in two steps; loops are done only after both.
+- 5eb: no worker waits for the weekly allowance.
+- 5ec: old paused work stays shut.
+- 5ed: only steps 1 and 2 have workers until the owner says otherwise.
+- 5ee: the clean-up covers all files, code lines and spent branches.

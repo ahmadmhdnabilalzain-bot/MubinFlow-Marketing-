@@ -12,15 +12,42 @@
 // the answer back once, whatever the hold says. Each reply files a loop
 // record through `o.onRecord`, and rides on the end as `loop`.
 import { replyBook, replyTalk } from "./chat-talk.mjs";
-import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
+import { LoopRefusal, loopConfig, reviewHeld } from
+  "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
 import { orderAsk } from "./order-context.mjs";
 import { clientTextFaults } from "./owner-terms-gate.mjs";
+import { due } from "./talk-due.mjs";
+import { silent } from "./talk-ruling.mjs";
+import { unsettled } from "./talk-state.mjs";
 import { usageContext, withUsage } from "./usage.mjs";
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["judge:client-message"];
+
+/** A talk held by silence that the clock is not yet due to ask refuses
+ * the run before anything is bought: a draft could not be sent. */
+function stillHeld(book) {
+  const last = book.talks.at(-1);
+  if (last && unsettled(last) && silent(last)
+    && !due(last, new Date().toISOString())) {
+    throw new LoopRefusal(`talk ${last.id} holds this reply: nothing is sent`);
+  }
+}
+
+/** A talk still unconfirmed on this reply, from an earlier run, holds it
+ * where this run's review asked nothing: the checker reads the new words
+ * and passes them in its own words, or they are not sent. */
+async function owedTalk(o) {
+  const last = o.book.talks.at(-1);
+  if (!last || !unsettled(last)) return;
+  if (reviewHeld(o.cfg)) {
+    throw new LoopRefusal(`an earlier talk on this reply is not confirmed `
+      + `(${last.id}), and the review is on hold: nothing is sent`);
+  }
+  await replyTalk({ ...o, points: [{ what: last.question }] });
+}
 
 /** The owner-terms gate at the chat's exit: a fault per line. */
 const ownerTerms = (services) => (t) => clientTextFaults(t,
@@ -90,6 +117,7 @@ async function chat(inner, r, o) {
   const first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };
   const book = replyBook(ctx, first);
+  stillHeld(book);
   const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
     kind: "chat", service: services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
@@ -119,23 +147,21 @@ async function chat(inner, r, o) {
     return list.map((a, i) => ({ ...a, outcome:
       outs[i]?.status ?? "applied", reason: outs[i]?.reason ?? "" }));
   };
-  if (adj.length > 0) {
-    rec.adjustments = await mend(adj);
-    if (reviewed) {
-      await replyTalk({ ctx, cfg, book, points: adj,
-        reply: t.said, words: told(rec.adjustments),
-        say: talkSay(o, ctx, cost), adjust: async (what) => {
-          const rows = await mend([{ what, where: "reply",
-            rule: "the review talk" }]);
-          rec.adjustments.push(...rows);
-          return { words: told(rows), text: t.said,
-            refused: rows[0].outcome === "refused" };
-        } });
-    }
-    if (gate(t.said).length) return { ...t.end, reason: "error",
-      costMicros: cost.micros + Math.round(cost.usd * 1e6),
-      error: "the owner-terms gate refused the reply again", loop: rec };
-  }
+  if (adj.length > 0) rec.adjustments = await mend(adj);
+  const talk = () => ({ ctx, cfg, book, reply: t.said,
+    words: told(rec.adjustments) || t.said,
+    say: talkSay(o, ctx, cost), adjust: async (what) => {
+      const rows = await mend([{ what, where: "reply",
+        rule: "the review talk" }]);
+      rec.adjustments.push(...rows);
+      return { words: told(rows), text: t.said,
+        refused: rows[0].outcome === "refused" };
+    } });
+  if (reviewed) await replyTalk({ ...talk(), points: adj });
+  else await owedTalk(talk());
+  if (gate(t.said).length) return { ...t.end, reason: "error",
+    costMicros: cost.micros + Math.round(cost.usd * 1e6),
+    error: "the owner-terms gate refused the reply again", loop: rec };
   rec.status = reviewHeld(cfg) ? "chat-draft" : "final";
   if (reviewHeld(cfg)) rec.note = "review off while the owner's hold "
     + "stands (4ua)";
@@ -169,6 +195,8 @@ export function chatAsk(ask, o = {}) {
     const gate = o.gate ?? ownerTerms([].concat(services));
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
+    const book = replyBook(ctx, base);
+    stillHeld(book);
     // a request that names its channel is not also named as own work
     const own = (work) => (a.channel ? {} : { work });
     let r = await ask({ ...own("draft"), ...a, model: cfg.models.draft,
@@ -189,20 +217,16 @@ export function chatAsk(ask, o = {}) {
         + `${JSON.stringify(list)}\nAnswer again, in the same form.` });
       paid += r.costUsd ?? 0;
     };
-    const book = replyBook(ctx, base);
-    if (adj.length > 0) {
-      await mend(adj);
-      if (reviewed) {
-        await replyTalk({ ctx, cfg, book, points: adj,
-          reply: r.text, words: r.text, say: talkSay(o, ctx, cost),
-          adjust: async (what) => {
-            await mend([{ what, where: "answer", rule: "the review talk" }]);
-            return { words: r.text, text: r.text };
-          } });
-      }
-      if (gate(r.text).length) throw new Error("the owner-terms gate "
-        + "refused the answer again");
-    }
+    if (adj.length > 0) await mend(adj);
+    const talk = () => ({ ctx, cfg, book, reply: r.text, words: r.text,
+      say: talkSay(o, ctx, cost), adjust: async (what) => {
+        await mend([{ what, where: "answer", rule: "the review talk" }]);
+        return { words: r.text, text: r.text };
+      } });
+    if (reviewed) await replyTalk({ ...talk(), points: adj });
+    else await owedTalk(talk());
+    if (gate(r.text).length) throw new Error("the owner-terms gate "
+      + "refused the answer again");
     o.onRecord?.({ version: 1, kind: "chat-ask", service:
       services.join(","), pool: { segments: pool.segments.map((s) => ({
         id: s.id, sha: s.sha })) }, adjustments: adj,

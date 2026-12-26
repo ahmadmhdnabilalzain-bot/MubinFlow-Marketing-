@@ -127,6 +127,9 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   /** Refuses a paying client while no practice round stands. A host
    * that serves clients must give it. */
   release?: MarketingIntakeRelease | undefined;
+  /** Asked before a write that takes an answer in hand away: the open
+   * payment page closes, or this says why the change is not taken. */
+  beforeChange?: (() => Promise<string | undefined>) | undefined;
   watch?: MarketingWatch | undefined;
   /** Tries the agent gets for one reply before it is refused. */
   tries?: number };

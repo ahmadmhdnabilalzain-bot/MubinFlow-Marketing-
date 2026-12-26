@@ -1,18 +1,18 @@
-// The written modules wait, filed beside their talks, for the talks to be
-// confirmed: a late yes goes on with them and nothing is written again.
-// Each talk carries the hash of the code judged in it: its yes is that
-// code's alone.
+// The written modules are kept beside their talks: a late yes goes on with
+// them, and no later run writes them again. Each talk carries the hash of
+// the code judged in it: its yes is that code's alone, and a module whose
+// filed code changed on disk is judged anew.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { unfinished } from './talk-unfinished.mjs';
 import { waitingAt } from './waiting-work.mjs';
-import { inject } from './own-module.mjs';
+import { bundle, filedCode, inject } from './own-module.mjs';
 import { latestTalk, ruledMet, ruledStop, talksAt } from './judge-talk.mjs';
 import { talksUnder } from './talk-seats.mjs';
 import { unsettled } from './talk-state.mjs';
 
-/** The waiting modules of this plan, filed beside `talkFile`. */
+/** The kept modules of this plan, filed beside `talkFile`. */
 export function modulesWaiting(talkFile, plan) {
   const file = waitingAt(talkFile.replace(/(\.json)?$/, '-waiting.json'));
   const key = JSON.stringify(plan.needsModule.map((n) => n.what));
@@ -27,14 +27,42 @@ export function modulesWaiting(talkFile, plan) {
           x.id === m.id ? m : x)) });
       }
     },
-    drop: file.drop,
   };
 }
 
-/** The waiting modules back in the page, tried there again. */
-export async function putBack(deps, plan, made, file, root) {
+/** Each kept module in its code as it now stands: a filed one is the file
+ * on disk, built again where that changed. */
+async function asOnDisk(deps, made) {
+  const out = [];
+  for (const m of made) {
+    const code = m.filed
+      ? filedCode(m.id, deps.catalogueRoot) ?? m.code.trim() : m.code.trim();
+    if (code === m.code.trim()) {
+      out.push(m);
+      continue;
+    }
+    const built = await bundle(code, deps);
+    if (built.bad) return { bad: built.bad };
+    out.push({ ...m, code, words: '', js: built.js, edited: true });
+  }
+  return { made: out };
+}
+
+/** The kept modules back in the page and tried there: `{ made, faults }`,
+ * no `made` where they are to be written, which is where none is kept or
+ * the page no longer takes unchanged ones that no talk waits on. */
+export async function putBack(at, waiting, talks) {
+  const { deps, plan, file, root } = at;
+  const kept = waiting.get();
+  if (!kept) return { faults: [] };
+  const { made, bad } = await asOnDisk(deps, kept);
+  if (bad) return { made: kept, faults: bad.map((f) => `interaction: ${f}`) };
   for (const m of made) inject(file, m.id, m.js);
-  return deps.interact(file, { ...plan, needsModule: [] }, { root });
+  const faults = await deps.interact(file, { ...plan, needsModule: [] },
+    { root });
+  const anew = faults.length && !made.some((m) => m.edited)
+    && !talks.some(unsettled);
+  return anew ? { faults: [] } : { made, faults };
 }
 
 const codeKey = (code) => createHash('sha256').update(code).digest('hex');

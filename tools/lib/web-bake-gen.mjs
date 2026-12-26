@@ -118,7 +118,7 @@ export async function bakeShaderLoop({ props, m, dir, model, keep }) {
   if (r.ok) kept.keep(r.authored.attempts.at(-1).reply);
   if (!r.ok) return { faults: [`shader-author-loop: the shader was not `
     + `accepted: ${r.authored.attempts.at(-1)?.refusals.map((x) =>
-      x.message).join('; ').slice(0, 200)}`] };
+      x.message).join('; ')}`] };
   poster(path.join(dir, `${name}.mp4`), path.join(dir, `${name}.jpg`));
   const frags = fs.readdirSync(path.join(dir, 'baked')).filter((f) =>
     f.startsWith(path.basename(name)) && f.endsWith('.frag'))

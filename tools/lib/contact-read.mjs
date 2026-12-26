@@ -1,12 +1,13 @@
 // The one strict reading of a contact-check judge: a pass is said, never
 // assumed. Each read gives { got } or { why }; a why is no verdict.
+import { worded } from './talks.mjs';
+
 const OWNERS = ['web-developer', 'copywriter'];
 const MOST = 300;
 
 const plain = (v) => v !== null && typeof v === 'object'
   && !Array.isArray(v);
-/** True where a value holds a letter or a digit. */
-export const worded = (v) => typeof v === 'string' && /[\p{L}\p{N}]/u.test(v);
+export { worded };
 
 /** The one JSON object of `text`, holding no "error"; else undefined. */
 function objectOf(text) {
