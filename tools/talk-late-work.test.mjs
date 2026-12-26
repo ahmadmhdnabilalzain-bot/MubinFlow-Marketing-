@@ -13,7 +13,7 @@ import { pictureJob } from './lib/judge-probe-job.mjs';
 import { runWire } from './lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from './lib/edit-pass.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
-import { run as barRun } from './talk-probes/concept-bar.mjs';
+import { run as barRun } from './lib/talk-bar-testkit.mjs';
 
 const dir = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
 const rowsIn = (file) => (fs.existsSync(file)

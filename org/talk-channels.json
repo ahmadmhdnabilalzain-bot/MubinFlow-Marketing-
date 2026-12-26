@@ -1428,6 +1428,7 @@
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
     "tools/lib/open-talk-testkit.mjs",
+    "tools/lib/talk-bar-testkit.mjs",
     "tools/lib/talk-silent-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",

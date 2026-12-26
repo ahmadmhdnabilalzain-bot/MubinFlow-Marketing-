@@ -1,123 +1,137 @@
-// A card set held on a ruled talk a side never confirmed: the late yes goes
-// on with the same cards, and nothing is paid for twice.
+// The real card step (journal, filed record, held rows) held on a talk a
+// side has not confirmed: run again, it asks only for that yes.
 import 'tsx';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { had, ruled } from './lib/had-testkit.mjs';
-import { standInAsk } from './lib/cards-standin.mjs';
-import { runCards } from './lib/cards-run.mjs';
-import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
+import { runCardStep } from './lib/card-steps.mjs';
+import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
-import { journaled } from './lib/call-journal.mjs';
-import { afreshAsk, askedAfresh } from './lib/card-held.mjs';
 
-const dir = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
-const silent = JSON.stringify({ confirmed: false, words: 'Say it again.' });
+const no = JSON.stringify({ confirmed: false, words: 'Say it again.' });
 
-/** The ranker fails the card headed `low` once it reviews, until that card
- * is reworked. `seen`: what one order's runs share, as replays ask nothing. */
-function marked(base, low, talk, seen) {
-  return async (q) => {
-    if (q.task.startsWith(TALK_FORM.have) || q.task.startsWith(
-      TALK_FORM.rule)) return talk(q);
-    seen.reviewing ||= /notes: stand-in score/.test(q.task);
-    const r = await base(q);
-    if (!low || !seen.reviewing || q.system !== rankSystem) return r;
+/** One order. `seat.yes`: what a side asked to have a ruling replies;
+ * `seat.low`: a headline the ranker fails once it reviews, until that card
+ * is reworked; `seat.stands`: how the manager rules; `seat.die`: the run
+ * stops as the rework is asked; `seat.stuck`: the writer changes nothing. */
+function order(seat) {
+  const file = cardOrder();
+  const { deps } = standInDeps(file);
+  const calls = [];
+  let reviewing = false;
+  const mark = (q, r) => {
+    reviewing ||= /notes: stand-in score/.test(q.task);
+    if (!seat.low || !reviewing || q.system !== rankSystem) return r;
     const body = JSON.parse(r.text);
-    for (const [letter, score] of Object.entries(body.scores)) {
+    for (const [letter, s] of Object.entries(body.scores)) {
       const part = q.task.split(`[${letter}]\n`)[1].split('\n[')[0];
-      if (part.includes(low) && !part.includes('Reworked: ')) {
-        Object.assign(score, { reads: 1, hero: 1 });
+      if (part.includes(seat.low) && !part.includes('Reworked: ')) {
+        Object.assign(s, { reads: 1, hero: 1 });
       }
     }
     return { ...r, text: JSON.stringify(body) };
   };
-}
-
-/** The card run over one order folder, its answers kept and its filed
- * record read back, as the card step does it (card-steps.mjs). */
-function cardRuns(order) {
-  const at = dir('late-cards-');
-  let filed = null;
-  return async (ask) => {
-    const rec = await runCards(order, { models: MODELS, job: 'J1',
-      ask: afreshAsk(ask, (call) => journaled(at, 'cards', call), MODELS,
-        askedAfresh(filed)) });
-    filed = JSON.parse(JSON.stringify(rec));
-    return filed;
+  const ask = async (q) => {
+    const have = q.task.includes(HAVE_ASK);
+    calls.push(have ? 'have' : `${q.channel} ${q.task.slice(0, 60)}`);
+    if (have) return { text: seat.yes, costUsd: 0 };
+    // the dropper's check of its own taken-back drop
+    if (q.task.startsWith('Confirm or not.')) {
+      const text = JSON.stringify({ settled: true, words: 'Closed.' });
+      return { text, costUsd: 0 };
+    }
+    if (q.task.startsWith(TALK_FORM.rule)) {
+      return { text: ruled('rule.', seat.stands), costUsd: 0 };
+    }
+    const rework = q.task.includes('Ruling to follow');
+    if (rework && seat.die) throw new Error('the run stopped here');
+    const r = mark(q, await deps.ask(q));
+    return rework && !seat.stuck ? { ...r, text: r.text
+      .replace(/("motion"\s*:\s*")/, '$1Reworked: ') } : r;
   };
+  const docs = path.join(path.dirname(file), 'docs', 'concept-cards.json');
+  const run = async () => {
+    calls.length = 0;
+    const r = await runCardStep('concept-cards', { file,
+      deps: { ...deps, ask }, jobNumber: 'job-1' });
+    return { ok: r.ok, message: r.message, calls: [...calls],
+      rec: JSON.parse(fs.readFileSync(docs, 'utf8')),
+      rows: (JSON.parse(fs.readFileSync(file, 'utf8')).approvals ?? [])
+        .filter((x) => x.kind === 'held') };
+  };
+  return { run, calls };
 }
 
-const has = (yes) => ({ text: yes ? had('I have it.') : silent, costUsd: 0 });
-const kind = (q) => (q.task.includes(HAVE_ASK) ? 'have' : 'work');
+/** A headline of a card a clean run keeps. */
+async function victim() {
+  const got = await order({ yes: had('I have it.'), stands: true }).run();
+  return got.rec.kept[0].filled.headline;
+}
 
-/** `ask`, with each call that is work, not a yes, listed in `into`. */
-const listed = (ask, into) => (q) => {
-  if (kind(q) === 'work') into.push(`${q.channel} ${q.system} ${q.task}`);
-  return ask(q);
-};
+const others = (calls) => calls.filter((c) => c !== 'have');
 
-/** The second run pays for nothing the held run paid for, and for nothing
- * a run with the yes does not, but the answer to the side's question. */
-function paidOnce({ held, second, clean }) {
-  for (const call of second) {
-    const at = `${call.slice(0, 80)} … ${call.slice(-80)}`;
-    assert.ok(!held.includes(call), `paid twice: ${at}`);
-    assert.ok(clean.includes(call) || call.includes('Say it again.'),
-      `paid besides: ${at}`);
+for (const [name, yes] of [['a no', no], ['prose', 'Not yet, I cannot.']]) {
+  for (const stands of [true, false]) {
+    test(`held on ${name}, ruled ${stands}: ten runs ask only that`,
+      async () => {
+        const seat = { yes, stands, low: await victim() };
+        const { run } = order(seat);
+        const first = await run();
+        assert.equal(first.ok, false);
+        // held: no card is named in the place of one whose talk waits
+        const out = (first.rec.replaced ?? []).map((x) => x.out);
+        assert.deepEqual(first.rows.filter((r) => out.some((id) =>
+          r.matter.endsWith(`/card-${id}`))), []);
+        assert.equal(first.rows.length >= 1, true, 'no held row');
+        const rows = first.rows.map((r) => r.matter);
+        assert.equal(new Set(rows).size, rows.length, 'one row a talk');
+        for (let n = 2; n <= 10; n++) {
+          const again = await run();
+          assert.equal(again.ok, false);
+          assert.deepEqual(others(again.calls), [], `run ${n}`);
+          assert.deepEqual(again.rows.map((r) => r.matter), rows);
+        }
+        seat.yes = had('I have it.');
+        const late = await run();
+        assert.equal(late.ok, true, late.message);
+        assert.deepEqual(late.rows, []);
+        const after = await run();
+        assert.deepEqual(after.calls, []);
+      });
   }
 }
 
-/** A first run held on the writer's or manager's yes, then the yes, beside
- * one where the yes is given at once. `stands`: how the manager rules. */
-async function lateCards(stands) {
-  const order = ownOrder();
-  const good = await cardRuns(order)(standInAsk(order));
-  const low = good.kept[0].filled.headline;
-  const run = cardRuns(order);
-  const talk = (yes) => async (q) => (q.task.startsWith(TALK_FORM.rule)
-    ? { text: ruled('rule.', stands), costUsd: 0 } : has(yes));
-  const real = standInAsk(order);
-  // a writer told the ruling changes its card
-  const writer = async (q) => {
-    const r = await real(q);
-    return q.task.includes('Ruling to follow') ? { ...r, text: r.text
-      .replace(/("motion"\s*:\s*")/, '$1Reworked: ') } : r;
-  };
-  const paid = { held: [], second: [], clean: [] };
-  const seen = {};
-  const first = await run(listed(marked(writer, low, talk(false), seen),
-    paid.held));
-  const again = await run(listed(marked(writer, low, talk(true), seen),
-    paid.second));
-  const clean = await cardRuns(order)(listed(marked(writer, low, talk(true),
-    {}), paid.clean));
-  return { good, first, again, clean, paid };
-}
+const rules = (calls) => calls.filter((c) => c.includes(TALK_FORM.rule
+  .slice(0, 30)));
 
-test('a late yes on the cards: none is written or scored again', async () => {
-  const { first, again, clean, paid } = await lateCards(true);
-  assert.equal(first.status, 'held');
-  assert.equal(paid.second.length, 0, paid.second.join('\n'));
-  paidOnce(paid);
-  assert.equal(again.status, 'ready', again.reasons.join(' | '));
-  assert.deepEqual(again.kept, first.kept);
+test('stopped at the rework: the next run does it, ruled once', async () => {
+  const seat = { yes: had('I have it.'), stands: false, die: true,
+    low: await victim() };
+  const { run, calls } = order(seat);
+  await run().catch(() => {});
+  assert.equal(rules(calls).length, 1);
+  seat.die = false;
+  const next = await run();
+  assert.equal(next.ok, true, next.message);
+  assert.deepEqual(rules(next.calls), [], 'ruled a second time');
+  assert.deepEqual(next.rows, []);
 });
 
-test('a late yes on a card ruled against: reworked once, and on', async () => {
-  const { good, first, again, clean, paid } = await lateCards(false);
-  const out = (rec) => rec.judgeDropped.map((x) => x.id);
-  const victim = good.kept[0].id;
-  assert.ok(out(first).includes(victim));
-  assert.equal(again.status, 'ready', again.reasons.join(' | '));
-  assert.ok(!out(again).includes(victim), 'reworked, so it passes');
-  assert.ok(again.kept.some((k) => k.id === victim));
-  assert.deepEqual(again.kept.map((k) => k.id), clean.kept.map((k) => k.id));
-  // the two runs together pay for what one run with the yes pays for
-  paidOnce(paid);
+test('a rework that comes to nothing: ten runs, no call', async () => {
+  const seat = { yes: had('I have it.'), stands: false, stuck: true,
+    low: await victim() };
+  const { run } = order(seat);
+  const first = await run();
+  const kept = first.rec.kept.map((k) => k.filled.headline);
+  for (let n = 2; n <= 10; n++) {
+    const again = await run();
+    assert.equal(again.ok, first.ok);
+    assert.deepEqual(again.calls, [], `run ${n}`);
+  }
+  if (first.ok) assert.ok(!kept.includes(seat.low), 'the ruled card shipped');
+  else assert.ok(first.rows.length > 0, 'held with no row');
 });

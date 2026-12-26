@@ -8,7 +8,6 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { HAVE_ASK } from './talks.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 
@@ -32,10 +31,6 @@ const pack = (_k, v) => (v?.type === 'Buffer' && Array.isArray(v.data)
 const unpack = (_k, v) => (typeof v?.$b64 === 'string'
   ? Buffer.from(v.$b64, 'base64') : v);
 
-/** A side that has not yet said it has the ruling. */
-const unheard = (req, answer) => String(req?.task).includes(HAVE_ASK)
-  && /"confirmed"\s*:\s*false\b/.test(String(answer?.text ?? ''));
-
 /** `call(req)` with its answers kept in `dir` under `scope`. */
 export function journaled(dir, scope, call) {
   const seen = new Map();
@@ -48,8 +43,11 @@ export function journaled(dir, scope, call) {
       return JSON.parse(fs.readFileSync(file, 'utf8'), unpack);
     }
     const answer = await call(req);
-    // a yes not yet given is no answer to keep: it is asked again
-    if (answer?.ok === false || unheard(req, answer)) return answer;
+    if (answer?.ok === false) {
+      // nothing was filed: the same request again takes the same place
+      if (seen.get(same) === n + 1) seen.set(same, n);
+      return answer;
+    }
     fs.mkdirSync(dir, { recursive: true });
     writeAtomic(file, JSON.stringify(answer, pack));
     return answer;
