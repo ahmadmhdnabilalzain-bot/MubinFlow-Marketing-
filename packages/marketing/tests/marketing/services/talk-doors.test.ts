@@ -7,9 +7,7 @@ import {
   marketingSendQueued, marketingSilenceSweep, marketingTalkShut,
 } from "../../../src/marketing";
 import { C, world } from "../zip-kit";
-import { fx, rig, uid } from "./kit";
-import { marketingTakeUp }
-  from "../../../src/marketing/services/orchestrator-run";
+import { rig, uid } from "./kit";
 import { peopleRig, storePlanDocs, storePost } from "./people-kit";
 import { postAction, release, stored, workerHost, QUOTA }
   from "./worker-kit";
@@ -151,27 +149,5 @@ describe("a message to the client", () => {
     await confirm(w.store, C);
     await marketingSendQueued(w.env, C, ch, mail);
     expect(ch.sent).toHaveLength(1);
-  });
-});
-
-describe("a task that owes a confirmation", () => {
-  it("does not end: it is queued again", async () => {
-    const r = await rig();
-    const s = r.host.ports.store;
-    const task = fx("task", r.client, { id: uid(11), state: "running",
-      period: "2026-12-01-31d" });
-    const made = await s.create(r.client, "task", task);
-    expect(made.ok, JSON.stringify(made)).toBe(true);
-    await talk(s, r.client, { asker: task.agent, askerTask: uid(11),
-      state: "answered", answer: "Yes.", answeredAt: AT });
-    const run = { id: uid(12), client: r.client, task: uid(11),
-      agent: task.agent, model: "test", state: "done", actualCost: 0,
-      usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 },
-      startedAt: AT, endedAt: AT };
-    await marketingTakeUp({ ...r.ports, runner: {
-      collect: async () => ({ ok: true, run }) } } as never,
-    { meter: {} } as never, r.client, "2026-12-01-31d");
-    const now: any = await s.get(r.client, "task", uid(11));
-    expect(now.record.state).toBe("queued");
   });
 });

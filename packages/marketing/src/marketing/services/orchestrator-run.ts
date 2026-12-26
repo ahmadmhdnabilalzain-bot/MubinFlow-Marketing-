@@ -19,7 +19,7 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingTalksOwed, marketingTalkTurns,
+  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
   marketingTellUnclosed, marketingUnclosedMark,
 } from "./talks-unclosed";
 
@@ -143,7 +143,7 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
   const waits = await waitsForColleague(p, client, task.id);
   const owed = waits ? []
     : await marketingTalksOwed(p.store, task);
-  const again = owed.length > 0;
+  const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
     await failedRun(p, task, owed.length > 0
       ? marketingUnclosedMark(owed, r.message) : r.message);
