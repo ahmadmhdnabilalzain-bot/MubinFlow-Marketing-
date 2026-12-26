@@ -259,3 +259,34 @@ manager with our app in place of a full team.
 - An answer whose caller names no reader is kept unread, given back once to
   a later run, accepted when that run goes on, else bought anew.
 - Marks, a bare object or a lone true/false are no words.
+
+## Rulings of the lead, 26 December, 15:16Z to 15:42Z
+
+- A talk about a client with no order holds every delivery of that client.
+  An order's jobs are looked up inside the one matching function. What was
+  delivered, in that version, stays with the client.
+- An unread paid answer is given back until a later call proves it read.
+  Two runs in a row that throw and bought nothing: bought anew once.
+- The open item names its talk; ruling and refused words lie whole on the
+  talk, never in numbered parts. An item of our own check is ours, never
+  the client's; the maker is told who asked.
+- One function builds what a manager reads on every road. A release takes
+  away silences only; a real refusal stays counted. A make that throws or
+  comes back unreadable counts as a try.
+- "Taste" is the reviewer's mark on one finding; unmarked is hard. Consent,
+  likeness, age, false claim, price, law, wrong Arabic and a client's no
+  are never taste. A misread rule gets one fresh reading, else held.
+- A talk's identity is order, step, role and piece. One client message is
+  one talk; the delivered record is written before the draft is dropped.
+- Strict reading is strict about what must be there; extra keys are left
+  alone. A reader's silence never buys a mend.
+- An unsettled held talk always has exactly one open row and a next time;
+  each declared answer moves the work or says why not.
+- Two paid makes for one piece, whatever its record says; a person's
+  release is always exactly one more take, on every road. A slot is
+  intended, then sent (its job number saved at once), then arrived.
+- The refused work and its prompt go back to the maker with the words. A
+  refused picture is named as refused, never as a likeness to copy.
+- A client's yes names the list they were shown; without it, asked again.
+- A document the client approves, or a judged step reads, waits for that.
+- A budget change on a running campaign gives the Account Manager one row.
