@@ -2,6 +2,7 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { atHome } from './talk-home.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
@@ -151,7 +152,8 @@ export async function buildTalks(ctx, kind, entry) {
   const order = readOrder(ctx.file);
   if (!entry || ownerJudges(order)) return;
   const build = buildRecordOf(order).stamp;
-  const talks = order.talks ?? [];
+  const talks = atHome(order.talks ?? [],
+    { file: ctx.file, job: ctx.jobNumber });
   const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
   const waiting = talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && unsettled(t));

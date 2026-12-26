@@ -24,9 +24,12 @@ export const atHome = (talks, home) => {
   return talks;
 };
 
-/** Talk `talk` of `talks` takes the list's home where it has none. */
+/** Talk `talk` of `talks` takes the list's home: what its road said
+ * stands over the file it happens to be kept in. */
 export function fromList(talks, talk) {
-  if (homes.has(talks) && !homes.has(talk)) homes.set(talk, homes.get(talks));
+  const list = homes.get(talks);
+  if (!list) return;
+  homes.set(talk, { ...list, job: list.job ?? homes.get(talk)?.job });
 }
 
 /** The home of `talk`, or undefined where it is filed nowhere. */

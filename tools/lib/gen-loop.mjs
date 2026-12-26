@@ -252,6 +252,9 @@ export async function generate(job, ports) {
   if (part) {
     atHome(record.talks,
       { file: path.join(part.rows, 'held.json'), job: part.job });
+  } else {
+    // only a test's unfiled config gets here: its rows are let go
+    atHome(record.talks, { on: {}, job: job.id });
   }
   if (ctx.part?.had) return resumed(ctx, ctx.part.had);
   const draft = await draftStep(ctx, media);
