@@ -4,22 +4,31 @@
 // The command runs as copied, in a shell that holds nothing: it says where
 // it runs from, the settings it reads and this Node. What follows it is a
 // shell comment, so the rest of the row does it no harm.
+import { repoRoot } from './repo-root.mjs';
 import { ruledText } from './talk-state.mjs';
 
 /** The settings a hand-in reads; none of them is a secret. */
 const SETTINGS = ['MF_ORDER_FILE', 'MF_JOBS_ROOT', 'MF_SPEND_ROOT',
   'MF_USAGE_SERVICE', 'MF_RUN_BUDGET_USD'];
 
-const quoted = (s) => (/^[\w./:=@-]+$/.test(s) ? s
+export const quoted = (s) => (/^[\w./:=@-]+$/.test(s) ? s
   : `'${String(s).replaceAll("'", "'\\''")}'`);
 
-/** The command this process was started with, to be run again. */
-export const commandNow = (known = {}) => ['cd', quoted(process.cwd()), '&&',
+/** One line that runs `words` under this Node from `cwd`, with the
+ * settings that are set: every printed command is written here. */
+const line = (cwd, words, known = {}) => ['cd', quoted(cwd), '&&',
   ...SETTINGS.map((k) => [k, process.env[k] || known[k]])
     .filter(([, v]) => v).map(([k, v]) => `${k}=${quoted(v)}`),
-  quoted(process.execPath), ...[...process.execArgv
-    .filter((a) => !a.startsWith('--test')),
-  ...process.argv.slice(1)].map(quoted)].join(' ');
+  ...[process.execPath, ...words].map(quoted)].join(' ');
+
+/** The command this process was started with, to be run again. */
+export const commandNow = (known = {}, argv = process.argv.slice(1),
+  from = process.cwd()) => line(from, [...process.execArgv
+  .filter((a) => !a.startsWith('--test')), ...argv], known);
+
+/** A tool of the repository, run from its root, wherever one stands. */
+export const toolCommand = (args) => line(repoRoot(),
+  ['--import', 'tsx', ...args]);
 
 /** The command as a row ends with it. */
 export const byCommand = (command = commandNow()) => `Hand it in with: ${
