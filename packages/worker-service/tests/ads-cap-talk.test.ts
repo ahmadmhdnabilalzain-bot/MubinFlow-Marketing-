@@ -182,6 +182,26 @@ describe("the click cap before the plan", () => {
     expect((await w.state()).plan.platforms[0].bid.why).toBe("reason 4");
   });
 
+  it("a \"stands\" after that is put to the manager as a take-back",
+    async () => {
+      let rulings = 0, noes = 0;
+      const w = world((a) => {
+        if (a.flag === "stands") {
+          return (rulings += 1) > 1 ? { yes: true, words: "It stands." }
+            : { yes: false, words: "Set it lower." };
+        }
+        if (a.flag === "takeBack") return { yes: false, words: "Lower." };
+        if (!a.material.includes("ruling")) {
+          return a.role === "performance-lead" ? NO : YES;
+        }
+        return (noes += 1) === 1 ? { yes: false, words: "How low?" } : YES;
+      });
+      await w.r.pay();
+      await w.run();
+      expect(w.asks.filter((a) => a.flag === "takeBack")).toHaveLength(1);
+      expect((await w.talks())[0]).toMatchObject({ stands: false });
+    });
+
   it("a ruling refused holds the plan and calls no seat again",
     async () => {
       const w = world((a) => a.flag === "stands"

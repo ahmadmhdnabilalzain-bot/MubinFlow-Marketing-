@@ -11,8 +11,6 @@ import {
   marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
-  marketingTakeBackRead, marketingTalkTakeBack, marketingTalkTakeBackOwed,
-  marketingTalkTakeBackQuestion,
   marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -196,16 +194,6 @@ async function councilMove(t: MarketingTalk, who: string,
   chair: string, say: MarketingCouncilSay):
   Promise<MarketingTalk | null> {
   const body = `\n\n${talkText(t)}`;
-  if (marketingTalkTakeBackOwed(t)) {
-    const by = t.ruler!;
-    return say(by, `${SYSTEM} You are the ${by}.`,
-      marketingTalkTakeBackQuestion(t) + body, (o) => {
-        const back = marketingTakeBackRead(o);
-        if (back === null) throw new Error("no takeBack true or false");
-        return back;
-      }).then((r) => r === null ? null
-        : must(marketingTalkTakeBack(t, by, r, AT)));
-  }
   if (t.ruler !== undefined && !ruled(t)) {
     const by = t.ruler;
     // the director's own seat is asked: the chair is a party
