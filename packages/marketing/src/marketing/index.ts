@@ -11,5 +11,7 @@ export * from "./services/talk-seen";
 export * from "./services/talks-n";
 export * from "./services/talks-gate-take-up";
 export * from "./services/talks-wake";
+export * from "./services/intake-handed";
+export * from "./services/intake-handed-talk";
 export * from "./services/orchestrator-consult";
 export * from "./services/talks-a";

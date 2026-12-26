@@ -44,5 +44,6 @@ describe("every host that builds the service passes the support hook",
       const src = codeOf(path.join(PACKAGES, f));
       if (NO_SEATS[f]) return;
       expect(src).toMatch(/\bsupport:\s*supportHook\(/);
+      expect(src).toMatch(/\bhanded:\s*intakeWatchHook\(/);
     });
   });
