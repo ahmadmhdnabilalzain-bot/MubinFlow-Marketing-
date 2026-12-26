@@ -1,18 +1,18 @@
-// The job of our own social order on a given wiring: one tick of the
-// app's own job row, and the owner's word recorded through the app's own
-// door. The rehearsal gives stand-ins; the real run gives nothing.
+// The job of one social order on a given wiring: one tick of the app's own
+// job row, and the owner's word recorded through the app's own door. The
+// rehearsal gives stand-ins; the real run gives nothing.
 import './ts-load.mjs';
 import path from 'node:path';
-import { OWN, ownProfile } from './social-own-order.mjs';
+import { folderProfile } from './social-order-folder.mjs';
 import { socialOrderWiring } from './social-order-wiring.mjs';
 
 const WS = '../../packages/worker-service/src/';
-const { client: C, order: O } = OWN;
 
-/** `wiring` is what socialOrderWiring takes beside the records and
- * folders; `say` takes each line. A piece that cannot be made says why. */
-export async function openRun({ records, folder, say, wiring = {},
-  clock = () => Date.now() }) {
+/** `client` and `order` say which order of `from` (its folder) is run;
+ * `wiring` is what socialOrderWiring takes beside the records and folders;
+ * `say` takes each line. A piece that cannot be made says why. */
+export async function openRun({ records, from, client: C, id: O, folder,
+  say, wiring = {}, clock = () => Date.now() }) {
   const ws = await import(`${WS}index.ts`);
   const { socialOrderJobs } = await import(`${WS}social-order.ts`);
   const { JOBS } = await import(`${WS}jobs-table.ts`);
@@ -23,8 +23,9 @@ export async function openRun({ records, folder, say, wiring = {},
   const talks = marketingMemoryStore();
   process.env.MARKETING_ZIPS_DIR = path.join(folder, 'zips');
   const wired = await socialOrderWiring({ records, base: folder,
-    // the agency's one profile, never a second book of its facts (4zq)
-    profile: ownProfile(records), jobsRoot: path.join(folder, 'jobs'),
+    // the client's one profile, never a second book of its facts (4zq)
+    profile: wiring.profile ?? folderProfile(records, from),
+    jobsRoot: path.join(folder, 'jobs'),
     ...wiring });
   const make = wired.ports.makeNext;
   wired.ports.makeNext = async (...a) => {
@@ -85,8 +86,9 @@ export async function openRun({ records, folder, say, wiring = {},
 
 /** A run a person starts now does not sit out a retry wait: the order's
  * own, and those of its videos and changes. True when one was cleared. */
-export async function clearWait(records, name = `social-order:${O}`) {
-  const key = `${C}/${name}`;
+export async function clearWait(records, client, id,
+  name = `social-order:${id}`) {
+  const key = `${client}/${name}`;
   const rows = await records.list('job-state', key);
   let cleared = false;
   for (const { key: at, value: was } of rows) {

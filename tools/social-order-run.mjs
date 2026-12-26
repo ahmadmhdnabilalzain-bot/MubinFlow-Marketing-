@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Our own social order for real, one command at a time. Every word is
-// the owner's, recorded through the app's own door. `next` moves the
-// job on and SPENDS (model, picture and video calls): it needs --spend.
-//   node --import tsx tools/social-order-run.mjs status
-//   node --import tsx tools/social-order-run.mjs next --spend
+// A social order for real, one command at a time, from its order folder.
+// Every answer is the owner's, recorded through the app's own door. `next`
+// moves the job on and SPENDS (model, picture and video calls): it needs
+// --spend.
+//   node --import tsx tools/social-order-run.mjs --order <folder> status
+//   node ... --order <folder> next --spend
 //   node ... approve p1 | comment p1 "words" | script-approve p3
 //   node ... words p1 --spend   (the change in words only, no picture)
 //   node ... words p1 --review <file> --spend   (a review;
@@ -24,17 +25,26 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileAccepted, orderPictures, restoreAccepted } from
   './lib/picture-file.mjs';
-import { OWN, openOwnOrder } from './lib/social-own-order.mjs';
+import { folderArg, openFolderOrder, socialOf } from
+  './lib/social-order-folder.mjs';
 import { clearWait, openRun, shape } from './lib/social-run.mjs';
 const { fileRecords } = await import(
   '../packages/worker-service/src/records.ts');
 
 const root = path.resolve(import.meta.dirname, '..');
-const home = process.env.MARKETING_SOCIAL_DIR
-  ?? path.join(root, 'jobs', OWN.order);
-// the owner's language answer is given on the command line (5bf); it
-// is taken out before the words of the command are read
 const args = process.argv.slice(2);
+const usage = (why) => { console.error(why); process.exit(2); };
+// the order folder and the owner's language answer (5bf) are taken out
+// before the words of the command are read
+const named = args.indexOf('--order');
+let from, order;
+try {
+  from = folderArg(named < 0 ? undefined : args.splice(named, 2)[1],
+    'social-order-run');
+  order = socialOf(from);
+} catch (e) { usage(e.message); }
+const home = process.env.MARKETING_SOCIAL_DIR
+  ?? path.join(root, 'jobs', order.id);
 const at = args.indexOf('--languages');
 const languages = at < 0 ? undefined
   : args.splice(at, 2)[1]?.split(',');
@@ -46,7 +56,6 @@ const NO_CAP = { cap: 'none', until: 'order-finished', by: 'owner',
 const noneAsked = async () => {
   throw new Error('a redraw is free: this piece needs its own run');
 };
-const usage = (why) => { console.error(why); process.exit(2); };
 
 if (!['status', 'next', 'words', 'read', 'redraw', 'direct', 'lock',
   'say', ...ACTS]
@@ -76,8 +85,9 @@ if (verb === 'next') {
 const kept = await orderPictures(home);
 await restoreAccepted(kept);
 const records = fileRecords(path.join(home, 'records'));
-await openOwnOrder(records, languages);
-const run = await openRun({ records, folder: path.join(home, 'work'),
+await openFolderOrder(records, from, languages);
+const run = await openRun({ records, from, client: order.client,
+  id: order.id, folder: path.join(home, 'work'),
   say: console.log, wiring: { capUsd: null, spend: NO_CAP,
     // a redraw may not ask, or pay, anyone
     ...(verb === 'redraw' ? { designer: noneAsked, pictures: noneAsked,
@@ -124,7 +134,7 @@ if (ACTS.includes(verb)) {
   await run.act({ piece, kind: verb, ...(text ? { text } : {}) });
 }
 if (verb === 'next') {
-  await clearWait(records);
+  await clearWait(records, order.client, order.id);
   try {
     for (const x of await run.tick()) console.log(`${x.slot}: ${x.state}`);
   } finally { await fileAccepted(kept); }

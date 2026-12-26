@@ -1,6 +1,9 @@
-The owner's own sentences about our three products; no client order
-reads this file
+Sentences written for the owner's products and kept at the lead's word
 ===
+
+Sentence 29, "A company of any sector uses it directly", stands word for
+word in LEDGER 4zg, in the recorded rule and not in the owner's quoted words.
+None of the others stands word for word. No client order reads this file.
 
 Our filed sentences from the owner's rules (LEDGER 4zd, 4zf, 4zg, 5bi), kept
 here word for word when they left the code. Product facts, not instructions: an

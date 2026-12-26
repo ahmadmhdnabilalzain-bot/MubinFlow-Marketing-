@@ -351,7 +351,7 @@
   "evidence": [
    "packages/worker-service/tests/social-one-by-one.test.ts",
    "tools/social-order-next.test.mjs",
-   "docs/verification/social-order-1-rehearsal.txt"
+   "docs/verification/social-order-rehearsal.txt"
   ],
   "why": "the own test order is filed one piece at a time (four, 4yu)"
  },
@@ -864,7 +864,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/social-own-order.test.mjs",
+   "tools/social-folder-order.test.mjs",
    "packages/worker-service/tests/social-one-by-one.test.ts",
    "tools/social-order-next.test.mjs",
    "docs/verification/round2-ledger.txt"

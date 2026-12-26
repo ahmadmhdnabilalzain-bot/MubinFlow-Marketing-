@@ -1,6 +1,5 @@
 // 4zd: a document a client gave reaches every seat as filed facts with
 // its source, or the service turns red naming it.
-import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,9 +12,9 @@ import { marketingEmptyDossier }
   from '../packages/contract/src/marketing-dossier.ts';
 import { briefWithProfile, readDossier }
   from './lib/client-dossier.mjs';
-import { OWN, ownProfile } from './lib/social-own-order.mjs';
+import { madeSocialOrder, POSITIONING } from './lib/made-social.mjs';
+import { folderProfile } from './lib/social-order-folder.mjs';
 import { claimFaults } from './lib/social-positioning.mjs';
-import { pageFacts, SETS } from './lib/social-own-products.mjs';
 
 const AT = '2026-12-22T10:00:00.000Z';
 const held = () => marketingDossierAdd(marketingEmptyDossier('a'), [
@@ -38,25 +37,24 @@ test('what a fact sheet lost from the document is listed', () => {
   ['VAT on every ledger journal']);
 });
 
-test('our own social order is given the document from the profile',
+test('a social order is given the document from the profile',
   async () => {
-    const product = 'Insurance Brokers';
-    const records = ownProfile();
-    const brief = await briefWithProfile(records, OWN.client,
-      { business: OWN.business });
-    const dossier = await readDossier(records, OWN.client);
-    assertDocumentsGiven(brief, dossier, product, 'social');
-    const all = JSON.stringify(brief.clientFacts);
-    for (const kept of ['payslip', 'VAT on commission', 'one run',
-      'margin']) assert.ok(all.includes(kept), kept);
-    assert.deepEqual(marketingDossierFor(dossier, { product: 'Marketing' })
-      .facts.filter((f) => f.product === product), []);
-    // no second way to a document
-    assert.ok(!JSON.stringify(pageFacts(product)).includes('payslip'));
+    const made = madeSocialOrder();
+    const records = folderProfile(undefined, made.dir);
+    const was = await records.get('client-dossier', made.client);
+    await records.put('client-dossier', made.client, marketingDossierAdd(
+      was, [{ area: 'product', say: 'Payslip in one run, per branch.',
+        product: 'Desk', source: { kind: 'document', ref: 'doc-9' } }],
+      AT).dossier);
+    const brief = await briefWithProfile(records, made.client,
+      { business: 'Nakhla' }, { product: 'Desk' });
+    const dossier = await readDossier(records, made.client);
+    assertDocumentsGiven(brief, dossier, 'Desk', 'social');
+    assert.match(JSON.stringify(brief.clientFacts), /Payslip in one run/);
   });
 
 test('an open list of systems is never counted', () => {
-  const p = SETS['Insurance Brokers'].positioning;
+  const p = POSITIONING;
   assert.match(p.today[0].say, /payroll and many more/);
   const w = (headline) => ({ caption: { en: headline } });
   assert.match(claimFaults(w('Three systems. One client.'), p).join(),

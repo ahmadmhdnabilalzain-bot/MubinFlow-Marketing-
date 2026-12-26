@@ -1,7 +1,6 @@
 // LEDGER 5bf: a social piece is made in the languages the client chose;
 // with no answer nothing is made.
 import { scratchFolder } from './lib/scratch-folder.mjs';
-import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +8,7 @@ import { C, O, orderIn } from './lib/social-lang-cases.mjs';
 import { filmLanguageFaults, languagesOf, onlyAsked }
   from './lib/social-languages.mjs';
 import { gateCopy } from './lib/social-order-text.mjs';
-const { ownScreens } = await import('./lib/social-own-brand.mjs');
+const { screensOf } = await import('./lib/social-order-folder.mjs');
 const { guidesFor } = await import('./lib/social-guides.mjs');
 const { rulesFor, loopWriter } = await import('./lib/social-loop.mjs');
 const { layoutTask } = await import('./lib/social-layout-brief.mjs');
@@ -117,13 +116,13 @@ test('the prompts of an English order never mention Arabic', async () => {
 });
 
 test('English takes every screen; Arabic only those with a twin', () => {
-  const en = ownScreens('Insurance Brokers', ['en']);
-  assert.ok(en.length > 0);
-  assert.ok(en.every((s) => !s.fileAr));
-  assert.deepEqual(ownScreens('Insurance Brokers', ['en', 'ar']), []);
+  const social = { screens: [{ id: 'a', label: { en: 'x' } },
+    { id: 'b', fileAr: 'b-ar.png', label: { en: 'x', ar: 'y' } }] };
+  assert.equal(screensOf(social, ['en']).length, 2);
+  assert.deepEqual(screensOf(social, ['en', 'ar']).map((s) => s.id), ['b']);
 });
 
-test('our own Arabic order files no screen without an Arabic twin',
+test('an Arabic order files no screen without an Arabic twin',
   async () => {
     const r = await orderIn(['en', 'ar']);
     const facts = JSON.stringify(await r.records.get('social-facts',

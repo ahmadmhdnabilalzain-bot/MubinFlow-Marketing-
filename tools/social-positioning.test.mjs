@@ -5,7 +5,6 @@
 import { toTalk } from './lib/had-testkit.mjs';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import { rankHits } from './lib/social-claims.mjs';
-import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,7 +18,8 @@ import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { buyerFaults, buyerReader } from './lib/social-buyer.mjs';
 import { guidesFor } from './lib/social-guides.mjs';
 import { writeBrief } from './lib/social-order-text.mjs';
-import { openOwnOrder, OWN } from './lib/social-own-order.mjs';
+import { madeSocialOrder } from './lib/made-social.mjs';
+import { openFolderOrder } from './lib/social-order-folder.mjs';
 import { socialSeams } from './lib/social-approved-seams.mjs';
 import { memoryRecords } from '../packages/worker-service/src/records.ts';
 
@@ -147,18 +147,19 @@ test('the writer is told to start from the buyer', () => {
   assert.match(g, /no emergencies, accidents/);
 });
 
-test('our order takes up a brief that changed, nothing by hand',
+test('an order takes up a brief that changed, nothing by hand',
   async () => {
-    const records = memoryRecords(), key = `${OWN.client}/${OWN.order}`;
-    await openOwnOrder(records, ['en']);
+    const records = memoryRecords(), made = madeSocialOrder();
+    const { key } = made;
+    await openFolderOrder(records, made.dir, ['en']);
     const f = await records.get('social-facts', key);
     const { positioning: _p, ...old } = f.brief;
     await records.put('social-facts', key, { ...f, brief: old });
-    await openOwnOrder(records, ['en']);
+    await openFolderOrder(records, made.dir, ['en']);
     const { brief } = await records.get('social-facts', key);
     assert.deepEqual(missingPositioning(brief.positioning), []);
     assert.ok(brief.claimRules.some((x) => /app store/.test(x)));
-    assert.doesNotMatch(JSON.stringify(brief.positioning), /\d+ broker/);
+    assert.doesNotMatch(JSON.stringify(brief.positioning), /\d+ shop/);
   });
 
 test('a changed brief is the next version, the last one kept', () => {

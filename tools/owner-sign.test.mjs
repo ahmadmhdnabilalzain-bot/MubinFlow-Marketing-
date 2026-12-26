@@ -77,3 +77,9 @@ test('another client\'s seat signs nothing of ours', async () => {
     client: 'other-co' });
   assert.match(r.lines[0], /sign-not-your-order/);
 });
+
+test('a waiting brief has no approval on disk either', async () => {
+  const made = await madeAwaitingBrief();
+  const doc = JSON.parse(fs.readFileSync(made.order.awaiting[0].doc, 'utf8'));
+  assert.equal(doc.envelope.clientApproval, undefined);
+});

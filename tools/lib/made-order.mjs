@@ -86,6 +86,9 @@ async function fileUnapproved(file, order, doc) {
   const { openMakeHost } = await import('./make-util.mjs');
   const { envelope, body } = JSON.parse(fs.readFileSync(doc, 'utf8'));
   const { clientApproval, ...unapproved } = envelope;
+  // the file says what the store says: nobody has approved it yet
+  fs.writeFileSync(doc, `${JSON.stringify({ envelope: unapproved, body },
+    null, 1)}\n`);
   const w = await openMakeHost(file, order);
   try {
     const made = await w.store.create(w.client, 'document',

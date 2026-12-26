@@ -1,25 +1,25 @@
-// The real order seams on the stand-ins, for the language tests: our
-// own order in the languages given, `tweak` changing a stand-in first.
-import './own-site-fixture.mjs';
+// The real order seams on the stand-ins, for the language tests: the made
+// social order in the languages given, `tweak` changing a stand-in first.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import './ts-load.mjs';
-const { OWN, openOwnOrder } = await import('./social-own-order.mjs');
+const { openMadeSocial } = await import('./made-social.mjs');
 const { socialOrderWiring } = await import('./social-order-wiring.mjs');
 const { standIns } = await import('./social-rehearsal-standins.mjs');
 const { approving } = await import('./social-approved-seams.mjs');
 const { fileRecords } = await import(
   '../../packages/worker-service/src/records.ts');
 
-export const { client: C, order: O } = OWN;
+// the made order's ids are fixed by its file
+export const C = 'nakhla-site', O = 'nakhla-site';
 
 export async function orderIn(languages, tweak = () => {}) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'lang-'));
   const records = fileRecords(path.join(folder, 'records'));
   // opened through the flow with these languages: brand and facts too
-  await openOwnOrder(records, languages);
+  await openMadeSocial(records, languages);
   const fakes = standIns();
   tweak(fakes);
   const gate = [];

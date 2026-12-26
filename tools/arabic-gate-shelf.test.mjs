@@ -84,3 +84,15 @@ test('the social gate files its talk', async () => {
   assert.equal((await gate(LINES, { o: 'ord-1', id: 'p1' })).approved, false);
   ruled(filed(jobs, 'INT-3'));
 });
+
+test('the social gate asks for the brand of the order it holds', async () => {
+  const { liveArabicGate } = await import('./lib/social-arabic-live.mjs');
+  const jobs = tmp(), asked = [];
+  const gate = liveArabicGate({ jobsRoot: jobs, jobOf: () => 'INT-4',
+    repo: standInRepo(), brandOf: async (c, o) => {
+      asked.push([c, o]);
+      return { keptName: 'Nakhla', arabicSheet: { register: 'formal' } };
+    } });
+  await gate(LINES, { c: 'cl-1', o: 'ord-1', id: 'p1' });
+  assert.deepEqual(asked, [['cl-1', 'ord-1']]);
+});

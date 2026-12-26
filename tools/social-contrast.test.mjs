@@ -3,7 +3,6 @@
 // does not see their business sends it back to the ideas.
 import { toTalk } from './lib/had-testkit.mjs';
 import { SEAT_YES } from './lib/seat-yes.mjs';
-import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,7 +17,7 @@ import { ideaChooser } from './lib/social-ideas-first.mjs';
 import { passOver, refusedOf }
   from './lib/social-order-seams.mjs';
 import { socialSeams } from './lib/social-approved-seams.mjs';
-import { SETS } from './lib/social-own-products.mjs';
+import { POSITIONING } from './lib/made-social.mjs';
 import { claimFaults } from './lib/social-positioning.mjs';
 
 const l = (say) => ({ say, source: 'test' });
@@ -128,13 +127,6 @@ test('a buyer who does not see their business sends it to the ideas',
     assert.equal(calls.length, 1);
     assert.match(calls[0], /CHOSEN ANEW/);
   });
-
-test('our product files the separate systems as the main contrast', () => {
-  const p = SETS['Insurance Brokers'].positioning;
-  assert.match(p.today[0].say, /quotation system[\s\S]*not linked/);
-  assert.match(p.difference[0].say, /One complete system/);
-  assert.match(p.difference[1].say, /their own separate app/);
-});
 
 test('a phone-call idea once refused does not come back', () => {
   const passed = ['The call every broker dreads (the client: "silly")'];
@@ -276,7 +268,7 @@ test('the idea chooser is not told an unseen draft is over', async () => {
 });
 
 test('their own app: never a portal, never an app store', () => {
-  const p = SETS['Insurance Brokers'].positioning;
+  const p = POSITIONING;
   const w = (en) => ({ caption: { en } });
   assert.match(claimFaults(w('Clients use a portal.'), p).join(),
     /their own app/);
