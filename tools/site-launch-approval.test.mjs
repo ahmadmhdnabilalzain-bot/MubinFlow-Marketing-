@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { register } from 'tsx/esm/api';
+import { MADE_OWN_SITE } from './lib/made-own-site.mjs';
 import { folderSha } from './lib/build-folder.mjs';
 import { launchPrint } from './lib/launch-print.mjs';
 import { takeClientActs } from './lib/pick-lock.mjs';
@@ -25,7 +26,7 @@ function approvedOrder({ then, between } = {}) {
   const file = path.join(dir, 'order.json');
   // our own site's order: the only one that goes live
   fs.writeFileSync(file, JSON.stringify({ client: 'demo-bakery',
-    ownSite: true, orderId: 'mubinflow-ae-site',
+    ownSite: true, orderId: MADE_OWN_SITE,
     signed: ['website-build'], hostAccess: { ref: 'r', accountId: 'a' },
     records: [{ artifact: 'website-build', buildDir: 'build',
       finished: '2030-01-01T09:00:00Z' }] }));

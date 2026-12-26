@@ -2,6 +2,7 @@
 // Cloudflare: a made-up order's approved build goes to staging, live, a
 // second version and back. Nothing real is called or mailed.
 // usage: node --import tsx tools/site-launch-scenario.mjs [out.txt]
+import { MADE_OWN_SITE } from './lib/made-own-site.mjs';
 import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -93,7 +94,7 @@ async function tick(label) {
 }
 
 // our own site's order: the only one that goes live
-write({ orderId: 'mubinflow-ae-site', ownSite: true,
+write({ orderId: MADE_OWN_SITE, ownSite: true,
   jobNumber: 'MF-DEMO-1', client: CLIENT,
   signed: ['website-build'], records: [],
   hostAccess: { ref: 'secret:site-host:abcd1234', accountId: 'theirs' } });

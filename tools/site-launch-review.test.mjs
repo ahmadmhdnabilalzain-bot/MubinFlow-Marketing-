@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test, { mock } from 'node:test';
 import { register } from 'tsx/esm/api';
+import './lib/made-own-site.mjs';
 import { askRollback, siteLaunchStep } from './lib/site-launch-step.mjs';
 
 register();

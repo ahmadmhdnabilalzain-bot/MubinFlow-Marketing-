@@ -1,5 +1,6 @@
 // We do not put a client's website on their host (4qt, 4rz): the order's
 // live step refuses it and nothing is sent; only our own site's goes.
+import { MADE_OWN_SITE } from './lib/made-own-site.mjs';
 import assert from 'node:assert';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -45,6 +46,6 @@ test('the live step is never due for a client\'s order', () => {
     return launchDue(order, ENV);
   };
   assert.strictEqual(stamped({ orderId: 'D-1' }), null);
-  assert.strictEqual(stamped({ orderId: 'mubinflow-ae-site',
+  assert.strictEqual(stamped({ orderId: MADE_OWN_SITE,
     ownSite: true }), 'site-live');
 });

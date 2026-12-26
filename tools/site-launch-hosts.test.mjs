@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { register } from 'tsx/esm/api';
+import { MADE_OWN_SITE } from './lib/made-own-site.mjs';
 import { launchPrint } from './lib/launch-print.mjs';
 import { askRollback, siteLaunchStep } from './lib/site-launch-step.mjs';
 
@@ -37,7 +38,7 @@ test('cPanel: stuck, live by one switch, and back', async () => {
   cp.put(`${ROOT}/logo.png`, Buffer.from('their logo'));
   cp.put(`${ROOT}/index.html`, Buffer.from('<html>OLD'));
   // our own site's order: the only one that goes live
-  const order = { orderId: 'mubinflow-ae-site', ownSite: true,
+  const order = { orderId: MADE_OWN_SITE, ownSite: true,
     jobNumber: 'J-1', client: 'demo-bakery',
     signed: ['website-build'], hosting: { host: 'other',
       domain: 'www.demo.example', inbox: 'orders@demo.example' },

@@ -21,10 +21,11 @@ export const unsettled = (order) => Boolean(
 export const pagesUp = (order) => Boolean(
   order.siteLaunch?.asked && order.siteLaunch?.pages);
 
-/** Our own site's order with the owner's yes, which is its approval;
- * undefined for every client's order: we never put theirs live. */
+/** An order marked as our own site, with the owner's yes, which is its
+ * approval; undefined for every client's order. Which order is ours is
+ * the site-deploy package's record, and its doors refuse any other. */
 export const ownLaunch = (order) => order?.ownSite === true
-  && order.orderId === 'mubinflow-ae-site' && order.approved?.at
+  && order.orderId && order.approved?.at
   ? { order: order.orderId, ownerYes: order.approved.at } : undefined;
 
 export function launchDue(order, env = process.env) {

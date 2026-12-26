@@ -1,5 +1,6 @@
 // The launch through the order's own port (W-GO-LIVE): which step is due
 // and the whole scripted run against the stand-in host.
+import { MADE_OWN_SITE } from './lib/made-own-site.mjs';
 import assert from 'node:assert';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
@@ -33,7 +34,7 @@ test('staging comes first, live only after that build is approved', () => {
   const yes = { approved: { stamp: STAMP, at: 't2' } };
   assert.strictEqual(launchDue(order({ ...staged, ...yes }), env), null);
   assert.strictEqual(launchDue(order({ ...staged, ...yes, ownSite: true,
-    orderId: 'mubinflow-ae-site' }), env), 'site-live');
+    orderId: MADE_OWN_SITE }), env), 'site-live');
 });
 
 test('a build taken down by hand is not put up again', () => {
