@@ -150,8 +150,12 @@ export function talkRow(talk, { nextRun = false } = {}) {
     // a name the door had to guess yields to the road that knows it
     guessed: home.job ? false : at.guessed ?? !home.on?.jobNumber,
     order: home.job ?? had?.order ?? at.order };
-  if (!had) noteTalk(talk, to, matter);
-  else rewrite(at, matter, mine, composed(talk, to, matter));
+  if (had && !more.length) {
+    return rewrite(at, matter, mine, composed(talk, to, matter));
+  }
+  // more than one was never filed by this door: they give way to one
+  if (had) drop(at, matter, mine);
+  noteTalk(talk, to, matter);
 }
 
 /** The door's row as it now reads, filed nowhere yet. */
@@ -162,21 +166,17 @@ function composed(talk, to, matter) {
   return held.approvals[0];
 }
 
-/** `row` takes the place of the door's rows in one write each file, so a
- * kill between never leaves the talk with none; a road's reason stays. */
+/** `row` takes the place of the door's row in one write, so a kill never
+ * leaves the talk with none; a road's reason in it stays. `change` is pure:
+ * it is run once to see and again to write. */
 function rewrite(at, matter, mine, row) {
-  let placed = false;
   const change = (r) => {
     if (!mine(r)) return r;
     const road = afterTalk(r);
-    const first = !placed;
-    placed = true;
-    if (first) return road ? joinRows(road, row) : row;
-    return road;
+    return road ? joinRows(road, row) : row;
   };
-  if (at.on) {
-    at.on.approvals = at.on.approvals.flatMap((r) => change(r) ?? []);
-  } else changeRows(fileOf(at), undefined, matter, change);
+  if (at.on) at.on.approvals = at.on.approvals.map(change);
+  else changeRows(fileOf(at), undefined, matter, change);
 }
 
 /** A closed talk's row goes: that one, no later talk's. */
