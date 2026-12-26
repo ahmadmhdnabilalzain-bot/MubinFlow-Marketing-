@@ -216,3 +216,40 @@ test('who asked is told at the prompt and in the filed document',
     assert.equal(theirs.owner, 'client');
     assert.equal(order.contactTalks[0].answered, done);
   });
+
+const AGAINST = { ruled: { settled: false, words: 'not yet' } };
+const rowsOfRuling = (w) => w.rows()
+  .filter((r) => r.matter === w.ruled().id);
+
+/** Three runs of the build at hand: the ruling's row stands after each. */
+async function threeRuns(w, what) {
+  for (const n of [1, 2, 3]) {
+    await w.run();
+    assert.equal(rowsOfRuling(w).length, 1, `${what}, run ${n}`);
+  }
+}
+
+for (const [name, change] of Object.entries({
+  'an unchanged page': () => {},
+  'a page nobody can say changed': (w) => w.page('<span>Go</span>'),
+  'a changed page not yet what was ruled': (w) => w.page('Press'),
+})) {
+  test(`a ruling not met keeps its row: ${name}`, async () => {
+    const w = site({ said: { ...AGAINST } });
+    await w.toRuling();
+    await threeRuns(w, 'as ruled');
+    change(w);
+    for (const n of [1, 2, 3]) {
+      w.next();
+      await threeRuns(w, `build ${n}`);
+    }
+    // meeting the ruling closes that very row
+    w.said.ruled = { settled: true, words: 'It does.' };
+    w.said['contact-check'] = { summary: 'Read.', findings: [], leads: [] };
+    w.page('Call us, as ruled');
+    w.next();
+    const out = await w.run();
+    assert.ok(w.ruled().acted, 'not acted on');
+    assert.deepEqual(w.rows(), [], out.message);
+  });
+}

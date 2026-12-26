@@ -179,16 +179,18 @@ async function keepPrint(t, dir) {
   return true;
 }
 
-/** One row for each talk where nobody can say what a visitor sees, kept
- * until that talk is settled and acted on. */
+/** One row for each talk whose ruling is not yet met, or where nobody can
+ * say what a visitor sees. It stays over every run and build until the
+ * work meets the ruling, the ruling is taken back or the work is stopped. */
 export function keepRows(file, jobNumber) {
-  for (const t of talksIn(file)) {
-    const why = t.turns.findLast((x) => x.text.startsWith(CANNOT));
-    if (!why) continue;
-    if (!unsettled(t)) rowGone(file, t.id);
-    else {
+  for (const t of talksIn(file).filter((x) => !isAsk(x))) {
+    const cannot = t.turns.findLast((x) => x.text.startsWith(CANNOT));
+    if (waits(t) || (cannot && unsettled(t))) {
       fileHeld(file, { order: jobNumber, matter: t.id, seat: t.to,
-        why: why.text.slice(CANNOT.length) });
+        why: cannot ? cannot.text.slice(CANNOT.length)
+          : `the page is held: the ruling is not yet met (${t.id})` });
+    } else if ((cannot || wasRuled(t)) && !unsettled(t)) {
+      rowGone(file, t.id);
     }
   }
 }
