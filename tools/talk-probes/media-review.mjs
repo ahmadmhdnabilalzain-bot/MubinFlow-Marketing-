@@ -41,6 +41,7 @@ export default async function probe() {
   const open = await run(['returned']);
   const good = await run(['returned', 'pass']);
   assert.deepEqual(good.gate, []);
+  const late = /^(late|quiet)/.test(process.env.TALK_PLANT ?? '');
   const t = ends();
   const kept = temp(t, 'media-');
   let times = 3;
@@ -48,11 +49,15 @@ export default async function probe() {
     (n) => n.gate.join('; '), () => {
       times = 1;
       // `fresh`: the maker's new take is handed in by the same command
-      return process.env.TALK_PLANT === 'fresh'
-        ? run(['returned'], t, kept, 'another take')
+      if (process.env.TALK_PLANT === 'fresh') {
+        return run(['returned'], t, kept, 'another take');
+      }
+      // the yes comes late: "stands" lifts nothing, so the way out left
+      // is a new make, which the director passes
+      return late ? run(['pass'], t, kept, 'another take')
         : run(['returned'], t, kept);
     });
-  assert.match(never.gate.join(), /ruling of talk .* stops/);
+  if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it
   const filed = JSON.parse(fs.readFileSync(path.join(kept,
     'J1-pictures.talks.json'), 'utf8'));
