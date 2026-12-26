@@ -1,6 +1,7 @@
 // The picture-judge talk (org/talk-channels.json): the director refused a
 // made picture step, the maker makes it again, and only the director's own
 // reading of the new version confirms. The talk is kept on the order.
+import { atHome } from './talk-home.mjs';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,6 +32,7 @@ import { unfinished } from './talk-unfinished.mjs';
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file) {
   const talks = readOrder(file).talks ?? [];
+  atHome(talks, { file });
   return { talks, save: () => writeOrderFile(file,
     { ...readOrder(file), talks }) };
 }

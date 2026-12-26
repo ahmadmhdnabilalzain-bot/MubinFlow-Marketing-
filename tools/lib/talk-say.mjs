@@ -2,6 +2,7 @@
 // the opener says settled or not, the manager above both rules, and each
 // side says it has the ruling. `say(seat, system, task)` is one call of
 // that seat and gives its text back.
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
   from './talks.mjs';
@@ -90,5 +91,6 @@ export function seatTalk(talks, { say, again, read, rule, save, ...spec }) {
 export function heldFile(file) {
   const held = readKept(file, {});
   held.save = () => keepJson(file, held);
+  atHome(held.talks ??= [], { file });
   return held;
 }

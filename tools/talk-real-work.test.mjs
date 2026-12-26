@@ -3,7 +3,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had } from './lib/had-testkit.mjs';
+import { had, jobTalks } from './lib/had-testkit.mjs';
 import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 
 const SEE = { say: 'Never use see.', ban: ['see'] };
@@ -14,7 +14,7 @@ const RULED = '{"stands":false,"words":"Say what they can do."}';
 /** `after`: the writer's piece on the ruling. The director says no until
  * a piece comes on the ruling, then `takes`. */
 async function wish(after, takes = true) {
-  const held = {};
+  const held = { talks: jobTalks() };
   const asked = [];
   let ruled = false;
   const say = async (seat, system, task) => {
@@ -58,6 +58,7 @@ test('wish check: a talk the director leaves unconfirmed shows nothing',
       return system.includes('Confirm or not') ? NO : 'no shape at all';
     };
     await assert.rejects(settleWishes({ caption: 'Come and see it' }, {
-      id: 'o1/wish', check: (w) => wishFaults([SEE], w), held: {}, say,
+      id: 'o1/wish', check: (w) => wishFaults([SEE], w), say,
+      held: { talks: jobTalks() },
       mend: async () => ({ caption: 'Come and try it' }) }), /confirm/i);
   });

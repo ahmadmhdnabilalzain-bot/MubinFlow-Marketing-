@@ -25,7 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
-import { fromList, homed, homeOf } from './talk-home.mjs';
+import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -104,7 +104,7 @@ export function keepJson(file, value) {
 
 /** The talks filed at `file` (a list), and how they are saved. */
 export function talksAt(file) {
-  const talks = readKept(file, []);
+  const talks = atHome(readKept(file, []), { file });
   return { talks, save: () => keepJson(file, talks) };
 }
 

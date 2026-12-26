@@ -45,7 +45,7 @@ test('rich media are not taken on', async () => {
   const text = JSON.stringify({ routes: [{ kind: 'film', why: 'a process' }],
     references: ['https://example.com/'] });
   await assert.rejects(askRich('c', async () => ({ text, costUsd: 0 }),
-    undefined, undefined, { say }), held(
+    undefined, undefined, { say, talks: jobTalks() }), held(
     'direction/rich-media#1',
     'film-editor', 'web-developer'));
 });
@@ -78,6 +78,7 @@ test('the scenes directed again are not taken on', async () => {
   // the order's seams run a door inside its job, as here
   const inJob = { job: 'INT-holds', root: tmp(), service: 'social' };
   await assert.rejects(withUsage(inJob, () => directStep({ w, id: 'p1',
+    talks: jobTalks(),
     review: 'Warmer light.', brief: {}, c: 'c', o: 'o', ask,
     // the owner's review hold (4ts) lifted: the talk is reached only then
     config: { ...loopConfig(), reviewHold: { held: false } },
@@ -91,7 +92,8 @@ test('the campaign directions are not taken on', async () => {
   const options = ['Bread baked before sunrise', 'Cakes for office days',
     'A tasting box at your door'].map((s) => ({ say: s, why: 'fresh' }));
   const ask = async () => ({ text: JSON.stringify({ options, pick: 1 }) });
-  await assert.rejects(makeDirections({ ask, model: 'm', brief: {}, say }),
+  await assert.rejects(makeDirections({ ask, model: 'm', brief: {}, say,
+    talks: jobTalks() }),
     held(
     'direction/campaign#1',
     'copywriter', 'creative-director'));
@@ -99,7 +101,8 @@ test('the campaign directions are not taken on', async () => {
 
 test('the drafted profile is not taken on', async () => {
   const draft = drafter({ ask: async () => ({ text: '{}' }),
-    research: async () => [], model: 'm', brief: {}, say });
+    research: async () => [], model: 'm', brief: {}, say,
+    talks: jobTalks() });
   await assert.rejects(draft({ missing: [] }), held(
     'stranger-buyer/positioning#1',
     'copywriter', 'marketing-strategist'));

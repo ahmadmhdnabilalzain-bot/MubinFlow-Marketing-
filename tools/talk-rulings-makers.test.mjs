@@ -57,7 +57,8 @@ const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
     say: 'Loaves are delivered by 6. Order a tasting box' }] } };
 
 async function film(write) {
-  const got = { script: SCRIPT, base: '', reading };
+  const got = { script: SCRIPT, base: '', reading,
+    talks: jobTalks() };
   await settleScript({ got, brief: BRIEF, write,
     // the director's own reading is a verdict; the buyer's is the reading
     ask: async (c) => ({ text: boss(c.task)
