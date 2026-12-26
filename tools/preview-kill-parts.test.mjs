@@ -10,8 +10,9 @@ const STORIES = { concept: ['pass', 'refused', 'silent-talk', 'door-pass',
   'door-refused'], card: ['pass', 'refused', 'silent-talk', 'lost',
   'lost-first', 'door-pass', 'door-refused'] };
 const dir = import.meta.dirname;
-const CALL = new RegExp('killTests\\(\'(\\w+)\', \\[\'([\\w-]+)\'\\]'
-  + '(?:, (\\d+), (\\d+))?\\)');
+// a call that runs stands at the start of its line: none in a comment counts
+const CALL = new RegExp('^killTests\\(\'(\\w+)\', \\[\'([\\w-]+)\'\\]'
+  + '(?:, (\\d+), (\\d+))?\\)', 'm');
 const walked = fs.readdirSync(dir).filter((f) => /^preview-kill-c[oa]/
   .test(f)).map((f) => {
   const [, kind, story, part = '0', of = '1'] = CALL.exec(
@@ -45,7 +46,7 @@ test('the parts together walk every point once', () => {
 
 test('each part of the release walk is there once', () => {
   const files = fs.readdirSync(dir).filter((f) => /^preview-release-kill-/
-    .test(f)).map((f) => /releaseKill\('(\w+)', (\d+), (\d+)\)/.exec(
+    .test(f)).map((f) => /^releaseKill\('(\w+)', (\d+), (\d+)\)/m.exec(
     fs.readFileSync(path.join(dir, f), 'utf8')).slice(1).join(' '));
   assert.deepEqual(files.sort(), ['card 0 2', 'card 1 2', 'concept 0 4',
     'concept 1 4', 'concept 2 4', 'concept 3 4']);
