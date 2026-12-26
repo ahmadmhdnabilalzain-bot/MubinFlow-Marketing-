@@ -6,6 +6,7 @@
 //   await unfinished({ talks, save,   // or { shelf, id }
 //     order, matter: piece, channel,   // order: job number; or of: (t) =>
 //     file, // the order file; or dir: the job folder; or on: the order
+//     key: (talkId) => ..., // the row's matter, where ids repeat
 //     rule: (t) => ..., have: (who, t) => ...,    // the channel's seats
 //     material: () => work,            // what a ruling is asked about
 //     confirm: (t) => ... });          // the asker's yes, where none ruled
@@ -124,6 +125,7 @@ const waitsFor = (t) => (t.ruler && !t.turns.some((x) => x.kind === 'ruling')
 
 export async function unfinished(o) {
   const rows = rowsOf(o);
+  const key = o.key ?? ((id) => id);
   const { talks, save } = talksOf(o);
   const at = o.at ?? (() => new Date().toISOString());
   const mine = () => talks.filter(about(o));
@@ -136,12 +138,13 @@ export async function unfinished(o) {
     const why = taken.has(t.id) ? stays(t)
       : (held(t) ? talkProblems([t])[0] : undefined);
     if (why === undefined) {
-      if (rows.has(t.id)) rows.drop(t.id);
+      if (rows.has(key(t.id))) rows.drop(key(t.id));
       continue;
     }
-    const row = heldRow({ order: o.order, matter: t.id, seat: waitsFor(t),
+    const row = heldRow({ order: o.order, matter: key(t.id),
+      seat: waitsFor(t),
       why: `${o.matter} is held: ${why}`, at: at() });
-    if (!rows.has(t.id)) rows.put(row);
+    if (!rows.has(row.matter)) rows.put(row);
     first ??= row;
   }
   if (first) {
