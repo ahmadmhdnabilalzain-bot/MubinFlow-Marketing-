@@ -91,8 +91,8 @@ export async function marketingSendQueued(env: MarketingJobEnv,
       || have.has(`${m.id}/sent`)) continue;
     const addr = m.to ?? to;
     if (addr === null || !await asPassed(env, m)
-      || await marketingTalkShut(env.store, client,
-        { jobs: [m.jobNumber] })) {
+      || (m.reason === "delivery" && await marketingTalkShut(env.store,
+        client, { jobs: [m.jobNumber] }))) {
       out.held.push(m.id);
       continue;
     }

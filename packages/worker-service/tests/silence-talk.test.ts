@@ -2,6 +2,7 @@
 // final confirmation (owner, 25 December).
 import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
+import { queuedMessages } from "../src/client-messages";
 import {
   atThePieces, CLIENT, NOW, piece, service,
 } from "./silence-kit";
@@ -37,7 +38,14 @@ describe("silence and an open talk", () => {
       expect((await piece(p))?.clientApproval).toBeUndefined();
       expect((await rec.list<{ kind: string }>("senior-queue"))
         .map((x) => x.value.kind)).toContain("talk-holds-piece");
+      expect((await queuedMessages(rec, CLIENT)).map((m) => m.key)
+        .filter((k) => k.startsWith("piece/design-deliverable/")))
+        .toEqual([]);
       await talkOfDesign(p, "confirmed");
+      // now they are told, and only from now does their window run
+      expect((await s.tick()).silence.map((x) => x.artifact))
+        .not.toContain("design-deliverable");
+      c.hours(49);
       expect((await s.tick()).silence.map((x) => x.artifact))
         .toContain("design-deliverable");
       await p.close();
