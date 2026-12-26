@@ -12,7 +12,9 @@ import {
 } from "./toolhost-lesson";
 import { marketingThirdReturn } from "./toolhost-revision";
 import { marketingPointTalks } from "./talks-b";
-import { marketingFindDoc, marketingMoveStored } from "./toolhost-moves";
+import {
+  marketingFindDoc, marketingMoveStored, marketingRunAt,
+} from "./toolhost-moves";
 import { refusal } from "./toolhost-refusal";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -36,7 +38,7 @@ async function unreadBy(env: MarketingToolEnv,
   ref: { artifact: string; version: number }, extra: string[]):
   Promise<MarketingToolAnswer | null> {
   const got = await marketingFindDoc(env.ports.store, env.run.client, ref,
-    env.run.step);
+    marketingRunAt(env.run));
   if (!got) return null;
   const missing = marketingUnread(env, got.record, extra);
   return missing.length === 0 ? null : marketingNotRead(missing);
@@ -100,7 +102,7 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   if (!r.ok) return refusal(r.code, r.message);
   if (i.decision === "return") {
     const k = await marketingFindDoc(env.ports.store, env.run.client,
-      i.ref, env.run.step);
+      i.ref, marketingRunAt(env.run));
   }
   await marketingLessonOnSignoff(env, i);
   const up = await marketingThirdReturn(env, i);

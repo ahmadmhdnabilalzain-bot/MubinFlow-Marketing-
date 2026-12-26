@@ -5,8 +5,8 @@ import {
 } from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkAct, marketingTalkDropped, marketingTalkDue,
-  marketingTalkOpen, marketingTalkWaits,
+  marketingTalkAct, marketingTalkBefore, marketingTalkDropped,
+  marketingTalkDue, marketingTalkOpen, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -16,6 +16,8 @@ import {
 import { marketingHandOverLeft } from "./talks-a";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
+import { marketingHeldAlarm } from "./talks-held";
+import { MARKETING_TALK_NAME } from "./talk-ids";
 import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
@@ -129,6 +131,24 @@ async function askAnew(store: MarketingStore, client: string,
   return done;
 }
 
+const ABOUT_A_PIECE = ["hand-over", "review-point", "return", "override"];
+
+/** An open talk about a piece under an old name is found by no run, and
+ * none renames it: one row for the account manager, never silence. */
+async function oldNames(ops: MarketingStore, client: string,
+  open: readonly MarketingTalk[], now: string) {
+  const old = open.filter((t) => ABOUT_A_PIECE.includes(t.channel)
+    && !t.id.startsWith(MARKETING_TALK_NAME) && !marketingTalkBefore(t));
+  for (const t of old) {
+    const name = `talk-old-name ${t.id}`;
+    if (!await marketingHeldAlarm(ops, client, name, name,
+      `talk ${t.id} (${t.channel}) is under an old name and is not renamed;`
+      + ` the way out: ${t.asker} closes it with talk_close`, now)) {
+      throw new Error(`no alarm could be raised on talk ${t.id}`);
+    }
+  }
+}
+
 /** Each talk that waits in a task now done or cancelled (an answer that
  * came as the run ended, a report still owed): asked again on a talk
  * task, which the orchestrator then runs. How many were. */
@@ -149,6 +169,7 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
       await marketingActHeld(ops, record, now);
     }
   }
+  await oldNames(ops, client, l.records.map((r) => r.record), now);
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));
