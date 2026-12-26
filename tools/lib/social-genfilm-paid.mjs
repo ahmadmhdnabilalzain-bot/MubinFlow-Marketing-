@@ -11,8 +11,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
 import { holdRow } from './paid-call.mjs';
-import { locked } from './gen-loop-lock.mjs';
-import { letGo, saveWhole } from './paid-jobs.mjs';
+import { alone, letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
 
@@ -148,7 +147,7 @@ export function paidOnce(d, dir, id = 'film') {
   };
   // one run at a time for one thing: a second waits, then finds it kept
   const wrapped = PAID.filter((n) => d[n]).map((name) => [name,
-    (args) => locked(path.join(dir, 'paid', 'locks', `${sha(
+    (args) => alone(path.join(dir, 'paid', 'locks', `${sha(
       `${id} ${name} ${args.shot ?? ''}`)}.lock`), () => buy(name)(args))]);
   return { ...d, ...Object.fromEntries(wrapped), refusals: memo };
 }

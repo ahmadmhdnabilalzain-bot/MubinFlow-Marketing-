@@ -29,3 +29,5 @@ export function savePaid(record: string, files: Uint8Array[]): void;
 export function savedPaid(record: string, n: number): Buffer[] | null;
 export function letGo(records?: string[]): void;
 export const PAID_KEEP_MS: number;
+export function alone<T>(file: string, fn: () => Promise<T>,
+  every?: number): Promise<T>;
