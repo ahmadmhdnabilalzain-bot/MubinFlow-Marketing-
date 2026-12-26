@@ -3,16 +3,26 @@
 // It never reads as "nothing there".
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
+import { parseJson } from './own-record.mjs';
 
 const MATTER = 'unreadable-files';
+
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+
+/** Where a file the order names lies: from here, else from the
+ * repository's root, as the flow that filed it wrote its name. */
+export const atRoot = (file) => (path.isAbsolute(file) || fs.existsSync(file)
+  ? path.resolve(file) : path.join(ROOT, file));
 
 /** Why `file` cannot be read, or null. A `.json` must also parse. */
 export function unreadOf(what, file) {
   try {
-    const text = fs.readFileSync(path.resolve(file), 'utf8');
+    const text = fs.readFileSync(atRoot(file), 'utf8');
     if (!text.trim()) throw new Error('it is empty');
-    if (file.endsWith('.json')) JSON.parse(text);
+    if (file.endsWith('.json')) parseJson(text);
     return null;
   } catch (e) {
     return `unreadable: the ${what} ${file} cannot be read (${e.message})`;
@@ -23,34 +33,49 @@ export function unreadOf(what, file) {
 export const filedFile = (order, artifact) => (order?.records ?? [])
   .find((r) => r.artifact === artifact && r.files?.[0])?.files[0];
 
+/** The order's papers, each `[what, file]`: the one question of everyone
+ * who decides on them (the owner's sign, the delivery gate, the card and
+ * every make). */
+export const neededFiles = (order) => [
+  ['signed website sheet', filedFile(order, 'website-brief')],
+  ['intake', order?.intake?.file],
+  ['client brief', filedFile(order, 'client-brief')],
+  ['product features', order?.productFeatures?.file],
+].filter(([, f]) => f);
+
 /** The product features the order stores: `{ features, unread }`. */
 export function featuresOf(order) {
   const file = order?.productFeatures?.file;
   if (!file) return { features: {}, unread: [] };
   const why = unreadOf('product features', file);
   if (why) return { features: {}, unread: [why] };
-  const got = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+  const got = parseJson(fs.readFileSync(atRoot(file), 'utf8'));
   return { features: got.features ?? {}, unread: [] };
 }
 
-/** Why a file the order names as a signed or stored fact cannot be read. */
-export function unreadFaults(order) {
-  return [
-    ['signed website sheet', filedFile(order, 'website-brief')],
-    ['client brief', filedFile(order, 'client-brief')],
-    ['intake', order?.intake?.file],
-    ['product features', order?.productFeatures?.file],
-  ].filter(([, f]) => f).map(([w, f]) => unreadOf(w, f)).filter(Boolean);
-}
+/** Why a paper the order names cannot be read; [] where all can. */
+export const unreadFaults = (order) => neededFiles(order)
+  .map(([what, f]) => unreadOf(what, f)).filter(Boolean);
 
-/** One row on the order for `faults`; none left, the row goes. A run with
- * no order file or no job number only says it. */
+const rowsOn = (file) => (parseJson(fs.readFileSync(file, 'utf8'))
+  .approvals ?? []).filter((r) => r.kind === 'held' && r.matter === MATTER);
+
+/** One row on the order naming all of `faults`, renewed where they
+ * changed; none left, the row goes. A run with no order file or no job
+ * number only says it. */
 export function holdFor(orderFile, job, faults) {
   if (!fs.existsSync(orderFile)) return faults;
-  if (faults.length === 0) rowGone(orderFile, MATTER);
-  else if (job) {
-    fileHeld(orderFile, { order: job, matter: MATTER,
-      seat: 'account-manager', why: faults.join('; ') });
+  const had = rowsOn(orderFile);
+  if (faults.length === 0) {
+    if (had.length) rowGone(orderFile, MATTER);
+    return faults;
   }
+  const row = job && heldRow({ order: job, matter: MATTER,
+    seat: 'account-manager', why: faults.join('; '), at: '' });
+  if (!row || had.some((r) => r.why === row.why)) return faults;
+  if (had.length) rowGone(orderFile, MATTER);
+  // the clock starts the step again; the row stays until all of them read
+  fileHeld(orderFile, { order: job, matter: MATTER, clock: true, open: true,
+    seat: 'account-manager', why: faults.join('; ') });
   return faults;
 }

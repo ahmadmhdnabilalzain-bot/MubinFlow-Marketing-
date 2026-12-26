@@ -5,6 +5,7 @@
 // same as at the command line; the app never judges the word itself.
 // `ownerView` is what the card shows. No word is ever typed here.
 import { waitFile } from './wait-file.mjs';
+import { parseJson } from './own-record.mjs';
 import { holdFor, unreadFaults, unreadOf } from './needed-file.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +16,7 @@ import { currentArabic, linesOfBody } from './brief-arabic.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
-const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const read = (p) => parseJson(fs.readFileSync(p, 'utf8'));
 let busy = Promise.resolve();
 
 /** The read-back page counts only when it was made after the client
@@ -82,8 +83,9 @@ function arabicOf(order, d) {
 function briefView(file, order, wait) {
   const at = () => waitFile(file, order, wait.doc);
   const { doc, why } = waiting(at);
-  holdFor(file, order.jobNumber ?? order.orderId, why ? [why]
-    : unreadFaults(order));
+  const faults = unreadFaults(order);
+  holdFor(file, order.jobNumber ?? order.orderId,
+    why && faults.length === 0 ? [why] : faults);
   return { version: wait.version ?? 1, since: wait.since,
     changes: (order.amendments ?? []).map((a, i) => ({ n: i + 1,
       said: String(a.said ?? '') })),
@@ -133,9 +135,14 @@ export function viaFlow(args) {
 
 /** The owner's typed word on `step` ('brief' or 'readback'). */
 export function ownerSign(file, step, { typed, by }) {
-  const unread = step === 'brief' && ownerView(file).brief?.unread;
-  if (unread) {
-    return Promise.resolve({ ok: false, lines: [`REFUSED ${unread}`] });
+  // every paper of the order, not only the one being signed
+  const order = read(file);
+  const unread = [...holdFor(file, order.jobNumber ?? order.orderId,
+    unreadFaults(order)),
+    ...[step === 'brief' && ownerView(file).brief?.unread].filter(Boolean)];
+  if (unread.length) {
+    return Promise.resolve({ ok: false,
+      lines: [...new Set(unread)].map((u) => `REFUSED ${u}`) });
   }
   if (step === 'readback' && ownerView(file).next !== 'confirm-readback') {
     return Promise.resolve({ ok: false, lines: ['REFUSED the read-back '

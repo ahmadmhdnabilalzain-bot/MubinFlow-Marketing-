@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
+import { parseJson } from './own-record.mjs';
 
 export const writeList = (file, rows) => {
   writeAtomic(file, `${JSON.stringify(rows, null, 1)}\n`);
@@ -28,7 +29,12 @@ function jobOf(file) {
  * or the row, never neither. */
 function setAside(file, why, job) {
   const aside = `${file}.unreadable-${Date.now()}`;
-  fs.copyFileSync(file, aside);
+  try {
+    fs.copyFileSync(file, aside);
+  } catch {
+    // a list that cannot even be copied is moved aside as it stands
+    fs.renameSync(file, aside);
+  }
   const rows = [heldRow({ order: job ?? jobOf(file), matter: 'held.json',
     seat: 'account-manager', at: new Date().toISOString(),
     why: `the held list could not be read and is kept as ${
@@ -44,10 +50,10 @@ export function heldList(file, job) {
     text = fs.readFileSync(file, 'utf8');
   } catch (e) {
     if (e.code === 'ENOENT') return null;
-    throw e;
+    return setAside(file, e.message, job);
   }
   try {
-    return JSON.parse(text);
+    return parseJson(text);
   } catch (e) {
     return setAside(file, e.message, job);
   }

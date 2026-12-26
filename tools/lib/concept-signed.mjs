@@ -5,8 +5,8 @@
 // constants of one client. A fact the order does not store is not
 // guessed: its check stays silent. Pure but for reading the order files.
 import fs from 'node:fs';
-import path from 'node:path';
-import { filedFile, unreadOf } from './needed-file.mjs';
+import { atRoot, filedFile, unreadOf } from './needed-file.mjs';
+import { parseJson } from './own-record.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const words = (s) => String(s ?? '').toLowerCase().replace(/&/g, ' and ')
@@ -17,11 +17,11 @@ const keyOf = (s) => words(s).replace(/\bmubinflow\b/g, ' ')
 const names = (s, k) => k !== '' && ` ${words(s)} `.includes(` ${k} `);
 
 const readJson = (f) => {
-  try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); }
+  try { return parseJson(fs.readFileSync(atRoot(f), 'utf8')); }
   catch { return null; }
 };
 const readText = (f) => {
-  try { return fs.readFileSync(path.resolve(f), 'utf8'); } catch {
+  try { return fs.readFileSync(atRoot(f), 'utf8'); } catch {
     return '';
   }
 };
