@@ -1,7 +1,7 @@
 // The one place that knows, for each of a client's orders, what has
 // happened, what the checkout would take, and which step the client can
 // take now and where. Every screen asks it; none works it out alone.
-import { chatRouteOf } from "../../lib/service-chats";
+import { chatRouteOf, serviceChat } from "../../lib/service-chats";
 import { stepsToCome } from "../../lib/order-timeline-view";
 import { owesAnswers, payMend } from "../../lib/pay-mend";
 import { isClientStep, stepOffer, type StepFacts }
@@ -31,6 +31,18 @@ const chatOf = (service: string) =>
   chatRouteOf(CHAT_ID[service] ?? service) ?? "/client/chat";
 
 const node = () => loadServer<typeof Node>("service-timeline-node.ts");
+
+/** The names of the services an order is for; empty when unknown. */
+export async function orderName(client: string, order: string,
+  lang: "en" | "ar"): Promise<string> {
+  const o = await (await signupWorld()).book.order(client, order);
+  const ids: readonly string[] = o?.service ? [o.service]
+    : o?.orderedServices ?? [];
+  return ids.flatMap((id) => {
+    const s = serviceChat(CHAT_ID[id] ?? id);
+    return s ? [s.name[lang]] : [];
+  }).join(" · ");
+}
 
 /** Whether the checkout would take a payment for this order now. */
 export async function payableNow(client: string, order: string,
@@ -130,7 +142,8 @@ Promise<Map<string, OrderTruth>> {
       lines.get(o.id));
     const answers = t.payable || t.ended ? undefined
       : await answersDue(seat, client, o.id, o.state);
-    out.set(o.id, answers ? { ...t, answers } : t);
+    // the brief's yes is part of answering: no step stands before it
+    out.set(o.id, answers ? { ...t, answers, step: null } : t);
   }
   return out;
 }

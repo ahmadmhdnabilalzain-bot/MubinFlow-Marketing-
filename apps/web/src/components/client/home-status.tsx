@@ -36,7 +36,6 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
   const q = await getTranslations("me.questions");
   const s = await getTranslations("me.plan.orderState");
   const o = await getTranslations("me.orders");
-  const p = await getTranslations("payFirst");
   const w = await getTranslations("me.waiting");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const held = (id: string, vars = {}) => <span
@@ -52,7 +51,7 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     several: () => ({ title: a("needsTitle"),
       lead: held("count", { n: things }), go: all }),
     pay: () => ({ title: s(owed[0]!.failed ? "payment-failed"
-      : "awaiting-payment"), lead: p("waits"), go: {
+      : "awaiting-payment"), lead: held("work-starts"), go: {
       href: `/checkout/${client}?order=${owed[0]!.id}`,
       label: o("pay") } }),
     answers: () => ({ title: held("answers-title"),

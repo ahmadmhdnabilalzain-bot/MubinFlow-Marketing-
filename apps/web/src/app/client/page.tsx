@@ -20,6 +20,7 @@ import { OrderTimeline } from "../../components/client/order-timeline";
 import { timelineOfClient } from "../../server/data/mine-timeline";
 import { range } from "../../lib/format";
 import { answerable } from "../../server/answerable";
+import { orderName } from "../../server/data/order-truth";
 import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
 import { paymentsOn } from "../../server/flags";
@@ -79,7 +80,13 @@ export default async function ClientHome() {
     payable: payable(latest.id),
     answersDue: !!mine?.answers }) : null;
   const ao = await getTranslations("app.orders");
-  const ord = await getTranslations("me.tier.name");
+  const name = latest
+    ? await orderName(seat.client, latest.id, lang) : "";
+  // 5: no dates before payment, the start is not known
+  const paid = latest?.state === "paid";
+  const unpaid = rows.length > 0 && rows.every((o) => o.state !== "paid");
+  // 2: before payment the one source of questions is the checklist
+  const toAsk = unpaid ? answers[0]?.count ?? 0 : open;
   const closed = shut ? { title: ao("closedNew"),
     go: { href: "/client/plan", label: tOrders("seePlan") } } : null;
   const stages = Object.fromEntries(["received", "in-progress",
@@ -90,13 +97,13 @@ export default async function ClientHome() {
   }
   const due = now?.code === "answers-due" ? mine?.answers : undefined;
   if (due) stages["received"] = appLine("app-home", "answers-title", lang);
-  const order = latest && now ? { tier: ord.has(latest.tier as never)
-    ? ord(latest.tier as never) : latest.tier, stage: now.stage,
+  const order = latest && now ? { name, stage: now.stage,
   job: latest.job, action: due ? { href: due.href,
     label: appLine("app-home", "answers-go", lang) }
     : now.next === "pay" ? { label: tOrders("pay"),
     href: `/checkout/${seat.client}?order=${latest.id}` } : null,
-  period: range(locale, latest.period.start, latest.period.end) } : null;
+  period: paid
+    ? range(locale, latest.period.start, latest.period.end) : "" } : null;
   return <div className="app-rise">
     {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
       <OrdersUnread again="/client" /></>
@@ -106,10 +113,10 @@ export default async function ClientHome() {
         emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
         emptyAction: tOrders("seePlan") }} />}
     {unread && waiting === 0 && !docs ? null
-      : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
+      : <HomeStatus waiting={waiting} openQuestions={toAsk} docs={docs}
         owed={owed} one={one} client={seat.client} step={step}
         steps={steps.length} closed={closed} waitingUs={waitingUs}
-        answers={answers} studying={latest?.state === "paid"} />}
+        answers={answers} studying={paid} />}
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
@@ -117,10 +124,11 @@ export default async function ClientHome() {
         {...(unread ? {} : { badge: <Badge
           tone={onTiles > 0 ? "warn" : "neutral"}
           className="figure">{n(onTiles)}</Badge> })} />
-      <Tile href="/client/chat" Icon={CircleHelp}
-        title={t("questions")} tone={open > 0 ? "alert" : "quiet"}
-        badge={<Badge tone={open > 0 ? "warn" : "neutral"}
-          data-testid="questions-count" className="figure">{n(open)}</Badge>}
+      <Tile href={unpaid && answers[0] ? answers[0].href : "/client/chat"}
+        Icon={CircleHelp} title={t("questions")}
+        tone={toAsk > 0 ? "alert" : "quiet"}
+        badge={<Badge tone={toAsk > 0 ? "warn" : "neutral"}
+          data-testid="questions-count" className="figure">{n(toAsk)}</Badge>}
       />
       <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
         badge={<Badge tone={done === 6 ? "ok" : "warn"}

@@ -45,7 +45,7 @@ export async function PayStep({ client, order, waiting, missing, mend,
           ? (waiting === "list-not-complete" ? missing : undefined)
             ?? held("listNotComplete")
           : t.has(waiting as never) ? t(waiting as never)
-            : t("payments-off")} {t("waits")}</p></>}
+            : t("payments-off")} {same("work-starts")}</p></>}
     {owesAnswers(waiting) && mend
       ? <Link className="underline" data-testid="pay-mend" href={mend}>
         {same("answers-go")}</Link> : null}

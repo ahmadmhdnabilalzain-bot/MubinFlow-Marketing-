@@ -10,7 +10,8 @@ import { isLocale } from "../../../i18n/config";
 import { aedFils, day, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
 import { appLine } from "../../../lib/app-lines";
-import { answersDue, payableNow } from "../../../server/data/order-truth";
+import { answersDue, orderName, payableNow }
+  from "../../../server/data/order-truth";
 import { paymentsOn } from "../../../server/flags";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -31,6 +32,9 @@ export default async function Plan() {
   const order = mine.find((o) => today >= o.period.start
     && today <= o.period.end) ?? mine[0];
   const o = await getTranslations("me.orders");
+  const named = order
+    ? await orderName(seat.client, order.id, locale === "ar" ? "ar" : "en")
+    : "";
   const owed = order !== undefined
     && await payableNow(seat.client, order.id, order.state);
   const answers = order && !owed
@@ -44,7 +48,7 @@ export default async function Plan() {
     <Card className="mt-5" data-testid="chosen">
       {order ? <>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-lg font-semibold">{name(order.tier)}</h2>
+          <h2 className="text-lg font-semibold">{named || name(order.tier)}</h2>
           {paymentsOn() && (order.state === "paid" || owed)
             ? <Badge tone={order.state === "paid" ? "accent"
             : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>
@@ -59,9 +63,9 @@ export default async function Plan() {
               + "items-center font-medium text-accent"}>
               {appLine("app-home", "answers-go", lang)}</Link></p>
         </div> : null}
-        <p className="mb-3 text-sm text-ink-2">
+        {order.state === "paid" ? <p className="mb-3 text-sm text-ink-2">
           {t("chosen", { period: range(locale, order.period.start,
-            order.period.end) })}</p>
+            order.period.end) })}</p> : null}
         <PricedLines s={order} />
         {owed ? <Link data-testid="plan-pay" className={"mt-3 inline-flex "
           + "min-h-11 items-center font-medium text-accent"}

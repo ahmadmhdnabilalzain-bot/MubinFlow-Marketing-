@@ -93,8 +93,10 @@ function comingSteps(todo: ReturnType<typeof stepsToCome>,
     // a payment that waits for answers asks for them first (5dp)
     ...(i === 0 && owes && isPayStep(s.id) ? { note: <Link
       data-testid="step-action" href={owes.href}
-      className="app-t-label inline-flex min-h-11 items-center">
-      <Held id="answers-go" locale={locale} /></Link> } : {}),
+      className="app-t-label inline-flex min-h-11 items-center gap-1">
+      <Held id="answers-go" locale={locale} />
+      <ChevronRight size={16} aria-hidden className="app-dir" />
+    </Link> } : {}),
     state: i === 0 ? "current" as const : "upcoming" as const,
     title: <span data-testid="timeline-next" data-step={s.id}
       className="flex flex-wrap items-center gap-2">
@@ -144,8 +146,11 @@ export function OrderTimeline({ entries, half, locale, offer, payWord,
   const say = (id: string) => marketingClientLine(`timeline.${id}`)[locale];
   const done = groupTimeline(entries).map((r, i) =>
     doneStep(r, i, locale));
-  const todo = comingSteps(stepsToCome(entries, flow), locale, offer,
-    payWord, owes);
+  // an order that owes answers: the answers come first, then payment
+  const coming = stepsToCome(entries, flow);
+  const pay = coming.findIndex((s) => isPayStep(s.id));
+  const todo = comingSteps(owes && pay > 0 ? coming.slice(pay) : coming,
+    locale, offer, payWord, owes);
   const older = done.slice(SHOWN_DONE);
   const labels = { doneLabel: say("done"), currentLabel: say("now") };
   return <section data-testid="order-timeline" data-half={half}>

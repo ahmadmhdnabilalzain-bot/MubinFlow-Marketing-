@@ -16,6 +16,7 @@ import { marketingFileSiteBar, marketingFinalApproval,
   marketingRecordAsset } from "@payroll/marketing/marketing";
 import { giveList } from
   "../../../../packages/signup/tests/list-kit";
+import { seedBrief, seedNeeds } from "../job-world";
 import { deliverSiteZip } from "../../src/server/zip-deliver";
 import { all, chromium, CLIENT, jobWorld, moveOn, save, walk,
   type World } from "./home-truth-kit";
@@ -33,7 +34,7 @@ beforeAll(async () => {
   process.env["MARKETING_ZIPS_DIR"] = mkdtempSync(
     path.join(tmpdir(), "walk-zips-"));
   browser = await chromium.launch();
-  world = await jobWorld();
+  world = await jobWorld({ before: true });
   await world.kit.close();
 }, 120_000);
 afterAll(async () => {
@@ -95,6 +96,14 @@ async function deliver(k: Parameters<Parameters<typeof moveOn>[0]>[0]) {
 const answers = (without: string[]) => moveOn((k) => giveList(
   k.ports.store, CLIENT, world.orderId, "website", without));
 
+/** An unpaid order: no made work, no tier name, no date ahead. */
+function nothingMade(en: Record<string, string>) {
+  expect(en["home"]).not.toMatch(
+    /pictures were made|concepts are ready|Your site was built/i);
+  expect(en["home"]).toContain("Website");
+  expect(all(en)).not.toMatch(/\bLean\b|→/);
+}
+
 describe("a walk of the order's states", () => {
   it("unpaid, answers missing: waiting for them, no payment", async () => {
     await answers(["goal"]);
@@ -109,9 +118,14 @@ describe("a walk of the order's states", () => {
     expect(all(en)).not.toMatch(/Pay in full, so/i);
     expect([en["orders"], en["job"], en["plan"]].join("\n"))
       .not.toMatch(/In progress/);
+    nothingMade(en);
+    expect(en["home"]).not.toMatch(/approved your brief/i);
+    expect(en["home"]).toMatch(/Questions for me\s+1\b/);
   }, 400_000);
   it("unpaid: one state everywhere, with the payment", async () => {
     await answers([]);
+    // the yes comes after the whole list (LEDGER 5dp)
+    await moveOn((k) => seedBrief(k, world.job, world.orderId));
     const { en } = await walk(browser, world.job, "unpaid", 3181, log);
     for (const n of ["home", "orders", "job", "waiting", "plan"]) {
       expect(en[n], n).toMatch(/Waiting for (your )?payment/i);
@@ -125,9 +139,15 @@ describe("a walk of the order's states", () => {
     expect(en["home"]).toMatch(/Go to payment/);
     expect(en["home"]).not.toMatch(/Something waits/);
     expect(en["job"]).not.toMatch(/Approve this version/);
+    nothingMade(en);
+    expect(en["home"]).toMatch(/Questions for me\s+0\b/);
+    expect(en["home"]).toMatch(/Work starts as soon as you pay\./);
   }, 400_000);
   it("paid: nothing owed, work under way", async () => {
-    await moveOn((k) => payOrder(k, world.orderId));
+    await moveOn(async (k) => {
+      await payOrder(k, world.orderId);
+      await seedNeeds(k, world.job, false);
+    });
     const { en } = await walk(browser, world.job, "paid", 3182, log);
     expect(all(en)).not.toMatch(/Waiting for (your )?payment/i);
     expect(en["orders"]).toMatch(/In progress/);
