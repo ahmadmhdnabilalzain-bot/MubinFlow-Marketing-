@@ -4,6 +4,7 @@
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
 import { recordMade } from './picture-record.mjs';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cardRefs } from './card-preview.mjs';
@@ -15,7 +16,7 @@ import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
 import { alone, best, bought, declare, fitting, gated, heldOf, keptSeat,
-  mayBuy, noGateRow, onShown, refile,
+  mayBuy, noGateRow, refile,
   noSpentRow, gateRow, gateSaidNo, owed, paidOf,
   pendingOf, print, refusedToo, refusedWork, releasedNote, refuseGate,
   releases, spentRow }
@@ -130,22 +131,30 @@ async function fresh(card, k, d, paid, fix, forced) {
 const stop = (why) => Object.assign(new Error(why.join('; ')),
   { stop: why });
 
-/** A filed picture's reading, made once; unread, the card stops with
- * the picture standing, to be read again. */
+const printOf = (bytes) => crypto.createHash('sha256').update(bytes)
+  .digest('hex');
+
+/** A filed picture's reading, made once for the bytes shown to the
+ * reader; other bytes are read anew. Unread, the card stops with the
+ * picture standing, to be read again. */
 async function readEntry(card, k, d, paid, entry) {
-  if (entry.faults) return entry;
+  const png = fs.readFileSync(path.join(k.out, entry.file));
+  const seen = printOf(png);
+  // the card shows these bytes, whatever the file holds later
+  k.shown.set(entry.file, png);
+  if (entry.faults && entry.print === seen) return entry;
+  // bytes changed since they were judged: no yes given on them holds
+  if (entry.print && entry.print !== seen) k.changed = true;
   k.sent ??= k.refs;
   k.reading = entry.file;
-  const read = await onShown(path.join(k.out, entry.file), (png) => {
-    entry.seen = print(png);
-    return readPicture(card, k, d, smallOf(png));
-  });
+  const read = await readPicture(card, k, d, smallOf(png));
   if (read === null) throw stop(['the reader gave no readable answer']);
   k.lines = read.lines;
   const faults = readFaults(read, card, k.facts, k.ids);
   const judged = new Set(judgedFaults(read, k.ids));
   Object.assign(entry, { said: k.said, faults,
-    held: faults.filter((f) => !judged.has(f)), readPrint: k.readPrint });
+    held: faults.filter((f) => !judged.has(f)), readPrint: k.readPrint,
+    print: seen });
   paid.save();
   return entry;
 }
@@ -189,8 +198,9 @@ function ledgerOf(card, k, d) {
   // one reading is one picture's: two alike are still two
   k.reader = keptSeat(() => path.join(answers, `read-${k.reading}`), d.ask,
     (r) => parseRead(r.text) !== null);
+  // a talk on new bytes asks anew, though its words may be the same
   k.talker = keptSeat(() => path.join(answers,
-    `talk-${releases([talks])}`), d.ask, takable);
+    `talk-${releases([talks])}-${k.paid.round ?? 1}`), d.ask, takable);
 }
 
 /** One card to its row; a crash holds it and keeps what it cost. */
@@ -208,6 +218,7 @@ async function worked(card, i, d) {
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
     facts: i.facts, order: i.order.orderId, rounds: 0, cost: 0,
+    shown: new Map(),
     root: i.jobsRoot ?? process.env.MF_JOBS_ROOT,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);
@@ -281,6 +292,16 @@ async function told(card, k, d, row) {
   return row;
 }
 
+/** New bytes under a finished talk are a new matter: their fault is a
+ * talk of its own. */
+function anew(card, k, paid) {
+  if (!k.changed) return;
+  const { talks } = talksAt(k.talks);
+  if (!talks.length || talks.some((t) => t.state !== 'confirmed')) return;
+  paid.round = talks.length + 1;
+  paid.save();
+}
+
 /** The card's row from its pictures, their talk and any ruling. */
 async function decided(card, k, d) {
   const paid = k.paid;
@@ -290,16 +311,14 @@ async function decided(card, k, d) {
   // a picture bought before a stop is read, not bought again; one read
   // against other facts is read again
   for (const p of mine().filter((x) => x.file)) {
-    // new bytes under the old name are a picture nobody has read
-    const now = () => print(fs.readFileSync(path.join(k.out, p.file)));
-    if (p.faults && ((p.readPrint ?? k.readPrint) !== k.readPrint
-      || (p.seen ?? now()) !== now())) {
+    if (p.faults && (p.readPrint ?? k.readPrint) !== k.readPrint) {
       delete p.faults;
     }
     await readEntry(card, k, d, paid, p);
   }
   // a take paid for and not in hand is collected before anything else
   if (pendingOf(paid, k.drawn)) await attempt(card, k, d, paid, []);
+  anew(card, k, paid);
   const first = mine().find((p) => p.file)
     ?? await attempt(card, k, d, paid, []);
   if (!first) {
@@ -319,16 +338,19 @@ async function shownRow(card, k, d, paid, mine) {
   // a ruling that stands lifts judgement, never what code holds, and only
   // once both sides have confirmed it
   const open = openTalk(card, k);
-  const against = (p) => (paid.verdict?.stands && !open.length ? heldOf(p)
+  // a ruling counts for the bytes it was given on, and no other
+  const ruled = (p) => (paid.verdict?.on?.includes(p.print)
+    ? paid.verdict : undefined);
+  const against = (p) => (ruled(p)?.stands && !open.length ? heldOf(p)
     : [...open, ...p.faults,
-      ...(paid.verdict ? [`ruled: ${paid.verdict.words}`] : [])]);
+      ...(ruled(p) ? [`ruled: ${ruled(p).words}`] : [])]);
   let shown = best(mine());
   if (against(shown).length && owed(paid, [k.talks])) {
     const take = await attempt(card, k, d, paid, against(shown), true);
     if (take && !take.faults.length) shown = take;
   }
   const png = path.join(k.dir, 'preview.png');
-  fs.copyFileSync(path.join(k.out, shown.file), png);
+  fs.writeFileSync(png, k.shown.get(shown.file));
   recordMade(png, shown);
   const why = shown.released && !shown.faults.length && !open.length
     ? [] : against(shown);

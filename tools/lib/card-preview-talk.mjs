@@ -69,7 +69,8 @@ export function talkCard(card, k, paid, first, ask, remake) {
     .find((p) => p.faults && !t.turns.some((x) => x.text === p.prompt));
   let fresh = null;
   const seats = doorSeats(ask, RULE);
-  return settle(store.talks, { id: `${k.job}/card-preview-${card.id}`,
+  const nth = paid.round > 1 ? `#${paid.round}` : '';
+  return settle(store.talks, { id: `${k.job}/card-preview-${card.id}${nth}`,
     channel: 'card-preview', opener: READER, answerer: MAKER,
     save: store.save, about: first.said,
     material: () => JSON.stringify(fresh ?? first),
@@ -111,7 +112,8 @@ export function talkCard(card, k, paid, first, ask, remake) {
       const reply = await seats.rule(t);
       const ruled = ruleOf(reply);
       if (ruled) {
-        paid.verdict = { ...ruled, readPrint: k.readPrint };
+        paid.verdict = { ...ruled, readPrint: k.readPrint,
+          on: mine().map((p) => p.print) };
         paid.save();
       }
       return reply;
