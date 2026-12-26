@@ -6,7 +6,8 @@
 //   accepted  a reader took it (or a later run went on with it): read back
 //   unread    not read yet: given once to a later run, never to its own
 //   given     handed to that later run; suspect unless that run went on
-//   suspect   refused or unproved: the next ask buys and writes over it
+//   suspect   refused or unproved: the next ask buys and writes over it;
+//             a refusal counts like an answer that broke a run
 //   held      broken and not yet due: the ask is later (paid-row.mjs)
 // A run goes on when it makes a later door call after the answer returned,
 // or ends well or held. What was taken stays through an error. Two runs in
@@ -20,7 +21,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
 import { heldError, heldRow } from './held-row.mjs';
-import { fileRow, later, released, rowOff } from './paid-row.mjs';
+import { fileRow, later, refuse, released, rowOff }
+  from './paid-row.mjs';
 import { due, entryOf, nextAt, onFile, save } from './paid-record.mjs';
 import { lockRun, unlockRun } from './run-lock.mjs';
 import { heldScope, inTalk, mayKeep, sawHeld, talkTurn }
@@ -81,8 +83,7 @@ function threw(s) {
 
 /** The end of a command: `ok` is well or held. */
 function end(s, ok) {
-  if (ok) wentOn(s);
-  else threw(s);
+  (ok ? wentOn : threw)(s);
   s.given.clear();
   s.back.clear();
 }
@@ -140,8 +141,11 @@ function filed(s, dir, print, free, renew, c) {
   const { file, use } = slot(s, dir, print);
   const rec = fs.existsSync(file) ? onFile(file) : null;
   if (!rec) return null;
+  // its row released: exactly one more is bought, at once
+  if (rec.matter && rec.state !== 'accepted'
+    && released(dir, c.job, rec.matter)) return null;
   if (rec.state === 'held') {
-    if (due(rec) || released(dir, c.job, rec.matter)) return null;
+    if (due(rec)) return null;
     throw later(c, rec.matter);
   }
   const entry = { ...entryOf(file, s.run, rec), dir, c };
@@ -173,13 +177,6 @@ function filed(s, dir, print, free, renew, c) {
     returned: () => { entry.at = ++s.seq; } };
 }
 
-/** A refused answer is never read back; the next ask buys in its place,
- * and that one may still be renewed. */
-const refuse = (entry) => {
-  entry.refused = true;
-  save(entry, 'suspect');
-};
-
 /** A new answer, filed unread as it arrives where `keep` says so; `accept`
  * files it for good, `reject` marks it refused. */
 function bought(s, dir, print, got, { keep, c }) {
@@ -189,10 +186,12 @@ function bought(s, dir, print, got, { keep, c }) {
       const { file, use } = slot(s, dir, print);
       const had = fs.existsSync(file) ? onFile(file) : null;
       use();
-      // one bought in the place of another counts, and dates, a renewal
-      entry = { file, run: s.run, got, dir, c, ...(had && !had.refused
+      // one bought in the place of another counts, and dates, a renewal;
+      // a release is used up by the buy it asked for
+      const freed = had?.matter && released(dir, c.job, had.matter);
+      entry = { file, run: s.run, got, dir, c, ...(had
         && { renewals: (had.renewals ?? 0) + 1, renewedAt: Date.now(),
-          matter: had.matter }) };
+          matter: freed ? undefined : had.matter }) };
     }
     save(entry, state);
   };
@@ -204,7 +203,11 @@ function bought(s, dir, print, got, { keep, c }) {
       put('accepted');
       readAt(entry);
     },
-    reject: () => entry && refuse(entry) };
+    reject: () => {
+      put('unread');
+      refuse(entry);
+      s.back.delete(entry);
+    } };
 }
 
 /** The longest a provider is given: a run waits this long for another. */
@@ -249,7 +252,7 @@ async function once(request, pay, how) {
     }
     const made = bought(s, dir, print, got, { keep, c });
     // a render is read before another run may look for it
-    if (reading && await accepts(reading, got)) made.accept();
+    if (reading) made[await accepts(reading, got) ? 'accept' : 'reject']();
     return made;
   } finally { release(); }
 }

@@ -40,10 +40,11 @@ const env = { ...process.env, MF_JOBS_ROOT: jobs,
   PATH: `${path.join(dir, 'bin')}${path.delimiter}${process.env.PATH}` };
 delete env.NODE_TEST_CONTEXT;
 /** One run of its own; how many it paid for. */
+let status;
 const run = (task, how) => {
   const was = fs.readFileSync(calls, 'utf8').length;
-  spawnSync(process.execPath, ['--import', 'tsx', script, task, how],
-    { env, cwd: path.resolve(import.meta.dirname, '..') });
+  status = spawnSync(process.execPath, ['--import', 'tsx', script, task, how],
+    { env, cwd: path.resolve(import.meta.dirname, '..') }).status;
   return fs.readFileSync(calls, 'utf8').length - was;
 };
 
@@ -58,6 +59,9 @@ test('two kills in a row buy once more', () => {
 });
 
 test('a refused answer is never served as a pass', () => {
-  assert.deepEqual([run('No.', 'refuse'), run('No.', 'refuse'),
-    run('No.', 'ok'), run('No.', 'ok')], [1, 1, 1, 0]);
+  assert.deepEqual([run('No.', 'refuse'), run('No.', 'refuse')], [1, 1]);
+  // two refused in a row: the next buy waits for the clock or a release,
+  // and the ask ends as later, never as a pass of the refused answer
+  assert.equal(run('No.', 'ok'), 0);
+  assert.notEqual(status, 0);
 });

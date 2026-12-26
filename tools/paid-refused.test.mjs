@@ -87,7 +87,7 @@ test('refused every run: once more at once, then by the clock, one row',
     assert.deepEqual(await runs(other, 3), [1, 1, 0]);
   }));
 
-test('a release buys exactly one, at once, with a reading function', async () => {
+test('a release buys exactly one, at once, with a reading', async () => {
   const one = refusing('freed');
   await runs(one, 3);
   await release('freed');
