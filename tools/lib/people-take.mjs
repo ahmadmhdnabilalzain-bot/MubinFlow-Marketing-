@@ -37,7 +37,8 @@ export async function takeOf(o, { task, uploads, people = true,
   };
   const r = await generateWith({ id: `${job}:people`, kind: 'picture',
     service: 'social', madeBy: 'gateway', premakeConfig: d.premake, task,
-    ...(seen?.length && { files: seen }),
+    // shown to the writer alone, never to the reviewer or the renderer
+    ...(seen?.length && { seen }),
     people, model, edit: uploads.length > 0, planCheck: d.planCheck,
     // the role words of the references stand in the reviewed prompt, and
     // a banned word goes back to the writer: code edits nothing after
