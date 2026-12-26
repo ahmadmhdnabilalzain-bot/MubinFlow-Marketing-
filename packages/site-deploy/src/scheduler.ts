@@ -10,6 +10,7 @@
 // Everything it files carries the actor {kind: "system"}.
 import {
   marketingOk, marketingSendQueued, marketingFollowUpTick,
+  marketingTalkShut,
   type MarketingJobEnv, type MarketingSendChannel,
 } from "@payroll/marketing/marketing";
 import type { Http } from "./http";
@@ -136,7 +137,11 @@ async function handWorkerNotes(d: SchedulerDeps, client: string,
     if (m.client !== client
       || await d.records.get("client-message-handed", key)
       || await d.records.get("client-message-sent", key)) continue;
-    if (to === null) { c.held.push(key); continue; }
+    // a note names no order: only a talk of the whole client holds it
+    if (to === null || await marketingTalkShut(d.env.store, client, {})) {
+      c.held.push(key);
+      continue;
+    }
     const r = await d.channel.send({ id: `note/${key}`, client, to,
       subject: "A note from your marketing team", en: m.en, ar: m.ar });
     if (!r.ok) { c.held.push(key); continue; }

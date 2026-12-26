@@ -19,6 +19,7 @@ import {
 import { marketingResolveClaim, MARKETING_CLAIM_MINUTES }
   from "./billing-claim";
 import { marketingInvoiceFor } from "./billing-invoice";
+import { marketingTalkShut } from "./talk-door";
 import {
   marketingApprovalOf, marketingBillingRefuse,
   type MarketingBillingAnswer, type MarketingBillingEnv,
@@ -117,10 +118,22 @@ function pendingClaim(t: MarketingTake, chargeId: string, at: string) {
     for: t.part, chargedAt: at });
 }
 
+/** The period a charge pays for: the approval's, or the top-up's. */
+async function periodOf(e: Env, t: MarketingTake) {
+  const own = (t.part as { approval?: { period?: string } }).approval;
+  if (own) return own.period;
+  const up = await e.ports.store.get(t.client, "top-up", t.id);
+  return up.ok ? up.record.period : undefined;
+}
+
 /** Charges once for a claim and puts the record in force; says whether
  * it was already so. */
 export async function marketingTake(e: Env, t: MarketingTake):
   Promise<Taken> {
+  // before any claim: nothing is charged while a talk about it is open
+  const shut = await marketingTalkShut(e.ports.store, t.client,
+    { periods: [await periodOf(e, t)] });
+  if (shut) return marketingBillingRefuse("talk-open", shut);
   const c = await claim(e, t);
   if (!c.ok) return c;
   if (c.recorded) return recorded(e, t, c.recorded);

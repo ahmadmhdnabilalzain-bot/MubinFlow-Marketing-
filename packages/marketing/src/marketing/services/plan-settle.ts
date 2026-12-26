@@ -108,7 +108,9 @@ async function documents(s: MarketingStoreOps, a: MarketingPlanApproval,
     }
     const r = await marketingReleaseDocument(s, args);
     if (!r.ok) return r;
-    moved.push(`${ref.artifact}/${ref.version}`);
+    if (r.status === "released") {
+      moved.push(`${ref.artifact}/${ref.version}`);
+    }
   }
   return marketingOk({ moved });
 }

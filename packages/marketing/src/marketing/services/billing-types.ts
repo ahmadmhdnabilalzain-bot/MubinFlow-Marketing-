@@ -17,6 +17,7 @@ export type MarketingBillingCode =
   | "no-budget" // the period has no content creating budget to charge
   | "list-not-complete" // the client still owes something (5dp)
   | "period-already-charged" // one plan charge for a client and period
+  | "talk-open" // a talk about it is not yet confirmed
   | "no-rate" | "bad-amount" | "no-price" | "no-clock"
   | "declined" | "timeout" | "payment-failed"
   | "charge-pending" // the provider has not said yes: not in force

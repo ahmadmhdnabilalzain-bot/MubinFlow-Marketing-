@@ -14,6 +14,9 @@ import { marketingFindDocument, marketingMajorOf } from "./queue-docs";
 import { marketingScopeOf, marketingPaidOf } from "./orchestrator-facts";
 import { marketingVisualDocProblems } from "./floor-gate";
 import {
+  marketingAboutDocument, marketingTalkShut,
+} from "./talk-door";
+import {
   marketingKeepShownOptions, marketingTierChoice,
 } from "./shown-options";
 import {
@@ -59,21 +62,31 @@ async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
     return marketingActRefuse("facts-missing", "the switch is unread");
   }
   const held = doc.found;
+  const moves = make({ level: sw.record.level,
+    records: st.records.map((x) => x.record),
+    approved: held.record.envelope.clientApproval !== undefined });
+  const shut = moves.some((m) => m.kind === "release")
+    ? await marketingTalkShut(s, a.client,
+      marketingAboutDocument(held.record)) : null;
+  let asked: typeof held.record.releaseAsked;
   const major = marketingMajorOf(all.records.map((x) => x.record));
   let env = held.record.envelope;
   const records = st.records.map((x) => x.record);
-  for (const move of make({ level: sw.record.level, records,
-    approved: env.clientApproval !== undefined })) {
+  for (const move of moves) {
     const r = marketingApplyMove(env, move, { today: a.today,
       major, newerSignedOff: false,
       ...standingFor(records, move) });
     if (!r.ok) {
       return marketingActRefuse("rule-refused", `${r.code}: ${r.message}`);
     }
-    env = r.envelope;
+    // a release that would go, held by a talk: the yes is kept instead
+    if (shut && move.kind === "release") {
+      asked = { signer: a.signer, date: a.today };
+    } else env = r.envelope;
   }
-  const w = await s.replace(a.client, "document",
-    { ...held.record, envelope: env }, held.version);
+  const { releaseAsked: _was, ...rest } = held.record;
+  const w = await s.replace(a.client, "document", { ...rest, envelope: env,
+    ...(asked ? { releaseAsked: asked } : {}) }, held.version);
   return w.ok ? marketingOk({ status: env.status })
     : marketingActRefuse("store-failed", w.message);
 }

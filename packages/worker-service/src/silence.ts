@@ -13,11 +13,13 @@ import {
   chosenHours, later, noteUnread, toldAt, watchUnsent,
 } from "./answer-window";
 import {
-  marketingKeyedId, marketingOk, marketingPieceIdOf, marketingRefuse,
+  marketingAboutDocument, marketingKeyedId, marketingOk, marketingPieceIdOf,
+  marketingRefuse, marketingTalkShut,
 } from "@payroll/marketing/marketing";
 import { clientTold } from "./client-told";
 import { mailPiece } from "./piece-mail";
 import type { ServiceRecords } from "./records";
+import { talkHoldRow } from "./talk-holds";
 import { CLIENT_RULES_DEFAULT, type ClientRules } from "./settings";
 import type { ServicePorts } from "./types";
 import type { ClientWork } from "./work";
@@ -225,6 +227,12 @@ export async function approveBySilence(ports: ServicePorts,
       stage: (isFinalPreview(s, revised, pieceIds(w.client, s.key!))
         ? "final" : "first") as Stage });
     if (!v.approved) continue;
+    // the silence yes is counted only when the piece could go
+    const shut = await marketingTalkShut(ports.store, w.client,
+      marketingAboutDocument(d.record));
+    await talkHoldRow(records, w.client,
+      `${s.artifact}/${s.version}/${s.key}`, shut, now);
+    if (shut) continue;
     const proof = marketingSilenceProof(v.window, v.hoursWaited);
     if (!await move(ports, w, s, proof, w.view.today)) continue;
     await tell(ports, w, s, now, s.kind);

@@ -13,6 +13,7 @@ import type { ServiceRecords } from "./records";
 import {
   marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
 } from "@payroll/marketing/marketing";
+import { talkHoldsStep } from "./talk-holds";
 import {
   approveBySilence, rulesOf, type SilenceDone,
 } from "./silence";
@@ -172,6 +173,8 @@ export function createService(o: ServiceOptions) {
         why: r.message });
       return undefined;
     }
+    const freed = await talkHoldsStep(host.ports, records, client,
+      r.work.view.today, now.at);
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
     const win = (await rulesOf(records, client, host.ports)).silenceHours;
@@ -184,7 +187,7 @@ export function createService(o: ServiceOptions) {
         why: `${m.slot}: ${m.why}` });
     }
     await marketingPublishingLog(host.ports.store, client, now.at);
-    if (done.length > 0) {
+    if (done.length + freed.length > 0) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;
     }

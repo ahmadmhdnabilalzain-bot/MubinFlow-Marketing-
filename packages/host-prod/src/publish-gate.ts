@@ -4,8 +4,9 @@
 // their 48 hour silence on a social post (4ry, counted from the sent
 // e-mail by the release that records it). An agent acting alone is not a
 // yes. Our own agency's posts go on the owner's own yes, unpaid.
-import type {
-  MarketingConnector, MarketingStore,
+import {
+  marketingAboutPost, marketingTalkShut,
+  type MarketingConnector, type MarketingStore,
 } from "@payroll/marketing/marketing";
 import {
   marketingOrderPlanKey, type MarketingPost,
@@ -82,6 +83,11 @@ export function deliveryGate(inner: MarketingConnector,
   store: MarketingStore): MarketingConnector {
   const publish: MarketingConnector["publish"] = async (cap, client, i) => {
     const f = await postFacts(store, client, i.post);
+    const shut = await marketingTalkShut(store, client,
+      await marketingAboutPost(store, client, i.post));
+    if (shut) {
+      return { ok: false, code: "not-permitted", message: shut } as never;
+    }
     return f.approved && f.paid ? inner.publish(cap, client, i)
       : { ok: false, code: "not-permitted", message: "the post goes out "
         + "once it is approved and its order is paid" } as never;
