@@ -7,6 +7,8 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { handInWhy } from './hand-in.mjs';
+import { heldRow } from './held-row.mjs';
 import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { silentHeld } from './talk-ruling.mjs';
@@ -15,6 +17,9 @@ import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
 import { LATER } from './talks.mjs';
+import { fileSaid, onFile } from './work-print.mjs';
+import { orderText, workRead } from './ruled-order.mjs';
+import { ruledText } from './talk-state.mjs';
 import { rowGone, rowOn } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
@@ -41,14 +46,14 @@ export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
 
 /** The maker's own work on a new ruling: it has the whole of it and writes
  * what the next take is to be made from. Asked once; kept in `file`. */
-async function nextAsk(talk, a, say, file) {
-  const ruling = talk.turns.findLast((t) => t.kind === 'ruling').text;
+async function nextAsk(talk, a, say, file, review) {
   if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
+  const work = fileWork(review, ...a.media);
   const made = String(await say(a.maker, { ...await agentSeat(a.maker),
-    channel: talk.channel,
+    channel: talk.channel, files: workRead(work).files,
     task: `The manager ruled that your work does not stand. The ruling, in `
-      + `full:\n${ruling}\nWrite, in full, what the next take is to be made `
-      + 'from so that it meets the ruling.' })).trim();
+      + `full:\n${orderText(talk, work)}\nWrite, in full, what the next take `
+      + 'is to be made from so that it meets the ruling.' })).trim();
   writeAtomic(file, made);
   return made;
 }
@@ -56,12 +61,12 @@ async function nextAsk(talk, a, say, file) {
 /** The ruling the next take must meet, whole, for its maker; else ''. */
 const owed = (talk) => (ruledStop(talk) && !talk.acted
   ? `\nThe manager's ruling, to be met by the next take:\n${
-    talk.turns.findLast((t) => t.kind === 'ruling').text}\n` : '');
+    ruledText(talk)}\n` : '');
 
 /** The review file's part on a ruling not yet met. */
-const owedWith = async (talk, a, say, file) => (owed(talk)
+const owedWith = async (talk, a, say, file, review) => (owed(talk)
   ? `${owed(talk)}\nThe maker's ask for that take:\n${
-    await nextAsk(talk, a, say, file)}\n` : '');
+    await nextAsk(talk, a, say, file, review)}\n` : '');
 
 /** One row on the order's file for the account manager, while no take has
  * met the ruling, or the ruling could not lift what was found: the take
@@ -69,12 +74,18 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
 function holdFor(a, talk, unlifted) {
   if (!(owed(talk) || unlifted) || !a.order || !fs.existsSync(a.order)) return;
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const had = JSON.stringify(order.approvals);
-  rowOn(order, { order: a.job, matter: talk.id, talk: talk.id,
-    seat: a.maker,
-    why: unlifted ? `${talk.id} is held: ${unlifted}`
-      : `${talk.id} is held until a new take meets the ruling` });
-  if (JSON.stringify(order.approvals) === had) return;
+  const why = unlifted ? `${talk.id} is held: ${unlifted}`
+    : onFile(talk) ? `${talk.id} is held: ${fileSaid(talk)}`
+      : handInWhy(talk, a.maker);
+  const row = { order: a.job, matter: talk.id, talk: talk.id,
+    seat: a.maker, why, clock: !unlifted };
+  const rows = order.approvals ?? [];
+  const mine = (r) => r.kind === 'held' && r.matter === talk.id;
+  // one row, saying what holds it now
+  const said = heldRow(row).why;
+  if (rows.some((r) => mine(r) && r.why === said)) return;
+  order.approvals = rows.filter((r) => !mine(r));
+  rowOn(order, row);
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 
@@ -184,7 +195,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   }
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk, unlifted,
-    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
+    line: `${await owedWith(talk, a, say, asked, lines)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line

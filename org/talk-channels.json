@@ -431,7 +431,11 @@
    "answerer": "the specialist, or who must mend the page",
    "confirm": "the opener's own yes on the audit or the mended page",
    "sites": [
+    "tools/lib/contact-ask.mjs",
     "tools/lib/contact-check.mjs",
+    "tools/lib/contact-hard.mjs",
+    "tools/lib/contact-hold.mjs",
+    "tools/lib/contact-ruled.mjs",
     "tools/lib/contact-talk.mjs",
     "tools/talk-probes/contact-check.mjs"
    ]
@@ -1478,12 +1482,14 @@
     "tools/talk-probes/ruled-hand-over.mjs",
     "tools/talk-probes/ruled-ideas.mjs",
     "tools/lib/concept-testkit.mjs",
+    "tools/lib/contact-testkit.mjs",
     "tools/lib/held-loops-testkit.mjs",
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
     "tools/lib/open-talk-testkit.mjs",
     "tools/lib/talk-bar-testkit.mjs",
     "tools/lib/talk-silent-testkit.mjs",
+    "tools/lib/told-testkit.mjs",
     "tools/lib/sector-bar-step-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",

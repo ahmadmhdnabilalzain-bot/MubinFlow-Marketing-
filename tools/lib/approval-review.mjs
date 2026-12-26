@@ -75,7 +75,8 @@ export async function review(run, seat) {
         continue;
       }
       // nothing but ruled matters: the seat's confirmation closes it
-      return { verdict: 'approve', reasons: [same.confirm], ruled: true };
+      return { verdict: 'approve', reasons: [same.confirm], ruled: true,
+        handed: r.handed };
     }
     if (r.verdict !== 'consult') return r;
     if (!await consult(run, seat, r.consult)) return { stuck: true };

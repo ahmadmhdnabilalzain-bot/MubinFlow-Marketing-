@@ -6,18 +6,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { talksOn } from './order-talks.mjs';
+import { modelOf, readRecord } from '../media-review.mjs';
+import { cannotLift } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
-import { makeLeft, makeSpent, remake } from './picture-remake.mjs';
+import { fileGone, makeLeft, makeSpent, remake }
+  from './picture-remake.mjs';
 import { filePhoto, FREES, photoWaits, refusedMatter }
   from './picture-client.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
-import { readRecord } from '../media-review.mjs';
-import { cannotLift } from './may-lift.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
   from './talk-seats.mjs';
-import { talkProblems } from './talks.mjs';
+import { LATER, talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { atHome } from './talk-home.mjs';
@@ -53,6 +54,8 @@ const versionNow = (file, step) => (readOrder(file).records ?? [])
 const ruledAct = (ctx) => onNewWork(() => versionNow(ctx.file, ctx.step),
   async (order) => {
     const now = readOrder(ctx.file);
+    // looked for once more right before the act: held, nothing bought
+    if (fileGone(ctx.file, ctx.step, ctx.made, ctx.jobNumber)) return LATER;
     if (makeLeft(now, ctx.step, ctx.deps)) {
       await remake({ ...ctx, order: now }, [order]);
     } else await filePhoto(ctx);
@@ -77,7 +80,7 @@ export async function reviewTalk(ctx, { version, ok, points, hard }) {
   const refusal = ok ? store.talks.find((t) => t.id === id)?.work?.refusal
     : hard ? 'hard' : 'taste';
   const seats = { ...doorSeats(ask, refusal === 'taste' ? TASTE_RULING
-    : RULING), act: ruledAct(ctx) };
+    : RULING), act: ruledAct(ctx), pinned: true };
   const spec = { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
     about: open ? undefined : said, fact: filedAs(version, drawn),
@@ -88,12 +91,14 @@ export async function reviewTalk(ctx, { version, ok, points, hard }) {
       : { settled: ok, words: said }),
     again: laterAnswer(version, drawn), ...seats,
     ...(refusal && { work: () => ({ refusal }) }) };
-  const talk = await settleSoFar(store.talks, spec);
+  let talk = await settleSoFar(store.talks, spec);
   // the new picture is spent: the manager above both rules on it now
-  if (ok || talk?.ruler || !makeSpent(readOrder(file), step)) {
-    return talk;
+  if (!ok && !talk?.ruler && makeSpent(readOrder(file), step)) {
+    talk = await settleSoFar(store.talks, { ...spec, spent: true });
   }
-  return settleSoFar(store.talks, { ...spec, spent: true });
+  // a ruled picture that is no longer the one ruled on gets its row
+  if (talk?.ruler) fileGone(file, step, made, ctx.jobNumber);
+  return talk;
 }
 
 /** The client's photo arriving frees a held step: a ruling still waiting
@@ -141,16 +146,17 @@ export async function holdPicture(ctx, talk, said) {
 export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
+  // what a ruling cannot lift is said first, on the held row
+  const hard = talk.stands === true
+    ? cannotLift(readRecord(r.out)?.findings) : '';
+  if (hard) return holdPicture({ file, step, jobNumber, deps }, talk, hard);
   if (talk.stands !== true) {
     return holdPicture({ file, step, jobNumber, deps }, talk,
       `the picture is refused and no new one is left to buy: ${ruling.text}`);
   }
-  const hard = cannotLift(readRecord(r.out)?.findings);
-  if (hard) return held(step, hard);
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);
   stampTalk(out, talk);
-  const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
-  return sign(made, { model, reviewFile: out });
+  return sign(made, { model: modelOf(r.text), reviewFile: out });
 }

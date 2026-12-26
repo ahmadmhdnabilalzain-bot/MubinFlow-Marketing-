@@ -1,6 +1,7 @@
 // Runs the real judge of a made picture step (picture-judge): refused,
 // made again by the real remake road, read again by the director. The
 // seats are stand-ins; the flow is a small one with the real step gate.
+import { FOUND } from '../lib/refused-testkit.mjs';
 import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
@@ -52,7 +53,7 @@ async function run(passes, t = setUp()) {
       readings += 1;
       const version = /^Version: (\w+)$/m.exec(task)[1];
       text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
-        + `\nVersion: ${version}\n- the light is flat`;
+        + `\nVersion: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('The manager ruled that the picture')) {
       text = 'I will compose the step from the brand.';
     } else if (task.startsWith('Rule on this talk')) {

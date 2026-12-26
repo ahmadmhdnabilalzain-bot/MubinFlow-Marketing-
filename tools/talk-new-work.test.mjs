@@ -1,6 +1,7 @@
 // A ruling that does not let the work stand is acted on by new work only
 // (lib/talk-ruling.mjs, onNewWork): a refused rewrite holds the talk, is
 // tried once more by a later run and is then not bought again.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -27,7 +28,7 @@ test('new work carries the ruling out; code states only that fact',
   async () => {
     const w = world((x) => { x.page = 'by 6'; });
     await w.run();
-    assert.deepEqual(w.asked, ['Say the hour.']);
+    assert.deepEqual(w.asked.map(wordsOf), ['Say the hour.']);
     assert.deepEqual(talkProblems(w.talks), []);
     const last = w.talks[0].turns.at(-1);
     assert.deepEqual([last.kind, last.text],

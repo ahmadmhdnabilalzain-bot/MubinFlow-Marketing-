@@ -29,7 +29,7 @@ export default async function probe() {
   // of the document changes it
   let doc = 'the first draft';
   const write = counted(async (_who, why) => (why.length
-    ? 'the draft, reworked' : 'the first draft'));
+    ? `the draft, reworked: ${why.join(' ')}` : 'the first draft'));
   await write('copywriter', []);
   const never = [];
   const over = (says) => run({ talks: never, work: () => doc,

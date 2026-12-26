@@ -7,7 +7,8 @@ import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
-import { goesOn, ruledText } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
+import { goesOn } from './talk-state.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { handed, markRuled, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
@@ -240,7 +241,7 @@ export function owedRuling(order, kind) {
     && t.to === MAKER && t.id.startsWith(`${kind}/`) && t.stands === false)
     .map((t) => {
       const at = t.turns.findLastIndex((x) => x.kind === 'ruling');
-      return ruledText(t) + t.turns.slice(at + 1).filter((x) => x.released)
+      return orderText(t) + t.turns.slice(at + 1).filter((x) => x.released)
         .map((x) => ` ${x.by}, releasing the hold: ${x.text}`).join('');
     }).join('\n');
 }

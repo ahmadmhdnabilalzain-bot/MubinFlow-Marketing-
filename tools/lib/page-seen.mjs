@@ -1,0 +1,226 @@
+// What a visitor can see of a built folder, asked of the pages themselves:
+// each page is opened in the browser at a laptop's and a phone's width,
+// motion off and fonts loaded, and its words, form fields, link targets,
+// films and picture are taken, and a picture of each thing a pointer, a
+// key or an opening brings up. Twice: a build whose two takes differ, or a
+// page that will not open, "cannot say". Only the same files are
+// "unchanged"; files that differ with nothing seen to differ are "cannot
+// say" as well.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileFor, serve } from './site-qa-serve.mjs';
+import { readPage } from './page-seen-read.mjs';
+import { statesOf } from './page-seen-states.mjs';
+
+const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
+export const SIZES = [{ width: 1440, height: 900 },
+  { width: 390, height: 844 }];
+const DAY = new Date('2026-01-01T08:00:00Z');
+// and letters placed one by one, so an invisible mark between two of them
+// does not move the next by a part of a pixel
+const STILL = '*,*::before,*::after{animation:none!important;'
+  + 'transition:none!important;caret-color:transparent!important;'
+  + 'font-kerning:none!important;font-variant-ligatures:none!important;'
+  + 'text-rendering:geometricprecision!important}';
+// the same numbers on every take, so a shuffled list is not a change
+const DICE = () => {
+  let s = 7;
+  Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;
+};
+
+const pagesIn = (dir) => fs.readdirSync(dir, { recursive: true })
+  .map((f) => String(f).split(path.sep).join('/'))
+  .filter((f) => /\.html?$/i.test(f)).sort();
+
+// files a computer leaves behind, which no visitor is given
+const JUNK = /(^|\/)(\.DS_Store|Thumbs\.db)$/;
+/** One print of every file a visitor can be given. */
+const filesOf = (dir) => sha(JSON.stringify(fs.readdirSync(dir,
+  { recursive: true }).map((f) => String(f).split(path.sep).join('/'))
+  .filter((f) => !JUNK.test(f) && fs.statSync(path.join(dir, f)).isFile())
+  .sort().map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])));
+
+/** A page of this build alone: nothing from elsewhere is fetched, and
+ * what it asked for is part of what it is. */
+async function opened(browser, origin, size, asked) {
+  const context = await browser.newContext({ viewport: size,
+    reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(origin) || url.startsWith('data:')) {
+      return route.continue();
+    }
+    asked.add(url);
+    return route.abort();
+  });
+  await context.addInitScript(DICE);
+  const page = await context.newPage();
+  const busy = new Set();
+  page.on('request', (r) => busy.add(r));
+  for (const end of ['requestfinished', 'requestfailed']) {
+    page.on(end, (r) => busy.delete(r));
+  }
+  // stopped: time moves only by the steps taken here, never by how long
+  // the machine took
+  await page.clock.install({ time: new Date(DAY - 1000) });
+  await page.clock.pauseAt(DAY);
+  return { context, page, busy };
+}
+
+/** Waits for what the page is still loading, then has the browser draw
+ * twice, which is when it tells the page what scrolled and came in view. */
+async function quiet({ page, busy }) {
+  const draw = () => page.screenshot({ clip: { x: 0, y: 0, width: 1,
+    height: 1 } });
+  for (let n = 0; n < 100; n += 1) {
+    await draw();
+    await draw();
+    if (!busy.size) return;
+    await page.waitForTimeout(60);
+  }
+}
+
+/** The browser tells the page of a scroll in its own time, so that is
+ * given before the clock is moved. */
+async function scrolled(at, to, ms) {
+  await at.page.evaluate((y) => window.scrollTo(0, y), to);
+  await quiet(at);
+  await at.page.clock.runFor(ms);
+}
+
+/** The picture is taken at the same moment of the page's own time, mid
+ * frame, whatever its clock drifted by on a busy machine. */
+async function atRest(at) {
+  const { page } = at;
+  await quiet(at);
+  const now = await page.evaluate(() => performance.now());
+  const end = Math.ceil((now + 625) / 4000) * 4000 + 8;
+  await page.clock.runFor(Math.round(end - now));
+}
+
+/** Every part scrolled past, so what appears on scroll has appeared. */
+async function settled(at) {
+  const { page } = at;
+  await page.addStyleTag({ content: STILL });
+  // every picture now, not when the machine happens to come to it
+  await page.evaluate(() => {
+    for (const i of document.images) i.loading = 'eager';
+  });
+  await quiet(at);
+  const height = () => page.evaluate(() =>
+    document.documentElement.scrollHeight);
+  const step = page.viewportSize().height;
+  for (let y = 0; y < Math.min(await height(), 40000); y += step) {
+    await scrolled(at, y, 250);
+  }
+  await scrolled(at, 0, 2000);
+  await page.evaluate(async () => {
+    for (const v of document.querySelectorAll('video')) {
+      v.pause();
+      v.currentTime = 0;
+    }
+    await Promise.all([...document.images].map((i) => i.decode()
+      .catch(() => {})));
+    await document.fonts.ready;
+  });
+  await atRest(at);
+}
+
+async function take({ browser, site, dir, shots }, name, size) {
+  const asked = new Set();
+  const at = await opened(browser, site.origin, size, asked);
+  const { context, page } = at;
+  try {
+    const url = `${site.origin}/${encodeURI(name)}`;
+    const got = await page.goto(url, { waitUntil: 'load' });
+    if (got?.status() !== 200) throw new Error(`${name} did not open`);
+    await settled(at);
+    const read = await page.evaluate(readPage);
+    const films = read.films.map((u) => {
+      if (!u.startsWith(site.origin)) return u;
+      const f = fileFor(dir, new URL(u).pathname);
+      return f ? sha(fs.readFileSync(f)) : u.slice(site.origin.length);
+    });
+    const shot = path.join(shots,
+      `${name.replaceAll('/', '_')}-${size.width}.png`);
+    const rest = sha(await page.screenshot({ fullPage: true,
+      animations: 'disabled', path: shot }));
+    const states = await statesOf({ page, quiet: () => quiet(at) },
+      (n) => shot.replace(/png$/, `state${n}.png`));
+    const shown = [...new Set(states.found.map((x) => x.hash))].sort();
+    return { words: sha(JSON.stringify([read.words, films, [...asked]
+      .sort()])), picture: sha(JSON.stringify([rest, ...shown])), shot,
+    states: states.found, unshown: [...read.unshown,
+      ...(states.over ? ['some parts that open or react'] : [])] };
+  } finally { await context.close(); }
+}
+
+/** One take of every page at every width: { "page@width": … }. */
+async function takeAll(at, pages) {
+  const out = {};
+  for (const name of pages) {
+    for (const size of SIZES) {
+      out[`${name}@${size.width}`] = await take(at, name, size);
+    }
+  }
+  return out;
+}
+
+const marks = (all) => Object.entries(all)
+  .map(([k, v]) => [k, v.words, v.picture]);
+
+/** { mark, files, views, unshown } of the folder: the mark of what shows,
+ * the print of what is served, and each view's pictures on disk. `unshown`
+ * names what no picture holds, for the judge. { cannot: why } where no
+ * honest answer can be given. */
+export async function seenOf(dir) {
+  if (!fs.existsSync(dir)) return { cannot: 'the build is not on disk' };
+  const root = path.resolve(dir);
+  const pages = pagesIn(root);
+  if (!pages.length) return { cannot: 'the build holds no page' };
+  const site = await serve(root);
+  let browser;
+  try {
+    const { chromium } = await import('playwright');
+    browser = await chromium.launch();
+    const at = () => ({ browser, site, dir: root,
+      shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
+    const one = await takeAll(at(), pages);
+    const two = await takeAll(at(), pages);
+    const moved = Object.keys(one).find((k) => one[k].words
+      !== two[k].words || one[k].picture !== two[k].picture);
+    if (moved) {
+      return { cannot: `two takes of the same build differ: ${moved}` };
+    }
+    const unshown = [...new Set(Object.values(one)
+      .flatMap((v) => v.unshown))].sort();
+    return { mark: sha(JSON.stringify(marks(one))), files: filesOf(root),
+      views: one, unshown };
+  } catch (e) {
+    return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
+  } finally {
+    await browser?.close();
+    await site.close();
+  }
+}
+
+/** 'unchanged' (the same files), 'changed' (something seen differs) or
+ * 'cannot' (no honest answer), from one build's look to the other's. */
+export function seenVerdict(was, now) {
+  if (was.cannot || now.cannot) return 'cannot';
+  if (was.files === now.files) return 'unchanged';
+  return was.mark === now.mark ? 'cannot' : 'changed';
+}
+
+/** The views added, removed and changed from one build to the other. */
+export function seenDiff(was, now) {
+  const [a, b] = [was.views, now.views];
+  const differs = (k) => [a[k].words !== b[k].words && 'words',
+    a[k].picture !== b[k].picture && 'picture'].filter(Boolean);
+  return { added: Object.keys(b).filter((k) => !(k in a)),
+    removed: Object.keys(a).filter((k) => !(k in b)),
+    changed: Object.keys(b).filter((k) => k in a && differs(k).length)
+      .map((k) => `${k} (${differs(k).join(' and ')})`) };
+}

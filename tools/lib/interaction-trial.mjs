@@ -15,7 +15,8 @@ import { PASS } from './interaction-plan.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
-import { askerNo, goesOn } from './talk-state.mjs';
+import { askerNo, goesOn, ruledText } from './talk-state.mjs';
+import { withRefused } from './ruled-order.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
@@ -137,10 +138,12 @@ const newPage = (dir, file, judge) => Object.assign(async (order, t) => {
 }, { counted: true });
 
 /** What the next build is told while the ruling waits for its page: the
- * ruling, and what the director said of a page made on it. */
-const waits = (t) => `interaction: the ruling stops the trial until a new `
-  + `page meets it: ${[t.turns.findLast((x) => x.kind === 'ruling'),
-    ...t.turns.filter((x) => askerNo(t, x))].map((x) => x.text).join('\n')}`;
+ * rulings, what the director said of a page made on them, and the page. */
+const waits = (t, file) => `interaction: the ruling stops the trial until `
+  + `a new page meets it: ${withRefused([ruledText(t),
+    ...t.turns.filter((x) => askerNo(t, x)).map((x) => x.text)].join('\n'),
+  t, fs.existsSync(file) ? { text: 'The page.', files: [file] }
+    : undefined)}`;
 
 /** No further page is due and none met the ruling: the trial's own row, on
  * the order and its file. An unconfirmed ruling's row is the door's. */
@@ -224,7 +227,7 @@ export function trialOf(ctx, deps, plan) {
     }
     if (ruledStop(talk)) {
       // a held talk has the door's row
-      return (judged = [held(talk) ? TEAM : waits(talk)]);
+      return (judged = [held(talk) ? TEAM : waits(talk, file)]);
     }
     holdFor(ctx, talk);
     judged = talk.state === 'confirmed' ? []
@@ -253,7 +256,7 @@ export function trialOf(ctx, deps, plan) {
       const { talks } = talksAt(path.join(folder(file), 'talks.json'));
       const t = latestTalk(talks, base);
       if (!t || !ruledStop(t) || t.acted) return { note: '' };
-      return held(t) ? { stop: TEAM } : { note: `\n\n${waits(t)}` };
+      return held(t) ? { stop: TEAM } : { note: `\n\n${waits(t, file)}` };
     },
     talks: () => kept?.talks ?? [],
     said: (fault) => judged.includes(fault),

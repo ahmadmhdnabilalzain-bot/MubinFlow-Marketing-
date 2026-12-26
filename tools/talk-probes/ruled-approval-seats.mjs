@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { decideOnOrder } from '../lib/approval-gate.mjs';
 import { counted } from './calls.mjs';
-import { matrix } from './approval-kit.mjs';
+import { matrix, standMaker } from './approval-kit.mjs';
 import fs from 'node:fs';
 import { reading, SAME, step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -53,6 +53,7 @@ export default async function probe() {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'seats-')),
     'order.json');
   fs.writeFileSync(file, '{"jobNumber":"J1"}');
+  const maker = standMaker();
   const decide = async () => {
     const order = { ...JSON.parse(fs.readFileSync(file, 'utf8')), talks };
     const save = () => fs.writeFileSync(file, JSON.stringify(order));
@@ -62,7 +63,8 @@ export default async function probe() {
           // a stand-in picture: a visual piece's seats must see one
           look: async () => [{ name: 'page.png', type: 'image/png',
             bytes: Buffer.from('png') }] }),
-        rework: async () => {} });
+        // the document as it stands, as approve-remake.mjs gives it
+        ...maker });
     } finally { save(); }
   };
   await step(decide, heldWords(talks), SAME);

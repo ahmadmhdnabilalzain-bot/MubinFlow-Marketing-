@@ -7,9 +7,13 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack } from './talk-second.mjs';
-import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED, reasked,
-  reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
-import { askerNo, ruledText } from './talk-state.mjs';
+import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, PAID_TRIED,
+  reasked, reopen, silent, silentHeld, spent, TRIED } from './talk-held.mjs';
+import { askerNo } from './talk-state.mjs';
+import { orderOf } from './ruled-order.mjs';
+import { missingFiles } from './work-read.mjs';
+import { changedSays, changedSince, heldOnFile, notRulable, printsOf,
+  releasedSince, rulable } from './work-print.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
@@ -37,13 +41,15 @@ export async function ruling(r, t, spec, at) {
   if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const work = await workNow(spec);
+  // taken before the manager is asked: what they are shown
+  const prints = printsOf(await inHand(spec));
   const reply = await asRuling(() => spec.rule(t), work);
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
   if (v) {
     const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
     return m.ok && v.stands === false
-      ? { ...m, talk: ruledOnWork(m.talk, work) } : m;
+      ? { ...m, talk: { ...ruledOnWork(m.talk, work), prints } } : m;
   }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,
@@ -58,6 +64,11 @@ async function workNow(spec) {
   throw new Error(`talk ${spec.id}: a ruling was asked with no work; give `
     + 'material, or say in it why none exists');
 }
+
+/** The work the maker is to change, where the channel holds one: `refused`
+ * says it where what the manager is shown is not the work itself. */
+const inHand = async (spec) => (spec.refused ? spec.refused()
+  : (await workNow(spec).catch(() => undefined)));
 
 const haveRead = (reply) => {
   const h = haveOf(reply);
@@ -160,13 +171,6 @@ const DIED = 'the run stopped during it';
 const LOST = 'That try brought nothing back.';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
-/** What the maker must do: the ruling, then what the one who asked said
- * of the new work, and what released each hold. */
-const orderOf = (t) => [ruledText(t),
-  ...t.turns.filter((x) => x.released || askerNo(t, x))
-    .map((x) => `${x.by}, ${x.released ? 'releasing the hold'
-      : 'of the new work'}: ${x.text}`)].join('\n');
-
 /** A maker's readable no: an answer, so a try. */
 export class Refused extends Error {}
 
@@ -217,14 +221,16 @@ const unmet = (t, why, at, stays, lost) => {
 async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
   const q = secondAsk(now, await workNow(spec));
+  const prints = printsOf(await inHand(spec));
   const got = await answered(now, spec, q.shown, file, takeBackOf, q.ask);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
       { silent: true });
   }
-  return r.marketingTalkRuledAgain(got.takeBack ? tookBack(now, at()) : now,
-    now.ruler, got.words, at(), got.takeBack);
+  const m = r.marketingTalkRuledAgain(got.takeBack ? tookBack(now, at())
+    : now, now.ruler, got.words, at(), got.takeBack);
+  return m.ok ? { ...m, talk: { ...m.talk, prints } } : m;
 }
 
 /** What stopped each counted try of the ruled work, from the talk's own
@@ -284,7 +290,27 @@ export async function carryOut(r, t, spec, at, file) {
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
-  const order = orderOf(t);
+  // where the make is bought from the ruled file (`pinned`), nothing is
+  // made from another; elsewhere other bytes are the new work, and only a
+  // file nothing can be said of holds
+  const found = changedSince(t.prints);
+  const changed = found && (spec.pinned || !rulable(found)) ? found : null;
+  if (changed && !releasedSince(t)) {
+    return heldOnFile(t, changedSays(changed), at());
+  }
+  // released: the manager is asked anew, once, about the file as it is now
+  if (changed) {
+    return rulable(changed) ? again(r, t, spec, at, file)
+      : heldOnFile(t, notRulable(changed), at());
+  }
+  const work = await inHand(spec);
+  // nor from a name alone
+  const [gone] = missingFiles(work);
+  if (gone) {
+    return heldOnFile(t, changedSays({ name: gone.name ?? gone,
+      how: 'is missing' }), at());
+  }
+  const order = orderOf(t, work);
   const now = act?.counted
     ? noted(t, act.free ? FREE_TRIED : PAID_TRIED, at()) : t;
   if (now !== t) await file(now);

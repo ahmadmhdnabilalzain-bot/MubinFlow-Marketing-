@@ -26,6 +26,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // call (failed or not) is added to the job's usage.jsonl.
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
+import { worded } from './lib/talks.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
 import fs from "node:fs";
 import path from "node:path";
@@ -248,14 +249,29 @@ export const recordPath = (out) => `${out.replace(/\.md$/, '')}.record.json`;
 export const readRecord = (out) => (fs.existsSync(recordPath(out))
   ? JSON.parse(fs.readFileSync(recordPath(out), 'utf8')) : undefined);
 
-/** Writes the review at `out` and, beside it, what its raw answer holds,
- * as data: never read back out of the wrapped text. `tail` follows the
+// what `findingsOf` gives where a review declares none
+const UNDECLARED = findingsOf('')[0].finding;
+
+/** The findings the reviewer itself declared, each with words. */
+export const declared = (findings) => (findings ?? []).filter((f) =>
+  worded(f?.finding) && f.finding !== UNDECLARED);
+
+/** A filed review's text without the footer the code writes. */
+export const bodyOf = (text) => String(text).split('\n\n---\n\n')[0];
+
+/** Writes the record beside the review at `out`. */
+export const writeRecord = (out, record) => writeAtomic(recordPath(out),
+  `${JSON.stringify(record, null, 2)}\n`);
+
+/** Writes the review at `out` and, beside it, its raw answer whole and
+ * what it declares, as data: never read back out of the wrapped text.
+ * `tail` follows the
  * review; gives back the review's text. */
 export function writeReview(out, r, model, usd, sent = [], tail = '') {
   const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
-    ?.toLowerCase() ?? null, points: pointsOf(r.text),
-    findings: findingsOf(r.text) };
-  writeAtomic(recordPath(out), `${JSON.stringify(record, null, 2)}\n`);
+    ?.toLowerCase() ?? null, answer: r.text,
+    points: pointsOf(r.text), findings: findingsOf(r.text) };
+  writeRecord(out, record);
   const text = reviewFile(r, model, usd, sent) + tail;
   fs.writeFileSync(out, text);
   return text;
@@ -271,6 +287,11 @@ export function reviewFile(r, model, usd, sent = []) {
     + `${r.thoughtTokens} thinking\nCost: USD ${usd}\n`;
 }
 
+/** The model of a review file: the footer's line is the last, the body
+ * may say "Model:" itself. */
+export const modelOf = (text) => [...String(text)
+  .matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1];
+
 const JUDGED = ["creative-director"];
 
 /** 4kc: a creative judgement needs a media-review file in its step
@@ -284,8 +305,7 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  // the footer's line is the last: the body may say "Model:" itself
-  const by = [...text.matchAll(/^Model: (\S+)\s*$/gm)].at(-1)?.[1] ?? '';
+  const by = modelOf(text) ?? '';
   const holds = by !== '' && seatRecordHolds(by, 'creative-director',
     REVIEW_MODEL);
   if (!holds || !/^Cost: USD /m.test(text)) {
