@@ -61,8 +61,9 @@ async function talking() {
   })();
   const walk = () => serviceHost(h, BUILD_DONE).walk({ client: CLIENT,
     period: "2027-01-16-1d", owner: "t", parallel: 1, maxRuns: 10 });
+  const wake = () => serviceHost(h, BUILD_DONE).wakeTalks!(CLIENT);
   const end = async () => { stop.abort(); await loop; await h.close(); };
-  return { ...w, walk, end };
+  return { ...w, walk, wake, end };
 }
 
 async function consults(h: Awaited<ReturnType<typeof world>>["h"]) {
@@ -75,7 +76,7 @@ async function consults(h: Awaited<ReturnType<typeof world>>["h"]) {
 describe("a seat that stays silent on its talk", () => {
   it("is asked afresh each turn, then the task waits", async () => {
     asked = 0;
-    const { h, clock, walk, end } = await talking();
+    const { h, clock, walk, wake, end } = await talking();
     for (let i = 0; i < TURNS + 3; i++) {
       await walk();
       clock.add(3_600_000);
@@ -83,10 +84,14 @@ describe("a seat that stays silent on its talk", () => {
     expect(await consults(h)).toEqual([["blocked", "consult"]]);
     expect(asked).toBe(TURNS);
     // and it never ends dead: the account manager has its one row
+    const before = asked;
     for (let i = 0; i < 8; i++) {
       clock.add(86_400_000);
+      await wake();
       await walk();
     }
+    // the timer did come back to the silent seat
+    expect(asked).toBeGreaterThan(before);
     const rows = await h.ports.store.list(CLIENT, "alarm",
       (a) => a.subject.startsWith("talk "));
     expect(rows.ok && rows.records.map((a) => a.record.owner))
