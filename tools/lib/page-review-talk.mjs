@@ -7,7 +7,6 @@ import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
-import { buildOf } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
@@ -40,6 +39,40 @@ export function pageHeld(file, jobNumber) {
     fileHeld(file, { order: jobNumber, matter: t.id, seat: MAKER,
       why: `the page is held: ${t.ruler} ruled it does not stand` });
   }
+}
+
+const BUILDS = /\[build [^\]]+\]/g;
+
+/** The mark of one built folder in a talk: its content, hashed the one
+ * way the build review hashes it (build-hash.ts). */
+async function buildMark(order, file) {
+  const { buildHash } = await import(new URL(
+    '../../packages/host-prod/src/build-hash.ts', import.meta.url).href);
+  const { rec } = buildRecordOf(order);
+  const dir = path.resolve(path.dirname(file), rec.buildDir);
+  return `[build sha256:${buildHash(dir)}]`;
+}
+
+/** The builds judged before a ruling that says "does not stand". */
+const ruledAgainst = (order) => new Set(pageTalks(order)
+  .filter((t) => t.stands === false)
+  .flatMap((t) => t.turns.slice(0, t.turns.findLastIndex(
+    (x) => x.kind === 'ruling')))
+  .flatMap((x) => x.text.match(BUILDS) ?? []));
+
+/** A new build record with files already ruled against: its row, which
+ * tells the Account Manager, and why it is held; else null. No later
+ * change in between makes these files new. */
+export async function pageUnchanged({ file, jobNumber }) {
+  const order = readOrder(file);
+  const against = ruledAgainst(order);
+  if (!against.size || !against.has(await buildMark(order, file))) return null;
+  const talk = pageTalks(order).findLast((t) => t.stands === false);
+  const why = `the pages have not changed since ${talk.ruler} ruled they `
+    + 'do not stand';
+  fileHeld(file, { order: jobNumber, matter: talk.id, seat: MAKER,
+    why: `the page is held: ${why}` });
+  return why;
 }
 
 /** A page ruled on and not confirmed by both: the missing yes is asked in
@@ -80,7 +113,7 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
   const passed = () => rowGone(file, `page-review:${jobNumber}:`);
   if (at < 0 && seen.outcome === 'pass') return passed();
   // the built files, so the same files built again are no new build
-  const stamp = `[build ${buildOf(order, file).sha256}]`;
+  const stamp = await buildMark(order, file);
   const id = at >= 0 ? talks[at].id
     : `page-review:${jobNumber}:${pageTalks(order).length + 1}`;
   const said = saying(ask);

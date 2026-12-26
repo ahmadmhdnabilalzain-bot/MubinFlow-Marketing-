@@ -18,8 +18,8 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
-import { pageTalk, pageTalkProblems, pageUnended, waitingReview }
-  from './page-review-talk.mjs';
+import { pageTalk, pageTalkProblems, pageUnchanged, pageUnended,
+  waitingReview } from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -143,6 +143,11 @@ export async function pageReviewStep(ctx) {
   if (!pageReviewDue(order)) return { ok: true };
   let seen = waitingReview(order, buildRecordOf(order).stamp);
   if (!seen) {
+    const same = await pageUnchanged(ctx);
+    if (same) {
+      return { ok: false, code: 'failed', told: true,
+        message: `page review: held: ${same}` };
+    }
     const made = await review(ctx, order);
     if (made.wait) return made.wait;
     seen = made.seen;
