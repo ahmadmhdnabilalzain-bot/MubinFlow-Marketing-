@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T18:37Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T19:00Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,31 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 18:37Z, branches claude/w-. YES / NO = a reader's word on that head;
+Rows, 19:00Z, branches claude/w-. YES / NO = a reader's word on that head;
 every NO is with its author. Rulings: 2026-12-26-rulings.md, then -b.md.
-- YES: hand-over 463de4ac, take-back full-talks-c 79f7f6b6 (both final);
-  lock one-lock 32b53681 (last hash to come); contact-check 4b7a7fc7 (one
-  small mend to come); app-paid-once 8269ffad; app-clock-engine 917ade15.
-- core: closed-loop c025da83: joining 79f7f6b6, then 463de4ac; then the
-  door on its YES, the lock, talks-d and the rest as in the last words.
-- door: talks-i3 250b4951: full set runs, then the 58-kinds reader.
-- strict-verdicts: module 895aba85 at the 58-kinds reader; then the 34
-  kinds where no change was proven to start (work-returned 052d3802).
-- builds reader: no-paid-repeat d96ab4be; first client-yes-b (f320996c or
-  newer; never w-client-yes) when its hash comes.
-- tools reader: previews talks-release 1b9bf352, outcomes 2c5751af, lock;
-  whole-order probe. Reader 2: paid-collected b7d14f08, then talks-copy.
-- app reader: talks-k 7415c06a, talk-ids e712ae78, wish-talk 0b3a3133,
-  chat-reply ce031b53; support-person and app-clock-b: hashes to come.
-- mending: failed-reads 13577b88, open-sweep cb77a9b2, failed-reads-app
-  1b80f056, told-walk 3381d78a, talks-copy 27eebb4d, may-lift b269ebd3.
-- builds talks-d 879a4b2e takes 79f7f6b6 and 32b53681. step1-ruled
-  ca8d87ba merges work-returned after its YES.
-- app: w-app-core-join 629a22c2 takes 917ade15; its e2e must be 23/23
-  (main is; old app branches lack up to 115 commits of main).
-- Void: 6e5da063, 73c30b2b, w-held-answers. Nine test files unsaved in
-  q1oYhPWu9C1qiboFwj until the owner allows a push.
-- Machines: about 30 run at once is the limit; close what is done first.
+- core: closed-loop cb65d7da holds take-back and hand-over; its tests run.
+  No further join until the tools reader has explained one race.
+- YES: strict module 895aba85; lock one-lock 32b53681 (never 1d7890cc);
+  talk-ids f7ad6956; app-clock-engine 917ade15; outcomes d66b599b;
+  failed-reads 2cff940b (last f7173204); previews 1b9bf352.
+- door: talks-i3 7c29a454 at the 58-kinds reader for its last point; the
+  join is prepared as claude/w-talks-i3-join.
+- app: app-core-join 744cb6db holds the engine; worker and e2e runs go.
+  Then paid-once e9398c0a, talk-ids, app-clock-b, the rest on their YES.
+- app reader: app-paid-once e9398c0a, app-clock-b c06d987d. Mending:
+  talks-k a38a2d20, wish-talk d24d8321, chat-reply a6552022, support-person,
+  failed-reads-app 1b80f056.
+- builds reader: no-paid-repeat 7d520ad2; next step1-ruled ca8d87ba,
+  told-walk 87340d03, client-yes-b efb2848d (never w-client-yes).
+- tools reader: the race, then failed-reads, open-sweep a3db7ff7, lock.
+  Reader 2: paid-collected db9a85e1, then talks-copy 7ee705cf.
+- mending: may-lift 50394a64, contact-check 1ac53fa6, strict callers
+  7d3ae3c0, work-returned 052d3802, one-lock; talks-release 23613b09 runs.
+- builds talks-d 35614999 holds core; its wide run goes.
+- Void: 6e5da063, 73c30b2b, 531967a1, w-held-answers. Nine test files
+  unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
+- Machines: about 30 at once. A stop sent to a worker halts it wholly:
+  follow it with a word that its task goes on.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
