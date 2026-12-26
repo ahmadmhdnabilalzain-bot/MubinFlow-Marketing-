@@ -83,6 +83,10 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
   /** The window the client was told of this preview (promise.ts). */
   told?: number | null; from?: string | undefined;
+  /** The piece as it was before the change now asked for. */
+  before?: PieceState;
+  /** The act that asked for that change. */
+  asked?: string;
   approvedBy?: "client" | "silence"; revised: number;
   /** When it was approved, by either. */
   approvedAt?: string;

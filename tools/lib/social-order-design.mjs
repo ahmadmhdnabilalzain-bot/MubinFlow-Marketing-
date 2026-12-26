@@ -77,7 +77,7 @@ export async function designReasons(w, { proof, brand, business, trial,
  * the loop's fal door (a test). `skip(i)`: no frame for that post yet.
  * `first` is the set's first frame where it was made before: the others
  * are edited from it. Returns { index: { bytes, standIn } }. */
-export async function peopleFrames({ ws, business, order, job, dir, door,
+async function framesOf({ ws, business, order, job, dir, door,
   ratio = '4:5', skip = () => false, first }) {
   // a video is its script until approved: no frame is made for it
   const idx = ws.map((w, i) => w.design?.people && w.kind !== 'reel'
@@ -91,6 +91,11 @@ export async function peopleFrames({ ws, business, order, job, dir, door,
   // the written fields of the post's own person go to the casting
   const written = ws[idx[0]].design.people;
   const doors = door ?? falDoor({ job, dir });
+  // the set's one person, on file from the first frame made of it
+  const onFile = path.join(dir, `set-person-${order}.png`);
+  if (!doors.person && fs.existsSync(onFile)) {
+    first = { bytes: fs.readFileSync(onFile), standIn: false };
+  }
   const set = await makePeopleSet({ character: { ...c.character,
     ...(written.sex ? written : {}) }, ratio,
     // a first frame already in hand is not bought again
@@ -99,9 +104,23 @@ export async function peopleFrames({ ws, business, order, job, dir, door,
     ...doors, ...(first && { make: async () => first }) });
   if (!set.ok) throw new Error(set.why);
   const frames = set.frames.slice(first ? 1 : 0);
+  if (!doors.person && !first && !frames[0].standIn) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(onFile, frames[0].bytes);
+  }
   return Object.fromEntries(want.map((i, k) => [i, { bytes:
     frames[k].bytes, standIn: frames[k].standIn,
     character: set.character.id, why: frames[k].why }]));
+}
+
+// one set at a time: two late pieces make its person once
+const turns = new Map();
+export function peopleFrames(i) {
+  const key = `${i.dir} ${i.order}`;
+  const run = (turns.get(key) ?? Promise.resolve())
+    .catch(() => {}).then(() => framesOf(i));
+  turns.set(key, run);
+  return run.finally(() => { if (turns.get(key) === run) turns.delete(key); });
 }
 
 /** A post's finished files: designed (through `draw`), or the plain

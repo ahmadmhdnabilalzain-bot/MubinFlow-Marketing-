@@ -10,7 +10,9 @@ import {
 } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
 import { closeRows, stopAsked, stoppedSince } from "./order-held";
-import { heldAnswered, raiseHeld } from "./social-order-held";
+import {
+  endChange, endedByStop, heldAnswered, raiseHeld,
+} from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
 import {
@@ -225,7 +227,9 @@ export async function releaseHeld(c: Ctx) {
       && p.check !== "unprepared";
     if (!held) continue;
     const talk = p.talkHeld !== undefined;
-    if (talk && !await heldAnswered(c, p, () => save(c))) continue;
+    const waits = talk && !await heldAnswered(c, p, () => save(c));
+    if (await endedByStop(c, p)) continue;
+    if (waits) continue;
     if (!talk && p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS) continue;
     await rejudge(c, p);
@@ -242,12 +246,17 @@ async function stoppedBeforePass(c: Ctx, p: PieceState,
   const rec = { held: p.talkHeld };
   if (await stoppedSince(c.e, c.client, rec, c.at,
     async (said) => c.p.release?.(c.client, c.order, said))) {
+    if (p.before) {
+      await endChange(c, p);
+      return true;
+    }
     Object.assign(p, made, { check: "returned", talkHeld: rec.held,
       reasons: ["stopped by our team"], checkedAt: c.at });
     return true;
   }
   await closeRows(c.e, c.client, p.talkHeld, "the piece passed", c.at);
   delete p.talkHeld;
+  delete p.before;
   return false;
 }
 

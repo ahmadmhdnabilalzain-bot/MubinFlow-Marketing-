@@ -14,7 +14,7 @@ import {
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
 import { closeRows } from "./order-held";
-import { heldAnswered, raiseHeld } from "./social-order-held";
+import { endedByStop, heldAnswered, raiseHeld } from "./social-order-held";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
@@ -76,7 +76,8 @@ async function takeAct(c: Ctx, a: ClientAct) {
   } else if (p && a.kind === "comment") {
     const d = freeChange(c.rec.pieces, p, a.text);
     if (d.ok) {
-      p.status = "revising"; p.request = a.text;
+      p.before = structuredClone(p);
+      p.status = "revising"; p.request = a.text; p.asked = a.id;
       const n = roundsOf(p.revised);
       await tell(c, `${p.id}/revising${n > 0 ? `-${n + 1}` : ""}`, "stage",
         socialLine("revising", slots(p)));
@@ -129,6 +130,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
   if (!("piece" in v)) throw new Error(`the change to ${p.id} did not `
     + `pass our own review: ${v.reasons.join("; ")}`);
   delete p.left;
+  delete p.before;
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
     revised: roundsOf(p.revised) + 1 });
   keepStory(c.rec, p);
@@ -139,9 +141,13 @@ async function reviseOne(c: Ctx, p: PieceState) {
  * failure is tried again after a wait, and the third tells the client. */
 async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
-    if (p.talkHeld && !await heldAnswered(c, p, () => save(c))) continue;
+    const waits = p.talkHeld !== undefined
+      && !await heldAnswered(c, p, () => save(c));
+    if (await endedByStop(c, p)) continue;
+    if (waits) continue;
     await save(c);
-    const ran = await runSlot(c.e, c.row, c.client, `${c.order}:revise`,
+    const ran = await runSlot(c.e, c.row, c.client,
+      `${c.order}:revise:${p.asked ?? ""}`,
       `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,
       c.zone, async () => {
         const held = await reviseOne(c, p);

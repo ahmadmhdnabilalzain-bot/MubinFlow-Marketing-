@@ -9,6 +9,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
+import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
 
@@ -96,6 +97,7 @@ export function paidOnce(d, dir, id = 'film') {
         memo.asked(args.shot, key, words);
       }
       if (had) return had;
+      if (await stoppedNow()) throw new Error(STOPPED);
       // the same shot, whatever its words: they are rewritten on a retry
       const ask = asking(path.join(dir, 'paid'), sha(JSON.stringify(
         [id, name, args.shot ?? '', args.model ?? ''])));
@@ -121,7 +123,9 @@ export function paidOnce(d, dir, id = 'film') {
         return got;
       } catch (e) {
         // a lost answer is looked up, not bought again
-        if (openCall(e)) ask.unsent(); else ask.failed(e);
+        if (openCall(e) || String(e?.message).includes(STOPPED)) {
+          ask.unsent();
+        } else ask.failed(e);
         throw e;
       }
     }]);

@@ -1,9 +1,10 @@
 // A social piece held on a talk goes the way every held step goes
 // (order-held.ts): a row, one alarm, and the answer to it, or the clock
 // for a silent talk, carried to the talk.
-import { carried, holdRun } from "./order-held";
+import { carried, closeRows, holdRun } from "./order-held";
 import type { OrderRecord } from "./order-kind";
-import type { Ctx } from "./social-order-ctx";
+import { save, tell, type Ctx } from "./social-order-ctx";
+import { socialLine } from "./social-order-lines";
 import type { PieceState } from "./social-order-types";
 import type { HeldRow } from "./types";
 
@@ -33,4 +34,24 @@ export async function heldAnswered(c: Ctx, p: Held,
       else delete p.talkHeld;
       await keep();
     });
+}
+
+/** A stop on a client's change ends the change: the piece is what it was
+ * and can be approved, no round is spent, and the client is told. */
+export async function endChange(c: Ctx, p: PieceState) {
+  const before = p.before!;
+  await closeRows(c.e, c.client, p.talkHeld ?? [], "stopped", c.at);
+  for (const k of Object.keys(p)) delete p[k as keyof PieceState];
+  // the client's time to answer starts again with what they are told
+  Object.assign(p, before, { shownAt: c.at, reminded: false });
+  await save(c);
+  await tell(c, `${p.id}/not-changed/${c.at}`, "stage",
+    socialLine("not-changed"));
+}
+
+/** Ends a held change that a person has stopped. */
+export async function endedByStop(c: Ctx, p: PieceState): Promise<boolean> {
+  if (!p.before || !p.talkHeld?.some((h) => h.stopped)) return false;
+  await endChange(c, p);
+  return true;
 }

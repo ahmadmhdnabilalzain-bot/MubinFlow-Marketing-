@@ -8,6 +8,7 @@ import { peopleFrames } from './social-order-design.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
+import { STOPPED, withStopLook } from './stop-look.mjs';
 
 export function makingDoors(k) {
   const {
@@ -57,7 +58,7 @@ export function makingDoors(k) {
       business: (await briefOf(c, o)).business,
       dir: jobDir(jobsRoot, jobOf(o)), door: peopleDoor }))[at];
   };
-  const late = async (c, o, p, stopped) => {
+  const lateMake = async (c, o, p, stopped) => {
     // the last look before anything is sent to be paid for
     if (await stopped?.()) return null;
     const w = written(c, o, p.id);
@@ -66,9 +67,17 @@ export function makingDoors(k) {
       return { ...p, ...await scriptPiece(c, o, p.id,
         { ...w, unmade: undefined }, keep) };
     }
-    return { ...p, ...await make(c, o, w, p.id,
-      await latePerson(c, o, p.id), picture) };
+    const made = await make(c, o, w, p.id,
+      await latePerson(c, o, p.id), picture);
+    // a stop said meanwhile: what was made is kept, and goes nowhere
+    return await stopped?.() ? null : { ...p, ...made };
   };
+  // every paid send under this looks for the stop itself
+  const late = (c, o, p, stopped) => withStopLook(stopped,
+    () => lateMake(c, o, p, stopped)).catch((e) => {
+    if (String(e?.message).includes(STOPPED)) return null;
+    throw e;
+  });
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
     keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
