@@ -7,8 +7,8 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed }
   from './talk-second.mjs';
-import { FREE_TRIED, held, isTry, reasked, reopen, silent, silentHeld,
-  spent, TRIED } from './talk-held.mjs';
+import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
+  silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -18,7 +18,7 @@ import { haveOf, LATER, ruleOf, words } from './talks.mjs';
 export { ASKINGS, askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
   from './talk-against.mjs';
-export { held, reasked, reopen, silent, silentHeld };
+export { held, makerOwes, reasked, reopen, silent, silentHeld };
 export { PERSON_ASKS } from './talk-manager.mjs';
 
 /** The manager's ruling, asked once more where it does not say whether
@@ -152,7 +152,6 @@ export async function confirmHad(r, t, spec, at, file) {
 }
 
 const APPLIED = 'New work came on the ruling.';
-const NOTHING_NEW = 'No new work came on the ruling.';
 const DIED = 'the run stopped during it';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
@@ -163,10 +162,15 @@ const orderOf = (t) => [ruledText(t),
     .map((x) => `${x.by}, ${x.released ? 'releasing the hold'
       : 'of the new work'}: ${x.text}`)].join('\n');
 
+/** A maker's readable no: an answer, so a try. */
+export class Refused extends Error {}
+
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
  * words, or LATER where it has not acted. Nothing new (a refusal, or a
- * try that failed) is no act: the talk holds. Its tries are counted. */
+ * try that failed) is no act: the talk holds. Its tries are counted; where
+ * a try costs no make, a throw but `Refused` is no try: the maker did not
+ * answer. */
 export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   async (order, t) => {
   const was = laid(await work());
@@ -174,15 +178,16 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   try {
     words = await make(order, t);
   } catch (e) {
-    return { nothing: true, why: e.message };
+    return { nothing: true, why: e.message,
+      ...(free && !(e instanceof Refused) ? { mute: true } : {}) };
   }
   if (words === LATER) return LATER;
   if (laid(await work()) === was) return { nothing: true };
   return { event: APPLIED, words };
   }, { counted: true, free });
 
-const noted = (t, text, at) => ({ ...t,
-  turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
+const noted = (t, text, at, more) => ({ ...t,
+  turns: [...t.turns, { by: t.to, kind: 'event', text, at, ...more }] });
 
 /** True where free work was refused twice and the manager has not yet
  * been asked about it. */
@@ -196,8 +201,9 @@ function askManager(t) {
 
 /** Files that nothing came of one try, and why where the try failed; the
  * ruling stays not acted on. */
-const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
-  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
+const unmet = (t, why, at, stays, mute) => ({ ok: true, held: stays,
+  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at,
+    mute ? { silent: true } : {}),
   ...(why ? { stop: why } : {}) });
 
 /** The manager is asked about work still refused: its answer is the
@@ -262,7 +268,8 @@ export async function carryOut(r, t, spec, at, file) {
   if (act?.check && owedCheck(t)) {
     return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);
   }
-  if (spent(t)) return LATER;
+  // a maker that did not answer is asked again by the clock alone
+  if (spent(t) || makerOwes(t)?.silent) return LATER;
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
@@ -283,7 +290,7 @@ export async function carryOut(r, t, spec, at, file) {
       }
       // the asker's own no sends the work back while a make is left
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
-      return unmet(now, said.why, at(), !sent || spent(now));
+      return unmet(now, said.why, at(), !sent || spent(now), said.mute);
     }
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };
