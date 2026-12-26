@@ -13,12 +13,12 @@ const DOWN = `service down:\n${"the line stayed busy, ".repeat(30)}end`;
 const at = (h: number) => `2026-12-20T${String(6 + h).padStart(2, "0")}`
   + ":00:00.000Z";
 
-async function rig() {
+async function rig(down = DOWN) {
   const h = await host(await freshDb());
   const seat = { down: true, asked: 0 };
   const ads = await adsDoorsOf(h, { ask: async () => {
     seat.asked += 1;
-    if (seat.down) throw new Error(DOWN);
+    if (seat.down) throw new Error(down);
     return '{"confirmed": true, "words": "I accept it."}';
   } });
   const job = { number: "C-0001-J001" };
@@ -71,4 +71,21 @@ describe("a held click-cap talk on the real host", () => {
       expect(r.seat.asked).toBe(5);
       await r.h.close();
     }, 60_000);
+
+  it("says how often it asked, where the row has room", async () => {
+    const r = await rig("service down");
+    for (const hour of [0, 1, 2]) {
+      await expect(r.pass(hour)).rejects.toThrow("service down");
+    }
+    const figures = async () => {
+      const l = await r.h.ports.store.list(CLIENT, "alarm");
+      return l.ok ? l.records[0]!.record.figures : "";
+    };
+    const row = (n: number) =>
+      `order ${r.number}, the click cap: service down (asked ${n} times)`;
+    expect(await figures()).toBe(row(3));
+    await expect(r.pass(3)).rejects.toThrow("service down");
+    expect(await figures()).toBe(row(4));
+    await r.h.close();
+  }, 60_000);
 });
