@@ -61,6 +61,10 @@ export const releases = (files) => releasesIn(files.filter((f) =>
 const granted = (paid, talkFiles) => paid.grants.length
   + releases(talkFiles);
 
+/** How many releases a person gave on the piece, by either row. */
+export const given = (dir, piece, talkFiles) => readKept(fileOf(dir, piece),
+  { grants: [] }).grants?.length + releases(talkFiles) || 0;
+
 /** A change the client declared that was not on file starts new work: the
  * releases given before it were spent on the old. */
 export function declare(paid, change, talkFiles) {

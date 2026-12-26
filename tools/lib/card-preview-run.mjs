@@ -21,6 +21,8 @@ import { alone, best, declare, fitting, heldOf, keptSeat, mayBuy,
 import { unfinished } from './talk-unfinished.mjs';
 import { doorSeats, metByWork, takable, talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
+import { held } from './talk-ruling.mjs';
+import { waits } from './talk-state.mjs';
 
 export { TRIES } from './paid-pictures.mjs';
 
@@ -88,6 +90,7 @@ async function worked(card, i, d) {
     facts: i.facts, order: i.order.orderId, rounds: 0, cost: 0,
     shown: new Map(),
     root: i.jobsRoot ?? process.env.MF_JOBS_ROOT,
+    orderFile: i.orderFile,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);
   // the writer sees the whole real screens, to choose their crops
@@ -120,6 +123,8 @@ function failed(card, k, e) {
     String(e.message)}`], free);
 }
 
+const owesPicture = (t) => waits(t) && !held(t);
+
 /** Before the row is returned the Account Manager is told: a held talk
  * has its row, and a held card with no paid picture left has one. */
 async function told(card, k, d, row) {
@@ -132,7 +137,9 @@ async function told(card, k, d, row) {
     await unfinished({ talks: store.talks, save: store.save, dir: k.out,
       order: k.job,
       matter: `the card preview of ${card.id}${refusedToo(k.paid)}`,
-      of: () => true, rule: seats.rule, have: seats.have });
+      // a ruled card waiting on its new picture keeps the talk's row
+      of: (t) => !owesPicture(t), rule: seats.rule, have: seats.have,
+      ...(k.orderFile && { file: k.orderFile }) });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
     noSpentRow(at);
@@ -146,7 +153,10 @@ async function told(card, k, d, row) {
     noGateRow(gateAt(card, k));
   }
   // a take the paid door holds has the door's row
-  if (row.outcome === 'held' && spent && !pendingOf(k.paid, k.drawn)
+  // one row a cause: the waiting talk's row says it and releases it
+  if (row.outcome === 'held' && store.talks.some(owesPicture)) {
+    noSpentRow(at);
+  } else if (row.outcome === 'held' && spent && !pendingOf(k.paid, k.drawn)
     && !row.reasons.some((r) => /usage refused/.test(r))) {
     spentRow({ ...at, ledger: k.paid.file, why: `the preview of card ${
       card.id} is held, ${gate

@@ -9,6 +9,7 @@ import { journaled } from './call-journal.mjs';
 import { cardFacts } from './card-preview.mjs';
 import { previewCard } from './card-preview-run.mjs';
 import { talksAt } from './talk-seats.mjs';
+import { given } from './paid-pictures.mjs';
 import { shownCards } from './card-preview-command.mjs';
 import { jobLines } from './card-preview-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -45,7 +46,10 @@ async function oneCard(card, i, c) {
   };
   if (row()?.outcome === 'passed') return row();
   let last = row();
-  while ((triesOf(i.out)[card.id] ?? 0) < PICTURE_TRIES) {
+  // each release of the card, by either of its rows, opens one more try
+  const tries = () => PICTURE_TRIES + given(i.out, card.id,
+    [path.join(i.out, `talks-${card.id}.json`)]);
+  while ((triesOf(i.out)[card.id] ?? 0) < tries()) {
     const n = triesOf(i.out)[card.id] ?? 0;
     const dir = path.join(c.journal, `${card.id}-${n}`);
     const image = (q) => inSlot(c.file, `card:${card.id}`,
@@ -68,6 +72,7 @@ function inputs(order, file, deps, job) {
   const out = path.join(docsDir(file), 'card-preview');
   fs.mkdirSync(out, { recursive: true });
   return { order, out, facts: cardFacts(order), jobsRoot: deps.jobsRoot,
+    orderFile: path.resolve(file),
     opts: { 'job-number': job, 'brand-dir': deps.brandDir,
       'screens-dir': deps.screensDir } };
 }

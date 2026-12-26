@@ -109,7 +109,10 @@ export function talkCard(card, k, paid, first, ask, remake, handed) {
     act: checked(onNewWork(() => mine().length, async (order) => {
       const last = mine().filter((p) => p.file).at(-1);
       if (!room()) {
-        home.reason = wayIn(k.out, card);
+        // the talk's row is the card's one row; a release of it is a
+        // release like any other, and buys one more paid take
+        home.reason = `${wayIn(k.out, card)}. Or release this with your `
+          + 'words for one more paid take';
         // the maker hears a ruling once, though nothing more is bought
         if (paid.told !== (paid.round ?? 1)) {
           await wordOf(ask, MAKER, `${overruled(order)} No take is left and `
