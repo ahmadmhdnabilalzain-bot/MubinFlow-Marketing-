@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { mkdtempSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -47,7 +49,7 @@ describe("the operator's cost screen", () => {
       // a recommendation with a standard tier: the demo run has none
       const fx = loadFixture("agency-recommendation") as
         { envelope: object; body: object };
-      const doc = await kit.ports.store.create("demo-bakery", "document", {
+      const doc = await createCited(kit.ports.store, "demo-bakery", {
         client: "demo-bakery", envelope: { ...fx.envelope,
           client: "demo-bakery", version: 99, status: "signed-off" },
         body: fx.body } as never);

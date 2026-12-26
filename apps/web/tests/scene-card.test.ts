@@ -2,6 +2,8 @@
 // fails when the page cannot reach the chat: the card is closed with no
 // scene or no seat, open with both, shows the turns and the pending
 // request, and every word comes from the client Arabic store.
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -31,7 +33,7 @@ beforeAll(async () => {
 const deliver = async () => {
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const put = await w.kit.ports.store.create(CLIENT, "document", {
+  const put = await createCited(w.kit.ports.store, CLIENT, {
     client: CLIENT, jobNumber: w.job, envelope: { ...base, client: CLIENT,
       version: 40, status: "signed-off", signOff: {
         by: "operations-manager", date: "2027-07-01" } },

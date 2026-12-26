@@ -1,5 +1,7 @@
 import { marketingClientLine, marketingClientLineHeld }
   from "@payroll/contract";
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { marketingMemoryChannel, marketingSendQueued }
   from "@payroll/marketing/marketing";
@@ -117,7 +119,7 @@ describe("the flow watcher tells of what is new", () => {
       const x = await world();
       const f = loadFixture("client-brief");
       const base = f["envelope"] as Record<string, unknown>;
-      const r = await w.kit.ports.store.create(CLIENT, "document", {
+      const r = await createCited(w.kit.ports.store, CLIENT, {
         client: CLIENT, jobNumber: w.job, envelope: { ...base,
           client: CLIENT, version: 71 },
         body: f["body"] } as never);

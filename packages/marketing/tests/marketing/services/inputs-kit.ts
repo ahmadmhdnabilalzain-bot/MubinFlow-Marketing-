@@ -81,9 +81,11 @@ export async function fileRef(r: M2aRig, ref: Ref, client = r.client,
 }
 
 async function onFile(r: M2aRig, ref: Ref, client: string) {
+  // one filed for another job does not stand for this one
   const l = await r.ports.store.list(client, "document", (d) =>
     d.envelope.artifact === ref.artifact
-    && d.envelope.version === ref.version);
+    && d.envelope.version === ref.version && (d.jobNumber === undefined
+      || RIG.job === undefined || d.jobNumber === RIG.job));
   return l.ok && l.records.length > 0;
 }
 

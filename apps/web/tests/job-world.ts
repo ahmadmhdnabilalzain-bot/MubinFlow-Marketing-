@@ -1,6 +1,8 @@
 // A local world for the delivery end of a website job: a run folder
 // with one client, its owner, a member, the operator, a job that names
 // its sign-up order, and the signed-off documents the build needs.
+import { createCited, dropOtherStandIns } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { uaeDayAt } from "../src/lib/uae-day";
 import {
   mkdirSync, mkdtempSync, readFileSync, writeFileSync,
@@ -12,6 +14,8 @@ import {
 } from "@payroll/contract";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
+import { sayYes } from
+  "../../../packages/marketing/tests/marketing/services/yes-kit";
 import { kit as hostKit } from "../src/server/host";
 import { world } from "../src/server/signup-world";
 import type { HostKit } from "../src/server/kit";
@@ -53,9 +57,20 @@ async function seedOne(kit: HostKit, job: string, a: string, i: number) {
       date: "2027-07-01" },
     ...(ASKED.includes(a) ? { clientApproval: { name: "Noor Owner",
       role: "client-owner", date: "2027-07-01", proof: "chat" } } : {}) };
-  const r = await kit.ports.store.create(CLIENT, "document", { client:
-    CLIENT, jobNumber: job, envelope, body: f["body"] } as never);
+  const doc = { client: CLIENT, jobNumber: job, envelope,
+    body: f["body"] };
+  const r = await createCited(kit.ports.store, CLIENT, doc as never);
   if (!r.ok) throw new Error(`${a}: ${r.message}`);
+}
+
+/** Sample picture documents filed only as inputs would tell the gate
+ * that the order went through concept pictures: they are taken away. */
+export async function dropSamplePictures(kit: HostKit) {
+  const rig = { client: CLIENT, ports: { store: kit.ports.store } };
+  for (const a of ["concept-cards", "concept-preview", "website-concept",
+    "website-concept-pictures"]) {
+    await dropOtherStandIns(rig as never, a);
+  }
 }
 
 /** The client confirms the brief: the signed client-brief with the
@@ -72,6 +87,7 @@ export async function seedNeeds(kit: HostKit, job: string,
     if (a === "client-brief" && !brief) continue;
     await seedOne(kit, job, a, i);
   }
+  await dropSamplePictures(kit);
 }
 
 /** The owner's price table of a test world: a test sets the price the
@@ -122,6 +138,10 @@ export async function jobWorld(o: { brief?: boolean;
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
   await seedNeeds(kit, j.job.number, o.brief !== false);
+  // a confirmed brief is the client's yes, kept on the order (5dw)
+  if (o.brief !== false) {
+    await sayYes(kit.ports.store, CLIENT, orderId, 20);
+  }
   return { kit, w, orderId, job: j.job.number,
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),
     operator: await seatOf(kit, "operator") };

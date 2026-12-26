@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -50,7 +52,7 @@ beforeAll(async () => {
   const doc = { client: CLIENT, jobNumber: w.job, envelope: { ...base,
     client: CLIENT, version: 50, status: "signed-off" },
   body: f["body"] };
-  const r = await w.kit.ports.store.create(CLIENT, "document",
+  const r = await createCited(w.kit.ports.store, CLIENT,
     doc as never);
   if (!r.ok) throw new Error(r.message);
   setConceptAgent(agent);

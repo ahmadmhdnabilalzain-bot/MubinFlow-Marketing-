@@ -2,6 +2,8 @@
 // its real records: the home, orders, job, waiting and plan screens say
 // the same thing and carry the next action. HOME_TRUTH_WALK=<file>
 // writes what was read.
+import { createCited } from
+  "../../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -48,7 +50,7 @@ async function built(k: Parameters<Parameters<typeof moveOn>[0]>[0]) {
   const now = () => new Date().toISOString();
   const env = { store: k.ports.store, now };
   const at = { client: CLIENT, jobNumber: world.job };
-  await k.ports.store.create(CLIENT, "document", { ...at, envelope: {
+  await createCited(k.ports.store, CLIENT, { ...at, envelope: {
     ...(b["envelope"] as object), client: CLIENT, version: 10 },
     body: b["body"] } as never);
   await passFloor(env, CLIENT, world.job, 10);

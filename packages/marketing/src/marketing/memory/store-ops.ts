@@ -113,7 +113,8 @@ export function marketingStoreOps(
     if (talk !== undefined && !d.get("consult")?.has(talk)) {
       return no("invalid-record", MARKETING_TALK_UNHELD);
     }
-    const refs = live
+    // a create on a taken key writes nothing: it answers "exists" below
+    const refs = live && !(version === null && at)
       ? marketingBuiltFromNew(c, k.record, at?.record) : [];
     if (refs.length > 0) {
       const held = [...table(d, "document").values()].map((x) => x.record);

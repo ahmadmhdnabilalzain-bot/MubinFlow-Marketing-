@@ -2,6 +2,8 @@
 // (LEDGER 4lo, 4qr, 4qy): chat text -> two rounds -> a further ask
 // is outside the order: nobody prices it, the client is told it can be
 // added as a new order, and no round opens.
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
@@ -68,7 +70,7 @@ describe("the adjustment chat on the job page", () => {
   it("takes a request, says it back, records it on confirm", async () => {
     const f = loadFixture("website-build");
     const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-    const put = await w.kit.ports.store.create(CLIENT, "document", {
+    const put = await createCited(w.kit.ports.store, CLIENT, {
       client: CLIENT, jobNumber: w.job, envelope: { ...base,
         client: CLIENT, version: 40, status: "signed-off",
         signOff: { by: "operations-manager", date: "2027-07-01" } },

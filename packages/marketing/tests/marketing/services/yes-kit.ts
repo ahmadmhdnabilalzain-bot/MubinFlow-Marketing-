@@ -19,10 +19,10 @@ type Cites = { jobNumber?: string; envelope: { builtFrom?: unknown } };
 type Brief = { envelope: { version: number; date: string;
   provisional?: unknown; clientApproval?: { proof: string } } };
 
-/** Puts the hash in the approval proof of the cited brief on file, and
+/** Puts the order's hash in the approval proof of the cited brief on file, and
  * answers how to take it out again. */
 async function lendProof(store: MarketingStoreOps, client: string,
-  version: number): Promise<() => Promise<unknown>> {
+  version: number, hash = YES): Promise<() => Promise<unknown>> {
   const l = await store.list(client, "document", (d) =>
     d.envelope.artifact === "client-brief"
     && d.envelope.version === version);
@@ -30,7 +30,7 @@ async function lendProof(store: MarketingStoreOps, client: string,
   const undo: (() => Promise<unknown>)[] = [];
   for (const d of at) {
     const was = d.record as unknown as Brief;
-    if (was.envelope.clientApproval?.proof.includes(YES)) continue;
+    if (was.envelope.clientApproval?.proof.includes(hash)) continue;
     // an approved brief: signed off, and approved by the client
     const { provisional: _p, ...envelope } = was.envelope;
     const date = envelope.date;
@@ -38,7 +38,7 @@ async function lendProof(store: MarketingStoreOps, client: string,
       envelope: { ...envelope, status: "signed-off",
         signOff: { by: "account-manager", date },
         clientApproval: { name: "Sam Owner", role: "owner", date,
-          proof: YES_PROOF } } }, d.version);
+          proof: `yes to the brief ${hash}` } } }, d.version);
     if (!put.ok) throw new Error(`proof not lent: ${put.message}`);
     undo.push(() => store.replace(client, "document", was, put.version));
   }
@@ -59,23 +59,34 @@ export async function underYes<T>(store: MarketingStoreOps, client: string,
   const id = got.ok ? got.record.order : undefined;
   if (id === undefined) return write();
   const order = await store.get(client, "signup-order", id as never);
-  if (order.ok && order.record.briefYes) return write();
-  const unproof = await lendProof(store, client, brief.version);
-  const lent = { ...(order.ok ? order.record : { ...fixture, id, client }),
-    briefYes: YES_AT };
-  const put = order.ok
-    ? await store.replace(client, "signup-order", lent, order.version)
-    : await store.create(client, "signup-order", lent);
-  if (!put.ok) throw new Error(`yes not filed: ${put.message}`);
+  const held = order.ok ? order.record.briefYes : undefined;
+  const put = held ? undefined : await lendYes(store, client, id,
+    order.ok ? order : undefined);
+  const unproof = await lendProof(store, client, brief.version,
+    held?.hash);
   try {
     return await write();
   } finally {
     await unproof();
-    const back = order.ok ? await store.replace(client, "signup-order",
+    await put?.();
+  }
+}
+
+/** Puts the order, with its yes, on file; answers how to undo it. */
+async function lendYes(store: MarketingStoreOps, client: string,
+  id: string, order?: { record: object; version: number }) {
+  const lent = { ...(order?.record ?? { ...fixture, id, client }),
+    briefYes: YES_AT };
+  const put = order
+    ? await store.replace(client, "signup-order", lent, order.version)
+    : await store.create(client, "signup-order", lent);
+  if (!put.ok) throw new Error(`yes not filed: ${put.message}`);
+  return async () => {
+    const back = order ? await store.replace(client, "signup-order",
       order.record, put.version) : await store.remove(client,
       "signup-order", id as never, put.version);
     if (!back.ok) throw new Error(`yes not taken back: ${back.message}`);
-  }
+  };
 }
 
 /** For a test that files its own order and then cites the brief: the

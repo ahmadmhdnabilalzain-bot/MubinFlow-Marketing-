@@ -1,6 +1,8 @@
 // Concept previews for a job, for tests and the live run: made-up
 // pictures drawn by code (no words in them), filed as a passed
 // concept-preview document (LEDGER 4qf, 4qg), plus one held concept.
+import { createCited, dropStandIn } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { createCanvas } from "@napi-rs/canvas";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
@@ -54,9 +56,12 @@ export async function seedPreviews(kit: HostKit, job: string,
     envelope: { ...base, client: CLIENT, version, status: "signed-off" },
     body: { fingerprint: "3f9a1c07d2b84e55", costUsd: 1,
       previews: rows } };
-  const r = await kit.ports.store.create(CLIENT, "document",
+  const r = await createCited(kit.ports.store, CLIENT,
     doc as never);
   if (!r.ok) throw new Error(r.message);
+  // the sample pictures filed as an input would shortlist other ideas
+  const rig = { client: CLIENT, ports: { store: kit.ports.store } };
+  await dropStandIn(rig as never, "website-concept-pictures", 1);
 }
 
 /** Marks the order paid the way a test may: the record, as the
@@ -77,7 +82,7 @@ export async function seedConceptDoc(kit: HostKit, job: string,
   const doc = { client: CLIENT, jobNumber: job, envelope: {
     ...(f["envelope"] as object), client: CLIENT, version,
     status: "signed-off" }, body: f["body"] };
-  const r = await kit.ports.store.create(CLIENT, "document",
+  const r = await createCited(kit.ports.store, CLIENT,
     doc as never);
   if (!r.ok) throw new Error(r.message);
 }

@@ -69,6 +69,15 @@ describe.each(STORES)("the cited brief in the %s store", (_n, make) => {
     await w.put("document", brief(HASH));
     expect(await w.cite()).toBe("kept");
   });
+  it("a key already taken answers exists, not the citation", async () => {
+    const w = await world(make, ORDER, HASH);
+    await w.put("document", brief(HASH));
+    expect(await w.cite()).toBe("kept");
+    const again = await w.s.create(C, "document", { ...citing() as object,
+      envelope: { ...(citing() as { envelope: object }).envelope,
+        builtFrom: [{ artifact: "research-dossier", version: 9 }] } });
+    expect(again.ok ? "kept" : again.code).toBe("exists");
+  });
   it("is refused when the hash differs", async () => {
     const w = await world(make, ORDER, HASH);
     await w.put("document", brief(OTHER));

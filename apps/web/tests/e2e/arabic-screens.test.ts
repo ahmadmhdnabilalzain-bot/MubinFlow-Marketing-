@@ -1,6 +1,8 @@
 // Every client screen in Arabic, on a phone (LEDGER 4rh): right to left,
 // Arabic words or a held line marked as English, nothing cut at 390 px.
 // The screens are read from the app folder, so a new one is visited too.
+import { createCited } from
+  "../../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -94,7 +96,7 @@ beforeAll(async () => {
   await payOrder(w.kit, w.orderId);
   // a built site, so the job page shows its approval card
   const build = loadFixture("website-build");
-  await w.kit.ports.store.create(CLIENT, "document", { client: CLIENT,
+  await createCited(w.kit.ports.store, CLIENT, { client: CLIENT,
     jobNumber: w.job, envelope: { ...(build["envelope"] as object),
       client: CLIENT, version: 60 }, body: build["body"] } as never);
   // the study screen is for a content order: the client has one too

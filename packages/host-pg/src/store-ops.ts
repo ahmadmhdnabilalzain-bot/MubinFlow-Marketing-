@@ -94,10 +94,11 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
       && !(await db.run(S.recGet, "consult", talk)).rows[0]) {
       return no("invalid-record", MARKETING_TALK_UNHELD);
     }
-    const before = version === null || c !== "document" ? undefined
+    const before = c !== "document" ? undefined
       : (await db.run(S.recGet, c, k.key)).rows[0];
-    const refs = marketingBuiltFromNew(c, k.record,
-      before ? asRecord(before.record) : undefined);
+    // a create on a taken key writes nothing: it answers "exists" below
+    const refs = version === null && before ? [] : marketingBuiltFromNew(c,
+      k.record, before ? asRecord(before.record) : undefined);
     if (refs.length > 0) {
       const rows = async (coll: "document" | "signup-order") =>
         (await db.run(S.recList, coll)).rows.map((r) => asRecord(r.record));

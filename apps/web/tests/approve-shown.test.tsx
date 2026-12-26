@@ -1,6 +1,8 @@
 // The approval binds to what the job page showed: the button carries the
 // fingerprint, the click is refused unless it is what stands, and the
 // inbox is filed only as a hash.
+import { createCited } from
+  "../../../packages/marketing/tests/marketing/services/inputs-kit";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -13,7 +15,7 @@ import { passFloor } from
 import { JobApproval } from "../src/components/client/job-cards";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
 import en from "../src/messages/en.json";
-import { CLIENT, jobWorld } from "./job-world";
+import { CLIENT, jobWorld, dropSamplePictures } from "./job-world";
 
 vi.mock("next-intl/server", () => ({
   getTranslations: async (ns: string) => {
@@ -46,12 +48,13 @@ beforeAll(async () => {
   vi.stubEnv("MARKETING_ORDERS_DIR", root);
   const f = loadFixture("website-build");
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  const put = await w.kit.ports.store.create(CLIENT, "document", {
+  const put = await createCited(w.kit.ports.store, CLIENT, {
     client: CLIENT, jobNumber: w.job, envelope: { ...base, client: CLIENT,
       version: 40, status: "signed-off", signOff: {
         by: "operations-manager", date: "2027-07-01" } },
     body: f["body"] } as never);
   if (!put.ok) throw new Error(put.message);
+  await dropSamplePictures(w.kit);
   await passFloor({ store: w.kit.ports.store, now: () =>
     new Date().toISOString() }, CLIENT, w.job, 40);
 }, 120_000);
