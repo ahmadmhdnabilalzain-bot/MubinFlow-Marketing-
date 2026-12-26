@@ -3,16 +3,9 @@
 // sign-in page, return address and save asks here before anything is
 // sent to a platform or kept.
 import { appLine } from "../lib/app-lines";
+import { agreedPlatforms } from "./agreed-platforms";
 import { moneyOf } from "./data/mine-money";
-import { kit } from "./host";
-import { loadServer } from "./load";
 import type { Seat } from "./seat";
-
-type Forms = typeof import(
-  "../../../../packages/host-prod/src/social-form")
-  & typeof import("../../../../packages/host-prod/src/ads-form");
-const SOCIAL = "../../../../packages/host-prod/src/social-form.ts";
-const ADS = "../../../../packages/host-prod/src/ads-form.ts";
 
 /** The sign-ins for advertising, and the platforms of the ads order's
  * form each serves: YouTube ads are bought on a Google Ads account. */
@@ -23,23 +16,14 @@ const ADS_SIGN_INS: Record<string, readonly string[]> = {
 
 type Ask = Seat & { client: string };
 
-/** The platforms a paid content order's form ticks, by name. */
-async function posted(client: string, order: string) {
-  const m = await loadServer<Forms>(SOCIAL);
-  const r = m.socialFormRecords((await kit()).prod);
-  const f = r ? await m.readSocialForm(r, client, order) : undefined;
-  return f?.platforms.map((p) => p.platform) ?? [];
-}
-
-/** The platforms a paid ads order's form ticks, each as `ads:name`,
- * and `ads` itself for the order. */
-async function advertised(client: string, order: string) {
-  const prod = (await kit()).prod;
-  if (!prod) return ["ads"];
-  const m = await loadServer<Forms>(ADS);
-  const f = await m.adsFormStore(prod.db, prod.time.iso).read(order);
-  return ["ads", ...f?.client === client
-    ? f.platforms.map((p) => `ads:${p.platform}`) : []];
+/** One paid order's platforms: a content order's by name, an ads
+ * order's each as `ads:name`, and `ads` itself for the order. */
+async function namedBy(client: string, order: string,
+  service: string | undefined) {
+  if (service !== "organic-social" && service !== "paid-social") return [];
+  const all = await agreedPlatforms(client, service, order);
+  if (service === "organic-social") return all;
+  return all.length ? ["ads", ...all.map((p) => `ads:${p}`)] : [];
 }
 
 /** What the client's paid orders name, or one order's alone. An order
@@ -49,8 +33,7 @@ async function named(seat: Ask, order?: string): Promise<Set<string>> {
   const paid = m.ok ? m.value.orders.filter((o) => o.state === "paid"
     && (order === undefined || o.id === order)) : [];
   const all = await Promise.all(paid.map((o) =>
-    o.service === "organic-social" ? posted(seat.client, o.id)
-      : o.service === "paid-social" ? advertised(seat.client, o.id) : []));
+    namedBy(seat.client, o.id, o.service)));
   return new Set(all.flat());
 }
 

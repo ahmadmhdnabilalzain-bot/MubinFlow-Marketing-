@@ -5,13 +5,18 @@
 // A new one without the check fails here.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { marketingChatKey } from "@payroll/contract";
+import { marketingBriefHash } from "@payroll/marketing/marketing";
 import { NextRequest } from "next/server";
 import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const w = vi.hoisted(() => ({ orders: [] as { id: string; state: string;
   service?: string; lines?: { kind: string; description: string }[] }[],
-forms: {} as Record<string, string[]>, asked: [] as string[] }));
+forms: {} as Record<string, { platforms: { platform: string }[];
+  client: string; savedAt: string }>,
+chats: {} as Record<string, Record<string, unknown>>,
+asked: [] as string[] }));
 const SAYS = "You can connect this account once a paid order of yours "
   + "includes it.";
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en",
@@ -35,6 +40,11 @@ vi.mock("../src/server/host", () => {
     w.asked.push(what); return answer; };
   return { config: () => ({ origin: "https://app.test" }),
     kit: async () => ({ prod: { db: {}, time: { iso: () => "" } },
+      ports: { store: { get: async (_c: string, _k: string,
+        key: string) => {
+        const chat = w.chats[key];
+        return chat ? { ok: true, record: chat } : { ok: false };
+      } } },
       connect: { why: () => "off",
       returnId: (p: string) => p, unlink: asked("unlink", { ok: true }),
       address: asked("address",
@@ -46,12 +56,8 @@ vi.mock("../src/server/host", () => {
 });
 vi.mock("../src/server/load", () => ({ loadServer: async () => ({
   socialFormRecords: () => ({}),
-  readSocialForm: async (_r: unknown, _c: string, o: string) =>
-    w.forms[o] && { platforms: w.forms[o].map((platform) =>
-      ({ platform })) },
-  adsFormStore: () => ({ read: async (o: string) => w.forms[o] && {
-    client: "demo-bakery",
-    platforms: w.forms[o].map((platform) => ({ platform })) } }),
+  readSocialForm: async (_r: unknown, _c: string, o: string) => w.forms[o],
+  adsFormStore: () => ({ read: async (o: string) => w.forms[o] }),
   ADS_WIRED_DOORS: {}, adsAccountsOver: async () => ({
     buttons: async () => { w.asked.push("buttons"); return [{
       platform: "google", url: "https://connector.example/auth" }]; },
@@ -61,6 +67,29 @@ vi.mock("../src/server/load", () => ({ loadServer: async () => ({
       if (yes) w.asked.push("returned");
       return yes;
     } }) }) }));
+
+const YES_AT = "2026-12-21T10:00:00.000Z";
+const listed = (names: string[]) => names.map((platform) => ({ platform }));
+
+/** The chat of a service as it stands after the client's yes. */
+function yes(order: string, service: string, names: string[],
+  held = true) {
+  const chat = { service, order, floor: {}, brief: {}, benchmarks: [],
+    confirmedAt: YES_AT,
+    ...(held ? { orderForm: { platforms: listed(names) } } : {}) };
+  w.chats[marketingChatKey("demo-bakery", service as never)] = { ...chat,
+    briefYes: { order, at: YES_AT, by: "Noor",
+      hash: marketingBriefHash(chat as never) } };
+}
+
+/** Each order's form filed, and the client's yes to it. */
+function says(forms: Record<string, string[]>) {
+  for (const [order, names] of Object.entries(forms)) {
+    w.forms[order] = { platforms: listed(names), client: "demo-bakery",
+      savedAt: "2026-12-21T09:00:00.000Z" };
+    yes(order, order === "o1" ? "paid-social" : "organic-social", names);
+  }
+}
 
 const APP = join(import.meta.dirname, "../src/app");
 const files = (dir: string): string[] => readdirSync(dir,
@@ -119,7 +148,8 @@ const both = (ads: string, content: string) => [
   { id: "o3", state: content, service: "organic-social" }];
 
 beforeEach(() => { w.asked = []; w.orders = both("pending", "pending");
-  w.forms = { o1: ["google", "tiktok"], o3: ["instagram"] }; });
+  w.forms = {}; w.chats = {};
+  says({ o1: ["google", "tiktok"], o3: ["instagram"] }); });
 
 it("walks every file that talks to a connector", () => {
   expect(WALKED.length).toBeGreaterThan(6);
@@ -187,13 +217,13 @@ describe("only what a paid order names", () => {
   it.each(["logo-identity", "website"])("a paid %s opens nothing",
     async (service) => {
       w.orders = [{ id: "o2", state: "paid", service }];
-      w.forms["o2"] = ["instagram", "google", "tiktok"];
+      says({ o2: ["instagram", "google", "tiktok"] });
       for (const f of WALKED) await walk(f);
       expect(w.asked).toEqual([]);
       expect(await links()).toEqual([]);
     });
   it("content paid, advertising unpaid, one platform in both", async () => {
-    w.forms["o3"] = ["tiktok"];
+    says({ o3: ["tiktok"] });
     w.orders = both("pending", "paid");
     expect(await signIn("tiktok")).toEqual(OPEN);
     expect(await signIn("tiktok-ads")).toEqual([]);
@@ -201,7 +231,7 @@ describe("only what a paid order names", () => {
     expect(await links()).toEqual(["tiktok"]);
   });
   it("advertising paid, content unpaid, one platform in both", async () => {
-    w.forms["o3"] = ["tiktok"];
+    says({ o3: ["tiktok"] });
     w.orders = both("paid", "pending");
     expect(await signIn("tiktok")).toEqual([]);
     expect(await signIn("tiktok-ads")).toEqual(OPEN);
@@ -209,7 +239,7 @@ describe("only what a paid order names", () => {
     expect(await links()).toEqual(["google-ads", "tiktok-ads-account"]);
   });
   it("a platform the paid order does not name stays shut", async () => {
-    w.forms = { o1: ["meta"], o3: ["tiktok"] };
+    says({ o1: ["meta"], o3: ["tiktok"] });
     w.orders = both("paid", "paid");
     for (const p of ["linkedin", "instagram", "tiktok-ads", "google-ads"]) {
       expect(await signIn(p)).toEqual([]);
@@ -219,17 +249,16 @@ describe("only what a paid order names", () => {
       .toContain(SAYS);
   });
   it("YouTube advertising is bought on the Google Ads account", async () => {
-    w.forms["o1"] = ["youtube"];
+    says({ o1: ["youtube"] });
     w.orders = both("paid", "pending");
     expect(await links()).toEqual(["google-ads"]);
   });
   it("two orders: only the paid one's platforms", async () => {
     w.orders = both("pending", "paid");
-    w.orders.push({ id: "o4", state: "pending", service: "organic-social" });
-    w.forms["o4"] = ["linkedin"];
     expect(await links()).toEqual(["instagram"]);
-    w.orders[2]!.state = "paid";
-    expect(await links()).toEqual(["instagram", "linkedin"]);
+    w.orders = both("paid", "paid");
+    expect(await links())
+      .toEqual(["google-ads", "instagram", "tiktok-ads-account"]);
   });
   it("a paid order that records no platforms opens nothing", async () => {
     w.orders = [{ id: "t1", state: "paid", lines: [
@@ -243,5 +272,48 @@ describe("only what a paid order names", () => {
     w.orders = both("pending", "paid");
     await call("client/connect/zernio/return/route.ts", "-");
     expect(w.asked).toEqual([]);
+  });
+});
+
+// the platforms are those the client said yes to, never a later form
+describe("what the client said yes to", () => {
+  beforeEach(() => { w.orders = both("paid", "paid"); });
+  const rewrite = (o: string, names: string[], savedAt: string) => {
+    w.forms[o] = { platforms: listed(names), client: "demo-bakery",
+      savedAt };
+  };
+  const LATER = "2026-12-22T09:00:00.000Z";
+  const chat = (service: string) =>
+    w.chats[marketingChatKey("demo-bakery", service as never)]!;
+  it("a form rewritten after payment opens nothing new", async () => {
+    rewrite("o3", ["linkedin"], LATER);
+    expect(await signIn("linkedin")).toEqual([]);
+    expect(await signIn("instagram")).toEqual(OPEN);
+  });
+  it("a chat answer changed with no new yes opens nothing", async () => {
+    chat("organic-social")["orderForm"] = { platforms: listed(["linkedin"]) };
+    expect(await signIn("linkedin")).toEqual([]);
+    expect(await signIn("instagram")).toEqual([]);
+  });
+  it("a reopened brief opens nothing until the new yes", async () => {
+    delete chat("organic-social")["briefYes"];
+    expect(await signIn("instagram")).toEqual([]);
+    yes("o3", "organic-social", ["instagram", "linkedin"]);
+    expect(await signIn("linkedin")).toEqual(OPEN);
+  });
+  it("a chat gone on to a newer order speaks for that one", async () => {
+    yes("o9", "organic-social", ["instagram"]);
+    expect(await signIn("instagram")).toEqual([]);
+  });
+  it("a social form filed on the page, then agreed, counts", async () => {
+    yes("o3", "organic-social", ["instagram"], false);
+    expect(await signIn("instagram")).toEqual(OPEN);
+  });
+  it("an ads form saved again after the yes does not", async () => {
+    yes("o1", "paid-social", ["tiktok"], false);
+    expect(await signIn("tiktok-ads")).toEqual(OPEN);
+    rewrite("o1", ["tiktok", "google"], LATER);
+    expect(await signIn("tiktok-ads")).toEqual([]);
+    expect(await signIn("google-ads")).toEqual([]);
   });
 });
