@@ -123,19 +123,19 @@ describe("the delivery hold is per order", () => {
     expect(await held(r, "C-0001-J001")).toBeNull();
     expect(await held(r, "C-0001-J002")).toContain("C-0001-J002");
   });
-  it("holds no order where the talk tells none", async () => {
+  it("holds every order where the talk tells none", async () => {
     const r = await m2aRig();
     await talk(r, "t-x");
-    expect(await held(r, "C-0001-J001")).toBeNull();
-    expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain("t-x");
+    expect(await held(r, "C-0001-J001")).toContain("t-x");
   });
-  it("lets an order with no job yet by another job's talk, or one that "
-    + "names nothing", async () => {
+  it("lets an order with no job yet by another job's talk", async () => {
     const r = await m2aRig();
     await talk(r, "t-b", "C-0001-J002");
     await talk(r, "t-x");
-    expect(await marketingTalkHold(r.ports.store, CLIENT, undefined,
-      "order-new")).toBeNull();
+    const why = await marketingTalkHold(r.ports.store, CLIENT, undefined,
+      "order-new");
+    expect(why).toContain("t-x");
+    expect(why).not.toContain("t-b");
   });
   it("records the order of the task that opened it", async () => {
     const r = await m2aRig();

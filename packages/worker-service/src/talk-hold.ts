@@ -1,5 +1,6 @@
-// Delivery waits for every talk about that order to be confirmed: the
-// doors' own question (talk-door).
+// Delivery waits for every talk between agents to be confirmed. An order
+// job has no job number, so any open talk of the client holds it, save
+// another order's intake talk.
 import { marketingTalkHold } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 
