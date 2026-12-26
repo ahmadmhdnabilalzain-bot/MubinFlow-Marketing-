@@ -12,7 +12,8 @@ type HeldResult = Extract<JobResult, { code: "held" }>;
 
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
-  rec: OrderRecord, r: HeldResult, at: string): Promise<void> {
+  rec: Pick<OrderRecord, "held">, r: HeldResult,
+  at: string): Promise<void> {
   rec.held = [];
   for (const row of r.held) {
     const job = row.order ?? order;
@@ -31,20 +32,30 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   }
 }
 
+type Noted = NonNullable<OrderRecord["held"]>[number];
+
+/** Each noted alarm of `held` that was answered in words. */
+export async function answered(e: JobEnv, client: string, held: Noted[],
+  take: (said: { matter: string; words: string; by: string },
+    h: Noted) => Promise<void>) {
+  for (const h of [...held]) {
+    const got = await e.host.ports.store.get(client, "alarm",
+      `talk-held/${h.alarm}`);
+    const said = got.ok ? got.record.answer : undefined;
+    if (said) await take({ matter: h.matter, words: said.words,
+      by: said.by }, h);
+  }
+}
+
 /** Releases each matter whose alarm was answered in words, once; true
  * where nothing of the order is still held. */
 export async function holdReleased(e: JobEnv, k: OrderKind, client: string,
   order: string, rk: string, rec: OrderRecord): Promise<boolean> {
-  for (const h of rec.held ?? []) {
-    const got = await e.host.ports.store.get(client, "alarm",
-      `talk-held/${h.alarm}`);
-    const said = got.ok ? got.record.answer : undefined;
-    if (!said) continue;
-    await k.ports.release?.(client, order,
-      { matter: h.matter, words: said.words, by: said.by });
+  await answered(e, client, rec.held ?? [], async (said, h) => {
+    await k.ports.release?.(client, order, said);
     rec.held = (rec.held ?? []).filter((x) => x !== h);
     await e.records.put(k.record, rk, rec);
-  }
+  });
   if ((rec.held ?? []).length > 0) return false;
   delete rec.held;
   await e.records.put(k.record, rk, rec);

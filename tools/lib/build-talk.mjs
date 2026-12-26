@@ -2,6 +2,7 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
@@ -188,6 +189,22 @@ export function owedRuling(order, kind) {
 /** What the builder is told: the fault, and the ruling where one is owed. */
 export const withRuling = (note, ruling) => (ruling
   ? `${note} The ruling, which you follow: ${ruling}` : note);
+
+/** A ruled talk of this comparison still missing a confirmation is asked
+ * that alone: nothing is compared or built for it. TalkHeld where the yes
+ * does not come. */
+export async function buildAsked(ctx, kind) {
+  const talks = readOrder(ctx.file).talks ?? [];
+  const missing = new Set(talks.filter((t) => t.channel === CHANNEL
+    && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed'
+    && (t.ruler !== undefined || silentHeld(t))).map((t) => t.id));
+  if (!missing.size) return;
+  const { say: _say, ...seats } = seatsOf(ctx);
+  await unfinished({ talks, order: ctx.jobNumber, matter: kind,
+    of: (t) => missing.has(t.id), file: ctx.file, ...seats,
+    material: () => builtOf(ctx, `${kind}: the build as it stands.`),
+    save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
+}
 
 /** Every talk still open goes to the manager, who rules. `left`: a repair
  * is still to be paid for, so nothing is held yet. */

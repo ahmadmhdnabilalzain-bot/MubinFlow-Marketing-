@@ -100,7 +100,7 @@ export async function raise(run, channel, seat, answerer, about, more) {
 /** The piece's talks on file: only the missing confirmation is asked;
  * held, TalkHeld with the talk's own row. */
 export const finishPiece = (run) => unfinished({ talks: run.talks,
-  save: run.save, order: run.order, matter: run.artifact, on: run.rows,
+  save: run.save, order: run.order, matter: run.artifact, ...run.rows,
   at: run.now, of: (x) => x.id.split(':')[1] === run.artifact,
   rule: (x) => specOf(run, x).rule(x),
   have: (who, x) => specOf(run, x).have(who, x),

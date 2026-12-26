@@ -15,14 +15,15 @@ import { keepJson, readKept } from './lib/talks.mjs';
 /** Releases the one held talk of `file` (or the held talk `id`). */
 export function reopenHeld(file, words, id, by) {
   const rec = readKept(file, {});
-  const waiting = (rec.talks ?? []).filter((t) => held(t)
-    && (!id || t.id === id));
+  // a verdict file keeps `talks`; a shelf file is the list itself
+  const talks = Array.isArray(rec) ? rec : rec.talks ?? [];
+  const waiting = talks.filter((t) => held(t) && (!id || t.id === id));
   if (waiting.length !== 1) {
     throw new Error(`${file}: no one held talk to reopen; held: ${
       waiting.map((t) => t.id).join(', ') || 'none'}`);
   }
   const [talk] = waiting;
-  rec.talks[rec.talks.indexOf(talk)] = reopen(talk, words, by);
+  talks[talks.indexOf(talk)] = reopen(talk, words, by);
   keepJson(file, rec);
   return talk.id;
 }
