@@ -1,0 +1,21 @@
+Live-code run, 26 December 2026: the real tool host and store in
+memory, the timer's own pass (marketingWakeClient), a scripted
+stand-in in place of a model; no model and no paid call. A colleague
+had said nothing; no order walked the client.
+
+pass 1: woken [{"id":"talk-1","who":"creative-director"}]
+  run as queued []
+  seats run so far ["creative-director"]; talk answered
+pass 2: woken []
+  run as queued [{"id":"talk-1","who":"copywriter"}]
+  seats run so far ["creative-director","copywriter"]; talk confirmed
+pass 3: woken []
+  run as queued []
+  seats run so far ["creative-director","copywriter"]; talk confirmed
+turn copywriter ask: Which offer?
+turn creative-director event: creative-director gave no words when asked
+turn creative-director event: creative-director gave no words when asked
+turn creative-director event: creative-director gave no words when asked
+turn creative-director event: creative-director is asked again
+turn creative-director answer: The first offer.
+turn copywriter confirm: I write the first offer.

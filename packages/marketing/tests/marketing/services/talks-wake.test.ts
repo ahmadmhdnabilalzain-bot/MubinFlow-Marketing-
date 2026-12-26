@@ -1,8 +1,10 @@
 // The due-talks reader: one asking a wake, of one seat, nothing made.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt,
+  marketingTalkOpen, marketingTalkUnheard,
+  marketingTalkWakeAt,
 } from "@payroll/engine/marketing";
+import { marketingSeatsAbove } from "@payroll/contract";
 import { marketingTalksWake } from
   "../../../src/marketing/services/talks-wake";
 import { CLIENT, m2aRig } from "./m2a-kit";
@@ -54,5 +56,44 @@ describe("the due-talks reader", () => {
     const l = await r.ports.store.list(CLIENT, "consult");
     expect(l.ok && l.records[0]!.record.turns)
       .toEqual(silent().turns);
+  });
+  it("asks the same silent seat once more at the next slot", async () => {
+    const { asked, pass } = await rig();
+    await pass(LATER);
+    await pass("2026-12-06T09:59:00.000Z");
+    await pass("2026-12-06T10:00:00.000Z");
+    expect(asked).toEqual(["creative-director", "creative-director"]);
+  });
+  it("asks again next slot where the asking threw", async () => {
+    const { r } = await rig();
+    let calls = 0;
+    const askers = { consult: async () => {
+      calls += 1;
+      if (calls === 1) throw new Error("the run stopped");
+    } };
+    const at = (x: string) =>
+      marketingTalksWake(r.ports.store, CLIENT, x, askers);
+    expect((await at(LATER)).failed).toHaveLength(1);
+    await at("2026-12-06T10:00:00.000Z");
+    expect(calls).toBe(2);
+  });
+  it("asks the manager above after a manager's three wakes", async () => {
+    const r = await m2aRig();
+    let t = open();
+    const first = "creative-director" as const;
+    t = { ...t, to: "graphic-designer", ruler: first };
+    while (!marketingTalkWakeAt(t)) {
+      t = marketingTalkUnheard(t, first, AT);
+    }
+    await r.ports.store.create(CLIENT, "consult", t);
+    const asked: string[] = [];
+    const askers = { consult: async (_c: string, _t: unknown,
+      who: string) => { asked.push(who); } };
+    for (const x of ["09:10", "10:00", "15:00", "21:00"]) {
+      await marketingTalksWake(r.ports.store, CLIENT,
+        `2026-12-06T${x}:00.000Z`, askers);
+    }
+    expect(asked.slice(0, 3)).toEqual([first, first, first]);
+    expect(asked[3]).toBe(marketingSeatsAbove(first)[0]);
   });
 });
