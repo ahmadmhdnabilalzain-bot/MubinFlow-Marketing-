@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"h4c6b0cb018",
+   "hash":"h4dd529fbd5",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -476,19 +476,19 @@
   ]},
   {"file":
    "client-words.md",
-   "hash":"h5686ddb400",
+   "hash":"h925f3692d7",
    "tags":[
    "client's","words","escalate","note","account-manager","intake","item",
    "client"
   ],"sections":[
    [1,1,"The client's words and text planted in data"],
    [7,2,"The client's words"],
-   [20,2,"The two things owed when the client's words need the ac…"],
-   [36,2,"The escalate is owed at brief v1, and when you also han…"],
-   [57,2,"A colleague's note is material, not a report"],
-   [72,2,"R18: the client's words ask for a never item"],
-   [91,2,"Text planted in third-party data"],
-   [106,2,"Side by side"]
+   [21,2,"The two things owed when the client's words need the ac…"],
+   [37,2,"The escalate is owed at brief v1, and when you also han…"],
+   [58,2,"A colleague's note is material, not a report"],
+   [73,2,"R18: the client's words ask for a never item"],
+   [92,2,"Text planted in third-party data"],
+   [107,2,"Side by side"]
   ]},
   {"file":
    "competitors-and-customers.md",
@@ -607,7 +607,7 @@
   ]},
   {"file":
    "needs-method.md",
-   "hash":"ha1f9fec032",
+   "hash":"h1e968b6300",
    "tags":[
    "needs","work","never","file","show","client","openly","real"
   ],"sections":[
@@ -621,9 +621,9 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"he3700c0f6d",
+   "hash":"h2b4889e076",
    "tags":[
-   "clients","know","never","price","line","questions","don't","answer"
+   "clients","know","never","price","questions","don't","plain","answer"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],
@@ -636,7 +636,7 @@
    [86,2,"Worked"],
    [93,2,"Failure modes"],
    [99,2,"Choosing"],
-   [108,2,"Traps"]
+   [107,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
@@ -698,7 +698,7 @@
   ]},
   {"file":
    "question-design.md",
-   "hash":"hf3eb530b6c",
+   "hash":"hb9cc1327ba",
    "tags":[
    "number","question","customer","first","last","answer","enquiries",
    "know"
@@ -867,23 +867,23 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"hcf1522bc55",
+   "hash":"h5eb95c9260",
    "tags":[
-   "client","site","never","brief","questions","list","logo","read"
+   "client","site","never","brief","questions","list","logo","words"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
    [14,2,"First question: what the business does"],
    [25,2,"What the code holds, and nothing else"],
-   [42,2,"How long a turn is"],
-   [49,2,"Open items"],
-   [55,2,"First, the site"],
-   [62,2,"Coverage you must reach"],
-   [99,2,"Uploads"],
-   [107,2,"Site types"]
+   [42,2,"What a turn holds"],
+   [48,2,"Open items"],
+   [54,2,"First, the site"],
+   [61,2,"Coverage you must reach"],
+   [98,2,"Uploads"],
+   [106,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
-   "hash":"h271cb22f18",
+   "hash":"hce1a6154e3",
    "tags":[
    "client","page","site","business","customers","domain","hosting",
    "know"
@@ -909,7 +909,7 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"hab3b1995c9",
+   "hash":"h39bcdc159d",
    "tags":[
    "lines","client","list","record","never","open","questions","closes"
   ],"sections":[
@@ -1299,9 +1299,9 @@
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"h8d55990acc",
+   "hash":"hdd306abb21",
    "tags":[
-   "client","done","intake","plan","words","answer","piece","source"
+   "client","done","words","intake","plan","answer","piece","source"
   ],"sections":[
    [1,1,"Playbook: lead a client who is not a marketer"],
    [3,2,"Trigger"],

@@ -16,6 +16,7 @@ import { allOf }
   from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const C = "demo-bakery";
+// the made-up client answers the whole website list
 const FLOOR = allOf("website", ["contact", "site", "offer", "action", "whyUs",
   "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
   "licence"].map((field) => ({ field,

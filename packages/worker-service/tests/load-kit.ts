@@ -313,9 +313,9 @@ export async function setUp(h: ProdHost, c: string) {
     state: "paid", paidAt: "2026-12-01T00:00:00.000Z", notices: [],
     createdAt: "2026-12-01T00:00:00.000Z" } as never);
   if (!paid.ok) throw new Error(`${c} order: ${paid.message}`);
-  // the client has answered every line a plan approval asks (5dp)
-  for (const service of ["organic-social", "paid-social"]) {
-    await completeList(h.ports.store, c, `${c}-o1`, service);
+  // and has answered both lists plan approval asks for (5dp)
+  for (const s of ["organic-social", "paid-social"]) {
+    await completeList(h.ports.store, c, `${c}-o1`, s);
   }
   await linkPlatform(h, c);
   const o: any = await h.openClient(c, OWNER);

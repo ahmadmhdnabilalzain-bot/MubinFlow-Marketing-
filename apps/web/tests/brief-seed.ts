@@ -13,6 +13,7 @@ import { allOf }
 export const LIST = ["A website of five pages in English and Arabic",
   "A booking form that reaches you on WhatsApp",
   "Photography direction for every page"];
+// the made-up client answers the whole website list
 const FLOOR = allOf("website", ["contact", "site", "offer", "action",
   "whyUs", "feel",
   "pages", "tools", "language", "domain", "launch", "enquiries",
@@ -23,7 +24,8 @@ const FLOOR = allOf("website", ["contact", "site", "offer", "action",
           : field === "whyUs" ? "The finest bakery in Dubai, known for "
             + "its sourdough across the whole city"
             : field === "feel" ? "Warm, confident and generous"
-              : `answer for ${field}` })).concat(ASKED));
+              : `answer for ${field}` }))
+  .concat(ASKED));
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];

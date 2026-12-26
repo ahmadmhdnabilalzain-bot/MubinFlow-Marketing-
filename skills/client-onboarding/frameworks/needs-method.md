@@ -36,12 +36,12 @@ of it. Work it out; do not wait to be told.
 
 What your tools can find is never asked. Read the client's own site and
 the links they gave (`web_read`, `site_survey`, `web_capture`). Show
-what you found in one line and ask only if it is right (`found`).
+all you found and ask only if it is right (`found`).
 
 ## 3. Ask the fewest, most telling questions
 
-One matter at a time, in words that fit this business, in plain short
-sentences. Say why you need it. For a photo or screen say which ones
+One matter at a time, in words that fit this business, in plain
+words. Say why you need it. For a photo or screen say which ones
 matter most and how to take them (on a computer: full window; on a
 phone: a normal screenshot; a room or product: daylight, level, no
 people in shot unless they agreed). Say they may send files, a link, or
@@ -71,7 +71,7 @@ close one or change one. Send the whole list each time.
   ask them later, or that they confirm it before launch. If they send it
   unasked, it is used.
 - Silent or off topic: repeat the one open matter as a plain choice.
-- Asks a question back: answer it first, briefly and honestly, then
+- Asks a question back: answer it first, honestly, then
   return to the open matter.
 - Asks for something we do not sell: say so plainly; do not promise it.
 

@@ -5,6 +5,7 @@
 // its words back for a new cap; after three rounds the manager above both
 // rules. A new budget is a new matter. Code writes no seat's words.
 import { createHash } from "node:crypto";
+import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkEvent, marketingTalkOpen, marketingTalkUp,
@@ -80,13 +81,13 @@ async function again(o: Run, note: string) {
  * not to stand is set once more before either side speaks. */
 async function ruled(o: Run) {
   const next = await marketingTalkUp(o.kept.talk, {
-    rule: async (t) => {
+    rule: marketingRuling(async (t) => {
       const got = await seat(o, { role: t.ruler!, flag: "stands",
         question: "You are the manager above both. Does the click cap as "
           + "last set stand? Your ruling is final.",
         material: `${history(t)}\n${shown(o)}` });
       return { stands: got.yes, words: got.words };
-    },
+    }),
     have: async (who, t) => {
       if (t.stands === false && !o.kept.redone) {
         await again(o, whole(t.turns.filter((x) => x.kind === "ruling")

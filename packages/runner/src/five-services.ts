@@ -13,7 +13,7 @@ export function fiveServicesRule(root: string): string {
     .map((s) => `- ${s.name.en}`);
   return ["## What we do", "", "We do these and nothing else:",
     ...names, "", "If the client asks for work none of them covers, "
-    + "tell them in one plain sentence, in their language: \"That is "
+    + "tell them plainly, in their language: \"That is "
     + "not something we do.\" Do not write it into the brief, the "
     + "answers, a request or a point. A real question, fact or change "
     + "in the same message goes on as usual. When in doubt it is not "

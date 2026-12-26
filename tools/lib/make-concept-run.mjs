@@ -27,7 +27,7 @@ import {
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { judgeSet } from './concept-distinct-judge.mjs';
-import { hearConcept } from './concept-talk.mjs';
+import { hearConcept, heldBefore, liftRuled } from './concept-talk.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
@@ -278,6 +278,7 @@ async function judge(w, order, base, deps, c) {
     await distinctJudge(base.job, order, body, deps, c.distinctAbs);
     bad = conceptGateFaults(w.m, order, body, c.kept);
   }
+  bad = liftRuled(c, bad);
   if (bad.length > 0) {
     const fix = [...bad, ...(bad.some((f) => COUNCIL_FIELDS.test(f))
       ? [COUNCIL_RULE] : [])];
@@ -380,6 +381,14 @@ async function loop(w, order, life, base, deps, c) {
     const up = await hearConcept(c, j, base, { ...deps, remake });
     // made again under a ruling: that version is judged before any other
     if (up?.remade) { ruled = true; continue; }
+    // a talk this round left without its confirmations holds here
+    const left = await heldBefore(c, base, deps);
+    if (left) return { runs, why: left };
+    // stands, but a gate stopped it: that fault is lifted, the review runs
+    if (up?.accept && j.kind === 'gate') {
+      c.lifted = c.doc.record.envelope.version;
+      continue;
+    }
     if (j.approved || up?.accept) return { runs, doc: c.doc };
     if (up?.reject) return { runs, why: refusalOf(base, 'make-ruled-out: '
       + 'the ruling on the open talk refuses this document', [up.reject]) };
@@ -437,13 +446,16 @@ function recordOf(order, runs, c, cost) {
 export async function makeConcept(w, fileName, order, life, base, deps,
   council) {
   const dir = path.join(dirOf(fileName), 'docs');
-  const c = { order, docFile: path.join(dir, `${ART}.json`),
+  const c = { order, orderFile: fileName,
+    docFile: path.join(dir, `${ART}.json`),
     dir, reviews: [],
     benchAbs: path.join(dir, `${ART}-bench.json`),
     distinctAbs: path.join(dir, `${ART}-distinct.json`),
     talks: talksAt(path.join(dir, `${ART}-talks.json`)) };
   c.benchRel = rel(c.benchAbs);
   c.distinctRel = rel(c.distinctAbs);
+  const stuck = await heldBefore(c, base, deps);
+  if (stuck) return refuse([stuck]);
   const rule = await import('../../packages/contract/src/index.ts');
   if (cardPickOf(order)) {
     return expandCard(w, fileName, order, life, base, deps, council, c, rule);

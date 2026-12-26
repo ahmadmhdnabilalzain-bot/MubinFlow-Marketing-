@@ -58,6 +58,9 @@ export default async function Checkout({ params, searchParams }: {
   const order = all.find((o) => o.id === asked && o.tier !== "study")
     ?? all.filter((o) => o.tier !== "study" && o.tier !== "change").at(-1);
   const study = all.find((o) => o.tier === "study");
+  // no service on record: no price and no name until the chat asks (4tz)
+  const unnamed = !!order && order.state !== "paid"
+    && !(order.service ?? order.orderedServices?.[0]);
   const fee = await w.studyFee();
   const started = await w.study(client);
   const progress = started.ok ? await w.progress(client) : null;
@@ -121,7 +124,11 @@ export default async function Checkout({ params, searchParams }: {
           + "text-start hover:bg-wash"}>{t(`tier.${n}` as never)}
       </button>)}
     </form>}</Card>
-    {order ? <Card data-testid="order">
+    {unnamed ? <Card data-testid="order">
+      <PayStep client={client} order={order!.id} action={startPayment}
+        waiting="list-not-complete"
+        mend={payMend("list-not-complete", "", order!.id)} />
+    </Card> : order ? <Card data-testid="order">
       <h2 className="text-lg font-semibold">
         {order.tier === "change" ? held("tierChange")
           : t(`tier.${order.tier}` as never)}{DOT}
