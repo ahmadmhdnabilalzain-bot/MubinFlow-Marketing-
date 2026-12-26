@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T04:36Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T05:12Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` Measured anew, stricter: 7 of 57 kinds whole; every fault has an owner
+  `----` 7 of 57 kinds whole at last count; shared door: 209 of 4,330 tests red
 - **2.3** The manager's approval after checking the work is the confirmation
   `----` A manager says no, nothing changes, it goes on: 9 kinds; step 2
 - **2.4** Talks are open, like in a real company
@@ -40,9 +40,9 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Step 1: last full run 40 of 47; the six faults mended by report
+  `----` Step 1: 41 of 48 parts passed, 3 faults found, one mended, two in work
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
-  `----` Payment has the reader's yes; then the full check and my proof
+  `----` My proof passed so far (499 tests, types, app build); again on the last
 
 ## 3 Why an order stops, and how it never does
 
@@ -188,7 +188,7 @@ is added here the moment it comes.
 - **8.6** Tests that failed before the four tasks go
   `----` After the three tasks are on main
 - **8.7** Files no service uses are gone
-  `----` 9,770 unused files (579 MB) listed; deleted after merge 3
+  `----` 9,249 unused files (551 MB) listed; deleted after merge 3
 - **8.8** Every file left is read whole, not skimmed
   `----` After the map and the join
 - **8.9** Proof that nothing you asked to remove remains
@@ -197,6 +197,10 @@ is added here the moment it comes.
   `----` Lines left in all 23 agents found; last tests being sorted
 - **8.11** The tool guides stay; lines not from the makers are checked
   `o---` All 85 traced; mended when they move to the new pool
+- **8.12** Not one useless file or line of code; a check keeps it so
+  `----` Your order of 26 December; starts when you reopen the clean-up
+- **8.13** Old branches already whole on main go; the 233 others stay
+  `----` 2,402 counted; deleted in the clean-up
 
 ## 9 How every order is applied
 

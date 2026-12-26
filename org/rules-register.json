@@ -31606,6 +31606,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ee",
+   "source": {
+    "ledger": "5ee",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea the clean up should cover everything. I dont a single ",
+    "useless line of code or file in repo\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "When the clean-up runs: no unused file, export or line; a ",
+    "check for it."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

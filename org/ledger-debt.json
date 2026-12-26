@@ -1686,6 +1686,19 @@
   "added": "2026-12-26"
  },
  {
+  "id": "5ee",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "When the clean-up runs: no unused file, export or line; a check for it."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
   "id": "5eb",
   "grade": "partial",
   "unit": "lead",

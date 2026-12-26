@@ -1820,6 +1820,15 @@
   "why": "how the lead runs the workers; no code acts on it"
  },
  {
+  "id": "5ee",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the clean-up is stopped (5ed); its check for unused lines comes then"
+ },
+ {
   "id": "5eb",
   "class": "rule",
   "grade": "partial",

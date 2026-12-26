@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T04:53Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T05:12Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
@@ -12,50 +12,59 @@ services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = `w-join-23-loops` 15dcdd93 (M 2f4mwkwaPS2J9Z1aG4, whole: payment
-   in, reader's yes), joined on my branch; the two guide-gaps files are gone.
-   GitHub's whole check on it: run 51898772884, from 04:47Z. Then my proof on
-   my head, PR 70, main, proof on main. Known talk faults go to step 2, named
-   in the proof. Reds: M; payment K 2e6PQSRBPrWR6T2pZc; browser and package
-   jobs 2fJsWnxv1b2qqWE2mW. P 2gFGW8LK3XUjhKjAKr checks the payment files.
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 43b41b94. A reader's table
-   of 57 kinds (never
-   pushed): 7 whole. ONE door files every held row: 2ghZ3bdpHXz6ykAPau
-   `w-talks-one-row` c956bb74 (red, last to join), also website-design round
-   2. Paid repeats: 2gWqNddtE8CPqP3A4U `w-no-paid-repeat`, owns
-   approve-command.mjs. D 2ecpFHfEvD3gRVAPpR: a release without a yes bought
-   builds. J 2h9orvwKfzN3Su1HbN: ONE helper for what a visitor sees changed,
-   page and build review; then make-preview. N 2dfyTdusDqehizQ4Sg
-   `w-carried-held`. Q 2fvRRW9QgeY1ubgwwe 768fb58b, web 2cfYPrHtCimGnQSWG1
-   `w-talks-copy` 0a61acca, L 2cfnmfnfSwqDsyZ7KA (deletes the roads without a
-   picture). App: 2fnRiF7RtmfAjEJtiw `w-app-clock-b` 67808cb1 joins p2
-   2fb6Lf7Am818gLYsdC f242617a (reader's yes) and H 2eNy3j6D6s93EfmEuV
-   eda100a4; H then `w-wish-talk`, p2 `w-chat-reply`. Readers:
-   2eyGofKkN6RMWLfFJC, 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3,
-   2ehDAU9eN2GumQaRnf. Then check.yml on it.
+   STEP 1 = `w-join-23-loops` 15dcdd93 (M 2f4mwkwaPS2J9Z1aG4), joined on my
+   branch. GitHub's whole check, run 51898772884: 41 of 48 good, three faults:
+   (1) w-door-batch, mended 0d6a651c on `w-talks-k`, M holds it; (2)
+   team-kinds: no words on the team's screen for held money, K
+   2e6PQSRBPrWR6T2pZc; (3) eval-run's first call over 5 s, 2fJsWnxv1b2qqWE2mW.
+   M pushes ONCE with all three, then whole check, my proof anew, PR 70, main,
+   proof on main. My proof on 15dcdd93: 99 of 99, talks 400 of 400, typecheck,
+   web build good. P 2gFGW8LK3XUjhKjAKr: YES on its payment. Left out on
+   purpose: 41f764b9 (merge 3), 7d708a9c (step 2, in `w-app-clock-b`). Known
+   talk faults go to step 2, named in the proof.
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`. A reader's table of 57
+   kinds (never pushed): 7 whole. WAITS MOST FOR one door that files every
+   held row: 2ghZ3bdpHXz6ykAPau `w-talks-one-row` c956bb74 (209 of 4,330 red),
+   N 2dfyTdusDqehizQ4Sg helps on `w-one-row-n`. READERS' NO stands on:
+   `w-no-paid-repeat` (2gWqNddtE8CPqP3A4U; one fingerprint of everything the
+   model is given; its older head e7053106 is in core), D 2ecpFHfEvD3gRVAPpR
+   `w-talks-d` (builds bought without a yes), J 2h9orvwKfzN3Su1HbN `w-talks-j`
+   (compare pages opened in a browser, never source), H 2eNy3j6D6s93EfmEuV
+   `w-app-clock-engine` b9d2b129 (intake watch, seven points). Read by nobody
+   yet: H `w-wish-talk` 65fa1315, `w-talks-word` 37f5ff90, J `w-page-quiet`
+   a0e569c9 (P reads). Q 2fvRRW9QgeY1ubgwwe `w-full-talks-c`, web
+   2cfYPrHtCimGnQSWG1 `w-talks-copy` 3c9576a7 (not yet), L 2cfnmfnfSwqDsyZ7KA
+   `w-talks-l9` (then: a client's late photo must reach a running order), p2
+   2fb6Lf7Am818gLYsdC `w-chat-reply` (a failed chat turn is never lost). App:
+   2fnRiF7RtmfAjEJtiw `w-app-clock-b` 3adade7e. 2dcDznHVwUcBBfXqFQ checks its
+   old points on core. Readers: 2eyGofKkN6RMWLfFJC (the 57 again),
+   2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3, 2ehDAU9eN2GumQaRnf. Then check.yml
+   on core.
 ONLY STEPS 1 AND 2 HAVE WORKERS (5ed, 04:51Z): "Start wrapping up the sub
 sessions that are not related to step 1 and 2." Those of merge 3 and of the
 clean-up save, hand over and stay idle; their branches are kept; nobody
 goes on with them before the owner's word.
-MERGE 3 (STOPPED). Joined version: `w-old-pool-join` d34bbfdd
-(2hLXYKhrvyYV7NYHEW;
-   signing, connect gates, tiers in). Next browser 97baded8, examples 976014d4
-   (2gAiQEg8oUhH1EZipz), agent lines d1a40941 (2g3XogYceJ7Gevey7p; I read
-   37baf3c9 before merge 3), ads budget cfbb56d6. List 2ezDMnL8xJ6wTHvFRw
-   `w-tiers-out` 4987f1d4; the three old SIZES go only after step 1's payment
-   is in there (docs/verification/tiers-readers.md). Payment
-   2eRR9MBAvVreW15gMw 956e8801 (refused, in work); 13 journeys CI
-   2fJsWnxv1b2qqWE2mW; C 2fg5y8GQYiGh914xG7 `w-answers-reach-3` d87a267a
-   (private numbers refused twice), then client logo to posts; browser B
-   2cubj9sbXTYXePY6LW `w-intake-reds`; no limits 820ca445, H bb695614,
-   `w-job-dir`, chat join 862ea6bf, one door for made files (K); `w-old-ways`
-   joins last; file map 69e57f3c (9,249 files, 551 MB) made anew at the end.
+MERGE 3 (STOPPED). Joined: `w-old-pool-join` f36cda9a (2hLXYKhrvyYV7NYHEW;
+   reds ads-door 5, no-ceiling 3, no-count-end 1); then list A `w-tiers-out`
+   ad8fc320, step 1, the three old SIZES (docs/verification/tiers-readers.md)
+   on a new branch; agent lines `w-agent-lines` (I read 37baf3c9 first);
+   payment `w-payment-door` 224da4c0, refused: paid 12, form 24 made 24; ads
+   budget `w-paid-budget` 9fe6689b; journeys `w-journeys-reds` afad67ee, 12
+   red; examples 05910a45, 3bdbec5b, 453d2da8; `w-answers-reach-3` d87a267a,
+   `w-built-from` 10832ce1; browser `w-intake-browser` 0992dd07,
+   `w-intake-reds`; no limits 820ca445 (revert 88de7841, c0394f93); H
+   bb695614, `w-job-dir`, 862ea6bf, `w-service-order`; K 41f764b9, 7e30ea37,
+   17ae19aa; `w-old-ways` joins LAST, once (155 conflicts); file map 69e57f3c
+   (9,249 files, 551 MB) made anew at the end.
    Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
    2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order` 0eef33a5;
    `w-clean-docs` fee5435a. Kept: screens of Brokers, Projects, the 53
    study. His website order, old trials go.
+   IT COVERS EVERYTHING (5ee, 05:13Z): "I dont a single useless line of
+   code or file in repo": unused files, exports, lines, spent briefs, and
+   the 2,402 branches whole on main (never the 233 of 5ec); then a check.
    The audit report and its list of fixes are void: "audit report is
    useless now cause the whole code changed" (26 December). No work on it.
    THEN (5dn) small tests, one at a time, by his word, each run twice.

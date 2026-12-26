@@ -5806,3 +5806,7 @@ The owner's words are in
   not related to step 1 and 2." At 04:51 UTC the workers of merge 3 and of
   the clean-up were told to save, hand over and stop; nothing is deleted.
   Rule: only steps 1 and 2 have workers until the owner says otherwise.
+- **5ee** (2026-12-26) Owner, on the clean-up: "Yea the clean up should
+  cover everything. I dont a single useless line of code or file in repo".
+  Told: 2,402 branches wholly on main have no use, the 233 old ones stay.
+  Rule: the clean-up covers all files, code lines and spent branches.
