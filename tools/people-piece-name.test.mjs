@@ -107,7 +107,8 @@ test('two slides of one carousel are two pieces', async () => {
   const seen = [];
   await withActions({ pieceId: 'p1' }, () => sceneSet({
     w: { picture: 'cover', design: { slides: [{ picture: 'a desk' },
-      { picture: 'a door' }] } }, cover: Buffer.from('c'), who: { business: 'A cafe', order: 'o1' },
+      { picture: 'a door' }] } }, cover: Buffer.from('c'),
+    who: { business: 'A cafe', order: 'o1' },
     doors: { read: async () => ({ people: false, under21: false }) },
     keep: (_n, _k, make) => make(),
     edit: async () => {

@@ -28,9 +28,9 @@ const withdrawn = (text) => [...text.matchAll(
   return (why.match(/\p{L}[\p{L}\p{M}]*/gu)?.length ?? 0) >= 3;
 });
 
-/** The open talk a pass may not close: it passes the very files returned
- * and withdraws nothing, so unchanged work would pass as changed. */
-function barePass(file, talks, base, a, returned, text) {
+/** The talk a pass may not close: it passes bytes that were returned and
+ * withdraws nothing, so unchanged work would pass as changed. */
+function barePass(file, talks, own, a, returned, text) {
   const take = takeOf(a.media);
   const before = readKept(file, []);
   if (returned) {
@@ -38,8 +38,25 @@ function barePass(file, talks, base, a, returned, text) {
     return undefined;
   }
   if (!before.includes(take) || withdrawn(text)) return undefined;
-  return talks.findLast((t) => t.id.split('#')[0] === base
-    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
+  const mine = talks.filter((t) => t.id.startsWith(own));
+  return mine.findLast((t) => t.state !== 'confirmed'
+    || (ruledStop(t) && !t.acted)) ?? mine.at(-1);
+}
+
+/** Bytes a confirmed talk accepted are no longer returned ones. */
+function accepted(file, a) {
+  const take = takeOf(a.media);
+  withFile(file, () => keepJson(file, readKept(file, [])
+    .filter((x) => x !== take)));
+}
+
+/** A closed talk keeps no row, whichever run closed it. */
+function dropRows(a, talks, own) {
+  const last = new Map(talks.filter((t) => t.id.startsWith(own))
+    .map((t) => [t.id, t]));
+  for (const t of last.values()) {
+    if (t.state === 'confirmed' && !owed(t)) rowGone(a.order, t.id);
+  }
 }
 
 /** True unless the answer's last verdict line says pass. */
@@ -237,12 +254,16 @@ export async function mediaTalk({ a, text, returned, say }) {
     : baseOf(talks, `${stem}:${piece}@`, a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
-  const bare = barePass(`${mark}-returned.json`, talks, base, a, returned,
-    text);
+  const own = base.split('@')[0] === base ? base
+    : `${base.split('@')[0]}@`;
+  const back = `${mark}-returned.json`;
+  const bare = barePass(back, talks, own, a, returned, text);
   if (bare) {
     fileRow(a, bare.id, `${bare.id} is held: its returned take was passed `
       + 'with the finding not withdrawn');
-    return { talk: bare, line: talkLine(bare) };
+    const held = bare.state === 'confirmed'
+      ? { ...bare, state: 'returned' } : bare;
+    return { talk: held, line: talkLine(held) };
   }
   noteTake(`${mark}-takes.json`, a, rulingsOf(talks.findLast((t) =>
     t.id.split('#')[0] === base)));
@@ -254,7 +275,8 @@ export async function mediaTalk({ a, text, returned, say }) {
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say, newTake(mark, a, say, lines)), save });
   holdFor(a, talk);
-  if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, talk.id);
+  if (talk?.state === 'confirmed' && !owed(talk)) accepted(back, a);
+  dropRows(a, talks, own);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
     line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };

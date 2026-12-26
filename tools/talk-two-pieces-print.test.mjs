@@ -9,7 +9,8 @@ import test from 'node:test';
 import { withActions } from './lib/actions.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
-import { mediaTalk, returnedBy } from './lib/media-talk.mjs';
+import { mediaTalk, returnedBy, reviewTalkFault }
+  from './lib/media-talk.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
 import { fakeCommand, openTalkWorld } from './lib/open-talk-testkit.mjs';
@@ -231,4 +232,48 @@ test('open-talk: a remade picture ends the old talk as replaced',
     const [old] = w.talks();
     assert.match(old.turns.at(-1).text, /^Replaced by /);
     assert.deepEqual(w.talks().filter((t) => t.state !== 'confirmed'), []);
+  });
+
+/** One piece of work reviewed take after take. */
+function reviews() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'takes-'));
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, '{"jobNumber":"J1"}');
+  const file = path.join(dir, 'a.png');
+  const run = (take, text) => {
+    fs.writeFileSync(file, take);
+    return mediaTalk({ a: { role: 'creative-director', maker: 'film-editor',
+      job: 'J1', order, step: 'pictures', piece: 'A', media: [file],
+      out: path.join(dir, 'review.md') }, text, returned: returnedBy(text),
+    say: async (who, c) => makerWords(c.task) });
+  };
+  const rows = () => JSON.parse(fs.readFileSync(order, 'utf8')).approvals
+    ?? [];
+  return { order, run, rows };
+}
+
+test('media-review: returned bytes stay returned after another take passes',
+  async () => {
+    const w = reviews();
+    await w.run('dark', 'Too dark to read.\nVerdict: returned');
+    await w.run('light', 'Reads well.\nVerdict: pass');
+    const got = await w.run('dark', 'Fine.\nVerdict: pass');
+    assert.notEqual(reviewTalkFault(got.line), '');
+    assert.equal(w.rows().length, 1);
+    const said = await w.run('dark', 'Withdrawn: it reads at full size.\n'
+      + 'Verdict: pass');
+    assert.equal(reviewTalkFault(said.line), '');
+    assert.deepEqual(w.rows(), []);
+  });
+
+test('media-review: a run that died leaves no row for a closed talk',
+  async () => {
+    const w = reviews();
+    await w.run('dark', 'Too dark to read.\nVerdict: returned');
+    const [row] = w.rows();
+    await w.run('light', 'Reads well.\nVerdict: pass');
+    // the talk was saved confirmed; the run died before the row went
+    fs.writeFileSync(w.order, JSON.stringify({ approvals: [row] }));
+    await w.run('light', 'Reads well.\nVerdict: pass');
+    assert.deepEqual(w.rows(), []);
   });

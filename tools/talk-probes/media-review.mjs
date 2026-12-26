@@ -16,7 +16,9 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-')) {
     media: ['a.png'], out: path.join(dir, 'review.md') };
   let got;
   for (const v of verdicts) {
-    const text = `Read.\nVerdict: ${v}`;
+    // the same bytes pass after a return only by a declared withdrawal
+    const back = v === 'pass' ? 'Withdrawn: it reads at full size.\n' : '';
+    const text = `Read.\n${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,
     c) => makerWords(c.task)) });
