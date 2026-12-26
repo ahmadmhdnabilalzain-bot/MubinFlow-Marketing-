@@ -175,7 +175,7 @@ export const against = (talks, at) => (talks ?? []).filter((t) =>
   .map(refusedBy).filter(Boolean);
 
 const APPLIED = 'New work came on the ruling.';
-const NOTHING_NEW = 'No new work came on the ruling.';
+export const NOTHING_NEW = 'No new work came on the ruling.';
 const TRIED = 'A try at the ruled work begins.';
 const FREE_TRIED = 'A try at the ruled work, which costs no make, begins.';
 const DIED = 'the run stopped during it';
