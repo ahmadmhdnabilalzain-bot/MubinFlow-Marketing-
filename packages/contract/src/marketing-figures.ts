@@ -230,6 +230,9 @@ export const MarketingAlarm = z.strictObject({
   closedAt: Timestamp.optional(),
   /** What closed a held matter's row. */
   closedWhy: text(1, 400).optional(),
+  /** The row only waits for its talk: it closes when the talk has ended
+   * with nothing owed. Any other row is closed by who raised it. */
+  untilTalkEnds: z.boolean().optional(),
   /** What the row said before it was brought up to now or reopened. An
    * answer kept here is never read as an answer to a later hold. */
   history: z.array(z.strictObject({ figures: text(1, 400),

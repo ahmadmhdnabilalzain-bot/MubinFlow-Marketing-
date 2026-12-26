@@ -162,7 +162,8 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
       // a failed read is never "nothing to do": told, and asked again
       if (!t.ok && !await marketingTalkHeldAlarm(ops, client, c,
         `talk ${c.id}: the task of ${who} ${t.code === "not-found"
-          ? "is gone" : "cannot be read"}; it is asked again`, now)) {
+          ? "is gone" : "cannot be read"}; it is asked again`, now,
+        undefined, true)) {
         throw new Error(`talk ${c.id}: nobody was told`);
       }
       if (t.ok ? t.record.agent !== who || t.record.artifact === "consult"

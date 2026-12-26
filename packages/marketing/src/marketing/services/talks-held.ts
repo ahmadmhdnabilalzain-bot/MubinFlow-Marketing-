@@ -36,12 +36,14 @@ type Shelf = MarketingAlarm["shelf"];
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
   at: string, shelf?: Shelf,
-  owner: MarketingAlarm["owner"] = "account-manager"): Promise<boolean> {
+  owner: MarketingAlarm["owner"] = "account-manager",
+  untilTalkEnds = false): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
-    owner, ...shelf ? { shelf } : {} });
+    owner, ...shelf ? { shelf } : {},
+    ...untilTalkEnds ? { untilTalkEnds } : {} });
   const w = await store.create(client, "alarm", alarm);
   if (w.ok) return true;
   if (w.code !== "exists") return false;
@@ -61,11 +63,15 @@ export async function marketingHeldAlarm(store: MarketingStore,
       raisedAt: was.raisedAt, ...was.closedAt ? { closedAt: was.closedAt }
         : {}, ...was.answer ? { answer: was.answer } : {} }];
     const { answer: _a, closedAt: _c, closedWhy: _w, escalatedAt: _e,
-      escalatedTo: _t, toldUp: _u, ...fresh } = was;
-    const next = open ? { ...was, figures: alarm.figures,
+      escalatedTo: _t, toldUp: _u, untilTalkEnds: _k, ...fresh } = was;
+    // the newest reason says whether the talk's end is its end
+    const { untilTalkEnds: _o, ...kept } = was;
+    const next = open ? { ...kept, ...untilTalkEnds ? { untilTalkEnds }
+      : {}, figures: alarm.figures,
       clientWords: alarm.clientWords, history }
       : { ...fresh, raisedAt: at, answerBy: alarm.answerBy,
-        figures: alarm.figures, clientWords: alarm.clientWords, history };
+        figures: alarm.figures, clientWords: alarm.clientWords, history,
+        ...untilTalkEnds ? { untilTalkEnds } : {} };
     if ((await store.replace(client, "alarm", next, got.version)).ok) {
       return true;
     }
@@ -114,9 +120,10 @@ export async function marketingAboutHeld(ops: MarketingStoreOps,
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,
-  shelf?: Shelf): Promise<boolean> {
+  shelf?: Shelf, untilTalkEnds = false): Promise<boolean> {
   const name = marketingTalkHeldSubject(t);
-  return marketingHeldAlarm(store, client, name, name, figures, at, shelf);
+  return marketingHeldAlarm(store, client, name, name, figures, at, shelf,
+    "account-manager", untilTalkEnds);
 }
 
 /** Every talk of `talks` that waits for a person, told once each. */
@@ -125,7 +132,8 @@ export async function marketingTalksHeldTold(store: MarketingStore,
   at: string, shelf?: Shelf): Promise<void> {
   for (const t of talks.filter(marketingTalkNeedsPerson)) {
     const why = `${what}: ${t.asker} with ${t.to} is held`;
-    if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf)) {
+    if (!await marketingTalkHeldAlarm(store, client, t, why, at, shelf,
+      true)) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
   }
@@ -180,11 +188,12 @@ export async function marketingTalkHeldRelease(store: MarketingStoreOps,
     || alarm.shelf !== undefined;
 }
 
-/** Every open row whose talk is confirmed with nothing left to do. */
+/** Every open row that waited for a talk now confirmed, nothing owed. */
 export async function marketingTalkRowsOver(store: MarketingStoreOps,
   client: string, at: string): Promise<void> {
   const rows = await store.list(client, "alarm", (a) =>
-    a.kind === "talk-held" && a.closedAt === undefined);
+    a.kind === "talk-held" && a.closedAt === undefined
+    && a.untilTalkEnds === true);
   const talks = await store.list(client, "consult");
   // a failed read says nothing is over
   if (!rows.ok || !talks.ok) return;
