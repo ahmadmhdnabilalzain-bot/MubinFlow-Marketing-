@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync }
   from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { createCanvas } from "@napi-rs/canvas";
 import { NextRequest } from "next/server";
 import { approvalOrder }
@@ -26,6 +27,7 @@ import {
   socialTick,
 } from "../src/server/social-test-kit";
 import { fileHeld } from "../src/server/made-work";
+import { handOut } from "../src/server/release-ref";
 import { signPreviewLink } from "../src/lib/preview-link";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
 import { keepZip } from "../src/server/zip-store";
@@ -260,4 +262,28 @@ describe("made work of an unpaid order", () => {
       expect(await out(), "unpaid").toBe(false);
     }, 60_000);
   }
+});
+
+describe("a download while a talk is open", () => {
+  it("waits, and goes once the talk is confirmed", async () => {
+    await paid(true);
+    const s = w.kit.ports.store;
+    const at = "2026-12-05T09:00:00Z";
+    const talk = { ...marketingTalkOpen({ id: "talk-zip", client: CLIENT,
+      n: 1, channel: "consult", opener: "copywriter",
+      to: "creative-director", askerTask: "a1", consultTask: "c1",
+      question: "Which one?" }, at), order: SOCIAL };
+    const made = await s.create(CLIENT, "consult", talk);
+    expect(made.ok, JSON.stringify(made)).toBe(true);
+    const zip = async () => (await zipOf(w.owner, CLIENT, SOCIAL, 1)).ok;
+    const file = () => handOut("client", CLIENT, AD_REF);
+    expect(await zip()).toBe(false);
+    expect(await file()).toBeNull();
+    const g = await s.get(CLIENT, "consult", "talk-zip");
+    if (!g.ok) throw new Error(g.message);
+    await s.replace(CLIENT, "consult", { ...g.record,
+      state: "confirmed", answer: "Yes.", answeredAt: at }, g.version);
+    expect(await zip()).toBe(true);
+    expect(await file()).not.toBeNull();
+  }, 60_000);
 });

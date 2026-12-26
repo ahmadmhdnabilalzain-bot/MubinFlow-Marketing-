@@ -25,6 +25,7 @@ import { orderOfJob } from "./mine-concepts";
 import { readZip } from "../zip-store";
 import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
+import { jobTalkShut } from "../talk-shut";
 
 const OWN = ["client-owner", "client-member"] as const;
 type To = { kind: "user"; userId: string;
@@ -233,6 +234,9 @@ export async function zipOf(seat: Seat, client: string, job: string,
   if (!s.ok) return s;
   if (await jobHeld(seat, s.value.ports.store, client, job)) {
     return no("not-found", "there is no such download");
+  }
+  if (await jobTalkShut(s.value.ports.store, client, job)) {
+    return no("final-check", "our final checks are not finished");
   }
   const d = await s.value.ports.store.get(client, "job-delivery",
     `${job}/v${version}`);

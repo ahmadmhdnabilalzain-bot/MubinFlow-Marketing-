@@ -3,6 +3,7 @@ import { typeOf } from "./files";
 import { fileHeld } from "./made-work";
 import { kit } from "./host";
 import { releaseFacts, releaseTool } from "./release-load";
+import { fileTalkShut } from "./talk-shut";
 
 /** The one door for a kept file: every road that hands one out asks
  * here. "clean" when the original goes as it is; else the marked copy,
@@ -13,7 +14,8 @@ export async function handOut(to: "agency" | "client", client: string,
 Promise<"clean" | { bytes: Uint8Array; type: string } | null> {
   if (to === "agency") return "clean";
   const { ports } = await kit();
-  if (await fileHeld(ports.store, client, ref)) return null;
+  if (await fileHeld(ports.store, client, ref)
+    || await fileTalkShut(ports.store, client, ref)) return null;
   const facts = await (await releaseFacts()).refFacts(ports.store, client,
     ref);
   const { mayGoClean, release } = await releaseTool();
