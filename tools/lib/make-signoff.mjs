@@ -43,7 +43,7 @@ function signOrder(fileName, order, artifact, who, typed, doc, said) {
     // the whole sentence the word was in, with the question and date
     ...(said ? { said } : {}),
     // the round is the version shown: a yes counts for no other
-    round: mark.version ?? 1, done: true, talks: [],
+    round: mark.version ?? 1, done: true,
     at: uae(Date.now()), files: [mark.doc], findings: 0, points: [],
     returns: 0, decidedBy: null, costUsd: 0,
     orderFileVersion: order.orderVersion ?? 1 });

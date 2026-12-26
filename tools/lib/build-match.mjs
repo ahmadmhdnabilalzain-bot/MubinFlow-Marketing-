@@ -121,7 +121,8 @@ function entryFaults(order, m, approved, orderFile) {
   if (!approved.some((p) => p.sha256 === m.picture)) {
     out.push('build match: the compared picture is not the approved one');
   }
-  if (m.verdict !== 'match' && !ruledOn(order, 'build-match', m.record)) {
+  if (m.verdict !== 'match' && !ruledOn(order, 'build-match', m.record,
+    m.build?.sha256)) {
     out.push(`build match: version ${m.version} differs from the `
       + `approved picture: ${m.note}`);
   }
@@ -140,14 +141,18 @@ function entryFaults(order, m, approved, orderFile) {
 
 /** True while the newest build of a pictured order has no comparison
  * that matches: the order's own step before approval (4qh, 4lc). */
-export function matchDue(order) {
+export function matchDue(order, orderFile) {
+  // without the folder a yes cannot be held to its bytes
+  if (!orderFile) throw new Error('match due: the order file is needed');
   const rec = buildRecordOf(order);
   try {
     if (!rec || approvedPictures(order).length === 0) return false;
   } catch { return true; /* a lost picture is the step's to report */ }
+  // the folder as it stands now: a yes counts for its bytes only
+  const now = buildOf(order, orderFile)?.sha256;
   return !list(order.buildMatch).some((m) => m.verdict === 'match'
-    && m.record === rec.stamp)
-    && !ruledOn(order, 'build-match', rec.stamp);
+    && m.record === rec.stamp && (!now || m.build?.sha256 === now))
+    && !ruledOn(order, 'build-match', rec.stamp, now);
 }
 
 /** The order with one comparison filed on it. */

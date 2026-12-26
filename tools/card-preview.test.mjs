@@ -129,6 +129,7 @@ async function run(reads, more = {}) {
       }
       if (q.task.startsWith(TALK_FORM.rule)) {
         ruledOn = q.task;
+        more.ruling?.(out);
         return { text: JSON.stringify({ stands: more.stands === true,
           words: 'decided by the manager' }) };
       }
@@ -150,6 +151,7 @@ async function run(reads, more = {}) {
         return { text: 'The lettering is what I could make.' };
       }
       read.push(q.files.map((f) => f.name));
+      more.during?.(out);
       const more1 = Array.isArray(more.read)
         ? more.read[Math.min(n, 1)] : more.read;
       return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
@@ -368,3 +370,90 @@ test('the reader\'s yes on a remade picture is the reader\'s own words',
     assert.equal(t.turns.at(-1).by, 'quality-reviewer');
     assert.equal(t.turns.at(-1).text, 'Now it is right.');
   });
+
+test('bytes rewritten while the reader looks are not the judged picture',
+  async () => {
+    const swap = (out) => fs.writeFileSync(path.join(out,
+      `${card.id}-picture-1.png`), 'OTHER BYTES');
+    const r = await run([good], { during: swap });
+    assert.deepEqual(fs.readFileSync(path.join(r.dir, 'preview.png')), PNG);
+    const before = r.read.length;
+    await r.again();
+    assert.equal(r.read.length, before + 1, 'the new bytes are judged anew');
+  });
+
+const heldRowsIn = (out) => {
+  const file = path.join(out, 'held.json');
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+};
+
+/** Both paid takes faulted and the manager ruled the picture out. */
+const ruledOut = async () => {
+  const r = await run([good.slice(1), good.slice(1), good]);
+  const handIn = path.join(r.out, `${card.id}-handed.png`);
+  return { ...r, handIn };
+};
+
+test('a ruled-out card: the row has the ruling whole and the way in',
+  async () => {
+    const r = await ruledOut();
+    assert.equal(r.row.outcome, 'held');
+    const [row, ...more] = heldRowsIn(r.out);
+    assert.deepEqual(more, []);
+    assert.ok(row.why.includes('decided by the manager'), row.why);
+    assert.ok(row.why.includes(r.handIn), row.why);
+  });
+
+test('the refused picture handed in again is never acted', async () => {
+  const r = await ruledOut();
+  fs.copyFileSync(path.join(r.out, `${card.id}-picture-2.png`), r.handIn);
+  const reads = r.read.length;
+  for (let n = 0; n < 3; n += 1) {
+    assert.equal((await r.again()).outcome, 'held');
+  }
+  assert.equal(r.read.length, reads, 'nothing is read again');
+  assert.equal(heldRowsIn(r.out).length, 1);
+  assert.equal(r.sent.length, 2, 'no third take');
+});
+
+test('a new picture handed in is judged on its own bytes and acted',
+  async () => {
+    const r = await ruledOut();
+    const fresh = Buffer.concat([PNG, Buffer.from('HANDED')]);
+    fs.writeFileSync(r.handIn, fresh);
+    const row = await r.again();
+    assert.equal(row.outcome, 'passed', row.reasons.join('; '));
+    assert.deepEqual(fs.readFileSync(path.join(r.dir, 'preview.png')), fresh);
+    assert.deepEqual(heldRowsIn(r.out), []);
+    assert.equal(r.sent.length, 2, 'no third take is bought');
+    const [talk] = JSON.parse(fs.readFileSync(path.join(r.out,
+      `talks-${card.id}.json`), 'utf8'));
+    assert.ok(talk.acted);
+  });
+
+
+for (const when of ['after', 'during']) {
+  test(`a ruling counts for the bytes it was given on only: ${when}`,
+    async () => {
+      const faulted = { differences: ['the mark is tilted'] };
+      const swap = (out) => [1, 2].forEach((n) => fs.writeFileSync(path.join(
+        out, `${card.id}-picture-${n}.png`), Buffer.concat([PNG,
+        Buffer.from(`OTHER ${n}`)])));
+      const more = { stands: true, read: { logo: faulted },
+        ...(when === 'during' && { ruling: swap }) };
+      const r = await run([good], more);
+      assert.equal(r.row.outcome, 'passed', r.row.reasons.join('; '));
+      more.stands = false;
+      delete more.ruling;
+      if (when === 'after') swap(r.out);
+      for (const n of [1, 2]) {
+        const row = await r.again();
+        assert.equal(row.outcome, 'held', `run ${n}`);
+        assert.ok(row.reasons.length);
+      }
+      const talks = JSON.parse(fs.readFileSync(path.join(r.out,
+        `talks-${card.id}.json`), 'utf8'));
+      assert.equal(talks.length, 2, 'the new fault has its own talk');
+      assert.equal(heldRowsIn(r.out).length, 1);
+    });
+}

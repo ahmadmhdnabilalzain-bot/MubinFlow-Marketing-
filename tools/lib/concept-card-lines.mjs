@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { cardPickOf } from './card-pick.mjs';
 import { briefPages, productsOf } from './site-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
+import { mustRead } from './named-intake.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const MENU = 'Menu leads:';
@@ -59,8 +60,9 @@ export function cardLines({ brief, deliverables, products, menu,
     ...linesOf(CLOSING, actions)];
 }
 
-const readJson = (f) => {
-  try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch {
+const readJson = (f, failed = () => {}) => {
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) {
+    failed(e);
     return {};
   }
 };
@@ -73,7 +75,8 @@ const briefOf = (order) => {
 
 /** The lines of an order's card concept, from what it holds on file. */
 export function orderCardLines(order) {
-  const intake = order.intake?.file ? readJson(order.intake.file) : {};
+  const intake = order.intake?.file ? readJson(order.intake.file,
+    (e) => mustRead(order, e)) : {};
   return cardLines({ order, brief: briefOf(order),
     deliverables: list(intake.deliverables?.list),
     products: list(suiteRecordOf(order)?.live),

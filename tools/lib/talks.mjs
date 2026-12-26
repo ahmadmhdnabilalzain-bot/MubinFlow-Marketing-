@@ -32,6 +32,7 @@ import path from 'node:path';
 import { readAs, writeRead } from './file-lock.mjs';
 import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
+import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -273,14 +274,27 @@ async function move(r, t, spec, at, file) {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
-  const v = await spec.read(t, t.answer);
+  // a silent asker is read again only when the clock has woken it
+  if (silentHeld(t)) return LATER;
+  let v = await spec.read(t, t.answer);
+  // a clean reply with no words of its own is asked once more
+  if (v !== LATER && v?.settled === true && spokenOf(v) === undefined) {
+    v = await spec.read(t, t.answer, { wordsWanted: true });
+  }
   if (v === LATER) return LATER;
   if (typeof v?.settled !== 'boolean') {
     throw new Error('talk: the opener did not say settled or not');
   }
+  const said = spokenOf(v);
+  // still none: the seat is silent, and code settles nothing for it
+  if (v.settled && said === undefined) {
+    await file(unsaid(t, t.asker, at()));
+    return LATER;
+  }
   return v.settled
-    ? r.marketingTalkConfirm(t, t.asker, words(v.words, t.asker), at())
-    : r.marketingTalkAgain(t, t.asker, words(v.words, t.asker), at());
+    ? r.marketingTalkConfirm(t, t.asker, words(said, t.asker), at())
+    : r.marketingTalkAgain(t, t.asker, words(said ?? v.words, t.asker),
+      at());
 }
 
 /** Runs one talk as far as its seats act, to its confirmation. It is

@@ -46,7 +46,8 @@ test('the whole step, free: each agent, its model and its guides',
 
 test('planted: under 90 is adjusted and scored again', async (t) => {
   const d = deps(list, { review: (calls) => ({ score: calls.filter((c) =>
-    c.name === 'review').length > 1 ? 92 : 60, adjustments: [{ what: 'x',
+    c.name === 'review').length > 1 ? 92 : 60, words: 'My verdict.',
+  adjustments: [{ what: 'x',
     where: 'press', rule: 'way back' }] }) });
   assert.equal((await interactionStep(scratch(t).ctx, d)).ok, true);
   assert.deepEqual(d.calls.map((c) => c.name).slice(3),
@@ -57,7 +58,8 @@ test('planted: under 90 is adjusted and scored again', async (t) => {
 const under = (changes, passAt = 99) => {
   const count = (calls, n) => calls.filter((c) => c.name === n).length;
   return deps(list, { review: (calls) => ({ score: count(calls, 'review')
-    >= passAt ? 92 : 70, adjustments: [{ what: 'x', where: 'y',
+    >= passAt ? 92 : 70, words: 'My verdict.',
+  adjustments: [{ what: 'x', where: 'y',
     rule: 'z' }] }), adjust: (calls) => ({ ...planOf(), ...(changes
     ? { note: `take ${count(calls, 'adjust')}` } : {}) }) });
 };

@@ -18,7 +18,8 @@ test('a document is read and each seat asks on its own model', async () => {
     assert.match(read.text, /date bread/);
     const asked = [];
     const call = async (q) => { asked.push(q.model);
-      return { text: '{"facts":[],"lost":[],"wrong":[],"leftOut":[]}' }; };
+      return { text: '{"facts":[],"lost":[],"wrong":[],"leftOut":[],'
+        + '"words":"Nothing is lost."}' }; };
     await sheetOf({ ask: (q) => sheetAsk(q, call), name: read.name,
       text: read.text, doc: 'd1', kind: 'file' });
     assert.deepEqual(asked, ['claude-opus-5-6', 'claude-sonnet-5-6']);
