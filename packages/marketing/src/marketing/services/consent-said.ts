@@ -133,6 +133,15 @@ async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
   return got;
 }
 
+/** A no that one seat heard and the other did not: a person looks. */
+const oneNo = (first: MarketingDeclared | undefined,
+  second: Awaited<ReturnType<MarketingSecondSeat>> | undefined,
+  pictures: MarketingPictureRef[]) => pictures.some((x) => {
+  const a = entryOf(first, x)?.says;
+  const b = second && entryOf(second, x)?.says;
+  return b !== undefined && (a === "no") !== (b === "no");
+});
+
 /** Reads one message into what it says of each picture. */
 async function read(p: MarketingSaidPorts, m: MarketingMessage,
   pictures: MarketingPictureRef[]): Promise<boolean> {
@@ -144,6 +153,8 @@ async function read(p: MarketingSaidPorts, m: MarketingMessage,
   }
   if (second?.some((s) => s.condition)) {
     await row(p, m, "They set a condition: held.");
+  } else if (oneNo(m.first, second, pictures)) {
+    await row(p, m, "One reading heard a no: held.");
   }
   if (m.first && pictures.some((x) => !entryOf(m.first, x))) {
     await row(p, m, "The reading left a picture out: held.");

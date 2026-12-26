@@ -86,13 +86,19 @@ describe("a refusal the net misses", () => {
     await t.wrote("Noted.");
     const hear = (words: string) => t.said(words, "not_mentioned", "*",
       undefined, second);
-    return { t, up, hear };
+    const rows = async () => {
+      const l = await t.r.ports.store.list(CLIENT, "alarm",
+        (a) => a.subject.startsWith("consent words "));
+      return l.ok ? l.records.length : 0;
+    };
+    return { t, up, hear, rows };
   }
 
   it.each(WORDS)("the second seat hears it: %s", async (words) => {
     const x = await inUse("no");
     await x.hear(words);
     expect((await x.up()).output.status).toBe("refused");
+    expect(await x.rows()).toBe(1);
   });
 
   it.each(WORDS)("with no second seat it is held: %s", async (words) => {
