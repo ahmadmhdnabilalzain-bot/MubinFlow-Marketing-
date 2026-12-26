@@ -79,8 +79,8 @@ async function makeOne(deps, ask) {
   }
 }
 
-/** The step's picture talk, as the order has it. */
-const talkOn = (order, step) => order.talks?.findLast((t) => t.id
+/** The step's picture talks, as the order has them. */
+const talksOn = (order, step) => (order.talks ?? []).filter((t) => t.id
   .split('#')[0] === `${step}/picture`);
 
 /** The pictures bought of the step, each counted before it is paid. */
@@ -91,7 +91,7 @@ const bought = (order, step) => Math.max(roundOf(order, step), 1
 export const makeLeft = (order, step, deps) => Boolean(deps.make)
   && !makeSpent(order, step);
 export const makeSpent = (order, step) => bought(order, step)
-  >= mostMakes(talkOn(order, step));
+  >= mostMakes(talksOn(order, step));
 /** True once the two normal makes are bought, releases aside. */
 export const normalSpent = (order, step) => bought(order, step) >= 2;
 

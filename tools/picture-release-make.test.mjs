@@ -28,7 +28,8 @@ const flow = { main: async ([, file, recFile]) => {
   fs.writeFileSync(file, JSON.stringify(order));
 } };
 
-function world() {
+/** `never`: the director passes no picture. */
+function world({ never = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pic-rel-'));
   const png = (name) => {
     const f = path.join(dir, `p${w.made.length}-${name}.png`);
@@ -48,7 +49,8 @@ function world() {
     if (task.startsWith('Judge the ')) {
       const version = /^Version: (\w+)$/m.exec(task)[1];
       // the honest director: a yes only to the picture that was changed
-      const changed = files.some((f) => String(f.bytes).includes('warm'));
+      const changed = !never && files.some((f) => String(f.bytes)
+        .includes('warm'));
       text = `VERDICT: ${changed ? 'approved' : 'changes-asked'}`
         + `\nVersion: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('Rule on this talk')) {
@@ -61,7 +63,8 @@ function world() {
   const make = async (a) => {
     const points = JSON.stringify(a.remake?.points ?? []);
     w.made.push(points);
-    const name = points.includes(RULING) ? 'warm' : `flat ${w.made.length}`;
+    const name = !never && points.includes(RULING) ? 'warm'
+      : `flat ${w.made.length}`;
     return { ok: true, records: [{ ...made, files: [png(name)] }] };
   };
   w.deps = { ask, make, jobsRoot: dir,
@@ -114,4 +117,17 @@ test('nothing is bought without a release', async () => {
   const w = world();
   await w.run(12);
   assert.equal(w.made.length, 1);
+});
+
+test('four releases buy four makes, over the talks they open', async () => {
+  const w = world({ never: true });
+  await w.run(8);
+  for (let n = 1; n <= 4; n += 1) {
+    await w.release(w.rows()[0].matter);
+    await w.run(8);
+    assert.equal(w.made.length, 1 + n, `release ${n}`);
+    // read again with nothing new: the same release
+    await w.run(3);
+    assert.equal(w.made.length, 1 + n);
+  }
 });
