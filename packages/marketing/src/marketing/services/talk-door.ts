@@ -73,7 +73,7 @@ async function meant(ops: Reads, client: string, of: MarketingOrderRef):
     for (const r of p.records) orders.add(r.record.id);
   }
   if (jobs.size + orders.size === 0) return MARKETING_ORDER_UNKNOWN;
-  const all = await ops.list(client, "job");
+  const all = await ops.list(client, "job", () => true);
   if (!all.ok) return null;
   const found = all.records.map((r) => r.record);
   for (const j of found) {
@@ -221,7 +221,8 @@ const BY_ORDER = ["order", "ads", "ads-preview", "logo", "schedule",
 export async function marketingAboutNote(ops: Reads, client: string,
   m: { key: string; kind?: string }): Promise<MarketingAbout | null> {
   if (m.kind === "delay") return null;
-  const [head, second, version, key] = m.key.split("/");
+  // a note that names nothing is of an unknown order
+  const [head, second, version, key] = (m.key ?? "").split("/");
   if (head !== "piece") {
     return { piece: null, order: BY_ORDER.includes(head!)
       ? { orders: [second] } : MARKETING_ORDER_UNKNOWN };
