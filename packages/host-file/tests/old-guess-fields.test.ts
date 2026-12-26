@@ -5,6 +5,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingDocumentStorageKey } from "@payroll/contract";
+import { marketingHoldsRemoved } from "@payroll/marketing/marketing";
 import { loadFixture } from "../../contract/tests/marketing-fixture";
 import { canonTop, sumTop } from "../src/canon";
 import { openFileHost } from "../src";
@@ -101,6 +102,26 @@ describe("an old guess in any field that no longer takes one", () => {
       .toContain("was a guess");
   });
 
+  it("a brief row marked assumed is left out, and asked", async () => {
+    let name = "", rows = 0, was: unknown;
+    const r = await reopen("client-brief", (body) => {
+      name = body.competitors[0].name;
+      rows = body.competitors.length;
+      body.competitors[0].evidence = "assumed";
+      body.customers.sourceOfClaims = "assumed";
+      was = body;
+    });
+    expect(r.opened).toBe("yes");
+    const body = r.got!.ok ? (r.got!.record.body as any) : {};
+    expect(body.competitors.length).toBe(rows - 1);
+    expect(body.competitors.map((c: any) => c.name)).not.toContain(name);
+    expect(body.questionsForClient.questions.map((q: any) => q.field))
+      .toEqual(expect.arrayContaining(
+        ["competitors", "customers.sourceOfClaims"]));
+    // replayed even once the word is no longer allowed at all
+    expect(marketingHoldsRemoved({ envelope: { artifact: "client-brief" },
+      body: was })).toBe(true);
+  });
   it("a disclosure chain that says assumed: opens, not read", async () => {
     const r = await reopen("disclosure-record", (body) => {
       body.chain.hops[0].howKnown = "assumed";

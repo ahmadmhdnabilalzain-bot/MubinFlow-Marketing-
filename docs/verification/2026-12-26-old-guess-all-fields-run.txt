@@ -42,3 +42,8 @@ A charged plan that held a guess: not mended here. Plan approval and its
 charge leave whole with the merge-3 work, so no plan can stay stuck.
 An old guess opens no checklist line: the checklist reads the talk, never
 a filed document, and no second road of asking is built.
+
+Old words, added the same day: a client brief row marked "assumed" is
+left out and the client is asked; customer claims marked "assumed" keep
+the word and the client is asked to confirm (test 'a brief row marked
+assumed' in old-guess-fields, red before, green after).
