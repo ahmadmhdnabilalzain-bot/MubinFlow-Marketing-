@@ -43,6 +43,17 @@ async function alarmed(store: MarketingStore, client: string,
   }
 }
 
+/** For a channel whose own step asks its talks: the talk woken where it
+ * is due, else as it is. The caller stores it before asking. */
+export async function marketingTalkWoken(store: MarketingStore,
+  client: string, t: MarketingTalk, at: string): Promise<MarketingTalk> {
+  if (!isDue(t, at)) return t;
+  const { talk, who } = marketingTalkWake(t, at);
+  if (who === undefined) return t;
+  await alarmed(store, client, talk, who, at);
+  return talk;
+}
+
 /** Asks every due talk of `client` once. The wake is stored before the
  * seat is asked, so a second pass or a stopped run asks nobody twice. A
  * channel with no asker is left untouched and named in `unasked`. */

@@ -2,7 +2,7 @@
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
 import {
-  marketingTalkDue, marketingTalkForced, marketingTalkUp,
+  marketingTalkDue, marketingTalkWakeAt, marketingTalkForced, marketingTalkUp,
   type MarketingTalk, type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
@@ -10,6 +10,7 @@ import {
   marketingTalkHeldAlarm, marketingTalksHeldTold,
 } from "./talks-held";
 import { marketingStoreTalks } from "./talks-n";
+import { marketingTalkWoken } from "./talks-wake";
 
 const GATE = ["reader-panel", "arabic-approve"];
 /** A talk this long without a move has no run working on it. */
@@ -22,15 +23,20 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
   const l = await store.list(client, "consult", (c) =>
     GATE.includes(c.channel as string)
     && (c.state !== "confirmed" || marketingTalkDue(c as MarketingTalk))
-    && Date.parse(now)
-      - Date.parse(c.turns.at(-1)!.at) >= MARKETING_GATE_TALK_LEFT_MS);
+    && (Date.parse(now)
+      - Date.parse(c.turns.at(-1)!.at) >= MARKETING_GATE_TALK_LEFT_MS
+      // held by silence: due at its own slot
+      || Date.parse(marketingTalkWakeAt(c as MarketingTalk) ?? "")
+        <= Date.parse(now)));
   if (!l.ok) throw new Error(l.message);
   const shelf = marketingStoreTalks(store, client);
   let done = 0, failed = "";
   for (const { record } of l.records) {
     try {
-      const t = await shelf.get(record.id);
-      if (t === undefined) continue;
+      const held = await shelf.get(record.id);
+      if (held === undefined) continue;
+      const t = await marketingTalkWoken(store, client, held, now);
+      if (t !== held) await shelf.put(t);
       // ruled already: only the writer can act, with a new version
       if (!marketingTalkDue(t)) {
         await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,
