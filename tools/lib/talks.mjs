@@ -135,6 +135,19 @@ export function ruleOf(reply) {
     ? { stands: o.stands, words: said } : null;
 }
 
+/** The manager's answer to a take-back question, in a field of its own:
+ * "stands" is never read as one. null without it. */
+export function takeBackOf(reply) {
+  let o = reply;
+  if (typeof reply === 'string') {
+    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
+      return null;
+    }
+  }
+  return typeof o?.takeBack === 'boolean' && worded(o.words)
+    ? { takeBack: o.takeBack, words: o.words.trim() } : null;
+}
+
 /** A side's reply to a ruling, as its seat gave it: text or the object
  * read from it. Without the flag it is words that confirm nothing. */
 export function haveOf(reply) {
@@ -155,7 +168,9 @@ export function haveOf(reply) {
  * and a side's yes are kept: after anything else, asking again must reach
  * the seat (a kept no would be replayed on a released talk). */
 export function keepable(asked, answer) {
-  if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
+  if (asked.includes(RULE_ASK)) {
+    return ruleOf(answer) !== null || takeBackOf(answer) !== null;
+  }
   if (!asked.includes(HAVE_ASK)) return true;
   const h = haveOf(answer);
   return h.confirmed && !h.unread && h.words !== '';

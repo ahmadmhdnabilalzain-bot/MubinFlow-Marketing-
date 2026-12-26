@@ -5,15 +5,16 @@ import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
-import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed }
-  from './talk-second.mjs';
+import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
+  tookBack, unchanged } from './talk-second.mjs';
 import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
   silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
-import { haveOf, LATER, ruleOf, words } from './talks.mjs';
+import { haveOf, LATER, ruleOf, takeBackOf, words }
+  from './talks.mjs';
 
 export { ASKINGS, askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
@@ -68,9 +69,10 @@ const holding = (now, at, who, text, more) => ({ ok: true, held: true,
     at: at(), refusal: true, ...more }] } });
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
-const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
+const answered = (now, spec, shown, file, read = ruleOf) => askUntil(now,
+  now.ruler,
   async () => asRuling(() => spec.rule(shown), await workNow(spec)),
-  (x) => ruleOf(x) ?? undefined,
+  (x) => read(x) ?? undefined,
   () => file(now));
 
 /** True where `who` has already put a question on the ruling. */
@@ -91,7 +93,7 @@ export async function confirmHad(r, t, spec, at, file) {
   const who = r.marketingTalkWaits(t)[0];
   let now = structuredClone(t);
   let shown = now;
-  const ask = (seen) => answered(now, spec, seen, file);
+  const ask = (seen, read) => answered(now, spec, seen, file, read);
   const owed = takeBackOwed(now);
   const open = owed ? undefined : openQuestion(now);
   if (owed || open) {
@@ -210,15 +212,18 @@ const unmet = (t, why, at, stays, mute) => ({ ok: true, held: stays,
  * ruling as it now is, which both sides then confirm. */
 async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
-  const got = await answered(now, spec, secondAsk(now, await workNow(spec)),
-    file);
+  const work = await workNow(spec);
+  const same = unchanged(now, work);
+  const got = await answered(now, spec, secondAsk(now, work), file,
+    same ? takeBackOf : undefined);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
       { silent: true });
   }
-  return r.marketingTalkRuledAgain(now, now.ruler, got.words, at(),
-    got.stands);
+  const stands = same ? got.takeBack : got.stands;
+  return r.marketingTalkRuledAgain(same && stands ? tookBack(now, at()) : now,
+    now.ruler, got.words, at(), stands);
 }
 
 /** What stopped each counted try of the ruled work, from the talk's own
