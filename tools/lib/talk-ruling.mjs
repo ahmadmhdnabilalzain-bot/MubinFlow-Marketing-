@@ -3,6 +3,8 @@
 import { asRuling } from './ruling-model.mjs';
 import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
+import { askerOwes, askerSpent, muteKept, owedCheck }
+  from './talk-asker.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -224,7 +226,8 @@ export const silentHeld = (t) => t.state !== 'confirmed'
  * the manager no ruling or answer. The clock asks these again; no other
  * hold. */
 export const silent = (t) => (silentHeld(t)
-  && refusals(t).every((x) => x.silent)) || managerOwes(t);
+  && refusals(t).every((x) => x.silent)) || managerOwes(t)
+  || askerOwes(t);
 
 /** True where nothing more is asked or bought on the talk by itself. */
 export const held = (t) => silentHeld(t) || managerOwes(t)
@@ -309,6 +312,21 @@ export function failedTries(t) {
   return out.map((why, i) => `try ${i + 1}: ${why}`).join('; ');
 }
 
+/** A wake for the silent asker: the same work, one asking; past its
+ * wakes the manager answers on that work. */
+async function recheck(r, t, spec, at, file, act) {
+  if (askerSpent(t)) return again(r, t, spec, at, file);
+  const { made } = owedCheck(t);
+  const now = structuredClone(t);
+  if (await act.check(now, made.words)) {
+    return r.marketingTalkActed(now, made, at());
+  }
+  if (muteKept(now, t.turns.length, made, at())) {
+    return { ok: true, held: true, talk: now };
+  }
+  return unmet(now, undefined, at(), spent(now));
+}
+
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is
  * filed. A maker that returns nothing is asked once more, then it stops;
@@ -320,6 +338,10 @@ export async function carryOut(r, t, spec, at, file) {
   // a call that only opens a talk brings neither ruler nor maker: the
   // ruling waits for one that does
   if (act === undefined && !spec.rule) return LATER;
+  // work already made waits only on the asker: nothing is made again
+  if (act?.check && owedCheck(t)) {
+    return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);
+  }
   if (spent(t)) return LATER;
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
@@ -335,6 +357,10 @@ export async function carryOut(r, t, spec, at, file) {
       return LATER;
     }
     if (said?.nothing) {
+      // the asker said nothing: the made work waits for the clock
+      if (muteKept(now, t.turns.length, said.made, at())) {
+        return { ok: true, held: true, talk: now };
+      }
       // the asker's own no sends the work back while a make is left
       const sent = now.turns.slice(t.turns.length).some((x) => askerNo(t, x));
       return unmet(now, said.why, at(), !sent || spent(now));

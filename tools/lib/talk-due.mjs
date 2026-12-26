@@ -6,6 +6,7 @@
 // silence (talk-manager).
 import { ASKINGS } from './talk-ask.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
+import { askerOwes } from './talk-asker.mjs';
 import { reasked } from './talk-ruling.mjs';
 
 /** The come-back rhythm, in minutes after the hold; the last repeats. */
@@ -30,6 +31,7 @@ function silence(t) {
   const now = sinceRelease(t);
   // the manager's: also with no ruling yet, and on the new work
   if (managerOwes(t)) return now.findLast(quiet);
+  if (askerOwes(t)) return now.findLast(quiet);
   if (t.state === 'confirmed') return undefined;
   const open = now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal);
