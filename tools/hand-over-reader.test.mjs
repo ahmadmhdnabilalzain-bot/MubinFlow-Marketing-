@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { runHandOvers } from './lib/hand-over.mjs';
 import { nextRound } from './lib/hand-over-round.mjs';
 import { doc, GOOD, NEW, world } from './lib/hand-over-silent-testkit.mjs';
 
@@ -121,6 +122,28 @@ test('a write over a file another writer moved is refused', async () => {
   await w.run();
   assert.equal(w.order().note, 'theirs');
 });
+
+test('a second run says who holds the order', async () => {
+  let release;
+  const gate = new Promise((done) => { release = done; });
+  const w = world({ read: () => gate.then(() => GOOD.read()) });
+  const first = w.run();
+  while (!w.calls.length) await new Promise((r) => setImmediate(r));
+  const said = await runHandOvers(w.file, {}, { ask: w.ask });
+  release();
+  await first;
+  assert.match(said.join(' '), /another run holds this order/);
+});
+
+test('a file that has the new round\'s name is not written over',
+  async () => {
+    const w = world({});
+    const theirs = path.join(w.dir, 'doc.r2.md');
+    fs.writeFileSync(theirs, 'Someone else wrote this.');
+    await w.run();
+    assert.equal(fs.readFileSync(theirs, 'utf8'), 'Someone else wrote this.');
+    assert.deepEqual(filed(w), [NEW]);
+  });
 
 test('F5 a run killed early leaves a talk the clock takes up', async () => {
   const real = fs.renameSync;

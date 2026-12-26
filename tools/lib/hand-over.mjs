@@ -236,7 +236,8 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
   const lock = `${path.resolve(file)}.run.lock`;
   // another run holds this order: it asks, nobody else does meanwhile
   if (!lockRun(lock)) {
-    return handOverProblems(JSON.parse(fs.readFileSync(file, 'utf8')));
+    return [...handOverProblems(JSON.parse(fs.readFileSync(file, 'utf8'))),
+      'hand-over: another run holds this order; nothing was asked here'];
   }
   try {
     return await run(file, opts, deps);

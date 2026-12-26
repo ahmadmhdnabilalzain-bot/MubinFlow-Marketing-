@@ -67,6 +67,18 @@ const roundName = (f, round) => f.replace(/(\.[^./\\]*)?$/,
 const onDisk = (c, f) => path.resolve(fs.existsSync(path.resolve(f))
   ? '.' : c.dir, f);
 
+/** `name`, or the next beside it that holds nothing else: a file another
+ * wrote is never written over, one this round left behind is. */
+function freeName(c, name, text) {
+  const taken = (f) => fs.existsSync(onDisk(c, f))
+    && fs.readFileSync(onDisk(c, f), 'utf8') !== text;
+  let got = name;
+  for (let n = 2; taken(got); n += 1) {
+    got = name.replace(/(\.[^./\\]*)?$/, `-${n}$1`);
+  }
+  return got;
+}
+
 /** The record as the maker reads it; one file is read and answered bare. */
 const bare = (h, record) => (h.files.length === 1
   ? record.replace(new RegExp(HEAD, 'm'), '').trim() : record);
@@ -83,7 +95,7 @@ export async function fileRound(c, h, talk, { record, by }) {
   if (!texts) return false;
   const round = h.version + 1;
   const files = h.files.map((f, i) => {
-    const name = roundName(f, round);
+    const name = freeName(c, roundName(f, round), texts[i]);
     fs.writeFileSync(onDisk(c, name), texts[i]);
     return name;
   });
