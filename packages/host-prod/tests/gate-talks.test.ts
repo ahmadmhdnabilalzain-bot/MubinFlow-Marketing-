@@ -6,6 +6,7 @@ import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
   from "@payroll/engine/marketing";
 import { marketingFixture, marketingGateActions, marketingTalkHold }
   from "@payroll/marketing/marketing";
+import { answerAlarm } from "@payroll/marketing-worker-service";
 import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { freshDb, hand, host, CLIENT, START } from "./kit";
@@ -144,6 +145,15 @@ describe("the host's gate when the panel never agrees", () => {
       ? alarms.records.map((r) => r.record.subject) : [];
     expect(subjects).toHaveLength((await talks(h)).length);
     expect(new Set(subjects).size).toBe(subjects.length);
+    // each row carries its talk's own name, and answering it is taken
+    expect([...subjects].sort())
+      .toEqual((await talks(h)).map((t) => `talk ${t.id}`).sort());
+    const now = async () => new Date(clock()).toISOString();
+    for (const name of subjects) {
+      expect(await answerAlarm({ store: h.ports.store, now } as never,
+        CLIENT, "talk-held", name, { kind: "action",
+          words: "Ask again." }), name).toBe(true);
+    }
     await h.close();
   });
   it("asks a silent writer itself at its slot, not the manager",

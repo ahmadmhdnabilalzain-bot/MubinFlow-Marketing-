@@ -11,6 +11,7 @@ import {
   callIdeas, CLIENT, closeMeeting, meetingOf, meetingRig, talksOf, walk,
   type Play, type Rig,
 } from "./mt1-kit";
+import { rowOpens } from "./talk-row-kit";
 
 const HOUR = 3_600_000;
 
@@ -91,4 +92,31 @@ describe("a meeting's decisions and actions come back", () => {
       expect(await open(r, "meeting-action")).toEqual([]);
       expect(await counts(r)).toEqual(notes);
     });
+});
+
+describe("a meeting's held talk has a row that opens it", () => {
+  const one = (r: Rig, channel: string, id: string) => async () =>
+    (await talksOf(r, channel)).find((t) => t.id === id)!;
+  it("meeting-decisions", async () => {
+    const { r } = await heldMeeting();
+    await pass(r, 1);
+    for (const t of await open(r, "meeting-decisions")) {
+      await rowOpens(r.ports.store, one(r, "meeting-decisions", t.id),
+        "2026-12-20T09:00:00.000Z");
+    }
+  });
+  it("meeting-action", async () => {
+    const { r, play } = await heldMeeting();
+    play.withhold = false;
+    const h = await until(r, "meeting-decisions", 1);
+    play.withhold = true;
+    await walk(r);
+    await pass(r, h + 1);
+    const held = await open(r, "meeting-action");
+    expect(held.length).toBeGreaterThan(0);
+    for (const t of held) {
+      await rowOpens(r.ports.store, one(r, "meeting-action", t.id),
+        "2026-12-20T09:00:00.000Z");
+    }
+  });
 });

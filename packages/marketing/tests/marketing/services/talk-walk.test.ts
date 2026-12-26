@@ -101,6 +101,8 @@ describe("a run that ends without its answer", () => {
     expect(open.length).toBeGreaterThan(0);
     const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
     for (const t of open) expect(stopped).toContain(t.consultTask);
+    // a held talk's row never begets a chain of further rows
+    expect(w.ok && w.walk.boundReached).toBe(false);
   });
   it("ends in a wait where the alarm's own task asks the same seat",
     async () => {

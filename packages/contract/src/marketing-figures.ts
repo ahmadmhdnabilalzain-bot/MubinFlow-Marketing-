@@ -212,9 +212,14 @@ export const MarketingAlarm = z.strictObject({
   shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
   owner: MarketingAgentId,
   /** A held talk's matter gone up a level past a silent manager: who was
-   * told, for which hand-up. Absent: the account manager alone. */
+   * told, for which hand-up, in which talk, and what that seat said.
+   * No `have`: not answered yet. Absent: the account manager alone. */
   toldUp: z.array(z.strictObject({ to: MarketingAgentId,
-    handUp: z.int().min(1), at: Timestamp })).optional(),
+    handUp: z.int().min(1), at: Timestamp,
+    talk: MarketingId.optional(),
+    have: z.strictObject({ confirmed: z.boolean(),
+      words: marketingProse(600), at: Timestamp }).optional() }))
+    .optional(),
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600) })

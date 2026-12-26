@@ -180,7 +180,7 @@ export function createService(o: ServiceOptions) {
     for (const m of await marketingMakePosts(host.ports.store, client)) {
       if (m.post) report.posts.push({ client, slot: m.slot,
         platform: m.platform, post: m.post });
-      else if (m.why?.startsWith("no file")) report.waiting.push({ client,
+      else if (m.noFile) report.waiting.push({ client,
         why: `${m.slot}: ${m.why}` });
     }
     await marketingPublishingLog(host.ports.store, client, now.at);

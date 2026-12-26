@@ -13,7 +13,7 @@ import type {
   MarketingClock, MarketingStore, MarketingStoreOps,
 } from "../ports";
 import {
-  marketingTalkHeldAlarm, marketingTalkHeldSubject,
+  marketingAboutHeld, marketingTalkHeldAlarm, marketingTalkHeldSubject,
 } from "./talks-held";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
@@ -64,6 +64,7 @@ export async function marketingTalkTurns(ops: MarketingStoreOps,
   // a released talk has begun too: its turns are counted anew
   return { talks, begun: used.some((n) => n > 0)
     || talks.some((t) => marketingTalkRetries(t) > 0),
+    times: Math.max(0, ...used),
     spent: used.length > 0
       && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }
@@ -103,8 +104,9 @@ export async function marketingTellUnclosed(
     await silence(p.store, client, c.id, t.record.agent, now.instant);
     const what = `${c.asker} with ${c.to}: ${t.record.agent} ended its `
       + "turns with the talk still open";
-    if (!await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
-      what, now.instant)) {
+    if (!await marketingAboutHeld(p.store, c)
+      && !await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
+        what, now.instant)) {
       throw new Error(`no alarm could be raised on talk ${c.id}`);
     }
   }
