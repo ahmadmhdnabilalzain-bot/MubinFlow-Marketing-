@@ -102,7 +102,8 @@ test('site copy: a silent Arabic talk has one row under the job',
       if (step.startsWith('arabic-talk-rule')) return ruled;
       if (step.startsWith('arabic-talk-have')) return silent ? '' : had;
       if (step.startsWith('arabic-talk-mend')) {
-        return JSON.stringify({ lines: [{ id: 'pages.0.text.ar.body', ar: 'نص' }] });
+        return JSON.stringify({ lines: [
+          { id: 'pages.0.text.ar.body', ar: 'نص' }] });
       }
       if (step.startsWith('gloss')) {
         return JSON.stringify({ glosses: [{ key: 'home', gloss: 'Offer' }] });
