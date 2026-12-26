@@ -15,10 +15,12 @@
 // It alone files and removes a talk's held row: one a talk, its matter the
 // talk's id (what a release reopens). 'none' or 'closed': go on. Held:
 // TalkHeld is thrown, the row in `.held`.
+import { atHomeIfNone } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil } from './talk-ask.mjs';
-import { fileHeld, fileHeldIn, rowOn, rowsOff } from './held-file.mjs';
+import { fileHeld, fileHeldIn, rowOn } from './held-file.mjs';
+import { doorsRow, sameHold } from './held-join.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -59,7 +61,7 @@ const filed = (t) => t.work
 const specOf = (t, o, save, at) => ({ id: t.id, channel: t.channel,
   opener: t.asker, answerer: t.to, about: t.question, rule: o.rule,
   have: o.have, material: o.material ?? (() => filed(t)),
-  read: reading(o.confirm, save, at),
+  read: reading(o.confirm, save, at), nextRun: o.nextRun,
   again: later, act: later, save });
 
 /** One pending talk taken as far as its confirmations; the talk after. */
@@ -98,11 +100,22 @@ function talksOf(o) {
 const about = (o) => o.of ?? ((t) => (!o.channel || t.channel === o.channel)
   && t.id.split(/[:#]/).includes(o.matter));
 
+/** A held row of `id` that no other talk owns. */
+const theirs = (id, talk) => (r) => r.kind === 'held' && r.matter === id
+  && (!r.talk || r.talk === talk);
+
 /** Where the rows lie: `has`, `put` and `drop` by the talk's id. */
 function rowsOf(o) {
   if (o.on) {
-    return { has: (id) => o.on.approvals?.some((r) => r.matter === id),
-      put: (row) => rowOn(o.on, row), drop: (id) => rowsOff(o.on, [id]),
+    return { has: (row) => o.on.approvals?.some((r) => sameHold(r, row)),
+      put: (row) => rowOn(o.on, row),
+      name: (row) => o.on.approvals.filter((r) => sameHold(r, row))
+        .forEach((r) => { r.order = row.order; }),
+      drop: (id, talk) => {
+        const had = o.on.approvals ?? [];
+        const left = had.filter((r) => !theirs(id, talk)(r));
+        if (left.length < had.length) o.on.approvals = left;
+      },
       raise: (id, handUp) => o.on.approvals.filter((r) => r.matter === id
         && (r.handUp ?? 0) < handUp).forEach((r) => { r.handUp = handUp; }) };
   }
@@ -111,30 +124,42 @@ function rowsOf(o) {
     throw new Error(`unfinished ${o.matter}: name file, dir or on for the `
       + 'held rows');
   }
-  return { has: (id) => openRows(file, o.order).some((r) => r.matter === id),
+  return { has: (row) => openRows(file, o.order)
+    .some((r) => sameHold(r, row)),
     put: (row) => (fs.existsSync(file) ? fileHeld(file, row)
       : fileHeldIn(path.dirname(file), row)),
     raise: (id, handUp) => changeRows(file, o.order, id,
       (r) => ((r.handUp ?? 0) < handUp ? { ...r, handUp } : r)),
-    drop: (id) => changeRows(file, o.order, id, () => null) };
+    // whatever job the row was filed under, it is this order's
+    name: (row) => changeRows(file, undefined, row.matter,
+      (r) => (sameHold(r, row) ? { ...r, order: row.order } : r)),
+    drop: (id, talk) => changeRows(file, o.order, id,
+      (r) => (theirs(id, talk)(r) ? null : r)) };
 }
 
-const waitsFor = (t) => (t.ruler && (managerOwes(t)
+export const waitsFor = (t) => (t.ruler && (managerOwes(t)
   || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
 
-/** The one row of a matter, filed once; it says how often the matter
- * has since gone up past a silent manager. */
-function note(rows, o, matter, seat, why, handUp) {
-  const row = heldRow({ order: o.order, matter, seat, why, handUp,
+/** The one row of a hold, filed once; it says how often the matter has
+ * since gone up past a silent manager. `more`: { talk, reason, step } and
+ * what else the row already carries. */
+function note(rows, o, matter, seat, why, handUp, more = {}) {
+  const said = [why.replace(/\.+$/, ''), more.reason].filter(Boolean)
+    .join('. ');
+  const row = heldRow({ ...more, order: o.order, matter, seat, handUp,
+    why: more.step ? `${said.replace(/\.+$/, '')}. ${more.step}` : said,
     at: (o.at ?? (() => new Date().toISOString()))() });
-  if (!rows.has(row.matter)) rows.put(row);
-  else if (handUp) rows.raise(row.matter, handUp);
+  // the door's row joins what a step filed for the same talk
+  if (!rows.has(row) || doorsRow(row)) rows.put(row);
+  if (!o.guessed) rows.name(row);
+  if (handUp) rows.raise(row.matter, handUp);
   return row;
 }
 
 /** A held talk the sweep found: its row, unless it has one. */
 export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
-  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t));
+  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t),
+  { ...o.keep, talk: t.id, ...(o.reason && { reason: o.reason }) });
 
 /** A talk file nobody can read holds, and the alarm says which. */
 export const noteUnreadable = (name, why, o) => note(rowsOf(o), o, name,
@@ -144,6 +169,9 @@ export async function unfinished(o) {
   const rows = rowsOf(o);
   const key = o.key ?? ((id) => id);
   const { talks, save } = talksOf(o);
+  // the door files where this caller's rows lie, under its key
+  atHomeIfNone(talks, { job: o.order, key: o.key, ...(o.on ? { on: o.on }
+    : { rows: o.file ?? path.join(o.dir, 'order.json') }) });
   const at = o.at ?? (() => new Date().toISOString());
   const mine = () => talks.filter(about(o));
   const due = mine().filter((t) => pending(t, o.confirm));
@@ -155,11 +183,11 @@ export async function unfinished(o) {
     const why = taken.has(t.id) ? stays(t)
       : (held(t) ? talkProblems([t])[0] : undefined);
     if (why === undefined) {
-      if (rows.has(key(t.id))) rows.drop(key(t.id));
+      rows.drop(key(t.id), t.id);
       continue;
     }
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
-      `${o.matter} is held: ${why}`, handUps(t));
+      `${o.matter} is held: ${why}`, handUps(t), { talk: t.id });
     first ??= row;
   }
   if (first) {

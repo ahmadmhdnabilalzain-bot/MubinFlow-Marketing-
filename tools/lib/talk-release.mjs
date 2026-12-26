@@ -11,6 +11,7 @@ import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
+import { withFile } from './file-lock.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -63,18 +64,21 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
     || !fs.readFileSync(file, 'utf8').includes('"turns"')) return done;
   const before = done.length;
   const how = { words, by, clock, matter, wanted: onMatter(matter) };
-  let kept;
-  try {
-    kept = readKept(file, null);
-  } catch {
-    // an unreadable file holds its own row; it takes no words
-    return done;
-  }
-  const value = released(kept, how, done);
-  if (done.length > before) {
-    keepJson(file, value);
-    refreshTalks(file);
-  }
+  // read and written under one hold of the lock: nothing slips between
+  withFile(file, () => {
+    let kept;
+    try {
+      kept = readKept(file, null);
+    } catch {
+      // an unreadable file holds its own row; it takes no words
+      return;
+    }
+    const value = released(kept, how, done);
+    if (done.length > before) {
+      keepJson(file, value);
+      refreshTalks(file);
+    }
+  });
   return done;
 }
 

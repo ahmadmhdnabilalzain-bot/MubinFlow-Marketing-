@@ -32,6 +32,7 @@ async function run(ours, t = ends(),
       rival: { id: 'r' }, ours: still, theirs: still });
     // as each judging command does: the talk, then its own stop
     stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer',
+      job: 'INT-pair-probe',
       say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);

@@ -30,10 +30,11 @@ const RULING = ' A refused picture is never used here, whatever you rule: '
 export const talkId = (step) => `${step}/picture`;
 export const talksOf = (order, step) => talksUnder(order.talks,
   talkId(step));
+import { atHome } from './talk-home.mjs';
 
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file) {
-  const talks = readOrder(file).talks ?? [];
+  const talks = atHome(readOrder(file).talks ?? [], { file });
   return { talks, save: () => writeOrderFile(file,
     { ...readOrder(file), talks }) };
 }

@@ -14,6 +14,7 @@ import { silentHeld } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
+import { atHome } from './talk-home.mjs';
 import { LATER } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
 
@@ -150,6 +151,8 @@ export function keptJudgement(a) {
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(talksFile(a));
+  // a held talk files its row on the order the command names, for its job
+  atHome(talks, { file: a.order ?? path.resolve(a.out), job: a.job });
   // the manager is told what their word cannot lift
   const hard = returned ? cannotLift(findingsOf(text)) : '';
   const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
