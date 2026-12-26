@@ -1,6 +1,7 @@
-// Every place that can hold a talk names what gives its list a home, so
-// that a held one has its row (LEDGER 5ef). A new place, or a new talk
-// kind, that tells nobody fails here.
+// A check of the source, not a run: every place that can hold a talk names
+// what gives its list a home (LEDGER 5ef). A new place or talk kind with no
+// home named fails here. The roads are run in talk-told-home and
+// opening-talk-silent.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -96,12 +97,12 @@ const holders = () => fs.readdirSync(LIB, { recursive: true }).map(String)
   .filter((f) => f.endsWith('.mjs') && !SKIP.test(f) && !HELPERS.has(f))
   .filter((f) => RUNS.test(read(f)) && ENGINE.test(read(f))).sort();
 
-test('every place that holds a talk says what gives it a home', () => {
+test('by source: every place that holds a talk says what homes it', () => {
   const lost = holders().filter((f) => !TOLD[f] && !WAITING[f]);
   assert.deepEqual(lost, [], 'a held talk here tells nobody');
 });
 
-test('the home named is really given', () => {
+test('by source: the home named is really given', () => {
   for (const [module, [by, call]] of Object.entries(TOLD)) {
     assert.ok(fs.existsSync(path.join(LIB, module)), `${module} is gone`);
     assert.ok(new RegExp(`(?<![\\w]|\\w\\.)${call}\\(`).test(read(by)),
@@ -119,7 +120,7 @@ test('no allowance says a talk may tell nobody', () => {
   }
 });
 
-test('every talk kind of the tools road has a told place', () => {
+test('by source: every talk kind of the tools road has a told place', () => {
   const root = path.resolve(HERE, '..');
   const { channels } = JSON.parse(fs.readFileSync(
     path.join(root, 'org', 'talk-channels.json'), 'utf8'));
