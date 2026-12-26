@@ -6,6 +6,8 @@ import { fileHeldIn } from './held-file.mjs';
 import { openRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
 import { releaseRow } from './talk-release.mjs';
+import { talkFiles } from './talk-files.mjs';
+import { liftRead } from './talk-gate.mjs';
 
 const orderFile = (dir) => path.join(dir, 'order.json');
 
@@ -19,7 +21,11 @@ export async function heldRoad(dir, order, run) {
   } catch (e) {
     fault = e;
   }
-  if (made?.ok) return made;
+  if (made?.ok) {
+    // a talk file that reads again ends its row on a good step too
+    liftRead(dir, talkFiles(dir));
+    return made;
+  }
   const marked = sweepHeld(orderFile(dir), order);
   // an approval can hold with no talk left open: it has its row too
   const { stopped, ...said } = made ?? {};

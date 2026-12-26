@@ -6,6 +6,9 @@ import path from 'node:path';
 import { fileHeldIn } from './held-file.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
+import { holdIn } from './needed-file.mjs';
+import { talkFiles } from './talk-files.mjs';
+import { liftRead } from './talk-gate.mjs';
 import { afterRelease } from './held-join.mjs';
 import { releaseFile, releaseRow } from './talk-release.mjs';
 
@@ -48,6 +51,17 @@ export async function releasePiece(dir, job, said) {
   changeRows(orderFile(dir), job, said.matter, afterRelease);
 }
 
+const PAPER = 'social-paper';
+// a broken talk file has its row from the sweep
+const LOST = /unreadable: .*/s;
+
+/** The file a make could not read, on its one row; read again, it goes. */
+function paperRow(dir, job, said) {
+  const lost = LOST.exec(said ?? '')?.[0];
+  holdIn(dir, job, lost ? [`${lost}: put it back or mend it; nothing is `
+    + 'bought until then'] : [], PAPER);
+}
+
 /** The make step: a held talk anywhere in the order's folder has its row
  * before the step says it could not go on. */
 export async function heldMake(dir, job, run) {
@@ -58,7 +72,13 @@ export async function heldMake(dir, job, run) {
   } catch (e) {
     fault = e;
   }
-  if (made?.ok) return made;
+  paperRow(dir, job, made?.ok ? '' : String(fault?.message
+    ?? made?.message ?? ''));
+  if (made?.ok) {
+    // a talk file that reads again ends its row on a good make too
+    liftRead(dir, talkFiles(dir));
+    return made;
+  }
   const marked = sweepHeld(orderFile(dir), job, { key: keyed });
   const rows = marked(openRows(orderFile(dir), job));
   if (rows.length) {
