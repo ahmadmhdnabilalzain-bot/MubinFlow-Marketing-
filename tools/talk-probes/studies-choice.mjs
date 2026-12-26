@@ -9,7 +9,7 @@ import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { makes, MARK, SAME, seesNew, step, walking }
+import { makes, SAME, seesNew, step, walking }
   from './plant.mjs';
 
 async function run(t, verdicts, dir = temp(t, 'opening-')) {
@@ -17,12 +17,14 @@ async function run(t, verdicts, dir = temp(t, 'opening-')) {
   const ask = async ({ task }) => {
     let text = task.includes('did not agree')
       ? ruled('Build the first moment first.') : had('I have the ruling.');
-    if (task.includes('Do what the manager ruled')) {
-      text = JSON.stringify({ confirmed: true,
-        words: `Moved as ruled.${makes(task)}` });
+    if (walking() && task.includes('Your record:')) {
+      // the maker's rewrite of its record on the ruling: the work itself
+      text = `the concept and moments${makes(task)}`;
+    } else if (task.includes('Do what the manager ruled')) {
+      text = JSON.stringify({ confirmed: true, words: 'Moved as ruled.' });
     } else if (task.includes('Confirm or not')) {
-      // once ruled, only work with the change is taken
-      text = !walking() || !task.includes(MARK) || seesNew(task)
+      // on the walk the builder takes only a record with the change
+      text = !walking() || seesNew(task)
         ? '{"settled":true,"words":"I take it."}'
         : '{"settled":false,"words":"The change is not there."}';
     } else if (task.includes('You are about to build')) {
