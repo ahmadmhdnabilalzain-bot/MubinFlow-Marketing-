@@ -6,9 +6,8 @@
 // and the judge confirms that version; else the piece stays held.
 import { fileWork } from './ruling-case.mjs';
 import { createHash } from 'node:crypto';
-import fs from 'node:fs';
 import path from 'node:path';
-import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -75,16 +74,18 @@ export function stopIfRuled(talk) {
   return talk;
 }
 
-/** The Account Manager has one row, on the beat's own job `job`, for a
- * ruled talk a side has not confirmed; it goes once both sides have. */
-function tell(job, talk) {
+/** The talk on file is looked at by the one helper: the confirmation still
+ * missing is asked, and it files or removes the row on the beat's job. */
+async function follow(job, base, rec, { rule, have }, save, material) {
   const root = process.env.MF_JOBS_ROOT;
-  if (!talk?.ruler || !root || !job) return;
-  const dir = path.join(root, job, 'people');
-  if (talk.state === 'confirmed') return rowGoneIn(dir, talk.id);
-  fs.mkdirSync(dir, { recursive: true });
-  fileHeldIn(dir, { order: job, matter: talk.id, seat: talk.ruler,
-    why: `${talk.id} is held: it is not confirmed by both sides` });
+  if (!root || !job) return;
+  try {
+    await unfinished({ talks: rec.talks, save, order: job, matter: base,
+      dir: path.join(root, job), rule, have, material });
+  } catch (e) {
+    // `stopIfRuled` fails the command
+    if (e.name !== 'TalkHeld') throw e;
+  }
 }
 
 /** Runs the talk on the verdict `v` just filed in `file`. A beat that
@@ -102,9 +103,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   // a ruling covers the points it was given: a win or the same points
   // filed again need no talk, new points are a new one
   const ruled = had?.ruler && !unsettled(had);
-  if (ruled && (passed || had.turns.some((x) => x.text === words))) {
-    return had;
-  }
+  const again = ruled && (passed || had.turns.some((x) => x.text === words));
   // a version still found wanting is the judge's no, in its filed words
   const check = (t, work) => askerCheck(t, async (task) => (passed
     ? say(opener, { ...await agentSeat(opener), channel: t.channel,
@@ -121,6 +120,11 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     about: `${handed} was handed over to be judged beside the rival's.`,
     look, up, save,
     material: () => fileWork(`${handed}\n${words ?? ''}`, file) };
+  const row = () => follow(job, base, rec, up, save, spec.material);
+  if (again) {
+    await row();
+    return had;
+  }
   let talk;
   try {
     talk = await judgeTalk(rec.talks, { ...spec, reopen: ruled });
@@ -130,6 +134,6 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     console.log(`held: ${e.message}`);
   }
   save();
-  tell(job, talk);
-  return talk;
+  await row();
+  return latestTalk(rec.talks, base) ?? talk;
 }

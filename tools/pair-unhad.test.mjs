@@ -9,6 +9,7 @@ import path from 'node:path';
 import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import { rowAfter, verdictProblems } from './lib/interface-beat.mjs';
 import { held2 } from './lib/logo-rows.mjs';
+import { openRows } from './lib/held-rows.mjs';
 import { reopenHeld } from './talk-reopen.mjs';
 
 async function ruled(t, quiet) {
@@ -47,9 +48,9 @@ async function ruled(t, quiet) {
   const code = process.exitCode;
   process.exitCode = 0;
   const rec = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const row = path.join(dir, 'INT-logo-beat', 'people', 'held.json');
-  const heldNow = () => (fs.existsSync(row)
-    ? JSON.parse(fs.readFileSync(row, 'utf8')) : []);
+  const order = path.join(dir, 'INT-logo-beat', 'order.json');
+  // read back by the reader every road's rows are read by
+  const heldNow = () => openRows(order, 'INT-logo-beat');
   // a person releases it, and the silent side answers
   const later = async () => {
     silent = 'nobody';
