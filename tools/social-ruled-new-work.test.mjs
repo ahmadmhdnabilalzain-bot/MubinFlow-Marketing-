@@ -54,7 +54,7 @@ const NO = { settled: false, words: 'The hour is still not there.' };
 const asksCheck = (q) => q.task.includes('Confirm or not');
 
 const film = (rewrite, buyer = onRuled, check = YES) => {
-  const w = { got: { script: script('Bread by 6.'), base: '',
+  const w = { got: { talks: jobTalks(), script: script('Bread by 6.'), base: '',
     reading: { myBusiness: false } }, tasks: [] };
   const write = async (task) => { w.tasks.push(task);
     const got = rewrite(task);
