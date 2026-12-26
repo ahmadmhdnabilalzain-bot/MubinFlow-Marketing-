@@ -8,6 +8,8 @@ import { describe, expect, it } from "vitest";
 import {
   marketingAnswerLines, MARKETING_ARTIFACTS,
 } from "@payroll/contract";
+import { answerQuestion } from "../../../tools/lib/client-questions.mjs";
+import { orderContext } from "../../../tools/lib/order-context.mjs";
 import type { ProdHost } from "../src/build";
 import {
   orderAnswers, profileDoors, profiled, profileRecords,
@@ -47,7 +49,7 @@ const ROUTES: Record<string, (h: ProdHost) => Promise<string>> = {
     const file = path.join(env.MARKETING_SERVICE_FOLDER, "order.json");
     fs.writeFileSync(file, "{}");
     await orderAnswers(h, "c1", file);
-    return JSON.parse(fs.readFileSync(file, "utf8")).clientAnswers;
+    return JSON.parse(fs.readFileSync(file, "utf8")).clientSaid;
   },
 };
 // named by the list; no step or output of the code has these names yet
@@ -71,5 +73,27 @@ describe.each(SERVICES)("%s", (service) => {
       }
     }
     expect(lost).toEqual([]);
+  });
+});
+
+describe("an order with filed questions answered", () => {
+  it("keeps that array and holds the makers' words beside it", async () => {
+    const h = hostOf("website");
+    const file = path.join(env.MARKETING_SERVICE_FOLDER, "filed.json");
+    const filed = { clientQuestions: [
+      { id: "q1", status: "answered", question: "Which number?", options: [] },
+      { id: "q2", status: "open", question: "Which colour?", options: [] }],
+    clientAnswers: [{ question: "q1", by: "Sam", said: "The landline" }] };
+    fs.writeFileSync(file, JSON.stringify(filed));
+    await orderAnswers(h, "c1", file);
+    const order = JSON.parse(fs.readFileSync(file, "utf8"));
+    expect(order.clientAnswers).toEqual(filed.clientAnswers);
+    expect(order.clientSaid).toContain("CLIENT'S ANSWERS");
+    const next = answerQuestion(order, "q2", "Sam", { said: "Green" });
+    expect(next.order?.clientAnswers.map((a: { said: string }) => a.said))
+      .toEqual(["The landline", "Green"]);
+    const seen = orderContext({ ...next.order, orderId: "o1" });
+    expect(seen).toContain(order.clientSaid);
+    expect(seen).not.toContain("[object Object]");
   });
 });

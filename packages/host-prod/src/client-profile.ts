@@ -84,17 +84,18 @@ export async function orderProfile(h: ProdHost, client: string,
 }
 
 /** The client's own answers written on the order file, where the flow's
- * model calls read them (5dq). */
+ * model calls read them (5dq). Their own field: `clientAnswers` is the
+ * array of their answers to filed questions. */
 export async function orderAnswers(h: ProdHost, client: string,
   file: string): Promise<void> {
   const read = () => JSON.parse(fs.readFileSync(file, "utf8")) as
-    { orderId?: string; clientAnswers?: string };
+    { orderId?: string; clientSaid?: string };
   const said = await answersFor(h.ports.store, client, read().orderId,
     null);
   // read again: a payment may have been put on the file meanwhile
   const order = read();
-  if (!said || order.clientAnswers === said) return;
-  whole(file, `${JSON.stringify({ ...order, clientAnswers: said },
+  if (!said || order.clientSaid === said) return;
+  whole(file, `${JSON.stringify({ ...order, clientSaid: said },
     null, 1)}\n`);
 }
 

@@ -221,8 +221,7 @@ export function briefOf(order, jobsRoot, root = REPO) {
       + `is older than its latest amendment (${latest})`);
   }
   // the client's own answers the host put on the order (5dq)
-  const answers = typeof ord.clientAnswers === "string"
-    ? ord.clientAnswers : "";
+  const answers = typeof ord.clientSaid === "string" ? ord.clientSaid : "";
   const body = `${raw}\n${JSON.stringify(amendments)}${sources}`;
   return { sha256: sha(body), version: env.version ?? null, answers,
     amendments: amendments.length, text: [`## The signed brief of order `
