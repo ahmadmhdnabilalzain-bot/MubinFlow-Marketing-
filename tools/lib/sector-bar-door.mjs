@@ -86,14 +86,16 @@ const studies = (c) => !GUIDE_ONLY.includes(c.role);
 const HOW = ['After your answer, even where you are told to answer with '
   + 'JSON or the text alone, add a block (taken off before the answer is '
   + 'read), one line for every point number, saying how this work meets '
-  + 'it (or where it does not apply to this task):', '<bar>',
+  + 'it (or where it does not apply to this task). One line for each '
+  + 'point, no heading, nothing after the last point:', '<bar>',
 'any-1: how', '...', '</bar>'];
 const JUDGE_HOW = ['After your answer, even where you are told to answer '
   + 'with JSON alone, add a block (taken off before the answer is read), '
   + 'one line for every point number: yes or no, and what you saw. A '
   + 'maker saying it met a point is a claim; only your own look counts. '
   + 'On a no, name the aspect it is about, one of concept, pictures, '
-  + 'motion, design, build, words, sound, arabic:', '<bar>',
+  + 'motion, design, build, words, sound, arabic. One line for each point, '
+  + 'no heading, nothing after the last point:', '<bar>',
 'any-1: yes - what you saw', 'any-2: no (motion) - what you saw', '...',
 '</bar>'];
 
@@ -123,28 +125,32 @@ const TAG = /\n?\s*<bar>([\s\S]*?)<\/bar>\s*/g;
 const textHolder = (a) => (typeof a?.text === 'string' ? a
   : typeof a?.answer?.text === 'string' ? a.answer : null);
 
-const POINT = /^\W*([a-z0-9-]+-\d+)\s*:\s*(.*)$/i;
+/** A line that begins with a point's id, after marks alone. */
+const POINT = /^[^\p{L}\p{N}]*([a-z0-9-]+-\d+)\s*:\s*(.*)$/iu;
 /** A point's words that say the point was never judged. */
 const UNJUDGED = new RegExp('\\b(judged nothing|(not|never) judged|(did not|'
   + 'didn\'t|could not|couldn\'t|cannot|can\'t|unable to) (judge|(see|open|'
   + 'read|view) (the|this|any) (piece|work|pages?|picture|file|site)))\\b|'
   + 'لم أحكم|لم يتم الحكم|لم أتمكن من (رؤية|فتح|الحكم)|لا أستطيع (رؤية|الحكم)',
 'i');
-const heading = (l) => /^[^:]*:$/.test(l) && l.split(/\s+/).length <= 3;
+/** The only headings a block may stand under. */
+const HEADINGS = ['points', 'bar', 'the bar'];
+const heading = (l) => HEADINGS.includes(l.trim().toLowerCase()
+  .replace(/\s*:$/, ''));
 
-/** A block's points, or null where it is not the door's: it holds a line
- * with an id that was asked for (of `ids`, where the caller knows them),
- * and before its first id line nothing but one short heading. A line with
- * no id is the rest of the point before it. */
+/** A block's points, or null where it is not the door's: point lines one
+ * after another (empty lines aside), an indented line being the rest of the
+ * point before it, under one of HEADINGS at most, one id at least asked for
+ * (of `ids`, where the caller knows them). Any other line, and it is not. */
 function points(block, ids) {
-  const all = block.split('\n').map((l) => l.trim()).filter(Boolean);
-  const first = all.findIndex((l) => POINT.test(l));
-  if (first < 0 || first > 1 || (first === 1 && !heading(all[0]))) return null;
+  const all = block.split('\n').filter((l) => l.trim());
   const got = [];
-  for (const line of all.slice(first)) {
+  for (const [n, line] of all.entries()) {
     const [, id, words] = POINT.exec(line) ?? [];
     if (id) got.push({ id, words: words.trim() });
-    else got.at(-1).words += ` ${line}`;
+    else if (got.length && /^[ \t]/.test(line)) {
+      got.at(-1).words += ` ${line.trim()}`;
+    } else if (n > 0 || !heading(line)) return null;
   }
   const asked = (p) => !ids || ids.includes(p.id);
   return got.some(asked) ? { said: got.filter(asked),

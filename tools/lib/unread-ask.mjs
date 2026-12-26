@@ -2,6 +2,7 @@
 // three times; then one held row on the order's clock (10 minutes, 1, 6
 // hours ...) tells the Account Manager, and each waking asks once more.
 // Nothing is passed or filed meanwhile.
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { heldError } from './held-row.mjs';
 import { rowGoneIn } from './held-file.mjs';
@@ -23,6 +24,13 @@ export function readable(got) {
   return got;
 }
 
+const alive = (pid) => {
+  try { process.kill(pid, 0); return true; } catch (e) {
+    return e.code === 'EPERM';
+  }
+};
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
 /** Whether a matter already told may be asked now: its row was released,
  * or the clock has come to it (10 minutes, 1, 6 hours ...). */
 const comeBack = (root, matter, t, now) => !heldFor(root, matter)
@@ -34,7 +42,8 @@ const comeBack = (root, matter, t, now) => !heldFor(root, matter)
  * `order`: its job number; `matter`: what is judged; `seat`: who is asked;
  * `print`: what was put, where no other store keeps the answer: a good one
  * is saved as it arrives and never asked again. The count is kept for the
- * matter over runs and processes; before the row's time nobody is asked. */
+ * matter over runs and processes; before the row's time nobody is asked. One
+ * asking of a matter is under way at a time: the others wait for it. */
 export async function askRead({ root, order, matter, seat, ask, read, print,
   now = new Date().toISOString() }) {
   const file = path.join(root, 'people', 'unread.json');
@@ -50,32 +59,57 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
   const kept = print && state()?.kept;
   if (kept && kept.print === print) return readable(read(kept.answer));
   let woken = false;
+  // the next move: wait for the asking under way, ask, or stop
   const claim = () => change((t) => {
+    if (t.pending) {
+      if (alive(t.pending.pid)) return { wait: t.pending.token };
+      // its process died with it: it ended without an answer
+      t.asks += 1;
+      delete t.pending;
+    }
     if (t.told) {
-      if (woken || !comeBack(root, matter, t, now)) return false;
+      if (woken || !comeBack(root, matter, t, now)) return undefined;
       woken = true;
       t.wakes += 1;
-    } else if (t.asks >= AT_ONCE) return false;
-    t.asks += 1;
-    return true;
+    } else if (t.asks >= AT_ONCE) return undefined;
+    t.pending = { pid: process.pid, token: randomUUID() };
+    return { token: t.pending.token };
+  });
+  /** An asking ended: counted only where nothing readable came. */
+  const ended = (token, fn) => change((t) => {
+    if (t.pending?.token === token) delete t.pending;
+    return fn(t);
   });
   let why = state()?.why ?? 'no readable answer';
-  while (claim()) {
+  for (let next = claim(); next; next = claim()) {
+    if (next.wait) {
+      while (state()?.pending?.token === next.wait
+        && alive(state().pending.pid)) await pause(50);
+      const last = state()?.last;
+      if (last?.token === next.wait) return readable(read(last.answer));
+      why = state()?.why ?? why;
+      continue;
+    }
     let answer;
     let got;
     try {
       answer = await ask(state().why !== undefined || Boolean(state().told));
       got = readable(read(answer));
     } catch (e) {
-      if (!(e instanceof Unreadable)) throw e;
-      why = e.message;
-      change((t) => { t.why = why; });
+      const unread = e instanceof Unreadable;
+      if (unread) why = e.message;
+      ended(next.token, (t) => {
+        t.asks += 1;
+        if (unread) t.why = e.message;
+      });
+      if (!unread) throw e;
       continue;
     }
-    const told = change((t) => {
+    const told = ended(next.token, (t) => {
       const was = t.told;
-      Object.assign(t, { asks: 0, told: undefined, why: undefined },
-        print && { kept: { print, answer } });
+      Object.assign(t, { asks: 0, told: undefined, why: undefined,
+        last: { token: next.token, answer } },
+      print && { kept: { print, answer } });
       return was;
     });
     if (told) {
@@ -85,10 +119,11 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     return got;
   }
-  change((t) => Object.assign(t, { why, told: t.told ?? now,
-    wakes: t.wakes ?? 0 }));
   const row = tellHeld(root, matter, `${matter} has no verdict: ${seat} `
     + `gave no readable answer (${why})`, order, seat,
     undefined, { clock: true });
+  // marked told only once the row is there
+  change((t) => Object.assign(t, { why, told: t.told ?? now,
+    wakes: t.wakes ?? 0 }));
   throw heldError(row);
 }

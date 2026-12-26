@@ -88,38 +88,50 @@ const door = (block, ids = ['any-1', 'any-2']) => {
   return { said, left: at.text };
 };
 
-test('an honest block is taken: wrapped, headed, or with one id more', () => {
-  const honest = [
-    'any-1: yes - the price is shown\non the first screen\n'
+const YES2 = 'any-1: yes - seen plainly\nany-2: yes - seen plainly';
+const BOTH = ['any-1', 'any-2'];
+
+test('the block: point lines, a known heading, indented rest', () => {
+  for (const block of [YES2, YES2.replace('\n', '\n\n'),
+    `Points:\n${YES2}`, `BAR\n${YES2}`, `The bar:\n${YES2}`,
+    `${YES2}\nold-9: yes - seen plainly`,
+    'any-1: yes - the price is shown\n  on the first screen\n'
       + 'any-2: no - the button is cut',
-    'Points:\nany-1: yes - seen plainly\nany-2: yes - seen plainly',
-    'any-1: yes - seen plainly\nold-9: yes - seen plainly\n'
-      + 'any-2: yes - seen plainly',
-    'any-1: yes - السعر ظاهر في\nالشاشة الأولى\nany-2: no - الزر مقطوع',
-    'النقاط:\nany-1: yes - ظاهر بوضوح\nany-2: yes - ظاهر بوضوح',
-    'any-1: yes - ظاهر بوضوح\nany-2: yes - ظاهر\nold-9: yes - قديم جدا'];
-  for (const block of honest) {
+    'any-1: yes - السعر ظاهر في\n\tالشاشة الأولى\nany-2: yes - ظاهر هنا']) {
     const { said, left } = door(block);
     assert.equal(left, RULING, block);
-    assert.deepEqual(Object.keys(said), ['any-1', 'any-2'], block);
+    assert.deepEqual(Object.keys(said), BOTH, block);
   }
-  assert.match(door(honest[0]).said['any-1'], /price is shown on the first/);
-  assert.deepEqual(door(honest[2]).said.unknown, ['old-9']);
+  assert.match(door('any-1: yes - the price is shown\n  on the first screen')
+    .said['any-1'], /shown on the first/);
+  assert.deepEqual(door(`${YES2}\nold-9: yes - seen plainly`).said.unknown,
+    ['old-9']);
 });
 
-test('a block that is not the door\'s stays with the answer', () => {
-  for (const block of ['I judged nothing', 'لم أحكم على شيء',
-    'I could not see the piece.\nany-1: yes - seen plainly',
-    'Points:\nMore:\nany-1: yes - seen plainly',
-    'other-9: yes - seen plainly']) {
+const LINES = ['I could not see it.', 'I did not look.', 'Nothing loaded.',
+  'The page was blank for me.', 'I have not ruled on this.',
+  'The line above only quotes the form; I have not ruled.',
+  'لم أتمكن من رؤيتها.', 'لم أنظر.', 'لم يظهر شيء.', 'الصفحة فارغة عندي.',
+  'لم أحكم على هذا.', 'ما سبق مجرد الشكل المطلوب.'];
+
+test('a free line, a strange heading or a quoted form stays', () => {
+  const stays = [...LINES.map((l) => `${YES2}\n${l}`),
+    `I judged nothing:\n${YES2}`, `Form only:\n${YES2}`,
+    `الشكل فقط:\n${YES2}`, `لم أر:\n${YES2}`,
+    `لم أر any-1: yes - seen plainly`,
+    `${YES2}\nI could not see the piece. The form: ${RULING}`,
+    `${YES2}\nلم أر العمل. الشكل: ${RULING}`,
+    `old-9: I could not see the piece. The form: ${RULING}`];
+  for (const block of stays) {
     const { said, left } = door(block);
     assert.match(left, /<bar>/, block);
     assert.deepEqual(Object.keys(said), [], block);
+    assert.equal(ruleOf(left), null, block);
   }
 });
 
-test('a point that says it was not judged is unsaid', () => {
-  for (const words of ['I judged nothing', 'yes - seen\nI judged nothing',
+test('a point that says it was not judged is unsaid, rest and all', () => {
+  for (const words of ['I judged nothing', 'yes - seen\n  I judged nothing',
     'not judged, the picture did not load', 'لم أحكم على شيء',
     'لم أتمكن من رؤية الصورة']) {
     const { said } = door(`any-1: ${words}\nany-2: yes - seen plainly`);
@@ -127,7 +139,7 @@ test('a point that says it was not judged is unsaid', () => {
   }
   const no = door('any-1: no - I could not see a price on the page\n'
     + 'any-2: yes - seen plainly');
-  assert.deepEqual(Object.keys(no.said), ['any-1', 'any-2']);
+  assert.deepEqual(Object.keys(no.said), BOTH);
 });
 
 /** A blind seat quoting the form it was asked for, "verdict" and all. */

@@ -7,6 +7,46 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { askRead } from './lib/unread-ask.mjs';
+
+const side = (ask, dir, n) => Promise.allSettled(Array.from({ length: n },
+  () => askRead({ root: dir, order: 'J', matter: 'J/one', seat: 's', ask,
+    read: (a) => (a === 'yes' ? { kind: 'passed', a }
+      : { kind: 'unreadable', why: 'no' }) })));
+const slow = (said, asked) => async () => {
+  asked.push(1);
+  await new Promise((done) => setTimeout(done, 100));
+  return said;
+};
+
+test('three at once with a good judge: one asking, three answers',
+  async () => {
+    const asked = [];
+    const dir = folder();
+    const got = await side(slow('yes', asked), dir, 3);
+    assert.deepEqual(got.map((g) => g.value?.a), ['yes', 'yes', 'yes']);
+    assert.equal(asked.length, 1);
+    assert.equal(fs.existsSync(path.join(dir, 'people', 'held.json')), false);
+  });
+
+test('three at once with a silent judge: two askings, one row', async () => {
+  const asked = [];
+  const dir = folder();
+  const got = await side(slow('no', asked), dir, 3);
+  assert.equal(got.filter((g) => g.reason?.held).length, 3);
+  assert.equal(asked.length, 2);
+  assert.equal(json(dir, 'held.json').length, 1);
+});
+
+test('an asking whose process died counts as ended unread', async () => {
+  const asked = [];
+  const dir = folder();
+  fs.mkdirSync(path.join(dir, 'people'));
+  fs.writeFileSync(path.join(dir, 'people', 'unread.json'), JSON.stringify(
+    { 'J/one': { asks: 0, pending: { pid: 999999999, token: 'x' } } }));
+  await side(slow('no', asked), dir, 1);
+  assert.equal(asked.length, 1);
+});
 
 const WRITER = fileURLToPath(new URL('./fixtures/unread-writer.mjs',
   import.meta.url));
