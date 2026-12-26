@@ -40,7 +40,9 @@ const ASKS = { 'two-marks': /\b(cannotLift|liftSeat|ruledOn)\(|\.lifted\b/,
   nothing: /\bkeptRefused\(/ };
 
 test('each lifting place asks the one question, none unmarked', () => {
-  for (const [file, [kind, ...what]] of Object.entries(list.lifts)) {
+  const lifts = Object.entries(list.lifts);
+  assert.ok(lifts.length, 'no lifting place is listed');
+  for (const [file, [kind, ...what]] of lifts) {
     assert.ok(Object.hasOwn(ASKS, kind), `${file}: ${kind}`);
     assert.match(fs.readFileSync(new URL(file, ROOT), 'utf8'), ASKS[kind],
       file);

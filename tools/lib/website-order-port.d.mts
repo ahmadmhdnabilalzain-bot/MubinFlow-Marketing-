@@ -5,7 +5,8 @@ import type {
 } from "../../packages/worker-service/src/types";
 import type { PickSource } from "./pick-lock.mjs";
 
-export function stateOf(order: unknown, floorReady?: boolean): OrderState;
+export function stateOf(order: unknown, orderFile?: string,
+  floorReady?: boolean): OrderState;
 export function jobNumberOf(file: string, id: string): string;
 export function websiteOrderPort(client: string,
   files: Record<string, string>, flow: unknown, dry?: boolean,

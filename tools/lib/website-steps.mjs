@@ -114,7 +114,7 @@ export async function runBound(step, ctx) {
   const may = allowance(order, step, { premake: ctx.premake,
     checklist: ctx.checklist });
   if (!may.ok) return fail('not-connected', may.reason);
-  const at = stateOf(order).step;
+  const at = stateOf(order, file).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
   // never a second paid picture: the card's own is filed (4yg)

@@ -3,7 +3,10 @@
  * apart). Every other call is the step's own, made today too. */
 export const TALK = new RegExp([
   'settled\\\\*":true\\|false', 'Rule on this talk',
-  'Say whether you have this ruling', 'Confirm or not\\. You raised',
+  'Say whether you have this ruling',
+  // the shelf's and the contact talk's own ask to have a ruling
+  'The ruling is final: .*\\{\\\\"confirmed\\\\": true or false',
+  'Confirm or not\\. You raised',
   'did not agree after three rounds', 'manager above you has ruled',
   'Your manager has ruled', 'matter went unsettled three times',
   'Two seats of a UAE marketing agency did', 'refused a change set three',

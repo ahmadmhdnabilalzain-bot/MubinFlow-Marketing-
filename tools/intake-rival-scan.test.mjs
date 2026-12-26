@@ -36,6 +36,10 @@ function orderIn(extra = {}) {
   const order = { sector: 'retail', sectorWords: 'jewellery shop',
     intake: { file: path.join(dir, 'signed-intake.json') }, ...extra };
   const file = path.join(dir, 'order.json');
+  // the intake the order names must be there to be read
+  if (!extra.intake) {
+    fs.writeFileSync(order.intake.file, JSON.stringify(signedIntake()));
+  }
   fs.writeFileSync(file, JSON.stringify(order));
   return { dir, file, order };
 }

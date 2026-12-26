@@ -10,12 +10,14 @@ import { parseJson } from './own-record.mjs';
 
 const MATTER = 'unreadable-files';
 
-const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+// found when asked, never at load: the app bundles this file
+const root = () => path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** Where a file the order names lies: the one place its readers open it,
  * from the repository's root, where the flow runs and names it. Nowhere
  * else is looked, so no other file of the same name ever stands in. */
-export const atRoot = (file) => path.resolve(ROOT, file);
+export const atRoot = (file) => path.resolve(root(), file);
 
 /** Why `file` cannot be read, or null. A `.json` must also parse. */
 export function unreadOf(what, file) {

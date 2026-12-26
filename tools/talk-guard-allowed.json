@@ -56,19 +56,6 @@
     "line": "again: (_open, t) => mend(run, t),",
     "reason": "The turn is the seat's mended lines." },
   {
-    "file": "tools/lib/brief-arabic-talk.mjs",
-    "line": "again: (_, t) => answered(run, t),",
-    "reason": "The turn is the Arabic seat's lines, as it gave them." },
-  {
-    "file": "tools/site-field-repair.mjs",
-    "line": "words: mine.map((v) => v.words).join(' ') };",
-    "reason": "The asker's own words on each finding, none added." },
-  {
-    "file": "tools/lib/make-signoff.mjs",
-    "line": "round: mark.version ?? 1, done: true, talks: [],",
-    "reason":
-      "a new record of the client's typed word; no talk is held on it" },
-  {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
       "?? { creatives: await make(), talks: [], shown: [] };",
@@ -93,4 +80,12 @@
     "file": "packages/host-prod/src/team-decide.ts",
     "line": "await runTeamTalks(d, queue);",
     "reason":
-      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" } ]
+      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" },
+  {
+    "file": "tools/lib/brief-arabic-talk.mjs",
+    "line": "again: (_, t) => answered(run, t),",
+    "reason": "The turn is the Arabic seat's lines, as it gave them." },
+  {
+    "file": "tools/site-field-repair.mjs",
+    "line": "words: mine.map((v) => v.words).join(' ') };",
+    "reason": "The asker's own words on each finding, none added." } ]

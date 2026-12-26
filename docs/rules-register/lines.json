@@ -31742,12 +31742,27 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3255",
+   "id": "org/knowledge-map.json:3427",
    "file": "org/knowledge-map.json",
-   "line": 3255,
+   "line": 3427,
    "words": [
-    "\"why\": \"what each talk channel must hand over: data a gate ",
-    "reads\""
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3431",
+   "file": "org/knowledge-map.json",
+   "line": 3431,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31775,36 +31790,6 @@
    "id": "org/knowledge-map.json:3439",
    "file": "org/knowledge-map.json",
    "line": 3439,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3443",
-   "file": "org/knowledge-map.json",
-   "line": 3443,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3447",
-   "file": "org/knowledge-map.json",
-   "line": 3447,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36070,9 +36055,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:127",
+   "id": "org/option-sites.json:131",
    "file": "org/option-sites.json",
-   "line": 127,
+   "line": 131,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -36084,9 +36069,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:194",
+   "id": "org/option-sites.json:198",
    "file": "org/option-sites.json",
-   "line": 194,
+   "line": 198,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -36098,9 +36083,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:227",
+   "id": "org/option-sites.json:231",
    "file": "org/option-sites.json",
-   "line": 227,
+   "line": 231,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -36112,9 +36097,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:269",
+   "id": "org/option-sites.json:273",
    "file": "org/option-sites.json",
-   "line": 269,
+   "line": 273,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -36125,9 +36110,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:308",
+   "id": "org/option-sites.json:312",
    "file": "org/option-sites.json",
-   "line": 308,
+   "line": 312,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -36139,9 +36124,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:320",
+   "id": "org/option-sites.json:324",
    "file": "org/option-sites.json",
-   "line": 320,
+   "line": 324,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -36929,7 +36914,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
    ]
   },
   {
@@ -36943,7 +36928,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
    ]
   },
   {
@@ -36957,7 +36942,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
    ]
   },
   {
@@ -36972,13 +36957,13 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
    ]
   },
   {
-   "id": "org/talk-lifts.json:9",
+   "id": "org/talk-lifts.json:11",
    "file": "org/talk-lifts.json",
-   "line": 9,
+   "line": 11,
    "words": [
     "\"rule finding, which is hard and never cleared by ",
     "\\\"stands\\\"; the brief's\","
@@ -36987,13 +36972,13 @@
    "check": "code",
    "evidence": [
     "tools/hand-over-stands.test.mjs",
-    "tools/talk-lifts.test.mjs"
+    "tools/lift-walk.test.mjs"
    ]
   },
   {
-   "id": "org/talk-lifts.json:10",
+   "id": "org/talk-lifts.json:12",
    "file": "org/talk-lifts.json",
-   "line": 10,
+   "line": 12,
    "words": [
     "\"Arabic is never lifted over its writer's no; ",
     "picture-judge.mjs leaves\","
@@ -37002,21 +36987,7 @@
    "check": "code",
    "evidence": [
     "tools/hand-over-stands.test.mjs",
-    "tools/talk-lifts.test.mjs"
-   ]
-  },
-  {
-   "id": "org/talk-lifts.json:24",
-   "file": "org/talk-lifts.json",
-   "line": 24,
-   "words": [
-    "\"the judge's no of taste on a take; never a\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/hand-over-stands.test.mjs",
-    "tools/talk-lifts.test.mjs"
+    "tools/lift-walk.test.mjs"
    ]
   },
   {

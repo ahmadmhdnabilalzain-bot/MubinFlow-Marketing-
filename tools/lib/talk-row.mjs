@@ -2,11 +2,14 @@
 // row a talk, naming it and who owes the answer, gone once it closes. A
 // talk filed in no job tells nobody, which is refused aloud.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { withFile } from './file-lock.mjs';
+import { toolCommand } from './hand-in.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
-import { changeRows, openRows } from './held-rows.mjs';
+import { allJobs, changeRows, openRows } from './held-rows.mjs';
 import { NO_JOB, jobName } from './job-name.mjs';
 import { homeOf } from './talk-home.mjs';
 import { afterTalk, joinRows } from './held-join.mjs';
@@ -87,11 +90,6 @@ const added = (row = {}) => {
 const carries = (row, given) => Object.entries(given)
   .every(([k, v]) => JSON.stringify(row[k]) === JSON.stringify(v));
 
-/** Where a talk with no home is told on a live run: the list of the folder
- * of all jobs. A throw there would follow paid asks; in a test it throws. */
-const allJobs = () => !process.env.NODE_TEST_CONTEXT
-  && process.env.MF_JOBS_ROOT;
-
 function homeless(talk) {
   const root = allJobs();
   if (!root) {
@@ -100,17 +98,33 @@ function homeless(talk) {
   }
   fs.mkdirSync(root, { recursive: true });
   const file = path.join(root, 'held.json');
-  withFile(file, () => keepRow(file, talk));
+  withFile(file, () => keepRow(file, talk, homeOf(talk)?.file));
 }
 
-function keepRow(file, talk) {
+/** `talk` written beside the list `file`; the file it now lies in. */
+function filedHere(file, talk) {
+  const name = createHash('sha256').update(talk.id).digest('hex');
+  const at = path.join(path.dirname(file), 'team-talks',
+    `${name.slice(0, 16)}.json`);
+  fs.mkdirSync(path.dirname(at), { recursive: true });
+  writeAtomic(at, `${JSON.stringify({ talks: [talk] }, null, 1)}\n`);
+  return path.resolve(at);
+}
+
+/** `talkFile`: where the talk lies, for its release, when a road said. */
+function keepRow(file, talk, talkFile) {
   const rows = heldList(file) ?? [];
   if (rows.some(ours(talk, talk.id))) return;
+  // a list no road filed: its talk gets a file here, for its release
+  const lies = talkFile ? path.resolve(talkFile) : filedHere(file, talk);
+  const release = toolCommand(['tools/team-release.mjs', talk.id, '--words',
+    '<answer>']);
   // no order to name: the sweep reads this list and raises the alarm
   const row = { ...heldRow({ order: 'none', matter: talk.id, talk: talk.id,
     seat: waitsFor(talk), at: new Date().toISOString(),
-    why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}` }),
-  order: null };
+    why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}. To release `
+      + `it: ${release}` }),
+  order: null, talkFile: lies };
   writeList(file, [...rows, row]);
 }
 

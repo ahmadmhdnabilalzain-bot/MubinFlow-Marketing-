@@ -5,8 +5,9 @@
 // own pass takes it up, no command is run by hand.
 import fs from 'node:fs';
 import path from 'node:path';
+import { FLOOR_HAND_IN, handInOf } from './hand-in-note.mjs';
 import { afterTalk } from './held-join.mjs';
-import { changeRows, heldDirs, openRows } from './held-rows.mjs';
+import { changeRows, heldDirs, orderRows } from './held-rows.mjs';
 import { atRoot, holdFor, neededFiles, unreadFaults }
   from './needed-file.mjs';
 import { parseJson } from './own-record.mjs';
@@ -14,7 +15,7 @@ import { talkFiles } from './talk-files.mjs';
 import { liftRead, talksIn } from './talk-gate.mjs';
 import { leased } from './talk-lease.mjs';
 import { held, makerOwes, silent } from './talk-ruling.mjs';
-import { unsettled } from './talk-state.mjs';
+import { unsettled, waits } from './talk-state.mjs';
 import { noteTalk, noteUnreadable } from './talk-unfinished.mjs';
 
 /** A talk a run left this long ago, with no run holding it, is taken up. */
@@ -46,9 +47,8 @@ function talksUnder(dir, at, key, papers) {
     for (const t of talksIn(value)) {
       const matter = key(file, t.id);
       const had = found.get(matter);
-      if (!had || t.turns.length > had.t.turns.length) {
-        found.set(matter, { t, file });
-      }
+      const got = { t, file, own: ownOf(value, t) };
+      if (!had || truer(got, had)) found.set(matter, got);
     }
   }
   return found;
@@ -80,19 +80,45 @@ export function liftRows(orderFile, order) {
   }
 }
 
+/** 1 where the talk is the file's own record (a shelf file, a list of
+ * talks, the order's), 0 where it is a copy kept inside something else, as
+ * an old verdict keeps one. */
+const ownOf = (value, t) => ([value, value?.talks].some((v) => v === t
+  || (Array.isArray(v) && v.includes(t))) ? 1 : 0);
+
+/** A shelf file of talk `id` (talk-shelf.mjs names them so). */
+const isShelfOf = (file, id) => path.basename(file)
+  === `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`;
+
+/** True where copy `a` says more of the talk than copy `b`. */
+const truer = (a, b) => (a.own === b.own
+  ? a.t.turns.length > b.t.turns.length : a.own > b.own);
+
 /** Takes off every row of a talk that is closed on file, or replaced by a
  * later one on its matter: what a run killed between the two left. A talk
  * not found, as in a file that cannot be read, keeps its row. */
 function dropClosed(orderFile, order) {
   if (!fs.existsSync(orderFile)) return;
-  const talks = heldDirs(orderFile, order).flatMap((d) => talkFiles(d))
-    .flatMap((f) => (f.why === undefined ? talksIn(f.value) : []));
+  const files = heldDirs(orderFile, order).flatMap((d) => talkFiles(d));
+  const copies = files.flatMap((f) => (f.why === undefined ? talksIn(f.value)
+    .map((t) => ({ t, own: ownOf(f.value, t) })) : []));
+  const unread = files.filter((f) => f.why !== undefined)
+    .map((f) => f.file)
+    // a held list nobody can read is no talk's record
+    .filter((f) => path.basename(f) !== 'held.json');
+  // the talk itself decides; copies only where it has no record of its own
   const closed = (id) => {
-    const same = talks.filter((t) => t.id === id);
-    return same.length ? same.every((t) => !unsettled(t))
-      : talks.some((t) => t.id.startsWith(`${id}#`));
+    const same = copies.filter((c) => c.t.id === id);
+    const own = same.filter((c) => c.own);
+    // a record that cannot be read may be the talk's own, under any name:
+    // where no readable one stands, no copy stands in and the row stays
+    if (unread.some((f) => isShelfOf(f, id))
+      || (!own.length && unread.length)) return false;
+    return same.length ? (own.length ? own : same)
+      .every((c) => !unsettled(c.t))
+      : copies.some((c) => c.t.id.startsWith(`${id}#`));
   };
-  for (const { talk, matter } of openRows(orderFile, order)) {
+  for (const { talk, matter } of orderRows(orderFile, order)) {
     if (talk && closed(talk)) {
       changeRows(orderFile, order, matter,
         (r) => (r.talk === talk ? afterTalk(r) : r));
@@ -111,11 +137,16 @@ export function sweepHeld(orderFile, order, { key = (_f, id) => id } = {}) {
   dropClosed(orderFile, order);
   for (const dir of heldDirs(orderFile, order)) {
     for (const [matter, { t, file }] of talksUnder(dir, at, key, papers)) {
+      // a talk waiting for a new piece says how it is handed in
+      const reason = waits(t) ? handInOf(path.dirname(file), t.id)
+        ?? (t.channel === 'floor-judge' ? FLOOR_HAND_IN : undefined)
+        : undefined;
       if (held(t) || makerOwes(t) !== undefined) {
-        noteTalk(t, at, matter);
+        noteTalk(t, { ...at, reason }, matter);
         if (silent(t)) asleep.add(matter);
       } else if (left(t, file)) {
-        noteTalk(t, { ...at, keep: { clock: true, open: true } }, matter);
+        noteTalk(t, { ...at, reason, keep: { clock: true, open: true } },
+          matter);
       }
     }
   }
