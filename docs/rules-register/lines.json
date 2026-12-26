@@ -36847,9 +36847,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1057",
+   "id": "org/talk-channels.json:1058",
    "file": "org/talk-channels.json",
-   "line": 1057,
+   "line": 1058,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36865,9 +36865,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1164",
+   "id": "org/talk-channels.json:1165",
    "file": "org/talk-channels.json",
-   "line": 1164,
+   "line": 1165,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36883,9 +36883,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1174",
+   "id": "org/talk-channels.json:1175",
    "file": "org/talk-channels.json",
-   "line": 1174,
+   "line": 1175,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36901,9 +36901,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1182",
+   "id": "org/talk-channels.json:1183",
    "file": "org/talk-channels.json",
-   "line": 1182,
+   "line": 1183,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
@@ -36976,9 +36976,9 @@
    ]
   },
   {
-   "id": "org/talk-lifts.json:7",
+   "id": "org/talk-lifts.json:10",
    "file": "org/talk-lifts.json",
-   "line": 7,
+   "line": 10,
    "words": [
     "\"the judge's no of taste on a take; code refusals never ",
     "reach\","
@@ -36986,6 +36986,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/hand-over-stands.test.mjs",
     "tools/talk-lifts.test.mjs"
    ]
   },
