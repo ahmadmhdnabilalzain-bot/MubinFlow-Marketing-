@@ -153,6 +153,10 @@ async function lastRead(run, seat) {
     verdict: ok ? 'approve' : 'return', reasons: r.reasons ?? [],
     costUsd: r.costUsd ?? 0, consults: [] });
   if (!ok) return secondStop(run, seat);
+  // read again and passed: the mark of an earlier stop ends here
+  const read = secondReadOf(run);
+  if (read) delete read.readStopped;
+  await run.save?.();
   await finishTalks(run);
   return { status: 'signed-off', by: seat, records: run.records };
 }

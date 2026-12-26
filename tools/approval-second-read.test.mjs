@@ -85,3 +85,20 @@ test('a run after the second stop makes no call; the answer to the hold '
   assert.equal((await w.run()).status, 'signed-off');
   assert.deepEqual(reading(), ['review']);
 });
+
+test('a released reading that passes is over: the mark of the earlier '
+  + 'stop is gone and nothing is read again', async () => {
+  const w = world();
+  await w.run();
+  const marks = () => readKept(w.file)
+    .filter((t) => t.readStopped !== undefined);
+  releaseFile(w.file, 'Read it once more.', 'person', A);
+  assert.equal((await w.run()).status, 'held');
+  assert.equal(marks().length, 1, 'stopped again: the mark stays');
+  releaseFile(w.file, 'And once more.', 'person', A);
+  w.good = true;
+  assert.equal((await w.run()).status, 'signed-off');
+  assert.deepEqual(marks(), []);
+  await w.run();
+  assert.ok(!w.calls.includes('second-read'));
+});
