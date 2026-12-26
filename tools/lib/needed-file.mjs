@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fileHeld, rowGone } from './held-file.mjs';
+import { fileHeld, fileHeldIn, rowGone, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { parseJson } from './own-record.mjs';
 
@@ -97,4 +97,42 @@ export function papersUnread(orderFile, job) {
     return [];
   }
   return holdFor(orderFile, job, unreadFaults(order));
+}
+
+/** The kept result at `file` (a paid one), null where none was kept. One
+ * that is there and cannot be read is thrown: it is never bought again. */
+export function keptBytes(file, what) {
+  try {
+    const bytes = fs.readFileSync(file);
+    if (!bytes.length) throw new Error('it is empty');
+    return bytes;
+  } catch (e) {
+    if (e.code === 'ENOENT') return null;
+    throw new Error(`unreadable: the ${what} ${file} cannot be read (${
+      e.message})`);
+  }
+}
+
+/** holdFor() for the job folder `dir`, which may hold no order: its row
+ * then lies on the folder's own list. */
+export function holdIn(dir, job, faults, matter) {
+  const order = path.join(dir, 'order.json');
+  if (fs.existsSync(order)) return holdFor(order, job, faults, matter);
+  rowGoneIn(dir, matter);
+  if (faults.length) {
+    fileHeldIn(dir, { order: job, matter, seat: 'account-manager',
+      clock: true, open: true, why: faults.join('; ') });
+  }
+  return faults;
+}
+
+/** keptBytes() for work that must wait for a person: the fault says so
+ * and is never repaired by asking a seat again. */
+export function keptOrWait(file, what) {
+  try {
+    return keptBytes(file, what);
+  } catch (e) {
+    throw Object.assign(new Error(`${e.message}: put it back; the film `
+      + 'waits until then'), { unprepared: true });
+  }
 }
