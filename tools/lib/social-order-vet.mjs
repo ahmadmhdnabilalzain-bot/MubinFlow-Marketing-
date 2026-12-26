@@ -110,7 +110,7 @@ export function vettingDoors(k) {
     } catch (e) {
       // no answer on this piece: the others go on; nothing is paid for
       // this one until the judge has spoken (the senior step makes it)
-      if (!e.wishUnread) throw e;
+      if (e.unread !== 'wish-judge') throw e;
       return { ...held.piece ?? w0, unmade: true };
     }
   };

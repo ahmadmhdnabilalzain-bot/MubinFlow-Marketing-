@@ -95,8 +95,10 @@ async function taken(c: Ctx, a: ClientAct) {
 }
 
 async function reviseOne(c: Ctx, p: PieceState) {
-  const { rescript, ...next } = await c.p.revise(c.client, c.order, p,
-    p.request ?? "");
+  const changed = await c.p.revise(c.client, c.order, p, p.request ?? "");
+  // the comment could not be read yet: its row, and the change waits
+  if ("held" in changed) return raiseHeld(c, p, changed.held);
+  const { rescript, ...next } = changed;
   if (rescript) {
     await reopenScript(c, Object.assign(p, next), rescript);
     return;
@@ -129,6 +131,7 @@ async function reviseOne(c: Ctx, p: PieceState) {
  * failure is tried again after a wait, and the third tells the client. */
 async function reviseDue(c: Ctx) {
   for (const p of c.rec.pieces.filter((x) => x.status === "revising")) {
+    if (p.talkHeld && !await heldAnswered(c, p, () => save(c))) continue;
     await save(c);
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:revise`,
       `social-order:${c.order}:revise:${p.id}:${roundsOf(p.revised)}`, c.at,

@@ -12,8 +12,10 @@ import { stopWish } from './wish-judge.mjs';
 const orderFile = (dir) => path.join(dir, 'order.json');
 const pieceFile = (dir, piece) => path.join(dir, `talks-${piece}.json`);
 const keyed = (file, id) => {
-  // the wish judge's talks of one piece share its row
-  if (path.basename(file) === 'wish-passed.json') return id.split('#')[0];
+  // the talks of one piece, or comment, share its row
+  if (/^(wish-passed|comment-sort)\.json$/.test(path.basename(file))) {
+    return id.split('#')[0];
+  }
   const m = /^talks-(.+)\.json$/.exec(path.basename(file));
   return m ? `${m[1]}/${id}` : id;
 };

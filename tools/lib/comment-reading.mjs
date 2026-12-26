@@ -4,6 +4,7 @@
 // itself was at fault. Code then keeps only what it may keep: the
 // comment is data, so nothing read from it can widen what the app does.
 import { ruledStop } from './judge-talk.mjs';
+import { objectOf } from './strict-answer.mjs';
 import { unsettled } from './talk-state.mjs';
 import { ruledWork } from './talk-baseline.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
@@ -142,10 +143,11 @@ export function sanitise(raw, { wishes = [], lessons = [] } = {}) {
   return { ...out, refused };
 }
 
+// an answer that reports an error is no reading
 const jsonIn = (text) => {
-  const m = String(text).match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('the reader gave no answer');
-  return JSON.parse(m[0]);
+  const { value } = objectOf(String(text));
+  if (!value) throw new Error('the reader gave no answer');
+  return value;
 };
 
 export const READER = 'account-manager';

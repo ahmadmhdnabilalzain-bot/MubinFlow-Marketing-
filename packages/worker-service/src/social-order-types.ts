@@ -280,7 +280,7 @@ export interface SocialOrderPorts {
     /** A video whose words or scenes changed: not rendered; the client
      * approves this script first. */
     rescript?: { en: string; ar: string };
-  }>;
+  } | { held: HeldRow[] }>;
   /** Reads and keeps the client's comments (4zh). */
   comments?: CommentPort;
   /** Three campaign ideas in plain words (4zh); without it the order

@@ -79,10 +79,10 @@ async function answered(e: JobEnv, client: string, held: Noted[],
     const got = await e.host.ports.store.get(client, "alarm",
       `talk-held/${h.alarm}`);
     const said = got.ok ? got.record.answer : undefined;
-    // words cannot make a silent wish judge speak: they are kept on the
+    // words cannot make a silent reader speak: they are kept on the
     // alarm, and the clock goes on asking under the same alarm. A "stop"
     // acts at once
-    const quiet = h.clock && h.matter.startsWith("wish-judge/");
+    const quiet = h.clock && /^(wish-judge|comment-sort)\//.test(h.matter);
     const stop = quiet && said !== undefined && saysStop(said.words);
     if (said && (!quiet || stop)) await take({ matter: h.matter,
       words: said.words, by: said.by, ...(stop ? { stop } : {}) }, h);

@@ -45,7 +45,7 @@ export function seniorSeam(k) {
       let broken;
       try { broken = await wishFaults?.(c, o, cur, p.id) ?? []; } catch (e) {
         // no answer on this piece holds it alone, by its row
-        if (!e.wishUnread) throw e;
+        if (e.unread !== 'wish-judge') throw e;
         return { ok: false, held: true, reasons: [e.message],
           rows: [e.held] };
       }

@@ -11,6 +11,7 @@ import { COMMENTS, fileComment, repliesOf, takeComment, unreadComments }
 import { readComment } from './comment-reading.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
+import { askClocked } from './clocked-ask.mjs';
 import { makeDirections } from './social-directions.mjs';
 import { orderTalks } from './talk-seat.mjs';
 import { writeBrief } from './social-order-text.mjs';
@@ -28,6 +29,14 @@ export const briefForAll = (records, briefOf, profile = records) =>
     ?.direction?.chosen;
   return chosen ? { ...brief, campaignDirection: chosen } : brief;
 };
+
+/** The order's own sorting of a comment, held as one row for it. */
+const SORT = { prefix: 'comment-sort', channel: 'comment-reading',
+  opener: 'copywriter', to: 'account-manager',
+  question: 'A client\'s comment waits to be read before the piece is '
+    + 'changed.',
+  unread: 'a client\'s comment gave no reading that can be used',
+  held: 'the change is held and the comment is read again' };
 
 /** The names that may never reach a lesson of another client. */
 const termsOf = (b) => [b.business, ...(b.productNames ?? [])];
@@ -81,12 +90,18 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     const talks = await records.get('comment-talks', key) ?? {};
     talks.talks ??= [];
     const save = () => records.put('comment-talks', key, talks);
-    return readComment({ model, comment: words, piece, service: 'social',
-      told: await briefOf(client, order),
-      ask: seat(client, 'account-manager', 'comment-read', order),
-      keep: { talks: talks.talks, save, id: `${key}/reading`,
-        reading: talks.reading,
-        hold: (r) => { talks.reading = r; return save(); } } });
+    const told = await briefOf(client, order);
+    const mark = key.split('/').at(-1);
+    // asked and counted on the clock: never again on every run
+    return askClocked(SORT, { job: jobOf(order), of: mark, mark,
+      file: path.join(base, 'pieces', client, order, 'talks',
+        'comment-sort.json'), read: (x) => x,
+      ask: () => readComment({ model, comment: words, piece,
+        service: 'social', told,
+        ask: seat(client, 'account-manager', 'comment-read', order),
+        keep: { talks: talks.talks, save, id: `${key}/reading`,
+          reading: talks.reading,
+          hold: (r) => { talks.reading = r; return save(); } } }) });
   };
   return {
     sort,
