@@ -28,6 +28,14 @@ runs:
       run: >-
         python3 -m pip install --break-system-packages
         -r tools/py/requirements.txt
+    # the open fonts the tests shape with, kept between runs, so that one
+    # busy answer of another site does not fail a run
+    - uses: actions/cache@v4
+      with:
+        path: |
+          packages/vector-kit/.cache/fonts
+          packages/vector-kit/.cache/licences.json
+        key: fonts-${{ hashFiles('packages/vector-kit/src/fonts.ts') }}
     - shell: bash
       run: pnpm install --frozen-lockfile
     - shell: bash

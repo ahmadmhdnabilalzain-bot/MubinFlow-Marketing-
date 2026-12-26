@@ -3,19 +3,24 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp } from './version-kit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
 
-async function run(t, verdicts) {
-  const dir = temp(t, 'opening-');
+async function run(t, verdicts, dir = temp(t, 'opening-')) {
   let readings = 0;
   const ask = async ({ task }) => {
     let text = task.includes('did not agree')
       ? ruled('Build the first moment first.') : had('I have the ruling.');
-    if (task.includes('You are about to build')) {
+    if (task.includes('Do what the manager ruled')) {
+      text = JSON.stringify({ confirmed: true, words: 'Moved as ruled.' });
+    } else if (task.includes('Confirm or not')) {
+      text = '{"settled":true,"words":"I take it."}';
+    } else if (task.includes('You are about to build')) {
       const settled = verdicts(readings += 1);
       if (settled === null) throw new Error('the seat is away');
       text = JSON.stringify({ settled, words: settled ? 'I can build it'
@@ -34,11 +39,16 @@ async function run(t, verdicts) {
 
 export default async function probe() {
   const t = ends();
-  const open = await run(t, () => null);
+  const away = temp(t, 'opening-');
+  const open = await run(t, () => null, away);
   assert.match(open.got.refusal.message, /not confirmed/);
+  // this case ends held by design: its row is not the planted talk's
+  fs.rmSync(away, { recursive: true });
   const good = await run(t, () => true);
   assert.equal(good.got.refusal, undefined);
-  const never = await run(t, () => false);
+  const kept = temp(t, 'opening-');
+  const never = await step(() => run(t, () => false, kept),
+    (n) => n.got.refusal?.message, SAME);
   assert.match(never.got.note, /added to the direction/);
   t.done();
   return { block: talkProblems(open.talks), confirmed: good.talks[0],

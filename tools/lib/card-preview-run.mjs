@@ -4,6 +4,7 @@
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
 import { keptRefused } from './lift-gate.mjs';
+import { withActions } from './actions.mjs';
 import { recordMade } from './picture-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,10 +35,10 @@ async function readPicture(card, k, d, small) {
   // the real files beside the picture (4yh)
   const files = [small, ...named(k.sent)];
   for (let n = 0; n < 2; n += 1) {
-    const r = await d.ask({ channel: 'picture-judge',
-      model: d.model, system: SYSTEM,
+    const r = await withActions({ pieceId: card.id }, () => d.ask({
+      channel: 'picture-judge', model: d.model, system: SYSTEM,
       task: readerTask(k.facts, k.ids), files, step: 'review',
-      card: card.id });
+      card: card.id }));
     k.cost += r.costUsd ?? 0;
     k.said = r.text;
     const read = parseRead(r.text);

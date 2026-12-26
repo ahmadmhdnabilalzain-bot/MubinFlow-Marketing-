@@ -44,7 +44,8 @@ async function viewOf(o, { bible, id, view, before, scene }) {
       make: () => takeOf(own, { task: asked, uploads: before,
         sizes: VIEW_SIZES,
         role: 'The same person as image 1, unchanged: ' }),
-      judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
+      judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible),
+        item: `${id}-${view.id}` }),
       keep: o.dir && ((t, v, at) => keepTake(o.dir, t, v, at)) });
     order = await talk.heard({ key, verdict: last.verdict,
       bytes: last.bytes ?? `${n}`, carried: last.carried ?? null });

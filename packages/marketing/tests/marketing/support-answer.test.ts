@@ -9,6 +9,7 @@ import {
   marketingMemoryStore,
   type MarketingSupportDrafter,
 } from "../../src/marketing";
+import { confirmed } from "./support-confirm-kit";
 
 const world = async (topic: "payment" | "delivery" = "delivery") => {
   const store = marketingMemoryStore();
@@ -80,6 +81,9 @@ describe("seats answer entries", () => {
     });
     expect(r).toMatchObject({ escalated: 1, owner: 1, held: 0 });
     expect(seen).toEqual([false, true]);
+    expect((await out(w)).filter((x) => x.reason === "support-reply"))
+      .toEqual([]);
+    await confirmed(w.env);
     const m = (await out(w)).find((x) => x.reason === "support-reply");
     expect(m?.text.en).toBe("I understand you want your money back. This "
       + "needs a decision from MubinFlow's management; you will hear back "

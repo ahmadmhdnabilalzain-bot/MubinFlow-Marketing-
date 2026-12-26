@@ -4,6 +4,7 @@
 // line, the generation specialist writes that shot again, inside its two
 // paid takes over all runs. What they changed is kept in the bar record as
 // `recut`, so a later run assembles the same film.
+import { withActions } from './actions.mjs';
 import { paidCalls } from './social-genfilm-calls.mjs';
 import { lookOf, lookRefusal } from './social-genfilm-look.mjs';
 import { sceneFaults } from './social-people.mjs';
@@ -65,7 +66,8 @@ async function reshot({ points, shots, asked, say }) {
   const words = [];
   for (const s of shots.filter((x) => asked.includes(x.id)
     && x.takes < TAKES)) {
-    const got = parsed(await say(PAINTER, 'shot', SHOOT(points, s)));
+    const got = parsed(await withActions({ pieceId: s.id },
+      () => say(PAINTER, 'shot', SHOOT(points, s))));
     const scene = got.scene?.trim();
     if (!scene || scene === s.scene
       || sceneFaults(scene).length || lookRefusal(scene).length) continue;

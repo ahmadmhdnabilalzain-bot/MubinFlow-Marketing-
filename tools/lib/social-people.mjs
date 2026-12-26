@@ -10,6 +10,7 @@ import { youngWord } from './people-age.mjs';
 import { nationalDressFault } from './national-dress.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { standInPng } from './social-pictures.mjs';
+import { atPlace } from './talk-piece.mjs';
 
 export const DRESS = {
   'smart-modest': 'their own long-sleeved shirt or blouse and trousers, '
@@ -117,8 +118,9 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
   for (const [i, p] of prompts.entries()) {
     let got;
     try {
-      got = await frameOf({ i, p, ratio, cast, first: frames[0], make,
-        edit, scene: scenes[i] });
+      // each frame is its own piece for the talks of its judges
+      got = await atPlace(`frame-${i + 1}`, () => frameOf({ i, p, ratio,
+        cast, first: frames[0], make, edit, scene: scenes[i] }));
     } catch (e) {
       if (e?.held) throw e;
       got = { standIn: true, bytes: frames[0]?.bytes ?? standInPng(),

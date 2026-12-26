@@ -8,37 +8,58 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
-import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
-  from './judge-talk.mjs';
+import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { cannotLift, findingsOf, FINDINGS_NOTE, hardByReviewer }
-  from './may-lift.mjs';
-import { secondLook } from './lift-second.mjs';
 import { agentSeat } from './talk-seats.mjs';
-import { LATER } from './talks.mjs';
+import { withFile } from './file-lock.mjs';
+import { keepJson, LATER, readKept } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
+import { whyRefused } from './lift-gate.mjs';
+import { accepted, returnedPrint, WITHDRAW_NOTE }
+  from './media-withdrawal.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
-  + `exactly: Verdict: pass  or  Verdict: returned\n${FINDINGS_NOTE}\n`;
+  + 'exactly: Verdict: pass  or  Verdict: returned\n' + WITHDRAW_NOTE;
+
+/** The talk a pass of held bytes does not close: the piece's open or
+ * ruled one, else its last. */
+function heldTalk(talks, own) {
+  const mine = talks.filter((t) => t.id.startsWith(own));
+  return mine.findLast((t) => t.state !== 'confirmed'
+    || (ruledStop(t) && !t.acted)) ?? mine.at(-1);
+}
+
+/** A closed talk keeps no row, whichever run closed it: asked of the
+ * talks as filed. */
+function dropRows(a, file, own) {
+  const last = new Map(readKept(file, []).filter((t) => t.id.startsWith(own))
+    .map((t) => [t.id, t]));
+  for (const t of last.values()) {
+    if (t.state === 'confirmed' && !owed(t) && !unlifted(t)) {
+      rowGone(a.order, t.id);
+    }
+  }
+}
 
 /** True unless the answer's last verdict line says pass. */
 export const returnedBy = (text) => ([...text.matchAll(
   /^\W*Verdict:\s*(pass|returned)\W*$/gim)].at(-1)?.[1] ?? 'returned')
   .toLowerCase() === 'returned';
 
-/** True where the review's last verdict line says it is not passed. */
-const returnedSaid = (text) => /^(returned|changes-asked)$/i.test([
-  ...text.matchAll(
-    /^\W*Verdict:\s*(pass|approved|returned|changes-asked)\W*$/gim)]
-  .at(-1)?.[1] ?? '');
-
 /** The line of a review that passed with nothing ever refused. */
 const NO_TALK = 'none nothing-refused';
 
+/** Ruled "stands" and nothing lifted (lift-ask.mjs): still held. */
+const unlifted = (t) => t?.stands === true && t.lifted !== true;
+
+const stateOf = (t) => {
+  if (!t.acted && ruledStop(t)) return 'stopped';
+  return unlifted(t) ? 'unlifted' : t.state;
+};
+
 /** The footer line that says where the review's talk stands. */
-export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
-  !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
-  : `Talk: ${NO_TALK}\n`);
+export const talkLine = (talk) => (talk
+  ? `Talk: ${talk.id} ${stateOf(talk)}\n` : `Talk: ${NO_TALK}\n`);
 
 /** The maker's own work on a new ruling: it has the whole of it and writes
  * what the next take is to be made from. Asked once; kept in `file`. */
@@ -64,19 +85,16 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
   ? `${owed(talk)}\nThe maker's ask for that take:\n${
     await nextAsk(talk, a, say, file)}\n` : '');
 
-/** One row on the order's file for the account manager, while no take has
- * met the ruling, or the ruling could not lift what was found: the take
- * itself is made by the step's worker. */
-function holdFor(a, talk, unlifted) {
-  if (!(owed(talk) || unlifted) || !a.order || !fs.existsSync(a.order)) return;
-  const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
-    seat: a.maker, at: new Date().toISOString(),
-    why: unlifted ? `${talk.id} is held: ${unlifted}`
-      : `${talk.id} is held until a new take meets the ruling` })];
-  writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
+/** A talk that holds delivery always has its row, which names it. */
+function holdFor(a, talk) {
+  if (owed(talk)) {
+    fileRow(a, talk.id,
+      `${talk.id} is held until a new take meets the ruling`);
+  } else if (unlifted(talk)) {
+    fileRow(a, talk.id, whyRefused(talk.id));
+  } else if (talk && talk.state !== 'confirmed') {
+    fileRow(a, talk.id, `${talk.id} holds delivery: not yet confirmed`);
+  }
 }
 
 /** Ends the review file with the talk's line, replacing an earlier one. */
@@ -93,13 +111,37 @@ const takeOf = (media) => media.reduce((h, f) => h.update(
 /** A talk's id as part of a file name: each ruling keeps its own files. */
 const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
 
+/** Each take is noted, as it is filed, with how many rulings stood then:
+ * that order says whether it can answer one, whatever its file's time. */
+function noteTake(file, a, rulings) {
+  withFile(file, () => {
+    const notes = readKept(file, {});
+    const take = takeOf(a.media);
+    if (notes[take] === undefined) keepJson(file, { ...notes,
+      [take]: rulings });
+  });
+}
+const rulingsOf = (t) => t?.turns.filter((x) => x.kind === 'ruling')
+  .length ?? 0;
+
 /** A changed file is the maker's new take: it meets the ruling once the
  * one who asked says so in own words. The same file closes nothing. */
 const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
   const mark = `${marks}-${fileOf(t.id)}`;
   const now = takeOf(a.media);
+  // only a take made after the ruling is a try on it; a take filed
+  // before takes were noted goes by its files' time
+  const noted = readKept(`${marks}-takes.json`, {})[now];
+  const ruled = Date.parse(t.turns.findLast((x) => x.kind === 'ruling').at);
+  const early = noted === undefined ? a.media.every((f) => fs.statSync(f, {
+    throwIfNoEntry: false })?.mtimeMs < ruled) : noted < rulingsOf(t);
   const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
   if (now === seen) return LATER;
+  if (early) {
+    fs.mkdirSync(path.dirname(mark), { recursive: true });
+    fs.writeFileSync(mark, now);
+    return LATER;
+  }
   const keep = () => {
     fs.mkdirSync(path.dirname(mark), { recursive: true });
     fs.writeFileSync(mark, now);
@@ -123,84 +165,128 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
-/** The second mark on a "stands": { lift, unlifted }. */
-async function liftOf({ a, text, hard, talk, say, now }) {
-  if (hard) return { unlifted: hard };
-  const look = await secondLook({ review: text, now,
-    file: path.join(path.dirname(path.resolve(a.out)),
-      `${a.job}-${a.step}.lift.json`),
-    taken: [a.role, a.maker, talk.ruler],
-    ask: async (seat, task) => say(seat, { ...await agentSeat(seat), task,
-      channel: talk.channel }) });
-  if (look.waiting) {
-    return { unlifted: `it waits for the second seat (${look.seat})` };
+/** The piece judged is what the order asked for, the step and the item's
+ * id, never its files: a new take under a new name is the same piece. */
+function pieceOf(a) {
+  if (!String(a.piece ?? '').trim()) {
+    throw new Error('media-review: name the piece (--piece <the item\'s id '
+      + 'in the order>)');
   }
-  const unlifted = cannotLift(findingsOf(text), look.faults);
-  return { lift: look, unlifted };
+  const name = String(a.piece).trim();
+  const safe = name.replace(/[\s:#@]+/g, '_');
+  // two names are two pieces: a changed name carries its own print
+  return safe === name ? safe : `${safe}~${createHash('sha256').update(name)
+    .digest('hex').slice(0, 8)}`;
 }
 
-/** Beside the manager's answer, what code did with it. */
-function whatCodeDid(a, lift, unlifted) {
-  if (unlifted) return `Not lifted: ${unlifted}\n`;
-  return lift ? `Lifted: ${lift.faults.map((f) => f.fault).join('; ')}; by `
-    + `${a.role} and ${lift.seat}\n` : '';
+/** The talk base of this judgement: the piece's open or ruled talk, else
+ * one named after the piece and the print of the version judged. Another
+ * piece's talk is never taken up. */
+function baseOf(talks, own, a) {
+  const had = talks.findLast((t) => t.id.startsWith(own)
+    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
+  return had ? had.id.split('#')[0]
+    : `${own}${takeOf(a.media).slice(0, 12)}`;
+}
+
+/** The talk on file from before talks named their piece that still holds
+ * something: this piece's where it was handed the same files. */
+function nameless(talks, stem, a) {
+  const old = talks.findLast((t) => t.id.split('#')[0] === stem
+    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
+  if (!old) return {};
+  const names = a.media.map((f) => path.basename(f)).join(', ');
+  return old.question.endsWith(`: ${names}.`) ? { mine: old }
+    : { other: old };
+}
+
+/** The talk file, read and merged by talk id under its one lock, so two
+ * pieces judged at once keep both talks. */
+function pieceStore(file, base) {
+  const { talks } = talksAt(file);
+  const own = (t) => t.id.split('#')[0] === base();
+  return { talks, save: () => withFile(file, () => {
+    const filed = readKept(file, []);
+    const ids = new Set(talks.filter(own).map((t) => t.id));
+    keepJson(file, [...filed.filter((t) => !ids.has(t.id)),
+      ...talks.filter(own)]);
+  }) };
+}
+
+/** One row on the order's file for the account manager. */
+function fileRow(a, matter, why) {
+  if (!a.order || !fs.existsSync(a.order)) return;
+  withFile(a.order, () => writeRow(a, matter, why));
+}
+
+function writeRow(a, matter, why) {
+  const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
+  const rows = order.approvals ?? [];
+  if (rows.some((r) => r.kind === 'held' && r.matter === matter)) return;
+  order.approvals = [...rows, heldRow({ order: a.job, matter,
+    seat: a.maker, at: new Date().toISOString(), why })];
+  writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
-export async function mediaTalk({ a, text, returned, say, now }) {
-  const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
-    a.out)), `${a.job}-${a.step}.talks.json`));
-  // the manager is told what their word cannot lift
-  const hard = returned ? hardByReviewer(findingsOf(text)) : '';
-  const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
+export async function mediaTalk({ a, text, returned, say }) {
+  const stem = `${a.job}/${a.step}/media-review`;
+  const piece = pieceOf(a);
+  let base;
+  const file = path.join(path.dirname(path.resolve(a.out)),
+    `${a.job}-${a.step}.talks.json`);
+  const { talks, save } = pieceStore(file, () => base);
+  dropRows(a, file, `${stem}:${piece}@`);
+  const lines = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
-  const base = `${a.job}/${a.step}/media-review`;
+  const old = nameless(talks, stem, a);
+  // whose an old talk is cannot be told: no pass goes beside it
+  if (old.other && !returned) {
+    fileRow(a, old.other.id, `${old.other.id} names no piece: no pass is `
+      + 'taken until a person rules on it');
+    return { talk: old.other, line: talkLine(old.other) };
+  }
+  base = old.mine ? old.mine.id.split('#')[0]
+    : baseOf(talks, `${stem}:${piece}@`, a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
-  // a "stands" that lifted nothing is filed: the same take is not asked
-  // about or bought again, however often it runs
-  const spent = `${mark}-hard`;
-  const before = latestTalk(talks, base);
-  const same = returned && before?.stands === true && fs.existsSync(spent)
-    && fs.readFileSync(spent, 'utf8') === takeOf(a.media);
-  const talk = same ? before : await judgeTalk(talks, {
+  const own = base.includes('@') ? `${base.split('@')[0]}@` : base;
+  const back = `${mark}-returned.json`;
+  const print = returnedPrint(back, takeOf(a.media), returned, text);
+  const bare = print === 'held' && heldTalk(talks, own);
+  if (bare) {
+    fileRow(a, bare.id, `${bare.id} is held: its returned take was passed `
+      + 'with the finding not withdrawn');
+    const held = bare.state === 'confirmed'
+      ? { ...bare, state: 'returned' } : bare;
+    return { talk: held, line: talkLine(held) };
+  }
+  noteTake(`${mark}-takes.json`, a, rulingsOf(talks.findLast((t) =>
+    t.id.split('#')[0] === base)));
+  const talk = await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
     material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
-    // the judge's own words only: what code adds is shown, never said by it
-    look: async () => ({ settled: !returned, words: text.trim() }),
-    // its own two marks (liftOf), so the shared question is not asked
-    up: { ...upSeats(say, newTake(mark, a, say, lines)), lift: null },
-    save });
-  const { lift, unlifted } = returned && talk?.stands === true
-    ? await liftOf({ a, text, hard, talk, say, now }) : { unlifted: '' };
-  if (unlifted) {
-    fs.mkdirSync(path.dirname(spent), { recursive: true });
-    fs.writeFileSync(spent, takeOf(a.media));
+    look: async () => ({ settled: !returned, words: lines }),
+    up: upSeats(say, newTake(mark, a, say, lines)), save });
+  holdFor(a, talk);
+  if (print === 'withdrawn' && talk?.state === 'confirmed' && !owed(talk)) {
+    accepted(back, takeOf(a.media));
   }
-  holdFor(a, talk, unlifted);
-  if (talk?.state === 'confirmed' && !owed(talk) && !unlifted) {
-    rowGone(a.order, base);
-  }
+  dropRows(a, file, own);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
-  return { talk, unlifted, lift, line: `${await owedWith(talk, a, say,
-    asked)}${whatCodeDid(a, lift, unlifted)}${talkLine(talk)}` };
+  return { talk,
+    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
- * is the file's last line; a file without one is refused. `record`: the
- * review's own, filed beside it. */
-export function reviewTalkFault(text, record) {
+ * is the file's last line; a file without one is refused. */
+export function reviewTalkFault(text) {
   const m = /(?:^|\n)Talk: (\S+) (\S+)\s*$/.exec(text);
   if (!m) return 'the review file has no Talk: line';
-  if (`${m[1]} ${m[2]}` === NO_TALK) return '';
-  // whatever way its talk ended, a returned review keeps what is hard
-  if (m[2] === 'confirmed') {
-    return returnedSaid(text.slice(0, m.index))
-      ? cannotLift(record?.findings, record?.lift?.faults) : '';
-  }
+  if (`${m[1]} ${m[2]}` === NO_TALK || m[2] === 'confirmed') return '';
   return m[2] === 'stopped' ? `the ruling of talk ${m[1]} stops the work`
     : `talk ${m[1]} is ${m[2]}, not confirmed`;
 }

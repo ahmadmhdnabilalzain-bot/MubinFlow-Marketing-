@@ -71,6 +71,7 @@ function media() {
   const file = path.join(dir, 'a.png');
   const order = put(path.join(dir, 'order.json'), { jobNumber: 'J1' });
   const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
+    piece: 'item-1',
     role: 'creative-director', maker: 'film-editor', media: [file] };
   let accepts = false;
   let take = 0;
@@ -84,7 +85,9 @@ function media() {
   const hold = async () => {
     accepts = false;
     put(file, `take ${take += 1}`);
-    for (let i = 0; i < 6 && !rowsAt(order).length; i += 1) await run(true);
+    // until the ruling holds it: an open talk has its row before that
+    for (let i = 0; i < 6 && !rowsAt(order).some((r) => r.why
+      .includes('ruling')); i += 1) await run(true);
   };
   const close = async () => {
     accepts = true;

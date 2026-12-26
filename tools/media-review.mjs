@@ -32,7 +32,6 @@ import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
-import { findingsOf } from "./lib/may-lift.mjs";
 import { mediaTalk, returnedBy, reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
@@ -59,12 +58,12 @@ export function parseArgs(argv) {
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
     } else if (["--role", "--task", "--out", "--kit", "--business",
-      "--job", "--step", "--order", "--maker"]
+      "--job", "--step", "--order", "--maker", "--piece"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
-  for (const k of ["role", "task", "out", "maker"]) {
+  for (const k of ["role", "task", "out", "maker", "piece"]) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   return a;
@@ -220,46 +219,6 @@ export function wrapLong(text) {
   }).join("\n");
 }
 
-const KEY = /^(VERDICT|Version|Model):|^\{|^-{3,}$/i;
-
-/** The change points of a seat's raw answer, each whole: its "- " items
- * with the lines that go on from them; where it lists none, its reasons. */
-export function pointsOf(raw) {
-  const listed = [];
-  const loose = [];
-  let open = false;
-  for (const line of String(raw).split('\n').map((l) => l.trim())) {
-    if (line.startsWith('- ')) {
-      listed.push(line.slice(2));
-      open = true;
-    } else if (!line || KEY.test(line)) open = false;
-    else if (open) listed[listed.length - 1] += ` ${line}`;
-    else loose.push(line);
-  }
-  return listed.length ? listed : loose;
-}
-
-/** Where the record of the review at `out` lies, beside it. */
-export const recordPath = (out) => `${out.replace(/\.md$/, '')}.record.json`;
-
-/** The record of the review at `out`, or undefined where there is none. */
-export const readRecord = (out) => (fs.existsSync(recordPath(out))
-  ? JSON.parse(fs.readFileSync(recordPath(out), 'utf8')) : undefined);
-
-/** Writes the review at `out` and, beside it, what its raw answer holds,
- * as data: never read back out of the wrapped text. `tail` follows the
- * review; gives back the review's text. */
-export function writeReview(out, r, model, usd, sent = [], tail = '',
-  lift = undefined) {
-  const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
-    ?.toLowerCase() ?? null, points: pointsOf(r.text),
-    findings: findingsOf(r.text), ...(lift && { lift }) };
-  fs.writeFileSync(recordPath(out), `${JSON.stringify(record, null, 2)}\n`);
-  const text = reviewFile(r, model, usd, sent) + tail;
-  fs.writeFileSync(out, text);
-  return text;
-}
-
 export function reviewFile(r, model, usd, sent = []) {
   const files = sent.length
     ? `Files sent (${sent.length}):\n${sent.map((f) => `- ${f}`)
@@ -291,11 +250,7 @@ export function judgementProblems(rec, read) {
     return [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
       + 'with its cost'];
   }
-  let record;
-  try { record = JSON.parse(read(recordPath(rec.reviewFile))); } catch {
-    record = undefined;
-  }
-  const open = reviewTalkFault(text, record);
+  const open = reviewTalkFault(text);
   return open ? [`${at}: ${open}`] : [];
 }
 
@@ -352,15 +307,14 @@ export async function main() {
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
-  const { talk, line, unlifted, lift } = await mediaTalk({ a,
-    text: r.text, returned,
+  const { talk, line } = await mediaTalk({ a, text: r.text, returned,
     say: meteredSay({ job: a.job, step: a.step,
       door: orderAsk(claudeAsk, a.order) }) });
-  writeReview(a.out, r, r.model, usd, sent, wrapLong(tail) + line, lift);
+  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
+    + wrapLong(tail) + line);
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
     + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
-  if (unlifted) console.log(unlifted);
-  if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {
+  if (talk.state !== "confirmed" || line.includes(" stopped")) {
     console.error(pv?.returned
       ? "premium bar: RETURNED (not premium or no verdict)"
       : "RETURNED: the talk with the maker is not closed");

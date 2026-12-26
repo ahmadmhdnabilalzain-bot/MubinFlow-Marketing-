@@ -13,7 +13,8 @@ function rig(events: ReturnType<typeof ev>[]) {
         : {}) }; } };
   const h = { time: { iso: () => "2026-12-20T09:00:00Z" },
     ports: { store: {
-      get: async () => ({ ok: true, record: { service: "web" } }),
+      get: async () => ({ ok: true,
+        record: { service: "web", state: "paid" } }),
       list: async () => ({ ok: true, records: events }) } } };
   return { calls, start: orderStarter(h as never, [m]) };
 }

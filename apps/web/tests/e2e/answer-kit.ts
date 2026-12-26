@@ -16,25 +16,27 @@ async function freed(folder: string) {
   }
 }
 
-/** Answers the whole list of every service of the client's order; with
- * `short`, all but the first line of the first service. */
+/** Answers the whole list of every order not yet paid; with `short`,
+ * all but the first line of each. */
 export async function answerList(folder: string, client: string,
   short = false) {
   const host = await freed(folder);
   try {
     const got = await host.ports.store.list(client, "signup-order");
     if (!got.ok) throw new Error(got.message);
-    const order: any = got.records.at(-1)?.record;
-    const services: string[] = order.service ? [order.service]
-      : order.orderedServices;
-    for (const [i, service] of services.entries()) {
-      const first = marketingIntakeOpen({ client, order: order.id,
-        service, floor: {}, uploads: [], assetsMissing: {},
-        benchmarks: [] } as never)
-        .filter((f) => !["references", "assets", "deliverables"]
-          .includes(f)).slice(0, 1);
-      await giveList(host.ports.store, client, order.id, service,
-        short && i === 0 ? first : []);
+    const open = got.records.map((x) => x.record as any)
+      .filter((x) => x.state !== "paid");
+    for (const order of open) {
+      const services: string[] = order.service ? [order.service]
+        : order.orderedServices;
+      for (const service of services) {
+        const first = marketingIntakeOpen({ client, order: order.id,
+          service, floor: {}, uploads: [], assetsMissing: {},
+          benchmarks: [] } as never).filter((f) => !["references",
+          "assets", "deliverables"].includes(f)).slice(0, 1);
+        await giveList(host.ports.store, client, order.id, service,
+          short ? first : []);
+      }
     }
   } finally { await host.close(); }
 }
