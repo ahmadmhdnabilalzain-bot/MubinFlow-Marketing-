@@ -16,6 +16,7 @@ import { folders, heldRows, released, ruledTalks,
   from './shelf.mjs';
 
 import { onReplay } from '../lib/call-journal.mjs';
+import { walkEnd } from './held-end.mjs';
 import { renewed } from './renewed.mjs';
 import { TALK } from './talk-asks.mjs';
 
@@ -234,6 +235,15 @@ async function swept() {
   for (const dir of folders()) await sweep(dir);
 }
 
+/** The same command after what closes the hold: a yes asked for now is
+ * given, and what it makes is the close's own. */
+async function closing(fn, read) {
+  rerun = true;
+  const words = await worded(fn, read);
+  rerun = false;
+  return words;
+}
+
 /** What the step of a probe did after its ruling: `fn` is the flow's own
  * call, `read` the words its gate holds it with ('' where it went on). A
  * call that throws is a step held, in its words. `again` is the same
@@ -275,6 +285,8 @@ export async function step(fn, read = () => '', again) {
     back?.();
     seen.told = told();
     seen.left = seen.again ? [] : heldRows().map((r) => r.matter);
+    await walkEnd(mode()?.replace(/\d$/, ''), { seen, heldRows,
+      rerun: () => closing(again === SAME ? fn : again, read) });
   }
   if (failed) throw failed;
   return got;

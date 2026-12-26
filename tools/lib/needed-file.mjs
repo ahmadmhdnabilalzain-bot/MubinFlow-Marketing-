@@ -63,25 +63,25 @@ export function featuresOf(order) {
 export const unreadFaults = (order) => neededFiles(order)
   .map(([what, f]) => unreadOf(what, f)).filter(Boolean);
 
-const rowsOn = (file) => (parseJson(fs.readFileSync(file, 'utf8'))
-  .approvals ?? []).filter((r) => r.kind === 'held' && r.matter === MATTER);
+const rowsOn = (file, matter) => (parseJson(fs.readFileSync(file, 'utf8'))
+  .approvals ?? []).filter((r) => r.kind === 'held' && r.matter === matter);
 
 /** One row on the order naming all of `faults`, renewed where they
  * changed; none left, the row goes. A run with no order file or no job
  * number only says it. */
-export function holdFor(orderFile, job, faults) {
+export function holdFor(orderFile, job, faults, matter = MATTER) {
   if (!fs.existsSync(orderFile)) return faults;
-  const had = rowsOn(orderFile);
+  const had = rowsOn(orderFile, matter);
   if (faults.length === 0) {
-    if (had.length) rowGone(orderFile, MATTER);
+    if (had.length) rowGone(orderFile, matter);
     return faults;
   }
-  const row = job && heldRow({ order: job, matter: MATTER,
+  const row = job && heldRow({ order: job, matter,
     seat: 'account-manager', why: faults.join('; '), at: '' });
   if (!row || had.some((r) => r.why === row.why)) return faults;
-  if (had.length) rowGone(orderFile, MATTER);
+  if (had.length) rowGone(orderFile, matter);
   // the clock starts the step again; the row stays until all of them read
-  fileHeld(orderFile, { order: job, matter: MATTER, clock: true, open: true,
+  fileHeld(orderFile, { order: job, matter, clock: true, open: true,
     seat: 'account-manager', why: faults.join('; ') });
   return faults;
 }
