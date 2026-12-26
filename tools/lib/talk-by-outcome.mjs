@@ -4,6 +4,7 @@ import { arrived } from './answer-arrived.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { later, sameWork } from './talk-outcome.mjs';
 import { paidSent } from './usage-watch.mjs';
+import { UsageRefusal } from './usage.mjs';
 import { NOTHING_NEW, TRIED } from './talk-held.mjs';
 import { LATER } from './talks.mjs';
 
@@ -44,10 +45,10 @@ export const BY_OUTCOME = {
   // nothing came yet: the try is not counted, and waits for its time
   later: async ({ t, now, at, said, file }) => {
     // a failure comes back at the clock's times, without end
-    const broke = said.failed && { n: (t.broke?.n ?? 0) + 1,
+    const broke = said.failed && { n: (t.broke?.n ?? 0) + (said.gate ? 0 : 1),
       since: t.broke?.since ?? at(), why: said.why };
     const due = broke ? new Date(Date.parse(broke.since)
-      + dueAfter(broke.n - 1) * 60_000).toISOString() : said.at;
+      + dueAfter(Math.max(broke.n - 1, 0)) * 60_000).toISOString() : said.at;
     const kept = { ...t, ...(broke ? { broke } : {}),
       ...(due ? { notBefore: due } : {}) };
     // a failure is said aloud to the caller, and no try is counted
@@ -74,5 +75,7 @@ const loud = (why) => ({ ...sameWork(why), loud: true });
 export function broken(e, sent) {
   if (e instanceof Refused || arrived(e)) return loud(e.message);
   if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
-  return { ...later(e.message), failed: true };
+  // the spend gate's refusal has its own row (make-gate): the talk files none
+  return { ...later(e.message), failed: true,
+    ...(e instanceof UsageRefusal ? { gate: true } : {}) };
 }
