@@ -15,7 +15,7 @@ import { bound, closedOn, modulesWaiting, owedModules, putBack }
   from './module-waiting.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
@@ -152,7 +152,9 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
     const words = box.now.words || await wordsOf(run, told, box.now);
     if (box.now.js !== before
       && !await checked(run, t, box.now, order, save)) {
-      throw new Error(t.turns.at(-1).text);
+      // the reviewer's no is a try; a silence waits for the clock
+      const No = t.turns.at(-1).silent ? Error : Refused;
+      throw new No(t.turns.at(-1).text);
     }
     box.read = box.now.code;
     return words;
