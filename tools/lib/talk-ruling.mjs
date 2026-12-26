@@ -52,9 +52,9 @@ const haveRead = (reply) => {
 };
 
 /** A turn that holds the talk until `reopen`. */
-const holding = (now, who, text) => ({ ok: true, held: true, talk: { ...now,
-  turns: [...now.turns, { by: who, kind: 'event', text,
-    at: new Date().toISOString(), refusal: true }] } });
+const holding = (now, who, text, more) => ({ ok: true, held: true, talk: {
+  ...now, turns: [...now.turns, { by: who, kind: 'event', text,
+    at: new Date().toISOString(), refusal: true, ...more }] } });
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
 const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
@@ -84,7 +84,8 @@ export async function confirmHad(r, t, spec, at, file) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
     if (h === LATER) return LATER;
-    if (!h) return holding(now, who, `${who} gave no confirmation.`);
+    if (!h) return holding(now, who, `${who} gave no confirmation.`,
+      { silent: true });
     const said = words(h.words, who);
     if (h.confirmed) return r.marketingTalkConfirm(now, who, said, at());
     const no = r.marketingTalkRefused(now, who, said, at());
@@ -96,7 +97,10 @@ export async function confirmHad(r, t, spec, at, file) {
     }
     const got = await answered(now, spec, now, file);
     if (got === LATER) return LATER;
-    if (!got) return holding(now, who, `No answer to ${who}: ${said}`);
+    if (!got) {
+      return holding(now, who, `No answer to ${who}: ${said}`,
+        { silent: true });
+    }
     const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
       got.stands);
     if (!again.ok) return again;

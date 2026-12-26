@@ -30,6 +30,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
+import { due, woken } from './talk-due.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
@@ -258,6 +259,12 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
+  // a talk held by silence whose time has come is asked before anything;
+  // a call that only opens a talk has no one to ask
+  if ((spec.have || spec.read) && due(talks[i], at())) {
+    talks[i] = woken(talks[i], at());
+    await kept(talks, i, spec);
+  }
   // the caller has no try left: the manager rules now
   if (spec.spent && !talks[i].ruler && talks[i].state !== 'confirmed') {
     talks[i] = r.marketingTalkForced(talks[i]);
