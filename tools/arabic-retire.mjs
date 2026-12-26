@@ -2,6 +2,7 @@
 // record, through the gate's own code. A line exists while its group
 // shows it or holds it in English. Usage: node tools/arabic-retire.mjs
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { register } from 'tsx/esm/api';
 
 register();
@@ -23,7 +24,7 @@ export const records = () => fs.readdirSync(new URL('records/', DIR))
   .filter((n) => n.endsWith('.json')).map((n) => ({ file: `records/${n}`,
     group: n.replace(/^client_/, '').replace(/(\.tools)?\.json$/, '') }));
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const gate = await import('../packages/arabic-gate/src/index.ts');
   let n = 0;
   for (const { file, group } of records()) {
