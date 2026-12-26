@@ -104,10 +104,7 @@ async function afterHold(run, seat, opts) {
     reasons: why, root: opts.root, job: opts.job, ask: opts.secondRead });
   const end = (status, more) => ({ status, by: seat,
     records: run.records, ...more });
-  if (second) {
-    await finishTalks(run);
-    return end('held', { secondStop: true });
-  }
+  if (second) return secondStop(run, seat);
   if (choice.road === 'ask-client') {
     return end('ask-client', { why: asksClient(choice) });
   }
@@ -118,6 +115,34 @@ async function afterHold(run, seat, opts) {
   await remade(run, seat);
   run.consults = [];
   run.asked.clear();
+  return lastRead(run, seat);
+}
+
+const secondReadOf = (run) => run.talks.findLast((t) => t.channel
+  === 'second-read' && t.id.split(':')[1] === run.artifact);
+
+/** The second read ends in a stop, kept on its talk: how far it had got
+ * tells a later answer from the words already heard. */
+async function secondStop(run, seat) {
+  await finishTalks(run);
+  const t = secondReadOf(run);
+  if (t) t.readStopped = t.turns.length;
+  await run.save?.();
+  return { status: 'held', by: seat, records: run.records,
+    secondStop: true };
+}
+
+/** After a stop nothing is bought again: only an answer to its hold, filed
+ * on the talk, has the seat read once more. */
+async function readAgain(run, t) {
+  if (t.turns.slice(t.readStopped).some((x) => x.released)) {
+    return lastRead(run, t.asker);
+  }
+  return { status: 'held', by: t.asker, records: run.records,
+    secondStop: true };
+}
+
+async function lastRead(run, seat) {
   const r = await review(run, seat);
   if (r.stuck) return stuck(run, seat);
   const ok = r.verdict === 'approve';
@@ -127,8 +152,9 @@ async function afterHold(run, seat, opts) {
   file(run, { kind: ok ? 'approval' : 'return', seat,
     verdict: ok ? 'approve' : 'return', reasons: r.reasons ?? [],
     costUsd: r.costUsd ?? 0, consults: [] });
+  if (!ok) return secondStop(run, seat);
   await finishTalks(run);
-  return ok ? end('signed-off') : end('held', { secondStop: true });
+  return { status: 'signed-off', by: seat, records: run.records };
 }
 
 /** A talk left open by an earlier run is answered now by the seat it
@@ -259,6 +285,8 @@ async function climb(run, opts) {
   const back = await ruledBefore(run, opts);
   if (back) return back;
   await takenUp(run);
+  const read = secondReadOf(run);
+  if (read?.readStopped !== undefined) return readAgain(run, read);
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);
