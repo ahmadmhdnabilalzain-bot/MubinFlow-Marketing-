@@ -29,7 +29,7 @@ export async function signWaiting(r: AdsRun) {
       c.late = true;
     } catch (e) {
       r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
-      r.s.held[id] = [String((e as Error).message).slice(0, 200)];
+      r.s.held[id] = [String((e as Error).message)];
     }
   }
 }

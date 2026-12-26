@@ -746,15 +746,6 @@
       "Google Search Console, {from} to {to}: your site has not shown ",
       "in any search yet."
     ],
-    "report.gsc.none": [
-      "Google Search Console is not connected, so there are no ",
-      "clicks, impressions or positions to show. Connect it in your ",
-      "account and next month's report will include them."
-    ],
-    "report.gsc.failed": [
-      "Google Search Console is connected but could not be read this ",
-      "month, so no figures are shown. We will try again next month."
-    ],
     "report.ai.line": [
       "We put {asked} of your agreed questions to a smart assistant; it ",
       "named your business in {named}."

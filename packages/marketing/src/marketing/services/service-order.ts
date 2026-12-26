@@ -103,6 +103,9 @@ export async function marketingLogoApproved(store: Stored, client: string,
   for (const service of CHATS) {
     if (!NEEDS[service]?.includes("logo")) continue;
     const key = marketingChatKey(client, service);
+    // read first: no write is opened where no chat waits for a logo
+    const seen = await store.get(client, "intake-chat", key);
+    if (!seen.ok || seen.record.floor["logoFiles"] !== undefined) continue;
     await store.transaction(client, async (tx) => {
       const r = await tx.get(client, "intake-chat", key);
       if (!r.ok || r.record.service !== service

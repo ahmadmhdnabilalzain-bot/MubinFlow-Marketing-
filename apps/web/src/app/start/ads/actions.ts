@@ -66,6 +66,9 @@ export async function saveAdsForm(form: FormData) {
     now: () => string): Store }>(ADS_FORM);
   const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
     order, marketingAdsFormFields(form));
-  if (!r.ok) return back({ error: r.code, why: r.why }, true);
+  if (!r.ok) {
+    return back({ error: r.code, why: r.why,
+      ...(form.get("youtube-film-same") ? { again: "film" } : {}) }, true);
+  }
   return back({ saved: "1" });
 }

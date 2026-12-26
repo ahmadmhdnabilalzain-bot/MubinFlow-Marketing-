@@ -50,6 +50,8 @@ const en = {
   filesAdd: "Add a picture or film",
   logoAdd: "Add your logo, for YouTube",
   filmAdd: "Add the film file your YouTube link plays",
+  filmAgain: "Please answer again whether your film file and your "
+    + "YouTube link are the same film.",
   filesSending: "Sending {name}: {pct}%",
   filesDone: "{name} is added.",
   fileFor: Object.fromEntries(Object.entries(ADS_MEDIA).map(([p, r]) =>
@@ -101,6 +103,8 @@ export default async function AdsForm({ searchParams }:
       : null}
     {q.error ? <p role="alert" dir="auto" className="app-t-small">
       {w.error} {signedWords(was("why"), was("sig"))}</p> : null}
+    {was("again") === "film" ? <p role="alert" className="app-t-small">
+      {w.filmAgain}</p> : null}
     <Card><form action={saveAdsForm} className="flex flex-col gap-5">
       <input type="hidden" name="order" value={q.order ?? ""} />
       <AdFiles base={BASE_PATH} w={w} logo={ready.has("youtube")} />

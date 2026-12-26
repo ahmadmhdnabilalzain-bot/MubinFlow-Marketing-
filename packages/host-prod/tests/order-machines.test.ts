@@ -3,6 +3,7 @@
 // refused) puts the start unit; the unit's handler is the production
 // starter; it hands the verified payment to the machine of the order's
 // service, which marks the order paid and makes its first step.
+import { marketingExamplesBlock } from "@payroll/contract";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -322,6 +323,8 @@ describe("a signed paid event reaches each order machine", () => {
       expect(file?.intake).toEqual({ name: "Demo Bakery",
         sector: "food-drink", feelings: "warm, friendly",
         uses: "Shop sign, boxes",
+        // 5dv: the examples block rides with it, here saying none
+        clientExamples: marketingExamplesBlock([]),
         // 4zq: the client's one profile travels with the intake
         facts: ["brand: warm, friendly", "business: Demo Bakery",
           "answer: Shop sign, boxes"] });
