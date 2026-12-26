@@ -10,6 +10,7 @@ import {
   marketingSaid,
   marketingTalkActed, marketingTalkDue, marketingTalkHeld, marketingTalkUp,
   marketingTalkVerdict, marketingMarkOf, marketingTalkOnRuling,
+  marketingTalkFile, marketingTalkFiled, marketingTalkRead,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -18,6 +19,7 @@ import {
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import type { MakeAttempt } from "./make-attempts";
+import { marketingActHeld } from "./talks-acted";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
 
@@ -229,18 +231,44 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
   Promise<string | null> {
   if (i.words?.trim() || i.asset === undefined) return null;
   const t = await stored(env, { piece: i.piece, asset: i.asset });
-  if (!t || t.ruler !== undefined) return null;
-  const owed = t.state === "open" ? t.to
+  if (!t) return null;
+  const rereads = marketingTalkDue(t) && marketingTalkFiled(t);
+  if (t.ruler !== undefined && !rereads) return null;
+  const owed = rereads ? t.asker : t.state === "open" ? t.to
     : t.state === "answered" ? t.asker : null;
   return owed !== env.run.agent ? null : "a talk on this asset waits for "
     + "you: give `words`, your own words to the other seat: each point, "
     + "in full";
 }
 
+/** A ruled attempt made again with another file waits for the
+ * reviewer's verdict. */
+async function remade(env: MarketingToolEnv, t: MarketingTalk,
+  a: MakeAttempt, before: readonly MakeAttempt[]) {
+  const same = before.some((x) => x.asset === a.asset && x.file === a.file);
+  if (t.to !== env.run.agent || !a.file || same) return;
+  const m = marketingTalkFile(t, `attempt ${a.attempt} of ${a.asset}`, a.at);
+  if (!m.ok) return;
+  const w = await save(env.ports.store, m.talk);
+  if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
+}
+
+/** The reviewer's verdict on the attempt made after the ruling. */
+async function reread(env: MarketingToolEnv, t: MarketingTalk,
+  accepted: boolean, words: string, at: string) {
+  const m = marketingTalkRead(t, JUDGE, accepted, marketingSaid(words), at);
+  if (!m.ok) throw new Error(`talk ${t.id}: ${m.why}`);
+  const w = await save(env.ports.store, m.talk);
+  if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
+  if (!accepted) await marketingActHeld(env.ports.store, m.talk, at);
+}
+
 /** The maker's next attempt answers the reviewer's refusal. */
 export async function marketingAttemptAnswered(env: MarketingToolEnv,
-  a: MakeAttempt, words: string | undefined): Promise<void> {
+  a: MakeAttempt, words: string | undefined,
+  before: readonly MakeAttempt[]): Promise<void> {
   const t = await stored(env, a);
+  if (t && marketingTalkDue(t)) return remade(env, t, a, before);
   if (!t || t.state !== "open" || t.ruler !== undefined
     || t.to !== env.run.agent) return;
   // made from another task: the one asking for it is done, or it would
@@ -264,6 +292,13 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
     : await refusedOn(env.ports.store, env.run.client, ids);
   const now = await env.ports.clock.now();
   if (!now.ok) return;
+  if (was && marketingTalkDue(was) && marketingTalkFiled(was)) {
+    const said = refused?.said ?? words;
+    if (said?.trim()) {
+      await reread(env, was, refused === null, said, now.instant);
+    }
+    return;
+  }
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
