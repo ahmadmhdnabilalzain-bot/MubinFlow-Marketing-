@@ -5,7 +5,7 @@
 /** One example as the intake chat records it; only `like` is always
  * there. A name alone is a whole record. */
 export type MarketingExample = {
-  named?: string | undefined; name?: string | undefined;
+  named?: string | undefined;
   url?: string | undefined; handle?: string | undefined;
   platform?: string | undefined; like: string;
   dislikes?: string | undefined; saw?: string | undefined;
@@ -21,7 +21,7 @@ const plain = (s: string) => s.replace(/\s+/g, " ").replace(/\[/g, "(")
   .replace(/\]/g, ")").trim();
 
 function line(e: MarketingExample, n: number): string {
-  const where = [e.named ?? e.name, e.url, e.handle && `${e.handle}${
+  const where = [e.named, e.url, e.handle && `${e.handle}${
     e.platform ? ` on ${e.platform}` : ""}`].filter(Boolean).join(", ");
   const parts: [string, string | undefined][] = [
     ["address", e.confirmedBy ? "confirmed by the client" : undefined],

@@ -11,7 +11,7 @@ import { CLIENT, freshDb, host } from "./kit";
 
 async function world(service: string, benchmarks: object[]) {
   const h = await host(await freshDb());
-  await h.ports.store.transaction(CLIENT, async (tx) => {
+  const done = await h.ports.store.transaction(CLIENT, async (tx) => {
     const at = "2026-12-20T08:00:00Z";
     const r = await tx.create(CLIENT, "intake-chat", { client: CLIENT,
       order: "o1", service: service as "website", status: "open",
@@ -21,6 +21,8 @@ async function world(service: string, benchmarks: object[]) {
     if (!r.ok) throw new Error(r.message);
     return r;
   });
+  // a record the store refuses must fail here, not read as "no example"
+  if (!done.ok) throw new Error(done.message);
   return h;
 }
 const EXAMPLE = [{ handle: "@demo.shop", platform: "instagram",
@@ -84,7 +86,7 @@ describe("the search judges read them too", () => {
 });
 
 // the answer as the chat stores it when only a name is known
-const NAMED = [{ name: "Atlas Jewellers", like: "the slow pictures" }];
+const NAMED = [{ named: "Atlas Jewellers", like: "the slow pictures" }];
 
 describe("a stored answer reaches the logo design calls", () => {
   it("rides in the design brief beside the form's answers", async () => {
