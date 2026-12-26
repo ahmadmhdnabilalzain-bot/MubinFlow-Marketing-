@@ -43,8 +43,9 @@ function world() {
   const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
   let n = 0;
   // the builder: what it answers is what stands built
-  const page = counted(async (q) => `<h1>Words.</h1><!-- ${
-    n += 1} ${q.differences} -->`);
+  // each build shows words the last one did not
+  const page = counted(async (q) => `<h1>Words.</h1><p>${
+    'Again. '.repeat(n += 1)}</p><!-- ${q.differences} -->`);
   const builds = [];
   const maker = async (q) => {
     builds.push(q.differences);

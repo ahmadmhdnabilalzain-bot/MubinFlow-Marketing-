@@ -139,6 +139,7 @@ function page() {
     put(path.join(dir, 'build', 'index.html'), `page ${takes += 1}`);
     return pageTalk({ file, jobNumber: 'P-1' }, { outcome,
       returns: outcome === 'pass' ? [] : ['the first screen'],
+      ...(outcome === 'pass' ? { met: true } : {}),
       words: 'The first screen.' }, async (_role, q) => ({ text:
       q.step === 'rule' ? ruled('It does not stand.', false)
         : had('I have it.') }));

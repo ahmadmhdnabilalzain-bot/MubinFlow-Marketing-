@@ -38,10 +38,20 @@ function copy(file, from, name) {
   fs.writeFileSync(file, JSON.stringify(o));
 }
 
-const NO = { door: async ({ task }) => ({ costUsd: 0, model: 'judge-test',
-  text: task.includes('--- the ruling')
-    ? '{"confirmed":true,"words":"I have it."}'
-    : '{"stands":false,"words":"It does not stand."}' }) };
+/** Seats that rule "does not stand"; `met`: what the reviewer then says
+ * of a new build. `asked` keeps what it was shown. */
+const refuses = (met, asked = []) => ({ door: async (q) => {
+  if (q.step === 'met') {
+    asked.push(q);
+    return { costUsd: 0, model: 'judge-test', text: JSON.stringify({ met,
+      words: met ? 'The heading now says it.' : 'The same weakness.' }) };
+  }
+  return { costUsd: 0, model: 'judge-test',
+    text: q.task.includes('--- the ruling')
+      ? '{"confirmed":true,"words":"I have it."}'
+      : '{"stands":false,"words":"It does not stand."}' };
+} });
+const NO = refuses(true);
 
 /** Ruled "does not stand", confirmed by both; its ruled build's folder. */
 async function against() {
@@ -83,6 +93,62 @@ test('ruled against: brought back after a weak change, held', async () => {
   assert.equal((await run(file, 3, NO)).done.ok, false);
   copy(file, ruledDir, 'back');
   await held(file);
+});
+
+const touched = (page) => [
+  ['a zero-width mark', (d) => page(d, (h) => h.replace('one', 'o\u200bne'))],
+  ['a direction mark', (d) => page(d, (h) => h.replace('one', '\u202bone'))],
+  ['a trailing newline', (d) => page(d, (h) => `${h}\n`)],
+  ['an HTML comment', (d) => page(d, (h) => `<!-- again -->${h}`)],
+  ['an added hidden file',
+    (d) => fs.writeFileSync(path.join(d, '.DS_Store'), 'x')],
+];
+const onPage = (dir, change) => {
+  const f = path.join(dir, 'index.html');
+  fs.writeFileSync(f, change(fs.readFileSync(f, 'utf8')));
+};
+
+for (const [name, touch] of touched(onPage)) {
+  test(`ruled against: ${name} is no new build`, async () => {
+    const { file, ruledDir } = await against();
+    copy(file, ruledDir, 'again');
+    touch(path.join(path.dirname(file), 'again'));
+    await held(file);
+  });
+}
+
+test('ruled against: a changed build the reviewer says does not meet '
+  + 'it goes back', async () => {
+  const { file } = await against();
+  const asked = [];
+  rebuild(file, 8);
+  const { done } = await run(file, 9, refuses(false, asked));
+  assert.equal(done.ok, false);
+  assert.ok(done.returns.some((r) => /ruling not met: The same/.test(r)));
+  assert.match(asked[0].task, /It does not stand\./);
+  assert.match(asked[0].task, /changed: index\.html/);
+  assert.equal(pageReviewDue(read(file)), true);
+  assert.equal((await run(file, 9, refuses(false))).done.ok, false);
+  rebuild(file, 9);
+  assert.deepEqual((await run(file, 9, refuses(true))).done, { ok: true });
+});
+
+test('a crash at the ruler, then the same files: held, never ok', async () => {
+  const file = order();
+  const crash = { door: async (q) => {
+    if (q.step === 'rule') throw new Error('the ruler call died');
+    return NO.door(q);
+  } };
+  let died = false;
+  for (let n = 1; n <= 4 && !died; n += 1) {
+    if (n > 1) rebuild(file, n);
+    await run(file, 3, crash).catch(() => { died = true; });
+  }
+  assert.ok(died);
+  copy(file, read(file).records.at(-1).buildDir, 'again');
+  const before = read(file).visualFloor.length;
+  await held(file);
+  assert.equal(read(file).visualFloor.length, before, 'none was judged');
 });
 
 /** Weak builds until the manager rules; neither side has confirmed. */

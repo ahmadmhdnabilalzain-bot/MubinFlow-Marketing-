@@ -30,7 +30,9 @@ const site = (n) => ({ originality: n, points: Object.fromEntries(
 
 /** A judge scoring our letter `ours` and every other one 6. */
 const asker = (ours, set, talk) => async (q) => {
-  if (talk && (q.step === 'rule' || q.step === 'have')) return talk.door(q);
+  if (talk && ['rule', 'have', 'met'].includes(q.step)) {
+    return talk.door(q);
+  }
   if (q.step === 'rubric') return { text: set.rubric, costUsd: 0.1,
     model: 'judge-test' };
   const letters = /websites, ([A-Z, ]+), each/.exec(q.task)[1].split(', ');

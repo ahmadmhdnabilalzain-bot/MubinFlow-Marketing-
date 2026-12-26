@@ -18,8 +18,8 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
-import { pageTalk, pageTalkProblems, pageUnchanged, pageUnended,
-  waitingReview } from './page-review-talk.mjs';
+import { pageMet, pageOwed, pageRuleFirst, pageTalk, pageTalkProblems,
+  pageUnchanged, pageUnended, waitingReview } from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -121,6 +121,18 @@ function seenOf(order, verdict) {
       ? verdict.cd.notes.art : returns.join(' | ') };
 }
 
+const seatOf = (ctx) => {
+  const ask = metered(ctx);
+  return (role, q) => ask(q, role);
+};
+
+/** The held answer for pages unchanged since a ruling, else null. */
+async function unchanged(ctx) {
+  const same = await pageUnchanged(ctx);
+  return same ? { ok: false, code: 'failed', told: true,
+    message: `page review: held: ${same}` } : null;
+}
+
 /** A new review of the build, kept; else why it waits. */
 async function review(ctx, order) {
   const got = pageReferences(barFor(order), ctx.deps);
@@ -130,8 +142,16 @@ async function review(ctx, order) {
       + `at least ${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)`
     } };
   }
-  const verdict = await judge(ctx, got, metered(ctx));
-  const seen = seenOf(order, verdict);
+  let verdict = await judge(ctx, got, metered(ctx));
+  // a ruling owed is met only when the reviewer says so of this build
+  const ruled = verdict.outcome === 'pass'
+    ? await pageMet(ctx, seatOf(ctx)) : null;
+  if (ruled && !ruled.met) {
+    verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,
+      `ruling not met: ${ruled.words || 'the reviewer did not say'}`] };
+  }
+  const seen = { ...seenOf(order, verdict),
+    ...(ruled?.met ? { met: true, words: ruled.words } : {}) };
   await keep(ctx, verdict, seen);
   return { seen };
 }
@@ -141,26 +161,26 @@ async function review(ctx, order) {
 export async function pageReviewStep(ctx) {
   const order = readOrder(ctx.file);
   if (!pageReviewDue(order)) return { ok: true };
+  const seat = seatOf(ctx);
+  await pageRuleFirst(ctx, seat);
   let seen = waitingReview(order, buildRecordOf(order).stamp);
   if (!seen) {
-    const same = await pageUnchanged(ctx);
-    if (same) {
-      return { ok: false, code: 'failed', told: true,
-        message: `page review: held: ${same}` };
-    }
+    const same = await unchanged(ctx);
+    if (same) return same;
     const made = await review(ctx, order);
     if (made.wait) return made.wait;
     seen = made.seen;
   }
-  const ask = metered(ctx);
-  const seat = (role, q) => ask(q, role);
   const ruling = await pageTalk(ctx, seen, seat);
   const held = await pageUnended(ctx, seat);
   if (held) {
     return { ok: false, code: 'not-connected',
       message: `page review: held: ${held}` };
   }
-  if (seen.outcome === 'pass') return { ok: true };
+  // never ok over a ruling to refuse that is not yet met
+  if (seen.outcome === 'pass' && !pageOwed(readOrder(ctx.file))) {
+    return { ok: true };
+  }
   return { ok: false, returns: [...(ruling ? [`ruling: ${ruling}`] : []),
     ...list(seen.returns)] };
 }
