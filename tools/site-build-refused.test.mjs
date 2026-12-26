@@ -9,6 +9,7 @@ import path from 'node:path';
 import './lib/ts-load.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { buildMatchStep } from './lib/build-match-step.mjs';
+import { owedRuling, withRuling } from './lib/build-talk.mjs';
 import { fileSha } from './lib/build-folder.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
@@ -109,3 +110,62 @@ test('the builder\'s paid call carries the refused source and pictures',
     assert.match(draft.task, /Lift it\./);
     assert.ok(draft.files.some((f) => f.name.startsWith('refused-')));
   });
+
+test('every ruling that still stands reaches the builder\'s seat whole',
+  async () => {
+    const dir = tmp();
+    const long = `${'Keep the headline large. '.repeat(100)}LAST-SENTENCE.`;
+    const talk = (id, texts, stands, extra = {}) => ({ id, stands, ...extra,
+      channel: 'build-compare', to: 'web-developer', state: 'confirmed',
+      turns: texts.map((text) => ({ kind: 'ruling', text })) });
+    const order = { records: [{ artifact: 'website-concept',
+      files: ['c.json'] }], picks: [{ concept: 'c1' }], spend: null,
+    talks: [talk('build-match/web-developer/1|build|a',
+      [long, 'ANSWER-ON-COLOUR.'], false, { acted: true }),
+    talk('build-match/web-developer/2|build|b', ['TAKEN-BACK.'], true),
+    talk('build-match/web-developer/3|build|c', ['LATEST-RULING.'], false)] };
+    const calls = [];
+    const inner = stepAsk(async () => ({ text: '<html><h1>a</h1>',
+      costUsd: 0 }));
+    const concept = { id: 'c1', centralIdea: 'one idea',
+      palette: ['112233'], layout: ['hero'], heroTreatment: 'glass',
+      lookAndFeel: 'calm' };
+    await buildMaker({ live: true, premake: openGate(), jobsRoot: dir,
+      loop: config(false), clip: async () => [], qa: async () => [],
+      read: () => ({ body: { landingConcepts: [concept] } }),
+      ask: async (c) => { calls.push(c); return inner(c); } })({ order,
+      jobNumber: 'J', file: path.join(dir, 'order.json'),
+      differences: withRuling('the headline',
+        owedRuling(order, 'build-match')) });
+    const { task } = calls.find((c) => c.step === 'draft');
+    for (const said of [long, 'ANSWER-ON-COLOUR.', 'LATEST-RULING.']) {
+      assert.ok(task.includes(said), said.slice(-20));
+    }
+    assert.doesNotMatch(task, /TAKEN-BACK/);
+  });
+
+test('with no picture port the builder is given a real picture of the '
+  + 'refused page', async () => {
+  const dir = tmp();
+  const refused = tmp();
+  put(path.join(refused, 'index.html'), '<h1>REFUSED PAGE</h1>');
+  const calls = [];
+  const inner = stepAsk(async () => ({ text: '<html><h1>a</h1>',
+    costUsd: 0 }));
+  const concept = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
+    layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' };
+  const order = { records: [{ artifact: 'website-concept',
+    files: ['c.json'] }], picks: [{ concept: 'c1' }], spend: null };
+  await buildMaker({ live: true, premake: openGate(), jobsRoot: dir,
+    loop: config(false), clip: async () => [], qa: async () => [],
+    read: () => ({ body: { landingConcepts: [concept] } }),
+    ask: async (c) => { calls.push(c); return inner(c); } })({ order,
+    jobNumber: 'J', file: path.join(dir, 'order.json'),
+    differences: 'Lift it.', refused });
+  const draft = calls.find((c) => c.step === 'draft');
+  const seen = draft.files.filter((f) => f.name.startsWith('refused-'));
+  assert.ok(seen.length >= 2, draft.files.map((f) => f.name).join());
+  for (const f of seen) {
+    assert.deepEqual([...f.bytes.subarray(0, 4)], [137, 80, 78, 71]);
+  }
+});

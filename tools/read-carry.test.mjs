@@ -2,6 +2,7 @@
 // order flow): a read that lists an answered field as `Not known:` is
 // refused with the answer; one that states it passes.
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -45,5 +46,7 @@ test('the agent is handed the answers to carry', () => {
 });
 
 test('a stand-in brief carries nothing', () => {
-  assert.equal(carriedText({ intake: { kind: 'brief', file: 'x' } }), '');
+  // the brief it names is there: one that is gone would be said
+  const file = fileURLToPath(import.meta.url);
+  assert.equal(carriedText({ intake: { kind: 'brief', file } }), '');
 });

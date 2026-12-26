@@ -3,7 +3,6 @@
 // any film clip: the owner approves the script before the film is made.
 //   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
 //   verbs: script | mend (take up the talk) | revise <notes> | board | page
-import { atHome } from './lib/talk-home.mjs';
 import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
@@ -63,9 +62,8 @@ async function writeScript(how) {
       kept: fileTalks(path.join(dir, 'talks.json')),
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   const save = () => keepJson(file, got);
-  atHome(got.talks ??= [], { file });
   save();
-  await settleScript({ ...again, got, save });
+  await settleScript({ ...again, got, save, file });
   console.log(JSON.stringify(got.script, null, 1), got.reading,
     got.mendRefused ?? '');
   // a talk left open ends this step as it ends `board` and `page`

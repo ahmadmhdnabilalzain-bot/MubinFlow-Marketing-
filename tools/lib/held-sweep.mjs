@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FLOOR_HAND_IN, handInOf } from './hand-in-note.mjs';
 import { afterTalk } from './held-join.mjs';
-import { changeRows, heldDirs, openRows } from './held-rows.mjs';
+import { changeRows, heldDirs, orderRows } from './held-rows.mjs';
 import { atRoot, holdFor, neededFiles, unreadFaults }
   from './needed-file.mjs';
 import { parseJson } from './own-record.mjs';
@@ -89,9 +89,6 @@ const ownOf = (value, t) => ([value, value?.talks].some((v) => v === t
 /** A shelf file of talk `id` (talk-shelf.mjs names them so). */
 const isShelfOf = (file, id) => path.basename(file)
   === `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`;
-/** A file talks are kept in as their own record. */
-const isTalkList = (file) => path.basename(path.dirname(file)) === 'talks'
-  || /talks([.-][^/]*)?\.json$/.test(path.basename(file));
 
 /** True where copy `a` says more of the talk than copy `b`. */
 const truer = (a, b) => (a.own === b.own
@@ -106,19 +103,22 @@ function dropClosed(orderFile, order) {
   const copies = files.flatMap((f) => (f.why === undefined ? talksIn(f.value)
     .map((t) => ({ t, own: ownOf(f.value, t) })) : []));
   const unread = files.filter((f) => f.why !== undefined)
-    .map((f) => f.file);
+    .map((f) => f.file)
+    // a held list nobody can read is no talk's record
+    .filter((f) => path.basename(f) !== 'held.json');
   // the talk itself decides; copies only where it has no record of its own
   const closed = (id) => {
     const same = copies.filter((c) => c.t.id === id);
     const own = same.filter((c) => c.own);
-    // its own record unreadable: no copy stands in, the row stays
+    // a record that cannot be read may be the talk's own, under any name:
+    // where no readable one stands, no copy stands in and the row stays
     if (unread.some((f) => isShelfOf(f, id))
-      || (!own.length && unread.some(isTalkList))) return false;
+      || (!own.length && unread.length)) return false;
     return same.length ? (own.length ? own : same)
       .every((c) => !unsettled(c.t))
       : copies.some((c) => c.t.id.startsWith(`${id}#`));
   };
-  for (const { talk, matter } of openRows(orderFile, order)) {
+  for (const { talk, matter } of orderRows(orderFile, order)) {
     if (talk && closed(talk)) {
       changeRows(orderFile, order, matter,
         (r) => (r.talk === talk ? afterTalk(r) : r));

@@ -120,7 +120,7 @@ test('a paper the check passes is the one a real reader reads', () => {
 test('a paper its reader would not find is held, beside the order or not',
   () => {
     const { order } = chat((f) => path.basename(f));
-    assert.equal(signedBriefVersion(order), undefined);
+    assert.throws(() => signedBriefVersion(order), /cannot be read/);
     assert.match(unreadFaults(order)[0], /intake.*cannot be read/);
   });
 

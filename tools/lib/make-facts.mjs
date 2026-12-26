@@ -9,6 +9,7 @@ import { sentFiles } from './client-pictures.mjs';
 import { metaFaults, textOf } from './make-meta.mjs';
 import { countedGroupProblems } from './counted-group.mjs';
 import { brandKeptFaults } from './brand-kept-text.mjs';
+import { mustRead } from './named-intake.mjs';
 
 /** A sentence that says files were sent: only there is a stated count
  * of screens or images the count of uploads (not "3 hero images"). */
@@ -18,6 +19,7 @@ export const SENT = new RegExp('\\b(?:upload(?:ed|s)?|sent|received|handed'
 /** The files of the order's signed intake, with what was read of each;
  * empty for a stand-in brief or an intake with none. */
 export function uploadsOf(order) {
+  mustRead(order);
   if (order.intake?.kind !== 'chat') return [];
   const s = JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
     'utf8'));
