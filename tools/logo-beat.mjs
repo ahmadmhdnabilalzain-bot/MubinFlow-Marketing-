@@ -88,14 +88,19 @@ async function pairFiles(row, logo, round) {
     theirs: [{ name: 'rival-1.png', bytes: new Uint8Array(png) }] };
 }
 
-async function judgeOne(env, row, logo, a) {
+/** One row judged and filed. `env.dir`, `env.files` and `env.say` stand in
+ * for the verdicts folder, the pictures and the talk's seats in a test. */
+export async function judgeOne(env, row, logo, a) {
+  const verdicts = env.dir ?? VERDICTS;
   const { judge, shuffler } = env;
-  const f = await pairFiles(row, logo, a.round);
+  const f = await (env.files ?? pairFiles)(row, logo, a.round);
   const answers = path.join(f.dir, 'answers.txt');
   const d = { shuffle: shuffler(a.seed === undefined ? undefined
     : Number(a.seed)), now: () => new Date().toISOString(),
   compare: env.compare, judge: judge(answers) };
-  const waits = noNewPiece(VERDICTS, { pictures: f.ours,
+  // the row's own verdict file, which its talk is kept in
+  const kept = path.join(verdicts, `${row.slug}.json`);
+  const waits = noNewPiece(kept, { pictures: f.ours,
     version: versionOf(...f.ours.map((x) => x.bytes)) });
   if (waits) {
     console.log(`${row.slug}: ${waits}`);
@@ -105,10 +110,10 @@ async function judgeOne(env, row, logo, a) {
   const v = await env.logoPairJudge(d, { logo, row: row.slug,
     round: a.round, rival: { id: 'horizonx', url: row.url },
     ours: f.ours, theirs: f.theirs });
-  const talk = stopIfRuled(await pairTalk(fileVerdict(VERDICTS, v), v, {
+  const talk = stopIfRuled(await pairTalk(fileVerdict(verdicts, v), v, {
     job: JOB, maker: 'logo-designer', pictures: f.ours,
     rival: { pictures: f.theirs },
-    say: meteredSay({ job: JOB, step: 'logo-beat',
+    say: env.say ?? meteredSay({ job: JOB, step: 'logo-beat',
       service: 'logo-and-identity' }) }));
   console.log(`${row.slug} <- ${logo} r${a.round}: ${v.outcome}; ours `
     + `${v.oursOverall} originality ${v.oursOriginality} vs `

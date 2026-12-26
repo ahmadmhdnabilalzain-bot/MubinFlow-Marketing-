@@ -59,18 +59,24 @@ export function rivalPictures(dir) {
     bytes: new Uint8Array(readHeld(root, `${dir}/scroll.webm`)) }];
 }
 
-async function judgeOne(env, brand, row, a) {
-  const dir = J('lab/w-gap-logos/pairs-packs', `${row}--r${a.round}`);
+/** One pack judged and filed. `env.dir`, `env.rivals`, `env.say` and
+ * `env.out` stand in for the folders, pictures and seats in a test. */
+export async function judgeOne(env, brand, row, a) {
+  const verdicts = env.dir ?? VERDICTS;
+  const dir = path.join(env.out ?? J('lab/w-gap-logos/pairs-packs'),
+    `${row}--r${a.round}`);
   fs.mkdirSync(dir, { recursive: true });
   const pack = await env.lib.marketingBrandPack(brand);
   const ours = ourPictures(pack);
   for (const f of ours) fs.writeFileSync(path.join(dir, f.name), f.bytes);
-  const theirs = rivalPictures(`lab/w-hx-b/shots/${row}`);
+  const theirs = (env.rivals ?? rivalPictures)(`lab/w-hx-b/shots/${row}`);
   const answers = path.join(dir, 'answers.txt');
   const d = { shuffle: env.shuffler(a.seed === undefined ? undefined
     : Number(a.seed)), now: () => new Date().toISOString(),
   compare: env.compare, judge: env.judge(answers) };
-  const waits = noNewPiece(VERDICTS, { pictures: ours,
+  // the row's own verdict file, which its talk is kept in
+  const kept = path.join(verdicts, `${row}.json`);
+  const waits = noNewPiece(kept, { pictures: ours,
     version: versionOf(...ours.map((x) => x.bytes)) });
   if (waits) {
     console.log(`${row}: ${waits}`);
@@ -80,10 +86,10 @@ async function judgeOne(env, brand, row, a) {
   const v = await env.logoPairJudge(d, { kind: 'pack', logo: brand.id, row,
     round: a.round, rival: { id: 'horizonx', url: `https://horizonx.so/`
       + `explore/${row}` }, ours, theirs });
-  const talk = stopIfRuled(await pairTalk(fileVerdict(VERDICTS, v), v, {
+  const talk = stopIfRuled(await pairTalk(fileVerdict(verdicts, v), v, {
     job: JOB, maker: 'logo-designer', pictures: ours,
     rival: { pictures: theirs },
-    say: meteredSay({ job: JOB, step: 'pack-beat',
+    say: env.say ?? meteredSay({ job: JOB, step: 'pack-beat',
       service: 'logo-and-identity' }) }));
   console.log(`${row} <- ${brand.id} (${brand.kind}) r${a.round}: `
     + `${v.outcome}; ours ${v.oursOverall} originality ${v.oursOriginality}`
