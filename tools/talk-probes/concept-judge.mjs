@@ -13,6 +13,7 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
@@ -35,12 +36,15 @@ function seats(verdicts, alike) {
   };
 }
 
-async function run(name, verdicts, alike) {
+async function run(name, verdicts, alike, keep = {}) {
   const w = await prepare(name);
   const one = versioned(good(w, await keptOf()));
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
   const ask = counted(seats(verdicts, alike));
+  // set before the first run, which may stop part way
+  keep.again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
+    ask) });
   // the fifth run is the one a ruling sends the maker back for
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
     maker(one), maker(one)), ask);
@@ -69,8 +73,13 @@ export default async function probe() {
   // the distinctness judge never is: three rounds, then the ruling. The
   // maker here submits faults unchecked (a test-only switch), so each
   // revision reaches the judge again
-  const never = await unchecked(() => run('talk-up', ['approved'], true));
-  assert.match(never.r.out, /make-ruled-out/);
+  const kept = {};
+  const never = await step(() => unchecked(async () => (await run(
+    'talk-up', ['approved'], true, kept))), (x) => (x.r.code ? x.r.out : ''),
+  () => unchecked(() => kept.again()));
+  if (!/^(unhad|stop)/.test(process.env.TALK_PLANT ?? '')) {
+    assert.match(never.r.out, /make-ruled-out/);
+  }
   return { block: recordProblems({ version: 1, talks: stuck.talks }),
     confirmed: good1.talks[0], third: never.talks[0] };
 }

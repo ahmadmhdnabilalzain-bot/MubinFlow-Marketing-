@@ -4,6 +4,8 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { chooseViews, choiceProblems } from '../lib/screen-choice.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const product = { name: 'Projects', does: 'runs building work',
   screens: [{ id: 'home', bytes: Buffer.from('home') }] };
@@ -34,6 +36,12 @@ export default async function probe() {
     views: ['home'], rounds: held.rounds, talks: held.talks }],
   [product.name]);
   const good = await chooseViews(product, { ask: seats(answer(true)) });
-  const never = await chooseViews(product, { ask: seats(answer(false)) });
+  // what the step keeps between runs
+  const state = { talks: onDisk([]) };
+  const never = await step(() => chooseViews(product,
+    { held: state, ask: seats(answer(false)) }),
+  (n) => choiceProblems([{ product:
+    product.name, views: ['home'], rounds: n.rounds, talks: n.talks }],
+  [product.name]).join('; '), SAME);
   return { block, confirmed: good.talks[0], third: never.talks[0] };
 }

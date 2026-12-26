@@ -10,6 +10,8 @@ import { runWire } from '../lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from '../lib/edit-pass.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const five = (lead) => [1, 2, 3, 4, 5].map((n) => ({
   headline: `Bread number ${n} of the morning`, lead,
@@ -17,8 +19,8 @@ const five = (lead) => [1, 2, 3, 4, 5].map((n) => ({
   layout: ['hero', 'menu'] }));
 
 /** `takes(n)`: whether the director takes reading n of the edit. */
-async function run(takes) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-edit-'));
+async function run(takes, held = { talks: [] },
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-edit-'))) {
   let readings = 0;
   let edits = 0;
   let isRuled = false;
@@ -46,15 +48,16 @@ async function run(takes) {
   const ctx = { job: 'INT-talk-edit', ownerJudged: true, vision: 'bread',
     leaders: '', study: '', brief: 'a bakery', council: '[]', rules: [],
     facts: {} };
-  try {
-    return await runWire({ ask: counted(ask), jobsRoot: root }, ctx,
-      { directorLed: false, barRetries: 0 }, { talks: [] });
-  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  return runWire({ ask: counted(ask), jobsRoot: root }, ctx,
+    { directorLed: false, barRetries: 0 }, held);
 }
 
 export default async function probe() {
   const good = await run((n) => n > 1);
-  const never = await run(() => false);
+  const kept = { talks: onDisk([]) };
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-edit-'));
+  const never = await step(() => run(() => false, kept, root),
+    (n) => (n.ok ? '' : 'the wire is refused'), SAME);
   const block = doneProblems({ done: true, talks: good.talks.map((t) =>
     ({ ...t, state: 'answered' })) });
   return { block, confirmed: good.talks[0], third: never.talks[0] };

@@ -11,6 +11,8 @@ import path from 'node:path';
 import { legalChanges } from '../lib/site-legal-offer.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
   products: [], offerWords: 'Brokerage work.' };
@@ -31,7 +33,7 @@ const verdict = (settled) => (items) => ({ verdicts: items.map(({ id }) =>
     : 'The sentence does not read well yet.' })) });
 
 async function run(read) {
-  const ctx = { order: {}, seat: counted(seat(read)),
+  const ctx = { order: { talks: onDisk([]) }, seat: counted(seat(read)),
     cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'talk-legal-')) };
   return { ctx, done: legalChanges(ctx, facts) };
 }
@@ -42,7 +44,8 @@ export default async function probe() {
   const good = await run(verdict(true));
   assert.equal((await good.done)[0].to, CUT);
   const never = await run(verdict(false));
-  await never.done;
+  await step(() => never.done, undefined,
+    () => legalChanges(never.ctx, facts));
   return { block: siteTalkProblems(lost.ctx.order, 'website-copy'),
     confirmed: good.ctx.order.talks[0], third: never.ctx.order.talks[0] };
 }

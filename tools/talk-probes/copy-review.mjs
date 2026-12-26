@@ -9,6 +9,7 @@ import path from 'node:path';
 import { reviewPages } from '../lib/copy-review.mjs';
 import { copyReviewProblems } from '../lib/copy-review-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const page = (english) => ({ name: 'Home', en: { english, heading: 'H' } });
 
@@ -50,9 +51,11 @@ export default async function probe() {
   good.io.ask = () => assert.fail('a waiting talk is not reviewed again');
   const done = await good.run(good.saved(), [page('version 2')]);
   assert.deepEqual(copyReviewProblems(good.file), []);
-  // never content until ruled; the pages made on the ruling it passes
-  const never = await world((after) => (after ? 'mended'
-    : 'not, the heading still claims it')).run();
+  const last = world((after) => (after ? 'mended'
+    : 'not, the heading still claims it'));
+  const never = await step(() => last.run(),
+    () => copyReviewProblems(last.file).join('; '),
+    () => last.run(last.saved()));
   return { block, confirmed: done.record.talks[0],
     third: never.record.talks[0] };
 }

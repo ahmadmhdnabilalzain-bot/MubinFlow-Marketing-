@@ -1,0 +1,15 @@
+[
+  { "id": "make-judge", "file": "tools/lib/gen-loop-make.mjs",
+    "line": "if (why) throw Object.assign(why,",
+    "reason": "Both paid makes are spent: ruling-made-thing.test.mjs." },
+  { "id": "page-review", "file": "tools/lib/sector-bar-step.mjs",
+    "line": "await repair(ctx, mine.map((r) => r.why).join('; '));",
+    "reason": "The clock's bar-compare step repairs with the ruling." },
+  { "id": "build-compare", "file": "tools/lib/build-match-step.mjs",
+    "line": "tried(readOrder(file), 'repair').length >= REPAIRS",
+    "reason": "Both repairs spent: ruling-build-again.test.mjs." },
+  { "id": "direction",
+    "file": "packages/worker-service/src/social-direction.ts",
+    "line": "if (!c.rec.direction) await propose(c);",
+    "reason": "The social order's clock proposes again while ruled." }
+]

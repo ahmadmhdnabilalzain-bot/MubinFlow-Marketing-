@@ -5,14 +5,16 @@ import assert from 'node:assert/strict';
 import { readComment } from '../lib/comment-reading.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
+import { onDisk } from './shelf.mjs';
 
 const READING = JSON.stringify({ changes_piece: true,
   about_piece: ['make the photo bigger'] });
 const verdict = (settled) => ({ text: JSON.stringify({ settled,
   words: settled ? 'I have it and use it.' : 'Which photo?' }) });
 
-const run = async (opener) => {
-  const keep = { talks: [], id: 'c/a1/reading' };
+const run = async (opener, keep = { talks: [], id: 'c/a1/reading' }) => {
+  keep.hold ??= async (r) => { keep.reading = r; };
   const ask = async (q) => (q.system.includes('Confirm or not')
     ? opener() : q.system.includes('you have this ruling')
       ? { text: had('I have the ruling.') } : q.system.includes('Rule on')
@@ -30,7 +32,9 @@ export default async function probe() {
       if (q.role === 'copywriter') throw new Error('the maker run failed');
       return { text: READING };
     }) }), /maker run failed/);
+  const kept = { talks: onDisk([]), id: 'c/a1/reading' };
   return { block: talkProblems(keep.talks),
     confirmed: (await run(() => verdict(true)))[0],
-    third: (await run(() => verdict(false)))[0] };
+    third: (await step(() => run(() => verdict(false), kept), undefined,
+      SAME))[0] };
 }

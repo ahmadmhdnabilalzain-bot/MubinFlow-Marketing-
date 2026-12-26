@@ -1,10 +1,15 @@
 // Runs the real rule round (mendRound) for the rule-read channel.
 import 'tsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 const BAD = 'marked live';
 const SECTIONS = [{ id: 's/rules', sha: 'x', listed: ['a.md'],
@@ -27,9 +32,15 @@ const ask = async (r) => {
   return opus({ findings: r.task.split('--- your')[0].includes(BAD)
     ? [fault] : [], notes: [], setAside: null });
 };
+/** The folder every caller of the rule read must name. */
+const folder = () => {
+  const rows = fs.mkdtempSync(path.join(os.tmpdir(), 'rr-'));
+  return { rows, kept: path.join(rows, 'rule-reads'), job: 'INT-rr' };
+};
 const run = (write, o = {}) => mendRound({ sections: SECTIONS,
   ask: counted(ask), write: counted(write),
-  role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }], ...o });
+  role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }],
+  ...folder(), ...o });
 const got = async (p) => (await p).get('c1').record;
 
 export default async function probe() {
@@ -37,7 +48,16 @@ export default async function probe() {
     throw new Error('the writer run failed');
   }), /writer run failed/);
   const good = await got(run(async (d) => d.replace(BAD, 'ready')));
-  const never = await got(run(async (d) => d));
+  // run again on the same folder; a run that stopped filed its talk there
+  // and handed nothing back, so the draft then carries none
+  const at = folder();
+  let kept;
+  const never = await step(
+    async () => (kept = await got(run(async (d) => d, at))),
+    (r) => r.status === 'blocked'
+      && `blocked: ${talkProblems(r.talks).join('; ')}` || '',
+    () => got(run(async (d) => d, { ...at, drafts: [{ id: 'c1',
+      text: `Ours, ${BAD}.`, talks: kept?.talks }] })));
   // the record gate on the same read, its talk filed unfinished
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const gate = (talks) => recordProblems({ version: 2,

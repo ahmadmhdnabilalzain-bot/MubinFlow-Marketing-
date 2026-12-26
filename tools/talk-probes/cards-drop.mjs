@@ -1,12 +1,25 @@
 // Runs the real card run (cards-drop) on recorded stand-ins: every card a
-// dropper loses is answered by its writer and the dropper confirms.
+// dropper loses is answered by its writer and the dropper confirms. The
+// planted part goes through the real card step, with its journal and its
+// filed record.
 import 'tsx';
+import os from 'node:os';
+import fs from 'node:fs';
+import path from 'node:path';
 import { counted } from './calls.mjs';
+import { readOrder } from '../lib/card-record.mjs';
+import { runCardStep } from '../lib/card-steps.mjs';
+import { cardOrder, standInDeps } from '../lib/card-steps-testkit.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
+import { SAME, step } from './plant.mjs';
+
+/** A scratch folder: the rule read refuses where it cannot file. */
+export const folder = () => ({
+  jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'cards-')) });
 
 /** A seat of the talk as `say` gives it: `agrees` for the writer,
  * `yes` for the dropper's confirmation, `stands` for the manager. */
@@ -21,8 +34,8 @@ const reply = (q, { agrees = true, yes = agrees, stands = true }) => {
   return { confirmed: yes, words: yes ? 'Closed.' : 'I hold my drop.' };
 };
 
-export async function run({ silent = false, ...say } = {}) {
-  const order = ownOrder();
+export async function run({ silent = false, ...say } = {},
+  order = ownOrder()) {
   const stand = standInAsk(order);
   const asked = [];
   const ask = async (q) => {
@@ -31,9 +44,36 @@ export async function run({ silent = false, ...say } = {}) {
     return { text: silent ? '' : JSON.stringify(reply(q, say)), costUsd: 0,
       model: q.model };
   };
-  const rec = await runCards(order, { ask: counted(ask), models: MODELS,
+  const rec = await runCards(order, { ...folder(),
+    ask: counted(ask), models: MODELS,
     job: 'INT-talk-drop' });
   return { rec, asked };
+}
+
+/** The cards a plain run drafts from the step's own made-up order. */
+export async function stepCards() {
+  const file = cardOrder();
+  return (await runCards(readOrder(file), { ...folder(),
+    models: MODELS, job: 'J1',
+    ask: standInDeps(file).deps.ask })).kept;
+}
+
+/** The real card step (journal, filed record, held rows) on a made-up
+ * order file, held and run once more; the record the first run filed.
+ * `seats(base)` is the model door. */
+export async function stepRun(seats) {
+  const file = cardOrder();
+  const filed = path.join(path.dirname(file), 'docs', 'concept-cards.json');
+  let first;
+  const { deps } = standInDeps(file);
+  const door = counted(seats(deps.ask));
+  await step(async () => {
+    const out = await runCardStep('concept-cards', { file,
+      deps: { ...deps, ask: door }, jobNumber: 'job-1' });
+    first ??= JSON.parse(fs.readFileSync(filed, 'utf8'));
+    return out;
+  }, (r) => (r.ok ? '' : r.message), SAME);
+  return first;
 }
 
 const dropsOf = (rec) => rec.talks.filter((t) => t.channel
@@ -43,6 +83,10 @@ export default async function probe() {
   const talks = dropsOf((await run()).rec);
   const block = doneProblems({ done: true, talks: talks.map((t) =>
     ({ ...t, state: 'answered' })) });
-  const third = dropsOf((await run({ agrees: false })).rec)[0];
+  const lost = (base) => async (q) => (q.channel === 'cards-drop'
+    ? { text: JSON.stringify(reply(q, { agrees: false })), costUsd: 0,
+      model: q.model }
+    : base(q));
+  const third = dropsOf(await stepRun(lost))[0];
   return { block, confirmed: talks[0], third };
 }

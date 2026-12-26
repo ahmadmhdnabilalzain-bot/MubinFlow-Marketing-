@@ -10,6 +10,7 @@ import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { reading as looking, step } from './plant.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -33,8 +34,8 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
 
 // recorded stand-ins: the buyer's answer, a mend of the writer, one line
 // for a ruling; `lost` fails the writer, as a run that dies would
-async function run({ takes, lost }) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-talk-'));
+async function run({ takes, lost },
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-talk-'))) {
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   let reads = 0;
   const writer = async (_b, was) => {
@@ -51,7 +52,7 @@ async function run({ takes, lost }) {
   const { designed } = judgingDoors({ dir: () => dir, talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
-    buyer: counted(async () => reading(reads++ >= takes)),
+    buyer: looking(counted(async () => reading(reads++ >= takes))),
     resume: async (_c, _o, _k, _asked, make) => make(),
     refusedIdeas: () => [], gated: async (_c, _o, w) => w,
     setOfPiece: async () => ({ opening: false, used: [], things: [],
@@ -64,7 +65,8 @@ async function run({ takes, lost }) {
         : ruled('The second version goes.');
     }) });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
-  return { done, talks: () => talksOf().talks };
+  return { done, talks: () => talksOf().talks,
+    again: async () => (await run({ takes, lost }, dir)).done };
 }
 
 export default async function probe() {
@@ -74,6 +76,6 @@ export default async function probe() {
   const good = await run({ takes: 1 });
   assert.equal((await good.done).left, undefined);
   const never = await run({ takes: 99 });
-  assert.ok((await never.done).left);
+  assert.ok((await step(() => never.done, undefined, never.again)).left);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

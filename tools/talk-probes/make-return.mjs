@@ -16,6 +16,8 @@ import {
   workdir, write, writesRead,
 } from '../lib/make-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '../..');
@@ -35,27 +37,30 @@ const round = (order, v) => [
 const open = () => says('{"settled":false,"words":"the aim is not there"}');
 
 /** An order with its read signed, then the brief made on `steps`. */
-async function run(name, steps) {
-  const w = workdir(name);
+async function run(name, steps, w = workdir(name), opened) {
   const before = process.env.MF_JOBS_ROOT;
   process.env.MF_JOBS_ROOT = w.jobs;
   const log = console.log;
   console.log = () => {};
   try {
-    const file = openOrder(w.dir);
+    const file = opened ?? openOrder(w.dir);
     const opts = { 'job-number': w.job, 'name-ar': BAKERY_AR };
-    await make(file, 'business-read', opts, inOrder(
-      writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\nOk.')));
+    if (!opened) {
+      await make(file, 'business-read', opts, inOrder(writesRead(readText()),
+        says('VERDICT: approved\nSCORE: 95/100\nOk.')));
+    }
     await make(file, 'client-brief', opts, inOrder(...steps(read(file))));
     const at = path.join(w.dir, 'docs', 'client-brief-signoff-talks.json');
-    return { order: read(file), talks: JSON.parse(fs.readFileSync(at,
-      'utf8')) };
+    const exit = process.exitCode ?? 0;
+    // the sign-off command once more on the same order
+    const again = () => run(name, steps, w, file);
+    return { exit, order: read(file), talks: JSON.parse(fs.readFileSync(at,
+      'utf8')), again };
   } finally {
     console.log = log;
     process.exitCode = 0;
     if (before === undefined) delete process.env.MF_JOBS_ROOT;
     else process.env.MF_JOBS_ROOT = before;
-    fs.rmSync(w.dir, { recursive: true, force: true });
   }
 }
 
@@ -67,12 +72,21 @@ export default async function probe() {
     says('{"settled":true,"words":"my points are met"}')]);
   // three returns move the sign-off up: the seat above passes it, and the
   // one who returned it is still not content
-  const never = await run('talk-make-up', (o) => [...round(o, 1),
+  let kept;
+  const up = (o) => [...round(o, 1),
     ...round(o, 2), ...round(o, 3),
     submits(briefInput(o, 'for-review', 4, [fixed('s3-1')])),
     signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
     open(), says(ruled('it stands.')), says(had('I have it.')),
-    says(had('I have it.'))]);
+    says(had('I have it.')),
+    // a mended maker is run again on the ruling
+    submits(briefInput(o, 'for-review', 5)),
+    says('{"settled":true,"words":"Seen."}'),
+    signs('demo-bakery', 'client-brief', 'pass', 5)];
+  const never = await step(async () =>
+    (kept = await run('talk-make-up', up)), (n) => (n.exit
+    ? talkProblems(n.talks).join('; ') || 'exit 1' : ''),
+  () => kept.again());
   const rec = good.order.records.findLast((r) => r.talks);
   const block = recordProblems(good.order, [{ ...rec, talks: rec.talks
     .map((t) => ({ ...t, state: 'answered' })) }], agents);

@@ -14,6 +14,8 @@ import { FORM } from '../lib/talk-say.mjs';
 import { HOLDS } from '../lib/talk-seats.mjs';
 import { noes } from '../lib/talk-standin.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, step } from './plant.mjs';
+import { doneProblems } from '../lib/step-loop.mjs';
 
 const briefs = ['a', 'b', 'c'].map((id) => ({ id, name: `D ${id}`,
   idea: `Idea ${id}.` }));
@@ -22,13 +24,13 @@ const work = () => Object.fromEntries(briefs.map((d) => [d.id, {
   shots: { light: Buffer.from(d.id), dark: Buffer.from(`${d.id}2`) } }]));
 
 /** `stays(n)`: whether the director still faults "a" at reading n. */
-async function run(stays) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-look-'));
-  fs.mkdirSync(path.join(dir, 'docs'));
+async function run(stays,
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-look-'))) {
+  fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'docs', 'app-read.json'),
     '{"screens":[]}');
   const file = path.join(dir, 'order.json');
-  newOrder(file);
+  if (!fs.existsSync(file)) newOrder(file);
   let readings = 0;
   let pages = 0;
   const ask = async ({ task, model }) => {
@@ -50,14 +52,15 @@ async function run(stays) {
   };
   const ctx = contextOf(file, JSON.parse(fs.readFileSync(file)),
     { ask: counted(ask) });
-  try {
-    return await judged(ctx, briefs, work());
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  return judged(ctx, briefs, work());
 }
 
 export default async function probe() {
   const good = await run((n) => n === 1);
-  const never = await run(() => true);
+  const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-look-'));
+  const never = await step(() => run(() => true, kept), (n) => doneProblems({
+    done: true,
+    orderFileVersion: 1, points: [], talks: n.talks }).join('; '), SAME);
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const rec = { artifact: 'app-read', role: 'graphic-designer',
     orderFileVersion: 1, done: true, points: [], talks: open };

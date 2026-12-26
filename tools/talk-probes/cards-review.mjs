@@ -2,6 +2,8 @@
 // writer, the ranker scores the adjusted cards again. Stand-in seats.
 import 'tsx';
 import { counted } from './calls.mjs';
+import { folder, stepCards, stepRun }
+  from './cards-drop.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { finish, runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
@@ -10,8 +12,7 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 
 /** The ranker never passes the card with this headline once reviewing. */
-function marking(order, low) {
-  const real = standInAsk(order);
+function marking(real, low) {
   let reviewing = false;
   return async (q) => {
     if (q.task.startsWith(TALK_FORM.rule)) return {
@@ -31,11 +32,14 @@ function marking(order, low) {
 
 export default async function probe() {
   const order = ownOrder();
-  const run = (low) => runCards(order, { models: MODELS, job: 'J1',
-    ask: counted(marking(order, low)) });
+  const run = (low) => runCards(order, { ...folder(), models: MODELS, job: 'J1',
+    ask: counted(marking(standInAsk(order), low)) });
   const good = await run();
   const victim = good.kept[0];
-  const never = await run(victim.filled.headline);
+  // the planted part goes through the real card step; its victim is a
+  // card the step's own order drafts
+  const low = (await stepCards())[0].filled.headline;
+  const never = await stepRun((base) => marking(base, low));
   const open = { rounds: 1, seats: [], gateDropped: [], readerDropped: [],
     judgeDropped: [], costUsd: 0, talks: good.talks.map((t) =>
       ({ ...t, state: 'answered' })) };

@@ -9,6 +9,8 @@ import path from 'node:path';
 import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { SAME, reading, step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -39,8 +41,7 @@ function setUp() {
 }
 
 /** `passes(n)`: whether the director approves reading n. */
-async function run(passes) {
-  const t = setUp();
+async function run(passes, t = setUp()) {
   let readings = 0;
   let pictures = 1;
   const ask = async ({ task, model }) => {
@@ -60,7 +61,7 @@ async function run(passes) {
   };
   const make = async () => { pictures += 1; return { ok: true,
     records: [{ ...t.made, files: [t.png(pictures)] }] }; };
-  const deps = { ask: counted(ask), make: counted(make),
+  const deps = { ask: reading(counted(ask)), make: counted(make),
     jobsRoot: t.dir,
     loopCfg: { reviewHold: { held: false } } };
   const saved = [process.env.MF_JUDGING_HOLD_FILE,
@@ -82,13 +83,15 @@ async function run(passes) {
       if (saved[i] === undefined) delete process.env[k];
       else process.env[k] = saved[i];
     });
-    fs.rmSync(t.dir, { recursive: true, force: true });
   }
 }
 
 export default async function probe() {
   const good = await run((n) => n > 1);
-  const never = await run(() => false);
+  const kept = setUp();
+  const never = await step(() => run(() => false, kept), (o) => (o.signed
+    .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
+    || 'not signed'), SAME);
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),
