@@ -31,6 +31,14 @@ const alive = (pid) => {
 };
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
+/** A judge that cannot be reached takes a turn on the same clock: the next
+ * call waits 10 minutes, 1, 6 hours, then every 6. `t.out`: { since, n }. */
+const outDue = (t, now) => (Date.parse(now) - Date.parse(t.out.since))
+  / 60_000 >= dueAfter(t.out.n);
+
+const pieceOf = (matter, order) => matter.replace(`${order}/`, '')
+  .replace(/(^|\/)unread-/, '$1');
+
 /** Whether a matter already told may be asked now: its row was released,
  * or the clock has come to it (10 minutes, 1, 6 hours ...). */
 const comeBack = (root, matter, t, now) => !heldFor(root, matter)
@@ -67,7 +75,13 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       t.asks += 1;
       delete t.pending;
     }
-    if (t.told) {
+    if (t.out) {
+      // a release before its time: called at once, the clock starts anew
+      if (t.out.row && !heldFor(root, matter) && !outDue(t, now)) {
+        delete t.out;
+      } else if (woken || !outDue(t, now)) return { down: t.out };
+      woken = true;
+    } else if (t.told) {
       if (woken || !comeBack(root, matter, t, now)) return undefined;
       woken = true;
       t.wakes += 1;
@@ -81,7 +95,23 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     return fn(t);
   });
   let why = state()?.why ?? 'no readable answer';
+  /** The one row of a judge that cannot be reached. */
+  const downRow = () => {
+    const piece = pieceOf(matter, order);
+    const row = heldFor(root, matter) ?? tellHeld(root, matter,
+      `The judge of ${piece} of job ${order} cannot be reached; it is tried `
+      + 'again every 6 hours by itself; nothing passed', order, seat,
+      undefined, { clock: true });
+    change((t) => { if (t.out) t.out.row = true; });
+    return row;
+  };
   for (let next = claim(); next; next = claim()) {
+    if (next.down) {
+      // between two turns nobody is called
+      if (next.down.row) throw heldError(downRow());
+      throw new Error(`the judge of ${pieceOf(matter, order)} cannot be `
+        + 'reached; it is tried again by the clock');
+    }
     if (next.wait) {
       while (state()?.pending?.token === next.wait
         && alive(state().pending.pid)) await pause(50);
@@ -99,20 +129,31 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       const unread = e instanceof Unreadable;
       if (unread) why = e.message;
       // an outage is no asking: only an answer that could not be read
-      ended(next.token, (t) => {
-        if (unread) Object.assign(t, { asks: t.asks + 1, why: e.message });
+      const out = ended(next.token, (t) => {
+        if (unread) {
+          delete t.out;
+          Object.assign(t, { asks: t.asks + 1, why: e.message });
+          return undefined;
+        }
         // a waking that reached nobody is not used up
-        else if (t.told) t.wakes -= 1;
+        if (t.told && !t.out) t.wakes -= 1;
+        t.out = t.out ? { ...t.out, n: t.out.n + 1 }
+          : { since: now, n: 0 };
+        return t.out;
       });
-      if (!unread) throw e;
-      continue;
+      if (unread) continue;
+      // the 10-minute try failed too: the Account Manager is told
+      if (out.n >= 1 || out.row) throw heldError(downRow());
+      throw e;
     }
     const told = ended(next.token, (t) => {
       const was = t.told;
+      const down = t.out?.row;
+      delete t.out;
       Object.assign(t, { asks: 0, told: undefined, why: undefined,
         last: { token: next.token, answer } },
       print && { kept: { print, answer } });
-      return was;
+      return was || down;
     });
     if (told) {
       const people = path.join(root, 'people');
@@ -122,7 +163,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     return got;
   }
   // for the Account Manager: which piece, what happened, what to do
-  const piece = matter.replace(`${order}/`, '').replace(/(^|\/)unread-/, '$1');
+  const piece = pieceOf(matter, order);
   const row = tellHeld(root, matter, `${piece[0].toUpperCase()}${
     piece.slice(1)} of job ${order} is held: the judge's answer could not be `
     + 'used and nothing passed. Release it and the judge is asked again '

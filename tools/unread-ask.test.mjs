@@ -48,25 +48,94 @@ test('an asking whose process died counts as ended unread', async () => {
   assert.equal(asked.length, 1);
 });
 
-test('an outage is no asking: the good judge is asked afterwards',
-  async () => {
-    const dir = folder();
-    const down = async () => { throw new Error('overloaded'); };
-    for (let n = 0; n < 3; n += 1) {
-      const [got] = await side(down, dir, 1);
-      assert.match(got.reason.message, /overloaded/);
-    }
-    assert.equal(fs.existsSync(path.join(dir, 'people', 'held.json')), false);
-    const [got] = await side(slow('yes', []), dir, 1);
-    assert.equal(got.value.a, 'yes');
-  });
-
 test('the row says what to do, the error last', async () => {
   const dir = folder();
   await side(slow('no', []), dir, 1);
   assert.match(json(dir, 'held.json')[0].why, new RegExp('^One of job J is '
     + "held: the judge's answer could not be used and nothing passed\\. "
     + 'Release it and the judge is asked again \\(.*\\)\\.$'));
+});
+
+const START = Date.parse('2026-01-01T00:00:00Z');
+const after = (minutes) => new Date(START + minutes * 60_000).toISOString();
+
+/** Passes every five minutes over `dir`; what the judge does is `judge`. */
+async function passes(dir, judge, from, to) {
+  for (let m = from; m <= to; m += 5) {
+    await askRead({ root: dir, order: 'J', matter: 'J/one', seat: 's',
+      now: after(m), ask: judge,
+      read: (a) => (a === 'yes' ? { kind: 'passed', a }
+        : { kind: 'unreadable', why: 'no' }) }).catch(() => {});
+  }
+}
+const down = (calls) => async () => {
+  calls.push(1);
+  throw new Error('overloaded');
+};
+const rowsIn = (dir) => (fs.existsSync(path.join(dir, 'people', 'held.json'))
+  ? json(dir, 'held.json') : []);
+const TWO_DAYS = 2880;
+
+/** Two days of a judge that is down: about ten calls, one row. */
+async function quietly(dir, from) {
+  const calls = [];
+  await passes(dir, down(calls), from, from + TWO_DAYS);
+  assert.ok(calls.length >= 9 && calls.length <= 12, `${calls.length} calls`);
+  assert.equal(rowsIn(dir).length, 1);
+  assert.equal(rowsIn(dir)[0].clock, true);
+}
+
+test('an outage is no asking: the good judge is asked afterwards',
+  async () => {
+    const dir = folder();
+    await passes(dir, down([]), 0, 0);
+    assert.equal(rowsIn(dir).length, 0);
+    let got;
+    await passes(dir, async () => { got = true; return 'yes'; }, 10, 10);
+    assert.equal(got, true);
+    assert.equal(json(dir, 'unread.json')['J/one'].asks, 0);
+  });
+
+test('down from the start: paced by the clock, one row', async () => {
+  const dir = folder();
+  const calls = [];
+  await passes(dir, down(calls), 0, 5);
+  assert.equal(calls.length, 1);
+  assert.equal(rowsIn(dir).length, 0);
+  await passes(dir, down(calls), 10, 60);
+  assert.equal(rowsIn(dir).length, 1);
+  assert.match(rowsIn(dir)[0].why, new RegExp('^The judge of one of job J '
+    + 'cannot be reached; it is tried again every 6 hours by itself; '
+    + 'nothing passed\\.$'));
+  await quietly(folder(), 0);
+});
+
+test('held for an unread answer, then down: one row', async () => {
+  const dir = folder();
+  await passes(dir, async () => 'no', 0, 0);
+  assert.equal(rowsIn(dir).length, 1);
+  await quietly(dir, 5);
+});
+
+test('the row released, then down: called at once, one row', async () => {
+  const dir = folder();
+  await passes(dir, async () => 'no', 0, 0);
+  fs.writeFileSync(path.join(dir, 'people', 'held.json'), '[]');
+  const calls = [];
+  await passes(dir, down(calls), 5, 5);
+  assert.equal(calls.length, 1);
+  await quietly(dir, 10);
+});
+
+test('a readable answer after an outage closes the row', async () => {
+  const dir = folder();
+  await passes(dir, down([]), 0, 60);
+  assert.equal(rowsIn(dir).length, 1);
+  const calls = [];
+  await passes(dir, async () => { calls.push(1); return 'yes'; }, 65, 360);
+  assert.equal(calls.length >= 1, true);
+  assert.deepEqual(rowsIn(dir), []);
+  assert.deepEqual(json(dir, 'unread.json')['J/one'].out, undefined);
 });
 
 const WRITER = fileURLToPath(new URL('./fixtures/unread-writer.mjs',
