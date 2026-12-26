@@ -4,9 +4,11 @@
 // cannot measure. Both run before the client sees the piece. A refused
 // piece is a talk with its writer (org/talk-channels.json, wish-check):
 // it ends when the judge reads the mended piece and finds no breach.
-import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
+import { dataOf, FORM, heldFile, seatTalk, verdictOf }
+  from './talk-say.mjs';
 import { cleared, realWork } from './talk-maker.mjs';
 import { woken } from './talk-due.mjs';
+import { markOf } from './really-changed.mjs';
 import { silentHeld } from './talk-ruling.mjs';
 import { ruledText } from './talk-state.mjs';
 import { talkProblems } from './talks.mjs';
@@ -68,9 +70,7 @@ const TASK = 'You check one piece of marketing against the standing '
 export async function judgeWishes({ ask, model, wishes, piece }) {
   if (!wishes.length) return [];
   const data = { wishes: wishes.map((w, i) => ({ n: i + 1, wish: w.say })),
-    piece: { words: clientWords(piece), picture: piece.picture,
-      slides: piece.design?.slides?.map((s) => s.picture)
-        .filter(Boolean) } };
+    piece: shownOf(piece) };
   const r = await ask({ channel: 'wish-check',
     model, system: TASK, step: 'review',
     task: `<data>${JSON.stringify(data)}</data>` });
@@ -91,11 +91,27 @@ const ruledBefore = (talks) => {
   return t ? [ruledText(t)] : [];
 };
 
-/** Code first; the judge only for a piece code passes. */
-export async function refuseByWishes({ ask, model, wishes, piece }) {
+/** What the judge is shown of a piece. */
+const shownOf = (piece) => ({ words: clientWords(piece),
+  picture: piece.picture,
+  slides: piece.design?.slides?.map((s) => s.picture).filter(Boolean) });
+
+/** Code first; the judge only for a piece code passes, and only once:
+ * a pass is kept in `file` by the mark of the wishes and of what the judge
+ * was shown, so a later run of the same buys nothing. */
+export async function refuseByWishes({ ask, model, wishes, piece, file }) {
   const found = wishFaults(wishes, piece);
-  return found.length || !ask ? found
-    : judgeWishes({ ask, model, wishes, piece });
+  if (found.length || !ask) return found;
+  const held = file ? heldFile(file) : null;
+  const mark = markOf({ wishes: wishes.map((w) => w.say),
+    shown: shownOf(piece) });
+  if (held?.passed?.includes(mark)) return found;
+  const judged = await judgeWishes({ ask, model, wishes, piece });
+  if (held && !judged.length) {
+    held.passed = [...held.passed ?? [], mark];
+    await held.save();
+  }
+  return judged;
 }
 
 /** A later run asks a missing confirmation afresh, one asking. */
