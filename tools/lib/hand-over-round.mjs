@@ -1,10 +1,26 @@
 // A ruled document that make does not rewrite (LEDGER 5dp): its maker
-// writes it again and, once the reader takes it, it is filed as the next
-// round beside the old one, unsigned. Nobody uses it, or builds on the
-// ruled one, before it is signed off.
+// writes it again and, once the one who asked takes it, it is filed as the
+// next round beside the old one. That yes is its sign-off, unless the
+// document needs another approver or the client: then it waits unsigned,
+// and nobody uses it, or builds on the ruled one, before it is signed.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { JUDGED_STEPS } from './judged-steps.mjs';
+import { loadLifecycle } from './split.mjs';
 import { latest, rework } from './talk-rework.mjs';
+import { askerSignOff } from './visual-flow-records.mjs';
+
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+
+/** True where the asker's yes signs the new version of `artifact`: the
+ * client approves none of it and no signing step of its own reads it. */
+export function askerSigns(artifact) {
+  const org = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'org/org.json'), 'utf8'));
+  return loadLifecycle(ROOT, org).data.artifacts[artifact]?.clientApproval
+    === 'none' && !JUDGED_STEPS.includes(artifact);
+}
 
 /** True for a record filed on a ruling that no sign-off has reached. */
 export const unsigned = (order, r) => !!r.reworked && !(order.records ?? [])
@@ -40,37 +56,47 @@ function split(files, text) {
 const roundName = (f, round) => f.replace(/(\.[^./\\]*)?$/,
   `.r${round}$1`);
 
-function file(c, h, talk, texts) {
+const onDisk = (c, f) => path.resolve(fs.existsSync(path.resolve(f))
+  ? '.' : c.dir, f);
+
+/** The record as the maker reads it; one file is read and answered bare. */
+const bare = (h, record) => (h.files.length === 1
+  ? record.replace(new RegExp(HEAD, 'm'), '').trim() : record);
+
+/** Files the next round of a talk that ruled and was acted on, once: the
+ * files, then the order's records in one save. A run that died between
+ * them files it from the talk. `by`: who asked. */
+export async function fileRound(c, h, talk, { record, by }) {
+  if (!talk?.acted || talk.stands !== false) return false;
+  if ((c.order.records ?? []).some((r) => r.kind === 'make'
+    && r.reworked === talk.id)) return false;
+  const now = latest(talk, bare(h, record));
+  const texts = h.files.length === 1 ? [now] : split(h.files, now);
+  if (!texts) return false;
   const round = h.version + 1;
   const files = h.files.map((f, i) => {
     const name = roundName(f, round);
-    fs.writeFileSync(path.resolve(fs.existsSync(path.resolve(f))
-      ? '.' : c.dir, name), texts[i]);
+    fs.writeFileSync(onDisk(c, name), texts[i]);
     return name;
   });
-  c.order.records.push({ kind: 'make', artifact: h.artifact, role: h.maker,
-    round, files, reworked: talk.id });
+  const made = { kind: 'make', artifact: h.artifact, role: h.maker,
+    round, files, reworked: talk.id };
+  c.order.records.push(made);
+  if (askerSigns(h.artifact)) c.order.records.push(askerSignOff(made, by));
+  await c.save();
+  return true;
 }
 
-/** The talk's `act`: the rework, then the next round filed. */
+/** The talk's `act`: the rework. `fileRound` files what it made. */
 export function nextRound(c, h, { record, write, check }) {
   // what is not text no seat can write again: the talk holds
   const text = !record.includes('\0');
-  // one file is read and answered bare, without its heading
   const one = h.files.length === 1;
-  const had = one ? record.replace(new RegExp(HEAD, 'm'), '').trim() : record;
-  const made = rework({ record: had, save: c.save, check,
+  const keep = one ? '' : ' Keep every "--- file ---" heading line.';
+  return rework({ record: bare(h, record), save: c.save, check,
     write: async (task) => {
-      const got = text ? String(await write(task) ?? '') : '';
+      const got = text ? String(await write(`${task}${keep}`) ?? '') : '';
+      if (!one && !split(h.files, got)) return '';
       return one ? got.replace(new RegExp(HEAD, 'm'), '') : got;
     } });
-  return Object.assign(async (order, t) => {
-    const got = await made(order, t);
-    if (!got?.event) return got;
-    const now = latest(t, had);
-    const texts = one ? [now] : split(h.files, now);
-    if (!texts) return { nothing: true, why: 'not every file came back' };
-    file(c, h, t, texts);
-    return got;
-  }, made);
 }

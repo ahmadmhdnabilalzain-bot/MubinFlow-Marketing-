@@ -19,6 +19,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
 function world({ takes = true, filed = false, same = false } = {}) {
   const dir = tmp();
   const calls = [];
+  const filings = [];
   const old = JSON.stringify({ finding: 'the menu is hidden' });
   const order = { jobNumber: 'J1', talks: [] };
   if (filed) {
@@ -39,15 +40,22 @@ function world({ takes = true, filed = false, same = false } = {}) {
       return '{"settled":false,"words":"Still no menu."}';
     }
     if (s.step === 'used-rule') return ruled(RULING, false);
-    if (s.step === 'used-remake') return same ? old : 'MENU-NAMED';
+    if (s.step === 'used-remake') {
+      return same ? old : JSON.stringify({ finding: 'MENU-NAMED' });
+    }
     if (s.step === 'used-check') {
       return JSON.stringify({ settled: takes, words: 'Read it.' });
     }
     return had('I have the ruling.');
   };
-  const store = { list: async () => ({ ok: true, records: [{ record: {
-    body: JSON.parse(old),
-    envelope: { author: 'web-developer' } } }] }) };
+  const stored = { body: JSON.parse(old), envelope: {
+    artifact: 'assessment-website', version: 1, author: 'web-developer' } };
+  const store = { list: async (_c, _k, of) => ({ ok: true,
+    records: [stored, ...filings].filter(of).map((record) => ({ record })) }),
+    create: async (_c, _k, record) => {
+      filings.push(record);
+      return { ok: true };
+    } };
   const ctx = { order, save: () => {}, seat, cacheDir: tmp(),
     file: path.join(dir, 'order.json') };
   const run = () => usedRows(ctx, { client: 'c1', store }, 'website-brief',
@@ -55,14 +63,14 @@ function world({ takes = true, filed = false, same = false } = {}) {
     + 'what you took from it'],
     { envelope: { builtFrom: [] }, body: { aim: 'show the menu' } });
   const of = (step) => calls.filter((c) => c.step === step);
-  return { run, order, of, dir };
+  return { run, order, of, dir, filings };
 }
 
 test('the maker has the ruling whole and the old document, the asker '
   + 'checks the changed one, the old one is not built on', async () => {
   const w = world();
   const got = await w.run();
-  assert.match(got.hold, /new version on a ruling, not yet signed off/);
+  assert.match(got.hold, /new version on a ruling; the next run reads it/);
   const [make] = w.of('used-remake');
   assert.equal(make.role, 'web-developer');
   assert.ok(make.task.includes(RULING));
@@ -72,16 +80,23 @@ test('the maker has the ruling whole and the old document, the asker '
   assert.match(check.task, /MENU-NAMED/);
   assert.ok((await w.run()).hold, 'a later run builds on it no more');
   assert.equal(w.of('used-remake').length, 1, 'and buys nothing twice');
+  const [next] = w.filings;
+  assert.deepEqual([w.filings.length, next.body.finding,
+    next.envelope.version, next.envelope.status],
+  [1, 'MENU-NAMED', 2, 'signed-off']);
 });
 
-test('a filed source gets the next round, unsigned', async () => {
+test('a filed source gets the next round, signed by the asker\'s yes', async () => {
   const w = world({ filed: true });
   await w.run();
-  const r = w.order.records.at(-1);
+  const r = w.order.records.at(-2);
   assert.deepEqual([r.kind, r.role, r.round, r.files],
     ['make', 'web-developer', 2, ['a.r2.json']]);
-  assert.equal(fs.readFileSync(path.join(w.dir, 'a.r2.json'), 'utf8'),
-    'MENU-NAMED');
+  assert.match(fs.readFileSync(path.join(w.dir, 'a.r2.json'), 'utf8'),
+    /MENU-NAMED/);
+  const signed = w.order.records.at(-1);
+  assert.deepEqual([signed.kind, signed.role, signed.version],
+    ['sign-off', 'account-manager', 2]);
 });
 
 for (const [name, over, tries] of [['the asker refuses', { takes: false }, 3],

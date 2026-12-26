@@ -14,7 +14,8 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
 import { newWords } from './talk-maker.mjs';
-import { awaitsSign, nextRound, unsigned } from './hand-over-round.mjs';
+import { awaitsSign, fileRound, nextRound, unsigned }
+  from './hand-over-round.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, TALK_CHARS, settle, unsettled }
   from './talks.mjs';
@@ -171,11 +172,12 @@ const verdict = (got, name) => {
 
 /** The talk of one hand-over, from the reader's first verdict on.
  * `hold`: file that verdict and ask no maker yet. */
-function talkOf(c, talks, h, first, hold) {
+async function talkOf(c, talks, h, first, hold) {
   let seen = first;
   const about = (x) => `${h.artifact} v${h.version}\n${textOf(c.dir, h)}\n\n`
     + x.turns.map((t) => `${t.by}: ${t.text}`).join('\n');
-  return settle(talks, { id: idOf(h, h.reader), channel: 'hand-over',
+  const talk = await settle(talks, { id: idOf(h, h.reader),
+    channel: 'hand-over',
     opener: h.reader, answerer: h.maker, save: c.save,
     event: 'opener', material: () => textOf(c.dir, h),
     about: `${h.artifact} v${h.version} was handed to ${h.reader}.`,
@@ -198,6 +200,11 @@ function talkOf(c, talks, h, first, hold) {
       check: (task) => seatCall(c, h.reader, task) }),
     have: (who, x) => seatCall(c, who, `${about(x)}\n\nThe `
       + `ruling: ${x.answer}\n${HAVE_ASK}`) });
+  if (!PRODUCER[h.artifact]) {
+    await fileRound(c, h, talk, { record: textOf(c.dir, h, Infinity),
+      by: h.reader });
+  }
+  return talk;
 }
 
 /** Runs every waiting hand-over of the order file and saves the talks.

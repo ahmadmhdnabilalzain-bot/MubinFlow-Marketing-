@@ -9,6 +9,7 @@ import { fileHeld, rowsOff } from './held-file.mjs';
 import { SITE_DOCS } from './site-stale.mjs';
 import { failedTries, held } from './talk-ruling.mjs';
 import { wasRuled } from './talk-seats.mjs';
+import { unsettled } from './talks.mjs';
 
 const artifactOf = (t) => /^hand-over\/(.+)@\d+>/.exec(t.id)?.[1];
 
@@ -24,7 +25,9 @@ const ruledOpen = (file) => mine(readOrderFile(file)).filter((t) =>
 /** A talk released and since delivered holds nothing: its row goes. */
 function clearRows(file) {
   const order = readOrderFile(file);
-  const free = mine(order).filter((t) => !held(t)).map((t) => t.id);
+  // a row goes only when its talk is settled and acted on
+  const free = mine(order).filter((t) => !held(t) && !unsettled(t))
+    .map((t) => t.id);
   if (rowsOff(order, free)) writeOrderFile(file, order);
 }
 

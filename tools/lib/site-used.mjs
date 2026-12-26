@@ -8,7 +8,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
-import { replaced, sourceRemake, unmade } from './site-used-remake.mjs';
+import { askerSigns } from './hand-over-round.mjs';
+import { fileSource, replaced, sourceRemake, unmade }
+  from './site-used-remake.mjs';
 import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
@@ -33,6 +35,21 @@ export const sourceText = (body) => {
     text.slice(i * PART, (i + 1) * PART)}`).join('\n');
 };
 
+/** The stored document's next version, filed once. */
+async function keepVersion(w, found, artifact, version, text) {
+  const next = version + 1;
+  const had = await w.store.list(w.client, 'document', (d) =>
+    d.envelope.artifact === artifact && d.envelope.version === next);
+  if (had.records?.length) return;
+  const made = await w.store.create(w.client, 'document', { ...found,
+    body: JSON.parse(/\{[\s\S]*\}/.exec(text)[0]),
+    envelope: { ...found.envelope, version: next, reviews: [],
+      status: askerSigns(artifact) ? 'signed-off' : 'in-review' } });
+  if (!made.ok) {
+    throw new Error(`${artifact} v${next} was not stored: ${made.message}`);
+  }
+}
+
 async function sourceOf(w, at) {
   const [artifact, version] = at.split('@');
   const l = await w.store.list(w.client, 'document', (d) =>
@@ -41,7 +58,8 @@ async function sourceOf(w, at) {
   const found = l.records?.[0]?.record;
   if (!found) throw new Error(`hand-over: ${at} cannot be read`);
   return { at, artifact, version: Number(version),
-    maker: found.envelope.author, text: sourceText(found.body) };
+    maker: found.envelope.author, text: sourceText(found.body),
+    keep: (text) => keepVersion(w, found, artifact, Number(version), text) };
 }
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
@@ -243,6 +261,18 @@ export async function producerSays(ctx, artifact, agent, document,
     const { artifact: name, version } = sources[i];
     const talks = ctx.order.talks ?? [];
     const base = handOver(sources[i], agent);
+    // a ruling is against the version, whoever reads it
+    const gone = async () => {
+      const t = replaced(ctx.order.talks ?? [], said.at);
+      if (!t) return undefined;
+      const signed = await fileSource(ctx, agent, sources[i], t);
+      return hold(ctx, artifact, `${tell} may not build on ${said.at}: its `
+        + `maker gave a new version on a ruling; ${signed
+          ? 'the next run reads it' : 'it is not yet signed off'}`, agent,
+      `hand-over/${said.at}>${agent}`);
+    };
+    const stale = await gone();
+    if (stale) return stale;
     // a ruled source its maker has still to meet is taken up again
     const owed = PRODUCER[name] ? undefined : unmade(talks, base);
     const [refused] = owed ? [] : against(talks, said.at);
@@ -251,11 +281,8 @@ export async function producerSays(ctx, artifact, agent, document,
     const { words, why } = refused || !doubt
       ? { words: said.words, why: refused }
       : await talked(ctx, agent, sources[i], doubt);
-    if (replaced(ctx.order.talks ?? [], base)) {
-      return hold(ctx, artifact, `${tell} may not build on ${said.at}: its `
-        + 'maker gave a new version on a ruling, not yet signed off', agent,
-      `hand-over/${said.at}>${agent}`);
-    }
+    const now = await gone();
+    if (now) return now;
     if (why) {
       // a talk still to be ended gives the row its name, so that a release
       // of the row reopens it
