@@ -25,8 +25,9 @@ import { readZip } from "../../apps/web/src/server/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { payAndStart, signUp, world, type World }
   from "./world";
-import { allOf, STORY, yesReviewer } from
-"../../packages/marketing/tests/marketing/services/intake-chat-kit";
+import { answersOf } from "./signed-intake";
+import { yesReviewer } from
+  "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
@@ -39,9 +40,7 @@ const SAY: Record<Lang, string[]> = {
     "لافتة المحل والعلب وإنستغرام.", "تم التأكيد"] };
 const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
   servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
-// the files print the legal name in both scripts, as the client writes it
-const LEGAL = "Demo Bakery LLC / مخبز ديمو ذ.م.م";
-const FLOOR = (l: Lang) => [
+const SAID = (l: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: l === "en" ? "Custom cakes for families in Dubai"
     : "كعك مخصص للعائلات في دبي" },
@@ -52,6 +51,7 @@ const FLOOR = (l: Lang) => [
   { field: "feel", value: l === "en" ? "warm, friendly, a little playful"
     : "دافئ وودود ومرح قليلًا" },
   { field: "names", value: "Demo Bakery / مخبز ديمو" },
+  { field: "legalName", value: "Demo Bakery / مخبز ديمو" },
   { field: "usages", value: l === "en" ? "Shop sign, boxes, Instagram"
     : "لافتة المحل والعلب وإنستغرام" },
   { field: "language", value: "English and Arabic" },
@@ -64,6 +64,14 @@ const FLOOR = (l: Lang) => [
   { field: "legalName", value: LEGAL },
   ...Object.entries(OWN_ARABIC).map(([field, value]) =>
     ({ field, value }))];
+/** The whole list, the walk's own words over the stand-in's. */
+const FLOOR = (l: Lang) => {
+  const own = SAID(l);
+  return [...answersOf("logo-identity")
+    .filter((f) => !own.some((o) => o.field === f.field)), ...own];
+};
+const own = (l: Lang, field: string) =>
+  SAID(l).find((f) => f.field === field)!.value;
 const LIST = ["logo", "business cards", "email signature", "stamp"];
 
 /** The logo form: the staged intake chat, its answers kept as the
@@ -86,8 +94,9 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   expect((await chat.start({ client, order, service: "logo-identity" }))
     .ok).toBe(true);
   // the client types the Arabic lines themselves, in their first answer
-  const said = SAY[l].slice(0, 3).map((x, i) => (i ? x
-    : [x, LEGAL, ...Object.values(OWN_ARABIC)].join("\n")));
+  // the whole list is said in the message the list is recorded from
+  const said = [[SAY[l][0]!, ...Object.values(OWN_ARABIC)].join("\n"),
+    SAY[l][1]!, [...FLOOR(l).map((f) => f.value), SAY[l][2]!].join(". ")];
   for (const x of said) {
     // with their story, long enough to be one (5dv): a story line is
     // counted in the message it is answered from
@@ -138,9 +147,9 @@ const walk = (lang: Lang) => async () => {
   // 2. the logo form (name, sector, feelings, uses), signed
   const signed = await logoForm(w, client, order.id, lang);
   expect(signed.service).toBe("logo-identity");
-  expect(signed.floor["names"]!.value).toBe(FLOOR(lang)[5]!.value);
-  expect(signed.floor["feel"]!.value).toBe(FLOOR(lang)[4]!.value);
-  expect(signed.floor["usages"]!.value).toBe(FLOOR(lang)[6]!.value);
+  expect(signed.floor["names"]!.value).toBe(own(lang, "names"));
+  expect(signed.floor["feel"]!.value).toBe(own(lang, "feel"));
+  expect(signed.floor["usages"]!.value).toBe(own(lang, "usages"));
   expect(signed.sector).toBe("food-drink");
   say(`logo form signed: name "${signed.floor["names"]!.value}", sector `
     + `${signed.sector}, feelings "${signed.floor["feel"]!.value}", uses `
