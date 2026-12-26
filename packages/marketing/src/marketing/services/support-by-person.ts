@@ -11,7 +11,7 @@ import type { MarketingStore } from "../ports/store";
 import { marketingSupportQueue } from "./support-release";
 import { marketingSupportHeld } from "./support-reask";
 import {
-  marketingSupportRead, type MarketingSupportWords,
+  marketingSupportSaidBy, type MarketingSupportWords,
 } from "./support-words";
 
 type Env = { store: MarketingStore; now: () => string };
@@ -24,8 +24,9 @@ export type MarketingSupportRelease = {
   closed: (env: Env, client: string, talk: string) => Promise<boolean>;
 };
 
-/** True where nothing is left to do now. The person's own words go where
- * they are a reply in both languages, else the drafted line. */
+/** True where nothing is left to do now. The person's own reply goes, or
+ * the drafted line where they say to send it; else the matter stays held
+ * and is asked about again. */
 export async function marketingSupportByPerson(env: Env,
   e: MarketingSupportEntry, prior: readonly MarketingSupportReply[],
   t: MarketingTalk, version: number, how: MarketingSupportRelease):
@@ -46,10 +47,12 @@ export async function marketingSupportByPerson(env: Env,
   const told = await env.store.get(e.client, "owner-answer", `oa-${e.id}`);
   if (told.ok) return how.closed(env, e.client, t.id);
   if (told.code !== "not-found") return false;
-  const w = marketingSupportRead(said.words) ?? how.read(t);
+  const may = marketingSupportSaidBy(said.words);
+  const w = may === "send" ? how.read(t) : may;
   if (w === null) {
-    return marketingSupportHeld(env.store, e, t.to, env.now(),
-      "there is no reply in both languages to send");
+    return marketingSupportHeld(env.store, e, t.to, env.now(), may === null
+      ? "the answer did not say to send it; nothing is sent"
+      : "there is no reply in both languages to send");
   }
   const r = await how.record(env, e, prior, t, w);
   if (!r?.passed || !await marketingSupportQueue(env, e, r.message!,

@@ -177,29 +177,57 @@ describe("a strict folder with no job at all", () => {
         (y) => y.kind === "talk-held");
       expect(a.ok && a.records.length).toBeGreaterThan(0);
     });
-  it.each([["Send it.", "It is on the order page."],
-    ["It is in your account.\nArabic: هو في حسابك.",
-      "It is in your account."]])(
-    "goes to the client's own chat on the account manager's %j",
-    async (words, sent) => {
-      const x = await filed("delivery");
-      const store = x.r.ports.store;
-      await store.create(CLIENT, "client-file", { client: CLIENT,
-        number: "C-0007", strict: true, createdAt: NOW() } as never);
+  /** A held pass talk on a folder with no job, and its alarm answers. */
+  async function heldNoJob() {
+    const x = await filed("delivery");
+    const store = x.r.ports.store;
+    await store.create(CLIENT, "client-file", { client: CLIENT,
+      number: "C-0007", strict: true, createdAt: NOW() } as never);
+    const tick = async () => {
       await marketingAnswerSupport(x.env, writer);
       await marketingAnswerSupport(x.env, writer);
-      expect(await x.sent()).toEqual([]);
+    };
+    const open = async () => {
       const a = await store.list(CLIENT, "alarm",
-        (y) => y.kind === "talk-held");
-      const alarm = a.ok ? a.records[0]!.record : undefined;
-      const said = await marketingAnswerAlarm(store, CLIENT, "talk-held",
+        (y) => y.kind === "talk-held" && y.answer === undefined
+          && y.closedAt === undefined);
+      return a.ok ? a.records.map((y) => y.record) : [];
+    };
+    const answer = async (words: string) => {
+      const [alarm] = await open();
+      expect(await marketingAnswerAlarm(store, CLIENT, "talk-held",
         alarm!.subject, NOW(), "account-manager",
-        { kind: "action", words });
-      expect(said).toEqual({ ok: true });
-      await marketingAnswerSupport(x.env, writer);
-      await marketingAnswerSupport(x.env, writer);
-      expect(await x.sent()).toEqual([sent]);
+        { kind: "action", words })).toEqual({ ok: true });
+      await tick();
+    };
+    await tick();
+    expect(await x.sent()).toEqual([]);
+    return { ...x, answer, open, tick };
+  }
+  it.each(["Send it.", "Yes, please send the reply.", "أرسلها",
+    "It is in your account.\nArabic: هو في حسابك."])(
+    "goes to the client's own chat on the account manager's %j",
+    async (words) => {
+      const x = await heldNoJob();
+      await x.answer(words);
+      expect(await x.sent()).toEqual([words.includes("Arabic:")
+        ? "It is in your account." : "It is on the order page."]);
       const t = await talkOf(x.r, (await only(x.r, "support")).id);
       expect(t.state).toBe("confirmed");
+    });
+  it.each(["Do not send.", "Do not send it", "No.", "Hold on.",
+    "I am not sure yet.", "Send me the order first.", "Send it tomorrow?",
+    "لا ترسلها", "Do not send it.\nArabic: لا ترسلها."])(
+    "sends nothing and stays held on %j, until told to send",
+    async (words) => {
+      const x = await heldNoJob();
+      await x.answer(words);
+      await x.tick();
+      expect(await x.sent()).toEqual([]);
+      const t = await talkOf(x.r, (await only(x.r, "support")).id);
+      expect(t.state).not.toBe("confirmed");
+      expect(await x.open()).toHaveLength(1);
+      await x.answer("Send it.");
+      expect(await x.sent()).toEqual(["It is on the order page."]);
     });
 });
