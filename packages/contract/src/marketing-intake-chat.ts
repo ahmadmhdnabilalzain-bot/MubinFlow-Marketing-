@@ -184,7 +184,9 @@ export const MarketingIntakeChatState = z.strictObject({
     late: z.strictObject({ tries: z.array(Timestamp)
       .max(MARKETING_RUNAWAY_ITEMS),
     draft: z.strictObject({ en: marketingData(2000),
-      ar: marketingData(2000) }).optional() }).optional() }).optional(),
+      ar: marketingData(2000) }).optional(),
+    /** The store refused the line: told, and not asked for again. */
+    stuck: z.literal(true).optional() }).optional() }).optional(),
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),

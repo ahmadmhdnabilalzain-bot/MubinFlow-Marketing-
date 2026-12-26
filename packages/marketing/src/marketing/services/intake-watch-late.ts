@@ -17,6 +17,7 @@ import { marketingWatchLang } from "./intake-watch-lang";
 import {
   marketingSupportPassedBy, marketingSupportSay,
 } from "./support-words";
+import { marketingSupportLine } from "./support-asked";
 import { marketingHeldAlarm } from "./talks-held";
 
 const PASSER = "account-manager";
@@ -30,7 +31,7 @@ type Road = NonNullable<MarketingIntakeChatState["safeRoad"]>;
 /** True where the hand-over still waits and it is time to ask again. */
 function due(st: MarketingIntakeChatState, at: string): boolean {
   const r = st.safeRoad;
-  if (!r || r.passed || at < marketingAnswerBy(r.at)
+  if (!r || r.passed || r.late?.stuck || at < marketingAnswerBy(r.at)
     || st.turns.slice(r.turn + 1).some((x) => x.from === "client")) {
     return false;
   }
@@ -46,10 +47,28 @@ async function put(env: Env, c: Chat, road: Road, said?: string) {
       : marketingWordTurns("agent" as const, said, env.now()))] };
   const w = await env.store.replace(c.st.client, "intake-chat", st,
     c.version);
-  if (!w.ok) return marketingRefuse("store-failed", w.message);
+  if (!w.ok) return w;
   c.st = st;
   c.version = w.version;
   return marketingOk({});
+}
+
+/** A write the store would not take: told, and nothing more is bought. A
+ * chat that only moved on is read again at the next pass. */
+async function refused(env: Env, c: Chat, name: string,
+  w: { code: string; message: string }): Promise<never> {
+  if (w.code === "invalid-record") {
+    const road = c.st.safeRoad!;
+    const why = `the line for ${name} could not be kept: ${w.message}`;
+    if (!await marketingHeldAlarm(env.store, c.st.client, `${name} line`,
+      name, why.slice(0, 400), env.now())) {
+      throw new Error(`nobody was told: ${why}`);
+    }
+    const marked = await put(env, c, { ...road,
+      late: { tries: road.late?.tries ?? [], stuck: true } });
+    if (!marked.ok) throw new Error(marked.message);
+  }
+  throw new Error(w.message);
 }
 
 /** One asking that sent nothing; `drop` where the line was not passed. */
@@ -61,8 +80,8 @@ async function tried(env: Env, c: Chat, drop: boolean) {
   if (!w.ok) throw new Error(w.message);
 }
 
-async function step(env: Env, ports: MarketingWatchAfter, c: Chat):
-  Promise<boolean> {
+async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
+  name: string): Promise<boolean> {
   const lang = marketingWatchLang(c.st);
   const input = (reply: string) => ({
     ...marketingWatchInput(c.st, reply, false), ruled: WAITED });
@@ -70,12 +89,16 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat):
   if (!draft) {
     const w = await ports.write({ input: input(""), ruled: WAITED, lang,
       refused: [] });
-    if (!w) { await tried(env, c, true); return false; }
-    draft = w;
+    draft = w ? { en: marketingSupportLine(w.en),
+      ar: marketingSupportLine(w.ar) } : undefined;
+    if (!draft?.en || !draft.ar) {
+      await tried(env, c, true);
+      return false;
+    }
     const road = c.st.safeRoad!;
     const kept = await put(env, c, { ...road,
       late: { tries: road.late?.tries ?? [], draft } });
-    if (!kept.ok) throw new Error(kept.message);
+    if (!kept.ok) await refused(env, c, name, kept);
   }
   const v = await ports.watch(input(marketingSupportSay(draft)));
   if (!v.ok || v.lost || marketingEmptyWords(v.words)) {
@@ -85,7 +108,7 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat):
   const passed = marketingSupportPassedBy(draft, lang, PASSER);
   const { late: _late, ...road } = c.st.safeRoad!;
   const sent = await put(env, c, { ...road, passed }, passed[lang]);
-  if (!sent.ok) throw new Error(sent.message);
+  if (!sent.ok) await refused(env, c, name, sent);
   return true;
 }
 
@@ -103,9 +126,13 @@ export async function marketingWatchLate(env: Env,
     const c = { st, version };
     try {
       if (!told) throw new Error(`nobody was told of ${name}`);
-      if (await step(env, ports, c)) out.acted += 1;
-    } catch {
+      if (await step(env, ports, c, name)) out.acted += 1;
+    } catch (e) {
       out.failed += 1;
+      // a refused line is already told and closed to further tries
+      if (c.st.safeRoad?.late?.stuck) continue;
+      await marketingHeldAlarm(env.store, client, `${name} fault`, name,
+        `the line failed: ${String(e)}`.slice(0, 400), env.now());
       await tried(env, c, false);
     }
   }

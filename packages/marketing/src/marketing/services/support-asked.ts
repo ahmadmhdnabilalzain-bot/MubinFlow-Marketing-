@@ -4,9 +4,14 @@ import type {
   MarketingSupportAsk, MarketingSupportDrafter,
 } from "./support-answer";
 
-/** A reply on one line, every word kept (4za). */
+// marks that turn the reading order; no record takes them
+const TURNS = /[\u202a-\u202e\u2066-\u2069]/g;
+const BREAKS = /[\s\u0000-\u001f\u007f-\u009f]+/g;
+
+/** A reply on one line, every word kept (4za), and nothing in it that a
+ * record refuses: line ends and control marks become one space. */
 export const marketingSupportLine = (s: string) =>
-  s.replace(/\s+/g, " ").trim();
+  s.replace(TURNS, "").replace(BREAKS, " ").trim();
 
 export const marketingSupportSaid = (d: { en: string; ar: string }) =>
   marketingSupportLine(d.en) !== "" && marketingSupportLine(d.ar) !== "";
