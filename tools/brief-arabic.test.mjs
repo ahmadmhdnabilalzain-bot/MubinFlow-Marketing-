@@ -125,7 +125,13 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
   const seat = async ({ seat: who, system, task }) => {
     calls.push(who);
     if (who === BRIEF_ARABIC_SEAT && task.startsWith('[')) {
-      return ask([])({ seat: who, task });
+      const got = await ask([])({ seat: who, task });
+      // only on the ruling is a new text written
+      return system.includes('The ruling, which you follow') ? { text:
+        got.text.replaceAll(MARK, `${MARK}${MARK}`) } : got;
+    }
+    if (task.includes(`${MARK}${MARK}`)) {
+      return { text: '{"settled":true,"words":"I take it."}' };
     }
     if (who === briefWriter() && task.startsWith('[')) {
       if (down) throw new Error('the writer run failed');

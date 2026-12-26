@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { BRIEF_ARABIC_SEAT, briefArabic } from './lib/brief-arabic.mjs';
+import { BRIEF_ARABIC_SEAT, briefArabic, currentArabic }
+  from './lib/brief-arabic.mjs';
 import { briefWriter } from './lib/brief-arabic-talk.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 
@@ -20,7 +21,7 @@ const say = (settled, words = 'As read.') => JSON.stringify({ settled,
 
 /** `ar`'s lines for the lines `q` asks for. */
 const said = (q, ar) => JSON.stringify(JSON.parse(q.task)
-  .map((l) => ar[LINES.indexOf(l)]));
+  .map((l) => ar[LINES.indexOf(l.replace('daily!', 'daily.'))] ?? ar[0]));
 
 /** One stand-in per move; `odd` overrides a move with what it answers. */
 function seats({ ruledRoad, odd = {} }) {
@@ -59,13 +60,13 @@ function bench(stand) {
   let saves = 0;
   const write = (o) => fs.writeFileSync(file, JSON.stringify(
     { ...o, approvals: read().approvals }));
-  const run = async (dieAt = 0) => {
+  const run = async (dieAt = 0, lines = LINES) => {
     const keep = (o) => {
       write(o);
       saves += 1;
       if (saves === dieAt) throw new Error('planted: the run died');
     };
-    const r = await briefArabic(read(), LINES, 1,
+    const r = await briefArabic(read(), lines, 1,
       { ask: stand.ask, keep, file });
     if (r.order) write(r.order);
     return r;
@@ -177,4 +178,86 @@ test('a second run gives back what is filed and asks nobody', async () => {
   assert.equal(again.briefArabic.ar, GOOD.join('\n'));
   assert.equal(stand.calls.length, before);
   assert.equal(b.read().briefArabic.ar, GOOD.join('\n'));
+});
+
+const V2 = ['Open daily!', 'Next step'];
+const lax = { on: false };
+const later = async (t, b, n, lines) => {
+  let r;
+  for (let i = 0; i < n; i += 1) {
+    r = await b.run(0, lines).catch((e) => e);
+    if (r.briefArabic) return r;
+    t.mock.timers.tick(11 * 60_000);
+  }
+  return r;
+};
+const clock = (t) => t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+
+test('an open talk of old English does not hide the new', async (t) => {
+  clock(t);
+  let down = true;
+  const stand = seats({ ruledRoad: false,
+    odd: { read: () => (down ? '' : say(true)) } });
+  const b = bench(stand);
+  await later(t, b, 3, LINES);
+  down = false;
+  await later(t, b, 3, V2);
+  const asked = stand.calls.length;
+  const queued = b.read().arabicQueue.length;
+  await later(t, b, 3, V2);
+  assert.ok(currentArabic(b.read(), V2), 'the new Arabic is hidden');
+  assert.equal(stand.calls.length, asked, 'asked again');
+  assert.equal(b.read().arabicQueue.length, queued, 'queued again');
+  assert.deepEqual(b.rows(), [], 'the old row stays');
+});
+
+for (const [name, then] of [['a new English version', [V2]],
+  ['the English going back', [V2, LINES]]]) {
+  test(`refused Arabic is never filed after ${name}`, async (t) => {
+    clock(t);
+    lax.on = false;
+    const stand = seats({ ruledRoad: true, odd: {
+      maker: (q) => said(q, !lax.on && q.system.includes(
+        'The ruling, which you follow') ? GOOD : BAD),
+      read: () => say(lax.on),
+      check: (q) => JSON.stringify({ words: 'As read.',
+        settled: lax.on || !q.task.includes('سيئ') }) } });
+    const b = bench(stand);
+    await later(t, b, 12, LINES);
+    lax.on = true;
+    for (const lines of then) await later(t, b, 3, lines);
+    assert.notEqual(b.read().briefArabic?.ar, BAD.join('\n'));
+  });
+}
+
+for (const [name, draft] of [['not Arabic', JSON.stringify(LINES)],
+  ['short', '["a"]']]) {
+  test(`a first draft ${name}: one row, few translations`, async (t) => {
+    clock(t);
+    const stand = seats({ ruledRoad: false, odd: { maker: () => draft } });
+    const b = bench(stand);
+    await later(t, b, 165, LINES);
+    assert.equal(b.rows().length, 1);
+    assert.ok(stand.count('maker') <= 14, `${stand.count('maker')} paid`);
+  });
+}
+
+test('a mend that is not Arabic, taken by the writer: a row', async (t) => {
+  clock(t);
+  let n = 0;
+  const stand = seats({ ruledRoad: false, odd: {
+    maker: (q) => (n++ ? JSON.stringify(JSON.parse(q.task)) : said(q, BAD)),
+    read: (q) => say(!q.task.includes('سيئ')) } });
+  const b = bench(stand);
+  await later(t, b, 165, LINES);
+  assert.equal(b.rows().length, 1);
+});
+
+test('"stands" never files Arabic the writer refused', async (t) => {
+  clock(t);
+  const stand = seats({ ruledRoad: true,
+    odd: { rule: () => ruled('It goes as it is.', true) } });
+  const b = bench(stand);
+  await later(t, b, 165, LINES);
+  assert.notEqual(b.read().briefArabic?.ar, BAD.join('\n'));
 });

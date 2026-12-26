@@ -56,7 +56,8 @@ const briefRun = (confirmed) => {
 
 test('brief: a ruling a side does not confirm stops the draft', async () => {
   await assert.rejects(briefRun(false), /not confirmed/);
-  await briefRun(true);
+  // confirmed: still no filing of the Arabic the writer refused
+  await assert.rejects(briefRun(true), /ruled and not acted on/);
 });
 
 const siteRun = (confirmed) => {

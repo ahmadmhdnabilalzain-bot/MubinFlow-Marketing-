@@ -12,8 +12,9 @@
 import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
-import { briefTalkProblems, confirmBrief, printOf }
+import { briefTalkProblems, confirmBrief, isRefused, takeOver }
   from './brief-arabic-talk.mjs';
+import { changeRows } from './held-rows.mjs';
 
 export const BRIEF_ARABIC_SEAT = 'arabic-editor';
 export const BRIEF_ARABIC_STATUS = 'awaiting-arabic-check';
@@ -82,14 +83,6 @@ export async function translateLines(lines, deps, note = '') {
   return { ar: out };
 }
 
-/** The draft a waiting talk is about, else a new one. */
-async function draftOf(order, lines, sha, deps) {
-  const had = order.briefArabicDraft;
-  if (had?.sha === sha) return had;
-  const t = await translateLines(lines, deps);
-  return t.problems ? t : { sha, ar: t.ar, open: [] };
-}
-
 /** Files the Arabic draft of the brief `wait` on the order: queued for
  * the Arabic gate, marked awaiting the Arabic check. `lines` are the
  * English lines (from linesOfBody). `deps.keep(order)` saves the order
@@ -100,42 +93,46 @@ export async function briefArabic(order, lines, version, deps) {
   if (currentArabic(order, lines)) {
     return { order, briefArabic: order.briefArabic, already: true };
   }
-  const draft = await draftOf(order, lines, sha, deps);
-  if (draft.problems) return draft;
+  const draft = order.briefArabicDraft?.sha === sha
+    ? order.briefArabicDraft : { ar: [], open: [] };
   const check = (ar) => arabicDraftProblems(lines, ar,
     deps.names ? listOf(deps.names) : undefined);
-  const faults = check(draft.ar);
-  if (faults.length > 0) return { problems: faults };
-  const before = order.briefArabicTalk?.sha === sha
-    ? order.briefArabicTalk : {};
-  const kept = { ...structuredClone(before),
+  const had = order.briefArabicTalk?.sha === sha ? order.briefArabicTalk : {};
+  const kept = { ...structuredClone(had),
+    refused: structuredClone(order.briefArabicRefused ?? []),
     talks: structuredClone(order.talks ?? []), open: [...draft.open] };
+  const rows = { file: deps.file, order: order.jobNumber };
+  const gone = takeOver(kept.talks, sha);
+  if (deps.file) {
+    for (const id of gone) changeRows(deps.file, rows.order, id, () => null);
+  }
   const ar = [...draft.ar];
-  const marks = () => ({ sha, refused: kept.refused, made: kept.made,
-    yes: kept.yes });
-  const held = () => ({ ...order, talks: kept.talks,
-    briefArabicTalk: marks(),
+  const marks = () => ({ briefArabicRefused: kept.refused,
+    briefArabicTalk: { sha, made: kept.made, yes: kept.yes,
+      fault: kept.fault } });
+  const held = () => ({ ...order, talks: kept.talks, ...marks(),
     briefArabicDraft: { sha, ar, open: kept.open } });
+  if (gone.length) deps.keep?.(held());
   await confirmBrief({ id: sha, lines, ar, kept, ask: deps.ask,
-    seat: BRIEF_ARABIC_SEAT,
+    seat: BRIEF_ARABIC_SEAT, check, rows,
     translate: (some, note) => translateLines(some, deps, note),
-    save: () => deps.keep?.(held()),
-    rows: { file: deps.file, order: order.jobNumber } });
+    save: () => deps.keep?.(held()) });
   const mended = check(ar);
   if (mended.length > 0) return { problems: mended };
-  if (kept.refused.includes(printOf(ar))) {
+  if (isRefused(kept.refused, ar)) {
     return { problems: ['this Arabic was refused before'] };
   }
   const at = deps.now ?? new Date().toISOString();
   const rec = { status: BRIEF_ARABIC_STATUS, seat: BRIEF_ARABIC_SEAT, at,
     version, sha, ar: ar.join('\n'), gate: 'queued-held-4sm' };
-  const queue = order.arabicQueue ?? [];
+  // one entry for each English version
+  const was = order.arabicQueue ?? [];
+  const queue = was.some((q) => q.kind === 'brief-arabic' && q.sha === sha)
+    ? was : [...was, { id: `a${was.length + 1}`, kind: 'brief-arabic', sha,
+      version, at, status: 'queued' }];
   const { briefArabicDraft, ...rest } = order;
   return { order: { ...rest, talks: kept.talks, briefArabic: rec,
-    briefArabicTalk: marks(),
-    arabicQueue: [...queue, { id: `a${queue.length + 1}`,
-      kind: 'brief-arabic', version, at, status: 'queued' }] },
-  briefArabic: rec };
+    ...marks(), arabicQueue: queue }, briefArabic: rec };
 }
 
 /** The Arabic text that belongs to these English lines and whose talk

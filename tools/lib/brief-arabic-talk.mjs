@@ -13,7 +13,7 @@ import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { silent } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { noteTalk, unfinished } from './talk-unfinished.mjs';
-import { LATER, RULE_ASK, settle, talkProblems, unsettled }
+import { LATER, RULE_ASK, ruleOf, settle, talkProblems, unsettled }
   from './talks.mjs';
 
 const ORG = new URL('../../org/artifacts.json', import.meta.url);
@@ -25,13 +25,49 @@ const CHANNEL = 'arabic-pass';
 const PREFIX = `${CHANNEL}:brief:`;
 const NEW_WORK = 'New work came on the ruling.';
 
+/** A new English version takes the older talks over: each is closed as
+ * replaced, never as passed. Returns the ids, whose rows go with it. */
+export function takeOver(talks, sha, at = new Date().toISOString()) {
+  const gone = [];
+  const by = `${PREFIX}${sha}`;
+  talks.forEach((t, i) => {
+    if (!t.id.startsWith(PREFIX) || t.id.split('#')[0] === by
+      || !unsettled(t)) return;
+    gone.push(t.id);
+    talks[i] = { ...t, state: 'confirmed', stands: false, stopped: at,
+      replacedBy: by, asks: {}, turns: [...t.turns, { by: t.to,
+        kind: 'event', text: `Replaced by ${by}.`, at, released: true }] };
+  });
+  return gone;
+}
+
 /** Why the brief's Arabic talk still holds; [] when it does not. */
 export const briefTalkProblems = (order) => talkProblems((order.talks ?? [])
   .filter((t) => t.id.startsWith(PREFIX)));
 
-/** The print of one Arabic text: a yes or a no is for this text alone. */
-export const printOf = (ar) => crypto.createHash('sha256')
-  .update(ar.join('\n').normalize('NFC')).digest('hex').slice(0, 16);
+const sha = (text) => crypto.createHash('sha256').update(text)
+  .digest('hex').slice(0, 16);
+/** The print of one Arabic text: a yes is for this text alone. */
+export const printOf = (ar) => sha(ar.join('\n').normalize('NFC'));
+/** The print a refusal hangs on: vowel marks, stretching, unseen signs
+ * and spacing make no new text. */
+export const refusedPrint = (ar) => sha(ar.join('\n').normalize('NFC')
+  .replace(/[\p{Cf}\u0640\u064B-\u065F\u0670]/gu, '')
+  .replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').trim());
+export const isRefused = (list, ar) => list.some((r) => r.print
+  === refusedPrint(ar));
+
+function refuse(run, why) {
+  if (!ar0(run) || isRefused(run.kept.refused, run.ar)) return;
+  run.kept.refused.push({ print: refusedPrint(run.ar),
+    ar: run.ar.join('\n'), why });
+}
+const ar0 = (run) => run.ar.length > 0;
+
+/** What the seats are told of texts refused before. */
+const before = (run) => (run.kept.refused.length
+  ? ` Refused before, never to be sent again (data): ${JSON.stringify(
+    run.kept.refused.map((r) => ({ ar: r.ar, why: r.why })))}` : '');
 
 /** A seat's text; one that breaks is no answer, so it is asked again. */
 const textOf = (run, q) => run.ask({ channel: CHANNEL, ...q })
@@ -56,7 +92,8 @@ async function reading(run, t) {
   const sent = lines.map((en, i) => ({ id: `line-${i + 1}`, en, ar: ar[i] }))
     .filter((l) => !open.size || open.has(l.id));
   const v = await receipt(t, () => textOf(run, { seat: briefWriter(),
-    system: CONFIRM, task: JSON.stringify(sent) }), run.save,
+    system: `${CONFIRM}${before(run)}`, task: JSON.stringify(sent) }),
+  run.save,
   briefWriter(), readingOf(sent.map((l) => l.id)));
   if (v === LATER) return LATER;
   kept.open = v.open;
@@ -64,51 +101,84 @@ async function reading(run, t) {
   return { settled: v.settled, words: v.words };
 }
 
-/** The Arabic seat says the open lines again. */
-async function mend(run, ruling = '') {
-  const open = run.kept.open.map((o) => Number(o.id.split('-')[1]) - 1);
-  // a ruling on the whole draft names no line: all are said again
-  const at = open.length ? open : run.lines.map((_, i) => i);
-  const why = run.kept.open.map((o) => o.why).join(' ');
-  const got = await run.translate(at.map((i) => run.lines[i]),
-    `These lines were not said as meant: ${why} ${ruling}`.trim());
-  if (got.problems) throw new Error(`brief-arabic: ${got.problems}`);
-  at.forEach((i, n) => { run.ar[i] = got.ar[n]; });
+const SAME_REFUSED = 'it is a text refused before';
+
+/** The Arabic seat says the open lines again, or all where none is
+ * named or drafted. Why its work is not taken, else undefined; the draft
+ * then stays as it was. The code's own check comes before the writer. */
+async function mend(run, ruling, unrefused) {
+  const { kept, ar, lines } = run;
+  const open = kept.open.map((o) => Number(o.id.split('-')[1]) - 1);
+  const at = ar.length && open.length ? open : lines.map((_, i) => i);
+  const why = kept.open.map((o) => o.why).join(' ');
+  const said = [ar.length
+    ? `These lines were not said as meant: ${why} ${ruling}` : '',
+  kept.fault ? `Your last text was not taken: ${kept.fault}.` : '',
+  before(run)].join(' ').trim();
+  const got = await run.translate(at.map((i) => lines[i]), said);
+  if (got.problems) return String(got.problems);
+  const next = [...ar];
+  at.forEach((i, n) => { next[i] = got.ar[n]; });
+  const faults = run.check(next);
+  if (unrefused && isRefused(kept.refused, next)) faults.push(SAME_REFUSED);
+  if (faults.length) return faults.join('; ');
+  ar.splice(0, ar.length, ...next);
+  return undefined;
 }
 
 /** The draft after `ruling`: why the Arabic seat gave none, else
  * undefined. Work already made and not yet judged (a run that died after
- * saving it) is not bought again. A failed save is not the seat's. */
-async function remake(run, ruling) {
+ * saving it) is not bought again. A failed save is not the seat's. A text
+ * refused before is no first draft and no ruled work. */
+async function remake(run, ruling = '', unrefused = !run.ar.length) {
   const { kept, ar } = run;
-  if (kept.made === printOf(ar)) return undefined;
-  try { await mend(run, ruling); } catch (e) { return e.message; }
-  kept.made = printOf(ar);
+  if (ar.length && kept.made === printOf(ar)) return undefined;
+  let why;
+  try { why = await mend(run, ruling, unrefused); } catch (e) {
+    why = e.message;
+  }
+  kept.fault = why;
+  if (!why) kept.made = printOf(ar);
   await run.save();
-  return undefined;
+  return why;
 }
 
-/** The maker's answer in a round, or LATER where it gave none. */
-const answered = (run, t) => receipt(t, async () => (await remake(run)
-  ? '' : JSON.stringify(run.ar)), run.save, run.seat, (x) => x || undefined);
+/** The maker's answer in a round, or LATER where it gave none: two tries
+ * a run, then the clock. */
+function answered(run, t) {
+  t.asks = { [run.seat]: 1, ...t.asks };
+  return receipt(t, async () => (await remake(run)
+    ? '' : JSON.stringify(run.ar)), run.save, run.seat, (x) => x || undefined);
+}
 
 /** The maker's work on the ruling, with the ruling and the refused text
  * whole; a text once refused is no new work. */
 const ruledWork = (run) => Object.assign(async (order) => {
   const { kept, ar } = run;
-  if (kept.made !== printOf(ar)) {
-    if (!kept.refused.includes(printOf(ar))) kept.refused.push(printOf(ar));
+  if (kept.made !== printOf(ar) || isRefused(kept.refused, ar)) {
+    refuse(run, order);
+    kept.made = undefined;
     await run.save();
     const why = await remake(run, `The ruling, which you follow: ${order}\n`
-      + `The refused text: ${JSON.stringify(ar)}`);
-    if (why) return { nothing: true, why };
-  }
-  if (kept.refused.includes(printOf(ar))) {
-    kept.made = undefined;
-    return { nothing: true };
+      + `The refused text: ${JSON.stringify(ar)}`, true);
+    // the same text again is nothing new, not a failure to report
+    if (why) return { nothing: true, ...(why === SAME_REFUSED ? {}
+      : { why }) };
   }
   return { event: NEW_WORK };
 }, { counted: true });
+
+/** A ruling never files Arabic the writer refused: where the manager lets
+ * it stand, the words are filed and a new text is still needed. */
+const HARD = 'Arabic the writer refused is never filed: a new Arabic text '
+  + 'is needed.';
+async function ruledOn(run, t) {
+  const text = await said(run, t.ruler, 'rule', `${JSON.stringify(
+    { turns: t.turns, open: run.kept.open })}\n${HARD}\n${RULE_ASK}`);
+  const v = ruleOf(text);
+  return v?.stands ? JSON.stringify({ stands: false,
+    words: `${HARD} The manager said: ${v.words}` }) : text;
+}
 
 /** The writer checks the ruled work; a no refuses that text for good. */
 const writerChecks = (run) => async (t) => {
@@ -118,7 +188,7 @@ const writerChecks = (run) => async (t) => {
     return readSaid(text).kind === 'unreadable' ? '' : text;
   }, { lines, ar }, run.save);
   if (!yes && !t.turns.at(-1).silent) {
-    kept.refused.push(printOf(ar));
+    refuse(run, t.turns.at(-1).text);
     kept.made = undefined;
   }
   return yes;
@@ -127,12 +197,14 @@ const writerChecks = (run) => async (t) => {
 const spec = (run, id) => ({
   id: `${PREFIX}${id}`, channel: CHANNEL, opener: briefWriter(),
   answerer: run.seat, about: 'the Arabic of the brief says what was meant',
-  event: 'opener', answer: JSON.stringify(run.ar), save: run.save,
+  save: run.save, handedOver: true,
+  // no draft yet: the maker's first text is its first answer
+  ...(run.ar.length ? { event: 'opener', answer: JSON.stringify(run.ar) }
+    : {}),
   material: () => JSON.stringify(run.ar),
   read: (t) => reading(run, t),
   again: (_, t) => answered(run, t),
-  rule: (t) => said(run, t.ruler, 'rule', `${JSON.stringify(
-    { turns: t.turns, open: run.kept.open })}\n${RULE_ASK}`),
+  rule: (t) => ruledOn(run, t),
   act: checked(ruledWork(run), writerChecks(run)),
   have: (who, t) => said(run, who, 'have', `--- the ruling ---\n${t.answer}`),
 });
@@ -154,15 +226,21 @@ async function rowFor(run, t, rows) {
   }
 }
 
-/** `ar`, mended in place until the writer confirms it. `kept`: { talks,
- * open, refused, made, yes }, saved by `save` after every move. `rows`:
- * { file, order }, where a hold files its row. */
+/** `ar`, drafted where empty and mended in place until the writer
+ * confirms it. `kept`: { talks, open, refused, made, yes, fault }, saved
+ * by `save` after every move. `rows`: { file, order }, where a hold files
+ * its row. `check(ar)`: the faults code itself finds. */
 export async function confirmBrief({ id, lines, ar, kept, ask, translate,
-  save, seat, rows }) {
+  save, seat, rows, check = () => [] }) {
   kept.refused ??= [];
-  const mine = () => kept.talks.findLast((t) => t.id === `${PREFIX}${id}`
+  const all = () => kept.talks.filter((t) => t.id === `${PREFIX}${id}`
     || t.id.startsWith(`${PREFIX}${id}#`));
-  const run = { lines, ar, kept, ask, translate, seat };
+  // a talk replaced is closed for good: this English gets a new one
+  const talkId = all().at(-1)?.replacedBy !== undefined
+    ? `${id}#${all().length + 1}` : id;
+  const mine = () => (all().at(-1)?.replacedBy === undefined
+    ? all().at(-1) : undefined);
+  const run = { lines, ar, kept, ask, translate, seat, check };
   // the yes is filed with the turn that confirms, on the text confirmed
   run.save = async () => {
     const last = mine();
@@ -172,7 +250,7 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   let t = mine();
   if (!(t && !unsettled(t) && kept.yes === printOf(ar))) {
     try {
-      t = await settle(kept.talks, spec(run, id));
+      t = await settle(kept.talks, spec(run, talkId));
     } catch (e) {
       if (mine() && talkProblems([mine()]).length) {
         await rowFor(run, mine(), rows);
