@@ -8,6 +8,7 @@ import { TALK_FORM } from './gen-loop-talk.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { cleared } from './talk-maker.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
 
@@ -53,7 +54,8 @@ function readingOf(say, before, now) {
  * five as they now stand; a ruling against the edit that brings no new
  * one puts `before` back, which the director reads. */
 export async function takeEdit(job, before, after, file, tools) {
-  let dirs = after;
+  // taken up, the editor's latest five stand, not its first
+  let dirs = tools.latest ?? after;
   const edited = editedOf(before, after);
   if (!edited.length) return dirs;
   // only an edit both have confirmed goes on, however it was ruled
@@ -83,6 +85,18 @@ export async function takeEdit(job, before, after, file, tools) {
     ...upSeats(tools.say, RULE) }));
   return talk.acted || talk.stands !== false ? dirs : before ?? dirs;
 }
+
+/** Where the held row of a talk in `file` lies: the job's folder, or with
+ * none the file itself. */
+export const rowsAt = (file) => (file.dir ? { dir: file.dir }
+  : { on: file });
+
+/** The edit's talk of `job` still on file, finished or held. */
+export const earlierEdit = (job, file, say) => unfinished({
+  talks: file.talks, save: file.save, order: job, matter: 'concept-edit',
+  ...rowsAt(file),
+  of: (t) => t.id.startsWith(`${job}/concept-edit:`),
+  ...upSeats(say, RULE) });
 
 /** A seat's own call through `call(agent, system, task)`. */
 export const sayBy = (call) => async (agent, task) =>

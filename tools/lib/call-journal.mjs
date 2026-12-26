@@ -43,7 +43,11 @@ export function journaled(dir, scope, call) {
       return JSON.parse(fs.readFileSync(file, 'utf8'), unpack);
     }
     const answer = await call(req);
-    if (answer?.ok === false) return answer;
+    if (answer?.ok === false) {
+      // nothing was filed: the same request again takes the same place
+      if (seen.get(same) === n + 1) seen.set(same, n);
+      return answer;
+    }
     fs.mkdirSync(dir, { recursive: true });
     writeAtomic(file, JSON.stringify(answer, pack));
     return answer;

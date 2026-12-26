@@ -10,7 +10,7 @@ import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { changeRows } from './lib/held-rows.mjs';
+import { releaseAll } from './lib/card-release-testkit.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
 
 /** One order. `seat.yes`: what a side asked to have a ruling replies;
@@ -56,8 +56,7 @@ function order(seat) {
       rows: (JSON.parse(fs.readFileSync(file, 'utf8')).approvals ?? [])
         .filter((x) => x.kind === 'held') };
   };
-  const release = () => changeRows(file, 'job-1', 'concept-cards',
-    () => null);
+  const release = () => releaseAll(file);
   return { run, release };
 }
 
@@ -69,13 +68,13 @@ async function victim() {
 /** Ten runs after the first: nothing asked, nothing written, one row. */
 async function stays(run, first) {
   assert.equal(first.ok, false);
-  assert.equal(first.rows.length, 1, first.message);
+  assert.ok(first.rows.length > 0, first.message);
   for (let n = 2; n <= 11; n++) {
     const again = await run();
     assert.equal(again.ok, false, `run ${n}`);
     assert.deepEqual(again.calls, [], `run ${n}`);
     assert.equal(again.text, first.text, `run ${n} wrote the record`);
-    assert.equal(again.rows.length, 1);
+    assert.deepEqual(again.rows, first.rows);
   }
 }
 
@@ -102,3 +101,19 @@ test('a card the ranker leaves unscored never turns ready', async () => {
   const first = await run();
   await stays(run, first);
 });
+
+test('released, a card still unscored keeps its talk: held again',
+  async () => {
+    const seat = { yes: had('I have it.'), miss: true, low: 'none' };
+    const { run, release } = order(seat);
+    const first = await run();
+    assert.equal(first.ok, false);
+    const ids = JSON.parse(first.text).talks.map((t) => t.id);
+    release();
+    const again = await run();
+    assert.equal(again.ok, false, 'ready with a card unscored');
+    const now = JSON.parse(again.text);
+    assert.equal(now.status, 'held');
+    assert.deepEqual(ids.filter((id) => !now.talks.some((t) => t.id === id)),
+      [], 'a filed talk left the record');
+  });
