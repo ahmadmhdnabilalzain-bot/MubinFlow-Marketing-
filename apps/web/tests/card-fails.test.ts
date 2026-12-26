@@ -132,6 +132,15 @@ describe("a card that fails", () => {
       expect((await order(s)).state).toBe("paid");
       expect(await units(s)).toBe(1);
     }, 60_000);
+  it("drops the no-work line once the money lands", async () => {
+    const s = await setUp();
+    await s.link();
+    await declined(s, "evt_1");
+    await post("checkout.session.completed", "evt_2", { id: "cs_test_1",
+      payment_status: "paid", amount_total: 250_000, currency: "aed",
+      metadata: { client: CLIENT, order: s.order } });
+    expect((await order(s)).notices.map((n) => n.kind)).toEqual(["paid"]);
+  }, 60_000);
   it("tells the Account Manager at the third failure, once", async () => {
     const s = await setUp();
     await s.link();
