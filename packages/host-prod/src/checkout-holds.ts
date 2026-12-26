@@ -2,6 +2,7 @@
 // forward: one set of hooks for the sign-up flow, used by the host and
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
 import { marketingChatKey } from "@payroll/contract";
+import { heldReasons } from "@payroll/marketing-signup";
 import { fileMatter } from "@payroll/marketing-worker-service";
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
 import { adsFormGate } from "./ads-checkout";
@@ -72,8 +73,8 @@ const unpricedOf = (prod: ProdHost | undefined) =>
 
 /** Money taken and held: the account manager's matter, filed once. */
 const heldOf = (prod: ProdHost | undefined) =>
-  async (o: { client: string; id: string; held?: { why: string } |
-    undefined }) => {
+  async (o: Parameters<typeof heldReasons>[0]
+    & { client: string; id: string }) => {
     if (!prod) {
       console.error("payment held, no host to tell", o.client, o.id);
       return;
@@ -84,7 +85,7 @@ const heldOf = (prod: ProdHost | undefined) =>
     await records.put("senior-queue", key, { client: o.client,
       order: o.id, seat: "account-manager", kind: "payment-held",
       status: "open", at: prod.time.iso(),
-      reasons: [o.held?.why ?? "a payment is held"],
+      reasons: heldReasons(o),
       by: { kind: "system", id: "payments" } });
   };
 

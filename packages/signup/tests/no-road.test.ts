@@ -1,6 +1,6 @@
-// No road of the flow leaves money held as "order changed": every page
-// made for something else is closed with the change, and a page saved
-// with no key is never started on a new service.
+// Every page made for something else is closed with the change; money
+// that lands on one for another service all the same is held, and a
+// page saved with no key is never started on a new service.
 import { describe, expect, it } from "vitest";
 import { finishPaid } from "../src";
 import { ordered } from "./page-kit";
@@ -26,8 +26,9 @@ describe("an older page is closed by every change", () => {
     await t.paid(fresh, 300_000);
     await finishPaid(t.deps, t.client, t.id);
     const o = await t.read();
-    expect([o.held, o.state, t.started.length])
-      .toEqual([undefined, "awaiting-payment", 0]);
+    expect([o.held?.session, o.state, t.started.length])
+      .toEqual([old, "awaiting-payment", 0]);
+    expect(o.differs?.map((x) => x.session)).toEqual([fresh]);
   });
   it("a changed answer closes both", async () => {
     const { t } = await twoPages();

@@ -3,7 +3,8 @@
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
 import type { Book, Order } from "./book";
-import { atPageSum, holding, pageDiffers, type Owed } from "./held";
+import { atPageSum, holding, pageDiffers, serviceDiffers, type Owed }
+  from "./held";
 import { ensureInvoice, type Supplier } from "./invoice";
 import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -112,6 +113,10 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   if (e.kind !== "paid" || taken(o, e.session)) {
     return { ok: true, applied: false };
   }
+  // the client switched service: hold it, ask for nothing more
+  if (o.state !== "paid" && !o.held && serviceDiffers(o, e.session)) {
+    return holdOld(d, o, e);
+  }
   // the page was closed for an answer that is still owed: keep the money
   const due = o.grossFils - o.creditFils;
   if (o.state !== "paid" && !o.held && e.amount === due
@@ -131,6 +136,23 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
     : { differs: [...(now.differs ?? []), { session: e.session,
       dueFils: now.grossFils - now.creditFils, paidFils: e.amount }] });
   return { ok: true, applied: true };
+}
+
+/** Money for the service the order named before: kept, the page now open is
+ * closed, and our team hears. */
+async function holdOld(d: CallbackDeps, o: Order, e: PayEvent):
+Promise<R<{ applied: boolean }, CallbackCode>> {
+  const at = d.now().toISOString();
+  const open = o.session && o.session !== e.session
+    && (await d.pay.expire?.(o.session))?.ok ? o.session : undefined;
+  const first = await d.book.settle({ id: e.id, client: e.client,
+    order: o.id, kind: "paid", amountFils: e.amount, at }, (now) => {
+    const held = holding(now, e, at, undefined);
+    return open ? { ...held, closedPages: [...(held.closedPages ?? []),
+      open] } : held;
+  });
+  if (first) await tellHeld(d, o);
+  return { ok: true, applied: first };
 }
 
 /** Whether this page's payment is on the order already. */
