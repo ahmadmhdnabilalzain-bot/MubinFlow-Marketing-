@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T00:43Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T01:11Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,15 +32,15 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` 56 kinds: 4 still stay stuck, by report; the reader checks next
+  `----` A fresh reader found 8 kinds that go on without one; being mended
 - **2.3** The manager's approval after checking the work is the confirmation
-  `o---` Built, joining
+  `----` Work went on before both sides confirmed a ruling; being mended
 - **2.4** Talks are open, like in a real company
   `o---` The last limits are being removed, see below
 - **2.5** The old way is removed or replaced fully
   `----` All 23 agents read whole; the old lines found are being removed
 - **2.6** Proof before the merge and again on main
-  `----` Two steps by your word; last check: 35 of 46 parts pass, 11 fail
+  `----` Check of 01:09: 34 of 46 parts pass, 1 fails, 11 still running
 - **2.7** Merge 2 goes to main in two steps (your word, 26 December)
   `----` Step 1: services and loops as they are; step 2: they come back
 
@@ -158,7 +158,7 @@ is added here the moment it comes.
 - **6.22** A partial answer: it goes deeper until it is whole
   `o---` Half answer keeps payment shut in all five, by report
 - **6.23** The payment link comes only when the whole list is covered
-  `----` Chat, yes, link, start: 4 of 5 kinds in one test, by report
+  `----` Two ways to pay with a list not whole were found; being mended
 - **6.24** No concept and no other work before payment, in every service
   `----` No AI call and no work unpaid in all five, by report
 - **6.25** He pays, and the concepts start by themselves
