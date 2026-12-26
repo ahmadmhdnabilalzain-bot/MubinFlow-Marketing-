@@ -1,6 +1,7 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
+import { marketingHeldAlarm } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
@@ -94,16 +95,54 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   if (!r.ok) return { ok: false, code: r.code, message: r.message };
   if (a.kind !== "hand-over") return { ok: true };
   const svc = a.service ?? "website";
+  // "started" is written only when the order is on file
+  if (svc === "search-optimisation"
+    && !await searchStarted(ports, who, a.client)) return { ok: true };
   const s = await startOf(ports, a.client, svc);
-  // the search order is filed by a file Node loads itself: it reaches
-  // the worker service, which the bundler cannot follow (host-pg's SQL)
-  const o = svc === "search-optimisation" && who.records
-    ? await (await loadServer<typeof import("./search-start")>(
-      "search-start.ts")).startSearchFromChat(ports, who.records,
-      a.client) : null;
-  const machine = s?.machine ?? (o?.started ? "search-order" : undefined);
+  // the order is on file even where no job is opened to write it on
+  const machine = s?.machine
+    ?? (svc === "search-optimisation" ? "search-order" : undefined);
   return machine ? { ok: true, machine } : { ok: true };
 }
+
+/** Files the search order. Where none can be filed, the account manager
+ * gets one row saying why; the next hand-over tries again. */
+async function searchStarted(ports: ChatPorts, who: ChatPeople,
+  client: string): Promise<boolean> {
+  // the search order is filed by a file Node loads itself: it reaches
+  // the worker service, which the bundler cannot follow (host-pg's SQL)
+  const o = who.records ? await (await loadServer<
+    typeof import("./search-start")>("search-start.ts"))
+    .startSearchFromChat(ports, who.records, client) : null;
+  const at = await ports.clock.now();
+  if (!at.ok) throw new Error("the time could not be read");
+  const subject = `start search ${client}`.slice(0, 80);
+  if (!o?.started) {
+    const why = NOT_STARTED[o?.why ?? "no-records"] ?? o?.why ?? "";
+    if (!await marketingHeldAlarm(ports.store, client, subject,
+      "the search order", `no search order is started: ${why}`,
+      at.instant, "search")) {
+      throw new Error("no alarm could be raised on the search order");
+    }
+    return false;
+  }
+  const row = await ports.store.get(client, "alarm",
+    `talk-held/${subject}`);
+  if (row.ok && row.record.closedAt === undefined) {
+    const w = await ports.store.replace(client, "alarm",
+      { ...row.record, closedAt: at.instant }, row.version);
+    if (!w.ok) throw new Error(w.message);
+  }
+  return true;
+}
+
+/** What the account manager is told is missing. */
+const NOT_STARTED: Record<string, string> = {
+  "no-site": "the client gave no site address",
+  "no-language": "the client named no language we write (English, Arabic)",
+  "arabic-not-ready": "the client wants Arabic only, which is not ready",
+  "no-records": "this host keeps no order records",
+};
 
 /** The signed intake starts its service's order machine (5di). */
 async function startOf(ports: ChatPorts, client: string, service: string) {
