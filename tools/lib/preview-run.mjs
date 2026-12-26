@@ -55,7 +55,7 @@ const REF_WORDMARK = 'wordmark of the brand (first image; place it exactly '
 function keepBest(k, png, verdict) {
   const score = scoreOf(verdict);
   if (k.best && k.best.score >= score) return;
-  fs.copyFileSync(png, path.join(k.dir, 'best.png'));
+  writeAtomic(path.join(k.dir, 'best.png'), fs.readFileSync(png));
   k.best = { score, round: k.round, file: 'best.png' };
 }
 

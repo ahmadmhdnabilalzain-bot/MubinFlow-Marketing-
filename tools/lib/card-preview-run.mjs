@@ -231,7 +231,7 @@ async function shownRow(card, k, d, paid, mine) {
     if (take && !take.faults.length) shown = take;
   }
   const png = path.join(k.dir, 'preview.png');
-  fs.writeFileSync(png, k.shown.get(shown.file));
+  writeAtomic(png, k.shown.get(shown.file));
   recordMade(png, shown);
   const why = shown.released && !shown.faults.length && !open.length
     ? [] : against(shown);

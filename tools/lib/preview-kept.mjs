@@ -2,6 +2,7 @@
 // row of a concept with no make left, and the print a pass is kept under.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { recordMade } from './picture-record.mjs';
 import { fitting, mayBuy, pendingOf, print, releasedNote, spentRow }
   from './paid-pictures.mjs';
@@ -13,7 +14,7 @@ export const mine = (k) => fitting(k.paid, k.drawn);
 /** A filed picture as the round's own, with the record of who made it. */
 export function shown(k, entry) {
   const png = path.join(k.dir, 'preview.png');
-  fs.copyFileSync(path.join(k.dir, entry.file), png);
+  writeAtomic(png, fs.readFileSync(path.join(k.dir, entry.file)));
   recordMade(png, entry);
   return { png, prompt: entry.prompt, entry };
 }
