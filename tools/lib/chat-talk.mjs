@@ -97,6 +97,9 @@ export async function replyTalk(o) {
   if (unsettled(done)) {
     throw new LoopRefusal(talkProblems([done]).join('; '));
   }
+  // the words its reader has passed: other words are read again
+  done.passed = tagOf(text);
+  await o.book.save?.();
   return { text, talk: done.id };
 }
 
@@ -137,12 +140,13 @@ export async function coverOlder(talk, ids = [], name, bookOf) {
   for (const id of ids.filter((x) => x !== name)) {
     const book = bookOf(id);
     await alone(book, async () => {
-      const last = book.talks.at(-1);
-      if (!last || !unsettled(last)) return;
-      const o = { ...talk(), book, covers: ids,
-        points: book.draft.read()?.points ?? [{ what: last.question }] };
+      const last = replyTalkOf(book);
+      const o = { ...talk(), book, covers: ids };
+      if (!last || last.sent) return;
+      if (!unsettled(last) && last.passed === tagOf(o.reply)) return;
+      o.points = book.draft.read()?.points ?? [{ what: last.question }];
       const said = last.turns.findLast((t) => t.kind === 'answer')?.text;
-      if (said !== o.reply) {
+      if (unsettled(last) && said !== o.reply) {
         last.turns.push({ by: last.to, kind: 'answer', text: o.reply,
           at: new Date().toISOString() });
         await book.save?.();
@@ -164,6 +168,14 @@ export function stillHeld(book) {
 
 /** The latest talk on the reply's own points, not the answered check. */
 export const replyTalkOf = (book) => book.talks.findLast((t) => !t.covers);
+
+/** The reader of the reply's points reads words it has not passed. */
+export async function rereadTalk(o, points) {
+  const last = replyTalkOf(o.book);
+  if (!last || last.passed === tagOf(o.reply)) return undefined;
+  return replyTalk({ ...o, words: 'The reply changed after you passed it.',
+    points: points.length ? points : [{ what: last.question }] });
+}
 
 /** A talk still unconfirmed on this reply, from an earlier run, holds it
  * where this run's review asked nothing: the checker reads the new words

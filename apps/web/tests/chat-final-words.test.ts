@@ -53,3 +53,56 @@ it("the words checked are the words sent", async () => {
   await turn([a, b], ["What is the price?", "Do you work Sundays?"]);
   expect(checked.at(-1)).toBe(sent.at(-1));
 });
+
+/** Two messages; the check of each finds one left out `misses` times. */
+async function mended(misses: number) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "final-"));
+  let made = 0, left = misses;
+  const read = { points: [] as string[], each: [] as string[] };
+  const sent: string[] = [];
+  const ask = async (a: { system?: string; task: string }) => {
+    const all = `${a.system}${a.task}`;
+    const say = (o: object) => ({ costUsd: 0, text: JSON.stringify(o) });
+    if (String(a.system).includes('"answered"')) {
+      read.each.push(a.task.split("--- the reply ---\n")[1]!);
+      const ids = [...a.task.matchAll(/^(\S+\/m\d): /gm)].map((m) => m[1]!);
+      const ok = left-- <= 0;
+      return say({ words: ok ? "All answered." : "Sunday is left out.",
+        answered: Object.fromEntries(ids.map((i) => [i, ok])) });
+    }
+    if (all.includes('"settled"')) {
+      read.points.push(a.task.split("--- the reply now ---\n")[1]!);
+      return say({ settled: true, words: "OK to send." });
+    }
+    return say({ adjustments: made === 1
+      ? [{ what: "shorter", where: "all", rule: "support/bar" }] : [],
+    checked: [...a.task.matchAll(/^## segment (\S+)$/gm)]
+      .map((m) => ({ segment: m[1], reason: "read" })) });
+  };
+  const session = chatSession({ run: async (r: {
+    first?: string; emit(e: unknown): void }) => {
+    made += 1;
+    r.emit({ kind: "message", text: `words ${made}` });
+    return { reason: "finished", turns: 1, costMicros: 0, usage: {} };
+  } }, { ask, config: config(false), services: ["support"] });
+  const ids = ["demo/website/m1", "demo/website/m2"];
+  const texts = ["What is the price?", "Do you work Sundays?"];
+  await inTurn({ signal: new AbortController().signal, beat: () => {},
+    message: ids[1]!, messages: ids, texts }, () => withUsage(
+    { job: "INT-intake-demo", dir }, () => session.run({ first: "both",
+      emit: (e: { text: string }) => sent.push(e.text) })))
+    .catch(() => {});
+  const held = path.join(dir, "held.json");
+  return { read, sent, rows: fs.existsSync(held)
+    ? (JSON.parse(fs.readFileSync(held, "utf8")) as unknown[]).length : 0 };
+}
+
+it("after a mend, every check reads the new words", async () => {
+  const x = await mended(1);
+  expect(x.sent).toHaveLength(1);
+  expect(x.read.points.at(-1)).toBe(x.sent[0]);
+  expect(x.read.each.at(-1)).toBe(x.sent[0]);
+  // unchanged words are not read twice by the same check
+  expect(new Set(x.read.points).size).toBe(x.read.points.length);
+  expect(new Set(x.read.each).size).toBe(x.read.each.length);
+});
