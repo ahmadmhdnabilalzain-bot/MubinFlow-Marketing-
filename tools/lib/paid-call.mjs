@@ -55,9 +55,9 @@ export function releasePaid(matter, dir = paidJobsDir()) {
 }
 
 /** When the host's clock is next due, `since` the first time. */
-function clock(rec) {
-  const since = rec.since ?? new Date().toISOString();
-  const passed = (Date.now() - Date.parse(since)) / 60_000;
+function clock(rec, now = Date.now()) {
+  const since = rec.since ?? new Date(now).toISOString();
+  const passed = (now - Date.parse(since)) / 60_000;
   let n = 0;
   while (dueAfter(n) <= passed) n += 1;
   return { since, nextAt: new Date(Date.parse(since)
@@ -72,8 +72,10 @@ const refusal = (state, why) => ({ state, why,
 const OUTCOME = {
   // surely never left: no try, nothing bought, tried again by the clock
   unsent(x, got, rec) {
-    x.open.put({ failed: x.failed, ...clock(rec) });
-    holdRow(x.matter, `not sent, it is tried again: ${got.why}`);
+    x.open.put({ failed: x.failed, ...clock(rec, x.now()) });
+    const why = got.no?.code === 'not-connected'
+      ? `the key or the account was refused: ${got.why}` : got.why;
+    holdRow(x.matter, `not sent, it is tried again: ${why}`);
     return got;
   },
   // the provider will not take this request: held at once, in its words
@@ -99,7 +101,7 @@ const OUTCOME = {
   // at the provider and not here yet: asked again, told from the third
   waiting(x, got, rec) {
     const looks = (rec.looks ?? 0) + 1;
-    const at = clock(rec);
+    const at = clock(rec, x.now());
     x.open.put({ job: x.job, failed: x.failed, looks, ...at,
       keepMs: PAID_KEEP_MS });
     if (looks >= ROW_FROM) {
@@ -161,7 +163,9 @@ async function sendOnce(x, rec) {
     if (bad) return OUTCOME.lost(x, { why: bad });
     return arrived(x, { state: 'done', files: sent.done }, {});
   }
-  x.open.put({ job: sent.job, failed: x.failed, keepMs: PAID_KEEP_MS });
+  // sent: the host's sweep looks at it from ten minutes on
+  x.open.put({ job: sent.job, failed: x.failed, ...clock({}, x.now()),
+    keepMs: PAID_KEEP_MS });
   return looked(x, sent.job, {});
 }
 
@@ -179,8 +183,14 @@ async function ordered(x) {
     return { state: 'done', files: kept, units: rec.units, job: rec.job };
   }
   if (rec.job) {
+    // the sweep looks when due, and never sends
+    if (x.due && x.now() < Date.parse(rec.nextAt)) {
+      return { state: 'working' };
+    }
     const got = await looked(x, rec.job, rec);
-    if (got.state !== 'failed' || x.failed >= MOST_FAILED) return got;
+    if (got.state !== 'failed' || x.failed >= MOST_FAILED || x.due) {
+      return got;
+    }
   } else if (rec.unknown) {
     return OUTCOME.lost(x, {});
   } else if (rec.refused) {
@@ -202,12 +212,14 @@ async function ordered(x) {
 /** `ordered`, under the lock of `key` in `jobs` (none: nothing is kept).
  * `record` of the answer is what its caller lets go of once it has filed
  * what it made. */
-export async function paidCall({ jobs, key, ...x }) {
+export async function paidCall({ jobs, key, now = Date.now, ...x }) {
   const open = claim(jobs, key);
   if (open.busy) return { state: 'busy' };
   try {
     const record = jobs ? `${jobs}/${key}` : '';
-    const got = await ordered({ ...x, open, record,
+    // every record says whose it is and how to look: the sweep needs both
+    const put = (next) => open.put({ home: home(), how: x.how, ...next });
+    const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}` });
     return { ...got, record };
   } finally {

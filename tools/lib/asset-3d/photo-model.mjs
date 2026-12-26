@@ -7,7 +7,7 @@
 import { paidJobsDir } from '../paid-jobs.mjs';
 import { badBytes } from '../paid-bytes.mjs';
 import { marked } from '../paid-mark.mjs';
-import { queuedOnce } from '../paid-queue-door.mjs';
+import { queuedOnce, resultOf } from '../paid-queue-door.mjs';
 import { gatedFetch, withUsage, usageContext } from "../../lib/usage.mjs";
 import { generateWith } from "../gen-loop-ports.mjs";
 import { guidelinesOf } from "../plan-guidelines.mjs";
@@ -47,7 +47,8 @@ export async function falCall(model, input, { every = 4000,
       const st = await json(await fetchFn(sub.status_url),
         `${model} status`);
       if (st.status === 'COMPLETED') {
-        return json(await fetchFn(sub.response_url), `${model} result`);
+        return resultOf(await fetchFn(sub.response_url),
+          (res) => json(res, `${model} result`));
       }
       if (st.status === 'FAILED') {
         throw Object.assign(new Error(`${model} failed`), { failed: true });

@@ -42,6 +42,7 @@ import { paymentsStep } from "./runner-payments";
 import { renewalStep } from "./runner-renewal";
 import { gateTalksStep } from "./gate-talks-step";
 import { siteBarStep, type BarPorts } from "./site-bar-step";
+import { sweepPaid } from "../../../tools/lib/paid-sweep.mjs";
 
 const MIN = 60_000;
 
@@ -287,6 +288,10 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     { id: "backup-sweep", everyMs: 60 * MIN, run: async () =>
       hostBackupStore(h, process.env,
         h.config.database.secretsKeyEnv)?.sweep() },
+    // what was bought and never came back is looked at when due (reads
+    // only) and collected; it never buys (tools/lib/paid-sweep.mjs)
+    { id: "paid-sweep", everyMs: MIN, run: () =>
+      sweepPaid({ now: h.time.ms }) },
     { id: "service-watch", everyMs: 5 * MIN, run: () =>
       watchService(pgRecords(h.db, h.time.iso), h.time.iso()) },
     { id: "notify-watch", everyMs: 5 * MIN, run: async () => {

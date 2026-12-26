@@ -4,6 +4,20 @@ import { paidCall } from './paid-call.mjs';
 import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
   from './paid-jobs.mjs';
 
+/** Whether the answer to a result read ends the job: the provider's no,
+ * not our key, a job not there just now, or too many at once. */
+export const ended = (res) => res.status >= 400 && res.status < 500
+  && ![401, 403, 404, 429].includes(res.status);
+
+/** `read(res)`, marked `failed` where the provider ended the job. */
+export async function resultOf(res, read) {
+  try {
+    return await read(res);
+  } catch (e) {
+    throw ended(res) ? Object.assign(e, { failed: true }) : e;
+  }
+}
+
 /** Sends; says what a send with no job id came to. */
 async function submit({ send, read, job }) {
   let res;
@@ -33,6 +47,7 @@ export async function queuedOnce(door) {
   const { jobs, url, body } = door;
   const key = jobs ? jobKey('door', scope(), url, body) : '';
   const got = await paidCall({ jobs, key, kind: 'json',
+    how: { by: 'json', kind: 'json' },
     send: () => submit(door),
     look: async (job) => {
       try {

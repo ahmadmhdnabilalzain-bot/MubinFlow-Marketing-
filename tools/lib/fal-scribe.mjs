@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { paidJobsDir } from './paid-jobs.mjs';
 import { marked } from './paid-mark.mjs';
-import { queuedOnce } from './paid-queue-door.mjs';
+import { queuedOnce, resultOf } from './paid-queue-door.mjs';
 import { gatedFetch } from './usage.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -117,7 +117,8 @@ export async function scribeRun(bytes, opts = {}) {
         + `ms (request ${q.request_id})`);
       await sleep(POLL_MS);
     }
-    return json(await send(q.response_url, { headers: AUTH }), 'response');
+    return resultOf(await send(q.response_url, { headers: AUTH }),
+      (res) => json(res, 'response'));
   };
   const got = await queuedOnce({ jobs, url: BASE, body, wait,
     send: () => marked(send)(BASE, { method: 'POST', headers: AUTH, body }),

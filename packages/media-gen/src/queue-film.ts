@@ -88,6 +88,8 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
     s.submitUrl, s.body) : "";
   const auth = { authorization: `Key ${c.key}` };
   const got = await paidCall({ jobs: c.jobs, key, kind: kindOf(s.noun),
+    how: { by: "queue", kind: kindOf(s.noun), noun: s.noun ?? "film",
+      endpoint: new URL(s.submitUrl).pathname.slice(1), client: c.client },
     send: () => submit(c, s, name, join, auth),
     look: (job: PaidJob) => look(c, s, name, auth, job, join) });
   if (got.state === "busy") {
@@ -207,13 +209,14 @@ Promise<{ ok: true; got: Queued } | Failure> {
     ...(got.units ? { units: got.units } : {}) } };
 }
 
-async function look(c: CallContext, s: QueueSpec, name: string,
-  h: Record<string, string>, a: Addr, join?: QueueJoin): Promise<Look> {
+export async function look(c: CallContext, s: QueueSpec, name: string,
+  h: Record<string, string>, a: Addr, join?: QueueJoin,
+  o: { once?: boolean } = {}): Promise<Look> {
   if (![a.status, a.result, a.cancel].every((u) => onHost(u, s.hosts))) {
     return lost(a, `${name}: ${a.id} is not at the provider's address; `
       + "it is not looked up");
   }
-  const tries = Math.ceil(c.timeoutMs / s.pollMs);
+  const tries = o.once ? 1 : Math.ceil(c.timeoutMs / s.pollMs);
   const pending = `${name}: accepted as ${a.id}, charge not known`;
   for (let i = 0; i < tries; i++) {
     if (join?.settled?.(a.id)) {
@@ -240,6 +243,8 @@ async function look(c: CallContext, s: QueueSpec, name: string,
     }
     await c.sleep(s.pollMs);
   }
+  // one look of the host's sweep leaves the job running
+  if (o.once) return working(a, `${pending}: not finished`);
   try { await c.http({ method: s.cancelMethod ?? "PUT", url: a.cancel,
     headers: h }); }
   catch { /* the cancel is best effort */ }

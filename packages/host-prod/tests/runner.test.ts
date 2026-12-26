@@ -86,7 +86,7 @@ describe("three days of the clock's work, by two runners", () => {
         "lessons-export", "site-bar", "delivery", "mail-outbox",
         "commerce-release",
         "renewal-notice", "payments", "gate-talks", "backup-sweep",
-        "service-watch",
+        "paid-sweep", "service-watch",
         "notify-watch"]);
       let liveAt = 0;
       for (let hour = 0; hour < 75; hour++) {
