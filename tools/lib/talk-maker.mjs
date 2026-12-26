@@ -3,7 +3,9 @@
 // never held from it, and the one who asked then takes them or does not.
 import { askerCheck, TalkHeld } from './talk-seat.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { HAVE_ASK, haveOf, talkProblems, unsettled } from './talks.mjs';
+import { markOf } from './really-changed.mjs';
+import { HAVE_ASK, haveOf, LATER, talkProblems, unsettled }
+  from './talks.mjs';
 
 const RULED = 'Do what the manager ruled and give the new work as your '
   + 'words; answer confirmed false if you will not.';
@@ -34,6 +36,39 @@ export function newWords(talks, id, first, ask, check, save) {
       { work: h.words }, save)) return undefined;
     made = h.words;
     return made;
+  }, { free: true });
+}
+
+// what was ruled on, filed with a try that changed nothing, so that a
+// later run compares with it and not with what it finds
+const MARK = /\[work ([0-9a-f]{16})\]$/;
+const markedOn = (t) => t.turns
+  .slice(t.turns.findLastIndex((x) => x.kind === 'ruling') + 1)
+  .map((x) => MARK.exec(x.text ?? '')?.[1]).find(Boolean);
+const short = async (work) => markOf(await work()).slice(0, 16);
+
+/** An act met only by a real change the one who asked then takes.
+ * `work()`: the file or record the talk is about; `make(order, t)`: the
+ * maker's turn, giving its words or LATER; `check(task, t)`: the asker. */
+export function realWork(work, make, check, save) {
+  let passed = 0;
+  return onNewWork(() => passed, async (order, t) => {
+    const ruled = markedOn(t) ?? await short(work);
+    const stays = (why) => new Error(`${why} [work ${ruled}]`);
+    let words;
+    try {
+      words = await make(order, t);
+    } catch (e) {
+      throw stays(e.message);
+    }
+    if (words === LATER) return LATER;
+    if (await short(work) === ruled) {
+      throw stays(`${t.to} changed nothing of what was ruled on`);
+    }
+    const yes = await askerCheck(t, (task) => check(task, t),
+      { work: await work() }, save);
+    if (yes) passed += 1;
+    return yes ? words : undefined;
   }, { free: true });
 }
 
