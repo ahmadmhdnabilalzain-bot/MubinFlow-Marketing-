@@ -8,22 +8,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { appLine } from "../../lib/app-lines";
 import { isOwnerSeat } from "../owner/access";
 import type { Seat } from "../seat";
 
 export type OwnerOrder = { order: string; client: string;
-  next: "sign-brief" | "confirm-readback" | "readback-pending" | "none";
+  next: "sign-brief" | "none";
   brief: { version: number; since: string;
     changes: { n: number; said: string }[]; open: string[];
-    text: string; ar: { status: string; text: string } | null } | null;
-  readBack: { status: string; lang: "en" | "ar"; en: string;
-    ar: string } | null };
+    text: string; ar: { status: string; text: string } | null } | null };
 type Out<T> = { ok: true; value: T } | { ok: false; code: string;
   message: string };
 type Tools = {
   ownerView(file: string): OwnerOrder;
-  ownerSign(file: string, step: "brief" | "readback",
-    who: { typed: string; by: string }):
+  maySign(order: unknown, client: string | null): boolean;
+  ownerSign(file: string,
+    who: { typed: string; by: string; client: string | null }):
     Promise<{ ok: boolean; lines: string[] }>;
 };
 
@@ -46,12 +46,20 @@ export function orderFiles(): string[] {
   return [own, ...kids].filter((f) => fs.existsSync(f));
 }
 
-/** The owner's orders: those that wait for a word first. */
+const orderAt = (file: string) =>
+  JSON.parse(fs.readFileSync(file, "utf8")) as object;
+
+/** The sentence for an order that is a client's own. */
+const notYours = () => no("not-yours",
+  appLine("app-setup", "orderNotOurs", "en"));
+
+/** The owner's orders, our own alone: those that wait for a word first. */
 export async function ownerOrders(seat: Seat):
 Promise<Out<OwnerOrder[]>> {
   if (!isOwnerSeat(seat)) return no("not-found", "there is nothing here");
   const t = await load();
-  const all = orderFiles().map((f) => t.ownerView(f));
+  const all = orderFiles().filter((f) => t.maySign(orderAt(f), null))
+    .map((f) => t.ownerView(f));
   const rank = (o: OwnerOrder) => o.next === "none" ? 1 : 0;
   return { ok: true, value: all.sort((a, b) => rank(a) - rank(b)) };
 }
@@ -70,18 +78,28 @@ Promise<Out<OwnerOrder>> {
   if (!isOwnerSeat(seat)) return no("not-found", "there is nothing here");
   const f = fileOf(id);
   if (!f) return no("not-found", "there is no such order");
-  return { ok: true, value: (await load()).ownerView(f) };
+  const t = await load();
+  if (!t.maySign(orderAt(f), null)) return notYours();
+  return { ok: true, value: t.ownerView(f) };
 }
 
-/** The owner's typed word on one step. */
+/** The typed word on the brief: the owner's on our own order, or the
+ * order's own client's from their seat. */
 export async function signOrder(seat: Seat, id: string,
-  step: "brief" | "readback", word: string): Promise<Out<true>> {
-  if (!isOwnerSeat(seat)) return no("not-found", "there is nothing here");
+  word: string): Promise<Out<true>> {
   const f = fileOf(id);
+  const theirs = f !== undefined && seat.client !== null
+    && seat.client === (orderAt(f) as { client?: string }).client;
+  if (!theirs && !isOwnerSeat(seat)) {
+    return no("not-found", "there is nothing here");
+  }
   if (!f) return no("not-found", "there is no such order");
+  const t = await load();
+  const client = theirs ? seat.client : null;
+  if (!t.maySign(orderAt(f), client)) return notYours();
   if (word.trim() === "") return no("wrong-word", "type the word");
-  const r = await (await load()).ownerSign(f, step,
-    { typed: word, by: seat.signer.name });
+  const r = await t.ownerSign(f,
+    { typed: word, by: seat.signer.name, client });
   if (r.ok) return { ok: true, value: true };
   const why = r.lines.join(" ");
   return no(/confirming word/i.test(why) ? "wrong-word" : "not-ready",

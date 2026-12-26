@@ -11,6 +11,7 @@ import { approveSiteDocs, askDocChange, siteDocsView }
   from './lib/site-client.mjs';
 
 const by = 'Sara';
+const client = 'demo-bakery'; // the signed-in seat's id
 const shownOf = (view) => Object.fromEntries(view.docs
   .map((d) => [d.artifact, d.token]));
 const statusOf = async (file, artifact) => {
@@ -45,7 +46,7 @@ test('a version changed since the page was opened is refused', async () => {
   const doc = JSON.parse(fs.readFileSync(order.awaiting[2].doc, 'utf8'));
   doc.body.pages[0].english += ' More.';
   fs.writeFileSync(order.awaiting[2].doc, JSON.stringify(doc));
-  const r = await approveSiteDocs(file, { typed: WORD, by, shown });
+  const r = await approveSiteDocs(file, { typed: WORD, by, client, shown });
   assert.deepEqual(r, { ok: false, code: 'changed' });
   assert.deepEqual(orderOf(file).signed, ['measurement-plan']);
 });
@@ -53,7 +54,7 @@ test('a version changed since the page was opened is refused', async () => {
 test('one word approves the three; a double press records once',
   async () => {
     const { file } = await approvalOrder();
-    const act = { typed: WORD, by, shown: shownOf(siteDocsView(file)) };
+    const act = { typed: WORD, by, client, shown: shownOf(siteDocsView(file)) };
     const [a, b] = await Promise.all([approveSiteDocs(file, act),
       approveSiteDocs(file, act)]);
     assert.deepEqual([a.ok, b.ok], [true, true]);
@@ -85,7 +86,7 @@ test('a change sends back that one document, with the note', async () => {
   const v = siteDocsView(file);
   assert.equal(v.canApprove, false);
   assert.equal(v.docs[2].state, 'change-asked');
-  const r = await approveSiteDocs(file, { typed: WORD, by,
+  const r = await approveSiteDocs(file, { typed: WORD, by, client,
     shown: shownOf(v) });
   assert.deepEqual(r, { ok: false, code: 'not-ready' });
 });

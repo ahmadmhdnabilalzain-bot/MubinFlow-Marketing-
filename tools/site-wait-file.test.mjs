@@ -9,6 +9,7 @@ import { approvalOrder, WORD }
 import { spawnSync } from 'node:child_process';
 import { siteDocsView } from './lib/site-client.mjs';
 import { waitFile } from './lib/wait-file.mjs';
+import { ownSeat } from './lib/own-seat-testkit.mjs';
 
 const snapshot = (dir) => fs.readdirSync(dir).sort()
   .map((n) => fs.readFileSync(path.join(dir, n), 'utf8'));
@@ -37,7 +38,8 @@ test('an approval on a copy writes the copy alone', async () => {
     const before = snapshot(real);
     const r = spawnSync(process.execPath, ['--import', 'tsx',
       'tools/visual-flow.mjs', 'signoff', file, 'website-documents',
-      '--typed', WORD, '--by', 'Sara'], { encoding: 'utf8' });
+      '--typed', WORD, '--by', 'Sara',
+      '--client', ownSeat(file).client], { encoding: 'utf8' });
     assert.match(r.stdout, /SIGNED website-copy/, r.stdout + r.stderr);
     assert.deepEqual(snapshot(real), before);
     const own = path.join(path.dirname(file), 'docs', 'website-copy.json');

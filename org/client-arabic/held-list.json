@@ -170,6 +170,7 @@
   "app-setup.afterPayment",
   "app-setup.days-hint",
   "app-setup.days-label",
+  "app-setup.orderNotOurs",
   "app-setup.period-fixed",
   "app-setup.start-label",
   "app-start-ads.accountMinimum",

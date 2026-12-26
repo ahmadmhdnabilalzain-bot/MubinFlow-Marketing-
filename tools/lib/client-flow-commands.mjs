@@ -11,7 +11,7 @@ import {
   answerQuestion, fileQuestion, openQuestions, questionsOf, remindDue,
 } from './client-questions.mjs';
 import { questionsFromRead } from './client-questions-read.mjs';
-import { confirmReadBack, readBack } from './read-back.mjs';
+import { readBack } from './read-back.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 import { modelOfAgent }
   from './seat-model.mjs';
@@ -136,7 +136,6 @@ export function clientCommand(cmd, file, opts, deps) {
     answer: () => answerCmd(file, order, opts, deps),
     remind: () => remindCmd(file, order, opts, deps),
     readback: () => readBackCmd(file, order, opts, deps),
-    'readback-confirm': () => confirmCmd(file, order, opts, deps),
     'brief-arabic': () => briefArabicCmd(file, order, opts, deps),
     questions: () => listCmd(order) };
   return table[cmd]();
@@ -207,17 +206,4 @@ async function briefArabicCmd(file, order, opts, deps) {
   'the Arabic draft of the brief is filed, awaiting the Arabic check');
   deps.write(file, r.order);
   say('BRIEF-ARABIC drafted: awaiting-arabic-check (the gate is held)');
-}
-
-async function confirmCmd(file, order, opts, deps) {
-  const { confirmWordOf } = await import('./make-util.mjs');
-  const isWord = deps.isWord ?? await confirmWordOf(order);
-  const r = confirmReadBack(order, opts.typed, opts.by, isWord);
-  if (r.problems) return refuse(r.problems);
-  await (deps.log ?? hostLog)(file, r.order, { kind: 'client',
-    id: r.order.readBack.confirmedBy }, 'read-back-confirmed',
-  'read-back-confirmed', 'the client confirmed the read-back page in '
-  + r.order.readBack.confirmedIn);
-  deps.write(file, r.order);
-  say(`CONFIRMED read-back in ${r.order.readBack.confirmedIn}`);
 }

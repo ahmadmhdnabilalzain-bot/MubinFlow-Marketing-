@@ -119,7 +119,7 @@ const flow = async (args) => {
 
 /** `shown` is the token of each document on the page the client saw. A
  * second press after the first finds them signed: done, not twice. */
-export function approveSiteDocs(file, { typed, by, shown }) {
+export function approveSiteDocs(file, { typed, by, client, shown }) {
   return serial(async () => {
     const long = overName(by) ?? overName(typed, 'the word typed');
     if (long) return { ...no('too-long'), message: long };
@@ -132,7 +132,8 @@ export function approveSiteDocs(file, { typed, by, shown }) {
     const versions = v.docs.filter((d) => d.state === 'waiting')
       .map((d) => `${d.artifact}=${d.version}`).join(',');
     return flow(['signoff', file, SITE_APPROVAL, '--typed', String(typed),
-      '--by', String(by), '--versions', versions]);
+      '--by', String(by), '--versions', versions,
+      ...(client ? ['--client', String(client)] : [])]);
   });
 }
 
