@@ -111,8 +111,10 @@ export function paidOnce(d, dir, id = 'film') {
         [id, name, args.shot ?? '', args.model ?? ''])));
       const slot = `${name} ${args.shot ?? ''}`.trim();
       if (ask.refused) {
-        holdRow(`paid:${id} ${slot}`, `${slot}: ${ask.refused}`,
-          { dir, job: d.job ?? id });
+        if (!ask.told) {
+          holdRow(`paid:${id} ${slot}`, `${slot}: ${ask.refused}`,
+            { dir, job: d.job ?? id });
+        }
         throw Object.assign(new Error(`${name}${args.shot
           ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
       }

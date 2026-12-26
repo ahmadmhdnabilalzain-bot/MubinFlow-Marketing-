@@ -56,14 +56,20 @@ const whyOf = (at) => fs.readdirSync(at).map((f) => {
   return text.startsWith('{"why"') ? JSON.parse(text).why : null;
 }).find(Boolean);
 
+const toldOf = (at) => fs.readdirSync(at).some((f) => fs
+  .readFileSync(path.join(at, f), 'utf8').includes('"told":true'));
+
 /** Counts one send of `key`. Returns why it is refused, or the ways to
  * close it: `done` (answered), `failed(why)`, `unsent` (nothing went). */
 export function asking(dir, key) {
   const at = path.join(dir, 'asks', key);
   carry(at);
   const f = take(at);
-  if (!f) return { refused: `it was asked twice and failed twice (${
-    whyOf(at) ?? 'no answer was kept'}): held, and no more is asked` };
+  if (!f) {
+    return { told: toldOf(at), refused: `it was asked twice and failed `
+      + `twice (${whyOf(at) ?? 'no answer was kept'}): held, and no more `
+      + 'is asked' };
+  }
   const unsent = () => fs.rmSync(f, { force: true });
   return {
     done: () => fs.rmSync(at, { recursive: true, force: true }),
@@ -71,8 +77,10 @@ export function asking(dir, key) {
     failed: (why) => {
       if (why instanceof UsageRefusal) return unsent();
       fs.mkdirSync(at, { recursive: true });
-      return fs.writeFileSync(f,
-        JSON.stringify({ why: String(why?.message ?? why) }));
+      // `told`: the state that failed it has filed its row already
+      const told = ['failed', 'exhausted'].includes(why?.state);
+      return fs.writeFileSync(f, JSON.stringify(
+        { why: String(why?.message ?? why), ...(told && { told }) }));
     },
     unsent,
   };

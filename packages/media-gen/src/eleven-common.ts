@@ -7,6 +7,7 @@
 import { inProgress, jobKey, letGo, scope }
   from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
+import { marked } from "../../../tools/lib/paid-mark.mjs";
 import { clearAsk, limited } from "./ask-limit";
 import {
   noPlan, errorWords, keyRefused, providerWords, notSent, unknownCharge,
@@ -25,15 +26,19 @@ Promise<{ ok: true; bytes: Uint8Array; record?: string } | Failure> {
     body };
   const key = c.jobs ? jobKey("eleven", scope(c.client), c.work ?? "",
     path, body) : "";
+  let held = false;
   const got = await paidCall({ jobs: c.jobs, key, kind: "sound",
     look: async () => ({ state: "unknown" }),
     send: async () => {
       const r = await limited(ask, () => audioOf(c, path, body),
-        (why): Failure => ({ ok: false, code: "render-refused",
-          message: `elevenlabs: ${why}` }));
+        (why): Failure => {
+          held = true;
+          return { ok: false, code: "render-refused",
+            message: `elevenlabs: ${why}` };
+        });
       if (r.ok) return { done: [r.bytes] };
-      return { state: r.chargeUnknown ? "lost" : "refused", why: r.message,
-        no: r };
+      return { state: r.chargeUnknown ? "lost" : held ? "exhausted"
+        : "refused", why: r.message, no: r };
     } });
   if (got.state === "busy") {
     return providerWords(inProgress("elevenlabs: this work"));
@@ -55,7 +60,8 @@ async function audioOf(c: CallContext, path: string, body: object):
 Promise<{ ok: true; bytes: Uint8Array } | Failure> {
   let res;
   try {
-    res = await c.http({ method: "POST", url: `${ELEVEN_BASE}${path}`,
+    res = await marked(c.http)({ method: "POST",
+      url: `${ELEVEN_BASE}${path}`,
       headers: { "content-type": "application/json",
         "xi-api-key": c.key }, body: JSON.stringify(body) });
   } catch (e) {
@@ -67,11 +73,13 @@ Promise<{ ok: true; bytes: Uint8Array } | Failure> {
     return keyRefused("elevenlabs", "the elevenlabs key");
   }
   if (res.status < 200 || res.status > 299) {
-    return providerWords(`elevenlabs ${errorWords(res, c.key)}`);
+    const words = `elevenlabs ${errorWords(res, c.key)}`;
+    // a fault of theirs may have been billed: it is a lost answer
+    return res.status >= 500 ? unknownCharge(words) : providerWords(words);
   }
   const type = res.headers["content-type"] ?? "";
   if (!type.startsWith("audio/") && !type.startsWith("application/octet")) {
-    return providerWords("elevenlabs: the answer was not audio");
+    return unknownCharge("elevenlabs: the answer was not audio");
   }
   return { ok: true, bytes: res.body };
 }

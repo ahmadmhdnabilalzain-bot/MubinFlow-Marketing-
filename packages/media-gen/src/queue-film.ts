@@ -11,6 +11,7 @@ import {
   inProgress, jobKey, letGo, mayHaveBeenTaken, scope,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
+import { marked } from "../../../tools/lib/paid-mark.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { clearAsk, limited } from "./ask-limit";
 import { makeRefusal } from "./make-gate";
@@ -126,7 +127,7 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
   }, (why): Failure => ({ ok: false, code: "render-refused",
     message: `${name}: ${why}` }));
   if (sent) return sent;
-  return { state: "refused", no: got as Failure };
+  return { state: "exhausted", no: got as Failure };
 }
 
 type Sent = { job: PaidJob }
@@ -137,8 +138,9 @@ async function once(c: CallContext, s: QueueSpec, name: string,
 Promise<Sent> {
   // the error itself, before it is classified: it says if it ever left
   let thrown: unknown;
+  const out = marked(c.http);
   const http: typeof c.http = async (r) => {
-    try { return await c.http(r); } catch (e) { thrown = e; throw e; }
+    try { return await out(r); } catch (e) { thrown = e; throw e; }
   };
   const put = await submitOnce({ ...c, http }, { method: "POST", url:
       s.submitUrl,

@@ -119,7 +119,7 @@ export async function scribeRun(bytes, opts = {}) {
     return json(await send(q.response_url, { headers: AUTH }), 'response');
   };
   const got = await queuedOnce({ jobs, url: BASE, body, wait,
-    send: () => send(BASE, { method: 'POST', headers: AUTH, body }),
+    send: () => marked(send)(BASE, { method: 'POST', headers: AUTH, body }),
     read: (res) => json(res, 'submit'),
     job: (q) => {
       if (!q.status_url || !q.response_url) {

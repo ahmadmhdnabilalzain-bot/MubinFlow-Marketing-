@@ -72,6 +72,8 @@ async function fault(road, at, paid) {
       submits(log(root))} in all`;
     let more = 0;
     if (!last.ok && LOST.test(last.why)) {
+      // the mark is the last write before the call: held means it left
+      if (had.sent === 0) return `${where()}; held, and nothing was sent`;
       if (had.known && paid === 1) return `${where()}; held though known`;
       const sent = submits(log(root));
       await run(road, root);

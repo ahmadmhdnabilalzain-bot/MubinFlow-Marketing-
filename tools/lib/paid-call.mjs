@@ -9,6 +9,7 @@
 // buys exactly one more. Every held state files one row.
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
+import { marking } from './paid-mark.mjs';
 import { badBytes } from './paid-bytes.mjs';
 import { claim, letGo, PAID_KEEP_MS, paidJobsDir, savedPaid, savePaid }
   from './paid-jobs.mjs';
@@ -115,10 +116,14 @@ async function ordered(x) {
   if (rec.job) return looked(x, rec.job, rec);
   if (rec.unknown) return lost(x);
   const released = rec.released === true;
-  x.open.put({ unknown: true });
-  const sent = await x.send();
-  if (sent.state === 'lost') return lost(x, sent.why);
+  const out = await marking(() => x.open.put({ unknown: true }), x.send);
+  let sent = out.got;
+  if (sent.state === 'lost') {
+    if (out.marked) return lost(x, sent.why);
+    sent = { ...sent, state: 'unsent' };
+  }
   if (sent.no) {
+    if (sent.state === 'exhausted') holdRow(x.matter, sent.no.message);
     // surely not taken, or turned away: nothing is owed
     if (released) x.open.put({ released }); else x.open.drop();
     return sent;

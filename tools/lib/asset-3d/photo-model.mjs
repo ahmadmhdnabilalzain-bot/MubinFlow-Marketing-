@@ -5,6 +5,8 @@
 // (blender-clean.py) and checked (glb-check.mjs). Needs
 // NODE_USE_ENV_PROXY=1 where a proxy adds the fal key.
 import { paidJobsDir } from '../paid-jobs.mjs';
+import { badBytes } from '../paid-bytes.mjs';
+import { marked } from '../paid-mark.mjs';
 import { queuedOnce } from '../paid-queue-door.mjs';
 import { gatedFetch, withUsage, usageContext } from "../../lib/usage.mjs";
 import { generateWith } from "../gen-loop-ports.mjs";
@@ -55,7 +57,7 @@ export async function falCall(model, input, { every = 4000,
     throw new Error(`${model} did not finish in time`);
   };
   const got = await queuedOnce({ jobs, url, body, wait,
-    send: () => fetchFn(url, { method: 'POST',
+    send: () => marked(fetchFn)(url, { method: 'POST',
       headers: { 'content-type': 'application/json' }, body }),
     read: (res) => json(res, `${model} submit`),
     job: ({ status_url, response_url }) => ({ status_url, response_url }) });
@@ -121,6 +123,9 @@ export async function makeModel3d(what, job, d) {
     prompt = plan;
     const pic = await inPlan(paid);
     const glb = await get(await inPlan(() => makeMesh(pic, kept)));
+    // a cut or wrong file is fetched again from the job, never filed
+    const bad = badBytes(glb, 'mesh');
+    if (bad) throw new Error(`the mesh is not the whole file: ${bad}`);
     return { content: glb, files: await d.views(glb),
       note: 'renders of the cleaned model, all round',
     model: 'hunyuan-3d-v3.1', route: 'fal', paidRecords, after };
