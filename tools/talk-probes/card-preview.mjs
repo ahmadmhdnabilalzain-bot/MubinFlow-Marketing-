@@ -52,7 +52,8 @@ async function run(ok, dies = false) {
   };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard(card, { out: dir, opts, facts,
-    order: { brand: { logo: { file: MARK } } } },
+    order: { brand: { kind: 'existing', logo: { file: MARK } },
+      actions: [{ action: 'Choose a system', target: '/' }] } },
   { model: 'm', ask: counted(ask), image: counted(image) });
   const talk = JSON.parse(fs.readFileSync(
     path.join(dir, `talks-${card.id}.json`), 'utf8'))[0];
