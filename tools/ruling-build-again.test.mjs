@@ -94,7 +94,8 @@ test('a refused repair: the next run gives the builder the ruling',
 test('no builder yet: once one is connected it gets the ruling', async () => {
   const w = world(['new', 'new']);
   await w.step(false);
-  assert.deepEqual(w.rows(), []);
+  // said at once: a ruling nobody can build on
+  assert.match(w.rows()[0]?.why, /no builder is connected/);
   await w.step();
   assert.ok(w.asked[0]?.includes(RULING));
 });

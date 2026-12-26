@@ -9,6 +9,8 @@ import { writeAtomic } from './atomic-write.mjs';
 import { askerSigns, fileRound, nextRound } from './hand-over-round.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
 import { latest, rework } from './talk-rework.mjs';
+import { dueAfter } from './talk-due.mjs';
+import { LATER } from './talks.mjs';
 
 /** The order's own files of `source`, where it was made here. */
 const filesOf = (order, source) => (order.records ?? []).findLast((r) =>
@@ -74,16 +76,55 @@ export function sourceRemake(ctx, agent, source, say) {
   const old = source.body ? JSON.stringify(source.body) : source.text;
   const form = files ? (got) => filesInForm(ctx, files, got)
     : (got) => inForm(old, got);
-  const write = async (task) => {
-    const asked = source.body ? `${task}\n\nAnswer one JSON object, the `
-      + 'whole body with the same keys, and nothing else.' : task;
+  // A throw, a silence, an outage is no try, ever: it waits on the one
+  // clock with no end. Only work handed back counts. The paid text waits
+  // on the order until it has been read.
+  let id;
+  let out;
+  const box = () => ((ctx.order.outages ??= {})[id] ??= { n: 0 });
+  // the clock's times are counted from the first failure
+  const down = () => {
+    const { n, first = new Date().toISOString() } = box();
+    Object.assign(box(), { n: n + 1, first });
+    out = true;
+  };
+  const early = () => {
+    const { first, n } = box();
+    return Boolean(first) && (Date.now() - Date.parse(first)) / 60_000
+      < dueAfter(n - 1);
+  };
+  const asks = async (call) => {
     let got = '';
     try {
-      got = await say(source.maker, 'used-remake', asked);
-    } catch { /* a try with nothing back, counted on the talk */ }
-    return form(String(got ?? ''));
+      got = String(await call() ?? '');
+    } catch { /* an outage, waited for below */ }
+    if (got.trim()) Object.assign(box(), { n: 0, first: undefined });
+    else down();
+    return got;
   };
-  const check = (task) => say(agent, 'used-check', task);
+  const write = async (task) => {
+    if (box().made) return box().made;
+    if (early()) {
+      out = true;
+      return '';
+    }
+    const asked = source.body ? `${task}\n\nAnswer one JSON object, the `
+      + 'whole body with the same keys, and nothing else.' : task;
+    const made = form(await asks(() => say(source.maker, 'used-remake',
+      asked)));
+    if (made) {
+      box().made = made;
+      await ctx.save();
+    }
+    return made;
+  };
+  const check = async (task) => {
+    let got = '';
+    if (early()) out = true;
+    else got = await asks(() => say(agent, 'used-check', task));
+    if (out) throw new Error('the checker is out of reach');
+    return got;
+  };
   const made = () => {
     if (!files) {
       return rework({ record: source.text, save: ctx.save, check, write });
@@ -91,19 +132,31 @@ export function sourceRemake(ctx, agent, source, say) {
     const { c, h, record } = roundOf(ctx, source, files);
     return nextRound(c, h, { record, write, check });
   };
-  return made();
+  const act = made();
+  return Object.assign(async (order, t) => {
+    id = t.id;
+    out = false;
+    const got = await act(order, t);
+    // the try is not on file: the talk stands as it was
+    if (out) {
+      await ctx.save();
+      return LATER;
+    }
+    delete ctx.order.outages?.[id];
+    return got;
+  }, { counted: act.counted, free: act.free });
 }
 
-/** A stored source the order also files as one JSON file: the next round of
- * that file, in its own shape, once. */
+/** A stored source the order also files: the next round of it is one file
+ * holding what the store holds, once, so both name one current version. */
 async function fileCopy(ctx, agent, source, talk, file, body) {
   const was = whole(fs.readFileSync(onDisk(ctx, file), 'utf8'));
   const done = (ctx.order.records ?? []).some((r) => r.kind === 'make'
     && r.reworked === talk.id);
-  if (!was || done) return;
+  if (done) return;
   const round = source.version + 1;
-  const name = file.replace(/(\.[^./\\]*)?$/, `.r${round}$1`);
-  const next = was.body ? { ...was,
+  const name = file.replace(/(\.[^./\\]*)?$/, `.r${round}.json`);
+  const next = was?.body ? { ...was,
     envelope: { ...was.envelope, version: round }, body } : body;
   writeAtomic(path.resolve(path.dirname(onDisk(ctx, file)),
     path.basename(name)), `${JSON.stringify(next)}\n`);
@@ -131,7 +184,7 @@ export async function fileSource(ctx, agent, source, talk) {
   const body = whole(latest(talk, source.text));
   if (body) {
     await source.keep(body);
-    if (files?.length === 1) {
+    if (files) {
       await fileCopy(ctx, agent, source, talk, files[0], body);
     }
   }

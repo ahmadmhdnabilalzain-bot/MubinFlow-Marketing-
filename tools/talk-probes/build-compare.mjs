@@ -37,6 +37,8 @@ const said = (q, verdict) => {
   if (q.step !== 'talk') {
     return JSON.stringify({ verdict, note: 'the headline differs' });
   }
+  // nothing said of a ruled build: silence buys no second
+  if (q.task.includes('Having seen the changed build')) return '';
   if (q.task.includes('"stands"')) {
     return ruled('The page stays held.', false);
   }

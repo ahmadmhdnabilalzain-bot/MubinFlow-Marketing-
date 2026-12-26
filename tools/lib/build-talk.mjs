@@ -155,8 +155,11 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
     },
     // a ruled talk is acted on only by the builder, with a build handed
     // over after it: another seat's ruling is not the builder's to act on
+    // a build someone else filed that is still faulted meets no ruling: the
+    // ruled talk stays open, with its row, until the fault is gone
     act: (_order, t) => (to !== MAKER || handed(t) === ready(kind, build)
-      ? { nothing: true } : { event: ready(kind, build) }),
+      || why !== undefined ? { nothing: true }
+      : { event: ready(kind, build) }),
     ...up, save }));
   unconfirmed(ctx, kind, done);
   refused(done);

@@ -207,3 +207,20 @@ for (const [name, broken] of [['a flag as text', '{"settled":"false",'
     assert.equal(w.bought, 4);
   });
 }
+
+test('ruled with no builder at run one, then another step rebuilds: the '
+  + 'row stands at every run and a release buys', async () => {
+  const w = world('yes');
+  await w.run(null);
+  assert.equal(w.rows().length, 1, 'a row at run one');
+  filedBy(w, 0);
+  const rows = [];
+  for (let i = 0; i < 6; i += 1) {
+    await w.run(null);
+    rows.push(w.rows().length);
+  }
+  assert.ok(rows.every((n) => n >= 1), rows.join());
+  await release(w);
+  for (let i = 0; i < 3; i += 1) await w.run();
+  assert.ok(w.bought > 0);
+});
