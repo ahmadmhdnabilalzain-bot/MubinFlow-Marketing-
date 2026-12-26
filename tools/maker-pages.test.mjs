@@ -198,3 +198,20 @@ test('a shot is judged with the guide of the model it was made on',
       seconds: 4, model: 'kling-4' }], { looksReal: looks }).catch(() => {});
     assert.deepEqual(asked[0].renderModels, ['kling-4']);
   });
+
+// 4zn without the pool: a website picture, with people in it or not,
+// reads the picture model's guides by its action, not by its words
+test('a website picture step and a person action read the guides', () => {
+  const guides = ['docs/benchmarks/makers/picture-nano-banana-3.md',
+    'docs/benchmarks/makers/picture-nano-banana-3-road.md'];
+  const web = { service: 'website' };
+  const calls = [sent('website-visuals', web), withActions({ actions:
+    ['picture-person'] }, () => sent('website-visuals', web))];
+  for (const { k, text } of calls) {
+    for (const g of guides) {
+      assert.ok(k.makerPages.includes(g), g);
+      assert.ok(pages(text).includes(g), g);
+    }
+    assert.doesNotMatch(text, /skills\//);
+  }
+});

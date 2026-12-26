@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { makersFor } from './lib/website-makers.mjs';
 import { blockSection } from './lib/web-block-list.mjs';
+import { gateLines } from './lib/web-gate-rules.mjs';
 import { assembledFaults, RUNTIME }
   from './lib/web-assemble.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
@@ -64,6 +65,11 @@ async () => {
   for (const s of systems) {
     assert.ok(s.includes(blockSection()), 'the list is in the system text');
     assert.match(s, /- glow-surfaces: /);
+    // with the gates the page is checked by, from the same code
+    assert.match(s, /## What the build checks on your page/);
+    for (const l of gateLines()) {
+      assert.ok(s.replace(/\s+/g, ' ').includes(l.replace(/\s+/g, ' ')), l);
+    }
   }
 });
 
