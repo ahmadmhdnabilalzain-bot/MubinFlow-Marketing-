@@ -12,7 +12,8 @@
 import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
-import { briefTalkProblems, confirmBrief } from './brief-arabic-talk.mjs';
+import { briefTalkProblems, confirmBrief, printOf }
+  from './brief-arabic-talk.mjs';
 
 export const BRIEF_ARABIC_SEAT = 'arabic-editor';
 export const BRIEF_ARABIC_STATUS = 'awaiting-arabic-check';
@@ -95,29 +96,43 @@ async function draftOf(order, lines, sha, deps) {
  * while the writer and the Arabic seat still talk. */
 export async function briefArabic(order, lines, version, deps) {
   const sha = shaOfLines(lines);
+  // what is filed and confirmed for these lines is given back, not made
+  if (currentArabic(order, lines)) {
+    return { order, briefArabic: order.briefArabic, already: true };
+  }
   const draft = await draftOf(order, lines, sha, deps);
   if (draft.problems) return draft;
   const check = (ar) => arabicDraftProblems(lines, ar,
     deps.names ? listOf(deps.names) : undefined);
   const faults = check(draft.ar);
   if (faults.length > 0) return { problems: faults };
-  const kept = { talks: structuredClone(order.talks ?? []),
-    open: [...draft.open] };
+  const before = order.briefArabicTalk?.sha === sha
+    ? order.briefArabicTalk : {};
+  const kept = { ...structuredClone(before),
+    talks: structuredClone(order.talks ?? []), open: [...draft.open] };
   const ar = [...draft.ar];
+  const marks = () => ({ sha, refused: kept.refused, made: kept.made,
+    yes: kept.yes });
   const held = () => ({ ...order, talks: kept.talks,
+    briefArabicTalk: marks(),
     briefArabicDraft: { sha, ar, open: kept.open } });
   await confirmBrief({ id: sha, lines, ar, kept, ask: deps.ask,
     seat: BRIEF_ARABIC_SEAT,
     translate: (some, note) => translateLines(some, deps, note),
-    save: () => deps.keep?.(held()) });
+    save: () => deps.keep?.(held()),
+    rows: { file: deps.file, order: order.jobNumber } });
   const mended = check(ar);
   if (mended.length > 0) return { problems: mended };
+  if (kept.refused.includes(printOf(ar))) {
+    return { problems: ['this Arabic was refused before'] };
+  }
   const at = deps.now ?? new Date().toISOString();
   const rec = { status: BRIEF_ARABIC_STATUS, seat: BRIEF_ARABIC_SEAT, at,
     version, sha, ar: ar.join('\n'), gate: 'queued-held-4sm' };
   const queue = order.arabicQueue ?? [];
   const { briefArabicDraft, ...rest } = order;
   return { order: { ...rest, talks: kept.talks, briefArabic: rec,
+    briefArabicTalk: marks(),
     arabicQueue: [...queue, { id: `a${queue.length + 1}`,
       kind: 'brief-arabic', version, at, status: 'queued' }] },
   briefArabic: rec };
@@ -126,5 +141,5 @@ export async function briefArabic(order, lines, version, deps) {
 /** The Arabic text that belongs to these English lines and whose talk
  * is confirmed, or null. */
 export const currentArabic = (order, lines) =>
-  order.briefArabic && order.briefArabic.sha === shaOfLines(lines)
-    && briefTalkProblems(order).length === 0 ? order.briefArabic : null;
+  (order.briefArabic?.sha === shaOfLines(lines)
+    && briefTalkProblems(order).length === 0 ? order.briefArabic : null);

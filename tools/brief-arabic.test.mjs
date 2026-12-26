@@ -115,7 +115,8 @@ test('the command is in the flow and files the draft', async () => {
 });
 
 test('4ta talks: a lost reading keeps the draft; a writer never content'
-  + ' goes to the seat above', async () => {
+  + ' goes to the seat above', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const f = copyOrder();
   let order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const lines = ['Scope: MubinFlow - Marketing is live', 'Next step'];
@@ -137,11 +138,16 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
       'Say the next step as an offer.') };
   };
   const deps = { ask: seat, keep: (o) => { order = o; } };
-  await assert.rejects(briefArabic(order, lines, 1, deps), /run failed/);
+  // a reading that throws is no answer: asked again, then held
+  await assert.rejects(briefArabic(order, lines, 1, deps),
+    /gave no answer/);
+  assert.equal(calls.filter((c) => c === briefWriter()).length, 3);
   assert.match(briefTalkProblems(order)[0], /not confirmed/);
   assert.equal(currentArabic(order, lines), null);
   down = false;
   calls.length = 0;
+  // the clock asks again at 10 minutes
+  t.mock.timers.tick(11 * 60_000);
   const r = await briefArabic(order, lines, 1, deps);
   assert.equal(calls[0], briefWriter(), 'the draft is not bought again');
   const [talk] = r.order.talks;
