@@ -44,24 +44,32 @@ const slots = (dir) => at(dir, 'spent.json');
 const lastOf = (rows, talk, slot) => rows.findLast((s) => s.talk === talk
   && s.slot === slot);
 
+/** The release's own id: part of the request a released make sends, so a
+ * new release is a new request and the same one is never sent twice. */
+const idAt = (rows, talk, row) => `${talk}#${rows.filter((s) =>
+  s.talk === talk).indexOf(row)}`;
+
 /** Claims one of the talk's releases for the make named `slot`: the one
  * place a release is used. The same slot claimed again is the same make,
  * taken up after a death: the provider's own record then says whether it
- * is still to be sent or only to be collected. Never past the rows. */
+ * is still to be sent or only to be collected. Gives the release's id,
+ * or false: never past the rows. */
 export function claimRelease(dir, talk, slot) {
   const rows = read(slots(dir), []);
   const last = lastOf(rows, talk, slot);
-  if (last && !last.lost) return true;
+  if (last && !last.lost) return idAt(rows, talk, last);
   if (rows.filter((s) => s.talk === talk).length
     >= releasesOf(dir, talk).length) return false;
-  keep(slots(dir), JSON.stringify([...rows, { talk, slot }]));
-  return true;
+  const row = { talk, slot };
+  keep(slots(dir), JSON.stringify([...rows, row]));
+  return idAt([...rows, row], talk, row);
 }
 
-/** Whether `slot` holds a release still waiting for its take. */
+/** The id of the release `slot` holds while its take has not arrived. */
 export const claimed = (dir, talk, slot) => {
-  const last = lastOf(read(slots(dir), []), talk, slot);
-  return Boolean(last && !last.lost);
+  const rows = read(slots(dir), []);
+  const last = lastOf(rows, talk, slot);
+  return last && !last.lost ? idAt(rows, talk, last) : false;
 };
 
 /** The make was sent and nothing came back: that release is used. True

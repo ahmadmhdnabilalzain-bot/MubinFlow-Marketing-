@@ -42,14 +42,16 @@ async function viewOf(o, { bible, id, view, before, scene }) {
   let order = held.order;
   for (let n = 0; n < TAKES + held.releases; n += 1) {
     const turn = `cast-${view.id}-${n}`;
-    if (n >= TAKES && !files.filed?.(turn) && !talk.spend(key, turn)) break;
+    let work;
+    if (n >= TAKES && !files.filed?.(turn)
+      && !(work = talk.spend(key, turn))) break;
     order ??= talk.gate(key).order;
     const carried = files.filed?.(turn) ? undefined : order;
     const asked = carried ? ruledTake(task, before, carried,
       talk.gate(key).refused) : { task, uploads: before };
     last = await turnTake({ turn, files, carried,
       failed: (e) => talk.unanswered(key, turn, e),
-      make: () => takeOf(own, { ...asked, sizes: VIEW_SIZES,
+      make: () => takeOf({ ...own, work }, { ...asked, sizes: VIEW_SIZES,
         role: before.length ? 'The same person as image 1, unchanged: '
           : '' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),

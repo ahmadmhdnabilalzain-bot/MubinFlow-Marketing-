@@ -41,7 +41,8 @@ function directed({ film, plan, keys, memo }) {
     return { ...s, ...(last.scene ? { scene: lookOf(last.scene,
       { spoken: s.spoken, seconds: s.seconds,
         extend: s.extends === true }).text } : {}),
-      ...(last.model ? { model: last.model, modelReason: last.why } : {}) };
+      ...(last.model ? { model: last.model, modelReason: last.why } : {}),
+      ...(last.release && { release: last.release }) };
   });
   return { film: { ...film, shots }, plan: { ...plan, shots: planned } };
 }
@@ -95,8 +96,11 @@ async function step({ x, s, now, film, made, keys, memo, d }) {
       : takes;
     const change = await rewrite({ s, now, faults, d });
     // the release is spent where every release is, once
-    if (d.talk.spend(talk, `mend-${mends.length}`)) {
-      memo.mend(key, x.id, { ...change, ...(carried && { carried }) });
+    const slot = `mend-${mends.length}`;
+    const release = d.talk.spend(talk, slot);
+    if (release) {
+      memo.mend(key, x.id, { ...change, release, talk, slot,
+        ...(carried && { carried }) });
       return 'again';
     }
   }

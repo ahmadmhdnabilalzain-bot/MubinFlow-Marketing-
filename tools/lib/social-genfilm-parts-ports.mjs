@@ -76,14 +76,15 @@ export function partsPorts(o, judges = filmJudges(o)) {
     },
     async picture({ kind, prompt, refs = [], shape = REEL,
       same = refs.length > 0, files, lines,
-      piece }) {
-      const got = await takeOf({ ...own, ...inShape(shape), piece }, {
+      piece, work }) {
+      const got = await takeOf({ ...own, ...inShape(shape), piece, work }, {
         task: prompt, people: kind === 'cast', files, lines,
         role: same ? 'The reference picture shows the same person or room. '
           : '',
         uploads: refs.map((bytes, i) => ({ label: `reference-${i + 1}`,
           bytes })) });
-      return { bytes: got.bytes, costUsd: got.costUsd, prompt: got.prompt };
+      return { bytes: got.bytes, costUsd: got.costUsd, prompt: got.prompt,
+        stored: got.stored };
     },
     async judge({ kind, bytes }) {
       return judgeOf(own, bytes, { question: `${kind === 'cast'

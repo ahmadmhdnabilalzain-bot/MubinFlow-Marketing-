@@ -56,7 +56,9 @@ export function peopleShot(o, { prompt, uploads = [], character, scene,
   const refs = [...person.refs, ...uploads.filter((u) =>
     u.label !== 'character-sheet')];
   const task = mainTask(prompt, prompt, o.model, person.bible);
-  const take = (more) => takeOf({ ...o, piece }, { task, uploads: refs,
+  // the release a released take runs on
+  let work;
+  const take = (more) => takeOf({ ...o, piece, work }, { task, uploads: refs,
     ...more });
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
   const what = pictureKey({ piece, who: person.id, model: o.model,
@@ -69,7 +71,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene,
   return shootJudged({
     heard: (read) => talk.heard({ key, ...read }),
     gate: () => talk.gate(key),
-    spend: (turn) => talk.spend(key, turn),
+    spend: (turn) => Boolean(work = talk.spend(key, turn)),
     unanswered: (turn, e) => talk.unanswered(key, turn, e),
     spent: () => talk.spent({ key }),
     held: (why) => talk.told({ key, why }),
@@ -116,8 +118,9 @@ export async function placeShot(o, { prompt, uploads = [], piece }) {
     ...Array.from({ length: held.releases }, (_, n) =>
       [`released-${n + 1}`, EMPTY_WORDS])];
   for (const [turn, more] of turns) {
+    let work;
     if (turn.startsWith('released') && !files.filed?.(turn)
-      && !talk.spend(key, turn)) break;
+      && !(work = talk.spend(key, turn))) break;
     const carried = files.filed?.(turn) ? undefined : talk.gate(key).order;
     const asked = `${task}${more}`;
     t = await turnTake({ turn, files, carried,
@@ -127,9 +130,10 @@ export async function placeShot(o, { prompt, uploads = [], piece }) {
       // only a take that code passes is the judge's to read
       const look = passed ? await talk.looks(bytes) : { believed: false };
       return { underage: !seen.ok, ...seen, passed, ...look };
-    }, make: () => takeOf(own, { people: false, role: '', ...(carried
-      ? ruledTake(asked, uploads, carried, talk.gate(key).refused)
-      : { task: asked, uploads }) }) });
+    }, make: () => takeOf({ ...own, work }, { people: false, role: '',
+      ...(carried
+        ? ruledTake(asked, uploads, carried, talk.gate(key).refused)
+        : { task: asked, uploads }) }) });
     cost += t.paid;
     takes.push(t);
     if (t.verdict.passed) {
@@ -171,6 +175,7 @@ export async function oneTake(o, { prompt, character, label = 'one' }) {
   const person = requirePerson(o.dir, character);
   const t = await takeOf(o, { task: mainTask(prompt, prompt, o.model,
     person.bible), uploads: person.refs });
+  t.stored();
   const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0],
     age: person.bible.age, scene: prompt });
   return { ...t, verdict, record: o.dir

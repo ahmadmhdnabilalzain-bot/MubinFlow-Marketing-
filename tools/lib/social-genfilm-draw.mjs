@@ -40,9 +40,9 @@ function mayTake(k, name, row) {
   const talk = k.d.parts.talk;
   const gate = talk?.gate(row.talk);
   if (gate?.spent) return false;
-  if (!gate?.order && row.n < PICTURE_TAKES) return true;
-  return Boolean(gate?.releases
-    && talk.spend(row.talk, `${name}#${row.n + 1}`));
+  if (!gate?.order && row.n < PICTURE_TAKES) return { work: undefined };
+  const work = gate?.releases && talk.spend(row.talk, `${name}#${row.n + 1}`);
+  return work ? { work } : false;
 }
 
 /** No take is left: the manager rules on the talk. A picture ruled to
@@ -111,10 +111,10 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     k.keep();
     return t;
   };
-  const make = () => {
+  const make = (work) => {
     const ask = nextAsk(k, row, prompt, refs, had);
     return async () => {
-      const got = await parts.picture({ kind, entry, ...ask, piece: k.id,
+      const got = await parts.picture({ kind, entry, ...ask, piece: k.id, work,
         same: refs.length > 0, shape: shapeOfFilm(k.film) });
       return { ...got, prompt: got.prompt ?? ask.prompt };
     };
@@ -123,15 +123,16 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   let lost = 0;
   for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
     const there = files.filed(`${n}`);
-    if (!there && !parts.talk?.waiting?.(talk, `${name}#${n}`)) {
+    const work = !there && parts.talk?.waiting?.(talk, `${name}#${n}`);
+    if (!there && !work) {
       lost += 1;
       continue;
     }
-    const t = await look(n, there ? undefined : make());
+    const t = await look(n, there ? undefined : make(work));
     if (t.verdict.believed) return t.bytes;
   }
-  while (mayTake(k, name, row)) {
-    const next = make();
+  for (let may = mayTake(k, name, row); may; may = mayTake(k, name, row)) {
+    const next = make(may.work);
     row.n += 1;
     k.keep();
     k.pay(parts.price, `${kind} picture`);

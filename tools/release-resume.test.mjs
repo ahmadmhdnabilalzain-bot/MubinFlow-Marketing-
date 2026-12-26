@@ -11,6 +11,7 @@ import { test } from 'node:test';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { claim, jobKey } from './lib/paid-jobs.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { characterOf } from './lib/social-people.mjs';
@@ -20,6 +21,8 @@ const who = { ...characterOf({ business: 'Kestrel Bakery', order: 'o1' })
 const NO_ANSWER = 'the submit went out and no answer came';
 
 function world() {
+  process.env.MARKETING_PAID_JOBS = fs.mkdtempSync(
+    path.join(os.tmpdir(), 'jobs-'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'resume-'));
   const writer = fakeModel({});
   const state = { believed: true, fault: null, made: 0, sent: 0 };
@@ -40,16 +43,30 @@ function world() {
     model: 'nano_banana_3', config: config(false), premake: openGate(),
     small: async () => ({ text: '{"people":true,"under21":false}' }),
     media: { makeUpload: (_k, label) => ({ label }),
-      planFalEndpoint: () => ({}) },
+      planFalEndpoint: (_e, body) => ({ prompt: body.prompt }) },
     judge: async () => ({ believed: state.believed, tells: [],
       change: 'flat' }),
     look: async () => ({ ok: true, youngest: 'nobody' }), ask,
-    run: async () => {
-      state.sent += 1;
-      if (state.fault === 'dies') throw new Error('the render call died');
-      if (state.fault === 'silent') return { ok: false, message: NO_ANSWER };
-      return { ok: true, cost: 1,
-        files: [Buffer.from(`picture ${state.made += 1}`)] };
+    run: async (ctx, op) => {
+      const job = claim(ctx.jobs, jobKey(ctx.work ?? '', op.prompt));
+      try {
+        if (job.rec?.unknown) return { ok: false, message: NO_ANSWER };
+        if (!job.rec?.job) {
+          state.sent += 1;
+          if (state.fault === 'dies') throw new Error('the call died');
+          if (state.fault === 'silent') {
+            job.put({ unknown: true });
+            return { ok: false, message: NO_ANSWER };
+          }
+          job.put({ job: { id: state.made += 1 } });
+        }
+        const id = job.rec?.job.id ?? state.made;
+        return { ok: true, cost: 1, files: [Buffer.from(`picture ${id}`)],
+          stored: () => {
+            job.drop();
+            state.dead = state.fault === 'after';
+          } };
+      } finally { job.done(); }
     } });
   const release = (n) => {
     const talk = JSON.parse(fs.readFileSync(
@@ -115,3 +132,27 @@ test('a casting view: a release whose render dies is taken up', async () => {
   for (let n = 0; n < 3; n += 1) await cast();
   assert.equal(w.state.made, made + 1);
 });
+
+for (const [kind, more] of KINDS) {
+  test(`a ${kind}: killed at the first write after the job is let go, it is `
+    + 'not sent again', async (t) => {
+    const w = world();
+    const make = await held(w, more);
+    const { sent, made } = w.state;
+    w.release(1);
+    w.state.fault = 'after';
+    const mocks = ['writeFileSync', 'renameSync'].map((name) => {
+      const real = fs[name];
+      return t.mock.method(fs, name, (...a) => {
+        if (w.state.dead) throw new Error('killed');
+        return real(...a);
+      });
+    });
+    await make();
+    for (const m of mocks) m.mock.restore();
+    Object.assign(w.state, { fault: null, dead: false });
+    for (let n = 0; n < 3; n += 1) await make();
+    assert.equal(w.state.sent, sent + 1, 'one submit for one release');
+    assert.equal(w.state.made, made + 1);
+  });
+}

@@ -25,6 +25,7 @@ export async function takeOf(o, { task, uploads, people = true,
   const head = tagged(role, model);
   let sent;
   let refused;
+  const open = [];
   const render = async ({ plan, stage, planId }) => {
     const prompt = plan;
     // a final takes the size its largest use asks (people-size.mjs)
@@ -33,8 +34,9 @@ export async function takeOf(o, { task, uploads, people = true,
     sent = { prompt, size, model, planId };
     const got = await renderPeople({ model, size, prompt,
       ratio, uploads, step: `social-people-${stage}`,
-      planId: planId ?? o.planId, job, dir, d })
+      planId: planId ?? o.planId, job, dir, d, work: o.work })
       .catch((e) => { if (e.underAge) refused = e; throw e; });
+    if (got.stored) open.push(got.stored);
     return { content: got.bytes, files: [{ name: 'picture.png',
       bytes: got.bytes }], note: 'the picture', costUsd: got.costUsd,
     model, route: 'fal' };
@@ -59,6 +61,8 @@ export async function takeOf(o, { task, uploads, people = true,
   if (r.held) throw new Error('review held (4ts): the frame is a stand-in');
   const big = o.enlarge && { bytes: enlarge(r.content, o.enlarge),
     enlarged: { ...o.enlarge, from: sent.size, by: 'lanczos' } };
+  // called once the take is on file: only then are its jobs let go
+  const stored = () => open.splice(0).forEach((done) => done());
   return { ...sent, bytes: r.content, costUsd: r.costUsd,
-    loop: r.record, ...big };
+    loop: r.record, stored, ...big };
 }

@@ -84,6 +84,7 @@ export async function turnTake({ turn, make, judge, files = {}, keep,
     }
     paid = take.costUsd ?? 0;
     files.file?.(turn, take, null);
+    take.stored?.();
   }
   const verdict = take.verdict ?? await judged(judge, take.bytes);
   const record = take.bytes && keep?.(take, verdict, turn);

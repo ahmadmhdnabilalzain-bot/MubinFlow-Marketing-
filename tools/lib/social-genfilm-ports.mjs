@@ -173,10 +173,14 @@ export async function genFilmPorts(o) {
   const metered = (step, fn) => withUsage({ job: o.job, step,
     role: 'generation-specialist', service: 'social-content',
     root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
-  const send = async (step, op, run = m.runFalOp) => {
-    const got = await metered(step, () => run(ctx(), op));
+  // `open`: the caller lets the job go (`got.stored`) once it has kept it
+  const send = async (step, op, run = m.runFalOp, { open, work } = {}) => {
+    const got = await metered(step, () => run({ ...ctx(),
+      ...(work && { work }) }, op));
     if (got.ok === false) throw new Error(got.message);
-    return keptThenLetGo(o.jobsRoot && paidJobsDir(), got);
+    keptThenLetGo(o.jobsRoot && paidJobsDir(),
+      open ? { ...got, stored: undefined } : got);
+    return got;
   };
   const planned = (op) => { if (op.ok === false) throw new Error(
     `plan refused: ${op.message}`); return op; };
@@ -274,15 +278,19 @@ export async function genFilmPorts(o) {
         heard: rep.heard, reason: rep.measures.map((x) => `${x.name}=${
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
-    async shot(a) {
+    async shot({ release, ...a }) {
       const filmModel = a.model ?? 'happy_wan';
-      return loop('film', a.prompt, async (text) => {
+      let stored;
+      const made = await loop('film', a.prompt, async (text) => {
         const op = planned(planShotOp(m, check, { ...a, prompt: text }));
-        const got = await send('social-film-shot', op);
+        const got = await send('social-film-shot', op, undefined,
+          { open: true, work: release });
+        stored = got.stored;
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
       }, { model: filmModel });
+      return { ...made, stored };
     },
     /** A client's clip made again (f-restyle): Muse video-to-video for
      * a new look, Happy Wan with the clip as motion reference. */
