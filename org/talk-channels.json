@@ -626,7 +626,8 @@
     "tools/lib/talk-ruling.mjs",
     "tools/lib/talk-second.mjs",
     "tools/lib/talk-seat.mjs",
-    "tools/lib/talk-seats.mjs"
+    "tools/lib/talk-seats.mjs",
+    "tools/talk-probes/app-judging.mjs"
    ]
   },
   {
@@ -1172,6 +1173,18 @@
   }
  ],
  "noTalk": [
+  {
+   "why": "the tests' harness for the step-record roads; stand-ins only",
+   "files": ["tools/lib/told-testkit.mjs"]
+  },
+  {
+   "why": "asks a judge again for an unread answer, inside its channel",
+   "files": ["tools/lib/unread-ask.mjs"]
+  },
+  {
+   "why": "the walk's planted kind that never ends; the walk goes red",
+   "files": ["tools/talk-probes/forever.mjs"]
+  },
   {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs"]

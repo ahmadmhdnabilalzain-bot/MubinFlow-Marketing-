@@ -64,10 +64,9 @@
     "line": "words: mine.map((v) => v.words).join(' ') };",
     "reason": "The asker's own words on each finding, none added." },
   {
-    "file": "tools/lib/make-signoff.mjs",
-    "line": "round: mark.version ?? 1, done: true, talks: [],",
-    "reason":
-      "a new record of the client's typed word; no talk is held on it" },
+    "file": "tools/lib/opening-talk.mjs",
+    "line": "again: answer,",
+    "reason": "The turn is the writer's own answer, or the call throws." },
   {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
