@@ -18,8 +18,9 @@ import { lastChecks, mustBeRead, reviewerReads }
   from "./chat-final.mjs";
 import { turnMessage }
   from "./turn-stop.mjs";
-import { carried, ownerTerms, review, talkSay }
+import { carried, ownerTerms }
   from "./chat-seat.mjs";
+import { review, talkSay } from "./gen-loop-chat.mjs";
 import { usageContext }
   from "./usage.mjs";
 

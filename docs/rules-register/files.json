@@ -35619,6 +35619,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/runner/tests/chat-say.test.ts",
     "packages/runner/tests/review-services-scope.test.ts"
    ]
   },
@@ -35732,6 +35733,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/runner/tests/chat-say.test.ts",
     "packages/runner/tests/review-services-scope.test.ts"
    ]
   },

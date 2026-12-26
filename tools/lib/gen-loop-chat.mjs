@@ -22,7 +22,7 @@ import { coverOlder, delivered, owedTalk, replyTalk, replyTalkOf,
 import { LoopRefusal, loopConfig, reviewHeld } from
   "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
-import { sha } from "./gen-loop-record.mjs";
+import { parseReview, sha } from "./gen-loop-record.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { lastChecks, mustBeRead, reviewerReads }
   from "./chat-final.mjs";
@@ -31,11 +31,41 @@ import { askAll, passedOlder } from "./chat-turn.mjs";
 import { turnAnswered, turnMessage, turnMessages, turnRetry,
   turnTexts }
   from "./turn-stop.mjs";
-import { carried, NOTE, OUT, outcomesOf, ownerTerms, review, talkSay, told }
+import { carried, NOTE, OUT, outcomesOf, ownerTerms, told }
   from "./chat-seat.mjs";
-import { usageContext } from "./usage.mjs";
-export { talkSay };
+import { orderAsk } from "./order-context.mjs";
+import { usageContext, withUsage } from "./usage.mjs";
 export { chatAsk } from "./chat-ask.mjs";
+
+// what these calls make or judge, for the guides (4zn)
+const ACTIONS = ["judge:client-message"];
+
+const FORM = "Review this reply to a client against the segments. Answer "
+  + 'one JSON object {"adjustments":[{"what","where","rule"}],"checked":'
+  + '[{"segment","reason"}]}. An empty list needs a reason per segment.';
+export async function review(o, pool, models, ctx, said, cost) {
+  const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
+  const ask = orderAsk(raw, o.orderFile);
+  const a = await withUsage({ actions: ACTIONS,
+    ...ctx, step: `${ctx.step}-review`,
+    stepKind: "review" }, () =>
+    ask({ channel: "loop-review",
+      model: models.review, system: FORM, step: "review",
+      task: `${carried(pool.segments)}\n\n--- reply ---\n${said}` }));
+  cost.usd += a.costUsd ?? 0;
+  return parseReview(a.text, pool.segments);
+}
+
+/** One seat call of the reply talk. */
+export const talkSay = (o, ctx, cost) => async (who, model, system, task) => {
+  const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
+  // metered under the caller's job, as the review is
+  const a = await withUsage({ actions: ACTIONS, ...ctx, role: who,
+    step: "chat-talk" }, () => orderAsk(raw, o.orderFile)({
+    channel: "chat-reply", model, system, step: "review", task }));
+  cost.usd += a.costUsd ?? 0;
+  return a.text;
+};
 
 /** The words of the reply tool's last call, where the seat has one. */
 const spokenIn = (r, calls) => calls.findLast((c) =>
