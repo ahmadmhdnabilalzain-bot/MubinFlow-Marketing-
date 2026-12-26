@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { Button, Card, CardHeader, EmptyState, Field, Input, Status }
   from "../../../../components/app";
 import { Shell } from "../../../../components/shell";
+import { appLine } from "../../../../lib/app-lines";
 import { requireOwner } from "../../../../server/owner/access";
 import { ownerOrder } from "../../../../server/sign/orders";
 import { notFound } from "next/navigation";
@@ -22,6 +23,13 @@ export default async function SignOrder({ params, searchParams }: {
   const t = await getTranslations("orderConfirm");
   const arabicUi = (await getLocale()) === "ar";
   const r = await ownerOrder(seat, id);
+  if (!r.ok && r.code === "not-yours") {
+    return <Shell kit seat={seat} home="/sign/orders"><p role="alert"
+      data-testid="not-yours" className={"app-scope app-t-body mx-auto "
+      + "max-w-3xl px-4 pt-6 text-app-bad md:px-8"}>
+      {appLine("app-setup", "orderNotOurs", arabicUi ? "ar" : "en")}
+    </p></Shell>;
+  }
   if (!r.ok) notFound();
   const v = r.value;
   const step = v.next === "sign-brief" ? "brief" as const

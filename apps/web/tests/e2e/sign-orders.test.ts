@@ -24,6 +24,13 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
   const folder = makeRun();
   const { root } = madeBrief(REPO, "soe-");
+  // a second order that is a client's own
+  const theirs = path.join(root, "their-order");
+  fs.cpSync(path.join(root, ID), theirs, { recursive: true });
+  const f = path.join(theirs, "order.json");
+  const o = JSON.parse(fs.readFileSync(f, "utf8")) as object;
+  fs.writeFileSync(f, JSON.stringify({ ...o, orderId: "their-order",
+    client: "their-order", ownSite: false }));
   fs.mkdirSync(OUT, { recursive: true });
   app = await startApp(folder, PORT, { MARKETING_AUTH: "scripted",
     MARKETING_OWNER_EMAILS: OWNER, MF_JOBS_ROOT: root,
@@ -53,6 +60,22 @@ describe("the owner's page for signing", () => {
     expect(r?.status()).toBe(404);
     await ctx.close();
   }, 120_000);
+  it("a client's order is refused aloud and is not listed", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390,
+      height: 700 } });
+    ctx.setDefaultTimeout(90_000);
+    const p = await ctx.newPage();
+    await signIn(p, OWNER);
+    await p.goto(`${app.url}/sign/orders/their-order`);
+    expect(await p.locator('[data-testid="not-yours"]').innerText())
+      .toMatch(/only that client can sign it/);
+    expect(await p.locator('[data-testid="word"]').count()).toBe(0);
+    await p.screenshot({ path: `${OUT}/client-order-phone.png` });
+    await p.goto(`${app.url}/sign/orders`);
+    await p.waitForSelector(`a[href$="/sign/orders/${ID}"]`);
+    expect(await p.locator('a[href$="their-order"]').count()).toBe(0);
+    await ctx.close();
+  }, 240_000);
   for (const [name, w, h] of [["phone", 390, 900],
     ["desktop", 1280, 900]] as const) {
     it(`shows the brief, refuses a wrong word, signs, ${name}`, async () => {

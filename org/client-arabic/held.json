@@ -2469,6 +2469,9 @@
    ]
   },
   "app-setup": {
+   "orderNotOurs": [
+    "This order is a client's own, so only that client can sign it."
+   ],
    "start-label": [
     "Start of the period"
    ],

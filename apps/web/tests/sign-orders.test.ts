@@ -80,16 +80,38 @@ describe("the owner's page for signing", () => {
     expect(await signOrder(owner, ID, "readback", "Confirmed"))
       .toMatchObject({ ok: false, code: "not-ready" });
   });
-  it("planted: the owner signs nothing for a client's order", async () => {
-    const before = text();
-    const { ownSite: _, ...theirs } = JSON.parse(before);
-    fs.writeFileSync(file(), JSON.stringify(theirs));
-    expect(await signOrder(owner, ID, "brief", "Confirmed"))
-      .toMatchObject({ ok: false, code: "not-ready",
-        message: expect.stringMatching(/signoff-self-signed/) });
-    expect(JSON.parse(text()).signed).not.toContain("client-brief");
-    fs.writeFileSync(file(), before);
-  });
+  it("planted: a client's order is refused aloud to the owner's page",
+    async () => {
+      const before = text();
+      const { ownSite: _, ...theirs } = JSON.parse(before);
+      fs.writeFileSync(file(), JSON.stringify(theirs));
+      const named = { ...owner as object, signer: {
+        userId: ownerUserId(OWNER), name: "Test owner",
+        role: "operator" } } as never;
+      const no = { ok: false, code: "not-yours",
+        message: expect.stringMatching(/only that client can sign/) };
+      for (const step of ["brief", "readback"] as const) {
+        expect(await signOrder(named, ID, step, "Confirmed"))
+          .toMatchObject(no);
+      }
+      expect(await ownerOrder(named, ID)).toMatchObject(no);
+      expect(await ownerOrders(named)).toEqual({ ok: true, value: [] });
+      expect(JSON.parse(text()).signed).not.toContain("client-brief");
+      fs.writeFileSync(file(), before);
+    });
+  it("a client signs by their seat's client id, another's member never",
+    async () => {
+      const other = madeBrief(REPO, "so-theirs-", false);
+      process.env["MF_JOBS_ROOT"] = other.root;
+      const seatOf = (client: string) => ({ session: "s", client,
+        reader: "client" as const, signer: { userId: "u", name: "Noor",
+          role: "owner" } }) as never;
+      expect(await signOrder(seatOf("other-co"), ID, "brief", "Confirmed"))
+        .toMatchObject({ ok: false, code: "not-found" });
+      expect(await signOrder(seatOf(ID), ID, "brief", "Confirmed"))
+        .toEqual({ ok: true, value: true });
+      process.env["MF_JOBS_ROOT"] = root;
+    });
   it("the word signs the brief, logs it, and the door opens", async () => {
     const door = await import(/* @vite-ignore */ pathToFileURL(path.join(
       REPO, "tools/lib/model-door.mjs")).href);

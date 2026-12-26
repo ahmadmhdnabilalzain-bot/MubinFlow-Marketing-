@@ -12,6 +12,15 @@ import {
 import { madeAwaitingBrief } from './lib/made-order.mjs';
 
 const copyOrder = async () => (await madeAwaitingBrief()).file;
+/** The made firm's own seat, by its client id. */
+const THEIRS = 'nakhla-site';
+/** The same order as the agency's own. */
+async function ourOrder() {
+  const f = await copyOrder();
+  const o = JSON.parse(fs.readFileSync(f, 'utf8'));
+  fs.writeFileSync(f, JSON.stringify({ ...o, ownSite: true }, null, 2));
+  return f;
+}
 
 test('the view shows the brief first, the read-back page not yet', async () => {
   const v = ownerView(await copyOrder());
@@ -23,16 +32,17 @@ test('the view shows the brief first, the read-back page not yet', async () => {
 test('a wrong word signs nothing', async () => {
   const f = await copyOrder();
   const before = fs.readFileSync(f, 'utf8');
-  const r = await ownerSign(f, 'brief', { typed: 'banana', by: 'Owner' });
+  const r = await ownerSign(f, 'brief', { typed: 'banana', by: 'Noor',
+    client: THEIRS });
   assert.equal(r.ok, false);
-  assert.ok(r.lines.some((l) => l.startsWith('REFUSED')));
+  assert.match(r.lines.join(' '), /signoff-wrong-word/);
   assert.equal(fs.readFileSync(f, 'utf8'), before);
 });
 
 test('the read-back refuses a word while the page is not current', async () => {
   const f = await copyOrder();
   const r = await ownerSign(f, 'readback', { typed: 'Confirmed',
-    by: 'Owner' });
+    by: 'Noor', client: THEIRS });
   assert.equal(r.ok, false);
   assert.match(r.lines[0], /not ready/);
 });
@@ -47,10 +57,8 @@ test('a page made before the brief was signed is not current', async () => {
   assert.equal(readBackCurrent(o), true);
 });
 
-test('the right word signs the brief in the copy, history logged', async () => {
-  const f = await copyOrder();
-  const r = await ownerSign(f, 'brief', { typed: 'Confirmed',
-    by: 'Test owner' });
+const signed = async (f, who) => {
+  const r = await ownerSign(f, 'brief', { typed: 'Confirmed', ...who });
   assert.equal(r.ok, true, r.lines.join('\n'));
   const o = JSON.parse(fs.readFileSync(f, 'utf8'));
   assert.ok(o.signed.includes('client-brief'));
@@ -59,4 +67,33 @@ test('the right word signs the brief in the copy, history logged', async () => {
   const j = fs.readFileSync(path.join(`${f}.store`, 'store',
     `${o.client}.jsonl`), 'utf8');
   assert.match(j, /approved client-brief/);
+};
+
+test('the client\'s own seat signs their brief, history logged', async () => {
+  await signed(await copyOrder(), { by: 'Noor', client: THEIRS });
+});
+
+test('the owner\'s page signs our own order', async () => {
+  await signed(await ourOrder(), { by: 'Owner' });
+});
+
+test('nobody else signs a client\'s brief, whatever their name', async () => {
+  const f = await copyOrder();
+  const before = fs.readFileSync(f, 'utf8');
+  for (const who of [{ by: 'Test owner' }, { by: 'Mariam' },
+    { by: 'Noor', client: 'other-co' }]) {
+    for (const step of ['brief', 'readback']) {
+      const r = await ownerSign(f, step, { typed: 'Confirmed', ...who });
+      assert.equal(r.ok, false, `${step} by ${JSON.stringify(who)}`);
+      assert.match(r.lines[0], /sign-not-your-order/);
+    }
+  }
+  assert.equal(fs.readFileSync(f, 'utf8'), before);
+});
+
+test('another client\'s seat signs nothing of ours', async () => {
+  const f = await ourOrder();
+  const r = await ownerSign(f, 'brief', { typed: 'Confirmed', by: 'Noor',
+    client: 'other-co' });
+  assert.match(r.lines[0], /sign-not-your-order/);
 });
