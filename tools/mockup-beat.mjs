@@ -8,6 +8,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--round 1] [--seed n]
 import 'tsx';
 import fs from 'node:fs';
+import { holdJudged } from './lib/judge-held.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -105,6 +106,8 @@ export async function main(argv) {
   fs.mkdirSync(path.join(OUT, 'verdicts'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'verdicts', `${a.id}.json`),
     `${JSON.stringify(v, null, 1)}\n`);
+  holdJudged({ dir: path.join(OUT, 'verdicts'), job: JOB, kind: 'mockup',
+    subject: a.id }, v.talk);
   console.log(`${a.id} vs ${a.page} r${a.round}: ${v.outcome}; ours `
     + `${v.oursOverall}; falls ${v.falls.map((f) => `${f.criterion} `
       + `${f.ours}<${f.floor}`).join(', ') || 'none'}; USD ${v.costUsd}`);

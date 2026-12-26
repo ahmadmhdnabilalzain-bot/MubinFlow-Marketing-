@@ -99,5 +99,9 @@ const backOn = (job, seats) => async (t, at) => {
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
   }
-  return talks[0];
+  return plain(talks[0]);
 };
+
+/** A judge's talk goes into its verdict, which the strict contract reads:
+ * the tools' own count of askings stays off it. */
+export const plain = ({ asks: _counted, ...t }) => t;

@@ -2,10 +2,13 @@
 // record the job keeps of an order, and the doors it needs of the rest
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
+import type { OrderRecord } from "./order-kind";
 import type { CaptionRules } from "./social-caption-gate";
 import type { Words } from "./social-order-lines";
 import type { Best, Mix } from "./social-calendar";
 import type { Making } from "./social-window";
+
+import type { HeldRow } from "./types";
 
 export type { Words };
 
@@ -85,6 +88,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   check?: "todo" | "passed" | "returned" | "script"
     | "unprepared";
   reasons?: string[]; checkedAt?: string;
+  /** The alarms of the talk that holds it, until answered. */
+  talkHeld?: OrderRecord["held"];
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
   /** A video only (4xa): where its script stands. The video is made
@@ -128,7 +133,13 @@ export type CommentPort = { file(row: CommentRow): Promise<unknown>;
   readAll(client: string): Promise<CommentRead[]> };
 
 /** What the job remembers of an order. */
+/** A made set, or why not; held talks come as their rows. */
+export type MadeSet = { ok: true; pieces: SocialPiece[] }
+  | { ok: false; message: string; code?: "held"; held?: HeldRow[] };
+
 export type SocialRecord = { step: string; since: string;
+  /** The alarms of the talks that hold the make step. */
+  talkHeld?: OrderRecord["held"];
   /** The month's making window, and the first day it runs from. */
   making?: Making; firstDay?: string; mix?: Mix;
   /** The account's best hours per platform, when it has insights. */
@@ -190,7 +201,7 @@ export type ClientAct = { id: string; piece: string; at: string } & (
 export type SeniorAnswer = { ok: true; piece?: SocialPiece }
   | { ok: false; reasons: string[];
     /** Held on a talk: nothing is to be made again. */
-    held?: boolean };
+    held?: boolean; rows?: HeldRow[] };
 
 /** A file the client attached to the order: what was kept of it. */
 export type SocialAttached = { id: string; kind: "glb" | "lottie" | "rive"
@@ -217,16 +228,13 @@ export interface SocialOrderPorts {
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):
-  Promise<{ ok: true; pieces: SocialPiece[] }
-  | { ok: false; message: string }>;
+  Promise<MadeSet>;
   /** The month plan of the script-first flow (4xa): every piece with
    * its hook, caption and hashtags; statics and carousels made whole;
    * a video as its script only, no picture or film. When the door is
    * there, `makeSet` is not used. */
   makePlan?(client: string, order: string, count: number, at: string,
-    firstDay?: string, mix?: Mix):
-  Promise<{ ok: true; pieces: SocialPiece[] }
-  | { ok: false; message: string }>;
+    firstDay?: string, mix?: Mix): Promise<MadeSet>;
   /** Makes piece `n` (from 0) alone, fed by the comments so far
    * (4wr); a one-at-a-time order waits without it. */
   makeNext?(client: string, order: string, n: number, at: string,
@@ -252,6 +260,10 @@ export interface SocialOrderPorts {
   /** The senior seat's decision on a piece before the client sees it. */
   senior(client: string, order: string, p: SocialPiece):
   Promise<SeniorAnswer>;
+  /** The words that answered a held row's alarm, taken to its talk. */
+  release?(client: string, order: string,
+    said: { matter: string; words: string; by: string;
+      clock?: boolean }): Promise<void>;
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;

@@ -32,5 +32,6 @@ export async function writeBrief({ id, facts, write, seat, generate,
     ask: (q) => seat(q, text) });
   return r.status === 'signed-off'
     ? { ok: true, brief: text, reviewer: r.by }
-    : no(`logo brief: ${r.status} by ${r.by}`);
+    : { ...no(`logo brief: ${r.status} by ${r.by}`), ...(r.status === 'held'
+      ? { stopped: { matter: 'client-brief', seat: r.by } } : {}) };
 }

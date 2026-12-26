@@ -5,6 +5,8 @@ import { approve } from './approval-run.mjs';
 import { talkProblems, talksAt } from './talks.mjs';
 import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
+import { dropRows, heldAt, pieceRows, releasePiece }
+  from './social-held.mjs';
 import {
   filesOf, isFilm, motionReasons, sameMotion, seatFacts
 } from './social-film.mjs';
@@ -45,7 +47,11 @@ export function seniorSeam(k) {
       const { talks, save } = talksAt(at);
       // held on a talk, nothing is made again, whatever else is wrong
       const held = () => (talkProblems(talks).length ? { held: true } : {});
-      if (broken.length) return { ok: false, reasons: broken, ...held() };
+      if (broken.length) {
+        return { ok: false, reasons: broken, ...held(),
+          ...(held().held ? { rows: pieceRows(dir(c, o), jobOf(o), p.id,
+            'account-manager', broken.join('; ')) } : {}) };
+      }
       const notes = await watchFor?.() ?? [];
       const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
       const ask = async (i) => {
@@ -111,10 +117,13 @@ export function seniorSeam(k) {
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework, work: () => cur,
         secondRead: k.secondRead, body: cur, talks, save,
+        heldAt: heldAt(dir(c, o), p.id),
         brief: JSON.stringify(b), order: jobOf(o),
         job: jobOf(o), root: k.root });
-      // signed off or held: approve() gives nothing else here
-      if (r.why) return { ok: false, reasons: [r.why], held: true };
+      // held, by a talk or with none open: a row, so the alarm goes out
+      const stop = (why) => ({ ok: false, reasons: why, held: true,
+        rows: pieceRows(dir(c, o), jobOf(o), p.id, r.by, why.join('; ')) });
+      if (r.why) return stop([r.why]);
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
       // a piece whose calls opened no guide is not shown (4zt): it goes
       // back to be made again through the flow
@@ -123,15 +132,19 @@ export function seniorSeam(k) {
       if (bare.length) return { ok: false, reasons: bare, ...held() };
       // a piece with a talk still open, a ruling unmet, is not handed on
       const open = talkProblems(talks);
-      if (open.length) return { ok: false, reasons: open, held: true };
-      return r.status === 'signed-off' ? { ok: true, piece: { ...now,
-        caption: cur.caption, ...(cur.left ? { left: cur.left } : {}),
-          files: film ? filesOf(p.id, film)
-          : now.files, ...(film ? { film: sheet ? { ...film,
-          planSheet: sheet } : film } : {}) } }
-        : { ok: false, reasons, held: true };
+      if (open.length) return stop(open);
+      if (r.status !== 'signed-off') {
+        return stop(reasons.length ? reasons : [`${r.by} did not pass it`]);
+      }
+      dropRows(dir(c, o), jobOf(o), p.id);
+      return { ok: true, piece: { ...now, caption: cur.caption,
+        ...(cur.left ? { left: cur.left } : {}),
+        files: film ? filesOf(p.id, film) : now.files,
+        ...(film ? { film: sheet ? { ...film, planSheet: sheet }
+          : film } : {}) } };
     },
   };
   return { senior: (c, o, p) => bounded(c, o, p,
-    () => seams.senior(c, o, p)) };
+    () => seams.senior(c, o, p)),
+  release: async (c, o, said) => releasePiece(dir(c, o), jobOf(o), said) };
 }
