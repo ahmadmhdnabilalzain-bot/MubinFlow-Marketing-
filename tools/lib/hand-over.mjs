@@ -15,7 +15,7 @@ import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
 import { followRows, heard, quietly } from './hand-over-heard.mjs';
 import { newWords } from './talk-maker.mjs';
-import { awaitsSign, fileRound, nextRound, unfiled, unsigned }
+import { awaitsSign, fileRound, nextRound, unsigned }
   from './hand-over-round.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, TALK_CHARS, settle, unsettled }
@@ -58,7 +58,12 @@ function hadOf(order) {
   // ruled and not acted on is not confirmed
   const ids = new Set((order.talks ?? [])
     .filter((t) => !unsettled(t)).map((t) => t.id));
+  // a ruling against a version stands against it for good, acted on or
+  // not: what meets it is the next version, filed under its own id
+  const ruledAgainst = (at) => (order.talks ?? []).some((t) =>
+    t.stands === false && t.id.startsWith(`hand-over/${at}>`));
   return (h, reader) => ids.has(idOf(h, reader))
+    && !ruledAgainst(`${h.artifact}@${h.version}`)
     && !against(order.talks, `${h.artifact}@${h.version}`).length;
 }
 
@@ -225,10 +230,8 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
     order,
     save: () => writeAtomic(file, `${JSON.stringify(order, null, 2)}\n`) };
   const had = hadOf(order);
-  const lost = (h) => !PRODUCER[h.artifact] && unfiled(order, order.talks
-    .find((t) => t.id === idOf(h, h.reader)));
-  const waiting = handOvers(order).filter((h) => (!had(h, h.reader)
-    || lost(h)) && (!deps.only || deps.only.has(idOf(h, h.reader))));
+  const waiting = handOvers(order).filter((h) => !had(h, h.reader)
+    && (!deps.only || deps.only.has(idOf(h, h.reader))));
   try {
     for (const reader of new Set(waiting.map((h) => h.reader))) {
       await handTo(c, reader, waiting.filter((h) => h.reader === reader));

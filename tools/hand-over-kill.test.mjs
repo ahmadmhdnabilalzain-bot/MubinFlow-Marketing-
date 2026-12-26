@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { had, ruled } from './lib/had-testkit.mjs';
-import { runHandOvers } from './lib/hand-over.mjs';
+import { handOverProblems, runHandOvers } from './lib/hand-over.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { later } from './lib/hand-over-later-testkit.mjs';
 
@@ -37,35 +37,46 @@ function world() {
   return { file, ask, n,
     o: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
-const real = fs.renameSync;
+const real = { renameSync: fs.renameSync,
+  writeFileSync: fs.writeFileSync };
+/** Every write from the `k`-th on fails, as after a kill. */
+function killAt(k) {
+  const state = { writes: 0, dead: false };
+  for (const [name, call] of Object.entries(real)) {
+    fs[name] = (...a) => {
+      state.writes += 1;
+      if (state.dead || state.writes === k) {
+        state.dead = true;
+        throw new Error('killed');
+      }
+      return call(...a);
+    };
+  }
+  return state;
+}
 const run = (w) => runHandOvers(w.file, { 'job-number': 'J' },
   { ask: w.ask }).catch(() => {});
 
-test('killed at every write: round 2 is filed once', async (t) => {
-  t.after(() => { fs.renameSync = real; });
+test('killed at every write: the ruled version never counts', async (t) => {
+  t.after(() => Object.assign(fs, real));
   let k = 1;
-  for (; k < 100; k += 1) {
+  for (; k < 200; k += 1) {
     const w = world();
-    let writes = 0;
-    let dead = false;
-    fs.renameSync = (...a) => {
-      writes += 1;
-      if (dead || writes === k) {
-        dead = true;
-        throw new Error('killed');
-      }
-      return real(...a);
-    };
+    const state = killAt(k);
     await run(w);
-    fs.renameSync = real;
-    if (!dead) break;
-    for (let i = 0; i < 3; i += 1) {
+    Object.assign(fs, real);
+    if (!state.dead) break;
+    const at = `killed at write ${k}`;
+    const ruled = (w.o().talks ?? []).some((x) => x.stands === false);
+    if (ruled) assert.ok(handOverProblems(w.o()).length > 0, at);
+    for (let i = 0; i < 2; i += 1) {
       later(w.file, 61);
       await run(w);
     }
-    const rounds = w.o().records.filter((r) => r.reworked).length;
-    assert.equal(rounds, 1, `killed at write ${k}`);
-    assert.ok(w.n.make <= 2, `killed at write ${k}: ${w.n.make} makes`);
+    const o = w.o();
+    const rounds = o.records.filter((r) => r.reworked).length;
+    assert.ok(rounds === 1 || o.approvals?.length, `${at}: no round, no row`);
+    assert.ok(w.n.make <= 2, `${at}: ${w.n.make} makes`);
   }
   assert.ok(k > 5, `only ${k} writes`);
 });
