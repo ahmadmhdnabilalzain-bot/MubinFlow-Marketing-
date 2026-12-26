@@ -19,6 +19,7 @@ import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
+import { CAPPED } from "./talks";
 import type { MarketingTalkShelf } from "@payroll/engine/marketing";
 import {
   ArabicTalks, READER, WRITER, type ArabicRole,
@@ -206,8 +207,10 @@ export async function marketingArabicApproved(
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {
     await talks.finish(d);
-    await talks.unheard(mute);
+    // at the ceiling the clock is given nothing to wake
+    if (!talks.capped) await talks.unheard(mute);
   }
+  if (talks.capped) held = CAPPED;
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;
   const approved = held === undefined;

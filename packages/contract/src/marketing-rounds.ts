@@ -13,6 +13,11 @@ export const MARKETING_TALK_ASKS = 3;
  * in all, then the talk waits for a person. */
 export const MARKETING_TALK_RULING_ASKS = 2;
 
+/** The manager's paid questions on one text of the Arabic review, rulings
+ * and take-backs together. At the ceiling nothing more is asked and the
+ * text is held: it never approves one. It is the most one text needed. */
+export const MARKETING_ARABIC_RULER_ASKS = 13;
+
 /** No seat is asked to be short (5dp). The same words as in tools/. */
 export const MARKETING_SAY_FULL =
   "Give everything the other needs to do the work: each point, in full.";
