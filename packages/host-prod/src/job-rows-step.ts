@@ -127,6 +127,12 @@ export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
     const root = jobsRoot(env);
     const failed: string[] = [];
     const live = new Set<string>();
+    // a row whose talk ended goes first (the tools' own lock and rule)
+    const { dropEnded } = await import(path.join(REPO,
+      "tools/lib/team-rows.mjs")) as { dropEnded: (root: string) => void };
+    try { dropEnded(root); } catch (e) {
+      failed.push(`ended rows: ${String((e as Error)?.message ?? e)}`);
+    }
     // one list that fails silences no other
     for (const file of lists(root)) {
       await tell(h, root, file, live).catch((e) => {

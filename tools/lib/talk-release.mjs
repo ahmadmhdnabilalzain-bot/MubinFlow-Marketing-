@@ -15,6 +15,7 @@ import { afterRelease } from './held-join.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
+import { talkAt } from './team-rows.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -85,14 +86,32 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
   return done;
 }
 
-/** The talk of a team row opened with the words; false where nothing of
- * its file was. */
-const openedAt = ({ talkFile }, words, by, matter, clock) => Boolean(talkFile
-  && releaseFile(talkFile, words, by, matter, [], clock).length);
+/** Takes away a row no talk can end: the file it names holds none. */
+export function closeLostRow(matter) {
+  const file = path.join(teamRoot(), 'held.json');
+  return withFile(file, () => {
+    const rows = heldList(file) ?? [];
+    const left = rows.filter((r) => r.matter !== matter
+      || (r.talkFile && talkAt(r.talkFile, r.talk)));
+    if (left.length === rows.length) return false;
+    writeList(file, left);
+    return true;
+  });
+}
+
+/** The held talk of a team row opened with the words; false where its file
+ * holds no such held talk. A ruled talk that waits on work is not held: it
+ * takes no words here and keeps its row. */
+function openedAt({ talkFile, talk }, words, by, matter, clock) {
+  const t = talkFile && talkAt(talkFile, talk);
+  if (!t || !(held(t) || t.turns.at(-1)?.reasked)) return false;
+  return releaseFile(talkFile, words, by, matter, [], clock).length > 0;
+}
 
 /** The release of a row of the list of all jobs: its talk is opened first,
- * and only then the row goes. 'none' where there is no row, 'shut' where
- * nothing opened and the row stays. */
+ * and only then the row goes. 'none' where there is no row; where nothing
+ * opened the row stays: 'ruled' (its talk waits on work), 'lost' (no talk
+ * on its file). */
 export function releaseTeamRow(matter, words, by) {
   const file = path.join(teamRoot(), 'held.json');
   return withFile(file, () => {
@@ -100,7 +119,10 @@ export function releaseTeamRow(matter, words, by) {
     const mine = rows.filter((r) => r.matter === matter);
     if (!mine.length) return 'none';
     const opened = mine.filter((r) => openedAt(r, words, by, matter));
-    if (!opened.length) return 'shut';
+    if (!opened.length) {
+      return mine.some((r) => r.talkFile && talkAt(r.talkFile, r.talk))
+        ? 'ruled' : 'lost';
+    }
     writeList(file, rows.filter((r) => !opened.includes(r)));
     return 'opened';
   });

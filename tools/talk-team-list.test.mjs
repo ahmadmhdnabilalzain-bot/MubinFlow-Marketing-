@@ -12,6 +12,7 @@ import { held } from './lib/talk-ruling.mjs';
 import { readKept } from './lib/talks.mjs';
 import { withOutcome } from './lib/run-outcome.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
+import { dropEnded } from './lib/team-rows.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'team-list-'));
 process.env.MF_JOBS_ROOT = root;
@@ -136,3 +137,42 @@ test('a release that opens nothing keeps the row and says so', async () => {
   assert.equal(list().length, 1);
   fs.rmSync(path.join(root, 'held.json'));
 });
+
+/** A ruled talk that waits for the work: not held, nothing to open. */
+const ruled = () => ({ id: 'r/1', state: 'confirmed', stands: false,
+  channel: 'pair-judge', asker: 'copywriter', to: 'creative-director',
+  ruler: 'managing-director', turns: [{ kind: 'ask', by: 'copywriter',
+    text: 'Is it usable?', at: '2026-01-01T00:00:00Z' },
+  { kind: 'ruling', by: 'managing-director', text: 'Cut it.',
+    at: '2026-01-01T01:00:00Z' }] });
+
+test('a ruled talk stays on a hand release, says why, and closes by itself',
+  () => {
+    run(UNFILED, JSON.stringify(ruled()));
+    const [row] = list();
+    const got = paste(row.why);
+    assert.equal(got.status, 1);
+    assert.match(got.stderr, /nothing to open: the ruling is being acted/);
+    assert.match(got.stderr, /closes by itself when the work is confirmed/);
+    assert.match(got.stderr, /operations manager/);
+    dropEnded(root);
+    assert.equal(list().length, 1, 'still waiting: the row stays');
+    const kept = readKept(row.talkFile, {});
+    kept.talks[0].acted = { words: 'Cut.' };
+    fs.writeFileSync(row.talkFile, JSON.stringify(kept));
+    dropEnded(root);
+    assert.deepEqual(list(), []);
+  });
+
+test('a row whose talk file is gone is closed by the printed command',
+  () => {
+    run(UNFILED, JSON.stringify(quiet()));
+    const [row] = list();
+    fs.rmSync(row.talkFile);
+    const got = paste(row.why);
+    const [, close] = /To close it: (.*)$/m.exec(got.stderr);
+    const closed = spawnSync('bash', ['-lc', close], { cwd: os.tmpdir(),
+      encoding: 'utf8', env: { HOME: os.homedir(), PATH: '/usr/bin:/bin' } });
+    assert.equal(closed.status, 0, closed.stderr);
+    assert.deepEqual(list(), []);
+  });

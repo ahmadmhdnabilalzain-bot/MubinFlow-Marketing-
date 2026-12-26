@@ -172,3 +172,41 @@ describe("a row that is gone", () => {
     await h.close();
   });
 });
+
+describe("a row of a ruled talk that waits on work", () => {
+  it("goes up if nobody acts, and closes once the talk is done", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const now = hand();
+    const h = await host(await freshDb(), { now });
+    const talk = { id: "r/1", state: "confirmed", stands: false, turns: [] };
+    const talkFile = path.join(root, "team-talks", "r.json");
+    put(root, "team-talks/r.json", { talks: [talk] });
+    put(root, "held.json", [{ ...row("job unknown")[0], matter: "r/1",
+      talk: "r/1", talkFile, at: h.time.iso() }]);
+    const step = async () => {
+      process.env["MF_JOBS_ROOT"] = root;
+      try {
+        await runnerSteps(h, {}, "runner")
+          .find((s) => s.id === "job-rows")!.run();
+      } finally { delete process.env["MF_JOBS_ROOT"]; }
+    };
+    const alarm = async () => {
+      const got = await h.ports.store.list("us", "alarm");
+      return got.ok ? got.records[0]!.record : undefined;
+    };
+    await step();
+    now.add(3 * 86_400_000);
+    await putPasses(h);
+    await workRound({ db: h.db, now: h.time.ms, id: "w", slots: 4,
+      handlers: h.queue.handlers, settings: h.queue.settings,
+      budgetFallback: h.config.queue.dailyBudgetMicros });
+    expect((await alarm())?.escalatedTo).toBe("operations-manager");
+    expect((await alarm())?.closedAt).toBeUndefined();
+    put(root, "team-talks/r.json", { talks: [{ ...talk, acted: {} }] });
+    await step();
+    expect(JSON.parse(fs.readFileSync(path.join(root, "held.json"), "utf8")))
+      .toEqual([]);
+    expect((await alarm())?.closedAt).toBeDefined();
+    await h.close();
+  });
+});
