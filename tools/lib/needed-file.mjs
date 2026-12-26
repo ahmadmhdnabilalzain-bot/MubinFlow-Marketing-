@@ -10,7 +10,9 @@ import { parseJson } from './own-record.mjs';
 
 const MATTER = 'unreadable-files';
 
-const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+// not `new URL('../..', …)`: the web bundler reads that as a file to pack
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '../..');
 
 /** Where a file the order names lies: the one place its readers open it,
  * from the repository's root, where the flow runs and names it. Nowhere
