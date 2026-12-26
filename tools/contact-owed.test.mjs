@@ -7,7 +7,9 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { contactDue } from './lib/contact-check.mjs';
 import { ruledOn } from './lib/contact-talk.mjs';
+import { config } from './lib/gen-loop-testkit.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
+import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { FAULT, read, site } from './lib/contact-testkit.mjs';
 
@@ -307,4 +309,22 @@ test('a stopped finding: ruled against again, it is owed again', async () => {
   w.next();
   assert.deepEqual(await w.run(), { ok: true });
   assert.equal(w.rows().length, 0);
+});
+
+test('the host job once: the fault reaches the builder, one talk', async () => {
+  const w = site({ findings: [DEV] });
+  const got = {};
+  const port = websiteOrderPort('us', { o1: w.file }, {}, false, {
+    'bar-compare': { ...w.deps, loop: config(false) },
+    'website-build': async (c) => {
+      got.told = c.differences;
+      return { ok: false, code: 'failed', told: true, message: 'stop' };
+    } });
+  const out = await port.run('us', 'o1', 'bar-compare');
+  assert.match(got.told ?? '', /The button is hidden/, JSON.stringify(out));
+  assert.equal(w.count('contact-check'), 1);
+  assert.equal(w.count('contact-sign'), 1);
+  assert.deepEqual(w.talks().map((t) => [t.to, t.state]),
+    [['web-developer', 'open']]);
+  assert.deepEqual(w.rows(), []);
 });
