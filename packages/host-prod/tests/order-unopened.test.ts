@@ -1,0 +1,55 @@
+// A paid website order that cannot be opened: the account manager has one
+// row that says which order, what is missing and who does what, is told
+// again while nobody acts, and the row closes when the order opens.
+import fs from "node:fs";
+import path from "node:path";
+import { expect, it } from "vitest";
+import { filesIn } from "../src";
+import { CLIENT, hand } from "./kit";
+import { world } from "./order-world";
+import "../../../tools/lib/gate-testkit.mjs";
+
+it("keeps a row for a paid order with no signed intake", async () => {
+  const clock = hand();
+  const w = await world("website", (dir, tools) => ({ env: {
+    MARKETING_ORDERS_DIR: dir }, order: { files: filesIn(dir), tools,
+    flow: { main: async () => undefined }, makers: {} } }),
+  { now: clock });
+  const sent: string[] = [];
+  const put = w.h.ports.notify.put.bind(w.h.ports.notify);
+  w.h.ports.notify.put = async (client, n) => {
+    sent.push((n as { refersTo: string[] }).refersTo.join(" "));
+    return put(client, n);
+  };
+  expect((await w.s.callback(w.ev.body, w.ev.signature)).ok).toBe(true);
+  await w.round();
+  const rows = async () => {
+    const l = await w.h.ports.store.list(CLIENT, "alarm", () => true);
+    return (l.ok ? l.records : []).map((x) => x.record)
+      .filter((a) => a.subject.includes(w.order));
+  };
+  expect(await rows()).toHaveLength(1);
+  expect((await rows())[0]).toMatchObject({ owner: "account-manager",
+    shelf: "run" });
+  for (const word of [w.order, "PAID", "signed intake",
+    "account manager"]) expect((await rows())[0]!.figures).toContain(word);
+  const told = () => sent.filter((k) =>
+    k.includes(w.order.toLowerCase())).length;
+  const before = told();
+  clock.add(26 * 3_600_000);
+  await w.round();
+  await w.round();
+  expect(told()).toBeGreaterThan(before);
+  expect(await rows()).toHaveLength(1);
+  // the order's file now stands: the next try finds it and it starts
+  const file = path.join(w.dir, CLIENT, "order.json");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ client: CLIENT, job: "client",
+    orderId: w.order, pictures: 5, brand: { kind: "existing" },
+    orderVersion: 1, payments: [] }));
+  clock.add(26 * 3_600_000);
+  await w.round();
+  await w.round();
+  expect((await rows())[0]!.closedAt).toBeDefined();
+  await w.h.close();
+}, 120_000);

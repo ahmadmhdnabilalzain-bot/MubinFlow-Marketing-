@@ -22,6 +22,7 @@ import { afterReadBack } from "./read-back-order";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
+import { openedAtLast, tellUnopened } from "./paid-not-started";
 import {
   OTHER_ORDER, openWebsiteOrder, otherOrderStands, standingOrder,
   tellOtherOrder,
@@ -140,8 +141,14 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
         : undefined;
       await applyPayments(h.db, w.order!.files);
       // not opened: the order stays open and is tried again
-      if (open && !open.ok) return { ok: true, retry: true,
-        message: `website: ${open.message}` };
+      if (open && !open.ok) {
+        // another order's file has its own row, told above
+        if (open.code !== "other-order") {
+          await tellUnopened(h, p.client, p.order, open.code, open.message);
+        }
+        return { ok: true, retry: true, message: `website: ${open.message}` };
+      }
+      if (open) await openedAtLast(h, p.client, p.order);
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
