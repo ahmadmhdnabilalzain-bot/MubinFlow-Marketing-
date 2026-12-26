@@ -20,6 +20,7 @@ import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
 import { talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
+import { atHome } from './talk-home.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -33,7 +34,8 @@ export const talksOf = (order, step) => talksUnder(order.talks,
 
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file) {
-  const talks = readOrder(file).talks ?? [];
+  // its held rows are the order's
+  const talks = atHome(readOrder(file).talks ?? [], { file });
   return { talks, save: () => writeOrderFile(file,
     { ...readOrder(file), talks }) };
 }
