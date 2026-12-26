@@ -76,13 +76,15 @@ function approvedDoc(file, order, artifact) {
   // been written over by a version they never saw
   const kept = order.clientApproved?.[artifact];
   if (!kept) return {};
+  // any fault costs this one document its "approved", nothing else
   try {
-    const raw = fs.readFileSync(waitFile(file, order, kept.file), 'utf8');
+    const at = path.resolve(path.dirname(path.resolve(file)), kept.file);
+    const raw = fs.readFileSync(waitFile(file, order, at), 'utf8');
     const print = createHash('sha256').update(raw).digest('hex');
-    if (print !== kept.print) return {};
+    if (print !== kept.print) return { approvedFault: true };
     return { approved: { version: kept.version, ...contentOf(artifact,
       byLanguage(artifact, JSON.parse(raw).body)) } };
-  } catch { return {}; }
+  } catch { return { approvedFault: true }; }
 }
 
 function docState(file, order, step, artifact) {

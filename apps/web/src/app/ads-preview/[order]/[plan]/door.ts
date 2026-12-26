@@ -3,6 +3,7 @@
 // address like the connect page's door.
 import { pathToFileURL } from "node:url";
 import { config, kit } from "../../../../server/host";
+import { adsShown, jobTalkShut } from "../../../../server/talk-shut";
 import { loadServer } from "../../../../server/load";
 
 const FILE = "../../../../packages/host-prod/src/ads-doors.ts";
@@ -59,10 +60,19 @@ export async function adsDoor() {
   const m = fixture ? await import(/* webpackIgnore: true */
     /* turbopackIgnore: true */ pathToFileURL(fixture).href) as Door
     : await loadServer<Door>(FILE);
-  return { view: (c: string, o: string, p: string) =>
-    m.adsViewOf(prod, c, o, p),
-  act: (s: { client: string; name: string }, o: string, a: AdsAct) =>
-    m.actAds(prod, s, o, a),
+  // the door asks about talks, for the page and for its buttons alike
+  const store = async () => (await kit()).ports.store;
+  return { view: async (c: string, o: string, p: string):
+  Promise<(AdsView & { finishing?: true }) | null> => {
+    const got = await m.adsViewOf(prod, c, o, p);
+    if (!got) return null;
+    const { held, view } = await adsShown(await store(), c, o, got);
+    return held ? { ...view, finishing: true } : view;
+  },
+  act: async (s: { client: string; name: string }, o: string, a: AdsAct) =>
+    // a new yes waits while a talk about the order is open
+    a.kind !== "revise" && await jobTalkShut(await store(), s.client, o)
+      ? { ok: false as const, why: "finishing" } : m.actAds(prod, s, o, a),
   edit: async (s: { client: string; name: string }, o: string,
     creative: string, w: AdsWords) => m.adsDoorsOf
     ? (await m.adsDoorsOf(prod)).edit(s, o, creative, w)

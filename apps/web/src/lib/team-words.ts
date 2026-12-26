@@ -50,6 +50,10 @@ export const KINDS: Record<string, L> = {
     + "cannot be put. Put the record right, then it goes",
     "لم يُبلَّغ العميل برسالة لأن إشعارها لا يُرسل. أصلحوا السجل "
     + "فيُرسل"),
+  "approved-copy": l("The copy of a document the client signed cannot "
+    + "be read. Restore it, so they can read what they approved",
+    "نسخة المستند التي وقّعها العميل لا تُقرأ. استعيدوها ليقرأ ما "
+    + "وافق عليه"),
   "port-missing": l("A paid order cannot run: something it needs is not "
     + "joined. Join it, then the order runs on",
     "طلب مدفوع لا يمكن تنفيذه لأن أداة يحتاج إليها غير مربوطة. اربطوها "

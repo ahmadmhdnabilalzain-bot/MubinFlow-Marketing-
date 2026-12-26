@@ -8,8 +8,6 @@ import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
 import { Finishing } from "../../../../components/client/finishing";
-import { kit } from "../../../../server/host";
-import { adsShown } from "../../../../server/talk-shut";
 import { CauseForm } from "./cause-form";
 import { PauseCard } from "./pause-card";
 import { approveAd, approveBudget, changeAd } from "./actions";
@@ -40,10 +38,8 @@ export default async function AdsPreview({ params, searchParams }: {
   const told = said(q.r);
   const seat = await requireClientPerson();
   const door = await adsDoor();
-  const got = door ? await door.view(seat.client, order, plan) : null;
-  if (!got) return notFound();
-  const { held: finishing, view: v } = await adsShown(
-    (await kit()).ports.store, seat.client, order, got);
+  const v = door ? await door.view(seat.client, order, plan) : null;
+  if (!v) return notFound();
   const t = await getTranslations("me.adsPreview");
   const causes = await door!.causes(seat.client, order);
   const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
@@ -52,7 +48,7 @@ export default async function AdsPreview({ params, searchParams }: {
   const ready = v.creatives.every((c) => c.status === "approved"
     && !c.changing);
   return <div className="rise mx-auto grid max-w-2xl gap-4">
-    {finishing ? <Finishing /> : null}
+    {v.finishing ? <Finishing /> : null}
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e === "edit" ? <p role="alert" data-testid="edit-failed"

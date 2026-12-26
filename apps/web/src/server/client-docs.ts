@@ -11,6 +11,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { seatFor } from "./data/common";
 import { noteComment } from "./social-view";
+import { serviceRecords } from "./social-view-node";
+import { fileMatter } from "@payroll/marketing-worker-service";
 import type { Seat } from "./seat";
 
 export type DocState = "waiting" | "approved" | "change-asked"
@@ -20,6 +22,8 @@ type Content = { text?: string; pages?: { path: string; heading: string;
 export type SiteDoc = {
   /** The version approved before, where a newer one waits. */
   approved?: Content & { version: number };
+  /** The signed copy is changed, cut or missing. */
+  approvedFault?: true;
   /** A newer version than the one shown is being finished. */
   newer?: true;
   /** A new version is being checked and no signed copy is kept. */
@@ -59,6 +63,20 @@ function fileOf(client: string): string | null {
   return fs.existsSync(f) ? f : null;
 }
 
+/** A signed copy that cannot be read is ours to put right: one row for
+ * each document, and nothing else is lost to it. */
+export async function fileFaults(client: string, docs: SiteDoc[],
+  records = serviceRecords()) {
+  for (const d of docs) {
+    if (!d.approvedFault || !records) continue;
+    await fileMatter({ records } as never,
+      `${client}/approved-copy/${d.artifact}`, { client, order: "-",
+        kind: "approved-copy", at: new Date().toISOString(),
+        reasons: [`the signed copy of ${d.artifact} is changed, cut or `
+          + "missing"] });
+  }
+}
+
 /** What stays readable: a held document gives way to the version the
  * client approved; one never approved waits. */
 export const heldDocs = (docs: SiteDoc[], shut: ReadonlySet<string>):
@@ -88,6 +106,7 @@ Promise<SiteDocs | null> {
     console.error(`documents unreadable for ${client}`, e);
     return null;
   }
+  await fileFaults(client, v.docs);
   // what the client approved stays; a document still to be seen waits
   const open = v.docs.filter((d) => d.state !== "approved");
   const shut = await websiteDocsShut(k.value.ports.store, client,

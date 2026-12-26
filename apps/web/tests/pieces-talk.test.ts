@@ -1,7 +1,7 @@
 // Website documents and the ads preview under an open talk: another
 // job's or another piece's talk holds nothing; approved work stays.
 import { describe, expect, it } from "vitest";
-import { heldDocs } from "../src/server/client-docs";
+import { fileFaults, heldDocs } from "../src/server/client-docs";
 import { adsShown, websiteDocsShut } from "../src/server/talk-shut";
 
 /** A store of one website order, its job, another job and one talk. */
@@ -62,5 +62,20 @@ describe("a held document", () => {
     expect(docs).toEqual([{ artifact: "website-brief",
       state: "approved", newer: true, text: "old" },
     { artifact: "website-copy", state: "preparing", checking: true }]);
+  });
+});
+
+describe("a signed copy that cannot be read", () => {
+  it("files one row for that document alone", async () => {
+    const rows = new Map<string, unknown>();
+    const records = { get: async (_c: string, k: string) => rows.get(k),
+      put: async (_c: string, k: string, v: unknown) => {
+        rows.set(k, v); } } as never;
+    const docs = [{ artifact: "website-brief" as const,
+      state: "waiting" as const, approvedFault: true as const },
+    { artifact: "website-copy" as const, state: "approved" as const }];
+    await fileFaults("c1", docs, records);
+    await fileFaults("c1", docs, records);
+    expect([...rows.keys()]).toEqual(["c1/approved-copy/website-brief"]);
   });
 });

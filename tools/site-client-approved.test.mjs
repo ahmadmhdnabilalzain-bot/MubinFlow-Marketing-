@@ -17,7 +17,7 @@ test('the approved version is kept beside the waiting one', () => {
       doc: path.join(dir, 'two.json'),
       since: '2026-12-02T08:00:00Z' }],
     clientApproved: { 'website-brief': { version: 1,
-      file: path.join(dir, 'one.json'), print: createHash('sha256')
+      file: 'one.json', print: createHash('sha256')
         .update(JSON.stringify({ body: { summary: 'The first words' } }))
         .digest('hex') } } };
   fs.writeFileSync(file, JSON.stringify(order));

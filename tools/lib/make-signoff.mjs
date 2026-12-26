@@ -21,12 +21,13 @@ import {
  * written once: they stay readable while a later version waits. */
 function keepApproved(fileName, order, artifact, version, words) {
   const print = createHash('sha256').update(words).digest('hex');
-  const file = path.join(path.dirname(path.resolve(fileName)), 'approved',
-    `${artifact}-${print}.json`);
+  // named from the order's own folder, so a moved folder keeps it
+  const rel = path.join('approved', `${artifact}-${print}.json`);
+  const file = path.join(path.dirname(path.resolve(fileName)), rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (!fs.existsSync(file)) fs.writeFileSync(file, words, { flag: 'wx' });
   order.clientApproved = { ...order.clientApproved,
-    [artifact]: { version, file, print } };
+    [artifact]: { version, file: rel, print } };
 }
 
 /** What the client's approval puts on the order: the record, the
