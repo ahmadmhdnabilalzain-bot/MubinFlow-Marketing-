@@ -27,14 +27,32 @@ const named = (tool: string, input: unknown): Ref | undefined => {
     ? { artifact: d.artifact, version: d.version } : undefined;
 };
 
+/** The order the answer names: the whole answer is one asked number,
+ * in either case, with at most one full stop after it. */
+function namedBy(words: string, asked: readonly string[]): string | null {
+  const one = words.trim().replace(/\.$/, "").toUpperCase();
+  return asked.includes(one) ? one : null;
+}
+
 async function openOf(store: MarketingStore, client: string,
-  orders: string[]) {
+  orders: readonly string[]) {
   const open: string[] = [];
   for (const job of orders) {
+    const held = await store.get(client, "job", job);
     const l = await marketingLastJobEvent(store, client, job);
-    if (l.ok && l.last?.kind !== "closed") open.push(job);
+    if (held.ok && l.ok && l.last?.kind !== "closed") open.push(job);
   }
   return open;
+}
+
+/** Keeps the orders a row asked about on the row itself. */
+async function keepAsked(store: MarketingStore, client: string,
+  subject: string, orders: string[]): Promise<boolean> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) return false;
+  if (got.record.asked) return true;
+  return (await store.replace(client, "alarm", { ...got.record,
+    asked: orders as MarketingAlarm["asked"] }, got.version)).ok;
 }
 
 /** The order answered for this task and document, or the question. */
@@ -49,25 +67,50 @@ async function meant(env: MarketingToolEnv, artifact: string,
       `talk-held/${subject}`);
     if (!got.ok) {
       const words = `${why}${artifact} is on file under ${orders.join(", ")
-      }: answer with the one order meant (open: ${open.join(", ")
-        || "none"})`;
+      }: answer with the number only: ${open.join(" or ") || "none open"}`;
       const now = await ports.clock.now();
-      if (got.code !== "not-found" || !now.ok || !await marketingHeldAlarm(
-        ports.store, run.client, subject, "a run with no order", words,
-        now.instant, "run")) return { asked: "the question was not kept" };
-      return { asked: `${words}; end your run` };
+      const kept = got.code === "not-found" && now.ok
+        && await marketingHeldAlarm(ports.store, run.client, subject,
+          "a run with no order", words, now.instant, "run")
+        && await keepAsked(ports.store, run.client, subject, orders);
+      return { asked: kept ? `${words}; end your run`
+        : "the question was not kept" };
     }
     const said = got.record.answer?.words;
     if (said === undefined) {
       return { asked: `${got.record.figures}; end your run` };
     }
-    const jobs = [...new Set(said.match(/C-\d{4}-J\d{3}/g))];
-    if (jobs.length === 1 && open.includes(jobs[0]!)) {
-      return { job: jobs[0]! };
-    }
-    why = jobs.length === 1 ? `${jobs[0]} is not open for it. `
-      : "The answer did not name one order. ";
+    const job = namedBy(said, got.record.asked ?? orders);
+    if (job && open.includes(job)) return { job };
+    why = /^\s*c-\d{4}-j\d{3}\.?\s*$/i.test(said)
+      ? `${said.trim().toUpperCase()} is not open for it. `
+      : "The answer was not the number only. ";
   }
+}
+
+/** Writes the order on the task, or takes it off; `queue` also puts a
+ * task that stopped at the question back in line. */
+async function setOrder(store: MarketingStore, client: string,
+  id: string, job: string | undefined, queue = false): Promise<boolean> {
+  const held = await store.get(client, "task", id);
+  if (!held.ok) return false;
+  const { jobNumber: _j, ...bare } = held.record;
+  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...free } = bare;
+  const task = queue ? { ...free, state: "queued" as const } : bare;
+  return (await store.replace(client, "task", { ...task,
+    ...(job === undefined ? {}
+      : { jobNumber: job as NonNullable<typeof _j> }) }, held.version)).ok;
+}
+
+/** An order this question wrote on the task, and closed since. */
+async function closedSince(env: MarketingToolEnv): Promise<boolean> {
+  const { run, ports } = env;
+  const job = run.task.jobNumber;
+  if (job === undefined) return false;
+  const l = await ports.store.list(run.client, "alarm", (a) =>
+    a.subject.startsWith(`which-order ${run.task.id} `));
+  return l.ok && l.records.length > 0
+    && (await openOf(ports.store, run.client, [job])).length === 0;
 }
 
 /** The call's env, with the order it is for where a person had to say. */
@@ -76,27 +119,28 @@ export async function marketingOrderMeant(env: MarketingToolEnv,
   const { run } = env;
   const ref = named(tool, input);
   const client = (input as { client?: string }).client;
-  if (!ref || run.task.jobNumber !== undefined || client !== run.client) {
-    return { env };
-  }
+  if (!ref || client !== run.client) return { env };
+  const stale = await closedSince(env);
+  if (run.task.jobNumber !== undefined && !stale) return { env };
+  if (stale && !await setOrder(env.ports.store, run.client, run.task.id,
+    undefined)) return no("the closed order was not taken off the task");
+  const { jobNumber: _j, ...bare } = run.task;
+  const at = { ...env, run: { ...run, task: bare } };
   const l = await env.ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === ref.artifact
     && (ref.version === undefined || d.envelope.version === ref.version));
   if (!l.ok) return no(l.message);
   const orders = marketingOrdersAsked(l.records,
-    { ...marketingRunAt(run), period: run.task.period });
-  if (orders.length === 0) return { env };
-  const got = await meant(env, ref.artifact, orders);
+    { ...marketingRunAt(at.run), period: run.task.period });
+  if (orders.length === 0) return { env: at };
+  const got = await meant(at, ref.artifact, orders);
   if ("asked" in got) return no(got.asked);
   // written on the task: every later reader of it has its order too
-  const held = await env.ports.store.get(run.client, "task", run.task.id);
-  const jobNumber = got.job as NonNullable<typeof run.task.jobNumber>;
-  if (!held.ok || !(await env.ports.store.replace(run.client, "task",
-    { ...held.record, jobNumber }, held.version)).ok) {
+  if (!await setOrder(env.ports.store, run.client, run.task.id, got.job)) {
     return no("the answered order was not kept on the task");
   }
-  return { env: { ...env,
-    run: { ...run, task: { ...run.task, jobNumber } } } };
+  return { env: { ...env, run: { ...run, task: { ...bare,
+    jobNumber: got.job as NonNullable<typeof _j> } } } };
 }
 
 const DAY_MS = 86_400_000;
@@ -112,31 +156,47 @@ function latest(rows: MarketingAlarm[]) {
   return [...by.values()];
 }
 
-/** An answer that named no order of the question and no run that asked
- * again: a day on it comes back. A task that asks no more closes it. */
+/** Each open question on the walk's pass: a named order goes on its task,
+ * which is queued again; a finished task closes it; an answer that named
+ * no open order, or an order closed since, comes back a day on. */
 export async function marketingWhichOrderAgain(store: MarketingStore,
   client: string, now: string): Promise<void> {
   const l = await store.list(client, "alarm",
     (a) => a.subject.startsWith("which-order "));
   if (!l.ok) return;
   for (const row of latest(l.records.map((r) => r.record))) {
-    const task = await store.get(client, "task", row.subject.split(" ")[1]!);
-    const asks = task.ok && task.record.jobNumber === undefined
-      // a run that ended at the question has not had its answer
-      && task.record.state !== "cancelled";
-    if (!asks) {
-      if (!task.ok && task.code !== "not-found") continue;
-      await marketingHeldOver(store, client, row.subject,
-        "the task asks no more which order", now);
-      continue;
-    }
-    const said = row.answer;
-    if (!said || Date.parse(now) - Date.parse(said.at) < DAY_MS) continue;
-    const jobs = [...new Set(said.words.match(/C-\d{4}-J\d{3}/g))];
-    if (jobs.length === 1 && row.figures.includes(jobs[0]!)
-      && (await openOf(store, client, jobs)).length === 1) continue;
-    await marketingStandingRow(store, client, { subject: row.subject,
-      what: "a run with no order", head: "Still to answer:",
-      why: row.history?.[0]?.figures ?? row.figures }, now);
+    if (row.closedAt === undefined) await takeOn(store, client, row, now);
   }
+}
+
+async function takeOn(store: MarketingStore, client: string,
+  row: MarketingAlarm, now: string): Promise<void> {
+  const id = row.subject.split(" ")[1]!;
+  const got = await store.get(client, "task", id);
+  if (!got.ok && got.code !== "not-found") return;
+  const task = got.ok ? got.record : undefined;
+  if (!task || task.state === "done" || task.state === "cancelled") {
+    await marketingHeldOver(store, client, row.subject,
+      task?.jobNumber && row.answer ? "the task ran with it"
+        : "the task finished without this answer", now);
+    return;
+  }
+  const open = await openOf(store, client, row.asked ?? []);
+  if (task.jobNumber !== undefined) {
+    if ((await openOf(store, client, [task.jobNumber])).length > 0) return;
+    if (!await setOrder(store, client, id, undefined)) return;
+  }
+  const said = row.answer;
+  if (!said) return;
+  const job = namedBy(said.words, row.asked ?? []);
+  if (job && open.includes(job)) {
+    await setOrder(store, client, id, job, true);
+    return;
+  }
+  if (Date.parse(now) - Date.parse(said.at) < DAY_MS) return;
+  await marketingStandingRow(store, client, { subject: row.subject,
+    what: "a run with no order", head: "Still to answer:",
+    why: row.history?.[0]?.figures ?? row.figures }, now);
+  await keepAsked(store, client, row.subject,
+    row.asked as unknown as string[]);
 }

@@ -129,8 +129,12 @@ export async function marketingEnsureTask(store: MarketingStore,
           || x.kind === "ruling").length + (c.cancelled ? 1 : 0)
         // a hand-over's first answer is the version itself
         - (c.channel === "hand-over" ? 1 : 0), 0) : 0;
-      return decide(tx, client, got.record, got.version,
-        Math.max(0, runs.records.length - given), retries, now);
+      // a run that ended at "which order" is no failed try either
+      const asked = await tx.list(client, "alarm", (a) =>
+        a.answer !== undefined && a.subject.startsWith(`which-order ${id} `));
+      if (!asked.ok) return marketingRefuse("store-failed", asked.message);
+      return decide(tx, client, got.record, got.version, Math.max(0,
+        runs.records.length - given - asked.records.length), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);

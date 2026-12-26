@@ -246,6 +246,9 @@ const AlarmRow = z.strictObject({
   /** Words said on a row that only its matter ends: the row stays. */
   noted: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
     words: marketingProse(600) })).optional(),
+  /** The orders a which-order row asks about: an answer is tested
+   * against these, never against the row's words. */
+  asked: z.array(MarketingJobNumber).optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
     kind: z.enum(["action", "reason"]), words: marketingProse(600),
     reply: MarketingAlarmReply.optional() }).optional(),
