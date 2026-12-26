@@ -6,7 +6,7 @@
 // from the supplied SVG, never redrawn) and the concept's screens, sent
 // as data addresses by the `/edit` function. Run under `node --import
 // tsx`; every part that reaches the network is replaceable (`d`).
-import { answeredMedia } from './paid-answers.mjs';
+import { answeredMedia, hasFile } from './paid-answers.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -202,7 +202,7 @@ export async function makeImage(i, d = {}) {
   // a purchase whose answer was lost is looked up, never made again
   const out = await paidImage({
     buy: async () => ({ png: asPng(answer(await metered(() => answeredMedia(op,
-      () => (d.run ?? m.runFalOp)(ctx, op)))).files[0]),
+      () => (d.run ?? m.runFalOp)(ctx, op), hasFile))).files[0]),
     costUsd: op.cost / 1e6 }),
     look: async (had) => {
       const got = await metered(() => (d.resume ?? m.resumeFalJob)(ctx,

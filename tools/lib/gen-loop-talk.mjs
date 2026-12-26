@@ -2,7 +2,6 @@
 // a tools talk. The reviewer asked for changes; after the maker's
 // answer the same reviewer reads the result and says it is settled, or
 // what is still open. The words are the seat's own each time.
-import { talkAsks } from './paid-held.mjs';
 import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -24,7 +23,6 @@ export const TALK_FORM = {
   have: `Say whether you have this ruling and what you now do. ${HAVE_ASK}`,
 };
 TALK_FORM.ack = TALK_FORM.have;
-talkAsks(TALK_FORM.confirm);
 
 /** A seat's own yes or no, or nothing. */
 export function verdict(text) {

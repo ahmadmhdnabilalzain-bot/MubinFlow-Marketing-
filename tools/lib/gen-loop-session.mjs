@@ -52,7 +52,7 @@ async function review(o, c, ctx, cost) {
   const a = await withUsage({ ...ctx, step: `${ctx.step}-review` }, () =>
     ask({ model: c.model, system: c.system, task: c.task,
       step: "review", carried: c.carried,
-      channel: c.channel }));
+      channel: c.channel, read: c.read }));
   cost.usd += a.costUsd ?? 0;
   return { text: a.text, model: a.model ?? c.model };
 }
@@ -63,7 +63,7 @@ async function talk(o, c, ctx, cost) {
   const a = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` }, () =>
     ask({ model: c.model, system: c.system, task: c.task,
       step: c.step, carried: c.carried,
-      channel: c.channel, work: c.work }));
+      channel: c.channel, work: c.work, read: c.read }));
   cost.usd += a.costUsd ?? 0;
   return { text: a.text, model: a.model ?? c.model };
 }

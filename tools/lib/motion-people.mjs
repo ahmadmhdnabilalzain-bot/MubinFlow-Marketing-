@@ -43,12 +43,20 @@ async function askViewer(file, prompt) {
   return JSON.parse(text);
 }
 
+/** What the people question is answered by: a person described, or
+ * nobody. */
+export const sawPeople = (got) => got?.youngest === 'nobody'
+  || (typeof got?.youngest === 'number' && Array.isArray(got.seen)
+    && got.seen.some((x) => String(x).trim()));
+
 /** `{ youngest, seen }` of one shot file, under the order's usage,
  * which names the service the call is filed under (4tz). */
-export async function watchPeople(file, usage, prompt = PEOPLE_PROMPT) {
+export async function watchPeople(file, usage, prompt = PEOPLE_PROMPT,
+  reading = sawPeople) {
   if (!usage?.service) throw new Error('watchPeople needs the service '
     + 'its call is filed under');
   // the same film, asked the same, is read back (paid-answers.mjs)
   return withUsage(usage, () => answeredMedia({ model: MOTION_MODEL, prompt,
-    film: fs.readFileSync(file) }, () => askViewer(file, prompt)));
+    film: fs.readFileSync(file) }, () => askViewer(file, prompt),
+  reading));
 }

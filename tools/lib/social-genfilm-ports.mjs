@@ -8,7 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
-import { answeredMedia } from './paid-answers.mjs';
+import { answeredMedia, hasFile, hasSound } from './paid-answers.mjs';
 import { directDoor } from './social-genfilm-mend.mjs';
 import { barSayDoor, compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
@@ -176,7 +176,7 @@ export async function genFilmPorts(o) {
     root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
   const send = async (step, op, run = m.runFalOp) => {
     const got = await metered(step, () => answeredMedia(op,
-      () => run(ctx(), op)));
+      () => run(ctx(), op), hasFile));
     if (got.ok === false) throw new Error(got.message);
     return keptThenLetGo(o.jobsRoot && paidJobsDir(), got);
   };
@@ -325,7 +325,7 @@ export async function genFilmPorts(o) {
           prompt: text };
         const got = await metered('social-film-score',
           () => answeredMedia({ req, sheet }, () => elevenMusic
-            .generate({ ...ctx(), key }, req, sheet)));
+            .generate({ ...ctx(), key }, req, sheet), hasSound));
         if (got.ok === false) throw new Error(got.message);
         spent += got.made.cost / 1e6;
         const bytes = Buffer.from(got.made.bytes);

@@ -6,11 +6,12 @@
 // social-content and the pool door; Claude through claudeAsk, which
 // starts the command with spawnClaude. No cap stops a call (4ui).
 import 'tsx';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 export { askClaude } from './lib/study-claude.mjs';
 import { describeVideo } from './lib/motion-gemini.mjs';
+import { writeAtomic } from './lib/atomic-write.mjs';
 import { assertStudyWatch } from './lib/film-watch-hold.mjs';
 import { UnseenPiece } from './lib/seen-piece.mjs';
 import { gatedFetch, jobDir, withUsage, writeCap } from './lib/usage.mjs';
@@ -62,14 +63,28 @@ async function falRun(bytes, mime, prompt) {
     tokensIn };
 }
 
-/** One film's sheet by Gemini: { note, problems }. The note is kept in
- * a temporary folder, never in the repository's store. */
-export async function watchReel(film, { askFn, root, date, why } = {}) {
-  const store = fs.mkdtempSync(path.join(os.tmpdir(), 'study-notes-'));
+/** One film's sheet by Gemini: { note, problems }. A sheet once made is
+ * filed in the study job's folder under the film, the pass and what was
+ * asked, so a run again buys nothing; never in the repository's store.
+ * `pass` tells the independent watches of one film apart. */
+export async function watchReel(film, { askFn, root, date, why,
+  pass = 1 } = {}) {
+  const store = path.join(jobDir(process.env.MF_JOBS_ROOT ?? root, JOB),
+    'watches');
+  const file = path.join(store, `${crypto.createHash('sha256')
+    .update(fs.readFileSync(film)).update(JSON.stringify([why ?? '', pass]))
+    .digest('hex').slice(0, 32)}.json`);
+  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   const r = await describeVideo(film, { usage: usageOf('film-editor',
     root), date: date ?? new Date().toISOString().slice(0, 10),
   root: store, askFn, withVoice: false, analystAsks: why });
-  return { note: r.note, problems: r.problems ?? [] };
+  const out = { note: r.note, problems: r.problems ?? [] };
+  // a sheet that was refused is asked again
+  if (out.note) {
+    fs.mkdirSync(store, { recursive: true });
+    writeAtomic(file, `${JSON.stringify(out)}\n`);
+  }
+  return out;
 }
 
 /** Opens the internal job folder under `root` (the order flow's own

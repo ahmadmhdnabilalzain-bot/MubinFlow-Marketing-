@@ -156,7 +156,7 @@ export function bytesForGemini(file) {
 }
 
 /** One call: the answer's parts and the model that served it. */
-async function ask(bytes, mime, prompt, usage) {
+async function ask(bytes, mime, prompt, usage, reading) {
   const why = geminiRefusal({ role: MOTION_ROLE, use: MOTION_USE,
     provider: 'google',
     model: MOTION_MODEL, body: prompt });
@@ -173,7 +173,7 @@ async function ask(bytes, mime, prompt, usage) {
     return out;
   };
   return withUsage(usage, () => answeredMedia({ model: MOTION_MODEL, mime,
-    prompt, film: bytes }, pay));
+    prompt, film: bytes }, pay, reading));
 }
 
 /** Thrown when the answer stopped at the output limit: asked again,
@@ -249,8 +249,15 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
   for (let n = 1; n <= REDOS + 1; n++) {
     let r;
     const prompt = promptFor(facts, problems, part);
+    const faultsOf = (a) => {
+      const note = assemble({ answer: a.answer, measured: facts,
+        sha256: '', model: a.model, date: '' });
+      const bad = noteProblems(note);
+      return bad.length ? bad : auditProblems(note);
+    };
     try {
-      r = await asked(sent, mime, prompt, usage);
+      r = await asked(sent, mime, prompt, usage,
+        (a) => faultsOf(a).length === 0);
     } catch (e) {
       if (e instanceof OutputCut) {
         problems = [`${e.message}; write every field in fewer words`];
@@ -267,10 +274,7 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
     assertSeen({ tokensIn: r.tokensIn, mediaTokens: r.mediaTokens,
       promptChars: prompt.length,
       piece: { kind: 'video', durationS: facts.durationS } });
-    const part1 = assemble({ answer: r.answer, measured: facts,
-      sha256: '', model: r.model, date: '' });
-    const bad = noteProblems(part1);
-    problems = bad.length ? bad : auditProblems(part1);
+    problems = faultsOf(r);
     if (problems.length === 0) return { r, asks: n, refused };
     refused.push(problems);
   }

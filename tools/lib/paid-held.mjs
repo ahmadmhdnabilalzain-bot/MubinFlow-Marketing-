@@ -1,42 +1,19 @@
+// Two marks the paid door reads (paid-answers.mjs), in a module with no
+// imports of ours so that any talk module can set them.
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-// Whether this command filed a held row: a held command keeps what it was
-// sold (paid-answers.mjs), since the clock runs it again.
-let held = false;
-export const noteHeld = () => { held = true; };
-export const sawHeld = () => held;
+const talk = new AsyncLocalStorage();
+const scope = new AsyncLocalStorage();
+const process0 = { held: false };
 
-/** The opening words of a talk's own asks. The paid door keeps no answer
- * to them: a talk asked again after silence must reach the seat. */
-export const TALK_ASKS = [];
-export const talkAsks = (...openings) => { TALK_ASKS.push(...openings); };
+/** `fn` asks a talk's own question: nothing it is answered is kept, since
+ * a talk asked again after silence must reach the seat. The talk road
+ * declares it; no word of a task or a step name says so. */
+export const asTalk = (fn) => talk.run(true, fn);
+export const inTalk = () => talk.getStore() === true;
 
-// What was bought while one answer was asked for, so that the reader can
-// refuse it. Kept here, not in the door, so that the talk modules the
-// door's own imports reach can use it.
-const bought = new AsyncLocalStorage();
-let drop = () => {};
-export const onRefused = (fn) => { drop = fn; };
-export const noteBought = (file) => {
-  for (const list of bought.getStore() ?? []) list.push(file);
-};
-
-/** Runs `fn`; every answer it buys or reads back is noted in `files`, and
- * in the list of every `asking` around it. */
-export const asking = (files, fn) => bought
-  .run([...bought.getStore() ?? [], files], fn);
-
-/** `fn` asks and reads. Where it throws, or `ok` says no to what it gives,
- * every answer bought or read back in it is refused; a held stop refuses
- * nothing. Every caller that can refuse an answer goes through here. */
-export async function heard(fn, ok = () => true) {
-  const got = [];
-  try {
-    const out = await asking(got, fn);
-    if (!ok(out)) drop(got);
-    return out;
-  } catch (e) {
-    if (!e?.held) drop(got);
-    throw e;
-  }
-}
+/** One command's own flag: did it file a held row? A held command keeps
+ * what it was sold, since the clock runs it again. */
+export const heldScope = (fn) => scope.run({ held: false }, fn);
+export const noteHeld = () => { (scope.getStore() ?? process0).held = true; };
+export const sawHeld = () => (scope.getStore() ?? process0).held;

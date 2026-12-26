@@ -4,8 +4,6 @@
 // each threw paid work away). What still cannot be used is refused as
 // before, and nothing in it is guessed.
 import { LoopRefusal } from "./gen-loop-config.mjs";
-import { refused } from "./paid-answers.mjs";
-import { asking } from "./paid-held.mjs";
 
 export const ANSWER_REPAIRS = 2;
 
@@ -22,16 +20,13 @@ export async function readAnswer(ask, task, read) {
   let now = task;
   for (let n = 0; ; n += 1) {
     let text;
-    // what a reader refuses is never kept at the paid door
-    const got = [];
-    try { text = await asking(got, () => ask(now)); } catch (e) {
-      refused(got);
+    // the paid door files only what this reader takes
+    try { text = await ask(now, read); } catch (e) {
       if (!broke(e) || n === ANSWER_REPAIRS) throw e;
       now = rewordTask(task, e);
       continue;
     }
     try { return read(text); } catch (e) {
-      refused(got);
       if (!(e instanceof LoopRefusal) || n === ANSWER_REPAIRS) throw e;
       now = `${task}\n\n--- your last answer ---\n${text}\n\n--- it `
         + `cannot be used ---\n${e.message}\nAnswer again, whole: the one `

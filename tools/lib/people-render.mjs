@@ -1,7 +1,7 @@
 // The render of a people or place picture on fal: the model from the one
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
-import { answeredMedia } from './paid-answers.mjs';
+import { answeredMedia, hasFile } from './paid-answers.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { pictureFor } from './people-size.mjs';
@@ -76,7 +76,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   const got = await u.withUsage({ actions: ACTIONS, job, step,
     role: 'generation-specialist',
     service: 'social-content', planId, checklist: files },
-  () => answeredMedia(op, () => (d.run ?? m.runFalOp)(ctx, op)));
+  () => answeredMedia(op, () => (d.run ?? m.runFalOp)(ctx, op), hasFile));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
   keptThenLetGo(dir, got);

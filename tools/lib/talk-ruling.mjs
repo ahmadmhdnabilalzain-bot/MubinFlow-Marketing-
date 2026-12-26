@@ -1,6 +1,6 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
-import { heard } from './paid-held.mjs';
+import { asTalk } from './paid-held.mjs';
 import { asRuling } from './ruling-model.mjs';
 import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
@@ -35,8 +35,7 @@ export async function ruling(r, t, spec, at) {
   if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const work = await workNow(spec);
-  const reply = await heard(() => asRuling(() => spec.rule(t), work),
-    (got) => got === LATER || ruleOf(got) !== null);
+  const reply = await asTalk(() => asRuling(() => spec.rule(t), work));
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
   if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);

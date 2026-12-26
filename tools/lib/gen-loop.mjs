@@ -51,8 +51,10 @@ const FORM = {
   ...TALK_FORM,
 };
 const MAKER_STEPS = ["draft", "adjust", "ack"];
+/** Words as they came: all a free text is held to. */
+const whole = (text) => text;
 
-async function ask(ctx, step, model, task, files = []) {
+async function ask(ctx, step, model, task, files = [], read = whole) {
   // the segments ride in the message, not the system argument: the
   // command line's argument limit is already near the door's size
   const seg = carried(ctx.pool.segments);
@@ -67,7 +69,7 @@ async function ask(ctx, step, model, task, files = []) {
       ? { work: step } : { channel: "loop-review" }),
     step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
-    segments: ctx.pool.segments, job: ctx.job }));
+    segments: ctx.pool.segments, job: ctx.job, read }));
   if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
     + `served by ${a.model}`);
   // a render made from this text names this call as its plan (4tz)
@@ -94,6 +96,10 @@ const jobWords = (ctx) => `${ctx.job.task}${fixedWords(ctx.job.fixed)}`;
 
 const mark = (r, name, status) => r.steps.push({ name, status });
 
+const refuse = () => {
+  throw new LoopRefusal("the answer is not what the step asked for");
+};
+
 /** A prompt held to the pre-make rules before it is rendered. */
 const fitted = (ctx, text, files) => fitPlan(ctx.job, text, files,
   (task) => ask(ctx, "draft", ctx.models.draft, task));
@@ -108,16 +114,18 @@ async function draftStep(ctx, media) {
   const bans = isWeb(ctx.job) ? g.text : "";
   const job = jobWords(ctx);
   const task = bans ? `${bans}\n\n--- job ---\n${job}` : job;
-  const first = await readAnswer((t) => ask(ctx, "draft",
-    ctx.models.draft, t, ctx.job.files ?? []), handed(ctx, "write", task),
-  (text) => text);
+  // `job.read`: the caller's own reading of the answer it will get
+  const first = await readAnswer((t, read) => ask(ctx, "draft",
+    ctx.models.draft, t, ctx.job.files ?? [], read),
+  handed(ctx, "write", task),
+  (text) => (ctx.job.read?.(text) === false ? refuse() : text));
   mark(ctx.record, "pool", "done");
   mark(ctx.record, "draft", "done");
   return { text: media ? await fitted(ctx, first, g.files) : first };
 }
 
-const judged = (ctx, task, files) => readAnswer((t) => ask(ctx, "review",
-  ctx.models.review, t, files), task, (text) =>
+const judged = (ctx, task, files) => readAnswer((t, read) => ask(ctx,
+  "review", ctx.models.review, t, files, read), task, (text) =>
   parseReview(text, ctx.pool.segments));
 
 async function reviewStep(ctx, draft, media) {
@@ -140,11 +148,13 @@ async function reviewStep(ctx, draft, media) {
 /** Sonnet applies every adjustment: { text, rows }. */
 async function applied(ctx, draft, adjustments) {
   const list = JSON.stringify(adjustments);
-  const a = await readAnswer((t) => ask(ctx, "adjust", ctx.models.draft,
-    t), handed(ctx, "write", `${jobWords(ctx)}\n\n--- draft ---\n${
-    draft}\n\n--- adjustments ---\n${list}`), (text) => {
+  const task = `${jobWords(ctx)}\n\n--- draft ---\n${draft}`
+    + `\n\n--- adjustments ---\n${list}`;
+  const a = await readAnswer((t, read) => ask(ctx, "adjust",
+    ctx.models.draft, t, [], read), handed(ctx, "write", task), (text) => {
     const got = parseAdjust(text, adjustments.length);
     if (ctx.media) sendable(ctx.job, got.text);
+    if (ctx.job.read?.(got.text) === false) refuse();
     return got;
   });
   return { text: a.text, rows: adjustments.map((x, i) => ({ ...x,

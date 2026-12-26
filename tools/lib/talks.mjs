@@ -25,7 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
-import { heard, talkAsks } from './paid-held.mjs';
+import { asTalk } from './paid-held.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -116,7 +116,6 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
   + `maker does what you say before anything goes on or is paid. ${FULL}`;
 
-talkAsks(HAVE_ASK, RULE_ASK);
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
@@ -243,20 +242,14 @@ async function move(r, t, spec, at, file) {
   }
   if (t.ruler) return confirmHad(r, t, spec, at, file);
   if (t.state === 'open') {
-    // a seat's answer the talk cannot take is refused at the paid door
-    return heard(async () => {
-      const said = await spec.again(t.turns.at(-1).text, t);
-      return said === LATER ? LATER : answerOf(r, t, said, at);
-    });
+    const said = await asTalk(() => spec.again(t.turns.at(-1).text, t));
+    return said === LATER ? LATER : answerOf(r, t, said, at);
   }
-  const v = await heard(async () => {
-    const got = await spec.read(t, t.answer);
-    if (got !== LATER && typeof got?.settled !== 'boolean') {
-      throw new Error('talk: the opener did not say settled or not');
-    }
-    return got;
-  });
+  const v = await asTalk(() => spec.read(t, t.answer));
   if (v === LATER) return LATER;
+  if (typeof v?.settled !== 'boolean') {
+    throw new Error('talk: the opener did not say settled or not');
+  }
   return v.settled
     ? r.marketingTalkConfirm(t, t.asker, words(v.words, t.asker), at())
     : r.marketingTalkAgain(t, t.asker, words(v.words, t.asker), at());

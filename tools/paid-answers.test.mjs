@@ -7,11 +7,12 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
-import { answeredMedia, command, piece }
+import { answeredMedia, command, hasFile, hasSound, piece }
   from './lib/paid-answers.mjs';
 import { HAVE_ASK, RULE_ASK } from './lib/talks.mjs';
 import { FORM } from './lib/talk-say.mjs';
 import { readAnswer } from './lib/gen-loop-answer.mjs';
+import { asTalk } from './lib/paid-held.mjs';
 import { LoopRefusal } from './lib/gen-loop-config.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
@@ -59,7 +60,7 @@ const at = (step = 'one', role = 'logo-designer') => ({ job: 'INT-kept',
   step, role, service: 'logo-and-identity' });
 const PNG = Buffer.from('89504e470d0a1a0a', 'hex');
 const req = { model: 'claude-sonnet-5-6', system: 'You answer.',
-  task: 'Name one bakery.', work: 'draft' };
+  task: 'Name one bakery.', work: 'draft', read: (text) => text };
 const ask = (over = {}, ctx = at()) => withUsage(ctx,
   () => claudeAsk({ ...req, ...over }));
 
@@ -116,19 +117,21 @@ test('a finished loop run again buys nothing; a changed file buys',
     assert.ok(changed > 0, 'a changed file was never seen');
   });
 
-test('an answer the loop cannot read is bought again, its repair is not',
+test('an answer the loop cannot read is never read back',
   async () => {
     const run = () => command(() => {
-      let seen = 0;
-      return readAnswer((t) => ask({ task: t }, at('shape')), 'Shape.',
+      let bad;
+      return readAnswer(async (t, read) => (await ask({ task: t, read },
+        at('shape'))).text, 'Shape.',
         (text) => {
-          if (seen++ === 0) throw new LoopRefusal('not the shape');
+          if ((bad ??= text) === text) throw new LoopRefusal('not it');
           return text;
         });
     });
     const [first, a] = await spent(run);
     const [again, b] = await spent(run);
-    assert.deepEqual([first, again], [2, 1]);
+    // the second bad answer says other words, so its repair is another call
+    assert.deepEqual([first, again], [2, 2]);
     assert.ok(b && a);
   });
 
@@ -141,7 +144,7 @@ test('a picture or a sound already paid for is read back; a changed shape, '
     () => answeredMedia(request, async () => {
       paid += 1;
       return { ok: true, files: [new Uint8Array([paid, 2])], cost: 40_000 };
-    })));
+    }, hasFile)));
   const a = await buy(op);
   const b = await buy(op);
   assert.equal(paid, 1);
@@ -156,7 +159,7 @@ test('a picture or a sound already paid for is read back; a changed shape, '
     () => answeredMedia({ text: 'Hello' }, async () => {
       paid += 1;
       return { ok: true, made: { bytes: Buffer.from('hi'), cost: 9 } };
-    })));
+    }, hasSound)));
   await spoken();
   const again = await spoken();
   assert.equal(paid, 5);
@@ -181,11 +184,11 @@ const held = (fn) => command(async () => {
   throw Object.assign(new Error('held'), { held: true });
 }).catch(() => {});
 
-test('a talk ask under any step name is asked anew, held or not',
+test('a declared talk ask under any step name is asked anew, held or not',
   async () => {
     for (const mark of [FORM.confirm, HAVE_ASK, RULE_ASK]) {
-      const run = () => held(() => ask({ task: `${mark}\n\nthe case` },
-        at('review')));
+      const run = () => held(() => asTalk(() => ask(
+        { task: `${mark}\n\nthe case` }, at('review'))));
       assert.equal((await spent(run))[0], 1);
       assert.equal((await spent(run))[0], 1, mark.slice(0, 40));
     }
@@ -195,7 +198,8 @@ test('an answer that cannot be read, or from another model, is not kept',
   async () => {
     for (const task of ['Reply with one JSON object only. NOTJSON',
       'WRONG model']) {
-      const run = () => held(() => ask({ task }, at('unread')).catch(() => {}));
+      const run = () => held(() => ask({ task, read: (t) => JSON.parse(t) },
+        at('unread')).catch(() => {}));
       assert.equal((await spent(run))[0], 1);
       assert.equal((await spent(run))[0], 1, task);
     }
@@ -206,21 +210,23 @@ test('two pieces at once: what one refuses is its own, not the other\'s',
     const run = () => command(async () => {
       let done;
       const other = new Promise((r) => { done = r; });
-      let seen = 0;
+      let bad;
       await Promise.all([
-        piece('r', () => readAnswer(async (t) => {
-          const got = await ask({ task: t }, at('r'));
+        piece('r', () => readAnswer(async (t, read) => {
+          const got = await ask({ task: t, read }, at('r'));
           await other;
-          return got;
+          return got.text;
         }, 'Refused once.', (x) => {
-          if (seen++ === 0) throw new LoopRefusal('no');
+          if ((bad ??= x) === x) throw new LoopRefusal('no');
           return x;
         })),
         piece('s', () => ask({ task: 'Kept.' }, at('s')).then(done)),
       ]);
     });
     assert.equal((await spent(run))[0], 3);
-    assert.equal((await spent(run))[0], 1);
+    // the other piece's answer is read back; the refused one and the
+    // repair of its new words are bought
+    assert.equal((await spent(run))[0], 2);
     const [n] = await spent(() => command(() => ask({ task: 'Kept.' },
       at('s'))));
     assert.equal(n, 0);
