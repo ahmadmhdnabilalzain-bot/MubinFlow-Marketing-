@@ -160,7 +160,8 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
     return refuse('REFUSED: a paid run needs --job-number (its spend line)');
   }
   const order = io.read(orderFile);
-  const unread = holdFor(orderFile, opts['job-number'], unreadFaults(order));
+  const unread = holdFor(orderFile, opts['job-number'],
+    unreadFaults(order, path.dirname(path.resolve(orderFile))));
   if (unread.length) return refuse(`REFUSED: ${unread.join('; ')}`);
   const { cards, i } = inputsOf(orderFile, opts, order);
   const model = readerModel();

@@ -12,15 +12,19 @@ const MATTER = 'unreadable-files';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 
-/** Where a file the order names lies: from here, else from the
- * repository's root, as the flow that filed it wrote its name. */
-export const atRoot = (file) => (path.isAbsolute(file) || fs.existsSync(file)
-  ? path.resolve(file) : path.join(ROOT, file));
+/** Where a file the order names lies: from here, else beside the order
+ * file (`home`), else from the repository's root, as the flow that filed
+ * it wrote its name. */
+export const atRoot = (file, home) => {
+  if (path.isAbsolute(file) || fs.existsSync(file)) return path.resolve(file);
+  const beside = home && path.join(home, file);
+  return beside && fs.existsSync(beside) ? beside : path.join(ROOT, file);
+};
 
 /** Why `file` cannot be read, or null. A `.json` must also parse. */
-export function unreadOf(what, file) {
+export function unreadOf(what, file, home) {
   try {
-    const text = fs.readFileSync(atRoot(file), 'utf8');
+    const text = fs.readFileSync(atRoot(file, home), 'utf8');
     if (!text.trim()) throw new Error('it is empty');
     if (file.endsWith('.json')) parseJson(text);
     return null;
@@ -54,8 +58,8 @@ export function featuresOf(order) {
 }
 
 /** Why a paper the order names cannot be read; [] where all can. */
-export const unreadFaults = (order) => neededFiles(order)
-  .map(([what, f]) => unreadOf(what, f)).filter(Boolean);
+export const unreadFaults = (order, home) => neededFiles(order)
+  .map(([what, f]) => unreadOf(what, f, home)).filter(Boolean);
 
 const rowsOn = (file) => (parseJson(fs.readFileSync(file, 'utf8'))
   .approvals ?? []).filter((r) => r.kind === 'held' && r.matter === MATTER);
@@ -90,5 +94,6 @@ export function papersUnread(orderFile, job) {
     // no order here, or one its own readers refuse
     return [];
   }
-  return holdFor(orderFile, job, unreadFaults(order));
+  return holdFor(orderFile, job,
+    unreadFaults(order, path.dirname(path.resolve(orderFile))));
 }

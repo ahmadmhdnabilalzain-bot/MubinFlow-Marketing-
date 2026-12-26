@@ -66,8 +66,9 @@ const readOr = (file) => {
  * itself once they all read. Returns where they lie. */
 function renew(orderFile, order) {
   const filed = fs.existsSync(orderFile) ? readOr(orderFile) : undefined;
-  if (filed) holdFor(orderFile, order, unreadFaults(filed));
-  return new Set(neededFiles(filed).map(([, f]) => atRoot(f)));
+  const home = path.dirname(path.resolve(orderFile));
+  if (filed) holdFor(orderFile, order, unreadFaults(filed, home));
+  return new Set(neededFiles(filed).map(([, f]) => atRoot(f, home)));
 }
 
 /** Before an outcome that needs no new talk row: every row of a file that

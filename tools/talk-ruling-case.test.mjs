@@ -64,6 +64,8 @@ test('a ruling carries the signed brief and the client\'s words, whole',
     const name = job('INT-full', { 'docs/client-brief.json': {
       envelope: { status: 'signed-off', signOff: {}, clientApproval: {},
         version: 2, date: '2026-12-01' }, body: { aim: 'THE BRIEF AIM' } },
+    // the intake the order names must be there to be read
+    'intake.json': {},
     'order.json': { intake: { kind: 'chat', file: 'intake.json' },
       amendments: [{ date: '2026-12-01', by: 'client', said: LONG,
         changes: [] }] } });
