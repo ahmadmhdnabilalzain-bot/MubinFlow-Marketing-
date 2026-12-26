@@ -34,6 +34,7 @@ const NO_MAKER = {
   'cards-talk': 'records why a card was dropped',
   'comment-take': 'the case for the senior: no maker acts',
   'contact-hold': 'asks whether a ruling is there',
+  'contact-ruled': 'the row a person reads; the asker\'s check',
   'copy-review-talk': 'asks whether a ruling is there',
   'count-talk-calls': 'counts turns',
   'film-bar-talk': 'a ruling that the film stands, and the asker\'s check',

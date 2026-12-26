@@ -372,3 +372,28 @@ test('a refused signature: the reading gets the ruling and the audit',
     assert.ok(after.some((c) => c.step === 'contact-sign'),
       'the new reading never went back to the director');
   });
+
+const MARK = 'CHANGED-AS-RULED-7Q';
+/** Settled only where the pages shown carry the mark, which stands in the
+ * built page alone. */
+const marked = (a) => {
+  const shown = a.task.split('--- the pages ---')[1] ?? '';
+  return { settled: shown.includes(MARK), words: 'I have read the pages.' };
+};
+for (const [name, page, passes] of [
+  ['the new page', `Call us ${MARK}`, true],
+  ['another page without the change', 'Ring us', false],
+  ['the old page again', 'Go', false]]) {
+  test(`the marked judge: ${name}`, async () => {
+    const w = site({ said: { ruled: marked } });
+    await w.toRuling();
+    w.said['contact-check'] = NOTHING;
+    w.page(page);
+    for (const n of [1, 2, 3]) {
+      w.next();
+      await w.run();
+      assert.equal(Boolean(w.ruled().acted), passes, `build ${n}`);
+      assert.equal(w.rows().length, passes ? 0 : 1, `rows, build ${n}`);
+    }
+  });
+}
