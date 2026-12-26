@@ -1,5 +1,5 @@
 // How a tool command ends settles what the paid door keeps: ended well or
-// held, every accepted answer; ended in an error, the finished pieces'.
+// held or in an error, every answer a reader took.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -45,17 +45,17 @@ test('held at the end, run again three times on the clock: nothing', () => {
   assert.deepEqual([run('held'), run('held'), run('held')], [0, 0, 0]);
 });
 
-test('a crash in the second of three: the first is kept', () => {
+test('a crash in the second of three: both taken answers are kept', () => {
   const run = world();
   assert.equal(run('crash'), 2);
-  assert.equal(run('well'), 2);
+  assert.equal(run('well'), 1);
   assert.equal(run('well'), 0);
 });
 
-test('a piece refused after the loop is bought again exactly once', () => {
+test('a refusal after the loop loses nothing a reader took', () => {
   const run = world();
   assert.equal(run('refused'), 3);
-  assert.equal(run('well'), 1);
+  assert.equal(run('well'), 0);
   assert.equal(run('well'), 0);
 });
 
@@ -65,9 +65,9 @@ test('a talk asks anew: it is not work', () => {
   assert.equal(run('talk'), 1);
 });
 
-test('two pieces at once: neither is kept before it has finished', () => {
+test('two at once that fail: what was taken is kept', () => {
   const run = world();
   assert.equal(run('both-fail'), 3);
-  assert.equal(run('both'), 3);
+  assert.equal(run('both'), 0);
   assert.equal(run('both'), 0);
 });

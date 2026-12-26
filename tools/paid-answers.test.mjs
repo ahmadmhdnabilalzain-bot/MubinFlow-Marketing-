@@ -7,7 +7,7 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
-import { answeredMedia, command, hasFile, hasSound, piece }
+import { answeredMedia, command, hasFile, hasSound }
   from './lib/paid-answers.mjs';
 import { HAVE_ASK, RULE_ASK } from './lib/talks.mjs';
 import { FORM } from './lib/talk-say.mjs';
@@ -90,13 +90,15 @@ test('two asks of the same words in one step stay two', async () => {
   assert.deepEqual(b.map((x) => x.text), a.map((x) => x.text));
 });
 
-test('a command that fails keeps nothing of its failing piece', async () => {
+test('what a reader took stays through a throw; two quiet throws renew it '
+  + 'once', async () => {
   const fails = () => command(async () => {
     await ask({ task: 'Refuse me.' });
     throw new Error('refused');
   }).catch(() => {});
-  assert.equal((await spent(fails))[0], 1);
-  assert.equal((await spent(fails))[0], 1);
+  const counts = [];
+  for (let i = 0; i < 5; i += 1) counts.push((await spent(fails))[0]);
+  assert.deepEqual(counts, [1, 0, 0, 1, 0]);
 });
 
 test('a finished loop run again buys nothing; a changed file buys',
@@ -207,27 +209,27 @@ test('an answer that cannot be read, or from another model, is not kept',
     }
   });
 
-test('two pieces at once: what one refuses is its own, not the other\'s',
+test('two asks at once: what one refuses is its own, not the other\'s',
   async () => {
     const run = () => command(async () => {
       let done;
       const other = new Promise((r) => { done = r; });
       let bad;
       await Promise.all([
-        piece('r', () => readAnswer(async (t, read) => {
+        readAnswer(async (t, read) => {
           const got = await ask({ task: t, read }, at('r'));
           await other;
           return got.text;
         }, 'Refused once.', (x) => {
           if ((bad ??= x) === x) throw new LoopRefusal('no');
           return x;
-        })),
-        piece('s', () => ask({ task: 'Kept.' }, at('s')).then(done)),
+        }),
+        ask({ task: 'Kept.' }, at('s')).then(done),
       ]);
     });
     assert.equal((await spent(run))[0], 3);
-    // the other piece's answer is read back; the refused one and the
-    // repair of its new words are bought
+    // the other's answer is read back; the refused one and the repair of
+    // its new words are bought
     assert.equal((await spent(run))[0], 2);
     const [n] = await spent(() => command(() => ask({ task: 'Kept.' },
       at('s'))));
