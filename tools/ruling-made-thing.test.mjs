@@ -130,7 +130,8 @@ test('ruled no, made once more and still refused by the judge: held',
   });
 
 /** The judge's call dies once, on the thing made on the ruling; then
- * `answer`. A rerun asks again and buys nothing. */
+ * `answer`. A call that breaks is an unanswered ask: asked again, and
+ * nothing is bought again. */
 async function diesOnce(answer) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-dies-'));
   const seen = { makes: 0, reads: 0 };
@@ -161,11 +162,10 @@ async function diesOnce(answer) {
       return { content: `made ${seen.makes}`, model: 'm',
         files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
     } });
-  await assert.rejects(run(), /the judge run failed/);
   return { seen, run };
 }
 
-test('the judge dies on the remade thing: a rerun asks again, passed',
+test('the judge dies on the remade thing: asked again at once, passed',
   async () => {
     const { seen, run } = await diesOnce(
       '{"settled":true,"words":"Straight."}');
@@ -173,7 +173,7 @@ test('the judge dies on the remade thing: a rerun asks again, passed',
     assert.deepEqual([seen.reads, seen.makes], [2, 2]);
   });
 
-test('the judge dies on the remade thing: a rerun asks again, held',
+test('the judge dies on the remade thing: asked again at once, held',
   async () => {
     const { seen, run } = await diesOnce(
       '{"settled":false,"words":"Bent."}');

@@ -150,20 +150,17 @@ export async function madeTalk(ctx, faults, make, seats) {
     (x) => String(x ?? '').trim() || undefined, row.save);
   };
   const act = ruledRemake(ctx, make, seats, reviewer);
-  try {
-    await settle(talks, {
-      id, channel: 'make-judge', opener: reviewer, answerer: maker,
-      material: () => ({ text: make.sheet(),
-        files: make.made().files ?? [] }),
-      // a talk taken up keeps its question: a thing not yet read has none
-      about: had?.question ?? faults.map((f) => f.what).join('; '),
-      read, again, ...row, act,
-    });
-  } catch (e) {
+  const done = await settle(talks, {
+    id, channel: 'make-judge', opener: reviewer, answerer: maker,
+    material: () => ({ text: make.sheet(), files: make.made().files ?? [] }),
+    // a talk taken up keeps its question: a thing not yet read has none
+    about: had?.question ?? faults.map((f) => f.what).join('; '),
+    read, again, ...row, act,
+  }).catch(async (e) => {
     await heldRowOf(ctx, id, row);
     throw e;
-  }
-  return heldRowOf(ctx, id, row);
+  });
+  return heldRowOf(ctx, done.id, row);
 }
 
 /** The words that refuse a thing the ruling stops. */

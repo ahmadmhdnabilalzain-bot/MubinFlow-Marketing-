@@ -24,7 +24,7 @@ export async function answerOrFile(t, who, ask, read, save) {
   if (silentHeld(t)) return LATER;
   const got = await askUntil(t, who, () => quiet(ask), read, save);
   if (got !== undefined) return got;
-  t.turns.push({ by: who, kind: 'event', text: `${who} gave no answer.`,
+  t.turns.push({ by: who, kind: 'event', text: `${who} gave no confirmation.`,
     at: new Date().toISOString(), refusal: true, silent: true });
   await save?.();
   return LATER;

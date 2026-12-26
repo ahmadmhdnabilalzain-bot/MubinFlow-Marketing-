@@ -10,7 +10,7 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
-import { silent } from "./talk-ruling.mjs";
+import { askerOwes } from "./talk-asker.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -176,8 +176,8 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
       keep("faulty");
     },
     rebuy: remake(ctx, shelf, at, steps) }, steps.seats);
-  // a seat that owes its word has stopped nothing yet
-  const why = silent(talk) ? null : stopped(talk, at.n);
+  // an asker who owes a word on the new work has stopped nothing yet
+  const why = askerOwes(talk) ? null : stopped(talk, at.n);
   // a talk still open passes nothing: the make waits as it is
   if (!why && unsettled(talk)) {
     keep(at.status);
