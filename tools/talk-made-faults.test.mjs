@@ -45,8 +45,11 @@ function world(over, { kind = 'picture', take = false } = {}) {
       ? { shelf: { dir: path.join(dir, 'shelf'), take } } : {}) }) : job();
   w.run = () => generate(what, { config: config(false), model,
     folder: { dir, job: 'INT-fault' },
-    render: async () => ({ content: `made ${++w.renders}`, model: 'm',
-      files: [{ name: 'x.png', bytes: Buffer.from(`x${w.renders}`) }] }) })
+    render: async () => {
+      w.draw?.();
+      return { content: `made ${++w.renders}`, model: 'm',
+        files: [{ name: 'x.png', bytes: Buffer.from(`x${w.renders}`) }] };
+    } })
     .then(() => 'delivered', (e) => { w.why = e.message; return 'held'; });
   w.rows = () => {
     const file = path.join(dir, 'held.json');
@@ -299,4 +302,21 @@ clocked('a ruled remake answered in prose is unread: the clock, no try',
     assert.ok(at.at(-1) >= 1440, `asked at ${at}`);
     assert.equal(w.renders, 1);
     assert.equal(w.rows().length, 1);
+  });
+
+clocked('the spend gate refuses the ruled remake: one row, the gate\'s',
+  async () => {
+    const w = world({
+      adjust: (c) => outcome(String(c.task).includes('The ruling')
+        ? 'draft straight' : 'draft v1'),
+      rule: () => ruled('Mend it.', false) });
+    let refused = 0;
+    w.draw = () => {
+      if (w.renders < 1) return;
+      refused += 1;
+      throw new UsageRefusal('the cap is USD 1.0000');
+    };
+    await thirty(w, 'adjust');
+    assert.ok(refused > 0 && refused <= 6, `asked ${refused} times`);
+    assert.deepEqual(w.rows().map((r) => r.matter), ['job-1/gate']);
   });
