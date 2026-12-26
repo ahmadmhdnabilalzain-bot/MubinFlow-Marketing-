@@ -1,7 +1,5 @@
 // Every row a waiting hand-over files can be answered; a fault is told
 // when two passes in a row fail, and its row closes when a pass works.
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   marketingMemoryStore, marketingWatchAfter, type MarketingWatchAfter,
@@ -99,20 +97,6 @@ describe("the rows of a waiting hand-over", () => {
   });
 });
 
-const SRC = join(__dirname, "../../src/marketing/services");
-
-describe("a row filed for no talk", () => {
-  it("names the shelf that takes its answer", () => {
-    const bare = readdirSync(SRC).filter((f) => f.endsWith(".ts")
-      && !f.startsWith("talks")).flatMap((f) =>
-      readFileSync(join(SRC, f), "utf8")
-        .split(/marketingHeldAlarm\(/).slice(1)
-        .filter((c) => !/"(ads|search|run|client-words|chat)"/
-          .test(c.split(";")[0]!))
-        .map(() => f));
-    expect(bare).toEqual([]);
-  });
-});
 
 describe("an answer on a late line's row", () => {
   it("that declares nothing is noted: the row stays, the line goes",

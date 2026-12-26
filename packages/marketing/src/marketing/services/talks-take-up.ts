@@ -143,7 +143,7 @@ async function oldNames(ops: MarketingStore, client: string,
     const name = `talk-old-name ${t.id}`;
     if (!await marketingHeldAlarm(ops, client, name, name,
       `talk ${t.id} (${t.channel}) is under an old name and is not renamed;`
-      + ` the way out: ${t.asker} closes it with talk_close`, now)) {
+      + ` the way out: ${t.asker} closes it with talk_close`, now, "run")) {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
   }
