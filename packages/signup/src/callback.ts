@@ -3,7 +3,7 @@
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
 import type { Book, Order } from "./book";
-import { holding, pageDiffers, type Owed } from "./held";
+import { atPageSum, holding, pageDiffers, type Owed } from "./held";
 import { ensureInvoice, type Supplier } from "./invoice";
 import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -146,20 +146,6 @@ function nextOf(o: Order, e: PayEvent, at: string): Order {
   // paid already, and this is another page: a second payment
   return o.session === e.session ? o : { ...o, differs: [
     ...(o.differs ?? []), { session: e.session, dueFils: 0,
-      paidFils: e.amount }] };
-}
-
-/** An older page's sum is what the client saw and paid: the order takes
- * it, and the difference stays on record for our team. */
-function atPageSum(o: Order, e: PayEvent): Order {
-  const due = o.grossFils - o.creditFils;
-  const on = { ...o, session: e.session };
-  if (e.amount === due) return on;
-  const fils = e.amount + o.creditFils;
-  return { ...on, netFils: fils, grossFils: fils,
-    lines: [{ kind: "service", quantity: 1, unitFils: fils, netFils: fils,
-      description: `Your ${o.service ?? o.tier}, at the price paid` }],
-    differs: [...(o.differs ?? []), { session: e.session, dueFils: due,
       paidFils: e.amount }] };
 }
 

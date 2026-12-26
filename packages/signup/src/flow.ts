@@ -20,7 +20,7 @@ import { type ListMissing, tierServices } from "./list-door";
 import { changedOrder, releaseCredit, replaceOrder, unclaim }
   from "./replace";
 import { marketingPayAsk } from "./pay-ask";
-import { pageKey } from "./held";
+import { keyed, openPages, pageKey } from "./held";
 import { closePages } from "./close-page";
 import { stampPackage } from "./package";
 import {
@@ -282,15 +282,18 @@ export function createFlow(d: FlowDeps) {
       const samePage = had?.session
         && had.grossFils - had.creditFils === owed
         && had.pages?.[had.session] === pageKey(next);
-      // a page open for another sum is closed with the provider first,
-      // so that the plan changes at once and no old page takes money
+      // every page made for anything else, or for another sum, is closed
+      // with the provider first, so that no old page takes money
       let closed = had?.closedPages ?? [];
-      if (had?.session && had.state === "awaiting-payment" && !samePage) {
-        if (!(await d.pay.expire?.(had.session))?.ok) {
+      const made = had ? keyed(had) : undefined;
+      for (const page of made ? openPages(made) : []) {
+        if (made!.pages?.[page] === pageKey(next)
+          && (page !== had!.session || samePage)) continue;
+        if (!(await d.pay.expire?.(page))?.ok) {
           return refuse("payment-page-open", "Your payment page could "
             + "not be closed. Finish paying there, or try again.");
         }
-        closed = [...closed, had.session];
+        closed = [...closed, page];
       }
       // the credit is taken before the order is written: of two orders
       // chosen at once, one gets it and the other asks the full sum
@@ -302,7 +305,7 @@ export function createFlow(d: FlowDeps) {
         ...(picked ? { service: picked } : tierServices(t!)), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
         ...(closed.length ? { closedPages: closed } : {}),
-        ...carried, ...(had?.pages ? { pages: had.pages } : {}),
+        ...carried, ...(made?.pages ? { pages: made.pages } : {}),
         ...(had?.differs ? { differs: had.differs } : {}),
         ...await movedPlan(client, period.start, id),
         state: "awaiting-payment", notices: had?.notices ?? [],

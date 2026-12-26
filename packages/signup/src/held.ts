@@ -26,6 +26,18 @@ export function changesBought(was: Order, to: Order): boolean {
   return bought(was) !== bought(to);
 }
 
+/** Every page of an order that can still take money. */
+export const openPages = (o: Order): string[] => [...new Set([
+  ...Object.keys(o.pages ?? {}), ...o.session ? [o.session] : []])]
+  .filter((s) => !o.closedPages?.includes(s)
+    && !((o.state === "paid" || o.held) && s === o.session));
+
+/** A page saved with no record of what it was made for gets the order
+ * it stood on: any later change is then seen. */
+export const keyed = (o: Order): Order => !o.session
+  || o.pages?.[o.session] ? o
+  : { ...o, pages: { ...o.pages, [o.session]: pageKey(o) } };
+
 export type Owed = { code: string; message: string; missing?: string[] };
 
 const PAID = "We have your payment.";
@@ -54,6 +66,20 @@ const note = (why: string) => why.length <= 300 ? why
   : `${PAID} Work starts by itself once your order has what it still `
     + "needs: see your order.";
 
+/** An older page's sum is what the client saw and paid: the order takes
+ * it, and the difference stays on record for our team. */
+export function atPageSum(o: Order, e: PayEvent): Order {
+  const due = o.grossFils - o.creditFils;
+  const on = { ...o, session: e.session };
+  if (e.amount === due) return on;
+  const fils = e.amount + o.creditFils;
+  return { ...on, netFils: fils, grossFils: fils,
+    lines: [{ kind: "service", quantity: 1, unitFils: fils, netFils: fils,
+      description: `Your ${o.service ?? o.tier}, at the price paid` }],
+    differs: [...(o.differs ?? []), { session: e.session, dueFils: due,
+      paidFils: e.amount }] };
+}
+
 /** The order with this payment kept on it and no work open. */
 export function holding(o: Order, e: PayEvent, at: string,
   owed: Owed | undefined): Order {
@@ -63,9 +89,11 @@ export function holding(o: Order, e: PayEvent, at: string,
         paidFils: e.amount }] };
   }
   const why = heldWhy(owed);
-  return { ...o, session: e.session, held: { session: e.session,
+  // held for the same order, it waits at the sum of the page paid
+  const on = pageDiffers(o, e.session) ? o : atPageSum(o, e);
+  return { ...on, session: e.session, held: { session: e.session,
     amountFils: e.amount, at, why,
     // only what the client can still bring starts the work by itself
     missing: owed !== undefined && owed.code !== NO_SERVICE },
-  notices: [...o.notices, { kind: "held", at, text: note(why) }] };
+  notices: [...on.notices, { kind: "held", at, text: note(why) }] };
 }
