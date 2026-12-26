@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { seenDiff, seenOf, seenVerdict } from './lib/page-seen.mjs';
+import { LOOKER } from './lib/page-seen-shelf.mjs';
 
 import { build, edit } from './lib/page-seen-testkit.mjs';
 
@@ -49,13 +50,31 @@ test('a build looked at once is not looked at again', async () => {
   assert.equal(first.files, again.files);
 });
 
+test('every file that looks is in the print a look is kept by', () => {
+  const lib = fs.readdirSync(new URL('./lib/', import.meta.url))
+    .filter((f) => /^page-seen(-read|-states)?\.mjs$/.test(f));
+  assert.deepEqual(LOOKER.map((f) => f.slice(2)).sort(), lib.sort());
+});
+
+test('a look kept by another looker is not used', async () => {
+  const keep = fs.mkdtempSync(path.join(os.tmpdir(), 'looks-'));
+  await seenOf(build(), { keep });
+  const [key] = fs.readdirSync(keep).filter((f) => !f.startsWith('.'));
+  const file = path.join(keep, key, 'look.json');
+  const kept = JSON.parse(fs.readFileSync(file, 'utf8'));
+  fs.writeFileSync(file, JSON.stringify({ ...kept, mark: 'old looker' }));
+  // other code, other print: what it kept lies under another name
+  fs.renameSync(path.join(keep, key), path.join(keep, '0'.repeat(64)));
+  assert.notEqual((await seenOf(build(), { keep })).mark, 'old looker');
+});
+
 test('the views that differ are named for the reviewer', async () => {
   const now = await seenOf(build({ 'about.html': null,
     ...edit('index.html', 'Run', 'Grow') }));
   const diff = seenDiff(was, now);
   assert.deepEqual(diff.removed, ['about.html@1440', 'about.html@390']);
-  assert.deepEqual(diff.changed, ['index.html@1440 (words and picture)',
-    'index.html@390 (words and picture)']);
+  assert.deepEqual(diff.changed, ['index.html@1440 (picture)',
+    'index.html@390 (picture)']);
 });
 
 test('two takes of one build that differ: cannot say', async () => {

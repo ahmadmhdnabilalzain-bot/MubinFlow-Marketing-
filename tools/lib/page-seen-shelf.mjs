@@ -8,7 +8,7 @@ import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 
 const here = (f) => fs.readFileSync(new URL(f, import.meta.url));
-const LOOKER = ['./page-seen.mjs', './page-seen-read.mjs',
+export const LOOKER = ['./page-seen.mjs', './page-seen-read.mjs',
   './page-seen-states.mjs'];
 const printOf = (files) => crypto.createHash('sha256')
   .update(files).update(LOOKER.map(here).join('\n')).digest('hex');

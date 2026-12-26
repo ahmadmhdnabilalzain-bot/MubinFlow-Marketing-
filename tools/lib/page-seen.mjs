@@ -44,18 +44,14 @@ const filesOf = (dir) => sha(JSON.stringify(fs.readdirSync(dir,
   .filter((f) => !JUNK.test(f) && fs.statSync(path.join(dir, f)).isFile())
   .sort().map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])));
 
-/** A page of this build alone: nothing from elsewhere is fetched, and
- * what it asked for is part of what it is. */
-async function opened(browser, origin, size, asked) {
+/** A page of this build alone: nothing from elsewhere is fetched. */
+async function opened(browser, origin, size) {
   const context = await browser.newContext({ viewport: size,
     reducedMotion: 'reduce', deviceScaleFactor: 1 });
   await context.route('**/*', (route) => {
     const url = route.request().url();
-    if (url.startsWith(origin) || url.startsWith('data:')) {
-      return route.continue();
-    }
-    asked.add(url);
-    return route.abort();
+    return url.startsWith(origin) || url.startsWith('data:')
+      ? route.continue() : route.abort();
   });
   await context.addInitScript(DICE);
   const page = await context.newPage();
@@ -141,8 +137,7 @@ async function take({ browser, site, dir, shots }, name, size) {
     return { words: sha(`on to ${onward[1].trim()}`), picture: '',
       states: [], unshown: [] };
   }
-  const asked = new Set();
-  const at = await opened(browser, site.origin, size, asked);
+  const at = await opened(browser, site.origin, size);
   const { context, page } = at;
   try {
     const url = `${site.origin}/${encodeURI(name)}`;
@@ -161,10 +156,11 @@ async function take({ browser, site, dir, shots }, name, size) {
       animations: 'disabled', path: shot }));
     const states = await statesOf({ page, quiet: () => quiet(at) },
       (n) => shot.replace(/png$/, `state${n}.png`));
-    const shown = [...new Set(states.found.map((x) => x.hash))].sort();
-    return { words: sha(JSON.stringify([read.words, films, [...asked]
-      .sort()])), picture: sha(JSON.stringify([rest, ...shown])), shot,
-    states: states.found, unshown: [...read.unshown,
+    // what was asked of elsewhere and refused shows, or not, in the pictures
+    return { words: sha(JSON.stringify([read.words, films,
+      [...new Set(states.links)].sort()])),
+    picture: rest, shot,
+    states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
       ...(states.over ? ['some parts that open or react'] : [])] };
   } finally { await context.close(); }
 }
@@ -179,6 +175,15 @@ async function takeAll(at, pages) {
   }
   return out;
 }
+
+/** One view from its two takes: a state's picture counts only where both
+ * took the same one, for one that shifts says nothing either way. */
+const agreed = (a, b) => {
+  const twice = new Set(b.states.map((x) => x.hash));
+  const states = a.states.filter((x) => twice.has(x.hash));
+  return { ...a, states, picture: sha(JSON.stringify([a.picture,
+    ...[...new Set(states.map((x) => x.hash))].sort()])) };
+};
 
 const marks = (all) => Object.entries(all)
   .map(([k, v]) => [k, v.words, v.picture]);
@@ -207,12 +212,16 @@ export async function seenOf(dir, { keep } = {}) {
     const moved = Object.keys(one).find((k) => one[k].words
       !== two[k].words || one[k].picture !== two[k].picture);
     if (moved) {
-      return { cannot: `two takes of the same build differ: ${moved}` };
+      const what = one[moved].words === two[moved].words ? 'picture' : 'words';
+      return { cannot: `two takes of the same build differ: ${moved} (${
+        what})` };
     }
-    const unshown = [...new Set(Object.values(one)
+    const views = Object.fromEntries(Object.keys(one)
+      .map((k) => [k, agreed(one[k], two[k])]));
+    const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
-    const look = { mark: sha(JSON.stringify(marks(one))), files,
-      views: one, unshown };
+    const look = { mark: sha(JSON.stringify(marks(views))), files, views,
+      unshown };
     return keep ? keepLook(keep, look) : look;
   } catch (e) {
     return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };

@@ -1,9 +1,9 @@
 // What a pointer, a key or an opening brings up on a page (page-seen.mjs):
-// each is done in turn, and what the browser then paints (each part on
-// show, its words and its looks) is set against the page at rest. Pixels
-// are not compared here: they shift with the machine. A picture of each
-// that differs is kept for the reviewer. One part of each kind is tried:
-// what is not tried cannot pass as unchanged, for only the same files do.
+// each is done in turn. Where the browser then paints something else, a
+// picture of the screen is set against the one at rest: what shows no
+// difference there is none. Where a link it brings up goes is read too.
+// One part of each kind is tried (every opening): what is not tried cannot
+// pass as unchanged, for only the same files do.
 import crypto from 'node:crypto';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
@@ -108,19 +108,32 @@ function painted() {
   return out;
 }
 
-/** [{ name, hash, shot }] of the states of the page that paint something
- * the page at rest does not; `shot(n)` names the n-th picture's file. */
+/** In the page: where the links on show go. */
+function linksOf() {
+  return [...document.querySelectorAll('a[href],area[href]')]
+    .filter((a) => a.checkVisibility({ visibilityProperty: true,
+      opacityProperty: true }))
+    .map((a) => a.href.replace(location.origin, ''));
+}
+
+/** { found: [{ name, hash, shot }], links, over } of the states that show
+ * something the page at rest does not; `shot(n)` names the n-th file. */
 export async function statesOf({ page, quiet }, shot) {
   const found = [];
+  const links = [];
   const done = new Set();
+  const picture = async (path) => {
+    await quiet();
+    return page.screenshot({ animations: 'disabled', path });
+  };
   let tried = 0;
   for (const { how, selector } of await page.evaluate(targetsOf)) {
     const parts = await page.$$(selector).catch(() => []);
     for (const h of parts) {
-      if (tried >= TRIES) return { found, over: true };
+      if (tried >= TRIES) return { found, links, over: true };
       if (how !== 'open' && !await h.isVisible()) continue;
       const kind = `${how} ${await h.evaluate(kindOf)}`;
-      if (done.has(kind)) continue;
+      if (how !== 'open' && done.has(kind)) continue;
       done.add(kind);
       tried += 1;
       // mid screen, so that what drops from it is in the picture
@@ -128,22 +141,22 @@ export async function statesOf({ page, quiet }, shot) {
         block: 'center', behavior: 'instant' }));
       await page.mouse.move(-1, -1);
       const rest = new Set(await page.evaluate(painted));
+      const atRest = new Set(await page.evaluate(linksOf));
       const url = page.url();
       await DO[how](page, h);
       await quiet();
-      const now = (await page.evaluate(painted)).filter((x) => !rest.has(x));
+      links.push(...(await page.evaluate(linksOf))
+        .filter((x) => !atRest.has(x)));
+      const other = (await page.evaluate(painted)).some((x) => !rest.has(x));
       const file = shot(found.length);
-      if (now.length) {
-        await page.screenshot({ animations: 'disabled', path: file });
-      }
+      const now = other ? sha(await picture(file)) : undefined;
       await UNDO[how](page, h);
       if (page.url() !== url) throw new Error(`${selector} left the page`);
-      if (now.length) {
-        found.push({ name: `${how} ${selector}`, shot: file,
-          // without each part's number: one added unseen moves them all
-          hash: sha(JSON.stringify(now.map((x) => x.slice(x.indexOf('|'))))) });
+      // and only what can be seen counts
+      if (now && now !== sha(await picture())) {
+        found.push({ name: `${how} ${selector}`, shot: file, hash: now });
       }
     }
   }
-  return { found, over: false };
+  return { found, links, over: false };
 }
