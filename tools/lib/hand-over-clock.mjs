@@ -21,16 +21,23 @@ const mine = (order) => (order.talks ?? []).filter((t) => {
 const ruledOpen = (file) => mine(readOrderFile(file)).filter((t) =>
   wasRuled(t) && t.stands === false && !t.acted);
 
+/** Ruled "stands" and the two seats still silent: asked again in time, a
+ * website document's hand-over too. */
+const liftOwed = (file) => (readOrderFile(file).talks ?? []).filter((t) =>
+  t.channel === 'hand-over' && wasRuled(t) && t.stands === true
+  && t.lifted === undefined);
+
 /** A talk released and since delivered holds nothing: its row goes. */
 function clearRows(file) {
   const order = readOrderFile(file);
-  const free = mine(order).filter((t) => !held(t)).map((t) => t.id);
+  const free = mine(order).filter((t) => !held(t)
+    && !(t.stands === true && t.lifted !== true)).map((t) => t.id);
   if (rowsOff(order, free)) writeOrderFile(file, order);
 }
 
 /** `deps` as runHandOvers takes them; `job` is the order's job number. */
 export async function clockHandOvers(file, job, deps = {}) {
-  const due = ruledOpen(file).filter((t) => !held(t));
+  const due = [...ruledOpen(file).filter((t) => !held(t)), ...liftOwed(file)];
   if (due.length) {
     await runHandOvers(file, { 'job-number': job },
       { ...deps, only: new Set(due.map((t) => t.id)) })

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { handOverProblems, runHandOvers } from './lib/hand-over.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { clockHandOvers } from './lib/hand-over-clock.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 
 function order() {
@@ -27,8 +28,7 @@ function order() {
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const rows = (f) => (read(f).approvals ?? []).filter((r) => r.kind === 'held');
 
-const run = async (file, both) => runHandOvers(file, { 'job-number': 'J-1' },
-  { ask: async (q) => {
+const asks = (both) => async (q) => {
     const lift = lifting(q.task);
     if (lift) return { text: both(q.task, lift) };
     if (q.task.includes('Rule on it')) return { text: ruled('Use it.') };
@@ -36,7 +36,9 @@ const run = async (file, both) => runHandOvers(file, { 'job-number': 'J-1' },
     if (q.task.includes('Answer the open')) return { text: 'For phones.' };
     return { text: JSON.stringify({ 'website-copy': { usable: false,
       words: 'The opening is heavy to look at.' } }) };
-  } });
+};
+const run = async (file, both) => runHandOvers(file, { 'job-number': 'J-1' },
+  { ask: asks(both) });
 
 test('taste by both seats goes', async () => {
   const file = order();
@@ -69,10 +71,49 @@ test('one taste and one hard fault: both stay, and the row says so',
     const file = order();
     const both = (t) => {
       const got = JSON.parse(lifting(t));
-      const rows = got.findings ?? got.faults;
-      rows[0].kind = 'claim';
+      got.sentences[0].faults[0].kind = 'claim';
       return JSON.stringify(got);
     };
     assert.equal((await run(file, both)).length, 1);
     assert.match(rows(file)[0].why, /Every fault stays, any of taste too/);
+  });
+
+/** Moves the seats' silence `minutes` into the past. */
+function later(file, minutes) {
+  const order = read(file);
+  for (const t of order.talks) {
+    for (const row of [t.lifting?.own, t.lifting?.second]) {
+      if (row?.since !== undefined) row.since -= minutes * 60_000;
+    }
+  }
+  fs.writeFileSync(file, JSON.stringify(order));
+}
+
+test('silent, then answers: the clock asks, it lifts and no row stays',
+  async () => {
+    const file = order();
+    await run(file, () => '');
+    assert.equal(rows(file).length, 1);
+    later(file, 11);
+    await clockHandOvers(file, 'J-1', { ask: asks((_t, lift) => lift) });
+    assert.equal(read(file).talks[0].lifted, true);
+    assert.equal(rows(file).length, 0);
+  });
+
+test('silent for ever: one row, four askings, then nobody is asked',
+  async () => {
+    const file = order();
+    let asked = 0;
+    const silent = () => {
+      asked += 1;
+      return '';
+    };
+    await run(file, silent);
+    for (const minutes of [11, 61, 361, 1500, 3000]) {
+      later(file, minutes);
+      await clockHandOvers(file, 'J-1', { ask: asks(silent) });
+    }
+    // two tries an asking: the first, then 10 min, 1 h, 6 h
+    assert.equal(asked, 8);
+    assert.equal(rows(file).length, 1);
   });

@@ -79,10 +79,15 @@ function judged(review, own, second) {
   return '';
 }
 
+/** The first asking and three by the clock. */
+const ASKS = 4;
+
 /** One answer of one seat, kept on the talk; asked again only on the
  * clock. -> the rows, or undefined while none is in. */
 async function kept(row, save, { seat, task, read, ask, now }) {
   if (row.rows) return row.rows;
+  // 10 min, 1 h, 6 h after the first: then the row stays and no one is asked
+  if (row.asked >= ASKS) return undefined;
   if (row.since !== undefined
     && now() - row.since < dueAfter(row.asked - 1) * 60_000) return undefined;
   let rows;

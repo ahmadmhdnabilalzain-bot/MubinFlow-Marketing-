@@ -210,8 +210,9 @@ function talkOf(c, talks, h, first, hold) {
 function fileRows(c, order) {
   const now = new Set(handOvers(order).map((h) => idOf(h, h.reader)));
   const held = JSON.parse(fs.readFileSync(c.file, 'utf8'));
+  // a lifted talk's row ends with it; a kill between, at the next run
   const gone = order.talks.filter((t) => t.channel === 'hand-over'
-    && !now.has(t.id)).map((t) => t.id);
+    && (!now.has(t.id) || t.lifted === true)).map((t) => t.id);
   if (rowsOff(held, gone)) {
     writeAtomic(c.file, `${JSON.stringify(held, null, 2)}\n`);
   }
