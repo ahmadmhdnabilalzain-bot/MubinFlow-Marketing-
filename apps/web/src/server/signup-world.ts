@@ -88,9 +88,9 @@ async function open(k: HostKit) {
   // the owner's price table: a 0 is not set yet (LEDGER 4qq, 5ca)
   const prices = priceTable();
   // the holds and the carry-forward are the host's own (5bf, 4un)
-  const holds = (await loadServer<Holds>(
-    "../../../../packages/host-prod/src/checkout-holds.ts"))
-    .checkoutHolds(k.ports.store, k.prod);
+  const hooks = await loadServer<Holds>(
+    "../../../../packages/host-prod/src/checkout-holds.ts");
+  const holds = hooks.checkoutHolds(k.ports.store, k.prod);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
     tiers: tiersOf(k, now), prices,
@@ -135,7 +135,8 @@ async function open(k: HostKit) {
     progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
-      pay: chosen.port, supplier: SUPPLIER, now, onPaid }, body, sig),
+      pay: chosen.port, supplier: SUPPLIER, now, onPaid,
+      onThirdFailure: hooks.cardFailedOf(k.prod) }, body, sig),
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+    "payment": {
+      "card-failed": [
+        "Your card payment did not go through, so no work has started; ",
+        "you can try again with the same link."
+      ]
+    },
   "brand-guide": {
    "t045": [
     "Backgrounds and panels"

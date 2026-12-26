@@ -87,7 +87,8 @@ const SignupOrderBase = z.strictObject({
     id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS,
       "url").optional() }).optional(),
   notices: z.array(z.strictObject({
-    kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
+    kind: z.enum(["paid", "payment-failed", "card-declined"]),
+    text: text(1, 300),
     at: Timestamp })),
   createdAt: Timestamp,
 });
@@ -121,7 +122,7 @@ export const MarketingSignupPayment = z.strictObject({
   id: boundedText(1, 120, "id"),
   client: MarketingClientId,
   order: MarketingOrderId,
-  kind: z.enum(["paid", "failed", "expired"]),
+  kind: z.enum(["paid", "declined", "failed", "expired"]),
   amountFils: Fils,
   at: Timestamp,
 });

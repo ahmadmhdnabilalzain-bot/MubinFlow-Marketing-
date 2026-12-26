@@ -26,7 +26,7 @@ export type CheckoutInput = {
 /** What a verified call-back says. `id` is the provider's own event
  * id: the same id is the same event however often it is sent. */
 export type PayEvent = {
-  id: string; kind: "paid" | "failed" | "expired"; session: string;
+  id: string; kind: "paid" | "declined" | "failed" | "expired"; session: string;
   client: string; period: string; amount: Fils; currency: string;
   /** The provider's own invoice for a paid order, when it made one. */
   invoice?: { id: string; url?: string };
