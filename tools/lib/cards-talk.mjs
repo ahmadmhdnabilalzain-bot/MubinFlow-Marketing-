@@ -2,12 +2,15 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
 import { KEEP } from './concept-select.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
   from './talk-seats.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -95,12 +98,21 @@ function talkOn({ state, mend, d, talks }, id, note) {
       return { event: answer() };
     },
     ...up,
-    // ruled against: the writer reworks the card once under the ruling
-    act: onNewWork(() => [card(), state.gone.has(id)], async (order) => {
-      await mend([id, `Ruling to follow: ${order}`]);
-      return answer();
-    }, { free: true }) });
+    // ruled against: the writer reworks the card once under the ruling,
+    // and the ranker reads the reworked card itself
+    act: checked(onNewWork(() => [card(), state.gone.has(id)],
+      async (order) => {
+        await mend([id, `Ruling to follow: ${order}`]);
+        return answer();
+      }, { free: true }), (t, said) => askerCheck(t,
+      async (task) => (await door(d)({ agent: RANKER, model: d.models.cd,
+        system: 'You ranked concept cards. Answer JSON only.', task })).text,
+      { work: answer(), said })) });
 }
+
+/** The talks' rows go to the job's folder, where the run has one. */
+export const atJob = (talks, d) => (d.jobsRoot && d.job ? atHome(talks,
+  { file: path.join(d.jobsRoot, d.job, 'held.json'), job: d.job }) : talks);
 
 /** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
  * score(cards, prior) -> { kept, below }. `first`: the cards and score
@@ -113,6 +125,7 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     if (now) state.card.set(c.id, now);
     else state.gone.add(c.id);
   }
+  atJob(talks, d);
   const at = { state, mend: table(state, tools), d, talks };
   await Promise.all([...notes].map(([id, note]) => talkOn(at, id, note)));
   const kept = [];

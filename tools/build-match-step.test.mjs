@@ -8,7 +8,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { buildMatchStep, REPAIRS } from './lib/build-match-step.mjs';
+import { lockRun, unlockRun } from './lib/run-lock.mjs';
 import { matchDue } from './lib/build-match.mjs';
+import { buildOf } from './lib/build-folder.mjs';
+import { launchDue } from './lib/site-launch-due.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { builder, capture, page, put, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
@@ -38,25 +41,39 @@ test('a named difference goes back to the builder, then matches',
     assert.deepEqual(told, ['the headline differs']);
   });
 
-test(`after ${REPAIRS} repairs it tells once and pays no more`, async () => {
+test(`${REPAIRS} repairs and the ruled build, then it tells once`, async () => {
   const w = world();
   const [asked, told] = [[], []];
   const deps = { ask: seat(['differs'], asked) };
   const r = await run(w, deps, builder(w, told));
   assert.equal(r.told, true);
   assert.match(r.message, /after 2 repairs: the headline differs/);
-  assert.equal(told.length, REPAIRS);
+  assert.equal(told.length, REPAIRS + 1);
   const compared = () => asked.filter((q) => q.step === 'review').length;
-  assert.equal(compared(), REPAIRS + 1);
+  assert.equal(compared(), REPAIRS + 2);
   // three rounds without a match: the manager above rules, both have it
   const [talk] = read(w.file).talks;
   assert.equal(talk.state, 'confirmed');
   assert.equal(talk.turns.filter((t) => t.kind === 'ruling').length, 1);
-  assert.equal(asked.length, REPAIRS + 4);
+  // the ruling and both yeses, the ruled build compared, the manager's look
+  assert.equal(asked.length, REPAIRS + 6);
   const again = await run(w, deps, builder(w, told));
   assert.equal(again.ok, false);
-  assert.equal(asked.length, REPAIRS + 4);
-  assert.equal(told.length, REPAIRS);
+  assert.equal(asked.length, REPAIRS + 6);
+  assert.equal(told.length, REPAIRS + 1);
+});
+
+test('waiting for another run\'s build is no repair try', async () => {
+  const w = world();
+  const lock = path.join(path.dirname(w.file), 'build.lock');
+  assert.equal(lockRun(lock), true);
+  const told = [];
+  const r = await run(w, { ask: seat(['differs']) }, builder(w, told));
+  unlockRun(lock);
+  assert.equal(r.code, 'not-connected');
+  assert.equal(told.length, 0);
+  assert.deepEqual((read(w.file).buildMatchTries ?? [])
+    .filter((t) => t.kind === 'repair'), []);
 });
 
 test('a refused repair leaves the last good build on disk', async () => {
@@ -94,12 +111,16 @@ test('a held review and a held judge each mean waiting, said in words',
   });
 
 test('a comparison is due until the newest build matches (4lc)', () => {
-  const order = read(world().file);
-  assert.equal(matchDue(order), true);
-  const matched = [{ verdict: 'match', record: '1|build|a' }];
-  assert.equal(matchDue({ ...order, buildMatch: matched }), false);
+  const { file } = world();
+  const order = read(file);
+  assert.equal(matchDue(order, file), true);
+  const matched = [{ verdict: 'match', record: '1|build|a',
+    build: buildOf(order, file) }];
+  assert.equal(matchDue({ ...order, buildMatch: matched }, file), false);
   assert.equal(matchDue({ ...order, buildMatch: matched, records: [
-    ...order.records, { ...order.records[0], finished: 'b' }] }), true);
+    ...order.records, { ...order.records[0], finished: 'b' }] }, file),
+  true);
+  assert.throws(() => matchDue(order), /the order file is needed/);
 });
 
 test('a repair whose comparison then throws still reports the new build',
@@ -132,7 +153,7 @@ test('a comparison that keeps failing is paid three times, then told',
     assert.match(all.at(-1).message, /could not be compared.*seat down/);
   });
 
-test('a repair that is never connected is tried twice, then told',
+test('never connected: two repairs and two tries of the ruled build',
   async () => {
     const w = world();
     let paid = 0;
@@ -145,7 +166,7 @@ test('a repair that is never connected is tried twice, then told',
     for (let i = 0; i < 6; i += 1) {
       all.push(await run(w, { ask: seat(['differs']) }, b));
     }
-    assert.equal(paid, REPAIRS);
+    assert.equal(paid, REPAIRS + 2);
     assert.equal(all.at(-1).told, true);
   });
 
@@ -159,10 +180,11 @@ test('a waiting order names the build it waits on, to be told once',
   });
 
 test('the state names which build the comparison is of', () => {
-  const base = read(world().file);
+  const { file } = world();
+  const base = read(file);
   const at = (records) => stateOf({ ...base, records,
     signed: ['brief-confirm', 'website-build'], conceptPath: 'cards',
-    cardPick: undefined });
+    cardPick: undefined }, file);
   assert.equal(at(base.records).step, 'build-match');
   assert.equal(at(base.records).round, 1);
   assert.equal(at([...base.records, { ...base.records[0],
@@ -188,3 +210,37 @@ test('a repair that builds the same page stops unpaid: our own code',
     assert.equal(r.rebuilt, true);
     assert.match(r.message, /same page.*our own page code/);
   });
+
+test('a ruling that the build stands counts for its bytes only', async () => {
+  const w = world();
+  const asked = [];
+  const first = await run(w, { ask: seat(['differs'], asked, true) });
+  assert.equal(first.ok, true, first.message);
+  put(path.join(w.dir, 'build', 'index.html'), page(99));
+  const after = await run(w, { ask: seat(['differs'], asked, false) });
+  assert.notEqual(after.ok, true, 'the old ruling lifts no other bytes');
+});
+
+for (const how of ['match', 'stands']) {
+  test(`after a ${how}: rewritten bytes are asked anew, the same are not`,
+    async () => {
+      const w = world();
+      const asked = [];
+      const verdict = how === 'match' ? 'match' : 'differs';
+      const ask = seat([verdict], asked, true);
+      assert.equal((await run(w, { ask })).ok, true);
+      const env = { MARKETING_SITE_STAGING_ACCOUNT_ID: 'ours' };
+      const built = () => ({ ...read(w.file), signed: ['website-build'] });
+      assert.equal(launchDue(built(), w.file, env), 'site-staging');
+      const before = asked.length;
+      assert.equal((await run(w, { ask })).note, 'build-match: not due');
+      assert.equal(asked.length, before, 'the same bytes: nothing asked');
+      put(path.join(w.dir, 'build', 'index.html'), page(99));
+      assert.equal(stateOf(built(), w.file).step, 'build-match');
+      assert.equal(launchDue(built(), w.file, env), null);
+      const after = await run(w, { ask: seat(['differs'], asked, false) });
+      assert.notEqual(after.note, 'build-match: not due');
+      assert.ok(asked.length > before, 'the new bytes are asked about');
+      assert.notEqual(after.ok, true);
+    });
+}

@@ -62,7 +62,7 @@ test('a stop after the way back goes back one step, not two', async () => {
   const { launchDue } = await import('./lib/site-launch-due.mjs');
   const env = { MARKETING_SITE_STAGING_ACCOUNT_ID: 'o' };
   const order = JSON.parse(fs.readFileSync(w.file, 'utf8'));
-  if (launchDue(order, env) === 'site-rollback') await w.back();
+  if (launchDue(order, w.file, env) === 'site-rollback') await w.back();
   assert.equal(w.host.state.live, w.first);
 });
 

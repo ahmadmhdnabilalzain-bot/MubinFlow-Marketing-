@@ -2,6 +2,14 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { createHash } from 'node:crypto';
+import { atHome } from './talk-home.mjs';
+import { withFile } from './file-lock.mjs';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
+import { NO_JOB } from './job-name.mjs';
+import { teamRoot } from './held-rows.mjs';
+import { unsettled } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -9,12 +17,83 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
+const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
+const printOf = (s, n) => createHash('sha256').update(s).digest('hex')
+  .slice(0, n);
+/** An id's part of a file name, short enough for a lock beside it. */
+const LONG = 100;
+const named = (id) => (safe(id).length > LONG
+  ? `${safe(id).slice(0, LONG)}-${printOf(id, 8)}` : safe(id));
+
+/** The files a talk may be in, the one it takes first. A kept talk
+ * (`<id>~<n>`) keeps its `~`, which no live id's file name holds; where a
+ * name holds another id, this one adds a short print of its own; the last
+ * is the name files had before, found by the id inside. A long id's name
+ * is cut and printed. */
+function filesOf(dir, id) {
+  const kept = /^(.*)~(\d+)$/s.exec(id);
+  const plain = kept ? `${named(kept[1])}~${kept[2]}` : named(id);
+  return [...new Set([plain, `${plain}-${printOf(id, 8)}`, safe(id)])]
+    .map((name) => path.join(dir, `talk-${name}.json`));
+}
+
+const first = (t) => t?.turns?.[0];
+
+/** A talk as it was opened: who spoke first, what, and when. */
+const opening = (t) => {
+  const x = t?.turns?.[0];
+  return x?.at ? JSON.stringify([x.by, x.kind, x.text, x.at]) : undefined;
+};
+
+/** The row of a run that waits for the talk under `id`. */
+const waitsRow = (id) => `piece-waits/${id}`;
+
+/** `t` may not be written over `there`, an unfinished talk another run
+ * opened: that piece waits, told in one row, until the first ends. */
+function waitFor(there, t) {
+  const [a, b] = [opening(there), opening(t)];
+  if (!a || !b || a === b || !unsettled(there)) return;
+  const why = `talk ${t.id} waits: an unfinished talk holds this id; the `
+    + 'new piece is held until it ends';
+  const root = teamRoot();
+  if (root) {
+    fs.mkdirSync(root, { recursive: true });
+    fileHeldIn(root, heldRow({ order: NO_JOB, matter: waitsRow(t.id),
+      seat: t.asker ?? 'account-manager', at: new Date().toISOString(), why }));
+  }
+  throw new Error(why);
+}
+
+/** Once no talk is open under the id, nothing waits for it. */
+function freed(t) {
+  const root = teamRoot();
+  if (root && t.turns?.length && !unsettled(t)) {
+    rowGoneIn(root, waitsRow(t.id));
+  }
+}
+
+/** One file a talk, and one unfinished talk an id. A talk with no turns is
+ * no talk. */
 export function talkShelf(dir) {
-  const file = (id) => path.join(dir,
-    `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
+  const held = (id) => filesOf(dir, id)
+    .find((f) => readKept(f, undefined)?.id === id);
+  const get = (id) => {
+    const t = readKept(held(id) ?? '', undefined);
+    return t?.turns?.length ? t : undefined;
+  };
+  const file = (t) => {
+    waitFor(get(t.id), t);
+    const [plain, printed] = filesOf(dir, t.id);
+    keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
+    freed(t);
+  };
   return {
-    get: (id) => readKept(file(id), undefined),
-    put: (t) => keepJson(file(t.id), t),
+    get,
+    // one writer at a time: the look and the write are one step
+    put: (t) => {
+      fs.mkdirSync(dir, { recursive: true });
+      withFile(dir, () => file(t));
+    },
   };
 }
 
@@ -33,13 +112,13 @@ export async function onGateShelf(jobsRoot, job, run) {
 }
 
 async function dropFreed(root, job, dir) {
-  const { openRows, changeRows } = await import('./held-rows.mjs');
+  const { orderRows, changeRows } = await import('./held-rows.mjs');
   const { held } = await import('./talk-ruling.mjs');
   const file = path.join(root, job, 'order.json');
   for (const name of fs.readdirSync(dir)) {
     const t = readKept(path.join(dir, name), undefined);
     if (!t?.turns || held(t)) continue;
-    for (const r of openRows(file, job)) {
+    for (const r of orderRows(file, job)) {
       if (r.matter === t.id || r.matter.endsWith(`/${t.id}`)) {
         changeRows(file, job, r.matter, () => null);
       }
@@ -110,7 +189,8 @@ export function judgeSeats({ job, ask, models, service }) {
  * The floor files its own row (floor-hold.mjs), with its verdict file. */
 const backOn = (job, seats) => async (t, at) => {
   const { unfinished } = await import('./talk-unfinished.mjs');
-  const talks = [t];
+  // the floor's own row is the one kept; this list's is let go
+  const talks = atHome([t], { on: { approvals: [] }, job });
   try {
     await unfinished({ talks, order: job, matter: t.id,
       of: (x) => x.id === t.id, rule: seats.rule, have: seats.have,

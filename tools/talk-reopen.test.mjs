@@ -41,10 +41,12 @@ function world({ asker, dead = false }) {
 const YES = { settled: true, words: 'That is it.' };
 const NO = { settled: false, words: 'The hour is missing.' };
 
-for (const [name, how, tries, asks, why] of [
-  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/],
-  ['a no', { asker: NO }, 2, 2, /hour is missing/],
-  ['silence', { asker: {} }, 1, 3, /no answer/]]) {
+// a release after both tries are used buys exactly one more; this maker's
+// try is a make, so an outage uses one
+for (const [name, how, tries, asks, why, after] of [
+  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/, [3, 0]],
+  ['a no', { asker: NO }, 2, 2, /hour is missing/, [3, 3]],
+  ['silence', { asker: {} }, 1, 3, /no answer/, [2, 6]]]) {
   test(`held after ${name}: reopens, and holds at the same limits`,
     async () => {
       const w = world(how);
@@ -53,7 +55,7 @@ for (const [name, how, tries, asks, why] of [
       assert.match(talkProblems(w.talks)[0], why);
       w.release();
       await w.spend();
-      assert.deepEqual([w.orders.length, w.asks], [tries * 2, asks * 2]);
+      assert.deepEqual([w.orders.length, w.asks], after);
       assert.equal(talkProblems(w.talks).length, 1);
       assert.match(w.orders.at(-1), /Say the hour\./);
       assert.ok(w.orders.at(-1).includes(WORDS));

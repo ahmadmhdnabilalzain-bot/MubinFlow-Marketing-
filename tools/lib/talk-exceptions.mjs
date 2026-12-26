@@ -2,22 +2,19 @@
 
 // A code check holds these whatever is ruled, so the missing confirmation
 // cannot be what lets them through: they must hold with both confirming too.
-export const NEVER_GOES_ON = {
-  'card-preview': 'the card must carry the signed copy, exactly',
-  'wish-check': 'a client\'s standing wish is never overruled',
-  'ruled-carried': 'a fault held on the picked direction is mended or no pass',
-  'film-bar': 'a ruled film is held, whatever the next compare says',
+export const NEVER_GOES_ON = {};
+
+// Nothing is kept between runs, so there is no same command to run again.
+export const NO_SECOND_RUN = {};
+
+// The ruled work is first made only once both have the ruling, so that one
+// make on the late yes is not a second purchase.
+/** Rows whose release orders new work: exactly so many calls are owed
+ * after it, one more or fewer is a fault. */
+export const OWED_AFTER_RELEASE = {
+  'rule-read': { calls: 3, why: 'the writer and two reads of its new draft' },
 };
 
-// A ruling that orders new work owes exactly that make on the late yes,
-// where it is not yet on file under the ruling: the count of the mode
-// where it is owed, and the words the make must carry.
-export const OWES = {
-  'ruled-preview': { stop1: 1, stop2: 1, words: 'PLANTED-RULING' },
-};
-
-// Nothing is kept between runs, so there is no same command to run again: a
-// second question is a new reply.
-export const NO_SECOND_RUN = {
-  'chat-reply': 'a chat keeps no talk between questions',
+export const MADE_ON_LATE_YES = {
+  'wish-check': 'the piece is mended to the ruling once, after both have it',
 };

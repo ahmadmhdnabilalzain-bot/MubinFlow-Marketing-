@@ -42,7 +42,7 @@ test('the live step is never due for a client\'s order', () => {
     order.approved.stamp = stamp;
     order.siteLaunch = { staging: { stamp } };
     fs.rmSync(dir, { recursive: true, force: true });
-    return launchDue(order, ENV);
+    return launchDue(order, path.join(dir, 'order.json'), ENV);
   };
   assert.strictEqual(stamped({ orderId: 'D-1' }), null);
   assert.strictEqual(stamped({ orderId: 'mubinflow-ae-site',

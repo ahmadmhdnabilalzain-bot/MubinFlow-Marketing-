@@ -2,8 +2,8 @@
 // flow's own reason for a refusal, and the open held rows
 // (lib/held-rows.mjs) where the order is held.
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { openRows } from './held-rows.mjs';
-import { sweepHeld } from './held-sweep.mjs';
+import { orderRows } from './held-rows.mjs';
+import { liftRows, sweepHeld } from './held-sweep.mjs';
 
 const said = new AsyncLocalStorage();
 let tapped = false;
@@ -38,9 +38,11 @@ export async function withOutcome(file, run, job) {
     if (e.held) thrown = e.held;
     else fault = e;
   }
-  // a step that could not go on: no held talk of the order without a row
+  // before every outcome no row is left of a file that is back; a step
+  // that could not go on has each held talk noted too
+  if (r?.ok) liftRows(file, job);
   const marked = r?.ok ? (rows) => rows : sweepHeld(file, job);
-  const rows = marked(openRows(file, job));
+  const rows = marked(orderRows(file, job));
   if (thrown && !rows.some((x) => x.matter === thrown.matter)) {
     rows.push(thrown);
   }

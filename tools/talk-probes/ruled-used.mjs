@@ -1,4 +1,5 @@
 // A ruled doubt on a source of a built document (lib/site-used.mjs).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -27,8 +28,11 @@ export default async function probe() {
     return s.step === 'used-rule' ? ruled('Name the menu.')
       : had('I have the ruling.');
   });
-  const ctx = { order: { talks: onDisk([]) }, save: () => {}, seat,
-    cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-used-')) };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-used-'));
+  const order = { jobNumber: 'J1', talks: onDisk([]) };
+  const save = () => fs.writeFileSync(path.join(dir, 'order.json'),
+    JSON.stringify(order));
+  const ctx = { order, save, seat, cacheDir: dir };
   const ask = `add to \`used\` your own sentence for ${AT}: `
     + 'what you took from it';
   await step(() => usedRows(ctx, { client: 'c1', store }, 'website-brief',

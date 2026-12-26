@@ -1,5 +1,6 @@
 // The store a release reads: every talk file a probe wrote, and every list
 // it keeps in memory, put on disk as the flow's own store would have it.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,6 +19,12 @@ if (process.env.TALK_PLANT) {
 /** The folders the probe wrote that are still there. */
 export const folders = () => dirs.filter((d) => fs.existsSync(d));
 
+/** A folder of another case of a probe: nothing of it is this step's. */
+export const forget = (dir) => {
+  const at = dirs.indexOf(dir);
+  if (at >= 0) dirs.splice(at, 1);
+};
+
 /** `list`, a probe's own talks, as one a release can find. */
 export const onDisk = (list) => {
   lists.push(list);
@@ -30,13 +37,15 @@ const holdsTalks = (file) => file.endsWith('.json')
 /** A real second run is a new process; this one keeps its talk files in
  * memory, so each is read anew. */
 async function reread(dir) {
-  const { fileTalks } = await import('../lib/talk-seat.mjs');
+  const { fileTalks, refreshTalks } = await import('../lib/talk-seat.mjs');
   for (const name of fs.readdirSync(dir, { recursive: true })) {
     const file = path.join(dir, String(name));
     if (!holdsTalks(file)) continue;
     const now = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (Array.isArray(now)) {
-      fileTalks(file).talks.splice(0, Infinity, ...now);
+      // as a release does it for the list the process holds
+      fileTalks(file);
+      refreshTalks(file);
       await peopleStore(file, now);
     }
   }
@@ -75,6 +84,11 @@ export function unconfirmed() {
     .filter((t) => t.state !== 'confirmed').map((t) => t.id))];
 }
 
+/** The channels of the talks the step has: a row's run proves nothing
+ * unless a talk of its own matter is among them. */
+export const talkChannels = () => [...new Set([...talksOnFile(),
+  ...lists.flat()].map((t) => t.channel))];
+
 /** The ids of every ruled talk filed under the probe's folders. */
 export function ruledTalks() {
   return talksOnFile().filter((t) => t.ruler).map((t) => t.id);
@@ -104,6 +118,9 @@ export const told = () => {
   }
   return Math.max(0, ...Object.values(n));
 };
+
+/** The stand-in seats a probe's floor rows are released with. */
+export const floor = {};
 
 /** The matters of rows that name no held talk: releasing one by its name
  * opens nothing, whatever the sweep of `released` then opens. */
@@ -137,7 +154,7 @@ export async function released(clock) {
   for (const r of rows) {
     if (!r.verdict && !await named(r)) misnamed.push(r.matter);
     await releaseRow(r.file, r.order,
-      { matter: r.matter, words, by, clock });
+      { matter: r.matter, words, by, clock }, floor.seats);
     n += 1;
   }
   for (const dir of dirs.filter((d) => fs.existsSync(d))) {

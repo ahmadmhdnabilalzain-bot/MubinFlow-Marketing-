@@ -3,6 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { sweepHeld } from './held-sweep.mjs';
 import { withOutcome } from './run-outcome.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
@@ -81,13 +82,13 @@ function approvalNeed(order) {
 
 /** Where the order stands, with the documents the client's one approval
  * is due for, once all of them wait. */
-function standing(order) {
+function standing(order, file) {
   const { due, blocked } = siteApproval(order);
   // on our own site they are read in the finished site: nothing is due yet
   const documents = due.length > 0 && blocked.length === 0
     && !due.every((d) => readInSite(order, d.artifact))
     ? due.map((d) => `${d.artifact}=${d.version}`).join(',') : null;
-  return { ...stateOf(order), ...(documents ? { documents } : {}) };
+  return { ...stateOf(order, file), ...(documents ? { documents } : {}) };
 }
 
 /** What the step needs made, and before it every ruled document. */
@@ -186,6 +187,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);
       if (!dry) {
+        // every talk a dead run left open is found by this pass alone
+        sweepHeld(files[id], jobNumberOf(files[id], id));
         await clockHandOvers(files[id], jobNumberOf(files[id], id),
           makers['hand-overs']);
       }
@@ -197,7 +200,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
         jobNumber: jobNumberOf(files[id], id) });
       await reportDomain(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
-        : standing(readJson(files[id]));
+        : standing(readJson(files[id]), files[id]);
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry

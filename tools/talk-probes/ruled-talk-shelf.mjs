@@ -8,26 +8,59 @@ import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { step } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
+import { holdRuled } from '../lib/floor-hold.mjs';
+import { due } from '../lib/talk-due.mjs';
+import { floor } from './shelf.mjs';
 
 export default async function probe() {
   const { marketingTalkJudged } = await import(
     '../../packages/engine/src/marketing/talk-verdict.ts');
-  const shelf = talkShelf(fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-')));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-'));
+  const dir = path.join(root, 'INT-x');
+  fs.mkdirSync(path.join(dir, 'verdicts'), { recursive: true });
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, '{"jobNumber":"INT-x"}');
+  // the verdict file the floor tools write, beside its talk
+  const out = path.join(dir, 'verdicts', 'verdict.json');
+  fs.writeFileSync(out, JSON.stringify({ talk: { id: 'f1' },
+    orderFile: order, jobNumber: 'INT-x' }));
+  const shelf = talkShelf(path.dirname(out));
   const ask = counted(async (role, task) => (task.includes('"confirmed"')
     ? had('I have it.') : ruled('Cut the second panel.')));
   const seats = judgeSeats({ job: 'INT-x', ask });
+  floor.seats = seats;
+  const about = { out, root, job: 'INT-x', kind: 'page', subject: 'home' };
   let third;
-  // each run is later than the one before, past the wait for a silent side
   let runs = 0;
-  const at = (n) => `2026-01-0${n}T00:${String(11 * runs++)
-    .padStart(2, '0')}:00Z`;
-  const judge = (n) => marketingTalkJudged(shelf, { id: 'f1', client: 'c',
-      channel: 'floor-judge', opener: 'creative-director',
-      answerer: 'web-developer', at: at(n),
-      open: 'Still crowded.', words: 'Still crowded.',
-      mended: n > 1 ? 'I moved it.' : undefined }, seats);
-  for (let n = 1; n <= 4; n += 1) third = await judge(n);
-  await step(() => third, (t) => talkProblems([t]).join('; '),
-    () => judge(4));
+  /** The talk's own next asking, where one is waited for. */
+  const nextAt = () => {
+    const t = shelf.get('f1');
+    let at = Math.max(Date.now(),
+      ...(t?.turns ?? []).map((x) => Date.parse(x.at) || 0));
+    for (let n = 0; t && n < 3000 && !due(t, new Date(at).toISOString(),
+      true); n += 1) at += 60_000;
+    return new Date(at + 60_000).toISOString();
+  };
+  // one clock with the release: each verdict later than the one before
+  const at = () => new Date(Date.now() + 11 * 60_000 * runs++)
+    .toISOString();
+  // `passed`: the judge reads the ruled work and has no fault left; a
+  // repeated no would be a new matter, not the held one
+  const judge = async (n, passed) => {
+    const talk = await marketingTalkJudged(shelf, { id: 'f1',
+      client: 'c', channel: 'floor-judge', opener: 'creative-director',
+      answerer: 'web-developer', at: passed ? nextAt() : at(),
+      open: passed ? null : 'Still crowded.',
+      words: passed ? 'Clear now.' : 'Still crowded.',
+      mended: n > 1 && !passed ? 'I moved it.' : undefined }, seats);
+    // as every floor tool does with its judged talk
+    holdRuled(about, talk);
+    return talk;
+  };
+  // the rounds run inside the step: a run stopped in one is run again
+  await step(async () => {
+    for (let n = 1; n <= 4; n += 1) third = await judge(n);
+    return third;
+  }, (t) => talkProblems([t]).join('; '), () => judge(4, true));
   return { third };
 }

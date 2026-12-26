@@ -1,7 +1,7 @@
 // The render of a people or place picture on fal: the model from the one
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
-import { paidJobsDir }
+import { letGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { pictureFor } from './people-size.mjs';
 import { ACTIONS, admit, makeReader } from './people-read.mjs';
@@ -59,7 +59,7 @@ function planOf({ m, check, model, size, prompt, ratio, uploads }) {
 
 /** One render on fal of an endpoint, metered under the job. */
 export async function renderPeople({ model, size, prompt, ratio, uploads,
-  step, planId, job, dir, d }) {
+  step, planId, job, dir, d, work }) {
   await admit(prompt, d.read ?? makeReader({ job, dir, ask: d.small }),
     { editing: uploads.length > 0 });
   const u = await import('./usage.mjs');
@@ -70,7 +70,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   const ctx = { client: 'agency', key: 'x', http: d.http ?? u.gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-    references: [], planId, checklist: files,
+    references: [], planId, checklist: files, ...(work && { work }),
     ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await u.withUsage({ actions: ACTIONS, job, step,
     role: 'generation-specialist',
@@ -78,7 +78,9 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
-  // the job is let go by whoever files the piece (gen-loop-make.mjs)
+  // the job is let go by whoever files the piece (gen-loop-make.mjs), or
+  // by the take's own caller, through `stored`
+  const paidRecords = got.record ? [got.record] : [];
   return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
-    paidRecords: got.record ? [got.record] : [] };
+    paidRecords, stored: () => letGo(paidRecords) };
 }

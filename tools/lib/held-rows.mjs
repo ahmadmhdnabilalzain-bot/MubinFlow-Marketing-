@@ -3,8 +3,25 @@
 // row stays until the answer to its alarm has released it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
+import { NO_JOB } from './job-name.mjs';
 import { heldList, writeList } from './held-list.mjs';
+import { repoRoot } from './repo-root.mjs';
+
+/** The folder of all jobs a live run tells on; in a test none. */
+export const allJobs = (env = process.env) => !env.NODE_TEST_CONTEXT
+  && (env.MF_JOBS_ROOT || path.join(repoRoot(), 'jobs'));
+
+/** The folder whose list every order reads; none in a test that names
+ * none. */
+export const teamRoot = () => process.env.MF_JOBS_ROOT || allJobs();
+
+/** The lists of talks no road placed: one row for every order to see and
+ * release, holding none of them. */
+const teamLists = () => [...new Set([process.env.MF_JOBS_ROOT, allJobs()]
+  .filter(Boolean).map((d) => path.resolve(d, 'held.json')))]
+  .filter((f) => fs.existsSync(f));
 
 /** The order's own folder and, where there is one, its job's. */
 export function heldDirs(orderFile, job) {
@@ -31,14 +48,26 @@ const rowsIn = (file, job) => {
   return Array.isArray(v) ? v : [];
 };
 /** A row holds the order it names, whichever folder it lies in. */
+// only the order's own folders are read, so a row with no known job there
+// is this order's: the folder holds, number or none
+const unknown = (r) => !r.order || r.order === NO_JOB;
 const isOf = (job) => (r) => r.kind === 'held'
-  && (!job || r.order === job);
+  && (!job || r.order === job || unknown(r));
 
+/** The rows that hold this order, and those of the team's lists, marked
+ * `team`. */
 export function openRows(orderFile, job) {
+  const team = teamLists();
   return [...(read(orderFile)?.approvals ?? []),
-    ...lists(orderFile, job).flatMap((f) => rowsIn(f, job))]
-    .filter(isOf(job));
+    ...lists(orderFile, job).filter((f) => !team.includes(f))
+      .flatMap((f) => rowsIn(f, job)),
+    ...team.flatMap((f) => rowsIn(f, job).map((r) => (
+      { ...r, team: true })))].filter(isOf(job));
 }
+
+/** The rows this order's run waits for. */
+export const orderRows = (orderFile, job) => openRows(orderFile, job)
+  .filter((r) => !r.team);
 
 /** Each row of this order's `matter` becomes `to(row)`; null takes it away. */
 export function changeRows(orderFile, job, matter, to) {
@@ -49,13 +78,17 @@ export function changeRows(orderFile, job, matter, to) {
   });
   const changed = (rows) => JSON.stringify(rows)
     !== JSON.stringify(change(rows));
-  const order = read(orderFile);
-  if (order?.approvals && changed(order.approvals)) {
-    writeOrderFile(orderFile,
-      { ...order, approvals: change(order.approvals) });
-  }
-  for (const file of lists(orderFile, job)) {
-    const rows = rowsIn(file, job);
-    if (changed(rows)) writeList(file, change(rows));
+  withFile(orderFile, () => {
+    const order = read(orderFile);
+    if (order?.approvals && changed(order.approvals)) {
+      writeOrderFile(orderFile,
+        { ...order, approvals: change(order.approvals) });
+    }
+  });
+  for (const file of new Set([...lists(orderFile, job), ...teamLists()])) {
+    withFile(file, () => {
+      const rows = rowsIn(file, job);
+      if (changed(rows)) writeList(file, change(rows));
+    });
   }
 }

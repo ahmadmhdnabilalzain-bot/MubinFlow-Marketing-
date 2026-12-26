@@ -31727,27 +31727,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3235",
+   "id": "org/knowledge-map.json:3239",
    "file": "org/knowledge-map.json",
-   "line": 3235,
+   "line": 3239,
    "words": [
     "\"why\": \"what each message between agents must hold: the ",
     "door reads it\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3247",
-   "file": "org/knowledge-map.json",
-   "line": 3247,
-   "words": [
-    "\"why\": \"what each talk channel must hand over: data a gate ",
-    "reads\""
    ],
    "kinds": "all",
    "check": "code",
@@ -36070,9 +36055,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:127",
+   "id": "org/option-sites.json:131",
    "file": "org/option-sites.json",
-   "line": 127,
+   "line": 131,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -36084,9 +36069,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:194",
+   "id": "org/option-sites.json:198",
    "file": "org/option-sites.json",
-   "line": 194,
+   "line": 198,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -36098,9 +36083,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:227",
+   "id": "org/option-sites.json:231",
    "file": "org/option-sites.json",
-   "line": 227,
+   "line": 231,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -36112,9 +36097,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:269",
+   "id": "org/option-sites.json:273",
    "file": "org/option-sites.json",
-   "line": 269,
+   "line": 273,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -36125,9 +36110,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:308",
+   "id": "org/option-sites.json:312",
    "file": "org/option-sites.json",
-   "line": 308,
+   "line": 312,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -36139,9 +36124,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:320",
+   "id": "org/option-sites.json:324",
    "file": "org/option-sites.json",
-   "line": 320,
+   "line": 324,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -36847,9 +36832,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1057",
+   "id": "org/talk-channels.json:1058",
    "file": "org/talk-channels.json",
-   "line": 1057,
+   "line": 1058,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36865,9 +36850,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1164",
+   "id": "org/talk-channels.json:1165",
    "file": "org/talk-channels.json",
-   "line": 1164,
+   "line": 1165,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36883,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1174",
+   "id": "org/talk-channels.json:1175",
    "file": "org/talk-channels.json",
-   "line": 1174,
+   "line": 1175,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36901,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1182",
+   "id": "org/talk-channels.json:1183",
    "file": "org/talk-channels.json",
-   "line": 1182,
+   "line": 1183,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
@@ -36929,7 +36914,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
    ]
   },
   {
@@ -36943,7 +36928,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
    ]
   },
   {
@@ -36957,7 +36942,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
    ]
   },
   {
@@ -36972,7 +36957,22 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-talk-content.test.ts",
-    "tools/talk-short-asks.test.mjs"
+    "tools/release-every-shelf.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:10",
+   "file": "org/talk-lifts.json",
+   "line": 10,
+   "words": [
+    "\"the judge's no of taste on a take; code refusals never ",
+    "reach\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/talk-lifts.test.mjs"
    ]
   },
   {

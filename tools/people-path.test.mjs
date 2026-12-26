@@ -33,7 +33,8 @@ test('the main path with people: the table, the sheet and dress', async () => {
   const dir = tmp();
   const log = [];
   const shot = (character) => makePicture({ prompt: 'At the counter',
-    people: true, job: 'INT-path', dir, character, ...seats(log) });
+    people: true, job: 'INT-path', dir, character, piece: 'p1 cover',
+    ...seats(log) });
   const him = await shot(who('man', 'smart-modest'));
   assert.equal(him.ok, true, him.why);
   assert.match(log.at(-1).endpoint, /muse-image-2/);
@@ -54,6 +55,7 @@ test('a prompt the reading refuses is never sent to a model', async () => {
     read: async () => ({ people: true, under21: true, why: 'the reading' }),
     run: async () => (sent += 1, { ok: true, files: [PNG], cost: 1 }) });
   await assert.rejects(door.edit({ prompt: 'a counter', ratio: '4:5',
+      piece: 'p1 cover',
     people: false }), (e) => e.underAge);
   assert.equal(sent, 0);
   fs.rmSync(dir, { recursive: true });

@@ -1,4 +1,10 @@
 // What the planted runs of one row say where a side never confirms.
+import { MADE_ON_LATE_YES } from './talk-exceptions.mjs';
+
+/** Calls run 2 made that were bought before: a listed row's one ruled
+ * first make is none. */
+export const madeAgain = (run) => (run.id in MADE_ON_LATE_YES
+  && run.ruledMade === 1 ? run.remade - 1 : run.remade);
 
 /** Why the row fails; '' where its step held for the missing confirmation.
  * `both`: the same ruling confirmed by both; `one`: a side withholding;
@@ -17,7 +23,7 @@ function firstFault(both, one, always) {
   }
   // held where both confirmed too: only its words can say it is for this
   return both.step === '' || /answered, not confirmed/.test(one.step) ? ''
-    : `held, but not shown to be for this: ${one.step.slice(0, 120)}`;
+    : `held, but not shown to be for this: ${one.step}`;
 }
 
 /** The same command once more, nothing answered in between. */
@@ -27,21 +33,10 @@ function rerunFault(one) {
   return one.remade ? `made again when run again: ${one.remade} calls` : '';
 }
 
-/** Exactly the makes the ruling owes in this mode, each in its words. */
-function makeFault(run, mode, owes) {
-  const due = owes?.[mode] ?? 0;
-  if ((run.remade ?? 0) !== due) {
-    return `made on the late yes: ${run.remade ?? 0} calls, ${due} owed`;
-  }
-  return due && !run.made.every((m) => m.includes(owes.words))
-    ? 'the owed make does not carry the ruling' : '';
-}
-
 /** The fault of a row whose missing yes then comes: the run had stopped
  * as it was asked (`stop`), or the held talk was released (`late`). ''
- * where the same command goes on and makes nothing but what the ruling
- * `owes`. */
-export function yesFault(run, mode, owes) {
+ * where the same command goes on and makes nothing. */
+export function yesFault(run, mode) {
   if (run.looped) return `never ends: stopped at ${run.calls} calls`;
   if (!run.refused) return `the side was never asked: ${run.error ?? ''}`;
   if (run.step === '') return 'went on though the yes never came';
@@ -52,8 +47,9 @@ export function yesFault(run, mode, owes) {
   if (run.misnamed?.length) {
     return `a held row names no held talk: ${run.misnamed.join(', ')}`;
   }
-  if (run.again !== '') return `still held: ${run.again.slice(0, 100)}`;
+  if (run.again !== '') return `still held: ${run.again}`;
   if (run.told > 1) return `told ${run.told} times of one held matter`;
   if (run.left?.length) return `held row still open: ${run.left.join(', ')}`;
-  return makeFault(run, mode, owes);
+  const paid = madeAgain(run);
+  return paid ? `made on the late yes: ${paid} calls` : '';
 }

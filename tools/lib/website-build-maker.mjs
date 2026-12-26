@@ -46,6 +46,7 @@ import { claimTextFaults } from './web-claims.mjs';
 import { hasSiteDocs } from './site-build/inputs.mjs';
 import { approvalFaults } from './site-approval.mjs';
 import { siteStep } from './site-build/step.mjs';
+import { refusedPage } from './site-build/refused.mjs';
 import { inBuild } from './site-build/swap.mjs';
 import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
@@ -262,6 +263,10 @@ export function buildMaker(deps = {}) {
       }
       return got.refusal;
     };
+    const refused = await refusedPage(deps.live ? ctx.refused : undefined,
+      { shots: deps.refusedShots ?? (deps.look
+        ? (_url, _out, page) => deps.look(page) : undefined),
+      finding: ctx.differences ?? '' });
     // a signed website-brief and its copy: the whole site, every page
     if (site) {
       if (!deps.live) return { ok: false, code: 'not-connected',
@@ -276,8 +281,9 @@ export function buildMaker(deps = {}) {
         ...deps, actions, interaction: tried }, { check: pageGates(
         creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order)),
         textCheck: textGates, doc: buildDoc,
-        differences: differenceNote(ctx.differences) + (given.notes
-          || `\n\n${given.concept}`),
+        differences: differenceNote(ctx.differences)
+          + (given.notes || `\n\n${given.concept}`),
+        refused,
         hero: (out, name) => copyHero(ctx.order, out, name) }));
     }
     const known = orderContext(ctx.order);
@@ -297,7 +303,7 @@ export function buildMaker(deps = {}) {
       + `is checked against them):\n${BANS}`
       + `\n\n${ctx.guidelines?.text ?? ''}`
       + `\n\n${claimsNote(onFileOf(ctx.order))}`
-      + differenceNote(ctx.differences) + given.notes;
+      + differenceNote(ctx.differences) + refused.note + given.notes;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: 'website-build: dry; live is off', plan: { task } };
     const started = Date.now();
@@ -308,6 +314,8 @@ export function buildMaker(deps = {}) {
       step: `website-build-${c.step}`, role: ROLE, service: 'website',
       root: deps.jobsRoot,
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
+      ...(c.step === 'draft' && refused.files.length
+        ? { files: [...c.files ?? [], ...refused.files] } : {}),
       system: `${SYSTEM}\n\n${c.system}` }));
     const asked = paid.ask(metered);
     let n = 0;

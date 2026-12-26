@@ -63,7 +63,7 @@ async function writeScript(how) {
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   const save = () => keepJson(file, got);
   save();
-  await settleScript({ ...again, got, save });
+  await settleScript({ ...again, got, save, file });
   console.log(JSON.stringify(got.script, null, 1), got.reading,
     got.mendRefused ?? '');
   // a talk left open ends this step as it ends `board` and `page`
@@ -109,7 +109,8 @@ async function board(only) {
   const make = async (x) => {
     try {
       const t = await piecewise(() => door.peopleShot(o,
-        { prompt: x.prompt, scene: x.still, character: c.id }));
+        { prompt: x.prompt, scene: x.still, character: c.id,
+          piece: `${piece} shot-${x.n}` }));
       fs.writeFileSync(path.join(dir, `shot-${x.n}.png`), t.bytes);
       console.log(x.n, t.faceless ? 'faceless' : 'accepted');
     } catch (e) { console.log(x.n, 'ERR', e.message.slice(0, 300)); }

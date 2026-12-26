@@ -84,8 +84,9 @@ export const fitting = (paid, drawn) => paid.pictures
   .filter((p) => (p.drawn ?? drawn) === drawn);
 
 /** The makes that count against the two. */
-const counted = (paid, drawn) => paid.pictures.filter((p) =>
-  (p.era ?? 0) === paid.declared.length || (p.drawn ?? drawn) === drawn);
+const counted = (paid, drawn) => paid.pictures.filter((p) => !p.handed
+  && ((p.era ?? 0) === paid.declared.length
+    || (p.drawn ?? drawn) === drawn));
 
 /** A release whose one take is not yet bought. */
 export const owed = (paid, talkFiles) => granted(paid, talkFiles)

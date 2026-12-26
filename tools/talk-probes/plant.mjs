@@ -2,27 +2,66 @@
 // ruling a stand-in gives says the work does not stand, in words no code
 // holds. What the stand-ins are asked after it shows whether the maker was
 // handed those words. TALK_PLANT=same makes each stand-in then give what it
-// gave before: a maker that changes nothing. A run that asks more than
+// gave before: a maker that changes nothing.
+// TALK_PLANT=fresh makes each then give new work. A run that asks more than
 // TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
-import { writeSync } from 'node:fs';
+import 'tsx';
+import { appendFileSync, writeSync } from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
-import { folders, heldRows, released, ruledTalks, told, unconfirmed }
+import { folders, heldRows, released, ruledTalks,
+  talkChannels, told, unconfirmed }
   from './shelf.mjs';
 
+import { onReplay } from '../lib/call-journal.mjs';
+import { renewed } from './renewed.mjs';
 import { TALK } from './talk-asks.mjs';
 
-export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
+export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
+/** A ruling of 2,500 characters and more, its last sentence its own. */
+export const LONG = `${SHORT}. ${Array.from({ length: 66 }, (_, n) =>
+  `Point ${n + 1} of the ruling stands as said.`).join(' ')} `
+  + 'THE-LAST-SENTENCE-9K stands too.';
+/** `two`: a side asks on the ruling, and the manager adds to it. */
+export const SECOND = 'SECOND-RULING 5M: the other thing changes too.';
+export const MARK = ['whole', 'two'].includes(process.env.TALK_PLANT)
+  ? LONG : SHORT;
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
-  open: [], asks: 0, opened: [] };
+  open: [], asks: 0, opened: [], ruledMade: 0 };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
+// The walk to `acted`: under `fresh` the maker's stand-in adds DONE to its
+// new work only where its own prompt holds the ruling whole, and the judge
+// passes only work it is handed that carries it. `old`: the maker gives the
+// work as it was, and the talk must not end acted.
+export const DONE = 'MOVED7Q';
+export const walking = () => ['fresh', 'old'].includes(mode());
+
+/** True where `x`, a prompt or what was sent with it, holds `mark`. */
+function holds(x, mark, been = new Set()) {
+  if (typeof x === 'string') return x.includes(mark);
+  if (ArrayBuffer.isView(x)) return Buffer.from(x).includes(mark);
+  if (!x || typeof x !== 'object' || been.has(x)) return false;
+  been.add(x);
+  return Object.values(x).some((y) => holds(y, mark, been));
+}
+
+/** What the maker's stand-in adds to the work it makes now, or ''. */
+export const makes = (...given) => (mode() === 'fresh'
+  && holds(given, MARK) ? ` ${DONE}` : '');
+/** True where what the judge is handed carries that change. */
+export const seesNew = (...given) => holds(given, DONE);
+
+/** That judge's yes, point by point, as the shared check asks it. */
+export const PASSED = JSON.stringify({ points: [{ point: 'the thing',
+  says: 'it is moved' }], settled: true, words: 'It is right now.' });
 // `stop1`, `stop2`: as unhad, but the run stops as that side is asked;
 // `late1`, `late2`: it refuses, and the held talk is then released. In both
 // the yes comes on the second run. `quiet1`, `quiet2`: it says nothing at
@@ -49,7 +88,7 @@ const callers = () => [...new Error().stack.matchAll(
 const having = () => /\bconfirmHad\b/.test(new Error().stack);
 // `proceed` is how a ruling says the same where it has no `stands`
 /** The stand-in's reply, with a ruling turned against the work. */
-function turned(out, files) {
+function turned(out, files, given) {
   const said = json(textOf(out)) ?? (typeof out === 'object' ? out : null);
   const flag = ['stands', 'proceed'].find((k) => typeof said?.[k]
     === 'boolean');
@@ -60,7 +99,9 @@ function turned(out, files) {
     seen.at.add(f.at);
   });
   return inShape(out, { ...said, [flag]: unhad() > 0 || mode() === 'unhad0',
-    words: MARK });
+    // the manager asked again with the side's question before them
+    words: mode() === 'two' && given.includes('Which thing?') ? SECOND
+      : MARK });
 }
 
 /** `mine` as the reply `out` was shaped. */
@@ -145,6 +186,15 @@ export const reading = (fn) => (...a) => {
 
 export const SAME = true;
 
+/** Takes the card journal's kept answers away. */
+function loseKept() {
+  for (const dir of folders()) {
+    fs.readdirSync(dir, { recursive: true }).map(String)
+      .filter((n) => /journal\/cards\/[0-9a-f]+-\d+\.json$/.test(n))
+      .forEach((n) => fs.unlinkSync(path.join(dir, n)));
+  }
+}
+
 /** `twice`: released, held again, released again. */
 async function once(fn, read) {
   // `agreed` stays: the side still missing is never handed its yes here
@@ -157,7 +207,7 @@ async function once(fn, read) {
  * from what the second run did. */
 async function later(fn, read) {
   const [n, m] = [seen.remade, seen.made.length];
-  await worded(fn, read);
+  seen.third = await worded(fn, read);
   seen.after = seen.remade - n;
   seen.remade = n;
   seen.made.length = m;
@@ -202,14 +252,23 @@ export async function step(fn, read = () => '', again) {
     // where the tree has the clock's release (TALK_CLOCK=1), use it
     if (back && process.env.TALK_CLOCK) await released(true);
     const ruled = ruledTalks();
+    // the planted double buy: the kept answers are lost before the rerun
+    if (process.env.TALK_DOUBLE) loseKept();
     rerun = true;
     if (mode()?.startsWith('twice')) await once(again === SAME ? fn : again,
       read);
     seen.again = await worded(again === SAME ? fn : again, read);
+    // a side silent past the clock's asking: a row stands, and its own way
+    // out, the account manager's answer, must end it
+    if (quiet() && seen.again && heldRows().length) {
+      seen.released += await released();
+      seen.again = await worded(again === SAME ? fn : again, read);
+    }
     // a third run, once it went on: what a ruling ordered is done once
     if (seen.again === '') await later(again === SAME ? fn : again, read);
     rerun = false;
     seen.open = unconfirmed();
+    seen.channels = talkChannels();
     seen.ruledOn = ruled.length;
     const now = new Set(ruledTalks());
     seen.lost = ruled.filter((id) => !now.has(id));
@@ -227,6 +286,11 @@ export async function step(fn, read = () => '', again) {
 export function plant(fn) {
   if (!mode()) return fn;
   const work = new Map();
+  // what the first run paid for: after a stop only that can be bought again
+  const paid = new Map();
+  const had = new Map();
+  const add = (to, k) => to.set(k, (to.get(k) ?? 0) + 1);
+  onReplay.add((q) => { if (rerun) add(had, args([q])); });
   return (...a) => {
     counted();
     const files = callers();
@@ -235,25 +299,46 @@ export function plant(fn) {
     const asked = having();
     const { exact, loose } = keys(a);
     // on the second run only a talk may be asked: nothing is made
-    if (rerun && !asked && !TALK.test(given)) {
+    const made = !asked && !TALK.test(given);
+    if (!rerun && made) add(paid, given);
+    // a run stopped early has work it never reached: a first buy is no
+    // double one; one more than the replays of what was paid is
+    const again = rerun && made && (had.get(given) ?? 0) < (paid.get(given)
+      ?? 0);
+    if (rerun && made) add(had, given);
+    if (rerun && made && (!stops() || again)) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
+      if (given.includes(MARK)) seen.ruledMade += 1;
     }
     const out = (v) => {
       if (rerun && asksHave(v, given, asked)) seen.asks += 1;
       const have = unhad() ? asksHave(v, given, asked)
         : asked && typeof json(textOf(v))?.confirmed === 'boolean';
+      if (mode() === 'two' && !seen.refused && seen.ruled > 0
+        && asksHave(v, given, asked)) {
+        seen.refused += 1;
+        return inShape(v, { confirmed: false, words: 'Which thing?' });
+      }
       if (have && unhad() && seen.ruled > 0 && !comes()) {
         return refusing(v);
       }
       // unhad0: the same standing ruling, confirmed by both
-      const made = turned(v, files);
+      const made = turned(v, files, given);
       if (made !== v || have) return made;
       if (!after) {
         work.set(exact, v).set(loose, v);
         return v;
       }
       if (given.includes(MARK)) seen.reached += 1;
+      // what a seat other than one saying it has the ruling is sent
+      if (process.env.TALK_PROMPTS && !asked) {
+        appendFileSync(process.env.TALK_PROMPTS,
+          `${JSON.stringify(given)}\n`);
+      }
+      if (mode() === 'fresh' && !asked && !TALK.test(given)) {
+        return renewed(v, seen.calls, inShape);
+      }
       if (mode() !== 'same') return v;
       const had = work.has(exact) ? exact : loose;
       if (!work.has(had)) seen.fresh += 1;

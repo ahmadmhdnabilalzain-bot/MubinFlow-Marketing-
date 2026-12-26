@@ -381,10 +381,56 @@ test('bytes rewritten while the reader looks are not the judged picture',
     await r.again();
     assert.equal(r.read.length, before + 1, 'the new bytes are judged anew');
   });
+
 const heldRowsIn = (out) => {
   const file = path.join(out, 'held.json');
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
 };
+
+/** Both paid takes faulted and the manager ruled the picture out. */
+const ruledOut = async () => {
+  const r = await run([good.slice(1), good.slice(1), good]);
+  const handIn = path.join(r.out, `${card.id}-handed.png`);
+  return { ...r, handIn };
+};
+
+test('a ruled-out card: the row has the ruling whole and the way in',
+  async () => {
+    const r = await ruledOut();
+    assert.equal(r.row.outcome, 'held');
+    const [row, ...more] = heldRowsIn(r.out);
+    assert.deepEqual(more, []);
+    assert.ok(row.why.includes('decided by the manager'), row.why);
+    assert.ok(row.why.includes(r.handIn), row.why);
+  });
+
+test('the refused picture handed in again is never acted', async () => {
+  const r = await ruledOut();
+  fs.copyFileSync(path.join(r.out, `${card.id}-picture-2.png`), r.handIn);
+  const reads = r.read.length;
+  for (let n = 0; n < 3; n += 1) {
+    assert.equal((await r.again()).outcome, 'held');
+  }
+  assert.equal(r.read.length, reads, 'nothing is read again');
+  assert.equal(heldRowsIn(r.out).length, 1);
+  assert.equal(r.sent.length, 2, 'no third take');
+});
+
+test('a new picture handed in is judged on its own bytes and acted',
+  async () => {
+    const r = await ruledOut();
+    const fresh = Buffer.concat([PNG, Buffer.from('HANDED')]);
+    fs.writeFileSync(r.handIn, fresh);
+    const row = await r.again();
+    assert.equal(row.outcome, 'passed', row.reasons.join('; '));
+    assert.deepEqual(fs.readFileSync(path.join(r.dir, 'preview.png')), fresh);
+    assert.deepEqual(heldRowsIn(r.out), []);
+    assert.equal(r.sent.length, 2, 'no third take is bought');
+    const [talk] = JSON.parse(fs.readFileSync(path.join(r.out,
+      `talks-${card.id}.json`), 'utf8'));
+    assert.ok(talk.acted);
+  });
+
 
 for (const when of ['after', 'during']) {
   test(`a ruling counts for the bytes it was given on only: ${when}`,

@@ -3,6 +3,8 @@
 // there the talk is in words; after three rounds the manager above both
 // rules whether the better picture stands. What code holds against a
 // picture is an event, never a seat's words.
+import { atHome } from './talk-home.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
@@ -10,6 +12,8 @@ import { fitting, heldOf, mayBuy, refusedWork }
   from './paid-pictures.mjs';
 import { askOrSilent } from './talk-ask.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
+import { ruledText } from './talk-state.mjs';
 import { LATER, ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -57,11 +61,36 @@ async function wordOf(ask, agent, task, no) {
     ...(no ? { files: no.files } : {}) });
 }
 
+/** Where a new picture is handed in once no paid take is left. */
+export const handIn = (out, card) => path.join(out,
+  `${card.id}-handed.png`);
+export const wayIn = (out, card) => 'No paid take is left: hand a new '
+  + `picture in as ${handIn(out, card)}; the next run reads and judges it`;
+
+/** The ruled picture: the reader's yes on its own bytes and the ruling;
+ * a fault it reads on the picture is its no. */
+const checkOf = (ask, k, paid) => async (t) => {
+  const p = fitting(paid, k.drawn).filter((x) => x.file).at(-1);
+  if (p.faults?.length) return false;
+  const { model, system } = await agentSeat(READER);
+  const yes = await askerCheck(t, async (task) => (await ask({
+    channel: 'card-preview', agent: READER, model, system, task,
+    files: [{ name: p.file, bytes: k.shown.get(p.file) }] })).text,
+  { work: p.file, ruling: ruledText(t), reading: p.said });
+  if (yes && p.handed) p.judged = true;
+  paid.save();
+  return yes;
+};
+
 /** `first`: the picture the talk is about, one that arrived and was read.
  * `remake(more)` buys and reads a further one, or answers null once none
- * may be bought. Ends with `paid.verdict` where a manager ruled. */
-export function talkCard(card, k, paid, first, ask, remake) {
-  const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
+ * may be bought; `handed` reads one put in by hand. Ends with
+ * `paid.verdict` where a manager ruled. */
+export function talkCard(card, k, paid, first, ask, remake, handed) {
+  const at = path.join(k.out, `talks-${card.id}.json`);
+  const store = talksAt(at);
+  const home = { file: at, job: k.job };
+  atHome(store.talks, home);
   const mine = () => fitting(paid, k.drawn);
   const room = () => mayBuy(paid, k.drawn, [k.talks]);
   // a picture bought before a stop, which the talk has not yet heard
@@ -75,19 +104,29 @@ export function talkCard(card, k, paid, first, ask, remake) {
     save: store.save, about: first.said,
     material: () => JSON.stringify(fresh ?? first),
     fact: `held to the records: ${first.faults.join('; ')}`,
-    // a ruled picture is remade only while a paid take is left, never more
-    act: onNewWork(() => mine().length, async (order) => {
-      const task = room() ? overruled(order)
-        : `${overruled(order)} No take is left and none is bought.`;
+    // a ruled picture is remade only while a paid take is left, never
+    // more; after that a new one is handed in by hand, and waited for
+    act: checked(onNewWork(() => mine().length, async (order) => {
       const last = mine().filter((p) => p.file).at(-1);
-      const { text } = await wordOf(ask, MAKER, task,
+      if (!room()) {
+        home.reason = wayIn(k.out, card);
+        // the maker hears a ruling once, though nothing more is bought
+        if (paid.told !== (paid.round ?? 1)) {
+          await wordOf(ask, MAKER, `${overruled(order)} No take is left and `
+            + 'none is bought.', refusedWork(paid, last));
+          paid.told = paid.round ?? 1;
+          paid.save();
+        }
+        return await handed() ? 'A picture was handed in.' : LATER;
+      }
+      const { text } = await wordOf(ask, MAKER, overruled(order),
         refusedWork(paid, last));
       if (await remake([`Ruling to follow: ${order}`, text])) {
         delete paid.verdict;
         paid.save();
       }
       return text;
-    }),
+    }), checkOf(ask, k, paid)),
     again: async (words, t) => {
       fresh = unheard(t) ?? await remake();
       if (fresh) return fresh.prompt;
