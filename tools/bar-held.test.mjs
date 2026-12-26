@@ -89,13 +89,18 @@ test('words that only say nothing was seen are no verdict', () => {
     'no (design) - I could not see it', 'no - I judged nothing.',
     'no - I did not look.', 'no - nothing loaded.',
     'no - I could not open the page.', 'no - لم أتمكن من رؤيتها.',
-    'no - لم أنظر.']) assert.deepEqual(door(words), {}, words);
+    'no - لم أنظر.', 'no - لم أر القطعة.', 'no - تعذر فتح الملف.',
+    'yes - No file was attached.',
+    'no - I was not able to see it.',
+    'no - I can not see it.', 'no - The file would not open.']) assert.deepEqual(door(words), {}, words);
 });
 
 test('a fault that names what is missing stays a fault', () => {
   for (const words of ['no - I could not see a price on the page',
     'no - the page did not load the booking form',
     'no - I could not open the menu on a phone',
+    'no - the file would not open from the download button',
+    'no - لم أر السعر',
     'no - السعر غير ظاهر في الصفحة']) {
     assert.equal(door(words)['any-1']?.yes, false, words);
   }
