@@ -10,6 +10,7 @@
 // a fact, and no ruling lets it through.
 import { RULE_FORM } from './judge-talk.mjs';
 import { talkList as store, talksIn } from './contact-talks-file.mjs';
+import { cannotSay, sameWork } from './talk-outcome.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { held } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
@@ -70,9 +71,8 @@ export function openSign(file) {
     stamp: talk.id.slice(SIGN.length).replace(/#\d+$/, '') };
 }
 
-/** A contact talk ruled on and not confirmed, or one already held: the
- * missing yes is asked in its time and its row filed. Why it still holds,
- * else null: meanwhile nothing is read again and no new round opens. */
+/** A ruled talk not confirmed, or a held one: the yes is asked in time
+ * and its row filed. Why it holds, else null: meanwhile no new round. */
 export async function unended({ file, say, jobNumber }) {
   const kept = store(file);
   // a ruled talk both confirmed waits for the mended page, not for a yes
@@ -90,8 +90,8 @@ export async function unended({ file, say, jobNumber }) {
   return null;
 }
 
-/** The signature talk of this build, ended and not stopped, with what it
- * signed: a run that died before the entry takes it up from here. */
+/** This build's signature talk, ended, not stopped, with what it signed,
+ * for a run that died before the entry. */
 export const signedTalk = (file, stamp) => talksIn(file).findLast(
   (t) => t.id.startsWith(`${SIGN}${stamp}`) && !unsettled(t)
     && t.stands !== false && t.signed);
@@ -195,6 +195,9 @@ export function keepRows(file, jobNumber) {
   }
 }
 
+/** An act that met nothing, its outcome named; LATER till it is read. */
+const unmet = () => LATER;
+
 /** A ruling against is met only by a page that shows something else than
  * the one the talk was opened about, and only when the one who asked says
  * it does what the manager ruled. The page last looked at is kept. */
@@ -209,13 +212,15 @@ const meetsRuling = ({ file, ctx, dir, save }, who, pages) =>
           at: new Date().toISOString() });
         await save();
       }
-      return LATER;
+      return unmet(cannotSay(why));
     };
     if (now.cannot) return cannot(now.cannot);
     const got0 = seenIn(t);
     if (!got0) return cannot('the page the talk is about was never seen');
     const verdict = seenVerdict({ mark: got0[1], files: got0[2] }, now);
-    if (verdict === 'unchanged') return LATER;
+    if (verdict === 'unchanged') {
+      return unmet(sameWork('the page is the one ruled on'));
+    }
     if (verdict === 'cannot') {
       return cannot('the files changed and nothing that shows did');
     }
