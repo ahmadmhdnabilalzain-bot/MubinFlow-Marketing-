@@ -131,7 +131,11 @@ export function endRound(ctx, kind, row, also = {}) {
   const order = readOrder(ctx.file);
   const next = { ...order, ...also, releasedRounds: roundsWith(order, kind,
     ended(roundOf(ctx, kind) ?? { built: 0 })) };
-  if (row.matter) rowOn(next, { order: ctx.jobNumber, ...row });
+  // the end is of the talk on this matter: a release answers both
+  if (row.matter) {
+    rowOn(next, { order: ctx.jobNumber, talk: row.matter, owner: 'talk',
+      ...row });
+  }
   if (JSON.stringify(next) !== JSON.stringify(order)) {
     writeOrder(ctx.file, next);
   }
@@ -168,7 +172,8 @@ async function seenBy(ctx, kind, note) {
     keepRound(ctx, kind, { ...roundOf(ctx, kind), asks: failed });
     if (failed.n >= ASKS) {
       fileHeld(ctx.file, { order: ctx.jobNumber, matter: t.id,
-        seat: t.ruler, why: `${kind} is held: ${failed.why}` });
+        seat: t.ruler, talk: t.id, owner: 'talk',
+        why: `${kind} is held: ${failed.why}` });
     }
     return { wait: failed.why };
   }

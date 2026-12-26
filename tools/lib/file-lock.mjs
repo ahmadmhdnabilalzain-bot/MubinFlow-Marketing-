@@ -180,11 +180,6 @@ export const readAs = (value, text) => {
   return value;
 };
 
-/** `value` now holds what `from` was read as. */
-export const readSame = (value, from) => {
-  if (read.has(from)) read.set(value, read.get(from));
-};
-
 /** Writes `text`, the whole of `value`, beside and renamed over, under the
  * file's lock. Refused, nothing written, where the file changed since
  * `value` was read from it: the caller reads again. */

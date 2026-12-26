@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 
 const sha = (file) => crypto.createHash('sha256')
   .update(fs.readFileSync(file)).digest('hex');
@@ -23,7 +24,7 @@ export function recordMade(file, { model, costUsd }) {
   const was = read(file);
   was[path.basename(file)] = { sha256: sha(file), model,
     ...(costUsd === undefined ? {} : { costUsd }) };
-  fs.writeFileSync(recordFile(file), `${JSON.stringify(was, null, 2)}\n`);
+  writeAtomic(recordFile(file), `${JSON.stringify(was, null, 2)}\n`);
 }
 
 /** Why `file` cannot be used; [] when its maker's record matches it. */

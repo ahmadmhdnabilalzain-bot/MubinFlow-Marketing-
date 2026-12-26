@@ -31727,9 +31727,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3235",
+   "id": "org/knowledge-map.json:3239",
    "file": "org/knowledge-map.json",
-   "line": 3235,
+   "line": 3239,
    "words": [
     "\"why\": \"what each message between agents must hold: the ",
     "door reads it\""
@@ -31742,27 +31742,12 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3251",
+   "id": "org/knowledge-map.json:3255",
    "file": "org/knowledge-map.json",
-   "line": 3251,
+   "line": 3255,
    "words": [
     "\"why\": \"what each talk channel must hand over: data a gate ",
     "reads\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3431",
-   "file": "org/knowledge-map.json",
-   "line": 3431,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
    ],
    "kinds": "all",
    "check": "code",
@@ -31805,6 +31790,21 @@
    "id": "org/knowledge-map.json:3443",
    "file": "org/knowledge-map.json",
    "line": 3443,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3447",
+   "file": "org/knowledge-map.json",
+   "line": 3447,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -36367,6 +36367,254 @@
    ]
   },
   {
+   "id": "org/pool-ingests.json:18858",
+   "file": "org/pool-ingests.json",
+   "line": 18858,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:48036",
+   "file": "org/pool-ingests.json",
+   "line": 48036,
+   "words": [
+    "\"file\": ",
+    "\"skills/business-kit/frameworks/what-we-never-state.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:119254",
+   "file": "org/pool-ingests.json",
+   "line": 119254,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:127985",
+   "file": "org/pool-ingests.json",
+   "line": 127985,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:139120",
+   "file": "org/pool-ingests.json",
+   "line": 139120,
+   "words": [
+    "\"file\": \"skills/media-generation/never-in-a-request.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:153296",
+   "file": "org/pool-ingests.json",
+   "line": 153296,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:205054",
+   "file": "org/pool-ingests.json",
+   "line": 205054,
+   "words": [
+    "\"file\": ",
+    "\"skills/business-kit/frameworks/what-we-never-state.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:248664",
+   "file": "org/pool-ingests.json",
+   "line": 248664,
+   "words": [
+    "\"file\": \"skills/media-generation/never-in-a-request.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:306424",
+   "file": "org/pool-ingests.json",
+   "line": 306424,
+   "words": [
+    "\"file\": ",
+    "\"skills/business-kit/frameworks/what-we-never-state.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:18858",
+   "file": "org/pool-ingests.json",
+   "line": 18858,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:48036",
+   "file": "org/pool-ingests.json",
+   "line": 48036,
+   "words": [
+    "\"file\": ",
+    "\"skills/business-kit/frameworks/what-we-never-state.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:119254",
+   "file": "org/pool-ingests.json",
+   "line": 119254,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:127985",
+   "file": "org/pool-ingests.json",
+   "line": 127985,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:139120",
+   "file": "org/pool-ingests.json",
+   "line": 139120,
+   "words": [
+    "\"file\": \"skills/media-generation/never-in-a-request.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:153296",
+   "file": "org/pool-ingests.json",
+   "line": 153296,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:205054",
+   "file": "org/pool-ingests.json",
+   "line": 205054,
+   "words": [
+    "\"file\": ",
+    "\"skills/business-kit/frameworks/what-we-never-state.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:248664",
+   "file": "org/pool-ingests.json",
+   "line": 248664,
+   "words": [
+    "\"file\": \"skills/media-generation/never-in-a-request.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:306424",
+   "file": "org/pool-ingests.json",
+   "line": 306424,
+   "words": [
+    "\"file\": ",
+    "\"skills/business-kit/frameworks/what-we-never-state.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
    "id": "org/pool-rule-scope.json:4",
    "file": "org/pool-rule-scope.json",
    "line": 4,
@@ -36847,9 +37095,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1057",
+   "id": "org/talk-channels.json:1058",
    "file": "org/talk-channels.json",
-   "line": 1057,
+   "line": 1058,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36865,9 +37113,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1164",
+   "id": "org/talk-channels.json:1165",
    "file": "org/talk-channels.json",
-   "line": 1164,
+   "line": 1165,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36883,9 +37131,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1174",
+   "id": "org/talk-channels.json:1175",
    "file": "org/talk-channels.json",
-   "line": 1174,
+   "line": 1175,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36901,9 +37149,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1182",
+   "id": "org/talk-channels.json:1183",
    "file": "org/talk-channels.json",
-   "line": 1182,
+   "line": 1183,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
@@ -36976,9 +37224,9 @@
    ]
   },
   {
-   "id": "org/talk-lifts.json:7",
+   "id": "org/talk-lifts.json:10",
    "file": "org/talk-lifts.json",
-   "line": 7,
+   "line": 10,
    "words": [
     "\"the judge's no of taste on a take; code refusals never ",
     "reach\","
@@ -36986,6 +37234,37 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/talk-lifts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:10",
+   "file": "org/talk-lifts.json",
+   "line": 10,
+   "words": [
+    "\"the judge's no of taste on a take; code refusals never ",
+    "reach\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/talk-lifts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:10",
+   "file": "org/talk-lifts.json",
+   "line": 10,
+   "words": [
+    "\"the judge's no of taste on a take; code refusals never ",
+    "reach\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
     "tools/talk-lifts.test.mjs"
    ]
   },

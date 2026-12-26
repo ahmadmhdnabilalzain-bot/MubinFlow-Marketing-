@@ -20,7 +20,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil } from './talk-ask.mjs';
 import { fileHeld, fileHeldIn, rowOn } from './held-file.mjs';
-import { doorsRow, sameHold } from './held-join.mjs';
+import { afterTalk, doorsRow, joinRows, sameHold }
+  from './held-join.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -100,21 +101,32 @@ function talksOf(o) {
 const about = (o) => o.of ?? ((t) => (!o.channel || t.channel === o.channel)
   && t.id.split(/[:#]/).includes(o.matter));
 
-/** A held row of `id` that no other talk owns. */
+/** `r` joined with the hold `row`, under the job the road names. */
+const renamed = (r, row) => (sameHold(r, row)
+  ? joinRows({ ...r, order: row.order }, row) : r);
+
+/** A held row of `id` that is this talk's: a road's own names none. */
 const theirs = (id, talk) => (r) => r.kind === 'held' && r.matter === id
-  && (!r.talk || r.talk === talk);
+  && r.talk === talk;
 
 /** Where the rows lie: `has`, `put` and `drop` by the talk's id. */
 function rowsOf(o) {
   if (o.on) {
     return { has: (row) => o.on.approvals?.some((r) => sameHold(r, row)),
       put: (row) => rowOn(o.on, row),
-      name: (row) => o.on.approvals.filter((r) => sameHold(r, row))
-        .forEach((r) => { r.order = row.order; }),
+      join: (row) => {
+        const had = o.on.approvals ?? [];
+        if (!had.some((r) => sameHold(r, row))) return false;
+        o.on.approvals = had.map((r) => renamed(r, row));
+        return true;
+      },
       drop: (id, talk) => {
         const had = o.on.approvals ?? [];
-        const left = had.filter((r) => !theirs(id, talk)(r));
-        if (left.length < had.length) o.on.approvals = left;
+        const mine = theirs(id, talk);
+        if (had.some(mine)) {
+          o.on.approvals = had
+            .flatMap((r) => (mine(r) ? afterTalk(r) ?? [] : [r]));
+        }
       },
       raise: (id, handUp) => o.on.approvals.filter((r) => r.matter === id
         && (r.handUp ?? 0) < handUp).forEach((r) => { r.handUp = handUp; }) };
@@ -131,27 +143,31 @@ function rowsOf(o) {
     raise: (id, handUp) => changeRows(file, o.order, id,
       (r) => ((r.handUp ?? 0) < handUp ? { ...r, handUp } : r)),
     // whatever job the row was filed under, it is this order's
-    name: (row) => changeRows(file, undefined, row.matter,
-      (r) => (sameHold(r, row) ? { ...r, order: row.order } : r)),
+    join: (row) => {
+      if (!openRows(file).some((r) => sameHold(r, row))) return false;
+      changeRows(file, undefined, row.matter, (r) => renamed(r, row));
+      return true;
+    },
     drop: (id, talk) => changeRows(file, o.order, id,
-      (r) => (theirs(id, talk)(r) ? null : r)) };
+      (r) => (theirs(id, talk)(r) ? afterTalk(r) : r)) };
 }
 
 export const waitsFor = (t) => (t.ruler && (managerOwes(t)
   || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
 
 /** The one row of a hold, filed once; it says how often the matter has
- * since gone up past a silent manager. `more`: { talk, reason, step } and
+ * since gone up past a silent manager. `more`: { talk, reason } and
  * what else the row already carries. */
 function note(rows, o, matter, seat, why, handUp, more = {}) {
   const said = [why.replace(/\.+$/, ''), more.reason].filter(Boolean)
     .join('. ');
   const row = heldRow({ ...more, order: o.order, matter, seat, handUp,
-    why: more.step ? `${said.replace(/\.+$/, '')}. ${more.step}` : said,
+    why: said,
     at: (o.at ?? (() => new Date().toISOString()))() });
-  // the door's row joins what a step filed for the same talk
-  if (!rows.has(row) || doorsRow(row)) rows.put(row);
-  if (!o.guessed) rows.name(row);
+  // a road that knows its job joins the hold where it already lies, under
+  // any name; else the door's row joins what a step filed for the talk
+  const joined = !o.guessed && rows.join(row);
+  if (!joined && (!rows.has(row) || doorsRow(row))) rows.put(row);
   if (handUp) rows.raise(row.matter, handUp);
   return row;
 }
@@ -187,7 +203,9 @@ export async function unfinished(o) {
       continue;
     }
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
-      `${o.matter} is held: ${why}`, handUps(t), { talk: t.id });
+      `${o.matter} is held: ${why}`, handUps(t),
+      // these words are the talk's: the door's own take their place
+      { talk: t.id, owner: 'door' });
     first ??= row;
   }
   if (first) {

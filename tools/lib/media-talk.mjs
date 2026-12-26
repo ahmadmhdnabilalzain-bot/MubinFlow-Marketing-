@@ -7,7 +7,6 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { heldRow } from './held-row.mjs';
 import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { silentHeld } from './talk-ruling.mjs';
@@ -16,7 +15,7 @@ import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
 import { LATER } from './talks.mjs';
-import { rowGone } from './held-file.mjs';
+import { rowGone, rowOn } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + `exactly: Verdict: pass  or  Verdict: returned\n${FINDINGS_NOTE}\n`;
@@ -70,12 +69,12 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
 function holdFor(a, talk, unlifted) {
   if (!(owed(talk) || unlifted) || !a.order || !fs.existsSync(a.order)) return;
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
-    seat: a.maker, at: new Date().toISOString(),
+  const had = JSON.stringify(order.approvals);
+  rowOn(order, { order: a.job, matter: talk.id, talk: talk.id,
+    seat: a.maker,
     why: unlifted ? `${talk.id} is held: ${unlifted}`
-      : `${talk.id} is held until a new take meets the ruling` })];
+      : `${talk.id} is held until a new take meets the ruling` });
+  if (JSON.stringify(order.approvals) === had) return;
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 
@@ -83,7 +82,7 @@ function holdFor(a, talk, unlifted) {
 export function stampTalk(file, talk) {
   const text = fs.readFileSync(file, 'utf8')
     .replace(/Talk: \S+ \S+\s*$/, '');
-  fs.writeFileSync(file, text + talkLine(talk));
+  writeAtomic(file, text + talkLine(talk));
 }
 
 const takeOf = (media) => media.reduce((h, f) => h.update(

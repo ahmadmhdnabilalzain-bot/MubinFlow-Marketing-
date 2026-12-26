@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled, tookIt, jobTalks } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks, tookIt } from './lib/had-testkit.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 
 const ASK = '{"confirmed":false,"words":"Which hour?"}';

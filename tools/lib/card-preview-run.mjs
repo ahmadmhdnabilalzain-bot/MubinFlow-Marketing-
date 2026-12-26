@@ -18,6 +18,7 @@ import { handIn, talkCard } from './card-preview-talk.mjs';
 import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 export { TRIES };
 
@@ -72,7 +73,7 @@ async function attempt(card, k, d, paid, fix) {
   const w = await written(card, k, d, fix);
   const faults = w.faults ?? recordFaults(w.record, w.prompt);
   if (faults.length) throw stop(faults);
-  fs.writeFileSync(recordPath(k.dir), `${JSON.stringify(w.record,
+  writeAtomic(recordPath(k.dir), `${JSON.stringify(w.record,
     null, 2)}\n`);
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
     `=== picture ${paid.pictures.length + 1} ===\n${w.prompt}\n`);

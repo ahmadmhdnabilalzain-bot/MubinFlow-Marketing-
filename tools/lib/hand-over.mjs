@@ -219,6 +219,8 @@ async function talkOf(c, talks, h, first, hold) {
     rule: (x) => quietly(c, x.ruler, () => answered(seatCall(c, x.ruler,
       `${about(x)}\n\nRule on it. ${RULE_ASK}`))),
     // one road a talk: a website document is made again by make
+    // the clock's next run is the maker's: waiting for it files no row
+    nextRun: true,
     act: PRODUCER[h.artifact] ? async () => LATER : nextRound(c, h, {
       record: textOf(c.dir, h, Infinity),
       silent: (id, who, text) => { mute = { who, text }; },

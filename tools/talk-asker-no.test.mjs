@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled, tookIt, jobTalks } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks, tookIt } from './lib/had-testkit.mjs';
 import { held, onNewWork } from './lib/talk-ruling.mjs';
 import { askerCheck } from './lib/talk-seat.mjs';
 import { settle } from './lib/talks.mjs';

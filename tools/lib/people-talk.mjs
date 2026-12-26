@@ -23,7 +23,8 @@ import { inTurns, storeOf } from './people-store.mjs';
 import { answered } from './people-answers.mjs';
 
 export { storeOf };
-import { refuseRuled, ruledRefusals, tellHeld } from './people-takes.mjs';
+import { heldFor, refuseRuled, ruledRefusals, tellHeld }
+  from './people-takes.mjs';
 import { bar, barred, claimed, claimRelease, gaveNothing, keepRefused,
   loseRelease,
   NO_ANSWER, refusedTake, releasesOf } from './picture-identity.mjs';
@@ -35,8 +36,6 @@ const NOBODY = 'This picture was asked with nobody and no part of a person '
   + 'in it.';
 const RULING = ' A refused take is never shown, whatever you rule: say '
   + 'what is made in its place.';
-// only a no of taste is the manager's to lift
-const TASTE = TASTE_RULING;
 export const CLASS = `In the same object give "taste": ${TASTE_IS}`;
 const lookOf = (text) => {
   const v = verdictOf(text);
@@ -214,6 +213,8 @@ export function peopleTalks({ job, dir, ask }) {
       return t?.stands === true && goesOn(t) && took?.taste
         && !barred(dir, took.bytes) ? took : undefined;
     },
+    /** The row already standing on this work, or undefined. */
+    standing: (key) => heldFor(dir, idOf(key)),
     /** Tells the Account Manager, once, why this work is held. */
     told: ({ key, why }) => tellHeld(dir, idOf(key), asNow(idOf(key), why),
       job, undefined, load().talks),

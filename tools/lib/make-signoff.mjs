@@ -1,7 +1,6 @@
 // The client's sign-off of a made document (LEDGER 4lm): the typed
 // confirming word alone.
 import { waitFile } from './wait-file.mjs';
-import fs from 'node:fs';
 import path from 'node:path';
 import { conceptDocFaults } from './concept-set.mjs';
 import { signoffProblems } from './make-rules.mjs';
@@ -15,12 +14,13 @@ import {
   approveDoc, confirmWordOf, docOf, json, logEvent, openMakeHost, refuse,
   uae,
 } from './make-util.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 /** What the client's approval puts on the order: the record, the
  * document file with its approval, the order's lists. */
 function signOrder(fileName, order, artifact, who, typed, doc, said) {
   const mark = order.awaiting.find((a) => a.artifact === artifact);
-  fs.writeFileSync(waitFile(fileName, order, mark.doc), json({
+  writeAtomic(waitFile(fileName, order, mark.doc), json({
     envelope: doc.envelope, body: doc.body }));
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),

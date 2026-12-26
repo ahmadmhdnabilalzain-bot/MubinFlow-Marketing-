@@ -5,13 +5,14 @@
 // `said.clock`: nobody answered; a silent talk is only asked again.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
+import { afterRelease } from './held-join.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
-import { withFile } from './file-lock.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -126,6 +127,10 @@ export async function releaseRow(orderFile, job, said, seats) {
       releaseHeld(d, words, by, matter, said.clock);
     }
   }
-  changeRows(orderFile, job, matter, (r) => (stillHeld
-    ? { ...r, at: new Date().toISOString() } : null));
+  // a talk a dead run left open keeps its one row until it closes: the
+  // clock only starts its step again
+  changeRows(orderFile, job, matter, (r) => {
+    if (stillHeld) return { ...r, at: new Date().toISOString() };
+    return said.clock && r.open ? r : afterRelease(r);
+  });
 }

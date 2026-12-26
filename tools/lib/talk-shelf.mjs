@@ -2,8 +2,8 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
-import { atHome } from './talk-home.mjs';
 import { createHash } from 'node:crypto';
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }

@@ -240,8 +240,8 @@ test('a judge\'s no on the last take goes to the manager, no third take',
     const got = await place([false, true], () => no('A hand at the edge.'));
     const { id } = got.talks[0];
     const why = `Talk ${id} is held: talk ${id}: quality-reviewer with `
-      + 'generation-specialist is ruled and not acted on. the judge did not '
-      + 'confirm the scene; ruled: No person.';
+      + 'generation-specialist is ruled and not acted on: the ruling is "No '
+      + 'person.". the judge did not confirm the scene; ruled: No person.';
     assert.equal(said(got), why);
     assert.deepEqual(openRows(path.join(got.dir, 'order.json'))
       .map((r) => r.why), [why]);

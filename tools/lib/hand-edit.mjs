@@ -157,4 +157,5 @@ export function writeOrderFile(file, order) {
     writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
     homed(order, file);
   });
+  homed(order, file);
 }

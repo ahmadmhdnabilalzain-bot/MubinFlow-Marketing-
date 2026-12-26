@@ -138,6 +138,5 @@ test('people-judge, a scene with a person: the ruled take gets the words, '
 test('people-judge, a scene with nobody: the ruled take gets the words, '
   + 'the refused picture and its prompt', async () => {
   assert.deepEqual(await ruledTake(async () => ({ ratio: '4:5',
-    prompt: 'a shop shelf', people: false, refs: [], piece: 'p1 cover' })),
-  []);
+    prompt: 'a shop shelf', people: false, refs: [], piece: 'p1 cover' })), []);
 });

@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
-import { joinRows, sameHold } from './held-join.mjs';
 import { heldList, writeList } from './held-list.mjs';
+import { afterRoad, joinRows, sameHold } from './held-join.mjs';
 import { heldRow } from './held-row.mjs';
 
 const rowOf = (row) => heldRow({ ...row, at: new Date().toISOString() });
@@ -33,11 +33,18 @@ const isOn = (r, matter) => r.matter === matter
   || String(r.matter).startsWith(/[:/]$/.test(matter) ? matter
     : `${matter}#`);
 
-/** Takes away the held rows `over` names; true where there was one. */
+/** A road takes back its holds `over` names (never a talk's, held-join);
+ * true where something changed. */
 function offRows(order, over) {
   const rows = order.approvals ?? [];
-  const left = rows.filter((r) => r.kind !== 'held' || !over(r));
-  if (left.length === rows.length) return false;
+  let changed = false;
+  const left = rows.flatMap((r) => {
+    if (r.kind !== 'held' || !over(r)) return [r];
+    const kept = afterRoad(r);
+    changed ||= kept !== r;
+    return kept ?? [];
+  });
+  if (!changed) return false;
   order.approvals = left;
   return true;
 }
@@ -49,10 +56,10 @@ export const rowsOff = (order, matters) => offRows(order, onAny(matters));
 
 /** `row`: { order (job number), matter, seat, why }. */
 export function fileHeld(file, row) {
-  withFile(file, () => addHeld(file, row));
+  withFile(file, () => fileRow(file, row));
 }
 
-function addHeld(file, row) {
+function fileRow(file, row) {
   const order = readOrderFile(file);
   const named = { ...row, order: row.order ?? order.jobNumber
     ?? order.orderId };
@@ -67,7 +74,8 @@ export function fileHeldIn(dir, row) {
   const file = path.join(dir, 'held.json');
   fs.mkdirSync(dir, { recursive: true });
   withFile(file, () => {
-    const rows = added(heldList(file) ?? [], row);
+    // the filer's job names a broken list's row: none is guessed
+    const rows = added(heldList(file, row.order) ?? [], row);
     if (rows) writeList(file, rows);
   });
 }
