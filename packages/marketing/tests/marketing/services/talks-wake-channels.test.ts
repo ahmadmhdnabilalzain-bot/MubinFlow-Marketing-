@@ -16,11 +16,15 @@ const AT = "2026-12-06T09:00:00.000Z";
 const LATER = "2026-12-06T09:10:00.000Z";
 const FILE = new URL("../../../../../org/talk-channels.json",
   import.meta.url);
-const APP = (JSON.parse(readFileSync(FILE, "utf8")).channels as
-  { id: MarketingTalk["channel"]; road: string }[])
-  .filter((c) => c.road === "app").map((c) => c.id)
-  // an alarm sent up is stored as an escalation (talks-alarm.ts)
-  .filter((c) => (c as string) !== "alarm-up");
+const ROWS = (JSON.parse(readFileSync(FILE, "utf8")).channels as
+  { id: string; road: string; filedAs?: string }[])
+  .filter((c) => c.road === "app");
+/** Left openly: the read-back and its talk are deleted in merge 3. */
+const DELETED = ["read-back-page"];
+/** The channels as the store knows them: a row filed as another one is
+ * covered by that one. */
+const APP = ROWS.filter((c) => !c.filedAs && !DELETED.includes(c.id))
+  .map((c) => c.id as MarketingTalk["channel"]);
 const SIDES = ["answerer", "opener", "manager"] as const;
 
 /** `side` said nothing until its askings were used up. */
@@ -53,7 +57,12 @@ const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
       meter: r.meter } });
 
 describe("each app channel, one side silent", () => {
-  it("counts the channels", () => expect(APP).toHaveLength(23));
+  it("counts the rows, and what covers each one left out", () => {
+    expect([ROWS.length, APP.length]).toEqual([24, 22]);
+    for (const c of ROWS.filter((r) => r.filedAs)) {
+      expect(APP).toContain(c.filedAs);
+    }
+  });
   describe.each(APP)("%s", (channel) => {
     it.each(SIDES)("asks the silent %s once and makes nothing",
       async (side) => {

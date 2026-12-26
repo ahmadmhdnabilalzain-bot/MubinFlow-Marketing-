@@ -1,57 +1,87 @@
-// The whole way round with no order walking: the silent colleague is
-// asked again and answers, the asker is run and says yes, and the talk
-// is closed. Real tool host and store; a stand-in in place of a model.
+// The whole way round with no order walking, on every task channel and
+// whichever side fell silent: it is asked again, its words are taken,
+// the yes closes the talk and nothing is made. Real tool host and store;
+// a stand-in in place of a model.
 import { describe, expect, it } from "vitest";
 import {
-  marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt,
+  marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
+  marketingTalkUnheard, marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingWakeClient } from
-  "../../../src/marketing/services/talks-ask";
+import {
+  MARKETING_TALK_TASK_CHANNELS, marketingWakeClient,
+} from "../../../src/marketing/services/talks-ask";
 import { CLIENT, m2aRig, scriptOf } from "./m2a-kit";
 
 // a day before the rig's clock, so the hold is long due
 const AT = "2026-12-01T09:00:00.000Z";
 const SEAT = "creative-director", ASKER = "copywriter";
 const USAGE = { inputTokens: 1, outputTokens: 1, cachedTokens: 0 };
+const SIDES = ["answerer", "opener", "manager"] as const;
+type Side = typeof SIDES[number];
+type Channel = typeof MARKETING_TALK_TASK_CHANNELS[number];
 
-async function world() {
+function silent(channel: Channel, side: Side): MarketingTalk {
+  let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
+    channel, opener: ASKER, to: SEAT, askerTask: "a1",
+    consultTask: "c1", question: "Which offer?" }, AT);
+  if (side === "manager") {
+    t = { ...t, ruler: marketingTalkRuler(ASKER, SEAT) };
+  }
+  if (side === "opener") {
+    const m = marketingTalkAnswer(t, SEAT, "The first offer.", AT);
+    if (!m.ok) throw new Error(m.why);
+    t = m.talk;
+  }
+  const who = side === "manager" ? t.ruler!
+    : side === "opener" ? ASKER : SEAT;
+  while (!marketingTalkWakeAt(t)) t = marketingTalkUnheard(t, who, AT);
+  return t;
+}
+
+async function world(channel: Channel, side: Side) {
   const said: string[] = [];
   const r = await m2aRig({ script: (t) => {
     if (t.artifact !== "consult") return scriptOf(t);
     said.push(t.agent);
-    const call = t.agent === SEAT
+    const rules = t.agent !== ASKER && t.agent !== SEAT;
+    const answers = rules || (t.agent === SEAT && said.length === 1
+      && side === "answerer");
+    const call = answers
       ? { tool: "consult_answer", input: { client: CLIENT,
-        consult: "talk-1", answer: "The first offer." } }
+        consult: "talk-1", answer: "The first offer.",
+        ...(rules ? { stands: true } : {}) } }
       : { tool: "talk_close", input: { client: CLIENT, talk: "talk-1",
         settled: true, words: "I write the first offer." } };
     return { calls: [call] as never, usage: USAGE, actualCost: 1 };
   } });
-  let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
-    channel: "consult", opener: ASKER, to: SEAT, askerTask: "a1",
-    consultTask: "c1", question: "Which offer?" }, AT);
-  while (!marketingTalkWakeAt(t)) t = marketingTalkUnheard(t, t.to, AT);
-  await r.ports.store.create(CLIENT, "consult", t);
+  await r.ports.store.create(CLIENT, "consult", silent(channel, side));
   const env = { ports: r.ports, options: {}, owner: "wake",
     deps: { run: r.host.capabilities.run, tools: r.tools,
       meter: r.meter } };
-  const talk = async () => {
+  const read = async () => {
     const l = await r.ports.store.list(CLIENT, "consult");
-    if (!l.ok) throw new Error(l.message);
-    return l.records[0]!.record;
+    const d = await r.ports.store.list(CLIENT, "document");
+    if (!l.ok || !d.ok) throw new Error("not read");
+    return { talk: l.records[0]!.record, documents: d.records.length };
   };
-  return { said, talk, pass: () => marketingWakeClient(env, CLIENT) };
+  return { said, read, pass: () => marketingWakeClient(env, CLIENT) };
 }
 
-describe("a silent talk comes back and is closed by the yes", () => {
-  it("asks one seat a pass and ends confirmed", async () => {
-    const w = await world();
-    await w.pass();
-    expect(w.said).toEqual([SEAT]);
-    expect((await w.talk()).state).toBe("answered");
-    await w.pass();
-    expect(w.said).toEqual([SEAT, ASKER]);
-    expect((await w.talk()).state).toBe("confirmed");
-    await w.pass();
-    expect(w.said).toEqual([SEAT, ASKER]);
-  });
+describe.each(MARKETING_TALK_TASK_CHANNELS)("%s comes back", (channel) => {
+  it.each(SIDES)("from a silent %s to the yes, making nothing",
+    async (side) => {
+      const w = await world(channel, side);
+      const before = (await w.read()).documents;
+      for (let n = 0; n < 4; n += 1) {
+        const had = w.said.length;
+        await w.pass();
+        expect(w.said.length - had).toBeLessThanOrEqual(1);
+      }
+      const end = await w.read();
+      expect(end.talk.state).toBe("confirmed");
+      expect(end.documents).toBe(before);
+      const runs = w.said.length;
+      await w.pass();
+      expect(w.said.length).toBe(runs);
+    });
 });
