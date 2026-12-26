@@ -9,6 +9,7 @@ import { captureShots, screenList, shotsOf } from './capture.mjs';
 import { clearCarried, heldFaults } from './carried.mjs';
 import { baselineOf, faultsOf, measure, returnsOf } from './checks.mjs';
 import { directionsOf } from './directions.mjs';
+import { markOf } from '../really-changed.mjs';
 import { dirOf, fileRecord, guideFaults, lastOf, load, sha }
   from './order.mjs';
 import { readOf, workOf, worldsOf } from './read.mjs';
@@ -56,7 +57,7 @@ async function approved(ctx, rows) {
     material: () => JSON.stringify(now),
     remake: async (list) => {
       now = await remade(ctx, part, ids, list);
-      return { version: sha(JSON.stringify(now)), file: `screens ${part}` };
+      return { version: markOf(now), file: `screens ${part}` };
     },
     up: lookSeats(ctx, () => picturesOf(ctx, now, ids)), save: store.save });
     returned.push(part);

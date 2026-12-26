@@ -20,6 +20,7 @@ function talk(say) {
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'x', answer: 'y', spent: true,
     read: async () => LATER, again: async () => LATER, rule,
+    material: () => 'the page',
     act: async () => LATER,
     have: async () => { s.asked += 1; return s.say; } }, at(m))
     .catch(() => {});

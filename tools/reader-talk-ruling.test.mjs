@@ -33,7 +33,7 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
 const OWN = 'Say the hour before I take it.';
 const say = (confirmed, words) => JSON.stringify({ confirmed, words });
 
-async function run({ takes, stands, changes, reads: answer, dir = fs
+async function run({ takes, stands, changes, spaced, reads: answer, dir = fs
   .mkdtempSync(path.join(os.tmpdir(), 'reader-words-')) }) {
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   const orders = [];
@@ -44,6 +44,7 @@ async function run({ takes, stands, changes, reads: answer, dir = fs
     if (JSON.stringify(why ?? '').includes('Name the hour.')) {
       orders.push(why);
       paid.push('ruled');
+      if (spaced) return { ...was, caption: { en: ` ${was.caption.en}  \n` } };
       if (!changes) return was;
     }
     return { ...was, caption: { en: `${was.caption.en} Six.` } };
@@ -85,6 +86,12 @@ test('a writer who changes nothing on the ruling holds', async () => {
   await assert.rejects(r.done, /ruled and not acted on/);
   // held: no buyer is paid to read the same words again
   assert.equal(r.paid.at(-1), 'ruled');
+});
+
+test('a remake that differs only in spaces is no new work', async () => {
+  const r = await run({ takes: 99, stands: false, spaced: true });
+  await assert.rejects(r.done, /ruled and not acted on/);
+  assert.equal(r.paid.at(-1), 'ruled', 'no buyer paid to read it again');
 });
 
 const yes = (r) => r.talks()[0].turns.filter((x) => x.kind === 'confirm'

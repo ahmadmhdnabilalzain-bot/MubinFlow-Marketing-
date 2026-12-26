@@ -8,6 +8,7 @@ import { arabicSample, brandLines, data, OWNER_BAR, screenText, shotFiles }
 import { keepHeld } from './carried.mjs';
 import { checkComp } from './comp-checks.mjs';
 import { shaderLines } from './library.mjs';
+import { markOf } from '../really-changed.mjs';
 import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
 import { readOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
@@ -144,7 +145,7 @@ function mendOne(ctx, store, briefs, work, { id, points, spent }, look) {
   look: async () => (await look()).faults[id],
   remake: async (list) => {
     work[id] = await made(ctx, d, othersOf(briefs, id), list, work[id].html);
-    return { version: sha(work[id].html), file: `direction-${id}` };
+    return { version: markOf(work[id].html), file: `direction-${id}` };
   }, spent, save: store.save, up: lookSeats(ctx,
     () => pictures(work).filter((p) => p.name.startsWith(
       `direction-${id}-`))) });

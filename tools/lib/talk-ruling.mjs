@@ -2,6 +2,7 @@
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
 import { asRuling } from './ruling-model.mjs';
 import { ASKINGS, askUntil } from './talk-ask.mjs';
+import { laid } from './really-changed.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -248,19 +249,13 @@ const orderOf = (t) => [ruledText(t),
     .map((x) => `${x.by}, ${x.released ? 'releasing the hold'
       : 'of the new work'}: ${x.text}`)].join('\n');
 
-/** What stands, so that the same thing laid out otherwise reads the same. */
-export const laid = (v) => JSON.stringify(v, (_k, x) => (x
-  && typeof x === 'object'
-  && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort()
-    .map((k) => [k, x[k]])) : x));
-
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
  * words, or LATER where it has not acted. Nothing new (a refusal, or a
  * try that failed) is no act: the talk holds. Its tries are counted. */
 export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   async (order, t) => {
-  const before = laid(await work());
+  const was = laid(await work());
   let words;
   try {
     words = await make(order, t);
@@ -268,7 +263,7 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
     return { nothing: true, why: e.message };
   }
   if (words === LATER) return LATER;
-  if (laid(await work()) === before) return { nothing: true };
+  if (laid(await work()) === was) return { nothing: true };
   return { event: APPLIED, words };
   }, { counted: true, free });
 
