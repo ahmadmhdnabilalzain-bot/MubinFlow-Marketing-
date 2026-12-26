@@ -19,7 +19,8 @@ import { marketingReadView, type MarketingView } from "./orchestrator-facts";
 import {
   MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
 } from "./orchestrator-reviewers";
-import { marketingHeldAlarm } from "./talks-held";
+import { marketingRowsOver, marketingStandingRow }
+  from "./standing-row";
 import { marketingFiling, type MarketingToolEnv } from "./toolhost-types";
 
 type Doc = MarketingStoredDocument;
@@ -125,16 +126,22 @@ export async function marketingMoveStored(env: MarketingToolEnv,
       [ref.artifact, String(ref.version), move.kind]);
     return a.ok ? marketingOk({ status: next.status }) : a;
   });
+  // a verdict that found its talk closes what was kept of one that did not
+  if (done.ok && also) {
+    await marketingRowsOver(ports.store, run.client, `no-talk ${
+      ref.artifact}@${ref.version} ${run.agent} `, "the verdict found its talk",
+    ports.clock);
+  }
   // the verdict's words are kept for our team, outside what was undone
   if (!done.ok && done.code === "no-talk") {
     const now = await ports.clock.now();
     // the words whole, in as many rows as they need
     const parts = `${run.agent}: ${done.message}`.match(/[\s\S]{1,400}/g)!;
     for (const [n, part] of now.ok ? parts.entries() : []) {
-      await marketingHeldAlarm(ports.store, run.client, `no-talk ${
-        ref.artifact}@${ref.version} ${run.agent} ${n + 1}`,
-      "a verdict found no talk", part, (now as { instant: string }).instant,
-        "run");
+      await marketingStandingRow(ports.store, run.client, {
+        subject: `no-talk ${ref.artifact}@${ref.version} ${run.agent} ${n + 1}`,
+        what: "a verdict found no talk", head: "a verdict found no talk:",
+        why: part }, (now as { instant: string }).instant);
     }
   }
   return done;

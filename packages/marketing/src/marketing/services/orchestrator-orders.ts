@@ -3,7 +3,7 @@
 // machine of its own has run. It is never silent: one row to the account
 // manager, closed when a step or a run of the order begins.
 import type { MarketingStore } from "../ports";
-import { marketingHeldAlarm } from "./talks-held";
+import { marketingStandingRow } from "./standing-row";
 
 const subjectOf = (job: string) => `no-step ${job}`;
 
@@ -52,10 +52,11 @@ export async function marketingOrdersUnstarted(store: MarketingStore,
     const { service, paidAt } = order.record;
     if (service !== undefined && paidAt !== undefined
       && Date.parse(now) - Date.parse(paidAt) < MACHINE_GRACE_MS) continue;
-    const said = `order ${job.number} of this client: no step starts by `
-      + "itself";
-    if (!await marketingHeldAlarm(store, client, subjectOf(job.number),
-      said, said, now, "run")) {
+    const head = `order ${job.number} of this client`;
+    if (await marketingStandingRow(store, client, { what: head,
+      head: `${head}:`,
+      subject: subjectOf(job.number), why: "no step starts by itself" },
+    now) === "failed") {
       throw new Error(`no row could be raised for ${job.number}`);
     }
   }

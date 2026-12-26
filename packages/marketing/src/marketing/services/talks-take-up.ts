@@ -1,7 +1,7 @@
 // A talk whose turn sits in a task that has ended is given a new task:
 // an ended, cancelled or finished task never ends or strands a talk.
 import {
-  marketingTalkHeldAlarm, marketingTalkRowsOver,
+  marketingHeldOver, marketingTalkHeldAlarm, marketingTalkRowsOver,
 } from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
@@ -16,7 +16,7 @@ import {
 import { marketingHandOverLeft } from "./talks-a";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
-import { marketingHeldAlarm } from "./talks-held";
+import { marketingStandingRow } from "./standing-row";
 import { MARKETING_TALK_NAME } from "./talk-ids";
 import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
@@ -141,11 +141,20 @@ async function oldNames(ops: MarketingStore, client: string,
     && !t.id.startsWith(MARKETING_TALK_NAME) && !marketingTalkBefore(t));
   for (const t of old) {
     const name = `talk-old-name ${t.id}`;
-    if (!await marketingHeldAlarm(ops, client, name, name,
-      `talk ${t.id} (${t.channel}) is under an old name and is not renamed;`
-      + ` the way out: ${t.asker} closes it with talk_close`, now, "run")) {
+    if (await marketingStandingRow(ops, client, { subject: name,
+      what: name, head: `talk ${t.id} (${t.channel}):`,
+      why: "under an old name and not renamed; the way out: "
+        + `${t.asker} closes it with talk_close` }, now) === "failed") {
       throw new Error(`no alarm could be raised on talk ${t.id}`);
     }
+  }
+  // a talk closed or renamed since takes its row with it
+  const stand = new Set(old.map((t) => `talk-old-name ${t.id}`));
+  const rows = await ops.list(client, "alarm", (a) => !a.closedAt
+    && a.subject.startsWith("talk-old-name ") && !stand.has(a.subject));
+  for (const { record } of rows.ok ? rows.records : []) {
+    await marketingHeldOver(ops, client, record.subject,
+      "the talk no longer waits under an old name", now);
   }
 }
 

@@ -68,6 +68,19 @@ it("keeps a row for a paid order with no signed intake", async () => {
     expect(now!.figures).toMatch(/\d+ days?/);
   }
   expect(await rows()).toHaveLength(1);
+  // another reason: the open row reads as things are now
+  const get = w.h.ports.store.get.bind(w.h.ports.store);
+  w.h.ports.store.get = (async (c: string, kind: string, key: string) =>
+    kind === "intake-chat"
+      ? { ok: true, version: 1, record: { order: w.order,
+        signedRef: "intake-ref" } }
+      : get(c, kind as never, key)) as never;
+  w.h.ports.files.read = async () => ({ ok: false, code: "not-found",
+    message: "the signed intake cannot be read" }) as never;
+  await day();
+  expect((await rows())[0]!.figures).toContain("cannot be read");
+  expect((await rows())[0]!.figures).toContain("I will chase it");
+  w.h.ports.store.get = get;
   // the order's file now stands: the next try finds it and it starts
   const file = path.join(w.dir, CLIENT, "order.json");
   fs.mkdirSync(path.dirname(file), { recursive: true });

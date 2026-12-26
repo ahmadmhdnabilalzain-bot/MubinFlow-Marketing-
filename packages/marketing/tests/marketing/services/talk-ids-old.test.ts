@@ -2,7 +2,8 @@
 // and no new piece is matched to it by guess.
 import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
-import { marketingTalkHold } from "../../../src/marketing";
+import { marketingAnswerAlarm, marketingTalkHold }
+  from "../../../src/marketing";
 import { marketingKeyedId } from "../../../src/marketing/services/common";
 import { marketingTalksTakeUp } from
   "../../../src/marketing/services/talks-take-up";
@@ -56,5 +57,31 @@ describe("reader: a talk under the old name", () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]!.record.figures).toContain("old name");
     expect((await r.ports.store.get(CLIENT, "consult", old)).ok).toBe(true);
+
+    // answered, it rests a day; still open, it comes back
+    const name = `talk-old-name ${old}`;
+    const row = async () => {
+      const got = await r.ports.store.get(CLIENT, "alarm",
+        `talk-held/${name}`);
+      if (!got.ok) throw new Error(got.message);
+      return got.record;
+    };
+    await marketingAnswerAlarm(r.ports.store, CLIENT, "talk-held", name,
+      AT, "account-manager", { kind: "reason", words: "Noted" });
+    await marketingTalksTakeUp(r.ports.store, CLIENT,
+      "2026-12-06T10:00:00.000Z");
+    expect((await row()).answer).toBeDefined();
+    await marketingTalksTakeUp(r.ports.store, CLIENT,
+      "2026-12-07T10:00:00.000Z");
+    expect((await row()).answer).toBeUndefined();
+    expect((await row()).figures).toContain('answered: "Noted"');
+    // the talk closed: the row goes
+    const talk = await r.ports.store.get(CLIENT, "consult", old);
+    if (!talk.ok) throw new Error(talk.message);
+    await r.ports.store.replace(CLIENT, "consult",
+      { ...talk.record, state: "confirmed" } as never, talk.version);
+    await marketingTalksTakeUp(r.ports.store, CLIENT,
+      "2026-12-07T11:00:00.000Z");
+    expect((await row()).closedAt).toBeDefined();
   });
 });

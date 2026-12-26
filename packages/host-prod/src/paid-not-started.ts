@@ -1,7 +1,7 @@
 // A paid order that is not started: the account manager's one row, said
 // again each day while it stands, closed when the order starts.
 import {
-  marketingHeldAlarm, marketingHeldOver, marketingKeyedId,
+  marketingHeldOver, marketingKeyedId, marketingShown, marketingStandingRow,
 } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 
@@ -14,32 +14,17 @@ export async function namedOrder(h: ProdHost, client: string,
   return job === undefined ? `order ${order}` : `order ${order} (${job})`;
 }
 
-const DAY_MS = 86_400_000;
-
 /** Raises or keeps the row under `subject`. An answer rests it one day:
  * the order still not started, it opens again with the answer quoted. */
 export async function tellNotStarted(h: ProdHost, client: string,
   order: string, subject: string, words: string): Promise<void> {
   const named = await namedOrder(h, client, order);
   const at = h.time.iso();
-  const got = await h.ports.store.get(client, "alarm",
-    `talk-held/${subject}`);
-  const row = got.ok ? got.record : undefined;
-  if (row?.answer && Date.parse(at) - Date.parse(row.answer.at) < DAY_MS) {
-    return;
-  }
-  // an open row is left as it reads; a new or answered one is written
-  if (!row || row.answer || row.closedAt) {
-    const days = row ? Math.floor((Date.parse(at)
-      - Date.parse(row.raisedAt)) / DAY_MS) : 0;
-    const before = row?.answer ? ` Unstarted ${days} day${days === 1
-      ? "" : "s"}; answered: "${row.answer.words.slice(0, 80)}".` : "";
-    if (!await marketingHeldAlarm(h.ports.store, client, subject, named,
-      `${named} is PAID and not started:${before} ${words}`.slice(0, 400),
-      at, "run", undefined, "step-stuck")) {
-      throw new Error(`no row could be raised for ${named}`);
-    }
-  }
+  const stood = await marketingStandingRow(h.ports.store, client, {
+    subject, what: named, head: `${named} is PAID and not started:`,
+    why: words }, at);
+  if (stood === "failed") throw new Error(`no row for ${named}`);
+  if (stood === "rests") return;
   await h.ports.notify.put(client, { to: { kind: "operator" },
     kind: "to-read", refersTo: ["order-not-opened", order.toLowerCase()],
     idempotencyKey: marketingKeyedId("order-file", client, order,
@@ -60,7 +45,7 @@ const WAY = {
 /** The row of an order whose file could not be opened. */
 export const tellUnopened = (h: ProdHost, client: string, order: string,
   code: keyof typeof WAY, why: string) => tellNotStarted(h, client, order,
-  unopened(order), `${why.slice(0, 150)}. ${WAY[code]}`);
+  unopened(order), `${marketingShown(why, 90)}. ${WAY[code]}`);
 
 /** The order has started: both its rows close. */
 export async function openedAtLast(h: ProdHost, client: string,
