@@ -3,6 +3,7 @@
 // planted part goes through the real card step, with its journal and its
 // filed record.
 import 'tsx';
+import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 import { counted } from './calls.mjs';
@@ -15,6 +16,10 @@ import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { SAME, step } from './plant.mjs';
+
+/** A scratch folder: the rule read refuses where it cannot file. */
+export const folder = () => ({
+  jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'cards-')) });
 
 /** A seat of the talk as `say` gives it: `agrees` for the writer,
  * `yes` for the dropper's confirmation, `stands` for the manager. */
@@ -39,7 +44,8 @@ export async function run({ silent = false, ...say } = {},
     return { text: silent ? '' : JSON.stringify(reply(q, say)), costUsd: 0,
       model: q.model };
   };
-  const rec = await runCards(order, { ask: counted(ask), models: MODELS,
+  const rec = await runCards(order, { ...folder(),
+    ask: counted(ask), models: MODELS,
     job: 'INT-talk-drop' });
   return { rec, asked };
 }
@@ -47,7 +53,8 @@ export async function run({ silent = false, ...say } = {},
 /** The cards a plain run drafts from the step's own made-up order. */
 export async function stepCards() {
   const file = cardOrder();
-  return (await runCards(readOrder(file), { models: MODELS, job: 'J1',
+  return (await runCards(readOrder(file), { ...folder(),
+    models: MODELS, job: 'J1',
     ask: standInDeps(file).deps.ask })).kept;
 }
 

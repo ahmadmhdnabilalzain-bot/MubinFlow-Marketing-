@@ -2,7 +2,8 @@
 // writer, the ranker scores the adjusted cards again. Stand-in seats.
 import 'tsx';
 import { counted } from './calls.mjs';
-import { stepCards, stepRun } from './cards-drop.mjs';
+import { folder, stepCards, stepRun }
+  from './cards-drop.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { finish, runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
@@ -31,7 +32,7 @@ function marking(real, low) {
 
 export default async function probe() {
   const order = ownOrder();
-  const run = (low) => runCards(order, { models: MODELS, job: 'J1',
+  const run = (low) => runCards(order, { ...folder(), models: MODELS, job: 'J1',
     ask: counted(marking(standInAsk(order), low)) });
   const good = await run();
   const victim = good.kept[0];
