@@ -10,6 +10,12 @@ const KINDS = ['make-return', 'module-review', 'open-talk', 'people-judge',
   'picture-judge', 'rule-read', 'ruled-arabic-gate', 'ruled-brief-arabic',
   'ruled-field-repair', 'ruled-ideas', 'site-legal', 'stranger-buyer',
   'studies-choice'];
+// open-talk: its maker is handed the ruling twice, in the order and in the
+// talk's history; only with both taken away does it go red.
+// picture-judge is walked BY HAND, and is no proof of a maker: after two
+// bought pictures none is started. Its row carries the ruling and the way
+// in (the probe asserts both); the client's photo is judged on its own
+// bytes, and the refused one over again never ends acted.
 // Not walked: ruled-talk-shelf. Its road asks the maker for a report of
 // what it changes, never for the work, so nothing new reaches the judge.
 

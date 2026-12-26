@@ -11,8 +11,10 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { DONE, reading, SAME, seesNew, step, walking }
+import { DONE, MARK, reading, SAME, seesNew, step, walking }
   from './plant.mjs';
+import assert from 'node:assert/strict';
+import { FREES } from '../lib/picture-client.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
@@ -90,9 +92,14 @@ async function run(passes, t = setUp()) {
   }
 }
 
-/** Both pictures are bought by the time the manager rules: the new work
- * is then the client's own photo, on the signed intake. */
+/** By hand: both pictures are bought by the time the manager rules, so no
+ * maker is started. The row carries the ruling whole and says how new work
+ * comes in; it is then the client's own photo, on the signed intake. */
 function handPhoto({ dir, file }) {
+  const row = read(file).approvals
+    .find((r) => r.matter === `${STEP}/picture-refused`);
+  assert.ok(row.why.includes(MARK), 'the row lacks the ruling');
+  assert.ok(row.why.includes(FREES), 'the row lacks the way in');
   const photo = path.join(dir, 'shop.png');
   // under `old` the photo is the refused picture over again
   fs.writeFileSync(photo, process.env.TALK_PLANT === 'old' ? 'picture 2'
