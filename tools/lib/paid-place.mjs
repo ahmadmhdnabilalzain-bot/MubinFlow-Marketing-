@@ -5,7 +5,9 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 
 const at = new AsyncLocalStorage();
 
-/** Runs `fn` with its paid asks named `place`. */
-export const atPlace = (place, fn) => at.run(place, fn);
+/** Runs `fn` with its paid asks named `place`, within any place it is
+ * already in. */
+export const atPlace = (place, fn) => at.run(at.getStore()
+  ? `${at.getStore()}/${place}` : place, fn);
 
 export const placeNow = () => at.getStore();

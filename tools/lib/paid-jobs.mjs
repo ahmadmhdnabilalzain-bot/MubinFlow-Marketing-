@@ -148,9 +148,12 @@ export function savedPaid(record, n) {
 }
 
 /** Lets go of jobs whose bytes a piece's own record now holds: the record
- * first, so no record ever points at bytes that are gone. */
+ * first, so no record ever points at bytes that are gone. An ask named by
+ * its place stays until it expires: the same take asked again, by another
+ * run too, reads it, and the next take has its own name. */
 export function letGo(records = []) {
   for (const record of records) {
+    if (read(`${record}.json`)?.placed) continue;
     fs.rmSync(`${record}.json`, { force: true });
     for (let i = 0; fs.existsSync(savedAt(record, i)); i += 1) {
       fs.rmSync(savedAt(record, i), { force: true });

@@ -101,6 +101,17 @@ const model3d = async ({ jobs, http }) => {
   writeAtomic(path.join(dir, 'cot.glb'), made.content);
 };
 
+/** One made picture of a loop that counts no takes on a shelf. */
+const first = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const got = await takeOf({ job: JOB, dir, ratio: '4:5',
+    model: pictureModel('cast', { width: 1024, height: 1280 }),
+    d: { ask: seat, config: config(false), premake: openGate(),
+      read: async () => ({ people: true, under21: false, why: '' }) } },
+  { task: 'Write the prompt of a portrait.', uploads: [] });
+  writeAtomic(path.join(dir, 'first.png'), got.bytes);
+};
+
 /** Two candidates of a cast member: the same words, two takes. */
 const people = async ({ jobs }) => {
   const dir = jobDir(jobs, JOB);
@@ -115,7 +126,7 @@ const people = async ({ jobs }) => {
   }
 };
 
-export const ROADS = { people, 'film-direct': shot('direct'),
+export const ROADS = { people, first, 'film-direct': shot('direct'),
   'film-loop': shot('loop'), picture, model3d,
   restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
     source: Buffer.from('\0\0\0\x18ftypisom-a-clip'), seconds: 5,

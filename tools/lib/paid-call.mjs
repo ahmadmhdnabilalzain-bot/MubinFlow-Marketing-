@@ -10,6 +10,7 @@
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
 import { marking } from './paid-mark.mjs';
+import { placeNow } from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
 import { claim, letGo, PAID_KEEP_MS, paidJobsDir, savedPaid, savePaid }
   from './paid-jobs.mjs';
@@ -213,12 +214,19 @@ async function ordered(x) {
  * `record` of the answer is what its caller lets go of once it has filed
  * what it made. */
 export async function paidCall({ jobs, key, now = Date.now, ...x }) {
-  const open = claim(jobs, key);
+  let open = claim(jobs, key);
+  // an ask named by its place is waited for: the other run's answer is
+  // then read, never bought again
+  while (open.busy && placeNow()) {
+    await new Promise((done) => setTimeout(done, 200));
+    open = claim(jobs, key);
+  }
   if (open.busy) return { state: 'busy' };
   try {
     const record = jobs ? `${jobs}/${key}` : '';
     // every record says whose it is and how to look: the sweep needs both
-    const put = (next) => open.put({ home: home(), how: x.how, ...next });
+    const put = (next) => open.put({ home: home(), how: x.how,
+      ...(placeNow() && { placed: true }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}` });
     return { ...got, record };

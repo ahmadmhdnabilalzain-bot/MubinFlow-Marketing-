@@ -1,6 +1,7 @@
 // One paid call to fal's queue for the doors outside media-gen (speech to
 // text, the 3D model), in the one order of every paid call (paid-call.mjs).
 import { paidCall } from './paid-call.mjs';
+import { placeNow } from './paid-place.mjs';
 import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
   from './paid-jobs.mjs';
 
@@ -45,7 +46,7 @@ async function submit({ send, read, job }) {
  * `record` go once it has filed what it made. */
 export async function queuedOnce(door) {
   const { jobs, url, body } = door;
-  const key = jobs ? jobKey('door', scope(), url, body) : '';
+  const key = jobs ? jobKey('door', scope(), url, placeNow() ?? body) : '';
   const got = await paidCall({ jobs, key, kind: 'json',
     how: { by: 'json', kind: 'json' },
     send: () => submit(door),

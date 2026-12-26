@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
+import { atPlace } from './paid-place.mjs';
 import { alone, letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
@@ -66,6 +67,7 @@ function bought(dir, id) {
       return [...new Set([...Object.keys(now), ...Object.keys(last.parts)])]
         .filter((k) => now[k] !== last.parts[k]);
     },
+    takes: (slot) => was[slot]?.keys.length ?? 0,
     add(slot, key, args) {
       was[slot] = { keys: [...(was[slot]?.keys ?? []), key],
         parts: partsOf(args) };
@@ -126,7 +128,9 @@ export function paidOnce(d, dir, id = 'film') {
       // written down before it is asked for
       countDoor(dir, id, name, args, said ? [...changed, said] : changed);
       try {
-        const got = await d[name](args);
+        // the take: how often this shot of this film was bought before
+        const got = await atPlace(`film/${id}/${slot}/${past.takes(slot)}`,
+          () => d[name](args));
         keep(entry(key), got);
         past.add(slot, key, args);
         ask.done();

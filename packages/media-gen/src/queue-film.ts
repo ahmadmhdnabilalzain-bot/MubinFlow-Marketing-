@@ -12,6 +12,7 @@ import {
 } from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
 import { marked } from "../../../tools/lib/paid-mark.mjs";
+import { placeNow } from "../../../tools/lib/paid-place.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { makeRefusal } from "./make-gate";
 import type { Fault } from "./fault-types";
@@ -84,8 +85,12 @@ const kindOf = (noun = "film") => noun === "picture" ? "picture"
  * A send that never got its job id is held until a person's release. */
 export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined = c.join): Promise<Done> {
-  const key = c.jobs ? jobKey("queue", scope(c.client), c.work ?? "",
-    s.submitUrl, s.body) : "";
+  // named by its piece, place and take where the caller has one, never by
+  // words a seat may draft anew; else by the request itself
+  const place = placeNow();
+  const key = !c.jobs ? "" : place
+    ? jobKey("place", scope(c.client), c.work ?? "", place, s.submitUrl)
+    : jobKey("queue", scope(c.client), c.work ?? "", s.submitUrl, s.body);
   const auth = { authorization: `Key ${c.key}` };
   const got = await paidCall({ jobs: c.jobs, key, kind: kindOf(s.noun),
     how: { by: "queue", kind: kindOf(s.noun), noun: s.noun ?? "film",

@@ -7,6 +7,7 @@
 import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
   from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
+import { placeNow } from "../../../tools/lib/paid-place.mjs";
 import { marked } from "../../../tools/lib/paid-mark.mjs";
 import {
   noPlan, errorWords, keyRefused, providerWords, notSent, unknownCharge,
@@ -21,8 +22,9 @@ export async function postAudio(c: CallContext, path: string, body: object):
 Promise<{ ok: true; bytes: Uint8Array; record?: string } | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
-  const key = c.jobs ? jobKey("eleven", scope(c.client), c.work ?? "",
-    path, body) : "";
+  const place = placeNow();
+  const key = !c.jobs ? "" : jobKey("eleven", scope(c.client), c.work ?? "",
+    path, place ?? body);
   const got = await paidCall({ jobs: c.jobs, key, kind: "sound",
     how: { by: "answer", kind: "sound" },
     look: async () => ({ state: "unknown" }),
