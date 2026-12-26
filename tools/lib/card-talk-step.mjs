@@ -36,9 +36,26 @@ const stuck = (t) => (t.state === 'confirmed' ? talkProblems([t])[0]
 
 const why = (t) => talkProblems([t])[0];
 
+/** Every talk the set's record files: the set's own and each rule read's. */
+export const talksOf = (rec) => [...rec?.talks ?? [],
+  ...Object.values(rec?.ruleReads ?? {}).flatMap((r) => r.talks ?? [])];
+
+/** `rec`, held where a rule read's talk still waits: a side that has not
+ * confirmed the manager's ruling keeps the set from being ready. */
+export function heldForRules(rec) {
+  const left = talksOf({ ruleReads: rec.ruleReads }).filter(why);
+  return left.length ? { ...rec, status: 'held', shown: [],
+    reasons: [...rec.reasons, ...talkProblems(left)] } : rec;
+}
+
 /** True where the set's record has a talk that still holds it. */
 export const talkWaits = (rec) => rec?.status === 'held'
-  && (rec.talks ?? []).some(why);
+  && talksOf(rec).some(why);
+
+/** True where `open` holds the talk's row: under its id or, for a rule
+ * read's talk, under the matter the reader files it (rule-filed.mjs). */
+const rowed = (open, id) => open.has(id) || open.has(
+  id.replace(/^rule-read:/, 'rule-read-').replace(/#\d+$/, ''));
 
 /** Why the set is held as filed, or undefined where the step may run: no
  * call and no write while each waiting talk's row is open. A release, by
@@ -46,8 +63,8 @@ export const talkWaits = (rec) => rec?.status === 'held'
 export function heldAsFiled(file, rec, job) {
   if (!talkWaits(rec) || !rec.rowFiled) return undefined;
   const open = new Set(openRows(file, job).map((r) => r.matter));
-  const waiting = rec.talks.filter(why);
-  return waiting.every((t) => open.has(t.id))
+  const waiting = talksOf(rec).filter(why);
+  return waiting.every((t) => rowed(open, t.id))
     ? `concept-cards held: ${talkProblems(waiting).join(' | ')}`
     : undefined;
 }
@@ -62,11 +79,12 @@ const word = (d) => async (t) => {
  * and whose row has since been released marked to be asked again. */
 export function reworkAgain(asked, before, file, job) {
   const open = new Set(openRows(file, job).map((r) => r.matter));
-  const card = `${job}/card-`;
-  for (const t of (before?.talks ?? []).filter((x) => stuck(x)
-    && x.id.startsWith(card) && !open.has(x.id))) {
-    const part = `rework:${t.id.slice(card.length)}`;
-    asked[part] = (asked[part] ?? 0) + 1;
+  // the set's own card talk, or the card's rule-read talk (`#n` if raised)
+  const own = new RegExp(`^(?:${job}/card-|rule-read:)([\\w-]+)`);
+  for (const t of talksOf(before).filter((x) => stuck(x)
+    && !rowed(open, x.id))) {
+    const id = own.exec(t.id)?.[1];
+    if (id) asked[`rework:${id}`] = (asked[`rework:${id}`] ?? 0) + 1;
   }
   return asked;
 }
@@ -104,7 +122,7 @@ export async function fileCardRows(file, rec, d) {
     if (e.name !== 'TalkHeld') throw e;
   }
   const open = new Set(openRows(file, d.job).map((r) => r.matter));
-  for (const t of (rec.talks ?? []).filter((x) => why(x) && !open.has(x.id))) {
+  for (const t of talksOf(rec).filter((x) => why(x) && !rowed(open, x.id))) {
     fileHeld(file, heldRow({ order: d.job, matter: t.id, seat: t.to,
       why: `concept-cards is held: ${why(t)}`,
       at: new Date().toISOString() }));

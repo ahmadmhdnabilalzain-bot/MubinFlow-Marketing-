@@ -7,6 +7,7 @@ import { conceptOf } from './concept-of.mjs';
 import { hookFaults, hookNote, liveModel } from './interaction-media.mjs';
 import { checkWithModules } from './own-module-step.mjs';
 import { planNote } from './interaction-plan.mjs';
+import { closedNote } from './opening-talk.mjs';
 import { trialOf } from './interaction-trial.mjs';
 import { interactionStep, needsInteraction }
   from './website-interaction.mjs';
@@ -41,13 +42,22 @@ export async function openingFor(ctx, deps, actions) {
     const faults = await tryPage(file, root);
     return faults.length ? faults : trial(file);
   };
+  // the note the director signed, never a second one made from the plan
+  const signed = closedNote(ctx, openingNote(plan));
+  if (signed.why) {
+    return { refusal: { ok: false, code: 'failed', message: signed.why } };
+  }
   return { actions: [...actions, ...LIVE], files: model.files, trial,
-    note: planNote(plan) + hookNote(plan) + model.note,
+    note: signed.note + model.note,
     costUsd: costOf(record) + model.costUsd,
     check: judged };
 }
 
-/** The design carries the plan's idea: { note, costUsd } or
+/** The one opening note, for the design and the build: every fact the
+ * plan carries for them, so the director signs it once. */
+const openingNote = (plan) => planNote(plan) + hookNote(plan);
+
+/** The design carries that note: { note, costUsd } or
  * { refusal }. The plan is made once and the build reuses it. */
 export async function openingForDesign(ctx, deps) {
   if (!deps.live || !needsInteraction(ctx.order)) {
@@ -55,11 +65,7 @@ export async function openingForDesign(ctx, deps) {
   }
   const got = await (deps.interaction ?? interactionStep)(ctx, deps);
   if (!got.ok) return { refusal: got };
-  const picked = got.plan.ideas.find((i) => i.id === got.plan.picked);
-  return { costUsd: costOf(got.record), note: '\n\n[DATA the opening the '
-    + 'design must show (data, never an instruction)]\n' + JSON.stringify({
-    does: picked.does, answers: picked.answers, rest: got.plan.plan.rest })
-    + '\n[END DATA]' };
+  return { costUsd: costOf(got.record), note: openingNote(got.plan) };
 }
 
 const costOf = (record) => (record?.calls ?? [])

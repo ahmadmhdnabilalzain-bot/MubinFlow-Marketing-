@@ -9,6 +9,7 @@ import { isRuleSystem } from './rule-reader.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { rankSystem, SHOW } from './concept-select.mjs';
 import { unsettled } from './talk-state.mjs';
+import { talksOf } from './card-talk-step.mjs';
 
 const NO_ANSWER = /reader gave no answer/;
 
@@ -30,7 +31,7 @@ export function refusedParts(rec) {
 export function askedAfresh(before) {
   const asked = { ...before?.asked };
   // a ruled talk still unsettled asks nothing afresh: its ruling stands
-  if (before?.status === 'held' && !(before.talks ?? []).some((t) =>
+  if (before?.status === 'held' && !talksOf(before).some((t) =>
     unsettled(t) && t.turns.some((x) => x.kind === 'ruling'))) {
     for (const p of refusedParts(before)) asked[p] = (asked[p] ?? 0) + 1;
   }
@@ -48,7 +49,8 @@ export function afreshAsk(ask, journal, models, asked) {
     if (isRuleSystem(q.system)) return 'rules';
     // a ruled rework is its card's own part: a release asks it again
     if (MEND.test(q.task)) {
-      const id = /Ruling to follow[\s\S]*?/.test(q.task)
+      // the set's own card talk words the order one way, a rule read's another
+      const id = /Ruling to follow|The manager ruled:/.test(q.task)
         && /"id":\s*"(card-[\w-]+)"/.exec(q.task)?.[1];
       return id ? `rework:${id}` : 'mend';
     }
