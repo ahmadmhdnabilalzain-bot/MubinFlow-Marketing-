@@ -32,4 +32,29 @@ describe("a worker's note at hand-over", () => {
       await s.run();
       expect(s.channel.sent).toHaveLength(1);
     });
+
+  it("is sent once when the run dies between sending and marking it",
+    async () => {
+      const w = await world("none-yet");
+      const s = scheduler(w, http);
+      const notes = [{ key: `${C}/social/o1/ready`, value: { client: C,
+        key: "social/o1/ready", kind: "stage", en: "Ready.",
+        ar: "جاهز." } }];
+      s.deps.records.list = async () => notes as never;
+      const put = s.deps.records.put;
+      let dies = true;
+      s.deps.records.put = async (c, k, v) => {
+        if (dies && c === "client-message-handed") {
+          dies = false;
+          throw new Error("died after sending");
+        }
+        return put(c, k, v);
+      };
+      await s.run();
+      await s.run();
+      await s.run();
+      expect(s.channel.sent).toHaveLength(1);
+      expect(await s.deps.records.get("client-message-handed",
+        `${C}/social/o1/ready`)).toBeDefined();
+    });
 });

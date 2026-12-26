@@ -179,3 +179,34 @@ describe("a seat's release", () => {
     expect(after.released + after.refused.length).toBe(1);
   });
 });
+
+describe("a publish that dies after the platform took it", () => {
+  it("is done once", async () => {
+    const h = await workerHost();
+    const a = await postAction(h, 1);
+    await release(h, 901, [a]);
+    const before = h.conn.actedCount();
+    const real = h.s.transaction.bind(h.s);
+    let dies = false, crashed = false;
+    const to = h.host.ports.connector;
+    const publish = to.publish.bind(to);
+    to.publish = async (...x: Parameters<typeof publish>) => {
+      const out = await publish(...x);
+      dies = true;
+      return out;
+    };
+    h.s.transaction = (async (c: string, f: never) => {
+      if (dies) {
+        dies = false;
+        crashed = true;
+        throw new Error("died after publishing");
+      }
+      return real(c, f);
+    }) as never;
+    await h.worker.runClient({ client: h.client }).catch(() => null);
+    h.host.test.clock.set("2026-12-09T09:00:00Z");
+    await h.worker.runClient({ client: h.client });
+    expect(h.conn.actedCount()).toBe(before + 1);
+    expect(crashed).toBe(true);
+  });
+});
