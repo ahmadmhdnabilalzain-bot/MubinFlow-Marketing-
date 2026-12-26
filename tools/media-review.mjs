@@ -26,6 +26,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // call (failed or not) is added to the job's usage.jsonl.
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
+import { writeAtomic } from './lib/atomic-write.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -254,7 +255,7 @@ export function writeReview(out, r, model, usd, sent = [], tail = '') {
   const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
     ?.toLowerCase() ?? null, points: pointsOf(r.text),
     findings: findingsOf(r.text) };
-  fs.writeFileSync(recordPath(out), `${JSON.stringify(record, null, 2)}\n`);
+  writeAtomic(recordPath(out), `${JSON.stringify(record, null, 2)}\n`);
   const text = reviewFile(r, model, usd, sent) + tail;
   fs.writeFileSync(out, text);
   return text;
