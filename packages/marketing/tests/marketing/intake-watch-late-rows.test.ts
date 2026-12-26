@@ -22,13 +22,18 @@ async function waiting() {
     turns: [turn("client", "Are you there?"), turn("agent", SAFE)] });
   if (!w.ok) throw new Error(w.message);
   let day = 5;
-  const say = { down: true, long: false };
+  const say = { down: true, long: false, no: false, ar: AR,
+    en: "Soon." };
+  let writes = 0;
   const ports: MarketingWatchAfter = {
-    watch: async () => ({ ok: true, lost: false, reason: "",
-      words: "This may be sent." }),
+    watch: async () => say.no
+      ? { ok: false, lost: false, reason: "no", words: "Not this." }
+      : { ok: true, lost: false, reason: "", words: "This may be sent." },
     write: async () => {
       if (say.down) throw new Error("the writer is down");
-      return { ar: AR, en: say.long ? "A".repeat(100_001) : "Soon." };
+      writes += 1;
+      return { ar: say.ar,
+        en: say.long ? "A".repeat(100_001) : say.en };
     } };
   const now = () => new Date(Date.parse(AT) + day * DAY).toISOString();
   const run = () => {
@@ -64,7 +69,8 @@ async function waiting() {
       "account-manager", { kind: "action", words,
         ...reply && { reply } })).toEqual({ ok: true });
   };
-  return { run, rows, faults, answerAll, say, got, open, answer };
+  return { run, rows, faults, answerAll, say, got, open, answer,
+    writes: () => writes };
 }
 
 describe("the rows of a waiting hand-over", () => {
@@ -134,4 +140,43 @@ describe("an answer on a late line's row", () => {
       expect(await x.got()).toEqual([]);
       expect(await x.open()).toEqual([]);
     });
+});
+
+describe("a late line with no words", () => {
+  it.each(["...", "<br>", "{}", "null", "{\"error\":\"x\"}", "N/A"])(
+    "%j is never sent, in either language", async (w) => {
+      for (const half of ["en", "ar"] as const) {
+        const x = await waiting();
+        x.say.down = false;
+        x.say[half] = w;
+        await x.run();
+        expect(await x.got()).toEqual([]);
+        expect(await x.open()).toHaveLength(1);
+      }
+    });
+});
+
+describe("a late line the checker refuses", () => {
+  it("is drafted twice, then held; words on the row start a new round",
+    async () => {
+      const x = await waiting();
+      x.say.down = false;
+      x.say.no = true;
+      for (let n = 0; n < 10; n += 1) await x.run();
+      expect(x.writes()).toBe(2);
+      expect(await x.open()).toHaveLength(1);
+      await x.answer("Say when it goes out.");
+      for (let n = 0; n < 10; n += 1) await x.run();
+      expect(x.writes()).toBe(4);
+      expect(await x.got()).toEqual([]);
+    });
+});
+
+describe("a writer that stays down", () => {
+  it("has one fault row over many days", async () => {
+    const x = await waiting();
+    for (let n = 0; n < 6; n += 1) await x.run();
+    expect((await x.rows()).filter((a) => a.subject.includes("fault")))
+      .toHaveLength(1);
+  });
 });

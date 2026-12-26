@@ -16,6 +16,7 @@ import { marketingWatchInput } from "./intake-chat-watch";
 import { marketingWatchLang } from "./intake-watch-lang";
 import {
   marketingSupportPassedBy, marketingSupportSay,
+  marketingSupportBlank,
 } from "./support-words";
 import { marketingSupportLine } from "./support-asked";
 import { marketingHeldAlarm } from "./talks-held";
@@ -96,9 +97,12 @@ async function mended(env: Env, client: string, name: string,
 }
 
 /** One asking that sent nothing; `drop` where the line was not passed. */
-async function tried(env: Env, c: Chat, drop: boolean, faulted = false) {
+async function tried(env: Env, c: Chat, drop: boolean, faulted = false,
+  refusedNow = false) {
   const road = c.st.safeRoad!;
+  const noes = (road.late?.noes ?? 0) + (refusedNow ? 1 : 0);
   const late = { tries: [...road.late?.tries ?? [], env.now()],
+    ...(noes ? { noes } : {}),
     ...(drop || !road.late?.draft ? {} : { draft: road.late.draft }),
     ...(faulted ? { faulted: true as const } : {}) };
   const w = await put(env, c, { ...road, late });
@@ -116,18 +120,18 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
       refused: [] });
     draft = w ? { en: marketingSupportLine(w.en),
       ar: marketingSupportLine(w.ar) } : undefined;
-    if (!draft?.en || !draft.ar) {
+    if (!draft || marketingSupportBlank(draft)) {
       await tried(env, c, true);
       return false;
     }
     const road = c.st.safeRoad!;
     const kept = await put(env, c, { ...road,
-      late: { tries: road.late?.tries ?? [], draft } });
+      late: { ...road.late, tries: road.late?.tries ?? [], draft } });
     if (!kept.ok) await refused(env, c, name, kept);
   }
   const v = await ports.watch(input(marketingSupportSay(draft)));
   if (!v.ok || v.lost || !marketingSpoken(v.words)) {
-    await tried(env, c, true);
+    await tried(env, c, true, false, !v.ok);
     return false;
   }
   const passed = marketingSupportPassedBy(draft, lang, PASSER);
@@ -157,6 +161,17 @@ export async function marketingWatchLate(env: Env,
       else out.failed += 1;
       continue;
     }
+    // two refused drafts hold it until words on its row open a round
+    const late = st.safeRoad!.late;
+    if ((late?.noes ?? 0) >= 2) {
+      const since = late!.tries.at(-1)!;
+      if (!(await rowsOf(env, client, name)).some((x) =>
+        x.record.noted?.some((n) => n.at > since))) continue;
+      const { noes: _noes, ...rest } = late!;
+      const opened = await put(env, c,
+        { ...st.safeRoad!, late: rest });
+      if (!opened.ok) { out.failed += 1; continue; }
+    }
     const told = await row(env, client, name, name,
       "a chat handed to a person still waits");
     try {
@@ -171,8 +186,7 @@ export async function marketingWatchLate(env: Env,
       if (c.st.safeRoad?.late?.stuck) continue;
       // one failed pass is waited out; the second in a row is told
       if (c.st.safeRoad?.late?.faulted) {
-        await row(env, client, `${name} fault ${env.now().slice(0, 10)}`,
-          name, `the line failed twice running: ${String(e)}`);
+        await row(env, client, `${name} fault`, name, `the line failed twice running: ${String(e)}`);
       }
       await tried(env, c, false, true);
     }
