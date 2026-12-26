@@ -14,10 +14,9 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
-import { best, bought, declare, fitting, heldOf, keptSeat, mayBuy,
+import { best, bought, declare, fitting, gated, heldOf, keptSeat, mayBuy,
   noSpentRow, owed, paidOf, print, REFUSED_TOO, refusedToo, refusedWork,
-  releases,
-  spentRow } from './paid-pictures.mjs';
+  refuseGate, releases, spentRow } from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { doorSeats, takable } from './talk-seats.mjs';
 import { writerModel } from './card-prompt-write.mjs';
@@ -76,13 +75,17 @@ async function written(card, k, d, fix, no) {
  * its prompt no picture is bought. Under a ruling, or as a release's take,
  * the writer is given the refused work. */
 async function attempt(card, k, d, paid, fix, forced) {
-  if (!mayBuy(paid, k.drawn, [k.talks])) return null;
+  const no = gated(paid, k.drawn, [k.talks]);
+  // with a picture to show, the talk goes on without a further one
+  if (no && !fitting(paid, k.drawn).some((p) => p.file)) throw stop(no);
+  if (no || !mayBuy(paid, k.drawn, [k.talks])) return null;
   const last = (paid.verdict || forced)
     && fitting(paid, k.drawn).filter((p) => p.file).at(-1);
   const w = await written(card, k, d, fix, last && refusedWork(paid, last));
   const faults = w.faults ?? recordFaults(w.record, w.prompt);
   if (faults.length) {
     k.writer.drop();
+    refuseGate(paid, k.drawn, faults);
     throw stop(faults);
   }
   fs.writeFileSync(recordPath(k.dir), `${JSON.stringify(w.record,
@@ -222,11 +225,14 @@ async function told(card, k, d, row) {
     noSpentRow(at);
     return row;
   }
-  const spent = k.paid && (!mayBuy(k.paid, k.drawn, [k.talks])
+  const gate = k.paid && k.paid.gate?.drawn === k.drawn;
+  const spent = k.paid && (gate || !mayBuy(k.paid, k.drawn, [k.talks])
     || (k.paid.verdict && !owed(k.paid, [k.talks])));
   if (row.outcome === 'held' && spent) {
     spentRow({ ...at, ledger: k.paid.file, why: `the preview of card ${
-      card.id} is held, no paid picture is left: ${row.reasons.join('; ')}` });
+      card.id} is held, ${gate
+  ? 'its prompt was refused twice and a release writes it once more'
+  : 'no paid picture is left'}: ${row.reasons.join('; ')}` });
   }
   return row;
 }

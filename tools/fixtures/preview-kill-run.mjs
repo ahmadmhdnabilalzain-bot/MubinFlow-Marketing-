@@ -11,7 +11,7 @@ const append = fs.appendFileSync;
 export const called = (what) => append(log, `${what}\n`);
 let writes = 0;
 for (const name of ['writeFileSync', 'renameSync', 'copyFileSync',
-  'appendFileSync']) {
+  'appendFileSync', 'mkdirSync', 'rmSync', 'unlinkSync']) {
   const real = fs[name];
   fs[name] = (...a) => {
     const to = String(name === 'renameSync' || name === 'copyFileSync'

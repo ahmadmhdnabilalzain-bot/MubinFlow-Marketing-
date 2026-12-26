@@ -75,6 +75,23 @@ const counted = (paid, drawn) => paid.pictures.filter((p) =>
 export const owed = (paid, talkFiles) => granted(paid, talkFiles)
   - (paid.base ?? 0) > (paid.taken ?? 0);
 
+/** A prompt the gate refused twice: the piece is not written again. */
+export function refuseGate(paid, drawn, why) {
+  paid.gate = { drawn, why };
+  paid.save();
+}
+
+/** The faults that still hold such a piece; a person's release is spent
+ * on writing it once more. */
+export function gated(paid, drawn, talkFiles) {
+  if (paid.gate?.drawn !== drawn) return undefined;
+  if (!owed(paid, talkFiles)) return paid.gate.why;
+  delete paid.gate;
+  paid.taken = (paid.taken ?? 0) + 1;
+  paid.save();
+  return undefined;
+}
+
 export const mayBuy = (paid, drawn, talkFiles) => counted(paid, drawn)
   .length < TRIES || owed(paid, talkFiles);
 

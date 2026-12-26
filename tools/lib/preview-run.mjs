@@ -36,8 +36,8 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
   from './preview-row.mjs';
 
 export { DETAIL, fixOf, plainOf, scoreOf };
-import { bought, declare, keptSeat, mayBuy, noSpentRow, owed, paidOf,
-  refusedToo, refusedWork, releases,
+import { bought, declare, gated, keptSeat, mayBuy, noSpentRow, owed,
+  paidOf, refusedToo, refusedWork, refuseGate, releases,
   TRIES } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { takable } from './talk-seats.mjs';
@@ -191,6 +191,7 @@ async function make(c, i, d, k) {
   filePrompts(k);
   if (w.faults) {
     k.writer.drop();
+    refuseGate(k.paid, k.drawn, w.faults);
     return { kind: 'gate', plain: w.faults };
   }
   const img = await bought(k.paid, { drawn: k.drawn, prompt: w.prompt,
@@ -258,7 +259,11 @@ export async function refsOf(i, d, found) {
 async function rounds(c, i, d, k) {
   for (;;) {
     const had = mine(k).filter((p) => p.file)[k.round];
-    if (!had && !mayBuy(k.paid, k.drawn, k.talks())) break;
+    if (!had) {
+      const no = gated(k.paid, k.drawn, k.talks());
+      if (no) k.reasons = [...k.reasons ?? [], ...no];
+      if (no || !mayBuy(k.paid, k.drawn, k.talks())) break;
+    }
     k.round += 1;
     const r = await oneRound(c, i, d, k);
     if (r.kind === 'pass') return keptRow(c, i, k, { passed: true });

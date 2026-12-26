@@ -55,6 +55,9 @@ async function killedAt(kind, story, nth, whole) {
   const at = `write ${nth}: ${JSON.stringify(calls)} against ${
     JSON.stringify(whole.calls)}; ${JSON.stringify(out(dir))}`;
   assert.ok((calls.image ?? 0) <= 2, at);
+  // settled, or held with its row: never stopped on the same failure
+  assert.doesNotMatch(out(dir).reasons.join(' '),
+    /is not a function|Cannot |undefined|half written/, at);
   for (const k of ['writer', 'judge', 'talk']) {
     assert.ok((calls[k] ?? 0) <= (whole.calls[k] ?? 0) + 2, at);
   }

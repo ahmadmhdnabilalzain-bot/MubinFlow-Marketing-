@@ -25,12 +25,14 @@ export const spentAt = (c, i, k) => ({ job: i.job, dir: k.dir,
 
 /** Held with no make left to buy: the Account Manager's one row. */
 export function told(c, i, k, reasons) {
-  if (!k.ruled && mayBuy(k.paid, k.drawn, k.talks())) return;
+  const gate = k.paid.gate?.drawn === k.drawn;
+  if (!k.ruled && !gate && mayBuy(k.paid, k.drawn, k.talks())) return;
   if (k.paid.pictures.some((p) => p.released)
     && !reasons.includes(REFUSED_TOO)) reasons.push(REFUSED_TOO);
   spentRow({ ...spentAt(c, i, k), ledger: k.paid.file,
-    why: `the preview of concept ${c.id} is held, no paid picture is left: ${
-      reasons.join('; ')}` });
+    why: `the preview of concept ${c.id} is held, ${gate
+      ? 'its prompt was refused twice and a release writes it once more'
+      : 'no paid picture is left'}: ${reasons.join('; ')}` });
 }
 
 /** The row of a concept passed before, where nothing it was made from or
