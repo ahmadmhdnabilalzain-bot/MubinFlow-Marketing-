@@ -15,6 +15,17 @@ export const pageDiffers = (o: Order, session: string) => {
   return made !== undefined && made !== pageKey(o);
 };
 
+/** Money taken for an order, paid or held: what it bought (service,
+ * tier, package, sum) never changes again. A package not yet named may
+ * be named once. */
+export function changesBought(was: Order, to: Order): boolean {
+  if (was.state !== "paid" && !was.held) return false;
+  const bought = (o: Order) => JSON.stringify([pageKey({ ...o,
+    package: was.package === undefined ? undefined : o.package }),
+  o.grossFils, o.creditFils]);
+  return bought(was) !== bought(to);
+}
+
 export type Owed = { code: string; message: string; missing?: string[] };
 
 const PAID = "We have your payment.";

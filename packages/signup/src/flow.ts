@@ -22,6 +22,7 @@ import { changedOrder, releaseCredit, replaceOrder, unclaim }
 import { marketingPayAsk } from "./pay-ask";
 import { pageKey } from "./held";
 import { closePages } from "./close-page";
+import { stampPackage } from "./package";
 import {
   dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
 } from "./period";
@@ -342,6 +343,8 @@ export function createFlow(d: FlowDeps) {
      * of that service is closed, or the change is not taken. */
     closePage: (client: string, service?: string) =>
       closePages(d, client, service),
+    stampPackage: (client: string, id: string, pkg: 1 | 2) =>
+      stampPackage(d, client, id, pkg),
     /** Whether the order may be paid now, or the code that says it
      * waits (LEDGER 4re): used by the page before it shows a button. */
     async payState(client: string, id: string):

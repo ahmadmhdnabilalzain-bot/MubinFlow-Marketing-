@@ -78,11 +78,13 @@ export async function ordersOf(seat: Seat): Promise<string[]> {
     .map((o) => o.id) : [];
 }
 
-/** Keeps the package on the order; a failure never undoes the form, and
- * a later submit stamps it again (the stamp is the same each time). */
+/** Keeps the package on the order, or says why it may not. A fault
+ * never undoes the form: a later submit stamps it again. */
 async function stamp(client: string, order: string, pkg: 1 | 2) {
-  try { await (await signupWorld()).stampPackage(client, order, pkg); }
-  catch { /* the form stays filed */ }
+  try {
+    const r = await (await signupWorld()).stampPackage(client, order, pkg);
+    return r.ok ? undefined : r;
+  } catch { return undefined; }
 }
 
 /** Files the form of one of the seat's own orders, once. Refusals
@@ -97,9 +99,14 @@ Promise<Result<Filed> & { field?: string; studyWaits?: true }> {
   const f = await form();
   const r = f.socialFormRecords(o.value.kit.prod);
   if (!r) return no("not-connected", "the form cannot be kept yet");
-  const open = o.value.paid ? undefined
-    : await closeOpenPage(o.value.client, SOCIAL_SERVICE);
-  if (open) return no(open.code, open.message);
+  // a form that will not be taken changes nothing: no page, no package
+  const c = f.checkSocialForm(input);
+  if (c.ok && !await f.readSocialForm(r, o.value.client, order)) {
+    const refused = await stamp(o.value.client, order, c.form.package)
+      ?? (o.value.paid ? undefined
+        : await closeOpenPage(o.value.client, SOCIAL_SERVICE));
+    if (refused) return no(refused.code, refused.message);
+  }
   const w = await f.writeSocialForm(r, o.value.client, order, input);
   // the form is once-only: a queue that refused the study at the first
   // filing is asked again here (the unit's key keeps it to one)
@@ -110,8 +117,6 @@ Promise<Result<Filed> & { field?: string; studyWaits?: true }> {
   }
   if (!w.ok) return { ...no(w.code, w.message),
     ...(w.field ? { field: w.field } : {}) };
-  // the package names the order's price at checkout and at renewal (4vf)
-  await stamp(o.value.client, order, w.form.package);
   // the study spends page reads and model calls: not before payment
   // (the host queues it itself when the payment arrives)
   if (!o.value.paid) return { ...yes(w.form), studyWaits: true };
