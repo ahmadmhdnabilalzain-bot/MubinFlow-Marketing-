@@ -1,9 +1,7 @@
 // The client's approval and release of a document, through the status
 // machine. The engine judges every move; this applies its answer.
 import { marketingPeriodAt } from "./period-at";
-import {
-  marketingNameOnPlan, marketingUnpaidPlan,
-} from "./queue-paid-plan";
+import { marketingUnpaidPlan } from "./queue-paid-plan";
 import type {
   MarketingSigner, MarketingStandingRelease, MarketingVisualEvidence,
 } from "@payroll/contract";
@@ -119,7 +117,6 @@ export async function marketingReleaseDocument(
     out = await applied(s, a, (d) =>
       [releaseMove(a, d.level, d.records, true)]);
   }
-  if (out.ok) await marketingNameOnPlan(s, a);
   return out;
 }
 
