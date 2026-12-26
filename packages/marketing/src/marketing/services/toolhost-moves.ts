@@ -77,7 +77,7 @@ export async function marketingFindDoc(ops: MarketingStoreOps,
   const l = await ops.list(client, "document", (d) =>
     d.envelope.artifact === ref.artifact
     && d.envelope.version === ref.version);
-  return l.ok ? marketingPickDoc(l.records, at) : null;
+  return l.ok ? marketingPickDoc(l.records, at, true) : null;
 }
 
 // The host names the refusal of a sign-off the Arabic editor has not

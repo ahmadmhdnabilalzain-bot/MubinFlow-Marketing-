@@ -12,15 +12,27 @@ export type MarketingDocAt = { artifact: string;
 
 type Row = { record: MarketingStoredDocument };
 
-function ofOrder<T extends Row>(rows: readonly T[], job?: string): T[] {
+const oneDocument = ({ record: d }: Row) => `${d.key} ${d.period}`;
+
+// A run with no order never guesses an order's document: it has the one
+// it names exactly, or a document that began under no order.
+function noOrder<T extends Row>(rows: readonly T[], named: boolean): T[] {
+  if (named && rows.length === 1) return [...rows];
+  const free = new Set(rows.filter((r) => r.record.jobNumber === undefined)
+    .map(oneDocument));
+  return rows.filter((r) => free.has(oneDocument(r)));
+}
+
+function ofOrder<T extends Row>(rows: readonly T[], named: boolean,
+  job?: string): T[] {
   const at = (j?: string) => rows.filter((r) => r.record.jobNumber === j);
-  if (job === undefined) return [...rows];
+  if (job === undefined) return noOrder(rows, named);
   const own = at(job);
   return own.length > 0 ? own : at(undefined);
 }
 
 export function marketingPickDoc<T extends Row>(rows: readonly T[],
-  at: MarketingDocAt): T | null {
+  at: MarketingDocAt, named = false): T | null {
   const rank = ({ record: d }: T) => {
     const keyed = d.envelope.artifact === at.artifact
       || at.key !== undefined;
@@ -34,7 +46,7 @@ export function marketingPickDoc<T extends Row>(rows: readonly T[],
       || d.period === at.period
       || (cadence !== "monthly" && cadence !== "weekly");
   };
-  return ofOrder(rows, at.jobNumber).filter(ofMonth).sort((a, b) =>
+  return ofOrder(rows, named, at.jobNumber).filter(ofMonth).sort((a, b) =>
     rank(b) - rank(a)
     || (b.record.period ?? "").localeCompare(a.record.period ?? "")
     || b.record.envelope.version - a.record.envelope.version)[0] ?? null;

@@ -2,6 +2,8 @@
 // then the highest version. A January task reading "latest" never gets
 // December's higher version.
 import { describe, expect, it } from "vitest";
+import { marketingPickDoc }
+  from "../../../src/marketing/services/doc-pick";
 import { marketingFindDoc }
   from "../../../src/marketing/services/toolhost-moves";
 import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
@@ -34,6 +36,9 @@ async function read(period: string, version?: number) {
     talks: l.ok ? l.records.map((x) => x.record) : [] };
 }
 
+const list = async (store: never) => (await (store as {
+  list(): Promise<{ records: never[] }> }).list()).records;
+
 describe("one finder for every reader", () => {
   it.each([[NEXT, 1], [PERIOD, 3]])(
     "a task of %s reading the latest gets version %i", async (p, v) => {
@@ -54,4 +59,14 @@ describe("never a neighbour's month", () => {
   it("gives a January step no December plan", async () => {
     expect(await find([[PERIOD, undefined]], { period: NEXT })).toBeNull();
   });
+  it("never guesses an order's document for a run with no order",
+    async () => {
+      const docs = rows([[NEXT, "C-0001-J001"]]);
+      expect(marketingPickDoc(await list(docs), { artifact: DOC,
+        period: NEXT })).toBeNull();
+      expect(await find([[NEXT, "C-0001-J001"]], { period: NEXT }))
+        .not.toBeNull();
+      expect(await find([[NEXT, "C-0001-J001"], [NEXT, "C-0001-J002"]],
+        { period: NEXT })).toBeNull();
+    });
 });

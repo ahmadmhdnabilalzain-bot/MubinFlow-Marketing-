@@ -48,7 +48,7 @@ async function editorMayRead(env: MarketingToolEnv,
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === s.artifact
     && d.envelope.version === s.version);
-  const from = l.ok ? marketingPickDoc(l.records, marketingRunAt(run))
+  const from = l.ok ? marketingPickDoc(l.records, marketingRunAt(run), true)
     ?.record.envelope.builtFrom : undefined;
   return row !== undefined && (from ?? []).some((b) => b.artifact
     === i.artifact) && row.reviewers.some((r) => mayRead(r, i.artifact))
@@ -108,7 +108,8 @@ export async function marketingToolRead(env: MarketingToolEnv,
     && (version === undefined || d.envelope.version === version));
   if (!l.ok) return marketingToolNo("store-failed", l.message);
   const top = marketingPickDoc(l.records,
-    { ...marketingRunAt(run), period: run.task.period })?.record;
+    { ...marketingRunAt(run), period: run.task.period },
+    version !== undefined)?.record;
   if (!top) {
     return marketingToolNo("no-such-document", l.records.length === 0
       ? "none stored" : `no ${i.artifact} for ${run.task.period} on file: `
