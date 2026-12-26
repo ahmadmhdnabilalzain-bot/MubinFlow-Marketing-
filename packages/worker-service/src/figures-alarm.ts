@@ -16,10 +16,11 @@ import { createOnce, upsert } from "./figures-store";
  * pair does nothing. Says whether it was raised now. */
 export async function raiseAlarm(d: FigureDeps, client: string,
   kind: MarketingAlarmKind, subject: string, figures: string,
-  what: string, jobNumber?: string): Promise<boolean> {
+  what: string, jobNumber?: string, piece?: string): Promise<boolean> {
   const at = await d.now();
   return createOnce(d.store, client, "alarm", { client, kind, subject,
     ...(jobNumber === undefined ? {} : { jobNumber }),
+    ...(piece === undefined ? {} : { piece }),
     raisedAt: at, answerBy: marketingAnswerBy(at),
     figures: figures,
     clientWords: marketingAlarmWords(kind, what),

@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { marketingTalkOpen } from "@payroll/engine/marketing";
 import {
   marketingAboutNote, marketingMemoryChannel, marketingSendQueued,
-  marketingTalkShut,
+  marketingTalkHold, marketingTalkShut,
 } from "../../../src/marketing";
 import { fx, rig, uid } from "./kit";
 import {
@@ -138,5 +138,21 @@ describe("a piece's mail", () => {
       .toBeNull();
     expect(await marketingTalkShut(store, r.client, about(JOB)))
       .not.toBeNull();
+  });
+});
+
+describe("an order road's delivery", () => {
+  it("waits on a talk that names a job of the order", async () => {
+    const r = await rig();
+    const store = r.host.ports.store;
+    const made = await store.create(r.client, "job", { client: r.client,
+      number: JOB, n: 1, kind: "website", title: "Order", order: "o1",
+      openedBy: { kind: "system", id: "test" }, openedAt: AT });
+    expect(made.ok, JSON.stringify(made)).toBe(true);
+    await talk(store, r.client, { jobNumber: JOB });
+    const held = (order: string) =>
+      marketingTalkHold(store, r.client, undefined, order);
+    expect(await held("o1")).toContain("talk-m");
+    expect(await held("o2")).toBeNull();
   });
 });

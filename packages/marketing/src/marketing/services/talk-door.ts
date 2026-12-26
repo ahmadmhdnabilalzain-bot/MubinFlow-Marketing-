@@ -32,12 +32,16 @@ export type MarketingOrderRef = { jobs?: Ids; orders?: Ids;
 /** What is about to go on or out. */
 export type MarketingAbout = {
   order: MarketingOrderRef;
-  /** The documents of the one piece it is; null: not about one piece. */
+  /** What names the one piece it is (its documents, a post, a comment);
+   * null: not about one piece. */
   piece: readonly string[] | null;
   /** Documents that govern it: a talk on one holds it. */
   governedBy?: readonly string[] | undefined;
   /** It hands something to the client. */
   delivery?: true;
+  /** Only a talk about this very piece holds it: an answer in a live
+   * chat. */
+  only?: true;
 };
 
 /** The plan documents every ad action rests on. */
@@ -48,7 +52,7 @@ export const MARKETING_TALK_OPEN = "talk-open";
 const UNREAD = "the talks could not be read, so nothing goes";
 
 type Reads = Pick<MarketingStoreOps, "list">;
-type Built = Pick<MarketingPost, "builtFrom">;
+type Built = Pick<MarketingPost, "builtFrom" | "id">;
 const some = (all: readonly (string | undefined)[] | undefined) =>
   new Set((all ?? []).filter((x): x is string => x !== undefined));
 
@@ -84,13 +88,14 @@ async function meant(ops: Reads, client: string, of: MarketingOrderRef):
 /** Whether talk `t` holds `a`: the only matching there is. */
 function holds(t: MarketingTalk, a: MarketingAbout,
   m: Meant | typeof MARKETING_ORDER_UNKNOWN): boolean {
-  const refs = [...t.ref ? [t.ref] : [], ...t.refs ?? []]
-    .map((r) => r.artifact);
+  const refs = [...[...t.ref ? [t.ref] : [], ...t.refs ?? []]
+    .map((r) => r.artifact), ...t.piece ? [t.piece] : []];
   // an order road keeps its order's id as the talk's job number
   const named = [t.jobNumber, t.order]
     .filter((x): x is string => x !== undefined);
   const governed = refs.some((r) => a.governedBy?.includes(r) === true);
   const itsPiece = refs.some((r) => a.piece?.includes(r) === true);
+  if (a.only) return itsPiece;
   if (named.length === 0) {
     return a.delivery === true || governed || itsPiece;
   }
@@ -132,7 +137,7 @@ export async function marketingAboutPost(ops: Reads, client: string,
     post.builtFrom.some((r) => r.artifact === d.envelope.artifact
       && r.version === d.envelope.version));
   const found = docs.ok ? docs.records.map((r) => r.record) : [];
-  return { piece: post.builtFrom.map((r) => r.artifact),
+  return { piece: [...post.builtFrom.map((r) => r.artifact), post.id],
     order: { jobs: found.map((d) => d.jobNumber),
       periods: found.filter((d) => !d.jobNumber).map((d) => d.period) } };
 }
@@ -160,15 +165,19 @@ export async function marketingAboutAction(ops: Reads
 export const MARKETING_LIVE_CHAT: readonly string[] =
   ["support-reply", "support-received"];
 
-/** What only stops or takes back, and the answers to comments, a live
- * chat: they go while a talk is open. */
-const AT_ONCE = ["pause", "removePost", "reply", "moderate"];
+/** What only stops or takes back goes while a talk is open. */
+const AT_ONCE = ["pause", "removePost"];
 
 /** What the worker's operation would put out; null: it goes at once. */
 export async function marketingAboutOperation(ops: Reads
   & Pick<MarketingStoreOps, "get">, a: MarketingAction,
   p: MarketingWorkerPayload): Promise<MarketingAbout | null> {
   if (AT_ONCE.includes(p.op)) return null;
+  // an answer in a live chat waits only on a talk about that very one
+  if (p.op === "reply" || p.op === "moderate") {
+    return { order: MARKETING_ORDER_UNKNOWN, only: true,
+      piece: [p.op === "reply" ? p.conversationId : p.commentId] };
+  }
   if (p.op === "publish" || p.op === "boost") {
     const about = await marketingAboutPost(ops, a.client, p.post);
     return p.op === "boost"
