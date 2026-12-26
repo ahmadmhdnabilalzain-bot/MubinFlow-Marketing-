@@ -5,7 +5,7 @@ import { marketingPeriodOf } from "@payroll/contract";
 import {
   marketingMoneyToFils,
 } from "@payroll/engine/marketing";
-import { marketingRecordPlanPayment } from "@payroll/marketing";
+import { marketingRecordPlanPayment } from "@payroll/marketing/marketing";
 import type { Decisions } from "./decisions";
 import type { Pilot } from "./host";
 

@@ -1,4 +1,5 @@
-// LEDGER 5dp/5dr: a top-up may only add money for a service whose list is full and confirmed.
+// LEDGER 5dp/5dr: a top-up may only add money for a service whose
+// list is full and confirmed.
 import { describe, expect, it, vi } from "vitest";
 import { giveList } from "./list-kit";
 import { rig, uid } from "./kit";

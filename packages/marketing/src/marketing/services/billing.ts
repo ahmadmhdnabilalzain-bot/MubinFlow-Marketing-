@@ -146,7 +146,12 @@ async function ask(e: Env, i: TopIn, w: Who) {
     return marketingBillingRefuse("bad-input", "the top-up is not whole");
   }
   const made = await e.ports.store.create(i.client, "top-up", rec.data);
-  if (!made.ok) return marketingBillingRefuse("store-failed", made.message);
+  if (!made.ok) {
+    // the same top-up asked at the same instant: the first one stands
+    const first = await e.ports.store.get(i.client, "top-up", i.id);
+    if (first.ok) return first;
+    return marketingBillingRefuse("store-failed", made.message);
+  }
   return marketingOk({ record: rec.data, version: made.version });
 }
 

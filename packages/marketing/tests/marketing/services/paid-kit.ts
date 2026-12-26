@@ -43,6 +43,14 @@ export const topUpInput = (r: { owner: string; client: string },
 
 /** Money already taken for the period, as the store holds it. */
 export async function chargeOnFile(r: Rig, amount: string) {
+  const asked = await r.host.ports.store.create(r.client, "top-up", {
+    id: "00000000-0000-4000-8000-000000000006", client: r.client,
+    period: PERIOD, amount, reason: "More",
+    requestedBy: { userId: "u-owner-1", name: "Sam Owner",
+      role: "client-owner" },
+    charge: "00000000-0000-4000-8000-0000000000c1",
+    requestedAt: "2026-12-01T09:00:00.000Z" } as never);
+  if (!asked.ok) throw new Error(asked.message);
   const made = await r.host.ports.store.create(r.client, "charge", {
     id: "00000000-0000-4000-8000-0000000000c1", client: r.client,
     providerRef: "ch_on_file", amount, state: "succeeded",
@@ -59,10 +67,9 @@ export async function paidPlan(r: Rig) {
   const store = r.host.ports.store as any;
   const at = "2026-12-01T09:00:00.000Z";
   const event = { id: "evt_paid_1", amountFils: 150_000 };
-  const terms = await store.list(r.client, "terms");
-  if (terms.records.length === 0) {
-    throw new Error("the seeded client holds no terms");
-  }
+  await store.create(r.client, "terms", { client: r.client, at,
+    by: { userId: "u-owner-1", name: "Sam Owner", role: "client-owner" },
+    termsVersion: "t1", wordingHash: "a".repeat(64) });
   const paid = await store.create(r.client, "signup-payment", { id:
     event.id, client: r.client, order, kind: "paid",
     amountFils: event.amountFils, at });

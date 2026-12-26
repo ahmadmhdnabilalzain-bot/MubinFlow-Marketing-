@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { rig, uid } from "./kit";
 import { topUpInput } from "./paid-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const card = async (r: any, ref: string) => ((await r.host.ports.payments
   .saveCard(r.client, { providerRef: ref })) as any).cardRef as string;
@@ -116,7 +120,8 @@ describe("the age of a claim", () => {
     const r = await rig();
     const { marketingBilling } = await import("../../../src/marketing");
     r.billing = marketingBilling(r.ports, r.host.capabilities.billing,
-      r.settings, { claimMinutes: 1 }) as any;
+      r.settings, { claimMinutes: 1,
+      dryOrders: true }) as any;
     const brk = breakStore(r, 2);
     r.host.test.payments.script(["fail"]);
     await r.billing.topUp(topUpInput(r, await card(r, "pm_demo_a1")));

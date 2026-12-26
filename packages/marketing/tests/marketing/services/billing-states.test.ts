@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { rig, uid } from "./kit";
 import { topUpInput } from "./paid-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const send = (r: any, ev: any) => {
   const { type, ...rest } = ev;

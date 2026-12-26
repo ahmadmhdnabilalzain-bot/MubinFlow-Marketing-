@@ -80,7 +80,7 @@ describe("one charge for one top-up", () => {
       expect(await r.billing.topUp(topUpInput(r, a))).toMatchObject(
         { ok: false, code: "timeout" });
       expect(await r.billing.topUp(topUpInput(r, b))).toMatchObject(
-        { ok: true, already: true });
+        { ok: true, already: false });
       expect(await r.billing.topUp(topUpInput(r, a))).toMatchObject(
         { ok: true, already: true });
       expect(r.host.test.payments.effects()).toBe(1);

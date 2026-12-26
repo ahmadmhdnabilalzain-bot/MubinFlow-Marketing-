@@ -1,7 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { rig, uid } from "./kit";
 import { paidOrder, topUpInput } from "./paid-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 export async function paid(more: object = {}) {
   const r = await rig(more);
@@ -22,7 +26,7 @@ describe("billing: no refund, no credit (LEDGER 4no)", () => {
   it("records a provider's own reversal as a notice, not an act",
     async () => {
       const { r, charge } = await paid();
-      r.host.test.payments.providerReverses(charge.providerRef, "100.00");
+      r.host.test.payments.providerReverses(charge.providerRef, "10.00");
       const payload = JSON.stringify({ id: "evt_rev", kind: "charge.refunded",
         providerRef: charge.providerRef, at: "2026-12-06T09:00:00Z" });
       const a: any = await r.billing.event({ payload,

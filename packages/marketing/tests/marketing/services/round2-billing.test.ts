@@ -1,8 +1,12 @@
 // A charge claim carries what it is for, so whoever settles the charge
 // records it.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { rig } from "./kit";
 import { topUpInput } from "./paid-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 type Rig = Awaited<ReturnType<typeof rig>>;
 

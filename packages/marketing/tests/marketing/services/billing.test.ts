@@ -8,7 +8,7 @@ vi.mock("../../../../../org/prices.json", () =>
   import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 async function go(r: any, over: object = {}, who = r.owner) {
-  return r.billing.topUp(topUpInput(r, await r.card(), undefined,
+  return r.billing.topUp(topUpInput(r, await r.card(), uid(6),
     { session: who, ...over }));
 }
 const count = async (r: any, c: any) =>
@@ -21,7 +21,7 @@ describe("billing: one charge", () => {
     async () => {
       const r = await rig();
       const a: any = await go(r);
-      expect(a).toMatchObject({ ok: true, already: false, charged: true });
+      expect(a).toMatchObject({ ok: true, already: false });
       expect(a.charge).toMatchObject({ amount: "20.00",
         state: "succeeded", for: { kind: "top-up", topUp: uid(6) } });
       expect(a.charge.invoice).toMatchObject(

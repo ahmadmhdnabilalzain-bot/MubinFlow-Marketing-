@@ -1,11 +1,15 @@
 // Audit of the money paths of the scope: a top-up paid at a later
 // attempt holds that charge.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   marketingBilling,
 } from "../../../src/marketing";
 import { rig } from "./kit";
 import { topUpInput } from "./paid-kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 describe("a top-up whose first charge failed after it was pending", () => {
   it("holds the charge of the next attempt once paid", async () => {
@@ -18,7 +22,7 @@ describe("a top-up whose first charge failed after it was pending", () => {
           ? { ...x, charge: { ...x.charge, state: "failed" } } : x;
       } };
     const billing = marketingBilling({ ...r.ports, payments },
-      r.host.capabilities.billing, r.settings);
+      r.host.capabilities.billing, r.settings, { dryOrders: true });
     const input = topUpInput(r, await r.card());
     r.say.charge = { state: "pending" };
     expect(await billing.topUp(input))

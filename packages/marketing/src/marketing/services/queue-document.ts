@@ -1,12 +1,15 @@
 // The client's approval and release of a document, through the status
 // machine. The engine judges every move; this applies its answer.
 import { marketingPeriodAt } from "./period-at";
+import {
+  marketingNameOnPlan, marketingUnpaidPlan,
+} from "./queue-paid-plan";
 import type {
   MarketingSigner, MarketingStandingRelease, MarketingVisualEvidence,
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingLifecycleRow, marketingScreenOf,
-  marketingPlanInForce, marketingStandingCovers,
+  marketingStandingCovers,
   type MarketingMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
@@ -35,30 +38,10 @@ type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[];
   /** The client has already approved this version. */
   approved: boolean };
 
-/** A plan whose charge is paid (or that had nothing to charge), for
- * this period, or for any where the document names none. */
-async function periodPaid(s: MarketingStoreOps, client: string,
-  period: string | undefined): Promise<boolean> {
-  const plans = await s.list(client, "plan-approval",
-    (p) => period === undefined || p.period === period);
-  const charges = await s.list(client, "charge");
-  if (!plans.ok || !charges.ok) return false;
-  const state = new Map(charges.records.map((c) =>
-    [c.record.id, c.record.state]));
-  return plans.records.some((p) => marketingPlanInForce({ approved: true,
-    nothingToCharge: !p.record.charge,
-    chargeState: p.record.charge ? state.get(p.record.charge) : undefined }));
-}
-
 async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
   make: (d: Made) => MarketingMove[]):
   Promise<MarketingActAnswer<{ status: string }>> {
   const doc = await marketingFindDocument(s, a.client, a);
-  if (marketingScreenOf(a.artifact as never) === "plan"
-    && !await periodPaid(s, a.client, a.period)) {
-    return marketingActRefuse("not-in-force", `${a.artifact} is approved `
-      + "and released once the period is paid");
-  }
   const floor = await marketingVisualDocProblems(s, a.client, a,
     a.visualEvidence);
   if (floor.length > 0) {
@@ -105,9 +88,10 @@ const approve = (a: MarketingDocumentArgs): MarketingMove => ({
   date: a.today, proof: a.proof });
 
 /** The client approves a signed-off document. */
-export const marketingApproveDocument = (
+export const marketingApproveDocument = async (
   s: MarketingStoreOps, a: MarketingDocumentArgs,
-) => applied(s, a, () => [approve(a)]);
+) => await marketingUnpaidPlan(s, a)
+  ?? applied(s, a, () => [approve(a)]);
 
 function releaseMove(a: MarketingDocumentArgs, level: 0 | 1 | 2,
   records: MarketingStandingRelease[], withApproval: boolean): MarketingMove {
@@ -127,12 +111,16 @@ function releaseMove(a: MarketingDocumentArgs, level: 0 | 1 | 2,
 export async function marketingReleaseDocument(
   s: MarketingStoreOps, a: MarketingDocumentArgs,
 ): Promise<MarketingActAnswer<{ status: string }>> {
-  const first = await applied(s, a, (d) =>
+  const shut = await marketingUnpaidPlan(s, a);
+  if (shut) return shut;
+  let out = await applied(s, a, (d) =>
     [releaseMove(a, d.level, d.records, false)]);
-  if (first.ok || !first.message.startsWith("client-approval-not-given")) {
-    return first;
+  if (!out.ok && out.message.startsWith("client-approval-not-given")) {
+    out = await applied(s, a, (d) =>
+      [releaseMove(a, d.level, d.records, true)]);
   }
-  return applied(s, a, (d) => [releaseMove(a, d.level, d.records, true)]);
+  if (out.ok) await marketingNameOnPlan(s, a);
+  return out;
 }
 
 type Tier = { tier: string; contentForPeriod: string;

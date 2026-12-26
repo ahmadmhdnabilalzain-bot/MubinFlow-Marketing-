@@ -57,6 +57,7 @@ export * from "./switches";
 export {
   marketingExpertUse, type MarketingExpertAsk,
 } from "./switches-expert";
+export * from "./plan-fields";
 export * from "./plan-stated";
 export * from "./public-route";
 export {
