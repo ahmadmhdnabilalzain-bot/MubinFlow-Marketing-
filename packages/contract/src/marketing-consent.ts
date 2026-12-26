@@ -38,6 +38,22 @@ export const MarketingConsent = z.strictObject({
 });
 export type MarketingConsent = z.infer<typeof MarketingConsent>;
 
+/** The door's marks of an intake as it was last filed: what every way
+ * out reads, without opening a file. Key: the order and service. */
+export const MarketingPictureMarks = z.strictObject({
+  client: MarketingClientId,
+  order: marketingData(100),
+  service: marketingData(60),
+  at: Timestamp,
+  uploads: z.array(z.strictObject({ name: marketingData(120),
+    ref: boundedData(200, "id"), at: Timestamp,
+    /** The page it was captured from, when it was. */
+    page: z.string().max(MARKETING_URL_CHARS).optional(),
+    allowed: z.boolean(), print: z.string().max(64),
+    was: z.boolean().optional() })),
+});
+export type MarketingPictureMarks = z.infer<typeof MarketingPictureMarks>;
+
 /** Our look at one picture, kept by the print of its bytes. */
 export const MarketingPictureLook = z.strictObject({
   client: MarketingClientId,

@@ -17,20 +17,18 @@ async function filed(seen = look) {
   const uploads = [{ name: "shop.png", ref, read: true, summary: "shop",
     at: AT, look: seen }];
   const ports = t.r.ports;
-  const sign = async (marked: object[]) => {
-    const put = await ports.files.put(CLIENT, { purpose: "evidence",
-      extension: "json", bytes: new TextEncoder().encode(
-        JSON.stringify({ ...SIGNED, uploads: marked })) });
-    if (!put.ok) throw new Error(put.message);
+  /** The app files the intake: the chat points at its signed file. */
+  const sign = async () => {
     await t.wrote("Signed.");
     const c = await ports.store.get(CLIENT, "intake-chat", CLIENT);
     if (!c.ok) throw new Error(c.message);
     await ports.store.replace(CLIENT, "intake-chat",
-      { ...c.record, signedRef: put.ref }, c.version);
+      { ...c.record, signedRef: "signed-ref", uploads }, c.version);
   };
-  const mark = (before: typeof uploads = []) => marketingMarkUploads(
-    { ports }, { client: CLIENT, uploads, materials: [] }, AT, before);
-  const shut = () => marketingOrderPicturesShut(ports, CLIENT,
+  const mark = (filed: typeof uploads = []) => marketingMarkUploads(
+    { ports }, { client: CLIENT, order: "o1", service: "website", uploads,
+      materials: [] }, AT, filed);
+  const shut = () => marketingOrderPicturesShut(ports.store, CLIENT,
     "order-unknown");
   const rows = async () => {
     const l = await ports.store.list(CLIENT, "alarm");
@@ -43,7 +41,8 @@ describe("the whole-order hold", () => {
   it("mark yes, then 'remove it' in the app: held, one row, and the "
     + "manager's declared answer lets it go", async () => {
     const x = await filed();
-    await x.sign(await x.mark());
+    await x.mark();
+    await x.sign();
     expect(await x.shut()).toBeNull();
     await x.t.said("please remove it");
     expect(await x.shut()).toMatch(/shop\.png/);
@@ -59,35 +58,24 @@ describe("the whole-order hold", () => {
 
   it("a job older than the marks is held", async () => {
     const x = await filed();
-    await x.sign(x.uploads);
+    await x.sign();
     expect(await x.shut()).toMatch(/shop\.png/);
   });
 
   it("a picture that never was usable holds nothing", async () => {
     const x = await filed({ ...look, face: true });
-    await x.sign(await x.mark());
+    await x.mark();
+    await x.sign();
     expect(await x.shut()).toBeNull();
   });
 
   it("a mark that changes after a filing holds", async () => {
     const x = await filed();
-    const first = await x.mark();
+    await x.mark();
+    await x.sign();
     await x.t.said("please remove it");
-    await x.sign(await x.mark(first as never));
+    const again = await x.mark();
+    expect(again[0]!.use).toMatchObject({ allowed: false, was: true });
     expect(await x.shut()).toMatch(/shop\.png/);
   });
 });
-
-const SIGNED = {
-  artifact: "client-brief", service: "website", scenario: "new",
-  client: CLIENT, order: "o1", version: 2, signedBy: "client-onboarding",
-  signedAt: AT, clientConfirmedAt: AT, floor: {}, benchmarks: [],
-  assetsMissing: { copy: false, photos: false,
-    logo: false }, deliverables: { list: ["1 page"],
-    sha256: "0".repeat(64), confirmedAt: AT,
-    confirmedSha256: "0".repeat(64) },
-  uploads: [], brandSource: { kind: "none" }, brief: {},
-  websiteStudy: null, sector: "food-drink", sectorWords: "bakery",
-  review: { enough: true, gaps: [], later: [], by: "account-manager",
-    briefVersion: 1, scenario: "new", at: AT },
-  transcript: { turns: 1, sha256: "0".repeat(64) } };

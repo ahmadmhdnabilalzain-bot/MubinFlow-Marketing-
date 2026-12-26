@@ -2,7 +2,7 @@
 // and writes the answer on the picture's entry. Held pictures make one
 // row for the account manager that names them and the way out.
 import type {
-  MarketingIntakeChatState, MarketingIntakeUpload, MarketingSignedIntake,
+  MarketingIntakeUpload, MarketingSignedIntake,
 } from "@payroll/contract";
 import { marketingConsentMay } from "./consent-door";
 import { marketingLookGate } from "./consent-look";
@@ -19,7 +19,7 @@ export type MarketingMarkDeps = {
     Promise<Uint8Array | undefined>) | undefined;
 };
 type Uploads = Pick<MarketingSignedIntake,
-  "client" | "uploads" | "materials">;
+  "client" | "order" | "service" | "uploads" | "materials">;
 
 const PICTURE = /\.(png|jpe?g|webp)$/i;
 const WAY_OUT = "file the intake again on the server";
@@ -71,40 +71,59 @@ async function markOf(d: MarketingMarkDeps, s: Uploads,
 /** Whether a picture held now may already be in made work: it was
  * filed before, and then it was usable, or nothing had marked it. */
 function mayBeMade(u: MarketingIntakeUpload,
-  before: readonly MarketingIntakeUpload[]) {
+  before: readonly Pick<MarketingIntakeUpload, "ref" | "use">[]) {
   const old = before.find((x) => x.ref === u.ref);
   return old !== undefined && (!old.use || old.use.allowed
     || old.use.was === true);
 }
 
-/** The uploads of the signed intake this one replaces, when the chat
- * was reopened; none for a first filing. */
-export async function marketingFiledBefore(d: MarketingMarkDeps,
-  st: Pick<MarketingIntakeChatState, "client" | "reopenings">):
-  Promise<readonly MarketingIntakeUpload[]> {
-  const ref = st.reopenings?.at(-1)?.supersededRef;
-  if (!ref) return [];
-  const bytes = await read(d, st.client, ref);
-  // unreadable: every picture of it counts as one made work may hold
-  if (!bytes) throw new Error("the intake filed before cannot be read");
-  return (JSON.parse(new TextDecoder().decode(bytes)) as
-    MarketingSignedIntake).uploads;
+const pageOf = (s: Uploads, ref: string) =>
+  s.materials?.find((m) => m.ref === ref)?.address;
+
+/** What was filed before: the marks on record, else the uploads given
+ * as filed before there were marks. */
+async function filedBefore(d: MarketingMarkDeps, s: Uploads,
+  given: readonly MarketingIntakeUpload[]) {
+  const had = await d.ports.store.get(s.client, "picture-marks",
+    `${s.order}/${s.service}`);
+  if (!had.ok) return { before: given, version: undefined };
+  return { version: had.version, before: had.record.uploads.map((u) => ({
+    ref: u.ref, use: { allowed: u.allowed, print: u.print,
+      ...(u.was ? { was: true } : {}) } })) };
 }
 
-/** The uploads with the door's mark on every picture; a mark from an
- * earlier filing is made afresh. `before` are the uploads as last
- * filed. */
+async function keepMarks(d: MarketingMarkDeps, s: Uploads,
+  uploads: readonly MarketingIntakeUpload[], at: string,
+  version: number | undefined) {
+  const record = { client: s.client, order: s.order, service: s.service,
+    at, uploads: uploads.flatMap((u) => u.use ? [{ name: u.name,
+      // an upload that does not say when counts from this filing
+      ref: u.ref, at: u.at ?? at, allowed: u.use.allowed, print: u.use.print,
+      ...(u.use.was ? { was: true } : {}),
+      ...(pageOf(s, u.ref) ? { page: pageOf(s, u.ref)! } : {}) }] : []) };
+  const w = version === undefined
+    ? await d.ports.store.create(s.client, "picture-marks", record)
+    : await d.ports.store.replace(s.client, "picture-marks", record,
+      version);
+  if (!w.ok) throw new Error(`picture marks: ${w.message}`);
+}
+
+/** The uploads with the door's mark on every picture, kept on record; a
+ * mark from an earlier filing is made afresh. `filed` are uploads filed
+ * before there were marks. */
 export async function marketingMarkUploads(d: MarketingMarkDeps,
-  s: Uploads, at: string, before: readonly MarketingIntakeUpload[] = []):
+  s: Uploads, at: string, filed: readonly MarketingIntakeUpload[] = []):
   Promise<MarketingIntakeUpload[]> {
+  const had = await filedBefore(d, s, filed);
   const out: MarketingIntakeUpload[] = [];
   for (const u of s.uploads) {
     const { use: _old, ...rest } = u;
     if (!PICTURE.test(u.name)) { out.push(rest); continue; }
     const use = await markOf(d, s, u, at);
-    out.push({ ...rest, use: !use.allowed && mayBeMade(u, before)
+    out.push({ ...rest, use: !use.allowed && mayBeMade(u, had.before)
       ? { ...use, was: true } : use });
   }
+  await keepMarks(d, s, out, at, had.version);
   const held = out.filter((u) => u.use && !u.use.allowed)
     .map((u) => u.name);
   if (held.length) {

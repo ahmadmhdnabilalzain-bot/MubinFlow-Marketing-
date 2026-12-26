@@ -28,6 +28,7 @@ import {
   MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
   MarketingSpendEntry, MarketingWebUse, MarketingWebMaterial,
   MarketingWalkStep, MarketingConsent, MarketingPictureLook,
+  MarketingPictureMarks,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
   MarketingIntakeChatState,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
@@ -172,6 +173,8 @@ export const MARKETING_COLLECTIONS = {
   "web-material": def(MarketingWebMaterial, (r) => r.name),
   "client-consent": def(MarketingConsent, (r) => r.id),
   "picture-look": def(MarketingPictureLook, (r) => r.print),
+  "picture-marks": def(MarketingPictureMarks,
+    (r) => `${r.order}/${r.service}`),
   "web-walk-step": def(MarketingWalkStep, (r) => `${r.task}/${r.id}`),
   "site-check-use": def(MarketingSiteCheckUse, (r) => `${r.task}/${r.n}`),
   // The survey of the client's own site (LEDGER 4bl): its pages, a
