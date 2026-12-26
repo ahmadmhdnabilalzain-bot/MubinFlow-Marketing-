@@ -23,7 +23,7 @@ import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
 import { file, finishTalk, letStand, opening } from "./rule-filed.mjs";
-import { answerRead, carryRead, hearRead, openReads, raiseRead }
+import { answerRead, carryRead, closeRead, hearRead, openReads, raiseRead }
   from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
   from '../../packages/contract/src/marketing-rounds.ts';
@@ -161,7 +161,8 @@ async function mendOnce(o, ctx, state, list, ruled = []) {
 
 /** The ruled rework of each draft a ruling still waits on. */
 async function carryRuled(o, ctx, state) {
-  for (const s of toMend(state)) {
+  // a draft taken up from file may read clean with its ruling not carried
+  for (const s of live(state)) {
     await carryRead(o, s, (order) => mendOnce(o, ctx, state, [s], [{
       file: "the manager's ruling", line: 1, words: "",
       why: `The manager ruled: ${order}`, fix: order }]),
@@ -230,6 +231,7 @@ export async function mendRound(given) {
   for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
+  for (const s of state.values()) await closeRead(o, s);
   await carryRuled(o, ctx, state);
   for (const s of live(state)) await finishTalk(o, s);
   return new Map([...state].map(([id, s]) => [id,
