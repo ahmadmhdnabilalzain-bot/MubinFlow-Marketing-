@@ -4,6 +4,7 @@
 // of the web developer's pack. A row moves to ours only on a verdict
 // file whose outcome is "ours". Pure parts live here; tools/
 // interface-beat.mjs runs the paid call.
+import { pairHeld } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { flat, urlOf } from './horizonx-catalogue.mjs';
@@ -128,6 +129,7 @@ export function verdictProblems(root, file) {
   const v = JSON.parse(fs.readFileSync(abs, 'utf8'));
   const bad = [];
   if (v.outcome !== 'ours') bad.push(`${file}: outcome ${v.outcome}`);
+  if (pairHeld(v.talks)) bad.push(`${file}: its talk is not confirmed`);
   if (!verdictCounts({ at: v.date })) {
     bad.push(`${file}: made before the cut or undated (4op)`);
   }
@@ -180,7 +182,7 @@ const lines = (s) => (s.length <= 62 ? s : wrap(s));
 export function rowAfter(row, pair, v) {
   const r = structuredClone(row);
   const live = verdictCounts({ at: v.date });
-  if (v.outcome === 'ours' && live) {
+  if (v.outcome === 'ours' && live && !pairHeld(v.talks)) {
     const keep = (r.ours ?? []).map(flat);
     r.ours = [...new Set([...keep, ...pair.files, verdictPath(pair.id)])];
     delete r.gap;

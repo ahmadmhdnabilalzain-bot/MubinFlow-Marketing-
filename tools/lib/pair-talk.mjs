@@ -5,9 +5,11 @@
 // the maker takes it on, a version not judged before comes (`v.version`),
 // and the judge confirms that version; else the piece stays held.
 import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileHeldIn } from './held-file.mjs';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { held, onNewWork } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
@@ -60,11 +62,17 @@ function onNewPiece({ rec, base, version, maker, say, check, save }) {
 /** The judge's own sentence on the pair, as it was filed. */
 const sentence = (v) => [v.reasons?.verdict ?? []].flat().join(' ');
 
-/** A ruling against the piece fails the command that judged it. */
+/** Gone up or held, and not confirmed by both sides. */
+const unheard = (t) => held(t)
+  || (t.ruler !== undefined && t.state !== 'confirmed');
+
+/** A ruling against the piece, or one a side never confirmed, fails the
+ * command that judged it. */
 export function stopIfRuled(talk) {
-  if (ruledStop(talk)) {
-    if (ruledMet(talk)) return talk;
-    console.log('STOPPED by the manager\'s ruling: nothing more goes on');
+  if (talk && (unheard(talk) || (ruledStop(talk) && !ruledMet(talk)))) {
+    console.log(ruledStop(talk)
+      ? 'STOPPED by the manager\'s ruling: nothing more goes on'
+      : `STOPPED: talk ${talk.id} is not confirmed by both sides`);
     process.exitCode = 1;
   }
   return talk;
@@ -112,5 +120,11 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     console.log(`held: ${e.message}`);
   }
   save();
+  // the Account Manager is told, once a talk, beside the verdicts
+  if (talk && unheard(talk)) {
+    fileHeldIn(path.join(path.dirname(file), 'held'), { order: null,
+      matter: talk.id, seat: talk.ruler ?? maker,
+      why: `${talk.id} is held: it is not confirmed by both sides` });
+  }
   return talk;
 }
