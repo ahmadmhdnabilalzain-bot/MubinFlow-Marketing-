@@ -115,6 +115,11 @@ const made = (page) => String(page)
   .replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
   .replace(/\s+/g, ' ').trim();
 
+/** The director's look as the asker's verdict: the reply stays whole,
+ * named as what it is, since a bare object is nobody's words. */
+const asVerdict = ({ settled, words }) => JSON.stringify({ settled,
+  words: `The director's reply to the new page: ${words}` });
+
 /** Only a page unlike the one ruled on meets the ruling, and only once the
  * director accepts it by `judge`; a no holds the talk. */
 const newPage = (dir, file, judge) => Object.assign(async (order, t) => {
@@ -212,7 +217,7 @@ export function trialOf(ctx, deps, plan) {
         material: () => fileWork(`${HANDED} The plan: ${
           JSON.stringify(plan)}`, file),
         up: seats = { ...talkSeats(ctx, deps),
-          act: newPage(dir, file, async () => JSON.stringify(await look1())) },
+          act: newPage(dir, file, async () => asVerdict(await look1())) },
         save });
       if (ruledStop(talk) && talk.acted) {
         holdFor(ctx, talk);
