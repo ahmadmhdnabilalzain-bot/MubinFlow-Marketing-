@@ -55,7 +55,7 @@ export async function marketingOrdersUnstarted(store: MarketingStore,
     const said = `order ${job.number} of this client: no step starts by `
       + "itself";
     if (!await marketingHeldAlarm(store, client, subjectOf(job.number),
-      said, said, now)) {
+      said, said, now, "run")) {
       throw new Error(`no row could be raised for ${job.number}`);
     }
   }

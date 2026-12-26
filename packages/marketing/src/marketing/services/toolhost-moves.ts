@@ -133,7 +133,8 @@ export async function marketingMoveStored(env: MarketingToolEnv,
     for (const [n, part] of now.ok ? parts.entries() : []) {
       await marketingHeldAlarm(ports.store, run.client, `no-talk ${
         ref.artifact}@${ref.version} ${run.agent} ${n + 1}`,
-      "a verdict found no talk", part, (now as { instant: string }).instant);
+      "a verdict found no talk", part, (now as { instant: string }).instant,
+        "run");
     }
   }
   return done;

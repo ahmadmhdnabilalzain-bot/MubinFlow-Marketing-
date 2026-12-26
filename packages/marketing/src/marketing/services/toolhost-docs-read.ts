@@ -63,7 +63,7 @@ async function askWhichOrder(env: MarketingToolEnv, artifact: string,
   const now = await env.ports.clock.now();
   if (!now.ok || !await marketingHeldAlarm(env.ports.store, env.run.client,
     `which-order ${artifact} ${orders.join(" ")}`, "a run with no order",
-    `${words}: which order is meant?`, now.instant)) {
+    `${words}: which order is meant?`, now.instant, "run")) {
     return marketingToolNo("store-failed", "the question was not kept");
   }
   return marketingToolNo("no-such-document",
