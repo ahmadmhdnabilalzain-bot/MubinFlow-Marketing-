@@ -7,6 +7,9 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
+import { ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
+import { talkProblems } from '../lib/talks.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 
 const BAD = 'marked live';
@@ -47,7 +50,16 @@ export default async function probe() {
     throw new Error('the writer run failed');
   }), /writer run failed/);
   const good = await got(run(async (d) => d.replace(BAD, 'ready')));
-  const never = await got(run(async (d) => d));
+  // run again on the same folder; a run that stopped filed its talk there
+  // and handed nothing back, so the draft then carries none
+  const at = folder();
+  let kept;
+  const never = await step(
+    async () => (kept = await got(run(async (d) => d, at))),
+    (r) => r.status === 'blocked'
+      && `blocked: ${talkProblems(r.talks).join('; ')}` || '',
+    () => got(run(async (d) => d, { ...at, drafts: [{ id: 'c1',
+      text: `Ours, ${BAD}.`, talks: kept?.talks }] })));
   // the record gate on the same read, its talk filed unfinished
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const gate = (talks) => recordProblems({ version: 2,

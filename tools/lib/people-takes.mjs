@@ -2,6 +2,7 @@
 // and restarts. Past them one more is bought only for one row a person
 // writes in the order's `people/releases.json`, and the Account Manager is
 // told once, in `people/held.json`, why the work is held.
+import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,8 +24,8 @@ export const releasesOf = (dir, talk) => rowsIn(fileIn(dir,
   && r.on?.trim());
 
 /** The row already filed on `matter`, or undefined. */
-export const heldFor = (dir, matter) => rowsIn(fileIn(dir, 'held.json'))
-  .find((r) => r.matter === matter);
+export const heldFor = (dir, matter) => (heldList(fileIn(dir, 'held.json'))
+  ?? []).find((r) => r.matter === matter || r.matter === 'held.json');
 
 /** The takes made on a ruling that the judge still refused, in all runs. */
 export const ruledRefusals = (dir, talk) => rowsIn(fileIn(dir,
@@ -44,7 +45,7 @@ export function refuseRuled(dir, talk, version, words) {
 export function tellHeld(dir, matter, why, order,
   seat = 'quality-reviewer') {
   const file = fileIn(dir, 'held.json');
-  const rows = rowsIn(file);
+  const rows = heldList(file, order) ?? [];
   const had = rows.find((r) => r.matter === matter);
   const now = heldRow({ order, matter, seat, why,
     at: new Date().toISOString() });
@@ -53,6 +54,6 @@ export function tellHeld(dir, matter, why, order,
     { why: had.why, at: had.at }] } : now;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const all = had ? rows.map((r) => (r === had ? row : r)) : [...rows, row];
-  fs.writeFileSync(file, `${JSON.stringify(all, null, 1)}\n`);
+  writeList(file, all);
   return row;
 }

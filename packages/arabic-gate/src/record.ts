@@ -9,6 +9,7 @@ import {
 import { marketingToolsRecordProblems } from "./tools-record";
 import type { MarketingToolsRecord } from "./tools-record";
 import { judgedProblems } from "./judged-lines";
+import { Retired, retiredProblems } from "./retired";
 import { marketingArabicTextHash } from "./text-hash";
 import type { MarketingArabicLine } from "./types";
 
@@ -61,6 +62,7 @@ export const MarketingArabicRecord = z.strictObject({
   heldBecause: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
   // the first reading, three rewrites, and the one a ruling sends back
   rounds: z.array(Round).min(1).max(5),
+  retired: Retired.optional(),
   /** The readers' talks with the writer (channel `arabic-approve`). */
   // per reader the last ruled talk and the one after it
   talks: z.array(MarketingConsult).max(4).optional(),
@@ -136,7 +138,11 @@ export function marketingArabicRecordProblems(
   if (r.textHash !== hash) out.push("the record is for another text");
   if (r.verdict !== "approved") out.push("the record is held");
   const last = r.rounds[r.rounds.length - 1]!;
-  if (last.textHash !== hash) out.push("the last round is of another text");
+  // retired rows leave the rounds as judged
+  if (last.textHash !== (r.retired?.judgedTextHash ?? hash)) {
+    out.push("the last round is of another text");
+  }
+  out.push(...retiredProblems(r));
   const by = Object.fromEntries(last.reviews.map((v) => [v.role, v]));
   for (const role of ["editor", "second"] as const) {
     const v = by[role];

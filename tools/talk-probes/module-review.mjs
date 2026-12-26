@@ -8,6 +8,7 @@ import { loopConfig } from '../lib/gen-loop-config.mjs';
 import { checkWithModules } from '../lib/own-module-step.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, upWords } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 const CODE = "export default function mount() { document.title = 'x'; }";
 const PLAN = { plan: {}, needsModule: [{ what: 'a lamp' }], behaviours: [] };
@@ -24,15 +25,16 @@ async function run(review) {
       ? JSON.stringify({ code: CODE, words: 'I changed what was asked.' })
       : q.actions ? review() : upWords(q.task) }) };
   deps.ask = counted(deps.ask);
-  let faults;
-  try {
-    faults = await checkWithModules({ jobNumber: 'INT-p', order: {} }, deps,
-      PLAN, file, dir);
-  } catch (e) { faults = [e.message]; }
+  const again = async () => {
+    try {
+      return { faults: await checkWithModules({ jobNumber: 'INT-p',
+        order: {} }, deps, PLAN, file, dir) };
+    } catch (e) { return { faults: [e.message] }; }
+  };
+  const { faults } = await again();
   const f = path.join(dir, 'module-talks.json');
   const talks = fs.existsSync(f) ? read(f) : [];
-  t.done();
-  return { faults, talks };
+  return { faults, talks, again };
 }
 const score = (n) => () => JSON.stringify({ score: n, adjustments: n >= 90
   ? [] : [{ what: 'sharper', where: 'lamp', rule: 'contrast' }] });
@@ -48,7 +50,9 @@ export default async function probe() {
   assert.match(lost.faults.join(), /reviewer run failed/);
   const good = await run(score(95));
   assert.deepEqual(good.faults, []);
-  const never = await run(score(60));
+  let kept;
+  const never = await step(async () => (kept = await run(score(60))),
+    (n) => n.faults.join('; '), () => kept.again());
   return { block: talkProblems(lost.talks), confirmed: good.talks[0],
     third: never.talks[0] };
 }

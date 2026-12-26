@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { openTalkWorld } from '../lib/open-talk-testkit.mjs';
 import { folderTalkProblems } from '../lib/talk-gate.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { reading, SAME, step } from './plant.mjs';
 
 const ASK = JSON.stringify({ ask: { to: 'web-developer',
   question: 'How long may the hero line be on a phone?' } });
@@ -38,6 +39,13 @@ export default async function probe() {
   const block = folderTalkProblems(good.dir);
   await good.run(counted(seats(true)));
   const never = openTalkWorld();
-  await never.run(counted(seats(false)));
+  // the line built after the ruling was never built before: that call is
+  // the step going on, not a make done over
+  const real = counted(seats(false));
+  const first = reading(real);
+  const built = (c) => c.agent === 'copywriter'
+    && c.task.includes('## Your talks') && c.task.includes('(confirmed)');
+  await step(() => never.run((c) => (built(c) ? first : real)(c)),
+    undefined, SAME);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

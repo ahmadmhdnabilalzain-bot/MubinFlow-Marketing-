@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:services",
  "textHash": [
-  "bf1f7ebd9e2dc4abb66ff35db60df1c59a86cf7153368c5b53cf",
-  "fd1e00b899d2"
+  "7a81030c9efb43fa5bcb4520092825af706e5d3ab721f2717670",
+  "c092655b35ef"
  ],
  "lines": [
   {
@@ -64,11 +64,6 @@
    "id": "client.services.website.name",
    "ar": "تصميم وبناء المواقع",
    "en": "Website Design & Build"
-  },
-  {
-   "id": "client.services.profile.name",
-   "ar": "ملف الشركة وأدوات الأعمال",
-   "en": "Company Profile & Business Kit"
   }
  ],
  "date": "2026-12-21",
@@ -138,5 +133,16 @@
    "fix": "قاصدًا",
    "clearedBecause": "correct, current Arabic; a purist rule"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "bf1f7ebd9e2dc4abb66ff35db60df1c59a86cf7153368c5b53cf",
+   "fd1e00b899d2"
+  ],
+  "rows": [
+   {
+    "mark": "0c07114574212d14"
+   }
+  ]
+ }
 }

@@ -1802,6 +1802,69 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5ec",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/old-work.test.mjs"
+  ],
+  "why": "a version with work written before the five tasks fails"
+ },
+ {
+  "id": "5ed",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "how the lead runs the workers; no code acts on it"
+ },
+ {
+  "id": "5ee",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the clean-up is stopped (5ed); its check for unused lines comes then"
+ },
+ {
+  "id": "5eb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "how the lead runs the workers; no code acts on it"
+ },
+ {
+  "id": "5ea",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's merges; both steps are proven on main one by one"
+ },
+ {
+  "id": "5dz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's own plan; both wait for the end of the five tasks"
+ },
+ {
+  "id": "5dy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/verification/tool-guides-audit.md"
+  ],
+  "why": "all 85 lines traced; the mends wait for the new pool"
+ },
+ {
   "id": "5dx",
   "class": "rule",
   "grade": "partial",
