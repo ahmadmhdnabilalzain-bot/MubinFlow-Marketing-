@@ -13,7 +13,7 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { reading, step } from './plant.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
@@ -21,6 +21,8 @@ const maker = (input) => session(counted(async (r) => {
   await r.dispatch('artifact_submit', doc);
   r.emit({ kind: 'message', text: 'Submitted for review.' });
 }));
+
+const REVIEW = 'You are the creative director. Review';
 
 /** `verdicts` for the director's reviews; the talk's own seats answered. */
 function seats(verdicts, alike) {
@@ -41,7 +43,10 @@ async function run(name, verdicts, alike, keep = {}) {
   const one = versioned(good(w, await keptOf()));
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
-  const ask = counted(seats(verdicts, alike));
+  const all = counted(seats(verdicts, alike));
+  // a review reads the document that is there: it makes nothing
+  const review = reading(all);
+  const ask = (a) => (a.task.startsWith(REVIEW) ? review(a) : all(a));
   // set before the first run, which may stop part way
   keep.again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
     ask) });
@@ -77,7 +82,7 @@ export default async function probe() {
   const never = await step(() => unchecked(async () => (await run(
     'talk-up', ['approved'], true, kept))), (x) => (x.r.code ? x.r.out : ''),
   () => unchecked(() => kept.again()));
-  if (!/^(unhad|stop)/.test(process.env.TALK_PLANT ?? '')) {
+  if (!/^(unhad|stop|quiet|late)/.test(process.env.TALK_PLANT ?? '')) {
     assert.match(never.r.out, /make-ruled-out/);
   }
   return { block: recordProblems({ version: 1, talks: stuck.talks }),

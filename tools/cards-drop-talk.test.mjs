@@ -73,6 +73,10 @@ test('a dropper who says no closes nothing: the talk goes on', async () => {
   }
 });
 
-test('a silent writer is asked twice, then the run stops', async () => {
-  await assert.rejects(run({ silent: true }), /talk/);
+test('a silent writer is asked three times, then held', async () => {
+  const { rec, asked } = await run({ silent: true });
+  assert.equal(rec.status, 'held');
+  assert.match(rec.reasons.join(' '), /gave no answer/);
+  const first = asked.filter((q) => q.task === asked[0].task);
+  assert.equal(first.length, 3);
 });

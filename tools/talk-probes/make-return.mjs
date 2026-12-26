@@ -53,7 +53,9 @@ async function run(name, steps, w = workdir(name), opened) {
     const at = path.join(w.dir, 'docs', 'client-brief-signoff-talks.json');
     const exit = process.exitCode ?? 0;
     // the sign-off command once more on the same order
-    const again = () => run(name, steps, w, file);
+    // no script is left to replay: the talk's question is what comes next
+    const again = () => run(name, () => ['', '', ''].map(() => says(
+      had('I have it.'))), w, file);
     return { exit, order: read(file), talks: JSON.parse(fs.readFileSync(at,
       'utf8')), again };
   } finally {

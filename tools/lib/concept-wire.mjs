@@ -13,6 +13,7 @@ import { editTask, EDIT_SYSTEM, ideaKept } from './edit-pass.mjs';
 import { freshConcepts } from './bar-fresh.mjs';
 import { barJudge } from './bar-judge.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { keptAsk } from './bar-keep.mjs';
 import { readOrRepair } from './concept-repair.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { withUsage } from './usage.mjs';
@@ -104,11 +105,17 @@ function conceptsIn(reply) {
   return got;
 }
 
+const readable = (r) => {
+  try { return Boolean(conceptsIn(r.text)); } catch { return false; }
+};
+
 /** One pass of a seat (the director's, or the editor's), its answer
  * repaired if unreadable: { dirs, costUsd }. */
 async function pass(deps, ctx, step, system, task,
   role = 'creative-director') {
-  const call = (sys, t) => ask(deps, ctx, step, role, sys, t);
+  // answered from the draft folder when a held wire is run again
+  const call = (sys, t) => keptAsk(ctx.draft, () => ask(deps, ctx, step,
+    role, sys, t), readable)({ model: MODEL, system: sys, task: t });
   const got = await readOrRepair(await call(system, task), conceptsIn,
     '{"concepts": [the five, each as written]}', call);
   return { dirs: got.value, costUsd: got.costUsd };

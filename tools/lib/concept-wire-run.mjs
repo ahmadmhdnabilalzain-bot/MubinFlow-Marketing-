@@ -26,14 +26,18 @@ export async function wired(deps, order, run, job, file) {
       return { cfg, ctx, wire: had };
     }
   }
-  // the bar test's answers are kept beside the wire's own file
+  // the bar test's answers are kept beside the wire's own file; the
+  // five themselves only while a talk holds them: once filed, or refused,
+  // a new run makes them anew
+  const draft = path.join(path.dirname(file), 'wire-draft');
   const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot },
-    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept') }, cfg,
-    talks);
+    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept'),
+      draft }, cfg, talks);
   if (wire.ok) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, json({ ...wire, fingerprint: fp }));
   }
+  fs.rmSync(draft, { recursive: true, force: true });
   return { cfg, ctx, wire };
 }
 

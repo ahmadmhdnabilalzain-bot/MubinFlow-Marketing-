@@ -11,9 +11,12 @@ const ROW = { kind: 'sign-off', role: 'managing-director', artifact: 'sop' };
 const road = async () => ({ road: 'another-road', words: 'Cut to one page.' });
 const sop = (o) => run({ artifact: 'sop', secondRead: road, ...o });
 
-/** An approval the flow holds, with what its talks still wait for. */
-const heldWords = (talks) => (r) => (r.status === 'held'
-  ? `held: ${talkProblems(talks).join('; ')}` : '');
+/** What the talks of a held approval still wait for. With none waiting
+ * the hold is the second stop's (4er), which names its own seat. */
+const heldWords = (talks) => (r) => {
+  const open = r.status === 'held' ? talkProblems(talks).join('; ') : '';
+  return open && `held: ${open}`;
+};
 
 export default async function probe() {
   const open = [];

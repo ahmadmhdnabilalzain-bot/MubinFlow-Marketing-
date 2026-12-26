@@ -67,6 +67,7 @@ export async function run({ lifts, stands = true, over = () => null,
   const ctx = { job: 'INT-talk-bar', ownerJudged: false,
     directorLed: false, vision: 'bread', leaders: '', study: '',
     brief: 'a bakery', council: '[]', rules: [], facts: {},
+    draft: path.join(root, 'draft'), keep: path.join(root, 'bar-kept'),
     siteUrl: 'https://example.test', siteText: 'We bake.' };
   // the owner's judging hold, lifted for this stand-in run only
   const was = process.env.MF_JUDGING_HOLD_FILE;

@@ -118,3 +118,15 @@ No second release code is needed; each service already has its road.
 The first three are released by an answer to the talk-held alarm, or by
 the clock for a silent talk. website-held-bridge is new (the other four
 existed); it fails with the port's release switched off.
+
+## cards-drop: silence holds the talk
+
+`tools/cards-drop-talk.test.mjs`: "asked twice, then the run stops" is now
+"asked three times, then held". A silent seat is silence (asked thrice,
+held, woken by the clock), not a failed run: the plain error stopped the
+whole card step and left no talk for the clock to take up.
+
+## second-read probe: the second stop is not the talk's hold
+
+`tools/talk-probes/second-read.mjs` reads only what the talks still wait
+for. After the second stop (LEDGER 4er) the approval stays held by design.

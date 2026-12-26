@@ -102,13 +102,15 @@ async function run(talks, id, settled) {
   }
 }
 
-/** The maker's read of the material, or LATER where it gave none in every
- * asking: the talk is held with that reason, and nothing more is bought. */
-async function receipt(t, ask, save) {
+/** `who`'s answer as `read` takes it (the maker's verdict on the material
+ * where neither is named), or LATER where it gave none in every asking:
+ * the talk is held with that reason, and nothing more is bought. */
+export async function receipt(t, ask, save, who = t.asker, read = verdict,
+  why = SILENT) {
   if (silentHeld(t)) return LATER;
-  const v = await askUntil(t, t.asker, ask, verdict, save);
-  if (v) return v;
-  t.turns.push(turn(t, 'event', SILENT, { refusal: true,
+  const v = await askUntil(t, who, ask, read, save);
+  if (v !== undefined) return v;
+  t.turns.push(turn(t, 'event', why, { by: who, refusal: true,
     silent: true }));
   await save?.();
   return LATER;

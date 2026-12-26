@@ -4,9 +4,9 @@
 // for three rounds, the manager above both rules whether the drop stands.
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
-import { askerCheck, checked } from './talk-seat.mjs';
+import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { doorSeats } from './talk-seats.mjs';
-import { HAVE_ASK, haveOf, settle } from './talks.mjs';
+import { HAVE_ASK, haveOf, LATER, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -50,13 +50,17 @@ const metered = (d) => (role, q) => withUsage({ job: d.job,
   step: 'concept-talk', role, service: 'website', root: d.jobsRoot },
 () => d.ask({ channel: 'cards-drop', ...q, step: 'review' }));
 
-/** An answer `ok` cannot read is asked once more; a second stops. */
-const sayer = (d) => async (role, seat, task, ok) => {
-  for (let n = 0; n < 2; n += 1) {
-    const got = await metered(d)(role, { ...seat, task });
-    if (ok(got.text)) return got;
-  }
-  throw new Error(`talk: ${role} gave no readable answer; the talk is kept`);
+const noAnswer = (who) => `${who} gave no answer.`;
+
+const textOf = (d) => async (role, seat, task) => (await metered(d)(role,
+  { ...seat, task })).text;
+
+/** The writer's reply where it says whether it agrees. */
+const answered = (text) => (agreeOf(text) === null ? undefined : text);
+const confirmed = (text) => {
+  const reply = haveOf(text);
+  return reply.words
+    ? { settled: reply.confirmed, words: reply.words } : undefined;
 };
 
 const byLens = (drops) => drops.reduce((m, x) => m.set(x.draft.lens,
@@ -64,7 +68,7 @@ const byLens = (drops) => drops.reduce((m, x) => m.set(x.draft.lens,
 
 /** One dropper's talk with one writer about `mine`, run to its end. */
 function talkOn(d, { id, dropper, writer, mine }, talks) {
-  const say = sayer(d);
+  const say = textOf(d);
   const drops = mine.map((x) => ({ headline: x.draft.headline,
     said: x.said }));
   const own = { model: writer.model, system: writer.system };
@@ -73,22 +77,22 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
     answerer: writer.role, about: JSON.stringify(drops.map((x) => x.said)),
     material: () => JSON.stringify(drops),
     fact: mine.flatMap((x) => x.faults).join('; '),
-    again: async (held) => (await say(writer.role, own,
-      answerAsk(held, drops), (t) => agreeOf(t) !== null)).text,
-    read: async (t, answer) => {
-      const reply = haveOf((await say(dropper, SEATS[dropper](d.models),
-        readAsk(answer, agreeOf(answer)), (x) => haveOf(x).words)).text);
-      return { settled: reply.confirmed, words: reply.words };
-    },
+    again: (held, t) => receipt(t, () => say(writer.role, own,
+      answerAsk(held, drops)), undefined, writer.role, answered,
+    noAnswer(writer.role)),
+    read: (t, answer) => receipt(t, () => say(dropper,
+      SEATS[dropper](d.models), readAsk(answer, agreeOf(answer))),
+    undefined, dropper, confirmed, noAnswer(dropper)),
     rule: seats.rule, have: seats.have,
     // the drop does not stand: the writer is told, and the cards come back
-    act: checked(Object.assign(async (order) => ({ event: TAKEN_BACK,
-      words: (await say(writer.role, own, answerAsk('The manager ruled that '
-        + `the drop does not stand: ${order}`, drops),
-      (t) => agreeOf(t) !== null)).text }), { counted: true, free: true }),
-    (t, said) => askerCheck(t, async (task) => (await say(dropper,
-      SEATS[dropper](d.models), task, (x) => String(x).trim())).text,
-    { work: { back: drops }, said })) });
+    act: checked(Object.assign(async (order, t) => {
+      const words = await receipt(t, () => say(writer.role, own, answerAsk(
+        `The manager ruled that the drop does not stand: ${order}`, drops)),
+      undefined, writer.role, answered, noAnswer(writer.role));
+      return words === LATER ? LATER : { event: TAKEN_BACK, words };
+    }, { counted: true, free: true }), (t, said) => askerCheck(t,
+      (task) => say(dropper, SEATS[dropper](d.models), task),
+      { work: { back: drops }, said })) });
 }
 
 /** True where the drop was taken back: ruled not to stand, or given up
