@@ -59,7 +59,8 @@ test('4ya, 5br: a coming-soon line is a note to the reader, not a drop', () => {
 
 test('4xt: the card reader drops a card it cannot read as the business',
   async () => {
-    const order = { freshEyes: { sector: ['software'], offer: ['system'] } };
+    const order = { freshEyes: { sector: ['software'], offer: ['system'] },
+      actions: [{ action: 'Book a visit', target: '/book' }] };
     const card = { id: 'card-1', headline: 'Walls built well.',
       idea: 'Building works.', picture: 'A site.' };
     const ask = async () => ({ costUsd: 0, text: JSON.stringify({
