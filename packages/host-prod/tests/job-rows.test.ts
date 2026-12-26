@@ -4,9 +4,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { workRound } from "@payroll/marketing-queue";
+import { putPasses } from "../src";
 import { jobsRoot } from "../src/job-rows-step";
 import { runnerSteps } from "../src/runner-steps";
-import { CLIENT, freshDb, host } from "./kit";
+import { CLIENT, freshDb, hand, host } from "./kit";
 
 const row = (order: string) => [{ kind: "held", order, matter: "talk-1",
   seat: "copywriter", to: "account-manager",
@@ -91,5 +93,39 @@ describe("a held list that cannot be read", () => {
     const repo = path.resolve(import.meta.dirname, "../../..");
     expect(jobsRoot({})).toBe(path.join(repo, "jobs"));
     expect(jobsRoot({ MF_JOBS_ROOT: "/x" })).toBe("/x");
+  });
+});
+
+describe("a row of the list of all jobs, with no order behind it", () => {
+  it("goes to the operations manager after a business day", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const now = hand();
+    const h = await host(await freshDb(), { now });
+    // as the tools file a talk no road placed: the root's own list
+    put(root, "held.json", [{ ...row("job unknown")[0],
+      at: h.time.iso() }]);
+    const alarms = async () => {
+      const got = await h.ports.store.list("us", "alarm");
+      return got.ok ? got.records.map((r) => r.record) : [];
+    };
+    process.env["MF_JOBS_ROOT"] = root;
+    try {
+      await runnerSteps(h, {}, "runner")
+        .find((s) => s.id === "job-rows")!.run();
+    } finally { delete process.env["MF_JOBS_ROOT"]; }
+    const pass = async () => {
+      await putPasses(h);
+      await workRound({ db: h.db, now: h.time.ms, id: "w", slots: 4,
+        handlers: h.queue.handlers, settings: h.queue.settings,
+        budgetFallback: h.config.queue.dailyBudgetMicros });
+    };
+    await pass();
+    expect((await alarms()).map((a) => [a.owner, a.escalatedTo]))
+      .toEqual([["account-manager", undefined]]);
+    now.add(3 * 86_400_000);
+    await pass();
+    expect((await alarms()).map((a) => a.escalatedTo))
+      .toEqual(["operations-manager"]);
+    await h.close();
   });
 });
