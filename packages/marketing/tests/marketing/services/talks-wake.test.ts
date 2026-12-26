@@ -96,4 +96,26 @@ describe("the due-talks reader", () => {
     expect(asked.slice(0, 3)).toEqual([first, first, first]);
     expect(asked[3]).toBe(marketingSeatsAbove(first)[0]);
   });
+  it("is asked at once after a client's newer act", async () => {
+    const { asked, r } = await rig();
+    const askers = { consult: async (_c: string, _t: unknown,
+      who: string) => { asked.push(who); } };
+    const early = "2026-12-06T09:01:00.000Z";
+    const at = (clientAt?: string) => marketingTalksWake(r.ports.store,
+      CLIENT, "2026-12-06T09:02:00.000Z", askers, clientAt);
+    await at("2026-12-06T08:00:00.000Z");
+    expect(asked).toEqual([]);
+    await at(early);
+    await at(early);
+    expect(asked).toEqual(["creative-director"]);
+  });
+  it("tells the Operations Manager once a talk", async () => {
+    const { r, pass } = await rig();
+    await pass(LATER);
+    await pass("2026-12-06T10:00:00.000Z");
+    const l = await r.ports.store.list(CLIENT, "alarm");
+    expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner,
+      x.record.subject])).toEqual([["talk-held",
+      "operations-manager", "silent talk talk-1"]]);
+  });
 });

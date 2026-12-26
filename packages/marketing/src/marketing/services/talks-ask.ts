@@ -118,7 +118,7 @@ MarketingTalkAskers => {
  * turn is never run twice. A client another process holds is left for
  * the next pass. */
 export async function marketingWakeClient(e: MarketingWalkEnv,
-  client: string) {
+  client: string, clientAt?: string) {
   const owner = `${e.owner}:wake`, purpose = "orchestrator";
   const clock = await e.ports.clock.now();
   if (!clock.ok) throw new Error("no time to ask at");
@@ -130,7 +130,7 @@ export async function marketingWakeClient(e: MarketingWalkEnv,
   }
   try {
     const got = await marketingTalksWake(e.ports.store, client,
-      clock.instant, marketingTalkAskers(e));
+      clock.instant, marketingTalkAskers(e), clientAt);
     const asked = new Set(got.woken.map((w) => w.id));
     return { ...got,
       ran: await owed(e, client, clock.instant, asked) };

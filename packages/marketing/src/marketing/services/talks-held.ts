@@ -28,12 +28,13 @@ type Shelf = MarketingAlarm["shelf"];
 /** A held matter's alarm. True when it stands. */
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
-  at: string, shelf?: Shelf): Promise<boolean> {
+  at: string, shelf?: Shelf,
+  owner: MarketingAlarm["owner"] = "account-manager"): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
     figures: marketingToldCut(figures, 400),
     clientWords: marketingAlarmWords("talk-held", what),
-    owner: "account-manager", ...shelf ? { shelf } : {} });
+    owner, ...shelf ? { shelf } : {} });
   const w = await store.create(client, "alarm", alarm);
   return w.ok || w.code === "exists";
 }

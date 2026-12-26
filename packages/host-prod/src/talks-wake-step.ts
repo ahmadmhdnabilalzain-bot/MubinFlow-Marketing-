@@ -5,11 +5,25 @@ import { eachClient } from "./each-client";
 import type { RunnerStep } from "./runner-steps";
 import { serviceHost } from "./service-host";
 
+/** When the client last said or did something on a job or in support:
+ * a talk held before that is asked at once. */
+export async function lastClientAct(h: ProdHost, client: string):
+Promise<string | undefined> {
+  const jobs = await h.ports.store.list(client, "job-history",
+    (e) => e.by.kind === "client");
+  const wrote = await h.ports.store.list(client, "support-entry",
+    (e) => e.signedIn);
+  return [...jobs.ok ? jobs.records.map((r) => r.record.at) : [],
+    ...wrote.ok ? wrote.records.map((r) => r.record.at) : []]
+    .sort().at(-1);
+}
+
 export function talksWakeStep(h: ProdHost): RunnerStep {
   return { id: "talks-wake", everyMs: 60_000, run: async () => {
     const all = await h.ports.store.operatorViewClientIds();
     if (!all.ok) throw new Error(all.message);
     const host = serviceHost(h);
-    await eachClient(all.clients, (client) => host.wakeTalks!(client));
+    await eachClient(all.clients, async (client) =>
+      host.wakeTalks!(client, await lastClientAct(h, client)));
   } };
 }

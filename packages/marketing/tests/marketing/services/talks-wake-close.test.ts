@@ -3,6 +3,7 @@
 // the yes closes the talk and nothing is made. Real tool host and store;
 // a stand-in in place of a model.
 import { describe, expect, it } from "vitest";
+import { marketingSeatsAbove } from "@payroll/contract";
 import {
   marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
   marketingTalkUnheard, marketingTalkWakeAt, type MarketingTalk,
@@ -38,7 +39,8 @@ function silent(channel: Channel, side: Side): MarketingTalk {
   return t;
 }
 
-async function world(channel: Channel, side: Side) {
+async function world(channel: Channel, side: Side,
+  talk = silent(channel, side)) {
   const said: string[] = [];
   const r = await m2aRig({ script: (t) => {
     if (t.artifact !== "consult") return scriptOf(t);
@@ -54,7 +56,7 @@ async function world(channel: Channel, side: Side) {
         settled: true, words: "I write the first offer." } };
     return { calls: [call] as never, usage: USAGE, actualCost: 1 };
   } });
-  await r.ports.store.create(CLIENT, "consult", silent(channel, side));
+  await r.ports.store.create(CLIENT, "consult", talk);
   const env = { ports: r.ports, options: {}, owner: "wake",
     deps: { run: r.host.capabilities.run, tools: r.tools,
       meter: r.meter } };
@@ -83,5 +85,30 @@ describe.each(MARKETING_TALK_TASK_CHANNELS)("%s comes back", (channel) => {
       const runs = w.said.length;
       await w.pass();
       expect(w.said.length).toBe(runs);
+    });
+});
+
+describe("a manager that stays silent", () => {
+  it("is passed to the manager above, who rules and it closes",
+    async () => {
+      // two seats whose manager has one above: it slept through three
+      const boss = marketingSeatsAbove("creative-director")[0]!;
+      const slept = [1, 2, 3].map((n) => ({ by: "creative-director",
+        kind: "event" as const, reasked: true,
+        text: "creative-director is asked again",
+        at: `2026-12-01T1${n}:00:00.000Z` }));
+      const t = silent("consult", "manager");
+      let talk: MarketingTalk = { ...t, ruler: "creative-director",
+        turns: t.turns.filter((x) => x.kind === "ask") };
+      while (!marketingTalkWakeAt(talk)) {
+        talk = marketingTalkUnheard(talk, "creative-director", AT);
+      }
+      talk = { ...talk, turns: [...talk.turns, ...slept] };
+      const w = await world("consult", "manager", talk);
+      await w.pass();
+      expect(w.said).toEqual([boss]);
+      expect((await w.read()).talk.ruler).toBe(boss);
+      for (let n = 0; n < 3; n += 1) await w.pass();
+      expect((await w.read()).talk.state).toBe("confirmed");
     });
 });

@@ -30,11 +30,11 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       parallel, quietBound: true });
   return {
     ports: h.ports, run: h.capabilities.run,
-    wakeTalks: async (client) => {
+    wakeTalks: async (client, clientAt) => {
       const open = await opened(h, client);
       if (!open.ok) return;
       const w = await orchestrator(`talks-${process.pid}`, 1, 1)
-        .wakeTalks(client);
+        .wakeTalks(client, clientAt);
       if (!w.ok) throw new Error(w.message);
       const failed = w.woken?.failed ?? [];
       if (failed.length) {

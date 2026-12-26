@@ -121,8 +121,10 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
       marketingOk({ walk: await marketingTalkTurns(env, client) }),
     marketingRefuseInternal),
     /** Asks each due silent side of the client's talks once. */
-    wakeTalks: async (client: string) => marketingSafely(async () =>
-      marketingOk({ woken: await marketingWakeClient(env, client) }),
+    wakeTalks: async (client: string, clientAt?: string) =>
+      marketingSafely(async () =>
+      marketingOk({
+        woken: await marketingWakeClient(env, client, clientAt) }),
     marketingRefuseInternal),
     /** Keeps the runs placed earlier and since ended, for a client
      * and period; how many were taken up. */
