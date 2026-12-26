@@ -1,0 +1,37 @@
+// A talk saved under an id of before stays as it is: it goes on holding,
+// and no new piece is matched to it by guess.
+import { marketingTalkOpen } from "@payroll/engine/marketing";
+import { describe, expect, it } from "vitest";
+import { marketingTalkHold } from "../../../src/marketing";
+import { marketingKeyedId } from "../../../src/marketing/services/common";
+import { marketingHandOverOpen }
+  from "../../../src/marketing/services/talks-a";
+import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
+
+const DOC = "creative-direction";
+const AT = "2026-12-06T09:00:00.000Z";
+
+describe("a hand-over saved under the old id", () => {
+  it("is neither taken for the new piece's nor changed", async () => {
+    const r = await m2aRig();
+    await storeDoc(r, DOC, 1, "signed-off",
+      { signOff: { by: "account-manager", date: "2026-12-06" } });
+    const old = marketingKeyedId("handover", CLIENT, DOC, "1",
+      "copywriter", "");
+    await r.ports.store.create(CLIENT, "consult", { ...marketingTalkOpen({
+      id: old, client: CLIENT, channel: "hand-over", opener: "copywriter",
+      to: "creative-director", question: "Handed.", event: "opener" }, AT),
+    ref: { artifact: DOC, version: 1 } });
+    const before = await r.ports.store.get(CLIENT, "consult", old);
+    expect(await marketingHandOverOpen(r.ports.store, { id: "t",
+      client: CLIENT, agent: "copywriter", artifact: "copy-deliverable",
+      period: PERIOD, builtFrom: [{ artifact: DOC, version: 1 }],
+    } as never, AT)).toBe(true);
+    const l = await r.ports.store.list(CLIENT, "consult",
+      (c) => c.channel === "hand-over");
+    expect(l.ok && l.records.length).toBe(2);
+    expect(await r.ports.store.get(CLIENT, "consult", old))
+      .toEqual(before);
+    expect(await marketingTalkHold(r.ports.store, CLIENT)).not.toBeNull();
+  });
+});
