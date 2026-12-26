@@ -36,6 +36,7 @@ export function otherOrder() {
     + 'booking software to clinics.' },
   customers: { idealCustomerWho: 'Clinic owners in the UAE.' } } }));
   return { orderId: 'acme-clinics', client: 'acme-clinics', job: 'other',
+    actions: { primary: 'Book a visit', secondary: 'Call us' },
     names: { en: 'Acme' }, sector: 'health',
     records: [{ artifact: 'client-brief', files: [brief] }],
     brand: { kind: 'existing', logo: { file: 'acme.svg' }, colours: [

@@ -294,12 +294,9 @@ test('a card may name any screen the order has on file', () => {
     ['bookings-form', 'stock-home']);
 });
 
-test('a further product has its own button to the contact form; no '
-  + 'drawing is lettered', () => {
-  const name = 'Actions: Nakhla - Stock Start opens the app (book a demo); '
-    + 'Bookings: book a walkthrough';
-  const f = cardFacts({ ...ownSite(), amendments: [{ changes: [{ kind:
-    'service', action: 'change', name }] }] });
+test('every button on file is lettered; no drawing is lettered', () => {
+  const f = cardFacts({ ...ownSite(), actions: { primary: 'Start Stock',
+    secondary: 'Book a demo', third: 'Book a walkthrough' } });
   assert.deepEqual(f.actions, ['Start Stock', 'Book a demo',
     'Book a walkthrough']);
   const t = writeTask(card, briefOf(card, f, ['stock-list']));

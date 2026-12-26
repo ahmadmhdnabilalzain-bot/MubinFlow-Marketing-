@@ -3,41 +3,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import {
   actionLabels, fillCard, fillSlots, slotFaults, slotLines, slotTable,
 } from './lib/concept-slots.mjs';
 import { cardTypedFacts } from './lib/card-facts.mjs';
-import { otherOrder, ROOT } from './lib/cards-test-kit.mjs';
+import { otherOrder, ROOT, tempDir } from './lib/cards-test-kit.mjs';
 import { madeOwnSite } from './lib/made-order.mjs';
 
-const own = () => ({ ...madeOwnSite(), amendments: [{ changes: [{ kind:
-  'service', action: 'change', name:
-    'Actions: Nakhla - Stock Start opens the app (book a demo)' }] }] });
 const card = (o = {}) => ({ id: 'card-t-1', idea: 'Two screens, {product:1}'
   + ' and {product:2}', firstScreen: 'The real screen, {product:1}',
 headline: 'One system', lead: '{action:primary}', look: 'x', motion: 'y',
 sectorPattern: 'suite-first: z', ...o });
 
 test('the table holds the order\'s products, marks and actions', () => {
-  const t = slotTable(own());
+  const t = slotTable(madeOwnSite());
   assert.deepEqual(t.products.map((p) => p.name), [
     'Nakhla - Stock', 'Nakhla - Bookings']); // 5bi: in the brief's order
   // 5bk: our own site marks no product, so no status slot is offered
   assert.deepEqual(t.products.map((p) => p.mark), [null, null]);
   assert.doesNotMatch(slotLines(t).join(), /status|Live/);
-  assert.equal(t.actions.primary, 'Start Stock');
+  assert.equal(t.actions.primary, 'Book a demo');
   assert.ok(t.facts.includes('7001234'), 'the licence number is a fact');
   assert.equal(slotLines(t).length, 5);
 });
 
 test('a card of slots only stands', () => {
-  assert.deepEqual(slotFaults(card(), slotTable(own())), []);
+  assert.deepEqual(slotFaults(card(), slotTable(madeOwnSite())), []);
 });
 
 test('a typed product name, status, action, licence or year is refused',
   () => {
-    const t = slotTable(own());
+    const t = slotTable(madeOwnSite());
     const say = (patch) => slotFaults(card(patch), t).join(' | ');
     assert.match(say({ headline: 'Nakhla - Bookings, live' }),
       /types "Nakhla - Bookings"/);
@@ -62,18 +60,49 @@ test('a typed product name, status, action, licence or year is refused',
   });
 
 test('a slot the order has no value for is refused', () => {
-  const t = slotTable(own());
+  const t = slotTable(madeOwnSite());
   assert.match(slotFaults(card({ lead: '{product:4}' }), t).join(),
     /\{product:4\}.*no value/);
 });
 
 test('slots fill from the records, never from a model', () => {
-  const t = slotTable(own());
+  const t = slotTable(madeOwnSite());
   const f = fillCard(card(), t);
   assert.match(f.idea, /Nakhla - Stock and Nakhla - Bookings/);
   assert.equal(fillSlots('{brand}', t).text, 'Nakhla');
   assert.deepEqual(fillSlots('{status:2}', t).missing, ['{status:2}']);
   assert.deepEqual(fillSlots('{product:9}', t).missing, ['{product:9}']);
+});
+
+/** A made client whose one record is its signed intake answer. */
+const clientWith = (id, action) => {
+  const file = path.join(tempDir('cards-act-'), 'signed-intake.json');
+  fs.writeFileSync(file, JSON.stringify({ floor: action
+    ? { action: { value: action } } : {} }));
+  return { orderId: id, client: id, intake: { kind: 'chat', file } };
+};
+
+test('button words are what the client said a visitor should do', () => {
+  for (const said of ['Book a visit', 'Message us on WhatsApp']) {
+    const t = slotTable(clientWith('made', said));
+    assert.deepEqual(t.actions, { primary: said });
+    assert.deepEqual(slotLines(t), [`{action:primary} = ${said}`]);
+    // one answer is one button: a second is never made up
+    assert.deepEqual(fillSlots('{action:secondary}', t).missing,
+      ['{action:secondary}']);
+  }
+  assert.throws(() => slotTable(clientWith('mute-shop')),
+    /mute-shop: the intake answer "action".*is missing/);
+});
+
+test('a readiness mark only where the brief says so of the product', () => {
+  const t = slotTable(otherOrder());
+  assert.deepEqual(t.products.map((p) => p.mark), ['Live', 'Live', 'Live']);
+  // listed for the page, said by the brief to be neither: no mark
+  const more = { ...otherOrder(), briefItems: ['Acme - Dental',
+    'Acme - Payroll'] };
+  assert.deepEqual(slotTable(more).products.map((p) => p.mark),
+    ['Live', null]);
 });
 
 test('another order gets its own table: nothing is special to one order',
@@ -82,11 +111,12 @@ test('another order gets its own table: nothing is special to one order',
     const t = slotTable(o);
     assert.equal(t.products.length, 3);
     assert.equal(t.products[2].name, 'Acme - Physio');
-    assert.equal(t.actions.primary, 'Contact');
+    assert.equal(t.actions.primary, 'Book a visit');
     assert.match(slotFaults(card({ lead: 'Acme - Dental now' }), t)
       .join(), /types "Acme - Dental"/);
+    // one button on file is one button: no second is made of the first
     assert.equal(actionLabels({ actions: { primary: 'Book' } })
-      .secondary, 'Book');
+      .secondary, undefined);
   });
 
 test('the tools and the contract refuse the same typed facts', () => {
