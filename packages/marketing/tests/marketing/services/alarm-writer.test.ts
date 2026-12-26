@@ -59,9 +59,14 @@ describe("a row whose writer named no shelf", () => {
       .toEqual({ ok: true });
   });
 
-  it("is left alone on a talk's own row", () => {
-    for (const subject of ["talk t1", "act T1", "cancelled t1"]) {
-      expect(MarketingAlarm.parse(row(subject)).shelf).toBeUndefined();
+  it("is left alone on a talk's own row, by its field", () => {
+    expect(MarketingAlarm.parse({ ...row("talk t1"), ofTalk: "t1" }).shelf)
+      .toBeUndefined();
+  });
+
+  it("is filed whatever its subject starts with", () => {
+    for (const subject of ["talk t1", "act on this", "cancelled plan"]) {
+      expect(MarketingAlarm.parse(row(subject)).shelf).toBe("run");
     }
   });
 });

@@ -171,7 +171,7 @@ export function callOf({ s, film, start, speaker, guest, plate, prompt }) {
 export async function guestOf({ film, id, dir, d }) {
   if (!film.guest) return undefined;
   const p = await d.portrait({ look: film.guest.look,
-    shape: shapeOfFilm(film) });
+    shape: shapeOfFilm(film), piece: `${id} guest` });
   const file = path.join(dir, `${id}-guest.png`);
   fs.writeFileSync(file, p.bytes);
   const faces = await d.faces(file);

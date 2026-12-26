@@ -72,6 +72,26 @@ describe("every agent run is a unit", () => {
   });
 });
 
+describe("a unit whose run is on record", () => {
+  it("is not handed back for a take that placed none", async () => {
+    const db = await freshDb();
+    const h = await host(db, { now: hand(undefined, 50) });
+    const first = await h.queue.enqueue({ client: CLIENT, kind:
+      "agent-run", key: "run:t3", payload: { task: { id: "t3" } } });
+    await db.query("update queue_units set state = 'done', result = $2 "
+      + "where id = $1", [first.unit.id,
+      JSON.stringify({ run: { id: "run-9", task: "t3" } })]);
+    const booked = new Set<string>();
+    const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
+      { kept: async (_c, id) => booked.has(id) });
+    const task = { id: "t3" } as never;
+    expect(await runner.collect!(CLIENT, task)).toMatchObject({ ok: true });
+    booked.add("run-9");
+    expect(await runner.collect!(CLIENT, task)).toBeUndefined();
+    await h.close();
+  });
+});
+
 describe("a run that never left the queue", () => {
   it("is not started; one that began and ran long is a failure",
     async () => {

@@ -7,6 +7,7 @@
 // asked again by the order's clock.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
@@ -26,6 +27,13 @@ function tell(a, t) {
     return;
   }
   const file = path.join(root, a.job, 'people', 'held.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  // read and written in one turn of the list's lock
+  withFile(file, () => fileRow(file, a, t));
+}
+
+/** The floor's row of talk `t` of `a`, once. */
+function fileRow(file, a, t) {
   const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
@@ -36,7 +44,6 @@ function tell(a, t) {
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
-  fs.mkdirSync(path.dirname(file), { recursive: true });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
   // a silent maker of a confirmed ruling is marked on the hold itself

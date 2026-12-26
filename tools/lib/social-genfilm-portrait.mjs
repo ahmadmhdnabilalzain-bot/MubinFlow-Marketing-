@@ -11,7 +11,7 @@ const DOOR = { personOf, peopleShot, pictureModel };
 /** `{ bytes, costUsd }` of one believed picture of one face, or an
  * error: never a stand-in, never a picture without the face. */
 export async function judgedPortrait({ look, brief, job, dir, tail = '',
-  door = DOOR, shape = REEL }) {
+  door = DOOR, shape = REEL, piece }) {
   const c = characterOf({ business: brief?.business, order: brief?.order });
   if (!c.ok) throw new Error(c.why);
   // a speaker and a guest are two people: the look is part of who
@@ -23,7 +23,7 @@ export async function judgedPortrait({ look, brief, job, dir, tail = '',
     .pictureModel('people', { width: shape.width, height: shape.height }) };
   await door.personOf(o, character, look);
   const shot = await door.peopleShot(o, { prompt: `${p.prompt}${tail}`,
-    character: character.id });
+    character: character.id, piece });
   if (shot.faceless) throw new Error('no picture of this person with a face '
     + 'was believed, so no shot was paid for');
   return { bytes: shot.bytes, costUsd: shot.costUsd ?? 0 };

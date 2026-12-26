@@ -12,6 +12,12 @@ export type MarketingTakeBack = { takeBack: boolean; words: string };
 
 const TOOK_BACK = "the manager took the earlier decision back";
 
+/** True where the latest turn is the manager's express take-back. */
+export const marketingTalkTookBack = (t: MarketingTalk): boolean => {
+  const x = t.turns?.at(-1);
+  return x?.kind === "event" && x.text === TOOK_BACK;
+};
+
 const last = (t: MarketingTalk, kind: "ruling" | "answer") => t.turns
   .filter((x) => x.kind === kind && x.by === t.ruler).at(-1)?.text;
 

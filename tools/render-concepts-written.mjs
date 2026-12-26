@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderConceptsWritten } from './lib/concepts-written.mjs';
+import { writeAtomic } from './lib/atomic-write.mjs';
 
 const [file, flag, out] = process.argv.slice(2);
 if (!file) {
@@ -22,5 +23,5 @@ if (!order.records?.some((r) => r.artifact === 'website-concept'
 }
 const to = flag === '--out' ? out
   : path.join(dir, 'docs', 'concepts-written.md');
-fs.writeFileSync(to, renderConceptsWritten(rec, order.client));
+writeAtomic(to, renderConceptsWritten(rec, order.client));
 console.log(`WROTE ${path.relative(process.cwd(), to)}`);

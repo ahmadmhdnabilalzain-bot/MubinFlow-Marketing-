@@ -14,7 +14,9 @@ import type {
 } from "./orchestrator";
 import { marketingSetTask } from "./orchestrator-tasks";
 import { marketingHeldAlarm, marketingHeldOver } from "./talks-held";
-import { marketingKept } from "./talks-read";
+import {
+  marketingKept, marketingKeptAll, marketingUnreadTell,
+} from "./talks-read";
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
@@ -57,10 +59,10 @@ async function ended(p: Ports, start: MarketingRunStart, version: number,
  * finished it. */
 async function found(p: Ports, d: Deps, task: MarketingTask,
   start: MarketingRunStart, version: number): Promise<boolean> {
-  const runs = await p.store.list(task.client, "agent-run",
+  const runs = await marketingKeptAll(p.store, task.client, "agent-run",
     (r) => r.task === task.id);
-  // unread: nothing is said of the start until the runs answer
-  if (!runs.ok) return true;
+  // unread: counted, and nothing is said of the start until they answer
+  if (runs.is === "unread") return true;
   const made = runs.records.length > start.before
     ? runs.records.map((r) => r.record)
       .sort((a, b) => a.startedAt.localeCompare(b.startedAt)).at(-1)
@@ -73,7 +75,7 @@ async function found(p: Ports, d: Deps, task: MarketingTask,
     }
     return true;
   }
-  const held = await p.runner.collect?.(task.client, task)
+  const held = await p.runner.collect?.(task.client, task, start.at)
     .catch(() => undefined);
   if (held === undefined) return false;
   // still going: waited for
@@ -85,8 +87,11 @@ async function found(p: Ports, d: Deps, task: MarketingTask,
 /** Takes up every start on file; how many were finished. */
 export async function marketingFinishKept(p: Ports, d: Deps,
   client: string): Promise<number> {
-  const l = await p.store.list(client, "run-start");
-  if (!l.ok) return 0;
+  const l = await marketingKeptAll(p.store, client, "run-start");
+  if (l.is === "unread") {
+    await marketingUnreadTell(p.store, client, await marketingRunInstant(p));
+    return 0;
+  }
   let n = 0;
   for (const { record: start, version } of l.records) {
     const got = await marketingKept(p.store, client, "task", start.id);
@@ -105,5 +110,7 @@ export async function marketingFinishKept(p: Ports, d: Deps,
       await lost(p, task, start);
     }
   }
+  // a list that keeps failing has its one row
+  await marketingUnreadTell(p.store, client, await marketingRunInstant(p));
   return n;
 }

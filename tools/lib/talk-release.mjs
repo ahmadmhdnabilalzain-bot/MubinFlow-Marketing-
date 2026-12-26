@@ -5,17 +5,25 @@
 // `said.clock`: nobody answered; a silent talk is only asked again.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
+import { afterRelease } from './held-join.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
 
-/** A second read that ended in a stop takes the words as they are. */
+/** A ruling against, not yet met: what its release says is for the maker,
+ * confirmed or not. */
+const againstOwed = (t) => t.ruler !== undefined && t.stands === false
+  && !t.acted;
+
+/** Words filed with nothing reopened: a second read that ended in a stop,
+ * and a ruling against that is not held, take them as they are. */
 function heard(t, how, done) {
   done.push(t.id);
   return { ...t, turns: [...t.turns, { by: how.by, kind: 'event',
@@ -34,8 +42,10 @@ function released(value, how, done) {
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
     // a run that died while asking again left neither hold nor answer
-    if (!(held(value) || value.turns.at(-1)?.reasked)
+    const shut = held(value) || value.turns.at(-1)?.reasked;
+    if (!(shut || (how.matter && againstOwed(value)))
       || !how.wanted(value.id)) return value;
+    if (!shut) return heard(value, how, done);
     done.push(value.id);
     return reopen(value, how.words, how.by);
   }
@@ -55,18 +65,21 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
     || !fs.readFileSync(file, 'utf8').includes('"turns"')) return done;
   const before = done.length;
   const how = { words, by, clock, matter, wanted: onMatter(matter) };
-  let kept;
-  try {
-    kept = readKept(file, null);
-  } catch {
-    // an unreadable file holds its own row; it takes no words
-    return done;
-  }
-  const value = released(kept, how, done);
-  if (done.length > before) {
-    keepJson(file, value);
-    refreshTalks(file);
-  }
+  // read and written under one hold of the lock: nothing slips between
+  withFile(file, () => {
+    let kept;
+    try {
+      kept = readKept(file, null);
+    } catch {
+      // an unreadable file holds its own row; it takes no words
+      return;
+    }
+    const value = released(kept, how, done);
+    if (done.length > before) {
+      keepJson(file, value);
+      refreshTalks(file);
+    }
+  });
   return done;
 }
 
@@ -114,6 +127,10 @@ export async function releaseRow(orderFile, job, said, seats) {
       releaseHeld(d, words, by, matter, said.clock);
     }
   }
-  changeRows(orderFile, job, matter, (r) => (stillHeld
-    ? { ...r, at: new Date().toISOString() } : null));
+  // a talk a dead run left open keeps its one row until it closes: the
+  // clock only starts its step again
+  changeRows(orderFile, job, matter, (r) => {
+    if (stillHeld) return { ...r, at: new Date().toISOString() };
+    return said.clock && r.open ? r : afterRelease(r);
+  });
 }

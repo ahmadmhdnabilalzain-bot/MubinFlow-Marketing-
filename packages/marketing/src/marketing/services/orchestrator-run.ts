@@ -22,7 +22,7 @@ import {
   marketingKeepRun, marketingRunStarted, marketingTellOnce as tellOnce,
 } from "./orchestrator-keep";
 import { marketingFinishKept } from "./orchestrator-kept";
-import { marketingUnreadTell } from "./talks-read";
+import { marketingKeptAll, marketingUnreadTell } from "./talks-read";
 import { marketingTalksOwed, marketingTellUnclosed } from "./talks-unclosed";
 
 type Ports = MarketingOrchestratorPorts;
@@ -56,9 +56,13 @@ async function budgetOk(p: Ports, d: Deps, client: string,
 /** The runs made for the tasks of a period: the bound counts these. */
 export async function countRuns(p: Ports, client: string, period: string):
   Promise<number> {
-  const t = await p.store.list(client, "task", (x) => x.period === period);
-  const r = await p.store.list(client, "agent-run");
-  if (!t.ok || !r.ok) return Number.MAX_SAFE_INTEGER;
+  const t = await marketingKeptAll(p.store, client, "task",
+    (x) => x.period === period);
+  const r = await marketingKeptAll(p.store, client, "agent-run");
+  // unread: the bound cannot be judged, so nothing runs; the row tells
+  if (t.is === "unread" || r.is === "unread") {
+    return Number.MAX_SAFE_INTEGER;
+  }
   const ids = new Set(t.records.map((x) => x.record.id));
   return r.records.filter((x) => ids.has(x.record.task)).length;
 }
@@ -87,7 +91,11 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
     return "pending";
   }
   // the start is on file before anything is bought; one start at a time
-  if (!await marketingRunStarted(p, task)) return "pending";
+  if (!await marketingRunStarted(p, task)) {
+    const at = await p.clock.now();
+    if (at.ok) await marketingUnreadTell(p.store, client, at.instant);
+    return "pending";
+  }
   const live = { ...task, state: "running" as const };
   const tools = d.tools.forRun({ client, agent: task.agent, task: live,
     step: s });
@@ -102,10 +110,11 @@ export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   period: string): Promise<number> {
   let n = await marketingFinishKept(p, d, client);
   if (p.runner.collect === undefined) return n;
-  const l = await p.store.list(client, "task",
+  const l = await marketingKeptAll(p.store, client, "task",
     (x) => x.state === "running"
       && (x.period === period || x.artifact === "consult"));
-  if (!l.ok) return n;
+  // unread: counted here, told by the walk
+  if (l.is === "unread") return n;
   for (const t of l.records) {
     const r = await p.runner.collect(client, t.record).catch(() => undefined);
     if (r === undefined || (!r.ok && r.code === "pending")) continue;

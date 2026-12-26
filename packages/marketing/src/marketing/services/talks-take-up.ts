@@ -18,6 +18,7 @@ import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow, type MarketingTalkAfter } from "./talks";
 import { marketingStandingRow } from "./standing-row";
 import { MARKETING_TALK_NAME } from "./talk-ids";
+import { marketingWhichOrderAgain } from "./which-order";
 import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
@@ -195,6 +196,7 @@ async function takeUp(ops: MarketingStore, client: string,
     }
   }
   await oldNames(ops, client, l.records.map((r) => r.record), now);
+  await marketingWhichOrderAgain(ops, client, now);
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));

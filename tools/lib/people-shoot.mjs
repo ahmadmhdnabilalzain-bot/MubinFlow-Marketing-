@@ -7,6 +7,7 @@ import { heldError } from './held-row.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { AgeRefused } from './people-age.mjs';
 import { TAKES } from './people-takes.mjs';
 
@@ -39,9 +40,12 @@ export function takeFiles(dir, what) {
   const at = (turn, ext) => path.join(to, `${turn}.${ext}`);
   return {
     filed(turn) {
-      if (!fs.existsSync(at(turn, 'json'))) return null;
-      const t = JSON.parse(fs.readFileSync(at(turn, 'json')));
       const png = fs.existsSync(at(turn, 'png'));
+      const rec = fs.existsSync(at(turn, 'json'));
+      if (!png && !rec) return null;
+      // bytes with no record yet are a paid take still to be judged
+      const t = rec ? JSON.parse(fs.readFileSync(at(turn, 'json')))
+        : { prompt: '' };
       if (!png && !t.verdict) return null;
       return { ...t, bytes: png ? fs.readFileSync(at(turn, 'png')) : null };
     },
@@ -49,8 +53,9 @@ export function takeFiles(dir, what) {
       fs.mkdirSync(to, { recursive: true });
       const { bytes, loop, record, costUsd, ...rest } = take;
       if (verdict?.underage) fs.rmSync(at(turn, 'png'), { force: true });
-      else if (bytes) fs.writeFileSync(at(turn, 'png'), bytes);
-      fs.writeFileSync(at(turn, 'json'), JSON.stringify({ ...rest, loop,
+      else if (bytes) writeAtomic(at(turn, 'png'), bytes);
+      // the verdict is filed with its take in one write
+      writeAtomic(at(turn, 'json'), JSON.stringify({ ...rest, loop,
         verdict }));
     },
     drop: () => fs.rmSync(to, { recursive: true, force: true }),
@@ -67,18 +72,34 @@ export async function judged(judge, bytes) {
 
 /** One turn: the filed take, or a new one, judged and filed. */
 export async function turnTake({ turn, make, judge, files = {}, keep,
-  carried }) {
+  carried, failed }) {
   let take = files.filed?.(turn);
   let paid = 0;
   if (!take) {
-    take = { ...await make(), ...(carried && { carried }) };
+    try {
+      take = { ...await make(), ...(carried && { carried }) };
+    } catch (e) {
+      failed?.(e);
+      throw e;
+    }
     paid = take.costUsd ?? 0;
     files.file?.(turn, take, null);
+    take.stored?.();
   }
   const verdict = take.verdict ?? await judged(judge, take.bytes);
   const record = take.bytes && keep?.(take, verdict, turn);
   files.file?.(turn, take, verdict);
   return { ...take, verdict, record, paid };
+}
+
+/** The talk hears a take once: a filed one read back says nothing again,
+ * so nothing is ruled twice. Gives the order that now holds, where one
+ * does: from `hear()`, or from `standing()` for a take already heard. */
+export async function hearOnce(files, turn, take, hear, standing) {
+  if (take.heard) return standing?.();
+  const order = await hear?.();
+  files?.file?.(turn, { ...take, heard: true }, take.verdict);
+  return order;
 }
 
 /** The one more take a release buys, after `was`. */
@@ -104,10 +125,13 @@ export async function shootJudged(ports) {
   let ruled;
   const run = async (turn, make, { judge = ports.judge, carried } = {}) => {
     const t = await turnTake({ turn, make, judge, files: ports.files,
-      keep: ports.keep, carried });
+      keep: ports.keep, carried,
+      failed: (e) => ports.unanswered?.(turn, e) });
     // a ruling that the take does not stand orders the next one
-    const order = await ports.heard?.({ verdict: t.verdict,
-      bytes: t.bytes ?? turn, carried: t.carried ?? null });
+    const order = await hearOnce(ports.files, turn, t,
+      () => ports.heard?.({ verdict: t.verdict, bytes: t.bytes ?? turn,
+        carried: t.carried ?? null, prompt: t.prompt }),
+      () => ports.gate?.().order);
     cost += t.paid;
     ruled = order ?? ruled;
     return { ...t, order };
@@ -133,6 +157,8 @@ export async function shootJudged(ports) {
   for (const [n, kind] of kinds.entries()) {
     const was = t;
     const order = was.order ?? ports.gate().order;
+    if (!ports.files?.filed?.(`released-${n + 1}`)
+      && ports.spend?.(`released-${n + 1}`) === false) break;
     t = await run(`released-${n + 1}`,
       ...released(ports, was, kind, order));
     if (t.verdict.believed) return done(t, kind === 'faceless');

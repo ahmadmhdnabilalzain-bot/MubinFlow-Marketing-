@@ -10,8 +10,6 @@ import {
   type MarketingSupportAsk, type MarketingSupportDrafter,
 } from "../../../src/marketing";
 import { tryCounter } from "../try-counter-kit";
-import type { MarketingTalkSubject } from
-  "../../../src/marketing/services/talks-held";
 
 const AT = "2026-12-20T09:00:00.000Z", C = "operator-own";
 const WORDS = "The agent is back on; ask it again.";
@@ -33,7 +31,8 @@ describe("an id no shelf knows", () => {
   it("is refused with a plain reason and records nothing", async () => {
     const s = marketingMemoryStore();
     await marketingHeldAlarm(s, C,
-      "talk nowhere" as MarketingTalkSubject, "x", "held", AT);
+      { subject: "talk nowhere",
+        talk: { id: "nowhere" } as never }, "x", "held", AT);
     expect(await answer(s, "talk nowhere")).toEqual({ ok: false,
       why: "no shelf keeps this talk; nothing was recorded" });
     expect((await alarms(s))[0]!.answer).toBeUndefined();

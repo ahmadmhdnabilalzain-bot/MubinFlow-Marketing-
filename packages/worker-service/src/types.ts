@@ -60,7 +60,9 @@ export type HeldRow = { order: string | null; matter: string; why: string;
   /** How often its matter went up past a silent manager. */
   handUp?: number;
   /** Where not the account manager: a manager with nobody above. */
-  to?: "operations-manager" };
+  to?: "operations-manager";
+  /** What the row said before it changed: a changed row is news. */
+  history?: { why: string; at: string }[] };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform

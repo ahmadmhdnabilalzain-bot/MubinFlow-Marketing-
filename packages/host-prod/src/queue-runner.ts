@@ -39,7 +39,7 @@ export function queuedRunner(db: SqlRunner,
   },
   /** What became of the run placed for a task; the unit that `place`
    * would take, found without placing one. */
-  collect: async (client, task) => {
+  collect: async (client, task, since) => {
     let u: Unit | null = null;
     for (let i = 0; ; i++) {
       const found = await unitByKey(db, client, keyOf(task.id, i));
@@ -47,7 +47,12 @@ export function queuedRunner(db: SqlRunner,
       u = found;
       if (!ended(u) && !await usedUp(client, u, o.kept)) break;
     }
-    if (u === null) return undefined;
+    // a used-up unit answered an earlier take, and so did one that
+    // failed before this take began: neither is this one's
+    if (u === null || await usedUp(client, u, o.kept) || (ended(u)
+      && since !== undefined && u.createdMs < Date.parse(since))) {
+      return undefined;
+    }
     return endOf(u) ?? marketingRefuse("pending", "the run is in the queue");
   } };
 }

@@ -97,7 +97,7 @@ export function earlierMade(ctx, seats, left) {
   const { reviewer } = seatsOf(ctx);
   const ask = asking(seats);
   return unfinished({ talks: ctx.record.talks, save: seats.save,
-    ...rowsFor(ctx), matter: id,
+    ...rowsFor(ctx), matter: id, nextRun: true,
     // a confirmed talk stays in sight, so that its row is removed
     // (one held for another reason is the make's own to refuse)
     of: (t) => t.id === id && (unheard(t)
@@ -140,7 +140,8 @@ export async function madeTalk(ctx, faults, make, seats) {
     rule: madeRule(ask, make.left),
     have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
       `--- the ruling ---\n${t.answer}`),
-    save: seats.save, act,
+    // with no make left the loop's own row says so (gen-loop-make)
+    save: seats.save, act, nextRun: true,
   });
 }
 

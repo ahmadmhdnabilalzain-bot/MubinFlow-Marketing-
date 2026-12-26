@@ -24,6 +24,8 @@ async function rig() {
       state.cut.includes(`create ${k}`) ? no : s.create(c, k, v),
     replace: (c: string, k: string, v: unknown, n: number) =>
       state.cut.includes(`replace ${k}`) ? no : s.replace(c, k, v, n),
+    list: (c: string, k: string, f?: unknown) =>
+      state.cut.includes(`list ${k}`) ? no : s.list(c, k, f),
     get: (c: string, k: string, key: string) =>
       state.cut.includes(`get ${k}`) ? no : s.get(c, k, key),
     ...(s.transaction ? { transaction: (c: string, step: any) =>
@@ -191,4 +193,23 @@ describe("another run under the same id", () => {
     expect(starts.length).toBeGreaterThan(0);
     expect(starts.every((s: any) => s.run.id === id)).toBe(true);
   });
+});
+
+describe("the run list unread", () => {
+  const unread = async (x: Rig) => (await x.all("alarm")).filter((a: any) =>
+    a.subject === "unread the agent-run records" && !a.closedAt);
+  it("holds lost starts aloud, with one row, gone when it reads",
+    async () => {
+      const x = await rig();
+      x.state.cut = ["create agent-run", "replace run-start"];
+      x.state.idle = true;
+      await x.walk();
+      x.state.cut = ["list agent-run"];
+      for (let n = 0; n < 8; n += 1) await x.walk();
+      expect(await unread(x)).toHaveLength(1);
+      x.state.cut = [];
+      for (let n = 0; n < 2; n += 1) await x.walk();
+      expect(await unread(x)).toEqual([]);
+      expect((await rows(x)).length).toBeGreaterThan(0);
+    });
 });

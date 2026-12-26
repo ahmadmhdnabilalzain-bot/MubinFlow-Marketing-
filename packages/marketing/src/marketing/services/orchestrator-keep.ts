@@ -11,7 +11,9 @@ import type {
 import { marketingSetTask } from "./orchestrator-tasks";
 import { marketingAskAgain, marketingCloseRun } from "./talks-confirm-wait";
 import { marketingHeldOver } from "./talks-held";
-import { marketingKept, marketingUnreadTell } from "./talks-read";
+import {
+  marketingKept, marketingKeptAll, marketingUnreadTell,
+} from "./talks-read";
 import {
   marketingTalksOwed, marketingTalkTask, marketingUnclosedMark,
 } from "./talks-unclosed";
@@ -39,12 +41,15 @@ export async function marketingTellOnce(p: Ports, client: string,
  * cannot be written: then nothing is bought. */
 export async function marketingRunStarted(p: Ports,
   task: MarketingTask): Promise<boolean> {
-  const had = await p.store.list(task.client, "agent-run",
+  const had = await marketingKeptAll(p.store, task.client, "agent-run",
     (x) => x.task === task.id);
-  if (!had.ok) return false;
+  if (had.is === "unread") return false;
   const w = await p.store.create(task.client, "run-start", {
     client: task.client, id: task.id, before: had.records.length,
     at: await marketingRunInstant(p) });
+  if (!w.ok && w.code !== "exists") {
+    await marketingTellOnce(p, task.client, task.id, "start-not-kept");
+  }
   return w.ok;
 }
 
