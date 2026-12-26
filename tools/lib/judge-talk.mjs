@@ -18,6 +18,9 @@ export const RULE_FORM = ' stands true: the work goes on as it stands; '
   + 'still not right then stops and goes to our own team.';
 /** A fact of code, filed as an event: nobody's words. */
 const AGAIN = 'The work was made again.';
+/** What a command says of work handed in again on an open talk. */
+export const SAME_WORK = 'same file as last time: the judge\'s points stand, '
+  + 'nothing was asked';
 
 /** The ruler's and the sides' moves. `say(agent, { model, system, task })`
  * is one call of that agent's seat and gives its words back. `act`: the

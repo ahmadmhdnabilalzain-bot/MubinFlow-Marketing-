@@ -9,7 +9,7 @@ import path from 'node:path';
 import { handInWhy } from './hand-in.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { createHash } from 'node:crypto';
-import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
+import { judgeTalk, latestTalk, ruledMet, ruledStop, SAME_WORK, upSeats }
   from './judge-talk.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { atHome } from './talk-home.mjs';
@@ -87,13 +87,17 @@ function seenPair(task, work, ours, rival) {
 /** The judge's own sentence on the pair, as it was filed. */
 const sentence = (v) => [v.reasons?.verdict ?? []].flat().join(' ');
 
-/** Before the judge is asked or paid: why a ruled piece is not handed to
- * them, else ''. It waits while it is the version ruled on, or empty. */
+/** Before the judge is asked or paid: why a piece is not handed to them,
+ * else ''. A returned one waits while it is the same as last time; a ruled
+ * one while it is the version ruled on, or empty. */
 export function noNewPiece(file, { piece, version, pictures = [] }) {
   const rec = readKept(file, {});
   const base = `${piece
     ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
   const talk = latestTalk(rec.talks ?? [], base);
+  // the same piece on an open talk is no new round (no bytes, no print)
+  if (talk?.state === 'open' && !talk.ruler
+    && rec.judged?.[base] === version) return SAME_WORK;
   if (!talk || talk.state !== 'confirmed' || !ruledStop(talk)
     || talk.acted) return '';
   if (pictures.some((p) => !p.bytes?.length)) {
@@ -166,6 +170,8 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     if (!(talk?.stands === false && !talk.acted)) throw e;
     console.log(`held: ${e.message}`);
   }
+  // the version the judge has had, for noNewPiece
+  rec.judged = { ...rec.judged, [base]: v.version };
   save();
   handInRow(talk, maker, job);
   return talk;

@@ -14,6 +14,17 @@ const waits = (t) => !!t && (silentHeld(t)
   || !['open', 'confirmed'].includes(t.state)
   || (ruledStop(t) && !t.acted));
 
+/** A talk returned to its maker, before any ruling. */
+const open = (t) => t?.state === 'open' && !t.ruler;
+
+/** True where the run would only hand the same work to an open talk again:
+ * no new round, nothing is asked. `kept`: keptJudgement(a). */
+export function sameAsLast(a, kept) {
+  if (kept?.talked !== true) return false;
+  const { talks } = talksAt(talksFile(a));
+  return open(latestTalk(talks, baseOf(talks, a)));
+}
+
 /** `judged.take` is the print of the work the judge was shown, taken
  * before it was asked. */
 export const keepJudgement = (a, judged) => writeAtomic(judgedFile(a),
@@ -27,6 +38,8 @@ export function keptJudgement(a) {
   const { talks } = talksAt(talksFile(a));
   const talk = latestTalk(talks, baseOf(talks, a));
   // `talked` false: the run died before its talk had this judgement
-  return kept.take === takeOf([a.task, ...a.media])
-    && (kept.talked === false || waits(talk)) ? kept : undefined;
+  // the same work on a talk not yet closed is not paid for again
+  return kept.take === takeOf([a.task, ...a.media]) && (kept.talked === false
+    || open(talk) || waits(talk))
+    ? kept : undefined;
 }

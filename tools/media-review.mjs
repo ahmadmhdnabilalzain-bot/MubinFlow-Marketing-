@@ -37,7 +37,8 @@ import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
 import { alreadyConfirmed, keepJudgement, keptJudgement, mediaTalk,
-  noNewTake, returnedBy, reviewTalkFault, VERDICT_NOTE }
+  noNewTake, returnedBy, reviewTalkFault, VERDICT_NOTE, sameAsLast,
+  SAME_WORK }
   from "./lib/media-talk.mjs";
 import { takeOf } from "./lib/media-piece.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
@@ -383,6 +384,11 @@ export async function main(argv = process.argv.slice(2), d = {}) {
   const ask = d.ask ? orderAsk(d.ask, a.order)
     : orderAsk(claudeAsk, a.order);
   const kept = keptJudgement(a);
+  if (sameAsLast(a, kept)) {
+    console.log(SAME_WORK);
+    process.exitCode = 3;
+    return;
+  }
   const judged = kept ?? await bought(a, bar, ask);
   // filed before the talk: a death inside it buys no second judgement
   if (!kept) keepJudgement(a, { ...judged, talked: false });

@@ -31,6 +31,8 @@ const NO_MAKER = {
   'approval-same': 'shows the manager their own earlier rulings',
   'approval-talks': 'asks whether a ruling is there',
   'build-ruled': 'asks whether a ruling is there',
+  'card-preview-talk': 'shows the reader the ruling; the maker has the '
+    + 'engine\'s order',
   'card-held': 'asks whether a ruling is there',
   'cards-talk': 'records why a card was dropped',
   'comment-take': 'the case for the senior: no maker acts',
@@ -53,6 +55,8 @@ const NO_MAKER = {
   'talk-due': 'the clock',
   'talk-maker': 'marks what was ruled on',
   'talk-manager': 'what the manager is asked',
+  'talk-rework': 'reads the turns since the ruling; the writer has the '
+    + 'engine\'s order',
   'talk-ruled': 'asks whether a ruling is there',
   'talk-seats': 'gives the words to the roads named here',
   'talk-second': 'what the manager is asked again',

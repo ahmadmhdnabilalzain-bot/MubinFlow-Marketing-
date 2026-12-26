@@ -1,13 +1,12 @@
 // When a ruled talk is held and by whose silence, what releases it, and
 // how many tries the ruled work has had.
-import { onFile } from './work-print.mjs';
+import { onFile, TRIED } from './work-print.mjs';
 import { askerOwes } from './talk-asker.mjs';
 import { askManagerAgain, managerOwes, sinceRelease }
   from './talk-manager.mjs';
 import { askerNo, waits } from './talk-state.mjs';
 
-/** What every try's mark starts with. */
-export const TRIED = 'A try at the ruled work';
+export { TRIED };
 export const PAID_TRIED = `${TRIED} begins.`;
 export const FREE_TRIED = `${TRIED}, which costs no make, begins.`;
 

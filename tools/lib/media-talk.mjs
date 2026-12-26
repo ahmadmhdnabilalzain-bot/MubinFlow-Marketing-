@@ -20,7 +20,9 @@ import { orderText, workRead } from './ruled-order.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { atHome } from './talk-home.mjs';
 
-export { keepJudgement, keptJudgement } from './media-judged.mjs';
+export { keepJudgement, keptJudgement, sameAsLast }
+  from './media-judged.mjs';
+export { SAME_WORK } from './judge-talk.mjs';
 export { alreadyConfirmed, noNewTake } from './media-take.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '

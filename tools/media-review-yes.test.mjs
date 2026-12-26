@@ -51,7 +51,11 @@ test('a late yes buys no review and no take', async () => {
     return code;
   };
   const open = () => reviewTalkFault(fs.readFileSync(at('review.md'), 'utf8'));
-  for (let i = 0; i < 4; i += 1) await run();
+  // each round brings a new take: the same file twice is no round
+  for (let i = 0; i < 4; i += 1) {
+    at('a.png', `round ${i}`);
+    await run();
+  }
   assert.match(open(), /not confirmed|stops/);
   const bought = state.reviews;
   state.asks = 0;
