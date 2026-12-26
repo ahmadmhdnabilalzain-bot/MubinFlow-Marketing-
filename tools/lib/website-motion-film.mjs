@@ -1,6 +1,7 @@
 // The website's film through the film road (social-genfilm.mjs), never a
 // second one: a silent film of a few shots, asked of the writer seat and
 // made by the road's real doors under the order's job and spend.
+import { keptJson } from './needed-file.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { conceptText } from './preview-prompt.mjs';
@@ -35,11 +36,10 @@ const revision = (film, words) => '\n\nThe client asked for a change, in '
 /** The film's script, written once and kept: what the client approves is
  * what is filmed. A change they asked for is written over it.
  * { film, costUsd } | { refusal }. */
-async function script({ ask, concept, dir, id }, words) {
+export async function script({ ask, concept, dir, id }, words) {
   const file = path.join(dir, `${id}.script.json`);
   // with what writing it cost, so the film's record carries it
-  const held = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  const held = keptJson(file, 'kept film script', { dir });
   if (held && !words) return held;
   const said = await ask({ work: 'website-motion',
     step: 'draft', model: SONNET,

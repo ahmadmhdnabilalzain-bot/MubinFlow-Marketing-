@@ -2,6 +2,7 @@
 // seat that asks sets them; a missing one is asked of a seat once, never
 // guessed from the scene's prose. A man and a woman of one job are two
 // people, and the same one asked twice is one casting.
+import { keptJson } from './needed-file.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,7 +50,8 @@ async function asked({ scene, set, context, ask, dir }) {
   const task = castTask(scene, set, context);
   const file = dir && path.join(dir, 'cast', 'asked', `${createHash('sha256')
     .update(task).digest('hex').slice(0, 16)}.json`);
-  if (file && fs.existsSync(file)) return JSON.parse(fs.readFileSync(file));
+  const had = file ? keptJson(file, 'kept cast answer', { dir }) : null;
+  if (had !== null) return had;
   let got = {};
   // an answer with no object in it is no answer: asked once more
   for (let n = 0; n < 2 && !Object.keys(got).length; n += 1) {
