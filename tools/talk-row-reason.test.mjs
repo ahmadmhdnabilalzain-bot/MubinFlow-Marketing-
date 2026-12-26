@@ -26,3 +26,19 @@ test('a reason is filed, kept, changed, and goes with the row', () => {
   assert.equal(rowClosed(talk), true);
   assert.deepEqual(order.approvals, []);
 });
+
+test('the release data and piece a step hands over ride on the row', () => {
+  const order = {};
+  const run = (more) => {
+    const talks = atHome([talk], { on: order, job: 'J1', ...more });
+    fromList(talks, talk);
+    talkRow(talk);
+    assert.equal(order.approvals.length, 1);
+    return order.approvals[0];
+  };
+  run({ data: { verdict: 'v.json' }, piece: 'p1' });
+  const kept = run({});
+  assert.deepEqual([kept.verdict, kept.piece], ['v.json', 'p1']);
+  assert.equal(run({ data: { verdict: 'w.json' } }).verdict, 'w.json');
+  assert.equal(order.approvals[0].piece, 'p1');
+});

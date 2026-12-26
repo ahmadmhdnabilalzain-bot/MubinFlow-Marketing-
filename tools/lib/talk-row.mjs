@@ -69,6 +69,10 @@ const added = (row = {}) => {
   return more;
 };
 
+/** True where `row` already holds all of `given`. */
+const carries = (row, given) => Object.entries(given)
+  .every(([k, v]) => JSON.stringify(row[k]) === JSON.stringify(v));
+
 /** `nextRun`: the road's maker makes again in its normal next run, so a
  * ruled talk that only waits for that run files no row (LEDGER 5ef). Once
  * the run has not answered (tries used) it is held and has its row. */
@@ -88,12 +92,15 @@ export function talkRow(talk, { nextRun = false } = {}) {
   const [had, ...more] = rowsHad(at, mine);
   // a run that brings no reason keeps the one the row has
   const reason = home.reason ?? had?.reason;
+  // what the step hands over with the hold: its release data and piece
+  const given = { ...home.data, ...(home.piece && { piece: home.piece }) };
   // exactly one row a talk, naming who owes the answer now, and why
   if (had && !more.length && had.seat === waitsFor(talk)
-    && had.reason === reason && (!home.job || had.order === home.job)) return;
+    && had.reason === reason && carries(had, given)
+    && (!home.job || had.order === home.job)) return;
   if (home.dir) fs.mkdirSync(home.dir, { recursive: true });
   if (had) drop(at, matter, mine);
-  noteTalk(talk, { ...at, reason, keep: added(had),
+  noteTalk(talk, { ...at, reason, keep: { ...added(had), ...given },
     // a name the door had to guess yields to the road that knows it
     guessed: home.job ? false : at.guessed ?? !home.on?.jobNumber,
     order: home.job ?? had?.order ?? at.order }, matter);
