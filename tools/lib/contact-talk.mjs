@@ -12,7 +12,8 @@ import { RULE_FORM } from './judge-talk.mjs';
 import { changeTalk, talkList as store, talksIn }
   from './contact-talks-file.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { held } from './talk-ruling.mjs';
+import { held, silentHeld } from './talk-ruling.mjs';
+import { due } from './talk-due.mjs';
 import { holds } from './talk-say.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { mendTalk, upSeats } from './talk-seats.mjs';
@@ -102,17 +103,26 @@ export async function ruleAgain({ file, say }) {
   }
 }
 
+/** The specialist owes a yes on a mended page. */
+const reads = (t) => t.state === 'answered' && !t.ruler;
+
+/** True where the clock asks a silent yes again now. */
+export const yesDue = (file) => talksIn(file).some((t) => !isAsk(t)
+  && reads(t) && silentHeld(t) && due(t, new Date().toISOString()));
+
 /** A ruled talk not confirmed, or a held one: the yes is asked in time
  * and its row filed. Why it holds, else null: meanwhile no new round. */
 export async function unended({ file, say, jobNumber }) {
   const kept = store(file, jobNumber);
   // a ruled talk both confirmed waits for the mended page, not for a yes
+  // the specialist's silent yes is woken where it is read (closeFindings)
   const ids = new Set(kept.talks.filter((t) => unsettled(t) && !isAsk(t)
-    && (held(t) || (wasRuled(t) && !waits(t)))).map((t) => t.id));
+    && !reads(t) && (held(t) || (wasRuled(t) && !waits(t))))
+    .map((t) => t.id));
   if (!ids.size) return null;
   const { rule, have } = above(say, file);
   try {
-    await unfinished({ ...kept, file, order: jobNumber,
+    await unfinished({ ...kept, file, order: jobNumber, nextRun: true,
       matter: 'the contact check', of: (t) => ids.has(t.id), rule, have });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
@@ -183,6 +193,12 @@ export const letGo = (talks, f, dir) => talks.some((t) => t.to === f.owner
     && j.words === quoted(f.evidence) && j.fault === quoted(f.problem)
     && j.print === printOf(dir, f.page)));
 
+/** The one answer for every road: a ruling on a matter of taste lets go
+ * only a finding the specialist called a judgement (`judged`, its ids),
+ * never a fact. */
+export const lifted = (f, judged, talks, dir) => judged.has(f.id)
+  && letGo(talks, f, dir);
+
 /** The pages of a talk's judgements as they are when the manager rules. */
 function ruledPrints(t, dir) {
   if (!t?.judged || t.ruledOn || !wasRuled(t)) return;
@@ -219,15 +235,18 @@ export async function closeFindings(at, stamp, pages) {
     read.push(await settle(kept.talks, { id: open.id, save,
       again: async (_, t) => (t.turns.some((x) => x.text
         === madeAgain(stamp)) ? LATER : { event: madeAgain(stamp) }),
-      read: async (t) => takeAnswer(at.ctx, { kind: `fix-${who}`,
+      // a silent yes is asked again when the clock wakes the talk
+      read: async (t) => (silentHeld(t) ? LATER : takeAnswer(at.ctx, {
+        kind: `fix-${who}`, once: t.turns.some((x) => x.reasked),
         role: SPECIALIST, step: 'contact-confirm', read: saidOf,
         task: 'You named these faults. Read the mended pages and say '
           + `whether each is put right. ${DATA} Answer one JSON object `
           + 'only: {"settled":true|false,"words":"what you accept, or what '
           + `is still open"}. ${holds('approval', 'change')} ${HONEST}\n\n${
-            turnsOf(t)}\n\n${JSON.stringify(pages)}` }),
-      // a ruling against is owed until a changed page meets it
-      ...above(say, file), act: meetsRuling({ ...at, save }, who,
+            turnsOf(t)}\n\n${JSON.stringify(pages)}` })),
+      // a ruling against is owed until a changed page meets it: the next
+      // build is that run, and the rows of the wait are this check's
+      nextRun: true, ...above(say, file), act: meetsRuling({ ...at, save }, who,
         pages), material: () => JSON.stringify(pages) }));
   }
   return read;

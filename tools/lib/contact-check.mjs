@@ -10,9 +10,9 @@ import { answered, askSeat, askWaits, takeAnswer, Unread }
 import { alone, heldBy, stop, tellHeld } from './contact-hold.mjs';
 import { auditOf, HONEST, signOf } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
-import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
+import { closeFindings, keepRows, lifted, openFindings, openSign, ruledOn,
   ruleAgain,
-  signedTalk, SIGNER, signTalk, SPECIALIST, unended, withRulings }
+  signedTalk, SIGNER, signTalk, SPECIALIST, unended, withRulings, yesDue }
   from './contact-talk.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
@@ -197,12 +197,12 @@ async function checked(ctx, stamp) {
   const made = await signed(ctx, pages, stamp, dead);
   if (made.refused) return { refused: made.refused };
   const talks = list(readOrder(ctx.file).contactTalks);
-  const open = made.audit.findings.filter((f) => !(made.judged.has(f.id)
-    && letGo(talks, f, dir)));
+  const open = made.audit.findings.filter((f) =>
+    !lifted(f, made.judged, talks, dir));
   const failed = dead.length || open.length;
   const entry = { record: stamp, outcome: failed ? 'fail' : 'pass',
     at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit,
-    open };
+    judged: [...made.judged], open };
   // the talks first: an entry on file says they are open
   await openFindings({ file: ctx.file, dir, jobNumber: ctx.jobNumber },
     stamp, open, pages, made.judged);
@@ -226,6 +226,11 @@ async function step(ctx) {
   const waiting = await unended({ file: ctx.file, jobNumber: ctx.jobNumber,
     say: sayOf(ctx) });
   if (waiting) return stop(waiting);
+  // a yes the clock is due to ask for is read though the build is judged
+  if (yesDue(ctx.file)) {
+    await closeFindings({ file: ctx.file, say: sayOf(ctx), dir: dirNow(ctx),
+      ctx, jobNumber: ctx.jobNumber }, stamp, builtPages(dirNow(ctx)));
+  }
   let entry = list(order.contactChecks).findLast((r) => r.record === stamp);
   if (!entry) {
     const made = await checked(ctx, stamp);
@@ -247,7 +252,8 @@ function toMend(ctx, entry, stamp) {
   const dir = dirNow(ctx);
   const talks = list(order.contactTalks);
   const all = entry.open ?? entry.audit.findings;
-  const open = all.filter((f) => !letGo(talks, f, dir)
+  const judged = new Set(entry.judged);
+  const open = all.filter((f) => !lifted(f, judged, talks, dir)
     && !withdrawn(talks, f));
   if (entry.facts.length || open.length || owed(order).length) {
     return { ok: false, findings: withRulings(ctx.file,

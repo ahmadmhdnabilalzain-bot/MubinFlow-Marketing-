@@ -11,23 +11,45 @@ import { noteTalk } from './talk-unfinished.mjs';
 export const stop = (message) => ({ ok: false, code: 'failed', told: true,
   message });
 
+/** True where an unanswered ask is why `t` waits: the ask's row, which
+ * the clock wakes, is the one row of that cause. */
+const asleep = (talks, t) => [`fix-${t.to}`, `ruled-${t.to}`,
+  `word-${t.asker}`, `word-${t.to}`, `again-${t.to}`]
+  .some((kind) => talks.some((x) => isAsk(x) && x.id.endsWith(`:${kind}`)));
+
 /** A held talk is told at the stop that finds it, not one run later. */
 export function tellHeld({ file, jobNumber }) {
-  const mine = talksIn(file).filter((t) => !isAsk(t) && holds(t));
+  const talks = talksIn(file);
+  const mine = talks.filter((t) => !isAsk(t) && holds(t)
+    && !asleep(talks, t));
   for (const t of mine) {
     noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, t.id);
   }
   return mine.length;
 }
 
-/** A silent ruler holds the talk they rule, for the one clock and row;
- * true where there is such a talk. */
+/** Who owes the word of a silent ask on a talk, and that talk: the ruler
+ * their ruling, or the specialist their yes on the mended page. */
+function owedOn(file, kind) {
+  const open = talksIn(file).filter((x) => !isAsk(x)
+    && x.state !== 'confirmed');
+  const who = /^fix-(.+)$/.exec(kind)?.[1];
+  if (who) {
+    const t = open.findLast((x) => x.to === who && x.state === 'answered');
+    return t && { t, by: t.asker };
+  }
+  const t = kind === 'rule' && open.findLast((x) => x.ruler
+    && !x.turns.some((y) => y.kind === 'ruling'));
+  return t ? { t, by: t.ruler } : undefined;
+}
+
+/** A silent seat that owes a talk its word holds that talk, for the one
+ * clock and row; true where there is such a talk. */
 function heldRuling(ctx, e) {
-  const t = talksIn(ctx.file).findLast((x) => !isAsk(x) && x.ruler
-    && x.state !== 'confirmed' && !x.turns.some((y) => y.kind === 'ruling'));
-  if (e.kind !== 'rule' || !t) return false;
-  changeTalk(ctx.file, t.id, (was) => ({ ...was, turns: [...was.turns,
-    { by: was.ruler, kind: 'event', text: e.message,
+  const owed = owedOn(ctx.file, e.kind);
+  if (!owed) return false;
+  changeTalk(ctx.file, owed.t.id, (was) => ({ ...was, turns: [...was.turns,
+    { by: owed.by, kind: 'event', text: e.message,
       at: new Date().toISOString(), refusal: true, silent: true }] }));
   tellHeld(ctx);
   return true;

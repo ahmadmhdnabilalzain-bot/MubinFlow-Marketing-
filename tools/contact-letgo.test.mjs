@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { letGo } from './lib/contact-talk.mjs';
+import { FAULT, read, site } from './lib/contact-testkit.mjs';
 import { printOf } from './lib/contact-ways.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'letgo-'));
@@ -36,4 +37,26 @@ test('a page whose name is inside the ruled one is not', () => {
 test('the same words on other built bytes are not', () => {
   fs.writeFileSync(path.join(dir, PAGE), 'built again, other bytes');
   assert.equal(letGo([talk], finding, dir), false);
+});
+
+test('a fact is never let go by a ruling on a matter of taste', async () => {
+  const w = site({ said: { 'contact-rule': { stands: true,
+    words: 'It may stay.' } } });
+  const taste = () => w.talks().some((t) => t.stands === true
+    && t.state === 'confirmed');
+  for (let n = 0; n < 6 && !taste(); n += 1) {
+    await w.run();
+    w.next();
+  }
+  assert.ok(taste(), 'no ruling that it stands');
+  w.said['contact-check'] = { summary: 'Read.', leads: [],
+    findings: [{ ...FAULT, kind: 'fact' }] };
+  for (let n = 0; n < 9; n += 1) {
+    w.next();
+    const out = await w.run();
+    assert.notDeepEqual(out, { ok: true }, `run ${n}: a fact passed`);
+    const passed = read(w.file).contactChecks.filter((c) =>
+      c.outcome === 'pass').flatMap((c) => c.lifted ?? []);
+    assert.equal(passed.length, 0, `run ${n}: lifted ${passed}`);
+  }
 });

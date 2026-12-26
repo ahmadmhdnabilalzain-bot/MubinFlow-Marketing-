@@ -7,12 +7,12 @@ import path from 'node:path';
 import { keptAsk } from './bar-keep.mjs';
 import { changeTalk, talksIn } from './contact-talks-file.mjs';
 import { readOrderFile as readOrder } from './hand-edit.mjs';
-import { rowGone } from './held-file.mjs';
 import { homed } from './talk-home.mjs';
 import { due, woken } from './talk-due.mjs';
 import { held } from './talk-ruling.mjs';
 import { modelOfSeat } from './talk-say.mjs';
 import { talkProblems, talkRules } from './talks.mjs';
+import { rowClosed } from './talk-row.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -63,9 +63,11 @@ const askTalk = (file, kind) => talksIn(file)
 
 /** An answer came: the unanswered ask and its row leave. */
 export function answered(file, kind) {
-  if (!askTalk(file, kind)) return;
+  const t = askTalk(file, kind);
+  if (!t) return;
+  // the row is the talk's own: it leaves as the talk's closing does
+  rowClosed(homed(t, file));
   changeTalk(file, `${ASK}${kind}`, () => null);
-  rowGone(file, `${ASK}${kind}`);
 }
 
 /** The answer of `role` as `read` takes it: asked twice in a run, once
@@ -73,7 +75,7 @@ export function answered(file, kind) {
  * Unread where nothing can be taken. */
 export async function takeAnswer(ctx, ask) {
   const { kind, role, step, task, read } = ask;
-  const tries = askTalk(ctx.file, kind) ? 1 : 2;
+  const tries = ask.once || askTalk(ctx.file, kind) ? 1 : 2;
   let note = '';
   let why;
   for (let n = 0; n < tries; n += 1) {
