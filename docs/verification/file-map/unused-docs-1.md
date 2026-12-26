@@ -252,21 +252,18 @@ Was: W-G3: the SEO and GEO blacklist, as code (LEDGER 4tc)
 brief.md
 
 ## docs/handover
-2 files, 0.0 MB.
+1 files, 0.0 MB.
 Was: Code units at the move of 23 December (19:15Z)
-2026-12-23-code.md, 2026-12-23-decisions.md
+2026-12-23-code.md
 
 ## docs/plan
-23 files, 0.2 MB.
-Was: Ads management service: plan for the owner's approval
-ads-management-service.md, arabic-check.md, audio-voice-and-music.md,
-blender-ecosystem-addons.md, blender-ecosystem-other.md,
-blender-ecosystem.md, cards-in-app.md, cinetic-adopt.md, concat-gap.md,
-cost-audit.md, footage-model-test.md, gaps-units.md,
+17 files, 0.2 MB.
+Was: Arabic check by a tool (LEDGER 4vi)
+arabic-check.md, audio-voice-and-music.md, blender-ecosystem-addons.md,
+blender-ecosystem-other.md, blender-ecosystem.md, cards-in-app.md,
+cinetic-adopt.md, concat-gap.md, cost-audit.md, gaps-units.md,
 ledger-buildout-checks.md, ledger-buildout.md, master-plan-gap.md,
-one-concept-build.md, repo-survey-2.md, rival-units-rows.md, rival-units.md,
-site-form-server.md, social-order-path.md, stronger-than-any-agency.md,
-w-converge-spec.md
+repo-survey-2.md, rival-units-rows.md, rival-units.md, w-converge-spec.md
 
 ## docs/plan/cap-map
 6 files, 0.1 MB.

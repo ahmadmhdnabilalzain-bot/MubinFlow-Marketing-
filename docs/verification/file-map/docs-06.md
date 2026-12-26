@@ -268,7 +268,7 @@
   16 Dec; first lines only; named by org/ledger-map/4gt-4lb.json
   Brief: a shot recipe library picked by job
 - briefs/w-site-3d.md
-  23 Dec; first lines only; named by org/ledger-debt.json
+  23 Dec; first lines only; named by docs/handover/2026-12-23-decisions.md
   W-SITE-3D: a directed real-time 3D scene, made by our agents
 - briefs/w-site-copy-review.md
   16 Dec; first lines only; nothing names it

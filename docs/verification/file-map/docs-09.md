@@ -1,26 +1,5 @@
 # docs/ files on the list, page 9 of 9
 
-- verification/social-briefing/run5/s43-new-home-bakery.md
-  20 Dec; first lines only; nothing names it
-  s43-new-home-bakery: home bakery, Umm Al Quwain
-- verification/social-briefing/run5/s44-moroccan-restaurant.md
-  20 Dec; first lines only; nothing names it
-  s44-moroccan-restaurant: Moroccan restaurant, Dubai
-- verification/social-briefing/run5/s45-iraqi-furniture.md
-  20 Dec; first lines only; nothing names it
-  s45-iraqi-furniture: home furnishing store, Dubai
-- verification/social-briefing/run5/s46-cartoon-copy.md
-  20 Dec; first lines only; nothing names it
-  s46-cartoon-copy: children's party supplies, Ajman
-- verification/social-briefing/run5/s47-b2b-cyber.md
-  20 Dec; first lines only; nothing names it
-  s47-b2b-cyber: cybersecurity consultancy, Abu Dhabi
-- verification/social-briefing/run5/s48-used-phones-chaos.md
-  20 Dec; first lines only; nothing names it
-  s48-used-phones-chaos: used phone market stall, Dubai
-- verification/social-briefing/run5/summary.md
-  20 Dec; first lines only; nothing names it
-  Briefing run summary
 - verification/social-briefing/run6/s02-syrian-voice-sweets.md
   20 Dec; first lines only; nothing names it
   s02-syrian-voice-sweets: Arabic sweets shop, Sharjah

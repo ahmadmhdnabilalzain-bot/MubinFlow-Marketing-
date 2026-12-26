@@ -97,14 +97,8 @@
 - handover/2026-12-23-code.md
   23 Dec; first lines only; nothing names it
   Code units and join order at the lead change of 23 December.
-- handover/2026-12-23-decisions.md
-  23 Dec; first lines only; named by HANDOVER.md; LIVING OR OPEN
-  Short guide to the owner's decisions of 23 December.
-- plan/ads-management-service.md
-  20 Dec; first lines only; nothing names it; LIVING OR OPEN
-  Proposal for the ads service; waits for the owner's approval.
 - plan/arabic-check.md
-  20 Dec; read whole; nothing names it; LIVING OR OPEN
+  20 Dec; read whole; nothing names it
   How every client Arabic line is checked by tool, and why these tools.
 - plan/audio-voice-and-music.md
   20 Dec; first lines only; nothing names it
@@ -137,7 +131,7 @@
   21 Dec; first lines only; named by org/rival-gaps/website.json
   Study of component and motion libraries.
 - plan/cards-in-app.md
-  21 Dec; read whole; nothing names it; LIVING OR OPEN
+  21 Dec; read whole; nothing names it
   How a website order runs today, and the card path inside the app.
 - plan/cinetic-adopt.md
   21 Dec; first lines only; nothing names it
@@ -148,10 +142,6 @@
 - plan/cost-audit.md
   11 Dec; first lines only; named by docs/plan/deploy-runbook.md
   Audit of what we pay for against what we could build.
-- plan/footage-model-test.md
-  14 Dec; first lines only; named by tools/lib/five-services-allowed.json;
-  LIVING OR OPEN
-  Test of two video models, ready and not run; waits for the owner.
 - plan/gaps-units.md
   20 Dec; first lines only; nothing names it
   Plan of build units for workflow gaps; written as not yet built.
@@ -164,9 +154,6 @@
 - plan/master-plan-gap.md
   17 Dec; first lines only; named by org/ledger-debt.json
   Gap map of the master build plan; its rows live in org/.
-- plan/one-concept-build.md
-  21 Dec; read whole; nothing names it; LIVING OR OPEN
-  The one path for every card order, sign-off to build.
 - plan/parity/other-services.md
   21 Dec; first lines only; named by org/rival-gaps/logo.json
   Audit of logo, campaign and search features against rivals.
@@ -201,15 +188,6 @@
 - plan/rival-units.md
   20 Dec; first lines only; named by org/ledger-debt.json
   Plan of build units for rival gaps; written as not yet built.
-- plan/site-form-server.md
-  ?; read whole; nothing names it; LIVING OR OPEN
-  How our site's form server works; Cloudflare setup still to do.
-- plan/social-order-path.md
-  22 Dec; read whole; nothing names it; LIVING OR OPEN
-  The social content order, step by step, with the code for each.
-- plan/stronger-than-any-agency.md
-  06 Dec; first lines only; named by README.md; LIVING OR OPEN
-  The owner's direction and the measures; says they still hold.
 - plan/w-converge-spec.md
   21 Dec; first lines only; named by tools/lib/five-services-allowed.json
   State and fix specification of one finished website branch.
@@ -285,3 +263,24 @@
 - reviews/site-v3-picture-review.md
   16 Dec; first lines only; named by tools/lib/five-services-allowed.json
   Creative director review of the same two pictures.
+- superpowers/specs/2026-12-06-stage-3-product-design.md
+  06 Dec; first lines only; named by tools/lib/five-services-allowed.json
+  Early design of the self-serve product.
+- verification/asker-checks-c.txt
+  25 Dec; first lines only; nothing names it
+  pass 4
+- verification/audit-read/engine.txt
+  23 Dec; first lines only; nothing names it
+  27dd5bd1e915 packages/engine/tests/marketing/admath-economics.test.ts
+- verification/audit-read/host.txt
+  23 Dec; first lines only; nothing names it
+  ce4c7ad8ab98 packages/e2e-agency/tests/agency.test.ts
+- verification/audit-read/marketing-a.txt
+  23 Dec; first lines only; nothing names it
+  35fcd3d1399e packages/marketing/tests/limits/no-silent-cut.test.ts
+- verification/audit-read/marketing-b.txt
+  23 Dec; first lines only; nothing names it
+  e25b86c7ead3 packages/marketing/tests/marketing/services/intake-kit.ts
+- verification/audit-read/site-tools.txt
+  23 Dec; first lines only; nothing names it
+  eeecd1c2b6b4 tools/build-agents.mjs

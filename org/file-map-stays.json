@@ -98,7 +98,14 @@
   "docs/owner*/**",
   "**/migrations/**",
   "docs/knowledge-drafts/**",
-  "docs/handover/app-look.bundle"
+  "docs/handover/app-look.bundle",
+  "docs/handover/2026-12-23-decisions.md",
+  "docs/plan/stronger-than-any-agency.md",
+  "docs/plan/footage-model-test.md",
+  "docs/plan/ads-management-service.md",
+  "docs/plan/site-form-server.md",
+  "docs/plan/social-order-path.md",
+  "docs/plan/one-concept-build.md"
  ],
  "gone": [
   "apps/web/scripts/**",

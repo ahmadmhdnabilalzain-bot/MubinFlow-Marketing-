@@ -1,6 +1,6 @@
 # The deletion list by group
 
-9252 files, 551.3 MB. Nothing is deleted yet.
+9245 files, 551.3 MB. Nothing is deleted yet.
 
 Sentences come from each folder's notes or brief; the
 file names are in the unused-*.md pages.
@@ -259,7 +259,7 @@ file names are in the unused-*.md pages.
 - **lab/w-cd-gemini** (1, 1 KB)
   Trial of the creative director running on Gemini.
 
-## Documents (docs/): 983 files, 10.1 MB
+## Documents (docs/): 976 files, 10.0 MB
 
 - **docs/verification** (314, 5.4 MB)
   Run outputs of past checks and live runs, mostly 20 to 24 December; none
@@ -270,7 +270,7 @@ file names are in the unused-*.md pages.
 - **docs/briefs** (362, 1.9 MB)
   Briefs for work units, 6 to 25 December, and their attachments. File by
   file in docs-*.md; only titles and openings were read.
-- **docs/plan** (37, 0.5 MB)
+- **docs/plan** (31, 0.5 MB)
   Studies, audits, build plans and descriptions of roads. Several look
   living: see docs-read.md before deleting.
 - **docs/reviews** (4, 41 KB)
@@ -286,10 +286,10 @@ file names are in the unused-*.md pages.
 - **docs/proofs** (8, 14 KB)
   Run notes and pictures of the order_pictures tool, 24 December; a register
   in org/ names three.
-- **docs/handover** (2, 11 KB)
-  Two handover notes of 23 December; the study stays.
 - **docs/screens** (2, 7 KB)
   Pictures of two owner report screens.
+- **docs/handover** (1, 6 KB)
+  Two handover notes of 23 December; the study stays.
 
 ## Job records (jobs/): 31 files, 6.6 MB
 

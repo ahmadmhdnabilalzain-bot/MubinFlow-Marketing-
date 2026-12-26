@@ -1,20 +1,24 @@
 # docs/ outside trials: how far each file was opened
 
-826 text files are on docs-01.md to docs-09.md.
+819 text files are on docs-01.md to docs-09.md.
 "first lines only" means the line shown is the file's own title
 or my sentence from its opening: not a judgement on the rest.
 
-## Look living or wait for a decision: keep or go?
+## The nine that looked live, after the lead's rule
 
-- handover/2026-12-23-decisions.md
-- plan/ads-management-service.md
-- plan/arabic-check.md
+Go (uncited, read whole, no decision missing from the ledger):
+- plan/arabic-check.md (the code's arabic-check.md is its own output)
 - plan/cards-in-app.md
-- plan/footage-model-test.md
-- plan/one-concept-build.md
+
+Stay, cited: handover/2026-12-23-decisions.md (HANDOVER),
+plan/stronger-than-any-agency.md (org/master-plan-map.json),
+plan/footage-model-test.md (an allow-list in tools/).
+
+Held for the lead, a decision not found in the ledger:
+- plan/ads-management-service.md
 - plan/site-form-server.md
 - plan/social-order-path.md
-- plan/stronger-than-any-agency.md
+- plan/one-concept-build.md
 
 ## Not text, by name only (157 files)
 
