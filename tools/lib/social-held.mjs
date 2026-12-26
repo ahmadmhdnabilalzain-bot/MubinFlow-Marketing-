@@ -5,7 +5,7 @@ import { faceAnswered } from './social-set-face.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileHeldIn } from './held-file.mjs';
-import { changeRows, openRows } from './held-rows.mjs';
+import { changeRows, openRows, orderRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
 import { afterRelease } from './held-join.mjs';
 import { releaseFile, releaseRow } from './talk-release.mjs';
@@ -70,7 +70,7 @@ export async function heldMake(dir, job, run) {
   }
   if (made?.ok) return made;
   const marked = sweepHeld(orderFile(dir), job, { key: keyed });
-  const rows = marked(openRows(orderFile(dir), job));
+  const rows = marked(orderRows(orderFile(dir), job));
   if (rows.length) {
     return { ok: false, code: 'held', held: rows,
       message: rows.map((r) => r.why).join('; ') };

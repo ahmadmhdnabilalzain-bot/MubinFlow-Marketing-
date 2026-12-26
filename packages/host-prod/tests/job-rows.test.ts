@@ -4,8 +4,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { workRound } from "@payroll/marketing-queue";
+import { putPasses } from "../src";
+import { jobsRoot } from "../src/job-rows-step";
 import { runnerSteps } from "../src/runner-steps";
-import { CLIENT, freshDb, host } from "./kit";
+import { CLIENT, freshDb, hand, host } from "./kit";
 
 const row = (order: string) => [{ kind: "held", order, matter: "talk-1",
   seat: "copywriter", to: "account-manager",
@@ -47,7 +50,8 @@ describe("held rows of a job folder with no order", () => {
     expect(alarms.map((a) => a.figures).sort()).toEqual([
       "job J-1: Talk talk-1 is held: no answer.",
       "job J-2: Talk talk-1 is held: no answer."]);
-    expect(alarms.every((a) => a.owner === "account-manager")).toBe(true);
+    expect(alarms.map((a) => a.owner)).toEqual(["account-manager",
+      "account-manager"]);
   });
 });
 
@@ -86,12 +90,123 @@ describe("a held list that cannot be read", () => {
     await h.close();
   });
 
-  it("fails its step where no jobs folder is named", async () => {
-    const h = await host(await freshDb());
-    const step = runnerSteps(h, {}, "runner")
-      .find((s) => s.id === "job-rows")!;
-    delete process.env["MF_JOBS_ROOT"];
-    await expect(step.run()).rejects.toThrow("MF_JOBS_ROOT");
+  it("reads the repository's own jobs folder where none is named", () => {
+    const repo = path.resolve(import.meta.dirname, "../../..");
+    expect(jobsRoot({})).toBe(path.join(repo, "jobs"));
+    expect(jobsRoot({ MF_JOBS_ROOT: "/x" })).toBe("/x");
+  });
+});
+
+describe("a row of the list of all jobs, with no order behind it", () => {
+  it("goes to the operations manager after a business day", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const now = hand();
+    const h = await host(await freshDb(), { now });
+    // as the tools file a talk no road placed: the root's own list
+    put(root, "held.json", [{ ...row("job unknown")[0],
+      at: h.time.iso() }]);
+    const alarms = async () => {
+      const got = await h.ports.store.list("us", "alarm");
+      return got.ok ? got.records.map((r) => r.record) : [];
+    };
+    process.env["MF_JOBS_ROOT"] = root;
+    try {
+      await runnerSteps(h, {}, "runner")
+        .find((s) => s.id === "job-rows")!.run();
+    } finally { delete process.env["MF_JOBS_ROOT"]; }
+    const pass = async () => {
+      await putPasses(h);
+      await workRound({ db: h.db, now: h.time.ms, id: "w", slots: 4,
+        handlers: h.queue.handlers, settings: h.queue.settings,
+        budgetFallback: h.config.queue.dailyBudgetMicros });
+    };
+    await pass();
+    expect((await alarms()).map((a) => [a.owner, a.escalatedTo]))
+      .toEqual([["account-manager", undefined]]);
+    now.add(3 * 86_400_000);
+    await pass();
+    expect((await alarms()).map((a) => a.escalatedTo))
+      .toEqual(["operations-manager"]);
+    await h.close();
+  });
+});
+
+describe("a row that is gone", () => {
+  it("closes its alarm at the next pass, and it goes to nobody", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const now = hand();
+    const h = await host(await freshDb(), { now });
+    const at = h.time.iso();
+    const rows = ["talk-1", "talk-2"].map((matter) => (
+      { ...row("job unknown")[0], matter, at }));
+    const step = async () => {
+      process.env["MF_JOBS_ROOT"] = root;
+      try {
+        await runnerSteps(h, {}, "runner")
+          .find((s) => s.id === "job-rows")!.run();
+      } finally { delete process.env["MF_JOBS_ROOT"]; }
+    };
+    const alarms = async () => {
+      const got = await h.ports.store.list("us", "alarm");
+      return (got.ok ? got.records.map((r) => r.record) : [])
+        .sort((a, b) => a.subject.localeCompare(b.subject));
+    };
+    put(root, "held.json", rows);
+    await step();
+    // one is released: its row leaves the list
+    put(root, "held.json", rows.slice(1));
+    await step();
+    expect((await alarms()).map((a) => Boolean(a.closedAt)))
+      .toEqual([true, false]);
+    now.add(3 * 86_400_000);
+    await putPasses(h);
+    await workRound({ db: h.db, now: h.time.ms, id: "w", slots: 4,
+      handlers: h.queue.handlers, settings: h.queue.settings,
+      budgetFallback: h.config.queue.dailyBudgetMicros });
+    expect((await alarms()).map((a) => a.escalatedTo))
+      .toEqual([undefined, "operations-manager"]);
+    // the list itself gone: what it told is closed with it
+    fs.rmSync(path.join(root, "held.json"));
+    await step();
+    expect((await alarms()).every((a) => a.closedAt)).toBe(true);
+    await h.close();
+  });
+});
+
+describe("a row of a ruled talk that waits on work", () => {
+  it("goes up if nobody acts, and closes once the talk is done", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const now = hand();
+    const h = await host(await freshDb(), { now });
+    const talk = { id: "r/1", state: "confirmed", stands: false, turns: [] };
+    const talkFile = path.join(root, "team-talks", "r.json");
+    put(root, "team-talks/r.json", { talks: [talk] });
+    put(root, "held.json", [{ ...row("job unknown")[0], matter: "r/1",
+      talk: "r/1", talkFile, at: h.time.iso() }]);
+    const step = async () => {
+      process.env["MF_JOBS_ROOT"] = root;
+      try {
+        await runnerSteps(h, {}, "runner")
+          .find((s) => s.id === "job-rows")!.run();
+      } finally { delete process.env["MF_JOBS_ROOT"]; }
+    };
+    const alarm = async () => {
+      const got = await h.ports.store.list("us", "alarm");
+      return got.ok ? got.records[0]!.record : undefined;
+    };
+    await step();
+    now.add(3 * 86_400_000);
+    await putPasses(h);
+    await workRound({ db: h.db, now: h.time.ms, id: "w", slots: 4,
+      handlers: h.queue.handlers, settings: h.queue.settings,
+      budgetFallback: h.config.queue.dailyBudgetMicros });
+    expect((await alarm())?.escalatedTo).toBe("operations-manager");
+    expect((await alarm())?.closedAt).toBeUndefined();
+    put(root, "team-talks/r.json", { talks: [{ ...talk, acted: {} }] });
+    await step();
+    expect(JSON.parse(fs.readFileSync(path.join(root, "held.json"), "utf8")))
+      .toEqual([]);
+    expect((await alarm())?.closedAt).toBeDefined();
     await h.close();
   });
 });
