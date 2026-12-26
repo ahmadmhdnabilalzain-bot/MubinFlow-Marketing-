@@ -1,6 +1,5 @@
 // Our offer is read from the signed brief as it is written: no mark is
 // needed (5bk), and a brief that does not name the product is refused.
-import './lib/own-site-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -3,7 +3,6 @@
 // does not see their business sends it back to the ideas.
 import { toTalk } from './lib/had-testkit.mjs';
 import { SEAT_YES } from './lib/seat-yes.mjs';
-import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
