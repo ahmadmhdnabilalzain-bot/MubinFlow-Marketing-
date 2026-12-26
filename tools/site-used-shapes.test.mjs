@@ -140,3 +140,19 @@ for (const filed of [true, false]) {
     }
   });
 }
+
+test('a source filed as two files: the newest make record names what the '
+  + 'store holds', async () => {
+  const w = world(GOOD);
+  const order = read(w.file);
+  fs.writeFileSync(path.join(w.dir, 'b.md'), 'OLD notes');
+  order.records[0].files.push('b.md');
+  fs.writeFileSync(w.file, JSON.stringify(order));
+  await w.run();
+  const last = read(w.file).records.findLast((r) => r.kind === 'make');
+  assert.equal(last.round, 2);
+  const text = last.files.map((f) =>
+    fs.readFileSync(path.join(w.dir, f), 'utf8')).join();
+  assert.match(text, /MENU-NAMED/);
+  assert.doesNotMatch(text, /hidden|OLD notes/);
+});

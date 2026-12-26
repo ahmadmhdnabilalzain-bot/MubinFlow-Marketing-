@@ -57,7 +57,8 @@ try { confirmedReadBack(file); } catch (e) {
   console.log(`read-back: ${e.message}`);
 }
 const o2 = JSON.parse(fs.readFileSync(file, 'utf8'));
-console.log(`scratch order ${file}, state ${stateOf(o2).step}, live ${live}`);
+console.log(`scratch order ${file}, state ${
+  stateOf(o2, file).step}, live ${live}`);
 const makers = makersFor({ live, jobsRoot,
   brandDir: 'site-v2/public/brand',
   model: modelOfAgent('creative-director') });
@@ -71,7 +72,7 @@ if (want('pictures')) {
     makers, jobNumber: JOB });
   console.log('website-concept-pictures (engine path):', JSON.stringify(r));
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  console.log('state after:', stateOf(order).step);
+  console.log('state after:', stateOf(order, file).step);
   for (const s of PICTURE_MAKERS.slice(1)) {
     // later steps need the earlier ones signed, which the held judging
     // forbids: the maker is called directly, its record is not filed

@@ -145,7 +145,7 @@ test('R16: a ruling to go on lets the step and the approval pass',
     const w = world();
     const r = await run(w, { ask: seat(['differs'], [], true) });
     assert.equal(r.ok, true, r.message);
-    assert.equal(matchDue(read(w.file)), false);
+    assert.equal(matchDue(read(w.file), w.file), false);
     const problems = buildMatchProblems(read(w.file), 3, w.file);
     assert.doesNotMatch(problems.join(), /differs from the approved/);
   });
@@ -155,7 +155,7 @@ test('R16: a ruling to stop keeps the build held', async () => {
   const r = await run(w, { ask: seat(['differs'], [], false) });
   assert.equal(r.ok, false);
   assert.match(r.message, /after 2 repairs/);
-  assert.equal(matchDue(read(w.file)), true);
+  assert.equal(matchDue(read(w.file), w.file), true);
   // nothing after it: no approval, so no payment for it, and no more calls
   assert.match(buildMatchProblems(read(w.file), 3, w.file).join(),
     /differs from the approved/);
