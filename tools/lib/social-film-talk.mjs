@@ -9,6 +9,7 @@ import { onNewWork, Refused } from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 import { askerCheck, bossTalk, nextTalkId, verdictOf }
   from './talk-seat.mjs';
+import { atHome } from './talk-home.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const WRITER = 'copywriter';
@@ -25,7 +26,7 @@ const ANSWER = 'Answer the director in a line or two, in your own words: '
 
 /** The writer's mend on `asks`, taken only where it keeps the rules;
  * [] when taken, else what it broke. */
-async function mendOnce({ ask, write, brief, got, door }, asks, ruled) {
+async function mendOnce({ ask, write, brief, got, door, hold }, asks, ruled) {
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
     + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
@@ -45,7 +46,7 @@ async function mendOnce({ ask, write, brief, got, door }, asks, ruled) {
   const why = scriptChecks(script, f);
   if (why.length) return why;
   // read before it is taken: a reading that fails changes nothing
-  const reading = await readScript({ ask, brief, script, door });
+  const reading = await readScript({ ask, brief, script, door, hold });
   delete got.mendRefused;
   got.first ??= got.script;
   got.firstReading ??= got.reading;
@@ -112,8 +113,10 @@ export const scriptHolds = (got) => [
  * until the director says it is settled (the film-seats talk). Kept in
  * `got.talks`; `save()` files `got` after each move. */
 export async function settleScript(a) {
-  const { got, door = bare, save } = a;
+  const { got, door = bare, save, file } = a;
   got.talks ??= [];
+  // `file`: the script's own, beside which a held talk files its row
+  if (file) atHome(got.talks, { file });
   const say = seatSay(a.ask, door);
   const boss = bossTalk(say);
   const run = { ...a, door };

@@ -110,7 +110,7 @@ export async function runCardStep(step, ctx) {
   }
   const may = allowance(order, step);
   if (!may.ok) return fail('not-connected', may.reason);
-  const at = stateOf(order).step;
+  const at = stateOf(order, ctx.file).step;
   if (at !== step) {
     return fail('failed', `${step} is out of turn: the order stands at ${at}`);
   }

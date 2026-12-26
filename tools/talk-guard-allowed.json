@@ -56,11 +56,6 @@
     "line": "again: (_open, t) => mend(run, t),",
     "reason": "The turn is the seat's mended lines." },
   {
-    "file": "tools/lib/make-signoff.mjs",
-    "line": "round: mark.version ?? 1, done: true, talks: [],",
-    "reason":
-      "a new record of the client's typed word; no talk is held on it" },
-  {
     "file": "packages/worker-service/src/ads-talk.ts",
     "line":
       "?? { creatives: await make(), talks: [], shown: [] };",

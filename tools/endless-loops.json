@@ -85,6 +85,7 @@
  "tools/lib/gen-loop-answer.mjs": ["n === ANSWER_REPAIRS"],
  "tools/lib/load-engine.mjs": ["if (to === null) return this"],
  "tools/lib/open-talk.mjs": ["else if (reminded++)", "if (refused++) throw"],
+ "tools/lib/people-store.mjs": ["n >= TRIES"],
  "tools/lib/people-casting.mjs": ["if (abandoned(file))"],
  "tools/lib/people-shoot.mjs": ["n >= JUDGE_ASKS"],
  "tools/lib/site-vitals.mjs": ["if (n >= 3) throw err"],

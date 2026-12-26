@@ -1173,6 +1173,11 @@
  ],
  "noTalk": [
   {
+    "why": "asks a judge again through the caller's own door",
+    "files": ["tools/lib/unread-ask.mjs",
+      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
+  },
+  {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs"]
   },

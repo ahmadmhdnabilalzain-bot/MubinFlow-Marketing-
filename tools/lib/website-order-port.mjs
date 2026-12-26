@@ -82,13 +82,13 @@ function approvalNeed(order) {
 
 /** Where the order stands, with the documents the client's one approval
  * is due for, once all of them wait. */
-function standing(order) {
+function standing(order, file) {
   const { due, blocked } = siteApproval(order);
   // on our own site they are read in the finished site: nothing is due yet
   const documents = due.length > 0 && blocked.length === 0
     && !due.every((d) => readInSite(order, d.artifact))
     ? due.map((d) => `${d.artifact}=${d.version}`).join(',') : null;
-  return { ...stateOf(order), ...(documents ? { documents } : {}) };
+  return { ...stateOf(order, file), ...(documents ? { documents } : {}) };
 }
 
 /** What the step needs made, and before it every ruled document. */
@@ -200,7 +200,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
         jobNumber: jobNumberOf(files[id], id) });
       await reportDomain(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
-        : standing(readJson(files[id]));
+        : standing(readJson(files[id]), files[id]);
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry
@@ -264,7 +264,8 @@ function barred(port, files) {
     root: process.env.MF_JOBS_ROOT },
   () => wrap(fn)(c, id, step));
   const told = (fn) => jobbed((c, id, step) => withOutcome(files[id],
-    () => fn(c, id, step), jobNumberOf(files[id], id)));
+    () => fn(c, id, step), jobNumberOf(files[id], id),
+    typeof step === 'string' ? step : undefined));
   return { ...port, state: wrap(port.state), judge: told(port.judge),
     run: told(port.run) };
 }

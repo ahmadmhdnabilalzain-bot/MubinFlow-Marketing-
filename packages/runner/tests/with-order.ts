@@ -12,7 +12,11 @@ process.env.MF_ORDER_FILE = file;
 
 /** The lines a real seat adds for every point its message lists. */
 export function barLines(prompt: string): string {
-  const ids = [...prompt.matchAll(/^- ([a-z0-9-]+-\d+):/gm)].map((m) => m[1]);
+  // the listed points alone: the guides number their own rules alike
+  const listed = prompt.split("### The points, by number\n")
+    .slice(1).map((part) => part.split("\n\n")[0]).join("\n");
+  const ids = [...new Set([...listed.matchAll(/^- ([a-z0-9-]+-\d+):/gm)]
+    .map((m) => m[1]))];
   if (ids.length === 0) return "";
   const how = prompt.includes("You judge:") ? "yes - seen on the screen"
     : "the work answers this point plainly";

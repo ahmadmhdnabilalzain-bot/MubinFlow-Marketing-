@@ -3,7 +3,6 @@
 // any film clip: the owner approves the script before the film is made.
 //   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
 //   verbs: script | mend (take up the talk) | revise <notes> | board | page
-import { atHome } from './lib/talk-home.mjs';
 import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
@@ -52,20 +51,21 @@ async function writeScript(how) {
   const write = draftOf(ask);
   const file = path.join(dir, 'script.json');
   const onFile = path.join(home, 'ideas-on-file.json');
-  const again = { ask, write, door, brief: facts() };
+  // an unread buyer's row lies in the job folder, where the sweep looks
+  const hold = { root: path.join(process.env.MF_JOBS_ROOT, job), order: job };
+  const again = { ask, write, door, brief: facts(), hold };
   // `mend` takes up the talk on the filed script where it stopped
   // a script whose talk is still open is taken up, never written anew
   const open = fs.existsSync(file) && scriptHolds(json(file)).length > 0;
   const got = how === 'mend' || (how !== 'revise' && open) ? json(file)
     : how === 'revise' ? await reviseScript({ ...again, got: json(file),
       notes: fs.readFileSync(rest[0], 'utf8') })
-    : await writeFilmScript({ ask, write, door, brief: facts(),
+    : await writeFilmScript({ ask, write, door, brief: facts(), hold,
       kept: fileTalks(path.join(dir, 'talks.json')),
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   const save = () => keepJson(file, got);
-  atHome(got.talks ??= [], { file });
   save();
-  await settleScript({ ...again, got, save });
+  await settleScript({ ...again, got, save, file });
   console.log(JSON.stringify(got.script, null, 1), got.reading,
     got.mendRefused ?? '');
   // a talk left open ends this step as it ends `board` and `page`

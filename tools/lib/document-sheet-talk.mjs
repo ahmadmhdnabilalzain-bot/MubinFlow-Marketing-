@@ -7,6 +7,10 @@ import { Refused } from './talk-ruling.mjs';
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
+import { readFaultLists, saidWords, wholeOf }
+  from './strict-answer.mjs';
+import { ASKINGS } from './talk-ask.mjs';
+import { Unreadable } from './unread-ask.mjs';
 
 export const SEATS = { writer: 'client-onboarding',
   checker: 'account-manager' };
@@ -19,7 +23,29 @@ const RULING = 'Rule on this talk: the writer and the second reader of a '
   + 'is used as it is) or false, "words": "your decision; where it does not '
   + 'stand, what the writer must now put into the sheet"}.';
 
-const pointsOf = (c) => ({ lost: c.lost ?? [], wrong: c.wrong ?? [] });
+const fact = (v) => (v && typeof v === 'object' && !Array.isArray(v)
+  ? v : saidWords(v));
+
+/** The second reader's answer, both lists said (strict-answer.mjs). */
+export const readSheetCheck = (said) => readFaultLists(said,
+  ['lost', 'wrong'], { rows: { lost: fact, wrong: wholeOf },
+    keys: ['leftOut', 'facts'] });
+
+/** The reader's answer as taken, asked again where it cannot be read; a
+ * sheet nobody read is never filed. */
+async function checked(io, sheet) {
+  for (let n = 1; ; n += 1) {
+    try {
+      const got = await io.check(sheet);
+      if (Array.isArray(got.lost) && Array.isArray(got.wrong)) return got;
+      throw new Unreadable('"lost" and "wrong" are not both lists');
+    } catch (e) {
+      if (!(e instanceof Unreadable) || n === ASKINGS) throw e;
+    }
+  }
+}
+
+const pointsOf = (c) => ({ lost: c.lost, wrong: c.wrong });
 const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
 
 /** `io`: { check(sheet) -> the reader's answer and its own `said`,
@@ -29,7 +55,7 @@ const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
 export async function sheetTalk(held, id, name, io) {
   let points;
   const read = async () => {
-    const got = await io.check(held.sheet);
+    const got = await checked(io, held.sheet);
     points = pointsOf(got);
     return { settled: clean(points), words: got.said };
   };

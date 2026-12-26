@@ -24,7 +24,7 @@ import { fileHeld, fileHeldIn, rowOn } from './held-file.mjs';
 import { afterTalk, doorsRow, joinRows, sameHold }
   from './held-join.mjs';
 import { heldError, heldRow } from './held-row.mjs';
-import { changeRows, openRows } from './held-rows.mjs';
+import { changeRows, orderRows } from './held-rows.mjs';
 import { owedCheck } from './talk-asker.mjs';
 import { due, woken } from './talk-due.mjs';
 import { handUps, managerOwes } from './talk-manager.mjs';
@@ -138,7 +138,7 @@ function rowsOf(o) {
     throw new Error(`unfinished ${o.matter}: name file, dir or on for the `
       + 'held rows');
   }
-  return { has: (row) => openRows(file, o.order)
+  return { has: (row) => orderRows(file, o.order)
     .some((r) => sameHold(r, row)),
     put: (row) => (fs.existsSync(file) ? fileHeld(file, row)
       : fileHeldIn(path.dirname(file), row)),
@@ -146,7 +146,7 @@ function rowsOf(o) {
       (r) => ((r.handUp ?? 0) < handUp ? { ...r, handUp } : r)),
     // whatever job the row was filed under, it is this order's
     join: (row) => {
-      if (!openRows(file).some((r) => sameHold(r, row))) return false;
+      if (!orderRows(file).some((r) => sameHold(r, row))) return false;
       changeRows(file, undefined, row.matter, (r) => renamed(r, row));
       return true;
     },

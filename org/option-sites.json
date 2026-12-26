@@ -107,6 +107,10 @@
   }
  ],
  "exempt": [
+  {"dir": "tools/lib", "file": "build-release.mjs",
+    "export": "shownNow",
+    "why": ["the mark of the built folder, to tell whether anything ",
+     "a visitor sees changed; no options"]},
   {
    "dir": "tools/lib",
    "file": "second-read.mjs",

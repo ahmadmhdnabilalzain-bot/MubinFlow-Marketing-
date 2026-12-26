@@ -32,6 +32,10 @@ export function world(over = {}) {
 
 export const seat = (verdicts, asked = [], proceed = false) => async (q) => {
   asked.push(q);
+  // the ruler says nothing of a ruled build: silence buys no second
+  if (q.task.includes('Having seen the changed build')) {
+    return { model: 'claude-opus-5-6', costUsd: 0, text: '' };
+  }
   if (q.task.includes('"stands"')) {
     return { model: 'claude-opus-5-6', costUsd: 0,
       text: ruled('My ruling.', proceed) };
