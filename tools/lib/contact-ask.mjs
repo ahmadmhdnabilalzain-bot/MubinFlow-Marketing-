@@ -17,6 +17,7 @@ import { withUsage } from './usage.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CHANNEL = 'contact-check';
+export const SPECIALIST = 'cro-specialist';
 const ASK = `${CHANNEL}:ask:`;
 export const isAsk = (t) => t.id.startsWith(ASK);
 const RUNTIME = path.resolve(import.meta.dirname, '../../org/runtime.json');

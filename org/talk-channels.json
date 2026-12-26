@@ -433,6 +433,7 @@
    "sites": [
     "tools/lib/contact-ask.mjs",
     "tools/lib/contact-check.mjs",
+    "tools/lib/contact-ruled.mjs",
     "tools/lib/contact-talk.mjs",
     "tools/talk-probes/contact-check.mjs"
    ]

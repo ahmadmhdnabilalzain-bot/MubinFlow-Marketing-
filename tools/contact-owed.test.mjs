@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { contactDue } from './lib/contact-check.mjs';
 import { stateOf } from './lib/website-state.mjs';
-import { read, site } from './lib/contact-testkit.mjs';
+import { FAULT, read, site } from './lib/contact-testkit.mjs';
 
 const NOTHING = { summary: 'Read.', findings: [], leads: [] };
 const approveStep = (w) => stateOf({ ...read(w.file), ownSite: true,
@@ -56,3 +56,78 @@ for (const [name, change] of Object.entries(GONE)) {
     assert.equal(w.rows().length, 0);
   });
 }
+
+const DEV = { ...FAULT, problem: 'The button is hidden',
+  recommendation: 'Show the button', owner: 'web-developer' };
+
+test('one yes closes one talk, however alike the rulings', async () => {
+  const w = site({ findings: [FAULT, DEV] });
+  await w.toRuling();
+  const owedNow = () => w.talks().filter((t) => t.stands === false
+    && !t.acted);
+  for (let n = 0; n < 6 && owedNow().length < 2; n += 1) {
+    w.next();
+    await w.step();
+  }
+  assert.equal(owedNow().length, 2, 'two rulings are owed');
+  let asked = 0;
+  const tasks = [];
+  w.said.ruled = (a) => {
+    asked += 1;
+    tasks.push(a.task);
+    return { settled: asked === 1, words: asked === 1 ? 'Met.' : 'Not yet.' };
+  };
+  w.page('Call us');
+  w.next();
+  await w.run();
+  assert.equal(asked, 2, 'each talk is asked of');
+  assert.equal(owedNow().length, 1);
+  assert.equal(w.rows().length, 1);
+  for (const words of [/Vague call/, /The button is hidden/]) {
+    assert.equal(tasks.filter((x) => words.test(x)).length, 1);
+  }
+});
+
+/** A judgement ruled to stand on a page nobody touches after. */
+async function standing() {
+  const w = site({ said: { 'contact-rule': { stands: true,
+    words: 'The call is fine as written.' } } });
+  for (let n = 0; n < 6 && !w.talks().some((t) => t.stands === true
+    && t.state === 'confirmed'); n += 1) {
+    await w.run();
+    w.next();
+  }
+  return w;
+}
+const PRICE = { ...FAULT, problem: 'The price is hidden behind three menus',
+  evidence: 'menu', recommendation: 'Show the price on this page' };
+
+test('"stands" lets go the ruled finding, not the next one', async () => {
+  const w = await standing();
+  w.said['contact-check'] = { summary: 'Read.', leads: [],
+    findings: [PRICE] };
+  const out = await w.run();
+  assert.notEqual(out.ok, true, 'the other finding passed');
+  assert.ok(w.talks().some((t) => t.state !== 'confirmed'), 'no talk');
+});
+
+test('"stands" covers the ruled finding reworded', async () => {
+  const w = await standing();
+  w.said['contact-check'] = { summary: 'Read.', leads: [], findings: [
+    { ...FAULT, problem: 'The call says too little',
+      evidence: '"go."', recommendation: 'Say more in the call' }] };
+  assert.deepEqual(await w.run(), { ok: true });
+});
+
+test('a silent asker on a changed page: one row, the clock\'s', async () => {
+  const w = site();
+  await w.toRuling();
+  w.said.ruled = '';
+  w.page('Call us, mended');
+  w.next();
+  for (const n of [1, 2, 3]) {
+    const out = await w.run();
+    assert.equal(w.rows().length, 1, `run ${n}`);
+    assert.equal(out.held[0].clock, true, `run ${n}`);
+  }
+});
