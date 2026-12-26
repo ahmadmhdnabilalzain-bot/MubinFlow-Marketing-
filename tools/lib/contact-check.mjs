@@ -8,7 +8,7 @@ import { register } from 'tsx/esm/api';
 import { answered, askSeat, askWaits, takeAnswer, Unread }
   from './contact-ask.mjs';
 import { alone, heldBy, stop, tellHeld } from './contact-hold.mjs';
-import { auditOf, HONEST, signOf } from './contact-read.mjs';
+import { auditOf, HONEST, ruledClean, signOf } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
   ruleAgain,
@@ -45,7 +45,7 @@ const sayOf = (ctx) => async (role, step, task) => {
   const said = await askSeat(ctx, role, { step, task, files: [] },
     (text) => worded(text) && keepable(task, text));
   if (step === 'contact-rule') {
-    if (!ruleOf(said.text)) {
+    if (!ruledClean(said.text) || !ruleOf(said.text)) {
       throw new Unread('rule', role, `${role} gave no ruling${
         said.failed ? ` (${said.failed})` : ''}`);
     }

@@ -69,6 +69,11 @@ export const holding = (talks) => [...talks.filter(unsettled).length
 ...talks.filter(stoppedWork)
   .map((t) => `talk ${t.id}: the ruling stopped this work`)];
 
+/** A hard finding the manager let stand: no manager lifts it, so its row
+ * stays while the newest check still fails. */
+const stillHard = (file, t) => t.hard && t.stands === true && !unsettled(t)
+  && readOrder(file).contactChecks?.at(-1)?.outcome === 'fail';
+
 /** One row for each talk whose ruling is not yet met, or where nobody can
  * say what a visitor sees. It stays over every run and build until the
  * work meets the ruling, the ruling is taken back or the work is stopped. */
@@ -83,7 +88,11 @@ export function keepRows(file, jobNumber) {
       continue;
     }
     const cannot = t.turns.findLast((x) => x.text.startsWith(CANNOT));
-    if (stoppedWork(t)) {
+    if (stillHard(file, t)) {
+      fileHeld(file, { order: jobNumber, matter: t.id, seat: t.to,
+        why: 'the page is held: no manager lifts a hard rule, so the page '
+          + `itself is changed and built again (${t.id})` });
+    } else if (stoppedWork(t)) {
       restate(file, t.id);
       fileHeld(file, { order: jobNumber, matter: t.id, seat: t.to,
         why: `${WAYS} (${t.id})` });
