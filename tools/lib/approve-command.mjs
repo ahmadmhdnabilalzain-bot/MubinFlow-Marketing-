@@ -89,7 +89,7 @@ export async function approveCommand(file, subject, opts, deps) {
   if (matterOf(matrix, subject) !== undefined) {
     order.signed = (order.signed ?? []).filter((x) => x !== subject);
   }
-  const ask = deps.ask ?? seatAsk({ root, order: file,
+  const ask = deps.ask ?? seatAsk({ root, order: file, call: deps.call,
     docOf: () => docText(order, subject, opts),
     look: (artifact) => orderLook(order, artifact) });
   const remake = remaker({ order, subject, ask,

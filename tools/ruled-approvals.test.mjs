@@ -105,3 +105,64 @@ test('a piece the program does not make: one row, then handed in',
     assert.ok(w.count('review') > before, 'not back to the judge');
     assert.equal(w.rows().length, 0);
   });
+
+const MARK = 'CHANGED-AS-RULED-7Q';
+
+/** The command with its real seat calls; the judge passes only a document
+ * that carries the mark, which stands in the work alone. */
+function judged(makes) {
+  const doc = path.join(tmp(), 'strategy.json');
+  fs.writeFileSync(doc, '{"v":1}');
+  let order = { jobNumber: 'J1', signed: [], records: [{ artifact: ART,
+    kind: 'make', role: 'marketing-strategist', files: [doc] }] };
+  const file = path.join(path.dirname(doc), 'order.json');
+  fs.writeFileSync(file, JSON.stringify(order));
+  const seen = [];
+  const call = async ({ model, task }) => {
+    const shown = task.split('\n\nDocument:\n')[1]
+      ?.split('\n\nEarlier positions:')[0] ?? '';
+    let said = { words: 'I hold to it.' };
+    if (task.includes('"<the whole changed document>"')) {
+      said = { words: makes };
+    } else if (task.includes('"verdict":"approve"')) {
+      seen.push(shown);
+      said = { verdict: shown.includes(MARK) ? 'approve' : 'return',
+        reasons: ['read it'] };
+    } else if (task.includes('"stands"')) {
+      said = { stands: false, words: WORDS };
+    } else if (task.includes('"confirmed"')) {
+      said = { confirmed: true, words: 'I have it.' };
+    }
+    return { text: JSON.stringify(said), model, costUsd: 0 };
+  };
+  const run = async () => {
+    const { log, error } = console;
+    Object.assign(console, { log: () => {}, error: () => {} });
+    try {
+      await approveCommand(file, ART, {}, { call,
+        read: () => structuredClone(order),
+        write: (f, o) => {
+          order = o;
+          fs.writeFileSync(f, JSON.stringify(o));
+        },
+        needsOf: () => ({ needs: [] }) });
+    } finally {
+      Object.assign(console, { log, error });
+      process.exitCode = 0;
+    }
+  };
+  return { run, seen, order: () => order };
+}
+
+for (const [name, makes, passes] of [
+  ['the new work itself', `{"v":2,"note":"${MARK}"}`, true],
+  ['the old work again', '{"v":1}', false]]) {
+  test(`after a ruling the asker is shown ${name}`, async () => {
+    const w = judged(makes);
+    for (let n = 0; n < 16 && !(w.order().signed ?? []).includes(ART); n += 1) {
+      await w.run();
+    }
+    assert.equal((w.order().signed ?? []).includes(ART), passes);
+    assert.equal(w.seen.some((d) => d.includes(MARK)), passes);
+  });
+}
