@@ -1,6 +1,7 @@
 // The rule reader's answer, read and held to its form (LEDGER 5br): a
 // finding names a sent file and line and quotes the draft; a note from
 // code is answered; a draft is set aside only with a reason.
+import { judgingObject } from "./judging-object.mjs";
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { jsonOf } from "./gen-loop-record.mjs";
 
@@ -49,7 +50,9 @@ function parseOne(j, files, draft) {
 /** One batch's answer for the drafts it was sent, in their order. One
  * draft may be answered bare; several are answered by id. */
 export function parseRead(answer, files, drafts) {
-  const j = jsonOf(answer, "the rule read");
+  const j = judgingObject(answer, (v) => (Array.isArray(v.findings)
+    ? (v.findings.length ? "fault" : "pass") : undefined));
+  if (!j) throw new LoopRefusal("the rule read is not one JSON object");
   if (drafts.length === 1 && !j.drafts) return [parseOne(j, files,
     drafts[0])];
   return drafts.map((d) => {

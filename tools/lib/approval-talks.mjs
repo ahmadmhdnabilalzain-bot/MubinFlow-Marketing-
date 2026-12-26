@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { later, sameWork } from './talk-outcome.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
@@ -216,7 +217,9 @@ export function actOn(run, t) {
   });
   const made = Object.assign(async (order, now) => {
     const got = await act(order, now);
-    return done ? got : { nothing: true, why: got?.why };
+    // new work whose maker has not confirmed it counts as the same
+    return done || got.outcome !== 'acted' ? got
+      : sameWork('');
   }, { counted: true });
   // one who consulted reads the changed piece; a no leaves it unmet
   return step(run, t, { act: t.channel !== 'approval-consult' ? made
@@ -237,7 +240,7 @@ export async function handUp(run, seat, up, why) {
  * points on the document, and each colleague's answer on its own; what it
  * is still not content with goes its rounds. */
 export async function finishTalks(run) {
-  const LATER_ACT = async () => LATER;
+  const LATER_ACT = async () => later();
   const seen = new Map();
   for (const t of heldTalks(run.talks, run.artifact)) {
     const key = t.channel === 'approval-consult' ? t.id : t.asker;

@@ -15,13 +15,13 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileWording } from './client-wording.mjs';
 import { liveGate } from './lib/arabic-headlines.mjs';
-import { writeAtomic } from './lib/atomic-write.mjs';
 import { fileHeld, rowGone } from './lib/held-file.mjs';
 import { seatRepaired } from './lib/site-seat.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
 import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
+import { talksOn } from './lib/order-talks.mjs';
 
 const RULES = 'You repair one passage of an approved UAE business '
   + 'website, in its calm plain voice. Use only the facts given: invent '
@@ -93,9 +93,10 @@ const spoken = async (ctx, ask, step, task) => seatRepaired(ctx, {
 /** The talk of an agent that asked: the passage it confirms. The turns
  * hold the copywriter's own words; the passage travels as its work. */
 async function confirmed(file, ask, ctx) {
-  const save = () => writeAtomic(file, `${JSON.stringify({
-    ...JSON.parse(fs.readFileSync(file, 'utf8')), talks: talksOf(ctx),
-  }, null, 2)}\n`);
+  // the talks this step works on are those filed now, saved as it goes
+  const kept = talksOn(file);
+  ctx.order.talks = kept.talks;
+  const { save } = kept;
   const facts = ask.facts ?? {};
   const talks = talksOf(ctx);
   const base = `website-copy:field:${ask.name}`;

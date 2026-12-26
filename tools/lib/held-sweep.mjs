@@ -14,6 +14,7 @@ import { parseJson } from './own-record.mjs';
 import { talkFiles } from './talk-files.mjs';
 import { liftRead, talksIn } from './talk-gate.mjs';
 import { leased } from './talk-lease.mjs';
+import { failing } from './talk-held.mjs';
 import { held, makerOwes, silent } from './talk-ruling.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 import { noteTalk, noteUnreadable } from './talk-unfinished.mjs';
@@ -141,9 +142,10 @@ export function sweepHeld(orderFile, order, { key = (_f, id) => id } = {}) {
       const reason = waits(t) ? handInOf(path.dirname(file), t.id)
         ?? (t.channel === 'floor-judge' ? FLOOR_HAND_IN : undefined)
         : undefined;
-      if (held(t) || makerOwes(t) !== undefined) {
+      // a make that failed waits for the clock: it has its row too
+      if (held(t) || makerOwes(t) !== undefined || failing(t)) {
         noteTalk(t, { ...at, reason }, matter);
-        if (silent(t)) asleep.add(matter);
+        if (silent(t) || failing(t)) asleep.add(matter);
       } else if (left(t, file)) {
         noteTalk(t, { ...at, reason, keep: { clock: true, open: true } },
           matter);

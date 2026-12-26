@@ -1,9 +1,12 @@
 // The words of a post or carousel judged before anything is paid for:
 // the stranger, the buyer and our own checks, in bounded tries (4zd).
+import { byFlag, judgingObject } from './judging-object.mjs';
+import { saidWords } from './strict-answer.mjs';
 import { fileSha } from './build-folder.mjs';
 import { changed } from './really-changed.mjs';
 import { ideaFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
+import { askRead, Unreadable } from './unread-ask.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
 import { listFaults } from './social-piece-faults.mjs';
 import { refusedFaults } from './social-refused.mjs';
@@ -31,11 +34,9 @@ const ASK = 'You read this piece. The faults below are what the checks and '
 
 /** A yes or a no is read from `confirmed` alone, never from the words.
  * Without it, or as a yes while faults stand, the answer is unclear. */
-const verdictOn = (faults) => (text) => {
-  let o = null;
-  try { o = JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
-  catch { o = null; }
-  const words = String(o?.words ?? '').trim();
+export const verdictOn = (faults) => (text) => {
+  const o = judgingObject(String(text), byFlag('confirmed'));
+  const words = saidWords(o?.words);
   const clear = typeof o?.confirmed === 'boolean' && words
     && !(o.confirmed && faults.length);
   // unclear (no flag, or a yes while faults stand): asked again
@@ -50,18 +51,28 @@ export function judgingDoors(k) {
   } = k;
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
+  // a reader that says nothing readable is asked three times in all, then
+  // the order is held on its clock: its silence is no fault and no pass
+  const heard = async (c, o, w, who, ask) => (await askRead({
+    root: k.dir(c, o), order: k.jobOf(o), seat: 'creative-director',
+    matter: `${w.id ?? 'p1'}/unread-${who}`,
+    ask: async (again) => {
+      const got = await ask(again);
+      // a buyer with no positioning to read by says nothing: null
+      if (got?.unread !== undefined
+        || (who === 'stranger' && typeof got?.stops !== 'boolean')) {
+        throw new Unreadable('not the answer asked');
+      }
+      return got;
+    },
+    read: (value) => ({ kind: 'passed', value }) })).value;
   // a look once given on the same post and pictures is not asked again
   const look = (c, o, w, files) => {
     const { left: _l, buyer: _b, stranger: _s, ...piece } = w;
-    let lost;
     return resume(c, o, 'stranger', { w: piece,
-      files: files?.map((f) => fileSha(f.path)) }, async () => {
-      const got = await door('social-stranger', 'creative-director', c, o,
-        () => withPiece(w, () => stranger({ w, files })));
-      // an answer that says neither is not kept
-      if (typeof got?.stops !== 'boolean') throw (lost = { got });
-      return got;
-    }).catch((e) => { if (e !== lost) throw e; return lost.got; });
+      files: files?.map((f) => fileSha(f.path)) }, () => heard(c, o, w,
+      'stranger', (again) => door('social-stranger', 'creative-director', c, o,
+        () => withPiece(w, () => stranger({ w, files, tries: 1, again })))));
   };
   const coldLook = async (c, o, w, heard) => {
     if (!(stranger && lay && DESIGNED.has(w.kind))) return [];
@@ -75,13 +86,9 @@ export function judgingDoors(k) {
     const { left: _l, buyer: _b, ...piece } = w;
     const told = { w: piece, positioning: b.positioning,
       refused: refusedIdeas(c, o), facts: b.facts?.proof };
-    let lost;
-    const a = await resume(c, o, 'read', told, async () => {
-      const got = await door('social-buyer', 'creative-director', c, o,
-        () => withPiece(w, () => buyer(told)));
-      if (got?.unread !== undefined) throw (lost = got);
-      return got;
-    }).catch((e) => { if (e !== lost) throw e; return lost; });
+    const a = await resume(c, o, 'read', told, () => heard(c, o, w,
+      'buyer', (again) => door('social-buyer', 'creative-director', c, o,
+        () => withPiece(w, () => buyer({ ...told, tries: 1, again })))));
     filed(c, o, { read: w.design?.copy ?? w.caption, answer: a });
     return a;
   };
@@ -172,12 +179,9 @@ export function judgingDoors(k) {
       await readerTalk({ c, o, id, shown: () => cur,
         view: () => j,
         redo: async (said, ruled) => {
-          // an unreadable buyer is no reason to write again
           // a ruling, or a refusal with no fault named, goes to the writer
           const was = structuredClone(cur);
-          if (said || !(j.read?.unread !== undefined && j.cold.length === 1)) {
-            await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
-          }
+          await mend(said ? { ...j, cold: [...j.cold, said] } : j, tries++);
           // nothing new on a ruling: held, and no reader is paid
           if (ruled && !changed(was, cur)) return;
           j = await judge();

@@ -4,6 +4,7 @@
 // one. After a ruling the maker works once more on all of it and the judge
 // confirms the changed film. Code writes no one's word, and no ruling lifts
 // the bar.
+import { acted, later, sameWork } from './talk-outcome.mjs';
 import { heldError } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
 import { TAKES, tellHeld } from './people-takes.mjs';
@@ -67,13 +68,13 @@ export function onRuling(a) {
     const { bar } = a;
     if (!record.recut.ruled) {
       const change = await work(a, orderText(linesOf(record, bar), order));
-      if (!change.recut) return { nothing: true };
+      if (!change.recut) return sameWork('');
       record.recut.ruled = change.words;
       await save();
-      return LATER;
+      return later('the new cut is not made yet');
     }
-    if (a.fault()) return { nothing: true };
-    return { words: record.recut.ruled };
+    if (a.fault()) return sameWork('');
+    return acted({ words: record.recut.ruled });
   }, { counted: true });
   return checked(made, (t) => askerCheck(t, (task) => d.barSay(OPENER,
     'confirm', task), { ruling: rulingOf(t), film: record.aspects }, save));

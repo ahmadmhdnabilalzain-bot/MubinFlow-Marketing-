@@ -33,7 +33,8 @@ async function run(confirm, proceed, folder) {
 
 export default async function probe() {
   const lost = () => { throw new Error('the judge run failed'); };
-  await assert.rejects(run(lost, true), /judge run failed/);
+  // a judge whose call breaks has not answered: held, nothing delivered
+  await assert.rejects(run(lost, true), /gave no confirmation/);
   const good = await run(verdict(true), true);
   const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-talk-'));
   const never = await step(() => run(verdict(false), true, kept), undefined,

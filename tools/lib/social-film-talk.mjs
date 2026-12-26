@@ -5,7 +5,7 @@ import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { buyerFaults } from './social-buyer.mjs';
 import { bare, filmOrder, read, readScript, rulesOf, scriptChecks }
   from './social-film-script.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 import { askerCheck, bossTalk, nextTalkId, verdictOf }
   from './talk-seat.mjs';
@@ -26,17 +26,27 @@ const ANSWER = 'Answer the director in a line or two, in your own words: '
 
 /** The writer's mend on `asks`, taken only where it keeps the rules;
  * [] when taken, else what it broke. */
-async function mendOnce({ ask, write, brief, got, door }, asks) {
+async function mendOnce({ ask, write, brief, got, door, hold }, asks, ruled) {
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this `
     + `script: ${JSON.stringify(got.script)}\nMend exactly this and keep `
     + `the rest: ${asks}${faultsOf(got).map((x) => `\n- ${x}`)
       .join('')}`;
-  const script = read(await write(task));
+  const sent = await write(task);
+  // nothing arrived: no try, asked again on the clock
+  if (ruled && !sent) throw new Error('the writer sent nothing');
+  let script;
+  try {
+    script = read(sent);
+  } catch (e) {
+    // it arrived and is no rewrite: an answer
+    throw ruled ? new Refused(`film-script ruling not carried out: ${
+      e.message}`) : e;
+  }
   const why = scriptChecks(script, f);
   if (why.length) return why;
   // read before it is taken: a reading that fails changes nothing
-  const reading = await readScript({ ask, brief, script, door });
+  const reading = await readScript({ ask, brief, script, door, hold });
   delete got.mendRefused;
   got.first ??= got.script;
   got.firstReading ??= got.reading;
@@ -66,10 +76,11 @@ async function ruledOn(a, say, ruling, talk) {
   const { script, reading, mendRefused: turned } = got;
   const why = await mendOnce(a, 'the manager ruled, and the ruling is '
     + `final: ${ruling}${turned ? `\nTurned away: ${turned.join('; ')}.`
-      : ''}`);
+      : ''}`, true);
   if (why.length) {
     got.mendRefused = why;
-    throw new Error(`film-script ruling not carried out: the mend broke ${
+    // it arrived and fails our check: an answer, so one try
+    throw new Refused(`film-script ruling not carried out: the mend broke ${
       why.join('; ')}: the script is held`);
   }
   let taken;

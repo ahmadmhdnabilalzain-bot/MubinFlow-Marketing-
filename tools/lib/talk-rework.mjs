@@ -91,7 +91,9 @@ export function rework({ record, write, check, save, by, taker,
   return Object.assign(async (order, t) => {
     made = undefined;
     const got = await real(order, t);
-    if (!(got?.nothing && t.turns.at(-1)?.silent && made)) return got;
+    // nothing taken: the old shape, or the declared same work
+    const none = got?.nothing || got?.outcome === 'same-work';
+    if (!(none && t.turns.at(-1)?.silent && made)) return got;
     if (!unchecked) return { ...got, made: { words: made } };
     unchecked(t, made);
     return LATER;

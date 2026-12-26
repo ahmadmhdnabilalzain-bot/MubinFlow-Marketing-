@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { answerFrom } from './second-read.mjs';
 import { freshReadSeats } from './second-read-wiring.mjs';
-import { writeOrderFile } from './hand-edit.mjs';
+import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
@@ -161,7 +161,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
   /** The answer to a question the senior seat asked joins the order. */
   const takeWords = async (c, id) => {
     if (!picks?.words) return;
-    const order = readJson(files[id]);
+    // read as a writer reads: what is filed while we wait is kept
+    const order = readOrderFile(files[id]);
     if (answerFrom(order, await picks.words(c))) {
       writeOrderFile(files[id], order);
     }
@@ -264,7 +265,8 @@ function barred(port, files) {
     root: process.env.MF_JOBS_ROOT },
   () => wrap(fn)(c, id, step));
   const told = (fn) => jobbed((c, id, step) => withOutcome(files[id],
-    () => fn(c, id, step), jobNumberOf(files[id], id)));
+    () => fn(c, id, step), jobNumberOf(files[id], id),
+    typeof step === 'string' ? step : undefined));
   return { ...port, state: wrap(port.state), judge: told(port.judge),
     run: told(port.run) };
 }

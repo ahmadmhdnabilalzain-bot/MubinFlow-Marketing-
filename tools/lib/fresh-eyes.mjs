@@ -3,6 +3,7 @@
 // description and names the sector and the offer; a concept it cannot
 // read as the client's business goes back. Pure but for the seam that
 // asks the reader.
+import { judgingObject } from './judging-object.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 
 /** The first screen of a concept in words, and nothing of the brief. */
@@ -26,10 +27,9 @@ export const freshTask = (concepts) => 'Below are the first screens of '
 
 /** The answers out of the reader's text; throws when it is not JSON. */
 export function freshAnswers(text) {
-  const m = /\{[\s\S]*\}/.exec(String(text));
-  try { return JSON.parse(m ? m[0] : text); } catch {
-    throw new Error('the fresh-eyes reader did not answer in JSON');
-  }
+  const got = judgingObject(String(text));
+  if (!got) throw new Error('the fresh-eyes reader did not answer in JSON');
+  return got;
 }
 
 const hit = (said, terms) => list(terms).some((t) => new RegExp(t, 'i')

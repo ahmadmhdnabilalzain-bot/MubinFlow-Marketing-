@@ -251,8 +251,10 @@
    "confirm": "the judge reads each new version: settled or open",
    "sites": [
     "tools/lib/made-talk.mjs",
+    "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
-    "tools/lib/gen-loop.mjs"
+    "tools/lib/gen-loop.mjs",
+    "tools/talk-probes/make-judge-take.mjs"
    ]
   },
   {
@@ -1173,7 +1175,8 @@
  "noTalk": [
   {
     "why": "asks a judge again through the caller's own door",
-    "files": ["tools/lib/unread-ask.mjs"]
+    "files": ["tools/lib/unread-ask.mjs",
+      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
   },
   {
     "why": "the walks' stand-in for the model: it refuses or passes a call",

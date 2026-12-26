@@ -69,7 +69,7 @@ const ruledDraw = ({ run, next, now, look, save }) => checked(
     await next();
     return now().change.why;
   }, { free: true }), (t) => askerCheck(t,
-    async () => JSON.stringify(await look()), { drawing: now().change }, save));
+    () => look(), { drawing: now().change }, save));
 
 /** A drawing is filed the moment it is made, waiting until a talk takes
  * it: a later run goes on with that drawing and draws nothing. `made` is

@@ -1,6 +1,7 @@
 // The loop record (LEDGER 4ty): what every delivered artefact carries
 // to show it passed all five steps, and the delivery check that
 // refuses an artefact without a whole record.
+import { judgingObject } from "./judging-object.mjs";
 import crypto from "node:crypto";
 import { isOpus, isSonnet, LoopRefusal } from "./gen-loop-config.mjs";
 import { talkProblems } from "./talks.mjs";
@@ -27,7 +28,9 @@ export function jsonOf(text, what) {
 /** The adjustments of a review, or a refusal: each says what, where
  * and which rule; an empty list needs a reason per segment checked. */
 export function parseReview(text, segments) {
-  const j = jsonOf(text, "the review");
+  const j = judgingObject(text, (v) => (Array.isArray(v.adjustments)
+    ? (v.adjustments.length ? "fault" : "pass") : undefined));
+  if (!j) throw new LoopRefusal("the review is not one JSON object");
   const adj = j.adjustments;
   if (!Array.isArray(adj)) throw new LoopRefusal("the review has no "
     + "adjustments list");
