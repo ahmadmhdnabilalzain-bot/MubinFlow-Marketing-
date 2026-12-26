@@ -106,7 +106,9 @@ test('the helper counts over runs and holds with no verdict', async () => {
   const run = () => askRead({ root: dir, order: 'J-1', matter: 'J-1/x',
     seat: 'creative-director', ask: async () => 'no',
     read: () => ({ kind: 'unreadable', why: 'nothing' }) });
-  await assert.rejects(run, (e) => e.held.clock === true);
+  await assert.rejects(run, (e) => e.held.clock === true
+    && /answer could not be used/.test(e.held.why)
+    && /[Rr]elease it to ask/.test(e.held.why));
   assert.equal(rows(dir)[0].matter, 'J-1/x');
 });
 

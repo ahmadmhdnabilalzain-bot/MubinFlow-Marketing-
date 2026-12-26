@@ -119,8 +119,9 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     return got;
   }
-  const row = tellHeld(root, matter, `${matter} has no verdict: ${seat} `
-    + `gave no readable answer (${why})`, order, seat,
+  const row = tellHeld(root, matter, `${matter} is held: the judge's answer `
+    + `could not be used (no readable answer from ${seat}). `
+    + `Release it to ask again. What was wrong: ${why}`, order, seat,
     undefined, { clock: true });
   // marked told only once the row is there
   change((t) => Object.assign(t, { why, told: t.told ?? now,

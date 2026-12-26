@@ -31,7 +31,7 @@ const held = (rows) => ({ ok: false, code: 'held', message: rows[0].why,
 
 /** `run`'s result, with what the flow said of it. A row still open holds
  * the run, whenever it was filed, so a restart loses none. */
-export async function withOutcome(file, run, job) {
+export async function withOutcome(file, run, job, step = 'a step') {
   tap();
   const lines = [];
   let r;
@@ -48,8 +48,11 @@ export async function withOutcome(file, run, job) {
   // which the order's clock wakes
   if (fault && read.length && job) {
     thrown = tellHeld(path.dirname(path.resolve(file)),
-      `${job}/unread-judge`, `the step stopped after a judge's answer: ${
-        fault.message}`, job, 'quality-reviewer', undefined, { clock: true });
+      `${job}/unread-judge`,
+      `The step ${step} of job ${job} is held: a judge's `
+        + 'answer could not be used. Release it to ask the judge again. '
+        + `What was wrong: ${fault.message}`, job, 'quality-reviewer',
+      undefined, { clock: true });
     fault = undefined;
   }
   // before every outcome no row is left of a file that is back; a step

@@ -37,11 +37,15 @@ function order() {
 async function held(name, step) {
   const file = order();
   for (let n = 0; n < 2; n += 1) {
-    const r = await withOutcome(file, step, 'J-1');
+    const r = await withOutcome(file, step, 'J-1', 'website-concept');
     assert.equal(r.code, 'held', name);
   }
   const rows = openRows(file, 'J-1');
   assert.deepEqual(rows.map((r) => r.clock), [true], name);
+  // what the Account Manager reads: which piece, what failed, what to do
+  assert.match(rows[0].why, /website-concept of job J-1 is held/, name);
+  assert.match(rows[0].why, /answer could not be used/, name);
+  assert.match(rows[0].why, /[Rr]elease it to ask the judge again/, name);
 }
 
 for (const [name, fn, rest] of READERS) {
