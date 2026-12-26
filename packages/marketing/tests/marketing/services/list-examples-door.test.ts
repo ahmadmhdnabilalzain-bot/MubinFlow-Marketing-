@@ -3,7 +3,7 @@
 // a client never asked keeps it shut.
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_INTAKE_SERVICES, marketingChatKey,
+  MARKETING_SIGNUP_SERVICES, marketingChatKey,
 } from "@payroll/contract";
 import { marketingBriefHash }
   from "../../../src/marketing/services/intake-chat-brief";
@@ -14,7 +14,7 @@ import { marketingListMissing }
 import { giveList } from "./list-kit";
 
 const EXAMPLES = /example/;
-type Service = (typeof MARKETING_INTAKE_SERVICES)[number];
+type Service = (typeof MARKETING_SIGNUP_SERVICES)[number];
 
 /** A store holding one intake record, filled but for the examples. */
 async function unasked(service: Service) {
@@ -34,7 +34,7 @@ async function unasked(service: Service) {
 }
 
 describe("the examples question at the payment door", () => {
-  it.each(MARKETING_INTAKE_SERVICES)("%s: never asked, the door stays "
+  it.each(MARKETING_SIGNUP_SERVICES)("%s: never asked, the door stays "
     + "shut", async (service) => {
     const { store } = await unasked(service);
     const missing = await marketingListMissing(store, "c", service, "o1");
@@ -43,7 +43,7 @@ describe("the examples question at the payment door", () => {
   });
 
   describe.each(["none", "you decide"])("the client says %j", (said) => {
-    it.each(MARKETING_INTAKE_SERVICES)("%s: the line closes and the door "
+    it.each(MARKETING_SIGNUP_SERVICES)("%s: the line closes and the door "
       + "opens", async (service) => {
       const { store, record } = await unasked(service);
       const st = record();
