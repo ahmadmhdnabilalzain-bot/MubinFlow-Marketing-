@@ -199,3 +199,27 @@ test('a kept answer cut short is set aside and bought once more', async () => {
   assert.equal(fs.readdirSync(folder).filter((n) => n.startsWith(
     `${path.basename(newest)}.unreadable-`)).length, 1);
 });
+
+test('a broken answer is held, then bought anew by the clock until one can '
+  + 'be read', async () => {
+  const Real = Date.now;
+  let ahead = 0;
+  Date.now = () => Real() + ahead;
+  try {
+    const one = () => ask('clock');
+    const hour = 3_600_000;
+    const counts = async (n) => (await times(one, Array(n).fill('throw')))
+      .reduce((a, b) => a + b, 0);
+    assert.equal(await counts(6), 2);
+    // each later buy waits longer: ten minutes, an hour, then six hours
+    for (const [wait, next] of [[11 * 60_000, 1], [30 * 60_000, 0],
+      [hour, 1], [2 * hour, 0], [7 * hour, 1], [200 * hour, 1]]) {
+      ahead += wait;
+      assert.equal(await counts(3), next, `after ${wait}`);
+    }
+    // the provider is well again: the next buy is the one that holds
+    ahead += 7 * hour;
+    assert.deepEqual(await times(one, ['well', 'well', 'well']).then((c) =>
+      c.reduce((a, b) => a + b, 0)), 1);
+  } finally { Date.now = Real; }
+});
