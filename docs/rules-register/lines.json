@@ -36847,9 +36847,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1054",
+   "id": "org/talk-channels.json:1056",
    "file": "org/talk-channels.json",
-   "line": 1054,
+   "line": 1056,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36865,9 +36865,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1161",
+   "id": "org/talk-channels.json:1163",
    "file": "org/talk-channels.json",
-   "line": 1161,
+   "line": 1163,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36883,9 +36883,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1171",
+   "id": "org/talk-channels.json:1173",
    "file": "org/talk-channels.json",
-   "line": 1171,
+   "line": 1173,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36901,9 +36901,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1179",
+   "id": "org/talk-channels.json:1181",
    "file": "org/talk-channels.json",
-   "line": 1179,
+   "line": 1181,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
