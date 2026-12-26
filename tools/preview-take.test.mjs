@@ -27,7 +27,7 @@ const holds = (q, bytes) => (q.files ?? []).some((f) => f.bytes
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'take-'));
 
 /** A card run; the reader never finds the headline. */
-function cardRun(stands = false) {
+function cardRun(stands = false, agrees = false) {
   const dir = tmp();
   const out = path.join(dir, 'out');
   fs.mkdirSync(out);
@@ -56,7 +56,9 @@ function cardRun(stands = false) {
       }
       if (q.task.startsWith(TALK_FORM.have)) return { text: had('Yes.') };
       if (q.task.startsWith(FORM.confirm)) {
-        return { text: '{"settled":false,"words":"still wrong"}' };
+        return { text: agrees && !q.task.includes('reading')
+          ? '{"settled":true,"words":"Fine by me."}'
+          : '{"settled":false,"words":"still wrong"}' };
       }
       return { text: 'The lettering has to change.' };
     } };
@@ -188,4 +190,28 @@ test('concept: after "does not stand" the maker is given the refused work',
       assert.ok(q.task.includes(RULING), `${name}: no ruling`);
       assert.ok(q.task.includes('A 16:9 desktop shot'), `${name}: no prompt`);
     }
+  });
+
+test('card: with no try left, the row says so and words end nothing',
+  async () => {
+    const r = cardRun();
+    const row = await r.run();
+    assert.equal(r.n.images, 2);
+    assert.match(row.reasons.join(), /no new picture was made/);
+    assert.match(r.rows()[0].why, /no new picture was made/);
+    const talks = JSON.parse(fs.readFileSync(path.join(r.out,
+      'talks-c1.json'), 'utf8'));
+    assert.equal(talks[0].turns.some((x) => x.kind === 'confirm'
+      && x.by === 'quality-reviewer' && /words/.test(x.text)), false);
+  });
+
+test('card: a reader\'s yes to words alone does not end the talk',
+  async () => {
+    const r = cardRun(false, true);
+    await r.run();
+    const talks = JSON.parse(fs.readFileSync(path.join(r.out,
+      'talks-c1.json'), 'utf8'));
+    const answered = talks[0].turns.filter((x) => x.kind === 'confirm'
+      && x.by === 'quality-reviewer' && /Fine by me/.test(x.text));
+    assert.equal(answered.length, 0, JSON.stringify(talks[0].turns));
   });

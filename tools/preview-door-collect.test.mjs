@@ -64,6 +64,7 @@ test('a record that no longer fits its words is refused, with a row',
     assert.match(out(dir).reasons.join(), /no written record/);
     process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
     const rows = openRows(path.join(dir, 'order.json'), 'INT-test');
-    assert.ok(rows.some((r) => r.matter.startsWith('preview-gate:')),
-      JSON.stringify(rows));
+    // one cause, one row
+    assert.deepEqual(rows.map((r) => r.matter.split(':')[0]),
+      ['preview-gate'], JSON.stringify(rows));
   });

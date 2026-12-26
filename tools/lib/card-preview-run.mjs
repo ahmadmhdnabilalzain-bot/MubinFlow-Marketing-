@@ -136,8 +136,10 @@ async function readEntry(card, k, d, paid, entry) {
   if (entry.faults) return entry;
   k.sent ??= k.refs;
   k.reading = entry.file;
-  const read = await onShown(path.join(k.out, entry.file),
-    (png) => readPicture(card, k, d, smallOf(png)));
+  const read = await onShown(path.join(k.out, entry.file), (png) => {
+    entry.seen = print(png);
+    return readPicture(card, k, d, smallOf(png));
+  });
   if (read === null) throw stop(['the reader gave no readable answer']);
   k.lines = read.lines;
   const faults = readFaults(read, card, k.facts, k.ids);
@@ -288,7 +290,10 @@ async function decided(card, k, d) {
   // a picture bought before a stop is read, not bought again; one read
   // against other facts is read again
   for (const p of mine().filter((x) => x.file)) {
-    if (p.faults && (p.readPrint ?? k.readPrint) !== k.readPrint) {
+    // new bytes under the old name are a picture nobody has read
+    const now = () => print(fs.readFileSync(path.join(k.out, p.file)));
+    if (p.faults && ((p.readPrint ?? k.readPrint) !== k.readPrint
+      || (p.seen ?? now()) !== now())) {
       delete p.faults;
     }
     await readEntry(card, k, d, paid, p);
@@ -329,6 +334,9 @@ async function shownRow(card, k, d, paid, mine) {
     ? [] : against(shown);
   const note = why.length && releasedNote(paid);
   if (note) why.push(note);
+  if (why.length && paid.verdict && !mayBuy(paid, k.drawn, [k.talks])) {
+    why.push('no paid try is left, so no new picture was made');
+  }
   if (!why.length) {
     const store = talksAt(k.talks);
     await metByWork(store.talks, store.save,

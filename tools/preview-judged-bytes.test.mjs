@@ -70,3 +70,38 @@ test('card: the judged picture is the one shown', async () => {
   assert.ok(fs.readFileSync(path.join(out, card.id, 'preview.png'))
     .equals(PNG), 'the picture shown is the one judged');
 });
+
+test('card: a picture changed between runs is read anew', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'between-'));
+  const out = path.join(dir, 'out');
+  fs.mkdirSync(out);
+  for (const f of ['client-home.png', 'company-fleet.png',
+    'mubinflow-wordmark-paper.svg']) {
+    fs.writeFileSync(path.join(dir, f), PNG);
+  }
+  process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
+  let reads = 0;
+  const reading = (lines) => ({ text: JSON.stringify({ faults: [],
+    logo: { differences: [] }, lines, screens: ['client-home',
+      'company-fleet'].map((id) => ({ id, differences: [] })) }) });
+  const d = { model: 'm',
+    image: async () => ({ png: PNG, costUsd: 0 }),
+    ask: async (q) => {
+      if (q.prompting) return standInWriter(q);
+      if (q.channel !== 'picture-judge') return { text: '' };
+      reads += 1;
+      // the changed picture lacks the headline
+      return reading(reads === 1 ? [card.headline, card.lead]
+        : [card.lead]);
+    } };
+  const i = { out, opts: { 'screens-dir': dir, 'brand-dir': dir },
+    order: { orderId: 'o1', brand: { logo: {
+      file: 'mubinflow-wordmark-paper.svg' } } },
+    facts: { products: [], marks: [], actions: [], rivals: [],
+      footer: [] } };
+  assert.equal((await previewCard(card, i, d)).outcome, 'passed');
+  fs.writeFileSync(path.join(out, `${card.id}-picture-1.png`), OTHER);
+  const row = await previewCard(card, i, d);
+  assert.ok(reads > 1, 'the new bytes are read');
+  assert.equal(row.outcome, 'held', JSON.stringify(row));
+});

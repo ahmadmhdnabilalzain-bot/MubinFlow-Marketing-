@@ -10,7 +10,7 @@ import { fitting, heldOf, mayBuy, refusedWork }
   from './paid-pictures.mjs';
 import { askOrSilent } from './talk-ask.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { ruleOf } from './talks.mjs';
+import { LATER, ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -99,10 +99,13 @@ export function talkCard(card, k, paid, first, ask, remake) {
       fresh = null;
       // a picture it faults is its no; a clean one needs its own yes
       if (got?.faults.length) return { settled: false, words: got.said };
-      return askOrSilent(t, t.asker, async () => (await wordOf(ask, READER,
-        `${FORM.confirm}\n${dataOf({ answer,
+      const own = await askOrSilent(t, t.asker, async () => (await wordOf(
+        ask, READER, `${FORM.confirm}\n${dataOf({ answer,
           ...(got && { reading: got.said }) })}`)).text, readable,
       store.save);
+      // words are no picture: with none made, a yes to them ends nothing
+      return got || own === LATER ? own
+        : { settled: false, words: own.words };
     }, have: seats.have,
     rule: async (t) => {
       const reply = await seats.rule(t);
