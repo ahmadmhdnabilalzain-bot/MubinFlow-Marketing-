@@ -23,9 +23,11 @@ const say = (settled, words = 'As read.') => JSON.stringify({ settled,
 const said = (q, ar) => JSON.stringify(JSON.parse(q.task)
   .map((l) => ar[LINES.indexOf(l.replace('daily!', 'daily.'))] ?? ar[0]));
 
-/** One stand-in per move; `odd` overrides a move with what it answers. */
-function seats({ ruledRoad, odd = {} }) {
+/** One stand-in per move; `odd` overrides a move with what it answers.
+ * A maker in a round writes something new each time, unless `still`. */
+function seats({ ruledRoad, odd = {}, still = false }) {
   const calls = [];
+  let last;
   const move = (q) => {
     const t = `${q.system}${q.task}`;
     if (/"stands"/.test(t)) return 'rule';
@@ -45,7 +47,12 @@ function seats({ ruledRoad, odd = {} }) {
   const ask = async (q) => {
     const m = move(q);
     calls.push({ m, q });
-    const text = (odd[m] ?? answers[m])(q);
+    let text = (odd[m] ?? answers[m])(q);
+    if (m === 'maker' && !still && text === last
+      && !q.system.includes('The ruling, which you follow')) {
+      text = text.replaceAll('سيئ', 'سيئ ا');
+    }
+    if (m === 'maker') last = text;
     return { text };
   };
   return { ask, calls, count: (m) => calls.filter((c) => c.m === m).length };
@@ -226,7 +233,9 @@ for (const [name, then] of [['a new English version', [V2]],
     await later(t, b, 12, LINES);
     lax.on = true;
     for (const lines of then) await later(t, b, 3, lines);
-    assert.notEqual(b.read().briefArabic?.ar, BAD.join('\n'));
+    const { briefArabic: filed, briefArabicRefused: refused } = b.read();
+    assert.ok(!refused.some((x) => x.ar === filed?.ar), filed?.ar);
+    assert.notEqual(filed?.ar, BAD.join('\n'));
   });
 }
 
@@ -259,7 +268,7 @@ test('"stands" never files Arabic the writer refused', async (t) => {
     odd: { rule: () => ruled('It goes as it is.', true) } });
   const b = bench(stand);
   await later(t, b, 165, LINES);
-  assert.notEqual(b.read().briefArabic?.ar, BAD.join('\n'));
+  assert.doesNotMatch(b.read().briefArabic?.ar ?? '', /سيئ/);
   const [first] = b.read().talks;
   assert.equal(first.stands, true, 'the manager\'s word is rewritten');
   assert.ok(first.turns.some((x) => x.kind === 'ruling'
@@ -278,8 +287,18 @@ test('after "stands" the maker writes one more, and it is read', async (t) => {
   assert.deepEqual(b.rows(), []);
 });
 
-test('the same text back in a round is not read again', async () => {
-  const stand = seats({ ruledRoad: true });
-  await bench(stand).run();
-  assert.equal(stand.count('read'), 1);
-});
+test('a repeat uses a try and is read once as the same; two hold it',
+  async (t) => {
+    clock(t);
+    const stand = seats({ ruledRoad: true, still: true,
+      odd: { maker: (q) => said(q, BAD) } });
+    const b = bench(stand);
+    await later(t, b, 30, LINES);
+    const reads = stand.calls.filter((c) => c.m === 'read');
+    assert.equal(reads.length, 2, 'asked again once, while a try is left');
+    assert.ok(!reads[0].q.system.includes('the same text'));
+    assert.ok(reads[1].q.system.includes('This is the same text'));
+    assert.equal(stand.count('rule'), 0);
+    assert.equal(stand.count('maker'), 3);
+    assert.equal(b.rows().length, 1, JSON.stringify(b.rows()));
+  });

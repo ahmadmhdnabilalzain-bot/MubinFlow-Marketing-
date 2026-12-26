@@ -12,6 +12,7 @@ import { changeRows } from './held-rows.mjs';
 import { cannotLift } from './may-lift.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
+import { sinceRelease } from './talk-manager.mjs';
 import { silent } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { noteTalk, unfinished } from './talk-unfinished.mjs';
@@ -76,19 +77,39 @@ const readingOf = (ids) => (text) => {
     open: got.value.open ?? [] };
 };
 
+const SAME_TEXT = ' This is the same text you did not accept before.';
+const TWICE = 'The same text came back twice.';
+
+/** The rounds, since a release, that brought the same text back; this
+ * one counted once, however often a run comes to it. */
+function repeated(t) {
+  const now = sinceRelease(t);
+  const round = now.filter((x) => x.kind === 'again').length;
+  if (!now.some((x) => x.same === round)) {
+    t.turns.push({ by: t.to, kind: 'event', same: round,
+      text: 'The same text came back.', at: new Date().toISOString() });
+    return repeated(t);
+  }
+  return now.filter((x) => x.same !== undefined).length;
+}
+
 async function reading(run, t) {
   const { lines, ar, kept } = run;
   const open = new Set(kept.open.map((o) => o.id));
   const sent = lines.map((en, i) => ({ id: `line-${i + 1}`, en, ar: ar[i] }))
     .filter((l) => !open.size || open.has(l.id));
-  // the same text back is no work: the writer's no stands, unbought
-  if (kept.no?.print === printOf(ar)
-    && !t.turns.slice(-2).some((x) => x.released)) {
-    kept.made = undefined;
-    return { settled: false, words: kept.no.words };
+  // the same text back uses up a try: read once more as the same, then
+  // held until a release
+  const same = kept.no?.print === printOf(ar);
+  if (same && repeated(t) > 1) {
+    t.turns.push({ by: t.to, kind: 'event', text: TWICE, refusal: true,
+      at: new Date().toISOString() });
+    await run.save();
+    return LATER;
   }
   const v = await receipt(t, () => textOf(run, { seat: briefWriter(),
-    system: `${CONFIRM}${before(run)}`, task: JSON.stringify(sent) }),
+    system: `${CONFIRM}${same ? SAME_TEXT : ''}${before(run)}`,
+    task: JSON.stringify(sent) }),
   run.save,
   briefWriter(), readingOf(sent.map((l) => l.id)));
   if (v === LATER) return LATER;

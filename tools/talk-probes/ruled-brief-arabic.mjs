@@ -19,7 +19,10 @@ export default async function probe() {
     };
     return { text: text() };
   });
-  const translate = counted(async () => ({ ar: [`${AR}.`] }));
+  // a new text each round: the same one twice would hold before a ruling
+  let takes = 0;
+  const translate = counted(async () => ({
+    ar: [`${AR}${'ا'.repeat(takes += 1)}.`] }));
   const kept = { talks: onDisk([]), open: [] };
   await step(() => confirmBrief({ id: 'x', lines: ['Offer'], ar: [AR], kept,
     ask,
