@@ -9,6 +9,7 @@
 // passed it (gate: 'passed'); with none (or
 // one made for an older English brief) it says the translation is
 // being made, never the English as if it were final.
+import { withActions } from './actions.mjs';
 import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
@@ -72,9 +73,10 @@ export async function translateLines(lines, deps, note = '') {
   for (let i = 0; i < lines.length; i += 60) {
     const chunk = lines.slice(i, i + 60);
     // a call that writes names its work, so what was paid is kept
-    const r = await deps.ask({ work: 'client-brief',
-      seat: BRIEF_ARABIC_SEAT, system: note ? `${SYSTEM} ${note}` : SYSTEM,
-      task: JSON.stringify(chunk) });
+    const r = await withActions({ pieceId: `brief-lines-${i}` },
+      () => deps.ask({ work: 'client-brief', seat: BRIEF_ARABIC_SEAT,
+        system: note ? `${SYSTEM} ${note}` : SYSTEM,
+        task: JSON.stringify(chunk) }));
     const m = /\[[\s\S]*\]/.exec(r.text ?? '');
     let got = [];
     try { got = m ? JSON.parse(m[0]) : []; } catch { got = []; }

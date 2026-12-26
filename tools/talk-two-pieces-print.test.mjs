@@ -158,3 +158,26 @@ test('media-review: a bare pass on the returned bytes is refused', async () => {
   assert.equal(said.talk.state, 'confirmed');
   assert.deepEqual(rows(), []);
 });
+
+test('open-talk: page A left open stays open when page B runs later',
+  async () => {
+    let dies = true;
+    const seats = (c) => {
+      if (c.agent === 'web-developer') return 'ANSWER';
+      if (c.task.includes('PAGE-B')) return 'work for B';
+      if (!c.task.includes('## Your talks')) {
+        return JSON.stringify({ ask: { to: 'web-developer', question: 'A?' } });
+      }
+      assert.ok(dies);
+      throw new Error('the run dies here');
+    };
+    const w = openTalkWorld();
+    const page = (id) => withActions({ pieceId: id },
+      () => w.run(seats, 'web-copy', `PAGE-${id}`));
+    await assert.rejects(page('A'), /dies/);
+    dies = false;
+    await page('B');
+    const [a] = w.talks();
+    assert.notEqual(a.state, 'confirmed', 'B ended A');
+    assert.equal(a.replacedBy, undefined);
+  });
