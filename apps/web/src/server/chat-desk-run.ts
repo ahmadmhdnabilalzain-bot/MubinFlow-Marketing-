@@ -5,15 +5,20 @@ import {
   addLine, edit, LEASE_MS, nextTryAt, pending, talkKey, TOLD_AFTER_FAILS,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
+import { marketingIsHeldLine } from "@payroll/marketing/marketing";
 import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
 import type {
-  DeskDeps, DeskSaid, Held, Wanted, Why,
+  DeskDeps, DeskSaid, DeskTurn, Held, Wanted, Why,
 } from "./chat-desk";
 
 /** Codes a later try may get past; any other is the client's to read. */
 const AGAIN = new Set(["agent-refused", "reply-out-of-step",
   "store-failed", "changed", "no-clock", "unavailable", "thrown",
   "hung"]);
+
+/** The agent said something that answers: the held line does not. */
+const answered = (turns: DeskTurn[]) => turns.some((x) =>
+  x.from === "agent" && !marketingIsHeldLine(x.text));
 
 /** Takes the waiting messages under a lease, or nothing. */
 async function claim(d: DeskDeps, client: string, service: string) {
@@ -58,7 +63,7 @@ async function perform(d: DeskDeps, client: string, service: string,
   }
   const after = turns.slice(first.base);
   const heard = after.findIndex((x) => x.from === "client");
-  if (heard >= 0 && first.unanswered) {
+  if (heard >= 0 && (first.unanswered || !answered(after.slice(heard)))) {
     // what the record does not yet hold is said; else the turn is redone
     const words = mine.filter((m) => !m.unanswered && !after.some((x) =>
       x.from === "client" && x.text.includes(m.text)))
@@ -67,11 +72,7 @@ async function perform(d: DeskDeps, client: string, service: string,
       first.by ?? "", wanted)
       : d.engine.resume(client, service, step, first.by ?? "", wanted);
   }
-  if (heard >= 0) {
-    return after.slice(heard).some((x) => x.from === "agent")
-      ? { ok: true }
-      : d.engine.resume(client, service, step, first.by ?? "", wanted);
-  }
+  if (heard >= 0) return { ok: true };
   const text = mine.map((m) => m.text).filter(Boolean).join(" ");
   return first.kind === "upload"
     ? d.engine.upload(client, service, text, first.files ?? [], step,
@@ -132,7 +133,7 @@ async function requeue(d: DeskDeps, client: string, service: string,
   const after = (await d.engine.turns(client, service))
     .slice(mine[0]!.base);
   const heard = after.findIndex((x) => x.from === "client");
-  if (heard >= 0 && after.slice(heard).some((x) => x.from === "agent")) {
+  if (heard >= 0 && answered(after.slice(heard))) {
     return finish(d, client, service, mine, { ok: true });
   }
   // words the record already holds stay taken: they are only resumed

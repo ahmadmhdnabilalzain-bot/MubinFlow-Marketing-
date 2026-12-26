@@ -40,9 +40,23 @@ async function world(fails: number) {
     reply: async (_c, _s, text) => await chat.reply(KEY, text) as never,
     resume: async () => await chat.resume(KEY) as never,
     start: async () => ({ ok: true }), upload: async () => ({ ok: true }) };
-  const desk = chatDesk({ records: memoryRecords(), engine, id: "w",
-    now: () => now, judge: async () => ({ check: false, more: false }),
+  const records = memoryRecords();
+  const deskOf = (id: string, e: DeskEngine) => chatDesk({ records,
+    engine: e, id, now: () => now,
+    judge: async () => ({ check: false, more: false }),
     team: async (_c, _s, why) => { team.push(why); } });
+  const desk = deskOf("w", engine);
+  // the process dies as the refused turn returns: nothing is marked
+  const crash = async (id: string, text: string) => {
+    let died!: () => void;
+    const dead = new Promise<void>((done) => { died = done; });
+    const lost = deskOf("lost", { ...engine, reply: async (c, s, t, st, b,
+      w2) => { await engine.reply(c, s, t, st, b, w2); died();
+      return new Promise<never>(() => {}); } });
+    await lost.post("demo-bakery", "website", { id, text });
+    void lost.run("demo-bakery", "website");
+    await dead;
+  };
   const run = () => desk.run("demo-bakery", "website");
   const post = async (id: string, text: string) => {
     await desk.post("demo-bakery", "website", { id, text });
@@ -53,7 +67,7 @@ async function world(fails: number) {
   const said = async () => (await turns()).slice(1)
     .map((t) => `${t.from} ${t.text.split(" I like")[0]!.slice(0, 16)}`);
   const view = () => desk.view("demo-bakery", "website");
-  return { post, after, said, view, team, tries: () => heard.length - 1,
+  return { post, crash, after, said, view, team, tries: () => heard.length - 1,
     heard, named };
 }
 
@@ -126,5 +140,15 @@ describe("a turn that failed", () => {
     expect(w.named.slice(-2)).toEqual([`${KEY}/m1`, `${KEY}/m1`]);
     await w.post("m2", "And we deliver");
     expect(w.named.at(-1)).toBe(`${KEY}/m2`);
+  });
+
+  it("after a crash past the held line, still answers it", async () => {
+    const w = await world(1);
+    await w.crash("m1", "We sell cakes");
+    expect(await w.said()).toEqual(["client We sell cakes", HELD]);
+    await w.after(MIN + 1_000);
+    expect(await w.said()).toEqual(["client We sell cakes", HELD,
+      "agent real answer 1"]);
+    expect((await w.view()).busy).toBe(false);
   });
 });
