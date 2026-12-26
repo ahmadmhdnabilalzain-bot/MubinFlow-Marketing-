@@ -19,3 +19,15 @@ After the reader's probes (run of the real door):
 "05O 123 4567" passes
 "order 0012345678" refused
 "Read more at our shop 24" refused
+
+After the lead's both-ways rule (run of the real door):
+"Tel.050 123 4567" refused
+"Mob.0501234567" refused
+"Call050 123 4567" refused
+"Tel.٠٥٠ ١٢٣ ٤٥٦٧" refused
+"Mob.٠٥٠١٢٣٤٥٦٧" refused
+"Call٠٥٠ ١٢٣ ٤٥٦٧" refused
+"AED 1,050,000" passes
+"05/04/2026 10:30" passes
+"Trade licence no. 1234567" passes
+"order 0012345678" passes

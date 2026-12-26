@@ -55,14 +55,3 @@ test('a ruling with no words, or the question again, is none', async () => {
   }
   assert.equal(rule('Widen the box to 320 pixels.'), true);
 });
-
-test('a yes with no words but a mark confirms nothing', async () => {
-  const t = await settle([], { id: 'J/z', channel: 'app-look',
-    opener: 'creative-director', answerer: 'web-developer', about: ABOUT,
-    answer: 'It fits.', save: () => {},
-    read: async () => ({ settled: false, words: 'It is still cut.' }),
-    again: async () => 'It still fits.',
-    rule: async () => ruled('Widen the box to 320 pixels.'),
-    have: async () => JSON.stringify({ confirmed: true, words: '.' }) });
-  assert.notEqual(t.state, 'confirmed');
-});

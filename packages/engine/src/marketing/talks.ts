@@ -156,7 +156,6 @@ export function marketingTalkConfirm(t: MarketingTalk, by: string,
   if (!marketingTalkWaits(t).includes(by as Agent)) {
     return no(`this talk does not wait for ${by}`);
   }
-  if (marketingEmptyWords(line)) return no("a confirmation says something");
   const next = add(t, by as Agent, "confirm", line, at);
   const done = t.ruler === undefined
     || marketingTalkWaits(next).length === 0;

@@ -12,15 +12,18 @@ const EMAIL = new RegExp("[\\p{L}\\p{M}\\p{N}._%+-]+@[\\p{L}\\p{M}\\p{N}-]+"
 // underscores between groups. It may be stuck to a word ("Tel.050...").
 const D = "(?:[ ().\\/-]*|[_,](?=\\d{3}))\\d";
 const PHONE = new RegExp("(?<!\\d|\\d\\.)(?:"
-  + `(?:\\+|00)[ (]*[1-9](?:${D}){7,14}`
+  // dialled with "00" it is longer: "order 0012345678" is no number
+  + `\\+[ (]*[1-9](?:${D}){7,14}|00[ (]*[1-9](?:${D}){9,14}`
   + `|971(?:${D}){8,9}`
   + `|0[ ().-]*(?:5(?:${D}){8}|[234679](?:${D}){7})`
   + "|800[ -]?\\d{4,7}|600[ -]?(?:\\d{6}|\\d{2}[ -]\\d{4})"
   // a mobile written without its 0, in its three groups
   + "|5[024568][ -]\\d{3}[ -]\\d{4}"
   + ")(?!\\d)", "g");
-// a digest is digits and letters that are no phone
+// a digest or a date is digits that are no phone
 const DIGEST = /\b[0-9a-f]{24,}\b/gi;
+const DATE = new RegExp("(?<!\\d)(?:\\d{1,2}([./-])"
+  + "\\d{1,2}\\1(?:19|20)\\d\\d|(?:19|20)\\d\\d-\\d\\d-\\d\\d)(?!\\d)", "g");
 // picture and style names such as logo@2x.png are no address
 const FILE = /\.(png|jpe?g|webp|svg|avif|gif|css|js)$/i;
 // drawing data is digits that are no phone
@@ -72,7 +75,8 @@ export function marketingContactsIn(text: string): Contact[] {
     .replace(DIGEST, " ")).flatMap(read);
 }
 
-function read(t: string): Contact[] {
+function read(whole: string): Contact[] {
+  const t = whole.replace(DATE, " ");
   const mails = (t.match(EMAIL) ?? []).filter((e) => !FILE.test(e));
   const phones = (t.replace(EMAIL, " ").match(PHONE) ?? []).map(phone)
     .filter((n): n is string => n !== null);

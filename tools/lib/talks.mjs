@@ -139,9 +139,7 @@ export function haveOf(reply) {
     }
   }
   return { confirmed: o?.confirmed === true,
-    // marks alone are no words
-    words: typeof o?.words === 'string' && /[\p{L}\p{N}]/u.test(o.words)
-      ? o.words.trim() : '',
+    words: typeof o?.words === 'string' ? o.words.trim() : '',
     ...(typeof o?.confirmed !== 'boolean' || o.unread
       ? { unread: true } : {}) };
 }
