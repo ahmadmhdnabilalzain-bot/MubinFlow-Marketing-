@@ -2,6 +2,7 @@
 // the engine for the open steps, makes one task for each step an agent
 // takes and runs the agent through the Runner with the tool host. It
 // stops at every step that waits for a person. It holds no rule.
+import { marketingWakeClient } from "./talks-ask";
 import { MarketingClientId, MarketingPeriod } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { z } from "zod";
@@ -101,7 +102,8 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
   } catch {
     const bad = async (_input: unknown) => marketingRefuse(
       "internal-error" as const, "the options cannot be read");
-    return { runClient: bad, takeUp: bad, talkTurns: bad };
+    return { runClient: bad, takeUp: bad, talkTurns: bad,
+      wakeTalks: bad };
   }
   return {
     /** Walks one client and period until every step open waits for a
@@ -117,6 +119,10 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
     /** Runs the talk turns that run unpaid, whatever the period. */
     talkTurns: async (client: string) => marketingSafely(async () =>
       marketingOk({ walk: await marketingTalkTurns(env, client) }),
+    marketingRefuseInternal),
+    /** Asks each due silent side of the client's talks once. */
+    wakeTalks: async (client: string) => marketingSafely(async () =>
+      marketingOk({ woken: await marketingWakeClient(env, client) }),
     marketingRefuseInternal),
     /** Keeps the runs placed earlier and since ended, for a client
      * and period; how many were taken up. */

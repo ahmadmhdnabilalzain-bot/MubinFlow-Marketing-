@@ -23,6 +23,8 @@ export type WalkRequest = {
 
 /** Where the service gets its work done. */
 export interface ServiceHost {
+  /** The clock's pass over one client's due talks (the host's own). */
+  wakeTalks?(client: string): Promise<void>;
   ports: ServicePorts;
   /** The capability that takes a run lease and nothing else. */
   run: MarketingRunCapability;

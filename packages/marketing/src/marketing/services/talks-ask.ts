@@ -10,7 +10,9 @@ import type { MarketingWalkEnv } from "./orchestrator-walk";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
 import { marketingTalkMoveTask } from "./talks";
-import type { MarketingTalkAsker, MarketingTalkAskers } from "./talks-wake";
+import {
+  marketingTalksWake, type MarketingTalkAsker, type MarketingTalkAskers,
+} from "./talks-wake";
 
 /** The channels whose sides answer in a task: one asker serves them all.
  * A channel after its yes is followed by consult_confirm, as always. An
@@ -79,3 +81,26 @@ MarketingTalkAskers => {
   return Object.fromEntries(MARKETING_TALK_TASK_CHANNELS
     .map((c) => [c, ask]));
 };
+
+/** The clock's pass over one client, under the walk's own lease, so a
+ * turn is never run twice. A client another process holds is left for
+ * the next pass. */
+export async function marketingWakeClient(e: MarketingWalkEnv,
+  client: string) {
+  const owner = `${e.owner}:wake`, purpose = "orchestrator";
+  const clock = await e.ports.clock.now();
+  if (!clock.ok) throw new Error("no time to ask at");
+  const lease = await e.ports.store.acquireRunLease(e.deps.run, client,
+    { owner, ttlSeconds: e.options.leaseSeconds ?? 300, purpose });
+  if (!lease.ok) {
+    if (lease.code === "lease-held") return null;
+    throw new Error(lease.message);
+  }
+  try {
+    return await marketingTalksWake(e.ports.store, client, clock.instant,
+      marketingTalkAskers(e));
+  } finally {
+    await e.ports.store.releaseRunLease(e.deps.run, client,
+      { owner, purpose });
+  }
+}
