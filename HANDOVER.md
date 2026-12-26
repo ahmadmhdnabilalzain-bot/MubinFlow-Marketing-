@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T23:27Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T23:53Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,28 +91,29 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 23:27Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
-- core: closed-loop 0cc269d8 (batch 2 in: strict, failed-reads; checked by
-  the lead: types 0, 107 tests). Batch 3 in its gate: outcomes 5ad4b461,
-  one-lock-join 8397f3e8, strict a313b229, all YES. Batch 4: work-returned
-  e3806c15 YES; its author merges batch 3 into his branch already.
-- Then previews (talks-release 29ed8bf0 read YES; two card faults owed)
-  BEFORE paid-collected 3996dfa3 (NO: a picture back but not filed is
-  bought again; mends in work), no-paid-repeat, contact 9966336a (YES,
-  media talks owed), may-lift-b dd9f63f1 (whole suite runs),
-  client-yes-b 75c1eb56 (at two readers, figures page in).
-- outcomes 9f8b64a8: one maker at a time per job; to be read.
-- Small heads owed: told-walk (host fixtures, weak tests), talks-d.
-- App line: app-core-join a453b76d YES. Its worker adds: a double answer
-  is unsaid; ads d30adb38, names 24277d66, then core. Failed-reads-app
-  841f796c YES and doors f974c5c8 (31 reds to sort) merge it into their
-  own branches; chat bc37798b at its reader; wish-talk ccc6523d unread.
-- Long walks on 0cc269d8 are run by the talks-d worker: core's list.
+Rows, 23:53Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
+- core: closed-loop c1ac9799 (batch 3 in: outcomes, one-lock-join,
+  strict; checked by the lead on 7616244d: types 0, 123 of 124 tests,
+  the loop list mended since). In its gate now: outcomes 9f8b64a8 YES.
+  Then work-returned (e3806c15 YES; its author merges core himself).
+- Then previews (talks-release 40775bcf, at the tools reader) BEFORE
+  paid-collected (70db3588 plus one name per logo symbol, owed),
+  may-lift-b 9e0ef8d9 (sorting its reds), contact ed0c974f (after
+  work-returned and may-lift-b), no-paid-repeat (11 files clash),
+  client-yes-b (76668436; post's way back built, next head due).
+- outcomes owes: lock and count named by job, not by task words.
+- told-walk 8917adb7 at reader 2 tools; one small head follows.
+- talks-d a3a8a43b at the builds reader; finds out why talk-ruled 69
+  calls nearly every kind "a ruling whose change nothing starts".
+- App line: app-core-join 95b3f171 at reader 2 app; merges ads
+  d30adb38, names 24277d66, core, failed-reads-app 410d1f19 (YES, whole
+  suites open). Doors ab465928 and chat bc37798b join it themselves;
+  wish-talk ccc6523d at the app reader.
 - Last of all: failed-reads' one look-up helper before every buy.
-- After each join first `node --check` over every tools .mjs. The app's
-  address is /marketing/sign-in.
+- After each join first `node --check` over every tools .mjs and the
+  tree scans. The app's address is /marketing/sign-in.
 - Main shows a client the team's rows on /client/figures: client-yes
-  mends it.
+  mends it (read YES on 76668436).
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
   ac1f38f1, 4996eae0; w-held-answers; failed-reads 0b17e16a, faba1bda.
   Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
