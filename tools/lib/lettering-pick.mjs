@@ -11,7 +11,7 @@ import { talkProblems } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { unsettled } from './talk-state.mjs';
-import { asVerdict, askerCheck, checked } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 
 const TRIES = ROUNDS.lettering;
 
@@ -67,7 +67,7 @@ const ruledDraw = ({ run, next, now, look, save }) => checked(
     await next();
     return now().change.why;
   }, { free: true }), (t) => askerCheck(t,
-    async () => asVerdict(await look()), { drawing: now().change }, save));
+    () => look(), { drawing: now().change }, save));
 
 /** A drawing is filed the moment it is made, waiting until a talk takes
  * it: a later run goes on with that drawing and draws nothing. `made` is

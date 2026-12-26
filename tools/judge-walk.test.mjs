@@ -1,13 +1,13 @@
 // The walk: every module in tools/lib that asks a judge through a model
 // door is found by the door it asks through, and its reading is fed
 // answers that judge nothing. None may be taken. A new judge must enter
-// judge-walk-table.mjs: fed (READ), waiting on other work (WAITS), or
+// judge-walk-testkit.mjs: fed (READ), waiting on other work (WAITS), or
 // said to be out of the walk's sight (judge-walk-unfed.json).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { GOOD, READ, WAITS } from './judge-walk-table.mjs';
+import { GOOD, READ, WAITS } from './judge-walk-testkit.mjs';
 
 const LIB = new URL('./lib/', import.meta.url).pathname;
 const DOOR = new RegExp(['step: [\'"](review|judge|read)[\'"]',

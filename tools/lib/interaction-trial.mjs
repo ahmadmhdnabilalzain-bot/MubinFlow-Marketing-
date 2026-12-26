@@ -17,7 +17,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
 import { askerNo, goesOn } from './talk-state.mjs';
-import { askerCheck, asVerdict } from './talk-seat.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
@@ -212,7 +212,7 @@ export function trialOf(ctx, deps, plan) {
         material: () => fileWork(`${HANDED} The plan: ${
           JSON.stringify(plan)}`, file),
         up: seats = { ...talkSeats(ctx, deps),
-          act: newPage(dir, file, async () => asVerdict(await look1())) },
+          act: newPage(dir, file, look1) },
         save });
       if (ruledStop(talk) && talk.acted) {
         holdFor(ctx, talk);
