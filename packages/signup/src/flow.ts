@@ -401,21 +401,29 @@ export function createFlow(d: FlowDeps) {
           : [...p.lines.map((l) => ({ description: l.description,
             quantity: l.quantity, unit: l.unitFils }))] });
       if (!r.ok) return r;
-      // only what paying owns is written: a change made in another tab
-      // meanwhile stands, and the page just made is closed
-      let lost: "paid" | "replaced" | undefined;
+      // only what paying owns is written: an order that changed while
+      // the page was made never gets it, and that page is closed
+      const sum = (x: Order) => x.grossFils - x.creditFils;
+      let lost: "paid" | "replaced" | "changed" | undefined;
       await d.book.amend(client, id, (now) => {
-        lost = now.state === "paid" ? "paid"
-          : now.replacedBy ? "replaced" : undefined;
-        return lost ? { closedPages: [...(now.closedPages ?? []),
-          r.session] } : { lines: p.lines, netFils: p.netFils,
-          grossFils: p.grossFils, creditFils: p.creditFils,
-          session: r.session, state: "awaiting-payment" as const,
-          pages: { ...now.pages, [r.session]: pageKey(p) } };
+        lost = now.state === "paid" || now.held ? "paid"
+          : now.replacedBy ? "replaced"
+          : pageKey(now) !== pageKey(o) || sum(now) !== sum(o)
+            ? "changed" : undefined;
+        const pages = { ...now.pages, [r.session]: pageKey(p) };
+        // a lost page is on record as closed: its money buys no work
+        return lost ? { pages, closedPages: [...(now.closedPages ?? []),
+          r.session], ...(now.session === r.session
+          ? { session: undefined } : {}) }
+          : { lines: p.lines, netFils: p.netFils, grossFils: p.grossFils,
+            creditFils: p.creditFils, session: r.session, pages,
+            state: "awaiting-payment" as const };
       });
       if (lost) {
         await d.pay.expire?.(r.session);
-        return lost === "paid" ? paidAlready() : replaced();
+        if (lost === "paid") return paidAlready();
+        return lost === "replaced" ? replaced() : refuse("payment-page-open",
+          "Your order changed while the payment page was made. Try again.");
       }
       return { ok: true, url: r.url,
         watchedBy: marketingStepAgent("payment") };
