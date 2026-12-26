@@ -15,7 +15,8 @@
     "tools/lib/media-talk.mjs: reads the shape of the verdict line.",
     "tools/lib/build-release.mjs: picks files by their extension.",
     "tools/lib/card-preview.mjs: the words only name which screen a card",
-    "promises; the refusal rests on whether that screen file is there."
+    "promises; the refusal rests on whether that screen file is there:",
+    "a missing file is refused, never passed."
   ],
   "files": [
     "packages/ai-visibility/src/llms-txt.ts",
