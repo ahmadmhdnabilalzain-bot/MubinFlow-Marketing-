@@ -4,10 +4,8 @@
 // The command runs as copied, in a shell that holds nothing: it says where
 // it runs from, the settings it reads and this Node. What follows it is a
 // shell comment, so the rest of the row does it no harm.
+import { repoRoot } from './repo-root.mjs';
 import { ruledText } from './talk-state.mjs';
-
-const REPO = decodeURIComponent(new URL('../..',
-  import.meta.url).pathname);
 
 /** The settings a hand-in reads; none of them is a secret. */
 const SETTINGS = ['MF_ORDER_FILE', 'MF_JOBS_ROOT', 'MF_SPEND_ROOT',
@@ -29,7 +27,7 @@ export const commandNow = (known = {}) => line(process.cwd(), [...process
 ...process.argv.slice(1)], known);
 
 /** A tool of the repository, run from its root, wherever one stands. */
-export const toolCommand = (args) => line(REPO,
+export const toolCommand = (args) => line(repoRoot(),
   ['--import', 'tsx', ...args]);
 
 /** The command as a row ends with it. */
