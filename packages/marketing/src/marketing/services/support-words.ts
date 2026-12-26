@@ -28,17 +28,19 @@ const SEND_EN = new RegExp("^(yes |ok |okay |approved )?(please )?"
   + "go ahead and send( it)?)( now| to (the client|them))?( please)?$");
 const SEND_AR = new RegExp("^(نعم )?(أرسل|ارسل|أرسلي|أرسلوا|أرسلها|"
   + "ارسلها|أرسله|ارسله|أرسلوها|أرسل الرد)( الآن)?$");
-const REFUSES = /^\s*(no\W+)?(do not|don['’]?t) send (it|this|that)\b/i;
+const REFUSES = new RegExp("^(no )?(do not|don['’]?t) send "
+  + "(it|this|that)( yet)?$");
+const bareOf = (s: string) => s.toLowerCase().replace(/[.,!،؛;:]/g, " ")
+  .replace(/\s+/g, " ").trim();
 
 /** What an account manager's answer lets out of a held line: their own
  * reply in both languages, "send" for the drafted line, else nothing. */
 export function marketingSupportSaidBy(words: string):
   MarketingSupportWords | "send" | null {
   const own = marketingSupportRead(words);
-  if (own) return REFUSES.test(own.en) ? null : own;
+  if (own) return REFUSES.test(bareOf(own.en)) ? null : own;
   if (/[?؟]/.test(words)) return null;
-  const bare = words.toLowerCase().replace(/[.,!،؛;:]/g, " ")
-    .replace(/\s+/g, " ").trim();
+  const bare = bareOf(words);
   return SEND_EN.test(bare) || SEND_AR.test(bare) ? "send" : null;
 }
 
