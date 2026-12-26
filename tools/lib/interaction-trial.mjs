@@ -12,6 +12,7 @@ import { jsonOf, parseReview } from './gen-loop-record.mjs';
 import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { PASS } from './interaction-plan.mjs';
+import { wasRuled } from './talk-ruled.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
@@ -23,6 +24,7 @@ import { serve } from './site-qa-serve.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { LATER, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
+import { rowGone } from './held-file.mjs';
 
 /** Milliseconds after the press at which a frame is taken. */
 export const AFTER = [100, 400, 900, 1800];
@@ -142,7 +144,12 @@ const waits = (t) => `interaction: the ruling stops the trial until a new `
 /** No further page is due and none met the ruling: the held row, on the
  * order and its file, for the Account Manager. */
 function holdFor(ctx, talk) {
-  if (goesOn(talk)) return;
+  if (goesOn(talk)) {
+    rowGone(ctx.file, talk.id.split('#')[0], ctx.order);
+    return;
+  }
+  // still in its rounds: nothing to hold yet
+  if (!wasRuled(talk)) return;
   if (ctx.order.approvals?.some((r) => r.matter === talk.id)) return;
   const row = heldRow({ order: ctx.jobNumber, matter: talk.id,
     seat: 'web-developer', at: new Date().toISOString(), why: `${talk.id} is `
@@ -204,7 +211,10 @@ export function trialOf(ctx, deps, plan) {
         up: seats = { ...talkSeats(ctx, deps),
           act: newPage(dir, file, async () => JSON.stringify(await look1())) },
         save });
-      if (ruledStop(talk) && talk.acted) return (judged = []);
+      if (ruledStop(talk) && talk.acted) {
+        holdFor(ctx, talk);
+        return (judged = []);
+      }
     } catch (e) {
       // only what cannot be read is a page fault; a failed run is not
       if (!e.message.startsWith('interaction:')) throw e;
@@ -215,6 +225,7 @@ export function trialOf(ctx, deps, plan) {
       if (no) holdFor(ctx, talk);
       return (judged = [no ? TEAM : waits(talk)]);
     }
+    holdFor(ctx, talk);
     judged = talk.state === 'confirmed' ? []
       : [...faults, ...talkProblems([talk])];
     return judged;

@@ -4,7 +4,7 @@ import type { MarketingTalk } from "./talks";
 import { marketingSaid } from "./talk-verdict";
 
 export type MarketingTalkTurn = NonNullable<MarketingTalk["turns"]>[number]
-  & { released?: boolean; refusal?: boolean };
+  & { released?: boolean; refusal?: boolean; reasked?: boolean };
 type Keep = (t: MarketingTalk) => void | Promise<void>;
 
 const ASKS = 3;
@@ -16,8 +16,12 @@ export function marketingTalkSince(t: MarketingTalk): MarketingTalkTurn[] {
     .lastIndexOf(true) + 1);
 }
 
-export const marketingTalkStuck = (t: MarketingTalk): boolean =>
-  marketingTalkSince(t).some((x) => x.refusal);
+/** A refusal stands until a release, or until that seat is asked again. */
+export const marketingTalkStuck = (t: MarketingTalk): boolean => {
+  const now = marketingTalkSince(t);
+  return now.slice(now.map((x) => x.reasked === true).lastIndexOf(true) + 1)
+    .some((x) => x.refusal);
+};
 
 /** A fact filed on a talk, whatever its state. */
 export function marketingTalkNote(t: MarketingTalk, by: string,

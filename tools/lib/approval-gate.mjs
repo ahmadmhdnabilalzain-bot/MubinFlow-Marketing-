@@ -10,6 +10,7 @@ import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
   from './approvals.mjs';
 import { markOf } from './make-util.mjs';
 import { talkProblems } from './talks.mjs';
+import { rowsOff } from './held-file.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
@@ -85,7 +86,7 @@ export async function decideOnOrder(order, subject, opts) {
     work: opts.work
       ?? (() => documentMark(order, subject)), stopOnReturn: opts.stopOnReturn,
     prior: opts.prior, order: order.jobNumber ?? order.orderId,
-    heldOn: order,
+    heldAt: { on: order },
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });
   // the version decided on, taken by the caller before the run
   // a mark that the caller's own rework moves is read after the run
@@ -98,6 +99,7 @@ export async function decideOnOrder(order, subject, opts) {
     o.kind === 'held' && o.matter === x.matter && o.seat === x.seat);
   order.approvals = [...(order.approvals ?? []),
     ...kept.filter((x) => !told(x))];
+  if (r.status === 'signed-off') rowsOff(order, [subject]);
   if (r.status === 'signed-off' && matterOf(matrix, subject)) {
     order.signed = [...new Set([...(order.signed ?? []), subject])];
   }

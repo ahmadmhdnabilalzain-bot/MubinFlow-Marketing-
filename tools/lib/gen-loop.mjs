@@ -164,8 +164,11 @@ async function adjustStep(ctx, draft, review) {
 
 /** The review talk, filed with all it needs at every turn. */
 async function talked(ctx, review, first) {
-  const save = (text) => ctx.part?.save({ record: ctx.record, review, text,
-    prompt: ctx.prompt, planId: ctx.planId, extra: ctx.ports.keep?.() });
+  const save = (text) => {
+    ctx.saved = true;
+    ctx.part?.save({ record: ctx.record, review, text, prompt: ctx.prompt,
+      planId: ctx.planId, extra: ctx.ports.keep?.() });
+  };
   const text = await reviewTalk(ctx, review, first,
     { ask, applied, handed, save });
   mark(ctx.record, "adjust", "done");
@@ -259,13 +262,20 @@ export async function generate(job, ports) {
 /** A run that died in the talk, taken up from its last turn. */
 async function resumed(ctx, had) {
   Object.assign(ctx.record, had.record);
+  ctx.saved = true;
   Object.assign(ctx, { prompt: had.prompt, planId: had.planId });
   ctx.ports.restore?.(had.extra);
   if (had.stage === "make") return closed(ctx, had.text);
+  if (had.stage === "rules") return ended(ctx, had.text);
   return ended(ctx, await talked(ctx, had.review, had.text));
 }
 
 async function ended(ctx, talkedText) {
+  // filed before the rule read: a run held there drafts nothing again
+  if (!ctx.saved) {
+    ctx.part?.save({ record: ctx.record, stage: "rules", text: talkedText,
+      prompt: ctx.prompt, planId: ctx.planId, extra: ctx.ports.keep?.() });
+  }
   const adjusted = readsRules(ctx.cfg, ctx.ports)
     ? await ruleStep(ctx, talkedText, applied) : talkedText;
   return closed(ctx, adjusted);

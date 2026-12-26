@@ -48,12 +48,17 @@ async function seatOf(kit: HostKit, key: string): Promise<Seat> {
 
 async function seedOne(kit: HostKit, job: string, a: string, i: number) {
   const f = loadFixture(a);
+  // the brief can exist before payment, so it is dated today; the
+  // work documents keep the dates their fixtures were reviewed on
+  const early = a === "client-brief";
+  const day = early ? uaeDayAt() : "2027-07-01";
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
   const envelope = { ...base, client: CLIENT, version: 20 + i,
+    ...(early ? { date: day } : {}),
     status: "signed-off", signOff: { by: SIGNER[a] ?? "operations-manager",
-      date: "2027-07-01" },
+      date: day },
     ...(ASKED.includes(a) ? { clientApproval: { name: "Noor Owner",
-      role: "client-owner", date: "2027-07-01", proof: "chat" } } : {}) };
+      role: "client-owner", date: day, proof: "chat" } } : {}) };
   const r = await kit.ports.store.create(CLIENT, "document", { client:
     CLIENT, jobNumber: job, envelope, body: f["body"] } as never);
   if (!r.ok) throw new Error(`${a}: ${r.message}`);
@@ -88,7 +93,10 @@ export const TEST_PRICE = "2500.00";
  * is set (LEDGER 4re, 4qq). With `list: true` the order's intake list is
  * filed too, one answer short while the brief is unconfirmed (5dp). */
 export async function jobWorld(o: { brief?: boolean;
-  price?: boolean; list?: boolean } = {}) {
+  price?: boolean; list?: boolean;
+  /** Only what can really exist before payment: no work, no
+   * document (LEDGER 5dw). */
+  before?: boolean } = {}) {
   process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
@@ -127,7 +135,7 @@ export async function jobWorld(o: { brief?: boolean;
   // the pick opened the job, named by the order (LEDGER 4lm step 1)
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
-  await seedNeeds(kit, j.job.number, o.brief !== false);
+  if (!o.before) await seedNeeds(kit, j.job.number, o.brief !== false);
   if (o.list) {
     await giveList(kit.ports.store, CLIENT, orderId, "website",
       o.brief === false ? ["goal"] : []);

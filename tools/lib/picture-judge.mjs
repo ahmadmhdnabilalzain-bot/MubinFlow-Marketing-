@@ -26,7 +26,7 @@ import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
 import { afterChanges, heard, pointsOf, roundOf }
   from './picture-remake.mjs';
-import { byRuling, composedTalk, reviewTalk, talksOf }
+import { byRuling, composedTalk, reviewTalk, talksOf, unended }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { goesOn } from './talk-state.mjs';
@@ -218,7 +218,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
-    return wait(step, `held: talk ${talk.id} is not confirmed`);
+    const why = await unended({ file, step, jobNumber, deps }, talk.id);
+    return wait(step, why ?? `held: talk ${talk.id} is not confirmed`);
   }
   if (!ok) {
     return afterChanges({ file, step, order, made, review: r.text, flow,

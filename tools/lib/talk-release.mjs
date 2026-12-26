@@ -31,18 +31,26 @@ function released(value, how, done) {
 const onMatter = (matter) => (id) => !matter || id === matter
   || id.startsWith(`${matter}#`);
 
+/** The held talks of `matter` in one file, reopened; ids to `done`. */
+export function releaseFile(file, words, by, matter, done = []) {
+  if (!file.endsWith('.json') || !fs.existsSync(file)
+    || !fs.readFileSync(file, 'utf8').includes('"turns"')) return done;
+  const before = done.length;
+  const how = { words, by, wanted: onMatter(matter) };
+  const value = released(readKept(file, null), how, done);
+  if (done.length > before) keepJson(file, value);
+  return done;
+}
+
 /** The ids of the talks reopened under `dir`; only files that hold a talk
  * are read, so another file's fault is not this answer's. */
 export function releaseHeld(dir, words, by, matter) {
   const done = [];
-  const how = { words, by, wanted: onMatter(matter) };
   for (const name of fs.readdirSync(dir, { recursive: true })) {
     const file = path.join(dir, String(name));
-    if (!file.endsWith('.json')
-      || !fs.readFileSync(file, 'utf8').includes('"turns"')) continue;
-    const before = done.length;
-    const value = released(readKept(file, null), how, done);
-    if (done.length > before) keepJson(file, value);
+    if (fs.statSync(file).isFile()) {
+      releaseFile(file, words, by, matter, done);
+    }
   }
   return done;
 }
@@ -60,7 +68,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {
     if (!held(floorTalk(file) ?? { turns: [] })) continue;
-    await reopenAny({ file, words }, seats);
+    await reopenAny({ file, words, by }, seats);
     stillHeld ||= held(floorTalk(file));
   }
   if (!stillHeld) {

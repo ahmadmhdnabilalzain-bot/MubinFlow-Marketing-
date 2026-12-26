@@ -8,6 +8,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { judgeStep } from './lib/picture-judge.mjs';
 import { reviewTalk } from './lib/picture-talk.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
+import { doorSeats } from './lib/talk-seats.mjs';
 
 const STEP = 'website-visuals';
 const MODEL = 'claude-opus-5-6';
@@ -34,11 +36,12 @@ function world(t, verdict) {
       return `VERDICT: ${verdict}\n- The light is flat.\n${
         /^Version: \w+$/m.exec(task)[0]}`;
     }
+    if (task.includes('"confirmed"')) {
+      return JSON.stringify({ confirmed: w.yes === true,
+        settled: w.yes === true, words: 'I have it.' });
+    }
     if (task.includes('"stands"')) {
       return '{"stands":true,"words":"It stands."}';
-    }
-    if (task.includes('"confirmed"')) {
-      return `{"confirmed":${w.yes === true},"words":"I have it."}`;
     }
     return '{"settled":false,"words":"The light is flat."}';
   };
@@ -81,12 +84,21 @@ for (const verdict of ['approved', 'changes-asked']) {
     });
 }
 
-test('both confirm on a later run: the step is signed', async (t) => {
+test('held with one row; released and confirmed, it is signed', async (t) => {
   const w = world(t, 'approved');
   await ruled(w);
-  w.yes = true;
-  await judgeStep({ file: w.file, step: STEP, flow: w.flow,
+  const run = () => judgeStep({ file: w.file, step: STEP, flow: w.flow,
     jobNumber: 'J-1', deps: w.deps });
-  assert.equal(read(w.file).talks[0].state, 'confirmed');
+  const rows = () => (read(w.file).approvals ?? [])
+    .filter((x) => x.kind === 'held');
+  await run();
+  await run();
+  assert.equal(rows().length, 1);
+  w.yes = true;
+  await releaseRow(w.file, 'J-1', { matter: rows()[0].matter,
+    words: 'Ask again.', by: 'account-manager' }, doorSeats(w.deps.ask));
+  const r = await run();
+  assert.equal(read(w.file).talks[0].state, 'confirmed', JSON.stringify(r));
   assert.equal(w.signed.length, 1);
+  assert.deepEqual(rows(), []);
 });

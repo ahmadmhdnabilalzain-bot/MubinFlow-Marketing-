@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { liveGate, rewritten } from './lib/arabic-headlines.mjs';
 import { writerGate } from './lib/arabic-talk.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
+import { placeGone } from './lib/held-file.mjs';
 import { sentencesWith, withWording, wordingFaults }
   from './lib/client-wording.mjs';
 import { docOf } from './lib/site-build/inputs.mjs';
@@ -31,9 +32,11 @@ export async function fileWording(file, change, gate) {
   if (!kept && !lines.length) return { ok: false, faults: ['ar: the new '
     + 'line is nowhere to be read, so nobody can approve it'] };
   // the copywriter, who owns the words, confirms what the gate did to them
+  const talks = path.join(path.dirname(file), 'docs', 'arabic-talk');
   const said = kept ? { approved: true, models: [] } : await writerGate(gate,
-    () => ({ dir: path.join(path.dirname(file), 'docs', 'arabic-talk') }))(
-    lines);
+    () => ({ dir: talks, piece: 'client-wording',
+      places: [change.from.en],
+      job: jobNumberOf(file, path.basename(path.dirname(file))) }))(lines);
   if (!said.approved) return { ok: false, faults: ['the Arabic editor did '
     + `not approve the new line: ${said.heldBecause ?? 'no reason given'}`] };
   const other = kept ? undefined : rewritten(lines, said.lines);
@@ -43,6 +46,10 @@ export async function fileWording(file, change, gate) {
   now.wording = [...(now.wording ?? []), { from, to, by, said: words,
     on: uaeToday(Date.now()), models: said.models }];
   writeAtomic(file, `${JSON.stringify(now, null, 2)}\n`);
+  // a passage the document no longer holds cannot hold the order either
+  const text = JSON.stringify(withWording(docOf(now, 'website-copy'), now));
+  placeGone(talks, 'client-wording',
+    (at) => !text.includes(JSON.stringify(at).slice(1, -1)));
   return { ok: true, faults: [] };
 }
 

@@ -58,6 +58,26 @@ test('a tools test that changes a tracked file fails the run', async () => {
   assert.deepEqual(got.changed, ['kept.json']);
 });
 
+const write = (root, f) => 'require("fs").writeFileSync("' + root + '/'
+  + f + '","x")';
+
+test('a new file left behind fails the run, an ignored one not', async () => {
+  const root = planted();
+  fs.writeFileSync(path.join(root, '.git', 'info', 'exclude'), 'cache\n');
+  assert.equal((await run(root, write(root, 'cache'))).code, 0);
+  const got = await run(root, write(root, 'gaps.jsonl'));
+  assert.equal(got.code, 1);
+  assert.deepEqual(got.changed, ['gaps.jsonl']);
+});
+
+test('package, core and journey runs are held to it too', async () => {
+  for (const file of ['tools/package-suites.mjs', 'tools/test-core.mjs',
+    'vitest.journeys.config.ts']) {
+    const root = planted();
+    assert.equal((await run(root, write(root, 'left'), file)).code, 1, file);
+  }
+});
+
 test('work already in hand does not fail a clean run', async () => {
   const got = await run(planted(), '0');
   assert.deepEqual(got, { code: 0, changed: [] });

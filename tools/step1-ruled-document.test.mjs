@@ -109,7 +109,7 @@ test('ruled "stands" and unconfirmed: held with one row, released, filed',
     const [a, b, c] = await play('ruled-unhad', stands, () => [], free);
     for (const r of [a, b]) {
       assert.doesNotMatch(r.out, FILED);
-      assert.match(r.out, /make-held/);
+      assert.match(r.out, /REFUSED make-.*(held|confirmed)/);
       assert.deepEqual(rows(r), [r.talk.id]);
     }
     assert.equal(b.tasks.length, 0, 'the rerun asks and pays nothing');

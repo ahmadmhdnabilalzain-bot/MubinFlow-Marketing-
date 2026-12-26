@@ -15823,8 +15823,8 @@
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"test\": \"refuses an item not in the ",
-    "table: no price\""
+    "yet and must\", ⏎ \"test\": \"refuses an item not in the table ",
+    "as no service\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43794,8 +43794,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// and a retry must not make them again ⏎ * asked again ",
-    "once a day, never every tick. */"
+    "// and a retry must not make them again ⏎ * other is asked ",
+    "again once a day, never every tick. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

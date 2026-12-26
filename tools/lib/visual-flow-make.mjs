@@ -154,19 +154,24 @@ export async function makeDoc(w, artifact, first, base, deps) {
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
+  const unmet = await talk.finish();
+  if (unmet) return { runs, why: unmet };
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
     if (at === 'signed-off') {
-      const why = await talk.end(doc, runs);
-      if (why) return { runs, why };
+      const why = await talk.end(doc);
+      if (why) {
+        talk.keepRuns(runs);
+        return { runs, why };
+      }
       // a version made on a ruling is signed like any other
       if ((await docOf(w, artifact))?.record.envelope.version
         !== doc.record.envelope.version) {
         limit += 2;
         continue;
       }
-      return { doc, runs: talk.runsOf(doc, runs), escalations,
+      return { doc, runs: [...talk.takeRuns(), ...runs], escalations,
         talks: talk.talks };
     }
     let next = nextOf(doc, life);

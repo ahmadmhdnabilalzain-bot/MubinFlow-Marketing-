@@ -14,7 +14,7 @@ import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aed, day, range } from "../../../lib/format";
-import { truthOf } from "../../../server/data/order-truth";
+import { orderName, truthOf } from "../../../server/data/order-truth";
 import { StepWords } from "../../../components/client/step-words";
 import { paymentsOn } from "../../../server/flags";
 import { appLine } from "../../../lib/app-lines";
@@ -59,6 +59,9 @@ export default async function Orders() {
   const truth = await truthOf(seat, seat.client, orders);
   const lang = locale === "ar" ? "ar" : "en";
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
+  const titles = new Map(await Promise.all(orders.map(async (o) =>
+    [o.id, await orderName(seat.client, o.id,
+      locale === "ar" ? "ar" : "en")] as const)));
   return <div className="app-rise">
     <h1 className="app-t-h1">{t(pay ? "title" : "titleFree")}</h1>
     <p className="app-t-lead mt-2 max-w-prose">
@@ -77,23 +80,27 @@ export default async function Orders() {
       {orders.map((o) => ({ o, t: truth.get(o.id) })).map(({ o, t: k }) => ({
         o, k, now: orderNow({ payment: o.state, job: o.job,
           kinds: [k?.ended ?? o.stage], paymentsOn: pay,
-          payable: k?.payable ?? false }) })).map(
+          payable: k?.payable ?? false,
+          answersDue: !!k?.answers }) })).map(
         ({ o, k, now }) => <li key={o.id} className="flex">
         <Card data-testid="order"
           className="flex w-full flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="app-t-h3">{name(o.tier)}</h3>
-              <p className="app-t-small mt-0.5"><span className="sr-only">
-                {a("period")}: </span><bdi dir="ltr">
-                {range(locale, o.period.start, o.period.end)}
-              </bdi></p>
+              <h3 className="app-t-h3">{titles.get(o.id) || name(o.tier)}</h3>
+              {o.state === "paid" ? <p className="app-t-small mt-0.5">
+                <span className="sr-only">{a("period")}: </span>
+                <bdi dir="ltr">
+                  {range(locale, o.period.start, o.period.end)}</bdi></p>
+                : null}
             </div>
             <Status tone={now.next === "pay" ? PAY[o.state] ?? "warn"
               : STAGE[now.stage] ?? "neutral"}
               live={now.code === "in-progress"}>
-              {now.code in OWED ? s(OWED[now.code as keyof typeof OWED])
-                : a(`stage.${now.stage}` as never)}</Status>
+              {now.code === "answers-due"
+                ? appLine("app-home", "answers-title", lang)
+                : now.code in OWED ? s(OWED[now.code as keyof typeof OWED])
+                  : a(`stage.${now.stage}` as never)}</Status>
           </div>
           {(k?.ended ?? o.stage) === "closed" ? <p className="app-t-small m-0"
             data-testid="order-closed-new">{a("closedNew")}</p> : null}
@@ -103,7 +110,15 @@ export default async function Orders() {
             <summary className={"app-focus flex min-h-11 cursor-pointer "
               + "items-center app-t-label"}>{t("open")}</summary>
             <PricedLines s={o} /></details> : null}
-          {k?.step?.href && now.next !== "pay" ? <Button asChild
+          {now.code === "answers-due" && k?.answers ? <>
+            <p className="app-t-small m-0">{appLine("app-home",
+              "answers-lead", lang, { n: k.answers.count })}</p>
+            <Button asChild data-testid="answers-due">
+              <Link href={k.answers.href}>
+                {appLine("app-home", "answers-go", lang)}</Link></Button>
+          </> : null}
+          {k?.step?.href && now.next !== "pay"
+            && now.code !== "answers-due" ? <Button asChild
             data-testid="order-step"><Link href={k.step.href}>
               <StepWords id={k.step.id} line={k.step.line}
                 lang={lang} /></Link>

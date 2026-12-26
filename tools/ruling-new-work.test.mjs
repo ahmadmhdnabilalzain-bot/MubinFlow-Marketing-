@@ -65,7 +65,7 @@ test('arabic gate: a writer whose rewrite changes nothing holds',
       rule: ruled('Say it warmly.', false),
       have: had('I have it.'),
     })[move];
-    const run = writerGate(gate, () => ({ dir: dir(), say }));
+    const run = writerGate(gate, () => ({ dir: dir(), say, piece: 'p' }));
     await assert.rejects(run(sent), HOLDS);
   });
 

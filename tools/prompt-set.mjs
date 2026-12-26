@@ -12,7 +12,7 @@ import path from 'node:path';
 import { estimateSet, rereadSet, writeSet }
   from './lib/prompt-set.mjs';
 import { seatAsk } from './lib/prompt-write.mjs';
-import { withUsage } from './lib/usage.mjs';
+import { jobDir, withUsage } from './lib/usage.mjs';
 
 const [file, ...rest] = process.argv.slice(2);
 if (!file) throw new Error('give the set file (see the head of this tool)');
@@ -37,6 +37,10 @@ if (!rest.includes('--estimate')) {
   const got = await withUsage({ job: set.job, step: 'prompt-set' },
     () => (records ? rereadSet : writeSet)({ maker: set.maker,
       jobs: set.jobs, brand: set.brand, services: set.services, records,
+      // the round is filed: a held one run again pays for nothing twice
+      kept: path.join(set.out, 'rule-reads'), job: set.job,
+      rows: process.env.MF_JOBS_ROOT
+        ? jobDir(process.env.MF_JOBS_ROOT, set.job) : set.out,
       // the asked model writes; the rule reader is always the seat's Opus
       ask: (q) => seatAsk(q.maker ? { ...q, model } : q) }));
   fs.mkdirSync(set.out, { recursive: true });

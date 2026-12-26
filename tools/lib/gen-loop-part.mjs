@@ -17,8 +17,9 @@ const dirFor = (folder = {}) => {
   return root && job ? jobDir(root, job) : null;
 };
 
-/** { had, save(part), done(talks) } of one job, in `folder` ({ dir } or
- * { job, root }) or the usage context's; null where there is neither. */
+/** { had, save(part), done(talks), kept, rows, job } of one job: `kept`
+ * files its rule read, `rows` (its folder) its held rows, in `folder`
+ * ({ dir } or { job, root }) or the usage context's; null where neither. */
 export function partOf(job, folder) {
   const dir = dirFor(folder);
   if (!dir) return null;
@@ -26,6 +27,9 @@ export function partOf(job, folder) {
   const file = path.join(dir, 'talks', `loop-${name}-${tag(job.task)}.json`);
   const kept = readKept(file, null);
   return { had: kept?.text === undefined ? null : kept,
+    kept: path.join(dir, 'talks', `rules-${name}-${tag(job.task)}`),
+    // a job's folder is named by its number
+    rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
     save: (part) => keepJson(file, part),
     done: (talks) => keepJson(file, { done: true, talks }) };
 }

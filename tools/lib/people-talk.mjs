@@ -20,6 +20,7 @@ import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
   from './people-takes.mjs';
+import { rowGoneIn } from './held-file.mjs';
 
 const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
@@ -134,6 +135,7 @@ export function peopleTalks({ job, dir, ask }) {
     refuseRuled(dir, base, version, got.words);
     return false;
   };
+  const closed = (base) => rowGoneIn(path.join(dir, 'people'), base);
   return {
     /** Why takes under these keys still hold the work. */
     problems: (keys) => talkProblems(keys.flatMap((k) =>
@@ -190,13 +192,14 @@ export function peopleTalks({ job, dir, ask }) {
         id = `${base}#${talksUnder(store.talks, base).length + 1}`;
         open = false;
       }
-      if (verdict.believed && !open) return undefined;
+      if (verdict.believed && !open) return closed(base);
       const refusal = verdict.taste === undefined || verdict.believed
         ? undefined : verdict.taste ? 'taste' : 'hard';
       const t = await settleSoFar(store.talks, { ...spec(id,
         `${tag} A take was handed over to be judged.`, refusal),
       event: 'opener', again: handed(version), act: later,
       read: (t) => reading(verdict, t) });
+      if (goesOn(t)) closed(base);
       return ordered(t);
     },
     /** No take left: the manager rules, and both have the ruling. Gives
