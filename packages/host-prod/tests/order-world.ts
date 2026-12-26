@@ -63,7 +63,14 @@ RunnerWiring | Promise<RunnerWiring>, deps: HostDeps = {},
   const asked = await s.flow.pay(CLIENT, c.order.id,
     { success: "/ok", cancel: "/no" });
   expect(asked).toMatchObject({ ok: true });
-  await back();
+  // the list is on file as the money arrives, else it is held; it is
+  // taken back right after, so the order opens from the signed brief
+  const arrive = s.callback.bind(s);
+  s.callback = async (body: string, signature: string) => {
+    const r = await arrive(body, signature);
+    if (r.ok) await back();
+    return r;
+  };
   const o = (await s.book.order(CLIENT, c.order.id))!;
   const input = s.pending.get(o.session!)!;
   const ev = s.callPending({ id: "evt-1", kind: "paid", session: o.session!,
