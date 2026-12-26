@@ -18,8 +18,9 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
-import { pageMet, pageOwed, pageRuleFirst, pageTalk, pageTalkProblems,
-  pageUnchanged, pageUnended, waitingReview } from './page-review-talk.mjs';
+import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
+  pageTalk, pageTalkProblems, pageUnchanged, pageUnended, waitingReview }
+  from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -158,9 +159,21 @@ async function review(ctx, order) {
 
 /** { ok: true } when the page passed or none is due; { ok: false,
  * returns } with the reasons for the builder; else why it waits. */
-export async function pageReviewStep(ctx) {
+export async function pageReviewStep(given) {
+  const ctx = { ...given, looks: new Map() };
   const order = readOrder(ctx.file);
   if (!pageReviewDue(order)) return { ok: true };
+  try {
+    return await reviewed(ctx, order);
+  } catch (e) {
+    if (e instanceof CannotSay) return pageCannot(ctx, e.message);
+    throw e;
+  }
+}
+
+async function reviewed(ctx, order) {
+  // no seat is paid to judge a build nobody can read
+  if (buildRecordOf(order)) await buildMark(ctx, order);
   const seat = seatOf(ctx);
   await pageRuleFirst(ctx, seat);
   let seen = waitingReview(order, buildRecordOf(order).stamp);

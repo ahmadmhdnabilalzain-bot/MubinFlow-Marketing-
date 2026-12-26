@@ -1,24 +1,59 @@
-// What a visitor can see changed (lib/page-seen.mjs): each way a build
-// can differ without showing it, and each way it shows.
+// What a visitor can see changed (lib/page-seen.mjs), asked of real pages
+// in the real browser: each way a build can differ without showing it,
+// and each way it shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { seenDiff, seenOf } from './lib/page-seen.mjs';
 
+/** A plain 40 by 40 picture of one colour. */
+function png(r, g, b) {
+  const part = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const out = Buffer.alloc(body.length + 8);
+    out.writeUInt32BE(data.length);
+    body.copy(out, 4);
+    out.writeUInt32BE(zlib.crc32(body), body.length + 4);
+    return out;
+  };
+  const head = Buffer.from([0, 0, 0, 40, 0, 0, 0, 40, 8, 2, 0, 0, 0]);
+  const row = Buffer.from([0, ...Array(40).fill([r, g, b]).flat()]);
+  return Buffer.concat([Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'),
+    part('IHDR', head), part('IDAT', zlib.deflateSync(Buffer.concat(
+      Array(40).fill(row)))), part('IEND', Buffer.alloc(0))]);
+}
+
 const SITE = {
-  'index.html': '<!doctype html><link href="css/a.css" rel="stylesheet">'
-    + '<style>p { margin: 0 }</style><h1>Run your brokerage</h1>'
-    + '<p>AED 5</p><img src="img/shop.png?v=1" srcset="img/shop.png 2x">'
-    + '<video poster="img/shop.png" src="film.mp4"></video>'
-    + '<a href="about/">About</a><a href="https://example.com/">Out</a>'
+  'index.html': '<!doctype html><meta charset="utf-8">'
+    + '<meta name="built" content="1">'
+    + '<link href="css/a.css" rel="stylesheet">'
+    + '<h1 id="top" class="x">Run your brokerage</h1><p>AED 500</p>\n'
+    + '<pre>one\ntwo</pre><p>a<br>b</p>'
+    + '<img src="img/shop.png" alt="shop" width="40">'
+    + '<div id="pic"></div><div id="bg"></div><i id="n"></i>'
+    + '<video src="film.mp4#t=1" width="80" height="40"></video>'
+    + '<svg width="40" height="40"><use href="i.svg#cart"/></svg>'
+    + '<a href="about">About</a> <a href="#top">Up</a>'
     + '<script src="app.js"></script>',
-  'about/index.html': '<h1>About us</h1><a href="../index.html">Home</a>',
-  'css/a.css': 'body { color: #111; background: url(../img/bg.png) }',
-  'app.js': 'const pics = "gallery/"; go("Book now");',
-  'img/shop.png': 'PNG shop', 'img/bg.png': 'PNG bg',
-  'gallery/1.jpg': 'JPG one', 'film.mp4': 'MP4 film',
+  'about.html': '<h1>About us</h1>',
+  'ar/index.html': '<meta charset="utf-8"><p dir="rtl">مرحبا</p>',
+  'css/a.css': 'body{color:#111}'
+    + '#bg{width:40px;height:40px;background:url("../img/bg (1).png")}'
+    + 'a:hover{color:red}',
+  'app.js': 'const i = 1; const p = new Image();'
+    + 'p.src = "img/p-" + i + ".png";'
+    + 'document.getElementById("pic").append(p);'
+    + 'fetch("data.json").then((r) => r.json())'
+    + '.then((d) => { document.getElementById("n").textContent = d.n; });',
+  'data.json': '{"n":"Book now"}',
+  'img/shop.png': png(200, 0, 0), 'img/bg (1).png': png(0, 200, 0),
+  'img/p-1.png': png(0, 0, 200), 'film.mp4': 'MP4 film',
+  'i.svg': '<svg xmlns="http://www.w3.org/2000/svg">'
+    + '<symbol id="cart"><rect width="40" height="40"/></symbol>'
+    + '<symbol id="phone"><circle cx="20" cy="20" r="9"/></symbol></svg>',
 };
 
 function build(change = {}) {
@@ -30,70 +65,103 @@ function build(change = {}) {
   }
   return dir;
 }
-const edit = (f, a, b) => ({ [f]: SITE[f].replace(a, b) });
-const was = seenOf(build());
+const edit = (f, a, b) => {
+  assert.ok(SITE[f].includes(a), `${f} has ${a}`);
+  return { [f]: SITE[f].replace(a, b) };
+};
 
 const SAME = {
   'the very same folder': {},
   'a zero-width mark': edit('index.html', 'your', 'yo\u200bur'),
-  'a mark written as a number': edit('index.html', 'your', 'yo&#8203;ur'),
-  'a named mark': edit('index.html', 'your', 'your&rlm;'),
-  'a direction mark': edit('index.html', 'your', '\u202byour'),
+  'a direction mark': edit('index.html', 'your', '\u200fyour'),
   'a trailing newline': { 'index.html': `${SITE['index.html']}\n\n` },
-  'an HTML comment': edit('index.html', '<h1>', '<!-- build 8 --><h1>'),
-  'a CSS comment': edit('css/a.css', 'body', '/* v2 */\nbody'),
-  'a comment in a style block': edit('index.html', 'p {', '/* x */p {'),
-  'a script comment': edit('app.js', 'go(', '// built today\n  go('),
+  'an HTML comment': edit('index.html', '<h1', '<!-- build 8 --><h1'),
+  'a newline between two tags': edit('index.html', '<p>AED', '\n\n<p>AED'),
+  'a self-closing break': edit('index.html', '<br>', '<br />'),
+  'attributes in another order': edit('index.html', 'id="top" class="x"',
+    'class="x" id="top"'),
+  'an unused class renamed': edit('index.html', 'class="x"', 'class="y9"'),
+  'a build stamp in meta and data': edit('index.html', 'content="1">',
+    'content="2"><div data-build="9f"></div>'),
+  'fetched JSON laid out again': { 'data.json': '{\n  "n": "Book now"\n}' },
+  'CSS spaced otherwise': edit('css/a.css', 'color:#111', 'color: #111'),
   'a hidden file added': { '.DS_Store': 'junk' },
-  'a file nothing links to': { 'img/unused.png': 'PNG', 'old.html': 'x' },
-  'a time stamp beside the pages': { 'build.json': '{"at":"2026"}' },
-  'a used picture renamed': { 'img/shop.png': null,
-    'img/shop-9f2.png': 'PNG shop',
-    'index.html': SITE['index.html'].replaceAll('shop.png', 'shop-9f2.png') },
+  'a file nothing uses': { 'img/unused.png': png(1, 1, 1) },
 };
 
 const SHOWS = {
   'one word': edit('index.html', 'Run', 'Grow'),
-  'one price': edit('index.html', 'AED 5', 'AED 6'),
-  'one colour': edit('css/a.css', '#111', '#222'),
-  'a CSS rule that shows': edit('css/a.css', 'body {', 'h1{top:9px} body {'),
-  'one picture': { 'img/shop.png': 'PNG other' },
-  'a picture the style uses': { 'img/bg.png': 'PNG other' },
+  'newlines inside pre': edit('index.html', 'one\ntwo', 'one\n\ntwo'),
+  'a price turned about': edit('index.html', '500', '\u202e500'),
+  'one colour': edit('css/a.css', '#111', '#c11'),
+  'one picture': { 'img/shop.png': png(9, 9, 9) },
+  'a picture named with a space': { 'img/bg (1).png': png(9, 9, 9) },
+  'a picture a script names in parts': { 'img/p-1.png': png(9, 9, 9) },
+  'another symbol of one drawing': edit('index.html', '#cart', '#phone'),
   'a film': { 'film.mp4': 'MP4 other' },
-  'one link target': edit('index.html', 'example.com/', 'example.org/'),
-  'a word on a linked page': edit('about/index.html', 'us', 'them'),
-  'a linked page removed': { 'about/index.html': null },
-  'a linked page added': { 'more.html': '<p>More</p>',
-    'index.html': `${SITE['index.html']}<a href="more.html">More</a>` },
-  'words a script shows': edit('app.js', 'Book now', 'Call now'),
-  'a picture a script loads by folder': { 'gallery/1.jpg': 'JPG other' },
+  'a film cut elsewhere': edit('index.html', '#t=1', '#t=40'),
+  'one link target': edit('index.html', 'href="about"', 'href="team"'),
+  'a page reached without .html': { 'about.html': '<h1>About them</h1>' },
+  'the Arabic page': {
+    'ar/index.html': '<meta charset="utf-8"><p dir="rtl">أهلا</p>' },
+  'fetched words': { 'data.json': '{"n":"Call now"}' },
+  'a hover style': edit('css/a.css', 'color:red', 'color:blue'),
+  'a page removed': { 'about.html': null },
 };
 
+const was = await seenOf(build());
+
+test('the build is read at all', () => {
+  assert.ok(was.mark, was.cannot);
+  assert.equal(Object.keys(was.views).length, 6);
+  assert.ok(was.unshown.some((u) => u.startsWith('hover')));
+});
 for (const [name, change] of Object.entries(SAME)) {
-  test(`not seen: ${name}`, () => {
-    assert.equal(seenOf(build(change)).mark, was.mark);
+  test(`not seen: ${name}`, async () => {
+    const now = await seenOf(build(change));
+    assert.equal(now.mark, was.mark, now.cannot
+      ?? JSON.stringify(seenDiff(was, now)));
   });
 }
 for (const [name, change] of Object.entries(SHOWS)) {
-  test(`seen: ${name}`, () => {
-    assert.notEqual(seenOf(build(change)).mark, was.mark);
+  test(`seen: ${name}`, async () => {
+    const now = await seenOf(build(change));
+    assert.ok(now.mark, now.cannot);
+    assert.notEqual(now.mark, was.mark);
   });
 }
 
-test('the files that differ are named for the reviewer', () => {
-  const now = seenOf(build({ 'img/shop.png': 'PNG other',
-    'about/index.html': null }));
-  assert.deepEqual(seenDiff(was, now), { added: [],
-    removed: ['about/index.html'],
-    changed: ['img/shop.png', 'index.html'] });
+test('the views that differ are named for the reviewer', async () => {
+  const now = await seenOf(build({ 'about.html': null,
+    ...edit('index.html', 'Run', 'Grow') }));
+  const diff = seenDiff(was, now);
+  assert.deepEqual(diff.removed, ['about.html@1440', 'about.html@390']);
+  assert.deepEqual(diff.changed, ['index.html@1440 (words and picture)',
+    'index.html@390 (words and picture)']);
 });
 
-test('a long string in a script names no file and stops nothing', () => {
-  const long = `const shader = '${'x/'.repeat(3000)}';`;
-  assert.ok(seenOf(build({ 'app.js': long })).mark);
+test('two takes of one build that differ: cannot say', async () => {
+  const now = await seenOf(build({ 'index.html': '<p id="t"></p><script>'
+    + 'const k = "n"; const n = +(localStorage[k] || 0) + 1;'
+    + 'localStorage[k] = n;'
+    + 't.textContent = crypto.randomUUID();</script>' }));
+  assert.match(now.cannot, /two takes/);
+  assert.equal(now.mark, undefined);
 });
 
-test('a folder with no page shows nothing', () => {
-  assert.equal(seenOf(path.join(os.tmpdir(), 'no-such-build')), null);
-  assert.equal(seenOf(fs.mkdtempSync(path.join(os.tmpdir(), 'e-'))), null);
+test('no page, or no folder: cannot say', async () => {
+  assert.match((await seenOf(path.join(os.tmpdir(), 'no-such'))).cannot,
+    /not on disk/);
+  assert.match((await seenOf(fs.mkdtempSync(path.join(os.tmpdir(), 'e-'))))
+    .cannot, /no page/);
+});
+
+test('a mark that moves with the time gives the same mark twice', async () => {
+  const moving = { 'index.html': '<meta charset="utf-8"><p id="t">Open</p>'
+    + '<script>const move = (ms) => { t.style.marginLeft = '
+    + '`${(ms / 9) % 300}px`; requestAnimationFrame(move); };'
+    + 'requestAnimationFrame(move);</script>' };
+  const [a, b] = [await seenOf(build(moving)), await seenOf(build(moving))];
+  assert.ok(a.mark, a.cannot);
+  assert.equal(a.mark, b.mark);
 });

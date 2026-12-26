@@ -15,7 +15,8 @@ export function order(over = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'review-'));
   fs.mkdirSync(path.join(dir, 'build'));
   fs.writeFileSync(path.join(dir, 'build', 'index.html'),
-    '<h1>Run your brokerage from one place</h1><p>Words.</p>');
+    '<meta charset="utf-8"><h1>Run your brokerage from one place</h1>'
+    + '<p>Words.</p>');
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ orderId: 'r1', client: 'a-shop',
     sector: 'software', records: [{ artifact: 'website-build',

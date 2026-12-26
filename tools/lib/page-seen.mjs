@@ -1,165 +1,201 @@
-// What a visitor can see of a built folder, so that ruled work counts as
-// new only when that changes: from the pages a visitor lands on, the
-// files they really use; comments, spacing and invisible characters left
-// out by the one rule (really-changed.mjs); pictures, films and fonts by
-// their content, so a new file name alone is nothing.
+// What a visitor can see of a built folder, asked of the pages themselves:
+// each page is opened in the browser at a laptop's and a phone's width,
+// motion off and fonts loaded, and its words, form fields, link targets,
+// films and picture are taken. Twice: a build whose two takes differ, or
+// a page that will not open, "cannot say", which is neither changed nor
+// unchanged.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
+import os from 'node:os';
 import path from 'node:path';
-import { laid } from './really-changed.mjs';
+import { fileFor, serve } from './site-qa-serve.mjs';
+import { readPage } from './page-seen-read.mjs';
 
-const { parse } = createRequire(new URL('../../package.json',
-  import.meta.url))('@babel/parser');
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
-const PAGE = /\.html?$/i;
-const ENTRIES = ['index.html', '404.html'];
-const UNSEEN = /&(?:#x?0*([0-9a-f]+)|(zwn?j|lrm|rlm|shy));/gi;
-
-/** A character written as a number is that character; a named mark that
- * shows as nothing is nothing. */
-const decoded = (t) => t.replace(UNSEEN, (all, n, named) => (named ? ''
-  : String.fromCodePoint(parseInt(n, /&#x/i.test(all) ? 16 : 10)
-    % 0x110000)));
-const bare = (t) => t.replace(/\p{Cf}/gu, '');
-
-/** The file of the folder `ref` names from `from`, else null. */
-function fileAt(dir, from, ref) {
-  const clean = ref.split(/[?#]/)[0];
-  // a long or many-lined string (a shader, a paragraph) names no file
-  if (!clean || clean.length > 200 || /[\n\r\0]/.test(clean)
-    || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(clean)) return null;
-  let name = clean;
-  try { name = decodeURIComponent(clean); } catch { /* as written */ }
-  const rel = path.posix.join(name.startsWith('/') ? '.' : from, name);
-  if (rel.startsWith('..')) return null;
-  const is = (f) => fs.statSync(path.join(dir, f),
-    { throwIfNoEntry: false });
-  if (is(rel)?.isFile()) return rel;
-  const index = path.posix.join(rel, 'index.html');
-  return is(index)?.isFile() ? index : null;
-}
-
-/** A reference as it counts: a page is followed and keeps its address, a
- * file it uses stands as its own content. */
-function refer(walk, from, ref) {
-  const file = fileAt(walk.dir, from, ref)
-    ?? fileAt(walk.dir, '.', ref);
-  if (!file) return ref;
-  if (PAGE.test(file)) { walk.queue.push(file); return ref; }
-  return `@${seen(walk, file)}`;
-}
-
-const cssRefs = (walk, from, css) => css
-  .replace(/\/\*[\s\S]*?\*\//g, ' ')
-  .replace(/(url\(\s*|@import\s+)(["']?)([^"')\s;]+)\2/gi,
-    (_, head, q, ref) => `${head}${q}${refer(walk, from, ref)}${q}`)
-  .replace(/\s*([{};])\s*/g, '$1').trim();
-
-/** A script as its tokens, comments and spacing gone. A string naming a
- * folder of the build brings in every file there. */
-function jsRefs(walk, from, code) {
-  let tokens;
-  try {
-    tokens = parse(code, { sourceType: 'unambiguous', tokens: true,
-      errorRecovery: true }).tokens;
-  } catch { return code; }
-  const out = [];
-  for (const t of tokens) {
-    if (/^Comment/.test(t.type) || t.type.label === 'eof') continue;
-    const text = code.slice(t.start, t.end);
-    if (!['string', 'template'].includes(t.type.label)) {
-      out.push(text);
-    } else if (String(t.value).endsWith('/')) {
-      out.push(text, folder(walk, from, t.value));
-    } else {
-      const ref = String(t.value);
-      const got = refer(walk, from, ref);
-      out.push(got === ref ? text : got);
-    }
-  }
-  return out.join(' ');
-}
-
-function folder(walk, from, ref) {
-  if (ref.length > 200 || /[\n\r\0]/.test(ref)) return '';
-  const rel = path.posix.join(ref.startsWith('/') ? '.' : from, ref);
-  const at = path.join(walk.dir, rel);
-  if (rel === './' || rel === '.' || rel.startsWith('..')
-    || !fs.existsSync(at) || !fs.statSync(at).isDirectory()) return '';
-  return fs.readdirSync(at).sort()
-    .filter((n) => fs.statSync(path.join(at, n)).isFile() && !PAGE.test(n))
-    .map((n) => `@${seen(walk, path.posix.join(rel, n))}`).join(' ');
-}
-
-/** Markup: the references inside its tags; the words between them stay. */
-function tagRefs(walk, from, html) {
-  const one = (v) => (fileAt(walk.dir, from, v) ? refer(walk, from, v)
-    : v.replace(/[^\s,()'"]+/g, (t) => refer(walk, from, t)));
-  return decoded(html).replace(/<[a-z][^<>]*>/gi, (tag) => tag.replace(
-    /=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g,
-    (_, a, b, c) => `="${one(a ?? b ?? c)}"`));
-}
-
-function htmlRefs(walk, from, html) {
-  const parts = html.split(
-    /(<!--[\s\S]*?-->|<(?:script|style)\b[\s\S]*?<\/(?:script|style)\s*>)/i);
-  return parts.map((p) => {
-    if (p.startsWith('<!--')) return '';
-    const raw = /^(<(script|style)\b[^>]*>)([\s\S]*)(<\/\2\s*>)$/i.exec(p);
-    if (!raw) return tagRefs(walk, from, p);
-    const [, open, kind, body, shut] = raw;
-    const inner = kind.toLowerCase() === 'style'
-      ? cssRefs(walk, from, body) : jsRefs(walk, from, body);
-    return `${tagRefs(walk, from, open)}${inner}${shut}`;
-  }).join('');
-}
-
-const READ = { html: htmlRefs, htm: htmlRefs, css: cssRefs, js: jsRefs,
-  mjs: jsRefs, svg: htmlRefs };
-
-/** The mark of one used file, read once; a file that uses itself round
- * stands as its name there. */
-function seen(walk, file) {
-  if (walk.files.has(file)) return walk.files.get(file) ?? file;
-  walk.files.set(file, null);
-  const bytes = fs.readFileSync(path.join(walk.dir, file));
-  const read = READ[path.extname(file).slice(1).toLowerCase()];
-  const mark = sha(read ? laid(read(walk, path.posix.dirname(file),
-    bare(bytes.toString('utf8')))) : bytes);
-  walk.files.set(file, mark);
-  return mark;
-}
-
-const pagesIn = (dir) => {
-  const found = ENTRIES.filter((f) => fs.existsSync(path.join(dir, f)));
-  if (found.length) return found;
-  return fs.readdirSync(dir, { recursive: true }).map(String)
-    .filter((f) => PAGE.test(f)).map((f) => f.split(path.sep).join('/'));
+export const SIZES = [{ width: 1440, height: 900 },
+  { width: 390, height: 844 }];
+const DAY = new Date('2026-01-01T08:00:00Z');
+// and letters placed one by one, so an invisible mark between two of them
+// does not move the next by a part of a pixel
+const STILL = '*,*::before,*::after{animation:none!important;'
+  + 'transition:none!important;caret-color:transparent!important;'
+  + 'font-kerning:none!important;font-variant-ligatures:none!important;'
+  + 'text-rendering:geometricprecision!important}';
+// the same numbers on every take, so a shuffled list is not a change
+const DICE = () => {
+  let s = 7;
+  Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;
 };
 
-/** { mark, files } of what a visitor can see of the folder: one mark to
- * compare with any earlier one, and each used file's own. Null where the
- * folder shows no page. */
-export function seenOf(dir) {
-  if (!fs.existsSync(dir)) return null;
-  const walk = { dir, files: new Map(), queue: pagesIn(dir) };
-  const pages = new Set();
-  while (walk.queue.length) {
-    const page = walk.queue.shift();
-    pages.add(page);
-    seen(walk, page);
+const pagesIn = (dir) => fs.readdirSync(dir, { recursive: true })
+  .map((f) => String(f).split(path.sep).join('/'))
+  .filter((f) => /\.html?$/i.test(f)).sort();
+
+/** A page of this build alone: nothing from elsewhere is fetched, and
+ * what it asked for is part of what it is. */
+async function opened(browser, origin, size, asked) {
+  const context = await browser.newContext({ viewport: size,
+    reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(origin) || url.startsWith('data:')) {
+      return route.continue();
+    }
+    asked.add(url);
+    return route.abort();
+  });
+  await context.addInitScript(DICE);
+  const page = await context.newPage();
+  const busy = new Set();
+  page.on('request', (r) => busy.add(r));
+  for (const end of ['requestfinished', 'requestfailed']) {
+    page.on(end, (r) => busy.delete(r));
   }
-  if (!pages.size) return null;
-  const files = Object.fromEntries([...walk.files].sort());
-  return { mark: sha(JSON.stringify([...pages].sort()
-    .map((p) => [p, files[p]]))), files };
+  // stopped: time moves only by the steps taken here, never by how long
+  // the machine took
+  await page.clock.install({ time: new Date(DAY - 1000) });
+  await page.clock.pauseAt(DAY);
+  return { context, page, busy };
 }
 
-/** The used files added, removed and changed from one to the other. */
+/** Waits for what the page is still loading, then has the browser draw
+ * twice, which is when it tells the page what scrolled and came in view. */
+async function quiet({ page, busy }) {
+  const draw = () => page.screenshot({ clip: { x: 0, y: 0, width: 1,
+    height: 1 } });
+  for (let n = 0; n < 100; n += 1) {
+    await draw();
+    await draw();
+    if (!busy.size) return;
+    await page.waitForTimeout(60);
+  }
+}
+
+/** The browser tells the page of a scroll in its own time, so that is
+ * given before the clock is moved. */
+async function scrolled(at, to, ms) {
+  await at.page.evaluate((y) => window.scrollTo(0, y), to);
+  await quiet(at);
+  await at.page.clock.runFor(ms);
+}
+
+/** The picture is taken at the same moment of the page's own time, mid
+ * frame, whatever its clock drifted by on a busy machine. */
+async function atRest(at) {
+  const { page } = at;
+  await quiet(at);
+  const now = await page.evaluate(() => performance.now());
+  const end = Math.ceil((now + 625) / 4000) * 4000 + 8;
+  await page.clock.runFor(Math.round(end - now));
+}
+
+/** Every part scrolled past, so what appears on scroll has appeared. */
+async function settled(at) {
+  const { page } = at;
+  await page.addStyleTag({ content: STILL });
+  // every picture now, not when the machine happens to come to it
+  await page.evaluate(() => {
+    for (const i of document.images) i.loading = 'eager';
+  });
+  await quiet(at);
+  const height = () => page.evaluate(() =>
+    document.documentElement.scrollHeight);
+  const step = page.viewportSize().height;
+  for (let y = 0; y < Math.min(await height(), 40000); y += step) {
+    await scrolled(at, y, 250);
+  }
+  await scrolled(at, 0, 2000);
+  await page.evaluate(async () => {
+    for (const v of document.querySelectorAll('video')) {
+      v.pause();
+      v.currentTime = 0;
+    }
+    await Promise.all([...document.images].map((i) => i.decode()
+      .catch(() => {})));
+    await document.fonts.ready;
+  });
+  await atRest(at);
+}
+
+async function take({ browser, site, dir, shots }, name, size) {
+  const asked = new Set();
+  const at = await opened(browser, site.origin, size, asked);
+  const { context, page } = at;
+  try {
+    const url = `${site.origin}/${encodeURI(name)}`;
+    const got = await page.goto(url, { waitUntil: 'load' });
+    if (got?.status() !== 200) throw new Error(`${name} did not open`);
+    await settled(at);
+    const read = await page.evaluate(readPage);
+    const films = read.films.map((u) => {
+      if (!u.startsWith(site.origin)) return u;
+      const f = fileFor(dir, new URL(u).pathname);
+      return f ? sha(fs.readFileSync(f)) : u.slice(site.origin.length);
+    });
+    const shot = path.join(shots,
+      `${name.replaceAll('/', '_')}-${size.width}.png`);
+    const picture = await page.screenshot({ fullPage: true,
+      animations: 'disabled', path: shot });
+    return { words: sha(JSON.stringify([read.words, films, [...asked]
+      .sort()])), picture: sha(picture), shot, unshown: read.unshown };
+  } finally { await context.close(); }
+}
+
+/** One take of every page at every width: { "page@width": … }. */
+async function takeAll(at, pages) {
+  const out = {};
+  for (const name of pages) {
+    for (const size of SIZES) {
+      out[`${name}@${size.width}`] = await take(at, name, size);
+    }
+  }
+  return out;
+}
+
+const marks = (all) => Object.entries(all)
+  .map(([k, v]) => [k, v.words, v.picture]);
+
+/** { mark, views, unshown } of the folder: one mark to compare with any
+ * earlier one, and each view's
+ * picture on disk. `unshown` names what is met only after an action, for
+ * the judge. { cannot: why } where no honest answer can be given. */
+export async function seenOf(dir) {
+  if (!fs.existsSync(dir)) return { cannot: 'the build is not on disk' };
+  const root = path.resolve(dir);
+  const pages = pagesIn(root);
+  if (!pages.length) return { cannot: 'the build holds no page' };
+  const site = await serve(root);
+  let browser;
+  try {
+    const { chromium } = await import('playwright');
+    browser = await chromium.launch();
+    const at = () => ({ browser, site, dir: root,
+      shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
+    const one = await takeAll(at(), pages);
+    const two = await takeAll(at(), pages);
+    const moved = Object.keys(one).find((k) => one[k].words
+      !== two[k].words || one[k].picture !== two[k].picture);
+    if (moved) {
+      return { cannot: `two takes of the same build differ: ${moved}` };
+    }
+    const unshown = [...new Set(Object.values(one)
+      .flatMap((v) => v.unshown))].sort();
+    return { mark: sha(JSON.stringify(marks(one))), views: one, unshown };
+  } catch (e) {
+    return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
+  } finally {
+    await browser?.close();
+    await site.close();
+  }
+}
+
+/** The views added, removed and changed from one build to the other. */
 export function seenDiff(was, now) {
-  const [a, b] = [was.files, now.files];
-  return { added: Object.keys(b).filter((f) => !(f in a)),
-    removed: Object.keys(a).filter((f) => !(f in b)),
-    changed: Object.keys(b).filter((f) => f in a && a[f] !== b[f]) };
+  const [a, b] = [was.views, now.views];
+  const differs = (k) => [a[k].words !== b[k].words && 'words',
+    a[k].picture !== b[k].picture && 'picture'].filter(Boolean);
+  return { added: Object.keys(b).filter((k) => !(k in a)),
+    removed: Object.keys(a).filter((k) => !(k in b)),
+    changed: Object.keys(b).filter((k) => k in a && differs(k).length)
+      .map((k) => `${k} (${differs(k).join(' and ')})`) };
 }

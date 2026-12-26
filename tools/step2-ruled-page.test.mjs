@@ -19,7 +19,7 @@ function rebuild(file, n) {
   const dir = path.join(path.dirname(file), `build${n}`);
   fs.mkdirSync(dir);
   fs.writeFileSync(path.join(dir, 'index.html'),
-    '<h1>Run your brokerage from one place</h1>'
+    '<meta charset="utf-8"><h1>Run your brokerage from one place</h1>'
     + `<p>Words${'.'.repeat(n)}</p>`);
   const o = read(file);
   o.records.push({ artifact: 'website-build', kind: 'make',
@@ -126,7 +126,9 @@ test('ruled against: a changed build the reviewer says does not meet '
   assert.equal(done.ok, false);
   assert.ok(done.returns.some((r) => /ruling not met: The same/.test(r)));
   assert.match(asked[0].task, /It does not stand\./);
-  assert.match(asked[0].task, /changed: index\.html/);
+  assert.match(asked[0].task, /changed: index\.html@1440/);
+  assert.ok(asked[0].files.length >= 2);
+  assert.ok(asked[0].files.every((f) => f.name && f.bytes.length));
   assert.equal(pageReviewDue(read(file)), true);
   assert.equal((await run(file, 9, refuses(false))).done.ok, false);
   rebuild(file, 9);
@@ -149,6 +151,18 @@ test('a crash at the ruler, then the same files: held, never ok', async () => {
   const before = read(file).visualFloor.length;
   await held(file);
   assert.equal(read(file).visualFloor.length, before, 'none was judged');
+});
+
+test('a build two takes of which differ: held, none judged', async () => {
+  const file = order();
+  const dir = path.dirname(file);
+  fs.writeFileSync(path.join(dir, 'build', 'index.html'), '<p id="t"></p>'
+    + '<script>t.textContent = crypto.randomUUID();</script>');
+  const { done, filed: none } = await run(file, 9, NO);
+  assert.equal(done.ok, false);
+  assert.match(done.message, /cannot say what a visitor sees.*two takes/);
+  assert.deepEqual(none, []);
+  assert.equal(rows(file).length, 1);
 });
 
 /** Weak builds until the manager rules; neither side has confirmed. */
