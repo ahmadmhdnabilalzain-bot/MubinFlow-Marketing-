@@ -1,0 +1,28 @@
+// Every held row's way out moves something: for every talk kind, the row is
+// released (or the clock alone acts) and the next run goes on, leaves no
+// row, buys nothing again and tells once (LEDGER 5ef). The list ends empty.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { planted, rows } from './lib/talk-rows.mjs';
+import { yesFault } from './lib/talk-unhad-verdict.mjs';
+
+test('a release, or the clock alone, moves every held talk', async () => {
+  const was = process.env.TALK_CLOCK;
+  process.env.TALK_CLOCK = '1';
+  const queue = rows().flatMap((id) => ['late1', 'late2', 'quiet1']
+    .map((mode) => [id, mode]));
+  const faults = [];
+  try {
+    await Promise.all([1, 2, 3].map(async () => {
+      while (queue.length) {
+        const [id, mode] = queue.shift();
+        const why = yesFault(await planted(id, mode), mode);
+        if (why) faults.push(`${id} ${mode}: ${why.slice(0, 80)}`);
+      }
+    }));
+  } finally {
+    if (was === undefined) delete process.env.TALK_CLOCK;
+    else process.env.TALK_CLOCK = was;
+  }
+  assert.deepEqual(faults.sort(), []);
+});
