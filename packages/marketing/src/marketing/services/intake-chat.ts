@@ -57,6 +57,8 @@ export {
 export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   const { load, save, keep, advance, socialOf, surveyed, open } =
     marketingChatCore(d);
+  /** A reopening takes the client's yes away: its page closes before
+   * the agent is asked. Any other loss is seen when the record is saved. */
   const notTaken = async () => {
     const why = await d.beforeChange?.();
     return why ? marketingRefuse("payment-page-open", why) : null;
@@ -104,8 +106,6 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (said.length === 0) {
         return marketingRefuse("empty", "say something");
       }
-      const refused = await notTaken();
-      if (refused) return refused;
       await marketingProfileLinks(d.profile, held.record, safe.words);
       return advance({ ...held.record,
         turns: [...held.record.turns, ...said] }, held.record, safe.seen);
@@ -128,8 +128,6 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("too-many", `a chat keeps ${UPLOADS_HELD} `
           + "files; nothing was taken");
       }
-      const refused = await notTaken();
-      if (refused) return refused;
       const ups: MarketingIntakeUpload[] = [];
       d.step?.("reading-files");
       for (const f of files) {
@@ -189,8 +187,6 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
-      const refused = await notTaken();
-      if (refused) return refused;
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         deliverables: { ...list, confirmedAt: at,

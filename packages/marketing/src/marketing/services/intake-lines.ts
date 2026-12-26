@@ -119,6 +119,16 @@ string[] {
       ? ["deliverables"] : [])])];
 }
 
+/** True where `now` owes an answer that `was` had in hand, the client's
+ * confirmation included. */
+export function marketingAnswerLost(was: MarketingIntakeChatState,
+  now: MarketingIntakeChatState): boolean {
+  const owed = (st: MarketingIntakeChatState) => [...marketingIntakeOpen(st),
+    ...(st.confirmedAt ? [] : ["confirmation"])];
+  const had = new Set(owed(was));
+  return owed(now).some((f) => !had.has(f));
+}
+
 /** The floor after lines changed: what a changed line touches opens
  * again. */
 export function marketingReopened(service: MarketingIntakeService,
