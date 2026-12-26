@@ -155,7 +155,7 @@ function waitsOn(t, at) {
   if (!due(t) || m === null || (m[1] ?? m[3]) !== name) return false;
   const ruled = Number(m[2] ?? m[4]);
   return Number(version) === ruled
-    || (Number(version) > ruled && t.turns.some((x) => x.text === TRIED));
+    || (Number(version) > ruled && t.turns.some((x) => x.text === PAID_TRIED));
 }
 
 /** Why one talk leaves the document it is about not to be taken on. */
@@ -176,8 +176,9 @@ export const against = (talks, at) => (talks ?? []).filter((t) =>
 
 const APPLIED = 'New work came on the ruling.';
 export const NOTHING_NEW = 'No new work came on the ruling.';
-const TRIED = 'A try at the ruled work begins.';
-const FREE_TRIED = 'A try at the ruled work, which costs no make, begins.';
+export const TRIED = 'A try at the ruled work';
+const PAID_TRIED = `${TRIED} begins.`;
+const FREE_TRIED = `${TRIED}, which costs no make, begins.`;
 const DIED = 'the run stopped during it';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
@@ -195,7 +196,7 @@ export const reasked = (t, at) => (managerOwes(t) ? askManagerAgain(t, at)
     text: 'The confirmation is asked again.', at, reasked: true }] });
 
 /** A counted try's mark, either kind. */
-const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
+const isTry = (x) => x.text === PAID_TRIED || x.text === FREE_TRIED;
 
 /** True where nothing more is bought on the ruled work: a side gave no
  * answer, or its makes are used. Two over all runs; free work the asker
@@ -348,7 +349,7 @@ export async function carryOut(r, t, spec, at, file) {
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
   const order = orderOf(t);
   const now = act?.counted
-    ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
+    ? noted(t, act.free ? FREE_TRIED : PAID_TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {
     const said = await act(order, now);

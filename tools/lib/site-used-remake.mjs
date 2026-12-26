@@ -5,8 +5,11 @@
 // built on by any reader. The hand-over road is the same (nextRound).
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { askerSigns, fileRound, nextRound } from './hand-over-round.mjs';
+import { askerSignOff } from './visual-flow-records.mjs';
 import { latest, rework } from './talk-rework.mjs';
+import { TRIED } from './talk-ruling.mjs';
 
 /** The order's own files of `source`, where it was made here. */
 const filesOf = (order, source) => (order.records ?? []).findLast((r) =>
@@ -15,38 +18,116 @@ const filesOf = (order, source) => (order.records ?? []).findLast((r) =>
 
 const atDir = (ctx) => path.dirname(path.resolve(ctx.file));
 
+const onDisk = (ctx, f) => (fs.existsSync(path.resolve(f))
+  ? path.resolve(f) : path.resolve(atDir(ctx), f));
+
 /** The order's files of the source as the maker reads them. */
 const textOf = (ctx, files) => files.map((f) => `--- ${f} ---\n${
-  fs.readFileSync(fs.existsSync(path.resolve(f)) ? path.resolve(f)
-    : path.resolve(atDir(ctx), f), 'utf8')}`).join('\n');
+  fs.readFileSync(onDisk(ctx, f), 'utf8')}`).join('\n');
 
 const roundOf = (ctx, source, files) => ({
   c: { order: ctx.order, save: ctx.save, dir: atDir(ctx) },
   h: { ...source, files }, record: textOf(ctx, files) });
 
-const keys = (text) => {
-  try {
-    const o = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');
-    return Object.keys(o ?? {}).sort().join();
-  } catch { return ''; }
-};
+const FENCE = /^```[a-z]*\s*|\s*```$/gi;
 
-/** The talk's `act` for `source`: `say(role, step, task)` is a seat. */
+/** `text` where it is one JSON object and nothing else, else undefined. */
+function whole(text) {
+  try {
+    const v = JSON.parse(String(text).trim().replace(FENCE, '').trim());
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : undefined;
+  } catch { return undefined; }
+}
+
+const keys = (o) => Object.keys(o).sort().join();
+
+/** `got` in the form `old` has, or '' where it cannot be read so: a JSON
+ * document keeps its keys, words stay words. Both roads use this one. */
+export function inForm(old, got) {
+  const was = whole(old);
+  if (!was) {
+    return whole(got) === undefined && /[\p{L}\p{N}]/u.test(got) ? got : '';
+  }
+  const now = whole(got);
+  return now && keys(now) === keys(was) ? JSON.stringify(now) : '';
+}
+
+const HEAD = /^--- (.+) ---$/m;
+
+/** The maker's answer on the order's `files`, each in its own form. */
+function filesInForm(ctx, files, got) {
+  const read = (f) => fs.readFileSync(onDisk(ctx, f), 'utf8');
+  if (files.length === 1) {
+    return inForm(read(files[0]), got.replace(new RegExp(HEAD, 'm'), ''));
+  }
+  const parts = got.split(new RegExp(HEAD, 'gm'));
+  const texts = files.map((f, i) => (parts[2 * i + 1] === f
+    ? inForm(read(f), parts[2 * i + 2].trim()) : ''));
+  return texts.every(Boolean) ? files.map((f, i) =>
+    `--- ${f} ---\n${texts[i]}`).join('\n') : '';
+}
+
+/** True where a release has had the one try it buys. */
+function releaseSpent(t) {
+  const at = t?.turns.findLastIndex((x) => x.released) ?? -1;
+  return at >= 0 && t.turns.slice(at + 1)
+    .filter((x) => x.text?.startsWith(TRIED)).length > 1;
+}
+
+/** The talk's `act` for `source`: `say(role, step, task)` is a seat. A
+ * stored source is remade from its stored body, else from the order's
+ * files. A maker that throws gave no answer. */
 export function sourceRemake(ctx, agent, source, say) {
-  const write = (task) => say(source.maker, 'used-remake', task);
+  const files = !source.keep && ctx.file && filesOf(ctx.order, source);
+  const old = source.body ? JSON.stringify(source.body) : source.text;
+  const form = files ? (got) => filesInForm(ctx, files, got)
+    : (got) => inForm(old, got);
+  let talk;
+  const write = async (task) => {
+    if (releaseSpent(talk)) return '';
+    const asked = source.body ? `${task}\n\nAnswer one JSON object, the `
+      + 'whole body with the same keys, and nothing else.' : task;
+    let got = '';
+    try {
+      got = await say(source.maker, 'used-remake', asked);
+    } catch { /* a try with nothing back, counted on the talk */ }
+    return form(String(got ?? ''));
+  };
   const check = (task) => say(agent, 'used-check', task);
-  const files = ctx.file && filesOf(ctx.order, source);
-  if (files) {
+  const made = () => {
+    if (!files) {
+      return rework({ record: source.text, save: ctx.save, check, write });
+    }
     const { c, h, record } = roundOf(ctx, source, files);
     return nextRound(c, h, { record, write, check });
+  };
+  const act = made();
+  return Object.assign((order, t) => {
+    talk = t;
+    return act(order, t);
+  }, { counted: act.counted, free: act.free, check: act.check });
+}
+
+/** A stored source the order also files as one JSON file: the next round of
+ * that file, in its own shape, once. */
+async function fileCopy(ctx, agent, source, talk, file, body) {
+  const was = whole(fs.readFileSync(onDisk(ctx, file), 'utf8'));
+  const done = (ctx.order.records ?? []).some((r) => r.kind === 'make'
+    && r.reworked === talk.id);
+  if (!was || done) return;
+  const round = source.version + 1;
+  const name = file.replace(/(\.[^./\\]*)?$/, `.r${round}$1`);
+  const next = was.body ? { ...was,
+    envelope: { ...was.envelope, version: round }, body } : body;
+  writeAtomic(path.resolve(path.dirname(onDisk(ctx, file)),
+    path.basename(name)), `${JSON.stringify(next)}\n`);
+  const made = { kind: 'make', artifact: source.artifact, role: source.maker,
+    round, files: [name], reworked: talk.id };
+  ctx.order.records.push(made);
+  if (askerSigns(source.artifact)) {
+    ctx.order.records.push(askerSignOff(made, agent));
   }
-  // a stored document keeps its shape: the whole body, the same keys
-  return rework({ record: source.text, save: ctx.save, check,
-    write: async (task) => {
-      const got = String(await write(`${task}\n\nAnswer one JSON object, `
-        + 'the whole body with the same keys.') ?? '');
-      return keys(got) === keys(source.text) ? got : '';
-    } });
+  await ctx.save();
 }
 
 /** Files what a ruled and acted talk made, where the source is read from;
@@ -54,11 +135,20 @@ export function sourceRemake(ctx, agent, source, say) {
  * yes signed it. */
 export async function fileSource(ctx, agent, source, talk) {
   const files = ctx.file && filesOf(ctx.order, source);
-  if (files) {
-    const { c, h, record } = roundOf(ctx, source, files);
-    await fileRound(c, h, talk, { record, by: agent });
+  if (!source.keep) {
+    if (files) {
+      const { c, h, record } = roundOf(ctx, source, files);
+      await fileRound(c, h, talk, { record, by: agent });
+    }
+    return askerSigns(source.artifact);
   }
-  if (source.keep) await source.keep(latest(talk, source.text));
+  const body = whole(latest(talk, source.text));
+  if (body) {
+    await source.keep(body);
+    if (files?.length === 1) {
+      await fileCopy(ctx, agent, source, talk, files[0], body);
+    }
+  }
   return askerSigns(source.artifact);
 }
 

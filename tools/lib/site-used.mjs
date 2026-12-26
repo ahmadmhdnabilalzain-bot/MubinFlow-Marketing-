@@ -36,13 +36,13 @@ export const sourceText = (body) => {
 };
 
 /** The stored document's next version, filed once. */
-async function keepVersion(w, found, artifact, version, text) {
+async function keepVersion(w, found, artifact, version, body) {
   const next = version + 1;
   const had = await w.store.list(w.client, 'document', (d) =>
     d.envelope.artifact === artifact && d.envelope.version === next);
   if (had.records?.length) return;
   const made = await w.store.create(w.client, 'document', { ...found,
-    body: JSON.parse(/\{[\s\S]*\}/.exec(text)[0]),
+    body,
     envelope: { ...found.envelope, version: next, reviews: [],
       status: askerSigns(artifact) ? 'signed-off' : 'in-review' } });
   if (!made.ok) {
@@ -59,7 +59,8 @@ async function sourceOf(w, at) {
   if (!found) throw new Error(`hand-over: ${at} cannot be read`);
   return { at, artifact, version: Number(version),
     maker: found.envelope.author, text: sourceText(found.body),
-    keep: (text) => keepVersion(w, found, artifact, Number(version), text) };
+    body: found.body,
+    keep: (body) => keepVersion(w, found, artifact, Number(version), body) };
 }
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
@@ -288,7 +289,8 @@ export async function producerSays(ctx, artifact, agent, document,
       // of the row reopens it
       return hold(ctx, artifact, `${tell} may not build on ${said.at} `
         + `(${doubt ?? said.words}); ${why}`, agent,
-      openDoubt(ctx.order.talks ?? [], sources[i], agent)?.id);
+      (owed ?? openDoubt(ctx.order.talks ?? [], sources[i], agent)
+        ?? unmade(ctx.order.talks ?? [], base))?.id);
     }
     await onOrder(ctx, agent, sources[i], words);
     rows.push({ ref: { artifact: name, version }, words });
