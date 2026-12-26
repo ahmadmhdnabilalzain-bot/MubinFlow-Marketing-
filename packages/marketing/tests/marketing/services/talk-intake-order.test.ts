@@ -31,7 +31,8 @@ describe("an intake talk holds its own order only", () => {
     const { r, job, held } = await world();
     const one = await job("ord-1");
     const two = await job("ord-2");
-    await marketingIntakeJudged(r.ports.store, { client: CLIENT,
+    await marketingIntakeJudged(r.ports.store, { work: undefined,
+      client: CLIENT,
       order: "ord-1", enough: false, gaps: ["no audience"], at: AT });
     expect(await held(two)).toBeNull();
     expect(await held(one)).toContain("account-manager with client-onboarding");
@@ -39,7 +40,8 @@ describe("an intake talk holds its own order only", () => {
   it("holds its order once that has a job, opened after it", async () => {
     const { r, job, held } = await world();
     const two = await job("ord-2");
-    await marketingIntakeJudged(r.ports.store, { client: CLIENT,
+    await marketingIntakeJudged(r.ports.store, { work: undefined,
+      client: CLIENT,
       order: "ord-3", enough: false, gaps: ["no audience"], at: AT });
     expect(await held(two)).toBeNull();
     expect(await held(await job("ord-3"))).toContain("client-onboarding");

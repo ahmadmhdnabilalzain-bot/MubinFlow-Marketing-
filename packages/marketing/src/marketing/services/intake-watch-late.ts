@@ -186,7 +186,8 @@ export async function marketingWatchLate(env: Env,
       if (c.st.safeRoad?.late?.stuck) continue;
       // one failed pass is waited out; the second in a row is told
       if (c.st.safeRoad?.late?.faulted) {
-        await row(env, client, `${name} fault`, name, `the line failed twice running: ${String(e)}`);
+        await row(env, client, `${name} fault`, name,
+          `the line failed twice running: ${String(e)}`);
       }
       await tried(env, c, false, true);
     }
