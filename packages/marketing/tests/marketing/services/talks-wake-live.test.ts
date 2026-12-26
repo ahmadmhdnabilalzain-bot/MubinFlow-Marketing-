@@ -38,7 +38,8 @@ async function world(channel: MarketingTalk["channel"],
   boss: string = marketingTalkRuler(ASKER, SEAT)) {
   const mute: string = side === "answerer" ? SEAT
     : side === "opener" ? ASKER : boss;
-  const seats = { quiet: true, deaf: false, said: [] as string[] };
+  const seats = { quiet: true, deaf: false, said: [] as string[],
+    yes: undefined as string | undefined };
   const r = await m2aRig({ script: (t) => {
     if (t.artifact !== "consult") return scriptOf(t);
     seats.said.push(t.agent);
@@ -46,7 +47,8 @@ async function world(channel: MarketingTalk["channel"],
     if (t.key !== "talk-1") {
       const calls = seats.deaf || t.agent !== "operations-manager" ? []
         : [{ tool: "talk_close", input: { client: CLIENT, talk: t.key,
-          settled: true, words: "I have it and will chase." } }];
+          settled: true,
+          words: seats.yes ?? "I have it and will chase." } }];
       return { calls: calls as never, usage: USAGE, actualCost: 1 };
     }
     if (seats.quiet && t.agent === mute) {
@@ -59,7 +61,7 @@ async function world(channel: MarketingTalk["channel"],
       client: CLIENT, consult: "talk-1", answer: "The first offer.",
       ...(rules ? { stands: true } : {}) } }
       : { tool: "talk_close", input: { client: CLIENT, talk: "talk-1",
-        settled: true, words: "I write the first offer." } };
+        settled: true, words: seats.yes ?? "I write the first offer." } };
     return { calls: [call] as never, usage: USAGE, actualCost: 1 };
   } });
   let now = Date.parse(`${DATE}T08:00:00.000Z`);
@@ -281,4 +283,32 @@ describe.each(CHANNELS)("%s, silent for days", (channel) => {
       expect((await w.talk()).state).toBe("confirmed");
       expect((await mine()).filter((t) => t.state !== "done")).toEqual([]);
     });
+});
+
+// A yes that says nothing is silence, at the door every talk closes by.
+const NOTHING = ["...", "-", "\u200b\u200b"];
+
+describe.each(NOTHING)("a yes of %j", (words) => {
+  it("closes no ordinary talk", async () => {
+    const w = await world("consult", "opener");
+    w.seats.yes = words;
+    w.seats.quiet = false;
+    for (const min of [1, 1, 15, 1, 70, 1]) await w.pass(min);
+    expect((await w.talk()).state).not.toBe("confirmed");
+    expect((await w.talk()).turns.map((x) => x.kind))
+      .not.toContain("confirm");
+  });
+  it("confirms no hand-up to Operations", async () => {
+    const w = await world("consult", "manager", "account-manager");
+    w.seats.yes = words;
+    for (let n = 0; n < 8
+      && !marketingTalkWakeAt(await w.talk()); n += 1) await w.pass(1);
+    for (const min of [10, 50, 300, 360, 1, 15, 1]) await w.pass(min);
+    const rows = await w.list("alarm");
+    const told = rows.flatMap((a) => a.toldUp ?? []);
+    expect(told.length).toBeGreaterThan(0);
+    expect(told.map((x) => x.have)).toEqual(told.map(() => undefined));
+    const other = (await w.list("consult")).filter((c) => c.id !== "talk-1");
+    expect(other.map((c) => c.state)).not.toContain("confirmed");
+  });
 });

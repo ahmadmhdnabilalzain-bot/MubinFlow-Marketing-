@@ -4,7 +4,9 @@
 // only the judge's next verdict confirms it; the third refusal goes to
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
-import type { MarketingTalkChannel } from "@payroll/contract";
+import {
+  marketingEmptyWords, type MarketingTalkChannel,
+} from "@payroll/contract";
 import {
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm,
@@ -81,7 +83,7 @@ export function marketingTalkKeeps(old: MarketingTalk | undefined,
 
 const clip = (s: string, n = 600) => s.trim().slice(0, n);
 const spoke = (s: string | undefined): s is string =>
-  s !== undefined && s.trim() !== "";
+  s !== undefined && !marketingEmptyWords(s);
 
 function took(m: MarketingTalkMove): MarketingTalk {
   if (!m.ok) throw new Error(`talk: ${m.why}`);
