@@ -12,7 +12,7 @@ const open = { id: 'talk-9', asker: 'copywriter', to: 'web-developer',
   state: 'open', turns: [], question: 'Which headline?' };
 
 /** An own-site order with one built page; `write` files the talk. */
-async function launch(step, write) {
+async function launch(step, write, more = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'launch-talk-'));
   const file = path.join(dir, 'order.json');
   fs.mkdirSync(path.join(dir, 'b'));
@@ -28,7 +28,7 @@ async function launch(step, write) {
   const told = [];
   const r = await siteLaunchStep({ file, step, jobNumber: 'J-1',
     deps: { env: {}, jobsRoot: jobs, tell: async (_c, _j, m) =>
-      told.push(m), matter: async () => {} } });
+      told.push(m), matter: async () => {}, ...more } });
   return { r, told, at: JSON.parse(fs.readFileSync(file, 'utf8')) };
 }
 const put = (jobs, rel, text) => {
@@ -55,4 +55,16 @@ for (const step of ['site-staging', 'site-live']) {
       assert.notEqual(at.live, true);
     });
   }
+}
+
+for (const step of ['site-staging', 'site-live']) {
+  test(`${step} is held by a talk the app holds, or unread`, async () => {
+    for (const talkShut of [async () => 'talk app-1 is not confirmed',
+      async () => { throw new Error('talk list gone'); }]) {
+      const { r, at } = await launch(step, () => {}, { talkShut });
+      assert.equal(r.ok, false);
+      assert.match(at.siteLaunch.problem.message, /talk/);
+      assert.equal(at.siteLaunch.staging, undefined);
+    }
+  });
 }

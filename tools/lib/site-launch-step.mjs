@@ -69,6 +69,8 @@ async function failed(ctx, step, r) {
 
 async function stage(ctx, at) {
   const { stageSite } = await pkg('launch/index.ts');
+  const held = await heldByTalk(ctx, STAGING);
+  if (held) return held;
   const r = await stageSite({ site: at.site, stamp: at.stamp,
     env: ctx.deps.env ?? process.env, tools: toolsOf(ctx.deps),
     http: await httpOf(ctx.deps) });
@@ -129,10 +131,24 @@ export function arabicOnlyWordless(order) {
 
 /** The talks that hold a launch: filed on the order, in its job folders
  * or in the client's own talks folder. */
-function talksOpen(order, deps) {
+async function talksOpen(order, deps) {
   const root = deps.jobsRoot ?? process.env.MF_JOBS_ROOT;
-  return [...orderTalkProblems(order, root), ...folderTalkProblems(
-    root && path.join(root, 'clients', order.client, 'talks'))];
+  try {
+    // the app's talks: the host's door finds the order's jobs itself
+    const app = await deps.talkShut?.(order.client, order.orderId);
+    return [...(app ? [app] : []), ...orderTalkProblems(order, root),
+      ...folderTalkProblems(
+        root && path.join(root, 'clients', order.client, 'talks'))];
+  } catch (e) {
+    return [`the talks cannot be read, so nothing goes: ${e.message}`];
+  }
+}
+
+/** Asked right before anything goes out: the refusal filed, or null. */
+async function heldByTalk(ctx, step) {
+  const open = await talksOpen(readJson(ctx.file), ctx.deps);
+  return open.length ? failed(ctx, step, { code: 'not-connected',
+    message: open.join('; ') }) : null;
 }
 
 /** Why the live step cannot start: access, domain, the approved page. */
@@ -171,6 +187,8 @@ async function liveElsewhere(ctx, at, host, own) {
   if (!backups) return failed(ctx, LIVE, { code: 'not-connected',
     message: 'there is no sealed store to keep the old site in' });
   const state = order.siteLaunch ?? {};
+  const held = await heldByTalk(ctx, LIVE);
+  if (held) return held;
   const r = await goLiveElsewhere({ own, site: at.site, stamp: at.stamp,
     tools: toolsOf(deps), options: deps.options, host,
     domain: order.hosting.domain,
@@ -248,6 +266,8 @@ async function live(ctx, at) {
   const state = order.siteLaunch ?? {};
   const confirms = await deps.hostBackups?.({ ...hostOf(order),
     type: 'cloudflare', facts: {} }) ?? [];
+  const shut = await heldByTalk(ctx, LIVE);
+  if (shut) return shut;
   const r = await goLiveSite({ own, site: at.site, stamp: at.stamp,
     tools: toolsOf(deps), options: deps.options, host: hostOf(order),
     domain: order.hosting.domain, registrar: order.hosting.registrar,
@@ -290,13 +310,8 @@ async function runStep({ file, step, jobNumber, deps }) {
   ctx.order = readJson(file);
   const at = await siteOf(order, file, jobNumber);
   if (!at) return wait('the order has no built site on disk');
-  // before the first thing that goes out, staging or live
-  const open = talksOpen(ctx.order, deps);
-  if (open.length) {
-    return failed(ctx, step, { code: 'not-connected',
-      message: open.join('; ') });
-  }
-  return step === STAGING ? stage(ctx, at) : live(ctx, at);
+  return await heldByTalk(ctx, step)
+    ?? (step === STAGING ? stage(ctx, at) : live(ctx, at));
 }
 
 /** Asked by one command; the runner, which holds the sealed access, takes
