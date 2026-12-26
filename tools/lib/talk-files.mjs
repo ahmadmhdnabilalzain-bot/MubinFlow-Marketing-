@@ -8,12 +8,34 @@ import path from 'node:path';
 
 export const canHoldTalk = (file) => String(file).endsWith('.json');
 
-function read(file) {
+/** How long a file that may be half way through a write is given. */
+const SETTLE_MS = 300;
+const nap = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0,
+  0, ms);
+
+/** A superseded copy is filed under `.json` whatever it is: a page or a
+ * picture there was never JSON. An empty or cut one still counts. */
+const neverJson = (file, text) => path.basename(path.dirname(file))
+  === 'superseded' && /^(\s*<|\ufffdPNG|\ufffd\ufffd\ufffd)/.test(text);
+
+function once(file) {
+  let text = '';
   try {
-    return { file, value: JSON.parse(fs.readFileSync(file, 'utf8')) };
+    text = fs.readFileSync(file, 'utf8');
+    return { file, value: JSON.parse(text) };
   } catch (e) {
-    return e.code === 'EISDIR' ? null : { file, why: e.message };
+    if (e.code === 'EISDIR' || neverJson(file, text)) return null;
+    return { file, why: e.message };
   }
+}
+
+/** A file that does not read is read once more before it counts: it may
+ * be being written. */
+function read(file) {
+  const first = once(file);
+  if (first?.why === undefined) return first;
+  nap(SETTLE_MS);
+  return once(file);
 }
 
 /** `{ file, value }` or `{ file, why }` for each, under `dir`. */

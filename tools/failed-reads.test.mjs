@@ -1,11 +1,13 @@
 // A file that is cut, emptied, gone or unreadable is never an answer: it
 // is said aloud and the step or the delivery is held, with one row.
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { canHoldTalk } from './lib/talk-files.mjs';
+import { canHoldTalk, talkFiles } from './lib/talk-files.mjs';
 import { folderTalkProblems, orderTalkProblems } from './lib/talk-gate.mjs';
 import { sweepHeld } from './lib/held-sweep.mjs';
 import { signedProblems } from './lib/concept-signed.mjs';
@@ -65,6 +67,36 @@ test('the sweep reads what the gate reads and files the same row', () => {
   folderTalkProblems(dir);
   const held = rows(file).approvals.map((r) => r.matter);
   assert.deepEqual(held, ['p1.loop.json']);
+});
+
+test('the hold ends by itself once the file reads again', () => {
+  const dir = temp();
+  const file = put(path.join(dir, 'talks.json'), '[{');
+  assert.match(folderTalkProblems(dir)[0], /talks\.json/);
+  folderTalkProblems(dir);
+  assert.equal(rows(path.join(dir, 'held.json')).length, 1);
+  put(file, [done]);
+  assert.deepEqual(folderTalkProblems(dir), []);
+  assert.deepEqual(rows(path.join(dir, 'held.json')), []);
+});
+
+test('a file being written is read once more before it holds', async () => {
+  const dir = temp();
+  const file = path.join(dir, 'talks.json');
+  const writer = spawn(process.execPath, ['-e', `const fs = require('fs');
+    fs.writeFileSync(process.argv[1], '[{'); console.log('cut');
+    setTimeout(() => fs.writeFileSync(process.argv[1], '[]'), 60);`, file]);
+  await new Promise((ready) => writer.stdout.once('data', ready));
+  assert.deepEqual(folderTalkProblems(dir), []);
+  assert.equal(fs.existsSync(path.join(dir, 'held.json')), false);
+});
+
+test('every sound order folder we keep reads whole: no hold', () => {
+  for (const kept of ['../jobs/', 'fixtures/']) {
+    const dir = fileURLToPath(new URL(kept, import.meta.url));
+    const bad = talkFiles(dir).filter((f) => f.why !== undefined);
+    assert.deepEqual(bad.map((f) => f.file), [], kept);
+  }
 });
 
 test('every writer of turns writes a name the gate knows', () => {

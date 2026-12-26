@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { handOverProblems } from './hand-over.mjs';
-import { fileHeldIn } from './held-file.mjs';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { heldList } from './held-list.mjs';
 import { talkFiles } from './talk-files.mjs';
 import { talkProblems } from './talks.mjs';
@@ -51,9 +51,24 @@ function jobOf(dir) {
   } catch { return path.basename(dir); }
 }
 
+/** A file that reads again ends the hold filed on it, by itself. */
+export function liftRead(dir, files) {
+  const read = new Set(files.filter((f) => f.why === undefined)
+    .map((f) => path.relative(dir, f.file)));
+  const rows = files.filter((f) => /(^|\/)(held|order)\.json$/.test(f.file))
+    .flatMap((f) => rowsIn(f.value));
+  for (const { matter, why = '' } of rows) {
+    if (NAMED_FILE.test(why) && read.has(matter)) rowGoneIn(dir, matter);
+  }
+}
+
 /** The files of these folders, each with the folder it was found in. */
 const filesOf = (dirs) => dirs.filter((d) => d && fs.existsSync(d))
-  .flatMap((d) => talkFiles(d).map((f) => ({ ...f, dir: d })));
+  .flatMap((d) => {
+    const files = talkFiles(d);
+    liftRead(d, files);
+    return files.map((f) => ({ ...f, dir: d }));
+  });
 
 /** `order`: whose row an unreadable file gets; else the folder's own. */
 const problemsOf = (files, order) => files.flatMap((f) => (f.why === undefined

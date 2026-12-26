@@ -5,7 +5,7 @@
 import path from 'node:path';
 import { heldDirs } from './held-rows.mjs';
 import { talkFiles } from './talk-files.mjs';
-import { talksIn } from './talk-gate.mjs';
+import { liftRead, talksIn } from './talk-gate.mjs';
 import { held, silent } from './talk-ruling.mjs';
 import { noteTalk, noteUnreadable } from './talk-unfinished.mjs';
 
@@ -15,7 +15,9 @@ export function sweepHeld(orderFile, order, { key = (_f, id) => id } = {}) {
   const at = { file: orderFile, order };
   const asleep = new Set();
   for (const dir of heldDirs(orderFile, order)) {
-    for (const { file, value, why } of talkFiles(dir)) {
+    const files = talkFiles(dir);
+    liftRead(dir, files);
+    for (const { file, value, why } of files) {
       // a held list that cannot be read is its one reader's to set aside
       if (why !== undefined) {
         if (path.basename(file) !== 'held.json') {
