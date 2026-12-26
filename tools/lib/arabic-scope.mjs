@@ -73,6 +73,8 @@ export const RULES = [
     'briefing output check detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
+  M('tools/lib/really-changed.mjs', 'the Arabic per cent sign, counted as '
+    + 'a word when two works are compared; never shown'),
   M('tools/lib/legal-text.mjs',
     'letters and marks that show a legal text is Arabic and whole'),
   S('tools/lib/site-testkit.mjs', 'fixture builder'),

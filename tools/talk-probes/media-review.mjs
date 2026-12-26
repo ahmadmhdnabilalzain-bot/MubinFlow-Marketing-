@@ -12,7 +12,10 @@ import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-')) {
+  const order = path.join(dir, 'order.json');
+  if (!fs.existsSync(order)) fs.writeFileSync(order, '{"jobNumber":"J1"}');
   const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
+    order,
     step: 'pictures', media: [path.join(dir, 'a.png')],
     out: path.join(dir, 'review.md') };
   fs.writeFileSync(a.media[0], 'a take');
