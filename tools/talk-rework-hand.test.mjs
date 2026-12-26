@@ -69,7 +69,7 @@ test('another document: round 2 is filed unsigned and used by nobody',
     // signed again, the new round is handed over like any other
     const was = order();
     was.records.push(directorSignOff({}, { ...made[1],
-      role: 'creative-director' }, { version: 2, model: 'stand-in' }));
+      role: 'creative-director' }, { version: 1, model: 'stand-in' }));
     assert.doesNotMatch(handOverProblems(was).join(' '), /awaits sign-off/);
     assert.match(handOverProblems(was).join(' '), /website-design v2/);
   });

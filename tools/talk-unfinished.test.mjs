@@ -23,6 +23,7 @@ async function left({ stands = true, have = silent, spent = true } = {}) {
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent,
     read: async () => LATER, again: async () => LATER,
+    material: () => 'the page',
     rule: rule(stands), have, act: async () => LATER });
   return talks;
 }
@@ -37,6 +38,7 @@ function run(talks, have = silent, stands = true,
   const done = unfinished({ talks, channel: 'copy-review', order: 'J1',
     matter: 'p1', of: (t) => t.id.endsWith(':p1'), on: order,
     at: atMinute(minute),
+    material: () => 'the page',
     rule: async (t) => { asked.push('rule'); return rule(stands)(t); },
     have: async (who) => { asked.push(who); return have(); } });
   return { done, asked, order,
@@ -105,7 +107,9 @@ test('released through the alarm with a side still silent: held again, one '
   fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks }));
   const rows = () => openRows(file, 'J1').map((x) => x.matter);
   const go = (minute, have) => unfinished({ talks, save, order: 'J1', file,
-    matter: 'p1', at: atMinute(minute), rule: rule(true), have });
+    matter: 'p1', at: atMinute(minute),
+    material: () => 'the page',
+    rule: rule(true), have });
   const release = async () => {
     await releaseRow(file, 'J1', { matter: 'copy-review:p1',
       words: 'Ask again.', by: 'owner' }, {});
@@ -189,6 +193,7 @@ test('a caller whose save reads the talks again: no crash, held or closed',
       ...JSON.parse(JSON.stringify(talks)));
     const go = (minute, have) => unfinished({ talks, save, order: 'J1',
       matter: 'p1', of: () => true, on: {}, at: atMinute(minute),
+      material: () => 'the page',
       rule: rule(true), have });
     await assert.rejects(go(11, silent), { name: 'TalkHeld' });
     assert.equal(await go(90, async () => YES), 'closed');
@@ -208,7 +213,9 @@ test('two released talks, a side still silent, a save that reads again: '
     ...JSON.parse(JSON.stringify(talks)));
   const order = {};
   await assert.rejects(unfinished({ talks, save, order: 'J1', matter: 'p1',
-    of: () => true, on: order, at: atMinute(1), rule: rule(true),
+    of: () => true, on: order, at: atMinute(1),
+    material: () => 'the page',
+    rule: rule(true),
     have: silent }), { name: 'TalkHeld' });
   assert.equal(order.approvals.length, 2);
 });
@@ -222,7 +229,9 @@ test('a run that died while asking again: the row is still releasable',
       ...JSON.parse(fs.readFileSync(file, 'utf8')), talks }));
     fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks }));
     const go = (minute, have) => unfinished({ talks, save, order: 'J1',
-      file, matter: 'p1', at: atMinute(minute), rule: rule(true), have });
+      file, matter: 'p1', at: atMinute(minute),
+      material: () => 'the page',
+      rule: rule(true), have });
     await assert.rejects(go(0, silent), { name: 'TalkHeld' });
     const dies = async () => { throw new Error('the run dies'); };
     await assert.rejects(go(11, dies), /the run dies/);

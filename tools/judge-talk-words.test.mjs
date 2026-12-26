@@ -43,6 +43,7 @@ test('the designer answers in the reason it gave', async () => {
 test('a new version nobody spoke for is an event', async () => {
   const talks = [];
   const run = (settled) => judgeTalk(talks, { base: 'p/pair',
+    material: () => 'the pair',
     channel: 'pair-judge', opener: 'creative-director',
     answerer: 'logo-designer', event: 'opener',
     about: 'A piece was handed over to be judged.',

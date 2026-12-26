@@ -27,6 +27,7 @@ const { roads } = read('org/talk-roads.json');
 const YES = { confirmed: true, words: 'I have it.' };
 const rule = async () => ({ stands: true, words: 'Cut it.' });
 const silent = async () => ({ words: '' });
+const material = () => 'the page';
 
 /** A talk of `channel`, ruled on and never confirmed. */
 async function left(channel) {
@@ -35,7 +36,7 @@ async function left(channel) {
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent: true,
     read: async () => LATER, again: async () => LATER,
-    rule, have: silent, act: async () => LATER });
+    rule, have: silent, material, act: async () => LATER });
   return talks;
 }
 
@@ -49,7 +50,7 @@ async function held(channel) {
   const run = async () => {
     const kept = readKept(file);
     await unfinished({ talks: kept.talks, save: () => keepJson(file, kept),
-      order: 'WL-15', matter: 'p1', file: w.order, at: w.now, rule,
+      order: 'WL-15', matter: 'p1', file: w.order, at: w.now, rule, material,
       have: async () => { s.asked += 1; return s.say(); } });
     s.made += 1;
     return { ok: true };
@@ -135,7 +136,7 @@ for (const [channel, road] of Object.entries(roads)) {
       assert.ok(!t.turns.some((u) => u.released));
       // the silent side again: held as before
       await settle(kept.talks, { id: t.id, channel, opener: t.asker,
-        answerer: t.to, about: t.question, rule, have: silent,
+        answerer: t.to, about: t.question, rule, have: silent, material,
         read: async () => LATER, again: async () => LATER,
         act: async () => LATER, save: () => keepJson(file, kept) });
       assert.ok(holds(kept.talks[0]));

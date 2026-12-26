@@ -6,7 +6,9 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingArabicApproved, type MarketingApprovalDeps }
   from "../src/approve";
-import { CLEAN, failing, LINES, NOW, PASS, rewrite, seat } from "./kit";
+import {
+  CLEAN, failing, LINES, NOW, obeys, PASS, rewrite, seat,
+} from "./kit";
 
 const FIXED = "سجّل الدخول إلى حسابك.";
 
@@ -84,7 +86,8 @@ describe("a no to the gate's ruling", () => {
       '{"stands":false,"words":"Cut the line."}']);
     const d = deps(Array.from({ length: 4 }, () => failing("a")),
       { talks, ruler });
-    const writer = seat("writer", "sonnet", [rewrite("a", FIXED)]);
+    const writer = obeys(rewrite("a", FIXED),
+      rewrite("a", "ادخل إلى حسابك."));
     d.writer = writer;
     const ask = writer.ask;
     let no = true;

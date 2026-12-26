@@ -9,7 +9,16 @@ import { latest, rework } from './talk-rework.mjs';
 /** True for a record filed on a ruling that no sign-off has reached. */
 export const unsigned = (order, r) => !!r.reworked && !(order.records ?? [])
   .some((s) => s.kind === 'sign-off' && s.verdict === 'approved'
-    && s.artifact === r.artifact && (s.version ?? s.round) >= r.round);
+    && s.artifact === r.artifact && (s.round ?? s.version) >= r.round);
+
+/** True where `artifact` is signed as it stands now: a round filed on a
+ * ruling after the signature is signed afresh. */
+export const signedNow = (order, artifact) => {
+  if (!(order.signed ?? []).includes(artifact)) return false;
+  const last = (order.records ?? []).findLast((r) => r.kind === 'make'
+    && r.artifact === artifact);
+  return !last || !unsigned(order, last);
+};
 
 /** Why such a round holds the order. */
 export const awaitsSign = (order) => (order.records ?? [])

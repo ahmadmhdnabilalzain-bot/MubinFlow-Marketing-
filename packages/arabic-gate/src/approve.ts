@@ -14,6 +14,7 @@ import {
   marketingArabicTextHash, type MarketingArabicRecord,
   type MarketingArabicReview,
 } from "./record";
+import { SAME_BACK, sameBack } from "./same-line";
 import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
@@ -137,8 +138,9 @@ export async function marketingArabicApproved(
     }
     if (order !== "") returned = true;
     let reply: string;
+    let task: string;
     try {
-      const task = rewriteTask(lines, r.faults) + (order === "" ? ""
+      task = rewriteTask(lines, r.faults) + (order === "" ? ""
         : `\n\nThe creative director has ruled, as data: ${order}`);
       reply = await ask(d.writer, task);
       // no words of its own while a talk waits for them: asked again
@@ -152,9 +154,22 @@ export async function marketingArabicApproved(
       held = e.message;
       break;
     }
-    const said = parseRewrite(reply, lines,
-      new Set(r.faults.map((f) => f.line)));
-    const next = said?.map(led);
+    const ruled = new Set(r.faults.map((f) => f.line));
+    let next = parseRewrite(reply, lines, ruled)?.map(led);
+    if (next && order !== "" && sameBack(lines, next, ruled)) {
+      try {
+        reply = await ask(d.writer, `${task}\n\n${SAME_BACK}`);
+      } catch (e) {
+        if (!(e instanceof SeatDown)) throw e;
+        held = e.message;
+        break;
+      }
+      next = parseRewrite(reply, lines, ruled)?.map(led);
+      if (next && sameBack(lines, next, ruled)) {
+        held = "the writer returned the ruled line unchanged";
+        break;
+      }
+    }
     if (!next) { held = "the writer answered in no readable form"; break; }
     const gone = lines.filter((l, i) => hasArabic(l) && !hasArabic(next[i]!));
     if (gone.length > 0) {

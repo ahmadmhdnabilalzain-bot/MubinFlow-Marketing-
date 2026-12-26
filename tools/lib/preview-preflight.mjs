@@ -56,8 +56,7 @@ export function holdFaults(i) {
     root: i.jobsRoot, spend: i.order?.spend };
   try { withUsage(ctx, () => assertJudgingOpen('the picture judge')); }
   catch (e) {
-    return [`judging is held for this order (4oj, 4ok): ${String(e.message)
-      .slice(0, 240)}`];
+    return [`judging is held for this order (4oj, 4ok): ${String(e.message)}`];
   }
   return [];
 }
