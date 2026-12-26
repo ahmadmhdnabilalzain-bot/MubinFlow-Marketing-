@@ -36815,9 +36815,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:433",
+   "id": "org/talk-channels.json:434",
    "file": "org/talk-channels.json",
-   "line": 433,
+   "line": 434,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -36832,9 +36832,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1060",
+   "id": "org/talk-channels.json:1062",
    "file": "org/talk-channels.json",
-   "line": 1060,
+   "line": 1062,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36850,9 +36850,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1167",
+   "id": "org/talk-channels.json:1169",
    "file": "org/talk-channels.json",
-   "line": 1167,
+   "line": 1169,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36868,9 +36868,27 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1182",
+   "id": "org/talk-channels.json:1183",
    "file": "org/talk-channels.json",
-   "line": 1182,
+   "line": 1183,
+   "words": [
+    "\"why\": \"the walk's planted kind that never ends; the walk ",
+    "goes red\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/talk-alarm.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/talk-channel",
+     "s.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "org/talk-channels.json:1192",
+   "file": "org/talk-channels.json",
+   "line": 1192,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36886,9 +36904,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1190",
+   "id": "org/talk-channels.json:1200",
    "file": "org/talk-channels.json",
-   "line": 1190,
+   "line": 1200,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

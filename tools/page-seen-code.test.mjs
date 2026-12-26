@@ -75,6 +75,7 @@ test('the 61st differing line is not dropped unsaid', () => {
   const got = (n) => codeLines(page('').text, lines(n).text);
   assert.equal(got(100).complete, false);
   const seen = [...Array(100).keys()].map(got).filter((g) => g.complete);
+  assert.ok(seen.length > 0);
   assert.ok(seen.every((g) => g.text.split('\n').length <= 60));
 });
 
