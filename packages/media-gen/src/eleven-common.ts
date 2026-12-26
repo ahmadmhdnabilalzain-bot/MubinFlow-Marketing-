@@ -24,6 +24,7 @@ Promise<{ ok: true; bytes: Uint8Array; record?: string } | Failure> {
   const key = c.jobs ? jobKey("eleven", scope(c.client), c.work ?? "",
     path, body) : "";
   const got = await paidCall({ jobs: c.jobs, key, kind: "sound",
+    how: { by: "answer", kind: "sound" },
     look: async () => ({ state: "unknown" }),
     send: async () => {
       const r = await audioOf(c, path, body);

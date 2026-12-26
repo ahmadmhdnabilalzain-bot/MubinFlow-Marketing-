@@ -8,5 +8,6 @@ export type PaidAnswer = { state: 'done' | 'working' | 'unknown' | 'failed'
   no?: any; job?: any; after?: number; record?: string };
 export function paidCall(x: { jobs: string | undefined; key: string;
   kind: 'picture' | 'film' | 'sound' | 'mesh' | 'json';
+  how?: Record<string, unknown>; now?: () => number; due?: boolean;
   send(): Promise<any>; look(job: any): Promise<any> }): Promise<PaidAnswer>;
 export function letGo(records?: string[]): void;
