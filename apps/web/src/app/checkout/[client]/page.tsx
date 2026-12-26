@@ -59,7 +59,7 @@ export default async function Checkout({ params, searchParams }: {
     ?? all.filter((o) => o.tier !== "study" && o.tier !== "change").at(-1);
   const study = all.find((o) => o.tier === "study");
   // no service on record: no price and no name until the chat asks (4tz)
-  const unnamed = !!order && order.state !== "paid"
+  const unnamed = !!order && order.state !== "paid" && !order.held
     && !(order.service ?? order.orderedServices?.[0]);
   const fee = await w.studyFee();
   const started = await w.study(client);
@@ -83,7 +83,8 @@ export default async function Checkout({ params, searchParams }: {
       ? <Problem code="order-replaced" /> : null}
     {w.provider === "stripe" ? <p className="text-xs text-ink-3"
       data-testid="provider">{t("provider.stripe")}</p> : null}
-    {order?.notices.map((n, i) => <p key={i} role="status"
+    {order?.notices.filter((n) => !(n.kind === "held"
+      && n.at === order.held?.at)).map((n, i) => <p key={i} role="status"
       className="rounded-xl bg-wash px-4 py-3 text-sm">{n.text}</p>)}
     {study && fee !== null ? <StudyFee client={client} order={study}
       fee={w.showAed(fee)} /> : null}
@@ -111,7 +112,7 @@ export default async function Checkout({ params, searchParams }: {
               defaultChecked={x.intake === chosen} />
             {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
       </fieldset>
-      {order && order.state !== "paid" ? <fieldset
+      {order && order.state !== "paid" && !order.held ? <fieldset
         className="grid gap-1 text-sm" data-testid="changes">
         <legend>{change("title")}</legend>
         {[["own", order.id], ["more", "new"]].map(([k, v]) => <label
@@ -153,12 +154,13 @@ export default async function Checkout({ params, searchParams }: {
         {t("paid")} <Link className="underline"
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>
         : <PayStep client={client} order={order.id} action={startPayment}
+          received={order.held?.why}
           waiting={paying.ok ? null : paying.code}
           missing={paying.ok ? undefined
             : (paying as { message?: string }).message}
           mend={paying.ok ? null : payMend(paying.code, order.service
             ?? order.orderedServices?.[0] ?? "", order.id)} />}
-      {!gate.ok ? <p className="mt-2 text-xs text-ink-3"
+      {!gate.ok && !order.held ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}
   </Frame>;

@@ -3,12 +3,13 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { owesAnswers } from "../../lib/pay-mend";
 import { Button } from "../ui/button";
+import { Received } from "./received";
 
 /** LEDGER 4re: where payment is asked. It says, in plain words, that
  * payment opens the design work; the button shows only once the brief
  * is confirmed and a price is set, else the reason it waits. */
 export async function PayStep({ client, order, waiting, missing, mend,
-  action }: {
+  received, action }: {
   client: string; order: string;
   /** The code the order waits on, or null when payment may be asked. */
   waiting: string | null;
@@ -17,7 +18,10 @@ export async function PayStep({ client, order, waiting, missing, mend,
   missing?: string | undefined;
   /** The chat where the list is finished. */
   mend?: string | null | undefined;
+  /** Money is held: this is all that is said. */
+  received?: string | undefined;
   action: (form: FormData) => void | Promise<void> }) {
+  if (received) return <Received why={received} />;
   const t = await getTranslations("payFirst");
   // held in English until its Arabic passes the gate (4wa)
   const held = await getTranslations("signup.checkoutHeld");

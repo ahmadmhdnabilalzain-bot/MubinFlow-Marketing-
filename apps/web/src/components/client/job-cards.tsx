@@ -2,6 +2,7 @@
 // payments are on), the changes asked for, and the final approval.
 import { owesAnswers } from "../../lib/pay-mend";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Received } from "../signup/received";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { MARKETING_REVISION_ROUNDS } from "@payroll/contract";
@@ -34,10 +35,11 @@ export async function JobPay({ v, client }: P) {
       ? <span data-testid="paid"><Status tone="ok">{t("pay.paid")}
       </Status></span> : undefined} />
     {v.paid ? null : <>
-      <p className="app-t-body">{!v.order ? t("pay.noOrder")
+      {need?.why ? <Received why={need.why} />
+        : <p className="app-t-body">{!v.order ? t("pay.noOrder")
         : need && owesAnswers(need.code) ? held("listNotComplete")
         : need && p.has(need.code as never) ? p(need.code as never)
-          : t("pay.ask")}</p>
+          : t("pay.ask")}</p>}
       {need?.href ? <Button asChild className="mt-3 w-full sm:w-auto">
         <Link data-testid="pay-first" href={need.href}>
           <StepWords id="brief-confirm" line="step" lang={lang} /></Link>
@@ -47,7 +49,8 @@ export async function JobPay({ v, client }: P) {
         <Link data-testid="pay-link"
           href={`/checkout/${client}?order=${v.order}`}>
           {t("pay.link")}</Link></Button> : null}</>}
-    {v.ended ? null : <p className="app-t-small mt-3" data-testid="build">
+    {v.ended || need?.why ? null
+      : <p className="app-t-small mt-3" data-testid="build">
       {v.gate.ok ? t("build.ready") : t(`build.${v.gate.code === "unpaid"
         ? "unpaid" : "waiting"}` as never)}</p>}
   </Card>;

@@ -10,6 +10,7 @@ export const state = {
   asks: [] as unknown[],
   docs: false,
   job: {} as Record<string, unknown>,
+  held: {} as Record<string, string>,
 };
 export type Row = { id: string; tier: string; state: string;
   stage: string; job: string | null; service?: string;
@@ -21,7 +22,7 @@ export const row = (id: string, o: Partial<Row> = {}): Row => ({ id,
 
 export function reset() {
   Object.assign(state, { orders: [], steps: {}, ended: {},
-    payable: {}, asks: [], docs: false });
+    payable: {}, asks: [], docs: false, held: {} });
 }
 
 export const nextIntl = () => {
@@ -39,7 +40,8 @@ export const nextIntl = () => {
 export const truthOf = async (_s: unknown, _c: string,
   orders: { id: string; state: string }[]) => new Map(orders.map((o) =>
   [o.id, { payable: state.payable[o.id] ?? false,
-    step: state.steps[o.id] ?? null, ended: state.ended[o.id] }]));
+    step: state.steps[o.id] ?? null, ended: state.ended[o.id],
+    held: state.held[o.id] }]));
 
 export const step = (id: string, href: string | null) =>
   ({ id, line: "step", href });

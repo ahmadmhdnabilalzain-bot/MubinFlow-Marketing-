@@ -132,7 +132,7 @@ vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
 // what each order can do now is its own module's business
 vi.mock("../src/server/data/order-truth", () => ({
   orderServices: async () => [],
-  answersDue: async () => undefined,
+  answersDue: async () => undefined, heldWhy: async () => undefined,
   truthOf: async (_s: unknown, _c: string,
     orders: { id: string; state: string }[]) => new Map(orders.map((o) =>
     [o.id, { payable: o.state !== "paid", step: null }])),
