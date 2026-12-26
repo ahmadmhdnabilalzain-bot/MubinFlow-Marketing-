@@ -9,7 +9,8 @@ import { talkProblems } from '../lib/talks.mjs';
 
 const ROW = { kind: 'sign-off', role: 'managing-director', artifact: 'sop' };
 const road = async () => ({ road: 'another-road', words: 'Cut to one page.' });
-const sop = (o) => run({ artifact: 'sop', secondRead: road, ...o });
+const sop = (o) => run({ artifact: 'sop', secondRead: road, stand: true,
+  ...o });
 
 /** What the talks of a held approval still wait for. With none waiting
  * the hold is the second stop's (4er), which names its own seat. */

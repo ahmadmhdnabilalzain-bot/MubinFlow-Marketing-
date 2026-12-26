@@ -81,13 +81,14 @@ const makerFor = (talks, rework) => {
 const read = (o) => approve({ artifact: 'copy-deliverable', matrix, agents,
   order: 'J1', ...o, talks: onDisk(o.talks ?? []),
   ask: reads(counted(o.ask)),
-  ...makerFor(o.talks ?? [], o.rework),
+  ...(o.stand ? makerFor(o.talks, o.rework)
+    : { rework: counted(o.rework ?? (async () => {})) }),
   secondRead: counted(o.secondRead) });
 
 /** One approval, decided and filed on its order as the command does. */
 export async function run(o) {
   if (o.secondRead) return read(o);
-  const { artifact = 'copy-deliverable', talks = [], ...more } = o;
+  const { artifact = 'copy-deliverable', talks = [], stand, ...more } = o;
   onDisk(talks);
   const file = fileOf(talks);
   const order = { ...JSON.parse(fs.readFileSync(file, 'utf8')), talks };
@@ -95,7 +96,7 @@ export async function run(o) {
   try {
     return await decideOnOrder(order, artifact, { matrix, agents, ...more,
       save, ask: reads(counted(o.ask)),
-      ...(more.work ? { rework: counted(o.rework ?? (async () => {})) }
-        : makerFor(talks, o.rework)) });
+      ...(stand ? makerFor(talks, o.rework)
+        : { rework: counted(o.rework ?? (async () => {})) }) });
   } finally { save(); }
 }
