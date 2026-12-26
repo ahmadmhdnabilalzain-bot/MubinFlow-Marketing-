@@ -34,7 +34,8 @@ import {
   marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
-import { marketingMarkUploads } from "./consent-mark";
+import { marketingFiledBefore, marketingMarkUploads }
+  from "./consent-mark";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
@@ -250,7 +251,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const s = marketingSignIntake(held.record, at);
       if (!s.ok) return marketingRefuse("not-ready", s.problems.join("; "));
       const signed = { ...s.signed,
-        uploads: await marketingMarkUploads(d, s.signed, at) };
+        uploads: await marketingMarkUploads(d, s.signed, at,
+          await marketingFiledBefore(d, held.record)) };
       const f = await d.ports.files.put(client, { purpose: "evidence",
         extension: "json", bytes: new TextEncoder().encode(
           JSON.stringify(signed, null, 2)) });

@@ -105,7 +105,9 @@ export const MarketingIntakeUpload = z.strictObject({
    * the picture is held. */
   use: z.strictObject({ allowed: z.boolean(),
     print: z.string().max(64), consent: z.string().max(60).optional(),
-    why: marketingData(300).optional() }).optional() });
+    why: marketingData(300).optional(),
+    /** Held now, and usable or unmarked before: made work may hold it. */
+    was: z.boolean().optional() }).optional() });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */

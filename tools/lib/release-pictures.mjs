@@ -1,5 +1,7 @@
 // A built site does not leave with a picture that is refused, in doubt or
 // without the door's mark: its files are matched by print and by name.
+// An early help only, on the order's own store: NOT the last word. That
+// is `marketingOrderPicturesShut` at the outward door, on the app's.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';

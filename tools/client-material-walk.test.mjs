@@ -10,6 +10,7 @@ const READS = new RegExp('\\b(signed\\w*|said|chat|intake\\??|st|s|c)'
   + '\\??\\.uploads\\b|[\'"]web-material[\'"]');
 const DOOR = new RegExp('\\b(usableUploads|sentFiles|refusals|'
   + 'marketingUsableMaterial|marketingMarkUploads|marketingLookGate|'
+  + 'marketingUploadsNotRefused|'
   + 'refileIntake)\\b');
 /** The door itself, and what takes material in before any use of it. */
 const TAKES_IN = [/\/services\/consent-[a-z-]+\.ts$/,
@@ -17,8 +18,6 @@ const TAKES_IN = [/\/services\/consent-[a-z-]+\.ts$/,
   /\/services\/intake-(needs|material-door)\.ts$/,
   /\/services\/toolhost-material\.ts$/, /\/ports\/collections\.ts$/,
   /runner\/src\/intake-agents\.ts$/];
-/** Not yet behind the door: to be emptied, never added to. */
-const OPEN = ['packages/host-prod/src/logo-host.ts'];
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name))
@@ -40,7 +39,7 @@ export const bypasses = (name, text) => READS.test(text)
 test('every reader of client material goes through the door', () => {
   const bad = source().map((f) => path.relative(ROOT, f))
     .filter((f) => bypasses(f, fs.readFileSync(path.join(ROOT, f), 'utf8')));
-  assert.deepEqual(bad, OPEN);
+  assert.deepEqual(bad, []);
 });
 
 test('planted: a reader that skips the door is named', () => {

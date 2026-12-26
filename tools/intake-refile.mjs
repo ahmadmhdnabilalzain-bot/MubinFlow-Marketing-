@@ -46,7 +46,8 @@ export async function refileIntake(file, { looker, app, config }) {
         return r.ok ? r.bytes : undefined;
       } },
     { client: order.client, uploads: signed.uploads,
-      materials: signed.materials }, new Date().toISOString());
+      materials: signed.materials }, new Date().toISOString(),
+    signed.uploads);
     fs.writeFileSync(path.resolve(order.intake.file),
       `${JSON.stringify({ ...signed, uploads }, null, 2)}\n`);
     return uploads;

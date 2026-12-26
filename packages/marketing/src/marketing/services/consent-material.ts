@@ -3,8 +3,9 @@
 import type { MarketingWebMaterial } from "@payroll/contract";
 import { marketingClientChats } from "./consent-chats";
 import { marketingMayFrom } from "./consent-door";
-import { marketingConsentSettle } from "./consent-record";
-import type { MarketingStore } from "../ports";
+import { marketingConsentSettle, marketingPrint }
+  from "./consent-record";
+import type { MarketingPorts, MarketingStore } from "../ports";
 
 export type MarketingHeldMaterial =
   { record: MarketingWebMaterial; why: string };
@@ -37,4 +38,29 @@ export async function marketingUsableMaterial(store: MarketingStore,
     else usable.push(record);
   }
   return { usable, held };
+}
+
+/** Of files the client handed over, those nothing refuses: no no and
+ * no taking back of theirs, and no look that found a person in it. */
+export async function marketingUploadsNotRefused<
+  U extends { ref: string; at: string }>(
+  p: { store: MarketingStore; files: MarketingPorts["files"] },
+  client: string, uploads: readonly U[]): Promise<U[]> {
+  const all = await marketingConsentSettle(p.store, client);
+  if (!all) throw new Error("what the client said cannot be read");
+  const chats = await marketingClientChats(p.store, client);
+  const out: U[] = [];
+  for (const u of uploads) {
+    const file = await p.files.read(client, u.ref);
+    if (!file.ok) throw new Error(`upload ${u.ref}: ${file.message}`);
+    const print = marketingPrint(file.bytes);
+    const look = await p.store.get(client, "picture-look", print);
+    const bad = look.ok && (look.record.privateData || look.record.face
+      || look.record.child);
+    const may = marketingMayFrom(all, chats,
+      { kind: "picture", subject: print },
+      { needsYes: false, standing: "uploaded it", since: u.at });
+    if (!bad && may.ok) out.push(u);
+  }
+  return out;
 }
