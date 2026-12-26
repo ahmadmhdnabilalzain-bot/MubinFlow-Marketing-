@@ -15,6 +15,7 @@ import {
 } from "./social-order-ctx";
 import { closeRows } from "./order-held";
 import { endedByStop, heldAnswered, raiseHeld } from "./social-order-held";
+import { waitForYes, yesGiven } from "./social-order-yes";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
@@ -71,6 +72,7 @@ async function takeAct(c: Ctx, a: ClientAct) {
   if (p && a.kind === "approve") {
     p.status = "approved"; p.approvedBy = "client";
     p.approvedAt = c.at;
+    if (p.awaitsYes) await yesGiven(c, p);
   } else if (p && a.kind === "comment" && read?.changesPiece === false) {
     // a question only: answered in words, and no round is used
   } else if (p && a.kind === "comment") {
@@ -133,6 +135,8 @@ async function reviseOne(c: Ctx, p: PieceState) {
   delete p.before;
   Object.assign(p, next, v.piece, { status: "waiting", stage: "final",
     revised: roundsOf(p.revised) + 1 });
+  // the change landed: nothing waits on the one that was ended
+  delete p.awaitsYes;
   keepStory(c.rec, p);
   await show(c, p);
 }
@@ -171,7 +175,10 @@ async function watchSilence(c: Ctx) {
   for (const p of c.rec.pieces) {
     if (p.status !== "waiting" || p.shownAt === undefined) continue;
     // its change was ended: nothing but the client's yes approves it
-    if (p.awaitsYes) continue;
+    if (p.awaitsYes) {
+      await waitForYes(c, p);
+      continue;
+    }
     const month = p.shownAt === at && p.stage === "first";
     const told = await heardAt(c, month ? "month/preview" : shownKey(p));
     if (told === null) {

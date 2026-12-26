@@ -75,8 +75,35 @@ describe("a stop on a held change", () => {
         .toHaveLength(1);
       for (let n = 0; n < 10; n++) { r.hours(24); await r.tick(); }
       expect((await r.state())!.pieces[0]!.status).toBe("waiting");
+      // the usual reminder, then our own: it never just sits
+      expect((await r.msgs()).filter((m) =>
+        m.key.includes("p1/reminder-yes"))).toHaveLength(1);
+      expect(await r.rec.get("senior-queue",
+        "demo-bakery/o1/p1/waits-yes")).toMatchObject({
+        kind: "waits-for-yes", seat: "account-manager", status: "open" });
       act(s, { id: "yes", kind: "approve", piece: "p1" } as never);
       await r.tick();
       expect((await r.state())!.pieces[0]!.status).toBe("approved");
     });
+
+  it("ends the wait for a yes where a later change lands", async () => {
+    const s = stub({}, { count: 1 });
+    const r = rig(s);
+    const a = alarms(r);
+    const real = s.ports.revise;
+    await r.tick();
+    s.ports.revise = async () => ({ held: [row] }) as never;
+    act(s, { kind: "comment", piece: "p1", text: "warmer" } as never);
+    await r.tick();
+    a.said.do = "stop";
+    for (let n = 0; n < 2; n++) { r.hours(1); await r.tick(); }
+    a.said.do = undefined;
+    s.ports.revise = real;
+    act(s, { id: "next", kind: "comment", piece: "p1",
+      text: "cooler" } as never);
+    await r.tick();
+    expect((await r.state())!.pieces[0]!.awaitsYes).toBeUndefined();
+    for (let n = 0; n < 5; n++) { r.hours(24); await r.tick(); }
+    expect((await r.state())!.pieces[0]!.approvedBy).toBe("silence");
+  });
 });

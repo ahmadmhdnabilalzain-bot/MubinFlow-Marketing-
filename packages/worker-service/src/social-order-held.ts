@@ -70,7 +70,8 @@ export async function endChange(c: Ctx, p: PieceState) {
   await tell(c, `${p.id}/not-changed/${p.asked ?? ""}`, "stage",
     socialLine("not-changed"));
   for (const k of Object.keys(p)) delete p[k as keyof PieceState];
-  Object.assign(p, before, { shownAt: c.at, awaitsYes: true });
+  Object.assign(p, before, { shownAt: c.at, awaitsYes: true,
+    reminded: false });
   await save(c);
 }
 

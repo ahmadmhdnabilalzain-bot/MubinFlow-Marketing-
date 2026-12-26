@@ -256,6 +256,7 @@ async function stoppedBeforePass(c: Ctx, p: PieceState,
   }
   await closeRows(c.e, c.client, p.talkHeld, "the piece passed", c.at);
   delete p.talkHeld;
+  if (p.before) delete p.awaitsYes;
   delete p.before;
   return false;
 }
