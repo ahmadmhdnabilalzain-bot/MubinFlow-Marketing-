@@ -1,6 +1,8 @@
 // The designer seat picks the one change that belongs to the name; code
 // performs it; the craft gate and then the judge must pass it. Anything
 // unclear fails: no lettering, no lockup.
+import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 import { FACES, draw, options } from './lettering-draw.mjs';
 import { letteringFaults } from './lettering-craft.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
@@ -133,11 +135,13 @@ async function judged(run, { judge, talks, save, up, made }) {
 /** The faults where a talk on the drawing still misses a confirmation,
  * asked for that alone; the helper files and removes its row in `dir`.
  * A run with no order folder keeps its rows nowhere. */
-async function stillHeld(base, { talks, save, up, job, dir }) {
+async function stillHeld(base, { talks, save, up, job, dir, made }) {
   try {
     await unfinished({ talks, save, order: job, matter: base,
       ...(dir ? { dir } : { on: {} }), channel: 'lettering-judge',
-      rule: up?.rule, have: up?.have });
+      rule: up?.rule, have: up?.have,
+      material: () => made?.get(base)?.made.svg
+        ?? 'No drawing was made in this run.' });
   } catch (e) {
     if (!e.held) throw e;
     return [e.message];
@@ -155,8 +159,9 @@ export async function letterName({ name, face, about, symbol, ask, judge,
   if (!offered.length) {
     return { ok: false, faults: [`no change fits "${name}" in ${face}`] };
   }
+  if (dir) atHome(talks, { file: path.join(dir, 'held.json'), job });
   const kept = () => stillHeld(`lettering/${face}/${name}`,
-    { talks, save, up, job, dir });
+    { talks, save, up, job, dir, made });
   const stuck = await kept();
   if (stuck) return { ok: false, faults: stuck };
   const notes = [];

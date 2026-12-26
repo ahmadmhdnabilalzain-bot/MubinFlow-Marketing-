@@ -38,7 +38,7 @@ import { passedReview, scoreOf, verdictOf } from './make-rules.mjs';
 import {
   brandHeader, CONCEPT_TODO, conceptsOf, makerShared, ownTokens, reviewContext,
   reviewOf, reviewTask,
-} from './make-concept.mjs';
+  SIGNER } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
@@ -61,6 +61,7 @@ import { applyDirections, directionsBlock, independentCheck }
 import { barRecordOf, wired } from './concept-wire-run.mjs';
 import { withNo } from './sector-bar-concept.mjs';
 import { sharedOf } from './make-text.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -164,9 +165,6 @@ async function freshEyes(order, job, body, deps) {
       /: a reader who[\s\S]*?so the /, ': ')).join('|'));
   return faultsOf(r.text);
 }
-
-/** Who signs a website concept, and so reviews it (LEDGER 5de). */
-const SIGNER = 'managing-director';
 
 /** The managing director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:
@@ -296,7 +294,8 @@ async function judge(w, order, base, deps, c) {
   }
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
-  const paid = paidReview(c.dir, ART, c.doc.record);
+  const paid = paidReview(c.dir, ART, c.doc.record, [suiteRecordOf(order),
+    brandHeader(order), reviewContext(order, c.directions)]);
   const held = deps.ask || paid.had ? null : cardHeld(order, base, deps, c);
   if (held) return { kind: 'held', fix: [held], whole: [held] };
   // a review already on file is never written over
@@ -551,7 +550,7 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
   await supersede(w, fileName, order, ART, c.docFile);
   const text = json({ envelope, body });
-  fs.writeFileSync(c.docFile, text);
+  writeAtomic(c.docFile, text);
   // the sign-off is for this text alone, the one the review approved
   rec.docMark = markOf(text);
   order.signed = council.signed;

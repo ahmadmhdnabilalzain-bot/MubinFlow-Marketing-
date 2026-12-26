@@ -11,6 +11,7 @@ import { askedTwice } from './lib/talk-seats.mjs';
 import { askUntil } from './lib/talk-ask.mjs';
 import { settle } from './lib/talks.mjs';
 import { judgeSeats } from './lib/talk-shelf.mjs';
+import { jobTalks } from './lib/had-testkit.mjs';
 
 const OPENER = 'copywriter';
 const ANSWERER = 'web-developer';
@@ -21,8 +22,9 @@ test('a talk run to its ruling asks every seat with the mark', async () => {
     seen.push([name, inTalk()]);
     return typeof answer === 'function' ? answer(...a) : answer;
   };
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: 'mark/1', channel: 'hand-over',
+    material: () => 'The page.',
     opener: OPENER, answerer: ANSWERER, about: 'A doubt.',
     again: say('again', 'An answer.'),
     read: say('read', { settled: false, words: 'Not yet.' }),

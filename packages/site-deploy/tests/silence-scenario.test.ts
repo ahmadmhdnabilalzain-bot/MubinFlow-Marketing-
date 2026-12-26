@@ -1,7 +1,7 @@
 // LIVE SCENARIO of LEDGER 4rm on a fake clock: a paid website order, two
 // rounds used, seven days of silence. One email asks what exactly the
 // issue is and names the support page; running again sends nothing more;
-// the delivery is never marked accepted. The run is written to
+// the delivery is never marked accepted. PROOF=1 files the run in
 // docs/verification/w-s-silence-run.txt.
 import { writeFileSync } from "node:fs";
 import path from "node:path";
@@ -41,7 +41,10 @@ it("4rm: seven days after the last round, one email, once", async () => {
   say(`senior queue: ${q}`);
   expect(mail).toHaveLength(1);
   expect(ap.ok && ap.records).toEqual([]);
-  writeFileSync(path.resolve(import.meta.dirname,
-    "../../../docs/verification/w-s-silence-run.txt"), log.join("\n")
-    + "\n");
+  // the filed run is rewritten only when asked (PROOF=1)
+  if (process.env["PROOF"]) {
+    writeFileSync(path.resolve(import.meta.dirname,
+      "../../../docs/verification/w-s-silence-run.txt"), log.join("\n")
+      + "\n");
+  }
 });

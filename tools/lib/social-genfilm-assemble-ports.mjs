@@ -20,7 +20,7 @@ const root = new URL('../../', import.meta.url).href;
 const ffmpeg = (args) => {
   const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
     { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
+  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
 };
 const esc = (p) => p.replace(/\\/g, '\\\\').replace(/:/g, '\\:')
   .replace(/'/g, "\\'");

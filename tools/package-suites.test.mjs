@@ -15,7 +15,9 @@ const yml = fs.readFileSync('.github/workflows/check.yml', 'utf8');
 const job = yml.split(/^ {2}package-suites:\n/m)[1]
   .split(/^ {2}[\w-]+:\n/m)[0];
 const COUNT = /shard: \[([\d, ]+)\]/.exec(job)[1].split(',').length;
-const LIMIT = Number(/timeout-minutes: (\d+)/.exec(job)[1]);
+const JOB = Number(/^ {4}timeout-minutes: (\d+)$/m.exec(job)[1]);
+// the tests' own limit, on the step that runs them
+const LIMIT = Number(/^ {8}timeout-minutes: (\d+)$/m.exec(job)[1]);
 
 /** pnpm's own word for what the workspace holds. */
 const withTests = () => JSON.parse(execFileSync('pnpm',
@@ -57,7 +59,9 @@ test('planted: a package never measured still lands in a shard', () => {
 test('the job runs every shard it declares; the measured tests of a '
   + 'shard take at most half its limit', () => {
   assert.ok(job.includes(`\${{ matrix.shard }}/${COUNT}`));
-  assert.ok(LIMIT <= 25 && MINUTES < LIMIT);
+  assert.ok(LIMIT <= 22 && MINUTES < LIMIT);
+  // room for a slow setup, seen to take 16 minutes
+  assert.ok(JOB >= LIMIT + 16 && JOB <= 40);
   for (const s of shardsOf(uncovered(), measured(), COUNT)) {
     assert.ok(s.total <= LIMIT * 30, `${s.total} s`);
   }
@@ -81,6 +85,8 @@ test('the browser stands where the suites look for it', () => {
 });
 
 test('the job installs the Python a package test runs', () => {
+  assert.match(job, /case "\$units" in \*marketing-image-score\*\)/);
+  assert.match(job, /steps\.python\.outputs\.needed == 'yes'/);
   assert.ok(job.includes('-r packages/image-score/py/requirements.txt'));
   const python = uncovered().filter((name) => {
     const dir = `packages/${name.replace('@payroll/marketing-', '')}`;
@@ -95,7 +101,7 @@ test('a slow package mirror is tried again, never given more time', () => {
     'utf8');
   assert.match(setup, /for try in 1 2 3; do/);
   assert.match(setup, /timeout 150 apt-get install -y --download-only/);
-  assert.equal(LIMIT, 25);
+  assert.equal(LIMIT, 22);
 });
 
 test('every core suite has a job of its own, and none is left out', () => {

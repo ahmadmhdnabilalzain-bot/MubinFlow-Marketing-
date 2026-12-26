@@ -2840,6 +2840,38 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5ea:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5eb:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5ed:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 5ee:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3199,6 +3231,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/talk-roads.json",
+   "why": "which service each code road of a talk is: a table a test reads"
+  },
+  {
    "match": "org/talk-content.json",
    "why": "what each message between agents must hold: the door reads it"
   },
@@ -3209,6 +3245,14 @@
   {
    "match": "org/talk-channels.json",
    "why": "the list of talk channels between agents: data a gate reads"
+  },
+  {
+   "match": "org/talk-lifts.json",
+   "why": "where a manager's ruling lifts a finding: a test reads it"
+  },
+  {
+   "match": "org/talk-roads.json",
+   "why": "which service's road each talk comes back by: a test reads it"
   },
   {
    "match": "org/talk-content.json",

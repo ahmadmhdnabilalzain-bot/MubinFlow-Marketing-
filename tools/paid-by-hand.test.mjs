@@ -10,6 +10,7 @@ import path from 'node:path';
 import { command } from './lib/paid-answers.mjs';
 import { falAsk } from './social-study-read.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
+import { BY_HAND } from './fixtures/by-hand.mjs';
 
 const dir = tempDir('paid-hand-');
 process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
@@ -25,10 +26,9 @@ const run = (...args) => spawnSync(process.execPath, ['--import', 'tsx',
     PATH: `${path.join(dir, 'bin')}${path.delimiter}${process.env.PATH}`,
     ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', NO_PROXY: '127.0.0.1' } });
 
-for (const args of [['tools/door-ab.mjs', 'run', '--out', dir],
-  ['tools/social-briefing-run.mjs', '--only', 's01'], ['tools/app-art.mjs'],
-  ['tools/card-art.mjs'], ['tools/effects-imagery.mjs'],
-  ['tools/template-art.mjs']]) {
+for (const [tool, ...rest] of Object.values(BY_HAND)) {
+  const args = [tool, ...rest, ...(tool.endsWith('door-ab.mjs')
+    ? ['--out', dir] : [])];
   test(`${args[0]} does not start without --pay`, () => {
     const got = run(...args);
     assert.notEqual(got.status, 0);

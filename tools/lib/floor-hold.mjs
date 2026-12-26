@@ -6,6 +6,8 @@
 // `talk-reopen.mjs`, which puts the ruling to the maker once more.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
+import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
@@ -17,14 +19,20 @@ const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
 /** The held row of the job, filed once a talk. */
 function tell(a, t) {
-  const root = process.env.MF_JOBS_ROOT;
+  const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (!root || !a.job) {
     console.log('  no jobs folder: the held row is not filed');
     return;
   }
   const file = path.join(root, a.job, 'people', 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  // read and written in one turn of the list's lock
+  withFile(file, () => fileRow(file, a, t));
+}
+
+/** The floor's row of talk `t` of `a`, once. */
+function fileRow(file, a, t) {
+  const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
   const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
@@ -32,14 +40,12 @@ function tell(a, t) {
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
-  fs.mkdirSync(path.dirname(file), { recursive: true });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
   const quiet = silentHeld(t)
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
-  fs.writeFileSync(file, `${JSON.stringify([...rows, { ...row,
-    verdict: path.resolve(a.out), ...(quiet && { clock: true }) }],
-  null, 1)}\n`);
+  writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
+    ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
 
@@ -49,7 +55,7 @@ export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return tell(a, t);
   // no longer held, so its row goes; a stopped ruling keeps it
-  const root = process.env.MF_JOBS_ROOT;
+  const root = a.root ?? process.env.MF_JOBS_ROOT;
   if (t.stopped === undefined && root && a.job) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }

@@ -3,6 +3,7 @@
 // (LEDGER 4ld, 4yg). A missing, held or changes-asked review signs
 // nothing (4ua), nor does a concept changed since its review: the order
 // waits and says why.
+import { signedNow } from './hand-over-round.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
@@ -11,6 +12,7 @@ import { markOf } from './make-util.mjs';
 import { passedReview, scoreOf, verdictOf }
   from './make-rules.mjs';
 import { directorSignOff } from './visual-flow-records.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const ART = 'website-concept';
 const fail = (code, message) => ({ ok: false, code, message });
@@ -18,13 +20,13 @@ const textOf = (f) => (f && fs.existsSync(f)
   ? fs.readFileSync(f, 'utf8') : '');
 
 /** The concept's make record still waiting for its signature, or null. */
-export const unsigned = (order) => ((order.signed ?? []).includes(ART)
-  ? null : (order.records ?? []).find((r) => r.artifact === ART
+export const unsigned = (order) => (signedNow(order, ART)
+  ? null : (order.records ?? []).findLast((r) => r.artifact === ART
     && r.kind === 'make') ?? null);
 
 export async function signConcept({ file, flow }) {
   const order = readOrder(file);
-  if ((order.signed ?? []).includes(ART)) return { ok: true };
+  if (signedNow(order, ART)) return { ok: true };
   const made = unsigned(order);
   const review = textOf(made?.reviewFile);
   const said = review.split('\n---\n\nFiles sent')[0].trim();
@@ -41,9 +43,9 @@ export async function signConcept({ file, flow }) {
   }
   const { version } = JSON.parse(text).envelope;
   const recFile = path.join(docsDir(file), `${ART}-sign-off.json`);
-  fs.writeFileSync(recFile, JSON.stringify(directorSignOff(order, made, {
+  writeAtomic(recFile, JSON.stringify(directorSignOff(order, made, {
     version, model: /^Model: (\S+)\s*$/m.exec(review)?.[1] }), null, 2));
   const why = await refusedBy(flow, ['step', file, recFile, '--doc', doc]);
-  if ((readOrder(file).signed ?? []).includes(ART)) return { ok: true };
+  if (signedNow(readOrder(file), ART)) return { ok: true };
   return unsignedResult(ART, why);
 }

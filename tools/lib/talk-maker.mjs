@@ -3,7 +3,7 @@
 // is about, changed; for a pure question, words the talk never held. Only
 // the one who asked passes either (LEDGER 5dp).
 import { askerCheck, TalkHeld } from './talk-seat.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { changed, markOf } from './really-changed.mjs';
 import { HAVE_ASK, haveOf, LATER, talkProblems, unsettled }
   from './talks.mjs';
@@ -50,10 +50,12 @@ export function newWords({ first, ask, check, save, work }) {
   const answer = async (order, t) => {
     const h = haveOf(await ask(`${RULED}\nThe ruling: ${order}\n${HAVE_ASK}`,
       t));
+    // unreadable or empty is no answer; a readable no is one
+    if (h.unread || !h.words) throw new Error(`${t.to} gave no answer`);
     if (!h.confirmed) {
-      throw new Error(`${t.to} does not confirm: ${h.words}`);
+      throw new Refused(`${t.to} does not confirm: ${h.words}`);
     }
-    return h.words || undefined;
+    return h.words;
   };
   if (work) return realWork(work, answer, check, save);
   let made = null;
@@ -88,14 +90,14 @@ async function ruledMark(t, work) {
 /** An act met only by a real change the one who asked then takes.
  * `work()`: the file or record the talk is about; `make(order, t)`: the
  * maker's turn, giving its words or LATER; `check(task, t)`: the asker. */
-export function realWork(work, make, check, save, by) {
+export function realWork(work, make, check, save, by, taken) {
   let passed = 0;
   return onNewWork(() => passed, async (order, t) => {
     const ruled = await ruledMark(t, work);
     const words = await make(order, t);
     if (words === LATER) return LATER;
     if (await short(work) === ruled) return undefined;
-    const yes = await askerCheck(t, (task) => check(task, t),
+    const yes = taken?.(t) || await askerCheck(t, (task) => check(task, t),
       { work: await work() }, save, by);
     if (yes) passed += 1;
     return yes ? words : undefined;

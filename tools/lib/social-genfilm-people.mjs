@@ -82,11 +82,11 @@ export async function shotsLookMade(made, d, keep) {
     const v = had ?? await d.looksReal(s.file, s.seconds);
     // a no with its reason is on file; a yes is kept by `judged`
     if (!had && !v.believed && v.change) d.refusals?.saw(s.file, s.seconds, v);
-    const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
+    const ruled = await d.talk?.heard({ key: s.talk, verdict: v,
       bytes: fs.readFileSync(s.file), carried: s.carried });
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
-    no.push(...also.map((x) => ({ id: x.id, scene: x.scene,
+    no.push(...also.map((x) => ({ id: x.id, scene: x.scene, talk: x.talk,
       why: v.change ?? '' })));
     why.push(`shot ${s.id} looks made: ${v.change ?? ''}${
       ruled ? `; ruled: ${ruled}` : ''}`);
@@ -96,8 +96,8 @@ export async function shotsLookMade(made, d, keep) {
   d.refusals?.judged({ ok, no: kept });
   // a shot with an open talk holds the film, whatever else passed
   // a shot left out still holds the film while its own talk is open
-  if (!why.length) return (d.talk?.problems(made
-    .map((s) => `film ${s.id}`)) ?? []).join('; ');
+  if (!why.length) return (d.talk?.problems(made.map((s) => s.talk)) ?? [])
+    .join('; ');
   const text = why.join('; ');
   return keep ? { text, no } : `${text} (LEDGER 4zj), so the film is not `
     + 'shown';

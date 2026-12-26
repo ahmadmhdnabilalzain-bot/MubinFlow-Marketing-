@@ -8,7 +8,7 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
 import fs from 'node:fs';
-import { due, entryOf, nextAt, onFile, save } from './paid-record.mjs';
+import { due, entryOf, nextAt, onFile, save } from './paid-answer-record.mjs';
 
 /** Files the row for `entry`, once; `next` is when it is asked again. */
 export function fileRow(dir, c, entry, next) {

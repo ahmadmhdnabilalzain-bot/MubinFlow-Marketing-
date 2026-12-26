@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { askSenior } from './lib/second-read.mjs';
 import { writeCap } from './lib/usage.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
 
@@ -64,8 +65,21 @@ test('an answer the read cannot take is asked again', () => {
   assert.equal(run('Another case.'), 1);
 });
 
-test('the second read says who reads its answer', () => {
-  const src = fs.readFileSync(path.join(root, 'tools/lib/second-read.mjs'),
-    'utf8');
-  assert.match(src, /'--read',\s+'second-read'/);
+test('the second read says who reads its answer', async () => {
+  // a stand-in seat tool keeps what it was started with and answers
+  const at = path.join(dir, 'stub');
+  fs.mkdirSync(path.join(at, 'tools'), { recursive: true });
+  fs.writeFileSync(path.join(at, 'tools', 'claude-seat.mjs'), `
+import fs from 'node:fs';
+const a = process.argv.slice(2);
+fs.writeFileSync('argv.json', JSON.stringify(a));
+fs.writeFileSync(a[a.indexOf('--out') + 1],
+  '{"road":"another-road","words":"Mend it."}');
+`);
+  const got = await askSenior({ root: at, seat: 'creative-director',
+    job: SEAT.job, artifact: 'brief', task: 'A third case.' });
+  assert.equal(got.road, 'another-road');
+  const argv = JSON.parse(fs.readFileSync(path.join(at, 'argv.json'),
+    'utf8'));
+  assert.equal(argv[argv.indexOf('--read') + 1], 'second-read');
 });

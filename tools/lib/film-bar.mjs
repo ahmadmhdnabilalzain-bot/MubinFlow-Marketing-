@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { printOf } from './ask-print.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { barTalk } from './film-bar-talk.mjs';
+import { atHome } from './talk-home.mjs';
 
 export const BAR_FILE = fileURLToPath(new URL('../../org/film-bar.json',
   import.meta.url));
@@ -68,6 +69,8 @@ export async function comparedWithBar({ out, id, dir, d, job, shots = [],
   const record = { ledger: '5ar', film, asked,
     fromFilms: bar.fromFilms, aspects: got.aspects, talks: was.talks ?? [],
     recut: was.recut ?? {} };
+  // the talk names its job, for the row a held one files
+  atHome(record.talks, { dir, job });
   const save = () => keepJson(path.join(dir, name), record);
   save();
   const fault = () => barFault(record, out, bar);

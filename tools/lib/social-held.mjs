@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileHeldIn } from './held-file.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
+import { afterRelease } from './held-join.mjs';
 import { releaseFile, releaseRow } from './talk-release.mjs';
 
 const orderFile = (dir) => path.join(dir, 'order.json');
@@ -44,7 +45,7 @@ export async function releasePiece(dir, job, said) {
   }
   releaseFile(pieceFile(dir, piece), said.words, said.by, talk.join('/'),
     [], said.clock);
-  changeRows(orderFile(dir), job, said.matter, () => null);
+  changeRows(orderFile(dir), job, said.matter, afterRelease);
 }
 
 /** The make step: a held talk anywhere in the order's folder has its row

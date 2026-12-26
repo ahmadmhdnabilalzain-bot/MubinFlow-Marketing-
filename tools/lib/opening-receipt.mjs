@@ -10,7 +10,9 @@ import { orderContext } from './order-context.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
 import { cleared } from './talk-maker.mjs';
-import { rework } from './talk-rework.mjs';
+import { openingRow, openingRowsOff } from './opening-row.mjs';
+import { atHome } from './talk-home.mjs';
+import { latest, rework } from './talk-rework.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
@@ -53,7 +55,13 @@ function seats(ctx, deps, actions, spent) {
   };
 }
 
-/** { note, costUsd } once the builder's talk is confirmed, else a
+/** What the builder is handed: the concept and its notes, or, where the
+ * director has written them again, that record alone (LEDGER 5dp). */
+export const handed = (concept, notes, got) => (got.record === undefined
+  ? { concept, notes: notes + got.note }
+  : { concept: got.record, notes: '' });
+
+/** { note, costUsd, record } once the builder's talk is confirmed, else a
  * { refusal }. One talk per material: a confirmed one is not bought
  * again. */
 export async function openingReceipt(ctx, deps, { actions, material }) {
@@ -62,8 +70,10 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
   const hash = crypto.createHash('sha256').update(material).digest('hex');
   const prefix = `${ctx.jobNumber}/website-build/opening/${
     hash.slice(0, 12)}`;
-  const { talks, save } = fileTalks(path.join(dirOf(ctx.file), 'docs',
-    'website-build-talks.json'));
+  const filed = path.join(dirOf(ctx.file), 'docs',
+    'website-build-talks.json');
+  const { talks, save } = fileTalks(filed);
+  atHome(talks, { file: filed, job: ctx.jobNumber });
   let talk = talks.findLast((t) => t.id.startsWith(`${prefix}#`));
   const answer = (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
     data('the question', question)}\n\n${data('the material', material)}`);
@@ -73,8 +83,7 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
       talk = await settle(talks, { id,
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
         about: 'The builder was handed the study material.',
-        event: 'opener', answer: material, save,
-        material: () => material,
+        event: 'opener', answer: material, material: () => material, save,
         read: async (t) => verdictOf(await say(BUILDER, 'read',
           `${RECEIPT}\n\n${data('the material', material)}${added(t)}`)),
         again: answer,
@@ -84,9 +93,15 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
         ...bossTalk((role, step, task) => say(role, step, task)) });
     }
     cleared(talk);
+    openingRowsOff(ctx, talks.map((t) => t.id)
+      .filter((id) => id.startsWith(`${prefix}#`)));
   } catch (e) {
+    openingRow(ctx, talks.findLast((t) => t.id.startsWith(`${prefix}#`)),
+      'website-build', talk?.to ?? DIRECTOR, e.message);
     return { refusal: { ok: false, code: 'failed', message: 'website-build: '
       + `the opening talk is not confirmed: ${e.message}` } };
   }
-  return { note: added(talk), costUsd: spent.usd };
+  const now = latest(talk, material);
+  return now === material ? { note: added(talk), costUsd: spent.usd }
+    : { note: '', costUsd: spent.usd, record: now };
 }

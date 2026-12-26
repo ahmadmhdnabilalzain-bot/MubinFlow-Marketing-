@@ -5,6 +5,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { BY_HAND as HAND } from './fixtures/by-hand.mjs';
+import { claudeAsk } from './lib/claude-ask.mjs';
+import { command } from './lib/paid-answers.mjs';
+import { writeCap, withUsage } from './lib/usage.mjs';
+import { tempDir } from './lib/cards-test-kit.mjs';
 
 const SENDS = new RegExp('(?<![.\\w])(spawnClaude|gatedFetch|gatedHttp|'
   + 'geminiFetch)\\(|\\brunFalOp\\b|=\\s*gatedFetch\\b|'
@@ -101,46 +106,63 @@ const sends = (name) => source(name).split('\n')
     ? [all.slice(i, i + 3).join('\n')] : []));
 
 test('local: every address asked is this machine', () => {
-  for (const name of of('local')) {
-    for (const call of sends(name)) {
-      assert.match(call, /http:\/\/127\.0\.0\.1:/, `${name}: ${call}`);
-    }
-  }
+  const named = of('local');
+  assert.equal(named.length, 5);
+  const bad = named.flatMap((name) => {
+    const calls = sends(name);
+    if (!calls.length) return [`${name}: no call seen`];
+    return calls.filter((c) => !/http:\/\/127\.0\.0\.1:/.test(c))
+      .map((c) => `${name}: ${c}`);
+  });
+  assert.deepEqual(bad, []);
 });
 
 /** The only calls of a reader that are not a plain GET: a free query. */
 const FREE_POSTS = { 'usage-report.mjs': 'query: "{ myself { clientBalance' };
 
+/** What is wrong with a reader's calls, if anything. */
+function notReading(name) {
+  const text = source(name);
+  const posts = text.match(/method:\s*['"](?!GET)\w+['"]/g) ?? [];
+  const free = FREE_POSTS[name];
+  if (posts.length !== (free ? 1 : 0)) return [`${name}: ${posts}`];
+  return free && (!text.includes(free) || text.includes('mutation'))
+    ? [`${name}: not the free call`] : [];
+}
+
 test('reads: a GET, or a listed free call', () => {
-  for (const name of of('reads')) {
-    const posts = source(name).match(/method:\s*['"](?!GET)\w+['"]/g) ?? [];
-    assert.equal(posts.length, FREE_POSTS[name] ? 1 : 0, name);
-    if (FREE_POSTS[name]) {
-      assert.ok(source(name).includes(FREE_POSTS[name]), name);
-      assert.ok(!source(name).includes('mutation'), name);
-    }
-  }
+  const named = of('reads');
+  assert.equal(named.length, 6);
+  assert.deepEqual(named.flatMap(notReading), []);
 });
 
-/** Each by-hand sender and the tool that refuses without --pay
- * (paid-by-hand.test.mjs runs the refusal). */
-const HAND_TOOL = { 'lib/door-ab-run.mjs': 'door-ab.mjs',
-  'social-briefing-ask.mjs': 'social-briefing-run.mjs',
-  'app-art.mjs': 'app-art.mjs', 'card-art.mjs': 'card-art.mjs',
-  'effects-imagery.mjs': 'effects-imagery.mjs',
-  'template-art.mjs': 'template-art.mjs' };
-
-test('by hand: its tool refuses without --pay', () => {
-  assert.deepEqual(of('by hand'), Object.keys(HAND_TOOL));
-  for (const tool of Object.values(HAND_TOOL)) {
-    assert.match(source(tool), /!a\.pay|includes\('--pay'\)/, tool);
-  }
+// the refusal of each is run by paid-by-hand.test.mjs, from the same list
+test('by hand: every sender of the kind has a command that refuses', () => {
+  assert.deepEqual(of('by hand'), Object.keys(HAND));
 });
 
-test('the model door hands every answer it buys to the store', () => {
-  const door = code(fs.readFileSync(path.join(import.meta.dirname, 'lib',
-    'claude-ask.mjs'), 'utf8'));
-  assert.match(door, /await answered\(/);
+test('the model door hands every answer it buys to the store', async () => {
+  const dir = tempDir('paid-door-');
+  const calls = path.join(dir, 'calls');
+  fs.mkdirSync(path.join(dir, 'bin'));
+  fs.writeFileSync(path.join(dir, 'bin', 'claude'), `#!/bin/sh
+cat >/dev/null
+printf x >> ${calls}
+echo '{"type":"result","result":"a name","total_cost_usd":0.01,'\\
+'"session_id":"s","modelUsage":{"claude-sonnet-5-6":{}},"usage":{}}'
+`, { mode: 0o755 });
+  process.env.PATH = `${path.join(dir, 'bin')}${path.delimiter}${
+    process.env.PATH}`;
+  process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
+  process.env.MF_WARM_FILE = path.join(dir, 'warm.json');
+  writeCap(path.join(dir, 'jobs', 'internal', 'INT-door'), 10);
+  const ask = () => command(() => withUsage({ job: 'INT-door', step: 's',
+    role: 'logo-designer', service: 'logo-and-identity' }, () => claudeAsk({
+    model: 'claude-sonnet-5-6', system: 'You answer.', work: 'draft',
+    task: 'Name one bakery.', read: (text) => text })));
+  await ask();
+  await ask();
+  assert.equal(fs.readFileSync(calls, 'utf8'), 'x');
 });
 
 /** The hand tools that send by themselves, and all that may import them. */

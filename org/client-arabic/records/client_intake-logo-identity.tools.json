@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:intake-logo-identity",
  "textHash": [
-  "b68942aceeddeddc592ff1d167cbd423bceea30e6e40ba2faf64",
-  "ea70f0073af3"
+  "3e4ae012a1fb4ecb76e89d8821d9863560094b43bf493990c754",
+  "1b2ac9716485"
  ],
  "lines": [
   {
@@ -216,20 +216,6 @@
    "en": "Local details"
   },
   {
-   "id": "client.intake-logo-identity.q.licence",
-   "ar": [
-    "هل يطابق الاسم في رخصتك التجارية الاسم الذي ذكرته، ",
-    "وهل تحققت من إمكانية تسجيله علامة تجارية؟ لا نقدّم ",
-    "استشارة قانونية ولا ندّعي أن العلامة قابلة للتسجيل."
-   ],
-   "en": [
-    "Does the name on your trade licence match the name ",
-    "you gave, and have you checked it can be registered ",
-    "as a mark? We do not give legal advice and never ",
-    "claim a mark is registrable."
-   ]
-  },
-  {
    "id": "client.intake-logo-identity.dir.refined-wordmark",
    "ar": [
     "علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية ",
@@ -338,5 +324,16 @@
    "fix": "نصيه",
    "clearedBecause": "correct; the lexicon spells ة as ه"
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "b68942aceeddeddc592ff1d167cbd423bceea30e6e40ba2faf64",
+   "ea70f0073af3"
+  ],
+  "rows": [
+   {
+    "mark": "0d3755129ebf3856"
+   }
+  ]
+ }
 }

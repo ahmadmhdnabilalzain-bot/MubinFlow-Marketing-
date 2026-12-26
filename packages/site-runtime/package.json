@@ -10,7 +10,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "test": "vitest run --passWithNoTests",
+    "test": "node ../../tools/test-alone.mjs",
     "build:demo": "tsx scripts/build-demo.ts",
     "build:shaders": "tsx scripts/build-shader-demo.ts"
   },

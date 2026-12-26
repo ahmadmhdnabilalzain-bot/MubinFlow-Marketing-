@@ -34,6 +34,7 @@ import * as P from './interaction-plan.mjs';
 import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
   from './interaction-index.mjs';
 import { rowGone } from './held-file.mjs';
+import { atHome } from './talk-home.mjs';
 
 export const PLAN_DOC = path.join('docs', 'interaction-plan.json');
 const SYSTEM = 'You are a senior of a UAE marketing agency planning a '
@@ -288,7 +289,8 @@ export async function interactionStep(ctx, deps = {}) {
   }
   if (!deps.live) return fail('not-connected', 'dry; live is off');
   // a talk a stopped run left is taken up, with its reviews and plan
-  const talks = had?.record?.talks ?? [];
+  const talks = atHome(had?.record?.talks ?? [],
+    { rows: ctx.file, job: ctx.jobNumber });
   const kept = same ? had.record : {};
   // an open talk is carried on with what the reviewer last said
   const open = talkProblems(talks).length > 0;

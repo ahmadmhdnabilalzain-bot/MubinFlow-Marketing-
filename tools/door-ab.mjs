@@ -27,6 +27,7 @@ import { useSpawn } from "./lib/claude-spawn.mjs";
 import { fakeSeat } from "./lib/door-ab-fake.mjs";
 import { openHoldFile } from "./lib/pool-exam-run.mjs";
 import { pathToFileURL } from 'node:url';
+import { writeAtomic } from './lib/atomic-write.mjs';
 
 export const PRIVATE = path.join(REPO, "lab", "private", "door-ab");
 const JUDGE_SYSTEM = "You are a world-class creative director judging two "
@@ -67,11 +68,11 @@ export function prepOrders(briefs, jobs) {
   for (const b of briefs) {
     const d = path.join(jobs, b.order, "docs");
     fs.mkdirSync(d, { recursive: true });
-    fs.writeFileSync(path.join(d, "client-brief.json"), JSON.stringify({
+    writeAtomic(path.join(d, "client-brief.json"), JSON.stringify({
       envelope: { status: "signed-off", signOff: "lab", clientApproval:
         "lab", version: 1, date: "2026-12-20" }, business: b.business,
       audience: b.audience, goal: b.goal, service: b.service }));
-    fs.writeFileSync(path.join(jobs, b.order, "order.json"), "{}");
+    writeAtomic(path.join(jobs, b.order, "order.json"), "{}");
   }
 }
 

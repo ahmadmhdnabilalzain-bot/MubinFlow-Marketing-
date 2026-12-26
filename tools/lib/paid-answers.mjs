@@ -23,7 +23,7 @@ import path from 'node:path';
 import { printOf } from './ask-print.mjs';
 import { diedAsking, fileRow, later, refuse, released, rowOff, sentMark }
   from './paid-row.mjs';
-import { due, entryOf, nextAt, onFile, save } from './paid-record.mjs';
+import { due, entryOf, nextAt, onFile, save } from './paid-answer-record.mjs';
 import { alone } from './paid-lock.mjs';
 import { heldScope, inTalk, mayKeep, sawHeld, talkTurn }
   from './paid-held.mjs';
@@ -198,19 +198,21 @@ function bought(s, entry, got, keep) {
 }
 
 /** The ask goes out, counted before it does; whatever comes back that
- * cannot be filed counts as an answer that cannot be read. */
+ * cannot be filed counts as an answer that cannot be read. A talk's own
+ * question is counted by its talk, never here. */
 async function asked(s, dir, print, pay, how, question, task) {
   const { file, use } = slot(s, dir, print);
   const entry = sentMark(file, s.run, dir, how.c);
   let got;
   try { got = await pay(); } catch (e) {
     // a held run sent nothing
-    if (e.held) entry.undo();
+    if (e.held || question) entry.undo();
     else refuse(entry);
     throw e;
   }
   if (!how.good(got)) {
-    refuse(entry);
+    if (question) entry.undo();
+    else refuse(entry);
     return plain(got);
   }
   // a talk's question its talk does not keep: the talk counts it

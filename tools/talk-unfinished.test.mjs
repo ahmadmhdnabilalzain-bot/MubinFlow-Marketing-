@@ -1,5 +1,6 @@
 // The talk on file is finished before anything is redone: only the missing
 // confirmation is asked, bounded over all runs, and a held one holds.
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,11 +19,12 @@ const silent = async () => ({ words: '' });
 
 /** A talk ruled on and never confirmed, as an earlier run left it. */
 async function left({ stands = true, have = silent, spent = true } = {}) {
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: 'copy-review:p1', channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent,
     read: async () => LATER, again: async () => LATER,
+    material: () => 'the page',
     rule: rule(stands), have, act: async () => LATER });
   return talks;
 }
@@ -37,6 +39,7 @@ function run(talks, have = silent, stands = true,
   const done = unfinished({ talks, channel: 'copy-review', order: 'J1',
     matter: 'p1', of: (t) => t.id.endsWith(':p1'), on: order,
     at: atMinute(minute),
+    material: () => 'the page',
     rule: async (t) => { asked.push('rule'); return rule(stands)(t); },
     have: async (who) => { asked.push(who); return have(); } });
   return { done, asked, order,
@@ -46,7 +49,7 @@ function run(talks, have = silent, stands = true,
 test('no talk, or a round still open: none, and nothing is asked',
   async () => {
     assert.equal(await run([]).done, 'none');
-    const talks = [];
+    const talks = jobTalks();
     await settle(talks, { id: 'copy-review:p1', channel: 'copy-review',
       opener: 'creative-director', answerer: 'copywriter',
       about: 'the heading', answer: 'the page',
@@ -105,7 +108,9 @@ test('released through the alarm with a side still silent: held again, one '
   fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks }));
   const rows = () => openRows(file, 'J1').map((x) => x.matter);
   const go = (minute, have) => unfinished({ talks, save, order: 'J1', file,
-    matter: 'p1', at: atMinute(minute), rule: rule(true), have });
+    matter: 'p1', at: atMinute(minute),
+    material: () => 'the page',
+    rule: rule(true), have });
   const release = async () => {
     await releaseRow(file, 'J1', { matter: 'copy-review:p1',
       words: 'Ask again.', by: 'owner' }, {});
@@ -133,7 +138,7 @@ test('a ruling against the work, confirmed, is left for the maker: closed',
 
 test('unruled work the asker never confirmed: only its yes is asked, from '
   + 'the shelf, and the talk is filed back', async () => {
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: 'gate:p1', channel: 'gate',
     opener: 'creative-director', answerer: 'copywriter', about: 'x',
     answer: 'y', read: async () => LATER, again: async () => LATER });
@@ -161,7 +166,7 @@ test('a ruled work whose tries are used is held with nothing asked',
 
 test('an asker silent on unruled work: held with a row, asked again in time',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await settle(talks, { id: 'gate:p1', channel: 'gate',
       opener: 'creative-director', answerer: 'copywriter', about: 'x',
       answer: 'y', read: async () => LATER, again: async () => LATER });
@@ -189,6 +194,7 @@ test('a caller whose save reads the talks again: no crash, held or closed',
       ...JSON.parse(JSON.stringify(talks)));
     const go = (minute, have) => unfinished({ talks, save, order: 'J1',
       matter: 'p1', of: () => true, on: {}, at: atMinute(minute),
+      material: () => 'the page',
       rule: rule(true), have });
     await assert.rejects(go(11, silent), { name: 'TalkHeld' });
     assert.equal(await go(90, async () => YES), 'closed');
@@ -208,7 +214,9 @@ test('two released talks, a side still silent, a save that reads again: '
     ...JSON.parse(JSON.stringify(talks)));
   const order = {};
   await assert.rejects(unfinished({ talks, save, order: 'J1', matter: 'p1',
-    of: () => true, on: order, at: atMinute(1), rule: rule(true),
+    of: () => true, on: order, at: atMinute(1),
+    material: () => 'the page',
+    rule: rule(true),
     have: silent }), { name: 'TalkHeld' });
   assert.equal(order.approvals.length, 2);
 });
@@ -222,7 +230,9 @@ test('a run that died while asking again: the row is still releasable',
       ...JSON.parse(fs.readFileSync(file, 'utf8')), talks }));
     fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks }));
     const go = (minute, have) => unfinished({ talks, save, order: 'J1',
-      file, matter: 'p1', at: atMinute(minute), rule: rule(true), have });
+      file, matter: 'p1', at: atMinute(minute),
+      material: () => 'the page',
+      rule: rule(true), have });
     await assert.rejects(go(0, silent), { name: 'TalkHeld' });
     const dies = async () => { throw new Error('the run dies'); };
     await assert.rejects(go(11, dies), /the run dies/);
@@ -235,4 +245,19 @@ test('a run that died while asking again: the row is still releasable',
       ...JSON.parse(fs.readFileSync(file, 'utf8')).talks);
     assert.equal(await go(12, async () => YES), 'closed');
     assert.deepEqual(openRows(file, 'J1'), []);
+  });
+
+test('a door that gives no material resumes with the work filed on the talk',
+  async () => {
+    const talks = await left({ have: silent });
+    const [t] = talks;
+    t.turns = t.turns.filter((x) => x.kind !== 'ruling');
+    delete t.answer;
+    t.state = 'open';
+    const seen = [];
+    await unfinished({ talks, channel: 'copy-review', order: 'J1',
+      matter: 'p1', of: () => true, on: {}, at: atMinute(11), have: silent,
+      rule: async (x) => { seen.push(x); return rule(true)(); } })
+      .catch((e) => { if (e.name !== 'TalkHeld') throw e; });
+    assert.equal(seen.length, 1, 'the manager was asked');
   });

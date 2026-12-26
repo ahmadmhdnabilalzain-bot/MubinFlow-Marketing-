@@ -5,7 +5,7 @@
 // page shows what was done; a matter a person has taken is left to them. Where
 // the seat whose matter it is did not decide it, that seat confirms the
 // decision before the talk ends (team-talk.ts).
-import { holdMessage, sendConfirmed, waitingMessage, withdrawMessage }
+import { actConfirmed, holdAct, waitingMessage, withdrawMessage }
   from "./team-tell";
 import type { MarketingStore } from "@payroll/marketing/marketing";
 import {
@@ -78,22 +78,15 @@ async function decide(ask: Seat, m: QueueSource, acts: string[]) {
   return null;
 }
 
-/** `tied` is the seat whose decision a talk must confirm, or null where
- * the matter has no talk. */
-export async function carryOut(d: DecideDeps, key: string, m: QueueSource,
-  c: Choice, tied: string | null): Promise<string> {
-  if (tied !== null && c.act !== "tell-client") {
-    await withdrawMessage(d, key, m);
-  }
+/** The act itself. Each is safe to ask twice: a queued message keeps
+ * its key, a launch no longer held is left alone, one mail an id. */
+export async function actNow(d: DecideDeps, key: string, m: QueueSource,
+  c: Choice): Promise<string> {
   if (c.act === "retry") {
     return d.retry(m.client, m.order!) ? "the launch is tried again"
       : "no launch is held: nothing to try again";
   }
   if (c.act === "tell-client") {
-    if (tied !== null) {
-      await holdMessage(d, key, m, tied, c);
-      return "the client is told once this is confirmed";
-    }
     await queueClientMessage({ host: d.host, records: d.records }, {
       client: m.client, key: `team/${key}/${m.at}`, kind: "delay",
       at: d.at, en: c.en!, ar: c.ar! });
@@ -104,6 +97,24 @@ export async function carryOut(d: DecideDeps, key: string, m: QueueSource,
     return `raised to the owner (${c.about})`;
   }
   return "left to clear by itself";
+}
+
+const WAITS = {
+  retry: "the launch is tried again once this is confirmed",
+  "tell-client": "the client is told once this is confirmed",
+  owner: "the owner is told once this is confirmed" };
+
+/** `tied` is the seat whose decision a talk must confirm, or null where
+ * the matter has no talk. Nothing is done before that confirmation. */
+export async function carryOut(d: DecideDeps, key: string, m: QueueSource,
+  c: Choice, tied: string | null): Promise<string> {
+  if (tied === null) return actNow(d, key, m, c);
+  if (c.act === "hold") {
+    await withdrawMessage(d, key, m);
+    return "left to clear by itself";
+  }
+  await holdAct(d, key, m, tied, c);
+  return WAITS[c.act];
 }
 
 async function one(d: DecideDeps, key: string, m: QueueSource) {
@@ -160,6 +171,6 @@ export async function decideMatters(d: DecideDeps) {
     }
   }
   await runTeamTalks(d, queue);
-  await sendConfirmed(d);
+  await actConfirmed(d);
   return out;
 }

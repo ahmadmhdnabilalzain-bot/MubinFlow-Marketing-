@@ -5,23 +5,11 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-80 commits touched the pool's map, scope, cards or door in the last day:
-- Floors reports write a removed seat as a code; mend four reds [skip ci]
-- Business kit matrix: K07 is the QR code alone; regenerate [skip ci]
+2 commits touched the pool's map, scope, cards or door in the last day:
+- Leave the talk roads map out of the pool by name; regenerate [skip ci]
 - Join: regenerated [skip ci]
-- Regenerate after the four approved package picks [skip ci]
-- Regenerate after joining logo [skip ci]
-- Regenerate after joining L and the card-page retirement [skip ci]
-- Lot 2 joins: regenerate; p2-reviews helper type mended [skip ci]
-- The vCard teaching goes, stamp words leave alone, launch walk (4wy) [skip
-  ci]
-- Delete nine finished briefs; the count rule reads briefs and ledger [skip
-  ci]
-- Lower the door ceilings and move one listed line [skip ci]
-- Big join: ingest the video playbook under pictures-and-video [skip ci]
-- Lead's rulings: repeats, wrong keys, dropped subjects, floors report
 
-Ingest journal: 6612 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6614 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26.
 
 ## What it includes

@@ -23,7 +23,8 @@ vi.mock("../src/server/seat", () => ({
 // the client's yes and the payment (4kv); each test sets what it needs
 const facts = vi.hoisted(() => ({ approved: true, paid: true }));
 vi.mock("../src/server/host", () => ({
-  kit: async () => ({ ports: { store: {} } }) }));
+  kit: async () => ({ ports: { store: {
+    get: async () => ({ ok: false }) } } }) }));
 vi.mock("../src/server/release-facts", () => ({
   jobFacts: async () => ({ ...facts }) }));
 vi.mock("../src/server/data/mine-concepts", () => ({

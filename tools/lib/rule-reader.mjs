@@ -23,8 +23,8 @@ import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
 import { file, finishTalk, letStand, opening } from "./rule-filed.mjs";
-import { answerRead, carryRead, hearRead, openReads, raiseRead }
-  from "./rule-talks.mjs";
+import { answerRead, carryRead, closeRead, hearRead, openReads, raiseRead,
+  ruledOwed } from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
   from '../../packages/contract/src/marketing-rounds.ts';
 
@@ -119,8 +119,9 @@ const open = (r) => r.findings.length > 0
 /** The drafts this round reads: all but those a waiting ruling settled. */
 const live = (state) => [...state.values()].filter((s) => !s.done);
 
+// a draft under a ruling gets the ruled rework alone, never a plain one
 const toMend = (state) => live(state).filter((s) =>
-  !s.last.setAside && !letStand(s) && open(s.last));
+  !s.last.setAside && !letStand(s) && !ruledOwed(s) && open(s.last));
 
 /** The writer's new draft, with the ruling's own words where one stands. */
 async function mend(o, s, ruling) {
@@ -161,7 +162,8 @@ async function mendOnce(o, ctx, state, list, ruled = []) {
 
 /** The ruled rework of each draft a ruling still waits on. */
 async function carryRuled(o, ctx, state) {
-  for (const s of toMend(state)) {
+  // a draft taken up from file may read clean with its ruling not carried
+  for (const s of live(state)) {
     await carryRead(o, s, (order) => mendOnce(o, ctx, state, [s], [{
       file: "the manager's ruling", line: 1, words: "",
       why: `The manager ruled: ${order}`, fix: order }]),
@@ -182,7 +184,8 @@ const UNREAD = { findings: [], answers: [], setAside: null };
 const recordOf = (ctx, s) => {
   const r = s.last ?? UNREAD;
   const status = r.setAside ? "set-aside"
-    : openReads(s.talks) || (open(r) && !letStand(s)) ? "blocked" : "clear";
+    // a finding is a rule, never a matter of taste: no ruling lifts it
+    : openReads(s.talks) || open(r) ? "blocked" : "clear";
   return { reader: "rule-reader", status, rounds: s.rounds, ...ctx.meta,
     answers: r.answers, findings: r.findings, history: s.history,
     talks: s.talks,
@@ -216,7 +219,10 @@ export async function mendRound(given) {
     for (const s of state.values()) file(given.kept, s);
     await given.save?.();
   } };
-  for (const s of state.values()) await opening(o, s);
+  for (const s of state.values()) {
+    await opening(o, s);
+    s.broughtRuled = ruledOwed(s);
+  }
   const all = () => live(state).map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
   for (const s of toMend(state)) await raiseRead(o, s);
@@ -230,6 +236,7 @@ export async function mendRound(given) {
   for (let n = 0; n < TALK && toMend(state).length; n += 1) {
     await mendOnce(o, ctx, state, toMend(state));
   }
+  for (const s of state.values()) await closeRead(o, s);
   await carryRuled(o, ctx, state);
   for (const s of live(state)) await finishTalk(o, s);
   return new Map([...state].map(([id, s]) => [id,

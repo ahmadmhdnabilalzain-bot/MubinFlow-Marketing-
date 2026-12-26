@@ -7,7 +7,8 @@ import { returnedCopy } from './site-copy-return.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { say } from './site-used.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { laid, onNewWork } from './talk-ruling.mjs';
+import { laid } from './really-changed.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 
@@ -103,6 +104,8 @@ export async function remade({ ctx, due, read, make }) {
     let accepted;
     // a try that fails leaves the talk held, never a loose error
     const talk = await settle(ctx.order.talks, { id, save: ctx.save,
+      // waiting for the next make files no row
+      nextRun: true,
       act: onNewWork(() => accepted ?? before, async (_order, t) => {
         made ??= await make(words);
         now = (await read()).body;
