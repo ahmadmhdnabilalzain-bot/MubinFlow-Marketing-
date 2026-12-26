@@ -3143,6 +3143,32 @@
     "occasions to keep or skip in each following month? With ",
     "no news later we use what is in hand."
    ]
+  },
+  "payment": {
+   "held-changed": [
+    "We have your payment. Your order changed after the payment page ",
+    "opened, so our team is checking it before work starts."
+   ],
+   "held-no-service": [
+    "We have your payment. Your order names no service yet, so no ",
+    "work has started: our team will write to you."
+   ],
+   "held-missing": [
+    "We have your payment. Work starts by itself once we have: ",
+    "{missing}."
+   ],
+   "held-needed": [
+    "We have your payment. Work starts by itself once what your ",
+    "order still needs is in."
+   ],
+   "held-see-order": [
+    "We have your payment. Work starts by itself once your order has ",
+    "what it still needs: see your order."
+   ],
+   "second": [
+    "We received a second payment for this order. Our team will ",
+    "write to you about it."
+   ]
   }
  }
 }
