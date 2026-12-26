@@ -111,6 +111,13 @@
    "platform"
   ]
  },
+ "actions": {
+  "primary": "Book a demo",
+  "secondary": "See the diary"
+ },
+ "rivals": {
+  "file": "{dir}/docs/rivals.json"
+ },
  "screenAssets": [
   {
    "id": "stock-home",

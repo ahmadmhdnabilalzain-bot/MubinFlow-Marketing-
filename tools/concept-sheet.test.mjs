@@ -14,7 +14,8 @@ import {
 } from './lib/concept-sheet.mjs';
 import { slotTable } from './lib/concept-slots.mjs';
 import { stockOf } from './lib/card-effects.mjs';
-import { otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
+import { otherOrder } from './lib/cards-test-kit.mjs';
+import { madeOwnSite } from './lib/made-order.mjs';
 import { amendedWords, briefWords } from './lib/concept-sheet.mjs';
 import { rivalsOf } from './lib/concept-rivals.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
@@ -23,13 +24,13 @@ import { warnOver } from './lib/size-warn.mjs';
 const count = (text, needle) => text.split(needle).length - 1;
 
 test('the own-site sheet is under 8 KB', () => {
-  const s = conceptSheet(ownOrder());
+  const s = conceptSheet(madeOwnSite());
   warnOver('a test sheet', s.bytes, SHEET_MAX_BYTES);
   assert.equal(s.bytes, Buffer.byteLength(s.text));
 });
 
 test('it carries every item of the brief exactly once', () => {
-  const o = ownOrder();
+  const o = madeOwnSite();
   const s = conceptSheet(o).text;
   const items = briefItemsOf(o, suiteRecordOf(o));
   assert.ok(items.length >= 2);
@@ -39,10 +40,20 @@ test('it carries every item of the brief exactly once', () => {
   });
 });
 
+/** The made order whose intake also holds these uploads, by name. */
+const withUploads = (names) => {
+  const o = madeOwnSite();
+  const intake = JSON.parse(fs.readFileSync(o.intake.file, 'utf8'));
+  fs.writeFileSync(o.intake.file, JSON.stringify({ ...intake,
+    uploads: names.map((name) => ({ name, ref: name })) }));
+  return o;
+};
+
 test('every sector pattern and kept colour once, taste and assets in',
   () => {
-    const o = { ...ownOrder(), screenAssets: [{ id: 'm',
-      product: 'MubinFlow - Marketing', file: 'x/marketing-home.png' }] };
+    const o = { ...withUploads(['logo-ink.svg', 'logo-paper.svg',
+      'shop-front.jpg']), screenAssets: [{ id: 'm',
+      product: 'Nakhla - Stock', file: 'x/stock-home.png' }] };
     const s = conceptSheet(o).text;
     for (const n of o.sectorPatterns.names) {
       assert.equal(count(s, `- ${n}:`), 1, n);
@@ -50,21 +61,21 @@ test('every sector pattern and kept colour once, taste and assets in',
     for (const c of o.brand.colours) {
       assert.equal(count(s, `#${c.hex}`), 1, c.hex);
     }
-    assert.match(s, /Real product screens on file \(9\).*marketing home/);
-    assert.match(s, /Brand marks on file: 5/);
-    assert.match(s, /calm modern motion/);
+    assert.match(s, /Real product screens on file \(2\).*stock home/);
+    assert.match(s, /Brand marks on file: 2/);
+    assert.match(s, /Plain and warm, never loud/);
   });
 
 test('no roadmap, no ban named, no amendment note, no web address', () => {
-  const s = conceptSheet(ownOrder()).text;
+  const s = conceptSheet(madeOwnSite()).text;
   assert.doesNotMatch(s, /coming soon|roadmap|\+\s*\d+\s+more/i);
   assert.deepEqual(stockOf(s), []);
   assert.doesNotMatch(s, /Amendment/);
-  assert.doesNotMatch(s, /lusion|obys|\.ae\b/i);
+  assert.doesNotMatch(s, /sandline\.so\/|\.ae\b|\.example\b/i);
 });
 
 test('the limits are printed from the gate list: ten at most', () => {
-  const o = ownOrder();
+  const o = madeOwnSite();
   const lines = limitLines(o, slotTable(o));
   assert.ok(lines.length > 0 && lines.length <= 10);
   assert.equal(lines.length, SHEET_GATES.length);
@@ -83,35 +94,41 @@ test('another order gets its own sheet, with its three products', () => {
   }
   assert.match(s.text, /Colours: #0B2B26, #F2EFE6, #C9B27C/);
   assert.match(s.text, /No product screens on file/);
-  assert.doesNotMatch(s.text, /MubinFlow/);
+  assert.doesNotMatch(s.text, /Nakhla/);
 });
 
-test('Amendment 12 sets the business line; the v8 agency line is gone',
-  () => {
-    const s = conceptSheet(ownOrder()).text;
-    assert.match(s, /all-in-one business solution, built sector by sector/);
-    assert.match(s, /complete system for one sector/);
-    assert.match(s, /\{product:2\} covers everything a company's marketing/);
-    assert.doesNotMatch(s, /approves every piece of work/);
-    assert.doesNotMatch(s, /what was done and its cost/);
-    assert.match(s, /goes to a contact form/);
-    assert.match(s, /every company size/);
-  });
+const change = (name, to) => ({ changes: [{ kind: 'service',
+  action: 'change', name, ...(to ? { to } : {}) }] });
+const DEFINED = 'Nakhla is an all-in-one business solution, built sector '
+  + 'by sector. Nakhla - Stock is a complete system for one sector. '
+  + 'Nakhla - Bookings covers everything a company\'s front desk does.';
+
+test('a later brand definition sets the business line; the brief\'s own '
+  + 'line is gone', () => {
+  const s = conceptSheet({ ...madeOwnSite(), amendments: [
+    change('Nakhla brand definition', DEFINED),
+    change('Actions: every button goes to a contact form'),
+    change('Customers: shops of every company size; x')] }).text;
+  assert.match(s, /all-in-one business solution, built sector by sector/);
+  assert.match(s, /complete system for one sector/);
+  assert.match(s, /\{product:2\} covers everything a company's front desk/);
+  assert.doesNotMatch(s, /sells two systems/);
+  assert.match(s, /goes to a contact form/);
+  assert.match(s, /every company size/);
+});
 
 test('the sheet carries the kept rivals, read and dated, and the craft '
   + 'benchmark under taste, none of them as a rival', () => {
-  const o = ownOrder();
+  const o = madeOwnSite();
   const s = conceptSheet(o).text;
   const r = rivalsOf(o);
-  assert.ok(r.rivals.length >= 1);
+  assert.equal(r.rivals.length, 2);
   assert.ok(s.includes('## Rivals the buyer also sees (read on their '
-    + 'home pages, 2026-12-21)'));
+    + 'home pages, 2026-12-01)'));
   for (const x of r.rivals) assert.equal(count(s, `- ${x.name}:`), 1, x.name);
-  for (const out of ['Odoo', 'Zoho', 'Oracle', 'Applied Systems']) {
-    assert.doesNotMatch(s, new RegExp(out), `${out} is out`);
-  }
+  assert.equal(count(s, '- sandline.so:'), 0, 'a craft mark is no rival');
   assert.match(s, /never name them on the page/);
-  assert.match(s, /Craft benchmark: horizonx\.so/);
+  assert.match(s, /Craft benchmark: sandline\.so/);
   assert.ok(s.indexOf('Craft benchmark') > s.indexOf("client's taste"));
   warnOver('a test sheet', Buffer.byteLength(s), SHEET_MAX_BYTES);
 });
@@ -149,8 +166,9 @@ test('an amendment overrides the brief body, field by field, the later '
 
 test('5bk, 5bi: our own sheet offers no status and tells every product',
   () => {
-    const { text } = conceptSheet(ownOrder());
+    const { text } = conceptSheet({ ...madeOwnSite(), amendments: [
+      change('Nakhla brand definition', DEFINED)] });
     assert.doesNotMatch(text, /\{status:\d\} =|= Live/);
     const about = text.split('## The offer')[0];
-    for (const n of [1, 2, 3]) assert.ok(about.includes(`{product:${n}}`), n);
+    for (const n of [1, 2]) assert.ok(about.includes(`{product:${n}}`), n);
   });

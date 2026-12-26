@@ -76,3 +76,7 @@ export async function fileConcept(file, order) {
     if (!made.ok) throw new Error(JSON.stringify(made));
   } finally { await w.close(); }
 }
+
+/** The made order as an agency's own site: its screens are a family and
+ * it shows no readiness mark. */
+export const madeOwnSite = () => ({ ...madeOrder().order, ownSite: true });

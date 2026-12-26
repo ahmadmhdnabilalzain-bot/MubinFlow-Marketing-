@@ -13,21 +13,22 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export const shortOf = (p) => String(p).replace(/^.*? - /, '').trim();
 const STATUS = { live: 'Live', next: 'Next', coming: 'Coming soon' };
 
-/** The labels of the brief's actions, from the order's own record
- * (`order.actions`), else from the amendments that name one; else the
- * plain "Contact". Never typed by a card. */
+const ACTION_KEYS = ['primary', 'secondary', 'third'];
+
+/** The button words of an order: what its record says a visitor should
+ * do (`order.actions`), else the signed intake's one answer to that
+ * question. As many as are on file. No answer at all is refused: no
+ * button is ever made up. */
 export function actionLabels(order) {
-  if (order?.actions?.primary) return { primary: order.actions.primary,
-    secondary: order.actions.secondary ?? order.actions.primary };
-  const said = list(order?.amendments).map((a) => JSON.stringify(a))
-    .join(' ');
-  const start = /MubinFlow - (\w[\w ]*?) Start opens/.exec(said);
-  const demo = /\(book a demo\)/i.test(said) ? 'Book a demo' : null;
-  const primary = start ? `Start ${start[1]}` : demo ?? 'Contact';
-  // a further product with its own way in (5bi: Projects' walkthrough)
-  const walk = /book a walkthrough/i.test(said);
-  return { primary, secondary: demo ?? primary,
-    ...(walk ? { third: 'Book a walkthrough' } : {}) };
+  const said = order?.actions ?? {};
+  const main = said.primary ?? intakeOf(order).floor?.action?.value;
+  if (!String(main ?? '').trim()) {
+    throw new Error(`no action on file for order ${order?.orderId ?? '?'}: `
+      + 'the intake answer "action" (what a visitor should do) is missing');
+  }
+  const out = { primary: String(main).trim() };
+  for (const k of ACTION_KEYS.slice(1)) if (said[k]) out[k] = said[k];
+  return out;
 }
 
 /** The slot table of an order: products in the brief's order (the only
@@ -36,8 +37,10 @@ export function actionLabels(order) {
 export function slotTable(order) {
   const suite = suiteRecordOf(order);
   const names = briefItemsOf(order, suite).map(String);
-  const mark = (p) => (list(suite?.live).includes(p) ? STATUS.live
-    : list(suite?.next).includes(p) ? STATUS.next : STATUS.coming);
+  // a mark only where the client's brief says so of that product
+  const mark = (p) => Object.keys(STATUS)
+    .filter((k) => list(suite?.[k]).includes(p)).map((k) => STATUS[k])[0]
+    ?? null;
   const raw = JSON.stringify(intakeOf(order));
   const facts = [...new Set([
     ...[...raw.matchAll(/Licen[cs]e No\.?\s*(\d{5,})/gi)].map((m) => m[1]),
@@ -55,7 +58,8 @@ export const slotLines = (t) => [
   ...t.products.map((p, i) => `{product:${i + 1}} = ${p.name}`
     + (p.mark ? `; {status:${i + 1}} = ${p.mark}` : '')),
   `{action:primary} = ${t.actions.primary}`,
-  `{action:secondary} = ${t.actions.secondary}`,
+  ...(t.actions.secondary
+    ? [`{action:secondary} = ${t.actions.secondary}`] : []),
   ...(t.brand ? [`{brand} = ${t.brand}`] : [])];
 
 const FIELDS = ['idea', 'firstScreen', 'headline', 'lead', 'look', 'motion',
@@ -92,7 +96,7 @@ export function slotFaults(card, t) {
   const out = [];
   const typed = [...t.products.flatMap((p) => [p.name, shortOf(p.name)]
     .filter((n) => n.includes(' ') || n === p.name)), t.brand,
-    ...Object.values(t.actions),
+    ...ACTION_KEYS.map((k) => t.actions[k]),
     // with no mark on the order, "live" is an ordinary word (5bk)
     ...(t.products.some((p) => p.mark) ? Object.values(STATUS) : []),
     ...t.facts]

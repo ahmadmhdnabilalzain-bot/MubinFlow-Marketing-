@@ -32,7 +32,7 @@ test('the rules in force and the passages ride; the guides do not', () => {
 
 test('planted: a card that breaks a fact is still dropped', () => {
   const card = { id: 'card-x', idea: 'a', firstScreen: 'b', look: 'c',
-    headline: 'MubinFlow Ltd, licence 12345', lead: 'd', motion: 'e',
+    headline: 'Nakhla Ltd, licence 12345', lead: 'd', motion: 'e',
     suits: 'film', sectorPattern: 'f' };
   const got = gateCards(madeOrder().order, [card]);
   assert.equal(got.kept.length, 0);

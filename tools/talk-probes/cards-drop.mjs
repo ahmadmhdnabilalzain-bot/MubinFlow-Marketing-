@@ -4,7 +4,8 @@ import 'tsx';
 import { counted } from './calls.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { runCards } from '../lib/cards-run.mjs';
-import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
+import { MODELS } from '../lib/cards-test-kit.mjs';
+import { madeOwnSite } from '../lib/made-order.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 
@@ -22,7 +23,7 @@ const reply = (q, { agrees = true, yes = agrees, stands = true }) => {
 };
 
 export async function run({ silent = false, ...say } = {}) {
-  const order = ownOrder();
+  const order = madeOwnSite();
   const stand = standInAsk(order);
   const asked = [];
   const ask = async (q) => {

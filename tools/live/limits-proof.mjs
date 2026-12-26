@@ -46,9 +46,10 @@ async function card() {
   const { conceptSheet } = await t('concept-sheet.mjs');
   const { draftCards, gateCards } = await t('concept-cards.mjs');
   const { standInAsk } = await t('cards-standin.mjs');
-  const { MODELS, ownOrder } = await t('cards-test-kit.mjs');
+  const { MODELS } = await t('cards-test-kit.mjs');
+  const { madeOwnSite } = await t('made-order.mjs');
   const { cardConcept } = await t('concept-expand.mjs');
-  const order = ownOrder();
+  const order = madeOwnSite();
   const seats = await draftCards(order, { ask: standInAsk(order), jobsRoot:
     tmp(), job: 'J1', models: MODELS });
   const before = gateCards(order, seats.cards).kept;

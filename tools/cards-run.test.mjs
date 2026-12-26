@@ -13,7 +13,7 @@ import { MODELS, otherOrder, ROOT } from './lib/cards-test-kit.mjs';
 import { madeOrder } from './lib/made-order.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 
-const ownOrder = () => madeOrder().order;
+const made = () => madeOrder().order;
 const { file: ORDER_FILE } = madeOrder();
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
@@ -23,7 +23,7 @@ const d = (o, ask) => ({ ask: ask ?? standInAsk(o), models: MODELS,
   job: 'J1' });
 
 test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
-  const o = ownOrder();
+  const o = made();
   const r = await runCards(o, d(o));
   assert.equal(r.status, 'ready');
   // one seat loses a card and writes once more (4uc); a typed name is
@@ -41,7 +41,7 @@ test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
 
 test('fewer than five survive: two remakes, then a matter for the team '
   + 'reasons', async () => {
-  const o = ownOrder();
+  const o = made();
   let calls = 0;
   const ask = async (q) => {
     if (/## Your lens/.test(q.task)) {
@@ -65,7 +65,7 @@ test('fewer than five survive: two remakes, then a matter for the team '
 });
 
 test('a writer failing in round one is asked once more with why', async () => {
-  const o = ownOrder();
+  const o = made();
   let first = true;
   const ask = async (q) => {
     if (first && /brand-led/.test(q.task)) {
@@ -89,7 +89,7 @@ test('the same run serves another order', async () => {
 });
 
 test('preflight lists every call and a worst case of three rounds', () => {
-  const p = preflight(ownOrder(), MODELS);
+  const p = preflight(made(), MODELS);
   // the five of the round, then the review (5br, 4ty)
   assert.deepEqual(p.calls.slice(5).map((c) => c.call), [
     'rule read (all cards)', 'rule read (changed)',
@@ -128,7 +128,7 @@ test('the command: preflight, rehearse (filed), and no paid run without '
 
 test('the writer call is filed once, on the kept card, not in its words',
   async () => {
-    const o = ownOrder();
+    const o = made();
     const ask = async (q) => ({ ...await standInAsk(o)(q), callId: 'c-1' });
     const r = await runCards(o, d(o, ask));
     assert.ok(r.kept.every((k) => k.planCallId === 'c-1'));

@@ -7,7 +7,7 @@ import { briefOf, GUIDES, promptFaults, reviewTask, standInWriter, writePrompt,
 
 const card = { id: 'card-p-4', headline: 'Work in one place',
   lead: 'Three systems.' };
-const b = briefOf(card, { products: ['MubinFlow - Projects'], marks: [],
+const b = briefOf(card, { products: ['Nakhla - Bookings'], marks: [],
   actions: ['Book a demo'] }, ['broker-renewals', 'marketing-results']);
 
 /** A writer whose boxes for `bad` are too thin until asked alone. */

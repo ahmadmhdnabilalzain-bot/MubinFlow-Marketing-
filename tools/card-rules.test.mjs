@@ -11,21 +11,22 @@ import { screenIdsOf, unmetScreens } from './lib/card-preview.mjs';
 import { arabicFaults, buildFaults, headlineTwin, moduleFaults,
   reachFaults } from './lib/card-text-rules.mjs';
 import { PASS, rankCards, samePairs } from './lib/concept-select.mjs';
-import { MODELS, otherOrder, ownOrder, tempDir }
-  from './lib/cards-test-kit.mjs';
+import { MODELS, otherOrder, tempDir } from './lib/cards-test-kit.mjs';
+import { madeOwnSite } from './lib/made-order.mjs';
 
 test('a promised real screen is sent, or the card is refused', () => {
-  const said = { firstScreen: 'A tablet with the real content calendar.' };
-  assert.deepEqual(screenIdsOf(said, ownOrder()),
-    ['marketing-content-calendar']);
+  const said = { firstScreen:
+    'A tablet with the real day of bookings screen.' };
+  assert.deepEqual(screenIdsOf(said, madeOwnSite()),
+    ['bookings-day']);
   const none = { firstScreen: 'The real payroll screen on a tablet.' };
-  assert.deepEqual(unmetScreens(none, ownOrder()), ['payroll']);
+  assert.deepEqual(unmetScreens(none, madeOwnSite()), ['payroll']);
 });
 
-test('our screens are known for our own order only', () => {
+test('screens are known from the order\'s own records only', () => {
   const client = { client: 'Bakery', brand: { logo: { file: 'logo.svg' } },
     screenAssets: [{ id: 'product-shot', product: 'Cake', file: 'p.jpg' }] };
-  const said = { firstScreen: 'The broker home beside the product shot.' };
+  const said = { firstScreen: 'The stock home beside the product shot.' };
   assert.deepEqual(screenIdsOf(said, client), ['product-shot']);
   assert.deepEqual(screenIdsOf(said, {}), []);
 });
@@ -95,7 +96,7 @@ test('the phone and the build are said, and Arabic when the site has it',
   () => {
     assert.equal(buildFaults({ carries: 'video' }, 'c').length, 2);
     assert.deepEqual(buildFaults({ phone: 'x', carries: 'film' }, 'c'), []);
-    assert.equal(arabicFaults({}, 'c', ownOrder()).length, 2);
+    assert.equal(arabicFaults({}, 'c', madeOwnSite()).length, 2);
     assert.deepEqual(arabicFaults({}, 'c', otherOrder()), []);
   });
 

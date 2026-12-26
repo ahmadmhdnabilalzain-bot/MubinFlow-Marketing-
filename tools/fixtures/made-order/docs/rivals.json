@@ -1,0 +1,10 @@
+{
+ "readOn": "2026-12-01",
+ "rivals": [
+  { "name": "Tallyhouse", "line": "stock counts for shops" },
+  { "name": "Slotwise", "line": "a booking diary for salons" }
+ ],
+ "craft": [
+  { "name": "sandline.so", "note": "Slow, exact motion." }
+ ]
+}
