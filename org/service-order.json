@@ -6,28 +6,27 @@
   "path": ["logo", "site"],
   "have": {
     "logo": {
-      "gives": "logo-identity",
-      "step": "the logo and business pieces",
+      "ask": "Do you have one? Send it to us in the chat and we go on.",
+      "make": "we design it first",
       "none": ["\\b(no|none|not|without)\\b.*\\blogo\\b",
         "\\b(don't|do not|haven't|have not) (have )?(one|any|a logo|it)",
         "^(no|none|nothing|nope)\\b", "لا يوجد", "ما عند", "ليس لدي",
         "بدون شعار"]
     },
     "site": {
-      "gives": "website",
-      "step": "the website",
+      "ask": "Do you have one? Send us its address in the chat and we go on.",
+      "make": "we build it first",
+      "makeAfterLogo": "we design your logo first and then build your website",
       "none": ["^(no|none|nothing|nope)\\b", "لا يوجد", "ما عند"]
     }
   },
-  "names": {
-    "search-optimisation": "search",
-    "search-keywords": "search",
-    "paid-search": "ads",
-    "paid-social": "ads",
-    "paid": "ads",
-    "organic-social": "social content",
-    "website": "the website",
-    "logo-identity": "the logo and business pieces"
+  "asks": {
+    "website": "Your website needs your logo.",
+    "organic-social": "Your content needs your logo.",
+    "paid-social": "Your ads need your logo.",
+    "paid": "Your ads need your logo.",
+    "search-optimisation": "Your search work needs your website.",
+    "search-keywords": "Your search work needs your website."
   },
   "needs": {
     "website": ["logo"],

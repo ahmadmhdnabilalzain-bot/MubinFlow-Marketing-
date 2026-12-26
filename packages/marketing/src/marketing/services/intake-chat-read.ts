@@ -1,0 +1,65 @@
+// The closing read before payment: each line with what it must hold, the
+// client's own words whole and what was saved, judged whole or not by
+// the reviewer. A line not whole opens again; a line already read whole
+// is not read again until it changes.
+import { createHash } from "node:crypto";
+import type { MarketingIntakeChatState } from "@payroll/contract";
+import { marketingIntakeLine } from "./intake-lines";
+
+type State = MarketingIntakeChatState;
+
+/** One line as the reader gets it. */
+export type MarketingClosingAnswer = { field: string; whole: boolean;
+  missing?: string | undefined };
+export type MarketingClosingLine = { field: string; holds: string;
+  said: string[]; saved: string };
+
+type Held = { value: string; said?: string | undefined };
+const mark = (field: string, at: Held) => `${field}:${createHash("sha256")
+  .update(JSON.stringify([at.value, at.said ?? ""])).digest("hex")}`;
+
+/** The client's messages a line was taken from, in full. */
+const words = (st: State, said: string | undefined) => (said ?? "")
+  .split(",").filter(Boolean).map((n) => st.turns[Number(n)])
+  .filter((t) => t?.from === "client").map((t) => t!.text);
+
+/** The lines still to be read: in hand, and changed since a whole one. */
+export function marketingReadLines(st: State): MarketingClosingLine[] {
+  const whole = new Set(st.review?.whole ?? []);
+  return Object.entries(st.floor).flatMap(([field, at]) => {
+    const q = marketingIntakeLine(st.service, field);
+    if (!q || whole.has(mark(field, at))) return [];
+    return [{ field, holds: `${q.what} In hand: ${q.inHand}`,
+      said: words(st, at.said), saved: at.value }];
+  });
+}
+
+/** The reader's answers laid on the record. Every line sent wants an
+ * answer, and a line that is not whole says what it lacks. */
+export function marketingReadApply(st: State,
+  answers: readonly MarketingClosingAnswer[] = []):
+  { error: string }
+  | { state: State; short: string[]; whole: string[] } {
+  const sent = marketingReadLines(st);
+  const by = new Map(answers.map((a) => [a.field, a]));
+  const bad = sent.filter((l) => {
+    const a = by.get(l.field);
+    return !a || (!a.whole && !a.missing?.trim());
+  }).map((l) => l.field);
+  if (bad.length > 0) {
+    return { error: "the closing read did not answer every line: "
+      + bad.join(", ") };
+  }
+  const floor = { ...st.floor };
+  const whole = Object.entries(st.floor).map(([f, at]) => mark(f, at))
+    .filter((m) => st.review?.whole?.includes(m));
+  const short: string[] = [];
+  for (const l of sent) {
+    const a = by.get(l.field)!;
+    if (a.whole) { whole.push(mark(l.field, floor[l.field]!)); continue; }
+    short.push(`${l.field}: missing ${a.missing!.trim()} (you had saved: ${
+      l.saved})`);
+    delete floor[l.field];
+  }
+  return { state: { ...st, floor }, short, whole };
+}

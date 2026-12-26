@@ -1,6 +1,8 @@
 // The client's message centre on the host: one thread read from the
 // records the flow keeps, the replies the client may make, and the
 // delivered zip. The seat's own client only; the Identity port decides.
+import { marketingBriefHash, marketingBriefShown }
+  from "@payroll/marketing/marketing";
 import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
   from "@payroll/contract";
@@ -35,7 +37,9 @@ export type ReplyTarget = { chat: "intake"; job: null }
   | { chat: "readback"; job: string };
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
-    notice: string | null } | null };
+    notice: string | null;
+    /** The whole brief, shown for the client's one yes. */
+    brief: { text: string; hash: string } | null } | null };
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -141,6 +145,10 @@ async function gather(k: HostKit, seat: Seat, client: string,
     marks: [...m.marks, ...n.marks] };
 }
 
+const shownBrief = (s: Parameters<typeof marketingBriefShown>[0]) =>
+  s.status === "open" && s.ready
+    ? { text: marketingBriefShown(s), hash: marketingBriefHash(s) } : null;
+
 /** The client's thread, newest last, with where a reply may go. */
 export async function threadOf(seat: Seat, client: string,
   service = "website", asidesOf: (talk: string) => Promise<{
@@ -163,7 +171,7 @@ export async function threadOf(seat: Seat, client: string,
       : job ? { chat: "adjust", job } : null;
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
-      notice: g.chat.notice ?? null } : null });
+      notice: g.chat.notice ?? null, brief: shownBrief(g.chat) } : null });
 }
 
 /** The client has opened the thread: its notices and messages are read. */

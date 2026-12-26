@@ -91,6 +91,9 @@ export type HostDeps = {
   /** The one clock of the host, in milliseconds (the machine's if
    * unset): every part takes its time from it and from nothing else. */
   now?: () => number;
+  /** For a test only: the launch lock's file (4cg). The real host gives
+   * none, so it reads `org/gate.json`. */
+  site?: import("./owner-site").OwnerSiteFile;
   /** The ports that read a client's Instagram page and make the
    * report (the host's own reader behind `igStudyPorts`); without
    * them the order's study step ends as "not connected". */
@@ -108,6 +111,8 @@ export type ProdHost = Omit<PgHost, "close"> & {
   site: SiteWiring;
   /** The host's one clock. */
   time: HostClock;
+  /** A test's launch lock; unset on the real host. */
+  launch?: import("./owner-site").OwnerSiteFile;
   /** The sign-up service gives the applier of payment call-backs. */
   useCallback(fn: (body: string, signature: string) =>
     Promise<{ ok: boolean }>): void;
@@ -288,6 +293,7 @@ Promise<ProdHost> {
     openShared: (token: string) => openShared(share, token),
     tries: marketingPgTries(db),
     time: d.time,
+    ...(d.site ? { launch: d.site } : {}),
     ...inner, report: () => parts.report(d.time.iso()),
     setPart: (id: string, state: PartState, note: string) =>
       parts.set(id, state, note), close: async () => {

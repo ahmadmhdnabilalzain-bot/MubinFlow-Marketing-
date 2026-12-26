@@ -34,6 +34,7 @@ export * from "./intake-chat-facts";
 export * from "./intake-chat-fields";
 export * from "./intake-chat-positioning";
 export * from "./intake-chat-profile";
+export * from "./intake-chat-read";
 export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-release";
@@ -244,3 +245,7 @@ export * from "./result-lessons";
 export * from "./result-lessons-guards";
 export * from "./result-lessons-trait";
 export * from "./examples-of";
+export { marketingBriefHash, marketingBriefShown }
+  from "./intake-chat-brief";
+export type { MarketingFormGuide, MarketingFormPort,
+  MarketingOrderForm } from "./intake-chat-order-form";

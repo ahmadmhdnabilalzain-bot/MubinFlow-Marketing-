@@ -61,12 +61,16 @@ export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
     seen.push(i);
     const x = v[Math.min(n++, v.length - 1)]!;
     if (x instanceof Error) throw x;
-    return x;
+    return { lines: (i.lines ?? []).map((l) =>
+      ({ field: l.field, whole: true })), ...x };
   };
   return { reviewer, seen };
 }
 
 export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
+/** A reviewer that says yes and reads every line whole. */
+export const yesReviewer: MarketingIntakeReviewer = (i) =>
+  verdicts(YES).reviewer(i);
 
 export async function chatRig(steps: Script[],
   v: (MarketingIntakeVerdict | Error)[] = [YES],
@@ -75,7 +79,8 @@ export async function chatRig(steps: Script[],
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
-  const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const base = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
     reviewer: rv.reviewer,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
@@ -84,6 +89,25 @@ export async function chatRig(steps: Script[],
   const chat = { ...base,
     reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES} ${STORY}`) };
   return { r, chat, seen: s.seen, reviews: rv.seen };
+}
+
+/** As the real agent does: each example is opened before it is recorded,
+ * and what was seen is told where the page was read (5dv). */
+export function opening(agent: ReturnType<typeof scripted>["agent"]):
+ReturnType<typeof scripted>["agent"] {
+  return async (input) => {
+    const t = await agent(input);
+    if (!t.benchmarks) return t;
+    const benchmarks = [];
+    for (const b of t.benchmarks) {
+      const at = b.url ?? `www.instagram.com/${b.handle!.slice(1)}`;
+      const a = await input.browse?.open(at.includes("://") ? at
+        : `https://${at}`);
+      benchmarks.push(a && !a.text.includes('"refused"')
+        ? { saw: "what the page shows", dislikes: "nothing", ...b } : b);
+    }
+    return { ...t, benchmarks };
+  };
 }
 
 export const LIKES = "I like example.com/cakes.";

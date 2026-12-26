@@ -22,6 +22,8 @@ import { afterReadBack } from "./read-back-order";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
+import { ownerSiteGate } from "./owner-site";
+import { lockedOut } from "./stopped";
 import { openWebsiteOrder } from "./website-open";
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
@@ -189,6 +191,13 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
     const seen = new Set<string>();
     const events = (pays.ok ? pays.records : []).map((r) => r.record)
       .filter((e) => !seen.has(e.id) && !!seen.add(e.id));
+    // the launch lock (4cg): a paid order reaches no machine while it
+    // stands, and it is said
+    const lock = ownerSiteGate(client, h.launch);
+    if (events.length > 0 && !lock.ok) {
+      await lockedOut(h, client);
+      return { ok: true, message: lock.message };
+    }
     for (const m of machines) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "

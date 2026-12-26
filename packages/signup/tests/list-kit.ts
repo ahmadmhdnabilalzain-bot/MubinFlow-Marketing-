@@ -1,10 +1,11 @@
 // A client's intake list, complete or short of named lines.
 import { marketingChatKey } from "@payroll/contract";
-import { marketingIntakeOpen, type MarketingStore }
-  from "@payroll/marketing/marketing";
+import {
+  marketingBriefHash, marketingIntakeOpen, type MarketingStore,
+} from "@payroll/marketing/marketing";
 
 const AT = "2026-12-07T09:00:00.000Z";
-const RECORDS = ["references", "assets", "deliverables"];
+const RECORDS = ["assets", "deliverables"];
 const HASH = "a".repeat(64);
 
 export async function giveList(store: MarketingStore, client: string,
@@ -23,6 +24,8 @@ export async function giveList(store: MarketingStore, client: string,
         ...(unsaid.includes(f) ? {} : { said: "0" }) };
     }
   }
+  // their one yes, to the brief as it stands
+  st.briefYes = { order, at: AT, by: client, hash: marketingBriefHash(st) };
   const key = marketingChatKey(client, service);
   const had = await store.get(client, "intake-chat", key);
   const w = had.ok

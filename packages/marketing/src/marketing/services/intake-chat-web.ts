@@ -7,6 +7,7 @@ import { marketingBrowser, type MarketingBrowser }
 import {
   marketingAddressesIn, marketingUndeclared, marketingUnseen,
 } from "./intake-chat-guard";
+import { marketingYesFor } from "./intake-chat-examples";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 
@@ -30,8 +31,8 @@ function alive(d: MarketingIntakeChatDeps,
     const t = setInterval(() => d.step?.("reading-site"), BEAT_MS);
     try { return await call; } finally { clearInterval(t); }
   };
-  return { open: (a, part) => beating(b.open(a, part)),
-    look: (a, view) => beating(b.look(a, view)),
+  return { open: (a, part, yes) => beating(b.open(a, part, yes)),
+    look: (a, view, yes) => beating(b.look(a, view, yes)),
     search: (words) => beating(b.search(words)),
     find: (query, reviews) => beating(b.find(query, reviews)) };
 }
@@ -45,7 +46,8 @@ export function marketingChatBrowser(d: MarketingIntakeChatDeps,
   const own = st.study?.address ?? (site === "none" ? undefined
     : site ?? given.flatMap(marketingAddressesIn)[0]);
   return alive(d, marketingBrowser({ ports: d.ports, client: st.client,
-    order: st.order, given, ...(own ? { own } : {}),
+    order: st.order, given, saidYes: marketingYesFor(st),
+    ...(own ? { own } : {}),
     ...(d.pictures ? { pictures: d.pictures } : {}),
     ...(d.listing ? { listing: d.listing } : {}),
     ...(d.search ? { search: d.search } : {}),

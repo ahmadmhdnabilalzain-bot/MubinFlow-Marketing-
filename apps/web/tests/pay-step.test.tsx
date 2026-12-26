@@ -10,10 +10,10 @@ import en from "../src/messages/en.json";
 let lang: "en" | "ar" = "en";
 vi.mock("next-intl/server", () => ({
   getTranslations: async (ns: string) => {
-    const m = (lang === "en" ? en : ar) as unknown as
-      Record<string, Record<string, string>>;
-    const t = (k: string) => m[ns]![k]!;
-    t.has = (k: string) => k in m[ns]!;
+    const m = ns.split(".").reduce((o, k) => o[k],
+      (lang === "en" ? en : ar) as any) as Record<string, string>;
+    const t = (k: string) => m[k]!;
+    t.has = (k: string) => k in m;
     return t;
   } }));
 import { PayStep } from "../src/components/signup/pay-step";
@@ -35,16 +35,35 @@ describe("the payment step", () => {
     expect(ready).toContain(m.opens);
     expect(ready).toContain("<button");
     expect(ready).toContain(m.action);
-    for (const code of ["brief-not-confirmed", "payments-off",
+    for (const code of ["list-not-complete", "payments-off",
       "no-price"] as const) {
       const waiting = await html(code);
       expect(waiting, code).not.toContain("<button");
       expect(waiting, code).not.toContain("<form");
-      expect(waiting, code).toContain(m[code]);
+      expect(waiting, code).toContain(code === "list-not-complete"
+        ? (l === "en" ? en : ar).signup.checkoutHeld.listNotComplete
+        : m[code]);
       expect(waiting, code).toContain(m.waits);
       expect(waiting, code).toContain(`data-code="${code}"`);
     }
   });
+  it.each([["en", "paid-social", "social-campaigns", "logo"],
+    ["ar", "website", "website", "logo"],
+    ["en", "search-optimisation", "seo-geo", "website"]] as const)(
+    "%s %s: a waiting order says why, with both ways on",
+    async (l, service, own, make) => {
+      lang = l;
+      const el = await PayStep({ client: "c-1", order: "o-1",
+        waiting: "order-waits", missing: "Your order needs X.", service,
+        action: async () => {} });
+      const out = await new Response((await prerender(el)).prelude).text();
+      expect(out).toContain("Your order needs X.");
+      expect(out).not.toContain((l === "en" ? en : ar).payFirst[
+        "payments-off"]);
+      expect(out).toContain(`href="/client/chat?service=${own}"`);
+      expect(out).toContain(`href="/client/chat?service=${make}"`);
+      expect(out).not.toContain("<button");
+    });
   it("the checkout page asks only through the step, on the pay state",
     () => {
       const page = readFileSync("src/app/checkout/[client]/page.tsx",

@@ -27,7 +27,7 @@ describe("a client with only a licence who wants a website", () => {
     await chat.start({ client: CLIENT, order: c.order.id,
       service: "website" });
     expect(seat.seen[0]!.orderOfWork).toMatch(
-      /do you have a website\? do you have a logo\?.*logo and business/);
+      /do you have a website\? do you have a logo\?.*website needs your logo/);
     await chat.reply(CLIENT, "We have our licence only, no logo.");
     // "no logo" never closes the line, and the agent is told why
     expect(seat.seen.at(-1)!.notice).toMatch(/logoFiles.*stays open/);

@@ -88,9 +88,11 @@ const Turn = z.object({
   brandSource: z.unknown().optional(), noLogo: z.boolean().optional(),
   remember: z.array(z.string()).optional(),
   benchmarks: z.array(z.object({ url: z.string().optional(),
-    name: z.string().optional(),
     handle: z.string().optional(), platform: z.string().optional(),
-    like: z.string() })).optional(),
+    like: z.string(), named: z.string().optional(),
+    dislikes: z.string().optional(), saw: z.string().optional(),
+    confirm: z.object({ confirmed: z.boolean(), words: z.string() })
+      .optional() })).optional(),
   assets: z.object({ copy: z.boolean(), photos: z.boolean(),
     logo: z.boolean() }).optional(),
   deliverables: z.array(z.string()).optional(),
@@ -101,12 +103,29 @@ const Turn = z.object({
     address: z.string().optional(), permission: z.string().optional() }))
     .optional(),
   secretSeen: z.boolean().optional(),
+  social: z.record(z.string(), z.unknown()).optional(),
+  orderForm: z.record(z.string(), z.unknown()).optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
   words: z.string().optional(),
-  gaps: z.array(z.string()), later: z.array(z.string()).optional() });
+  gaps: z.array(z.string()), later: z.array(z.string()).optional(),
+  lines: z.array(z.object({ field: z.string(), whole: z.boolean(),
+    missing: z.string().optional() })).optional() });
 
-const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
+/** The order's own parts of the reply, only where it has them. */
+const extraProps = (i: MarketingIntakeAgentInput) => ({
+  ...(i.social ? { social: { type: "object", description: "What the "
+    + "client just said of the topics in the `social` data: material "
+    + "(list), music (none, no-lyrics, calm or {other}), voiceover "
+    + "(none or {voice, language, dialect}), notes, nothingElse." } } : {}),
+  ...(i.orderForm ? { orderForm: { type: "object", description: "Fields "
+    + "of the order's form the client has now answered, in the shape "
+    + "`orderForm.asks` in the data: their choice from the offered ones, "
+    + "never a guess." } } : {}),
+});
+
+const replyTool = (st: MarketingIntakeChatState,
+  extra: Record<string, unknown> = {}): SessionTool => ({
   name: "reply", description: "Your turn in the chat: what the client "
   + "reads, the answers the client just gave, changes to your draft "
   + "brief, and whether the brief is ready for review. Call it once.",
@@ -116,6 +135,7 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "reviewer's points are open: one sentence, to the reviewer, on "
       + "what you changed for them. Never shown to the client." },
     ...stagedReplyProps(st.service),
+    ...extra,
     checked: { type: "array", items: str, description: "Each address "
       + "`say` states you looked at. Empty when none." },
     mentioned: { type: "array", items: str, description: "Each other "
@@ -155,7 +175,11 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
   + "no, every gap that blocks when no, and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
-  type: "object", required: ["enough", "gaps", "words"], properties: {
+  type: "object", required: ["enough", "gaps", "words", "lines"],
+  properties: { lines: { type: "array", description: "One entry for "
+    + "every line of `lines` in the brief.", items: { type: "object",
+    required: ["field", "whole"], properties: { field: str,
+      whole: { type: "boolean" }, missing: str } } },
     enough: { type: "boolean" }, words: { type: "string", description:
       "One sentence in your own words on this verdict; where earlier "
       + "points of yours are listed as open, say how they stand." },
@@ -286,6 +310,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       toConfirmWithClient: i.prefilled,
       draftBrief: s.brief,
       research: i.research, positioning: i.positioning,
+      social: i.social, orderForm: i.orderForm,
       laterSteps: laterSteps(cfg.root, s.service),
       needs: s.needs, materials: s.materials,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
@@ -303,10 +328,11 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
         needsMethod(cfg.root)}\n${fiveServicesRule(cfg.root)}${
         i.browse ? `\n${BROWSE_RULES}` : ""}`,
-      replyTool(s), Turn, first,
+      replyTool(s, extraProps(i)), Turn, first,
       i.browse ? browseTools(i.browse) : undefined);
     if (!r.value) throw new Error(r.error ?? "no turn");
-    return r.value;
+    // the chat checks the social topics itself, field by field
+    return r.value as Awaited<ReturnType<MarketingIntakeAgent>>;
   };
 }
 

@@ -661,6 +661,7 @@
       "failed": "لم يكتمل تسجيل الدخول. تأكد من الرقم وحاول من جديد."
     },
     "connect": {
+      "afterPayment": "تربط هذا الحساب بعد الدفع.",
       "back": "المنصات",
       "title": "ربط {p}",
       "what": "ما الذي يحدث",
@@ -1434,11 +1435,15 @@
       "law_1": "وحيثما يمنحك القانون حقًّا، يسري القانون."
     },
     "checkoutHeld": {
+      "listNotComplete": "Finish the questions for your order before paying.",
       "start": "The day your plan starts",
       "days": "How many days it runs",
       "tierChange": "New order",
       "servicePick": "Which service is this order for?",
-      "priceLater": "The price is shown before you pay."
+      "priceLater": "The price is shown before you pay.",
+      "send": "Send it in the chat",
+      "designLogo": "Have us design it",
+      "buildSite": "Have us build it"
     }
   },
   "standing": {
@@ -1659,7 +1664,6 @@
     "ready": "تم تأكيد ملخص طلبك. ادفع كاملًا ليبدأ العمل.",
     "action": "ادفع المبلغ كاملًا",
     "waits": "لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.",
-    "brief-not-confirmed": "أكّد ملخص طلبك أولًا، ثم نطلب منك الدفع.",
     "form-not-filled": "يلزم أولًا ملء نموذج طلب الإعلانات.",
     "arabic-logo-not-ready": "حزم الشعار بالعربية وحدها ليست جاهزة بعد.",
     "dialect-held": "طلبك باللهجة ينتظر: نراجع العربية الفصحى وحدها.",

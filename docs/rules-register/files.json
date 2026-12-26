@@ -14535,7 +14535,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 63,
+   "rules": 65,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15559,7 +15559,7 @@
   },
   {
    "id": "org/intake/every-company.json",
-   "rules": 9,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "\"come first, and which must we never show?\" ⏎ \"Every ",
@@ -15604,7 +15604,7 @@
   },
   {
    "id": "org/intake/organic-social.json",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -20532,11 +20532,12 @@
   },
   {
    "id": "packages/contract/src/marketing-art-client-brief.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// It is the agency's working list, never shown to the ",
-    "client as a form"
+    "client as a form ⏎ * the code at submit, never written by ",
+    "an agent. */"
    ],
    "check": "code",
    "evidence": [
@@ -21433,11 +21434,12 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-stages.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* handle stays a handle and is never turned into a web ",
-    "address. */"
+    "address. */ ⏎ * it, what they like and do not want, what ",
+    "the agent saw and when. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26904,8 +26906,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/owner-site.test.ts",
-    "packages/host-prod/tests/review-join-scope.test.ts"
+    "packages/host-prod/tests/kit.ts",
+    "packages/host-prod/tests/order-starter.test.ts"
    ]
   },
   {
@@ -27130,8 +27132,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/forms-before-pay.test.ts",
-    "packages/host-prod/tests/search-form.test.ts"
+    "packages/host-prod/tests/chat-forms.test.ts",
+    "packages/host-prod/tests/forms-before-pay.test.ts"
    ]
   },
   {
@@ -27241,8 +27243,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/checkout-holds.test.ts",
-    "packages/host-prod/tests/forms-before-pay.test.ts"
+    "packages/host-prod/tests/chat-forms.test.ts",
+    "packages/host-prod/tests/checkout-holds.test.ts"
    ]
   },
   {
@@ -27262,7 +27264,7 @@
   },
   {
    "id": "packages/host-prod/src/stopped.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// for the work reads that we are on it, never that it ",
@@ -27425,11 +27427,9 @@
     "* own books (its settings, the invoice numbers), never a ",
     "client, so no"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/unpaid-doors-kit.ts"
    ]
   },
   {
@@ -29569,12 +29569,27 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-read.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The closing read before payment: each line with what it ",
+    "must hold, the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-chat-scope.ts",
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* typed in the chat, never one the agent made up; an ",
-    "account is a ⏎ /** Which assets the client lacks: recorded ",
+    "* shown to them and said yes to (5dv): never one the agent ",
+    "made up. An ⏎ /** Which assets the client lacks: recorded ",
     "when given, never guessed. */"
    ],
    "check": "code",
@@ -29598,8 +29613,8 @@
      "-line.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/intake-repla",
-     "y-nothing.test.ts"
+     "packages/marketing/tests/marketing/services/intake-no-of",
+     "fers.test.ts"
     ]
    ]
   },
@@ -29648,6 +29663,10 @@
     [
      "packages/marketing/tests/marketing/services/failed-read.",
      "test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/intake-order",
+     "-form.test.ts"
     ]
    ]
   },
@@ -29693,6 +29712,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-chat-",
+     "examples.test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/intake-chat-",
      "found.test.ts"
@@ -29797,11 +29820,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-lines.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// as in hand, never with a bare yes or no where a fact is ",
-    "needed, never ⏎ // \"no Arabic\" names what they do not take"
+    "needed, never ⏎ /** A whole answer that says nothing never ",
+    "closes a line. */"
    ],
    "check": "code",
    "evidence": [
@@ -29873,6 +29897,21 @@
      "packages/marketing/tests/marketing/services/intake-ways.",
      "test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-signed.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// job's order, never guessed, and checked to be that ",
+    "client's and that"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30557,26 +30596,6 @@
     [
      "packages/marketing/tests/marketing/services/policy-door.",
      "test.ts"
-    ]
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/pre-payment.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** A request the client files is bought work, never part ",
-    "of the study. */"
-   ],
-   "check": "code",
-   "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/study-to-pay",
-     "ment.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/unpaid-steps",
-     ".test.ts"
     ]
    ]
   },
@@ -31599,11 +31618,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-intake.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// (intake-text.ts) cuts and cleans a file's text and ",
-    "refuses a file"
+    "refuses a file ⏎ * there is none, never an older record in ",
+    "its place. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

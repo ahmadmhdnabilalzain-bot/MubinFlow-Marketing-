@@ -36,24 +36,27 @@ describe("the examples the client likes", () => {
       const names = Array.from({ length: 8 }, (_, i) => `Jeweller${i}`);
       const like = "the slow movement of the page ".repeat(30).trim();
       const r = marketingScopeBenchmarks(state(names.join(", ")),
-        { say: "", benchmarks: names.map((name) => ({ name, like })) }, true);
+        { say: "", benchmarks: names.map((named) => ({ named, like })) },
+        true);
       expect(r.problems).toEqual([]);
       expect(r.value).toHaveLength(8);
-      expect(r.value[0]).toEqual({ name: "Jeweller0", like });
+      expect(r.value[0]).toEqual({ named: "Jeweller0", like });
       const made = marketingScopeBenchmarks(state("none of those"),
-        { say: "", benchmarks: [{ name: "Cartier", like: "calm" }] }, true);
+        { say: "", benchmarks: [{ named: "Cartier", like: "calm" }] }, true);
       expect(made.problems).toHaveLength(1);
     });
 });
 
 it("takes an address it showed only once the client says yes", () => {
   const url = "https://example.org/shop";
-  const shown = (reply: string) => marketingScopeBenchmarks({
-    service: "website", benchmarks: [], turns: [
-      { from: "agent", text: `Is it ${url} ?` }, client(reply)] } as never,
-  { say: "", benchmarks: [{ url, like: "calm" }] }, true);
-  expect(shown("Yes").problems).toEqual([]);
-  expect(shown("no, another one").problems).toHaveLength(1);
+  const shown = (reply: string, confirmed: boolean) =>
+    marketingScopeBenchmarks({ service: "website", benchmarks: [], turns: [
+      client("I like Atelier"), { from: "agent", text: `Is it ${url} ?` },
+      client(reply)] } as never, { say: "", benchmarks: [{ url,
+      named: "Atelier", like: "calm",
+      confirm: { confirmed, words: reply } }] }, true);
+  expect(shown("Yes", true).problems).toEqual([]);
+  expect(shown("no, another one", false).problems).toHaveLength(1);
 });
 
 describe("every line is a must", () => {

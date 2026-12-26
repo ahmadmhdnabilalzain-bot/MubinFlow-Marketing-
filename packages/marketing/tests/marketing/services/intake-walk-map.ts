@@ -138,6 +138,7 @@ export const BRIEF: Walk = {
   "positioning.difference": line("whyUs"),
   "positioning.access": line("buyer"), "positioning.proof": line("proof"),
   "positioning.notYet": line("notReady"),
+  orderAnswers: mine("the order's signed lines, put by the code"),
   competitors: line("rivals"),
   "offerAndSalesProcess.pricePoints": paid("promote"),
   "offerAndSalesProcess.marginPercent": paid("promote"),

@@ -15,7 +15,8 @@ export function marketingTaskId(client: string,
       ...(s.version > 1 ? [String(s.version), String(s.by)] : []));
   }
   return marketingKeyedId("task", client, s.kind, s.artifact,
-    s.period ?? "-", s.key ?? "-", String(s.version), String(s.by));
+    s.period ?? "-", s.key ?? "-", String(s.version), String(s.by),
+    ...(s.job === undefined ? [] : [s.job]));
 }
 
 /** What is on file of a document the maker is to revise: its status,

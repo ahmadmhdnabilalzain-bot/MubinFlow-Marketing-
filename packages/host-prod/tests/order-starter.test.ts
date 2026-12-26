@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { orderStarter, type OrderMachine } from "../src/order-machines";
+import { BUILD_DONE } from "../src/owner-site";
 
 // An order may be paid in more than one verified event (a part, then the
 // rest): the starter hands the machine each distinct event once.
@@ -11,7 +12,9 @@ function rig(events: ReturnType<typeof ev>[]) {
     async paid(p) { calls.push(p.event);
       return { ok: true, ...(calls.length === 1 ? { first: "step-a" }
         : {}) }; } };
-  const h = { time: { iso: () => "2026-12-20T09:00:00Z" },
+  // the launch lock is open (4cg; paid-lock.test holds the closed one)
+  const h = { launch: BUILD_DONE,
+    time: { iso: () => "2026-12-20T09:00:00Z" },
     ports: { store: {
       get: async () => ({ ok: true, record: { service: "web" } }),
       list: async () => ({ ok: true, records: events }) } } };

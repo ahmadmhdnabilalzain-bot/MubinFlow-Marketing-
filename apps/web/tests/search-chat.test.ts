@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
-import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
 import { memoryRecords, type SearchOrder }
   from "@payroll/marketing-worker-service";
 import { chatAct, noChatReviewer } from "../src/server/chat-run";
 import { siteOf, startSearchFromChat } from "../src/server/search-start";
+import { allOf, opening, yesReviewer, STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 const at = "2026-12-20T09:00:00.000Z";
@@ -104,11 +105,9 @@ describe("from the chat to a started search order", () => {
       const records = memoryRecords();
       const list = ["a technical and answer-engine audit",
         "a change set in English and Arabic"];
-      const field = (f: string) => ({ field: f,
-        value: f === "site" ? "example.ae" : f === "language" ? "both"
-          : f === "notReady" ? "nothing" : `answer for ${f}` });
-      const set = MARKETING_INTAKE_FIELDS["search-optimisation"];
-      const fields = [...set.required, ...set.optional].map(field);
+      const fields = allOf("search-optimisation", [
+        { field: "site", value: "example.ae" },
+        { field: "language", value: "both" }]);
       let n = 0;
       const turn = async () => (n++ === 0 ? { say: "Tell me more." }
         : { say: `Shall I send this? ${DIFFERENCE}. We deliver: `
@@ -123,15 +122,15 @@ describe("from the chat to a started search order", () => {
             why: "the audit needs it", without: "it is guessed",
             must: true, way: "known", status: "met" }],
           sector: { words: "A home bakery.", id: "food-drink" } });
-      const who = { agent: turn as never, records,
-        reviewer: async () => ({ enough: true, gaps: [] }) };
+      const who = { agent: opening(turn as never), records,
+        reviewer: yesReviewer };
       const act = (a: Parameters<typeof chatAct>[2]) =>
         chatAct(ports, who, a);
       await act({ kind: "start", client: "c9", order: "o-9",
         service: "search-optimisation" });
       const said = await act({ kind: "reply", client: "c9",
         service: "search-optimisation",
-        text: "everything, in one go. I like example.com/cakes." });
+        text: `everything, in one go. I like example.com/cakes. ${STORY}` });
       expect(said).toEqual({ ok: true });
       expect((await act({ kind: "confirm", client: "c9",
         service: "search-optimisation",

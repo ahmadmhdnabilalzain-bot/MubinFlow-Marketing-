@@ -13,7 +13,6 @@
    "questions": [
     {
      "id": "contact",
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
@@ -21,7 +20,6 @@
     },
     {
      "id": "site", "field": "site", "required": true,
-     "source": "client-onboarding/library/discovery/index.md",
      "en": [
       "What is the address of your website today? If there is",
       "none, say none."
@@ -32,7 +30,6 @@
     },
     {
      "id": "offer",
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
@@ -40,7 +37,6 @@
     },
     {
      "id": "goal", "field": "goal", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "What should your social media do for the business first:",
       "enquiries, bookings, sales, awareness or trust?"
@@ -53,7 +49,6 @@
     },
     {
      "id": "audience", "field": "audience", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Who do you want to reach, in which emirates, and on",
       "which platforms do they spend time?"
@@ -68,9 +63,6 @@
     },
     {
      "id": "whyUs",
-     "source": [
-      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
-     ],
      "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
@@ -78,9 +70,6 @@
     },
     {
      "id": "buyer",
-     "source": [
-      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
-     ],
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
@@ -88,25 +77,13 @@
     },
     {
      "id": "today",
-     "source": [
-      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
-     ],
      "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "source": [
-      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
-     ],
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
-     "source": [
-      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
-     ],
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
@@ -114,9 +91,6 @@
     },
     {
      "id": "notReady",
-     "source": [
-      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
-     ],
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -129,9 +103,6 @@
    "questions": [
     {
      "id": "references",
-     "source": [
-      "social-media-manager/playbooks/", "competitor-and-benchmark-watch.md"
-     ],
      "en": [
       "Are there social accounts you like? A name is enough;",
       "say what you like in each, or say none. Only if you",
@@ -139,7 +110,7 @@
      ]
     },
     {
-     "id": "feel", "source": "social-media-manager/frameworks/brand-safety.md",
+     "id": "feel",
      "en": ["If your feed were a person, how would it come across?"],
      "choices": [
       {"en": "polished and premium"}, {"en": "playful, fast and trend-aware"},
@@ -148,12 +119,9 @@
     },
     {
      "id": "assets",
-     "source": [
-      "social-media-manager/playbooks/", "content-system-and-batching.md"
-     ],
      "en": [
-      "Which of these do you have, and which should we create:",
-      "a logo, brand colours, photos, videos, written captions?", "Name each."
+      "Do you have captions or post text already written? Send",
+      "it, or say none."
      ]
     }
    ]
@@ -163,7 +131,6 @@
    "questions": [
     {
      "id": "channels", "field": "channels", "required": true,
-     "source": "social-media-manager/playbooks/platform-strategy.md",
      "en": [
       "For each platform you want: the page's address, who is",
       "its admin, can they sign in today and will they connect",
@@ -182,7 +149,6 @@
     },
     {
      "id": "cadence", "field": "cadence", "required": true,
-     "source": "social-media-manager/playbooks/monthly-calendar.md",
      "en": [
       "Which posting days and times do you want for the package", "pieces?"
      ],
@@ -192,7 +158,6 @@
     },
     {
      "id": "language",
-     "source": "social-media-manager/frameworks/bilingual-posting.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
@@ -200,7 +165,6 @@
     },
     {
      "id": "community", "field": "community", "required": true,
-     "source": "social-media-manager/playbooks/community-management.md",
      "en": [
       "Comments and messages: who answers on your side and in",
       "which hours? Replies to ad messages belong to paid ads,",
@@ -215,9 +179,6 @@
     },
     {
      "id": "deliverables",
-     "source": [
-      "social-media-manager/playbooks/", "content-package-handoff.md"
-     ],
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
@@ -225,7 +186,6 @@
     },
     {
      "id": "package", "field": "package", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Which package: 12 or 24 pieces a month? It is a mix of",
       "static, carousel, motion and cinematic films; which",
@@ -240,7 +200,6 @@
     },
     {
      "id": "videoSplit", "field": "videoSplit", "required": false,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "How should the films be divided between moving graphics",
       "and cinematic pieces?"
@@ -255,7 +214,6 @@
     },
     {
      "id": "subjects", "field": "subjects", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Which subjects, offers, dates, events and launches",
       "should this month cover?"
@@ -270,7 +228,6 @@
     },
     {
      "id": "neverTouch", "field": "neverTouch", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Which subjects, words, people, music or rivals must we", "never touch?"
      ],
@@ -283,7 +240,6 @@
     },
     {
      "id": "showProducts", "field": "showProducts", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Which products or services should we show, with which",
       "facts and prices?"
@@ -300,7 +256,6 @@
     },
     {
      "id": "voice", "field": "voice", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Should films have a voice: which language, a man or a",
       "woman, and what tone? Or no voice."
@@ -311,7 +266,6 @@
     },
     {
      "id": "media", "field": "media", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "Which pictures and films of yours do we use, and what do",
       "we make ourselves?"
@@ -325,7 +279,6 @@
     },
     {
      "id": "history", "field": "history", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": ["What did you post before that worked or went wrong?"],
      "what": ["What they posted before that worked or went wrong"],
      "usedBy": [
@@ -336,7 +289,6 @@
     },
     {
      "id": "music", "field": "music", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": [
       "What music may your films carry: none, no lyrics, calm,",
       "or your own idea?"
@@ -350,7 +302,6 @@
     },
     {
      "id": "publisher", "field": "publisher", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Who will publish and post: us or you, on which days, and",
       "what if a platform connection is refused?"
@@ -362,7 +313,6 @@
     },
     {
      "id": "occasions", "field": "occasions", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Ramadan, both Eids, National Day and any other occasion:",
       "mark or skip each?"
@@ -373,14 +323,16 @@
     },
     {
      "id": "promotions", "field": "promotions", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Giveaways, competitions or paid",
-      "partnerships: which do you want, or none?"
+      "In the months of this order, do you plan anything our",
+      "posts must announce: an offer, an opening or a",
+      "competition of your own? Give each with its dates and",
+      "exact terms, or say nothing is planned."
      ],
-     "what": "Giveaways and paid partnerships",
+     "what": "What the client itself announces in these months",
      "usedBy": ["organic-social/content-calendar"], "readFrom": [],
-     "inHand": "Those named, or none", "answer": "fact", "ownYes": true
+     "inHand": ["Each with its dates and exact terms, or nothing planned"],
+     "answer": "fact", "ownYes": true
     }
    ]
   },
@@ -389,7 +341,6 @@
    "questions": [
     {
      "id": "access", "field": "access", "required": true,
-     "source": "client-onboarding/playbooks/collect-access-assets.md",
      "en": [
       "Who holds the admin login of each account? They will add",
       "us as a partner after payment: do they agree?"
@@ -404,7 +355,6 @@
     },
     {
      "id": "approvals", "field": "approvals", "required": true,
-     "source": "social-media-manager/playbooks/signoff-workflow.md",
      "en": [
       "Who approves each piece and how fast? Silence for 48",
       "hours approves it: do you agree?"
@@ -420,14 +370,9 @@
      "inHand": "A person, a time and agreement to the 48 hours",
      "answer": "fact", "ownYes": true
     },
-    {
-     "id": "launch",
-     "source": "social-media-manager/playbooks/monthly-calendar.md",
-     "en": ["By what date should the first posts go live?"]
-    },
+    {"id": "launch", "en": ["By what date should the first posts go live?"]},
     {
      "id": "firstPiece", "field": "firstPiece", "required": true,
-     "source": "social-media-manager/playbooks/assess-new-client.md",
      "en": ["When must the first piece go out?"],
      "what": "When the first piece must go out",
      "usedBy": [
@@ -437,7 +382,6 @@
     },
     {
      "id": "footage", "field": "footage", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "How will you send us your films and photos (reach us),",
       "who sends them and by when? If none, we make what the",
@@ -450,7 +394,6 @@
     },
     {
      "id": "otherPoster", "field": "otherPoster", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Is another agency or a staff member still posting? When",
       "do they stop posting?"
@@ -461,7 +404,6 @@
     },
     {
      "id": "signInCode", "field": "signInCode", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which phone or e-mail receives the sign-in code",
       "(two-factor), who holds it, and is it a business", "account?"
@@ -472,7 +414,6 @@
     },
     {
      "id": "complaints", "field": "complaints", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["A complaint or bad comment: who do we tell, and how", "fast?"],
      "what": "Who hears of complaints",
      "usedBy": ["organic-social/content-calendar"], "readFrom": [],

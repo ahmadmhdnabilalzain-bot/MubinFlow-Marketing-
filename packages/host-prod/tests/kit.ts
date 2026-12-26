@@ -1,6 +1,7 @@
 // Shared by the tests: an in-process PostgreSQL (one schema for each
 // test), a configuration with every part named, scripted vendors, and
 // made-up clients. Nothing here makes a live call.
+import { BUILD_DONE } from "../src/owner-site";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll } from "vitest";
 import {
@@ -89,6 +90,8 @@ export async function host(db: SqlRunner, deps: HostDeps = {},
   extra: Partial<HostConfigInput> = {}) {
   // the scripted model reads no mail: a stand-in lets a sum go
   const r = await buildHost(config(extra), { db, env: ENV, now: hand(),
+    // the launch lock is open, as after the owner opens it (4cg)
+    site: BUILD_DONE,
     mailReader: async () => ({ ok: true, reason: "" }), ...deps });
   if (!r.ok) throw new Error(r.message);
   return r.host;
