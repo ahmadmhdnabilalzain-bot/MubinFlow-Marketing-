@@ -5,6 +5,7 @@
 // as docs/screen-choice.json; no paid picture of a suite goes without it.
 // The door adds the signed brief to every call of an order, the reader's
 // too: the reader is told to go by the picture alone.
+import { atHome } from './talk-home.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -115,7 +116,8 @@ export async function screenChoiceCommand(orderFile, opts, io) {
     if (kept) { out.products.push(kept); continue; }
     const on = hashOfScreens(p.screens);
     const left = before.find((r) => r.product === p.name && r.on === on);
-    const held = { rounds: left?.rounds, talks: left?.talks };
+    const held = { rounds: left?.rounds, talks: left?.talks ?? [] };
+    atHome(held.talks, { file: recordFile(orderFile) });
     held.save = () => save([...out.products, ...others(p.name),
       { product: p.name, on, views: [], rounds: held.rounds,
         talks: held.talks }]);

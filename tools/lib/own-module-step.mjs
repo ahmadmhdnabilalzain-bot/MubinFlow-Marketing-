@@ -3,6 +3,7 @@
 // it, and the reviewer (Opus 5.6) reads it in one talk with the
 // developer: what the reviewer (or a ruling) confirms is filed. Every
 // call is metered under the order's spend rule.
+import { atHome } from './talk-home.mjs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
@@ -98,6 +99,14 @@ async function attempt(ctx, deps, plan, file, root, faults, models) {
 const talkFileOf = (ctx, file) => (ctx.file
   ? path.join(dirOf(ctx.file), 'docs', 'interaction-module-talks.json')
   : path.join(path.dirname(file), 'module-talks.json'));
+
+/** The modules' talks, filed in the order's job. */
+function keptTalks(ctx, file) {
+  const at = talkFileOf(ctx, file);
+  const kept = talksAt(at);
+  atHome(kept.talks, { file: ctx.file ?? at, job: ctx.jobNumber });
+  return kept;
+}
 
 /** A module the reviewer faulted, written again until the page takes it:
  * the new one, or the last faults thrown. */
@@ -220,7 +229,7 @@ async function spent(run, kept, { base, up, box, why }) {
 
 /** Each module's talk, then the passed ones filed: the faults left. */
 async function reviewedAll(run, made) {
-  const kept = talksAt(talkFileOf(run.ctx, run.file));
+  const kept = keptTalks(run.ctx, run.file);
   const passed = [];
   for (const first of made) {
     const had = closedOn(kept.talks,
@@ -282,7 +291,7 @@ async function madeAndReviewed(at) {
   const { ctx, deps, plan, file, root, models } = at;
   const waiting = modulesWaiting(talkFileOf(ctx, file), plan);
   let { made, faults: last } = await putBack(at, waiting,
-    talksAt(talkFileOf(ctx, file)).talks);
+    keptTalks(ctx, file).talks);
   for (let n = 1; !made && n <= TRIES; n += 1) {
     const got = await attempt(ctx, deps, plan, file, root, last, models);
     last = got.faults;

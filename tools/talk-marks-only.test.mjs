@@ -3,12 +3,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { ruled } from './lib/had-testkit.mjs';
+import { jobTalks, ruled } from './lib/had-testkit.mjs';
 import { askerCheck } from './lib/talk-seat.mjs';
 import { haveOf, ruleOf, settle } from './lib/talks.mjs';
 
 test('a yes with no words but a mark confirms nothing', async () => {
-  const t = await settle([], { id: 'J/z', channel: 'app-look',
+  const t = await settle(jobTalks(), { id: 'J/z', channel: 'app-look',
     opener: 'creative-director', answerer: 'web-developer', about: 'the box',
     answer: 'It fits.', save: () => {}, material: () => 'the box',
     read: async () => ({ settled: false, words: 'It is still cut.' }),

@@ -12,6 +12,7 @@ import { bossTalk, fileTalks, verdictOf } from './talk-seat.mjs';
 import { cleared, lastSaid } from './talk-maker.mjs';
 import { openingRow, openingRowsOff } from './opening-row.mjs';
 import { latest, rework } from './talk-rework.mjs';
+import { atHome } from './talk-home.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
@@ -52,8 +53,12 @@ const standing = (talk, note) => (latest(talk, note) === note ? note
 
 const idOf = (note) => `${CHANNEL}/${createHash('sha256').update(note)
   .digest('hex').slice(0, 16)}`;
-const talksOf = (ctx) => fileTalks(path.join(dirOf(ctx.file), 'docs',
-  'opening-talks.json'));
+const talksOf = (ctx) => {
+  const file = path.join(dirOf(ctx.file), 'docs', 'opening-talks.json');
+  const kept = fileTalks(file);
+  atHome(kept.talks, { file, job: ctx.jobNumber });
+  return kept;
+};
 
 /** The note the talk on `note` closed on, for a later step: `note` itself
  * where none was held, `why` where it is still open. */

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { confirmBrief } from './lib/brief-arabic-talk.mjs';
 import { BRIEF_ARABIC_SEAT, briefArabic } from './lib/brief-arabic.mjs';
 import { copyTalk } from './lib/copy-review-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
 const ORDER = 'Say what the facts hold.';
@@ -16,7 +16,7 @@ const applied = (talks) => talks[0].turns.some((t) => /applied|New work/
 
 async function copy(rewritten) {
   const page = (english) => ({ name: 'Home', en: { english } });
-  const record = { talks: [], refused: {}, sentBack: [],
+  const record = { talks: jobTalks(), refused: {}, sentBack: [],
     open: { Home: { points: 40, faults: ['no proof'] } } };
   const next = [page('v1')];
   await copyTalk(record, next, { rule,
@@ -43,7 +43,7 @@ test('copy review: a new page meets the ruling', async () => {
 });
 
 async function brief(again) {
-  const kept = { talks: [], open: [] };
+  const kept = { talks: jobTalks(), open: [] };
   const ask = async (q) => {
     // the writer checks the changed Arabic on the ruling and takes it
     if (q.task.includes('"new"')) {

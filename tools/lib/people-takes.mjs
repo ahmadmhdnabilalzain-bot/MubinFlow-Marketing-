@@ -6,6 +6,7 @@ import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 
 await import('./ts-load.mjs');
 const { MARKETING_MAKE_LIMITS } = await import(
@@ -39,16 +40,26 @@ export function refuseRuled(dir, talk, version, words) {
 `);
 }
 
-/** Files that a work is held, once a talk; `matter` is the talk's id. */
+/** Files that a work is held, one row a talk; `matter` is the talk's id.
+ * Where what is true has changed, the row says it now, keeps what it said
+ * before in `history` and takes a new time, which is news to the alarm. */
 export function tellHeld(dir, matter, why, order,
   seat = 'quality-reviewer') {
   const file = fileIn(dir, 'held.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  return withFile(file, () => fileRow(file, { matter, why, order, seat }));
+}
+
+/** The work's own row in `file`, read and written under its lock. */
+function fileRow(file, { matter, why, order, seat }) {
   const rows = heldList(file, order) ?? [];
   const had = rows.find((r) => r.matter === matter);
-  if (had) return had;
-  const row = heldRow({ order, matter, seat, why,
+  const now = heldRow({ order, matter, seat, why,
     at: new Date().toISOString() });
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeList(file, [...rows, row]);
+  if (had && had.why === now.why && had.seat === seat) return had;
+  const row = had ? { ...had, ...now, history: [...had.history ?? [],
+    { why: had.why, at: had.at }] } : now;
+  const all = had ? rows.map((r) => (r === had ? row : r)) : [...rows, row];
+  writeList(file, all);
   return row;
 }

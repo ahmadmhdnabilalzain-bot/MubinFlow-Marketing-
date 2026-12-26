@@ -19,7 +19,7 @@ import { LATER, settle, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { TASTE_IS, TASTE_RULING } from './taste-class.mjs';
-import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
+import { heldFor, refuseRuled, releasesOf, ruledRefusals, tellHeld }
   from './people-takes.mjs';
 import { rowGoneIn } from './held-file.mjs';
 
@@ -160,6 +160,8 @@ export function peopleTalks({ job, dir, ask }) {
         spent: Boolean(ordered(t)) && usedUp(base),
         kinds: rows.map((r) => r.take ?? 'change'), how: how(base) };
     },
+    /** The row already standing on this work, or undefined. */
+    standing: (key) => heldFor(dir, idOf(key)),
     /** Tells the Account Manager, once, why this work is held. */
     told: ({ key, why }) => tellHeld(dir, idOf(key), why,
       job),
