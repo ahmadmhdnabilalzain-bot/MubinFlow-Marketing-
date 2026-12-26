@@ -70,7 +70,7 @@ export function openSign(file) {
 /** A ruled talk not confirmed, or a held one: the yes is asked in time
  * and its row filed. Why it holds, else null: meanwhile no new round. */
 export async function unended({ file, say, jobNumber }) {
-  const kept = store(file);
+  const kept = store(file, jobNumber);
   // a ruled talk both confirmed waits for the mended page, not for a yes
   const ids = new Set(kept.talks.filter((t) => unsettled(t) && !isAsk(t)
     && (held(t) || (wasRuled(t) && !waits(t)))).map((t) => t.id));
@@ -96,9 +96,9 @@ export const signedTalk = (file, stamp) => talksIn(file).findLast(
  * yes, else why not; `again(why)` has the specialist read once more;
  * `work()` is the audit and pages a ruling is on; `signed()` what is kept
  * with the talk. */
-export async function signTalk({ file, say }, stamp,
+export async function signTalk({ file, say, jobNumber }, stamp,
   { why, sign, again, work, signed }) {
-  const kept = store(file);
+  const kept = store(file, jobNumber);
   const id = `${SIGN}${stamp}`;
   const mine = () => kept.talks.findLast((t) => t.id.startsWith(id));
   const save = () => {
@@ -166,7 +166,7 @@ const madeAgain = (stamp) => `[build ${stamp}] made again`;
 /** The specialist's own reading of the mended pages, per open talk. */
 export async function closeFindings(at, stamp, pages) {
   const { file, say, dir } = at;
-  const kept = store(file);
+  const kept = store(file, at.jobNumber);
   const read = [];
   for (const who of ['web-developer', 'copywriter']) {
     const open = openFor(kept.talks, who);
@@ -202,9 +202,9 @@ export async function closeFindings(at, stamp, pages) {
 }
 
 /** One talk for each who must answer; none while one is still open. */
-export async function openFindings({ file, dir }, stamp, findings, pages,
-  judged) {
-  const kept = store(file);
+export async function openFindings({ file, dir, jobNumber }, stamp,
+  findings, pages, judged) {
+  const kept = store(file, jobNumber);
   const opened = [];
   for (const who of ['web-developer', 'copywriter']) {
     const mine = list(findings).filter((f) => f.owner === who);

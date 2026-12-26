@@ -8,6 +8,7 @@ import { keptAsk } from './bar-keep.mjs';
 import { changeTalk, talksIn } from './contact-talks-file.mjs';
 import { readOrderFile as readOrder } from './hand-edit.mjs';
 import { rowGone } from './held-file.mjs';
+import { homed } from './talk-home.mjs';
 import { due, woken } from './talk-due.mjs';
 import { held } from './talk-ruling.mjs';
 import { modelOfSeat } from './talk-say.mjs';
@@ -106,7 +107,7 @@ export async function holdAsk({ file, jobNumber }, { kind, seat, message }) {
     const talk = was ?? open();
     return { ...talk, turns: [...talk.turns, silence] };
   });
-  noteTalk(t, { file, order: jobNumber }, id);
+  noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, id);
 }
 
 /** Why an unanswered ask still waits, or null where it is time to ask: a
@@ -117,7 +118,7 @@ export function askWaits({ file, jobNumber }) {
   for (const t of talksIn(file).filter((x) => isAsk(x) && held(x))) {
     if (due(t, now)) changeTalk(file, t.id, () => woken(t, now));
     else {
-      noteTalk(t, { file, order: jobNumber }, t.id);
+      noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, t.id);
       waiting = talkProblems([t])[0];
     }
   }

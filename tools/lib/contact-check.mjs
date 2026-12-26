@@ -5,7 +5,9 @@
 // (contact-talk.mjs). It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { askSeat, askWaits, holdAsk, takeAnswer } from './contact-ask.mjs';
+import { askSeat, askWaits, holdAsk, isAsk, takeAnswer }
+  from './contact-ask.mjs';
+import { talksIn } from './contact-talks-file.mjs';
 import { auditOf, signOf, worded } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
@@ -16,6 +18,7 @@ import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
+import { homed } from './talk-home.mjs';
 import { held as holds } from './talk-ruling.mjs';
 import { keepable, talkProblems } from './talks.mjs';
 
@@ -137,7 +140,8 @@ async function signed(ctx, pages, stamp, dead) {
   const first = open ? { why: open.question }
     : await asked(ctx, audit, pages, dead);
   if (first.yes) return { audit, judged, by: SIGNER };
-  const talk = await signTalk({ file: ctx.file, say: sayOf(ctx) },
+  const talk = await signTalk({ file: ctx.file,
+    say: sayOf(ctx), jobNumber: ctx.jobNumber },
     open?.stamp ?? stamp, {
       why: first.why,
       work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
@@ -185,8 +189,8 @@ async function checked(ctx, stamp) {
     at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit,
     open };
   // the talks first: an entry on file says they are open
-  await openFindings({ file: ctx.file, dir }, stamp, open, pages,
-    made.judged);
+  await openFindings({ file: ctx.file, dir, jobNumber: ctx.jobNumber },
+    stamp, open, pages, made.judged);
   // no pass is filed while a talk is open, held or owed
   const left = failed ? [] : owed(readOrder(ctx.file));
   if (left.length) return { refused: left.join('; ') };
@@ -198,6 +202,15 @@ async function checked(ctx, stamp) {
 const stop = (message) => ({ ok: false, code: 'failed', told: true,
   message });
 
+/** A held talk is told at the stop that finds it, not one run later. */
+function tellHeld({ file, jobNumber }) {
+  const mine = talksIn(file).filter((t) => !isAsk(t) && holds(t));
+  for (const t of mine) {
+    noteTalk(homed(t, file, jobNumber), { file, order: jobNumber }, t.id);
+  }
+  return mine.length;
+}
+
 /** A seat that gave nothing holds the order on its own talk and row; so
  * does a talk its manager never ruled on. */
 function heldBy(ctx, e) {
@@ -205,11 +218,7 @@ function heldBy(ctx, e) {
     return holdAsk(ctx, { kind: e.kind, seat: e.seat, message: e.message })
       .then(() => stop(e.message));
   }
-  const mine = list(readOrder(ctx.file).contactTalks).filter(holds);
-  if (!mine.length || !/gave no ruling/.test(e.message)) throw e;
-  for (const t of mine) {
-    noteTalk(t, { file: ctx.file, order: ctx.jobNumber }, t.id);
-  }
+  if (!/gave no ruling/.test(e.message) || !tellHeld(ctx)) throw e;
   return stop(e.message);
 }
 
@@ -243,6 +252,7 @@ export async function contactStep(ctx) {
   keepRows(ctx.file, ctx.jobNumber);
   let out;
   try { out = await step(ctx); } catch (e) { out = await heldBy(ctx, e); }
+  tellHeld(ctx);
   keepRows(ctx.file, ctx.jobNumber);
   return out;
 }

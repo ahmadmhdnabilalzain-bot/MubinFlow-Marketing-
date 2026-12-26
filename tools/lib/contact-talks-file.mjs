@@ -4,6 +4,7 @@
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { lockRun, unlockRun } from './run-lock.mjs';
+import { atHome, homed } from './talk-home.mjs';
 
 const PAUSE = new Int32Array(new SharedArrayBuffer(4));
 const TRIES = 500;
@@ -36,11 +37,15 @@ export function changeTalk(file, id, fn) {
 }
 
 /** The talks for the engine of a talk, which works on a list: `save`
- * writes only those it changed itself, one by one, and removes none. */
-export function talkList(file) {
+ * writes only those it changed itself, one by one, and removes none. The
+ * list and each talk on it name the order's `job`, for a held one's row. */
+export function talkList(file, job) {
   const talks = structuredClone(talksIn(file));
+  atHome(talks, { file, job });
   const seen = new Map(talks.map((t) => [t.id, JSON.stringify(t)]));
+  homed(talks, file, job);
   const save = () => {
+    homed(talks, file, job);
     for (const t of talks) {
       const now = JSON.stringify(t);
       if (seen.get(t.id) === now) continue;
