@@ -9,6 +9,8 @@ import { directorReview } from './lib/app-look/review.mjs';
 import { contextOf } from './lib/app-look/seat.mjs';
 import { parseRead } from './lib/card-preview-read.mjs';
 import { readSheetCheck, sheetTalk } from './lib/document-sheet-talk.mjs';
+import { judgingDoors } from './lib/social-order-judge.mjs';
+import { resumer } from './lib/social-order-sorted.mjs';
 import { askRead } from './lib/unread-ask.mjs';
 
 const JUDGED_NOTHING = ['{}', '{"error":"cannot see the pictures"}',
@@ -20,7 +22,9 @@ function order() {
   return { dir, file: path.join(dir, 'order.json') };
 }
 const rows = (dir) => {
-  const file = path.join(dir, 'people', 'held.json');
+  const under = [path.join(dir, 'people', 'held.json'),
+    path.join(dir, 'held.json')];
+  const file = under.find((f) => fs.existsSync(f)) ?? under[0];
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
 };
 
@@ -95,3 +99,23 @@ test('the helper counts over runs and holds with no verdict', async () => {
   await assert.rejects(run, (e) => e.held.clock === true);
   assert.equal(rows(dir)[0].matter, 'J-1/x');
 });
+
+test('social: a silent reader holds the order, the writer is not paid',
+  async () => {
+    const { dir } = order();
+    let asked = 0;
+    let writes = 0;
+    const { seenBy } = judgingDoors({ lay: true, dir: () => dir,
+      jobOf: () => 'J-1', resume: resumer(dir, () => 'J-1'),
+      briefOf: async () => ({}), door: async (_s, _r, _c, _o, fn) => fn(),
+      agents: { repair: async () => { writes += 1; } },
+      stranger: async () => { asked += 1; return { unread: true }; } });
+    const pic = path.join(dir, 'p.png');
+    fs.writeFileSync(pic, 'x');
+    await assert.rejects(seenBy('c', 'o', { id: 'p1', kind: 'post' },
+      [{ path: pic, mediaType: 'image/png' }]), /no readable answer/);
+    assert.equal(asked, 3);
+    assert.equal(writes, 0);
+    assert.deepEqual(rows(dir).map((r) => [r.matter, r.clock]),
+      [['p1/unread-stranger', true]]);
+  });

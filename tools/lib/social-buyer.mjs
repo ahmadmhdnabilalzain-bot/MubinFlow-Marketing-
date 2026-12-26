@@ -88,7 +88,7 @@ const answerOf = (text) => {
  * positioning. Told the buyer and their today, never the difference or
  * the idea. */
 export const buyerReader = (ask, { config } = {}) => async ({ w,
-  positioning, refused = [], facts = [] }) => {
+  positioning, refused = [], facts = [], tries: asks = 2 }) => {
   if (missingPositioning(positioning).length) return null;
   const task = `${TASK}\n\n<buyer>${whoIs(positioning)}</buyer>\n\n`
     + (refused.length ? `<refused>${refused.join('\n')}</refused>\n\n` : '')
@@ -96,7 +96,7 @@ export const buyerReader = (ask, { config } = {}) => async ({ w,
       facts.map((f) => f.say).join(' | ')}</filed>\n\n` : '')
     + `<post>${pieceAsRead(w)}</post>`;
   let bad = [];
-  for (let tries = 0; tries < 2; tries++) {
+  for (let tries = 0; tries < asks; tries++) {
     const r = await ask({ channel: 'stranger-buyer',
       model: loopModels(config ?? loopConfig()).draft,
       system: '', task: tries ? `${task}\nAnswer the JSON object only, with `
@@ -109,12 +109,12 @@ export const buyerReader = (ask, { config } = {}) => async ({ w,
   return { unread: bad.join(', ') };
 };
 
-/** What the buyer's answer asks to be changed; an unreadable one is not
- * a pass. */
+/** What the buyer's answer asks to be changed. An unreadable one is
+ * neither a fault nor a pass: it throws. */
 export function buyerFaults(a) {
   if (!a) return [];
   if (a.unread !== undefined) {
-    return ['the buyer gave no readable answer, so the piece is not passed'];
+    throw new Error('the buyer gave no readable answer');
   }
   const took = `A buyer who read the whole piece took the offer for: ${
     a.offered || 'nothing they could name'}.`;

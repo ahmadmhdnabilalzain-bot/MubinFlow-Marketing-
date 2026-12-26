@@ -30,19 +30,19 @@ const asFile = (f) => ({ name: path.basename(f.path), type: f.mediaType,
 /** `read({ w, files })`: the stranger's answer. Without `files` they are
  * told what the picture would show. */
 export const strangerReader = (ask, { config } = {}) => async ({ w,
-  files = [] }) => {
+  files = [], tries = 2 }) => {
   const seen = files.length ? 'The picture is attached.'
     : `The picture shows: ${coverShows(w.picture)}\n`
       + `The words on it: ${coverText(w)}`;
   // asked twice for its shape, as the buyer is; else {unread}
-  for (let tries = 0; tries < 2; tries++) {
+  for (let n = 0; n < tries; n++) {
     const r = await ask({ channel: 'stranger-buyer',
       model: loopModels(config ?? loopConfig()).draft,
       system: '', task: `${TASK}\n\n<post>${seen}</post>`,
       files: files.map(asFile),
       step: 'review' });
     const a = answerOf(r.text);
-    if (read(a)) return a;
+    if (read(a)) return { ...a, puzzling: a.puzzling ?? [] };
   }
   return { unread: true };
 };
@@ -51,12 +51,14 @@ const answerOf = (text) => {
   try { return parseDoc(text); } catch { return null; }
 };
 
+/** Whether the answer says what was asked; "puzzling": null is none. */
 const read = (a) => a && !a.error && typeof a.stops === 'boolean'
-  && Array.isArray(a.puzzling)
-  && a.puzzling.every((x) => typeof x === 'string');
+  && (a.puzzling === null || (Array.isArray(a.puzzling)
+    && a.puzzling.every((x) => typeof x === 'string')));
 
 /** What a stranger's answer asks to be changed; [] when they stopped and
- * nothing puzzled them. An answer that cannot be read is no pass. */
+ * nothing puzzled them. A reader's silence is neither a fault nor a pass:
+ * it throws, and the order waits for the answer. */
 export function strangerFaults(a) {
   if (!a) return [];
   const saw = `A stranger who saw only the cover took it for: ${a.about}.`;
@@ -64,8 +66,7 @@ export function strangerFaults(a) {
   // neither a puzzle nor a word on stopping: nothing was judged
   if (a.unread || a.error || (typeof a.stops !== 'boolean'
     && !puzzles.length)) {
-    return ['the stranger gave no readable answer, so the piece is not '
-      + 'passed'];
+    throw new Error('the stranger gave no readable answer');
   }
   const out = puzzles.map((x) => `${saw} They could not explain: `
     + `${x}. Take it out, or show the moment it belongs to`);

@@ -130,13 +130,21 @@ export const read = (text) => JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]);
 export const bare = (_step, _role, fn) => fn();
 
 /** The buyer's reading of a script, as of any piece. */
-export const readScript = ({ ask, brief, script, door = bare }) => door(
-  'social-script-read', 'creative-director', () => buyerReader(ask)({
-  positioning: brief.positioning, w: { picture: script.shots[0].action,
-    film: { shots: script.shots.map((x) => ({ scene: `${x.hour}, ${
-      x.place}: ${x.action}. Sound: ${x.sound}`,
-    line: [x.words, x.text].filter(Boolean).join(' / ') })) },
-    caption: { en: script.caption } } }));
+export async function readScript({ ask, brief, script, door = bare }) {
+  const got = await door('social-script-read', 'creative-director',
+    () => buyerReader(ask)({ positioning: brief.positioning, w: {
+      picture: script.shots[0].action,
+      film: { shots: script.shots.map((x) => ({ scene: `${x.hour}, ${
+        x.place}: ${x.action}. Sound: ${x.sound}`,
+      line: [x.words, x.text].filter(Boolean).join(' / ') })) },
+      caption: { en: script.caption } } }));
+  // a silent buyer faults nothing and passes nothing: the step stops
+  if (got?.unread !== undefined) {
+    throw new Error(`film-script: the buyer gave no readable answer (${
+      got.unread})`);
+  }
+  return got;
+}
 
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed
  * to start from, if any. Returns { ideas, script, reading, base }. */
