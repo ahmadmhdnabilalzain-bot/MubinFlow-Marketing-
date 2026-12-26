@@ -14,6 +14,8 @@ import { barFirst } from './sector-bar-wins.mjs';
 import { GUIDE_ONLY, studiesProblem, withoutHousekeeping }
   from './sector-bar-studies.mjs';
 import { currentScope } from './judging-hold.mjs';
+import { unjudged } from './unjudged.mjs';
+import { tellHeld } from './people-takes.mjs';
 
 export class BarRefusal extends Error {
   constructor(m) { super(`sector bar refused: ${m}`); }
@@ -128,12 +130,6 @@ const textHolder = (a) => (typeof a?.text === 'string' ? a
 
 /** A line that begins with a point's id, after marks alone. */
 const POINT = /^[^\p{L}\p{N}]*([a-z0-9-]+-\d+)\s*:\s*(.*)$/iu;
-/** A point's words that say the point was never judged. */
-const UNJUDGED = new RegExp('\\b(judged nothing|(not|never) judged|(did not|'
-  + 'didn\'t|could not|couldn\'t|cannot|can\'t|unable to) (judge|(see|open|'
-  + 'read|view) (the|this|any) (piece|work|pages?|picture|file|site)))\\b|'
-  + 'لم أحكم|لم يتم الحكم|لم أتمكن من (رؤية|فتح|الحكم)|لا أستطيع (رؤية|الحكم)',
-'i');
 /** The only headings a block may stand under. */
 const HEADINGS = ['points', 'bar', 'the bar'];
 const heading = (l) => HEADINGS.includes(l.trim().toLowerCase()
@@ -168,7 +164,7 @@ export function takeBar(a, ids) {
     return '\n';
   }).trim();
   return Object.fromEntries(said.filter(([, words]) => words.length >= 8
-    && !UNJUDGED.test(words)));
+    && !unjudged(words)));
 }
 
 /** The point ids a run's own messages list; none listed, none; a run that
@@ -252,6 +248,22 @@ export function barDoor(c) {
 
 const answered = (said, judging) => (judging ? judged(said) : said);
 
+/** The refusal of an answer still short after the re-ask. On an order it
+ * carries the one row that holds it: no clock, so nothing is bought again
+ * until a person answers it. */
+function unsaidRefusal(c, left) {
+  const why = `the answer does not say how it meets: ${left.join(', ')}`;
+  const e = new BarRefusal(why);
+  const file = orderFileInHand();
+  if (file && c.job) {
+    e.held = tellHeld(path.dirname(path.resolve(file)),
+      `${c.job}/bar-unsaid`, `The step ${c.step ?? 'in hand'} of job ${
+        c.job} is held: asked twice, ${why}. Nothing more is bought. Answer `
+      + 'this row to have the step run again.', c.job, 'quality-reviewer');
+  }
+  return e;
+}
+
 async function readAnswer({ a, again, dir, c, bar, judging }) {
   // an agent run is never run twice: it has already filed its work,
   // so what it left unsaid is recorded (its document is gated)
@@ -269,8 +281,7 @@ async function readAnswer({ a, again, dir, c, bar, judging }) {
     said = answered(takeBar(got, ids), judging);
   }
   const left = unsaid(bar, said);
-  if (left.length > 0) throw new BarRefusal('the answer does not say '
-    + `how it meets: ${left.join(', ')}`);
+  if (left.length > 0) throw unsaidRefusal(c, left);
   file(dir, c.step, bar.row, said);
   const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
   if (judging) got.barAnswers = said;
