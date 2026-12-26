@@ -182,8 +182,8 @@ read). pool-fix-* cases are dead (ruled).
 
 | deleted case | subject | tested now |
 | --- | --- | --- |
-| maker-guidelines: over-limit door text by file | claude-spawn | claude-spawn-args |
-| maker-guidelines: over limit never one argument | claude-spawn | claude-spawn-args |
+| maker-guidelines: long door text by file | claude-spawn | claude-spawn-args |
+| maker-guidelines: never one argument | claude-spawn | claude-spawn-args |
 | knowledge: keeps role, protocol, rules and bans | prompt.ts | system-prompt |
 | knowledge: refuses an old agent file | prompt.ts | system-prompt |
 | catalogue-lists: capped list refuses past limit | props.ts | list-limits |
