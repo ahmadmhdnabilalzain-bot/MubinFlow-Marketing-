@@ -58,7 +58,7 @@ export function standInDeps(file, o = {}) {
       ...facts.products, ...facts.actions, ...facts.marks] }) };
   };
   const deps = { models: modelsOf(), readerModel: modelsOf().sonnet,
-    brandDir: path.dirname(file),
+    brandDir: path.dirname(file), jobsRoot: path.dirname(file),
     ask: async (q) => {
       if (q.prompting) return standInWriter(q);
       calls.push('ask');

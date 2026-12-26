@@ -11,7 +11,8 @@ import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { openGate } from "./lib/pre-make.mjs";
 import { unnamedProblem } from "./lib/call-name.mjs";
-import { had, ruled } from "./lib/had-testkit.mjs";
+import { had, ruled, ruleFolder }
+  from "./lib/had-testkit.mjs";
 import { upSeats } from "./lib/judge-talk.mjs";
 import { withUsage } from "./lib/usage.mjs";
 import { mendRound } from "./lib/rule-reader.mjs";
@@ -312,7 +313,7 @@ test("a new rule round keeps an open talk and lets the reader end it",
       askedAt: "2026-12-20T08:00:00.000Z", turns: [{ by:
         "quality-reviewer", kind: "ask", text: "a mark",
       at: "2026-12-20T08:00:00.000Z" }] };
-    const out = await mendRound({ role: "copywriter",
+    const out = await mendRound({ ...ruleFolder(), role: "copywriter",
       sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
         path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
       ask: async (q) => ({ model: "claude-opus-5-6", text:

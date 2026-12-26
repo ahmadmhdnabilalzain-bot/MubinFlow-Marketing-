@@ -189,10 +189,22 @@ const recordOf = (ctx, s) => {
     ...(r.setAside ? { reason: r.setAside } : {}) };
 };
 
+/** A round with nowhere to file would lose a held talk: refused before any
+ * call. `kept` holds its drafts and talks, `rows` (the job's folder) its
+ * held rows, `job` names the order. */
+function mustFile(o) {
+  const gone = ["kept", "rows", "job"].filter((k) => !o[k]);
+  if (gone.length) {
+    throw new Error(`the rule read files nowhere: no ${gone.join(", ")}: `
+      + "nothing is read or written");
+  }
+}
+
 /** Reads, mends and reads again every draft of a round. Returns a Map
  * id -> { draft, record }: record.status "clear", "blocked" (a finding
  * still open) or "set-aside" (the reader, with its reason). */
 export async function mendRound(given) {
+  mustFile(given);
   const ctx = opened(given);
   // `d.talks`: what an earlier record of the draft holds, never dropped
   const state = new Map(given.drafts.map(({ talks, ...d }) => [d.id, {
@@ -219,8 +231,7 @@ export async function mendRound(given) {
     await mendOnce(o, ctx, state, toMend(state));
   }
   await carryRuled(o, ctx, state);
-  // without a folder there is no held row to file after the round
-  for (const s of o.kept ? live(state) : []) await finishTalk(o, s);
+  for (const s of live(state)) await finishTalk(o, s);
   return new Map([...state].map(([id, s]) => [id,
     { draft: s.draft.text, record: recordOf(ctx, s) }]));
 }

@@ -28,7 +28,8 @@ export function partOf(job, folder) {
   const kept = readKept(file, null);
   return { had: kept?.text === undefined ? null : kept,
     kept: path.join(dir, 'talks', `rules-${name}-${tag(job.task)}`),
-    rows: dir, job: folder?.job ?? usageContext().job,
+    // a job's folder is named by its number
+    rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
     save: (part) => keepJson(file, part),
     done: (talks) => keepJson(file, { done: true, talks }) };
 }
