@@ -113,6 +113,7 @@ export async function JobChanges({ v, job, typed }:
 export async function JobApproval({ v, job }: P) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
+  const r = await getTranslations("refusal");
   // what was approved is no longer what stands: the button comes back
   const stale = Boolean(v.approval && v.shown
     && v.approval.fingerprint !== v.shown);
@@ -131,7 +132,7 @@ export async function JobApproval({ v, job }: P) {
       <CheckCircle2 size={18} aria-hidden className="text-app-ok" />
       {t("approve.done", { v: v.approval.version })}</p>
       : v.cannotRead ? <p className="app-t-body" data-testid="unread">
-        {t("approve.unread")}</p>
+        {r("unread")}</p>
       : v.ended ? null : <form action={approveFinal}><Hidden job={job} />
         <input type="hidden" name="shown" value={v.shown ?? ""} />
         <Submit className="w-full sm:w-auto">{t("approve.button")}</Submit>

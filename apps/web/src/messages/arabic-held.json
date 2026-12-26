@@ -3,6 +3,7 @@
   "shows the English. A line leaves when a record covers it."],
  "keys": [
   "refusal.not-offered",
+  "refusal.unread",
   "me.figures.compare.season.ramadan",
   "me.figures.compare.season.eid",
   "me.figures.compare.season.summer",

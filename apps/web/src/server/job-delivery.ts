@@ -149,8 +149,14 @@ export async function jobView(k: HostKit, client: string, job: string,
   const s = k.ports.store;
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
-  const period = await marketingPeriodAt(s, client,
-    uaeDayAt()) ?? marketingDayPeriodKey(uaeDayAt());
+  // unread tasks: the day's own period, and the page says it
+  let tasksUnread = false;
+  const period = await marketingPeriodAt(s, client, uaeDayAt())
+    .catch((x: Error) => {
+      if (!x.message.endsWith("could not be read")) throw x;
+      tasksUnread = true;
+      return null;
+    }) ?? marketingDayPeriodKey(uaeDayAt());
   // unread documents: the page says so and shows no verdict on them
   const gate = await marketingBuildFactsOf(s, client, job, period)
     .then((f) => marketingMayBuild(s, client, job, f))
@@ -192,7 +198,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
-  built, cannotRead: read === "unread",
+  built, cannotRead: read === "unread" || tasksUnread,
   stage: { rows: timelineOf(facts), now: stageOf(facts),
     progress: clockOf(facts, { now, order }) },
   staging: prog.staging, quality: prog.quality,

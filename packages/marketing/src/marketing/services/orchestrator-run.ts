@@ -1,5 +1,5 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
-import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
+import type { MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingVisualKindOf } from "@payroll/contract";
@@ -19,18 +19,13 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
-  marketingTellUnclosed, marketingUnclosedMark,
-} from "./talks-unclosed";
+  marketingFinishKept, marketingKeepRun, marketingTellOnce as tellOnce,
+} from "./orchestrator-keep";
+import { marketingUnreadTell } from "./talks-read";
+import { marketingTalksOwed, marketingTellUnclosed } from "./talks-unclosed";
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
-
-async function tellOnce(p: Ports, client: string, ref: string, key: string) {
-  await p.notify.put(client, { to: { kind: "operator" },
-    kind: "operator-advice", refersTo: [ref],
-    idempotencyKey: `${key}-${ref}` });
-}
 
 export { marketingPieceIdOf };
 
@@ -67,43 +62,6 @@ export async function countRuns(p: Ports, client: string, period: string):
   return r.records.filter((x) => ids.has(x.record.task)).length;
 }
 
-async function failedRun(p: Ports, task: MarketingTask, why: string):
-  Promise<void> {
-  const now = await p.clock.now();
-  const at = now.ok ? now.instant : "1970-01-01T00:00:00.000Z";
-  const n = await p.store.list(task.client, "agent-run",
-    (x) => x.task === task.id);
-  const run: MarketingAgentRun = { id: marketingKeyedId("run", task.id,
-    String(n.ok ? n.records.length : 0)), client: task.client,
-  task: task.id, agent: task.agent, model: "none", state: "failed",
-  usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
-  actualCost: 0, startedAt: at, endedAt: at,
-  errorData: why.replace(/[^\x20-\x7e]/g, "?") || "failed" };
-  await p.store.create(task.client, "agent-run", run);
-}
-
-/** A task that asked a colleague stays blocked on the consult: its run
- * ending does not close it; the answer queues it again. */
-async function waitsForColleague(p: Ports, client: string, id: string) {
-  const t = await p.store.get(client, "task", id);
-  return t.ok && t.record.state === "blocked"
-    && t.record.blockedReason === "consult";
-}
-
-/** The talk is still this seat's to move: queued again, or, its turns
- * used up, held and told. */
-async function askAgain(p: Ports, task: MarketingTask) {
-  if (!(await marketingTalkTurns(p.store, task))?.spent) {
-    await marketingSetTask(p.store, task.client, task.id, "queued");
-    return;
-  }
-  const now = await p.clock.now();
-  await marketingSetTask(p.store, task.client, task.id, "blocked", {
-    reason: "no-progress", note: "a talk is still open",
-    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
-  await marketingTellUnclosed(p, task.client, task.id);
-}
-
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   task: MarketingTask) {
   try {
@@ -119,73 +77,36 @@ type Asked = Awaited<ReturnType<typeof ask>>;
 async function run(p: Ports, d: Deps, s: MarketingStep,
   task: MarketingTask): Promise<string> {
   const client = task.client;
-  await marketingSetTask(p.store, client, task.id, "running");
+  // talks that cannot be read now would leave a paid run unsettled, and
+  // a task that cannot be written would be bought again: neither runs
+  if (await marketingTalksOwed(p.store, task) === null
+    || !(await marketingSetTask(p.store, client, task.id, "running")).ok) {
+    const at = await p.clock.now();
+    if (at.ok) await marketingUnreadTell(p.store, client, at.instant);
+    return "pending";
+  }
   const live = { ...task, state: "running" as const };
   const tools = d.tools.forRun({ client, agent: task.agent, task: live,
     step: s });
-  return finish(p, d, task, await ask(p, tools, live));
-}
-
-/** What a run came to, kept: the run, its cost, the task's state. A run
- * that is still going is left as it is. */
-async function finish(p: Ports, d: Deps, task: MarketingTask,
-  r: Asked): Promise<string> {
-  const client = task.client;
-  if (!r.ok && "code" in r && r.code === "pending") return "pending";
-  if (!r.ok && "code" in r && r.code === "not-started") {
-    // never began: no run is kept, so no retry is used up
-    await marketingSetTask(p.store, client, task.id, "queued");
-    return "not-started";
-  }
-  const waits = await waitsForColleague(p, client, task.id);
-  const talks = waits ? [] : await marketingTalksOwed(p.store, task);
-  // unread: nothing is kept of the run, so the walk takes it up again
-  if (talks === null) return "pending";
-  const owed = talks.map((c) => c.id);
-  const again = owed.length > 0 && marketingTalkTask(task);
-  if (!r.ok) {
-    await failedRun(p, task, owed.length > 0
-      ? marketingUnclosedMark(owed, r.message) : r.message);
-    if (again) await askAgain(p, task);
-    else await marketingSetTask(p.store, client, task.id, "failed");
-    await tellOnce(p, client, task.id, "failed");
-    return "failed";
-  }
-  const kept = await p.store.create(client, "agent-run", owed.length > 0
-    ? { ...r.run, errorData: marketingUnclosedMark(owed, r.run.errorData) }
-    : r.run);
-  if (!kept.ok) await tellOnce(p, client, r.run.id, "run-not-kept");
-  if (r.run.actualCost > 0) {
-    // the cost of a run is a cost entry linked to its task, agent and
-    // document; one that cannot be kept is told to the operator
-    const c = await d.meter.recordCost({ client, provider: "claude",
-      cost: r.run.actualCost, source: { type: "run", id: r.run.id },
-      task: task.id, agent: task.agent, artifact: task.artifact,
-      version: task.version });
-    if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
-  }
-  const state = r.run.state === "done" ? "done" : "failed";
-  if (again) await askAgain(p, task);
-  else if (!waits) await marketingSetTask(p.store, client, task.id, state);
-  if (state === "failed") await tellOnce(p, client, task.id, "failed");
-  return state;
+  return marketingKeepRun(p, d, task, await ask(p, tools, live));
 }
 
 /** Takes up the runs placed earlier and since ended: each task still
  * running whose run the runner has an end for is kept as a run that
- * was waited for would be. Returns how many were taken up. */
+ * was waited for would be; and each run already kept is finished.
+ * Returns how many were taken up. */
 export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   period: string): Promise<number> {
-  if (p.runner.collect === undefined) return 0;
+  let n = await marketingFinishKept(p, client, period);
+  if (p.runner.collect === undefined) return n;
   const l = await p.store.list(client, "task",
     (x) => x.state === "running"
       && (x.period === period || x.artifact === "consult"));
-  if (!l.ok) return 0;
-  let n = 0;
+  if (!l.ok) return n;
   for (const t of l.records) {
     const r = await p.runner.collect(client, t.record).catch(() => undefined);
     if (r === undefined || (!r.ok && r.code === "pending")) continue;
-    await finish(p, d, t.record, r);
+    await marketingKeepRun(p, d, t.record, r);
     n += 1;
   }
   return n;

@@ -895,7 +895,6 @@
         "send": "Ask for this change"
       },
       "approve": {
-        "unread": "Your site cannot be read just now. Try again soon.",
         "title": "Final approval",
         "button": "Approve this version",
         "done": "You approved version {v}."
