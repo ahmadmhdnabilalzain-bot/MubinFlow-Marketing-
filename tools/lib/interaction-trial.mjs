@@ -77,7 +77,7 @@ export async function film(file, plan, dir, launch = launchQa) {
 }
 
 /** The faults of one look; [] when the director passes it. */
-export async function look(ctx, deps, plan, file, n) {
+export async function look(ctx, deps, plan, file, n, round) {
   const cfg = deps.loop ?? loopConfig();
   const unread = (why) => Object.assign([why], { unread: why });
   if (reviewHeld(cfg)) return unread('interaction: the trial is a review and '
@@ -106,7 +106,10 @@ export async function look(ctx, deps, plan, file, n) {
       : path.join(path.dirname(path.resolve(file)), '..'),
     order: ctx.jobNumber,
     matter: `${ctx.jobNumber}/unread-interaction-trial`,
-    seat: 'creative-director', ask: asked, read: readReview });
+    seat: 'creative-director', ask: asked, read: readReview,
+    print: `${round}:${frames.reduce((h, f) => h.update(fs.readFileSync(f)),
+      createHash('sha256')).update(JSON.stringify(plan.plan ?? null))
+      .digest('hex')}` });
   const faults = score >= PASS ? [] : [`interaction: the trial scored ${
     score}: ${adjustments.map((a) => `${a.what} (${a.where})`).join('; ')}`];
   // the talk holds the director's own reply, never a line of ours
@@ -201,7 +204,10 @@ export function trialOf(ctx, deps, plan) {
     const look1 = async () => {
       const n = fs.existsSync(dir)
         ? fs.readdirSync(dir).filter((f) => f.startsWith('look-')).length : 0;
-      const got = await look(ctx, deps, plan, file, n + 1);
+      // the talk as it stands names this look: a kill reads its answer back,
+      // and a look after anything was said asks anew
+      const round = latestTalk(talks, base)?.turns.length ?? 0;
+      const got = await look(ctx, deps, plan, file, n + 1, round);
       if (got.unread) throw new Error(got.unread);
       faults = got;
       looked = !got.length;
