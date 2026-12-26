@@ -2,6 +2,7 @@
 // 4yn): the order file of the seat's own client, read and written only
 // through the flow's functions (tools/lib/site-client.mjs).
 import { websiteHeld } from "./made-work";
+import { websiteWaits } from "./talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
@@ -53,7 +54,7 @@ Promise<SiteDocs | null> {
   const file = fileOf(client);
   if (!file) return null;
   const k = await seatFor(seat, client, ["client-owner", "client-member"]);
-  if (!k.ok || await websiteHeld(k.value.ports.store, client)) return null;
+  if (!k.ok || await websiteWaits(k.value.ports.store, client)) return null;
   const flow = await load();
   let v: SiteDocs;
   // the client's home reads this too: a broken or half-written file is

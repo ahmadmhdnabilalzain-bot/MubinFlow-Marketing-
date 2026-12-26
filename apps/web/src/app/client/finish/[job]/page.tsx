@@ -14,7 +14,7 @@ import { Refusal } from "../../../../components/refusal";
 import { appLine } from "../../../../lib/app-lines";
 import { idParam } from "../../../../lib/params";
 import { kit } from "../../../../server/host";
-import { postHeld } from "../../../../server/made-work";
+import { postWaits } from "../../../../server/talk-shut";
 import { handOut } from "../../../../server/release-ref";
 import { requireClientPerson } from "../../../../server/seat";
 
@@ -32,7 +32,7 @@ async function storeOf(): Promise<OrderStore> {
       if (!l.ok) return [];
       // an unpaid order's pictures are not on the list at all (5dw)
       const held = await Promise.all(l.records.map((r) =>
-        postHeld(k.ports.store, c, r.record)));
+        postWaits(k.ports.store, c, r.record)));
       return l.records.filter((_, i) => !held[i])
         .map((r) => r.record.media);
     } };

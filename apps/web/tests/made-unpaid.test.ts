@@ -27,7 +27,6 @@ import {
   socialTick,
 } from "../src/server/social-test-kit";
 import { fileHeld } from "../src/server/made-work";
-import { handOut } from "../src/server/release-ref";
 import { fileTalkShut } from "../src/server/talk-shut";
 import { signPreviewLink } from "../src/lib/preview-link";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
@@ -265,27 +264,26 @@ describe("made work of an unpaid order", () => {
   }
 });
 
-describe("a download while a talk is open", () => {
-  it("waits, and goes once the talk is confirmed", async () => {
+// What was delivered stays with the client: the zip handed over.
+const DELIVERED = "/client/messages/download/[job]/[version]";
+
+describe("made work while a talk is open", () => {
+  const at = "2026-12-05T09:00:00Z";
+  beforeAll(async () => {
     await paid(true);
-    const s = w.kit.ports.store;
-    const at = "2026-12-05T09:00:00Z";
-    const talk = { ...marketingTalkOpen({ id: "talk-zip", client: CLIENT,
+    const talk = marketingTalkOpen({ id: "talk-open", client: CLIENT,
       n: 1, channel: "consult", opener: "copywriter",
       to: "creative-director", askerTask: "a1", consultTask: "c1",
-      question: "Which one?" }, at) };
-    const made = await s.create(CLIENT, "consult", talk);
+      question: "Which one?" }, at);
+    const made = await w.kit.ports.store.create(CLIENT, "consult", talk);
     expect(made.ok, JSON.stringify(made)).toBe(true);
-    const zip = async () => (await zipOf(w.owner, CLIENT, SOCIAL, 1)).ok;
-    const file = () => fileTalkShut(s, CLIENT, AD_REF);
-    expect(await zip()).toBe(false);
-    expect(await file()).toBe(true);
-    expect(await handOut("client", CLIENT, AD_REF)).toBeNull();
-    const g = await s.get(CLIENT, "consult", "talk-zip");
-    if (!g.ok) throw new Error(g.message);
-    await s.replace(CLIENT, "consult", { ...g.record,
-      state: "confirmed", answer: "Yes.", answeredAt: at }, g.version);
-    expect(await zip()).toBe(true);
-    expect(await file()).toBe(false);
-  }, 60_000);
+    ROUTES["/api/file/[client]/[...ref]"] = async () =>
+      !await fileTalkShut(w.kit.ports.store, CLIENT, AD_REF);
+  });
+  for (const route of Object.keys(ROUTES)) {
+    const gives = route === DELIVERED;
+    it(`${route} ${gives ? "stays" : "waits"}`, async () => {
+      expect(await ROUTES[route]!()).toBe(gives);
+    }, 60_000);
+  }
 });

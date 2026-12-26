@@ -8,7 +8,7 @@
 // Node loads it (never bundled): the service reaches queue and database
 // folders the bundler cannot follow, and a page that imported it would
 // fail to build. The seat checks stay here, in the bundle's own host.
-import { orderHeld } from "./made-work";
+import { orderWaits } from "./talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
@@ -50,7 +50,7 @@ export async function pieceOf(seat: Seat, client: string, order: string,
   piece: string): Promise<Result<PieceState>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
-  if (await orderHeld(s.value.ports.store, client, order)) {
+  if (await orderWaits(s.value.ports.store, client, order)) {
     return no("not-found", "there is no such post");
   }
   const p = (await (await node()).piecesOf(client, order))
@@ -100,7 +100,7 @@ Promise<Result<Month>> {
   if (!s.ok) return s;
   if (!FILE.test(order)) return no("not-found", "there is no such order");
   const r = await (await node()).recordOf(client, order);
-  if (r && await orderHeld(s.value.ports.store, client, order)) {
+  if (r && await orderWaits(s.value.ports.store, client, order)) {
     return yes({ pieces: [], ...(r.firstDay
       ? { firstDay: r.firstDay } : {}) });
   }
