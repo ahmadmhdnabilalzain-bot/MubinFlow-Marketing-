@@ -15,6 +15,12 @@ export const pageDiffers = (o: Order, session: string) => {
   return made !== undefined && made !== pageKey(o);
 };
 
+/** The order names another service than the page was made for. */
+export const serviceDiffers = (o: Order, session: string) => {
+  const made = o.pages?.[session]?.split("|")[0];
+  return made !== undefined && made !== pageKey(o).split("|")[0];
+};
+
 /** Money taken for an order, paid or held: what it bought (service,
  * tier, package, sum) never changes again. A package not yet named may
  * be named once. */
@@ -96,4 +102,18 @@ export function holding(o: Order, e: PayEvent, at: string,
     // only what the client can still bring starts the work by itself
     missing: owed !== undefined && owed.code !== NO_SERVICE },
   notices: [...on.notices, { kind: "held", at, text: note(why) }] };
+}
+
+const aed = (fils: number) => `AED ${(fils / 100).toFixed(2)}`;
+
+/** What the Account Manager's matter says of held money: the client's
+ * sentence, and both services and sums when the order moved on. */
+export function heldReasons(o: Pick<Order, "held" | "pages" | "service"
+  | "orderedServices" | "grossFils" | "creditFils">): string[] {
+  const why = o.held?.why ?? "a payment is held";
+  const was = o.held && o.pages?.[o.held.session]?.split("|")[0];
+  const now = o.service ?? (o.orderedServices ?? []).join("+");
+  return !o.held || !was || was === now ? [why] : [why,
+    `${aed(o.held.amountFils)} was paid on the page for ${was}; the `
+    + `order now names ${now} at ${aed(o.grossFils - o.creditFils)}.`];
 }
