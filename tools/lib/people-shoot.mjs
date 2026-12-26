@@ -7,6 +7,7 @@ import { heldError } from './held-row.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 import { AgeRefused } from './people-age.mjs';
 import { TAKES } from './people-takes.mjs';
 
@@ -39,9 +40,12 @@ export function takeFiles(dir, what) {
   const at = (turn, ext) => path.join(to, `${turn}.${ext}`);
   return {
     filed(turn) {
-      if (!fs.existsSync(at(turn, 'json'))) return null;
-      const t = JSON.parse(fs.readFileSync(at(turn, 'json')));
       const png = fs.existsSync(at(turn, 'png'));
+      const rec = fs.existsSync(at(turn, 'json'));
+      if (!png && !rec) return null;
+      // bytes with no record yet are a paid take still to be judged
+      const t = rec ? JSON.parse(fs.readFileSync(at(turn, 'json')))
+        : { prompt: '' };
       if (!png && !t.verdict) return null;
       return { ...t, bytes: png ? fs.readFileSync(at(turn, 'png')) : null };
     },
@@ -49,8 +53,9 @@ export function takeFiles(dir, what) {
       fs.mkdirSync(to, { recursive: true });
       const { bytes, loop, record, costUsd, ...rest } = take;
       if (verdict?.underage) fs.rmSync(at(turn, 'png'), { force: true });
-      else if (bytes) fs.writeFileSync(at(turn, 'png'), bytes);
-      fs.writeFileSync(at(turn, 'json'), JSON.stringify({ ...rest, loop,
+      else if (bytes) writeAtomic(at(turn, 'png'), bytes);
+      // the verdict is filed with its take in one write
+      writeAtomic(at(turn, 'json'), JSON.stringify({ ...rest, loop,
         verdict }));
     },
     drop: () => fs.rmSync(to, { recursive: true, force: true }),

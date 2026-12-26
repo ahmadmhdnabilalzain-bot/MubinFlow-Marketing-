@@ -10,6 +10,7 @@ import { sizeOf } from './social-genfilm-rules.mjs';
 import { heldError } from './held-row.mjs';
 import { ruledTake } from './people-brief.mjs';
 import { pictureKey } from './picture-identity.mjs';
+import { takeFiles, turnTake } from './people-shoot.mjs';
 import { pictureModel } from './people-render.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
@@ -47,7 +48,7 @@ function mayTake(k, name, row) {
 /** No take is left: the manager rules on the talk. A picture ruled to
  * stand is given back; else why the film is held, the talk on file as the
  * one record. */
-async function spentOn(k, what, row) {
+async function spentOn(k, what, row, lost) {
   const talk = k.d.parts.talk;
   await talk?.spent({ key: row.talk });
   const took = talk?.lifted(row.talk);
@@ -55,7 +56,11 @@ async function spentOn(k, what, row) {
   const gate = k.d.parts.talk?.gate(row.talk);
   const ruled = gate?.order && gate.order !== row.why
     ? `; the manager ruled: ${gate.order}` : '';
-  const why = `${what} was refused: ${row.why ?? 'no take came back'}${ruled}`;
+  // a picture paid for and never filed was not refused: it was lost
+  const gone = lost ? `${lost} paid picture(s) lost before filing` : '';
+  const why = row.why
+    ? `${what} was refused: ${row.why}${ruled}${gone ? `; ${gone}` : ''}`
+    : `${what}: ${gone || 'no take came back'}${ruled}`;
   const held = k.d.parts.talk?.told({ key: row.talk, why });
   if (held) throw heldError(held, gate.how);
   throw new Held(gate?.how ? `${why}; ${gate.how}` : why);
@@ -90,25 +95,49 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const row = k.made.takes[name] ??= { talk, n: 0 };
   // other inputs are another talk; what this picture was paid stays counted
   if (row.talk !== talk) {
-    Object.assign(row, { talk, why: undefined });
+    Object.assign(row, { talk, from: row.n, why: undefined });
   }
-  let had = k.d.parts.talk?.gate(row.talk).order ?? null;
+  const parts = k.d.parts;
+  const files = takeFiles(k.dir, `film ${talk} ${name}`);
+  let had = parts.talk?.gate(talk).order ?? null;
+  /** Take `n`, from file where it is there: judged once, then kept. */
+  const look = async (n, make) => {
+    const t = await turnTake({ turn: `${n}`, files, make, carried: had,
+      judge: (bytes) => parts.judge({ kind, bytes, entry }) });
+    // the talk hears a take once: a replay would open it again
+    if (!t.heard) {
+      had = await parts.talk?.heard({ key: talk, verdict: t.verdict,
+        bytes: t.bytes ?? `${name}#${n}`, carried: t.carried ?? null,
+        prompt: t.prompt }) ?? null;
+      files.file(`${n}`, { ...t, heard: true }, t.verdict);
+    }
+    if (!t.verdict.believed) row.why = had ?? t.verdict.change;
+    k.keep();
+    return t;
+  };
+  // what is on file is read before anything is bought
+  let lost = 0;
+  for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
+    if (!files.filed(`${n}`)) {
+      lost += 1;
+      continue;
+    }
+    const t = await look(n);
+    if (t.verdict.believed) return t.bytes;
+  }
   while (mayTake(k, name, row)) {
     const ask = nextAsk(k, row, prompt, refs, had);
     row.n += 1;
     k.keep();
-    k.pay(k.d.parts.price, `${kind} picture`);
-    const got = await k.d.parts.picture({ kind, entry, ...ask,
-      same: refs.length > 0, piece: k.id, shape: shapeOfFilm(k.film) });
-    const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
-    had = await k.d.parts.talk?.heard({ key: row.talk, verdict: v,
-      bytes: got.bytes, carried: had,
-      prompt: got.prompt ?? ask.prompt }) ?? null;
-    if (v.believed) return got.bytes;
-    row.why = had ?? v.change;
-    k.keep();
+    k.pay(parts.price, `${kind} picture`);
+    const t = await look(row.n, async () => {
+      const got = await parts.picture({ kind, entry, ...ask, piece: k.id,
+        same: refs.length > 0, shape: shapeOfFilm(k.film) });
+      return { ...got, prompt: got.prompt ?? ask.prompt };
+    });
+    if (t.verdict.believed) return t.bytes;
   }
-  return spentOn(k, what, row);
+  return spentOn(k, what, row, lost);
 }
 
 /** The last door: what no ruling lifts is never filed for use. */
