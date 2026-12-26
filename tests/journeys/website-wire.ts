@@ -5,6 +5,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
+import { ACTIONS, allOf, opening, STORY, yesReviewer } from
+"../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import type { Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
@@ -12,8 +14,9 @@ import { wholeTurn } from
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
-/** The website set's required answers: pages, the goal (`action`) and
- * the language the site is in are the form's three facts. */
+/** What the client says of their own: pages, the goal (`action`) and the
+ * site's language are the form's three facts; `allOf` gives the rest of
+ * the list. */
 const floor = (lang: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
   { field: "language", value: lang === "ar" ? "Arabic first, English "
@@ -25,7 +28,9 @@ const floor = (lang: Lang) => [
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "Home, shop, about, contact" },
   { field: "tools", value: "WhatsApp" },
-  { field: "domain", value: "Not yet" },
+  // none yet: what the question asks for then (names, buyer, payer)
+  { field: "domain", value: "None owned: demobakery, two spares "
+    + "demobake and democakes; Noor buys it in our name and pays" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
   { field: "licence", value: "Trade licence number shown as given" }];
@@ -58,21 +63,24 @@ export async function briefChat(w: World, client: string, order: string,
     from: "client-upload" })) };
   const turns = [{ say: "What do you do, and who is it for?" },
     { say: "Pages, the goal and the language?", sector: SECTOR,
-      floor: floor(lang), brief: BRIEF },
+      floor: allOf("website", floor(lang)), brief: BRIEF,
+      actions: ACTIONS },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`, ready: true,
       brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
+    // as the real agent does: a reference is opened before it is kept
+    agent: opening(async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never)),
+    reviewer: yesReviewer });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
   for (const words of ["We bake custom cakes in Dubai for families.",
     "Home, shop, about, contact; orders by WhatsApp; both languages. "
       + "I like example.com/cakes.",
     "Yes, that is everything. I like example.com/cakes."]) {
-    said.push(await chat.reply(client, words));
+    // with their story, long enough to be one (5dv)
+    said.push(await chat.reply(client, `${words} ${STORY}`));
   }
   // the client sends the logo the brief names and a picture of the
   // product, as a client does

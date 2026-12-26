@@ -25,6 +25,8 @@ import { readZip } from "../../apps/web/src/server/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
 import { payAndStart, signUp, world, type World }
   from "./world";
+import { allOf, STORY, yesReviewer } from
+"../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
@@ -37,6 +39,8 @@ const SAY: Record<Lang, string[]> = {
     "لافتة المحل والعلب وإنستغرام.", "تم التأكيد"] };
 const OWN_ARABIC = { aboutAr: "مخبز منزلي للكعك المخصص",
   servicesAr: "كعك مخصص، كب كيك", addressAr: "القوز، دبي" };
+// the files print the legal name in both scripts, as the client writes it
+const LEGAL = "Demo Bakery LLC / مخبز ديمو ذ.م.م";
 const FLOOR = (l: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: l === "en" ? "Custom cakes for families in Dubai"
@@ -57,6 +61,7 @@ const FLOOR = (l: Lang) => [
   { field: "licence", value: "Trade licence 1234567, Dubai" },
   // what both languages' files print, in the client's own words
   { field: "services", value: "Custom cakes, Cupcakes" },
+  { field: "legalName", value: LEGAL },
   ...Object.entries(OWN_ARABIC).map(([field, value]) =>
     ({ field, value }))];
 const LIST = ["logo", "business cards", "email signature", "stamp"];
@@ -68,7 +73,7 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: SECTOR }, { say: "Where will the logo be used?" },
   { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
-    floor: FLOOR(l), brief: [{ heading: "The business",
+    floor: allOf("logo-identity", FLOOR(l)), brief: [{ heading: "The business",
       text: "A home bakery in Dubai." }], deliverables: LIST,
     benchmarks: [], assets: { copy: false, photos: false, logo: false },
     sector: SECTOR, ready: true }];
@@ -76,15 +81,17 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => wholeTurn(
       turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
+    reviewer: yesReviewer });
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
     .ok).toBe(true);
   // the client types the Arabic lines themselves, in their first answer
   const said = SAY[l].slice(0, 3).map((x, i) => (i ? x
-    : [x, ...Object.values(OWN_ARABIC)].join("\n")));
+    : [x, LEGAL, ...Object.values(OWN_ARABIC)].join("\n")));
   for (const x of said) {
-    expect((await chat.reply(ref, x)).ok).toBe(true);
+    // with their story, long enough to be one (5dv): a story line is
+    // counted in the message it is answered from
+    expect((await chat.reply(ref, `${x}\n${STORY}`)).ok).toBe(true);
   }
   const yes = await chat.confirm(ref, SAY[l][3]!);
   expect(yes.ok, JSON.stringify(yes)).toBe(true);
