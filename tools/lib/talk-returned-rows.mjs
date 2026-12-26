@@ -13,17 +13,15 @@ export const WAITING = {
   'contact-check': 'claude/w-contact-check',
   'chat-reply': 'claude/w-chat-reply',
   // no maker prompt is reached by the probe: not walked at the seat yet
-  'make-judge': 'not walked: both paid makes spent',
-  'picture-judge': 'not walked: the remake is the flow\'s own',
+  // both paid makes are spent when the ruling comes: no maker is called
+  'make-judge': 'lead: no maker after the ruling',
+  'picture-judge': 'lead: no maker after the ruling',
   'people-judge': 'claude/w-one-row-n',
-  'site-return': 'not walked: writer is lib/site-ruled',
-  'ruled-used': 'not walked: writer is lib/site-ruled',
-  'ruled-hand-over': 'not walked: the maker is make, the app',
-  'ruled-approval-seats': 'not walked: approval rows walk it',
 };
 
 const road = (maker, ...work) => ({ maker, work });
 const TAKE = /The manager ruled on your piece/;
+const WRITER = /your document cannot stay as it is/;
 
 export const ROADS = {
   'approval-consult': road(/"copywriter",\[/, 'the first draft'),
@@ -43,6 +41,8 @@ export const ROADS = {
   'make-return': road(/Rules that bind you/, 'the document client-brief'),
   'open-talk': road(/"agent":"copywriter"/, 'How long may the hero line'),
   'rule-read': road(/Ours, marked live/, 'Ours, marked live.'),
+  'ruled-approval-seats': road(/"copy-deliverable",\[/, 'The hero line.'),
+  'ruled-hand-over': road(WRITER, 'The refused line of the document.'),
   'ruled-carried': road(/held\/x still stands/, 'the ring is clipped'),
   'ruled-talk-shelf': road(TAKE, 'I moved it.'),
   'second-read': road(/"sop",\[/, 'I cut what I could'),
@@ -75,8 +75,10 @@ export const ROADS = {
   'ruled-arabic-gate': road(/does not accept what was done/, 'حدّثنا عن'),
   'ruled-field-repair': road(/You repair one passage/, 'approved UAE'),
   'ruled-ideas': road(/Start from the buyer/, 'set 1 line 1'),
+  'ruled-used': road(WRITER, 'The refused line of the document.'),
   'screen-choice': road(/"seat":"choose"/, 'The views home'),
   'site-legal': road(/The writer is not content with your edit/, 'edit'),
+  'site-return': road(WRITER, 'The refused line of the document.'),
   'studies-choice': road(/name: creative-director/,
     'which moment comes first'),
   'study-sheet': road(/The ruling on the reel sheets/, 'Reel 1 sheet'),

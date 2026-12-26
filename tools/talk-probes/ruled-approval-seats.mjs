@@ -53,6 +53,7 @@ export default async function probe() {
       // a stand-in picture: the seats of a visual piece must see one
       look: async () => [{ name: 'page.png', type: 'image/png',
         bytes: Buffer.from('png') }] }),
-    rework: async () => {} }), heldWords(talks), SAME);
+    order: 'J1', work: () => 'The hero line.',
+    rework: counted(async () => {}) }), heldWords(talks), SAME);
   return { third: talks[0] };
 }
