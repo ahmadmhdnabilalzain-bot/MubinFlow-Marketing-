@@ -98,7 +98,7 @@ export function heldBy(lock) {
   let who = 'another process';
   let since = 'now';
   try {
-    // the lock's mark names its process (file-lock.mjs)
+    // the lock names its holder by process id (file-lock.mjs)
     const mark = fs.readFileSync(lock, 'utf8').trim();
     who = /"pid":(\d+)/.exec(mark)?.[1] ?? mark;
     since = fs.statSync(lock).mtime.toISOString();
