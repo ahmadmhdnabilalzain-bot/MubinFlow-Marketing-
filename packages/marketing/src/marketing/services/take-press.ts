@@ -2,7 +2,8 @@
 // monthly step of a month that has ended is never placed again, so its
 // row closes saying that nothing was bought.
 import {
-  marketingDayPeriodKey, type MarketingArtifactId, type MarketingTask,
+  marketingDayPeriodKey, marketingPeriodHas, marketingPeriodOf,
+  type MarketingArtifactId, type MarketingTask,
 } from "@payroll/contract";
 import { marketingIsPeriodic } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
@@ -14,13 +15,18 @@ import { marketingKept } from "./talks-read";
 export const MARKETING_MONTH_CLOSED =
   "This month's work is closed; nothing was bought.";
 
-/** Whether the task's step belongs to a month that is over. */
+/** Whether the task's step belongs to a month that has ended. */
 export async function marketingTakeOver(store: MarketingStoreOps,
   task: MarketingTask, at: string): Promise<boolean> {
   if (!marketingIsPeriodic(task.artifact as MarketingArtifactId)) {
     return false;
   }
   const day = marketingGulfDay(at);
+  const own = marketingPeriodOf(task.period ?? "");
+  // one still running or still to come is not over
+  if (!own || own.start > day || marketingPeriodHas(task.period!, day)) {
+    return false;
+  }
   const now = await marketingPeriodAt(store, task.client, day)
     ?? marketingDayPeriodKey(day);
   return task.period !== now;
