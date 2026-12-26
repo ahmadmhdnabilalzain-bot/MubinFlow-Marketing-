@@ -4,6 +4,7 @@
 // content (files and bytes by their hash), the scope, and how many times
 // that same request was made before in this run. A failed call, thrown
 // or returned as `ok: false`, files nothing and is asked again.
+import { keptPaid } from './needed-file.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,11 +13,22 @@ import { writeAtomic } from './atomic-write.mjs';
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 
 /** A request as stable text: bytes and named files by their content. */
+/** A file sent with a call, by its bytes; by its name only where there is
+ * no such file, never where it cannot be read. */
+function sent(file) {
+  try {
+    return sha(fs.readFileSync(file));
+  } catch (e) {
+    if (e.code === 'ENOENT') return stable(file);
+    throw e;
+  }
+}
+
 function stable(v, key) {
   if (Buffer.isBuffer(v)) return sha(v);
   if (Array.isArray(v)) {
     return v.map((x) => (key === 'files' && typeof x === 'string'
-      && fs.existsSync(x) ? sha(fs.readFileSync(x)) : stable(x)));
+      ? sent(x) : stable(x)));
   }
   if (v && typeof v === 'object') {
     return Object.fromEntries(Object.keys(v).sort()
@@ -43,9 +55,11 @@ export function journaled(dir, scope, call) {
     const n = seen.get(same) ?? 0;
     seen.set(same, n + 1);
     const file = path.join(dir, `${same.slice(0, 32)}-${n}.json`);
-    if (fs.existsSync(file)) {
+    const had = keptPaid(file, 'journalled answer', { dir },
+      (bytes) => JSON.parse(bytes.toString('utf8'), unpack));
+    if (had !== null) {
       onReplay.forEach((told) => told(req));
-      return JSON.parse(fs.readFileSync(file, 'utf8'), unpack);
+      return had;
     }
     const answer = await call(req);
     if (answer?.ok === false) {
