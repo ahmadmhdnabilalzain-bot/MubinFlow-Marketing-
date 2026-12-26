@@ -4,8 +4,6 @@
 // read (LEDGER 5br), never cut by the word. Our own drafted lines are no
 // fact and no proof.
 
-import { SPOKEN } from './social-script-words.mjs';
-
 /** A line we drafted ourselves: marked `drafted`, or by its source. */
 export const isDrafted = (x) => x?.drafted === true
   || /^(our draft|drafted by us)/i.test(x?.source ?? '');
@@ -66,40 +64,3 @@ export function textClaims(text, p, brief) {
   return [...new Set(figures)].map((x) => `the figure "${x}" is in no `
     + 'filed fact: write it without the figure');
 }
-
-// a colour, a file or an id is no word a reader meets
-const CODE = /^(#[0-9a-f]{3,8}|[a-z0-9]+([-_./][a-z0-9]+)+)$/i;
-// the briefs of pictures are not words; refused things are cut from them
-const SEEN = ['picture', 'screen'];
-
-/** The piece with every sentence `bad(sentence)` names taken out; a text
- * left with nothing is empty, never the offending words again. */
-export function withoutSentences(w, bad, { pictures = false } = {}) {
-  const clean = (text) => (CODE.test(text) ? text
-    : text.split(/(?<=[.!?؟\n])/).filter((s) => !bad(s)).join('').trim());
-  // `only`: in a script, the words it says; ids and notes are left
-  const walk = (v, key, only) => {
-    if (SEEN.includes(key) && !pictures) return v;
-    if (typeof v === 'string') return !only || pictures
-      || only.includes(key) ? clean(v) : v;
-    if (Array.isArray(v)) return v.map((x) => walk(x, key, only));
-    if (!v || typeof v !== 'object') return v;
-    return Object.fromEntries(Object.entries(v)
-      .map(([k, x]) => [k, walk(x, k, only)]));
-  };
-  const out = { ...w };
-  for (const k of ['caption', ...pictures ? ['picture'] : []]) {
-    if (w[k]) out[k] = walk(w[k], k);
-  }
-  if (w.adScript) out.adScript = walk(w.adScript, 'adScript', SPOKEN);
-  if (w.design) out.design = { ...w.design,
-    ...(w.design.copy ? { copy: walk(w.design.copy) } : {}),
-    ...(w.design.slides ? { slides: walk(w.design.slides) } : {}) };
-  if (w.motion) out.motion = { ...w.motion, props: walk(w.motion.props) };
-  if (w.film) out.film = walk(w.film, 'film', SPOKEN);
-  return out;
-}
-
-/** The piece without the sentences that claim what nothing holds. */
-export const withoutClaims = (w, p, brief) => withoutSentences(w,
-  (s) => textClaims(s, p, brief).length > 0);

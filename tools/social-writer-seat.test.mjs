@@ -53,13 +53,13 @@ for (const seat of [undefined, 'code', 'lead']) {
   });
 }
 
-test('a plain post written by code is not drawn', async () => {
+test('a post its writer cannot mend is held and not drawn', async () => {
   const post = { kind: 'post', platform: 'instagram', day: '2026-12-24',
     picture: 'Loaves', caption: { en: 'Saves 10 hours.' } };
   const { seams, paid } = rig(post);
   const got = await seams.makeSet('c', 'o1', 1, AT);
   assert.equal(got.ok, false);
-  assert.match(got.message, /copywriter/);
+  assert.match(got.message, /held for our team.*figure "10"/);
   assert.deepEqual(paid, []);
 });
 

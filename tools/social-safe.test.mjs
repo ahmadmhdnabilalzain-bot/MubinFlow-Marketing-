@@ -5,12 +5,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { memoryRecords }
   from '../packages/worker-service/src/records.ts';
-import { rankHits, textClaims, withoutClaims }
+import { rankHits, textClaims }
   from './lib/social-claims.mjs';
 import { positionedBrief, shaped } from './lib/social-buyer-profile.mjs';
 import { OURS } from './lib/client-dossier-positioning.mjs';
 import { listFaults } from './lib/social-piece-faults.mjs';
-import { safe } from './lib/social-safe.mjs';
+import { findings } from './lib/social-safe.mjs';
 import { claimFaults } from './lib/social-positioning.mjs';
 
 const brief = { languages: ['en'],
@@ -44,36 +44,27 @@ test('the figures and ranks of the brief, in both languages', () => {
   assert.deepEqual(textClaims('Bring the car in today.', p, brief), []);
 });
 
-test('a text that is only a claim is left empty, never put back', () => {
-  const out = withoutClaims({ caption: { en: 'Done in 2 hours.' },
-    design: { copy: { en: { headline: 'Saves you 10 hours' } } } }, {},
-  brief);
-  assert.equal(out.caption.en, '');
-  assert.equal(out.design.copy.en.headline, '');
-});
-
 const piece = (headline, caption, more = {}) => ({ kind: 'post',
   picture: 'A car on a lift', campaign: { things: [] },
   caption: { en: caption }, design: { copy: { en: { headline } } },
   ...more });
 
-test('the offending sentence goes; the rest stands', () => {
-  const got = safe(piece('Brakes that bite', 'Bring it in. Done in 2 '
-    + 'hours.'), brief, { langs: ['en'] });
-  assert.equal(got.way, 'sentences removed');
-  assert.equal(got.w.caption.en, 'Bring it in.');
+test('a finding names its sentence, and the piece is left as it was', () => {
+  const w = piece('Brakes that bite', 'Bring it in. Done in 2 hours.');
+  const before = structuredClone(w);
+  const got = findings(w, brief, {});
+  assert.equal(got.length, 1);
+  assert.match(got[0], /^"Done in 2 hours\.": the figure "2"/);
+  assert.deepEqual(w, before);
+  assert.deepEqual(findings(piece('Come in', 'Call us.'), brief, {}), []);
 });
 
-test('a text that cannot be saved is held as it was, never rewritten',
-  () => {
-    for (const w of [piece('The best in town', 'Saves 10 hours.'),
-      piece('Come in', 'Call us.', { picture: 'A cartoon mascot waves' })]) {
-      const got = safe(w, brief, { langs: ['en', 'ar'],
-        things: ['cartoon mascot'] });
-      assert.equal(got.way, 'held');
-      assert.equal(got.w, w);
-    }
-  });
+test('a refused thing is found wherever it stands', () => {
+  const rules = { things: ['cartoon mascot'] };
+  const got = findings(piece('Come in', 'Call us.',
+    { picture: 'A cartoon mascot waves' }), brief, rules);
+  assert.match(got.join(), /"A cartoon mascot waves": the client refused/);
+});
 
 test('a long text stalls no check', () => {
   const long = ['كلمة '.repeat(4000), 'word '.repeat(4000),
@@ -125,31 +116,12 @@ test('ids, timings and picture notes of a script are no claim', () => {
   assert.deepEqual(claimFaults(w, undefined, brief), []);
 });
 
-test('a reel loses the unfiled figure and stays a video', () => {
+test('a reel\'s figure is found in its film words and script', () => {
   const w = reelOf({ film: { shots: [{ scene: 'A bay',
     line: 'Bring it in. Fixed in 2 hours.', text: 'Come in' }] },
   adScript: { proofRefs: [{ id: 'P1' }], body: [{ id: 'b1', proof: 'P1',
     say: 'Come in. 500 cars fixed.' }] } });
-  const got = safe(w, brief, { langs: ['en'] });
-  assert.equal(got.way, 'sentences removed');
-  assert.equal(got.w.kind, 'reel');
-  assert.equal(got.w.film.shots[0].line, 'Bring it in.');
-  assert.deepEqual(got.w.adScript.body[0], { id: 'b1', proof: 'P1',
-    say: 'Come in.' });
-  assert.equal(got.w.adScript.proofRefs[0].id, 'P1');
+  const got = findings(w, brief, {}).join('\n');
+  assert.match(got, /"Fixed in 2 hours\.": the figure "2"/);
+  assert.match(got, /"500 cars fixed\.": the figure "500"/);
 });
-
-test('a reel that cannot lose the figure is held, never a static post',
-  () => {
-    for (const w of [
-      reelOf({ motion: motion({ from: 0, to: 500 }) }),
-      reelOf({ film: { shots: [{ scene: 'A bay',
-        line: 'Fixed in 2 hours.' }] } }),
-      { ...reelOf({ motion: motion({ text: 'Come in' }) }), kind: 'story',
-        caption: { en: 'Saves 10 hours.' } }]) {
-      const got = safe(w, brief, { langs: ['en'] });
-      assert.equal(got.way, 'held', JSON.stringify(w));
-      assert.equal(got.w.kind, w.kind);
-      assert.match(got.faults.join(), /figure/);
-    }
-  });
