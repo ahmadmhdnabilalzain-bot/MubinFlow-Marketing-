@@ -26,6 +26,8 @@ const said = (q) => {
   if (q.step !== 'talk') {
     return JSON.stringify({ verdict: 'differs', note: 'the headline' });
   }
+  // the ruler says nothing of a ruled build: silence buys no second
+  if (q.task.includes('Having seen the changed build')) return '';
   if (q.task.includes('"stands"')) return ruled(RULING, false);
   return q.task.includes('this ruling') ? had('I have the ruling.')
     : 'Understood.';
