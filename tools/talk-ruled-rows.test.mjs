@@ -13,7 +13,7 @@ import { rowAfter, verdictProblems } from './lib/interface-beat.mjs';
 import { held2 } from './lib/logo-rows.mjs';
 import { agentSeat } from './lib/talk-seats.mjs';
 import { makerWords } from './talk-probes/version-kit.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 
 const REFUSES = JSON.stringify({ confirmed: false, words: 'Which line?' });
 const haveOf = (silent, who) => (who === silent ? REFUSES
@@ -60,7 +60,8 @@ for (const silent of ['copywriter', 'account-manager']) {
         ? ruled('Keep it as read.', true) : READING };
     });
     await assert.rejects(readComment({ ask, model: 'm', service: 'social',
-      comment: 'bigger photo', keep: { talks: [], id: 'c/a1/reading' } }),
+      comment: 'bigger photo',
+      keep: { talks: jobTalks(), id: 'c/a1/reading' } }),
     /the reading is held/);
   });
 }
@@ -70,9 +71,14 @@ const lost = (round) => ({ template: 't', round, outcome: 'lose',
 
 for (const silent of ['web-developer', 'creative-director']) {
   test(`templates beat, ${silent} never confirms: the command fails`,
-    async () => {
+    async (t) => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beat-'));
       const file = path.join(dir, 'v.json');
+      // the beat's held row goes to its job folder under this root
+      const root = process.env.MF_JOBS_ROOT;
+      process.env.MF_JOBS_ROOT = dir;
+      t.after(() => (root === undefined ? delete process.env.MF_JOBS_ROOT
+        : (process.env.MF_JOBS_ROOT = root)));
       const say = capped(async (who, c) => {
         if (c.task.includes('"stands"')) return ruled('It stands.', true);
         if (c.task.includes('"confirmed"')) return haveOf(silent, who);

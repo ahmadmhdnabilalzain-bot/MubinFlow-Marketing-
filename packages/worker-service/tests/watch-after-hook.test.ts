@@ -28,7 +28,11 @@ describe("the watch's seats", () => {
     const seen: SeatCall[] = [];
     expect(await seats('{"en":"No price yet.","ar":"لا سعر بعد."}', seen)
       .write(ask)).toEqual({ en: "No price yet.", ar: "لا سعر بعد." });
-    expect(seen[0]!.role).toBe("account-manager");
+    expect(seen[0]!.role).toBe("client-onboarding");
+    // writer and passer are never one seat
+    await seats('{"ok":true,"lost":false,"reason":"","words":"Good."}',
+      seen).watch(INPUT as never);
+    expect(seen.at(-1)!.role).toBe("account-manager");
     expect(await seats('{"en":"No price yet.","ar":"None."}').write(ask))
       .toBeNull();
     expect(await seats("sorry").write(ask)).toBeNull();
@@ -39,6 +43,6 @@ describe("the watch's seats", () => {
     const tick = watchAfterHook({ ports: { store: store as never } },
       seats(""));
     expect(await tick("2026-12-20T09:00:00.000Z"))
-      .toEqual({ acted: 0, held: 0 });
+      .toEqual({ acted: 0, held: 0, failed: 0 });
   });
 });

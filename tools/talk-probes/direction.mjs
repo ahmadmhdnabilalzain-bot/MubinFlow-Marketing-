@@ -10,6 +10,7 @@ import { makeDirections } from '../lib/social-directions.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const THREE = JSON.stringify({ pick: 1, options: [
   { say: 'Bread arrives before the first guest sits down', why: 'Mornings' },
@@ -18,9 +19,10 @@ const THREE = JSON.stringify({ pick: 1, options: [
 
 // recorded stand-ins: the three directions, and the writer's yes or
 // question; `lost` fails the writer, as a run that dies would
-function run({ takes, lost }) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-talk-'));
+function run({ takes, lost },
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-talk-'))) {
   const file = path.join(dir, 'talks.json');
+  fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
   let reads = 0;
   const say = async (_role, step) => {
     if (step === 'have') return had('I have the ruling.');
@@ -33,8 +35,9 @@ function run({ takes, lost }) {
   };
   const done = makeDirections({
     ask: counted(async () => ({ text: THREE })),
-    brief: {}, say: counted(say), ...fileTalks(file) });
-  return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
+    brief: {}, say: counted(say), order: 'J1', dir, ...fileTalks(file) });
+  return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
+    again: () => run({ takes, lost }, dir).done };
 }
 
 export default async function probe() {
@@ -44,6 +47,6 @@ export default async function probe() {
   const good = run({ takes: 1 });
   await good.done;
   const never = run({ takes: 99 });
-  await never.done;
+  await step(() => never.done, undefined, never.again);
   return { block, confirmed: good.talks()[0], third: never.talks()[0] };
 }

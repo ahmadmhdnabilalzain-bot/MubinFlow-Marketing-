@@ -11,6 +11,7 @@ import { writerGate } from './arabic-talk.mjs';
 import { formOfWritten } from './social-order-form.mjs';
 import { refusedOf } from './social-order-kept.mjs';
 import { kindsOf, withPiece } from './action-steps.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 export function keepingDoors(k) {
   const {
@@ -45,7 +46,7 @@ export function keepingDoors(k) {
         dialect: (await briefOf(c, o))?.dialect });
     }
     fs.mkdirSync(dir(c, o), { recursive: true });
-    fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
+    writeAtomic(sidecar(c, o, id), JSON.stringify(w));
   };
   const asPiece = (id, w, r, film) => ({ id, kind: w.kind,
     platform: w.platform, day: w.day, caption: w.caption,

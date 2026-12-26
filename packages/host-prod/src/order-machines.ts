@@ -22,7 +22,11 @@ import { afterReadBack } from "./read-back-order";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
-import { openWebsiteOrder } from "./website-open";
+import { openedAtLast, tellUnopened } from "./paid-not-started";
+import {
+  OTHER_ORDER, openWebsiteOrder, otherOrderStands, standingOrder,
+  tellOtherOrder,
+} from "./website-open";
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
@@ -42,6 +46,10 @@ export interface OrderMachine {
   owns(client: string, order: string, service: string):
   boolean | Promise<boolean>;
   paid(p: Paid): Promise<Started>;
+  /** Why a paid order cannot be started here, told to our team by the
+   * call: then the client is told of no next step. */
+  held?(client: string, order: string):
+  Promise<{ why: string; again: boolean } | null>;
 }
 
 /** The search order's doors: the ports the jobs table's search order
@@ -117,6 +125,12 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
     x.slot);
   if (w.order) out.push({ id: "website",
     owns: (_c, _o, v) => v.startsWith("web"),
+    async held(client, order) {
+      const dir = w.env?.MARKETING_ORDERS_DIR;
+      if (!dir || !otherOrderStands(dir, client, order)) return null;
+      await tellOtherOrder(h, client, order, standingOrder(dir, client));
+      return { why: `website: ${OTHER_ORDER}`, again: true };
+    },
     async paid(p) {
       // the paid order's file is opened from its signed intake first
       // (WL-1); the payment is kept either way (WL-2)
@@ -126,8 +140,14 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
         : undefined;
       await applyPayments(h.db, w.order!.files);
       // not opened: the order stays open and is tried again
-      if (open && !open.ok) return { ok: true, retry: true,
-        message: `website: ${open.message}` };
+      if (open && !open.ok) {
+        // another order's file has its own row, told above
+        if (open.code !== "other-order") {
+          await tellUnopened(h, p.client, p.order, open.code, open.message);
+        }
+        return { ok: true, retry: true, message: `website: ${open.message}` };
+      }
+      if (open) await openedAtLast(h, p.client, p.order);
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
@@ -179,6 +199,13 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
 export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
   return async (client: string, order: string): Promise<Started> => {
     const o = await h.ports.store.get(client, "signup-order", order);
+    // the order first: held or unpaid money starts nothing
+    if (!o.ok && o.code !== "not-found") {
+      return { ok: false, message: "the order could not be read" };
+    }
+    if (o.ok && o.record.state !== "paid") {
+      return { ok: true, message: "the order is not paid: nothing starts" };
+    }
     const service = o.ok ? o.record.service ?? "" : "";
     // only the verified events the call-back settled count (4qx): the
     // record is `signup-payment`; with none, nothing is paid. An order
@@ -193,6 +220,13 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "
         + "payment event is on record for this order: nothing is paid" };
+      // an order that cannot start: nothing is applied or promised
+      const held = await m.held?.(client, order);
+      // queued again by the clock while nobody has acted
+      if (held) {
+        return { ok: true, message: held.again ? `${held.why}; `
+          + await openLater(h, client, order, held.why) : held.why };
+      }
       // said at payment, whatever the work or the read-back does next
       await tellReceived(h, client, order);
       let first: string | undefined, again = false;
@@ -209,6 +243,8 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       return { ok: true, ...(first ? { first } : {}),
         ...(said.length ? { message: said.join("; ") } : {}) };
     }
+    // paid is received, whatever this host can start
+    if (events.length > 0) await tellReceived(h, client, order);
     return { ok: true, message: `${service || order}: no order machine `
       + "is joined for it on this host" };
   };

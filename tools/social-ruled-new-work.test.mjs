@@ -1,6 +1,7 @@
 // The film script and the ideas after a ruling that does not let them
 // stand: acted on only by new work that passes its checks, made by a maker
 // given the ruling's words; else held, with nothing bought after it.
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -53,7 +54,7 @@ const NO = { settled: false, words: 'The hour is still not there.' };
 const asksCheck = (q) => q.task.includes('Confirm or not');
 
 const film = (rewrite, buyer = onRuled, check = YES) => {
-  const w = { got: { script: script('Bread by 6.'), base: '',
+  const w = { got: { talks: jobTalks(), script: script('Bread by 6.'), base: '',
     reading: { myBusiness: false } }, tasks: [] };
   const write = async (task) => { w.tasks.push(task);
     const got = rewrite(task);
@@ -173,12 +174,13 @@ test('film: an unreadable rewrite counts as a try, and says why',
   });
 
 test('a maker not ready is asked again, however often', async () => {
-  const w = { page: 'first', calls: 0, talks: [] };
+  const w = { page: 'first', calls: 0, talks: jobTalks() };
   const run = () => settle(w.talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
     spent: true, rule: async () => ({ stands: false, words: RULING }),
     have: async () => ({ confirmed: true, words: 'I have it.' }),
+    material: () => w.page,
     act: onNewWork(() => w.page, async () => {
       w.calls += 1;
       if (w.calls < 3) return LATER;

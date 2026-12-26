@@ -54,6 +54,14 @@ async function factsOf(h: ProdHost, client: string, order: string) {
   return { order: o.record, answers: floor, sector, sectorWords };
 }
 
+/** Why there is nothing to write a page from. */
+async function noFacts(h: ProdHost, client: string, order: string) {
+  const o = await h.ports.store.get(client, "signup-order", order);
+  return o.ok && !o.record.service
+    ? "no service is set for the paid order"
+    : "the paid order's record cannot be read";
+}
+
 /** What a page would be made from now: a change in it, and nothing
  * else, lets a held page be asked again. */
 async function inputs(h: ProdHost, make: ReadBack, client: string,
@@ -123,8 +131,7 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
   }
   if (!page) {
     await held(!now.site && now.facts === null
-      ? "the paid order's record cannot be read"
-      : "the review is held");
+      ? await noFacts(h, client, order) : "the review is held");
     return false;
   }
   if ("refused" in page) {
@@ -146,6 +153,10 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
 async function one(h: ProdHost, make: ReadBack, client: string,
   order: string): Promise<string | null> {
   const records = pgRecords(h.db, h.time.iso), key = `${client}/${order}`;
+  // held or unpaid money makes no page and starts nothing
+  const o = await h.ports.store.get(client, "signup-order", order);
+  if (!o.ok && o.code !== "not-found") return null;
+  if (o.ok && o.record.state !== "paid") return null;
   const r = await records.get<OrderReadBack>(ORDER_READ_BACK, key);
   if (r?.status === "awaiting-client") return null;
   if (r?.status !== "confirmed") {

@@ -39,9 +39,12 @@ async function alarmed(store: MarketingStore, client: string,
   t: MarketingTalk, who: string, at: string, up: boolean): Promise<void> {
   if (await marketingAboutHeld(store, t)) return;
   const subject = marketingTalkHeldSubject(t);
-  if (!await marketingHeldAlarm(store, client, subject, subject,
+  if (!await marketingHeldAlarm(store, client, { talk: t, subject },
+    subject,
     `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
-    at)) throw new Error(`talk ${t.id}: no alarm could be raised`);
+    at, undefined, "account-manager", "talk-open")) {
+    throw new Error(`talk ${t.id}: no alarm could be raised`);
+  }
   if (up) {
     const got = await store.get(client, "alarm", `talk-held/${subject}`);
     if (!got.ok) throw new Error(got.message);

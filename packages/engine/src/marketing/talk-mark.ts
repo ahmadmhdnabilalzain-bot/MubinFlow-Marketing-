@@ -2,15 +2,17 @@
 // stand": the work as one short mark, taken when the ruling is put to its
 // maker and again when the maker says it is done.
 
-/** Layout that shows as nothing: soft hyphen, zero widths, joiners,
- * direction marks and isolates. Only the comparison drops them. */
-const INVISIBLE = /[\u00AD\u061C\u200B-\u200F\u2060\u2066-\u2069\uFEFF]/g;
+// Unicode format characters show as nothing (hyphen, joiners, direction
+// marks), but for these signs, which are drawn and so count.
+const DRAWN = "\\u0600-\\u0605\\u06DD\\u070F\\u0890\\u0891\\u08E2"
+  + "\\u{110BD}\\u{110CD}";
+const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}`, "gu");
 
-/** JSON written as text is read as what it says. */
+/** The value a text holds where it is JSON written as text. */
 function inner(text: string): unknown {
   if (!/^\s*[[{"]/.test(text)) return undefined;
   try {
-    return JSON.parse(text) as unknown;
+    return JSON.parse(text);
   } catch {
     return undefined;
   }
@@ -25,6 +27,9 @@ function plain(v: unknown, skip: readonly string[]): unknown {
   }
   if (Array.isArray(v)) return v.map((x) => plain(x, skip));
   if (v === null || typeof v !== "object") return v;
+  if ("toJSON" in v && typeof v.toJSON === "function") {
+    return plain(v.toJSON(), skip);
+  }
   return Object.fromEntries(Object.entries(v)
     .filter(([k, x]) => !skip.includes(k) && x !== undefined)
     .sort(([a], [b]) => (a < b ? -1 : 1))
@@ -40,8 +45,8 @@ function fnv(s: string, start: number): string {
   return h.toString(16).padStart(8, "0");
 }
 
-/** Key order, spacing, invisible marks and the way a letter is
- * composed make no difference; `skip` names the
+/** The app's side of the one rule (5dp, tools/lib/really-changed.mjs):
+ * layout makes no difference, a letter's case does; `skip` names the
  * fields that are not the work, at any depth. */
 export function marketingMarkOf(work: unknown,
   skip: readonly string[] = []): string {

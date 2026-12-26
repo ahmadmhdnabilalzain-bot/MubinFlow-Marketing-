@@ -5,17 +5,20 @@
 import type {
   MarketingSupportEntry, MarketingSupportReply,
 } from "@payroll/contract";
+import { marketingHeldOver } from "./talks-held";
 import { marketingKeyedId } from "./common";
 import type { MarketingStore } from "../ports/store";
 import type { MarketingSupportDrafter } from "./support-answer";
 import {
-  marketingSupportPassedBy, marketingSupportRead,
+  marketingSupportBlank, marketingSupportPassedBy, marketingSupportRead,
   type MarketingSupportWords,
 } from "./support-words";
 import { marketingSupportHeld } from "./support-reask";
 import {
   marketingSupportBanned, marketingSupportRuled,
 } from "./support-ruled";
+import { marketingSupportByPerson } from "./support-by-person";
+import { marketingSupportStopped } from "./support-matter";
 import {
   marketingTalkDue, type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -23,6 +26,10 @@ import {
 export const marketingSupportQueue = async (env: { store: MarketingStore;
   now: () => string }, e: MarketingSupportEntry, id: string,
 text: { en: string; ar: string }) => {
+  // the door that sends: marks alone never reach a client, and the
+  // matter is looked at right before anything is queued
+  if (marketingSupportBlank(text)) return false;
+  if (await marketingSupportStopped(env.store, e)) return true;
   const m = await env.store.create(e.client, "client-message", {
     id, client: e.client, direction: "out", state: "queued",
     reason: "support-reply", text, to: e.email, at: env.now() });
@@ -78,12 +85,19 @@ Promise<boolean> {
   const t = await env.store.get(e.client, "consult",
     marketingKeyedId("talk-support", e.client, e.id));
   if (!t.ok) return t.code === "not-found";
-  if (t.record.state !== "confirmed") return true;
+  if (t.record.state !== "confirmed") {
+    return marketingSupportByPerson(env, e, prior, t.record, t.version,
+      { read: passedOf, record, closed });
+  }
   if (marketingTalkDue(t.record)) {
     return marketingSupportRuled(env, draft, e, prior, t.record, t.version);
   }
   if (!prior.some((r) => r.waits || r.id.endsWith("/r9"))
     && t.record.stands !== false) return true;
+  // the owner has answered: the line that says they will is out of date
+  const told = await env.store.get(e.client, "owner-answer", `oa-${e.id}`);
+  if (told.ok) return closed(env, e.client, t.record.id);
+  if (told.code !== "not-found") return false;
   const w = passedOf(t.record);
   if (w === null) {
     return marketingSupportHeld(env.store, e, t.record.to, env.now(),
@@ -100,12 +114,11 @@ async function closed(env: { store: MarketingStore; now: () => string },
   client: string, talk: string): Promise<boolean> {
   const l = await env.store.list(client, "alarm", (a) =>
     a.kind === "talk-held" && a.subject.startsWith(`talk ${talk}`)
-    && a.answer === undefined && a.closedAt === undefined);
+    && a.closedAt === undefined);
   if (!l.ok) return false;
-  for (const { record, version } of l.records) {
-    const w = await env.store.replace(client, "alarm",
-      { ...record, closedAt: env.now() }, version);
-    if (!w.ok) return false;
+  for (const { record } of l.records) {
+    if (!await marketingHeldOver(env.store, client, record.subject,
+      "the reply is sent", env.now())) return false;
   }
   return true;
 }

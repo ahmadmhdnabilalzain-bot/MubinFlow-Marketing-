@@ -2,6 +2,7 @@
 // kept on file, a talk whose answerer works in a later run, one call for
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
+import { changed } from './really-changed.mjs';
 import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -199,7 +200,7 @@ export async function mendTalk(talks, { id, channel, opener, answerer,
         : { event: filedAs(made.version, made.file), words: made.words };
     }
     left = await look();
-    return left.join('; ') === before ? { nothing: true }
+    return !changed(before, left.join('; ')) ? { nothing: true }
       : { event: 'The work was made again.',
         words: made.words ?? await up.mended?.(answerer, t, [order]) };
   };

@@ -86,7 +86,7 @@ function bodyOf(said, pages, order, stamp, dead) {
       evidence: f.evidence, recommendation: f.recommendation,
       owner: f.owner }));
   return c.MarketingCroAuditBody.parse({
-    scope: { business: String(order.client ?? 'the client').slice(0, 300),
+    scope: { business: String(order.client ?? 'the client'),
       build: String(stamp), pages: pages.map((p) => p.page) },
     verdict: { result: findings.length ? 'fail' : 'pass',
       summary: said.summary },
@@ -148,7 +148,8 @@ async function signed(ctx, pages, stamp, dead) {
   const none = { refused: 'the creative director refused to sign without '
     + 'a reason' };
   if (!first.why && !open) return none;
-  const talk = await signTalk({ file: ctx.file, say }, open?.stamp ?? stamp, {
+  const talk = await signTalk({ file: ctx.file, say,
+    jobNumber: ctx.jobNumber }, open?.stamp ?? stamp, {
     why: first.why ?? open.question,
     work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
     sign: async () => {

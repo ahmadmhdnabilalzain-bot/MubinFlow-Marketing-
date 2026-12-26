@@ -7,9 +7,14 @@
 // asked again by the order's clock.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
+import { heldList, writeList } from './held-list.mjs';
+import { keepHandIn } from './hand-in-note.mjs';
+import { commandNow } from './hand-in.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
-import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
+import { askAgain, judgeSeats, plain, talkShelf }
+  from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { goesOn } from './talk-state.mjs';
@@ -24,8 +29,14 @@ function tell(a, t) {
     return;
   }
   const file = path.join(root, a.job, 'people', 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  // read and written in one turn of the list's lock
+  withFile(file, () => fileRow(file, a, t));
+}
+
+/** The floor's row of talk `t` of `a`, once. */
+function fileRow(file, a, t) {
+  const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
   const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
@@ -35,16 +46,15 @@ function tell(a, t) {
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
-  fs.mkdirSync(path.dirname(file), { recursive: true });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
+  // a silent maker of a confirmed ruling is marked on the hold itself
   const quiet = silentHeld(t)
     || t.turns.findLast((x) => x.refusal)?.silent === true
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
-  fs.writeFileSync(file, `${JSON.stringify([...rows, { ...row,
-    verdict: path.resolve(a.out),
+  writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
     ...(top && { to: 'operations-manager' }),
-    ...(quiet && { clock: true }) }], null, 1)}\n`);
+    ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
 
@@ -59,6 +69,9 @@ export function holdRuled(a, talk) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }
   if (goesOn(t)) return undefined;
+  // whoever tells of this talk says how the new piece is handed in
+  keepHandIn(path.dirname(path.resolve(a.out)), t.id, commandNow(a.order
+    ? { MF_ORDER_FILE: a.order } : {}));
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }
@@ -108,7 +121,8 @@ async function releaser(out, by) {
 async function comeBack(v, t, seats, put) {
   const s = seats ?? judgeSeats({ job: v.jobNumber });
   const at = new Date().toISOString();
-  put(await withOrderFile(v.orderFile, () => s.back(t, at)));
+  put(await withOrderFile(v.orderFile,
+    () => askAgain(v.jobNumber, s)(t, at)));
 }
 
 /** The person's release: their words are filed, then whoever is still
@@ -117,21 +131,12 @@ async function comeBack(v, t, seats, put) {
 async function release(v, t, seats, put, words, by) {
   const freed = plain(reopen(t, words, by));
   put(freed);
-  const { marketingTalkEnded, marketingTalkMute, marketingTalkSilenced,
-    marketingTalkUp } = await import(
+  const { marketingTalkEnded, marketingTalkUp } = await import(
     '../../packages/engine/src/marketing/index.ts');
-  const now = () => new Date().toISOString();
-  let last = freed;
-  const keep = (x) => { last = x; put(x); };
-  try {
-    keep(await withOrderFile(v.orderFile, () => marketingTalkUp(freed,
-      seats ?? judgeSeats({ job: v.jobNumber }), now, keep)));
-  } catch (e) {
-    // a manager silent again is held again, and the clock asks it
-    if (!marketingTalkSilenced(last).includes(last.ruler)) throw e;
-    keep(marketingTalkMute(last, last.ruler, now()));
-  }
-  put(marketingTalkEnded(last, now()));
+  const after = await withOrderFile(v.orderFile, () => marketingTalkUp(freed,
+    seats ?? judgeSeats({ job: v.jobNumber }),
+    () => new Date().toISOString(), put));
+  put(marketingTalkEnded(after, new Date().toISOString()));
 }
 
 /** The release of a held floor piece, from its verdict file; `by` is the

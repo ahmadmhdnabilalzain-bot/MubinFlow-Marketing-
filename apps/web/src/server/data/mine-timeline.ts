@@ -1,6 +1,7 @@
 // Reads the records of the seat's own client's latest order for its
 // timeline (LEDGER 4yn). It only reads and hands them to the mapping in
 // lib/order-timeline.ts; nothing else of a record leaves the server.
+import { awaitsPayment } from "../made-work";
 import { marketingJobEventKey } from "@payroll/contract";
 import type { MarketingStoreOps } from "@payroll/marketing/marketing";
 import { beforePayment,
@@ -206,7 +207,7 @@ async function timelineOf(seat: Seat, s: Store, client: string,
   const ended = endedFrom(found.records.history ?? [],
     [...passed, ...all.map((e) => e.step)]);
   if (ended) passed.push("finished");
-  const owed = paymentsOn() && order !== undefined && !order.paidAt;
+  const owed = awaitsPayment(order);
   return { ended,
     entries: forPayments(owed ? beforePayment(all) : all, paymentsOn()),
     order: order?.id, job: job?.number ?? null, owed,

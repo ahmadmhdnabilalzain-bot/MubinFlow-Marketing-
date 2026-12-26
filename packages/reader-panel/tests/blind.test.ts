@@ -16,7 +16,8 @@ const say = (...answers: unknown[]): ModelSession & { n: number } => {
 const q = { role: "Reader of a product shot", question: "Is it right?",
   material: "a jar" };
 const go = (s: ModelSession, pictures?: string[]) => blindCheck(
-  { session: s, model: "m", limits, ...(pictures ? { pictures } : {}) }, q);
+  { client: "demo", session: s, model: "m", limits,
+      ...(pictures ? { pictures } : {}) }, q);
 
 describe("blind reader", () => {
   it("clears only on `clear`", async () => {

@@ -47,9 +47,9 @@ export function marketingTalkNote(t: MarketingTalk, by: string,
 
 /** `t` held until a person releases it, for `words`. */
 export const marketingTalkHold = (t: MarketingTalk, by: string,
-  words: string, at: string, silent = false): MarketingTalk =>
-  marketingTalkNote(t, by, words, at,
-    { refusal: true, ...(silent && { silent }) });
+  words: string, at: string,
+  more: { silent?: boolean } = {}): MarketingTalk =>
+  marketingTalkNote(t, by, words, at, { refusal: true, ...more });
 
 /** `by` asked for `what` until `ok`; `got` is null once its asks are
  * used up. */

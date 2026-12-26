@@ -32,7 +32,6 @@ const add = (d, ...f) => marketingDossierAdd(d, f, AT).dossier;
 const empty = () => marketingEmptyDossier('a');
 const sheetAsk = (facts) => async ({ role }) => ({ text: role
   === 'client-onboarding' ? JSON.stringify({ facts })
-  // the second reader says in words that nothing is lost
   : '{"lost":[],"wrong":[]}' });
 const file = (records, more, facts) => fileDocument(records, 'a',
   { name: 'brochure.pdf', service: 'website',

@@ -113,7 +113,9 @@ async function again(o: Run, note: string) {
   const round = o.kept.talk.turns.filter((x) => x.kind === "again"
     || x.kind === "ruling").length;
   for (const l of o.lines) {
-    o.kept.caps[l.platform] = await bidOf(o.r, l, note, round);
+    // the specialist changes the cap that was said against
+    o.kept.caps[l.platform] = await bidOf(o.r,
+      { ...l, bid: o.kept.caps[l.platform]! }, note, round);
   }
 }
 
@@ -127,6 +129,11 @@ async function ruled(o: Run) {
           + "last set stand? Your ruling is final.",
         material: `${history(t)}\n${shown(o)}` });
       return { stands: got.yes, words: got.words };
+    }),
+    takeBack: marketingRuling(async (t: MarketingTalk, q: string) => {
+      const got = await seat(o, { role: t.ruler!, flag: "takeBack",
+        question: q, material: `${history(t)}\n${shown(o)}` });
+      return { takeBack: got.yes, words: got.words };
     }),
     have: async (who, t) => {
       if (t.stands === false && !o.kept.redone) {

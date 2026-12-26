@@ -16,7 +16,11 @@ const DRAWN = "\\u0600-\\u0605\\u06DD\\u070F\\u0890\\u0891\\u08E2"
 const INVISIBLE = new RegExp(
   `(?![${DRAWN}])[\\p{Cf}\\p{Default_Ignorable_Code_Point}]`, "gu");
 
+// signs that are letters by their class and still show blank
+const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
+
 const bare = (s: string) => s.toLowerCase().replace(INVISIBLE, "")
+  .replace(BLANK, "")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** Whether the two say the same words, marks and case aside. */

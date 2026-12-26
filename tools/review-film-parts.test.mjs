@@ -118,7 +118,7 @@ test('a picture that passed is not bought again after a hold', async () => {
   // a person releases one: only the refused angle is asked for again
   const again = await make({ dir: lead.dir, doors: { talk: {
     gate: () => ({ releases: 1 }), heard: async () => undefined,
-    told: () => null } } });
+    told: () => null, spend: () => true, lifted: () => undefined } } });
   assert.equal(again.r.error, undefined);
   assert.equal(again.of('picture').length, 1);
 });

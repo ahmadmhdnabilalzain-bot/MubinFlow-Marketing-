@@ -25,19 +25,26 @@ const LATER = "2026-12-20T08:10:00Z", NEXT = "2026-12-20T08:11:00Z";
 const rules = searchRules(JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8")));
 
-async function world() {
+/** `throws`: the maker's answer breaks, at passes a minute apart. */
+async function world(throws = false, first = false) {
   const records = sending(memoryRecords()), store = marketingMemoryStore();
-  let speaks = false, asked = 0;
+  let speaks = false, asked = 0, approvals = 0;
   const ports: SearchJobPorts = { rules, store: async () => undefined,
     seen: async (_o: unknown, work: string) =>
       ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
       level: "high", owner: "seo-specialist", count: 1,
       evidence: [{ url: "https://client.example/" }] }] : []),
-    approve: async (_set, seat) => ({ seat, at: "",
-      notes: [speaks ? "fine" : "drop it"],
-      verdict: speaks ? "approved" as const : "returned" as const }),
+    approve: async (_set, seat) => {
+      if (first && !speaks) {
+        approvals += 1;
+        throw new Error("the senior seat broke");
+      }
+      return { seat, at: "", notes: [speaks ? "fine" : "drop it"],
+        verdict: speaks ? "approved" as const : "returned" as const };
+    },
     answer: async () => { asked += 1;
+      if (throws && !speaks) throw new Error("the seat broke");
       return { words: speaks ? "Taken out." : " ", drop: [] }; } };
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,
@@ -54,7 +61,9 @@ async function world() {
   }
   await tick();
   await recordClientAct(e, "c1", "S1", AT, { kind: "approve" });
-  for (let i = 0; i < 6; i += 1) await tick();
+  const pass = (i: number) => tick(throws || first
+    ? new Date(Date.parse(AT) + i * 60_000).toISOString() : AT);
+  for (let i = 0; i < 6; i += 1) await pass(i);
   const alarms = async () => {
     const l = await store.list("c1", "alarm");
     return l.ok ? l.records.map((x) => x.record) : [];
@@ -66,7 +75,8 @@ async function world() {
   const order = async () => (await records.get<SearchOrder>("search-order",
     "c1/S1"))!;
   const talk = async () => (await order()).talks![0]!;
-  return { tick, alarms, answer, order, talk, asked: () => asked,
+  return { approvals: () => approvals, tick, alarms, answer, order, talk,
+    asked: () => asked,
     speak: () => { speaks = true; } };
 }
 
@@ -90,6 +100,45 @@ describe("a held search talk", () => {
     // one row a hold: the clock's telling is that same row
     expect((await w.alarms()).map((x) => x.owner).sort()).toEqual(
       ["account-manager", "account-manager"]);
+  });
+});
+
+describe("a search seat whose answer throws", () => {
+  it("is counted, told once and not bought again until its slot",
+    async () => {
+      const w = await world(true);
+      expect(w.asked()).toBe(3);
+      expect((await w.alarms()).map((a) => a.subject))
+        .toEqual([`talk ${(await w.talk()).id}`]);
+      for (const at of ["2026-12-20T08:06:00Z", "2026-12-20T08:09:00Z"]) {
+        await w.tick(at);
+      }
+      expect(w.asked()).toBe(3);
+      await w.tick("2026-12-20T08:14:00Z");
+      await w.tick("2026-12-20T08:15:00Z");
+      expect(w.asked()).toBe(4);
+      expect(await w.alarms()).toHaveLength(1);
+      w.speak();
+      await w.tick("2026-12-20T09:14:00Z");
+      expect((await w.talk()).state).toBe("confirmed");
+    });
+});
+
+describe("a first approval that throws", () => {
+  it("is counted, told once, asked at its slot, then closes", async () => {
+    const w = await world(false, true);
+    expect(w.approvals()).toBe(3);
+    const open = async () => (await w.alarms())
+      .filter((a) => a.closedAt === undefined);
+    expect(await open()).toHaveLength(1);
+    await w.tick("2026-12-20T08:08:00Z");
+    expect(w.approvals()).toBe(3);
+    await w.tick("2026-12-20T08:14:00Z");
+    expect(w.approvals()).toBe(4);
+    w.speak();
+    await w.tick("2026-12-20T09:14:00Z");
+    expect(await open()).toEqual([]);
+    expect((await w.order()).done).toContain("approval");
   });
 });
 

@@ -206,13 +206,15 @@ export const MarketingAlarmReply = z.discriminatedUnion("do", [
   /** A lowered ad budget seen to: the daily figure now set on the
    * platform, 0 where the campaign is paused. */
   z.strictObject({ do: z.literal("done"), dailyAed: z.number().min(0) }),
+  /** A draft was stopped and nothing else is to be said to the client. */
+  z.strictObject({ do: z.literal("no-answer-needed") }),
 ]);
 export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
 
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
  * unanswered one goes to the operations manager. Key: kind and subject. */
-export const MarketingAlarm = z.strictObject({
+const AlarmRow = z.strictObject({
   client: MarketingClientId,
   kind: MarketingAlarmKind,
   subject: text(1, 80),
@@ -221,11 +223,19 @@ export const MarketingAlarm = z.strictObject({
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),
+  /** What broke, as it was raised; no part of the row's print. */
+  detail: text(1, 2000).optional(),
   clientWords: marketingProse(400),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
-  shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
+  shelf: z.enum(["ads", "search", "run", "client-words", "chat"])
+    .optional(),
   owner: MarketingAgentId,
+  /** The drafted reply that waits on this row, whole. */
+  draft: z.strictObject({ en: marketingProse(8000),
+    ar: marketingProse(8000), print: text(1, 64) }).optional(),
+  /** Told not to send: the client still waits, and no one is asked. */
+  waits: z.literal(true).optional(),
   /** A held talk's matter gone up a level past a silent manager: who was
    * told, for which hand-up, in which talk, and what that seat said.
    * No `have`: not answered yet. Absent: the account manager alone. */
@@ -236,6 +246,9 @@ export const MarketingAlarm = z.strictObject({
       words: marketingProse(600), at: Timestamp }).optional() }))
     .optional(),
   task: MarketingId.optional(),
+  /** Words said on a row that only its matter ends: the row stays. */
+  noted: z.array(z.strictObject({ by: MarketingAgentId, at: Timestamp,
+    words: marketingProse(600) })).optional(),
   /** A row on an ad budget: the daily figure a "done" must name. */
   agreedAed: z.number().min(0).optional(),
   /** Why no "done" can name a running figure now. */
@@ -249,10 +262,16 @@ export const MarketingAlarm = z.strictObject({
   closedAt: Timestamp.optional(),
   /** What closed a held matter's row. */
   closedWhy: text(1, 400).optional(),
+  /** A key of what the row stands for, whatever its words. */
+  cause: z.string().max(64).optional(), // bound: id
+  /** The talk whose own row this is: the talk takes the answer. */
+  ofTalk: z.string().min(1).max(200).optional(), // bound: id
+  /** Its writer named no shelf: filed with "run", to be answerable. */
+  shelfForgotten: z.literal(true).optional(),
   /** Why the row waits, where the sweep of finished talks may end it. A
    * row with none is closed only by the code that raised it. */
-  waitsOn: z.enum(["talk-open", "act-owed", "ads-over-budget"])
-    .optional(),
+  waitsOn: z.enum(["talk-open", "act-owed", "ads-over-budget",
+    "step-stuck"]).optional(),
   /** What the row said before it was brought up to now or reopened. An
    * answer kept here is never read as an answer to a later hold. */
   history: z.array(z.strictObject({ figures: text(1, 400),
@@ -261,6 +280,12 @@ export const MarketingAlarm = z.strictObject({
       kind: z.enum(["action", "reason"]), words: marketingProse(600),
       reply: MarketingAlarmReply.optional() }).optional() })).optional(),
 });
+/** Checked at every write. A held row nothing would take the answer of
+ * is filed with the shelf "run": never refused, never lost. */
+export const MarketingAlarm = AlarmRow.transform((a) =>
+  a.kind === "talk-held" && a.shelf === undefined
+    && a.ofTalk === undefined
+    ? { ...a, shelf: "run" as const, shelfForgotten: true as const } : a);
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>
   `${a.kind}/${a.subject}`;

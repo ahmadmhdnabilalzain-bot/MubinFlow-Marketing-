@@ -106,7 +106,7 @@ export async function marketingTellUnclosed(
       + "turns with the talk still open";
     if (!await marketingAboutHeld(p.store, c)
       && !await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
-        what, now.instant)) {
+        what, now.instant, undefined, "talk-open")) {
       throw new Error(`no alarm could be raised on talk ${c.id}`);
     }
   }

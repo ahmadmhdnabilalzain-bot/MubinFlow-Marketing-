@@ -3,6 +3,7 @@
 // A new talk would raise a new alarm for the same silence, without end.
 import type { MarketingTask } from "@payroll/contract";
 import { marketingAlarmStepKey } from "./orchestrator-figures";
+import { marketingKeyOf } from "./support-row";
 import type { MarketingStoreOps } from "../ports";
 
 export async function marketingHeldTalkJoined(ops: MarketingStoreOps,
@@ -12,7 +13,7 @@ export async function marketingHeldTalkJoined(ops: MarketingStoreOps,
   }
   const l = await ops.list(task.client, "alarm", (a) =>
     a.kind === "talk-held" && a.answer === undefined
-    && marketingAlarmStepKey(a) === task.key);
+    && marketingKeyOf(marketingAlarmStepKey(a), task.key));
   const subject = l.ok ? l.records[0]?.record.subject : undefined;
   const id = /^talk (\S+)/.exec(subject ?? "")?.[1];
   if (id === undefined) return null;

@@ -56,9 +56,10 @@ describe("a held click-cap talk on the real host", () => {
       expect(alarms[0]).toMatchObject({ kind: "talk-held", shelf: "ads" });
       expect(alarms[0]!.figures).toContain(`order ${r.number},`);
       expect(alarms[0]!.figures).not.toContain(ORDER);
-      // the alarm says why, nothing cut (5dp)
+      // the row is up to now, and the first why is kept, nothing cut (5dp)
       const why = DOWN.replace("\n", " ");
-      expect(alarms[0]!.figures)
+      expect(alarms[0]!.figures).toContain("asked 3 times");
+      expect(alarms[0]!.history![0]!.figures)
         .toBe(`order ${r.number}, the click cap: ${why}`);
       expect(await r.e.records.get(TEAM_MATTERS,
         `${CLIENT}/${ORDER}/ads-click-cap/held`)).toBeUndefined();

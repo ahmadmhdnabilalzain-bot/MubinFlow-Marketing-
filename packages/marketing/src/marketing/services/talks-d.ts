@@ -5,9 +5,12 @@
 // ruled on again, three rulings at most; a silent seat gets three askings
 // in all. Then the talk holds, no seat is called and the account manager
 // is told once. No talk closes without each side's own confirmation.
+import { marketingSpoken } from "@payroll/contract";
 import { marketingTalkWoken } from "./talks-wake";
 import {
   marketingSaid,
+  marketingTakeBackRead, marketingTalkTakeBack, marketingTalkTakeBackOwed,
+  marketingTalkTakeBackQuestion,
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm, marketingTalkDue, marketingTalkEvent,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkOpen,
@@ -30,6 +33,8 @@ export type MarketingTeamSeats = {
     Promise<{ words: string; fact?: string; stands?: boolean } | null>;
   confirm(t: MarketingTalk, seat: string):
     Promise<{ settled: boolean; words: string } | null>;
+  /** The manager's raw reply to the take-back question. */
+  takeBack?: (t: MarketingTalk, question: string) => Promise<unknown>;
 };
 
 /** The seat answered but what it decided could not be done: no fault of
@@ -69,7 +74,7 @@ async function decided(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
   Promise<MarketingTalkMove | "vague" | null> {
   const said = await seats.decide(t, who);
-  if (said === null) return null;
+  if (said === null || !marketingSpoken(said.words)) return null;
   const rules = !(t.state === "open" && t.ruler === undefined);
   if (rules && typeof said.stands !== "boolean") return "vague";
   const m = rules
@@ -86,13 +91,18 @@ async function moveOf(t: MarketingTalk, who: MarketingTalk["asker"],
   seats: MarketingTeamSeats, now: string):
   Promise<MarketingTalkMove | "undone" | "vague" | null> {
   try {
+    if (marketingTalkTakeBackOwed(t) && who === t.ruler) {
+      const back = marketingTakeBackRead(await seats.takeBack?.(t,
+        marketingTalkTakeBackQuestion(t)));
+      return back && marketingTalkTakeBack(t, who, back, now);
+    }
     if ((t.state === "open" && t.ruler === undefined)
       || (who === t.ruler
         && (!marketingTalkRuled(t) || marketingTalkNoDue(t)))) {
       return await decided(t, who, seats, now);
     }
     const c = await seats.confirm(t, who);
-    if (c === null) return null;
+    if (c === null || !marketingSpoken(c.words)) return null;
     if (c.settled) {
       return marketingTalkConfirm(t, who, marketingSaid(c.words, who), now);
     }
@@ -166,7 +176,13 @@ export async function marketingTeamTalkRun(store: MarketingStore,
         if (!await keep(note(t, seat, now))) break;
         continue;
       }
-      if (!m.ok) throw new Error(`talk ${t.id}: ${m.why}`);
+      if (!m.ok) {
+        // noted before anything else: the seat is not asked again here
+        console.error(`talk ${t.id}: ${seat}'s move was refused: ${m.why}`);
+        asked.add(seat);
+        if (!await keep(marketingTalkUnheard(t, seat, now))) break;
+        continue;
+      }
       if (!await keep(actedOn(m.talk, now))) break;
       // a new ruling is a new question for each side
       if (m.talk.turns.at(-1)?.kind === "ruling"
@@ -175,7 +191,8 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (woke !== got.record) break;
     }
     if (held(t) && !await marketingTalkHeldAlarm(store, client, t,
-      `talk ${t.id} on a team matter is held: ${t.question}`, now)) {
+      `talk ${t.id} on a team matter is held: ${t.question}`, now,
+      undefined, "talk-open")) {
       throw new Error(`talk ${t.id}: the account manager was not told`);
     }
     out.push(t);

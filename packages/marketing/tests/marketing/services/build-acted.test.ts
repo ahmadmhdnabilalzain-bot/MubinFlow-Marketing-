@@ -10,7 +10,7 @@ import {
 import type { MarketingBuildMove } from
   "../../../src/marketing/services/talks-s";
 import {
-  marketingBuildTalk,
+  marketingBuildTalk, type MarketingBuildMove,
 } from "../../../src/marketing/services/talks-s";
 import { buildWorld, hold, only } from "./talk-kit-s";
 

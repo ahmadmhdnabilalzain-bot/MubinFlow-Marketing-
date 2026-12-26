@@ -10,6 +10,7 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
 export const goesOn = (t) => t.state === 'confirmed' && !waits(t)
   && !(t.stands === false && t.stopped);
 
+
 /** Still this matter's talk: not confirmed, or ruled and not acted on.
  * Nothing new opens on the matter while it is. */
 export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
@@ -24,9 +25,20 @@ export const openRuled = (talks) => (talks ?? [])
 export const passes = (v) => v.outcome === 'pass'
   && (v.talk === undefined || !unsettled(v.talk));
 
-/** Every word the manager ruled, the answers to questions among them. */
-export const ruledText = (t) => [...new Set(t.turns
-  .filter((x) => x.kind === 'ruling').map((x) => x.text))].join('\n');
+/** The event filed where a manager takes a decision back. */
+// the engine's own words: only these let "stands" lift a ruling
+export const TOOK_BACK = 'the manager took the earlier decision back';
+
+/** Every word of the manager's in force, the answers to questions among
+ * them. What was taken back, and the taking back, are left out once
+ * something is ruled after them. */
+export function ruledText(t) {
+  const lifted = t.turns.findLastIndex((x) => x.kind === 'event'
+    && x.text === TOOK_BACK);
+  const rulings = t.turns.slice(lifted + 1).filter((x) => x.kind === 'ruling');
+  const force = lifted >= 0 && rulings.length > 1 ? rulings.slice(1) : rulings;
+  return [...new Set(force.map((x) => x.text))].join('\n');
+}
 
 /** The asker's own readable "no" to ruled work: it sends the work back
  * and holds nothing by itself. Silence is filed as an event, and holds. */

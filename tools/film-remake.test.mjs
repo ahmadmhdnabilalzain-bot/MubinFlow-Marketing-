@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { openRows } from './lib/held-rows.mjs';
 import test from 'node:test';
 import { readBar } from './lib/film-bar.mjs';
 import { fakePorts } from './lib/genfilm-fakes.mjs';
@@ -52,7 +53,7 @@ function bench(good, seats = {}) {
     && l.arg.shot === id).length;
   const json = (f) => JSON.parse(fs.readFileSync(path.join(dir, f)));
   return { dir, d, run, takes, said, talks: () => json('p1-bar.json').talks,
-    rows: () => json('people/held.json') };
+    rows: () => openRows(path.join(dir, 'order.json')) };
 }
 
 const breadFirst = (film) => film.indexOf('p1-s2') < film.indexOf('p1-s1');

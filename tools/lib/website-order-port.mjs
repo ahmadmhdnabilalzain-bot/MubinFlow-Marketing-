@@ -3,6 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { sweepHeld } from './held-sweep.mjs';
 import { withOutcome } from './run-outcome.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
@@ -22,7 +23,6 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
-import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
@@ -153,10 +153,6 @@ export function websiteOrderPort(client, files, flow, dry = false,
   /** The client's agreed concept adjustments join the order through
    * `amend` (LEDGER 4rq); after the lock only the picked concept's. */
   const takeAdjusts = async (c, id) => {
-    if (picks?.changeAsks) {
-      takePictureAsks(files[id], await picks.changeAsks(c,
-        jobNumberOf(files[id], id)));
-    }
     if (!picks?.adjustments) return;
     const list = await picks.adjustments(c, jobNumberOf(files[id], id));
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
@@ -191,6 +187,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);
       if (!dry) {
+        // every talk a dead run left open is found by this pass alone
+        sweepHeld(files[id], jobNumberOf(files[id], id));
         await clockHandOvers(files[id], jobNumberOf(files[id], id),
           makers['hand-overs']);
       }
