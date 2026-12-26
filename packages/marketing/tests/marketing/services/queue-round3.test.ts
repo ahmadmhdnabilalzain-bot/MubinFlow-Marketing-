@@ -54,6 +54,18 @@ describe("1. our plan documents are the manager's to release", () => {
         .toBeDefined();
     }
   });
+  // a released plan is not sent back; the client's words take the road a
+  // request takes, to the Account Manager
+  it("a client who disagrees with one is heard: their words are kept as "
+    + "a request", async () => {
+    const r = await plannedRig();
+    const said = "I do not agree with the budget split.";
+    expect(await r.queue.request({ session: r.owner, client: r.client,
+      id: uid(90), wordsData: said })).toMatchObject({ ok: true });
+    expect((await list(r, "client-request"))
+      .map((x: any) => x.wordsData)).toContain(said);
+    expect(await status(r, "budget-allocation")).toBe("released");
+  });
   it("another document still moves", async () => {
     const r = await fresh();
     await r.host.ports.store.create(r.client, "document",

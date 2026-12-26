@@ -91,20 +91,12 @@ export const MarketingCommunityRulesBody = z.strictObject({
 export type MarketingCommunityRulesBody =
   z.infer<typeof MarketingCommunityRulesBody>;
 
-/** The whole community rules document: frame and body. */
+/** The whole community rules document: frame and body. Its manager
+ * releases it at any level: what the machine sends ALONE is gated on the
+ * action, by the client's standing yes and the level, not here. */
 export const MarketingCommunityRules = marketingArtifact(
   "community-rules", MarketingCommunityRulesBody,
-).superRefine((doc, ctx) => {
-  const alone = doc.body.machineBoundaries.sendAlone.length > 0;
-  const level = doc.envelope.release?.level;
-  if (alone && level !== undefined && level !== 2) {
-    ctx.addIssue({
-      code: "custom",
-      path: ["envelope", "release", "level"],
-      message: "the machine sends alone at release level 2 only",
-    });
-  }
-});
+);
 export type MarketingCommunityRules = z.infer<typeof MarketingCommunityRules>;
 
 /** Template heading -> body key (the header block is the frame). */
