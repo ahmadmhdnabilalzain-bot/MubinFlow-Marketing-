@@ -13,7 +13,9 @@ export const MARKETING_VAGUE = [
 // but for the format signs that are drawn (Arabic, Syriac, Kaithi)
 const DRAWN = "\\u0600-\\u0605\\u06DD\\u070F\\u0890\\u0891\\u08E2"
   + "\\u{110BD}\\u{110CD}";
-const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}`, "gu");
+// letters by category that draw nothing: the Hangul fillers
+const BLANK = "\\u115F\\u1160\\u3164\\uFFA0";
+const INVISIBLE = new RegExp(`(?![${DRAWN}])\\p{Cf}|[${BLANK}]`, "gu");
 
 const bare = (s: string) => s.toLowerCase().replace(INVISIBLE, "")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();

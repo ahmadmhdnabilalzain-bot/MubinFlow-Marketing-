@@ -214,6 +214,7 @@ export function marketingTalkRule(t: MarketingTalk, by: string,
     return no("no ruling is due");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
+  if (marketingEmptyWords(text)) return no("a ruling says something");
   // a new ruling says for itself whether the work stands
   const { stands: _, ...was } = t;
   return yes({ ...add(was, t.ruler, "ruling", text, at), state: "answered",

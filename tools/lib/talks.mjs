@@ -115,6 +115,10 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
   + `maker does what you say before anything goes on or is paid. ${FULL}`;
 
+/** At least one drawn letter or digit; the Hangul fillers draw nothing. */
+const drawn = (s) => typeof s === 'string'
+  && /[\p{L}\p{N}]/u.test(s.replace(/[\u115F\u1160\u3164\uFFA0]/g, ''));
+
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {
   let o = reply;
@@ -123,7 +127,7 @@ export function ruleOf(reply) {
       return null;
     }
   }
-  const said = typeof o?.words === 'string' ? o.words.trim() : '';
+  const said = drawn(o?.words) ? o.words.trim() : '';
   return typeof o?.stands === 'boolean' && said
     ? { stands: o.stands, words: said } : null;
 }
@@ -139,8 +143,7 @@ export function haveOf(reply) {
   }
   return { confirmed: o?.confirmed === true,
     // marks alone are no words
-    words: typeof o?.words === 'string' && /[\p{L}\p{N}]/u.test(o.words)
-      ? o.words.trim() : '',
+    words: drawn(o?.words) ? o.words.trim() : '',
     ...(typeof o?.confirmed !== 'boolean' || o.unread
       ? { unread: true } : {}) };
 }

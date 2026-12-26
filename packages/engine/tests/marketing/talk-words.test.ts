@@ -5,6 +5,7 @@ import {
   marketingTalkJudged, marketingTalkMemory, marketingTalkUp,
   marketingTalkVerdict, marketingTalkMended, type MarketingTalkVerdict,
 } from "../../src/marketing/talk-verdict";
+import { marketingTalkRule } from "../../src/marketing/talks";
 
 const v: MarketingTalkVerdict = { id: "t1", client: "c1",
   channel: "floor-judge", opener: "creative-director",
@@ -37,6 +38,16 @@ describe("talk words are the agent's own", () => {
       words: "Good.", event: "attempt 2 was made" })!;
     expect(t.state).toBe("open");
     expect(kinds(t)).toEqual(["ask", "event"]);
+  });
+  it("takes no ruling made of marks and invisible signs", () => {
+    const t = { ...answered(), ruler: "managing-director" as const };
+    for (const said of ["...", "\u3164\u115F\u1160",
+      "\uFFA0 \u2800\u200B"]) {
+      expect(marketingTalkRule(t, "managing-director", said, v.at).ok)
+        .toBe(false);
+    }
+    expect(marketingTalkRule(t, "managing-director", "Do 1.", v.at).ok)
+      .toBe(true);
   });
   it("takes a blank answer for none", () => {
     const t = marketingTalkVerdict(opened(), { ...v, mended: " " })!;
