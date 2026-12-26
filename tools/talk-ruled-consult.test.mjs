@@ -1,5 +1,6 @@
 // A consult ruled against the document: the maker reworks it on the whole
 // ruling and the one who asked reads the changed one (the real approve()).
+import { wordsOf } from './lib/refused-testkit.mjs';
 import 'tsx';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -44,7 +45,7 @@ async function ruledRun({ remake = true, take = true, maker = true }) {
 test('the maker gets the ruling; the asker takes the changed one',
   async () => {
     const r = await ruledRun({});
-    assert.deepEqual(r.given, [RULING]);
+    assert.deepEqual(r.given.map(wordsOf), [RULING]);
     assert.equal(r.read[0], 'line one.');
     assert.ok(r.talk.acted);
     assert.equal(r.talk.turns.findLast((x) => x.kind === 'confirm').text,
