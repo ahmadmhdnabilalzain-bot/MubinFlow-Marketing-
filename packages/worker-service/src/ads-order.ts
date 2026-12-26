@@ -13,7 +13,6 @@ import {
 import { marketingToldCut } from "@payroll/marketing/marketing";
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
-import { adsUnagreed } from "./ads-unagreed";
 import {
   COLL, fresh, gulfDate, HOLDS, HOUR, markDone, MAX_TRIES, NO_FORM, ORDERS,
   tell, type AdsOrderRecord, type AdsRun, type AdsState, type AdsStep,
@@ -239,7 +238,6 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   if (!rec || rec.closed) return null;
   const cfg = await p.order.config(client, order);
   if (cfg.closed) return null;
-  if (cfg.unagreed) return adsUnagreed(e, client, order, at);
   if (!cfg.form) {
     const was = await e.records.get<{ since: string }>(HOLDS, key);
     await e.records.put(HOLDS, key, { why: NO_FORM,

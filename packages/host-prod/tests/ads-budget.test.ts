@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { marketingYesOnOrder }
   from "../../marketing/src/marketing/services/intake-chat-yes";
 import { makePlan } from "../../worker-service/src/ads-core";
-import { pgRecords } from "../src/kv";
+import { adsFormSaved } from "../src/ads-form-page";
 import {
   chatYes, fileForm, formOf, order,
 } from "./ads-budget-kit";
@@ -13,6 +13,15 @@ import { CLIENT } from "./kit";
 
 const ads = (aed: number) => order("paid-social",
   (h, id) => chatYes(h, id, formOf(aed)));
+
+/** The order as it stands with no yes to a budget and no page open. */
+async function unagreed(w: Awaited<ReturnType<typeof ads>>) {
+  const store = w.h.ports.store;
+  const one = await store.get(CLIENT, "signup-order", w.order);
+  if (!one.ok) throw new Error(one.message);
+  const { adYes: _a, session: _s, ...bare } = one.record;
+  await store.replace(CLIENT, "signup-order", bare, one.version);
+}
 
 describe("a paid ads order's budget", () => {
   it("is the figure agreed to, never our price or a later edit",
@@ -62,17 +71,25 @@ describe("a paid ads order's budget", () => {
       await w.h.close();
     }, 90_000);
 
-  it("unknown, nothing is spent and the Account Manager is told",
+  it("with no yes to it is a must missing: no payment page", async () => {
+    const w = await ads(6000);
+    await unagreed(w);
+    const refused = await w.s.flow.pay(CLIENT, w.order,
+      { success: "/ok", cancel: "/no" });
+    expect(refused.ok ? "a page opened" : refused.message)
+      .toContain("your yes to the monthly ad budget");
+    expect((await w.onFile()).session).toBeUndefined();
+    await w.h.close();
+  }, 90_000);
+
+  it("filed after the chat's yes asks a new yes, which opens the page",
     async () => {
       const w = await order("paid-social",
-        (h, id) => fileForm(h, id, 6000));
-      await w.pay();
-      expect(await w.config()).toMatchObject({ unagreed: true });
-      expect(await w.agreed()).toBeUndefined();
-      const told = await pgRecords(w.h.db, w.h.time.iso)
-        .list("senior-queue");
-      expect(told.map((t) => (t.value as { kind: string }).kind))
-        .toContain("ad-budget-not-agreed");
+        (h, id) => chatYes(h, id, formOf(6000)));
+      await unagreed(w);
+      await w.h.db.query("delete from host_kv where area = 'ads-form'", []);
+      await adsFormSaved(w.h, CLIENT, w.order, formOf(6000), w.s.closePage);
+      expect((await w.onFile()).briefYes).toBeUndefined();
       await w.h.close();
     }, 90_000);
 

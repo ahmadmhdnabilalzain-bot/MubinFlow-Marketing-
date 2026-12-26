@@ -100,12 +100,16 @@ async function periodOf(h: ProdHost, client: string, order: string,
     && p.days > 0 ? p.days : 30 };
 }
 
-/** A read that fails is thrown: the job's next pass reads again. */
+/** A read that fails is thrown: the job's next pass reads again. So is
+ * a paid order with no agreed budget, which no payment page allows. */
 async function agreedAed(h: ProdHost, client: string, order: string) {
   const r = await h.ports.store.get(client, "signup-order", order);
   if (!r.ok && r.code !== "not-found") throw new Error(r.message);
-  return r.ok && r.record.state === "paid" ? r.record.adYes?.aed
-    : undefined;
+  if (!r.ok || r.record.state !== "paid") return undefined;
+  if (!r.record.adYes) {
+    throw new Error(`no agreed ad budget on the paid order ${order}`);
+  }
+  return r.record.adYes.aed;
 }
 
 /** The order list and settings: the orders opened at payment, each one
@@ -126,13 +130,12 @@ export function adsOrderPort(h: ProdHost): AdsOrderPort {
       // once it is paid; one lowered on the page counts at once, a
       // higher one only with a new yes
       const agreed = own ? await agreedAed(h, client, order) : undefined;
-      const form: MarketingAdsForm | undefined = own && agreed
+      const form: MarketingAdsForm | undefined = own && agreed !== undefined
         ? { ...own, adBudget: { ...own.adBudget,
           monthlyAed: Math.min(agreed, own.adBudget.monthlyAed) } }
         : undefined;
       const rules = await rulesOf(rec, client, h.ports);
       return { ...(form ? { form } : {}),
-        ...(own && !agreed ? { unagreed: true } : {}),
         regulated: await regulated(h, client),
         silenceHours: rules.silenceHours,
         ...(mine?.closed ? { closed: true } : {}),

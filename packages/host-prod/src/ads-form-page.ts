@@ -68,8 +68,20 @@ function formOfFields(was: MarketingAdsForm, fields: unknown) {
     ...(i.accounts ? { accounts: i.accounts } : {}) } as MarketingAdsForm;
 }
 
-/** With no earlier form nothing could be paid or agreed: a first save
- * is only kept. */
+/** A first form filed after the chat's yes was not in that brief: the
+ * yes is asked again, or its budget could never be agreed. */
+async function unseen(h: ProdHost, client: string, order: string,
+  fields: unknown) {
+  const r = await orderOf(h, client, order);
+  const p = parseMarketingAdsForm(fields);
+  if (!p.ok || !r?.record.briefYes || r.record.adYes
+    || r.record.state === "paid") return;
+  const { monthlyAdBudgetAed, ...i } = p.input;
+  await marketingFormChanged(h.ports.store, { client, order,
+    fields: { ...i, monthlyAdBudgetAed }, at: h.time.iso() });
+}
+
+/** A first save with no yes yet is only kept. */
 export async function adsFormSaved(h: ProdHost, client: string,
   order: string, fields: unknown, close: ClosePage) {
   const forms = adsFormStore(h.db, h.time.iso);
@@ -79,7 +91,7 @@ export async function adsFormSaved(h: ProdHost, client: string,
   if (next && !isDeepStrictEqual(adsFieldsOf(was!), adsFieldsOf(next))) {
     const refused = await changed(h, client, order, next, close);
     if (refused) return refused;
-  }
+  } else if (!was) await unseen(h, client, order, fields);
   return forms.save(client, order, fields);
 }
 
