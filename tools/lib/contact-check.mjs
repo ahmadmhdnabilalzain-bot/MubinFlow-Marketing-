@@ -24,11 +24,16 @@ const c = await import('../../packages/contract/src/index.ts');
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
-/** True while the newest build has no passing contact check. */
+/** Why talks of this website still hold it: open, held or owed. */
+const owed = (order) => talkProblems(list(order.contactTalks));
+
+/** The one question of every road out: true while a talk is open, held or
+ * owed, or the newest build has no passing contact check. */
 export function contactDue(order) {
   const build = buildRecordOf(order);
-  return Boolean(build) && !list(order.contactChecks).some((r) =>
-    r.record === build.stamp && r.outcome === 'pass');
+  return Boolean(build) && (owed(order).length > 0
+    || !list(order.contactChecks).some((r) =>
+      r.record === build.stamp && r.outcome === 'pass'));
 }
 
 /** A side's word in a talk of this channel, '' where the call failed. */
@@ -182,6 +187,9 @@ async function checked(ctx, stamp) {
   // the talks first: an entry on file says they are open
   await openFindings({ file: ctx.file, dir }, stamp, open, pages,
     made.judged);
+  // no pass is filed while a talk is open, held or owed
+  const left = failed ? [] : owed(readOrder(ctx.file));
+  if (left.length) return { refused: left.join('; ') };
   writeOrder(ctx.file, { ...readOrder(ctx.file), contactChecks: [
     ...list(readOrder(ctx.file).contactChecks), entry] });
   return { entry };
@@ -222,7 +230,7 @@ async function step(ctx) {
     entry = made.entry;
   }
   if (entry.outcome === 'pass') {
-    const left = talkProblems(list(readOrder(ctx.file).contactTalks));
+    const left = owed(readOrder(ctx.file));
     return left.length ? stop(left.join('; ')) : { ok: true };
   }
   return { ok: false, findings: withRulings(ctx.file, [...entry.facts,
