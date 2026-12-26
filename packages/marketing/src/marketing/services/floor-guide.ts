@@ -1,14 +1,14 @@
-// The floor-guidelines step (LEDGER 4mj, 4lc): the creative director's
+// The floor-guidelines step (LEDGER 4mj, 4lc): the web developer's
 // seat studies every floor study file, in full, and writes the
-// guidelines; a seat of the other model family checks them against the
-// files. Code holds the order and the gates: the schema, the cited
-// sites, the two-site rule, no brand named, a verdict on every
-// guideline. A refused guideline is a talk the checker ends only on its
-// own later verdict, or the managing director rules (floor-guide-
-// talks.ts). A site that does not back a guideline is pruned from it
-// (floor-guide-prune.ts); only a guideline left below its minimum, or
-// refused on a threshold, goes back. Only an accepted set, with no talk
-// open, is written.
+// guidelines; the creative director's seat, on another model, checks
+// them against the files. Code holds the order and the gates: the
+// schema, the cited sites, the two-site rule, no brand named, a verdict
+// on every guideline. A refused guideline is a talk the checker ends
+// only on its own later verdict, or the managing director rules
+// (floor-guide-talks.ts). A site that does not back a guideline is
+// pruned from it (floor-guide-prune.ts); only a guideline left below its
+// minimum, or refused on a threshold, goes back. Only an accepted set,
+// with no talk open, is written.
 import {
   MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_ROUNDS_BACK_MAX,
   MARKETING_FLOOR_SECTOR_MAX, marketingFloorGuidelineProblems,
@@ -55,9 +55,9 @@ import type { MarketingTalk } from "@payroll/engine/marketing";
 
 export type MarketingFloorGuidelinesIn = {
   root: string; floorDir?: string;
-  /** The creative director's seat, on the strongest Gemini model. */
+  /** The web developer's seat, on Claude Sonnet. */
   writer: MarketingCouncilMember;
-  /** The web developer's seat, on Claude Opus. */
+  /** The creative director's seat, on Claude Opus. */
   checker: MarketingCouncilMember;
   /** The managing director's seat: rules a talk that goes up. */
   ruler: MarketingCouncilMember;
