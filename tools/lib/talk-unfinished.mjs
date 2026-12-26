@@ -112,9 +112,7 @@ const theirs = (id, talk) => (r) => r.kind === 'held' && r.matter === id
 /** Where the rows lie: `has`, `put` and `drop` by the talk's id. */
 function rowsOf(o) {
   if (o.on) {
-    return { say: (id, to) => o.on.approvals.filter((r) => r.matter === id)
-        .forEach((r) => Object.assign(r, to(r))),
-      has: (row) => o.on.approvals?.some((r) => sameHold(r, row)),
+    return { has: (row) => o.on.approvals?.some((r) => sameHold(r, row)),
       put: (row) => rowOn(o.on, row),
       join: (row) => {
         const had = o.on.approvals ?? [];
@@ -138,9 +136,7 @@ function rowsOf(o) {
     throw new Error(`unfinished ${o.matter}: name file, dir or on for the `
       + 'held rows');
   }
-  return { say: (id, to) => changeRows(file, o.order, id,
-    (r) => ({ ...r, ...to(r) })),
-    has: (row) => openRows(file, o.order)
+  return { has: (row) => openRows(file, o.order)
     .some((r) => sameHold(r, row)),
     put: (row) => (fs.existsSync(file) ? fileHeld(file, row)
       : fileHeldIn(path.dirname(file), row)),
@@ -186,13 +182,12 @@ export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
 export function noteStuck(t, o, why) {
   const rows = rowsOf(o);
   const now = new Date().toISOString();
-  const said = `talk ${t.id} ${why}.`;
-  // the row is this talk's: it goes when the talk lets go
+  // a reason of the talk's own, beside the door's: it goes when the talk
+  // lets go, and `since` is when the first such reason began
   const row = heldRow({ order: o.order, matter: t.id, seat: t.to,
-    why: said, at: now, talk: t.id, owner: 'door' });
-  if (!rows.has(row)) rows.put(row);
-  rows.say(t.id, (r) => (r.why.endsWith(`${why}.`) && r.since ? {}
-    : { why: said, since: now }));
+    why: `talk ${t.id} ${why}.`, at: now, talk: t.id, owner: 'talk',
+    since: now });
+  if (!rows.join(row)) rows.put(row);
 }
 
 /** A talk file nobody can read holds, and the alarm says which. */
