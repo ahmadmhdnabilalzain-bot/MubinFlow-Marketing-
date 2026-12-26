@@ -17,6 +17,7 @@ import { RULE_FORM } from './judge-talk.mjs';
 import { FORM } from './talk-say.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
+import { managerOwes } from './talk-manager.mjs';
 import { silentHeld, stopped } from './talk-ruling.mjs';
 import { RULE_ASK, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -63,8 +64,9 @@ function seatsOf({ file, jobNumber, deps }) {
     spend: readOrder(file).spend }, () => deps.ask({
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
+  // a ruling call that throws is an unanswered ask, as silence is
   return { say, rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL
-    : RULE}${RULE_FORM}\n${shown(t)}`),
+    : RULE}${RULE_FORM}\n${shown(t)}`).catch(() => ''),
     have: (who, t) =>
       say(who, `${FORM.have}\n--- the ruling ---\n${t.answer}`) };
 }
@@ -78,6 +80,20 @@ function unconfirmed(ctx, kind, t) {
   if (t?.stands !== true || !silentHeld(t)) return;
   held(ctx, t, `${kind} is held: ${t.ruler} ruled the build stands and both `
     + 'sides have not confirmed it');
+}
+
+/** `run()` asks a ruler. One that gave no ruling in its asks, by silence or
+ * a call that failed, holds the order with a row; the clock asks again. */
+async function ruledBy(ctx, kind, talks, id, run) {
+  try {
+    return await run();
+  } catch (e) {
+    const t = talks.find((x) => x.id === id);
+    if (!t || !managerOwes(t)) throw e;
+    fileHeld(ctx.file, { order: ctx.jobNumber, matter: id, seat: t.ruler,
+      why: `${kind} is held: ${e.message}` });
+    return t;
+  }
 }
 
 /** A side that will not confirm the signer's own decision holds the
@@ -120,8 +136,9 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
   // once the comparison has seen that build
   const due = (answer) => answer === ready(kind, verdict.record)
     || (signs && !String(answer).startsWith('Build '));
-  const done = await settle(talks, {
-    id: open?.id ?? `${kind}/${to}/${entry.record}`,
+  const id = open?.id ?? `${kind}/${to}/${entry.record}`;
+  const done = await ruledBy(ctx, kind, talks, id, () => settle(talks, {
+    id,
     channel: CHANNEL, opener: signs ? SIGNER : OPENER, answerer: to,
     event: 'opener',
     material: () => builtOf(ctx, `${ready(kind, build)} ${entry.holds}`),
@@ -139,7 +156,7 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
     // over after it: another seat's ruling is not the builder's to act on
     act: (_order, t) => (to !== MAKER || handed(t) === ready(kind, build)
       ? { nothing: true } : { event: ready(kind, build) }),
-    ...up, save });
+    ...up, save }));
   unconfirmed(ctx, kind, done);
   refused(done);
 }
@@ -230,6 +247,11 @@ export async function buildAsked(ctx, kind) {
     save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
 }
 
+/** The builder's latest talk on this comparison. */
+export const latestMaker = (order, kind) => (order.talks ?? []).findLast(
+  (x) => x.channel === CHANNEL && x.to === MAKER
+    && x.id.startsWith(`${kind}/`));
+
 /** True where both have confirmed the ruling the builder is owed. */
 export const ruledYes = (order, kind) =>
   owedTalk(order, kind)?.state === 'confirmed';
@@ -248,8 +270,9 @@ export async function buildRuled(ctx, kind, fact, left = false,
     const { say, ...up } = seatsOf(ctx);
     // with a repair left the ruling stays open for the builder's next one
     const act = left && t.to === MAKER ? () => ({ nothing: true }) : undefined;
-    const done = await raiseNow(talks, t.id, { fact, save,
-      up: { ...up, act, material: () => builtOf(ctx, fact) } });
+    const done = await ruledBy(ctx, kind, talks, t.id, () => raiseNow(talks,
+      t.id, { fact, save,
+        up: { ...up, act, material: () => builtOf(ctx, fact) } }));
     unconfirmed(ctx, kind, done);
     refused(done);
   }

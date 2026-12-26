@@ -17,16 +17,9 @@ export function noteTry(file, key, kind) {
 export const triedCount = (order, key, kind, stamp) => list(order[key])
   .filter((t) => t.kind === kind && (!stamp || t.record === stamp)).length;
 
-/** What was tried since a release (marked 'round') gave all anew. */
-function since(file, key) {
+/** A release (marked 'round') gives the repairs anew: only those since. */
+export function repairsSince(file, key, most) {
   const all = list(readOrder(file)[key]);
-  return all.slice(all.findLastIndex((t) => t.kind === 'round') + 1);
+  const since = all.slice(all.findLastIndex((t) => t.kind === 'round') + 1);
+  return since.filter((t) => t.kind === 'repair').length < most;
 }
-
-/** True where a round of ruled builds ended: nothing more is bought until
- * the next release, by repair or by ruling. */
-export const spentSince = (file, key) =>
-  since(file, key).some((t) => t.kind === 'spent');
-
-export const repairsSince = (file, key, most) => !spentSince(file, key)
-  && since(file, key).filter((t) => t.kind === 'repair').length < most;

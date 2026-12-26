@@ -2,7 +2,9 @@
 // (org/talk-channels.json, build-compare), and the builds it buys. Only the
 // release tool's own turn on the talk is a release: a row that goes because
 // a late yes closed its talk is none. A ruling is built on in one round of
-// its own, past the repairs (two repairs, then the ruled ones):
+// its own, past the repairs (two repairs, then the ruled ones). The round
+// stays on the order until a release: no pass refills it. What ends it is
+// written at once, and what is held is read from the order at each run.
 // one build once both have confirmed it, and a second only where the ruler,
 // having seen the first, says no in its own words. `kind` is the
 // comparison: build-match or bar-compare.
@@ -13,7 +15,7 @@ import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { MAKER, owedRuling, owedTalk, stillNo } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
-import { fileHeld, rowGone } from './held-file.mjs';
+import { fileHeld, rowGone, rowOn } from './held-file.mjs';
 import { openRows } from './held-rows.mjs';
 import { markOf } from './really-changed.mjs';
 import { dueAfter } from './talk-due.mjs';
@@ -36,16 +38,13 @@ export function rowFiled(ctx, kind) {
       releases: releasesOn(order, row.matter) } } });
 }
 
-/** True once for each release that sends the build back to the builder. */
-export function released(ctx, kind) {
+/** True where a release not yet taken sends the build back. */
+function released(ctx, kind) {
   const order = readOrder(ctx.file);
   const held = order.releaseRows?.[kind];
-  if (!ctx.maker || !held || rowsOf(ctx, kind).length
-    || releasesOn(order, held.matter) <= held.releases
-    || !owedRuling(order, kind)) return false;
-  const { [kind]: _gone, ...rows } = order.releaseRows;
-  writeOrder(ctx.file, { ...order, releaseRows: rows });
-  return true;
+  return Boolean(ctx.maker && held && !rowsOf(ctx, kind).length
+    && releasesOn(order, held.matter) > held.releases
+    && owedRuling(order, kind));
 }
 
 /** The mark of the built folder by the one rule for "really changed"
@@ -68,25 +67,52 @@ export function shownNow(ctx) {
 export const roundOf = (ctx, kind) =>
   readOrder(ctx.file).releasedRounds?.[kind];
 
+/** True where the order's one round has ended: nothing more is bought
+ * until a release. */
+export const spentRound = (ctx, kind) => Boolean(roundOf(ctx, kind)?.done);
+
 /** True where the round a release opened runs: its ruler alone talks of
  * it until it ends. */
-export const releasedRound = (ctx, kind) =>
-  Boolean(roundOf(ctx, kind)?.released);
+export const releasedRound = (ctx, kind) => !spentRound(ctx, kind)
+  && Boolean(roundOf(ctx, kind)?.released);
 
 /** True while a round runs: a released one, or one on an ordinary ruling
  * for as long as that ruling's talk is still owed. */
 export const roundOpen = (ctx, kind) => {
   const round = roundOf(ctx, kind);
-  return Boolean(round) && (Boolean(round.released)
+  return Boolean(round) && !round.done && (Boolean(round.released)
     || round.on === owedTalk(readOrder(ctx.file), kind)?.id);
 };
 
+const roundsWith = (order, kind, round) =>
+  ({ ...order.releasedRounds, [kind]: round });
+
 export function keepRound(ctx, kind, round) {
   const order = readOrder(ctx.file);
-  if (!round && !order.releasedRounds?.[kind]) return;
-  const { [kind]: _was, ...rest } = order.releasedRounds ?? {};
-  writeOrder(ctx.file, { ...order, releasedRounds:
-    round ? { ...rest, [kind]: round } : rest });
+  writeOrder(ctx.file, { ...order,
+    releasedRounds: roundsWith(order, kind, round) });
+}
+
+const ended = (round) =>
+  ({ ...round, done: true, released: undefined, asks: undefined });
+
+/** The work passed: a round that bought a build is over. */
+export function closeRound(ctx, kind) {
+  const round = roundOf(ctx, kind);
+  if (round && !round.done) keepRound(ctx, kind, ended(round));
+}
+
+/** The round is over and the work is not passed. The end, the held row and
+ * `also` (what the order is told) are one write; a later run that finds the
+ * same writes nothing. `row`: { matter, seat, why }. */
+export function endRound(ctx, kind, row, also = {}) {
+  const order = readOrder(ctx.file);
+  const next = { ...order, ...also, releasedRounds: roundsWith(order, kind,
+    ended(roundOf(ctx, kind) ?? { built: 0 })) };
+  if (row.matter) rowOn(next, { order: ctx.jobNumber, ...row });
+  if (JSON.stringify(next) !== JSON.stringify(order)) {
+    writeOrder(ctx.file, next);
+  }
 }
 
 /** True where the round's build shows a visitor nothing new. */
@@ -127,13 +153,27 @@ async function seenBy(ctx, kind, note) {
 }
 
 /** A release opens a round, unless one is still running: then only what it
- * waited for is asked at once. True where a new one opened. */
-export function takeRelease(ctx, kind) {
+ * waited for is asked at once. True where a new one opened. The release is
+ * taken in one write: the round, the repairs counted anew under `key`, and
+ * what the order was told taken back. */
+export function takeRelease(ctx, kind, key) {
   if (!released(ctx, kind)) return false;
-  const round = roundOf(ctx, kind);
-  keepRound(ctx, kind, { ...(round ?? { built: 0 }), asks: undefined,
-    released: true });
-  return !round?.released;
+  const order = readOrder(ctx.file);
+  const was = roundOf(ctx, kind);
+  const running = was && !was.done;
+  const fresh = !running || !was.released;
+  const { [kind]: _gone, ...releaseRows } = order.releaseRows;
+  const next = { ...order, releaseRows, releasedRounds: roundsWith(order,
+    kind, { ...(running ? was : { built: 0 }), asks: undefined,
+      released: true }) };
+  if (fresh) {
+    next[key] = [...next[key] ?? [], { kind: 'round',
+      record: buildRecordOf(order).stamp,
+      at: new Date().toISOString() }];
+    if (kind === 'build-match') delete next.buildMatchTold;
+  }
+  writeOrder(ctx.file, next);
+  return fresh;
 }
 
 /** The round's next build, counted before it is paid for: { words }, or
@@ -146,7 +186,9 @@ export async function nextInRound(ctx, kind, note) {
   // opens no new one
   const round = was ? { ...was, on } : { built: 0, on };
   const ruling = owedRuling(readOrder(ctx.file), kind);
-  if (!ruling || round.built > 1 || unchanged(ctx, kind)) return {};
+  if (!ruling || round.done || round.built > 1 || unchanged(ctx, kind)) {
+    return {};
+  }
   if (!round.built) {
     keepRound(ctx, kind, { ...round, built: 1, seen: shownNow(ctx) });
     return { words: ruling };
@@ -162,19 +204,19 @@ export async function nextInRound(ctx, kind, note) {
 
 /** One build of the round by `build(words)`: { again } what it returned,
  * `over` true where nothing more is bought, `wait` why nothing is yet.
- * `spent()`: a round has ended, so only a release buys another. */
-export async function roundBuild(ctx, kind, note, build, spent) {
+ * Once the round has ended only a release buys another. */
+export async function roundBuild(ctx, kind, note, build) {
   const on = owedTalk(readOrder(ctx.file), kind)?.id;
   const was = roundOf(ctx, kind) ?? { built: 0, on };
-  takeRelease(ctx, kind);
-  if (spent()) return { over: true };
+  if (was.done) return { over: true };
   const { words, wait } = await nextInRound(ctx, kind, note);
   if (wait) return { wait };
   if (!words) return { over: true };
   const again = await build(words);
   // not connected: the build may still be made later, in a second try
-  const unmade = (was.unmade ?? 0) + 1;
+  // the two tries are each ruled build's own
+  const unmade = (was.unmadeOf === was.built ? was.unmade : 0) + 1;
   const later = !again.ok && again.code === 'not-connected' && unmade < 2;
-  if (later) keepRound(ctx, kind, { ...was, unmade });
+  if (later) keepRound(ctx, kind, { ...was, unmade, unmadeOf: was.built });
   return { again, over: !again.ok && !later };
 }

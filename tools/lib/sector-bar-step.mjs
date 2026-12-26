@@ -9,13 +9,12 @@ import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { rowGone } from './held-file.mjs';
 import { repair } from './build-match-step.mjs';
-import { keepRound, releasedRound, roundBuild, roundOf, roundOpen, rowFiled,
-  takeRelease, unchanged } from './build-release.mjs';
-import { noteTry, repairsSince, spentSince, triedCount }
-  from './build-tries.mjs';
+import { closeRound, endRound, releasedRound, roundBuild, roundOf, roundOpen,
+  rowFiled, spentRound, takeRelease, unchanged } from './build-release.mjs';
+import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
-import { buildAsked, buildRuled, buildTalks, owedRuling, owedTalk, ranked,
-  ruledYes, withRuling } from './build-talk.mjs';
+import { buildAsked, buildRuled, buildTalks, latestMaker, owedRuling,
+  owedTalk, ranked, ruledYes, withRuling } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -129,17 +128,20 @@ const tries = (order, kind, stamp) => triedCount(order, KEY, kind, stamp);
 const heard = (ctx) => buildTalks(ctx, 'bar-compare',
   ranked(list(readOrder(ctx.file).barCompare).at(-1)));
 /** A released round is talked of by its ruler alone until it passes. */
-const unlessRound = (ctx) => (releasedRound(ctx, BAR) ? null : heard(ctx));
+const unlessRound = (ctx) => (releasedRound(ctx, BAR) || spent(ctx) ? null
+  : heard(ctx));
 
-const repairsLeft = (ctx) => repairsSince(ctx.file, KEY, BAR_REPAIRS);
-const spent = (ctx) => spentSince(ctx.file, KEY);
+const spent = (ctx) => spentRound(ctx, BAR);
+const repairsLeft = (ctx) => !spent(ctx)
+  && repairsSince(ctx.file, KEY, BAR_REPAIRS);
 /** True where the builder is owed a build on a ruling. Past the repairs
  * only a confirmed one opens. */
 const owed = (ctx) => !spent(ctx) && owedRuling(readOrder(ctx.file), BAR)
   && (repairsLeft(ctx) || ruledYes(readOrder(ctx.file), BAR));
 /** The open talks are ruled; a build still to follow is said so. `mine`:
  * the builder is faulted. */
-const ruled = (ctx, why, mine = true) => (ctx.maker && mine && !spent(ctx)
+const ruled = (ctx, why, mine = true, last = false) => (ctx.maker && mine
+  && !last && !spent(ctx)
   ? buildRuled(ctx, 'bar-compare', `The builder has not repaired it: ${why}. `
     + 'One more build follows your ruling.', true, () => repairsLeft(ctx)
       || ruledYes(readOrder(ctx.file), BAR))
@@ -148,13 +150,20 @@ const ruled = (ctx, why, mine = true) => (ctx.maker && mine && !spent(ctx)
 const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
   entry.record);
 
-/** The released round is over: held, nothing more is bought. */
-async function roundOver(ctx, why) {
-  keepRound(ctx, BAR);
-  note(ctx.file, 'spent');
-  await ruled(ctx, 'the ruling has had its builds');
+/** The round is over and the site still falls short: held, one row on the
+ * builder's talk. Nothing is asked or bought again. */
+function heldOut(ctx, why) {
+  const talk = latestMaker(readOrder(ctx.file), BAR);
+  endRound(ctx, BAR, { matter: talk?.id, seat: talk?.to,
+    why: `${BAR} is held: ${why}` });
   pageHeld(ctx.file, ctx.jobNumber);
   return failed(`${why}; it goes back to the seats named`);
+}
+
+/** The ruled builds are all made: open talks are ruled, then it ends. */
+async function roundOver(ctx, why) {
+  await ruled(ctx, 'the ruling has had its builds', true, true);
+  return heldOut(ctx, why);
 }
 
 /** A build on the manager's ruling and the builder's reasons `told`. */
@@ -165,7 +174,7 @@ async function inRound(ctx, told, why) {
   const { again, over, wait } = await roundBuild(ctx, BAR, why, (words) => {
     note(ctx.file, 'repair');
     return repair(ctx, withRuling(told, words), true);
-  }, () => spent(ctx));
+  });
   if (wait) return { ok: false, code: 'failed', message: `${BAR}: ${wait}` };
   if (again?.ok) {
     return { ok: true, rebuilt: true,
@@ -185,7 +194,12 @@ async function sendBack(ctx, entry) {
     if (e.name !== 'TalkHeld') throw e;
     return failed(e.message);
   }
-  if (takeRelease(ctx, BAR)) note(ctx.file, 'round');
+  takeRelease(ctx, BAR, KEY);
+  // nothing is left to buy: a site that falls short is held as it stands
+  if (spent(ctx)) {
+    if (passed(ctx, entry)) return { ok: true };
+    return heldOut(ctx, why);
+  }
   const onRuling = () => ctx.maker && mine.length
     && (roundOpen(ctx, BAR) || owed(ctx)) && !passed(ctx, entry);
   const built = () => inRound(ctx, mine.map((r) => r.why).join('; '), why);
@@ -279,7 +293,7 @@ async function stepped(ctx) {
   const contact = await contacted(ctx);
   if (!contact.ok || contact.rebuilt) return contact;
   if (!barDue(order, file)) {
-    keepRound(ctx, BAR);
+    closeRound(ctx, BAR);
     await heard(ctx);
     return reviewed(ctx);
   }
@@ -308,7 +322,7 @@ async function stepped(ctx) {
     return sendBack(ctx, entry);
   }
   if (unchanged(ctx, BAR)) return roundOver(ctx, 'nothing seen changed');
-  keepRound(ctx, BAR);
+  closeRound(ctx, BAR);
   await heard(ctx);
   // the reviewer's look is the next run of this step
   return { ok: true };

@@ -1,0 +1,112 @@
+// A run dies at any file write of the step: reruns buy no more than a run
+// that never died, and what is held keeps its one row. Stand-in seats.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import './lib/ts-load.mjs';
+import './lib/open-hold-for-tests.mjs';
+import { buildMatchStep } from './lib/build-match-step.mjs';
+import { fileSha } from './lib/build-folder.mjs';
+import { config } from './lib/gen-loop-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { walked } from './lib/kill-writes-testkit.mjs';
+
+const put = (file, text) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text);
+  return file;
+};
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const TICKS = 10;
+
+/** `judge`: what the ruler says of a ruled build. `rebuilds`: builds that
+ * someone else files after the step has settled. */
+function world(judge) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'killed-'));
+  const image = put(path.join(dir, 'preview.png'), 'approved');
+  put(path.join(dir, 'build', 'index.html'), '<h1>build 1</h1>');
+  const file = put(path.join(dir, 'order.json'), JSON.stringify({
+    orderId: 'o-1', client: 'demo', records: [{ artifact: 'website-build',
+      buildDir: 'build', finished: 'a' }], keptPreviews: [{ concept: 'c-1',
+      image, sha256: fileSha(image) }] }));
+  const w = { dir, file, bought: 0 };
+  const answer = (q) => {
+    if (q.step !== 'talk') {
+      return JSON.stringify({ verdict: w.verdict ?? 'differs',
+        note: 'the headline' });
+    }
+    if (q.task.includes('Having seen the changed build')) {
+      if (judge === 'silent') return '';
+      return JSON.stringify({ settled: judge === 'yes', words: 'Seen.' });
+    }
+    if (q.task.includes('"stands"')) {
+      if (judge === 'ruler-throws') throw new Error('the line is down');
+      return ruled('Lift it.', false);
+    }
+    return q.task.includes('this ruling') ? had('I have it.')
+      : 'Understood.';
+  };
+  const maker = async () => {
+    w.bought += 1;
+    put(path.join(dir, 'build', 'index.html'), `<h1>b${w.bought}</h1>`);
+    return { records: [{ artifact: 'website-build', buildDir: 'build',
+      finished: `r${w.bought}` }], doc: { envelope: { version: 1 },
+      body: {} } };
+  };
+  const flow = { main: async ([, at, rec]) => {
+    const o = read(at);
+    const next = `${at}.new`;
+    fs.writeFileSync(next, JSON.stringify({ ...o,
+      records: [...o.records, read(rec)] }));
+    fs.renameSync(next, at);
+  } };
+  w.run = () => buildMatchStep({ file, jobNumber: 'J1', flow, maker,
+    deps: { jobsRoot: dir, loop: config(false), ask: async (q) => ({
+      model: 'claude-opus-5-6', costUsd: 0, text: answer(q) }),
+    capture: (_f, to) => put(to, 'shot') } });
+  w.rows = () => (read(file).approvals ?? []).filter((r) =>
+    r.kind === 'held');
+  return w;
+}
+
+async function killed(judge, at) {
+  const w = world(judge);
+  const writes = await walked(at, TICKS, () => w.run());
+  return { w, writes, got: { bought: w.bought, rows: w.rows().length } };
+}
+
+for (const [judge, bought] of [['no', 4], ['silent', 3], ['yes', 3],
+  ['ruler-throws', 2]]) {
+  test(`killed at any write, the ruler answering ${judge}`, async () => {
+    const clean = await killed(judge, 0);
+    assert.deepEqual(clean.got, { bought, rows: 1 });
+    const bad = [];
+    for (let at = 1; at <= clean.writes; at += 1) {
+      const { got } = await killed(judge, at);
+      if (got.bought > bought || got.rows !== 1) {
+        bad.push(`write ${at}: bought ${got.bought} rows ${got.rows}`);
+      }
+    }
+    assert.deepEqual(bad, [], `${clean.writes} writes`);
+  });
+}
+
+test('a later difference with nothing left is held, nothing bought',
+  async () => {
+    const w = world('yes');
+    w.verdict = 'differs';
+    for (let i = 0; i < 4; i += 1) await w.run();
+    // the ruled build passes, then others file builds that differ
+    const bought = w.bought;
+    for (let n = 0; n < 4; n += 1) {
+      put(path.join(w.dir, 'build', 'index.html'), `<h1>later ${n}</h1>`);
+      const o = read(w.file);
+      fs.writeFileSync(w.file, JSON.stringify({ ...o, records: [...o.records,
+        { artifact: 'website-build', buildDir: 'build',
+          finished: `x${n}` }] }));
+      for (let i = 0; i < 3; i += 1) await w.run();
+    }
+    assert.deepEqual([w.bought, w.rows().length], [bought, 1]);
+  });
