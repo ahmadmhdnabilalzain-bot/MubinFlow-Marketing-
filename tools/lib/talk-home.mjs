@@ -18,7 +18,9 @@ export function homed(value, file, job) {
 }
 
 /** A road says once where the job of its `talks` list is: { file, job? },
- * or { on: order, job? } where it holds the order and saves it itself. */
+ * or { on: order, job? } where it holds the order and saves it itself.
+ * `reason`: the step's own reason, which the held row says after the
+ * talk's (the talk itself takes no new field). */
 export const atHome = (talks, home) => {
   homes.set(talks, home);
   return talks;

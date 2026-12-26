@@ -78,12 +78,15 @@ export function talkRow(talk, { nextRun = false } = {}) {
   const matter = matterOf(home, talk);
   const mine = ours(talk, matter);
   const [had, ...more] = rowsHad(at, mine);
-  // exactly one row a talk, naming who owes the answer now
+  // a run that brings no reason keeps the one the row has
+  const reason = home.reason ?? had?.reason;
+  // exactly one row a talk, naming who owes the answer now, and why
   if (had && !more.length && had.seat === waitsFor(talk)
-    && (!home.job || had.order === home.job)) return;
+    && had.reason === reason && (!home.job || had.order === home.job)) return;
   if (home.dir) fs.mkdirSync(home.dir, { recursive: true });
   if (had) drop(at, matter, mine);
-  noteTalk(talk, { ...at, order: home.job ?? had?.order ?? at.order }, matter);
+  noteTalk(talk, { ...at, reason, order: home.job ?? had?.order ?? at.order },
+    matter);
 }
 
 /** A closed talk's row goes: that one, no later talk's. */

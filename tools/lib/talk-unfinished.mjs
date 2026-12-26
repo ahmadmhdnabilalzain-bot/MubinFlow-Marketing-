@@ -120,8 +120,9 @@ export const waitsFor = (t) => (t.ruler && (managerOwes(t)
 
 /** The one row of a matter, filed once; it says how often the matter
  * has since gone up past a silent manager. */
-function note(rows, o, matter, seat, why, handUp) {
-  const row = heldRow({ order: o.order, matter, seat, why, handUp,
+function note(rows, o, matter, seat, why, handUp, reason) {
+  const row = heldRow({ order: o.order, matter, seat, handUp, reason,
+    why: reason ? `${why.replace(/\.+$/, '')}. ${reason}` : why,
     at: (o.at ?? (() => new Date().toISOString()))() });
   if (!rows.has(row.matter)) rows.put(row);
   else if (handUp) rows.raise(row.matter, handUp);
@@ -130,7 +131,8 @@ function note(rows, o, matter, seat, why, handUp) {
 
 /** A held talk the sweep found: its row, unless it has one. */
 export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
-  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t));
+  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t),
+  o.reason);
 
 /** A talk file nobody can read holds, and the alarm says which. */
 export const noteUnreadable = (name, why, o) => note(rowsOf(o), o, name,
