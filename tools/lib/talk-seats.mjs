@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { caseText, verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
-import { FULL, settle, talkRules, unsettled } from './talks.mjs';
+import { FULL, keepable, settle, talkRules, unsettled }
+  from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
 import { wasRuled } from './talk-ruled.mjs';
@@ -116,6 +117,13 @@ export function readingOf(task) {
   if (!task.startsWith(HOLDS)) return undefined;
   const points = task.split('--- the points ---')[1].match(/^\d+\. /gm);
   return (text) => covering(text, points);
+}
+
+/** A talk seat's answer that may be kept: one the talk can take. */
+export function takable(r, q) {
+  if (!keepable(q.task, r.text)) return false;
+  try { readingOf(q.task)?.(r.text); } catch { return false; }
+  return true;
 }
 
 /** `ask(agent, task, channel)` -> the words of that agent's seat. `form`

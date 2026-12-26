@@ -17,9 +17,9 @@ import { door, talkCard } from './card-preview-talk.mjs';
 import { best, bought, declare, fitting, heldOf, keptSeat, mayBuy,
   noSpentRow, owed, paidOf, print, REFUSED_TOO, refusedToo, refusedWork,
   releases,
-  spentRow, takable } from './paid-pictures.mjs';
+  spentRow } from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { doorSeats } from './talk-seats.mjs';
+import { doorSeats, takable } from './talk-seats.mjs';
 import { writerModel } from './card-prompt-write.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';

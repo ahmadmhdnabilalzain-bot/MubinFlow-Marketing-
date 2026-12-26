@@ -144,7 +144,7 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
         .includes(x.kind)).text;
       return rulingOf(await settle(store.talks, {
         ...spec(had.id, had.question),
-        again: (_, t) => askOrSilent(t, MAKER,
+        again: (_, t) => askOrSilent(t, t.to,
           async () => (await lastWords(refused)).text,
           (x) => x?.trim() || undefined, store.save),
         read: async () => ({ settled: false, words: refused }) }));

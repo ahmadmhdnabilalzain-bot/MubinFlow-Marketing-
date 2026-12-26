@@ -38,8 +38,9 @@ import { DETAIL, fixOf, plainOf, rowOf, scoreOf }
 export { DETAIL, fixOf, plainOf, scoreOf };
 import { bought, declare, keptSeat, mayBuy, noSpentRow, owed, paidOf,
   refusedToo, refusedWork, releases,
-  takable, TRIES } from './paid-pictures.mjs';
+  TRIES } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
+import { takable } from './talk-seats.mjs';
 import { keptBefore, mine, printsOf, shown, spentAt, told }
   from './preview-kept.mjs';
 

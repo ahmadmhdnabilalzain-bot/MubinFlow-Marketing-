@@ -14,8 +14,7 @@ import { keptAsk } from './bar-keep.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openCall } from './paid-job.mjs';
-import { readingOf } from './talk-seats.mjs';
-import { keepable, keepJson, readKept } from './talks.mjs';
+import { keepJson, readKept } from './talks.mjs';
 
 export const TRIES = 2;
 
@@ -152,13 +151,6 @@ export function keptSeat(dir, ask, good = () => true) {
   return Object.assign((q) => keptAsk(dir(), ask,
     (r) => !!r.text?.trim() && good(r, q))(q),
   { drop: () => fs.rmSync(dir(), { recursive: true, force: true }) });
-}
-
-/** A talk seat's answer that may be kept: one the talk can take. */
-export function takable(r, q) {
-  if (!keepable(q.task, r.text)) return false;
-  try { readingOf(q.task)?.(r.text); } catch { return false; }
-  return true;
 }
 
 const rowsAt = ({ root, job, dir }) => (root && job

@@ -44,9 +44,9 @@ const overruled = (order) => 'The manager ruled that the picture cannot '
 export const door = (card, k, d) => async (q) => {
   const task = `${q.task}\n\nEvent: held to the records: ${facts(
     fitting(k.paid, k.drawn))}`;
-  const ask = () => k.talker({ ...q, task, step: 'review', card: card.id });
-  const first = await ask();
-  return first.text?.trim() ? first : ask();
+  const once = () => k.talker({ ...q, task, step: 'review', card: card.id });
+  const first = await once();
+  return first.text?.trim() ? first : once();
 };
 
 /** One seat's own answer to `task`. */
@@ -90,7 +90,7 @@ export function talkCard(card, k, paid, first, ask, remake) {
     again: async (words, t) => {
       fresh = unheard(t) ?? await remake();
       if (fresh) return fresh.prompt;
-      return askOrSilent(t, MAKER,
+      return askOrSilent(t, t.to,
         async () => (await wordOf(ask, MAKER, spent(words))).text,
         (x) => x?.trim() || undefined, store.save);
     },
@@ -100,7 +100,7 @@ export function talkCard(card, k, paid, first, ask, remake) {
         fresh = null;
         return { settled: !got.faults.length, words: got.said };
       }
-      return askOrSilent(t, READER, async () => (await wordOf(ask, READER,
+      return askOrSilent(t, t.asker, async () => (await wordOf(ask, READER,
         `${FORM.confirm}\n${dataOf({ answer })}`)).text, readable,
       store.save);
     }, have: seats.have,
