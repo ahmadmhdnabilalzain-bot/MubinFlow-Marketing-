@@ -3,6 +3,7 @@
 // The talk counts its own tries; a held one tells the Account Manager
 // (LEDGER 4rd). A website document is not here: it is made again
 // (lib/site-stale.mjs).
+import { withFile } from './file-lock.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { followRows, rewriteDue } from './hand-over-heard.mjs';
 import { unfiled } from './hand-over-round.mjs';
@@ -25,13 +26,17 @@ const mine = (order) => (order.talks ?? []).filter((t) => {
 /** The open hand-overs this look asks for: a ruled one with a try left,
  * one whose silent seat is due again, and a filed round not yet asked. */
 function dueNow(file, at) {
-  const order = readOrderFile(file);
-  const woken = new Map(mine(order).map((t) => [t.id, rewriteDue(t, at)])
-    .filter(([, t]) => t));
-  if (woken.size) {
-    order.talks = order.talks.map((t) => woken.get(t.id) ?? t);
-    writeOrderFile(file, order);
-  }
+  // read and written under the lock: no other writer's change is lost
+  const { order, woken } = withFile(file, () => {
+    const order = readOrderFile(file);
+    const woken = new Map(mine(order).map((t) => [t.id, rewriteDue(t, at)])
+      .filter(([, t]) => t));
+    if (woken.size) {
+      order.talks = order.talks.map((t) => woken.get(t.id) ?? t);
+      writeOrderFile(file, order);
+    }
+    return { order, woken };
+  });
   // every open one that nothing holds: a run may have died on it. One
   // written to in the last ten minutes may be another run's still
   const left = (t) => !held(t)
@@ -64,6 +69,8 @@ export async function clockHandOvers(file, job, deps = {}) {
       { ...deps, only: new Set(ids) })
       .catch((e) => console.log(`HAND-OVERS ${e.message}`));
   }
-  const order = readOrderFile(file);
-  if (followRows(order, job)) writeOrderFile(file, order);
+  withFile(file, () => {
+    const order = readOrderFile(file);
+    if (followRows(order, job)) writeOrderFile(file, order);
+  });
 }
