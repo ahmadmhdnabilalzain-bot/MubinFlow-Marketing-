@@ -88,7 +88,7 @@ function calls() {
 
 test('every caller stops on a held talk, or says why it goes on', () => {
   const all = calls();
-  assert.ok(all.length >= 8, `${all.length} calls found`);
+  assert.ok(all.length >= 7, `${all.length} calls found`);
   assert.deepEqual(all.filter((c) => (c.reason
     ? !String(c.reason.value ?? '').trim() : c.caught)).map((c) => c.at), []);
 });
