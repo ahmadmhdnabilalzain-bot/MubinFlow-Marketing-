@@ -39,6 +39,10 @@ export function rulerAsks(t) {
   return now.slice(from + 1).filter((x) => x.text === RULE_AGAIN).length;
 }
 
+/** How many times the matter went up past a silent manager. */
+export const handUps = (t) => (t.turns ?? [])
+  .filter((x) => marked(x) && x.text.endsWith(HANDED)).length;
+
 export const askLimit = (t) => (sinceRelease(t).some(marked) ? 1 : 2);
 
 /** The question on the ruling the manager still owes an answer to. */

@@ -22,7 +22,7 @@ import { fileHeld, fileHeldIn, rowOn, rowsOff } from './held-file.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { due } from './talk-due.mjs';
-import { managerOwes } from './talk-manager.mjs';
+import { handUps, managerOwes } from './talk-manager.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
 import { unsettled } from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
@@ -90,7 +90,9 @@ const about = (o) => o.of ?? ((t) => (!o.channel || t.channel === o.channel)
 function rowsOf(o) {
   if (o.on) {
     return { has: (id) => o.on.approvals?.some((r) => r.matter === id),
-      put: (row) => rowOn(o.on, row), drop: (id) => rowsOff(o.on, [id]) };
+      put: (row) => rowOn(o.on, row), drop: (id) => rowsOff(o.on, [id]),
+      raise: (id, handUp) => o.on.approvals.filter((r) => r.matter === id
+        && (r.handUp ?? 0) < handUp).forEach((r) => { r.handUp = handUp; }) };
   }
   const file = o.file ?? (o.dir && path.join(o.dir, 'order.json'));
   if (!file) {
@@ -100,23 +102,27 @@ function rowsOf(o) {
   return { has: (id) => openRows(file, o.order).some((r) => r.matter === id),
     put: (row) => (fs.existsSync(file) ? fileHeld(file, row)
       : fileHeldIn(path.dirname(file), row)),
+    raise: (id, handUp) => changeRows(file, o.order, id,
+      (r) => ((r.handUp ?? 0) < handUp ? { ...r, handUp } : r)),
     drop: (id) => changeRows(file, o.order, id, () => null) };
 }
 
 const waitsFor = (t) => (t.ruler && (managerOwes(t)
   || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
 
-/** The one row of a matter, filed once. */
-function note(rows, o, matter, seat, why) {
-  const row = heldRow({ order: o.order, matter, seat, why,
+/** The one row of a matter, filed once; it says how often the matter
+ * has since gone up past a silent manager. */
+function note(rows, o, matter, seat, why, handUp) {
+  const row = heldRow({ order: o.order, matter, seat, why, handUp,
     at: (o.at ?? (() => new Date().toISOString()))() });
   if (!rows.has(row.matter)) rows.put(row);
+  else if (handUp) rows.raise(row.matter, handUp);
   return row;
 }
 
 /** A held talk the sweep found: its row, unless it has one. */
 export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
-  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`);
+  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t));
 
 /** A talk file nobody can read holds, and the alarm says which. */
 export const noteUnreadable = (name, why, o) => note(rowsOf(o), o, name,
@@ -141,7 +147,7 @@ export async function unfinished(o) {
       continue;
     }
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
-      `${o.matter} is held: ${why}`);
+      `${o.matter} is held: ${why}`, handUps(t));
     first ??= row;
   }
   if (first) {
