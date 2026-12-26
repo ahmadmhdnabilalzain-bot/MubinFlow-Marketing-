@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ruled } from './lib/had-testkit.mjs';
-import { haveOf, settle } from './lib/talks.mjs';
+import { askerCheck } from './lib/talk-seat.mjs';
+import { haveOf, ruleOf, settle } from './lib/talks.mjs';
 
 test('a yes with no words but a mark confirms nothing', async () => {
   const t = await settle([], { id: 'J/z', channel: 'app-look',
@@ -26,4 +27,20 @@ test('marks in any language are no words; a letter or a figure is', () => {
   for (const words of ['ok', 'نعم', '320']) {
     assert.equal(haveOf({ confirmed: true, words }).words, words);
   }
+});
+
+test('a yes of marks alone is no yes where the asker checks the work',
+  async () => {
+    for (const words of ['...', '—', '\u200f\u061f', ' . ! ']) {
+      const t = { id: 'x', asker: 'creative-director', turns: [] };
+      const took = await askerCheck(t,
+        async () => JSON.stringify({ settled: true, words }), {});
+      assert.equal(took, false, JSON.stringify(words));
+      assert.ok(t.turns.at(-1).silent, 'it is silence, not a yes or a no');
+    }
+  });
+
+test('a ruling of marks alone is no ruling', () => {
+  assert.equal(ruleOf({ stands: true, words: '...' }), null);
+  assert.equal(ruleOf({ stands: false, words: 'Mend it.' }).stands, false);
 });
