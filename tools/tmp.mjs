@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Runs a test command with a temporary folder of its own and removes it
 // afterwards, so no test leaves folders behind, pass or fail. The exit
-// code is the command's. A run of tools tests also fails when it leaves
-// a tracked file changed.
+// code is the command's. A test run also fails when it leaves a tracked
+// file changed, or a new file that git would take.
 // Usage: node tools/tmp.mjs [--tsx] <cmd> [args...]
 // --tsx runs a node command with the TypeScript loader, for tests that
 // import package sources.
@@ -14,15 +14,20 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TOOLS_TEST = /(^|\/)tools\/[^/]+\.test\.mjs$/;
+const TEST_RUN = new RegExp("(^|/)tools/[^/]+\\.test\\.mjs$"
+  + "|(^|/)(package-suites|test-core|test-ts)\\.mjs$"
+  + "|^vitest\\.journeys\\.config\\.ts$");
 
-/** Each tracked file that differs from the last commit, with a mark of
- * what it holds now; empty outside a repository. */
+/** Each file that differs from the last commit, new ones included (not
+ * the ignored), with a mark of what it holds now; empty outside a
+ * repository. */
 function dirty(root) {
+  const git = (...a) => execFileSync('git', a,
+    { cwd: root, encoding: 'utf8', stdio: 'pipe' }).split('\0');
   let names;
   try {
-    names = execFileSync('git', ['diff', '--name-only', '-z', 'HEAD'],
-      { cwd: root, encoding: 'utf8', stdio: 'pipe' }).split('\0');
+    names = [...git('diff', '--name-only', '-z', 'HEAD'),
+      ...git('ls-files', '--others', '--exclude-standard', '-z')];
   } catch { return new Map(); }
   return new Map(names.filter(Boolean).map((n) => {
     const f = path.join(root, n);
@@ -58,10 +63,10 @@ export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
   });
 }
 
-/** `withTmp`, and for a run of tools tests the tracked files it left
- * changed: any of them fails the run. */
+/** `withTmp`, and for a test run the files it left changed or new: any
+ * of them fails the run. */
 export async function checked(cmd, args, { root = ROOT, ...opts } = {}) {
-  const held = args.some((a) => TOOLS_TEST.test(a));
+  const held = args.some((a) => TEST_RUN.test(a));
   const before = held ? dirty(root) : new Map();
   const code = await withTmp(cmd, args, opts);
   const after = held ? dirty(root) : new Map();
@@ -82,7 +87,7 @@ if (process.argv[1]
   const { code, changed } = await checked(cmd,
     limited(tsx ? ['--import', 'tsx', ...args] : args));
   for (const n of changed) {
-    console.error(`a tools test left a tracked file changed: ${n}`);
+    console.error(`a test left a file changed: ${n}`);
   }
   process.exitCode = code;
 }
