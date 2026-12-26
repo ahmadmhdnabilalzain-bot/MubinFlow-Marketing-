@@ -9,6 +9,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
+    "monitor": "MF_MONITOR_DIR=../../org/monitor vitest run tool-subsets",
     "proof": "tsx scripts/proof.ts",
     "probe": "tsx scripts/probe.ts"
   },

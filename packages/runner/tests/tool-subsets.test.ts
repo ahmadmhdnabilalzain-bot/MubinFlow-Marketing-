@@ -1,9 +1,9 @@
 // Each step is shown only the tools it needs (cost, LEDGER 4kg). The
 // table is `src/tool-rules.ts`; these tests fail when it drops a tool
 // a gate needs, or when the compact form of a schema means something else.
-import {
-  existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
+  writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { MARKETING_AGENTS, MARKETING_TOOLS } from "@payroll/contract";
@@ -28,7 +28,10 @@ const MAKER_CEILING = 56_000;
 // Every other step: a review, a sign-off, a release, a consult, a
 // meeting. The widest is a review by the web developer: 32 KB.
 const OTHER_CEILING = 33_000;
-const MONITOR = path.join(ROOT, "org", "monitor", "tool-bytes.json");
+// a test run files in its own temp folder; `pnpm monitor` names the
+// tracked folder and refreshes the filed figures
+const MONITOR = path.join(process.env["MF_MONITOR_DIR"]
+  ?? mkdtempSync(path.join(tmpdir(), "tool-bytes-")), "tool-bytes.json");
 
 /** Files the measurements. The date moves only when a figure does, so a
  * run that measures the same leaves the tracked file alone. */
