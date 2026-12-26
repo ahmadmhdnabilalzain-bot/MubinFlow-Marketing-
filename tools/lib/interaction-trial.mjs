@@ -182,6 +182,8 @@ export function trialOf(ctx, deps, plan) {
   let kept = null;
   let judged = [];
   let seats = null;
+  // a page let through before, now under another print: it is judged anew
+  let changed = false;
   const folder = (file) => path.join(path.dirname(path.resolve(file)), '..',
     'interaction-trial');
   const check = async (file) => {
@@ -205,6 +207,7 @@ export function trialOf(ctx, deps, plan) {
     try {
       if (ruledStop(before) && before.acted) return await after();
       talk = await judgeTalk(talks, { base, channel: 'interaction-trial',
+        found: changed,
         opener: 'creative-director', answerer: 'web-developer',
         // the built page is a fact of the code, nobody's speech
         about: HANDED, event: 'opener', handed: HANDED, look: look1,
@@ -242,6 +245,7 @@ export function trialOf(ctx, deps, plan) {
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     if (had.includes(of)) return judged;
+    changed = had.length > 0;
     const out = await check(file);
     if (!out.length) keepJson(passed, [...had, of]);
     return out;
