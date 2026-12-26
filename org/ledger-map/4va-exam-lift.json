@@ -6,6 +6,6 @@
     "evidence": [
       "tools/judging-scope.test.mjs"
     ],
-    "fix": "Review and judge open for pool exams only; all else held"
+    "fix": "The exam lift went out with its tool (5dt); those runs are held"
   }
 ]

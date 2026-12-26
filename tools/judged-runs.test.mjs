@@ -55,10 +55,10 @@ test('the list lifts nothing: a held run stays held', () => {
 
 test('a scoped run needs its scope on the list', () => {
   withFiles(OPEN, [entry], () => {
-    assert.equal(withScope('pool-exam', () => judgingOpenHere()), false);
+    assert.equal(withScope('arabic-gate', () => judgingOpenHere()), false);
   });
-  withFiles(OPEN, [{ ...entry, order: undefined, scope: 'pool-exam' }],
-    () => assert.equal(withScope('pool-exam', () => judgingOpenHere()),
+  withFiles(OPEN, [{ ...entry, order: undefined, scope: 'arabic-gate' }],
+    () => assert.equal(withScope('arabic-gate', () => judgingOpenHere()),
       true));
 });
 

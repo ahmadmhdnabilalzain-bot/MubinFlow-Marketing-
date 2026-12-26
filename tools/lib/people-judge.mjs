@@ -31,7 +31,11 @@ export const BAR = 'The bar is set by one example: a person talking in '
   + 'their car, filmed close, made by AI and taken for real. A picture '
   + 'that looks more made than that is a no. ';
 
-export const QUESTION = BAR + 'You see a whole picture, then close crops of it '
+const PARTICULAR = 'Answer no also to a type in place of a particular '
+  + 'person, spotless matching clothes in an empty room, or a posed group. ';
+
+export const QUESTION = BAR + PARTICULAR
+  + 'You see a whole picture, then close crops of it '
   + 'at full size. Does every human here look real, as in a well-shot film '
   + '(any camera, a cinema camera too), and would a person scrolling take '
   + 'it for a photograph? The bar is that viewer, not a lab: list every '

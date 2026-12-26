@@ -8,6 +8,7 @@ import { plantBrief } from './lib/brief-fixture.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
 import { gatedCommand, withUsage, writeCap } from './lib/usage.mjs';
 import { orderAsk } from './lib/order-context.mjs';
+import { withOrderFile } from './lib/sector-bar-door.mjs';
 
 const SAID = 'we open at five and the first tray is gone by six';
 const CHANGE = 'please call the shop a bakehouse';
@@ -37,9 +38,9 @@ async function handed({ root, file }, role) {
     got = `${k.text}\n${r.task}`;
     return { costUsd: 0.001, units: {}, requestId: 'r', text: 'ok' };
   });
-  await withUsage({ job: 'INT-w', step: 'write', role, root,
-    order: 'o-words', service: 'website' }, () =>
-    orderAsk(run, file)({ task: 'Write the line.' }));
+  await withOrderFile(file, () => withUsage({ job: 'INT-w', step: 'write',
+    role, root, order: 'o-words', service: 'website' }, () =>
+    orderAsk(run, file)({ task: 'Write the line.' })));
   return got;
 }
 

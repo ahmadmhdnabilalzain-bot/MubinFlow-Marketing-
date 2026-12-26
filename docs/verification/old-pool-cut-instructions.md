@@ -1,66 +1,44 @@
 # Old pool cut: instructions that left with the pool
 
-Against cd76a48a82. "Nowhere" means no owner rule, kept tool guide or
-step ask carries it now: the lead decides whether that is a loss.
+Against cd76a48a82, after the lead's rulings of 26 December. "Out" is
+the old pool's own text, left out by ruling.
 
-## Realism of people
+## Put back
 
-- Name camera, lens, light source, imperfect texture, avoid list:
-  docs/benchmarks/makers/picture-nano-banana-3.md (given to the maker),
-  and the camera kinds in tools/lib/people-brief.mjs.
-- Character sheet first: the same guide, and people-brief.mjs.
-- Cast a particular person (age, build, marks, hair): nowhere.
-- Documentary choice: worn clothes, a used place, no matching outfits:
-  nowhere.
-- One moment under way, nobody waiting for the camera; frame taken not
-  composed: nowhere.
-- The list of tells of a made picture (waxy skin, glassy eyes, hands):
-  partly in tools/lib/people-judge.mjs, for the judge only.
-- Owner's bar "reads as photographed": rule 4zi, in every seat. 4zi also
-  says the writer is handed this knowledge of the packs: LEDGER 5dt
-  ends that half.
+- A particular person, worn clothes in a used place, one moment under
+  way, and the tells of a made picture: tools/lib/makers-own.mjs, given
+  to picture and film writers and their judges (4zi).
+- The owner's film and motion-graphics guide (5ax): it stood at
+  docs/briefs/attachments/owner-film-guide.md and reached agents only
+  through pool pages. Film and motion makers and their judges now
+  receive it whole, and so does a video prompt writer.
+- No police, military or official uniform: code checked the speaker and
+  now checks a guest too.
+- The business read's eight fields; a still or slow camera without a
+  Blender version: in the step's own ask.
+- 4hm and 4qv: cards in every door.
+- Name camera, lens and light; character sheet first: already in
+  docs/benchmarks/makers/picture-nano-banana-3.md and people-brief.mjs.
 
-## Know the business
+## Still carried as before
 
-- Ask what business it serves before any work: rule 4jz, in every seat.
-- The eight fields of the read: now in the step's own ask.
-- Never guess a field, write "Not known" and who is asked: in the ask.
-- Buyer not guessed from the sector label: in the read-review ask.
-- Scan three leaders' pages now and date it; re-scan every 90 days:
-  nowhere.
-- Which playbook gives the category: gone with the playbooks.
-
-## Sound craft
-
-- Voice and bed balance, loudness, peak: numbers in code
-  (tools/lib/social-genfilm-sound.mjs), checked, never read.
-- Prompting the sound model: docs/benchmarks/makers/sound-elevenlabs.md.
-- The text of the SFX, MUS, MIX and PRM lines (where a whoosh lands,
-  cutting to the beat): nowhere. Code still cites their ids.
-- The sound review bar for a judge: nowhere (review bar is out of every
-  seat by the lead's ruling).
-
-## Camera, film and motion
-
-- Film answer shape: in the film ask.
-- Still or slow camera without a Blender version: in the film ask.
-- No Emirati dress or voice: in every seat, and checked by code.
-- No police, military or official uniform on a generated speaker:
-  nowhere.
-- Motion graphic craft lines MG-* (type, joins, easing, grids): nowhere.
-- Camera craft lines CAM-*: code still marks them, no seat reads them.
-
-## Social writing
-
+- Know the business (4jz) and reads as photographed (4zi): every seat.
+- No Emirati dress or voice: every seat, and checked by code.
+- Voice and bed balance, loudness, peak: numbers in code.
+- Sound prompting: docs/benchmarks/makers/sound-elevenlabs.md.
 - Hashtag mix and platform limits: in the writer's ask.
 
-## Floor and council
+## Out
 
-- Floor guidelines from the studies (4mj): step removed by the lead's
-  ruling; the sector reference sites stay.
-- "Open the playbook before a framework": gone with the packs.
-- Source notes on warnings (skills/... paths in code strings): citations
-  only, no instruction.
+- Re-scanning three leaders every 90 days.
+- The text of the SFX, MUS, MIX and PRM sound lines and the sound review
+  bar. Their ids are deleted from code.
+- MG-* and CAM-* lines beyond the owner's guide. Their ids are deleted
+  from code; the camera checks now say what is wrong in words.
+- Floor guidelines from the studies (4mj): the step is removed.
+- "Open the playbook before a framework"; skills/... source notes on
+  warnings (citations only).
+- 4qf: replaced by 4yh. Code writes one preview prompt a concept.
 
 ## Steps that read the 53-website study
 

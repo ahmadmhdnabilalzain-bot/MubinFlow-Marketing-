@@ -99,6 +99,8 @@ export function filmRefusal(film) {
     || FILM_SIZES.names.includes(film.size);
   const out = [...(sized ? [] : ['size is 1080p or 720p only; nothing '
     + 'was spent']), ...speakerFaults(film.speaker, spoken),
+    ...(str(film.guest?.look) ? sceneFaults(film.guest.look)
+      .map((x) => `guest.look: ${x}`) : []),
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
     ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film),
