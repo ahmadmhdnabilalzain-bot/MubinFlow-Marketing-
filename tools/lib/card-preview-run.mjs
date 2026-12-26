@@ -14,7 +14,7 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
-import { talkCard } from './card-preview-talk.mjs';
+import { handIn, talkCard } from './card-preview-talk.mjs';
 import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
@@ -86,6 +86,22 @@ async function attempt(card, k, d, paid, fix) {
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
   return readEntry(card, k, d, paid, img.entry);
+}
+
+/** The picture handed in by hand, filed and read on its own bytes; null
+ * where there is none, or its bytes were already a picture of this card. */
+async function handedIn(card, k, d, paid) {
+  const from = handIn(k.out, card);
+  if (!fs.existsSync(from)) return null;
+  const png = fs.readFileSync(from);
+  if (paid.pictures.some((p) => p.print === printOf(png))) return null;
+  const n = paid.pictures.length + 1;
+  const entry = { prompt: 'handed in by hand', handed: true,
+    model: 'handed in by our team', file: `${card.id}-picture-${n}.png` };
+  fs.writeFileSync(path.join(k.out, entry.file), png);
+  paid.pictures.push(entry);
+  paid.save();
+  return readEntry(card, k, d, paid, entry);
 }
 
 const stop = (why) => Object.assign(new Error(why.join('; ')),
@@ -174,19 +190,23 @@ async function decided(card, k, d) {
   if (!first) throw stop(['both paid pictures are spent and none was kept']);
   if (first.faults.length) {
     const talk = await talkCard(card, k, paid, d, (more = []) =>
-      attempt(card, k, d, paid, [...first.faults, ...more]));
+      attempt(card, k, d, paid, [...first.faults, ...more]),
+    () => handedIn(card, k, d, paid));
     k.ruled = talk.state === 'confirmed';
   }
-  const shown = best(paid);
+  // a handed picture that was judged is the card, over any ruling
+  const done = paid.pictures.findLast((p) => p.judged);
+  const shown = done ?? best(paid);
   const png = path.join(k.dir, 'preview.png');
   fs.writeFileSync(png, k.shown.get(shown.file));
   recordMade(png, shown);
   // a ruling that stands lifts judgement, never what code holds, and only
   // once both sides have confirmed it
   const open = openTalk(card, k);
-  return fileRow(card, k, paid.verdict?.stands && !open.length
+  const lifted = done || paid.verdict?.stands;
+  return fileRow(card, k, lifted && !open.length
     ? heldOf(shown) : [...open, ...shown.faults,
-      ...(paid.verdict ? [`ruled: ${paid.verdict.words}`] : [])]);
+      ...(paid.verdict && !done ? [`ruled: ${paid.verdict.words}`] : [])]);
 }
 
 const openTalk = (card, k) => {

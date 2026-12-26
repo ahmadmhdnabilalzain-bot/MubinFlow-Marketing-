@@ -4,11 +4,15 @@
 // rules whether the better picture stands. What code holds against a
 // picture is an event, never a seat's words.
 import { atHome } from './talk-home.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
 import { heldOf, TRIES } from './card-preview-paid.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
+import { ruledText } from './talk-state.mjs';
+import { LATER } from './live-only.mjs';
 import { ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -45,12 +49,35 @@ async function wordOf(ask, agent, task) {
   return ask({ channel: 'card-preview', agent, model, system, task });
 }
 
+/** Where a new picture is handed in once no paid take is left. */
+export const handIn = (out, card) => path.join(out,
+  `${card.id}-handed.png`);
+const wayIn = (out, card) => 'No paid take is left: hand a new picture in '
+  + `as ${handIn(out, card)}; the next run reads and judges it`;
+
+/** The ruled picture: the reader's yes on its own bytes and the ruling;
+ * a fault it reads on the picture is its no. */
+const checkOf = (ask, out, paid) => async (t) => {
+  const p = paid.pictures.findLast((x) => x.file);
+  if (p.faults?.length) return false;
+  const { model, system } = await agentSeat(READER);
+  const yes = await askerCheck(t, async (task) => (await ask({
+    channel: 'card-preview', agent: READER, model, system, task,
+    files: [{ name: p.file, bytes: fs.readFileSync(path.join(out,
+      p.file)) }] })).text, { work: p.file, ruling: ruledText(t),
+    reading: p.said });
+  if (yes && p.handed) p.judged = true;
+  paid.save();
+  return yes;
+};
+
 /** `remake(more)` buys and reads the second picture, or answers null once
  * both are bought. Ends with `paid.verdict` where a manager ruled. */
-export function talkCard(card, k, paid, d, remake) {
+export function talkCard(card, k, paid, d, remake, handed) {
   const at = path.join(k.out, `talks-${card.id}.json`);
   const store = talksAt(at);
-  atHome(store.talks, { file: at, job: k.job });
+  const home = { file: at, job: k.job };
+  atHome(store.talks, home);
   const ask = door(card, paid, d);
   const [first] = paid.pictures;
   let fresh = null;
@@ -60,17 +87,20 @@ export function talkCard(card, k, paid, d, remake) {
     save: store.save, about: first.said,
     material: () => JSON.stringify(fresh ?? first),
     fact: `held to the records: ${first.faults.join('; ')}`,
-    // a ruled picture is remade only while a paid take is left, never more
-    act: onNewWork(() => paid.pictures.length, async (order) => {
-      const task = paid.pictures.length < TRIES ? overruled(order)
-        : `${overruled(order)} No take is left and none is bought.`;
-      const { text } = await wordOf(ask, MAKER, task);
+    // a ruled picture is remade only while a paid take is left, never
+    // more; after that a new one is handed in by hand, and waited for
+    act: checked(onNewWork(() => paid.pictures.length, async (order) => {
+      if (paid.pictures.length >= TRIES) {
+        home.reason = wayIn(k.out, card);
+        return await handed() ? 'A picture was handed in.' : LATER;
+      }
+      const { text } = await wordOf(ask, MAKER, overruled(order));
       if (await remake([`Ruling to follow: ${order}`, text])) {
         delete paid.verdict;
         paid.save();
       }
       return text;
-    }),
+    }), checkOf(ask, k.out, paid)),
     again: async (words) => {
       fresh = await remake();
       if (fresh) return fresh.prompt;
