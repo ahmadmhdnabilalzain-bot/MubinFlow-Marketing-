@@ -16,7 +16,7 @@ export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
 export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
-  at: new Set() };
+  at: new Set(), after: 0 };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -141,6 +141,16 @@ export const reading = (fn) => (...a) => {
 
 export const SAME = true;
 
+/** One more run of the same command; `after` counts what it made, apart
+ * from what the second run did. */
+async function later(fn, read) {
+  const [n, m] = [seen.remade, seen.made.length];
+  await worded(fn, read);
+  seen.after = seen.remade - n;
+  seen.remade = n;
+  seen.made.length = m;
+}
+
 /** The clock as it stands after `minutes` more; gives back what puts it
  * right. */
 function movedOn(minutes) {
@@ -181,6 +191,8 @@ export async function step(fn, read = () => '', again) {
     if (back && process.env.TALK_CLOCK) await released(true);
     rerun = true;
     seen.again = await worded(again === SAME ? fn : again, read);
+    // a third run, once it went on: what a ruling ordered is done once
+    if (seen.again === '') await later(again === SAME ? fn : again, read);
     rerun = false;
     back?.();
     seen.told = told();
