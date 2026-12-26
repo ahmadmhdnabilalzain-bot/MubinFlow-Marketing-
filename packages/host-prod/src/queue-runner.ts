@@ -49,10 +49,12 @@ export function queuedRunner(db: SqlRunner,
       u = found;
       if (!ended(u) && !await usedUp(client, u, o.kept)) break;
     }
-    // a used-up unit answered an earlier take, and so did one that
-    // failed before this take began: neither is this one's
-    if (u === null || await usedUp(client, u, o.kept) || (ended(u)
-      && since !== undefined && u.createdMs < Date.parse(since))) {
+    // asked for one take: a used-up unit answered an earlier one, and
+    // so did one that failed before it began. With no take named, the
+    // recorded run is what settles the task that still runs
+    if (u === null || (since !== undefined
+      && (await usedUp(client, u, o.kept)
+        || (ended(u) && u.createdMs < Date.parse(since))))) {
       return undefined;
     }
     return endOf(u) ?? marketingRefuse("pending", "the run is in the queue");

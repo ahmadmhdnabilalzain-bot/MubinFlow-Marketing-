@@ -73,7 +73,8 @@ describe("every agent run is a unit", () => {
 });
 
 describe("a unit whose run is on record", () => {
-  it("is not handed back for a take that placed none", async () => {
+  it("is not handed back for a take that placed none, and settles a "
+    + "task asked with no take", async () => {
     const db = await freshDb();
     const h = await host(db, { now: hand(undefined, 50) });
     const first = await h.queue.enqueue({ client: CLIENT, kind:
@@ -85,9 +86,12 @@ describe("a unit whose run is on record", () => {
     const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
       { kept: async (_c, id) => booked.has(id) });
     const task = { id: "t3" } as never;
-    expect(await runner.collect!(CLIENT, task)).toMatchObject({ ok: true });
+    const since = new Date(h.time.ms()).toISOString();
+    expect(await runner.collect!(CLIENT, task, since))
+      .toMatchObject({ ok: true });
     booked.add("run-9");
-    expect(await runner.collect!(CLIENT, task)).toBeUndefined();
+    expect(await runner.collect!(CLIENT, task, since)).toBeUndefined();
+    expect(await runner.collect!(CLIENT, task)).toMatchObject({ ok: true });
     await h.close();
   });
 });
