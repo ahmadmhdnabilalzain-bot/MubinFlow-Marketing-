@@ -122,6 +122,11 @@ async function place(people, judge,
         return { text: ruled('No person.', stands) };
       }
       if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
+      // the second seat: only taste in the judge's words
+      if (c.task.includes('"faults"')) {
+        return { text: JSON.stringify({ faults: [{ fault: 'flat light',
+          kind: 'light', quote: 'Flat light.' }] }) };
+      }
       return { text: c.task.includes('"settled"') ? judge(c)
         : 'I took them out.' };
     },

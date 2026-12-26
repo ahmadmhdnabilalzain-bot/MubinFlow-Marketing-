@@ -1167,6 +1167,10 @@
  ],
  "noTalk": [
   {
+    "why": "the second seat's one reading of a review before a ruling lifts",
+    "files": ["tools/lib/lift-second.mjs"]
+  },
+  {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs"]
   },
