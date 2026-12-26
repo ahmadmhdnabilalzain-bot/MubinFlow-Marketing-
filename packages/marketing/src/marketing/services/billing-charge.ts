@@ -32,6 +32,8 @@ export type MarketingTake = {
   id: string; amount: string; part: object;
   /** What the claim's key is made of, before the attempt number. */
   keyParts: string[];
+  /** Asked inside the claim's lock: false and nothing is claimed. */
+  still?: (tx: MarketingStoreOps) => Promise<boolean>;
   /** Puts the plan or top-up in force beside its charge. */
   bind: (tx: MarketingStoreOps, chargeId: string, state?: string) =>
   Promise<MarketingAnswer<object, string>>;
@@ -77,6 +79,10 @@ async function claim(e: Env, t: MarketingTake):
     if (!tx.ok) return marketingBillingRefuse("store-failed", tx.message);
     const out = tx as unknown as Got;
     if (out.v === "next") continue;
+    if (out.v === "stale") {
+      return marketingBillingRefuse("yes-stale",
+        "what was approved has changed: a new approval is needed");
+    }
     if (out.v === "busy") {
       return marketingBillingRefuse("period-already-charged",
         "this period's plan is already charged or being charged; "
@@ -101,6 +107,9 @@ async function judge(s: MarketingStoreOps, t: MarketingTake,
   const v = marketingClaimVerdict({ approval: t.id,
     held: rec ? { state: rec.state, approval: approvalOf(rec) } : null });
   if (v === "new") {
+    if (t.still && !await t.still(s)) {
+      return marketingOk({ v: "stale", held: null });
+    }
     const made = await s.create(t.client, "charge",
       pendingClaim(t, chargeId, at));
     if (!made.ok) return made;
@@ -124,6 +133,29 @@ async function periodOf(e: Env, t: MarketingTake) {
   if (own) return own.period;
   const up = await e.ports.store.get(t.client, "top-up", t.id);
   return up.ok ? up.record.period : undefined;
+}
+
+/** Settles what was already asked of the provider for this thing,
+ * before anything else is judged: money taken is recorded as taken. It
+ * never asks for money. */
+export async function marketingSettlePending(e: Env, t: MarketingTake):
+  Promise<"paid" | "wait" | "none"> {
+  for (let attempt = 1; attempt <= 50; attempt++) {
+    const id = marketingKeyedId(...t.keyParts, String(attempt));
+    const pre = await e.ports.store.get(t.client, "charge", id);
+    if (!pre.ok) return "none";
+    if (approvalOf(pre.record) !== t.id) continue;
+    if (pre.record.state === "succeeded") return "paid";
+    if (pre.record.state !== "pending") continue;
+    const o = await marketingResolveClaim(e, { client: t.client,
+      approval: t.id, bind: t.bind }, pre.record,
+    e.claimMinutes ?? MARKETING_CLAIM_MINUTES);
+    if (o.kind === "wait") return "wait";
+    if (o.kind === "next") continue;
+    if (o.recorded) await recorded(e, t, o.charge);
+    return "paid";
+  }
+  return "none";
 }
 
 /** Charges once for a claim and puts the record in force; says whether

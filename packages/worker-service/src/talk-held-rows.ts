@@ -95,6 +95,22 @@ async function charges(ports: ServicePorts, client: string):
   return held;
 }
 
+/** Money taken for a plan that has changed since: the Account
+ * Manager's to settle, filed once and closed by them. */
+async function owed(ports: ServicePorts, records: ServiceRecords,
+  client: string, now: string): Promise<void> {
+  const l = await ports.store.list(client, "held-payment",
+    (h) => h.done === "paid-changed");
+  if (!l.ok) return;
+  for (const { record: h } of l.records) {
+    const key = `${client}/talk-holds/money/${h.id}`;
+    if (await records.get("senior-queue", key)) continue;
+    await talkHoldRow(records, client, `money/${h.id}`, "the money was "
+      + "taken for a plan that has changed since: settle it with the "
+      + "client", now);
+  }
+}
+
 /** One client's rows. `failed`: releases refused at this step. */
 export async function talkHeldRows(ports: ServicePorts,
   records: ServiceRecords, client: string,
@@ -108,4 +124,5 @@ export async function talkHeldRows(ports: ServicePorts,
     await notes(ports, records, client), now);
   await syncRows(records, client, "charge",
     await charges(ports, client), now);
+  await owed(ports, records, client, now);
 }
