@@ -83,6 +83,7 @@
     "exists": "This is already there.",
     "revision-used": "Your two revision rounds are used. Ask us for a new set.",
     "approve-again": "This page was old. Check your site, then approve.",
+    "unread": "Your site cannot be read just now. Please try again shortly.",
     "internal-error": "Something went wrong on our side. Please try again soon."
   },
   "operator": {
@@ -894,6 +895,7 @@
         "send": "Ask for this change"
       },
       "approve": {
+        "unread": "Your site cannot be read just now. Try again soon.",
         "title": "Final approval",
         "button": "Approve this version",
         "done": "You approved version {v}."

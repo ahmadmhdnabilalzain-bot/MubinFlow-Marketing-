@@ -156,7 +156,8 @@ async function takeUp(ops: MarketingStore, client: string,
   for (const { record: c } of l.records) {
     for (const who of marketingTalkWaits(c)) {
       const t = await marketingKept(ops, client, "task", taskOf(c, who));
-      if (t.is !== "found" || t.record.agent !== who || t.record.artifact === "consult"
+      if (t.is !== "found" || t.record.agent !== who
+        || t.record.artifact === "consult"
         || !["done", "cancelled"].includes(t.record.state)) continue;
       const r = await again(ops, client, c.id,
         { now, period: t.record.period! });

@@ -20,6 +20,7 @@ import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
+import { clientReads, WALK } from "./client-unread";
 import {
   periodOf, readWork, runsIn, runsOn, type ClientWork,
 } from "./work";
@@ -67,6 +68,7 @@ export function createService(o: ServiceOptions) {
     ?? spendGates(host.ports.store, Date.now).walk;
   const keep = statusKeeper(records, { owner, settings,
     startedAt: new Date().toISOString() });
+  const reads = clientReads(host, keep, log);
   let n = 0;
 
   const nowOf = async () => {
@@ -140,11 +142,13 @@ export function createService(o: ServiceOptions) {
         Math.max(1, w.agent.length));
       slots.free -= p;
       const job: Promise<void> = walkOne(w, slots, p, report, now)
+        .then(() => reads.passed(w.client, now.at, WALK))
         .catch((x) => {
           logError(x, { correlationId: idFrom(w.client, "walk", now.at),
             client: w.client, ts: now.at });
-          report.waiting.push({ client: w.client,
-            why: String((x as Error)?.message ?? x) });
+          const why = String((x as Error)?.message ?? x);
+          report.waiting.push({ client: w.client, why });
+          return reads.lost(w.client, why, now.at, WALK);
         })
         .finally(() => { slots.free += p; slots.active.delete(job); });
       slots.active.add(job);
@@ -166,9 +170,8 @@ export function createService(o: ServiceOptions) {
     await host.unreadable?.(client, r.ok ? null : r.message)
       .catch((x) => log(`${client}: ${String(x)}`));
     if (!r.ok) {
-      await keep.client(client, now.at, { state: "unreadable",
-        why: r.message });
-      return undefined;
+      await reads.lost(client, r.message, now.at);
+      return null;
     }
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
@@ -228,10 +231,13 @@ export function createService(o: ServiceOptions) {
         const period = await periodOf(host.ports, c, now.date);
         const w = await perClient(c, period, now, report, busy);
         if (w) work.push(w);
+        if (w !== null) await reads.passed(c, now.at);
       } catch (x) {
         logError(x, { correlationId: idFrom(c, "walk", now.at),
           client: c, ts: now.at });
-        log(`${c}: ${String((x as Error)?.message ?? x)}`);
+        const why = String((x as Error)?.message ?? x);
+        log(`${c}: ${why}`);
+        await reads.lost(c, why, now.at);
       }
     }
     await pool(work, report, now);
