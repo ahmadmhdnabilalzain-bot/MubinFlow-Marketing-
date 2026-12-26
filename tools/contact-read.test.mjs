@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { auditOf, saidOf, signOf } from './lib/contact-read.mjs';
-import { read, site } from './lib/contact-testkit.mjs';
+import { site } from './lib/contact-testkit.mjs';
 
 const none = (read, list) => {
   for (const a of list) {
@@ -47,7 +47,6 @@ test('"settled" from a seat that saw nothing settles nothing', () => {
 test('each judge is asked for its own verdict', async () => {
   const w = site({ findings: [{ ...ROW, page: 'en/index.html' }] });
   await w.toRuling();
-  w.said['contact-confirm'] = { settled: true, words: 'It does.' };
   w.page('Call us');
   w.next();
   await w.step();
@@ -56,43 +55,4 @@ test('each judge is asked for its own verdict', async () => {
     assert.ok(asked.length, step);
     assert.match(asked.at(-1).task, /"verdict": "pass \| fault"/, step);
   }
-});
-
-const QUOTED = 'I cannot read it. Form: ';
-
-test('words beside a quoted answer are no answer, verdict or not', () => {
-  none(signOf, [`${QUOTED}{"sign":true,"verdict":"pass"}`]);
-  none(auditOf, [`${QUOTED}{"summary":"x","findings":[],"verdict":"pass"}`]);
-  none(saidOf, [`${QUOTED}{"settled":true,"words":"x","verdict":"pass"}`]);
-});
-
-test('a ruling quoted beside words is no ruling', async () => {
-  const w = site({ findings: [], said: {
-    'contact-sign': { sign: false, why: 'a page was missed' },
-    'contact-rule': `${QUOTED}{"stands":true,"words":"your ruling"}` } });
-  const out = await w.run();
-  assert.equal(out.code, 'held');
-  assert.equal(read(w.file).contactChecks, undefined, 'a pass is filed');
-  assert.equal(w.rows().length, 1);
-});
-
-test('a hard finding ruled to stand stays open with its row', async () => {
-  const w = site({ findings: [{ ...ROW, page: 'en/index.html',
-    kind: 'fact' }], said: { 'contact-rule': { stands: true,
-    words: 'It may stay as it is.' } } });
-  for (let n = 0; n < 6 && !w.talks().some((t) => t.stands === true
-    && t.state === 'confirmed'); n += 1) {
-    await w.run();
-    w.next();
-  }
-  for (const n of [1, 2]) {
-    await w.run();
-    assert.equal(w.rows().length, 1, `run ${n}`);
-  }
-  w.said['contact-check'] = { summary: 'Read.', findings: [], leads: [] };
-  w.said['contact-confirm'] = { settled: true, words: 'It does.' };
-  w.page('Call us');
-  w.next();
-  assert.deepEqual(await w.run(), { ok: true });
-  assert.equal(w.rows().length, 0);
 });

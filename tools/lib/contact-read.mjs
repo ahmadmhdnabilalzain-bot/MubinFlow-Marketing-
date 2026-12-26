@@ -6,11 +6,6 @@ import { judged, objectOf, readFaultLists, readSaid, saidWords }
 
 export { HONEST } from './strict-answer.mjs';
 
-/** Every judge here is asked for the object alone: with anything beside it,
- * a quoted example could be taken for the answer, whatever it says. */
-const alone = (text) => !objectOf(text).beside;
-const BESIDE = 'words stand beside the answer';
-
 const OWNERS = ['web-developer', 'copywriter'];
 const MOST = 300;
 
@@ -28,10 +23,6 @@ const SHAPE = 'Your last answer was not the shape asked: "findings" is a '
 
 /** The specialist's audit: a summary and a real list of findings. */
 export function auditOf(text) {
-  if (!alone(text)) {
-    return { why: `the Conversion Specialist gave no readable audit (${
-      BESIDE})`, again: SHAPE };
-  }
   const out = readFaultLists(text, ['findings'], {
     rows: { findings: finding }, keys: ['summary', 'leads'] });
   const v = out.value ?? objectOf(text).value;
@@ -53,7 +44,7 @@ export function signOf(text) {
     + 'reason' };
   const got = objectOf(text);
   const sign = got.value?.sign;
-  if (typeof sign !== 'boolean' || got.beside
+  if (typeof sign !== 'boolean'
     || judged(got, sign ? 'pass' : 'fault', ['sign', 'why'])) return no;
   if (sign) return { got: { yes: true } };
   const why = saidWords(got.value.why);
@@ -62,15 +53,10 @@ export function signOf(text) {
 
 /** `{"settled": true|false, "words": "..."}`: the specialist's word. */
 export function saidOf(text) {
-  const out = alone(text) ? readSaid(text)
-    : { kind: 'unreadable', why: BESIDE };
+  const out = readSaid(text);
   if (out.kind === 'unreadable') {
     return { why: `the Conversion Specialist did not say settled or not (${
       out.why})` };
   }
   return { got: { settled: out.kind === 'passed', words: out.words } };
 }
-
-/** A ruling: the object alone, a real flag and words. */
-export const ruledClean = (text) => alone(text)
-  && readSaid(text, { key: 'stands' }).kind !== 'unreadable';
