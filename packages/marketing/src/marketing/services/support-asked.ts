@@ -1,5 +1,7 @@
 // The asking of a support seat, shared by the pass and the re-ask.
-import { MARKETING_TALK_ASKS } from "@payroll/contract";
+import {
+  MARKETING_TALK_ASKS, marketingEmptyWords,
+} from "@payroll/contract";
 import type {
   MarketingSupportAsk, MarketingSupportDrafter,
 } from "./support-answer";
@@ -14,7 +16,7 @@ export const marketingSupportLine = (s: string) =>
   s.replace(TURNS, "").replace(BREAKS, " ").trim();
 
 export const marketingSupportSaid = (d: { en: string; ar: string }) =>
-  marketingSupportLine(d.en) !== "" && marketingSupportLine(d.ar) !== "";
+  !marketingEmptyWords(d.en) && !marketingEmptyWords(d.ar);
 
 /** A seat that answers with no words is asked again, three times in
  * all; nothing is drafted for it. */

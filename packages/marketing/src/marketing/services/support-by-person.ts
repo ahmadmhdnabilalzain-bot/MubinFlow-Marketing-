@@ -11,8 +11,8 @@ import type { MarketingStore } from "../ports/store";
 import { marketingSupportQueue } from "./support-release";
 import { marketingSupportHeld } from "./support-reask";
 import {
-  marketingSupportHash, marketingSupportRead, marketingSupportSay,
-  type MarketingSupportWords,
+  marketingSupportDoor, marketingSupportHash, marketingSupportRead,
+  marketingSupportSay, type MarketingSupportWords,
 } from "./support-words";
 
 type Env = { store: MarketingStore; now: () => string };
@@ -31,12 +31,14 @@ type Said = { by: string; words: string;
 /** The words this answer lets out, or why nothing leaves. */
 function letOut(t: MarketingTalk, said: Said,
   draft: MarketingSupportWords | null):
-  { send: MarketingSupportWords } | { why: string } {
+  { send: MarketingSupportWords } | { why: string; waits?: true } {
   if (said.by === t.to) return { why: "nobody passes their own words" };
   const r = said.reply;
   if (!r) return { why: "the answer did not declare what to do" };
   if (r.do === "own-reply") {
-    const own = marketingSupportRead(said.words);
+    // the line about management stays where the draft carried it
+    const kept = marketingSupportDoor(t, said.words);
+    const own = kept === null ? null : marketingSupportRead(kept);
     return own ? { send: own }
       : { why: "the own reply is not in both languages" };
   }
@@ -44,8 +46,9 @@ function letOut(t: MarketingTalk, said: Said,
     return draft && r.print === marketingSupportHash(draft)
       ? { send: draft } : { why: "the yes is not to the draft that waits" };
   }
-  return { why: r.do === "do-not-send" ? "told not to send it"
-    : "a changed draft waits for its yes" };
+  return r.do === "do-not-send"
+    ? { why: "the client waits for an answer", waits: true }
+    : { why: "a changed draft waits for its yes" };
 }
 
 /** True where the answer's words still wait for the writer: a change. */
@@ -84,7 +87,8 @@ export async function marketingSupportByPerson(env: Env,
   }
   const may = letOut(t, said, how.read(t));
   if ("why" in may) {
-    return marketingSupportHeld(env.store, e, t.to, env.now(), may.why);
+    return marketingSupportHeld(env.store, e, t.to, env.now(), may.why,
+      may.waits);
   }
   // who passed it is who read it, whoever was first to be asked
   const read = { ...t, asker: said.by as MarketingTalk["asker"] };

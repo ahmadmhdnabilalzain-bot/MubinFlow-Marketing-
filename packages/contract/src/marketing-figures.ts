@@ -221,11 +221,14 @@ export const MarketingAlarm = z.strictObject({
   clientWords: marketingProse(400),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
-  shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
+  shelf: z.enum(["ads", "search", "run", "client-words", "chat"])
+    .optional(),
   owner: MarketingAgentId,
   /** The drafted reply that waits on this row, whole. */
   draft: z.strictObject({ en: marketingProse(8000),
     ar: marketingProse(8000), print: text(1, 64) }).optional(),
+  /** Told not to send: the client still waits, and no one is asked. */
+  waits: z.literal(true).optional(),
   /** A held talk's matter gone up a level past a silent manager: who was
    * told, for which hand-up, in which talk, and what that seat said.
    * No `have`: not answered yet. Absent: the account manager alone. */

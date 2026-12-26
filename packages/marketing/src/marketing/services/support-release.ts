@@ -9,7 +9,7 @@ import { marketingKeyedId } from "./common";
 import type { MarketingStore } from "../ports/store";
 import type { MarketingSupportDrafter } from "./support-answer";
 import {
-  marketingSupportPassedBy, marketingSupportRead,
+  marketingSupportBlank, marketingSupportPassedBy, marketingSupportRead,
   type MarketingSupportWords,
 } from "./support-words";
 import { marketingSupportHeld } from "./support-reask";
@@ -24,6 +24,8 @@ import {
 export const marketingSupportQueue = async (env: { store: MarketingStore;
   now: () => string }, e: MarketingSupportEntry, id: string,
 text: { en: string; ar: string }) => {
+  // the door that sends: marks alone never reach a client
+  if (marketingSupportBlank(text)) return false;
   const m = await env.store.create(e.client, "client-message", {
     id, client: e.client, direction: "out", state: "queued",
     reason: "support-reply", text, to: e.email, at: env.now() });

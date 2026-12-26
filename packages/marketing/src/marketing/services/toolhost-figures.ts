@@ -11,6 +11,7 @@ import {
   marketingAnswerAlarm, marketingMayAnswer, marketingWriteLearningNote,
 } from "./figures-learning";
 import { marketingAlarmAnswered } from "./talks-alarm";
+import { marketingReplyRow } from "./support-row";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -48,7 +49,8 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
       i.subject, now.instant, by, i.answer);
     if (!w.ok) return marketingRefuse("already-decided", w.why);
     const at = { now: now.instant, period: run.task.period! };
-    const bad = by === "operations-manager"
+    // a reply's row is answered by its declared field: no talk of its own
+    const bad = by === "operations-manager" && !marketingReplyRow(got.record)
       ? await marketingAlarmAnswered(tx, got.record, i.answer.words, at)
       : null;
     return bad ?? marketingOk({});

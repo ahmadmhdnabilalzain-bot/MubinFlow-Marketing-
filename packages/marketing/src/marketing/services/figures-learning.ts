@@ -11,6 +11,9 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import { marketingTalkHeldRelease } from "./talks-held";
+import {
+  marketingReplyRefusal, marketingReplyRow,
+} from "./support-row";
 
 const GULF_MS = 4 * 3_600_000;
 const gulf = (iso: string) => new Date(Date.parse(iso) + GULF_MS);
@@ -86,6 +89,14 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  if (marketingReplyRow(got.record)) {
+    if (!marketingMayAnswer(by, got.record.escalatedAt !== undefined)) {
+      return { ok: false, why: "this row was sent up: nobody passes "
+        + "their own words" };
+    }
+    const no = marketingReplyRefusal(got.record, a);
+    if (no) return { ok: false, why: no };
+  }
   // the way out of a held talk; a refusal records nothing
   if (kind === "talk-held" && !await marketingTalkHeldRelease(store,
     client, got.record, by, a.words, at)) {
@@ -97,7 +108,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       ...a.reply && { reply: a.reply } } }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   // recorded first, so it is placed once; both doors come through here
-  if (kind !== "talk-held" || by !== "account-manager") return { ok: true };
+  if (kind !== "talk-held" || by !== "account-manager"
+    || marketingReplyRow(got.record)) return { ok: true };
   const bad = await marketingActAgain(store, client, subject,
     { now: at, period: await marketingTalkPeriod(store, client, at) },
     a.words);

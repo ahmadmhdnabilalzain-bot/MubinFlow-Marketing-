@@ -57,12 +57,13 @@ async function held(topic: "delivery" | "complaint" = "delivery") {
       .map((m) => m.en);
   };
   const answer = async (words: string, reply?: Reply,
-    by: "account-manager" | "operations-manager" = "account-manager") => {
+    by: "account-manager" | "operations-manager" = "account-manager",
+    taken = true) => {
     const [alarm] = await open();
     expect(await marketingAnswerAlarm(store, CLIENT, "talk-held",
       alarm!.subject, NOW(), by,
       { kind: "action", words, ...reply && { reply } }))
-      .toEqual({ ok: true });
+      .toMatchObject({ ok: taken });
     await tick();
   };
   const yes = async (): Promise<Reply> =>
@@ -89,11 +90,12 @@ describe("a drafted reply held for a person", () => {
     "Yes, please send the reply.", "أرسلها", "Tell them we are checking"])(
     "never leaves on words alone: %j", async (words) => {
       const x = await held();
-      await x.answer(words);
+      const [row] = await x.open();
+      await x.answer(words, undefined, "account-manager", false);
       await x.tick();
       expect(await x.sent()).toEqual([]);
       expect((await x.talk()).state).not.toBe("confirmed");
-      expect(await x.open()).toHaveLength(1);
+      expect(await x.open()).toEqual([row]);
     });
 
   it("goes on the yes to that draft, passed by who said it", async () => {
@@ -108,19 +110,21 @@ describe("a drafted reply held for a person", () => {
   it("does not go on a yes to another print", async () => {
     const x = await held();
     await x.answer("I read it and it is right.",
-      { do: "send-draft", print: "0".repeat(64) });
+      { do: "send-draft", print: "0".repeat(64) }, "account-manager",
+      false);
     expect(await x.sent()).toEqual([]);
     expect(await x.open()).toHaveLength(1);
   });
 
-  it("is held by a declared no, until a later yes", async () => {
+  it("is held by a declared no, until an own reply", async () => {
     const x = await held();
     await x.answer("No refund was approved.", { do: "do-not-send" });
     await x.tick();
     expect(await x.sent()).toEqual([]);
     expect(await x.open()).toHaveLength(1);
-    await x.answer("It is approved after all.", await x.yes());
-    expect(await x.sent()).toEqual([DRAFT]);
+    await x.answer("It is in your account.\nArabic: هو في حسابك.",
+      { do: "own-reply" });
+    expect(await x.sent()).toEqual(["It is in your account."]);
   });
 
   it("is the person's own reply where they declare it", async () => {
@@ -146,7 +150,8 @@ describe("a drafted reply held for a person", () => {
     const x = await held("complaint");
     const [row] = await x.open();
     expect(row!.escalatedTo).toBe("operations-manager");
-    await x.answer("I read it and it is right.", await x.yes());
+    await x.answer("I read it and it is right.", await x.yes(),
+      "account-manager", false);
     expect(await x.sent()).toEqual([]);
     expect((await x.talk()).state).not.toBe("confirmed");
     expect(await x.open()).toHaveLength(1);

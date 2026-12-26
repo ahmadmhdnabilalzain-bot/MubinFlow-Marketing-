@@ -2,12 +2,16 @@
 // `Arabic:` and the Arabic": the client is sent both, so the passing
 // seat reads both.
 import { createHash } from "node:crypto";
+import { marketingEmptyWords } from "@payroll/contract";
 import { marketingSupportLine as line } from "./support-asked";
 import { marketingManagementLine } from "./support-line";
 
 export type MarketingSupportWords = { en: string; ar: string };
 
 const MARK = "\nArabic: ";
+/** A reply says something in each language: marks alone are no words. */
+export const marketingSupportBlank = (w: MarketingSupportWords) =>
+  marketingEmptyWords(w.en) || marketingEmptyWords(w.ar);
 const ARABIC = /[\u0600-\u06FF]/;
 
 export const marketingSupportSay = (w: MarketingSupportWords) =>
@@ -19,7 +23,7 @@ export function marketingSupportRead(text: string):
   const [en, ar, ...more] = text.split(/\r?\n\s*Arabic:/);
   if (ar === undefined || more.length > 0) return null;
   const w = { en: line(en!), ar: line(ar) };
-  return w.en !== "" && ARABIC.test(w.ar) ? w : null;
+  return !marketingSupportBlank(w) && ARABIC.test(w.ar) ? w : null;
 }
 
 export const marketingSupportHash = (w: MarketingSupportWords) =>
