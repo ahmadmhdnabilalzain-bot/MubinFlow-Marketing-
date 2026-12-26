@@ -144,7 +144,8 @@ export async function mediaTalk({ a, text, returned, say }) {
     opener: a.role, answerer: a.maker, event: 'opener',
     material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
-    look: async () => ({ settled: !returned, words: lines }),
+    // the judge's own words only: what code adds is shown, never said by it
+    look: async () => ({ settled: !returned, words: text.trim() }),
     up: upSeats(say, newTake(mark, a, say, lines)), save });
   const unlifted = hard && talk?.stands === true ? hard : '';
   if (unlifted) {
