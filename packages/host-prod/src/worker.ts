@@ -8,8 +8,7 @@ import {
 } from "@payroll/marketing-queue";
 import path from "node:path";
 import {
-  createService, spendGates, supportHook,
-  intakeWatchHook, type JobPorts,
+  createService, spendGates, supportHook, type JobPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { hostId } from "./host-id";
@@ -62,13 +61,12 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   const root = path.resolve(import.meta.dirname, "../../..");
   // the same ports as the runner's: one place joins them (job-ports.ts)
   const ports = jobPorts(h, o.wiring ?? await wiringOf(h));
-  const jobsRoot = process.env["MF_JOBS_ROOT"] ?? path.join(root, "jobs");
   const service = createService({ host,
     jobs: o.watch ? o.watch(ports) : ports, owner: id,
     single: oneAtATime(h, id),
     records: pgRecords(h.db, h.time.iso),
-    support: supportHook(host, { root, jobs: jobsRoot }),
-    handed: intakeWatchHook(host, { root, jobs: jobsRoot }),
+    support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
+      ?? path.join(root, "jobs") }),
     ...(o.log ? { log: o.log } : {}) });
   const passes = (async () => {
     while (!signal.aborted) {

@@ -39,8 +39,6 @@ export type ServiceOptions = {
   /** The seats' answers to open support entries (LEDGER 4rm): once a
    * tick, over every client; absent: none are answered here. */
   support?: (at: string) => Promise<unknown>;
-  /** Chats handed to a person and left waiting: once a tick. */
-  handed?: (at: string) => Promise<unknown>;
 };
 
 /** What one tick did. */
@@ -238,8 +236,7 @@ export function createService(o: ServiceOptions) {
     }
     await pool(work, report, now);
     await dueActions(now.at);
-    await hookPass("support-answer", o.support, now.at);
-    await hookPass("handed-chats", o.handed, now.at);
+    await supportAnswers(now.at);
     keep.hb.waiting = report.waiting.map((x) => ({ ...x, since: now.at }));
     await keep.beat(new Date().toISOString(), { state: "idle" });
     return report;
@@ -255,15 +252,13 @@ export function createService(o: ServiceOptions) {
         : { lastError: r.message, state: "retrying" }) });
   }
 
-  /** One hook's pass, its outcome kept as the job's state. */
-  async function hookPass(job: string,
-    hook: ((at: string) => Promise<unknown>) | undefined, at: string) {
-    if (!hook) return;
-    const r = await hook(at).then((v) => ({ ok: true as const, v }),
+  async function supportAnswers(at: string) {
+    if (!o.support) return;
+    const r = await o.support(at).then((v) => ({ ok: true as const, v }),
       (x) => ({ ok: false as const, message: String(
         (x as Error)?.message ?? x) }));
-    await records.put("job-state", `-/${job}`, {
-      job, client: "-", slot: at, failures: 0,
+    await records.put("job-state", "-/support-answer", {
+      job: "support-answer", client: "-", slot: at, failures: 0,
       lastRunAt: at, ...(r.ok ? { lastOk: at, state: "done" }
         : { lastError: r.message, state: "retrying" }) });
   }

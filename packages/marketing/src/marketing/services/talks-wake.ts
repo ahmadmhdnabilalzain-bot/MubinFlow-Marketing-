@@ -8,7 +8,6 @@ import type { MarketingStore } from "../ports/store";
 import {
   marketingHeldAlarm, marketingTalkHeldSubject,
 } from "./talks-held";
-import { marketingHandedTalk } from "./intake-handed-talk";
 
 /** How one channel asks one seat, once. */
 export type MarketingTalkAsker =
@@ -74,9 +73,8 @@ export async function marketingTalksWake(store: MarketingStore,
   askers: MarketingTalkAskers, clientAt?: string) {
   const woken: MarketingTalkWoken[] = [], unasked: string[] = [];
   const failed: { id: string; why: string }[] = [];
-  // a handed-over chat's talk is asked by its own tick (intake-handed.ts)
   const l = await store.list(client, "consult",
-    (c) => !marketingHandedTalk(c) && isDue(c, at, clientAt));
+    (c) => isDue(c, at, clientAt));
   if (!l.ok) throw new Error(`the talks could not be read: ${l.message}`);
   for (const { record, version } of l.records) {
     const ask = askers[record.channel];

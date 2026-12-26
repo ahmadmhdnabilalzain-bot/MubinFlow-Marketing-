@@ -7,7 +7,6 @@ import { fileRecords } from "./records";
 import { createService } from "./service";
 import { pilotHost } from "./pilot-host";
 import { supportHook } from "./support-hook";
-import { intakeWatchHook } from "./intake-watch-hook";
 
 const folder = process.argv[2] ?? process.env["MARKETING_SERVICE_FOLDER"];
 if (!folder) {
@@ -27,7 +26,6 @@ const host = pilotHost(o.pilot);
 const s = createService({ host,
   records: fileRecords(path.join(folder, "service")),
   support: supportHook(host, { root, jobs: path.join(folder, "jobs") }),
-  handed: intakeWatchHook(host, { root, jobs: path.join(folder, "jobs") }),
   log: (l) => console.log(l) });
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {

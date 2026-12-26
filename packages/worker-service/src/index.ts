@@ -77,7 +77,6 @@ export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";
 export { claudeSeatDrafter } from "./support-draft";
-export { intakeWatchHook, claudeHandedSeats } from "./intake-watch-hook";
 export {
   recordClientAct as recordSearchAct,
   recordClientStep as recordSearchStep, searchJobs, startSearchOrder,
