@@ -7,9 +7,11 @@
 // anything beside it, only its own "verdict" makes it count. A pass is
 // clean: the asked keys and nothing else filled.
 //
+// Every alphabet counts: a letter or digit is \p{L} or \p{N}, never \w.
 // Known to slip: a yes whose words say in some other way than BLIND's that
-// nothing was seen, and a row that says "nothing wrong" in some other way
-// than NOTHING's.
+// nothing was seen ("The image did not load" beside a clear pass: the
+// prompt's {"unable"} is the way; for the fourth merge), and a row that
+// says "nothing wrong" in some other way than NOTHING's.
 import { worded } from './talks.mjs';
 
 /** Added to what every judge is asked: an honest way out. */
@@ -23,22 +25,32 @@ export const AGAIN = 'Your answer could not be read. Send the object '
 const unreadable = (why) => ({ kind: 'unreadable', why });
 const plain = (v) => v !== null && typeof v === 'object'
   && !Array.isArray(v);
-const LONE = new RegExp('^[\\W_]*(true|false|null|undefined|nan|'
-  + 'n\\s*/?\\s*a|none|nil|todo)[\\W_]*$', 'i');
 const FENCE = /^```[a-z]*\s*|\s*```$/gi;
+/** What may stand round a whole value or row: anything but a letter or a
+ * digit, of any alphabet. */
+const EDGE = '[^\\p{L}\\p{N}]*';
+const whole = (...any) => new RegExp(`^${EDGE}(${any.join('|')})${EDGE}$`,
+  'iu');
+/** A lone flag or blank is no words. */
+const LONE = whole('true', 'false', 'null', 'undefined', 'nan',
+  'n\\s*/?\\s*a', 'none', 'nil', 'todo', 'غير متوفر', 'لا ينطبق');
 /** A prompt's own blank, sent back unfilled. */
 const BLANK_FORM = /^what you (accept|now do)\b.*\b(open|question)\W*$/i;
-/** A row that says there is nothing; as the only row, no reading. */
-const NOTHING = new RegExp('^\\W*(no (faults?|errors?|issues?|problems?)'
-  + '( (found|detected))?|nothing( (was )?(lost|wrong|found|to fix|to '
-  + 'report))?|all (is )?good|\u0644\u0627 \u062a\u0648\u062c\u062f '
-  + '\u0623\u062e\u0637\u0627\u0621|\u0644\u0627 \u0634\u064a\u0621|'
-  + '\u0644\u0627 \u064a\u0648\u062c\u062f( \u0634\u064a\u0621)?)\\W*$', 'i');
+/** The closed list of rows that say nothing is wrong: as the only row, no
+ * reading. With one word more it is a fault. */
+const NOTHING = whole('no faults?( (were )?(found|detected))?',
+  'no (errors?|problems?)( (were )?(found|detected))?', 'no issues( found)?',
+  'nothing( (was )?(lost|wrong|found|to fix|to report))?',
+  'all (is )?good', 'looks good', 'no changes needed', 'none',
+  'لا ملاحظات', 'لا توجد', 'لا يوجد', 'لا توجد ملاحظات', 'لا توجد أخطاء',
+  'لا شيء', 'لا يوجد شيء', 'كل شيء (جيد|سليم)', 'يبدو جيدا?ً?',
+  'لا حاجة (إلى|لأي) تغييرات');
 /** A yes from a seat that says it saw nothing. */
 const BLIND = new RegExp('\\bI (cannot|can\'t|could not|couldn\'t|don\'t|do '
   + 'not|did not|am unable to|was (un|not )?able to) (see|open|read|view|'
   + 'access|judge|load)\\b|\\bno (image|picture|file) (was|is) (provided|'
-  + 'attached|sent)|\u0644\u0627 \u0623\u0633\u062a\u0637\u064a\u0639', 'i');
+  + 'attached|sent)|لا أستطيع (رؤية|فتح|قراءة)|لم أتمكن من|لا أرى |'
+  + 'لم (يتم )?(إرفاق|إرسال)', 'i');
 /** The names under which an answer declares it failed. */
 const FAILURE = new RegExp('^(errors?|error_?message|refus(al|ed)|failed|'
   + 'unable|cannot\\w*|unreadable|not_?judged|not_?read)$', 'i');
@@ -106,9 +118,12 @@ function twice(text) {
   return false;
 }
 
+/** The tag pairs an answer may stand in; any other is something beside. */
+const TAGS = /^<(answer|verdict|result|output|json)>\s*([\s\S]*?)\s*<\/\1>$/i;
+
 /** `s` without the fence and the one pair of tags it may stand in. */
 const unwrapped = (s) => s.trim().replace(FENCE, '').trim()
-  .replace(/^<([a-z][\w-]*)>\s*([\s\S]*?)\s*<\/\1>$/i, '$2')
+  .replace(TAGS, '$2')
   .replace(FENCE, '').trim();
 
 /** The one object of an answer's text, and whether anything stands beside
@@ -164,7 +179,8 @@ export function objectOf(answer, { piece } = {}) {
  * or undefined. `keys`: what was asked for. */
 export function judged(got, kind, keys) {
   const { value, beside } = got;
-  if (value.verdict !== undefined && value.verdict !== kind) {
+  if (value.verdict !== undefined
+    && String(value.verdict).toLowerCase() !== kind) {
     return unreadable('"verdict" does not agree with the answer');
   }
   if (beside && value.verdict === undefined) {

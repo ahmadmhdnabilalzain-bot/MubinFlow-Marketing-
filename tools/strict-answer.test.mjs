@@ -40,7 +40,7 @@ test('beside words it counts only through its own verdict', () => {
   for (const a of besides({ settled: false, words: 'Mend it.',
     verdict: 'fault' })) assert.equal(readSaid(a).kind, 'no', a);
   const wrong = [{ ...CLEAN, verdict: 'fault' },
-    { ...CLEAN, verdict: 'pass | fault' }, { ...CLEAN, verdict: 'PASS' },
+    { ...CLEAN, verdict: 'pass | fault' }, { ...CLEAN, verdict: 'passed' },
     { lost: ['x'], wrong: [], verdict: 'pass' }];
   assert.deepEqual(kinds(lists, wrong), all(wrong.length));
   assert.equal(readSaid({ ...YES, verdict: 'fault' }).kind, 'unreadable');
@@ -111,4 +111,47 @@ test('the row readers take good values', () => {
   assert.deepEqual([0, 95, 100].map(scoreOf), [0, 95, 100]);
   assert.equal(scoreOf('95') ?? scoreOf(1e9), undefined);
   assert.equal(saidWords('حسنا'), 'حسنا');
+});
+
+test('every alphabet counts: an Arabic fault is a fault', () => {
+  const faults = ['لا يوجد رقم الهاتف', 'لا يوجد شعار', 'لا توجد صورة هنا',
+    'No issues with the logo but the price is wrong', 'Looks good except it',
+    'السعر خاطئ'];
+  for (const f of faults) {
+    assert.equal(lists({ lost: [f], wrong: [] }).kind, 'faults', f);
+  }
+});
+
+test('a row that says nothing is wrong, in either language', () => {
+  const none = ['No faults found', 'No faults were found.', 'Looks good',
+    'All good!', 'No changes needed', 'None', 'No issues', 'لا ملاحظات',
+    'لا توجد', 'لا يوجد.', 'لا توجد ملاحظات', 'لا توجد أخطاء', 'لا شيء',
+    'كل شيء جيد', '«لا توجد أخطاء»', 'غير متوفر', 'لا ينطبق'];
+  for (const no of none) {
+    assert.equal(lists({ lost: [no], wrong: [] }).kind, 'unreadable', no);
+  }
+});
+
+test('a yes that saw nothing, in either language, is no verdict', () => {
+  for (const words of ['I could not open the file.', 'لا أستطيع فتح الملف',
+    'لم أتمكن من رؤية الصورة', 'لم يتم إرفاق صورة', 'لا أرى أي صورة']) {
+    assert.equal(readSaid({ settled: true, words }).kind, 'unreadable',
+      words);
+  }
+  assert.equal(readSaid({ settled: true, words: 'أستلم وأنفذ.' }).kind,
+    'passed');
+});
+
+test('only the named tags are unwrapped; a verdict in any case', () => {
+  for (const tag of ['answer', 'Verdict', 'result', 'output', 'JSON']) {
+    assert.equal(lists(`<${tag}>${say(CLEAN)}</${tag}>`).kind, 'passed', tag);
+  }
+  for (const tag of ['example', 'format', 'draft', 'thinking', 'مثال']) {
+    const inside = `<${tag}>${say(CLEAN)}</${tag}>`;
+    assert.equal(lists(inside).kind, 'unreadable', tag);
+  }
+  assert.equal(lists(`<draft>${say({ ...CLEAN, verdict: 'Pass' })}</draft>`)
+    .kind, 'passed');
+  assert.equal(lists({ ...CLEAN, verdict: 'PASS' }).kind, 'passed');
+  assert.equal(lists({ ...CLEAN, verdict: 'passed' }).kind, 'unreadable');
 });
