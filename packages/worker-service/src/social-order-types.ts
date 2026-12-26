@@ -85,6 +85,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   told?: number | null; from?: string | undefined;
   /** The piece as it was before the change now asked for. */
   before?: PieceState;
+  /** A change was asked and ended: only the client's yes approves. */
+  awaitsYes?: true;
   /** The act that asked for that change. */
   asked?: string;
   approvedBy?: "client" | "silence"; revised: number;

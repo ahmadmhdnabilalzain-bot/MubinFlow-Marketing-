@@ -1191,6 +1191,10 @@
    ]
   },
   {
+   "why": "holds an unanswered asking on the clock for the caller's row",
+   "files": ["tools/lib/clocked-ask.mjs"]
+  },
+  {
    "why": "one yes or no check of a file; nobody is answered",
    "files": ["packages/reader-panel/src/blind.ts"]
   },

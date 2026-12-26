@@ -41,12 +41,13 @@ export async function heldAnswered(c: Ctx, p: Held,
 export async function endChange(c: Ctx, p: PieceState) {
   const before = p.before!;
   await closeRows(c.e, c.client, p.talkHeld ?? [], "stopped", c.at);
-  for (const k of Object.keys(p)) delete p[k as keyof PieceState];
-  // the client's time to answer starts again with what they are told
-  Object.assign(p, before, { shownAt: c.at, reminded: false });
-  await save(c);
-  await tell(c, `${p.id}/not-changed/${c.at}`, "stage",
+  // told before anything is kept, under the request's own key: a failure
+  // between the two is done again and says nothing twice
+  await tell(c, `${p.id}/not-changed/${p.asked ?? ""}`, "stage",
     socialLine("not-changed"));
+  for (const k of Object.keys(p)) delete p[k as keyof PieceState];
+  Object.assign(p, before, { shownAt: c.at, awaitsYes: true });
+  await save(c);
 }
 
 /** Ends a held change that a person has stopped. */

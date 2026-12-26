@@ -5,6 +5,7 @@
 // any picture is paid for, so a headline that spills goes back to the
 // writer, not to the client; a post that cannot be designed after two
 // tries stays a plain picture and says why (the order never stops).
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -111,7 +112,7 @@ async function framesOf({ ws, business, order, job, dir, door,
   const frames = set.frames.slice(first ? 1 : 0);
   if (!doors.person && !first && !frames[0].standIn) {
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(onFile, frames[0].bytes);
+    writeAtomic(onFile, frames[0].bytes);
   }
   return Object.fromEntries(want.map((i, k) => [i, { bytes:
     frames[k].bytes, standIn: frames[k].standIn,

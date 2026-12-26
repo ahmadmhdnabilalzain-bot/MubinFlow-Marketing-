@@ -170,6 +170,8 @@ async function watchSilence(c: Ctx) {
     since: c.at, window: 0, hours: undefined as number | undefined };
   for (const p of c.rec.pieces) {
     if (p.status !== "waiting" || p.shownAt === undefined) continue;
+    // its change was ended: nothing but the client's yes approves it
+    if (p.awaitsYes) continue;
     const month = p.shownAt === at && p.stage === "first";
     const told = await heardAt(c, month ? "month/preview" : shownKey(p));
     if (told === null) {

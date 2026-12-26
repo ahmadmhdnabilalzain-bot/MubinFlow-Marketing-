@@ -8,7 +8,7 @@ import { peopleFrames, replacePerson } from './social-order-design.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
-import { STOPPED, withStopLook } from './stop-look.mjs';
+import { STOPPED, stoppedNow, withStopLook } from './stop-look.mjs';
 
 export function makingDoors(k) {
   const {
@@ -88,6 +88,7 @@ export function makingDoors(k) {
   // post drawn with them now; the passed ones are only named
   const newFace = async (c, o, id, w) => {
     if (!w.design?.people) return [];
+    if (await stoppedNow()) throw new Error(STOPPED);
     const passed = shownWith(c, o, id, piecesOf(c, o));
     replacePerson(jobDir(jobsRoot, jobOf(o)), o);
     await picture(c, o, id, w, await latePerson(c, o, id));

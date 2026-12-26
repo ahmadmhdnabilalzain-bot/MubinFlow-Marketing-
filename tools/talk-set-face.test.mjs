@@ -89,3 +89,49 @@ test('only the declared face replaces the person', async () => {
     assert.equal(named, want.length > 0, JSON.stringify(got));
   }
 });
+
+const { stoppedNow } = await import('./lib/stop-look.mjs');
+
+// every paid road of the senior seat, walked with a stop said
+test('each paid call under the senior seat looks for the stop', async () => {
+  const seen = {};
+  const mark = (name, out) => async (...a) => {
+    seen[name] = await stoppedNow(); return out(...a); };
+  const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'face-'));
+  const w = { ...person('holding bread'), unmade: true };
+  let asked = 0;
+  const senior = seniorSeam({ jobsRoot: jobs, jobOf: () => 'INT-x',
+    motion: { refusal: async () => [] }, clientFiles: async () => [],
+    agents: { seat: async () => (asked++ ? SEAT_YES
+      : { ok: false, reasons: ['again'], face: true }),
+    repair: async () => ({ ...w, caption: { en: 'y' } }) },
+    names: org.agents.map((a) => a.id), matrix: loadApprovals(`${root}/`),
+    door: (_s, _r, _c, _o, fn) => fn(), dir: () => jobs,
+    talkAsk: standInTalk, written: () => w,
+    briefOf: async () => ({ languages: ['en'] }),
+    langsOf: async () => ['en'], gated: async (_c, _o, x) => x,
+    seenBy: async (_c, _o, x) => x, keep: async () => {},
+    asWritten: mark('asWritten', (_c, _o, _w, p) => p),
+    late: mark('late', (_c, _o, p) => ({ ...p })),
+    newFace: mark('newFace', () => []),
+    designed: mark('designed', (_c, _o, x) => x),
+    redesign: mark('redesign', (_c, _o, _i, _w, _was, p) => p) }).senior;
+  await senior('c', 'o', { id: 'p1', caption: { en: 'x' }, files: [] },
+    async () => true);
+  assert.deepEqual(seen, { asWritten: true, late: true, newFace: true,
+    designed: true, redesign: true });
+});
+
+test('a new face after a stop buys no person and no picture', async () => {
+  const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'face-'));
+  let paid = 0;
+  const buy = async () => { paid += 1; return { bytes: Buffer.from('x') }; };
+  const doors = makingDoors({ jobsRoot: jobs, jobOf: () => 'INT-face',
+    dir: () => jobs, written: () => person('by the till'),
+    briefOf: async () => ({ business: 'Demo Bakery' }),
+    peopleDoor: { make: buy, edit: buy }, picture: buy });
+  const { withStopLook } = await import('./lib/stop-look.mjs');
+  await assert.rejects(withStopLook(async () => true, () =>
+    doors.newFace('c', 'o1', 'p1', person('by the till'))), /stopped/);
+  assert.equal(paid, 0);
+});

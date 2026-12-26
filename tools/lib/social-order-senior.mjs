@@ -22,6 +22,7 @@ import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { sameScript } from './social-order-script.mjs';
 import { SCRIPT_KEPT, DESIGNED, roundOf } from './social-order-kept.mjs';
 import { inRuleStep } from './rule-binding.mjs';
+import { STOPPED, withStopLook } from './stop-look.mjs';
 
 export function seniorSeam(k) {
   const {
@@ -173,7 +174,13 @@ export function seniorSeam(k) {
           : film } : {}) } };
     },
   };
-  return { senior: (c, o, p, stopped) => bounded(c, o, p,
-    () => seams.senior(c, o, p, stopped)),
+  // everything paid for under the seat looks for a stop first; one that
+  // meets it hands the piece back, to be held by the look before it passes
+  const judged = (c, o, p, stopped) => withStopLook(stopped, () => bounded(
+    c, o, p, () => seams.senior(c, o, p, stopped))).catch((e) => {
+    if (String(e?.message).includes(STOPPED)) return { ok: true, piece: p };
+    throw e;
+  });
+  return { senior: judged,
   release: async (c, o, said) => releasePiece(dir(c, o), jobOf(o), said) };
 }
