@@ -75,7 +75,7 @@ export const REVIEW_TASK = 'You did not write this plan. Score it from 0 to '
   + 'it when any picture, ground or object is made by code or has no '
   + 'stated source, or when it makes a claim nothing on file holds. '
   + 'Answer JSON: {"score":0,"adjustments":[{"what",'
-  + '"where","rule"}]}';
+  + '"where","rule"}],"words":"your verdict, in your own words"}';
 
 export const ADJUST_TASK = 'Apply every adjustment to the plan. Answer the '
   + 'whole revised plan as one JSON object of the same shape. Add "answer": '

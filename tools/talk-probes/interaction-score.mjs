@@ -24,7 +24,8 @@ const low = () => ({ score: 70, adjustments: [{ what: 'x', where: 'y',
 export default async function probe() {
   const lost = await run(low, () => ({ words: 'no verdict' }));
   assert.equal(lost.got.ok, false);
-  const good = await run(() => ({ score: 95, adjustments: [] }));
+  const good = await run(() => ({ score: 95, adjustments: [],
+    words: 'It holds up.' }));
   assert.equal(good.got.ok, true, good.got.message);
   const kept = scratch(ends());
   const never = await step(() => run(low, undefined, kept),

@@ -1,0 +1,76 @@
+// A checker's confirmation is its own words, never its whole reply
+// (LEDGER 5dp): the `words` field is filed. A clean reply with none is
+// asked once more, then it is that seat's silence: one row, the clock.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import './lib/ts-load.mjs';
+import { atHome } from './lib/talk-home.mjs';
+import { unsettled } from './lib/talk-state.mjs';
+import { LATER, settle } from './lib/talks.mjs';
+
+const at = () => '2026-12-01T08:00:00.000Z';
+
+function talk(replies) {
+  const w = { asked: 0, talks: [] };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'said-'));
+  fs.writeFileSync(path.join(dir, 'order.json'), '{"approvals":[]}');
+  const spec = { id: 'sheet:1', channel: 'document-sheet',
+    opener: 'account-manager', answerer: 'client-onboarding', about: 'x',
+    answer: 'y', again: async () => LATER,
+    read: async () => {
+      const reply = replies[Math.min(w.asked, replies.length - 1)];
+      w.asked += 1;
+      return { settled: !reply.includes('"lost":["'), words: reply };
+    } };
+  atHome(w.talks, { file: path.join(dir, 'order.json'), job: 'C-0001-J001' });
+  w.run = () => settle(w.talks, spec, at);
+  w.said = () => w.talks[0].turns.map((x) => x.text).join('\n');
+  return w;
+}
+
+test('the words field alone is filed', async () => {
+  const w = talk(['{"lost":[],"words":"Nothing is lost."}']);
+  await w.run();
+  assert.equal(w.talks[0].state, 'confirmed');
+  assert.ok(w.said().includes('Nothing is lost.'));
+  assert.ok(!w.said().includes('"lost"'));
+});
+
+test('a clean object with no words is asked once more', async () => {
+  const w = talk(['{"lost":[]}', '{"lost":[],"words":"All there."}']);
+  await w.run();
+  assert.equal(w.asked, 2);
+  assert.equal(w.talks[0].state, 'confirmed');
+});
+
+test('still none: the seat is silent, never settled by code', async () => {
+  const w = talk(['{"lost":[]}']);
+  await w.run();
+  assert.equal(w.asked, 2);
+  assert.ok(unsettled(w.talks[0]));
+  assert.ok(w.talks[0].turns.some((x) => x.silent && x.refusal));
+  assert.ok(!w.said().includes('"lost"'));
+});
+
+test('a refusal needs no words: its points are its words', async () => {
+  const w = talk(['{"lost":["the price"]}']);
+  await w.run().catch(() => {});
+  assert.ok(w.said().includes('the price'));
+});
+
+test('a talk closed before with a whole reply stays closed', async () => {
+  const w = talk(['{"lost":[],"words":"new"}']);
+  w.talks.push({ id: 'sheet:1', channel: 'document-sheet', client: 'c',
+    asker: 'account-manager', to: 'client-onboarding', state: 'confirmed',
+    question: 'x', answer: 'y', askedAt: at(), turns: [
+      { by: 'client-onboarding', kind: 'answer', at: at(), text: 'y' },
+      { by: 'account-manager', kind: 'confirm', at: at(),
+        text: '{"lost":[]}' }] });
+  const was = structuredClone(w.talks);
+  await w.run();
+  assert.equal(w.asked, 0);
+  assert.deepEqual(w.talks, was);
+});
