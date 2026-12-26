@@ -1,4 +1,6 @@
-# Positioning wording for our own products
+The owner's own sentences about our three products; no client order
+reads this file
+===
 
 Our filed sentences from the owner's rules (LEDGER 4zd, 4zf, 4zg, 5bi), kept
 here word for word when they left the code. Product facts, not instructions: an
