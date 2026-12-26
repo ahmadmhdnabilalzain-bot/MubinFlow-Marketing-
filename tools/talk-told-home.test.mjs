@@ -8,6 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { mock, test } from 'node:test';
 import { writerGate } from './lib/arabic-talk.mjs';
+import { entries } from './lib/interaction-index.mjs';
+import { deps, scratch } from './lib/interaction-testkit.mjs';
+import { interactionStep } from './lib/website-interaction.mjs';
 import { copyTalk } from './lib/copy-review-talk.mjs';
 import { barTalk } from './lib/film-bar-talk.mjs';
 import { rowsAt } from './lib/held-roads-testkit.mjs';
@@ -165,3 +168,15 @@ test('copy review: a silent talk has one row under the job', async () => {
   oneRow(file, 'J-7');
   assert.ok(dir);
 });
+
+test('interaction step: a silent manager, one row under the job',
+  async (t) => {
+    const { ctx } = scratch(t);
+    const d = deps(entries(), { review: () => ({ score: 70,
+      adjustments: [{ what: 'x', where: 'y', rule: 'z' }] }),
+    rule: () => ({}) });
+    for (let n = 0; n < 2; n += 1) {
+      assert.equal((await interactionStep(ctx, d)).ok, false);
+    }
+    oneRow(ctx.file, 'INT-ix');
+  });
