@@ -22,6 +22,7 @@ import { fileHeld, fileHeldIn, rowOn, rowsOff } from './held-file.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { due } from './talk-due.mjs';
+import { managerOwes } from './talk-manager.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
 import { unsettled } from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
@@ -62,7 +63,7 @@ async function close(talks, id, o, save, at) {
   const i = talks.findIndex((x) => x.id === id);
   const t = talks[i];
   if (!t) return undefined;
-  if (silentHeld(t) && !due(t, at())) return t;
+  if ((silentHeld(t) || managerOwes(t)) && !due(t, at())) return t;
   try {
     return await settle(talks, specOf(t, o, save, at), at);
   } catch (e) {
@@ -102,8 +103,8 @@ function rowsOf(o) {
     drop: (id) => changeRows(file, o.order, id, () => null) };
 }
 
-const waitsFor = (t) => (t.ruler && !t.turns.some((x) => x.kind === 'ruling')
-  ? t.ruler : t.to);
+const waitsFor = (t) => (t.ruler && (managerOwes(t)
+  || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
 
 /** The one row of a matter, filed once. */
 function note(rows, o, matter, seat, why) {

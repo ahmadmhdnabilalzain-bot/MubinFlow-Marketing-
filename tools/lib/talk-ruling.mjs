@@ -3,32 +3,23 @@
 import { asRuling } from './ruling-model.mjs';
 import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
+import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
+  openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
+  from './talk-manager.mjs';
 import { haveOf, LATER, ruleOf, words } from './talks.mjs';
 
 export { ASKINGS, askUntil };
-
-const RULE_AGAIN = 'No ruling was read: say in the shape asked whether the '
-  + 'work stands.';
-/** Filed on a talk when a person has its ruling asked for again. */
-export const PERSON_ASKS = 'A person had the ruling asked for again.';
-
-/** The ruler's unread answers, since the talk was released or a person
- * had the ruling asked for again. */
-function rulerAsks(t) {
-  const now = sinceRelease(t);
-  return now.slice(now.findLastIndex((y) => y.text === PERSON_ASKS) + 1)
-    .filter((y) => y.text === RULE_AGAIN).length;
-}
+export { PERSON_ASKS } from './talk-manager.mjs';
 
 /** The manager's ruling, asked once more where it does not say whether
  * the work stands. Each such answer is filed: two in all, over every run,
  * and after them nothing more is bought until a person asks again. */
 export async function ruling(r, t, spec, at) {
-  const asked = rulerAsks;
+  const limit = askLimit(t);
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
-  if (asked(t) >= 2) {
-    throw new Error(`${stop} in two asks; the talk waits for a person`);
+  if (rulerAsks(t) >= limit) {
+    throw new Error(`${stop}; the talk is kept and the clock asks again`);
   }
   // a call that only opens a talk has no one to ask
   if (!spec.rule) return LATER;
@@ -40,7 +31,7 @@ export async function ruling(r, t, spec, at) {
   if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,
-    ...(asked(now) >= 2 ? { stop: `${stop}; the talk is kept` } : {}) };
+    ...(rulerAsks(now) >= limit ? { stop: `${stop}; the talk is kept` } : {}) };
 }
 
 /** The work as it stands now, as the channel holds it. */
@@ -80,6 +71,18 @@ export async function confirmHad(r, t, spec, at, file) {
   const who = r.marketingTalkWaits(t)[0];
   let now = structuredClone(t);
   let shown = now;
+  const open = openQuestion(now);
+  if (open) {
+    const got = await answered(now, spec, { ...now,
+      answer: `${now.answer}\n\n${open}` }, file);
+    if (got === LATER) return LATER;
+    if (!got) return holding(now, who, open);
+    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
+      got.stands);
+    if (!again.ok) return again;
+    now = again.talk;
+    shown = now;
+  }
   for (let n = 0; n < 2; n += 1) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
@@ -98,7 +101,7 @@ export async function confirmHad(r, t, spec, at, file) {
     const got = await answered(now, spec, now, file);
     if (got === LATER) return LATER;
     if (!got) {
-      return holding(now, who, `No answer to ${who}: ${said}`,
+      return holding(now, who, `${NO_ANSWER}${who}: ${said}`,
         { silent: true });
     }
     const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
@@ -167,21 +170,18 @@ const FREE_TRIED = 'A try at the ruled work, which costs no make, begins.';
 const DIED = 'the run stopped during it';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
-/** The turns on the ruled work as it stands: those since its release. */
-const sinceRelease = (t) => (t.turns ?? []).slice((t.turns ?? [])
-  .findLastIndex((x) => x.released) + 1);
-
 const refusals = (t) => {
   const now = sinceRelease(t);
   return now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal && !askerNo(t, x));
 };
 
-/** The talk with its missing confirmation to be asked afresh by a later
- * run: the askings are new, the tries at the ruled work stay used. */
-export const reasked = (t, at) => ({ ...t, asks: {}, turns: [...t.turns,
-  { by: t.to, kind: 'event', text: 'The confirmation is asked again.', at,
-    reasked: true }] });
+/** The talk with what is missing to be asked afresh by a later run: the
+ * confirmation of a side, or the silent manager's word (talk-manager).
+ * The tries at the ruled work stay used. */
+export const reasked = (t, at) => (managerOwes(t) ? askManagerAgain(t, at)
+  : { ...t, asks: {}, turns: [...t.turns, { by: t.to, kind: 'event',
+    text: 'The confirmation is asked again.', at, reasked: true }] });
 
 /** A counted try's mark, either kind. */
 const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
@@ -212,14 +212,14 @@ export const silentHeld = (t) => t.state !== 'confirmed'
   && refusals(t).length > 0;
 
 /** Held because somebody said nothing: a side gave no confirmation, or
- * the manager was asked twice and gave no ruling. The clock asks these
- * again; no other hold. */
-export const silent = (t) => silentHeld(t) || (t.ruler !== undefined
-  && rulerAsks(t) >= 2
-  && !t.turns.some((x) => x.kind === 'ruling'));
+ * the manager no ruling or answer. The clock asks these again; no other
+ * hold. */
+export const silent = (t) => (silentHeld(t)
+  && refusals(t).every((x) => x.silent)) || managerOwes(t);
 
 /** True where nothing more is asked or bought on the talk by itself. */
-export const held = (t) => silent(t) || (waits(t) && spent(t));
+export const held = (t) => silentHeld(t) || managerOwes(t)
+  || (waits(t) && spent(t));
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held
@@ -281,7 +281,10 @@ async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
   const got = await answered(now, spec, now, file);
   if (got === LATER) return LATER;
-  if (!got) return holding(now, now.ruler, `No answer on the work of ${t.to}.`);
+  if (!got) {
+    return holding(now, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
+      { silent: true });
+  }
   return r.marketingTalkRuledAgain(now, now.ruler, got.words, at(),
     got.stands);
 }
