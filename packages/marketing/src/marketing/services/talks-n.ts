@@ -80,11 +80,11 @@ const intakeId = (client: string, order: string) =>
 export async function marketingIntakeAsked(store: MarketingStore,
   c: { client: string; order: string; words?: string | undefined;
     at: string }):
-  Promise<{ open: string[]; silent: boolean } | { unread: string }> {
+  Promise<{ open: string[]; silent: boolean; unread?: string }> {
   const got = await kept(store, c.client, intakeId(c.client, c.order));
   if (got.is === "unreadable") {
     await marketingUnreadTell(store, c.client, c.at);
-    return { unread: got.why };
+    return { open: [], silent: true, unread: got.why };
   }
   if (got.is === "none") return { open: [], silent: false };
   const t = got.record;

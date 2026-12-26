@@ -1,5 +1,6 @@
 // A review, a hand-over and the orchestrator's triggers over a read that
 // failed: none of them goes on as if nothing were on file.
+import type { MarketingTask } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   marketingHandOverConfirm, marketingHandOverLeft, marketingHandOverMoved,
@@ -57,7 +58,8 @@ async function handed() {
   await storeDoc(r, ART, 1, "signed-off", {
     signOff: { by: "account-manager", date: "2026-12-06" } });
   const h = await runFor(r, "copywriter", "start", "copy-deliverable");
-  const task = { ...h.task, builtFrom: [{ artifact: ART, version: 1 }] };
+  const task = { ...h.task,
+    builtFrom: [{ artifact: ART, version: 1 }] } as never as MarketingTask;
   const got = await r.ports.store.get(CLIENT, "task", task.id);
   if (got.ok) {
     await r.ports.store.replace(CLIENT, "task", task, got.version);

@@ -97,7 +97,7 @@ describe("a ruling in the app says whether the work stands", () => {
       const task = await r.ports.store.get(CLIENT, "task", t.consultTask);
       if (!task.ok) throw new Error(task.message);
       const owed = await marketingTalksOwed(r.ports.store, task.record);
-      expect(owed.map((c) => c.id)).toContain(id);
+      expect(owed!.map((c) => c.id)).toContain(id);
       // words on that task are refused, and the account manager told
       const word = await rule(r, id, TO, { answer: "I refuse." });
       expect(word.ok).toBe(false);
