@@ -2,6 +2,9 @@
 // take, the maker's next take, and only the judge's own reading of it
 // confirms. Three refusals go to the manager above both; the ruling never
 // shows a refused take.
+import { cannotLift, hardByReviewer } from './may-lift.mjs';
+import { hardSaid } from './hard-words.mjs';
+import { secondLook } from './lift-second.mjs';
 import { takeWork } from './ruling-case.mjs';
 import { goesOn, ruledText, waits } from './talk-state.mjs';
 import { createHash } from 'node:crypto';
@@ -147,6 +150,24 @@ export function peopleTalks({ job, dir, ask }) {
         system: s.system, files: [{ name: 'frame.png', bytes }],
         task: `${NOBODY}\n\n${TALK_FORM.confirm} ${CLASS}` })).text,
       lookOf);
+    },
+    /** Whether a ruling of "stands" lifts the judge's no on this take:
+     * a no the judge marked as taste, and the second seat finds only taste
+     * in its words. */
+    async lifts({ key, verdict }) {
+      const words = verdict.words ?? '';
+      const found = [{ finding: words, ...(words && verdict.taste
+        && !hardSaid(words) && { kind: 'style' }) }];
+      if (hardByReviewer(found)) return false;
+      const look = await secondLook({ review: words,
+        file: path.join(dir, 'people', 'lift.json'),
+        taken: [JUDGE, MAKER, talksUnder(store.talks, idOf(key)).at(-1)
+          ?.ruler],
+        ask: async (seat, task) => {
+          const s = await agentSeat(seat);
+          return (await door({ model: s.model, system: s.system, task })).text;
+        } });
+      return !look.waiting && !cannotLift(found, look.faults);
     },
     /** The ruling on this work, where there was one. */
     ruledOn(key) {

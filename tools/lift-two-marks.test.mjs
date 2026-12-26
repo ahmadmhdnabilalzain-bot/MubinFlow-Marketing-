@@ -9,6 +9,7 @@ import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
 import { byRuling } from './lib/picture-talk.mjs';
+import { peopleTalks } from './lib/people-talk.mjs';
 import { readRecord, writeReview } from './media-review.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'two-'));
@@ -157,3 +158,22 @@ test('a picture: the second seat decides, never the reviewer', async () => {
   assert.match(got.message, /cannot lift this/);
   assert.equal(asked, 1);
 });
+
+for (const [name, verdict, faults, lifted] of [
+  ['pure taste', { words: 'It looks too smooth.', taste: true },
+    [fault('style', 'It looks too smooth.')], true],
+  ['a fault the second seat finds', { words: 'It looks too smooth.',
+    taste: true }, [fault('defect', 'It looks too smooth.')], false],
+  ['a no not marked taste', { words: 'It looks too smooth.',
+    taste: false }, [fault('style', 'It looks too smooth.')], false]]) {
+  test(`a people take, ${name}`, async () => {
+    const dir = temp();
+    let asked = 0;
+    const talk = peopleTalks({ job: 'J1', dir, ask: async () => {
+      asked += 1;
+      return { text: says(faults) };
+    } });
+    assert.equal(await talk.lifts({ key: 'k', verdict }), lifted);
+    assert.equal(asked, verdict.taste ? 1 : 0);
+  });
+}

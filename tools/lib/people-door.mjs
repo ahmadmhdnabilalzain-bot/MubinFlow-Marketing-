@@ -130,7 +130,9 @@ export async function placeShot(o, { prompt, uploads = [] }) {
     // only a no of taste is lifted; what code refuses never reaches this
     const stood = ruled?.stands && takes.findLast((x) => x.verdict.passed
       && x.verdict.taste);
-    if (stood) return { ...stood, costUsd: cost };
+    if (stood && await talk.lifts({ key, verdict: stood.verdict })) {
+      return { ...stood, costUsd: cost };
+    }
   }
   // a person where none may be is a hard refusal: the take is out, and
   // the two takes stay on file so that no run buys them again
