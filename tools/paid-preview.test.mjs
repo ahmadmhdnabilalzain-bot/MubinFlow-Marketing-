@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import './lib/gate-testkit.mjs';
+import { runCardStep } from './lib/card-steps.mjs';
+import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { PNG } from './lib/preview-testkit.mjs';
 import { jobDir, withUsage } from './lib/usage.mjs';
 
@@ -66,4 +68,18 @@ test('one worded place of two orders is two pictures', async () => {
       place: 'card c1, take 1' }, w.deps), job), /submit went out/);
   }
   assert.equal(w.sent(), 2);
+});
+
+test('every card picture ask of the card step names its place', async () => {
+  const file = cardOrder();
+  const places = [];
+  const { deps } = standInDeps(file);
+  const seam = deps.image;
+  deps.image = (a) => (places.push(a.place), seam(a));
+  for (const artifact of ['concept-cards', 'card-preview']) {
+    await runCardStep(artifact, { file, deps, jobNumber: 'INT-places' });
+  }
+  assert.ok(places.length > 1);
+  assert.ok(places.every(Boolean), JSON.stringify(places));
+  assert.equal(new Set(places).size, places.length);
 });

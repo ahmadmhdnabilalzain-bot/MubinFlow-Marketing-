@@ -235,7 +235,15 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
   }
   jobs = paidDirFor(home()?.dir, jobs);
   const row = (why) => holdRow(`paid:${key}`, `${why}${named(piece)}`);
-  let open = claim(jobs, key);
+  let open;
+  try {
+    open = claim(jobs, key);
+  } catch (e) {
+    const why = 'the folder for paid records cannot be written ('
+      + `${e.code ?? e.message}): nothing was bought`;
+    row(why);
+    return refusal('unsent', why);
+  }
   // the other run's answer is waited for, then read, never bought again;
   // no longer than the ask itself may take, and a minute
   const until = Date.now() + limit + 60_000;

@@ -80,6 +80,17 @@ test('a second ask named by its words alone leaves one row, buys nothing',
     assert.equal(w.rows().length, 0);
   });
 
+test('a records folder that is a file: nothing bought, one row, no throw',
+  async () => {
+    const w = world();
+    fs.writeFileSync(w.jobs, 'not a folder');
+    const got = await w.ask('a loaf', { work: 'piece' });
+    assert.equal(got.ok, false);
+    assert.match(got.message, /cannot be written/);
+    assert.equal(w.sent(), 0);
+    assert.equal(w.rows().length, 1);
+  });
+
 test('a holder that died is taken over and its job collected', async () => {
   const w = world();
   fs.mkdirSync(w.jobs, { recursive: true });
