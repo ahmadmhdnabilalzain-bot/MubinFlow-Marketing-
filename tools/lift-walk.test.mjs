@@ -28,18 +28,33 @@ async function walk(id, mode) {
   }
 }
 
+/** Who may take a finding back on a road; every other road: the two shared
+ * seats, and where they cannot be asked, nobody. */
+const WHO = {
+  'rule-read': 'its own reader alone (ruling 7)',
+  'film-bar': 'its own judge: no ruling lifts the bar',
+  'cards-drop': '"does not stand" lifts there, never "stands"',
+};
+
 for (const mode of ['hard', 'silent']) {
-  test(`both seats ${mode}: no road ends a talk lifted`, async (t) => {
-    const unreached = [];
-    for (const id of ROADS) {
-      const { talks, asked } = await walk(id, mode);
-      assert.deepEqual(talks.filter((x) => x?.lifted === true), [], id);
-      if (!asked) unreached.push(id);
-    }
-    // its stand-in manager never says "stands" on a refusal
-    t.diagnostic(`not reached by the walk: ${unreached.join(', ')}`);
-    assert.ok(unreached.length < ROADS.length, 'no road was reached');
-  });
+  test(`both seats ${mode}: every "stands" is held on every road`,
+    async (t) => {
+      const unasked = [];
+      for (const id of ROADS) {
+        const { talks, asked } = await walk(id, mode);
+        const stood = talks.filter((x) => x?.state === 'confirmed'
+          && x.stands === true && !WHO[id]);
+        assert.deepEqual(stood.filter((x) => x.lifted !== false), [], id);
+        if (!asked) unasked.push(id);
+      }
+      // no seat was put a question there: the road holds without one
+      t.diagnostic(`held without a question: ${unasked.join(', ')}`);
+      assert.ok(unasked.length < ROADS.length, 'no road was reached');
+    });
+}
+
+for (const id of Object.keys(WHO)) {
+  test(`${id} is on the walk`, () => assert.ok(ROADS.includes(id)));
 }
 
 const files = fs.readdirSync(`${ROOT}tools/lib`).filter((f) => f.endsWith(

@@ -282,6 +282,8 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
+  // a talk confirmed before this run is not held anew by a missing seat
+  const before = talks[i].state === 'confirmed';
   // a talk held by silence whose time has come is asked before anything;
   // a call that only opens a talk has no one to ask
   if ((spec.have || spec.read) && due(talks[i], at())) {
@@ -312,20 +314,36 @@ export async function settle(talks, spec,
     if (m.stop) throw new Error(m.stop);
     if (m.held) break;
   }
-  await liftOn(talks, i, spec);
+  await liftOn(talks, i, spec, !before);
   return talks[i];
 }
 
-/** A confirmed "stands": whether it lifts is asked once, on the talk. */
-async function liftOn(talks, i, spec) {
+/** A confirmed "stands": whether it lifts is asked once, on the talk, on
+ * every road. A road that has no seats to ask lets nothing through;
+ * `lift: 'own'` is a road whose own judge alone takes a finding back, and
+ * `liftsOn` the ruling that lifts, where "does not stand" is the one. */
+async function liftOn(talks, i, spec, fresh) {
   const t = talks[i];
-  // `liftsOn`: the ruling that lifts, where "does not stand" is the one
-  if (!spec.lift || t.state !== 'confirmed'
-    || t.stands !== (spec.liftsOn ?? true) || t.lifted !== undefined) return;
+  if (spec.lift === 'own' || t.state !== 'confirmed'
+    || t.stands !== (spec.liftsOn ?? true)
+    || (t.lifted !== undefined && !t.liftWaits)) return;
+  if (!spec.lift) {
+    if (!fresh) return;
+    talks[i] = { ...t, lifted: false,
+      notLifted: 'no two seats can be asked on this road' };
+    await kept(talks, i, spec);
+    return;
+  }
   const work = await (spec.material ?? spec.work ?? spec.shown)?.();
   const got = await spec.lift(t, { work, save: () => kept(talks, i, spec) });
-  if (got.waiting) return;
-  talks[i] = { ...talks[i], lifted: got.lifted,
+  // while a seat is silent the piece is held all the same
+  if (got.waiting) {
+    talks[i] = { ...talks[i], lifted: false, liftWaits: true };
+    await kept(talks, i, spec);
+    return;
+  }
+  const { liftWaits: _, ...now } = talks[i];
+  talks[i] = { ...now, lifted: got.lifted,
     ...(got.lifted ? { liftedBy: got.by, liftedWhat: got.what }
       : { notLifted: got.why }) };
   await kept(talks, i, spec);

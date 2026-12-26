@@ -25,7 +25,7 @@ const ruledOpen = (file) => mine(readOrderFile(file)).filter((t) =>
  * website document's hand-over too. */
 const liftOwed = (file) => (readOrderFile(file).talks ?? []).filter((t) =>
   t.channel === 'hand-over' && wasRuled(t) && t.stands === true
-  && t.lifted === undefined);
+  && t.liftWaits === true);
 
 /** A talk released and since delivered holds nothing: its row goes. */
 function clearRows(file) {

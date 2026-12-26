@@ -104,7 +104,8 @@ function spec(a, talkId) {
       if (!d.barSay) throw a.held('this host has no seat to rule the talk');
       return d.barSay(...said);
     }),
-    act: onRuling(a) };
+    // the bar is the judge's: no ruling lifts it
+    lift: 'own', act: onRuling(a) };
 }
 
 /** Runs the talk on this film. Returns { remake } where the makers changed
