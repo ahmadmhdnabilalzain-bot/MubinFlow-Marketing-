@@ -21,7 +21,7 @@ import { seatRepaired } from './lib/site-seat.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
 import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
 import { markOf } from './lib/really-changed.mjs';
-import { settle, talkProblems } from './lib/talks.mjs';
+import { settle, talkProblems, unsettled } from './lib/talks.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
 
 const RULES = 'You repair one passage of an approved UAE business '
@@ -139,7 +139,7 @@ async function confirmed(file, ask, ctx) {
   const last = mine.at(-1);
   // a finding joins the open talk on its passage: each is put to the
   // writer, and each needs its own yes
-  const open = last && last.state !== 'confirmed' ? last : undefined;
+  const open = last && unsettled(last) ? last : undefined;
   const whys = [...new Set([...(open ? whysOf(open) : []), ask.why])];
   const put = whys.length > 1
     ? { ...ask, why: whys.map((w, n) => `(${n + 1}) ${w}`).join(' ') } : ask;
@@ -148,7 +148,10 @@ async function confirmed(file, ask, ctx) {
       work: { ...open.work, whys } };
     await save();
   }
-  const first = await spoken(ctx, put, `field-${ask.name}`, taskOf(put));
+  // on a ruled talk the writer works by the ruling, not ahead of it
+  const first = open?.ruler
+    ? { ...parted(open.work.passage), words: open.answer }
+    : await spoken(ctx, put, `field-${ask.name}`, taskOf(put));
   const same = last?.work?.first === said(first);
   const fresh = all().length ? `${base}#${all().length + 1}` : base;
   const taken = last && (open

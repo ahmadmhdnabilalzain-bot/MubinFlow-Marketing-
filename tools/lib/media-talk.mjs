@@ -11,7 +11,8 @@ import { heldRow } from './held-row.mjs';
 import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
-import { LATER } from './talks.mjs';
+import { withFile } from './file-lock.mjs';
+import { keepJson, LATER, readKept } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
@@ -105,39 +106,57 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
-/** The piece judged, by its own files: their paths from the order's
- * folder. A long list is named by its print. */
+/** The piece judged is what the order asked for, the step and the item's
+ * id, never its files: a new take under a new name is the same piece. */
 function pieceOf(a) {
-  const root = path.dirname(path.resolve(a.order ?? a.out));
-  const name = a.media.map((f) => path.relative(root, path.resolve(f)))
-    .sort().join('+').replace(/[\s:#@]+/g, '_') || a.step;
-  return name.length <= 60 ? name : `paths~${
-    createHash('sha256').update(name).digest('hex').slice(0, 16)}`;
+  if (!String(a.piece ?? '').trim()) {
+    throw new Error('media-review: name the piece (--piece <the item\'s id '
+      + 'in the order>)');
+  }
+  return String(a.piece).trim().replace(/[\s:#@]+/g, '_');
 }
 
 /** The talk base of this judgement: the piece's open or ruled talk, else
  * one named after the piece and the print of the version judged. Another
  * piece's talk is never taken up. */
-function baseOf(talks, stem, a) {
-  const own = `${stem}:${pieceOf(a)}@`;
+function baseOf(talks, own, a) {
   const had = talks.findLast((t) => t.id.startsWith(own)
     && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
   return had ? had.id.split('#')[0]
     : `${own}${takeOf(a.media).slice(0, 12)}`;
 }
 
-/** A talk on file from before talks named their piece is nobody's to
- * close: while open it is held, with its row. */
-function holdNameless(a, talks, stem) {
-  for (const t of talks) {
-    if (t.id.split('#')[0] !== stem || t.state === 'confirmed') continue;
-    fileRow(a, t.id, `${t.id} names no piece: held until a person rules`);
-  }
+/** The talk on file from before talks named their piece that still holds
+ * something: this piece's where it was handed the same files. */
+function nameless(talks, stem, a) {
+  const old = talks.findLast((t) => t.id.split('#')[0] === stem
+    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
+  if (!old) return {};
+  const names = a.media.map((f) => path.basename(f)).join(', ');
+  return old.question.endsWith(`: ${names}.`) ? { mine: old }
+    : { other: old };
+}
+
+/** The talk file, read and merged by talk id under its one lock, so two
+ * pieces judged at once keep both talks. */
+function pieceStore(file, base) {
+  const { talks } = talksAt(file);
+  const own = (t) => t.id.split('#')[0] === base();
+  return { talks, save: () => withFile(file, () => {
+    const filed = readKept(file, []);
+    const ids = new Set(talks.filter(own).map((t) => t.id));
+    keepJson(file, [...filed.filter((t) => !ids.has(t.id)),
+      ...talks.filter(own)]);
+  }) };
 }
 
 /** One row on the order's file for the account manager. */
 function fileRow(a, matter, why) {
   if (!a.order || !fs.existsSync(a.order)) return;
+  withFile(a.order, () => writeRow(a, matter, why));
+}
+
+function writeRow(a, matter, why) {
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
   const rows = order.approvals ?? [];
   if (rows.some((r) => r.kind === 'held' && r.matter === matter)) return;
@@ -149,13 +168,22 @@ function fileRow(a, matter, why) {
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
-  const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
-    a.out)), `${a.job}-${a.step}.talks.json`));
+  const stem = `${a.job}/${a.step}/media-review`;
+  const piece = pieceOf(a);
+  let base;
+  const { talks, save } = pieceStore(path.join(path.dirname(path.resolve(
+    a.out)), `${a.job}-${a.step}.talks.json`), () => base);
   const lines = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
-  const stem = `${a.job}/${a.step}/media-review`;
-  const base = baseOf(talks, stem, a);
-  holdNameless(a, talks, stem);
+  const old = nameless(talks, stem, a);
+  // whose an old talk is cannot be told: no pass goes beside it
+  if (old.other && !returned) {
+    fileRow(a, old.other.id, `${old.other.id} names no piece: no pass is `
+      + 'taken until a person rules on it');
+    return { talk: old.other, line: talkLine(old.other) };
+  }
+  base = old.mine ? old.mine.id.split('#')[0]
+    : baseOf(talks, `${stem}:${piece}@`, a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
   const talk = await judgeTalk(talks, {

@@ -21,7 +21,7 @@ test('media-review: a yes on print A passes no print B', async () => {
     fs.writeFileSync(file, bytes);
     const text = `Read.\nVerdict: ${verdict}`;
     return mediaTalk({ a: { role: 'creative-director', maker: 'film-editor',
-      job: 'J1', order, step: 'pictures', media: [file],
+      job: 'J1', order, step: 'pictures', piece: 'item-1', media: [file],
       out: path.join(dir, 'review.md') }, text, returned: returnedBy(text),
     say: async (who, c) => makerWords(c.task) });
   };

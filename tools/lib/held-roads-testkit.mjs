@@ -71,6 +71,7 @@ function media() {
   const file = path.join(dir, 'a.png');
   const order = put(path.join(dir, 'order.json'), { jobNumber: 'J1' });
   const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
+    piece: 'item-1',
     role: 'creative-director', maker: 'film-editor', media: [file] };
   let accepts = false;
   let take = 0;

@@ -49,7 +49,7 @@ test('media-review: piece B\'s verdict is not spoken on piece A\'s talk',
       fs.writeFileSync(file, n);
       const text = `Read ${n}.\nVerdict: ${verdict}`;
       return mediaTalk({ a: { role: 'creative-director',
-        maker: 'film-editor', job: 'J1', order, step: 'pictures',
+        maker: 'film-editor', job: 'J1', order, step: 'pictures', piece: n,
         media: [file], out: path.join(dir, `review-${n}.md`) }, text,
       returned: returnedBy(text),
       say: async (who, c) => makerWords(c.task) });
