@@ -30,9 +30,10 @@ function state(r: AdsRun, was: AdsPlatformPlan,
   if (hand && hand.asked === want) return undefined;
   if (asked && asked.dailyAed === was.dailyAed
     && asked.totalAed === was.totalAed) return undefined;
-  return { lowered: false, figures: `order ${r.order}: the client changed `
-    + `the budget, the running campaign still has the old one (${
-      was.platform}: AED ${was.dailyAed} a day runs, AED ${want} asked)` };
+  return { lowered: false, figures: `agreed higher sum, not set yet: AED ${
+    want} a day asked, the campaign is set to AED ${cap}: raise it on the `
+    + `platform yourself, then answer done with the daily figure (order ${
+      r.order}, ${was.platform})` };
 }
 
 /** A declared "done" on the row: the figure now set is the cap. */

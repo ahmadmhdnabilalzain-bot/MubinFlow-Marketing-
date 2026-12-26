@@ -1,11 +1,9 @@
-// The click cap is a matter between the PPC Specialist, who sets it with
-// a reason, and the Performance Lead, who receives the plan (`click-cap`
-// of org/talk-channels.json). No plan reaches the client, and no money is
-// asked, until the Lead has confirmed both in its own words. A no hands
-// its words back for a new cap; after three rounds the manager above both
-// rules. A seat that says nothing is asked again at the talk's wake times;
-// no count ends it. A new budget is a new matter. Code writes no seat's
-// words.
+// The click cap is between the PPC Specialist, who sets it with a reason,
+// and the Performance Lead, who receives the plan (`click-cap` of
+// org/talk-channels.json). No plan reaches the client, and no money is
+// asked, until the Lead has confirmed both in its own words. A no brings a
+// new cap; after three rounds the manager above rules. A silent seat is
+// asked at the talk's wake times, without end. Code writes no seat's words.
 import { createHash } from "node:crypto";
 import { marketingSpoken } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
@@ -31,7 +29,7 @@ const GAP_MS = 60_000;
 type Kept = { talk: MarketingTalk; caps: Record<string, AdsBid>;
   /** When each seat not yet answered was last asked. */
   asked: Record<string, string>;
-  redone?: boolean; held?: string };
+  redone?: boolean; held?: string; why?: string };
 type Run = { r: AdsRun; kept: Kept; lines: AdsPlatformPlan[];
   save: () => Promise<void> };
 
@@ -40,6 +38,7 @@ const took = (m: MarketingTalkMove) => {
   if (!m.ok) throw new Error(`the click cap talk refused a move: ${m.why}`);
   return m.talk;
 };
+class Waits extends Error {} // only waiting: no reason of its own
 const held = (why: string) =>
   new Error(`the click cap is held, its talk not confirmed: ${why}`);
 const shown = (o: Run) => o.lines.map((l) => {
@@ -54,7 +53,8 @@ const history = (t: MarketingTalk) => t.turns.map((x) =>
  * come. */
 function due(o: Run, who: string) {
   if (marketingTalkSilent(o.kept.talk, who)) {
-    throw held(`${who} gave no answer and is asked again later`);
+    throw new Waits(held(`${who} gave no answer and is asked again later`)
+      .message);
   }
 }
 
@@ -68,7 +68,8 @@ async function seat(o: Run, ask: CapAsk) {
   const { asked } = o.kept;
   const was = asked[ask.role];
   if (was && Date.parse(o.r.at) - Date.parse(was) < GAP_MS) {
-    throw held(`${ask.role} is asked again at a later pass`);
+    throw new Waits(held(`${ask.role} is asked again at a later pass`)
+      .message);
   }
   asked[ask.role] = o.r.at;
   o.kept.talk = marketingTalkUnheard(o.kept.talk, ask.role, o.r.at);
@@ -285,9 +286,12 @@ Promise<void> {
     if (kept.held) throw new Error(kept.held);
     await settle(o);
   } catch (e) {
+    // the recorded reason, never a note of waiting
+    const { message } = e as Error;
+    if (!(e instanceof Waits)) kept.why = message;
     await o.save();
     if (kept.held || marketingTalkNeedsPerson(kept.talk)) {
-      await alarm(o, (e as Error).message);
+      await alarm(o, kept.why ?? message);
     }
     throw e;
   }
