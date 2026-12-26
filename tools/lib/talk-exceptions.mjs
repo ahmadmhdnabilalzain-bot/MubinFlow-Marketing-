@@ -9,6 +9,13 @@ export const NEVER_GOES_ON = {
   'film-bar': 'a ruled film is held, whatever the next compare says',
 };
 
+// A ruling that orders new work owes exactly that make on the late yes,
+// where it is not yet on file under the ruling: the count of the mode
+// where it is owed, and the words the make must carry.
+export const OWES = {
+  'ruled-preview': { stop1: 1, stop2: 1, words: 'PLANTED-RULING' },
+};
+
 // Nothing is kept between runs, so there is no same command to run again: a
 // second question is a new reply.
 export const NO_SECOND_RUN = {
