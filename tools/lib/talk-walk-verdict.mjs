@@ -25,13 +25,18 @@ const unproved = (run) => (run.channels
  * where it did not make exactly those. */
 function owing(run) {
   const owed = OWED_AFTER_RELEASE[run.id]?.calls;
-  if (owed === undefined || run.again !== '') return { run, fault: '' };
+  // a road that states its own end says its calls there
+  if (owed === undefined || run.again !== '' || run.end) {
+    return { run, fault: '' };
+  }
   return { run: { ...run, remade: 0 }, fault: run.remade === owed ? ''
     : `the release owes ${owed} calls, ${run.remade} were made` };
 }
 
 export function walkFault(run, mode) {
   const { run: rest, fault } = owing(run);
-  return yesFault(ended(rest) ? { ...rest, misnamed: [] } : rest, mode)
+  // a road that states its own end is held to the rows it names there
+  return yesFault(ended(rest) && !rest.end ? { ...rest, misnamed: [] }
+    : rest, mode)
     || fault || unproved(run);
 }

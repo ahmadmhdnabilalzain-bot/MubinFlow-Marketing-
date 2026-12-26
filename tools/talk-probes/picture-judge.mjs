@@ -11,6 +11,7 @@ import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { SAME, reading, step } from './plant.mjs';
+import { endsHeld } from './held-end.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
@@ -99,19 +100,26 @@ function sendPhoto({ dir, file }) {
     intake: { kind: 'chat', file: intake } }));
 }
 
+// no make is left and no ruling lifts the refusal: the step's own row (no
+// talk's) says the client's photo frees it, and the director passes that
+const held = (asks) => ({ words: 'not signed', asks, open: 0, rows: [{
+  matter: `${STEP}/picture-refused`, talk: false,
+  says: 'freed by the client\'s own photo' }] });
+
 export default async function probe() {
   const good = await run((n) => n > 1);
   const kept = setUp();
-  // the refused step's own way out is the client's photo: where the row is
-  // released or the clock comes, it is sent, and the director reads it
-  const freed = () => {
-    sendPhoto(kept);
-    return run(() => true, kept);
-  };
-  const never = await step(() => run(() => false, kept), (o) => (o.signed
+  // the director refuses what was made and passes the client's own photo
+  let sent = false;
+  // a release asks both sides again; a stop or the clock, the missing one
+  endsHeld({ stop: held([2, 1]), late: held([2, 2]), quiet: held([2, 1]) },
+    () => {
+      sent = true;
+      sendPhoto(kept);
+    });
+  const never = await step(() => run(() => sent, kept), (o) => (o.signed
     .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
-    || 'not signed'),
-  /^(late|quiet)/.test(process.env.TALK_PLANT ?? '') ? freed : SAME);
+    || 'not signed'), SAME);
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),
