@@ -86,6 +86,20 @@ describe("a stuck order", () => {
       expect(open[0]!.figures).toContain(now);
     });
 
+  it("files nothing new on going back to a reason answered today",
+    async () => {
+      const r = rig();
+      await r.pass(0, "AED 500 is not paid");
+      await r.pass(2, "AED 500 is not paid");
+      await r.answer(3);
+      await r.pass(4, "AED 5000 is not paid");
+      await r.pass(5, "AED 500 is not paid");
+      expect(await r.open()).toHaveLength(0);
+      expect(await r.rows()).toHaveLength(2);
+      await r.pass(28, "AED 500 is not paid");
+      expect((await r.open())[0]!.figures).toContain("AED 500 ");
+    });
+
   it("closes its row when the order moves on", async () => {
     const r = rig();
     await r.pass(0, "missing-tool: no key");

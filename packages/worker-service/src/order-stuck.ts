@@ -31,7 +31,9 @@ const elsewhere = (s: Stuck) => {
 type Had = { step: string; since: string;
   /** The reason told, its numbers masked: the same matter. */
   told?: string | undefined;
-  row?: string | undefined; n?: number | undefined };
+  row?: string | undefined; n?: number | undefined;
+  /** The row of each reason this step has told. */
+  rows?: Record<string, string> | undefined };
 
 /** What changes by itself, known by its form: a time stamp, a message's
  * or request's id. An amount, a page or an order number is the reason. */
@@ -79,18 +81,23 @@ async function told(e: JobEnv, s: Stuck): Promise<void> {
   }
   const said = `order ${s.order}, step ${s.st.step}: ${s.why}. ${
     s.way ?? AGAIN}`.slice(0, 400);
-  if (had.row !== undefined && had.told === reason(s.why)) {
+  const key = reason(s.why);
+  if (had.row !== undefined && had.told === key) {
     await standing(e, s, had.row, said);
     return;
   }
   const minutes = (Date.parse(s.at) - Date.parse(had.since)) / 60_000;
-  if (had.row === undefined && minutes < LASTS_MINUTES) return;
-  const n = (had.n ?? 0) + 1;
-  const row = `stuck ${s.order} ${s.st.step}${n > 1 ? ` #${n}` : ""}`;
-  if (!await raise(e, s, row, said)) return; // tried again next pass
+  if (had.row === undefined && had.rows === undefined
+    && minutes < LASTS_MINUTES) return;
+  // a reason told before goes back to its own row and that row's answer
+  const known = had.rows?.[key];
+  const n = known ? had.n! : (had.n ?? 0) + 1;
+  const row = known
+    ?? `stuck ${s.order} ${s.st.step}${n > 1 ? ` #${n}` : ""}`;
+  if (!await standing(e, s, row, said)) return; // tried again next pass
   if (had.row) await close(e, s.client, had.row, "the reason changed", s.at);
   await e.records.put("order-stuck", rk,
-    { ...had, told: reason(s.why), row, n });
+    { ...had, told: key, row, n, rows: { ...had.rows, [key]: row } });
 }
 
 const raise = (e: JobEnv, s: Stuck, row: string, said: string) =>
@@ -99,22 +106,26 @@ const raise = (e: JobEnv, s: Stuck, row: string, said: string) =>
 
 const DAY_MS = 86_400_000;
 
-/** The matter told still stands: an open row shows it as it is now, an
- * answered one is left its day and then asked again. */
-async function standing(e: JobEnv, s: Stuck, row: string, said: string) {
+/** The matter's row brought to now: an open one shows it as it is, an
+ * answered one is left its day and then asked again. False where the
+ * store took no row. */
+async function standing(e: JobEnv, s: Stuck, row: string,
+  said: string): Promise<boolean> {
   const store = e.host.ports.store;
   const got = await store.get(s.client, "alarm", `talk-held/${row}`);
   if (got.ok) {
     const { answer, closedAt, figures } = got.record;
-    if (answer && Date.parse(s.at) - Date.parse(answer.at) < DAY_MS) return;
+    if (answer && Date.parse(s.at) - Date.parse(answer.at) < DAY_MS) {
+      return true;
+    }
     if (!answer && !closedAt) {
       // a lost write is made on the next pass
       if (figures !== said) {
         await store.replace(s.client, "alarm",
           { ...got.record, figures: said }, got.version);
       }
-      return;
+      return true;
     }
   }
-  await raise(e, s, row, said);
+  return raise(e, s, row, said);
 }
