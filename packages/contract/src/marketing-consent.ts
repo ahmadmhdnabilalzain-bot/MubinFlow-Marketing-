@@ -62,6 +62,19 @@ export const MarketingDeclared = z.array(z.strictObject({
   says: z.enum(["yes", "no", "unclear", "not_mentioned"]) })).max(400);
 export type MarketingDeclared = z.infer<typeof MarketingDeclared>;
 
+/** An answer of the second seat, kept by the print of what it was asked:
+ * the same words, question and pictures are never paid for twice. */
+export const MarketingConsentAnswerKept = z.strictObject({
+  client: MarketingClientId,
+  id: boundedData(120, "id"),
+  pictures: z.array(z.strictObject({
+    picture: z.string().max(MARKETING_URL_CHARS),
+    says: z.enum(["yes", "no", "unclear", "not_mentioned"]),
+    condition: z.boolean() })),
+});
+export type MarketingConsentAnswerKept =
+  z.infer<typeof MarketingConsentAnswerKept>;
+
 /** A client message both seats have read: never read, or paid, twice. */
 export const MarketingConsentRead = z.strictObject({
   client: MarketingClientId,

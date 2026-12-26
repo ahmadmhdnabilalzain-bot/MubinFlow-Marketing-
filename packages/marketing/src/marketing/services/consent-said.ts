@@ -39,11 +39,10 @@ const entryOf = <E extends { picture: string }>(list: readonly E[]
 
 /** The two seats' word on one picture; null: neither spoke of it. */
 function joined(first: Says | undefined,
-  second: { says: Says; condition: boolean } | undefined,
-  refusal: boolean): "yes" | "no" | "unclear" | null {
-  if (!second) {
-    return first === "not_mentioned" && !refusal ? null : "unclear";
-  }
+  second: { says: Says; condition: boolean } | undefined):
+  "yes" | "no" | "unclear" | null {
+  // a message that had to be read and was not is held
+  if (!second) return "unclear";
   if (first === "not_mentioned" && second.says === "not_mentioned") {
     return null;
   }
@@ -52,8 +51,16 @@ function joined(first: Says | undefined,
 }
 
 async function file(p: MarketingSaidPorts, m: MarketingMessage,
-  subject: string, says: "yes" | "no" | "unclear") {
+  subject: string, says: "yes" | "no" | "unclear" | null) {
   const key = id(m.chat, m.at, subject);
+  if (!says) {
+    // read again, and nothing was said of it: the doubt is taken back
+    const was = await p.store.get(m.client, "consent-said", key);
+    if (was.ok) {
+      await p.store.remove(m.client, "consent-said", key, was.version);
+    }
+    return;
+  }
   const record = { client: m.client, id: key, chat: m.chat, at: m.at,
     subject, says };
   const had = await p.store.get(m.client, "consent-said", key);
@@ -75,22 +82,51 @@ async function row(p: MarketingSaidPorts, m: MarketingMessage,
       : `${why} Their words are in the chat at ${m.at}.`, m.at);
 }
 
-const needed = (m: MarketingMessage, pictures: MarketingPictureRef[]) =>
-  marketingRefusalWord(m.words) || pictures.some((x) =>
-    entryOf(m.first, x)?.says !== "not_mentioned");
+/** Whether a question about a picture is open, or one is in use: then
+ * every message is read, so that no refusal slips past. */
+async function atStake(p: MarketingSaidPorts, client: string) {
+  const asked = await p.store.list(client, "client-consent");
+  const filed = await p.store.list(client, "web-material");
+  const marks = await p.store.list(client, "picture-marks");
+  if (!asked.ok || !filed.ok || !marks.ok) return true;
+  return filed.records.length > 0
+    || marks.records.some((r) => r.record.uploads.some((u) => u.allowed))
+    || asked.records.some((r) => r.record.kind !== "list"
+      && (r.record.answer === "open" || r.record.answer === "yes"));
+}
+
+const needed = async (p: MarketingSaidPorts, m: MarketingMessage,
+  pictures: MarketingPictureRef[]) => marketingRefusalWord(m.words)
+  || pictures.some((x) => entryOf(m.first, x)?.says !== "not_mentioned")
+  || await atStake(p, m.client);
+
+/** The second seat's answer: the one kept for these very words, question
+ * and pictures, else asked and kept. Undefined when it gives none. */
+async function secondAnswer(p: MarketingSaidPorts, m: MarketingMessage,
+  pictures: MarketingPictureRef[]) {
+  const names = pictures.map((x) => x.name);
+  const key = id(JSON.stringify([m.words, m.question ?? "",
+    [...names].sort()]));
+  const had = await p.store.get(m.client, "consent-answer", key);
+  if (had.ok) return had.record.pictures;
+  const got = await p.second?.({ question: m.question, words: m.words,
+    pictures: names, client: m.client, chat: m.chat })
+    .catch(() => undefined);
+  if (got) {
+    await p.store.create(m.client, "consent-answer",
+      { client: m.client, id: key, pictures: got });
+  }
+  return got;
+}
 
 /** Reads one message into what it says of each picture. */
 async function read(p: MarketingSaidPorts, m: MarketingMessage,
   pictures: MarketingPictureRef[]): Promise<boolean> {
-  if (!needed(m, pictures)) return true;
-  const second = await p.second?.({ question: m.question, words: m.words,
-    pictures: pictures.map((x) => x.name), client: m.client,
-    chat: m.chat }).catch(() => undefined);
-  const refusal = marketingRefusalWord(m.words);
+  if (!await needed(p, m, pictures)) return true;
+  const second = await secondAnswer(p, m, pictures);
   for (const x of pictures) {
-    const says = joined(entryOf(m.first, x)?.says,
-      second && entryOf(second, x), refusal);
-    if (says) await file(p, m, x.subject, says);
+    await file(p, m, x.subject, joined(entryOf(m.first, x)?.says,
+      second && entryOf(second, x)));
   }
   if (second?.some((s) => s.condition)) {
     await row(p, m, "They set a condition: held.");
@@ -148,11 +184,11 @@ export async function marketingReadSaid(p: MarketingSaidPorts,
 }
 
 /** Words typed where no agent answers: the second seat reads them when
- * the net says so, and without it they can only hold. */
+ * the net says so or something is at stake; without it they can only
+ * hold. */
 export async function marketingHeardWords(p: MarketingSaidPorts,
   client: string, chat: string, at: string, words: string,
   declared?: MarketingDeclared): Promise<void> {
-  if (!declared && !marketingRefusalWord(words)) return;
   await marketingReadSaid(p, { client, chat, at, words,
     first: declared });
 }

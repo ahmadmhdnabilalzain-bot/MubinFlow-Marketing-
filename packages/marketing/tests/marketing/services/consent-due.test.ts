@@ -68,3 +68,76 @@ describe("the clock reads again", () => {
     expect(await rows("consent asks ")).toBe(1);
   });
 });
+
+describe("a refusal the net misses", () => {
+  const WORDS = ["Her face stays private, thanks.",
+    "I'd prefer that snap stayed between us.",
+    "صورتها خلّوها بيننا", "الله يخليكم خلوها عندكم بس"];
+
+  async function inUse(second: "no" | "not_mentioned" | null) {
+    const t = await rig();
+    const bytes = picture("y.png", "testsrc", "900x600");
+    const file = await t.upload(bytes);
+    await t.asked("picture", marketingPrint(bytes));
+    await t.said("yes", "yes");
+    const up = () => t.call({ do: "upload", name: "screen",
+      shows: "their screen", file });
+    expect((await up()).output.status).toBe("filed");
+    await t.wrote("Noted.");
+    const hear = (words: string) => t.said(words, "not_mentioned", "*",
+      undefined, second);
+    return { t, up, hear };
+  }
+
+  it.each(WORDS)("the second seat hears it: %s", async (words) => {
+    const x = await inUse("no");
+    await x.hear(words);
+    expect((await x.up()).output.status).toBe("refused");
+  });
+
+  it.each(WORDS)("with no second seat it is held: %s", async (words) => {
+    const x = await inUse(null);
+    await x.hear(words);
+    expect((await x.up()).output.status).toBe("refused");
+  });
+
+  it("neither seat hears it: the use goes on", async () => {
+    const x = await inUse("not_mentioned");
+    await x.hear("See you on Sunday.");
+    expect((await x.up()).output.status).toBe("filed");
+  });
+});
+
+describe("what is paid for", () => {
+  const counted = async () => {
+    const { t } = await world();
+    let calls = 0;
+    const ports = { ...t.r.ports, second: async () => {
+      calls += 1;
+      return [{ picture: "*", says: "not_mentioned" as const,
+        condition: false }];
+    } };
+    const read = (at: string, client = CLIENT) => marketingReadSaid(ports,
+      { client, at, words: "Hello.", chat: "intake-chat/website",
+        first: [{ picture: "*", says: "not_mentioned" }] });
+    return { t, read, calls: () => calls };
+  };
+
+  it("the same words, question and pictures are bought once", async () => {
+    const x = await counted();
+    await x.read(AT);
+    await x.read(after(5));
+    expect(x.calls()).toBe(1);
+  });
+
+  it("nothing at stake: not read", async () => {
+    const x = await counted();
+    const l = await x.t.r.ports.store.list(CLIENT, "client-consent");
+    if (!l.ok) throw new Error(l.message);
+    const q = l.records[0]!;
+    await x.t.r.ports.store.replace(CLIENT, "client-consent",
+      { ...q.record, answer: "closed" }, q.version);
+    await x.read(AT);
+    expect(x.calls()).toBe(0);
+  });
+});
