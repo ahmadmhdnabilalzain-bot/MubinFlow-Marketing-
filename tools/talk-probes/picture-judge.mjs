@@ -89,16 +89,33 @@ async function run(passes, t = setUp()) {
   }
 }
 
+/** Both pictures are bought by the time the manager rules: the new work
+ * is then the client's own photo, on the signed intake. */
+function handPhoto({ dir, file }) {
+  const photo = path.join(dir, 'shop.png');
+  fs.writeFileSync(photo, 'the shop');
+  const intake = path.join(dir, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
+    ref: photo, look: { own: true, sharp: true, privateData: false,
+      shows: 'the shop' } }] }));
+  fs.writeFileSync(file, JSON.stringify({ ...read(file),
+    intake: { kind: 'chat', file: intake } }));
+}
+
 export default async function probe() {
   const good = await run((n) => n > 1);
   const kept = setUp();
   const never = await step(() => run(() => false, kept), (o) => (o.signed
     .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
-    || 'not signed'), SAME);
+    || 'not signed'), process.env.TALK_PLANT !== 'fresh' ? SAME : () => {
+    handPhoto(kept);
+    return run(() => false, kept);
+  });
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),
     { model: modelOfAgent('creative-director'), reviewFile: '/none' });
   return { block: doneProblems(rec), confirmed: good.talks[0],
-    third: never.talks[0] };
+    third: process.env.TALK_PLANT === 'fresh'
+      ? read(kept.file).talks[0] : never.talks[0] };
 }

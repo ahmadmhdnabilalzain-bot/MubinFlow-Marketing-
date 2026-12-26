@@ -11,13 +11,14 @@ import path from 'node:path';
 import { legalChanges } from '../lib/site-legal-offer.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
-import { passesNew, step } from './plant.mjs';
+import { PASSED, passesNew, step } from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
   products: [], offerWords: 'Brokerage work.' };
 
 const seat = (read) => async ({ step, task }) => {
+  if (passesNew() && step.startsWith('talk-legal-check')) return PASSED;
   if (step === 'talk-legal-read') return JSON.stringify(read(JSON
     .parse(task)));
   if (step.startsWith('talk-have') || step === 'talk-rule') {
@@ -26,7 +27,8 @@ const seat = (read) => async ({ step, task }) => {
       : { confirmed: true, words });
   }
   if (step.startsWith('legal-language')) return '{"changes":[]}';
-  return JSON.stringify({ to: CUT });
+  return JSON.stringify({ to: passesNew()
+    ? CUT.replace(' و ', ' ') : CUT });
 };
 const verdict = (settled) => (items) => ({ verdicts: items.map(({ id }) =>
   ({ id, settled: settled || passesNew(),

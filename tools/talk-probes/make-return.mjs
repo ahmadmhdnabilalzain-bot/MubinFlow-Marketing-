@@ -35,6 +35,13 @@ const round = (order, v) => [
     v > 1 ? [fixed(`s${v - 1}-1`)] : [])),
   signs('demo-bakery', 'client-brief', 'return', v,
     v > 1 ? [`s${v - 1}-1`] : [])];
+/** Under `fresh`, the brief made on the ruling says something new. */
+function onRuling(input) {
+  if (process.env.TALK_PLANT === 'fresh') {
+    input.document.body.sectorWords += ' We also teach skin care.';
+  }
+  return input;
+}
 const open = () => says('{"settled":false,"words":"the aim is not there"}');
 
 /** A talk's own questions are answered by what they ask, never by the
@@ -94,7 +101,7 @@ export default async function probe() {
     signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
     open(),
     // a mended maker is run again on the ruling
-    submits(briefInput(o, 'for-review', 5)),
+    submits(onRuling(briefInput(o, 'for-review', 5))),
     says('{"settled":true,"words":"Seen."}'),
     signs('demo-bakery', 'client-brief', 'pass', 5)];
   const never = await step(async () =>

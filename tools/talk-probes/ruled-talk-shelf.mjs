@@ -31,11 +31,17 @@ export default async function probe() {
     answerer: 'web-developer', at: at(n),
     open: passed ? null : 'Still crowded.',
     words: passed ? 'Clear now.' : 'Still crowded.',
-    mended: n > 1 && !passed ? 'I moved it.' : undefined }, seats);
+    // a new version comes with its maker's words, as the floor sends it
+    mended: n > 5 ? 'I cut the second panel.'
+      : n > 1 && !passed ? 'I moved it.' : undefined }, seats);
   for (let n = 1; n <= 4; n += 1) third = await judge(n);
   await step(() => third, (t) => talkProblems([t]).join('; '),
     () => judge(4, true));
-  // the next judging sends the maker to work on the ruling
+  // under `fresh` the judge next reads the mended work and has no fault;
+  // else the next judging sends the maker to work on the ruling
+  if (process.env.TALK_PLANT === 'fresh') {
+    return { third: await judge(6, true) };
+  }
   await judge(5);
   return { third };
 }
