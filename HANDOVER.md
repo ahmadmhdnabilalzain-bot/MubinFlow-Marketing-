@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T22:25Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T22:57Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,24 +91,25 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 22:25Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
-- core: closed-loop 3f23922c YES. In its gate, all YES: failed-reads C
-  42edeb81 (by hash, never the branch tip), told-walk e891d4e6, talks-d
-  dcc06b98; the push waits for the whole tools suite on C (its author
-  and reader pwgTvoc3 split it).
-- Next: strict 2083cdf9 (YES; one small commit owed: a judge that saw
-  nothing), outcomes b1306f4f (strict in; to its reader), work-returned
-  5fcde669 (picture/people proof owed), contact d61994e9, paid-collected
-  af838747, no-paid-repeat 2672161f (joins paid-collected: one door),
-  previews f9176c8d, one-lock-join 568967bb, may-lift-b fe970b2b (whole
-  suite running), client-yes-b 4b34df52 (at its reader), app join.
+Rows, 22:57Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
+- core: closed-loop ca26bde5 (failed-reads C, told-walk, talks-d in).
+  Batch 2 in its gate: strict 9223c493, failed-reads b8e9c113, both YES.
+  Batch 3 next: outcomes 5ad4b461, one-lock-join 6605d38f, strict
+  2440ce86 (one more mend). Pushed on green; long walks beside it.
+- Then: work-returned 72219e27 (NO: a second release buys nothing),
+  may-lift-b dd9f63f1 (whole suite), contact d61994e9 (after
+  work-returned; at its reader), previews 29ed8bf0 (part times, reader),
+  paid-collected cd9991e8 (a claim by place owed), then no-paid-repeat
+  2672161f on that one door, client-yes-b 9dc32c28 (at two readers).
+- outcomes' next: one maker at a time per job, the first run too.
+- Small heads owed: told-walk (two host fixtures, three weak tests),
+  talks-d (guard's doors, model id, tsx in two entries).
 - A local rehearsal of the whole join is run by the talks-d worker.
-- App line: app-core-join 5ce2d8c4; then ads app-clock-b f199d781 YES,
-  talk-ids ae63f19f (YES, suites open), talks-k dfbfcfb0 (re-read),
-  failed-reads-app 79ebc119, chat b91e8f54, wish-talk 33a6efd0 YES:
-  suites or joins running.
-- failed-reads second head f00158d1: YES. A third, the last of all: one
-  look-up helper before every buy.
+- App line: app-core-join dee93ff6 = NO (paid re-reads); then ads
+  app-clock-b f199d781 YES, talk-ids 24277d66 YES before the join,
+  talks-k f974c5c8 (re-read), failed-reads-app 841f796c, chat b91e8f54,
+  wish-talk ccc6523d.
+- Last of all: failed-reads' one look-up helper before every buy.
 - After each join first `node --check` over every tools .mjs. The app's
   address is /marketing/sign-in.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
