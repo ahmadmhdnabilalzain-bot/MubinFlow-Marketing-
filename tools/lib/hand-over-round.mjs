@@ -100,23 +100,22 @@ const DECLARE = 'Answer one JSON object only, in one of two forms: '
   + '{"kind":"document","document":"the whole new text"} or '
   + '{"kind":"cannot","why":"your reason"}. Any other shape is no answer.';
 
-/** `v` where it says something, markup alone being nothing. */
-export const spoken = (v) => (saidWords(v)
-  && saidWords(v.replace(/<[^>]*>/g, ' ')) ? v.trim() : undefined);
-
 /** The maker's answer in its closed form: { document } or { why }; else
  * undefined, which is no answer. Data beside the kind is taken only where
  * the record it replaces is data. */
 function answerIn(got, record) {
-  const { value } = objectOf(got, ['kind', 'document', 'why']);
+  const read = objectOf(got).value;
+  // closed: nothing beside what was asked
+  const value = read && Object.keys(read).every((k) => ['kind', 'document',
+    'why'].includes(k)) ? read : undefined;
   if (value?.kind === 'cannot') {
-    const why = spoken(value.why);
+    const why = saidWords(value.why);
     return why ? { why } : undefined;
   }
   if (value?.kind !== 'document') return undefined;
   const doc = value.document;
   if (typeof doc === 'string') {
-    return spoken(doc) || worded(doc) && !/^\s*<[^>]*>\s*$/.test(doc)
+    return saidWords(doc) || worded(doc) && !/^\s*<[^>]*>\s*$/.test(doc)
       ? { document: doc } : undefined;
   }
   const data = (v) => v !== null && typeof v === 'object';
@@ -147,7 +146,7 @@ export function closedSeats({ c, record, reader, write, check, silent,
         unread(e);
       }
       return got !== undefined && readSaid(got).kind !== 'unreadable'
-        && spoken(readSaid(got).words) ? got : LATER;
+        && saidWords(readSaid(got).words) ? got : LATER;
     },
     write: async (task, t) => {
       let got;
