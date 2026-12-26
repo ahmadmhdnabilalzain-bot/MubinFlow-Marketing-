@@ -111,9 +111,11 @@ export function judgeProblems(file, read, approved, fingerprint,
   try { r = JSON.parse(text); } catch { r = null; }
   if (!r || typeof r !== 'object') return [`${at}: ${file} is not JSON`];
   const out = [];
+  // ratings of other concepts say nothing of these: they are not listed,
+  // or the run that replaces them would never be paid for
   if (fingerprint !== undefined && r.fingerprint !== fingerprint) {
-    out.push(`${at} rated other concepts than these five; it is run `
-      + 'again on the five as they stand');
+    return [`${at} rated other concepts than these five; it is run `
+      + 'again on the five as they stand'];
   }
   if (!seatRecordHolds(r.model, 'marketing-strategist', JUDGE_MODEL)) {
     out.push(`${at} was not made by ${JUDGE_MODEL}`);
