@@ -38,9 +38,8 @@ export const owedState = (r) => (r?.talks?.some(unsettled) && r.factsHash
 export async function pageTalk(io, deps, state) {
   // the page is read anew where the facts changed; the talks are kept
   state.talks ??= [];
-  if (io.order) {
-    atHome(state.talks, { ...(io.rows ?? { on: {} }), job: io.order });
-  }
+  atHome(state.talks, { ...(io.rows ?? { on: {} }),
+    job: io.order ?? 'job unknown' });
   const hold = () => deps.hold?.(state);
   // the talk on file comes before the page: only its word is asked
   // no job number, no row to file: a talk is then only the seats' matter

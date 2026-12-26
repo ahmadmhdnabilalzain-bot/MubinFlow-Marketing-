@@ -15,6 +15,8 @@ import { copyTalk } from './lib/copy-review-talk.mjs';
 import { barTalk } from './lib/film-bar-talk.mjs';
 import { rowsAt } from './lib/held-roads-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
+import { reviewTalk } from './lib/picture-talk.mjs';
+import { pageTalk } from './lib/read-back-talk.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'told-'));
@@ -180,3 +182,41 @@ test('interaction step: a silent manager, one row under the job',
     }
     oneRow(ctx.file, 'INT-ix');
   });
+
+test('picture: a silent ruling files under the step\'s job, not the folder',
+  async () => {
+    const dir = tmp();
+    const file = path.join(dir, 'order.json');
+    fs.writeFileSync(file, '{"orderId":"o9","records":[]}\n');
+    const ask = async (q) => ({ text: q.task?.includes('Rule on')
+      || q.system?.includes('Rule on') ? JSON.stringify({ stands: false,
+        words: 'Not that.' }) : '' });
+    const ctx = { file, step: 'website-visuals', jobNumber: 'J-7',
+      deps: { ask, jobsRoot: dir }, made: { role: 'graphic-designer' } };
+    for (const version of [1, 2, 3, 4]) {
+      await reviewTalk(ctx, { version, ok: false, points: ['soft'] })
+        .catch(() => {});
+    }
+    oneRow(file, 'J-7');
+  });
+
+test('read-back with no job number: one row, "job unknown"', async () => {
+  const order = {};
+  const ask = async (q) => {
+    if (q.seat === 'quality-reviewer') {
+      return { text: JSON.stringify({ summary: 'page', facts: { n: 1 } }) };
+    }
+    const said = q.system + q.task;
+    if (said.includes('"stands"')) {
+      return { text: JSON.stringify({ stands: false, words: 'Not that.' }) };
+    }
+    return { text: said.includes('"confirmed"') ? ''
+      : '{"settled":false,"words":"Not it."}' };
+  };
+  const io = { seat: 'quality-reviewer', system: '', task: 'brief',
+    rows: { on: order }, actions: ['client-message'], faults: () => [],
+    key: 'k' };
+  await pageTalk(io, { ask }, {}).catch(() => {});
+  assert.equal(order.approvals?.length, 1, JSON.stringify(order));
+  assert.equal(order.approvals[0].order, 'job unknown');
+});
