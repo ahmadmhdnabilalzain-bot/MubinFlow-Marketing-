@@ -17,6 +17,7 @@ function world({ asker, dead = false }) {
   w.run = () => settle(w.talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    material: () => 'the draft',
     spent: true, rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => w.page, async (order, t) => {

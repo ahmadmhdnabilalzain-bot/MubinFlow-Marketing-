@@ -288,9 +288,12 @@ test("a rerun of a chat keeps the open talk on its record", async (t) => {
   const lost = () => { throw new Error("run died"); };
   await assert.rejects(filedAsk(dir, { adj: ADJ, verdict: lost,
     answers: ["one", "two"] }), /run died/);
-  const again = await filedAsk(dir, { adj: [], verdict: lost,
-    answers: ["three"] });
-  assert.deepEqual(again.rec.talks.map((x) => x.state), ["answered"]);
+  // no new review points, and still nothing goes out past the open talk
+  await assert.rejects(filedAsk(dir, { adj: [], verdict: lost,
+    answers: ["three"] }), /run died/);
+  const sent = await filedAsk(dir, { adj: [], verdict: () => yes,
+    answers: ["four"] });
+  assert.deepEqual(sent.rec.talks.map((x) => x.state), ["confirmed"]);
 });
 
 test("a changed reply is read though an earlier one was confirmed",

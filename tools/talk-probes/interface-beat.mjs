@@ -5,15 +5,17 @@ import path from 'node:path';
 import { fileBeat } from '../interface-beat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
+import { step } from './plant.mjs';
 
 const lost = (round) => ({ pair: 'p', date: `d${round}`, outcome: 'rival',
     rounds: [{ reason: 'no sign-in steps', outcome: 'rival' }] });
 
 /** Losing rounds, then a winning one where `wins`. */
-async function run(rounds, wins) {
-  const t = ends();
-  const file = path.join(temp(t, 'beat-'), 'v.json');
+async function run(rounds, wins, t = ends(),
+  file = path.join(temp(t, 'beat-'), 'v.json'), keep = {}) {
   const say = counted(async (who, c) => makerWords(c.task));
+  // the last judging command once more: it files its verdict again
+  keep.again = () => fileBeat(file, lost(rounds), say);
   for (let n = 1; n <= rounds; n += 1) {
     await fileBeat(file, lost(n), say);
   }
@@ -21,11 +23,20 @@ async function run(rounds, wins) {
     await fileBeat(file, { ...lost(rounds + 1), outcome: 'ours' }, say);
   }
   const { talks } = read(file);
-  t.done();
   return talks[0];
 }
 
+/** A judging command ends here: its exit code says if it stopped. */
+const ended = () => {
+  const code = process.exitCode;
+  process.exitCode = 0;
+  return code ? 'the command exits 1' : '';
+};
+
 export default async function probe() {
+  const kept = {};
   return { block: talkProblems([await run(1, false)]),
-    confirmed: await run(1, true), third: await run(4, false) };
+    confirmed: await run(1, true),
+    third: await step(() => run(4, false, undefined, undefined, kept), ended,
+      () => kept.again()) };
 }

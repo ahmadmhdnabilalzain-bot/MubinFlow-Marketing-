@@ -33,7 +33,6 @@ import { floorSignProblems } from './lib/floor-gate.mjs';
 import {
   deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
-import { composedSign } from './lib/picture-composed.mjs';
 import { judgementProblems } from './media-review.mjs';
 import { readText } from './lib/read-text.mjs';
 import { signoffPreviewProblems } from './lib/preview-flow.mjs';
@@ -95,8 +94,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     businessRead: order.businessRead, agents,
     businessVersion: order.businessRead?.version,
     cardPicked: Boolean(order.ownerPick?.card) }),
-  ...(composedSign(order, rec) ? [] : judgementProblems(
-    approves(rec, doc) ? { ...rec, judgement: true } : rec, readText)),
+  ...judgementProblems(
+    approves(rec, doc) ? { ...rec, judgement: true } : rec, readText),
   ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
   ...startProblems(rec.artifact, standsOn(order), needs),
     ...(rec.artifact === 'council-record' ? []
@@ -170,7 +169,10 @@ export function needsOf(step, order) {
 /** The order with a record that passed its gates filed on it. */
 export function filed(order, rec, doc) {
   order.records.push(rec);
-  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
+  // a new round is signed again; the step is listed once
+  if (rec.kind === 'sign-off' && !order.signed.includes(rec.artifact)) {
+    order.signed.push(rec.artifact);
+  }
   if (rec.artifact !== 'website-concept-pictures') return order;
   if (doc) {
     order.pictures = doc.body?.pictures?.length ?? 0;

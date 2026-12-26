@@ -11,14 +11,15 @@ const shaOf = (text) => createHash('sha256').update(text).digest('hex');
 const fileOf = (dir, s, kind) => path.join(dir,
   `${kind}-${encodeURIComponent(s.draft.id)}.json`);
 
-/** The filed talks and draft in place of those handed in, where they are
- * of the same first draft. */
+/** The filed talks in place of those handed in, whatever the draft: a filed
+ * talk never leaves the record. The filed draft too, where it is of the same
+ * first draft. */
 export function takeUp(kept, s) {
   s.from = shaOf(s.draft.text);
+  s.talks = readKept(fileOf(kept, s, 'talks'), s.talks);
   const had = readKept(fileOf(kept, s, 'draft'), null);
   if (had?.from !== s.from) return;
   s.draft = { ...s.draft, text: had.text };
-  s.talks = readKept(fileOf(kept, s, 'talks'), s.talks);
   return true;
 }
 

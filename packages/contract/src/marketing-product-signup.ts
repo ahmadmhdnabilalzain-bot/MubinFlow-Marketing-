@@ -78,6 +78,12 @@ const SignupOrderBase = z.strictObject({
   /** Payment pages closed with the provider when the client changed the
    * plan: money that lands on one opens nothing. */
   closedPages: z.array(text(1, 200)).optional(),
+  /** What each payment page was made for: service, tier and package. */
+  pages: z.record(text(1, 200), text(1, 300)).optional(),
+  /** Money taken for a page that no longer matches the order: kept, and
+   * no work starts. `missing`: it starts by itself once nothing is. */
+  held: z.strictObject({ session: text(1, 200), amountFils: Fils,
+    at: Timestamp, missing: z.boolean(), why: text(1, 4000) }).optional(),
   /** The order that took this one's place when the client changed the
    * period: this one can no longer be paid. */
   replacedBy: MarketingOrderId.optional(),
@@ -88,7 +94,7 @@ const SignupOrderBase = z.strictObject({
     id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS,
       "url").optional() }).optional(),
   notices: z.array(z.strictObject({
-    kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
+    kind: z.enum(["paid", "payment-failed", "held"]), text: text(1, 300),
     at: Timestamp })),
   createdAt: Timestamp,
 });

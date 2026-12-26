@@ -4,6 +4,7 @@
 // flow's own `step`. While judging (4oj) or the review step (4ua) is
 // held nothing is asked and nothing is signed: the step waits and says
 // why.
+import { signedNow } from './hand-over-round.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,9 +25,12 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { afterChanges, heard, pointsOf, roundOf }
+import { afterChanges, makeLeft, pointsOf, roundOf }
   from './picture-remake.mjs';
-import { byRuling, composedTalk, reviewTalk, talksOf, unended }
+import { rowGone } from './held-file.mjs';
+import { refusedMatter } from './picture-client.mjs';
+import { TASTE_IS, tasteOf } from './taste-class.mjs';
+import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { goesOn } from './talk-state.mjs';
@@ -64,13 +68,13 @@ export async function signStep({ file, step, flow }, made,
   { model, reviewFile: review }) {
   const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
   fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
-    made, { model, reviewFile: review }),
-  ...(made.composed ? { composed: true } : {}) }, null, 2));
+    made, { model, reviewFile: review }) }, null, 2));
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
   const why = await refusedBy(flow, ['step', file, recFile]);
-  return (readOrder(file).signed ?? []).includes(step) ? { ok: true }
-    : unsignedResult(step, why);
+  if (!signedNow(readOrder(file), step)) return unsignedResult(step, why);
+  rowGone(file, refusedMatter(step));
+  return { ok: true };
 }
 
 export const approvedFor = (review, version) =>
@@ -110,6 +114,7 @@ const taskOf = (order, step, version) => [
   `Version: ${version}`,
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
+  `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
 ].join('\n');
 
 /** Writes a film's note if it has none; refused while the owner holds
@@ -173,7 +178,7 @@ export async function reviewOf(order, step, made, file, ctx) {
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
 export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const order = readOrder(file);
-  if ((order.signed ?? []).includes(step)) return { ok: true };
+  if (signedNow(order, step)) return { ok: true };
   const made = (order.records ?? []).findLast((r) => r.artifact === step
     && r.kind === 'make');
   if (!JUDGED_STEPS.includes(step) || !made) {
@@ -188,18 +193,11 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   if (!deps?.ask) return wait(step, 'no creative director seat is '
     + 'connected');
-  // nothing is signed over a talk the director has not ended
-  const sign = async (m, by = { model: m.model, reviewFile: m.files[0] }) => {
-    const of = { file, step, made: m, jobNumber, deps };
-    const held = m.composed && await composedTalk(of);
-    if (held?.ok === false) return held;
-    return signStep({ file, step, flow }, m, by);
-  };
-  // a composition holds no picture to judge: only its sign-off is owed
-  if (made.composed) {
-    const done = await sign(made);
-    return done.ok ? { ok: true, composed: true } : done;
-  }
+  const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>
+    signStep({ file, step, flow }, m, by);
+  const photo = await freeByPhoto({ file, step, flow, jobNumber, made,
+    deps });
+  if (photo) return photo;
   let r;
   try {
     r = await reviewOf(order, step, made, file, { jobNumber, deps });
@@ -209,24 +207,27 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   const ok = approvedFor(r.text, r.version);
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
-    { ...r, ok, points: pointsOf(r.text) });
+    { ...r, ok, points: pointsOf(r.text), taste: tasteOf(r.text) });
   stampTalk(r.out, talk);
-  if (!ok && wasRuled(talk) && talk.state === 'confirmed'
-    && spokeOf(talk, r.version)) {
-    return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
-      deps });
+  const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
+  // the ruling's act bought the new picture: it is judged anew
+  if (roundOf(readOrder(file), step) > roundOf(order, step)) {
+    return wait(step, 'remade on the ruling, waits for the creative '
+      + 'director\'s review');
   }
+  if (!ok && wasRuled(talk) && talk.state === 'confirmed'
+    && spokeOf(talk, r.version)) return byRuling(ctx);
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
-    const why = await unended({ file, step, jobNumber, deps }, talk.id);
-    return wait(step, why ?? `held: talk ${talk.id} is not confirmed`);
+    return holdPicture(ctx, talk);
   }
   if (!ok) {
-    return afterChanges({ file, step, order, made, review: r.text, flow,
-      jobNumber, deps, sign });
+    if (makeLeft(readOrder(file), step, deps)) {
+      return afterChanges({ ...ctx, order, review: r.text });
+    }
+    return holdPicture(ctx, talk, 'the picture is refused and no new one is '
+      + 'left to buy');
   }
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
-  // the director's review, as it came, is its word on the talk
-  await heard(file, step, { settled: true, words: r.text }, deps);
   return sign(made, { model, reviewFile: r.out });
 }

@@ -80,6 +80,9 @@ const FLOORS = Object.fromEntries(['floor-all.mjs', 'floor-gate.mjs']
 // the beats' hold goes the same way
 FLOORS['lib/judge-held.mjs'] = ['lib/judge-held.mjs',
   /holdRuled\(\{ out, job, kind, subject \}, talk\)/];
+// and the concept preview, which prints no verdict
+FLOORS['lib/make-preview.mjs'] = ['lib/make-preview.mjs',
+  /root: deps\.jobsRoot \}, v\.talk\)/];
 
 test('each floor gate files the hold of a ruled piece', () => {
   same(/import \{[^}]*\bholdRuled\b/, FLOORS);

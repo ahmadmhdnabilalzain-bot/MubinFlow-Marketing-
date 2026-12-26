@@ -9,12 +9,15 @@ import { marketingArabicApproved, type MarketingApprovalDeps }
 import {
   MarketingArabicRecord, marketingArabicRecordProblems,
 } from "../src/record";
-import { CLEAN, failing, LINES, PASS, rewrite, seat } from "./kit";
+import {
+  CLEAN, failing, LINES, obeys, PASS, rewrite, seat,
+} from "./kit";
 
 // a record keeps its times in UTC
 const NOW = () => "2026-12-25T09:00:00.000Z";
 
 const FIXED = "سجّل الدخول إلى حسابك.";
+const AS_RULED = "ادخل إلى حسابك.";
 const ruled = (stands: boolean) =>
   JSON.stringify({ stands, words: stands ? "It reads well enough."
     : "Say it in plain words." });
@@ -23,7 +26,7 @@ function deps(stands: boolean,
   more: Pick<Partial<MarketingApprovalDeps>, "runTools"> = {}) {
   return { editor: seat("arabic-editor", "sonnet", fails),
     second: seat("second", "opus", [PASS]),
-    writer: seat("writer", "sonnet", [rewrite("a", FIXED)]),
+    writer: obeys(rewrite("a", FIXED), rewrite("a", AS_RULED)),
     ruler: seat("ruler", "opus", [ruled(stands)]),
     talks: marketingTalkMemory(), runTools: async () => CLEAN, now: NOW,
     ...more };

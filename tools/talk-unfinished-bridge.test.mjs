@@ -23,12 +23,15 @@ test('held talk, alarm, answer in words: the step runs again, asks only '
   await settle(talks, { id: 'copy-review:p1', channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter', about: 'x',
     answer: 'y', spent: true, read: async () => LATER,
-    again: async () => LATER, rule: async () => ruled('Cut it.', true),
+    again: async () => LATER,
+    material: () => 'the page',
+    rule: async () => ruled('Cut it.', true),
     have: async () => LATER, save });
   w.step(async () => {
     const kept = talksAt(file);
     await unfinished({ talks: kept.talks, save: kept.save, order: 'WL-15',
       matter: 'p1', file: w.order, material: () => 'the page',
+      material: () => 'the page',
       rule: async () => ruled('Cut it.', true),
       have: async (who) => { asked.push(who); return says; } });
     made += 1;

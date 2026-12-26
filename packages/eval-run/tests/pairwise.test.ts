@@ -1,11 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   bandOf, pairReport, plain, runPairwise, settlePair, tally,
 } from "../src";
 import type { Judged } from "../src/pairwise-judge";
-import { madeUpRoot, says, scripted } from "./kit";
+import { madeUpRoot, says, scripted, warm } from "./kit";
 
 const root = madeUpRoot();
+beforeAll(() => warm(root), 60000);
 const J = (pick: "A" | "B" | "tie", margin: 1 | 2 | 3 = 2): Judged => ({
   ok: true, model: "m", costMicros: 1, seconds: 0,
   verdict: { pick, margin, reason: `chose ${pick}` } });

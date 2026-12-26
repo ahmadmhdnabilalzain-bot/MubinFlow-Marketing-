@@ -1,0 +1,13 @@
+[
+  "tests/effects.test.ts",
+  "tests/fix1.test.ts",
+  "tests/fix4.test.ts",
+  "tests/gallery.test.ts",
+  "tests/glow-glass.test.ts",
+  "tests/lift.test.ts",
+  "tests/pause-reach.browser.test.ts",
+  "tests/pause.browser.test.ts",
+  "tests/review-offered.test.ts",
+  "tests/shaders.test.ts",
+  "tests/still-contrast.browser.test.ts"
+]

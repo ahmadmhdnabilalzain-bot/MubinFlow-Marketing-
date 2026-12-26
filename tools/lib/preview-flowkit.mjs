@@ -5,7 +5,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { recordMade } from './picture-record.mjs';
-import { run } from './concept-flow-kit.mjs';
+import os from 'node:os';
+import {
+  good, keptOf, make, prepare, run, versioned,
+} from './concept-flow-kit.mjs';
+import { makerSession, scriptedAsk } from './concept-testkit.mjs';
+import { inOrder } from './make-testkit.mjs';
+import { PNG } from './preview-testkit.mjs';
+import assert from 'node:assert/strict';
 import { SONNET }
   from './claude-pair.mjs';
 
@@ -35,3 +42,21 @@ export const fakeOne = (outcomes = {}) => async (c, i) => {
 export const previewed = (w, outcomes, deps = {}) => run('make', w.file,
   'concept-preview', { ...w.o, model: SONNET },
   { previewOne: fakeOne(outcomes), wordmark: '/x/wordmark.png', ...deps });
+
+/** An order with the concepts filed, the screens and the wordmark on
+ * disk: { w, ids, shots, wordmark }. */
+export async function filed(name) {
+  const w = await prepare(name);
+  const kept = await keptOf();
+  const ids = kept.filter((c) => c.status === 'approved').map((c) => c.id);
+  const made = await make(w, {}, inOrder(makerSession(versioned(good(w,
+    kept)))), scriptedAsk().ask);
+  assert.equal(made.code, 0, made.out);
+  const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
+  for (const n of [1, 2, 3, 4, 5]) {
+    fs.writeFileSync(path.join(shots, `screen-${n}.png`), PNG);
+  }
+  const wordmark = path.join(shots, 'wordmark.png');
+  fs.writeFileSync(wordmark, PNG);
+  return { w, ids, shots, wordmark, kept };
+}

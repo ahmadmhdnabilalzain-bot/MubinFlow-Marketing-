@@ -133,11 +133,13 @@ async function judged(run, { judge, talks, save, up, made }) {
 /** The faults where a talk on the drawing still misses a confirmation,
  * asked for that alone; the helper files and removes its row in `dir`.
  * A run with no order folder keeps its rows nowhere. */
-async function stillHeld(base, { talks, save, up, job, dir }) {
+async function stillHeld(base, { talks, save, up, job, dir, made }) {
   try {
     await unfinished({ talks, save, order: job, matter: base,
       ...(dir ? { dir } : { on: {} }), channel: 'lettering-judge',
-      rule: up?.rule, have: up?.have });
+      rule: up?.rule, have: up?.have,
+      material: () => made?.get(base)?.made.svg
+        ?? 'No drawing was made in this run.' });
   } catch (e) {
     if (!e.held) throw e;
     return [e.message];
@@ -156,7 +158,7 @@ export async function letterName({ name, face, about, symbol, ask, judge,
     return { ok: false, faults: [`no change fits "${name}" in ${face}`] };
   }
   const kept = () => stillHeld(`lettering/${face}/${name}`,
-    { talks, save, up, job, dir });
+    { talks, save, up, job, dir, made });
   const stuck = await kept();
   if (stuck) return { ok: false, faults: stuck };
   const notes = [];

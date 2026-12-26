@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:service-chats",
  "textHash": [
-  "9cf262e441ae0dbf463a115a98e918c67c73e4785319026f207d",
-  "5b5766b46505"
+  "38fa87571106e5ed22e63547a4e076422fcb74207b1c8f9a6700",
+  "243ae61373a6"
  ],
  "lines": [
   {
@@ -39,21 +39,6 @@
     "الاجتماعي"
    ],
    "en": "Social media scheduling and campaign management"
-  },
-  {
-   "id": "client.service-chats.name.ugc",
-   "ar": "محتوى صنّاع المحتوى (UGC)",
-   "en": "UGC"
-  },
-  {
-   "id": "client.service-chats.name.photography",
-   "ar": "التصوير الفوتوغرافي",
-   "en": "Photography"
-  },
-  {
-   "id": "client.service-chats.name.videography",
-   "ar": "التصوير بالفيديو",
-   "en": "Videography"
   }
  ],
  "date": "2026-12-21T05:17:09.168Z",
@@ -99,5 +84,22 @@
     }
    ]
   }
- ]
+ ],
+ "retired": {
+  "judgedTextHash": [
+   "9cf262e441ae0dbf463a115a98e918c67c73e4785319026f207d",
+   "5b5766b46505"
+  ],
+  "rows": [
+   {
+    "mark": "cc680109b8684fec"
+   },
+   {
+    "mark": "1b004cadfbf88338"
+   },
+   {
+    "mark": "3388b4c12484d730"
+   }
+  ]
+ }
 }

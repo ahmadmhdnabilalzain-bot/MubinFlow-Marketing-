@@ -2,6 +2,7 @@
 // our orders, so a call-back that never came loses no payment; a paid
 // order whose work was not handed over is handed over; and every sum
 // that differs from what was asked is put before our team, once.
+import { secondsOf } from "@payroll/marketing-signup";
 import type { Order } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { tellOnce } from "./build-record";
@@ -47,6 +48,19 @@ async function overOrders(h: ProdHost, w: SignupWorld, client: string) {
     if (o.state === "paid" && o.service !== undefined && !o.startedAt) {
       await w.finishPaid(client, o.id);
     }
+    if (o.held) {
+      await w.finishPaid(client, o.id);
+      const still = await w.book.order(client, o.id);
+      if (still?.held) await w.onHeld(still);
+      // held money that will never start by itself also reaches our team
+      if (still?.held && !still.held.missing) {
+        await tell(h, client, o.id, still.held.session, `money held: `
+          + `client ${client}, order ${o.id}, ${still.held.amountFils} fils `
+          + `on page ${still.held.session}, the order asks `
+          + `${still.grossFils - still.creditFils}; nothing was opened`);
+      }
+    }
+    if (secondsOf(o).length > 0) await w.onHeld(o);
     for (const d of o.differs ?? []) {
       await tell(h, client, o.id, d.session, lineOf(o, d));
     }
@@ -54,15 +68,8 @@ async function overOrders(h: ProdHost, w: SignupWorld, client: string) {
 }
 
 function lineOf(o: Order, d: NonNullable<Order["differs"]>[number]) {
-  const who = `client ${o.client}, order ${o.id}`;
-  if (o.closedPages?.includes(d.session)) {
-    return `money on a closed payment page: ${who}, ${d.paidFils} fils `
-      + `on page ${d.session}; nothing was opened for it`;
-  }
-  return d.dueFils === 0
-    ? `paid twice: ${who}, a second ${d.paidFils} fils on page ${d.session}`
-    : `price differs: ${who} asked ${d.dueFils} fils, ${d.paidFils} paid `
-      + "on an older page";
+  return `paid twice: client ${o.client}, order ${o.id}, a second `
+    + `${d.paidFils} fils on page ${d.session}`;
 }
 
 export function paymentsStep(h: ProdHost, o: SignupOptions = {}):

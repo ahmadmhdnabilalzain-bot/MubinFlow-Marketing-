@@ -2,9 +2,11 @@
 // real matrix, with recorded answers only the seat named could give.
 import 'tsx';
 import { counted } from './calls.mjs';
+import { reading } from './plant.mjs';
 import fs from 'node:fs';
 import { loadApprovals } from '../lib/approvals.mjs';
 import { approve } from '../lib/approval-run.mjs';
+import { onDisk } from './shelf.mjs';
 
 const root = new URL('../..', import.meta.url).pathname;
 export const matrix = loadApprovals(root);
@@ -20,14 +22,23 @@ const spoken = (i) => ({
   answer: { words: 'I cut what I could; the rest carries the offer.' },
   confirm: { settled: true, words: 'I take the decision.' },
   rule: { stands: true, words: 'Use the shorter line.' },
-  have: { confirmed: true, words: 'I have the ruling.' } }[i.kind]);
+  have: { confirmed: true, words: 'I have the ruling.' },
+  same: { same: false, words: 'A new matter.' } }[i.kind]);
 
 /** `by[seat]` answers that seat's reviews in turn, then repeats. */
 export const seats = (by) => async (i) => (i.kind === 'review'
   ? (by[i.seat].length > 1 ? by[i.seat].shift() : by[i.seat][0])()
   : spoken(i));
 
+/** A review and a consult only read; `rework` is what makes. */
+const reads = (ask) => {
+  const look = reading(ask);
+  return (i) => (['review', 'consult', 'same'].includes(i.kind)
+    ? look : ask)(i);
+};
+
 export const run = (o) => approve({ artifact: 'copy-deliverable', matrix,
-  agents, talks: [], order: 'J1', ...o, ask: counted(o.ask),
+  agents, order: 'J1', ...o, talks: onDisk(o.talks ?? []),
+  ask: reads(counted(o.ask)),
   rework: counted(o.rework ?? (async () => {})),
   ...(o.secondRead ? { secondRead: counted(o.secondRead) } : {}) });

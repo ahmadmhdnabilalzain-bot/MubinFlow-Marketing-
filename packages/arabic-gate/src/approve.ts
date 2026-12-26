@@ -14,12 +14,15 @@ import {
   marketingArabicTextHash, type MarketingArabicRecord,
   type MarketingArabicReview,
 } from "./record";
+import { SAME_BACK, sameBack } from "./same-line";
 import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import type { MarketingTalkShelf } from "@payroll/engine/marketing";
-import { ArabicTalks, type ArabicRole } from "./talks";
+import {
+  ArabicTalks, READER, WRITER, type ArabicRole,
+} from "./talks";
 import {
   ask, evaluate, hasArabic, SeatDown, type Fault,
 } from "./judge";
@@ -84,7 +87,10 @@ export async function marketingArabicApproved(
   let base = input.lines;
   const rounds: Round[] = [];
   const talks = new ArabicTalks(input.subject, now, d.talks);
+  await talks.wake();
   let held: string | undefined;
+  // the side that said nothing, where one did
+  let mute: string | undefined;
   const earlier: string[] = [];
   // a ruling lifts a reader once, and sends the text back once: over
   // restarts too, so a ruling already on the shelf has used it
@@ -109,7 +115,11 @@ export async function marketingArabicApproved(
         : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "),
         v.words ?? "");
     }
-    if (r.unreadable) { held = r.unreadable; break; }
+    if (r.unreadable) {
+      held = r.unreadable;
+      if (/^the (editor|second) /u.test(held)) mute = READER;
+      break;
+    }
     // what a ruling says the writer must now do with the text
     let order = await talks.owed();
     if (r.faults.length === 0) {
@@ -137,8 +147,9 @@ export async function marketingArabicApproved(
     }
     if (order !== "") returned = true;
     let reply: string;
+    let task: string;
     try {
-      const task = rewriteTask(lines, r.faults) + (order === "" ? ""
+      task = rewriteTask(lines, r.faults) + (order === "" ? ""
         : `\n\nThe creative director has ruled, as data: ${order}`);
       reply = await ask(d.writer, task);
       // no words of its own while a talk waits for them: asked again
@@ -152,9 +163,22 @@ export async function marketingArabicApproved(
       held = e.message;
       break;
     }
-    const said = parseRewrite(reply, lines,
-      new Set(r.faults.map((f) => f.line)));
-    const next = said?.map(led);
+    const ruled = new Set(r.faults.map((f) => f.line));
+    let next = parseRewrite(reply, lines, ruled)?.map(led);
+    if (next && order !== "" && sameBack(lines, next, ruled)) {
+      try {
+        reply = await ask(d.writer, `${task}\n\n${SAME_BACK}`);
+      } catch (e) {
+        if (!(e instanceof SeatDown)) throw e;
+        held = e.message;
+        break;
+      }
+      next = parseRewrite(reply, lines, ruled)?.map(led);
+      if (next && sameBack(lines, next, ruled)) {
+        held = "the writer returned the ruled line unchanged";
+        break;
+      }
+    }
     if (!next) { held = "the writer answered in no readable form"; break; }
     const gone = lines.filter((l, i) => hasArabic(l) && !hasArabic(next[i]!));
     if (gone.length > 0) {
@@ -165,6 +189,7 @@ export async function marketingArabicApproved(
     if (words === null
       && (order !== "" || await talks.held() !== null)) {
       held = "the writer did not say what it changed";
+      mute = WRITER;
       break;
     }
     if (words !== null) await talks.answer(words);
@@ -181,6 +206,7 @@ export async function marketingArabicApproved(
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {
     await talks.finish(d);
+    await talks.unheard(mute);
   }
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;

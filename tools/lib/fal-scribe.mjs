@@ -85,7 +85,7 @@ export function scribeOutput(j) {
   return j;
 }
 
-const words = (s) => String(s).slice(0, 300);
+const words = (s) => String(s);
 
 async function json(res, what) {
   const text = await res.text();

@@ -171,7 +171,7 @@ const call = async (r, name, input) =>
   (await r.dispatch(name, input)).text;
 
 /** A long document is decided only once every part is read. */
-async function readAll(r, client, artifact) {
+export async function readAll(r, client, artifact) {
   const text = await call(r, 'artifact_read', { client, artifact });
   const names = [...new Set([...String(text).matchAll(
     /"name":"(\w+)"/g)].map((m) => m[1]))];

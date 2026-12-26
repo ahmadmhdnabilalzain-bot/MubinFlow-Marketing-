@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
+import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
@@ -62,7 +63,10 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
     return done;
   }
   const value = released(kept, how, done);
-  if (done.length > before) keepJson(file, value);
+  if (done.length > before) {
+    keepJson(file, value);
+    refreshTalks(file);
+  }
   return done;
 }
 
