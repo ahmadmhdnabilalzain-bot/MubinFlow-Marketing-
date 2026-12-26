@@ -1,6 +1,6 @@
 // Raising an alarm once, and sending an unanswered one up.
 import {
-  marketingAlarmKey, type MarketingAlarmKind,
+  marketingAlarmKey, type MarketingAlarmKind, type MarketingAlarmReply,
 } from "@payroll/contract";
 import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
@@ -29,7 +29,8 @@ export async function raiseAlarm(d: FigureDeps, client: string,
 /** The account manager's answer: an action or a reason. */
 export async function answerAlarm(d: FigureDeps, client: string,
   kind: MarketingAlarmKind, subject: string,
-  a: { kind: "action" | "reason"; words: string }): Promise<boolean> {
+  a: { kind: "action" | "reason"; words: string;
+    reply?: MarketingAlarmReply }): Promise<boolean> {
   if (a.words.trim().length < 10) return false;
   const at = await d.now();
   // the answer and the release of a held talk are stored together

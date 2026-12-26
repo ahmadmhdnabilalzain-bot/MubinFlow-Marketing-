@@ -194,6 +194,18 @@ export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "talk-held"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
+/** What an answer says of a held reply, as a field of its own beside the
+ * words: nothing is read out of the words. `print` names the draft. */
+export const MarketingAlarmReply = z.discriminatedUnion("do", [
+  z.strictObject({ do: z.literal("send-draft"), print: text(1, 64) }),
+  z.strictObject({ do: z.literal("do-not-send") }),
+  /** The words are the answerer's own reply, in both languages. */
+  z.strictObject({ do: z.literal("own-reply") }),
+  /** The words are what the writer must change. */
+  z.strictObject({ do: z.literal("change") }),
+]);
+export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
+
 /** An alarm: one for each kind and subject, raised once. The account
  * manager answers within a business day with an action or a reason; an
  * unanswered one goes to the operations manager. Key: kind and subject. */
@@ -211,6 +223,9 @@ export const MarketingAlarm = z.strictObject({
    * at its own next pass. */
   shelf: z.enum(["ads", "search", "run", "client-words"]).optional(),
   owner: MarketingAgentId,
+  /** The drafted reply that waits on this row, whole. */
+  draft: z.strictObject({ en: marketingProse(8000),
+    ar: marketingProse(8000), print: text(1, 64) }).optional(),
   /** A held talk's matter gone up a level past a silent manager: who was
    * told, for which hand-up, in which talk, and what that seat said.
    * No `have`: not answered yet. Absent: the account manager alone. */
@@ -222,8 +237,8 @@ export const MarketingAlarm = z.strictObject({
     .optional(),
   task: MarketingId.optional(),
   answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-    kind: z.enum(["action", "reason"]), words: marketingProse(600) })
-    .optional(),
+    kind: z.enum(["action", "reason"]), words: marketingProse(600),
+    reply: MarketingAlarmReply.optional() }).optional(),
   escalatedAt: Timestamp.optional(),
   escalatedTo: MarketingAgentId.optional(),
   /** Closed by itself: the cause went away (a day was read). */

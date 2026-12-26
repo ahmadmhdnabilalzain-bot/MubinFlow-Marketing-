@@ -6,7 +6,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
-import { marketingTalkHeldAlarm } from "./talks-held";
+import { marketingSupportHeld } from "./support-reask";
 import { marketingTalkPeriod, marketingTalkTell } from "./talks-s";
 
 /** The job the talk's tasks are filed under: the order the entry names,
@@ -51,6 +51,6 @@ writer: string, answered: string | undefined): Promise<boolean> {
       : { answered: marketingSaid(answered) }) }, now);
   const made = await env.store.create(e.client, "consult", talk);
   return (made.ok || made.code === "exists")
-    && marketingTalkHeldAlarm(env.store, e.client, talk,
-      "no job yet to file the pass under; a person reads the reply", now);
+    && marketingSupportHeld(env.store, e, writer, now,
+      "no job yet to file the pass under; a person reads the reply");
 }

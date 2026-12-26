@@ -1,8 +1,8 @@
 // A pass talk that lies on the client's record alone (a strict folder with
-// no job) has no task a seat could run: the account manager's answer to
-// its alarm is the pass, and the reply reaches the client's own chat.
+// no job) has no task a seat could run: a declared answer on its alarm is
+// the pass. No words are read as a yes, and the writer passes nothing.
 import type {
-  MarketingSupportEntry, MarketingSupportReply,
+  MarketingAlarmReply, MarketingSupportEntry, MarketingSupportReply,
 } from "@payroll/contract";
 import {
   marketingTalkConfirm, type MarketingTalk,
@@ -11,7 +11,8 @@ import type { MarketingStore } from "../ports/store";
 import { marketingSupportQueue } from "./support-release";
 import { marketingSupportHeld } from "./support-reask";
 import {
-  marketingSupportSaidBy, type MarketingSupportWords,
+  marketingSupportHash, marketingSupportRead, marketingSupportSay,
+  type MarketingSupportWords,
 } from "./support-words";
 
 type Env = { store: MarketingStore; now: () => string };
@@ -24,9 +25,37 @@ export type MarketingSupportRelease = {
   closed: (env: Env, client: string, talk: string) => Promise<boolean>;
 };
 
-/** True where nothing is left to do now. The person's own reply goes, or
- * the drafted line where they say to send it; else the matter stays held
- * and is asked about again. */
+type Said = { by: string; words: string;
+  reply?: MarketingAlarmReply | undefined };
+
+/** The words this answer lets out, or why nothing leaves. */
+function letOut(t: MarketingTalk, said: Said,
+  draft: MarketingSupportWords | null):
+  { send: MarketingSupportWords } | { why: string } {
+  if (said.by === t.to) return { why: "nobody passes their own words" };
+  const r = said.reply;
+  if (!r) return { why: "the answer did not declare what to do" };
+  if (r.do === "own-reply") {
+    const own = marketingSupportRead(said.words);
+    return own ? { send: own }
+      : { why: "the own reply is not in both languages" };
+  }
+  if (r.do === "send-draft") {
+    return draft && r.print === marketingSupportHash(draft)
+      ? { send: draft } : { why: "the yes is not to the draft that waits" };
+  }
+  return { why: r.do === "do-not-send" ? "told not to send it"
+    : "a changed draft waits for its yes" };
+}
+
+/** True where the answer's words still wait for the writer: a change. */
+const asksChange = (t: MarketingTalk, said: Said) =>
+  said.reply?.do === "change" && said.by !== t.to
+  && t.turns.at(-1)?.kind === "ask" && t.turns.at(-1)?.by === said.by;
+
+/** True where nothing is left to do now. The draft goes on an express yes
+ * to it, or the person's own declared reply; a change is put to the
+ * writer; anything else stays held on a new row. */
 export async function marketingSupportByPerson(env: Env,
   e: MarketingSupportEntry, prior: readonly MarketingSupportReply[],
   t: MarketingTalk, version: number, how: MarketingSupportRelease):
@@ -47,20 +76,28 @@ export async function marketingSupportByPerson(env: Env,
   const told = await env.store.get(e.client, "owner-answer", `oa-${e.id}`);
   if (told.ok) return how.closed(env, e.client, t.id);
   if (told.code !== "not-found") return false;
-  const may = marketingSupportSaidBy(said.words);
-  const w = may === "send" ? how.read(t) : may;
-  if (w === null) {
-    return marketingSupportHeld(env.store, e, t.to, env.now(), may === null
-      ? "the answer did not say to send it; nothing is sent"
-      : "there is no reply in both languages to send");
+  if (asksChange(t, said)) {
+    // open again: the next pass puts the words to the writer
+    const open = await env.store.replace(e.client, "consult",
+      { ...t, state: "open" }, version);
+    return open.ok;
   }
-  const r = await how.record(env, e, prior, t, w);
+  const may = letOut(t, said, how.read(t));
+  if ("why" in may) {
+    return marketingSupportHeld(env.store, e, t.to, env.now(), may.why);
+  }
+  // who passed it is who read it, whoever was first to be asked
+  const read = { ...t, asker: said.by as MarketingTalk["asker"] };
+  const r = await how.record(env, e, prior, read, may.send);
   if (!r?.passed || !await marketingSupportQueue(env, e, r.message!,
     { en: r.passed.en, ar: r.passed.ar })) return false;
-  // their own answer confirms, where the talk waits for them
-  const done = marketingTalkConfirm(t, said.by, said.words, env.now());
-  if (!done.ok) return true;
+  const answered = read.state === "answered" ? read : { ...read,
+    state: "answered" as const, answer: marketingSupportSay(may.send),
+    answeredAt: env.now() };
+  const done = marketingTalkConfirm(answered, said.by, said.words,
+    env.now());
+  if (!done.ok) throw new Error(`support talk ${t.id}: ${done.why}`);
   const put = await env.store.replace(e.client, "consult", done.talk,
     version);
-  return put.ok;
+  return put.ok && how.closed(env, e.client, t.id);
 }

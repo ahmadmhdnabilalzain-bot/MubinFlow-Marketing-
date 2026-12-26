@@ -1,10 +1,13 @@
 // A support talk nobody drafted in: the account manager is told, and the
 // answer to that alarm asks the seat once more, on the same road, with
 // the words given. The client has its line already and is not written to.
-import type { MarketingSupportEntry } from "@payroll/contract";
 import {
-  marketingTalkAnswer, marketingTalkBookkeeping, marketingTalkRetries,
-  marketingTalkUnheard, type MarketingTalk,
+  MarketingAlarm, type MarketingSupportEntry,
+} from "@payroll/contract";
+import {
+  marketingAlarmWords, marketingAnswerBy, marketingTalkAnswer,
+  marketingTalkBookkeeping, marketingTalkRetries, marketingTalkUnheard,
+  type MarketingTalk,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStore } from "../ports";
 import { marketingKeyedId } from "./common";
@@ -12,22 +15,46 @@ import type { MarketingSupportDrafter } from "./support-answer";
 import {
   marketingSupportAsked, marketingSupportSaid,
 } from "./support-asked";
-import { marketingSupportSay } from "./support-words";
+import {
+  marketingSupportHash, marketingSupportRead, marketingSupportSay,
+} from "./support-words";
 import { marketingTalkFollow } from "./talks";
-import { marketingTalkHeldAlarm } from "./talks-held";
+import { marketingTalkHeldSubject } from "./talks-held";
 import { marketingTalkPeriod } from "./talks-s";
 
 const talkOf = (store: MarketingStore, e: MarketingSupportEntry) =>
   store.get(e.client, "consult",
     marketingKeyedId("talk-support", e.client, e.id));
 
+const WRITES = "account-manager";
+
+/** The row of a held reply: it shows the draft that waits, whole, and
+ * goes to the operations manager where the account manager wrote it. */
+function row(t: MarketingTalk, e: MarketingSupportEntry, why: string,
+  at: string): MarketingAlarm {
+  const subject = marketingTalkHeldSubject(t);
+  const said = t.turns.filter((x) => x.kind === "answer" && x.by === t.to);
+  const w = marketingSupportRead(said.at(-1)?.text ?? "");
+  const up = t.jobNumber === undefined && t.to === WRITES;
+  return MarketingAlarm.parse({ client: e.client, kind: "talk-held",
+    subject, raisedAt: at, answerBy: marketingAnswerBy(at),
+    figures: `support entry ${e.id}: ${why}`,
+    clientWords: marketingAlarmWords("talk-held", subject),
+    owner: WRITES,
+    ...(w ? { draft: { ...w, print: marketingSupportHash(w) } } : {}),
+    ...(up ? { escalatedAt: at, escalatedTo: "operations-manager" }
+      : {}) });
+}
+
 /** Tells the account manager of the talk as it stands. */
 export async function marketingSupportHeld(store: MarketingStore,
   e: MarketingSupportEntry, seat: string, at: string,
   why = `${seat} drafted nothing`): Promise<boolean> {
   const t = await talkOf(store, e);
-  return t.ok && marketingTalkHeldAlarm(store, e.client, t.record,
-    `support entry ${e.id}: ${why}`, at);
+  if (!t.ok) return false;
+  const w = await store.create(e.client, "alarm",
+    row(t.record, e, why, at));
+  return w.ok || w.code === "exists";
 }
 
 /** The words that released the talk and are not yet put to the seat. */
@@ -60,6 +87,13 @@ export async function marketingSupportReask(env: { store: MarketingStore;
   }
   const m = marketingTalkAnswer(t, t.to, marketingSupportSay(d), now);
   if (!m.ok) throw new Error(`support talk ${t.id}: ${m.why}`);
+  // no job, no task: the talk stays on the client's record
+  if (t.jobNumber === undefined) {
+    const w = await env.store.replace(e.client, "consult", m.talk,
+      got.version);
+    if (!w.ok) throw new Error(`support talk ${t.id}: ${w.message}`);
+    return;
+  }
   const period = await marketingTalkPeriod(env.store, e.client, now);
   const r = await env.store.transaction(e.client, async (tx) => {
     const bad = await marketingTalkFollow(tx, m.talk, got.version,
