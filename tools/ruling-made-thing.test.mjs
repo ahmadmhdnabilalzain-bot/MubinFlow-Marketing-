@@ -16,6 +16,10 @@ const review = (c) => JSON.stringify({ adjustments: judged(c)
   ? [{ what: 'the handle is bent', where: 'left', rule: 'bar' }] : [],
 checked: c.segments.map((s) => ({ segment: s.id, reason: 'read' })) });
 
+/** Where a hand part's held rows go. */
+const home = () => ({ job: 'JOB-1',
+  rows: fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-rows-')) });
+
 function world() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-made-'));
   const seen = { asked: '', makes: 0, filed: null, dir };
@@ -31,7 +35,8 @@ function world() {
         seen.asked = JSON.stringify(c);
         return ruled('It is not used.', false);
       } }),
-    part: { save: (p) => { seen.filed = p.record; }, done: () => {} },
+    part: { save: (p) => { seen.filed = p.record; }, done: () => {},
+      ...home() },
     render: async () => {
       seen.makes += 1;
       return { content: 'made', model: 'm',
@@ -73,7 +78,7 @@ test('a maker whose thing was made again is not told none was bought',
           told.push({ makes, task: c.task });
           return 'I straightened the handle.';
         } }),
-      part: { save: () => {}, done: () => {} },
+      part: { save: () => {}, done: () => {}, ...home() },
       render: async () => {
         makes += 1;
         return { content: 'made', model: 'm',
@@ -105,7 +110,8 @@ function oneLeft(confirmAfter, { after = 'draft, straight handle',
         ruledYet = true;
         return ruled('Draw the handle straight.', false);
       } }),
-    part: { save: (p) => { seen.filed = p.record; }, done: () => {} },
+    part: { save: (p) => { seen.filed = p.record; }, done: () => {},
+      ...home() },
     render: async () => {
       seen.makes += 1;
       return { content: same ? 'made 1' : `made ${seen.makes}`, model: 'm',
