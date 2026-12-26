@@ -8,11 +8,11 @@ import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import {
-  claim, inProgress, jobKey, letGo, mayHaveBeenTaken, paidState, scope,
+  inProgress, jobKey, letGo, mayHaveBeenTaken, scope,
 } from "../../../tools/lib/paid-jobs.mjs";
-import { LOST_SAID } from "../../../tools/lib/paid-asks.mjs";
+import { paidCall } from "../../../tools/lib/paid-call.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
-import { limited } from "./ask-limit";
+import { clearAsk, limited } from "./ask-limit";
 import { makeRefusal } from "./make-gate";
 import type { Fault } from "./fault-types";
 import {
@@ -71,72 +71,70 @@ const onHost = (u: string, hosts: string[]) => {
 };
 
 type Done = { ok: true; got: Queued } | Failure;
-type State = ReturnType<typeof paidState>;
+/** Where a job stands, as the one paid order reads it (paid-call.mjs). */
+type Look = { state: "done"; files: Uint8Array[];
+  lengths?: (string | undefined)[]; units?: string }
+  | { state: "working" | "unknown" | "failed"; why: string; no: Failure };
+
+const kindOf = (noun = "film") => noun === "picture" ? "picture"
+  : /sound/.test(noun) ? "sound" : "film";
 
 /** Runs one queued call to its file. A job already accepted for the
  * same work is collected, from the saved bytes first, and nothing is sent.
- * A submit that never got its job id is a lost try: one more is made, and
- * with that lost as well the work is held. */
+ * A send that never got its job id is held until a person's release. */
 export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined = c.join): Promise<Done> {
   const key = c.jobs ? jobKey("queue", scope(c.client), c.work ?? "",
     s.submitUrl, s.body) : "";
-  const open = claim(c.jobs, key);
-  if (open.busy) return providerWords(inProgress(`${name}: this work`));
-  try {
-    const record = c.jobs ? `${c.jobs}/${key}` : "";
-    const state = paidState(open, record);
-    const done = (got: Queued): Done => ({ ok: true, got: { ...got,
-      ...(record ? { record, stored: () => letGo([record]) } : {}) } });
-    const had = state.job as PaidJob | undefined;
-    const kept = state.kept;
-    if (had && kept) {
-      return done({ bytes: kept[0]!, id: had.id, more: kept.slice(1),
-        ...(state.units ? { units: state.units } : {}) });
-    }
-    if (state.held) {
-      return { ...unknownCharge(`${name}: ${LOST_SAID}`), lost: true };
-    }
-    const auth = { authorization: `Key ${c.key}` };
-    const got = had ? await resumeQueued(c, s, name, had, join)
-      : await submit(c, s, name, join, auth, state);
-    if (!got.ok) {
-      // ended at the provider: nothing is left to look up
-      if (!got.chargeUnknown) state.forget();
-      return got;
-    }
-    const made = got.got;
-    state.arrived(made.job!, [made.bytes, ...(made.more ?? [])],
-      made.units ? { units: made.units } : {});
-    return done({ ...made,
-      ...(state.lost && !had ? { after: state.lost } : {}) });
-  } finally {
-    open.done();
+  const ask = { jobs: c.jobs, client: c.client, work: c.work,
+    url: s.submitUrl, body: s.body };
+  const auth = { authorization: `Key ${c.key}` };
+  const got = await paidCall({ jobs: c.jobs, key, kind: kindOf(s.noun),
+    send: () => submit(c, s, name, join, auth, ask),
+    look: (job: PaidJob) => look(c, s, name, auth, job, join) });
+  if (got.state === "busy") {
+    return providerWords(inProgress(`${name}: this work`));
   }
+  if (got.state === "lost") {
+    clearAsk(ask);
+    return { ...unknownCharge(`${name}: ${got.why}`), state: "lost" };
+  }
+  if (got.state !== "done") return { ...got.no, state: got.state };
+  const [bytes, ...more] = got.files!;
+  const record = got.record;
+  return { ok: true, got: { bytes: bytes!, id: got.job?.id ?? "",
+    ...(more.length ? { more } : {}),
+    ...(got.units ? { units: got.units } : {}),
+    ...(got.after ? { after: got.after } : {}),
+    ...(record ? { record, stored: () => letGo([record]) } : {}) } };
 }
 
+/** The one send: the job's id, or what stopped it. */
 async function submit(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>,
-  state: State): Promise<Done> {
+  ask: Parameters<typeof clearAsk>[0]) {
   const no = makeRefusal(c, s.noun, s.body);
   if (no) {
-    state.forget();
-    return { ok: false, code: "render-refused", message: no };
+    return { state: "unsent", no: { ok: false, code: "render-refused",
+      message: no } as Failure };
   }
   // twice at most for one ask of an order, then held (ask-limit.ts)
-  return limited({ jobs: c.jobs, client: c.client, work: c.work,
-    url: s.submitUrl, body: s.body },
-  () => sent(c, s, name, join, auth, state), (why): Failure => {
-    state.forget();
-    return { ok: false, code: "render-refused", message: `${name}: ${why}` };
-  });
+  let sent: Sent | undefined;
+  const got = await limited(ask, async () => {
+    sent = await once(c, s, name, join, auth);
+    return "job" in sent ? { ok: true } : sent.no;
+  }, (why): Failure => ({ ok: false, code: "render-refused",
+    message: `${name}: ${why}` }));
+  if (sent) return sent;
+  return { state: "refused", no: got as Failure };
 }
 
-async function sent(c: CallContext, s: QueueSpec, name: string,
-  join: QueueJoin | undefined, auth: Record<string, string>,
-  state: State): Promise<Done> {
-  // noted before it is sent: a run killed now counts it as a try
-  state.intend();
+type Sent = { job: PaidJob }
+  | { state: "unsent" | "refused" | "lost"; why?: string; no: Failure };
+
+async function once(c: CallContext, s: QueueSpec, name: string,
+  join: QueueJoin | undefined, auth: Record<string, string>):
+Promise<Sent> {
   // the error itself, before it is classified: it says if it ever left
   let thrown: unknown;
   const http: typeof c.http = async (r) => {
@@ -149,26 +147,28 @@ async function sent(c: CallContext, s: QueueSpec, name: string,
   join);
   if (!put.ok) {
     if (thrown !== undefined && !mayHaveBeenTaken(thrown)) {
-      state.forget();
-      return providerWords(`${name}: nothing was sent (${
-        scrub(String((thrown as Error).message ?? thrown), c.key)})`);
+      return { state: "unsent", no: providerWords(`${name}: nothing was `
+        + `sent (${scrub(String((thrown as Error).message ?? thrown),
+          c.key)})`) };
     }
     const f = submitFailed(name, c.key, put.fault);
-    if (!f.chargeUnknown) state.forget();
-    return f;
+    return { state: f.chargeUnknown ? "lost" : "refused", why: f.message,
+      no: f };
   }
   const sub = put.response;
-  if (sub.status < 500 && sub.status >= 300) state.forget();
   if (sub.status === 401 || sub.status === 403) {
-    return keyRefused(name, "");
+    return { state: "refused", no: keyRefused(name, "") };
   }
   const sj = json(sub);
   const a = sub.status < 300 && sj ? s.addresses(sj) : null;
   if (!a || ![a.status, a.result, a.cancel].every((u) =>
-    onHost(u, s.hosts))) return providerWords(
-    `${name} ${errorWords(sub, c.key)}`);
-  state.sent(a);
-  return waitFor(c, s, name, auth, a, join);
+    onHost(u, s.hosts))) {
+    const no = providerWords(`${name} ${errorWords(sub, c.key)}`);
+    // an answer with no id, or a fault of theirs: it may have been taken
+    const gone = sub.status >= 500 || sub.status < 300;
+    return { state: gone ? "lost" : "refused", why: no.message, no };
+  }
+  return { job: a };
 }
 
 /** What a refused or lost submit says; the charge is unknown when
@@ -184,22 +184,32 @@ function submitFailed(name: string, key: string, f: Fault): Failure {
 type Addr = PaidJob;
 
 /** The charge is unknown, and the provider's job can be asked again. */
-const lost = (a: Addr, message: string): Failure =>
-  ({ ...unknownCharge(message), job: a });
+const lost = (a: Addr, message: string): Look => ({ state: "unknown",
+  why: message, no: { ...unknownCharge(message), job: a } });
+const working = (a: Addr, message: string): Look => ({ state: "working",
+  why: message, no: { ...unknownCharge(message), job: a } });
+const failed = (why: string): Look => ({ state: "failed", why,
+  no: providerWords(why) });
 
 /** Looks up a job already accepted: reads only, nothing is submitted. */
 export async function resumeQueued(c: CallContext, s: QueueSpec,
   name: string, a: PaidJob, join: QueueJoin | undefined = c.join):
 Promise<{ ok: true; got: Queued } | Failure> {
+  const got = await look(c, s, name,
+    { authorization: `Key ${c.key}` }, a, join);
+  if (got.state !== "done") return got.no;
+  const [bytes, ...more] = got.files;
+  return { ok: true, got: { bytes: bytes!, id: a.id,
+    ...(more.length ? { more } : {}),
+    ...(got.units ? { units: got.units } : {}) } };
+}
+
+async function look(c: CallContext, s: QueueSpec, name: string,
+  h: Record<string, string>, a: Addr, join?: QueueJoin): Promise<Look> {
   if (![a.status, a.result, a.cancel].every((u) => onHost(u, s.hosts))) {
     return lost(a, `${name}: ${a.id} is not at the provider's address; `
       + "it is not looked up");
   }
-  return waitFor(c, s, name, { authorization: `Key ${c.key}` }, a, join);
-}
-
-async function waitFor(c: CallContext, s: QueueSpec, name: string,
-  h: Record<string, string>, a: Addr, join?: QueueJoin) {
   const tries = Math.ceil(c.timeoutMs / s.pollMs);
   const pending = `${name}: accepted as ${a.id}, charge not known`;
   for (let i = 0; i < tries; i++) {
@@ -208,13 +218,13 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
     }
     const rd = await readStatus(c, name, { method: "GET", url: a.status,
       headers: h }, join);
-    if (!rd.ok) return lost(a, 
+    if (!rd.ok) return lost(a,
       `${pending} (${scrub(rd.fault.message, c.key)})`);
     const st = rd.response;
-    // the provider no longer has the job: it cannot be collected
-    if (st.status === 404) return providerWords(
-      `${pending}, and the provider no longer has it`);
-    if (st.status >= 400) return lost(a, 
+    // not there just now is not an end: it is asked for again
+    if (st.status === 404) return lost(a,
+      `${pending}, and the provider does not have it just now`);
+    if (st.status >= 400) return lost(a,
       `${pending} (${errorWords(st, c.key)})`);
     const j = json(st);
     const state = j ? s.state(j) : "waiting";
@@ -223,17 +233,16 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
       const why = `${name}: ${a.id} ended without a ${s.noun ?? "film"}: ${
         scrub(state.failed, c.key)}; its pages say it is not charged`;
       bookEnd(a.id, { ok: false, costUsd: 0, reason: why });
-      return providerWords(why);
+      return failed(why);
     }
     await c.sleep(s.pollMs);
   }
   try { await c.http({ method: s.cancelMethod ?? "PUT", url: a.cancel,
     headers: h }); }
   catch { /* the cancel is best effort */ }
-  return lost(a, `${name}: ${a.id} was not ready in time and a `
+  return working(a, `${name}: ${a.id} was not ready in time and a `
     + "cancel was sent; whether money was taken is not known");
 }
-
 /** A read that costs nothing, tried three times: one dropped
  * connection must not throw away a film already paid for. */
 async function read(c: CallContext, url: string,
@@ -250,7 +259,7 @@ async function read(c: CallContext, url: string,
 }
 
 async function fetchResult(c: CallContext, s: QueueSpec, name: string,
-  h: Record<string, string>, a: Addr, join?: QueueJoin) {
+  h: Record<string, string>, a: Addr, join?: QueueJoin): Promise<Look> {
   let r: HttpResponse;
   try { r = await read(c, a.result, h); } catch {
     return lost(a, `${name}: ${a.id} done, result unread`);
@@ -262,7 +271,7 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
     const why = `${name}: ${a.id} ended without a ${noun}: ${
       errorWords(r, c.key)}`;
     bookEnd(a.id, { ok: false, reason: why });
-    return providerWords(why);
+    return failed(why);
   }
   const url = r.status === 200 && j ? s.fileUrl(j) : undefined;
   if (!url || !isHttps(url)) return lost(a, `${name} ${
@@ -275,6 +284,7 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   if (f.status !== 200 || f.body.length === 0) return lost(a, 
     `${name}: ${a.id} made a ${noun} that could not be fetched`);
   const more: Uint8Array[] = [];
+  const lengths = [f.headers["content-length"]];
   for (const u of (j && s.moreUrls ? s.moreUrls(j) : [])) {
     let g: HttpResponse;
     const none = { status: 0, headers: {}, body: new Uint8Array() };
@@ -286,13 +296,14 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
         + "file that could not be fetched");
     }
     more.push(g.body);
+    lengths.push(g.headers["content-length"]);
   }
   await settleJob(join, { requestId: a.id, outcome: "done",
     status: "completed", fileUrl: url });
   const units = s.unitsHeader ? r.headers[s.unitsHeader.toLowerCase()]
     : undefined;
-  return { ok: true as const, got: { bytes: f.body, id: a.id, job: a,
-    ...(units ? { units } : {}), ...(more.length ? { more } : {}) } };
+  return { state: "done", files: [f.body, ...more], lengths,
+    ...(units ? { units } : {}) };
 }
 
 const isHttps = (u: string) => {

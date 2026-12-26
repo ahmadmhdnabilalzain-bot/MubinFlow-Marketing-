@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
+import { releasePaid } from './paid-call.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
@@ -98,6 +99,8 @@ const waiting = (t) => {
 /** The release of one matter of the order; `seats` are the floor's. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
+  // a paid send with no answer: the release lets one more go
+  if (matter?.startsWith('paid:')) releasePaid(matter);
   const verdicts = openRows(orderFile, job)
     .filter((r) => r.matter === matter && r.verdict).map((r) => r.verdict);
   let stillHeld = false;

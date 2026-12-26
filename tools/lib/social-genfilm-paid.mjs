@@ -8,9 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
-import { fileHeldIn } from './held-file.mjs';
 import { openCall } from './paid-job.mjs';
-import { asking, LOST } from './paid-asks.mjs';
+import { asking } from './paid-asks.mjs';
+import { holdRow } from './paid-call.mjs';
+import { locked } from './gen-loop-lock.mjs';
 import { letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
@@ -89,8 +90,7 @@ export function paidOnce(d, dir, id = 'film') {
   const entry = (key) => path.join(dir, 'paid', key);
   const memo = refusals({ dir, id, entry });
   const past = bought(dir, id);
-  const wrapped = PAID.filter((n) => d[n]).map((name) => [name,
-    async (args) => {
+  const buy = (name) => async (args) => {
       const key = keyOf(name, args);
       let had = taken(entry(key));
       if (name === 'shot') {
@@ -110,12 +110,9 @@ export function paidOnce(d, dir, id = 'film') {
       const ask = asking(path.join(dir, 'paid'), sha(JSON.stringify(
         [id, name, args.shot ?? '', args.model ?? ''])));
       const slot = `${name} ${args.shot ?? ''}`.trim();
-      /** One row for the Account Manager where nothing came back. */
-      const tell = (words) => words.includes(LOST) && fileHeldIn(dir, {
-        order: d.job ?? id, matter: `paid:${id} ${slot}`,
-        seat: 'generation-specialist', why: `${slot}: ${LOST}` });
       if (ask.refused) {
-        tell(ask.refused);
+        holdRow(`paid:${id} ${slot}`, `${slot}: ${ask.refused}`,
+          { dir, job: d.job ?? id });
         throw Object.assign(new Error(`${name}${args.shot
           ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
       }
@@ -138,10 +135,18 @@ export function paidOnce(d, dir, id = 'film') {
         return answerOf(got);
       } catch (e) {
         // a lost answer is looked up, not bought again
-        if (openCall(e)) ask.unsent(); else ask.failed(e);
-        tell(String(e?.message ?? e));
+        // only a provider's no counts: a look, a wait and a lost send
+        // are not tries of the ask (paid-call.mjs)
+        if (e.state === 'lost') ask.done();
+        else if (openCall(e) || ['working', 'unknown', 'busy'].includes(
+          e.state)) ask.unsent();
+        else ask.failed(e);
         throw e;
       }
-    }]);
+  };
+  // one run at a time for one thing: a second waits, then finds it kept
+  const wrapped = PAID.filter((n) => d[n]).map((name) => [name,
+    (args) => locked(path.join(dir, 'paid', 'locks', `${sha(
+      `${id} ${name} ${args.shot ?? ''}`)}.lock`), () => buy(name)(args))]);
   return { ...d, ...Object.fromEntries(wrapped), refusals: memo };
 }

@@ -6,10 +6,9 @@ import path from 'node:path';
 import { UsageRefusal } from './usage.mjs';
 
 export const ASKS = 2;
-/** What a paid make that never answered is called: lost, never refused. */
-export const LOST = 'tried twice, nothing came back';
-/** The same, as a refusal says it: callers read "no answer came". */
-export const LOST_SAID = `no answer came; ${LOST}`;
+/** What a send with no id is called: lost, never refused. */
+export const LOST = 'sent, answer lost: look at the provider\'s list, then '
+  + 'release';
 
 /** A count kept in the one-file form (`<at>.json`), read once and moved
  * into the folder; the old file goes only when the new ones stand. */
@@ -63,14 +62,8 @@ export function asking(dir, key) {
   const at = path.join(dir, 'asks', key);
   carry(at);
   const f = take(at);
-  if (!f) {
-    const why = whyOf(at);
-    // no send left a reason: both died with no answer
-    return { refused: !why || why.includes(LOST)
-      ? `${LOST}: held, and no more is asked`
-      : `it was asked twice and failed twice (${why}): held, and no more `
-        + 'is asked' };
-  }
+  if (!f) return { refused: `it was asked twice and failed twice (${
+    whyOf(at) ?? 'no answer was kept'}): held, and no more is asked` };
   const unsent = () => fs.rmSync(f, { force: true });
   return {
     done: () => fs.rmSync(at, { recursive: true, force: true }),

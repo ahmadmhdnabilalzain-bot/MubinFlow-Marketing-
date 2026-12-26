@@ -10,7 +10,6 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
-import { LOST } from "./paid-asks.mjs";
 import { letGo } from "./paid-jobs.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -89,10 +88,7 @@ async function buy(ctx, shelf, at, steps) {
   }
   let got;
   for (let tries = 1; !got?.made; tries += 1) {
-    got = await attempt(ctx, shelf, at, steps).catch((e) => {
-      if (e.lost && shelf.take) held(ctx, shelf, `${HELD_FOR}: ${LOST}`);
-      throw e;
-    });
+    got = await attempt(ctx, shelf, at, steps);
     if (got.error && tries >= MOST_TRIES) throw got.error;
   }
   Object.assign(at, { made: got.made, faults: undefined, filed: at.n,

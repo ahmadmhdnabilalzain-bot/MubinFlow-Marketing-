@@ -8,7 +8,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { crc32 } from 'node:zlib';
-import { ASKS } from './paid-asks.mjs';
 import { usageContext } from './usage.mjs';
 
 /** How long a submit with no answer (so no job id) holds its work. */
@@ -187,31 +186,6 @@ export function letGo(records = []) {
 
 /** How long a provider keeps a job's result, and so do we. */
 export const PAID_KEEP_MS = 7 * 24 * 3_600_000;
-
-/** Where one piece of paid work stands, in the one order it is written:
- * intended -> sent (the job's id) -> arrived (its bytes) -> let go by the
- * piece that filed them (`letGo`). Intended and never given an id is a
- * lost try; `ASKS` of those and nothing more is sent. `record` is '' where
- * nothing is kept. */
-export function paidState(open, record) {
-  const rec = open.rec ?? {};
-  const job = rec.job;
-  const lost = !job && rec.unknown ? Number(rec.tries ?? 1) : 0;
-  const tries = job ? Number(rec.tries ?? 1) : lost + 1;
-  const keepMs = PAID_KEEP_MS;
-  return { job, lost, units: rec.units, held: lost >= ASKS,
-    kept: job && rec.saved ? savedPaid(record, rec.saved) : null,
-    intend: () => open.put({ unknown: true, tries }),
-    sent: (a) => open.put({ job: a, tries, keepMs }),
-    /** Nothing went, or nothing was charged: a lost try stays counted. */
-    forget: () => (lost
-      ? open.put({ unknown: true, tries: lost }) : open.drop()),
-    arrived(a, files, more = {}) {
-      if (!record) return;
-      savePaid(record, files);
-      open.put({ job: a, tries, saved: files.length, keepMs, ...more });
-    } };
-}
 
 /** A PNG with every chunk present, each with its right check sum. */
 export function wholePng(buf) {

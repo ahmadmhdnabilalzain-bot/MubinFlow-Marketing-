@@ -8,11 +8,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { PIECE, seed } from './lib/paid-kill-roads.mjs';
+import { releasePaid } from './lib/paid-call.mjs';
 import { submits } from './lib/paid-kill-fal.mjs';
 
 const RUN = new URL('./lib/paid-kill-run.mjs', import.meta.url).pathname;
 const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
-const LOST = /tried twice, nothing came back/;
+const LOST = /sent, answer lost/i;
 
 const run = (road, root, at = 0, env = {}) => new Promise((done, fail) => {
   const p = spawn(process.execPath, ['--import', 'tsx', RUN, road, root,
@@ -55,24 +56,38 @@ const rows = (root) => files(path.join(root, 'work'))
     return Array.isArray(x) ? x : x.approvals ?? [];
   }).filter((r) => r.kind === 'held');
 
-/** What is wrong after a kill at write `at` and clean reruns, or ''. */
+const release = (root) => rows(root).forEach((r) => releasePaid(r.matter,
+  path.join(root, 'work', 'paid-jobs')));
+
+/** What is wrong after a kill at write `at` and clean reruns, or ''. A send
+ * whose id was never saved is held with one row, never sent again by
+ * itself; a release buys exactly one more. */
 async function fault(road, at, paid) {
   const root = fresh();
   try {
     if (!(await run(road, root, at)).killed) return `${at}: not killed`;
     const had = { sent: submits(log(root)), known: known(root) };
     let last = await run(road, root);
-    if (!last.ok) last = await run(road, root);
-    const sent = submits(log(root));
-    const where = `${at}: sent ${had.sent} at death, ${sent} in all`;
-    if (!last.ok) return `${where}; stuck: ${last.why}`;
-    // one more than a clean run, and only for a try whose id was lost
-    if (sent > paid + 1 || (sent > paid && had.known && paid === 1)) {
-      return `${where}; twice`;
+    const where = () => `${at}: sent ${had.sent} at death, ${
+      submits(log(root))} in all`;
+    let more = 0;
+    if (!last.ok && LOST.test(last.why)) {
+      if (had.known && paid === 1) return `${where()}; held though known`;
+      const sent = submits(log(root));
+      await run(road, root);
+      if (submits(log(root)) !== sent) return `${where()}; sent by itself`;
+      const held = rows(root);
+      if (held.length !== 1) return `${where()}; ${held.length} rows`;
+      release(root);
+      more = 1;
+      last = await run(road, root);
     }
+    if (!last.ok) return `${where()}; stuck: ${last.why}`;
+    if (submits(log(root)) > paid + more) return `${where()}; twice`;
+    if (rows(root).length) return `${where()}; a row left standing`;
     const piece = fs.readFileSync(path.join(root, 'work', PIECE[road]));
     if (!/made-\d+$/.test(piece.toString('latin1'))) {
-      return `${where}; wrong piece`;
+      return `${where()}; wrong piece`;
     }
     return '';
   } finally {
@@ -107,22 +122,44 @@ for (const road of Object.keys(PIECE)) {
     assert.deepEqual(bad, [], `${clean.writes} writes`);
   });
 
-  test(`${road}: two tries with nothing back are held, one row`,
+  test(`${road}: a lost answer is held, one row, until a release`,
     async () => {
       const root = fresh();
-      for (let i = 0; i < 2; i += 1) {
-        assert.ok((await run(road, root, 0, { DIE_ON_SUBMIT: '1' })).killed);
-      }
-      for (let i = 0; i < 2; i += 1) {
-        const out = await run(road, root);
-        assert.equal(out.ok, false);
-        assert.match(out.why, LOST);
-      }
-      assert.equal(submits(log(root)), 2);
-      const held = rows(root);
-      assert.equal(held.length, 1, JSON.stringify(held));
-      assert.match(held[0].why, LOST);
-      assert.equal(held[0].to, 'account-manager');
+      const die = () => run(road, root, 0, { DIE_ON_SUBMIT: '1' });
+      const heldAt = async (sends) => {
+        for (let i = 0; i < 2; i += 1) {
+          const out = await run(road, root);
+          assert.equal(out.ok, false);
+          assert.match(out.why, LOST);
+        }
+        assert.equal(submits(log(root)), sends);
+        const held = rows(root);
+        assert.equal(held.length, 1, JSON.stringify(held));
+        assert.match(held[0].why, LOST);
+        assert.equal(held[0].to, 'account-manager');
+      };
+      assert.ok((await die()).killed);
+      await heldAt(1);
+      // one release, one more send, and no more if that is lost too
+      release(root);
+      assert.ok((await die()).killed);
+      await heldAt(2);
       fs.rmSync(root, { recursive: true, force: true });
     });
 }
+
+test('film-direct: two runs at once buy once, every time', async () => {
+  const pairs = Number(process.env.PAID_PAIRS ?? 6);
+  const bad = [];
+  for (let i = 0; i < pairs; i += 1) {
+    const root = fresh();
+    const both = await Promise.all([run('film-direct', root),
+      run('film-direct', root)]);
+    const sent = submits(log(root));
+    if (sent !== 1 || !both.every((x) => x.ok)) {
+      bad.push(`${i}: sent ${sent} ${JSON.stringify(both.map((x) => x.why))}`);
+    }
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+  assert.deepEqual(bad, [], `${pairs} pairs`);
+});

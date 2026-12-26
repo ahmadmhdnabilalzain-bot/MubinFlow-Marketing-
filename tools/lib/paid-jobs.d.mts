@@ -29,9 +29,3 @@ export function savePaid(record: string, files: Uint8Array[]): void;
 export function savedPaid(record: string, n: number): Buffer[] | null;
 export function letGo(records?: string[]): void;
 export const PAID_KEEP_MS: number;
-export function paidState(open: Claim, record: string): {
-  job: any; lost: number; units?: string; held: boolean;
-  kept: Buffer[] | null; intend(): void; sent(job: unknown): void;
-  forget(): void;
-  arrived(job: unknown, files: Uint8Array[],
-    more?: Record<string, unknown>): void };

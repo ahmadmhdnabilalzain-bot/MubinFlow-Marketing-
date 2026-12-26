@@ -91,9 +91,7 @@ async function render({ prompt: full, ratio, job, dir, planId,
     job, step: 'social-picture',
     role: 'generation-specialist', planId, checklist: files },
     () => m.runFalOp({ ...c, planId }, op));
-  if (got.ok === false) {
-    throw Object.assign(new Error(got.message), { lost: got.lost });
-  }
+  if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
   const made = Buffer.from(got.files[0]);
   const bytes = stage !== 'draft' && at.enlarge

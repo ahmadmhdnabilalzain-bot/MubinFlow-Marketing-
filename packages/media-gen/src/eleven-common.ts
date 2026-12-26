@@ -4,10 +4,10 @@
 // /music/compose and /docs/eleven-api/resources/errors, read on
 // 2026-12-06. The key goes in the `xi-api-key` header alone. The
 // pages state no billed figure in an answer, so cost is by table.
-import {
-  claim, inProgress, jobKey, letGo, savedPaid, savePaid, scope,
-} from "../../../tools/lib/paid-jobs.mjs";
-import { limited } from "./ask-limit";
+import { inProgress, jobKey, letGo, scope }
+  from "../../../tools/lib/paid-jobs.mjs";
+import { paidCall } from "../../../tools/lib/paid-call.mjs";
+import { clearAsk, limited } from "./ask-limit";
 import {
   noPlan, errorWords, keyRefused, providerWords, notSent, unknownCharge,
 } from "./answer";
@@ -15,33 +15,36 @@ import type { CallContext, Failure } from "./types";
 
 export const ELEVEN_BASE = "https://api.elevenlabs.io";
 
-/** Makes the one paid call and returns the audio bytes. */
+/** Makes the one paid call and returns the audio bytes. The sound comes
+ * with the answer and no job id (paid-call.mjs). */
 export async function postAudio(c: CallContext, path: string, body: object):
 Promise<{ ok: true; bytes: Uint8Array; record?: string } | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
+  const ask = { jobs: c.jobs, client: c.client, work: c.work, url: path,
+    body };
   const key = c.jobs ? jobKey("eleven", scope(c.client), c.work ?? "",
     path, body) : "";
-  const open = claim(c.jobs, key);
-  if (open.busy) {
+  const got = await paidCall({ jobs: c.jobs, key, kind: "sound",
+    look: async () => ({ state: "unknown" }),
+    send: async () => {
+      const r = await limited(ask, () => audioOf(c, path, body),
+        (why): Failure => ({ ok: false, code: "render-refused",
+          message: `elevenlabs: ${why}` }));
+      if (r.ok) return { done: [r.bytes] };
+      return { state: r.chargeUnknown ? "lost" : "refused", why: r.message,
+        no: r };
+    } });
+  if (got.state === "busy") {
     return providerWords(inProgress("elevenlabs: this work"));
   }
-  try {
-    // the sound comes with the answer and no job id: the file, written
-    // whole the moment it arrives, is all a rerun has to find
-    const record = c.jobs ? `${c.jobs}/${key}` : "";
-    const kept = record ? savedPaid(record, 1) : null;
-    if (kept) return { ok: true, bytes: kept[0]!, record };
-    const got = await limited({ jobs: c.jobs, client: c.client,
-      work: c.work, url: path, body }, () => audioOf(c, path, body),
-    (why): Failure => ({ ok: false, code: "render-refused",
-      message: `elevenlabs: ${why}` }));
-    if (!got.ok || !record) return got;
-    savePaid(record, [got.bytes]);
-    return { ...got, record };
-  } finally {
-    open.done();
+  if (got.state === "lost") {
+    clearAsk(ask);
+    return { ...unknownCharge(`elevenlabs: ${got.why}`), state: "lost" };
   }
+  if (got.state !== "done") return { ...got.no, state: got.state };
+  return { ok: true, bytes: got.files![0]!,
+    ...(got.record ? { record: got.record } : {}) };
 }
 
 /** What a caller of `postAudio` passes on to whoever stores the sound. */

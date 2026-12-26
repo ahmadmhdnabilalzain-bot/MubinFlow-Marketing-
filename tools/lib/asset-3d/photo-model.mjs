@@ -47,7 +47,9 @@ export async function falCall(model, input, { every = 4000,
       if (st.status === 'COMPLETED') {
         return json(await fetchFn(sub.response_url), `${model} result`);
       }
-      if (st.status === 'FAILED') throw new Error(`${model} failed`);
+      if (st.status === 'FAILED') {
+        throw Object.assign(new Error(`${model} failed`), { failed: true });
+      }
       await sleep(every);
     }
     throw new Error(`${model} did not finish in time`);

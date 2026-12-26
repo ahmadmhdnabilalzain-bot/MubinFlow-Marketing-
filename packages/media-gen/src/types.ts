@@ -204,8 +204,9 @@ export type Failure = {
   /** The call went out and no answer came, so whether money was
    * taken is not known. */
   chargeUnknown?: boolean;
-  /** Every try was lost: held, and nothing more is sent. */
-  lost?: boolean;
+  /** Where the paid work stands, where nothing is filed: only `failed`
+   * and `refused` count as a try of the ask. */
+  state?: string;
   /** The provider's job of an accepted call, to be looked up again. */
   job?: PaidJob;
 };

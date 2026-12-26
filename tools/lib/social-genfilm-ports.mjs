@@ -175,7 +175,7 @@ export async function genFilmPorts(o) {
   const send = async (step, op, run = m.runFalOp) => {
     const got = await metered(step, () => run(ctx(), op));
     if (got.ok === false) {
-      throw Object.assign(new Error(got.message), { lost: got.lost });
+      throw Object.assign(new Error(got.message), { state: got.state });
     }
     // let go by whoever files the bytes: the loop, or the paid store
     return { ...got, paidRecords: got.record ? [got.record] : [] };
@@ -330,7 +330,9 @@ export async function genFilmPorts(o) {
           prompt: text };
         const got = await metered('social-film-score', () => elevenMusic
           .generate({ ...ctx(), key }, req, sheet));
-        if (got.ok === false) throw new Error(got.message);
+        if (got.ok === false) {
+          throw Object.assign(new Error(got.message), { state: got.state });
+        }
         spent += got.made.cost / 1e6;
         const bytes = Buffer.from(got.made.bytes);
         return { content: bytes, bytes, files: [], note: 'the music bed',
