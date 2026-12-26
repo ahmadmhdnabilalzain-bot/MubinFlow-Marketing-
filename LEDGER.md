@@ -5882,4 +5882,8 @@ The owner's words are in
   plan. even if another claude account took over, they shouldnt be touched";
   then: "keep that in the handover". The list stands in HANDOVER.md. It ends
   every earlier plan to join one of them after main.
+  Then: "by old i mean anything prior starting our current 5 tasks", that is
+  before 25 December, 00:45 UTC. And of the audit report whose fixes were to
+  be confirmed: "audit report is useless now cause the whole code changed":
+  that confirmation is no longer owed.
   Rule: old paused work stays shut.

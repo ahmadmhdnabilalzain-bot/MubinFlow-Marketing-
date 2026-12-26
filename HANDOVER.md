@@ -53,6 +53,8 @@ MERGE 3. Joined version: `w-old-pool-join` d34bbfdd (2hLXYKhrvyYV7NYHEW;
    2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order` 0eef33a5;
    `w-clean-docs` fee5435a. Kept: screens of Brokers, Projects, the 53
    study. His website order, old trials go.
+   The audit report and its list of fixes are void: "audit report is
+   useless now cause the whole code changed" (26 December). No work on it.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
@@ -62,10 +64,16 @@ is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
 Owner, 26 December: "the old ones should never merge or continue their
 work. keep them for later cause their work might be totally against my
 plan. even if another claude account took over, they shouldnt be touched".
-So for all sessions and branches below: no message, no resuming, no merge,
-no pick of a commit, no deleting, until the owner says so in chat. An older
-line anywhere that says one of them "waits to join" is void. None of their
-commits is in any version now being made (checked 26 December, 04:33Z).
+OLD = "anything prior starting our current 5 tasks": every session, branch
+and commit from before 25 December 2026, 00:45 UTC, that is not on main;
+233 branches, the known ones named below. No message, no resuming, no
+merge, no pick of a commit, no deleting, until the owner says so in chat.
+An older line anywhere that says one of them "waits to join" is void. No
+commit written before that time is in a version now being made (checked
+26 December, 04:41Z, 16 versions); `claude/w-old-work-shut` makes the test.
+Main itself was built on the work of 23 to 25 December (merge 1).
+One worker is older than the tasks, 2cre8xjFoLm3HSrX9E: it does task five
+on new branches; its old `w-clear-out` a1f64c9cd0 is shut too.
 Prefix claude/w-, session prefix session_013JoX; each session is idle.
 
 - CLEAN POOL: page-plan ff7d568ad and make-words c2b259890, make-pictures
@@ -131,12 +139,6 @@ TO ASK HIM with prices: a post after its free round; working days.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
 - Never join `claude/w-measured-costs`.
-
-## ONE CONFIRMATION STILL OWED (asked 24 December, 13:44Z)
-"confirm once all fixes that came from audit report are done, tested,
-green and merged". Part of those fixes lies in the old work above, which
-stays closed (5ec): it cannot be confirmed until the owner opens it. Never
-say it is done.
 
 ## Rules that are easy to break
 
