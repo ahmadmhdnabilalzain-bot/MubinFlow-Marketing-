@@ -61,6 +61,13 @@ function drop(at, matter, mine) {
   }
 }
 
+/** What a step added to a row, so that rewriting it loses none. */
+const added = (row = {}) => {
+  const { kind, order, matter, seat, to, why, at, reason, talk, handUp,
+    ...more } = row;
+  return more;
+};
+
 /** `nextRun`: the road's maker makes again in its normal next run, so a
  * ruled talk that only waits for that run files no row (LEDGER 5ef). Once
  * the run has not answered (tries used) it is held and has its row. */
@@ -85,8 +92,8 @@ export function talkRow(talk, { nextRun = false } = {}) {
     && had.reason === reason && (!home.job || had.order === home.job)) return;
   if (home.dir) fs.mkdirSync(home.dir, { recursive: true });
   if (had) drop(at, matter, mine);
-  noteTalk(talk, { ...at, reason, order: home.job ?? had?.order ?? at.order },
-    matter);
+  noteTalk(talk, { ...at, reason, keep: added(had),
+    order: home.job ?? had?.order ?? at.order }, matter);
 }
 
 /** A closed talk's row goes: that one, no later talk's. */

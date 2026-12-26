@@ -1,20 +1,29 @@
-// Files, once a matter and seat, that work is held, so the Account Manager
+// Files, once a hold (held-join.mjs), that work is held, so the Account Manager
 // is told: on the order's approval road, or in held.json of a job folder
 // with no order (the rows are lib/held-row.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
+import { joinRows, sameHold } from './held-join.mjs';
 import { heldRow } from './held-row.mjs';
 
-const has = (rows, { matter, seat }) => rows.some((r) => r.kind === 'held'
-  && r.matter === matter && r.seat === seat);
 const rowOf = (row) => heldRow({ ...row, at: new Date().toISOString() });
+
+/** `rows` with `row` in them, joined into the row of the same hold where
+ * there is one; null where that changes nothing. */
+function added(rows, row) {
+  const at = rows.findIndex((r) => sameHold(r, rowOf(row)));
+  if (at < 0) return [...rows, rowOf(row)];
+  const joined = joinRows(rows[at], rowOf(row));
+  if (JSON.stringify(joined) === JSON.stringify(rows[at])) return null;
+  return rows.with(at, joined);
+}
 
 /** `row` added to an order held in memory, whose caller writes it. */
 export function rowOn(order, row) {
-  const rows = order.approvals ?? [];
-  if (!has(rows, row)) order.approvals = [...rows, rowOf(row)];
+  const rows = added(order.approvals ?? [], row);
+  if (rows) order.approvals = rows;
 }
 
 /** A row is of `matter`: the matter itself, a later talk on it
@@ -40,11 +49,10 @@ export const rowsOff = (order, matters) => offRows(order, onAny(matters));
 /** `row`: { order (job number), matter, seat, why }. */
 export function fileHeld(file, row) {
   const order = readOrderFile(file);
-  const rows = order.approvals ?? [];
-  if (has(rows, row)) return;
   const named = { ...row, order: row.order ?? order.jobNumber
     ?? order.orderId };
-  writeOrderFile(file, { ...order, approvals: [...rows, rowOf(named)] });
+  const rows = added(order.approvals ?? [], named);
+  if (rows) writeOrderFile(file, { ...order, approvals: rows });
 }
 
 /** The same for the job folder `dir`, which may hold no order. */
@@ -52,10 +60,10 @@ export function fileHeldIn(dir, row) {
   const order = path.join(dir, 'order.json');
   if (fs.existsSync(order)) return fileHeld(order, row);
   const file = path.join(dir, 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  if (has(rows, row)) return;
-  const next = JSON.stringify([...rows, rowOf(row)], null, 1);
+  const rows = added(fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [], row);
+  if (!rows) return;
+  const next = JSON.stringify(rows, null, 1);
   fs.mkdirSync(dir, { recursive: true });
   writeAtomic(file, `${next}\n`);
 }
