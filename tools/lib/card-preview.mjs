@@ -5,6 +5,7 @@
 // records. Pure but for reading those records.
 import fs from 'node:fs';
 import path from 'node:path';
+import { ownRecord } from './own-record.mjs';
 import { rivalNames } from './concept-rivals.mjs';
 import { slotTable } from './concept-slots.mjs';
 import { liveOnly } from './live-only.mjs';
@@ -19,11 +20,6 @@ export const SCREEN_IDS = ['broker-home', 'broker-insurance',
 const MARKS = { ink: 'mubinflow-wordmark-ink.svg',
   paper: 'mubinflow-wordmark-paper.svg' };
 
-const readJson = (f) => {
-  try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); }
-  catch { return {}; }
-};
-
 /** The quoted footer lines of the signed deliverables. */
 function footerOf(intake) {
   const line = list(intake.deliverables?.list)
@@ -34,7 +30,9 @@ function footerOf(intake) {
 /** The facts of the order's records the picture is held to. */
 export function cardFacts(order) {
   const file = order.intake?.file;
-  const intake = file ? readJson(file) : {};
+  const intake = file ? ownRecord(path.resolve(file)) : {};
+  // named by the order and gone: never "no footer, nothing to hold to"
+  if (!intake) throw new Error(`the intake ${file} cannot be read: gone`);
   const t = slotTable(order);
   // 5bk: a product with no mark sends none to the picture
   return { brand: t.brand || order?.client,

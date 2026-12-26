@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { later } from './lib/hand-over-later-testkit.mjs';
 import { test } from 'node:test';
 import { handOvers, runHandOvers } from './lib/hand-over.mjs';
 import { roleText } from './lib/lean-door.mjs';
@@ -62,6 +63,7 @@ test('a hand-over verdict already paid for is not asked again',
     };
     await assert.rejects(runHandOvers(file, {}, { ask }), /lost run/);
     lost = false;
+    later(file, 11);
     const before = asked.length;
     await runHandOvers(file, {}, { ask });
     const paid = (from, to) => asked.slice(from, to)

@@ -22,6 +22,9 @@ import { noteLine } from "./usage-watch.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { papersUnread } from "./needed-file.mjs";
+import { orderFileInHand } from "./sector-bar-door.mjs";
+import { parseJson } from "./own-record.mjs";
 import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
   from "./claude-pair.mjs";
 import { geminiRefusal } from "./gemini-role.mjs";
@@ -60,6 +63,7 @@ import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
 } from "./usage-meter.mjs";
+import { writeAtomic } from './atomic-write.mjs';
 
 export const USAGE_FILE = "usage.jsonl";
 export const CAP_FILE = path.join("order-file", "cap.json");
@@ -189,7 +193,7 @@ export function spentUsd(lines) {
 export function readOrderId(dir) {
   const f = path.join(dir, ORDER_FILE);
   if (!fs.existsSync(f)) return null;
-  const id = JSON.parse(fs.readFileSync(f, "utf8")).orderId;
+  const id = parseJson(fs.readFileSync(f, "utf8")).orderId;
   return typeof id === "string" && ORDER_ID.test(id) ? id : null;
 }
 
@@ -217,7 +221,7 @@ export function writeOrderId(dir, orderId, service) {
   if (have !== null && have !== orderId) fail(`this job belongs to `
     + `order ${have}; it cannot also belong to ${orderId}`);
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
-  fs.writeFileSync(path.join(dir, ORDER_FILE),
+  writeAtomic(path.join(dir, ORDER_FILE),
     `${JSON.stringify({ orderId, ...(service ? { service } : {}) })}\n`);
 }
 
@@ -250,6 +254,10 @@ function folder(c) {
   const f = folderOf(c);
   if (f.why) fail(f.why);
   if (c.job.startsWith("INT-")) fs.mkdirSync(f.dir, { recursive: true });
+  // no paid make, by any door, on papers that cannot all be read
+  const unread = papersUnread(orderFileInHand()
+    ?? path.join(f.dir, "order.json"), c.job);
+  if (unread.length) fail(`job ${c.job}: ${unread.join("; ")}`);
   return f.dir;
 }
 

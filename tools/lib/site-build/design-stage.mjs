@@ -23,7 +23,8 @@ export function usable(unit) {
 
 export async function designOf(c, plan, deps) {
   const system = await seatDesign({ unit: 'system', task: systemTask(c),
-    check: systemFaults, files: c.board }, deps);
+    check: systemFaults,
+    files: [...c.board ?? [], ...c.refused?.files ?? []] }, deps);
   // a refused or held system ends the build: no page is paid for on top
   // of it
   if (system.held || system.faults.length) {
@@ -34,6 +35,7 @@ export async function designOf(c, plan, deps) {
   // a legal page has one plain design: no seat is paid for it
   const planOf = (page) => seatDesign({ unit: `page-${page.key}`,
     task: pageTask({ ...c, system: brief }, page),
+    files: c.refused?.picturesOf(page),
     check: (j) => [...planFaults(j, page, c.screenIds, c.filed),
       ...pictureFaults(j, page, systemJson)] }, deps);
   // a review held part way stops the pages not yet started

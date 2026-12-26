@@ -98,7 +98,7 @@ async function judgeOne(env, row, logo, a) {
     round: a.round, rival: { id: 'horizonx', url: row.url },
     ours: f.ours, theirs: f.theirs });
   const talk = stopIfRuled(await pairTalk(fileVerdict(VERDICTS, v), v, {
-    maker: 'logo-designer',
+    maker: 'logo-designer', job: JOB,
     say: meteredSay({ job: JOB, step: 'logo-beat',
       service: 'logo-and-identity' }) }));
   console.log(`${row.slug} <- ${logo} r${a.round}: ${v.outcome}; ours `

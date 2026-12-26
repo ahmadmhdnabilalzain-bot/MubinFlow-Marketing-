@@ -1,5 +1,6 @@
 // The senior seat's reading of a finished piece, and the writer's answer
 // to what it returns, by the approval matrix.
+import { atHome } from './talk-home.mjs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { talkProblems, talksAt } from './talks.mjs';
@@ -57,6 +58,7 @@ export function seniorSeam(k) {
       }
       const at = path.join(dir(c, o), `talks-${p.id}.json`);
       const { talks, save } = talksAt(at);
+      atHome(talks, { ...heldAt(dir(c, o), p.id), job: jobOf(o) });
       // held on a talk, nothing is made again, whatever else is wrong
       const held = () => (talkProblems(talks).length ? { held: true } : {});
       if (broken.length) {

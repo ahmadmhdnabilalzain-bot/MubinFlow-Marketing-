@@ -19,7 +19,8 @@ export type OrderRecord = {
   waiting?: Waiting;
   /** The alarm a held run waits on; absent: not held. */
   held?: { alarm: string; matter: string; clock?: boolean;
-    since?: string; tries?: number; woken?: boolean; stopped?: boolean }[];
+    since?: string; tries?: number; woken?: boolean; stopped?: boolean;
+    said?: string }[];
   /** Closed by the scheduler after 30 silent days: no step runs. */
   closed?: boolean;
 };

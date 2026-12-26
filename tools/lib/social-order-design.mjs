@@ -107,6 +107,8 @@ async function framesOf({ ws, business, order, job, dir, door,
     // a first frame already in hand is not bought again
     scenes: [...(first ? [ws[idx[0]].picture] : []),
       ...want.map((i) => ws[i].picture)],
+    pieces: [...(first ? [`p${idx[0] + 1} frame`] : []),
+      ...want.map((i) => `p${i + 1} frame`)],
     ...doors, ...(first && { make: async () => first }) });
   if (!set.ok) throw new Error(set.why);
   const frames = set.frames.slice(first ? 1 : 0);

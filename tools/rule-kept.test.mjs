@@ -45,8 +45,9 @@ test('every caller of the rule read files its round', () => {
   assert.deepEqual(bare, []);
 });
 
-/** The reader finds the mark while it is there; the ruling lets the draft
- * stand; a side says it has the ruling only where `yes`. */
+/** The reader finds the mark while it is there; the manager says the draft
+ * stands, which lifts no rule; a side says it has the ruling only where
+ * `yes`. */
 const reader = (yes, seen, mark, file = 'a.md') => (r) => {
   seen.push(r.system.startsWith('Talk.') ? 'talk' : 'read');
   const words = 'It stands as it is.';
@@ -83,8 +84,7 @@ test('a held piece run again is neither drafted nor read again',
     release(folder.dir, path.join(reads, fs.readdirSync(reads)
       .find((n) => n.startsWith('rules-'))));
     const second = [];
-    const got = await run(true, second);
-    assert.equal(got.record.rules.status, 'clear');
+    await assert.rejects(run(true, second), PieceBlocked);
     assert.deepEqual([...new Set(second)], ['talk']);
   });
 
@@ -161,7 +161,7 @@ test('a draft brought with a ruled talk is not written again', async () => {
   // still held: not even asked; released: only the missing yes is asked
   for (const [talks, status, asked] of [
     [structuredClone(first.talks), 'blocked', []],
-    [afterRelease(first.talks), 'clear', ['talk']]]) {
+    [afterRelease(first.talks), 'blocked', ['talk', 'read']]]) {
     const seen = [];
     assert.equal((await carried(true, seen, talks)).status, status);
     assert.deepEqual([...new Set(seen)], asked);

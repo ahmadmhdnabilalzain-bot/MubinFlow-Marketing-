@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { heldRecord } from './paid-record.mjs';
 import { judgeNotes } from './app-lessons.mjs';
 import { briefWith, liveWishes, readBook } from './client-wishes.mjs';
 import { COMMENTS, fileComment, repliesOf, takeComment, unreadComments }
@@ -33,12 +34,10 @@ export const briefForAll = (records, briefOf, profile = records) =>
 /** The names that may never reach a lesson of another client. */
 const termsOf = (b) => [b.business, ...(b.productNames ?? [])];
 
-const pieceFile = (base, c, o, id) => {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(base, 'pieces', c, o,
-      `${id}.json`), 'utf8'));
-  } catch { return undefined; }
-};
+/** The piece a comment is on; undefined where none is filed. One that
+ * cannot be read holds that comment, with its row. */
+const pieceFile = (base, c, o, id) => (o && id ? heldRecord(path.join(base,
+  'pieces', c, o, `${id}.json`)) : undefined);
 
 export function commentPorts({ records, profile = records, ask, briefOf,
   base, jobsRoot, jobOf, now,
@@ -104,7 +103,14 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       async readAll(client) {
         const out = [];
         for (const row of await unreadComments(records, client)) {
-          const read = await readOne(row);
+          // one comment held on its piece keeps no other waiting
+          let read;
+          try {
+            read = await readOne(row);
+          } catch (e) {
+            if (!e.unprepared) throw e;
+            console.log(`HELD ${e.message}`);
+          }
           if (read) out.push(read);
         }
         return out;
@@ -113,7 +119,8 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     directions: async (c, o) => makeDirections({ model,
       brief: await briefOf(c, o),
       ask: seat(c, 'marketing-strategist', 'social-direction', o),
-      say: talkSay(c, o), ...orderTalks(base, c, o), order: jobOf(o),
+      say: talkSay(c, o), ...orderTalks(base, c, o, jobOf(o)),
+      order: jobOf(o),
       dir: jobDir(jobsRoot, jobOf(o)) }),
     /** What makes the piece be refused before the client sees it. */
     wishFaults: async (c, o, piece, of) => refuseByWishes({ model, piece,

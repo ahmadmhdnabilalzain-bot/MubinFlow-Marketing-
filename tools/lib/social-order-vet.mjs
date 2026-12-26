@@ -100,7 +100,8 @@ export function vettingDoors(k) {
     if (!wishFaults) return w0;
     const key = createHash('sha256').update(JSON.stringify(w0))
       .digest('hex').slice(0, 16);
-    const held = heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`));
+    const held = heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`),
+      jobOf(o));
     try {
       return await settleWishes(w0, { id: `${o}/wish-${key}`, held,
         say: wishSay?.(c, o), check: (w) => wishFaults(c, o, w, id),
