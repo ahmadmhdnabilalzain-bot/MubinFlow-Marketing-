@@ -39,7 +39,8 @@ async function reader({ mends, takes }) {
   let n = 0;
   const writer = async (_b, was) => ({ ...was,
     caption: { en: `${was.caption.en}${mends(n += 1)}` } });
-  const { designed } = judgingDoors({ dir: () => dir, talksOf,
+  const { designed } = judgingDoors({ dir: () => dir, jobOf: () => 'J-1',
+    talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
     buyer: async () => reading(false),

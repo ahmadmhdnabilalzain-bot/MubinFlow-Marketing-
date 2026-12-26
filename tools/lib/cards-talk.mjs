@@ -2,6 +2,7 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import { saidWords } from './strict-answer.mjs';
 import path from 'node:path';
 import { atHome } from './talk-home.mjs';
 import { ruledText } from './talk-state.mjs';
@@ -90,7 +91,7 @@ function talkOn({ state, mend, d, talks }, id, note) {
       // its yes or no came with the scores; without words it is asked
       const own = passed(state).find((x) => x.card.id === id).scores
         ?.confirmation;
-      return typeof own?.confirmed === 'boolean' && own.words?.trim?.()
+      return typeof own?.confirmed === 'boolean' && saidWords(own.words)
         ? { settled: own.confirmed, words: own.words } : up.reread(t);
     },
     again: async (words) => {
