@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 // the service's set with what is answered, and the rules name the
 // stages and the guardrails. No model is called.
 import path from "node:path";
+import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   newStats, runnerIntakeAgent, runnerIntakeReviewer, type ModelSession,
@@ -74,6 +75,14 @@ describe("a handle in the reply", () => {
 });
 
 describe("the rules", () => {
+  it("say plainly what we do not sell, in every service's chat", () => {
+    for (const s of MARKETING_INTAKE_SERVICES) {
+      expect(stagedChatRules(s).replace(/\s+/g, " "), s).toContain(
+        "a thing outside our five services (website, logo and identity, "
+        + "social content, search, paid ads) is said plainly to be one "
+        + "we do not do.");
+    }
+  });
   it("name the stages, the three guardrails and the confirming word",
     () => {
       const t = stagedChatRules("website");
