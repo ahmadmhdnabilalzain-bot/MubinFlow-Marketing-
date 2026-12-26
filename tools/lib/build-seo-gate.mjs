@@ -8,15 +8,17 @@ import os from 'node:os';
 import path from 'node:path';
 import { checkSeoGeoDir } from './seo-geo-gates.mjs';
 import { CHROMES, missingTools } from './build-machine.mjs';
-import { namesOf } from './client-names.mjs';
+import { namesOf, productsOf } from './client-names.mjs';
 
 /** The record's gate settings, the order's own brand and product names
- * added: on an Arabic page they are names, not untranslated words. */
+ * added: on an Arabic page they are names, not untranslated words. The
+ * products are listed too: one alone is not Arabic text. */
 export function gateSettings(rec, orderFile, extra = {}) {
   const config = { ...(rec.seoGeo ?? {}), ...extra };
   const order = fs.existsSync(orderFile)
     ? JSON.parse(fs.readFileSync(orderFile, 'utf8')) : {};
-  return { ...config, brand: [...(config.brand ?? []), ...namesOf(order)] };
+  return { ...config, brand: [...(config.brand ?? []), ...namesOf(order)],
+    products: productsOf(order).filter((p) => p !== order.names?.en) };
 }
 
 /** Refusal lines for a build record; [] when the gates pass. */

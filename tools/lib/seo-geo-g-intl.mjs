@@ -98,9 +98,15 @@ export const arabicEnough = (s, ok) => {
   return count(r, LATIN) <= count(r, AR);
 };
 
+// a name stays in Latin beside Arabic words (4sv). A brand's name alone
+// may stand (a logo's alt); a product's name with no Arabic word may not
+const arabicField = (v, ok, products) => arabicEnough(v, ok)
+  && (count(v, AR) > 0 || !products.some((p) => v.includes(p)));
+
 export const arabicMetadata = (site) => {
   const ok = brandTokens(site);
   const makers = makersOf(site);
+  const products = site.config.products ?? [];
   return indexable(site).filter((pg) => localeOf(pg) === 'ar')
     .flatMap((pg) => {
       const fields = [['title', pg.p.title],
@@ -111,7 +117,7 @@ export const arabicMetadata = (site) => {
         ...pg.p.ldAll.filter((n) => typeof n.description === 'string')
           .map((n) => ['JSON-LD description', n.description])];
       return fields.filter(([, v]) => v
-        && !arabicEnough(without(v, makers), ok)).map(
+        && !arabicField(without(v, makers), ok, products)).map(
         ([k, v]) => msg(pg.url, `${k} is not Arabic: "${v.slice(0, 40)}"`));
     });
 };

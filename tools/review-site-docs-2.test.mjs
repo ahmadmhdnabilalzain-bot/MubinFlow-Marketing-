@@ -13,7 +13,9 @@ import { termFaults } from './lib/website-build-maker.mjs';
 const ORDER = 'jobs/mubinflow-ae-site/order.json';
 const LINE = 'MubinFlow is made by QuotesDone Technologies, Dubai, United '
   + 'Arab Emirates.';
-const facts = { footer: { lines: ['DET Licence', LINE] } };
+// our own site: the brand rules run on our own texts and no client's
+const facts = { ownBrand: true,
+  footer: { lines: ['DET Licence', LINE] } };
 const bare = (t) => copyFaults({ english: t }, facts)
   .filter((f) => /brand/.test(f.fault)).length;
 
@@ -27,8 +29,10 @@ test('only the whole signed maker line may name the brand alone', () => {
 
 test('without a signed footer the credit is refused', () => {
   assert.deepEqual(ownerTermsFaults(LINE, ['4sv']).map((f) => f.id), ['4sv']);
-  assert.equal(termFaults(`<p>${LINE}</p>`).length, 1);
-  assert.equal(termFaults(`<p>${LINE}</p>`, [LINE]).length, 0);
+  assert.equal(termFaults(`<p>${LINE}</p>`, [], true).length, 1);
+  assert.equal(termFaults(`<p>${LINE}</p>`, [LINE], true).length, 0);
+  // a client's page is not held to our brand's spelling
+  assert.equal(termFaults(`<p>${LINE}</p>`).length, 0);
 });
 
 test('our order rules never reach page text', () => {
