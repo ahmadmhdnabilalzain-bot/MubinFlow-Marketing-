@@ -25366,36 +25366,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "// refuse. Silence, time or a finished task is never a ",
-    "confirmation. A ⏎ * the two is at the top. Never a person: ",
-    "every seat is an agent. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/review-talk-top.test.ts",
-    "packages/engine/tests/marketing/talk-cancel-ruled.test.ts"
-   ]
-  },
-  {
-   "id": "packages/engine/src/marketing/talks.ts",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "// refuse. Silence, time or a finished task is never a ",
-    "confirmation. A ⏎ * the two is at the top. Never a person: ",
-    "every seat is an agent. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/review-talk-top.test.ts",
-    "packages/engine/tests/marketing/talk-cancel-ruled.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/targets-standing.ts",
    "rules": 1,
    "kinds": "all",
@@ -31229,36 +31199,6 @@
    "words": [
     "// chart reads this table, so the chart can never name an ",
     "agent the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/support-asked.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* record refuses: line ends and control marks become one ",
-    "space. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/support-asked.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* record refuses: line ends and control marks become one ",
-    "space. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
