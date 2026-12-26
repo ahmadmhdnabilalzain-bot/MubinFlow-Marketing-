@@ -56,8 +56,8 @@ function refusal(ctx, message, made) {
 }
 
 /** The makes this job's piece may have (make-count.mjs). */
-const allowed = (ctx) => mostMakes(ctx.record.talks
-  .find((t) => t.id === madeTalkId(ctx.job)), MOST_MAKES);
+const allowed = (ctx) => mostMakes(ctx.record.talks.filter((t) =>
+  `${t.id}#`.startsWith(`${madeTalkId(ctx.job)}#`)), MOST_MAKES);
 
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
  * accepted the call, so it is a try and the count is taken back. */
