@@ -19,10 +19,15 @@ test('a rule changed in the ledger needs its digest written again', () => {
 // the one figure allowed: the owner's cost check figure (4gq), no price
 const COST_CHECK = /about AED 300 to 400, under\s+500/;
 
+// a currency beside a figure, in either order and script
+const MONEY = String.raw`(?:AED|Dhs?\.?|dirhams?|د\.إ|درهم|دراهم)`;
+const FIGURE = String.raw`[\d\u0660-\u0669]`;
+const PRICE = new RegExp(`${MONEY}\\s?${FIGURE}|${FIGURE}\\s?${MONEY}`, 'i');
+
 test('no role file states a price', () => {
   const agents = fs.readdirSync(path.join(ROOT, 'agents'));
   assert.ok(agents.length > 20);
-  const priced = agents.filter((a) => /\bAED\s?\d|\d\s?AED\b|\bDhs?\.?\s?\d/
+  const priced = agents.filter((a) => PRICE
     .test(read(`agents/${a}/agent.md`).replace(COST_CHECK, '')));
   assert.deepEqual(priced, []);
 });
