@@ -1,7 +1,7 @@
 // Filing the hosting answer, each adjustment round, the client's final
 // approval and the live check of a website job (LEDGER 4lo). Each is
 // one record and one history event in one transaction.
-import { marketingFiledFor } from "./chat-once";
+import { marketingFiledFor, marketingUnfiled } from "./chat-once";
 import {
   MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
 } from "./job-adjust";
@@ -87,7 +87,9 @@ export async function marketingAskAdjustmentIn(tx: MarketingStoreOps,
   const all = await tx.list(a.client, "job-adjustment",
     (x) => x.jobNumber === a.jobNumber);
   if (!all.ok) return all;
-  const had = marketingFiledFor(all.records.map((x) => x.record), a.answers);
+  const rounds = all.records.map((x) => x.record);
+  const had = marketingFiledFor(rounds, a.answers,
+    (r) => r.request === a.request);
   if (had) return marketingOk({ round: had.round });
   if (all.records.some((x) => !x.record.done)) return marketingRefuse(
     "round-open", "the last change is not done yet");
@@ -95,7 +97,9 @@ export async function marketingAskAdjustmentIn(tx: MarketingStoreOps,
     Math.max(m, x.record.round), 0) + 1;
   if (round > MARKETING_REVISION_ROUNDS) return marketingRefuse(
     "rounds-used", MARKETING_ROUNDS_USED_MESSAGE);
+  const answers = marketingUnfiled(rounds, a.answers);
   const rec: MarketingAdjustmentRound = { ...a, round,
+    ...(answers?.length ? { answers } : {}),
     of: MARKETING_REVISION_ROUNDS, askedAt: now(), done: false };
   const put = await tx.create(a.client, "job-adjustment", rec);
   if (!put.ok) return put;

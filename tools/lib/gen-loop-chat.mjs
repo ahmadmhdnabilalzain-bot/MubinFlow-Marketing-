@@ -28,7 +28,8 @@ import { unsettled } from "./talk-state.mjs";
 import { lastChecks } from "./chat-final.mjs";
 import { answeredTalk } from "./chat-answered.mjs";
 import { askAll, passedOlder } from "./chat-turn.mjs";
-import { turnAnswered, turnMessage, turnMessages, turnTexts }
+import { turnAnswered, turnMessage, turnMessages, turnRetry,
+  turnTexts }
   from "./turn-stop.mjs";
 import { carried, NOTE, OUT, outcomesOf, review, talkSay, told }
   from "./chat-seat.mjs";
@@ -105,6 +106,7 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
     return again;
   }
   first += askAll(ids, turnTexts());
+  if (turnRetry()) first += `\n\n${turnRetry()}`;
   const gate = o.gate ?? ownerTerms([].concat(services));
   const calls = kept?.calls ?? [];
   let t = kept ? await replay(r, kept)

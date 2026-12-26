@@ -12,6 +12,7 @@
 // door (a record under a collection and a key), as the service keeps.
 import {
   marketingAnsweringTurns, marketingFiledFor, marketingRepliedWith,
+  marketingUnfiled,
 }
   from "./chat-once";
 import { marketingCardRefusal } from "./card-words";
@@ -267,8 +268,9 @@ export function marketingComboChat(d: ComboChatDeps) {
     if (p.kind === "concept") {
       combo.concept = { id: p.concept, headline: p.headline,
         idea: p.idea, said, by, at };
-    } else if (!marketingFiledFor(combo.changes, d.answers?.())) {
-      const answers = d.answers?.();
+    } else if (!marketingFiledFor(combo.changes, d.answers?.(),
+      (c) => c.change === p.change)) {
+      const answers = marketingUnfiled(combo.changes, d.answers?.());
       combo.changes.push({ half: p.half, matter: p.matter,
         change: p.change, said, by, at,
         ...(answers?.length ? { answers } : {}) });

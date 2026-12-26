@@ -95,6 +95,8 @@ function world() {
       .at(-1)!.text),
     start: async () => ({ ok: true }),
     upload: async () => ({ ok: true }),
+    // as the record says which messages it holds a reply to
+    answered: async () => [...stored].flatMap((k) => k.split("+")),
     stored: async (_c, _s, got) => {
       if (w.dieAtMark) {
         w.dieAtMark = false;

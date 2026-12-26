@@ -146,7 +146,7 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
     (x) => x.jobNumber === job);
   if (!rounds.ok) return rounds;
   const had = marketingFiledFor(rounds.records.map((x) => x.record),
-    answers);
+    answers, (r) => r.request === request);
   if (had) return marketingOk({ round: had.round });
   const no = await marketingAdjustmentRefusal(env.store, client, job,
     allowed);

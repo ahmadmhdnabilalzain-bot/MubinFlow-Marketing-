@@ -6,7 +6,7 @@
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
 import {
-  marketingAnsweringTurns, marketingFiledFor, marketingRepliedWith,
+  marketingAnsweringTurns, marketingRepliedWith,
 }
   from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
@@ -147,8 +147,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     // a round these words filed already does not refuse their own reply
     const filed = await store.list(client, "job-adjustment",
       (x) => x.jobNumber === job);
-    const mine = filed.ok && marketingFiledFor(filed.records.map((x) =>
-      x.record), d.answers?.());
+    const mine = filed.ok && filed.records.some((x) => x.record.answers
+      ?.some((a) => d.answers?.()?.includes(a)));
     const no = mine ? null : await marketingAdjustmentRefusal(store,
       client, job, d.rounds);
     if (no && no.code !== "rounds-used") {

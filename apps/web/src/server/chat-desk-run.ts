@@ -62,10 +62,31 @@ async function claim(d: DeskDeps, client: string, service: string) {
   return mine;
 }
 
+const flat = (s: string) => s.replace(/\s+/g, " ").trim();
+
+/** The record holds the message: its words, and its files handed over. */
+function recorded(m: Msg, after: DeskTurn[]) {
+  const said = flat(after.filter((x) => x.from === "client")
+    .map((x) => x.text).join(" "));
+  return said.includes(flat(m.text)) && (m.files ?? [])
+    .every((f) => said.includes(`uploaded ${f.name}`))
+    && after.some((x) => x.from === "client");
+}
+
+/** What the agent is told when it is given a message put aside. */
+function retryNote(mine: Msg[], after: DeskTurn[]) {
+  const since = after.filter((x) => x.from === "agent"
+    && !marketingIsHeldLine(x.text)).map((x) => x.text).join(" | ");
+  return `--- an earlier message, not yet answered ---\nAnswer this one `
+    + `now: ${mine.map((m) => m.text || m.files?.map((f) => f.name)
+      .join(", ")).join(" | ")}\nIt came before what has been answered `
+    + `since: ${since || "nothing"}`;
+}
+
 /** What the agent still owes for these messages, then does it. */
 async function perform(d: DeskDeps, client: string, service: string,
-  mine: Msg[], step: (s: Step) => void,
-  wanted: Wanted): Promise<DeskSaid> {
+  mine: Msg[], step: (s: Step) => void, wanted: Wanted,
+  turn: Turn): Promise<DeskSaid> {
   const first = mine[0]!;
   // what the record says the client has is not answered again
   const had = new Set(await d.engine.answered?.(client, service));
@@ -73,26 +94,27 @@ async function perform(d: DeskDeps, client: string, service: string,
     return { ok: true };
   }
   const turns = await d.engine.turns(client, service);
+  turn.before = turns.length;
+  if (mine.some((m) => m.parked)) {
+    turn.retry = retryNote(mine, turns.slice(first.base));
+  }
   if (first.kind === "start") {
     return turns.length > 0 ? { ok: true }
       : d.engine.start(client, service, first.order ?? "", step,
         wanted);
   }
   const after = turns.slice(first.base);
-  const heard = after.findIndex((x) => x.from === "client");
-  if (heard >= 0 && (first.unanswered || !answered(after.slice(heard)))) {
-    // what the record does not yet hold is said; else the turn is redone
-    const words = mine.filter((m) => !m.unanswered && !after.some((x) =>
-      x.from === "client" && x.text.includes(m.text)))
-      .map((m) => m.text).join(" ");
-    return words ? d.engine.reply(client, service, words, step,
-      first.by ?? "", wanted)
-      // later words may follow these in the record: say which are meant
-      : d.engine.resume(client, service, step, first.by ?? "", wanted,
-        mine.map((m) => m.text).join(" "));
+  // these messages' own words and files, not any later client turn
+  const missing = mine.filter((m) => !recorded(m, after));
+  if (missing.length === 0) {
+    const from = after.findIndex((x) => x.from === "client");
+    if (!first.unanswered && answered(after.slice(from))) {
+      return { ok: true };
+    }
+    return d.engine.resume(client, service, step, first.by ?? "", wanted,
+      mine.map((m) => m.text).join(" "));
   }
-  if (heard >= 0) return { ok: true };
-  const text = mine.map((m) => m.text).filter(Boolean).join(" ");
+  const text = missing.map((m) => m.text).filter(Boolean).join(" ");
   return first.kind === "upload"
     ? d.engine.upload(client, service, text, first.files ?? [], step,
       wanted)
@@ -109,12 +131,30 @@ const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
     m.state === "aside" ? { ...m, settled: true }
       : ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
 
+/** Each message is on the record and, where it was owed, answered by
+ * this try or marked answered there. */
+async function stands(d: DeskDeps, client: string, service: string,
+  mine: Msg[], turn: Turn) {
+  const had = new Set(await d.engine.answered?.(client, service));
+  const turns = await d.engine.turns(client, service);
+  const fresh = turns.slice(turn.before ?? 0)
+    .some((x) => x.from === "agent" && !marketingIsHeldLine(x.text));
+  return mine.every((m) => m.kind === "start"
+    || had.has(`${talkKey(client, service)}/${m.id}`)
+    || (recorded(m, turns.slice(m.base)) && (!m.unanswered || fresh)));
+}
+
 /** Writes how the turn went, unless another worker now holds it. A turn
  * that answered only some of `mine` leaves the rest unanswered. */
 async function finish(d: DeskDeps, client: string, service: string,
   mine: Msg[], said: DeskSaid, turn: Turn = {}) {
   const made = (m: Msg) => !said.ok || !turn.answered || turn.answered
     .includes(`${talkKey(client, service)}/${m.id}`);
+  if (said.ok && !await stands(d, client, service, mine.filter(made),
+    turn)) {
+    said = { ok: false, code: "unavailable",
+      message: "the message is not on record and answered" };
+  }
   const ids = new Set(mine.filter(made).map((m) => m.id));
   // the reply is on record for the client: only now is it marked sent
   if (said.ok) {
@@ -183,7 +223,8 @@ async function requeue(d: DeskDeps, client: string, service: string,
   const after = (await d.engine.turns(client, service))
     .slice(mine[0]!.base);
   const heard = after.findIndex((x) => x.from === "client");
-  if (heard >= 0 && answered(after.slice(heard))) {
+  if (mine.every((m) => recorded(m, after))
+    && answered(after.slice(heard))) {
     return finish(d, client, service, mine, { ok: true });
   }
   // words the record already holds stay taken: they are only resumed
@@ -198,7 +239,9 @@ async function requeue(d: DeskDeps, client: string, service: string,
 }
 
 /** What a try says of itself: the messages it made its reply for. */
-type Turn = { messages?: string[]; answered?: string[] };
+type Turn = { messages?: string[]; answered?: string[];
+  /** Turns the record held as this try began. */
+  before?: number; retry?: string };
 
 /** One try of the turn, which the desk may stop while it runs. */
 function attempt(d: DeskDeps, client: string, service: string,
@@ -231,7 +274,7 @@ function attempt(d: DeskDeps, client: string, service: string,
   turn.messages = messages;
   const done = inTurn(Object.assign(turn, { signal: ctl.signal, beat,
     texts: mine.map((m) => m.text), message: messages.at(-1)! }), () =>
-    perform(d, client, service, mine, step, () => live)).catch(
+    perform(d, client, service, mine, step, () => live, turn)).catch(
     (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
       message: e instanceof Error ? e.message : String(e) }));
   return Promise.race([done, stopped]);

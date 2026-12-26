@@ -21,6 +21,8 @@ export function turnAnswers() {
   const turn = turns.getStore();
   return turn?.answered ?? turn?.messages;
 }
+/** What a try of a message put aside says of it, to the agent. */
+export const turnRetry = () => turns.getStore()?.retry;
 /** Says which of the turn's messages the reply was made for. */
 export function turnAnswered(ids) {
   const turn = turns.getStore();

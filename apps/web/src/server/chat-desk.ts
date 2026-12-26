@@ -148,7 +148,10 @@ async function tick(d: DeskDeps, mine: Map<string, Held>,
     // nothing runs while a failed turn waits its time: nothing to say
     const waits = t.lease === null
       && (t.fails > 0 || open.every((m) => m.parked));
-    if (!waits && now - last >= WORD_AFTER_MS) {
+    // a retry of a message put aside says nothing again
+    const again = open.some((m) => m.state === "taken")
+      && open.every((m) => m.state !== "taken" || m.parked);
+    if (!waits && !again && now - last >= WORD_AFTER_MS) {
       next = addLine(next ?? t, now, "still-working", t.run?.step);
     }
     return next;

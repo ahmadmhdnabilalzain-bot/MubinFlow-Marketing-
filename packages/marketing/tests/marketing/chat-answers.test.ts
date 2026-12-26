@@ -9,6 +9,8 @@ import {
 import {
   marketingComboChat, type ComboAgentTurn, type ComboRecord,
 } from "../../src/marketing/services/combo-chat";
+import { marketingFiledFor, marketingUnfiled }
+  from "../../src/marketing/services/chat-once";
 import { marketingEditorSchema } from "../../../site-editor/src/schema";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 
@@ -243,5 +245,19 @@ describe("a round filed before the chat save failed", () => {
     expect(again.ok).toBe(true);
     const filed = await w.store.list(C, "concept-adjustment");
     expect(filed.ok && filed.records.length).toBe(1);
+  });
+
+  it("goes by each message's id, not by the turn's set", () => {
+    const filed = [{ answers: ["website/m2"], request: "larger" }];
+    const find = (ids: string[], request: string) => marketingFiledFor(
+      filed, ids, (r) => r.request === request);
+    // the yes comes again with new words beside it: not filed again
+    expect(find(["website/m2", "website/m3"], "larger")).toBe(filed[0]);
+    expect(find(["website/m2"], "anything")).toBe(filed[0]);
+    // another request in the new words is filed
+    expect(find(["website/m2", "website/m3"], "blue")).toBeUndefined();
+    expect(find(["website/m3"], "larger")).toBeUndefined();
+    expect(marketingUnfiled(filed, ["website/m2", "website/m3"]))
+      .toEqual(["website/m3"]);
   });
 });

@@ -36,11 +36,19 @@ export function marketingStoredOnce<S extends { turns: Turn[] }>(st: S,
     i < from || !t.answers || !had.has(key(t.answers))) };
 }
 
-/** The record already filed on the yes of these messages, if one was: a
- * turn run again finds it and files nothing twice. */
-export const marketingFiledFor = <R extends { answers?:
-  string[] | undefined }>(records: readonly R[],
-  ids: readonly string[] | undefined) => {
-  const want = key(ids);
-  return want ? records.find((r) => key(r.answers) === want) : undefined;
-};
+type Filed = { answers?: string[] | undefined };
+
+/** The record already filed for these words, by each message's own id:
+ * all of them filed it, or one did and asks the same thing again. */
+export function marketingFiledFor<R extends Filed>(records: readonly R[],
+  ids: readonly string[] | undefined, same: (r: R) => boolean) {
+  const hit = records.filter((r) => r.answers?.some((a) =>
+    ids?.includes(a)));
+  const all = ids?.every((id) => hit.some((r) => r.answers!.includes(id)));
+  return all && hit.length > 0 ? hit.at(-1) : hit.find(same);
+}
+
+/** The messages among `ids` that have filed nothing yet. */
+export const marketingUnfiled = (records: readonly Filed[],
+  ids: string[] | undefined) => ids?.filter((id) =>
+  !records.some((r) => r.answers?.includes(id)));
