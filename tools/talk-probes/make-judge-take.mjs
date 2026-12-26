@@ -44,7 +44,9 @@ function stand(mode, seen) {
     have: () => had('I have it.'), ack: () => had('I have it.') });
 }
 
-export async function walk(mode) {
+/** `releases`: how often the one release is read; `runs`: how many runs
+ * start at once after it. */
+export async function walk(mode, { releases = 1, runs = 1 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'make-take-'));
   const seen = { takes: [], judged: [], told: 0 };
   const what = job({ kind: 'picture', madeBy: 'web-developer',
@@ -70,7 +72,10 @@ export async function walk(mode) {
   const first = await run();
   const before = { takes: seen.takes.length, rows: rows() };
   // the release road of a job folder
-  releaseHeld(dir, 'Make it again.', 'person', 'job-1/made');
-  const second = await run();
+  for (let n = 0; n < releases; n += 1) {
+    releaseHeld(dir, 'Make it again.', 'person', 'job-1/made');
+  }
+  const [second] = await Promise.all(Array.from({ length: runs }, run));
+  await run();
   return { ...seen, first, second, before, rows: rows() };
 }

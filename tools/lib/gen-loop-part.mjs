@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import path from 'node:path';
 import v8 from 'node:v8';
+import { locked } from './gen-loop-lock.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 import { waitingAt } from './waiting-work.mjs';
@@ -57,6 +58,7 @@ export function partOf(job, folder) {
     save: (part) => keepJson(file, part), waiting,
     kept: path.join(dir, 'talks', `rules-${name}-${tag(job.task)}`),
     // a job's folder is named by its number
+    lock: file.replace(/\.json$/, '.lock'),
     rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
     finished: (of) => finished(kept, of),
     done: (talks, { content, ...made } = {}) => {
@@ -65,4 +67,13 @@ export function partOf(job, folder) {
           : { made: v8.serialize(content).toString('base64') }) });
       waiting.drop();
     } };
+}
+
+/** `run()`, alone once a release is on the job's talk: two runs at once
+ * buy the one take it gives, never two. Casting candidates, which ask
+ * the same words on purpose, are not held up. */
+export function alone(part, run) {
+  const released = part?.had?.record.talks
+    ?.some((t) => t.turns.some((x) => x.released));
+  return released ? locked(part.lock, run) : run();
 }

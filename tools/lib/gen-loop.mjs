@@ -26,7 +26,7 @@ import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
-import { partOf, rowsFor } from "./gen-loop-part.mjs";
+import { alone, partOf, rowsFor } from "./gen-loop-part.mjs";
 import { worded } from "./talks.mjs";
 import { unsettled } from './talk-state.mjs';
 import { earlierMade } from './made-talk.mjs';
@@ -248,7 +248,10 @@ async function finalStep(ctx, adjusted, media) {
  * restore?(x) } (what a port gets back when a talk is taken up). Returns
  * { content, record }; `content` is null while the review is held
  * (the draft is then in `draft`, never final). */
-export async function generate(job, ports) {
+export const generate = (job, ports) => alone(ports.part
+  ?? partOf(job, ports.folder), () => generateOnce(job, ports));
+
+async function generateOnce(job, ports) {
   const cfg = ports.config ?? loopConfig();
   const models = loopModels(cfg);
   const { media } = kindInfo(cfg, job.kind);

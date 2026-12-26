@@ -30,3 +30,13 @@ test('the same take over again is not acted: held with its row',
     assert.notEqual(got.second, 'delivered');
     assert.deepEqual(held(got), [['account-manager', 'job-1/made']]);
   });
+
+test('the same release read twice buys one take', async () => {
+  const got = await walk('old', { releases: 2 });
+  assert.equal(got.takes.length, 3);
+});
+
+test('two runs at once after a release buy one take', async () => {
+  const got = await walk('old', { runs: 2 });
+  assert.equal(got.takes.length, 3);
+});
