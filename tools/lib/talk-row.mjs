@@ -1,8 +1,10 @@
 // The one door a held talk files its row through (LEDGER 5dp): exactly one
 // row a talk, naming it and who owes the answer, gone once it closes. A
-// talk filed in no job tells nobody, which is refused aloud.
+// talk no road has placed goes on the team's own list (the jobs folder's
+// held.json), so somebody is told even where the call is then refused.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { changeRows, openRows } from './held-rows.mjs';
 import { NO_JOB, jobName } from './job-name.mjs';
 import { homeOf } from './talk-home.mjs';
@@ -12,6 +14,10 @@ import { waits } from './talk-state.mjs';
 import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
 const INSIDE = new Set(['docs', 'talks', 'arabic-talk', 'people']);
+const REPO = fileURLToPath(new URL('../..', import.meta.url));
+
+const teamList = () => ({ order: NO_JOB,
+  dir: process.env.MF_JOBS_ROOT ?? path.join(REPO, 'jobs') });
 
 /** The job of a talk's home: { dir, order }. The folder holding the order,
  * else the job folder itself, whose rows go to held.json. */
@@ -82,18 +88,24 @@ const carries = (row, given) => Object.entries(given)
 
 /** `nextRun`: the road's maker makes again in its normal next run, so a
  * ruled talk that only waits for that run files no row (LEDGER 5ef). Once
- * the run has not answered (tries used) it is held and has its row. */
-export function talkRow(talk, { nextRun = false } = {}) {
+ * the run has not answered (tries used) it is held and has its row.
+ * A talk with no home is filed on the team's list and then refused;
+ * `filedIsTold`: the engine's own call, which goes on once it is. */
+export function talkRow(talk, { nextRun = false, filedIsTold = false } = {}) {
   if (nextRun && waits(talk) && !held(talk)) {
     rowClosed(talk);
     return;
   }
-  const home = homeOf(talk);
-  if (!home || home.nowhere) {
-    throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
-      + 'in no job, so its road must name one (talk-home atHome)');
-  }
-  const at = rowsAt(home);
+  const found = homeOf(talk);
+  const placed = found && !found.nowhere;
+  fileRow(talk, placed ? found : {}, placed ? rowsAt(found) : teamList());
+  if (placed || (filedIsTold && !found)) return;
+  throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
+    + 'in no job, so its road must name one (talk-home atHome)');
+}
+
+/** The one row of `talk` at `at`, written where it says something new. */
+function fileRow(talk, home, at) {
   const matter = matterOf(home, talk);
   const mine = ours(talk, matter);
   const [had, ...more] = rowsHad(at, mine);

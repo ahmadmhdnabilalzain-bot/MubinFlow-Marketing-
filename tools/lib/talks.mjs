@@ -320,6 +320,6 @@ export async function settle(talks, spec,
 function told(t, { nextRun }) {
   if (!unsettled(t)) return rowClosed(t);
   if (t.ruler === undefined && !silentHeld(t)) return false;
-  talkRow(t, { nextRun });
+  talkRow(t, { nextRun, filedIsTold: true });
   return Boolean(homeOf(t)?.on);
 }

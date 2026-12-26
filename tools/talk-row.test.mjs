@@ -104,6 +104,7 @@ test('any other folder with no order: job unknown, held by the folder',
   });
 
 test('a talk filed nowhere is refused aloud, never silently', async () => {
+  process.env.MF_JOBS_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'team-'));
   const talks = [];
   const held = await settle(talks, spec('direction', async () => {},
     async () => LATER));
