@@ -8,17 +8,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { sawHeld } from './paid-held.mjs';
+import { sawHeld, TALK_ASKS } from './paid-held.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 
 const own = new AsyncLocalStorage();
+/** What was bought while one answer was asked for, to be refused. */
+const bought = new AsyncLocalStorage();
 const pieces = new AsyncLocalStorage();
 /** Pieces that are still running, by name. */
 const live = new Map();
 /** A talk's own asks are not work: always asked anew. */
 const TALK = /talk|confirm|ruling|\brule\b|\bhave\b|\bsame\b|\back\b/;
 
-const fresh = () => ({ seen: new Map(), groups: new Map(), last: null });
+const fresh = () => ({ seen: new Map(), groups: new Map() });
 let whole = null;
 
 const write = (file, answer) => {
@@ -91,13 +93,29 @@ export async function piece(name, fn) {
   }
 }
 
-/** The last answer was refused by its reader: never kept. */
-export function refused() {
+/** Runs `fn`; every answer it buys or reads back is noted in `files`. */
+export const asking = (files, fn) => bought.run(files, fn);
+
+/** Those answers were refused by their reader: never kept. */
+export function refused(files) {
   const s = own.getStore() ?? whole;
-  if (!s?.last) return;
-  for (const group of s.groups.values()) group.due.delete(s.last);
-  fs.rmSync(s.last, { force: true });
+  if (!s) return;
+  for (const file of files) {
+    for (const group of s.groups.values()) group.due.delete(file);
+    fs.rmSync(file, { force: true });
+  }
 }
+
+/** The caller's own words, not the guides sent with them. */
+const wordsOf = (request) => String(request.task ?? '');
+
+/** A talk's own ask is not work. */
+const talk = (request, step, named) => {
+  if (TALK.test(`${request.step ?? ''} ${step ?? ''} ${
+    named?.startsWith('talk') ? named : ''}`)) return true;
+  const words = wordsOf(request);
+  return TALK_ASKS.some((opening) => words.includes(opening));
+};
 
 const folderOf = (c) => c.dir
   ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
@@ -108,8 +126,7 @@ async function once(request, pay, { good, free }) {
   const c = usageContext();
   const dir = folderOf(c);
   const named = pieces.getStore();
-  if (!dir || TALK.test(`${request.step ?? ''} ${c.step ?? ''} ${
-    named?.startsWith('talk') ? named : ''}`)) return pay();
+  if (!dir || talk(request, c.step, named)) return pay();
   const s = current();
   const group = groupOf(s, named ?? `${c.step}|${c.role}`);
   const print = printOf(request, { job: c.job, step: c.step, role: c.role,
@@ -118,7 +135,7 @@ async function once(request, pay, { good, free }) {
   const n = (s.seen.get(print) ?? 0) + 1;
   s.seen.set(print, n);
   const file = path.join(dir, 'answers', `${print}-${n}.json`);
-  s.last = file;
+  bought.getStore()?.push(file);
   group.of.add(file);
   if (fs.existsSync(file)) return free(read(file));
   const got = await pay();
@@ -126,9 +143,21 @@ async function once(request, pay, { good, free }) {
   return got;
 }
 
-/** The model door's call: `request` is all that is sent. */
-export const answered = (request, pay) => once(request, pay, {
-  good: (got) => !got.is_error && Boolean(String(got.result ?? '').trim()),
+const parses = (text) => {
+  try {
+    return Boolean(JSON.parse(/\{[\s\S]*\}|\[[\s\S]*\]/.exec(text)[0]));
+  } catch { return false; }
+};
+
+/** Words that can be read: some, and JSON where JSON was asked. */
+const readable = (request, text) => Boolean(text.trim())
+  && (!/\bJSON\b/.test(wordsOf(request)) || parses(text));
+
+/** The model door's call: `request` is all that is sent; `right(got)` says
+ * the model asked for answered. */
+export const answered = (request, pay, right) => once(request, pay, {
+  good: (got) => !got.is_error && right(got)
+    && readable(request, String(got.result ?? '')),
   free: (got) => ({ ...got, total_cost_usd: 0, usage: {} }),
 });
 

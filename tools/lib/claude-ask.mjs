@@ -179,9 +179,11 @@ ${acted}`,
     const content = contentOf(passages(k), files,
       notesRoot);
     // the request is whole here: an accepted answer to it is not rebought
-    const j = await answered({ model, system: full, content, channel, work,
+    const j = await answered({ model, task, system: full, content, channel,
+      work,
       step }, () => leadCache([k.prefix, full], model, (started) =>
-      run(model, full, content, started)));
+      run(model, full, content, started)),
+    (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);

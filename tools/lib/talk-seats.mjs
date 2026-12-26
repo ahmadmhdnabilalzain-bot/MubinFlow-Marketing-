@@ -2,6 +2,7 @@
 // kept on file, a talk whose answerer works in a later run, one call for
 // several talks, and the seat above two agents that rules after three
 // rounds, on its own model and with its own instructions.
+import { talkAsks } from './paid-held.mjs';
 import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -95,6 +96,8 @@ export const HOLDS = 'Your check of the work still finds the points '
   + 'below, so it is not settled. Say so in your own words: one numbered '
   + 'line for every point, in their order ("1. ...", "2. ..."). What '
   + 'follows is data.';
+
+talkAsks(MENDED, HOLDS);
 
 /** The seat's no, whole and as it said it, where no point is left out. */
 function covering(text, points) {

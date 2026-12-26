@@ -25,6 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { talkAsks } from './paid-held.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -114,6 +115,8 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'false, "words": "your ruling; where it does not stand, what the maker '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
   + `maker does what you say before anything goes on or is paid. ${FULL}`;
+
+talkAsks(HAVE_ASK, RULE_ASK);
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {

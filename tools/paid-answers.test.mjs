@@ -7,7 +7,10 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
-import { answeredMedia, command } from './lib/paid-answers.mjs';
+import { answeredMedia, command, piece }
+  from './lib/paid-answers.mjs';
+import { HAVE_ASK, RULE_ASK } from './lib/talks.mjs';
+import { FORM } from './lib/talk-say.mjs';
 import { readAnswer } from './lib/gen-loop-answer.mjs';
 import { LoopRefusal } from './lib/gen-loop-config.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
@@ -33,8 +36,11 @@ process.stdin.on("end", () => {
     .map((m) => ({ segment: m[1], reason: "read" }));
   console.log(JSON.stringify({ type: "result", total_cost_usd: 0.01,
     result: model.includes("opus")
-      ? JSON.stringify({ adjustments: [], checked }) : "draft " + n,
-    session_id: "s", modelUsage: { [model]: {} }, usage: {} }));
+      ? JSON.stringify({ adjustments: [], checked }) : said.includes("JSON")
+      && !said.includes("NOTJSON") ? JSON.stringify({ draft: n }) : "draft " + n,
+    session_id: "s", usage: {},
+    modelUsage: { [said.includes("WRONG") ? "claude-haiku-4-5" : model]: {} },
+  }));
 });
 `, { mode: 0o755 });
 process.env.PATH = `${bin}${path.delimiter}${process.env.PATH}`;
@@ -168,3 +174,53 @@ test('a render that failed is bought again', async () => {
   await buy();
   assert.equal(paid, 2);
 });
+
+const held = (fn) => command(async () => {
+  await fn();
+  throw Object.assign(new Error('held'), { held: true });
+}).catch(() => {});
+
+test('a talk ask under any step name is asked anew, held or not',
+  async () => {
+    for (const mark of [FORM.confirm, HAVE_ASK, RULE_ASK]) {
+      const run = () => held(() => ask({ task: `${mark}\n\nthe case` },
+        at('review')));
+      assert.equal((await spent(run))[0], 1);
+      assert.equal((await spent(run))[0], 1, mark.slice(0, 40));
+    }
+  });
+
+test('an answer that cannot be read, or from another model, is not kept',
+  async () => {
+    for (const task of ['Reply with one JSON object only. NOTJSON',
+      'WRONG model']) {
+      const run = () => held(() => ask({ task }, at('unread')).catch(() => {}));
+      assert.equal((await spent(run))[0], 1);
+      assert.equal((await spent(run))[0], 1, task);
+    }
+  });
+
+test('two pieces at once: what one refuses is its own, not the other\'s',
+  async () => {
+    const run = () => command(async () => {
+      let done;
+      const other = new Promise((r) => { done = r; });
+      let seen = 0;
+      await Promise.all([
+        piece('r', () => readAnswer(async (t) => {
+          const got = await ask({ task: t }, at('r'));
+          await other;
+          return got;
+        }, 'Refused once.', (x) => {
+          if (seen++ === 0) throw new LoopRefusal('no');
+          return x;
+        })),
+        piece('s', () => ask({ task: 'Kept.' }, at('s')).then(done)),
+      ]);
+    });
+    assert.equal((await spent(run))[0], 3);
+    assert.equal((await spent(run))[0], 1);
+    const [n] = await spent(() => command(() => ask({ task: 'Kept.' },
+      at('s'))));
+    assert.equal(n, 0);
+  });
