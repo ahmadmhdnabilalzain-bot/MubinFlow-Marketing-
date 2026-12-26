@@ -7,22 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileHeld, fileHeldIn } from './held-file.mjs';
 import { openRows } from './held-rows.mjs';
-import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
-import { refusedWhy, silentDays, WAY_OUT, whyRefused }
-  from './lift-words.mjs';
+import { refusedWhy, WAY_OUT, whyRefused } from './lift-words.mjs';
 
-export { refusedWhy, silentDays, WAY_OUT, whyRefused };
-
-function tellDaily(file, talk) {
-  const days = silentDays(talk);
-  if (!days) return;
-  const order = readOrderFile(file);
-  const row = (order.approvals ?? []).find((r) => r.kind === 'held'
-    && r.matter === talk.id);
-  if (!row || (row.handUp ?? 0) >= days) return;
-  row.handUp = days;
-  writeOrderFile(file, order);
-}
+export { refusedWhy, WAY_OUT, whyRefused };
 
 /** True where a confirmed ruling would lift a refusal here: it does not.
  * The row goes to the order `file`, or to the job folder `dir` of job
@@ -43,7 +30,6 @@ export function keptRefused(talk, { file, dir, job } = {},
     .some((r) => r.matter === talk.id && r.why.includes(WAY_OUT));
   if (file) {
     if (!told) fileHeld(file, row);
-    tellDaily(file, talk);
   } else if (dir && job && !told) fileHeldIn(dir, row);
   return true;
 }
