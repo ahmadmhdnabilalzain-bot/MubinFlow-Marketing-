@@ -82,5 +82,21 @@
   {"name": "a capital letter",
     "before": "Sale today.",
     "after": "SALE today.",
-    "changed": true}
+    "changed": true},
+  {"name": "a direction embedding mark",
+    "before": "The price is AED 5.",
+    "after": "The pri\u202bce\u202c is AED 5.",
+    "changed": false},
+  {"name": "a direction override mark",
+    "before": "The price is AED 5.",
+    "after": "The price is A\u202eED\u202c 5.",
+    "changed": false},
+  {"name": "an invisible maths mark",
+    "before": "The price is AED 5.",
+    "after": "The pri\u2062ce is AED 5.",
+    "changed": false},
+  {"name": "a deprecated format mark",
+    "before": "The price is AED 5.",
+    "after": "The pri\u206ace is AED 5.",
+    "changed": false}
 ]
