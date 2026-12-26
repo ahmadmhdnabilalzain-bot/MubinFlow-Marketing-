@@ -84,3 +84,17 @@ test('releasing a row of the list opens the talk on its file', async () => {
   assert.ok(!held(readKept(file, {}).talks[0]), 'the talk is still held');
   assert.deepEqual(list(), []);
 });
+
+test('the command the row prints opens the talk and takes the row away',
+  () => {
+    const file = path.join(root, 'pair-2.json');
+    fs.writeFileSync(file, JSON.stringify({ talks: [quiet()] }));
+    run(FILE_AT, file);
+    const [, matter] = /node tools\/team-release\.mjs "([^"]+)" --words/
+      .exec(list()[0].why);
+    execFileSync(process.execPath, ['tools/team-release.mjs', matter,
+      '--words', 'Ask again.', '--by', 'account-manager'],
+    { env: process.env });
+    assert.ok(!held(readKept(file, {}).talks[0]), 'the talk is still held');
+    assert.deepEqual(list(), []);
+  });

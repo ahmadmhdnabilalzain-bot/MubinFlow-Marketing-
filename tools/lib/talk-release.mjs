@@ -7,10 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
-import { changeRows, heldDirs, openRows } from './held-rows.mjs';
+import { changeRows, heldDirs, openRows, teamRoot }
+  from './held-rows.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
+import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
@@ -81,6 +83,21 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
     }
   });
   return done;
+}
+
+/** The release of a row of the list of all jobs; false where none is. */
+export function releaseTeamRow(matter, words, by) {
+  const file = path.join(teamRoot(), 'held.json');
+  return withFile(file, () => {
+    const rows = heldList(file) ?? [];
+    const mine = rows.filter((r) => r.matter === matter);
+    if (!mine.length) return false;
+    for (const { talkFile } of mine) {
+      if (talkFile) releaseFile(talkFile, words, by, matter);
+    }
+    writeList(file, rows.filter((r) => r.matter !== matter));
+    return true;
+  });
 }
 
 /** The talk files of `dir` a bare row of `matter` speaks for. */

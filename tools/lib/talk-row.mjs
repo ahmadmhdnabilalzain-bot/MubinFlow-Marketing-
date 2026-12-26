@@ -104,7 +104,8 @@ function keepRow(file, talk, talkFile) {
   // no order to name: the sweep reads this list and raises the alarm
   const row = { ...heldRow({ order: 'none', matter: talk.id, talk: talk.id,
     seat: waitsFor(talk), at: new Date().toISOString(),
-    why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}` }),
+    why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}. To release `
+      + `it: node tools/team-release.mjs "${talk.id}" --words "<answer>"` }),
   order: null, ...(talkFile && { talkFile: path.resolve(talkFile) }) };
   writeList(file, [...rows, row]);
 }
