@@ -51,7 +51,7 @@ for (const step of ['website-visuals', 'website-build']) {
       }),
       read: () => ({ body: { landingConcepts: [concept] } }),
       premake: openGate(), wordmark:
-        'docs/briefs/site-v3-client/brand/mubinflow-wordmark-ink.svg',
+        'org/brand/marks/mubinflow-wordmark-ink.svg',
       image: async () => ({ png: Buffer.from('x'), costUsd: 0 }) });
     const order = { records: [{ artifact: 'website-concept',
       files: ['c.json'] }], picks: [{ concept: 'c1' }], spend: null };

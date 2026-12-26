@@ -29,7 +29,7 @@ describe("the never-list ids", () => {
 });
 
 const palette = readFileSync(join(__dirname,
-  "../../../docs/briefs/site-v3-client/palette.css"), "utf8");
+  "../../../org/brand/palette.css"), "utf8");
 const CLEAN = `<style>:root{--c:oklch(0.194 0.016 256.8)}
   .hero{color:var(--c);background:oklch(0.972 0.003 247.9);
   grid-template-columns:2fr 1fr}</style>

@@ -37,7 +37,7 @@ const JOB = /^[A-Za-z0-9-]{1,40}$/;
 const HEX6 = /^#[0-9a-f]{6}$/i;
 const ATLAS = /^(atlas|env)[a-z-]*\.jpg$/;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const BRAND = path.resolve(HERE, "../../../docs/briefs/site-v3-client");
+const BRAND = path.resolve(HERE, "../../../org/brand");
 const DEMO = path.resolve(HERE, "../../site-shaders/demo");
 const NOTE = "<!-- the client's own piece, made for their site; "
   + "not for resale or reuse by anyone else -->";
@@ -168,7 +168,7 @@ Promise<MarketingOrderReply | null> {
     body: await readFile(path.join(BRAND, "palette.css")) };
   if (asset === "wordmark") return { status: 200, type: "image/svg+xml",
     body: await readFile(path.join(BRAND,
-      "brand/mubinflow-wordmark-ink.svg")) };
+      "marks/mubinflow-wordmark-ink.svg")) };
   if (atlas !== null) {
     if (!ATLAS.test(atlas)) throw new Bad(`not found: ${atlas}`);
     return { status: 200, type: "image/jpeg",

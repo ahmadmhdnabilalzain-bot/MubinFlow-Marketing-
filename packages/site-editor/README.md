@@ -24,7 +24,7 @@ section (headline, lead, layout, dark or light).
   page builder) with the settings and shows and copies the result.
 - Settings from outside pass `marketingEditorNormalise`: unknown keys
   and wrong types throw, numbers are clamped.
-- The panel uses the palette in `docs/briefs/site-v3-client` and the
+- The panel uses the palette in `org/brand` and the
   wordmark beside it, read at serve time. It works at 390 and 1440
   wide, by keyboard, with 44 px targets, in English and Arabic.
 

@@ -6,7 +6,6 @@ import { fullName, SETS } from './social-own-products.mjs';
 import { languagesOf } from './social-languages.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const SITE = 'docs/briefs/site-v3-client';
 
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 
@@ -20,8 +19,8 @@ export function arabicLabel() {
 }
 
 export const ownWordmark = () => ({
-  onDark: read(`${SITE}/brand/mubinflow-wordmark-paper.svg`),
-  onLight: read(`${SITE}/brand/mubinflow-wordmark-ink.svg`) });
+  onDark: read(`org/brand/marks/mubinflow-wordmark-paper.svg`),
+  onLight: read(`org/brand/marks/mubinflow-wordmark-ink.svg`) });
 
 /** The filed screens for the order's languages: every one for English;
  * with Arabic, only those with an Arabic twin and a gated label, because

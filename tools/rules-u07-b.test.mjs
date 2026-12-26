@@ -48,13 +48,13 @@ export function handoverProblems(files) {
   return out;
 }
 
-const handover = () => tracked(HAND)
+const handover = () => [...tracked(HAND), ...tracked('org/brand')]
   .filter((f) => /\.(css|md|js|json)$/.test(f))
   .map((p) => ({ path: p, text: read(p) }));
 
 test('4ek: the client-zero hand-over fixes brand and facts only', () => {
   assert.deepEqual(handoverProblems(handover()), []);
-  const brand = tracked(`${HAND}/brand`);
+  const brand = tracked('org/brand/marks');
   assert.ok(brand.length >= 3);
   assert.ok(brand.every((f) => /\.(svg|png)$/.test(f)));
 });

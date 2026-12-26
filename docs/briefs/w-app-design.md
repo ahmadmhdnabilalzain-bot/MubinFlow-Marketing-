@@ -87,8 +87,8 @@ stands beside the reference screens and is at or above them on all
 
 ## Brand and flow (correction, lead, same day)
 - Logo and palette are fixed (LEDGER 4if, 4ej): the wordmark and icon
-  in `docs/briefs/site-v3-client/brand/` and the colours in
-  `docs/briefs/site-v3-client/palette.css`. No other colour; a state
+  in `org/brand/marks/` and the colours in
+  `org/brand/palette.css`. No other colour; a state
   colour is a tint or shade of a palette colour. The teal "M" badge
   goes. A test fails on a colour outside the palette or a header
   without the wordmark file.

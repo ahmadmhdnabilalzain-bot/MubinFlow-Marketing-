@@ -8,7 +8,8 @@ owner's (LEDGER 4if to 4is), written here in plain words.
 ## The brand
 - MubinFlow is a family of business systems, one for each UAE
   sector. It started as one CRM and ERP app.
-- Logo and palette are fixed: `brand/` and `palette.css`. Layout,
+- Logo and palette are fixed: `org/brand/marks/` and
+  `org/brand/palette.css`. Layout,
   type, imagery, motion and how the palette is used are yours to
   choose; a missing state colour is a tint or shade of a palette
   colour.

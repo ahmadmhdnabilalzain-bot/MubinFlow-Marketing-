@@ -62,7 +62,7 @@ describe("Arabic wordmark", () => {
 // one). The same two files are the client's hand-over brand files.
 const BRAND = join(import.meta.dirname, "../../../site-v2/public/brand");
 const HAND = join(import.meta.dirname,
-  "../../../docs/briefs/site-v3-client/brand");
+  "../../../org/brand/marks");
 const APP_INK = "#10151c", APP_PAPER = "#f4f6f8";
 
 /** Every colour an SVG text names, lower case. */

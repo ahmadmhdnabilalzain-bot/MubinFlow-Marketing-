@@ -1,5 +1,5 @@
 // Cover picture: the clip's own loudness envelope, drawn as mirrored
-// bars in the MubinFlow palette (docs/briefs/site-v3-client/
+// bars in the MubinFlow palette (org/brand/
 // palette.css). No text, so the file is small and the same in any
 // language. PNG is written by hand (zlib + crc).
 import { crc32, deflateSync } from "node:zlib";

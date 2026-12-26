@@ -55,7 +55,7 @@ these components. The owner wants no provider better than us (4ng).
    beside the three closest references by eye and write
    `lab/w-ui-floor/plan.md`: what they do that ours does not.
 3. Rebuild the look of each family inside the fixed palette and
-   wordmark (LEDGER 4if; `docs/briefs/site-v3-client/palette.css`),
+   wordmark (LEDGER 4if; `org/brand/palette.css`),
    English and Arabic (RTL, MSA), light and dark. Behaviour and its
    tests stay; the pricing component stays period-based, no monthly
    or yearly toggle (4nr).

@@ -18,7 +18,7 @@ import { MARKETING_EDITOR_PRESETS, marketingEditorSchema }
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../..");
-const BRAND = path.join(ROOT, "docs/briefs/site-v3-client");
+const BRAND = path.join(ROOT, "org/brand");
 const DEMO = path.resolve(HERE, "../../site-shaders/demo");
 const ATLAS = /^(atlas|env)[a-z-]*\.jpg$/;
 
@@ -64,7 +64,7 @@ function route(u: URL, res: ServerResponse): void {
     case "/palette.css": return send(res, "text/css",
       readFileSync(path.join(BRAND, "palette.css")));
     case "/brand/wordmark.svg": return send(res, "image/svg+xml",
-      readFileSync(path.join(BRAND, "brand/mubinflow-wordmark-ink.svg")));
+      readFileSync(path.join(BRAND, "marks/mubinflow-wordmark-ink.svg")));
     case "/api/schema": return json(res,
       marketingEditorSchema(preset(u), section));
     case "/api/preset": return json(res, { vertex: VERTEX,

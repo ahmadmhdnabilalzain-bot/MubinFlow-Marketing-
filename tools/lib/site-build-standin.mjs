@@ -99,6 +99,6 @@ export function standInOrder(dir, job = path.join(ROOT, ownSite()),
     file: path.join(CLIENT, 'screens/marketing', `${id}.png`) }));
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify(order, null, 1));
-  return { file, order, deps: { brandDir: path.join(CLIENT, 'brand'),
+  return { file, order, deps: { brandDir: path.join(ROOT, 'org/brand/marks'),
     jobsRoot: path.join(dir, 'jobs') } };
 }

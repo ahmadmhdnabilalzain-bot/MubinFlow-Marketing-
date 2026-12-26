@@ -28,7 +28,7 @@ test("every render names the plan call its prompt came from (4tz)",
     const ask = stepAsk(async () => ({ text: "a prompt", costUsd: 0,
       callId: `call-${plans.length}` }));
     await makersFor({ live: true, ask, read, premake, jobsRoot: dir,
-      loop: config(false), wordmark: "docs/briefs/site-v3-client/brand/"
+      loop: config(false), wordmark: "org/brand/marks/"
         + "mubinflow-wordmark-ink.svg",
       image: async (r) => { plans.push(r.planId);
         return { png: Buffer.from("x"), costUsd: 0 }; } })[

@@ -463,7 +463,7 @@ Conventions:
 
 ### 4if Logo and colour palette stay the same (rule, text only)
 
-- Evidence: docs/briefs/site-v3-client/palette.css (reference tokens)
+- Evidence: org/brand/palette.css (reference tokens)
 - Gap: No check compares a page's colours with the palette tokens.
 - Fix: site_check: compare used colours with palette.css
 

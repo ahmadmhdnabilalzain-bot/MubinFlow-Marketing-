@@ -44,7 +44,7 @@ Done when:
    panel of controls; changes apply live; a copy/export button calls
    the existing `marketingExportEffect` (read only use).
 2. The panel uses the MubinFlow palette and wordmark
-   (`docs/briefs/site-v3-client/palette.css`, `.../brand/`), works at
+   (`org/brand/palette.css`, `org/brand/marks/`), works at
    390 and 1440 wide, keyboard reachable, 44px targets, en and ar
    (Arabic MSA, right to left).
 3. Tests: schema derivation for every preset; a Playwright test that

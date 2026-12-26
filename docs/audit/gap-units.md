@@ -877,7 +877,7 @@ Files:
 - packages/site-check/tests/never.test.ts
 - skills/web-developer/checklists/anti-patterns.md
 - skills/web-developer/checklists/master-guide-3.md
-- docs/briefs/site-v3-client/palette.css
+- org/brand/palette.css
 
 Proof (each must fail when the rule is broken):
 - 4ix/4iy/4jb: grids, SVG-only imagery, mock browsers and card grids fail.
