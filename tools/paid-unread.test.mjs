@@ -179,3 +179,23 @@ test('a held end and a killed run count for nothing', async () => {
   assert.deepEqual(await times(two, ['held', 'held', 'held', 'held']),
     [2, 0, 0, 0]);
 });
+
+test('a kept answer cut short is set aside and bought once more', async () => {
+  const one = () => ask('cut');
+  assert.deepEqual(await times(one, ['well']), [1]);
+  const folder = path.join(dir, 'jobs', 'internal', 'INT-unread', 'answers');
+  const newest = fs.readdirSync(folder).map((n) => path.join(folder, n))
+    .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0];
+  fs.writeFileSync(newest, fs.readFileSync(newest, 'utf8').slice(0, 20));
+  const said = [];
+  const warn = console.warn;
+  console.warn = (line) => said.push(line);
+  try {
+    assert.deepEqual(await times(one, ['well', 'well']), [1, 0]);
+  } finally { console.warn = warn; }
+  assert.equal(said.length, 1);
+  assert.match(said[0], /cannot be read/);
+  // nothing is deleted: the cut file stands under another name
+  assert.equal(fs.readdirSync(folder).filter((n) => n.startsWith(
+    `${path.basename(newest)}.unreadable-`)).length, 1);
+});

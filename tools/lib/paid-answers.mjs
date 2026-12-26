@@ -131,11 +131,23 @@ function slot(s, dir, print) {
     use: () => s.taken.set(print, n) };
 }
 
+/** The record at `file`. One that cannot be read is set aside under
+ * another name, said in one line, and counts as none: bought once more. */
+function onFile(file) {
+  try { return read(file); } catch (e) {
+    if (!(e instanceof SyntaxError)) throw e;
+    const aside = `${file}.unreadable-${Date.now()}`;
+    fs.renameSync(file, aside);
+    console.warn(`paid answer cannot be read, set aside: ${aside}`);
+    return null;
+  }
+}
+
 /** What is on file for this ask, handed over free, or null. */
 function filed(s, dir, print, free, renew) {
   const { file, use } = slot(s, dir, print);
-  if (!fs.existsSync(file)) return null;
-  const rec = read(file);
+  const rec = fs.existsSync(file) ? onFile(file) : null;
+  if (!rec) return null;
   const entry = entryOf(file, s.run, rec);
   if (rec.state === 'accepted') {
     use();
