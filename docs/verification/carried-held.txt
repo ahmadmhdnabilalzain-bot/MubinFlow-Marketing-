@@ -1,8 +1,10 @@
-Carried faults held: stand-in run, real talk store, held row and release.
-Seats are stand-ins; nothing paid.
+App reviews and carried faults held: stand-in runs, real talk store,
+held row and release. Seats are stand-ins; nothing paid.
 
+✔ screens: held and nothing closed; the late yes finishes it
+✔ directions: held and nothing closed; the late yes finishes it
 ✔ mended faults do not close a talk nobody confirmed
 ✔ held with one row; after the late yes a rerun makes nothing
-ℹ tests 2
-ℹ pass 2
+ℹ tests 4
+ℹ pass 4
 ℹ fail 0
