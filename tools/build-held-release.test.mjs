@@ -43,6 +43,8 @@ const answer = (w, q) => {
       note: 'the headline' });
   }
   if (q.task.includes('Having seen the changed build')) {
+    w.seen = (w.seen ?? 0) + 1;
+    if (w.judge === 'throws') throw new Error('the line is down');
     return w.judge === 'no' ? JSON.stringify({ settled: false,
       words: 'The headline is still small.' })
       : w.judge === 'yes' ? JSON.stringify({ settled: true,
@@ -64,6 +66,11 @@ function builder(w) {
     (w.all ??= []).push(differences);
     w.builds += 1;
     const page = path.join(w.dir, 'build', 'index.html');
+    if (w.same?.includes(w.builds - 1)) {
+      return { records: [{ artifact: 'website-build', buildDir: 'build',
+        finished: `r${w.builds}` }], doc: { envelope: { version: 1 },
+        body: {} } };
+    }
     put(page, w.blank
       ? `${fs.readFileSync(page, 'utf8')}\u200b<!-- ${w.builds} -->`
       : `<h1>${w.builds}</h1>`);
@@ -286,3 +293,88 @@ test('an order with no website build is not due', async () => {
   assert.deepEqual([got.ok, got.note], [true, 'build-match: not due']);
   assert.deepEqual(w.asked, []);
 });
+
+/** The clock `minutes` on. */
+const later = (t, minutes) => t.mock.timers.setTime(Date.now()
+  + minutes * 60_000);
+const clocked = (t) => t.mock.timers.enable({ apis: ['Date'],
+  now: Date.now() });
+const marks = (w) => read(w.file).buildMatchTries
+  .filter((x) => x.kind === 'round' || x.kind === 'release').length;
+
+for (const stands of [true, false]) {
+  for (const minutes of [10, 60, 360]) {
+    test(`a late yes after ${minutes} min is no release (stands ${stands})`,
+      async (t) => {
+        clocked(t);
+        const w = world(stands);
+        await run(w);
+        const builds = w.builds;
+        later(t, minutes);
+        w.yes = true;
+        for (let i = 0; i < 3; i += 1) await run(w);
+        assert.deepEqual([w.builds, marks(w), heldRows(w).length],
+          [builds, 0, stands ? 0 : 1]);
+      });
+    test(`released, the yes ${minutes} min late (stands ${stands})`,
+      async (t) => {
+        clocked(t);
+        const w = world(stands);
+        await run(w);
+        const builds = w.builds;
+        await release(w);
+        await run(w);
+        assert.equal(w.builds, builds, 'nothing before the yes');
+        later(t, minutes);
+        w.yes = true;
+        for (let i = 0; i < 3; i += 1) await run(w);
+        assert.equal(w.builds, builds + (stands ? 0 : 1));
+      });
+  }
+}
+
+/** A repair that built the same page is ruled on while a repair is left. */
+async function ruledEarly(judge) {
+  const w = world(false);
+  w.same = [1];
+  w.judge = judge;
+  const first = await run(w);
+  assert.equal(first.ok, false);
+  return w;
+}
+
+for (const [judge, more] of [['silent', 1], ['no', 2]]) {
+  test(`no build on an unconfirmed ruling; then ${more} (judge ${judge})`,
+    async (t) => {
+      clocked(t);
+      const w = await ruledEarly(judge);
+      assert.equal(w.builds, 2, 'only the repair before the ruling');
+      later(t, 60);
+      w.yes = true;
+      for (let i = 0; i < 4; i += 1) await run(w);
+      assert.deepEqual([w.builds, marks(w), heldRows(w).length],
+        [2 + more, 0, 1]);
+      for (const said of w.all.slice(1)) assert.match(said, /My decision/);
+    });
+}
+
+test('a ruler who cannot be asked: counted, waited for, then told',
+  async (t) => {
+    clocked(t);
+    const w = await against();
+    const builds = w.builds;
+    w.judge = 'throws';
+    w.seen = 0;
+    const asks = [];
+    for (const minutes of [0, 1, 10, 1, 50, 1]) {
+      later(t, minutes);
+      assert.equal((await run(w)).ok, false);
+      asks.push([w.seen, heldRows(w).length]);
+    }
+    assert.deepEqual(asks, [[1, 0], [1, 0], [2, 0], [2, 0], [3, 1], [3, 1]]);
+    assert.equal(w.builds, builds + 1, 'nothing more is bought');
+    w.judge = 'no';
+    later(t, 360);
+    await run(w);
+    assert.equal(w.builds, builds + 2, 'taken up again');
+  });

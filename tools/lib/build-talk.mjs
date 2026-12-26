@@ -178,7 +178,7 @@ function closedWell(ctx, talks, kind) {
   }
 }
 
-const against = (order, kind) => (order.talks ?? []).findLast((x) =>
+export const owedTalk = (order, kind) => (order.talks ?? []).findLast((x) =>
   x.channel === CHANNEL && x.to === MAKER && x.id.startsWith(`${kind}/`)
   && x.stands === false && !x.acted);
 
@@ -190,7 +190,7 @@ const SEEN = 'You ruled that the build did not stand. Having seen the '
 /** The ruler's own no to a build made on its ruling, in its words; '' for
  * a yes or for silence. `note`: what the comparison of that build says. */
 export async function stillNo(ctx, kind, note) {
-  const t = against(readOrder(ctx.file), kind);
+  const t = owedTalk(readOrder(ctx.file), kind);
   const said = await seatsOf(ctx).say(t.ruler, `${SEEN}\n--- your ruling `
     + `---\n${owedRuling(readOrder(ctx.file), kind)}\n--- the changed `
     + `build ---\n${JSON.stringify(builtOf(ctx, note))}`);
@@ -202,7 +202,7 @@ export async function stillNo(ctx, kind, note) {
 
 /** The ruling the builder has not yet built on, or undefined. */
 export function owedRuling(order, kind) {
-  const t = against(order, kind);
+  const t = owedTalk(order, kind);
   const at = t ? t.turns.findLastIndex((x) => x.kind === 'ruling') : -1;
   if (at < 0) return undefined;
   const said = t.turns.slice(at + 1).filter((x) => x.released)

@@ -17,11 +17,11 @@ export function noteTry(file, key, kind) {
 export const triedCount = (order, key, kind, stamp) => list(order[key])
   .filter((t) => t.kind === kind && (!stamp || t.record === stamp)).length;
 
-/** A release gives the repairs anew: only those since the last count. A
+/** A release (marked 'round') gives the repairs anew: only those since. A
  * released round that ended leaves nothing until the next release. */
 export function repairsSince(file, key, most) {
   const all = list(readOrder(file)[key]);
-  const since = all.slice(all.findLastIndex((t) => t.kind === 'release') + 1);
+  const since = all.slice(all.findLastIndex((t) => t.kind === 'round') + 1);
   return !since.some((t) => t.kind === 'spent')
     && since.filter((t) => t.kind === 'repair').length < most;
 }

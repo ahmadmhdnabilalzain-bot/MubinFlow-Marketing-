@@ -8,7 +8,7 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
-import { keepRound, released, roundBuild, rowFiled, roundOf, unchanged }
+import { keepRound, roundBuild, rowFiled, roundOf, takeRelease, unchanged }
   from './build-release.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
@@ -148,12 +148,13 @@ async function roundOver(ctx, why) {
   return failed(`${why}; it goes back to the seats named`);
 }
 
-/** A build of the released round on the builder's reasons `told`. */
+/** A build on the manager's ruling and the builder's reasons `told`. */
 async function inRound(ctx, told, why) {
-  const { again, over } = await roundBuild(ctx, BAR, why, (words) => {
+  const { again, over, wait } = await roundBuild(ctx, BAR, why, (words) => {
     note(ctx.file, 'repair');
     return repair(ctx, withRuling(told, words));
   });
+  if (wait) return { ok: false, code: 'failed', message: `${BAR}: ${wait}` };
   if (again?.ok) {
     return { ok: true, rebuilt: true,
       ...(again.doc ? { doc: again.doc } : {}) };
@@ -172,11 +173,10 @@ async function sendBack(ctx, entry) {
     if (e.name !== 'TalkHeld') throw e;
     return failed(e.message);
   }
-  if (released(ctx, BAR)) {
-    note(ctx.file, 'release');
-    keepRound(ctx, BAR, { built: 0 });
-  }
-  if (ctx.maker && mine.length && roundOf(ctx, BAR) && !passed(ctx, entry)) {
+  if (takeRelease(ctx, BAR)) note(ctx.file, 'round');
+  const onRuling = roundOf(ctx, BAR) || (repairsLeft(ctx)
+    && owedRuling(readOrder(ctx.file), BAR));
+  if (ctx.maker && mine.length && onRuling && !passed(ctx, entry)) {
     return inRound(ctx, mine.map((r) => r.why).join('; '), why);
   }
   if (!ctx.maker || mine.length === 0 || !repairsLeft(ctx)) {
@@ -186,8 +186,7 @@ async function sendBack(ctx, entry) {
     return failed(`${why}; it goes back to the seats named`);
   }
   note(ctx.file, 'repair');
-  const again = await repair(ctx, withRuling(mine.map((r) => r.why)
-    .join('; '), owedRuling(readOrder(ctx.file), 'bar-compare')));
+  const again = await repair(ctx, mine.map((r) => r.why).join('; '));
   if (!again.ok) {
     if (again.code !== 'not-connected') {
       await ruled(ctx, 'the repair was refused');

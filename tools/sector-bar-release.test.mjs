@@ -130,6 +130,8 @@ async function heldSite(mute = false) {
     return async (q) => {
       const say = (text) => ({ model: 'claude-opus-5-6', costUsd: 0, text });
       if (q.step === 'talk' && q.task.includes('Having seen the changed')) {
+        w.seen = (w.seen ?? 0) + 1;
+        if (w.judge === 'throws') throw new Error('the line is down');
         return say(w.judge === 'no' ? JSON.stringify({ settled: false,
           words: 'The type is still small.' }) : '');
       }
@@ -205,4 +207,55 @@ test('the judge says no: a second build with every word, then one row',
       assert.match(said, /releasing the hold: Make the type larger\./);
     }
     assert.match(w.all[1], /The type is still small\./);
+  });
+
+const later = (t, minutes) => t.mock.timers.setTime(Date.now()
+  + minutes * 60_000);
+const clocked = (t) => t.mock.timers.enable({ apis: ['Date'],
+  now: Date.now() });
+
+for (const minutes of [10, 60, 360]) {
+  test(`a late yes after ${minutes} min is no release`, async (t) => {
+    clocked(t);
+    const w = await heldSite(true);
+    const builds = w.builds;
+    later(t, minutes);
+    w.mute = false;
+    assert.deepEqual(await ticks(w), [builds, 1]);
+  });
+  test(`released, the yes ${minutes} min late buys one build`,
+    async (t) => {
+      clocked(t);
+      const w = await heldSite(true);
+      const builds = w.builds;
+      await release(w);
+      await w.run(0);
+      assert.equal(w.builds, builds, 'nothing before the yes');
+      later(t, minutes);
+      w.mute = false;
+      assert.deepEqual(await ticks(w), [builds + 1, 1]);
+    });
+}
+
+test('a ruler who cannot be asked: counted, waited for, then told',
+  async (t) => {
+    clocked(t);
+    const w = await heldSite();
+    const builds = w.builds;
+    await release(w);
+    w.judge = 'throws';
+    await w.run(0);
+    const asks = [];
+    for (const minutes of [0, 1, 10, 1, 50, 1]) {
+      later(t, minutes);
+      await w.run(0);
+      asks.push([w.seen ?? 0, (read(w.file).approvals ?? []).filter((r) =>
+        r.matter.startsWith('bar-compare/web-developer/')).length]);
+    }
+    assert.deepEqual(asks, [[1, 0], [1, 0], [2, 0], [2, 0], [3, 1], [3, 1]]);
+    assert.equal(w.builds, builds + 1, 'nothing more is bought');
+    w.judge = 'no';
+    later(t, 360);
+    await w.run(0);
+    assert.equal(w.builds, builds + 2, 'taken up again');
   });
