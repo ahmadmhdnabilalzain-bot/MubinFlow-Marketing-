@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keptAsk } from './bar-keep.mjs';
+import { rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openCall } from './paid-job.mjs';
 import { readingOf } from './talk-seats.mjs';
@@ -117,10 +118,17 @@ export function takable(r, q) {
   return true;
 }
 
+const rowsAt = ({ root, job, dir }) => (root && job
+  ? path.join(root, job, 'people') : dir);
+
+/** A held talk has its own row, which is then the piece's one row. */
+export const noSpentRow = (a) => rowGoneIn(rowsAt(a), a.matter);
+
 /** The one row of a piece whose makes are spent and which did not pass,
  * filed once; the release of it grants one more (talk-release.mjs). */
-export function spentRow({ root, job, dir, matter, why, ledger }) {
-  const at = root && job ? path.join(root, job, 'people') : dir;
+export function spentRow(a) {
+  const { job, matter, why, ledger } = a;
+  const at = rowsAt(a);
   const file = path.join(at, 'held.json');
   const rows = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];

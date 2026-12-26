@@ -7,6 +7,7 @@ import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
 import { heldOf, mineOf } from './paid-pictures.mjs';
+import { askOrSilent } from './talk-ask.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
@@ -27,6 +28,13 @@ const facts = (pictures) => pictures.map((p, n) => {
 }).join(' | ');
 const spent = (words) => `The reader holds: ${words}\nEvent: every paid `
   + `picture is made and no further one is bought. ${holds('answer')}`;
+const readable = (text) => {
+  try {
+    const v = verdictOf(text);
+    return typeof v.settled === 'boolean' && v.words?.trim() ? v
+      : undefined;
+  } catch { return undefined; }
+};
 const overruled = (order) => 'The manager ruled that the picture cannot '
   + `stay: ${order}\n${holds('answer')}`;
 
@@ -77,7 +85,9 @@ export function talkCard(card, k, paid, first, ask, remake) {
     again: async (words, t) => {
       fresh = unheard(t) ?? await remake();
       if (fresh) return fresh.prompt;
-      return (await wordOf(ask, MAKER, spent(words))).text;
+      return askOrSilent(t, MAKER,
+        async () => (await wordOf(ask, MAKER, spent(words))).text,
+        (x) => x?.trim() || undefined, store.save);
     },
     read: async (t, answer) => {
       if (fresh) {
@@ -85,8 +95,9 @@ export function talkCard(card, k, paid, first, ask, remake) {
         fresh = null;
         return { settled: !got.faults.length, words: got.said };
       }
-      return verdictOf((await wordOf(ask, READER,
-        `${FORM.confirm}\n${dataOf({ answer })}`)).text);
+      return askOrSilent(t, READER, async () => (await wordOf(ask, READER,
+        `${FORM.confirm}\n${dataOf({ answer })}`)).text, readable,
+      store.save);
     }, have: seats.have,
     rule: async (t) => {
       const reply = await seats.rule(t);

@@ -14,6 +14,7 @@ import { askerCheck } from './talk-seat.mjs';
 import { keepJson, readKept, settle } from './talks.mjs';
 import { standRow } from './floor-hold.mjs';
 import { holds } from './talk-say.mjs';
+import { askOrSilent } from './talk-ask.mjs';
 import { stays, unfinished } from './talk-unfinished.mjs';
 
 const JUDGE = 'creative-director';
@@ -138,7 +139,9 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at }) {
         .includes(x.kind)).text;
       return rulingOf(await settle(store.talks, {
         ...spec(had.id, had.question),
-        again: async () => (await lastWords(refused)).text,
+        again: (_, t) => askOrSilent(t, MAKER,
+          async () => (await lastWords(refused)).text,
+          (x) => x?.trim() || undefined, store.save),
         read: async () => ({ settled: false, words: refused }) }));
     },
   };

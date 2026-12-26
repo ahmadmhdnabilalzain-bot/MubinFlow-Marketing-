@@ -14,8 +14,8 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
 import { door, talkCard } from './card-preview-talk.mjs';
-import { allowed, best, bought, heldOf, keptSeat, mineOf, paidOf, print,
-  releases, spentRow, takable, TRIES } from './paid-pictures.mjs';
+import { allowed, best, bought, heldOf, keptSeat, mineOf, noSpentRow, paidOf,
+  print, releases, spentRow, takable, TRIES } from './paid-pictures.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { doorSeats } from './talk-seats.mjs';
 import { writerModel } from './card-prompt-write.mjs';
@@ -200,22 +200,23 @@ function failed(card, k, e) {
 async function told(card, k, d, row) {
   const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
   const seats = doorSeats(door(card, k, d));
+  const at = { root: process.env.MF_JOBS_ROOT, dir: k.out,
+    job: k.job === 'preview' ? undefined : k.job,
+    matter: `preview-makes:${k.job}/card-preview-${card.id}` };
   try {
     await unfinished({ talks: store.talks, save: store.save, dir: k.out,
       order: k.job, matter: `the card preview of ${card.id}`,
       of: () => true, rule: seats.rule, have: seats.have });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
+    noSpentRow(at);
     return row;
   }
   const spent = k.paid && (mineOf(k.paid, k.identity).length >= k.limit()
     || k.paid.verdict);
   if (row.outcome === 'held' && spent) {
-    spentRow({ root: process.env.MF_JOBS_ROOT, job: k.job === 'preview'
-      ? undefined : k.job, dir: k.out, ledger: k.paid.file,
-    matter: `preview-makes:${k.job}/card-preview-${card.id}`,
-    why: `the preview of card ${card.id} is held, no paid picture is `
-      + `left: ${row.reasons.join('; ')}` });
+    spentRow({ ...at, ledger: k.paid.file, why: `the preview of card ${
+      card.id} is held, no paid picture is left: ${row.reasons.join('; ')}` });
   }
   return row;
 }

@@ -34,3 +34,18 @@ export async function askUntil(t, who, ask, read, save) {
   }
   return undefined;
 }
+
+/** `askUntil` for a move of the talk: a reply that fails, says nothing or
+ * cannot be read is an unanswered ask. After the last one the silence is
+ * filed as a fact and LATER answered, so the talk is held and the clock
+ * asks it again. */
+export async function askOrSilent(t, who, ask, read, save) {
+  const got = await askUntil(t, who, async () => {
+    try { return await ask(); } catch { return ''; }
+  }, read, save);
+  if (got !== undefined) return got;
+  t.turns.push({ by: who, kind: 'event', text: `${who} gave no words.`,
+    at: new Date().toISOString(), refusal: true, silent: true });
+  await save?.();
+  return LATER;
+}
