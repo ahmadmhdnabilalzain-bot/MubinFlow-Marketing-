@@ -6,6 +6,7 @@
 import { waitingAt } from './waiting-work.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isOutcome } from './talk-outcome.mjs';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase } from './talk-say.mjs';
@@ -124,7 +125,9 @@ const madeOf = (did) => (typeof did === 'string' ? { words: did.trim() }
 /** `act`, met only where the one who asked then says the work is settled. */
 export const checked = (act, check) => Object.assign(async (order, t) => {
   const did = await act(order, t);
-  if (did === LATER || did?.nothing) return did;
+  // only new work is put to the one who asked
+  if (did === LATER || did?.nothing
+    || (isOutcome(did) && did.outcome !== 'acted')) return did;
   return await check(t, did?.words) ? did
     : { nothing: true, made: madeOf(did) };
 }, { counted: act?.counted, free: act?.free, check });

@@ -119,7 +119,8 @@ function rowsOf(o) {
     drop: (id) => changeRows(file, o.order, id, () => null) };
 }
 
-const waitsFor = (t) => (t.ruler && (managerOwes(t)
+/** The seat a row goes to: the one the last turn names, else who waits. */
+const waitsFor = (t) => t.turns.at(-1)?.row ?? (t.ruler && (managerOwes(t)
   || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
 
 /** The one row of a matter, filed once; it says how often the matter

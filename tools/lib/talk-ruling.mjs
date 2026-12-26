@@ -15,6 +15,7 @@ import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   from './talk-manager.mjs';
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
+import { isOutcome } from './talk-outcome.mjs';
 
 export { ASKINGS, askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
@@ -260,6 +261,35 @@ async function recheck(r, t, spec, at, file, act) {
   return unmet(now, undefined, at(), spent(now));
 }
 
+/** Held at once on what the act said; the asker is told why. */
+const heldOn = (t, now, at, why, more) => holding(
+  // a try is on file, so the row can say why it came to nothing
+  now === t ? noted(t, TRIED, at()) : now, at, t.to,
+  `${NOTHING_NEW} ${why} ${t.asker} is told.`, more);
+
+/** What each outcome does (talk-outcome.mjs). `t` is the talk before this
+ * try, `now` the talk with the try filed. */
+const BY_OUTCOME = {
+  acted: ({ r, now, at, said }) => {
+    if (!said.words && !said.event) {
+      throw new Error(`talk ${now.id}: acted with no new piece named`);
+    }
+    return r.marketingTalkActed(now,
+      { words: said.words, event: said.event }, at());
+  },
+  // nothing came yet: the try is not counted, and waits for its time
+  later: async ({ t, said, file }) => {
+    await file(said.at ? { ...t, notBefore: said.at } : t);
+    return LATER;
+  },
+  'same-work': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
+  'cannot-say': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
+  'nobody-to-act': ({ t, now, at, said }) => heldOn(t, now, at,
+    `Nobody can act on it: ${said.who} is missing.`,
+    { row: 'account-manager' }),
+  'none-left': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
+};
+
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is
  * filed. A maker that returns nothing is asked once more, then it stops;
@@ -276,6 +306,8 @@ export async function carryOut(r, t, spec, at, file) {
     return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);
   }
   if (spent(t)) return LATER;
+  // a `later` with a time: not asked before it
+  if (t.notBefore && at() < t.notBefore) return LATER;
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
@@ -288,6 +320,13 @@ export async function carryOut(r, t, spec, at, file) {
     if (said === LATER) {
       if (now !== t) await file(t);
       return LATER;
+    }
+    if (isOutcome(said)) {
+      return BY_OUTCOME[said.outcome]({ r, t, now, at, said, file });
+    }
+    if (said?.outcome !== undefined) {
+      throw new Error(`talk ${spec.id}: ${t.to} answered the unknown `
+        + `outcome "${said.outcome}"`);
     }
     if (said?.nothing) {
       // the asker said nothing: the made work waits for the clock
