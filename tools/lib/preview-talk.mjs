@@ -12,6 +12,7 @@ import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
 import { askerCheck } from './talk-seat.mjs';
 import { settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 
 const JUDGE = 'creative-director';
 const MAKER = 'generation-specialist';
@@ -62,6 +63,21 @@ export function previewTalk({ dir, job, concept, ask }) {
     opener: JUDGE, answerer: MAKER, about, save: store.save, act,
     ...seats, handedOver: true });
   return {
+    /** A talk ruled and not settled by both holds the concept: the owed
+     * yes is asked and its row filed beside the talk (the run rewrites
+     * the order file, never this folder). Why it is held, else undefined. */
+    async unended() {
+      try {
+        await unfinished({ talks: store.talks, save: store.save, dir,
+          order: job, matter: `the preview of concept ${concept}`,
+          of: (x) => x.id.split('#')[0] === root, rule: seats.rule,
+          have: seats.have });
+      } catch (e) {
+        if (e.name !== 'TalkHeld') throw e;
+        return e.message;
+      }
+      return undefined;
+    },
     /** The judge's verdict on one picture: `judged`, its own answers,
      * its turn; `plain`: why code says it fell, an event. `prompt`: the
      * writer's words for it. */

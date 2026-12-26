@@ -272,6 +272,11 @@ async function oneRound(c, i, d, k) {
     round: k.round,
     passed, plain: passed ? [] : plainOf(j.verdict), prompt: m.prompt,
     judged: j.said });
+  const why = await k.talk.unended();
+  if (why) {
+    keepBest(k, m.png, j.verdict);
+    return { kind: 'stuck', plain: [...plainOf(j.verdict), why] };
+  }
   if (passed) return { kind: 'pass' };
   keepBest(k, m.png, j.verdict);
   // a ruled concept buys no further picture
@@ -306,8 +311,9 @@ async function rounds(c, i, d, k) {
     k.fix = r.fix;
   }
   const ruled = await k.talk.giveUp();
+  const why = await k.talk.unended();
   return rowOf(c, i, k, { reasons: [...k.reasons ?? [],
-    ...ruled ? [`ruled: ${ruled}`] : []] });
+    ...ruled ? [`ruled: ${ruled}`] : [], ...why ? [why] : []] });
 }
 
 /** One concept's preview. `i`: the run's facts, `d`: its seams.
