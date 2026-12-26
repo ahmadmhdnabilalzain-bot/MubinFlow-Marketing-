@@ -49,7 +49,8 @@ export function afreshAsk(ask, journal, models, asked) {
     if (isRuleSystem(q.system)) return 'rules';
     // a ruled rework is its card's own part: a release asks it again
     if (MEND.test(q.task)) {
-      const id = /Ruling to follow[\s\S]*?/.test(q.task)
+      // the set's own card talk words the order one way, a rule read's another
+      const id = /Ruling to follow|The manager ruled:/.test(q.task)
         && /"id":\s*"(card-[\w-]+)"/.exec(q.task)?.[1];
       return id ? `rework:${id}` : 'mend';
     }

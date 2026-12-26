@@ -43,11 +43,16 @@ function order(seat) {
       return said('{"confirmed":false,"words":"Not yet."}');
     }
     // a writer that now does what the ruling says
-    if (seat.complies && q.task.includes('Ruling to follow')) {
+    if (seat.complies && q.task.includes('The manager ruled:')) {
       const card = JSON.parse(/\{[\s\S]*?\n?\}(?=\n\n## What)/.exec(
         q.task)[0]);
       return said(JSON.stringify({ card: { ...card,
         lead: `${card.lead} Today.` } }));
+    }
+    // the reader, asked about the new work, says it is settled
+    if (seat.complies && /^Talk\./.test(q.system)
+      && q.task.includes('"settled"')) {
+      return said('{"settled":true,"words":"It stands now."}');
     }
     if (/^Talk\./.test(q.system)) {
       return said(low && !seat.complies && q.system.includes(FORM.confirm)
@@ -94,6 +99,12 @@ for (const complies of [true, false]) {
       releaseAll(file);
       const after = await run();
       assert.equal(after.ok, complies, after.message);
+      // the ruled talk stays on file and the card stays accounted for
+      assert.ok(talksOf(after.rec).some((t) => t.ruler
+        && t.id === `rule-read:${seat.low}`), 'the ruled talk left the record');
+      assert.ok(['kept', 'spare', 'gateDropped', 'readerDropped', 'replaced']
+        .some((k) => JSON.stringify(after.rec[k] ?? []).includes(
+          `"${seat.low}"`)), 'the card left every list');
       const open = talksOf(after.rec).filter((t) => t.state !== 'confirmed');
       assert.deepEqual(open, []);
       if (complies) assert.deepEqual(openRows(file, 'job-1'), []);

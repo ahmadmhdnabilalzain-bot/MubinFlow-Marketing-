@@ -21,6 +21,15 @@ export const blockOf = (x) => [`## In place of a missing guide `
   ...(x.had ? [renderGuide(x.had.guide, x.had)] : []),
 ].join('\n\n');
 
+/** `block`, with what the talk's ruling added to it. */
+function ruledBlock(talk, block) {
+  const acted = talk.acted
+    ? `\n\n### the research seat on the ruling\n${lastSaid(talk)}` : '';
+  const ruled = wasRuled(talk)
+    ? `\n\n### the manager ruled\n${talk.answer}` : '';
+  return `${block}${acted}${ruled}`;
+}
+
 /** A refused guide is a fact of the code; its writer answers it. */
 async function dropped(x, { talks, save, say, maker, researcher }) {
   const id = nextTalkId(talks, `guide-dropped/${x.gap.action}`);
@@ -42,12 +51,21 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
     lastSaid(cleared(talk)) ?? talk.answer}`;
 }
 
+/** The research talk on file for these notes, confirmed. */
+function onFile(talks, prefix, notes) {
+  const talk = talks.findLast((t) => t.id.startsWith(`${prefix}#`));
+  const given = talk?.turns.findLast((x) => x.text.startsWith(notes));
+  return talk && !unsettled(talk) && given
+    ? { talk, block: given.text } : null;
+}
+
 /** The maker takes what the research seat found, or asks it, before its
  * own call goes out; returns the block, with every answer it got. */
 export async function handedOver(done, { talks, save, say, maker: named }) {
   // a seat name that is no agent's is the generation seat's work
   const maker = onRoster(named) ? named : 'generation-specialist';
-  let block = done.map(blockOf).join('\n\n');
+  const notes = done.map(blockOf).join('\n\n');
+  let block = notes;
   const researcher = maker === 'generation-specialist' ? 'quality-reviewer'
     : 'generation-specialist';
   // a dropped guide's talk still unconfirmed is owed, whatever today's note
@@ -57,6 +75,8 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
     block += await dropped(x, { talks, save, say, maker, researcher });
   }
   const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
+  const had = onFile(talks, prefix, notes);
+  if (had) return ruledBlock(had.talk, had.block);
   const act = newWords(talks, nextTalkId(talks, prefix), block,
     (task) => say(researcher, 'answer', `From these notes only, answer. ${
       holds('answer')}\n\n${block}\n\n${task}`, 'guide-research'));
@@ -68,9 +88,5 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
         researcher, 'answer', `From these notes only, answer: ${q} ${
           holds('answer')}\n\n${block}`, 'guide-research')}`;
     } });
-  if (talk.acted) {
-    block += `\n\n### the research seat on the ruling\n${lastSaid(talk)}`;
-  }
-  if (wasRuled(talk)) block += `\n\n### the manager ruled\n${talk.answer}`;
-  return block;
+  return ruledBlock(talk, block);
 }

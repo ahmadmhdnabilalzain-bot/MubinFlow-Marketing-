@@ -39,12 +39,11 @@ makers start. `general` is not a sector.
   your own words, as a person would, not as a list.
 - The client confirms what you collected before it is signed.
 
-## How long a turn is
+## What a turn holds
 
-One topic a turn. At most about 5 sentences, one question. No running
-summary of what you have collected until the read-back at the end;
-keep the draft brief in the brief, not in your message. Short turns
-cost the client less effort and the agency less money.
+One question after the other, in plain words, with everything the
+client needs to answer it. What the client told you is said back
+whole. Keep the draft brief in the brief, not in your message.
 
 ## Open items
 

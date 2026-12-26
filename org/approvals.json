@@ -3,8 +3,9 @@
         "Who approves what, by matter (LEDGER 4rd). A seat is an agent",
         "of org.json, never a person of ours (4qp). seat = the sign-off seat",
         "of org/artifacts.json. escalation = reportsTo of org.json; the",
-        "managing director is final. consult = seats the approving seat may",
-        "ask. The client approves its own steps; this file never names it."
+        "managing director is final. consult = who usually knows the matter;",
+        "any agent may be asked. The client approves its own steps; this",
+        "file never names it."
       ],
   "escalation": {
     "creative-director": "managing-director",

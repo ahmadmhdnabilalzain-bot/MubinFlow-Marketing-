@@ -76,6 +76,7 @@ export const RULES = [
   M('tools/lib/legal-text.mjs',
     'letters and marks that show a legal text is Arabic and whole'),
   S('tools/lib/site-testkit.mjs', 'fixture builder'),
+  S('tools/lib/held-roads-testkit.mjs', 'fixture builder'),
   M('tools/lib/concept-rivals.mjs',
     'Arabic joining words and commas cut from a search; never shown'),
   M('tools/lib/web-runtime/section/claims.mjs',

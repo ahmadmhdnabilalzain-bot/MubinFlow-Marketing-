@@ -52,6 +52,11 @@ export function heldForRules(rec) {
 export const talkWaits = (rec) => rec?.status === 'held'
   && talksOf(rec).some(why);
 
+/** True where `open` holds the talk's row: under its id or, for a rule
+ * read's talk, under the matter the reader files it (rule-filed.mjs). */
+const rowed = (open, id) => open.has(id) || open.has(
+  id.replace(/^rule-read:/, 'rule-read-').replace(/#\d+$/, ''));
+
 /** Why the set is held as filed, or undefined where the step may run: no
  * call and no write while each waiting talk's row is open. A release, by
  * the Account Manager or the clock, takes a row away. */
@@ -59,7 +64,7 @@ export function heldAsFiled(file, rec, job) {
   if (!talkWaits(rec) || !rec.rowFiled) return undefined;
   const open = new Set(openRows(file, job).map((r) => r.matter));
   const waiting = talksOf(rec).filter(why);
-  return waiting.every((t) => open.has(t.id))
+  return waiting.every((t) => rowed(open, t.id))
     ? `concept-cards held: ${talkProblems(waiting).join(' | ')}`
     : undefined;
 }
@@ -77,7 +82,7 @@ export function reworkAgain(asked, before, file, job) {
   // the set's own card talk, or the card's rule-read talk (`#n` if raised)
   const own = new RegExp(`^(?:${job}/card-|rule-read:)([\\w-]+)`);
   for (const t of talksOf(before).filter((x) => stuck(x)
-    && !open.has(x.id))) {
+    && !rowed(open, x.id))) {
     const id = own.exec(t.id)?.[1];
     if (id) asked[`rework:${id}`] = (asked[`rework:${id}`] ?? 0) + 1;
   }
@@ -117,7 +122,7 @@ export async function fileCardRows(file, rec, d) {
     if (e.name !== 'TalkHeld') throw e;
   }
   const open = new Set(openRows(file, d.job).map((r) => r.matter));
-  for (const t of talksOf(rec).filter((x) => why(x) && !open.has(x.id))) {
+  for (const t of talksOf(rec).filter((x) => why(x) && !rowed(open, x.id))) {
     fileHeld(file, heldRow({ order: d.job, matter: t.id, seat: t.to,
       why: `concept-cards is held: ${why(t)}`,
       at: new Date().toISOString() }));

@@ -660,43 +660,43 @@
  "segments": {
   "website/studies": {
    "files": 2637,
-   "bytes": 14804393
+   "bytes": 14804331
   },
   "logo-and-identity/studies": {
    "files": 2121,
-   "bytes": 10655130
+   "bytes": 10655068
   },
   "social-content/studies": {
    "files": 2373,
-   "bytes": 12254282
+   "bytes": 12254220
   },
   "social-campaigns/studies": {
    "files": 2468,
-   "bytes": 12753626
+   "bytes": 12753564
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327854
+   "bytes": 10327782
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5618178
+   "bytes": 5618106
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770633
+   "bytes": 9770561
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062444
+   "bytes": 6062372
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9855086
+   "bytes": 9855014
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9570044
+   "bytes": 9569972
   },
   "website/order-steps": {
    "files": 54,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
-   "bytes": 4904296
+   "bytes": 4904234
   },
   "seo-geo/studies": {
    "files": 712,
-   "bytes": 4065194
+   "bytes": 4065132
   },
   "social-content/rules": {
    "files": 33,
@@ -14834,9 +14834,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "871a619432f1aa8b",
+     "2ade140daf51cd3e",
      "craft",
-     13583
+     13580
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15035,16 +15035,16 @@
      "needs-method.md": [
       "What this order needs: the method",
       "Use this in every intake chat, for any business...",
-      "55f8001ea63d86d1",
+      "2502919634c518b0",
       "craft",
-      5571
+      5536
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "0ea1d4310879c4db",
+      "b03f1c503eac9043",
       "craft",
-      5241
+      5194
      ],
      "platform-access-models.md": [
       "Platform access models",
@@ -15077,9 +15077,9 @@
      "question-design.md": [
       "Question design",
       "Use when you write or run any intake question....",
-      "15e60cee0c8fc1d6",
+      "4257dfb6bbd3a61f",
       "craft",
-      3695
+      3706
      ],
      "risk-flags.md": [
       "Onboarding risk flags",
@@ -15157,16 +15157,16 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
-       "c790006b1c1f31c9",
+       "f4c14f66a6b75470",
        "studies",
-       5255
+       5188
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
        "Verified: 2026-12-16",
-       "2988f93a5b242ffa",
+       "e577974408a303bb",
        "studies",
-       1434
+       1432
       ],
       "site-types.md": [
        "What each type of site needs from the discovery",
@@ -15178,9 +15178,9 @@
       "staged-questions.md": [
        "Staged questions: the owner's set for each service",
        "Verified: 2026-12-18",
-       "7fab81ad7771c6c3",
+       "667f596270f30489",
        "studies",
-       3344
+       3351
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",
@@ -15379,9 +15379,9 @@
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
-      "25c419c558240224",
+      "6203bbf145b01468",
       "craft",
-      2363
+      2365
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",

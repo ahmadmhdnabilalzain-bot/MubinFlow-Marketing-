@@ -15823,8 +15823,8 @@
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"test\": \"refuses an item not in the ",
-    "table: no price\""
+    "yet and must\", ⏎ \"test\": \"refuses an item not in the table ",
+    "as no service\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49982,7 +49982,7 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/index.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "do, and which industry is it in. Never show the client a ",

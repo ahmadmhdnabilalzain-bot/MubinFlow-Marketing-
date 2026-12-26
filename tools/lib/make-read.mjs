@@ -11,6 +11,7 @@ import { carriedFaults } from './read-carry.mjs';
 import { readAmbitionFaults } from './ambition-gate.mjs';
 import { signedBriefVersion } from './read-brief.mjs';
 import { makeTalks } from './make-talk.mjs';
+import { keepJson, readKept } from './talks.mjs';
 import {
   dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
 } from './make-util.mjs';
@@ -113,6 +114,15 @@ const rewriteOn = (w, fileName, base, deps, at) => ({
     at.latest = at.redone = got;
   } });
 
+/** The read a held talk left, filed beside the order: it stays, and is
+ * not written again. */
+function heldRead(fileName) {
+  const file = path.join(dirOf(fileName), 'docs', 'business-read-held.json');
+  return { read: () => readKept(file, null),
+    keep: (v) => keepJson(file, v),
+    drop: () => fs.rmSync(file, { force: true }) };
+}
+
 /** Writer and reviewer in turn: a read the account manager returns is
  * revised by the strategist with the reviewer's words (am-8), for the
  * rounds two agents have (MARKETING_TALK_ROUNDS), one version each;
@@ -121,10 +131,24 @@ const rewriteOn = (w, fileName, base, deps, at) => ({
 async function readSigned(w, fileName, order, base, deps) {
   let back;
   let rounds = ROUNDS;
-  const at = { latest: null, redone: null, spent: [] };
+  const held = heldRead(fileName);
+  const had = held.read();
+  const at = { latest: had?.got ?? null, redone: had?.got ?? null,
+    spent: had?.spent ?? [] };
   const { spent } = at;
   const talk = makeTalks(w, READ, READ_WRITER, base, deps, 'client-brief');
   talk.remakes(rewriteOn(w, fileName, base, deps, at));
+  const unmet = await talk.finish();
+  if (unmet) return refuse([unmet]);
+  // signed before its talk was held: only what is still open is asked
+  if (had?.signed) {
+    talk.signedBy(READ_SIGNER, had.signed.text);
+    const why = await talk.end();
+    if (why) return refuse([why]);
+    held.drop();
+    return { got: had.got, review: had.signed, costUsd: sum(spent) };
+  }
+  held.drop();
   for (let version = 1; version <= rounds; version += 1) {
     const got = at.redone ?? await writeRead(w, fileName, base, deps, back);
     if (!got) return;
@@ -137,7 +161,11 @@ async function readSigned(w, fileName, order, base, deps) {
     if (review.signed) talk.signedBy(READ_SIGNER, review.signed.text);
     const why = review.signed ? await talk.end()
       : await talk.returnedBy(READ_SIGNER, review.words);
-    if (why) return refuse([why]);
+    if (why) {
+      held.keep({ got: at.redone ?? got, spent,
+        signed: at.redone ? null : review.signed ?? null });
+      return refuse([why]);
+    }
     // a read made on a ruling is reviewed before it is taken
     if (at.redone) {
       rounds += 1;

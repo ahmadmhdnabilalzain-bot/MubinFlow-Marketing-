@@ -32,8 +32,10 @@ export function rowsFor(ctx) {
 const madeFrom = (job) => tag(job.files?.length ? JSON.stringify([job.task,
   job.files.map((f) => tag(f.bytes ?? String(f)))]) : job.task);
 
-/** { had, save(part), done(talks) } of one job, in `folder` ({ dir } or
- * { job, root }) or the usage context's; null where there is neither. */
+/** { had, save(part), done(talks), waiting, kept, rows, job } of one job:
+ * `kept` files its rule read, `rows` (its folder) its held rows, in
+ * `folder` ({ dir } or { job, root }) or the usage context's; null where
+ * there is neither. */
 export function partOf(job, folder) {
   const dir = dirFor(folder);
   if (!dir) return null;
@@ -43,6 +45,9 @@ export function partOf(job, folder) {
   const waiting = waitingAt(file.replace(/\.json$/, '-waiting.json'));
   return { had: kept?.text === undefined ? null : kept,
     save: (part) => keepJson(file, part), waiting,
+    kept: path.join(dir, 'talks', `rules-${name}-${tag(job.task)}`),
+    // a job's folder is named by its number
+    rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
     done: (talks) => {
       keepJson(file, { done: true, talks });
       waiting.drop();

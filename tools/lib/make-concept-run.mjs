@@ -27,7 +27,8 @@ import {
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { judgeSet } from './concept-distinct-judge.mjs';
-import { hearConcept, heldBefore, liftRuled } from './concept-talk.mjs';
+import { fileRuledOut, hearConcept, heldBefore, liftRuled }
+  from './concept-talk.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
@@ -390,8 +391,11 @@ async function loop(w, order, life, base, deps, c) {
       continue;
     }
     if (j.approved || up?.accept) return { runs, doc: c.doc };
-    if (up?.reject) return { runs, why: refusalOf(base, 'make-ruled-out: '
-      + 'the ruling on the open talk refuses this document', [up.reject]) };
+    if (up?.reject) {
+      fileRuledOut(c, base);
+      return { runs, why: refusalOf(base, 'make-ruled-out: the ruling on '
+        + 'the open talk refuses this document', [up.reject]) };
+    }
     const { kind, fix, whole } = j;
     if (kind === 'unscored') {
       return { runs, why: 'make-unscored: the review gave no `SCORE: '
@@ -402,10 +406,14 @@ async function loop(w, order, life, base, deps, c) {
       return { runs, why: refusalOf(base, 'make-lift-spent: the next '
         + 'review of this document is held, so nothing is filed', whole) };
     }
-    if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
-      `${ruled ? 'make-ruled-out' : 'make-out-of-step'}: ${ART} still fails `
-      + `after its ${kind} revision${REVISIONS[kind] > 1 ? 's' : ''}`
-      + `${ruled ? ' and the ruled one' : ''}, so nothing is filed`, whole) };
+    if (spent[kind] >= REVISIONS[kind]) {
+      if (ruled) fileRuledOut(c, base);
+      return { runs, why: refusalOf(base,
+        `${ruled ? 'make-ruled-out' : 'make-out-of-step'}: ${ART} still `
+        + `fails after its ${kind} revision${REVISIONS[kind] > 1 ? 's' : ''}`
+        + `${ruled ? ' and the ruled one' : ''}, so nothing is filed`,
+        whole) };
+    }
     spent[kind] += 1;
     next = revision(start, c, fix);
   }
