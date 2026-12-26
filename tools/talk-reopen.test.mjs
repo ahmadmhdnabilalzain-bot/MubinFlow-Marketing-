@@ -42,7 +42,7 @@ const YES = { settled: true, words: 'That is it.' };
 const NO = { settled: false, words: 'The hour is missing.' };
 
 for (const [name, how, tries, asks, why, after] of [
-  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/, [2, 0]],
+  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/, [4, 0]],
   ['a no', { asker: NO }, 2, 2, /hour is missing/, [2, 2]],
   ['silence', { asker: {} }, 1, 3, /no answer/, [2, 6]]]) {
   test(`held after ${name}: a release takes away silences alone`,

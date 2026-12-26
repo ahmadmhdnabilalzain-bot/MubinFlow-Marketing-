@@ -7,7 +7,7 @@ import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
 import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed,
   tookBack, unchanged } from './talk-second.mjs';
-import { FREE_TRIED, held, isTry, makerOwes, NOTHING_NEW, reasked, reopen,
+import { FREE_TRIED, held, isTry, LOST, makerOwes, NOTHING_NEW, reasked, reopen,
   silent, silentHeld, spent, TRIED } from './talk-held.mjs';
 import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
@@ -156,7 +156,6 @@ export async function confirmHad(r, t, spec, at, file) {
 
 const APPLIED = 'New work came on the ruling.';
 const DIED = 'the run stopped during it';
-const LOST = 'nothing came back: ';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** What the maker must do: the ruling, then what the one who asked said

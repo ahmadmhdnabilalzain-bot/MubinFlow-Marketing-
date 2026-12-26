@@ -11,6 +11,8 @@ export const FREE_TRIED = 'A try at the ruled work, which costs no make, '
 
 /** Heads the event of a try that left the ruled work as it was. */
 export const NOTHING_NEW = 'No new work came on the ruling.';
+/** Why a try brought nothing back: it threw, or could not be read. */
+export const LOST = 'nothing came back: ';
 const MAKER_AGAIN = 'The maker is asked again.';
 
 const refusals = (t) => {
@@ -32,9 +34,14 @@ export function reasked(t, at) {
 /** A counted try's mark, either kind. */
 export const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
 
-/** The try marks that count, over the whole talk: a release takes away
- * the silences alone, so only a try before one that ended in somebody's
- * silence is forgotten. */
+/** A turn that records no real answer to a try: somebody's silence, or a
+ * make that brought nothing back. */
+const empty = (y) => y.silent === true
+  || y.text.startsWith(`${NOTHING_NEW} ${LOST}`);
+
+/** The try marks that count, over the whole talk. A release takes away the
+ * silences alone: an earlier try that ended in one is forgotten, and so is
+ * one a run died in; a real refusal stays counted. */
 function tries(t) {
   const freed = t.turns.length - sinceRelease(t).length;
   return t.turns.filter((x, i) => {
@@ -42,8 +49,10 @@ function tries(t) {
     if (i >= freed) return true;
     const after = t.turns.slice(i + 1, freed);
     const end = after.findIndex(isTry);
-    return !after.slice(0, end < 0 ? after.length : end)
-      .some((y) => y.silent);
+    const own = after.slice(0, end < 0 ? after.length : end);
+    // a real answer is filed after its try; a run that died filed none
+    return own.some((y) => y.refusal === true
+      || y.text.startsWith(NOTHING_NEW)) && !own.some(empty);
   });
 }
 
