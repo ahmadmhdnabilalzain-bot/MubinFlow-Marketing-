@@ -41,7 +41,7 @@ function world(t, verdict) {
         settled: w.yes === true, words: 'I have it.' });
     }
     if (task.includes('"stands"')) {
-      return '{"stands":true,"words":"It stands."}';
+      return JSON.stringify({ stands: w.stands !== false, words: 'Ruled.' });
     }
     return '{"settled":false,"words":"The light is flat."}';
   };
@@ -54,7 +54,7 @@ function world(t, verdict) {
 }
 
 /** Three refused versions: the director rules, the maker does not confirm. */
-async function ruled(w) {
+async function ruled(w, ends = 'answered') {
   const ctx = { file: w.file, step: STEP, made: w.made, flow: w.flow,
     jobNumber: 'J-1', deps: w.deps };
   for (const version of ['a', 'b', 'c', 'd']) {
@@ -62,7 +62,7 @@ async function ruled(w) {
       points: ['The light is flat.'] });
   }
   const [talk] = read(w.file).talks;
-  assert.equal(talk.state, 'answered', JSON.stringify(talk));
+  assert.equal(talk.state, ends, JSON.stringify(talk));
   assert.ok(talk.ruler);
 }
 
@@ -101,4 +101,45 @@ test('held with one row; released and confirmed, it is signed', async (t) => {
   assert.equal(read(w.file).talks[0].state, 'confirmed', JSON.stringify(r));
   assert.equal(w.signed.length, 1);
   assert.deepEqual(rows(), []);
+  assert.equal(w.makes, 0);
 });
+
+/** Ruled against and confirmed by both, with no maker connected. */
+test('ruled against with nothing new: held with one row, back on release',
+  async (t) => {
+    const w = world(t, 'approved');
+    w.stands = false;
+    w.yes = true;
+    w.flow = { main: async (args) => {
+      const order = read(w.file);
+      const rec = read(args[2]);
+      if (rec.kind === 'sign-off') {
+        w.signed.push(args);
+        order.signed.push(rec.artifact);
+      } else order.records.push(rec);
+      return fs.writeFileSync(w.file, JSON.stringify(order));
+    } };
+    await ruled(w, 'confirmed');
+    const run = () => judgeStep({ file: w.file, step: STEP, flow: w.flow,
+      jobNumber: 'J-1', deps: w.deps });
+    const rows = () => (read(w.file).approvals ?? [])
+      .filter((x) => x.kind === 'held');
+    for (let n = 0; n < 3; n += 1) assert.equal((await run()).ok, false);
+    assert.equal(rows().length, 1, 'held with no row: nobody is told');
+    assert.deepEqual(w.signed, []);
+    // the maker is connected and the row released: one new picture
+    w.deps.make = async () => {
+      w.makes += 1;
+      const png = path.join(path.dirname(w.file), 'b.png');
+      fs.writeFileSync(png, 'two');
+      return { records: [{ ...w.made, files: [png] }] };
+    };
+    await releaseRow(w.file, 'J-1', { matter: rows()[0].matter,
+      words: 'Make it anew.', by: 'account-manager' },
+    doorSeats(w.deps.ask));
+    await run();
+    const done = await run();
+    assert.equal(done.ok, true, JSON.stringify(done));
+    assert.deepEqual(rows(), []);
+    assert.equal(w.makes, 1);
+  });

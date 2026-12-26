@@ -5,6 +5,7 @@ import { chatAsk } from '../lib/gen-loop-chat.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { step } from './plant.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
   where: 'all', rule: 'account-manager/bar' }], checked: [] });
@@ -35,5 +36,6 @@ async function run(settled) {
 export default async function probe() {
   const confirmed = await run(true);
   return { block: talkProblems([{ ...confirmed, state: 'answered' }]),
-    confirmed, third: await run(false) };
+    confirmed, third: await step(() => run(false)) };
+  // no `again`: a chat keeps nothing between questions
 }

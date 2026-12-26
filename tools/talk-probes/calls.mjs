@@ -3,22 +3,8 @@
 // of the talks, in the order they happen, with the size of what it was
 // given and gave; otherwise it does nothing.
 import fs from 'node:fs';
-
-/** A sentence that only a talk asks: its answer, read, ruling or confirm,
- * word for word from the code (a knowledge pack may use the same words
- * apart). Every other call is the step's own, made today too. */
-const TALK = new RegExp(['settled\\\\*":true\\|false', 'Rule on this talk',
-  'Say whether you have this ruling', 'Confirm or not\\. You raised',
-  'did not agree after three rounds', 'manager above you has ruled',
-  'Your manager has ruled', 'matter went unsettled three times',
-  'Two seats of a UAE marketing agency did', 'refused a change set three',
-  'The checker refused the page three times', '"system":"Talk\\. You are',
-  'You wrote, or asked for, these words', 'Start your answer with ACCEPT',
-  'given the material below to work from', 'about to build from the material',
-  '"step":"talk', '"step":"arabic-talk-(?!mend)', '"seat":"talk"',
-  '"kind":"(answer|confirm|rule|have)"', '^\\["[a-z-]+",\\{"agent"',
-  '^\\["managing-director","\\{\\\\"turns',
-  '^\\["[a-z-]+","(answer|read|rule|have)"'].join('|'));
+import { plant } from './plant.mjs';
+import { TALK } from './talk-asks.mjs';
 
 /** The text a call carries, pictures and other bytes left out. */
 function text(value) {
@@ -40,14 +26,17 @@ function note(args, out) {
 }
 
 /** `fn` as a counted stand-in; a call that throws answered nothing. */
-export const counted = (fn) => (...args) => {
-  const r = fn(...args);
-  if (typeof r?.then !== 'function') {
-    note(args, r);
-    return r;
-  }
-  return r.then((v) => {
-    note(args, v);
-    return v;
-  });
+export const counted = (made) => {
+  const fn = plant(made);
+  return (...args) => {
+    const r = fn(...args);
+    if (typeof r?.then !== 'function') {
+      note(args, r);
+      return r;
+    }
+    return r.then((v) => {
+      note(args, v);
+      return v;
+    });
+  };
 };

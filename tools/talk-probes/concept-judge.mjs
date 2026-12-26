@@ -13,6 +13,7 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { reading, step } from './plant.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
@@ -20,6 +21,8 @@ const maker = (input) => session(counted(async (r) => {
   await r.dispatch('artifact_submit', doc);
   r.emit({ kind: 'message', text: 'Submitted for review.' });
 }));
+
+const REVIEW = 'You are the managing director. Review';
 
 /** `verdicts` for the director's reviews; the talk's own seats answered. */
 function seats(verdicts, alike) {
@@ -35,12 +38,27 @@ function seats(verdicts, alike) {
   };
 }
 
-async function run(name, verdicts, alike) {
+async function run(name, verdicts, alike, keep = {}) {
   const w = await prepare(name);
   const one = versioned(good(w, await keptOf()));
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
-  const ask = counted(seats(verdicts, alike));
+  const all = counted(seats(verdicts, alike));
+  // the first review of new pictures reads what is there: it makes nothing.
+  // The same pictures reviewed again is a call bought twice, and counts.
+  const review = reading(all);
+  const reviewed = new Set();
+  const ask = (a) => {
+    if (!a.task.startsWith(REVIEW)) return all(a);
+    // the pictures are named in the task: it is what tells them apart
+    const seen = a.task;
+    const first = !reviewed.has(seen);
+    reviewed.add(seen);
+    return first ? review(a) : all(a);
+  };
+  // set before the first run, which may stop part way
+  keep.again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
+    ask) });
   // the fifth run is the one a ruling sends the maker back for
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
     maker(one), maker(one)), ask);
@@ -69,8 +87,13 @@ export default async function probe() {
   // the distinctness judge never is: three rounds, then the ruling. The
   // maker here submits faults unchecked (a test-only switch), so each
   // revision reaches the judge again
-  const never = await unchecked(() => run('talk-up', ['approved'], true));
-  assert.match(never.r.out, /make-ruled-out/);
+  const kept = {};
+  const never = await step(() => unchecked(async () => (await run(
+    'talk-up', ['approved'], true, kept))), (x) => (x.r.code ? x.r.out : ''),
+  () => unchecked(() => kept.again()));
+  if (!/^(unhad|stop|quiet|late)/.test(process.env.TALK_PLANT ?? '')) {
+    assert.match(never.r.out, /make-ruled-out/);
+  }
   return { block: recordProblems({ version: 1, talks: stuck.talks }),
     confirmed: good1.talks[0], third: never.talks[0] };
 }

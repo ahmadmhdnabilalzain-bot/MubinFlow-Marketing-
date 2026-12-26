@@ -16,6 +16,9 @@ import {
 } from "@payroll/engine/marketing";
 import {
   MARKETING_SAY_FULL, MARKETING_TALK_RULING_ASKS } from "@payroll/contract";
+import {
+  marketingMeetingAskAgain, marketingMeetingSetAside,
+} from "./talks-meeting-again";
 import { jsonOf } from "./council-fields";
 import { each, type CouncilRun } from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
@@ -29,8 +32,8 @@ import { marketingTalkFollow } from "./talks";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
-const decisionTalk = (meeting: string, attendee: string) =>
-  `${meeting}-dec-${attendee}`;
+const decisionTalk = (meeting: string, attendee: string, round = "") =>
+  `${meeting}-dec-${round}${attendee}`;
 export const marketingActionTalk = (meeting: string, n: number) =>
   `${meeting}-act-${n}`;
 
@@ -45,12 +48,13 @@ function proposedText(m: MarketingMeeting,
 
 /** The chair's close as a proposal, and one talk for each attendee. */
 export async function marketingMeetingPropose(tx: Tx,
-  m: MarketingMeeting, version: number, p: MarketingMeetingProposed) {
+  m: MarketingMeeting, version: number, p: MarketingMeetingProposed,
+  round = "") {
   const w = await tx.replace(m.client, "meeting",
     { ...m, proposed: p }, version);
   if (!w.ok) return marketingRefuse("store-failed", w.message);
   for (const a of m.attendees) {
-    const id = decisionTalk(m.id, a);
+    const id = decisionTalk(m.id, a, round);
     const t = marketingTalkOpen({ id, client: m.client,
       channel: "meeting-decisions", opener: a, to: m.chair,
       event: "opener", question: proposedText(m, p), askerTask: id,
@@ -100,6 +104,15 @@ async function actionTalks(tx: Tx, m: MarketingMeeting,
   return null;
 }
 
+/** The chair's close made again after a ruling: what was ruled against is
+ * acted on by it, and every attendee is asked anew. */
+export async function marketingMeetingRepropose(tx: Tx,
+  m: MarketingMeeting, version: number, p: MarketingMeetingProposed) {
+  const asked = await marketingMeetingSetAside(tx, m, p.at);
+  return typeof asked === "number"
+    ? marketingMeetingPropose(tx, m, version, p, `r${asked}-`) : asked;
+}
+
 /** Closes the meeting once every attendee's talk is confirmed. */
 export async function marketingMeetingSettle(tx: Tx, talk: MarketingTalk,
   at: string) {
@@ -113,6 +126,9 @@ export async function marketingMeetingSettle(tx: Tx, talk: MarketingTalk,
     c.id.startsWith(`${m.id}-dec-`));
   if (!l.ok) return marketingRefuse("store-failed", l.message);
   if (l.records.some((r) => r.record.state !== "confirmed")) return null;
+  if (l.records.some((r) => marketingTalkDue(r.record))) {
+    return marketingMeetingAskAgain(tx, l.records, at);
+  }
   const ids = p.actions.map((_a, n) => meetingActionId(m.id, n));
   const bad = await actionTalks(tx, m, p, ids, at);
   if (bad !== null) return marketingRefuse("store-failed", bad);

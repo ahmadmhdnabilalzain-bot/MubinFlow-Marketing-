@@ -5,6 +5,8 @@ import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { laid } from './really-changed.mjs';
 import { askerOwes, askerSpent, muteKept, owedCheck }
   from './talk-asker.mjs';
+import { ruledOnQuestion, ruledOnWork, secondAsk, takeBack, takeBackOwed }
+  from './talk-second.mjs';
 import { askerNo, ruledText, waits } from './talk-state.mjs';
 import { askLimit, askManagerAgain, managerOwes, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
@@ -31,7 +33,11 @@ export async function ruling(r, t, spec, at) {
   const reply = await asRuling(() => spec.rule(t), work);
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
-  if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+  if (v) {
+    const m = r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
+    return m.ok && v.stands === false
+      ? { ...m, talk: ruledOnWork(m.talk, work) } : m;
+  }
   const now = r.marketingTalkEvent(t, t.ruler, RULE_AGAIN, at());
   return { ok: true, talk: now,
     ...(rulerAsks(now) >= limit ? { stop: `${stop}; the talk is kept` } : {}) };
@@ -80,14 +86,24 @@ export async function confirmHad(r, t, spec, at, file) {
   const who = r.marketingTalkWaits(t)[0];
   let now = structuredClone(t);
   let shown = now;
-  const open = openQuestion(now);
-  if (open) {
-    const got = await answered(now, spec, { ...now,
-      answer: `${now.answer}\n\n${open}` }, file);
-    if (got === LATER) return LATER;
-    if (!got) return holding(now, at, who, open);
-    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
-      got.stands);
+  const ask = (seen) => answered(now, spec, seen, file);
+  const owed = takeBackOwed(now);
+  const open = owed ? undefined : openQuestion(now);
+  if (owed || open) {
+    let again;
+    if (owed) {
+      again = await takeBack(r, now, owed, at, ask);
+    } else {
+      const got = await ask({ ...now, answer: `${now.answer}\n\n${open}` });
+      if (got === LATER) return LATER;
+      if (!got) return holding(now, at, who, open);
+      again = await ruledOnQuestion(r, now, open, got, at, ask);
+    }
+    if (again.later) return LATER;
+    if (again.silent) {
+      return holding(now, at, who, open ?? `${NO_ANSWER}${who}: ${
+        owed.question}`, { silent: true });
+    }
     if (!again.ok) return again;
     now = again.talk;
     shown = now;
@@ -115,8 +131,13 @@ export async function confirmHad(r, t, spec, at, file) {
       return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
         { silent: true });
     }
-    const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
-      got.stands);
+    const again = await ruledOnQuestion(r, now, `${who} asked: ${said}`,
+      got, at, ask);
+    if (again.later) return LATER;
+    if (again.silent) {
+      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
+        { silent: true });
+    }
     if (!again.ok) return again;
     now = again.talk;
     shown = { ...now, answer: `${now.answer}\n\nYou asked: ${said}\n`
@@ -286,7 +307,8 @@ const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
  * ruling as it now is, which both sides then confirm. */
 async function again(r, t, spec, at, file) {
   const now = structuredClone(t);
-  const got = await answered(now, spec, now, file);
+  const got = await answered(now, spec, secondAsk(now, await workNow(spec)),
+    file);
   if (got === LATER) return LATER;
   if (!got) {
     return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,

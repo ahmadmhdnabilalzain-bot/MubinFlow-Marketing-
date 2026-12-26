@@ -28,7 +28,7 @@ const calls = (dir) => (fs.existsSync(path.join(dir, 'calls.log'))
 const turns = (t) => t.turns.map((x) => `${x.by} ${x.kind}: ${x.text}`);
 
 // the seat calls a run after the stop must not make again
-const FILED = { record: ['first'], judge: ['open'], order: [],
+const FILED = { record: ['first'], judge: ['open'],
   idea: ['first', 'open'], loop: ['draft', 'review', 'adjust'],
   open: ['question'] };
 
