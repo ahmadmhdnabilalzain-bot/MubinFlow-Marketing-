@@ -79,3 +79,83 @@ describe.each(MARKETING_SIGNUP_SERVICES)("%s: the examples line",
       expect(r.block).not.toContain("atlas.example");
     });
   });
+
+/** The stand-in's full brief, with no `references` answer of its own. */
+const brief = async (i: MarketingIntakeAgentInput) => {
+  const { browse: _b, ...unbrowsed } = i;
+  const t = await chatStandIn({ MARKETING_CHAT_STANDIN: "1",
+    MARKETING_DEV_SIGNIN: "1" })!.agent(unbrowsed) as Turn & {
+    floor?: { field: string; value: string }[] };
+  const { benchmarks: _own, ...rest } = t;
+  return { ...rest, floor: t.floor?.filter((f) => f.field
+    !== "references") } as unknown as Turn;
+};
+const NAMES = "I like Atlas Jewellers, the slow pictures.";
+const ATLAS = { named: "Atlas Jewellers", like: "the slow pictures" };
+
+/** An agent that says each turn in order, and keeps what it was given. */
+function scripted(...turns: ((i: MarketingIntakeAgentInput) =>
+  Promise<Turn> | Turn)[]) {
+  const seen: MarketingIntakeAgentInput[] = [];
+  let n = 0;
+  const reviewer = chatStandIn({ MARKETING_CHAT_STANDIN: "1",
+    MARKETING_DEV_SIGNIN: "1" })!.reviewer;
+  return { seen, who: { reviewer, agent: (async (i) => {
+    seen.push(i);
+    return turns[Math.min(n++, turns.length - 1)]!(i);
+  }) as MarketingIntakeAgent } };
+}
+const says = (say: string, more: object = {}) => () =>
+  ({ say, ...more }) as Turn;
+
+describe.each(MARKETING_SIGNUP_SERVICES)("%s: an example already given",
+  (service) => {
+    const other = MARKETING_SIGNUP_SERVICES.find((s) => s !== service)!;
+    const world = () => marketingMemoryHost({
+      start: "2026-12-16T09:00:00.000Z" }).ports;
+
+    it("named before it is asked: kept, and not asked again", async () => {
+      const ports = world();
+      const at = { client: C, service };
+      const p = scripted(says("Tell me about your business."),
+        says("And what else?", { benchmarks: [ATLAS] }), brief);
+      await chatAct(ports, p.who, { kind: "start", order: "o-1", ...at });
+      await chatAct(ports, p.who, { kind: "reply", ...at, text: NAMES });
+      await chatAct(ports, p.who, { kind: "reply", ...at, text: WORDS });
+      expect(p.seen[2]!.floorMissing).not.toContain("references");
+      expect(await chatAct(ports, p.who, { kind: "confirm", ...at,
+        text: "Confirmed" })).toMatchObject({ ok: true });
+      expect(await marketingExamplesOf(ports.store, C, { order: "o-1" }))
+        .toMatch(/Atlas Jewellers.*the slow pictures/);
+    });
+
+    it("given to another service: offered, never silently reused",
+      async () => {
+        const ports = world();
+        const first = scripted(says("Tell me."),
+          says("Noted.", { benchmarks: [ATLAS] }));
+        const a = { client: C, service: other };
+        await chatAct(ports, first.who, { kind: "start", order: "o-1",
+          ...a });
+        await chatAct(ports, first.who, { kind: "reply", ...a,
+          text: NAMES });
+        const b = { client: C, service };
+        const p = scripted(says("Last time you named Atlas Jewellers. "
+          + "Is it an example for this too?"),
+        says("Noted.", { benchmarks: [ATLAS] }),
+        says("Noted.", { benchmarks: [{ ...ATLAS,
+          confirm: { confirmed: true, words: "yes, for this too" } }] }));
+        await chatAct(ports, p.who, { kind: "start", order: "o-2", ...b });
+        expect(p.seen[0]!.profile).toContain("Atlas Jewellers");
+        expect(p.seen[0]!.profile).toContain("offer it");
+        expect(p.seen[0]!.floorMissing).toContain("references");
+        const block = () => marketingExamplesOf(ports.store, C,
+          { order: "o-2" });
+        await chatAct(ports, p.who, { kind: "reply", ...b,
+          text: "Hello there." });
+        expect(await block()).toMatch(/named no example/);
+        await chatAct(ports, p.who, { kind: "reply", ...b,
+          text: "yes, for this too" });
+        expect(await block()).toMatch(/Atlas Jewellers/);
+      });
+  });

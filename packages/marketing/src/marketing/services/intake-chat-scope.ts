@@ -15,7 +15,7 @@ import {
   marketingDeliverablesHash, marketingIntakeSet,
 } from "./intake-chat-sets";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
-import { marketingConfirmed } from "./intake-chat-examples";
+import { marketingConfirmed, marketingSaidYes } from "./intake-chat-examples";
 import {
   marketingAddressForm, marketingAddressesIn,
 } from "./intake-chat-guard";
@@ -73,7 +73,10 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
       + "each reference");
     else if (b.url === undefined && b.handle === undefined) {
       const named = marketingChatClean(b.named ?? "");
-      if (named === "" || !said.includes(flat(named))) problems.push(
+      // typed by them here, or shown to them and said yes to
+      const known = said.includes(flat(named)) || marketingSaidYes(st,
+        (x) => flat(x).includes(flat(named)), b.confirm) !== null;
+      if (named === "" || !known) problems.push(
         `"${named}" is not a name the client typed`);
       else if (!seen.has(named)) {
         seen.add(named); value.push({ named, like });
@@ -113,6 +116,19 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
   }
   const same = JSON.stringify(value) === JSON.stringify(st.benchmarks);
   return { value, changed: !same, problems };
+}
+
+/** An example recorded answers the `references` line, whenever it was
+ * named: it is not asked for again (5dv). The agent's own answer to the
+ * line, once given, stands. */
+export function marketingExamplesLine(
+  floor: MarketingIntakeChatState["floor"],
+  list: readonly MarketingBenchmark[], at: string):
+MarketingIntakeChatState["floor"] {
+  if (list.length === 0 || floor["references"] !== undefined) return floor;
+  const value = list.map((b) => `${"url" in b ? b.url
+    : "handle" in b ? b.handle : b.named}: ${b.like}`).join("; ");
+  return { ...floor, references: { value, at } };
 }
 
 /** Which assets the client lacks: recorded when given, never guessed. */
