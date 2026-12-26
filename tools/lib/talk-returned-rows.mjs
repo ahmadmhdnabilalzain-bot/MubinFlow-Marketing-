@@ -13,9 +13,10 @@ export const WAITING = {
   'contact-check': 'claude/w-contact-check',
   'chat-reply': 'claude/w-chat-reply',
   // no maker prompt is reached by the probe: not walked at the seat yet
-  // both paid makes are spent when the ruling comes: no maker is called
-  'make-judge': 'lead: no maker after the ruling',
-  'picture-judge': 'lead: no maker after the ruling',
+  // after two paid makes only a person's release buys a take; that act is
+  // written there, and these are walked at its take once it is in
+  'make-judge': 'claude/w-made-talk-silent',
+  'picture-judge': 'claude/w-made-talk-silent',
   'people-judge': 'claude/w-one-row-n',
 };
 
