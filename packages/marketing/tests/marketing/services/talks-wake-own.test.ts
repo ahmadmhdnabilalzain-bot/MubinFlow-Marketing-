@@ -28,27 +28,51 @@ async function world(channel: MarketingTalk["channel"]) {
 
 describe.each(["reader-panel", "arabic-approve"] as const)("%s",
   (channel) => {
-    // the gate has no way to ask a writer for words but a new version,
-    // so its step takes a stuck talk to the manager: one call a wake
-    it("makes one call at its slot, and none before", async () => {
-      const store = await world(channel);
-      const called: string[] = [];
-      const seats: MarketingTalkSeats = {
-        rule: async () => { called.push("ruler");
-          return { stands: true, words: "Show it." }; },
-        have: async (who) => { called.push(who);
-          return { confirmed: true, words: "Taken." }; } };
-      await marketingGateTalksTakeUp(store, CLIENT, seats, AT);
-      expect(called).toEqual([]);
-      await marketingGateTalksTakeUp(store, CLIENT, seats, LATER);
-      expect(called).toEqual(["ruler"]);
-      await marketingGateTalksTakeUp(store, CLIENT, seats, LATER);
-      expect(called).toEqual(["ruler"]);
-      // later the step goes on from what was kept, to the yes
-      await marketingGateTalksTakeUp(store, CLIENT, seats,
-        "2026-12-06T10:00:00.000Z");
+    const gate = (called: string[]): MarketingTalkSeats => ({
+      rule: async () => { called.push("ruler");
+        return { stands: true, words: "Show it." }; },
+      have: async (who) => { called.push(`have ${who}`);
+        return { confirmed: true, words: "Taken." }; },
+      word: async (who) => { called.push(`word ${who}`);
+        return { confirmed: true, words: "Line one reads best." }; } });
+    const state = async (store: Awaited<ReturnType<typeof world>>) => {
       const l = await store.list(CLIENT, "consult");
-      expect(l.ok && l.records[0]!.record.state).toBe("confirmed");
+      return l.ok ? l.records[0]!.record.state : "";
+    };
+
+    it("asks the silent writer first, then the reader, no manager",
+      async () => {
+        const store = await world(channel);
+        const called: string[] = [];
+        const run = (at: string) => marketingGateTalksTakeUp(store, CLIENT,
+          gate(called), at);
+        await run(AT);
+        // held by silence: the 30 minute sweep does not reach past it
+        expect(called).toEqual([]);
+        await run(LATER);
+        await run(LATER);
+        expect(called).toEqual(["word copywriter"]);
+        await run("2026-12-06T10:00:00.000Z");
+        expect(called).toEqual(["word copywriter", "word arabic-editor"]);
+        expect(await state(store)).toBe("confirmed");
+      });
+
+    // a disagreement is another matter: the ruling and both sides' word
+    // on it are each the next step, so they go in one pass
+    it("takes a disagreement to the manager in one go", async () => {
+      const r = await m2aRig(), store = r.ports.store;
+      const open = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
+        channel, opener: "arabic-editor", to: "copywriter",
+        askerTask: "a1", consultTask: "c1", question: "Which line?" }, AT);
+      await store.create(CLIENT, "consult", open);
+      const called: string[] = [];
+      await marketingGateTalksTakeUp(store, CLIENT, gate(called), LATER);
+      expect(called).toEqual([]);
+      await marketingGateTalksTakeUp(store, CLIENT, gate(called),
+        "2026-12-06T10:00:00.000Z");
+      expect(called).toEqual(["ruler", "have arabic-editor",
+        "have copywriter"]);
+      expect(await state(store)).toBe("confirmed");
     });
   });
 

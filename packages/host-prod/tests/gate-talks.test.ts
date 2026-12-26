@@ -2,6 +2,8 @@
 // above both rules, both confirm, and the talk is in the store, so a
 // stopped run is taken up where it stood.
 import { describe, expect, it } from "vitest";
+import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
+  from "@payroll/engine/marketing";
 import { marketingFixture, marketingGateActions, marketingTalkHold }
   from "@payroll/marketing/marketing";
 import { hostGate } from "../src/gate";
@@ -144,4 +146,28 @@ describe("the host's gate when the panel never agrees", () => {
     expect(new Set(subjects).size).toBe(subjects.length);
     await h.close();
   });
+  it("asks a silent writer itself at its slot, not the manager",
+    async () => {
+      const said: string[] = [];
+      const clock = hand();
+      const h = await world(session(said), clock);
+      let t = marketingTalkOpen({ id: "talk-quiet", client: CLIENT, n: 1,
+        channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
+        askerTask: "a1", consultTask: "c1", question: "Stiff?" }, START);
+      while (!marketingTalkWakeAt(t)) {
+        t = marketingTalkUnheard(t, "copywriter", START);
+      }
+      await h.ports.store.create(CLIENT, "consult", t);
+      await gateTalksStep(h).run();
+      expect(said).toEqual([]);
+      clock.add(11 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual(["copywriter"]);
+      expect((await talks(h))[0]!.state).toBe("answered");
+      clock.add(31 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual(["copywriter", "arabic-editor"]);
+      await allConfirmed(h);
+      await h.close();
+    });
 });

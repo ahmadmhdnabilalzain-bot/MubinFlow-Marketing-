@@ -2,13 +2,16 @@
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
 import {
-  marketingTalkDue, marketingTalkWakeAt, marketingTalkForced, marketingTalkUp,
-  type MarketingTalk, type MarketingTalkSeats,
+  marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
+  marketingTalkForced, marketingTalkMended, marketingTalkUnheard,
+  marketingTalkUp, marketingTalkWakeAt, type MarketingTalk,
+  type MarketingTalkSeats,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import {
   marketingTalkHeldAlarm, marketingTalksHeldTold,
 } from "./talks-held";
+import { marketingClip } from "./common";
 import { marketingStoreTalks } from "./talks-n";
 import { marketingTalkWoken } from "./talks-wake";
 
@@ -31,6 +34,38 @@ function once(seats: MarketingTalkSeats): MarketingTalkSeats {
     have: (who, t) => only(() => seats.have(who, t)) };
 }
 
+/** Held by silence: the silent side is asked first, not the manager. Its
+ * words are one turn of the talk; nothing else follows from them here. */
+async function askSide(t: MarketingTalk, who: string,
+  seats: MarketingTalkSeats, now: string): Promise<MarketingTalk> {
+  if (!seats.word) throw new Error(`no seat can ask ${who}`);
+  const got = await seats.word(who, t);
+  const words = marketingClip(got.words);
+  if (!words.trim()) return marketingTalkUnheard(t, who, now);
+  if (who === t.to) return marketingTalkMended(t, words, now);
+  const move = (got.confirmed ? marketingTalkConfirm : marketingTalkAgain)(
+    t, t.asker, words, now);
+  if (!move.ok) throw new Error(move.why);
+  return move.talk;
+}
+
+/** Whose word is owed before the manager may be called: the seat just
+ * woken, or the reader after a woken writer answered. */
+function owedSide(t: MarketingTalk, woke: boolean) {
+  if (t.ruler !== undefined) return undefined;
+  if (woke) return t.turns.at(-1)!.by;
+  return t.state === "answered" && t.turns.some((x) => x.reasked)
+    ? t.asker : undefined;
+}
+
+/** Due at its slot where silence holds it; else when left long enough. */
+function left(t: MarketingTalk, now: string): boolean {
+  const slot = marketingTalkWakeAt(t);
+  return slot !== undefined ? Date.parse(slot) <= Date.parse(now)
+    : Date.parse(now) - Date.parse(t.turns.at(-1)!.at)
+      >= MARKETING_GATE_TALK_LEFT_MS;
+}
+
 /** How many were finished. One that fails is asked again next time. */
 export async function marketingGateTalksTakeUp(store: MarketingStore,
   client: string, seats: MarketingTalkSeats, now: string):
@@ -38,11 +73,7 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
   const l = await store.list(client, "consult", (c) =>
     GATE.includes(c.channel as string)
     && (c.state !== "confirmed" || marketingTalkDue(c as MarketingTalk))
-    && (Date.parse(now)
-      - Date.parse(c.turns.at(-1)!.at) >= MARKETING_GATE_TALK_LEFT_MS
-      // held by silence: due at its own slot
-      || Date.parse(marketingTalkWakeAt(c as MarketingTalk) ?? "")
-        <= Date.parse(now)));
+    && left(c as MarketingTalk, now));
   if (!l.ok) throw new Error(l.message);
   const shelf = marketingStoreTalks(store, client);
   let done = 0, failed = "";
@@ -54,8 +85,13 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
       if (t !== held) await shelf.put(t);
       // ruled already: only the writer can act, with a new version
       if (!marketingTalkDue(t)) {
-        await shelf.put(await marketingTalkUp(marketingTalkForced(t),
-          t === held ? seats : once(seats), () => now, shelf.put));
+        const who = owedSide(t, t !== held);
+        // a disagreement goes to the manager in one go: each call there
+        // is the next step, not the same asking again
+        await shelf.put(who !== undefined
+          ? await askSide(t, who, seats, now)
+          : await marketingTalkUp(marketingTalkForced(t),
+            t === held ? seats : once(seats), () => now, shelf.put));
         done += 1;
       }
     } catch (x) {
