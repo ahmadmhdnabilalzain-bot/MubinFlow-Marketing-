@@ -25,8 +25,8 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
-import { homed, rowClosed } from './talk-home.mjs';
-import { talkRow } from './talk-row.mjs';
+import { homed } from './talk-home.mjs';
+import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';

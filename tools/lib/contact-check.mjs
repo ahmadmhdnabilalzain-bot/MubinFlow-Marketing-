@@ -148,7 +148,8 @@ async function signed(ctx, pages, stamp, dead) {
   const none = { refused: 'the creative director refused to sign without '
     + 'a reason' };
   if (!first.why && !open) return none;
-  const talk = await signTalk({ file: ctx.file, say }, open?.stamp ?? stamp, {
+  const talk = await signTalk({ file: ctx.file, say,
+    jobNumber: ctx.jobNumber }, open?.stamp ?? stamp, {
     why: first.why ?? open.question,
     work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
     sign: async () => {
