@@ -202,7 +202,7 @@ test('the same page gives the same bytes; the layer\'s wrap keeps it whole',
 test('the order\'s files reach the maker as data; the block list does '
   + 'not (it is in the system text)', () => {
   const s = summaryOf();
-  assert.match(s, /- glow-surfaces: .*enums\.md#glow-surfaces/);
+  assert.match(s, /- glow-surfaces: .*"Long prop lists", glow-surfaces/);
   assert.ok(/- ar-viewer:/.test(s));
   assert.ok(/alpha-loop/.test(s));
   const n = fileNotes(['assets/a.glb']);

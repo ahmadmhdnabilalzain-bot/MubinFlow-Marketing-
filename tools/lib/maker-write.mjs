@@ -12,7 +12,6 @@ import { bindingPage } from './rule-binding.mjs';
 
 export const SYSTEM = 'You are the generation specialist of a UAE agency. '
   + 'You write the prompt one maker receives, following its guide pages.';
-const REALISM = 'skills/media-generation/photographed-people.md';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -30,7 +29,6 @@ const numbered = (file, lines) => read(file).split('\n').map((l) => {
 export const writerSystem = (maker) => {
   const lines = guideLines(maker);
   return [SYSTEM, bindingPage(ROOT),
-    `## Realism guide ${REALISM}\n${read(REALISM)}`,
     ...requiredGuides(maker).map((f) => `## Guide ${f}\n${
       numbered(f, lines)}`),
     'Where a "followed" list is asked for, give the numbers in square '

@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 /** The pool's study notes of the reference sites (5ag). */
-export const STUDIES = 'skills/taste/library/websites';
 export const CARRIES = ['live 3D', 'film', '3D made in advance'];
 export const EXTRA = ['reaches', 'phone', 'carries'];
 export const ARABIC_FIELDS = ['headlineAr', 'leadAr'];
@@ -16,17 +15,6 @@ export const ARABIC_FIELDS = ['headlineAr', 'leadAr'];
 export const HEADLINE_SAME = 0.7;
 
 const said = (v) => typeof v === 'string' && v.trim() !== '';
-const flat = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
-
-let pool;
-function studyText() {
-  if (pool === undefined) {
-    const dir = path.join(ROOT, STUDIES);
-    pool = flat(fs.readdirSync(dir).filter((f) => f.endsWith('.md'))
-      .map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n'));
-  }
-  return pool;
-}
 
 /** Whether the client's site has Arabic, as the signed intake says. */
 export function hasArabic(order) {

@@ -79,8 +79,25 @@ const ROAD = new RegExp(['["\'`/]skills["\'`/](?!, "plugins")',
   'knowledge-index',
   'knowledge-pool\\.json', 'knowledge_search', 'SKILL\\.md',
   'from ["\']\\./(knowledge|packs|preload|pack-scope)["\']',
-  '[Oo]pen (the|its) (service\'s )?pool', 'pool segments'].join('|'));
+  '[Oo]pen (the|its) (service\'s )?pool', 'pool segments',
+  // words that send a seat to a page it is not given
+  '\\b(in|from) your pack\\b', '[Yy]our pack\'s', 'playbooks? named',
+  'knowledge of your service'].join('|'));
 
 /** The lines of one file that reach for the old pool. */
 export const roadsIn = (file, text) => text.split('\n')
   .flatMap((l, i) => (ROAD.test(l) ? [`${file}:${i + 1}`] : []));
+
+/** Every code file of the repository outside the pool: not its tests,
+ * fixtures or comment lines. */
+export function codeRoads(root, files) {
+  const code = files.filter((f) => /\.(m?[jt]sx?|py|sh|ya?ml|md)$/.test(f)
+    && !/(^|\/)(tests?|fixtures|golden|node_modules)\//.test(f)
+    && !/\.test\.|(^|\/)test_/.test(f) && fs.existsSync(path.join(root, f)));
+  const comment = /^\s*(\/\/|\*|\/\*|#)/;
+  return Object.fromEntries(code.map((f) => {
+    const text = fs.readFileSync(path.join(root, f), 'utf8').split('\n')
+      .map((l) => (!f.endsWith('.md') && comment.test(l) ? '' : l));
+    return [f, roadsIn(f, text.join('\n'))];
+  }).filter(([, hits]) => hits.length));
+}

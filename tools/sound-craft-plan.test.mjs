@@ -1,8 +1,5 @@
-// W-CRAFT sfx-music: the sound craft files are real and sized, the
-// order's sound step names the lines it used, every cited line exists,
-// the plan the generated-film flow records obeys the lines it cites
-// (fake doors, no spend), and ten paraphrased questions reach the files
-// in the top three passages of the real retrieval.
+// W-CRAFT sfx-music: the plan the generated-film flow records obeys the
+// rules it names by id (fake doors, no spend).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,11 +8,9 @@ import path from 'node:path';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { planShots } from './lib/social-genfilm-plan.mjs';
 import { fakePorts } from './lib/genfilm-fakes.mjs';
-import { CRAFT_FILES, REVIEW_BAR, accentCap, craftLines, planFaults,
-  soundPlan, unknownCites } from './lib/social-genfilm-sound.mjs';
+import { accentCap, planFaults, soundPlan }
+  from './lib/social-genfilm-sound.mjs';
 
-const text = (f) => fs.readFileSync(f, 'utf8');
-const ID = /\b(?:SFX|KIT|MUS|MIX|LUD|PRM)\d+\b/g;
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'sc-'));
 
 const BRIEFS = [
@@ -45,48 +40,6 @@ const BRIEFS = [
       + '90 BPM' } } },
 ];
 
-test('1: the craft files are sized, dated and carry unique line ids',
-  () => {
-    const seen = new Map();
-    for (const f of [...CRAFT_FILES, REVIEW_BAR]) {
-      const t = text(f), lines = t.split('\n');
-      assert.ok(lines.length < 300, `${f} is ${lines.length} lines`);
-      assert.ok(lines.every((l) => l.length <= 80), `${f}: a long line`);
-      assert.match(t, /^Verified: 2026-12-21$/m, f);
-      assert.match(t, /^Source: /m, `${f} lacks a source line`);
-      assert.match(t, /^## Failure modes|^## Common failures/m, f);
-    }
-    for (const f of CRAFT_FILES) {
-      for (const m of text(f).matchAll(/^- ([A-Z]{3}\d+)\. /gm)) {
-        assert.ok(!seen.has(m[1]), `${m[1]} is in ${f} and ${seen.get(m[1])}`);
-        seen.set(m[1], f);
-      }
-    }
-    assert.ok(seen.size >= 120, `${seen.size} lines`);
-    assert.deepEqual(new Set([...seen.keys()].map((k) => k.slice(0, 3))),
-      new Set(['SFX', 'KIT', 'MUS', 'MIX', 'LUD', 'PRM']));
-  });
-
-test('2: the review bar and every craft file cite only real lines', () => {
-  const known = craftLines();
-  for (const f of [...CRAFT_FILES, REVIEW_BAR]) {
-    for (const id of text(f).match(ID) ?? []) {
-      assert.ok(known.has(id), `${f} cites ${id}, which does not exist`);
-    }
-  }
-  const bar = text(REVIEW_BAR);
-  assert.equal((bar.match(/^\d+\. `(measured|heard)`/gm) ?? []).length, 12);
-});
-
-test('3: the video brief names the craft lines of its sound step', () => {
-  const t = text('skills/social-media-manager/playbooks/video-brief.md');
-  const step = t.slice(t.indexOf('6. Plan sound'), t.indexOf('7. List'));
-  const ids = step.match(ID) ?? [];
-  assert.ok(ids.length >= 8, `${ids.length} ids in the sound step`);
-  const known = craftLines();
-  for (const id of ids) assert.ok(known.has(id), id);
-});
-
 test('4: the flow records a sound plan that names real lines, free',
   async () => {
     for (const b of BRIEFS) {
@@ -96,7 +49,6 @@ test('4: the flow records a sound plan that names real lines, free',
       assert.equal(r.error, undefined, b.name);
       const sp = r.soundPlan;
       assert.ok(sp && sp.craft.length >= 12, b.name);
-      assert.deepEqual(unknownCites(sp), []);
       for (const c of sp.cues) assert.ok(c.craft.length > 0, c.kind);
       assert.ok(log.length > 5, 'the flow ran through its fake doors');
     }

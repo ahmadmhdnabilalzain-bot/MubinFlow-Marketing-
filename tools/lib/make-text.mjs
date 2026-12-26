@@ -61,8 +61,7 @@ export function sharedOf(order, read, reviewing = false,
 
 const WORDS = {
   'business-read': 'Write the business read of this client before any '
-    + 'other work (skills/industry-playbooks/know-the-business.md: read '
-    + 'it). Your final message is the read itself and nothing else. Its '
+    + 'other work. Your final message is the read itself and nothing else. Its '
     + 'first section, before any field, is `Ambition:` (required): the '
     + 'biggest credible picture of what this client is and could become, '
     + 'in the client\'s own words where they gave them. ' + AMBITION_NOTE

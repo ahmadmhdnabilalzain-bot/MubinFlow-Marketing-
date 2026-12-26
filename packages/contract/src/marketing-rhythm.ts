@@ -19,38 +19,37 @@ export type MarketingRhythmRow = {
   judgement: boolean;
 };
 
-const SMM = "skills/social-media-manager/playbooks/";
 const r = (platform: MarketingPlatformId, kind: MarketingContentKind,
   maxPerWeek: number, source: string): MarketingRhythmRow =>
-  ({ platform, kind, maxPerWeek, source: `${SMM}${source}`,
+  ({ platform, kind, maxPerWeek, source: `house judgement: ${source}`,
     judgement: true });
 
 /** The table. A platform and kind with no row has no known rhythm and
  * is refused. */
 export const MARKETING_RHYTHM: readonly MarketingRhythmRow[] = [
-  r("instagram", "image", 5, "platform-instagram.md (3 a week)"),
-  r("instagram", "carousel", 4, "platform-instagram.md (3 a week)"),
-  r("instagram", "short-video", 5, "platform-instagram.md (3 a week)"),
-  r("instagram", "story", 14, "platform-instagram.md (daily stories)"),
-  r("facebook", "image", 4, "platform-facebook.md (3 a week)"),
-  r("facebook", "short-video", 3, "platform-facebook.md (one reel)"),
-  r("facebook", "text", 3, "platform-facebook.md (3 a week)"),
-  r("facebook", "carousel", 2, "platform-facebook.md (3 a week)"),
-  r("tiktok", "short-video", 7, "platform-tiktok.md (3 to 4 a week)"),
-  r("x", "text", 14, "platform-x.md (one to two a day)"),
-  r("x", "image", 7, "platform-x.md (one to two a day)"),
-  r("x", "short-video", 3, "platform-x.md (3 a week otherwise)"),
-  r("linkedin", "text", 7, "platform-linkedin.md (2 to 3 plus 2)"),
-  r("linkedin", "image", 4, "platform-linkedin.md (2 to 3 plus 2)"),
-  r("linkedin", "carousel", 3, "platform-linkedin.md (2 to 3 plus 2)"),
-  r("linkedin", "article", 1, "platform-linkedin.md (2 to 3 plus 2)"),
-  r("linkedin", "short-video", 2, "platform-linkedin.md (2 to 3 plus 2)"),
-  r("youtube", "short-video", 5, "platform-youtube.md (Shorts)"),
-  r("youtube", "long-video", 1, "platform-strategy.md (one a month)"),
-  r("snapchat", "short-video", 7, "platform-snapchat.md (2 to 3 a week)"),
-  r("snapchat", "story", 14, "platform-snapchat.md (Stories)"),
-  r("google-business-profile", "text", 3, "platform-gbp.md (one a week)"),
-  r("google-business-profile", "image", 3, "platform-gbp.md (one a week)"),
+  r("instagram", "image", 5, "3 a week"),
+  r("instagram", "carousel", 4, "3 a week"),
+  r("instagram", "short-video", 5, "3 a week"),
+  r("instagram", "story", 14, "daily stories"),
+  r("facebook", "image", 4, "3 a week"),
+  r("facebook", "short-video", 3, "one reel"),
+  r("facebook", "text", 3, "3 a week"),
+  r("facebook", "carousel", 2, "3 a week"),
+  r("tiktok", "short-video", 7, "3 to 4 a week"),
+  r("x", "text", 14, "one to two a day"),
+  r("x", "image", 7, "one to two a day"),
+  r("x", "short-video", 3, "3 a week otherwise"),
+  r("linkedin", "text", 7, "2 to 3 plus 2"),
+  r("linkedin", "image", 4, "2 to 3 plus 2"),
+  r("linkedin", "carousel", 3, "2 to 3 plus 2"),
+  r("linkedin", "article", 1, "2 to 3 plus 2"),
+  r("linkedin", "short-video", 2, "2 to 3 plus 2"),
+  r("youtube", "short-video", 5, "Shorts"),
+  r("youtube", "long-video", 1, "one a month"),
+  r("snapchat", "short-video", 7, "2 to 3 a week"),
+  r("snapchat", "story", 14, "Stories"),
+  r("google-business-profile", "text", 3, "one a week"),
+  r("google-business-profile", "image", 3, "one a week"),
 ];
 
 /** The row for a platform and kind, if one exists. */

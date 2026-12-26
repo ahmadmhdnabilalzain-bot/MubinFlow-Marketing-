@@ -12,14 +12,6 @@ interface Case {
 }
 
 describe('the table', () => {
-  it('names a source file for every rule and exists on disk', async () => {
-    const fs = await import('node:fs');
-    for (const r of LEVEL_RULES) {
-      expect(r.file.length).toBeGreaterThan(0);
-      expect(fs.existsSync(new URL(`../../../../${r.file}`, import.meta.url)))
-        .toBe(true);
-    }
-  });
   it('never allows more at a lower level', () => {
     for (const r of LEVEL_RULES) {
       for (const l of [2, 3, 4] as const) {

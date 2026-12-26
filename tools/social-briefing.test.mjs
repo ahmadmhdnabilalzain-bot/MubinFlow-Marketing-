@@ -184,32 +184,6 @@ test("a failing call is a failed result, not a crash", async () => {
   assert.match(r.error, /boom/);
 });
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
-  "..");
-const PLAYBOOKS = ["briefing-first-meeting", "briefing-conduct",
-  "briefing-hard-cases"].map((n) => `skills/social-media-manager/playbooks/${
-  n}.md`);
-
-test("the playbooks keep the house words and the package facts", () => {
-  // 5ba: a social piece gets one free round
-  const text = PLAYBOOKS.map((f) => fs.readFileSync(path.join(ROOT, f),
-    "utf8")).join("\n");
-  assert.ok(!/\bAI\b/.test(text), "says AI");
-  assert.ok(!/\b(color|center|optimi[sz]e|organi[sz]e|behavior)\b/i
-    .test(text), "American spelling");
-  assert.ok(!/\b[58],000\b/.test(text), "states a package figure");
-  for (const w of ["12 pieces", "24 pieces",
-    "48 hours", "one free round", "password", "dialect", "must-haves"]) {
-    assert.ok(text.includes(w), `playbooks lack "${w}"`);
-  }
-  for (const f of PLAYBOOKS) {
-    const lines = fs.readFileSync(path.join(ROOT, f), "utf8").trimEnd()
-      .split("\n");
-    assert.ok(lines.length <= 300, `${f} has ${lines.length} lines`);
-    assert.ok(lines.every((l) => [...l].length <= 80), `${f} line length`);
-  }
-});
-
 test("the agent's instruction carries the format rules", () => {
   return import("./social-briefing-prompts.mjs").then(({ AGENT_SYSTEM }) => {
     assert.match(AGENT_SYSTEM, /sixty words or fewer/);

@@ -10,8 +10,9 @@ import { assemble } from './lib/model-door.mjs';
 import { SERVICES } from './lib/rules-kinds.mjs';
 import { talkSystem } from './lib/talk-system.mjs';
 import { buildSystem } from './media-review.mjs';
-import { agentIds, poolGrams, poolHits, roadsIn, seatOf }
+import { agentIds, codeRoads, poolGrams, poolHits, roadsIn, seatOf }
   from './lib/old-pool-cut.mjs';
+import { ALLOWED } from './lib/old-pool-allowed.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const grams = poolGrams(ROOT);
@@ -100,12 +101,29 @@ test('the runner and the agent files hold no road to it', () => {
   assert.deepEqual(tracked.flatMap((f) => roadsIn(f, read(f))), []);
 });
 
+const all = execFileSync('git', ['ls-files', '-z', 'tools', 'packages',
+  'apps', 'agents', 'engines', 'scripts', '.github'],
+{ cwd: ROOT, encoding: 'utf8', maxBuffer: 1e8 }).split('\0').filter(Boolean);
+
+test('no code file outside the pool names it, but those allowed', () => {
+  const found = codeRoads(ROOT, all);
+  assert.deepEqual(Object.entries(found).filter(([f]) => !ALLOWED[f])
+    .flatMap(([, hits]) => hits), []);
+  // an entry whose file no longer names it comes off the list
+  assert.deepEqual(Object.keys(ALLOWED).filter((f) => !found[f]), []);
+});
+
 test('a planted link of each kind is caught', () => {
   for (const line of ["join(root, 'skills', id)", '"../../skills/taste"',
     'read `skills/taste/SKILL.md`', 'knowledge-index/taste.json',
     "import { Knowledge } from './knowledge';", 'knowledge_search',
     'org/knowledge-pool.json',
-    '- Before any action, open the pool segments of the service(s).']) {
+    '- Before any action, open the pool segments of the service(s).',
+    'carries `hashtags` from the hashtag method in your pack',
+    "reviewFile(r, m, usd, ['skills/creative-director/SKILL.md']));",
+    "export const SEGMENT_FILE = 'skills/web-blocks/placeable.md';",
+    'the playbooks named briefing-first-meeting are how you run it',
+    'Your system text carries the knowledge of your service']) {
     assert.equal(roadsIn('x.ts', line).length, 1, line);
   }
   const passage = [...grams].find(() => true);
