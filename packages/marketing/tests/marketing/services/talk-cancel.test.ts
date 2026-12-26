@@ -10,6 +10,7 @@ import { CLIENT, m2aRig, runFor } from "./m2a-kit";
 import {
   answer, asked, call, close, talkOf, type Rig,
 } from "./talk-kit";
+import { rule } from "./refused-kit";
 import * as mt1 from "./mt1-kit";
 import { proposed, rig } from "./talk-probes-c";
 
@@ -198,4 +199,28 @@ describe("every app channel", () => {
     await settle(b.r, b.id, "copywriter", false);
     expect((await talkOf(b.r, b.id)).state).toBe("open");
   }, 30000);
+});
+
+describe("work ruled not to stand whose task is cancelled", () => {
+  it("is still held once everyone confirmed, with no redo bought",
+    async () => {
+      const r = await m2aRig();
+      const { h, id } = await asked(r);
+      await answer(r, id, "marketing-strategist", "Warm.");
+      for (let n = 1; n <= 3; n += 1) {
+        await close(r, id, "copywriter", false, `Not yet ${n}.`);
+        if (!(await talkOf(r, id)).ruler) {
+          await answer(r, id, "marketing-strategist", `A${n}.`);
+        }
+      }
+      const ruler = (await talkOf(r, id)).ruler!;
+      expect((await rule(r, id, ruler, { stands: false })).ok).toBe(true);
+      await cancel(r, h.task.id);
+      for (const who of marketingTalkWaits(await talkOf(r, id))) {
+        await close(r, id, who, true, "Understood.");
+      }
+      const t = await talkOf(r, id);
+      expect(t.stands).toBe(false);
+      expect(await hold(r)).toContain(id);
+    });
 });

@@ -10,6 +10,7 @@ import { MARKETING_TALK_ROUNDS, type MarketingTask }
   from "@payroll/contract";
 import {
   marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
+  marketingTalkDropped,
   marketingTalkFiled, marketingTalkUnmet,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
   marketingTalkWaits,
@@ -316,6 +317,7 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
     // after as many noes as there are rounds, a person is told instead
     const ok = marketingTalkUnmet(t) < MARKETING_TALK_ROUNDS
+      && !marketingTalkDropped(t)
       ? await marketingActAsk(tx, t, at, built)
       : await marketingActHeld(tx, t, at.now);
     if (!ok) {
