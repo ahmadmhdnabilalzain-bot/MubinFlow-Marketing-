@@ -207,11 +207,15 @@ function askManager(t) {
 export const silentHeld = (t) => t.state !== 'confirmed'
   && refusals(t).length > 0;
 
-/** True where nothing more is asked or bought on the talk by itself. */
-export const held = (t) => silentHeld(t) || (t.ruler !== undefined
+/** Held because somebody said nothing: a side gave no confirmation, or
+ * the manager was asked twice and gave no ruling. The clock asks these
+ * again; no other hold. */
+export const silent = (t) => silentHeld(t) || (t.ruler !== undefined
   && rulerAsks(t) >= 2
-  && !t.turns.some((x) => x.kind === 'ruling'))
-  || (waits(t) && spent(t));
+  && !t.turns.some((x) => x.kind === 'ruling'));
+
+/** True where nothing more is asked or bought on the talk by itself. */
+export const held = (t) => silent(t) || (waits(t) && spent(t));
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held

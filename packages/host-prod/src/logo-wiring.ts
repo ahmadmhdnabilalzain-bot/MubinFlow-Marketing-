@@ -99,7 +99,8 @@ function whenReady(missing: () => Promise<string[]>,
   return { brief: via("brief"), routes: via("routes"), adjust: via("adjust"),
     revise: via("revise"), fix: via("fix"), kit: via("kit"),
     gates: via("gates"), approve: via("approve"),
-    deliver: via("deliver"), maySpend: via("maySpend") };
+    deliver: via("deliver"), maySpend: via("maySpend"),
+    release: async (c, o, said) => (await to()).release?.(c, o, said) };
 }
 
 /** The logo order's machine and its jobs' ports. `given` stands in for
