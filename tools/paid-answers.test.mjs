@@ -7,7 +7,7 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
-import { command } from './lib/paid-answers.mjs';
+import { answeredMedia, command } from './lib/paid-answers.mjs';
 import { readAnswer } from './lib/gen-loop-answer.mjs';
 import { LoopRefusal } from './lib/gen-loop-config.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
@@ -124,3 +124,47 @@ test('an answer the loop cannot read is bought again, its repair is not',
     assert.deepEqual([first, again], [2, 1]);
     assert.ok(b && a);
   });
+
+test('a picture or a sound already paid for is read back; a changed shape, '
+  + 'picture or word is bought', async () => {
+  let paid = 0;
+  const op = { endpoint: 'fal-ai/x', body: { prompt: 'A shop front.',
+    image_size: { width: 1080, height: 1350 }, image_urls: ['data:a'] } };
+  const buy = (request) => command(() => withUsage(at('picture'),
+    () => answeredMedia(request, async () => {
+      paid += 1;
+      return { ok: true, files: [new Uint8Array([paid, 2])], cost: 40_000 };
+    })));
+  const a = await buy(op);
+  const b = await buy(op);
+  assert.equal(paid, 1);
+  assert.deepEqual([...b.files[0]], [...a.files[0]]);
+  assert.equal(b.cost, 0);
+  for (const body of [{ image_size: { width: 1080, height: 1920 } },
+    { prompt: 'A shop window.' }, { image_urls: ['data:b'] }]) {
+    await buy({ ...op, body: { ...op.body, ...body } });
+  }
+  assert.equal(paid, 4);
+  const spoken = () => command(() => withUsage(at('voice'),
+    () => answeredMedia({ text: 'Hello' }, async () => {
+      paid += 1;
+      return { ok: true, made: { bytes: Buffer.from('hi'), cost: 9 } };
+    })));
+  await spoken();
+  const again = await spoken();
+  assert.equal(paid, 5);
+  assert.equal(Buffer.from(again.made.bytes).toString(), 'hi');
+  assert.equal(again.made.cost, 0);
+});
+
+test('a render that failed is bought again', async () => {
+  let paid = 0;
+  const buy = () => command(() => withUsage(at('broken'),
+    () => answeredMedia({ a: 1 }, async () => {
+      paid += 1;
+      return { ok: false, code: 'render-refused', message: 'no' };
+    })));
+  await buy();
+  await buy();
+  assert.equal(paid, 2);
+});

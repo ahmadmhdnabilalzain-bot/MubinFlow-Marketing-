@@ -12,7 +12,15 @@ const ask = (name, step = 'draft') => withUsage({ job: 'INT-run', step,
   model: 'claude-sonnet-5-6', system: 'You answer.', task: name,
   work: 'draft' }));
 
-for (const name of ['one', 'two', 'three']) {
+if (ends.startsWith('both')) {
+  let open;
+  const gate = new Promise((r) => { open = r; });
+  await Promise.all([
+    piece('a', async () => { await ask('a1'); await gate; await ask('a2'); }),
+    piece('b', async () => { await ask('b1'); open(); }),
+  ]);
+  if (ends === 'both-fail') throw new Error('refused after both');
+} else for (const name of ['one', 'two', 'three']) {
   await piece(name, () => ask(name));
   if (ends === 'crash' && name === 'two') throw new Error('crashed');
   if (ends === 'refused' && name === 'three') {

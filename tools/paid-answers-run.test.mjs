@@ -64,3 +64,10 @@ test('a talk asks anew: it is not work', () => {
   assert.equal(run('talk'), 4);
   assert.equal(run('talk'), 1);
 });
+
+test('two pieces at once: neither is kept before it has finished', () => {
+  const run = world();
+  assert.equal(run('both-fail'), 3);
+  assert.equal(run('both'), 3);
+  assert.equal(run('both'), 0);
+});

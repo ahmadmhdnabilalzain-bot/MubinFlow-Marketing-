@@ -1,6 +1,7 @@
 // The spoken line of a film, straight from ElevenLabs with the cast
 // voice. The writer's seat may only add delivery tags: the words are the
 // client's approved ones, checked before anything is paid.
+import { answeredMedia } from './paid-answers.mjs';
 import { approvalOf, fileRecord, speechRecord }
   from './prompt-record.mjs';
 
@@ -33,8 +34,9 @@ export async function speakFilm({ text, voice, language }, p) {
       model: MODEL, requestSheet: '', asked: { format: 'mp3' } };
     const sheet = { sheet: 1, kind: 'voice', prompt,
       voice: { id: voice, language, form: 'standard' } };
-    const got = await p.metered('social-film-voice', () => elevenVoice
-      .generate({ ...p.ctx(), key }, req, sheet));
+    const got = await p.metered('social-film-voice', () => answeredMedia(
+      { req, sheet }, () => elevenVoice
+        .generate({ ...p.ctx(), key }, req, sheet)));
     if (got.ok === false) throw new Error(got.message);
     spent += got.made.cost / 1e6;
     const bytes = Buffer.from(got.made.bytes);

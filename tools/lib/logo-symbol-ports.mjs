@@ -5,6 +5,7 @@
 // (4ty). Every call is under the order's job and its usage gateway.
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
+import { answeredMedia } from './paid-answers.mjs';
 import './logo-tsx.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -195,7 +196,8 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
     checklist: files, jobs: paidJobsDir(), references: [], planId,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
   const got = await metered({ job, dir }, 'logo-symbol-picture',
-    'generation-specialist', () => m.runFalOp(c, op));
+    'generation-specialist', () => answeredMedia(op,
+      () => m.runFalOp(c, op)));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
   keptThenLetGo(dir, got);
