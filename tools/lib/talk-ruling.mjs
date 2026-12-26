@@ -50,9 +50,9 @@ const haveRead = (reply) => {
 };
 
 /** A turn that holds the talk until `reopen`. */
-const holding = (now, who, text, more) => ({ ok: true, held: true, talk: {
-  ...now, turns: [...now.turns, { by: who, kind: 'event', text,
-    at: new Date().toISOString(), refusal: true, ...more }] } });
+const holding = (now, at, who, text, more) => ({ ok: true, held: true,
+  talk: { ...now, turns: [...now.turns, { by: who, kind: 'event', text,
+    at: at(), refusal: true, ...more }] } });
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
 const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
@@ -83,7 +83,7 @@ export async function confirmHad(r, t, spec, at, file) {
     const got = await answered(now, spec, { ...now,
       answer: `${now.answer}\n\n${open}` }, file);
     if (got === LATER) return LATER;
-    if (!got) return holding(now, who, open);
+    if (!got) return holding(now, at, who, open);
     const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
       got.stands);
     if (!again.ok) return again;
@@ -94,7 +94,7 @@ export async function confirmHad(r, t, spec, at, file) {
     const h = await askUntil(now, who, () => spec.have(who, shown), haveRead,
       () => file(now));
     if (h === LATER) return LATER;
-    if (!h) return holding(now, who, `${who} gave no confirmation.`,
+    if (!h) return holding(now, at, who, `${who} gave no confirmation.`,
       { silent: true });
     const said = words(h.words, who);
     if (h.confirmed) return r.marketingTalkConfirm(now, who, said, at());
@@ -104,13 +104,13 @@ export async function confirmHad(r, t, spec, at, file) {
     // n: after a release no new ruling yet marks the first question
     if (n || askedBefore(now, who)) {
       // no refusal and no confirmation: the clock asks again (4rd)
-      return holding(now, who, `${who} still asks: ${said}`,
+      return holding(now, at, who, `${who} still asks: ${said}`,
         { silent: true });
     }
     const got = await answered(now, spec, now, file);
     if (got === LATER) return LATER;
     if (!got) {
-      return holding(now, who, `${NO_ANSWER}${who}: ${said}`,
+      return holding(now, at, who, `${NO_ANSWER}${who}: ${said}`,
         { silent: true });
     }
     const again = r.marketingTalkRuleAnswer(now, now.ruler, got.words, at(),
@@ -285,7 +285,7 @@ async function again(r, t, spec, at, file) {
   const got = await answered(now, spec, now, file);
   if (got === LATER) return LATER;
   if (!got) {
-    return holding(now, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
+    return holding(now, at, now.ruler, `${NO_WORD_ON_WORK}${t.to}.`,
       { silent: true });
   }
   return r.marketingTalkRuledAgain(now, now.ruler, got.words, at(),

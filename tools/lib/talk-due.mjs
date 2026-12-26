@@ -36,6 +36,15 @@ function silence(t) {
   return open.every((x) => x.silent) ? open.at(-1) : undefined;
 }
 
+/** The last turn that ends a silence: a seat confirmed or answered, or
+ * the manager first ruled. A silence after it is counted from itself. A
+ * question asked again is none, so it never restarts the rhythm. */
+const spokeAt = (turns) => {
+  const ruled = turns.findIndex((x) => x.kind === 'ruling');
+  return turns.findLastIndex((x, i) => x.kind === 'confirm'
+    || x.kind === 'answer' || i === ruled);
+};
+
 /** True where the clock asks `t` again at `at`. A new answer since the
  * silence asks at once. */
 export function due(t, at) {
@@ -44,8 +53,9 @@ export function due(t, at) {
   const now = sinceRelease(t);
   if (now.slice(now.lastIndexOf(held) + 1)
     .some((x) => x.kind === 'answer')) return true;
-  const first = now.find(quiet);
-  const woken = now.findLast((x) => x.reasked);
+  const fresh = now.slice(spokeAt(now) + 1);
+  const first = fresh.find(quiet) ?? held;
+  const woken = fresh.findLast((x) => x.reasked);
   let n = 0;
   if (woken) {
     while (dueAfter(n) <= minutes(first.at, woken.at)) n += 1;
