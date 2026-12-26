@@ -18,7 +18,8 @@ const ruler = (stands: boolean): MarketingTalkSeats => ({
   have: async () => ({ confirmed: true, words: "I have it." }) });
 const writer = (words: string) => async () =>
   ({ lines: PIECE.lines, words });
-const run = (more: Partial<PanelOptions>, piece = PIECE) => readPanel(piece, {
+const run = (more: Partial<PanelOptions>, piece = PIECE) => readPanel(piece,
+    { client: "demo",
   session: recorded(stubborn), model: "m",
   now: () => new Date("2026-12-25T10:00:00Z"),
   rewrite: writer("I changed line one."), ...more });

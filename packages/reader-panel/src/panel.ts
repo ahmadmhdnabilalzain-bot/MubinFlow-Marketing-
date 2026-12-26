@@ -29,6 +29,8 @@ export type Returned = { findings: Finding[]; notes: string[] };
 export type Rewritten = { lines: string[]; words: string };
 
 export type PanelOptions = {
+  /** Whose piece is read. */
+  client: string;
   session: ModelSession;
   /** The model name kept on every record. */
   model: string;
@@ -97,7 +99,7 @@ const cost = (rs: ReadingRecord[]) =>
  * the back-translation shows no drift. */
 export async function readPanel(piece: Piece, o: PanelOptions):
   Promise<PanelResult> {
-  const a: Ask = { session: o.session, model: o.model,
+  const a: Ask = { client: o.client, session: o.session, model: o.model,
     limits: o.limits ?? LIMITS };
   const now = o.now ?? (() => new Date());
   const records: ReadingRecord[] = [];

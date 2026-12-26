@@ -1,63 +1,49 @@
 // The answer of a session with no tools and no web, or whose only tool
-// hands the answer in, is kept by the print of its request, in the job's
-// folder (tools/lib/paid-answers.mjs): a run that died is not sold it
-// again. It is kept only once its reader took it. A session with any
-// other tool or the web is never given to this.
+// hands the answer in, is kept by the client and the print of what was
+// asked, in the job's folder (tools/lib/paid-answers.mjs): a run that died
+// is not sold it again. It is kept only once its reader took it. A
+// session with any other tool or the web is never given to this.
 import path from "node:path";
 import { printOf } from "../../../tools/lib/ask-print.mjs";
-import { locked } from "../../../tools/lib/gen-loop-lock.mjs";
+import { tryLock } from "../../../tools/lib/file-lock.mjs";
 import { accepts, answered } from "../../../tools/lib/paid-answers.mjs";
 import { jobDir, usageContext } from "../../../tools/lib/usage.mjs";
 
-/** A job that is one client's by its own name. */
-const ONE_CLIENT = /^(C-\d{4}-J\d{3}|INT-intake-.+)$/;
+/** What is asked, whole. `client` is whose words these are; a session
+ * that serves no client says "house". */
+export type Kept = { client: string } & Record<string, unknown>;
 
-/** Where `request` is kept and whose it is; null where no job names a
- * folder, or nothing says which client's words these are. */
-function place(request: Record<string, unknown>) {
+/** The lock of one ask, or null where no job names a folder. */
+function lockOf(request: Kept) {
   const c = usageContext();
-  const of = request["client"] ?? c.order
-    ?? (c.job && ONE_CLIENT.test(c.job) ? c.job : undefined);
   const dir = c.root && c.job ? jobDir(c.root, c.job) : null;
-  if (!dir || of === undefined) return null;
-  const whole = { ...request, of };
-  return { whole, lock: path.join(dir, "answers",
-    `${printOf(whole, c.job, c.step, c.role)}.lock`) };
+  return dir ? path.join(dir, "answers",
+    `${printOf(request, c.job, c.step, c.role)}.lock`) : null;
 }
 
-type Asked<T> = { answer: T; accept: () => void };
-/** The asks on their way in this process: a second one waits for them. */
-const flying = new Map<string, Promise<Asked<unknown>>>();
+/** Runs `fn` alone on `file` among all processes: a second one waits, and
+ * a holder that died frees it (tools/lib/file-lock.mjs). */
+async function alone<T>(file: string, fn: () => Promise<T>): Promise<T> {
+  let release: (() => void) | null;
+  while (!(release = tryLock(file))) {
+    await new Promise((done) => setTimeout(done, 100));
+  }
+  try { return await fn(); } finally { release(); }
+}
 
-/** `pay()`'s answer or the one on file for `request`, which is all that
- * is asked, the client included. `accept` files it: call it once the
- * reader has taken the answer. */
-export async function askedOnce<T>(request: Record<string, unknown>,
-  pay: () => Promise<T>): Promise<Asked<T>> {
-  const at = place(request);
-  if (!at) return { answer: await pay(), accept: () => {} };
-  const had = flying.get(at.lock);
-  if (had) return had as Promise<Asked<T>>;
-  const run = (async () => {
-    const { got, accept, returned } = await answered(at.whole,
+/** `pay()`'s answer, or the one on file for `request`. `read` says the
+ * reader takes it; two workers at once pay once. */
+export async function keptAnswer<T>(request: Kept, pay: () => Promise<T>,
+  read: (answer: T) => boolean): Promise<T> {
+  const lock = lockOf(request);
+  if (!lock) return pay();
+  return alone(lock, async () => {
+    const { got, accept, returned } = await answered(request,
       async () => ({ is_error: false, value: await pay(),
         result: "answer", total_cost_usd: 0, usage: {} }), () => true);
     returned();
-    return { answer: (got as { value: T }).value, accept };
-  })();
-  flying.set(at.lock, run);
-  try { return await run; } finally { flying.delete(at.lock); }
-}
-
-/** The same, where `read` says at once whether the reader takes it; two
- * workers at once, in this process or another, pay once. */
-export async function keptAnswer<T>(request: Record<string, unknown>,
-  pay: () => Promise<T>, read: (answer: T) => boolean): Promise<T> {
-  const whole = async () => {
-    const { answer, accept } = await askedOnce(request, pay);
+    const answer = (got as { value: T }).value;
     if (await accepts(read, answer)) accept();
     return answer;
-  };
-  const at = place(request);
-  return at ? locked(at.lock, whole) : whole();
+  });
 }

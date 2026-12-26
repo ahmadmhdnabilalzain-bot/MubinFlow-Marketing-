@@ -262,7 +262,8 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
   st: MarketingIntakeChatState, field?: MarketingIntakeUpload["field"]) {
   const name = marketingChatClean(f.name) || "file";
   const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
-  const r = d.reader ? await d.reader({ bytes: f.bytes, extension: ext,
+  const r = d.reader ? await d.reader({ client, bytes: f.bytes,
+    extension: ext,
     purpose: "other" }).catch(() => null) : null;
   if (r?.ok && marketingScrubbed(r.text).seen) {
     return marketingRefuse("upload-refused", `${name} holds a password or `

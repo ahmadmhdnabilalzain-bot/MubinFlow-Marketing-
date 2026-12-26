@@ -131,18 +131,21 @@ function slot(s, dir, print) {
     use: () => s.taken.set(print, n) };
 }
 
+function onFile(file) {
+  try { return read(file); } catch (e) {
+    if (!(e instanceof SyntaxError)) throw e;
+    const aside = `${file}.unreadable-${Date.now()}`;
+    fs.renameSync(file, aside);
+    console.warn(`paid answer cannot be read, set aside: ${aside}`);
+    return null;
+  }
+}
+
 /** What is on file for this ask, handed over free, or null. */
 function filed(s, dir, print, free, renew) {
   const { file, use } = slot(s, dir, print);
-  if (!fs.existsSync(file)) return null;
-  let rec;
-  try {
-    rec = read(file);
-  } catch (e) {
-    // a file that cannot be read is nothing on file: bought over
-    if (!(e instanceof SyntaxError)) throw e;
-    return null;
-  }
+  const rec = fs.existsSync(file) ? onFile(file) : null;
+  if (!rec) return null;
   const entry = entryOf(file, s.run, rec);
   if (rec.state === 'accepted') {
     use();

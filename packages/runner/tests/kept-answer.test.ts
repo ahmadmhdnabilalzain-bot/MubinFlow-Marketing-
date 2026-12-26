@@ -5,13 +5,16 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { command } from "../../../tools/lib/paid-answers.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import { keptAnswer } from "../src/kept-answer";
 
 const root = mkdtempSync(path.join(tmpdir(), "kept-"));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
+const files = (d: string): string[] => readdirSync(d,
+  { withFileTypes: true }).flatMap((e) => e.isDirectory()
+  ? files(path.join(d, e.name)) : [path.join(d, e.name)]);
 
 let paid = 0;
 const pay = (text: string) => async () => {
@@ -84,9 +87,24 @@ describe("a kept answer", () => {
     expect(paid).toBe(2);
   });
 
-  const files = (d: string): string[] => readdirSync(d,
-    { withFileTypes: true }).flatMap((e) => e.isDirectory()
-    ? files(path.join(d, e.name)) : [path.join(d, e.name)]);
+  it("sets an unreadable answer aside and says so once", async () => {
+    paid = 0;
+    const bad = { ...ask, prompt: "aside" };
+    const before = new Set(files(root));
+    await run("aside", () => keptAnswer(bad, pay("yes"), took));
+    const at = files(root).filter((x) => !before.has(x)
+      && x.endsWith(".json"));
+    expect(at).toHaveLength(1);
+    for (const f of at) writeFileSync(f, "{ cut");
+    const said = vi.spyOn(console, "warn").mockImplementation(() => {});
+    for (let n = 0; n < 3; n += 1) {
+      await run("aside", () => keptAnswer(bad, pay("yes"), took));
+    }
+    expect(paid).toBe(2);
+    expect(said).toHaveBeenCalledTimes(1);
+    expect(files(root).some((x) => x.includes(".unreadable-"))).toBe(true);
+    said.mockRestore();
+  });
 
   it("buys anew over a kept answer cut in half", async () => {
     paid = 0;
@@ -111,11 +129,11 @@ describe("a kept answer", () => {
     expect(paid).toBe(1);
   });
 
-  it("is not kept where nothing says whose words these are", async () => {
+  it("is bought twice for two clients with the same words", async () => {
     paid = 0;
-    const nobody = { system: "s", prompt: "p" };
-    await run("nobody", () => keptAnswer(nobody, pay("one"), took));
-    await run("nobody", () => keptAnswer(nobody, pay("two"), took));
+    await run("two-clients", () => keptAnswer(ask, pay("one"), took));
+    await run("two-clients", () =>
+      keptAnswer({ ...ask, client: "b" }, pay("two"), took));
     expect(paid).toBe(2);
   });
 });

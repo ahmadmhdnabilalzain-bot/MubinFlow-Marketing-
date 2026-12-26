@@ -20,6 +20,9 @@ export type MarketingCouncilAsk = {
    * first; the council counts the retry against the run's failure
    * budget and says whether it may go ahead (LEDGER 4mq). */
   retry?: () => boolean;
+  /** True where the council can read this answer: a store of answers
+   * files it only then. */
+  takes?: (answer: MarketingCouncilAnswer) => boolean;
 };
 
 /** A member's answer: its words and what the call cost, in USD. */

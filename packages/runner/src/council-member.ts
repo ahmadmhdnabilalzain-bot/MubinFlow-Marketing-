@@ -5,7 +5,7 @@
 // way work reaches an agent in a client job. Its last message is its
 // answer. The blind bench is a plain question with no packs: a judge
 // that holds none of the agency's habits.
-import { askedOnce } from "./kept-answer";
+import { keptAnswer } from "./kept-answer";
 import { marketingModelNow } from "@payroll/contract/ruling";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -153,13 +153,12 @@ export function split(prompt: string): { data: string; todo: string } {
     : { data: prompt.slice(0, at), todo: prompt.slice(at) };
 }
 
-/** A tool-free seat's answer: filed once the council has read it. */
-async function plain(c: MarketingClaudeMemberConfig,
+/** A tool-free seat's answer: kept once the council can read it. */
+function plain(c: MarketingClaudeMemberConfig,
   a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
-  const { answer, accept } = await askedOnce({ seat: c.id,
-    client: c.client, model: c.model, phase: a.phase, system: a.system,
-    prompt: a.prompt }, () => asked(c, a));
-  return { ...answer, confirm: () => accept() };
+  return keptAnswer({ client: c.client, seat: c.id, model: c.model,
+    phase: a.phase, system: a.system, prompt: a.prompt },
+  () => asked(c, a), (got) => a.takes?.(got) ?? false);
 }
 
 async function asked(c: MarketingClaudeMemberConfig,

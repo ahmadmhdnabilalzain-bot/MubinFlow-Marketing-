@@ -38,10 +38,11 @@ export const MAIL_READER_RULES = [
 /** The same short run over a mail (5ca). */
 export function runnerMailReader(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats) {
-  const read = reading<{ mail: string; figures: string[] }>(cfg, stats,
-    MAIL_READER_RULES, "mail");
+  const read = reading<{ mail: string; figures: string[];
+    client: string }>(cfg, stats, MAIL_READER_RULES, "mail");
   return async ({ job, role, service, ...i }: { mail: string;
-    figures: string[]; job: string; role: string; service: string }) => {
+    figures: string[]; job: string; role: string; service: string;
+    client: string }) => {
     // the meter's own words go to the door, never to the model
     const v = await withUsage({ job, step: "mail-read", role, service },
       () => read(i));
@@ -56,7 +57,7 @@ const READING_TOOL = { name: "reading", description: "Your judgement of "
     ok: { type: "boolean" }, lost: { type: "boolean" },
     reason: { type: "string" }, words: { type: "string" } } } };
 
-function reading<I = Parameters<MarketingWatch["read"]>[0]>(
+function reading<I extends { client: string }>(
   cfg: IntakeAgentsConfig, stats: IntakeAgentStats, rules: string,
   what: string) {
   let why = "kept";
@@ -85,7 +86,8 @@ function reading<I = Parameters<MarketingWatch["read"]>[0]>(
       cfg.limits.maxSeconds * 1000);
     try {
       // the one tool hands the answer in, so the answer is kept
-      const got = await keptAnswer({ seat: "watch", rules, first },
+      const got = await keptAnswer({ client: input.client, seat: "watch",
+        rules, first },
         () => ask(first, ctl.signal),
         (x) => Reading.safeParse(x).success);
       const p = Reading.safeParse(got);

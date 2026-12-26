@@ -29,7 +29,8 @@ describe("a seat whose answer is kept", () => {
       perCall: [] };
     const read = runnerMailReader({ session, limits: { maxSeconds: 30,
       maxTurns: 2, maxCostMicros: 1000 } } as never, stats as never);
-    const mail = { mail: "hello", figures: [], job: "INT-intake-demo",
+    const mail = { client: "demo", mail: "hello", figures: [],
+        job: "INT-intake-demo",
       role: "account-manager", service: "website" };
     for (let n = 0; n < 2; n += 1) {
       expect(await run(() => read(mail))).toEqual({ ok: true, reason: "" });

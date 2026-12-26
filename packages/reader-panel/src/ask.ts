@@ -11,6 +11,8 @@ export type Asked<T> = {
 };
 
 export type Ask = {
+  /** Whose piece is read. */
+  client: string;
   session: ModelSession; model: string; limits: RunLimits;
   /** Pictures the reader may open with `view_picture` (by number). */
   pictures?: string[];
@@ -57,7 +59,8 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
   };
   // kept only where the one tool hands the answer in
   const once = offered.length > 1 ? pay() : keptAnswer(
-    { seat: "panel", model: a.model, system, first, tools: offered }, pay,
+    { client: a.client, seat: "panel", model: a.model, system, first,
+        tools: offered }, pay,
     (x) => shape.safeParse(x.submitted).success);
   try {
     const end = await once.then((e) => e, (e: unknown) =>

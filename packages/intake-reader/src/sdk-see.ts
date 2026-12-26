@@ -15,7 +15,7 @@ import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
 import { PIN_ENV, takenFrom }
   from "../../../tools/lib/claude-pair.mjs";
-import { askedOnce } from "@payroll/marketing-runner/kept-answer";
+import { keptAnswer } from "@payroll/marketing-runner/kept-answer";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
 import { SONNET }
@@ -55,20 +55,17 @@ function mainModel(use: unknown, fallback: string): string {
 export function sdkSee(model: string = SONNET, exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
-  return async (r) => {
-    // one turn, no tools: the answer is filed once the reader reads it
-    const { answer, accept } = await askedOnce({ seat: "see", model,
-      system: r.system, prompt: r.prompt, parts: r.parts },
-    () => gatedCommand({ provider: "anthropic", model, query: r.prompt,
-      estimateUsd: 0.15 }, async (k) => {
-      const got = await seeOnce({ ...r,
-        system: knowledgeSystem(r.system, k),
-        prompt: knowledgeMessage(r.prompt, k) });
-      return { costUsd: got.costMicros / 1_000_000,
-        requestId: randomUUID(), ...got };
-    }));
-    return { ...answer, confirm: accept };
-  };
+  // one turn, no tools: kept once the reader can read it
+  return (r) => keptAnswer({ client: r.client, seat: "see", model,
+    system: r.system, prompt: r.prompt, parts: r.parts },
+  () => gatedCommand({ provider: "anthropic", model, query: r.prompt,
+    estimateUsd: 0.15 }, async (k) => {
+    const got = await seeOnce({ ...r,
+      system: knowledgeSystem(r.system, k),
+      prompt: knowledgeMessage(r.prompt, k) });
+    return { costUsd: got.costMicros / 1_000_000,
+      requestId: randomUUID(), ...got };
+  }), r.takes);
   async function seeOnce(r: SeeRequest):
   Promise<SeeReply & { units: Record<string, number> }> {
     const home = mkdtempSync(path.join(tmpdir(), "reader-home-"));

@@ -6,7 +6,7 @@ import {
 import type { GatePiece } from "../../../src/marketing/services/gate-types";
 
 const AR = ["مرحباً بكم في مقهانا", "قهوة طازجة كل صباح"];
-const base: GatePiece = { id: "p1", kind: "text", lines: AR,
+const base: GatePiece = { client: "demo", id: "p1", kind: "text", lines: AR,
   audience: "Residents of Dubai", channel: "Instagram caption",
   intent: "Welcome visitors; fresh coffee every morning." };
 const pass = { verdict: "passed", findings: [], words: "Fine." };
