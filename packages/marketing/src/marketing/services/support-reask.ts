@@ -10,8 +10,9 @@ import { marketingOk, type MarketingStore } from "../ports";
 import { marketingKeyedId } from "./common";
 import type { MarketingSupportDrafter } from "./support-answer";
 import {
-  marketingSupportAsked, marketingSupportLine, marketingSupportSaid,
+  marketingSupportAsked, marketingSupportSaid,
 } from "./support-asked";
+import { marketingSupportSay } from "./support-words";
 import { marketingTalkFollow } from "./talks";
 import { marketingTalkHeldAlarm } from "./talks-held";
 import { marketingTalkPeriod } from "./talks-s";
@@ -57,7 +58,7 @@ export async function marketingSupportReask(env: { store: MarketingStore;
     }
     return;
   }
-  const m = marketingTalkAnswer(t, t.to, marketingSupportLine(d.en), now);
+  const m = marketingTalkAnswer(t, t.to, marketingSupportSay(d), now);
   if (!m.ok) throw new Error(`support talk ${t.id}: ${m.why}`);
   const period = await marketingTalkPeriod(env.store, e.client, now);
   const r = await env.store.transaction(e.client, async (tx) => {

@@ -21,6 +21,9 @@ import {
 } from "./talks-acted";
 import { marketingLessonConfirmed } from "./lesson-talks";
 import { marketingHeldTalkJoined } from "./talks-join";
+import {
+  marketingSupportDoor, MARKETING_SUPPORT_FORM,
+} from "./support-words";
 import { marketingMeetingRefiled } from "./talks-meeting-again";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
@@ -319,9 +322,14 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       return marketingRefuse("already-decided", "the work does not stand: "
         + `${act}; words change nothing and the order stays held`);
     }
+    const said = rules ? i.answer : marketingSupportDoor(got.record,
+      i.answer);
+    if (said === null) {
+      return marketingRefuse("bad-input", MARKETING_SUPPORT_FORM);
+    }
     return apply(tx, env, i.consult, now, [i.consult], (t) => rules
         ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
-        : marketingTalkAnswer(t, run.agent, i.answer, now),
+        : marketingTalkAnswer(t, run.agent, said, now),
     i.choice === undefined ? {} : { choice: i.choice });
   });
   // refused as no act: told outside the move that was not stored

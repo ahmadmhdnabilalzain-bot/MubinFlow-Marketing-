@@ -163,12 +163,13 @@ describe("support: a matter passed up is confirmed back", () => {
   });
   const spoken = (t: { turns?: { kind: string; text: string }[]
     | undefined }) => (t.turns ?? []).filter((x) => x.kind !== "event");
-  it("to management: the answer is the seat's draft, not the code's line",
+  it("to management: the passing seat reads all the client would",
     async () => {
       const x = await supportTalk(false);
       const t = await only(x.r, "support");
-      expect(spoken(t).map((u) => u.text))
-        .toEqual(["We have sent it again."]);
+      const [said] = spoken(t).map((u) => u.text);
+      expect(said).toMatch(/^We have sent it again\..*management/);
+      expect(said).toContain("\nArabic: ");
     });
   it("asks a seat with no words three times, then holds", async () => {
     let asked = 0;
@@ -216,7 +217,7 @@ describe("support: a matter passed up is confirmed back", () => {
     const x = await supportTalk();
     const t = await only(x.r, "support");
     await close(x.r, t.id, t.asker, false, "Was it opened?");
-    expect((await answer(x.r, t.id, t.to, "Yes.")).ok).toBe(true);
+    expect((await answer(x.r, t.id, t.to, "Yes.\nArabic: نعم.")).ok).toBe(true);
     expect((await close(x.r, t.id, t.asker, true)).ok).toBe(true);
     expect(await hold(x.r)).toBe("");
   });

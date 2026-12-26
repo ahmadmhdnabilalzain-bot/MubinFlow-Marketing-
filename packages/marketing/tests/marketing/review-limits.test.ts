@@ -66,7 +66,7 @@ const sent = async (env: Awaited<ReturnType<typeof world>>) => {
 describe("a support reply is sent whole", () => {
   const draft = (settled: boolean): MarketingSupportDrafter =>
     async () => ({ ok: true, en: long(PAST.reply, "EN-END"),
-      ar: long(PAST.reply, "AR-END"), settled });
+      ar: `رد: ${long(PAST.reply, "AR-END")}`, settled });
 
   it("when the seat settles it", async () => {
     const env = await world();

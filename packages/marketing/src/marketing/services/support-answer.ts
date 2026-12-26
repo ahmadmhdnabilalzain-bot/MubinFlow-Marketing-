@@ -9,12 +9,17 @@
 // with only a plain line, and no person is waited for in between. A
 // drafter that fails leaves the entry open for the next pass.
 import {
-  marketingClientLine,
   type MarketingSupportEntry, type MarketingSupportReply,
 } from "@payroll/contract";
 import type { MarketingNotify } from "../ports/notify";
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
+import {
+  marketingManagementLine, MARKETING_OWNER_REPLY_DAYS,
+} from "./support-line";
+import {
+  marketingSupportOwnerLine, marketingSupportSay,
+} from "./support-words";
 import {
   marketingSupportAsked as asked, marketingSupportLine as line,
   marketingSupportSaid as said,
@@ -48,20 +53,6 @@ export type MarketingSupportDrafter =
 export type MarketingSupportPass = { answered: number; escalated: number;
   held: number; owner: number; failed: number; deferred: number };
 
-/** The working days a client is told to wait for management. */
-export const MARKETING_OWNER_REPLY_DAYS = 2;
-/** "within 2 working days" in each language (Arabic has the dual). */
-const daysWords = (n: number) => marketingClientLine(
-  n === 1 ? "support-answer.daysOne" : n === 2 ? "support-answer.daysTwo"
-    : n <= 10 ? "support-answer.daysFew" : "support-answer.daysMany",
-  { n });
-/** The honest line added to the last seat's draft (LEDGER 4td). */
-export const marketingManagementLine = (days: number) => {
-  const d = daysWords(days);
-  return { en: marketingClientLine("support-answer.management",
-    { days: d.en }).en, ar: marketingClientLine("support-answer.management",
-    { days: d.ar }).ar };
-};
 const MAX_PER_PASS = 20;
 const HOUR = 3_600_000;
 /** A reply over its cap is tried again after 1, 2, 4 and 8 hours; after
@@ -141,7 +132,7 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
       return;
     }
     if (text && round > 1
-      && !await back(env, e, seat, text.en)) {
+      && !await back(env, e, seat, marketingSupportSay(text))) {
       out.failed += 1;
       return;
     }
@@ -171,7 +162,9 @@ async function back(env: Env, e: MarketingSupportEntry, seat: string,
     // what happened, and nobody's speech
     event: "answerer",
     question: `The support matter "${e.matter}" (entry ${e.id}) was `
-      + "passed up." },
+      + "passed up. The client is sent both languages: read both. An "
+      + "answer is the English words, then a new line `Arabic:` and the "
+      + "Arabic." },
   { now, period: await marketingTalkPeriod(env.store, e.client, now) });
   return r.ok;
 }
@@ -192,8 +185,10 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
     out.failed += 1;
     return;
   }
-  // the seat's draft only: the management line is the code's, for the client
-  if (round > 1 && !await back(env, e, seat, d ? line(d.en) : undefined)) {
+  // the passing seat reads all the client would, the line about
+  // management included
+  if (round > 1 && !await back(env, e, seat,
+    d ? marketingSupportSay(text) : undefined)) {
     out.failed += 1;
     return;
   }
@@ -234,3 +229,5 @@ async function defer(env: Env, e: MarketingSupportEntry, seat: string,
   }
   out.deferred += 1;
 }
+
+export { marketingManagementLine, MARKETING_OWNER_REPLY_DAYS };
