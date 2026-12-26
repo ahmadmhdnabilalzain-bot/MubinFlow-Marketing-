@@ -30,21 +30,35 @@ const TAKE = 'The creative director wrote it again on the manager\'s '
   + 'ruling and you have to use it: take it, or send it back with the '
   + 'point still open.';
 
-/** One seat call, metered; silence is asked again once, then stops. */
-function seatCall({ ctx, deps }) {
+/** One seat call, metered. A ruling's steps hand an empty answer to the
+ * engine; any other silence is asked again once, filed on the talk as the
+ * engine files one, and stops the run. */
+function seatCall({ ctx, deps, silence }) {
   return async (role, step, task) => {
     const s = await agentSeat(role);
-    for (let n = 0; n < 2; n += 1) {
+    const engine = step === 'rule' || step === 'have';
+    for (let n = 0; n < (engine ? 1 : 2); n += 1) {
       const got = await withUsage({ job: ctx.jobNumber, step: `opening-${
         step}`, role, service: 'website', root: deps.jobsRoot,
       spend: ctx.order.spend }, () => orderAsk(deps.ask ?? claudeAsk,
         ctx.file)({ channel: CHANNEL, model: s.model,
         system: s.system, task, step: 'review' }));
+      if (engine) return got.text ?? '';
       if (String(got.text ?? '').trim()) return got.text;
     }
+    await silence(role);
     throw new Error(`talk: ${role} gave no words, asked twice`);
   };
 }
+
+/** `role`'s silence on the talk `id`: the clock asks it again. */
+const silenceOn = (kept, id) => async (role) => {
+  const t = kept.talks.find((x) => x.id === id);
+  t.turns.push({ by: role, kind: 'event',
+    text: `${role} gave no confirmation.`, at: new Date().toISOString(),
+    refusal: true, silent: true });
+  await kept.save();
+};
 
 /** The note as it stands: the director's new one replaces the old. */
 const standing = (talk, note) => (latest(talk, note) === note ? note
@@ -73,8 +87,8 @@ export function closedNote(ctx, note) {
  * use of it, as blocks for its task. */
 export async function openingTalk(ctx, deps, note) {
   const kept = talksOf(ctx);
-  const say = seatCall({ ctx, deps });
   const id = idOf(note);
+  const say = seatCall({ ctx, deps, silence: silenceOn(kept, id) });
   const answer = (words) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${
     words === note ? '' : `The director said: ${words}`}`);
   const run = () => settle(kept.talks, { id, channel: CHANNEL,
