@@ -7,6 +7,7 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { handInWhy } from './hand-in.mjs';
 import { heldRow } from './held-row.mjs';
 import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
@@ -75,7 +76,7 @@ function holdFor(a, talk, unlifted) {
   order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
     seat: a.maker, at: new Date().toISOString(),
     why: unlifted ? `${talk.id} is held: ${unlifted}`
-      : `${talk.id} is held until a new take meets the ruling` })];
+      : handInWhy(talk, a.maker), clock: !unlifted })];
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 

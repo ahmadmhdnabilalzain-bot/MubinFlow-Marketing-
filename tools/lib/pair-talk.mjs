@@ -5,6 +5,9 @@
 // the maker takes it on, a version not judged before comes (`v.version`),
 // and the judge confirms that version; else the piece stays held.
 import { fileWork } from './ruling-case.mjs';
+import path from 'node:path';
+import { handInWhy } from './hand-in.mjs';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
@@ -81,7 +84,7 @@ export function stopIfRuled(talk) {
  * (`words`), and names its own channel, piece and judge. */
 export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   opener = 'creative-director', piece, passed = v.outcome === 'win',
-  words = sentence(v), handed = `round ${v.round}`, pictures = [],
+  words = sentence(v), handed = `round ${v.round}`, pictures = [], job,
   text: pieceText = '' }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
@@ -122,5 +125,18 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     console.log(`held: ${e.message}`);
   }
   save();
+  handInRow(talk, maker, job);
   return talk;
+}
+
+/** The open row of a ruled piece not yet handed in again; gone once it is.
+ * `job` names the order the row holds, in the jobs folder. */
+function handInRow(talk, maker, job) {
+  const root = process.env.MF_JOBS_ROOT;
+  if (!job || !root || !talk) return;
+  const dir = path.join(root, job);
+  if (ruledStop(talk) && !talk.acted) {
+    fileHeldIn(dir, { order: job, matter: talk.id, seat: maker,
+      why: handInWhy(talk, maker), clock: true });
+  } else rowGoneIn(dir, talk.id);
 }

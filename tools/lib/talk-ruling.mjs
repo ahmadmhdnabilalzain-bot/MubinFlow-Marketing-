@@ -289,8 +289,9 @@ export async function carryOut(r, t, spec, at, file) {
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
-  // nothing is made from another file than the one ruled on
-  const changed = changedSince(t.prints);
+  // where the make is bought from the ruled file (`pinned`), nothing is
+  // made from another; elsewhere the new work replaces the file
+  const changed = spec.pinned ? changedSince(t.prints) : null;
   if (changed && !releasedSince(t)) {
     return heldOnFile(t, changedSays(changed), at());
   }

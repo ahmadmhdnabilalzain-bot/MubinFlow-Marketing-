@@ -80,7 +80,7 @@ export async function reviewTalk(ctx, { version, ok, points, taste }) {
   const refusal = ok ? store.talks.find((t) => t.id === id)?.work?.refusal
     : taste ? 'taste' : 'hard';
   const seats = { ...doorSeats(ask, refusal === 'taste' ? TASTE_RULING
-    : RULING), act: ruledAct(ctx) };
+    : RULING), act: ruledAct(ctx), pinned: true };
   const spec = { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
     about: open ? undefined : said, fact: filedAs(version, drawn),
@@ -146,12 +146,14 @@ export async function holdPicture(ctx, talk, said) {
 export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
+  // what a ruling cannot lift is said first, on the held row
+  const hard = talk.stands === true
+    ? cannotLift(readRecord(r.out)?.findings) : '';
+  if (hard) return holdPicture({ file, step, jobNumber, deps }, talk, hard);
   if (talk.stands !== true || talk.work?.refusal !== 'taste') {
     return holdPicture({ file, step, jobNumber, deps }, talk,
       `the picture is refused and no new one is left to buy: ${ruling.text}`);
   }
-  const hard = cannotLift(readRecord(r.out)?.findings);
-  if (hard) return held(step, hard);
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);

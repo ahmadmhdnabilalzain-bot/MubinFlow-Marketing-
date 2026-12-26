@@ -110,7 +110,7 @@ export async function fileBeat(file, v, say, ours) {
   keepJson(file, { ...v, ...(talks ? { talks } : {}),
     ...(ruledOn ? { ruledOn } : {}) });
   const passed = v.outcome === 'ours';
-  return stopIfRuled(await pairTalk(file, v, {
+  return stopIfRuled(await pairTalk(file, v, { job: JOB,
     maker: 'web-developer', say, passed, text: ours,
     channel: 'interface-beat', handed: `verdict of ${v.date}`,
     words: passed ? 'the blind judge found ours the better'
