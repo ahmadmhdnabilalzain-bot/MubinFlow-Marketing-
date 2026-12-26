@@ -9,15 +9,16 @@
 import {
   marketingTalkActed, marketingTalkDue, marketingTalkForced,
   marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
-  marketingTalkMemory, marketingTalkMended,
+  marketingTalkMemory, marketingTalkMended, marketingTalkSilenced,
+  marketingTalkRetry,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkRuling, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import type { MarketingSeat } from "./approve";
 import { parseReceipt, receiptTask } from "./protocol";
 
-const READER = "arabic-editor";
-const WRITER = "copywriter";
+export const READER = "arabic-editor";
+export const WRITER = "copywriter";
 export type ArabicRole = "editor" | "second";
 
 /** The talk as it stands when a seat is called. */
@@ -44,6 +45,39 @@ export class ArabicTalks {
     const got = await Promise.all((["editor", "second"] as const).map((r) =>
       marketingTalkLine(this.shelf, this.id(r))));
     return got.flatMap((line) => line.slice(-2));
+  }
+
+  /** A run that takes up a talk held by silence asks that side afresh:
+   * the order's clock decides when the run is, this is its one asking. */
+  async wake() {
+    for (const t of await this.all()) {
+      const turns = t.turns!;
+      const from = turns.map((x) => x.silent === true).lastIndexOf(true);
+      if (t.state === "confirmed" || from < 0
+        || turns.slice(from).some((x) => x.reasked)) continue;
+      // every seat's count starts afresh, as on "try again"
+      const again = marketingTalkRetry(t, this.now());
+      await this.shelf.put({ ...again, turns: [...again.turns!, {
+        by: turns[from]!.by, kind: "event", at: this.now(), reasked: true,
+        text: "The confirmation is asked again." }] });
+    }
+  }
+
+  /** A text held for silence: each open talk says whose, as the order
+   * tools' clock reads it. `mute` is the side the run saw say nothing;
+   * else the manager who gave no ruling, or a side the talk gave up on. */
+  async unheard(mute?: string) {
+    for (const t of await this.all()) {
+      if (t.state === "confirmed") continue;
+      const unruled = t.ruler !== undefined
+        && !t.turns!.some((x) => x.kind === "ruling");
+      const who = mute ?? (unruled ? t.ruler : marketingTalkSilenced(t)[0]);
+      if (who === undefined) continue;
+      await this.shelf.put({ ...t, turns: [...t.turns!, {
+        by: who as typeof t.asker, kind: "event",
+        text: `${who} gave no confirmation.`, at: this.now(),
+        refusal: true, silent: true }] });
+    }
   }
 
   async held(): Promise<string | null> {
@@ -92,12 +126,20 @@ export class ArabicTalks {
     for (const t of await this.all()) {
       if (t.state === "confirmed") continue;
       const role = t.id.startsWith(this.id("second")) ? "second" : "editor";
-      const up = await marketingTalkUp(marketingTalkForced(t), {
-        rule: async (u) => rulingOf(await ruler.ask(
+      let up: MarketingTalk;
+      try {
+        up = await marketingTalkUp(marketingTalkForced(t), {
+          rule: async (u) => rulingOf(await ruler.ask(
           `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`)),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seats[role]).ask(receiptTask(u.answer!))),
-      }, this.now, (x) => this.shelf.put(x));
+        }, this.now, (x) => this.shelf.put(x));
+      } catch (e) {
+        // no ruling came: the talk stays as kept, and says whose silence.
+        // Any other fault is the run's own.
+        if (!NO_RULING.test(e instanceof Error ? e.message : "")) throw e;
+        continue;
+      }
       await this.shelf.put(up);
       if (up.state === "confirmed" && up.stands === true) lifted.push(role);
     }
@@ -105,6 +147,7 @@ export class ArabicTalks {
   }
 }
 
+const NO_RULING = /gave no words|did not say the work stands/u;
 const RULE = "A reader and the writer did not agree on a text. Rule. "
   + "Reply with one JSON object only: {\"stands\": true or false, "
   + "\"words\": \"your ruling, two sentences\"}. stands true: the text "

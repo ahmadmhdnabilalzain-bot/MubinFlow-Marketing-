@@ -64,3 +64,15 @@ packages/arabic-gate/tests/same-line.test.ts.
 Expectations changed: talk-ruling.test.ts and talk-restart.test.ts had a
 writer that handed the same line back on the ruling and was approved; it
 now changes the line.
+
+## Arabic gate on the order tools' clock (lead's ruling)
+
+The gate's talks lie in job files, so a silent reader, writer or manager
+is now filed on the talk as silence: the sweep files a clocked row, the
+next run asks that side afresh, and the row goes on the gate's own yes.
+A ruler that gives no ruling now ends the run held with its record, where
+it threw before. Red first: tools/arabic-gate-clock.test.mjs.
+
+tools/talk-clock-kinds.test.mjs places each kind on one clock. Named as
+on neither: floor-guide (no order), read-back (goes in merge 3) and
+floor-judge (app judges and tool shelf talks: two homes).

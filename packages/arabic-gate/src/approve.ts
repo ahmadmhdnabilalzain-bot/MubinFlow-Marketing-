@@ -20,7 +20,9 @@ import type {
 } from "./types";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import type { MarketingTalkShelf } from "@payroll/engine/marketing";
-import { ArabicTalks, type ArabicRole } from "./talks";
+import {
+  ArabicTalks, READER, WRITER, type ArabicRole,
+} from "./talks";
 import {
   ask, evaluate, hasArabic, SeatDown, type Fault,
 } from "./judge";
@@ -85,7 +87,10 @@ export async function marketingArabicApproved(
   let base = input.lines;
   const rounds: Round[] = [];
   const talks = new ArabicTalks(input.subject, now, d.talks);
+  await talks.wake();
   let held: string | undefined;
+  // the side that said nothing, where one did
+  let mute: string | undefined;
   const earlier: string[] = [];
   // a ruling lifts a reader once, and sends the text back once: over
   // restarts too, so a ruling already on the shelf has used it
@@ -110,7 +115,11 @@ export async function marketingArabicApproved(
         : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "),
         v.words ?? "");
     }
-    if (r.unreadable) { held = r.unreadable; break; }
+    if (r.unreadable) {
+      held = r.unreadable;
+      if (/^the (editor|second) /u.test(held)) mute = READER;
+      break;
+    }
     // what a ruling says the writer must now do with the text
     let order = await talks.owed();
     if (r.faults.length === 0) {
@@ -180,6 +189,7 @@ export async function marketingArabicApproved(
     if (words === null
       && (order !== "" || await talks.held() !== null)) {
       held = "the writer did not say what it changed";
+      mute = WRITER;
       break;
     }
     if (words !== null) await talks.answer(words);
@@ -196,6 +206,7 @@ export async function marketingArabicApproved(
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {
     await talks.finish(d);
+    await talks.unheard(mute);
   }
   const open = await talks.held();
   if (held === undefined && open !== null) held = open;
