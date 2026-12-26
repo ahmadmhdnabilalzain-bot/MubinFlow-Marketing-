@@ -1,12 +1,19 @@
 // Runs the real card run (cards-drop) on recorded stand-ins: every card a
 // dropper loses is answered by its writer and the dropper confirms.
 import 'tsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { counted } from './calls.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
 import { runCards } from '../lib/cards-run.mjs';
 import { MODELS, ownOrder } from '../lib/cards-test-kit.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
+
+/** A scratch folder: the rule read refuses where it cannot file. */
+const folder = () => ({
+  jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'cards-')) });
 
 /** A seat of the talk as `say` gives it: `agrees` for the writer,
  * `yes` for the dropper's confirmation, `stands` for the manager. */
@@ -31,7 +38,8 @@ export async function run({ silent = false, ...say } = {}) {
     return { text: silent ? '' : JSON.stringify(reply(q, say)), costUsd: 0,
       model: q.model };
   };
-  const rec = await runCards(order, { ask: counted(ask), models: MODELS,
+  const rec = await runCards(order, { ...folder(),
+    ask: counted(ask), models: MODELS,
     job: 'INT-talk-drop' });
   return { rec, asked };
 }

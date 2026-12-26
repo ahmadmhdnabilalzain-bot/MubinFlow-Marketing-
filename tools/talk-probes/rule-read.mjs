@@ -1,5 +1,8 @@
 // Runs the real rule round (mendRound) for the rule-read channel.
 import 'tsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
@@ -27,9 +30,15 @@ const ask = async (r) => {
   return opus({ findings: r.task.split('--- your')[0].includes(BAD)
     ? [fault] : [], notes: [], setAside: null });
 };
+/** The folder every caller of the rule read must name. */
+const folder = () => {
+  const rows = fs.mkdtempSync(path.join(os.tmpdir(), 'rr-'));
+  return { rows, kept: path.join(rows, 'rule-reads'), job: 'INT-rr' };
+};
 const run = (write, o = {}) => mendRound({ sections: SECTIONS,
   ask: counted(ask), write: counted(write),
-  role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }], ...o });
+  role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }],
+  ...folder(), ...o });
 const got = async (p) => (await p).get('c1').record;
 
 export default async function probe() {
