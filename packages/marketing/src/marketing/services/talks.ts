@@ -25,6 +25,7 @@ import {
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
+import { MARKETING_TALK_WAIT } from "./talks-confirm-wait";
 import { marketingTalkOldPast } from "./talks-before";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
@@ -161,8 +162,10 @@ async function moreOut(tx: Tx, t: MarketingTalk): Promise<boolean> {
 async function resumeOpener(tx: Tx, t: MarketingTalk):
   Promise<boolean> {
   const got = await tx.get(t.client, "task", t.askerTask);
+  // a task whose run already ended is not run again to confirm
   if (!got.ok || got.record.state !== "blocked"
-    || got.record.blockedReason !== "consult") return false;
+    || got.record.blockedReason !== "consult"
+    || got.record.blockedNote === MARKETING_TALK_WAIT) return false;
   const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
     = got.record;
   const pick = t.choice === undefined ? undefined : t.options?.[t.choice];
