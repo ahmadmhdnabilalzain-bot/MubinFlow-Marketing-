@@ -2,7 +2,8 @@
 // forward: one set of hooks for the sign-up flow, used by the host and
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
 import { marketingChatKey } from "@payroll/contract";
-import { heldReasons } from "@payroll/marketing-signup";
+import { heldReasons, secondReason, secondsOf }
+  from "@payroll/marketing-signup";
 import { fileMatter } from "@payroll/marketing-worker-service";
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
 import { adsFormGate } from "./ads-checkout";
@@ -71,22 +72,29 @@ const unpricedOf = (prod: ProdHost | undefined) =>
         kind: "price-not-set", at: prod.time.iso(), reasons: [why] });
   };
 
-/** Money taken and held: the account manager's matter, filed once. */
+/** Money held, or paid twice: the account manager's matter, each filed
+ * once. */
 const heldOf = (prod: ProdHost | undefined) =>
   async (o: Parameters<typeof heldReasons>[0]
     & { client: string; id: string }) => {
     if (!prod) {
-      console.error("payment held, no host to tell", o.client, o.id);
+      console.error("money to settle, no host to tell", o.client, o.id);
       return;
     }
     const records = pgRecords(prod.db, prod.time.iso);
-    const key = `${o.client}/${o.id}/payment-held`;
-    if (await records.get("senior-queue", key)) return;
-    await records.put("senior-queue", key, { client: o.client,
-      order: o.id, seat: "account-manager", kind: "payment-held",
-      status: "open", at: prod.time.iso(),
-      reasons: heldReasons(o),
-      by: { kind: "system", id: "payments" } });
+    const file = async (kind: string, at: string, reasons: string[]) => {
+      const key = `${o.client}/${o.id}/${at}`;
+      if (await records.get("senior-queue", key)) return;
+      await records.put("senior-queue", key, { client: o.client,
+        order: o.id, seat: "account-manager", kind, status: "open",
+        at: prod.time.iso(), reasons,
+        by: { kind: "system", id: "payments" } });
+    };
+    if (o.held) await file("payment-held", "payment-held", heldReasons(o));
+    for (const x of secondsOf(o)) {
+      await file("payment-twice", `payment-twice/${x.session}`,
+        [secondReason(o, x)]);
+    }
   };
 
 /** The hooks. The ads form lives in the production host's database, so

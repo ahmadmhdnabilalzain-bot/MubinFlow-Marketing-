@@ -90,9 +90,7 @@ export function atPageSum(o: Order, e: PayEvent): Order {
 export function holding(o: Order, e: PayEvent, at: string,
   owed: Owed | undefined): Order {
   if (o.held) {
-    return o.held.session === e.session ? o : { ...o, differs: [
-      ...(o.differs ?? []), { session: e.session, dueFils: 0,
-        paidFils: e.amount }] };
+    return o.held.session === e.session ? o : twice(o, e, at);
   }
   const why = heldWhy(owed);
   // held for the same order, it waits at the sum of the page paid
@@ -106,14 +104,34 @@ export function holding(o: Order, e: PayEvent, at: string,
 
 const aed = (fils: number) => `AED ${(fils / 100).toFixed(2)}`;
 
+type Money = Pick<Order, "held" | "pages" | "service"
+  | "orderedServices" | "grossFils" | "creditFils" | "differs">;
+
+/** Payments taken on top of the one the order stands on. */
+export const secondsOf = (o: Pick<Order, "differs">) =>
+  (o.differs ?? []).filter((x) => x.dueFils === 0);
+
 /** What the Account Manager's matter says of held money: the client's
  * sentence, and both services and sums when the order moved on. */
-export function heldReasons(o: Pick<Order, "held" | "pages" | "service"
-  | "orderedServices" | "grossFils" | "creditFils">): string[] {
-  const why = o.held?.why ?? "a payment is held";
-  const was = o.held && o.pages?.[o.held.session]?.split("|")[0];
+export function heldReasons(o: Money): string[] {
+  if (!o.held) return secondsOf(o).map((x) => secondReason(o, x));
+  const was = o.pages?.[o.held.session]?.split("|")[0];
   const now = o.service ?? (o.orderedServices ?? []).join("+");
-  return !o.held || !was || was === now ? [why] : [why,
+  return !was || was === now ? [o.held.why] : [o.held.why,
     `${aed(o.held.amountFils)} was paid on the page for ${was}; the `
     + `order now names ${now} at ${aed(o.grossFils - o.creditFils)}.`];
 }
+
+export const secondReason = (o: Money, x: { paidFils: number }) =>
+  `A second payment: ${aed(o.held?.amountFils
+    ?? o.grossFils - o.creditFils)} paid for the order, then `
+  + `${aed(x.paidFils)} more.`;
+
+export const SECOND = "We received a second payment for this order. Our "
+  + "team will write to you about it.";
+
+/** The order with one more payment on record, and the client told. */
+export const twice = (o: Order, e: PayEvent, at: string): Order => ({ ...o,
+  differs: [...(o.differs ?? []), { session: e.session, dueFils: 0,
+    paidFils: e.amount }],
+  notices: [...o.notices, { kind: "held", at, text: SECOND }] });

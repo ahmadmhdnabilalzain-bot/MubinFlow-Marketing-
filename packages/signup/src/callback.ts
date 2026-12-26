@@ -3,8 +3,8 @@
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
 import type { Book, Order } from "./book";
-import { atPageSum, holding, pageDiffers, serviceDiffers, type Owed }
-  from "./held";
+import { atPageSum, holding, pageDiffers, secondsOf, serviceDiffers,
+  twice, type Owed } from "./held";
 import { ensureInvoice, type Supplier } from "./invoice";
 import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -64,6 +64,7 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
       ? holding(now, e, at, hold.owed) : nextOf(now, e, at));
   if (hold && first && !o.held) await tellHeld(d, o);
   else if (e.kind === "paid") await finishPaid(d, o.client, o.id);
+  if (first) await tellSecond(d, o, e.session);
   return { ok: true, applied: first };
 }
 
@@ -73,6 +74,14 @@ Promise<{ owed: Owed | undefined } | undefined> {
   if (o.held) return { owed: undefined };
   const owed = await d.owed?.(o);
   return owed || pageDiffers(o, session) ? { owed } : undefined;
+}
+
+/** A payment on top of another: our team hears of it. */
+async function tellSecond(d: CallbackDeps, o: Order, session: string) {
+  const now = await d.book.order(o.client, o.id);
+  if (now && secondsOf(now).some((x) => x.session === session)) {
+    await d.onHeld?.(now);
+  }
 }
 
 async function tellHeld(d: CallbackDeps, o: Order) {
@@ -132,9 +141,12 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
     }
   }
   if (o.held?.session === e.session) return { ok: true, applied: false };
+  const at = d.now().toISOString();
   await d.book.amend(o.client, o.id, (now) => taken(now, e.session) ? {}
+    : now.state === "paid" || now.held ? twice(now, e, at)
     : { differs: [...(now.differs ?? []), { session: e.session,
       dueFils: now.grossFils - now.creditFils, paidFils: e.amount }] });
+  await tellSecond(d, o, e.session);
   return { ok: true, applied: true };
 }
 
@@ -166,9 +178,7 @@ function nextOf(o: Order, e: PayEvent, at: string): Order {
   }
   if (o.state !== "paid") return paid(atPageSum(o, e), at, e.invoice);
   // paid already, and this is another page: a second payment
-  return o.session === e.session ? o : { ...o, differs: [
-    ...(o.differs ?? []), { session: e.session, dueFils: 0,
-      paidFils: e.amount }] };
+  return o.session === e.session ? o : twice(o, e, at);
 }
 
 /** What follows a payment, safe to run again: the invoice, then the
