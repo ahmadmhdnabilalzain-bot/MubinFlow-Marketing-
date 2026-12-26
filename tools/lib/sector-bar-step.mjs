@@ -164,7 +164,7 @@ async function inRound(ctx, told, why) {
   if (talk && !roundOf(ctx, BAR)?.built) rowGone(ctx.file, talk.id);
   const { again, over, wait } = await roundBuild(ctx, BAR, why, (words) => {
     note(ctx.file, 'repair');
-    return repair(ctx, withRuling(told, words));
+    return repair(ctx, withRuling(told, words), true);
   }, () => spent(ctx));
   if (wait) return { ok: false, code: 'failed', message: `${BAR}: ${wait}` };
   if (again?.ok) {

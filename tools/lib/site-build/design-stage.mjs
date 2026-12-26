@@ -33,7 +33,7 @@ export async function designOf(c, plan, deps) {
   const brief = JSON.stringify(systemJson);
   // a legal page has one plain design: no seat is paid for it
   const planOf = (page) => seatDesign({ unit: `page-${page.key}`,
-    task: pageTask({ ...c, system: brief }, page),
+    task: pageTask({ ...c, system: brief }, page), files: c.refused,
     check: (j) => [...planFaults(j, page, c.screenIds, c.filed),
       ...pictureFaults(j, page, systemJson)] }, deps);
   // a review held part way stops the pages not yet started

@@ -170,7 +170,8 @@ async function buildInto(out, ctx, concept, deps, gates, brand) {
     cache: workCache(path.join(dirOf(ctx.file), 'site-work')),
     ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
     origin: deps.origin, brand, hero: gates.hero(out, brand),
-    board: boardOf(ctx.order), brandDir: deps.brandDir, qa: deps.qa,
+    board: [...boardOf(ctx.order), ...gates.refused ?? []],
+    refused: gates.refused ?? [], brandDir: deps.brandDir, qa: deps.qa,
     layout: deps.layout,
     harden: deps.harden, look: deps.look ?? shoot });
 }

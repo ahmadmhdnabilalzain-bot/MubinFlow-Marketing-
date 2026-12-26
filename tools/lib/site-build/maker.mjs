@@ -171,7 +171,8 @@ export async function buildSite(d) {
     ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
-    differences: d.differences, filed: base.filed,
+    differences: d.differences, refused: d.refused ?? [],
+    filed: base.filed,
     conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };
   const deps = { ask: d.ask, cache: d.cache };
   // a page composed in code needs no page plan from a seat: the staged

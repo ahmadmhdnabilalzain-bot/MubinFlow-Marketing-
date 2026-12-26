@@ -88,6 +88,7 @@ async function repair(state, plan, faults, round, c, deps) {
       .systemJson) }, page)}\n\nThe built page was refused: ${steady(said).join(
       '; ')}. Answer with the whole corrected JSON.`;
     const r = await seatDesign({ unit: `page-${page.key}`, task,
+      files: c.refused,
       check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
     state.cost += r.cost;
     state.held = r.held;

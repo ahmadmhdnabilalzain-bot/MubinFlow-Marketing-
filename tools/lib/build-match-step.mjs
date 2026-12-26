@@ -74,10 +74,10 @@ async function compare(file, jobNumber, deps) {
 
 /** The builder is told the differences and builds again; the last good
  * build stays on disk when the new one is refused. */
-export const repair = (ctx, note) => oneBuild(ctx.file,
-  () => repaired(ctx, note));
+export const repair = (ctx, note, ruling = false) => oneBuild(ctx.file,
+  () => repaired(ctx, note, ruling));
 
-async function repaired(ctx, note) {
+async function repaired(ctx, note, ruling) {
   const { file, maker, jobNumber, flow } = ctx;
   const order = readOrder(file);
   const rec = buildRecordOf(order);
@@ -92,7 +92,9 @@ async function repaired(ctx, note) {
   try {
     const made = await maker({ step: BUILD, order, file, jobNumber,
       limits: limitsOf(order), guidelines: guidelinesOf(premakeConfig()),
-      differences: note });
+      differences: note,
+      // a ruled build is given the page the ruling refused
+      ...(ruling ? { refused: keep } : {}) });
     if (made?.ok === false) return made;
     // the new build is the next version of the job's build document
     if (made.doc) made.doc.envelope.version = rec.n + 1;
@@ -247,7 +249,7 @@ async function inRound(ctx, entry) {
   const { again, over, wait } = await roundBuild(ctx, 'build-match',
     entry.note, (words) => {
       note(ctx.file, 'repair');
-      return repair(ctx, withRuling(entry.note, words));
+      return repair(ctx, withRuling(entry.note, words), true);
     }, () => spent(ctx.file));
   if (wait) return { out: still(wait) };
   // the same page again: nothing is compared or built on it
