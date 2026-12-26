@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { planted, rows } from './lib/talk-rows.mjs';
-import { yesFault } from './lib/talk-unhad-verdict.mjs';
+import { walkFault } from './lib/talk-walk-verdict.mjs';
 import { NEVER_GOES_ON, NO_SECOND_RUN } from './lib/talk-exceptions.mjs';
 
 test('a silent side comes back by itself on every kind', async () => {
@@ -15,7 +15,7 @@ test('a silent side comes back by itself on every kind', async () => {
     while (queue.length) {
       const id = queue.shift();
       for (const mode of ['quiet1', 'quiet2']) {
-        const why = yesFault(await planted(id, mode), mode);
+        const why = walkFault(await planted(id, mode), mode);
         if (why) faults.push(`${id} ${mode}: ${why}`);
       }
     }
