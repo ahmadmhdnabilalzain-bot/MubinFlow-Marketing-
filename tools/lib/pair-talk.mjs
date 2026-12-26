@@ -9,6 +9,8 @@ import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { atHome } from './talk-home.mjs';
+import { jobDir } from './usage.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept, unsettled } from './talks.mjs';
@@ -77,9 +79,14 @@ export function stopIfRuled(talk) {
  * (`words`), and names its own channel, piece and judge. */
 export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   opener = 'creative-director', piece, passed = v.outcome === 'win',
-  words = sentence(v), handed = `round ${v.round}` }) {
+  words = sentence(v), handed = `round ${v.round}`,
+  job }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
+  // the beat's own job takes the row; with none, a held talk refuses aloud
+  const root = process.env.MF_JOBS_ROOT;
+  atHome(rec.talks, root && job ? { dir: jobDir(root, job), job }
+    : { nowhere: true });
   const base = `${piece
     ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
   const save = () => keepJson(file, rec);

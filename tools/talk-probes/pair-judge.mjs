@@ -29,6 +29,7 @@ async function run(ours) {
       rival: { id: 'r' }, ours: still, theirs: still });
     // the line every pair beat runs: the stop sets its exit code
     stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer',
+      job: 'INT-pair-probe',
       say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);

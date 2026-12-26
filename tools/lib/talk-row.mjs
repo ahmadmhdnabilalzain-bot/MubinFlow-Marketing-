@@ -60,10 +60,10 @@ function drop(at, matter, mine) {
 }
 
 export function talkRow(talk) {
-  // the live client chat is no job's work: its talks file no row
-  if (talk.channel === 'chat-reply') return;
   const home = homeOf(talk);
-  if (!home) {
+  if (!home || home.nowhere) {
+    // a client chat with no job folder has no order to tell
+    if (talk.channel === 'chat-reply') return;
     throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
       + 'in no job, so its road must name one (talk-home atHome)');
   }
@@ -74,6 +74,7 @@ export function talkRow(talk) {
   // exactly one row a talk, naming who owes the answer now
   if (had && !more.length && had.seat === waitsFor(talk)
     && (!home.job || had.order === home.job)) return;
+  if (home.dir) fs.mkdirSync(home.dir, { recursive: true });
   if (had) drop(at, matter, mine);
   noteTalk(talk, { ...at, order: home.job ?? had?.order ?? at.order }, matter);
 }
@@ -81,7 +82,7 @@ export function talkRow(talk) {
 /** A closed talk's row goes: that one, no later talk's. */
 export function rowClosed(talk) {
   const home = homeOf(talk);
-  if (!home) return false;
+  if (!home || home.nowhere) return false;
   const at = rowsAt(home);
   const matter = matterOf(home, talk);
   const mine = ours(talk, matter);

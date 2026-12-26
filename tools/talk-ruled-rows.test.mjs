@@ -71,9 +71,14 @@ const lost = (round) => ({ template: 't', round, outcome: 'lose',
 
 for (const silent of ['web-developer', 'creative-director']) {
   test(`templates beat, ${silent} never confirms: the command fails`,
-    async () => {
+    async (t) => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'beat-'));
       const file = path.join(dir, 'v.json');
+      // the beat's held row goes to its job folder under this root
+      const root = process.env.MF_JOBS_ROOT;
+      process.env.MF_JOBS_ROOT = dir;
+      t.after(() => (root === undefined ? delete process.env.MF_JOBS_ROOT
+        : (process.env.MF_JOBS_ROOT = root)));
       const say = capped(async (who, c) => {
         if (c.task.includes('"stands"')) return ruled('It stands.', true);
         if (c.task.includes('"confirmed"')) return haveOf(silent, who);

@@ -1,0 +1,111 @@
+// A ruling lets the piece stand and one side never says it has it: no win
+// goes on, the Account Manager has a held row, and no row is moved.
+import 'tsx';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
+import { rowAfter, verdictProblems } from './lib/interface-beat.mjs';
+import { held2 } from './lib/logo-rows.mjs';
+import { openRows } from './lib/held-rows.mjs';
+import { reopenHeld } from './talk-reopen.mjs';
+
+async function ruled(t, quiet) {
+  let silent = quiet;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unhad-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'row.json');
+  const jobs = process.env.MF_JOBS_ROOT;
+  process.env.MF_JOBS_ROOT = dir;
+  t.after(() => (jobs === undefined ? delete process.env.MF_JOBS_ROOT
+    : (process.env.MF_JOBS_ROOT = jobs)));
+  fs.writeFileSync(file, '{}');
+  const say = async (agent, c) => {
+    if (c.task.startsWith('Rule on')) {
+      return '{"stands": true, "words": "It goes on as it stands."}';
+    }
+    if (c.task.includes('"settled"')) {
+      return '{"settled": false, "words": "Still thin."}';
+    }
+    if (c.task.includes('confirm')) {
+      return agent === silent ? ''
+        : '{"confirmed": true, "words": "understood"}';
+    }
+    return 'noted';
+  };
+  const run = async (round, outcome) => stopIfRuled(await pairTalk(file,
+    { round, version: 'one', outcome,
+      reasons: { verdict: [outcome === 'win' ? 'ours' : 'weak type'] } },
+    { maker: 'logo-designer', say, job: 'INT-logo-beat' }));
+  let talk;
+  for (let n = 1; n <= 8 && talk?.ruler === undefined; n += 1) {
+    talk = await run(n, 'lose');
+  }
+  process.exitCode = 0;
+  talk = await run(9, 'win');
+  const code = process.exitCode;
+  process.exitCode = 0;
+  const rec = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const order = path.join(dir, 'internal', 'INT-logo-beat', 'order.json');
+  // read back by the reader every road's rows are read by
+  const heldNow = () => openRows(order, 'INT-logo-beat');
+  // a person releases it, and the silent side answers
+  const later = async () => {
+    silent = 'nobody';
+    reopenHeld(file, 'Say you have it.', talk.id, 'account-manager');
+    const next = await run(10, 'win');
+    process.exitCode = 0;
+    return next;
+  };
+  return { talk, code, rec, dir, later, heldNow, rows: heldNow() };
+}
+
+const WIN = { outcome: 'win', at: '2026-12-26T00:00:00Z' };
+
+for (const silent of ['creative-director', 'logo-designer']) {
+  test(`${silent} withholds: no win, one held row`, async (t) => {
+    const s = await ruled(t, silent);
+    assert.notEqual(s.talk.state, 'confirmed');
+    assert.equal(s.code, 1);
+    assert.equal(s.rows.length, 1);
+    assert.deepEqual([s.rows[0].kind, s.rows[0].to, s.rows[0].matter,
+      s.rows[0].order],
+    ['held', 'account-manager', s.talk.id, 'INT-logo-beat']);
+    // the row tools read the talk, not the outcome alone
+    assert.equal(held2({ ...s.rec, rounds: [WIN, WIN] }), false);
+    assert.equal(held2({ rounds: [WIN, WIN] }), true);
+    const v = { ...s.rec, outcome: 'ours', date: WIN.at, rounds: [
+      { outcome: 'ours', ours: 8, rival: 7, oursLacks: [], reason: 'r' },
+      { outcome: 'ours', ours: 8, rival: 7, oursLacks: [], reason: 'r' }] };
+    const pair = { id: 'p', files: ['a.mjs'] };
+    assert.ok(rowAfter({ id: 'x', gap: {} }, pair, v).gap);
+    fs.writeFileSync(path.join(s.dir, 'v.json'), JSON.stringify(v));
+    assert.ok(verdictProblems(s.dir, 'v.json')
+      .some((p) => /not settled/.test(p)));
+  });
+}
+
+test('every pair beat names its job for the held row', () => {
+  for (const name of ['interface', 'logo', 'pack', 'templates']) {
+    const src = fs.readFileSync(path.join(import.meta.dirname,
+      `${name}-beat.mjs`), 'utf8');
+    assert.match(src, /maker: '[a-z-]+', (say, )?job: JOB,/, name);
+  }
+});
+
+test('the row goes once both sides have confirmed', async (t) => {
+  const s = await ruled(t, 'logo-designer');
+  assert.equal(s.rows.length, 1);
+  const talk = await s.later();
+  assert.equal(talk.state, 'confirmed');
+  assert.deepEqual(s.heldNow(), []);
+});
+
+test('both confirm: the win goes on', async (t) => {
+  const s = await ruled(t, 'nobody');
+  assert.equal(s.talk.state, 'confirmed');
+  assert.equal(s.code, 0);
+  assert.equal(s.rows.length, 0);
+});
