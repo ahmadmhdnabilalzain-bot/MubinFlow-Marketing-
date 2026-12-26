@@ -43,6 +43,8 @@
   ["r.records.length < 1000"],
  "packages/marketing/src/marketing/services/orchestrator-walk.ts":
   ["!== \"went\""],
+ "packages/marketing/src/marketing/services/talk-seen.ts":
+  ["if (!got.ok || !got.record.answer) return subject"],
  "packages/marketing/src/marketing/services/toolhost-release.ts":
   ["return id;"],
  "packages/media-gen/src/matte-runpod.ts": ["if (spent >= until)"],
@@ -89,6 +91,9 @@
  "tools/lib/social-directions.mjs": ["if (tries === 1) throw e"],
  "tools/lib/social-genfilm-mend.mjs": ["if (next === 'remake') throw"],
  "tools/lib/social-genfilm-ready.mjs": ["if (!gate.test) return gate"],
+ "tools/lib/social-month-forms.mjs":
+  ["if (round === ROUNDS) throw",
+   "if (round === ROUNDS) throw"],
  "tools/lib/social-order-form.mjs": ["if (tries === 2) throw"],
  "tools/lib/social-order-memory.mjs": ["if (tries === 2) throw"],
  "tools/lib/social-order-terms.mjs": ["if (tries === TRIES) throw"],

@@ -6,6 +6,8 @@
 // door and the reply doors are seams, and with none nothing reaches an
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
+import { marketingTalkHeldAlarm, marketingTalkReleased }
+  from "@payroll/marketing/marketing";
 import { fieldsOf } from "./ads-checkout";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
@@ -350,6 +352,11 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     accounts: google.accounts,
     bid: bidderOf(decide, (o) => forms.read(o)),
     ...(seat ? { capSeat: capSeatOf(seat) } : {}),
+    capDoor: {
+      held: (c, t, f, at) => marketingTalkHeldAlarm(h.ports.store, c, t,
+        f, at, "ads"),
+      released: (c, t) => marketingTalkReleased(h.ports.store, c, t),
+    },
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: google.writers, run: google.run, replies,

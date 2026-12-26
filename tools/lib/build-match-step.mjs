@@ -13,8 +13,8 @@ import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
 import { ruledOn } from './build-ruled.mjs';
-import { buildRuled, buildTalks, matched, owedRuling, withRuling }
-  from './build-talk.mjs';
+import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
+  withRuling } from './build-talk.mjs';
 import { loopConfig } from './gen-loop-config.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -210,6 +210,19 @@ async function oneRepair(ctx, entry) {
 const made = (again) => ({ rebuilt: true,
   ...(again.doc ? { doc: again.doc } : {}) });
 
+/** An order told it is held: the confirmation a release opened is still
+ * asked, and a ruling that the build stands then lets it on. */
+async function heldStill(ctx, told) {
+  try { await buildAsked(ctx, 'build-match'); } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return still(e.message);
+  }
+  if (passed(ctx.file)) return { ok: true };
+  // a confirmed ruling that the build does not stand keeps its row
+  await buildRuled(ctx, 'build-match', told.note);
+  return passed(ctx.file) ? { ok: true } : still(told.note);
+}
+
 /** `ctx`: { file, flow, jobNumber, deps: { ask, capture, jobsRoot, loop,
  * model }, maker }. Returns { ok, message?, doc?, rebuilt?, told?,
  * waits? }: `waits` names the build nothing is asked about yet. */
@@ -217,14 +230,15 @@ export async function buildMatchStep(ctx) {
   const { file, maker } = ctx;
   const order = readOrder(file);
   if (!matchDue(order)) {
-    await heard(ctx);
+    // a passed and confirmed build is never opened again
+    if (!buildRecordOf(order) || !passed(ctx.file)) await heard(ctx);
     return { ok: true, note: 'build-match: not due' };
   }
   const stamp = buildRecordOf(order)?.stamp;
   const why = blocked(order, ctx.deps);
   if (why) return { ...wait(why), waits: stamp };
   const told = order.buildMatchTold;
-  if (told?.record === stamp) return still(told.note);
+  if (told?.record === stamp) return heldStill(ctx, told);
   let built = {};
   for (;;) {
     const { entry, out } = await comparedOf(ctx);
