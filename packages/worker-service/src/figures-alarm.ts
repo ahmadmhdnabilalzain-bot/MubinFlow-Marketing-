@@ -11,6 +11,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { FigureDeps } from "./figures-deps";
 import { createOnce, upsert } from "./figures-store";
+import { saysStop } from "./says-stop";
 
 /** Raises the alarm for a kind and subject; a second call for the same
  * pair does nothing. Says whether it was raised now. */
@@ -30,7 +31,8 @@ export async function raiseAlarm(d: FigureDeps, client: string,
 export async function answerAlarm(d: FigureDeps, client: string,
   kind: MarketingAlarmKind, subject: string,
   a: { kind: "action" | "reason"; words: string }): Promise<boolean> {
-  if (a.words.trim().length < 10) return false;
+  // a person's stop counts at any length
+  if (a.words.trim().length < 10 && !saysStop(a.words)) return false;
   const at = await d.now();
   // the answer and the release of a held talk are stored together
   const r = await d.store.transaction(client, async (tx) => {

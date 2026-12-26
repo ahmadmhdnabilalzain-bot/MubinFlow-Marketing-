@@ -315,8 +315,8 @@ test('a kill between the judge\'s pass and the make gives one make',
     assert.equal(x.paid.p1, 1);
   });
 
-for (const words of ['Stop this one.', 'Do not send it.',
-  'أوقفوا هذا المنشور']) {
+for (const words of ['Stop.', 'No.', 'Do not send it.', 'لا ترسل',
+  'أوقف', 'أوقفوا هذا المنشور']) {
   test(`a person's "${words}" to the alarm acts at once`, async () => {
     let ready = false;
     const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'senior');
