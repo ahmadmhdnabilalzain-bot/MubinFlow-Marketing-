@@ -82,6 +82,9 @@ export function unconfirmed() {
     .filter((t) => t.state !== 'confirmed').map((t) => t.id))];
 }
 
+/** How many talks the step has: none, and a run proved nothing. */
+export const talkCount = () => talksOnFile().length + lists.flat().length;
+
 /** The ids of every ruled talk filed under the probe's folders. */
 export function ruledTalks() {
   return talksOnFile().filter((t) => t.ruler).map((t) => t.id);

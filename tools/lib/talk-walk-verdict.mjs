@@ -8,4 +8,6 @@ export const ended = (run) => run.again === '' && run.third === ''
   && !run.left?.length && !run.open?.length;
 
 export const walkFault = (run, mode) => yesFault(ended(run)
-  ? { ...run, misnamed: [] } : run, mode);
+  ? { ...run, misnamed: [] } : run, mode)
+  // nothing open also where nothing was filed at all
+  || (run.onFile === 0 ? 'no talk on file: the run proved nothing' : '');
