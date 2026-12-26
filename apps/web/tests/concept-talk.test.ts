@@ -72,4 +72,27 @@ describe("concepts while a talk is open", () => {
     expect(await picture("idea-3")).not.toBeNull();
     expect(await picture("idea-2")).toBeNull();
   });
+
+  it("shows as picked only the file that was picked", async () => {
+    await settle("t-after");
+    expect(await picture("idea-3")).not.toBeNull();
+    // a newer set puts another picture under the picked concept
+    const s = w.kit.ports.store;
+    const l: any = await s.list(CLIENT, "document", (d) =>
+      d.envelope.artifact === "concept-preview");
+    const { record } = l.records[0];
+    const rows = record.body["previews"] as { concept: string;
+      image?: string }[];
+    const other = rows.find((r) => r.concept === "idea-2")!.image;
+    const made = await s.create(CLIENT, "document", { ...record,
+      envelope: { ...record.envelope,
+        version: record.envelope.version + 1 },
+      body: { ...record.body, previews: rows.map((r) =>
+        r.concept === "idea-3" ? { ...r, image: other } : r) } } as never);
+    expect(made.ok, JSON.stringify(made)).toBe(true);
+    expect(await picture("idea-3")).toBeNull();
+    const v = await list();
+    expect(v.checking).toBe(true);
+    expect(v.concepts.map((c) => c.id)).not.toContain("idea-3");
+  });
 });

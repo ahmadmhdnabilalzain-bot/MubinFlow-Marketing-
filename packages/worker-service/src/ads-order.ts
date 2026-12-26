@@ -6,6 +6,7 @@
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
+import { adMark, dropMoved } from "./ads-mark";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
@@ -100,7 +101,7 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       window: heard?.window ?? "never", regulated: false });
     const age = Date.parse(r.at) - Date.parse(c.shownAt);
     if (v.approved) Object.assign(c, { status: "approved",
-      how: "silence" });
+      how: "silence", approvedMark: adMark(c.creative, c.rounds) });
     else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
       && !r.s.reminded.includes(r.s.plan!.id)) {
       r.s.reminded.push(r.s.plan!.id);
@@ -223,6 +224,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
   if (s.step === "running") return { job, slot: "running", state: "done" };
   await syncLaunched(e, client, order, s);
+  dropMoved(s, at);
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
   const began = s.step;

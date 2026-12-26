@@ -34,6 +34,8 @@ export type AdsStep = "link" | "plan" | "creatives" | "build" | "money"
 export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved" | "rewriting";
   how?: "client-signed-in" | "silence"; rounds: number;
+  /** The mark of the ad as it was approved. */
+  approvedMark?: string;
   /** The change asked for, until the new words are made. */
   note?: string;
   /** The mail that told the client of this version; unset for one

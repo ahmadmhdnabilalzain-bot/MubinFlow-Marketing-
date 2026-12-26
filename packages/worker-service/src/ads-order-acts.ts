@@ -28,7 +28,8 @@ export async function acts(r: AdsRun): Promise<void> {
       // never an ad being changed, nor a version no longer standing
       if (c.status !== "rewriting" && (a.shown === undefined
         || a.shown === adMark(c.creative, c.rounds))) {
-        Object.assign(c, { status: "approved", how: "client-signed-in" });
+        Object.assign(c, { status: "approved", how: "client-signed-in",
+          approvedMark: adMark(c.creative, c.rounds) });
       }
     } else if (a.kind === "edit" && c) {
       edit(r, c, a);

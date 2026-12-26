@@ -9,7 +9,7 @@ import { releaseTool } from "../release-load";
 import { conceptsWait } from "../talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import {
   marketingKeepShownOptions, type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
@@ -35,6 +35,8 @@ export type ConceptsView = { order: string; job: string | null;
   more: More;
   /** A talk holds them: what was not yet picked waits. */
   finishing: boolean;
+  /** The picked picture is no longer the file that was picked. */
+  checking?: true;
   /** The card path: five ideas, each with one first screen. */
   cards: boolean;
   concepts: { id: string; headline: { en: string; ar: string };
@@ -115,10 +117,14 @@ export async function conceptsOf(seat: Seat, client: string,
   // a pick already filed stands, whatever was asked beside it
   const waiting = !p && more !== null && more.seenVersion >= shown.version;
   const finishing = paid && await conceptsWait(s, client, job, order);
-  // the concept the client picked stays theirs to see
-  const show = !paid || waiting ? [] : !finishing ? shown.rows
-    : shown.rows.filter((r) => r.concept === p?.pick);
-  return yes({ order, job, finishing, cards: shown.cards === true,
+  // the concept the client picked stays theirs to see, as that file
+  const moved = paid && p !== null && !await pickedStands(k.value, client,
+    p, shown.rows, finishing);
+  const show = !paid || waiting ? [] : (!finishing ? shown.rows
+    : shown.rows.filter((r) => r.concept === p?.pick))
+    .filter((r) => !moved || r.concept !== p?.pick);
+  return yes({ order, job, finishing,
+    ...(moved ? { checking: true as const } : {}), cards: shown.cards === true,
     pick: paid && p ? { concept: p.pick,
     comments: p.comments, at: p.at, by: p.by.name,
     changeUntil: p.lockedAt,
@@ -139,10 +145,15 @@ export async function conceptImage(seat: Seat, client: string,
   const s = k.value.ports.store;
   const order = await orderOfJob(seat, client, job);
   if (!order || !(await isPaid(s, client, order))) return null;
-  if (await conceptsWait(s, client, job, order)
-    && (await readPick(s, client, job))?.pick !== concept) return null;
-  const row = (await previewsOf(s, client, job)).rows
-    .find((r) => r.concept === concept);
+  const shut = await conceptsWait(s, client, job, order);
+  const picked = await readPick(s, client, job);
+  if (shut && picked?.pick !== concept) return null;
+  const rows = (await previewsOf(s, client, job)).rows;
+  if (picked?.pick === concept
+    && !await pickedStands(k.value, client, picked, rows, shut)) {
+    return null;
+  }
+  const row = rows.find((r) => r.concept === concept);
   if (!row?.image) return null;
   const f = await k.value.ports.files.read(client, row.image);
   if (!f.ok) return null;
@@ -151,6 +162,22 @@ export async function conceptImage(seat: Seat, client: string,
   const out = await release({ bytes: Buffer.from(f.bytes),
     type: "image/jpeg", id: job }, { approved: false, paid: true });
   return out?.bytes ?? null;
+}
+
+async function printOf(kit: import("../kit").HostKit, client: string,
+  ref: string | undefined): Promise<string | undefined> {
+  const f = ref ? await kit.ports.files.read(client, ref) : null;
+  return f?.ok ? createHash("sha256").update(f.bytes).digest("hex")
+    : undefined;
+}
+
+/** Whether the picked concept's picture is the file that was picked. A
+ * pick with no print cannot be told, so it waits while a talk is open. */
+async function pickedStands(kit: import("../kit").HostKit, client: string,
+  p: MarketingConceptPick, rows: Preview[], shut: boolean) {
+  if (p.print === undefined) return !shut;
+  const row = rows.find((r) => r.concept === p.pick);
+  return await printOf(kit, client, row?.image) === p.print;
 }
 
 type Ground = { s: MarketingStoreOps; job: string; at: string;
@@ -194,8 +221,10 @@ Promise<Result<true>> {
   const seen = marketingCardRefusal(i.comments);
   if (seen) return no(seen.code, seen.message);
   const held = await readPickV(s, client, job);
-  const rec = pickRecord(held?.record ?? null, { client, job, at,
-    seat, shown, i });
+  const print = await printOf(g.value.kit, client,
+    set.rows.find((r) => r.concept === i.concept)?.image);
+  const rec = { ...pickRecord(held?.record ?? null, { client, job, at,
+    seat, shown, i }), ...(print ? { print } : {}) };
   if (held) {
     const bad2 = changeProblem(held.record, i.concept, at);
     if (bad2) return bad2.code === "same" ? yes(true as const)

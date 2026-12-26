@@ -49,7 +49,9 @@ export default async function Concepts({ params, searchParams }: {
       : null}
     {v?.finishing ? <p role="status" className="app-t-small mt-3"
       data-testid="finishing">{t("finishing")}</p> : null}
-    {v?.finishing && !v.pick ? null : v?.more === "asked"
+    {v?.checking ? <p role="status" className="app-t-small mt-3"
+      data-testid="checking">{t("checkingNew")}</p> : null}
+    {v?.checking || v?.finishing && !v.pick ? null : v?.more === "asked"
       ? <EmptyState className="mt-6"
       icon={<Images size={20} />} title={t("askedTitle")}
       body={t("asked")} /> : !v || v.concepts.length === 0

@@ -10,6 +10,23 @@ export const adMark = (c: AdsCreative, rounds: number): string =>
     c.search ?? null, c.media ?? null,
     ...(c.film ? [c.film] : [])])).digest("hex").slice(0, 16);
 
+/** Whether an approval is still of the ad as it is now: a remake that
+ * died before its status was reset is not approved. */
+export const approvedStill = (c: AdsState["creatives"][string]): boolean =>
+  c.status !== "approved" || c.approvedMark === undefined
+  || c.approvedMark === adMark(c.creative, c.rounds);
+
+/** An ad no longer what was approved waits for the client again. */
+export function dropMoved(s: AdsState, at: string) {
+  for (const c of Object.values(s.creatives)) {
+    if (approvedStill(c)) continue;
+    Object.assign(c, { status: "shown", shownAt: at });
+    delete c.how;
+    delete c.told;
+    delete c.approvedMark;
+  }
+}
+
 /** A change is asked for and not yet taken up, or is being written. */
 export const adChanging = (s: AdsState, acts: AdsAct[], id: string):
   boolean => s.creatives[id]?.status === "rewriting" || acts.some((a) =>
