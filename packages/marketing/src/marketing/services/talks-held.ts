@@ -26,7 +26,10 @@ export const marketingTalkActSubject = (t: MarketingTalk) =>
 
 type Shelf = MarketingAlarm["shelf"];
 
-/** A held matter's alarm. True when it stands. */
+/** A held matter's one row. True when a row of that subject stands: an
+ * open one is brought up to now, and a closed or answered one whose
+ * matter stands again is reopened, in one write. An answered hold's row
+ * (`talk …`) stays as answered. */
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
   at: string, shelf?: Shelf,
@@ -37,7 +40,46 @@ export async function marketingHeldAlarm(store: MarketingStore,
     clientWords: marketingAlarmWords("talk-held", what),
     owner, ...shelf ? { shelf } : {} });
   const w = await store.create(client, "alarm", alarm);
-  return w.ok || w.code === "exists";
+  if (w.ok) return true;
+  if (w.code !== "exists") return false;
+  // a row that moved under us is read again: two at once give one
+  for (let go = 0; go < 3; go += 1) {
+    const got = await store.get(client, "alarm", `talk-held/${subject}`);
+    if (!got.ok) return false;
+    const was = got.record;
+    const open = was.closedAt === undefined && was.answer === undefined;
+    // a hold's answer releases it, and the next hold has a name of its
+    // own: a shelf may tell of the hold before it has read that answer
+    if (was.answer !== undefined && subject.startsWith("talk ")) {
+      return true;
+    }
+    if (open && was.figures === alarm.figures) return true;
+    const history = [...was.history ?? [], { figures: was.figures,
+      raisedAt: was.raisedAt, ...was.closedAt ? { closedAt: was.closedAt }
+        : {}, ...was.answer ? { answer: was.answer } : {} }];
+    const { answer: _a, closedAt: _c, closedWhy: _w, escalatedAt: _e,
+      escalatedTo: _t, toldUp: _u, ...fresh } = was;
+    const next = open ? { ...was, figures: alarm.figures,
+      clientWords: alarm.clientWords, history }
+      : { ...fresh, raisedAt: at, answerBy: alarm.answerBy,
+        figures: alarm.figures, clientWords: alarm.clientWords, history };
+    if ((await store.replace(client, "alarm", next, got.version)).ok) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The matter is over: its row closes by itself, answered or not. True
+ * where no open row is left. */
+export async function marketingHeldOver(store: MarketingStoreOps,
+  client: string, subject: string, why: string, at: string):
+  Promise<boolean> {
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (!got.ok) return got.code === "not-found";
+  if (got.record.closedAt !== undefined) return true;
+  return (await store.replace(client, "alarm",
+    { ...got.record, closedAt: at, closedWhy: why }, got.version)).ok;
 }
 
 /** The operations manager is told of a held matter's hand-up `handUp`,
@@ -133,4 +175,25 @@ export async function marketingTalkHeldRelease(store: MarketingStoreOps,
   }
   return l.records.length + owed.records.length > 0
     || alarm.shelf !== undefined;
+}
+
+/** Every open row whose talk is confirmed with nothing left to do. */
+export async function marketingTalkRowsOver(store: MarketingStoreOps,
+  client: string, at: string): Promise<void> {
+  const rows = await store.list(client, "alarm", (a) =>
+    a.kind === "talk-held" && a.closedAt === undefined);
+  const talks = await store.list(client, "consult");
+  // a failed read says nothing is over
+  if (!rows.ok || !talks.ok) return;
+  for (const { record: row } of rows.records) {
+    const t = talks.records.map((x) => x.record).find((c) =>
+      row.subject.split(" #")[0] === `talk ${c.id}`
+      || row.subject === marketingTalkActSubject(c)
+      || row.subject === `act ${c.consultTask}`);
+    if (t?.state !== "confirmed" || marketingTalkDue(t)) continue;
+    if (!await marketingHeldOver(store, client, row.subject,
+      `talk ${t.id} is confirmed`, at)) {
+      throw new Error(`talk-held/${row.subject} could not be closed`);
+    }
+  }
 }

@@ -82,7 +82,7 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
     r.s.plan = made; r.s.planNo = no; return "next";
   }
   if (shape(old) === shape(made)) {
-    await budgetRows(r);
+    await budgetRows(r, old, made);
     return "next";
   }
   if (Object.keys(r.s.launched).length > 0) {

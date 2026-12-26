@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { marketingTalkWakeAt, type MarketingTalk }
   from "@payroll/engine/marketing";
 import type { AdsPlan, CapAsk } from "../src/ads-ports";
+import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { C, FORM, ORDER, own, rig, START } from "./ads-kit";
 
 const plus = (iso: string, min: number) =>
@@ -206,4 +207,79 @@ describe("a campaign already running", () => {
     expect(w.r.log.filter((x) => /^(build|start):/.test(x)))
       .toEqual(w.r.log.filter((x) => x === "build:youtube"));
   });
+});
+
+describe("the budget row of a running campaign", () => {
+  async function running() {
+    const w = cap(() => AYE);
+    await w.r.pay();
+    await w.r.tick(START);
+    const key = `${C}/${ORDER}`;
+    const state = (await w.r.records.get<{ plan: AdsPlan }>("ads-order",
+      key))!;
+    await w.r.records.put("ads-order", key, { ...state,
+      launched: { youtube: { campaignId: "youtube-c1", at: START } } });
+    let m = 0;
+    const tick = async (at: number) => w.r.tick(plus(START, (m = at)));
+    const set = async (aed: number) => {
+      w.r.st.form!.adBudget.monthlyAed = aed;
+      for (let i = 0; i < 3; i += 1) await tick(m + 1);
+    };
+    const store = w.r.e.host.ports.store;
+    const rows = async () => {
+      const l = await store.list(C, "alarm");
+      return (l.ok ? l.records.map((x) => x.record) : [])
+        .filter((a) => a.subject.startsWith("ads budget"));
+    };
+    const open = async () => (await rows()).filter((a) =>
+      !a.closedAt && !a.answer);
+    const answer = async (at: number) => {
+      const [a] = await open();
+      expect(await marketingAnswerAlarm(store, C, a!.kind, a!.subject,
+        plus(START, at), "account-manager",
+        { kind: "action", words: "I have told the client." }))
+        .toEqual({ ok: true });
+    };
+    return { set, tick, open, rows, answer };
+  }
+  it("is open again for the same figure", async () => {
+    const t = await running();
+    await t.set(9000);
+    await t.set(6000);
+    await t.set(9000);
+    expect(await t.open()).toHaveLength(1);
+  });
+  it("stays one row on a second change, with the new figure", async () => {
+    const t = await running();
+    await t.set(9000);
+    await t.set(12000);
+    const open = await t.open();
+    expect(open).toHaveLength(1);
+    expect(open[0]!.figures).toContain("AED 400 asked");
+    expect(open[0]!.history).toHaveLength(1);
+  });
+  it("a raised budget declined with words stays declined", async () => {
+    const t = await running();
+    await t.set(9000);
+    await t.answer(5);
+    await t.tick(2000);
+    expect(await t.open()).toEqual([]);
+  });
+  it("a lowered budget says first what still spends, and is told again",
+    async () => {
+      const t = await running();
+      await t.set(3000);
+      const [row] = await t.open();
+      expect(row!.figures).toMatch(
+        /^the campaign still spends up to AED 200 a day; the client asked/);
+      expect(row!.figures).toContain("AED 100: lower or pause it");
+      await t.answer(5);
+      await t.tick(6);
+      expect(await t.open()).toEqual([]);
+      await t.tick(400);
+      expect(await t.open()).toHaveLength(1);
+      expect(await t.rows()).toHaveLength(1);
+      await t.set(6000);
+      expect(await t.open()).toEqual([]);
+    });
 });
