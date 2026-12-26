@@ -13,6 +13,7 @@ import { choiceProblems, chooseViews, SEATS } from './screen-choice.mjs';
 import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const USAGE = 'usage: node tools/visual-flow.mjs screen-choice <order.json> '
   + '--screens-dir <d> --preflight | --paid --job-number <n>';
@@ -103,7 +104,7 @@ export async function screenChoiceCommand(orderFile, opts, io) {
     && r.files.every((f) => fs.existsSync(f.file)
       && sha(f.file) === f.sha256));
   const out = { at: new Date().toISOString(), products: [] };
-  const save = (rows) => fs.writeFileSync(recordFile(orderFile),
+  const save = (rows) => writeAtomic(recordFile(orderFile),
     `${JSON.stringify({ ...out, products: rows }, null, 2)}\n`);
   // a product a failed run left, on the same screens, goes on
   const before = choiceOf(orderFile)?.products ?? [];

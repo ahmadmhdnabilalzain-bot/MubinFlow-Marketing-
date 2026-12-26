@@ -11,6 +11,7 @@ import { scopeOf } from './visual-flow-council.mjs';
 import { fileTalks, heldAnswer, received }
   from './talk-seat.mjs';
 import { talkProblems } from './talks.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const MIN = 10;
 const TRIES = 3;
@@ -140,7 +141,7 @@ export async function strategyStatements(o, seat, gates, maker) {
   }
   fs.mkdirSync(o.out, { recursive: true });
   record.ok = said !== '';
-  fs.writeFileSync(path.join(o.out, 'record.json'),
+  writeAtomic(path.join(o.out, 'record.json'),
     JSON.stringify(record, null, 1));
   if (!record.ok) return { ok: false, record };
   const head = ['# Plain statements: MubinFlow family strategy v2', '',

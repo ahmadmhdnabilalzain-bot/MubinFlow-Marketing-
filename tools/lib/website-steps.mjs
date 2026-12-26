@@ -31,6 +31,7 @@ import { onCardPath } from './card-path.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
 import { writePlan } from './rich-media-record.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -173,12 +174,12 @@ export async function fileMade(step, made, ctx) {
   try {
     let n = 0;
     const docFile = made.doc ? path.join(dir, 'doc.json') : null;
-    if (docFile) fs.writeFileSync(docFile, JSON.stringify(made.doc));
+    if (docFile) writeAtomic(docFile, JSON.stringify(made.doc));
     if (docFile && step === 'website-build') keepBuildDoc(ctx.file,
       made.doc);
     for (const rec of made.records ?? []) {
       const recFile = path.join(dir, `rec-${n++}.json`);
-      fs.writeFileSync(recFile, JSON.stringify(rec));
+      writeAtomic(recFile, JSON.stringify(rec));
       // the built site is filed with --doc so the change chat sees it
       // as a website-build document (WL-11)
       const argv = step === 'website-build'
