@@ -26,18 +26,23 @@ const rules = searchRules(JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8")));
 
 /** `throws`: the maker's answer breaks, at passes a minute apart. */
-async function world(throws = false) {
+async function world(throws = false, first = false) {
   const records = sending(memoryRecords()), store = marketingMemoryStore();
-  let speaks = false, asked = 0;
+  let speaks = false, asked = 0, approvals = 0;
   const ports: SearchJobPorts = { rules, store: async () => undefined,
     seen: async (_o: unknown, work: string) =>
       ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
       level: "high", owner: "seo-specialist", count: 1,
       evidence: [{ url: "https://client.example/" }] }] : []),
-    approve: async (_set, seat) => ({ seat, at: "",
-      notes: [speaks ? "fine" : "drop it"],
-      verdict: speaks ? "approved" as const : "returned" as const }),
+    approve: async (_set, seat) => {
+      if (first && !speaks) {
+        approvals += 1;
+        throw new Error("the senior seat broke");
+      }
+      return { seat, at: "", notes: [speaks ? "fine" : "drop it"],
+        verdict: speaks ? "approved" as const : "returned" as const };
+    },
     answer: async () => { asked += 1;
       if (throws && !speaks) throw new Error("the seat broke");
       return { words: speaks ? "Taken out." : " ", drop: [] }; } };
@@ -56,7 +61,7 @@ async function world(throws = false) {
   }
   await tick();
   await recordClientAct(e, "c1", "S1", AT, { kind: "approve" });
-  const pass = (i: number) => tick(throws
+  const pass = (i: number) => tick(throws || first
     ? new Date(Date.parse(AT) + i * 60_000).toISOString() : AT);
   for (let i = 0; i < 6; i += 1) await pass(i);
   const alarms = async () => {
@@ -70,7 +75,8 @@ async function world(throws = false) {
   const order = async () => (await records.get<SearchOrder>("search-order",
     "c1/S1"))!;
   const talk = async () => (await order()).talks![0]!;
-  return { tick, alarms, answer, order, talk, asked: () => asked,
+  return { approvals: () => approvals, tick, alarms, answer, order, talk,
+    asked: () => asked,
     speak: () => { speaks = true; } };
 }
 
@@ -116,6 +122,24 @@ describe("a search seat whose answer throws", () => {
       await w.tick("2026-12-20T09:14:00Z");
       expect((await w.talk()).state).toBe("confirmed");
     });
+});
+
+describe("a first approval that throws", () => {
+  it("is counted, told once, asked at its slot, then closes", async () => {
+    const w = await world(false, true);
+    expect(w.approvals()).toBe(3);
+    const open = async () => (await w.alarms())
+      .filter((a) => a.closedAt === undefined);
+    expect(await open()).toHaveLength(1);
+    await w.tick("2026-12-20T08:08:00Z");
+    expect(w.approvals()).toBe(3);
+    await w.tick("2026-12-20T08:14:00Z");
+    expect(w.approvals()).toBe(4);
+    w.speak();
+    await w.tick("2026-12-20T09:14:00Z");
+    expect(await open()).toEqual([]);
+    expect((await w.order()).done).toContain("approval");
+  });
 });
 
 describe("a search order stopped three times", () => {

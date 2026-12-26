@@ -246,6 +246,19 @@ export const MarketingAlarm = z.strictObject({
   escalatedTo: MarketingAgentId.optional(),
   /** Closed by itself: the cause went away (a day was read). */
   closedAt: Timestamp.optional(),
+  /** What closed a held matter's row. */
+  closedWhy: text(1, 400).optional(),
+  /** Why the row waits, where the sweep of finished talks may end it. A
+   * row with none is closed only by the code that raised it. */
+  waitsOn: z.enum(["talk-open", "act-owed", "ads-over-budget"])
+    .optional(),
+  /** What the row said before it was brought up to now or reopened. An
+   * answer kept here is never read as an answer to a later hold. */
+  history: z.array(z.strictObject({ figures: text(1, 400),
+    raisedAt: Timestamp, closedAt: Timestamp.optional(),
+    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
+      .optional() })).optional(),
 });
 export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>

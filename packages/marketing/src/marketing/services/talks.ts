@@ -10,6 +10,7 @@ import { MARKETING_TALK_ROUNDS, type MarketingTask }
   from "@payroll/contract";
 import {
   marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
+  marketingTalkDropped,
   marketingTalkFiled, marketingTalkUnmet,
   marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
   marketingTalkWaits,
@@ -23,6 +24,7 @@ import {
 import {
   marketingActAsk, marketingActHeld,
   marketingActTask,
+  marketingDroppedTold,
 } from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
@@ -299,7 +301,7 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (noes.length > 0 && !marketingTalkNoDue(t)
     && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
       t.client, t, `${noes.join(" and ")} did not confirm the last `
-      + "ruling; the order is held", at.now)) {
+      + "ruling; the order is held", at.now, undefined, "talk-open")) {
     return marketingRefuse("store-failed", "nobody was told");
   }
   for (const who of next) {
@@ -313,7 +315,12 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }
-  if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
+  if (marketingTalkDue(t) && marketingTalkDropped(t)) {
+    // nothing is bought for cancelled work: one row, with both ways out
+    if (!await marketingDroppedTold(tx, t, at.now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+  } else if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
     // after as many noes as there are rounds, a person is told instead
     const ok = marketingTalkUnmet(t) < MARKETING_TALK_ROUNDS
       ? await marketingActAsk(tx, t, at, built)

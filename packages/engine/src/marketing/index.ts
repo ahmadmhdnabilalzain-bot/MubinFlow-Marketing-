@@ -166,5 +166,6 @@ export * from "./talk-mark";
 export * from "./talk-wake";
 export * from "./talks";
 export * from "./talk-acts";
+export * from "./talk-take-back";
 export * from "./talk-mark";
 export * from "./talk-verdict";

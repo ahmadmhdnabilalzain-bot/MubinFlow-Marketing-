@@ -113,3 +113,12 @@ describe("a click cap ruled on", () => {
     expect(task).toContain("AED 3, because: busy season");
   });
 });
+
+describe("a panel reader's reply with no words", () => {
+  it.each(["", "...", "-"])("is no reading: %j", async (why) => {
+    const read = panelReadOver(async () =>
+      JSON.stringify({ verdict: "clear", why }));
+    expect(await read({ role: "r", question: "q", material: "m" }))
+      .toMatchObject({ verdict: "failed" });
+  });
+});

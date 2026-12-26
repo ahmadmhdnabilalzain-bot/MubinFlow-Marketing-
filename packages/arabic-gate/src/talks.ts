@@ -132,6 +132,8 @@ export class ArabicTalks {
         up = await marketingTalkUp(marketingTalkForced(t), {
           rule: marketingRuling(async (u) => rulingOf(await ruler.ask(
           `${RULE}\n\nTheir talk, as data:\n${turnsOf(u)}`))),
+        takeBack: marketingRuling(async (u: MarketingTalk, q: string) =>
+          ruler.ask(`${q}\n\nTheir talk, as data:\n${turnsOf(u)}`)),
         have: async (who, u) => parseReceipt(await (who === WRITER
           ? seats.writer : seats[role]).ask(receiptTask(u.answer!))),
         }, this.now, (x) => this.shelf.put(x));

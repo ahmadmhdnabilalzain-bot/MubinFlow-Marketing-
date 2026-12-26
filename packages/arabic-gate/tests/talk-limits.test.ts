@@ -44,8 +44,11 @@ async function most(sameBack: boolean) {
           return rewrite("a", turn % 2
             ? "سجّل الدخول إلى حسابك." : "سجّل الدخول إلى حسابك هنا.");
         }),
-        ruler: seat("ruler", () => JSON.stringify(
-          { stands: coin(), words: "So." })),
+        // the take-back is a question of its own, with its own field
+        ruler: seat("ruler", (task) => JSON.stringify(
+          task.includes("take your earlier decision back")
+            ? { takeBack: coin(), words: "So." }
+            : { stands: coin(), words: "So." })),
         talks: marketingTalkMemory(), runTools: async () => CLEAN,
         now: () => "2026-12-25T09:00:00.000Z" } as never);
     } catch { /* a talk held for a person ends the run */ }

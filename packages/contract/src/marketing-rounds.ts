@@ -22,3 +22,10 @@ export const MARKETING_SAY_RULING = "Reply with one JSON object only: "
   + 'it. "confirmed": false means it is not clear to you yet: put your '
   + 'question in "words", and the manager answers it. '
   + MARKETING_SAY_FULL;
+
+/** The take-back, a question of its own with a field of its own, so that
+ * a "stands" can never be read as one. */
+export const MARKETING_SAY_TAKE_BACK = "Reply with one JSON object only: "
+  + '{"takeBack": true or false, "words": "why, point by point"}. '
+  + '"takeBack" is true only where you take your earlier decision back; '
+  + "false keeps it in force. " + MARKETING_SAY_FULL;

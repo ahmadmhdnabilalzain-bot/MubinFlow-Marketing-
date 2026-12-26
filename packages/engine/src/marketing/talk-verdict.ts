@@ -5,7 +5,7 @@
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
 import {
-  MARKETING_RUNAWAY_CHARS, marketingEmptyWords, type MarketingTalkChannel,
+  MARKETING_RUNAWAY_CHARS, marketingSpoken, type MarketingTalkChannel,
 } from "@payroll/contract";
 import {
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
@@ -14,11 +14,16 @@ import {
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
+  marketingTalkTakeBackOwed,
   marketingTalkSilenced, marketingTalkSilent,
   marketingTalkUnclear, marketingTalkUnheard,
   marketingTalkVague,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "./talks";
+import {
+  marketingTakeBackRead, marketingTalkTakeBack,
+  marketingTalkTakeBackQuestion,
+} from "./talk-take-back";
 import {
   marketingTalkAsked, marketingTalkHold as hold,
   marketingTalkNote as note, marketingTalkSince as sinceRelease,
@@ -59,6 +64,10 @@ export type MarketingTalkSeats = {
   /** What the ruler is shown besides the talk. */
   seen?: () => MarketingSeen | Promise<MarketingSeen>;
   have: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** The manager's raw reply to the take-back `question`. With no such
+   * seat a "stands" after "does not stand" holds the talk. */
+  takeBack?: ((t: MarketingTalk, question: string,
+    seen: MarketingSeen | undefined) => Promise<unknown>) | undefined;
   /** The maker takes a ruling against its piece on as work, or does not.
    * Without this the ruled talk stays as it is. */
   take?: (t: MarketingTalk) => Promise<MarketingTalkTake>;
@@ -118,7 +127,7 @@ export function marketingSaid(s: string, who = "a seat"): string {
   return t;
 }
 const spoke = (s: string | undefined): s is string =>
-  s !== undefined && !marketingEmptyWords(s);
+  s !== undefined && marketingSpoken(s);
 
 function took(m: MarketingTalkMove): MarketingTalk {
   if (!m.ok) throw new Error(`talk: ${m.why}`);
@@ -307,6 +316,22 @@ async function rule(was: MarketingTalk, by: string,
     + "stands or not; it waits for a person");
 }
 
+/** The manager asked whether the earlier decision is taken back; no
+ * answer is counted and asked again on the clock, as a silent ruling. */
+async function takeBack(was: MarketingTalk, by: string,
+  seats: MarketingTalkSeats, now: () => string,
+  keep: MarketingTalkShelf["put"]): Promise<MarketingTalk> {
+  const ask = seats.takeBack, seen = await shownTo(seats);
+  const { talk, got } = await marketingTalkAsk(was, by, async () => ask
+    ? marketingTakeBackRead(await ask(was,
+      marketingTalkTakeBackQuestion(was), seen)) : null,
+  (x) => x !== null, now, keep);
+  if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);
+  const next = took(marketingTalkTakeBack(talk, by, got, now()));
+  await keep(next);
+  return next;
+}
+
 /** A talk the channel gives up on before its third round goes up. */
 export const marketingTalkForced = (t: MarketingTalk): MarketingTalk =>
   t.state === "confirmed" || t.ruler !== undefined ? t
@@ -326,7 +351,12 @@ export async function marketingTalkUp(was: MarketingTalk,
   if (by === undefined) return t;
   if (t.state === "confirmed") return marketingTalkTake(t, seats, now(), keep);
   for (let due = !marketingTalkRuled(t); ; due = true) {
-    if (due) t = await rule(t, by, seats, now, keep);
+    if (due && !marketingTalkTakeBackOwed(t)) {
+      t = await rule(t, by, seats, now, keep);
+    }
+    if (marketingTalkTakeBackOwed(t)) {
+      t = await takeBack(t, by, seats, now, keep);
+    }
     const noes = marketingTalkNoes(t);
     for (const who of marketingTalkWaits(t)) {
       if (noes.includes(who)) continue;

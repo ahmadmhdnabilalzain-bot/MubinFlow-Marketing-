@@ -16,6 +16,7 @@ import { repoRoot } from "./repo-root";
 // no `stands`: the engine asks once more, then holds the talk
 const Ruling = z.strictObject({ stands: z.boolean().optional(),
   words: z.string().min(1) });
+const Back = z.strictObject({ takeBack: z.boolean(), words: z.string() });
 // empty words file nothing: the engine asks again
 const Have = z.strictObject({ confirmed: z.boolean(), words: z.string() });
 const LIMITS: RunLimits = {
@@ -47,6 +48,8 @@ export function panelRuler(session: ModelSession, model: string,
       // without the flag the engine reads it as no ruling, and holds
       return { stands, words } as MarketingTalkRuling;
     }),
+    takeBack: marketingRuling((t: MarketingTalk, question: string) =>
+      call(t.ruler!, question, t, Back)),
     word: (who, t) => call(who, "This talk waits for your word and you "
       + "have said nothing. Say in words where you stand on the point. Set "
       + "confirmed to true only if nothing is left open for you.", t, Have),

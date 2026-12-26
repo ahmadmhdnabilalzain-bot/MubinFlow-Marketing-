@@ -36,9 +36,14 @@ export async function marketingPostsJob(store: MarketingStore,
   return jobs.size === 1 ? [...jobs][0] : undefined;
 }
 
-export const marketingAlarmTalkId = (client: string,
-  a: Pick<MarketingAlarm, "kind" | "subject">) =>
-  marketingKeyedId("talk", client, "alarm", a.kind, a.subject);
+/** One talk a rise of the row: each reopening is a new one. */
+export function marketingAlarmTalkId(client: string,
+  a: Pick<MarketingAlarm, "kind" | "subject" | "history">) {
+  const rises = (a.history ?? []).filter((h) => h.closedAt || h.answer)
+    .length;
+  return marketingKeyedId("talk", client, "alarm", a.kind, a.subject,
+    ...rises ? [String(rises)] : []);
+}
 
 async function open(tx: Tx, a: MarketingAlarm, at: string) {
   const id = marketingAlarmTalkId(a.client, a);

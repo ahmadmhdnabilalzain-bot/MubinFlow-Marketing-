@@ -61,7 +61,7 @@ describe("the check of a changed site", () => {
 });
 
 describe("the reading of a draft brief", () => {
-  const at = { client: CLIENT, order: "ord-1", at:
+  const at = { work: {}, client: CLIENT, order: "ord-1", at:
     "2026-12-26T09:00:00.000Z", enough: false, gaps: [] };
   it("opens no talk on a refusal with no words", async () => {
     const r = await m2aRig();
@@ -96,7 +96,7 @@ describe("the refusal of a paid attempt", () => {
 });
 
 describe("the manager's ruling on a draft brief", () => {
-  const at = { client: CLIENT, order: "ord-1",
+  const at = { work: {}, client: CLIENT, order: "ord-1",
     at: "2026-12-26T09:00:00.000Z" };
   const ruled = async (enough: boolean) => {
     const r = await m2aRig();

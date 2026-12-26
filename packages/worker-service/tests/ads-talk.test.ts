@@ -313,3 +313,61 @@ describe("the manager who rules on an ad", () => {
     }
   });
 });
+
+describe("the manager's \"stands\" after \"does not stand\"", () => {
+  it("is put back to the manager before the ad is shown", async () => {
+    let rulings = 0, noes = 0;
+    const base = reader("stop").read;
+    const read: PanelRead = async (q) => {
+      if (q.question.startsWith("May the ad")) {
+        return { verdict: (rulings += 1) > 1 ? "clear" : "stop",
+          why: rulings > 1 ? "It stands." : "Cut it.", costMicros: 1 };
+      }
+      if (q.question.startsWith("The manager has ruled")
+        && (noes += 1) === 1) {
+        return { verdict: "stop", why: "Cut what?", costMicros: 1 };
+      }
+      return base(q);
+    };
+    const asked: string[] = [];
+    const r = rig();
+    const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
+      async () => [ad(BAD)], read, FORM, () => START, async (_role, q) => {
+        asked.push(q);
+        return { takeBack: false, words: "Cut the claim." };
+      }), () => START);
+    await preview.show(C, ORDER, PLAN);
+    expect(asked).toHaveLength(1);
+    const t = (await r.records.get<AdsTalks>(ADS_TALKS,
+      `${C}/${ORDER}/${PLAN.id}`))!.talks[0]!;
+    expect(t).toMatchObject({ stands: false, state: "confirmed" });
+  });
+});
+
+describe("a hard rule under a take-back", () => {
+  it("holds the ad even where the manager takes the ruling back",
+    async () => {
+      let rulings = 0, noes = 0;
+      const base = reader("stop").read;
+      const read: PanelRead = async (q) => {
+        if (q.question.startsWith("May the ad")) {
+          return { verdict: (rulings += 1) > 1 ? "clear" : "stop",
+            why: rulings > 1 ? "It stands." : "Cut it.", costMicros: 1 };
+        }
+        if (q.question.startsWith("The manager has ruled")
+          && (noes += 1) === 1) {
+          return { verdict: "stop", why: "Cut what?", costMicros: 1 };
+        }
+        return base(q);
+      };
+      const r = rig();
+      const preview = adsPreviewOver(r.e as never, preflightMaker(
+        r.e as never, async () => [ad(BAD)], read, FORM, () => START,
+        async () => ({ takeBack: true, words: "Show it." })), () => START);
+      await preview.show(C, ORDER, PLAN);
+      const advice = await r.records.get<{
+        creatives: { held: boolean }[] }>("ads-preflight",
+        `${C}/${ORDER}/${PLAN.id}`);
+      expect(advice!.creatives[0]!.held).toBe(true);
+    });
+});

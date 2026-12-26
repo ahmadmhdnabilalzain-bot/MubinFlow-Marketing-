@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import {
-  MARKETING_SAY_FULL, type MarketingFloorDraft,
+  MARKETING_SAY_FULL, MARKETING_SAY_TAKE_BACK, type MarketingFloorDraft,
   type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
@@ -18,6 +18,8 @@ import {
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTakeBackRead, marketingTalkTakeBack, marketingTalkTakeBackOwed,
+  marketingTalkTakeBackQuestion,
   marketingTalkRuler, marketingTalkUnheard, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
@@ -218,7 +220,28 @@ export class FloorTalks {
         FLOOR_TALK_RULER, marketingSaid(r.why), this.now(),
           keep));
     }
+    await this.takeBacks(ids, ask);
     await this.confirmRuled(ids, ask);
+  }
+
+  /** A "keep" after a "drop" lifts it only on the ruler's own yes to
+   * the take-back. */
+  private async takeBacks(ids: string[], ask: FloorTalkAsk):
+    Promise<void> {
+    for (const id of ids) {
+      const t = this.talks.get(id)!;
+      if (!marketingTalkTakeBackOwed(t)) continue;
+      const back = await marketingAsRuling(() => ask("ruler",
+        marketingTalkTakeBackQuestion(t), MARKETING_SAY_TAKE_BACK,
+        (text) => {
+          const got = marketingTakeBackRead(text);
+          if (got === null) throw new Error("no takeBack true or false");
+          return got;
+        }));
+      this.ruled.set(id, back.takeBack && this.stands.has(id));
+      this.put(id, marketingTalkTakeBack(t, FLOOR_TALK_RULER, back,
+        this.now()));
+    }
   }
 
   /** Each side confirms the ruling; a no leaves its talk open, and an

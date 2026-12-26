@@ -5,6 +5,7 @@
 import type {
   MarketingSupportEntry, MarketingSupportReply,
 } from "@payroll/contract";
+import { marketingHeldOver } from "./talks-held";
 import { marketingKeyedId } from "./common";
 import type { MarketingStore } from "../ports/store";
 import type { MarketingSupportDrafter } from "./support-answer";
@@ -110,12 +111,11 @@ async function closed(env: { store: MarketingStore; now: () => string },
   client: string, talk: string): Promise<boolean> {
   const l = await env.store.list(client, "alarm", (a) =>
     a.kind === "talk-held" && a.subject.startsWith(`talk ${talk}`)
-    && a.answer === undefined && a.closedAt === undefined);
+    && a.closedAt === undefined);
   if (!l.ok) return false;
-  for (const { record, version } of l.records) {
-    const w = await env.store.replace(client, "alarm",
-      { ...record, closedAt: env.now() }, version);
-    if (!w.ok) return false;
+  for (const { record } of l.records) {
+    if (!await marketingHeldOver(env.store, client, record.subject,
+      "the reply is sent", env.now())) return false;
   }
   return true;
 }
