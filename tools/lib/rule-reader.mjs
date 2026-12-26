@@ -23,8 +23,8 @@ import { parseRead } from "./rule-answer.mjs";
 import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
 import { withStable } from "./stable-mark.mjs";
 import { file, finishTalk, letStand, opening } from "./rule-filed.mjs";
-import { answerRead, carryRead, closeRead, hearRead, openReads, raiseRead }
-  from "./rule-talks.mjs";
+import { answerRead, carryRead, closeRead, hearRead, openReads, raiseRead,
+  ruledOwed } from "./rule-talks.mjs";
 import { MARKETING_TALK_ROUNDS as TALK }
   from '../../packages/contract/src/marketing-rounds.ts';
 
@@ -119,8 +119,9 @@ const open = (r) => r.findings.length > 0
 /** The drafts this round reads: all but those a waiting ruling settled. */
 const live = (state) => [...state.values()].filter((s) => !s.done);
 
+// a draft under a ruling gets the ruled rework alone, never a plain one
 const toMend = (state) => live(state).filter((s) =>
-  !s.last.setAside && !letStand(s) && open(s.last));
+  !s.last.setAside && !letStand(s) && !ruledOwed(s) && open(s.last));
 
 /** The writer's new draft, with the ruling's own words where one stands. */
 async function mend(o, s, ruling) {
@@ -217,7 +218,10 @@ export async function mendRound(given) {
     for (const s of state.values()) file(given.kept, s);
     await given.save?.();
   } };
-  for (const s of state.values()) await opening(o, s);
+  for (const s of state.values()) {
+    await opening(o, s);
+    s.broughtRuled = ruledOwed(s);
+  }
   const all = () => live(state).map((s) => s.draft);
   apply(state, await pass(o, ctx, wholePlan(ctx, all())));
   for (const s of toMend(state)) await raiseRead(o, s);

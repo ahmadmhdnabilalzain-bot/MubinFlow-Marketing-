@@ -110,22 +110,33 @@ export async function closeRead(o, s) {
   await step(o, s, { spent: true }, t.id);
 }
 
+/** A ruling against the draft that the writer has not yet worked on. */
+export const ruledOwed = (s) => {
+  const t = s.talks.at(-1);
+  return t?.stands === false && !t.acted;
+};
+
 /** A ruling against the draft: the writer works once more under its
  * whole words (`mend`), and the reader, where its own reading is clear
- * (`clear()`), confirms the changed draft in its own words. */
+ * (`clear()`), confirms the changed draft in its own words. Where the round
+ * brought the ruling with it and the draft already reads clean, it is only
+ * confirmed: nothing is written for it. */
 export async function carryRead(o, s, mend, clear) {
   const t = s.talks.at(-1);
-  if (t?.stands !== false || t.acted || held(t)) return;
+  if (!ruledOwed(s) || held(t)) return;
   const made = onNewWork(() => s.draft.text, mend);
   const ask = async (task) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${READER} of a UAE marketing agency.`,
     task })).text;
+  const passes = (talk) => askerCheck(talk, ask, { draft: s.draft.text },
+    o.save);
   const act = async (order, talk) => {
+    if (s.broughtRuled && clear() && await passes(talk)) {
+      return { event: 'The draft as it stands reads clean.' };
+    }
     const did = await made(order, talk);
     if (did.nothing) return did;
-    const good = clear() && await askerCheck(talk, ask,
-      { draft: s.draft.text }, o.save);
-    return good ? did : { nothing: true };
+    return clear() && await passes(talk) ? did : { nothing: true };
   };
   const marked = Object.assign(act, { counted: true, free: true });
   await step(o, s, { act: marked }, t.id);

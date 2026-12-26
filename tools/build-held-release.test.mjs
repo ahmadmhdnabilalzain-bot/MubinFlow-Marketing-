@@ -72,7 +72,7 @@ function builder(w) {
         body: {} } };
     }
     put(page, w.blank
-      ? `${fs.readFileSync(page, 'utf8')}\u200b<!-- ${w.builds} -->`
+      ? `${fs.readFileSync(page, 'utf8')}\u200b`
       : `<h1>${w.builds}</h1>`);
     return { records: [{ artifact: 'website-build', buildDir: 'build',
       finished: `r${w.builds}` }], doc: { envelope: { version: 1 },

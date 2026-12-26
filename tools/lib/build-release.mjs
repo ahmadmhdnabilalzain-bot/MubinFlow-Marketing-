@@ -5,6 +5,8 @@
 // one build once both have confirmed it, and a second only where the ruler,
 // having seen the first, says no in its own words. `kind` is the
 // comparison: build-match or bar-compare.
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { MAKER, owedRuling, owedTalk, stillNo } from './build-talk.mjs';
@@ -12,7 +14,7 @@ import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { openRows } from './held-rows.mjs';
-import { seenOf } from './page-seen.mjs';
+import { markOf } from './really-changed.mjs';
 import { dueAfter } from './talk-due.mjs';
 
 const rowsOf = (ctx, kind) => openRows(ctx.file, ctx.jobNumber)
@@ -45,12 +47,21 @@ export function released(ctx, kind) {
   return true;
 }
 
-/** What a visitor can see of the build as it stands. */
+/** The mark of the built folder by the one rule for "really changed"
+ * (really-changed.mjs): text laid out otherwise is the same build. */
 export function shownNow(ctx) {
   const order = readOrder(ctx.file);
-  const dir = buildRecordOf(order)?.rec.buildDir;
-  return (dir && seenOf(path.resolve(path.dirname(ctx.file), dir))?.mark)
-    ?? buildOf(order, ctx.file)?.sha256;
+  const rel = buildRecordOf(order)?.rec.buildDir;
+  const dir = rel && path.resolve(path.dirname(ctx.file), rel);
+  if (!dir || !fs.existsSync(dir)) return buildOf(order, ctx.file)?.sha256;
+  return markOf(fs.readdirSync(dir, { recursive: true }).map(String).sort()
+    .filter((f) => fs.statSync(path.join(dir, f)).isFile())
+    .map((f) => {
+      const bytes = fs.readFileSync(path.join(dir, f));
+      return [f, /\.(html?|css|m?js|json|svg|txt)$/i.test(f)
+        ? bytes.toString('utf8')
+        : createHash('sha256').update(bytes).digest('hex')];
+    }));
 }
 
 export const roundOf = (ctx, kind) =>
