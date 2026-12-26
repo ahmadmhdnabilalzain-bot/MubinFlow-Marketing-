@@ -1,6 +1,7 @@
 // Every reader takes the same document: the run's order's, its period's,
 // then the highest version. A January task reading "latest" never gets
 // December's higher version.
+import type { MarketingStoredDocument } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { marketingPickDoc }
   from "../../../src/marketing/services/doc-pick";
@@ -37,8 +38,9 @@ async function read(period: string, version?: number) {
     talks: l.ok ? l.records.map((x) => x.record) : [] };
 }
 
+type Rows = { record: MarketingStoredDocument }[];
 const list = async (store: never) => (await (store as {
-  list(): Promise<{ records: never[] }> }).list()).records;
+  list(): Promise<{ records: Rows }> }).list()).records;
 
 describe("one finder for every reader", () => {
   it.each([[NEXT, 1], [PERIOD, 3]])(
