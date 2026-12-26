@@ -7,6 +7,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { PRODUCER } from './site-doc-frame.mjs';
+import { replaced, sourceRemake, unmade } from './site-used-remake.mjs';
 import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
@@ -180,8 +182,11 @@ async function talked(ctx, agent, source, doubt) {
       : verdictOf(await say(ctx, agent, 'used-read',
         `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
         + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
-    // a ruling waits for the source's writer (site-ruled.mjs)
-    act: async () => LATER,
+    // a website document is made again by make (site-ruled.mjs); any
+    // other source is rewritten by its maker here
+    act: PRODUCER[source.artifact] ? async () => LATER
+      : sourceRemake(ctx, agent, source, (role, step, task) =>
+        say(ctx, role, step, task)),
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
       task)) });
   const [why] = against([talk], source.at);
@@ -237,12 +242,20 @@ export async function producerSays(ctx, artifact, agent, document,
   for (const [i, said] of got.said.entries()) {
     const { artifact: name, version } = sources[i];
     const talks = ctx.order.talks ?? [];
-    const [refused] = against(talks, said.at);
-    const doubt = openDoubt(talks, sources[i], agent)?.question
+    const base = handOver(sources[i], agent);
+    // a ruled source its maker has still to meet is taken up again
+    const owed = PRODUCER[name] ? undefined : unmade(talks, base);
+    const [refused] = owed ? [] : against(talks, said.at);
+    const doubt = (owed ?? openDoubt(talks, sources[i], agent))?.question
       ?? (said.wrong ? said.words : undefined);
     const { words, why } = refused || !doubt
       ? { words: said.words, why: refused }
       : await talked(ctx, agent, sources[i], doubt);
+    if (replaced(ctx.order.talks ?? [], base)) {
+      return hold(ctx, artifact, `${tell} may not build on ${said.at}: its `
+        + 'maker gave a new version on a ruling, not yet signed off', agent,
+      `hand-over/${said.at}>${agent}`);
+    }
     if (why) {
       // a talk still to be ended gives the row its name, so that a release
       // of the row reopens it
