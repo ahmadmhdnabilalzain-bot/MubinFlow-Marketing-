@@ -84,3 +84,26 @@ test('a no said at a wake is never lifted', async () => {
   assert.ok(w.talks[0].turns.some((x) => x.text === 'Still wrong.'
     && x.refusal));
 });
+
+test('a caller that keeps no work to ask about again files it unmet',
+  async () => {
+    const w = world();
+    const own = onNewWork(() => 1, async () => {});
+    const act = Object.assign(async (order, t) => {
+      await own(order, t);
+      await askerCheck(t, async () => SILENT, {});
+      return { nothing: true };
+    }, { counted: true });
+    await w.run(0);
+    w.talks.length = 0;
+    await settle(w.talks, { id: 'copy-review:p2', channel: 'copy-review',
+      opener: 'creative-director', answerer: 'copywriter', about: 'x',
+      answer: 'y', spent: true, read: async () => LATER,
+      again: async () => LATER, act, material: () => 'the page',
+      have: async () => ({ confirmed: true, words: 'I have it.' }),
+      rule: async () => ({ stands: false, words: 'Mend it.' }) }, at(0))
+      .catch((e) => e);
+    const last = w.talks[0].turns.at(-1);
+    assert.notEqual(last.by, 'creative-director',
+      'what came of the ruling is filed after the silence');
+  });

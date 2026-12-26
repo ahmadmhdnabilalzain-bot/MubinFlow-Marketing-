@@ -358,7 +358,7 @@ export async function carryOut(r, t, spec, at, file) {
     }
     if (said?.nothing) {
       // the asker said nothing: the made work waits for the clock
-      if (muteKept(now, t.turns.length, said.made, at())) {
+      if (said.made && muteKept(now, t.turns.length, said.made, at())) {
         return { ok: true, held: true, talk: now };
       }
       // the asker's own no sends the work back while a make is left
