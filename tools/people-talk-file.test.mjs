@@ -62,3 +62,27 @@ test('two pieces refused side by side both stay on file', async () => {
   assert.equal(w.talks().length, 2);
   assert.equal(w.talk.problems(['a', 'b']).length, 2);
 });
+
+test('a save over a talk that moved since it was read is refused', async () => {
+  const w = order();
+  await w.hear('a', no, 'a1');
+  const dir = path.dirname(path.dirname(w.file));
+  const [one, two] = [storeOf(dir), storeOf(dir)];
+  const turn = (text) => ({ by: 'x', kind: 'event', text, at: 'a' });
+  one.talks[0].turns.push(turn('first'));
+  await one.save();
+  two.talks[0].turns.push(turn('second'));
+  await assert.rejects(two.save(), /moved since it was read/);
+  assert.equal(w.talks()[0].turns.at(-1).text, 'first');
+});
+
+test('two readings of one talk side by side: both turns stay', async () => {
+  const w = order();
+  await Promise.all([w.hear('a', no, 'a1'), w.hear('a', no, 'a2')]);
+  assert.equal(w.talks().length, 1);
+  const filed = w.talks()[0].turns.filter((t) => /filed/.test(t.text));
+  assert.equal(filed.length, 1, JSON.stringify(w.talks()[0].turns
+    .map((t) => `${t.kind} ${t.text}`)));
+  assert.equal(w.talks()[0].turns.filter((t) => t.text === no.words).length,
+    2);
+});

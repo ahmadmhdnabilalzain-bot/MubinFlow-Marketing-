@@ -18,7 +18,7 @@ import { LATER, settle, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { atHome } from './talk-home.mjs';
-import { storeOf } from './people-store.mjs';
+import { inTurn, storeOf } from './people-store.mjs';
 
 export { storeOf };
 import { refuseRuled, ruledRefusals, tellHeld } from './people-takes.mjs';
@@ -146,7 +146,7 @@ export function peopleTalks({ job, dir, ask }) {
     return false;
   };
   const closed = (base) => rowGoneIn(path.join(dir, 'people'), base);
-  return {
+  const port = {
     /** Why takes under these keys still hold the work. */
     problems(keys) {
       const { talks } = load();
@@ -290,4 +290,11 @@ export function peopleTalks({ job, dir, ask }) {
         again: (_, now) => say(now) });
     },
   };
+  // what writes a talk takes its turn on that work
+  for (const name of ['heard', 'spent', 'replaced']) {
+    const own = port[name];
+    port[name] = (a) => inTurn(`${path.resolve(dir)} ${idOf(a.key)}`,
+      () => own(a));
+  }
+  return port;
 }
