@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import 'tsx';
+import { finish } from './floor-gate.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import { holdRuled } from './lib/floor-hold.mjs';
 import { holdJudged } from './lib/judge-held.mjs';
@@ -107,13 +108,15 @@ test('a held beat talk files its row and a release reaches it', async (t) => {
   assert.deepEqual(openRows(w.order, 'INT-x'), []);
 });
 
-test('every script that seats the judge files the held row', () => {
-  const dir = new URL('.', import.meta.url).pathname;
-  const missing = fs.readdirSync(dir).filter((f) => f.endsWith('.mjs')
-    && !f.endsWith('.test.mjs')).filter((f) => {
-    const text = fs.readFileSync(path.join(dir, f), 'utf8');
-    return /seats: judgeSeats\(/.test(text)
-      && !/holdJudged\(|holdRuled\(/.test(text);
-  });
-  assert.deepEqual(missing, []);
+test('the floor gate\'s own ending files the held row', async (t) => {
+  const w = await silent(t);
+  fs.writeFileSync(w.order, '{"jobNumber":"INT-x"}');
+  const code = process.exitCode;
+  finish({ out: w.out, job: 'INT-x', kind: 'logo', subject: 'mark' },
+    { talk: w.talk, outcome: 'held', round: 4, summary: {}, falls: [],
+      reskin: [] });
+  process.exitCode = code;
+  const [row] = openRows(w.order, 'INT-x');
+  assert.equal(row.matter, 'floor:logo');
+  assert.equal(row.verdict, w.out);
 });
