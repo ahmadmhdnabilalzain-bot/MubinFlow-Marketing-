@@ -3,6 +3,7 @@
 // asked is there, and unchanged work only where the manager expressly
 // takes the ruling back. The question carries the ruling and the work.
 import { changed, markOf, marksTold } from './really-changed.mjs';
+import { sinceRelease } from './talk-manager.mjs';
 import { LATER } from './talks.mjs';
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
@@ -65,30 +66,57 @@ const TAKE_BACK = 'You answered "stands": do you take your earlier decision '
   + 'back? stands is true only where you take it back, and your words say '
   + 'so and why; false keeps your earlier decision in force.';
 
-/** The take-back question, after the decision, the question and the
- * answer given to it. */
-const takeBackAsk = (t, question, answer) => ({ ...t,
-  answer: `${t.answer}\n\n${question}\n\nYou answered: ${answer}\n\n${
-    TAKE_BACK}` });
+/** Head the two events that file a take-back before it is asked: the
+ * question, and the "stands" given to it. No ruling since: still owed. */
+const ASKED_ON = 'The take-back is asked, on the question:\n';
+const ANSWERED = 'The answer given to it:\n';
+
+/** The take-back still owed an answer on this talk, or undefined. A
+ * person's release drops it, and the first ruling stays. */
+export function takeBackOwed(t) {
+  const now = sinceRelease(t);
+  const last = now.findLastIndex((x) => x.kind === 'ruling'
+    || (x.kind === 'event' && x.text.startsWith(ANSWERED)));
+  if (now[last]?.kind !== 'event') return undefined;
+  return { question: now[last - 1].text.slice(ASKED_ON.length),
+    answer: now[last].text.slice(ANSWERED.length) };
+}
+
+/** Files the take-back on `now` itself, which the next asking saves. */
+function owe(now, question, answer, at) {
+  for (const text of [ASKED_ON + question, ANSWERED + answer]) {
+    now.turns.push({ by: now.ruler, kind: 'event', text, at: at() });
+  }
+}
 
 /** `talk` with the event that its manager took the decision back. */
 const tookBack = (talk, at) => ({ ...talk, turns: [...talk.turns,
   { by: talk.ruler, kind: 'event',
     text: 'The manager took the earlier decision back.', at }] });
 
+const ruleOn = (r, t, words, at, stands) => r.marketingTalkRuleAnswer(t,
+  t.ruler, words, at(), stands);
+
+/** The manager asked, by `ask(shown)`, whether it takes its decision back:
+ * after the decision, the question and the answer given to it. LATER, or
+ * null where it says nothing. */
+export async function takeBack(r, now, owed, at, ask) {
+  const back = await ask({ ...now, answer: `${now.answer}\n\n${
+    owed.question}\n\nYou answered: ${owed.answer}\n\n${TAKE_BACK}` });
+  if (back === LATER) return { later: true };
+  if (!back) return { silent: true };
+  return ruleOn(r, back.stands ? tookBack(now, at()) : now,
+    `${owed.answer}\n${back.words}`, at, back.stands);
+}
+
 /** The ruling as it is after the manager's answer `got` to a side's
  * question. "stands" there lifts no "does not stand" by itself: the manager
- * is asked once, by `ask(shown)`, whether it takes its decision back (LEDGER
- * 5dp). null where it says nothing to that. */
+ * is asked once whether it takes its decision back (LEDGER 5dp), and that
+ * is filed first, so no run goes on past it. */
 export async function ruledOnQuestion(r, now, question, got, at, ask) {
-  const rule = (t, words, stands) => r.marketingTalkRuleAnswer(t, t.ruler,
-    words, at(), stands);
   if (now.stands !== false || !got.stands) {
-    return rule(now, got.words, got.stands);
+    return ruleOn(r, now, got.words, at, got.stands);
   }
-  const back = await ask(takeBackAsk(now, question, got.words));
-  if (back === LATER) return LATER;
-  if (!back) return null;
-  return rule(back.stands ? tookBack(now, at()) : now,
-    `${got.words}\n${back.words}`, back.stands);
+  owe(now, question, got.words, at);
+  return takeBack(r, now, takeBackOwed(now), at, ask);
 }

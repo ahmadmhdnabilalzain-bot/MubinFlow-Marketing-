@@ -83,6 +83,70 @@ test('silence on the take-back holds the talk for the clock', async () => {
   assert.deepEqual(acted, []);
 });
 
+/** The take-back question put to the manager as `back` answers it, over
+ * runs made at `times`; `back(shown)` gives the manager's reply. */
+async function pending(back, times) {
+  const talks = [];
+  const asked = [];
+  const confirmed = [];
+  let n = 0;
+  const spec = { id: 'x/1', channel: 'direction',
+    opener: 'copywriter', answerer: 'creative-director', about: 'Usable?',
+    answer: 'Draft.', again: async () => 'Still.', save: () => {},
+    read: async () => ({ settled: false, words: 'No hour.' }),
+    material: () => 'the draft', act: async () => 'Done as ruled.',
+    rule: async (t) => {
+      const shown = String(t.answer);
+      asked.push(shown.includes(TAKE));
+      n += 1;
+      if (n === 1) return ruled('Say the hour.', false);
+      if (n === 2) return ruled('It stands.', true);
+      return back();
+    },
+    have: async (who) => {
+      if (n === 1) return ASK;
+      confirmed.push(who);
+      return had('I have it.');
+    } };
+  const errors = [];
+  for (const at of times) {
+    try { await settle(talks, spec, () => at); } catch (e) {
+      errors.push(e.message);
+    }
+  }
+  return { t: talks[0], asked, confirmed, errors };
+}
+const NOW = '2026-12-26T08:00:00.000Z';
+const SOON = '2026-12-26T08:01:00.000Z';
+const WAKE = '2026-12-26T08:11:00.000Z';
+
+const unanswered = [['silent', () => '{"words":""}'],
+  ['not yet made', () => null],
+  ['broken', () => { throw new Error('the seat broke'); }]];
+for (const [name, back] of unanswered) {
+  test(`take-back ${name}: no side confirms before it is answered`,
+    async () => {
+      const { t, confirmed, asked } = await pending(back, [NOW, SOON]);
+      assert.deepEqual(confirmed, []);
+      assert.notEqual(t.state, 'confirmed');
+      assert.equal(t.stands, false);
+      assert.ok(asked.slice(2).every(Boolean), 'only the take-back');
+    });
+}
+
+test('the clock asks the take-back once, not the question again',
+  async () => {
+    let calls = 0;
+    const { t, asked, confirmed } = await pending(() => {
+      calls += 1;
+      return calls > 3 ? ruled('I take it back.') : '{"words":""}';
+    }, [NOW, WAKE]);
+    assert.deepEqual(asked, [false, false, true, true, true, true]);
+    assert.equal(t.stands, true);
+    assert.equal(t.state, 'confirmed');
+    assert.equal(confirmed.length, 2);
+  });
+
 test('taken back and then ruled again: the whole ruling is followed',
   async () => {
     const { t, acted, heard } = await run([['Say the hour.', false],

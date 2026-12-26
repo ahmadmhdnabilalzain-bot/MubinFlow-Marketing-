@@ -618,6 +618,7 @@
     "tools/lib/app-look/judging.mjs",
     "tools/lib/talk-ask.mjs",
     "tools/lib/talk-ruling.mjs",
+    "tools/lib/talk-second.mjs",
     "tools/lib/talk-seat.mjs",
     "tools/lib/talk-seats.mjs"
    ]
