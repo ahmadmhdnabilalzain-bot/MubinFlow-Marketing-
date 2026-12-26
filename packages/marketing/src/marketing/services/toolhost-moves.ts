@@ -14,6 +14,7 @@ import {
   type MarketingStoreOps,
 } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingPickDoc, type MarketingDocAt } from "./doc-pick";
 import { marketingReadView, type MarketingView } from "./orchestrator-facts";
 import {
   MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
@@ -63,35 +64,18 @@ export function marketingMajorOf(v: MarketingView, artifact: string):
 
 type Ref = { artifact: string; version: number };
 
-type At = { artifact: string; period?: string | undefined;
-  key?: string | undefined; jobNumber?: string | undefined };
-
 /** Where a run is: its step, and the order of its task. */
-export const marketingRunAt = (run: { step: At;
-  task: { jobNumber?: string | undefined } }): At =>
+export const marketingRunAt = (run: { step: MarketingDocAt;
+  task: { jobNumber?: string | undefined } }): MarketingDocAt =>
   ({ ...run.step, jobNumber: run.task.jobNumber });
 
-/** The stored document a reference names. A run of an order takes its
- * own order's or one of no order, never another's. Of the same version
- * held for more than one slot or period: the one its step is on, then
- * the one of its key and period, then the latest. */
+/** The stored document a reference names, as every reader picks it. */
 export async function marketingFindDoc(ops: MarketingStoreOps,
-  client: string, ref: Ref, at: At) {
+  client: string, ref: Ref, at: MarketingDocAt) {
   const l = await ops.list(client, "document", (d) =>
     d.envelope.artifact === ref.artifact
     && d.envelope.version === ref.version);
-  if (!l.ok) return null;
-  const ofOrder = (job: string | undefined) =>
-    l.records.filter((r) => r.record.jobNumber === job);
-  const own = ofOrder(at.jobNumber);
-  const near = at.jobNumber === undefined ? l.records
-    : own.length > 0 ? own : ofOrder(undefined);
-  const slot = (r: (typeof near)[number]) =>
-    r.record.key === at.key && r.record.period === at.period;
-  return near.find((r) => (at.artifact === ref.artifact
-    || at.key !== undefined) && slot(r))
-    ?? [...near].sort((a, b) => (b.record.period ?? "")
-      .localeCompare(a.record.period ?? ""))[0] ?? null;
+  return l.ok ? marketingPickDoc(l.records, at) : null;
 }
 
 // The host names the refusal of a sign-off the Arabic editor has not

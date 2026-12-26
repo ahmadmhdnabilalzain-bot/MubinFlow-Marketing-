@@ -1,5 +1,7 @@
 // `artifact_read`: what a caller may read of the task's client, and the
 // views that plan the work. Who calls is the run's, never the input's.
+import { marketingPickDoc } from "./doc-pick";
+import { marketingRunAt } from "./toolhost-moves";
 import type {
   MarketingAgentId, MarketingArtifactReadInput,
 } from "@payroll/contract";
@@ -46,7 +48,8 @@ async function editorMayRead(env: MarketingToolEnv,
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === s.artifact
     && d.envelope.version === s.version);
-  const from = l.ok ? l.records[0]?.record.envelope.builtFrom : undefined;
+  const from = l.ok ? marketingPickDoc(l.records, marketingRunAt(run))
+    ?.record.envelope.builtFrom : undefined;
   return row !== undefined && (from ?? []).some((b) => b.artifact
     === i.artifact) && row.reviewers.some((r) => mayRead(r, i.artifact))
     ? "built" : null;
@@ -104,8 +107,8 @@ export async function marketingToolRead(env: MarketingToolEnv,
     d.envelope.artifact === i.artifact
     && (version === undefined || d.envelope.version === version));
   if (!l.ok) return marketingToolNo("store-failed", l.message);
-  const top = l.records.map((r) => r.record)
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
+  const top = marketingPickDoc(l.records,
+    { ...marketingRunAt(run), period: run.task.period })?.record;
   if (!top) return marketingToolNo("no-such-document", "none stored");
   const now = await ports.clock.now();
   if (!now.ok || !await marketingHandOverRead(ports.store, run.task, top,
