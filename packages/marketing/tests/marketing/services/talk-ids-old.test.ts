@@ -4,6 +4,8 @@ import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { marketingTalkHold } from "../../../src/marketing";
 import { marketingKeyedId } from "../../../src/marketing/services/common";
+import { marketingTalksTakeUp } from
+  "../../../src/marketing/services/talks-take-up";
 import { marketingHandOverOpen }
   from "../../../src/marketing/services/talks-a";
 import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
@@ -33,5 +35,26 @@ describe("a hand-over saved under the old id", () => {
     expect(await r.ports.store.get(CLIENT, "consult", old))
       .toEqual(before);
     expect(await marketingTalkHold(r.ports.store, CLIENT)).not.toBeNull();
+  });
+});
+
+// reader: an old-name talk gets a row, and is not renamed
+describe("reader: a talk under the old name", () => {
+  it("has a row for the account manager", async () => {
+    const r = await m2aRig();
+    const old = marketingKeyedId("handover", CLIENT, DOC, "1",
+      "copywriter", "");
+    await r.ports.store.create(CLIENT, "consult", { ...marketingTalkOpen({
+      id: old, client: CLIENT, channel: "hand-over", opener: "copywriter",
+      to: "creative-director", question: "Handed.", event: "opener" }, AT),
+    ref: { artifact: DOC, version: 1 } });
+    await marketingTalksTakeUp(r.ports.store, CLIENT, AT);
+    await marketingTalksTakeUp(r.ports.store, CLIENT, AT);
+    const l = await r.ports.store.list(CLIENT, "alarm");
+    const rows = l.ok ? l.records.filter((x) =>
+      x.record.subject.includes(old)) : [];
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.record.figures).toContain("old name");
+    expect((await r.ports.store.get(CLIENT, "consult", old)).ok).toBe(true);
   });
 });

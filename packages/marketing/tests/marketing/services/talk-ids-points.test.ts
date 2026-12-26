@@ -3,6 +3,8 @@
 import { marketingTalkAnswer } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { marketingPointTalks } from "../../../src/marketing/services/talks-b";
+import { marketingFindDoc } from
+  "../../../src/marketing/services/toolhost-moves";
 import { CLIENT, PERIOD, m2aRig, type M2aRig } from "./m2a-kit";
 
 const ART = "marketing-strategy";
@@ -55,4 +57,54 @@ describe("a point's talk is one order's", () => {
       expect((await talks(r)).find((t) => t.id === first.id)!.state)
         .toBe("answered");
     });
+});
+
+// reader: one document, one name, whatever run speaks
+const bare = { client: CLIENT, period: PERIOD, body: {},
+  envelope: { artifact: ART, version: 1, author: "marketing-strategist",
+    ledger: [] as object[] } };
+const on = (r: M2aRig, job: string | undefined, m: object,
+  before: object[], after: object[]) =>
+  marketingPointTalks(env(r, job as string) as never, m as never, [])(
+    r.ports.store, { ...bare, envelope: { ...bare.envelope,
+      ledger: before } } as never,
+    { ...bare.envelope, ledger: after, reviews: [] } as never);
+
+describe("reader: the verdict finds the talk", () => {
+  it.each([["C-0001-J001", undefined], [undefined, "C-0001-J001"]])(
+    "raised in a run with job %s, verdict in %s", async (first, second) => {
+      const r = await m2aRig();
+      await on(r, first, { kind: "review", by: BY }, [], [point]);
+      const t = (await talks(r))[0]!;
+      const got = await r.ports.store.get(CLIENT, "consult", t.id);
+      if (!got.ok) throw new Error(got.message);
+      const a = marketingTalkAnswer(t, "marketing-strategist", "Done.",
+        "2026-12-06T09:00:00.000Z");
+      if (!a.ok) throw new Error(a.why);
+      await r.ports.store.replace(CLIENT, "consult", a.talk, got.version);
+      await on(r, second, { kind: "review", by: BY, closes: [{ point:
+        "p-1", how: "fixed", words: "Good now." }] }, [point],
+      [{ ...point, state: "fixed" }]);
+      expect((await talks(r)).map((x) => x.state)).toEqual(["confirmed"]);
+    });
+  it("is never ok where it finds no talk, and says so", async () => {
+    const r = await m2aRig();
+    const bad = await on(r, undefined, { kind: "review", by: BY, closes: [{
+      point: "p-1", how: "fixed", words: "Good now." }] }, [point],
+    [{ ...point, state: "fixed" }]);
+    expect(bad).toMatchObject({ ok: false, code: "no-talk" });
+    expect((bad as { message: string }).message).toContain("p-1");
+  });
+});
+
+describe("reader: a run with a job", () => {
+  it("never takes another job's document", async () => {
+    const held = [{ record: { jobNumber: "C-0001-J001", period: PERIOD,
+      envelope: { artifact: ART, version: 1 } } }];
+    const got = await marketingFindDoc({ list: async () =>
+      ({ ok: true, records: held }) } as never, CLIENT,
+    { artifact: ART, version: 1 }, { artifact: ART, period: PERIOD,
+      jobNumber: "C-0001-J002" });
+    expect(got).toBeNull();
+  });
 });

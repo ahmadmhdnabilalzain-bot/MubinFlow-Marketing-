@@ -1,4 +1,3 @@
-import { marketingFiling } from "./toolhost-types";
 // A move on a stored document, applied through the status machine:
 // the facts it needs are read in the transaction, and the document is
 // replaced there. Nothing here decides who may move it: the engine does.
@@ -19,7 +18,8 @@ import { marketingReadView, type MarketingView } from "./orchestrator-facts";
 import {
   MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
 } from "./orchestrator-reviewers";
-import type { MarketingToolEnv } from "./toolhost-types";
+import { marketingHeldAlarm } from "./talks-held";
+import { marketingFiling, type MarketingToolEnv } from "./toolhost-types";
 
 type Doc = MarketingStoredDocument;
 type Ports = Pick<MarketingPorts, "clock" | "audit">;
@@ -71,9 +71,10 @@ export const marketingRunAt = (run: { step: At;
   task: { jobNumber?: string | undefined } }): At =>
   ({ ...run.step, jobNumber: run.task.jobNumber });
 
-/** The stored document a reference names. Where the same version is
- * held for more than one order, slot or period: the run's order's, then
- * the one its step is on, then the one of its key and period. */
+/** The stored document a reference names. A run of an order takes its
+ * own order's or one of no order, never another's. Of the same version
+ * held for more than one slot or period: the one its step is on, then
+ * the one of its key and period, then the latest. */
 export async function marketingFindDoc(ops: MarketingStoreOps,
   client: string, ref: Ref, at: At) {
   const l = await ops.list(client, "document", (d) =>
@@ -82,8 +83,9 @@ export async function marketingFindDoc(ops: MarketingStoreOps,
   if (!l.ok) return null;
   const ofOrder = (job: string | undefined) =>
     l.records.filter((r) => r.record.jobNumber === job);
-  const near = [ofOrder(at.jobNumber), ofOrder(undefined)]
-    .find((g) => g.length > 0) ?? l.records;
+  const own = ofOrder(at.jobNumber);
+  const near = at.jobNumber === undefined ? l.records
+    : own.length > 0 ? own : ofOrder(undefined);
   const slot = (r: (typeof near)[number]) =>
     r.record.key === at.key && r.record.period === at.period;
   return near.find((r) => (at.artifact === ref.artifact
@@ -110,7 +112,7 @@ export async function marketingMoveStored(env: MarketingToolEnv,
   also?: (tx: MarketingStoreOps, before: Doc, after: MarketingEnvelope) =>
     Promise<ReturnType<typeof marketingRefuse<string>> | null>) {
   const { ports, run } = env;
-  return marketingFiling(env, async (tx: MarketingStoreOps) => {
+  const done = await marketingFiling(env, async (tx: MarketingStoreOps) => {
     const view = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!view.ok) return marketingRefuse("facts-unreadable", view.message);
@@ -137,4 +139,16 @@ export async function marketingMoveStored(env: MarketingToolEnv,
       [ref.artifact, String(ref.version), move.kind]);
     return a.ok ? marketingOk({ status: next.status }) : a;
   });
+  // the verdict's words are kept for our team, outside what was undone
+  if (!done.ok && done.code === "no-talk") {
+    const now = await ports.clock.now();
+    // the words whole, in as many rows as they need
+    const parts = `${run.agent}: ${done.message}`.match(/[\s\S]{1,400}/g)!;
+    for (const [n, part] of now.ok ? parts.entries() : []) {
+      await marketingHeldAlarm(ports.store, run.client, `no-talk ${
+        ref.artifact}@${ref.version} ${run.agent} ${n + 1}`,
+      "a verdict found no talk", part, (now as { instant: string }).instant);
+    }
+  }
+  return done;
 }

@@ -26,6 +26,7 @@ import { marketingActFiled } from "./talks-acted";
 import { marketingAnswerTalks } from "./talks-b";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMajorOf,
+  marketingFindDoc, marketingRunAt,
 } from "./toolhost-moves";
 import { refusal } from "./toolhost-refusal";
 import {
@@ -83,10 +84,16 @@ function identityOf(env: MarketingToolEnv) {
     ? { key: step.key } : {}) };
 }
 
-/** The order a filed version carries: its task's, never a word of the
+/** The order a filed version carries: that of the version before it, so
+ * a document keeps one name; else its task's, never a word of the
  * agent's. An internal run's number names no job folder. */
-function orderOf(env: MarketingToolEnv) {
-  const n = MarketingJobNumber.safeParse(env.run.task.jobNumber);
+async function orderOf(env: MarketingToolEnv, tx: MarketingStoreOps,
+  e: MarketingEnvelope) {
+  const before = e.version > 1 ? await marketingFindDoc(tx, env.run.client,
+    { artifact: e.artifact, version: e.version - 1 },
+    marketingRunAt(env.run)) : null;
+  const n = MarketingJobNumber.safeParse(before ? before.record.jobNumber
+    : env.run.task.jobNumber);
   return n.success ? { jobNumber: n.data } : {};
 }
 
@@ -138,8 +145,8 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
       message: view.message }] };
   }
   const major = marketingMajorOf(view.view, i.document.envelope.artifact);
-  const doc = { client: env.run.client, ...orderOf(env),
-    body: i.document.body,
+  const doc = { client: env.run.client,
+    ...await orderOf(env, tx, i.document.envelope), body: i.document.body,
     ...identityOf(env), ...(major === undefined ? {} : { major }),
     envelope: { ...i.document.envelope, status: "draft" as const } };
   const next = await marketingRevision(env, tx, i);

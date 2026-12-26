@@ -38,8 +38,7 @@ type Ctx = { tx: Tx; env: MarketingToolEnv; d: Doc; at: At;
 
 const failed = (why: string) => marketingRefuse("store-failed", why);
 const talkId = (c: Ctx, p: Point) => marketingPointTalkId({
-  client: c.env.run.client, doc: c.d, point: p.id, version: p.version,
-  order: c.env.run.task.jobNumber ?? c.d.jobNumber });
+  client: c.env.run.client, doc: c.d, point: p.id, version: p.version });
 const refOf = (d: Doc) => ({ artifact: d.envelope.artifact,
   version: d.envelope.version });
 
@@ -104,8 +103,13 @@ async function judged(c: Ctx, move: Judging): Promise<Fail> {
     if (!p) continue;
     const words = "words" in x ? x.words : undefined;
     const got = await read(c, talkId(c, p));
-    if (!got
-      || !rule(x.how, words ?? p.id)(got.record).ok) continue;
+    // a verdict with nothing to close is never taken as given
+    if (!got) {
+      return marketingRefuse("no-talk", `no talk is open for point ${p.id}`
+        + ` of ${c.d.envelope.artifact}: the verdict is not taken and our `
+        + `team is told. Said: ${words ?? x.how}`);
+    }
+    if (!rule(x.how, words ?? p.id)(got.record).ok) continue;
     if (words === undefined) { silent.push(p.id); continue; }
     const bad = await step(c, p, rule(x.how, words));
     if (bad) return bad;
