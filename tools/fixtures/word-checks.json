@@ -8,7 +8,8 @@
     "To move by merge 3: intake-chat-guard.ts (browser unit) and",
     "intake-lines.ts (intake list unit): a refusal in the chat goes by",
     "meaning, by the agent, words only as a hint.",
-    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning."
+    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning.",
+    "tools/lib/strict-answer.mjs: the shape of a reply, not its meaning."
   ],
   "files": [
     "packages/ai-visibility/src/llms-txt.ts",
@@ -231,6 +232,7 @@
     "tools/lib/social-piece-faults.mjs",
     "tools/lib/social-positioning.mjs",
     "tools/lib/talk-channels.mjs",
+    "tools/lib/strict-answer.mjs",
     "tools/lib/talk-guard.mjs",
     "tools/lib/ui-bans-rules-a.mjs",
     "tools/lib/ui-bans-rules-b.mjs",

@@ -12,12 +12,13 @@ import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { silentHeld } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
+import { cannotLift, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
-  + 'exactly: Verdict: pass  or  Verdict: returned\n';
+  + `exactly: Verdict: pass  or  Verdict: returned\n${FINDINGS_NOTE}\n`;
 
 /** True unless the answer's last verdict line says pass. */
 export const returnedBy = (text) => ([...text.matchAll(
@@ -28,8 +29,11 @@ export const returnedBy = (text) => ([...text.matchAll(
 const NO_TALK = 'none nothing-refused';
 
 /** The footer line that says where the review's talk stands. */
+// passed by the manager's word, not by new work: the reader is told
+const passed = (talk) => (talk.state === 'confirmed' && talk.stands === true
+  ? 'ruled' : talk.state);
 export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
-  !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
+  !talk.acted && ruledStop(talk) ? 'stopped' : passed(talk)}\n`
   : `Talk: ${NO_TALK}\n`);
 
 /** The maker's own work on a new ruling: it has the whole of it and writes
@@ -141,7 +145,9 @@ export function keptJudgement(a) {
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(talksFile(a));
-  const lines = text.trim();
+  // the manager is told what their word cannot lift
+  const hard = returned ? cannotLift(text) : '';
+  const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const base = baseOf(a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
@@ -166,6 +172,8 @@ export function reviewTalkFault(text) {
   const m = /(?:^|\n)Talk: (\S+) (\S+)\s*$/.exec(text);
   if (!m) return 'the review file has no Talk: line';
   if (`${m[1]} ${m[2]}` === NO_TALK || m[2] === 'confirmed') return '';
+  // a ruling lifts taste alone: the review keeps what is hard
+  if (m[2] === 'ruled') return cannotLift(text);
   return m[2] === 'stopped' ? `the ruling of talk ${m[1]} stops the work`
     : `talk ${m[1]} is ${m[2]}, not confirmed`;
 }

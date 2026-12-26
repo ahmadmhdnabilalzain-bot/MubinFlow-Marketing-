@@ -9,7 +9,6 @@ import { writeAtomic } from './atomic-write.mjs';
 import { askerSigns, fileRound, nextRound } from './hand-over-round.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
 import { latest, rework } from './talk-rework.mjs';
-import { TRIED } from './talk-ruling.mjs';
 
 /** The order's own files of `source`, where it was made here. */
 const filesOf = (order, source) => (order.records ?? []).findLast((r) =>
@@ -67,13 +66,6 @@ function filesInForm(ctx, files, got) {
     `--- ${f} ---\n${texts[i]}`).join('\n') : '';
 }
 
-/** True where a release has had the one try it buys. */
-function releaseSpent(t) {
-  const at = t?.turns.findLastIndex((x) => x.released) ?? -1;
-  return at >= 0 && t.turns.slice(at + 1)
-    .filter((x) => x.text?.startsWith(TRIED)).length > 1;
-}
-
 /** The talk's `act` for `source`: `say(role, step, task)` is a seat. A
  * stored source is remade from its stored body, else from the order's
  * files. A maker that throws gave no answer. */
@@ -82,9 +74,7 @@ export function sourceRemake(ctx, agent, source, say) {
   const old = source.body ? JSON.stringify(source.body) : source.text;
   const form = files ? (got) => filesInForm(ctx, files, got)
     : (got) => inForm(old, got);
-  let talk;
   const write = async (task) => {
-    if (releaseSpent(talk)) return '';
     const asked = source.body ? `${task}\n\nAnswer one JSON object, the `
       + 'whole body with the same keys, and nothing else.' : task;
     let got = '';
@@ -101,11 +91,7 @@ export function sourceRemake(ctx, agent, source, say) {
     const { c, h, record } = roundOf(ctx, source, files);
     return nextRound(c, h, { record, write, check });
   };
-  const act = made();
-  return Object.assign((order, t) => {
-    talk = t;
-    return act(order, t);
-  }, { counted: act.counted, free: act.free, check: act.check });
+  return made();
 }
 
 /** A stored source the order also files as one JSON file: the next round of

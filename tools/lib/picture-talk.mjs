@@ -2,6 +2,7 @@
 // made picture step, the maker makes it again, and only the director's own
 // reading of the new version confirms. The talk is kept on the order.
 import { fileWork } from './ruling-case.mjs';
+import { cannotLift } from './may-lift.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
@@ -139,9 +140,13 @@ export async function holdPicture(ctx, talk, said) {
 export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
-  if (talk.stands !== true || talk.work?.refusal !== 'taste') {
-    return holdPicture({ file, step, jobNumber, deps }, talk,
-      `the picture is refused and no new one is left to buy: ${ruling.text}`);
+  // "stands" lifts a matter of taste alone, by either mark of the review
+  const hard = cannotLift(r.text);
+  if (talk.stands !== true || hard
+    || (talk.work && talk.work.refusal !== 'taste')) {
+    return holdPicture({ file, step, jobNumber, deps }, talk, hard
+      || `the picture is refused and no new one is left to buy: ${
+        ruling.text}`);
   }
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `

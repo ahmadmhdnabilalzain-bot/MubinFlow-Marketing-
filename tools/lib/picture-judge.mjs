@@ -25,6 +25,7 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
+import { cannotLift, FINDINGS_NOTE } from './may-lift.mjs';
 import { afterChanges, makeLeft, pointsOf, roundOf }
   from './picture-remake.mjs';
 import { rowGone } from './held-file.mjs';
@@ -114,6 +115,7 @@ const taskOf = (order, step, version) => [
   `Version: ${version}`,
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
+  FINDINGS_NOTE,
   `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
 ].join('\n');
 
@@ -215,8 +217,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return wait(step, 'remade on the ruling, waits for the creative '
       + 'director\'s review');
   }
+  // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
-    && spokeOf(talk, r.version)) return byRuling(ctx);
+    && spokeOf(talk, r.version)
+    && !(talk.stands !== false && cannotLift(r.text))) return byRuling(ctx);
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);
