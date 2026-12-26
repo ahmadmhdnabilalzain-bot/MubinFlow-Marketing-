@@ -10,7 +10,7 @@ import path from 'node:path';
 import { pickedIdOf } from './concept-set.mjs';
 import { SCREENS, briefFixture, copyFixture } from './site-build-fixture.mjs';
 import { byLanguage } from './site-page-text.mjs';
-import { ownSite } from './own-site.mjs';
+import { madeSiteOrder } from './made-site.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -58,8 +58,11 @@ const SOCIAL = [
   ['facebook', 'https://www.facebook.com/share/1Bm84ttJGy/'],
 ].map(([platform, url]) => ({ platform, url }));
 
+// the made website order the copy is put on when none is given
+const MADE = (await madeSiteOrder()).dir;
+
 /** { file, order, deps } for the build maker. */
-export function standInOrder(dir, job = path.join(ROOT, ownSite()),
+export function standInOrder(dir, job = MADE,
   { samples } = {}) {
   fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
   const write = (name, v) => {

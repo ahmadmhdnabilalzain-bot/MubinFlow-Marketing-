@@ -4,7 +4,6 @@
 // built site is photographed at 1440 and on a phone.
 //   node --import tsx tools/live/code-backgrounds-proof.mjs <outDir>
 import 'tsx';
-import '../lib/own-site-fixture.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

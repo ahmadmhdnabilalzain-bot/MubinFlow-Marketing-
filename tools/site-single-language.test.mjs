@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { madeSiteDocs, madeSiteOrder } from './lib/made-site.mjs';
 import { buildSite } from './lib/site-build/maker.mjs';
 import { docOf, sitePlanOf } from './lib/site-build/inputs.mjs';
 import { targets } from './lib/site-build/compose.mjs';
@@ -45,16 +46,19 @@ for (const [lang, other] of [['ar', 'en'], ['en', 'ar']]) {
   });
 }
 
-test("5bf: replay, the owner's order plans as before, both languages",
-  () => {
-    const order = JSON.parse(fs.readFileSync(
-      new URL('../jobs/fixtures-own-site/order.json', import.meta.url)));
-    const plan = sitePlanOf(docOf(order, 'website-brief'),
-      docOf(order, 'website-copy'));
-    assert.deepEqual(plan.faults, []);
-    assert.deepEqual(plan.languages, ['en', 'ar']);
-    const keys = ['index', 'insurance-brokers', 'marketing', 'about',
-      'contact', 'privacy', 'terms'];
-    assert.deepEqual(targets(plan).map((t) => t.file), keys.flatMap((k) =>
-      [`en/${k}.html`, `ar/${k}.html`]));
-  });
+test('5bf: a whole order with both languages plans both', async () => {
+  const { order, dir } = await madeSiteOrder();
+  const docs = await madeSiteDocs(order);
+  for (const artifact of ['website-brief', 'website-copy']) {
+    const file = path.join(dir, 'docs', `${artifact}.json`);
+    fs.writeFileSync(file, JSON.stringify(docs[artifact]));
+    order.records.push({ artifact, kind: 'make', done: true, files: [file] });
+  }
+  const plan = sitePlanOf(docOf(order, 'website-brief'),
+    docOf(order, 'website-copy'));
+  assert.deepEqual(plan.faults, []);
+  assert.deepEqual(plan.languages, ['en', 'ar']);
+  const keys = ['index', 'stock', 'about', 'contact', 'privacy'];
+  assert.deepEqual(targets(plan).map((t) => t.file), keys.flatMap((k) =>
+    [`en/${k}.html`, `ar/${k}.html`]));
+});

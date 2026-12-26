@@ -71,6 +71,16 @@ async function fileCard(made) {
   return file;
 }
 
+/** The logo file the client uploaded, where the build looks for it. */
+function brandOfSite(made) {
+  const dir = path.join(made.dir, 'brand');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'nakhla-logo.svg'),
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 30">'
+    + '<text y="22" font-size="22">Nakhla</text></svg>\n');
+  return dir;
+}
+
 /** The order's screens in its own folder, with the record of who made
  * them, and the picked card's movement naming each. */
 function screensOfSite(made) {
@@ -98,7 +108,7 @@ export async function madeSiteOrder(patch = {}) {
   write(intake, said);
   const added = { amendments: [...(made.order.amendments ?? []), VISION],
     screenAssets: screensOfSite(made),
-    legalTexts: legalOfSite(made), ...patch };
+    legalTexts: legalOfSite(made), brandDir: brandOfSite(made), ...patch };
   Object.assign(made.order, added);
   const concept = await fileCard(made);
   const order = { ...read(made.file), ownerPick: made.order.ownerPick,

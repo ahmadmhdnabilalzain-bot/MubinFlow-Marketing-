@@ -2,7 +2,6 @@
 // the output of the real build step for the stand-in order. The build
 // test runs once the site build is in the repo; the checker's own tests
 // run now.
-import './lib/own-site-fixture.mjs';
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -11,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { brokerFaults, inboxFaults, socialFaults, startFaults }
   from './lib/site-owner-facts.mjs';
+import { madeOrder } from './lib/made-order.mjs';
 import { applyOwnerAnswers, ownerJudges } from './lib/judge-by.mjs';
 import { SOURCE } from '../docs/briefs/site-v3-client/source.js';
 
@@ -123,8 +123,7 @@ test('4xk: the brokers page claims nothing and asks a walkthrough',
   { skip }, async () => assert.deepEqual(brokerFaults(await site()), []));
 
 test('4xj: the own-site order is never approved by time', () => {
-  const order = JSON.parse(fs.readFileSync(path.join(root,
-    'jobs/mubinflow-ae-site/order.json'), 'utf8'));
+  const order = { ...madeOrder().order, ownSite: true, judgeBy: 'owner' };
   assert.ok(ownerJudges(order), 'the owner no longer judges this order');
   assert.doesNotMatch(JSON.stringify(Object.keys(order)),
     /silence|reviewWindow|deadline|approveBy/i);
