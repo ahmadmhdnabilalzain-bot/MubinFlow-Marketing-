@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import type { MarketingDeclared } from "@payroll/contract";
 import { marketingOrderPicturesRows } from "./consent-order";
+import { marketingNet } from "./consent-words";
 import { marketingChatAddress } from "./intake-chat-fields";
 import type { MarketingPorts, MarketingStore } from "../ports";
 
@@ -59,4 +60,15 @@ export async function marketingDeclaredFile(p: MarketingSaidPorts,
     }
   }
   await marketingOrderPicturesRows(p.store, client);
+}
+
+/** Words the client typed where no agent declares what they say of a
+ * picture: the net alone reads them, and can only hold. */
+export async function marketingHeardWords(p: MarketingSaidPorts,
+  client: string, chat: string, at: string, words: string,
+  declared?: MarketingDeclared): Promise<void> {
+  const net: MarketingDeclared = marketingNet(words)
+    ? [{ picture: "*", says: "unclear" }] : [];
+  await marketingDeclaredFile(p, client, chat, at,
+    declared?.length ? declared : net);
 }

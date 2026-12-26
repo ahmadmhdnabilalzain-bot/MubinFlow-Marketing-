@@ -10,6 +10,8 @@
 // Either half can stand alone: a change for a service the order does
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
+import type { MarketingDeclared } from "@payroll/contract";
+import { marketingHeardWords } from "./consent-said";
 import { marketingCardRefusal } from "./card-words";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -58,14 +60,17 @@ export type ComboAgentInput = {
   left: Partial<Record<ComboHalf, number>>;
   notice?: string | undefined;
 };
-export type ComboAgentTurn = { say: string; concept?: string | undefined;
+export type ComboAgentTurn = {
+  /** What the client's message said of pictures or pages. */
+  consent?: MarketingDeclared | undefined;
+  say: string; concept?: string | undefined;
   change?: { half: ComboHalf; matter: "taste" | "fact"; text: string }
   | undefined; confirmed?: boolean | undefined;
   withdrawn?: boolean | undefined };
 export type ComboAgent = (i: ComboAgentInput) => Promise<ComboAgentTurn>;
 
 export type ComboChatDeps = { records: ComboRecords;
-  ports: Pick<MarketingPorts, "clock">; agent: ComboAgent;
+  ports: Pick<MarketingPorts, "clock" | "store">; agent: ComboAgent;
   tries?: number };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
@@ -221,6 +226,11 @@ export function marketingComboChat(d: ComboChatDeps) {
       const t = await d.agent(input).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) { notice = t.message; break; }
+      // a no said here counts like one said anywhere
+      await marketingHeardWords(d.ports, combo.client,
+        `combo-chat/${combo.id}`, x.at,
+        st.turns.filter((l) => l.from === "client").at(-1)?.text ?? "",
+        t.consent);
       const j = judge(t, input);
       if (j !== null) { notice = j; continue; }
       return conclude({ ...x, t });

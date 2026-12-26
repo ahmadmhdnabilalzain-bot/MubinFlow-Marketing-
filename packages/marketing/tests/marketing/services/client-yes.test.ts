@@ -4,7 +4,8 @@
 // independent reader's cases, word for word.
 import { describe, expect, it } from "vitest";
 import {
-  marketingGoingOf, marketingPrint, marketingUploadsNotRefused,
+  marketingGoingOf, marketingHeardWords, marketingPrint,
+  marketingUploadsNotRefused,
 } from "../../../src/marketing";
 import { CLEAN, CLIENT, picture, rig } from "./order-pictures-rig";
 
@@ -43,12 +44,14 @@ describe("a yes: asked there, declared, no word of refusal", () => {
       expect((await up()).output.status).toBe("filed");
     });
 
-  it("a yes with no declaration is no yes", async () => {
-    const { t, up, asked } = await set();
-    await asked();
-    await t.said("yes please");
-    expect((await up()).output.status).toBe("refused");
-  });
+  it("an answer with no consent field at all is unclear, never yes",
+    async () => {
+      const { t, up, asked } = await set();
+      await asked();
+      await t.said("yes please");
+      expect((await up()).output.why).toMatch(/answer is unclear/);
+      expect(await t.filed()).toEqual([]);
+    });
 
   it("a yes typed in another chat is no yes", async () => {
     const { t, up, asked } = await set();
@@ -99,6 +102,26 @@ describe("a no, from any chat, however worded", () => {
     const { t, up } = await set();
     await t.said(words);
     expect((await up()).output.status).toBe("filed");
+  });
+});
+
+describe("the combo chat is heard", () => {
+  it("a no said there holds the picture", async () => {
+    const { t, up, asked } = await set();
+    await asked();
+    await t.said("yes", "yes");
+    await up();
+    await marketingHeardWords(t.r.ports, CLIENT, "combo-chat/c1",
+      t.stamp(), "remove my picture");
+    expect((await up()).output.why).toMatch(/unclear/);
+  });
+  it("and a declared no there stays", async () => {
+    const { t, up, asked } = await set();
+    await asked();
+    await t.said("yes", "yes");
+    await marketingHeardWords(t.r.ports, CLIENT, "combo-chat/c1",
+      t.stamp(), "remove my picture", [{ picture: "*", says: "no" }]);
+    expect((await up()).output.why).toMatch(/answer is no/);
   });
 });
 

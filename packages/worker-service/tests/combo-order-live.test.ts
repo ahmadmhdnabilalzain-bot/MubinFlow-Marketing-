@@ -5,7 +5,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { marketingIntakeChat } from "../../marketing/src/marketing";
+import { marketingIntakeChat, marketingMemoryStore }
+  from "../../marketing/src/marketing";
 import {
   DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
@@ -177,7 +178,7 @@ describe("live run: one bakery orders its logo and its website", () => {
     const go = (turns: ComboAgentTurn[]) => {
       let n = 0, t = 0;
       return marketingComboChat({ records: rec as never, tries: 1,
-        ports: { clock: { now: async () => ({ ok: true as const,
+        ports: { store: marketingMemoryStore(), clock: { now: async () => ({ ok: true as const,
           instant: new Date(Date.parse(w.h.time.iso()) + 1000 * t++)
             .toISOString() }) } } as never,
         agent: async () => turns[Math.min(n++, turns.length - 1)]! });

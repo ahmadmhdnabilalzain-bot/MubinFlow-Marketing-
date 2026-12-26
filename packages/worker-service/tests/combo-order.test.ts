@@ -4,6 +4,7 @@
 // orders' states; the chat that fixes the concept is the marketing
 // package's, run here as it files (its agent is a scripted stand-in,
 // LEDGER 4sm). The live run is in combo-order-live.test.ts.
+import { marketingMemoryStore } from "../../marketing/src/marketing";
 import { describe, expect, it } from "vitest";
 import { marketingClientArabicLines, marketingClientArabicShown }
   from "@payroll/contract";
@@ -36,7 +37,7 @@ function chatOf(r: ReturnType<typeof memoryRecords>,
   script: ComboAgentTurn[]) {
   let n = 0, t = 0;
   const chat = marketingComboChat({ records: r, tries: 1,
-    ports: { clock: { now: async () => ({ ok: true as const,
+    ports: { store: marketingMemoryStore(), clock: { now: async () => ({ ok: true as const,
       instant: new Date(Date.UTC(2026, 11, 20, 9, 1, t++)).toISOString() })
     } } as never,
     agent: async () => script[Math.min(n++, script.length - 1)]! });
