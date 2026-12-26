@@ -52,6 +52,7 @@ import {
 import {
   changedPaths, pointerOf, reviewPath, reviewShared,
 } from './make-concept-reviews.mjs';
+import { paidReview } from './concept-review-kept.mjs';
 import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
 import { barRecordOf, wired } from './concept-wire-run.mjs';
@@ -289,17 +290,20 @@ async function judge(w, order, base, deps, c) {
   }
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
-  const held = deps.ask ? null : cardHeld(order, base, deps, c);
+  const paid = paidReview(c.dir, ART, c.doc.record);
+  const held = deps.ask || paid.had ? null : cardHeld(order, base, deps, c);
   if (held) return { kind: 'held', fix: [held], whole: [held] };
   // a review already on file is never written over
   let n = c.reviews.length + 1;
   while (fs.existsSync(reviewPath(c.dir, ART, n))) n += 1;
-  const r = await review(order, base.job, c.doc, deps,
+  const r = paid.had ?? await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
-  c.reviews.push(r);
+  if (paid.had) n = c.reviews.length + 1;
+  else paid.keep(r);
+  c.reviews.push({ ...r });
   c.before = body;
   // the card path: the owner's lift covers this review and no other
-  if (cardPickOf(order)) {
+  if (cardPickOf(order) && !paid.had) {
     spendLift(order, base.runsDir, c.doc.record.envelope.version,
       deps.loopCfg, c.reviews.map((x) => rel(x.abs)));
   }
