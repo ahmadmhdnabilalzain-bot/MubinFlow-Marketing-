@@ -27,7 +27,8 @@ async function firstOf(kind, job) {
   await withSectorBar(() => ORDER, () => metered(inner, { jobNumber: job,
     service: 'website', agent: 'creative-director',
     artifact: 'website-concept', kind, name: 'design' },
-  { jobsRoot: root }).run({ system: TWICE, first: `Task.\n\n${TWICE}`,
+  { jobsRoot: root }).run({ system: `Role.\n\n${TWICE}\n\nEnd.`,
+    first: `Task.\n\n${TWICE}`,
     model: 'claude-opus-5-6', emit: () => {} }));
   return sent;
 }
