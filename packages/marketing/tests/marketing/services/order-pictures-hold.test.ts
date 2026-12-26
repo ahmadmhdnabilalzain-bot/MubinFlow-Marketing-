@@ -95,6 +95,76 @@ describe("the row", () => {
   });
 });
 
+describe("the reader's order cases", () => {
+  const declare = async (x: Awaited<ReturnType<typeof filed>>) => {
+    for (const row of await x.rows()) {
+      if (row.record.answer) continue;
+      await x.ports.store.replace(CLIENT, "alarm", { ...row.record,
+        answer: { by: "account-manager", at: AT, kind: "reason",
+          words: "None of them is in it." } }, row.version);
+    }
+  };
+
+  it("B: a no typed in the scene chat holds the order", async () => {
+    const x = await filed();
+    await x.mark();
+    await x.ports.store.create(CLIENT, "job", { client: CLIENT,
+      number: "C-0001-J001", n: 1, kind: "website", title: "Order",
+      openedBy: { kind: "system", id: "test" }, openedAt: AT } as never);
+    await x.ports.store.create(CLIENT, "scene-chat", { client: CLIENT,
+      jobNumber: "C-0001-J001", turns: [{ from: "client",
+        at: "2026-12-06T12:00:00.000Z",
+        text: "Please don't use my photo, stop using it" }] } as never);
+    const w = await x.ports.store.list(CLIENT, "scene-chat");
+    expect(w.ok && w.records.length, "filed").toBe(1);
+    expect(await x.shut()).toMatch(/shop\.png/);
+  });
+
+  it("C: a declared answer of one order frees no other", async () => {
+    const x = await filed();
+    await x.mark();
+    const other = await x.t.upload(new Uint8Array([2, 7, 1]));
+    await marketingMarkUploads({ ports: x.ports, looker: async () => look },
+      { client: CLIENT, order: "o2", service: "logo-identity",
+        materials: [], uploads: [{ ...x.uploads[0]!, ref: other }] }, AT);
+    await x.t.said("please remove it", "no", "shop.png");
+    const shut = (o: string) => marketingOrderPicturesShut(x.ports.store,
+      CLIENT, { orders: [o] });
+    expect(await shut("o1")).toMatch(/shop\.png/);
+    const first = (await x.rows()).length;
+    expect(first).toBeGreaterThan(0);
+    await declare(x);
+    expect(await shut("o1")).toBeNull();
+    await x.ports.store.create(CLIENT, "consent-said", { client: CLIENT,
+      id: "later", chat: "intake-chat/website", subject: "*", says: "no",
+      at: "2027-01-01T00:00:00.000Z" });
+    expect(await shut("o2")).toMatch(/shop\.png/);
+  });
+
+  it("D: a new no after a declared answer asks again", async () => {
+    const x = await filed();
+    await x.mark();
+    await x.t.said("please remove it", "no");
+    expect(await x.shut()).not.toBeNull();
+    await declare(x);
+    expect(await x.shut()).toBeNull();
+    await x.t.said("please remove it", "no");
+    expect(await x.shut()).toMatch(/shop\.png/);
+  });
+
+  it.each(["intake-chat", "picture-marks", "client-consent", "job",
+    "web-material", "picture-look", "consent-said"])(
+    "K: %s unreadable, nothing goes", async (name) => {
+      const x = await filed();
+      const store = { ...x.ports.store, list: (c: string, n: string,
+        w?: never) => n === name ? Promise.resolve({ ok: false as const,
+        code: "port-failed", message: "down" })
+        : x.ports.store.list(c, n as never, w) };
+      expect(await marketingOrderPicturesShut(store as never, CLIENT,
+        "order-unknown")).toMatch(/cannot be read/);
+    });
+});
+
 describe("what is going out decides", () => {
   it.each(["charge", "words"] as const)("%s carries no picture",
     async (going) => {

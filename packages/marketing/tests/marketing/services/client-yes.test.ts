@@ -56,9 +56,14 @@ describe("a yes: asked there, declared, no word of refusal", () => {
   it("a yes typed in another chat is no yes", async () => {
     const { t, up, asked } = await set();
     await asked();
-    await t.r.ports.store.create(CLIENT, "concept-chat", { client: CLIENT,
-      jobNumber: "C-0001-J001", turns: [{ from: "client", text: "yes",
-        at: t.stamp() }] } as never);
+    await t.r.ports.store.create(CLIENT, "job", { client: CLIENT,
+      number: "C-0001-J001", n: 1, kind: "website", title: "Order",
+      openedBy: { kind: "system", id: "test" },
+      openedAt: "2026-12-01T00:00:00Z" } as never);
+    const said = await t.r.ports.store.create(CLIENT, "concept-chat", {
+      client: CLIENT, jobNumber: "C-0001-J001", turns: [{ from: "client",
+        text: "yes", at: t.stamp() }] } as never);
+    expect(said.ok, JSON.stringify(said)).toBe(true);
     expect((await up()).output.why).toMatch(/answer is open/);
   });
 
