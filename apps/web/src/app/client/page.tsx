@@ -130,9 +130,11 @@ export default async function ClientHome() {
         badge={<Badge tone={toAsk > 0 ? "warn" : "neutral"}
           data-testid="questions-count" className="figure">{n(toAsk)}</Badge>}
       />
-      <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
-        badge={<Badge tone={done === 6 ? "ok" : "warn"}
-          className="figure" dir="ltr">{`${n(done)} / ${n(6)}`}</Badge>} />
+      {/* accounts are connected after payment: nothing to do before */}
+      {pay && unpaid ? null
+        : <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
+          badge={<Badge tone={done === 6 ? "ok" : "warn"}
+            className="figure" dir="ltr">{`${n(done)} / ${n(6)}`}</Badge>} />}
       <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}>
         {targets.length > 0
           ? <ul className="m-0 mt-3 grid list-none gap-2.5 p-0 pt-3
