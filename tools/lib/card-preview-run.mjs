@@ -67,7 +67,7 @@ function ledgerOf(card, k, d) {
     `make-${k.paid.pictures.length + 1}`), d.ask);
   // one reading is one picture's: two alike are still two
   k.reader = keptSeat(() => path.join(answers, `read-${k.reading}`), d.ask,
-    (r) => parseRead(r.text) !== null);
+    (r) => parseRead(r.text, k.ids) !== null);
   // a talk on new bytes asks anew, though its words may be the same
   k.talker = keptSeat(() => path.join(answers,
     `talk-${releases([talks])}-${k.paid.round ?? 1}`), d.ask, takable);
@@ -87,6 +87,7 @@ async function worked(card, i, d) {
   fs.mkdirSync(dir, { recursive: true });
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
+    home: i.home, rowOrder: i.jobNumber ?? i.opts['job-number'] ?? 'preview',
     facts: i.facts, order: i.order.orderId, rounds: 0, cost: 0,
     shown: new Map(),
     root: i.jobsRoot ?? process.env.MF_JOBS_ROOT,

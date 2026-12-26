@@ -9,7 +9,6 @@ import { buildMatchStep } from '../lib/build-match-step.mjs';
 import { fileSha } from '../lib/build-folder.mjs';
 import { config, stepAsk } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { openGate } from '../lib/pre-make.mjs';
 import { buildMaker } from '../lib/website-build-maker.mjs';
 import { counted } from './calls.mjs';
 import { makes, seesNew } from './plant.mjs';
@@ -76,7 +75,7 @@ export default async function probe(told, SAME) {
   const w = site();
   const maker = buildMaker({ live: true, ask: asWritten(counted(builder)),
     read: () => ({ body: { landingConcepts: [concept] } }),
-    premake: openGate(), loop: config(false), jobsRoot: w.dir,
+    loop: config(false), jobsRoot: w.dir,
     harden: false, clip: async () => [], qa: async () => [],
     look: async ({ text }) => [{ name: 'page.png',
       bytes: Buffer.from(`SHOT ${text}`) }] });

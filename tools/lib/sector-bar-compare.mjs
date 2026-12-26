@@ -6,6 +6,7 @@
 // `barCompareProblems` is the one decision on whether a version may be
 // approved; the flow's approve and the app's approve both reach it
 // through the build match.
+import { judgingObject } from './judging-object.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
@@ -87,9 +88,8 @@ const fail = (m) => { throw new Error(`bar compare: ${m}`); };
 /** The judge's ranking checked: every letter once, a reason with a
  * known aspect for every site but the strongest. */
 export function readRanking(text, labels) {
-  const found = /\{[\s\S]*\}/.exec(String(text ?? ''));
-  if (!found) fail('the judge gave no ranking');
-  const v = JSON.parse(found[0]);
+  const v = judgingObject(String(text ?? ''));
+  if (!v) fail('the judge gave no ranking');
   const order = list(v.weakestFirst);
   if (order.length !== labels.length || new Set(order).size
     !== labels.length || order.some((l) => !labels.includes(l))) {

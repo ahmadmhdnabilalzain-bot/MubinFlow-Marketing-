@@ -1172,6 +1172,11 @@
  ],
  "noTalk": [
   {
+    "why": "asks a judge again through the caller's own door",
+    "files": ["tools/lib/unread-ask.mjs",
+      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
+  },
+  {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs"]
   },
@@ -1479,6 +1484,8 @@
     "tools/talk-probes/ruled-hand-over.mjs",
     "tools/talk-probes/ruled-ideas.mjs",
     "tools/lib/concept-testkit.mjs",
+    "tools/lib/told-testkit.mjs",
+    "tools/talk-probes/forever.mjs",
     "tools/lib/held-loops-testkit.mjs",
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",

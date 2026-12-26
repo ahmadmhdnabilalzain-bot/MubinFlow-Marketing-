@@ -3,32 +3,45 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { AGAIN } from './strict-answer.mjs';
+import { askRead, Unreadable } from './unread-ask.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { briefOf, cropOf, recordFaults, recordPath, writePrompt,
 } from './card-prompt-write.mjs';
 import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
-import { handIn } from './card-preview-talk.mjs';
+import { handIn, READER } from './card-preview-talk.mjs';
 import { bought, fitting, gated, mayBuy, noGateRow, pendingOf, refile,
   refuseGate, refusedWork, releaserSays } from './paid-pictures.mjs';
 
 /** The reading of one picture: an answer that cannot be read is kept in
- * unread.txt and asked once more of the same picture. */
+ * unread.txt and the same picture is asked again, up to the held row that
+ * the order's clock wakes (unread-ask.mjs). */
 async function readPicture(card, k, d, small) {
   // the real files beside the picture (4yh)
   const files = [small, ...named(k.sent)];
-  for (let n = 0; n < 2; n += 1) {
+  const ask = async (again) => {
+    const task = readerTask(k.facts, k.ids);
     const r = await k.reader({ channel: 'picture-judge',
       model: d.model, system: SYSTEM,
-      task: readerTask(k.facts, k.ids), files, step: 'review',
+      task: again ? `${task}\n\n${AGAIN}` : task, files, step: 'review',
       card: card.id });
     k.cost += r.costUsd ?? 0;
     k.said = r.text;
-    const read = parseRead(r.text);
+    const read = parseRead(r.text, k.ids);
     if (read) return read;
     fs.appendFileSync(path.join(k.dir, 'unread.txt'), `${r.text}\n`);
+    throw new Unreadable('not the lists asked');
+  };
+  try {
+    // the row lies under the order, wherever the pictures are put
+    return (await askRead({ root: k.home ?? k.out, order: k.rowOrder, ask,
+      matter: `${k.job}/unread-card-${card.id}`, seat: READER,
+      read: (value) => ({ kind: 'passed', value }) })).value;
+  } catch (e) {
+    if (e.held) throw stop([e.message]);
+    throw e;
   }
-  return null;
 }
 
 /** The written prompt and the references its crops give. The writer
@@ -148,7 +161,6 @@ export async function readEntry(card, k, d, paid, entry) {
   k.sent ??= k.refs;
   k.reading = entry.file;
   const read = await readPicture(card, k, d, smallOf(png));
-  if (read === null) throw stop(['the reader gave no readable answer']);
   k.lines = read.lines;
   const faults = readFaults(read, card, k.facts, k.ids);
   const judged = new Set(judgedFaults(read, k.ids));
