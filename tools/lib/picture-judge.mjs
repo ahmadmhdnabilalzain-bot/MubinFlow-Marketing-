@@ -11,7 +11,7 @@ import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { reviewFile, systemText } from '../media-review.mjs';
+import { readRecord, systemText, writeReview } from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
@@ -25,11 +25,11 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
+import { cannotLift, FINDINGS_NOTE } from './may-lift.mjs';
 import { afterChanges, makeLeft, pointsOf, roundOf }
   from './picture-remake.mjs';
 import { rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
-import { TASTE_IS, tasteOf } from './taste-class.mjs';
 import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
   from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
@@ -67,7 +67,7 @@ export function versionOf(made) {
 export async function signStep({ file, step, flow }, made,
   { model, reviewFile: review }) {
   const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
-  fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
+  writeAtomic(recFile, JSON.stringify({ ...signRecord(readOrder(file),
     made, { model, reviewFile: review }) }, null, 2));
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
@@ -114,7 +114,7 @@ const taskOf = (order, step, version) => [
   `Version: ${version}`,
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
-  `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
+  FINDINGS_NOTE,
 ].join('\n');
 
 /** Writes a film's note if it has none; refused while the owner holds
@@ -168,10 +168,10 @@ export async function reviewOf(order, step, made, file, ctx) {
     step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
-  const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,
-    outputTokens: r.units?.tokensOut, thoughtTokens: 0 }, r.model,
-  Number(r.costUsd ?? 0).toFixed(4))}Version: ${version}\n`;
-  fs.writeFileSync(out, text);
+  const text = writeReview(out, { text: r.text,
+    inputTokens: r.units?.tokensIn, outputTokens: r.units?.tokensOut,
+    thoughtTokens: 0 }, r.model, Number(r.costUsd ?? 0).toFixed(4), [],
+  `Version: ${version}\n`);
   return { out, text, version };
 }
 
@@ -207,7 +207,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   const ok = approvedFor(r.text, r.version);
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
-    { ...r, ok, points: pointsOf(r.text), taste: tasteOf(r.text) });
+    { ...r, ok, points: pointsOf(r.text),
+      hard: cannotLift(readRecord(r.out)?.findings) !== '' });
   stampTalk(r.out, talk);
   const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
   // the ruling's act bought the new picture: it is judged anew
@@ -216,7 +217,11 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
       + 'director\'s review');
   }
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
-    && spokeOf(talk, r.version)) return byRuling(ctx);
+    && spokeOf(talk, r.version)
+    // what a ruling cannot lift goes the way of any returned review
+    && !(talk.stands !== false && cannotLift(readRecord(r.out)?.findings))) {
+    return byRuling(ctx);
+  }
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);

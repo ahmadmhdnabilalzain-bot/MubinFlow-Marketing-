@@ -6,7 +6,10 @@
 // `talk-reopen.mjs`, which puts the ruling to the maker once more.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
+import { keepHandIn } from './hand-in-note.mjs';
+import { commandNow } from './hand-in.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
@@ -24,6 +27,13 @@ function tell(a, t) {
     return;
   }
   const file = path.join(root, a.job, 'people', 'held.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  // read and written in one turn of the list's lock
+  withFile(file, () => fileRow(file, a, t));
+}
+
+/** The floor's row of talk `t` of `a`, once. */
+function fileRow(file, a, t) {
   const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
@@ -32,7 +42,6 @@ function tell(a, t) {
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
-  fs.mkdirSync(path.dirname(file), { recursive: true });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
   const quiet = silentHeld(t)
@@ -53,6 +62,9 @@ export function holdRuled(a, talk) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }
   if (goesOn(t)) return undefined;
+  // whoever tells of this talk says how the new piece is handed in
+  keepHandIn(path.dirname(path.resolve(a.out)), t.id, commandNow(a.order
+    ? { MF_ORDER_FILE: a.order } : {}));
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }

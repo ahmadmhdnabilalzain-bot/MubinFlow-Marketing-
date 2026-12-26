@@ -5,6 +5,7 @@
 // step is missing.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   MarketingDossier, marketingEmptyDossier,
 } from '../../packages/contract/src/marketing-dossier.ts';
@@ -18,7 +19,9 @@ import { changeDossier } from './client-dossier.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { refusals, signedIntake } from './client-pictures.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '../..');
+// from the file's address: the app's bundle has no dirname
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '../..');
 const AM = 'account-manager';
 const ONBOARDING = 'client-onboarding';
 const list = (v) => (Array.isArray(v) ? v : []);

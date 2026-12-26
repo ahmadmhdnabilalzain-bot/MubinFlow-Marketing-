@@ -3,6 +3,7 @@
 // it, and the reviewer (Opus 5.6) reads it in one talk with the
 // developer: what the reviewer (or a ruling) confirms is filed. Every
 // call is metered under the order's spend rule.
+import { atHome } from './talk-home.mjs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
@@ -99,6 +100,14 @@ const talkFileOf = (ctx, file) => (ctx.file
   ? path.join(dirOf(ctx.file), 'docs', 'interaction-module-talks.json')
   : path.join(path.dirname(file), 'module-talks.json'));
 
+/** The modules' talks, filed in the order's job. */
+function keptTalks(ctx, file) {
+  const at = talkFileOf(ctx, file);
+  const kept = talksAt(at);
+  atHome(kept.talks, { file: ctx.file ?? at, job: ctx.jobNumber });
+  return kept;
+}
+
 /** A module the reviewer faulted, written again until the page takes it:
  * the new one, or the last faults thrown. */
 async function remade(run, need, faults) {
@@ -124,14 +133,14 @@ const SAY_TASK = 'You wrote the module again after the review below. Say '
 
 /** The developer's own answer where the module came with none: the
  * second ask, and silence again stops the run. */
-async function wordsOf({ ctx, deps, models }, faults, made) {
+async function wordsOf({ ctx, deps, models, silence }, faults, made) {
   const said = await asked(ctx, deps, 'web-developer', models.draft,
     ['live-3d-scene'], `${SAY_TASK}\n\n${faults.join('\n')}\n\n${
       made.code}`);
   const words = String(jsonOf(said.text, 'the answer').words ?? '').trim();
-  if (!words) throw new Error('talk: web-developer gave no words, asked '
-    + 'twice');
-  return words;
+  if (words) return words;
+  await silence('web-developer');
+  throw new Error('talk: web-developer gave no words, asked twice');
 }
 
 /** The reviewer's own yes or no on the module written after a ruling. */
@@ -162,6 +171,14 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
 async function moduleTalk(run, first, kept) {
   const { ctx, deps, models } = run;
   const box = { now: first };
+  const base = `${ctx.jobNumber}/module/${first.id}`;
+  // its silence is filed as the engine files one: told, and asked again
+  run = { ...run, silence: async (who) => {
+    latestTalk(kept.talks, base).turns.push({ by: who, kind: 'event',
+      text: `${who} gave no confirmation.`, at: new Date().toISOString(),
+      refusal: true, silent: true });
+    await kept.save();
+  } };
   let faults = [];
   const look = async () => {
     const seen = await reviewFaults(ctx, deps, box.now, models);
@@ -174,7 +191,7 @@ async function moduleTalk(run, first, kept) {
     step: 'website-interaction-module', door: deps.ask ?? claudeAsk }),
   onModule(run, box, () => faults, kept.save));
   const spec = {
-    base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
+    base, channel: 'module-review',
     opener: 'quality-reviewer', answerer: 'web-developer',
     about: `A module was handed over for: ${first.need.what}`,
     event: 'opener', look, save: kept.save,
@@ -220,7 +237,7 @@ async function spent(run, kept, { base, up, box, why }) {
 
 /** Each module's talk, then the passed ones filed: the faults left. */
 async function reviewedAll(run, made) {
-  const kept = talksAt(talkFileOf(run.ctx, run.file));
+  const kept = keptTalks(run.ctx, run.file);
   const passed = [];
   for (const first of made) {
     const had = closedOn(kept.talks,
@@ -282,7 +299,7 @@ async function madeAndReviewed(at) {
   const { ctx, deps, plan, file, root, models } = at;
   const waiting = modulesWaiting(talkFileOf(ctx, file), plan);
   let { made, faults: last } = await putBack(at, waiting,
-    talksAt(talkFileOf(ctx, file)).talks);
+    keptTalks(ctx, file).talks);
   for (let n = 1; !made && n <= TRIES; n += 1) {
     const got = await attempt(ctx, deps, plan, file, root, last, models);
     last = got.faults;

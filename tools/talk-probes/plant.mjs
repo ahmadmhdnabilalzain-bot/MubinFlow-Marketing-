@@ -6,11 +6,14 @@
 // TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
+import 'tsx';
 import { writeSync } from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { folders, heldRows, released, ruledTalks, told, unconfirmed }
   from './shelf.mjs';
 
+import { onReplay } from '../lib/call-journal.mjs';
 import { TALK } from './talk-asks.mjs';
 
 export const MARK = 'PLANTED-RULING 7Q: move the thing that was named';
@@ -18,7 +21,7 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
-  open: [], asks: 0, opened: [] };
+  open: [], asks: 0, opened: [], ruledMade: 0 };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -145,6 +148,15 @@ export const reading = (fn) => (...a) => {
 
 export const SAME = true;
 
+/** Takes the card journal's kept answers away. */
+function loseKept() {
+  for (const dir of folders()) {
+    fs.readdirSync(dir, { recursive: true }).map(String)
+      .filter((n) => /journal\/cards\/[0-9a-f]+-\d+\.json$/.test(n))
+      .forEach((n) => fs.unlinkSync(path.join(dir, n)));
+  }
+}
+
 /** `twice`: released, held again, released again. */
 async function once(fn, read) {
   // `agreed` stays: the side still missing is never handed its yes here
@@ -202,6 +214,8 @@ export async function step(fn, read = () => '', again) {
     // where the tree has the clock's release (TALK_CLOCK=1), use it
     if (back && process.env.TALK_CLOCK) await released(true);
     const ruled = ruledTalks();
+    // the planted double buy: the kept answers are lost before the rerun
+    if (process.env.TALK_DOUBLE) loseKept();
     rerun = true;
     if (mode()?.startsWith('twice')) await once(again === SAME ? fn : again,
       read);
@@ -227,6 +241,11 @@ export async function step(fn, read = () => '', again) {
 export function plant(fn) {
   if (!mode()) return fn;
   const work = new Map();
+  // what the first run paid for: after a stop only that can be bought again
+  const paid = new Map();
+  const had = new Map();
+  const add = (to, k) => to.set(k, (to.get(k) ?? 0) + 1);
+  onReplay.add((q) => { if (rerun) add(had, args([q])); });
   return (...a) => {
     counted();
     const files = callers();
@@ -235,9 +254,17 @@ export function plant(fn) {
     const asked = having();
     const { exact, loose } = keys(a);
     // on the second run only a talk may be asked: nothing is made
-    if (rerun && !asked && !TALK.test(given)) {
+    const made = !asked && !TALK.test(given);
+    if (!rerun && made) add(paid, given);
+    // a run stopped early has work it never reached: a first buy is no
+    // double one; one more than the replays of what was paid is
+    const again = rerun && made && (had.get(given) ?? 0) < (paid.get(given)
+      ?? 0);
+    if (rerun && made) add(had, given);
+    if (rerun && made && (!stops() || again)) {
       seen.remade += 1;
       seen.made.push(given.slice(0, 160));
+      if (given.includes(MARK)) seen.ruledMade += 1;
     }
     const out = (v) => {
       if (rerun && asksHave(v, given, asked)) seen.asks += 1;

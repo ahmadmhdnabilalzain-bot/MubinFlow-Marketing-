@@ -76,7 +76,7 @@ export function contextDoors(k) {
     catalogue });
   // the order's talks between our agents, kept with its work, and the
   // seat each side of one is asked by
-  const talksOf = (c, o) => orderTalks(base, c, o);
+  const talksOf = (c, o) => orderTalks(base, c, o, jobOf(o));
   const talkSay = (c, o) => (role, step, task, channel) => {
     if (!talkSeat) throw new Error('this order has no seat for its talks');
     return door(`social-talk-${step}`, role, c, o,

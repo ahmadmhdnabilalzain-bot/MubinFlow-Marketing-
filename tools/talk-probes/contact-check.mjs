@@ -2,11 +2,15 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import '../lib/open-hold-for-tests.mjs';
 import { contactStep } from '../lib/contact-check.mjs';
+import { withOutcome } from '../lib/run-outcome.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { counted } from './calls.mjs';
-import { ends, read, temp } from './version-kit.mjs';
+import { SAME, step } from './plant.mjs';
+import { read } from './version-kit.mjs';
 
 const VAGUE = { page: 'index.html', problem: 'Vague call', evidence: 'Go',
   recommendation: 'Say Call us', owner: 'copywriter' };
@@ -16,15 +20,21 @@ const numbered = (task) => [...task.matchAll(/^(\d+)\. /gm)]
   .map((m) => `${m[1]}. I read it again and it still stands.`).join('\n')
   || 'I read them again.';
 
-async function run(signs, findings = []) {
-  const t = ends();
-  const dir = temp(t, 'contact-');
+/** One made-up order with a built page; the folder stays for a second
+ * run and a release, as a job's folder does. */
+function world() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contact-'));
   fs.mkdirSync(path.join(dir, 'b'));
   fs.writeFileSync(path.join(dir, 'b/index.html'),
     '<html><body><a href="tel:1">Go</a></body></html>');
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ orderId: 'o', client: 'Sample',
     records: [{ artifact: 'website-build', buildDir: 'b' }] }));
+  return { dir, file };
+}
+
+/** The stand-in seats; `signs` says yes or no to each asked signature. */
+function seats(signs, findings) {
   const say = (body) => ({ costUsd: 0, model: 'm',
     text: typeof body === 'string' ? body : JSON.stringify(body) });
   const ask = counted(async (q) => {
@@ -44,16 +54,27 @@ async function run(signs, findings = []) {
     }
     return say({ summary: 'Read.', findings });
   });
-  await contactStep({ file, jobNumber: 'J', deps: { ask, jobsRoot: dir } });
-  const talks = read(file).contactTalks;
-  t.done();
-  return talks;
+  return ask;
+}
+
+/** The check through the host's own wrapper, so a held talk files its
+ * row. */
+const check = ({ dir, file }, ask) => () => withOutcome(file, () =>
+  contactStep({ file, jobNumber: 'J', deps: { ask, jobsRoot: dir } }), 'J');
+
+async function run(signs, findings = []) {
+  const w = world();
+  await check(w, seats(signs, findings))();
+  return read(w.file).contactTalks;
 }
 
 export default async function probe() {
   const open = await run([true], [VAGUE]);
   const good = await run([false, true]);
-  const never = await run([false, false, false, false]);
+  const w = world();
+  const stuck = check(w, seats([false, false, false, false]));
+  await step(stuck, (r) => (r.ok ? '' : r.message ?? r.code), SAME);
+  const never = read(w.file).contactTalks;
   assert.equal(good.length, 1);
   assert.equal(never.length, 1);
   return { block: talkProblems(open), confirmed: good[0], third: never[0] };

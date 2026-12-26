@@ -2,6 +2,7 @@
 // tools/collect-talks.mjs each answered call is written beside the moves
 // of the talks, in the order they happen, with the size of what it was
 // given and gave; otherwise it does nothing.
+import 'tsx';
 import fs from 'node:fs';
 import { plant } from './plant.mjs';
 import { TALK } from './talk-asks.mjs';

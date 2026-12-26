@@ -2,6 +2,7 @@
 // site-return and site-legal): each seat's own call, the ruling of the
 // manager above both, and the record on the order file.
 import { seatRepaired } from './site-seat.mjs';
+import { atHome } from './talk-home.mjs';
 import { RULE_ASK, HAVE_ASK, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -9,7 +10,10 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => typeof v === 'string' && v.trim() !== '';
 
 /** The talks of the order, and how they are kept after each move. */
-export const talksOf = (ctx) => ((ctx.order ?? ctx).talks ??= []);
+export const talksOf = (ctx) => {
+  const order = ctx.order ?? ctx;
+  return atHome(order.talks ??= [], { on: order, job: ctx.jobNumber });
+};
 
 /** Why a document is not filed yet: its talks not confirmed. */
 export const siteTalkProblems = (order, artifact) => talkProblems(

@@ -12,10 +12,11 @@ import {
   BRIEF_ARABIC_SEAT, BRIEF_ARABIC_STATUS, arabicDraftProblems,
   briefArabic, currentArabic, linesOfBody,
 } from './lib/brief-arabic.mjs';
-import { briefTalkProblems, briefWriter }
+import { briefTalkProblems, briefWriter, confirmBrief }
   from './lib/brief-arabic-talk.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
-import { toTalk } from './lib/had-testkit.mjs';
+import { had, ruled, toTalk } from './lib/had-testkit.mjs';
+import { atHome } from './lib/talk-home.mjs';
 
 const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
   import.meta.url)
@@ -150,4 +151,44 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
   assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
   assert.equal(r.order.briefArabicDraft, undefined);
   assert.ok(currentArabic(r.order, lines));
+});
+
+test('after a no: the maker gets the refused text; writer checks', async () => {
+  const bad = `${MARK}refused line`;
+  const fresh = `${MARK}changed line`;
+  const notes = [];
+  const checks = [];
+  const run = (takes) => {
+    // filed in a job, as the order's road does: a held talk tells there
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-job-'));
+    const kept = { talks: atHome([], { dir, job: 'INT-brief' }), open: [] };
+    const ar = [bad];
+    const ask = async ({ system = '', task }) => {
+      const t = `${system}${task}`;
+      if (/"confirmed"|--- the ruling ---/.test(t)) return { text: had('OK.') };
+      if (/"stands"/.test(t)) {
+        return { text: ruled('Say the offer only.', false) };
+      }
+      if (t.includes(fresh)) {
+        checks.push(task);
+        return { text: JSON.stringify({ settled: takes, words: 'Read it.' }) };
+      }
+      return { text: JSON.stringify({ settled: false, words: 'Not meant.',
+        open: [{ id: 'line-1', why: 'says another thing' }] }) };
+    };
+    const translate = async (some, note) => {
+      notes.push(note);
+      return { ar: [note.includes('Say the offer only.') ? fresh : bad] };
+    };
+    return { kept, ar, done: confirmBrief({ id: 'x', lines: ['Offer'], ar,
+      kept, ask, translate, save: () => {}, seat: BRIEF_ARABIC_SEAT }) };
+  };
+  const yes = run(true);
+  assert.deepEqual(await yes.done, [fresh]);
+  const told = notes.at(-1);
+  assert.ok(told.includes('Say the offer only.'), 'the ruling, whole');
+  assert.ok(told.includes(bad), 'the refused text');
+  assert.equal(checks.length, 1, 'the writer checks the changed text');
+  const no = run(false);
+  await assert.rejects(no.done, /brief-arabic:/);
 });

@@ -1,5 +1,6 @@
 // The web developer's own module: read by code, tried in a real browser,
 // reviewed, and filed only when it passes. Stubbed model, temp catalogue.
+import { openRows } from './lib/held-rows.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -205,4 +206,16 @@ test('a developer silent twice stops the run, and nothing confirms',
     const r = noted(t, GOOD, '', 2);
     await assert.rejects(r.go(), /gave no words, asked twice/);
     assert.notEqual(r.talks()[0].state, 'confirmed');
+  });
+
+test('a developer silent twice is on the talk and tells once',
+  async (t) => {
+    const r = noted(t, GOOD, '', 2);
+    await assert.rejects(r.go(), /gave no words/);
+    // the next run finds the talk held and asks nothing before its time
+    await r.go().catch(() => {});
+    const rows = openRows(path.join(r.dir, 'order.json'));
+    assert.equal(rows.length, 1, JSON.stringify(rows));
+    assert.equal(rows[0].order, 'INT-own');
+    assert.ok(r.talks()[0].turns.some((x) => x.silent));
   });

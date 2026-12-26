@@ -101,7 +101,8 @@ export function vettingDoors(k) {
     const key = createHash('sha256').update(JSON.stringify(w0))
       .digest('hex').slice(0, 16);
     return settleWishes(w0, { id: `${o}/wish-${key}`, say: wishSay?.(c, o),
-      held: heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`)),
+      held: heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`),
+        jobOf(o)),
       check: (w) => wishFaults(c, o, w),
       mend: async (w, why) => gated(c, o, await door('social-repair',
         'copywriter', c, o, async () => agents.repair(await briefOf(c, o),

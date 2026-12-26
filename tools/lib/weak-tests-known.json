@@ -1329,9 +1329,6 @@
  "tools/review-image-branches.test.mjs": [
   "loop-only:3352b253c9"
  ],
- "tools/review-picture-models.test.mjs": [
-  "loop-only:6f08db7dac"
- ],
  "tools/review-site-docs.test.mjs": [
   "every:017939c958"
  ],

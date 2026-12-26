@@ -6,6 +6,7 @@
 // folder it writes to, and only when asked to `keep`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 
 const FROM_COUNCIL = ['council-record', 'website-concept',
   'concept-preview'];
@@ -49,7 +50,7 @@ function free(base, ext) {
 export function keepSuperseded(dir, gone, at = new Date().toISOString()) {
   const stem = path.join(dir, `${at.replace(/[:.]/g, '-')}-council`);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(`${stem}.records.json`,
+  writeAtomic(`${stem}.records.json`,
     `${JSON.stringify({ records: gone }, null, 1)}\n`);
   for (const r of gone) {
     for (const f of list(r.files)) {
