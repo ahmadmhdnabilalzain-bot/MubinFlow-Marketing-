@@ -13,12 +13,13 @@ export type MarketingTakeBack = { takeBack: boolean; words: string };
 const TOOK_BACK = "the manager took the earlier decision back";
 
 const last = (t: MarketingTalk, kind: "ruling" | "answer") => t.turns
-  .filter((x) => x.kind === kind && x.by === t.ruler).at(-1)!.text;
+  .filter((x) => x.kind === kind && x.by === t.ruler).at(-1)?.text;
 
 export const marketingTalkTakeBackQuestion = (t: MarketingTalk): string =>
-  `Your decision: ${last(t, "ruling")}\nYou then answered: `
-  + `${last(t, "answer")}\nDo you take your earlier decision back? `
-  + MARKETING_SAY_TAKE_BACK;
+  `Your decision: ${last(t, "ruling")}\n`
+  + (last(t, "answer") === undefined ? ""
+    : `You then answered: ${last(t, "answer")}\n`)
+  + `Do you take your earlier decision back? ${MARKETING_SAY_TAKE_BACK}`;
 
 /** The manager's reply, read strictly: anything but a `takeBack` of true
  * or false with words of its own is no answer. */

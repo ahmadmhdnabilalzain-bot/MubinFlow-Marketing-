@@ -5,11 +5,14 @@
 // that ends without it is told to the account manager, and their answer
 // places it again. With no such document there is no work to redo: the
 // manager's words are the answer, and once confirmed nothing is owed.
+import { marketingTalkFollow } from "./talks";
 import {
   type MarketingEnvelope, type MarketingTask,
 } from "@payroll/contract";
 import {
-  marketingCatalogueEntry, marketingTalkActed, marketingTalkDue,
+  marketingCatalogueEntry, marketingTalkActed, marketingTalkAskTakeBack,
+  marketingTalkDropped,
+  marketingTalkDue,
   marketingTalkFile, marketingTalkFiled, marketingTalkAct,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -47,6 +50,14 @@ export const marketingActHeld = async (store: MarketingStoreOps,
     ? `${t.asker} has not read the new version`
     : `${t.to} has not acted on the ruling`}; the order is held`,
   at);
+
+/** The one row of cancelled work that was ruled against. */
+export const marketingDroppedTold = (store: MarketingStoreOps,
+  t: MarketingTalk, at: string) => marketingHeldAlarm(
+  store as MarketingStore, t.client, marketingTalkActSubject(t),
+  marketingTalkActSubject(t), `talk ${t.id}: cancelled; this version was `
+    + "ruled against; a new version or the manager's express take-back "
+    + "frees the order", at);
 
 /** The document whose next version the maker may file, if the talk is
  * about one of its own. */
@@ -198,6 +209,15 @@ export async function marketingActAgain(tx: MarketingStoreOps,
     marketingTalkDue(c) && marketingTalkActSubject(c) === alarm);
   if (!l.ok) return marketingRefuse("store-failed", l.message);
   for (const { record, version } of l.records) {
+    // cancelled work: the answer puts the take-back to the manager
+    if (marketingTalkDropped(record)) {
+      const asked = marketingTalkAskTakeBack(record, at.now);
+      if (!asked.ok) return marketingRefuse("store-failed", asked.why);
+      const bad = await marketingTalkFollow(tx as never, asked.talk,
+        version, { now: at.now, period: at.period });
+      if (bad !== null) return bad;
+      continue;
+    }
     const old = await tx.get(client, "task", marketingActTask(record));
     if (old.ok && !["done", "cancelled"].includes(old.record.state)) {
       const c = await tx.replace(client, "task",

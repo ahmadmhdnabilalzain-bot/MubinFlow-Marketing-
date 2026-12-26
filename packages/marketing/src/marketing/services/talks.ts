@@ -24,6 +24,7 @@ import {
 import {
   marketingActAsk, marketingActHeld,
   marketingActTask,
+  marketingDroppedTold,
 } from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
@@ -314,10 +315,14 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }
-  if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
+  if (marketingTalkDue(t) && marketingTalkDropped(t)) {
+    // nothing is bought for cancelled work: one row, with both ways out
+    if (!await marketingDroppedTold(tx, t, at.now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+  } else if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
     // after as many noes as there are rounds, a person is told instead
     const ok = marketingTalkUnmet(t) < MARKETING_TALK_ROUNDS
-      && !marketingTalkDropped(t)
       ? await marketingActAsk(tx, t, at, built)
       : await marketingActHeld(tx, t, at.now);
     if (!ok) {

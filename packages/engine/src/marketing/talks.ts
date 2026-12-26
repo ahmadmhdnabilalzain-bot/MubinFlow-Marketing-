@@ -343,10 +343,23 @@ export const marketingTalkRetries = (t: MarketingTalk): number =>
 /** Work ruled not to stand whose task was then cancelled: it stays held,
  * and nothing is bought to redo it. */
 export const marketingTalkDropped = (t: MarketingTalk): boolean => {
-  const ruled = t.turns.map((x) => x.kind).lastIndexOf("ruling");
+  // a take-back adds rulings: the cancel is read from the first one on
+  const turns = t.turns ?? [];
+  const ruled = turns.findIndex((x) => x.kind === "ruling");
   return t.stands === false && ruled >= 0
-    && t.turns.slice(ruled + 1).some((x) => x.kind === "cancel");
+    && turns.slice(ruled + 1).some((x) => x.kind === "cancel");
 };
+
+/** The manager asked, on a person's word, whether the decision on dropped
+ * work is taken back. */
+export function marketingTalkAskTakeBack(t: MarketingTalk,
+  at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t) || !marketingTalkDropped(t)) {
+    return no("no dropped work waits here");
+  }
+  return yes({ ...add(t, t.ruler!, "event", TAKE_BACK_ASKED, at),
+    state: "answered" });
+}
 
 const LIFTS = "only the take-back lifts \"does not stand\"";
 

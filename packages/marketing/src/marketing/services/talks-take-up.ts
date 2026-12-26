@@ -3,7 +3,8 @@
 import { marketingTalkHeldAlarm } from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkAct, marketingTalkDue, marketingTalkOpen, marketingTalkWaits,
+  marketingTalkAct, marketingTalkDropped, marketingTalkDue,
+  marketingTalkOpen, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
@@ -138,6 +139,8 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
   // a task to act that ended without the act: never a silent hold
   const owed = await ops.list(client, "consult", marketingTalkDue);
   for (const { record } of owed.ok ? owed.records : []) {
+    // cancelled work has its own one row, raised when it was confirmed
+    if (marketingTalkDropped(record)) continue;
     const t = await ops.get(client, "task", marketingActTask(record));
     if (t.ok && ["done", "cancelled"].includes(t.record.state)) {
       await marketingActHeld(ops, record, now);
