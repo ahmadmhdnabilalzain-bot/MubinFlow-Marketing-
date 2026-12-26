@@ -1,4 +1,4 @@
-// The scheduling and campaigns order (LEDGER 4rw, 4ry, 4re): the
+// The scheduling and campaigns order (LEDGER 5di, 4ry, 4re): the
 // agency schedules and posts for the client, through the client's own
 // linked accounts only, and only after the content order shows a piece
 // approved (by the client, or by their silence there). A paid
@@ -7,6 +7,7 @@
 // the order as far as it goes: link, calendar, approve, post, campaign,
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
+import { deliveryHold } from "./talk-hold";
 import { withOrderLock } from "./order-lock";
 import { clearMatter, fileMatter } from "./team-matter";
 import {
@@ -144,6 +145,9 @@ async function post(r: Run): Promise<"next" | "wait"> {
   const ready = pieces.filter((x) => r.s.planned[x.id]
     && r.s.approvals[x.id] && !r.s.sent[x.id] && !spent(r.s, x.id));
   if (ready.length === 0) return "next";
+  const talks = await deliveryHold(r.e, r.client, r.order);
+  if (talks !== null) { r.s.held.post = [talks]; return "wait"; }
+  delete r.s.held.post;
   const m = await r.p.maySpend(r.client, r.order, "post");
   if (!m.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   const chosen = await askTiktok(r, ready);
@@ -242,7 +246,8 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     why: `post ${stuck} not sent after ${POST_TRIES} tries: ${
       (s.held[stuck] ?? []).join(", ")}` };
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"
-    : waiting === "calendar" ? "waiting-time" : "waiting-client" };
+    : s.held.post || s.held.campaign ? "held"
+      : waiting === "calendar" ? "waiting-time" : "waiting-client" };
 }
 
 /** Takes each scheduling order of a client forward as far as it goes. */

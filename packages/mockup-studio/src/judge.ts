@@ -6,6 +6,10 @@
 // judge itself is a port: nothing here pays for a call.
 import { MARKETING_FLOOR_CRITERIA, marketingFloorCompare,
   type MarketingFloorScores } from "@payroll/contract";
+import {
+  marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
+  type MarketingTalkSeats, type MarketingTalkShelf,
+} from "@payroll/engine/marketing";
 
 export const MARKETING_MOCKUP_POINTS = ["colour", "layout", "imagery"] as
   const;
@@ -17,11 +21,17 @@ export type MarketingMockupDeps = {
     Promise<{ text: string; costUsd: number; model: string }>;
   shuffle: <T>(items: T[]) => T[];
   now: () => string;
+  /** The judge's talk with the maker, carried between rounds. */
+  talks?: MarketingTalkShelf; seats?: MarketingTalkSeats;
 };
 export type MarketingMockupInput = {
+  /** The maker's own words on the piece it hands in. */
+  words?: string;
   mockup: string; round: number;
   rival: { id: string; page: string; url: string };
   ours: File[]; theirs: File[];
+  /** The agent who made ours. */
+  maker?: string;
 };
 export type MarketingMockupVerdict = {
   mockup: string; round: number; rival: MarketingMockupInput["rival"];
@@ -31,6 +41,7 @@ export type MarketingMockupVerdict = {
   falls: { criterion: string; ours: number; floor: number }[];
   outcome: "win" | "lose"; reasons: Record<"ours" | "rival" | "verdict",
     string[]>; at: string;
+  talk?: MarketingTalk;
 };
 
 type Side = Record<Point | "originality", number> & { reason: string };
@@ -47,8 +58,8 @@ export function marketingMockupTask(files: Record<"A" | "B", string[]>) {
     + " and originality (how far it goes beyond what is common). Judge "
     + "only what you see; use the whole scale: a good piece is 7, an "
     + "award-winning one 9. Reply with one JSON object only: "
-    + `{"A": {${form}, "reason": "one or two sentences"}, "B": {...}, `
-    + '"verdict": "one sentence on which is better and why"}.'].join("\n");
+    + `{"A": {${form}, "reason": "your whole reason"}, "B": {...}, `
+    + '"verdict": "which is better and why, in full"}.'].join("\n");
 }
 
 export function marketingMockupParse(text: string): Answer {
@@ -122,8 +133,27 @@ export async function marketingMockupJudge(d: MarketingMockupDeps,
     ours: o, rivalScores: t, oursOriginality: at("ours").originality,
     rivalOriginality: at("rival").originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? "win" : "lose",
-    reasons: { ours: marketingMockupWrap(at("ours").reason.slice(0, 700)),
-      rival: marketingMockupWrap(at("rival").reason.slice(0, 700)),
-      verdict: marketingMockupWrap(a.verdict.slice(0, 700)) },
+    ...await talkOf(d, i, c.falls, a.verdict),
+    reasons: { ours: marketingMockupWrap(at("ours").reason),
+      rival: marketingMockupWrap(at("rival").reason),
+      verdict: marketingMockupWrap(a.verdict) },
     at: d.now() };
+}
+
+/** Channel `floor-judge`: a loss opens the talk with the maker; the
+ * next round's verdict on the mended piece confirms it or asks again. */
+async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
+  falls: { criterion: string; ours: number; floor: number }[],
+  words: string) {
+  const talk = await marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
+    id: `mockup:${i.mockup}`.slice(0, 120), client: "mubinflow-floor",
+    channel: "floor-judge", opener: "creative-director",
+    answerer: i.maker ?? "graphic-designer", at: d.now(),
+    words, mended: i.words, handed: i.words,
+    ...(i.words === undefined
+      ? { event: `the mockup, round ${i.round}, was made` } : {}),
+    open: falls.length === 0 ? null : words,
+    ...(falls.length === 0 ? {} : { found: falls.map((f) =>
+      `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }) }, d.seats);
+  return talk ? { talk } : {};
 }

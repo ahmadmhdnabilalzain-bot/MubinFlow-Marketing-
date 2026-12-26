@@ -2,160 +2,157 @@
 
 Technical questions only (4gs). Keys give the file and source. Level tags:
 (expert) is interviewer depth; (selection) asks which approach and why
-not the others. Files are under `skills/community/library/j4/`.
-
-### J1 Name the six SPACES objectives.
-Support, product, acquisition and advocacy, content and contribution,
-engagement, success. Pick one or two to measure.
-`community-purpose-and-models.md` [S8001].
-
-### J2 A client wants "engagement" as the purpose. What is wrong?
-It names an activity, not a gain; every post looks like success and no
-decision follows. Use a SPACES objective with one number.
-`community-purpose-and-models.md`.
-
-### J3 What are the four lines of the purpose canvas?
-Who, what members get from each other, what the brand gets (one
-objective, one number), what the brand gives up.
-`community-purpose-and-models.md`.
-
-### J4 (expert) Why use Orbit only as a ranking of attention?
-It was built for developer communities and is no longer actively
-developed; bands guide time, they are not a standard. Keep scores
-private to staff. `community-purpose-and-models.md` [S8002].
-
-### J5 State the go or no-go floor for members and hours.
-At least 20 customers who asked or said yes; a named person with 30
-minutes a day for 90 days. Pack [judgment].
-`community-purpose-and-models.md`.
-
-### J6 (selection) A client wants to tell customers about drops and
-hours. Group, channel or forum, and why not the others?
-A channel (one-way). A group invites talk nobody wants; a forum needs
-seeded content and search. `community-purpose-and-models.md`.
-
-### J7 What are the four platform questions, in order?
-Where members already are; what they must do; what the brand must
-control; what the team can run. `platform-choice.md`.
-
-### J8 How many subscribers can a Telegram channel owner add by hand?
-The first 200; others join by link. Channels have unlimited
-subscribers. `platform-choice.md` [S8005].
-
-### J9 (expert) Which Telegram admin rights can be set separately?
-Change info, post, edit and delete messages, ban, invite, pin, add
-admins, stay anonymous, manage calls and topics. Set each per admin.
-`roles-and-tiers.md` [S8007].
-
-### J10 (selection) Home bakers' business; members all use WhatsApp.
-Discord or WhatsApp? Why not Discord?
-WhatsApp channel plus a small group; nobody uses Discord, so the join
-rate falls. `platform-choice.md`.
-
-### J11 (selection) A B2B software client wants searchable how-to answers
-kept for years. Which tool and why not a group?
-A forum; answers vanish in a group's scroll. `platform-choice.md`
-[S8000].
-
-### J12 What is the onboarding rule of thumb?
-One small thing in 24 hours, a second in seven days; a human reply to
-the first post. `onboarding-path.md`.
-
-### J13 (expert) A group's activation is 13 per cent. Which numbers and
-what first fix?
-Activation = acted within 7 days over joined; under about 20 per cent
-means fix the welcome. `community-health.mjs health 240 60 30 4 100 25`
-gave 13.3 and "fix the welcome". `onboarding-path.md`.
-
-### J14 Name the three role groups and one right a moderator never holds.
-Members, moderators, admins. Never add-admin or administrator, and not
-@everyone. `roles-and-tiers.md` [S8003].
-
-### J15 (expert) What is notable about Discourse trust level 3?
-It is earned over 100 days (visits, replies, likes) and lost if activity
-falls. Rank reflects now. TL4 is by staff only. `roles-and-tiers.md`
-[S8000].
-
-### J16 Why not award points per post?
-It produces many empty posts. Reward answers that closed a question.
-`rewards-and-gamification.md`.
-
-### J17 (expert) A client plans a prize draw for members. What first?
-Read the promotions rules and the stop rules; permit and rule text
-before the start. `rewards-and-gamification.md`.
-
-### J18 (selection) Which reward fits a 12-member group: points, public
-thanks or cash?
-Public thanks; points are easy to game and meaningless at 12; cash
-makes a volunteer look like staff. `rewards-and-gamification.md`.
-
-### J19 What length and time suit a member AMA in Ramadan?
-30 to 45 minutes online, after iftar or late; avoid prayer times and
-Friday midday. `events-and-amas.md`.
-
-### J20 (selection) Members span time zones and several are shy. Which
-event?
-A written AMA over 24 hours. A live session lets the loudest take the
-time. `events-and-amas.md`.
-
-### J21 What do you count for an event?
-Sign-ups, attendance share, questions asked, members who posted within
-a week. `events-and-amas.md`.
-
-### J22 Stickiness of 120 daily over 400 monthly means?
-0.3, about nine days a month (`stickiness 120 400`).
-`health-metrics.md`.
-
-### J23 (expert) Why is stickiness poor for a weekly club?
-It looks low by design; use weekly active. `health-metrics.md`.
-
-### J24 (expert) What does CMX say to do before choosing metrics?
-Name the question, choose the business value with SPACES, measure the
-programme not one post. `health-metrics.md` [S8006].
-
-### J25 (selection) A news channel and a support forum: which health
-number each?
-Channel: follows, reads, poll replies. Forum: answered rate and
-deflection. Member share suits neither channel. `health-metrics.md`.
-
-### J26 Name two things a volunteer moderator may not do.
-Ban, reveal a member, speak for the brand, handle matters of law,
-minors or a person in distress. `volunteer-moderators.md`.
-
-### J27 (expert) How does unpaid help become employee-like?
-Promised rewards, set hours and targets. Keep perks small, set none,
-put it in writing; pay is the owner's decision. No legal opinion.
-`volunteer-moderators.md`.
-
-### J28 (expert) What does the research say about moderator wellbeing?
-Repeated exposure with little support harms; use primary, secondary and
-tertiary interventions together; neither programmes nor tools replace
-the other. `moderator-wellbeing.md` [S8004].
-
-### J29 (expert) 60 hard items of 40 seconds and a 30-minute cap: how
-many people?
-40 minutes, so two (`exposure 60 40 --cap 30`).
-`moderator-wellbeing.md`.
-
-### J30 What goes in a handover note?
-Open items, watch list, decisions, escalated, hard content seen,
-changes, tomorrow. `shift-handover-and-training.md`.
-
-### J31 (expert) `modload 90 2 16` gives 10 people. Why not 3?
-Workload is 3 hours, but a rota covers 4 slots a day over seven days at
-three shifts each. `shift-handover-and-training.md`.
+not the others. Files are under `skills/community/`.
 
 ### J32 (expert) What is the first move in a hacked Page?
 Tell Account Manager and client; secure the admin's profile; remove
 unknown admins and apps in the business tool too; use the platform's
-recovery; never pay a recovery "service". `account-safety.md`.
+recovery; never pay a recovery "service". `library/j4/account-safety.md`.
 
 ### J33 (selection) One founder's personal profile is the only admin. What
 do you change and why?
 Add a second admin and move assets to the business account; a hacked
-profile loses the page. `account-safety.md`.
+profile loses the page. `library/j4/account-safety.md`.
 
 ### J34 (selection) A client asks for a hardware key for everyone. Your
 answer?
 Authenticator app for most; key only for high-value accounts; cost
-needs the owner. `account-safety.md`.
+needs the owner. `library/j4/account-safety.md`.
+
+### J35 Name the five rungs of the moderation ladder, lowest first.
+Reply once, hide, delete, block or restrict, report to the platform.
+`frameworks/moderation-ladder.md`.
+
+### J36 A client asks for "instant replies" to everything. What is wrong with
+that?
+Fast machine answers to complaints read as contempt; speed is for facts and
+acknowledgement. `frameworks/response-windows.md`.
+
+### J37 What five lines does a hand-up hold?
+Who and where; exact words with a gloss if Arabic; class and level; what has
+been done; what is needed and by when. `frameworks/escalation-speed.md`.
+
+### J38 (expert) One open item has a repeat customer and also a journalist
+writing. How is its level set?
+By the highest level any one fact supports, re-rated every 30 minutes while
+open. `frameworks/escalation-speed.md`.
+
+### J39 Before writing a cover figure, which hours count?
+The hours of the named people on the contact list who answer an app alert,
+against 168. `frameworks/contact-hours-matrix-and-cover-gap.md`.
+
+### J40 (selection) A customer asks in a comment to order by WhatsApp. Do we
+answer there?
+No: we do not answer WhatsApp; send the person to the client's WhatsApp or
+booking link. `frameworks/response-windows.md`.
+
+### J41 In what order is an inbound item read before a word is drafted?
+Class first, language second, platform third. `frameworks/intent-classes.md`.
+
+### J42 For how long may one private reply to a comment be sent, and how many?
+One message, within seven days. `frameworks/out-of-hours-and-night-cover.md`.
+
+### J43 (expert) Why keep administrator rights narrow on a client's channel?
+Least role limits what a lost or misused account can do; rights can be set as
+separate flags on Telegram. `library/j4/account-safety.md`.
+
+### J44 (selection) A Google review arrives at 23:00 on a closed night. Holding
+line now or morning queue, and why?
+Morning queue: a review has no reply window and no automatic route there; the
+gap is only delay. `frameworks/out-of-hours-and-night-cover.md`.
+
+### J45 (selection) A visitor asks opening hours and the client has a dated FAQ
+line. Machine or draft, and why not the client?
+Machine: the dated line answers it; the client's decision is for money, safety
+or a rumour. `frameworks/intent-classes.md`.
+
+### J46 What is the first set-up check on a client's night cover?
+A named person and a cover each get a test alert and it is logged; done when
+each answered. `frameworks/out-of-hours-and-night-cover.md`.
+
+### J47 (expert) The share inside window stays below 90 per cent for two weeks.
+What is looked at before hours are added?
+The class or hour that misses, usually night complaints or the evening peak.
+`frameworks/response-windows.md`.
+
+### J48 Which handler never takes a complaint, and who joins when money, safety
+or a repeat customer is involved?
+Never the machine; draft, then the client. `frameworks/intent-classes.md`.
+
+### J49 (expert) Why does the weekly rule audit also open YouTube's approved
+list?
+Approved accounts skip every filter, so one that should leave stays unfiltered.
+`frameworks/moderation-ladder.md`.
+
+### J50 (expert) A report counts the automatic thanks to reach its share inside
+window. Why is that wrong?
+It stops the clock for praise only; a complaint's clock runs to the real reply.
+`frameworks/cover-budget-and-honest-figure.md`.
+
+### J51 Giveaway entries reading "done" flood a post. Spam?
+No: leave them. `frameworks/moderation-ladder.md`.
+
+### J52 (selection) A commenter wants a refund and the page offers goodwill.
+Say it in public?
+No: never offer a refund or goodwill in public unless the client contact has
+said so in the thread. `frameworks/escalation-speed.md`.
+
+### J53 How does Ramadan change demand and our reply time?
+Demand moves to the evening and the client's office hours shorten; our 15
+minutes do not change. `frameworks/response-windows.md`.
+
+### J54 (selection) Contact hours end Thursday 18:00 and a holding line is
+written on Friday. What does it promise, and why not "today"?
+"By 09:00 on Sunday": a line may not promise an hour inside closed duty.
+`frameworks/contact-hours-matrix-and-cover-gap.md`.
+
+### J55 (expert) Thirty mentions arrive after a product fault. What three
+counts are reported, and why not one total?
+Customers, coordinated and other; bystanders and copied posts are not
+customers. `frameworks/intent-classes.md`.
+
+### J56 45 of 50 items due were answered inside window. What is the share?
+90 per cent: items inside divided by items due.
+`frameworks/cover-budget-and-honest-figure.md`.
+
+### J57 (expert) Why can a weekly average of arrivals hide a missed window?
+The evening peak: cover is sized on the busiest hour's arrivals, not the weekly
+mean. `frameworks/response-windows.md`.
+
+### J58 (expert) A client asks for one headline percentage. What is computed
+first?
+Every item due with class, arrival hour and first real response minute, then
+the share inside window. `frameworks/cover-budget-and-honest-figure.md`.
+
+### J59 (selection) One safety report came this week and a second follows.
+Level 2 or 3, and why?
+Level 3: a second report of the same safety issue within seven days.
+`frameworks/escalation-speed.md`.
+
+### J60 Name two things never said in public about a matter of law.
+No ruling on whether something is lawful and no admission or denial; never
+confirm who a person is. `frameworks/matters-of-law.md`.
+
+### J61 (expert) Which five flags mark a copied, coordinated post?
+Copied wording or order details, a new account, few followers, timing inside
+the surge, identical text; two and no order on file is coordinated.
+`frameworks/intent-classes.md`.
+
+### J62 A comment insults the rulers. What is done, and who is told in what
+time?
+Hide on sight, no reply, the Account Manager inside 60 minutes, any hour.
+`frameworks/escalation-speed.md`.
+
+### J63 (expert) Twelve items an hour at 6 minutes each: what share does one
+person answer in 15 minutes, and two?
+One person 0 per cent, since the load is 1.2; two people 94 per cent.
+`frameworks/response-windows.md`.
+
+### J64 What is recorded in the night log for each wake-up alert?
+Time, class, who was alerted, time answered and what was done.
+`frameworks/out-of-hours-and-night-cover.md`.
+
+### J65 (expert) A client wants replies released at all hours. Why say "more
+than four of your people" and not three?
+168 divided by 40 hours is 4.2 before leave and sickness.
+`frameworks/contact-hours-matrix-and-cover-gap.md`.

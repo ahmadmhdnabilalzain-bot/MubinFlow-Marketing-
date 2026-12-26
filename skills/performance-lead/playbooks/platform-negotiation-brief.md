@@ -1,19 +1,17 @@
-# Playbook: written questions to platforms and vendors
+# Playbook: written questions to platforms and tool vendors
 
 Verified: 2026-12-14 (TikTok pages read with the TinyFish tool [S18211],
 [S18212]; Google invalid traffic [S18216]; Meta lift study [S18228]).
 **Trigger.** A platform representative, an
-ad-tech or tracking vendor, a marketplace manager or a media owner
-asks for a meeting (answered in writing) or a renewal; or you need
+ad-tech or tracking vendor asks for a meeting (answered in writing) or a
+renewal; or you need
 something only they can give (credits, a policy appeal, beta
 access, better terms).
 **How it goes.** Nobody of ours meets or calls a rep or vendor, or the
 client: written questions only. You write them; they go through the
 account's written support route (the Managing Director for agency-level
 terms). The client's authorised user places every order
-and signs every term
-([uae-media-buying](../../uae-media-buying/SKILL.md) for the buying
-procedure and dated rates of out-of-home, press, radio and screens).
+and signs every term.
 **Output.** A one-page written brief and questions, and a check of the
 written reply against it.
 

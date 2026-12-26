@@ -12,8 +12,8 @@ sector first; this file does not repeat it.
 
 Pick the sector, read its line, then write the production plan
 (`templates/production-plan.md`) with the four fields answered. The
-default route is a start, not a rule. [judgment] "Shoot" below means
-footage the client supplies or films: we book no shoot (4so).
+default route is a start, not a rule. [judgment] "Real" below means
+footage the client supplies: we book no shoot.
 
 ## Property
 
@@ -22,8 +22,8 @@ footage the client supplies or films: we book no shoot (4so).
   as an impression.
 - **Rules**: the compliance pack's real-estate and promotion rules;
   check the regulator and permit for the site on the day.
-- **Default route**: shoot interiors, generate or render the unbuilt
-  parts; hybrid ([hybrid plan](hybrid-plan.md)).
+- **Default route**: the client's interiors; generate or render the
+  unbuilt parts.
 
 ## Food and delivery
 
@@ -31,25 +31,22 @@ footage the client supplies or films: we book no shoot (4so).
   claim; steam and gloss are styling, not a claim.
 - **Rules**: food claims; no daytime eating scenes in Ramadan, as the
   agency's rule [judgment].
-- **Default route**: shoot the food; generate the settings.
+- **Default route**: the client's food shots; generate the settings.
 
 ## Retail
 
 - **Must be real**: the product, price and offer; the offer's end date
   is in the film's life.
 - **Rules**: price and discount claims, the promotion rules.
-- **Default route**: shoot the product, generate backgrounds, many
-  versions from one master.
+- **Default route**: the client's product shots, generated
+  backgrounds, many versions from one master.
 
 ## Auto
 
-- **Must be real**: the model's lines and the spec shown; a stunt or
-  road scene has its own permit and safety plan
-  ([set safety](../money-development/set-safety-and-offload.md)).
-- **Rules**: finance and fuel-economy claims, road-use permits.
-- **Default route**: shoot the car; generate the road and skyline; drone
-  lead times by
-  [permit lead times](../money-development/drone-and-permit-lead-times.md).
+- **Must be real**: the model's lines and the spec shown.
+- **Rules**: finance and fuel-economy claims.
+- **Default route**: the client's shots of the car; generate the road
+  and skyline, showing no unsafe driving.
 
 ## Health
 
@@ -57,8 +54,8 @@ footage the client supplies or films: we book no shoot (4so).
   patient is a talent with a consent and a release.
 - **Rules**: healthcare advertising and the licence of the facility;
   the compliance pack's `healthcare-advertising.md` first.
-- **Default route**: shoot staff and the facility; no generated
-  patients or before-and-after pictures.
+- **Default route**: the client's photos of staff and facility; no
+  generated patients or before-and-after pictures.
 
 ## Trap
 

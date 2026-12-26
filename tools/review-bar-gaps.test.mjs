@@ -135,7 +135,8 @@ test('the expected tokens and the estimate count the block', async () => {
   const expected = async (job, extra) => {
     await withSectorBar(() => ORDER, () => withUsage({ job, root, ...extra,
       step: 'website-concept', role: 'copywriter', service: 'website' },
-    () => claudeAsk({ model: 'claude-sonnet-5-6', task: 'Write.' })));
+    () => claudeAsk({ model: 'claude-sonnet-5-6', task: 'Write.',
+      work: 'draft' })));
     const file = path.join(root, `internal/${job}/usage.jsonl`);
     return JSON.parse(fs.readFileSync(file, 'utf8').trim().split('\n')
       .at(-1)).expectedTokensIn;

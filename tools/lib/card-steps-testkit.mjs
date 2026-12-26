@@ -8,6 +8,7 @@ import path from 'node:path';
 import { cardFacts } from './card-preview.mjs';
 import { standInWriter } from './card-prompt-write.mjs';
 import { modelsOf } from './cards-command.mjs';
+import { readerModel } from './card-preview-command.mjs';
 import { standInAsk } from './cards-standin.mjs';
 import { otherOrder } from './cards-test-kit.mjs';
 import { PNG } from './preview-testkit.mjs';
@@ -57,7 +58,7 @@ export function standInDeps(file, o = {}) {
     lines: [card.headline, card.lead,
       ...facts.products, ...facts.actions, ...facts.marks] }) };
   };
-  const deps = { models: modelsOf(), readerModel: modelsOf().sonnet,
+  const deps = { models: modelsOf(), readerModel: readerModel(),
     brandDir: path.dirname(file),
     ask: async (q) => {
       if (q.prompting) return standInWriter(q);
@@ -68,6 +69,12 @@ export function standInDeps(file, o = {}) {
       calls.push('image');
       return { png: PNG, costUsd: 0 };
     },
+    // the author's own sentence on what a card record was built from
+    seat: async ({ task }) => JSON.stringify(Object.fromEntries(
+      [...task.matchAll(/^## (\S+@\d+)$/gm)]
+        .map(([, at]) => [at, { words: `I built on what ${at} states.`,
+          wrong: false }])
+        .concat([['own', { wrong: false }]]))),
     expand: async ({ card, pick }) => {
       expanded.push(pick);
       return { concept: { ...card, id: pick, status: 'approved' },

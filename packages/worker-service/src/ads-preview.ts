@@ -22,7 +22,9 @@ export const SHOWN = "ads-shown", ACTS = "ads-act", ROUNDS = "ads-rounds",
 /** Makes the creatives of a plan: one for each platform it holds. With
  * `change`, the one ad is written again as the client asked. */
 export type CreativeMaker = (client: string, order: string,
-  plan: AdsPlan, change?: { note: string; old: AdsCreative }) =>
+  plan: AdsPlan, change?: { note: string; old: AdsCreative;
+    /** Who asks: the client, or the ads' blind reader. */
+    from?: "reader" }) =>
   Promise<AdsCreative[]>;
 
 type Env = Pick<JobEnv, "host" | "records">;
@@ -72,9 +74,11 @@ function planWords(plan: AdsPlan, cs: AdsCreative[]) {
     "ads-preview.platformLine", { name: NAMES[p.platform][l],
       daily: p.dailyAed, days: p.days, total: p.totalAed })[l]);
   // The closing full stop or question mark (Arabic ones as escapes).
+  const film = (c: AdsCreative, l: "en" | "ar") => c.film
+    ? ` (${adsLine("ads-preview.film", { link: c.film })[l]})` : "";
   const ads = (l: "en" | "ar") => cs.map((c) => `${NAMES[c.platform][l]}: `
     + quoted((c.text[l] || c.text.en || c.text.ar)
-      .replace(/[.!?\u061F]+$/, "")));
+      .replace(/[.!?\u061F]+$/, "")) + film(c, l));
   const v = { total: plan.totalAed, start: plan.startDate };
   const w = adsLine("ads-preview.plan",
     { ...v, platforms: line("en").join("; "), ads: ads("en").join(" | ") },

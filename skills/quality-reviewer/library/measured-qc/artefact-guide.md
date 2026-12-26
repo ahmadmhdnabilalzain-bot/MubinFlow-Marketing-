@@ -166,8 +166,8 @@ own `ffmpeg -h filter=zoneplate` before using an option from a page
 - A social film seen on a phone: blocking in dark scenes and banding in a
   gradient background are the two that show; check those two on the
   platform's own re-encode, not on the master.
-- A cinema or LED wall: banding and ringing show at size; judge frames at
-  200 per cent ([cinema frames](../../playbooks/review-cinema-frames.md)).
+- A cinema or LED wall: banding and ringing show at size; judge frames at 200
+  per cent.
 - A brand film with cloth or architecture: moire first.
 - A film made from generated clips: look for blocking only after the
   generation tool's own encode; the faults in the catalogue come first.

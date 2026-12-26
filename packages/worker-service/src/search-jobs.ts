@@ -1,14 +1,18 @@
-// The search order as a job of the clock (LEDGER 4rw, 4qp): each tick
+// The search order as a job of the clock (LEDGER 5di, 4qp): each tick
 // it takes every open search order of a client as far as it goes, with
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
+import { marketingTalkReleased,
+  marketingTalksHeldTold } from "@payroll/marketing/marketing";
 import {
-  changeMark, restMinutes, tellDelay, tellStillTrying, unchanged,
+  changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
+  unchanged,
 } from "./stops";
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { deliveryHold } from "./talk-hold";
 import { clientTold } from "./client-told";
 import { lessonsNote } from "./result-lessons-job";
 import { withOrderLock } from "./order-lock";
@@ -141,9 +145,15 @@ async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
 async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string, out: JobRan[]) {
   const was = o.done.length;
+  if (o.talks) {
+    o.talks = await Promise.all(o.talks.map((t) =>
+      marketingTalkReleased(e.host.ports.store, o.client, t)));
+  }
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
-    ...memory(e) }, at,
+    held: (client) => deliveryHold(e, client, o.id), ...memory(e) }, at,
     p.rules);
+  await marketingTalksHeldTold(e.host.ports.store, o.client, o.talks ?? [],
+    `search order ${o.id}`, at, "search");
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
   // the preview mail already tells the client what to do
@@ -167,6 +177,10 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,
       state: "gave-up", why: o.stuck });
     await tellStop(e, o, at);
+  }
+  else if (r.held) {
+    out.push({ job: `search-order:${o.id}`, slot: nextStep(o)!.id,
+      state: "held", why: r.held });
   }
   else if (r.waitingFor) rec("waiting-client", r.waitingFor);
   else rec("done", nextStep(o)?.id ?? "whole");
@@ -203,14 +217,15 @@ async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   // an order stuck before this rule starts its rest now
   const since = o.stuckAt ?? (o.stuckAt = at);
   const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
-  let go = Date.parse(at) >= due;
+  const answered = await talkAnswered(e, o.client, since);
+  let go = answered || Date.parse(at) >= due;
   // after a week of rest, only a change is worth paying for again
-  if (go && await unchanged(e, o.client,
+  if (go && !answered && await unchanged(e, o.client,
     { failures: (o.stops ?? 0) + 3, mark: o.mark ?? "" })) {
     go = false;
     o.stuckAt = at;
   }
-  if (go) release(o, p.rules);
+  if (go) release(o);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   return go;
 }

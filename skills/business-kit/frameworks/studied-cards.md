@@ -18,7 +18,7 @@ is in the object, the faces and the stock, never in a new mark.
 Second, the UAE cards are the Dubai-made set, all by one studio, and
 only two set Arabic (`gulf-wasl.md`,
 `gulf-national-pavilion-uae.md`); read those, the three pieces below
-and the studied UAE profiles for the Arabic rules.
+and the studied UAE pieces for the Arabic rules.
 
 ## The questions a card must answer, and who answers them best
 
@@ -57,8 +57,8 @@ the holder discover the name with a thumb.
 person, small, on a strict grid with wide margins. For money, law,
 clinics and fine dining that restraint is the price signal. Six
 numbers, every handle and the holder's degrees is the average. If
-the client needs more, a QR to a contact page holds it
-([vCard and QR](../playbooks/make-the-vcard-and-qr.md)).
+the client needs more, a QR to the website holds it
+([QR code](../playbooks/make-the-qr-code.md)).
 
 **Is it a system?** A firm with thirty staff needs a rule that
 varies: `echo-capital.md` changes the pattern per card,
@@ -158,6 +158,6 @@ minimum corner radius before the files were built.
   Not only the nearest.
 - Arabic on a UAE card: start from `gulf-wasl.md` and
   `gulf-national-pavilion-uae.md`, then the three pieces and the UAE
-  profiles; say which you read.
+  pieces; say which you read.
 - A card that must work for both scripts: one job per side.
 - Near alternative: the card library for production only.

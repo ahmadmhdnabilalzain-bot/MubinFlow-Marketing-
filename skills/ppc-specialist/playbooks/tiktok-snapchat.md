@@ -25,11 +25,8 @@ Setting by setting: [TikTok build](tiktok-campaign-build.md) and
    cannot mix Spark and non-Spark ads [S78]. TikTok's newer post lets
    Smart+ choose placements where available (see the TikTok build);
    read the account. Use it for stores with a clean pixel.
-4. Spark Ads: use the client's own brand posts via authorisation code;
-   default authorisation 365 days [S79]. Creator posts are advice only,
-   not a service we sell until talent signs up; a UAE creator promoting a
-   product needs the media permit [S819][S820]
-   ([creator ads](creator-spark-partnership-ads.md)).
+4. Spark Ads: use the client's own brand posts via authorisation code; default
+   authorisation 365 days [S79].
 5. Events: pixel plus Events API with the same event ID so duplicates
    merge [S80].
 6. Learning: see [bidding](../frameworks/bidding.md) for TikTok's

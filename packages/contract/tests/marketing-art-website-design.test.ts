@@ -15,9 +15,9 @@ describe("website-design", () => {
   it.each([
     ["words in the picture", "body.pages.0.words", "in-picture",
       "body.pages.0.words"],
-    ["a page the cro-specialist did not agree to", "body.checks",
+    ["a page the quality reviewer did not agree to", "body.checks",
       good.body.checks.filter((c: { by: string }) =>
-        c.by !== "cro-specialist"), "body.checks"],
+        c.by !== "quality-reviewer"), "body.checks"],
     ["an approval by someone else", "body.approval.approvedBy",
       "web-developer", "body.approval.approvedBy"],
     ["a client approval", "envelope.clientApproval", {

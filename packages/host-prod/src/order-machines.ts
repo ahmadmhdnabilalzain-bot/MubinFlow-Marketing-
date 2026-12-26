@@ -91,7 +91,7 @@ function logoMachine(records: ServiceRecords, joined: boolean,
     } };
 }
 
-/** The ads management order's machine (LEDGER 4un, 4rw): it owns the
+/** The ads management order's machine (LEDGER 4un, 5di): it owns the
  * orders of the ads service (`paid-social`); the verified payment opens
  * the order once, and its machine takes it as far as it goes at once:
  * with no form record that is a named hold, and with no payment
@@ -179,6 +179,13 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
 export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
   return async (client: string, order: string): Promise<Started> => {
     const o = await h.ports.store.get(client, "signup-order", order);
+    // the order first: held or unpaid money starts nothing
+    if (!o.ok && o.code !== "not-found") {
+      return { ok: false, message: "the order could not be read" };
+    }
+    if (o.ok && o.record.state !== "paid") {
+      return { ok: true, message: "the order is not paid: nothing starts" };
+    }
     const service = o.ok ? o.record.service ?? "" : "";
     // only the verified events the call-back settled count (4qx): the
     // record is `signup-payment`; with none, nothing is paid. An order

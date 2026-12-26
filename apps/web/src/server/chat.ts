@@ -5,6 +5,7 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { closeOpenPage } from "./pay-page";
 import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import { chatStandIn } from "./chat-standin";
@@ -14,7 +15,7 @@ import { loadServer } from "./load";
 import { marketingKeyedId } from "@payroll/marketing/marketing";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
-  type ChatPeople,
+  type ChatPeople, chatServiceOf,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
 import { chatOn } from "./chat-on";
@@ -26,7 +27,7 @@ const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
 /** The host sets who holds the chats. */
 export function setChatPeople(p: { agent: MarketingIntakeAgent;
   reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
-  watch?: ChatPeople["watch"] }) {
+  watch?: ChatPeople["watch"]; ruler?: NonNullable<ChatPeople["ruler"]> }) {
   slot.__mubinChat = p;
 }
 
@@ -137,10 +138,13 @@ export async function runChat(a: ChatAct,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
       ...(p.watch ? { watch: p.watch } : {}),
+      ...(p.ruler ? { ruler: p.ruler } : {}),
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
-      records: await records(), ...(step ? { step } : {}) }, a);
+      records: await records(), ...(step ? { step } : {}),
+      beforeChange: async () => (await closeOpenPage(a.client,
+        chatServiceOf(a)))?.message }, a);
     });
 }
 

@@ -32,7 +32,8 @@ function parse(t) {
 const writer = { async write(req) {
   let note = "";
   for (let i = 0; i < 3; i++) {
-    const r = await withUsage(usage, () => claudeAsk({ model: MODEL,
+    const r = await withUsage(usage, () => claudeAsk({ work: 'live-proof',
+      model: MODEL,
       system: SYSTEM, task: `${JSON.stringify(req)}\n${note}` }));
     cost += r.costUsd; calls += 1;
     const w = parse(r.text);
@@ -44,7 +45,7 @@ const writer = { async write(req) {
 } };
 
 const out = { ran: new Date().toISOString().slice(0, 10), packages: {} };
-const pkgs = (process.argv[3] ?? "four-a-week,daily")
+const pkgs = (process.argv[3] ?? "three-a-week,six-a-week")
   .split(",");
 const stories = Number(process.argv[4] ?? 0);
 for (const pkg of pkgs) {

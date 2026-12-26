@@ -239,6 +239,12 @@ test("make with no arguments prints usage and exits 1", () => {
   assert.match(out, /usage: node tools\/visual-flow\.mjs make/);
 });
 
+/** Not a test by name, and allowed to open the gate: path, then why. */
+const MAY_OPEN = {
+  'tools/lib/judge-probe-job.mjs':
+    'a stand-in probe: it makes nothing and calls no real model',
+};
+
 test('planted: only tests open the gate in code (4tr)', () => {
   const bad = [];
   const walk = (d) => {
@@ -250,6 +256,7 @@ test('planted: only tests open the gate in code (4tr)', () => {
       if (/\.test\.|gate-testkit|make-testkit|pre-make\./.test(p)) continue;
       const rel = path.relative(path.join(import.meta.dirname, '..'), p);
       if (/(^|\/)tests?\//.test(rel) || /fixtures/.test(rel)) continue;
+      if (MAY_OPEN[rel]) continue;
       const t = fs.readFileSync(p, 'utf8');
       if (/injectGate|openGate|gate-testkit/.test(t)) bad.push(p);
     }
@@ -260,4 +267,8 @@ test('planted: only tests open the gate in code (4tr)', () => {
     if (fs.existsSync(at)) walk(at);
   }
   assert.deepEqual(bad, []);
+  // no allowed path outlives the opening it was allowed for
+  for (const f of Object.keys(MAY_OPEN)) {
+    assert.match(fs.readFileSync(path.join(root, f), 'utf8'), /openGate/);
+  }
 });

@@ -10,6 +10,7 @@ import { mendRound } from './lib/rule-reader.mjs';
 import { priceRound } from './lib/rule-price.mjs';
 import { ruleAnswer } from './lib/rule-read-standin.mjs';
 import { STABLE_MARK, unstable } from './lib/stable-mark.mjs';
+import { ruleSeat } from './lib/had-testkit.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const file = (name, text) => ({ path: name, sha: 'y', lines: 1, text });
@@ -21,6 +22,7 @@ const BAD = 'marked live';
 /** Finds the mark under rule a.md only, in whichever drafts hold it. */
 function reader(calls) {
   return async (r) => {
+    if (r.system.startsWith('Talk.')) return opus(ruleSeat(r, 'Understood.'));
     const sent = r.system.split(STABLE_MARK)[1];
     calls.push({ batch: sent.startsWith('### a.md') ? 'a' : 'b',
       task: r.task, system: r.system });
@@ -77,6 +79,9 @@ test('a finding the writer does not mend blocks only its draft',
     const out = await run([], { write: async (d) => d });
     assert.equal(out.get('c2').record.status, 'blocked');
     assert.equal(out.get('c1').record.status, 'clear');
+    const [talk] = out.get('c2').record.talks;
+    assert.equal(talk.state, 'confirmed');
+    assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
   });
 
 test('the actions of a call are not read from the stable text', () => {

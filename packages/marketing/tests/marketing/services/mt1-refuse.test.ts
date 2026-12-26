@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ACTIONS, CLIENT, actAs, ask, callIdeas, meetingOf, meetingRig, tasksOf,
-  walk, type Rig,
+  walk, confirmDecisions, type Rig,
 } from "./mt1-kit";
 import { runFor } from "./m2a-kit";
 
@@ -13,7 +13,7 @@ const call = async (r: Rig, agent: string, o: Record<string, unknown>) => {
 };
 const closeIn = (id: string, o: Record<string, unknown> = {}) => ({
   client: CLIENT, meeting: id, decisions: ["Done"], actions: [],
-  dissent: [], ...o });
+  ...o });
 
 describe("meeting_call refuses", () => {
   it("another client", async () => {
@@ -154,15 +154,14 @@ describe("meeting_close refuses", () => {
       const past = ask(await w({ actions: [{ owner: "copywriter",
         what: "Call", due: "2020-01-01" }] }));
       expect(past.message).toMatch(/before today/);
-      const away = ask(await w({ dissent: [{ attendee: "seo-specialist",
-        why: "No" }] }));
-      expect(away.message).toMatch(/did not attend/);
       expect((await meetingOf(r, id)).state).toBe("open");
       expect(await tasksOf(r, "meeting-action")).toHaveLength(0);
       // eleven decisions: the old ceiling of ten is gone (rule 4za)
       const ok = ask(await w({ actions: ACTIONS,
         decisions: Array(11).fill("d") }));
       expect(ok.ok, ok.message).toBe(true);
+      expect((await meetingOf(r, id)).state).toBe("open");
+      await confirmDecisions(r, id);
       expect((await meetingOf(r, id)).state).toBe("closed");
       const acts = await tasksOf(r, "meeting-action");
       expect(acts).toHaveLength(ACTIONS.length);

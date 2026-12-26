@@ -130,13 +130,14 @@ describe("content briefs (S11)", () => {
 });
 
 const ports = (): SearchPorts => ({
+  seen: async (_o: unknown, work: string) =>
+    ({ brief: "b", client: "c", work }),
   audit: async (step) => (step === "audit-onpage" ? findings : []),
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),
   store: async () => undefined,
 });
-const rules = { seat: "performance-lead", escalateTo: "managing-director",
-  maxReturns: 2 };
+const rules = { seat: "performance-lead" };
 const paid = (brief = BRIEF): SearchOrder => {
   const o = newOrder("S-9", "c9", SITE, false, brief, ["en", "ar"]);
   clientStep(o, "brief"); clientStep(o, "readback", "typed yes");

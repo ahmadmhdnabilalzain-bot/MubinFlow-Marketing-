@@ -6,7 +6,7 @@ import path from "node:path";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   runnerAdjustAgent, runnerConceptAgent, runnerIntakeSeats,
-  runnerSceneAgent, runnerIntakeLooker,
+  runnerSceneAgent, runnerScopeAgent, runnerIntakeLooker,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
@@ -53,6 +53,7 @@ export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
   const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
     ?? "website";
   return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
+    work: 'client-brief',
     model: modelOfAgent(role), system, task }));
 };
 
@@ -71,6 +72,15 @@ export function runnerSceneAgentOf(
   return runnerSceneAgent({ root, session: chatSession(
     doorSession(sdkSession(), { estimateUsd: 0.12,
       actions: SCENE })),
+    limits: CHAT_LIMITS });
+}
+
+/** The account manager as the judge of the five services' scope. */
+export function runnerScopeJudgeOf(
+  root = path.resolve(process.cwd(), "..", "..")) {
+  return runnerScopeAgent({ root, session: chatSession(
+    doorSession(sdkSession(), { estimateUsd: 0.12,
+      actions: ACTIONS })),
     limits: CHAT_LIMITS });
 }
 

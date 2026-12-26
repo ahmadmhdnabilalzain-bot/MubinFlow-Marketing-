@@ -155,17 +155,15 @@ Expected: Display is moving into Demand Gen. The tool ports up to 42 days of
 File: library/l2/display-and-remarketing.md The Display change
 
 ### Q18
-What is the budget-to-bid ratio guidance for app install campaigns with target
-CPI?
-
-Expected: At least 50 times the bid for target CPI and pre-registration, and at
-  least 10 times for target CPA.
-
-File: library/l2/app-campaigns.md Bids and budget
+Can a regional inventory source add a product that is missing?
+Expected: No; it overrides price or stock for chosen regions and adds no
+  products.
+File: library/l2/merchant-center-feed.md Sources
 
 ### Q19
-How many installs must an app have to run an engagement app campaign?
+How is VAT shown in a UAE product feed's price?
 
-Expected: At least 50,000.
+Expected: Included; send AED with VAT in, or the feed is disapproved for a
+  mismatch.
 
-File: library/l2/app-campaigns.md Types
+File: library/l2/merchant-center-feed.md Required data

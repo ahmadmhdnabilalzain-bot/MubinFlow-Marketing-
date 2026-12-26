@@ -12,8 +12,7 @@ import { MarketingBrandKept, marketingDesignBrandProblems }
   from "./marketing-brand-source";
 
 /** Who checks a page design before the creative director approves. */
-export const MARKETING_DESIGN_REVIEWERS = ["quality-reviewer",
-  "cro-specialist"] as const;
+export const MARKETING_DESIGN_REVIEWERS = ["quality-reviewer"] as const;
 
 /** One page, designed around the approved pictures (LEDGER 4kp). */
 const Page = z.strictObject({

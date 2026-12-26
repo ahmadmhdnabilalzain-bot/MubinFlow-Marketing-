@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { openGate } from "./lib/pre-make.mjs";
 import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
+import { ruled } from './lib/had-testkit.mjs';
 
 const KINDS = ["picture", "3d", "film", "sound", "voice"];
 const media = (kind) => job({ kind, madeBy: "gateway",
@@ -21,6 +22,11 @@ function seat(bad, log = []) {
   let seen = 0;
   return fakeModel({
     review: (c) => verdict(c, isJudge(c) && seen++ < bad ? [FAULT] : []),
+    // the judge reads each later make, and its manager stops what stays bad
+    confirm: () => JSON.stringify(seen++ < bad
+      ? { settled: false, words: FAULT.what }
+      : { settled: true, words: "Mended." }),
+    rule: () => ruled('Not used.', false),
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }) }, log);
 }

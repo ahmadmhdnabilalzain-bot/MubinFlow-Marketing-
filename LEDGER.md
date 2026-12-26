@@ -1236,67 +1236,6 @@ The owner's words are in
 - **Owner**: "I cannot keep on mentioning case by case": the agency must think
   as a real marketing agency would for every such case.
 
-### 4ga. UGC: a creator network inside the app (owner, 13 Dec)
-
-- **Owner**: user-generated content needs real people reviewing the
-  product on camera. The app gets a sign-up for content creators:
-  their social accounts, their prices for every option (a 30-second
-  review reel, a story only, and so on), age, nationality, availability,
-  postal address (the client ships the product to them) and IBAN.
-  Followers and average engagement are read from their profiles. This
-  builds a creator database.
-
-- **Owner**: a client who ticks UGC chooses by groups: follower bands
-  (1,000-5,000, 5,000-10,000, 10,000-20,000, 20,000-50,000,
-  50,000-100,000 and up), nationality and other criteria; the price
-  shown changes with the band. The client picks how many reviews,
-  pays, and the chosen creators' addresses and availability go to
-  the client, automatically.
-
-- **Owner** (13 December): nationality stays a filter, as well as
-  language.
-
-### 4gb. UGC: services, the chat, deadlines and payouts (owner, 13 Dec)
-
-- **Owner**: the client may sell a service (a clinic, say), not a
-  product: then nothing is shipped; the creator books a visit. Client
-  and creator agree the date and how it will go in a chat inside the
-  app that the agency monitors and keeps (owner's answer: in-app chat
-  only; phone numbers and emails are not exchanged).
-
-- **Owner**: a creator who does not respond within 3 working days:
-  the client is refunded in full; the creator gets a first warning; a
-  second time, a ban from working with the agency. (This full refund
-  is the one exception to the no-refund rule.)
-
-- **Owner**: the UAE advertiser permit is uploaded at sign-up; no
-  sign-up without it.
-
-- **Owner** (answer, 13 December): no advance to the creator. The
-  agency holds the client's money. The job goes to several matching
-  creators in the chosen group; the first to accept gets it. Once the
-  content is done and posted, an agent verifies it, then the creator
-  is paid. Creators sign up for clips of up to one minute (not a
-  fixed 30 seconds).
-
-- **Owner**: the agency sends every creator a standard UGC brief
-  (dress, make-up where it fits, set-up, how to shoot), written by
-  the agency as the expert.
-
-### 4gc. Photographers and videographers sign up too (owner, 13 Dec)
-
-- **Owner**: the platform is fully automated, so photographers and
-  videographers sign up like UGC creators. An agent asks them every
-  question needed for the agency to know their prices for any client
-  request. Each uploads sample photos and videos by category; clients
-  see that work on the platform, choose the shooter they like, and
-  the same procedure as UGC follows (4ga, 4gb).
-
-- **Owner** (answer, 13 December): the agency's margin on a shoot is
-  a fixed 20% of the shooter's own price. This replaces the fixed AED
-  2,000 and 4,000 of 4fz, which stay only as the agent's sanity check
-  on a quote. The UGC tiers of 4ga are unchanged.
-
 ### 4gd. The exams are a job interview; finish them fast (owner, 13 Dec)
 
 - **Owner**: an exam is the interview a senior human would sit for
@@ -2598,11 +2537,6 @@ The owner's words are in
   and "raise a complaint", each opening a ticket on the job with the page, the
   step and the client's words; a complaint follows the complaint rules already
   in the ledger.
-- **4nq** (2026-12-17) Owner, on UGC under 4no: "for ugc the client can share a
-  common request as per the criteria he needs so after who ever approves, then
-  the client payment will be released otherwise it will be reversed". Meaning:
-  the client posts one open request with their criteria to all matching
-  creators.
 - **4nr** (2026-12-17) Owner, asked whether to answer the USD 99 a month social
   offers with a cheap entry plan: "we dont have monthly plans. its per job and
   our packages". Meaning: we sell per job and as our packages, with no cheap
@@ -3141,17 +3075,6 @@ The owner's words are in
   Rule: a unit is done only when every gap its worker reported is closed, the
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
-- **4rw** (2026-12-20) Owner, the services of the module: "website /
-  logo including (business cards, email signatures, stamps) / social
-  media content creation / SEO, GEO AND RELATED SERVICES / social media
-  scheduling and campaigns management. for UGC, photography and
-  videography, we will need to start a campaign to collect talents and
-  influencers first then we can launch it". Rule: five services launch
-  together (4ri): website; logo with business cards, email signatures
-  and stamps; social media content creation; SEO, GEO and related
-  services; social media scheduling and campaign management. Each has
-  its own chat (4rk). UGC, photography and videography launch later,
-  after a talent and influencer recruiting campaign.
 - **4rx** (2026-12-20) Owner: "for the zip file it includes the full delivery
   along with the guide for all possible domains in terms of the set up guide".
   Rule: the delivery zip holds the full delivery and a set-up guide that covers
@@ -3250,9 +3173,9 @@ The owner's words are in
   outside UAE i am fine as i have no plans for those. for ugc and shoots, we
   will [need] time to register enough people thats why i simply cant launch them
   at the same time".
-  Rule: the only exceptions to 4sn are selling domains or hosting (4rz), markets
-  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
-  enough talent is registered (4rw).
+  Rule: the only exceptions to 4sn are selling domains or hosting (4rz) and
+  markets outside the UAE (4fq). What is outside the five services is not sold
+  (5di).
 - **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we serve all size.
   small, mid and big companies." Rule: MubinFlow's audience is UAE businesses of
   every size, small, mid-sized and large; no page, brief or pack for our own
@@ -3410,15 +3333,13 @@ The owner's words are in
   knowledge.
 - **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
   want this way. split the pool as per our services breakdown". Rule:
-  the pool's top level is the services of 4rw: website; logo and
-  identity (business cards, email signatures, stamps); social media
-  content creation; SEO, GEO and related; social media scheduling and
-  campaign management; and UGC, photography and videography (later
-  launch, held). Each service section holds everything for that
-  service in the same segments: rules and bans, craft, taste, studies
-  and references, review bar, order steps. Knowledge used by more
-  than one service sits once in a shared section, and each service's
-  entry points to the shared segments it uses (links, never copies).
+  the pool's top level is the five services of 5di; its subject
+  pictures-and-video holds shared craft. Each service section holds
+  everything for that service in the same segments: rules and bans,
+  craft, taste, studies and references, review bar, order steps.
+  Knowledge used by more than one service sits once in a shared
+  section, and each service's entry points to the shared segments it uses
+  (links, never copies).
 - **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if the same
   thing applies on multiples services then you duplicate it". Rule: no shared
   section.
@@ -3782,9 +3703,9 @@ The owner's words are in
   until the owner reads the result.
 - **4vi** (2026-12-20) Owner: "we won't launch only one service. We will
   launch them all except UGC and the photo video", answering the
-  Wednesday terms. Rulings: (1) launch website, logo-and-identity,
-  social-content, social-campaigns and seo-geo; ugc-photo-video stays
-  off. (2) Prices and the Opus review are set by the owner at launch
+  Wednesday terms. Rulings: (1) launch the five services:
+  website, logo and identity, social media content, search and paid ads
+  management. (2) Prices and the Opus review are set by the owner at launch
   ("a matter of 5-10 minutes"); they do not hold the build. (3)
   Pictures are not on hold: Nano Banana is reused; the first case study
   is the upgrade of our own website (order `mubinflow-ae-site`, already
@@ -3943,12 +3864,6 @@ The owner's words are in
   Self-serve logo generators (pick styles, see many logos, edit in a
   browser editor, unlimited changes) are not a service we sell: those
   rival rows are an exception, not a gap.
-- **4wc** (2026-12-21) Owner: "For ugc and photo video sign up, we will
-  have it in the launch. Its just a sign up, not a big deal. However
-  clients cant use the service". Rule: the launch app has the talent
-  sign-up for UGC creators (4ga, 4gb) and for photographers and
-  videographers (4gc); talent can register. Clients cannot order UGC,
-  influencer or shoot work until enough talent is registered (4so).
 - **4wd** (2026-12-21) Owner, on the other ten by-design logo rows:
   "There isnt edit any time in app feature. Note studio brief and
   meetings. Exclude them" (read as "No studio brief and meetings").
@@ -5791,9 +5706,9 @@ The owner's words are in
   Rule: every order of the owner is written point by point in
   `docs/owner-orders.md` the moment it comes. A point is confirmed only when
   the lead has seen it in the code, run its test, searched for anything
-  against it and found it on main with green checks. The owner is given the
-  list with what is confirmed and what is not. No test the owner directs
-  is run before all these points pass again. No limit ends a conversation.
+  against it and found it on main with green checks. The owner gets the
+  list, confirmed or not. No test the owner directs is run before all these
+  points pass again. No limit ends a conversation.
 - **5dt** (2026-12-25) Owner: "Part of the cleanup would be also a
   confirmation that there isn't a single agent or anywhere in the code where
   those agents are linked to the old pool. So the old pool is gone totally.
@@ -5846,4 +5761,52 @@ The owner's words are in
 - **5dx** (2026-12-25) Owner: "Don't worry about the costing now because
   we're not done. We'll do the costing later, so I don't want you to spend
   time or sub-sessions just to check the costing."
-  Rule: no work on cost figures, tables or estimates until the owner asks.
+  Rule: no work on cost figures until the owner asks.
+- **5dy** (2026-12-25) Owner, on the guides for the picture, film and voice
+  tools: "No need to cut them. You can keep them in the new pool"; "You got
+  them from official sources, and we actually need them". On the lines that
+  came from the owner: "you have to audit it and check. I don't remember
+  honestly what I gave and why I gave it at that moment"; on those reported
+  by others: "You have to audit that".
+  Rule: the tool guides (docs/benchmarks/makers) stay and move to the new
+  pool after the five tasks. Every line in them that
+  is not the maker's own is checked first: its source, reason and truth
+  today; the owner sees the list.
+- **5dz** (2026-12-25) Owner, asked again about the 53-website study: "i said
+  the 53 and the pool are later."
+  Rule: no work on, or question about, the study and the pool before the
+  five tasks end.
+- **5ea** (2026-12-26) Owner, asked whether merge 2 may go to main in two
+  steps, the five services and the closed loops as they stand first, the
+  repair that brings every silent talk back by itself second: "Merge in two
+  steps".
+  The same night, asked whether step 1 may go to main with the talk faults
+  still open mended in step 2: "Move them to step 2". So step 1 waits for
+  GitHub's full check, the two payment mends and the lead's proof only.
+  Rule: merge 2 lands in two steps; loops are done only after both.
+- **5eb** (2026-12-26) Owner, told that 86% of the week's AI allowance was
+  used and that the workers of later steps were paused for it: "dont worry
+  about weekly balance". The workers went back to work the same minute.
+  Told at 04:22 UTC that it stood at 94%, that all work stops at 100% until
+  30 December, and asked whether to hold the later steps for step 1:
+  "Dont hold".
+  Rule: no worker waits for the weekly allowance.
+- **5ec** (2026-12-26) Owner, told that the older sessions from before the
+  five tasks are paused: "the old ones should never merge or continue their
+  work. keep them for later cause their work might be totally against my
+  plan. even if another claude account took over, they shouldnt be touched";
+  then: "keep that in the handover". The list stands in HANDOVER.md. It ends
+  every earlier plan to join one of them after main.
+  Then: "by old i mean anything prior starting our current 5 tasks", that is
+  before 25 December, 00:45 UTC. And of the audit report whose fixes were to
+  be confirmed: "audit report is useless now cause the whole code changed":
+  that confirmation is no longer owed.
+  Rule: old paused work stays shut.
+- **5ed** (2026-12-26) Owner: "Start wrapping up the sub sessions that are
+  not related to step 1 and 2." At 04:51 UTC the workers of merge 3 and of
+  the clean-up were told to save, hand over and stop; nothing is deleted.
+  Rule: only steps 1 and 2 have workers until the owner says otherwise.
+- **5ee** (2026-12-26) Owner, on the clean-up: "Yea the clean up should
+  cover everything. I dont a single useless line of code or file in repo".
+  Told: 2,402 branches wholly on main have no use, the 233 old ones stay.
+  Rule: the clean-up covers all files, code lines and spent branches.

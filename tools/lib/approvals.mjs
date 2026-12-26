@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { REFUSED_BY } from './released-by.mjs';
+import { MARKETING_TALK_ROUNDS as ROUNDS }
+  from '../../packages/contract/src/marketing-rounds.ts';
 
 export const PERSON_WORDS = [...REFUSED_BY, 'human', 'client', 'founder'];
 
@@ -40,10 +42,10 @@ export function chainOf(matrix, seat) {
 }
 
 /** Who decides an artefact after `returns` returns: its seat, then the
- * seat above after each `maxReturns` more (the final seat stays). */
+ * seat above after each `ROUNDS` more (the final seat stays). */
 export function deciderOf(matrix, artifact, returns) {
   const chain = chainOf(matrix, seatFor(matrix, artifact));
-  const step = Math.floor(returns / matrix.maxReturns);
+  const step = Math.floor(returns / ROUNDS);
   return chain[Math.min(step, chain.length - 1)];
 }
 
@@ -122,8 +124,9 @@ export function checkApprovals(matrix, arts, org) {
   const signOff = new Map(arts.map((a) => [a.id, a.signOff]));
   const out = [];
   for (const k of ['maxReturns', 'maxConsults']) {
-    if (!Number.isInteger(matrix[k]) || matrix[k] < 1) {
-      out.push(`approvals: ${k} is not a whole number from 1`);
+    if (k in matrix) {
+      out.push(`approvals: ${k}: no cap or second number of rounds here `
+        + '(LEDGER 5dg)');
     }
   }
   for (const [id, m] of Object.entries(matrix.matters ?? {})) {

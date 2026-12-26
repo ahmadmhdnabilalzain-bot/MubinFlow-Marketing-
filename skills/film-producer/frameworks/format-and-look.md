@@ -12,7 +12,7 @@ marked [judgment].
 
 ## The decision, in order
 
-1. Destination: cinema, television, a feed, a screen on a wall.
+1. Destination: a feed or a website page.
 2. Aspect ratio, from the destination.
 3. Frame rate and shutter, from the motion you want.
 4. Resolution and codec, from the finish and the master.
@@ -30,16 +30,11 @@ angle, resolution, colour space, grade, and the delivery crops.
   most screen on a phone feed. [S-p1-17]
 - 9:16 (0.5625:1): Reels, Stories, TikTok and Shorts; 1080 x 1920.
   [S-p1-17]
-- 16:9 (1.78:1): television, YouTube, web; 1920 x 1080 or 3840 x
+- 16:9 (1.78:1): YouTube, web; 1920 x 1080 or 3840 x
   2160. [S-p1-13] Our films are 1920 wide at most (5ay); the larger
   sizes here and in the two containers below are reference only.
-- 1.85:1 (cinema "flat"): comedy, drama, most cinema features; 3996 x
-  2160 in a DCI 4K container. [S-p1-14]
-- 2.39:1 (cinema "scope"): epic scale, landscape, a cinematic trailer;
-  4096 x 1716 in a DCI 4K container. [S-p1-14]
-- 2.76:1 (Ultra Panavision 70): the widest; a reserved event look.
-- 1.43:1 (IMAX 15/70) and IMAX digital 1.90:1: the tall IMAX frame;
-  scenes shot for it are marked in the plan. [S-p1-15]
+- 2.39:1 ("scope"): epic scale, landscape, a cinematic social film;
+  delivered 1920 wide. [S-p1-14]
 
 Choose the ratio from the content: a horizon, a convoy or a row of
 people wants 2.39:1; a face or a tall subject wants 1.85:1 or 4:5;
@@ -126,14 +121,12 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
 - Grain: fine grain gives warmth and hides model smoothness; apply
   it at the end to every shot, including inserts, so the film matches.
 - The same look across generated shots: put the look words in every
-  prompt and fix the rest in the grade (see `film-lessons.md`).
+  prompt and fix the rest in the grade.
 - Skin: protect it in the grade; the UAE audience spans very fair to
   very deep skin; keep it natural and avoid orange casts. [judgment]
 
-## Shutter and flicker, computed 2026-12-14
+## Shutter, computed 2026-12-14
 
-Pulse-period rule and PWM fixtures: [flicker-and-tlci.md](flicker-and-tlci.md);
-camera ceilings: [camera-specs-and-flicker.md](camera-specs-and-flicker.md).
 Frame-rate and timebase sums:
 [frame-rate-arithmetic.md](frame-rate-arithmetic.md).
 
@@ -156,7 +149,7 @@ check; the arithmetic only tells you where to look. [judgment]
 
 ## Choosing
 
-- **2.39:1 at 24 fps, 172.8 degrees** fits a cinema trailer or a
+- **2.39:1 at 24 fps, 172.8 degrees** fits a cinematic film or a
   landscape and luxury hero shot under controlled light. It does not
   fit a vertical-first campaign or a bright LED-wall scene.
 - **16:9 at 24 or 30 fps** fits a YouTube master (24 cinematic, 30 to 60

@@ -1,0 +1,24 @@
+// The one number of rounds between two agents (LEDGER 5dg): after this
+// many without agreement the manager above rules, and a signer's returns
+// go up a seat. No imports: the tools' plain node reads this file.
+
+/** After this many answers not confirmed, the talk goes up; after this
+ * many rulings refused, it holds. */
+export const MARKETING_TALK_ROUNDS = 3;
+
+/** A seat that says nothing is asked this often in all, then held. */
+export const MARKETING_TALK_ASKS = 3;
+
+/** A ruler that does not say whether the work stands is asked this often
+ * in all, then the talk waits for a person. */
+export const MARKETING_TALK_RULING_ASKS = 2;
+
+/** No seat is asked to be short (5dp). The same words as in tools/. */
+export const MARKETING_SAY_FULL =
+  "Give everything the other needs to do the work: each point, in full.";
+export const MARKETING_SAY_RULING = "Reply with one JSON object only: "
+  + '{"confirmed": true or false, "words": "what you now do, or your '
+  + 'question about the ruling"}. The ruling stands; you do not refuse '
+  + 'it. "confirmed": false means it is not clear to you yet: put your '
+  + 'question in "words", and the manager answers it. '
+  + MARKETING_SAY_FULL;

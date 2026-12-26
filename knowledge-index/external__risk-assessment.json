@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"4a2b95a5b3",
+   "hash":"h4a2b95a5b3",
    "tags":[
    "file","nothing","published","anthropics","every","https",
    "knowledge-work-plugins","licence"
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "SKILL.md",
-   "hash":"af09a37328",
+   "hash":"haf09a37328",
    "tags":[
    "risks","medium","high","impact","likelihood","mitigations",
    "assessment","operational"

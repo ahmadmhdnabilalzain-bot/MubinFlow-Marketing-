@@ -67,9 +67,8 @@ That arithmetic does not close: 25 x 900 = AED 22,500, which is
 - **Content and SEO (AED 2,000 in the draft):** not media, so not
   counted in the AED 12,000; accept as a slow-return line, with no
   qualified leads counted before month 3.
-- **CRM email (AED 1,000):** not a service we sell. Take it out of our
-  plan; it is the client's own send, with consent confirmed first
-  (compliance pack).
+- **CRM email (AED 1,000):** we do not sell it. Take it out of our plan; it is
+  the client's own send, with consent confirmed first (compliance pack).
 
 ## Risks
 

@@ -100,7 +100,8 @@ function seat(score: { ours: number; ref: number }, calls: string[]) {
           originality: n, copy: n, icons: n, texture: n, forms: n,
           arabic: n };
       });
-      return { text: JSON.stringify(out), costUsd: 0.1, model: "claude-t" };
+      return { text: JSON.stringify({ ...out,
+        words: "B is flatter." }), costUsd: 0.1, model: "claude-t" };
     } };
 }
 

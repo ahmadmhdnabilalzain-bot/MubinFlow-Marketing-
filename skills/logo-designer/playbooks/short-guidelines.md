@@ -81,8 +81,8 @@ Half a day.
 
 ## What the vendors add, read 14 Dec 2026
 
-- State the platform numbers the client will meet: Android's mask, the
-  Apple layout sizes and the favicon set [S15206][S3].
+- State the platform numbers the client will meet: the favicon set and
+  the social avatar crop [S3].
 - State the clear space as a multiple of a measure on the mark, as
   Material states its padding and live area [S15200].
 - Say which fonts are used, with their licence lines [S8314].

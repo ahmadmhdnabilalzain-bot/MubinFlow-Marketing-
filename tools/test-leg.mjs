@@ -32,7 +32,7 @@ if (process.argv[1]
     const { code, changed } = await checked('node',
       ['--import', 'tsx', '--test', ...files]);
     for (const f of changed) {
-      console.error(`a tools test left a tracked file changed: ${f}`);
+      console.error(`a test left a file changed: ${f}`);
     }
     process.exitCode = code;
   }

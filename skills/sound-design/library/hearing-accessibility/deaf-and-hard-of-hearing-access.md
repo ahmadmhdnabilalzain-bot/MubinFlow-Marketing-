@@ -80,7 +80,5 @@ check can see.
   they cost an extra pass.
 - A clear-speech mix fits: a service or public-information film; it does
   not fit a trailer, where impact is the point.
-- A signed version fits: a public notice or a service film for a Deaf
-  audience; it is a separate shoot, which we do not sell (advice only).
 - A transcript fits: long talks and audio; it does not replace captions
   [S7443].

@@ -48,10 +48,10 @@ test('4rd: approve files the seat\'s decision on the order', async () => {
   assert.equal(d.order.approvals.at(-1).decidedBy, 'account-manager');
 });
 
-test('4rd: a send-back stops the run; two returns send it up', async () => {
+test('4rd: a send-back stops the run; three returns send it up', async () => {
   const d = mem({ signed: [], records: [], approvals: [] });
   const back = async () => ({ verdict: 'return', reasons: ['too long'] });
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 3; i++) {
     const r = await quiet(() => approveCommand('o.json', 'support-entry',
       { about: 'Entry 7.' }, { ...d, ask: back }));
     assert.match(r.out, /RETURNED support-entry by account-manager/);
@@ -107,9 +107,11 @@ test('4rd: no flow file writes a sign-off record or a person seat', () => {
     // the owner's typed approval of the finished site (4yx)
     'tools/lib/site-approval.mjs',
     'tools/lib/site-doc-file.mjs',
-    'tools/lib/visual-flow-make.mjs']);
+    'tools/lib/visual-flow-make.mjs',
+    'tools/lib/visual-flow-records.mjs']);
   for (const f of ['tools/lib/step-loop.mjs', 'tools/lib/make-util.mjs',
-    'tools/lib/visual-flow-make.mjs']) {
+    'tools/lib/visual-flow-make.mjs', 'tools/lib/visual-flow-records.mjs',
+    'tools/lib/visual-flow-filing.mjs']) {
     const t = fs.readFileSync(path.join(root, f), 'utf8');
     assert.doesNotMatch(t, /a person decides|signer-lead|'owner'\]\[/, f);
   }
@@ -123,7 +125,7 @@ test('4rd: the live run files every matter, a send-back, an escalation',
     for (const m of Object.keys(matrix.matters)) {
       assert.match(out, new RegExp(`== ${m}: `), m);
     }
-    assert.match(out, /FILED return copy-deliverable/);
+    assert.match(out, /FILED return website-copy/);
     assert.match(out, /FILED escalation website-design by creative-director/);
     assert.match(out, /SIGNED-OFF website-design by managing-director/);
     assert.match(out, /decided by a person: 0/);

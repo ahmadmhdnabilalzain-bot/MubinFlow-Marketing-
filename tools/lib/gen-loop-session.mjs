@@ -51,7 +51,19 @@ async function review(o, c, ctx, cost) {
   const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
   const a = await withUsage({ ...ctx, step: `${ctx.step}-review` }, () =>
     ask({ model: c.model, system: c.system, task: c.task,
-      step: "review", carried: c.carried }));
+      step: "review", carried: c.carried,
+      channel: c.channel }));
+  cost.usd += a.costUsd ?? 0;
+  return { text: a.text, model: a.model ?? c.model };
+}
+
+/** A step of the review talk (confirm, rule, have): one plain call. */
+async function talk(o, c, ctx, cost) {
+  const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
+  const a = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` }, () =>
+    ask({ model: c.model, system: c.system, task: c.task,
+      step: c.step, carried: c.carried,
+      channel: c.channel, work: c.work }));
   cost.usd += a.costUsd ?? 0;
   return { text: a.text, model: a.model ?? c.model };
 }
@@ -61,6 +73,9 @@ async function review(o, c, ctx, cost) {
 function port(inner, r, o, ctx, st) {
   return async (c) => {
     if (c.step === "review") return review(o, c, ctx, st.cost);
+    if (c.step !== "draft" && c.step !== "adjust") {
+      return talk(o, c, ctx, st.cost);
+    }
     const adj = c.step === "adjust";
     const t = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` },
       () => recorded(inner, r, adj ? c.task + NOTE : c.task, c.model,
@@ -121,7 +136,10 @@ async function runLoop(inner, r, o) {
   let made;
   try {
     made = await generate(job, { config: cfg, pool: o.pool
-      && ((j) => o.pool(j)), model: port(inner, r, o, ctx, st) });
+      && ((j) => o.pool(j)), model: port(inner, r, o, ctx, st),
+    // the held tool calls of the draft and adjust runs, filed with a talk
+    keep: () => ({ final: st.final, end: st.end }),
+    restore: (x) => Object.assign(st, x) });
   } catch (e) { return failed(r, String(e?.message ?? e), st.cost); }
   if (made.record.status === "review-held") {
     return failed(r, "review held (4ts): the draft is not filed",

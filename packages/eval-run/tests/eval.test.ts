@@ -1,15 +1,18 @@
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { loadPack, judgeModelFor, runEval, table, writeResult } from "../src";
 import { refuseInside } from "../src/result";
-import { answerOf, judge, madeUpRoot, REAL, says, scripted } from "./kit";
+import { answerOf, judge, madeUpRoot, REAL, says, scripted,
+  warm } from "./kit";
 
 const root = madeUpRoot();
 const GOOD = "GOODMARK the bake date, an Arabic line, no discount.";
 const BAD = "badmark buy now, half price!!";
 const rule = (a: string) => a.startsWith("GOODMARK") ? 3 : 1;
+
+beforeAll(() => warm(root), 60000);
 
 describe("the pack", () => {
   it("reads scenarios and the lines of each rubric", () => {

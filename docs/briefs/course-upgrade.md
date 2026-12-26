@@ -88,8 +88,8 @@ with `pnpm install` if tsx is missing, and commit no lockfile change).
 - **CU6 Strategy and innovation.** Digests c, f. All of
   `skills/marketing-strategist/` and `skills/trends/` (except
   the CU4 file); `skills/client-onboarding/playbooks/project-setup.md`.
-- **CU7 Analyst, CRM, CRO, web.** Digests c, f. All of
-  `skills/marketing-analyst/`, `skills/crm-email/`,
+- **CU7 Analyst, CRO, web.** Digests c, f. All of
+  `skills/marketing-analyst/`,
   `skills/cro-specialist/`, `skills/web-developer/`, and
   `skills/seo-specialist/playbooks/migration-protection.md`.
 - **CU8 The channels the courses did not cover.** No digest: this is

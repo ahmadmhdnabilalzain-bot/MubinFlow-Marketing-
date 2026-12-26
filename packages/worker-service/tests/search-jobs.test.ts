@@ -1,3 +1,4 @@
+import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import { mkdtempSync, readdirSync } from "node:fs";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -17,8 +18,7 @@ import type { SearchOrder } from "../src/search-order";
 import {
   folderStore, folderZip, gateApprover, searchRules,
 } from "../src/search-adapters";
-import type { ChangeSet, FindingIn } from "../src/search-set";
-import { changeSetOf } from "../src/search-set";
+import type { FindingIn } from "../src/search-set";
 import { fixture } from "../../site-audit/tests/site";
 import { siteAuditPort } from "../src/search-adapters";
 
@@ -33,6 +33,8 @@ function rig(over: Partial<SearchJobPorts> = {}) {
   const records = sending(memoryRecords());
   const notified: unknown[] = [];
   const ports: SearchJobPorts = { rules,
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage"
       ? [fx("title-missing", "high")] : []),
     approve: gateApprover(), store: async () => undefined, ...over };
@@ -40,7 +42,8 @@ function rig(over: Partial<SearchJobPorts> = {}) {
     ports: { searchOrders: ports } as unknown as JobPorts,
     host: { run: {}, ports: { notify: { put: async (_c: string,
       n: unknown) => { notified.push(n); return { ok: true }; } },
-    store: { get: async () => ({ ok: false }) } } } } as never;
+    store: { get: async () => ({ ok: false }),
+      list: async () => ({ ok: true, records: [] }) } } } } as never;
   const row = JOBS.find((j) => j.id === "search-order")!;
   return { records, e, row, notified, ports,
     tick: (at = "2026-12-20T08:00:00Z") =>
@@ -157,28 +160,46 @@ describe("the search order job", () => {
     expect(o.stuck).toMatch(/audit-technical/);
     expect(await r.tick()).toEqual([]);
   });
-  it("the revise port writes the set again from the seat's notes",
-    async () => {
-      const notes: string[][] = [];
-      let n = 0;
-      const r = rig({
-        approve: async (set, seat) => ({ seat, at: "", notes: ["add geo"],
-          verdict: (n += 1) === 1 ? "returned" : "approved" }),
-        revise: async (set: ChangeSet, nn: string[]) => {
-          notes.push(nn);
-          return changeSetOf(set.site, set.at, [fx("title-missing",
-            "high"), fx("ai-no-jsonld", "medium")], undefined, ["en", "ar"]);
-        } });
-      await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
-        ["en", "ar"]);
-      await r.tick(); await pay(r); await r.tick();
-      await approve(r); await r.tick();
-      const o = (await r.records.get<SearchOrder>("search-order",
-        "c1/S1"))!;
-      expect(notes).toEqual([["add geo"]]);
-      expect(o.set?.items.map((i) => i.id)).toContain("ai-no-jsonld");
-      expect(o.set?.approval?.verdict).toBe("approved");
-    });
+  it("a returned set is answered by the maker, and the seat's next "
+    + "verdict closes the talk", async () => {
+    const opens: string[] = [];
+    let n = 0;
+    const r = rig({
+      approve: async (_set, seat) => ({ seat, at: "", notes: ["drop it"],
+        verdict: (n += 1) === 1 ? "returned" : "approved" }),
+      answer: async (set, open) => {
+        opens.push(open);
+        return { words: "Taken out.", drop: [set.items.at(-1)!.id] };
+      } });
+    await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
+      ["en", "ar"]);
+    await r.tick(); await pay(r); await r.tick();
+    await approve(r); await r.tick();
+    const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
+    expect(opens).toEqual(["drop it"]);
+    expect(o.talks?.map((t) => t.state)).toEqual(["confirmed"]);
+    expect(o.set?.approval?.verdict).toBe("approved");
+  });
+});
+
+describe("a search talk that cannot move", () => {
+  it("is told to the account manager once over ten runs", async () => {
+    const r = rig({
+      approve: async (_set, seat) => ({ seat, at: "", notes: ["drop it"],
+        verdict: "returned" as const }),
+      answer: async () => ({ words: " ", drop: [] }) });
+    const store = marketingMemoryStore();
+    (r.e as unknown as { host: { ports: { store: unknown } } })
+      .host.ports.store = store;
+    await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
+      ["en", "ar"]);
+    await r.tick(); await pay(r); await r.tick();
+    await approve(r);
+    for (let i = 0; i < 10; i += 1) await r.tick();
+    const l = await store.list("c1", "alarm");
+    expect(l.ok && l.records.map((x) => [x.record.kind, x.record.owner]))
+      .toEqual([["talk-held", "account-manager"]]);
+  });
 });
 
 describe("the real adapters", () => {

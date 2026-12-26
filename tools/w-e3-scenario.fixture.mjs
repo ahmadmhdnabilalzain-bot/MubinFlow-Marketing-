@@ -5,12 +5,14 @@
 // order job and the scheduler share one record folder, as in service.
 // Nothing is sent: messages go to an outbox folder.
 //   node --import tsx tools/w-e3-scenario.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { openFileHost } from '../packages/host-file/src/index.ts';
 import {
-  marketingAskAdjustment, marketingDoneAdjustment, marketingOpenJob,
+  marketingAskAdjustment, marketingAdjustmentMade,
+  marketingAdjustmentReviewed, marketingOpenJob,
 } from '../packages/marketing/src/marketing/index.ts';
 import { runScheduler } from '../packages/site-deploy/src/index.ts';
 import { orderJobs } from
@@ -58,8 +60,11 @@ const c3 = 'rounds-no-approval';
 for (let r = 1; r <= 2; r++) {
   const a = await marketingAskAdjustment(env, sys, { client: c3,
     jobNumber: jobs[c3], request: `change ${r}` });
-  await marketingDoneAdjustment(env, sys, { client: c3, jobNumber: jobs[c3],
-    round: a.round }, 'done');
+  await marketingAdjustmentMade(env, { client: c3, job: jobs[c3],
+  round: a.round }, { kind: 'agent', id: 'web-developer' }, 'done');
+await marketingAdjustmentReviewed(env, { client: c3, job: jobs[c3],
+  round: a.round }, { kind: 'agent', id: 'quality-reviewer' },
+  'approved', 'done');
   skew += DAY;
 }
 const records = fileRecords(path.join(tmp, 'service'));

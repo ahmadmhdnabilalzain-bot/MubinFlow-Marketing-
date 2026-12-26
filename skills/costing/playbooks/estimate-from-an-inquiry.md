@@ -1,8 +1,8 @@
 # Playbook: estimate from an inquiry
 
 ## Trigger
-A client of a standalone service (website, logo, company profile and
-kit) has sent an inquiry and nothing is paid. The sheet is the cost
+A client of one service (website, logo) has sent an inquiry and nothing is paid.
+The sheet is the cost
 behind a price that is held until the route's cost is measured (4ro);
 the client will pay in full before any work starts (LEDGER 4dw).
 
@@ -64,7 +64,7 @@ a stale rate; an estimate changed after the client has seen it.
 About thirty minutes for a new inquiry, ten for a new order.
 
 ## Choosing
-- Fits: a standalone service paid in full before work starts, with
+- Fits: one service paid in full before work starts, with
   every scope variable known. Does not fit: a package per period
   ([estimate a package](estimate-a-package.md)) or a client who has
   not given counts (ask; do not price).

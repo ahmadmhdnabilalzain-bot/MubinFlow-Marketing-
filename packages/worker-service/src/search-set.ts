@@ -1,4 +1,4 @@
-// The change set of the search and AI-visibility order (LEDGER 4rw):
+// The change set of the search and AI-visibility order (LEDGER 5di):
 // what the audit found, written as changes for the client's site in
 // English and Arabic, ranked by impact, in four sections. The words are
 // the client store's group `search` (LEDGER 4me): its Arabic is shown
@@ -6,7 +6,8 @@
 // stands in its place. Pure: it fetches and writes nothing.
 import {
   marketingClientArabicLines, marketingClientArabicShown,
-  marketingClientLine, marketingClientLineHeld, type MarketingLang,
+  marketingClientLine, marketingClientLineHeld,
+  marketingClientShownLines, type MarketingLang,
 } from "@payroll/contract";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import held from "../../../org/client-arabic/held.json";
@@ -28,6 +29,8 @@ export type ChangeItem = { id: string; section: Section; level: Level;
   evidence: { url: string; element?: string; value?: string }[] };
 
 export type Approval = { seat: string; verdict: "approved" | "returned";
+  /** Given by a coded gate, not by the seat: it closes no talk. */
+  coded?: boolean;
   at: string; notes: string[] };
 
 /** A page the client's site lacks and should have written (SEO-L2):
@@ -69,8 +72,8 @@ const wordsId = (id: string) => id;
 const line = (id: string, vars = {}): Words =>
   marketingClientLine(`search.${id}`, vars);
 
-const hasLine = (id: string) =>
-  store().some((l) => l.id === `client.search.${id}`);
+const hasLine = (id: string) => marketingClientShownLines("search")
+  .some((l) => l.id === `client.search.${id}`);
 
 /** One line with its own names in each language: the Arabic is the
  * gated Arabic once the group passes, else the English (4me). */
@@ -142,7 +145,7 @@ const ARABIC = /[\u0600-\u06FF]/;
 
 /** Whether an order in Arabic only can be written whole today: both
  * groups passed the gate and none of the order's words is still held. */
-const HELD = /^(title|fix|themes|geo)\./;
+const HELD = /^(title|fix|themes|geo|pages)\./;
 export const arabicAloneReady = (): boolean =>
   marketingClientArabicShown("search")
   && marketingClientArabicShown("search-weekly")
@@ -190,9 +193,15 @@ export function setProblems(s: ChangeSet): string[] {
 function pageProblems(pages: PageToWrite[], langs: MarketingLang[]) {
   const out: string[] = [];
   const arabic = new Map(store().map((l) => [l.id, l.ar]));
+  const alone = langs.includes("ar") && !langs.includes("en");
   for (const p of pages) {
-    const lost = langs.includes("ar") ? p.needs.filter((n) => !ARABIC.test(
-      arabic.get(`client.search.${n}`) ?? "")) : [];
+    const held = p.needs.filter((n) =>
+      marketingClientLineHeld(`search.${n}`));
+    const lost = langs.includes("ar") ? p.needs.filter((n) =>
+      !held.includes(n) && !ARABIC.test(
+        arabic.get(`client.search.${n}`) ?? "")) : [];
+    if (alone && held.length > 0) out.push(`page ${p.id}: the Arabic of `
+      + `${held.join(", ")} is not yet written`);
     if (langs.includes("en")
       && (p.title.en.trim() === "" || p.fix.en.trim() === "")) {
       out.push(`page ${p.id}: English is empty`);

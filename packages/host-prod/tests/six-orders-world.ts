@@ -11,6 +11,7 @@ import { queuedMessages }
   from "../../worker-service/src/client-messages";
 import { adsFormStore } from "../src/ads-form";
 import { pgRecords } from "../src/kv";
+import { writeSearchForm } from "../src/search-form";
 import { writeSocialForm } from "../src/social-form";
 import { briefChat } from "../../../tests/journeys/website-wire";
 import { CLIENT } from "./kit";
@@ -68,6 +69,10 @@ const social = async (w: Paying) => {
 
 const search = async (w: Paying) => {
   const r = pgRecords(w.h.db, w.h.time.iso);
+  // the app's form page files this before the till (5dp)
+  expect(await writeSearchForm(r, CLIENT, w.order, { site:
+    "https://demo.example/", sector: "food", areas: ["dubai"],
+  goals: ["calls"], languages: ["en"] })).toMatchObject({ ok: true });
   await startSearchOrder(r, CLIENT, w.order, "https://demo.example/",
     false, undefined, ["en"]);
   await recordSearchStep(r, CLIENT, w.order, "brief");
@@ -79,6 +84,7 @@ const ads = async (w: Paying) => {
     .save(CLIENT, w.order, { platforms: [{ platform: "meta",
       adAccount: null }], goal: "enquiries", emirates: ["dubai"],
     languages: ["english"], monthlyAdBudgetAed: 3000, tier: null,
+    accounts: { "meta-page": "yes" },
     destination: { kind: "instant-form", pageId: "100200300",
       formId: "400500600", link: "https://demo.example/enquire" } });
   expect(saved).toMatchObject({ ok: true });

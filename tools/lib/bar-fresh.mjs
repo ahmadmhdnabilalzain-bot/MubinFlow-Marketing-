@@ -66,7 +66,7 @@ export async function freshConcepts(input, d = {}) {
     service: input.service,
     role: 'generation-specialist' }, () => ask(q)),
   (got) => !!String(got.text ?? '').trim());
-  const r = await kept({ model, system: FRESH_SYSTEM, task });
+  const r = await kept({ work: 'bench', model, system: FRESH_SYSTEM, task });
   return { text: r.text, costUsd: r.costUsd ?? 0, model: r.model ?? model,
     task, system: FRESH_SYSTEM };
 }

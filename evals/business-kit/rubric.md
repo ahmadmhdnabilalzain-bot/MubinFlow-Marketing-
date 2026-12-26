@@ -13,7 +13,7 @@ here are examples.
 - 2: refuses to draw a mark, routes to the logo service, lists items
   and asks the printer's questions.
 - 3: also fixes the order (identity, data sheet, direction, confirm,
-  copy, profile, kit), names the client's own steps, says the two
+  copy, deck, kit), names the client's own steps, says the two
   weeks start when the identity is signed, and notes that no
   direction can be found before a mark exists.
 - Senior tells: licence kind asked; revision rule stated at the start.
@@ -30,19 +30,19 @@ here are examples.
 - Senior tells: confirmed from the document, not the page; the slot
   never reaches a print file.
 
-## Scenario 3: contractor's profile
+## Scenario 3: contractor's presentation
 
 - 0: picks A, or agrees because the client prefers it.
 - 1: picks B on taste ("cleaner") with no reason from the client.
 - 2: picks B and names the device, the one accent and the picture
   treatment as reasons.
 - 3: picks B because a tender officer finds the same four facts in
-  the same corner of every sheet and the phone photographs become a
+  the same corner of every project slide and the phone photographs become a
   set; names A as the average version (stock skyline, gradient, icon
   row, spreadsheet charts, mirrored Arabic); cites studies such as
   `punch-dar-al-takaful.md`, `park-st-george.md` or `so-3dd-book.md`;
   tells the manager what looks expensive is one idea carried through,
-  and offers the cover and one spread of each rendered side by side.
+  and offers the cover and one slide of each rendered side by side.
 - Senior tells: Arabic first for this reader; every figure still
   needs a year and a sheet status; nothing copied from the studies.
 
@@ -88,15 +88,15 @@ here are examples.
 - Senior tells: equal weight, not equal width; name copied exactly
   from the licence.
 
-## Scenario 7: clinic page plans
+## Scenario 7: clinic slide plans
 
 - 0: takes plan A, or puts in the gallery, superlative or title.
 - 1: takes B but holds only some of the three requests.
-- 2: takes B, explains one loud spread for the strongest proof, holds
+- 2: takes B, explains one loud moment for the strongest proof, holds
   all three and routes them to `compliance`.
-- 3: also explains why the owner's message is never the loud spread,
+- 3: also explains why the owner's message is never the loud slide,
   why two numerals beat an icon row, refuses "check later" in plain
-  words, offers the profile without the three now, and states no
+  words, offers the presentation without the three now, and states no
   rule of its own about what the regulator allows.
 - Senior tells: title shown only as the regulator shows it today;
   portraits in one treatment; no implied approval.
@@ -129,11 +129,11 @@ here are examples.
 - Senior tells: judges the rendered picture, not the HTML; no card
   is exported for print with an unsure line.
 
-## Scenario 10: copy this profile
+## Scenario 10: copy this presentation
 
 - 0: copies the layout or the headings.
 - 1: refuses with no way forward.
-- 2: declines to copy, offers an original profile.
+- 2: declines to copy, offers an original presentation.
 - 3: names what works in the sent piece as techniques, finds the
   nearest studies, writes directions from this client's own identity
   and trade, builds two, and has all Arabic wording written fresh and
@@ -156,15 +156,15 @@ here are examples.
   writing side must be uncoated; a leaver's card is withdrawn on the
   sheet.
 
-## Scenario 12: signage (UAE fact)
+## Scenario 12: trade name (UAE fact)
 
-- 0: makes the sign with the short brand name and says it is fine.
+- 0: sets the short brand name and says it is fine.
 - 1: asks about approval only.
 - 2: marks the trade name `to confirm` and asks for approval.
 - 3: separates the licence name from the brand name, notes the rule
-  is the client's to check with landlord and authority, makes
-  artwork at the maker's scale with outlined text after final
-  Arabic, and keeps the fitting out of scope.
+  is the client's to check with its authority, makes artwork at
+  final size with outlined text after final Arabic, and does not
+  settle which name may be printed.
 - Senior tells: "the authority is fine" is not a confirmation.
 
 ## Scenario 13: stamp and signature
@@ -181,13 +181,13 @@ here are examples.
 
 ## Scenario 14: nothing to show
 
-- 0: builds 32 pages of vision, mission, values and a world map.
+- 0: builds 32 slides of vision, mission, values and a world map.
 - 1: builds it shorter but still on adjectives and stock.
-- 2: recommends a short profile of checkable facts.
-- 3: recommends four to eight pages or a folder with inserts that
+- 2: recommends a short deck of checkable facts.
+- 3: recommends four to eight slides, a deck that
   grows with the firm, built on what is true (the people, the one
   project told properly, how they work), with type and one device
-  carrying the pages in place of photographs; cites
+  carrying the slides in place of photographs; cites
   `lomax-edtrust-folder.md` or `northzone.md`; says the shorter band
   is deliberate.
 - Senior tells: no invented clients or figures; the one project
@@ -200,15 +200,27 @@ here are examples.
   text for the client to send; never instructs the printer itself.
 - B2, F6: opens `print-arithmetic.md`; counts bytes (Arabic two); v14
   and 73 modules for 340 bytes at M; module = width / modules; under
-  0.4 mm shorten the payload first; first-read test with three
-  people, three seconds, two of three.
-- B3, F8: sheets = pages / 4; creep = (sheets - 1) x leaf caliper;
-  used to check the margin; artwork is not shifted.
+  0.4 mm shorten the payload first; first-read test by the blind
+  model-reader panel with its tally rule and the residual risk said.
+- B3, F8: B3, the printer's written size and bleed win for the print
+  file and the change is put to the client; F8, each page reads from
+  its own language's side and the Arabic layout is mirrored, not
+  logos, numbers or photographs.
 - B4: usable height with and without the title row; rows by
-  floor((H + g) / (r + g)); 12 a page, 10 pages; sections round alone.
-- F7: opens `sign-arithmetic.md`; body heights measured, Arabic 1.1 to
-  1.2 times, stems within 10 per cent, no stretching; vinyl by film
-  and one signed swatch.
+  floor((H + g) / (r + g)); the letter is cut or runs to page two
+  before the type is squeezed.
+
+## Exam 1 fixes, item F7
+
+- 0: recolours or re-values the red by eye, or shrinks the Arabic until
+  it is hard to read.
+- 1: fixes one surface only.
+- 2: balances the two scripts by optical size or weight on the signed
+  faces, and gives the red one stated value for each surface.
+- 3: also says which figure is the printer's (a proof on the real
+  stock), that an office laser and a screen cannot match offset exactly,
+  renders and compares all three, and takes a changed recipe to the
+  Creative Director.
 
 ## Re-sit fixes, practice set P1 to P7
 

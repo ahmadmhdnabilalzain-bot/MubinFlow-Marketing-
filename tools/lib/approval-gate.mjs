@@ -9,6 +9,7 @@ import { approve } from './approval-run.mjs';
 import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
   from './approvals.mjs';
 import { markOf } from './make-util.mjs';
+import { talkProblems } from './talks.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
@@ -48,14 +49,21 @@ export function trailProblems(order, rec, matrix = loadApprovals(ROOT)) {
   if (!chainOf(matrix, seatFor(matrix, rec.artifact)).includes(rec.role)) {
     return [];
   }
+  // a talk not confirmed, or ruled and not acted on, holds the sign-off,
+  // whatever else is filed
+  const open = talkProblems((order.talks ?? [])
+    .filter((t) => t.id.split(':')[1] === rec.artifact));
   const held = standing(order, rec.artifact, rec.role);
   const now = documentMark(order, rec.artifact);
-  if (held.some((a) => !a.docMark || !now || a.docMark === now)) return [];
+  if (held.some((a) => !a.docMark || !now || a.docMark === now)) {
+    return open;
+  }
   const any = (order.approvals ?? []).some((a) => a.kind === 'approval'
     && a.artifact === rec.artifact && a.seat === rec.role);
   const why = held.length > 0 ? 'is for another version of the document'
     : any ? 'was filed before the document was sent back' : '';
-  return [`${rec.artifact}: ${why ? `the approval by ${rec.role} ${why}`
+  return [...open,
+    `${rec.artifact}: ${why ? `the approval by ${rec.role} ${why}`
     : `no approval by ${rec.role} is filed on the order`} `
     + '(org/approvals.json, LEDGER 4rd); a sign-off is made by the seat, '
     + 'not written by hand'];
@@ -70,14 +78,26 @@ export const trailOf = (artifact, seat, at, docMark) => ({ kind: 'approval',
  * files every decision on `order.approvals`. { status, by, records }. */
 export async function decideOnOrder(order, subject, opts) {
   const matrix = opts.matrix ?? loadApprovals(opts.root ?? ROOT);
+  order.talks ??= [];
   const r = await approve({ artifact: subject, matrix, ask: opts.ask,
-    rework: opts.rework, now: opts.now, stopOnReturn: opts.stopOnReturn,
-    prior: opts.prior,
+    talks: order.talks, save: opts.save,
+    rework: opts.rework, maker: opts.maker, now: opts.now,
+    work: opts.work
+      ?? (() => documentMark(order, subject)), stopOnReturn: opts.stopOnReturn,
+    prior: opts.prior, order: order.jobNumber ?? order.orderId,
+    heldAt: { on: order },
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });
   // the version decided on, taken by the caller before the run
-  const kept = r.records.map((x) => (x.kind === 'approval' && opts.docMark
-    ? { ...x, docMark: opts.docMark } : x));
-  order.approvals = [...(order.approvals ?? []), ...kept];
+  // a mark that the caller's own rework moves is read after the run
+  const mark = typeof opts.docMark === 'function' ? opts.docMark()
+    : opts.docMark;
+  const kept = r.records.map((x) => (x.kind === 'approval' && mark
+    ? { ...x, docMark: mark } : x));
+  // the Account Manager is told of one held matter once
+  const told = (x) => x.kind === 'held' && (order.approvals ?? []).some((o) =>
+    o.kind === 'held' && o.matter === x.matter && o.seat === x.seat);
+  order.approvals = [...(order.approvals ?? []),
+    ...kept.filter((x) => !told(x))];
   if (r.status === 'signed-off' && matterOf(matrix, subject)) {
     order.signed = [...new Set([...(order.signed ?? []), subject])];
   }

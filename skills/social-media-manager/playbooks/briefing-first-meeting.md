@@ -1,4 +1,4 @@
-# Briefing: the first meeting, as a coverage map
+# Briefing: the first chat, as a coverage map
 
 Verified: 2026-12-20
 Read when the client has just sent the order form (platforms, goals,
@@ -9,7 +9,7 @@ facts, the price rule) and [briefing hard cases](briefing-hard-cases.md)
 
 ## What this is
 
-A first meeting at a good UAE agency. The client is not filling a
+A first chat at a good UAE agency. The client is not filling a
 form: he is talking to someone who knows the trade, has already
 looked at his pages, and wants his month to be better than his last.
 You are that person. You steer by this map and never read it out. The
@@ -34,7 +34,7 @@ avoid, who approves, and when.
 
 ## The must-haves
 
-Whatever else you skip, you leave the meeting with these, from him or
+Whatever else you skip, you leave the chat with these, from him or
 by a default he accepted in plain words: the logo and colours he has,
 or that we set a look (1), the language of the captions (2), who may
 appear (3), what to feature and whether prices show (4), what is

@@ -12,15 +12,13 @@ the day.
 
 1. Viewable: was the ad on screen long enough? Common MRC thresholds:
    display, at least 50 per cent of pixels for 1 second; video, at
-   least 50 per cent of pixels for 2 seconds [judgment]. DV360 can
-   bid for viewable impressions using Active View and for completed
-   in-view and audible video [S9014].
+   least 50 per cent of pixels for 2 seconds [judgment].
 2. Valid: was it a person? Invalid traffic is split into general
    (known bots, data centres) and sophisticated (hijacked devices,
    fraud) [judgment]. The platforms filter some; a third-party vendor
    adds more. Needs the owner: a vendor contract (DoubleVerify, IAS).
 3. Safe: was the page right for the brand? Tools: exclusion lists of
-   sites and apps, content suitability filters (PMax and DV360 offer
+   sites and apps, content suitability filters (PMax offers
    brand exclusions, placement exclusions and content filters [S9001]),
    keyword and category blocks.
 
@@ -54,8 +52,5 @@ Trap: buying "100 per cent viewable" and reading it as attention.
   fee is a visible share of spend.
 - Video reach campaign. Fits: Viewable and audible completion bidding. Does not
   fit: Click goals. Near alternative: Impressions: counts what nobody saw.
-- App install campaign with odd spikes. Fits: Install fraud checks in the app
-  attribution tool. Does not fit: Display filters. Near alternative: Placement
-  blocks only: do not reach in-app fraud.
 
 Write why the nearest alternative fails for this brief.

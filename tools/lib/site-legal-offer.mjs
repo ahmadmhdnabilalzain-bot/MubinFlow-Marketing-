@@ -8,6 +8,7 @@ import { all } from './site-all.mjs';
 import { codeChanges } from './site-legal-subjects.mjs';
 import { chosenOf } from './scope-languages.mjs';
 import { joined, languageChanges, pluralOnly } from './site-legal-language.mjs';
+import { confirmEdits } from './site-legal-talk.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -106,10 +107,17 @@ async function proposal(ctx, f, q, n) {
 
 /** The proposed changes: the cuts and code's own, each sentence's
  * plural address inside them. */
-export const legalChanges = async (ctx, f) => joined([
-  ...await all(legalQuestions(f)
-    .map((q, n) => proposal(ctx, f, q, n))),
-  ...codeChanges(f)], await languageChanges(ctx, f));
+export async function legalChanges(ctx, f) {
+  const cuts = await all(legalQuestions(f)
+    .map((q, n) => proposal(ctx, f, q, n)));
+  const plural = await languageChanges(ctx, f);
+  // the writer reads each of the Arabic editor's edits before they go on
+  const read = await confirmEdits(ctx, f, [...cuts, ...plural], (c, to) =>
+    (c.why === 'language' ? pluralOnly(c.from, to)
+      : onlyCuts(c.from, to) && notOffered(f, to).length === 0));
+  return joined([...read.slice(0, cuts.length), ...codeChanges(f)],
+    read.slice(cuts.length));
+}
 
 const named = (page) => page.replace(/^./, (c) => c.toUpperCase());
 

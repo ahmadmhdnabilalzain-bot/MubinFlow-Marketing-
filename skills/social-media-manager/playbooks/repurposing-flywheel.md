@@ -2,8 +2,8 @@
 
 ## Trigger
 
-A long asset exists or is planned: a founder or doctor interview, a
-podcast, a talk, an event, a webinar, a long guide. This playbook turns
+A long asset exists or is planned: a founder or doctor interview, a talk, a
+webinar, a long guide. This playbook turns
 it into a month of posts. Single-idea adaptation is in
 [repurposing](../frameworks/repurposing.md); this is the planned,
 repeating version.

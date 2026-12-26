@@ -4,9 +4,9 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A `copy-deliverable`, `email-campaign`, `landing-page-spec`,
-`content-calendar` or `brand-guidelines` carries Arabic in captions,
-adverts, emails or long text. The host makes this review required
+A `copy-deliverable`, `content-calendar` or `brand-guidelines` carries Arabic in
+captions,
+adverts or long text. The host makes this review required
 when the piece carries Arabic.
 
 ## Inputs

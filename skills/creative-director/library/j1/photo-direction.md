@@ -1,17 +1,17 @@
 # Framework: art direction of photography
 
-Shoot and set parts: advice only: not a service we sell. Our stills are
-generated or are the client's own photographs.
+We sell no shoot: our stills are generated or are the client's own
+photographs.
 
 Verified: 2026-12-14
 
 ## When to use
 
 Use it when a brand needs the client's own or generated stills and you must
-brief the photographer, the stylist and the retoucher, or judge their
-work. It extends [imagery and motion](../../frameworks/imagery-motion.md)
-(five decisions) with the craft behind each decision. The photographer's
-test frames and the client's usage always override a figure here.
+brief a generated frame or a retouch, or judge the client's photographs. It
+extends [imagery and motion](../../frameworks/imagery-motion.md) (five
+decisions) with the craft behind each decision. Test frames and the client's
+usage always override a figure here.
 
 ## Method: the shot brief in six calls
 
@@ -20,7 +20,7 @@ test frames and the client's usage always override a figure here.
    thumbnail seen at 150 px need different framing.
 2. **Light.** Name the source, direction, quality and time. Hard sun
    gives edge and short shadows at noon (Gulf noon is flat and harsh:
-   shoot early or late, or flag and diffuse) [judgment]. Soft window
+   ask for early or late light, or diffused) [judgment]. Soft window
    or large diffused source flatters skin and food. Say "key from
    camera left, soft, fill at 1 to 2 stops under, no hard shadow on
    the face" rather than "natural look".
@@ -29,14 +29,14 @@ test frames and the client's usage always override a figure here.
    long (100 mm and up) compresses and isolates. Depth of field
    falls with a wider aperture, a longer lens and a closer subject
    [judgment]. Ask for the aperture band, not "blurry background".
-4. **Casting.** A named or real person is shown only in the client's
-   own photograph with consent. For generated people write age, look,
-   clothes and manner from the brand and the role. Consent and release forms are
-   signed before the shoot ([rights](../../checklists/pre-handoff.md)).
+4. **People.** A named or real person is shown only in the client's own
+   photograph with consent. For generated people write age, look, clothes
+   and manner from the brand and the role. Consent and release records are
+   on file before use ([rights](../../checklists/pre-handoff.md)).
 5. **Styling and props.** Wardrobe, colour palette (list the three
    colours to keep out), surfaces, props, hands. Modest wardrobe
    rules for the client are written down on the brief, not guessed
-   on the day ([cultural review](../../checklists/cultural-review.md)).
+   later ([cultural review](../../checklists/cultural-review.md)).
 6. **Retouch brief.** Allowed: dust, flyaways, colour match, skin
    evenness that keeps pores. Not allowed: reshaping bodies, changing
    the product's colour, removing real defects a claim depends on
@@ -47,22 +47,16 @@ test frames and the client's usage always override a figure here.
 - Frames to ask for per set: wide establishing, medium, close detail,
   and one "empty" frame with copy room, in each of 1:1, 4:5, 9:16 and
   16:9 safe crops [judgment].
-- A day of stills for a catalogue runs to 20 to 40 finished frames,
-  fewer with models and set changes, more for flat product on white
-  [judgment]; the photographer's day sheet gives the real number.
-- Product on a reflective surface needs a polariser or flagging: ask
-  how the reflection will be controlled, not whether it will.
-- Tethered shooting (camera to a laptop) lets you check focus, light
-  and crop at 100 per cent on set; ask for it on every paid day.
-- Colour: shoot a grey card or colour chart in the first frame of each
-  lighting set, so the retoucher can match without guessing.
-
+- Product on a reflective surface: state how the reflection is
+  controlled, not whether it is.
+- Colour: ask for one frame with a grey card in the client's own set, so
+  the retoucher can match without guessing.
 ## Run here
 
 `scripts/crop-check.mjs 6000 4000 9 16 1080` ran: a 6000 x 4000
 frame cropped to 9:16 keeps 2250 x 4000 and loses 62.5 per cent of the
 width, so the subject must sit in the centre. The shot-day arithmetic
-is in `scripts/craft-checks.mjs shotday`. No camera work was done.
+is not used. No camera work was done.
 
 ## Trap
 
@@ -78,13 +72,12 @@ what is there, and your only calls are coverage and consent.
 
 ## Choosing
 
-- **Location, natural light.** Fits lifestyle, hospitality and real
-  places; does not fit a product needing identical light across 200
-  frames, because the sun moves. Nearest alternative: a studio.
-- **Studio, controlled light.** Fits packshots, catalogues, repeatable
-  sets; not for a sense of place. Why not location: cost per frame
-  falls and repeatability rises in the studio, but life drains.
-- **Hybrid** (studio product, location plate, composited). Fits a hero
+- **Client's own place, natural light.** Fits lifestyle, hospitality and
+  real places; not a product needing identical light across 200 frames.
+  Nearest alternative: a generated set.
+- **Generated studio light.** Fits packshots, catalogues, repeatable
+  sets; not a sense of a real place.
+- **Hybrid** (client product photo, generated plate, composited). Fits a hero
   that needs both a perfect product and a real skyline; costs
   composite hours ([CGI and VFX](cgi-vfx-direction.md)).
 - **Stock or free library.** Never (4sg): generate the picture or use

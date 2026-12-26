@@ -25,8 +25,8 @@ export function scoreTask(labels, arabic) {
     + 'their time. You are not told which is which. Judge the movement as '
     + 'much as the stills. For every site score 0 to 10 each point: '
     + `${[...JUDGED, ...extrasFor(arabic)].join(', ')}, and originality. `
-    + 'For every point also say in one sentence on which page and what you '
-    + 'saw. Answer JSON only: {"sites":{"<letter>":{"originality":n,'
+    + 'For every point also say on which page and what you saw, in full. '
+    + 'Answer JSON only: {"sites":{"<letter>":{"originality":n,'
     + '"points":{"<point>":{"score":n,"page":"...","seen":"..."}}}}}';
 }
 

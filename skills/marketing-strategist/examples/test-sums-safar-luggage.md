@@ -1,7 +1,7 @@
 # Example: sums before the test, Safar Luggage
 
-Invented client for step 4b of the
-[effectiveness case](../playbooks/effectiveness-case.md). A UAE online
+Invented client for the
+[sums before a test](../../measurement/test-sums-and-claims.md). A UAE online
 luggage retailer proposes two things: pause paid social in two
 emirates to see if it works, and a claim, "70 per cent of travellers
 want hard-shell", from an Instagram poll. All figures invented.

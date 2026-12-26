@@ -51,7 +51,7 @@ queue (`queue`) and the worker (`worker-service`).
   `pay-telr`.
 - Read and measure: `web-read`, `web-capture`, `ig-study`,
   `public-provider`, `listening`, `ai-visibility`, `attribution`,
-  `lift`, `clv`, `experiment-stats`, `mix-model`, `ad-report`.
+  `ad-report`.
 - Operate: `signup`, `package-plan`, `spec-cost`, `watch`.
 
 **How work flows, order to delivery (what the live run did).**

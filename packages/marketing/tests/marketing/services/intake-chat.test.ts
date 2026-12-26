@@ -131,8 +131,10 @@ describe("the reviewer's gate", () => {
     async () => {
       const rig = await chatRig([ask("Business?"), () => fin,
         () => ({ say: "One more thing: do you have photos?" }),
-        () => ({ ...fin, say: `Now? ${READBACK}` })],
-      [{ enough: false, gaps: ["no photos or words held"] }, YES]);
+        () => ({ ...fin, say: `Now? ${READBACK}`,
+          words: "The client has photos." })],
+      [{ enough: false, gaps: ["no photos or words held"] },
+        { ...YES, words: "Photos are held now." }]);
       await rig.chat.start(OPEN);
       const a = await rig.chat.reply(CLIENT, "all of it");
       expect(a.ok && a.say).toBe("One more thing: do you have photos?");
@@ -309,17 +311,19 @@ describe("the brand source (LEDGER 4lu)", () => {
   });
 });
 
-describe("the reviewer's list and the length of a turn", () => {
-  it("keeps at most three blocking gaps and a later list that does "
+describe("the reviewer's list and how a turn is read", () => {
+  it("keeps every blocking gap, and a later list that does "
     + "not block", async () => {
     const rig = await chatRig([ask("x"), () => fin, () => ({
-      say: "One thing.", brief: BRIEF }), () => fin],
+      say: "One thing.", brief: BRIEF }), () => ({ ...fin,
+      words: "The four points are in the brief." })],
     [{ enough: false, gaps: ["a", "b", "c", "d"], later: ["e"] }, {
-      enough: true, gaps: [], later: ["nice photos"] }]);
+      enough: true, gaps: [], later: ["nice photos"],
+      words: "They are all there." }]);
     await rig.chat.start(OPEN);
     await rig.chat.reply(CLIENT, "all");
     const rev = rig.seen.at(-1)!.state.review!;
-    expect(rev.gaps).toHaveLength(3);
+    expect(rev.gaps).toEqual(["a", "b", "c", "d"]);
     expect(rev.later).toEqual(["e"]);
     const r = await rig.chat.reply(CLIENT, "ok");
     expect(r.ok && r.state.review?.later).toEqual(["nice photos"]);

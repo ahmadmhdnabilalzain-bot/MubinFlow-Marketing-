@@ -1,7 +1,14 @@
 // The refusal of a piece that breaks a client's standing wish (LEDGER
 // 4zh): first by code (a banned word, two products in one piece, a
 // language not wanted), then by one judge call for the wishes code
-// cannot measure. Both run before the client sees the piece.
+// cannot measure. Both run before the client sees the piece. A refused
+// piece is a talk with its writer (org/talk-channels.json, wish-check):
+// it ends when the judge reads the mended piece and finds no breach.
+import { dataOf, FORM, seatTalk, verdictOf } from './talk-say.mjs';
+import { talkProblems } from './talks.mjs';
+
+export const WISH_SEATS = { judge: 'creative-director',
+  writer: 'copywriter' };
 const ARABIC = /[\u0600-\u06ff]/;
 const SKIP = new Set(['picture', 'platform', 'day', 'kind', 'id', 'family',
   'component', 'shape', 'screen', 'look', 'retrieved', 'applied']);
@@ -60,7 +67,8 @@ export async function judgeWishes({ ask, model, wishes, piece }) {
     piece: { words: clientWords(piece), picture: piece.picture,
       slides: piece.design?.slides?.map((s) => s.picture)
         .filter(Boolean) } };
-  const r = await ask({ model, system: TASK, step: 'review',
+  const r = await ask({ channel: 'wish-check',
+    model, system: TASK, step: 'review',
     task: `<data>${JSON.stringify(data)}</data>` });
   let broken;
   try { broken = JSON.parse(String(r.text).match(/\{[\s\S]*\}/)[0]).broken;
@@ -78,4 +86,47 @@ export async function refuseByWishes({ ask, model, wishes, piece }) {
   const found = wishFaults(wishes, piece);
   return found.length || !ask ? found
     : judgeWishes({ ask, model, wishes, piece });
+}
+
+/** The piece as it may be shown. `check(piece)` -> why it is refused;
+ * `mend(piece, why)` -> the writer's new one; `say` the seats' calls;
+ * `held` { talks, piece, save }. */
+export async function settleWishes(piece, { check, mend, say, held = {},
+  id }) {
+  held.talks ??= [];
+  let cur = held.piece ?? piece;
+  let why = await check(cur);
+  if (!why.length && !talkProblems(held.talks).length) return cur;
+  const set = async (next) => {
+    cur = held.piece = next;
+    await held.save?.();
+    return JSON.stringify(clientWords(cur));
+  };
+  if (!held.talks.length) await set(await mend(cur, why));
+  const talk = await seatTalk(held.talks, { id, channel: 'wish-check',
+    opener: WISH_SEATS.judge, answerer: WISH_SEATS.writer,
+    event: 'answerer',
+    about: `Standing wishes broken: ${why.join('; ')}`,
+    answer: JSON.stringify(clientWords(cur)), say, save: held.save,
+    material: () => JSON.stringify(clientWords(cur)),
+    // the breach the code check found goes with the director's words
+    again: async (words) => set(await mend(cur, [...why, words])),
+    read: async () => {
+      why = await check(cur);
+      // the director says it in its own words; a wish the check still
+      // finds broken is never settled, whatever the words
+      const v = verdictOf(await say(WISH_SEATS.judge, FORM.confirm,
+        dataOf({ broken: why, piece: clientWords(cur) })));
+      return { settled: v.settled === true && !why.length, words: v.words };
+    },
+    rule: (t) => say(t.ruler, FORM.rule, dataOf({ wishes: why,
+      piece: clientWords(cur) })),
+    // the breach goes to the writer with what the manager says
+    act: async (order) => set(await mend(cur, [...why, order])) });
+  // a ruling cannot set a client's wish aside: the mended piece is
+  // judged once more before anyone sees it
+  why = talk.turns.some((x) => x.kind === 'ruling') ? await check(cur) : [];
+  if (why.length) throw new Error(`the piece breaks a standing wish: ${
+    why.join('; ')}`);
+  return cur;
 }

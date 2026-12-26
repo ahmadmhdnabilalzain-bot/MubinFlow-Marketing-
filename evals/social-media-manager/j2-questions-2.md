@@ -30,116 +30,93 @@ and hours exist. Entering now takes hours from a working platform.
 
 File: library/j2/new-platform-test.md
 
-### J2-Q21 (basic)
-Why is usage priced apart from the post fee?
+### J2-Q21 (expert)
+A tree has five outcomes because the client wants "everything". What is
+wrong and what do you write?
 
-Expected: Each extra paid use is a separate right; one fee for all rights
-forever is the trap.
+Expected: One outcome per tree with two behaviours; two products get two
+  trees, never a blend. Five outcomes is a wish list (heading:
+  Rules).
 
-File: library/j2/creator-contracts.md
+File: library/j2/kpi-tree.md
 
-### J2-Q22 (expert)
-What does a creator turning off an ad code do to ads already running?
+### J2-Q22 (basic)
+What does a guardrail do at a level of the KPI tree?
 
-Expected: Nothing: new ads cannot use the code but running ads continue, and
-archiving the post does not remove access.
+Expected: Stops the push when a rise at one level drops the level above,
+  such as more link taps and fewer bookings (heading: Rules).
 
-File: library/j2/creator-contracts.md
+File: library/j2/kpi-tree.md
 
 ### J2-Q23 (selection)
-One post, small fee, no paid use. One-page deal sheet or full agreement, and
-why not the other?
+A small account posts twice a week and wants a tree. Four levels or three,
+and why not the other?
 
-Expected: The one-page deal sheet. A full agreement is for paid use,
-exclusivity or multi-post deals; the permit number is still filed.
+Expected: Three levels, no content signal: under 4 posts a week weekly
+  steering adds noise (heading: Choosing).
 
-File: library/j2/creator-contracts.md
+File: library/j2/kpi-tree.md
 
-### J2-Q24 (basic)
-Which post median sets the audience part of a fee, and over how many posts?
+### J2-Q24 (expert)
+A new brand has no reviews and asks to go paid-heavy for leads. Do you
+agree?
 
-Expected: The median of the last 10 posts of the same format, not the best post.
+Expected: No: paid-heavy fits leads with a landing page we control, not a
+  brand with no proof or reviews, where paid reaches a cold
+  audience (heading: Choosing).
 
-File: library/j2/rate-cards.md
+File: library/j2/budget-split.md
 
-### J2-Q25 (expert)
-A quote of AED 9,000 for a creator with a median of 40,000 views. What is the
-cost per thousand views and what do you do?
+### J2-Q25 (basic)
+What happens in the two weeks after a burst?
 
-Expected: AED 225 per thousand; compare with three peer quotes (110 and 140
-here), counter and price usage apart.
+Expected: Base only, measuring what stayed; the next burst does not start on
+  the hangover (heading: Rules, rest rule).
 
-File: library/j2/rate-cards.md
+File: library/j2/yearly-arc.md
 
 ### J2-Q26 (expert)
-Why are no foreign creator rates used in the rate card?
+Last year some bursts lifted sales only in their own weeks. What do you do
+with them?
 
-Expected: UAE only: market rates come from live local quotes on the day; the
-method is taught without foreign figures.
+Expected: Re-plan them or merge them with the next; a burst should lift the
+  base afterwards (heading: Advanced method: the arc against last
+  year's sales).
 
-File: library/j2/rate-cards.md
+File: library/j2/yearly-arc.md
 
-### J2-Q27 (basic)
-How long is the ambassador pilot, and with how many members?
+### J2-Q27 (selection)
+A founder writes every post and holds the voice. Four-dimension chart, short
+say and never-say list, or full tone guide?
 
-Expected: Ten members for 8 weeks, then review the cost per primary result.
+Expected: The short list: the chart fits two or more writers; the full guide
+  is the copywriter's job (heading: Choosing).
 
-File: library/j2/ambassador-programmes.md
+File: library/j2/voice-chart.md
 
-### J2-Q28 (selection)
-A showroom brand wants commission codes for ambassadors. Code,
-product-for-post or retainer, and why?
+### J2-Q28 (basic)
+A bereavement is announced. What happens to humour and enthusiasm on all
+platforms?
 
-Expected: Product-for-post or a retainer: a code is lost when the sale happens
-in the showroom, so commission cannot be tracked.
+Expected: Both drop to 1 or 2 everywhere (heading: Rules, state-of-moment
+  override).
 
-File: library/j2/ambassador-programmes.md
+File: library/j2/voice-chart.md
 
-### J2-Q29 (basic)
-Why is earned media value not a headline?
+### J2-Q29 (selection)
+Three rivals in the category use the same colour the client wants to own.
+Keep it as the asset or not?
 
-Expected: It prices views as if bought and the IPA article calls it a vanity
-metric; use cost per result and lift.
+Expected: No: a colour three rivals use is a category cue; search the
+  category first and pair or choose an owned one (heading: Rules).
 
-File: library/j2/creator-roi.md
+File: library/j2/distinctive-assets.md
 
 ### J2-Q30 (expert)
-Which costs go into the denominator of cost per engaged view?
+The pilot gate evidence for a new app cannot be read from any page today.
+Pass or partly?
 
-Expected: Fee, product, usage rights and the ad spend behind the post: total
-cost.
+Expected: Partly, never pass; gates 1 and 5 are read the day, dated
+  (heading: Gate evidence to read on the day).
 
-File: library/j2/creator-roi.md
-
-### J2-Q31 (expert)
-The Hayat Clinic example: total cost AED 9,000, 14,000 engaged views, 9
-bookings. What are the two unit costs?
-
-Expected: AED 0.64 per engaged view and AED 1,000 per booking.
-
-File: library/j2/creator-roi.md
-
-### J2-Q32 (basic)
-What is the maximum Spark Ads video length and the account limit?
-
-Expected: 10 minutes per video, and 10,000 Spark Ads per ad account.
-
-File: library/j2/partnership-ads-steps.md
-
-### J2-Q33 (expert)
-Name the two ways to get Meta partnership-ad permission and which suits a
-series.
-
-Expected: Per-post ad code and standing account-level permission;
-account-level suits a standing series or ambassador.
-
-File: library/j2/partnership-ads-steps.md
-
-### J2-Q34 (selection)
-A one-off creator's single post performs well. Ad code or account-level
-permission, and why not the other?
-
-Expected: Ad code: it covers the one post. Account-level permission is a
-standing grant, wasted on a creator you may not use again.
-
-File: library/j2/partnership-ads-steps.md
+File: library/j2/new-platform-test.md

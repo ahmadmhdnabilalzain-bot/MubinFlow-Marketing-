@@ -12,6 +12,7 @@ export type Seat = (a: { seat: string; system: string; task: string;
   actions: string[] }) => Promise<{ text: string }>;
 type Page = { en: string; ar: string };
 type Added = { readBack?: { status?: string } | undefined;
+  readBackTalk?: unknown;
   clientQueue?: unknown };
 type Order = { intake?: { kind?: string; file?: string }; client: string;
   amendments?: Amendment[] };
@@ -20,7 +21,8 @@ type Amendment = { date: string; by: string; said: string;
 /** Runs a write of the order file under its lock. */
 export type Under = <T>(fn: () => T) => Promise<T>;
 type Lib = {
-  readBack: (o: Order, d: { ask: Seat }) => Promise<{ problems?: string[];
+  readBack: (o: Order, d: { ask: Seat;
+    hold?: (talk: unknown) => unknown }) => Promise<{ problems?: string[];
     order: Order; readBack: { status: string; summary: Page } }>;
   confirmReadBack: (o: Order, typed: string, by: string,
     isWord: () => boolean) => { problems?: string[]; order: Order } };
@@ -73,14 +75,20 @@ Promise<Page | null | { refused: string } | undefined> {
   });
   if (!order) return undefined;
   if (!w.seat) return null;
-  const r = await (await lib()).readBack(order, { ask: w.seat });
+  // the talk on the page is on the order file as it goes
+  const hold = (readBackTalk: unknown) => w.under(() => {
+    const now = fileOf(w.dir, w.client)!;
+    write(now.file, { ...now.order, readBackTalk } as Order);
+  });
+  const r = await (await lib()).readBack(order, { ask: w.seat, hold });
   if (r.problems) return { refused: r.problems.join("; ") };
   // the seat takes long: what was put on the file meanwhile (a payment)
   // stays, and only what the read-back adds is laid over it
   await w.under(() => {
     const now = fileOf(w.dir, w.client)!;
     const { readBack, clientQueue } = r.order as Order & Added;
-    const next: Order & Added = { ...now.order, readBack,
+    const { readBackTalk: _, ...kept } = now.order as Order & Added;
+    const next: Order & Added = { ...kept, readBack,
       ...(clientQueue ? { clientQueue } : {}) };
     write(now.file, next);
   });

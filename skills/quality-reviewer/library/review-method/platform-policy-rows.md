@@ -1,7 +1,7 @@
 # Platform policy rows: the reviewer's pre-flight for Meta, TikTok and Google
 
 Read before paid work goes to a platform: an advert, a boosted post, a
-shopping feed, a creator brief. The platform's own review is the last
+shopping feed. The platform's own review is the last
 word and the policy text is the platform's to change; this file is the
 reviewer's pre-flight: which areas to read, in what order, what to write,
 and what a pass can and cannot mean. The policy content per platform, with
@@ -138,9 +138,6 @@ and compliance; it is not a per-piece finding.
 - **A regulated sector (health, money, property finance):** compliance
   agent first, then this method; the platform's category approval is a
   held row.
-- **A creator brief** (advice only: we sell no creator work yet): the
-  platform's branded-content rules and the UAE disclosure duty; check the
-  creator's post, not only the brief.
 - **A shopping feed:** the destination layer dominates; price, stock and
   the business name must match the shop.
 - Rejected here: a stored checklist of "banned words". Policies change and

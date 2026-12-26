@@ -1,8 +1,9 @@
-// What a company profile says, as data: sections and blocks built
+// What the presentation says, as data: sections and blocks built
 // from the gated view. PDF, DOCX and deck all read this, so a fact
 // changes in one place and every item agrees. The order of sections
-// follows the sector (profile-structure.md); nothing is invented.
+// follows the sector; nothing is invented.
 import type { View } from "./gate";
+import { phoneRun } from "./gate";
 import { label } from "./labels";
 
 export type Block =
@@ -26,7 +27,7 @@ export function contactRows(v: View): [string, string][] {
   const l = (id: Parameters<typeof label>[0]) => label(id, v.lang);
   const rows: [string, string][] = [];
   if (v.address) rows.push([l("address"), v.address]);
-  v.phones.forEach((p) => rows.push([l("phone"), p]));
+  v.phones.forEach((p) => rows.push([l("phone"), phoneRun(v, p)]));
   if (v.whatsapp) rows.push([l("whatsapp"), v.whatsapp]);
   rows.push([l("email"), v.email]);
   if (v.web) rows.push([l("web"), v.web]);
@@ -63,9 +64,9 @@ export function sections(v: View): Section[] {
     .filter((s): s is Section => s !== null);
 }
 
-/** Every string a profile prints, for the Arabic list and the checks. */
+/** Every string the sections print, for the Arabic list and the checks. */
 export function allText(v: View): string[] {
-  const out = [v.name, label("profile", v.lang)];
+  const out = [v.name];
   if (v.tradeName) out.push(v.tradeName);
   for (const s of sections(v)) {
     out.push(s.title);

@@ -4,7 +4,9 @@
 // brand sheet of our site goes before every seat's task, and the brand
 // stays in Latin letters (4pu).
 import fs from 'node:fs';
+import { liveSay } from './arabic-say.mjs';
 import { OWN } from './social-own-order.mjs';
+import { gateShelf } from './talk-shelf.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const SHEET = 'jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json';
@@ -17,22 +19,32 @@ export const withSheet = (seat, sheet) => (sheet ? { ...seat,
 
 const ours = (o) => o === OWN.order;
 
-export const liveArabicGate = ({ jobsRoot, jobOf }) => async (lines,
-  { o, id }) => {
+export const liveArabicGate = ({ jobsRoot, jobOf, repo = root }) => {
+  const gate = liveGateOf({ jobsRoot, jobOf, repo });
+  gate.say = ({ o, id }) => liveSay({ job: jobOf(o), jobsRoot, order: o,
+    service: 'social-content', step: `social-arabic-talk-${id}` });
+  return gate;
+};
+
+const liveGateOf = ({ jobsRoot, jobOf, repo }) => async (lines, { o, id }) => {
   const g = await import('../../packages/arabic-gate/src/index.ts');
-  const rt = g.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
-    `${root}org/runtime.json`, 'utf8')));
+  const runtime = JSON.parse(fs.readFileSync(
+    `${root}org/runtime.json`, 'utf8'));
+  const rt = g.marketingRuntimeSeats(runtime);
   const sheet = ours(o) ? JSON.stringify(JSON.parse(fs.readFileSync(
     `${root}${SHEET}`, 'utf8')).body) : '';
   const seat = (name, role, model) => withSheet(g.marketingClaudeSeat(
-    name, { repo: root, role, job: jobOf(o), jobsRoot,
+    name, { repo, role, job: jobOf(o), jobsRoot,
       service: 'social-content', order: o,
       step: `social-arabic-${id}` }, model), sheet);
   return g.marketingArabicApproved({ subject: `social-${o}-${id}`, lines,
     ...(ours(o) ? { keptBrand: { name: OUR_BRAND } } : {}) }, {
     editor: seat('arabic-editor', 'arabic-editor', rt.editor),
     second: seat('arabic-second', 'arabic-editor', rt.second),
-    writer: seat('writer', 'copywriter', rt.editor) })
+    writer: seat('writer', 'copywriter', rt.editor),
+    ruler: seat('ruler', 'creative-director',
+      g.marketingRulerModel(runtime)),
+    talks: gateShelf(jobsRoot, jobOf(o)) })
     .then((r) => ({ approved: r.approved, lines: r.lines,
       record: r.record, heldBecause: r.record.heldBecause }));
 };

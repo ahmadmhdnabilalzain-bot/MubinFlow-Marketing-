@@ -19,8 +19,8 @@ const door = JSON.parse(fs.readFileSync(`${REPO}/org/model-door.json`,
   'utf8'));
 const mdOf = (a) => fs.readFileSync(`${REPO}/agents/${a}/agent.md`, 'utf8');
 
-test('nine makers and the director are named', () => {
-  assert.equal(WHO.length, 10);
+test('eight makers and the director are named', () => {
+  assert.equal(WHO.length, 9);
   assert.ok(WHO.includes('film-editor') && WHO.includes('copywriter'));
 });
 

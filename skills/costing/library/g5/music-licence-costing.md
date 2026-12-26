@@ -50,7 +50,7 @@ A paid library account is `needs the owner`.
 
 - **Library, social tier**: fits organic and paid social; why not
   a label track: far dearer for no extra reach [judgment].
-- **Library, extended tier**: fits a TV or cinema spot.
+- **Library, extended tier**: fits a paid video ad.
 - **Label track, both licences**: fits only when the song is the
   idea; it does not fit a short flight.
 - **Commissioned music**: fits a brand that will own its sound for

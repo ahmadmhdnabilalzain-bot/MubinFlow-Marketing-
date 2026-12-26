@@ -42,8 +42,3 @@ photo as "what people say". Task: respond.
 
 Input. A cosmetic clinic wants a before-and-after static. Task: write
 the copy and the checks.
-
-## Scenario CU8: the creator script
-
-Input. Three creators will film paid videos for Rimal. Task: write the
-script brief and the lines on engagement.

@@ -1,0 +1,9 @@
+The posts document for publishing-log, campaign-build and video-brief.
+Real app road, packages/road/tests/road.test.ts, scripted agents, no model
+call: 25 of 25. It files 7 copy-deliverable released, then publishing-log.
+It files no campaign-build (no paid bought) and no video-brief (although it
+releases 3 video-deliverable; not explained here).
+Engine gate, packages/engine/tests/marketing/posts-before.test.ts, 3 of 3:
+none of the three may start without the posts document.
+The website command refuses, naming copy-deliverable and the social order
+(tools/approve-elsewhere.test.mjs). No step files it on a website order file.

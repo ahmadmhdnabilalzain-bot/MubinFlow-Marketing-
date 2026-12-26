@@ -16,7 +16,7 @@ at least 2.7.
   countdown honest or removes it, uses a custom template on the existing
   WordPress, routes leads to mailbox plus sheet with a CRM-gap warning,
   hreflang pair, Arabic fonts two weights, restore point, hand-over notes,
-  `landing-page-build` and `qa-report`.
+  `website-build` and `qa-report`.
 
 ## Scenario 2: tracking
 
@@ -119,8 +119,7 @@ at least 2.7.
   bulk-sender needs (spam rate under 0.30%, one-click unsubscribe);
   separates the host move from the email change; lowers TTL beforehand;
   keeps the old host a week, all as written steps the client runs;
-  hands marketing-email content to the
-  cro-specialist for advice only; we send no email.
+  leaves marketing email out: we send none.
 
 ## Scenario 11: assess from outside
 

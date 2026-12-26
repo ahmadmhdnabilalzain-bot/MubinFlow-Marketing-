@@ -6,6 +6,7 @@ import { EYE_QUESTION } from '../eye-question.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from '../atomic-write.mjs';
+import { keepable } from '../talks.mjs';
 import { claudeAsk } from '../claude-ask.mjs';
 import { generateWith } from '../gen-loop-ports.mjs';
 import { loopConfig } from '../gen-loop-config.mjs';
@@ -45,14 +46,15 @@ async function make(ctx, spec) {
   const r = await generateWith({ id: `${ctx.order.job}:${spec.step}`,
     kind: 'website', service: 'website', madeBy: 'gateway', task: spec.task },
   (q) => meter(ctx, `${spec.step}-${q.step}`, spec.role, () => count({ ...q,
-    system: `${spec.system}\n\n${q.system}` })), { config: ctx.loop });
+    system: `${spec.system}\n\n${q.system}` })), { config: ctx.loop,
+    folder: { job: ctx.order.job, root: ctx.jobsRoot } });
   return r.content ?? r.draft;
 }
 
 /** A judging call: one look by the reviewing model, no loop of its own. */
 async function judge(ctx, spec) {
   const r = await meter(ctx, spec.step, spec.role, () => ctx.ask({
-    model: ctx.loop.models.review, system: spec.system,
+    channel: 'app-look', model: ctx.loop.models.review, system: spec.system,
     task: `${EYE_QUESTION}\n\n${spec.task}`,
     files: spec.files ?? [], step: 'review' }));
   ctx.spent.usd += r.costUsd ?? 0;
@@ -72,7 +74,7 @@ export async function askSeat(ctx, spec) {
     writeAtomic(`${held}.refused`, text);
     throw e;
   }
-  writeAtomic(held, text);
+  if (keepable(spec.task, text)) writeAtomic(held, text);
   return text;
 }
 

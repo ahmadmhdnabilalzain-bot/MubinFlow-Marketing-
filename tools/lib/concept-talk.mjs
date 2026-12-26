@@ -1,0 +1,146 @@
+// The concept-judge talks (org/talk-channels.json): what the distinctness
+// judge or the creative director faulted, the maker makes again, and only
+// the same seat's reading of the new version confirms.
+import { ruledText } from './talk-state.mjs';
+import { unfinished } from './talk-unfinished.mjs';
+import { readOrderFile } from './hand-edit.mjs';
+import path from 'node:path';
+import { claudeAsk } from './claude-ask.mjs';
+import { stampTalk } from './media-talk.mjs';
+import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
+  wasRuled } from './talk-seats.mjs';
+import { onNewWork } from './talk-ruling.mjs';
+import { withUsage } from './usage.mjs';
+
+const MAKER = 'creative-director';
+const RULING = ' stands true: the document stands; stands false: it '
+  + 'is not filed).';
+const UNLIKE = /the judge rates the difference/;
+
+/** The judgement's gate faults without the distinctness judge's own,
+ * for the version a ruling let stand on them. */
+export const liftRuled = (c, faults) => (
+  c.lifted === c.doc.record.envelope.version
+    ? faults.filter((f) => !UNLIKE.test(f)) : faults);
+
+/** Each matter: who raised it, its faults in a judgement, and whether
+ * that judgement read the matter at all. */
+export const MATTERS = {
+  distinct: { opener: 'marketing-strategist',
+    faults: (j) => (j.kind === 'gate' ? j.fix.filter((f) => UNLIKE.test(f))
+      : []),
+    read: (j) => j.approved || j.kind === 'review' },
+  // signed by the managing director: never the maker itself (5de)
+  review: { opener: 'managing-director',
+    faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
+    read: (j) => !!(j.approved || j.directorOk) },
+  // the seat that wrote no direction (`c.seat`): its own matter
+  independent: {
+    faults: (j) => (j.independent?.ok === false
+      ? [j.independent.text] : []),
+    read: (j) => !!j.independent,
+    passed: (j) => j.independent?.text },
+};
+
+const door = (base, deps) => ({ agent, ...q }) => withUsage({
+  actions: ['judge:page-layout'], job: base.job, step: 'concept-talk',
+  role: agent, service: 'website', root: deps.jobsRoot },
+() => (deps.ask ?? claudeAsk)({ ...q, step: 'review' }));
+
+/** Only the confirmation a ruled talk still misses is asked, before
+ * anything is made or reviewed again and after the talk's own round. The
+ * refusal where it stays missing; the helper files and removes its row. */
+export async function heldBefore(c, base, deps) {
+  const { rule, have } = doorSeats(door(base, deps), RULING);
+  try {
+    for (const name of Object.keys(MATTERS)) {
+      await unfinished({ talks: c.talks.talks, save: c.talks.save,
+        order: c.order.jobNumber ?? base.job,
+        matter: `${base.job}/concept-${name}`, file: c.orderFile,
+        channel: 'concept-judge', rule, have });
+    }
+  } catch (e) {
+    if (!e.held) throw e;
+    return `make-talk-held: ${e.message}`;
+  } finally {
+    sameRows(c, `${base.job}/concept-`);
+  }
+  return undefined;
+}
+
+/** The order in memory takes these matters' held rows as the file now has
+ * them, so that writing it later brings back none that was taken away. */
+function sameRows(c, prefix) {
+  const mine = (r) => r.kind === 'held' && r.matter?.startsWith(prefix);
+  const rows = [
+    ...(c.order.approvals ?? []).filter((r) => !mine(r)),
+    ...(readOrderFile(c.orderFile).approvals ?? []).filter(mine)];
+  if (rows.length || c.order.approvals) c.order.approvals = rows;
+}
+
+/** Ruled against: the maker makes the document again under the ruling; the
+ * same document again is no act. */
+const ruledRework = (c, remake) => (remake
+  ? onNewWork(() => c.doc.record.body, async (order) => {
+    await remake(`The ruling to follow: ${order}`);
+  }, { free: true }) : null);
+
+async function hearOne(c, j, name, base, deps) {
+  const m = MATTERS[name];
+  const faults = m.faults(j);
+  const version = c.doc.record.envelope.version;
+  const { id, open } = talkFor(c.talks.talks,
+    `${base.job}/concept-${name}`, version);
+  if (!faults.length && !(open && m.read(j))) return null;
+  const said = faults.join('; ');
+  const file = `website-concept version ${version}`;
+  const answers = (c.doc.record.envelope.answers ?? [])
+    .map((a) => a.answer).filter(Boolean).join('; ');
+  const seats = { ...doorSeats(door(base, deps), RULING),
+    act: ruledRework(c, deps.remake) };
+  return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
+    opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
+    material: () => JSON.stringify(j),
+    about: open ? undefined : said, fact: filedAs(version, file),
+    // content: the words of the call that was read, else the seat is asked
+    read: async (t) => {
+      if (faults.length) return { settled: false, words: said };
+      const own = m.passed?.(j);
+      return own ? { settled: true, words: own } : seats.reread(t);
+    },
+    again: laterAnswer(version, file, answers), ...seats });
+}
+
+/** Moves the matters this judgement touches. { accept }, { reject } or
+ * { remade } where a ruling has ended one; else nothing. */
+export async function hearConcept(c, j, base, deps) {
+  const up = await hearMatters(c, j, base, deps);
+  // the review on file says where the concept's talks stand
+  const review = c.reviews.at(-1)?.abs;
+  const talks = c.talks.talks.filter((t) =>
+    t.id.startsWith(`${base.job}/concept-`));
+  // a run writes only in its own job folder: a review carried on from a
+  // copy's record stays as its own run left it
+  const elsewhere = review && c.dir
+    && path.relative(c.dir, path.resolve(review)).startsWith('..');
+  if (review && !elsewhere) {
+    stampTalk(review,
+      talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
+  }
+  return up;
+}
+
+async function hearMatters(c, j, base, deps) {
+  for (const name of Object.keys(MATTERS)) {
+    // the version judged: a ruled remake files a later one as it goes
+    const { version } = c.doc.record.envelope;
+    const t = await hearOne(c, j, name, base, deps);
+    // a ruling is on the version it was made on, not on a later one
+    if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
+      || !spokeOf(t, version)) continue;
+    const ruling = ruledText(t);
+    if (t.stands !== false) return { accept: true };
+    return t.acted ? { remade: true } : { reject: ruling };
+  }
+  return null;
+}

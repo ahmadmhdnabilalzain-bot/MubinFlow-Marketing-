@@ -8,7 +8,7 @@ Read this file to find the right method. Older files stay in
 
 - [Rescue an inherited failing account](rescue-an-account.md): read when
   a live account is losing money now; first 72 hours and 30 days.
-- [Agency scorecard](agency-scorecard.md): read to judge a runner or to
+- [Agency scorecard](media-runner-scorecard.md): read to judge a runner or to
   choose agency or in-house.
 - [Paid tool stack](paid-tool-stack.md): read before suggesting a paid
   tool; free first, paid marked "needs the owner".

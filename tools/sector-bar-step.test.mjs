@@ -16,6 +16,8 @@ import { cutInto, fetchSheets, kindOf, referenceSheets, sameCounts }
   from './lib/sector-bar-sheets.mjs';
 import { barFor } from './lib/sector-bar.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
+import { had,ruled } from './lib/had-testkit.mjs';
+import { dropper } from './lib/drop-testkit.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const put = (file, text) => {
@@ -48,6 +50,8 @@ function world(over = {}) {
   const file = put(path.join(dir, 'order.json'), JSON.stringify({
     orderId: 'o-1', client: 'demo', sector: 'software', records: [
       { artifact: 'website-build', buildDir: 'build', finished: 'a' }],
+    // the contact check of this build has passed (its own tests)
+    contactChecks: [{ record: '1|build|a', outcome: 'pass' }],
     ...over }));
   const walk = async () => Object.fromEntries(['main', 'menu', 'phone']
     .map((k) => [k, [1, 2, 3, 4].map((i) => put(path.join(dir, 'walk',
@@ -60,6 +64,22 @@ function world(over = {}) {
 const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
+  // the contact check of a rebuilt site: the specialist, then the signer
+  if (q.step === 'contact-check') {
+    return { ...base, text: JSON.stringify({ findings: [], leads: [],
+      summary: 'Every page leads a visitor to contact.' }) };
+  }
+  if (q.step === 'contact-sign') return { ...base, text: '{"sign":true}' };
+  if (q.step === 'talk') {
+    const asks = (w) => q.task.includes(w);
+    const text = asks('"stands"') ? ruled('It goes back.', false)
+      : asks('names nothing of theirs')
+        ? '{"settled":true,"words":"I take the build."}'
+      : asks('"settled"')
+        ? '{"settled":false,"words":"The concept is weak."}'
+        : had('I have it.');
+    return { ...base, text };
+  }
   if (q.step === 'review') {
     const points = barFor({ sector: 'software' }).points;
     return { ...base, text: '', barAnswers: Object.fromEntries(points
@@ -90,12 +110,14 @@ test('blind: letters only, the same sheets of every walk, then every '
   const asked = [];
   assert.deepEqual(await step(w, judge(2, [], asked)), { ok: true });
   // one blind call for each reference, never more than 20 pictures
-  const ranks = asked.slice(0, -1);
-  const check = asked.at(-1);
-  assert.ok(asked.length > 1);
+  const compared = asked.filter((q) => q.step !== 'talk');
+  const ranks = compared.slice(0, -1);
+  const check = compared.at(-1);
   assert.equal(ranks.length, STUDIES.length);
-  assert.equal(asked.length, STUDIES.length + 1);
-  assert.ok(asked.every((q) => q.files.length <= 20));
+  assert.equal(compared.length, STUDIES.length + 1);
+  // then one word of the comparing seat's own for the builder
+  assert.equal(asked.length, compared.length + 1);
+  assert.ok(compared.every((q) => q.files.length <= 20));
   const [rank] = ranks;
   const sent = `${rank.task} ${rank.files.map((f) => f.name).join(' ')}`;
   for (const s of STUDIES) assert.doesNotMatch(sent, new RegExp(s.store));
@@ -237,3 +259,68 @@ test('a build changed after it passed is compared again', async () => {
   assert.deepEqual(await step(w, judge(2)), { ok: true });
   assert.equal(read(w.file).barCompare.length, 2);
 });
+
+/** Four runs of a weak site with a builder that does `plan`, the `at`-th
+ * call dropped once. */
+async function bounced(plan, at) {
+  const w = world();
+  const { calls, may } = dropper(at);
+  const told = [];
+  const threw = [];
+  const maker = async (c) => {
+    told.push(c.differences);
+    may('build');
+    if (plan[told.length - 1] === 'refuse') {
+      return { ok: false, code: 'failed', message: 'no' };
+    }
+    put(path.join(w.dir, 'build', 'index.html'),
+      `<p>${told.length}</p><a href="tel:+97140000000">Call us</a>`);
+    return { records: [{ artifact: 'website-build', buildDir: 'build',
+      finished: `r${told.length}` }], doc: { envelope: { version: 1 },
+      body: {} } };
+  };
+  const flow = { main: async ([, file, rec]) => put(file, JSON.stringify({
+    ...read(file), records: [...read(file).records, read(rec)] })) };
+  const judged = judge(0);
+  const ask = async (q) => {
+    may(q.step);
+    return judged(q);
+  };
+  for (let n = 0; n < 4; n += 1) {
+    await barCompareStep({ file: w.file, jobNumber: 'J1', maker, flow,
+      deps: deps(w, ask) }).catch((e) => threw.push(e.message));
+  }
+  const rows = (read(w.file).approvals ?? []).filter((r) => r.kind === 'held');
+  const held = [...new Set(rows.map((r) => r.seat))].sort().join('+');
+  return { calls, told, rows: rows.length, held, threw };
+}
+
+for (const plan of [['refuse', 'new'], ['new', 'new']]) {
+  test(`bar ${plan.join(' then ')}: a drop at any call ends the same`,
+    async () => {
+      const want = await bounced(plan, 0);
+      assert.deepEqual(want.threw, [], 'the clean run throws nothing');
+      assert.ok(want.calls.names.includes('contact-check'));
+      assert.ok(want.told[1].includes('It goes back.') || plan[0] === 'new');
+      const bad = [];
+      for (let at = 1; at <= want.calls.n; at += 1) {
+        const got = await bounced(plan, at);
+        const { dropped } = got.calls;
+        const own = got.threw.filter((x) => !/dropped/.test(x));
+        // a repair that died may be charged: it is one of the two
+        // each seat that would be held is held, with no more notes; a
+        // repair that died may be charged and leave the builder held too
+        const same = got.told.length <= BAR_REPAIRS && (dropped === 'build'
+          ? want.held.split('+').every((s) => got.held.includes(s))
+          : got.held === want.held && got.rows <= want.rows
+            && got.told.length === want.told.length);
+        if (!same || own.length) {
+          bad.push(`call ${at} (${dropped}): built ${got.told.length} for ${
+            want.told.length}, held ${got.held}/${got.rows} for ${
+            want.held}/${want.rows} ${own[0] ?? ''}`);
+        }
+      }
+      assert.deepEqual(bad, [], `clean: ${want.held}/${want.rows}, ${
+        want.calls.n} calls`);
+    });
+}

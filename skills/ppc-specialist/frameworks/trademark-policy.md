@@ -31,24 +31,6 @@ ad itself, not on the landing page alone [S4101].
 - Warning: a trademark breach does not lead to immediate suspension;
   Google warns at least 7 days before suspending an account [S4101].
 
-## What Microsoft Advertising does
-
-- It allows fair use of a trademark in ad text: resellers or
-  third-party sellers of authentic goods, where the page shows how to
-  buy; information and comparison sites; ordinary dictionary use
-  [S4102].
-- Comparative advertising is permitted, and claims must be
-  substantiated: the destination cites the source and date [S4102].
-- It expects the owner to contact the advertiser first, and takes a
-  complaint through its Intellectual Property Concern Form only if
-  the concern is unresolved [S4102].
-- Certain terms prone to abuse or impersonation may be restricted or
-  blocked, and an appeal may need documents [S4102].
-- Ads may not modify a trademark with words such as "replica" or
-  "inspired by" [S4102].
-- The page states nothing on keywords. Do not assume the Google rule
-  for keywords holds on Microsoft [unverified].
-
 ## Decision rules for the client's questions
 
 1. Rival's name as a keyword: allowed by Google's page, so the
@@ -74,8 +56,7 @@ ad itself, not on the landing page alone [S4101].
    line it breaks.
 3. Google: the owner files a complaint against the advertiser's
    URL, for the countries and industries where the owner has shown its
-   rights [S4101]. Microsoft: contact the advertiser first, then the
-   concern form [S4102]. The client's authorised person files; the
+   rights [S4101]. The client's authorised person files; the
    agent prepares the pack.
 4. Hold the brand campaign meanwhile ([brand bidding](brand-bidding.md)).
 5. Review again after 14 days [judgment]. Complaints do not undo past

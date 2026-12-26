@@ -157,7 +157,10 @@ const PAGE = [`<!doctype html>`,
   `<body><header>Demo Bakery</header><main><h1>Cakes made for you</h1>`,
   `<p>${ANSWER}</p>`,
   ...SECTIONS.map(([h, t]) => `<h2>${h}</h2>\n<p>${t}</p>\n<p>${MORE}</p>`),
-  `</main><footer>Demo Bakery, Dubai</footer></body></html>`].join("\n");
+  `</main><footer>Demo Bakery, Dubai`,
+  // the client's own number: every page leads to contact (5di)
+  `<a href="https://wa.me/971500000001">Order on WhatsApp</a>`,
+  `</footer></body></html>`].join("\n");
 
 /** The design seat's recorded answer to which depth the site carries
  * (5bb): live 3D, which its design unit then asks the build for. */
@@ -169,6 +172,9 @@ const RICH = JSON.stringify({ routes: [{ kind: "live-3d",
 export const thrown: string[] = [];
 /** What the flow's own `step` and `build` refused: none now (WL-5). */
 export const refusals: string[] = [];
+
+const SETTLED = JSON.stringify({ settled: true,
+  words: "I have it and build the picture on it." });
 
 /** The seats of the makers at their edge (4sm): the model's and the
  * picture model's answers are recorded; the makers, their gates and
@@ -197,8 +203,11 @@ export function websiteSeams(card?: { order(): string;
     ask: stepAsk(async (r: { system: string; unit?: string;
       task: string }) => planningSaid(r) ?? (r.unit ? designSaid({
       unit: r.unit, task: r.task, model: "claude-sonnet-5-6" }) : {
-        text: /"routes"/.test(r.task) ? RICH
-          : /Web Developer/.test(r.system) ? PAGE : "a prompt",
+        // a talk asks for its yes or no in words: answered as asked,
+        // whatever the material it quotes says
+        text: r.task.includes('{"settled":true|false') ? SETTLED
+          : /"routes"/.test(r.task) ? RICH
+            : /Web Developer/.test(r.system) ? PAGE : "a prompt",
         costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
     // the planning agent answers as a real one; the browser tries of the

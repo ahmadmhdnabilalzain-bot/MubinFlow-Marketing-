@@ -1,0 +1,12 @@
+[
+  {
+    "id": "5di",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/five-services.test.mjs",
+      "tools/no-email-marketing.test.mjs"
+    ],
+    "fix": "None needed; the test fails when a sixth service returns"
+  }
+]

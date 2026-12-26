@@ -9,7 +9,7 @@ service plan is approved, full payment is received and the
 
 ## Inputs
 
-`client-brief`, the approved `service-plan` (rounds sold), the
+`client-brief`, the approved order terms (rounds sold), the
 client's own files (an old mark, a
 card, a sign photograph), the terms the client accepted.
 
@@ -25,8 +25,8 @@ card, a sign photograph), the terms the client accepted.
    `client-brief` and open talk (5by); ask only what is missing, one
    question at a time. Done when each field is filled or says why not.
 4. Build the usage list: every place the mark will appear, each with
-   a size (card, sign, vehicle, stamp, app icon, favicon, social
-   avatar, invoice head). Done when each use has a size and a
+   a size (card, sign, vehicle, stamp, home-screen icon, favicon, social
+   avatar, letterhead). Done when each use has a size and a
    background (light, dark, photo, one colour).
 5. Settle the names. Write the name as the client writes it. A
    Latin brand name stays in Latin letters, never transliterated

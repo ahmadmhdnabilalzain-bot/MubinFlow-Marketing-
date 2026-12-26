@@ -1,15 +1,14 @@
 // The CRM connector: reads a client's contacts and deals from HubSpot
-// or Zoho CRM, writes a lead into either with its source and the basis
-// it is held on (once per idempotency key), and reads a client's
-// Klaviyo lists and flows. Every answer is `ok` or a refusal with a
-// code (`src/call.ts`); the provider's words are data. Keys come from
-// Secrets, one call at a time. See README.
+// or Zoho CRM, and writes a lead into either with its source and the
+// basis it is held on (once per idempotency key). Every answer is `ok`
+// or a refusal with a code (`src/call.ts`); the provider's words are
+// data. Keys come from Secrets, one call at a time. See README.
 import { marketingGuard } from "@payroll/marketing/marketing";
 import { DEFAULT_PURPOSE, type CrmCtx, type CrmOptions } from "./ctx";
 import { fetchHttp, withTimeout } from "./http";
 import { memoryHeld } from "./held";
 import { memoryLedger } from "./ledger";
-import { readContacts, readDeals, readFlows, readLists } from "./read";
+import { readContacts, readDeals } from "./read";
 import { memorySeen } from "./screen";
 import { heldLeads, releaseLead, screenLead } from "./intake";
 import { writeLead } from "./write";
@@ -22,7 +21,6 @@ export type { CrmLedger, Entry } from "./ledger";
 export { memoryLedger } from "./ledger";
 export type { Code } from "./call";
 export { BASES, LeadInput, SOURCES } from "./lead";
-export { KLAVIYO_REVISION } from "./klaviyo";
 export type { HeldLead, HeldStore } from "./held";
 export { memoryHeld } from "./held";
 export type { Seen, Verdict } from "./screen";
@@ -55,10 +53,5 @@ export function createCrmConnector(o: CrmOptions) {
       readContacts(ctx, client, input),
     readDeals: (client: string, input: object) =>
       readDeals(ctx, client, input),
-    /** Reads: Klaviyo `{ cursor? }`. */
-    readLists: (client: string, input: object) =>
-      readLists(ctx, client, input),
-    readFlows: (client: string, input: object) =>
-      readFlows(ctx, client, input),
   }, "invalid-input");
 }

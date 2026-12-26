@@ -24,7 +24,10 @@ const free = <T>(fn: () => T) => Promise.resolve(fn());
 describe("the website read-back on the order file", () => {
   it("keeps a payment written while the seat was out", async () => {
     const o = orderDir({});
-    const seat = async () => {
+    const seat = async (a: { system: string }) => {
+      // asked to take the page, the account manager says so
+      if (a.system.includes("Confirm or not")) return { text:
+        '{"settled":true,"words":"I take the page."}' };
       fs.writeFileSync(o.file, JSON.stringify({ ...o.read(),
         payments: [{ event: { id: "e1" } }] }));
       return { text: '{"summary":{"en":"","ar":""},"facts":{}}' };
@@ -54,7 +57,7 @@ describe("the read-back step", () => {
         list: async () => ({ ok: true,
           records: [{ record: { order: "o1" } }] }),
         get: async () => ({ ok: true,
-          record: { service: "logo-identity" } }) } } };
+          record: { service: "logo-identity", state: "paid" } }) } } };
     const step = readBackStep(h as never, { page: async (p) => {
       asked.push(p.client);
       if (p.client === "a") throw new Error("seat down");

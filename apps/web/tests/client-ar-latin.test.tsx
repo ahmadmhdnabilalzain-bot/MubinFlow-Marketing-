@@ -88,6 +88,8 @@ const ok = <T,>(value: T) => ({ ok: true as const, value });
 
 // what each order can do now is its own module's business
 vi.mock("../src/server/data/order-truth", () => ({
+  orderServices: async () => [],
+  answersDue: async () => undefined, heldWhy: async () => undefined,
   truthOf: async (_s: unknown, _c: string,
     orders: { id: string; state: string }[]) => new Map(orders.map((o) =>
     [o.id, { payable: o.state !== "paid", step: null }])),
@@ -212,6 +214,7 @@ const screens: Record<string, () => Promise<unknown>> = {
 // brand names, money codes and the sample data the mocks hold
 const DATA = ["MubinFlow", "Cloudflare", "GoDaddy", "WhatsApp", "Instagram",
   "TikTok", "YouTube", "Facebook", "LinkedIn", "Snapchat", "Pinterest",
+  "Reddit",
   "Google", "WordPress", "Shopify", "Threads", "Zernio", "AED", "SEO",
   "GEO", "PDF", "Recommendation", "Three options.", "What do you sell?",
   "So the plan fits.", "Fresh bread every morning.", "Noor Owner",

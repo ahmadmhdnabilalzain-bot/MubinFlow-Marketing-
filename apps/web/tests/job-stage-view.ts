@@ -25,8 +25,6 @@ export async function seedBuild(kit: HostKit, job: string,
       CLIENT, jobNumber: job, envelope: { ...base, client: CLIENT,
         version: v, status: draft ? "draft" : "signed-off",
         ...(draft ? {} : { signOff }) },
-      ...(a === "qa-report" ? { key: opts.qaOnly ? "final" : "launch",
-        period: new Date().toISOString().slice(0, 10) + "-1d" } : {}),
       body } as never);
     if (!r.ok) throw new Error(`${a}: ${r.message}`);
   }

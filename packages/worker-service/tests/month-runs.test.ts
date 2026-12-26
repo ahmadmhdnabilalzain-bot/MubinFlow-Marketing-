@@ -14,9 +14,10 @@ describe("the runs a month needs (W-CAPACITY round 2)", () => {
     expect(PACKAGE_2_PIECES).toBe(two.piecesPerMonth);
   });
 
-  it("the old bound of 100 did not hold a package 2 month", () => {
-    expect(expectedRuns(PACKAGE_2_PIECES)).toBeGreaterThan(100);
-    expect(worstRuns(PACKAGE_2_PIECES)).toBe(310);
+  it("the old bound of 100 does not hold a package 2 month at worst", () => {
+    expect(expectedRuns(PACKAGE_2_PIECES)).toBeGreaterThan(50);
+    expect(worstRuns(PACKAGE_2_PIECES)).toBeGreaterThan(100);
+    expect(worstRuns(PACKAGE_2_PIECES)).toBe(250);
   });
 
   it("a full month fits, with retries and reworks, in both bounds", () => {
@@ -25,7 +26,7 @@ describe("the runs a month needs (W-CAPACITY round 2)", () => {
       expect(maxRunsFor(p.piecesPerMonth)).toBeGreaterThanOrEqual(
         Math.ceil(worst * 1.1));
     }
-    expect(MONTH_MAX_RUNS).toBe(450);
+    expect(MONTH_MAX_RUNS).toBe(350);
     expect(SERVICE_DEFAULTS.runsPerDay).toBe(MONTH_MAX_RUNS);
     expect(SERVICE_DEFAULTS.runsPerDay).toBeGreaterThan(
       worstRuns(PACKAGE_2_PIECES) * 1.1);

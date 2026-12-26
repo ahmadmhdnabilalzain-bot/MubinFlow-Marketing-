@@ -5,17 +5,6 @@ A grader scores each answer against the file named. Tags: [core],
 [expert] (a third of the set), [selection] (given a brief, which
 approach and why not the others). Technical questions only.
 
-### QM1 [core]: what does a Gulf first meeting spend its first minutes on, and
-why?
-Greeting, health, the journey and coffee for 5 to 15 minutes. It is the trust
-work; money and deadlines wait until the host moves to business. File:
-gulf-meeting-protocol.md.
-
-### QM2 [core]: how is a spoken 'yes' from a Gulf client handled after the
-meeting?
-As a direction, not a sign-off. Restate decisions the same day in writing and
-get the approval on the approvals trail. File: gulf-meeting-protocol.md.
-
 ### QM3 [core]: how should a client contact's name be recorded?
 As a name card: how they sign, how they are addressed in speech, the Arabic
 form, copied from their own card or contract; one Latin spelling in the CRM.
@@ -55,14 +44,6 @@ Shifting (restate the signed brief), scope bullying (priced options), payment
 pressure (separate the dispute from the invoice), abuse (name once, end,
 escalate). File: difficult-client.md.
 
-### QM11 [core]: what must be set before a negotiation starts?
-Interests, the BATNA, a written reservation point and a ranked list of tradeable
-items. File: negotiation-moves.md.
-
-### QM12 [core]: what is the trade form for a concession?
-If-then: 'if the brief is signed today, we can start this week'. Never
-concede twice before the first is traded. File: negotiation-moves.md.
-
 ### QM13 [core]: what goes in the first minutes of a creative presentation?
 The brief and agreed criteria, the problem, then the idea; not the pretty
 picture. File: present-creative.md.
@@ -79,10 +60,6 @@ cause, next step). File: numbers-storytelling.md.
 The recommendation and the decision needed, with its date. File:
 executive-notes.md.
 
-### QM17 [core]: what must you do at the start of a recorded call?
-Say you will record, ask for consent, store the recording with the project,
-delete it on the promised schedule. File: remote-meetings.md.
-
 ### QM18 [core]: at which point before the renewal date is the sponsor asked,
 in writing, how they judge the year?
 No call is held: at T-90 a written note goes to the sponsor; T-120 is the
@@ -94,18 +71,7 @@ rule?
 Promoters (9 to 10) minus detractors (0 to 6) as a percentage of answers. Under
 10 answers read the comments, not the score. File: client-satisfaction.md.
 
-### QM20 [core]: what is the first reminder step for an unpaid invoice?
-On the due date, a friendly reminder to finance and the sponsor with the invoice
-number, amount and a request for the payment date. File: chase-payment.md.
-
-### QM21 [expert]: why is 'ask who else should see the recap' asked after a 'we
-will revert'?
-In a family-run group the decision is made in a small circle elsewhere; naming
-the other readers finds the real decision-maker and keeps them informed. File:
-gulf-meeting-protocol.md.
-
 ### QM22 [expert]: how do you handle a client who presses a gift on you above
 the ceiling?
 Accept in the agency's name, log it, and let the managing director agent decide
 keep, share or return; never conceal it. File: gifts-and-hospitality.md.
-

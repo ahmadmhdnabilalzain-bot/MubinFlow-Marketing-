@@ -4,10 +4,12 @@
 // scripted and act through the real tool host and the real product
 // store (nothing paid); the live run is filed under lab/w-flow-make.
 import test from 'node:test';
+import { had, ruled } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
+import { orderTalkProblems } from './lib/talk-gate.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
 import { councilCommand } from './lib/visual-flow-council.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
@@ -329,7 +331,8 @@ test('a document the signer returns is revised by its maker and '
     submits(briefInput(order)),
     signs('demo-bakery', 'client-brief', 'return'),
     submits(briefInput(order, 'for-review', 2, [fixed('s1-1')])),
-    signs('demo-bakery', 'client-brief', 'pass', 2)));
+    signs('demo-bakery', 'client-brief', 'pass', 2),
+    says('{"settled":true,"words":"my points are met"}')));
   assert.equal(b.code, 0, b.out);
   const recs = read(w.file).records.filter((r) =>
     r.artifact === 'client-brief');
@@ -347,18 +350,21 @@ const returnsTo = (order, n) => {
   for (let v = 1; v <= n; v += 1) {
     steps.push(submits(briefInput(order, 'for-review', v,
       v > 1 ? [fixed(`s${v - 1}-1`)] : [])),
-    signs('demo-bakery', 'client-brief', 'return', v));
+    signs('demo-bakery', 'client-brief', 'return', v,
+      v > 1 ? [`s${v - 1}-1`] : []));
   }
   return steps;
 };
 
-test('4rd: after two returns the seat above signs; no person is asked',
+test('4rd: after three returns the seat above signs; no person is asked',
   async () => {
     const w = await withRead('escalate');
     const order = read(w.file);
-    const steps = [...returnsTo(order, 2),
-      submits(briefInput(order, 'for-review', 3, [fixed('s2-1')])),
-      signs('demo-bakery', 'client-brief', 'pass', 3, ['s2-1'])];
+    const steps = [...returnsTo(order, 3),
+      submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
+      signs('demo-bakery', 'client-brief', 'pass', 4, ['s3-1']),
+      // the seat above signed: the signer who returned it confirms
+      says('{"settled":true,"words":"my points are met"}')];
     const b = await run('make', w.file, 'client-brief', w.o,
       inOrder(...steps));
     assert.equal(b.code, 0, b.out);
@@ -367,28 +373,73 @@ test('4rd: after two returns the seat above signs; no person is asked',
       && r.kind === 'sign-off');
     assert.deepEqual(recs.map((r) => `${r.role}:${r.verdict}`), [
       'account-manager:changes-asked', 'account-manager:changes-asked',
-      'managing-director:approved']);
+      'account-manager:changes-asked', 'managing-director:approved']);
     assert.ok(recs.every((r) => r.decidedBy === r.role));
     assert.deepEqual(o.approvals.map((e) => e.kind === 'escalation'
       ? `escalation ${e.from}>${e.to}` : `${e.kind} ${e.seat}`),
     ['escalation account-manager>managing-director',
       'approval managing-director']);
+    const talk = recs.at(-1).talks[0];
+    assert.equal(talk.state, 'confirmed');
+    assert.equal(talk.turns.at(-1).by, 'account-manager');
   });
+
+const NO = ruled('It is not used.', false);
+const YES = ruled('It goes on as it is.');
+
+test('at the limit a ruling that stands is had, and the ruler reads one '
+  + 'more version', async () => {
+  const w = await withRead('limit-stands');
+  const order = read(w.file);
+  const steps = [...returnsTo(order, 3),
+    submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
+    signs('demo-bakery', 'client-brief', 'return', 4),
+    says(YES), says(had('I have it.')), says(had('Had.')),
+    // the last seat's own talk: the ruler is its asker, so one side has it
+    says(YES), says(had('Had.')),
+    submits(briefInput(order, 'for-review', 5,
+      [fixed('s3-1'), fixed('s4-1')])),
+    signs('demo-bakery', 'client-brief', 'pass', 5, ['s3-1', 's4-1'])];
+  const b = await run('make', w.file, 'client-brief', w.o,
+    inOrder(...steps));
+  assert.equal(b.code, 0, b.out);
+  const signed = read(w.file).records.filter((r) =>
+    r.artifact === 'client-brief' && r.kind === 'sign-off').at(-1);
+  assert.deepEqual([signed.role, signed.verdict],
+    ['managing-director', 'approved']);
+});
 
 test('4rd: the final seat returning it holds the document, filed with '
   + 'no record and no person asked', async () => {
   const w = await withRead('limit');
   const order = read(w.file);
-  const steps = [...returnsTo(order, 2),
-    submits(briefInput(order, 'for-review', 3, [fixed('s2-1')])),
-    signs('demo-bakery', 'client-brief', 'return', 3)];
+  const steps = [...returnsTo(order, 3),
+    submits(briefInput(order, 'for-review', 4, [fixed('s3-1')])),
+    signs('demo-bakery', 'client-brief', 'return', 4),
+    // no run is left: each open talk goes up, is ruled and is had
+    says(NO), says(had('I have it.')), says(had('Had.')),
+    says(NO), says(had('I have it.')), says(had('Had.'))];
   const b = await run('make', w.file, 'client-brief', w.o,
     inOrder(...steps));
   assert.equal(b.code, 1);
-  assert.match(b.out, /make-held: managing-director, the final seat/);
+  assert.match(b.out, /make-held: managing-director ruled client-brief/);
   assert.doesNotMatch(b.out, /a person decides/);
   assert.deepEqual(read(w.file).records.filter((r) =>
     r.artifact === 'client-brief'), []);
+  assert.deepEqual(orderTalkProblems(read(w.file)), []);
+});
+
+test('an order stopped from outside keeps the sign-off talk open on the '
+  + 'order, and cannot close', async () => {
+  const w = await withRead('stopped');
+  const order = read(w.file);
+  // the maker's mending run is never answered
+  const b = await run('make', w.file, 'client-brief', w.o, inOrder(
+    submits(briefInput(order)),
+    signs('demo-bakery', 'client-brief', 'return')));
+  assert.equal(b.code, 1);
+  assert.match(orderTalkProblems(read(w.file)).join(),
+    /client-brief\/sign-off\/account-manager: .* not confirmed/);
 });
 
 test('a brand is not translated (LEDGER 4pu): the Arabic name is in '

@@ -10,6 +10,9 @@ import { askRich } from './lib/rich-ask.mjs';
 import { buildPlanProblems, designRich, PLAN_FILE, planFromRecords,
   richProblems, writePlan } from './lib/rich-media-record.mjs';
 
+// the maker's seat takes what it is given
+const yes = async () => '{"settled":true,"words":"I work from it."}';
+
 const refs = ['https://example.com/'];
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rich-'));
 const put = (dir, name, text) => {
@@ -97,7 +100,8 @@ test('the design seat is asked, and a bad answer refuses the step',
   async () => {
     const answer = (text) => async () => ({ text, costUsd: 0.01 });
     const good = await askRich({ name: 'x' },
-      answer(JSON.stringify(design('film').richMedia)));
+      answer(JSON.stringify(design('film').richMedia)), undefined, undefined,
+      { say: yes });
     assert.equal(good.richMedia.routes[0].kind, 'film');
     const bad = await askRich({ name: 'x' }, answer('{"routes":[]}'));
     assert.match(bad.refusal, /names none/);

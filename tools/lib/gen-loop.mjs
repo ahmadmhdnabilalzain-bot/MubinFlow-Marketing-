@@ -10,6 +10,7 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
+import { withUsage } from "./usage.mjs";
 import { promptOf } from './preview-prompt.mjs';
 import { withActions } from "./actions.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
@@ -21,7 +22,9 @@ import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
-import { makeJudged } from "./gen-loop-make.mjs";
+import { makeJudged, sheetTask } from "./gen-loop-make.mjs";
+import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
+import { partOf } from "./gen-loop-part.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
 import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
   from "./loop-record.mjs";
@@ -42,7 +45,9 @@ const FORM = {
   adjust: "Apply every adjustment. Answer one JSON object: "
     + '{"outcomes":[{"index","status":"applied|refused","reason"}],'
     + '"text":"the adjusted draft"}.',
+  ...TALK_FORM,
 };
+const MAKER_STEPS = ["draft", "adjust", "ack"];
 
 async function ask(ctx, step, model, task, files = []) {
   // the segments ride in the message, not the system argument: the
@@ -50,11 +55,13 @@ async function ask(ctx, step, model, task, files = []) {
   const seg = carried(ctx.pool.segments);
   const system = step === "review" && ctx.media ? FORM[step] + FOLLOWED
     : FORM[step];
-  const want = step === "review" ? isOpus : isSonnet;
+  const want = MAKER_STEPS.includes(step) ? isSonnet : isOpus;
   if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
   // the job's actions reach the door whichever seam the site wired
   const a = await withActions({ actions: ctx.job.actions,
     kind: ctx.job.kind, model: ctx.job.model }, () => ctx.ports.model({
+    ...(step === "draft" || step === "adjust"
+      ? { work: step } : { channel: "loop-review" }),
     step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
     segments: ctx.pool.segments, job: ctx.job }));
@@ -62,7 +69,7 @@ async function ask(ctx, step, model, task, files = []) {
     + `served by ${a.model}`);
   // a render made from this text names this call as its plan (4tz)
   // (a review writes no prompt: the draft's call stays the plan)
-  if (step !== "review") ctx.planId = a.callId;
+  if (step === "draft" || step === "adjust") ctx.planId = a.callId;
   if (step === "draft") ctx.prompt.writer = a.callId;
   if (step === "review") {
     ctx.prompt.review = a.callId;
@@ -152,8 +159,17 @@ async function adjustStep(ctx, draft, review) {
   }
   const a = await applied(ctx, draft.text, review.adjustments);
   ctx.record.adjustments = a.rows;
+  return talked(ctx, review, a.text);
+}
+
+/** The review talk, filed with all it needs at every turn. */
+async function talked(ctx, review, first) {
+  const save = (text) => ctx.part?.save({ record: ctx.record, review, text,
+    prompt: ctx.prompt, planId: ctx.planId, extra: ctx.ports.keep?.() });
+  const text = await reviewTalk(ctx, review, first,
+    { ask, applied, handed, save });
   mark(ctx.record, "adjust", "done");
-  return a.text;
+  return text;
 }
 
 /** Who rendered: the model and the route the render port names. */
@@ -162,7 +178,7 @@ function noteRender(record, r) {
 }
 
 /** What gen-loop-make.mjs asks of the loop for one made thing. */
-const makeSteps = (ctx) => ({
+const makeSteps = (ctx, save) => ({
   fit: (text) => fitted(ctx, text,
     guidelinesOf(ctx.job.premakeConfig ?? current()).files),
   render: async (answer) => {
@@ -176,12 +192,20 @@ const makeSteps = (ctx) => ({
     return r;
   },
   judge: (task, files) => judged(ctx, handed(ctx, "judge", task), files),
-  mend: async (plan, faults) => (await applied(ctx, plan, faults)).text,
+  mend: (plan, faults) => applied(ctx, plan, faults),
+  sheet: (plan, made) => handed(ctx, "judge", sheetTask(ctx, plan, made)),
+  seats: { say: (seat, step, task, files) => withUsage({ role: seat,
+    step: `loop-talk-${step}` }, () => ask(ctx, step, step === "ack"
+    ? ctx.models.draft : ctx.models.review, task, files)), save },
 });
 
 async function finalStep(ctx, adjusted, media) {
-  const content = media
-    ? (await makeJudged(ctx, adjusted, makeSteps(ctx))).content : adjusted;
+  // the make talk is taken up from the sheet as it was made
+  const save = () => ctx.part?.save({ record: ctx.record, stage: "make",
+    text: adjusted, prompt: ctx.prompt, planId: ctx.planId,
+    extra: ctx.ports.keep?.() });
+  const content = media ? (await makeJudged(ctx, adjusted,
+    makeSteps(ctx, save))).content : adjusted;
   mark(ctx.record, "final", "done");
   ctx.record.finalHash = sha(content);
   ctx.record.status = "final";
@@ -190,7 +214,8 @@ async function finalStep(ctx, adjusted, media) {
 
 /** Runs the five steps of one job. `job`: { id, kind, service,
  * segments, task, madeBy?, inputs?, premakeConfig? }. `ports`:
- * { model(call), render?(call), pool?(job), config? }. Returns
+ * { model(call), render?(call), pool?(job), config?, folder?, part?, keep?(),
+ * restore?(x) } (what a port gets back when a talk is taken up). Returns
  * { content, record }; `content` is null while the review is held
  * (the draft is then in `draft`, never final). */
 export async function generate(job, ports) {
@@ -198,13 +223,24 @@ export async function generate(job, ports) {
   const models = loopModels(cfg);
   const { media } = kindInfo(cfg, job.kind);
   const pool = (ports.pool ?? ((j) => openPool(j, undefined, cfg)))(job);
-  const record = { version: 1, job: job.id, kind: job.kind,
+  const record = { version: 2, job: job.id, kind: job.kind,
     service: pool.services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
     status: "open" };
-  const ctx = { job, ports, models, pool, record, media, prompt: {} };
+  const part = ports.part ?? partOf(job, ports.folder);
+  // the record starts from the talks the job's folder keeps
+  record.talks = part?.had?.record.talks ?? [];
+  // only a test's config may run a talk that a stop would lose
+  if (!part && !cfg.unfiled) {
+    throw new LoopRefusal(`job ${job.id}: no job folder to file its talk `
+      + 'in (give ports.folder, { dir } or { job, root }): nothing is '
+      + 'called');
+  }
+  const ctx = { job, cfg, ports, models, pool, record, media, prompt: {},
+    part };
+  if (ctx.part?.had) return resumed(ctx, ctx.part.had);
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)
@@ -217,10 +253,26 @@ export async function generate(job, ports) {
     return { content: null, draft: draft.text, record };
   }
   const review = await reviewStep(ctx, draft, media);
-  let adjusted = await adjustStep(ctx, draft, review);
-  if (readsRules(cfg, ports)) {
-    adjusted = await ruleStep(ctx, adjusted, applied);
-  }
-  const content = await finalStep(ctx, adjusted, media);
-  return assertDeliverable({ content, record });
+  return ended(ctx, await adjustStep(ctx, draft, review));
+}
+
+/** A run that died in the talk, taken up from its last turn. */
+async function resumed(ctx, had) {
+  Object.assign(ctx.record, had.record);
+  Object.assign(ctx, { prompt: had.prompt, planId: had.planId });
+  ctx.ports.restore?.(had.extra);
+  if (had.stage === "make") return closed(ctx, had.text);
+  return ended(ctx, await talked(ctx, had.review, had.text));
+}
+
+async function ended(ctx, talkedText) {
+  const adjusted = readsRules(ctx.cfg, ctx.ports)
+    ? await ruleStep(ctx, talkedText, applied) : talkedText;
+  return closed(ctx, adjusted);
+}
+
+async function closed(ctx, adjusted) {
+  const content = await finalStep(ctx, adjusted, ctx.media);
+  ctx.part?.done(ctx.record.talks);
+  return assertDeliverable({ content, record: ctx.record });
 }

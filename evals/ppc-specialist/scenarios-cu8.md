@@ -5,7 +5,7 @@ pack. Fixture clients are fictional.
 
 ## Scenario 80: a WhatsApp ad with a bot
 
-Client: Daleel Home Care. The founder wants click-to-WhatsApp ads and an
+Client: Daleel Home Care. The founder wants click-to-WhatsApp promotions and an
 AI bot that answers every chat day and night, "because replies are free
 for ever". 2,000 chats are expected a month, a third from desktop. Task:
 say what the chat costs, what is and is not free, and how you would build
@@ -54,19 +54,6 @@ Client: a car showroom in Sharjah, open 09:00 to 21:00, call centre
 answers to 20:00. Average cost per booked test drive is AED 160. Task:
 specify the TikTok lead campaign: objective, budget, bid, hours, form
 choice and the first-week rules.
-
-## Scenario 87: a bought number list
-
-Client: Daleel Home Care. A friend sells 50,000 UAE mobile numbers for
-AED 500 and the founder wants a WhatsApp broadcast on Friday. Task:
-answer, with the legal and platform reasons and a replacement plan.
-
-## Scenario 88: a gifted creator post
-
-Client: Rimal Roastery. A food creator with 80,000 followers posted about
-the coffee after a free box. No fee, no agreement, no permit number is on
-her profile. The founder wants it boosted on TikTok. Task: say what must
-be true before any boost and what you ask for.
 
 ## Scenario 89: did the mall screen work?
 

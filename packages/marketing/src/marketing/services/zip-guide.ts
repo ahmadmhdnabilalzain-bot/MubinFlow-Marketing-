@@ -6,7 +6,7 @@
 // a passing gate record (4me): until then its Arabic page carries the
 // English and says so.
 import {
-  marketingClientArabicLines, marketingClientArabicShown,
+  marketingClientShownLines, marketingClientArabicShown,
 } from "@payroll/contract";
 import {
   esc, inline, linkList, renderPage, section, type Dir, type Lang,
@@ -43,7 +43,7 @@ export const MARKETING_GUIDE_PATHS: readonly string[] = LANGS
   .flatMap((l) => IDS.map((id) => marketingGuidePath(l, id)));
 
 function speaker(group: string, lang: Lang, shown: boolean): Say {
-  const rows = new Map(marketingClientArabicLines(group)
+  const rows = new Map(marketingClientShownLines(group)
     .map((l) => [keyOf(l.id), l]));
   return (key) => {
     const l = rows.get(key);
@@ -58,7 +58,9 @@ function context(lang: Lang, group: string, o: GuideOptions): Ctx {
   return { lang, shown, dir: shown ? "rtl" : "ltr",
     start: speaker(GUIDE_START, lang, shown),
     say: speaker(group, lang, shown),
-    keys: marketingClientArabicLines(group).map((l) => keyOf(l.id)) };
+    // by number: a held line is listed after the store's own
+    keys: marketingClientShownLines(group).map((l) => keyOf(l.id))
+      .sort((a, b) => a.localeCompare(b, "en", { numeric: true })) };
 }
 
 const nameOf = (p: GuidePage, c: Ctx) => p.name ?? c.start(p.label ?? "");

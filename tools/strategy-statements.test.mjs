@@ -30,7 +30,10 @@ const seat = (answers) => { let n = 0; const prompts = [];
     return { text: JSON.stringify({ statements: answers[n++] }),
       costUsd: 0.1 }; } }; };
 const run = (s, name) => strategyStatements({ brief, facts,
-  out: path.join(dir, name), oldCopy: old }, s, gates);
+  out: path.join(dir, name), oldCopy: old }, s, gates, {
+  // the creative director takes the set it is given
+  ask: async () => ({ text: '{"settled":true,"words":"I draw from it."}',
+    costUsd: 0 }) });
 
 test('files a set that knows the family, and says where', async () => {
   const r = await run(seat([GOOD]), 'ok');

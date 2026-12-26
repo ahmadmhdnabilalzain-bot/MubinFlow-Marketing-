@@ -32,8 +32,7 @@ interviews and a trial, not conjoint.
 4. MaxDiff: show sets of items; respondents pick best and worst; the
    spread ranks features or messages [S6403]. Good to rank 12 to 20
    items; it does not give price.
-5. A/B or pilot price test: the strongest evidence; see
-   [new offer stage-gate](new-offer-stage-gate.md).
+5. A/B or pilot price test: the strongest evidence.
 6. Interviews on value: what they pay now and why.
 
 ## What the price-meter source says (read 2026-12-14)

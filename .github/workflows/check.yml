@@ -3,6 +3,12 @@ on:
   pull_request:
   # by hand, for a pull request that GitHub cannot test-merge
   workflow_dispatch:
+    inputs:
+      ref:
+        description: >-
+          package-suites only: the commit whose packages are tested (empty:
+          the branch's own); for telling an older fault from a new one
+        type: string
   push:
     branches: [main]
 permissions:
@@ -38,6 +44,17 @@ jobs:
             echo "Run npm run gen:text and commit what it changes."
             exit 1
           fi
+  # the owner's standing noes, each attempt tried (LEDGER 5bc)
+  noes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/checks-setup
+      - run: npm run pool
+      - run: npm run noes
   types:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -123,8 +140,13 @@ jobs:
             search-index --latest=false --title "Meaning index" --notes "Built."
           gh release upload search-index .cache/kept/*.tar.gz --clobber
   package-tests:
+    # one core suite a job (tools/test-core.mjs holds the list)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [contract, engine, marketing, marketing-road]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -146,6 +168,77 @@ jobs:
           echo "MARKETING_STUDIO_CHROMIUM=$at" >> "$GITHUB_ENV"
       - run: pnpm --filter @payroll/marketing-studio assets
       - run: npm run test:core
+        env:
+          CORE_SUITE: ${{ matrix.suite }}
+  # every package's own tests but test-core's and the studio's, dealt
+  # into shards of even time by tools/package-suites.mjs
+  package-suites:
+    runs-on: ubuntu-latest
+    # the tests' own limit is on their step; this adds room for a setup
+    # on a slow mirror, seen to take 16 minutes
+    timeout-minutes: 40
+    env:
+      # no test starts a real model: the client would find a dead address
+      ANTHROPIC_BASE_URL: http://127.0.0.1:9
+      NO_PROXY: 127.0.0.1
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.ref || github.sha }}
+      # another commit's code, this branch's list-maker: the list is read
+      # from the checked-out tree, so its own packages run
+      - if: inputs.ref != ''
+        uses: actions/checkout@v4
+        with:
+          path: .ci-tools
+          sparse-checkout: tools
+      - if: inputs.ref != ''
+        run: |
+          for f in package-suites.mjs package-suites-seconds.json \
+              test-core.mjs; do
+            cp ".ci-tools/tools/$f" "tools/$f"
+          done
+          rm -rf .ci-tools
+      - uses: ./.github/actions/checks-setup
+        id: setup
+      # a failed download keeps its own name and fails the job; the suites
+      # still run, on the stand-ins, so none drops out unseen
+      - name: Studio media download
+        run: pnpm --filter @payroll/marketing-studio assets
+      # image-score's tests run its Python ones too, with -I: the libraries
+      # must be the system's, not the runner user's
+      # only the shard that holds image-score pays for its libraries
+      - id: python
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          units=$(node tools/package-suites.mjs ${{ matrix.shard }}/15 --list)
+          case "$units" in *marketing-image-score*)
+            echo "needed=yes" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - if: ${{ !cancelled() && steps.python.outputs.needed == 'yes' }}
+        run: >-
+          sudo python3 -m pip install --break-system-packages
+          -r packages/image-score/py/requirements.txt
+      - name: The browser where the suites look for it, or fail here
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          test -x "$MARKETING_SITE_CHROMIUM" || {
+            echo "::error::no Chromium at '$MARKETING_SITE_CHROMIUM'"
+            exit 1
+          }
+          echo "CHROMIUM_PATH=$MARKETING_SITE_CHROMIUM" >> "$GITHUB_ENV"
+          sudo mkdir -p /opt/pw-browsers
+          sudo ln -sfn "$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium
+      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        timeout-minutes: 22
+        run: >-
+          node tools/tmp.mjs node tools/package-suites.mjs
+          ${{ matrix.shard }}/15
   studio-tests:
     # the rendered studio suites run on the real media; a media or
     # browser gap fails here, it is never a skip
@@ -189,8 +282,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [arabic-nlp, audio-check, captions, clv, image-score,
-          mix-model, topics, video-tools]
+        package: [arabic-nlp, audio-check, captions, image-score, topics,
+          video-tools]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

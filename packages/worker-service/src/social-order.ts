@@ -1,3 +1,4 @@
+import { deliveredFault } from "./social-mix-delivered";
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -7,10 +8,12 @@ import {
 } from "./answer-window";
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
+import { deliveryHold } from "./talk-hold";
 import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
+import { raiseHeld } from "./social-order-held";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
@@ -103,10 +106,13 @@ async function reviseOne(c: Ctx, p: PieceState) {
   const v = await vetted(c, { ...plain({ ...p, ...next }),
     ...(p.request ? { request: p.request } : {}),
     revised: roundsOf(p.revised) });
-  // a change that waits for parts or a take is a hold, not a failure
-  if (!("piece" in v) && v.unprepared) {
-    Object.assign(p, next, { status: "held", check: "unprepared",
+  // a change that waits for parts, a take or a talk is a hold, not a
+  // failure: a retry would buy the change again
+  if (!("piece" in v) && (v.unprepared || v.held)) {
+    Object.assign(p, next, { status: "held",
+      check: v.unprepared ? "unprepared" : "returned",
       reasons: v.reasons, checkedAt: c.at });
+    await raiseHeld(c, p, v.rows);
     await tellHold(c, p);
     return;
   }
@@ -183,6 +189,13 @@ async function remindOne(c: Ctx, p: PieceState, since: string,
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
+  // only a mix that was sold holds the order: without one, rec.mix is
+  // the even share the month is made by
+  const sold = (await c.p.facts(c.client, c.order)).perPeriod;
+  const other = sold && c.rec.mix
+    && deliveredFault(c.rec.pieces, c.rec.mix);
+  if (other) return { ok: false, code: "failed",
+    message: `the order is held for our team: ${other}` };
   const r = await c.p.deliver(c.client, c.order,
     [...c.rec.pieces, ...c.rec.stories ?? []], c.at);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };
@@ -293,6 +306,12 @@ async function finish(c: Ctx, was: boolean, complete: boolean) {
   if (!was && complete) c.rec.allApprovedAt ??= c.at;
   await save(c);
   if (complete && !c.rec.delivered) {
+    const why = await deliveryHold(c.e, c.client, c.order);
+    if (why !== null) {
+      c.out.push({ job: `social-order:${c.order}`, slot: "deliver",
+        state: "held", why });
+      return;
+    }
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:deliver`,
       `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c), true);
     if (ran) c.out.push(ran);

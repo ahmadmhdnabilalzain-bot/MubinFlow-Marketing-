@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2d693a635b",
+   "hash":"h47d2154aaa",
    "tags":[
    "playbooks","frameworks","prompts","examples","model","plan","picture",
    "film"
@@ -17,7 +17,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"h394e892dec",
    "tags":[
    "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
@@ -26,7 +26,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"a743160150",
+   "hash":"h07bce56a85",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "c2pa"
@@ -37,43 +37,41 @@
    [26,2,"S39"],
    [36,2,"S40"],
    [45,2,"S41"],
-   [54,2,"S94"],
-   [66,2,"S95"],
-   [78,2,"S97"],
-   [89,2,"S135"],
-   [102,2,"S15410"],
-   [112,2,"S15411"],
-   [122,2,"S15412"],
-   [132,2,"S15413"],
-   [141,2,"S15414"],
-   [151,2,"S15415"],
-   [160,2,"S15416"],
-   [169,2,"S15417"],
-   [179,2,"S33205"],
-   [189,2,"S38102"],
-   [199,2,"S38103"],
-   [209,2,"S40201"],
-   [222,2,"S40203"],
-   [234,2,"S40209"],
-   [247,2,"S40210"],
-   [259,2,"S40211"],
-   [272,2,"S40212"],
-   [285,2,"S40213"],
-   [295,2,"S40214"],
-   [305,2,"S40215"],
-   [315,2,"S40216"],
-   [325,2,"S40217"],
-   [335,2,"S40218"],
-   [345,2,"S40219"],
-   [355,2,"S40220"],
-   [364,2,"S17630"],
-   [373,2,"S17631"],
-   [382,2,"S17633"],
-   [391,2,"S17640"]
+   [54,2,"S97"],
+   [65,2,"S135"],
+   [78,2,"S15410"],
+   [88,2,"S15411"],
+   [98,2,"S15412"],
+   [108,2,"S15413"],
+   [117,2,"S15414"],
+   [127,2,"S15415"],
+   [136,2,"S15416"],
+   [145,2,"S15417"],
+   [155,2,"S33205"],
+   [165,2,"S38102"],
+   [175,2,"S38103"],
+   [185,2,"S40201"],
+   [198,2,"S40203"],
+   [210,2,"S40209"],
+   [223,2,"S40210"],
+   [235,2,"S40211"],
+   [248,2,"S40212"],
+   [261,2,"S40213"],
+   [271,2,"S40214"],
+   [281,2,"S40215"],
+   [291,2,"S40216"],
+   [301,2,"S40217"],
+   [311,2,"S40218"],
+   [321,2,"S40219"],
+   [331,2,"S40220"],
+   [340,2,"S17630"],
+   [349,2,"S17631"],
+   [358,2,"S17633"],
+   [367,2,"S17640"]
   ]},
   {"file":
    "tools.md",
-   "hash":"65e86f1149",
+   "hash":"h65e86f1149",
    "tags":[
    "model","plan","tools","request","file","film","ledger","made"
   ],"sections":[
@@ -88,7 +86,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"a6daf35782",
+   "hash":"ha6daf35782",
    "tags":[
    "arabic","generation","judgment","compliance","piece","person","face",
    "holds"
@@ -107,7 +105,7 @@
  {"dir":"checklists","files":[
   {"file":
    "before-submit.md",
-   "hash":"a11e7e7b86",
+   "hash":"ha11e7e7b86",
    "tags":[
    "every","layers","request","asset","equal","fails","prompt","accepted"
   ],"sections":[
@@ -121,7 +119,7 @@
   ]},
   {"file":
    "camera-colour-review.md",
-   "hash":"97e7a0e835",
+   "hash":"h97e7a0e835",
    "tags":[
    "shot","move","seconds","colour","light","look","size","line"
   ],"sections":[
@@ -134,7 +132,7 @@
   ]},
   {"file":
    "plan-review.md",
-   "hash":"ffaeadd13c",
+   "hash":"hffaeadd13c",
    "tags":[
    "every","asset","plan","words","names","consent","film","line"
   ],"sections":[
@@ -147,7 +145,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-technician-plate.md",
-   "hash":"971b5632aa",
+   "hash":"h971b5632aa",
    "tags":[
    "plate","street","door","light","person","signed","attempts","client"
   ],"sections":[
@@ -163,7 +161,7 @@
   ]},
   {"file":
    "dar-al-hilwa-sweets-film.md",
-   "hash":"a34c645322",
+   "hash":"ha34c645322",
    "tags":[
    "generations","shots","free","pass","card","estimate","first","limit"
   ],"sections":[
@@ -174,8 +172,8 @@
    [42,2,"Accept rows per shot"]
   ]},
   {"file":
-   "glass-ferry-trailer-plates.md",
-   "hash":"d402e6347a",
+   "glass-ferry-teaser-plates.md",
+   "hash":"h5f20d245ef",
    "tags":[
    "free","invented","pass","plates","captain","ferry","first",
    "generations"
@@ -188,7 +186,7 @@
   ]},
   {"file":
    "late-sign-film.md",
-   "hash":"30d89eab72",
+   "hash":"h30d89eab72",
    "tags":[
    "sign","plate","change","client","generated","goes","order",
    "photograph"
@@ -199,7 +197,7 @@
   ]},
   {"file":
    "najma-website-visuals.md",
-   "hash":"bb5a990434",
+   "hash":"hbb5a990434",
    "tags":[
    "home-hero","edit","picture","asset","home","page","model","tooth"
   ],"sections":[
@@ -221,7 +219,7 @@
   ]},
   {"file":
    "qahwa-pictures.md",
-   "hash":"e3c0c91b92",
+   "hash":"he3c0c91b92",
    "tags":[
    "concept","words","picture","drum-glow","file","bean-path","preview",
    "cup-layers"
@@ -246,7 +244,7 @@
   ]},
   {"file":
    "rimal-film-three-shots.md",
-   "hash":"8435bb7a4f",
+   "hash":"h8435bb7a4f",
    "tags":[
    "frame","attempts","text","light","photograph","accept","hands",
    "setting"
@@ -270,7 +268,7 @@
   ]},
   {"file":
    "sahaab-picture-set.md",
-   "hash":"52943f5c38",
+   "hash":"h52943f5c38",
    "tags":[
    "label","products","photograph","attempts","bottle","edit","hands",
    "accept"
@@ -289,7 +287,7 @@
   ]},
   {"file":
    "shot-plan-from-reports.md",
-   "hash":"4ea2171728",
+   "hash":"h4ea2171728",
    "tags":[
    "shot","client","reason","rival","beats","clip","close","pouring"
   ],"sections":[
@@ -297,7 +295,7 @@
   ]},
   {"file":
    "sidra-court-programme.md",
-   "hash":"7cdd4b4b1d",
+   "hash":"h7cdd4b4b1d",
    "tags":[
    "stills","aerial","cost","count","every","films","list","reads"
   ],"sections":[
@@ -309,7 +307,7 @@
   ]},
   {"file":
    "sweets-attempts.md",
-   "hash":"cce585ff6f",
+   "hash":"hcce585ff6f",
    "tags":[
    "shots","later","measured","attempts","first","hand","re-pilot",
    "ready"
@@ -320,7 +318,7 @@
   ]},
   {"file":
    "tharwa-vat-post.md",
-   "hash":"0a05a3a367",
+   "hash":"h0a05a3a367",
    "tags":[
    "text","accept","left","sizes","th-bg","thirds","abstract","arches"
   ],"sections":[
@@ -335,7 +333,7 @@
   ]},
   {"file":
    "tin-photo-request.md",
-   "hash":"944fc06454",
+   "hash":"h944fc06454",
    "tags":[
    "photographs","film","hours","made","side","back","file","method"
   ],"sections":[
@@ -348,7 +346,7 @@
   ]},
   {"file":
    "zahra-card-preview.md",
-   "hash":"c9b831b3a6",
+   "hash":"hc9b831b3a6",
    "tags":[
    "card","passed","pictures","client","items","open","signed",
    "account-manager"
@@ -360,7 +358,7 @@
   ]},
   {"file":
    "zahra-concept-preview.md",
-   "hash":"8c7f9e771c",
+   "hash":"h8c7f9e771c",
    "tags":[
    "concept","held","passed","previews","image","creative-director",
    "screen","first"
@@ -374,7 +372,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"c17c761d86",
+   "hash":"hc17c761d86",
    "tags":[
    "shot","frame","rows","equals","film","label","sound","tests"
   ],"sections":[
@@ -392,7 +390,7 @@
   ]},
   {"file":
    "ai-production-chain.md",
-   "hash":"f4fc9f0af4",
+   "hash":"hf4fc9f0af4",
    "tags":[
    "step","check","editor","film","generated","arabic","chain","model"
   ],"sections":[
@@ -407,7 +405,7 @@
   ]},
   {"file":
    "arabic-in-images.md",
-   "hash":"fb368052ea",
+   "hash":"hfb368052ea",
    "tags":[
    "arabic","model","picture","draws","prompt","renderer","word","area"
   ],"sections":[
@@ -417,7 +415,7 @@
   ]},
   {"file":
    "automation-and-release-gate.md",
-   "hash":"4f56ecf7e8",
+   "hash":"h4f56ecf7e8",
    "tags":[
    "plan","judgment","release","requests","pipeline","accept","agent",
    "asset"
@@ -434,7 +432,7 @@
   ]},
   {"file":
    "camera-and-motion-words.md",
-   "hash":"963ed522b5",
+   "hash":"h16b928a6e6",
    "tags":[
    "judgment","words","move","beats","frame","risk","seconds","speed"
   ],"sections":[
@@ -450,7 +448,7 @@
   ]},
   {"file":
    "craft-camera-colour-index.md",
-   "hash":"3259aac21c",
+   "hash":"h3259aac21c",
    "tags":[
    "shot","look","moves","lines","colour","clip","lens","light"
   ],"sections":[
@@ -461,7 +459,7 @@
   ]},
   {"file":
    "craft-camera-moves-by-model.md",
-   "hash":"0e7316cc2b",
+   "hash":"h0e7316cc2b",
    "tags":[
    "moves","frame","subject","camera","model","slow","push-in","shot"
   ],"sections":[
@@ -477,7 +475,7 @@
   ]},
   {"file":
    "craft-colour-and-looks.md",
-   "hash":"8b1a356721",
+   "hash":"h8b1a356721",
    "tags":[
    "looks","grade","colour","shots","skin","makers","matching","true"
   ],"sections":[
@@ -492,7 +490,7 @@
   ]},
   {"file":
    "craft-continuity.md",
-   "hash":"4339c5932a",
+   "hash":"h4339c5932a",
    "tags":[
    "shots","same","reference","light","right","keep","left","person"
   ],"sections":[
@@ -508,7 +506,7 @@
   ]},
   {"file":
    "craft-cutting-rhythm.md",
-   "hash":"d8e48ef650",
+   "hash":"hd8e48ef650",
    "tags":[
    "shots","beats","frame","seconds","hold","action","clips","size"
   ],"sections":[
@@ -525,7 +523,7 @@
   ]},
   {"file":
    "craft-light-setups.md",
-   "hash":"6cce924269",
+   "hash":"h6cce924269",
    "tags":[
    "lighting","soft","shadows","warm","edge","skin","window","fill"
   ],"sections":[
@@ -540,7 +538,7 @@
   ]},
   {"file":
    "craft-shot-size-and-lens.md",
-   "hash":"a3c6ff8d39",
+   "hash":"ha3c6ff8d39",
    "tags":[
    "look","size","wide","shot","lens","close-up","frame","medium"
   ],"sections":[
@@ -554,7 +552,7 @@
   ]},
   {"file":
    "cut-cues-and-carry-over.md",
-   "hash":"74a74b4d25",
+   "hash":"h74a74b4d25",
    "tags":[
    "shots","dust","frame","prompt","cues","first","last","times"
   ],"sections":[
@@ -566,7 +564,7 @@
   ]},
   {"file":
    "emirates-dress-settings.md",
-   "hash":"80757e7d22",
+   "hash":"h80757e7d22",
    "tags":[
    "judgment","hand","dress","person","brief","never","scene","settings"
   ],"sections":[
@@ -584,7 +582,7 @@
   ]},
   {"file":
    "fault-catalogue.md",
-   "hash":"655c67cf55",
+   "hash":"h655c67cf55",
    "tags":[
    "prevent","judgment","model","fault","frame","shot","clip","limit"
   ],"sections":[
@@ -599,7 +597,7 @@
   ]},
   {"file":
    "fault-causes-film.md",
-   "hash":"73d4510e30",
+   "hash":"h73d4510e30",
    "tags":[
    "wording","cause","layers","frame","repair","moves","shot","spec"
   ],"sections":[
@@ -625,7 +623,7 @@
   ]},
   {"file":
    "fault-causes-pictures.md",
-   "hash":"87ba14a5b3",
+   "hash":"h87ba14a5b3",
    "tags":[
    "layers","repair","cause","named","light","spec","accept","frame"
   ],"sections":[
@@ -649,7 +647,7 @@
   ]},
   {"file":
    "fault-causes.md",
-   "hash":"f3deba0e15",
+   "hash":"hf3deba0e15",
    "tags":[
    "fault","layer","shot","model","beats","same","change","words"
   ],"sections":[
@@ -668,7 +666,7 @@
   ]},
   {"file":
    "gulf-method-pictures.md",
-   "hash":"d81a5cdf2f",
+   "hash":"hd81a5cdf2f",
    "tags":[
    "arabic","areas","mirror","models","lettering","lines","right",
    "direction"
@@ -687,22 +685,22 @@
   ]},
   {"file":
    "gulf-method-voice-calendar.md",
-   "hash":"93ed19ff6b",
+   "hash":"h3af3edd078",
    "tags":[
    "arabic","voice","dates","words","piece","line","model","names"
   ],"sections":[
    [1,1,"Arabic voice, the calendar and the Gulf frame"],
    [14,2,"Arabic voice: the method"],
    [59,2,"Ramadan, Eid and National Day: how the beats change"],
-   [98,2,"Settings, people and faces: what the method adds"],
-   [123,2,"What models get wrong here (and what to do)"],
-   [142,2,"Done when"],
-   [155,2,"Choosing"],
-   [171,2,"Decision rule"]
+   [97,2,"Settings, people and faces: what the method adds"],
+   [122,2,"What models get wrong here (and what to do)"],
+   [141,2,"Done when"],
+   [154,2,"Choosing"],
+   [170,2,"Decision rule"]
   ]},
   {"file":
    "gulf-method.md",
-   "hash":"a903fd2052",
+   "hash":"ha903fd2052",
    "tags":[
    "arabic","gulf","voice","words","model","beats","dialect","line"
   ],"sections":[
@@ -717,7 +715,7 @@
   ]},
   {"file":
    "makers-finish-voice-sync.md",
-   "hash":"8e3a4e5cb2",
+   "hash":"h8e3a4e5cb2",
    "tags":[
    "voice","accent","lists","gulf","arabic","dubbing","language",
    "changer"
@@ -730,7 +728,7 @@
   ]},
   {"file":
    "makers-finish.md",
-   "hash":"90006c3ab0",
+   "hash":"h90006c3ab0",
    "tags":[
    "voice","arabic","refuse","accent","alpha","changer","choosing",
    "cut-out"
@@ -742,7 +740,7 @@
   ]},
   {"file":
    "makers-picture-nano-banana.md",
-   "hash":"f2e084a630",
+   "hash":"hf2e084a630",
    "tags":[
    "layer","image","edit","prompting","default","high","mask","upsample"
   ],"sections":[
@@ -758,7 +756,7 @@
   ]},
   {"file":
    "makers-picture.md",
-   "hash":"561c503cdf",
+   "hash":"h561c503cdf",
    "tags":[
    "models","arabic","logo","never","alpha","banana","channel","check"
   ],"sections":[
@@ -770,7 +768,7 @@
   ]},
   {"file":
    "makers-video.md",
-   "hash":"daed7528db",
+   "hash":"hdaed7528db",
    "tags":[
    "models","muse","film","happy","prompt","video","frame","limit"
   ],"sections":[
@@ -781,7 +779,7 @@
   ]},
   {"file":
    "model-facts.md",
-   "hash":"49e3361859",
+   "hash":"hff709c2f8e",
    "tags":[
    "model","plans","video","fields","code","references","change","date"
   ],"sections":[
@@ -796,7 +794,7 @@
   ]},
   {"file":
    "picture-lessons.md",
-   "hash":"c082c8ad90",
+   "hash":"hc082c8ad90",
    "tags":[
    "model","picture","stills","line","first","lock","call","list"
   ],"sections":[
@@ -813,7 +811,7 @@
   ]},
   {"file":
    "picture-prompt-anatomy.md",
-   "hash":"3a39c57b81",
+   "hash":"h3a39c57b81",
    "tags":[
    "prompt","judgment","product","sets","never","picture","word","colour"
   ],"sections":[
@@ -827,7 +825,7 @@
   ]},
   {"file":
    "prompt-method-2.md",
-   "hash":"0432a2cb6d",
+   "hash":"h0432a2cb6d",
    "tags":[
    "layer","words","rules","field","prompt","shot","model","part"
   ],"sections":[
@@ -844,7 +842,7 @@
   ]},
   {"file":
    "prompt-method.md",
-   "hash":"25fb42c2e3",
+   "hash":"h25fb42c2e3",
    "tags":[
    "rule","beats","shot","layers","model","sound","fields","spec"
   ],"sections":[
@@ -861,7 +859,7 @@
   ]},
   {"file":
    "provenance-text-in-post.md",
-   "hash":"9632a6e48d",
+   "hash":"h9632a6e48d",
    "tags":[
    "c2pa","file","opens","text","digitalsourcetype","generated","picture",
    "placed"
@@ -873,7 +871,7 @@
   ]},
   {"file":
    "ramadan-back-schedule.md",
-   "hash":"158231ce2c",
+   "hash":"h158231ce2c",
    "tags":[
    "date","plan","days","client","first","forms","calendar","live"
   ],"sections":[
@@ -886,7 +884,7 @@
   ]},
   {"file":
    "recipe-happy-wan.md",
-   "hash":"d28171de87",
+   "hash":"hd28171de87",
    "tags":[
    "shot","clip","first","reference","frame","judgment","ratio","last"
   ],"sections":[
@@ -902,7 +900,7 @@
   ]},
   {"file":
    "recipes-cars-fashion.md",
-   "hash":"583288191e",
+   "hash":"h49e3401aff",
    "tags":[
    "garment","photograph","layer","real","model","colour","judgment",
    "never"
@@ -924,7 +922,7 @@
   ]},
   {"file":
    "recipes-food-and-interiors.md",
-   "hash":"dd4be2e9ce",
+   "hash":"hdd4be2e9ce",
    "tags":[
    "shots","judgment","light","photograph","dish","layer","food","room"
   ],"sections":[
@@ -945,7 +943,7 @@
   ]},
   {"file":
    "recipes-fragrance.md",
-   "hash":"6d4b0e2503",
+   "hash":"h6d4b0e2503",
    "tags":[
    "bottle","macro","smoke","glass","label","real","liquid","model"
   ],"sections":[
@@ -961,7 +959,7 @@
   ]},
   {"file":
    "reference-roles.md",
-   "hash":"6bd7c704ce",
+   "hash":"h6bd7c704ce",
    "tags":[
    "judgment","reference","roles","images","motion","take","video",
    "files"
@@ -977,7 +975,7 @@
   ]},
   {"file":
    "sound-method-arabic-voice.md",
-   "hash":"9665ddd5c5",
+   "hash":"h9665ddd5c5",
    "tags":[
    "arabic","voice","line","accent","tests","english","names","read"
   ],"sections":[
@@ -996,7 +994,7 @@
   ]},
   {"file":
    "sound-method-beats-and-timing.md",
-   "hash":"523f6c4fb3",
+   "hash":"h523f6c4fb3",
    "tags":[
    "sound","beats","music","frame","line","film","frames","judgment"
   ],"sections":[
@@ -1014,7 +1012,7 @@
   ]},
   {"file":
    "sound-method-loudness.md",
-   "hash":"123a2ebbd1",
+   "hash":"h123a2ebbd1",
    "tags":[
    "voice","file","peaked","level","music","native","loudness","lufs"
   ],"sections":[
@@ -1031,7 +1029,7 @@
   ]},
   {"file":
    "sound-method.md",
-   "hash":"74adc70c70",
+   "hash":"h74adc70c70",
    "tags":[
    "sound","native","voice","music","separate","film","beats","prompt"
   ],"sections":[
@@ -1051,7 +1049,7 @@
  {"dir":"library/d35","files":[
   {"file":
    "code-rendered-video-remotion.md",
-   "hash":"179c33ef90",
+   "hash":"h179c33ef90",
    "tags":[
    "render","remotion","code","licence","text","frame","exact","film"
   ],"sections":[
@@ -1066,7 +1064,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"dc3035944d",
+   "hash":"hdc3035944d",
    "tags":[
    "generating","animation","code","code-rendered-video-remo","pixels",
    "rule","sources","vector-animation-lottie"
@@ -1076,7 +1074,7 @@
   ]},
   {"file":
    "vector-animation-lottie.md",
-   "hash":"7b605826c6",
+   "hash":"h7b605826c6",
    "tags":[
    "animation","lottie","file","s15410","dotlottie","state","need","page"
   ],"sections":[
@@ -1092,7 +1090,7 @@
  {"dir":"library/open-generation","files":[
   {"file":
    "generation-metrics.md",
-   "hash":"13de24c51d",
+   "hash":"h13de24c51d",
    "tags":[
    "seeds","model","reads","clip","frame","here","judgment","mean"
   ],"sections":[
@@ -1108,7 +1106,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "aerial-drone-and-time-lapse.md",
-   "hash":"43a34c440b",
+   "hash":"h43a34c440b",
    "tags":[
    "shot","generated","plates","still","place","plate","drone","skyline"
   ],"sections":[
@@ -1124,7 +1122,7 @@
   ]},
   {"file":
    "after-a-refusal.md",
-   "hash":"4653c281cd",
+   "hash":"h4653c281cd",
    "tags":[
    "shot","attempt","change","failing","fault","model","refusal","cause"
   ],"sections":[
@@ -1143,7 +1141,7 @@
   ]},
   {"file":
    "ai-characters-across-shots.md",
-   "hash":"2de8f8a56a",
+   "hash":"h2de8f8a56a",
    "tags":[
    "shots","characters","face","anchor","sheet","every","never","film"
   ],"sections":[
@@ -1160,7 +1158,7 @@
   ]},
   {"file":
    "audit-first-attempt.md",
-   "hash":"9887221433",
+   "hash":"h9887221433",
    "tags":[
    "model","asset","attempt","accepted","kind","change","date","fault"
   ],"sections":[
@@ -1179,7 +1177,7 @@
   ]},
   {"file":
    "batch-variants-and-localisation.md",
-   "hash":"9050e33e7b",
+   "hash":"h9050e33e7b",
    "tags":[
    "variants","anchor","arabic","ratio","accepted","assets","crop",
    "first"
@@ -1197,7 +1195,7 @@
   ]},
   {"file":
    "blender-scene-then-render.md",
-   "hash":"2b8224b552",
+   "hash":"h2b8224b552",
    "tags":[
    "model","layers","picture","mask","camera","object","reference",
    "still"
@@ -1222,7 +1220,7 @@
   ]},
   {"file":
    "bulk-programme.md",
-   "hash":"e4539a55fa",
+   "hash":"he4539a55fa",
    "tags":[
    "waves","planning","assets","list","checked","first","reserve",
    "review"
@@ -1239,7 +1237,7 @@
   ]},
   {"file":
    "choose-the-model.md",
-   "hash":"4b0ceffac1",
+   "hash":"h4b0ceffac1",
    "tags":[
    "model","never","shot","film","kind","asset","judgment","picture"
   ],"sections":[
@@ -1258,7 +1256,7 @@
   ]},
   {"file":
    "client-in-the-room.md",
-   "hash":"8e7b86f4a9",
+   "hash":"h8e7b86f4a9",
    "tags":[
    "consent","label","first","change","arabic","client","never","person"
   ],"sections":[
@@ -1278,7 +1276,7 @@
   ]},
   {"file":
    "composite-or-generate.md",
-   "hash":"992f0fd2b7",
+   "hash":"h992f0fd2b7",
    "tags":[
    "product","composite","label","plate","generated","judgment","needs",
    "photograph"
@@ -1296,7 +1294,7 @@
   ]},
   {"file":
    "confirm-before-paid.md",
-   "hash":"303d432b51",
+   "hash":"h303d432b51",
    "tags":[
    "words","sizes","brief","evidence","asset","confirm","rights","every"
   ],"sections":[
@@ -1312,7 +1310,7 @@
   ]},
   {"file":
    "crowd-people-and-contact.md",
-   "hash":"891167f1ae",
+   "hash":"h891167f1ae",
    "tags":[
    "crowds","shot","face","five","people","frame","generated",
    "characters"
@@ -1330,7 +1328,7 @@
   ]},
   {"file":
    "design-a-shot.md",
-   "hash":"7cd6b97f08",
+   "hash":"h7cd6b97f08",
    "tags":[
    "shot","point","action","hands","design","frame","frameworks",
    "judgment"
@@ -1348,7 +1346,7 @@
   ]},
   {"file":
    "film-from-a-still.md",
-   "hash":"b87691b5e0",
+   "hash":"hb87691b5e0",
    "tags":[
    "still","frame","judgment","move","prompt","accepted","first","last"
   ],"sections":[
@@ -1365,7 +1363,7 @@
   ]},
   {"file":
    "film-from-words.md",
-   "hash":"476fa838c0",
+   "hash":"h476fa838c0",
    "tags":[
    "judgment","film","beats","first","prompt","state","done","shot"
   ],"sections":[
@@ -1382,7 +1380,7 @@
   ]},
   {"file":
    "layered-poster.md",
-   "hash":"6a0c6be7be",
+   "hash":"h6a0c6be7be",
    "tags":[
    "flat","layers","files","arabic","badge","original","poster","text"
   ],"sections":[
@@ -1395,7 +1393,7 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"6553a45129",
+   "hash":"h6553a45129",
    "tags":[
    "shots","still","film","take","scene","characters","first","model"
   ],"sections":[
@@ -1422,7 +1420,7 @@
   ]},
   {"file":
    "mascot-held-across-clips.md",
-   "hash":"18de873467",
+   "hash":"h18de873467",
    "tags":[
    "mascot","sheet","shot","clips","colours","drift","every","scene"
   ],"sections":[
@@ -1438,7 +1436,7 @@
   ]},
   {"file":
    "match-generated-to-live.md",
-   "hash":"905a5b4ab7",
+   "hash":"h905a5b4ab7",
    "tags":[
    "live","shot","generated","match","editor","grade","rate","clips"
   ],"sections":[
@@ -1455,7 +1453,7 @@
   ]},
   {"file":
    "match-reencoded-delivery.md",
-   "hash":"b5b9d62aa2",
+   "hash":"hb5b9d62aa2",
    "tags":[
    "file","master","live","label","frame","re-encode","same","frames"
   ],"sections":[
@@ -1472,7 +1470,7 @@
   ]},
   {"file":
    "people-and-consent.md",
-   "hash":"64944333aa",
+   "hash":"h15aa118e3e",
    "tags":[
    "person","consent","voice","face","generated","invented","real",
    "class"
@@ -1492,7 +1490,7 @@
   ]},
   {"file":
    "photo-request-and-clock.md",
-   "hash":"8678a6b287",
+   "hash":"h8678a6b287",
    "tags":[
    "photographs","hours","side","shot","model","turns","clock","list"
   ],"sections":[
@@ -1508,7 +1506,7 @@
   ]},
   {"file":
    "picture-prompt.md",
-   "hash":"81fe073b05",
+   "hash":"h81fe073b05",
    "tags":[
    "prompt","done","model","picture","reference","accept","asset","field"
   ],"sections":[
@@ -1525,7 +1523,7 @@
   ]},
   {"file":
    "place-same-room-and-walkthrough.md",
-   "hash":"fae17e2ffe",
+   "hash":"hfae17e2ffe",
    "tags":[
    "room","photographs","shots","still","plan","angle","locked",
    "generated"
@@ -1542,7 +1540,7 @@
   ]},
   {"file":
    "plan-a-month-in-one-run.md",
-   "hash":"8d1706a29b",
+   "hash":"h22283eb9a7",
    "tags":[
    "plan","piece","kind","done","pieces","prompt","signed","character"
   ],"sections":[
@@ -1557,7 +1555,7 @@
   ]},
   {"file":
    "product-and-place-fidelity.md",
-   "hash":"e970645ee5",
+   "hash":"he970645ee5",
    "tags":[
    "place","product","real","client's","label","shot","generated",
    "reference"
@@ -1576,7 +1574,7 @@
   ]},
   {"file":
    "queues-and-limits.md",
-   "hash":"4ac5ba9b90",
+   "hash":"h4ac5ba9b90",
    "tags":[
    "request","wave","time","judgment","minutes","model","rounds","asset"
   ],"sections":[
@@ -1596,7 +1594,7 @@
   ]},
   {"file":
    "read-the-tool-first.md",
-   "hash":"592804700a",
+   "hash":"h592804700a",
    "tags":[
    "defaults","first","join","limits","minimums","plan","acrossfade",
    "clip"
@@ -1608,7 +1606,7 @@
   ]},
   {"file":
    "references-and-consistency.md",
-   "hash":"b3ed65df3c",
+   "hash":"hb3ed65df3c",
    "tags":[
    "shots","reference","anchor","assets","accepted","judgment","light",
    "still"
@@ -1633,7 +1631,7 @@
   ]},
   {"file":
    "series-identity-drift.md",
-   "hash":"faa30aed63",
+   "hash":"hfaa30aed63",
    "tags":[
    "episode","episodes","first","model","anchor","character","chaining",
    "clips"
@@ -1650,7 +1648,7 @@
   ]},
   {"file":
    "settings-and-cost.md",
-   "hash":"700253198b",
+   "hash":"h700253198b",
    "tags":[
    "estimate","attempt","never","asset","model","sizes","delivery",
    "films"
@@ -1669,7 +1667,7 @@
   ]},
   {"file":
    "shot-plan-from-reports.md",
-   "hash":"fcb9904d64",
+   "hash":"hfcb9904d64",
    "tags":[
    "shot","plan","posts","reason","client's","reports","piece","rivals"
   ],"sections":[
@@ -1685,7 +1683,7 @@
   ]},
   {"file":
    "small-budget-film.md",
-   "hash":"707929b5aa",
+   "hash":"h707929b5aa",
    "tags":[
    "shot","made","reserve","seconds","film","consent","generations",
    "hold"
@@ -1702,7 +1700,7 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"2919e07a3e",
+   "hash":"h2919e07a3e",
    "tags":[
    "voice","clip","judgment","line","mouth","words","face","real"
   ],"sections":[
@@ -1719,7 +1717,7 @@
   ]},
   {"file":
    "stall-plan-no-photographs.md",
-   "hash":"efd62bec6b",
+   "hash":"hefd62bec6b",
    "tags":[
    "product","shot","invent","date","picture","blocked","real","missing"
   ],"sections":[
@@ -1735,24 +1733,24 @@
    [96,2,"Effort"]
   ]},
   {"file":
-   "trailer-plates.md",
-   "hash":"2f25c2a6d6",
+   "teaser-plates.md",
+   "hash":"hb103626231",
    "tags":[
-   "made","plates","editor","plate","first","frame","handles","seconds"
+   "plates","made","plate","editor","first","handles","seconds","frame"
   ],"sections":[
-   [1,1,"Playbook: plates for a cinema trailer"],
+   [1,1,"Playbook: plates for a teaser post"],
    [5,2,"Trigger"],
-   [13,2,"Inputs"],
-   [19,2,"Steps"],
-   [64,2,"Choosing"],
-   [72,2,"Decision points"],
-   [82,2,"Output"],
-   [87,2,"Failure modes"],
-   [94,2,"Effort"]
+   [12,2,"Inputs"],
+   [18,2,"Steps"],
+   [58,2,"Choosing"],
+   [66,2,"Decision points"],
+   [76,2,"Output"],
+   [81,2,"Failure modes"],
+   [88,2,"Effort"]
   ]},
   {"file":
    "website-pictures-from-concept.md",
-   "hash":"610f8d0d97",
+   "hash":"h610f8d0d97",
    "tags":[
    "picture","client","concept","approves","edit","five","never",
    "pictures"
@@ -1767,7 +1765,7 @@
   ]},
   {"file":
    "write-the-generation-plan.md",
-   "hash":"02e282d1ed",
+   "hash":"h2868befb6c",
    "tags":[
    "asset","plan","attempts","shot","film","done","first","model"
   ],"sections":[
@@ -1787,7 +1785,7 @@
  {"dir":"templates","files":[
   {"file":
    "card-preview.md",
-   "hash":"f9536a95f1",
+   "hash":"hf9536a95f1",
    "tags":[
    "card","held","client","picture","shown","card-preview","items","open"
   ],"sections":[
@@ -1795,7 +1793,7 @@
   ]},
   {"file":
    "concept-preview.md",
-   "hash":"e32fe2c1ca",
+   "hash":"he32fe2c1ca",
    "tags":[
    "image","concepts","prompt","preview","client","held","yyyy-mm-dd",
    "concept's"
@@ -1804,7 +1802,7 @@
   ]},
   {"file":
    "generation-plan.md",
-   "hash":"c8e3528cf0",
+   "hash":"hc8e3528cf0",
    "tags":[
    "asset","plan","model","accepted","line","consent","date","order"
   ],"sections":[
@@ -1812,7 +1810,7 @@
   ]},
   {"file":
    "website-concept-pictures.md",
-   "hash":"44590a32e9",
+   "hash":"h44590a32e9",
    "tags":[
    "concepts","client","picture","pick","ranking","yyyy-mm-dd","looks",
    "never"
@@ -1821,7 +1819,7 @@
   ]},
   {"file":
    "website-visuals.md",
-   "hash":"aac5558baf",
+   "hash":"haac5558baf",
    "tags":[
    "asset","picture","edit","page","client","prompts","reviews","route"
   ],"sections":[

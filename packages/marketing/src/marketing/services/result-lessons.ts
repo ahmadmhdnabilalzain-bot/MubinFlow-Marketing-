@@ -18,7 +18,6 @@ import {
   marketingResultTraitKey, marketingResultTraitReadings, type ResultPost,
   type TraitReading,
 } from "./result-lessons-trait";
-import { marketingToldCut } from "./told-cut";
 
 /** Where a service's lessons apply: its artifact, and its maker and
  * reviewer, who read the same lesson. */
@@ -205,7 +204,7 @@ export function marketingRetireResultLessons(store: MarketingLessonStore,
     const bad = !l ? "no such lesson" : marketingMayDecide(by, l, "retire");
     if (bad || !l) { refused.push({ id: it.id, why: bad ?? "" }); continue; }
     const w = store.replace({ ...l, status: "retired", decidedBy: by as
-      never, decidedAt: at, reason: marketingToldCut(it.why, 300) });
+      never, decidedAt: at, reason: it.why });
     if (w.ok) retired.push(it.id);
   }
   return { retired, refused };

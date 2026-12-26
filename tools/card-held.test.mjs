@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { changeRows } from './lib/held-rows.mjs';
 import { MEND } from './lib/card-meaning.mjs';
 import { runCardStep } from './lib/card-steps.mjs';
 import { FRESH_SYSTEM } from './lib/fresh-eyes.mjs';
@@ -28,8 +29,9 @@ function scripted(spoil) {
   const first = [];
   deps.ask = async (q) => {
     const r = await real(q);
-    // the rule reader is not a part these tests spoil or count
-    if (partOf(q) === 'rules') return r;
+    // the rule reader and the drop talk are not parts these tests spoil
+    // or count
+    if (q.channel === 'cards-drop' || partOf(q) === 'rules') return r;
     asked.push(partOf(q));
     if (!/## Turned away/.test(q.task ?? '')) first.push(partOf(q));
     return state.bad ? { ...r, text: await spoil(q, r.text, real) }
@@ -59,7 +61,8 @@ test('refused writers are asked again, the standing one is not',
     assert.equal(doc.status, 'ready');
   });
 
-test('a ranking that scored too few is asked again, alone', async () => {
+test('a ranking that scored too few holds; released, it is asked again,'
+  + ' alone', async () => {
   const t = scripted(async (q, text) => {
     if (partOf(q) !== 'ranker') return text;
     const all = JSON.parse(text).scores;
@@ -70,6 +73,10 @@ test('a ranking that scored too few is asked again, alone', async () => {
   assert.equal((await step(t.file, t.deps)).ok, false);
   t.state.bad = false;
   t.asked.length = 0;
+  // its cards' talks are not confirmed: held as filed, nothing bought
+  assert.equal((await step(t.file, t.deps)).ok, false);
+  assert.deepEqual(t.asked, []);
+  changeRows(t.file, 'job-1', 'concept-cards', () => null);
   const r = await step(t.file, t.deps);
   assert.equal(r.ok, true, r.message);
   // one ranking for each writing, one after the review; no writer again

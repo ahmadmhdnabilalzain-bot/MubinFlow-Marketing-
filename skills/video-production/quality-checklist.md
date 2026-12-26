@@ -55,11 +55,8 @@ client. Each item passes or fails on evidence; write the evidence
       library photographs.
 - [ ] Consent forms signed by every identifiable person; guardian
       signatures for minors.
-- [ ] Location permission and film permit reference in the shoot row's
-      `permit` of the production plan (permits-and-consent.md).
-- [ ] Drone: pilot, registration and approval references, or "no drone".
-- [ ] Creator: Advertiser Permit number, usage rights and
-      disclosure wording on file.
+- [ ] Location: the owner's written permission for a private place
+      (permits-and-consent.md).
 - [ ] Customer content: written licence with the post link.
 
 ## F. AI and disclosure

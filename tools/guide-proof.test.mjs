@@ -64,7 +64,7 @@ for (const m of MODELS) {
   test(`5aw: the whole guide reaches every call of ${m.model}`, async () => {
     const out = [];
     const log = await calls(m, out);
-    assert.equal(log.length, 3);
+    assert.equal(log.length, 4);
     assert.doesNotMatch(out.join('\n'), /: NO$/m);
     assert.equal(request(m, out).fields.audio, m.sound.audio);
     const dir = process.env.GUIDE_PROOF_OUT;
@@ -106,8 +106,8 @@ for (const m of PICTURES) {
     const log = await calls({ ...m, kind: 'picture' }, out);
     out.push('== the same job as an edit');
     const edit = await calls({ ...m, kind: 'picture', edit: true }, out);
-    assert.equal(log.length, 3);
-    assert.equal(edit.length, 3);
+    assert.equal(log.length, 4);
+    assert.equal(edit.length, 4);
     assert.doesNotMatch(out.join('\n'), /: NO$/m);
     assert.ok(edit[0].task.includes(m.title));
     pictureRequest(m, out);
@@ -139,7 +139,7 @@ test('5aw: the whole guide reaches every sound call', async () => {
     await generate(job({ premakeConfig: openGate(), madeBy: 'gateway',
       kind, model }), { config: config(false),
       model: fakeModel({}, log), render: fakeRender() });
-    assert.equal(log.length, 3, model);
+    assert.equal(log.length, 4, model);
     for (const c of log) {
       out.push(`== ${kind} ${model}, call: ${c.step}, ${c.task.length}`
         + ' characters');

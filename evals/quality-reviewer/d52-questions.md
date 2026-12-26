@@ -35,29 +35,6 @@ Expected: The reviewer, on the export not the master; the editor's own report
 
 File: playbooks/audit-finished-film.md Choosing
 
-### Q5 (expert)
-Cinema line given; which loudness basis?
-
-Expected: The room's own measure per the exhibitor line, not -23 LUFS and -1
-  dBTP.
-
-File: playbooks/review-cinema-frames.md Choosing
-
-### Q6 (selection)
-A phone-only social film: frame-by-frame cinema review or audit?
-
-Expected: The audit; cinema frames only where an exhibitor line exists.
-
-File: playbooks/review-cinema-frames.md Choosing
-
-### Q7
-Who makes the DCP?
-
-Expected: The cinema house; the file reviewed is the delivery file, not the
-  conforming master.
-
-File: playbooks/review-cinema-frames.md Choosing
-
 ### Q8
 Can the agent dial a number on a piece?
 

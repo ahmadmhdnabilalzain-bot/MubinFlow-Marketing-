@@ -13,6 +13,7 @@ import { marketingCapacityView, MARKETING_CAPACITY_READERS }
   from "./capacity";
 import { marketingHotList, MARKETING_HOT_READERS } from "./hot-list";
 import { marketingReadAnswer } from "./toolhost-reading";
+import { marketingHandOverRead } from "./talks-a";
 import { marketingWithPictures } from "./toolhost-docs-pictures";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -106,6 +107,11 @@ export async function marketingToolRead(env: MarketingToolEnv,
   const top = l.records.map((r) => r.record)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   if (!top) return marketingToolNo("no-such-document", "none stored");
+  const now = await ports.clock.now();
+  if (!now.ok || !await marketingHandOverRead(ports.store, run.task, top,
+    now.instant)) {
+    return marketingToolNo("store-failed", "the reading was not kept");
+  }
   const answer = marketingReadAnswer(env, top, i);
   return i.part === undefined
     ? marketingWithPictures(env, top, answer) : answer;

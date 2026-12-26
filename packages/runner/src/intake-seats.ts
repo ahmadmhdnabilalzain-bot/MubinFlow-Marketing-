@@ -7,10 +7,12 @@ import {
   type IntakeAgentsConfig, type IntakeAgentStats,
 } from "./intake-agents";
 import { runnerIntakeWatch } from "./intake-watch";
+import { runnerIntakeRuler } from "./intake-ruler";
 
 export function runnerIntakeSeats(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats = newStats()) {
   return { stats, agent: runnerIntakeAgent(cfg, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
-    watch: runnerIntakeWatch(cfg, stats) };
+    watch: runnerIntakeWatch(cfg, stats),
+    ruler: runnerIntakeRuler(cfg, stats) };
 }

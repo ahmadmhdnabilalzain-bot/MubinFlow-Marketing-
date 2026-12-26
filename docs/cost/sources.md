@@ -67,8 +67,7 @@ from a real order; the per-order report is `tools/cost-report.mjs`.
 
 ## Metered since the first cost task
 
-The Claude Messages API was called by three seams outside the gateway:
-`packages/package-plan/src/live.ts`,
+The Claude Messages API was called by two seams outside the gateway:
 `packages/rival-find/src/live-search.ts` and the default seams of
 `packages/queue/src/metered-session.ts`. They call `gatedFetch`, and
 `tools/lib/usage-anthropic.mjs` prices a call from the answer's own

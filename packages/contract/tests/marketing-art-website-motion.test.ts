@@ -19,9 +19,9 @@ describe("website-motion", () => {
       good.body.previews.slice(0, 2), "body.previews"],
     ["a winner that is not a concept", "body.choice.winner", "spin",
       "body.choice.winner"],
-    ["a winner the cro-specialist did not agree to", "body.checks",
+    ["a winner the quality reviewer did not agree to", "body.checks",
       good.body.checks.filter((c: { by: string }) =>
-        c.by !== "cro-specialist"), "body.checks"],
+        c.by !== "quality-reviewer"), "body.checks"],
     ["an approval by someone else", "body.choice.approvedBy",
       "web-developer", "body.choice.approvedBy"],
     ["a client approval", "envelope.clientApproval", {

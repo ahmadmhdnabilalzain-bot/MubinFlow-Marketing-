@@ -75,7 +75,7 @@ export type MarketingStandardsIn = {
 const WEB_ONLY = new RegExp("^((nav|interact|speed|phone|layout|motion)-|"
   + "(type-body-size|type-size-jump|colour-one-action|colour-pictures-carry|"
   + "content-proof-near-offer|content-price-terms)$)");
-const WEB_KINDS: readonly string[] = ["page", "card-page", "concept"];
+const WEB_KINDS: readonly string[] = ["page", "concept"];
 
 /** The one block of standards for a kind of piece. Maker, reviewer and
  * judge prompts all carry exactly this text. */

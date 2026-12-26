@@ -6,13 +6,15 @@
 // and hands the ports to `RunnerWiring.social`. Run under tsx.
 import fs from 'node:fs';
 import path from 'node:path';
-import { askSenior } from './second-read.mjs';
+import { freshReadSeats } from './second-read-wiring.mjs';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
 import { buyerReader } from './social-buyer.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { channelSeat, orderTalks } from './talk-seat.mjs';
+import { modelOfAgent } from './seat-model.mjs';
 import { loopWriter } from './social-loop.mjs';
 import { screenSeer } from './social-monitors.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
@@ -54,12 +56,18 @@ export async function briefWithBrand(records, c, o, brief) {
 export async function socialOrderWiring({ records, profile = records,
   base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
+  // the agents' model session: the host's own when it was handed one
+  session: own,
   motion, pictures, describe, genPorts, spend, proof, draw, trial,
   peopleDoor, brandOf, performanceOf, memory, filesOf, standIns, arabicGate,
   designer = given ? undefined : designerAgent(claudeAsk),
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
+  talkSeat = given ? undefined
+    : channelSeat(claudeAsk, loopModels(loopConfig()).draft),
+  // who answers in an approval talk about a piece: (input, work)
+  talkAsk = given ? undefined : freshReadSeats().talkAsk,
   // the parts of the buyer nobody gave: researched and drafted by the
   // marketing strategist (a test's own `positioner` stands in)
   positioner,
@@ -77,9 +85,13 @@ export async function socialOrderWiring({ records, profile = records,
   const { sdkSession, doorSession, runnerSocialAgents,
     runnerPositioningResearch } = await import(runner);
   const { recordsPorts } = await import(store);
+  // every session, the host's own too, is behind the door (4tz)
+  const inDoor = (estimateUsd) => (own
+    ? doorSession(own, { estimateUsd })
+    : doorSession(sdkSession(), { estimateUsd }));
   // no actions here: each call takes its step's and its piece's (4zt)
   const runnerAgents = given ?? runnerSocialAgents({ root,
-    session: doorSession(sdkSession(), { estimateUsd: 0.12 }),
+    session: inDoor(0.12),
     limits: { maxTurns: 12, maxSeconds: 240,
       maxCostMicros: 400_000 } }, undefined, guidesOfPiece);
   // the writer is a generation (4ty): it runs the five-step loop; the
@@ -104,7 +116,7 @@ export async function socialOrderWiring({ records, profile = records,
   const jobName = (o) => `INT-social-${String(o).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const research = async (i) => runnerPositioningResearch({ root,
-    session: doorSession(sdkSession(), { estimateUsd: 0.3 }),
+    session: inDoor(0.3),
     limits: { maxTurns: 24, maxSeconds: 300, maxCostMicros: 900_000 } })(i);
   // a paid draft is metered under the order's job like every seat
   const draftFor = (c, o, brief) => positioner ?? (given ? undefined
@@ -112,10 +124,14 @@ export async function socialOrderWiring({ records, profile = records,
       const job = jobName(o);
       fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
       writeBrief(jobsRoot, o, brief, new Date().toISOString().slice(0, 10));
-      return withUsage({ job, step: 'social-positioning', order: o,
-        role: 'marketing-strategist', service: 'social-content',
-        root: jobsRoot }, () => drafter({ ask: claudeAsk, research,
-        brief })(asked));
+      const under = (role, step, fn) => withUsage({ job, step, order: o,
+        role, service: 'social-content', root: jobsRoot }, fn);
+      const say = (role, step, task, channel) => under(role,
+        `social-talk-${step}`,
+        () => channelSeat(claudeAsk, modelOfAgent(role))(task, channel));
+      return under('marketing-strategist', 'social-positioning',
+        () => drafter({ ask: claudeAsk, research, brief, say,
+          ...orderTalks(base, c, o) })(asked));
     });
   // who buys is known to every seat, drafted when nobody said (4zd)
   const briefOf = async (c, o) => {
@@ -127,7 +143,8 @@ export async function socialOrderWiring({ records, profile = records,
     jobsRoot, jobOf: jobName });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
-    secondRead: askSenior, root: path.resolve(import.meta.dirname, '../..'),
+    secondRead: freshReadSeats().secondRead, talkAsk,
+    root: path.resolve(import.meta.dirname, '../..'),
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,
     catalogue: catalogue ?? await catalogueSummary(),
@@ -144,6 +161,7 @@ export async function socialOrderWiring({ records, profile = records,
     // client or the maker
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
+    ...(talkSeat ? { talkSeat } : {}),
     ...(sorter || !given ? { sorter: sorter ?? said.sort } : {}),
     ...(seeScreens ? { seeScreens } : {}),
     ...(directAsk ? { directAsk } : {}),
@@ -156,7 +174,8 @@ export async function socialOrderWiring({ records, profile = records,
       'social-brand', `${c}/${o}`) ?? undefined),
     performanceOf: performanceOf ?? (async (c, o) => (await records.get(
       'social-performance', `${c}/${o}`))?.rows),
-    ...(given ? {} : { wishFaults: said.wishFaults }),
+    ...(given ? {} : { wishFaults: said.wishFaults,
+      wishSay: said.wishSay }),
     watchFor: said.watchFor,
     job: jobName });
   return { ports: { ...recordsPorts(records, seams),

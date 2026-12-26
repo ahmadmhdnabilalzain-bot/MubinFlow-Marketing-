@@ -1288,67 +1288,6 @@
 ]
 },
 {
-"id": "agency-shoots",
-"question": "May a plan include a photo or video shoot?",
-"answer": [
-"No shoot by the agency and no UGC or influencer work",
-"until enough talent is registered. Pictures and films",
-"are generated; a client's own photographs and footage",
-"are used."
-],
-"condition": ["Advice on a client's own shoot is not a shoot we sell."],
-"authority": [
-{
-"rule": "4so",
-"file": "LEDGER.md",
-"line": 3200,
-"words": [
-"for ugc and shoots, we will [need] time to register",
-"enough people"
-]
-},
-{
-"rule": "5ad",
-"file": "LEDGER.md",
-"line": 4784,
-"words": "all pictures have to be generated"
-}
-],
-"date": "2026-12-23",
-"places": [
-{
-"file": "skills/creative-director/library/m15/playbook-route-for-brief.md",
-"line": 45,
-"says": "Route is a half-day product shoot.",
-"becomes": ["No agency shoot; pictures are made; client files are", "used."]
-},
-{
-"file": "skills/creative-director/library/m15/route-choice.md",
-"line": 43,
-"says": "Exact product: shoot.",
-"becomes": "Client's own photo, or a held client file."
-},
-{
-"file": "skills/creative-director/playbooks/production-direction.md",
-"line": 23,
-"says": "Casts and directs a shoot.",
-"becomes": "Marked held until 4so lifts."
-},
-{
-"file": "skills/creative-director/playbooks/creative-crisis.md",
-"line": 120,
-"says": "Rebuild with new store and staff photography.",
-"becomes": "Client's own photos, or made pictures."
-},
-{
-"file": "skills/graphic-designer/library/m7/choosing-image-source.md",
-"line": 49,
-"says": "A shoot is held (4so).",
-"becomes": "Holds."
-}
-]
-},
-{
 "id": "kandura",
 "question": [
 "May a generated man wear the Emirati kandura in a",

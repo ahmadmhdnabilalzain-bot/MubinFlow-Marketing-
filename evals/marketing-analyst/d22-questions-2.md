@@ -219,31 +219,6 @@ Expected: adopt if the test is clean and the effect large; otherwise
 
 File: playbooks/monthly-learning-log.md Choosing
 
-### Q55
-What is the Meridian default max_lag and the advised range for
-geometric decay?
-
-Expected: default 8; geometric 2 to 10 periods, binomial 4 to 20
-  [S14124][S14125].
-
-File: frameworks/mix-model-spec.md Meridian settings
-
-### Q56 (expert)
-Why not report "8 weeks of carry-over" as a fact about a channel?
-
-Expected: it is the default truncation; large lags are poorly
-  estimated and raise variance; compare 4 and 8 and report both.
-
-File: frameworks/mix-model-spec.md Decision rules 2
-
-### Q57 (selection)
-Two years of weekly national data, two channels: model or test?
-
-Expected: a test ladder (geo holdout); a model needs geo detail or
-  longer, richer data and test priors.
-
-File: frameworks/mix-model-spec.md Choosing
-
 ### Q58
 What does GA4 data redaction do and not do?
 

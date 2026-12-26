@@ -16,11 +16,10 @@ releases itself.
 - Author: `copywriter`
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `brand-guidelines` v<n>, `creative-brief` v<n>,
-  `creative-direction` v<n>; also
-  useful, each with its version: `content-calendar`, `keyword-map`,
-  `landing-page-spec`, `lifecycle-map`, `research-dossier`,
-  `content-pillars`, `brand-guidelines`, `video-brief`,
-  `paid-media-plan`; other material in plain words after the ids
+  `creative-direction` v<n>, also useful, each with its version:
+  `content-calendar`, `keyword-map`, `research-dossier`, `content-pillars`,
+  `brand-guidelines`, `video-brief`, `paid-media-plan`, other material in plain
+  words after the ids
 - Reviews: `arabic-editor`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `creative-director`, <YYYY-MM-DD> or Not known: how found
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>;
@@ -137,7 +136,6 @@ Conflicts between the copy and the client's operating facts, numbered
 | `graphic-designer` | lay out to counts, breaks, order | YYYY-MM-DD |
 | `social-media-manager` | prepare posts and tags | YYYY-MM-DD |
 | `ppc-specialist`, `seo-specialist` | prepare fields and tracking | date |
-| `cro-specialist` | advise the client on its own flow | YYYY-MM-DD |
 | `web-developer` | set lang, direction, links | YYYY-MM-DD |
 | `film-editor` | time words on screen to the cut | YYYY-MM-DD |
 | `creative-director` | sign off or return | YYYY-MM-DD |

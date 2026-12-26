@@ -14,13 +14,15 @@ export { marketingRunHunspell } from "./tool-hunspell";
 export { marketingRunLanguageTool, LANGUAGETOOL_OFF }
   from "./tool-languagetool";
 export { marketingRunCamel } from "./tool-camel";
-export { marketingClaudeSeat, marketingRuntimeSeats } from "./seats-live";
+export { marketingClaudeSeat, marketingRuntimeSeats, marketingRulerModel }
+  from "./seats-live";
 export type { SeatCall, SeatOptions } from "./seats-live";
 export { marketingArabicRecordJson, marketingArabicRecordPasses,
   marketingArabicRecordProblems, marketingArabicTextHash,
   marketingArabicRecordCovers,
   MarketingArabicRecord, MARKETING_ARABIC_REQUIRED_TOOLS }
   from "./record";
+export { marketingArabicRecordRetire } from "./retired";
 export type { MarketingArabicLine, MarketingArabicFinding,
   MarketingToolRun, MarketingArabicTool } from "./types";
 export { marketingToolsRecordProblems, MarketingToolsRecord,

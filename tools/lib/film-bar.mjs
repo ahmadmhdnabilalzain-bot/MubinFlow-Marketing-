@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { keepJson, readKept } from './talks.mjs';
+import { barTalk } from './film-bar-talk.mjs';
 
 export const BAR_FILE = fileURLToPath(new URL('../../org/film-bar.json',
   import.meta.url));
@@ -34,18 +36,31 @@ export function barFault(record, file, bar = readBar()) {
 const held = (why) => Object.assign(new Error(`film held against the bar: `
   + `${why} (LEDGER 5ar)`), { unprepared: true });
 
-/** The film compared with the bar and the record filed beside it, or the
- * film held. Returns { file, aspects }. */
-export async function comparedWithBar({ out, id, dir, d, bar = readBar() }) {
+/** The record of `id`'s film against the bar, as filed; {} before one. */
+export const barRecord = (dir, id) => readKept(path.join(dir,
+  `${id}-bar.json`), {});
+
+/** The film compared with the bar and the record filed beside it. The
+ * judge's talk with the maker is kept in that record; a ruling never lifts
+ * the bar. Returns { file, aspects }, { remake: true } where the makers
+ * changed something to assemble, or throws where the film is held.
+ * `shots` are the made shots, for the makers to work on. */
+export async function comparedWithBar({ out, id, dir, d, job, shots = [],
+  bar = readBar() }) {
   if (!d.compareBar) throw held('this host has no watch to compare with');
   const got = await d.compareBar(out, bar.aspects.map((a) => ({ id: a.id,
     bar: text(a.bar) })));
-  const record = { ledger: '5ar', film: hashOf(out),
-    fromFilms: bar.fromFilms, aspects: got.aspects };
   const name = `${id}-bar.json`;
-  fs.writeFileSync(path.join(dir, name),
-    `${JSON.stringify(record, null, 1)}\n`);
-  const why = barFault(record, out, bar);
-  if (why) throw held(why);
-  return { file: name, aspects: record.aspects };
+  const was = barRecord(dir, id);
+  const record = { ledger: '5ar', film: hashOf(out),
+    fromFilms: bar.fromFilms, aspects: got.aspects, talks: was.talks ?? [],
+    recut: was.recut ?? {} };
+  const save = () => keepJson(path.join(dir, name), record);
+  save();
+  const fault = () => barFault(record, out, bar);
+  const said = await barTalk({ record, out, dir, id, job, bar, d, save,
+    shots, fault, held, changed: false });
+  if (said.hold) throw said.hold;
+  return said.remake ? { remake: true }
+    : { file: name, aspects: record.aspects };
 }

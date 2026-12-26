@@ -1,4 +1,4 @@
-// The ads order's daily run (LEDGER 4un, 4rw): it reads the spend of each
+// The ads order's daily run (LEDGER 4un, 5di): it reads the spend of each
 // started campaign, warns the client at 80 per cent of the approved total,
 // pauses at it by itself, changes nothing but a pause, and never touches
 // what it did not start. The platform doors are recorded stand-ins (4uo).
@@ -159,14 +159,14 @@ describe("the warning and the pause at the approved total", () => {
 
 describe("a platform that cannot hold a total", () => {
   it("is paused before one more day could pass the total", async () => {
-    const r = await running(["meta", "pinterest"]);
-    r.t.spend = (x) => x === "pinterest" ? 232 : 0;
+    const r = await running(["meta", "google"]);
+    r.t.spend = (x) => x === "google" ? 232 : 0;
     await r.run(day(23)); // 24 December: 24 days read, 5568 spent
     expect(r.paused()).toEqual([]);
     await r.run(day(24)); // 25 December: 5800 spent, 200 left, a day is 232
-    expect(r.paused()).toEqual(["pause:pinterest:pinterest-c1"]);
+    expect(r.paused()).toEqual(["pause:google:google-c1"]);
     const said = (await r.msgs()).find((m) => m.en.includes("cannot hold"));
-    expect(said?.en).toContain("Pinterest");
+    expect(said?.en).toContain("Google");
   });
   it("planted: a platform that holds its total is not stopped early",
     async () => {

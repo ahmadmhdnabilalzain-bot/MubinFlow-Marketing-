@@ -1,7 +1,7 @@
 # Playbook: make the business card
 
 Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
-envelopes read today; not the ISO text).
+bleed read today; not the ISO text).
 
 ## Trigger
 
@@ -94,7 +94,7 @@ not restate them.
    language and let the sheet drive the set, so a new person is a
    new row. Done when the master changes once and every card
    follows.
-9. QR, if chosen: follow [vCard and QR](make-the-vcard-and-qr.md); at most 14 mm
+9. QR, if chosen: follow [QR code](make-the-qr-code.md); at most 14 mm
    on a card (card-bans 92), quiet zone four modules [judgment]. It sits on a
    facts face, never across the feeling. Done when the code decodes to the
    payload from the rendered file.
@@ -102,11 +102,19 @@ not restate them.
     Done when the report passes, or the type has been enlarged or
     re-weighted until it does.
 11. Export: print PDF with bleed, marks and any finish plate from
-    the print step, a web PNG, the vCard and the editable source.
+    the print step, a web PNG and the editable source.
     Done when the preflight report is saved.
 12. Proof each person's card: every contact line matches the sheet
     character for character. Done when a second pass by the
     automated check, not yours, ticks each line.
+
+## Three name forms
+
+One person has three name forms, kept in one table on the data sheet,
+each with a status. Passport form: as printed, client-confirmed, for
+contracts and forms. Card form: as confirmed for the card and the
+email signature. Arabic form: as confirmed in Arabic, for the Arabic
+face. Never merge the three or fix one from another.
 
 ## First-read panel (blind model readers) [judgment]
 
@@ -133,8 +141,6 @@ panel is automated.
 To show which face leads for each holder, run steps 1 to 4 on the Arabic
 face for an Arabic-speaking holder and on the English face for an
 English-speaking one; each must put its own name first on its own face.
-Other items link here: [stationery](make-the-stationery.md) and
-[signage](make-signage-artwork.md) use the same panel on a render.
 
 ## Decision points
 
@@ -165,7 +171,7 @@ starting point only.
 
 ## Output
 
-`design-deliverable` lines for the card: print PDF, web PNG, vCard,
+`design-deliverable` lines for the card: print PDF, web PNG,
 source; the print spec in the hand-off note.
 
 ## Failure modes

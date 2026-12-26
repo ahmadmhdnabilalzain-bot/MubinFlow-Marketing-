@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f865a5334e",
+   "hash":"hf865a5334e",
    "tags":[
    "read","frameworks","findings","reader","words","arabic","line",
    "playbooks"
@@ -18,7 +18,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"2c71941f25",
+   "hash":"h2c71941f25",
    "tags":[
    "title","https","published","publisher","retrieved","supports","tier",
    "arabic"
@@ -118,7 +118,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"694623962e",
+   "hash":"h694623962e",
    "tags":[
    "reads","wording","check","tools","arabic","finding","passed","model"
   ],"sections":[
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"2e0270f987",
+   "hash":"h2e0270f987",
    "tags":[
    "emirati","reading","gulf","reader","ramadan","date","frameworks",
    "calendar"
@@ -151,7 +151,7 @@
  {"dir":"checklists","files":[
   {"file":
    "gulf-read-before-release.md",
-   "hash":"2cbd142ccc",
+   "hash":"h2cbd142ccc",
    "tags":[
    "line","reader","check","word","read","arabic","client","note"
   ],"sections":[
@@ -161,7 +161,7 @@
   ]},
   {"file":
    "read-checklist.md",
-   "hash":"a8958a746a",
+   "hash":"ha8958a746a",
    "tags":[
    "every","check","line","finding","report","audience","fails","groups"
   ],"sections":[
@@ -171,7 +171,7 @@
  {"dir":"examples","files":[
   {"file":
    "anbar-award-entry-read.md",
-   "hash":"90885352f3",
+   "hash":"h90885352f3",
    "tags":[
    "lines","reader","read","scent","texts","verse","hears","jury"
   ],"sections":[
@@ -187,7 +187,7 @@
   ]},
   {"file":
    "daleel-reel-read.md",
-   "hash":"c52d2eb465",
+   "hash":"hc52d2eb465",
    "tags":[
    "emirati","line","reel","reader","gulf","sheet","text","sound"
   ],"sections":[
@@ -201,7 +201,7 @@
   ]},
   {"file":
    "hayyak-double-charge-reply-read.md",
-   "hash":"0416286392",
+   "hash":"h0416286392",
    "tags":[
    "reader","line","replies","members","cause","client","read","fault"
   ],"sections":[
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "rimal-caption-read.md",
-   "hash":"c9279b5423",
+   "hash":"hc9279b5423",
    "tags":[
    "line","reader","caption","gulf","level","read","checks","figure"
   ],"sections":[
@@ -236,7 +236,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "address-and-honorifics.md",
-   "hash":"62843cf16d",
+   "hash":"h62843cf16d",
    "tags":[
    "names","title","level","read","wrong","feminine","person","persona"
   ],"sections":[
@@ -254,7 +254,7 @@
   ]},
   {"file":
    "attested-usage.md",
-   "hash":"51a6261107",
+   "hash":"h51a6261107",
    "tags":[
    "line","read","source","word","attested","dated","plain","attestation"
   ],"sections":[
@@ -269,7 +269,7 @@
   ]},
   {"file":
    "dialect-markers-by-country.md",
-   "hash":"e492194452",
+   "hash":"he492194452",
    "tags":[
    "dialect","emirati","markers","agent","another","request","speech",
    "account"
@@ -279,7 +279,7 @@
   ]},
   {"file":
    "emirati-markers.md",
-   "hash":"8f316241a0",
+   "hash":"h8f316241a0",
    "tags":[
    "word","emirati","markers","sheet","gulf","reads","table","line"
   ],"sections":[
@@ -297,7 +297,7 @@
   ]},
   {"file":
    "humour-and-wordplay.md",
-   "hash":"0f7f2e4e8b",
+   "hash":"h0f7f2e4e8b",
    "tags":[
    "line","jokes","proverb","read","words","trap","never","reader"
   ],"sections":[
@@ -316,7 +316,7 @@
   ]},
   {"file":
    "locale-data-and-nlp-releases.md",
-   "hash":"ff09e1b30f",
+   "hash":"hff09e1b30f",
    "tags":[
    "date","codes","read","release","word","arabic","name","releases"
   ],"sections":[
@@ -329,7 +329,7 @@
   ]},
   {"file":
    "names-and-transliteration.md",
-   "hash":"c21e93f84d",
+   "hash":"hc21e93f84d",
    "tags":[
    "names","form","arabic","reads","owner's","latin","spelling","brand"
   ],"sections":[
@@ -345,7 +345,7 @@
   ]},
   {"file":
    "numerals-and-dates.md",
-   "hash":"e5aaebf252",
+   "hash":"he5aaebf252",
    "tags":[
    "dates","digits","reads","month","line","number","wording","checks"
   ],"sections":[
@@ -363,7 +363,7 @@
   ]},
   {"file":
    "ramadan-and-eid-tone.md",
-   "hash":"4801316ced",
+   "hash":"h4801316ced",
    "tags":[
    "ramadan","beats","greet","level","tone","dates","finding","food"
   ],"sections":[
@@ -381,7 +381,7 @@
   ]},
   {"file":
    "register-by-audience-and-channel.md",
-   "hash":"5992af0a3a",
+   "hash":"h0ec63c091a",
    "tags":[
    "read","reader","line","standard","dialect","gulf","modern","emirati"
   ],"sections":[
@@ -399,7 +399,7 @@
   ]},
   {"file":
    "sector-readings.md",
-   "hash":"33101f7b7f",
+   "hash":"hbfea44569d",
    "tags":[
    "word","readings","line","cells","sector","claim","check","health"
   ],"sections":[
@@ -416,7 +416,7 @@
   ]},
   {"file":
    "sensitivities.md",
-   "hash":"2c1469575f",
+   "hash":"h2c1469575f",
    "tags":[
    "level","line","national","find","read","الله","never","words"
   ],"sections":[
@@ -435,7 +435,7 @@
   ]},
   {"file":
    "website-culture-and-trust-cues.md",
-   "hash":"837577c5e1",
+   "hash":"h837577c5e1",
    "tags":[
    "arabic","page","levels","read","words","name","lines","first"
   ],"sections":[
@@ -452,7 +452,7 @@
   ]},
   {"file":
    "words-that-shift-meaning.md",
-   "hash":"860da840c0",
+   "hash":"h860da840c0",
    "tags":[
    "words","reading","line","reader","emirati","level","speech","gulf"
   ],"sections":[
@@ -472,7 +472,7 @@
  {"dir":"library/g11","files":[
   {"file":
    "example-read-nakhla-eid-adha.md",
-   "hash":"3cdc85fe78",
+   "hash":"h3cdc85fe78",
    "tags":[
    "level","date","days","time","coffee","family","findings","first"
   ],"sections":[
@@ -484,7 +484,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1fbefeeb59",
+   "hash":"h1fbefeeb59",
    "tags":[
    "read","culture","file","line","skill","values","al-adha","example"
   ],"sections":[
@@ -495,7 +495,7 @@
   ]},
   {"file":
    "playbook-read-a-culture-line.md",
-   "hash":"85b34b62ae",
+   "hash":"h85b34b62ae",
    "tags":[
    "read","date","level","calendar","heritage","findings","unsure",
    "check"
@@ -511,7 +511,7 @@
  {"dir":"library/g4","files":[
   {"file":
    "heritage-and-identity.md",
-   "hash":"679f4b5775",
+   "hash":"h679f4b5775",
    "tags":[
    "line","read","heritage","names","list","emiratis","majlis","rules"
   ],"sections":[
@@ -530,7 +530,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"584e9233f9",
+   "hash":"h584e9233f9",
    "tags":[
    "readings","sector","sources","lists","cars","heritage","identity",
    "luxury"
@@ -539,7 +539,7 @@
   ]},
   {"file":
    "islamic-calendar-tone.md",
-   "hash":"543f1cc869",
+   "hash":"h543f1cc869",
    "tags":[
    "prayer","dates","greeting","arafah","fridays","brand","read","sales"
   ],"sections":[
@@ -558,7 +558,7 @@
   ]},
   {"file":
    "read-a-sector-line.md",
-   "hash":"48d5eb69aa",
+   "hash":"h48d5eb69aa",
    "tags":[
    "read","line","claims","list","done","trade","sector","date"
   ],"sections":[
@@ -573,7 +573,7 @@
   ]},
   {"file":
    "sector-and-culture-reads.md",
-   "hash":"f05bb12516",
+   "hash":"hf05bb12516",
    "tags":[
    "claim","reads","level","line","health","blessing","findings","four"
   ],"sections":[
@@ -587,7 +587,7 @@
   ]},
   {"file":
    "sector-word-lists-1.md",
-   "hash":"5f23f05b16",
+   "hash":"h5f23f05b16",
    "tags":[
    "read","line","word","claim","cells","health","judgment","return"
   ],"sections":[
@@ -606,7 +606,7 @@
   ]},
   {"file":
    "sector-word-lists-2.md",
-   "hash":"8f74e7defd",
+   "hash":"h8f74e7defd",
    "tags":[
    "read","line","word","luxury","claims","register","sale","name"
   ],"sections":[
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "values-and-imagery.md",
-   "hash":"2d914faa94",
+   "hash":"h2d914faa94",
    "tags":[
    "line","read","judgment","cues","dress","level","parents","compliance"
   ],"sections":[
@@ -646,7 +646,7 @@
  {"dir":"library/l10","files":[
   {"file":
    "index.md",
-   "hash":"2b4139ff4a",
+   "hash":"h2b4139ff4a",
    "tags":[
    "reads","scripts","arabic","handles","line","playbook","slang",
    "sources"
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "panel-and-split-verdicts.md",
-   "hash":"8bb78c758e",
+   "hash":"h8bb78c758e",
    "tags":[
    "line","readers","check","split","panels","read","rung","word"
   ],"sections":[
@@ -668,7 +668,7 @@
   ]},
   {"file":
    "read-a-voice-over.md",
-   "hash":"b6d433583a",
+   "hash":"hb6d433583a",
    "tags":[
    "read","name","line","script","voice","arabic","audio","numbers"
   ],"sections":[
@@ -681,7 +681,7 @@
   ]},
   {"file":
    "read-hashtags-and-handles.md",
-   "hash":"5a296928d7",
+   "hash":"h5a296928d7",
    "tags":[
    "read","arabic","words","campaign","check","handle","latin","letters"
   ],"sections":[
@@ -694,7 +694,7 @@
   ]},
   {"file":
    "slang-table.md",
-   "hash":"781d267e8d",
+   "hash":"h781d267e8d",
    "tags":[
    "line","word","read","slang","arabizi","asks","check","date"
   ],"sections":[
@@ -707,7 +707,7 @@
   ]},
   {"file":
    "translated-and-light-fixes.md",
-   "hash":"f27d5ad6d0",
+   "hash":"hf27d5ad6d0",
    "tags":[
    "line","words","finding","fits","english","arabic","author's","flags"
   ],"sections":[
@@ -718,7 +718,7 @@
   ]},
   {"file":
    "usage-check-recipes.md",
-   "hash":"966850d7e5",
+   "hash":"h966850d7e5",
    "tags":[
    "phrase","search","word","arabic","site","line","page","read"
   ],"sections":[
@@ -732,7 +732,7 @@
   ]},
   {"file":
    "worked-reads.md",
-   "hash":"07a60b18a8",
+   "hash":"h07a60b18a8",
    "tags":[
    "reads","line","rejected","arabic","latin","readers","method",
    "voice-over"
@@ -747,7 +747,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "mark-findings-and-unsure.md",
-   "hash":"9a1418f9c1",
+   "hash":"h9a1418f9c1",
    "tags":[
    "level","findings","line","unsure","reader","check","sheet","cannot"
   ],"sections":[
@@ -768,7 +768,7 @@
   ]},
   {"file":
    "read-a-business-website.md",
-   "hash":"c365b93ea6",
+   "hash":"hc365b93ea6",
    "tags":[
    "read","pages","arabic","reader","line","site","dialect","finding"
   ],"sections":[
@@ -785,7 +785,7 @@
   ]},
   {"file":
    "read-a-crisis-reply-set.md",
-   "hash":"3064fd8d9d",
+   "hash":"h3064fd8d9d",
    "tags":[
    "reply","level","claim","lines","read","hold","reader","client"
   ],"sections":[
@@ -805,7 +805,7 @@
   ]},
   {"file":
    "read-a-piece.md",
-   "hash":"ed3dd9cd25",
+   "hash":"hed3dd9cd25",
    "tags":[
    "line","read","check","segment","passes","finding","frameworks",
    "sheet"
@@ -826,7 +826,7 @@
   ]},
   {"file":
    "read-what-a-gulf-audience-says.md",
-   "hash":"22533c69fa",
+   "hash":"h22533c69fa",
    "tags":[
    "read","posts","word","arabic","done","group","label","sentiment"
   ],"sections":[
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "work-with-the-editor.md",
-   "hash":"8df4d985d8",
+   "hash":"h8df4d985d8",
    "tags":[
    "line","read","reader","editor","level","finding","sheet","director"
   ],"sections":[
@@ -863,7 +863,7 @@
  {"dir":"templates","files":[
   {"file":
    "review-attested-usage-sheet.md",
-   "hash":"d381864dab",
+   "hash":"hd381864dab",
    "tags":[
    "lines","piece","check","date","sheet","attested-usage","claude",
    "items"
@@ -872,7 +872,7 @@
   ]},
   {"file":
    "review-read-report.md",
-   "hash":"dfdc893f48",
+   "hash":"hdfdc893f48",
    "tags":[
    "read","line","none","arabic","avoided","findings","left","piece"
   ],"sections":[

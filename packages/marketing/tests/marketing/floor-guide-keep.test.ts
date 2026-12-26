@@ -11,14 +11,15 @@ import {
 } from "../../src/marketing";
 import {
   checkerOn, edit, FLOOR, floorRoot, goodDraft, seat, studyOf, verdicts,
-  CHECKER_MODEL, WRITER_MODEL, writerOn,
+  CHECKER_MODEL, WRITER_MODEL, writerOn, rulerOn,
 } from "./floor-guide-kit";
 
 const run = (root: string) => {
   const sites = studyOf(root).sites;
   const writer = writerOn(() => JSON.stringify(goodDraft(sites)));
   const checker = checkerOn((_, k) => verdicts(k.prompt));
-  return { go: () => marketingFloorGuidelines({ root, writer, checker,
+  return { go: () => marketingFloorGuidelines({ ruler: rulerOn(),
+    root, writer, checker,
     now: () => "2026-12-17T08:00:00Z" }) };
 };
 
@@ -43,7 +44,7 @@ describe("the seats", () => {
   it("throws before any call when the seats are wrong", async () => {
     const root = floorRoot();
     const wr = seat("google", "gemini-9-test", () => "{}");
-    await expect(marketingFloorGuidelines({ root, writer: wr,
+    await expect(marketingFloorGuidelines({ ruler: rulerOn(), root, writer: wr,
       checker: checkerOn(() => "{}") })).rejects.toThrow(/no Gemini/);
     expect(wr.calls).toHaveLength(0);
   });
@@ -117,7 +118,8 @@ describe("a long study is drafted in parts", () => {
       const study = studyOf(root);
       const w = writerOn(partial(study.sites));
       const c = checkerOn((_, k) => verdicts(k.prompt));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: c, oneCallChars: 0, batchChars: 1 });
       expect(out.status).toBe("accepted");
       expect(w.calls).toHaveLength(4);
@@ -142,7 +144,8 @@ describe("a long study is drafted in parts", () => {
     edit(root, "type.md", (t) => `${t}\n${"A line of notes.\n".repeat(8000)}`);
     const sites = studyOf(root).sites;
     const w = writerOn(partial(sites));
-    const out = await marketingFloorGuidelines({ root, writer: w,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: w,
       checker: checkerOn((_, k) => verdicts(k.prompt)) });
     expect(out.status).toBe("accepted");
     expect(w.calls.length).toBeGreaterThan(1);
@@ -156,7 +159,8 @@ describe("a long study is drafted in parts", () => {
       // a slip (one), then a part that fails twice (two and three)
       const w = writerOn((n, c) => n === 0 ? JSON.stringify({ general: [] })
         : n >= 2 ? new Error("HTTP 524") : f(n, c));
-      const out = await marketingFloorGuidelines({ root, writer: w,
+      const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+        root, writer: w,
         checker: checkerOn(() => "{}"), oneCallChars: 0, batchChars: 1 });
       expect(out.status).toBe("held");
       expect(w.calls).toHaveLength(4);
@@ -168,7 +172,7 @@ describe("a long study is drafted in parts", () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
     const w = writerOn(() => JSON.stringify(goodDraft(sites)));
-    await marketingFloorGuidelines({ root, writer: w,
+    await marketingFloorGuidelines({ ruler: rulerOn(), root, writer: w,
       checker: checkerOn((_, k) => verdicts(k.prompt)) });
     expect(w.calls).toHaveLength(1);
   });
@@ -177,7 +181,8 @@ describe("a long study is drafted in parts", () => {
     const sites = studyOf(root).sites;
     const f = partial(sites);
     const w = writerOn((n, c) => n >= 1 ? new Error("HTTP 524") : f(n, c));
-    const out = await marketingFloorGuidelines({ root, writer: w,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: w,
       checker: checkerOn(() => "{}"), oneCallChars: 0 });
     expect(out.status).toBe("held");
     expect(w.calls).toHaveLength(4);
@@ -198,12 +203,14 @@ describe("a held run resumes without paying for its answered parts", () => {
           : { sectors: d.sectors.filter((s) => asked.includes(s.sector)) });
     };
     const first = writerOn(say);
-    const held = await marketingFloorGuidelines({ root, writer: first,
+    const held = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: first,
       checker: checkerOn(() => "{}"), oneCallChars: 0, batchChars: 1,
       partsDir: dir });
     expect(held.status).toBe("held");
     const again = writerOn(partial(sites));
-    const out = await marketingFloorGuidelines({ root, writer: again,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, writer: again,
       checker: checkerOn((_, k) => verdicts(k.prompt)), oneCallChars: 0,
       batchChars: 1, partsDir: dir });
     expect(out.status).toBe("accepted");
@@ -219,7 +226,7 @@ describe("a resumed run does not pay for its checker answers again", () => {
     const sites = studyOf(root).sites;
     const dir = path.join(root, "parts");
     const go = (checker: ReturnType<typeof checkerOn>) =>
-      marketingFloorGuidelines({ root, checker, partsDir: dir,
+      marketingFloorGuidelines({ ruler: rulerOn(), root, checker, partsDir: dir,
         writer: writerOn(() => JSON.stringify(goodDraft(sites))) });
     const first = checkerOn((_, k) => verdicts(k.prompt));
     expect((await go(first)).status).toBe("accepted");
@@ -233,14 +240,16 @@ describe("a resumed run does not pay for its checker answers again", () => {
     const sites = studyOf(root).sites;
     const dir = path.join(root, "parts");
     const bad = checkerOn(() => "words, no verdicts");
-    const held = await marketingFloorGuidelines({ root, checker: bad,
+    const held = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, checker: bad,
       partsDir: dir, writer: writerOn(() =>
         JSON.stringify(goodDraft(sites))) });
     expect(held.status).toBe("held");
     expect(readdirSync(dir).filter((f) => f.endsWith(".tmp")))
       .toHaveLength(0);
     const again = checkerOn((_, k) => verdicts(k.prompt));
-    const out = await marketingFloorGuidelines({ root, checker: again,
+    const out = await marketingFloorGuidelines({ ruler: rulerOn(),
+      root, checker: again,
       partsDir: dir, writer: writerOn(() =>
         JSON.stringify(goodDraft(sites))) });
     expect(out.status).toBe("accepted");

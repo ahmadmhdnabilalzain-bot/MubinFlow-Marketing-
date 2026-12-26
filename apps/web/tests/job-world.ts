@@ -10,6 +10,7 @@ import path from "node:path";
 import {
   marketingPeriodFrom, marketingPeriodOrderId, type MarketingSigner,
 } from "@payroll/contract";
+import { giveList } from "../../../packages/signup/tests/list-kit";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { kit as hostKit } from "../src/server/host";
@@ -47,21 +48,30 @@ async function seatOf(kit: HostKit, key: string): Promise<Seat> {
 
 async function seedOne(kit: HostKit, job: string, a: string, i: number) {
   const f = loadFixture(a);
+  // the brief can exist before payment, so it is dated today; the
+  // work documents keep the dates their fixtures were reviewed on
+  const early = a === "client-brief";
+  const day = early ? uaeDayAt() : "2027-07-01";
   const { release: _r, ...base } = f["envelope"] as { release?: unknown };
   const envelope = { ...base, client: CLIENT, version: 20 + i,
+    ...(early ? { date: day } : {}),
     status: "signed-off", signOff: { by: SIGNER[a] ?? "operations-manager",
-      date: "2027-07-01" },
+      date: day },
     ...(ASKED.includes(a) ? { clientApproval: { name: "Noor Owner",
-      role: "client-owner", date: "2027-07-01", proof: "chat" } } : {}) };
+      role: "client-owner", date: day, proof: "chat" } } : {}) };
   const r = await kit.ports.store.create(CLIENT, "document", { client:
     CLIENT, jobNumber: job, envelope, body: f["body"] } as never);
   if (!r.ok) throw new Error(`${a}: ${r.message}`);
 }
 
 /** The client confirms the brief: the signed client-brief with the
- * client's own approval is put on the job (LEDGER 4re). */
-export const seedBrief = (kit: HostKit, job: string) =>
-  seedOne(kit, job, "client-brief", 0);
+ * client's own approval is put on the job (LEDGER 4re), and with it the
+ * full intake list the payment door reads (5dp). */
+export async function seedBrief(kit: HostKit, job: string,
+  order: string) {
+  await seedOne(kit, job, "client-brief", 0);
+  await giveList(kit.ports.store, CLIENT, order, "website");
+}
 
 /** Puts the signed-off documents a website build needs on the job.
  * With `brief: false` the client-brief is left out: the intake is not
@@ -80,9 +90,13 @@ export const TEST_PRICE = "2500.00";
 
 /** The world: the kit, the seats, the job and the sign-up order. With
  * `brief: false` the brief is unconfirmed; with `price: false` no price
- * is set (LEDGER 4re, 4qq). */
+ * is set (LEDGER 4re, 4qq). With `list: true` the order's intake list is
+ * filed too, one answer short while the brief is unconfirmed (5dp). */
 export async function jobWorld(o: { brief?: boolean;
-  price?: boolean } = {}) {
+  price?: boolean; list?: boolean;
+  /** Only what can really exist before payment: no work, no
+   * document (LEDGER 5dw). */
+  before?: boolean } = {}) {
   process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
@@ -121,7 +135,11 @@ export async function jobWorld(o: { brief?: boolean;
   // the pick opened the job, named by the order (LEDGER 4lm step 1)
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
-  await seedNeeds(kit, j.job.number, o.brief !== false);
+  if (!o.before) await seedNeeds(kit, j.job.number, o.brief !== false);
+  if (o.list) {
+    await giveList(kit.ports.store, CLIENT, orderId, "website",
+      o.brief === false ? ["goal"] : []);
+  }
   return { kit, w, orderId, job: j.job.number,
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),
     operator: await seatOf(kit, "operator") };

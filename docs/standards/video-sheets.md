@@ -28,8 +28,7 @@ kind of video.
 
 ## Sheet B: live-action and cinematic (4oz)
 1. Format and archetype, choose one: commercial or brand film;
-   live-action product commercial; narrative or character scene. UGC
-   and social-ad creator films are held (4so).
+   live-action product commercial; narrative or character scene.
 2. Continuity anchors: the start frame; talent reference (front and
    3/4 angle); product or prop reference; location or set reference.
 3. Subject, wardrobe and performance: subject profile (age, hair,

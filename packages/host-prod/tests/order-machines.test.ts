@@ -61,9 +61,12 @@ function heldText(text: string): boolean {
     string, Record<string, string | string[]>>;
   const esc = (t: string) => t.replace(/[.*+?^$()|[\]\\]/g, "\\$&")
     .replace(/\{\w+\}/g, "\u0000").split("\u0000").join(".+");
-  return Object.values(held).flatMap((g) => Object.values(g)).some((v) =>
-    new RegExp(`^${esc(Array.isArray(v) ? v.join("") : v)}$`)
-      .test(text));
+  // a line that is mostly slots would match sentences it is not
+  const own = (t: string) => !/\{\w+\}/.test(t)
+    || (t.replace(/\{\w+\}/g, "").match(/\p{L}/gu)?.length ?? 0) >= 8;
+  return Object.values(held).flatMap((g) => Object.values(g))
+    .map((v) => Array.isArray(v) ? v.join("") : v).filter(own)
+    .some((v) => new RegExp(`^${esc(v)}$`).test(text));
 }
 
 /** The picked concept and the Arabic editor's recorded approval of its
@@ -188,8 +191,7 @@ describe("a signed paid event reaches each order machine", () => {
   it("search: the payment is recorded on the order and the first "
     + "audit runs", async () => {
     const seen: string[] = [];
-    const search = { rules: { seat: "performance-lead", escalateTo:
-      "operations-manager", maxReturns: 2 },
+    const search = { rules: { seat: "performance-lead" },
     ports: { audit: async (step: string) => { seen.push(step);
       return []; }, approve: async (_s: unknown, seat: string) => ({
       seat, verdict: "approved" as const, at: "", notes: [] }),
@@ -210,7 +212,7 @@ describe("a signed paid event reaches each order machine", () => {
   it("search: with no read-back on the order the payment waits and "
     + "nothing is audited", async () => {
     const seen: string[] = [];
-    const search = { rules: { seat: "p", escalateTo: "o", maxReturns: 2 },
+    const search = { rules: { seat: "p" },
       ports: { audit: async (s: string) => { seen.push(s); return []; },
         approve: async () => ({}), store: async () => undefined } };
     const w = await paidOther("search", { env: {}, search: search as never },

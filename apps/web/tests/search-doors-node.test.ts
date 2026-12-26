@@ -15,15 +15,15 @@ const approvals = JSON.parse(readFileSync(new URL(
   "../../../org/approvals.json", import.meta.url), "utf8"));
 const matter = approvals.matters.performance;
 const rules = { seat: matter.seat as string, escalateTo:
-  approvals.escalation[matter.seat] as string,
-maxReturns: approvals.maxReturns as number };
+  approvals.escalation[matter.seat] as string };
 const ev = [{ url: "https://client.example/" }];
 const ports: SearchPorts = {
   audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
     level: "high", owner: "seo-specialist", count: 2, evidence: ev }] : []),
   approve: async (_s, seat) => ({ seat, verdict: "approved", at: "",
     notes: [] }),
-  store: async () => undefined };
+  store: async () => undefined,
+  seen: async (_o, work) => ({ brief: "b", client: "c", work }) };
 
 async function rig() {
   const records = memoryRecords();

@@ -32,6 +32,34 @@ export const settleCovered = (d: FlowDeps) =>
     return { ok: true, invoice: inv.number };
   };
 
+/** LEDGER 5dp: what the client still owes an order, the one question of
+ * every road to payment: a form or other hold, then the list of every
+ * ordered service. An order whose services are not known stays shut. */
+export async function stillOwed(d: FlowDeps, o: Order):
+Promise<{ code: string; message: string; short?: number;
+  missing?: string[] } | undefined> {
+  const services = o.service ? [o.service] : o.orderedServices;
+  const wait = await d.readyToPay?.(o.client, o);
+  if (typeof wait === "string") {
+    return { code: "form-not-filled", message: wait };
+  }
+  if (wait) return wait;
+  if (!services?.length) {
+    return { code: "no-service", message: "Your order waits: it names no "
+      + "service yet. Our team will write." };
+  }
+  if (!d.listMissing) {
+    return { code: "list-not-complete", message: "Your order waits: we "
+      + "cannot yet tell what it needs from you. Our team will write." };
+  }
+  const missing = await d.listMissing(o.client, o, services);
+  if (missing.length === 0) return undefined;
+  return { code: "list-not-complete", short: missing.length, missing,
+    message: "Your order is saved and "
+    + "waits for you. Before you pay, come back with: "
+    + `${missing.join("; ")}.` };
+}
+
 /** The hand-over of an order paid by credit. */
 export async function startPaid(d: FlowDeps, client: string,
   id: string): Promise<void> {

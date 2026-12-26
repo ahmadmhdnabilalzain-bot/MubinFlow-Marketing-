@@ -89,7 +89,8 @@
     "tools/lib/concept-testkit.mjs",
     "tools/lib/sector-bar-live-make-testkit.mjs",
     "tools/lib/sector-bar-seats-testkit.mjs",
-    "tools/lib/motion-model-testkit.mjs"
+    "tools/lib/motion-model-testkit.mjs",
+    "tools/lib/open-talk-testkit.mjs"
    ]
   },
   {
@@ -212,6 +213,13 @@
  ],
  "notGeneration": [
   {
+   "why": "a reader confirms a document it was handed: it makes nothing",
+   "files": [
+      "tools/lib/hand-over.mjs",
+      "tools/lib/site-used.mjs"
+    ]
+  },
+  {
    "why": "reads a client's chat message or earlier talk; makes nothing",
    "files": [
     "apps/web/src/server/chat-presence.ts",
@@ -326,8 +334,10 @@
     "tools/effects-imagery-judge.mjs",
     "tools/floor-all.mjs",
     "tools/floor-gate.mjs",
+    "tools/lib/talk-shelf.mjs",
     "tools/floor-social.mjs",
     "tools/interface-beat.mjs",
+    "tools/lib/judge-talk.mjs",
     "tools/logo-beat.mjs",
     "tools/media-review.mjs",
     "tools/mockup-beat.mjs",
@@ -454,7 +464,6 @@
   {
    "why": "transport of a connector",
    "files": [
-    "packages/connect-email/src/http.ts",
     "packages/connect-x/src/http.ts"
    ]
   },
@@ -495,6 +504,24 @@
    ]
   },
   {
+   "why": "a talk about a concept already made: metered; it makes nothing",
+   "files": [
+    "tools/lib/concept-talk.mjs"
+   ]
+  },
+  {
+   "why": "the change check: a seat judges and talks; it makes nothing",
+   "files": [
+    "tools/lib/adjust-check.mjs"
+   ]
+  },
+  {
+   "why": "the film bar: the judge seat and its talk; it makes nothing",
+   "files": [
+    "tools/lib/film-bar-door.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
@@ -509,7 +536,8 @@
   {
    "why": "a live scenario script (fakes only)",
    "files": [
-    "tools/fixtures/gen-loop-more-scenario.mjs"
+    "tools/fixtures/gen-loop-more-scenario.mjs",
+    "tools/fixtures/call-name-walk.mjs"
    ]
   },
   {
@@ -622,6 +650,14 @@
   {
    "why": "chooses what to read before a make; makes nothing",
    "files": ["tools/lib/studies-choice.mjs"]
+  },
+  {
+   "why": "the builder confirms the direction given; makes nothing",
+   "files": ["tools/lib/opening-receipt.mjs"]
+  },
+  {
+   "why": "the writer and director talk on the opening; makes nothing",
+   "files": ["tools/lib/opening-talk.mjs"]
   }
  ]
 }

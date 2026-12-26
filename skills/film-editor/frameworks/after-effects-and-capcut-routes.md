@@ -43,8 +43,8 @@ rely on; its output is judged as a source, never trusted as a master.
 
 - Senior use: quick vertical edits, templates, auto-captions and speed
   curves for creator and trend work; platform-native effects.
-- What the agent does: the look is in [creator style](
-  ../playbooks/cut-creator-style.md); the speed curves in [speed and time](
+- What the agent does: the look is in [native style](
+  ../playbooks/cut-native-style.md); the speed curves in [speed and time](
   speed-and-time.md); auto-captions in [auto captions](
   ../playbooks/auto-captions.md).
 - Facts read [S25]: CapCut's own page says speech recognition makes timed

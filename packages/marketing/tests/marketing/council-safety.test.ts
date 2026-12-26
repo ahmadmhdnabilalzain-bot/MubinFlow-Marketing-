@@ -43,13 +43,14 @@ describe("the worst case of a run", () => {
       priced("b", 0.01), priced("c", 0.01)], "b");
     expect(w.unknown).toEqual([]);
     expect(w.seats[0]!.asks).toEqual({ brainstorm: 1, draft: 3, review: 3,
-      bench: 1 });
+      bench: 1, confirm: 4 });
     expect(w.seats[1]!.asks).toEqual({ brainstorm: 1, draft: 3, review: 3,
-      distinct: 3, bench: 1 });
+      distinct: 3, bench: 1, confirm: 8 });
     // brainstorm 1 + draft 3x2 + review 3x3 + bench 5 = 21 units, and
     // one repair of each phase (am-11): 1 + 2 + 3 + 5 = 11 units more
-    expect(w.seats[0]!.usd).toBeCloseTo(0.21 + 0.11, 9);
-    expect(w.seats[1]!.usd).toBeCloseTo(0.32 + 4 * 0.04, 9);
+    // and every confirmation ask of the ruling at the review ceiling
+    expect(w.seats[0]!.usd).toBeCloseTo(0.21 + 0.11 + 4 * 0.03, 9);
+    expect(w.seats[1]!.usd).toBeCloseTo(0.32 + 4 * 0.04 + 8 * 0.03, 9);
   });
   it("adds two slips for each seat at its largest ceiling", () => {
     const w = councilWorstCase(input, [priced("a", 0.01),
@@ -73,7 +74,7 @@ describe("the worst case of a run", () => {
   it("asks for a prompt that grows from brainstorm to review", () => {
     const sizes: Record<string, number> = {};
     const m = { ...member("a"), worstAskUsd: (p: string, n: number) => {
-      sizes[p] = n; return 0; } };
+      sizes[p] = Math.max(sizes[p] ?? 0, n); return 0; } };
     councilWorstCase(input, [m as never]);
     expect(sizes["draft"]! - sizes["brainstorm"]!).toBe(16_000);
     expect(sizes["review"]! - sizes["brainstorm"]!).toBe(30_000);

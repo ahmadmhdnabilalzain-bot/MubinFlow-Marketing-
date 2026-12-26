@@ -11,7 +11,7 @@
 //     accepted. A fact correction (4rl) is not a round, so it does not
 //     move the seven days.
 import {
-  marketingCloseForSilence, marketingLogIn, marketingOk,
+  marketingCloseForSilence, marketingLogIn, marketingOk, marketingTalkHold,
   type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import type { SchedulerRecords } from "./scheduler";
@@ -86,6 +86,8 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
   records: SchedulerRecords): Promise<OrderRuleState> {
   const since = Math.max(ms(f.waitingSince), ms(f.lastClientActionAt));
   if (!f.paid || !f.waiting || ms(at) - since < CLOSE_AFTER_MS) return s;
+  // no order is closed while a talk between agents is not confirmed
+  if (await marketingTalkHold(env.store, client, f.job) !== null) return s;
   const r = await note(env, f, client, `${f.order}/closed`,
     "order-closed", NOTES.closed, "Order closed: 30 days of silence "
     + "after payment, no refund");

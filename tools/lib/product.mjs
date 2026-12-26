@@ -4,8 +4,7 @@ import { OUTWARD } from './release.mjs';
 
 export const SCREEN_IDS = ['intake', 'recommendation', 'setup', 'terms',
   'strategy', 'plan', 'batch', 'campaign', 'queue', 'grant', 'change',
-  'library', 'flagged', 'link', 'switch', 'order', 'concepts', 'handover',
-  'status'];
+  'library', 'flagged', 'link', 'switch', 'order', 'concepts', 'handover'];
 // A read-only screen shows things; it asks for and creates nothing.
 const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
   'charges', 'persons'];
@@ -13,7 +12,7 @@ export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
 export const VERBS = ['confirm', 'approve', 'release', 'choose'];
 const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy', 'plan',
-  'batch', 'campaign', 'change', 'order', 'concepts', 'handover'];
+  'batch', 'campaign', 'change', 'concepts', 'handover'];
 const ACTION_SCREENS = ['batch', 'campaign', 'handover'];
 const WHO = { flagged: 'named-on-item', queue: 'named-on-class',
   grant: 'named-on-grant' };
@@ -133,24 +132,6 @@ function orderProblems(order) {
   return out;
 }
 
-// What the client only reads: released documents that need no approval.
-function statusProblems(status, ctx) {
-  const out = ACTS.filter((k) => status[k] !== undefined && k !== 'verb')
-    .map((k) => `status: ${k} on a screen that only shows`);
-  if (status.verb !== undefined) {
-    out.push('status: verb on a screen that only shows');
-  }
-  if (list(status.shows).length === 0) out.push('status: shows nothing');
-  for (const id of list(status.shows)) {
-    const row = ctx.life.artifacts?.[id];
-    if (!ctx.arts.has(id)) out.push(`status: "${id}" is not an artifact`);
-    else if (row?.clientApproval !== 'none') {
-      out.push(`status: "${id}" needs approval, so it is not a status`);
-    }
-  }
-  return out;
-}
-
 function libraryProblems(lib) {
   const out = ACTS.filter((k) => lib[k] !== undefined)
     .map((k) => `library: ${k} on a screen that only shows`);
@@ -257,7 +238,6 @@ function screenProblems(screens, ctx) {
   if (screens.grant) out.push(...grantProblems(screens.grant, ctx, planIds));
   if (screens.switch) out.push(...switchProblems(screens.switch));
   if (screens.order) out.push(...orderProblems(screens.order));
-  if (screens.status) out.push(...statusProblems(screens.status, ctx));
   if (screens.library) out.push(...libraryProblems(screens.library));
   return [...out, ...reachProblems(screens, ctx, planIds)];
 }

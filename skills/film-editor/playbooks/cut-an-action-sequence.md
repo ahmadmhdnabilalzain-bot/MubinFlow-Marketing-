@@ -46,7 +46,7 @@ platform length.
    frames after it; a dip of about 5 dB for 4 frames before the hit on
    the first big cuts; for the cut during a swing, the hit begins 4
    frames before the cut. Write it into the sound request
-   with [trailer sound request](../frameworks/trailer-sound-request.md).
+   with [trailer sound request](../frameworks/teaser-sound-request.md).
 7. Check the line: the two parties keep their sides across every cut,
    unless a shot says it crosses. Done when each join has "left" or
    "right" written for each party.

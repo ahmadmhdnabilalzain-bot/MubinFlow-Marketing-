@@ -6,10 +6,12 @@
 //   3 review  Opus reviews the answer: wired, OFF while the owner's hold
 //             (4ua, config reviewHold) stands; on when it lifts
 //   4 adjust  a second run, told the adjustments, when the review gave any
-//   5 final   the answer said to the client
+//   5 talk    the reviewer reads the adjusted answer (chat-talk.mjs)
+//   6 final   the answer said to the client
 // `o.gate(text)` is the owner-terms gate (FIX-ROLE): its faults send
 // the answer back once, whatever the hold says. Each reply files a loop
 // record through `o.onRecord`, and rides on the end as `loop`.
+import { replyBook, replyTalk } from "./chat-talk.mjs";
 import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
@@ -21,7 +23,8 @@ import { usageContext, withUsage } from "./usage.mjs";
 const ACTIONS = ["judge:client-message"];
 
 /** The owner-terms gate at the chat's exit: a fault per line. */
-const ownerTerms = (t) => clientTextFaults(t, "reply").map((f) =>
+const ownerTerms = (services) => (t) => clientTextFaults(t,
+  `reply:${services.join(",")}`).map((f) =>
   `${f.id}: the term "${f.term}" (line ${f.line})`);
 
 const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
@@ -56,11 +59,27 @@ async function review(o, pool, models, ctx, said, cost) {
   const a = await withUsage({ actions: ACTIONS,
     ...ctx, step: `${ctx.step}-review`,
     stepKind: "review" }, () =>
-    ask({ model: models.review, system: FORM, step: "review",
+    ask({ channel: "loop-review",
+      model: models.review, system: FORM, step: "review",
       task: `${carried(pool.segments)}\n\n--- reply ---\n${said}` }));
   cost.usd += a.costUsd ?? 0;
   return parseReview(a.text, pool.segments);
 }
+
+/** One seat call of the reply talk. */
+const talkSay = (o, ctx, cost) => async (who, model, system, task) => {
+  const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
+  // metered under the caller's job, as the review is
+  const a = await withUsage({ actions: ACTIONS, ...ctx, role: who,
+    step: "chat-talk" }, () => orderAsk(raw, o.orderFile)({
+    channel: "chat-reply", model, system, step: "review", task }));
+  cost.usd += a.costUsd ?? 0;
+  return a.text;
+};
+
+/** The words of the maker's outcomes: its status and its reason. */
+const told = (rows) => rows.map((r) =>
+  [r.outcome, r.reason].filter(Boolean).join(": ")).join("; ");
 
 async function chat(inner, r, o) {
   const cfg = o.config ?? loopConfig();
@@ -70,32 +89,49 @@ async function chat(inner, r, o) {
   const pool = openPool({ id: ctx.job ?? "chat", services }, undefined, cfg);
   const first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };
+  const book = replyBook(ctx, first);
   const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
     kind: "chat", service: services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
     draftModel: cfg.models.draft, reviewModel: cfg.models.review,
-    adjustments: [], status: "chat-draft" };
-  const gate = o.gate ?? ownerTerms;
+    adjustments: [], talks: book.talks, status: "chat-draft" };
+  const gate = o.gate ?? ownerTerms([].concat(services));
   let t = await held(inner, r, first, cfg.models.draft);
   cost.micros += t.end.costMicros;
   const faults = gate(t.said);
   let adj = faults.map((f) => ({ what: f, where: "reply",
     rule: "owner-terms gate" }));
+  let reviewed = false;
   if (!reviewHeld(cfg) && adj.length === 0) {
     adj = (await review(o, pool, cfg.models, ctx, t.said, cost))
       .adjustments;
+    reviewed = adj.length > 0;
   }
-  if (adj.length > 0) {
+  const mend = async (list) => {
     t = await held(inner, r, `${first}\n\n--- your reply ---\n${t.said}\n\n`
-      + `--- adjustments ---\n${JSON.stringify(adj)}${NOTE}`,
+      + `--- adjustments ---\n${JSON.stringify(list)}${NOTE}`,
     cfg.models.draft);
     const m = OUT.exec(t.said);
     t.said = t.said.replace(OUT, "").trimEnd();
     t.messages = [...t.messages.slice(0, -1), t.said];
-    const outs = m ? outcomesOf(m[1]) : [];
-    rec.adjustments = adj.map((a, i) => ({ ...a, outcome:
-      outs[i]?.status ?? "applied", reason: outs[i]?.reason ?? "" }));
     cost.micros += t.end.costMicros;
+    const outs = m ? outcomesOf(m[1]) : [];
+    return list.map((a, i) => ({ ...a, outcome:
+      outs[i]?.status ?? "applied", reason: outs[i]?.reason ?? "" }));
+  };
+  if (adj.length > 0) {
+    rec.adjustments = await mend(adj);
+    if (reviewed) {
+      await replyTalk({ ctx, cfg, book, points: adj,
+        reply: t.said, words: told(rec.adjustments),
+        say: talkSay(o, ctx, cost), adjust: async (what) => {
+          const rows = await mend([{ what, where: "reply",
+            rule: "the review talk" }]);
+          rec.adjustments.push(...rows);
+          return { words: told(rows), text: t.said,
+            refused: rows[0].outcome === "refused" };
+        } });
+    }
     if (gate(t.said).length) return { ...t.end, reason: "error",
       costMicros: cost.micros + Math.round(cost.usd * 1e6),
       error: "the owner-terms gate refused the reply again", loop: rec };
@@ -127,31 +163,50 @@ export function chatAsk(ask, o = {}) {
     const cfg = o.config ?? loopConfig();
     // the review is metered under the caller's job (`o.usage`)
     const ctx = { step: "client-talk", ...usageContext(), ...o.usage };
-    const services = o.services ?? ctx.services ?? ctx.service
-      ?? (cfg.stubPool ? ["support"] : []);
+    const services = [].concat(o.services ?? ctx.services ?? ctx.service
+      ?? (cfg.stubPool ? ["support"] : []));
     const pool = openPool({ id: "ask", services }, undefined, cfg);
-    const gate = o.gate ?? ownerTerms;
+    const gate = o.gate ?? ownerTerms([].concat(services));
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
-    let r = await ask({ ...a, model: cfg.models.draft, task: base });
+    // a request that names its channel is not also named as own work
+    const own = (work) => (a.channel ? {} : { work });
+    let r = await ask({ ...own("draft"), ...a, model: cfg.models.draft,
+      task: base });
     let paid = r.costUsd ?? 0;
     let adj = gate(r.text).map((f) => ({ what: f, where: "answer",
       rule: "owner-terms gate" }));
+    let reviewed = false;
     if (!reviewHeld(cfg) && adj.length === 0) {
       adj = (await review(o, pool, cfg.models, ctx, r.text,
         cost)).adjustments;
+      reviewed = adj.length > 0;
     }
-    if (adj.length > 0) {
-      r = await ask({ ...a, model: cfg.models.draft, task: `${base}\n\n`
+    const mend = async (list) => {
+      r = await ask({ ...own("adjust"),
+        ...a, model: cfg.models.draft, task: `${base}\n\n`
         + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
-        + `${JSON.stringify(adj)}\nAnswer again, in the same form.` });
+        + `${JSON.stringify(list)}\nAnswer again, in the same form.` });
       paid += r.costUsd ?? 0;
+    };
+    const book = replyBook(ctx, base);
+    if (adj.length > 0) {
+      await mend(adj);
+      if (reviewed) {
+        await replyTalk({ ctx, cfg, book, points: adj,
+          reply: r.text, words: r.text, say: talkSay(o, ctx, cost),
+          adjust: async (what) => {
+            await mend([{ what, where: "answer", rule: "the review talk" }]);
+            return { words: r.text, text: r.text };
+          } });
+      }
       if (gate(r.text).length) throw new Error("the owner-terms gate "
         + "refused the answer again");
     }
     o.onRecord?.({ version: 1, kind: "chat-ask", service:
       services.join(","), pool: { segments: pool.segments.map((s) => ({
-        id: s.id, sha: s.sha })) }, adjustments: adj, finalHash:
+        id: s.id, sha: s.sha })) }, adjustments: adj,
+      talks: book.talks, finalHash:
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" });
     return { ...r, costUsd: paid + cost.usd };
   };

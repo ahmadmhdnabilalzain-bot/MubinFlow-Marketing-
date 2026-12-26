@@ -4,7 +4,8 @@
 // growing wait, and the third failure goes to the auto-triage seat.
 import { randomUUID } from "node:crypto";
 import {
-  changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
+  changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
+  unchanged,
 } from "./stops";
 import { triage, wordsOf } from "./triage";
 import { clearMatter, readBackMatter } from "./team-matter";
@@ -36,7 +37,7 @@ export type JobState = {
   lastError?: string; lastOk?: string; reported?: boolean;
   /** What stood when a stopped job last failed (stops.ts). */
   mark?: string;
-  state: "done" | "retrying" | "not-connected" | "gave-up";
+  state: "done" | "retrying" | "not-connected" | "gave-up" | "held";
 };
 
 /** What a pass over the jobs did, for the heartbeat. */
@@ -83,7 +84,7 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     return { ok: false, code: "failed", message: `no reader for ${row.id}` };
   } catch (x) {
     return { ok: false, code: "failed", message: String(
-      (x as Error)?.message ?? x).slice(0, 300) };
+      (x as Error)?.message ?? x) };
   }
 }
 
@@ -119,7 +120,7 @@ async function eachPlatform(e: JobEnv, client: string, at: string,
   }
   if (bad.length === 0) return { ok: true, note: `day ${day}` };
   return { ok: false, code: other ? "failed" : "not-connected",
-    message: bad.join("; ").slice(0, 300) };
+    message: bad.join("; ") };
 }
 
 /** The state after a result: done, waiting to retry, or given up. An
@@ -129,6 +130,10 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
   r: JobResult, at: string, again: boolean): JobState {
   if (r.ok) return { ...base, failures: 0, doneSlot: base.slot,
     lastOk: at, state: "done" };
+  // held is no failure: it counts none and sets no next try
+  if (r.code === "held") {
+    return { ...base, failures: 0, lastError: r.message, state: "held" };
+  }
   if (r.code === "not-connected") {
     // a tool of ours that is missing may be back at any moment
     const wait = r.message.startsWith("missing-tool") ? 0.5
@@ -201,10 +206,13 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   if (was?.doneSlot === slot) return null;
   // a new slot (a newer build) does not sit out the old one's rest
   const rests = was?.state !== "gave-up" || was.slot === slot;
-  if (rests && was?.nextTryAt !== undefined && was.nextTryAt > at) {
+  const answered = was?.nextTryAt !== undefined
+    && await talkAnswered(e, client, was.lastRunAt ?? "");
+  if (!answered && rests && was?.nextTryAt !== undefined
+    && was.nextTryAt > at) {
     return null;
   }
-  if (!free && was?.state === "gave-up" && was.slot === slot
+  if (!answered && !free && was?.state === "gave-up" && was.slot === slot
     && await unchanged(e, client, was)) {
     // asked again in a week, at no cost
     await e.records.put("job-state", key(client, name),
@@ -272,7 +280,7 @@ export function jobFailed(job: string, client: string, at: string,
   x: unknown): JobRan {
   logError(x, { client, job, ts: at });
   return { job, slot: "error", state: "retrying",
-    why: String((x as Error)?.message ?? x).slice(0, 200) };
+    why: String((x as Error)?.message ?? x) };
 }
 
 /** Every job of the table that is due for one client now. */

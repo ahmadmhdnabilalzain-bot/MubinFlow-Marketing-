@@ -18,7 +18,7 @@ record and the standards that outlive the meeting.
 or a client asks for a review (answered in writing); a capacity, quality or
 cost call will be challenged; a standard needs adopting across teams.
 
-**Inputs:** `ops-review` history, `agency-scorecard`, financial page
+**Inputs:** monthly operations figures history, monthly figures, financial page
 (see [agency financials](../frameworks/agency-financials.md)), service
 level report (see [client service levels](client-service-levels.md)),
 incident and change logs, forecast and its score.

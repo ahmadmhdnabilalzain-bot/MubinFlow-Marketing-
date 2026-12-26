@@ -1,8 +1,9 @@
-// The real adapters of the search order (LEDGER 4rw): the read-only site
+// The real adapters of the search order (LEDGER 5di): the read-only site
 // audit and the AI-readiness reading as the audit steps, a coded gate in
 // the approving seat's place until the seat's own run is allowed (the
 // judging is held, 4sm), and a folder for the hand-over pack. Read only:
 // GET and HEAD, robots obeyed, one request a second, no form sent.
+import { marketingJobSeen } from "@payroll/marketing/marketing";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { audit } from "../../site-audit/src/audit";
@@ -93,7 +94,7 @@ export function siteAuditPort(opts: Partial<AuditOptions> = {}) {
 export const gateApprover = () => async (set: Parameters<
   SearchJobPorts["approve"]>[0], seat: string) => {
   const bad = setProblems(set);
-  return { seat, verdict: bad.length === 0 ? "approved" as const
+  return { seat, coded: true, verdict: bad.length === 0 ? "approved" as const
     : "returned" as const, at: "", notes: bad.length === 0
     ? ["coded gate; the seat's own run is held (4sm)"] : bad };
 };
@@ -120,11 +121,15 @@ export const folderZip = (dir: string) => async (o: SearchOrder,
 
 /** The ports the job needs, over a folder for the packs. */
 export function searchJobPorts(o: { packs: string; rules: Rules;
-  audit?: Partial<AuditOptions>; placementSeeds?: string[] }):
+  audit?: Partial<AuditOptions>; placementSeeds?: string[];
+  /** Where the client's signed brief and own words are read. */
+  store: Parameters<typeof marketingJobSeen>[0] }):
   SearchJobPorts {
   const seeds = o.placementSeeds ?? [];
   const read = siteAuditPort(o.audit);
   return { audit: read, geoRead: read.geoRead, approve: gateApprover(),
+    seen: (x, work) => marketingJobSeen(o.store, x.client, x.id, work,
+      x.brief, x.brief),
     store: folderStore(o.packs), storeZip: folderZip(o.packs),
     ...(seeds.length > 0 ? { placementPages: () => readPages(seeds,
       new Date().toISOString().slice(0, 10)) } : {}),
@@ -132,12 +137,11 @@ export function searchJobPorts(o: { packs: string; rules: Rules;
 }
 
 /** The approval rules from org/approvals.json (LEDGER 4rd): the matter
- * of search work, its senior seat, the escalation and the returns. */
-export function searchRules(approvals: { maxReturns: number;
-  escalation: Record<string, string | null>;
+ * of search work and its senior seat. Who rules after three returns is
+ * the engine's: the manager above the senior and the maker. */
+export function searchRules(approvals: {
   matters: Record<string, { seat: string }> }): Rules {
   const seat = approvals.matters["performance"]?.seat;
-  const up = seat ? approvals.escalation[seat] : null;
-  if (!seat || !up) throw new Error("approvals name no seat for search");
-  return { seat, escalateTo: up, maxReturns: approvals.maxReturns };
+  if (!seat) throw new Error("approvals name no seat for search");
+  return { seat };
 }

@@ -378,16 +378,6 @@
 - supports: Photoshop can attach Content Credentials on export (page
   text was mostly navigation when fetched; detail not confirmed)
 
-## S41
-- title: OpenColorIO
-- publisher: Academy Software Foundation
-- url: https://opencolorio.org/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: OCIO is the colour management library and configs used
-  across compositing tools
-
 ## S42
 - title: Sampling (Cycles render settings)
 - publisher: Blender Foundation
@@ -459,16 +449,6 @@
 - tier: P
 - supports: action safe 3.5 per cent and graphics safe 5 per cent in
   from each edge; 67 pixels at the side of a 1920 raster
-
-## S49
-- title: Digital Cinema Package
-- publisher: Wikipedia, reading the DCI container sizes
-- url: https://en.wikipedia.org/wiki/Digital_Cinema_Package
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: 2K and 4K containers; scope 2048 x 858 and 4096 x 1716;
-  JPEG 2000 pictures, XYZ at gamma 2.6, 24-bit PCM sound
 
 ## S50
 - title: Colour temperature
@@ -683,15 +663,6 @@
 - supports: multi-part and multi-channel files, half and float pixels,
   compression, data and display window
 
-## S7212
-- title: OpenEXR: Interpreting Deep Pixels
-- publisher: Academy Software Foundation
-- url: https://openexr.com/en/latest/InterpretingDeepPixels.html
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: deep samples with depth, volumetric and point samples, flattening
-
 ## S7213
 - title: Nuke Reference Guide: Keylight
 - publisher: Foundry
@@ -701,16 +672,6 @@
 - tier: P
 - supports: screen colour, screen gain, screen balance, despill bias from skin
   and hair colours, multipass keying, inside and outside masks
-
-## S7214
-- title: Nuke Python Developer's Guide
-- publisher: Foundry
-- url: https://learn.foundry.com/nuke/developers/latest/pythondevguide/index.html
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Python in Nuke: command line, node graph, channels, callbacks,
-  render farm concept
 
 ## S7215
 - title: Natron (README, LICENSE)
@@ -886,26 +847,6 @@
 - tier: P
 - supports: built-in CG config, based on ACES 2.1, needs no external LUT files
 
-## S10804
-- title: Nuke Non-commercial
-- publisher: Foundry
-- url: https://www.foundry.com/products/nuke-family/non-commercial
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: free Nuke limited to HD output, no third-party plug-ins, limited
-  Python, encrypted project files
-
-## S10805
-- title: Nuke Python developer's guide
-- publisher: Foundry
-- url: https://learn.foundry.com/nuke/developers/latest/pythondevguide/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: nodes and controls from Python, Write node rendering, init.py and
-  menu.py start-up scripts
-
 ## S10806
 - title: What is compositing? (Natron user guide)
 - publisher: Natron documentation
@@ -962,25 +903,6 @@
 - supports: new BSD licence for COLMAP itself; third-party dependencies may
   change the build's licence
 
-## S10812
-- title: ComfyUI licence
-- publisher: comfyanonymous (GitHub)
-- url: https://github.com/comfyanonymous/ComfyUI/blob/master/LICENSE
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: GNU General Public License version 3
-
-## S10813
-- title: ComfyUI examples: inpaint and upscale models
-- publisher: ComfyUI_examples
-- url: https://comfyanonymous.github.io/ComfyUI_examples/inpaint/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: alpha as inpaint mask, Pad Image for Outpainting node, upscale
-  model loader nodes
-
 ## S10814
 - title: DaVinci Resolve (free and Studio)
 - publisher: Blackmagic Design
@@ -990,36 +912,6 @@
 - tier: P
 - supports: free version: 8-bit formats to 60 fps up to UHD; Fusion page node
   workflow; Studio price on the page
-
-## S10815
-- title: After Effects expression reference
-- publisher: docsforadobe (community, Adobe-staff maintained)
-- url: https://ae-expressions.docsforadobe.dev/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: expressions are JavaScript with After Effects objects; pick whip;
-  the Adobe help page itself returned 403
-
-## S10816
-- title: Real-ESRGAN licence
-- publisher: xinntao (GitHub)
-- url: https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: BSD 3-clause for the code; the weights' training-data terms not
-  read [unverified]
-
-## S10817
-- title: FLUX.1 [dev] Non-Commercial License v1.1.1
-- publisher: Black Forest Labs (GitHub)
-- url: https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-dev
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: weights for non-commercial purposes only, covering Fill, Canny,
-  Depth, Redux and Kontext
 
 ## S15400
 - title: Natron documentation: WriteFFmpeg node (2.5)

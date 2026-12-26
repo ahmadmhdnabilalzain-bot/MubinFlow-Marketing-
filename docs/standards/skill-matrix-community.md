@@ -41,8 +41,8 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Proof task: write replies to 10 fixture comments for two brands with different
   voices; run the reply-faults list over them.
 - Measured by: the reply-before-sending checklist and a blind model reader who
-  guesses the brand. Reference: published brand-voice teardowns from Mailchimp
-  and Monzo style guides, technique only; ISO 10002 complaint-handling
+  guesses the brand. Reference: published brand-voice teardowns from the Monzo
+  style guide, technique only; ISO 10002 complaint-handling
   principles as method.
 - Pass line: zero faults on the reply-faults list; the reader names the right
   brand for at least 8 of 10 replies.
@@ -210,15 +210,12 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
   frameworks/platform-reply-rules.md
 - Backed by: packages/connect-meta/src/dm-read.ts,
   skills/community/playbooks/run-dm-funnels-and-shop-questions.md
-- Gap: no trial. `packages/connect-whatsapp` can still send templates to a
-  list; no service we sell uses it.
+- Gap: no trial.
 
-### CM09. Community rules and advocate programme
+### CM09. Community rules
 
-- Mastery: house rules people can follow, enforced the same way for everyone,
-  and a small set of real advocates who help.
-- Proof task: write the rules for a fixture client and run the review checklist;
-  list five advocates with a plan for each.
+- Mastery: house rules people can follow, enforced the same way for everyone.
+- Proof task: write the rules for a fixture client and run the review checklist.
 - Measured by: the community-rules checklist and a second model reader.
   Reference: published community guidelines of Reddit, Discord and Mumsnet,
   technique only.
@@ -228,17 +225,12 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - State: partly built
 - Taught in: templates/community-rules.md, playbooks/write-community-rules.md,
   checklists/community-rules-review.md,
-  playbooks/run-an-advocate-programme.md,
-  playbooks/source-and-brief-ugc-creators.md,
-  playbooks/warm-up-and-follow-through.md,
-  examples/community-rules-daleel.md,
+  playbooks/warm-up-and-follow-through.md, examples/community-rules-daleel.md,
   frameworks/building-a-brand-community.md
 - Backed by: skills/community/templates/community-rules.md,
   skills/community/checklists/community-rules-review.md,
-  skills/community/playbooks/run-an-advocate-programme.md,
   skills/community/examples/community-rules-rimal.md
-- Gap: no two-reader agreement trial; advocate results never measured. The
-  advocate plan is advice; UGC creators are held (4so).
+- Gap: no two-reader agreement trial.
 
 ### CM10. Out-of-hours and night cover
 
@@ -357,7 +349,7 @@ Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 - Mastery: turns a buying message into a lead in the client's CRM, with its
   consent basis and a next step, once.
 - Proof task: pass ten fixture messages with buying intent to the CRM connector.
-- Measured by: the connect-crm tests (hubspot, zoho, klaviyo, rules).
+- Measured by: the connect-crm tests (hubspot, zoho, rules).
 - Pass line: each lead is created once; a repeat creates none; a lead with no
   consent basis is refused.
 - State: partly built

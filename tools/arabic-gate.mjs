@@ -16,6 +16,8 @@
 //        the open-source checkers alone, no seat, no spend; files the
 //        record and writes gated.json)
 //   node tools/arabic-gate.mjs gated   (gated.json from passing records)
+//   node tools/arabic-gate.mjs hold <group>   (lines not judged as they
+//        read now go to held.json, English; records are not touched)
 // Subjects: a guide id, `common`, `plain`, `messages:<file>:<prefix>`
 // (the strings of an apps/web messages file under a key prefix), or
 // `client:<group>` (a group of org/client-arabic/, the client-facing
@@ -25,8 +27,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { applyToFiles } from "./lib/arabic-apply.mjs";
+import { holdUnjudged } from "./lib/arabic-hold.mjs";
 import { runToolsTier, writeGated } from "./lib/arabic-tools-gate.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
+import { talkShelf } from "./lib/talk-shelf.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = (p) => pathToFileURL(path.join(ROOT, p)).href;
@@ -134,8 +138,9 @@ async function run(subject, f) {
     new Date().toISOString(), subject, ...c })}\n`) };
   fs.mkdirSync(path.dirname(log), { recursive: true });
   const known = await knownOf(subject);
-  const rt = gate.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
-    path.join(ROOT, "org/runtime.json"), "utf8")));
+  const runtime = JSON.parse(fs.readFileSync(
+    path.join(ROOT, "org/runtime.json"), "utf8"));
+  const rt = gate.marketingRuntimeSeats(runtime);
   const seat = (name, role, model) => gate.marketingClaudeSeat(name,
     { ...o, role }, model);
   const keptBrand = { name: f.brand ?? PLATFORM_BRAND };
@@ -144,6 +149,10 @@ async function run(subject, f) {
     editor: seat("arabic-editor", "arabic-editor", rt.editor),
     second: seat("arabic-second", "arabic-editor", rt.second),
     writer: seat("writer", "copywriter", rt.editor),
+    ruler: seat("ruler", "creative-director",
+      gate.marketingRulerModel(runtime)),
+    // beside the spend log: a stopped run takes its talk up again
+    talks: talkShelf(path.join(path.dirname(log), "talks")),
   });
   const out = f.out ?? (subject.startsWith("messages:")
     ? path.join(ROOT, "apps/web/src/messages/arabic-records")
@@ -228,6 +237,13 @@ export const MARKETING_ARABIC_RECORDS: ArabicRecords = {${names.length ? "\n"
   return 0;
 }
 
+function hold(group) {
+  const out = holdUnjudged(group,
+    path.join(ROOT, "org/client-arabic"));
+  console.log(`${group}: ${out.length} held: ${out.join(", ")}`);
+  return 0;
+}
+
 export async function main(argv) {
   const { cmd, subject, flags } = parse(argv);
   if (cmd === "list") {
@@ -238,6 +254,7 @@ export async function main(argv) {
   }
   if (cmd === "verify") return verify();
   if (cmd === "gated") return writeGated();
+  if (cmd === "hold") return hold(subject);
   if (cmd === "index") return writeIndex();
   if (cmd === "lines") {
     for (const l of await linesOf(subject)) console.log(JSON.stringify(l));

@@ -39,7 +39,7 @@ describe("changing the plan after leaving the payment page", () => {
     await t.w.flow.pay(t.client, t.order.id, URLS);
     expect((await t.get()).session).not.toBe(t.old.session);
   });
-  it("records money on the closed page and opens nothing", async () => {
+  it("holds money paid on the closed page and asks no more", async () => {
     const t = await changed();
     const due = t.old.grossFils - t.old.creditFils;
     expect(await t.send(t.old.session!, due))
@@ -47,18 +47,15 @@ describe("changing the plan after leaving the payment page", () => {
     await t.send(t.old.session!, due, "paid", "evt-again");
     const o = await t.get();
     expect(o.state).toBe("awaiting-payment");
-    expect(o.differs).toEqual([{ session: t.old.session, paidFils: due,
-      dueFils: o.grossFils - o.creditFils }]);
+    expect(o.held).toMatchObject({ session: t.old.session,
+      amountFils: due });
+    expect(o.differs).toBeUndefined();
     expect(await t.send(t.old.session!, due, "expired"))
       .toEqual({ ok: true, applied: false });
-    await t.w.flow.pay(t.client, t.order.id, URLS);
-    const paid = await t.get();
-    await t.send(paid.session!, paid.grossFils - paid.creditFils);
-    const done = await t.get();
-    expect(done).toMatchObject({ state: "paid", tier: "ambitious" });
-    expect(done.differs).toHaveLength(1);
+    expect(await t.w.flow.pay(t.client, t.order.id, URLS))
+      .toMatchObject({ ok: false, code: "paid-waiting" });
     expect((await t.w.book.orders(t.client))
-      .filter((x) => x.state === "paid")).toHaveLength(1);
+      .filter((x) => x.state === "paid")).toHaveLength(0);
   });
   it("keeps the page when the provider will not close it", async () => {
     const w = world();

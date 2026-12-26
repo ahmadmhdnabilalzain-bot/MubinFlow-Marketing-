@@ -33,8 +33,8 @@ All journeys: 22 open, 104 proven.
     here
 - **WEB-04** read-back and the client's confirm: proven, unit w-j-readback
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
-  - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
-    not confirmed
+  - test: packages/signup/tests/pay-first.test.ts:refuses while the list is
+    short
   - live: docs/verification/w-z-journeys.txt
 - **WEB-05** payment (Stripe, verified event): proven, unit w-order-pay
   - code: packages/signup/src/callback.ts:handleCallback
@@ -144,8 +144,8 @@ All journeys: 22 open, 104 proven.
   - live: docs/verification/w-briefs-logo-identity.txt
 - **LOGO-04** read-back and the client's confirm: proven, unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
-  - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
-    not confirmed
+  - test: packages/signup/tests/pay-first.test.ts:refuses while the list is
+    short
   - live: docs/verification/w-z-journeys.txt
 - **LOGO-05** payment (Stripe, verified event): proven, unit W-Z3
   - code: packages/signup/src/callback.ts:handleCallback
@@ -478,8 +478,8 @@ All journeys: 22 open, 104 proven.
 - **CAM-04** read-back of the form and plan, and the client's confirm: proven,
     unit W-Z3
   - code: packages/signup/src/brief-confirmed.ts:storeBriefConfirmed
-  - test: packages/signup/tests/pay-first.test.ts:refuses while the brief is
-    not confirmed
+  - test: packages/signup/tests/pay-first.test.ts:refuses while the list is
+    short
   - live: docs/verification/w-z-journeys.txt
 - **CAM-05** payment (Stripe, verified event): the fee only: proven, unit W-Z3
   - code: packages/signup/src/callback.ts:handleCallback
@@ -620,7 +620,7 @@ All journeys: 22 open, 104 proven.
   - code: packages/connect-snapchat/src/ads-write.ts
   - test: packages/connect-snapchat/tests/ads-write.test.ts
   - live: docs/verification/gu-ads-snap-linkedin.txt
-- **CAM-28** campaign writer: X and Pinterest: proven, unit gu-ads-x-pinterest
+- **CAM-28** campaign writer: X: proven, unit gu-ads-x-pinterest
   - code: packages/connect-x/src/ads-write.ts:xAds
   - test: packages/connect-x/tests/ads-write.test.ts
   - live: docs/verification/gu-ads-x-pinterest.txt

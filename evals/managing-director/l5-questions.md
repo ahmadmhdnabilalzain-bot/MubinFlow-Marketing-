@@ -171,7 +171,7 @@ shopping, which deceives. File: library/l5/rival-watch.md.
 Q: Brief: the agency needs referrals and inbound leads in one niche. Which
 approach to its own brand?
 Key: Authority content plus two or three consented cases and referral asks; not
-a client-logo wall or award entries as main proof. File:
+a client-logo wall as main proof. File:
 library/l5/agency-brand.md.
 
 ### QL531 [selection]

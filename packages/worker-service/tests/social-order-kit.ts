@@ -30,6 +30,8 @@ export type Hooks = {
 export function stub(h: Hooks = {}, facts0: Partial<SocialFacts> = {}) {
   const facts: SocialFacts = { briefConfirmed: true, paid: true,
     regulated: false, count: 3, business: "Kestrel Bakery", ...facts0 };
+  // the pieces here are posts: the order bought says so (5dj)
+  facts.perPeriod ??= { static: facts.count };
   const calls = { make: 0, senior: 0, repair: 0, revise: 0, deliver: 0 };
   const seen: Record<string, number> = {};
   const acts: ClientAct[] = [];
@@ -70,6 +72,7 @@ export function rig(s: ReturnType<typeof stub>, h: Hooks = {}) {
     host: { run: {}, ports: {
       notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;

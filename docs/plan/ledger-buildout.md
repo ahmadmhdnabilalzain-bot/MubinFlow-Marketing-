@@ -248,7 +248,6 @@ Files this unit owns (and no other unit touches):
   `skills/ppc-specialist/scripts/check-meta-build.test.mjs`,
   `org/release-policy/never.json`,
   `packages/engine/src/marketing/flags-routes.ts`,
-  `packages/contract/src/marketing-art-service-plan.ts`,
   `packages/engine/src/marketing/spend-watch.ts`,
   `packages/connect-meta/src/dm-ops.ts`, `tools/lib/build-role.mjs`
 The check for each id is in the companion file, under U09.

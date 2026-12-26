@@ -28,6 +28,7 @@ async function run() {
       logoClient: { events: ev } } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;

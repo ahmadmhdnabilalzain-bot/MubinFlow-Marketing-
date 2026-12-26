@@ -4,6 +4,7 @@
 // report.
 import { drive, type Pilot } from "@payroll/marketing-pilot";
 import { decisionsOf } from "./decisions";
+import { completeList } from "../../signup/tests/list-kit";
 import { read } from "@payroll/marketing-web-read";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { reviewArabic } from "./arabic";
@@ -161,6 +162,10 @@ export async function run() {
   const c: Ctx = { p: o.p, trace: new Trace(), site: site.url,
     decisions: [], heard, clock: o.clock };
   try {
+    // the client has answered every line a plan approval asks (5dp)
+    for (const service of ["organic-social", "paid-social"]) {
+      await completeList(c.p.ports.store, CLIENT, "e2e-o1", service);
+    }
     await siteStage(c);
     await driveAll(c);
     await documentStages(c);

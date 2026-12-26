@@ -1,3 +1,4 @@
+import { marketingTalkMemory } from "@payroll/engine/marketing";
 import { describe, expect, it } from "vitest";
 import { readPanel } from "../src";
 import { riskHits } from "../src/risk";
@@ -45,7 +46,8 @@ describe("panel", () => {
 
   it("one unsure returns findings; no writer means refusal", async () => {
     const s: Script = (w) => w === "gulf"
-      ? { verdict: "unsure", findings: [finding()] } : allPass(w, 1,
+      ? { verdict: "unsure", words: "Unsure.", findings: [finding()] }
+      : allPass(w, 1,
         undefined as never);
     const r = await readPanel(PIECE, o(s));
     expect(r.status).toBe("refused");
@@ -54,28 +56,31 @@ describe("panel", () => {
 
   it("disagreement then a rewrite that passes", async () => {
     const s: Script = (w, n) => w === "editor" && n === 1
-      ? { verdict: "failed", findings: [finding()] }
+      ? { verdict: "failed", words: "Stiff.", findings: [finding()] }
       : allPass(w, n, undefined as never);
     let got: unknown;
     const r = await readPanel(PIECE, o(s, { rewrite: async (_p: unknown,
-      b: unknown) => { got = b; return ["أهلاً بكم", PIECE.lines[1]]; } }));
+      b: unknown) => { got = b; return { words: "I changed it.",
+        lines: ["أهلاً بكم", PIECE.lines[1]] }; } }));
     expect(r.status).toBe("passed");
     expect(r.rounds).toBe(2);
     expect(r.lines[0]).toBe("أهلاً بكم");
     expect((got as { findings: unknown[] }).findings).toHaveLength(1);
   });
 
-  it("two failed rewrites then refusal with the findings", async () => {
+  it("three failed rewrites then refusal with the findings", async () => {
     const s: Script = (w, n) => w === "editor"
-      ? { verdict: "failed", findings: [finding("none", 2, "قهوة")] }
+      ? { verdict: "failed", words: "Stiff.",
+        findings: [finding("none", 2, "قهوة")] }
       : allPass(w, n, undefined as never);
     let writes = 0;
     const r = await readPanel(PIECE, o(s, { rewrite: async () => {
-      writes++; return [`أهلاً ${writes}`, PIECE.lines[1]];
+      writes++; return { words: "I changed it.",
+        lines: [`أهلاً ${writes}`, PIECE.lines[1]!] };
     } }));
     expect(r.status).toBe("refused");
-    expect(writes).toBe(2);
-    expect(r.rounds).toBe(3);
+    expect(writes).toBe(3);
+    expect(r.rounds).toBe(4);
     expect(r.findings).toHaveLength(1);
   });
 
@@ -100,9 +105,11 @@ describe("panel", () => {
 
   it("a reader flagging a risk class refuses too", async () => {
     const s: Script = (w, n) => w === "gulf"
-      ? { verdict: "failed", findings: [finding("religious")] }
+      ? { verdict: "failed", words: "Stiff.",
+        findings: [finding("religious")] }
       : allPass(w, n, undefined as never);
-    const r = await readPanel(PIECE, o(s, { rewrite: async () => [] }));
+    const r = await readPanel(PIECE, o(s, { rewrite: async () =>
+      ({ lines: [], words: "I changed it." }) }));
     expect(r.status).toBe("refused-risky");
     expect(r.risks).toEqual([{ risk: "religious", line: 1,
       span: "مرحباً", by: "gulf" }]);
@@ -128,7 +135,8 @@ describe("panel", () => {
 
   it("a quote that is not in the line is malformed", async () => {
     const s: Script = (w, n) => w === "editor"
-      ? { verdict: "failed", findings: [finding("none", 1, "ليس هنا")] }
+      ? { verdict: "failed", words: "Stiff.",
+        findings: [finding("none", 1, "ليس هنا")] }
       : allPass(w, n, undefined as never);
     const r = await readPanel(PIECE, o(s));
     const ed = r.records.filter((x) => x.reader === "editor");
@@ -166,4 +174,91 @@ describe("risk words", () => {
     expect(riskHits(["صيدلية الدواء"])).toEqual([]);
   });
 
+});
+
+describe("one piece's talk is not another's", () => {
+  it("keeps two pieces of one kind apart on one shelf", async () => {
+    const talks = marketingTalkMemory();
+    const bad = () => recorded((w) => w === "back-translation" ? back()
+      : w === "compare" ? same : w === "editor"
+        ? { verdict: "failed", words: "Stiff.", findings: [finding()] } : pass);
+    const read = (matter: string) => readPanel(PIECE, { session: bad(),
+      model: "m", talks, matter,
+      rewrite: async () => ({ lines: PIECE.lines, words: "I changed it." }) });
+    const one = await read("post-1");
+    const two = await read("post-2");
+    expect(two.talks.map((t) => t.id)).not.toEqual(one.talks.map((t) => t.id));
+  });
+});
+
+describe("the writer's answer in a reader's talk", () => {
+  const once: Script = (w, n) => w === "editor" && n === 1
+    ? { verdict: "failed", words: "Stiff.", findings: [finding()] }
+    : allPass(w, n, undefined as never);
+  const WORDS = "I took the stiff greeting out.";
+  const LINES = ["أهلاً بكم", PIECE.lines[1]!];
+
+  it("is the writer's own words from its rewrite", async () => {
+    const r = await readPanel(PIECE, o(once, {
+      rewrite: async () => ({ lines: LINES, words: WORDS }) }));
+    const t = r.talks.find((x) => x.id.endsWith(":editor"))!;
+    expect(t.turns!.find((x) => x.kind === "answer")!.text).toBe(WORDS);
+    expect(r.status).toBe("passed");
+  });
+  it("refuses a rewrite that says nothing", async () => {
+    const r = await readPanel(PIECE, o(once, {
+      rewrite: async () => ({ lines: LINES, words: " " }) }));
+    expect(r.status).toBe("refused");
+    expect(r.lines).toEqual(PIECE.lines);
+    expect(r.talks.flatMap((t) => t.turns ?? [])
+      .filter((x) => x.kind === "answer")).toEqual([]);
+  });
+});
+
+describe("the reader's words in its talk", () => {
+  const WORDS = "The greeting reads naturally now.";
+  const script = (words?: string): Script => (w, n) => {
+    if (w === "editor" && n === 1) {
+      return { verdict: "failed", findings: [finding()], words: "Stiff." };
+    }
+    if (w === "editor") {
+      return { verdict: "passed", findings: [],
+        ...(words === undefined ? {} : { words }) };
+    }
+    return allPass(w, n, undefined as never);
+  };
+  const run = (s: Script) => readPanel(PIECE, o(s, { rewrite: async () =>
+    ({ lines: PIECE.lines, words: "I changed it." }) }));
+
+  it("confirms in the reader's own words", async () => {
+    const r = await run(script(WORDS));
+    const t = r.talks.find((x) => x.id.endsWith(":editor"))!;
+    expect(t.turns!.find((x) => x.kind === "confirm")!.text).toBe(WORDS);
+    expect(r.status).toBe("passed");
+  });
+  it("takes a reading with no words as no reading", async () => {
+    const r = await run(script());
+    expect(r.status).toBe("refused");
+    expect(r.talks.flatMap((t) => t.turns ?? [])
+      .filter((x) => x.kind === "confirm")).toEqual([]);
+  });
+});
+
+describe("what a reader's talk files under the reader's name", () => {
+  const bad: Script = (w, n) => w === "editor"
+    ? { verdict: "failed", words: n === 1 ? "Stiff." : "Still stiff.",
+      findings: n === 1 ? [finding()] : [] }
+    : allPass(w, n, undefined as never);
+  it("its own words; the code's labels only as events", async () => {
+    const r = await readPanel(PIECE, o(bad, { rewrite: async () =>
+      ({ lines: PIECE.lines, words: "I changed it." }) }));
+    const turns = r.talks.find((x) => x.id.endsWith(":editor"))!.turns!;
+    const said = turns.filter((x) => x.by === "arabic-editor"
+      && (x.kind === "ask" || x.kind === "again")).map((x) => x.text);
+    expect(said.slice(0, 2)).toEqual(["Stiff.", "Still stiff."]);
+    const events = turns.filter((x) => x.kind === "event")
+      .map((x) => x.text);
+    expect(events).toContain("line 1: p");
+    expect(events).toContain("verdict failed");
+  });
 });

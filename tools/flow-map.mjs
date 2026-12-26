@@ -4,6 +4,7 @@
 //   node tools/flow-map.mjs           write docs/flow-map/flow.json
 //   node tools/flow-map.mjs --check   fail if the file is stale
 // Reads org/, agents/, skills/ and tools/lib/step-loop.mjs only.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

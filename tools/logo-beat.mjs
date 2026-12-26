@@ -8,6 +8,10 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 //   node --import tsx tools/logo-beat.mjs [--logo id] [--row slug]
 //     [--round 1] [--seed n] [--jobs 4]
 // MF_JOBS_ROOT defaults to lab/w-gap-logos/jobs (job INT-logo-beat).
+import 'tsx';
+import { meteredSay } from './lib/judge-talk.mjs';
+import { ruledStop } from './lib/judge-talk.mjs';
+import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -93,7 +97,10 @@ async function judgeOne(env, row, logo, a) {
   const v = await env.logoPairJudge(d, { logo, row: row.slug,
     round: a.round, rival: { id: 'horizonx', url: row.url },
     ours: f.ours, theirs: f.theirs });
-  fileVerdict(VERDICTS, v);
+  const talk = stopIfRuled(await pairTalk(fileVerdict(VERDICTS, v), v, {
+    maker: 'logo-designer',
+    say: meteredSay({ job: JOB, step: 'logo-beat',
+      service: 'logo-and-identity' }) }));
   console.log(`${row.slug} <- ${logo} r${a.round}: ${v.outcome}; ours `
     + `${v.oursOverall} originality ${v.oursOriginality} vs `
     + `${v.rivalOriginality}; falls ${v.falls.map((x) => `${x.criterion} `
@@ -118,7 +125,8 @@ export async function main(argv) {
   const seat = seatModel();
   const judge = (answers) => checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: JOB, step: 'logo-beat',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
+      role: 'creative-director' }, () => claudeAsk({ channel: 'pair-judge',
+        model: seat, system,
       task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
       + `${r.text}\n`);

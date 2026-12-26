@@ -9,6 +9,7 @@ import { openGate } from "./lib/pre-make.mjs";
 import { UsageRefusal } from "./lib/usage.mjs";
 import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
+import { ruled } from './lib/had-testkit.mjs';
 
 const FAULT = { what: "the handle is bent", where: "left", rule: "bar" };
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "shelf-"));
@@ -19,6 +20,11 @@ function seat(judge) {
   return fakeModel({
     review: (c) => JSON.stringify({ adjustments: isJudge(c) ? judge() : [],
       checked: c.segments.map((s) => ({ segment: s.id, reason: "read" })) }),
+    // the judge reads each later make; its manager stops what stays bad
+    confirm: () => { const [f] = judge(); return JSON.stringify(f
+      ? { settled: false, words: f.what }
+      : { settled: true, words: "Mended." }); },
+    rule: () => ruled('Not used.', false),
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }) });
 }

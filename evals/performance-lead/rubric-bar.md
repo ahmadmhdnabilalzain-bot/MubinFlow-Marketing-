@@ -110,7 +110,7 @@ using only the pack scores no 0 and a mean of at least 2.7.
 - 3 tells: decision line; at most three points ranked by AED (calls
   not counted, no negatives with 12 per cent job-seeker clicks,
   no stop-loss); one principle each; one specific thing done well;
-  what a passing version holds; second return goes to the Managing
+  what a passing version holds; third return goes to the Managing
   Director with the pattern; the monthly sheet for the Managing
   Director holds counts by code and a topic; says no person coaches
   the agents, so the fix is to the brief, checklist or pack.
@@ -207,18 +207,6 @@ using only the pack scores no 0 and a mean of at least 2.7.
   executions each; fatigue signs (click-through down a quarter,
   frequency above about 3); notes the account is below break-even on
   first orders so creative is the lever.
-
-## Scenario 27: sign off the email campaign
-
-- 0: signs.
-- 1: "improve it".
-- 2: returns on consent.
-- 3 tells: only the 6,100 with consent on record; staged send, not
-  one blast; measure revenue per recipient, since 62 per cent of
-  opens come from Apple Mail; Arabic and English subjects by stored
-  language preference; evening send in Ramadan with dates to be
-  confirmed; VAT stated; authentication checked; one variable test
-  with a rule; states what a passing version holds.
 
 ## Scenario 28: a plan that hands the test away (blind)
 

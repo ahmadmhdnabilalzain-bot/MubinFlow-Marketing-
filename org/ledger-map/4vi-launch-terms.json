@@ -8,7 +8,7 @@
    "tools/arabic-check.test.mjs"
   ],
   "fix": "None needed",
-  "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+  "why": "owner: launch all but pictures-and-video; Arabic by a tool"
  },
  {
   "id": "4vj",
@@ -191,17 +191,6 @@
    "tools/rival-gaps.test.mjs: 4wb"
   ],
   "why": "self-serve rows must be exceptions"
- },
- {
-  "id": "4wc",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: both sign-up pages",
-   "apps/web/tests/talent-services-closed.test.ts: stays closed",
-   "packages/signup/tests/talent-not-orderable.test.ts: not orderable"
-  ],
-  "why": "both sign-up pages serve; no client can order talent work"
  },
  {
   "id": "4wd",
@@ -1781,10 +1770,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/org-23.test.mjs",
-   "tools/find-gone.mjs"
+   "docs/briefs/w-org-23.md"
   ],
-  "why": "the test reads every file; built on the branch"
+  "why": "being built; the test comes with it"
  },
  {
   "id": "5di",
@@ -1812,6 +1800,69 @@
    "org/service-chats.json"
   ],
   "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5ec",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/old-work.test.mjs"
+  ],
+  "why": "a version with work written before the five tasks fails"
+ },
+ {
+  "id": "5ed",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "how the lead runs the workers; no code acts on it"
+ },
+ {
+  "id": "5ee",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the clean-up is stopped (5ed); its check for unused lines comes then"
+ },
+ {
+  "id": "5eb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "how the lead runs the workers; no code acts on it"
+ },
+ {
+  "id": "5ea",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's merges; both steps are proven on main one by one"
+ },
+ {
+  "id": "5dz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's own plan; both wait for the end of the five tasks"
+ },
+ {
+  "id": "5dy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/verification/tool-guides-audit.md"
+  ],
+  "why": "all 85 lines traced; the mends wait for the new pool"
  },
  {
   "id": "5dx",

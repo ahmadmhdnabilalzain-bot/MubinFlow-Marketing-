@@ -23,10 +23,6 @@ still missing; link what is held.
 
 - M1 (S10000+): `arabic-editor-2.md` units A2, A3 and A4, in the
   order that map gives. Pack: arabic-editor.
-- M2 (S10100+): `crm-email-2.md` unit E3. Pack:
-  cro-specialist. Also the UAE sweep below for this pack
-  (for example `frameworks/platform-braze-moengage.md` names foreign
-  data-centre regions as markets).
 - M3 (S10200+): `seo-specialist-2.md` unit S3. Pack: seo-specialist.
   Also the UAE sweep (the SKILL.md scope line names another Gulf
   country's folder; `frameworks/zero-click-ai.md` quotes foreign

@@ -66,6 +66,15 @@ describe("the effect pair judge", () => {
     expect(call.files.map((f) => f.name)).toEqual(["A-view1.png",
       "A-view2.png", "B-view1.png"]);
   });
+  it("asks a judge with no sentence twice, then stops", async () => {
+    let n = 0;
+    const silent: MarketingEffectPairDeps = { ...deps(5, 8),
+      judge: async () => { n++; return { text: JSON.stringify({ A: score(5),
+        B: score(8), verdict: " " }), costUsd: 0.1, model: "m" }; } };
+    await expect(marketingEffectPairJudge(silent, input))
+      .rejects.toThrow("no verdict sentence");
+    expect(n).toBe(2);
+  });
   it("asks again once on a slip, and a second slip stops it", async () => {
     let n = 0;
     const slip: MarketingEffectPairDeps = { ...deps(9, 6),
@@ -99,5 +108,18 @@ describe("the effect pair judge", () => {
     const t = marketingEffectPairTask({ A: ["A-view1.png"],
       B: ["B-view1.png"] });
     for (const p of MARKETING_EFFECT_POINTS) expect(t).toContain(p);
+  });
+});
+
+describe("a judge's long reason", () => {
+  it("is kept whole, never cut or refused", async () => {
+    const long = Array.from({ length: 400 }, (_, i) => `word${i}`).join(" ");
+    const d = deps(9, 6);
+    d.judge = async () => ({ model: "m", costUsd: 0.1,
+      text: JSON.stringify({ A: score(9, long), B: score(6, long),
+        verdict: long }) });
+    const v = await marketingEffectPairJudge(d, input);
+    expect(v.reasons.ours.join(" ")).toBe(long);
+    expect(v.reasons.rival.join(" ")).toBe(long);
   });
 });

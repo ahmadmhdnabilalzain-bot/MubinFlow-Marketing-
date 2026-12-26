@@ -71,13 +71,6 @@ Expected answer: About nine in ten; alarm below 80 per cent over a month with
 at least 20 assets per kind.
 File: `audit-first-attempt.md`
 
-### Q18
-What do Google's models add to every output?
-
-Expected answer: C2PA Content Credentials and a SynthID watermark; never strip
-them [S3].
-File: `model-families.md`
-
 ### Q22
 What is the `estimate` of an asset?
 
@@ -91,32 +84,3 @@ Which scenes does the pack avoid in Ramadan?
 Expected answer: Eating or drinking in public daytime scenes; show iftar after
 sunset with the family.
 File: `emirates-dress-settings.md`
-
-### Q26
-A maker's release note says a model renders Arabic text natively. May the plan
-ask that model for the brand's Arabic wordmark? What earns any permission?
-
-Expected answer: No. The wordmark, prices, claims, legal and religious lines
-and names stay with the renderer whatever the claim. The Arabic text test (12
-items in four length classes, five samples each, read letter by letter by the
-Arabic editor) can open only incidental Arabic of a passed class, for the
-tested model, version, size, tier and ratio.
-File: `arabic-text-model-test.md`
-
-### Q27
-What is the pass line of the Arabic text test, and which two items close a
-model to Arabic text whatever the maker says?
-
-Expected answer: An item passes at five of five samples; a class passes when
-every item passes; four of five with no reversed or invented sample is
-draft-only. A model that fails class W, the lam-alef item (T6) or the heavy
-dot item (T2) is closed [judgment].
-File: `arabic-text-model-test.md`
-
-### Q28
-Name the six checks made on each sample in the Arabic text test.
-
-Expected answer: Letters, joining, dots and marks, direction, surroundings
-(no ghost glyphs or invented words), and edges (clipping). All six must hold.
-File: `arabic-text-model-test.md`
-

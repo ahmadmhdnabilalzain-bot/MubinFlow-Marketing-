@@ -2,7 +2,8 @@
 
 Verified: 2026-12-14 (Let's Encrypt, HSTS preload, Cloudflare CNAME
 flattening, AWS regions and IANA .ae pages read again; S18917 to
-S18921). Sender rules: read by the crm-email pack.
+S18921). Sender rules: see
+[email authentication](../frameworks/email-authentication.md).
 
 **Trigger**: new site or move, new sending service, mail going to spam,
 certificate trouble, or domain renewal.
@@ -64,8 +65,7 @@ change (4rz).
      `quarantine`, then `reject` when all legitimate senders align. [S113]
      DMARC is specified by RFC 9989, which obsoletes RFC 7489. [S113]
    - Bulk senders to Gmail need SPF, DKIM and DMARC and one-click
-     unsubscribe on marketing mail. [S111] The spam-rate target is the
-     one in the crm-email pack's deliverability playbook:
+     unsubscribe on marketing mail. [S111] For the spam rate,
      aim under 0.10 per cent and never reach 0.30. Yahoo adds
      the same expectations and processing unsubscribes within two
      days, which is the mailbox provider's limit [S112]; the UAE

@@ -8,6 +8,10 @@ import { knownScreenIds } from './card-preview.mjs';
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { MEND } from './card-meaning.mjs';
+import { toTalk } from './had-testkit.mjs';
+import { HAVE_ASK, RULE_ASK } from './talks.mjs';
+import { HOLDS } from './talk-seats.mjs';
+import { noes } from './talk-standin.mjs';
 import { hasArabic } from './card-text-rules.mjs';
 import { slotTable } from './concept-slots.mjs';
 import { ruleAnswer } from './rule-read-standin.mjs';
@@ -206,10 +210,29 @@ function standInRead(task) {
   return JSON.stringify(got);
 }
 
+/** The ranker's yes on a card shown with its own note. */
+function confirmed(task, letter) {
+  const card = task.split(`\n[${letter}]\n`)[1]?.split('\n\n')[0] ?? '';
+  return card.includes('\nYour note on it: ') ? { confirmation:
+    { confirmed: true, words: 'The note is answered.' } } : {};
+}
+
 /** The stand-in `ask`: answers by the kind of call it is given. */
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  // a dropped card's writer agrees, and the dropper has the agreement
+  if (q.channel === 'cards-drop') {
+    return { costUsd: 0, model, text: JSON.stringify({ agrees: true,
+      confirmed: true, stands: true, words: 'The drop is right.' }) };
+  }
+  // a ruling on a card drops it; whoever is ruled says they have it
+  const asked = `${q.system}${q.task}`;
+  if (asked.includes(RULE_ASK) || asked.includes(HAVE_ASK)) return {
+    costUsd: 0, model,
+    text: toTalk(asked, 'The card is dropped.', false) };
+  if (q.task.startsWith(HOLDS)) return { costUsd: 0, model,
+    text: noes(q.task, 'This fault still stands.') };
   // a correction: the stand-in writer hands the card back as it was
   if (MEND.test(q.task)) return { costUsd: 0, model, text: JSON.stringify({
     card: JSON.parse(q.task.slice(q.task.indexOf('{'), q.task.indexOf(
@@ -231,7 +254,7 @@ export const standInAsk = (order) => async (q) => {
   const letters = [...q.task.matchAll(/^\[([A-Z])\]$/gm)].map((m) => m[1]);
   const scores = Object.fromEntries(letters.map((l, i) => [l, {
     reads: 5, hero: 5, whole: 5, differs: 5 - (i % 3 === 2),
-    builds: 4, why: `stand-in score ${l}` }]));
+    builds: 4, why: `stand-in score ${l}`, ...confirmed(q.task, l) }]));
   const pairs = letters.flatMap((b, j) => letters.slice(0, j)
     .map((a) => ({ a, b, same: false })));
   return { text: JSON.stringify({ scores, pairs }), costUsd: 0, model };

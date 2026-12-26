@@ -2,6 +2,7 @@
 // client was sent and what they said of it. Only the client's own reply
 // confirms it; anything else they say is a correction, and the page is
 // made again. The host's step writes the page; the thread writes replies.
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage, quoted } from "./client-messages";
 import type { ServiceRecords } from "./records";
@@ -14,7 +15,12 @@ export type OrderReadBack = { order: string;
   /** What a held page was asked from; it waits until that changes. */
   askedFor?: string;
   /** The order has been queued to start since it was confirmed. */
-  started?: boolean };
+  started?: boolean;
+  /** The talk between the page's checker and its writer, the page it is
+   * about, and how often a lost call of it was taken up. */
+  talks?: MarketingTalk[]; draft?: PageDraft; tries?: number };
+
+export type PageDraft = { en: string; ar: string };
 
 /** The first order of a client whose page waits for their answer. */
 export async function openOrderReadBack(records: ServiceRecords,

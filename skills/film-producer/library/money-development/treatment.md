@@ -11,8 +11,8 @@ it look like a screenplay" [S7301]. The form below is the template.
 
 ## When to use, and when not
 
-Use for any film where the client approves an idea before money is
-spent. Not for a bumper or a cut-down of an approved film.
+Use for a cinematic post where the client approves the idea before
+money is spent. Not for a bumper or a cut-down of an approved film.
 
 ## Form (one to three pages)
 
@@ -28,7 +28,7 @@ spent. Not for a bumper or a cut-down of an approved film.
 5. **Look and sound.** Three lines each: light, lens, colour,
    music, voice. Detail goes in the look book (`look-book.md`).
 6. **People and places.** Who appears, where, what must be real.
-7. **Route.** Generate, shoot or hybrid, and why; see
+7. **Route.** Generated, or the client's own clips, or both, and why; see
    `video-production/worked-decisions.md`.
 8. **Risks and what the client must supply.**
 9. **Next step and date.** What the client approves and by when.
@@ -68,8 +68,8 @@ A treatment that praises the film instead of showing it.
   does not fit a client who decides from pictures; add the look book.
 - **Beat sheet** fits a short film for a client with little time. It
   does not fit a film with dialogue.
-- **Screenplay in Fountain** fits a film with spoken scenes and a
-  director. It does not fit a montage with no lines.
+- **Screenplay in Fountain** fits a post with spoken scenes. It does not fit a
+  montage with no lines.
 - **Storyboard first** fits a film with one tricky action. It does
   not fit a film still unclear in idea; see
   `../../playbooks/previs-and-storyboard.md`.

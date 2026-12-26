@@ -11,6 +11,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
+    "@payroll/engine": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "zod": "4.6.7"
   },

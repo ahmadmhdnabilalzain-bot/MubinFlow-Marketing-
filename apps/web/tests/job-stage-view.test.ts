@@ -8,7 +8,7 @@ import { payByEvent } from "./pay-by-event";
 // job's own records, never from anything typed.
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
-beforeAll(async () => { w = await jobWorld(); }, 120_000);
+beforeAll(async () => { w = await jobWorld({ list: true }); }, 120_000);
 vi.setConfig({ testTimeout: 60_000 });
 afterAll(async () => { await w?.kit.close(); });
 const view = async () => {

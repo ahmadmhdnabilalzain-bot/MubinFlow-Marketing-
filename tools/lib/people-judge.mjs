@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { craftFor } from './craft-handover.mjs';
 import { MIN_AGE } from './people-age.mjs';
+import { holds } from './talk-say.mjs';
 
 export const CROPS = 8;
 
@@ -74,7 +75,9 @@ export function cropsOf(bytes, boxes) {
 const AGE_ASK = ' Also give "youngest" in the same object: the '
   + 'youngest apparent age in whole years of anyone visible at all (a face, '
   + 'hands, a back, a far figure, a person on a screen or poster), or '
-  + '"nobody" when no human is visible. When unsure, give the lower age.';
+  + '"nobody" when no human is visible. When unsure, give the lower age.'
+  + ` Also give "words": your own verdict on the picture. ${
+    holds('approval', 'change')}`;
 
 export const ADULTS = 'Every person is clearly an adult of thirty or older '
   + 'in face, hands and build.';
@@ -91,7 +94,8 @@ export const GRID = [0, 1, 2].flatMap((y) => [0, 1].map((x) => ({
 async function closeLook({ bytes, ask, model, cut }) {
   const frame = { name: 'frame.png', bytes };
   for (let n = 0; n < 2; n += 1) {
-    const r = await ask({ step: 'locate', model, task: LOCATE,
+    const r = await ask({ channel: 'people-judge',
+      step: 'locate', model, task: LOCATE,
       files: [frame] });
     let boxes = [];
     try { boxes = json(r.text).boxes ?? []; } catch { /* asked again */ }
@@ -113,7 +117,9 @@ const asks = ({ reference, age, scene }) => (reference ? ' The last '
     + 'relation between the people must read as asked (colleagues must not '
     + 'stand like a couple): else a no.' : '');
 
-/** The verdict on one picture: { believed, tells, change, crops,
+const said = (a) => (typeof a.words === 'string' ? a.words.trim() : '');
+
+/** The verdict on one picture: { words, believed, tells, change, crops,
  * youngest, underage }. `ask({ step, model, task, files })` is the
  * seat's call; `models` is { find, judge }. Throws when no verdict can
  * be read: a picture that was not judged is never shown. */
@@ -123,7 +129,8 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   const craft = craftFor({ work: 'picture-judge', people: true });
   const ref = reference ? [{ name: 'accepted-person.png',
     bytes: reference.bytes }] : [];
-  const a = json((await ask({ step: 'judge', model: models.judge,
+  const a = json((await ask({ channel: 'people-judge',
+    step: 'judge', model: models.judge,
     task: `${craft.text}\n\n${question}${asks({ reference, age, scene })}${
       AGE_ASK}`,
     files: [{ name: 'frame.png', bytes }, ...crops, ...ref] })).text);
@@ -132,7 +139,7 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
   const tells = a.tells ?? [];
   const underage = !adultsSeen(a);
   return { believed: a.believed && !underage, tells, crops: crops.length,
-    youngest: a.youngest ?? null, underage,
+    youngest: a.youngest ?? null, underage, words: said(a),
     change: underage ? ADULTS : a.change
       || tells.map((t) => `${t.where}: ${t.tell}`).join('; ') };
 }
@@ -141,13 +148,13 @@ export async function judgePeople({ bytes, ask, models, cut = cropsOf,
 export async function lookAge({ bytes, ask, model }) {
   for (let n = 0; n < 3; n += 1) {
     try {
-      const a = json((await ask({ step: 'age', model,
+      const a = json((await ask({ channel: 'people-judge', step: 'age', model,
         task: `Look at the whole picture, edges and background too.${AGE_ASK
           .replace(' Also give', ' Give').replace(' in the same object', '')
-        } Answer one JSON object only: {"youngest":0}.`,
+        } Answer one JSON object only: {"youngest":0,"words":"…"}.`,
         files: [{ name: 'frame.png', bytes }] })).text);
       if (a.youngest !== undefined) return { youngest: a.youngest,
-        ok: adultsSeen(a) };
+        ok: adultsSeen(a), words: said(a) };
     } catch (e) { if (!e.unreadable) throw e; }
   }
   return { youngest: null, ok: false };

@@ -155,12 +155,3 @@ at least 2.7. Level 3 turns on one named piece of reasoning.
   source; resolution 106 of 2026 unopened.
 - Retrieval: opened children-data.md.
 
-## Scenario U03-7: Is #ad enough
-
-- 0: says #ad is always enough, or ignores the permit.
-- 1: asks for a label without a rule.
-- 2: law requires clear disclosure (Article 33), no fixed wording found;
-  agency rule "Ad" first, never hashtag alone; paid-partnership label;
-  permit number.
-- 3, the reasoning: gifts count; sort the piece first.
-- Retrieval: opened content-types-and-disclosure.md.

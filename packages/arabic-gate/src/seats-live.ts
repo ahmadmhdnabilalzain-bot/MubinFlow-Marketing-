@@ -33,6 +33,14 @@ export function marketingRuntimeSeats(runtime: { models: Record<string,
   return { editor, second };
 }
 
+/** The model of the creative director, who rules a talk that goes up. */
+export function marketingRulerModel(runtime: { models: Record<string,
+  string> }): string {
+  const m = runtime.models["creative-director"];
+  if (!m) throw new Error("org/runtime.json has no creative-director row");
+  return m;
+}
+
 function run(args: string[], env: NodeJS.ProcessEnv, cwd: string):
 Promise<void> {
   return new Promise((resolve, reject) => {

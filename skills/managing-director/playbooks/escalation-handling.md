@@ -106,8 +106,8 @@ evidence.
    rate (AED 54,000 a day is AED 2,250 an hour). Put it beside the
    liability cap.
 5. **Draft the holding statement** for the client's release
-   ([holding statement](../frameworks/holding-statement.md)) and the one press
-   line. Nothing leaves without the client's release.
+   ([holding statement](../frameworks/holding-statement.md)).
+   Nothing leaves without the client's release.
 
 ### Next 48 hours
 
@@ -234,11 +234,6 @@ No service credit and no refund, by anyone, at any size. A failure that
 is ours is done again at no charge, said in writing. A demand for money
 is answered on the record after the root cause is known, with no written
 acceptance of blame before it.
-
-### Press line
-
-One line to a reporter: "We refer all questions to [client] press
-office; the agency has no comment." Nothing more, to anyone.
 
 ## Decision rights
 

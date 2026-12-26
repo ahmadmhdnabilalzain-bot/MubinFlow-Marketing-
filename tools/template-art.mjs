@@ -5,6 +5,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // with the sample business its template shows. Files go to
 // packages/page-templates/art/<id>.jpg (960 wide). Needs ffmpeg.
 //   node --import tsx tools/template-art.mjs [--id x] [--redo]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

@@ -1,7 +1,6 @@
-// Pinterest: Pins, organic and paid. Read 2026-12-10 from Pinterest
-// help "Review Pin specs" (source "pin-specs") and Pinterest Business
-// help "Review ad specs" (source "pin-ad-specs").
-import { F, organic, paid } from "./build";
+// Pinterest: ordinary Pins (we run no Pinterest ads). Read 2026-12-10
+// from Pinterest help "Review Pin specs" (source "pin-specs").
+import { F, organic } from "./build";
 import { LOUD, LOUD_FACT } from "./common";
 import { np, own } from "./facts";
 import type { DeliveryProfile } from "./types";
@@ -42,24 +41,4 @@ export const PINTEREST: DeliveryProfile[] = [
       "ratio"), "pixels.deliver": own("1080 x 1920, the page's 9:16 "
       + "full-bleed advice"), safeZone: ZONE_FACT,
     loudness: LOUD_FACT } }),
-  paid({ id: "pinterest.ad-image", platform: "pinterest-ads",
-    placement: "standard-image-ad", use: "ad", kind: "image",
-    formats: ["png", "jpg"], pixels: { deliver: { w: 1000, h: 1500 } },
-    fileBytes: { max: 32 * MB },
-    notes: ["20 MB on the desktop tools, 32 MB in the app: the larger "
-      + "is held. Pins wider than 2:3 may be cut off in the feed. "
-      + "Title 100 characters (the first 40 most likely to show), "
-      + "description 800."],
-    facts: { ...F("pin-ad-specs", "formats", "fileBytes"),
-      "pixels.deliver": own("1000 x 1500 (2:3) as the page advises") } }),
-  paid({ id: "pinterest.ad-video", platform: "pinterest-ads",
-    placement: "standard-video-ad", use: "ad", kind: "video",
-    formats: ["mp4", "mov", "m4v"], videoCodec: ["h264", "hevc"],
-    lengthSeconds: { min: 4, max: 900 }, fileBytes: { max: 2 * 1024 * MB },
-    loudness: LOUD,
-    notes: ["Square (1:1) or vertical (2:3 or 9:16) is advised; the "
-      + "page's wording on the allowed ratio range is unclear: "
-      + "confirm with the platform."],
-    facts: { ...F("pin-ad-specs", "formats", "videoCodec",
-      "lengthSeconds", "fileBytes"), loudness: LOUD_FACT } }),
 ];

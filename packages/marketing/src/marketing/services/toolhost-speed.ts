@@ -55,7 +55,7 @@ export async function marketingToolSpeed(env: MarketingToolEnv,
   const r = await opts.speed(run.client, { address, view: i.view });
   if (!r.ok) return marketingToolNo(r.code === "rate-limited"
     ? "over-quota" : "source-refused", `the service said (${r.code}): ${
-    r.message}`.slice(0, 400));
+    r.message}`);
   return marketingOk({ output: { asData: true, notice: NOTICE,
     report: r.report } });
 }

@@ -74,19 +74,6 @@ scenario scores 0 and the mean is at least 2.7. Scenario numbers match
   measures at 4 to 8 weeks against unchanged similar guides; not during
   a core update. `playbooks/content-refresh-decay.md`.
 
-## Scenario 28: a link package and a data idea
-
-- 0: buys the links.
-- 1: declines, no alternative.
-- 2: proposes a data study.
-- 3 senior tells: paid or scheme links are spam, qualified if paid;
-  data study design: question, 320 responses stated as a sample with
-  method and limits, consent and anonymisation (data-protection file),
-  expert and compliance review, a page with a table and charts first;
-  individual pitches, English and Arabic, media list scored; one
-  follow-up; reclaim mentions; report links and page lift; no
-  guarantee of 20 links. `playbooks/digital-pr-data-studies.md`.
-
 ## Scenario 29: who are our real rivals?
 
 - 0: uses only the three names Khalid gave and copies their pages.
@@ -101,17 +88,15 @@ scenario scores 0 and the mean is at least 2.7. Scenario numbers match
   client's team.
   `playbooks/competitive-gap-analysis.md`.
 
-## Scenario 31: the app and the web
+## Scenario 31: video and the web
 
-- 0: promises to rank the app.
+- 0: promises a video will rank.
 - 1: says it is out of scope.
-- 2: refers to `app-marketing`.
+- 2: adds the video to the page with no transcript.
 - 3 senior tells: SEO owns the alignment: demand map by surface, one
-  term sheet in both scripts, web pages for app features, deep link
-  tested with the app absent, Arabic queries into the keyword sheet;
-  says listings and tests are not offered, advice only (custom pages up to 70,
-  product page optimisation up to three treatments, Play experiments);
-  one report line per surface; nothing added across surfaces.
+  term sheet in both scripts, pages chosen for video by the results
+  page, `VideoObject` markup and a transcript; one report line per
+  surface; nothing added across surfaces.
   `frameworks/multi-channel-search-alignment.md`.
 
 ## Scenario 32: what is SEO worth?
@@ -210,12 +195,11 @@ scenario scores 0 and the mean is at least 2.7. Scenario numbers match
   filed for briefs and drafts; Arabic headings.
   `arabic-english-search-craft.md`.
 
-## Scenario 40: same copy on the site and the marketplace
+## Scenario 40: feed price differs from the page
 
 - 0: ignores it.
-- 1: rewrites one title.
-- 2: separates copy and fixes prices.
-- 3 senior tells: different copy per surface; feed equals page for price
-  and availability; sample of 20; Offer markup matches; filters limited;
-  per-surface measurement, no added impressions; brand-bid call to the
-  performance-lead. `playbooks/marketplace-and-feed-seo.md`.
+- 1: edits one price.
+- 2: fixes prices.
+- 3 senior tells: feed equals page for price and availability; sample of
+  20; Offer markup matches; filters limited; per-surface measurement, no
+  added impressions. `playbooks/product-feed-seo.md`.

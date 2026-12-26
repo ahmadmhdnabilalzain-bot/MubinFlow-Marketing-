@@ -69,8 +69,7 @@ piece resized.
 - Picture route: one still, one claim. Carousel: five stills, one per
   slide. Short film: shots at five seconds by class. Long film: the
   same plus a grade run. A story is costed as what it is.
-- Does not fit: a shoot or real-world service (use the
-  [field-work card](field-work-card.md)); a website or logo (use the
-  [route lines](service-route-lines.md)).
+- Does not fit: a website or logo (use the [route
+  lines](service-route-lines.md)).
 - Near alternative, a per-type flat card: faster; not chosen because
   languages and seconds change the calls.

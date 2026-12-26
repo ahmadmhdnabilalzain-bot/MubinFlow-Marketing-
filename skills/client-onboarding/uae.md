@@ -31,7 +31,7 @@ consequences are here.
 Ask in triage, before paid work. Absence does not stop planning; it
 stops publishing. Record the permit number or "pending" with an owner.
 The rules are in the compliance pack: healthcare advertising (file
-healthcare-advertising), creators and influencers (file
+healthcare-advertising), advertiser permits (file
 advertiser-and-creator-permits), financial promotion and education
 (their own files). Intake does not interpret them: it records what the
 client holds and sends open questions to the account manager.
@@ -141,8 +141,7 @@ A café or any food and drink business asks its own permit question,
 separate from a retail trade: the food and drink advertising rule
 differs by emirate. Record "ask" and the
 emirate; the rules sit in the compliance pack's food files
-(food-supplements-cosmetics, and outdoor-and-site-permits for
-outdoor food and drink). Intake does not interpret them.
+(food-supplements-cosmetics). Intake does not interpret them.
 
 ## Calendar and hours
 

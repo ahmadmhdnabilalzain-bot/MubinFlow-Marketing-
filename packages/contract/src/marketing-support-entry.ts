@@ -62,6 +62,10 @@ export const MarketingSupportReply = z.strictObject({
   until: Timestamp.optional(),
   /** The queued message, when one was queued. */
   message: text(1, 120).optional(),
+  /** The reply to a matter passed up, kept until the passing seat has
+   * confirmed; only then is `message` queued with these words. */
+  waits: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) })
+    .optional(),
   at: Timestamp,
 }).superRefine((r, ctx) => {
   if ((r.outcome === "deferred") !== (r.until !== undefined)) {

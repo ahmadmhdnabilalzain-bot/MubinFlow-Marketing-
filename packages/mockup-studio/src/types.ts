@@ -80,7 +80,7 @@ export type MarketingModel = {
 };
 
 export const MARKETING_FAMILIES = ["phone", "laptop", "tablet", "monitor",
-  "watch", "card", "box", "bag", "garment", "sign", "prop"] as const;
+  "watch", "card", "box", "bag", "garment", "prop"] as const;
 export type MarketingFamily = typeof MARKETING_FAMILIES[number];
 
 export type MarketingFrame = "fill" | "9:16" | "4:5" | "1:1" | "16:9";

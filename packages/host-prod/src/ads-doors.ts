@@ -1,4 +1,4 @@
-// The ads management order on this host (LEDGER 4un, 4rw, 4ry, 4uo):
+// The ads management order on this host (LEDGER 4un, 5di, 4ry, 4uo):
 // every door of `AdsPorts` made from the host's own parts, once for a
 // host. The order list and settings come from the order's form record
 // (CAM-03) and the client's rules; accounts, preview and replies are
@@ -6,6 +6,9 @@
 // door and the reply doors are seams, and with none nothing reaches an
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
+import { marketingTalkHeldAlarm, marketingTalkReleased }
+  from "@payroll/marketing/marketing";
+import { fieldsOf } from "./ads-checkout";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
 import { createZernio } from "@payroll/marketing-connect-zernio";
@@ -30,7 +33,7 @@ import type { Http } from "@payroll/marketing-connect-zernio";
 import type { SpikeBaseline }
   from "../../engine/src/marketing/spike-detect";
 import type { ProdHost } from "./build";
-import { adsAccountsOver } from "./ads-accounts";
+import { ADS_WIRED_DOORS, adsAccountsOver } from "./ads-accounts";
 import { withGoogleAds } from "./google-ads-doors";
 import { zernioWriters } from "./ads-zernio-doors";
 import { clientAssets } from "./ads-assets";
@@ -45,7 +48,8 @@ import {
 } from "./ads-replies-door";
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
-import { askOf, readerOf } from "./model-ask";
+import { askOf, decideOf, readerOf } from "./model-ask";
+import { bidderOf, capSeatOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -123,21 +127,21 @@ const uuid = (...w: string[]) => { const x = hex(...w);
   return `${x.slice(0, 8)}-${x.slice(8, 12)}-4${x.slice(13, 16)}-8`
     + `${x.slice(17, 20)}-${x.slice(20, 32)}`; };
 
-const OBJECTIVE = { enquiries: "leads", sales: "sales", visits: "traffic",
-  followers: "engagement", bookings: "leads", installs: "app-installs",
+/** The goals Meta is asked for; the form refuses the others on it. */
+const OBJECTIVE = { enquiries: "leads", visits: "traffic",
+  followers: "engagement", bookings: "leads",
   awareness: "awareness" } as const;
 /** The goal of the ad set that Meta takes for each objective above: an
  * ad made from a Page post is set for reach, for engagement or for
- * link clicks, never for conversions that no pixel is there to count. */
+ * link clicks. */
 const GOAL = { enquiries: "LEAD_GENERATION", bookings: "LEAD_GENERATION",
-  sales: "OFFSITE_CONVERSIONS", visits: "LINK_CLICKS",
-  followers: "POST_ENGAGEMENT", installs: "APP_INSTALLS",
+  visits: "LINK_CLICKS", followers: "POST_ENGAGEMENT",
   awareness: "REACH" } as const;
 const LANG = { english: "en", "modern-standard-arabic": "ar",
   "emirati-arabic": "ar" } as const;
 
-/** The form's destination as Meta's own plan names it (pixel, instant
- * form, store page). An instant form's ads are made from words and a
+/** The form's destination as Meta's own plan names it (instant
+ * form). An instant form's ads are made from words and a
  * stored picture, not from a post: each creative needs the picture's
  * hash kept in `ads-images`; one without is a named hold. */
 export function destinationOf(f: MarketingAdsForm, creatives: {
@@ -150,10 +154,6 @@ export function destinationOf(f: MarketingAdsForm, creatives: {
   // goal's ads are made from the client's own posts
   if (!d || ADS_GOAL_DESTINATION[f.goal as keyof typeof
     ADS_GOAL_DESTINATION] !== d.kind) return { ok: true };
-  if (d.kind === "pixel") return { ok: true, destination: {
-    kind: "website-sales", pixelId: d.pixelId, event: d.event } };
-  if (d.kind === "app") return { ok: true, destination: { kind: "app",
-    appId: d.appId, store: d.store, storeUrl: d.storeUrl } };
   const none = creatives.find((c) => !images[c.id]);
   if (none) return { ok: false, why: `the ad ${none.id} has no stored `
     + "picture for the instant form to be made from" };
@@ -161,7 +161,7 @@ export function destinationOf(f: MarketingAdsForm, creatives: {
     pageId: d.pageId, link: d.link, form: { id: d.formId },
     copy: Object.fromEntries(creatives.map((c) => [c.id, {
       message: [c.text.en, c.text.ar].filter(Boolean).join("\n")
-        .slice(0, 500), imageHash: images[c.id]! }])) } };
+, imageHash: images[c.id]! }])) } };
 }
 
 /** The start day kept with the order (its period), or undefined for
@@ -197,9 +197,12 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
     // must carry the same key.
     const day = s?.plan?.startDate ?? (await storedStart(h, client, order));
     if (!day) return { ok: false, why: "the order has no stored start" };
-    return { ok: true, objective: OBJECTIVE[f.goal],
+    const goal = f.goal as keyof typeof OBJECTIVE;
+    if (!OBJECTIVE[goal]) return { ok: false,
+      why: `no Meta ad is made for the goal "${f.goal}"` };
+    return { ok: true, objective: OBJECTIVE[goal],
       start: `${day}T04:00:00.000Z`, posts, placements: ["feed"],
-      optimizationGoal: GOAL[f.goal], billingEvent: "IMPRESSIONS",
+      optimizationGoal: GOAL[goal], billingEvent: "IMPRESSIONS",
       ...(where.destination ? { destination: where.destination } : {}),
       audience: { id: uuid("audience", client, order), client,
         platform: "meta-ads", name: "UAE audience", source: "targeting",
@@ -245,13 +248,15 @@ Promise<CreativeMaker> {
     job: "INT-ads-creatives", capEnv: "MARKETING_ADS_CAP_USD",
     service: "paid-social" }).catch(() => null);
   const read = s.read !== undefined ? s.read : await readerOf(process.env,
-    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })
+    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
+      channel: "reader-panel", service: "paid-social" })
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
     media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
+  async (o) => { const f = await forms.read(o); return f && fieldsOf(f); },
   h.time.iso);
 }
 
@@ -326,17 +331,32 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ? offAccounts(over.off) : over!);
   const gate = spendGates(h.ports.store, h.time.ms).unit;
   const facts = replyFactsOf(h);
-  const replies = guardReplies(briefGated(adsReplies({ doors: s.doors ?? {},
+  const replies = guardReplies(briefGated(adsReplies({
+    doors: s.doors ?? ADS_WIRED_DOORS,
     now: h.time.iso, model: s.model ?? recordedReplyModel,
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
+  const decide = s.ask !== undefined ? s.ask : await decideOf(
+    process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
+      service: "paid-social", decision: "click-cap" }).catch(() => null);
+  const seat = s.ask !== undefined ? s.ask : await readerOf(process.env, {
+    job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
+    service: "paid-social", channel: "click-cap" }).catch(() => null);
+  const forms = adsFormStore(h.db, h.time.iso);
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
       ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
       ...s.writers }, run: s.run ?? await runOver(h, s, rec) });
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
     accounts: google.accounts,
+    bid: bidderOf(decide, (o) => forms.read(o)),
+    ...(seat ? { capSeat: capSeatOf(seat) } : {}),
+    capDoor: {
+      held: (c, t, f, at) => marketingTalkHeldAlarm(h.ports.store, c, t,
+        f, at, "ads"),
+      released: (c, t) => marketingTalkReleased(h.ports.store, c, t),
+    },
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: google.writers, run: google.run, replies,
@@ -432,6 +452,7 @@ export async function viewOver(rec: AdsRecords, client: string,
     text: c.creative.text, status: c.status,
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
+    ...(c.creative.film ? { film: c.creative.film } : {}),
     left: Math.max(0, 2 - c.rounds) })),
   // the paused campaigns an earlier plan left: kept, never deleted
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,

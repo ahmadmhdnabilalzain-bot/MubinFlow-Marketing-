@@ -35,6 +35,7 @@ function host(dir: string, owner = "job") {
     ports: { socialOrders: recordsPorts(rec, seams()) } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;
@@ -42,9 +43,10 @@ function host(dir: string, owner = "job") {
   return { rec, tick: (at = AT) => socialOrderJobs(e, row, "dune", at,
     "Asia/Dubai") };
 }
+// the pieces here are posts: the order bought says so (5dj)
 const open = (r: ReturnType<typeof memoryRecords>) => openSocialOrder(r, {
   client: "dune", order: "o1", business: "Dune Bakery", count: 2,
-  regulated: false });
+  regulated: false, perPeriod: { static: 2 } });
 
 const pay = (id: string, amount: number) => ({ order: "o1",
   paid: true as const, event: { id, amount, currency: "AED", at: AT } });

@@ -49,7 +49,7 @@ is not the rate).
   of revenue at 10 clients a month; verdict: keep.
 - 12. **Mailgun**: client email sending; charged per message / plan; not read;
   plan range USD 15 to 40 at 10 clients a month; verdict: keep.
-- 13. **HubSpot, Mailchimp, Klaviyo**: the client's own CRM; charged the
+- 13. **HubSpot, Zoho CRM**: the client's own CRM; charged the
   client's plan; about USD 0 to us at 10 clients a month; verdict: keep.
 - 14. **Vercel, Netlify**: client site hosting; charged per plan; not read at
   10 clients a month; verdict: free route.

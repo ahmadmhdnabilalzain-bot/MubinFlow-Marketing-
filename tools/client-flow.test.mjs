@@ -196,8 +196,11 @@ const PAGE = { en: 'Your site has a Home page and a Contact page in English '
   + 'from your own logo.',
 ar: 'موقعكم يضم صفحة رئيسية وصفحة تواصل بالعربية والإنجليزية، من اليمين '
   + 'إلى اليسار، بالألوان 10151C و F7C948 من شعاركم.' };
-const asking = (answer) => ({ ask: async () => ({ text: JSON.stringify(
-  answer) }) });
+// the reader's page, and the account manager's yes on taking it
+const asking = (answer) => ({ ask: async (a) => ({ text:
+  a.system.includes('Confirm or not')
+    ? '{"settled":true,"words":"I take the page."}'
+    : JSON.stringify(answer) }) });
 
 test('the seat is not the signer of the brief or the read', () => {
   assert.ok(!['account-manager', 'client-onboarding', 'marketing-strategist']

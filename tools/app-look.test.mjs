@@ -50,8 +50,9 @@ test('planted: a done record with an open blocking point is refused', () => {
 
 test('returned parts close by the director; one still faulted stays '
   + 'open as advice', () => {
-  const [a, b] = pointsOf(['a', 'b'], ['b']);
+  const [a, b] = pointsOf(['a', 'b'], ['b'], { a: 'It reads now.' });
   assert.equal(a.closedBy, 'creative-director');
+  assert.equal(a.answer, 'It reads now.');
   assert.deepEqual([b.kind, b.status], ['advisory', 'open']);
 });
 

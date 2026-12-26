@@ -984,7 +984,8 @@
   "files": [
    "docs/briefs/lead-notes.md"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -998,7 +999,8 @@
   "files": [
    "tools/lib/social-genfilm-people.mjs"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -1012,7 +1014,8 @@
   "files": [
    "tools/lib/social-genfilm.mjs"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -1026,7 +1029,8 @@
   "files": [
    "org/knowledge-map.json"
   ],
-  "due": "2026-12-25",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-23"
  },
  {
@@ -1054,7 +1058,8 @@
   "files": [
    "tools/lib/site-vitals.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1097,7 +1102,8 @@
   "files": [
    "packages/vectorise"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1125,7 +1131,8 @@
   "files": [
    "org/knowledge-pool.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1139,7 +1146,8 @@
   "files": [
    "org/settled/README.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1153,7 +1161,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1167,7 +1176,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1181,7 +1191,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1211,7 +1222,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1225,7 +1237,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1239,7 +1252,8 @@
   "files": [
    "tools/lib/card-preview.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1253,7 +1267,8 @@
   "files": [
    "tools/lib/cards-run.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1267,7 +1282,8 @@
   "files": [
    "tools/lib/cards-run.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1281,7 +1297,8 @@
   "files": [
    "docs/briefs/w-site-3d.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1295,7 +1312,8 @@
   "files": [
    "tools/lib/card-path.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1337,7 +1355,8 @@
   "files": [
    "packages/runner/src/intake-agents.ts"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1393,7 +1412,8 @@
   "files": [
    "tools/lib/site-build/pages/opening.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1407,7 +1427,8 @@
   "files": [
    "tools/lib/build-match.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1421,7 +1442,8 @@
   "files": [
    "tools/lib/cards-run.mjs"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1435,7 +1457,8 @@
   "files": [
    "docs/briefs/w-marketing-showcase.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1449,7 +1472,8 @@
   "files": [
    "docs/briefs/w-marketing-showcase.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1463,7 +1487,8 @@
   "files": [
    "docs/standards/app-look.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1477,7 +1502,8 @@
   "files": [
    "docs/standards/app-look-2.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1491,7 +1517,8 @@
   "files": [
    "docs/briefs/w-marketing-showcase.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1505,7 +1532,8 @@
   "files": [
    "docs/briefs/w-own-site-3.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1519,7 +1547,8 @@
   "files": [
    "docs/briefs/w-clean-pool-cases.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1534,7 +1563,8 @@
    "docs/briefs/w-clean-pool-making.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1625,6 +1655,84 @@
   ],
   "files": [
    "org/service-chats.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dy",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The mends of the audit are made when the guides move."
+  ],
+  "files": [
+   "docs/verification/tool-guides-audit.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5ed",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The lead runs workers for steps 1 and 2 only."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5ee",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "When the clean-up runs: no unused file, export or line; a check for it."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5eb",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The lead holds no worker back for the weekly allowance."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5ea",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Step 1 on main and proven, then step 2 on main and proven."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-28",
+  "added": "2026-12-26"
+ },
+ {
+  "id": "5dz",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "The study and the pool stay as they are until the five tasks end."
+  ],
+  "files": [
+   "docs/owner-orders.md"
   ],
   "due": "2026-12-27",
   "added": "2026-12-25"
@@ -1856,7 +1964,8 @@
   "files": [
    "tools/visual-flow.mjs"
   ],
-  "due": "2026-12-27",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-25"
  },
  {
@@ -1869,7 +1978,8 @@
   "files": [
    "org/ledger-scope.json"
   ],
-  "due": "2026-12-27",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-25"
  },
  {
@@ -1883,7 +1993,8 @@
   "files": [
    "docs/briefs/w-ban-attack.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1925,7 +2036,8 @@
   "files": [
    "docs/briefs/w-site-one-picture-maker.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1939,7 +2051,8 @@
   "files": [
    "docs/briefs/w-site-font-choice.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1954,7 +2067,8 @@
    "docs/briefs/w-clean-pool-shape.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1969,7 +2083,8 @@
    "docs/briefs/w-clean-pool-entry.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1984,7 +2099,8 @@
    "docs/briefs/w-clean-pool-making.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -1999,7 +2115,8 @@
    "docs/briefs/w-clean-pool-making.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -2014,7 +2131,8 @@
    "docs/briefs/w-clean-pool-cheap.md",
    "docs/briefs/w-clean-pool-door.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -2028,7 +2146,8 @@
   "files": [
    "docs/briefs/w-picture-direction.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -2042,7 +2161,8 @@
   "files": [
    "docs/briefs/w-picture-direction.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  },
  {
@@ -2056,7 +2176,8 @@
   "files": [
    "docs/briefs/w-picture-direction.md"
   ],
-  "due": "2026-12-26",
+  "due": "2027-01-15",
+  "redatedBy": "5db",
   "added": "2026-12-24"
  }
 ]

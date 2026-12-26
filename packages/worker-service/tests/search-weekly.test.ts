@@ -102,6 +102,8 @@ describe("the note of a week", () => {
 function rig(week?: SearchJobPorts["week"]) {
   const records = memoryRecords();
   const ports: SearchJobPorts = { rules,
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (step) => (step === "audit-onpage"
       ? [{ id: "title-missing", level: "high", owner: "seo-specialist",
         count: 1, evidence: [{ url: "https://client.example/" }] }] : []),
@@ -110,7 +112,8 @@ function rig(week?: SearchJobPorts["week"]) {
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { searchOrders: ports } as unknown as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }) } } } } as never;
+      store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }) } } } } as never;
   const row = JOBS.find((j) => j.id === "search-order")!;
   return { records, e, tick: (at: string) =>
     searchJobs(e, row, "c1", at) };

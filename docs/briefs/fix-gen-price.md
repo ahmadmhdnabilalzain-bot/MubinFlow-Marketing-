@@ -7,7 +7,7 @@ ROLE: WORKER
 Audit check 4 (contradictions) reaches 0 on every service. Its 426
 distinct items are packs against owner rules:
 - 328: packs teach generators other than the allowed ones. R3 of
-  `pool-fixes-rulings.md`: pictures Nano Banana 3 through fal only
+  the pool-fix rulings: pictures Nano Banana 3 through fal only
   (4ud); video Muse Video 2.0 and Happy Wan only (4pa), held now;
   Gemini Flash only watches video. Remove teaching and model-choice
   playbooks for Higgsfield, Kling, Seedance, Runway, FLUX, SD,
@@ -46,7 +46,7 @@ a test you add, other packs, `owner-terms.md` files (generated).
   audited fully for no conflicts and in the best way possible"; every
   finding is fixed, not listed. 4tx: common knowledge is copied into
   every service that needs it. Order of authority:
-  `docs/briefs/pool-fixes-rulings.md` R0 (the owner ledger wins).
+  pool-fix ruling R0 (the owner ledger wins).
 - Never hand-edit generated files (`skills/*/owner-terms.md`,
   `knowledge-index/`, `org/knowledge-pool.json`, the rules register,
   `docs/ledger/rules-in-force.md`): regenerate them.

@@ -82,7 +82,7 @@ left the project. Revoke and record.
 ## Choosing
 
 - Project with a fixed end: full closure.
-- Phase of a package: a short phase closure and a service update.
+- Phase of a package: a short phase closure and an update to the client.
 - Stopped project: closure of records and money; the outcome reading
   states the stop.
 - Disputed end: records frozen; the managing director decides.

@@ -79,7 +79,8 @@ describe("a client with several orders", () => {
     expect(s["waiting"]!.text).not.toMatch(/Nothing waits for you/);
     expect(s["orders"]!.text).toMatch(/Closed: no reply for 30 days/);
     expect(s["orders"]!.text).toMatch(/Delivered/);
-    expect(s["orders"]!.text).toMatch(/Received/);
+    // its list is not answered yet: said so, never "Received"
+    expect(s["orders"]!.text).toMatch(/Waiting for your answers/);
     expect(s["orders"]!.text).not.toMatch(/Waiting for payment/);
     expect(s["job"]!.text).not.toMatch(/The build can start/);
   }, 400_000);

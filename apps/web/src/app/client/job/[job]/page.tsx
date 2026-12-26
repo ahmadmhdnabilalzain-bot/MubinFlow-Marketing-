@@ -66,6 +66,7 @@ export default async function JobPage({ params, searchParams }: {
       <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
         className="app-dir" />{a("back")}</Link></Button>
     {q.e ? <Refusal code={q.e} message={q.m ?? ""} /> : null}
+    {q.n ? <Refusal code={q.n} message="" /> : null}
     {q.r === "ok" ? <p role="status" className={
       "app-t-label rounded-app-control bg-app-ok-wash px-4 py-3 "
       + "text-app-ok"}>{t("saved")}</p> : null}
@@ -73,6 +74,8 @@ export default async function JobPage({ params, searchParams }: {
     <JobProgress rows={v.stage.rows} progress={v.stage.progress}
       paid={v.paid} paymentsOn={pay} ended={v.ended}
       noOrder={!v.order || v.payable === false}
+      answers={pay && !v.paid && v.need?.href
+        ? { count: v.need.short ?? 1, href: v.need.href } : undefined}
       payHref={pay && !v.paid && v.order && v.payable !== false
         ? `/checkout/${seat.client}?order=${v.order}` : undefined} />
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />

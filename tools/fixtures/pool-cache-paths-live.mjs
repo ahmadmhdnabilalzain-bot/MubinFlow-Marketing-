@@ -22,7 +22,7 @@ if (!service || !root) throw new Error("usage: MF_JOBS_ROOT=<scratch> "
 const MAKER = { website: "copywriter", "logo-and-identity": "logo-designer",
   "social-content": "social-media-manager", "seo-geo": "seo-specialist",
   "social-campaigns": "ppc-specialist",
-  "ugc-photo-video": "social-media-manager" };
+  "pictures-and-video": "social-media-manager" };
 const models = JSON.parse(fs.readFileSync(path.join(REPO, "org",
   "runtime.json"), "utf8")).models;
 const JOB = `INT-pool-cache-${service}`;
@@ -43,7 +43,7 @@ const PATHS = [
 async function call(name, role, step, task, i) {
   try {
     await withUsage({ job: JOB, step: `${name}-${i + 1}`, role, service },
-      () => claudeAsk({ model: models[role], step,
+      () => claudeAsk({ work: 'live-proof', model: models[role], step,
         system: `You are the ${role}. Answer briefly.`, task }));
   } catch (err) { if (!(err instanceof RuleBreach)) throw err; }
 }

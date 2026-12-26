@@ -2,9 +2,10 @@
 // job's own order from the sign-up book, the hosting answer, each
 // adjustment's patch round, and the launch that stays refused until
 // hosting, approval and a live check are all recorded.
+import { passRound } from "./adjust-kit";
 import { describe, expect, it } from "vitest";
 import {
-  marketingAdjustmentAsked, marketingCloseStep, marketingDoneAdjustment,
+  marketingAdjustmentAsked, marketingCloseStep, 
   marketingFileLiveCheck, marketingFinalApproval, marketingHostingAnswered,
   marketingBuildFactsOf, marketingMayBuild, marketingMemoryStore,
   marketingOpenJob,
@@ -150,14 +151,14 @@ describe("hosting, adjustments, approval, live check", () => {
     const again = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "And the address");
     expect(again.ok).toBe(false); // the first round is still open
-    const done = await marketingDoneAdjustment(w.env, agent,
+    const done = await passRound(w.env,
       { client: C, jobNumber: w.job, round: 1 }, "Larger phone number");
     expect(done.ok).toBe(true);
     // two rounds are included (LEDGER 4qr): the third is refused
     const next = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "And the address");
     expect(next.ok && next.round).toBe(2);
-    await marketingDoneAdjustment(w.env, agent,
+    await passRound(w.env,
       { client: C, jobNumber: w.job, round: 2 }, "Address added");
     const third = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "And the hours");

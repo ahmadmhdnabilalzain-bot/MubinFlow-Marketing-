@@ -125,7 +125,7 @@ Each step needs the one before it signed off. Nothing starts early.
 6. **Motion** (LEDGER 4kq). After the approved set, never before: the
    web-developer writes animation concepts (how the layers move,
    scroll and enter), each shown as a short preview, in
-   `website-motion`. Reviewers: quality-reviewer, cro-specialist. The
+   `website-motion`. Reviewer: quality-reviewer. The
    creative-director approves one; it is applied in a build round.
 7. **Build rounds.** The web-developer builds `website-build` from the
    signed copy, pictures and motion. Each round gets one review from
@@ -188,9 +188,9 @@ Every step runs the review loop of `docs/standards/hand-offs.md`,
 3. The reviewer **closes** the point or **holds** it.
 4. The step closes only when every reviewer has closed every blocking
    point. A note never blocks.
-5. Each trip back to the maker is a **return**. After two returns the signer
-   decides; a further return goes to the signer's lead, then to the next senior
-   seat on the org chart (4rd). A new blocking point after the first return must
+5. Each trip back to the maker is a **return**. After three returns the signer
+   decides and the matter goes to the manager above both, who rules; both
+   confirm the ruling (4rd). A new blocking point after the first return must
    rest on a fault of fact or rule, or on what the revision brought in.
 
 Example, `website-copy`, round 1 then round 2:

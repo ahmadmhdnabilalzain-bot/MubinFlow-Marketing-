@@ -53,7 +53,8 @@ async function asked({ scene, set, context, ask, dir }) {
   let got = {};
   // an answer with no object in it is no answer: asked once more
   for (let n = 0; n < 2 && !Object.keys(got).length; n += 1) {
-    got = jsonIn((await ask({ step: 'cast', model: READER, task })).text);
+    got = jsonIn((await ask({ work: 'production-plan',
+      step: 'cast', model: READER, task })).text);
   }
   if (file && FIELDS.every((k) => got[k] !== undefined)) {
     fs.mkdirSync(path.dirname(file), { recursive: true });

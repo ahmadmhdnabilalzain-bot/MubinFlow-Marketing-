@@ -1,10 +1,9 @@
 # Writing community posts: pins, starters, welcomes, notices
 
 Use when the social media manager writes what the brand itself posts in a
-members' space or under its own post: the pinned post, a discussion
-starter, a welcome, a notice. Not for replies (see
-[voice by brand](../../frameworks/voice-by-brand.md)) or polls (see
-[polls and prompts](../j4/polls-and-prompts.md)).
+members' space or under its own post: the pinned post, a discussion starter, a
+welcome, a notice. Not for replies (see [voice by
+brand](../../frameworks/voice-by-brand.md)) or polls.
 
 Decision rule: a post earns its place by what a member can do in one
 line after reading it. If the next step is unclear, rewrite.
@@ -73,9 +72,8 @@ A starter in Ramadan, Eid or a mourning period follows
   comment section under a product post (use a short pinned reply
   instead, if the platform allows). Near alternative: a welcome
   message; it is read once, a pin is read by every late joiner.
-- Starter: fits a space with at least a few active members a week
-  (see [health metrics](../j4/health-metrics.md)); does not fit an
-  empty space (invite three members to answer first).
+- Starter: fits a space with at least a few active members a week; does not fit
+  an empty space (invite three members to answer first).
 - Notice: fits a change with a date; does not fit a promotion (the
   client's feed carries it).
 

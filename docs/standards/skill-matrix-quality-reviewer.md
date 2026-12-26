@@ -294,7 +294,7 @@ Built: 0 rows. Partly built: 19. Not built: 3. Rows: 22.
 - Proof task: run recorded seat answers through the gate with one seat
   finding a fault.
 - Measured by: packages/arabic-gate tests (approve.test.ts).
-- Pass line: both seats must pass; after 2 rewrites a text that still fails
+- Pass line: both seats must pass; after 3 rewrites a text that still fails
   is held; the three-reader panel is an extra read and alone passes
   nothing; risky wording is avoided, never escalated.
 - State: partly built

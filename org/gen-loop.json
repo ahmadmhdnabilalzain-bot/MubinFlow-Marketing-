@@ -9,6 +9,22 @@
   "call; a scan test fails on one that is not listed."
  ],
  "version": 1,
+ "talk": {
+  "reviewers": ["quality-reviewer", "creative-director"],
+  "makers": {
+   "text": "copywriter",
+   "picture": "generation-specialist",
+   "film": "generation-specialist",
+   "voice": "generation-specialist",
+   "sound": "generation-specialist",
+   "3d": "generation-specialist",
+   "website": "web-developer",
+   "logo": "logo-designer",
+   "social": "social-media-manager",
+   "seo": "seo-specialist",
+   "campaign": "marketing-strategist"
+  }
+ },
  "models": {
   "draft": "claude-sonnet-5-6",
   "review": "claude-opus-5-6"

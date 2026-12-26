@@ -286,7 +286,7 @@ async function pass(c: Ctx, platforms: AdsPlatform[]): Promise<JobRan> {
     all = await comments(c, platforms);
     filed = await c.d.causes?.(c.client, c.order) ?? [];
   } catch (x) {
-    c.s.held = [String((x as Error).message).slice(0, 200)];
+    c.s.held = [String((x as Error).message)];
     await c.e.records.put(CRISIS, keyOf(c.client, c.order), c.s);
     return { job, slot: c.at, state: "retrying" };
   }

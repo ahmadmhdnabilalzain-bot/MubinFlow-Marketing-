@@ -19,6 +19,7 @@ import {
   marketingToolHost, type MarketingOrchestratorOptions,
   type MarketingScript,
 } from "../../../src/marketing";
+import { withUsed } from "./used-kit";
 
 export const DATE = "2026-12-06";
 export const PERIOD = "2026-12-01-31d";
@@ -30,7 +31,7 @@ const read = (a: string): Fixture => loadFixture(a) as Fixture;
 /** The answers a maker gives to the open blocking points its task
  * names: each point's id and what was done. */
 export function answersOf(todo: string) {
-  const at = todo.split("Answer each open blocking point")[1] ?? "";
+  const at = todo.split("Answer each open point and note")[1] ?? "";
   return [...at.matchAll(/"([a-z0-9-]+) \(/g)].map((m) => ({
     point: m[1] as string, done: "Done as asked." }));
 }
@@ -39,7 +40,8 @@ export function answersOf(todo: string) {
 export function closesOf(todo: string) {
   const at = todo.split("First close each of your own")[1] ?? "";
   return [...at.matchAll(/"([a-z0-9-]+): /g)].map((m) => ({
-    point: m[1] as string, how: "fixed" as const }));
+    point: m[1] as string, how: "fixed" as const,
+      words: "Seen in this version." }));
 }
 
 /** A document of the fixtures as an agent would submit it. */
@@ -148,7 +150,9 @@ function callsFor(t: MarketingTask, todo: Todo) {
           : { closes: closesOf(t.todo) }) } }];
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
-      kind: todo.step === "approve" ? "approval" : "sign-off" } }];
+      kind: todo.step === "approve" ? "approval" : "sign-off",
+      ...(closesOf(t.todo).length === 0 ? {}
+        : { closes: closesOf(t.todo) }) } }];
     case "release": return [{ tool: "signoff_decide" as const, input: {
       client, ref, decision: "pass", openItems: [], kind: "release" } }];
     case "show": {
@@ -177,9 +181,16 @@ export async function m2aRig(more: {
   store?: (s: any) => any;
 } = {}) {
   const host = marketingMemoryHost({ scriptFor: (t) =>
-    (more.script ?? scriptOf)(t) });
+    withUsed(t, (more.script ?? scriptOf)(t)) });
   await marketingSeedClient(host);
   const { store } = host.ports;
+  if (RIG.job !== undefined) {
+    const made = await store.create(CLIENT, "job", { client: CLIENT,
+      number: RIG.job, n: Number(RIG.job.slice(-3)), kind: "website",
+      title: "Order", openedBy: { kind: "system", id: "test" },
+      openedAt: "2026-12-01T00:00:00Z" });
+    if (!made.ok) throw new Error(made.message);
+  }
   const sw = await store.get(CLIENT, "switch", CLIENT);
   if (!sw.ok) throw new Error(sw.message);
   await store.replace(CLIENT, "switch", { ...sw.record, planApproved: false,
@@ -272,13 +283,18 @@ export async function walkAll(r: M2aRig,
 }
 
 /** A hand-made step for an agent, and the tool host of its run. */
+/** Set by a test whose rig's work belongs to one job: the documents
+ * stored and the tasks run from then on name it. */
+export const RIG: { job?: string } = {};
+const ofJob = () => RIG.job === undefined ? {} : { jobNumber: RIG.job };
+
 export async function runFor(r: M2aRig, agent: string, kind: string,
   artifact: string, version = 1, o: { client?: string; key?: string } = {}) {
   const client = o.client ?? CLIENT;
   const step = { kind, artifact, version, period: PERIOD, by: agent,
     ...(o.key === undefined ? {} : { key: o.key }) } as MarketingStep;
   const now = await r.ports.clock.now();
-  const task = { id: marketingTaskId(client, step), client,
+  const task = { id: marketingTaskId(client, step), client, ...ofJob(),
     agent: agent as never, artifact: artifact as never,
     step: kind, version, ...(o.key === undefined ? {} : { key: o.key }),
     todo: marketingTodoOf(step), builtFrom: [], period: PERIOD,
@@ -305,13 +321,14 @@ function identity(artifact: string) {
 /** Stores a document directly, as the Store would hold it. */
 export async function storeDoc(r: M2aRig, artifact: string, version: number,
   status: string, more: Record<string, unknown> = {}, client = CLIENT,
-  latin = false, edit?: (body: any) => unknown) {
+  latin = false, edit?: (body: any) => unknown, ids: object = {}) {
   const s = submission(artifact, version, "draft", client, true);
   const plain = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
     /[\u0600-\u06FF]/g, "a")) : s.document.body;
   const body = edit ? edit(plain) : plain;
   const w = await r.ports.store.create(client, "document", { client, body,
-    ...identity(artifact), envelope: { ...s.document.envelope, status,
+    ...ofJob(),
+    ...identity(artifact), ...ids, envelope: { ...s.document.envelope, status,
       ...more } });
   if (!w.ok) throw new Error(w.message);
 }

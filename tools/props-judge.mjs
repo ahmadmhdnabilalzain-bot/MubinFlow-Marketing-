@@ -11,6 +11,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // Theirs: the viewer of the capture, cut from the desktop shot held in
 // the references clone. The verdict goes to
 // lab/w-gap-props/verdicts/<id>--r<round>.json, the answers beside it.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -194,7 +195,8 @@ export async function main(argv) {
   const ask = fl.checkedSeat(async ({ task, files }) => {
     const r = await usage.withUsage({ actions: ACTIONS,
       job: JOB, step: 'props-judge',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
+      role: 'creative-director' }, () => claudeAsk({ channel: 'pair-judge',
+        model: seat, system,
       task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
       + `${r.text}\n`);

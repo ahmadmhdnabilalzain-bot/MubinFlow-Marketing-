@@ -32,7 +32,6 @@ passes or fails on evidence.
 ## Editable source and checks
 - Source opens in the target app and keeps styles: <pass | fail>
 - QR decoded in code from the rendered proof: <pass | fail | not used>
-- vCard passes a strict reader: <pass | fail | not used>
 - Phone and mail-app checks by the client: <seen | not checked | not used>
 
 ## Open items

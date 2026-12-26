@@ -7,7 +7,6 @@ import { decide } from '../skills/copywriter/scripts/test-decision.mjs';
 import { byBasis } from '../skills/copywriter/scripts/typical-figure.mjs';
 import { priceBase } from '../skills/copywriter/scripts/price-base.mjs';
 import { scanPromises } from '../skills/copywriter/scripts/promise-check.mjs';
-import { check } from '../skills/copywriter/scripts/radio-check.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../skills/copywriter');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -91,18 +90,6 @@ test('F6 landing page does not repeat a false promise', () => {
     'do not repeat a promise the facts do not carry');
 });
 
-test('F7 radio: route said twice, flight read for the period', () => {
-  const r = read('playbooks/radio-copy.md');
-  assert.ok(r.includes('6a.') && r.includes('11a.'), 'steps 6a, 11a');
-  assert.ok(r.includes('said at least twice'), 'radio-copy lacks phrase');
-  assert.ok(/radio, spot, :30, :15, flight/.test(startHere),
-    'Start here lacks the radio line');
-  assert.ok(startHere.indexOf('playbooks/radio-copy.md') <
-    startHere.indexOf('playbooks/seasonal-copy.md'),
-    'Start here must name radio before seasonal');
-  example('examples/car-wash-radio.md', 'said at least twice');
-});
-
 test('lines corrected', () => {
   const lp = read('playbooks/landing-page-copy.md');
   assert.ok(lp.includes('unless the facts do not carry it'),
@@ -162,15 +149,6 @@ test('script price-base: two fresh cases', () => {
 test('script promise-check: two fresh cases', () => {
   assert.equal(scanPromises('Never a fee').length, 1);
   assert.equal(scanPromises('دائماً معك').length, 1);
-});
-
-test('script radio-check: two fresh cases', () => {
-  const ok = check({ script: 'A: Spin Wash. Search Spin Wash.',
-    route: 'Spin Wash', length: 15 });
-  assert.equal(ok.saidTwice, true);
-  const arabic = check({ script: Array(60).fill('كلمة').join(' '),
-    route: 'x', length: 30, lang: 'ar' });
-  assert.equal(arabic.overMax, true);
 });
 
 // ---- LEDGER 4dq: the words are scored strictly, on blind answers ----

@@ -24,34 +24,6 @@ Expected: The master licence; sync from the publisher is still needed.
 
 File: library/g5/music-licence-costing.md
 
-### G5-Q4 (basic)
-Net is USD 2,314 and the agency commission is 15% of gross. What is gross?
-
-Expected: USD 2,722 (net / 0.85), not 2,661.
-
-File: library/g5/ooh-press-net-from-card.md
-
-### G5-Q5 (basic)
-Which two lines does a talent fee split into?
-
-Expected: The session fee and the use fee.
-
-File: library/g5/talent-usage-and-buyouts.md
-
-### G5-Q6 (basic)
-What are the four terms of a use fee?
-
-Expected: Media, territory, term and exclusivity.
-
-File: library/g5/talent-usage-and-buyouts.md
-
-### G5-Q7 (basic)
-Who applies for the Dubai film permit, per the commission page?
-
-Expected: A UAE-licensed production company or broadcaster.
-
-File: library/g5/uae-crew-and-permit-rates.md
-
 ### G5-Q8 (basic)
 Where does client ad spend sit on the sheet?
 
@@ -67,34 +39,12 @@ impressions.
 
 File: library/g5/stock-and-font-licence-costing.md
 
-### G5-Q10 (basic)
-Is a fine for filming without a permit a cost line?
-
-Expected: No. It is never a line; filming first is a stop, not a saving.
-
-File: library/g5/uae-crew-and-permit-rates.md
-
 ### G5-Q11 (expert)
 A 12-month film uses a 6-month licensed track. Which term governs?
 
 Expected: The shortest, six months; the piece comes down or the track renews.
 
 File: library/g5/licence-chain-costing.md
-
-### G5-Q12 (expert)
-Why is a contingency spent on a client change wrong?
-
-Expected: A change is priced as a change; contingency covers unknowns in scope.
-
-File: library/g5/production-budget-structure.md
-
-### G5-Q13 (expert)
-Why must a usage line carry an end date and not 'one year'?
-
-Expected: A date can be diarised and checked; a duration has no start and runs
-unlicensed.
-
-File: library/g5/talent-usage-and-buyouts.md
 
 ### G5-Q14 (expert)
 Why does halving a music term not halve the fee?
@@ -103,30 +53,6 @@ Expected: Labels set floor minimums; media, territory and exclusivity also
 drive it.
 
 File: library/g5/music-licence-costing.md
-
-### G5-Q15 (expert)
-A creator quote of USD 408 and another of 1,089 look far apart. What first?
-
-Expected: Check whether each is content only or a bundle with usage and
-whitelisting.
-
-File: library/g5/influencer-and-creator-fees.md
-
-### G5-Q16 (expert)
-Why are talent fringes and handling kept as lines apart from the day fee?
-
-Expected: They are separate costs that the UAE production house or agency
-quotes in writing; folding them in hides the fee base and cannot be compared.
-
-File: library/g5/production-budget-structure.md
-
-### G5-Q17 (expert)
-The Dubai permit fee reads 2,500 on the primary page and 2,520 plus 520
-elsewhere. What governs?
-
-Expected: The figure on the quote; the reseller figure is tagged unverified.
-
-File: library/g5/uae-crew-and-permit-rates.md
 
 ### G5-Q18 (expert)
 An editorial stock image is wanted for an advert. Does the extended licence
@@ -144,81 +70,20 @@ real saving.
 
 File: library/g5/print-runs-and-wastage.md
 
-### G5-Q20 (expert)
-When does subtracting an Abu Dhabi rebate from the client price go wrong?
-
-Expected: The rebate is paid later to the production company on conditions; it
-is not a certain discount.
-
-File: library/g5/uae-crew-and-permit-rates.md
-
-### G5-Q21 (expert)
-What does the budget script flag on a usage line?
-
-Expected: No end date, no territory, or an end already passed.
-
-File: library/g5/production-budget-structure.md
-
-### G5-Q22 (expert)
-Contingency of 8% on an open-scope shoot: pass or fail?
-
-Expected: Fail; the floor for open scope is 15% (5% known, 10% mixed)
-[judgment].
-
-File: library/g5/production-budget-structure.md
-
-### G5-Q23 (expert)
-A creator quote has one price for 'everything'. What is asked first?
-
-Expected: Which content, usage term, whitelisting window and exclusivity are in
-it, and a quote that splits them, since a bundle cannot be compared.
-
-File: library/g5/influencer-and-creator-fees.md
-
-### G5-Q24 (selection)
-Brief: a founder's face on the website for years. Term choice, and why not a
-12-month term?
-
-Expected: Perpetual buy-out: the need has no end date; a 12-month term lapses.
-
-File: library/g5/talent-usage-and-buyouts.md
-
-### G5-Q25 (selection)
-Brief: a three-week offer film, UAE only. Buy-out or short term?
-
-Expected: Short term UAE only; a buy-out pays for years not used.
-
-File: library/g5/talent-usage-and-buyouts.md
-
 ### G5-Q26 (selection)
-Brief: a 30-second TV spot needs music. Library standard social tier or
+Brief: a 30-second paid video ad needs music. Library standard social tier or
 extended?
 
-Expected: Extended: TV needs the extended audio tier; social tier is not valid.
+Expected: Extended: paid video needs the extended tier; social is not valid.
 
 File: library/g5/music-licence-costing.md
 
 ### G5-Q27 (selection)
-Brief: 150 menus, no dates. Digital short run or offset?
+Brief: 150 letterheads, no dates. Digital short run or offset?
 
 Expected: Digital short run; offset set-up swamps a run that small.
 
 File: library/g5/print-runs-and-wastage.md
-
-### G5-Q28 (selection)
-Brief: a restaurant opening with a tight budget. One micro creator or a macro?
-
-Expected: One micro, organic only; a macro's reach exceeds what the venue can
-serve.
-
-File: library/g5/influencer-and-creator-fees.md
-
-### G5-Q29 (selection)
-Brief: one product shot, half a day. Full sectioned bid or one quote?
-
-Expected: One all-in quote; no sections to compare; a bid hides nothing here.
-
-File: library/g5/production-budget-structure.md
 
 ### G5-Q30 (selection)
 Brief: client wants branded mugs with a stock photo. Which licence?
@@ -228,11 +93,147 @@ the client supplies a stock photo, resale products need extended.
 
 File: library/g5/stock-and-font-licence-costing.md
 
-### G5-Q31 (selection)
-Brief: a client with an owner relationship buys billboards. Via agency or
-direct?
+### G5-Q32 (basic)
+What percentage of ad spend does the agency charge as its fee?
 
-Expected: Direct at net may suit; via the agency suits a client without a
-media account.
+Expected: None; the ads fee is fixed.
 
-File: library/g5/ooh-press-net-from-card.md
+File: library/g5/ad-spend-rules.md
+
+### G5-Q33 (basic)
+Which USD rate converts a supplier figure to AED?
+
+Expected: 3.6725.
+
+File: library/g5/check-a-supplier-quote.md
+
+### G5-Q34 (basic)
+Whose name is a client's stock licence held in, and what does a second
+client need?
+
+Expected: The client's own, on its own file; a second client needs a second one.
+
+File: library/g5/stock-and-font-licence-costing.md
+
+### G5-Q35 (basic)
+A brief allows an open-licence font. What is read before it is used?
+
+Expected: The licence text, on the day.
+
+File: library/g5/stock-and-font-licence-costing.md
+
+### G5-Q36 (basic)
+To how many clients does one Adobe Stock licence transfer?
+Expected: One; a second client needs a second licence.
+
+File: library/g5/stock-and-font-licence-costing.md
+
+### G5-Q37 (expert)
+A budget page adds a cut in ad spend to the agency total. What goes wrong?
+
+Expected: A cut in spend looks like a cut in fee; keep them on separate pages.
+
+File: library/g5/ad-spend-rules.md
+
+### G5-Q38 (expert)
+A platform's minimum budget is wanted for a plan. Where does it come from?
+
+Expected: The platform's own page, read on the day; never from memory.
+
+File: library/g5/ad-spend-rules.md
+
+### G5-Q39 (expert)
+Two supplier quotes for one item differ by 40 per cent. What now?
+
+Expected: Query it: a gap over 25 per cent is queried; record supplier, scope,
+date and lapse.
+
+File: library/g5/check-a-supplier-quote.md
+
+### G5-Q40 (expert)
+A library licence is taken in the agency's name. What is the trap?
+
+Expected: It ends with the contract; name the client as licensee.
+
+File: library/g5/licence-chain-costing.md
+
+### G5-Q41 (expert)
+Why must a font for a site, its packaging and an app be quoted as separate
+uses?
+
+Expected: Desktop counts users, web page views, apps titles and ads
+impressions; each is a separate licence.
+
+File: library/g5/stock-and-font-licence-costing.md
+
+### G5-Q42 (expert)
+A licensed track on a client video claims on upload. What did the sheet need?
+
+Expected: The licence number kept with the file, so a claim is answered in one
+email.
+
+File: library/g5/music-licence-costing.md
+
+### G5-Q43 (expert)
+A platform bills the client for ads with VAT on top. Whose VAT is it?
+
+Expected: The client's; it is not part of the agency's package.
+
+File: library/g5/ad-spend-rules.md
+
+### G5-Q44 (expert)
+Which four drivers set a music licence fee?
+
+Expected: Media, territory, term and exclusivity.
+
+File: library/g5/music-licence-costing.md
+
+### G5-Q45 (expert)
+A client's unused ad budget sits at month end. Who holds it?
+
+Expected: The client, or it is re-planned in writing; the agency does not carry
+it.
+
+File: library/g5/ad-spend-rules.md
+
+### G5-Q46 (selection)
+A retail client has a Ramadan sales peak. Flat monthly or burst ad budget, and
+why?
+
+Expected: Burst around the peak; flat spend is wasted outside it.
+
+File: library/g5/ad-spend-rules.md
+
+### G5-Q47 (selection)
+A new offer has no history. Which budget route and why?
+
+Expected: Test then scale: a new offer has no lead engine to run flat.
+
+File: library/g5/ad-spend-rules.md
+
+### G5-Q48 (selection)
+A client wants most of the ad budget spent in the first week. What is
+the risk and what is signed?
+
+Expected: The end of the flight is left uncovered; a pacing plan the client
+signs.
+
+File: library/g5/ad-spend-rules.md
+
+### G5-Q49 (selection)
+One quote arrives for a supplier item and no second is available. Price it from
+an old file or record it?
+
+Expected: Record the one quote and tag the gap unverified; memory or an old
+file is not a quote.
+
+File: library/g5/check-a-supplier-quote.md
+
+### G5-Q50 (selection)
+A simple brief, and the client owns no brand typeface. An open-licence font
+or a paid family, and why not the other?
+
+Expected: Open licence: it fits most briefs. A paid family only when the
+identity needs a distinct voice.
+
+File: library/g5/stock-and-font-licence-costing.md

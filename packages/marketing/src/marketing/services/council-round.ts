@@ -80,7 +80,7 @@ export function spend(r: CouncilRun, id: string,
 /** Notes that a member failed in a phase, and why. */
 export function failed(r: CouncilRun, id: string,
   phase: MarketingCouncilPhase, why: string): void {
-  r.seats.get(id)?.failures.push({ phase, why: why.slice(0, 600) });
+  r.seats.get(id)?.failures.push({ phase, why: why });
 }
 
 const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
@@ -177,7 +177,7 @@ async function fieldRepaired<T>(r: CouncilRun,
   }
   const tries = new Map<string, number>();
   const note = { seat: member.id, phase, problem:
-    (err as Error).message.slice(0, 600) };
+    (err as Error).message };
   for (let n = 0; n < FIELD_ROUNDS && issues.length > 0; n += 1) {
     if (issues.some((i) => (tries.get(i.path) ?? 0) >= FIELD_TRIES)) break;
     issues.forEach((i) => tries.set(i.path, (tries.get(i.path) ?? 0) + 1));
@@ -209,7 +209,7 @@ async function refusedOnce(r: CouncilRun, member: MarketingCouncilMember,
   again: (problem: string) => Promise<MarketingCouncilAnswer>):
   Promise<MarketingCouncilAnswer> {
   const note = { seat: member.id, phase,
-    problem: first.message.slice(0, 600) };
+    problem: first.message };
   let err: unknown = first;
   for (let n = 0; n < 3; n += 1) {
     try {
@@ -241,7 +241,7 @@ async function repaired<T>(r: CouncilRun, member: MarketingCouncilMember,
   // a fault costs one call, never the run); a later one is a slip
   if (!free && !take(r, member.id)) throw held(r, member.id);
   const problem = first instanceof Error ? first.message : "no answer";
-  const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
+  const note = { seat: member.id, phase, problem: problem };
   let value: T;
   let b: MarketingCouncilAnswer;
   try {
@@ -268,7 +268,7 @@ async function replaced<T>(r: CouncilRun, member: MarketingCouncilMember,
   r.renewed.add(member.id);
   const fresh = member.renew();
   const note = { seat: member.id, phase, problem: `replaced by a fresh `
-    + `member of the same seat after: ${why.slice(0, 400)}` };
+    + `member of the same seat after: ${why}` };
   try {
     const value = await answered(r, fresh, phase, system, prompt(fresh),
       read);

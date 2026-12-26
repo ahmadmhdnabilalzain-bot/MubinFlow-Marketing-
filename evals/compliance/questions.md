@@ -270,6 +270,6 @@ Expected: The MOHAP medical advertisement licence number (clause 5.2).
 File: healthcare-advertising.md
 
 ### Q42: Who must approve a post naming a Dubai clinic, whoever makes it?
-Expected: The clinic's medical director (doctor, influencer or admin staff
+Expected: The clinic's medical director (doctor or admin staff
   posts alike).
 File: healthcare-advertising.md

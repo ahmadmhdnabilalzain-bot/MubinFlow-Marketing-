@@ -40,7 +40,8 @@ for (let i = 0; i < Number(n); i += 1) {
     ...(order ? { order } : {}) };
   const system = `You are the ${role}. Answer in one sentence.`;
   await withUsage(ctx, () => via === "ask"
-    ? claudeAsk({ model: MODEL, system, task: say(i, role) })
+    ? claudeAsk({ work: 'live-proof',
+      model: MODEL, system, task: say(i, role) })
     : session.run({ system, first: say(i, role), model: MODEL, tools: [],
       native: [], limits: { maxTurns: 3 }, signal: new
       AbortController().signal, dispatch: async () => ({ text: "",

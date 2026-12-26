@@ -170,44 +170,17 @@ A voice that stays with tone that shifts by moment. `brand-voice-messaging.md`
 
 ### Q105
 
-What is the advertiser permit for?
+A client gives notes aloud in a meeting and nothing is written. What now?
 
-Promotional content on social media by people and creators. `brief-a-
-creator.md` [S56][S50].
-
-### Q106 (expert)
-
-What do Spark Ads need from the creator?
-
-Authorisation of the creator's organic post. `brief-a-creator.md` [S61][S62].
-
-### Q107 (selection)
-
-A creator's post performed. Boost it or re-shoot?
-
-Boost it as a Spark Ad with authorisation, if the permit and labels are in
-order. `brief-a-creator.md`.
-
-### Q108
-
-What does a creative proposal say about price?
-
-Nothing: no price, fee or rate card, and no discount.
-`pitch-and-defend-an-idea.md`.
+Write them down and send the record; a change with no log line is a fault.
+`handling-client-notes.md`.
 
 ### Q109 (expert)
 
 How do you defend an idea against a weak note?
 
-Turn the solution into a problem, then answer the problem. `pitch-and-defend-
-an-idea.md`.
-
-### Q110 (selection)
-
-A new client asks for a first meeting. What goes, and with routes?
-
-No meeting is held: send credentials and a point of view in writing, no
-routes. `pitch-and-defend-an-idea.md`.
+Turn the solution into a problem, then answer the problem.
+`handling-client-notes.md`.
 
 ### Q111
 
@@ -215,13 +188,6 @@ What does a rights clearance start from?
 
 The use: stock, fonts, music, AI output, person or third-party mark. `rights-
 clearance.md`.
-
-### Q112 (expert)
-
-Which statute covers moral rights and written transfers?
-
-Federal Decree-Law No. 38 of 2021 on Copyright. `rights-clearance.md`,
-`freelancers-studios-talent.md` [S35].
 
 ### Q113 (selection)
 

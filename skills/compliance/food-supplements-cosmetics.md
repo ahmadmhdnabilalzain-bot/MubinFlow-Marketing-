@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06
 
-Scope: adverts, packaging copy, menus, posts and influencer content
+Scope: adverts, packaging copy, menus, and posts
 for food, drink, dietary supplements, energy drinks and cosmetics.
 Read it before writing any "healthy", "natural", "organic", "halal",
 "slimming" or "anti-ageing" line.
@@ -11,11 +11,6 @@ Read it before writing any "healthy", "natural", "organic", "halal",
 
 - Dubai products and adverts: Dubai Municipality (DM), Health and
   Safety Department, through the Montaji system [S46][S48].
-- Abu Dhabi food advertising: the Department of Health (DoH) runs a
-  food and beverage advertising policy for out-of-home media, with a
-  nutritional review before an outdoor permit. I could not open the
-  policy, and reports disagree on which SEHHI grades are covered.
-  [unverified]
 - Cosmetics conformity and customs: MoIAT through the Emirates
   Conformity Assessment Scheme, then registration with the municipality
   of each emirate. Source is a consultancy page. [unverified]
@@ -43,11 +38,6 @@ selling in Dubai and Abu Dhabi needs both rulebooks on every claim.
   Montaji. Registration is valid for five years [S46][S48].
 - I found no Montaji turnaround for advert approval; ask the client
   for their last approval date. [unverified]
-
-Failure mode: the agency launches an influencer campaign for a
-registered product with a new claim line. Registration covers the
-product, not each advert. Check that the advert itself was approved.
-[judgment]
 
 ## Food: claims and "healthy"
 
@@ -87,14 +77,8 @@ Abu Dhabi: coverage in February 2026 said Abu Dhabi restricted promotion of
 unhealthy food and beverages, including fast food advertising, across the
 emirate. Policy name, effective date, media and approval steps were not stated
 in the coverage I opened. [unverified] Hold the item and ask the client in
-writing before any outdoor or digital campaign for fast food, sweets or soft
-drinks in Abu Dhabi. One report also says outdoor food and drink adverts there
-are limited to SEHHI grades A and B from the end of 2025; no primary text was
-read. [unverified] Site permits and approvals: see
-[outdoor-and-site-permits.md](outdoor-and-site-permits.md); outdoor craft and
-content flags are in the out-of-home pack, `restricted-content-flags.md` and
-`approvals-and-permits.md`. Dubai's content guidelines of 17 October 2026 cover
-outdoor copy [S135].
+writing before any digital campaign for fast food, sweets or soft
+drinks in Abu Dhabi.
 
 ## Halal claims
 
@@ -192,7 +176,7 @@ on an open page. [unverified]
   target under-16s, do not show use during sport, and send the
   warning text on any pack shot. [judgment]
 - Hold the item and ask the client in writing before campaigns near schools or
-  on youth influencer channels.
+  on youth channels.
 
 ## Cosmetics
 

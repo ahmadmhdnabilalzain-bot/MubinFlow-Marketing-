@@ -29,15 +29,11 @@ That the person is talking to an automated service where law requires,
 and as best practice always; a bot that does not respond in time can lose
 message rights. `frameworks/platform-report-steps.md` [S25].
 
-### QB7 What does an advocate register hold?
-Handle, since, what they did, last contact, consent scope, any gift.
-`playbooks/run-an-advocate-programme.md`.
-
 ### QB8 What does the Media Council advertiser permit apply to, according
 to the law-firm note?
 Anyone, citizen, resident or visitor, who publishes promotional content on
-social media, announced July 2025. `playbooks/source-and-brief-ugc-
-creators.md` [S35].
+social media, announced July 2025.
+`compliance/advertiser-and-creator-permits.md`.
 
 ### QB9 What are the four sentences of a holding statement?
 What we know; what we are doing; what affects the reader and the private

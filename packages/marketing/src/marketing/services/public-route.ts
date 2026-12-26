@@ -1,9 +1,10 @@
 // The one public-figures port a host gives its tools, built from the
 // adapters it has. Instagram: the client's own grant through Meta,
 // else the provider when its token is stored, else a refusal that
-// names both ways. TikTok and Facebook: the provider. YouTube:
-// Google. Any other platform is not offered. An adapter that is not
-// given is a way that is not connected.
+// names both ways. TikTok, Facebook, LinkedIn companies, X and
+// Snapchat: the provider. YouTube: Google, else the provider where
+// Google is not connected. Any other platform is not offered. An
+// adapter that is not given is a way that is not connected.
 import type { MarketingPlatform } from "@payroll/contract";
 import {
   marketingPublicFirst, marketingPublicMarkOff, marketingRefuse,
@@ -15,7 +16,7 @@ import {
 export type MarketingPublicRoutes = {
   /** Meta's, serving Instagram through the client's own grant. */
   meta?: MarketingPublicFigures;
-  /** The data provider's, serving TikTok, Facebook and Instagram. */
+  /** The data provider's, serving the social platforms above. */
   provider?: MarketingPublicFigures;
   /** Google's, serving YouTube. */
   google?: MarketingPublicFigures;
@@ -30,8 +31,14 @@ const NEEDS: Partial<Record<MarketingPlatform, string>> = {
   tiktok: `TikTok figures come from the data provider: ${NO_TOKEN}`,
   facebook: `Facebook figures come from the data provider: ${NO_TOKEN}`,
   youtube: "YouTube figures come from Google: store Google's key for "
-    + "YouTube",
+    + `YouTube, or the data provider (${NO_TOKEN})`,
+  linkedin: `LinkedIn figures come from the data provider: ${NO_TOKEN}`,
+  x: `X figures come from the data provider: ${NO_TOKEN}`,
+  snapchat: `Snapchat figures come from the data provider: ${NO_TOKEN}`,
 };
+/** Platforms the provider alone serves. */
+const PROVIDED = new Set(["tiktok", "facebook", "linkedin", "x",
+  "snapchat"]);
 
 /** How Meta's adapter begins a refusal when the client's own grant has
  * lapsed: the route goes on to the provider and says so. */
@@ -63,8 +70,8 @@ MarketingPublicFigures {
   };
   const chain = (p: MarketingPlatform, note: (m: string) => void) => (
     p === "instagram" ? [a.meta ? metaNoting(note) : undefined, a.provider]
-      : p === "youtube" ? [a.google]
-        : p === "tiktok" || p === "facebook" ? [a.provider] : [])
+      : p === "youtube" ? [a.google, a.provider]
+        : PROVIDED.has(p) ? [a.provider] : [])
     .filter((x): x is MarketingPublicFigures => x !== undefined);
   // Where an adapter answered for the platform, its own words stand
   // (they name the secret or the page); Instagram, whose two ways
@@ -101,7 +108,7 @@ const ROW = { what: "the client's own Meta link" };
 function said<T extends object>(r: MarketingAnswer<T, MarketingPublicCode>,
   lapse: string): MarketingAnswer<T, MarketingPublicCode> {
   if (!r.ok) return marketingRefuse(r.code, `${lapse}; ${r.message}`);
-  const row = { ...ROW, why: lapse.slice(0, 300) };
+  const row = { ...ROW, why: lapse };
   const x = r as unknown as { account?: { notRead: object[] };
     notRead?: object[] };
   if (x.account) return { ...r, account: { ...x.account,

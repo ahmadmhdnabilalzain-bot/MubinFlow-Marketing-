@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2625f0a6dd",
+   "hash":"h45b3f7043b",
    "tags":[
    "reads","check","editing","input","sheet","sound","arabic","cutting"
   ],"sections":[
@@ -15,7 +15,7 @@
   ]},
   {"file":
    "arabic-titles.md",
-   "hash":"4fc7aae772",
+   "hash":"h4fc7aae772",
    "tags":[
    "arabic","line","wording","reads","latin","text","check","files"
   ],"sections":[
@@ -32,7 +32,7 @@
   ]},
   {"file":
    "artifacts-look-and-titles.md",
-   "hash":"5e27787bc8",
+   "hash":"h5e27787bc8",
    "tags":[
    "line","colour","height","shot","saturation","arabic","luma","size"
   ],"sections":[
@@ -44,7 +44,7 @@
   ]},
   {"file":
    "artifacts-picture.md",
-   "hash":"20af39db6c",
+   "hash":"h20af39db6c",
    "tags":[
    "edit","frames","source","list","clip","frame","selects","handles"
   ],"sections":[
@@ -57,7 +57,7 @@
   ]},
   {"file":
    "artifacts-sound-and-delivery.md",
-   "hash":"94d6750dec",
+   "hash":"h94d6750dec",
    "tags":[
    "lufs","check","file","sheet","measured","pass","rate","delivery"
   ],"sections":[
@@ -70,7 +70,7 @@
   ]},
   {"file":
    "broll-and-archive.md",
-   "hash":"fc24ddf3c9",
+   "hash":"h4f89f83e2a",
    "tags":[
    "shot","cutaway","footage","reads","archive","words","place","shows"
   ],"sections":[
@@ -84,7 +84,7 @@
   ]},
   {"file":
    "choosing-takes.md",
-   "hash":"3cf8bbd9dc",
+   "hash":"h3cf8bbd9dc",
    "tags":[
    "takes","judgment","line","clipping","reads","words","flaws","inputs"
   ],"sections":[
@@ -99,7 +99,7 @@
   ]},
   {"file":
    "colour-correction.md",
-   "hash":"fe5fcc4d60",
+   "hash":"hfe5fcc4d60",
    "tags":[
    "skin","cent","colour","balance","white","judgment","range","exposure"
   ],"sections":[
@@ -117,7 +117,7 @@
   ]},
   {"file":
    "colour-grading.md",
-   "hash":"2e01154831",
+   "hash":"h2e01154831",
    "tags":[
    "look","grade","brand","colour","skin","frames","numbers","product"
   ],"sections":[
@@ -132,7 +132,7 @@
   ]},
   {"file":
    "colour-scopes-and-transforms.md",
-   "hash":"f65de05af4",
+   "hash":"hf65de05af4",
    "tags":[
    "read","cent","clip","colour","keep","range","brightness","skin"
   ],"sections":[
@@ -148,7 +148,7 @@
   ]},
   {"file":
    "colour-theory.md",
-   "hash":"d190bfd052",
+   "hash":"hd190bfd052",
    "tags":[
    "colour","saturation","judgment","skin","look","contrast","brand",
    "degrees"
@@ -165,7 +165,7 @@
   ]},
   {"file":
    "conform-and-interchange.md",
-   "hash":"01c0f60962",
+   "hash":"h01c0f60962",
    "tags":[
    "rates","frame","clip","convert","frames","names","original",
    "relinking"
@@ -182,7 +182,7 @@
   ]},
   {"file":
    "cut-stages.md",
-   "hash":"949a05338f",
+   "hash":"h949a05338f",
    "tags":[
    "change","shot","lock","every","trim","length","edit","moves"
   ],"sections":[
@@ -197,7 +197,7 @@
   ]},
   {"file":
    "cutting-craft.md",
-   "hash":"15ab9bc1a7",
+   "hash":"h15ab9bc1a7",
    "tags":[
    "frames","shot","reads","sound","inputs","joining","never","answers"
   ],"sections":[
@@ -210,7 +210,7 @@
   ]},
   {"file":
    "daw-control-names.md",
-   "hash":"449a9642ad",
+   "hash":"h449a9642ad",
    "tags":[
    "file","loudness","tools","meter","controls","name","again","audition"
   ],"sections":[
@@ -222,7 +222,7 @@
   ]},
   {"file":
    "diagnosis-picture.md",
-   "hash":"e99236c6fa",
+   "hash":"he99236c6fa",
    "tags":[
    "input","test","export","rate","against","frame","blacks","clip"
   ],"sections":[
@@ -242,7 +242,7 @@
   ]},
   {"file":
    "diagnosis-sound.md",
-   "hash":"7f77ed5ff8",
+   "hash":"h7f77ed5ff8",
    "tags":[
    "input","voice","test","peaks","against","stem","causes","channel"
   ],"sections":[
@@ -263,7 +263,7 @@
   ]},
   {"file":
    "dialogue-cleanup.md",
-   "hash":"e923d8b021",
+   "hash":"he923d8b021",
    "tags":[
    "noise","word","clipping","voice","clicks","defaults","remove","room"
   ],"sections":[
@@ -281,7 +281,7 @@
   ]},
   {"file":
    "edit-bench-steps.md",
-   "hash":"9893b028b5",
+   "hash":"h9893b028b5",
    "tags":[
    "clip","measured","seconds","colour","screen","edit","freeze","join"
   ],"sections":[
@@ -293,7 +293,7 @@
   ]},
   {"file":
    "export-and-delivery.md",
-   "hash":"582dd11d6a",
+   "hash":"h582dd11d6a",
    "tags":[
    "file","rates","frame","destinations","export","platform","never",
    "sizes"
@@ -312,7 +312,7 @@
   ]},
   {"file":
    "export-review.md",
-   "hash":"d42abe8cbc",
+   "hash":"ha7132de72b",
    "tags":[
    "frame","file","reads","check","tool","done","colour","film"
   ],"sections":[
@@ -326,7 +326,7 @@
   ]},
   {"file":
    "feedback-notes.md",
-   "hash":"9a42f49827",
+   "hash":"h9a42f49827",
    "tags":[
    "notes","input","change","observed","shot","sound","range","viewer"
   ],"sections":[
@@ -342,7 +342,7 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"028904ca06",
+   "hash":"h028904ca06",
    "tags":[
    "input","item","check","frames","frame","reads","viewer-or-check",
    "every"
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "inputs.md",
-   "hash":"fca43fbd36",
+   "hash":"hfca43fbd36",
    "tags":[
    "checked","inputs","rate","loudness","report","frame","measured",
    "reads"
@@ -381,23 +381,8 @@
    [191,2,"Choosing"]
   ]},
   {"file":
-   "long-form.md",
-   "hash":"8950d1f415",
-   "tags":[
-   "chapter","topics","density","every","ideas","next","picture","viewer"
-  ],"sections":[
-   [1,1,"Long-form editing"],
-   [9,2,"Exposition and information density"],
-   [25,2,"Chapters and progression"],
-   [38,2,"Transitions between topics"],
-   [47,2,"Consistent sound and picture over a long piece"],
-   [65,2,"Retention through story development"],
-   [79,2,"Failure modes"],
-   [86,2,"Choosing"]
-  ]},
-  {"file":
    "loudness-standards.md",
-   "hash":"dc49afa267",
+   "hash":"hdc49afa267",
    "tags":[
    "lufs","loudness","peak","target","dbtp","judgment","broadcast",
    "destinations"
@@ -415,7 +400,7 @@
   ]},
   {"file":
    "media-management.md",
-   "hash":"18766f14c9",
+   "hash":"h7d720383f2",
    "tags":[
    "file","project","proxying","client","version","originals","date",
    "copy"
@@ -434,7 +419,7 @@
   ]},
   {"file":
    "mixing-and-loudness.md",
-   "hash":"f16db6db82",
+   "hash":"hf16db6db82",
    "tags":[
    "voice","levels","music","speech","ducking","loudness","below",
    "judgment"
@@ -453,7 +438,7 @@
   ]},
   {"file":
    "motion-and-titles.md",
-   "hash":"ff78e191aa",
+   "hash":"hff78e191aa",
    "tags":[
    "words","name","frame","lines","title","cards","text","frames"
   ],"sections":[
@@ -470,7 +455,7 @@
   ]},
   {"file":
    "motion-numbers.md",
-   "hash":"7e944d3fbd",
+   "hash":"h7e944d3fbd",
    "tags":[
    "size","arabic","frame","cubic-bezier","offset","output","times",
    "font"
@@ -487,7 +472,7 @@
   ]},
   {"file":
    "music-direction.md",
-   "hash":"78ae2c23ee",
+   "hash":"h78ae2c23ee",
    "tags":[
    "music","sound","motifs","recording","track","arrangement","build",
    "brand"
@@ -504,7 +489,7 @@
   ]},
   {"file":
    "music-editing.md",
-   "hash":"0f11a2139b",
+   "hash":"h0f11a2139b",
    "tags":[
    "bars","beats","music","join","seconds","lasts","track","frames"
   ],"sections":[
@@ -520,7 +505,7 @@
   ]},
   {"file":
    "music-led-and-synthesised-sound.md",
-   "hash":"57da61e87b",
+   "hash":"h57da61e87b",
    "tags":[
    "sound","loudness","stem","asset","code","piece","designed","levels"
   ],"sections":[
@@ -536,7 +521,7 @@
   ]},
   {"file":
    "pace-review.md",
-   "hash":"bcc4aaf27f",
+   "hash":"hbcc4aaf27f",
    "tags":[
    "reads","quiet","seconds","frames","frame","note","change","check"
   ],"sections":[
@@ -551,7 +536,7 @@
   ]},
   {"file":
    "performance-action.md",
-   "hash":"1a98a86765",
+   "hash":"h1a98a86765",
    "tags":[
    "moves","frames","beats","hand","second","action","body","product"
   ],"sections":[
@@ -566,7 +551,7 @@
   ]},
   {"file":
    "performance-faces.md",
-   "hash":"6c2ba0d6c1",
+   "hash":"h6c2ba0d6c1",
    "tags":[
    "steps","breath","eyes","blink","face","smile","brow","head"
   ],"sections":[
@@ -590,7 +575,7 @@
   ]},
   {"file":
    "performance-failures.md",
-   "hash":"d046cb01c0",
+   "hash":"hd046cb01c0",
    "tags":[
    "checks","frame","frames","shot","faces","names","person","signs"
   ],"sections":[
@@ -603,7 +588,7 @@
   ]},
   {"file":
    "performance-prompts.md",
-   "hash":"999ade3220",
+   "hash":"h999ade3220",
    "tags":[
    "shot","action","words","camera","builder","faces","performance",
    "beats"
@@ -619,7 +604,7 @@
   ]},
   {"file":
    "problem-solving.md",
-   "hash":"0c8167b1d5",
+   "hash":"h0c8167b1d5",
    "tags":[
    "shot","line","beat","cost","cut-away","frame","inputs","never"
   ],"sections":[
@@ -642,7 +627,7 @@
   ]},
   {"file":
    "reframe-and-beat-cuts.md",
-   "hash":"4d7673b9ed",
+   "hash":"h4d7673b9ed",
    "tags":[
    "cropped","beat","subject","reads","frame","order","cutting","file"
   ],"sections":[
@@ -654,24 +639,24 @@
   ]},
   {"file":
    "rhythm-by-format.md",
-   "hash":"e67731677f",
+   "hash":"h7cd7ed2c2d",
    "tags":[
-   "seconds","shot","words","first","time","line","read","hold"
+   "seconds","shot","words","first","time","hold","line","read"
   ],"sections":[
    [1,1,"Rhythm by format"],
    [9,2,"How to measure rhythm"],
    [17,2,"Adverts"],
    [33,2,"Short social video (vertical, 15 to 60 seconds)"],
    [60,2,"Long YouTube video (3 to 20 minutes)"],
-   [76,2,"Corporate and testimonial films (1 to 4 minutes)"],
-   [89,2,"Arabic speech and rhythm"],
-   [103,2,"Failure modes"],
-   [112,2,"Measuring shot length with a script, run here (2026-12-…"],
-   [128,2,"Choosing"]
+   [79,2,"Corporate and testimonial films (1 to 4 minutes)"],
+   [92,2,"Arabic speech and rhythm"],
+   [106,2,"Failure modes"],
+   [115,2,"Measuring shot length with a script, run here (2026-12-…"],
+   [131,2,"Choosing"]
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"b6e8d13367",
+   "hash":"hb6e8d13367",
    "tags":[
    "line","inputs","scoring","first","score","notes","viewer-or-check",
    "anchors"
@@ -696,7 +681,7 @@
   ]},
   {"file":
    "sound-design.md",
-   "hash":"dedc83774d",
+   "hash":"hdedc83774d",
    "tags":[
    "sound","effects","levels","speech","judgment","piece","transitions",
    "read"
@@ -718,7 +703,7 @@
   ]},
   {"file":
    "sound-finishing.md",
-   "hash":"02335bd0dd",
+   "hash":"h02335bd0dd",
    "tags":[
    "dither","voice","stems","file","matching","tone","rate","sound"
   ],"sections":[
@@ -734,7 +719,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"ef15891f85",
+   "hash":"hef15891f85",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "loudness"
@@ -814,7 +799,7 @@
   ]},
   {"file":
    "storytelling.md",
-   "hash":"b3b325d4fe",
+   "hash":"hb3b325d4fe",
    "tags":[
    "line","emotion","keep","sentence","change","pause","story","claim"
   ],"sections":[
@@ -829,7 +814,7 @@
   ]},
   {"file":
    "structure.md",
-   "hash":"f09a2df84d",
+   "hash":"hf09a2df84d",
    "tags":[
    "order","line","claim","judgment","script","selects","sentence",
    "words"
@@ -845,7 +830,7 @@
   ]},
   {"file":
    "sync-and-multicam.md",
-   "hash":"61e9be0a12",
+   "hash":"h61e9be0a12",
    "tags":[
    "frame","offsets","sound","cameras","take","clap","clips","drift"
   ],"sections":[
@@ -860,7 +845,7 @@
   ]},
   {"file":
    "tool-map.md",
-   "hash":"ed6ae61047",
+   "hash":"hed6ae61047",
    "tags":[
    "unverified","color","audio","page","clip","create","export",
    "controls"
@@ -890,7 +875,7 @@
   ]},
   {"file":
    "variants-and-sound-off.md",
-   "hash":"d85cec00b8",
+   "hash":"hd85cec00b8",
    "tags":[
    "variants","reads","hook","caption","never","test","text","times"
   ],"sections":[
@@ -901,7 +886,7 @@
   ]},
   {"file":
    "worked-decisions-2.md",
-   "hash":"f80962dc04",
+   "hash":"hf80962dc04",
    "tags":[
    "clip","inputs","phone","name","junior","line","options","orange"
   ],"sections":[
@@ -915,7 +900,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"7000b1877b",
+   "hash":"h7000b1877b",
    "tags":[
    "words","inputs","senior","transcript","claim","clipping","line",
    "noise"
@@ -932,7 +917,7 @@
  {"dir":"library/h9","files":[
   {"file":
    "image-measures-oiio.md",
-   "hash":"1a83ef97b4",
+   "hash":"h1a83ef97b4",
    "tags":[
    "fail","colour","exit","frames","config","default","diff","ffmpeg"
   ],"sections":[
@@ -944,7 +929,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"2053619501",
+   "hash":"h2053619501",
    "tags":[
    "against","measures","check","image","script","ffmpeg","frames",
    "librosa"
@@ -958,7 +943,7 @@
   ]},
   {"file":
    "playbook-frame-check-by-image.md",
-   "hash":"5e104f2af9",
+   "hash":"h5e104f2af9",
    "tags":[
    "frame","difference","frames","viewer","fail","fits","image",
    "numbered"
@@ -972,7 +957,7 @@
   ]},
   {"file":
    "playbook-sound-check-by-script.md",
-   "hash":"56522eacd5",
+   "hash":"h56522eacd5",
    "tags":[
    "files","peak","every","flag","loudness","silent","true","audio-check"
   ],"sections":[
@@ -985,7 +970,7 @@
   ]},
   {"file":
    "python-audio-measures.md",
-   "hash":"ebbf037c79",
+   "hash":"hebbf037c79",
    "tags":[
    "files","loudness","gave","librosa","pyloudnorm","meter","onsets",
    "tempo"

@@ -117,16 +117,17 @@ describe("the composed public figures port", () => {
         expect(a.message).toMatch(/provider's token/);
       }
     });
-  it("YouTube: Google; with none, a refusal naming it", async () => {
-    const google = scripted(account("youtube", "chan"));
-    const port = marketingPublicRoute({ google: google.port });
-    expect((await asks(port, "youtube", "chan")).ok).toBe(true);
-    const a = await asks(marketingPublicRoute({
-      provider: scripted().port }), "youtube", "chan");
-    expect(a).toMatchObject({ ok: false, code: "not-connected" });
-    expect(a.message).toMatch(/Google/);
-  });
-  it("YouTube is never sent to the provider, even when it is given",
+  it("YouTube: Google first; with no source, a refusal naming it",
+    async () => {
+      const google = scripted(account("youtube", "chan"));
+      const port = marketingPublicRoute({ google: google.port });
+      expect((await asks(port, "youtube", "chan")).ok).toBe(true);
+      const a = await asks(marketingPublicRoute({
+        meta: scripted().port }), "youtube", "chan");
+      expect(a).toMatchObject({ ok: false, code: "not-connected" });
+      expect(a.message).toMatch(/Google/);
+    });
+  it("YouTube: the provider only where Google is not connected (5dq)",
     async () => {
       const google = scripted(account("youtube", "chan"));
       const provider = scripted(account("youtube", "chan"));
@@ -135,8 +136,20 @@ describe("the composed public figures port", () => {
       expect((await asks(port, "youtube", "chan")).ok).toBe(true);
       expect(provider.test.calls.account).toBe(0);
       const none = marketingPublicRoute({ provider: provider.port });
-      expect((await asks(none, "youtube", "chan")).ok).toBe(false);
-      expect(provider.test.calls.account).toBe(0);
+      expect((await asks(none, "youtube", "chan")).ok).toBe(true);
+      expect(provider.test.calls.account).toBe(1);
+    });
+  it("LinkedIn, X and Snapchat: the provider, and it is named",
+    async () => {
+      const provider = scripted(account("x" as never, "dune"));
+      const port = marketingPublicRoute({ provider: provider.port });
+      expect((await asks(port, "x", "dune")).ok).toBe(true);
+      const off = marketingPublicRoute({ google: scripted().port });
+      for (const p of ["linkedin", "x", "snapchat"] as const) {
+        const a = await asks(off, p as never, "dune");
+        expect(a).toMatchObject({ ok: false, code: "not-connected" });
+        expect(a.message).toMatch(/data provider/);
+      }
     });
   it("an adapter that answers for the platform keeps its own words",
     async () => {
@@ -152,8 +165,9 @@ describe("the composed public figures port", () => {
   it("another platform is not offered", async () => {
     const port = marketingPublicRoute({ meta: scripted().port,
       provider: scripted().port, google: scripted().port });
-    expect(await asks(port, "x", "someone")).toMatchObject({
-      ok: false, code: "not-offered" });
+    expect(await asks(port, "pinterest" as never, "someone"))
+      .toMatchObject({
+        ok: false, code: "not-offered" });
   });
   it("posts take the same routes and refusals", async () => {
     const provider = scripted(account("tiktok", "tt1"));
@@ -163,9 +177,7 @@ describe("the composed public figures port", () => {
       .toMatchObject({ ok: true, posts: [] });
     expect(await port.posts("c1", { ...who("instagram", "ig1"), ...q }))
       .toMatchObject({ ok: false, code: "not-connected" });
-    expect(await port.posts("c1", { ...who("youtube", "y1"), ...q }))
-      .toMatchObject({ ok: false, code: "not-connected" });
-    expect(await port.posts("c1", { ...who("x", "x1"), ...q }))
-      .toMatchObject({ ok: false, code: "not-offered" });
+    expect(await port.posts("c1", { ...who("pinterest" as never, "p1"),
+      ...q })).toMatchObject({ ok: false, code: "not-offered" });
   });
 });

@@ -4,14 +4,11 @@ Trigger: a client submits the intake screen (files, links and
 notes). Run within one working day. There is no call to book: every
 reply goes to the client through the account manager's inbox item.
 
-Inputs: `proposal` when one exists; the intake record; the public
+Inputs: the intake record; the public
 footprint of the client (site, profiles, reviews); the service list.
 
 ## Steps
 
-0. When a `proposal` exists, read its scope list, fee and term and
-   check them against what the enquiry asked for. Done when each
-   difference is noted for the account manager.
 1. Check the business first. If its marketing sells or lets property
    (a developer, broker, leasing agent, property manager or
    holiday-home operator), the agency serves it with its permits

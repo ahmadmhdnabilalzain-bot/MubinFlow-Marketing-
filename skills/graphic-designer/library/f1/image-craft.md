@@ -112,8 +112,7 @@ mockup: one hour [judgment].
 
 - Quoting a platform limit from this file: it lives in the tool or
   format file with its date; link, never copy.
-- Icons sized from memory: Android adaptive layers are 108 dp with
-  66 dp safe [S18704]; stickers 512 px [S18703].
+- Icons sized from memory: check the maskable safe circle.
 
 - Icons that pass at 64 px and fail at 24.
 - A mockup shown as the real product.

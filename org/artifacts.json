@@ -2,50 +2,6 @@
   "note": "signOff null: none. consumers all: everyone. approval: org.json.",
   "artifacts": [
     {
-      "id": "proposal-draft",
-      "name": "Proposal draft: scope of work only, no prices or figures",
-      "stage": "onboarding",
-      "inProduct": false,
-      "producer": "managing-director",
-      "consumers": [
-        "client-onboarding",
-        "account-manager"
-      ],
-      "reviewers": [
-        "quality-reviewer"
-      ],
-      "signOff": null
-    },
-    {
-      "id": "proposal",
-      "name": "Costed proposal with pricing and scope of work",
-      "stage": "onboarding",
-      "inProduct": false,
-      "producer": "managing-director",
-      "consumers": [
-        "account-manager",
-        "client-onboarding",
-        "operations-manager"
-      ],
-      "reviewers": [
-        "project-manager",
-        "quality-reviewer"
-      ],
-      "signOff": null
-    },
-    {
-      "id": "security-questionnaire-answers",
-      "name": "Answers to a buyer's security questionnaire",
-      "stage": "onboarding",
-      "inProduct": false,
-      "producer": "operations-manager",
-      "consumers": [
-        "account-manager",
-        "managing-director"
-      ],
-      "signOff": "managing-director"
-    },
-    {
       "id": "client-brief",
       "name": "Structured client brief with baseline",
       "stage": "onboarding",
@@ -68,7 +24,6 @@
         "ppc-specialist",
         "seo-specialist",
         "social-media-manager",
-        "cro-specialist",
         "operations-manager"
       ],
       "signOff": "account-manager"
@@ -87,19 +42,6 @@
       "signOff": "account-manager"
     },
     {
-      "id": "resource-confirmation",
-      "name": "Resources confirmed for a client: people, hours, tools",
-      "stage": "onboarding",
-      "inProduct": false,
-      "producer": "operations-manager",
-      "consumers": [
-        "project-manager",
-        "account-manager",
-        "managing-director"
-      ],
-      "signOff": null
-    },
-    {
       "id": "arabic-brand-sheet",
       "name": "Arabic brand sheet",
       "stage": "strategy",
@@ -110,7 +52,6 @@
         "graphic-designer",
         "social-media-manager",
         "creative-director",
-        "cro-specialist",
         "ppc-specialist",
         "account-manager",
         "film-editor",
@@ -200,32 +141,6 @@
       "signOff": "performance-lead"
     },
     {
-      "id": "assessment-conversion",
-      "name": "Conversion assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "cro-specialist",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "performance-lead"
-    },
-    {
-      "id": "assessment-lifecycle",
-      "name": "Email and lifecycle assessment of a new client",
-      "stage": "onboarding",
-      "inProduct": true,
-      "producer": "cro-specialist",
-      "consumers": [
-        "account-manager",
-        "marketing-strategist"
-      ],
-      "reviewers": [],
-      "signOff": "performance-lead"
-    },
-    {
       "id": "assessment-website",
       "name": "Website assessment of a new client",
       "stage": "onboarding",
@@ -273,21 +188,6 @@
       "approval": null
     },
     {
-      "id": "cost-model",
-      "name": "Cost model: what the package costs to make and sell",
-      "stage": "onboarding",
-      "inProduct": false,
-      "producer": "project-manager",
-      "consumers": [
-        "account-manager",
-        "managing-director"
-      ],
-      "reviewers": [
-        "operations-manager"
-      ],
-      "signOff": "managing-director"
-    },
-    {
       "id": "research-dossier",
       "name": "Market, competitor, audience and keyword research",
       "stage": "strategy",
@@ -332,7 +232,6 @@
         "social-media-manager",
         "seo-specialist",
         "ppc-specialist",
-        "cro-specialist",
         "marketing-analyst",
         "arabic-editor"
       ],
@@ -381,7 +280,6 @@
         "web-developer",
         "ppc-specialist",
         "seo-specialist",
-        "cro-specialist",
         "marketing-strategist",
         "performance-lead",
         "social-media-manager"
@@ -397,7 +295,6 @@
       "consumers": [
         "ppc-specialist",
         "seo-specialist",
-        "cro-specialist",
         "account-manager",
         "marketing-analyst"
       ],
@@ -553,7 +450,6 @@
         "graphic-designer",
         "social-media-manager",
         "ppc-specialist",
-        "cro-specialist",
         "web-developer",
         "seo-specialist",
         "creative-director",
@@ -573,7 +469,6 @@
       "consumers": [
         "social-media-manager",
         "ppc-specialist",
-        "cro-specialist",
         "web-developer"
       ],
       "signOff": "creative-director",
@@ -669,7 +564,6 @@
       "consumers": [
         "social-media-manager",
         "ppc-specialist",
-        "cro-specialist",
         "web-developer"
       ],
       "signOff": "creative-director",
@@ -835,69 +729,15 @@
     },
     {
       "id": "cro-audit",
-      "name": "Conversion audit of a page or funnel",
+      "name": "Contact and buy check of the built site",
       "stage": "execution",
       "inProduct": true,
       "producer": "cro-specialist",
       "consumers": [
         "web-developer",
-        "graphic-designer",
         "copywriter"
       ],
-      "signOff": "performance-lead"
-    },
-    {
-      "id": "experiment-plan",
-      "name": "Test plan: hypothesis, design, sample, decision",
-      "stage": "execution",
-      "inProduct": true,
-      "producer": "cro-specialist",
-      "consumers": [
-        "web-developer",
-        "ppc-specialist",
-        "marketing-analyst",
-        "copywriter",
-        "graphic-designer"
-      ],
-      "signOff": "performance-lead"
-    },
-    {
-      "id": "landing-page-spec",
-      "name": "Landing page requirements",
-      "stage": "execution",
-      "inProduct": true,
-      "producer": "cro-specialist",
-      "consumers": [
-        "web-developer",
-        "copywriter",
-        "graphic-designer",
-        "operations-manager"
-      ],
-      "signOff": "performance-lead",
-      "reviewers": [
-        "arabic-editor",
-        "gulf-reader"
-      ]
-    },
-    {
-      "id": "landing-page-build",
-      "name": "Built landing page with tracking",
-      "stage": "execution",
-      "inProduct": true,
-      "producer": "web-developer",
-      "consumers": [
-        "ppc-specialist",
-        "seo-specialist",
-        "cro-specialist",
-        "marketing-analyst",
-        "performance-lead"
-      ],
-      "reviewers": [
-        "cro-specialist",
-        "seo-specialist",
-        "quality-reviewer"
-      ],
-      "signOff": "operations-manager"
+      "signOff": "creative-director"
     },
     {
       "id": "qa-report",
@@ -914,8 +754,7 @@
         "performance-lead"
       ],
       "reviewers": [
-        "seo-specialist",
-        "cro-specialist"
+        "seo-specialist"
       ],
       "signOff": "operations-manager"
     },
@@ -947,8 +786,7 @@
         "copywriter",
         "graphic-designer",
         "generation-specialist",
-        "web-developer",
-        "cro-specialist"
+        "web-developer"
       ],
       "reviewers": [
         "marketing-strategist"
@@ -1062,8 +900,7 @@
         "copywriter"
       ],
       "reviewers": [
-        "quality-reviewer",
-        "cro-specialist"
+        "quality-reviewer"
       ],
       "signOff": "creative-director"
     },
@@ -1106,14 +943,12 @@
       "inProduct": true,
       "producer": "web-developer",
       "consumers": [
-        "cro-specialist",
         "seo-specialist",
         "quality-reviewer",
         "performance-lead"
       ],
       "reviewers": [
-        "quality-reviewer",
-        "cro-specialist"
+        "quality-reviewer"
       ],
       "signOff": "creative-director"
     },
@@ -1155,19 +990,6 @@
       "signOff": "operations-manager"
     },
     {
-      "id": "lifecycle-map",
-      "name": "Lifecycle flows, segments and lead scoring",
-      "stage": "execution",
-      "inProduct": true,
-      "producer": "cro-specialist",
-      "consumers": [
-        "copywriter",
-        "graphic-designer",
-        "marketing-analyst"
-      ],
-      "signOff": "performance-lead"
-    },
-    {
       "id": "optimisation-plan",
       "name": "Weekly optimisation decisions across channels",
       "stage": "optimisation",
@@ -1176,7 +998,6 @@
       "consumers": [
         "seo-specialist",
         "ppc-specialist",
-        "cro-specialist",
         "account-manager",
         "project-manager",
         "web-developer"
@@ -1221,8 +1042,7 @@
       "consumers": [
         "account-manager",
         "performance-lead",
-        "marketing-strategist",
-        "cro-specialist"
+        "marketing-strategist"
       ],
       "reviewers": [
         "quality-reviewer",
@@ -1276,18 +1096,6 @@
       "signOff": "performance-lead"
     },
     {
-      "id": "lifecycle-report",
-      "name": "Monthly email, CRM and WhatsApp performance report",
-      "stage": "reporting",
-      "inProduct": true,
-      "producer": "cro-specialist",
-      "consumers": [
-        "marketing-analyst",
-        "performance-lead"
-      ],
-      "signOff": "performance-lead"
-    },
-    {
       "id": "client-report",
       "name": "Monthly client report",
       "stage": "reporting",
@@ -1303,21 +1111,6 @@
         "gulf-reader"
       ],
       "signOff": "account-manager"
-    },
-    {
-      "id": "effectiveness-case",
-      "name": "Effectiveness case: challenge, strategy, idea, results",
-      "stage": "reporting",
-      "inProduct": false,
-      "producer": "marketing-analyst",
-      "consumers": [
-        "account-manager",
-        "performance-lead"
-      ],
-      "reviewers": [
-        "quality-reviewer"
-      ],
-      "signOff": "managing-director"
     },
     {
       "id": "client-update",
@@ -1336,17 +1129,6 @@
       "signOff": null
     },
     {
-      "id": "account-plan",
-      "name": "Account health and growth plan",
-      "stage": "reporting",
-      "inProduct": false,
-      "producer": "account-manager",
-      "consumers": [
-        "managing-director"
-      ],
-      "signOff": "managing-director"
-    },
-    {
       "id": "escalation",
       "name": "Escalation note: issue, impact, options, ask",
       "stage": "operations",
@@ -1356,18 +1138,6 @@
         "managing-director"
       ],
       "signOff": null
-    },
-    {
-      "id": "ops-review",
-      "name": "Operations review: flow, bottlenecks, workload",
-      "stage": "operations",
-      "inProduct": false,
-      "producer": "operations-manager",
-      "consumers": [
-        "managing-director",
-        "project-manager"
-      ],
-      "signOff": "managing-director"
     },
     {
       "id": "usage-report",
@@ -1395,51 +1165,6 @@
         "all"
       ],
       "signOff": "managing-director"
-    },
-    {
-      "id": "agency-scorecard",
-      "name": "Monthly agency review: accounts, margin, quality",
-      "stage": "operations",
-      "inProduct": false,
-      "producer": "managing-director",
-      "consumers": [
-        "operations-manager",
-        "account-manager",
-        "creative-director",
-        "performance-lead"
-      ],
-      "signOff": null
-    },
-    {
-      "id": "service-plan",
-      "name": "Plan for one standalone service: scope, rounds, price, dates",
-      "stage": "planning",
-      "inProduct": true,
-      "producer": "project-manager",
-      "consumers": [
-        "account-manager",
-        "operations-manager",
-        "logo-designer"
-      ],
-      "signOff": "account-manager",
-      "reviewers": [
-        "operations-manager"
-      ]
-    },
-    {
-      "id": "service-update",
-      "name": "Update on one standalone service",
-      "stage": "reporting",
-      "inProduct": true,
-      "producer": "project-manager",
-      "consumers": [
-        "account-manager"
-      ],
-      "reviewers": [
-        "quality-reviewer",
-        "arabic-editor"
-      ],
-      "signOff": "account-manager"
     },
     {
       "id": "logo-brief",

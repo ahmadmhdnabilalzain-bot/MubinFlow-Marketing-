@@ -22,7 +22,7 @@ passes or fails on evidence; record the evidence in the file.
       smallest effect seen, area-weeks or n), a leakage line and a
       stop rule; a survey claim carries who, how many, how chosen,
       the margin and the bias. See "Sums before the test"
-      ([effectiveness case](../playbooks/effectiveness-case.md)).
+      ([sums](../../measurement/test-sums-and-claims.md)).
 
 ## research-dossier
 - [ ] Diagnosis states one to three obstacles, each citing evidence.

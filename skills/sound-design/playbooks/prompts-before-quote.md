@@ -4,7 +4,7 @@ Read first for a new social-media client's reels, once the order is paid
 and its intake complete. We send no quote; the file keeps its old name so
 links hold.
 
-**Trigger:** the `content-calendar` (16 or 30 pieces, by package) and the
+**Trigger:** the `content-calendar` (12 or 24 pieces, by package) and the
 `production-plan` of each film piece are signed. You write the final prompt of
 every
 voice line and music bed of a kind of piece (all the generated-footage

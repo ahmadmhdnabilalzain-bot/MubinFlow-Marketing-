@@ -161,6 +161,24 @@ describe("the full logo kit", () => {
   });
 });
 
+describe("profile pictures", () => {
+  it("writes each one square and round, and no cover banner", () => {
+    const social = kit.files.map((f) => f.path)
+      .filter((p) => p.startsWith("social/"));
+    expect(social).toHaveLength(AVATARS.length * 4);
+    for (const a of AVATARS) for (const s of ["light", "dark"]) {
+      const name = `social/sidra-${a.platform}-${a.px}-${s}`;
+      const square = decodePng(get(`${name}.png`).bytes);
+      const round = decodePng(get(`${name}-round.png`).bytes);
+      expect(square.data[3]).toBe(255);
+      expect(round.data[3]).toBe(0);
+      const mid = (a.px * a.px / 2 + a.px / 2) * 4;
+      expect([...round.data.subarray(mid, mid + 4)])
+        .toEqual([...square.data.subarray(mid, mid + 4)]);
+    }
+  });
+});
+
 describe("PDF/X-4", () => {
   const prof = { id: "p", name: "Test CMYK", file: "x.icc", inkLimit: 300 };
   it("marks X-4 and names the output intent in its definition", () => {

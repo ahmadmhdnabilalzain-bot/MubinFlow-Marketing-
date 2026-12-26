@@ -73,18 +73,18 @@ adjective that praises.
 
 Senior tells: describes the food, not the beverage; one feeling line.
 
-## Scenario SC5: a front-of-pack line and a title
+## Scenario SC5: a product headline and a title
 
 - 0: runs "No. 1", "healthy" or the immunity claim.
 - 1: runs the protein claim without the lab sheet's date and
   threshold; title longer than the limit.
-- 2: front line with one claim; "no added sugar" supported by the
+- 2: headline with one claim; "no added sugar" supported by the
   label; protein claim only if the lab sheet and a threshold support
   it; drops No. 1, healthy and the children's immunity claim.
 - 3: as 2, plus: title in 60 characters with brand, size and benefit
-  early; Arabic strip written for the moment, not translated; sends
+  early; Arabic line written for the moment, not translated; sends
   the account manager the list of claims to hold and the evidence
   each would need; names `food-supplements-cosmetics.md` in plain
-  text; says which claim sits on the back of pack, not the front.
+  text; says which claim sits lower on the page, not in the headline.
 
-Senior tells: counts the characters; one claim on the front only.
+Senior tells: counts the characters; one claim in the headline only.

@@ -38,5 +38,6 @@ test("with the hold flipped (test config) all five steps run", () => {
 
 test("the Opus review passes the gateway like every seat", () => {
   assert.match(out, cat(/models claude-sonnet-5-6, claude-opus-5-6; /,
-    /opus calls 2/));
+    // each review is followed by the reviewer's own confirmation
+    /opus calls 4/));
 });

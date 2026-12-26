@@ -77,8 +77,7 @@ announces them, so no film carries a date that is not confirmed (say
     "daytime street full of diners" is a model default to ban.
   - Greeting: "Ramadan Kareem" in Arabic by the renderer, not the model.
   - Timing: plan content for the start of the month and the last ten
-    nights; ad time follows viewing, which shifts to late evening
-    (`uae-media-buying`).
+    nights; ad time follows viewing, which shifts to late evening.
 - **Eid al-Fitr, Eid al-Adha.** Joy, gifting, new clothes, family
   visits. "Eid Mubarak" laid by the renderer. Date confirmed before any
   date is shown. The break can be longer than the official days.

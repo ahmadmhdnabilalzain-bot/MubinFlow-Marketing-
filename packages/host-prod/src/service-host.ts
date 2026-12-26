@@ -37,7 +37,12 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       if (!open.ok) return open;
       // no scope stored: a run placed now could only fail
       const stuck = await walkBlocked(h, r.client, r.period);
-      if (stuck) return { ok: false, message: stuck };
+      if (stuck) {
+        // an unpaid client's intake talk does not wait for a plan
+        await orchestrator(r.owner, r.maxRuns, r.parallel)
+          .talkTurns(r.client);
+        return { ok: false, message: stuck };
+      }
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
       const o = orchestrator(r.owner, r.maxRuns, r.parallel);

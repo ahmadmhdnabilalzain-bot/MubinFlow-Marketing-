@@ -24,7 +24,7 @@ One approver signs it. Fields:
 - Colours the client owns or must avoid; reasons.
 - Existing mark and files: where they are, their condition.
 - Usage list: each use with size and ground (card, sign, vehicle,
-  stamp, app icon, favicon, social avatar, invoice head).
+  stamp, home-screen icon, favicon, social avatar, letterhead).
 - Constraints: sector words, a licence line the mark must carry,
   languages.
 - Arabic section: the attested-usage record for the Arabic name and
@@ -56,7 +56,7 @@ recommended first. Each route:
   attached. (Icon sizes for a build, 192 and 512, are the file
   matrix's business, not this document's.)
 - The weakest point, stated plainly.
-- Two or three mock-ups (card, sign, app icon, avatar).
+- Two or three mock-ups (card, sign, home-screen icon, avatar).
 
 Then: the recommendation with its reason; the checks run; the
 attested-usage sheet; the single choice asked of the client; open
@@ -89,7 +89,7 @@ shown; two revision rounds (`LEDGER.md` 4hm, 4qr).
   usage list and the Arabic section then go missing and show up as a
   revision.
 - A usage list with sizes and grounds: required for any job; the small
-  form is built from its smallest row. Platform rows (favicon, app
+  form is built from its smallest row. Platform rows (favicon, home-screen
   icon) quote the vendor pages of the day [S15200][S15206].
 - Arabic section: required for any Arabic name; the attested-usage
   sheet is attached.

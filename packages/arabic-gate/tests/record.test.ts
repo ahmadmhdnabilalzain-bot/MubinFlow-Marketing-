@@ -87,3 +87,13 @@ describe("a record passes only for its own text", () => {
       ar: l.ar })))).not.toBe(h);
   });
 });
+
+describe("a record filed before reviews carried words", () => {
+  it("still reads and passes", async () => {
+    const r = copy(await good());
+    for (const v of r.rounds[0]!.reviews) delete v.words;
+    const json = JSON.parse(marketingArabicRecordJson(r));
+    expect(JSON.stringify(json)).not.toContain("\"words\"");
+    expect(marketingArabicRecordProblems(json, LINES)).toEqual([]);
+  });
+});

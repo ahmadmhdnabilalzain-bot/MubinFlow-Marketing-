@@ -7,6 +7,7 @@ import { standInBar } from "./sector-bar-standin.mjs";
 import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
+import { had, ruled } from './had-testkit.mjs';
 
 /** The words a task says the prompt must hold, as a writer that does as
  * told appends them to what it wrote. */
@@ -26,6 +27,9 @@ export function stepOf(system) {
     return "review";
   }
   if (/Apply every adjustment/.test(system)) return "adjust";
+  if (/Confirm or not/.test(system)) return "confirm";
+  if (/Rule on this talk/.test(system)) return "rule";
+  if (/you have this ruling/.test(system)) return "have";
   return "draft";
 }
 
@@ -37,6 +41,9 @@ const passed = (t) => JSON.stringify({ adjustments: [], checked:
 const saidIn = (t) => [JSON.parse(t.trim()).message.content].flat()
   .map((c) => c.text ?? c).join("");
 
+const CONFIRMED = JSON.stringify({ settled: true,
+  words: "Taken: I accept what was done." });
+
 const ANSWER = {
   rules: (t) => ruleAnswer(saidIn(t)),
   draft: (t) => `DRAFT v1 for: ${t.slice(-60).replace(/\s+/g, " ")}`,
@@ -46,6 +53,9 @@ const ANSWER = {
     + "opening line", where: "line 1", rule: "quality-bar" }, { what:
     "name the brand once", where: "line 2", rule: "quality-bar" }],
   checked: [] })),
+  confirm: () => CONFIRMED,
+  rule: () => ruled("Keep the adjusted line."),
+  have: () => had('I have the ruling.'),
   adjust: () => JSON.stringify({ outcomes: [{ index: 0, status:
     "applied" }, { index: 1, status: "refused", reason: "the brand is "
     + "already named in the brief (quality-bar)" }],

@@ -23,7 +23,7 @@ import type { Entry } from "./helpers";
 const F: MarketingNextFacts = { major: false, conditions: [],
   client: "walk-client", period: "2026-12-01-31d", today: "2026-12-20",
     level: 1,
-  scope: MarketingServiceId.options.filter((x) => x !== "agency-only") };
+  scope: MarketingServiceId.options };
 const marketingNextSteps = (have: readonly MarketingHaveDoc[],
   f: MarketingNextFacts) => {
   const r = rawNext(have, f);
@@ -52,10 +52,6 @@ describe("next step of a document", () => {
       && marketingLifecycleRow(x.id)?.releasedBy === "show")!;
     expect(next(doc(e))).toEqual([
       { kind: "show", artifact: e.id, version: 1, by: e.producer }]);
-  });
-  it("a document outside the product has no steps", () => {
-    const e = entries.find((x) => !x.inProduct)!;
-    expect(next(doc(e))).toEqual([]);
   });
   it("in review: each reviewer who has not reviewed, then the signer", () => {
     const e = reviewed();

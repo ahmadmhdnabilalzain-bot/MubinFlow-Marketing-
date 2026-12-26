@@ -56,7 +56,8 @@ test('the expected cost of a call is at the 5.6 list prices', () => {
 });
 
 test('a review the provider served by a newer release still counts', () => {
-  const file = (m) => () => `Model: ${m}\nCost: USD 0.4\n`;
+  const file = (m) => () => `Model: ${m}\nCost: USD 0.4\n`
+    + 'Talk: none nothing-refused\n';
   const rec = { artifact: 'website-concept', role: 'creative-director',
     kind: 'sign-off', reviewFile: 'r.md' };
   for (const m of ['claude-opus-5-6', 'claude-opus-5-5',

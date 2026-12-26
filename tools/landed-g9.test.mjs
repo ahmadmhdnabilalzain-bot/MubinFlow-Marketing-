@@ -16,7 +16,7 @@ const flat = (s) => s.replace(/\s+/g, " ");
 const FRAMEWORKS = [
   "brand-architecture", "brand-platform", "brand-tracking",
   "distinctive-assets", "voice-strategy", "claims-and-cause",
-  "new-offer-stage-gate", "brand-valuation", "sampling",
+  "sampling",
   "questionnaire-design", "interview-method", "price-research",
   "mmm-scoping", "customer-value-segments", "strategy-tools",
   "category-design", "budgeting-method", "okrs",

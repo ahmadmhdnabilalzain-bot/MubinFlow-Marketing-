@@ -161,4 +161,4 @@ third. Check the first, middle and last frame of each shot.
 - A subject that moves across the frame: a tracked crop box from
   the job sheet; not one fixed crop for the whole film.
 - A clip not yet made: generate 9:16 natively; not a reframe
-  afterwards (shoots are not a service we sell).
+  afterwards.

@@ -10,7 +10,7 @@ import {
   applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
   fromFils, handleCallback,
   invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
-  scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
+  scriptedProof, showAed, storeBook, storeListMissing, storeStudyFee,
   storeTiers, studyProgress, supplierOf, uaeDay,
   type PayEvent, type Supplier,
 } from "@payroll/marketing-signup";
@@ -41,15 +41,16 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     "signup", "texts"));
   const prices = loadPriceTable(o.pricesFile ?? process.env[
     "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "org", "prices.json"));
+  const holds = checkoutHolds(h.ports.store, h);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
-    briefConfirmed: storeBriefConfirmed(h.ports.store),
+    listMissing: storeListMissing(h.ports.store),
     planned: async (c) => {
       const l = await h.ports.store.list(c, "period-budget");
       return l.ok ? l.records.map((r) => r.record).sort((a, b) =>
         b.enteredAt.localeCompare(a.enteredAt))[0]?.period : undefined;
     },
-    ...checkoutHolds(h.ports.store, h),
+    ...holds,
     paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
     onPaid: (order) => onPaid(order),
     tiers: storeTiers(h.ports.store, now) });
@@ -62,7 +63,8 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       kind: "website-order-start", key: `order:${order.id}`,
       payload: { order: order.id } });
   };
-  const paidWorld = { book, pay: chosen.port, supplier, now, onPaid };
+  const paidWorld = { book, pay: chosen.port, supplier, now, onPaid,
+    owed: flow.owed, onHeld: holds.onHeld };
   const callback = (body: string, sig: string) =>
     handleCallback(paidWorld, body, sig);
   h.useCallback(callback);
@@ -72,6 +74,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     /** For the runner's pass: the provider's paid pages, one of them
      * taken as its call-back would be, and a hand-over not yet done. */
     paidSince: chosen.port.paidSince,
+    onHeld: paidWorld.onHeld,
     applyPaid: (e: PayEvent) => applyPayEvent(paidWorld, e),
     finishPaid: (client: string, id: string) =>
       finishPaid(paidWorld, client, id),

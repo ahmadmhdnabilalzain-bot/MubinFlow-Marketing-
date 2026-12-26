@@ -3,6 +3,7 @@
 import { loopConfig } from "./gen-loop-config.mjs";
 import { standInReading } from './prompt-write.mjs';
 import { stepOf, withFixed } from "./gen-loop-fake.mjs";
+import { had, ruled } from './had-testkit.mjs';
 
 export const SEG = [{ id: "logo-bans", files: ["org/gen-loop.json"] },
   { id: "logo-review-bar", files: ["org/pre-make.json"] }];
@@ -12,7 +13,9 @@ export const job = (over = {}) => ({ id: "job-1", kind: "text",
 
 /** The loop's config with the hold set as the test needs. */
 export const config = (held, over = {}) => ({ ...loopConfig(),
-  stubPool: loopConfig().testStubPool, reviewHold: { held }, ...over });
+  stubPool: loopConfig().testStubPool, reviewHold: { held },
+  // a test's fake run outlives nothing (no shipped config says so)
+  unfiled: true, ...over });
 
 /** A review call that judges a made thing, not a written sheet. */
 export const isJudge = (c) => String(c.task).includes(
@@ -38,6 +41,18 @@ export function fakeModel(over = {}, log = []) {
       ({ segment: s.id, reason: "read" })) }),
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }),
+    confirm: () => JSON.stringify({ settled: true, words: "Taken." }),
+    rule: () => ruled("Keep draft v2."),
+    have: () => had('I have the ruling.'),
+    ack: () => had('I have the ruling.'),
+    // a talk's one step: a ruling asked there does not let it stand;
+    // asked to confirm, the seat says yes in that form
+    talk: (c) => {
+      const task = String(c.task);
+      if (task.includes('"stands"')) return ruled('It is not used.', false);
+      return task.includes('"settled"')
+        ? '{"settled":true,"words":"Taken."}' : had('I have the ruling.');
+    },
     ...over };
   return async (c) => {
     log.push(c);
@@ -52,6 +67,12 @@ export const fakeRender = (log = []) => async (c) => {
   return { content: `render of ${c.plan}`, note: `${c.stage} render` };
 };
 
+/** The builder's word that it can build from what it was given, or null
+ * where the call is another. */
+export const receipt = (r) => (r.task?.includes(
+  'You are about to build from') ? { costUsd: 0, model: r.model,
+  text: '{"settled":true,"words":"received: I build it"}' } : null);
+
 /** An ask stub for a site that used to call once: the draft step goes
  * to `draftAsk`, the review answers "nothing to adjust" with a reason
  * per segment, so the loop's final is the draft. */
@@ -61,6 +82,8 @@ export function stepAsk(draftAsk, service = "website") {
   return async (r) => {
     // a maker prompt's second reading: the draft stands
     if (r.draft !== undefined && r.maker) return standInReading(r);
+    const got = receipt(r);
+    if (got) return got;
     const step = stepOf(r.system);
     if (step === "draft") {
       const d = await draftAsk(r);

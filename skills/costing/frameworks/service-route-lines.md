@@ -1,6 +1,6 @@
 # Service route lines
 
-Use when an inquiry for a standalone service is costed (LEDGER 4dw,
+Use when an inquiry for one service is costed (LEDGER 4dw,
 4qr). One block per route. Units, prices and dates come from the
 [rate card](rate-card.md); this file only says which lines a route has.
 The price is the owner's fixed price, never worked from
@@ -34,16 +34,6 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   host, gateway and shop are the client's own, never a line.
 - Rounds: two included on the delivered pages, never a line.
 
-## Company profile and business kit
-- Claude runs: Brand Identity Designer (profile, kit), Copywriter and
-  Arabic Language Editor and Gulf Arabic Reader for Arabic, Graphic
-  Designer, Quality Reviewer; scaled by page count and kit items.
-- Generation: one still per page that needs a picture, per language
-  edition only where the picture changes.
-- Print files by the agency's own tools; printing and paper are a
-  line kept apart ([apart](pass-through-lines.md)).
-- Rounds: two included on pages and items, never a line.
-
 ## Scheduling (posting a client's content, LEDGER 4gq)
 - Access: one connected account per platform, posting rights only;
   priced at the scheduling API's per-account month rate
@@ -60,8 +50,8 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   (LEDGER 4ul). The sheet shows the cost and flags a dear one. A dear
   sheet says why: the account band, the account count, the number of
   pieces.
-- Worked month: [scheduling, 16 pieces](
-  ../examples/scheduling-four-times-a-week.md).
+- Worked month: [scheduling, 12 pieces](
+  ../examples/scheduling-three-times-a-week.md).
 
 ## Campaigns (LEDGER 4gr)
 - Lines: the model and API costs of the profile audit, the build, the
@@ -75,7 +65,7 @@ A fourth route line, a cost shown to the client, or a
 revision line or allowance for the included rounds.
 
 ## Choosing
-- Website, logo, profile and kit: one block per route; the included
+- Website and logo: one block per route; the included
   rounds are never a line. Does not fit: a monthly social package
   ([estimate a package](../playbooks/estimate-a-package.md)).
 - Provider fees (domain, host, gateway, shop): never a line.

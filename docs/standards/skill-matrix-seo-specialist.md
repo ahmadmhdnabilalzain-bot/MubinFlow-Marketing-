@@ -39,7 +39,7 @@ engine, connector, site-audit and site-look tests were run on
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
+Built: 2 rows. Partly built: 13. Not built: 8. Rows: 23.
 
 ## Rows
 
@@ -447,7 +447,7 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 - Pass line: every page passes or fails on a named test; the pilot size and
   stop line are stated.
 - Taught in: `frameworks/programmatic-seo-guardrails.md`,
-  `playbooks/store-seo.md`, `marketplace-and-feed-seo.md`,
+  `playbooks/store-seo.md`, `product-feed-seo.md`,
   `frameworks/duplicates-facets.md`.
 - State: not built
 - Backed by: skills/seo-specialist/frameworks/programmatic-seo-guardrails.md
@@ -485,16 +485,3 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 - Backed by: skills/seo-specialist/playbooks/first-90-days.md
 - Gap: knowledge only; no fixture client and no answer key. Size S.
 
-### S24. Digital PR and data studies
-
-- Mastery: plans a data study from the client's own data and pitches it,
-  with every send prepared for the client's release; it sends nothing.
-- Proof task: plan a study from a fixture dataset and write the pitch list.
-- Measured by: the answer key against the playbook's gates.
-- Pass line: the finding is in the first two lines; the data is aggregated;
-  no contact is made by the agent.
-- Taught in: `playbooks/digital-pr-data-studies.md`,
-  `playbooks/link-building.md`.
-- State: not built
-- Backed by: skills/seo-specialist/playbooks/digital-pr-data-studies.md
-- Gap: knowledge only; no dataset and no media list. Size M.

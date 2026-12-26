@@ -40,6 +40,7 @@ for (const [service, role, seat, task] of CALLS) {
     + `${k.prefix.length} chars`);
   const answer = await withUsage({ job: "INT-w-reach-pool",
     step: `${service}-${seat}`, role, service }, () => claudeAsk({
+      work: 'live-proof', 
     model: MODEL, system: `You are the ${role}. Answer plainly.`, task }));
   console.log(`  answer: ${String(answer.text ?? answer).replace(/\s+/g,
     " ")}`);

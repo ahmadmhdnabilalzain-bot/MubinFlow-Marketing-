@@ -18,7 +18,8 @@ test("the five steps run in order and the record is whole", async () => {
   const calls = [];
   const a = await generate(job(), { config: config(false),
     model: fakeModel({}, calls) });
-  assert.deepEqual(calls.map((c) => c.step), ["draft", "review", "adjust"]);
+  assert.deepEqual(calls.map((c) => c.step), ["draft", "review", "adjust",
+    "confirm"]);
   assert.equal(a.content, "draft v2");
   assert.equal(a.record.status, "final");
   assert.equal(a.record.finalHash, sha("draft v2"));

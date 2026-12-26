@@ -73,15 +73,6 @@ readable (S12).
 - Print: full-bleed back needs bleed; reversed text at 7.5 pt or above.
 - Seen: V1 two-tone minimalism.
 
-### A5 Digital companion
-- Layout: print card plus a QR to a live profile page.
-- Type and colour: quiet front; the QR on the back.
-- Stock and finish: matt; no gloss on the code.
-- Says: up to date. Not for: a client with no profile page.
-- Arabic: prompt in both languages.
-- Print: dynamic QR if the target may change.
-- Seen: V4 QR and digital cards; V2 phygital card.
-
 ## Home and field services
 
 ### M1 Emergency line first
@@ -132,15 +123,6 @@ readable (S12).
 - Arabic: white layer under Arabic; test legibility.
 - Print: white plate and cut line apart.
 - Seen: V1 transparent cards.
-
-### K2 NFC plus print
-- Layout: plain card with an embedded chip; a mark marks the spot.
-- Type and colour: minimal; one colour.
-- Stock and finish: chip stock by a specialist.
-- Says: connected. Not for: a client who cannot host the target page.
-- Arabic: the page behind the chip must carry Arabic too.
-- Print: ask a specialist; print only after a chip test.
-- Seen: V4 NFC cards; V2 phygital card.
 
 ### K3 Mono and one colour
 - Layout: black and white card with a single bright dot.
@@ -205,7 +187,6 @@ readable (S12).
   survives.
 - A sector's licence lines: only as the client shows them.
 - A card that must be kept: one finish placed where the hand lands.
-- Near alternative: a digital card with a QR; it costs the keepsake.
 
 ## Traps
 

@@ -46,7 +46,18 @@ export function stampLines(sheet) {
   const lic = sheet.licence?.number;
   return { en: sheet.stampWording?.en ?? sheet.tradeName.en,
     ar: sheet.stampWording?.ar ?? sheet.tradeName.ar ?? sheet.tradeName.en,
-    no: lic?.value ?? '' };
+    no: lic?.value ?? '',
+    by: sheet.licence?.authority?.en ?? '' };
+}
+
+/** A long line as two, cut at the space nearest its middle. */
+function halves(text) {
+  if (!text) return [];
+  const cuts = [...text.matchAll(/ /g)].map((m) => m.index);
+  if (text.length <= 22 || !cuts.length) return [text];
+  const at = cuts.reduce((best, i) => Math.abs(i - text.length / 2)
+    < Math.abs(best - text.length / 2) ? i : best);
+  return [text.slice(0, at), text.slice(at + 1)];
 }
 
 export function stampSvg(sheet, shape, colour) {
@@ -57,15 +68,21 @@ export function stampSvg(sheet, shape, colour) {
   const two = sheet.languages.length > 1;
   const name = (lang, y, w, h) => sheet.languages.includes(lang)
     ? [lineD(l[lang], lang === 'ar', S / 2, y, w, h)] : [];
+  // with the authority under the number, the lines above sit higher
+  const up = (without, withIt) => (l.by ? withIt : without);
   const parts = round ? [ring(150, 150, 144, LINES.round.outer),
     ring(150, 150, 114, LINES.round.inner),
-    ...name('en', two ? 105 : 130, 170, two ? 34 : 44),
-    ...name('ar', two ? 150 : 130, 150, 44),
-    lineD(`No. ${l.no}`, false, 150, 200, 110, 22)]
+    ...name('en', two ? up(105, 90) : up(130, 115), up(170, 146),
+      two ? 34 : 44),
+    ...name('ar', two ? up(150, 130) : up(130, 115), 150, up(44, 36)),
+    lineD(`No. ${l.no}`, false, 150, up(200, 172), 110, up(22, 20)),
+    ...halves(l.by).map((s, i) =>
+      lineD(s, false, 150, 202 + 22 * i, 150, 16))]
     : [frame(6, 6, 388, 208, LINES.rect.frame),
-      ...name('en', two ? 58 : 87, 330, two ? 36 : 48),
-      ...name('ar', two ? 116 : 87, 300, two ? 44 : 56),
-      lineD(`No. ${l.no}`, false, 200, 178, 200, 26)];
+      ...name('en', two ? up(58, 50) : up(87, 72), 330, two ? 36 : 48),
+      ...name('ar', two ? up(116, 100) : up(87, 72), 300, two ? 44 : 56),
+      lineD(`No. ${l.no}`, false, 200, up(178, 146), 200, up(26, 22)),
+      ...l.by ? [lineD(l.by, false, 200, 182, 340, 18)] : []];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${H}" `
     + `width="${S}" height="${H}"><title>${l.en}</title><path `
     + `fill="${ink}" fill-rule="evenodd" d="${parts.join('')}"/></svg>\n`;

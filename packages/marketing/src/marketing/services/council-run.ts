@@ -18,7 +18,7 @@ import {
   type MarketingCouncilDraft,
   type MarketingCouncilInput, type MarketingCouncilNote,
   type MarketingCouncilPick, type MarketingCouncilRefill,
-  type MarketingCouncilReview,
+  type MarketingCouncilReview, type MarketingCouncilTalk,
 } from "@payroll/contract";
 import { benchPrompt, benchResult, BENCH_SYSTEM, councilItems,
   readVerdict, referenceItems } from "./council-bench";
@@ -33,6 +33,7 @@ import { councilPreflight } from "./council-preflight";
 import { hasArabic } from "./council-arabic";
 import { assignScreens, assignStatements } from "./council-assign";
 import { slotProblems, tally } from "./council-gates";
+import { marketingCouncilConfirm } from "./talks-c";
 import { refilled } from "./council-refill";
 import { fillFacts } from "./council-facts";
 import {
@@ -46,7 +47,6 @@ import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
   MarketingCouncilOptions,
 } from "./council-types";
-import { marketingToldCut } from "./told-cut";
 
 type Work = { notes: MarketingCouncilNote[];
   distinct?: MarketingCouncilDistinct;
@@ -54,7 +54,7 @@ type Work = { notes: MarketingCouncilNote[];
   refills: MarketingCouncilRefill[];
   dropped: { id: string; drafter: string; why: string }[];
   reviews: MarketingCouncilReview[]; picks: MarketingCouncilPick[];
-  bench?: MarketingCouncilBench };
+  bench?: MarketingCouncilBench; talks?: MarketingCouncilTalk[] };
 
 class Refused extends Error {}
 
@@ -145,7 +145,7 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
       const why = slotProblems(c, i, kept, dealt.get(member.id)?.[n],
         rooms.get(member.id)?.[n] ?? []);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
-        why: marketingToldCut(why.join("; "), 600) });
+        why: why.join("; ") });
       else w.drafts.push({ ...c, id, drafter: member.id });
     });
   }
@@ -192,7 +192,7 @@ async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
     const said = got[0]?.value;
     if (!said) stop("the judge of distinctness gave no verdict");
     const scope = said.scope?.map((x) => ({ pick: ids[x.n - 1] as string,
-      holds: x.holds, why: marketingToldCut(x.why, 300) || "none" }));
+      holds: x.holds, why: x.why || "none" }));
     rounds.push({ picks: ids, why: said.why || "none",
       pairs: said.pairs.map(([a, b]) => [ids[a] as string,
         ids[b] as string]),
@@ -265,11 +265,11 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
   why?: string, ownerJudged = false) {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
-  const { refills, ...rest } = w;
+  const { refills, talks = [], ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
-    ...(why === undefined ? {} : { refusedWhy: marketingToldCut(why, 600) }),
-    seats, ...rest, ...(ownerJudged ? { ownerJudged } : {}),
+    ...(why === undefined ? {} : { refusedWhy: why }),
+    seats, ...rest, talks, ...(ownerJudged ? { ownerJudged } : {}),
     ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
     ...(r.slips === 0 ? {} : { failureBudget: { limit:
@@ -302,6 +302,14 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     await draft(r, input, kept, w);
     await review(r, input, kept, w, options);
     if (options.ownerJudged !== true) await judge(r, input, w);
+    w.talks = await marketingCouncilConfirm(r, input.job, w,
+      options.judge, options.director);
+    const open = w.talks.filter((t) => t.state !== "confirmed");
+    if (open.length > 0) {
+      stop(`not confirmed by ${open.map((t) => t.seat).join(", ")}: the `
+        + "talk on the ruling did not end");
+    }
+    quorum(r, "the confirmation");
     return record(r, input, w, undefined, options.ownerJudged === true);
   } catch (e) {
     if (e instanceof Refused || e instanceof Hold) {

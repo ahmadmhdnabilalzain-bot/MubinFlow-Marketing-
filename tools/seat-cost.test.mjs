@@ -76,7 +76,8 @@ test('4ui: a judge call far over any old cap is still made', async () => {
   const { withUsage } = await import('./lib/usage.mjs');
   await withUsage({ job: 'INT-seat-cost', step: 'judge-x',
     role: 'managing-director' }, () => claudeAsk({
-    model: 'claude-sonnet-5-6', task: 'x'.repeat(1_000_000) }));
+    model: 'claude-sonnet-5-6', task: 'x'.repeat(1_000_000),
+    work: 'draft' }));
   assert.equal(fs.existsSync(log), true, 'the model was not called');
   assert.ok(dir);
 });
@@ -190,7 +191,7 @@ test('4ui: a run budget does not refuse a Claude call', async () => {
 
 test('4tz: a warm call of the real door stays under USD 0.25', () => {
   for (const svc of ['website', 'logo-and-identity', 'social-content',
-    'seo-geo', 'social-campaigns', 'ugc-photo-video']) {
+    'seo-geo', 'social-campaigns', 'pictures-and-video']) {
     const k = assembleRaw('account-manager', undefined, { service: svc });
     const sys = `Answer.\n${k.prefix}`;
     const warm = estimateSeatUsd('sonnet', sys, 'Where is my zip?', 0,

@@ -460,7 +460,7 @@ The owner's words are in
   grade. How close that gets is to be established from sources,
   never promised.
 - **What follows.** Scout SE
-  (`docs/briefs/s4-scout-se-cinematic.md`) brings back the
+  (its brief is in git history) brings back the
   rankings cross-checked, how the best made films were built,
   what a studio trailer has that they lack, what may not be
   made, and a costed pipeline. The plan gains a film unit in

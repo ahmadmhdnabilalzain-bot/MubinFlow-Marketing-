@@ -3,7 +3,11 @@
 // a new fact about the business, what was asked, and where the app
 // itself was at fault. Code then keeps only what it may keep: the
 // comment is data, so nothing read from it can widen what the app does.
+import { ruledStop } from './judge-talk.mjs';
+import { unsettled } from './talk-state.mjs';
+import { ruledWork } from './talk-baseline.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
+import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 
 export const GROUNDS = ['fact', 'rule', 'figure', 'harm', 'delivery',
   'brief', 'taste'];
@@ -144,14 +148,66 @@ const jsonIn = (text) => {
   return JSON.parse(m[0]);
 };
 
-/** `ask({ system, task, step })` is the metered seat call. `told`: what
- * the seats were told of the client (the brief as data). */
+export const READER = 'account-manager';
+/** Who takes a reading to work on the piece, by the service. */
+export const MAKERS = { website: 'web-developer' };
+export const makerOf = (service) => MAKERS[service] ?? 'copywriter';
+
+/** What a reading hands to a maker; a reading that hands nothing (a kind
+ * word) is between the client and the reader alone. */
+export const handsOn = (r) => r.changesPiece || r.ideaRefused
+  || Boolean(r.standOn) || [r.wishes, r.facts, r.refusedThings,
+  r.aboutPiece].some((x) => x.length > 0);
+
+/** `ask({ system, task, step, role })` is the metered seat call. `told`:
+ * what the seats were told of the client (the brief as data). The reading
+ * is not handed on until the maker says it is received and usable
+ * (org/talk-channels.json, comment-reading). `keep` is
+ * { talks, save, id }, the record the talk is filed in. */
 export async function readComment({ ask, model, comment, piece, told,
-  wishes = [], lessons = [], service }) {
+  wishes = [], lessons = [], service, keep = {} }) {
   const data = { service, comment: str(comment, 2000), piece, told,
     earlierWishes: wishes.map((w) => ({ id: w.id, say: w.say })),
     openLessons: lessons.map((l) => ({ id: l.id, rule: l.rule })) };
-  const r = await ask({ model, system: TASK, step: 'review',
-    task: `<data>${JSON.stringify(data)}</data>` });
-  return sanitise(jsonIn(r.text), { wishes, lessons });
+  const named = (q) => ask({ channel: 'comment-reading', ...q });
+  const reader = async (asked) => sanitise(jsonIn((await named({ model,
+    role: READER, system: TASK, step: 'review',
+    task: `${dataOf(data)}${asked}` })).text), { wishes, lessons });
+  let reading = keep.reading ?? await reader('');
+  await keep.hold?.(reading);
+  if (!handsOn(reading)) return reading;
+  const maker = makerOf(service);
+  const talks = keep.talks ?? [];
+  const reread = async (asked) => {
+    reading = await reader(asked);
+    await keep.hold?.(reading);
+  };
+  const id = keep.id ?? `${service}/reading`;
+  // the reading the ruling was made on is the talk's last answer
+  const ruledOn = () => talks.find((t) => t.id === id).turns
+    .findLast((x) => x.kind === 'answer').text;
+  const talk = await seatTalk(talks, { id,
+    channel: 'comment-reading', opener: maker, answerer: READER,
+    event: 'answerer',
+    about: `The reading of this comment was handed on: ${str(comment, 300)}`,
+    answer: JSON.stringify(reading), shown: () => reading,
+    say: seatSay(named, 'comment-reading'),
+    save: keep.save,
+    act: ruledWork({ before: ruledOn, now: () => JSON.stringify(reading),
+      make: async (order) => {
+        if (JSON.stringify(reading) === ruledOn()) {
+          await reread(`\nThe manager ruled: ${order}`);
+        }
+      } }),
+    again: async (words) => {
+      await reread(`\nThe ${maker} asks: ${words}`);
+      return JSON.stringify(reading);
+    } });
+  if (unsettled(talk)) {
+    const why = ruledStop(talk) && !talk.acted ? 'the ruling is not acted on'
+      : 'the talk is not confirmed by both';
+    throw Object.assign(new Error(`${id}: ${why}: the reading is held`),
+      { ruled: true });
+  }
+  return reading;
 }

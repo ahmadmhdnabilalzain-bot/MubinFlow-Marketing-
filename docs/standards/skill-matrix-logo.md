@@ -315,8 +315,8 @@ the file matrix.
 
 ### L14. One-colour and production surfaces
 
-- Mastery: Knows how the mark is made on a stamp, embossing, foil, engraving,
-  embroidery, vehicle and signage, and keeps the form that survives.
+- Mastery: Knows how the mark is made on a stamp, embossing, foil, engraving
+  and embroidery, and keeps the form that survives.
 - Proof task: Make the one-colour, reversed and minimum-line forms and test
   each against a stated production limit.
 - Measured by: brand-kit file matrix and legibility checks.
