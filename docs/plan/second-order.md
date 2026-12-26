@@ -1,4 +1,4 @@
-# w-second-order: a client's second order (work to do)
+# Second order: a client's second order (work to do)
 
 Status: not built. It belongs to the fourth merge, first on its list.
 
