@@ -11,7 +11,9 @@ import { heldRow } from './held-row.mjs';
 import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
   from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
+import { cannotLift, findingsOf, FINDINGS_NOTE, hardByReviewer }
+  from './may-lift.mjs';
+import { secondLook } from './lift-second.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
@@ -121,13 +123,36 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 // a take is a paid make: the look is counted before it is asked
 }, { counted: true });
 
+/** The second mark on a "stands": { lift, unlifted }. */
+async function liftOf({ a, text, hard, talk, say, now }) {
+  if (hard) return { unlifted: hard };
+  const look = await secondLook({ review: text, now,
+    file: path.join(path.dirname(path.resolve(a.out)),
+      `${a.job}-${a.step}.lift.json`),
+    taken: [a.role, a.maker, talk.ruler],
+    ask: async (seat, task) => say(seat, { ...await agentSeat(seat), task,
+      channel: talk.channel }) });
+  if (look.waiting) {
+    return { unlifted: `it waits for the second seat (${look.seat})` };
+  }
+  const unlifted = cannotLift(findingsOf(text), look.faults);
+  return { lift: look, unlifted };
+}
+
+/** Beside the manager's answer, what code did with it. */
+function whatCodeDid(a, lift, unlifted) {
+  if (unlifted) return `Not lifted: ${unlifted}\n`;
+  return lift ? `Lifted: ${lift.faults.map((f) => f.fault).join('; ')}; by `
+    + `${a.role} and ${lift.seat}\n` : '';
+}
+
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
-export async function mediaTalk({ a, text, returned, say }) {
+export async function mediaTalk({ a, text, returned, say, now }) {
   const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
     a.out)), `${a.job}-${a.step}.talks.json`));
   // the manager is told what their word cannot lift
-  const hard = returned ? cannotLift(findingsOf(text)) : '';
+  const hard = returned ? hardByReviewer(findingsOf(text)) : '';
   const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const base = `${a.job}/${a.step}/media-review`;
@@ -137,7 +162,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   // about or bought again, however often it runs
   const spent = `${mark}-hard`;
   const before = latestTalk(talks, base);
-  const same = hard && before?.stands === true && fs.existsSync(spent)
+  const same = returned && before?.stands === true && fs.existsSync(spent)
     && fs.readFileSync(spent, 'utf8') === takeOf(a.media);
   const talk = same ? before : await judgeTalk(talks, {
     base, channel: 'media-review',
@@ -147,7 +172,8 @@ export async function mediaTalk({ a, text, returned, say }) {
     // the judge's own words only: what code adds is shown, never said by it
     look: async () => ({ settled: !returned, words: text.trim() }),
     up: upSeats(say, newTake(mark, a, say, lines)), save });
-  const unlifted = hard && talk?.stands === true ? hard : '';
+  const { lift, unlifted } = returned && talk?.stands === true
+    ? await liftOf({ a, text, hard, talk, say, now }) : { unlifted: '' };
   if (unlifted) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });
     fs.writeFileSync(spent, takeOf(a.media));
@@ -157,8 +183,8 @@ export async function mediaTalk({ a, text, returned, say }) {
     rowGone(a.order, base);
   }
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
-  return { talk, unlifted,
-    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
+  return { talk, unlifted, lift, line: `${await owedWith(talk, a, say,
+    asked)}${whatCodeDid(a, lift, unlifted)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
@@ -171,7 +197,7 @@ export function reviewTalkFault(text, record) {
   // whatever way its talk ended, a returned review keeps what is hard
   if (m[2] === 'confirmed') {
     return returnedSaid(text.slice(0, m.index))
-      ? cannotLift(record?.findings) : '';
+      ? cannotLift(record?.findings, record?.lift?.faults) : '';
   }
   return m[2] === 'stopped' ? `the ruling of talk ${m[1]} stops the work`
     : `talk ${m[1]} is ${m[2]}, not confirmed`;

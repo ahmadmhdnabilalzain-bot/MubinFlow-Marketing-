@@ -12,7 +12,9 @@ import { stampTalk } from './media-talk.mjs';
 import { composeStep, fileComposed, isComposed }
   from './picture-composed.mjs';
 import { readRecord } from '../media-review.mjs';
-import { cannotLift } from './may-lift.mjs';
+import { cannotLift, hardByReviewer } from './may-lift.mjs';
+import { secondLook } from './lift-second.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { failedTries, onNewWork } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
@@ -162,6 +164,27 @@ export async function composedTalk(ctx) {
   return unsettled(after) ? held(step, refusal(after)) : after;
 }
 
+/** Both marks on a ruling of "stands": { faults, seat }, or { why } not. */
+async function liftOf({ file, step, made, r, ruling, jobNumber, deps }) {
+  const findings = readRecord(r.out)?.findings;
+  const hard = hardByReviewer(findings);
+  if (hard) return { why: hard };
+  const matter = `${step}/second-seat`;
+  const look = await secondLook({ review: r.text,
+    file: path.join(docsDir(file), `${step}-lift.json`),
+    taken: [SIGNER, made.role, ruling.by],
+    ask: (seat, task) => sayer(door({ step, jobNumber, deps },
+      readOrder(file)), 'picture-judge')(seat, task) });
+  if (look.waiting) {
+    const why = `${matter} waits for the second seat (${look.seat})`;
+    fileHeld(file, { order: jobNumber, matter, seat: look.seat, why });
+    return { why };
+  }
+  rowGone(file, matter);
+  const no = cannotLift(findings, look.faults);
+  return no ? { why: no } : look;
+}
+
 /** The managing director's ruling ends the matter: the picture is used
  * and signed on it, or the step is made without it. */
 export async function byRuling({ file, step, made, r, talk, sign, flow,
@@ -173,11 +196,12 @@ export async function byRuling({ file, step, made, r, talk, sign, flow,
     return composeStep({ file, step, sign,
       fileRemade: await filing(file, step, flow) }, [ruling.text]);
   }
-  const hard = cannotLift(readRecord(r.out)?.findings);
-  if (hard) return held(step, hard);
+  const lift = await liftOf({ file, step, made, r, ruling, jobNumber, deps });
+  if (lift.why) return held(step, lift.why);
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
-    + `${ruling.by} after three readings: ${ruling.text}\n`);
+    + `${ruling.by} after three readings: ${ruling.text}\nLifted: ${lift.faults
+    .map((f) => f.fault).join('; ')}; by ${SIGNER} and ${lift.seat}\n`);
   stampTalk(out, talk);
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
   return sign(made, { model, reviewFile: out });

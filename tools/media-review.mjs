@@ -249,10 +249,11 @@ export const readRecord = (out) => (fs.existsSync(recordPath(out))
 /** Writes the review at `out` and, beside it, what its raw answer holds,
  * as data: never read back out of the wrapped text. `tail` follows the
  * review; gives back the review's text. */
-export function writeReview(out, r, model, usd, sent = [], tail = '') {
+export function writeReview(out, r, model, usd, sent = [], tail = '',
+  lift = undefined) {
   const record = { verdict: /^VERDICT:\s*([\w-]+)/im.exec(r.text)?.[1]
     ?.toLowerCase() ?? null, points: pointsOf(r.text),
-    findings: findingsOf(r.text) };
+    findings: findingsOf(r.text), ...(lift && { lift }) };
   fs.writeFileSync(recordPath(out), `${JSON.stringify(record, null, 2)}\n`);
   const text = reviewFile(r, model, usd, sent) + tail;
   fs.writeFileSync(out, text);
@@ -351,10 +352,11 @@ export async function main() {
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
-  const { talk, line, unlifted } = await mediaTalk({ a, text: r.text, returned,
+  const { talk, line, unlifted, lift } = await mediaTalk({ a,
+    text: r.text, returned,
     say: meteredSay({ job: a.job, step: a.step,
       door: orderAsk(claudeAsk, a.order) }) });
-  writeReview(a.out, r, r.model, usd, sent, wrapLong(tail) + line);
+  writeReview(a.out, r, r.model, usd, sent, wrapLong(tail) + line, lift);
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
     + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
   if (unlifted) console.log(unlifted);

@@ -22,10 +22,14 @@ const review = (finding, kind) => `The review.\nFindings: ${JSON.stringify(
   { findings: [{ finding, ...(kind === undefined ? {} : { kind }) }] })}`
   + '\nVERDICT: returned';
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'hard-'));
+/** The second seat, finding only taste in what it is shown. */
+const SECOND = JSON.stringify({ faults: [{ fault: 'taste', kind: 'light',
+  quote: 'The review.' }] });
 
 /** The review filed as the tools file it: wrapped, its record beside. */
-const filed = (out, raw, tail = '') => writeReview(out, { text: raw,
-  inputTokens: 1, outputTokens: 1, thoughtTokens: 0 }, 'm', '0', [], tail);
+const filed = (out, raw, tail = '', lift) => writeReview(out, { text: raw,
+  inputTokens: 1, outputTokens: 1, thoughtTokens: 0 }, 'm', '0', [], tail,
+  lift);
 
 /** What a ruling of "stands" signs of a picture returned with `text`. */
 async function picture(text) {
@@ -40,7 +44,8 @@ async function picture(text) {
     r: { version: 'v1', out: path.join(dir, 'docs', 'review.md'),
       text: filed(path.join(dir, 'docs', 'review.md'), text) },
     sign: (_made, how) => { signed.push(how); return { ok: true }; },
-    flow: {}, jobNumber: 'J1', deps: {} });
+    flow: {}, jobNumber: 'J1',
+    deps: { jobsRoot: dir, ask: async () => ({ text: SECOND }) } });
   return { signed, got };
 }
 
@@ -53,6 +58,7 @@ async function media(text) {
     role: 'creative-director', maker: 'film-editor', media: [take] };
   const rulings = [];
   const say = async (_agent, { task }) => {
+    if (task.includes('"faults"')) return SECOND;
     if (task.includes('"stands"')) {
       // what the model door really sends the manager
       rulings.push(ruledTask(task));
@@ -69,7 +75,7 @@ async function media(text) {
   }
   assert.equal(got.talk.stands, true, 'set-up: not ruled');
   const out = path.join(dir, 'filed.md');
-  const whole = filed(out, text, got.line);
+  const whole = filed(out, text, got.line, got.lift);
   return { fault: reviewTalkFault(whole, readRecord(out)), rulings, got,
     run: () => mediaTalk({ a, returned: true, say, text }) };
 }

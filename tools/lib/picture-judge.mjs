@@ -25,7 +25,7 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { cannotLift, FINDINGS_NOTE } from './may-lift.mjs';
+import { hardByReviewer, FINDINGS_NOTE } from './may-lift.mjs';
 import { afterChanges, heard, pointsOf, roundOf }
   from './picture-remake.mjs';
 import { byRuling, composedTalk, reviewTalk, talksOf, unended }
@@ -217,7 +217,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
     && spokeOf(talk, r.version)
-    && !(talk.stands !== false && cannotLift(readRecord(r.out)?.findings))) {
+    && !(talk.stands !== false
+      && hardByReviewer(readRecord(r.out)?.findings))) {
     return byRuling({ file, step, made, r, talk, sign, flow, jobNumber,
       deps });
   }
