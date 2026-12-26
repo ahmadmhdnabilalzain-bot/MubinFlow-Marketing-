@@ -10,12 +10,13 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
-/** One file a key, made only by the first who asks, over processes. */
+/** One file a key, made only by the first who asks, over processes. They
+ * lie beside the talks' folder: whoever reads talks never meets one. */
 function claimed(dir, key) {
   const name = createHash('sha256').update(key).digest('hex').slice(0, 32);
-  fs.mkdirSync(path.join(dir, 'claims'), { recursive: true });
+  fs.mkdirSync(`${dir}.claims`, { recursive: true });
   try {
-    fs.writeFileSync(path.join(dir, 'claims', name), key, { flag: 'wx' });
+    fs.writeFileSync(path.join(`${dir}.claims`, name), key, { flag: 'wx' });
     return true;
   } catch (e) {
     if (e.code !== 'EEXIST') throw e;
@@ -52,7 +53,6 @@ async function dropFreed(root, job, dir) {
   const { held } = await import('./talk-ruling.mjs');
   const file = path.join(root, job, 'order.json');
   for (const name of fs.readdirSync(dir)) {
-    if (!name.startsWith('talk-')) continue;
     const t = readKept(path.join(dir, name), undefined);
     if (!t?.turns || held(t)) continue;
     for (const r of openRows(file, job)) {
