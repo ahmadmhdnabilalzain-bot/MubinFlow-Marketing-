@@ -19,10 +19,13 @@ test('a kind that goes on for ever, with no end, is red', async () => {
   }
 });
 
-test('a run that filed no talk is red, though nothing is open', () => {
-  const run = { refused: 1, step: 'held', again: '', third: '', left: [],
+test('a run with no talk of its own is red, though nothing is open', () => {
+  const run = { id: 'x', refused: 1, step: 'held', again: '', third: '', left: [],
     open: [], told: 1, channels: [] };
-  assert.match(walkFault(run, 'quiet1'), /no talk on file/);
+  for (const channels of [[], ['another']]) {
+    assert.match(walkFault({ ...run, channels }, 'quiet1'),
+      /no talk of its own/);
+  }
   assert.equal(walkFault({ ...run, channels: ['x'] }, 'quiet1'), '');
 });
 

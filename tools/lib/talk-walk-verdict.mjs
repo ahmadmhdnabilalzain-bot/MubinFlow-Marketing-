@@ -7,8 +7,18 @@ import { yesFault } from './talk-unhad-verdict.mjs';
 export const ended = (run) => run.again === '' && run.third === ''
   && !run.left?.length && !run.open?.length;
 
+/** The channel of a case's own talk, where the row is no channel's name. */
+const CASE = { 'ruled-approval-seats': 'approval-consult',
+  'ruled-arabic-gate': 'arabic-pass', 'ruled-hand-over': 'hand-over',
+  'ruled-talk-shelf': 'floor-judge', 'ruled-carried': 'app-look',
+  'ruled-brief-arabic': 'arabic-pass', 'ruled-preview': 'picture-judge',
+  'ruled-field-repair': 'site-return', 'ruled-ideas': 'stranger-buyer',
+  'ruled-used': 'hand-over' };
+
+/** Nothing is open also where the row's own talk was never filed. */
+const unproved = (run) => (run.channels
+  && !run.channels.includes(CASE[run.id] ?? run.id)
+  ? 'no talk of its own matter on file: the run proved nothing' : '');
+
 export const walkFault = (run, mode) => yesFault(ended(run)
-  ? { ...run, misnamed: [] } : run, mode)
-  // nothing open also where nothing was filed at all
-  || (run.channels?.length === 0
-    ? 'no talk on file: the run proved nothing' : '');
+  ? { ...run, misnamed: [] } : run, mode) || unproved(run);

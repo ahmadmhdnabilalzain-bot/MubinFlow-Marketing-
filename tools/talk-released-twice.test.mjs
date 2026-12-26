@@ -8,7 +8,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { ruled } from './lib/had-testkit.mjs';
 import { atHome } from './lib/talk-home.mjs';
-import { allJobs } from './lib/talk-row.mjs';
+import { allJobs } from './lib/held-rows.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { settle } from './lib/talks.mjs';
 

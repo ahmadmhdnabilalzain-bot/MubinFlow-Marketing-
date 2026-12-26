@@ -99,13 +99,13 @@ export async function onGateShelf(jobsRoot, job, run) {
 }
 
 async function dropFreed(root, job, dir) {
-  const { openRows, changeRows } = await import('./held-rows.mjs');
+  const { orderRows, changeRows } = await import('./held-rows.mjs');
   const { held } = await import('./talk-ruling.mjs');
   const file = path.join(root, job, 'order.json');
   for (const name of fs.readdirSync(dir)) {
     const t = readKept(path.join(dir, name), undefined);
     if (!t?.turns || held(t)) continue;
-    for (const r of openRows(file, job)) {
+    for (const r of orderRows(file, job)) {
       if (r.matter === t.id || r.matter.endsWith(`/${t.id}`)) {
         changeRows(file, job, r.matter, () => null);
       }
