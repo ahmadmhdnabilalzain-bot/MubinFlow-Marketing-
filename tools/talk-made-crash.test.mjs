@@ -94,6 +94,10 @@ function scene({ seats, ends, triesOut = false }) {
       for (const m of TIMES) {
         mock.timers.setTime(start + m * 60_000);
         w.end = await once();
+        // nothing waits, on any run, without the row that wakes it
+        if (!state.dead && w.end !== 'delivered' && !rowsIn(fs, dir).length) {
+          w.bare ??= `${m}: ${w.end.slice(0, 90)}`;
+        }
         if (state.dead && !died) {
           died = true;
           state.dead = false;
@@ -109,6 +113,7 @@ function scene({ seats, ends, triesOut = false }) {
   /** What is wrong with where a run ended; '' where nothing is. */
   const wrong = (got) => {
     const out = [];
+    if (got.bare) out.push(`no row at ${got.bare}`);
     const end = got.end === 'delivered' ? 'delivered' : 'held';
     // a paid make lost with its run may leave no make for the ruling
     // the two tries of a ruling: the broken mend and the run that died
@@ -138,6 +143,12 @@ const talk = (w, confirm, rule) => ({ adjust: adjust(w), confirm,
   ack: () => had('I have it.') });
 
 const SCENARIOS = {
+  'the first judging never comes': scene({ ends: 'held', seats: (w) => ({
+    ...talk(w, () => said(true), () => ruled('Use it.', true)),
+    review: (c) => {
+      if (made(c)) throw new Error('the judge is out');
+      return review(w, () => false)(c);
+    } }) }),
   'the first make passes': scene({ ends: 'delivered', seats: (w) => ({
     review: review(w, () => false),
     ...talk(w, () => said(true), () => ruled('Use it.', true)) }) }),
