@@ -132,7 +132,9 @@ test('a second run says who holds the order', async () => {
   const said = await runHandOvers(w.file, {}, { ask: w.ask });
   release();
   await first;
-  assert.match(said.join(' '), /another run holds this order/);
+  assert.match(said.join(' '),
+    new RegExp(`held by run ${process.pid} since 20..-..-..T`));
+  assert.equal(w.rows().length, 0);
 });
 
 test('a file that has the new round\'s name is not written over',
@@ -144,6 +146,24 @@ test('a file that has the new round\'s name is not written over',
     assert.equal(fs.readFileSync(theirs, 'utf8'), 'Someone else wrote this.');
     assert.deepEqual(filed(w), [NEW]);
   });
+
+test('an answer paid while the order moved is not bought again', async () => {
+  let moved = false;
+  const w = world({ make: () => {
+    if (!moved) {
+      moved = true;
+      const o = w.order();
+      fs.writeFileSync(w.file, JSON.stringify({ ...o, note: 'theirs' }));
+    }
+    return doc(NEW);
+  } });
+  await w.run();
+  w.later(11);
+  await w.run();
+  assert.equal(count(w, 'make'), 1, w.calls.join(','));
+  assert.deepEqual(filed(w), [NEW]);
+  assert.equal(w.order().note, 'theirs');
+});
 
 test('F5 a run killed early leaves a talk the clock takes up', async () => {
   const real = fs.renameSync;

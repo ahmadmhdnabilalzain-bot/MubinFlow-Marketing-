@@ -14,7 +14,8 @@ import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
-import { followRows, heard, quietly, unanswered }
+import { paid, spentOf } from './hand-over-paid.mjs';
+import { followRows, heldBy, heard, quietly, unanswered }
   from './hand-over-heard.mjs';
 import { objectOf, saidWords } from './strict-answer.mjs';
 import { newWords } from './talk-maker.mjs';
@@ -164,10 +165,13 @@ const jsonIn = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null');
 /** A seat's own call, on its own model and instructions, metered. */
 export function seatCall(c, agent, task) {
   const model = read('org/runtime.json').models[agent];
-  return withUsage({ job: c.job, root: c.jobsRoot, step: 'hand-over',
+  const call = () => withUsage({ job: c.job, root: c.jobsRoot,
+    step: 'hand-over',
     role: agent, service: c.service }, () => withOrderFile(c.file,
     () => c.ask({ channel: 'hand-over', model, task,
       system: roleText(agent, null).skill }))).then((r) => r.text);
+  // a caller that keeps no answers of its own (site-used) just asks
+  return c.used ? paid(c, [agent, model, task], call) : call();
 }
 
 const askAll = (c, reader, list) => seatCall(c, reader,
@@ -237,7 +241,7 @@ export async function runHandOvers(file, opts = {}, deps = {}) {
   // another run holds this order: it asks, nobody else does meanwhile
   if (!lockRun(lock)) {
     return [...handOverProblems(JSON.parse(fs.readFileSync(file, 'utf8'))),
-      'hand-over: another run holds this order; nothing was asked here'];
+      heldBy(lock)];
   }
   try {
     return await run(file, opts, deps);
@@ -254,7 +258,7 @@ async function run(file, opts, deps) {
     job: opts['job-number'], service: order.services?.[0] ?? 'website',
     jobsRoot: opts['jobs-root'] ?? process.env.MF_JOBS_ROOT,
     ask: deps.ask ?? orderAsk(claudeAsk, file),
-    order,
+    order, used: new Set(),
     // refused where another writer moved the file since it was read
     save: () => writeRead(file, order,
       `${JSON.stringify(order, null, 2)}\n`) };
@@ -271,6 +275,8 @@ async function run(file, opts, deps) {
       ?? path.basename(c.dir);
     if (followRows(order, job)) c.save();
   }
+  // every save went through: the order holds what was paid for
+  spentOf(c);
   if (c.broke) throw c.broke;
   return handOverProblems(order);
 }

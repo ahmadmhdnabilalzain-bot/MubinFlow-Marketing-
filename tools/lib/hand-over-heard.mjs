@@ -3,6 +3,7 @@
 // unanswered ask, filed on the talk: nothing more is asked until the
 // clock's time for it (talk-due). One row a talk that is held, gone once
 // the talk is over.
+import fs from 'node:fs';
 import { rowsOff } from './held-file.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { filed } from './talk-rework.mjs';
@@ -90,4 +91,16 @@ export function followRows(order, job) {
   rowsOff(order, mine.filter((t) => !held(t) && !unsettled(t))
     .map((t) => t.id));
   return JSON.stringify(order.approvals ?? []) !== before;
+}
+
+/** What a run that finds another at work ends with: no row, nothing asked. */
+export function heldBy(lock) {
+  let who = 'another process';
+  let since = 'now';
+  try {
+    who = fs.readFileSync(lock, 'utf8').trim();
+    since = fs.statSync(lock).mtime.toISOString();
+  } catch { /* given back meanwhile */ }
+  return `hand-over: held by run ${who} since ${since}; nothing was asked `
+    + 'here';
 }
