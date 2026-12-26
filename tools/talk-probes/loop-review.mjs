@@ -9,10 +9,27 @@ import { generate } from '../lib/gen-loop.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { config, fakeModel, fakeRender, job }
   from '../lib/gen-loop-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { SAME, step, makes, seesNew, walkingRuled }
+  from './plant.mjs';
+
+/** Under the walk: the new draft carries the change only where its maker
+ * was told the ruling, and the reviewer takes only a draft that has it. */
+const walked = (model) => async (c) => {
+  const got = await model(c);
+  if (!walkingRuled()
+    || !/Apply every adjustment/.test(`${c.system}${c.task}`)) {
+    return got;
+  }
+  const said = JSON.parse(got.text);
+  return { ...got, text: JSON.stringify({ ...said,
+    text: `${said.text}${makes(c.system, c.task)}` }) };
+};
+const seen = (confirm) => (c) => (walkingRuled()
+  ? verdict(seesNew(c))() : confirm(c));
 
 const run = (over, folder) => generate(job(), { config: config(false),
-  folder: folder && { dir: folder }, model: counted(fakeModel(over)),
+  folder: folder && { dir: folder }, model: counted(walked(fakeModel({
+    ...over, ...(over.confirm && { confirm: seen(over.confirm) }) }))),
   render: counted(fakeRender()) });
 const verdict = (settled) => () => JSON.stringify({ settled,
   words: settled ? 'Taken: I accept it.' : 'Line 1 is still long.' });

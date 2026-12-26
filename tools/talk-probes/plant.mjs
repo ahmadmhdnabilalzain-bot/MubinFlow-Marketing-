@@ -40,6 +40,9 @@ const mode = () => process.env.TALK_PLANT;
 // work as it was, and the talk must not end acted.
 export const DONE = 'MOVED7Q';
 export const walking = () => ['fresh', 'old'].includes(mode());
+/** The same, once the ruling is given: what a probe sets up before it is
+ * judged as it always was. */
+export const walkingRuled = () => walking() && seen.ruled > 0;
 
 /** True where `x`, a prompt or what was sent with it, holds `mark`. */
 function holds(x, mark, been = new Set()) {
