@@ -197,7 +197,8 @@ test('the words of a release reach the builder whole, on a confirmed '
   const w = world(false);
   w.yes = true;
   await run(w);
-  assert.ok(read(w.file).talks.every((t) => t.state === 'confirmed'));
+  const states = read(w.file).talks.map((t) => t.state);
+  assert.ok(states.length && states.every((s) => s === 'confirmed'));
   await release(w);
   w.verdict = 'match';
   const got = await run(w);
