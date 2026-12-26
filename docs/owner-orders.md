@@ -150,7 +150,7 @@ is added here the moment it comes.
 - **6.18** No examples given: no hold, we make our own direction
   `o---` None given: the agent says what it chose and why; by report
 - **6.19** Examples are studied and upgraded, never copied
-  `----` Refused by its reader: logo makers got none; being repaired
+  `----` Never reached the makers before; sent to them now, by report
 - **6.20** Every point of the list is a must, the agent never picks
   `----` The gate now refuses each missing answer, by report; joining
 - **6.21** An answer given early counts and is not asked again
