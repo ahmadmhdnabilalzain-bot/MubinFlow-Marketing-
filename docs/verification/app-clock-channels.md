@@ -12,11 +12,11 @@ minutes, 1 hour and 6 hours after it was held, then every 6 hours.
 | lesson, build-review, support | the talks clock |
 | team-queue | its team-decide step |
 | reader-panel | the gate-talks step |
-| arabic-approve | not this clock: job files, the tools' clock |
+| arabic-approve | not this clock: job files, the tools' clock on a re-run (dacc4ffdc9); no clock test yet |
 | search-change-set | the search order's job (search-jobs.ts) |
 | ad-reading | the ads order's job (ads-talk.ts) |
 | floor-judge | the order's clock (tools/talk-floor-clock.test.mjs) |
-| floor-guide | no order, not clocked (a re-run does not read it yet) |
+| floor-guide | no order, not clocked; no read-back found (46e1d14be9 is the floor judge) |
 | meeting-decisions, meeting-action | the talks clock |
 | read-back-page | left out: the read-back is to be removed |
 
