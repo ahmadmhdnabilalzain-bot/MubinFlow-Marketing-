@@ -69,7 +69,8 @@ test('a save over a talk that moved since it was read is refused', async () => {
   const dir = path.dirname(path.dirname(w.file));
   const [one, two] = [storeOf(dir), storeOf(dir)];
   const turn = (text) => ({ by: 'x', kind: 'event', text, at: 'a' });
-  one.talks[0].turns.push(turn('first'));
+  // a release changes the talk's course: it is not written over
+  one.talks[0].turns.push({ ...turn('first'), released: true });
   await one.save();
   two.talks[0].turns.push(turn('second'));
   await assert.rejects(two.save(), /moved since it was read/);

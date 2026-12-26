@@ -18,7 +18,8 @@ import { LATER, settle, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { atHome } from './talk-home.mjs';
-import { inTurn, storeOf } from './people-store.mjs';
+import { inTurns, storeOf } from './people-store.mjs';
+import { answered } from './people-answers.mjs';
 
 export { storeOf };
 import { refuseRuled, ruledRefusals, tellHeld } from './people-takes.mjs';
@@ -75,8 +76,8 @@ export function peopleTalks({ job, dir, ask }) {
     return store;
   };
   load();
-  const door = ({ agent: _a, ...q }) => meteredAsk(job, ask)({
-    step: 'talk', files: [], ...q });
+  const door = ({ agent: _a, ...q }) => answered(dir, q, () => meteredAsk(
+    job, ask)({ step: 'talk', files: [], ...q }));
   const seats = doorSeats(door, RULING);
   const idOf = (key) => `${job}/made-${hash(String(key))}`;
   // a talk of an order already running, filed under a work's old key,
@@ -295,11 +296,13 @@ export function peopleTalks({ job, dir, ask }) {
         again: (_, now) => say(now) });
     },
   };
-  // what writes a talk takes its turn on that work
-  for (const name of ['heard', 'spent', 'replaced']) {
-    const own = port[name];
-    port[name] = (a) => inTurn(`${path.resolve(dir)} ${idOf(a.key)}`,
-      () => own(a));
-  }
-  return port;
+  // what writes a talk takes its turn on that work; one that never stops
+  // changing holds, and tells so
+  return inTurns(port, ['heard', 'spent', 'replaced'],
+    (a) => `${path.resolve(dir)} ${idOf(a.key)}`, (a) => {
+      const base = idOf(a.key);
+      throw heldError(tellHeld(dir, base, 'the talk keeps changing while the '
+        + 'work waits on it: nothing more was written', job, undefined,
+      load().talks), how(base));
+    });
 }

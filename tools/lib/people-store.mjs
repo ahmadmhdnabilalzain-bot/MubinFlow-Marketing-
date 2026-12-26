@@ -5,7 +5,35 @@
 // the work reads again.
 import path from 'node:path';
 import { withFile } from './file-lock.mjs';
+import { onePass } from './people-answers.mjs';
 import { keepJson, readKept, talksAt } from './talks.mjs';
+
+/** What another hand added to a talk that changes nothing of its course:
+ * notes after the turns this reading saw. Null for any other change. */
+function notesAdded(before, filed) {
+  if (!before || !filed) return null;
+  const { turns: had = [], ...was } = before;
+  const { turns = [], ...now } = filed;
+  if (JSON.stringify(was) !== JSON.stringify(now)
+    || JSON.stringify(turns.slice(0, had.length)) !== JSON.stringify(had)) {
+    return null;
+  }
+  const extra = turns.slice(had.length);
+  return extra.every((x) => x.kind === 'event' && !x.released && !x.refusal
+    && !x.silent) ? extra : null;
+}
+
+/** Takes the other hand's notes into `talk`, or refuses the save. */
+function join(talk, seen, filed) {
+  const before = seen.get(talk.id);
+  if (JSON.stringify(filed) === before) return;
+  const extra = notesAdded(before && JSON.parse(before), filed);
+  if (!extra) {
+    throw Object.assign(new Error(`talk ${talk.id} moved since it was read: `
+      + 'it is not written over'), { moved: true });
+  }
+  talk.turns.push(...extra);
+}
 
 /** `{ talks, save }`: the talks as filed now. */
 export function storeOf(dir) {
@@ -16,11 +44,8 @@ export function storeOf(dir) {
   const merge = () => {
     const filed = readKept(file, []);
     const mine = talks.filter((t) => JSON.stringify(t) !== seen.get(t.id));
-    const moved = mine.find((t) => JSON.stringify(filed
-      .find((x) => x.id === t.id)) !== seen.get(t.id));
-    if (moved) {
-      throw Object.assign(new Error(`talk ${moved.id} moved since it was `
-        + 'read: it is not written over'), { moved: true });
+    for (const t of mine) {
+      join(t, seen, filed.find((x) => x.id === t.id));
     }
     for (const t of mine) {
       const at = filed.findIndex((x) => x.id === t.id);
@@ -37,16 +62,30 @@ const TRIES = 8;
 const queues = new Map();
 
 /** Runs `fn` on the work named `key` after what already runs on it here,
- * and again where another process moved its talk meanwhile. */
-export function inTurn(key, fn) {
+ * and again where another hand moved its talk meanwhile; `stuck()` where it
+ * never stops moving. */
+export function inTurn(key, fn, stuck) {
   const run = async () => {
     for (let n = 1; ; n += 1) {
-      try { return await fn(); } catch (e) {
-        if (!e.moved || n >= TRIES) throw e;
+      try { return await onePass(fn); } catch (e) {
+        if (!e.moved) throw e;
+        if (n >= TRIES) {
+          if (!stuck) throw e;
+          return stuck();
+        }
       }
     }
   };
   const next = (queues.get(key) ?? Promise.resolve()).then(run, run);
   queues.set(key, next);
   return next;
+}
+
+/** `port` with each of `names` taking its turn on the work `keyOf(args)`. */
+export function inTurns(port, names, keyOf, stuck) {
+  for (const name of names) {
+    const own = port[name];
+    port[name] = (a) => inTurn(keyOf(a), () => own(a), () => stuck(a));
+  }
+  return port;
 }
