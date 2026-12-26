@@ -7,11 +7,14 @@ import type {
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
 
-/** The rows of a matter: its silence's and its talk's. */
+export const marketingSupportTalkId = (e: MarketingSupportEntry) =>
+  marketingKeyedId("talk-support", e.client, e.id);
+
+/** The rows of a matter: its talk's, one a hold. */
 export async function marketingSupportRows(store: MarketingStore,
   e: MarketingSupportEntry) {
-  const talk = marketingKeyedId("talk-support", e.client, e.id);
-  const names = [`support ${e.id}`, `talk ${talk}`];
+  const talk = marketingSupportTalkId(e);
+  const names = [`talk ${talk}`];
   const l = await store.list(e.client, "alarm", (a) =>
     a.kind === "talk-held" && names.some((n) =>
       a.subject === n || a.subject.startsWith(`${n} #`)));
@@ -23,13 +26,13 @@ export type MarketingSupportDeclared =
   NonNullable<MarketingAlarm["answer"]> & { silent: boolean };
 
 /** The latest declared answer of the matter; `silent` where it was given
- * on the row of a silence. */
+ * on a row that shows no draft. */
 export async function marketingSupportDeclared(store: MarketingStore,
   e: MarketingSupportEntry):
   Promise<MarketingSupportDeclared | undefined> {
   return (await marketingSupportRows(store, e))
     .flatMap(({ record: a }) => a.answer?.reply
-      ? [{ ...a.answer, silent: a.subject.startsWith("support ") }] : [])
+      ? [{ ...a.answer, silent: !a.draft && !a.waits }] : [])
     .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
 }
 

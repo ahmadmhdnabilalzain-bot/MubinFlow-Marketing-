@@ -28,12 +28,10 @@ import {
   marketingSupportHeld, marketingSupportReask, marketingSupportUnheard
     as unheard,
 } from "./support-reask";
-import {
-  marketingSupportHeard as heard, marketingSupportSilent as silent,
-  marketingSupportTold as told,
-} from "./support-silent";
+import { marketingSupportSilent as silent } from "./support-silent";
 import {
   marketingSupportClose as closeAll, marketingSupportDeclared as declared,
+  marketingSupportTalkId as talkId,
   type MarketingSupportDeclared,
 } from "./support-matter";
 import {
@@ -115,12 +113,9 @@ export async function marketingAnswerSupport(env: Env,
         .includes(r.outcome))) continue;
       const waits = prior.filter((r) => r.outcome === "deferred")
         .map((r) => r.until ?? "").sort().at(-1);
-      // the account manager's words on its row do not wait for the clock
-      const note = await told(env.store, e, prior,
-        Math.max(1, ...prior.map((r) => r.round)));
-      if (note === undefined && waits && waits > env.now()) continue;
+      if (waits && waits > env.now()) continue;
       left -= 1;
-      await settle(env, draft, e, prior, out, note);
+      await settle(env, draft, e, prior, out);
     }
   }
   return out;
@@ -131,7 +126,7 @@ export async function marketingAnswerSupport(env: Env,
  * passed it, which confirms. */
 async function settle(env: Env, draft: MarketingSupportDrafter,
   e: MarketingSupportEntry, prior: MarketingSupportReply[],
-  out: MarketingSupportPass, note?: string) {
+  out: MarketingSupportPass) {
   const waited = prior.filter((r) => r.outcome === "deferred");
   const deferrals = waited.filter((r) => r.id.includes("/c")).length;
   let round = prior.length - waited.length + 1;
@@ -141,25 +136,22 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
     const d = await asked(draft, { seat, round, matter: e.matter,
       topic: e.topic, lang: e.lang, email: e.email, order: e.order,
       message: e.message, ...(round > 1 ? { from: e.seat } : {}),
-      ...(last ? { final: true } : {}),
-      ...(note === undefined ? {} : { note }) });
+      ...(last ? { final: true } : {}) });
     if (!d.ok && d.code === "over-cap" && deferrals < MAX_DEFERRALS) {
       return defer(env, e, seat, round, deferrals, out);
     }
-    // a failed call: one counted ask, and the clock holds the next
-    if (!d.ok && d.code !== "over-cap") {
-      if (!await silent(env, e, seat, round, prior, d.message)) {
-        out.failed += 1;
-      } else out.deferred += 1;
+    // failed or empty: one counted ask; at the third the matter is told
+    if (d.ok ? !said(d) : d.code !== "over-cap") {
+      const got = await silent(env, e, seat, round, prior);
+      if (!got) { out.failed += 1; return; }
+      if (!got.held) { out.deferred += 1; return; }
+      await toOwner(env, e, seat, round, null, out);
+      if (!await unheard(env, e, got.held)) out.failed += 1;
       return;
     }
-    if (!await heard(env, e)) { out.failed += 1; return; }
-    const settled = d.ok && said(d) && d.settled;
+    const settled = d.ok && d.settled;
     if (!settled && last) {
-      await toOwner(env, e, seat, round, d.ok && said(d) ? d : null, out);
-      // silent, not refused: the held talk goes on being asked
-      if (d.ok && !said(d) && !await unheard(env, e)) out.failed += 1;
-      return;
+      return toOwner(env, e, seat, round, d.ok ? d : null, out);
     }
     const id = `reply-${e.id}-r${round}`;
     const text = settled && d.ok ? { en: line(d.en), ar: line(d.ar) }
@@ -245,7 +237,17 @@ async function ownReply(env: Env, e: MarketingSupportEntry,
       passed: passedBy(w, e.lang, said.by) });
     if (!made.ok && made.code !== "exists") return false;
   }
-  return await queue(env, e, id, w) && closeAll(env, e);
+  if (!await queue(env, e, id, w)) return false;
+  const t = await env.store.get(e.client, "consult", talkId(e));
+  if (t.ok && t.record.state !== "confirmed") {
+    const done = await env.store.replace(e.client, "consult", { ...t.record,
+      state: "confirmed", answer: marketingSupportSay(w),
+      answeredAt: env.now(), turns: [...t.record.turns, {
+        by: said.by, kind: "confirm", text: said.words, at: env.now() }],
+    }, t.version);
+    if (!done.ok) return false;
+  }
+  return closeAll(env, e);
 }
 
 /** A reply refused over its cap: not retried each tick. It waits

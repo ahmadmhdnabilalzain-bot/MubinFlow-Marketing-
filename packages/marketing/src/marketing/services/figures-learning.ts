@@ -12,7 +12,7 @@ import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
-  marketingReplyRefusal, marketingReplyRow,
+  marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
 } from "./support-row";
 
 const GULF_MS = 4 * 3_600_000;
@@ -89,8 +89,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
-  const silence = got.record.subject.startsWith("support ");
-  if (silence) {
+  if (marketingSilentRow(got.record)) {
     const no = marketingReplyRefusal(got.record, a);
     if (no) return { ok: false, why: no };
   }

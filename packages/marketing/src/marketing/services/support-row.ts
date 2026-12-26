@@ -20,12 +20,15 @@ const CHOICES = (print: string) => [
   `"reply":{"do":"change"} has the writer redo it as your words say.`,
 ].join(" ");
 
+/** A support row that shows no draft: its seat gave none. */
+export const marketingSilentRow = (a: MarketingAlarm) => !a.draft
+  && !a.waits && a.figures.startsWith("support entry ");
+
 /** Why this answer cannot be taken on `a`, or null. */
 export function marketingReplyRefusal(a: MarketingAlarm,
   given: { words: string; reply?: MarketingAlarmReply | undefined }):
   string | null {
-  if (given.reply?.do === "send-draft" && !a.draft
-    && a.subject.startsWith("support ")) {
+  if (given.reply?.do === "send-draft" && marketingSilentRow(a)) {
     return "no draft waits on this row; say own-reply, change or "
       + "do-not-send";
   }

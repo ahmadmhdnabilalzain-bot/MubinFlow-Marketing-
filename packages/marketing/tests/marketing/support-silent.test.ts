@@ -2,37 +2,62 @@
 // answer on any row of the matter counts.
 import { marketingAnswerSupport } from "../../src/marketing";
 import { describe, expect, it } from "vitest";
+import { marketingManagementLine } from
+  "../../src/marketing/services/support-line";
 import { marketingAnswerAlarm } from
   "../../src/marketing/services/figures-learning";
 import { CLIENT } from "./services/m2a-kit";
 import { passed, silentSeat, type SilentSeat } from "./support-silent-kit";
 
+const queued = async (x: SilentSeat) => {
+  const l = await x.r.ports.store.list(CLIENT, "client-message",
+    (y) => y.reason === "support-reply");
+  return l.ok ? l.records.map((y) => y.record.text.en) : [l.message];
+};
+
 describe("a support seat that gives nothing usable", () => {
-  it.each([["a failed call", { ok: false as const, message: "down" }, 8],
-    ["no words", { ok: true as const, settled: true, en: "", ar: "" }, 13],
+  const LINE = marketingManagementLine(2).en;
+  const texts = (x: SilentSeat) => queued(x);
+  const TIMES = [0, 10, 60, 360, 720, 1080, 1440, 1800];
+  it.each([["a failed call", { ok: false as const, message: "down" }],
+    ["no words", { ok: true as const, settled: true, en: "", ar: "" }],
     ["marks alone", { ok: true as const, settled: true, en: "...",
-      ar: "..." }, 13]])("%s: asked on the clock, one row, no reply of it",
-    async (_n, got, calls) => {
-      const { r, env, open, sent, at } = await silentSeat();
+      ar: "..." }]])("%s: one ask a slot, the line once at the third",
+    async (_n, got) => {
+      const x = await silentSeat();
       let asks = 0;
       const minutes: number[] = [];
       for (let m = 0; m <= 30 * 60; m += 5) {
-        at(m);
+        x.at(m);
         const from = asks;
-        await marketingAnswerSupport(env, async () => {
+        await marketingAnswerSupport(x.env, async () => {
           asks += 1;
           return got;
         });
         if (asks > from) minutes.push(m);
+        expect(asks - from).toBeLessThanOrEqual(1);
+        if (m < 60) expect(await texts(x)).toEqual([]);
+        if (m >= 60) expect(await texts(x)).toEqual([LINE]);
       }
-      expect(minutes).toEqual([0, 10, 60, 360, 720, 1080, 1440, 1800]);
-      // empty words: three asks of each of two seats, then one a slot
-      expect(asks).toBe(calls);
-      expect(await open()).toHaveLength(1);
-      // at most the honest line that management decides: never theirs
-      expect(JSON.stringify(await sent())).not.toContain("...");
-      expect(r).toBeDefined();
+      expect(minutes).toEqual(TIMES);
+      expect(await x.open()).toHaveLength(1);
     });
+
+  it("a real answer before the third leaves no line", async () => {
+    const x = await silentSeat();
+    const pass = (m: number, down: boolean) => {
+      x.at(m);
+      return marketingAnswerSupport(x.env, async () => down
+        ? { ok: false, message: "down" }
+        : { ok: true, settled: true, en: "Ships Monday.", ar: "يشحن." });
+    };
+    await pass(0, true);
+    await pass(10, true);
+    await pass(60, false);
+    await passed(x);
+    expect(await texts(x)).toEqual(["Ships Monday."]);
+    expect(await x.open()).toEqual([]);
+  });
 });
 
 describe("a folder that requires a job and has none", () => {
@@ -60,11 +85,6 @@ const unanswered = async (x: SilentSeat) =>
   (await x.open()).filter((r) => r.record.answer === undefined);
 
 describe("a declared answer counts on every row of the matter", () => {
-  const queued = async (x: SilentSeat) => {
-    const l = await x.r.ports.store.list(CLIENT, "client-message",
-      (y) => y.reason === "support-reply");
-    return l.ok ? l.records.map((y) => y.record.text.en) : [l.message];
-  };
   /** Three failed askings, then the row of the silence. */
   async function silentRow() {
     const x = await silentSeat();
@@ -101,7 +121,8 @@ describe("a declared answer counts on every row of the matter", () => {
       await x.tick(4 * 24 * 60 + 5);
       expect(x.asks()).toBe(before);
       expect(await unanswered(x)).toEqual([]);
-      expect(await queued(x)).toEqual([]);
+      // only the line that went with the row, before the no
+      expect(await queued(x)).toEqual([marketingManagementLine(2).en]);
     });
 
   it("an own reply on a silent row is what the client gets", async () => {
@@ -112,7 +133,8 @@ describe("a declared answer counts on every row of the matter", () => {
     await x.tick(70);
     await x.tick(600);
     expect(x.asks()).toBe(before);
-    expect(await queued(x)).toEqual(["It is on its way."]);
+    expect((await queued(x)).sort()).toEqual(["It is on its way.",
+      marketingManagementLine(2).en]);
     expect(await unanswered(x)).toEqual([]);
   });
 

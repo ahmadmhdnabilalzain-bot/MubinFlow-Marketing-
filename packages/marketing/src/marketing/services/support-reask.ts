@@ -85,13 +85,15 @@ function waiting(t: MarketingTalk) {
     ? { note, failed } : undefined;
 }
 
-/** Puts a silence on the held talk, for the clock to ask after. */
-export async function marketingSupportUnheard(env: { store: MarketingStore;
-  now: () => string }, e: MarketingSupportEntry): Promise<boolean> {
+/** Puts the silences so far on the held talk, so that the same clock
+ * goes on asking it. */
+export async function marketingSupportUnheard(env: { store: MarketingStore },
+  e: MarketingSupportEntry, times: readonly string[]): Promise<boolean> {
   const got = await talkOf(env.store, e);
   if (!got.ok) return false;
-  const w = await env.store.replace(e.client, "consult",
-    marketingTalkUnheard(got.record, got.record.to, env.now()), got.version);
+  const t = times.reduce((t, at) => marketingTalkUnheard(t, t.to, at),
+    got.record);
+  const w = await env.store.replace(e.client, "consult", t, got.version);
   return w.ok;
 }
 
@@ -113,9 +115,7 @@ export async function marketingSupportReask(env: { store: MarketingStore;
   const d = await marketingSupportAsked(draft, { seat: t.to, round: 2,
     matter: e.matter, topic: e.topic, lang: e.lang, email: e.email,
     order: e.order, message: e.message, from: t.asker, final: true,
-    ...(note === undefined ? {} : { note }) },
-  // the clock's asking is one; a person's words get the seat's three
-  w8.failed.length ? 1 : undefined);
+    ...(note === undefined ? {} : { note }) });
   // refused before the call, for its spend cap: nothing was asked
   if (!d.ok && d.code === "over-cap") return;
   if (!d.ok || !marketingSupportSaid(d)) {
