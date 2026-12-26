@@ -130,10 +130,12 @@ export type OrderTimelineProps = { entries: TimelineEntry[];
   /** The words of the payment step's action. */
   payWord?: string | undefined;
   /** What the client owes before paying, if anything. */
-  owes?: Owes | undefined };
+  owes?: Owes | undefined;
+  /** Money is held: nothing comes next, so nothing is listed. */
+  held?: boolean | undefined };
 
 export function OrderTimeline({ entries, half, locale, offer, payWord,
-  owes, ...flow }:
+  owes, held, ...flow }:
   OrderTimelineProps & { locale: Locale }) {
   const say = (id: string) => marketingClientLine(`timeline.${id}`)[locale];
   const done = groupTimeline(entries).map((r, i) =>
@@ -141,8 +143,9 @@ export function OrderTimeline({ entries, half, locale, offer, payWord,
   // an order that owes answers: the answers come first, then payment
   const coming = stepsToCome(entries, flow);
   const pay = coming.findIndex((s) => isPayStep(s.id));
-  const todo = comingSteps(owes && pay > 0 ? coming.slice(pay) : coming,
-    locale, offer, payWord, owes);
+  const todo = held ? []
+    : comingSteps(owes && pay > 0 ? coming.slice(pay) : coming,
+      locale, offer, payWord, owes);
   const older = done.slice(SHOWN_DONE);
   const labels = { doneLabel: say("done"), currentLabel: say("now") };
   return <section data-testid="order-timeline" data-half={half}>

@@ -19,9 +19,12 @@ vi.mock("../src/server/data/order-truth", async () => {
     k.state.held[o], payableNow: async (_c: string, o: string) =>
     k.state.payable[o] ?? false };
 });
-vi.mock("../src/server/data/mine-timeline", () => ({
-  timelineOfClient: async () => ({ ok: true,
-    value: { entries: [], website: false, pay: false } }) }));
+vi.mock("../src/server/data/mine-timeline", async () => {
+  const k = await import("./home-orders-kit");
+  return { timelineOfClient: async () => ({ ok: true, value: {
+    ...k.state.timeline, website: true, pay: true,
+    service: "website" } }) };
+});
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => false }));
 vi.mock("../src/server/client-docs", async () => {
@@ -222,5 +225,28 @@ describe("an order whose money is held", () => {
       expect(words(h)).toContain(why);
       expect(words(h)).not.toMatch(/Waiting for payment|unpaid/i);
     }
+  });
+});
+
+describe("the home's list of what comes next", () => {
+  const PAY = /pay in full|Now and next/i;
+  const placed = (held: Record<string, string>) => {
+    state.orders = [row("o1", { state: "awaiting-payment",
+      stage: "received", job: null })];
+    state.payable = { o1: !held["o1"] };
+    state.held = held;
+    state.timeline = { order: "o1", entries: [
+      { step: "order-placed", at: "2026-12-20T09:00:00.000Z" },
+      { step: "brief-signed", at: "2026-12-20T10:00:00.000Z" }] };
+  };
+  it("asks an unpaid order for its payment, as before", async () => {
+    placed({});
+    expect(words(await home())).toMatch(PAY);
+  });
+  it("names no pay step and no pay link while money is held", async () => {
+    placed({ o1: "We have your payment. Our team is checking it." });
+    const page = await home();
+    expect(words(page)).not.toMatch(PAY);
+    expect(page).not.toContain("/checkout/");
   });
 });

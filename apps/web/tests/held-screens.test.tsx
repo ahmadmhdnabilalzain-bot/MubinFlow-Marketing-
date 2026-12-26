@@ -13,6 +13,7 @@ vi.mock("../src/server/data/waiting", () => ({
 vi.mock("../src/server/flags", async (real) => ({
   ...await real<object>(), paymentsOn: () => true }));
 import Checkout from "../src/app/checkout/[client]/page";
+import Invoices from "../src/app/invoices/[client]/page";
 import { heldWhy, payNeed, truthOf } from
   "../src/server/data/order-truth";
 import { JobPay } from "../src/components/client/job-cards";
@@ -66,4 +67,12 @@ it("the job's pay card says it too, and nothing of paying", async () => {
   expect(card).toContain(WHY);
   expect(card).not.toMatch(NEVER);
   expect(card).not.toMatch(/order is paid|Pay this order/);
+});
+
+it("the invoices page says it in place of the hold on work", async () => {
+  const page = words(await html(await Invoices({
+    params: Promise.resolve({ client: CLIENT }) })));
+  expect(page).toContain(WHY);
+  expect(page).not.toMatch(NEVER);
+  expect(page).not.toMatch(/on hold until/);
 });
