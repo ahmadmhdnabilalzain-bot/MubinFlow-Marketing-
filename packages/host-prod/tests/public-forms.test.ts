@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 // LEDGER 5dq: a private contact is found however it is written, one
 // door for files and public replies alike; a planted end marker cannot
 // close the answers block.
@@ -40,7 +42,16 @@ const CLEAN = ["Open 9.00 - 18.00, 26/12/2026", "AED 800,000 in 2026",
   "AED 1,050,000", "AED 4,500.00 for 12 posts", "05/04/2026 10:30",
   "02.12.2026 14:00", "2026-12-26 09:00", "٠٢/١٢/٢٠٢٦ ١٤:٠٠",
   "Trade licence no. 1234567", "Licence CN-1002345",
-  "order 0012345678", "Order #100245, INV-2026-000123",
+  "order 0012345678",
+  "t=t+1831565813>>>0;a=Math.imul(t^t>>>15,1|t)", "x=y+0501234567",
+  "n=t + 1831565813",
+  "d:'6l-5.5-3.18c-0.46-0.27-1.04-0.27-1.5,0L5'", "vec3 flat1=ramp(.05);",
+  "https://cdn.jsdelivr.net/npm/three@0.149.0/examples/",
+  "pow(v + vec3( .0521327014 ))",
+  "<feColorMatrix values='0 0 0 0 .08 0 0 0 0 .06 0 0 0 0 .04'/>",
+  "8b0501234567cd-9f.png",
+  "3f2a0501-2345-4a67-8501-234567890abc", "a0501234567bcdef1.png",
+  "Order #100245, INV-2026-000123",
   "sha 9f0501234567ab12cd34ef567890aa",
   "[0,2,3,4,5,6,7,8,9]", "Meet us at the souk. Shop now.",
   "4 reasons to take the Road"];
@@ -88,6 +99,13 @@ describe("every file and reply", () => {
       "sara@nakhla.example.txt": "hi" })).toThrow("e-mail address");
     expect(site({ "index.html": "<h1>Hi</h1>", "c.vcf": Buffer.from(
       "\ufeffTEL:050 123 4567", "utf16le") })).toThrow("phone number");
+  });
+  it("publishes a site with a tracked runtime and random ids", () => {
+    const runtime = readFileSync(new URL("../../../lab/cap/web-orders/"
+      + "hero/order/build/mf-runtime.js", import.meta.url), "utf8");
+    const ids = Array.from({ length: 200 }, () => randomUUID()).join(" ");
+    expect(site({ "index.html": "<h1>Hi</h1>", "mf-runtime.js": runtime,
+      "ids.txt": ids })).not.toThrow();
   });
   it("leaves binary files unread", () => {
     expect(site({ "index.html": "<h1>Hi</h1>",

@@ -22216,7 +22216,7 @@
   },
   {
    "id": "packages/contract/src/marketing-public.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// A contact the client did not call public never goes out ",

@@ -31,3 +31,11 @@ After the lead's both-ways rule (run of the real door):
 "05/04/2026 10:30" passes
 "Trade licence no. 1234567" passes
 "order 0012345678" passes
+
+After the reader's blocker (real publishSite, each tracked runtime,
+then old d0e250bd8b door against the new over tracked build files):
+tracked runtime files 20, refused 2
+  lab/reach/adapters-markup/order/order/build/mf-runtime.js: not published: it holds a phone number the client did not call public
+  lab/reach/adapters-markup/pages/markup/mf-runtime.js: not published: it holds a phone number the client did not call public
+files 103, with new contacts 0
+uuids refused before 4 now 0; 16-hex before 0 now 0

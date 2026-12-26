@@ -6,43 +6,52 @@
 import { marketingTextReadings } from "./marketing-public-text";
 
 const EMAIL = new RegExp("[\\p{L}\\p{M}\\p{N}._%+-]+@[\\p{L}\\p{M}\\p{N}-]+"
-  + "(\\.[\\p{L}\\p{M}\\p{N}-]+)+", "gu");
-// a UAE number, or any written with its country code; the digits may be
+  // the last label is a word: "three@0.149.0" is a version
+  + "(?:\\.[\\p{L}\\p{M}\\p{N}-]+)*\\.\\p{L}[\\p{L}\\p{M}\\p{N}-]+", "gu");
+// A UAE number, or any written with its country code; the digits may be
 // parted by spaces, dots, brackets, hyphens or slashes, and by commas or
-// underscores between groups. It may be stuck to a word ("Tel.050...").
+// underscores between groups.
 const D = "(?:[ ().\\/-]*|[_,](?=\\d{3}))\\d";
-const PHONE = new RegExp("(?<!\\d|\\d\\.)(?:"
-  // dialled with "00" it is longer: "order 0012345678" is no number
-  + `\\+[ (]*[1-9](?:${D}){7,14}|00[ (]*[1-9](?:${D}){9,14}`
-  + `|971(?:${D}){8,9}`
-  + `|0[ ().-]*(?:5(?:${D}){8}|[234679](?:${D}){7})`
+// A UAE shape may be stuck to a word ("Tel.050..."), never to a token
+// that holds digits, which is code or an id, nor after a "+" or a bare
+// decimal point (".0521327014").
+const UAE = "(?<!\\d[A-Za-z]*\\.?|[\\w)\\]]\\+"
+  + "|(?:^|[^A-Za-z\\u0600-\\u06ff])\\.)"
+  + "(?:971(?:" + D + "){8,9}"
+  + "|0(?!\\.)[ ().-]*(?:5(?:" + D + "){8}|[234679](?:" + D + "){7})"
   + "|800[ -]?\\d{4,7}|600[ -]?(?:\\d{6}|\\d{2}[ -]\\d{4})"
   // a mobile written without its 0, in its three groups
-  + "|5[024568][ -]\\d{3}[ -]\\d{4}"
-  + ")(?!\\d)", "g");
-// a digest or a date is digits that are no phone
-const DIGEST = /\b[0-9a-f]{24,}\b/gi;
+  + "|5[024568][ -]\\d{3}[ -]\\d{4})";
+// Another country's code stands apart and follows its "+" at once: code
+// writes "t+1831565813". With "00" it is longer than an order number.
+const ABROAD = "(?<![\\w)\\]])(?:\\+\\(?[1-9](?:" + D + "){7,14}"
+  + "|00[ (]*[1-9](?:" + D + "){9,14})";
+const PHONE = new RegExp(`(?:${ABROAD}|${UAE})(?!\\d)`, "g");
+// ids, digests and dates are digits that are no phone
+const CODED = new RegExp("\\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\b"
+  + "|\\b(?=\\d*[a-f])[0-9a-f]{16,}\\b", "gi");
 const DATE = new RegExp("(?<!\\d)(?:\\d{1,2}([./-])"
   + "\\d{1,2}\\1(?:19|20)\\d\\d|(?:19|20)\\d\\d-\\d\\d-\\d\\d)(?!\\d)", "g");
 // picture and style names such as logo@2x.png are no address
 const FILE = /\.(png|jpe?g|webp|svg|avif|gif|css|js)$/i;
 // drawing data is digits that are no phone
-const DRAWN = /\s(d|points|viewBox)="[^"]*"/g;
+const DRAWN = /\s(d|points|viewBox|values)=(?:"[^"]*"|'[^']*')/g;
 
 /** A phone as its digits, country code first; null for a decimal. */
 function phone(run: string): string | null {
   if (/^\d+\.\d+$/.test(run.trim())) return null;
   const d = run.replace(/\D/g, "").replace(/^00/, "");
   // the 0 of "+971 (0)50" is not dialled
-  return d.replace(/^9710/, "971").replace(/^0/, "971")
-    .replace(/^(5\d{8})$/, "971$1");
+  const local = /^5/.test(run) ? `971${d}` : d;
+  return local.replace(/^9710/, "971").replace(/^0/, "971");
 }
 
 // A UAE postal address has no one shape: these are its numbered
 // parts, in English and Arabic.
 // a naming word, then perhaps "no.", then the number
 const numbered = (words: string, tail = "") => new RegExp(`(?:${words})`
-  + `\\s*(?:no|number|رقم)?\\s*[.:#-]*\\s*(\\d+)${tail}`, "gi");
+  // something stands between word and number: "flat1" is code
+  + `(?:\\s*(?:no|number|رقم))?[\\s.:#-]+(\\d+)${tail}`, "gi");
 const NOT_RATIO = "(?![\\d/%])";
 const PLACES: [string, RegExp][] = [
   ["box", new RegExp("(?:\\bp\\.?\\s?o\\.?\\s?box|ص\\.?\\s?ب\\.?"
@@ -72,7 +81,7 @@ type Contact = { way: string;
 /** Every phone, e-mail and numbered address part, one spelling each. */
 export function marketingContactsIn(text: string): Contact[] {
   return marketingTextReadings(text.replace(DRAWN, " ")
-    .replace(DIGEST, " ")).flatMap(read);
+    .replace(CODED, " ")).flatMap(read);
 }
 
 function read(whole: string): Contact[] {
