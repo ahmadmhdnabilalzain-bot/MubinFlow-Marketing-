@@ -2,6 +2,7 @@
 // them, and no later run writes them again. Each talk carries the hash of
 // the code judged in it: its yes is that code's alone, and a module whose
 // filed code changed on disk is judged anew.
+import { keptRefused } from './lift-gate.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,7 +67,8 @@ export async function putBack(at, waiting, talks) {
 }
 
 const codeKey = (code) => createHash('sha256').update(code).digest('hex');
-const against = (talk) => ruledStop(talk) && !ruledMet(talk);
+const against = (talk) => (ruledStop(talk) && !ruledMet(talk))
+  || keptRefused(talk);
 
 /** A closed talk on `base` that says this module needs no asking: its
  * ruling ends the module (`dropped`), or its yes was about this `code`. */

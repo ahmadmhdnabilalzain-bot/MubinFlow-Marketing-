@@ -2,6 +2,7 @@
 // dropped cards, and their writer agrees or objects in its own words. The
 // dropper confirms an agreement, or takes the drop back, or holds it; held
 // for three rounds, the manager above both rules whether the drop stands.
+import { keptRefused } from './lift-gate.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
@@ -97,7 +98,10 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
  * by the dropper to an objecting writer. */
 function overturned(t) {
   if (t?.state !== 'confirmed') return false;
-  if (typeof t.stands === 'boolean') return !t.stands;
+  // inverted: "does not stand" lifts the drop, and it lifts nothing
+  if (typeof t.stands === 'boolean') {
+    return !t.stands && !keptRefused(t, undefined, true);
+  }
   return agreeOf(t.turns.findLast((x) => x.kind === 'answer')?.text)
     === false;
 }

@@ -1,5 +1,7 @@
 // A manager's ruling to go on, over a build the comparing seat did not
 // pass once no further build was to be made (org/talk-channels.json).
+import { keptRefused } from './lift-gate.mjs';
+
 const list = (v) => (Array.isArray(v) ? v : []);
 
 export const ready = (kind, stamp) => `Build ${stamp} is ready to compare for `
@@ -17,5 +19,6 @@ export function ruledOn(order, kind, stamp) {
   const rulings = mine.filter((t) => t.turns.some((x) =>
     x.kind === 'ruling'));
   return rulings.length > 0 && mine.every((t) => t.state === 'confirmed')
-    && rulings.every((t) => t.stands === true);
+    // no two marks: build-talk.mjs files the row
+    && rulings.every((t) => t.stands === true && !keptRefused(t));
 }

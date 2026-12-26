@@ -3,6 +3,7 @@
 // and alone confirms. No make is bought past the two allowed: then the
 // maker answers in words. After three rounds the manager above both
 // rules whether the thing is used.
+import { keptRefused, whyRefused } from './lift-gate.mjs';
 import { createHash } from 'node:crypto';
 import { markOf } from './really-changed.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
@@ -146,6 +147,7 @@ export async function madeTalk(ctx, faults, make, seats) {
 
 /** The words that refuse a thing the ruling stops. */
 export function stopped(t, makes) {
+  if (keptRefused(t)) return new LoopRefusal(whyRefused(t.id));
   if (!ruledStop(t) || t.acted) return null;
   const last = t.turns.findLast((x) => ['ask', 'again'].includes(x.kind));
   return new LoopRefusal(`${HELD_FOR}: made ${makes} times and still `

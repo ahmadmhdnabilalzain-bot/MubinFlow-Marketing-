@@ -35,9 +35,15 @@ test('the list names no place that does not act, and none twice', () => {
   assert.equal(new Set(listed).size, listed.length);
 });
 
-test('each lifting place says by what kind, and what', () => {
+// the one question, by the two marks or by the gate that lifts nothing
+const ASKS = { 'two-marks': /\b(cannotLift|hardByReviewer|\.lifts)\(/,
+  nothing: /\bkeptRefused\(/ };
+
+test('each lifting place asks the one question, none unmarked', () => {
   for (const [file, [kind, ...what]] of Object.entries(list.lifts)) {
-    assert.ok(['taste', 'quality', 'unmarked'].includes(kind), file);
+    assert.ok(Object.hasOwn(ASKS, kind), `${file}: ${kind}`);
+    assert.match(fs.readFileSync(new URL(file, ROOT), 'utf8'), ASKS[kind],
+      file);
     assert.ok(what.join(' ').trim(), file);
   }
 });

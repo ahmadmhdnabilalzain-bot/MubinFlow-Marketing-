@@ -1,6 +1,7 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
+import { keptRefused } from './lift-gate.mjs';
 import { ruledText, unsettled } from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
@@ -153,6 +154,8 @@ async function hearMatters(c, j, base, deps) {
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, version)) continue;
     const ruling = ruledText(t);
+    if (keptRefused(t, { file: c.orderFile,
+      job: c.order.jobNumber ?? base.job })) return { reject: ruling };
     if (t.stands !== false) return { accept: true };
     return t.acted ? { remade: true } : { reject: ruling };
   }

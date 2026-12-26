@@ -3,6 +3,7 @@
 // Code finds pages with nothing to click, the specialist decides the rest
 // by meaning, the creative director signs; what they differ on is a talk
 // (contact-talk.mjs). It runs on our own site too, once for each build.
+import { keptRefused, whyRefused } from './lift-gate.mjs';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { modelOfSeat } from './talk-say.mjs';
@@ -165,6 +166,9 @@ async function signed(ctx, pages, stamp, dead) {
   if (talk.state !== 'confirmed') {
     return { refused: `the talk on the signature is not confirmed (${
       talk.id})` };
+  }
+  if (keptRefused(talk, { file: ctx.file, job: ctx.jobNumber })) {
+    return { refused: whyRefused(talk.id) };
   }
   if (talk.stands === false) {
     return { refused: `the signature was stopped (${ruledOn(talk)})` };

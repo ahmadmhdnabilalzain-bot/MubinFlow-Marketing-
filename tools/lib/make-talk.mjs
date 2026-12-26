@@ -3,6 +3,7 @@
 // mended document. Where the seat above signed instead, the signer who
 // returned it reads it once and says settled or what is still open; after
 // three rounds the manager above both rules, and both confirm having it.
+import { keptRefused } from './lift-gate.mjs';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -152,10 +153,11 @@ export async function signed(c) {
 }
 
 /** A ruled talk that does not let the document go on. */
-export const rejected = (t) => wasRuled(t) && !goesOn(t);
+export const rejected = (t) => wasRuled(t) && (!goesOn(t)
+  || keptRefused(t));
 
 export const heldByRuling = (artifact, t) => `make-held: ${t.ruler} ruled `
-  + (t.stands === false ? `${artifact} is not used`
+  + (t.stands === false || keptRefused(t) ? `${artifact} is not used`
     : `on ${artifact} and both sides have not confirmed it`)
   + ` (the talk with ${t.asker})`;
 

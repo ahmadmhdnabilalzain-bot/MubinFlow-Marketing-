@@ -3,6 +3,7 @@
 // Their maker answers; the judge lifts its narrowing or keeps it, and
 // after three rounds the managing director rules whether it stands. The
 // judge is the creative director's seat under its own instructions.
+import { keptRefused } from './lift-gate.mjs';
 import crypto from 'node:crypto';
 import { JUDGE_SEAT, JUDGE_SYSTEM, seatModel } from './bar-judge.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -91,5 +92,6 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
     read: async (t, answer) => verdictOf((await say(JUDGE,
       `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text),
     ...upSeats(async (who, task) => (await say(who, task)).text, RULE) }));
-  return wasRuled(talk) && !talk.stands ? narrow : [];
+  const refused = keptRefused(talk, { dir: file.dir, job });
+  return refused || wasRuled(talk) && !talk.stands ? narrow : [];
 }

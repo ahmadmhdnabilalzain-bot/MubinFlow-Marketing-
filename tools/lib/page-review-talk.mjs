@@ -2,6 +2,7 @@
 // refused is a talk with the maker of the site. The maker answers with
 // the next build; the reviewer's own verdict on that build confirms or
 // asks again. No build, no answer: the talk stays open.
+import { keptRefused } from './lift-gate.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
@@ -36,6 +37,7 @@ export function waitingReview(order, stamp) {
  * stand. */
 export function pageHeld(file, jobNumber) {
   for (const t of pageTalks(readOrder(file))) {
+    if (keptRefused(t, { file, job: jobNumber })) continue;
     if (t.stands !== false || t.acted) continue;
     fileHeld(file, { order: jobNumber, matter: t.id, seat: MAKER,
       why: `the page is held: ${t.ruler} ruled it does not stand` });
@@ -97,7 +99,8 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
     save: () => writeOrder(file, { ...readOrder(file), talks }),
   });
-  const stands = talk.stands !== false || talk.acted;
+  const stands = !keptRefused(talk) && (talk.stands !== false
+    || talk.acted);
   if (talk.state === 'confirmed' && stands) passed();
   return talk.turns.find((x) => x.kind === 'ruling')?.text;
 }

@@ -8,6 +8,7 @@
 // the ruling closes nothing. A ruling lifts a judgement only: a missing or
 // dead way, or a button that does not lead to the client's own action, is
 // a fact, and no ruling lets it through.
+import { keptRefused } from './lift-gate.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -101,6 +102,7 @@ export const ruledOn = (t) => (t.turns ?? [])
  * caller asks for no fault the specialist called a fact. */
 export const letGo = (talks, f) => talks.some((t) => t.to === f.owner
   && t.asker === SPECIALIST && !unsettled(t) && t.stands === true
+  && !keptRefused(t)
   && t.question.includes(`${f.page}: `));
 
 const wordsOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;

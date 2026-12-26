@@ -2,6 +2,7 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { keptRefused } from './lift-gate.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
@@ -174,7 +175,8 @@ const latest = (talks, kind) => new Map(talks.filter((x) => x.channel
  * whichever build its row was filed on. */
 function closedWell(ctx, talks, kind) {
   for (const [to, t] of latest(talks, kind)) {
-    if (goesOn(t)) rowGone(ctx.file, `${kind}/${to}/`);
+    // a ruling of "stands" lifts nothing: its row stays
+    if (goesOn(t) && !keptRefused(t)) rowGone(ctx.file, `${kind}/${to}/`);
   }
 }
 
@@ -224,6 +226,9 @@ export async function buildRuled(ctx, kind, fact, left = false) {
     refused(done);
   }
   closedWell(ctx, talks, kind);
+  for (const t of left ? [] : latest(talks, kind).values()) {
+    keptRefused(t, { file: ctx.file, job: ctx.jobNumber });
+  }
   // no build is left: what was ruled not to stand is held
   for (const t of left ? [] : [...latest(talks, kind).values()].filter(
     (x2) => x2.stands === false && (!x2.acted || stopped(x2)))) {
