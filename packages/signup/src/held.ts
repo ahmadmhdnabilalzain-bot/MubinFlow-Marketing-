@@ -76,7 +76,9 @@ const note = (why: string) => why.length <= 300 ? why
 export function holding(o: Order, e: PayEvent, at: string,
   owed: Owed | undefined): Order {
   const why = heldWhy(owed);
-  return { ...o, session: e.session, held: { session: e.session,
+  return { ...o, session: e.session,
+  ...(e.invoice ? { providerInvoice: e.invoice } : {}),
+  held: { session: e.session,
     amountFils: e.amount, at, why,
     // only what the client can still bring starts the work by itself
     missing: owed !== undefined && owed.code !== NO_SERVICE },
