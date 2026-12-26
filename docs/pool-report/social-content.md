@@ -22,8 +22,8 @@ measured.
 - Big join: ingest the video playbook under pictures-and-video [skip ci]
 - Lead's rulings: repeats, wrong keys, dropped subjects, floors report
 
-Ingest journal: 1247 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24, 2026-12-25.
+Ingest journal: 1248 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26.
 
 ## What it includes
 

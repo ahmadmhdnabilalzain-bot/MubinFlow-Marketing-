@@ -44,9 +44,18 @@ async function run(name, verdicts, alike, keep = {}) {
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
   const all = counted(seats(verdicts, alike));
-  // a review reads the document that is there: it makes nothing
+  // the first review of new pictures reads what is there: it makes nothing.
+  // The same pictures reviewed again is a call bought twice, and counts.
   const review = reading(all);
-  const ask = (a) => (a.task.startsWith(REVIEW) ? review(a) : all(a));
+  const reviewed = new Set();
+  const ask = (a) => {
+    if (!a.task.startsWith(REVIEW)) return all(a);
+    // the pictures are named in the task: it is what tells them apart
+    const seen = a.task;
+    const first = !reviewed.has(seen);
+    reviewed.add(seen);
+    return first ? review(a) : all(a);
+  };
   // set before the first run, which may stop part way
   keep.again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
     ask) });

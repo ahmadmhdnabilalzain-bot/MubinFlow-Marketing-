@@ -10,6 +10,8 @@ export const TALK = new RegExp([
   'The checker refused the page three times', '"system":"Talk\\. You are',
   'You wrote, or asked for, these words', 'Start your answer with ACCEPT',
   'given the material below to work from', 'about to build from the material',
+  'Your cards below were dropped', 'The writer agrees with your drop',
+  'The writer objects to your drop',
   '"step":"talk', '"step":"arabic-talk-(?!mend)', '"seat":"talk"',
   '"kind":"(answer|confirm|rule|have)"', '^\\["[a-z-]+",\\{"agent"',
   '^\\["managing-director","\\{\\\\"turns',

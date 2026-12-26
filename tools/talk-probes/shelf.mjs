@@ -70,8 +70,9 @@ export function heldRows() {
 
 /** The ids of every talk on file that is not confirmed. */
 export function unconfirmed() {
-  return talksOnFile().filter((t) => t.state !== 'confirmed')
-    .map((t) => t.id);
+  // a talk kept in memory is as much the step's as one on file
+  return [...new Set([...talksOnFile(), ...lists.flat()]
+    .filter((t) => t.state !== 'confirmed').map((t) => t.id))];
 }
 
 /** The ids of every ruled talk filed under the probe's folders. */
@@ -150,5 +151,7 @@ export async function released(clock) {
     n += open(shelf);
     list.splice(0, Infinity, ...JSON.parse(fs.readFileSync(file, 'utf8')));
   }
+  // the copy the release was made on is no talk of the step's
+  fs.rmSync(shelf, { recursive: true, force: true });
   return n;
 }
