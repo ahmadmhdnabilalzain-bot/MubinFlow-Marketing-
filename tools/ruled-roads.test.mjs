@@ -31,6 +31,7 @@ const NO_MAKER = {
   'approval-talks': 'asks whether a ruling is there',
   'build-ruled': 'asks whether a ruling is there',
   'card-held': 'asks whether a ruling is there',
+  'card-preview-talk': 'the asker\'s check; the maker gets the order',
   'cards-talk': 'records why a card was dropped',
   'comment-take': 'the case for the senior: no maker acts',
   'contact-hard': 'the row a person reads',

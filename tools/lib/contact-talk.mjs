@@ -131,11 +131,12 @@ export async function unended({ file, say, jobNumber }) {
   return null;
 }
 
-/** This build's signature talk, ended, not stopped, with what it signed,
- * for a run that died before the entry. */
-export const signedTalk = (file, stamp) => talksIn(file).findLast(
-  (t) => t.id.startsWith(`${SIGN}${stamp}`) && !unsettled(t)
-    && t.stands !== false && t.signed);
+/** A signature talk, ended, not stopped, that signed these very pages
+ * (`of`), whichever build it opened on: for a run that died before the
+ * entry. Changed pages are a new question. */
+export const signedTalk = (file, of) => talksIn(file).findLast(
+  (t) => t.id.startsWith(SIGN) && !unsettled(t) && t.stands !== false
+    && t.signed?.of === of);
 
 /** The director's refusal, argued to its end. `sign(talk)` -> '' for a
  * yes, else why not; `again(why)` has the specialist read once more;

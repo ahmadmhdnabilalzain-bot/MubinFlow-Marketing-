@@ -14,7 +14,7 @@ import { closeFindings, keepRows, lifted, openFindings, openSign, ruledOn,
   ruleAgain,
   signedTalk, SIGNER, signTalk, SPECIALIST, unended, withRulings, yesDue }
   from './contact-talk.mjs';
-import { builtPages, deadEnds } from './contact-ways.mjs';
+import { builtPages, deadEnds, printOf } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -138,9 +138,14 @@ const asked = (ctx, audit, pages, dead, talk) => takeAnswer(ctx, {
       { audit, codeFoundDeadEnds: dead, pages })}\n\n${HONEST}${
       talk ? `\n(turn ${talk.turns.length})` : ''}` });
 
+/** The pages as built, the bytes of each: what a signature is given on. */
+const pagesPrint = (dir, pages) => JSON.stringify(pages.map((p) =>
+  [p.page, printOf(dir, p.page)]));
+
 /** The audit the director signs, or the Managing Director rules on. */
 async function signed(ctx, pages, stamp, dead) {
-  const done = signedTalk(ctx.file, stamp);
+  const of = pagesPrint(dirNow(ctx), pages);
+  const done = signedTalk(ctx.file, of);
   if (done) {
     return { audit: done.signed.audit, by: done.ruler ?? SIGNER,
       judged: new Set(done.signed.judged) };
@@ -160,7 +165,7 @@ async function signed(ctx, pages, stamp, dead) {
     open?.stamp ?? stamp, {
       why: first.why,
       work: () => JSON.stringify({ audit, codeFoundDeadEnds: dead, pages }),
-      signed: () => ({ audit, judged: [...judged] }),
+      signed: () => ({ audit, judged: [...judged], of }),
       sign: async (t) => (await asked(ctx, audit, pages, dead, t)).why ?? '',
       again: async (why) => {
         ({ audit, judged } = await readBy(ctx, pages, stamp, dead,
