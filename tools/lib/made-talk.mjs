@@ -55,23 +55,32 @@ const thing = (m) => markOf({ content: m?.content, files: (m?.files ?? [])
     .digest('hex') : f)) });
 
 /** After a ruling: its whole words reach the maker where a make is left,
- * and the judge reads what was made. A make already bought on it and not
- * yet read is read, never bought again. No new make, or a no: held. A
+ * and the judge reads what was made. A make already bought on it, or not
+ * yet read, is read and never bought again. No new make, or a no: held. A
  * judge who says nothing leaves it unread, for the clock. */
 function ruledRemake(ctx, make, seats, reviewer) {
-  const remake = Object.assign(async (order) => {
-    if (make.unread()) return { event: MADE_ON_RULING };
-    if (!make.left()) return { nothing: true };
-    const before = thing(make.made());
-    try {
-      await make.rebuy(`The ruling, which you follow: ${order}`);
-    } catch (e) {
-      return { nothing: true, why: e.message };
+  const remake = Object.assign(async (order, t) => {
+    // the judge's own no on what was made on the ruling is on the talk
+    const since = t.turns.slice(t.turns
+      .findLastIndex((x) => x.kind === 'ruling'));
+    if (since.some((x) => x.by === reviewer && x.kind === 'again')) {
+      return { nothing: true };
     }
-    if (!make.unread()) return { nothing: true };
+    // bought on this ruling already: its verdict may be on file
+    if (make.replaced() === undefined) {
+      if (make.unread()) return { event: MADE_ON_RULING };
+      if (!make.left()) return { nothing: true };
+      try {
+        await make.rebuy(`The ruling, which you follow: ${order}`,
+          thing(make.made()));
+      } catch (e) {
+        return { nothing: true, why: e.message };
+      }
+      if (make.replaced() === undefined) return { nothing: true };
+    }
     // the same thing again is no work: read as before, and not asked
-    if (thing(make.made()) === before) {
-      make.read(ctx.record.judged.at(-1));
+    if (thing(make.made()) === make.replaced()) {
+      if (make.unread()) make.read(ctx.record.judged.at(-1) ?? []);
       return { nothing: true };
     }
     return { event: MADE_ON_RULING };
@@ -109,8 +118,10 @@ export function earlierMade(ctx, seats, left) {
     ...rowsFor(ctx), matter: id,
     // a confirmed talk stays in sight, so that its row is removed
     // (one held for another reason is the make's own to refuse)
+    // a ruled no that refuses the thing keeps its row as it is
     of: (t) => t.id === id && (unheard(t)
-      || (t.state === 'confirmed' && !held(t))),
+      || (t.state === 'confirmed' && !held(t)
+        && !(ruledStop(t) && !t.acted))),
     rule: madeRule(seats, left), have: madeHave(seats, reviewer) });
 }
 
@@ -121,7 +132,8 @@ const wordsOwed = (t, maker, judge) => t.turns.slice(t.turns
   .some((x) => x.by === maker && x.silent);
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
- * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points) }:
+ * `make`: { left(), unread(), replaced(), read(faults), made(), sheet(),
+ * rebuy(points, was) }:
  * `rebuy` buys a new version where one is left: { words, bought }, or
  * NO_MAKE;
  * `unread()` stays true, over runs, until `read` files the judge's verdict. */

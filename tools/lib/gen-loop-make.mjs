@@ -5,6 +5,8 @@
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
 import { judgedOnClock } from "./first-judging.mjs";
+import { rowsFor } from "./gen-loop-part.mjs";
+import { fileHeldIn, rowGoneIn, rowOn, rowsOff } from "./held-file.mjs";
 import { changed } from "./really-changed.mjs";
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
@@ -57,6 +59,11 @@ async function attempt(ctx, shelf, at, steps) {
   const entry = { job: ctx.job.id, n: at.n + 1, of: MOST_MAKES,
     at: new Date().toISOString() };
   shelf.count(entry);
+  // counted before the call: a run that dies in it has spent this make
+  const prior = !shelf.take && ctx.part?.waiting?.get();
+  if (!shelf.take) {
+    ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }), n: entry.n });
+  }
   ctx.record.makes.push(entry);
   ctx.ports.making?.(entry);
   const sent = [];
@@ -67,6 +74,7 @@ async function attempt(ctx, shelf, at, steps) {
   } catch (e) {
     if (!neverAccepted(e, sent)) throw e;
     shelf.tried(entry);
+    if (!shelf.take) ctx.part?.waiting?.put(prior || { ...at });
     ctx.record.makes.pop();
     // the spend gate refused: no call went out, so it is no try either
     if (e instanceof UsageRefusal) throw e;
@@ -79,7 +87,8 @@ async function attempt(ctx, shelf, at, steps) {
  * vendor's own message, and a later run may try again. */
 async function buy(ctx, shelf, at, steps) {
   if (at.n >= MOST_MAKES) {
-    throw refusal(ctx, `bought ${at.n} times and nothing is on file`);
+    throw refusal(ctx, held(ctx, shelf,
+      `${HELD_FOR}: bought ${at.n} times and nothing is on file`));
   }
   let got;
   for (let tries = 1; !got?.made; tries += 1) {
@@ -88,7 +97,8 @@ async function buy(ctx, shelf, at, steps) {
   }
   Object.assign(at, { made: got.made, faults: undefined, filed: at.n,
     status: "made" });
-  shelf.put(at.filed, { plan: at.plan, made: at.made, status: "made" });
+  shelf.put(at.filed,
+    { plan: at.plan, made: at.made, status: "made", was: at.was });
   ctx.part?.waiting?.put(at);
 }
 
@@ -98,7 +108,7 @@ async function start(ctx, shelf, sheet, steps) {
   if (!filed) return { n, plan: await steps.fit(sheet) };
   ctx.record.taken = true;
   return { n, plan: filed.plan, made: filed.made, faults: filed.faults,
-    filed: filed.n, status: filed.status };
+    filed: filed.n, status: filed.status, was: filed.was };
 }
 
 /** Makes the thing from the approved sheet. `steps`: { fit(text),
@@ -114,7 +124,7 @@ export async function makeJudged(ctx, sheet, steps) {
 
 /** The maker's answer to the judge: mends the sheet and buys the next
  * make where one is left. { words, bought }, or NO_MAKE. */
-const remake = (ctx, shelf, at, steps) => async (points) => {
+const remake = (ctx, shelf, at, steps) => async (points, was) => {
   if (at.n >= MOST_MAKES) return NO_MAKE;
   let mended;
   let plan;
@@ -132,7 +142,8 @@ const remake = (ctx, shelf, at, steps) => async (points) => {
   // the same sheet again would buy the same fault: the words answer
   const bought = changed(at.plan, plan);
   if (bought) {
-    Object.assign(at, { plan, made: undefined });
+    // `was`: the thing a make bought on a ruling replaces, filed with it
+    Object.assign(at, { plan, made: undefined, was });
     await buy(ctx, shelf, at, steps);
   }
   return { words, bought };
@@ -150,9 +161,19 @@ async function passes(ctx, shelf, at, steps) {
 
 /** Files that `ctx`'s made thing is held, with why; answers `why`. */
 function held(ctx, shelf, why) {
-  shelf.held({ order: ctx.ports.folder?.job, matter: madeTalkId(ctx.job),
-    seat: ctx.job.madeBy, why });
+  const { order, dir, on } = rowsFor(ctx);
+  const row = { order, matter: madeTalkId(ctx.job), seat: ctx.job.madeBy,
+    why };
+  if (dir ?? shelf.dir) fileHeldIn(dir ?? shelf.dir, row);
+  else rowOn(on, row);
   return why;
+}
+
+/** The thing passed: no row holds it any more. */
+function passed(ctx, shelf) {
+  const { dir, on } = rowsFor(ctx);
+  if (dir ?? shelf.dir) rowGoneIn(dir ?? shelf.dir, madeTalkId(ctx.job));
+  else rowsOff(on, [madeTalkId(ctx.job)]);
 }
 
 async function madeAndJudged(ctx, shelf, sheet, steps) {
@@ -166,15 +187,15 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   if (!at.made) await buy(ctx, shelf, at, steps);
   const keep = (status) => {
     at.status = status;
-    shelf.put(at.filed,
-      { plan: at.plan, made: at.made, faults: at.faults, status });
+    shelf.put(at.filed, { plan: at.plan, made: at.made, faults: at.faults,
+      status, was: at.was });
     ctx.part?.waiting?.put(at);
   };
   const open = ctx.record.talks.some((t) => t.id === madeTalkId(ctx.job));
   if (at.status === "passed"
     || (!open && await passes(ctx, shelf, at, steps))) {
     keep("passed");
-    shelf.passed(madeTalkId(ctx.job));
+    passed(ctx, shelf);
     return at.made;
   }
   // a make no one has read yet stays filed so
@@ -182,6 +203,7 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   const talk = await madeTalk(ctx, at.faults, {
     made: () => at.made, sheet: () => steps.sheet(at.plan, at.made),
     left: () => at.n < MOST_MAKES, unread: () => at.status === "made",
+    replaced: () => at.was,
     read: (faults) => {
       at.faults = faults;
       keep("faulty");
@@ -203,6 +225,6 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     held(ctx, shelf, why.message);
     throw Object.assign(why, { made: at.made, record: ctx.record });
   }
-  shelf.passed(madeTalkId(ctx.job));
+  passed(ctx, shelf);
   return at.made;
 }
