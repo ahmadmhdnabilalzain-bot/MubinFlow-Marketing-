@@ -26,17 +26,22 @@ const MACHINE = /(^|=)(\/(home|root|tmp|var)\/|[a-z]:\/)/i;
 // our code and our records, by their endings and their names
 const OUR_FILE = /(^|\/)([\w.-]+\.(mjs|cjs|ts|tsx|jsonl)|(order|held)\.json)$/i;
 const FOLDERS = "(tools|packages|org|skills|apps|docs|jobs)";
-// below a folder of ours: two names, one of our own, a file or a job
+// sub-folders our tree has: below a folder of ours, one marks a path
+const SUBS = "(lib|src|tests|contract|marketing|runner|host-prod|web|"
+  + "engine|standards|briefs|plan|verification|monitor|ledger-map)";
+// below a folder of ours: a file, a known sub-folder or a job number;
+// plain words with slashes ("jobs/roles/shifts") pass
 const BELOW = new RegExp(`(^|/)${FOLDERS}/(`
-  + "[\\w.-]+/[\\w.-]+|[\\w.-]+\\.(mjs|ts|js|json|md|ya?ml)|"
-  + "(lib|src|contract|marketing|runner|host-prod|web)(?![\\w-])|"
-  + "(INT-|[A-Z]-\\d)[\\w-]*)");
+  + "([\\w.-]+/)*[\\w.-]+\\.(mjs|cjs|ts|tsx|js|json|jsonl|md|ya?ml)|"
+  + `${SUBS}(?![\\w-])|(INT-|[A-Z]-\\d)[\\w-]*)`);
 const IS_AGENT = new RegExp(`(^|/)(skills|jobs)/(${
   MARKETING_AGENTS.map((a) => a.id).join("|")})(?![\\w-])`);
+/** The marks of emphasis, code, links and quotes round a token. */
+const MARKS = /^[`*_[\]()"'“”‘’«»]+|[`*_[\]()"'“”‘’«».:!?،؟]+$/g;
 
 /** A path or file name of ours, or of the machine: never a web one. */
 const ourPath = (token: string) => {
-  const t = token.replace(/\\/g, "/").replace(/[.:!?،؟]+$/, "");
+  const t = token.replace(/\\/g, "/");
   return !WEB.test(t) && [MACHINE, OUR_FILE, BELOW, IS_AGENT]
     .some((r) => r.test(t));
 };
@@ -44,7 +49,12 @@ const ourPath = (token: string) => {
 /** True where `text` shows our workings; `tools` are the names the
  * writer had besides (only those no client would write count). */
 export const marketingShowsInternals = (text: string,
-  tools: readonly string[] = []) => SHOWN.some((r) => r.test(text))
-  || [...NAMES, ...tools.filter((n) => n.includes("_"))]
-    .some((n) => named(text, n))
-  || (text.match(/[^\s"'()<>,;،]+/g) ?? []).some(ourPath);
+  tools: readonly string[] = []) => {
+  const tokens = (text.match(/[^\s"'()<>,;،]+/g) ?? [])
+    .map((t) => t.replace(MARKS, ""));
+  const bare = tokens.join(" ");
+  return SHOWN.some((r) => r.test(text))
+    || [...NAMES, ...tools.filter((n) => n.includes("_"))]
+      .some((n) => named(bare, n))
+    || tokens.some(ourPath);
+};

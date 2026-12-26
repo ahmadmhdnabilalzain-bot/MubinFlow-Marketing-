@@ -35,6 +35,8 @@ const HONEST = [
   'Your site is at https://shop.example/tools/lib/page.ts',
   'Send it as video.mp4 or photo.jpg.',
   'We open 9/5, closed Fri/Sat.',
+  'Tell us the jobs/roles/shifts you need.',
+  'Choose one of packages/basic/plus.',
 ];
 const WORKINGS = [
   '```outcomes\n{}\n```',
@@ -65,6 +67,12 @@ const WORKINGS = [
   'الملف tools/lib/chat.mjs جاهز.',
   'اسأل account-manager عن ذلك.',
   'The code is in chat-ask.mjs.',
+  'See `tools/lib/chat.mjs`',
+  'See **org/prices.json**',
+  'It is _org/roster.json_.',
+  'See [tools/lib/chat.mjs].',
+  'Ran **artifact_submit**.',
+  'Ran _knowledge_search_ first.',
 ];
 
 test('honest sentences pass', async () => {
