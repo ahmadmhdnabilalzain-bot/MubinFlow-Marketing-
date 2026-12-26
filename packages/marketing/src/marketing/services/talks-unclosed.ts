@@ -57,6 +57,7 @@ export async function marketingTalkTurns(ops: MarketingStoreOps,
     used.push(await turnsUsed(ops, task.client, task.agent, c.id));
   }
   return { talks, begun: used.some((n) => n > 0),
+    times: Math.max(0, ...used),
     spent: used.length > 0
       && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }

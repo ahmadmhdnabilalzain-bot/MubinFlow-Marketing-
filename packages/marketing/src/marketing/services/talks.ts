@@ -129,6 +129,9 @@ export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk,
   who: Agent, at: { now: string; period: string },
   todo: string, built: MarketingTask["builtFrom"]):
   Promise<string | null> {
+  const held = await waitingTask(tx, t, who);
+  if (held === null) return null;
+  if (held) return queuedAgain(tx, t, held, todo, built);
   const version = t.turns.length;
   const id = marketingTaskId(t.client, { kind: "start",
     artifact: "consult" as never, version, key: t.id, by: who });
@@ -140,6 +143,33 @@ export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk,
     createdAt: at.now };
   const w = await tx.create(t.client, "task", task);
   return w.ok || w.code === "exists" ? id : null;
+}
+
+/** The seat's one task waiting on `t` after its silence, told or not. */
+const silentOn = (t: MarketingTalk, x: MarketingTask) => {
+  const note = `waiting for consult ${t.id}`;
+  return x.state === "blocked" && x.blockedReason === "consult"
+    && marketingTalkTask(x)
+    && (x.blockedNote === note || x.blockedNote?.startsWith(`${note};`)
+      === true);
+};
+
+async function waitingTask(tx: Tx, t: MarketingTalk, who: Agent) {
+  const l = await tx.list(t.client, "task",
+    (x) => x.agent === who && silentOn(t, x));
+  return l.ok ? l.records[0] : null;
+}
+
+/** A held talk has one open matter: the same task is asked again, never
+ * a second one beside it. */
+async function queuedAgain(tx: Tx, t: MarketingTalk,
+  held: { record: MarketingTask; version: number }, todo: string,
+  built: MarketingTask["builtFrom"]) {
+  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
+    = held.record;
+  const w = await tx.replace(t.client, "task", { ...rest, todo,
+    builtFrom: built, state: "queued" }, held.version);
+  return w.ok ? rest.id : null;
 }
 
 /** Another talk the same task opened is still out: the opener runs
@@ -228,9 +258,7 @@ async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
  * no longer waits for that seat. A wake makes a task of its own, so the
  * one left waiting is found by the talk it waits on. */
 async function closeSilent(tx: Tx, t: MarketingTalk) {
-  const l = await tx.list(t.client, "task", (x) => x.state === "blocked"
-    && x.blockedReason === "consult" && marketingTalkTask(x)
-    && x.blockedNote === `waiting for consult ${t.id}`
+  const l = await tx.list(t.client, "task", (x) => silentOn(t, x)
     && !marketingTalkWaits(t).includes(x.agent));
   if (!l.ok) return false;
   for (const { record } of l.records) {

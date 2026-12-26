@@ -91,7 +91,8 @@ describe("a seat that stays silent on its talk", () => {
       (a) => a.subject.startsWith("talk "));
     expect(rows.ok && rows.records.map((a) => a.record.owner))
       .toEqual(["account-manager"]);
-    expect((await consults(h))[0]).toEqual(["blocked", "consult"]);
+    // and however long it stays silent, the queue holds one task for it
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     await end();
   }, 90_000);
 

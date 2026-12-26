@@ -254,3 +254,31 @@ describe.each(CHANNELS)("%s, Operations told", (channel) => {
       expect(await w.list("alarm")).toHaveLength(1);
     });
 });
+
+// One open matter a held talk: however long the seat stays silent, the
+// operator's queue holds one task for it, brought up to date each time.
+describe.each(CHANNELS)("%s, silent for days", (channel) => {
+  it.each(SIDES)("a silent %s leaves one task, closed with the talk",
+    async (side) => {
+      const w = await world(channel, side);
+      await w.carried();
+      const mine = async () => (await w.list("task"))
+        .filter((t) => t.agent === w.mute && t.key === "talk-1");
+      const notes = [];
+      for (let n = 0; n < 8; n += 1) {
+        expect(await w.pass(360)).toBeLessThanOrEqual(1);
+        const open = (await mine()).filter((t) => t.state !== "done");
+        expect(open.map((t) => [t.state, t.blockedReason]))
+          .toEqual([["blocked", "consult"]]);
+        notes.push(`${open[0]!.blockedNote} ${open[0]!.blockedAt}`);
+      }
+      // the count and the last time move with each wake
+      expect(new Set(notes).size).toBe(8);
+      expect(notes.at(-1)).toMatch(/asked \d+ times/);
+      w.seats.quiet = false;
+      await w.pass(360);
+      for (let n = 0; n < 4; n += 1) await w.pass(1);
+      expect((await w.talk()).state).toBe("confirmed");
+      expect((await mine()).filter((t) => t.state !== "done")).toEqual([]);
+    });
+});

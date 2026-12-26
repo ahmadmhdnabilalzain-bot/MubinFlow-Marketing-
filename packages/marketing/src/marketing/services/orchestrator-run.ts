@@ -102,7 +102,8 @@ async function askAgain(p: Ports, task: MarketingTask) {
   await marketingSetTask(p.store, task.client, task.id, "blocked", {
     reason: "consult", at: now.ok ? now.instant
       : "1970-01-01T00:00:00.000Z",
-    note: `waiting for consult ${owed.talks[0]!.id}` });
+    note: `waiting for consult ${owed.talks[0]!.id}; asked ${owed.times} `
+      + "times" });
   await marketingTellUnclosed(p, task.client, task.id);
 }
 
