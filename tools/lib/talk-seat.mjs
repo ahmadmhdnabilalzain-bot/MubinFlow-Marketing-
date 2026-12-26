@@ -69,7 +69,8 @@ export async function askerCheck(t, ask, work, save) {
   const v = await askUntil(t, t.asker,
     () => ask(`${FORM.confirm}\n${dataOf(work)}`), verdict, save);
   t.turns.push(turn(t, v ? (v.settled ? 'confirm' : 'again') : 'event',
-    v?.words ?? SILENT, v?.settled ? {} : { refusal: true }));
+    v?.words ?? SILENT, v?.settled ? {}
+      : { refusal: true, ...(v ? {} : { silent: true }) }));
   return v?.settled === true;
 }
 
@@ -107,7 +108,8 @@ async function receipt(t, ask, save) {
   if (silentHeld(t)) return LATER;
   const v = await askUntil(t, t.asker, ask, verdict, save);
   if (v) return v;
-  t.turns.push(turn(t, 'event', SILENT, { refusal: true }));
+  t.turns.push(turn(t, 'event', SILENT, { refusal: true,
+    silent: true }));
   await save?.();
   return LATER;
 }

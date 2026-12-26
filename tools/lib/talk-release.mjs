@@ -32,7 +32,9 @@ function released(value, how, done) {
     }
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
-    if (!held(value) || !how.wanted(value.id)) return value;
+    // a run that died while asking again left neither hold nor answer
+    if (!(held(value) || value.turns.at(-1)?.reasked)
+      || !how.wanted(value.id)) return value;
     done.push(value.id);
     return reopen(value, how.words, how.by);
   }
