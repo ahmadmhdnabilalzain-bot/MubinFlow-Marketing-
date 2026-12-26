@@ -17,7 +17,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
 import { held } from './talk-ruling.mjs';
 import { askerNo, goesOn } from './talk-state.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, asVerdict } from './talk-seat.mjs';
 import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
@@ -114,11 +114,6 @@ const TEAM = 'interaction: the ruling stops the trial: it goes to our '
 const made = (page) => String(page)
   .replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
   .replace(/\s+/g, ' ').trim();
-
-/** The director's look as the asker's verdict: the reply stays whole,
- * named as what it is, since a bare object is nobody's words. */
-const asVerdict = ({ settled, words }) => JSON.stringify({ settled,
-  words: `The director's reply to the new page: ${words}` });
 
 /** Only a page unlike the one ruled on meets the ruling, and only once the
  * director accepts it by `judge`; a no holds the talk. */

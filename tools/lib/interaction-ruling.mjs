@@ -6,13 +6,13 @@ import { fileHeld } from './held-file.mjs';
 import { PASS } from './interaction-plan.mjs';
 import { latestTalk, ruledStop } from './judge-talk.mjs';
 import { held, onNewWork } from './talk-ruling.mjs';
-import { askerCheck, checked } from './talk-seat.mjs';
+import { askerCheck, asVerdict, checked } from './talk-seat.mjs';
 import { LATER, settle } from './talks.mjs';
 
 /** The plan made once more on a ruling (`remake`), taken only where the
  * reviewer, reading it (`look`), says yes in its own words. */
 export function ruledRework(work, remake, look, keep) {
-  const read = async () => JSON.stringify(await look());
+  const read = async () => asVerdict(await look());
   return checked(onNewWork(work, remake, { free: true }),
     (t) => askerCheck(t, read, {}, keep));
 }
