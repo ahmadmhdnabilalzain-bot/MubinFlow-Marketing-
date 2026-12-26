@@ -2500,5 +2500,213 @@
         "claude-opus-5-6"
       ]
     }
+  ],
+  "positioning": {
+    "brand": {
+      "buyer": {
+        "who": "The owner or manager of a UAE business in a sector we build for",
+        "decides": "The owner or the manager",
+        "wants": "Everything their trade needs covered, with less documentation and manual work",
+        "source": "owner, LEDGER 4zd/4zf"
+      },
+      "today": [
+        {
+          "say": "Different systems for different parts of the same work",
+          "source": "owner, LEDGER 4zd/4zf"
+        }
+      ],
+      "cost": [
+        {
+          "say": "Documentation and manual work that eat the team's time",
+          "source": "owner, LEDGER 4zd/4zf"
+        }
+      ],
+      "difference": [
+        {
+          "say": "A complete solution built for one sector, instead of separate modules to join up",
+          "source": "owner, LEDGER 4zd/4zf"
+        },
+        {
+          "say": "We study the sector's requirements first, so one system covers them and there are no different systems to keep",
+          "source": "owner, LEDGER 4zd/4zf"
+        },
+        {
+          "say": "Less documentation and manual work, because more is automated",
+          "source": "owner, LEDGER 4zd/4zf"
+        }
+      ],
+      "proof": [],
+      "notYet": [
+        {
+          "say": "Name no rival, and never say the only or the first",
+          "source": "owner, LEDGER 4zd/4zf"
+        }
+      ]
+    },
+    "products": {
+      "Insurance Brokers": {
+        "buyer": {
+          "who": "The owner or manager of a UAE insurance brokerage",
+          "decides": "The owner or the manager",
+          "wants": "To run the whole brokerage with less paperwork and less manual work",
+          "source": "owner, LEDGER 4zd/4zf"
+        },
+        "today": [
+          {
+            "say": "Many brokerages run a separate quotation system, a CRM and an ERP that are not linked",
+            "source": "owner, LEDGER 4zd/4zf"
+          },
+          {
+            "say": "Their clients usually have no app: only the company has a system",
+            "source": "owner, LEDGER 4zd/4zf"
+          }
+        ],
+        "cost": [
+          {
+            "say": "Paperwork and manual work to carry the same work between systems that are not linked",
+            "source": "owner, LEDGER 4zd/4zf"
+          }
+        ],
+        "difference": [
+          {
+            "say": "One complete system built for insurance brokers, instead of a separate quotation system, CRM and ERP that are not linked",
+            "source": "owner, LEDGER 4zd/4zf"
+          },
+          {
+            "say": "The brokerage's customers get their own separate app, unlike today when only the company has a system: individuals with their family, companies with their fleet",
+            "source": "owner, LEDGER 4zd/4zf"
+          },
+          {
+            "say": "Quotations, CRM, finance and HR in one system with different access",
+            "source": "owner, LEDGER 4zd/4zf"
+          },
+          {
+            "say": "Less paperwork and less manual work, because more of it is automated",
+            "source": "owner, LEDGER 4zd/4zf"
+          }
+        ],
+        "access": [
+          {
+            "say": "One system with different access for the brokerage's own people",
+            "source": "owner, LEDGER 4zd/4zf"
+          }
+        ],
+        "proof": [],
+        "notYet": [
+          {
+            "say": "The customer app is not on an app store",
+            "source": "owner, LEDGER 4zd/4zf"
+          },
+          {
+            "say": "Say many brokerages, never a number and never a named rival",
+            "source": "owner, LEDGER 4zd/4zf"
+          }
+        ]
+      },
+      "Marketing": {
+        "buyer": {
+          "who": "A UAE company of any sector that would otherwise need a full marketing team",
+          "decides": "The owner or the manager",
+          "wants": "Its marketing done without building a full team",
+          "source": "owner, LEDGER 4zg"
+        },
+        "today": [
+          {
+            "say": "A company's marketing needs a full team of its own",
+            "source": "owner, LEDGER 4zg"
+          }
+        ],
+        "cost": [
+          {
+            "say": "A full marketing team to build and keep",
+            "source": "owner, LEDGER 4zg"
+          }
+        ],
+        "difference": [
+          {
+            "say": "One marketing manager is enough, instead of a full marketing team in the company",
+            "source": "owner, LEDGER 4zg"
+          },
+          {
+            "say": "A company of any sector uses it directly",
+            "source": "owner, LEDGER 4zg"
+          }
+        ],
+        "proof": [],
+        "notYet": [
+          {
+            "say": "Say the need for a team, never a promise about anyone's job",
+            "source": "owner, LEDGER 4zg"
+          },
+          {
+            "say": "Never sell it by a demo: a company opens it and uses it",
+            "source": "owner, LEDGER 4zg"
+          }
+        ]
+      },
+      "Projects": {
+        "buyer": {
+          "who": "A UAE developer or consultant running a building project, with the main contractor on the same record",
+          "decides": "The developer or the consultant",
+          "wants": "The whole project in one live record, from design to handover",
+          "source": "owner, LEDGER 5bi"
+        },
+        "today": [
+          {
+            "say": "Drawings, approvals, site, quality, people and money are kept apart from one another",
+            "source": "owner, LEDGER 5bi"
+          }
+        ],
+        "cost": [
+          {
+            "say": "The whole project is not in one live record",
+            "source": "owner, LEDGER 5bi"
+          }
+        ],
+        "difference": [
+          {
+            "say": "One live record of the whole project, instead of drawings, approvals, site, quality, people and money kept apart",
+            "source": "owner, LEDGER 5bi"
+          },
+          {
+            "say": "Each party sees its own view of the same record",
+            "source": "owner, LEDGER 5bi"
+          },
+          {
+            "say": "What was specified is set against what was submitted, clause by clause",
+            "source": "owner, LEDGER 5bi"
+          },
+          {
+            "say": "Every decision has a clock and is held by one company",
+            "source": "owner, LEDGER 5bi"
+          },
+          {
+            "say": "Every screen in English and Arabic",
+            "source": "owner, LEDGER 5bi"
+          }
+        ],
+        "proof": [],
+        "notYet": [
+          {
+            "say": "No compliance, certification or regulator acceptance is claimed",
+            "source": "owner, LEDGER 5bi"
+          },
+          {
+            "say": "The specification's example names and figures are never shown as real",
+            "source": "owner, LEDGER 5bi"
+          }
+        ]
+      }
+    }
+  },
+  "productSources": [
+    {
+      "product": "insurance-brokers",
+      "file": "docs/briefs/site-v3-client/insurance-brokers.md"
+    },
+    {
+      "product": "projects",
+      "file": "docs/briefs/site-v3-client/projects.md"
+    }
   ]
 }

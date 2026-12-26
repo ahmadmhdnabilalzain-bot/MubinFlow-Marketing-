@@ -15,7 +15,7 @@ import { expectedOf, guardFaults } from './lib/site-guard.mjs';
 import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
 import { productSetFaults, projectFaults }
   from './lib/site-owner-facts.mjs';
-import { ownProductBlock } from './lib/site-product-sources.mjs';
+import { productBlock } from './lib/site-product-sources.mjs';
 import { spendProblems } from './lib/spend-rule.mjs';
 import { gatedFetch, readUsage, withUsage } from './lib/usage.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
@@ -43,9 +43,15 @@ test('5bi: the order holds the three live products of its brief', () => {
   assert.deepEqual(suiteRecordOf(ORDER).live, LIVE);
 });
 
-test('5bi: the Projects summary reaches our own site only', () => {
-  assert.match(ownProductBlock(ORDER), /product source \(projects/);
-  assert.equal(ownProductBlock({ ownSite: false }), '');
+test('a product file filed on an order reaches its agents', () => {
+  const file = path.join(tmp(), 'stock.md');
+  fs.writeFileSync(file, 'Counts every shelf.\n');
+  const block = productBlock({ productSources: [{ product: 'Stock', file }] });
+  assert.match(block, /product source \(Stock;[^\n]*\nCounts every shelf\./);
+  // no flag adds one, and a filed file that is not there is refused
+  assert.equal(productBlock({ ownSite: true }), '');
+  assert.throws(() => productBlock({ productSources: [{ product: 'Stock',
+    file: `${file}.gone` }] }), /ENOENT/);
 });
 
 test('5bi: a concept that leaves Projects out is refused', () => {
