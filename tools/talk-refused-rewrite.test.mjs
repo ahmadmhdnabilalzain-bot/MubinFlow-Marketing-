@@ -49,7 +49,8 @@ async function brief(again) {
   const ask = async (q) => {
     // the writer checks the changed Arabic on the ruling and takes it
     if (q.task.includes('"new"')) {
-      return { text: '{"settled":true,"words":"meant now"}' };
+      return { text:
+        '{"settled":true,"putRight":true,"words":"meant now"}' };
     }
     if (/"stands"/.test(q.system + q.task)) return { text: await rule() };
     if (/"confirmed"/.test(q.system)) return { text: had('I have it.') };

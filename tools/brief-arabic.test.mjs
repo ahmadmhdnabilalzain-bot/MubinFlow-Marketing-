@@ -135,7 +135,8 @@ test('4ta talks: a lost reading keeps the draft; a writer never content'
           : `${MARK}${'ا'.repeat(takes)} `) };
     }
     if (task.includes(`${MARK}${MARK}`)) {
-      return { text: '{"settled":true,"words":"I take it."}' };
+      return { text:
+        '{"settled":true,"putRight":true,"words":"I take it."}' };
     }
     if (who === briefWriter() && task.startsWith('[')) {
       if (down) throw new Error('the writer run failed');
@@ -185,7 +186,8 @@ test('after a no: the maker gets the refused text; writer checks', async () => {
       }
       if (t.includes(fresh)) {
         checks.push(task);
-        return { text: JSON.stringify({ settled: takes, words: 'Read it.' }) };
+        return { text: JSON.stringify({ settled: takes, putRight: takes,
+          words: 'Read it.' }) };
       }
       return { text: JSON.stringify({ settled: false, words: 'Not meant.',
         open: [{ id: 'line-1', why: 'says another thing' }] }) };

@@ -15,9 +15,11 @@ import { had, ruled } from './lib/had-testkit.mjs';
 const LINES = ['Open daily.', 'Next step'];
 const BAD = ['يفتح كل يوم سيئ', 'الخطوة التالية سيئ'];
 const GOOD = ['يفتح كل يوم', 'الخطوة التالية'];
+/** The text under the eye, without what is said of refused ones. */
+const work = (q) => q.task.split(' Refused before')[0];
 const say = (settled, words = 'As read.') => JSON.stringify({ settled,
-  words, open: settled ? [] : [{ id: 'line-1', why: 'wrong sense' },
-    { id: 'line-2', why: 'wrong sense' }] });
+  words, putRight: settled, open: settled ? [] : ['line-1', 'line-2']
+    .map((id) => ({ id, why: 'wrong sense' })) });
 
 /** `ar`'s lines for the lines `q` asks for. */
 const said = (q, ar) => JSON.stringify(JSON.parse(q.task)
@@ -41,8 +43,8 @@ function seats({ ruledRoad, odd = {}, still = false }) {
     read: () => say(!ruledRoad),
     rule: () => ruled('Say the offer only.', false),
     have: () => had('I have it.'),
-    check: (q) => JSON.stringify({ settled: !q.task.includes('سيئ'),
-      words: 'As read.' }),
+    check: (q) => JSON.stringify({ settled: !work(q).includes('سيئ'),
+      putRight: !work(q).includes('سيئ'), words: 'As read.' }),
   };
   const ask = async (q) => {
     const m = move(q);
@@ -227,8 +229,8 @@ for (const [name, then] of [['a new English version', [V2]],
       maker: (q) => said(q, !lax.on && q.system.includes(
         'The ruling, which you follow') ? GOOD : BAD),
       read: () => say(lax.on),
-      check: (q) => JSON.stringify({ words: 'As read.',
-        settled: lax.on || !q.task.includes('سيئ') }) } });
+      check: (q) => JSON.stringify({ words: 'As read.', putRight: true,
+        settled: lax.on || !work(q).includes('سيئ') }) } });
     const b = bench(stand);
     await later(t, b, 12, LINES);
     lax.on = true;
@@ -256,7 +258,7 @@ test('a mend that is not Arabic, taken by the writer: a row', async (t) => {
   let n = 0;
   const stand = seats({ ruledRoad: false, odd: {
     maker: (q) => (n++ ? JSON.stringify(JSON.parse(q.task)) : said(q, BAD)),
-    read: (q) => say(!q.task.includes('سيئ')) } });
+    read: (q) => say(!work(q).includes('سيئ')) } });
   const b = bench(stand);
   await later(t, b, 165, LINES);
   assert.equal(b.rows().length, 1);
@@ -280,7 +282,7 @@ test('after "stands" the maker writes one more, and it is read', async (t) => {
   clock(t);
   const stand = seats({ ruledRoad: true,
     odd: { rule: () => ruled('It goes as it is.', true),
-      read: (q) => say(!q.task.includes('سيئ')) } });
+      read: (q) => say(!work(q).includes('سيئ')) } });
   const b = bench(stand);
   const r = await later(t, b, 3, LINES);
   assert.equal(r.briefArabic?.ar, GOOD.join('\n'), String(r));
@@ -316,7 +318,8 @@ const stands = (next) => seats({ ruledRoad: true, odd: {
   rule: () => ruled('It goes as it is.', true),
   maker: (q) => said(q, q.system.includes('The ruling, which you follow')
     ? next : BAD),
-  read: (q) => say(next !== BAD && q.task.includes(next[0])) } });
+  read: (q) => (next !== BAD && q.task.includes(next[0])
+    ? '{"settled":true,"words":"As read.","open":[]}' : say(false)) } });
 
 test('the same text back is bought once, then only held', async (t) => {
   const stand = stands(BAD);
@@ -327,3 +330,12 @@ test('the same text back is bought once, then only held', async (t) => {
     && c.q.system.includes('The ruling, which you follow')).length;
   assert.ok(paid <= 2, `${paid} paid translations`);
 });
+
+for (const [name, next] of [['a full stop', [`${BAD[0]}.`, BAD[1]]],
+  ['one hamza', [BAD[0].replace('سيئ', 'سيء'), BAD[1]]]]) {
+  test(`the refused text with ${name} is still refused`, async (t) => {
+    const b = bench(stands(next));
+    await spin(t, b);
+    assert.equal(b.read().briefArabic, undefined);
+  });
+}

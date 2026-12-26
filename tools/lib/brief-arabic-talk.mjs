@@ -66,12 +66,19 @@ const textOf = (run, q) => run.ask({ channel: CHANNEL, ...q })
 const said = (run, seat, move, task) => textOf(run,
   { seat, system: talkSystem(seat, move), task });
 
+/** After a refusal every text goes back to the one who refused it, and
+ * only a yes declared to that finding lets it be filed. */
+const DECLARE = ' A text was refused before, as given with why. Where you '
+  + 'accept this one, add "putRight": true, only if it puts that finding '
+  + 'right.';
+const undeclared = (run, value) => run.kept.refused.length > 0
+  && value.settled === true && value.putRight !== true;
+
 /** The writer's reading of the draft, strictly read; else undefined. */
-const readingOf = (ids) => (text) => {
-  const got = readSaid(text, { key: 'settled', also: ['open'] });
-  if (got.kind === 'unreadable' || verdictFaults(got.value, ids).length) {
-    return undefined;
-  }
+const readingOf = (run, ids) => (text) => {
+  const got = readSaid(text, { key: 'settled', also: ['open', 'putRight'] });
+  if (got.kind === 'unreadable' || verdictFaults(got.value, ids).length
+    || undeclared(run, got.value)) return undefined;
   return { settled: got.value.settled, words: got.words,
     open: got.value.open ?? [] };
 };
@@ -100,7 +107,7 @@ async function reading(run, t) {
     .filter((l) => !open.size || open.has(l.id));
   // the same text back uses up a try: read once more as the same, then
   // held until a release
-  const same = kept.no?.print === printOf(ar);
+  const same = kept.no?.print === refusedPrint(ar);
   if (same && repeated(t) > 1) {
     t.turns.push({ by: t.to, kind: 'event', text: TWICE, refusal: true,
       at: new Date().toISOString() });
@@ -108,15 +115,16 @@ async function reading(run, t) {
     return LATER;
   }
   const v = await receipt(t, () => textOf(run, { seat: briefWriter(),
-    system: `${CONFIRM}${same ? SAME_TEXT : ''}${before(run)}`,
+    system: `${CONFIRM}${same ? SAME_TEXT : ''}${before(run)}${
+      kept.refused.length ? DECLARE : ''}`,
     task: JSON.stringify(sent) }),
   run.save,
-  briefWriter(), readingOf(sent.map((l) => l.id)));
+  briefWriter(), readingOf(run, sent.map((l) => l.id)));
   if (v === LATER) return LATER;
   kept.open = v.open;
   if (!v.settled) {
     kept.made = undefined;
-    kept.no = { print: printOf(ar), words: v.words };
+    kept.no = { print: refusedPrint(ar), words: v.words };
   }
   return { settled: v.settled, words: v.words };
 }
@@ -214,8 +222,11 @@ const ruledWork = (run) => Object.assign(async (order) => {
 const writerChecks = (run) => async (t) => {
   const { kept, ar, lines } = run;
   const yes = await askerCheck(t, async (task) => {
-    const text = await said(run, briefWriter(), 'confirm', task);
-    return readSaid(text).kind === 'unreadable' ? '' : text;
+    const text = await said(run, briefWriter(), 'confirm',
+      `${task}\n${before(run)}${kept.refused.length ? DECLARE : ''}`);
+    const got = readSaid(text, { also: ['putRight'] });
+    return got.kind === 'unreadable' || undeclared(run, got.value) ? ''
+      : text;
   }, { lines, ar }, run.save);
   if (!yes && !t.turns.at(-1).silent) {
     refuse(run, t.turns.at(-1).text);
@@ -231,7 +242,7 @@ const NOT_LIFTED = `${cannotLift([{ finding: 'the writer refused this '
 
 /** True where `t` ended on a "stands" over text the writer refused. */
 const overRefused = (run, t) => Boolean(t && !unsettled(t) && t.ruler
-  && t.stands !== false && run.kept.no?.print === printOf(run.ar));
+  && t.stands !== false && run.kept.no?.print === refusedPrint(run.ar));
 
 const spec = (run, id, fresh = !run.ar.length) => ({
   id: `${PREFIX}${id}`, channel: CHANNEL, opener: briefWriter(),
