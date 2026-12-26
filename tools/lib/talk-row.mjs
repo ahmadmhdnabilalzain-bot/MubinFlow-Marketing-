@@ -30,13 +30,24 @@ export function talkRow(talk) {
     throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
       + 'in no job, so its road must name one (talk-home atHome)');
   }
-  noteTalk(talk, jobOf(home), talk.id);
+  noteTalk(talk, rowsAt(home), talk.id);
 }
+
+const rowsAt = (home) => (home.on ? { on: home.on,
+  order: home.job ?? home.on.jobNumber ?? home.on.orderId } : jobOf(home));
 
 /** A closed talk's row goes: that one, no later talk's. */
 export function rowClosed(talk) {
   const home = homeOf(talk);
-  if (!home) return;
+  if (!home) return false;
+  if (home.on) {
+    const rows = home.on.approvals;
+    const i = rows?.findIndex((r) => r.kind === 'held'
+      && r.matter === talk.id) ?? -1;
+    if (i >= 0) rows.splice(i, 1);
+    return i >= 0;
+  }
   const at = jobOf(home);
   changeRows(path.join(at.dir, 'order.json'), at.order, talk.id, () => null);
+  return false;
 }

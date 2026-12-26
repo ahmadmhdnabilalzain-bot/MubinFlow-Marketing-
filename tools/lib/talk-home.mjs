@@ -17,5 +17,17 @@ export function homed(value, file, job) {
   return value;
 }
 
-/** { file, job? } of `talk`, or undefined where it is filed nowhere. */
+/** A road says once where the job of its `talks` list is: { file, job? },
+ * or { on: order, job? } where it holds the order and saves it itself. */
+export const atHome = (talks, home) => {
+  homes.set(talks, home);
+  return talks;
+};
+
+/** Talk `talk` of `talks` takes the list's home where it has none. */
+export function fromList(talks, talk) {
+  if (homes.has(talks) && !homes.has(talk)) homes.set(talk, homes.get(talks));
+}
+
+/** The home of `talk`, or undefined where it is filed nowhere. */
 export const homeOf = (talk) => homes.get(talk);

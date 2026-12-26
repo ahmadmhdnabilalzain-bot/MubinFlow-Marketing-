@@ -25,7 +25,7 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
-import { homed } from './talk-home.mjs';
+import { fromList, homed, homeOf } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -285,7 +285,9 @@ export async function settle(talks, spec,
   } finally {
     // however the road then stops (a throw, an exit code, a printed
     // line): a talk left ruled or silent has told, a closed one is off
-    told(talks[i]);
+    fromList(talks, talks[i]);
+    // a row on the order in memory is saved with it
+    if (told(talks[i])) await spec.save?.();
   }
   return talks[i];
 
@@ -309,6 +311,8 @@ export async function settle(talks, spec,
 }
 
 function told(t) {
-  if (!unsettled(t)) rowClosed(t);
-  else if (t.ruler !== undefined || silentHeld(t)) talkRow(t);
+  if (!unsettled(t)) return rowClosed(t);
+  if (t.ruler === undefined && !silentHeld(t)) return false;
+  talkRow(t);
+  return Boolean(homeOf(t).on);
 }
