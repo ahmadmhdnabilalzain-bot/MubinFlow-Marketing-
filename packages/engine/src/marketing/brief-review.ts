@@ -5,7 +5,6 @@ import {
   marketingSameField,
 } from "./brief-standing";
 import type { BriefStanding } from "./brief-standing";
-import { marketingBriefAssumed } from "./brief-assumed";
 
 /** Every reason a brief is returned. */
 export const BRIEF_FAULT_CODES = [
@@ -64,9 +63,6 @@ function valueAt(body: unknown, path: string): unknown {
 
 const isAsk = (v: unknown) => typeof v === "object" && v !== null
   && "notKnown" in v;
-/** An assumed value is graded as such and is never the client's word. */
-const isAssumed = (v: unknown) => typeof v === "object" && v !== null
-  && "assumed" in v;
 
 /** A figure written before the currency, in either script's digits.
  * It only sources a stated figure: a price of goods written this way
@@ -97,7 +93,7 @@ function valueFaults(i: BriefReadInput): BriefFault[] {
         : fault("already-answered", field,
           "the client's own notes already answer this");
     }
-    if (!STATED_ONLY.includes(field) || isAssumed(v)) return [];
+    if (!STATED_ONLY.includes(field)) return [];
     const own = `${i.stated}\n${i.entered ?? ""}`;
     return sourced(field, v, own) ? [] : fault("unsourced-value", field,
       "a value is stated, and the client's notes do not hold it");
@@ -115,7 +111,7 @@ function evidenceFaults(i: BriefReadInput): BriefFault[] {
       ? [`competitors.${n}.evidence`] : []);
   return [...own, ...rival].map((field) => ({
     code: "observed-as-stated" as const, field,
-    why: "the client wrote nothing, so this is observed or assumed, "
+    why: "the client wrote nothing, so this is observed, "
       + "not the client's word" }));
 }
 
@@ -129,9 +125,7 @@ BriefFault[] {
     !have.some((f) => marketingSameField(f, g.field))).map((g) => ({
     code: "no-question" as const, field: g.field,
     why: "the brief says not known and the client is never asked" }));
-  // An assumed field is still put to the client, to confirm or replace.
-  const open = [...gaps.map((g) => g.field),
-    ...marketingBriefAssumed(body).map((a) => a.field)];
+  const open = gaps.map((g) => g.field);
   const stale = have.filter((f) =>
     !open.some((g) => marketingSameField(f, g))).map((f) => ({
     code: "question-without-gap" as const, field: f,
@@ -145,13 +139,6 @@ BriefFault[] {
   return [...missing, ...stale, ...redundant];
 }
 
-/** The standing, with what is assumed shown beside it. */
-function withAssumed(body: unknown): BriefStanding {
-  const assumed = marketingBriefAssumed(body);
-  const st = marketingBriefStanding(body);
-  return assumed.length === 0 ? st : { ...st, assumed };
-}
-
 /** The brief read: its faults, or its standing when it is signable. A
  * brief that is `awaiting-client` is signable. */
 export function marketingBriefReview(i: BriefReadInput):
@@ -160,24 +147,5 @@ export function marketingBriefReview(i: BriefReadInput):
   const faults = [...valueFaults(i), ...evidenceFaults(i),
     ...questionFaults(i.body, i.recorded ?? [])];
   return faults.length > 0 ? { ok: false, faults }
-    : { ok: true, standing: withAssumed(i.body) };
-}
-
-/** The brief fields the agency's recommendation leans on: where the
- * brief says "not known" at one, the recommendation states its
- * assumption. The recommendation itself never waits for an answer. */
-export const BRIEF_RECOMMENDATION_FIELDS = [
-  "budget.mediaMonthly", "budget.agencyFee",
-  "goalTargetCeilingLeadDefinition.baselineValue",
-  "goalTargetCeilingLeadDefinition.targetValue",
-  "goalTargetCeilingLeadDefinition.costCeiling",
-] as const;
-
-/** The fields the recommendation leans on that the brief leaves "not
- * known" and the recommendation does not state an assumption for. */
-export function marketingUnassumed(brief: unknown, assumed:
-  readonly { field: string }[]): string[] {
-  return marketingBriefAsks(brief).map((a) => a.field).filter((f) =>
-    BRIEF_RECOMMENDATION_FIELDS.some((r) => marketingSameField(r, f))
-    && !assumed.some((a) => marketingSameField(a.field, f)));
+    : { ok: true, standing: marketingBriefStanding(i.body) };
 }

@@ -84,11 +84,6 @@ function settle(artifact: string, body: any) {
       + "go on advertising?", why: "It sets the size of every plan." }] };
   }
   if (artifact === "research-dossier" && body.summary) unsaid(body);
-  if (artifact === "agency-recommendation" && body.tiers) {
-    body.assumed = { assumptions: [{ field: "budget.mediaMonthly",
-      assumed: "The sums the client enters at set-up stand for it.",
-      because: "The brief says not known: the client enters them." }] };
-  }
 }
 
 const NK = (what: string) => ({ notKnown: what, askedOf: "the owner" });

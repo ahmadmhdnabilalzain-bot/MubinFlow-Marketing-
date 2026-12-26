@@ -9,7 +9,6 @@
     {"heading": "Tiers", "key": "tiers"},
     {"heading": "What is measured", "key": "measures"},
     {"heading": "What we advise against", "key": "notDoing"},
-    {"heading": "What we assumed", "key": "assumed"},
     {"heading": "Questions for you", "key": "openQuestions"},
     {"heading": "The choice", "key": "ask"}
   ],
@@ -25,9 +24,8 @@
       "tiers": {"$ref": "#/$defs/__schema31"},
       "measures": {"$ref": "#/$defs/__schema46"},
       "notDoing": {"$ref": "#/$defs/__schema48"},
-      "assumed": {"$ref": "#/$defs/__schema50"},
-      "openQuestions": {"$ref": "#/$defs/__schema52"},
-      "ask": {"$ref": "#/$defs/__schema53"}
+      "openQuestions": {"$ref": "#/$defs/__schema50"},
+      "ask": {"$ref": "#/$defs/__schema51"}
     },
     "required": [
       "summary",
@@ -38,7 +36,6 @@
       "tiers",
       "measures",
       "notDoing",
-      "assumed",
       "openQuestions",
       "ask"
     ],
@@ -1140,60 +1137,6 @@
         "aim": 300
       },
       "__schema50": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "assumptions": {
-                "minItems": 1,
-                "type": "array",
-                "items": {"$ref": "#/$defs/__schema51"}
-              }
-            },
-            "required": ["assumptions"],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "notApplicable": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100000,
-                "aim": 300
-              }
-            },
-            "required": ["notApplicable"],
-            "additionalProperties": false
-          }
-        ]
-      },
-      "__schema51": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 120
-          },
-          "assumed": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 300
-          },
-          "because": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 300
-          }
-        },
-        "required": ["field", "assumed", "because"],
-        "additionalProperties": false
-      },
-      "__schema52": {
         "type": "array",
         "items": {
           "type": "string",
@@ -1202,7 +1145,7 @@
           "aim": 300
         }
       },
-      "__schema53": {
+      "__schema51": {
         "type": "string",
         "minLength": 1,
         "maxLength": 100000,

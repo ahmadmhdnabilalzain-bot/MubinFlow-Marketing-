@@ -6,7 +6,6 @@ import {
   MarketingEvidence,
   MarketingMeasure,
   marketingKnownAsked,
-  marketingKnownAskedAssumed as KAA,
   marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
@@ -63,11 +62,11 @@ const BusinessGoal = marketingSection({
 
 const GoalTargetCeilingLeadDefinition = marketingSection({
   metric: text(1, 160),
-  baselineValue: KAA(z.number()),
+  baselineValue: KA(z.number()),
   baselineSource: text(1, 200),
-  targetValue: KAA(z.number()),
-  targetDate: KAA(IsoDate),
-  costCeiling: KAA(Money),
+  targetValue: KA(z.number()),
+  targetDate: KA(IsoDate),
+  costCeiling: KA(Money),
   resultDefinition: text(1, 160),
   leadDefinition: z.strictObject({
     counts: marketingProse(600),
@@ -83,9 +82,9 @@ const GoalTargetCeilingLeadDefinition = marketingSection({
 });
 
 const Budget = marketingSection({
-  mediaMonthly: KAA(Money),
+  mediaMonthly: KA(Money),
   vatBasis: marketingKnownAsked(z.enum(["included", "excluded"])),
-  agencyFee: KAA(Money),
+  agencyFee: KA(Money),
   platformPayer: KA(z.enum(["client-card", "agency-card", "invoiced"])),
   resultsBoughtAtCeiling: Reckoning,
   extraResultsNeeded: Reckoning,

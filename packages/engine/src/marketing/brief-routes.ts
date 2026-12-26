@@ -3,17 +3,16 @@
 // screen, a tick box (`LEDGER.md` 4br), a point the agents take up
 // with the client as the case needs (4le), or a field the agency
 // works out once its own inputs are in.
-// A field of a goal or budget may also be assumed (see brief-assumed).
 
 /** How a field is answered. */
 export type BriefRoute =
-  | { kind: "setup-field"; label: string; assumable?: true }
+  | { kind: "setup-field"; label: string }
   | { kind: "tick-box"; label: string }
   | { kind: "one-question"; label: string }
   | { kind: "follows"; label: string; from: readonly string[] };
 
-const SF = (label: string, assumable?: true): BriefRoute =>
-  ({ kind: "setup-field", label, ...(assumable ? { assumable } : {}) });
+const SF = (label: string): BriefRoute =>
+  ({ kind: "setup-field", label });
 const TB = (label: string): BriefRoute => ({ kind: "tick-box", label });
 const ONE = (label: string): BriefRoute =>
   ({ kind: "one-question", label });
@@ -34,17 +33,17 @@ export const BRIEF_ROUTES: readonly (readonly [string, BriefRoute])[] = [
   ["people.dayToDayContact", SF("Day-to-day contact")],
   ["people.brandVoiceOwner", SF("Who owns the brand voice")],
   ["people.veto", SF("Who may veto, and on what")],
-  [`${G}.baselineValue`, SF("Where the goal stands today", true)],
-  [`${G}.targetValue`, SF("The goal", true)],
-  [`${G}.targetDate`, SF("The date for the goal", true)],
-  [`${G}.costCeiling`, SF("Most to pay for one result", true)],
+  [`${G}.baselineValue`, SF("Where the goal stands today")],
+  [`${G}.targetValue`, SF("The goal")],
+  [`${G}.targetDate`, SF("The date for the goal")],
+  [`${G}.costCeiling`, SF("Most to pay for one result")],
   [`${G}.valueFirstVisit`, SF("Value of a first visit")],
   [`${G}.valueTwelveMonth`, SF("Value of a customer over a year")],
   [`${G}.closeRates.*.rate`, SF("Close rate at each step")],
   [`${G}.capacityCeiling`, SF("Most the business can serve a month")],
-  ["budget.mediaMonthly", SF("Monthly media budget", true)],
+  ["budget.mediaMonthly", SF("Monthly media budget")],
   ["budget.vatBasis", TB("Budget includes VAT, or excludes it")],
-  ["budget.agencyFee", SF("Agency fee", true)],
+  ["budget.agencyFee", SF("Agency fee")],
   ["budget.platformPayer", TB("Who pays the ad platforms")],
   ["budget.resultsBoughtAtCeiling.results", { kind: "follows",
     label: "Worked out from the budget and the ceiling",
