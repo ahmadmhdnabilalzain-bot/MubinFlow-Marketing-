@@ -8,6 +8,7 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { chatDesk, type DeskEngine, type DeskTurn }
   from "../src/server/chat-desk";
+import { releaseRow } from "../../../tools/lib/talk-release.mjs";
 import { markSent, settleChatTalks }
   from "../../../tools/lib/chat-settle.mjs";
 import { chatSession } from "../../../tools/lib/gen-loop-chat.mjs";
@@ -136,7 +137,15 @@ function world() {
   const run = async (times: number) => {
     for (let i = 0; i < times; i += 1) await after(10 * MIN);
   };
-  return { w, dir, say, rows, got, passed, run, after };
+  /** The held row released, the checker asked as a release asks it. */
+  const release = async () => {
+    const [row] = JSON.parse(fs.readFileSync(path.join(dir, "held.json"),
+      "utf8")) as { matter: string }[];
+    await releaseRow(path.join(dir, "order.json"), "INT-intake-demo",
+      { matter: row!.matter, words: "", by: "clock", clock: true },
+      { chat });
+  };
+  return { w, dir, say, rows, got, passed, run, after, release };
 }
 
 /** 30 hours of the clock; the hours at which the checker was asked. */
@@ -222,6 +231,21 @@ describe("the reply's checker", () => {
       await x.run(180);
       expect(x.got().filter((t) => t === PRICE)).toHaveLength(1);
       expect(x.got().filter((t) => t === SUNDAY)).toHaveLength(1);
+      expect(x.rows()).toEqual([]);
+    });
+
+  it("released, the yes late: the same reply goes, nothing drafted",
+    async () => {
+      const x = world();
+      await x.say("m1", "What is the price?");
+      expect(x.got()).toEqual([]);
+      const made = x.w.calls;
+      x.w.speaks = true;
+      vi.setSystemTime(START + 11 * MIN);
+      await x.release();
+      await x.run(40);
+      expect(x.got()).toEqual([PRICE]);
+      expect(x.w.calls, "the one yes, nothing drafted anew").toBe(made + 1);
       expect(x.rows()).toEqual([]);
     });
 });
