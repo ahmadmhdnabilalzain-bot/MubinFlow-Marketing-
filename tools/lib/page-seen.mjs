@@ -23,6 +23,8 @@ export const SIZES = [{ width: 1440, height: 900 },
   // at rest only: a tablet's width, and the dark scheme
   { width: 900, height: 900, name: '900', rest: true },
   { width: 1440, height: 900, name: 'dark', scheme: 'dark', rest: true }];
+// views looked at side by side, each in its own context of one browser
+const LANES = 4;
 const DAY = new Date('2026-01-01T08:00:00Z');
 // and letters placed one by one, so an invisible mark between two of them
 // does not move the next by a part of a pixel
@@ -172,14 +174,19 @@ async function take({ browser, site, dir, shots }, name, size) {
 }
 
 /** One take of every page at every width: { "page@width": … }. */
-async function takeAll(at, pages) {
-  const out = {};
-  for (const name of pages) {
-    for (const size of SIZES) {
-      out[`${name}@${size.name ?? size.width}`] = await take(at, name, size);
+async function takeAll(at, pages, lanes) {
+  const jobs = pages.flatMap((name) => SIZES.map((size) => ({ name, size })));
+  const got = [];
+  let next = 0;
+  const lane = async () => {
+    while (next < jobs.length) {
+      const i = next++;
+      got[i] = await take(at, jobs[i].name, jobs[i].size);
     }
-  }
-  return out;
+  };
+  await Promise.all(Array.from({ length: lanes }, lane));
+  return Object.fromEntries(jobs.map((j, i) =>
+    [`${j.name}@${j.size.name ?? j.size.width}`, got[i]]));
 }
 
 /** One view from its two takes: a state counts only where both found it
@@ -198,7 +205,7 @@ const marks = (all) => Object.entries(all)
  * the print of what is served, and each view's pictures on disk. `unshown`
  * names what no picture holds, for the judge. { cannot: why } where no
  * honest answer can be given. `keep`: a folder where looks are kept. */
-export async function seenOf(dir, { keep } = {}) {
+export async function seenOf(dir, { keep, lanes = LANES } = {}) {
   if (!fs.existsSync(dir)) return { cannot: 'the build is not on disk' };
   const root = path.resolve(dir);
   const pages = pagesIn(root);
@@ -213,8 +220,8 @@ export async function seenOf(dir, { keep } = {}) {
     browser = await chromium.launch();
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
-    const one = await takeAll(at(), pages);
-    const two = await takeAll(at(), pages);
+    const one = await takeAll(at(), pages, lanes);
+    const two = await takeAll(at(), pages, lanes);
     const moved = Object.keys(one).find((k) => ['words', 'picture']
       .some((x) => one[k][x] !== two[k][x]));
     if (moved) {
