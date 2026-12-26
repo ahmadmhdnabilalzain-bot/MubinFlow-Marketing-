@@ -15,9 +15,8 @@ test('the approved version is kept beside the waiting one', () => {
     awaiting: [{ artifact: 'website-brief', version: 2,
       doc: path.join(dir, 'two.json'),
       since: '2026-12-02T08:00:00Z' }],
-    records: [{ artifact: 'website-brief', kind: 'sign-off',
-      verdict: 'approved', version: 1, typed: 'approve',
-      files: [path.join(dir, 'one.json')] }] };
+    clientApproved: { 'website-brief': { version: 1,
+      file: path.join(dir, 'one.json') } } };
   fs.writeFileSync(file, JSON.stringify(order));
   for (const [doc, words] of [[path.join(dir, 'one.json'),
     'The first words'], [path.join(dir, 'two.json'),

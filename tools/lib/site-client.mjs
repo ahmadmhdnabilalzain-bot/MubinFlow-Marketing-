@@ -72,11 +72,12 @@ function waitingDoc(file, order, artifact, mark) {
 /** The version the client last approved, or nothing: it stays theirs to
  * read while a newer one waits. */
 function approvedDoc(file, order, artifact) {
-  const last = order.records?.findLast((r) => r.kind === 'sign-off'
-    && r.artifact === artifact && r.verdict === 'approved' && r.files?.[0]);
-  if (!last) return {};
-  const raw = fs.readFileSync(waitFile(file, order, last.files[0]), 'utf8');
-  return { approved: { version: last.version ?? 1, ...contentOf(artifact,
+  // only the copy kept at the client's own yes: any other file may have
+  // been written over by a version they never saw
+  const kept = order.clientApproved?.[artifact];
+  if (!kept) return {};
+  const raw = fs.readFileSync(waitFile(file, order, kept.file), 'utf8');
+  return { approved: { version: kept.version, ...contentOf(artifact,
     byLanguage(artifact, JSON.parse(raw).body)) } };
 }
 

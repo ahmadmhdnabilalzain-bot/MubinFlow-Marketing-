@@ -98,3 +98,28 @@ test('an empty note or a document not waiting is refused', async () => {
   assert.equal((await askDocChange(file, 'measurement-plan',
     { note: 'x', by, shown })).code, 'not-ready');
 });
+
+test('words written over an approved document are never shown as '
+  + 'approved', async () => {
+  const { file, order } = await approvalOrder();
+  const at = order.awaiting.find((a) => a.artifact === 'website-brief');
+  const r = await approveSiteDocs(file,
+    { typed: WORD, by, shown: shownOf(siteDocsView(file)) });
+  assert.equal(r.ok, true);
+  // a new version is filed at the same path, signed by our own seat
+  const doc = JSON.parse(fs.readFileSync(at.doc, 'utf8'));
+  doc.body.marker = 'NEW UNSEEN WORDS';
+  fs.writeFileSync(at.doc, JSON.stringify(doc));
+  const now = orderOf(file);
+  now.records = [...now.records.filter((x) => !(x.kind === 'sign-off'
+    && x.artifact === 'website-brief')), { artifact: 'website-brief',
+    kind: 'sign-off', verdict: 'approved', version: 2, files: [at.doc] }];
+  now.awaiting = [...now.awaiting, { ...at, version: 2 }];
+  now.signed = now.signed.filter((a) => a !== 'website-brief');
+  fs.writeFileSync(file, JSON.stringify(now));
+  const d = siteDocsView(file).docs.find((x) =>
+    x.artifact === 'website-brief');
+  assert.match(d.text, /NEW UNSEEN WORDS/);
+  assert.equal(d.approved.version, 1);
+  assert.doesNotMatch(d.approved.text, /NEW UNSEEN WORDS/);
+});

@@ -16,12 +16,24 @@ import {
   uae,
 } from './make-util.mjs';
 
+/** The words the client approved, kept in a file of their own that no
+ * later version writes over, so they stay readable while one waits. */
+function keepApproved(fileName, order, artifact, version, words) {
+  const file = path.join(path.dirname(path.resolve(fileName)), 'approved',
+    `${artifact}-v${version}.json`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, words);
+  order.clientApproved = { ...order.clientApproved,
+    [artifact]: { version, file } };
+}
+
 /** What the client's approval puts on the order: the record, the
  * document file with its approval, the order's lists. */
 function signOrder(fileName, order, artifact, who, typed, doc, said) {
   const mark = order.awaiting.find((a) => a.artifact === artifact);
-  fs.writeFileSync(waitFile(fileName, order, mark.doc), json({
-    envelope: doc.envelope, body: doc.body }));
+  const words = json({ envelope: doc.envelope, body: doc.body });
+  fs.writeFileSync(waitFile(fileName, order, mark.doc), words);
+  keepApproved(fileName, order, artifact, mark.version ?? 1, words);
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
     // the whole sentence the word was in, with the question and date
