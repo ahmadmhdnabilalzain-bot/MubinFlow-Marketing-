@@ -143,3 +143,29 @@ test('every ruling that still stands reaches the builder\'s seat whole',
     }
     assert.doesNotMatch(task, /TAKEN-BACK/);
   });
+
+test('with no picture port the builder is given a real picture of the '
+  + 'refused page', async () => {
+  const dir = tmp();
+  const refused = tmp();
+  put(path.join(refused, 'index.html'), '<h1>REFUSED PAGE</h1>');
+  const calls = [];
+  const inner = stepAsk(async () => ({ text: '<html><h1>a</h1>',
+    costUsd: 0 }));
+  const concept = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
+    layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' };
+  const order = { records: [{ artifact: 'website-concept',
+    files: ['c.json'] }], picks: [{ concept: 'c1' }], spend: null };
+  await buildMaker({ live: true, premake: openGate(), jobsRoot: dir,
+    loop: config(false), clip: async () => [], qa: async () => [],
+    read: () => ({ body: { landingConcepts: [concept] } }),
+    ask: async (c) => { calls.push(c); return inner(c); } })({ order,
+    jobNumber: 'J', file: path.join(dir, 'order.json'),
+    differences: 'Lift it.', refused });
+  const draft = calls.find((c) => c.step === 'draft');
+  const seen = draft.files.filter((f) => f.name.startsWith('refused-'));
+  assert.ok(seen.length >= 2, draft.files.map((f) => f.name).join());
+  for (const f of seen) {
+    assert.deepEqual([...f.bytes.subarray(0, 4)], [137, 80, 78, 71]);
+  }
+});
