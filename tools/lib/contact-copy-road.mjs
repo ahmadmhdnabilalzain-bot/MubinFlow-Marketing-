@@ -30,15 +30,18 @@ export function keepWords(file, asks) {
   return talk.id;
 }
 
-/** The open items: one that holds a short finding and names the talk with
- * the whole words. With no talk, each ask whole, or nothing. */
-function itemsOf(asks, talk) {
+/** The open item: one line with a short finding, that the manager ruled
+ * where they did, and the talk with the whole words. With no talk, each
+ * ask whole, or nothing. */
+function lineItems(asks, talk) {
   if (!talk) {
     const items = asks.map((a) => `${CHECK_ASK}${a}`);
     return items.every((i) => i.length <= ITEM) ? items : null;
   }
   const short = asks.map((a) => a.split(RULED)[0]).join(' | ');
-  const tail = ` (talk ${talk})`;
+  const ruled = asks.some((a) => a.includes(RULED))
+    ? ' The manager ruled.' : '';
+  const tail = `${ruled} (talk ${talk})`;
   const room = ITEM - CHECK_ASK.length - tail.length;
   return [`${CHECK_ASK}${short.length <= room ? short
     : `${short.slice(0, room - 1)}…`}${tail}`];
@@ -50,7 +53,7 @@ function itemsOf(asks, talk) {
 export async function sendBack(w, asks, talk) {
   const said = asks.join(' | ');
   if (!said.trim()) return 'the Conversion Specialist gave no words';
-  const items = itemsOf(asks, talk);
+  const items = lineItems(asks, talk);
   if (!items) return 'a long ask has no talk to keep its words';
   // the move and the log hold 300: never a cut ruling, a pointer instead
   const words = said.length <= ITEM ? said

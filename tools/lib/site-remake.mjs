@@ -32,13 +32,14 @@ function wordsOf(ask, order) {
   return said;
 }
 
-/** Each ask as its item words it. */
+/** Each ask as its item words it; `ours`: our check's, not the
+ * client's. */
 export const askItems = (envelope) => list(envelope?.openItems)
   .flatMap((o) => [ASK, CHECK_ASK].filter((p) => o.item.startsWith(p))
-    .map((p) => o.item.slice(p.length)));
+    .map((p) => ({ text: o.item.slice(p.length), ours: p === CHECK_ASK })));
 
 export const asksOf = (envelope, order) => askItems(envelope)
-  .map((ask) => wordsOf(ask, order));
+  .map((ask) => wordsOf(ask.text, order));
 
 /** The waiting document's file, when its source no longer gives it. */
 export function staleFile(fileName, order, wait) {

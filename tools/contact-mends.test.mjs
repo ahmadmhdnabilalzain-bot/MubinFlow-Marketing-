@@ -2,11 +2,18 @@
 // said, never assumed, and a held talk never goes silent. USD 0.
 import './lib/open-hold-for-tests.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { keepWords, sendBack } from './lib/contact-copy-road.mjs';
 import { lineOf } from './lib/contact-check.mjs';
-import { listed, pointsOf } from './lib/site-copy-points.mjs';
+import { differenceNote } from './lib/website-build-maker.mjs';
+import { pageTask, systemTask } from './lib/site-build/design.mjs';
+import { websiteCopy } from './lib/site-copy-doc.mjs';
+import { returnedCopy } from './lib/site-copy-return.mjs';
+import { asksOf } from './lib/site-remake.mjs';
+import { ctxOf, FACTS, ORDER } from './lib/site-testkit.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { barCompareStep } from './lib/sector-bar-step.mjs';
 import { revised } from './lib/site-revise.mjs';
@@ -167,12 +174,14 @@ const LAST = 'NEVER promise a same-day visit.';
 const LONG = `RULING-START ${'The wording stays plain and true. '.repeat(60)}${
   LAST}`;
 const times = (text, part) => text.split(part).length - 1;
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'mends-'));
 
 /** The comparison step itself, with the two makers' stand-ins keeping
  * what each is handed. */
 async function bothRoads() {
-  const w = site({ findings: [FAULT, { ...FAULT, problem: 'No price',
-    evidence: 'Ask us' }], said: { 'contact-rule': { stands: false,
+  const w = site({ findings: [{ ...FAULT, evidence: 'QZ-FIRST' },
+    { ...FAULT, problem: 'No price', evidence: 'QZ-SECOND' }],
+    said: { 'contact-rule': { stands: false,
     words: LONG } } });
   await w.toRuling();
   w.next();
@@ -193,32 +202,69 @@ async function bothRoads() {
   return { w, got, seen };
 }
 
-test('2,000 characters of ruling reach both roads, once and whole',
+/** What the copy's writer is really asked, every prompt of the run. */
+async function writerAsked(w, item) {
+  const order = { ...ORDER, contactTalks: read(w.file).contactTalks };
+  const envelope = { openItems: [{ item, owner: 'copywriter' }] };
+  const facts = { ...FACTS, clientAsks: asksOf(envelope, order) };
+  const doc = (await websiteCopy(ORDER, FACTS, ctxOf(tmp()))).document;
+  const before = { body: doc.body, envelope: { ...doc.envelope,
+    ledger: [], openItems: envelope.openItems } };
+  const prompts = [];
+  const seat = async ({ step, system, task }) => {
+    prompts.push({ step, text: `${system}\n${task}` });
+    const ids = [...task.split('[END POINTS]')[0]
+      .matchAll(/^- ([^:\n]+):/gm)].map((m) => m[1]);
+    if (step.startsWith('edits')) {
+      return JSON.stringify({ write: ids.map((point) => ({ point,
+        why: 'new writing' })) });
+    }
+    if (step.startsWith('route')) {
+      return JSON.stringify({ routes: [{ point: 'client-1',
+        parts: ['none'], why: 'No part is changed here.' }] });
+    }
+    return JSON.stringify({ answers: [{ point: 'client-1',
+      done: 'The page now says so.' }] });
+  };
+  const ctx = { seat, cacheDir: tmp(), order,
+    pageGate: async (lines) => ({ approved: true, lines }) };
+  const built = await returnedCopy(order, facts, before, ctx);
+  const { document } = await revised(ctx, facts, before.envelope
+    && { ...before.envelope, version: 1 }, built);
+  return { prompts, document };
+}
+
+test('2,000 characters of ruling reach both seats, once and whole',
   async () => {
     assert.ok(LONG.length > 2000);
     const { w, got, seen } = await bothRoads();
-    assert.equal(times(got.builder, LONG), 1, 'the builder');
-    assert.equal(times(got.builder, '"Go"'), 1);
-    assert.equal(times(got.builder, '"Ask us"'), 1);
-    assert.equal(seen.items.length, 1, 'one item for one talk');
-    assert.ok(!seen.items[0].includes(LAST), 'the item carries the ruling');
-    const envelope = { version: 1, ledger: [],
-      openItems: [{ item: seen.items[0], owner: 'copywriter' }] };
-    const task = listed(pointsOf(envelope, read(w.file)));
-    for (const part of [LONG, '"Go"', '"Ask us"', 'No price']) {
-      assert.equal(times(task, part), 1, `the writer: ${part.slice(0, 20)}`);
+    const c = { conceptText: 'A warm bakery.', pages: [{ key: 'home',
+      name: 'Home', purpose: 'greet', sections: [] }], screenIds: [],
+    system: '{}', differences: differenceNote(got.builder) };
+    const page = { key: 'home', name: 'Home', copy: {},
+      doc: { en: { lead: [{ k: 'h1', t: 'Home' }], sections: [] } } };
+    for (const prompt of [systemTask(c), pageTask(c, page)]) {
+      for (const part of [LONG, 'QZ-FIRST', 'QZ-SECOND']) {
+        assert.equal(times(prompt, part), 1, `builder: ${part.slice(0, 20)}`);
+      }
     }
-    let asked = '';
-    const seat = async (spec) => {
-      asked = spec.task;
-      return JSON.stringify({ answers: [{ point: 'client-1',
-        done: 'The page now says so.' }] });
-    };
-    const { document } = await revised({ seat, order: read(w.file),
-      cacheDir: path.join(w.dir, 'cache') }, {}, envelope, { document: {
-      envelope: { artifact: 'website-copy', openItems: [] }, body: {} } });
-    assert.equal(times(asked, LONG), 1, 'the answering writer');
-    const [echo] = document.envelope.openItems;
-    assert.ok(echo.item.length <= 300 && !echo.item.includes('RULING'));
-    assert.match(echo.item, /^Our answer to talk contact-check:copywriter/);
+    assert.equal(seen.items.length, 1, 'one item for one talk');
+    const [item] = seen.items;
+    assert.match(item, /The manager ruled\. \(talk contact-check:copywriter/);
+    assert.ok(!item.includes(LAST) && !item.includes('(part'));
+    const { prompts, document } = await writerAsked(w, item);
+    assert.ok(prompts.length >= 2);
+    for (const p of prompts.filter((x) => x.text.includes('RULING-START'))) {
+      for (const part of [LONG, 'QZ-FIRST', 'QZ-SECOND', 'No price']) {
+        assert.equal(times(p.text, part), 1,
+          `${p.step}: ${part.slice(0, 20)}`);
+      }
+    }
+    assert.ok(prompts.some((x) => x.text.includes(LONG)), 'never asked');
+    const theirs = document.envelope.openItems
+      .filter((o) => o.owner === 'client' && o.item.startsWith('Our answer'));
+    assert.equal(theirs.length, 1);
+    for (const o of document.envelope.openItems) {
+      assert.ok(!/RULING|Vague call|same-day|\(part/.test(o.item), o.item);
+    }
   });

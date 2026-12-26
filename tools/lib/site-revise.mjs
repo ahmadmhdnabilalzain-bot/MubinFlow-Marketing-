@@ -1,7 +1,7 @@
 // A returned website document is rebuilt from the repaired facts as the
 // next version (W-SITE-DOCS), answering each open blocking point. The
 // writer states what the new version does about each; it may say none.
-import { askItems, asksOf, talkOf } from './site-remake.mjs';
+import { askItems, asksOf } from './site-remake.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -30,7 +30,7 @@ const shownOf = ({ builtFrom, openItems, handOff }) =>
 export async function revised(ctx, facts, before, built, notes = []) {
   const items = askItems(before);
   const asks = asksOf(before, ctx.order).map((text, i) => ({
-    id: `client-${i + 1}`, talk: talkOf(items[i]),
+    id: `client-${i + 1}`, ours: items[i].ours,
     text: `The client asks: ${text}` }));
   const open = [...openBlocking(before), ...asks];
   const document = { ...built.document, envelope: {
@@ -49,12 +49,10 @@ export async function revised(ctx, facts, before, built, notes = []) {
   const done = (id) => said.answers.find((a) => a.point === id).done.trim();
   document.envelope.answers = openBlocking(before)
     .map((p) => ({ point: p.id, done: done(p.id) }));
-  // an ask whose words are on a talk is named by it, not said again
-  const answer = (a) => {
-    if (!a.talk) return `Our answer to "${a.text}": ${done(a.id)}`;
-    const item = `Our answer to talk ${a.talk}: ${done(a.id)}`;
-    return item.length <= 300 ? item : `${item.slice(0, 299)}…`;
-  };
+  // the client reads this: our own check's words are never said there
+  const answer = (a) => (a.ours
+    ? `Our answer to point ${a.id}, from our own contact check.`
+    : `Our answer to "${a.text}": ${done(a.id)}`);
   document.envelope.openItems = [...asks.map((a) => ({ owner: 'client',
     item: answer(a) })),
   ...list(document.envelope.openItems)];
