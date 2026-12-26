@@ -1,38 +1,35 @@
 // One rule for "the work really changed" (LEDGER 5dp): spacing, key order,
 // the way an Arabic letter is composed and how text is wrapped in JSON
 // change nothing; a word, a mark or a number does.
+import fs from 'node:fs';
 import test from 'node:test';
+import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import { changed, markOf } from './lib/really-changed.mjs';
 
-const SAME = [
-  ['Six loaves.', '  Six   loaves.\n'],
-  [{ a: 'x y', b: 1 }, { b: 1, a: 'x  y ' }],
-  [JSON.stringify({ en: 'Six.' }), JSON.stringify({ en: ' Six. \n' }, null, 2)],
-  [['one', 'two'], ['one ', ' two']],
-  ['\u0623', '\u0627\u0654'],
-  ['Six.', 'Six.\u200B\uFEFF'],
-];
-const OTHER = [
-  ['Six loaves.', 'Seven loaves.'],
-  ['Six loaves.', 'Six loaves!'],
-  ['now here', 'nowhere'],
-  [{ a: 1 }, { a: 2 }],
-  [['one', 'two'], ['two', 'one']],
-  [6, '6'],
-];
+/** One list for the tools' rule and the app's mark. */
+const CASES = JSON.parse(fs.readFileSync(new URL(
+  './lib/really-changed-cases.json', import.meta.url), 'utf8'));
+// the app's mark is not on every line yet; where it is, it answers too
+const APP = new URL('../packages/engine/src/marketing/talk-mark.ts',
+  import.meta.url);
+const app = fs.existsSync(APP) ? (await import(APP.href)).marketingMarkOf
+  : undefined;
 
-test('laid out otherwise is the same work', () => {
-  for (const [a, b] of SAME) {
-    assert.equal(changed(a, b), false, `${JSON.stringify([a, b])}`);
-    assert.equal(markOf(a), markOf(b));
-  }
-});
+for (const c of CASES) {
+  test(`${c.name}: ${c.changed ? 'new work' : 'the same work'}`, () => {
+    assert.equal(changed(c.before, c.after), c.changed);
+    assert.equal(markOf(c.before) !== markOf(c.after), c.changed);
+    if (app) assert.equal(app(c.before) !== app(c.after), c.changed, 'app');
+  });
+}
 
-test('another word, mark, order or number is new work', () => {
-  for (const [a, b] of OTHER) {
-    assert.equal(changed(a, b), true, `${JSON.stringify([a, b])}`);
-  }
+test('only the comparison drops them: the work keeps its letters', () => {
+  const words = '\u200fThe\u200d price';
+  changed(words, 'The price');
+  assert.equal(words.length, 11);
+  assert.equal(changed('now here', 'nowhere'), true);
+  assert.equal(changed(6, '6'), true);
 });
 
 test('nothing at all is still a value', () => {
