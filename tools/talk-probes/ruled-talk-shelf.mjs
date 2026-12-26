@@ -21,13 +21,16 @@ export default async function probe() {
   let runs = 0;
   const at = (n) => `2026-01-0${n}T00:${String(11 * runs++)
     .padStart(2, '0')}:00Z`;
-  const judge = (n) => marketingTalkJudged(shelf, { id: 'f1', client: 'c',
-      channel: 'floor-judge', opener: 'creative-director',
-      answerer: 'web-developer', at: at(n),
-      open: 'Still crowded.', words: 'Still crowded.',
-      mended: n > 1 ? 'I moved it.' : undefined }, seats);
+  // `passed`: the judge reads the ruled work and has no fault left; a
+  // repeated no would be a new matter, not the held one
+  const judge = (n, passed) => marketingTalkJudged(shelf, { id: 'f1',
+    client: 'c', channel: 'floor-judge', opener: 'creative-director',
+    answerer: 'web-developer', at: at(n),
+    open: passed ? null : 'Still crowded.',
+    words: passed ? 'Clear now.' : 'Still crowded.',
+    mended: n > 1 && !passed ? 'I moved it.' : undefined }, seats);
   for (let n = 1; n <= 4; n += 1) third = await judge(n);
   await step(() => third, (t) => talkProblems([t]).join('; '),
-    () => judge(4));
+    () => judge(4, true));
   return { third };
 }
