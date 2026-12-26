@@ -18,7 +18,7 @@ import { unfinished } from './talk-unfinished.mjs';
 import { mendTalk, upSeats } from './talk-seats.mjs';
 import { waits } from './talk-state.mjs';
 import { fileHeld } from './held-file.mjs';
-import { seenOf } from './page-seen.mjs';
+import { seenOf, seenVerdict } from './page-seen.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, settle, unsettled }
   from './talks.mjs';
 
@@ -122,7 +122,7 @@ const openFor = (talks, who) => talks.findLast((t) => t.to === who
   && t.asker === SPECIALIST && unsettled(t));
 const madeAgain = (stamp) => `[build ${stamp}] made again`;
 
-const SEEN = /^\[seen ([0-9a-f]+)\]/;
+const SEEN = /^\[seen ([0-9a-f]+) ([0-9a-f]+)\]/;
 
 /** A ruling against is met only by a page that shows something else, and
  * only when the one who asked says it does what the manager ruled. The
@@ -130,17 +130,22 @@ const SEEN = /^\[seen ([0-9a-f]+)\]/;
 const meetsRuling = ({ file, say, dir, jobNumber, save }, who, pages) =>
   async (order, t) => {
     const now = await seenOf(dir);
-    if (now.cannot) {
+    const cannot = (why) => {
       fileHeld(file, { order: jobNumber, matter: t.id, seat: who,
-        why: `the page is held: cannot say what a visitor sees: ${
-          now.cannot}` });
+        why: `the page is held: cannot say what a visitor sees: ${why}` });
       return LATER;
+    };
+    if (now.cannot) return cannot(now.cannot);
+    const got0 = t.turns.map((x) => SEEN.exec(x.text)).findLast(Boolean);
+    const was = got0 && { mark: got0[1], files: got0[2] };
+    const verdict = was && seenVerdict(was, now);
+    if (verdict === 'unchanged') return LATER;
+    if (verdict === 'cannot') {
+      return cannot('the files changed and nothing that shows did');
     }
-    const was = t.turns.map((x) => SEEN.exec(x.text)?.[1])
-      .findLast(Boolean);
-    if (now.mark === was) return LATER;
     const note = (words) => t.turns.push({ by: SPECIALIST, kind: 'event',
-      text: `[seen ${now.mark}] ${words}`, at: new Date().toISOString() });
+      text: `[seen ${now.mark} ${now.files}] ${words}`,
+      at: new Date().toISOString() });
     // the first look is at the page the ruling was made on
     if (!was) {
       note('the page ruled on');

@@ -1,15 +1,18 @@
 // What a visitor can see of a built folder, asked of the pages themselves:
 // each page is opened in the browser at a laptop's and a phone's width,
 // motion off and fonts loaded, and its words, form fields, link targets,
-// films and picture are taken. Twice: a build whose two takes differ, or
-// a page that will not open, "cannot say", which is neither changed nor
-// unchanged.
+// films and picture are taken, and a picture of each thing a pointer, a
+// key or an opening brings up. Twice: a build whose two takes differ, or a
+// page that will not open, "cannot say". Only the same files are
+// "unchanged"; files that differ with nothing seen to differ are "cannot
+// say" as well.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
 import { readPage } from './page-seen-read.mjs';
+import { statesOf } from './page-seen-states.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 export const SIZES = [{ width: 1440, height: 900 },
@@ -30,6 +33,14 @@ const DICE = () => {
 const pagesIn = (dir) => fs.readdirSync(dir, { recursive: true })
   .map((f) => String(f).split(path.sep).join('/'))
   .filter((f) => /\.html?$/i.test(f)).sort();
+
+// files a computer leaves behind, which no visitor is given
+const JUNK = /(^|\/)(\.DS_Store|Thumbs\.db)$/;
+/** One print of every file a visitor can be given. */
+const filesOf = (dir) => sha(JSON.stringify(fs.readdirSync(dir,
+  { recursive: true }).map((f) => String(f).split(path.sep).join('/'))
+  .filter((f) => !JUNK.test(f) && fs.statSync(path.join(dir, f)).isFile())
+  .sort().map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])));
 
 /** A page of this build alone: nothing from elsewhere is fetched, and
  * what it asked for is part of what it is. */
@@ -134,10 +145,15 @@ async function take({ browser, site, dir, shots }, name, size) {
     });
     const shot = path.join(shots,
       `${name.replaceAll('/', '_')}-${size.width}.png`);
-    const picture = await page.screenshot({ fullPage: true,
-      animations: 'disabled', path: shot });
+    const rest = sha(await page.screenshot({ fullPage: true,
+      animations: 'disabled', path: shot }));
+    const states = await statesOf({ page, quiet: () => quiet(at) },
+      (n) => shot.replace(/png$/, `state${n}.png`));
+    const shown = [...new Set(states.found.map((x) => x.hash))].sort();
     return { words: sha(JSON.stringify([read.words, films, [...asked]
-      .sort()])), picture: sha(picture), shot, unshown: read.unshown };
+      .sort()])), picture: sha(JSON.stringify([rest, ...shown])), shot,
+    states: states.found, unshown: [...read.unshown,
+      ...(states.over ? ['some parts that open or react'] : [])] };
   } finally { await context.close(); }
 }
 
@@ -155,10 +171,10 @@ async function takeAll(at, pages) {
 const marks = (all) => Object.entries(all)
   .map(([k, v]) => [k, v.words, v.picture]);
 
-/** { mark, views, unshown } of the folder: one mark to compare with any
- * earlier one, and each view's
- * picture on disk. `unshown` names what is met only after an action, for
- * the judge. { cannot: why } where no honest answer can be given. */
+/** { mark, files, views, unshown } of the folder: the mark of what shows,
+ * the print of what is served, and each view's pictures on disk. `unshown`
+ * names what no picture holds, for the judge. { cannot: why } where no
+ * honest answer can be given. */
 export async function seenOf(dir) {
   if (!fs.existsSync(dir)) return { cannot: 'the build is not on disk' };
   const root = path.resolve(dir);
@@ -180,13 +196,22 @@ export async function seenOf(dir) {
     }
     const unshown = [...new Set(Object.values(one)
       .flatMap((v) => v.unshown))].sort();
-    return { mark: sha(JSON.stringify(marks(one))), views: one, unshown };
+    return { mark: sha(JSON.stringify(marks(one))), files: filesOf(root),
+      views: one, unshown };
   } catch (e) {
     return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
   } finally {
     await browser?.close();
     await site.close();
   }
+}
+
+/** 'unchanged' (the same files), 'changed' (something seen differs) or
+ * 'cannot' (no honest answer), from one build's look to the other's. */
+export function seenVerdict(was, now) {
+  if (was.cannot || now.cannot) return 'cannot';
+  if (was.files === now.files) return 'unchanged';
+  return was.mark === now.mark ? 'cannot' : 'changed';
 }
 
 /** The views added, removed and changed from one build to the other. */

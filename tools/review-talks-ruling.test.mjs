@@ -258,7 +258,7 @@ test('a page talk files no words under a seat that did not say them',
     assert.deepEqual(said.map((x) => x.text),
       ['the first screen', 'The first screen is still weak.']);
     assert.ok(talk.turns.some((x) => x.kind === 'event'
-      && /^New \[build sha256:[0-9a-f]+\]\.$/.test(x.text)));
+      && /^New \[build sha256:[0-9a-f]+\+[0-9a-f]+\]\.$/.test(x.text)));
   });
 
 test('a second ruling on the step is not met by the take it was made on, '

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { seenDiff, seenOf } from './lib/page-seen.mjs';
+import { seenDiff, seenOf, seenVerdict } from './lib/page-seen.mjs';
 
 /** A plain 40 by 40 picture of one colour. */
 function png(r, g, b) {
@@ -38,7 +38,7 @@ const SITE = {
     + '<svg width="40" height="40"><use href="i.svg#cart"/></svg>'
     + '<a href="about">About</a> <a href="#top">Up</a>'
     + '<script src="app.js"></script>',
-  'about.html': '<h1>About us</h1>',
+  'about.html': '<meta charset="utf-8"><h1>About us</h1>',
   'ar/index.html': '<meta charset="utf-8"><p dir="rtl">مرحبا</p>',
   'css/a.css': 'body{color:#111}'
     + '#bg{width:40px;height:40px;background:url("../img/bg (1).png")}'
@@ -70,8 +70,9 @@ const edit = (f, a, b) => {
   return { [f]: SITE[f].replace(a, b) };
 };
 
-const SAME = {
-  'the very same folder': {},
+// files that differ with nothing that shows: never "unchanged", never
+// "changed"
+const HIDDEN = {
   'a zero-width mark': edit('index.html', 'your', 'yo\u200bur'),
   'a direction mark': edit('index.html', 'your', '\u200fyour'),
   'a trailing newline': { 'index.html': `${SITE['index.html']}\n\n` },
@@ -85,8 +86,25 @@ const SAME = {
     'content="2"><div data-build="9f"></div>'),
   'fetched JSON laid out again': { 'data.json': '{\n  "n": "Book now"\n}' },
   'CSS spaced otherwise': edit('css/a.css', 'color:#111', 'color: #111'),
-  'a hidden file added': { '.DS_Store': 'junk' },
   'a file nothing uses': { 'img/unused.png': png(1, 1, 1) },
+  'text in a hidden block': edit('index.html', '<i id="n">',
+    '<div hidden>Secret</div><i id="n">'),
+  'a hover rule nothing matches': edit('css/a.css', 'a:hover{color:red}',
+    'a:hover{color:red}.none:hover{color:blue}'),
+  'a picture only between 700 and 1100 px': edit('css/a.css', 'a:hover',
+    '@media (min-width:700px) and (max-width:1100px){h1{color:red}}'
+    + 'a:hover'),
+  'a dark-scheme colour': edit('css/a.css', 'a:hover',
+    '@media (prefers-color-scheme:dark){body{color:red}}a:hover'),
+  'an animation colour': edit('css/a.css', 'a:hover',
+    '@keyframes k{to{color:red}}h1{animation:k 1s infinite}a:hover'),
+  'a site icon': { 'favicon.ico': png(3, 3, 3) },
+  'a route of a one-page app': edit('index.html', '<script src="app.js">',
+    '<script>if (location.hash === "#/b") n.textContent = "B"</script>'
+    + '<script src="app.js">'),
+  'words a click brings': edit('index.html', '<script src="app.js">',
+    '<script>onclick = () => { n.textContent = "y"; };</script>'
+    + '<script src="app.js">'),
 };
 
 const SHOWS = {
@@ -114,12 +132,26 @@ const was = await seenOf(build());
 test('the build is read at all', () => {
   assert.ok(was.mark, was.cannot);
   assert.equal(Object.keys(was.views).length, 6);
-  assert.ok(was.unshown.some((u) => u.startsWith('hover')));
+  assert.ok(was.views['index.html@1440'].states.length > 0);
 });
-for (const [name, change] of Object.entries(SAME)) {
-  test(`not seen: ${name}`, async () => {
+// the pointer brings these up, so they may show: never "unchanged"
+test('words a mouseenter brings are not unchanged', async () => {
+  const now = await seenOf(build(edit('index.html', '<script src="app.js">',
+    '<script>document.body.onmouseenter = () => { n.textContent = "x"; };'
+    + '</script><script src="app.js">')));
+  assert.notEqual(seenVerdict(was, now), 'unchanged');
+});
+
+test('only the same files are unchanged', async () => {
+  for (const change of [{}, { '.DS_Store': 'junk' }]) {
     const now = await seenOf(build(change));
-    assert.equal(now.mark, was.mark, now.cannot
+    assert.equal(seenVerdict(was, now), 'unchanged', now.cannot);
+  }
+});
+for (const [name, change] of Object.entries(HIDDEN)) {
+  test(`cannot say: ${name}`, async () => {
+    const now = await seenOf(build(change));
+    assert.equal(seenVerdict(was, now), 'cannot', now.cannot
       ?? JSON.stringify(seenDiff(was, now)));
   });
 }
@@ -127,7 +159,34 @@ for (const [name, change] of Object.entries(SHOWS)) {
   test(`seen: ${name}`, async () => {
     const now = await seenOf(build(change));
     assert.ok(now.mark, now.cannot);
-    assert.notEqual(now.mark, was.mark);
+    assert.equal(seenVerdict(was, now), 'changed');
+  });
+}
+
+// what only a pointer, a key or an opening brings up, looked at as such
+const STATES = {
+  'a hover menu whose words change colour': [
+    '.m ul{display:none}.m:hover ul{display:block}.m li{color:#111}',
+    '.m ul{display:none}.m:hover ul{display:block}.m li{color:#c11}'],
+  'a hover colour set in :root': [
+    ':root{--h:#111}.b:hover{background:var(--h)}',
+    ':root{--h:#c11}.b:hover{background:var(--h)}'],
+  'a focus style': ['button:focus{background:#111}',
+    'button:focus{background:#c11}'],
+  'words inside closed details': ['details p{color:#111}',
+    'details p{color:#c11}'],
+};
+const PAGE = (css) => ({ 'index.html': '<!doctype html><meta charset='
+  + '"utf-8"><style>' + css + '</style><div class="m">Menu<ul><li>One'
+  + '</li></ul></div><button class="b">Go</button>'
+  + '<details><summary>More</summary><p>Inside</p></details>',
+'about.html': null, 'ar/index.html': null });
+
+for (const [name, [a, b]] of Object.entries(STATES)) {
+  test(`seen: ${name}`, async () => {
+    const [before, after] = [await seenOf(build(PAGE(a))),
+      await seenOf(build(PAGE(b)))];
+    assert.equal(seenVerdict(before, after), 'changed', after.cannot);
   });
 }
 

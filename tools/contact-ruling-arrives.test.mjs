@@ -72,6 +72,11 @@ test('a ruled finding reaches the one who mends, whole', async () => {
   assert.equal(w.ruled().stopped, undefined);
 });
 
+test('the refused words reach the one who mends', () => {
+  assert.match(lineOf(fault), /"Go"/);
+  assert.doesNotMatch(lineOf({ ...fault, evidence: undefined }), /undefined/);
+});
+
 test('an unchanged page is not put to the one who asked', async () => {
   const w = ruledSite(true);
   await w.toRuling();

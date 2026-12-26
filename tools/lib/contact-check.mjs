@@ -172,7 +172,8 @@ async function signed(ctx, pages, stamp, dead) {
   return { audit, judged, by: talk.ruler ?? SIGNER };
 }
 
-export const lineOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}${
+export const lineOf = (f) => `${f.page}: ${f.problem}.${
+  f.evidence ? ` Refused: "${f.evidence}".` : ''} ${f.recommendation}${
   f.ruling ? ` The manager ruled: ${f.ruling}` : ''}`;
 
 async function checked(ctx, stamp) {

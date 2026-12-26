@@ -63,12 +63,23 @@ async function looked({ looks = new Map(), deps }, dir) {
 const newest = (order, file) =>
   folderOf(file, buildRecordOf(order).rec.buildDir);
 
-const marked = (seen) => `[build sha256:${seen.mark}]`;
+const marked = (seen) => `[build sha256:${seen.mark}+${seen.files}]`;
+const lookOf = (mark) => mark.split('+')[0];
 
-/** The mark of the newest build in a talk: what a visitor can see of it,
- * so a comment or an invisible character makes no new build. */
-export const buildMark = async (ctx, order) =>
-  marked(await looked(ctx, newest(order, ctx.file)));
+const talked = (order) => pageTalks(order).flatMap((t) => t.turns)
+  .flatMap((x) => x.text.match(BUILDS) ?? []);
+
+/** The mark of the newest build in a talk: what shows of it and the print
+ * of its files. Files that differ from an earlier build of the talk with
+ * nothing seen to differ are neither a new build nor the same one. */
+export async function buildMark(ctx, order) {
+  const mark = marked(await looked(ctx, newest(order, ctx.file)));
+  if (talked(order).some((x) => x !== mark && lookOf(x) === lookOf(mark))) {
+    throw new CannotSay('the files differ from an earlier build, and nothing '
+      + 'that shows does');
+  }
+  return mark;
+}
 
 /** Held, and the Account Manager told, where a build cannot be read. */
 export function pageCannot({ file, jobNumber }, why) {
@@ -154,10 +165,14 @@ async function sinceRuled(ctx, order) {
     : 'the ruled build is no longer on disk';
   const views = diff ? [...diff.changed, ...diff.added]
     .map((k) => k.split(' ')[0]) : Object.keys(now.views);
-  const files = views.slice(0, 6).flatMap((k) => [['before', was],
-    ['now', now]].filter(([, at]) => at?.views[k]).map(([when, at]) => ({
-    name: `${when} ${k}.png`,
-    bytes: fs.readFileSync(at.views[k].shot) })));
+  const picture = (name, shot) => ({ name, bytes: fs.readFileSync(shot) });
+  // what a pointer or an opening brings up now and did not before
+  const states = (k) => (now.views[k]?.states ?? []).filter((x) => !(was
+    ?.views[k]?.states ?? []).some((y) => y.hash === x.hash)).slice(0, 2)
+    .map((x) => picture(`now ${k} ${x.name}.png`, x.shot));
+  const files = views.slice(0, 6).flatMap((k) => [...[['before', was],
+    ['now', now]].filter(([, at]) => at?.views[k]).map(([when, at]) =>
+    picture(`${when} ${k}.png`, at.views[k].shot)), ...states(k)]);
   const unshown = now.unshown?.length
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
   return { files, text: `${names}${unshown}` };
