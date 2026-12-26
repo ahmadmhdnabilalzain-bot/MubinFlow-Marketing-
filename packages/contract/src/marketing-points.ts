@@ -5,6 +5,7 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
+import { marketingEmptyWords } from "./marketing-empty-words";
 
 /** A point's id: unique within one document's history. */
 export const MarketingPointId = z.string()
@@ -35,7 +36,11 @@ const part = (holds: string) => text(1, 300).describe(holds);
 export const MarketingChange = z.strictObject({
   where: part("exactly where on the piece"),
   wrong: part("what is wrong there, and against what"),
-  becomes: part("what it must become, so it can be seen or checked"),
+  becomes: text(1, 300)
+    .refine((s) => !marketingEmptyWords(s), "say what it becomes: these "
+      + "words ask for nothing that can be done or checked")
+    .meta({ aim: 300,
+      description: "what it must become, so it can be seen or checked" }),
   how: part("how to do it"),
   stays: part("what stays as it is"),
 });
