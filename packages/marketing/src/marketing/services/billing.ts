@@ -4,12 +4,11 @@
 // Payments port, and only the client owner's approval moves money in.
 import type { MarketingSignupService } from "@payroll/contract";
 import {
-  MarketingPlanApproval, MarketingTopUp, type MarketingOperatorSettings,
+  MarketingPlanApproval, type MarketingOperatorSettings,
   type MarketingSigner,
 } from "@payroll/contract";
 import {
-  marketingChargeCounts, marketingFilsToMoney, marketingFixedPriceFils,
-  marketingPriceHeld,
+  marketingChargeCounts,
   marketingMoneyToFils, marketingPlanInForce,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingBillingCapability } from "../ports";
@@ -17,7 +16,9 @@ import {
   marketingAuditNow, marketingDoor, marketingKeyedId, marketingNow,
   marketingRefuseInternal, marketingSafely,
 } from "./common";
-import { marketingSettlePending, marketingTake } from "./billing-charge";
+import {
+  marketingSettlePending, marketingTake, type MarketingTake,
+} from "./billing-charge";
 import {
   marketingPlanRecord, marketingPlanTake, marketingTopUpTake,
 } from "./billing-take";
@@ -36,6 +37,8 @@ import {
   MarketingTopUpIn, MarketingWithdrawIn,
 } from "./input";
 import { marketingListMissing } from "./list-missing";
+
+import { marketingPriceTopUp } from "./billing-price";
 
 export * from "./billing-types";
 
@@ -124,6 +127,24 @@ async function approvePlan(e: Env, input: unknown):
   const i = d.value;
   const who = await owner(e, i.session, i.client);
   if (!who.ok) return who;
+  const r = await planFor(e, i, who);
+  if (!r.ok && r.code === "talk-open") {
+    const b = await e.ports.store.get(i.client, "period-budget", i.period);
+    const kept = b.ok ? await marketingKeepYes(e, i, who,
+      b.record.budgets.contentCreating, { budgets: b.record.budgets,
+        documents: i.documents,
+        standingReleases: i.standingReleases }) : null;
+    if (kept && !kept.ok) return kept;
+  }
+  return r;
+}
+
+/** The plan's road once who approves is known: at the approval, and
+ * again for a yes that was kept. */
+async function planFor(e: Env, i: Omit<PlanIn, "session">, who: Who,
+  still?: MarketingTake["still"]):
+  Promise<MarketingBillingAnswer<{ charge?: object; already?: boolean;
+    charged: boolean }>> {
   const budget = await e.ports.store.get(i.client, "period-budget",
     i.period);
   if (!budget.ok) {
@@ -143,21 +164,15 @@ async function approvePlan(e: Env, input: unknown):
     budget.record.budgets, i.id)).success) {
     return marketingBillingRefuse("bad-input", "the approval is not whole");
   }
-  const r = await marketingTake(e, marketingPlanTake(i, who,
-    budget.record.budgets, amount));
-  if (!r.ok && r.code === "talk-open") {
-    const kept = await marketingKeepYes(e, i, who, amount, {
-      budgets: budget.record.budgets, documents: i.documents,
-      standingReleases: i.standingReleases });
-    if (!kept.ok) return kept;
-  }
+  const r = await marketingTake(e, { ...marketingPlanTake(i, who,
+    budget.record.budgets, amount), still });
   return r.ok ? marketingOk({ ...r, charged: true }) : r;
 }
 
 /** A plan with nothing to charge: the client's consent to its documents
  * and standing releases is stored, with no charge, and is in force. One
  * approval for the period. */
-async function boostOnly(e: Env, i: PlanIn, w: Who,
+async function boostOnly(e: Env, i: Omit<PlanIn, "session">, w: Who,
   budgets: { contentCreating: string; boostingAndOthers: string }):
   Promise<MarketingBillingAnswer<{ already?: boolean; charged: boolean }>> {
   const rec = MarketingPlanApproval.safeParse({ id: i.id,
@@ -206,6 +221,23 @@ async function topUp(e: Env, input: unknown) {
   const i = d.value;
   const w = await owner(e, i.session, i.client);
   if (!w.ok) return w;
+  const r = await topUpFor(e, i, w, (stored) => stored.ok ? stored
+    : marketingPriceTopUp(e, i, w));
+  if (!r.ok && r.code === "talk-open") {
+    const up = await e.ports.store.get(i.client, "top-up", i.id);
+    const kept = up.ok
+      ? await marketingKeepYes(e, i, w, up.record.amount) : null;
+    if (kept && !kept.ok) return kept;
+  }
+  return r;
+}
+
+type Stored = Awaited<ReturnType<Env["ports"]["store"]["get"]>>;
+
+/** The top-up's road, at the request and for a yes that was kept. */
+async function topUpFor(e: Env, i: { client: string; id: string;
+  cardRef: string }, w: Who,
+price: (stored: Stored) => unknown, still?: MarketingTake["still"]) {
   const stored = await e.ports.store.get(i.client, "top-up", i.id);
   if (stored.ok && stored.record.charge) {
     const held = await e.ports.store.get(i.client, "charge",
@@ -216,16 +248,15 @@ async function topUp(e: Env, input: unknown) {
   }
   const owed = await owes(e, i.client, ["organic-social"]);
   if (owed) return owed;
-  const rec = stored.ok ? stored : await ask(e, i, w);
+  const rec = await price(stored) as PriceOf;
   if (!rec.ok) return rec;
-  const r = await marketingTake(e,
-    marketingTopUpTake(i, w, rec.record.amount));
-  if (!r.ok && r.code === "talk-open") {
-    const kept = await marketingKeepYes(e, i, w, rec.record.amount);
-    if (!kept.ok) return kept;
-  }
-  return r;
+  return marketingTake(e, { ...marketingTopUpTake(i, w,
+    rec.record.amount), still });
 }
+
+type Priced = Awaited<ReturnType<typeof marketingPriceTopUp>>;
+type PriceOf = Extract<Priced, { ok: false }>
+  | { ok: true; record: { amount: string } };
 
 async function withdraw(e: Env, input: unknown) {
   const d = marketingDoor(MarketingWithdrawIn, input);
@@ -250,39 +281,16 @@ async function payHeld(e: Env, input: unknown,
   };
   return marketingPayHeld(e, d.value.client, {
     settle: (h) => marketingSettlePending(e, of(h)),
-    take: async (h, still) => (h.plan
-      ? await approved(e, { client: h.client, id: h.id }) : null)
-      ?? marketingTake(e, { ...of(h), still }),
+    // the same two roads: the list is asked again before the card is
+    take: (h, still) => {
+      const w = { signer: h.signer, now: h.at };
+      const i = { client: h.client, id: h.id, period: h.period,
+        cardRef: h.cardRef };
+      return h.plan ? planFor(e, { ...i, documents: h.plan.documents,
+        standingReleases: h.plan.standingReleases }, w, still)
+        : topUpFor(e, i, w, (stored) => stored, still);
+    },
     onPaid });
-}
-
-/** Prices a new top-up from the owner's fixed table and stores it
- * unpaid, so the price stays what it was when first asked. An item not
- * in the table is no service and is refused. */
-async function ask(e: Env, i: TopIn, w: Who) {
-  let fils = 0;
-  for (const p of i.pieces) {
-    if (!e.dryOrders && marketingPriceHeld(p.item)) {
-      return marketingBillingRefuse("no-price", "price not set yet");
-    }
-    const one = marketingFixedPriceFils(p.item);
-    if (!one.ok) return marketingBillingRefuse(one.code === "no-price"
-      ? "no-price" : "bad-input", one.message);
-    fils += one.fils;
-  }
-  const price = marketingFilsToMoney(fils);
-  if (price === null || fils === 0) {
-    return marketingBillingRefuse("bad-amount", "nothing to charge");
-  }
-  const rec = MarketingTopUp.safeParse({ id: i.id, client: i.client,
-    period: i.period, amount: price, requestedBy: w.signer,
-    reason: i.reason, requestedAt: w.now });
-  if (!rec.success) {
-    return marketingBillingRefuse("bad-input", "the top-up is not whole");
-  }
-  const made = await e.ports.store.create(i.client, "top-up", rec.data);
-  if (!made.ok) return marketingBillingRefuse("store-failed", made.message);
-  return marketingOk({ record: rec.data, version: made.version });
 }
 
 /** Billing. */

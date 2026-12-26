@@ -33,7 +33,7 @@ export type MarketingTake = {
   /** What the claim's key is made of, before the attempt number. */
   keyParts: string[];
   /** Asked inside the claim's lock: false and nothing is claimed. */
-  still?: (tx: MarketingStoreOps) => Promise<boolean>;
+  still?: ((tx: MarketingStoreOps) => Promise<boolean>) | undefined;
   /** Puts the plan or top-up in force beside its charge. */
   bind: (tx: MarketingStoreOps, chargeId: string, state?: string) =>
   Promise<MarketingAnswer<object, string>>;
