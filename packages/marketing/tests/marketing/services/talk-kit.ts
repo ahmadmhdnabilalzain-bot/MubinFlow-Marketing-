@@ -1,4 +1,5 @@
 // The moves of a talk through the tool host, for the talk tests.
+import { KIT_ORDER } from "./yes-kit";
 import { expect } from "vitest";
 import { CLIENT, m2aRig, runFor } from "./m2a-kit";
 
@@ -48,7 +49,7 @@ export async function asked(r: Rig, ref?: object) {
 export async function order(r: Rig, number: string) {
   const made = await r.ports.store.create(CLIENT, "job", { client: CLIENT,
     number, n: Number(number.slice(-3)), kind: "website", title: "Order",
-    openedBy: { kind: "system", id: "test" },
+    order: KIT_ORDER, openedBy: { kind: "system", id: "test" },
     openedAt: "2026-12-01T00:00:00Z" });
   expect(made.ok, made.ok ? "" : made.message).toBe(true);
 }

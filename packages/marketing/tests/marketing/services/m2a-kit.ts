@@ -1,6 +1,7 @@
 // What the tool host and orchestrator tests share: a host whose agents
 // are scripted, a client with a signed-off brief and no plan, and the
 // documents the scripts submit, made from the contract's fixtures.
+import { fileYes, KIT_ORDER, YES_PROOF } from "./yes-kit";
 import { dropOtherStandIns, dropStandIn, fileInputs } from "./inputs-kit";
 import {
   MARKETING_ACTION_CLASSES, MARKETING_ARTIFACTS, MARKETING_LIFECYCLE,
@@ -221,7 +222,8 @@ export async function m2aRig(more: {
   if (RIG.job !== undefined) {
     const made = await store.create(CLIENT, "job", { client: CLIENT,
       number: RIG.job, n: Number(RIG.job.slice(-3)), kind: "website",
-      title: "Order", openedBy: { kind: "system", id: "test" },
+      title: "Order", order: KIT_ORDER,
+      openedBy: { kind: "system", id: "test" },
       openedAt: "2026-12-01T00:00:00Z" });
     if (!made.ok) throw new Error(made.message);
   }
@@ -236,8 +238,9 @@ export async function m2aRig(more: {
       status: "signed-off", date: DATE,
       signOff: { by: "account-manager", date: DATE },
       clientApproval: { name: "Faisal", role: "Operations manager",
-        date: DATE, proof: "Email" } } });
+        date: DATE, proof: RIG.job ? YES_PROOF : "Email" } } });
   if (!put.ok) throw new Error(put.message);
+  if (RIG.job !== undefined) await fileYes(store, CLIENT);
   const ports = host.ports;
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));

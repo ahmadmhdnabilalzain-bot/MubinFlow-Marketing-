@@ -4,6 +4,7 @@ import { MARKETING_ARTIFACTS, marketingDocumentStorageKey }
   from "@payroll/contract";
 import { submission, identity, ofJob, RIG, type M2aRig }
   from "./m2a-kit";
+import { underYes } from "./yes-kit";
 
 type Ref = { artifact: string; version: number };
 
@@ -92,9 +93,11 @@ const sampleCites = (artifact: string, version: number, client: string) =>
 
 function write(r: M2aRig, ref: Ref, client: string, builtFrom: Ref[]) {
   const s = submission(ref.artifact, ref.version, "draft", client, true);
-  return r.ports.store.create(client, "document", { client,
-    body: s.document.body, ...ofJob(), ...identity(ref.artifact),
-    envelope: { ...s.document.envelope, builtFrom } } as never);
+  const record = { client, body: s.document.body, ...ofJob(),
+    ...identity(ref.artifact),
+    envelope: { ...s.document.envelope, builtFrom } };
+  return underYes(r.ports.store, client, record, () =>
+    r.ports.store.create(client, "document", record as never));
 }
 
 type Store = M2aRig["ports"]["store"];
@@ -171,5 +174,6 @@ export async function fileCited(store: Store, client: string,
 export async function createCited(store: Store, client: string,
   record: never) {
   await fileCited(store, client, record);
-  return store.create(client, "document", record);
+  return underYes(store, client, record, () =>
+    store.create(client, "document", record));
 }

@@ -1,3 +1,4 @@
+import { KIT_ORDER, underYes } from "../services/yes-kit";
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerPoint, marketingClientFolder, marketingClosePoint,
@@ -118,7 +119,7 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
         const store = await make();
         const w = await world(store);
         const j = await marketingOpenJob(w.env, { client: C,
-          kind: "website", title: "Website", by });
+          kind: "website", title: "Website", order: KIT_ORDER, by });
         const n = j.ok ? j.job.number : "";
         const k = { client: C, job: n, artifact: "creative-brief",
           kind: "review", role: "quality-reviewer", round: 1 } as const;
@@ -140,8 +141,9 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
         const doc = fx("stored-document", C);
         doc.envelope = { ...doc.envelope, client: C };
         await fileCited(store, C, { ...doc, jobNumber: n } as never);
-        await ok(marketingSaveVersion(w.env, by,
-          { ...doc, jobNumber: n }));
+        const saved = { ...doc, jobNumber: n };
+        await ok(underYes(store, C, saved, () =>
+          marketingSaveVersion(w.env, by, saved)));
         const kinds = (await store.list(C, "job-history") as any).records
           .map((x: any) => x.record.kind);
         expect(kinds).toEqual(["opened", "order-file", "step-started",

@@ -16,6 +16,7 @@ import { passFloor } from "./floor-kit";
 import { REQUIRED_CHECKS } from "@payroll/marketing-site-check/bar";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 import { createCited } from "./services/inputs-kit";
+import { KIT_ORDER } from "./services/yes-kit";
 
 // The pack example builds from versions up to 9, so ours start at 10.
 const V1 = 10, V2 = 11;
@@ -34,7 +35,7 @@ async function world(kind = "website") {
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: now() });
   const j = await marketingOpenJob(env, { client: C, kind, title: "Site",
-    by: agent });
+    order: KIT_ORDER, by: agent });
   const job = j.ok ? j.job.number : "";
   const k = { client: C, job, artifact: "website-launch",
     kind: "sign-off" as const, role: "operations-manager", round: 1 };

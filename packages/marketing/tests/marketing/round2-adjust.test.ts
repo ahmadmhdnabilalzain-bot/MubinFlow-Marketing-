@@ -1,5 +1,6 @@
 // The reply of a request outside the order carries the same line the
 // chat record has.
+import { KIT_ORDER } from "./services/yes-kit";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_OUTSIDE_ORDER, marketingAdjustmentRefusal,
@@ -33,7 +34,7 @@ async function world(build = true) {
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: now() });
   const j = await marketingOpenJob(env, { client: C, kind: "website",
-    title: "Site", by: op });
+    title: "Site", order: KIT_ORDER, by: op });
   const job = j.ok ? j.job.number : "";
   if (build) {
     const f = loadFixture("website-build");

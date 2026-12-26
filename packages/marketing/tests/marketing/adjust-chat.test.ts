@@ -18,6 +18,7 @@ import {
 import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 import { createCited } from "./services/inputs-kit";
+import { KIT_ORDER } from "./services/yes-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const op = { kind: "agent", id: "operations-manager" } as const;
@@ -36,7 +37,7 @@ async function world(build = true) {
   await store.create(C, "client-file", { client: C, number: "C-0042",
     strict: true, createdAt: now() });
   const j = await marketingOpenJob(env, { client: C, kind: "website",
-    title: "Site", by: op });
+    title: "Site", order: KIT_ORDER, by: op });
   const job = j.ok ? j.job.number : "";
   if (build) {
     const f = loadFixture("website-build");

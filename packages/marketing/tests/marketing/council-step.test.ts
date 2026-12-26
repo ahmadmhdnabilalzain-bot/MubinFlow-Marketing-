@@ -6,6 +6,7 @@ import {
 } from "../../src/marketing";
 import { input, three } from "./council-kit";
 import { fileCited } from "./services/inputs-kit";
+import { sayYes } from "./services/yes-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const by = { kind: "agent", id: "creative-director" } as const;
@@ -36,6 +37,7 @@ async function world(state: "paid" | "awaiting-payment" = "paid") {
   // the council reads the brief it was called on, as a real job has it
   await fileCited(store, C, { jobNumber: job, envelope: {
     builtFrom: [{ artifact: "client-brief", version: 1 }] } });
+  await sayYes(store, C, ORDER, 1);
   return { env, store, job };
 }
 const docs = async (w: Awaited<ReturnType<typeof world>>) => {

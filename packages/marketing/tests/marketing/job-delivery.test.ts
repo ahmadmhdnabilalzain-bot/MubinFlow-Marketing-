@@ -14,7 +14,7 @@ import {
 } from "../../src/marketing";
 import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
-import { createCited } from "./services/inputs-kit";
+import { createCited, fileCited } from "./services/inputs-kit";
 
 const OP = "operator-own", C = "rimal-cafe";
 const agent = { kind: "agent", id: "operations-manager" } as const;
@@ -47,7 +47,9 @@ async function world(orderId: string | null = `${C}-2026-12-01-31d`) {
   await store.create(OP, "client-number", { client: OP, n: 42, owner: C,
     at: now() });
   await store.create(C, "client-file", { client: C, number: "C-0042",
-    strict: true, createdAt: now() });
+    // a job with no order can hold no yes to the brief, so for that case
+    // what the documents are built from is filed as the client's own
+    strict: orderId !== null, createdAt: now() });
   const j = await marketingOpenJob(env, { client: C, kind: "website",
     title: "Site", ...(orderId ? { order: orderId } : {}), by: agent });
   const job = j.ok ? j.job.number : "";
@@ -60,8 +62,13 @@ async function world(orderId: string | null = `${C}-2026-12-01-31d`) {
       ...(ASKED.includes(a) ? { clientApproval: { name: "Layla",
         role: "founder", date: "2027-07-01", proof: "chat, 16 Dec" } }
         : {}) };
-    const r = await createCited(store, C, { client: C,
-      jobNumber: job, envelope: env2, body: f["body"] } as never);
+    const uncited = (env2 as { builtFrom: { artifact: string }[] })
+      .builtFrom.filter((c) => c.artifact !== "client-brief");
+    const doc = { client: C, jobNumber: job, body: f["body"],
+      envelope: orderId ? env2 : { ...env2, builtFrom: uncited } };
+    if (!orderId) await fileCited(store, C, { envelope: env2 });
+    const r = orderId ? await createCited(store, C, doc as never)
+      : await store.create(C, "document", doc as never);
     expect(r.ok ? "" : r.message).toBe("");
   }
   return { env, store, job, now };
