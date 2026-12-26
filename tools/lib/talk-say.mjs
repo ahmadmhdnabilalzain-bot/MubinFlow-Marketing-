@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { FULL, RULE_ASK, HAVE_ASK, keepJson, readKept, settle }
   from './talks.mjs';
 import { CONTENT, pointsOf } from './talk-content.mjs';
+import { readSaid } from './strict-answer.mjs';
 
 export { FULL };
 
@@ -36,12 +37,15 @@ export const seatSystem = (seat) => `You are the ${seat} of a UAE `
 
 export const dataOf = (v) => `<data>${JSON.stringify(v)}</data>`;
 
+/** A seat's confirmation: a real yes or no in words of its own, else a
+ * throw, so it is an unanswered ask. */
 export function verdictOf(text) {
-  let j;
-  try { j = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]); } catch {
-    throw new Error('talk: the confirmation is not the JSON asked');
+  const got = readSaid(text, { also: null });
+  if (got.kind === 'unreadable') {
+    throw new Error(`talk: the confirmation is not the JSON asked: ${
+      got.why}`);
   }
-  return j;
+  return { settled: got.kind === 'passed', words: got.words };
 }
 
 const RUNTIME = new URL('../../org/runtime.json', import.meta.url);

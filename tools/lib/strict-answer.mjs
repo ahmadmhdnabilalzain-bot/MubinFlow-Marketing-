@@ -120,9 +120,10 @@ export function readFaultLists(answer, names, { also = [], rows = {} } = {}) {
 }
 
 /** `{"<key>": true|false, "words": "..."}` -> { kind: 'passed'|'no',
- * words, value } or unreadable. "true" as text is no flag. */
+ * words, value } or unreadable. "true" as text is no flag. `also: null`
+ * takes any other key. */
 export function readSaid(answer, { key = 'settled', also = [] } = {}) {
-  const got = objectOf(answer, [key, 'words', ...also]);
+  const got = objectOf(answer, also && [key, 'words', ...also]);
   if (!got.value) return got;
   const flag = got.value[key];
   if (typeof flag !== 'boolean') {
