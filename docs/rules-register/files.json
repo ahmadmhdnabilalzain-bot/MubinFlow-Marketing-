@@ -28637,7 +28637,7 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json",
-    "packages/marketing/tests/marketing/combo-chat.test.ts"
+    "packages/marketing/tests/marketing/chat-answers.test.ts"
    ]
   },
   {
