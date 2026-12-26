@@ -1,8 +1,8 @@
-// The staged questions of an order conversation (LEDGER 4pj): the
+// The lines of an order conversation (LEDGER 4pj, 5by): the
 // sets in org/intake/<service>.json, read and checked against the
 // contract's shape, and what the gates ask of them. Nothing here is
-// asked of the client in code: the agent reads the set, asks in stage
-// order in its own words, and records each answer against its field.
+// asked of the client in code: the agent reads the set, asks in its own
+// words and no fixed order, and records each answer against its field.
 import { createHash } from "node:crypto";
 import {
   MARKETING_INTAKE_FIELDS, MarketingIntakeSet, marketingClientArabicShown,

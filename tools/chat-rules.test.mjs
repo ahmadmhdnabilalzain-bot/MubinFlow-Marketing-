@@ -13,13 +13,24 @@ const flat = (s) => s.replace(/["']\s*\n\s*\+\s*["']/g, '')
   .replace(/\\(["'])/g, '$1').replace(/\s+/g, ' ');
 const read = (f) => flat(fs.readFileSync(f, 'utf8'));
 
-const faults = (l, source) => {
+const { not } = JSON.parse(
+  fs.readFileSync('org/chat-rules-not.json', 'utf8'));
+
+const faults = (l, source, inRules = inForce) => {
   const seen = new Set();
   const out = [];
-  for (const id of [...l.doors.flatMap((d) => d.ids), ...l.open]) {
-    if (seen.has(id)) out.push(`${id}: listed twice`);
-    if (!inForce.has(id)) out.push(`${id}: not a rule in force`);
-    seen.add(id);
+  for (const g of [...l.doors, ...l.dropped, ...l.not]) {
+    for (const id of g.ids) {
+      if (seen.has(id)) out.push(`${id}: listed twice`);
+      if (!inRules.has(id)) out.push(`${id}: not a rule in force`);
+      seen.add(id);
+    }
+    if (!g.file && !(g.why ?? []).join('').trim()) {
+      out.push(`${g.ids.join(' ')}: no reason given`);
+    }
+  }
+  for (const id of inRules) {
+    if (!seen.has(id)) out.push(`${id}: not classed for the chat`);
   }
   for (const d of l.doors) {
     if (!source(d.file).includes(d.words.join(' '))) {
@@ -29,12 +40,26 @@ const faults = (l, source) => {
   return out;
 };
 
-test('every rule the chat needs is named once, and still said', () => {
-  assert.deepEqual(faults(list, read), []);
+test('every rule in force is classed, and each needed one still said', () => {
+  assert.deepEqual(faults({ ...list, not }, read), []);
 });
 
-test('planted: a lost line, a twice listed and a dead id are seen', () => {
+test('planted: a new rule not classed turns it red', () => {
+  const more = new Set([...inForce, '9zz']);
+  assert.deepEqual(faults({ ...list, not }, read, more),
+    ['9zz: not classed for the chat']);
+});
+
+test('planted: lost line, twice listed, dead id, no reason are seen', () => {
   const bad = { doors: [{ ids: ['5dp', '5dp', '0zz'], file: 'x',
-    words: ['Never', 'take'] }], open: [] };
-  assert.equal(faults(bad, () => 'nothing').length, 3);
+    words: ['Never', 'take'] }], dropped: [{ ids: ['4br'], why: [] }],
+  not: [] };
+  assert.equal(faults(bad, () => 'nothing',
+    new Set(['5dp', '4br'])).length, 4);
+});
+
+test('the chat and the Account Manager both read the terms', () => {
+  for (const f of ['intake-agents.ts', 'adjust-agent.ts']) {
+    assert.match(read(`packages/runner/src/${f}`), /CHAT_TERMS[}\]]/);
+  }
 });

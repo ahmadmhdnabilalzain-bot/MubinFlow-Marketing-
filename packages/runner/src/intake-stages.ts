@@ -64,8 +64,8 @@ export function stagedSetData(st: MarketingIntakeChatState) {
       || st.directionPicked !== undefined
       : q.records === "assets" ? st.assetsMissing !== undefined
         : st.deliverables !== undefined;
-  return { service: set.name.en, stages: set.stages.map((s) => ({
-    stage: s.id, title: s.title.en, questions: s.questions.map((q) => ({
+  return { service: set.name.en,
+    lines: set.stages.flatMap((s) => s.questions).map((q) => ({
       id: q.id, ...(q.field ? { field: q.field } : { records: q.records }),
       is: q.what, inHandWhen: q.inHand, readFirstFrom: q.readFrom,
       clientsOwnYes: q.ownYes,
@@ -75,7 +75,7 @@ export function stagedSetData(st: MarketingIntakeChatState) {
       ...(q.alsoFills ? { alsoFills: q.alsoFills } : {}),
       ask: marketingIntakeText(q.en), askInArabic: marketingIntakeText(q.ar),
       ...(q.choices ? { choices: q.choices.map((c) => c.en) } : {}),
-      answered: done(q) })) })),
+      answered: done(q) })),
   directions: set.guardrails.directions.map((d) => ({ id: d.id,
     en: marketingIntakeText(d.en), ar: marketingIntakeText(d.ar) })),
   deliverablesConfirmed: marketingChatListConfirmed(st) };
@@ -99,12 +99,11 @@ export function stagedChatRules(
     + "count and, for each file, whether it was read. State the count "
     + "and which files read or did not exactly as it says; a reply that "
     + "differs is refused.",
-    "Before anything else, ask what the business does, in an open "
-    + "question (the first question of the set), and never show the "
-    + "client a list of sectors. Record `sector`: the client's own words "
-    + "and the sector they match from `sectorsWeHold` (your judgement); "
-    + "when none fits, a new kebab-case id. Nothing else is recorded "
-    + "until it is.",
+    "Learn early what the business does, by an open question, and "
+    + "never show the client a list of sectors. Record `sector`: the "
+    + "client's own words and the sector they match from "
+    + "`sectorsWeHold` (your judgement); when none fits, a new "
+    + "kebab-case id. Nothing else is recorded until it is.",
     "Every line of `questionSet` must be in hand before the client "
     + "can pay; after payment nothing new is asked. A line with "
     + "`readFirstFrom` is looked for there first: say what you found "
@@ -115,16 +114,18 @@ export function stagedChatRules(
     + "when that holds; never leave one out yourself. \"Later\" keeps "
     + "the line open and the order waits. When the client changes an "
     + "answer, the lines it touches open again.",
-    "Ask the lines of `questionSet` in stage order, a stage at a "
-    + "time, one after the other, in your own words and the client's "
-    + "language (Arabic is Modern Standard Arabic; `askInArabic` is the "
-    + "wording). You may "
+    "There is no fixed order and no scripted question: ask whichever "
+    + "open line of `questionSet` fits what the client has just said, "
+    + "one after another, in your own words and the client's language "
+    + "(Arabic is Modern Standard Arabic; `askInArabic` is the "
+    + "wording). Never show the client the list of lines. You may "
     + "rephrase, follow up, and skip a question the client has already "
-    + "answered. Record each answer with `floor` against its question's "
-    + "`field`; a question with `alsoFills` also fills those fields "
+    + "answered. Record each answer with `floor` against its line's "
+    + "`field`; a line with `alsoFills` also fills those fields "
     + "(`sector` is the client's own words about its business, asked as "
-    + "an open question and never offered as a list). Never leave a "
-    + "line for the end except the one marked `askLast`.",
+    + "an open question and never offered as a list). The line marked "
+    + "`askLast` is the read-back, so it waits until the rest is in "
+    + "hand.",
     need.site ? "First settle whether the client has a website and its "
       + "address, and record `site` (a web address, or exactly the word "
       + "none when the client has no website, whatever words the client "
@@ -197,10 +198,7 @@ export function stagedChatRules(
     + "rival, never the client's own `site`; a page, picture or file "
     + "that is not the client's, or is empty, private or will not open, "
     + "is not used, and you say so and ask for the right one; a date we "
-    + "cannot meet is said at once, with the earliest we can; a thing "
-    + "outside our five services (website, logo and identity, social "
-    + "content, search, paid ads) is said plainly to be one we do not "
-    + "do.",
+    + "cannot meet is said at once, with the earliest we can.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
     + "your draft brief up to date under your own headings, and set "
     + "`ready` only when `open` is empty apart from the client's "

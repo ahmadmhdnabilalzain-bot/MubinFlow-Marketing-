@@ -15,7 +15,9 @@ describe("the five services rule", () => {
   it("names the five services and the one sentence", () => {
     const rule = fiveServicesRule(ROOT);
     expect(rule.match(/^- /gm)).toHaveLength(5);
-    expect(rule).toContain("That is not something we do.");
+    expect(rule).toContain("we do not do that and why");
+    expect(rule).toContain("what we can do for them among these five");
+    expect(rule).toContain("never a bare no");
   });
   it("is in the instructions of each talking agent", () => {
     for (const f of ["intake-agents.ts", "adjust-agent.ts",
@@ -32,22 +34,22 @@ const spy = (seen: SessionRequest[], answer: object): ModelSession => ({
     return { reason: "finished", turns: 1, costMicros: 1,
       usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
   } });
-const SENTENCE = "That is not something we do.";
+const SENTENCE = "We do not print banners; we can do your social posts.";
 const LIMITS = { maxTurns: 4, maxSeconds: 30, maxCostMicros: 1_000_000 };
 
 describe("a talking agent with a scripted session", () => {
-  it("the adjustment chat: gives the sentence and takes no request",
+  it("the adjustment chat: answers and takes no request",
     async () => {
       const seen: SessionRequest[] = [];
       const t = await runnerAdjustAgent({ root: ROOT, limits: LIMITS,
         session: spy(seen, { say: SENTENCE }) })({
         turns: [{ from: "client", text: "Send us a photographer" }],
         roundsLeft: 2, delivered: ["website"] });
-      expect(seen[0]!.system).toContain(SENTENCE);
+      expect(seen[0]!.system).toContain("never a bare no");
       expect(t.say).toBe(SENTENCE);
       expect(t.request).toBeUndefined();
     });
-  it("the intake chat: gives the sentence and writes nothing of it",
+  it("the intake chat: answers and writes nothing of it",
     async () => {
       const seen: SessionRequest[] = [];
       const t = await runnerIntakeAgent({ root: ROOT, limits: LIMITS,
@@ -56,7 +58,7 @@ describe("a talking agent with a scripted session", () => {
           brief: {}, turns: [], uploads: [], benchmarks: [] } as never,
         floorMissing: [], prefilled: [], open: [], sectors: [],
         turnFiles: [] });
-      expect(seen[0]!.system).toContain(SENTENCE);
+      expect(seen[0]!.system).toContain("never a bare no");
       expect(t.say).toBe(SENTENCE);
       expect(t.brief).toBeUndefined();
       expect(t.floor).toBeUndefined();

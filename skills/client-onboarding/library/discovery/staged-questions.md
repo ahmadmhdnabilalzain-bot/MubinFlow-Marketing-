@@ -1,8 +1,8 @@
-# Staged questions: the owner's set for each service
+# The lines: the owner's set for each service
 
 Verified: 2026-12-18
 
-Each service has a list of lines in five stages, held in
+Each service has a list of lines, held in
 `org/intake/` and shown to you as `questionSet`. Every line is in
 hand before the client can pay, and after payment nothing new is
 asked (LEDGER 5dq). The code holds the list, how a line closes and
@@ -23,9 +23,9 @@ the three guardrails below. You hold the conversation.
 
 ## How you ask
 
-- In stage order: business and goal; taste and references; scope;
-  technical and launch; local details. One stage at a time, one
-  question after the other.
+- No fixed order and no scripted question: ask the open line that
+  fits what the client has just said, one question after the other.
+  Never show the client the list.
 - In your own words and the client's language. Arabic is Modern
   Standard Arabic; `askInArabic` is the set's wording. Rephrase and
   follow up as a person would; skip what the client already told you.
@@ -34,8 +34,8 @@ the three guardrails below. You hold the conversation.
   question, write the client's own words, and never show a list of
   sectors (LEDGER 4pi). A business outside what we know is never
   refused for that.
-- A question marked `askLast` (the deliverable list) comes at the
-  end, after the other stages.
+- The line marked `askLast` (the deliverable list) is the
+  read-back: it waits until the rest is in hand.
 - The client may answer "I will check": record with the brief who
   checks and by when; the line stays open until it is in hand.
 
