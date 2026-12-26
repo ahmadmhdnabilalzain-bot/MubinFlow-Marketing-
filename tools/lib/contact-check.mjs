@@ -40,10 +40,14 @@ export function contactDue(order) {
       r.record === build.stamp && r.outcome === 'pass'));
 }
 
-/** A side's word in a talk of this channel, '' where the call failed. */
-const sayOf = (ctx) => async (role, step, task) => (await askSeat(ctx, role,
-  { step, task, files: [] }, (text) => worded(text)
-    && keepable(task, text))).text;
+/** A side's word in a talk of this channel. A call that throws stops the
+ * run as it is: the talk counts its own askings, one a run that died. */
+const sayOf = (ctx) => async (role, step, task) => {
+  const said = await askSeat(ctx, role, { step, task, files: [] },
+    (text) => worded(text) && keepable(task, text));
+  if (said.failed) throw new Error(said.failed);
+  return said.text;
+};
 
 function askTask(pages) {
   return 'You check one thing only: does every page below lead a visitor to '

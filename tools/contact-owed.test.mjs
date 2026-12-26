@@ -184,3 +184,26 @@ test('a ruling taken back after the page was let go holds it', async () => {
   assert.deepEqual(await w.run(), { ok: true });
   assert.equal(w.rows().length, 0);
 });
+
+/** Dies as the `nth` confirmation of a ruling is asked, then the same
+ * command: it goes on, and nothing bought before is bought again. */
+for (const nth of [1, 2]) {
+  test(`the run dies as yes ${nth} is asked: the same command goes on`,
+    async () => {
+      let asked = 0;
+      const w = site({ findings: [], said: {
+        'contact-sign': { sign: false, why: 'a page was missed' },
+        'contact-rule': { stands: true, words: 'File it as it is.' },
+        'contact-have': () => {
+          asked += 1;
+          if (asked === nth) throw new Error('the run stopped here');
+          return { confirmed: true, words: 'I have it' };
+        } } });
+      await assert.rejects(w.step(), /the run stopped here/);
+      const bought = w.calls.length;
+      assert.deepEqual(await w.run(), { ok: true });
+      assert.deepEqual(w.calls.slice(bought).map((c) => c.step)
+        .filter((s) => s !== 'contact-have'), []);
+      assert.equal(w.rows().length, 0);
+    });
+}
