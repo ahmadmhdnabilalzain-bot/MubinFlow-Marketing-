@@ -7,7 +7,8 @@ import { keepJson, readKept } from './talks.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 import { waitingAt } from './waiting-work.mjs';
 
-const tag = (s) => crypto.createHash('sha256').update(String(s))
+const tag = (s) => crypto.createHash('sha256')
+  .update(Buffer.isBuffer(s) ? s : String(s))
   .digest('hex').slice(0, 12);
 
 const dirFor = (folder = {}) => {
@@ -18,13 +19,17 @@ const dirFor = (folder = {}) => {
   return root && job ? jobDir(root, job) : null;
 };
 
+/** What the job is made from: its task, and its reference files' bytes. */
+const madeFrom = (job) => tag(job.files?.length ? JSON.stringify([job.task,
+  job.files.map((f) => tag(f.bytes ?? String(f)))]) : job.task);
+
 /** { had, save(part), done(talks) } of one job, in `folder` ({ dir } or
  * { job, root }) or the usage context's; null where there is neither. */
 export function partOf(job, folder) {
   const dir = dirFor(folder);
   if (!dir) return null;
   const name = job.id.replace(/[^\w.-]+/g, '_');
-  const file = path.join(dir, 'talks', `loop-${name}-${tag(job.task)}.json`);
+  const file = path.join(dir, 'talks', `loop-${name}-${madeFrom(job)}.json`);
   const kept = readKept(file, null);
   const waiting = waitingAt(file.replace(/\.json$/, '-waiting.json'));
   return { had: kept?.text === undefined ? null : kept,
