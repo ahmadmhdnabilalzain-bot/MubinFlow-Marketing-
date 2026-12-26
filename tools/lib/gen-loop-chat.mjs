@@ -52,7 +52,9 @@ async function held(inner, r, first, model, calls) {
   } });
   if (end.reason !== "finished") throw new Error(`the reply run ended: `
     + `${end.reason}${end.error ? ` (${end.error})` : ""}`);
-  return { end, messages, said: messages.at(-1) ?? "" };
+  // one run, one reply: every message it wrote, so that all are read
+  const said = messages.filter((m) => m.trim()).join("\n\n");
+  return { end, messages: said ? [said] : [], said };
 }
 
 async function chat(inner, r, o) {
@@ -123,7 +125,7 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
     cfg.models.draft, calls);
     const m = OUT.exec(t.said);
     t.said = t.said.replace(OUT, "").trimEnd();
-    t.messages = [...t.messages.slice(0, -1), t.said];
+    t.messages = t.said ? [t.said] : [];
     cost.micros += t.end.costMicros;
     const outs = m ? outcomesOf(m[1]) : [];
     return list.map((a, i) => ({ ...a, outcome:

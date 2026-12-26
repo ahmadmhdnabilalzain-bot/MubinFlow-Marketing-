@@ -81,15 +81,14 @@ async function ask(dir, { tag, o, cfg, book, draft, kept, ctx, order }) {
         texts: last.covers.texts, reply: text, say,
         adjust: async (what) => (await adjust(what)).words });
       draft.write({ ...kept, ...(kept.answer ? { answer: { ...kept.answer,
-        text } } : { said: text, messages: [...kept.messages.slice(0, -1),
-        text] }) });
+        text } } : { said: text, messages: [text] }) });
       return;
     }
     const done = await replyTalk({ ctx, cfg, book: own,
       points: kept.points, reply: text, words: text, say, adjust });
     const reply = kept.answer ? { answer: { ...kept.answer,
       text: done.text } } : { said: done.text,
-      messages: [...kept.messages.slice(0, -1), done.text] };
+      messages: [done.text] };
     draft.write({ ...kept, ...reply, talk: done.talk });
   } catch (e) {
     if (!(e instanceof LoopRefusal)) throw e;
