@@ -50,7 +50,10 @@ function recorded(script = SCRIPT): ModelSession & { calls: number } {
     const verdict = /(have|accept) the ruling/.test(r.first)
       ? "clear"
       : asked ? row?.[1][asked] ?? "unsure" : "stop";
-    await r.dispatch("submit_check", { verdict, why: "recorded" });
+    // a ruling is its own words, never the objection said back
+    const why = /as last written/.test(r.first)
+      ? "recorded: the ad as it stands" : "recorded";
+    await r.dispatch("submit_check", { verdict, why });
     return end;
   } };
   return s;

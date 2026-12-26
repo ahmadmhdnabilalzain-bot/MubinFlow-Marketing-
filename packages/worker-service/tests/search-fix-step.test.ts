@@ -68,6 +68,19 @@ describe("the fix lane", () => {
     await tick(x.o, x.p, "2026-12-30T08:00:00.000Z", RULES);
     expect(x.writes()).toBe(0);
   });
+  it("writes nothing that holds a private contact", async () => {
+    const x = await lane();
+    await toOffer(x);
+    x.p.publicOf = async () => Object.assign([],
+      { known: ["050 999 8888"] });
+    const set = JSON.stringify(x.o.fix!.fix!.set)
+      .replaceAll("About Demo Bakery", "Ring 050•999•8888");
+    x.o.fix!.fix!.set = JSON.parse(set) as never;
+    await fixAct(x.o, x.p, AT, "yes", "Client owner");
+    await tick(x.o, x.p, AT, RULES).catch(() => undefined);
+    expect(x.writes()).toBe(0);
+    expect(x.o.fix!.status).not.toBe("applied");
+  });
   it("applies after the yes, and only then", async () => {
     const x = await lane();
     await toOffer(x);

@@ -11,7 +11,8 @@ import {
   marketingTalkConfirm,
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
-  marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
+  marketingTalkRule,
+  marketingTalkSaysNothing, marketingTalkRuled, marketingTalkRuler,
   marketingTalkSilenced, marketingTalkSilent,
   marketingTalkUnclear, marketingTalkUnheard,
   marketingTalkVague,
@@ -270,7 +271,9 @@ async function rule(was: MarketingTalk, by: string,
   const seen = await shownTo(seats);
   while (!marketingTalkUnclear(talk, by)) {
     const a = await marketingTalkAsk(talk, by, () => seats.rule(talk, seen),
-      (r) => spoke(said(r)), now, keep);
+      // an echo of the question is no ruling: counted like silence
+      (r) => spoke(said(r)) && !marketingTalkSaysNothing(talk, said(r)),
+      now, keep);
     talk = a.talk;
     const got = a.got;
     if (got === null) throw new Error(`talk ${was.id}: ${by} gave no words`);

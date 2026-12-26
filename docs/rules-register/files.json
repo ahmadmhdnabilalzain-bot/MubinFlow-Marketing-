@@ -22216,12 +22216,11 @@
   },
   {
    "id": "packages/contract/src/marketing-public.ts",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "// A contact the client did not call public never goes out ",
-    "(LEDGER ⏎ // refused, naming its kind and never its value. ",
-    "With no confirmed"
+    "// A contact the client filed as private never goes out ",
+    "(LEDGER 5dq). The"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26379,7 +26378,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/public-forms.test.ts"
+    "packages/host-prod/tests/public-known.test.ts"
    ]
   },
   {
@@ -26957,9 +26956,11 @@
     "// ad, a post, a logo sheet, a file. It refuses aloud a ",
     "phone or e-mail"
    ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/public-known.test.ts"
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

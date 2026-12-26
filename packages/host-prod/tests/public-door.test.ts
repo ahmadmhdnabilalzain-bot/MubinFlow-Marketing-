@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { marketingContactRefusal, marketingPublicAnswers }
+import { marketingAllowedOf, marketingContactRefusal }
   from "@payroll/contract";
 import { adsMaker } from "../src/ads-maker";
 import type { ProdHost } from "../src/build";
@@ -17,7 +17,8 @@ import { publishSite } from "../src/site-publish";
 const PUBLIC = "04 123 4567";
 const PRIVATE = "050 999 8888";
 const MAIL = "owner@private.example";
-const allowed = [PUBLIC, "hello@shop.example"];
+const allowed = Object.assign([PUBLIC, "hello@shop.example"],
+  { known: [`Sara ${PRIVATE} ${MAIL}`] });
 const PHONE_REFUSAL = "not published: it holds a phone number the "
   + "client did not call public";
 const chat = { status: "handed-over",
@@ -27,29 +28,15 @@ const store = { get: async () => ({ ok: false }),
   list: async () => ({ ok: true, records: [{ record: chat }] }) };
 const dir = () => fs.mkdtempSync(path.join(tmpdir(), "public-"));
 
+const known = (...list: string[]) => Object.assign([], { known: list });
+
 describe("the check itself", () => {
-  it("takes the public answers of confirmed chats only", () => {
-    expect(marketingPublicAnswers([chat])).toEqual([PUBLIC]);
-    expect(marketingPublicAnswers([{ ...chat, status: "open" }]))
+  it("takes its lists from confirmed chats and the account", () => {
+    const got = marketingAllowedOf([chat], { email: "a@b.example" });
+    expect([...got]).toEqual([PUBLIC]);
+    expect(got.known).toContain("a@b.example");
+    expect(marketingAllowedOf([{ ...chat, status: "open" }]).known)
       .toEqual([]);
-  });
-  it("is shut when no chat was confirmed", () => {
-    const none = marketingPublicAnswers([{ ...chat, status: "open" }]);
-    expect(marketingContactRefusal([`ring ${PUBLIC}`], none))
-      .toBe(PHONE_REFUSAL);
-    expect(marketingContactRefusal(["Fresh bread daily"], none))
-      .toBeNull();
-  });
-  it("refuses a postal address not called public", () => {
-    const ok = ["Shop 4, 12th Street, P.O. Box 500, Dubai"];
-    for (const text of ["Villa 17, Jumeirah", "Flat no. 302",
-      "PO Box 9911", "فيلا رقم ١٧", "ص.ب 9911", "Office 1204"]) {
-      const why = marketingContactRefusal([text], ok)!;
-      expect(why).toContain("postal address");
-      expect(why).not.toMatch(/17|302|9911|1204/);
-    }
-    expect(marketingContactRefusal(["Visit Shop No. 4, Street 12, "
-      + "po box 500. Office 365 help, shop 24/7."], ok)).toBeNull();
   });
   it("names the kind and never the value", () => {
     for (const [text, kind] of [[`ring ${PRIVATE}`, "phone number"],
@@ -59,11 +46,6 @@ describe("the check itself", () => {
       expect(why).not.toContain("999");
       expect(why).not.toContain("owner@");
     }
-  });
-  it("passes the public ones, asset names and drawing data", () => {
-    expect(marketingContactRefusal([`call +971 4 123 4567, `
-      + `Hello@shop.example, logo@2x.png <path d="M0 12 345 6789"/>`,
-    "opacity: 0.12345678"], allowed)).toBeNull();
   });
 });
 
@@ -107,8 +89,10 @@ describe("each kind of published output", () => {
       names: "Demo", publicAddress: "Shop 1, Dubai", publicPhone: PUBLIC,
       publicEmail: "hello@shop.example", about: `Ring ${PRIVATE}`,
       services: "bread" }).map(([k, value]) => [k, { value }]));
-    const h = { ports: { store: { get: async () => ({ ok: true,
-      record: { floor, sector: "trade", uploads: [] } }) },
+    const h = { ports: { store: { get: async (_c: string, k: string) =>
+      k === "signup-account" ? { ok: true, record: { email: MAIL,
+        mobile: "+971509998888" } } : { ok: true,
+        record: { floor, sector: "trade", uploads: [] } } },
     files: {} } } as unknown as ProdHost;
     await expect(sheetOfIntake(h, "c1")).rejects.toThrow(PHONE_REFUSAL);
   });

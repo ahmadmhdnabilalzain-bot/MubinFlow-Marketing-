@@ -128,6 +128,9 @@ export type Reply = { words: string; drop: string[] };
 
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
+  /** What the client called public and filed as private: a change to
+   * their site passes the same door as any output (5dq). */
+  publicOf?(client: string): Promise<string[] & { known?: readonly string[] }>;
   audit(step: string, site: string): Promise<FindingIn[]>;
   /** The pages the AI reading saw; the geo files come only from them. */
   geoRead?(site: string): Promise<GeoRead>;

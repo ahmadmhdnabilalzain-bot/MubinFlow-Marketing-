@@ -185,7 +185,7 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     store: h.ports.store,
     out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h),
-    profile: (c) => profileDoors(h).block(c),
+    profile: (c, order) => profileDoors(h).block(c, order),
       publicOf: (c) => publicOf(h.ports.store, c) }),
   open: openSearch(h) } : undefined;
   const schedule = await registerSchedule(h).catch(() => undefined);

@@ -4,6 +4,7 @@
 // is the only thing that lets the apply step write; their no, or no
 // answer, writes nothing. Once applied, the client can ask for it all
 // to be put back. Pure over the order and the doors the host gives.
+import { marketingContactRefusal } from "@payroll/contract";
 import { marketingClientLine } from "@payroll/contract";
 import { searchPreviewLink } from "./search-client";
 import type { SearchOrder, SearchPorts } from "./search-order";
@@ -76,6 +77,11 @@ export async function fixRun(o: SearchOrder, p: SearchPorts, id: string,
   const tools = await p.fixes?.(o.client);
   if (!tools) throw new Error("the client's WordPress is not available");
   if (id === "fix-apply") {
+    // what will be written, not what stands on the site now
+    const why = marketingContactRefusal([JSON.stringify(st.fix!.set,
+      (k, v) => k === "before" ? undefined : v as unknown)],
+    await p.publicOf?.(o.client) ?? []);
+    if (why) throw new Error(why);
     const a = await approveFix(tools.ports, o.client, st.fix!,
       st.by ?? "client");
     if (!a.ok) throw fail(a);

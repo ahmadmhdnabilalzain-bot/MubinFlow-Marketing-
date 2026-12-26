@@ -39,6 +39,18 @@ for (const vague of VAGUE) {
   });
 }
 
+test('an echoed ruling is counted and not bought for ever', async () => {
+  let bought = 0;
+  await assert.rejects(settle([], { id: 'J/e', channel: 'app-look',
+    opener: 'creative-director', answerer: 'web-developer', about: ABOUT,
+    answer: 'It fits.', save: () => {},
+    read: async () => ({ settled: false, words: 'It is still cut.' }),
+    again: async () => 'It still fits.',
+    rule: async () => { bought += 1; return ruled(ABOUT, false); },
+    have: async () => unclear }));
+  assert.ok(bought > 0 && bought <= 3, String(bought));
+});
+
 test('a ruling with no words, or the question again, is none', async () => {
   for (const words of ['.', '?!', '— —', '...']) {
     assert.equal(ruleOf({ stands: false, words }), null);

@@ -18,30 +18,25 @@ const unescape = (s: string) => s
 
 const wrapped = (word: string) =>
   new RegExp(`\\s*[\\[({<]\\s*(?:${word})\\s*[\\])}>]\\s*`, "gi");
-const SPELT = /([\p{L}\p{N}._+-]+)\s+at\s+([\p{L}\p{M}\p{N}-]+)\s+dot\s+/giu;
 
-// "sara @ host . ae", "sara AT host.ae": one address, spaced out
-const LONE_AT = new RegExp("([\\p{L}\\p{N}._+-])(?:\\s*@\\s+|\\s+@\\s*)"
-  + "(?=[\\p{L}\\p{N}-]+\\s*\\.)", "gu");
+// the value of a digit of any script: its place in its run of ten
+function digit(d: string): string {
+  const c = d.codePointAt(0)!;
+  let zero = c;
+  while (c - zero < 9 && /\p{Nd}/u.test(String.fromCodePoint(zero - 1))) {
+    zero -= 1;
+  }
+  return String(c - zero);
+}
 
-const SHOUTED_AT = new RegExp("([\\p{L}\\p{N}._+-]+)\\s+AT\\s+(?!www\\.)"
-  + "(?=[\\p{Ll}\\p{N}-]+\\.\\p{Ll}{2})", "gu");
-const spaced = (s: string) => s.replace(LONE_AT, "$1@")
-  .replace(/(@[\p{L}\p{M}\p{N}-]+)(?:\s+\.\s*|\s*\.\s+)(?=\p{Ll}{2,}\b)/gu,
-    "$1.")
-  .replace(SHOUTED_AT,
-    "$1@");
-
-const plain = (s: string) => spaced(s
+const plain = (s: string) => s
   // compatibility forms: wide letters, non-breaking spaces
   .normalize("NFKC")
   // marks that take no room: joiners, direction marks, soft hyphen
   .replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "")
-  .replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
-    (d) => String(d.charCodeAt(0) & 0xf))
-  .replace(wrapped("at|@|آت"), "@").replace(wrapped("dot|\\."), ".")
-  .replace(SPELT, "$1@$2.")
-  .replace(/[\p{Pd}\u2212]/gu, "-"));
+  .replace(/(?![0-9])\p{Nd}/gu, digit)
+  .replace(wrapped("at|@|آت"), "@").replace(wrapped("dot|نقطة|\\."), ".")
+  .replace(/[\p{Pd}\u2212]/gu, "-");
 
 // a quoted value may hold ">"
 const TAG = /<!--[\s\S]*?-->|<\/?[a-z!](?:"[^"]*"|'[^']*'|[^'">])*>/gi;

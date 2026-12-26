@@ -112,9 +112,9 @@ export function profileDoors(h: ProdHost, env: Env = process.env) {
     giveFacts(records, client, { task, older });
   const brief = async (client: string) => JSON.stringify(await profiled(
     records, h.ports.store, client, { languages: ["en"] }));
-  const block = async (client: string) => [
+  const block = async (client: string, order?: string) => [
     (await facts(client, "write")).block,
-    await answersFor(h.ports.store, client, undefined, null),
+    await answersFor(h.ports.store, client, order, null),
   ].filter(Boolean).join("\n\n");
   return { records, facts, block, services: {
     website: async (client: string) => JSON.stringify(dossierFacts(

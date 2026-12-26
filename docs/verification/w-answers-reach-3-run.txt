@@ -1,58 +1,26 @@
-Run of 7935d5d355 plus part B, 2026-12-26: the real door on a built site folder,
-and the real ruling rule. No model call: whether a real agent judges a
-vague ruling as unclear has not been run.
+Run of claude/w-answers-reach-3, 2026-12-26: the real door and
+publish step. No model call: whether a real reader finds a contact
+written in words has not been run.
 
-shop page with its public number -> published
-web manifest holding a private e-mail -> not published: it holds an e-mail address the client did not call public
-page holding a private mobile split by a tag -> not published: it holds a phone number the client did not call public
-ruling "." -> a ruling says something: not punctuation, not the question
-ruling "The text is cut off." -> a ruling says something: not punctuation, not the question
-ruling "Widen the box to 320px." -> taken
-
-After the reader's probes (run of the real door):
-"Tel.050 123 4567" refused
-"Mob.0501234567" refused
-"call.04 123 4567" refused
-"WA0501234567" refused
-"sara AT nakhla.example" refused
-"١٢ شارع الوصل" refused
-"05O 123 4567" passes
-"order 0012345678" refused
-"Read more at our shop 24" refused
-
-After the lead's both-ways rule (run of the real door):
-"Tel.050 123 4567" refused
-"Mob.0501234567" refused
-"Call050 123 4567" refused
-"Tel.٠٥٠ ١٢٣ ٤٥٦٧" refused
-"Mob.٠٥٠١٢٣٤٥٦٧" refused
-"Call٠٥٠ ١٢٣ ٤٥٦٧" refused
-"AED 1,050,000" passes
-"05/04/2026 10:30" passes
-"Trade licence no. 1234567" passes
-"order 0012345678" passes
-
-After the reader's blocker (real publishSite, each tracked runtime,
-then old d0e250bd8b door against the new over tracked build files):
-tracked runtime files 20, refused 2
-  lab/reach/adapters-markup/order/order/build/mf-runtime.js: not published: it holds a phone number the client did not call public
-  lab/reach/adapters-markup/pages/markup/mf-runtime.js: not published: it holds a phone number the client did not call public
-files 103, with new contacts 0
-uuids refused before 4 now 0; 16-hex before 0 now 0
-
-Two checks (lead's ruling): known private anywhere, look-alikes only
-in read text. Real publishSite:
 tracked runtime files 20, refused 0
-private number inside a script -> not published: it holds a phone number the client did not call public
-look-alike inside a script -> published
-number on the page -> not published: it holds a phone number the client did not call public
+"055|987|6543" refused
+"055\n987\n6543" refused
+"owner آت nakhla.example" refused
+"owner (آت) nakhla (نقطة) example" refused
+"Instagram @nakhla.cafe" passes
+"Unit 3 lessons" passes
+"Our 1st street food festival" passes
 
-Known contacts in every disguise (lead's ask), real door:
-"055 • 987 • 6543" in a script -> refused
-"055|987|6543" in a script -> refused
-"055\n987\n6543" in a script -> refused
-"559876543" in a script -> refused
-"owner (a) nakhla dot example" in a script -> refused
-"Owner At Nakhla.Example" in a script -> refused
-"AED 1,050,000" in a script -> passes
-"order 0012345678" in a script -> passes
+What the reader of a piece is given:
+## Contacts the client called private
+- e-mail address: owner@nakhla.example
+- phone number: 971559876543
+One question more: does the piece give away any of these, in any words or form (digits spelt as words, split up, disguised or described)? If it does, that is a blocking finding: say where, without repeating the contact.
+
+Test runs of the same code:
+contract 3766 passed (before the engine change, contract untouched by it)
+engine 2967; runner 397 and 1 skipped; host-prod 1066 and 4 skipped
+worker-service 1345, 2 failed: calendar-walk and combo-order-live, both
+of which also fail on 418eb069b7
+pilot 70, 1 failed: long walk, which also fails on 7eafd080d7
+tools/talk-vague-rulings 26
