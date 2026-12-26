@@ -197,6 +197,7 @@ export const RULES = [
     'words a client asks a language with; never shown'),
   S('tools/lib/social-order-next-cases.mjs', 'stand-in cases of a test'),
   S('tools/talk-probes/arabic-pass.mjs', 'stand-in seats of a test'),
+  S('tools/talk-probes/renewed.mjs', 'stand-in seats of a test'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
   S('tools/lib/social-carousel-cases.mjs', 'test cases'),
   S('tools/lib/social-carousel-path-cases.mjs', 'test cases'),
