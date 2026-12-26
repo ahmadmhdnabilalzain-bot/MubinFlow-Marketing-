@@ -96,6 +96,7 @@ export async function decideOnOrder(order, subject, opts) {
   const r = await approve({ artifact: subject, matrix, ask: opts.ask,
     talks: order.talks, save: opts.save,
     rework: opts.rework, maker: opts.maker, now: opts.now,
+    files: () => documentOf(order, subject)?.files ?? [],
     work: opts.work
       ?? (() => documentMark(order, subject)), stopOnReturn: opts.stopOnReturn,
     prior: opts.prior, order: order.jobNumber ?? order.orderId,
@@ -113,6 +114,8 @@ export async function decideOnOrder(order, subject, opts) {
   order.approvals = [...(order.approvals ?? []),
     ...kept.filter((x) => !told(x))];
   if (r.status === 'signed-off') rowsOff(order, [subject]);
+  // a ruling met takes its row with it
+  rowsOff(order, order.talks.filter((t) => t.acted).map((t) => t.id));
   if (r.status === 'signed-off' && matterOf(matrix, subject)) {
     order.signed = [...new Set([...(order.signed ?? []), subject])];
   }
