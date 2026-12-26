@@ -33,6 +33,11 @@ const TAGS = [['#KestrelBakery', '#DubaiBakery', '#UAEbakery'],
 const MOTION = { family: 'type-in-motion', component: 'headline', props: {
   text: { text: 'Bread by noon.', lang: 'en' }, size: 150,
   build: 'word', y: 0.4 } };
+const head = (en, ar) => ({ en: { headline: en }, ar: { headline: ar } });
+/** What makes a carousel one: its cover words and its frames. */
+export const CAROUSEL = { copy: head('From our oven', 'من فرننا'),
+  slides: [head('Mixed the night before', 'يُعجن ليلاً'),
+    head('Baked by morning', 'يُخبز صباحاً')] };
 const HUES = [['#c8553d', '#f28f3b'], ['#2d5d7b', '#88c0d0'],
   ['#4f7942', '#c5d86d'], ['#7b3f61', '#e0a899'],
   ['#3d405b', '#81b29a'], ['#8d6e3f', '#f2cc8f']];
@@ -54,6 +59,7 @@ export function dryAgents() {
         picture: `Bread scene ${i + 1}, loaves on marble in morning light`,
         caption: { en: EN[i % 8], ar: AR[i % 8] },
         hashtags: platform === 'linkedin' ? tags.slice(0, 3) : tags,
+        ...(k === 'carousel' ? { design: CAROUSEL } : {}),
         ...(k === 'reel-motion' ? { motion: MOTION } : {}),
         ...(k === 'reel-film' ? { film: SPOKEN } : {}) };
     });

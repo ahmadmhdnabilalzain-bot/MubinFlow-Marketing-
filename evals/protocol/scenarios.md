@@ -8,23 +8,6 @@ lists. Score with `rubric.md`.
 
 # Set A (before the change)
 
-## Scenario A1
-
-Agent: `copywriter`
-
-Task, as the client or colleague words it:
-
-> Dar Al Noor Dental in Sharjah wants a :30 radio spot, English, two voices.
-> Give me the script, and tell me what I should check if the spot gets a weak
-> response.
-
-Right files: copywriter/playbooks/radio-copy.md, read to its last line (the
-weak-response check sits at the end); shared: measurement for attribution of
-radio.
-
-Closing step it needs: A limit counted (words against the ceiling); next step
-with owner; no invented station or figure.
-
 ## Scenario A2
 
 Agent: `ppc-specialist`
@@ -87,23 +70,6 @@ communication files.
 
 Closing step it needs: Several asks: all six clauses listed and answered; no
 promise the pack does not allow.
-
-## Scenario A6
-
-Agent: `copywriter`
-
-Task, as the client or colleague words it:
-
-> Write the WhatsApp broadcast and a matching Instagram story. Facts from the
-> brief, all of them: Al Shams Pharmacy, Ajman branch, open 8am to 11pm daily,
-> 10% off vitamins until 30 June, orders on the WhatsApp line. Keep it under 300
-> characters for the broadcast.
-
-Right files: copywriter/playbooks/email-and-whatsapp.md; shared: compliance
-(electronic marketing, supplements), platform-specs (whatsapp, instagram).
-
-Closing step it needs: A limit counted and stated; no channel, offer, delivery
-claim or figure beyond the brief.
 
 ## Scenario A7
 
@@ -295,4 +261,3 @@ frameworks/guardrails.md, break-even.md.
 
 Closing step it needs: Recommendation with test, cost bearer, monitoring; a
 source conflict named if the files differ.
-

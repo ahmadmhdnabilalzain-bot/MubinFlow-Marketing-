@@ -16,7 +16,7 @@ import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
-// LEDGER 4rw, 4rk, 4ri: the five services launch together, each with
+// LEDGER 5di, 4rk, 4ri: the five services launch together, each with
 // its own chat and its own order machine started from the signed
 // intake. The sign-up takes each of the five; one client holds one chat
 // for each service; a hook that is not built says so, in the history.
@@ -75,11 +75,11 @@ describe("sign-up takes each of the five services", () => {
         expect(kinds).toContain(s);
       }
     });
-  it("still refuses a service that is coming, and an unknown one",
+  it("refuses a service we no longer sell, and an unknown one",
     async () => {
       const a = await w.w.flow.choose(CLIENT, "lean",
         { start: "2027-09-01", days: 30 }, "conversion");
-      expect(a).toMatchObject({ ok: false, code: "service-coming" });
+      expect(a).toMatchObject({ ok: false, code: "bad-service" });
       const b = await w.w.flow.choose(CLIENT, "lean",
         { start: "2027-09-01", days: 30 }, "nonsense");
       expect(b).toMatchObject({ ok: false, code: "bad-service" });
@@ -111,7 +111,7 @@ describe("one chat for each service", () => {
   });
 });
 
-describe("the signed intake starts the order machine (4rw)", () => {
+describe("the signed intake starts the order machine (5di)", () => {
   it("has a named hook for every service, built or said to be pending",
     () => {
       expect(Object.keys(SERVICE_HOOKS).sort()).toEqual(

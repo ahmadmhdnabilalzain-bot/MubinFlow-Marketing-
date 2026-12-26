@@ -57,7 +57,8 @@ function hold(ctx, artifact, why, seat) {
   ctx.order.waits = { ...ctx.order.waits, [artifact]: why };
   // said for the Account Manager: the row the host tells them from
   rowOn(ctx.order, {
-    order: ctx.order.jobNumber ?? ctx.orderNumber ?? ctx.order.orderId,
+    order: ctx.jobNumber ?? ctx.order.jobNumber ?? ctx.orderNumber
+      ?? ctx.order.orderId,
     matter: `used/${artifact}`, seat, why });
   ctx.save();
   return { hold: why };

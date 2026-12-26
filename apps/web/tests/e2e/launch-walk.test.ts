@@ -1,4 +1,4 @@
-// The launch walk (LEDGER 4kg, 4wc): for each of the five launch
+// The launch walk (LEDGER 4kg, 5di): for each of the five launch
 // services, a made-up client signs up, picks the service, answers the
 // intake chat, reads the brief back, confirms and sends it, in English
 // on a 390 px phone, on the stub host (a scripted e-mail proof, a

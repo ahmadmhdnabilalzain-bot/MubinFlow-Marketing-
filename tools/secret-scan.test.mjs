@@ -28,8 +28,9 @@ const PERSONAL = [
     + 'gmail|googlemail|hotmail|outlook|yahoo|ymail|icloud|live|msn'
     + '|aol|proton|protonmail|gmx|yandex|yopmail|mailinator'
     + '|emirates\\.net|eim)\\.(?:com|ae|me|net)\\b', 'i')],
-  // the last look-ahead spares the start of a random id
-  ['UAE mobile number', new RegExp('(?<![\\w.])'
+  // the last look-ahead spares the start of a random id, the first
+  // look-behind a file's content hash in the knowledge index
+  ['UAE mobile number', new RegExp('(?<![\\w.])(?<!"hash":")'
     + '(?:(?:\\+|00)?971[ \\-.()]{0,3}0?|0)5[024568]'
     + '(?:[ \\-.()]{0,2}\\d){7}(?!\\w|-\\w)')],
   ['bearer token', /\bBearer\s+[A-Za-z0-9._~+/-]{20,}/],
@@ -143,4 +144,11 @@ test('the personal scan catches real shapes, spares made-up', () => {
     'Bearer ACC-1-xxxxxxxxxxxx', 'Bearer <access>']) {
     assert.deepEqual(scanPersonal(c), [], c);
   }
+});
+
+test('a content hash is not a phone number, a number beside it is', () => {
+  // joined here, so this file holds no number itself
+  const digits = ['054', '2627', '654'].join('');
+  assert.deepEqual(scanPersonal(`{"hash":"${digits}"}`), []);
+  assert.equal(scanPersonal(`{"phone":"${digits}"}`).length, 1);
 });

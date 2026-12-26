@@ -1,4 +1,4 @@
-# Launch readiness: the five services (4ri, 4rw)
+# Launch readiness: the five services (4ri, 5di)
 
 Audit of the coded path a real client takes, on branch
 `claude/w-w-readiness`, 20 December 2026. Marks: **built** (code and a
@@ -20,7 +20,7 @@ path. Today it fails 11 of 18 checks (see "What the test says").
   no chat entry, no order flow
 - **SEO, GEO and related**: missing path | Intake set, audit and AI-visibility
   code exist; "coming" at sign-up
-- **Social scheduling and campaigns**: missing | No service id, no intake set,
+- **Paid ads management**: missing | No service id, no intake set,
   no chat; parts exist as libraries
 
 Nothing launches together today: sign-up offers one service
@@ -133,7 +133,7 @@ wait (S); G-W5 zip guides (M); G-W6 Arabic message fallback (S).
   `signature.ts`, stamps in `types.ts`, `docx-out.ts`, `pdf-out.ts`, `idml`);
   `org/logo-package.json`; seat: creative
 - **Quality gates**: partial | `gate-logo.ts` stranger test,
-  `business-kit/src/gate.ts`, `card-check.ts`; `tools/logo-beat.mjs` is a paid
+  `business-kit/src/gate.ts`; `tools/logo-beat.mjs` is a paid
   judge
 - **Delivery**: missing | No logo zip (files plus guide) built from an order
 - **Reminders**: missing | Order job is website only
@@ -194,7 +194,10 @@ guide (S).
 Gaps: G-E1 availability and chat entry (S, U1); G-E2 order flow (L);
 G-E3 handover pack (M).
 
-## 5. Social media scheduling and campaign management
+## 5. Paid ads management
+
+Audited before the owner narrowed this service to paid ads; the
+scheduling notes below now belong to social content.
 
 - **Sign-up**: missing | No service id in `org/services.json` or the contract
 - **Own chat and intake**: missing | No `org/intake` set, no id in
@@ -209,7 +212,7 @@ G-E3 handover pack (M).
 - **Production, approvals**: partial | Publishing log in no approval matter
 - **Quality gates**: built | `prepublish*.ts` (alt text, sizing, labels)
 - **Delivery**: partial | `content-zip.ts` says the agency does not post
-  (4gl); the service needs posting on the client's behalf, so 4gl and 4rw
+  (4gl); the service needs posting on the client's behalf, so 4gl and 5di
   disagree
 - **Reminders**: missing
 - **Support, dashboard, metering**: shared
@@ -283,7 +286,7 @@ must not edit the contract; U1 owns it.
 
 1. The service id for scheduling and campaigns (the test accepts
    `social-scheduling`, `scheduling` or `campaign-management`).
-2. 4gl says the agency does not post; 4rw sells scheduling and
+2. 4gl says the agency does not post; 5di sells scheduling and
    campaign management. Which holds for the service?
 3. `owner-go` and `apps/web/src/app/operator`: remove or keep as the
    owner's own site only (4qp).

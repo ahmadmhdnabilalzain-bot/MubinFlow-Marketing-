@@ -1,6 +1,6 @@
 # Verification: gulf-reader
 
-Pack `skills/gulf-reader` (agent 27, units GR1 and round 58).
+Pack `skills/gulf-reader` (units GR1 and round 58).
 
 ## What the pack holds
 

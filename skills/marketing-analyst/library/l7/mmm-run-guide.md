@@ -1,8 +1,7 @@
 # Run guide: Robyn and Meridian
 
-Use after the model is specified in
-[mix model spec](../../frameworks/mix-model-spec.md) and you must run
-one. Choosing MMM at all is in
+Use after the model's outcome, controls, channels and priors are written
+down and you must run one. Choosing MMM at all is in
 [media mix and incrementality](../../frameworks/media-mix-incrementality.md).
 
 Decision rule: run an MMM only with at least two years of weekly data

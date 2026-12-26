@@ -31,7 +31,7 @@ export async function marketingToolBrandKit(env: MarketingToolEnv,
       ? marketingToolNo("not-connected", "the brand kit is not "
         + "connected", "unavailable")
       : marketingToolNo(r.code === "kit-refused" ? "kit-refused"
-        : "internal", r.message.slice(0, 1500));
+        : "internal", r.message);
   }
   const a = await marketingAuditMove(env.ports, i.client, env.run.agent,
     ["kit", i.key]);

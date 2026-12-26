@@ -146,24 +146,13 @@ one-page decision, evidence, hard-questions sheet, speaker notes and the record.
 
 File: reviews-in-the-room.md
 
-### Q23
-Name three operations-side kick-off tasks.
-
-Expected: Any three of: project and fields in the task tool; time codes with
-mandatory task id; login test with two admins; signed service-level sheet;
-change log and burn baseline; backups named; first review date; asset
-inventory started.
-
-File: confirm-resources.md
-
-
 ### Q24
 What is the monthly check of actual spend against the cost sheet, and what
 does operations do when it fails?
 
 Expected: Per package client, sum actual spend on the sheet's paid services
-against the Costing Analyst's estimate; flag when more than 20 per cent over,
-naming the line that moved; send the flag to the Costing Analyst for a new
+against the Project Manager's estimate; flag when more than 20 per cent over,
+naming the line that moved; send the flag to the Project Manager for a new
 sheet and to the Managing Director. Operations never re-prices.
 
 File: agency-financials.md

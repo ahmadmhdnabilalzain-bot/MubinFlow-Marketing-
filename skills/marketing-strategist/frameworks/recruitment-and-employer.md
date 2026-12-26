@@ -41,9 +41,9 @@ line, and is never hidden inside customer metrics.
    to the careers page, started and completed applications, qualified
    applications, cost per qualified application, offer acceptance,
    time to fill, and hiring-manager rating of candidates. [judgment]
-5. **Plan channels**: professional networks, the careers page, job
-   boards and referrals from staff; paid reach only against a list the
-   client can serve. Done when each channel has a job.
+5. **Plan channels**: social posts, the careers page of the website
+   and paid social ads; referrals from staff are the client's own.
+   Done when each channel has a job.
 6. **Plan tone**: honest about demands; a hard job described as
    easy brings early resignations.
 
@@ -90,24 +90,16 @@ against the hires made by the end of March.
 - Not allowed: markup on pages that list no job, incomplete job
   descriptions, and postings that impersonate another person or employer
   [S15708]. Remove the markup when the job is filled [S15708].
-- A recruitment line in a plan therefore includes a careers page with
+- A recruitment goal in a plan therefore includes a careers page with
   complete descriptions, one URL per job and markup owned by the web
   developer [S15708][judgment].
 
 ## Choosing
 
 - Many roles, steady hiring: structured careers pages, job markup and a
-  referral line; paid social only for scarce roles.
-- One or two urgent roles: the client's own direct outreach, a short paid push
-  to a named audience, a clear apply route in Arabic and English.
-- Weak employer brand: reviews, day-in-the-life content and honest pay
-  ranges before spend.
-- Hiring is the growth limit (technicians, drivers): make recruitment its
-  own objective with its own cost per hire.
-
-## More traps
-
-- Job pages with no pay or location and an "email us" route.
+  clear apply route; paid social only for scarce roles.
+- One or two urgent roles: a short paid social push to a named
+  audience and a clear apply route in Arabic and English.
 - Markup left on after a role closes.
 - Counting applicants without counting hires.
 

@@ -21,11 +21,12 @@ import type {
  * the client reads (`say`) and the brief the agent keeps, each at its
  * place; null when the turn keeps them. */
 export function termsOf(t: { say: string; brief?: { heading: string;
-  text: string }[] | undefined }, theirs: readonly string[] = []):
-  string | null {
-  const found = [marketingOwnerTermProblem(t.say, "reply", theirs),
+  text: string }[] | undefined }, theirs: readonly string[] = [],
+  service = ""): string | null {
+  const found = [marketingOwnerTermProblem(t.say, `reply:${service}`,
+    theirs),
     ...(t.brief ?? []).map((b) => marketingOwnerTermProblem(
-      `${b.heading}\n${b.text}`, "brief", theirs))];
+      `${b.heading}\n${b.text}`, `brief:${service}`, theirs))];
   return found.find((x) => x !== null) ?? null;
 }
 

@@ -7,9 +7,10 @@ import {
   MARKETING_EXTRA_ASPECTS, MARKETING_FLOOR_SITES, MARKETING_REFERENCES,
   MarketingCdVerdict, MarketingVisualVerdict, marketingAspectsOf,
   marketingCdRequired, marketingPicturesOf,
+  marketingVisualCoverageProblems,
   marketingFloorCompare, marketingReferencesOf, marketingVisualEvidenceOf,
   marketingVisualKindOf, marketingVisualKey, marketingVisualShownProblems,
-  marketingVisualState, type MarketingFloorPieceKind,
+  marketingVisualState, MarketingFloorPieceKind,
   type MarketingFloorScores, type MarketingVisualEvidence,
 } from "../src";
 
@@ -44,16 +45,27 @@ describe("org/reference-floor.json holds the whole list", () => {
       expect(marketingReferencesOf(k).length, k).toBeGreaterThan(0);
     }
   });
-  it("the card references are the brand group's card judges", () => {
-    const card = marketingReferencesOf("card-page").map((r) => r.id);
-    expect(card).toContain("blinq.me");
-    expect(card).not.toContain("looka.com");
-    expect(card).not.toContain("granola.ai");
+  it("4wy: the digital card page is judged by no one", () => {
+    expect([...MARKETING_FLOOR_PIECE_KINDS]).not.toContain("card-page");
+    expect(MarketingFloorPieceKind.safeParse("card-page").success)
+      .toBe(false);
+    expect(marketingVisualKindOf("card-page")).toBeNull();
+  });
+  it("4wy: a card page verdict of the past still reads as filed", () => {
+    for (const p of ["lab/w-floor-all/verdict-card-en-390.json",
+      "lab/w-references-wired/verdict.json"]) {
+      const v = JSON.parse(readFileSync(
+        new URL(`../../../${p}`, import.meta.url), "utf8"));
+      expect(v.kind, p).toBe("card-page");
+      expect(MarketingVisualVerdict.safeParse(v).success, p).toBe(true);
+      expect(marketingVisualCoverageProblems(v as never, {}), p)
+        .toEqual(["card-page is judged no more"]);
+    }
   });
   it("a document artifact maps to a kind that exists", () => {
     expect(marketingVisualKindOf("website-build")).toBe("page");
     expect(marketingVisualKindOf("business-kit")).toBe("kit");
-    expect(marketingVisualKindOf("proposal")).toBeNull();
+    expect(marketingVisualKindOf("client-brief")).toBeNull();
     for (const a of Object.keys(org("reference-floor.json").artifacts)) {
       expect(marketingVisualKindOf(a), a).not.toBeNull();
     }
@@ -110,39 +122,39 @@ const all = (kind: MarketingFloorPieceKind) =>
 
 describe("a verdict beside every reference of its kind", () => {
   it("passes when ours is above every reference", () => {
-    const v = verdict({ kind: "card-page", ours: 9, refs: all("card-page") });
+    const v = verdict({ kind: "post", ours: 9, refs: all("post") });
     expect(MarketingVisualVerdict.safeParse(v).success).toBe(true);
     expect(v.outcome).toBe("pass");
   });
   it("fails when ours is below one reference only", () => {
-    const refs = all("card-page");
-    const v = verdict({ kind: "card-page", ours: 8, refs,
+    const refs = all("post");
+    const v = verdict({ kind: "post", ours: 8, refs,
       floor: { [refs[2]!]: 9.5 } });
     expect(v.outcome).toBe("fail");
     expect(v.falls.length).toBeGreaterThan(0);
   });
   it("refuses a pass whose figures are not what the scores give", () => {
-    const refs = all("card-page");
-    const v = verdict({ kind: "card-page", ours: 8, refs,
+    const refs = all("post");
+    const v = verdict({ kind: "post", ours: 8, refs,
       floor: { [refs[2]!]: 9.5 } });
     const r = MarketingVisualVerdict.safeParse({ ...v, outcome: "pass" });
     expect(r.success).toBe(false);
   });
   it("refuses a pass while a reference is not seen", () => {
-    const [first, ...rest] = all("card-page");
-    const v = verdict({ kind: "card-page", ours: 9, refs: rest,
+    const [first, ...rest] = all("post");
+    const v = verdict({ kind: "post", ours: 9, refs: rest,
       notSeen: [first!] });
     expect(v.outcome).toBe("fail");
     const bad = MarketingVisualVerdict.safeParse({ ...v, outcome: "pass" });
     expect(bad.success).toBe(false);
   });
   it("refuses a reference of another kind", () => {
-    const v = verdict({ kind: "card-page", ours: 9,
-      refs: [...all("card-page"), "granola.ai"] });
+    const v = verdict({ kind: "post", ours: 9,
+      refs: [...all("post"), "granola.ai"] });
     expect(MarketingVisualVerdict.safeParse(v).success).toBe(false);
   });
   it("refuses a verdict that judged no reference at all", () => {
-    const v = verdict({ kind: "card-page", ours: 9, refs: [] });
+    const v = verdict({ kind: "post", ours: 9, refs: [] });
     expect(v.outcome).toBe("fail");
     expect(MarketingVisualVerdict.safeParse({ ...v, outcome: "pass" })
       .success).toBe(false);
@@ -150,10 +162,10 @@ describe("a verdict beside every reference of its kind", () => {
 });
 
 describe("the gate over a piece", () => {
-  const want = { kind: "card-page" as const, subject: "k1", version: "1" };
-  const good = verdict({ kind: "card-page", ours: 9,
-    refs: all("card-page") });
-  const ev = pics("card-page");
+  const want = { kind: "post" as const, subject: "k1", version: "1" };
+  const good = verdict({ kind: "post", ours: 9,
+    refs: all("post") });
+  const ev = pics("post");
   const ask = (vs: object[], e = ev, un: string[] = []) =>
     marketingVisualShownProblems(vs as never, want, e, "shown", un);
 
@@ -164,36 +176,36 @@ describe("the gate over a piece", () => {
     expect(ask([])[0]).toContain("no passing verdict");
   });
   it("refuses a verdict below one reference", () => {
-    const refs = all("card-page");
-    const low = verdict({ kind: "card-page", ours: 8, refs,
+    const refs = all("post");
+    const low = verdict({ kind: "post", ours: 8, refs,
       floor: { [refs[1]!]: 9.5 } });
     expect(ask([low])[0]).toContain("no passing verdict");
   });
   it("refuses a pass of another version", () => {
-    const old = verdict({ kind: "card-page", ours: 9, version: "0",
-      refs: all("card-page") });
+    const old = verdict({ kind: "post", ours: 9, version: "0",
+      refs: all("post") });
     expect(ask([old])[0]).toContain("no passing verdict");
   });
   it("refuses a pass that missed a reference with pictures", () => {
-    const [, ...rest] = all("card-page");
-    const miss = verdict({ kind: "card-page", ours: 9, refs: rest,
+    const [, ...rest] = all("post");
+    const miss = verdict({ kind: "post", ours: 9, refs: rest,
       notSeen: [] });
     expect(ask([miss])[0]).toContain("out of date");
   });
   it("refuses a pass filed before a reference gained pictures", () => {
-    const [first, ...rest] = all("card-page");
-    const early = verdict({ kind: "card-page", ours: 9, refs: rest });
-    const e = Object.fromEntries(rest.map((id) => [id, entry("card-page")]));
+    const [first, ...rest] = all("post");
+    const early = verdict({ kind: "post", ours: 9, refs: rest });
+    const e = Object.fromEntries(rest.map((id) => [id, entry("post")]));
     expect(ask([early], e, [first!])).toEqual([]);
-    expect(ask([early], { ...e, [first!]: entry("card-page") }, [first!])[0])
+    expect(ask([early], { ...e, [first!]: entry("post") }, [first!])[0])
       .toContain("not judged beside");
   });
   it("blocks while a reference is not seen, until marked unreachable",
     () => {
-      const [first] = all("card-page");
-      const s = marketingVisualState("card-page", {});
+      const [first] = all("post");
+      const s = marketingVisualState("post", {});
       expect(s.notSeen).toContain(first);
-      const open = marketingVisualState("card-page", {}, [first!]);
+      const open = marketingVisualState("post", {}, [first!]);
       expect(open.notSeen).not.toContain(first);
     });
   it("has a stable key and reads the evidence file's shape", () => {
@@ -211,52 +223,52 @@ describe("the gate over a piece", () => {
 });
 
 describe("4nu the gate reads the category's aspects", () => {
-  const want = { kind: "card-page" as const, subject: "k1", version: "1" };
-  const refs = all("card-page");
+  const want = { kind: "post" as const, subject: "k1", version: "1" };
+  const refs = all("post");
   const ask = (vs: object[], e: MarketingVisualEvidence) =>
     marketingVisualShownProblems(vs as never, want, e, "shown");
 
   it("4nu refuses a piece below one aspect of one reference", () => {
-    const low = verdict({ kind: "card-page", ours: 9, refs,
+    const low = verdict({ kind: "post", ours: 9, refs,
       aspect: { texture: 3 } });
     expect(low.aspectFalls.map((f) => f.aspect)).toEqual(["texture"]);
     expect(low.outcome).toBe("fail");
-    expect(ask([low], pics("card-page"))[0]).toContain("no passing");
+    expect(ask([low], pics("post"))[0]).toContain("no passing");
     const lie = { ...low, outcome: "pass" as const };
     expect(MarketingVisualVerdict.safeParse(lie).success).toBe(false);
   });
   it("4nu passes when ours is level on every aspect", () => {
-    const ok = verdict({ kind: "card-page", ours: 9, refs });
+    const ok = verdict({ kind: "post", ours: 9, refs });
     expect(Object.keys(ok.aspects).sort()).toEqual(
-      marketingAspectsOf("card-page").filter((a) =>
+      marketingAspectsOf("post").filter((a) =>
         (MARKETING_EXTRA_ASPECTS as readonly string[]).includes(a)).sort());
-    expect(ask([ok], pics("card-page"))).toEqual([]);
+    expect(ask([ok], pics("post"))).toEqual([]);
   });
   it("4nu refuses while the category is not closed", () => {
-    const ok = verdict({ kind: "card-page", ours: 9, refs });
-    const open = { ...pics("card-page"), [refs[0]!]: entry("card-page",
+    const ok = verdict({ kind: "post", ours: 9, refs });
+    const open = { ...pics("post"), [refs[0]!]: entry("post",
       ["icons"]) };
     expect(ask([ok], open)[0]).toContain("category not closed: "
       + `${refs[0]} lacks icons`);
   });
   it("4nu treats an aspect marked absent as closed, not as judged", () => {
-    const ok = verdict({ kind: "card-page", ours: 9, refs });
-    const e = { ...pics("card-page"), [refs[0]!]: marketingPicturesOf({
+    const ok = verdict({ kind: "post", ours: 9, refs });
+    const e = { ...pics("post"), [refs[0]!]: marketingPicturesOf({
       pictures: ["a.png"], aspects: Object.fromEntries(marketingAspectsOf(
-        "card-page").map((a) => [a, a === "icons" ? { absent: "none" }
+        "post").map((a) => [a, a === "icons" ? { absent: "none" }
         : { pictures: ["x"] }])) }) };
     expect(ask([ok], e)).toEqual([]);
   });
   it("4nu refuses a pass that did not judge an aspect a reference shows",
     () => {
-      const ok = verdict({ kind: "card-page", ours: 9, refs });
+      const ok = verdict({ kind: "post", ours: 9, refs });
       const { texture: _t, ...rest } = ok.aspects;
       const thin = { ...ok, aspects: rest };
-      expect(ask([thin], pics("card-page"))[0]).toContain(
+      expect(ask([thin], pics("post"))[0]).toContain(
         "texture was not judged");
     });
   it("4nu has no evidence with aspects, so nothing passes", () => {
-    const ok = verdict({ kind: "card-page", ours: 9, refs });
+    const ok = verdict({ kind: "post", ours: 9, refs });
     const bare = Object.fromEntries(refs.map((id) => [id, ["a.png"]]));
     expect(ask([ok], bare as never)[0]).toContain("category not closed");
   });
@@ -295,15 +307,15 @@ describe("org/visual-evidence.json, as the lead filed it", () => {
     expect(Object.keys(ev).length).toBeGreaterThan(0);
   });
   it("what is filed is seen by the gate's own state", () => {
-    const st = marketingVisualState("card-page", ev);
-    expect(st.judge).toContain("blinq.me");
+    const st = marketingVisualState("post", ev);
+    expect(st.judge.length).toBeGreaterThan(0);
     expect(st.notSeen.length + st.judge.length)
-      .toBe(marketingReferencesOf("card-page").length);
+      .toBe(marketingReferencesOf("post").length);
   });
 });
 
 describe("the rubric beside the floor (LEDGER 4oh)", () => {
-  const kind = "card-page" as const;
+  const kind = "post" as const;
   const refs = all(kind);
   const day = "2026-12-18T09:00:00.000Z";
   const base = { ...verdict({ kind, ours: 9, refs }), at: day,

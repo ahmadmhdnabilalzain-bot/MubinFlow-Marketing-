@@ -130,6 +130,8 @@ describe("content briefs (S11)", () => {
 });
 
 const ports = (): SearchPorts => ({
+  seen: async (_o: unknown, work: string) =>
+    ({ brief: "b", client: "c", work }),
   audit: async (step) => (step === "audit-onpage" ? findings : []),
   approve: async (_s, seat): Promise<Approval> => ({ seat,
     verdict: "approved", at: "", notes: [] }),

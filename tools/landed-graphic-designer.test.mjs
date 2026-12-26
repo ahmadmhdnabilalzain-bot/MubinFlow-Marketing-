@@ -64,16 +64,6 @@ test("F2 platform against first-party log", () => {
   has("examples/fujairah-dive-leads.md", "first-party log");
 });
 
-test("F3 barcode and curved labels", () => {
-  const f = "frameworks/packaging-and-finishing.md";
-  for (const p of ["Barcodes and curved labels", "check digit",
-    "NUMBER HELD", "gtin-check.mjs", "ladder", "scan test"]) {
-    has(f, p);
-  }
-  routes(["barcode", "GTIN", "check digit", "bottle label", "curved"], f);
-  has("examples/tea-tin-barcode.md", "check digit");
-});
-
 test("F4 spread loss and PDF flavour", () => {
   has("frameworks/print.md", "supply the flavour the printer names");
   has("playbooks/prepare-print-files.md",
@@ -84,7 +74,6 @@ test("F4 spread loss and PDF flavour", () => {
     assert.ok(!/send PDF\/X-4/.test(flat(read(f))),
       `${f} still says to send PDF/X-4 when the printer is silent`);
   }
-  has("examples/brochure-24-page.md", "supply the flavour the printer names");
 });
 
 test("F5 digit classes", () => {
@@ -97,13 +86,6 @@ test("F6 template work routed and owned", () => {
   routes(["letterhead", "forms", "every branch", "fonts missing on some Macs"],
     "playbooks/template-system.md");
   has("playbooks/template-system.md", "adoption count");
-});
-
-test("F7 colour complaint after the run", () => {
-  const pb = "playbooks/press-and-screen-on-site.md";
-  has(pb, "A colour complaint after the run");
-  has(pb, "reference on the job stock");
-  routes(["the print looks different", "the proof was fine"], pb);
 });
 
 test("stale lines are gone pack-wide", () => {
@@ -170,15 +152,3 @@ test("reconcile-leads: factor, none, over the log", () => {
     "--platform", "ios=1"]).code, 2);
 });
 
-test("gtin-check: valid, check digit 0, bad, bad length", () => {
-  assert.equal(run("gtin-check.mjs", ["9501101530003"]).code, 0);
-  const zero = run("gtin-check.mjs", ["4012345678970"]);
-  assert.equal(zero.code, 0, `check digit 0 should pass: ${zero.out}`);
-  const bad = run("gtin-check.mjs", ["9501101530004"]);
-  assert.equal(bad.code, 1);
-  assert.match(bad.out, /NUMBER HELD/);
-  assert.ok(!/9501101530003/.test(bad.out),
-    "must not print a corrected number");
-  assert.equal(run("gtin-check.mjs", ["12345"]).code, 2);
-  assert.equal(run("gtin-check.mjs", ["96385074"]).code, 0);
-});

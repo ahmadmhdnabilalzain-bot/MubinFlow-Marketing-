@@ -17,16 +17,12 @@ export const STANDS = [
     "an open question for the owner: the old line stands until answered"],
   ["more-creative.json", "skills/creative-director/examples/najma-counci"
     + "l-record.md", "the settled template allows one vendor for two models"],
-  ["more-line-17.json", "skills/community-manager/examples/cover-budget-hibr"
+  ["more-line-17.json", "skills/community/examples/cover-budget-hibr"
     + ".md", "the top says these windows are the client's own people's"],
   ["more-line-36.json", "skills/ppc-specialist/playbooks/linkedin.md",
     "the line is the settled floor itself"],
   ["more-line-50.json", "skills/media-generation/muse-prompting.md",
     "a vendor limit per request; our rule stands beside it"],
-  ["more-logo.json", "skills/app-marketing/SKILL.md",
-    "the page says advice only, not on our list"],
-  ["more-logo.json", "skills/out-of-home/SKILL.md",
-    "the page says advice only, not on our list"],
   ["more-rules.json", "skills/compliance/consumer-protection.md",
     "the law's own words; the language question of 5bf follows"],
   ["more-sound.json", "skills/video-editing/rhythm-by-format.md",

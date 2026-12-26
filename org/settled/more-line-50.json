@@ -27,44 +27,7 @@
     "The lead, 24 December 2026: org/settled/README.md."
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/media-generation",
-     "file": "choosing-models.md",
-     "line": 44,
-     "says": [
-      "- Multi-shot sequence: one clip is one take. Plan each shot as its",
-      "  own call and cut them in the edit (video-from-image.md, sequences);"
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "video-from-image.md",
-     "line": 95,
-     "says": [
-      "2. Choose the route: one clip is one take, so each shot is its own",
-      "   step with its own two attempts, and the piece's ceiling covers"
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "worked-decisions.md",
-     "line": 68,
-     "says": [
-      "Senior: plan the shots on paper; one multi-shot call from one start",
-      "image is two steps (four calls at worst) against ten steps for five"
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "muse-prompting.md",
-     "line": 46,
-     "says": [
-      "- A quick-cut piece at about 1.5 s a shot: about 16 shots or fewer in",
-      "  a request; denser ones omit subjects. official"
-     ]
-    }
-   ]
+   "places": []
   }
  ]
 }

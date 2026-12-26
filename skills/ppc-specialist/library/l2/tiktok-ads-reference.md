@@ -1,10 +1,8 @@
 # TikTok Ads Manager: settings reference
 
-Use when you build, audit or explain a TikTok campaign beyond the
-steps in [TikTok build](../../playbooks/tiktok-campaign-build.md) and
-[TikTok and Snapchat](../../playbooks/tiktok-snapchat.md). Creator and
-Spark mechanics are in [Spark and partnership
-ads](../../playbooks/creator-spark-partnership-ads.md).
+Use when you build, audit or explain a TikTok campaign beyond the steps in
+[TikTok build](../../playbooks/tiktok-campaign-build.md) and [TikTok and
+Snapchat](../../playbooks/tiktok-snapchat.md).
 
 Decision rule: size the daily budget to the cost of one result times
 the number of results the learning needs, then change nothing for

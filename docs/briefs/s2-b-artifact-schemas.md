@@ -32,13 +32,11 @@ Unit, stage file, artifacts. The branch is `claude/s2-<unit>`.
   content-calendar, video-brief.
 - b5, reach: community-rules, publishing-log, engagement-log,
   seo-audit, keyword-map, seo-change-set.
-- b6a, convert: paid-media-plan, campaign-build, lifecycle-map,
-  email-campaign.
-- b6b, convert: cro-audit, experiment-plan, landing-page-spec,
+- b6a, convert: paid-media-plan, campaign-build.
+- b6b, convert: landing-page-spec,
   landing-page-build, qa-report.
 - b7a, results: optimisation-plan, performance-dashboard,
-  performance-report, social-report, ranking-report, paid-report,
-  lifecycle-report.
+  performance-report, social-report, ranking-report, paid-report.
 - b7b, results: client-update, account-plan, escalation, ops-review,
   sop, agency-scorecard.
 

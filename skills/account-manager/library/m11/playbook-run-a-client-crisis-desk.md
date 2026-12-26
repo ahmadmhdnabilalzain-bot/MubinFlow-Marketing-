@@ -21,7 +21,7 @@ yes.
    ([bad news](../../frameworks/bad-news-recovery.md)). Done when the
    facts match the log.
 6. Get the written yes. Done when the words and a time sit in the log.
-7. Post in the place of the error; the Community Manager watches replies.
+7. Post in the place of the error; the Social Media Manager watches replies.
 8. Update the approver every 60 minutes with
    `scripts/approval-clock.mjs`; after resolution, follow up at 7 and
    30 days ([escalation talks](../../playbooks/escalation-talks.md)).

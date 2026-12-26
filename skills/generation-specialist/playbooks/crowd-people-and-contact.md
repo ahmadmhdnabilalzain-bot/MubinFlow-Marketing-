@@ -84,7 +84,7 @@ version first; the payoff itself is not promised.
    frame): split by depth. Three to five distinct figures near, each on
    a sheet; the mass behind as far figures in silhouette or blurred
    light; or two plates joined (a far crowd plate and a near group
-   plate) by the compositor. Count faces in the plan: a shot row says
+   plate) by the film editor. Count faces in the plan: a shot row says
    "near 4, far mass". A model asked for forty faces repeats faces and
    shares limbs. Done when no row asks for more than five readable
    faces.
@@ -97,7 +97,7 @@ version first; the payoff itself is not promised.
 3. A vehicle roll: the geometry of a truck changes as it turns. Show
    the approach and the crest, cut to the dust cloud and one wheel in
    sand; or have the Blender route simulate the roll and hand the
-   plate to the compositor ([blender](../../blender/SKILL.md)). Done
+   plate to the film editor ([blender](../../blender/SKILL.md)). Done
    when no frame needs the body to rotate through the air.
 4. One attempt per version: the implied version first; if the client
    wants the full payoff, one attempt as a separate row; never a third.

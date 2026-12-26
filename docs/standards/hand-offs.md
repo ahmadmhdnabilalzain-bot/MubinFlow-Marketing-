@@ -336,9 +336,9 @@ detailed feedback.
 
 Who makes what first, where packs disagreed:
 
-1. Onboarding: `client-brief`, `access-checklist`, `onboarding-pack`,
-   then `resource-confirmation`. The onboarding timeline is part of
-   the onboarding pack. The `project-plan` comes after the roadmap.
+1. Onboarding: `client-brief`, `access-checklist`, `onboarding-pack`.
+   The onboarding timeline is part of the onboarding pack. The
+   `project-plan` comes after the roadmap.
 2. Strategy: `research-dossier` and `measurement-plan` v1 (what can be
    measured today and the baseline) from the client brief; then
    `marketing-strategy`; its reviews (creative director for brand,

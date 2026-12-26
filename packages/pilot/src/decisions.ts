@@ -21,7 +21,7 @@ const Who = {
   id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,59}$/),
   by: z.string().min(1).max(60),
   at: z.iso.datetime({ offset: true }),
-  note: z.string().max(300).optional(),
+  note: z.string().max(100_000).optional(),
   /** Under what authority it was given, in the giver's words. */
   authority: z.string().max(300).optional() };
 

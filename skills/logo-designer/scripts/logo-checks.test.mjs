@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ladder, contrast, safezone, run } from './logo-checks.mjs';
+import { ladder, contrast, run } from './logo-checks.mjs';
 
 test('ladder: 24 px is the optical small form, 300 px the primary', () => {
   assert.equal(ladder(24).form, 'optical-small');
@@ -27,18 +27,7 @@ test('contrast: swapped order is the same; bad colour refused', () => {
   assert.throws(() => contrast('red', '#fff'));
 });
 
-test('safezone: 60 dp fits, 72 dp is clipped, 40 dp is small', () => {
-  assert.equal(safezone(60).inside, true);
-  assert.equal(safezone(72).clipped, true);
-  assert.equal(safezone(40).tooSmall, true);
-});
-
-test('safezone: exactly 66 fits; zero refused', () => {
-  assert.equal(safezone(66).inside, true);
-  assert.throws(() => safezone(0));
-});
-
 test('run dispatches and refuses unknown', () => {
-  assert.equal(run(['safezone', '60']).inside, true);
+  assert.equal(run(['ladder', '24']).form, 'optical-small');
   assert.throws(() => run(['nope']));
 });

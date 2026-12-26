@@ -1,15 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { loadApprovals } from './lib/approvals.mjs';
+import { decideOnOrder } from './lib/approval-gate.mjs';
 import { approve } from './lib/approval-run.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 import { parseAnswer, seatAsk, taskOf } from './lib/approval-seats.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const matrix = loadApprovals(root);
 const agents = JSON.parse(fs.readFileSync(`${root}org/org.json`, 'utf8'))
   .agents.map((a) => a.id);
-const A = 'website-concept';
+// a concept matter the creative director decides, with a senior above
+const A = 'website-design';
 
 /** A scripted ask: answers by seat and kind, in order. */
 const script = (plan, seen = []) => async (i) => {
@@ -64,11 +69,58 @@ test('5dg: no count limits how many times a seat may ask', async () => {
   assert.equal(r.records.filter((x) => x.kind === 'consult').length, 3);
 });
 
-test('4rd: a consult of a seat outside the matter is refused', async () => {
-  await assert.rejects(approve({ artifact: A, matrix, agents,
-    ask: script({ 'review:creative-director': [v('consult',
-      { consult: { seat: 'ppc-specialist', question: 'x' } })] }) }),
-  /may not consult/);
+test('any agent may ask any other: the matrix says who usually knows',
+  async () => {
+    const r = await approve({ artifact: A, matrix, agents, ask: script({
+      'review:creative-director': [v('consult',
+        { consult: { seat: 'ppc-specialist', question: 'x?' } }),
+      v('approve')],
+      'consult:ppc-specialist': [st('approve')] }) });
+    assert.equal(r.status, 'signed-off');
+    assert.equal(r.records.find((x) => x.kind === 'consult').seat,
+      'ppc-specialist');
+  });
+
+const askOf = (seat) => v('consult', { consult: { seat, question: 'x?' } });
+for (const [what, name] of [['itself', 'creative-director'],
+  ['a name that is no agent', 'art-guru'], ['a person', 'owner']]) {
+  test(`asking ${what} is given back as a question, never a throw`,
+    async () => {
+      const asks = [];
+      const next = script({ 'review:creative-director': [askOf(name),
+        v('approve')] });
+      const r = await approve({ artifact: A, matrix, agents,
+        ask: (i) => { asks.push(i); return next(i); } });
+      assert.equal(r.status, 'signed-off');
+      assert.deepEqual(r.records.map((x) => x.kind), ['approval']);
+      assert.match(taskOf(asks[1], 'd'), new RegExp(`"${name}" is not a `
+        + 'colleague of yours; whom do you mean'));
+      assert.doesNotMatch(taskOf(asks[1], 'd'), /gave no reason/);
+    });
+}
+
+test('a seat that names no colleague twice decides it itself', async () => {
+  const asks = [];
+  const next = script({ 'review:creative-director': [askOf('art-guru'),
+    askOf('art-guru'), v('approve')] });
+  const r = await approve({ artifact: A, matrix, agents,
+    ask: (i) => { asks.push(i); return next(i); } });
+  assert.equal(r.status, 'signed-off');
+  assert.match(taskOf(asks[2], 'd'), /decide on the piece yourself/);
+});
+
+test('the prompt names who usually knows first, then the others', async () => {
+  const asks = [];
+  const next = script({ 'review:creative-director': [v('approve')] });
+  await approve({ artifact: A, matrix, agents,
+    ask: (i) => { asks.push(i); return next(i); } });
+  const text = taskOf(asks[0], 'd');
+  const usual = Object.values(matrix.matters)
+    .find((m) => m.artifacts.includes(A)).consult;
+  assert.ok(text.includes(`usually knows this: ${usual.join(', ')}.`));
+  assert.match(text, /others may be asked too: .*ppc-specialist/);
+  const all = agents.filter((a) => a !== 'creative-director');
+  for (const a of all) assert.ok(text.includes(a), a);
 });
 
 test('4rd: a disagreement escalates to the next senior seat', async () => {
@@ -112,6 +164,14 @@ test('4rd: doubt escalates; three returns escalate', async () => {
     /3 returns/);
 });
 
+test('4rd: the concept\'s maker never signs it: the director decides it',
+  async () => {
+    const r = await approve({ artifact: 'website-concept', matrix, agents,
+      ask: script({ 'review:managing-director': [v('approve')] }) });
+    assert.equal(r.status, 'signed-off');
+    assert.equal(r.by, 'managing-director');
+  });
+
 test('4rd: the final seat decides; three returns hold it', async () => {
   const talks = [];
   const r = await approve({ artifact: 'budget-allocation', matrix, agents,
@@ -153,3 +213,35 @@ test('4rd: the seat call checks the model and parses the answer', async () => {
     asker: 'creative-director', question: 'tone?', positions: [] }, 'd'),
   /tone\?/);
 });
+
+test('held for naming no colleague, then released: asked again, goes on',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'held-ask-'));
+    const file = path.join(dir, 'order.json');
+    const order = { orderId: 'o-1', client: 'demo', jobNumber: 'J1',
+      records: [] };
+    let remade = 0;
+    const decide = async (answers) => {
+      const r = await decideOnOrder(order, A, { matrix, agents,
+        rework: async () => { remade += 1; },
+        ask: script({ 'review:creative-director': answers }) });
+      fs.writeFileSync(file, JSON.stringify(order));
+      return r;
+    };
+    const rows = () => order.approvals.filter((x) => x.kind === 'held');
+    const lost = () => [1, 2, 3].map(() => askOf('art-guru'));
+    assert.equal((await decide(lost())).status, 'held');
+    assert.equal(rows().length, 1);
+    const release = async () => {
+      await releaseRow(file, 'J1', { matter: rows()[0].matter,
+        words: 'Ask again.', by: 'account-manager' });
+      Object.assign(order, JSON.parse(fs.readFileSync(file, 'utf8')));
+      assert.equal(rows().length, 0);
+    };
+    await release();
+    assert.equal((await decide(lost())).status, 'held');
+    assert.equal(rows().length, 1);
+    await release();
+    assert.equal((await decide([v('approve')])).status, 'signed-off');
+    assert.deepEqual([rows().length, remade], [0, 0]);
+  });

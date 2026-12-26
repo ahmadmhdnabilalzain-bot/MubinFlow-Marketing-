@@ -22,7 +22,6 @@ be judged.
 - [concept](standards-concept.md): aspects, rubric, references
 - [logo](standards-logo.md): aspects, rubric, references
 - [kit](standards-kit.md): aspects, rubric, references
-- [card-page](standards-card-page.md): aspects, rubric, references
 - [post](standards-post.md): aspects, rubric, references
 - [story](standards-story.md): aspects, rubric, references
 - [ad](standards-ad.md): aspects, rubric, references

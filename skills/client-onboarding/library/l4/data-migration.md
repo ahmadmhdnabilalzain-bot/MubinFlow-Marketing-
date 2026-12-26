@@ -1,8 +1,7 @@
 # Legacy data migration: lists, CRM and past results
 
-Advice only for email and CRM sends: we run no email or CRM campaigns.
-Use this for past results, and for cleaning a list the client loads into
-its own tool or an ad audience.
+Use this for past results, and for cleaning a list the client loads into an ad
+audience.
 
 Use when a client hands over a contact list, a CRM export or past
 campaign results, or moves from one CRM or email tool to another.

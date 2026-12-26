@@ -108,8 +108,7 @@ the toggle does not replace the words [S18][S102].
   if the brand denies the request the label is removed [S19914]. The
   brand needs a professional account [S19914]. Keep the label on when
   boosting [S96]; plus the word "Ad" or "إعلان" first in the caption.
-  The authorisation record for partnership ad codes and Spark Ads is
-  in video-production `performance-rights-and-screens.md`.
+  
 - **TikTok**: turn on "Disclose commercial content" on the post
   screen (Content disclosure and ads), then choose "Your brand" or
   "Branded content". Own brand shows "Promotional content"; a third
@@ -135,12 +134,8 @@ the toggle does not replace the words [S18][S102].
   at the start and stays long enough to read; spoken in the video as
   well. Live: said at the start and again whenever the product is
   shown. [S18][judgment]
-- **Podcasts and audio**: spoken at the start and again before the
-  pitch. [judgment]
-- **Blogs, newsletters, email, WhatsApp channels and broadcast
-  lists**: "Ad" at the top; an affiliate link is disclosed beside the
-  link. Message rules are in
-  [electronic marketing](electronic-marketing.md).
+- **Website articles**: "Ad" at the top; an affiliate link is disclosed
+  beside the link.
 - **Arabic and English**: both, where the audience reads both.
 
 After approval, the brief says who switches on the toggle (the creator
@@ -165,7 +160,7 @@ approval.
 - **Reviews and ratings**: an incentivised review discloses the
   incentive; see the comparative file.
 - **Paid reply or comment**: label it. Do not post as a "customer".
-- **Sector content**: an influencer on a medical product or financial
+- **Sector content**: a paid post on a medical product or financial
   service needs the sector approval or licence; the label does not
   cure the lack of one (see the health and finance files).
 

@@ -9,7 +9,7 @@ import { releaseProblems } from "../../../../tools/lib/practice-gate.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
 
-export const hostRelease = (model: string) => marketingIntakeRelease({
+export const hostRelease = () => marketingIntakeRelease({
   kindOf: (client) =>
     client === gate.ownerSiteClient ? "owner" : "paying",
-  problems: async () => releaseProblems(ROOT, model) });
+  problems: async () => releaseProblems(ROOT) });

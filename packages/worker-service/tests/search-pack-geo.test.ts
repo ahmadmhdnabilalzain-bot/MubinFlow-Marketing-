@@ -117,6 +117,8 @@ describe("packFiles", () => {
 const F: FindingIn[] = [{ id: "title-missing", level: "high",
   owner: "seo-specialist", count: 1, evidence: [{ url: SITE }] }];
 const ports = (geo?: GeoRead): SearchPorts => ({
+  seen: async (_o: unknown, work: string) =>
+    ({ brief: "b", client: "c", work }),
   audit: async (s) => (s === "audit-onpage" ? F : []),
   ...(geo ? { geoRead: async () => geo } : {}),
   approve: async (_s, seat): Promise<Approval> => ({ seat,

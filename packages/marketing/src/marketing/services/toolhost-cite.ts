@@ -95,7 +95,7 @@ function holdCarried(artifact: string, body: Record<string, unknown>,
     : `the words "${h.itemPrefix}<question>" in summary.limits`;
   const open = missing.filter((q) => !found.includes(q));
   const bad = missing.filter((q) => found.includes(q))
-    .map((q) => `${q} (the viewer said: ${said(q).slice(0, 200)})`);
+    .map((q) => `${q} (the viewer said: ${said(q)})`);
   const why = [open.length ? `the viewer did not answer: ${open.join(", ")}`
     : "", bad.length ? `${h.foundPrefix}${bad.join(", ")}` : ""]
     .filter(Boolean).join("; ");

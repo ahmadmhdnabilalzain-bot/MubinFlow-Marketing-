@@ -391,8 +391,8 @@ Line numbers are those of the text as read.
 - skills/scrapecreators/ad-libraries.md, line 26.
   Said: rival's commercial ads is the Meta Ad Library website, read through a
   provider that scrapes it. Say so in every deliverable.
-  Now: rival's commercial ads is the Meta Ad Library website (the trend
-  analyst's `read-ad-library` playbook). The provider endpoints below are not
+  Now: rival's commercial ads is the Meta Ad Library website (the social media
+  manager's `read-ad-library` playbook). The provider endpoints below are not
   called while this pack is held (4ic, 4uo). Say what was not read in every
   deliverable.
   Why: said a paid scraper was the way to read, while the pack is held

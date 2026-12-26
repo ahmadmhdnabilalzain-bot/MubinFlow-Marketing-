@@ -128,8 +128,11 @@ describe.each(entries.map((e) => [e.id, e] as const))("%s", (_id, e) => {
     expect(released > 0).toBe(byMove);
   });
   it("never reaches released without every gate, and stays valid", () => {
-    fc.assert(fc.property(factsArb(e), fc.array(moveArb(e), { maxLength: 14 }),
-      (facts, moves) => {
+    // a walk starts some way down the proper path, so release is reached
+    const prefix = fc.integer({ min: 0, max: proper(e).length });
+    fc.assert(fc.property(factsArb(e), prefix,
+      fc.array(moveArb(e), { maxLength: 14 }), (facts, done, random) => {
+        const moves = [...proper(e).slice(0, done), ...random];
         let env = envelope(e);
         for (const m of moves) {
           const r = marketingApplyMove(env, m, facts);
@@ -180,10 +183,7 @@ describe("the walk to release", () => {
       moves.push({ kind: "client-approve", name: "F", role: "R", date: D,
         proof: "P" });
     }
-    const own = e.signOff === null && approvalOf(e.id) !== "none";
-    moves.push({ kind: "release", by: releaserOf(e), date: D, level: 1,
-      ...(own ? { clientApproval: { name: "F", role: "R", date: D,
-        proof: "P" } } : {}) });
+    moves.push({ kind: "release", by: releaserOf(e), date: D, level: 1 });
     let env = envelope(e);
     for (const m of moves) {
       const r = marketingApplyMove(env, m, f);

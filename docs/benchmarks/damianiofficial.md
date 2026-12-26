@@ -83,18 +83,18 @@ pieces). Reference account, not a client.
 
 - Macro jewellery stills and reels on a burgundy or ivory ground,
   directional light. generation-specialist (Muse Video 2 or Happy
-  Wan; Nano Banana 3, Flux 3.1 or Muse Image 2) with colourist. Gap on
+  Wan; Nano Banana 3, Flux 3.1 or Muse Image 2) with film editor. Gap on
   fidelity: stones, settings and metal finish must be exact, so the base must
   be the client's photography. Close if built from real product plates.
 - A 15-second campaign reel cut to strings: logo reveal, face,
-  macro. film-editor, compositor, sound-designer. Close from
+  macro. film-editor, compositing, sound-design. Close from
   supplied footage; Close if the model shot is generated.
 - Heritage film with a master craftsman. Gap: real people and a
   real workshop; only titles, grade and score are ours.
 - Event recaps from supplied footage. film-editor. Close.
-- Restrained serif titles and logo animation. compositor, graphic
+- Restrained serif titles and logo animation. compositing, graphic
   designer. Close.
-- Orchestral and string score. sound-designer. Close: cleared and
+- Orchestral and string score. sound-design. Close: cleared and
   recorded; generated music in no client piece before the ElevenLabs
   plan covering agency use is in place.
 - English captions with a campaign tag system. copywriter. Can

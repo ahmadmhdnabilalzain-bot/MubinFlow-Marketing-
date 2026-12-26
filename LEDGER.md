@@ -34,8 +34,8 @@ id. Entry ids never change. Unanswered open questions stay in the entry.
 The direction lists ten service areas the module must "handle and
 master", the agent roles with full job descriptions, a thirteen-agent
 workflow "from client onboarding → strategy → execution → reporting",
-and how each role connects. It is kept word for word in
-`docs/direction/2026-12-06-owner-direction.md`. It ends:
+and how each role connects. His words are on record in
+`docs/history/chat-owner-2026-12-06.md`; 5de and 5di now rule. It ends:
 
 > now you need to create the plan and build tasks for the sub sessions
 > as per the above and ingest the required knowledge in details. all
@@ -119,7 +119,7 @@ The text of each call is in `docs/ledger/readings.md`, under its id.
 ## 4. The product concept (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-2.md`. What they settle:
+`docs/history/chat-owner-2026-12-06-2.md`. What they settle:
 
 - The module is self-serve. A business attaches its logo, company
   profile, trade licence and catalogue (with its social links and
@@ -136,56 +136,56 @@ The owner's words are in
 ### 4b. Payment, platforms and route (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-3.md`. Two rulings stand:
+`docs/history/chat-owner-2026-12-06-3.md`. Two rulings stand:
 
 ### 4c. The content selection box (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-4.md`. The client chooses
+`docs/history/chat-owner-2026-12-06-4.md`. The client chooses
 what content is made, one of two ways:
 
 ### 4d. Two budgets, and who invoices (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-5.md`.
+`docs/history/chat-owner-2026-12-06-5.md`.
 
 ### 4e. Editing skills for the content agents (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-6.md`: nine skills of a
+`docs/history/chat-owner-2026-12-06-6.md`: nine skills of a
 video editor that the content agents must hold.
 
 ### 4f. Content pricing and providers (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-7.md`.
+`docs/history/chat-owner-2026-12-06-7.md`.
 
 ### 4h. What the client is shown to expect (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-9.md`.
+`docs/history/chat-owner-2026-12-06-9.md`.
 
 ### 4i. The right output for each platform (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+`docs/history/chat-owner-2026-12-06-10.md`. A piece is made
 at the size its destinations will really show, never above: a larger
 render costs more to make and is squeezed by the platform anyway.
 
 ### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-11.md`.
+`docs/history/chat-owner-2026-12-06-11.md`.
 
 ### 4k. Buy at cost, and two attempts at most (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-12.md`.
+`docs/history/chat-owner-2026-12-06-12.md`.
 
 ### 4l. A scheduling platform where needed (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+`docs/history/chat-owner-2026-12-06-13.md`. Each platform's
 own interface stays the first route (4b). A scheduling platform, a
 service that already holds the platforms' approvals and offers one
 interface to many of them, becomes a second route wherever the
@@ -194,7 +194,7 @@ product needs it:
 ### 4m. The client's own keys (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-14.md`. Every platform on
+`docs/history/chat-owner-2026-12-06-14.md`. Every platform on
 the client's screen has a box where the client can enter the
 credentials of its own developer application for that platform (a
 key, a key and secret, or a token, as the platform issues them),
@@ -205,7 +205,7 @@ scheduling platform (4l), behind the same connector interface.
 ### 4n. Full access on each platform (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-15.md`. The agents must
+`docs/history/chat-owner-2026-12-06-15.md`. The agents must
 be able to do on a platform what a senior specialist does in its
 advertising manager: choose the type of campaign, set every
 parameter, build and choose audiences, placements, bids, schedules
@@ -214,7 +214,7 @@ and tracking. Publishing and scheduling alone is not enough.
 ### 4o. Everything an agency needs from a client (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-16.md`. The measure of
+`docs/history/chat-owner-2026-12-06-16.md`. The measure of
 access is what a marketing agency asks of a client it takes on. The
 packs already hold that list as a document, the access checklist
 (`skills/client-onboarding/templates/access-checklist.md`): pages
@@ -226,39 +226,39 @@ brand's own files.
 ### 4p. Who handles comments and replies (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-17.md`. It is the
+`docs/history/chat-owner-2026-12-06-17.md`. It is the
 client's own setting, separate from the review switch:
 
 ### 4q. Competitor study (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-18.md`.
+`docs/history/chat-owner-2026-12-06-18.md`.
 
 ### 4r. No one will review the Arabic (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-19.md`. The operator has
+`docs/history/chat-owner-2026-12-06-19.md`. The operator has
 no Arabic reviewer, so the product may not depend on one. The lead's
 way of managing it, in three layers:
 
 ### 4s. What the media agents must master (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-20.md`: knowledge,
+`docs/history/chat-owner-2026-12-06-20.md`: knowledge,
 judgement and workflow of a senior editor and creator. Where each
 part lives, and what is added:
 
 ### 4t. Applied, and better than the best (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-21.md`. Knowledge in a
+`docs/history/chat-owner-2026-12-06-21.md`. Knowledge in a
 pack is not the test. The test is the work: content that stands
 beside what the six agencies the owner named publish, and is better.
 
 ### 4u. A way to watch and to listen (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-22.md`. The agents judge
+`docs/history/chat-owner-2026-12-06-22.md`. The agents judge
 from measurements and still frames; what needs eyes on moving
 picture or ears was marked for a person. The owner's ruling: find a
 tool that watches and listens, and use another maker's model for
@@ -267,20 +267,20 @@ that one task where it is the one that can.
 ### 4v. A preview of every approved piece (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-24.md`. Every piece of
+`docs/history/chat-owner-2026-12-06-24.md`. Every piece of
 media the module has approved can be seen and played inside the app.
 
 ### 4w. An Arabic expert among the agents (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-26.md`. The agency gains
+`docs/history/chat-owner-2026-12-06-26.md`. The agency gains
 an eighteenth role, the Arabic language editor.
 
 ### 4x. The media creator blueprint (owner, 2026-12-06)
 
 The owner attached a thirty-one section specification of a
 professional media content creator and editor agent and asked whether
-we have all of it (`docs/direction/2026-12-06-owner-direction-27.md`,
+we have all of it (`docs/history/chat-owner-2026-12-06-27.md`,
 with the document beside it). The lead reads it as the bar the media
 work must meet, and decides:
 
@@ -293,12 +293,12 @@ work must meet, and decides:
 ### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-30.md`.
+`docs/history/chat-owner-2026-12-06-30.md`.
 
 ### 4ae. The craft of the render itself (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-31.md`. They correct the
+`docs/history/chat-owner-2026-12-06-31.md`. They correct the
 lead's reading in 4ab and 4ac.
 
   - **Owner, also**: "quality of the render"
@@ -314,7 +314,7 @@ it) is kept outside the repository.
 ### 4ag. A new lead, and the standing rules restated (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-32.md`. A lead on another
+`docs/history/chat-owner-2026-12-06-32.md`. A lead on another
 account takes over on the integration branch.
 
 ### 4ah. The lead's calls on taking over (lead, 2026-12-06)
@@ -326,7 +326,7 @@ account takes over on the integration branch.
 ### 4aj. The agents hold the skills; the module proves it (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-33.md`. He gave the
+`docs/history/chat-owner-2026-12-06-33.md`. He gave the
 client's address again (kept outside the repository), said he had
 seen no generated piece, sent six public links to skills and tools
 for motion graphics, and asked two things.
@@ -338,19 +338,19 @@ for motion graphics, and asked two things.
 ### 4an. The first run: expert decides, one week, the why (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-35.md`.
+`docs/history/chat-owner-2026-12-06-35.md`.
 
   - **Owner, also**: "let the expert decide"
 
 ### 4ao. Speed, and content that earns attention (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-36.md`.
+`docs/history/chat-owner-2026-12-06-36.md`.
 
 ### 4ap. Stronger than any agency in Dubai (owner and lead, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-37.md`.
+`docs/history/chat-owner-2026-12-06-37.md`.
 
 ### 4aq. No outside workflow tool inside the product (lead, 2026-12-06)
 
@@ -359,61 +359,61 @@ The owner's words are in
 ### 4as. The bar for film is a studio's trailer (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-38.md`.
+`docs/history/chat-owner-2026-12-06-38.md`.
 
 ### 4at. The whole agency recommends, before any content (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-39.md`.
+`docs/history/chat-owner-2026-12-06-39.md`.
 
 ### 4au. Film is edited, not only generated (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-40.md`.
+`docs/history/chat-owner-2026-12-06-40.md`.
 
 ### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-42.md`.
+`docs/history/chat-owner-2026-12-06-42.md`.
 
 ### 4ax. Rivals: the five leaders of the field in the city (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-43.md`.
+`docs/history/chat-owner-2026-12-06-43.md`.
 
   - **Owner, also**: "the top five companies of that field in the world"
 
 ### 4ay. Film is judged by watching and hearing it whole (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-44.md`.
+`docs/history/chat-owner-2026-12-06-44.md`.
 
 ### 4az. The client's part is the set-up only; full control (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-45.md`. He restates
+`docs/history/chat-owner-2026-12-06-45.md`. He restates
 earlier rulings (the checkboxes, the two budgets, the set-up
 screen of 4o) and corrects the lead:
 
 ### 4ba. The rival study is ours; a library by field (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-46.md`.
+`docs/history/chat-owner-2026-12-06-46.md`.
 
 ### 4bb. The repository is the lead's to set up properly (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-47.md`.
+`docs/history/chat-owner-2026-12-06-47.md`.
 
 ### 4bc. A field is a speciality and a grade, never a sector (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-48.md`.
+`docs/history/chat-owner-2026-12-06-48.md`.
 
 ### 4bd. Six phases, a proof at each, the best tools (owner, 2026-12-06)
 
 The owner's words are in
-`docs/direction/2026-12-06-owner-direction-49.md`.
+`docs/history/chat-owner-2026-12-06-49.md`.
 
   - **Owner, also**: "It is not possible"
 
@@ -426,19 +426,19 @@ The owner's words are in
 ### 4bh. The price, what a client sees, direct interfaces (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-50.md`.
+`docs/history/chat-owner-2026-12-07-50.md`.
 
   - **Owner, also**: "3 creator-style films of 30 seconds each"
 
 ### 4bi. Search work is priced apart, by the same rule (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-51.md`.
+`docs/history/chat-owner-2026-12-07-51.md`.
 
 ### 4bj. The example client, and no waiting for keys (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-52.md`.
+`docs/history/chat-owner-2026-12-07-52.md`.
 
 ### 4bk. Build to the end without stopping (owner, 2026-12-07)
 
@@ -449,14 +449,14 @@ The owner's words are in
 ### 4bl. Phase 1 is not accepted as it stands (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-53.md`. Phase 1's
+`docs/history/chat-owner-2026-12-07-53.md`. Phase 1's
 confirmation of 2026-12-07 is withdrawn until these hold on the
 example client.
 
 ### 4bm. Arabic content only on one of two grounds (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-54.md`.
+`docs/history/chat-owner-2026-12-07-54.md`.
 
 ### 4bn. The client never sees how the work was made (owner, 2026-12-07)
 
@@ -465,7 +465,7 @@ The owner's words are in
 
 ### 4bo. Every option carries its total price (owner, 2026-12-07)
 
-- The owner's words are in `docs/direction/2026-12-07-owner-direction-55.md`.
+- The owner's words are in `docs/history/chat-owner-2026-12-07-55.md`.
   This replaces "prices to follow" (the outcome of `claude/p2-costs-measured`).
 
 ### 4bp. The client is not asked what can be found (owner, 2026-12-07)
@@ -477,7 +477,7 @@ The owner's words are in
 ### 4bq. The five questions a client is asked (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-56.md`. This replaces
+`docs/history/chat-owner-2026-12-07-56.md`. This replaces
 the last point of 4bp: figures the client holds (enquiries,
 capacity, reply times) are not asked.
 
@@ -489,7 +489,7 @@ capacity, reply times) are not asked.
 ### 4bs. Monthly terms, sign-up, the app's place and look (owner, 2026-12-07)
 
 The owner's words are in
-`docs/direction/2026-12-07-owner-direction-57.md`.
+`docs/history/chat-owner-2026-12-07-57.md`.
 
 - **The owner is shown the interface**: screens are sent to him,
   not described.
@@ -558,7 +558,7 @@ The owner's words are in
   content creator, a senior SEO expert and a senior website designer,
   sent as "examples for the minimum standard required. i cant create
   for each agent but i am showing you an example". Kept as
-  `docs/direction/2026-12-10-owner-direction-58.md`.
+  `docs/history/chat-owner-2026-12-10-58.md`.
 
 ### 4cd. The lead writes to Higgsfield itself (owner, 2026-12-10)
 
@@ -586,7 +586,7 @@ The owner's words are in
   fully done", answering the lead's proposal of a trial month to get a real
   score per agent.
 
-### 4ch. A costing agent (owner, 2026-12-10)
+### 4ch. Costing by an agent (owner, 2026-12-10)
 
 - **Owner, same day**: "so anthropic api / gemini / higgsfield / elevenlabs /
   scrapecreator / run / and any other cost should be included".
@@ -1236,67 +1236,6 @@ The owner's words are in
 - **Owner**: "I cannot keep on mentioning case by case": the agency must think
   as a real marketing agency would for every such case.
 
-### 4ga. UGC: a creator network inside the app (owner, 13 Dec)
-
-- **Owner**: user-generated content needs real people reviewing the
-  product on camera. The app gets a sign-up for content creators:
-  their social accounts, their prices for every option (a 30-second
-  review reel, a story only, and so on), age, nationality, availability,
-  postal address (the client ships the product to them) and IBAN.
-  Followers and average engagement are read from their profiles. This
-  builds a creator database.
-
-- **Owner**: a client who ticks UGC chooses by groups: follower bands
-  (1,000-5,000, 5,000-10,000, 10,000-20,000, 20,000-50,000,
-  50,000-100,000 and up), nationality and other criteria; the price
-  shown changes with the band. The client picks how many reviews,
-  pays, and the chosen creators' addresses and availability go to
-  the client, automatically.
-
-- **Owner** (13 December): nationality stays a filter, as well as
-  language.
-
-### 4gb. UGC: services, the chat, deadlines and payouts (owner, 13 Dec)
-
-- **Owner**: the client may sell a service (a clinic, say), not a
-  product: then nothing is shipped; the creator books a visit. Client
-  and creator agree the date and how it will go in a chat inside the
-  app that the agency monitors and keeps (owner's answer: in-app chat
-  only; phone numbers and emails are not exchanged).
-
-- **Owner**: a creator who does not respond within 3 working days:
-  the client is refunded in full; the creator gets a first warning; a
-  second time, a ban from working with the agency. (This full refund
-  is the one exception to the no-refund rule.)
-
-- **Owner**: the UAE advertiser permit is uploaded at sign-up; no
-  sign-up without it.
-
-- **Owner** (answer, 13 December): no advance to the creator. The
-  agency holds the client's money. The job goes to several matching
-  creators in the chosen group; the first to accept gets it. Once the
-  content is done and posted, an agent verifies it, then the creator
-  is paid. Creators sign up for clips of up to one minute (not a
-  fixed 30 seconds).
-
-- **Owner**: the agency sends every creator a standard UGC brief
-  (dress, make-up where it fits, set-up, how to shoot), written by
-  the agency as the expert.
-
-### 4gc. Photographers and videographers sign up too (owner, 13 Dec)
-
-- **Owner**: the platform is fully automated, so photographers and
-  videographers sign up like UGC creators. An agent asks them every
-  question needed for the agency to know their prices for any client
-  request. Each uploads sample photos and videos by category; clients
-  see that work on the platform, choose the shooter they like, and
-  the same procedure as UGC follows (4ga, 4gb).
-
-- **Owner** (answer, 13 December): the agency's margin on a shoot is
-  a fixed 20% of the shooter's own price. This replaces the fixed AED
-  2,000 and 4,000 of 4fz, which stay only as the agent's sanity check
-  on a quote. The UGC tiers of 4ga are unchanged.
-
 ### 4gd. The exams are a job interview; finish them fast (owner, 13 Dec)
 
 - **Owner**: an exam is the interview a senior human would sit for
@@ -1310,7 +1249,7 @@ The owner's words are in
   works as a team: one whole loop, as in a real company, with back and
   forth messages, approvals and who is responsible for what. A
   request for approval is answered and resolved, never left to time
-  out or be rejected for want of a reply. The costing agent records
+  out or be rejected for want of a reply. The project manager records
   everything as it happens: the money spent (for example on model
   calls), which agent generates, which model, how many shots. The
   manager checks the result is sufficient. Every piece of content is
@@ -2565,20 +2504,20 @@ The owner's words are in
   these": looka.com, brandmark.io, brandcrowd.com, blinq.me, hihello.com,
   skyne.com, marrow.red, vowels.ae, aimstyle.com.
 - **4nl** (2026-12-17) Owner handed over a benchmark of horizonx.so and a
-  blueprint for beating it, filed as `docs/direction/horizonx-blueprint.md`. The
-  lead's reading: it is direction under 4ng and 4nh, not a spec to copy. Its
-  scorecard (section 12: thirteen capability rows and twelve 0-5 project scores)
-  and its hard gates (broken build, broken route, dead primary action, severe
-  accessibility fault, exposed secret, unverified integration) join the rivals
-  judgement in code, and a test fails on a row we do not hold or a gate not
-  wired.
+  blueprint for beating it, filed as
+  `docs/history/chat-owner-horizonx-blueprint.md`. The lead's reading: it is
+  direction under 4ng and 4nh, not a spec to copy. Its scorecard (section 12:
+  thirteen capability rows and twelve 0-5 project scores) and its hard gates
+  (broken build, broken route, dead primary action, severe accessibility fault,
+  exposed secret, unverified integration) join the rivals judgement in code, and
+  a test fails on a row we do not hold or a gate not wired.
 - **4nm** (2026-12-17) Owner: "for social media we need to beat these":
   feedbird.com, mixbloom.com, lyfemarketing.com, 99dollarsocial.com,
   superside.com, vaynermedia.com, wearesocial.com, jellyfish.com, monks.com,
   whalar.com, viralnation.com, ignitesocialmedia.com, ogilvy.com, edelman.com.
 - **4nn** (2026-12-17) Owner handed over "Autonomous AI Company - Master Build
-  Plan", filed as `docs/direction/master-build-plan.md`: "this would help you to
-  understand what i have in mind".
+  Plan", filed as `docs/history/chat-owner-master-build-plan.md`: "this would
+  help you to understand what i have in mind".
 - **4no** (2026-12-17) Owner, answering whether the system may give credits or
   refunds: "no credits or refunds because the api cost was paid already. and our
   terms and conditions should be extremely clear about it. if someone is asking
@@ -2598,11 +2537,6 @@ The owner's words are in
   and "raise a complaint", each opening a ticket on the job with the page, the
   step and the client's words; a complaint follows the complaint rules already
   in the ledger.
-- **4nq** (2026-12-17) Owner, on UGC under 4no: "for ugc the client can share a
-  common request as per the criteria he needs so after who ever approves, then
-  the client payment will be released otherwise it will be reversed". Meaning:
-  the client posts one open request with their criteria to all matching
-  creators.
 - **4nr** (2026-12-17) Owner, asked whether to answer the USD 99 a month social
   offers with a cheap entry plan: "we dont have monthly plans. its per job and
   our packages". Meaning: we sell per job and as our packages, with no cheap
@@ -3141,17 +3075,6 @@ The owner's words are in
   Rule: a unit is done only when every gap its worker reported is closed, the
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
-- **4rw** (2026-12-20) Owner, the services of the module: "website /
-  logo including (business cards, email signatures, stamps) / social
-  media content creation / SEO, GEO AND RELATED SERVICES / social media
-  scheduling and campaigns management. for UGC, photography and
-  videography, we will need to start a campaign to collect talents and
-  influencers first then we can launch it". Rule: five services launch
-  together (4ri): website; logo with business cards, email signatures
-  and stamps; social media content creation; SEO, GEO and related
-  services; social media scheduling and campaign management. Each has
-  its own chat (4rk). UGC, photography and videography launch later,
-  after a talent and influencer recruiting campaign.
 - **4rx** (2026-12-20) Owner: "for the zip file it includes the full delivery
   along with the guide for all possible domains in terms of the set up guide".
   Rule: the delivery zip holds the full delivery and a set-up guide that covers
@@ -3250,9 +3173,9 @@ The owner's words are in
   outside UAE i am fine as i have no plans for those. for ugc and shoots, we
   will [need] time to register enough people thats why i simply cant launch them
   at the same time".
-  Rule: the only exceptions to 4sn are selling domains or hosting (4rz), markets
-  outside the UAE (4fq), and UGC, influencer and photo or video shoots until
-  enough talent is registered (4rw).
+  Rule: the only exceptions to 4sn are selling domains or hosting (4rz) and
+  markets outside the UAE (4fq). What is outside the five services is not sold
+  (5di).
 - **4sp** (2026-12-20) Owner, on the mubinflow.ae read-back: "we serve all size.
   small, mid and big companies." Rule: MubinFlow's audience is UAE businesses of
   every size, small, mid-sized and large; no page, brief or pack for our own
@@ -3410,15 +3333,13 @@ The owner's words are in
   knowledge.
 - **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
   want this way. split the pool as per our services breakdown". Rule:
-  the pool's top level is the services of 4rw: website; logo and
-  identity (business cards, email signatures, stamps); social media
-  content creation; SEO, GEO and related; social media scheduling and
-  campaign management; and UGC, photography and videography (later
-  launch, held). Each service section holds everything for that
-  service in the same segments: rules and bans, craft, taste, studies
-  and references, review bar, order steps. Knowledge used by more
-  than one service sits once in a shared section, and each service's
-  entry points to the shared segments it uses (links, never copies).
+  the pool's top level is the five services of 5di; its subject
+  pictures-and-video holds shared craft. Each service section holds
+  everything for that service in the same segments: rules and bans,
+  craft, taste, studies and references, review bar, order steps.
+  Knowledge used by more than one service sits once in a shared
+  section, and each service's entry points to the shared segments it uses
+  (links, never copies).
 - **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if the same
   thing applies on multiples services then you duplicate it". Rule: no shared
   section.
@@ -3692,7 +3613,7 @@ The owner's words are in
   benefit from the higher end model". Rule: the pool is done, and the
   subject closed, only when all of these hold on one commit:
   - The full audit (`node tools/pool.mjs audit --full`) is 0 on every
-    check for all six services, and is a gate in `npm run check`.
+    check for every service, and is a gate in `npm run check`.
   - Every service sits its pool exam through the door with the real
     loop: Sonnet makes, Opus reviews; each case passes at 90 (4uc).
     The exam marks use, not access: the pool items the task needs are
@@ -3782,9 +3703,9 @@ The owner's words are in
   until the owner reads the result.
 - **4vi** (2026-12-20) Owner: "we won't launch only one service. We will
   launch them all except UGC and the photo video", answering the
-  Wednesday terms. Rulings: (1) launch website, logo-and-identity,
-  social-content, social-campaigns and seo-geo; ugc-photo-video stays
-  off. (2) Prices and the Opus review are set by the owner at launch
+  Wednesday terms. Rulings: (1) launch the five services:
+  website, logo and identity, social media content, search and paid ads
+  management. (2) Prices and the Opus review are set by the owner at launch
   ("a matter of 5-10 minutes"); they do not hold the build. (3)
   Pictures are not on hold: Nano Banana is reused; the first case study
   is the upgrade of our own website (order `mubinflow-ae-site`, already
@@ -3865,7 +3786,7 @@ The owner's words are in
 - **4vs** (2026-12-20) Owner: "Let one of the agents from the logo and
   branding team design the invoice template". The invoice template is
   made through the coded flow (4lc) as an internal logo-and-identity
-  order for our own brand, by the business-kit designer with its pool,
+  order for our own brand, by the Brand Identity Designer with its pool,
   reviewed by the creative director; the client invoice then renders
   from that template, EN and AR. Workers never call it good (4tr).
 - **4vt** (2026-12-20) Owner: "But wait, is the pool done?" / "If not
@@ -3943,12 +3864,6 @@ The owner's words are in
   Self-serve logo generators (pick styles, see many logos, edit in a
   browser editor, unlimited changes) are not a service we sell: those
   rival rows are an exception, not a gap.
-- **4wc** (2026-12-21) Owner: "For ugc and photo video sign up, we will
-  have it in the launch. Its just a sign up, not a big deal. However
-  clients cant use the service". Rule: the launch app has the talent
-  sign-up for UGC creators (4ga, 4gb) and for photographers and
-  videographers (4gc); talent can register. Clients cannot order UGC,
-  influencer or shoot work until enough talent is registered (4so).
 - **4wd** (2026-12-21) Owner, on the other ten by-design logo rows:
   "There isnt edit any time in app feature. Note studio brief and
   meetings. Exclude them" (read as "No studio brief and meetings").
@@ -5598,3 +5513,252 @@ The owner's words are in
   confirmation. Until then the work it belongs to cannot be handed in, signed
   or delivered. After three rounds the manager above both rules, and both
   confirm that ruling. Every channel is on one list, each with its gate.
+- **5dg** (2026-12-25) Owner: "Why shall we put a limit on the type of
+  conversation? Why cant it be open ended like real human company team?";
+  "if the manager is telling an agent in his department to do something, then
+  [...] he would [do] it and report after doing it. Then the manager will
+  check [...] then he will approve which is basically a confirmation";
+  "make sure that the old scenario will never happen again. So it has to be
+  removed totally or replaced fully".
+  Rule: any agent may open a talk with any other on any matter, with no cap
+  on how many or on what; only an agent who judges blind is left out, by
+  name. The approval of the one who asked, after checking the work, is the
+  confirmation: no further message. The old one-way way is deleted, with no
+  allowance for old records, and the running system refuses a call to an
+  agent that belongs to no talk.
+- **5dh** (2026-12-25) Owner, asked which of the 23 agents belong on Opus
+  and which on Sonnet, and on the lead's advice to move the Marketing
+  Strategist and the Quality Reviewer: "Yes do the switch to opus"; on the
+  Film Editor: "doesnt the film editor requires much better visuals handling
+  and thats why opus?" Later, on the account manager, the operations manager
+  and the performance lead using Opus only when they decide between two
+  agents, or staying on Sonnet: "Opus for decisions".
+  Rule: eight agents run on Opus 5.6: the managing director, client
+  onboarding, the creative director, the graphic designer, the generation
+  specialist, the film editor, the marketing strategist and the quality
+  reviewer. The other fifteen run on Sonnet 5.6; a manager among them
+  decides between two agents on Opus.
+- **5di** (2026-12-25) Owner, shown every service with its parts and tasks:
+  "Letterhead, presentation need to be added to service 2"; "We dont do
+  email marketing"; then "Anything apart from the agreed services after
+  adjustments need to be removed totally from the code".
+  Rule: five services and no other: website; logo and identity (logo,
+  business cards, email signatures, stamp, letterhead, presentation);
+  social media content; search; paid ads management. Every other service,
+  open or closed, leaves the code whole: its code, knowledge, questions,
+  documents, settings, tests, screens and every mention.
+  Owner, same day, on the lead's advice to keep the Conversion Specialist
+  for checking that every website page leads visitors to contact or buy:
+  "Fine keep him".
+  Owner, same day, on the knowledge pages outside the five services: "Who
+  told you to work on knowledge? I gave you 4 tasks only"; then, asked
+  whether they stay out: "No we dont do email campaigns, not billboards".
+- **5dj** (2026-12-25) Owner: "Social media packages will become 12 and 24
+  a month".
+  Rule: package 1 is 12 pieces a month and package 2 is 24. The lead's mix
+  until the owner says otherwise: an equal share of statics, carousels,
+  motion and cinematic reels (3 of each, 6 of each); in package 2 the client
+  splits the 12 videos, 6 and 6 when they do not choose.
+- **5dk** (2026-12-25) Owner: "Service 5 is "paid ads management " and it
+  includes all social media platforms possible "exclude pinterest" and add
+  the missings such as meta".
+  Rule: the service is named "Paid ads management" wherever a client or an
+  agent reads it. It covers Meta (Facebook, Instagram), TikTok, Snapchat,
+  LinkedIn, X, Reddit, and Google with YouTube, each able to build a
+  campaign, paused. No Pinterest ads.
+- **5dl** (2026-12-25) Owner, going to sleep: "leave you to finish the
+  current 4 tasks: 1- 23 agents 2- closed loops 3- company services. All
+  three has to be tested with proof before and after merge on main. And Not
+  a single line in code goes against them."; "task 4 would be (confirming
+  that there isnt a single task that is not assigned to a specific agent).
+  And there shouldnt be any task in the code that doest have an owner unless
+  the task is irrelevant and accordingly deleted from the code. Same kind
+  confirmation i am expecting with the proof".
+  Rule: every task in the code has one named agent as its owner, or it is
+  deleted; a test over the whole list fails when one has none. The three
+  tasks before it are merged once their proof has passed on that version,
+  and the same proof is run again on main.
+- **5dm** (2026-12-25) Owner, on the lead's proposal to clear old reports,
+  studies and unused tools out of the code: "Yea task 5 will be clean up.
+  Just dont delete apps screenshots you did already for my products and the
+  53 website study as well. Anything else is fine to be removed".
+  Rule: the fifth task's start is set by 5do.
+  Two things are never deleted by it: the screenshots of the owner's two
+  other products (Insurance Brokers, Projects) and the study of the 53
+  websites, its list, guides and recordings. What the program, its agents
+  and its tests use stays because it is used, not because it is old.
+- **5dn** (2026-12-25) Owner, on 14 failing walk-throughs of the app in the
+  whole check: "the previous walkthroughs, they were already having a lot of
+  issues, so I don't think they are really a good references"; "The previous
+  walkthroughs were not correct"; after the agents, the loops and the
+  clean-up "we can really do a small test one by one for everything", "you
+  will prove to me that the whole workflow for that exact task that we will
+  do, how it's running", "we'll fix them on point, and then clear the log,
+  and then redo the same test again to prove that it didn't happen again".
+  Rule: no old run, its output or its walk-through is proof or an example of
+  what is right. After the fifth task the owner directs one small test at a
+  time: its whole workflow is shown, only what failed is mended, the log is
+  cleared and the same test is run again; then the next one.
+- **5do** (2026-12-25) Owner, while the first three tasks were being joined:
+  "can the clean up run in parallel since you are already facing it so that
+  on spot you delete stuff?" Asked whether the files of their own website
+  order, with concept 1 and its pictures, stay or go: "Delete them too";
+  "you will delete them with their log cause it was a mess. i dont want any
+  messy stuff to remain in code"; "also the pictures they generated earlier
+  for that decoration service and the tea they need to be deleted with their
+  log"; "all previous failing tests prior starting the new 4 tasks we did
+  need to be deleted"; "you have to prove to me after the clean up that none
+  of what i asked for is still in code"; on which screenshots stay: "I meant
+  the insurance brokers and the projects ... no point of spending again".
+  Rule: the clean-up of 5dm runs beside the first three tasks, on branches of
+  its own, on files those tasks do not change; it joins after they are on
+  main. What the three tasks change is cleaned when they are joined. A test
+  holds the two kept things before anything is deleted. The own website
+  order goes as well. Kept screenshots: Insurance Brokers and Projects; those
+  of Marketing go. Every
+  trial made before 25 December goes with its log: its order, pictures,
+  runs, reports and old walk-through. What was paid stays only in `spend/`.
+  The proof is one search of every file for each thing named, by path, by
+  word and by the picture's own content, before and after, and on main.
+- **5dp** (2026-12-25) Owner, on what could stop an order after three rounds:
+  "a staff cannot disagree with his manager"; the managers "already got the
+  whole picture about the brief and the chat history"; a manager's long reply
+  "has to be delivered as it is. It cannot be just summarized or limited";
+  "you need to put blockers where he cannot end the conversation with the
+  client unless he is 100% sure that all what is needed has been taken"; a
+  client who will share it later: "the conversation is saved and it's on
+  hold ... Otherwise, we cannot proceed with the order"; "There's nothing
+  called no usable answer"; missing skill "will be solved later on in the
+  knowledge pool". Later the same day: "you need to come up with a list of
+  requirements ... that need to be in every conversation, so that no single
+  conversation goes in without those"; a manager "has to mention exactly
+  what needs to be changed and how the agent will need to do it"; "You have
+  to generalize how conversations move between agents".
+  Rule: words between agents are never cut or asked to be short. A manager
+  who decides is shown the client's brief, the client's own words, the work
+  and the whole talk. An agent does not refuse a manager's decision; it may
+  only ask what is unclear, and the manager answers in full. Nothing a later
+  step needs from the client may be missing when payment is asked: the order
+  is on hold, the chat is saved, and the agent says what to come back with.
+  No agent takes an answer for the client. The counts of rounds stay only as
+  the last safety. Every stop without a real reason is a fault to mend. Each
+  kind of message holds a fixed list of points, so the other side can act
+  on it alone; a vague one goes back.
+- **5dq** (2026-12-25) Owner, asked whether accounts are connected before or
+  after payment: "Of course, we will not connect to the client unless he
+  paid." On the first chat: "What would be all the required information that
+  has to be collected for each service from the client through the
+  conversation that would guarantee no further questions later?"; "Literally
+  every possible scenario"; "those are not the questions of just yes and
+  no"; "we cannot discover something new after we have taken the payment";
+  "we have a browser that should be built in the code, which the agent who
+  is doing the intake can use"; "So the agent will take that full study";
+  what is missing is asked "one after the other"; "he confirms that he
+  collected it fully, 100%. That's the time only when he can ask for the
+  payment. And this should be applicable for every service". Later that day,
+  of a client who just opened a company and has no website: "this guy brief
+  will be much longer than normal guys because he doesn't have a website. So
+  he will literally need to explain everything for us"; "he will have to
+  actually ask so many questions for us to understand every aspect of his
+  business and then accordingly build the website correctly". And on the
+  order of services, as in 4lu: "if he doesn't have a logo, then we can't
+  design the website directly"; "you can proceed with the other service
+  first, design the logo and the business kit"; "Once you have those done,
+  then we will start with the website, because this is the logical workflow".
+  Rule: each service has one full checklist. The agent studies the website,
+  social pages and listings with its own browser, shows what it understood,
+  then asks only what is missing; with no website it asks everything. A
+  line closes on a fact the client confirmed, not on a bare yes. Payment is
+  asked only when every line is closed. Accounts are connected after
+  payment; before it the client names them, who holds them, and agrees.
+- **5dr** (2026-12-25) Owner, while 5dq was being written: "you will have to
+  apply it 100% in code after you inspect what is there. And whatever that
+  is not aligning with what I'm saying has to be removed totally, because I
+  don't want to end up with mix-up stuff"; "this rule applies for whatever
+  we are doing now. Since we started those 3 tasks all the way in this
+  conversation till this moment and going forward"; "I don't want you
+  later, when we are doing a test on something, you tell me, oh, the agent
+  mixed up with something old we did." Then: "you can't tell me that, we did
+  this quick skim for the code. That's why we didn't notice"; "If skimming
+  doesn't solve your problem, find a solution to solve it"; "our code is
+  extremely huge and it's full of mistakes and wrong workflows ... When we
+  have a clean structure, I'm 100% sure things will move extremely quick."
+  Rule: an order of the owner is applied in three steps: inspect what is in
+  the code, put the new thing in whole, and remove everything that goes
+  against it (code, prompts, guides, templates, tests, settings, briefs).
+  For each order since the three tasks began, one row names the old thing,
+  how it is searched for, and a test that fails if it comes back. Work is
+  not done while such a row is missing or finds anything. A file no
+  service uses goes; every other file is read whole, by record.
+- **5ds** (2026-12-25) Owner: "It's not only you do it, you have to confirm
+  and prove it to me"; "You have to prepare it like a sort of a checklist
+  and confirm to me that every step of it was done and proved in the code
+  and nothing goes against it"; "otherwise, now I don't know if you're doing
+  what I'm saying or you're just reading my messages and moving forward";
+  "everything that I asked in a checklist: confirmed, passed, tested,
+  nothing goes against it, merged, green, everything." Later: "I ask you
+  any question from what I said in the ledger, and you give me something
+  opposite, that's a disaster"; that a conversation stopped "because there
+  was a limit on the conversation ... While you know that I already briefed
+  you that this should not happen ... that's not acceptable at all". Then:
+  "show me the checklist of the all the stuff i mentioned so far since we
+  started the 4 tasks. and i need a live update to it every 30 mins".
+  Rule: every order of the owner is written point by point in
+  `docs/owner-orders.md` the moment it comes. A point is confirmed only when
+  the lead has seen it in the code, run its test, searched for anything
+  against it and found it on main with green checks. The owner is given the
+  list with what is confirmed and what is not. No test the owner directs
+  is run before all these points pass again. No limit ends a conversation.
+- **5dt** (2026-12-25) Owner: "Part of the cleanup would be also a
+  confirmation that there isn't a single agent or anywhere in the code where
+  those agents are linked to the old pool. So the old pool is gone totally.
+  We took what we need from it and the rest is done. So we don't delete it
+  now yet, but there shouldn't be any agent connected to it now. It's not a
+  reliable source"; "it's not like optional, they can connect or no, it's
+  100% no".
+  Rule: no agent, prompt, tool or step reads the old knowledge pool
+  (`skills/`, its index and every copy). There is no switch and no way back
+  to it. Its files stay until the owner says delete.
+- **5du** (2026-12-25) Owner, sending an own paper on the 23 positions: "is
+  this document applied with us, or what we have is better?"; "If there's
+  anything useful from it, maybe we can use it"; "I'm gonna leave that to you
+  totally to decide if it's useful or not, and edit stuff on it if you want,
+  do whatever, because I'm relying on you".
+  Then: "I don't want you to blindly just inject what I shared"; "you put us
+  in an area where we will be in endless bugs loops. So make sure you're
+  checking properly and taking proper decisions".
+  Rule: nothing of that paper enters an agent before each line is compared
+  with what the agent already has, its real steps and the owner's rules. A
+  line goes in only where it fills a proved gap, for one agent at a time, in
+  that service's small test, and comes out again if the work is not better.
+- **5dv** (2026-12-25) Owner: "One of the questions that we should add into
+  the client is actually providing a reference ... it's not mandatory. Like
+  if he shares it, that's good, makes our job easier. If he doesn't, then we
+  have to improvise"; "we don't copy what those references do exactly. We
+  upgrade them"; "The same applies for social media"; "So this applies to any
+  service. It's optional, not mandatory, but the agent has to ask it".
+  Rule: in every service the agent always asks for examples the client likes
+  (sites, accounts, logos, ads; a name is enough). No answer never holds the
+  order: we make our own direction. A given one is looked at, talked through
+  with the client, and reaches the makers and the judge: never copied, our
+  work goes above it.
+  Then: "All your questions and checklists or whatever are a must"; if the
+  client "in advance ... mentioned an answer for something in the checklist,
+  then it's already triggered"; "he gave a partial answer, then it goes
+  deeper in the questions"; "It's not like the agent will pick and choose".
+  Rule: every line that applies is closed before payment, whoever raised it
+  and whenever. A line answered early is not asked again. A partial answer
+  keeps it open and is followed up until it is whole, however often.
+- **5dw** (2026-12-25) Owner: "the payment will be done once the full
+  checklist is covered"; "the concepts won't be shared unless the client
+  pays, because I'm thinking now the concepts actually involves a lot of AI
+  calls"; "we will collect all the information needed, and then we will tell
+  him here's the payment link. He pays, great, we start with concepts,
+  whatever, and it carries on". It repeats 4re, for every service.
+  Rule: before payment only the first chat, its own study and the brief run.
+  No concept, strategy, calendar, picture or other work starts, in any
+  service, until that order is paid; then the concepts start by themselves.
+- **5dx** (2026-12-25) Owner: "Don't worry about the costing now because
+  we're not done. We'll do the costing later, so I don't want you to spend
+  time or sub-sessions just to check the costing."
+  Rule: no work on cost figures, tables or estimates until the owner asks.

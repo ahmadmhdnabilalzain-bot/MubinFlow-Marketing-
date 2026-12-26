@@ -205,8 +205,7 @@ What do the ANA and 4A's say about spec work, and what is the agency's policy?
 
 Expected answer: They do not ban it; they ask for a clear brief, scope, budget
 and agreed compensation and ownership first [S1]. The agency gives no unpaid
-strategy or creative; a paid pitch is the owner's fixed price line paid in
-advance. File: `frameworks/procurement-and-spec-work.md`
+strategy or creative. File: `frameworks/procurement-and-spec-work.md`
 
 ### Q21
 Level: expert
@@ -256,15 +255,5 @@ not the others?
 
 Expected answer: Decline free creative with the reason, answer the compliance
 items and offer a smaller first order, paid first (no paid diagnostic is
-sold). Not a free pitch (policy), not a paid pitch if the buyer will not pay
-for anything.
+sold). Not a free pitch (policy).
 File: `frameworks/procurement-and-spec-work.md`
-
-### Q26
-Level: selection
-A client says 'cut 25% or we go' and names a board limit. Which move?
-
-Expected answer: Ask what makes it an easy yes, then re-sheet a package inside
-the limit, priced at the owner's fixed price, and ask for a longer term. Not a
-lower price, not split-the-difference, not a bluff walk-away.
-File: `frameworks/negotiation.md`

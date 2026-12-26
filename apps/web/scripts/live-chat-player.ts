@@ -3,8 +3,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { claudeAsk } from "../../../tools/lib/claude-ask.mjs";
-import { SHEET_MODEL } from "../../../tools/lib/document-sheet.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import { SONNET }
+  from "../../../tools/lib/claude-pair.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../../..");
 const PERSONA = "You play the owner of Salt and Fig, an invented home "
@@ -23,7 +24,7 @@ export async function answerAs(agent: string): Promise<string> {
   const out = await withUsage({ step: "chat-presence",
     role: "client-onboarding", service: "website",
     job: "INT-played-client", preBrief: true },
-  () => claudeAsk({ work: 'live-proof', model: SHEET_MODEL, system: PERSONA,
+  () => claudeAsk({ work: 'live-proof', model: SONNET, system: PERSONA,
     task: `The agent said:\n${agent}` }));
   return (out as { text: string }).text.trim();
 }

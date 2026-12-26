@@ -59,7 +59,7 @@ Mockup ([mockups](mockups.md)):
 ## Open items
 
 - A physical sample before the full run, for foil, emboss and the box
-  stock (`../../frameworks/packaging-and-finishing.md`).
+  stock (`../../frameworks/print-finishing.md`).
 
 ## Choosing
 

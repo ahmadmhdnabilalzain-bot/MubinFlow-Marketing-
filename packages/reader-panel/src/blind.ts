@@ -3,12 +3,13 @@
 // sensitivity screen. The reader is told only the question and the
 // material, never who made it, and may say it is unsure. "Unsure" and
 // a failed answer are both a stop, never a pass.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { z } from "zod";
 import { ask, type Ask } from "./ask";
 
 export const BlindAnswer = z.strictObject({
   verdict: z.enum(["clear", "stop", "unsure"]),
-  why: z.string().min(1).max(1000),
+  why: z.string().min(1).max(MARKETING_RUNAWAY_CHARS),
 });
 
 export type BlindQuestion = {

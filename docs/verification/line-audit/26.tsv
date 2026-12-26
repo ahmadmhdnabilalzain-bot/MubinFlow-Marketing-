@@ -12,7 +12,7 @@ skills/film-editor/frameworks/cover-frame.md	86	b50f8bbc358e	-	0	Chooses a cover
 skills/film-editor/frameworks/cut-point-rule.md	146	35df5cc4d866	-	0	Names one cut driver per sequence and caps exceptions
 skills/film-editor/frameworks/cuts-and-joins.md	128	d0e1985616f7	-	0	Chooses the join between shots and checks each one
 skills/film-editor/frameworks/cycles-render-checks.md	71	423df583a0d3	-	0	Checks merged Cycles renders and motion blur faults
-skills/film-editor/frameworks/effects-request.md	50	e799497ef5f7	2038c0a4db7d	1	Lists what the compositor makes after the cut is locked
+skills/film-editor/frameworks/effects-request.md	50	e799497ef5f7	2038c0a4db7d	1	Lists what the film editor makes after the cut is locked
 skills/film-editor/frameworks/film-brief-structure.md	77	0555d0aefb17	0f2ca68ed16e	1	One page film brief with timecode table and tests
 skills/film-editor/frameworks/generated-faults.md	193	cd6af4c9523a	69e04602f403	1	Names generated footage faults and whether to cut or return
 skills/film-editor/frameworks/nle-seats-and-routes.md	132	a5ec2bdfda00	-	0	Says what to do without Premiere, Resolve or Final Cut
@@ -26,14 +26,14 @@ skills/film-editor/frameworks/shot-request.md	44	cc4da1002edc	-	0	Asks for a new
 skills/film-editor/frameworks/sound-off.md	90	fe7f0b874699	-	0	Tests every cut muted and carries claims visibly
 skills/film-editor/frameworks/speed-and-time.md	165	6cba706ef7dc	-	0	Sets speed changes and retime filters for generated clips
 skills/film-editor/frameworks/subtitle-timing.md	110	5fc6bb84c247	-	0	Places subtitle in and out times around audio and cuts
-skills/film-editor/frameworks/trailer-sound-request.md	61	89f4a0211a6f	-	0	Sends the sound designer layers and stems by frame
+skills/film-editor/frameworks/trailer-sound-request.md	61	89f4a0211a6f	-	0	Sends the film editor layers and stems by frame
 skills/film-editor/frameworks/trailer-structure.md	119	8ecdcba3b2e9	3edd6f397e22	1	Shapes a trailer in acts with beat grid pace
 skills/film-editor/frameworks/voice-handover-elevenlabs.md	112	0706edafa6cc	ea7e3b81af53	3	Sends voice lines out and takes files into the cut
 skills/film-editor/library/h4/avid-and-frameio.md	81	de62268f9f20	88fe08e0cfb0	2	Briefs a Media Composer house and reads Frame.io reviews
 skills/film-editor/library/h4/bins-and-selects.md	89	550ea1ccd152	-	0	Organises footage, tags it and marks usable ranges
 skills/film-editor/library/h4/documentary-edit.md	97	bbf8a0ebba90	e8bfa54e7cbb	1	Cuts interview films from transcripts by paper edit
 skills/film-editor/library/h4/final-cut-reference.md	102	102e34018455	-	0	Briefs a person who edits in Final Cut Pro
-skills/film-editor/library/h4/grade-in-the-edit.md	77	1ee16d55fe1a	-	0	Balances shots and measures range before the colourist
+skills/film-editor/library/h4/grade-in-the-edit.md	77	1ee16d55fe1a	-	0	Balances shots and measures range before the film editor
 skills/film-editor/library/h4/index.md	73	76322725d8e2	-	0	Points to the edit craft and editing seat files
 skills/film-editor/library/h4/montage-and-match.md	109	1a307ff71d27	-	0	Chooses montage, parallel and match cuts by brief
 skills/film-editor/library/h4/multicam-method.md	97	a07e15d8ebb1	0d8440b94dfd	1	Syncs several cameras and cuts them live per seat
@@ -52,7 +52,7 @@ skills/film-editor/library/h9/scene-and-shot-detection.md	80	639909f3b5ab	-	0	Fi
 skills/film-editor/library/h9/scripted-editing.md	74	992f3f002674	-	0	Scripts repeated cuts with MoviePy or melt
 skills/film-editor/library/m10/alternatives-rejected.md	54	bc111b3d4244	-	0	Records the choices not taken and what would reopen them
 skills/film-editor/library/m10/content-credentials-handoff.md	62	90b22287cdab	2455a81d74ed	0	Keeps provenance honest through cuts and exports
-skills/film-editor/library/m10/dialogue-premix.md	86	d21041e00a9c	-	0	Evens dialogue with measured filters before the sound designer
+skills/film-editor/library/m10/dialogue-premix.md	86	d21041e00a9c	-	0	Evens dialogue with measured filters before the film editor
 skills/film-editor/library/m10/ffmpeg-for-the-edit.md	58	704966c26d70	-	0	Sends each edit task to its FFmpeg page
 skills/film-editor/library/m10/index.md	51	c2c740408d14	1b46ca25056f	1	Points to the sixth wave editor files and runs
 skills/film-editor/library/m10/music-fitting.md	70	8c6b760894be	-	0	Fits music to length by bars, loops and tempo

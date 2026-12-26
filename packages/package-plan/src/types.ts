@@ -6,7 +6,7 @@ export type FeedKind = Exclude<PieceKind, "story">;
 export const KINDS: FeedKind[] = ["reel", "motion", "carousel",
   "picture"];
 
-export type PackageId = "four-a-week" | "daily";
+export type PackageId = "three-a-week" | "six-a-week";
 
 export interface Beat {
   t: number; picture: string; voice: string; text: string;

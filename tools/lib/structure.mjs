@@ -20,16 +20,23 @@ function missing(ctx, rel, what) {
     : [problem('structure', ctx.show(rel), null, `${what} is missing`)];
 }
 
-function roleStructure(ctx) {
+// What a pack of one agent's own work owes, role pack or held shared pack.
+function workFloors(ctx) {
   const c = ctx.cfg;
   return [
-    ...ROLE_DIRS.flatMap((d) => missing(ctx, d, `directory ${d}/`)),
     ...minFiles(ctx, 'playbooks', c.minPlaybooks),
     ...minFiles(ctx, 'frameworks', c.minFrameworks),
     ...minFiles(ctx, 'examples', c.minExamples),
-    ...minFiles(ctx, 'checklists', 1),
     ...c.templates.flatMap((t) =>
       missing(ctx, `templates/${t}.md`, `template ${t}`)),
+  ];
+}
+
+function roleStructure(ctx) {
+  return [
+    ...ROLE_DIRS.flatMap((d) => missing(ctx, d, `directory ${d}/`)),
+    ...workFloors(ctx),
+    ...minFiles(ctx, 'checklists', 1),
     ...ROOT_FILES.flatMap((f) => missing(ctx, f, f)),
   ];
 }
@@ -43,7 +50,10 @@ function sharedStructure(ctx) {
     out.push(problem('structure', ctx.show('.'), null,
       `${topics} topic files; need at least ${min}`));
   }
-  return out;
+  if (!ctx.cfg.heldBy) return out;
+  const dirs = ['playbooks', 'frameworks', 'examples'].flatMap(
+    (d) => missing(ctx, d, `directory ${d}/`));
+  return [...out, ...dirs, ...workFloors(ctx)];
 }
 
 export function checkStructure(ctx) {

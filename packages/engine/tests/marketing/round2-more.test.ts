@@ -96,7 +96,7 @@ describe("9. due", () => {
 
 describe("7. standing releases and a switch", () => {
   const docs = [...new Set(MARKETING_SCREENS.plan.standing)].length > 0
-    ? ["content-calendar", "lifecycle-map", "community-rules",
+    ? ["content-calendar", "community-rules",
       "budget-allocation", "paid-media-plan"].map((artifact) =>
       ({ artifact, version: 1 })) : [];
   const approval = { id: uid(1), client: CLIENT, period: "2026-12-01-31d",

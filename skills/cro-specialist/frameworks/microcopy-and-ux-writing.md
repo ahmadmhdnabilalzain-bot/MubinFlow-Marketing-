@@ -30,8 +30,7 @@ and the evidence, and the page spec says who signs.
    write final brand copy yourself.
 5. Send Arabic lines to the arabic-editor and the attested-usage check ([Arabic
    review](../playbooks/arabic-reader-review.md)).
-6. Test a wording only when traffic allows; otherwise record the
-   change and read it before and after, with its limit.
+6. Record the change with its reason.
 
 ## Rules, with the evidence
 
@@ -83,8 +82,7 @@ a judgment.
 
 ## Voice of customer first
 
-Pull words from reviews, chat and call notes and survey answers
-([user research](../playbooks/user-research.md)); a visitor's own
+Pull words from reviews, chat and call notes and survey answers; a visitor's own
 phrase ("same-day", "no hidden charges") beats the company's. Quote
 the source row, never a person's name.
 
@@ -135,7 +133,7 @@ the source row, never a person's name.
 
 - Form with validation errors: fix messages first; a defect needs no test.
 - Button and label wording: follow the action-wording model in
-  [calls to action](calls-to-action.md); test only with traffic.
+  [calls to action](calls-to-action.md).
 - Arabic page: have the arabic-editor write the error lines, not a
   translation of the English ones.
 - Not-eligible or sold-out states: a plain page with the next step, not a
@@ -170,6 +168,4 @@ delivery cost and pay"; phone hint "For the courier only. e.g. 050 123
 4567"; error "Enter 05 and 8 more digits, or start with +971"; delivery
 line "AED 18, free over AED 150" on the basket page. All four are defect
 fixes shipped without a test; the Arabic versions go to the
-arabic-editor and the attested-usage check before release. The wording
-of the button is logged as a hypothesis for a test only if traffic
-allows.
+arabic-editor and the attested-usage check before release.

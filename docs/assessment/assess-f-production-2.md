@@ -1,13 +1,13 @@
 # Assessment F: production (part 2 of 3)
 
-Compositor and sound-designer. The read-first notes, the summary table and
-the film-editor and colourist sections are in `assess-f-production-1.md`;
+Compositing and sound-design. The read-first notes, the summary table and
+the film-editor and colour-grading sections are in `assess-f-production-1.md`;
 generation-specialist is in part 3. The tests were scored by the same
 family of model that answered them, so scores lean generous.
 
 ---
 
-## compositor
+## compositing
 
 ### Job
 Makes the composite pass for shots the production plan declares
@@ -53,13 +53,13 @@ hands to the film-editor.
   arriving and is not credited.
 
 ### Senior benchmark and side by side
-Bar: `bars/compositor.md`. Ratings and gaps:
-`rating-compositor.md`. No genuine UAE senior compositor
+Bar: `bars/compositing.md`. Ratings and gaps:
+`rating-compositing.md`. No genuine UAE senior compositing artist
 posting was found. The bar uses adjacent postings (Piomotion, Emperor,
 Kayali, Huda Beauty), ACES, Foundry Learn (compositing path; VES refused
 the page) and the owner's floor.
 
-### Blind tests (against `evals/compositor/rubric.md`)
+### Blind tests (against `evals/compositing/rubric.md`)
 - Routine, scenario 1 "product into a generated scene": 3. Read the
   soft window light, contact shadow 5 per cent blur and 45 per cent
   opacity, cast shadow away from the window, reflection faded, 8 degree
@@ -115,34 +115,34 @@ Three changes, in order:
 
 Gaps to close (from the bullet ratings):
 - Rotoscopy and matte edges: add a hold-for-person brief (frame ranges,
-  edge notes, accept test) and hours; pack: compositor
+  edge notes, accept test) and hours; pack: compositing
 - Clean-up, paint and removal: add a still-plate patch route through
-  Blender and a moving-removal brief; pack: compositor
+  Blender and a moving-removal brief; pack: compositing
 - Relighting: add a Blender normals/pass relight recipe once part 2
   lands, with a before/after measure; pack: blender
 - Upscaling and frame add: name the connected service when it exists,
   with a two-second test script; pack: media-generation
 - Generated-footage repair: add a repair-service route and a face
-  hand-off brief; pack: compositor
+  hand-off brief; pack: compositing
 - Content Credentials and provenance: confirm the host signing step and
-  state output manifest outcomes; pack: compositor
+  state output manifest outcomes; pack: compositing
 - After Effects layer work: say when AE is the desk tool, what the
-  agent specifies for it and the file hand-off; pack: compositor
+  agent specifies for it and the file hand-off; pack: compositing
 - Photoshop stills compositing: add a stills pass (layers, colour
-  space, smart objects, file naming) and route; pack: compositor
+  space, smart objects, file naming) and route; pack: compositing
 - Nuke (inside the Route bullet): name Nuke beside Fusion in tools.md;
-  pack: compositor
+  pack: compositing
 - Platform encode and phone check (Untested): add a measured preview-
   encode test per platform; pack: platform-specs
 - Client-in-the-room review (Route, pack silent): add a review brief
-  and answer script for a person; pack: compositor
+  and answer script for a person; pack: compositing
 
 Ratings count: Exceeds 0, Matches 14, Partial 6, Missing 2, Untested 1,
 Route 2 (total 25)
 
 ---
 
-## sound-designer
+## sound-design
 
 ### Job
 Makes the `sound-pass`: casts and directs generated voice, makes music
@@ -182,14 +182,14 @@ marks the rest "not heard". Reports to the Creative Director.
   recording, or run a DAW (Pro Tools, Logic, Reaper) or iZotope.
 
 ### Senior benchmark and side by side
-Bar: `bars/sound-designer.md`. Ratings and gaps:
-`rating-sound-designer.md`. No genuine UAE senior audio-post
+Bar: `bars/sound-design.md`. Ratings and gaps:
+`rating-sound-design.md`. No genuine UAE senior audio-post
 posting was found: live-event and broadcast engineer postings only. The
 bar uses EBU R 128, ITU-R BS.1770 (metadata only), adjacent postings
 (Coca-Cola Arena, Visioneers, AIQU, BeWunder), the Resolve sound-editor
 route and the owner's floor. AES refused the page.
 
-### Blind tests (against `evals/sound-designer/rubric.md`)
+### Blind tests (against `evals/sound-design/rubric.md`)
 - Routine, scenario 1 "sound-pass for a locked film": 3. Grid at 30 fps
   (18.75 frames a beat, frame 450 is beat 24), hit 1 to 2 frames early,
   an assumed social target of about -14 LUFS recorded as an assumption,
@@ -245,11 +245,11 @@ Gaps to close (from the bullet ratings):
 - Dialogue edit and clean-up: wire isolation to a signed plan line, add
   a repair route and a listen check list; pack: elevenlabs, video-editing
 - Gulf and standard Arabic speech: add a native-listener test sheet and
-  a tested Gulf voice shortlist with the date; pack: sound-designer
+  a tested Gulf voice shortlist with the date; pack: sound-design
 - Destination masters: add a broadcaster and radio spec intake sheet
   and the Anghami limits once read; pack: platform-specs
 - SFX, foley and sound design to picture: add a foley and ADR request
-  route to a person and a library check; pack: sound-designer
+  route to a person and a library check; pack: sound-design
 - Music licensing and trending sounds: confirm brand online video
   against the collecting bodies, per platform commercial library lists;
   pack: compliance
@@ -257,7 +257,7 @@ Gaps to close (from the bullet ratings):
   Audition, RX and CapCut audio, with a hand-over line; pack: video-editing
 - Client-in-the-room handling: add a feedback-repair step (hear the
   worry, restate, offer an A/B, name the deadline cost); pack:
-  sound-designer
+  sound-design
 
 Ratings count: Exceeds 0, Matches 15, Partial 7, Missing 0, Untested 1,
 Route 2 (total 25)

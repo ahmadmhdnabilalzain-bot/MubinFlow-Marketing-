@@ -1,6 +1,7 @@
 // A seat asked for its word: each asking is filed before it is made, so a
 // run that dies has used it, and three in all is the end of it.
 import type { MarketingTalk } from "./talks";
+import { marketingSaid } from "./talk-verdict";
 
 export type MarketingTalkTurn = NonNullable<MarketingTalk["turns"]>[number]
   & { released?: boolean; refusal?: boolean };
@@ -38,8 +39,8 @@ export function marketingTalkNote(t: MarketingTalk, by: string,
   words: string, at: string,
   more: { refusal?: boolean; silent?: boolean } = {}):
   MarketingTalk {
-  const turn = { by, kind: "event", text: words.trim().slice(0, 600), at,
-    ...more };
+  const turn = { by, kind: "event", text: marketingSaid(words, by),
+    at, ...more };
   return { ...t, turns: [...t.turns ?? [], turn as MarketingTalkTurn] };
 }
 

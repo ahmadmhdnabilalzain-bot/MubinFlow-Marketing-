@@ -78,7 +78,7 @@ Show the ceiling, the expected spend at the first-attempt share and
 the near-worst spend, never the ceiling alone
 ([expected spend](../frameworks/expected-spend.md)). Give every plan
 a nine-in-ten budget line beside the expected cost, and send a gap
-to the rule's line to the costing analyst by role. Before sending,
+to the rule's line to the project manager by role. Before sending,
 run the hand-in checklist at the end of that file.
 
 ## Choosing

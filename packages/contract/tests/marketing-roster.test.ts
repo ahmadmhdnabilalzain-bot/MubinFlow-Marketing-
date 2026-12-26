@@ -195,7 +195,8 @@ describe("trend-watch", () => {
   it("is built from the research dossier", () => {
     expect(at(T, id, "envelope.builtFrom", [])).toBe("envelope.builtFrom");
   });
-  it("is made by the trend analyst and signed by the account manager", () => {
+  it("is made by the social media manager, signed by the account manager",
+    () => {
     expect(at(T, id, "envelope.author", "marketing-analyst"))
       .toBe("envelope.author");
     expect(at(T, id, "envelope.signOff.by", "creative-director"))

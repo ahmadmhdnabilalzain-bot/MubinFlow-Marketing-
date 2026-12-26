@@ -9,6 +9,10 @@ import {
   marketingConsultSteps, marketingOpenJob, marketingReadView,
   marketingTalkHold, marketingToolHost,
 } from "../../../src/marketing";
+import { marketingOk } from "../../../src/marketing/ports";
+import {
+  marketingActFiled,
+} from "../../../src/marketing/services/talks-acted";
 import {
   marketingEnsureTask,
 } from "../../../src/marketing/services/orchestrator-tasks";
@@ -495,6 +499,37 @@ describe("a doubt beside a sister task of the same agent", () => {
     expect(done.message ?? "").toBe("");
   });
 
+  it("still holds where the ruling says the document does not stand",
+    async () => {
+      const { r, b, id } = await doubted();
+      for (let n = 1; n <= 3; n += 1) {
+        await move(r, id, MAKER, "consult_answer",
+          { consult: id, answer: `Answer ${n}.` });
+        if (n < 3) {
+          await move(r, id, "copywriter", "talk_close",
+            { talk: id, settled: false, words: `Not yet ${n}.` });
+        }
+      }
+      const up = await talkOf(r, "copywriter");
+      await move(r, id, up.ruler!, "consult_answer",
+        { consult: id, answer: "Correct the budget.", stands: false });
+      for (const who of ["copywriter", MAKER]) {
+        expect((await move(r, id, who, "talk_close",
+          { talk: id, settled: true, words: "I have it." })).ok).toBe(true);
+      }
+      expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
+      expect(await taskState(r, b.task.id)).toBe("blocked");
+      // the maker's new version, read and confirmed: only then it runs
+      await storeDoc(r, DOC, 2, "in-review");
+      await r.ports.store.transaction(CLIENT, async (tx) => marketingOk({
+        done: await marketingActFiled(tx, CLIENT,
+          { artifact: DOC, version: 2, author: MAKER } as never, undefined,
+          { now: AT, period: PERIOD }) }));
+      expect(await taskState(r, b.task.id)).toBe("blocked");
+      expect((await move(r, id, "copywriter", "talk_close",
+        { talk: id, settled: true, words: "Corrected." })).ok).toBe(true);
+      expect(await taskState(r, b.task.id)).toBe("queued");
+    });
   it("still holds after a ruling a side has not confirmed", async () => {
     const { r, b, id } = await doubted();
     for (let n = 1; n <= 3; n += 1) {

@@ -31,8 +31,11 @@ test('the command line says nothing of tax', () => {
 });
 
 test('the worked example and the exam question ask for no relief', () => {
-  for (const f of ['skills/account-manager/library/g8/'
-    + 'g8-overdue-chase-rimal.md', 'evals/account-manager/g8-questions-2.md']) {
+  const pack = fs.readdirSync(path.join(ROOT, 'skills/account-manager'),
+    { recursive: true }).filter((f) => f.endsWith('.md'))
+    .map((f) => `skills/account-manager/${f}`);
+  assert.ok(pack.length > 10);
+  for (const f of [...pack, 'evals/account-manager/g8-questions-2.md']) {
     assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'),
       /bad[\s-]+debt/i, f);
   }

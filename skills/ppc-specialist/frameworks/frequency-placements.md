@@ -24,7 +24,7 @@ where ads may run.
 ## Frequency
 
 - Meta, Google Demand Gen and YouTube, and programmatic all offer
-  frequency caps. DV360 caps are by campaign, insertion order or line
+  frequency caps. Caps are by campaign or ad set
   item, and the longest period is 30 days [S88].
 - Starting caps [judgment]: prospecting video 3 impressions a week;
   display prospecting 5 a week; retargeting 10 a week. These are

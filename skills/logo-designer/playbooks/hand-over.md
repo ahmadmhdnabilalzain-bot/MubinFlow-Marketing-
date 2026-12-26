@@ -38,23 +38,27 @@ framework.
    (new order). Prepared, stopped: the senior agent on the org chart
    releases it (4qp). Done when the client confirms receipt and opens
    a file.
-8. Close the job record and send the `service-update` closing line.
+8. Close the job record and send the client update closing line.
    Done when the record shows delivered and the revision used.
 
 ## Logo package: after the client confirms the logo
 
 The logo package is the logo plus the full identity (fonts, colours
-and a short guide), business cards, email signatures and the company
-stamp (4hm, 4ht, 4hu, 4rw). The logo comes first. Once the client
-confirms the logo and the files are handed over, the job passes to
-the business kit designer (`business-kit-designer`) for the cards,
-the email signatures and the stamp. Say this in the hand-over
+and a short guide), business cards, email signatures, the letterhead,
+the presentation and the company stamp (4hm, 4ht, 4hu, 5di, 5dj). The
+logo comes first. Once the client confirms the logo and the files are
+handed over, your job goes on
+to the cards, email signatures, letterhead, presentation and stamp
+([business kit](../../business-kit/SKILL.md)). Say this in the hand-over
 message, with what the client must give next:
 
 - the details for the cards, one name or more: name, title, phone,
   email, website; an address only for a shop or clinic;
 - the details for each email signature: name, title, phone, website
   and the mail program in use;
+- for the letterhead: the company details to show and the languages;
+- for the presentation: what the business does, its services and the
+  languages;
 - a copy of the trade licence, for the stamp only. The licence is
   taken for the invoice (4gh); the company stamp is the one thing
   that also needs it (4hw): no licence, no stamp.

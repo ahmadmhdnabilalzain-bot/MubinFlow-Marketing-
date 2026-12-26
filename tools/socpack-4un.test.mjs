@@ -42,11 +42,18 @@ test('planted: the content service replies to comments or DMs', () => {
   ]) assert.ok(rules(t).includes('content-replies'), t);
 });
 
+test('5dj: 12 and 24 pieces a month are the packages', () => {
+  assert.ok(!rules('Each package is 12 or 24 pieces a month.')
+    .includes('weekly-count'));
+});
+
 test('planted: a weekly count other than 4 or 7', () => {
   for (const t of [
     'The content package gives 3 pieces a week.',
     'The package is five posts a week for AED 5,000.',
-    'Package 2 is 24 pieces a month, AED 8,000.',
+    // the retired sizes, built from numbers so no line here sells them
+    ...[[2, 30, ', AED 8,000'], [1, 16, '']].map(([n, size, price]) =>
+      `Package ${n} is ${size} pieces a month${price}.`),
     'Package 2: two motion-graphics reels each week.',
     'The package is six pieces each week.',
   ]) assert.ok(rules(t).includes('weekly-count'), t);
@@ -83,7 +90,7 @@ test('planted: the old revision and price terms', () => {
 
 test('planted: community material without the ads label', () => {
   const bare = '# Playbook: answer questions\n\n## Trigger\n\nA comment.\n';
-  const f = 'skills/community-manager/playbooks/answer-questions.md';
+  const f = 'skills/community/playbooks/answer-questions.md';
   assert.equal(labelFaults(f, bare).length, 1);
   const tagged = bare.replace('questions\n',
     'questions\n\n> Part of the ads management service (LEDGER 4uo).\n');

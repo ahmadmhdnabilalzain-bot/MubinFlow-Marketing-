@@ -27,7 +27,6 @@ time.
 | 23:40 | Holding pair drafted | agent | AM |
 | 00:15 | Pair released; one pin, one reply | releaser | release |
 | 08:00 | Queue stays stopped; restart needs release | releaser | release |
-| 11:00 | Press reply draft to counsel | agent | counsel |
 
 ## The holding pair
 

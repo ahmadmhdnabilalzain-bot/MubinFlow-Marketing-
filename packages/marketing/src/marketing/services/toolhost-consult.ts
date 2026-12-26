@@ -9,13 +9,17 @@ import {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkFiled, marketingTalkOpen,
+  marketingTalkRead,
+  marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuled, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import {
   marketingActDue, marketingActHeld,
 } from "./talks-acted";
+import { marketingMeetingRefiled } from "./talks-meeting-again";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
@@ -208,8 +212,9 @@ async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
   const r = c.record;
   // a receiver confirms a hand-over from whichever task of its own
   const handed = r.channel === "hand-over" && r.asker === run.agent;
-  // tasks running side by side may each be handed the same version
-  if (handed && r.state === "confirmed") {
+  // tasks running side by side may each be handed the same version;
+  // a new version filed after a ruling still waits for the yes
+  if (handed && r.state === "confirmed" && !marketingTalkFiled(r)) {
     return marketingOk({ talk: r.id, state: r.state, asker: r.asker });
   }
   const m = rule(r);
@@ -286,12 +291,19 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       return marketingRefuse("bad-input", "only a manager's ruling says "
         + "whether the work stands");
     }
+    // an action done again has no document: the report is read
+    if (due && got.record.channel === "meeting-action") {
+      return marketingMeetingRefiled(tx, { client: run.client,
+        period: run.task.period }, i.consult, i.answer, now);
+    }
     // words are never the act: the new version is
     if (due) {
       unacted = got.record;
+      const act = got.record.channel === "meeting-decisions"
+        ? "put the decisions again with `meeting_close`"
+        : "file its new version with `artifact_submit`";
       return marketingRefuse("already-decided", "the work does not stand: "
-        + "file its new version with `artifact_submit`; words change "
-        + "nothing and the order stays held");
+        + `${act}; words change nothing and the order stays held`);
     }
     return apply(tx, env, i.consult, now, [i.consult], (t) => rules
         ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
@@ -339,11 +351,18 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   return moved(env, i.talk, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.talk);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
-    const rule: Rule = (t) => i.settled
+    // where the work does not stand, a no is a question back to the
+    // manager who ruled
+    const rule: Rule = (t) => marketingTalkFiled(t)
+      ? marketingTalkRead(t, run.agent, i.settled, i.words, now)
+      : i.settled
       ? marketingTalkConfirm(t, run.agent, i.words, now)
-      : marketingTalkAgain(t, run.agent, i.words, now);
+      : marketingTalkRuled(t) && t.stands === false
+        ? marketingTalkRefused(t, run.agent, i.words, now)
+        : marketingTalkAgain(t, run.agent, i.words, now);
     const parts = await partsOf(tx, got.record);
-    if (parts.length > 1 && got.record.asker === run.agent) {
+    if (parts.length > 1 && got.record.asker === run.agent
+      && !marketingTalkFiled(got.record)) {
       return closeAll(tx, env, parts, now, rule);
     }
     if (!here(env, got.record)) return notYours();

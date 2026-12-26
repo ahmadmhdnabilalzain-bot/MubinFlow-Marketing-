@@ -48,7 +48,7 @@ Being merely as good is not enough (4nh).
    it (4mt).
 2. Capability matrix `org/brand-matrix.json`: one row per capability
    any rival offers or shows, which rivals hold it, and where we hold
-   it: the packs (`skills/logo-designer`, `skills/business-kit-designer`,
+   it: the packs (`skills/logo-designer`, `skills/business-kit`,
    `skills/graphic-designer`) and the code (`packages/vector-kit`,
    `packages/brand-kit`, `packages/business-kit`, `packages/vectorise`).
    A row we lack is a gap.

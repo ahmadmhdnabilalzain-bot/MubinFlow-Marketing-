@@ -141,7 +141,7 @@ Role packs: `managing-director`, `account-manager`,
 `operations-manager`, `creative-director`, `copywriter`,
 `graphic-designer`, `social-media-manager`, `performance-lead`,
 `seo-specialist`, `ppc-specialist`, `cro-specialist`,
-`crm-email-specialist`, `web-developer`, `marketing-analyst`.
+`web-developer`, `marketing-analyst`.
 
 Shared packs: `uae-market`, `compliance`, `platform-specs`,
 `measurement`, `ecommerce`, `video-production`, `industry-playbooks`,

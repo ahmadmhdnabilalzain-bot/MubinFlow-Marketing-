@@ -1,6 +1,6 @@
 # Coverage: seo-specialist against the senior SEO bar
 
-Bar: `docs/direction/2026-12-10-owner-direction-58.md`, the "Senior SEO
+Bar: `docs/history/chat-owner-2026-12-10-58.md`, the "Senior SEO
 Expert" file. Brief: `docs/briefs/senior-bar-build.md`, unit BB2. Bullets
 follow the bar's order. Files are under `skills/seo-specialist/`; evals
 under `evals/seo-specialist/` (`scenarios-bar.md`, `rubric-bar.md`,

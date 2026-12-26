@@ -3,7 +3,10 @@
 // answers the notes and takes out what it agrees to, and the senior's
 // next verdict on that set is its confirmation. No count of returns
 // decides anything: the engine's three rounds and ruling do.
-import { marketingTalkActed, marketingTalkDue, marketingTalkOpen,
+import { createHash } from "node:crypto";
+import { marketingRuling } from "@payroll/contract/ruling";
+import { marketingTalkActed, marketingTalkActStuck, marketingTalkDue,
+  marketingTalkOnRuling, marketingTalkOpen,
   type MarketingTalk } from "@payroll/engine/marketing";
 import { ownWords } from "./own-words";
 import type { Reply, Rules, SearchOrder, SearchPorts } from "./search-order";
@@ -62,25 +65,61 @@ async function took<T extends Reply>(o: SearchOrder,
   return got;
 }
 
-/** The ruling said the set does not stand: the maker acts on it before
- * anything is approved. */
-async function actOn(o: SearchOrder, p: SearchPorts, t: MarketingTalk,
-  at: string): Promise<void> {
-  const i = o.talks!.findIndex((x) => x.id === t.id);
-  const file = async (next: MarketingTalk) => { o.talks![i] = next; };
-  const a = await askedOf(t, MAKER, () => took(o, () => door(p.answer,
-    "act on a ruling").call(p, o.set as ChangeSet, t.answer!)),
-  (x) => x.words, () => at, file).catch((e: Error) => {
-    throw new Error(`talk ${t.id} is held: the ruling is not acted on: ${
-      e.message}`);
-  });
-  const moved = marketingTalkActed(a.talk, { words: a.got.words }, at);
-  if (!moved.ok) throw new Error(moved.why);
-  await file(moved.talk);
-}
-
 /** What the seat itself said of the set; a coded gate says nothing. */
 const said = (a: Approval) => a.coded ? "" : a.notes.join(" ");
+
+const ASKED = "The set as ruled on: ";
+
+/** The set's words as one short mark, so a change to it is seen. */
+const markOf = (set: ChangeSet) => createHash("sha256")
+  .update(JSON.stringify({ ...set, approval: undefined })).digest("hex");
+
+/** The ruling said the set does not stand: the maker changes it, and the
+ * senior who asked reads the changed set and says yes in its own words.
+ * Anything less holds the talk for a person, and no seat is called on it
+ * again until it is released. It gives the senior's approval. */
+async function actOn(o: SearchOrder, p: SearchPorts, t: MarketingTalk,
+  at: string, seat: string): Promise<Approval> {
+  const i = o.talks!.findIndex((x) => x.id === t.id);
+  let now = t;
+  const file = async (next: MarketingTalk) => { o.talks![i] = now = next; };
+  const why = (words: string) => new Error(
+    `talk ${t.id} is held: ${words}`);
+  if (marketingTalkActStuck(t)) throw why("the ruled change is not agreed");
+  const stop = async (by: string, words: string) => {
+    await file(marketingTalkOnRuling(now, by, words, at, true));
+    return why(words);
+  };
+  let was = t.turns.find((x) => x.text.startsWith(ASKED))?.text
+    .slice(ASKED.length);
+  if (was === undefined) {
+    was = markOf(o.set as ChangeSet);
+    await file(marketingTalkOnRuling(now, MAKER, ASKED + was, at));
+  }
+  let did: string | undefined;
+  if (markOf(o.set as ChangeSet) === was) {
+    const a = await askedOf(now, MAKER, () => took(o, () => door(p.answer,
+      "act on a ruling").call(p, o.set as ChangeSet, t.answer!)),
+    (x) => x.words, () => at, file).catch((e: Error) => {
+      throw why(`the ruling is not acted on: ${e.message}`);
+    });
+    await file(a.talk);
+    did = a.got.words;
+  }
+  if (markOf(o.set as ChangeSet) === was) {
+    throw await stop(MAKER, "Nothing in the set changed as ruled.");
+  }
+  const yes = await verdictOfSeat(o, p, seat, now);
+  if (yes.verdict !== "approved" || !said(yes).trim()) {
+    throw await stop(seat, said(yes).trim()
+      || `${seat} gave no yes of its own to the changed set.`);
+  }
+  const moved = marketingTalkActed(now, did ? { words: did }
+    : { event: "The set was changed as ruled." }, at);
+  if (!moved.ok) throw new Error(moved.why);
+  await file(moved.talk);
+  return yes;
+}
 
 /** The senior seat's approval: at once, or at the end of its talk with
  * the maker. It returns only when the set is approved. */
@@ -105,15 +144,19 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
     },
     again: async (open) => (await took(o, () => door(p.answer,
       "answer the notes").call(p, set(), open))).words,
-    rule: async (t) => {
+    seen: () => p.seen(o, JSON.stringify(set())),
+    rule: marketingRuling(async (t, seen) => {
       const got = await took(o, () => door(p.rule, "rule")
-        .call(p, set(), t));
+        .call(p, set(), t, seen!));
       return { stands: got.stands, words: got.words };
-    },
+    }),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
   }, () => at);
-  if (marketingTalkDue(talk)) await actOn(o, p, talk, at);
-  (o.set as ChangeSet).approval = { seat: talk.ruler ?? r.seat,
-    verdict: "approved", at, notes: talk.ruler
-      ? [talk.answer!] : last?.notes ?? [talk.turns!.at(-1)!.text] };
+  // a set ruled against is approved by the senior alone, on reading it
+  const read = marketingTalkDue(talk)
+    ? await actOn(o, p, talk, at, r.seat) : undefined;
+  (o.set as ChangeSet).approval = read ? { ...read, at }
+    : { seat: talk.ruler ?? r.seat, verdict: "approved", at,
+      notes: talk.ruler ? [talk.answer!]
+        : last?.notes ?? [talk.turns!.at(-1)!.text] };
 }

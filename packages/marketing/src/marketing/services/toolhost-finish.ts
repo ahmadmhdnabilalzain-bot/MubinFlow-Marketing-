@@ -103,7 +103,7 @@ async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
     ? await marketingPictureAsk(env, i.piece) : null;
   if (ask && "message" in ask) {
     const no: FinishJob = { ...j, state: "refused",
-      message: ask.message.slice(0, 500) };
+      message: ask.message };
     await keep(env, i, no);
     return no;
   }
@@ -115,14 +115,14 @@ async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
     ...(i.profiles ? { profiles: i.profiles } : {}),
     ...(i.times ? { times: i.times } : {}) });
   const done: FinishJob = r.ok ? { ...j, state: "done", out: r.out }
-    : { ...j, state: r.code, message: r.message.slice(0, 500) };
+    : { ...j, state: r.code, message: r.message };
   const seen = r.ok && act === "export" && r.out.file
     ? await lookAt(env, r.out.file, "film-from-words") : null;
   const next: FinishJob = seen ? { ...done, looked: seen.looked,
     found: seen.found } : done;
   const kept = await keep(env, i, next);
   return kept.ok ? next : { ...next, state: "failed", message:
-    `the act was not recorded: ${kept.message}`.slice(0, 500) };
+    `the act was not recorded: ${kept.message}` };
 }
 
 /** The act as a record: engine, device, machine time and file, and
@@ -154,7 +154,7 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
       : j.state === "failed" || j.state === "not-connected" ? "failed"
         : "refused",
     ...(bad ? { reason: (j.message ?? (j.found ?? ["the viewer found a "
-      + "problem"]).join("; ")).replace(/\s+/g, " ").slice(0, 300) }
+      + "problem"]).join("; ")).replace(/\s+/g, " ") }
       : {}), at: j.at });
 }
 

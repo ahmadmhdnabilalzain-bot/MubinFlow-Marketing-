@@ -42,7 +42,7 @@ numbers ([marks for making](../frameworks/marks-for-making.md)):
 - Tail and livery: flat colour, distance blur
   ([scale](../frameworks/marks-that-scale.md)).
 - Brass wall: one colour, reversed on mid grey.
-- 24 px app icon and 16 px favicon.
+- 24 px home-screen icon and 16 px favicon.
 
 ## Steps
 
@@ -183,7 +183,7 @@ should.
   shelf find the faults that sizes do not.
 - True-size print proof: fits a stamp, a card and any use under 20 mm.
   Not needed for a sign read at distance; use the distance test.
-- Real-device check: fits an app icon; the client's developer views
+- Real-device check: fits a home-screen icon; the client's developer views
   it on a phone. Until then write "device check open".
 - A threshold test: write the pass number before the render, as the
   section above says; a test with no threshold is a look.

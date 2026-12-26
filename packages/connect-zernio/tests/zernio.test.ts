@@ -46,7 +46,7 @@ describe("connect", () => {
     for (const [p, z] of [["meta", "metaads"], ["tiktok", "tiktokads"],
       ["google", "googleads"], ["snapchat", "snapchatads"],
       ["linkedin", "linkedinads"], ["x", "xads"],
-      ["pinterest", "pinterestads"]] as const) {
+      ["reddit", "redditads"]] as const) {
       const r = connectRequest("k", adsConnectIn({ platform: p,
         profileId: "p1", redirectUrl: "https://app.test/back" }));
       expect(sent(r).platform).toBe(z);

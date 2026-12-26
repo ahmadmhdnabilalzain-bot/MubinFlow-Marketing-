@@ -148,3 +148,23 @@ test('no 4qs: a part payment marks the order paid', async () => {
     stored: 'pending', provider: 'succeeded', sameAmount: false }).effect,
   'mismatch');
 });
+
+const REMOVED = ['email-and-messaging', 'email-marketing', 'conversion',
+  'whatsapp-marketing', 'influencer', 'ugc', 'photography', 'videography',
+  'out-of-home', 'app-marketing', 'clv', 'mix-model', 'proposal'];
+
+test('no 5di: a removed id is no service, price set or not', async () => {
+  const price = await ts('packages/engine/src/marketing/proposal-price.ts');
+  const product = await ts('packages/contract/src/marketing-product.ts');
+  for (const id of REMOVED) {
+    assert.ok(!product.MarketingServiceId.safeParse(id).success, id);
+    for (const practice of [false, true]) {
+      const a = price.marketingFixedPriceFils(id, practice);
+      assert.equal(answered(`price ${id}`, a.code), 'not-a-service');
+    }
+    assert.equal(price.marketingCheckFixedLine(id, 100).code,
+      'not-a-service');
+  }
+  // a real item with no price yet is told apart
+  assert.equal(price.marketingFixedPriceFils('website').code, 'no-price');
+});

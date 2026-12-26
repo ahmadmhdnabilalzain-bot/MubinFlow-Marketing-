@@ -7,7 +7,7 @@ to a client. Gemini no longer checks Arabic (4mn). We never sell or host a
 site: the client gets a zip and set-up guides, and adds DNS records; the
 host access and go-live flow is not built as written.
 
-Study for round 29 (`docs/briefs/round-29.md`, owner direction
+Study for round 29 (owner direction
 `LEDGER.md` 4dv). No code or pack is changed. Every repository fact
 below was read on 2026-12-11 from the file named beside it. Anything
 marked `[judgment]` is this study's design, for the lead to accept or
@@ -16,7 +16,7 @@ change. No outside page was read: this unit is about our own model.
 Files in this folder:
 - `overview.md` (this): what exists, what is missing, the route
   mechanism, the always-artifact table, price and rounds.
-- `website-route.md`, `logo-route.md`, `profile-kit-route.md`: one
+- `website-route.md`, `logo-route.md`: one
   route each.
 - `host-access-flow.md`: the website host access flow and approvals.
 - `inquiry-and-payment.md`: inquiry, estimate, pay first, change
@@ -39,9 +39,10 @@ Files in this folder:
   `brand-guidelines` needs `marketing-strategy` and `research-dossier`;
   `creative-brief` needs both of those too; `change-order` needs
   `roadmap-90d`; `project-plan` needs six always artifacts.
-- **Agents** (`org/org.json`): 28 agents. The web developer
+- **Agents** (`org/org.json`): The web developer
+
   reports to the operations manager; the graphic designer to the
-  creative director. There is no logo designer and no company profile
+  creative director. There is no Brand Identity Designer and no company profile
   agent.
 - **Release** (`org/release-policy/*.json`, `docs/standards/
   hand-offs.md` s1, s2): sign-off is an agent's gate; client approval
@@ -53,7 +54,7 @@ Files in this folder:
   library, flagged, link, top-up, switch. `recommendation` is "choose
   what to buy: a tier, or none". `setup` is "link accounts and
   confirm access".
-- **Price** (`LEDGER.md` 4ch, 4bh; `skills/costing-analyst/SKILL.md`):
+- **Price** (`LEDGER.md` 4ch, 4bh; `skills/costing/SKILL.md`):
   cost sheet total x 5, rounded up to AED 10, no minimum; generation
   lines x 1/0.9 (4de); revision rounds only as their own line;
   ad spend, permits, third-party licences and printing apart at cost;
@@ -182,7 +183,7 @@ a plan, an update) comes from a new route artifact.
 
 ## 5. Price: cost x 5, what is costed, rounds sold
 
-- **Rule** (4ch, 4bh): the Costing Analyst builds a sheet for the
+- **Rule** (4ch, 4bh): the Project Manager builds a sheet for the
   exact scope of the `service-plan`; price = total x 5 rounded up to
   AED 10, no minimum, no margin of its own. The client sees counts by
   kind of piece, never a model, provider, cost or multiplier.
@@ -191,7 +192,7 @@ a plan, an update) comes from a new route artifact.
   Higgsfield pictures and film seconds at x 1/0.9; ElevenLabs sound;
   RunPod time for 3D renders and bakes; Firecrawl reading; the route's
   share of shared infrastructure (relays, our preview hosting) by the
-  equal-share rule in `skills/costing-analyst/frameworks/
+  equal-share rule in `skills/costing/frameworks/
   shared-and-fixed-costs.md`.
 - **Apart, at cost, never multiplied** (`frameworks/
   pass-through-lines.md`): the client's hosting plan, domain
@@ -208,6 +209,6 @@ a plan, an update) comes from a new route artifact.
 - **Rates with no read yet** (`rate-card.md` "Lines with no rate
   read"): Higgsfield 3D generation, any GPU bake not yet priced, and
   hosting previews. They enter as `[unverified]` at the highest figure
-  seen until the costing analyst reads them.
+  seen until the project manager reads them.
 - **Cost drivers per route** (the scope variables the plan must
   state): see each route file, section "Costed".

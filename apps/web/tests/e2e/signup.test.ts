@@ -137,7 +137,7 @@ describe("study progress and the study fee", () => {
     const p = await ctx.newPage();
     await signUp(p, "np@example.test", "Nofee Cafe");
     expect(await p.locator("[data-testid=progress-count]").innerText())
-      .toContain("0 of 11");
+      .toContain("0 of 9");
     expect(await p.locator("[data-testid=questions]").count()).toBe(1);
     expect(await p.locator("[data-testid=study-fee-card]").count())
       .toBe(0);

@@ -31,7 +31,6 @@ to manual depth for a hand-over.
 
 ## Playbooks
 
-- [Documentary and interview film](documentary-edit.md)
 - [Series, episodes and recaps](series-edit.md)
 
 ## Script, evals

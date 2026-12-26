@@ -1,10 +1,10 @@
 # Ad operations glossary
 
-Use to read publisher, agency and ad-server paperwork. Each term is
+Use to read platform, agency and ad-server paperwork. Each term is
 one line; where a term has a fuller rule the link follows.
 
 - **Above and below the fold**: seen without scrolling, or after. A
-  position clause belongs on the IO; viewability matters more than the
+  position clause belongs in the plan; viewability matters more than the
   fold line.
 - **Ad server**: software that stores, serves and counts ads. First
   party is the publisher's; third party is the agency's, used to
@@ -29,10 +29,6 @@ one line; where a term has a fuller rule the link follows.
 - **Header bidding, unified auction**: sellers collect bids from
   several buyers before the ad server call, replacing the old fixed
   chain of calls (the daisy chain or waterfall).
-- **Insertion order (IO)**: the binding spend agreement
-  ([order terms](insertion-order.md)).
-- **Make-good**: compensation for missed delivery
-  ([make-goods](make-goods.md)).
 - **Macro**: placeholder a server replaces with a value, such as a
   random number or a click URL.
 - **Passback tag**: tag a server calls to hand an unfilled request

@@ -65,17 +65,23 @@ describe("the search talk holds only a seat's own words", () => {
     expect(o.talks![0]!.turns!.map((t) => t.kind)).toEqual(["event"]);
   });
   it("has the maker act on a ruling that does not stand", async () => {
-    const o = order();
+    const o = order({ set: { items: [{ id: "a" }, { id: "p" }],
+      arabicShown: false } });
     const asked: string[] = [];
     let n = 0;
     const p = { approve: async (_s: unknown, seat: string) => ({ seat,
-      verdict: "returned", at: "", notes: [`mend ${(n += 1)}`] }),
+      at: "", ...(asked.at(-1) === "Name the price."
+        ? { verdict: "approved", notes: ["The price is out."] }
+        : { verdict: "returned", notes: [`mend ${(n += 1)}`] }) }),
     answer: async (_s: unknown, open: string) => {
       asked.push(open);
-      return { words: `Did: ${open}`, drop: [] };
+      return { words: `Did: ${open}`,
+        drop: open === "Name the price." ? ["p"] : [] };
     },
     rule: async () => ({ words: "Name the price.", drop: [],
       stands: false }),
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     have: async () => ({ confirmed: true, words: "I have it." }) };
     await run(o, p);
     expect(asked.at(-1)).toBe("Name the price.");

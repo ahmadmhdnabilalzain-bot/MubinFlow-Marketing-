@@ -66,6 +66,17 @@
 - Arabic 404 page text waits for the copywriter.
 - Final image weights wait for `website-visuals` v2.
 
+## Grade
+- Depth: film. The loop on the Home hero, made in advance; a buyer of
+  furniture wants to see the cloth and shape as in a room.
+- Level: weekend.
+- Premium: no.
+- Authored 3D: none.
+
+## Review loop
+- Not applicable: weekend grade, not premium; no scroll films were
+  reviewed.
+
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
@@ -76,6 +87,6 @@
 | To | What they do next | By |
 |----|-------------------|----|
 | `seo-specialist` | check the search basics on staging | 2026-12-17 |
-| `cro-specialist` | read the page set before the next test | 2026-12-18 |
+| `cro-specialist` | audit the page set before approval | 2026-12-18 |
 | `marketing-analyst` | confirm each event reaches its system | 2026-12-17 |
 | `performance-lead` | read the build before the campaign | 2026-12-19 |

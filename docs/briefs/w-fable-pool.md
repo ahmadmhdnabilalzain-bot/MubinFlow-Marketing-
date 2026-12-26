@@ -31,8 +31,8 @@ carry exactly the maker's knowledge.
 - The split door (each service only its own pool plus the common
   part) lost its A/B: docs/verification/w-door-split.txt. It won 3 of
   6 against the needed 4; its losses were rules it did not carry
-  (social: bilingual hooks, the 4ul story-sharing rule; SEO and UGC
-  too). It saves about 16 per cent of prefix. `org/ledger-scope.json`
+  (social: bilingual hooks, the 4ul story-sharing rule; SEO too). It saves about
+  16 per cent of prefix. `org/ledger-scope.json`
   has "active": false. Tools: `tools/door-split.mjs`,
   `tools/door-ab.mjs` (run, --split, --only, --budget).
 

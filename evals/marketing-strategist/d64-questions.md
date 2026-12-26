@@ -121,26 +121,28 @@ Expected answer: Google geography-based lift or a geo test, not user-based lift.
 File: `frameworks/incrementality-and-budget-cuts.md`
 
 ### D64-Q19 (core)
-What does ISO 10668 cover?
+How is a brand asset scored in an audit?
 
-Expected answer: Requirements for monetary brand valuation: objectives, bases,
-approaches, methods, data sourcing, reporting.
-File: `library/g9/brand-valuation.md`
+Expected: On fame (share of category
+buyers who name the brand) and uniqueness (share who name only this brand).
+
+File: `library/g9/distinctive-assets.md`
 
 ### D64-Q20 (expert)
-What is the standard's current status?
+Why ask category buyers and not only customers in an asset audit?
 
-Expected answer: Confirmed 2023, marked to be revised; ISO/AWI 10668 in
-development.
-File: `library/g9/brand-valuation.md`
+Expected: Existing
+customers overstate fame; ask buyers a cued question with the name hidden.
+
+File: `library/g9/distinctive-assets.md`
 
 ### D64-Q21 (selection)
-An owner asks if the brand is strong, no sale planned: valuation to the
-standard?
+A new, very small brand has no budget for a survey. Which audit?
 
-Expected answer: No: a strength scorecard; the standard is for a sale, bank or
-court.
-File: `library/g9/brand-valuation.md`
+Expected: An expert
+audit by eye, saying plainly that it gives no fame figures.
+
+File: `library/g9/distinctive-assets.md`
 
 ### D64-Q22 (core)
 What are the four actions on the strategy canvas?

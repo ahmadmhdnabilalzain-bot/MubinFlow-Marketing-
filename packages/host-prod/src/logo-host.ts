@@ -16,7 +16,8 @@ const lib = (f: string) => import(pathToFileURL(path.resolve(
   import.meta.dirname, "../../../tools/lib", f)).href);
 
 type Chat = { floor?: Record<string, { value: string }>; sector?: string;
-  confirmedAt?: string; uploads?: { name: string; ref: string;
+  confirmedAt?: string; deliverables?: { list: string[];
+    confirmedSha256?: string }; uploads?: { name: string; ref: string;
     field?: string }[] };
 
 /** The client's own answers on their thread, by the fact asked. */
@@ -50,7 +51,9 @@ export async function sheetOfIntake(h: ProdHost, client: string,
   const said = withGiven(Object.fromEntries(Object.entries(
     st.floor ?? {}).map(([k, v]) => [k, v.value])), given);
   const made = logoSheet({ floor: said.floor,
-    sector: said.sector ?? st.sector, confirmedAt: st.confirmedAt },
+    sector: said.sector ?? st.sector, confirmedAt: st.confirmedAt,
+    approved: st.deliverables?.confirmedSha256
+      ? st.deliverables.list : [] },
   languagesAsked);
   if (!made.ok) return made;
   const rivals = await Promise.all((st.uploads ?? [])

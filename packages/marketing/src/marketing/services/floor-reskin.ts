@@ -10,7 +10,6 @@ import {
   MarketingFloorVerdict, marketingFloorCompare, marketingFloorOutcome,
   marketingFloorSectorOf, type MarketingFloorScores,
 } from "@payroll/contract";
-import { marketingToldCut } from "./told-cut";
 
 export type MarketingFloorReskin = { url: string; by: "judge" | "layout";
   reason: string };
@@ -30,7 +29,7 @@ export function marketingFloorReskinAsk(ours: string, floor: string[]):
     + "words, pictures). Sharing common patterns is not a re-skin; "
     + "keeping the composition is. Add to the same JSON object a key "
     + '"reskin": {"<letter>": {"yes": true or false, "reason": "one '
-    + 'short reason"}, ...} for every one of those letters.'];
+    + 'why, in full"}, ...} for every one of those letters.'];
 }
 
 /** The floor sites ours re-skins, by the judge's answer (`sites` maps a
@@ -49,7 +48,7 @@ export function marketingFloorReskins(answer: string,
         + `candidate ${s.letter}`);
     }
     const reason = typeof x.reason === "string"
-      ? marketingToldCut(x.reason.trim(), 300) : "";
+      ? x.reason.trim() : "";
     if (x.yes && reason === "") {
       throw new Error("floor judge: a re-skin yes for candidate "
         + `${s.letter} has no reason`);
@@ -81,7 +80,7 @@ export function marketingFloorLayoutVerdict(i: { job: string;
   const reskin = hit.map((n): MarketingFloorReskin => ({ url: n.url,
     by: "layout", reason: (`layout fingerprint ${n.similarity} (threshold `
       + `${i.threshold}); same ${n.sections}`)
-      .slice(0, 300) }));
+       }));
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",

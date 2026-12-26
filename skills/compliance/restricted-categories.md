@@ -52,10 +52,7 @@ What counts as promotion, applied with the "indirectly" wording [S73]:
   that is defined by drinks [judgment].
 - Imagery of bottles, glasses of alcohol, bar shelves or toasts in a
   restaurant, hotel or event post [judgment].
-- Influencer content where a drink is shown or tagged, paid or gifted
-  [judgment]. Paid content must also disclose the commercial
-  relationship (Art. 33(7)) [S73].
-- Reposting a guest's or an influencer's story that shows alcohol on
+- Reposting a guest's story that shows alcohol on
   the client's own account [judgment].
 - Non-alcoholic spin-offs that borrow a spirit brand's name, logo or dress.
   Treat as indirect promotion until the client confirms in writing [judgment].
@@ -111,7 +108,7 @@ Edge cases:
   [judgment].
 - A tobacco shop's own sign and licence are for the licensing
   authority; do not draft a social or paid version [judgment].
-- A film or influencer scene showing smoking: the Media Council (now
+- A film scene showing smoking: the Media Council (now
   the NMA) has applied the ban to covert promotion (see section 5)
   [S80]. Do not stage smoking in client content [judgment].
 
@@ -162,7 +159,7 @@ with no number [S80]. The text that fits is Art. 33(9): promotion of
 "smoking" directly or indirectly [S73].
 
 Operating rule: no vape, pod, e-liquid or accessory content, owned or
-paid or influencer, including "we do not sell to minors" teasers. Retail
+paid, including "we do not sell to minors" teasers. Retail
 price lists on the client's own site are a person's decision, not the
 agent's [judgment].
 
@@ -202,8 +199,8 @@ Pick the treatment by what the frame or copy contains [judgment].
   count, and the agency is a named addressee [S72].
 - Shisha cafe: neutral venue, food and view only; no hours without the
   permit; no delivery-app listing for the service.
-- Vape in any form, owned, paid or influencer: no content at all [S80].
-- Influencer or partner shot with a drink: crop, reshoot or drop the
+- Vape in any form, owned or paid: no content at all [S80].
+- Partner shot with a drink: crop, reshoot or drop the
   tag; reshares by the client count as the client's.
 - Venue that sells these: publish neutral material only, asset by
   asset with the client's written approval.
@@ -212,7 +209,7 @@ Pick the treatment by what the frame or copy contains [judgment].
 
 Traps
 - A lighter or ashtray in a raffle prize bundle [S72].
-- Staging a smoking scene in film or influencer content [S80].
+- Staging a smoking scene in film content [S80].
 - Quoting a fine for an advertising breach; the tables were unread.
 
 Guidance for marketers, not legal advice. On a matter of law the system

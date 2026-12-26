@@ -3,7 +3,7 @@
 // copy with the same words is still checked.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { agentOf, assemble, checkOutput, registry }
+import { agentOf, assemble, checkOutput }
   from "./lib/model-door.mjs";
 import { JUDGE_SEAT } from "./lib/bar-judge.mjs";
 
@@ -13,7 +13,7 @@ const svc = { service: "seo-geo" };
 
 test("the judge seat resolves to the creative director's knowledge",
   () => {
-    assert.equal(JUDGE_SEAT, "judge");
+    assert.equal(JUDGE_SEAT, "creative-director");
     assert.equal(agentOf(JUDGE_SEAT), "creative-director");
     const j = assemble(JUDGE_SEAT, undefined, svc);
     const d = assemble("creative-director", undefined, svc);
@@ -22,7 +22,7 @@ test("the judge seat resolves to the creative director's knowledge",
   });
 
 test("a judge reason with 'small' passes the copy gate", async () => {
-  const k = assemble(JUDGE_SEAT, undefined, svc);
+  const k = assemble(JUDGE_SEAT, undefined, { ...svc, blind: true });
   assert.deepEqual(k.checks, []);
   assert.deepEqual(await checkOutput(k, REASON), []);
 });
@@ -36,11 +36,10 @@ test("a maker's copy with the same word is still checked", async () => {
   }
 });
 
-test("only judge seats are unchecked, and none is a checked role", () => {
-  const reg = registry();
-  assert.deepEqual(reg.uncheckedSeats, ["judge"]);
-  const checked = reg.modules.flatMap((m) => m.checkRoles ?? []);
-  for (const s of reg.uncheckedSeats) assert.ok(!checked.includes(s));
+test("only a blind call is unchecked; the director's own is not", () => {
+  const svcBlind = { ...svc, blind: true };
+  assert.deepEqual(assemble(JUDGE_SEAT, undefined, svcBlind).checks, []);
+  assert.ok(assemble(JUDGE_SEAT, undefined, svc).checks.length > 0);
 });
 
 // The judge's real path: bar-judge through the door, with a fake model
@@ -81,7 +80,7 @@ test("the judge goes through the door as its own seat", async () => {
       service: "seo-geo" }, { ensure: async () => {} });
     assert.equal(typeof r.oursWins, "boolean");
     const lines = readUsage(jobDir(jobs, "INT-judge-seat"));
-    assert.equal(lines.at(-1).role, "judge");
+    assert.equal(lines.at(-1).role, "creative-director");
     assert.notEqual(lines.at(-1).outcome, "breach");
   } finally {
     useSpawn(null);

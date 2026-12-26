@@ -5,26 +5,30 @@
 // refused, or the run's last round, takes it to the manager above both,
 // whose ruling is final and which both seats confirm. The set is not
 // written while a talk is open.
+import { marketingAsRuling } from "@payroll/contract/ruling";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import {
-  MARKETING_TALK_TURN_CHARS, type MarketingFloorDraft,
+  MARKETING_SAY_FULL, type MarketingFloorDraft,
   type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
+  marketingSaid,
   marketingTalkActed, marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
+  marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuler,
   marketingTalkWaits, type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
-import { marketingClip } from "./common";
 import { floorAllGuidelines } from "./floor-guide-check";
-import { marketingToldCut } from "./told-cut";
 import type { FloorVerdict } from "./floor-guide-prompts";
+import {
+  MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_WRITER,
+} from "./floor-guide-seats";
 
-export const FLOOR_TALK_CHECKER = "web-developer";
-export const FLOOR_TALK_WRITER = "creative-director";
+export const FLOOR_TALK_CHECKER = MARKETING_FLOOR_CHECKER;
+export const FLOOR_TALK_WRITER = MARKETING_FLOOR_WRITER;
 /** The seat above both, who rules a talk that goes up. */
 export const FLOOR_TALK_RULER = marketingTalkRuler(FLOOR_TALK_CHECKER,
   FLOOR_TALK_WRITER);
@@ -99,7 +103,8 @@ export class FloorTalks {
   answer(words: string): void {
     for (const [id, t] of this.talks) {
       if (t.state !== "open" || t.ruler !== undefined) continue;
-      this.put(id, marketingTalkAnswer(t, FLOOR_TALK_WRITER, whole(words),
+      this.put(id, marketingTalkAnswer(t, FLOOR_TALK_WRITER,
+        marketingSaid(words),
         this.now()));
     }
   }
@@ -128,7 +133,8 @@ export class FloorTalks {
         v.id.split("@")[0] === id).map((v) => v.why))].join("; ");
       if (bad.has(id) || why === "") continue;
       this.put(id, marketingTalkConfirm(this.talks.get(id)!,
-        FLOOR_TALK_CHECKER, whole(why), this.now()));
+        FLOOR_TALK_CHECKER, marketingSaid(why), this.now(
+          )));
     }
     for (const [id, v] of bad) this.refuse(v, byId.get(id), last);
   }
@@ -137,7 +143,7 @@ export class FloorTalks {
     Promise<FloorVerdict[]> {
     if (ids.length === 0) return [];
     const items = ids.map((id) => ({ id: `${id}@dropped`,
-      why: marketingClip(this.talks.get(id)!.question) }));
+      why: this.talks.get(id)!.question }));
     const prompt = `GUIDELINES:\n${JSON.stringify({ guidelines: items })}\n`
       + "\nRound 1: the writer dropped these guidelines you refused. For "
       + "each, say whether dropping it settles your point (ok true), or "
@@ -155,9 +161,10 @@ export class FloorTalks {
     if (t === undefined || t.state === "confirmed") {
       this.talks.set(id, marketingTalkOpen({ id, client: "mubinflow-floor",
         channel: "floor-guide", opener: FLOOR_TALK_CHECKER,
-        to: FLOOR_TALK_WRITER, question: whole(why) }, this.now()));
+        to: FLOOR_TALK_WRITER, question: marketingSaid(why) }, this.now()));
     } else {
-      this.put(id, marketingTalkAgain(t, FLOOR_TALK_CHECKER, whole(why),
+      this.put(id, marketingTalkAgain(t, FLOOR_TALK_CHECKER, marketingSaid(
+        why),
         this.now()));
     }
     this.found.set(id, v.found);
@@ -176,34 +183,41 @@ export class FloorTalks {
       guideline: this.stands.get(t.id) ?? "already dropped",
       found: this.found.get(t.id),
       turns: t.turns!.map((x) => ({ by: x.by, kind: x.kind,
-        text: marketingClip(x.text, 300) })) }));
-    const got = await ask("ruler", `TALKS:\n${JSON.stringify(cases)}\n\n`
+        text: x.text })) }));
+    const got = await marketingAsRuling(() => ask("ruler",
+      `TALKS:\n${JSON.stringify(cases)}\n\n`
       + "Round 1: rule each: keep (the guideline stands as written) or "
       + `drop. Answer with JSON only: ${RULINGS}`, RULINGS,
-    readRulings(ids));
+    readRulings(ids)));
     for (const r of got) {
       const keep = r.keep && this.stands.has(r.id);
       this.ruled.set(r.id, keep);
       this.put(r.id, marketingTalkRule(this.talks.get(r.id)!,
-        FLOOR_TALK_RULER, whole(r.why), this.now(), keep));
+        FLOOR_TALK_RULER, marketingSaid(r.why), this.now(),
+          keep));
     }
     await this.confirmRuled(ids, ask);
   }
 
-  /** Both sides say they have the ruling; they cannot refuse it. */
+  /** Each side confirms the ruling; a no leaves its talk open, and an
+   * open talk holds the run. */
   private async confirmRuled(ids: string[], ask: FloorTalkAsk):
     Promise<void> {
     const rulings = ids.map((id) => ({ id, kept: this.ruled.get(id),
-      ruling: marketingClip(this.talks.get(id)!.answer!) }));
+      ruling: this.talks.get(id)!.answer! }));
     for (const [seat, who] of [["checker", FLOOR_TALK_CHECKER],
       ["writer", FLOOR_TALK_WRITER]] as const) {
       const said = await ask(seat, `RULINGS:\n${JSON.stringify(rulings)}`
-        + "\n\nRound 1: the ruling is final. Confirm you have each, with "
-        + `one sentence in your words. Answer with JSON only: ${HAVE}`,
+        + "\n\nRound 1: the ruling is final. For each, confirm that you "
+        + "take it, or say false and what is wrong, in your words. "
+        + `${MARKETING_SAY_FULL} Answer with JSON only: ${HAVE}`,
       HAVE, readHave(ids));
       for (const id of ids) {
-        this.put(id, marketingTalkConfirm(this.talks.get(id)!, who,
-          whole(said.get(id)!), this.now()));
+        const { confirmed, words } = said.get(id)!;
+        const move = confirmed ? marketingTalkConfirm
+          : marketingTalkRefused;
+        this.put(id, move(this.talks.get(id)!, who,
+          marketingSaid(words, who), this.now()));
       }
     }
     // "does not stand" is acted on by the drop, a fact of the code
@@ -217,12 +231,9 @@ export class FloorTalks {
   }
 }
 
-/** A turn holds a seat's words whole, up to what a turn may hold. */
-const whole = (s: string) => marketingToldCut(s, MARKETING_TALK_TURN_CHARS);
-
 const VERDICTS = '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 const RULINGS = '{"rulings":[{"id":"...","keep":true,"why":"..."}]}';
-const HAVE = '{"have":[{"id":"...","words":"..."}]}';
+const HAVE = '{"have":[{"id":"...","confirmed":true,"words":"..."}]}';
 
 const parse = <T>(text: string, schema: z.ZodType<T>): T =>
   schema.parse(JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "null"));
@@ -250,7 +261,8 @@ const readRulings = (ids: string[]) => (text: string) => {
 };
 const readHave = (ids: string[]) => (text: string) => {
   const h = parse(text, z.object({ have: z.array(z.object({
-    id: z.string(), words: z.string().trim().min(1) })) })).have;
+    id: z.string(), confirmed: z.boolean(),
+    words: z.string().trim().min(1) })) })).have;
   covers(ids, h.map((x) => x.id));
-  return new Map(h.map((x) => [x.id, x.words]));
+  return new Map(h.map((x) => [x.id, x]));
 };

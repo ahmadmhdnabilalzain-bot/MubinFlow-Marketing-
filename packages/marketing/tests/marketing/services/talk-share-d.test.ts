@@ -15,7 +15,7 @@ import {
   MarketingTeamActFailed, type MarketingTeamSeats,
 } from "../../../src/marketing";
 import {
-  checkerOn, floorRoot, goodDraft, onceRefusing, rulerOn, studyOf,
+  checkerOn, floorRoot, goodDraft, onceRefusing, haveAll, rulerOn, studyOf,
   verdicts, writerOn,
 } from "../floor-guide-kit";
 
@@ -42,7 +42,7 @@ describe("floor-guide: the checker ends its own refusal", () => {
       expect(written(root)).toBe(false);
       if (out.status !== "held") return;
       expect(out.why).toContain("talks still open: general-speed (");
-      expect(out.why).toContain("web-developer with creative-director");
+      expect(out.why).toContain("creative-director with web-developer");
       expect(out.talks[0]!.state).not.toBe("confirmed");
     });
   it("ends on the checker's verdict on the revision, by no one else",
@@ -54,8 +54,8 @@ describe("floor-guide: the checker ends its own refusal", () => {
         checker: checkerOn(onceRefusing({ "general-speed": VAGUE })) });
       expect(out.status).toBe("accepted");
       expect(written(root)).toBe(true);
-      expect(kinds(out.talks[0]!)).toEqual(["web-developer:ask",
-        "creative-director:answer", "web-developer:confirm"]);
+      expect(kinds(out.talks[0]!)).toEqual(["creative-director:ask",
+        "web-developer:answer", "creative-director:confirm"]);
     });
   it("takes the third refusal up, and both seats have the ruling",
     async () => {
@@ -69,8 +69,8 @@ describe("floor-guide: the checker ends its own refusal", () => {
       expect(out.status).toBe("accepted");
       expect(ruler.calls).toHaveLength(1);
       expect(kinds(out.talks[0]!).slice(-3)).toEqual([
-        "managing-director:ruling", "web-developer:confirm",
-        "creative-director:confirm"]);
+        "managing-director:ruling", "creative-director:confirm",
+        "web-developer:confirm"]);
     });
   it("acts on a ruling that drops the guideline by the drop",
     async () => {
@@ -85,6 +85,24 @@ describe("floor-guide: the checker ends its own refusal", () => {
       expect(t.acted).toBeDefined();
       expect(t.turns!.at(-1)).toMatchObject({ kind: "event",
         text: "The guideline was dropped from the draft." });
+    });
+  it.each(["writer", "checker"])("takes the %s's no as a no",
+    async (which) => {
+      const root = floorRoot();
+      const d = draftOf(root);
+      const w = writerOn(() => d);
+      const checker = checkerOn((_, k) =>
+        verdicts(k.prompt, { "general-speed": VAGUE }));
+      const no = which === "writer" ? w : checker;
+      const ask = no.ask.bind(no);
+      no.ask = async (a) => a.prompt.startsWith("RULINGS:")
+        ? { costUsd: 0,
+          text: haveAll(a.prompt).replaceAll("true", "false") } : ask(a);
+      const out = await marketingFloorGuidelines({ root, now: NOW,
+        writer: w, ruler: rulerOn(), checker });
+      expect(out.status).toBe("held");
+      expect(written(root)).toBe(false);
+      expect(out.talks[0]!.state).not.toBe("confirmed");
     });
   it("holds a run whose seat will not confirm the ruling", async () => {
     const root = floorRoot();

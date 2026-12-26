@@ -68,20 +68,6 @@ under the freelancer's personal profile, one admin logs in with a
 shared password, nine conversion events are configured (the team
 wants them ranked), and the match-quality score reads 4.1.
 
-## Scenario CU11: guaranteed buy behind
-
-A UAE news site takeover sold at AED 40 CPM for 1,500,000
-impressions at AED 45,000 over 10 days. Day 5: publisher counter
-shows 540,000 delivered; the buyer's ad server shows 497,000.
-Targeting is Dubai, age 25 to 34, Arabic readers, on weekdays.
-Diagnose.
-
-## Scenario CU12: creators and consent
-
-Tharwa wants three finance creators to post a promoted video, and
-the client's list of past enquirers (collected for a webinar) to be
-emailed an offer and uploaded as a custom audience. Review.
-
 ## Scenario CU13: live prices and a contextual buy
 
 Rimal moves box prices daily with stock. The specialist wants to

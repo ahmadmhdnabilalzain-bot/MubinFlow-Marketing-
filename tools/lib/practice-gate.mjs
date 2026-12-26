@@ -5,14 +5,17 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { modelOfAgent } from './seat-model.mjs';
 
 export const PASS_MARK = 90;
 export const ROUND_SIZE = 20;
 export const ROUND_DIR = 'docs/verification/practice-clients';
 /** Transcripts and judgements: never pushed (the repository is public). */
 export const PRIVATE_DIR = 'jobs/practice-clients/private';
-/** The model the interview and its watcher run on. */
-export const INTERVIEW_MODEL = 'claude-sonnet-5-6';
+/** The models the interview runs on: its two agents' own (5dh). A change
+ * of either voids the round. */
+export const INTERVIEW_MODELS = ['client-onboarding', 'account-manager']
+  .map(modelOfAgent).join(' ');
 
 const HERE = path.resolve(fileURLToPath(import.meta.url), '../../..');
 const CONTRACT = 'packages/contract/src/marketing-intake-chat.ts';
@@ -58,7 +61,7 @@ function packsOf(root) {
   });
 }
 
-export function interviewFingerprint(root, model = INTERVIEW_MODEL) {
+export function interviewFingerprint(root, model = INTERVIEW_MODELS) {
   const named = new Set([...packsOf(root), 'skills/client-onboarding']);
   const sources = [...SOURCES, ...[...named].map((d) => [d, /./])];
   const files = [...new Set(sources.flatMap(([d, n]) =>
@@ -141,7 +144,7 @@ export function readFiled(root, folder = ROUND_DIR) {
 }
 
 /** What keeps the module from real clients, as the tree stands. */
-export function releaseProblems(root, model = INTERVIEW_MODEL) {
+export function releaseProblems(root, model = INTERVIEW_MODELS) {
   const { clients, round } = readFiled(root);
   return roundProblems(round, interviewFingerprint(root, model),
     clients.filter((c) => c.kept).map((c) => c.client.id));

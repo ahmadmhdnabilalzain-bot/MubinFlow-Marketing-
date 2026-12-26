@@ -40,8 +40,8 @@ amount of empty space and the repeat of spacing.
   (`slide-design.md`).
 - Data table: row height 40 to 48 px; align numbers on the decimal
   point in both languages (`data-charts.md`).
-- Print brochure: margins 15 to 20 mm outer, 20 to 25 mm inner when
-  bound; text at 10 to 12 pt, never under 9 pt.
+- Printed letterhead: margins 15 to 20 mm; text at 10 to 12 pt, never
+  under 9 pt.
 
 ## Density
 

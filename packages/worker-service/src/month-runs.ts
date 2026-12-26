@@ -17,8 +17,8 @@ export const MONTH_RUNS = {
   perRevision: 2, failedShare: 0.1, headroom: 1.2, step: 50,
 } as const;
 
-/** Package 2 pieces a month (org/packages.json, LEDGER 4wn). */
-export const PACKAGE_2_PIECES = 30;
+/** Package 2 pieces a month (org/packages.json, LEDGER 5dj). */
+export const PACKAGE_2_PIECES = 24;
 
 /** Runs for one piece when everything that can be asked is asked. */
 export const worstPerPiece = (m = MONTH_RUNS): number => m.make

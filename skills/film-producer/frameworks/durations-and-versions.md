@@ -56,14 +56,13 @@ second is the platform's published limit, read from `platform-specs`.
   the placement).
 - Landscape website hero loop: ask 8 to 20, seamless loop, no sound
   needed, no end card [judgment].
-- Digital out-of-home: the network loops advertisers (commonly 60 to 120
+- Digital outdoor screens: the network loops advertisers (commonly 60 to 120
   seconds across the loop); the spot is 6 to 10, one idea, text readable
   at a glance, no sound [judgment]. Slot length is the network's: ask
   the host for it, never assume it.
 - Cinema or broadcast: 15, 20, 30 and 45 are the lengths a buyer
   expects; ask 30 as the master and 15 as the cut-down [judgment].
-  A trailer or a hero film has its own rules: see
-  [plan a cinema trailer](../playbooks/plan-a-cinema-trailer.md) and
+  A hero film has its own rules: see
   [plan a hero film](../playbooks/plan-a-hero-film.md).
 
 ## The nest
@@ -97,8 +96,8 @@ cut is the commonest failure in a first plan).
 
 - Commercial pace: about 2.5 English words a second, never above it in a
   generated shot; a slow read with breath is 2. So a 15 s
-  cut holds about 26 words after 2 s for the brand sting; a 30 s cut
-  about 56; a 6 s bumper 6 to 8 [judgment].
+  cut holds about 32 words after 2 s for the brand sting; a 30 s cut
+  about 70; a 6 s bumper 6 to 8 [judgment].
 - Arabic reads a little slower, about 2 words a second; write it, time
   it, and keep to the timed take [judgment]. A
   bilingual piece is two scripts timed separately, never one script

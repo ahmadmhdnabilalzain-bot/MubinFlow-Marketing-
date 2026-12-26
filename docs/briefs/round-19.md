@@ -119,8 +119,8 @@ redoing one failed shot of a long film without touching the rest;
 a take log; the model-switch rule),
 `playbooks/ai-characters-across-shots.md` only to state the rule
 plainly, the sound file the reports name (model audio off; the
-generation prompt says no music; the bed is laid by the sound
-designer in finishing; carry the finding that named sound scored
+generation prompt says no music; the bed is laid by the film
+editor in finishing; carry the finding that named sound scored
 higher, with its source), the examples or recipes whose props
 answers copied (a line that example details are not defaults), and
 `evals/generation-specialist/rubric-hs.md`: HS3 accepts opening from

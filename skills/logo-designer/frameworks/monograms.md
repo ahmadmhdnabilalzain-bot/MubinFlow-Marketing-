@@ -64,9 +64,8 @@ first.
 - Reads at 24 px as the intended letters, with the gap between the
   letters still open.
 - Works in one colour, light on dark and dark on light.
-- Fits a circle crop with the art inside the safe zone: for an Android
-  adaptive icon, keep the art in the 66 by 66 dp centre of a 108 by 108
-  dp layer [S4].
+- Fits a circle crop with the art inside the safe zone: for a maskable web
+  icon, keep the art in the circle of radius 40% [S38200].
 - Does not read as a known sign or another brand's initials; the
   look-alike search covers it.
 
@@ -135,5 +134,5 @@ the small form widens it by 1 unit.
 - Latin plus separate Arabic initial: fits a bilingual brand where
   neither letter joins well. It is a pair, not a monogram; say so.
 - Cypher (separate initials in a row): fits letterheads and embroidery
-  of a person's name. Not an app icon.
+  of a person's name. Not a home-screen icon.
 - No monogram, a compact wordmark: fits a short name already at 80 px.

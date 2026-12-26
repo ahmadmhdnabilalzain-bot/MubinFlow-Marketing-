@@ -1,5 +1,5 @@
 // The logo journey, with business cards, email signatures and stamps
-// (LEDGER 4sy, 4rw, 4rk, 4re). Part one walks the real sign-up and
+// (LEDGER 4sy, 5di, 4rk, 4re). Part one walks the real sign-up and
 // stops at the first step the code cannot take. Part two builds what
 // the code can already make for a logo order, in both languages: the
 // business cards, the e-mail signature and the vCard.
@@ -38,12 +38,12 @@ describe.each(LANGS)("logo deliverables that exist (%s)", (lang: Lang) => {
     async () => {
       const kit = await buildBusinessKit({ identity, sheet: rawSheet });
       const paths = kit.files.map((f) => f.path);
-      expect(paths).toContain(`card/1-${lang}.html`);
       // one print card: the front in English, the back in Arabic
       expect(paths).toContain("print/card-1-front-en.pdf");
       expect(paths).toContain("print/card-1-back-ar.pdf");
       expect(paths).toContain("signature/email-signature-1.html");
-      expect(paths).toContain("vcard/1.vcf");
+      expect(paths.filter((p) => /^(card|nfc|vcard)\//.test(p)))
+        .toEqual([]);
       expect(kit.checks.every((c) => c.ok)).toBe(true);
       // the stamp is a deliverable of the package (org/logo-package.json)
       // that no builder makes yet: LOGO-09

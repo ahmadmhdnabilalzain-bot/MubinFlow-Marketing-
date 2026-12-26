@@ -27,7 +27,7 @@ points. [judgment]
 - Hue relationships carry mood, but value and saturation decide what the
   eye sees first. A frame is read in value before hue. [judgment]
 
-## Schemes a colourist uses
+## Schemes used in grading
 
 - **Analogous**: a main hue with neighbours on each side. Calm and
   cohesive. [S36] About 30 degrees either side. [judgment]

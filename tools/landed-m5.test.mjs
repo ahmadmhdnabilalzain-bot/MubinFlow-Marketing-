@@ -1,4 +1,4 @@
-// Checks that unit M5 landed (LEDGER 4gt-4gx): costing-analyst
+// Checks that unit M5 landed (LEDGER 4gt-4gx): costing
 // estimating science, vendor price mechanics and control files,
 // script, evals, router item and craft-map lines.
 import test from 'node:test';
@@ -6,9 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { simulate, rebuildSheet }
-  from '../skills/costing-analyst/scripts/cost-simulate.mjs';
+  from '../skills/costing/scripts/cost-simulate.mjs';
 
-const DIR = 'skills/costing-analyst';
+const DIR = 'skills/costing';
 const M5 = path.join(DIR, 'library/m5');
 const rd = (p) => fs.readFileSync(p, 'utf8');
 const TOPICS = ['estimate-classes', 'cost-simulation',
@@ -89,7 +89,7 @@ test('4 the script runs and its test sits beside it', () => {
 });
 
 test('5 at least 30 questions, a third expert, 6 selection', () => {
-  const dir = 'evals/costing-analyst';
+  const dir = 'evals/costing';
   let n = 0;
   let expert = 0;
   let selection = 0;
@@ -118,7 +118,7 @@ test('6 one Router item, SKILL.md within 250 lines', () => {
 });
 
 test('7 the craft map holds the topics with their files', () => {
-  const m = rd('docs/assessment/craft-map/costing-analyst.md');
+  const m = rd('docs/assessment/craft-map/costing.md');
   for (const t of TOPICS) {
     assert.ok(m.includes(`library/m5/${t}.md`), `map lacks ${t}`);
   }

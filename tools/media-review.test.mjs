@@ -12,7 +12,7 @@ import {
 test("parseArgs reads media until the next flag", () => {
   const a = parseArgs(["--role", "creative-director", "--task", "t.md",
     "--frameworks", "a.md,b.md", "--media", "x.jpg", "y.png",
-    "--out", "o.md", "--maker", "compositor"]);
+    "--out", "o.md", "--maker", "film-editor"]);
   assert.deepEqual(a.media, ["x.jpg", "y.png"]);
   assert.deepEqual(a.frameworks, ["a.md", "b.md"]);
   assert.equal(a.out, "o.md");
@@ -35,7 +35,7 @@ test("systemText joins the pack and the named frameworks", () => {
 test("parseArgs reads --kit and --business", () => {
   const a = parseArgs(["--role", "creative-director", "--task", "t.md",
     "--kit", "picture", "--business", "b.md", "--out", "o.md",
-    "--maker", "compositor"]);
+    "--maker", "film-editor"]);
   assert.equal(a.kit, "picture");
   assert.equal(a.business, "b.md");
 });
@@ -113,7 +113,7 @@ test("reviewFile ends with model, tokens and cost", () => {
 
 test("parseArgs reads --refs apart from --media", () => {
   const a = parseArgs(["--role", "r", "--task", "t", "--out", "o",
-    "--maker", "compositor", "--kit", "picture", "--media", "a.jpg",
+    "--maker", "film-editor", "--kit", "picture", "--media", "a.jpg",
     "--refs", "r1.png", "r2.png", "r3.png"]);
   assert.deepEqual(a.media, ["a.jpg"]);
   assert.deepEqual(a.refs, ["r1.png", "r2.png", "r3.png"]);

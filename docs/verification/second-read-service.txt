@@ -85,7 +85,7 @@ Second draw of 10. Faults in 5: escalation-handling, commercial-basics
   scope-change, card-library.
 So about half of mended files read whole still held an old line. The
 pool is NOT clean on S10 (calls) and S16; a further full read is needed,
-above all of account-manager, managing-director and community-manager.
+above all of account-manager, managing-director and community.
 
 JUDGEMENT CALLS FOR THE LEAD
 - Urgent safety escalation now goes by written alert, not phone (4wd,

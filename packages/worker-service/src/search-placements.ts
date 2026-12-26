@@ -259,7 +259,7 @@ const TAGS = /<(script|style|noscript)[\s\S]*?<\/\1>|<[^>]+>/gi;
 export function pageOf(url: string, html: string, at: string): PageRead {
   const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "";
   const text = html.replace(TAGS, " ").replace(/&nbsp;|&amp;/g, " ")
-    .replace(/\s+/g, " ").trim().slice(0, 6000);
+    .replace(/\s+/g, " ").trim();
   return { url, readAt: at, title: t.replace(/\s+/g, " ").trim(), text };
 }
 

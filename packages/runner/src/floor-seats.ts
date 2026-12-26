@@ -5,14 +5,17 @@
 // metered by the usage gateway under `job`. No Gemini sits here. The
 // checker may read the whole study, so its limits are wider than a
 // council seat's.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import { randomUUID } from "node:crypto";
 import { gatedCommand, withUsage } from "../../../tools/lib/usage.mjs";
 import { claudeUnits } from "../../../tools/lib/prompt-cache.mjs";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import {
-  MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
+  MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_CHECKER_MODEL,
+  MARKETING_FLOOR_WRITER, MARKETING_FLOOR_WRITER_MODEL,
   marketingFloorSeatsRefusal, marketingTestClock,
 } from "@payroll/marketing/marketing";
+import { marketingModelOf } from "@payroll/contract";
 import { marketingTalkRuler } from "@payroll/engine/marketing";
 import { marketingClaudeCouncilMember } from "./council-member";
 import { knowledgeMessage, knowledgeSystem } from "./door-session";
@@ -50,7 +53,8 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     const r = await withUsage({ actions: actionsOf(a.phase),
       job: c.job, step: c.step, role: c.role,
       service: c.service },
-      () => gatedCommand({ provider: inner.vendor, model: inner.model,
+      () => gatedCommand({ provider: inner.vendor, model: marketingModelNow(
+        inner.model),
         stepKind: a.phase === "review" ? "review" : "make",
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
           ?? c.estimateUsd }, async (k) => {
@@ -73,25 +77,26 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
 export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
   { writer: MarketingCouncilMember; checker: MarketingCouncilMember;
     ruler: MarketingCouncilMember } {
-  const seat = (id: string, agent: Agent, model: string,
-    usd: number) => marketingClaudeCouncilMember({ id,
+  const seat = (agent: Agent, model: string, usd: number,
+    id: string = agent) => marketingClaudeCouncilMember({ id,
     agent, model, root: c.root, client: "mubinflow-floor",
     clock: marketingTestClock().port, ids: () => randomUUID(),
     maxTurns: 60, maxCostUsd: usd, maxSeconds: 900 });
-  const writer = seat("claude-creative-director", "creative-director",
+  const writer = seat(MARKETING_FLOOR_WRITER,
     MARKETING_FLOOR_WRITER_MODEL, c.writerCallUsd);
-  const checker = seat("claude-web-developer", "web-developer",
+  const checker = seat(MARKETING_FLOOR_CHECKER,
     MARKETING_FLOOR_CHECKER_MODEL, c.checkerCallUsd);
-  const above = marketingTalkRuler("web-developer", "creative-director");
-  const ruler = seat(`claude-${above}`, above,
-    MARKETING_FLOOR_CHECKER_MODEL, c.checkerCallUsd);
+  const above = marketingTalkRuler(MARKETING_FLOOR_WRITER,
+    MARKETING_FLOOR_CHECKER);
+  const ruler = seat(above, marketingModelOf(above), c.checkerCallUsd,
+    `claude-${above}`);
   const bad = marketingFloorSeatsRefusal(writer, checker);
   if (bad !== null) throw new Error(`floor seats: ${bad}`);
   return { writer: marketingMeteredSeat(writer, { job,
-    step: "floor-write", role: "creative-director", service: "website",
+    step: "floor-write", role: MARKETING_FLOOR_WRITER, service: "website",
     estimateUsd: c.writerCallUsd }),
   checker: marketingMeteredSeat(checker, { job,
-    step: "floor-check", role: "web-developer", service: "website",
+    step: "floor-check", role: MARKETING_FLOOR_CHECKER, service: "website",
     estimateUsd: c.checkerCallUsd }),
   ruler: marketingMeteredSeat(ruler, { job, step: "floor-rule",
     role: above, service: "website", estimateUsd: c.checkerCallUsd }) };

@@ -1,4 +1,4 @@
-// The spam guard on the public sign-up and join forms: the field no
+// The spam guard on the public sign-up forms: the field no
 // person fills, and a count of posts for each address.
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -58,18 +58,15 @@ describe("spam guard", () => {
 describe("the forms carry the guard", () => {
   const src = (p: string) => readFileSync(
     new URL(`../src/${p}`, import.meta.url), "utf8");
-  it("calls it first in every step of sign-up and join", () => {
-    for (const p of ["app/sign-up/actions.ts", "app/join/actions.ts"]) {
-      const s = src(p);
-      const steps = s.match(
-        /export async function (sendCode|checkCode|finish|submit)/g)!;
-      expect(s.match(/guardForm\(/g)!.length).toBe(steps.length);
-    }
+  it("calls it first in every step of sign-up", () => {
+    const s = src("app/sign-up/actions.ts");
+    const steps = s.match(
+      /export async function (sendCode|checkCode|finish|submit)/g)!;
+    expect(s.match(/guardForm\(/g)!.length).toBe(steps.length);
   });
-  it("puts the trap in every form of both", () => {
+  it("puts the trap in every form of it", () => {
     for (const [p, n] of [["app/sign-up/page.tsx", 3],
-      ["app/join/[kind]/page.tsx", 2],
-      ["components/join/talent-form.tsx", 1]] as const) {
+      ] as const) {
       expect(src(p).match(/<Honeypot \/>/g)?.length, p).toBe(n);
     }
   });
@@ -86,11 +83,6 @@ describe("a program that fills the trap", () => {
       throw Object.assign(new Error("redirect"), { to: u }); } }));
     vi.doMock("../src/server/signup", () => ({ signupWorld: async () =>
       ({ flow: { start } }) }));
-    const { sendCode } = await import("../src/app/join/actions");
-    const err = await sendCode(form({ kind: "creator", email: "a@b.ae",
-      [TRAP]: "x" })).catch((e) => e);
-    expect(start).not.toHaveBeenCalled();
-    expect(err.to).toMatch(/^\/join\/creator\?step=code&proof=/);
     const up = await import("../src/app/sign-up/actions");
     const err2 = await up.sendCode(form({ email: "a@b.ae", [TRAP]: "x" }))
       .catch((e) => e);

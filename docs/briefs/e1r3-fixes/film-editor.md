@@ -7,7 +7,7 @@ scope, owner rules, landed test and report. Branch
 claude/e1r3-fix-film-editor.
 
 Scripts go in `skills/film-editor/scripts/` (new folder), each with a
-test next to it. The compositor pack and `video-editing` are out of
+test next to it. The compositing pack and `video-editing` are out of
 scope: where a fix touches them, put the method in the film-editor
 file named below and list the other file in your report.
 
@@ -67,7 +67,7 @@ with numbered steps and a worked example):
    edit time. Name any line a shortcut would drop (an end card).
 2. No attempt-by-attempt billing; a re-run of a failed check is the
    agency's, inside the cost sheet (4de, 4gg). Check and render lines
-   carry the 20 per cent allowance of `costing-analyst`
+   carry the 20 per cent allowance of `project-manager`
    (`cost-sheet-checks.md`), not a charge per extra run.
 3. Pack or tier prices: price the quantity as singles and as the
    pack; take the lower; a bigger pack than needed is not a saving.
@@ -150,5 +150,5 @@ grain over the whole merge; do not add grain to both. Router: add
   pass two fresh cases each, one an edge case.
 - Each stale line above is gone from every `.md` under the pack.
 - The landed test, line check, pack check and tool tests pass.
-- Report names the compositor and `video-editing` lines you could
+- Report names the film editor and `video-editing` lines you could
   not edit (the enlarge-then-retime order, grain on both clips).

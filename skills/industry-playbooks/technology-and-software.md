@@ -1,9 +1,5 @@
 # Technology and software
 
-> Not sold by us: email or WhatsApp campaigns, creators, influencers,
-> UGC and shoots. Where named below it is the client's own work; do
-> not offer it.
-
 Verified: 2026-12-16. Covers B2B software, AI products and platforms
 sold to UAE businesses. No fixture client sits here; Tharwa Advisory
 is the buyer in the worked case, and the vendor is an invented,
@@ -74,10 +70,9 @@ the pattern must have a reason [judgment].
 
 ## Channels that carry the load, and the ones that waste money
 
-- Carry: search on the problem and on "alternative to" terms;
-  LinkedIn to titles; email to the CRM; webinars and demos; partner
-  and reseller co-marketing; review-site profiles; documentation and
-  comparison pages an assistant can quote.
+- Carry: search on the problem and on "alternative to" terms; LinkedIn to
+  titles; review-site profiles; documentation and comparison pages an assistant
+  can quote.
 - Waste: broad awareness before the product page converts; gated
   generic white papers; paid social to every employee in a company;
   AI-feature announcements with no task and no proof.
@@ -149,24 +144,23 @@ less hosting, support and payment fees; here assumed at 70 per cent.
 - Comparison with a rival, and customer endorsements: file
   `comparative-and-endorsements.md`; own terms and promises: file
   `promises-and-own-terms.md`.
-- Cold email, calls and WhatsApp to prospects: file
-  `electronic-marketing.md`. Regulated customers (banks, health) set
-  their own rules for vendors; ask which apply.
+- The client's own cold email, calls and WhatsApp: file
+  `electronic-marketing.md`. Regulated customers (banks, health) set their own
+  rules for vendors; ask which apply.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
 ## What a monthly budget buys [judgment]
 
-Uses the invoicing case: AED 150 per qualified lead on search, AED
-250 on LinkedIn, referral and CRM email near AED 60.
+Uses the invoicing case: AED 150 per qualified lead on search, AED 250 on
+LinkedIn, referral (not ours to run) near AED 60.
 
-- Small, AED 10,000: search on 6 to 10 problem terms, a trial page,
-  CRM email. About 67 qualified leads, 3.0 paying accounts.
-- Medium, AED 25,000: search 14,000 (93 leads), LinkedIn 8,000 (32),
-  email and retargeting 3,000 (50): 175 leads, 7.9 accounts.
-- Larger, AED 60,000: add reseller co-marketing and one event; expect
-  rising cost per lead and slower payback; fund only after the trial
-  rate is known.
+- Small, AED 10,000: search on 6 to 10 problem terms, a trial page. About 67
+  qualified leads, 3.0 paying accounts.
+- Medium, AED 25,000: search 14,000 (93 leads), LinkedIn 8,000 (32), retargeting
+  3,000: 125 leads, 5.6 accounts.
+- Larger, AED 60,000: expect rising cost per lead and slower payback; fund only
+  after the trial rate is known.
 
 ## The first 90 days
 

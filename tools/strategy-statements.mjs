@@ -24,7 +24,9 @@ async function seat(dir, service, agent = 'marketing-strategist') {
     '../packages/marketing/src/marketing/index.ts');
   const { randomUUID } = await import('node:crypto');
   const inner = marketingClaudeCouncilMember({ id: agent,
-    agent, model: 'claude-sonnet-5-6', root,
+    agent, root,
+    model: JSON.parse(fs.readFileSync(path.join(root, 'org/runtime.json'),
+      'utf8')).models[agent],
     client: 'mubinflow-strategy', clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 40, maxCostUsd: 3, maxSeconds: 600,
     service,

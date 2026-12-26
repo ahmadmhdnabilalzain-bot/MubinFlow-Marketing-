@@ -64,8 +64,7 @@ async function documentEntries(r: Reads, client: string, today: string,
     planApproved: sw.record.planApproved, pauses: sw.record.pauses });
   const held = marketingConditions({ inScope: sc.record.inScope,
     planIds: [], declared: [], clientFacts: marketingClientFacts(
-      pr.ok ? (pr.record as { languages?: string[] }).languages ?? [] : [],
-      pr.ok ? (pr.record as { cameBy?: string }).cameBy : undefined) });
+      pr.ok ? (pr.record as { languages?: string[] }).languages ?? [] : []) });
   if (!lvl.ok || !held.ok) return [];
   const steps = marketingNextSteps(docs.records.map((d) =>
     haveOf(d.record)), { client, period, today,

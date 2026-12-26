@@ -62,8 +62,7 @@ Rules:
 - Used less than monthly or very specialised: partner.
 - Under 3 client requests in a year: do not build; refer.
 - Partner with a written scope, price, quality bar, a no-poach
-  and an exit; see
-  [partnerships](../../playbooks/partnerships-and-representation.md).
+  and an exit.
 - Acquisition or acqui-hire: only with the agency's lawyer and
   accountant; value, earn-out and tax are outside this file.
   A purchase that changes what the public sees under the brand, or

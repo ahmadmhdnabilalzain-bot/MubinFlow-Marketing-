@@ -106,7 +106,7 @@ The Ad Library lists the active ads of any Page, plus branded content
 with a paid-partnership label [S76]. It shows no results, spend or
 reach for commercial ads [S76]. So:
 
-1. Ask the trend analyst for a teardown (playbook `read-ad-library`),
+1. Ask the social media manager for a teardown (playbook `read-ad-library`),
    not a pile of screenshots.
 2. Treat a long-running ad, or many near-copies of one ad, as a
    possible winner to test, never as proof [judgment].
@@ -143,7 +143,7 @@ reach for commercial ads [S76]. So:
 - Competitor ads from the Ad Library: fits a category scan; not a
   proof of performance [S76].
 - A client's own past assets: these are rules, not references.
-- A moodboard that steers: fits a shoot or a design brief; limit it to
+- A moodboard that steers: fits a picture or design brief; limit it to
   one page and say what to take and what to avoid.
 
 ## More traps

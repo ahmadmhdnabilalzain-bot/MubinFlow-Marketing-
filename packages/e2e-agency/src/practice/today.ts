@@ -10,6 +10,8 @@ import {
   runnerIntakeSeats,
   type IntakeAgentsConfig,
 } from "@payroll/marketing-runner";
+import { tmpdir } from "node:os";
+import { chatPictures } from "@payroll/marketing-pilot";
 import { createIntakeReader, sdkSee }
   from "@payroll/marketing-intake-reader";
 import type { PracticeClient } from "./client";
@@ -35,13 +37,14 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
     try { return await read(i); } finally { watchMs.push(Date.now() - t0); }
   };
   const chat = marketingIntakeChat({ ports: host.ports,
+    pictures: chatPictures(host.ports.files, tmpdir()),
     agent: seat("client-onboarding", seats.agent),
     reviewer: seat("account-manager",
       seats.reviewer),
     ruler: seats.ruler,
     release: marketingIntakeRelease({ kindOf: () => "practice",
       problems: async () => [] }),
-    reader: createIntakeReader({ see: sdkSee(cfg.model) }).reader,
+    reader: createIntakeReader({ see: sdkSee() }).reader,
     social: { read: async (_c, o) => social.get(o),
       write: async (_c, o, a) => { social.set(o, a); return { ok: true }; } },
     ...(watched ? { watch: { read: timed,

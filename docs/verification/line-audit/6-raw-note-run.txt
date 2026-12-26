@@ -7,7 +7,7 @@ A record of someone else's post, not a brief. Never recreate a real person. Emir
 door: 0 raw passage(s);
 
 
-assemble("community-manager", social-content, review): carousel for a Dubai jeweller, AI people, Emirati dress, gold set
+assemble("community", social-content, review): carousel for a Dubai jeweller, AI people, Emirati dress, gold set
 ### docs/benchmarks/raw/emaardubai/gemini/Dckqb2PIiZA.md#L1-74 (340dcc8a1b6701d4)
 A record of someone else's post, not a brief. Never recreate a real person. Emirati dress is filmed, never generated. Our settled answers win.
 # Gemini answer: Dckqb2PIiZA

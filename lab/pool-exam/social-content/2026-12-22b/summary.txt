@@ -5,7 +5,7 @@ PASS soc-03 social-media-manager 100/100
 PASS soc-04 social-media-manager 100/100
 PASS soc-05 social-media-manager 100/100
 PASS soc-06 social-media-manager 90/100 (not applied: evidence)
-PASS soc-07 trend-analyst 100/100
+PASS soc-07 social-media-manager 100/100
 PASS soc-08 copywriter 100/100
 PASS soc-09 social-media-manager 90/100 (not applied: privacy)
 PASS soc-10 social-media-manager 100/100

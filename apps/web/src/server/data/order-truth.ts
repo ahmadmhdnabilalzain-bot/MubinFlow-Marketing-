@@ -3,6 +3,7 @@
 // take now and where. Every screen asks it; none works it out alone.
 import { chatRouteOf } from "../../lib/service-chats";
 import { stepsToCome } from "../../lib/order-timeline-view";
+import { owesAnswers, payMend } from "../../lib/pay-mend";
 import { isClientStep, stepOffer, type StepFacts }
   from "../../lib/step-action";
 import type { Ended } from "../../lib/ended";
@@ -44,13 +45,15 @@ export async function payNeed(seat: Seat, client: string,
   const w = await signupWorld();
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
-  if (r.code !== "brief-not-confirmed") {
-    return { code: r.code, href: null };
-  }
-  const brief = await briefOf(seat, client);
+  if (!owesAnswers(r.code)) return { code: r.code, href: null };
+  // no service named: the client chat, which asks which one (4tz)
+  const o = await w.book.order(client, order);
+  const service = o?.service ?? o?.orderedServices?.[0] ?? "";
+  const brief = service === "website" && r.code === "list-not-complete"
+    ? await briefOf(seat, client) : null;
   return { code: r.code,
-    href: brief.ok && brief.value.state === "ready" ? "/client/brief"
-      : chatOf("website") };
+    href: brief?.ok && brief.value.state === "ready" ? "/client/brief"
+      : payMend(r.code, service, order) };
 }
 
 async function adsFacts(client: string, order: string) {
