@@ -107,7 +107,7 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     o.matter ?? `${piece.channel}:${piece.intent}`);
   if (o.rewritten) {
     const at = now().toISOString();
-    const rulings = o.rewrite ? await talks.askAgain(cur.lines, at) : [];
+    const rulings = o.rewrite ? await talks.owedAgain(cur.lines, at) : [];
     if (rulings.length > 0) {
       const got = await o.rewrite!(cur, { findings: [], notes: rulings });
       if (got.words.trim()) {

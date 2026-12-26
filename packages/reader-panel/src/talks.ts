@@ -77,7 +77,7 @@ export class PanelTalks {
 
   /** The rulings to put to the writer once more: it has answered them
    * with the same lines, and was not yet asked again. */
-  async askAgain(lines: readonly string[], at: string) {
+  async owedAgain(lines: readonly string[], at: string) {
     const rulings: string[] = [];
     for (const t of await this.all()) {
       if (!unchanged(t, lines)
