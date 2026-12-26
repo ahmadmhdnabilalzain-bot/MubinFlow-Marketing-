@@ -11,7 +11,8 @@ import path from 'node:path';
 import { LATER, settle, talkProblems } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
 import { fileWork } from './ruling-case.mjs';
-import { askerCheck, bossTalk, nextTalkId } from './talk-seat.mjs';
+import { askerCheck, bossTalk, checked, nextTalkId }
+  from './talk-seat.mjs';
 import { rowGoneIn } from './held-file.mjs';
 
 export const OPENER = 'creative-director';
@@ -56,9 +57,10 @@ const orderText = (points, ruling) => `${points}\nthe manager ruled, and `
 const rulingOf = (t) => (t ? ruledText(t) || undefined : undefined);
 
 /** The maker's one go on the ruling, then the judge's word on the film. */
-function onRuling(a) {
-  return Object.assign(async (order, t) => {
-    const { record, bar, d, save } = a;
+export function onRuling(a) {
+  const { record, d, save } = a;
+  const made = Object.assign(async (order) => {
+    const { bar } = a;
     if (!record.recut.ruled) {
       const change = await work(a, orderText(linesOf(record, bar), order));
       if (!change.recut) return { nothing: true };
@@ -67,10 +69,10 @@ function onRuling(a) {
       return LATER;
     }
     if (a.fault()) return { nothing: true };
-    const ok = await askerCheck(t, (task) => d.barSay(OPENER, 'confirm',
-      task), { ruling: order, film: record.aspects }, save);
-    return ok ? { words: record.recut.ruled } : { nothing: true };
+    return { words: record.recut.ruled };
   }, { counted: true });
+  return checked(made, (t) => askerCheck(t, (task) => d.barSay(OPENER,
+    'confirm', task), { ruling: rulingOf(t), film: record.aspects }, save));
 }
 
 function spec(a, talkId) {

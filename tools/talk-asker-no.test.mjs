@@ -29,6 +29,7 @@ function world({ checks, free = false, rulings = [['Say the hour.', false]] }) {
     answerer: 'creative-director', about: 'Usable?', answer: 'Draft.',
     again: async () => 'Still.', save: () => {},
     read: async () => ({ settled: false, words: 'No hour.' }),
+    material: () => 'the draft',
     rule: async () => ruled(...rulings[r++]),
     have: async () => had('I have it.'), act };
   const run = () => settle(talks, spec);

@@ -14648,7 +14648,12 @@
     "sessions with sonnet 5.5 to apply the tasks > 2- you are ",
     "the leader, planner, reviewer and technical expert > 3- ",
     "always check for useful plugins or skills from claude ",
-    "library or > github"
+    "library or > github when needed > 4- i give business plan ",
+    "direction only, dont ask me for deep technical > matters ",
+    "as i rely on you > 5- always ping the sub sessions every 5 ",
+    "minutes to monitor their > outputs > 6- you can use up to ",
+    "20 sub sessions at a time. we want to finish > quickly > ",
+    "7- i give you full permission for access and approvals"
    ],
    "applies": [
     "process"
@@ -15303,7 +15308,9 @@
     "`docs/history/chat-owner-2026-12-06-13.md`. Each ",
     "platform's own interface stays the first route (4b). A ",
     "scheduling platform, a service that already holds the ",
-    "platforms' approvals and offers one interface to many of"
+    "platforms' approvals and offers one interface to many of ",
+    "them, becomes a second route wherever the product needs ",
+    "it:"
    ],
    "applies": [
     "copy"
@@ -15325,7 +15332,12 @@
     "`docs/history/chat-owner-2026-12-06-14.md`. Every platform ",
     "on the client's screen has a box where the client can ",
     "enter the credentials of its own developer application for ",
-    "that platform (a key, a key and secret, or"
+    "that platform (a key, a key and secret, or a token, as the ",
+    "platform issues them), instead of linking through the ",
+    "operator's application. It is a third way to reach a ",
+    "platform, beside the operator's own application and a ",
+    "scheduling platform (4l), behind the same connector ",
+    "interface."
    ],
    "applies": [
     "copy"
@@ -15349,7 +15361,9 @@
     "`docs/history/chat-owner-2026-12-06-15.md`. The agents ",
     "must be able to do on a platform what a senior specialist ",
     "does in its advertising manager: choose the type of ",
-    "campaign, set every parameter, build and choose au"
+    "campaign, set every parameter, build and choose audiences, ",
+    "placements, bids, schedules and tracking. Publishing and ",
+    "scheduling alone is not enough."
    ],
    "applies": [
     "flow",
@@ -15376,7 +15390,12 @@
     "`docs/history/chat-owner-2026-12-06-16.md`. The measure of ",
     "access is what a marketing agency asks of a client it ",
     "takes on. The packs already hold that list as a document, ",
-    "the access checklist (`skills/client-onboard"
+    "the access checklist ",
+    "(`skills/client-onboarding/templates/access-checklist.md`)",
+    ": pages and profiles, advertising accounts, analytics and ",
+    "tags, the search console, the website and its domain, the ",
+    "store and product feed, the customer list with its email, ",
+    "CRM and messaging platforms, and the brand's own files."
    ],
    "applies": [
     "copy"
@@ -15514,7 +15533,9 @@
     "`docs/history/chat-owner-2026-12-06-22.md`. The agents ",
     "judge from measurements and still frames; what needs eyes ",
     "on moving picture or ears was marked for a person. The ",
-    "owner's ruling: find a tool that watches and li"
+    "owner's ruling: find a tool that watches and listens, and ",
+    "use another maker's model for that one task where it is ",
+    "the one that can."
    ],
    "applies": [
     "picture",
@@ -15592,7 +15613,8 @@
     "professional media content creator and editor agent and ",
     "asked whether we have all of it ",
     "(`docs/history/chat-owner-2026-12-06-27.md`, with the ",
-    "document beside it). The lead reads it"
+    "document beside it). The lead reads it as the bar the ",
+    "media work must meet, and decides:"
    ],
    "applies": [
     "flow"
@@ -15799,7 +15821,8 @@
     "`docs/history/chat-owner-2026-12-06-33.md`. He gave the ",
     "client's address again (kept outside the repository), said ",
     "he had seen no generated piece, sent six public links to ",
-    "skills and tools for motion graphics, and a"
+    "skills and tools for motion graphics, and asked two ",
+    "things."
    ],
    "applies": [
     "flow",
@@ -16515,7 +16538,11 @@
     "needs): video, Higgsfield (Seedance 2.5 first, for stills ",
     "put in motion), with Google's Gemini Omni Flash 1.2 for a ",
     "client's own footage; sound, ElevenLabs (voice, music, ",
-    "effects); th"
+    "effects); the viewer that watches and hears, Gemini 4 ",
+    "Carbon; editing, DaVinci Resolve Studio, deferred by the ",
+    "owner. Alibaba's newest video model is tested blind ",
+    "against Seedance once it is released and its terms are ",
+    "read."
    ],
    "applies": [
     "process"
@@ -16537,7 +16564,8 @@
     "The public figures port gets a ScrapeCreators adapter ",
     "reached through Firecrawl (paid per call; Instagram, ",
     "TikTok, Facebook, and X, YouTube, LinkedIn); the Apify ",
-    "adapter is removed"
+    "adapter is removed when it lands. The app takes its own ",
+    "Firecrawl key by paste."
    ],
    "applies": [
     "seo"
@@ -16560,7 +16588,8 @@
     "Blender, driven by code, on a graphics-card machine rented ",
     "from RunPod per second and stopped after each edit; FFmpeg ",
     "and the studio code beside it. Resolve Studio and Adobe ",
-    "are not bough"
+    "are not bought; free Resolve stays in reserve for a type ",
+    "of film a test shows Blender cannot finish."
    ],
    "applies": [
     "3D"
@@ -17575,7 +17604,17 @@
     "its the same concept (x5) And about the logo designer, he ",
     "also need every skill related to that task, and it can ",
     "work with all file formats required and common in the ",
-    "business standard. Also we will add another agent"
+    "business standard. Also we will add another agent for ",
+    "company profile creation and media and business kits ",
+    "needed for any business. Since we already build alot ",
+    "knowledge already, adding on the top of it to add such ",
+    "services would make it easier. And so single agent works ",
+    "on his own. Everyone is part of the team but the reporting ",
+    "and approvals differ as per the service requested. For the ",
+    "website, the agent will communicate with the client for an ",
+    "access to the host so that the agent will upload and his ",
+    "website and do the full set up, the same way you build ",
+    "websites for me and host them after i give you access\""
    ],
    "applies": [
     "3D",
@@ -18245,7 +18284,9 @@
     "The point is not to note the mistakes and feed in the ",
     "correct replies; reverse engineer what led the agent to ",
     "that reply and fix that. The agent may hold the knowledge ",
-    "and not reach i"
+    "and not reach it; may lack the knowledge; or may lack the ",
+    "reasoning and be repeating memorised answers. Each is a ",
+    "different fix, so the cause of every miss must be known."
    ],
    "applies": [
     "flow"
@@ -18481,7 +18522,8 @@
     "lead prepares a full handover in the repository and a ",
     "prompt to paste, and another account runs exam 2 and its ",
     "fixes, then exam 3 and its fixes. - **Owner side**: a ",
-    "dashboard of clients"
+    "dashboard of clients, invoices and every figure an owner ",
+    "needs."
    ],
    "applies": [
     "process"
@@ -18548,7 +18590,8 @@
     "the agents are proven good enough to run the best ",
     "marketing agency in the UAE: exams 1, 2 and 3 passed with ",
     "their gaps closed. Only then come the app features of 4fs, ",
-    "4ft and 4fu and t"
+    "4ft and 4fu and the visuals; the owner calls those the ",
+    "easy part. The handover states this order."
    ],
    "applies": [
     "flow"
@@ -18570,7 +18613,7 @@
     "fixes run on the owner's other account. Once the open work ",
     "here is merged, the lead writes a handover detailed enough ",
     "that the new session asks the owner nothing already ",
-    "answered, tell"
+    "answered, tells the owner, and gives one prompt to paste."
    ],
    "applies": [
     "process"
@@ -18594,7 +18637,12 @@
     "spend. The intake asks everything the cost depends on: ",
     "platforms, sizes, the kind of content (motion graphics, a ",
     "story with generated characters, and so on). Each piece is ",
-    "then broken in"
+    "then broken into every call it needs: a 30-second reel is ",
+    "not 30 seconds x the price per second but, for example, ",
+    "four or five angles, stills for the cover, a still then ",
+    "animated. Every call is priced and summed, then x 5. ",
+    "Spending money to test before this structure is right buys ",
+    "content no one uses."
    ],
    "applies": [
     "process"
@@ -18661,7 +18709,20 @@
     "sit for the role the agent holds: what it knows and how it ",
     "uses that knowledge, without searching the web, plus ",
     "client case scenarios. No more hardening of papers. Finish ",
-    "exam 1 now"
+    "exam 1 now (the 15 that failed sit e1-r3), check whether ",
+    "they improved and why mistakes happened, fix, then exam 2 ",
+    "straight away, fix, then exam 3. No endless loop. - ",
+    "**Owner**: exam 3 is not an individual test. It proves the ",
+    "company works as a team: one whole loop, as in a real ",
+    "company, with back and forth messages, approvals and who ",
+    "is responsible for what. A request for approval is ",
+    "answered and resolved, never left to time out or be ",
+    "rejected for want of a reply. The project manager records ",
+    "everything as it happens: the money spent (for example on ",
+    "model calls), which agent generates, which model, how many ",
+    "shots. The manager checks the result is sufficient. Every ",
+    "piece of content is made to perform (to go viral), not ",
+    "made for its own sake, or no client stays past one month."
    ],
    "applies": [
     "flow"
@@ -18704,7 +18765,8 @@
     "the limit of sub-sessions (two batches if needed, for ",
     "example 16 then the rest). Then the results are analysed ",
     "together: compare the answers, why each agent replied as ",
-    "it did, what"
+    "it did, what the issue was, whether it is fine; then the ",
+    "fixes start."
    ],
    "applies": [
     "process"
@@ -18768,7 +18830,7 @@
     "company is fully automated: the senior agents, by the org ",
     "chart, answer and find a solution. There is no plain ",
     "rejection that loses a client; if something is declined, ",
-    "the reason must be c"
+    "the reason must be clear and a way forward offered."
    ],
    "applies": [
     "flow"
@@ -18790,7 +18852,18 @@
     "its own: UGC content, website design, SEO, and social ",
     "media as a package. The client clicks one and its own chat ",
     "and choices follow. There is no open conversation with the ",
-    "client: the"
+    "client: the agent asks questions with straight answers ",
+    "(any special offer this month and its price; is booking ",
+    "through Instagram or WhatsApp, so the right link goes on ",
+    "each reel; should the agency reply to comments, and if so ",
+    "which details it may confirm, such as the location). - ",
+    "**Owner**: the agency also handles the posting settings ",
+    "and the campaigns: the client connects Meta and the other ",
+    "social accounts. The agency directs people to the client's ",
+    "WhatsApp or booking link but never answers those ",
+    "conversations. It replies to comments only if the client ",
+    "says yes, within the details the client confirmed; a ",
+    "general comment (\"great video\") needs no reply."
    ],
    "applies": [
     "seo",
@@ -18813,7 +18886,10 @@
     "proposed: UGC content, website design, SEO, logo and brand ",
     "identity and the business kit each on their own; social ",
     "media as a package with the ads inside it. - **Owner**: ",
-    "clinics, finance,"
+    "clinics, finance, food and education stay. Where one ",
+    "sector document the client attaches at intake (an ",
+    "advertising approval, a permit, a regulator licence) ",
+    "settles the matter, the agency asks for it and carries on."
    ],
    "applies": [
     "logo",
@@ -18837,7 +18913,13 @@
     "makes and schedules the pieces; see 4uk, 4ul, 4un. - ",
     "**Owner**: campaigns: the client connects Instagram and ",
     "Meta (and other platforms) through the platforms' ",
-    "official, most complete"
+    "official, most complete APIs. The agency checks and sets ",
+    "up the profile and its settings, then runs the campaigns: ",
+    "it asks whether the client has something in mind, else ",
+    "chooses which post or reel to boost, the campaign's aim ",
+    "and where people are sent. - **Owner**: the point is a ",
+    "visible change in engagement. The dashboard shows the ",
+    "client's insights before the agency started and after."
    ],
    "applies": [
     "process"
@@ -18859,7 +18941,7 @@
     "\"Connect\" button. It sends the client to the platform ",
     "(Meta or another), the client presses yes, and that is ",
     "all. The client is never asked to go into Meta, add the ",
-    "agency as a partn"
+    "agency as a partner or change settings."
    ],
    "applies": [
     "process"
@@ -18904,7 +18986,7 @@
     "of the app and waits until then. The agency builds it on ",
     "Zernio, and in parallel starts Meta's approval for its own ",
     "app, so there is an alternative if Zernio does not work ",
-    "out (`docs/"
+    "out (`docs/plan/app-connect.md`)."
    ],
    "applies": [
     "process"
@@ -18973,7 +19055,14 @@
     "client's own money; the agency takes none of it. This ",
     "closes the open question of 4gl: ad spend stays on the ",
     "client's own ad account and card. - **Owner**: running the ",
-    "campaigns is"
+    "campaigns is expert work, not an API call: the objective, ",
+    "the audience, the location targeting, the placements and ",
+    "devices, the link, the parameters. Dubai and the UAE are a ",
+    "big market for it, and a non-marketer's simple settings ",
+    "(an age band, both genders, a radius) do not give the ",
+    "results an agency gets. The agent who sets up and runs the ",
+    "campaigns must master Meta's settings to get the most from ",
+    "every budget."
    ],
    "applies": [
     "flow"
@@ -18996,7 +19085,10 @@
     "skill (for example, asking an agent to render a clip in ",
     "Blender). Expertise must be in the knowledge packs, the ",
     "code and the reasoning, accessible to the agent. A test ",
-    "does not justify d"
+    "does not justify development: first the pack must be ",
+    "right. A senior who claims to know a tool is asked ",
+    "technical questions about it; one who cannot answer needs ",
+    "no practical."
    ],
    "applies": [
     "3D",
@@ -19044,7 +19136,12 @@
     "imagined cities with towers, rendered at the level of the ",
     "newest open-world games, all in Blender. Many GitHub ",
     "repositories can be used, either commercially or studied ",
-    "to reach that ou"
+    "to reach that output. There is no excuse. - **Owner, ",
+    "after**: cities were one example, not the only gap. Car ",
+    "films, shooter-style action and much more are made in ",
+    "Blender; with FFmpeg beside it the agents must do all of ",
+    "it professionally. If a creator posts a different such ",
+    "video every day, the agents can. How is the lead's call."
    ],
    "applies": [
     "3D",
@@ -19069,7 +19166,12 @@
     "must be the best website designer there is: 3D sites (a ",
     "restaurant menu that rotates and reveals each dish, a ",
     "configurable virtual workshop for bikes and cars, the tech ",
-    "sites now trendi"
+    "sites now trending), not templates or plain static pages. ",
+    "UAE visitors have fast 5G and fibre and strong phones, ",
+    "laptops and browsers (Chrome, Edge), so rich sites are ",
+    "fine. The agency's own site is the first impression: if it ",
+    "is ordinary, no client will trust the agency to build ",
+    "theirs."
    ],
    "applies": [
     "3D",
@@ -19093,7 +19195,11 @@
     "session do not reach the repository and give the agents ",
     "nothing. The agents must know what to build from their own ",
     "packs: the whole range of motion (there are 50 or 60 kinds ",
-    "and more, Remo"
+    "and more, Remotion, HyperFrames and the rest), smoothness, ",
+    "design, interface and experience, spacing, fonts (free for ",
+    "commercial use, and where each is used), widths and ",
+    "dimensions, how it looks on a phone, every aspect. The ",
+    "owner will not name them one by one."
    ],
    "applies": [
     "flow"
@@ -19115,7 +19221,9 @@
     "be; it is an idea, not a standard for every video. A ",
     "cinematic film for a product launch wants a different ",
     "effect. It always depends on the scenario. Reasoning, ",
-    "logic and the wise c"
+    "logic and the wise choice of what suits what matter most ",
+    "in this company: nothing in marketing is 1 + 1 = 2; what ",
+    "is good for one task may be bad for another."
    ],
    "applies": [
     "flow"
@@ -19137,7 +19245,11 @@
     "agreed: build the gaps found, keep finding the gaps that ",
     "improve the work, and proceed with the exam too. The aim ",
     "is perfection, not something merely operational; the owner ",
-    "will not keep"
+    "will not keep naming items. From 04:00 UAE time, the lead ",
+    "updates `HANDOVER.md` in the repository every 30 minutes ",
+    "with what was done and what remains, so the work survives ",
+    "a disconnection. Sub-sessions run Haiku or Sonnet as the ",
+    "task needs, never more than 20 at once."
    ],
    "applies": [
     "process"
@@ -19203,7 +19315,7 @@
     "advertisement about a specific property needs its ",
     "advertising permit (in Dubai, from Trakheesi, with its ",
     "permit number and QR code), so the agents must know the ",
-    "process and ask the client fo"
+    "process and ask the client for the right documents."
    ],
    "applies": [
     "flow"
@@ -19225,7 +19337,9 @@
     "is open. Finish all of exam 3, fix every issue, then give ",
     "one final confirmation that we are good to go. After that, ",
     "in order: the design of the app; the web developer's first ",
-    "test,"
+    "test, on the agency's own website; then the owner shares ",
+    "material and tests the product as a normal customer with ",
+    "his own apps, which is the real test."
    ],
    "applies": [
     "process"
@@ -19307,7 +19421,12 @@
     "one static post, one carousel, one motion-graphics reel, ",
     "one cinematic reel. Package 2: one static post, one ",
     "carousel, two motion-graphics reels, two cinematic reels. ",
-    "Cost always on"
+    "Cost always on the dearest model of each kind: Seedance ",
+    "2.5 for footage, priced at USD 1 a second until the agency ",
+    "has its own ByteDance access; the dearer of GPT Image 2.6 ",
+    "and Nano Banana 3 for pictures; the top music option. The ",
+    "cheaper Alibaba footage model is not used for costing, its ",
+    "physics not yet trusted."
    ],
    "applies": [
     "picture"
@@ -19349,7 +19468,19 @@
     "save the whole study where every agent can read it, so no ",
     "one searches again for each client. Dubai is the bar for ",
     "every sector and every emirate, because its standard is ",
-    "the highest."
+    "the highest. The exception is a sector where the emirate ",
+    "changes the work, such as legal offices (a different court ",
+    "in each emirate): there, the top five in each emirate. The ",
+    "study is reasoning, not a sum: who leads, why they win, ",
+    "their engagement, their content and hooks, and how our ",
+    "client does better. - **Owner**: nothing in a piece is ",
+    "random. Script, picture, caption and hashtags each have a ",
+    "reason; every piece has a hook and aims to spread. - ",
+    "**Owner**: a scenario case study to understand the logic: ",
+    "one client taken to the quote, every agent's words shown, ",
+    "nothing generated. - Open (owner): where the study is ",
+    "kept; it names real businesses and this repository is ",
+    "public."
    ],
    "applies": [
     "picture",
@@ -19416,7 +19547,13 @@
     "packages: - Search and AI-answer visibility (4hm): 1,500 a ",
     "month. - Scheduling: 800 a month. - **Owner**: one-off ",
     "prices, AED: logo and full identity (4hm) 1,500; website ",
-    "2,000, built pr"
+    "2,000, built properly: every page written well, terms and ",
+    "privacy pages, the rounds with the client, settings, ",
+    "security and protected logins. Hosting is the client's ",
+    "choice; when the agency hosts, on Cloudflare, it adds AED ",
+    "500. - **Owner**: no WhatsApp marketing for now. Meta's ",
+    "message fees are the client's own. WhatsApp auto-replies ",
+    "may come later as a feature."
    ],
    "applies": [
     "logo"
@@ -19481,7 +19618,8 @@
     "many systems and risks the client's domain being blocked. ",
     "Paid ads management at AED 3,000 a month includes daily ",
     "comment and DM replies (4hq). - **Owner**: replies are ",
-    "automated: the"
+    "automated: the moment someone comments or sends a message, ",
+    "the agent is pinged and answers."
    ],
    "applies": [
     "flow"
@@ -19566,7 +19704,8 @@
     "and the agent asks before drafting: one face or two, a QR ",
     "code or not, the language, and the size. The agent states ",
     "the standard size and the client approves it or gives ",
-    "their own. -"
+    "their own. - **Owner**: the stamp is delivered in two ",
+    "versions, blue and black."
    ],
    "applies": [
     "card",
@@ -19629,7 +19768,12 @@
     "10. The client may still edit the template themselves ",
     "(4hy). - **Owner**: competitor data is needed; go ahead ",
     "with the official Meta route for Instagram and Facebook ",
-    "(business account,"
+    "(business account, page, developer app) and find the ",
+    "official way, and a tool, for TikTok. - **Owner**: no paid ",
+    "footage test (the USD 120 test is off); the owner will say ",
+    "later how video footage is tested. - **Owner**: there is ",
+    "no native Gulf Arabic reviewer. The lead finds a tool or ",
+    "method to verify Gulf Arabic without one."
    ],
    "applies": [
     "arabic",
@@ -19653,7 +19797,8 @@
     "agency's own web-developer agent designs it, run through ",
     "this session rather than the product's API, so the owner ",
     "can see how it analyses and decides. The lead passes only ",
-    "the product's"
+    "the product's requirements. - **Owner**: the website is a ",
+    "separate project, not built on top of the marketing app."
    ],
    "applies": [
     "flow"
@@ -19694,7 +19839,8 @@
     "designer, not an app or backend developer; the lead builds ",
     "the backend later. What matters now is the visuals: how ",
     "the website looks and how the app looks. The agent also ",
-    "upgrades the owner'"
+    "upgrades the owner's own website (mubinflow.ae), not the ",
+    "HR app."
    ],
    "applies": [
     "process"
@@ -19801,7 +19947,7 @@
     "description under it. Pressing Marketing takes the visitor ",
     "straight into the Marketing product: its services and the ",
     "sign-up. Pressing any other product, live or coming soon, ",
-    "takes the v"
+    "takes the visitor to the contact page to book a demo."
    ],
    "applies": [
     "process"
@@ -19844,7 +19990,7 @@
     "it could not be sold for AED 50. The owner expects real 3D ",
     "(Three.js), advanced animation and modern tools, a site ",
     "that looks expensive. There is no human review team: never ",
-    "claim o"
+    "claim one."
    ],
    "applies": [
     "3D"
@@ -19926,7 +20072,8 @@
     "\"mubinflow\" and must cover all its products: MubinFlow - ",
     "Marketing; MubinFlow - Insurance Brokers (book a demo); ",
     "and, coming soon, MubinFlow - Projects Management, Legal, ",
-    "F & B, Event Manageme"
+    "F & B, Event Management, Facilities Management and ",
+    "Factories."
    ],
    "applies": [
     "process"
@@ -20053,7 +20200,8 @@
     "generic three-column feature grids, cookie-cutter heroes, ",
     "alternating rows, boxed-in container monotony; default ",
     "library looks, cliché AI palettes, generic stock visuals, ",
-    "flat surfaces;"
+    "flat surfaces; static scroll, basic hover fades, abrupt ",
+    "jumps, layout-thrashing animation."
    ],
    "applies": [
     "process"
@@ -20115,7 +20263,7 @@
     "12-item list, the placeholder-art ban, the hero rules, the ",
     "earlier anti-slop lists) must be rules the web agent ",
     "itself follows, not only the training units. The owner is ",
-    "not sure the ag"
+    "not sure the agent follows them."
    ],
    "applies": [
     "flow"
@@ -20137,7 +20285,12 @@
     "mock browser windows, pill buttons and flat SaaS widgets. ",
     "Wanted: a spatial, Awwwards-calibre WebGL experience. ",
     "Three, React Three Fiber and drei; a full-screen ",
-    "interactive canvas as"
+    "interactive canvas as the centrepiece; a sculptural hero ",
+    "object with GLSL distortion, environment light, specular ",
+    "reflections and mouse-tilt physics; Lenis scroll driving ",
+    "the camera through Z depth; massive editorial type, ",
+    "clamp(3rem, 8vw, 9rem), with mix-blend-mode and magnetic ",
+    "cursor over the canvas. Show the live hero first."
    ],
    "applies": [
     "3D"
@@ -20241,7 +20394,10 @@
     "motion techniques, colour (60-30-10, no pure black or ",
     "white, tinted neutrals, WCAG contrast, three text tones, ",
     "semantic colours, oklch), spacing (4/8 grid, proximity, ",
-    "clamp, 65ch measure"
+    "clamp, 65ch measure, 30-40 per cent negative space), ",
+    "editorial type scale, cursors and audio, preloaders and ",
+    "pacing, performance and mobile, and a five-part avoid ",
+    "list."
    ],
    "applies": [
     "3D",
@@ -20266,7 +20422,13 @@
     "copy written like an editorial director (2-4 word ",
     "headlines, concrete subtext, bespoke microcopy, never ",
     "\"Learn more\" or \"Click here\"); light and glass (top edges ",
-    "catch light, bottom edg"
+    "catch light, bottom edges fall to shadow, layered blur ",
+    "with an inner highlight); wayfinding (a clean floating ",
+    "header of 3-4 links and one action, scroll progress or ",
+    "chapter index on long pages, a full-screen choreographed ",
+    "menu); media direction (one grade and mood across every ",
+    "image, loop and model; seamless muted looping video where ",
+    "real-time 3D is too heavy)."
    ],
    "applies": [
     "3D",
@@ -21262,7 +21424,23 @@
     "up, picks the service, and the intake chat starts; the ",
     "agent asks until it has the required information; (2) ",
     "during that chat the agent opens the client's current ",
-    "website, if there is"
+    "website, if there is one, and builds its questions from ",
+    "what is there: keep or replace the text, who drafts the ",
+    "legal pages; with nothing special, the standard legal ",
+    "pages and terms under UAE rules are included; (3) the ",
+    "chat's collected information goes to a council of agents, ",
+    "each on a different model, which brainstorms: the sector, ",
+    "what makes the site attractive, what extra value we can ",
+    "give; (4) the council drafts the five concepts together, ",
+    "quickly: about 1 to 2 minutes, 5 at most; (5) the ",
+    "generation specialist turns each concept into prompts; the ",
+    "pictures are made and shown to the client, who picks one; ",
+    "(6) the client is asked: static, 3D or animated; we do ",
+    "that; (7) banners, buttons and like details: the agency ",
+    "leads, to suit the theme; (8) then the website is built. - ",
+    "**Owner, test case (our own site)**: the same, except ",
+    "sign-up, the intake chat with the owner, and payment are ",
+    "skipped. The lead's written brief stands in for the chat."
    ],
    "applies": [
     "3D",
@@ -21308,7 +21486,11 @@
     "selects one picture; the client chooses static, 3D or ",
     "animated; the client pays; only then is the website built. ",
     "During the build we ask where the site is hosted ",
-    "(Cloudflare, a UAE re"
+    "(Cloudflare, a UAE registrar, GoDaddy or other) and find a ",
+    "way to connect and host it there. The client asks for ",
+    "minor adjustments in the chat; the agent fixes them. When ",
+    "the final version is agreed we deploy it live: we do not ",
+    "only hand over files."
    ],
    "applies": [
     "3D",
@@ -21502,7 +21684,15 @@
     "inquiry, intake chat, then a split: has a website or not. ",
     "With a website, every step after it, to payment, final ",
     "delivery and the domain connected. Without one, a second ",
-    "split: has a log"
+    "split: has a logo or not. No logo: we send the client to ",
+    "the logo service (a link) first; with a logo the chat ",
+    "carries on, then the council and the rest, to payment and ",
+    "delivery. Every step is labelled with the agent doing it; ",
+    "every loop is drawn, and every approval shows who it goes ",
+    "to. It is not a picture: it is the code. - **Owner, ",
+    "later**: a client with a website already has a logo; do ",
+    "not read the owner's words literally where logic fills the ",
+    "gap."
    ],
    "applies": [
     "picture",
@@ -21565,7 +21755,8 @@
     "every agent of a client shares (90-95% cheaper reads on ",
     "Claude and Gemini); run deliverables that need no live ",
     "answer (monthly SEO audits, keyword clustering, content ",
-    "calendars) thr"
+    "calendars) through the batch endpoints (about half the ",
+    "price)."
    ],
    "applies": [
     "seo",
@@ -21600,7 +21791,14 @@
     "client. They say which service they use (GoDaddy, ",
     "Cloudflare or any other); we send a link in the chat; they ",
     "press it and grant us access (for a time, such as 24 ",
-    "hours, or open-ended); the"
+    "hours, or open-ended); the agent then does the domain, ",
+    "hosting and link settings itself, checks all is right, and ",
+    "the job is done. - **Owner, later**: providers will not ",
+    "accept our template until the product is live. - **Owner, ",
+    "later**: until providers approve us, the client gets a ",
+    "set-up guide document with pictures. - **Owner, later**: ",
+    "no general guide: each provider has its own (Cloudflare, ",
+    "GoDaddy, Etisalat by e&, du, Tasjeel and the like)."
    ],
    "applies": [
     "picture",
@@ -21718,7 +21916,11 @@
     "every sector. Lead's call: workers w-floor-c and w-floor-d ",
     "find three sites per missing sector at the level of the ",
     "owner's set, studied the same way, kept under ",
-    "floor/added/. Each a"
+    "floor/added/. Each added site must pass the floor gate ",
+    "against the owner's set (at least their median) or is ",
+    "dropped. Added sites only raise the bar and never replace ",
+    "the owner's 47. Until a sector has its own, the whole ",
+    "owner set is its floor."
    ],
    "applies": [
     "flow"
@@ -22287,7 +22489,13 @@
     "blueprint for beating it, filed as ",
     "`docs/history/chat-owner-horizonx-blueprint.md`. The ",
     "lead's reading: it is direction under 4ng and 4nh, not a ",
-    "spec to copy. Its scorecard (section 12: thi"
+    "spec to copy. Its scorecard (section 12: thirteen ",
+    "capability rows and twelve 0-5 project scores) and its ",
+    "hard gates (broken build, broken route, dead primary ",
+    "action, severe accessibility fault, exposed secret, ",
+    "unverified integration) join the rivals judgement in code, ",
+    "and a test fails on a row we do not hold or a gate not ",
+    "wired."
    ],
    "applies": [
     "copy"
@@ -23251,7 +23459,10 @@
     "that gives the most control and functions over it. Per ",
     "model the richest provider is chosen by reading the real ",
     "input schemas (fal.ai, Higgsfield, the maker's own API), ",
-    "every function"
+    "every function it offers is wired as a typed operation ",
+    "(edit, extend, references, frames, layers, segment, SVG, ",
+    "upsample), and the choice is recorded in ",
+    "`org/gen-models.json`. Unit w-gen-models."
    ],
    "applies": [
     "seo"
@@ -23296,7 +23507,8 @@
     "Gemini describes reference videos on demand, only when a ",
     "client order arrives and only for the references of that ",
     "order's exact sector, once each (notes are kept by ",
-    "sha256). A run over"
+    "sha256). A run over the whole references clone is refused ",
+    "by the tool. Unit w-motion-notes."
    ],
    "applies": [
     "flow"
@@ -23340,7 +23552,8 @@
     "business sector at the start of the conversation, before ",
     "anything else is gathered. The order carries that sector ",
     "(one of the 22) as a required field; no order moves on ",
-    "without it, an"
+    "without it, and every later step reads it from the order ",
+    "rather than guessing it from the brief. Unit w-ref-sector."
    ],
    "applies": [
     "flow"
@@ -23364,7 +23577,10 @@
     "a list of the sectors we cover. It asks an open question ",
     "and records the client's own words. If they match one of ",
     "our sectors, the order takes that sector; if not, we ",
-    "improvise: a n"
+    "improvise: a new sector is added to the list for that ",
+    "order (its guidelines and references are gathered then), ",
+    "and the order is never refused for being outside our list. ",
+    "The sector list is open, not fixed at 22."
    ],
    "applies": [
     "flow",
@@ -23388,7 +23604,14 @@
     "questions in stages. Website: business and conversion ",
     "goal; brand vibe and taste (two or three sites they love ",
     "become the order's client benchmarks); scope and tools to ",
-    "connect; technic"
+    "connect; technical and launch logistics; local details ",
+    "(trade licence, TRN, sector permit numbers shown as given, ",
+    "never a compliance claim). Guardrails: three style ",
+    "directions when they name no sites; an assets-missing flag ",
+    "that leads to placeholder copy and Nano Banana 3 pictures; ",
+    "and a deliverable list the client must answer \"Confirmed\" ",
+    "before building starts. Every other service follows the ",
+    "same pattern. Unit w-intake-stages."
    ],
    "applies": [
     "picture",
@@ -23414,7 +23637,10 @@
     "agents think about motion, never templates. A maker never ",
     "copies a reference's timeline, captions or wording into a ",
     "client's piece; each client is treated on its own. A check ",
-    "refuses"
+    "refuses a video spec, script or prompt that repeats a ",
+    "reference note's wording beyond a small overlap. Units ",
+    "w-motion-notes (the check), w-ui-motion and w-gen-models ",
+    "(wired where specs are accepted)."
    ],
    "applies": [
     "flow",
@@ -23439,7 +23665,10 @@
     "order chat as the client, from the owner's known decisions ",
     "(eight products: Marketing and Insurance Brokers live, six ",
     "coming soon; logo and palette fixed). It is not a normal ",
-    "upgrade:"
+    "upgrade: the current site does not cover all the products, ",
+    "so the survey and brief treat it as a rework of scope, not ",
+    "a refresh. Nothing on this order starts until the owner ",
+    "says \"proceed\"."
    ],
    "applies": [
     "process"
@@ -23463,7 +23692,7 @@
     "reports the real spend at every gate. The site has no ",
     "walkthrough films; screenshots of the products' apps are ",
     "allowed. Its motion and pictures come from the design ",
-    "itself, real app"
+    "itself, real app screenshots and Nano Banana 3."
    ],
    "applies": [
     "process"
@@ -23487,7 +23716,8 @@
     "While the hold stands, a judge run passes only when its ",
     "job's order is in `allow` of `org/judging-hold.json`, ",
     "entered for the owner; every other order and a run naming ",
-    "none is refused. S"
+    "none is refused. Shipped with `allow` empty; the lead adds ",
+    "the order when the owner lifts it."
    ],
    "applies": [
     "flow"
@@ -23575,7 +23805,7 @@
     "(4ei) and the app is live, the Marketing card's \"Start\" ",
     "opens Contact with Marketing preselected; no Marketing app ",
     "screenshots on the site meanwhile. Insurance Brokers ",
-    "screens come fro"
+    "screens come from its live demo (fictional data)."
    ],
    "applies": [
     "process"
@@ -24006,7 +24236,10 @@
     "with the solutions that I'm going to finish ... a client ",
     "... doing another tech company ... will be expecting ",
     "something like really advanced, text-wise, visuals-wise, ",
-    "everything ... I really need you to figure out wh"
+    "everything ... I really need you to figure out why is this ",
+    "happening ... if I open a new session that doesn't know ",
+    "anything about my repo ... it will come with better ",
+    "options than this. So what's going on here?\""
    ],
    "applies": [
     "copy"
@@ -25120,7 +25353,14 @@
     "business-kit company profile) that broke 4sd-4sh and asked ",
     "why. Cause found by the lead: the rules reached the ",
     "workers as briefs before they reached the code; the rules ",
-    "module, the code chec"
+    "module, the code checker and the door binding for 4se-4sh ",
+    "were not yet merged, so nothing stopped a breach, and the ",
+    "lead's own review did not catch them first. Rule: no ",
+    "screen, page, document or picture is shown to the owner or ",
+    "a client until the code checker passes on it, the agent ",
+    "door shows it carried every bound rule, and the lead has ",
+    "reviewed it against the full list; work made before a rule ",
+    "was added is re-checked against it."
    ],
    "applies": [
     "picture",
@@ -25775,7 +26015,17 @@
     "would be for content generated ... per week ... package 2 ",
     "... daily content ... the breakdown will be always 1 ",
     "static post, 1 carousel, and 2 reels ... if we're posting ",
-    "... a reel, we will also make it a story ... when it"
+    "... a reel, we will also make it a story ... when it's 7 ",
+    "times a week, then it will be 2 static posts, 2 carousels, ",
+    "and 3 reels ... the price doesn't show, so he picks a ",
+    "package ... he will press submit ... the agent ... will ",
+    "browse into the social media pages ... rotating words ... ",
+    "the agent has to collect all the information that might be ",
+    "needed ... motion graphics only, or ... realism ... or ",
+    "mixed ... then the agent will give him the prices ... ",
+    "package 1 ... 5,000 dirhams, and package 2 would be 8,000 ",
+    "dirhams ... he pays on spot on the same page ... connect ",
+    "Instagram ... approve, then we have the full access.\""
    ],
    "applies": [
     "logo",
@@ -25805,7 +26055,15 @@
     "conversation ... it's not a code chat, it's LLM ... as if ",
     "he is actually talking to a real person in a marketing ",
     "agency ... he's not reading text. He's checking visually ",
-    "as if someone is browsing the Instagram page ..."
+    "as if someone is browsing the Instagram page ... Every ",
+    "content, so even if it was a post, we will share it as a ",
+    "story as well ... maybe this client is a bit religious, he ",
+    "doesn't want music ... maybe he doesn't want music with ",
+    "words, maybe he wants very chilled music ... ask also ",
+    "about the voiceovers ... male or female? And if they want ",
+    "it in Arabic ... which dialect ... Is it Emirati? Is it ",
+    "Egyptian? ... All the questions that we might need, the ",
+    "agent should be ready to ask them.\""
    ],
    "applies": [
     "arabic",
@@ -25840,7 +26098,16 @@
     "the AI agent is ready for whatever ... if Google API will ",
     "read the profile better than our model, like Sonnet, for ",
     "example, then use Google, because you will have to open ",
-    "the reels as well ... the agent has to che"
+    "the reels as well ... the agent has to check ... what ",
+    "content did he make, and you generate a report out of ",
+    "that, the same way when we do a reference study ... to ",
+    "make sure that what we are making is much better than what ",
+    "he did, and much better than all the competitors ... about ",
+    "the part where logged in ... you have to find a solution. ",
+    "I don't know why we need scrape creators if we can build ",
+    "something that can actually check ... If no, then we have ",
+    "to maybe do the scrape creator thing ... make sure that ",
+    "we're not keeping junk in the ledger.\""
    ],
    "applies": [
     "arabic",
@@ -26106,7 +26373,7 @@
     "when a model like the reviewer is using Opus and who ",
     "designed the element itself or created the content is ",
     "using Sonnet, then at that point we actually benefit from ",
-    "th"
+    "the higher end model\""
    ],
    "applies": [
     "flow"
@@ -26385,7 +26652,14 @@
     "address (kept on the host only, never here). Licence: DET ",
     "Dubai Trader Licence 1633275, trade name QuotesDone ",
     "Technologies / كوتس دن للتكنولوجيا, expires 2027-06-24. ",
-    "The document holds per"
+    "The document holds personal data, so it stays in ",
+    "git-ignored lab/private/owner, never in the public repo; ",
+    "the repo keeps the facts invoices need. The invoice ",
+    "contact is that e-mail, set as MARKETING_INVOICE_CONTACT ",
+    "on the host, not in pushed files. Flagged to the owner, ",
+    "not decided: the licensed activities are software design ",
+    "and portal, not advertising or marketing; renew before ",
+    "2027-06-24."
    ],
    "applies": [
     "process"
@@ -26654,7 +26928,15 @@
     "tonight once all builds are merged and every test passes: ",
     "\"No cap\". Rule: the hold lifts for every judged live run ",
     "once the lead has seen all builds merged and the checks ",
-    "green; no spend"
+    "green; no spend cap is set, and the lead reports the spend ",
+    "at each check. The same question put to the owner ",
+    "(AskUserQuestion, 2026-12-20 21:0xZ) also asked the cap ",
+    "for the two Fable sessions; answer: \"No cap\". Scopes ",
+    "already lifted with a cap (door-ab 4vh, arabic-gate 4vr, ",
+    "pool-exam 4va) keep their lift and lose the cap from now ",
+    "on: their briefs' USD limits are working limits the lead ",
+    "may raise, not owner caps. Each worker records its spend; ",
+    "the lead reports it."
    ],
    "applies": [
     "arabic",
@@ -26686,7 +26968,12 @@
     "the biggest content creation agencies can do and we can't ",
     "... AI, motion graphics, cinematic videos with AI ",
     "characters, animated movies ... the code builds is always ",
-    "first. So you make a list and a map of the gaps and"
+    "first. So you make a list and a map of the gaps and their ",
+    "strengths ... reverse engineer what they do, how they do ",
+    "it, what tools they have ... then you start building those ",
+    "and test them. And then only once you're done and ",
+    "everything is merged and green, that's when you actually ",
+    "start doing judgment.\""
    ],
    "applies": [
     "3D"
@@ -27747,7 +28034,8 @@
     "from USD 55 to USD 70 (hard stop) for the council remake ",
     "under 4xs-4xu; a council draft that breaks a shape limit ",
     "or the ambition door gets one coded repair pass before it ",
-    "counts as a"
+    "counts as a failure; no gate is loosened. Client words in ",
+    "jobs/ stay verbatim."
    ],
    "applies": [
     "process"
@@ -28051,7 +28339,10 @@
     "will be the biggest legal firms in the world ... the big ",
     "guys will always do the right thing ... they are ",
     "international, we're in UAE, that doesn't make a ",
-    "difference i"
+    "difference in terms of the layout, the menus, their ",
+    "website setup, their standards. And maybe some of those ",
+    "rivals, they have a trash website and it's very basic. And ",
+    "we ignore that as a rival.\""
    ],
    "applies": [
     "process"
@@ -28107,7 +28398,8 @@
     "(Amendments 11 and 12 with the rivals of 4yj and 4yk): ",
     "\"appoved\". This is the client's typed sign-off of client ",
     "brief v9 for order mubinflow-ae-site, to be recorded ",
-    "through the flow's"
+    "through the flow's typed owner sign-off with the owner's ",
+    "word verbatim."
    ],
    "applies": [
     "process"
@@ -28309,7 +28601,12 @@
     "21 December to the website order (contact requests go to ",
     "his inbox, \"Start\" opens the app) and (2) to let our ",
     "senior agents review each of the four social pieces before ",
-    "he sees them,"
+    "he sees them, for that one order only. Rule: the order ",
+    "mubinflow-ae-site carries both settings as given (4xg, ",
+    "4xh), by name, never the value; and the judging hold (4oj) ",
+    "and the review hold (4ts) are lifted for the order ",
+    "mubinflow-social-1 (4yu) only. Every other order stays ",
+    "held."
    ],
    "applies": [
     "flow"
@@ -28500,7 +28797,9 @@
     "you're not doing a great job as a marketing guy. You need ",
     "to also show somehow that you're stronger than the rest, ",
     "better than the rest, but in a catchy way that will get in ",
-    "the ... targeted people ... there should be some"
+    "the ... targeted people ... there should be some ",
+    "adjustments in the code for the app writer, because this ",
+    "is very sensitive.\""
    ],
    "applies": [
     "copy"
@@ -28528,7 +28827,8 @@
     "that are all-in-one solutions. So they don't have ",
     "different systems, and I can, as much as possible, reduce ",
     "the documentation and keep things automated and the manual ",
-    "work ... it's more about the efficiency and covering all"
+    "work ... it's more about the efficiency and covering all ",
+    "their needs. That's the concept of my brand\""
    ],
    "applies": [
     "process"
@@ -29164,7 +29464,15 @@
     "of the website, so that you can prepare a study. That ",
     "study ... is gonna be your reference for any website you ",
     "do ... if these are the standards, we will always end up ",
-    "with something good. Anything below these will never b"
+    "with something good. Anything below these will never be ",
+    "accepted ... they have the brief and everything from the ",
+    "client ... then they have their references. Now it's time ",
+    "to generate related media from Nano Banana ... and then we ",
+    "apply. So this is mandatory, and you have to confirm to me ",
+    "that this is applied 100%. Otherwise, we don't move ",
+    "anywhere else. You can hold all the other work except the ",
+    "fixes that are already there, but do not work on the ",
+    "social media now ... let's finish them one by one.\""
    ],
    "applies": [
     "flow"
@@ -29626,7 +29934,7 @@
     "on each social post, one or two: \"1\". Rule: each social ",
     "piece carries one free round of changes; a website or a ",
     "logo keeps two (4qr). Silence still approves a social ",
-    "piece after 48"
+    "piece after 48 hours (4ry)."
    ],
    "applies": [
     "logo"
@@ -30093,7 +30401,8 @@
     "uses, with the difference explained: \"live 3d\". Rule: the ",
     "opening of mubinflow.ae is live 3D, its light made in ",
     "advance, with a lighter version for weak phones; the owner ",
-    "tries it o"
+    "tries it on an ordinary laptop and phone before the rest ",
+    "of the site is built."
    ],
    "applies": [
     "3D"
@@ -30123,7 +30432,7 @@
     "information they want, they showed the concept, the client ",
     "selected. So after that, it's purely the agents working ",
     "with each other. So definitely, this has to be thought of ",
-    "and programmed properly with the right ste"
+    "and programmed properly with the right steps.\""
    ],
    "applies": [
     "3D",
@@ -30264,7 +30573,8 @@
     "stays even for 1 day ... The moment he texts, it carries ",
     "on straight away ... The agent will tell him, yes, I'm ",
     "still with you ... It has to be programmed ... all those ",
-    "need to be archived in his profile properly. So t"
+    "need to be archived in his profile properly. So the agent ",
+    "will always know the history of this client.\""
    ],
    "applies": [
     "flow"
@@ -30450,7 +30760,7 @@
     "open, play, compare and are approved, kept whole in ",
     "`docs/standards/app-look-owner-2.md`: \"these too\". Rule: ",
     "the app's new look is held to it as to the first list ",
-    "(5cg), as set out"
+    "(5cg), as set out in `docs/standards/app-look-2.md`."
    ],
    "applies": [
     "picture"
@@ -30687,7 +30997,9 @@
     "we need in any website, and the content copywriting skills ",
     "that make sure that it's humanizer and no AI slope ... let ",
     "the Fable session look at the knowledge pool and add stuff ",
-    "that would lead into a better outpu"
+    "that would lead into a better output. So maybe he will add ",
+    "more stuff to the blacklist. Maybe he will add more stuff ",
+    "as must be done.\""
    ],
    "applies": [
     "copy"

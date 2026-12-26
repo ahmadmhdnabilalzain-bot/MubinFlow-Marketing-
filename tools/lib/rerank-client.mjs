@@ -37,7 +37,7 @@ export function runtimeStatus() {
       + 'huggingface_hub'], { encoding: 'utf8', timeout: 20_000 });
     return r.status === 0 ? { ok: true } : { ok: false,
       why: `the onnx runtime is not installed (${(r.stderr || r.error?.message
-        || 'python3 missing').trim().split('\n').at(-1).slice(0, 120)})` };
+        || 'python3 missing').trim().split('\n').at(-1)})` };
   })();
   return probed;
 }
@@ -231,7 +231,7 @@ function loadCheck() {
     p.on('exit', (c) => {
       clearTimeout(t);
       if (c === 0) resolve(); else reject(new Error(`the model did not `
-        + `load: ${err.trim().split('\n').at(-1)?.slice(0, 150)}`));
+        + `load: ${err.trim().split('\n').at(-1)}`));
     });
     p.on('error', (e) => { clearTimeout(t); reject(e); });
   });

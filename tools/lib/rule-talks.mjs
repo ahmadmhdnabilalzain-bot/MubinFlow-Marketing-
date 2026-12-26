@@ -102,6 +102,14 @@ export async function hearRead(o, s, clear) {
   } });
 }
 
+/** The rounds are over and the talk is not settled: the manager above
+ * both rules now, and each side confirms. */
+export async function closeRead(o, s) {
+  const t = s.talks.at(-1);
+  if (!t || !unsettled(t) || t.ruler) return;
+  await step(o, s, { spent: true }, t.id);
+}
+
 /** A ruling against the draft: the writer works once more under its
  * whole words (`mend`), and the reader, where its own reading is clear
  * (`clear()`), confirms the changed draft in its own words. */

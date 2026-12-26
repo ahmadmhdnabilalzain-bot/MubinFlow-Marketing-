@@ -109,3 +109,48 @@ test('both confirm: the win goes on', async (t) => {
   assert.equal(s.code, 0);
   assert.equal(s.rows.length, 0);
 });
+
+// the manager above both gives no ruling: the Account Manager still hears
+async function noRuling(t, fail) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unruled-'));
+  const jobs = process.env.MF_JOBS_ROOT;
+  process.env.MF_JOBS_ROOT = dir;
+  t.after(() => {
+    fs.rmSync(dir, { recursive: true, force: true });
+    if (jobs === undefined) delete process.env.MF_JOBS_ROOT;
+    else process.env.MF_JOBS_ROOT = jobs;
+  });
+  const file = path.join(dir, 'row.json');
+  fs.writeFileSync(file, '{}');
+  const say = async (_agent, c) => {
+    if (c.task.startsWith('Rule on')) return fail();
+    return c.task.includes('"settled"')
+      ? '{"settled": false, "words": "Still thin."}' : 'noted';
+  };
+  const codes = [];
+  for (let n = 1; n <= 10; n += 1) {
+    process.exitCode = 0;
+    // the last round is a win: it must not go on either
+    const outcome = n === 10 ? 'win' : 'lose';
+    try {
+      stopIfRuled(await pairTalk(file, { round: n, version: 'one',
+        outcome, reasons: { verdict: [outcome] } },
+      { maker: 'logo-designer', say, job: 'INT-logo-beat' }));
+      codes.push(process.exitCode);
+    } catch { codes.push(1); }
+  }
+  process.exitCode = 0;
+  const order = path.join(dir, 'internal', 'INT-logo-beat', 'order.json');
+  return { codes, rows: openRows(order, 'INT-logo-beat'),
+    talks: JSON.parse(fs.readFileSync(file, 'utf8')).talks };
+}
+
+for (const [name, fail] of [['is silent', async () => ''],
+  ['throws', async () => { throw new Error('the call failed'); }]]) {
+  test(`a manager above who ${name}: one held row, no win`, async (t) => {
+    const s = await noRuling(t, fail);
+    assert.equal(s.rows.length, 1);
+    assert.equal(s.rows[0].to, 'account-manager');
+    assert.equal(s.codes.at(-1), 1);
+  });
+}

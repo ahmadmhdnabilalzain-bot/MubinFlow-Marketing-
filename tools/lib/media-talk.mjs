@@ -119,8 +119,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     a.out)), `${a.job}-${a.step}.talks.json`));
   // a held talk files its row on the order the command names, for its job
   atHome(talks, { file: a.order ?? path.resolve(a.out), job: a.job });
-  const lines = text.trim().split('\n').slice(-6).join(' ');
-  const review = text.trim();
+  const lines = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const base = `${a.job}/${a.step}/media-review`;
   const mark = path.join(path.dirname(path.resolve(a.out)),
@@ -131,7 +130,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
-    up: upSeats(say, newTake(mark, a, say, review)), save });
+    up: upSeats(say, newTake(mark, a, say, lines)), save });
   holdFor(a, talk);
   if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, base);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;

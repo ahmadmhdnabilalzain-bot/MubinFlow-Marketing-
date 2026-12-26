@@ -48,7 +48,8 @@ export const CONCEPT = { id: 'c1', name: 'Thursday roast',
 
 /** Writes the order folder; returns the order file's path. */
 export function seedOrder(out, given = {}) {
-  // a bare concept (the earlier calls) or { intake, concept, standIn }
+  // a bare concept (the earlier calls) or
+  // { intake, concept, standIn, docs }: the site documents to make
   const c = given.centralIdea ? { concept: given } : given;
   const INTAKE_ = c.intake ?? INTAKE, CONCEPT_ = c.concept ?? CONCEPT;
   const ME = c.standIn ?? STAND_IN;
@@ -93,11 +94,11 @@ export function seedOrder(out, given = {}) {
       { ...rec('website-concept'), files: [doc] }, rec('concept-preview'),
       ...signed.slice(2).map((s) => rec(s))] };
   const file = w('order.json', order);
-  makeSiteDocs(file, path.join(out, 'jobs'), order.jobNumber);
+  makeSiteDocs(file, path.join(out, 'jobs'), order.jobNumber, c.docs);
   return file;
 }
 
-function makeSiteDocs(file, jobsRoot, jobNumber) {
+function makeSiteDocs(file, jobsRoot, jobNumber, docs) {
   fs.mkdirSync(path.join(jobsRoot, 'internal', jobNumber),
     { recursive: true });
   // the order folder is the job folder, as a real order's is: the door
@@ -106,7 +107,8 @@ function makeSiteDocs(file, jobsRoot, jobNumber) {
   fs.symlinkSync(path.dirname(file), path.join(jobsRoot, orderId));
   const kit = path.join(import.meta.dirname, 'site-docs-make-testkit.mjs');
   const run = spawnSync(process.execPath,
-    ['--import', 'tsx', kit, file, jobsRoot], { encoding: 'utf8' });
+    ['--import', 'tsx', kit, file, jobsRoot,
+      ...(docs ? [jobNumber, docs] : [])], { encoding: 'utf8' });
   if (run.status !== 0) {
     throw new Error(`site documents: ${run.stdout}${run.stderr.slice(-900)}`);
   }

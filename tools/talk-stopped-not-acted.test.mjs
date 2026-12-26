@@ -16,6 +16,7 @@ test('a talk with no maker to act is kept stopped, not acted', async () => {
   const spec = { id: 'x/1', channel: 'direction', opener: 'copywriter',
     answerer: 'creative-director', about: 'Usable?', answer: 'Draft.',
     again: async () => 'Still.', act: null, read: no, save: () => {},
+    material: () => 'the draft',
     rule: async () => { rules += 1; return ruled('Not as it is.', false); },
     have: async () => had('I have it.') };
   await settle(talks, spec);

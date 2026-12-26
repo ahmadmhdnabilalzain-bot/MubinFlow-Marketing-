@@ -20,6 +20,7 @@ async function run(rulings, asks) {
     opener: 'copywriter', answerer: 'creative-director', about: 'Usable?',
     answer: 'Draft.', again: async () => 'Still.', save: () => {},
     read: async () => ({ settled: false, words: 'No hour.' }),
+    material: () => 'the draft',
     rule: async () => ruled(...rulings[n++]),
     have: async (who, t) => {
       heard.push([who, t.answer]);

@@ -170,7 +170,10 @@ export function needsOf(step, order) {
 /** The order with a record that passed its gates filed on it. */
 export function filed(order, rec, doc) {
   order.records.push(rec);
-  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
+  // a new round is signed again; the step is listed once
+  if (rec.kind === 'sign-off' && !order.signed.includes(rec.artifact)) {
+    order.signed.push(rec.artifact);
+  }
   if (rec.artifact !== 'website-concept-pictures') return order;
   if (doc) {
     order.pictures = doc.body?.pictures?.length ?? 0;

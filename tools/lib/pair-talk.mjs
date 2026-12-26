@@ -79,8 +79,7 @@ export function stopIfRuled(talk) {
  * (`words`), and names its own channel, piece and judge. */
 export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   opener = 'creative-director', piece, passed = v.outcome === 'win',
-  words = sentence(v), handed = `round ${v.round}`,
-  job }) {
+  words = sentence(v), handed = `round ${v.round}`, job }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
   // the beat's own job takes the row; with none, a held talk refuses aloud

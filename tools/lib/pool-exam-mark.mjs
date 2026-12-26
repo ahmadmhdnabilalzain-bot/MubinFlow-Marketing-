@@ -168,8 +168,7 @@ export function reviewVerdict(text) {
   if (!m) return { verdict: null, fault: "" };
   const rest = String(text).slice(m.index + m[0].length)
     .replace(/^[\s*_:.,;()\-]+(\d+[.)]\s*)?/, "");
-  const fault = (sentences(rest)[0] ?? "").replace(/[*_`]/g, "")
-    .slice(0, 140);
+  const fault = (sentences(rest)[0] ?? "").replace(/[*_`]/g, "");
   return { verdict: m[1].toLowerCase().slice(0, 4), fault };
 }
 
@@ -242,7 +241,7 @@ export function serviceVerdict(service, marks) {
 export const lineOf = (m, dry = false) => dry ? `DRY ${m.id} ${m.role}`
   : `${m.pass ? "PASS" : m.held ? "HELD"
     : "FAIL"} ${m.id} ${m.role} ${m.score}/100${m.notes.length ? ` (${
-    m.notes.join("; ").slice(0, 160)})` : ""}`;
+    m.notes.join("; ")})` : ""}`;
 
 /** The first line of a summary: the mode and which seats were real. */
 export function modeLine(dry, marks) {

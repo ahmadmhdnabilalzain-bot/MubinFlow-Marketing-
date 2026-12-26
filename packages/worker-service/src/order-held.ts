@@ -2,7 +2,9 @@
 // held row and the order rests. An answer to the alarm starts it again,
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
-import { marketingHeldAlarm } from "@payroll/marketing/marketing";
+import {
+  marketingHeldAlarm, marketingHeldToldUp,
+} from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";
@@ -22,6 +24,14 @@ const note = (alarm: string, row: HeldResult["held"][number],
   ...(row.clock ? { clock: true, since: was?.since ?? at,
     tries: was?.tries ?? 0 } : {}) });
 
+const toldUp = async (e: JobEnv, client: string, alarm: string,
+  row: HeldResult["held"][number], at: string) => {
+  if (row.handUp) {
+    await marketingHeldToldUp(e.host.ports.store, client, alarm,
+      row.handUp, at);
+  }
+};
+
 /** Raises one alarm a held row and notes them on the order's record. */
 export async function holdRun(e: JobEnv, client: string, order: string,
   rec: Pick<OrderRecord, "held">, r: HeldResult,
@@ -32,6 +42,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const was = before.find((h) => h.matter === row.matter);
     if (was) {
       rec.held.push(note(was.alarm, row, at, was));
+      await toldUp(e, client, was.alarm, row, at);
       continue;
     }
     const job = row.order ?? order;
@@ -47,6 +58,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     rec.held.push(note(subject, row, at));
+    await toldUp(e, client, subject, row, at);
   }
 }
 

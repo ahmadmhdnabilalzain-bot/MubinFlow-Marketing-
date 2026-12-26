@@ -9,8 +9,9 @@ import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { RULE_ASK, HAVE_ASK, onRoster, settle,
   talkProblems, unsettled } from './talks.mjs';
+import { ruledText } from './talk-state.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { askerCheck } from './talk-seat.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { usageContext, withUsage } from './usage.mjs';
 
@@ -76,6 +77,20 @@ export async function reviewTalk(ctx, review, first, tools) {
     text = a.text;
     return a.rows[0];
   };
+  // the reviewer reads the ruled draft; on a no the earlier one stands. The
+  // earlier one is kept on the record: the answer may come in a later run
+  const ruledDraft = () => checked(onNewWork(() => text, async (order) => {
+    ctx.record.beforeRuled = text;
+    if ((await mend(order)).outcome === 'refused') {
+      throw new LoopRefusal('the ruling was not applied');
+    }
+  }, { free: true }), async (t) => {
+    const ok = await askerCheck(t, (task) => say(reviewer, 'confirm',
+      ctx.models.review, task), { ruling: ruledText(t), draft: text },
+    () => save?.(text));
+    if (!ok && t.turns.at(-1).kind === 'again') text = ctx.record.beforeRuled;
+    return ok;
+  });
   const { maker, reviewer } = seatsOf(ctx);
   // the reviewer confirms with the craft pages it reviewed with (4zi)
   const { service } = usageContext();
@@ -89,7 +104,7 @@ export async function reviewTalk(ctx, review, first, tools) {
     `--- the ruling ---\n${t.answer}\n\n--- the text now ---\n${text}`);
   const done = await settle(ctx.record.talks, {
     id: `${ctx.job.id}/review`, channel: 'loop-review', about: points,
-    opener: reviewer, answerer: maker,
+    opener: reviewer, answerer: maker, material: shown,
     // taken up, the answer on file stands: nothing new is opened
     answer: ctx.record.talks.length ? undefined
       : JSON.stringify(ctx.record.adjustments),
@@ -100,16 +115,7 @@ export async function reviewTalk(ctx, review, first, tools) {
       return `${row.outcome}: ${row.reason || what}`;
     },
     rule,
-    // the reviewer reads the ruled draft; on a no the earlier one stands
-    act: onNewWork(() => text, async (order, t) => {
-      const was = text;
-      if ((await mend(order)).outcome === 'refused') {
-        throw new LoopRefusal('the ruling was not applied');
-      }
-      if (text !== was && !await askerCheck(t, (task) => say(reviewer,
-        'confirm', ctx.models.review, task),
-      { ruling: order, draft: text }, () => save?.(text))) text = was;
-    }, { free: true }),
+    act: ruledDraft(),
     have,
     save: () => save?.(text),
   });
