@@ -1,12 +1,5 @@
 # Unused: lab (4)
 
-## lab/cap-perf/src/lib
-17 files, 0.0 MB.
-Was: no description; .js
-assets.js, budget.js, contact-shadows.js, fit.js, floor.js, hud.js, lcp.js,
-lifecycle.js, materials.js, model-scene.js, objects.js, preload.js, run.js,
-scene-kit.js, shapes.js, stage.js, tier.js
-
 ## lab/cap-perf/tools
 7 files, 0.0 MB.
 Was: Proves the lifecycle claims in a real browser. Writes
@@ -275,3 +268,9 @@ style.css
 5 files, 0.0 MB.
 Was: Encode raw PNG frames to AVIF/WebP sets, stills and film clips.
 encode.mjs, measure.mjs, render-frames.mjs, sheet.sh, shoot.mjs
+
+## lab/cap-shaders
+7 files, 0.0 MB.
+Was: cap-shaders lab
+.gitignore, 01-gradient.html, 02-liquid.html, 03-flow.html, 04-glass.html,
+package-lock.json, vite.config.js

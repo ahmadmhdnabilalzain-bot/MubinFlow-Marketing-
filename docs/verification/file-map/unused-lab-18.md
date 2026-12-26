@@ -7,29 +7,6 @@ bottle.jpg, bust.jpg, dunes.jpg, eye.jpg, forest.jpg, heron.jpg,
 portrait.jpg, redwall.jpg, skater.jpg, softportrait.jpg, tiger.jpg,
 tower.jpg, tulips.jpg, water.jpg
 
-## lab/w-gap-image-fx/verdicts
-56 files, 0.1 MB.
-Was: no description; .json
-amber-oil.json, anaglyph-3d.json, arena-glyph.json,
-ascii-art-generator.json, astral-dust.json, bit-plate.json, black-ice.json,
-braille-gradient.json, chroma-shift.json, chrome-scales-default-look.json,
-contour-map-default-look.json, contour-type-default-look.json,
-cross-stitch.json, crt-filter.json, drift-lines-default-look.json,
-echo-blur.json, emboss.json, engraving.json, fluted-glass.json,
-frosted-glass.json, gilded-weave.json, glass-block-default-look.json,
-glass-drift-default-look.json, halftone-generator.json,
-holo-default-look.json, image-dithering.json, ink-crosshatch.json,
-ivory-melt.json, knit.json, letterpress.json, light-leak.json,
-liquid-code.json, luminous-surge.json, marquee.json, mezzotint.json,
-newsprint-type.json, opaline-echo.json, pixel-art-converter.json,
-pixel-sort.json, pool-light-default-look.json, prism-strands.json,
-prismatic-veil.json, rain-reveal-default-look.json,
-retro-matrix-default-look.json, riso-glow-default-look.json,
-riso-offset.json, silver-moire.json, slit-scan.json, solarize.json,
-spectral-split-default-look.json, stained-glass.json, thermal.json,
-trace-motion-default-look.json, vhs-tracking.json, vignette-bloom.json,
-wave-lines.json
-
 ## lab/w-gap-lib-style/captures
 69 files, 2.2 MB.
 Was: no description; .webp
@@ -275,6 +252,26 @@ Was: no description; .txt .png
 answers.txt, ours-1.png
 
 ## lab/w-gap-logos/pairs/lime-notch--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/lime-starburst--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/loop-seal--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/maroon-eight--r5
+2 files, 0.0 MB.
+Was: no description; .txt .png
+answers.txt, ours-1.png
+
+## lab/w-gap-logos/pairs/mint-snowflake--r5
 2 files, 0.0 MB.
 Was: no description; .txt .png
 answers.txt, ours-1.png

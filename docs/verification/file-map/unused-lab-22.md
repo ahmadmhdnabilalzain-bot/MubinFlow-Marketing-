@@ -1,35 +1,5 @@
 # Unused: lab (22)
 
-## lab/w-gap-props/items/oak-barrel
-1 files, 0.0 MB.
-Was: HX Oak Barrel: Props
-README.md
-
-## lab/w-gap-props/items/ocean-buoy
-1 files, 0.0 MB.
-Was: Ocean Buoy
-README.md
-
-## lab/w-gap-props/items/office-notepads
-1 files, 0.0 MB.
-Was: Office Notepads
-README.md
-
-## lab/w-gap-props/items/oil-tin
-1 files, 0.0 MB.
-Was: Oil Tin
-README.md
-
-## lab/w-gap-props/items/old-bed-frame
-1 files, 0.0 MB.
-Was: Old Bed Frame
-README.md
-
-## lab/w-gap-props/items/old-drill-press
-1 files, 0.0 MB.
-Was: Old Drill Press
-README.md
-
 ## lab/w-gap-props/items/old-gas-mask
 1 files, 0.0 MB.
 Was: Old Gas Mask
@@ -278,4 +248,34 @@ README.md
 ## lab/w-gap-props/items/portable-cassette-player
 1 files, 0.0 MB.
 Was: Portable Cassette Player
+README.md
+
+## lab/w-gap-props/items/portable-generator
+1 files, 0.0 MB.
+Was: Portable Generator
+README.md
+
+## lab/w-gap-props/items/portable-searchlight
+1 files, 0.0 MB.
+Was: Portable Searchlight
+README.md
+
+## lab/w-gap-props/items/portable-welding-cart
+1 files, 0.0 MB.
+Was: Portable Welding Cart
+README.md
+
+## lab/w-gap-props/items/postcard-set-01
+1 files, 0.0 MB.
+Was: Postcard Set
+README.md
+
+## lab/w-gap-props/items/pot-enamel-01
+1 files, 0.0 MB.
+Was: Pot Enamel
+README.md
+
+## lab/w-gap-props/items/potion-shelf
+1 files, 0.0 MB.
+Was: HX Potion Shelf: Props
 README.md

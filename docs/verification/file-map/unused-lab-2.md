@@ -1,10 +1,5 @@
 # Unused: lab (2)
 
-## lab/cap-camera/public/models/marble_bust_01
-2 files, 0.4 MB.
-Was: no description; .bin .gltf
-marble_bust_01.bin, marble_bust_01_1k.gltf
-
 ## lab/cap-camera/public/models/marble_bust_01/textures
 3 files, 0.5 MB.
 Was: no description; .jpg
@@ -275,3 +270,8 @@ Was: Licences for the lab
 1 files, 0.0 MB.
 Was: no description; no type
 .gitkeep
+
+## lab/cap-kinetic/public/fonts
+3 files, 0.5 MB.
+Was: no description; .woff2
+fraunces.woff2, noto-arabic-latin.woff2, noto-arabic.woff2

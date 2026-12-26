@@ -1,35 +1,5 @@
 # Unused: lab (21)
 
-## lab/w-gap-props/items/metal-jug
-1 files, 0.0 MB.
-Was: Metal Jug
-README.md
-
-## lab/w-gap-props/items/metal-office-desk
-1 files, 0.0 MB.
-Was: Metal Office Desk
-README.md
-
-## lab/w-gap-props/items/metal-stool-01
-1 files, 0.0 MB.
-Was: Metal Stool 01
-README.md
-
-## lab/w-gap-props/items/metal-stool-02
-1 files, 0.0 MB.
-Was: Metal Stool
-README.md
-
-## lab/w-gap-props/items/metal-stool-03
-1 files, 0.0 MB.
-Was: Metal Stool 03
-README.md
-
-## lab/w-gap-props/items/metal-tool-chest
-1 files, 0.0 MB.
-Was: Metal Tool Chest
-README.md
-
 ## lab/w-gap-props/items/metal-toolbox
 1 files, 0.0 MB.
 Was: Metal Toolbox
@@ -278,4 +248,34 @@ README.md
 ## lab/w-gap-props/items/nettle-plant
 1 files, 0.0 MB.
 Was: Nettle Plant
+README.md
+
+## lab/w-gap-props/items/oak-barrel
+1 files, 0.0 MB.
+Was: HX Oak Barrel: Props
+README.md
+
+## lab/w-gap-props/items/ocean-buoy
+1 files, 0.0 MB.
+Was: Ocean Buoy
+README.md
+
+## lab/w-gap-props/items/office-notepads
+1 files, 0.0 MB.
+Was: Office Notepads
+README.md
+
+## lab/w-gap-props/items/oil-tin
+1 files, 0.0 MB.
+Was: Oil Tin
+README.md
+
+## lab/w-gap-props/items/old-bed-frame
+1 files, 0.0 MB.
+Was: Old Bed Frame
+README.md
+
+## lab/w-gap-props/items/old-drill-press
+1 files, 0.0 MB.
+Was: Old Drill Press
 README.md

@@ -1,15 +1,5 @@
 # Unused: lab (28)
 
-## lab/w-gap-shaders/pairs/slate-grain-texture-196--r2
-4 files, 0.5 MB.
-Was: no description; .txt .webp
-answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
-
-## lab/w-gap-shaders/pairs/slate-silver-stream-202--r2
-4 files, 0.0 MB.
-Was: no description; .txt .webp
-answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
-
 ## lab/w-gap-shaders/verdicts
 54 files, 0.1 MB.
 Was: no description; .json

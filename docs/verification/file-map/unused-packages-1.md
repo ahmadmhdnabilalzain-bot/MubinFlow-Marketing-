@@ -104,11 +104,6 @@ apache-proof.ts, plant-faults.mjs
 Was: Live run: opens the editor for three presets, changes settings,
 run.ts
 
-## packages/site-runtime/demo
-6 files, 0.0 MB.
-Was: Wires the consent banner on the consent demo page.
-consent.ts, interact.ts, main.ts, scenes.ts, scroll.ts, shaders-main.ts
-
 ## packages/site-runtime/scripts
 13 files, 0.0 MB.
 Was: A live run of the runtime as a client's site uses it: a built page

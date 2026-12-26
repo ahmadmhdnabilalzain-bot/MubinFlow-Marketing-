@@ -1,35 +1,5 @@
 # Unused: lab (23)
 
-## lab/w-gap-props/items/portable-generator
-1 files, 0.0 MB.
-Was: Portable Generator
-README.md
-
-## lab/w-gap-props/items/portable-searchlight
-1 files, 0.0 MB.
-Was: Portable Searchlight
-README.md
-
-## lab/w-gap-props/items/portable-welding-cart
-1 files, 0.0 MB.
-Was: Portable Welding Cart
-README.md
-
-## lab/w-gap-props/items/postcard-set-01
-1 files, 0.0 MB.
-Was: Postcard Set
-README.md
-
-## lab/w-gap-props/items/pot-enamel-01
-1 files, 0.0 MB.
-Was: Pot Enamel
-README.md
-
-## lab/w-gap-props/items/potion-shelf
-1 files, 0.0 MB.
-Was: HX Potion Shelf: Props
-README.md
-
 ## lab/w-gap-props/items/potted-plant-01
 1 files, 0.0 MB.
 Was: Potted Plant 01
@@ -278,4 +248,34 @@ README.md
 ## lab/w-gap-props/items/searsia-burchellii
 1 files, 0.0 MB.
 Was: Searsia Burchellii
+README.md
+
+## lab/w-gap-props/items/searsia-lucida
+1 files, 0.0 MB.
+Was: Searsia Lucida
+README.md
+
+## lab/w-gap-props/items/security-camera-01
+1 files, 0.0 MB.
+Was: Security Camera
+README.md
+
+## lab/w-gap-props/items/security-camera-02
+1 files, 0.0 MB.
+Was: Security Camera 02
+README.md
+
+## lab/w-gap-props/items/security-light
+1 files, 0.0 MB.
+Was: Security Light
+README.md
+
+## lab/w-gap-props/items/seeding-tray-01
+1 files, 0.0 MB.
+Was: Seedling Tray
+README.md
+
+## lab/w-gap-props/items/service-pistol
+1 files, 0.0 MB.
+Was: Service Pistol
 README.md

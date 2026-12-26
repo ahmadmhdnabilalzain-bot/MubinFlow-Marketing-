@@ -1,35 +1,5 @@
 # Unused: lab (26)
 
-## lab/w-gap-props/items/wooden-hammer-01
-1 files, 0.0 MB.
-Was: Wooden Hammer
-README.md
-
-## lab/w-gap-props/items/wooden-handle-saber
-1 files, 0.0 MB.
-Was: Wooden Handle Saber
-README.md
-
-## lab/w-gap-props/items/wooden-ladder-02
-1 files, 0.0 MB.
-Was: Wooden Ladder 02
-README.md
-
-## lab/w-gap-props/items/wooden-ladder
-1 files, 0.0 MB.
-Was: Wooden Ladder
-README.md
-
-## lab/w-gap-props/items/wooden-lantern-01
-1 files, 0.0 MB.
-Was: Wooden Lantern
-README.md
-
-## lab/w-gap-props/items/wooden-military-crate
-1 files, 0.0 MB.
-Was: Wooden Military Crate
-README.md
-
 ## lab/w-gap-props/items/wooden-picnic-table
 1 files, 0.0 MB.
 Was: Wooden Picnic Table
@@ -274,3 +244,36 @@ wooden-ladder--r1.answers.txt, wooden-ladder--r1.json,
 wooden-spoon--r1.answers.txt, wooden-spoon--r1.json,
 woodentable-01--r1.answers.txt, woodentable-01--r1.json,
 yellow-onion--r1.answers.txt, yellow-onion--r1.json
+
+## lab/w-gap-props/verdicts/void
+9 files, 0.0 MB.
+Was: Void verdicts
+README.md, metal-office-desk--r1.answers.txt, metal-office-desk--r1.json,
+modular-fire-escape--r1.answers.txt, modular-fire-escape--r1.json,
+plastic-broom--r1.answers.txt, plastic-broom--r1.json,
+retro-multimeter--r1.answers.txt, retro-multimeter--r1.json
+
+## lab/w-gap-shaders
+3 files, 0.4 MB.
+Was: w-gap shaders: live run, 18 Dec 2026 (LEDGER 4kg)
+.gitignore, editor.html, live-run.md
+
+## lab/w-gap-shaders/pairs/cobalt-abyss-016--r2
+4 files, 0.3 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/cobalt-phosphor-flow-167--r2
+4 files, 0.0 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/cobalt-prismatic-bloom-177--r2
+4 files, 0.2 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/copper-comets-048--r2
+4 files, 0.1 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp

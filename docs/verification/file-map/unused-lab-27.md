@@ -1,38 +1,5 @@
 # Unused: lab (27)
 
-## lab/w-gap-props/verdicts/void
-9 files, 0.0 MB.
-Was: Void verdicts
-README.md, metal-office-desk--r1.answers.txt, metal-office-desk--r1.json,
-modular-fire-escape--r1.answers.txt, modular-fire-escape--r1.json,
-plastic-broom--r1.answers.txt, plastic-broom--r1.json,
-retro-multimeter--r1.answers.txt, retro-multimeter--r1.json
-
-## lab/w-gap-shaders
-3 files, 0.4 MB.
-Was: w-gap shaders: live run, 18 Dec 2026 (LEDGER 4kg)
-.gitignore, editor.html, live-run.md
-
-## lab/w-gap-shaders/pairs/cobalt-abyss-016--r2
-4 files, 0.3 MB.
-Was: no description; .txt .webp
-answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
-
-## lab/w-gap-shaders/pairs/cobalt-phosphor-flow-167--r2
-4 files, 0.0 MB.
-Was: no description; .txt .webp
-answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
-
-## lab/w-gap-shaders/pairs/cobalt-prismatic-bloom-177--r2
-4 files, 0.2 MB.
-Was: no description; .txt .webp
-answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
-
-## lab/w-gap-shaders/pairs/copper-comets-048--r2
-4 files, 0.1 MB.
-Was: no description; .txt .webp
-answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
-
 ## lab/w-gap-shaders/pairs/copper-comets-048--r3
 4 files, 0.1 MB.
 Was: no description; .txt .webp
@@ -274,6 +241,16 @@ Was: no description; .txt .webp
 answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
 
 ## lab/w-gap-shaders/pairs/slate-fluid-004--r2
+4 files, 0.0 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/slate-grain-texture-196--r2
+4 files, 0.5 MB.
+Was: no description; .txt .webp
+answers.txt, ours-1.webp, ours-2.webp, ours-3.webp
+
+## lab/w-gap-shaders/pairs/slate-silver-stream-202--r2
 4 files, 0.0 MB.
 Was: no description; .txt .webp
 answers.txt, ours-1.webp, ours-2.webp, ours-3.webp

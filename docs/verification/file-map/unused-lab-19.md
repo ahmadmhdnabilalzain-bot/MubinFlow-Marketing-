@@ -1,25 +1,5 @@
 # Unused: lab (19)
 
-## lab/w-gap-logos/pairs/lime-starburst--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/loop-seal--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/maroon-eight--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
-## lab/w-gap-logos/pairs/mint-snowflake--r5
-2 files, 0.0 MB.
-Was: no description; .txt .png
-answers.txt, ours-1.png
-
 ## lab/w-gap-logos/pairs/node-chain--r5
 2 files, 0.0 MB.
 Was: no description; .txt .png
@@ -270,3 +250,29 @@ open-source.json, registry.json, robots.json, setup-chatgpt.json,
 setup-claude-code.json, setup-claude.json, setup-codex.json,
 setup-cursor.json, setup-gemini-cli.json, setup-vs-code.json,
 setup-windsurf.json, signin.json, sitemap.json, tools.json
+
+## lab/w-gap-mcp/verdicts
+23 files, 0.1 MB.
+Was: no description; .json
+api-catalog.json, copy-prompt.json, endpoint.json, export.json, hub.json,
+llms-catalog.json, llms-full.json, llms.json, manifest.json,
+open-source.json, registry.json, robots.json, setup-chatgpt.json,
+setup-claude-code.json, setup-claude.json, setup-codex.json,
+setup-cursor.json, setup-gemini-cli.json, setup-vs-code.json,
+setup-windsurf.json, signin.json, sitemap.json, tools.json
+
+## lab/w-gap-mockups
+10 files, 1.7 MB.
+Was: w-gap-mockups: status against the references
+credit-card.png, device-clear.png, device-orbit.mp4, device.jpg, device.png,
+laptop-embed.png, laptop.png, live-run.md, status.md, t-shirt.png
+
+## lab/w-gap-mockups/pairs/cap--r1
+2 files, 0.1 MB.
+Was: no description; .txt .png
+answers.txt, ours.png
+
+## lab/w-gap-mockups/pairs/coffee-pouch--r1
+2 files, 0.3 MB.
+Was: no description; .txt .png
+answers.txt, ours.png

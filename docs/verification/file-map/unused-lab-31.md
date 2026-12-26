@@ -180,11 +180,6 @@ vayner-services.txt, viral-home.txt, viral-services.txt,
 wearesocial-home.txt, wearesocial-services.txt, wearesocial-what.txt,
 whalar-about.txt, whalar-home.txt
 
-## lab/w-social-film
-1 files, 1.7 MB.
-Was: no description; .png
-p3-script.png
-
 ## lab/w-sound-library
 3 files, 0.0 MB.
 Was: w-sound-library: our own sound library, made in code
@@ -279,3 +274,8 @@ live-run.md, pages.json, plan.md, planted-faults.md, register-evidence.mjs
 1 files, 0.0 MB.
 Was: no description; .json
 cap.json
+
+## lab/w-ui-floor/judged/r2
+2 files, 0.0 MB.
+Was: no description; .json .txt
+pricing.json, pricing.json.answers.txt

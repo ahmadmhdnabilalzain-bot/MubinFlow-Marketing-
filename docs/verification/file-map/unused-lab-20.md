@@ -1,31 +1,5 @@
 # Unused: lab (20)
 
-## lab/w-gap-mcp/verdicts
-23 files, 0.1 MB.
-Was: no description; .json
-api-catalog.json, copy-prompt.json, endpoint.json, export.json, hub.json,
-llms-catalog.json, llms-full.json, llms.json, manifest.json,
-open-source.json, registry.json, robots.json, setup-chatgpt.json,
-setup-claude-code.json, setup-claude.json, setup-codex.json,
-setup-cursor.json, setup-gemini-cli.json, setup-vs-code.json,
-setup-windsurf.json, signin.json, sitemap.json, tools.json
-
-## lab/w-gap-mockups
-10 files, 1.7 MB.
-Was: w-gap-mockups: status against the references
-credit-card.png, device-clear.png, device-orbit.mp4, device.jpg, device.png,
-laptop-embed.png, laptop.png, live-run.md, status.md, t-shirt.png
-
-## lab/w-gap-mockups/pairs/cap--r1
-2 files, 0.1 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
-## lab/w-gap-mockups/pairs/coffee-pouch--r1
-2 files, 0.3 MB.
-Was: no description; .txt .png
-answers.txt, ours.png
-
 ## lab/w-gap-mockups/pairs/credit-card--r1
 2 files, 0.2 MB.
 Was: no description; .txt .png
@@ -274,4 +248,34 @@ README.md
 ## lab/w-gap-props/items/metal-jerrycan
 1 files, 0.0 MB.
 Was: Metal Jerrycan
+README.md
+
+## lab/w-gap-props/items/metal-jug
+1 files, 0.0 MB.
+Was: Metal Jug
+README.md
+
+## lab/w-gap-props/items/metal-office-desk
+1 files, 0.0 MB.
+Was: Metal Office Desk
+README.md
+
+## lab/w-gap-props/items/metal-stool-01
+1 files, 0.0 MB.
+Was: Metal Stool 01
+README.md
+
+## lab/w-gap-props/items/metal-stool-02
+1 files, 0.0 MB.
+Was: Metal Stool
+README.md
+
+## lab/w-gap-props/items/metal-stool-03
+1 files, 0.0 MB.
+Was: Metal Stool 03
+README.md
+
+## lab/w-gap-props/items/metal-tool-chest
+1 files, 0.0 MB.
+Was: Metal Tool Chest
 README.md

@@ -1,10 +1,5 @@
 # Unused: lab (3)
 
-## lab/cap-kinetic/public/fonts
-3 files, 0.5 MB.
-Was: no description; .woff2
-fraunces.woff2, noto-arabic-latin.woff2, noto-arabic.woff2
-
 ## lab/cap-kinetic/public
 1 files, 0.0 MB.
 Was: no description; .svg
@@ -277,3 +272,10 @@ before-375.jpg, behaviour.json, starter-1440.jpg, starter-375.jpg
 3 files, 0.0 MB.
 Was: no description; .js .css
 after.js, before.js, style.css
+
+## lab/cap-perf/src/lib
+17 files, 0.0 MB.
+Was: no description; .js
+assets.js, budget.js, contact-shadows.js, fit.js, floor.js, hud.js, lcp.js,
+lifecycle.js, materials.js, model-scene.js, objects.js, preload.js, run.js,
+scene-kit.js, shapes.js, stage.js, tier.js

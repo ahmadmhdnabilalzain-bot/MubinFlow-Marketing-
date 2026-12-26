@@ -328,5 +328,5 @@ apps/arabic-attest.md: 0 used, 0 not decided, 1 kept, 0 old pool, 0 unused (0.0 
 docs/step-tools.md: 0 used, 0 not decided, 1 kept, 0 old pool, 0 unused (0.0 MB)
 knowledge-index: 0 used, 0 not decided, 0 kept, 80 old pool, 0 unused (0.0 MB)
 TOTAL: 16546 used, 115 not decided, 1770 kept, 5474 old pool, 11309 unused (590.6 MB)
-deletion list: 9756 files (578.6 MB)
+deletion list: 9634 files (572.0 MB)
 not followed: 1398 places

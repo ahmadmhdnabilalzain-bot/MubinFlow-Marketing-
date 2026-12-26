@@ -1,35 +1,5 @@
 # Unused: lab (24)
 
-## lab/w-gap-props/items/searsia-lucida
-1 files, 0.0 MB.
-Was: Searsia Lucida
-README.md
-
-## lab/w-gap-props/items/security-camera-01
-1 files, 0.0 MB.
-Was: Security Camera
-README.md
-
-## lab/w-gap-props/items/security-camera-02
-1 files, 0.0 MB.
-Was: Security Camera 02
-README.md
-
-## lab/w-gap-props/items/security-light
-1 files, 0.0 MB.
-Was: Security Light
-README.md
-
-## lab/w-gap-props/items/seeding-tray-01
-1 files, 0.0 MB.
-Was: Seedling Tray
-README.md
-
-## lab/w-gap-props/items/service-pistol
-1 files, 0.0 MB.
-Was: Service Pistol
-README.md
-
 ## lab/w-gap-props/items/shelf-01
 1 files, 0.0 MB.
 Was: Shelf
@@ -278,4 +248,34 @@ README.md
 ## lab/w-gap-props/items/tree-small-02
 1 files, 0.0 MB.
 Was: Tree Small
+README.md
+
+## lab/w-gap-props/items/tree-stump-01
+1 files, 0.0 MB.
+Was: Tree Stump
+README.md
+
+## lab/w-gap-props/items/tree-stump-02
+1 files, 0.0 MB.
+Was: Tree Stump 02
+README.md
+
+## lab/w-gap-props/items/tree-stump
+1 files, 0.0 MB.
+Was: HX Tree Stump: Environments
+README.md
+
+## lab/w-gap-props/items/trowel-01
+1 files, 0.0 MB.
+Was: Trowel
+README.md
+
+## lab/w-gap-props/items/ukulele-01
+1 files, 0.0 MB.
+Was: Ukulele
+README.md
+
+## lab/w-gap-props/items/utility-box-01
+1 files, 0.0 MB.
+Was: Utility Box 01
 README.md

@@ -1,7 +1,7 @@
 // The deletion list: the unused files the rulings let go. A package's
 // source goes only with a proof that nothing loads it (LEDGER 5dr).
 import path from 'node:path';
-import { isTest } from './edges.mjs';
+import { edgesOf, isTest } from './edges.mjs';
 import { writes } from './ruled.mjs';
 
 const NOTICE = /(^|\/)[^/]*(LICEN[CS]E|NOTICE|VENDOR|COPYING|THIRD.?PARTY)/i;
@@ -43,13 +43,25 @@ const PATHS = new RegExp(`${SEG}(?:/${SEG})+`, 'g');
 const written = (text) => text.match(PATHS)?.map((m) =>
   m.replace(/^[./()]+|[./()]+$/g, '')) ?? [];
 
+/** Code a script builds a path to, whatever the map is told of it. */
+const loaded = (repo, from, list) => {
+  for (const e of edgesOf(repo, from).out) {
+    if (e.built && !e.loose && CODE.test(e.to)) list.delete(e.to);
+  }
+};
+
 /** What any staying file imports, or names in full, stays. */
 function protect(repo, edges, list, rules) {
   for (const p of repo.paths.filter((x) => !list.has(x))) {
     const found = edges(p);
-    for (const e of found.out) if (e.code) list.delete(e.to);
+    for (const e of found.out) {
+      if (e.code || (e.built && !e.loose)) list.delete(e.to);
+    }
     for (const e of found.passes ?? []) list.delete(e.to);
-    if (CODE.test(p)) beside(repo, rules, p, list);
+    if (CODE.test(p)) {
+      beside(repo, rules, p, list);
+      loaded(repo, p, list);
+    }
     if (WRITERS.test(p)) {
       for (const name of written(repo.read(p))) list.delete(name);
     }

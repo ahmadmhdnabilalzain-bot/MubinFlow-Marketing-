@@ -105,3 +105,25 @@ test('a staying script or page that writes a full path keeps the file', () => {
     { goes: ['tools/'], stays: [], proven: {} });
   assert.deepEqual([...list], ['tools/lib/m.mjs.bak', 'tools/lib/o.mjs']);
 });
+
+test('a staying script keeps the file it builds a path to', () => {
+  const files = { 'tools/a.mjs':
+    "new Worker(path.join(HERE, 'lib', 't', 'worker.mjs'));",
+  'tools/lib/t/worker.mjs': '', 'tools/lib/t/old.mjs': '' };
+  const repo = repoOf(Object.keys(files), (p) => files[p]);
+  const unused = ['tools/lib/t/worker.mjs', 'tools/lib/t/old.mjs'];
+  const list = deletionList(repo, (f) => edgesOf(repo, f), unused,
+    { goes: ['tools/'], stays: [], proven: {} });
+  assert.deepEqual([...list], ['tools/lib/t/old.mjs']);
+});
+
+test('a ruling that stops following a script still keeps its worker', () => {
+  const files = { 'tools/a.mjs':
+    "new Worker(path.join(HERE, 'lib', 't', 'worker.mjs'));",
+  'tools/lib/t/worker.mjs': '' };
+  const repo = repoOf(Object.keys(files), (p) => files[p]);
+  const list = deletionList(repo, () => ({ out: [] }),
+    ['tools/lib/t/worker.mjs'],
+    { goes: ['tools/'], stays: [], proven: {} });
+  assert.deepEqual([...list], []);
+});

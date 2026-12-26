@@ -1,35 +1,5 @@
 # Unused: lab (25)
 
-## lab/w-gap-props/items/tree-stump-01
-1 files, 0.0 MB.
-Was: Tree Stump
-README.md
-
-## lab/w-gap-props/items/tree-stump-02
-1 files, 0.0 MB.
-Was: Tree Stump 02
-README.md
-
-## lab/w-gap-props/items/tree-stump
-1 files, 0.0 MB.
-Was: HX Tree Stump: Environments
-README.md
-
-## lab/w-gap-props/items/trowel-01
-1 files, 0.0 MB.
-Was: Trowel
-README.md
-
-## lab/w-gap-props/items/ukulele-01
-1 files, 0.0 MB.
-Was: Ukulele
-README.md
-
-## lab/w-gap-props/items/utility-box-01
-1 files, 0.0 MB.
-Was: Utility Box 01
-README.md
-
 ## lab/w-gap-props/items/utility-box-02
 1 files, 0.0 MB.
 Was: Utility Box
@@ -278,4 +248,34 @@ README.md
 ## lab/w-gap-props/items/wooden-display-shelves-01
 1 files, 0.0 MB.
 Was: Wooden Display Shelves
+README.md
+
+## lab/w-gap-props/items/wooden-hammer-01
+1 files, 0.0 MB.
+Was: Wooden Hammer
+README.md
+
+## lab/w-gap-props/items/wooden-handle-saber
+1 files, 0.0 MB.
+Was: Wooden Handle Saber
+README.md
+
+## lab/w-gap-props/items/wooden-ladder-02
+1 files, 0.0 MB.
+Was: Wooden Ladder 02
+README.md
+
+## lab/w-gap-props/items/wooden-ladder
+1 files, 0.0 MB.
+Was: Wooden Ladder
+README.md
+
+## lab/w-gap-props/items/wooden-lantern-01
+1 files, 0.0 MB.
+Was: Wooden Lantern
+README.md
+
+## lab/w-gap-props/items/wooden-military-crate
+1 files, 0.0 MB.
+Was: Wooden Military Crate
 README.md

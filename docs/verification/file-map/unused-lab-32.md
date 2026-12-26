@@ -1,10 +1,5 @@
 # Unused: lab (32)
 
-## lab/w-ui-floor/judged/r2
-2 files, 0.0 MB.
-Was: no description; .json .txt
-pricing.json, pricing.json.answers.txt
-
 ## lab/w-ui-floor/judged
 5 files, 0.0 MB.
 Was: no description; .txt

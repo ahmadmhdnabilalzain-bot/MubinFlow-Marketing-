@@ -180,12 +180,9 @@ Was: no description; .hdr
 studio_small_09_1k.hdr
 
 ## lab/cap-blender/public/models
-15 files, 4.9 MB.
-Was: no description; .glb .webp
-bottle.draco.glb, bottle.glb, bottle.ktx2.glb, bottle.light.webp,
-bottle.raw.glb, lantern.draco.glb, lantern.glb, lantern.ktx2.glb,
-lantern.light.webp, lantern.raw.glb, phone.draco.glb, phone.glb,
-phone.ktx2.glb, phone.light.webp, phone.raw.glb
+3 files, 0.3 MB.
+Was: no description; .webp
+bottle.light.webp, lantern.light.webp, phone.light.webp
 
 ## lab/cap-blender/public/posters
 4 files, 0.4 MB.
@@ -277,3 +274,8 @@ ceramic_vase_02.bin, ceramic_vase_02_1k.gltf
 Was: no description; .jpg
 ceramic_vase_02_diff_1k.jpg, ceramic_vase_02_nor_gl_1k.jpg,
 ceramic_vase_02_rough_1k.jpg
+
+## lab/cap-camera/public/models/marble_bust_01
+2 files, 0.4 MB.
+Was: no description; .bin .gltf
+marble_bust_01.bin, marble_bust_01_1k.gltf

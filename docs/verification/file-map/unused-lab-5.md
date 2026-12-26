@@ -1,11 +1,5 @@
 # Unused: lab (5)
 
-## lab/cap-shaders
-7 files, 0.0 MB.
-Was: cap-shaders lab
-.gitignore, 01-gradient.html, 02-liquid.html, 03-flow.html, 04-glass.html,
-package-lock.json, vite.config.js
-
 ## lab/cap-shaders/public/posters
 8 files, 0.5 MB.
 Was: no description; .jpg

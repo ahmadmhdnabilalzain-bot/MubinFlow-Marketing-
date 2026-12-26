@@ -81,9 +81,9 @@ Was: no description; .json .txt
 results.json, summary.txt
 
 ## lab/pool-exam/social-campaigns/2026-12-22-resit-cam-10
-2 files, 0.0 MB.
-Was: no description; .json .txt
-results.json, summary.txt
+1 files, 0.0 MB.
+Was: no description; .txt
+summary.txt
 
 ## lab/pool-exam/social-campaigns/2026-12-22
 2 files, 0.1 MB.
