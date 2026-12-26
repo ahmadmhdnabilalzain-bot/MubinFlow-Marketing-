@@ -78,15 +78,6 @@
         "by": "2027-01-12"
       },
       {
-        "to": "crm-email-specialist",
-        "next": {
-          "$lines": [
-            "Use the events; plan the reminder flow"
-          ]
-        },
-        "by": "2027-01-19"
-      },
-      {
         "to": "marketing-strategist",
         "next": "Check the KPI map",
         "by": "2027-01-12"
@@ -99,15 +90,6 @@
           ]
         },
         "by": "2027-01-12"
-      },
-      {
-        "to": "cro-specialist",
-        "next": {
-          "$lines": [
-            "Use `generate_lead` as the test metric"
-          ]
-        },
-        "by": "2027-01-19"
       },
       {
         "to": "social-media-manager",
@@ -193,7 +175,7 @@
       },
       {
         "decision": "Judge landing page changes",
-        "owner": "cro-specialist",
+        "owner": "marketing-analyst",
         "cadence": "monthly"
       },
       {
@@ -202,7 +184,7 @@
             "Decide on a no-show reminder flow"
           ]
         },
-        "owner": "crm-email-specialist",
+        "owner": "account-manager",
         "cadence": "quarterly"
       }
     ],

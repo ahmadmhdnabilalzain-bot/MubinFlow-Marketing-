@@ -15,24 +15,14 @@ export type MarketingBillingCode =
   | "bad-input" // a field is not in its shape
   | "card-number-refused" // free text could hold a card number
   | "no-budget" // the period has no content creating budget to charge
+  | "list-not-complete" // the client still owes something (5dp)
   | "period-already-charged" // one plan charge for a client and period
   | "no-rate" | "bad-amount" | "no-price" | "no-clock"
   | "declined" | "timeout" | "payment-failed"
   | "charge-pending" // the provider has not said yes: not in force
   | "amount-mismatch" // the provider's amount is not the one asked
   | "not-found"
-  | "no-hold" // this provider cannot hold a payment (4nq)
-  | "too-long" // the deadline is not sooner than the hold ends
-  | "not-open" // the request is not open to a creator
-  | "already-taken" // another creator took it first
-  | "creator-banned" // the creator is banned (4gb)
-  | "no-paid-record" // no sealed record of what the client paid for
-  | "paid-record-changed" // the order no longer matches what was paid
   | "bad-signature" | "bad-event" | "unknown-charge"
-  | "no-estimate" | "estimate-changed" | "order-not-open"
-  | "inquiry-thin" // the inquiry cannot be counted yet: questions first
-  | "terms-not-accepted" | "terms-changed" | "no-terms"
-  | "no-change" // no new order of that id on the order
   | "no-owner" | "audit-failed" | "store-failed" | "internal-error";
 
 /** An answer of billing. */
@@ -55,9 +45,6 @@ export type MarketingBillingEnv = {
   /** True only for dry runs and test orders: they may use a held
    * price. Unset on a live host, where it is "price not set yet". */
   dryOrders?: boolean | undefined;
-  /** The service terms now in force: their version and wording hash. */
-  serviceTerms?: (() => { version: string; wordingHash: string })
-    | undefined;
 };
 
 /** What a charge is for: its plan approval, top-up, new order or

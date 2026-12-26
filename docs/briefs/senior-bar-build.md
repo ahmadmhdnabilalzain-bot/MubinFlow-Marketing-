@@ -10,7 +10,7 @@ bar, its branch and anything special. Read `CLAUDE.md` ("Worker" and
 
 The owner set the minimum standard: for each role, a list of what a
 senior with long experience owns, in the shape of the three files in
-`docs/direction/2026-12-10-owner-direction-58.md` (LEDGER 4cc). Each
+`docs/history/chat-owner-2026-12-10-58.md` (LEDGER 4cc). Each
 agent must meet every bullet of its bar. "Meet" means the agent's pack
 holds the knowledge a senior uses to do that work, at senior depth, and
 an eval tests it.
@@ -127,14 +127,14 @@ shared-pack gaps; sources you could not read.
   direction 58, every bullet. Branch `claude/bar-social-media-manager`.
 - Owning packs for craft bullets: film editing and retention editing
   (`film-editor`), carousel and static design (`graphic-designer`),
-  sound and music (`sound-designer`), generated media
-  (`generation-specialist`), DM funnels on WhatsApp (`crm-email-
-  specialist`), comments and listening (`community-manager`,
+  sound and music (`film-editor`), generated media
+  (`generation-specialist`), DM funnels on WhatsApp (`cro-specialist
+  `), comments and listening (`social-media-manager`,
   `social-listening`). Social-media-manager still owns the strategy,
   the brief and the judgement for each, and owns outright: platform-
   native storytelling, full-funnel content, social SEO, trend use,
   repurposing flywheels, hooks in the brief, live streaming and event
-  coverage plans, UGC and creator programmes, paid-social creative
+  coverage plans, paid-social creative
   alignment with the performance team, social commerce, localisation,
   creator and permit rules, retention analytics and content systems.
 
@@ -187,7 +187,7 @@ Branch for each: `claude/bar-<agent>`.
   search for captions and on-screen text is owned here at the word
   level. Mentoring and editing other writers is a playbook here.
 
-### BB6 trend-analyst
+### BB6 social-media-manager
 
 - Add the "by" hour in Gulf time to every call and a re-read date for
   every watch row (template and checklist), owned formats and creator
@@ -199,8 +199,8 @@ Branch for each: `claude/bar-<agent>`.
 ### BB7 marketing-analyst
 
 - Add top-down opportunity sizing, SQL and BigQuery methods (the agent
-  writes the query and a person or a connector runs it; say so), email
-  and CRM list-health reading, a review-and-coaching checklist, and a
+  writes the query and a person or a connector runs it; say so), a
+  review-and-coaching checklist, and a
   persuasion scenario. Route `ai-search` and `uae-media-buying` by link.
   A GA4 or Search Console reader is a code gap: list it, do not build.
 

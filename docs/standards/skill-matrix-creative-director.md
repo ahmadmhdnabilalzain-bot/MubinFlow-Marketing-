@@ -237,7 +237,6 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   Reference: the IPA agency-client practice guides, technique only.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/handling-client-notes.md,
-  skills/creative-director/playbooks/pitch-and-defend-an-idea.md,
   skills/creative-director/examples/daleel-review-decision.md
 - Taught in: answering notes in `frameworks/handling-client-notes.md`; the
   pitch and defence in `playbooks/pitch-and-defend-an-idea.md`; showing work

@@ -6,16 +6,15 @@ import { signature, sigColours, sigRecs, esc } from "../src/signature";
 import { tokensOf } from "../src/design";
 import { contrast } from "@payroll/marketing-brand-kit";
 import { docxCheck, pdfCheck, pptxCheck, printCheck, qrCheck,
-  signatureCheck, vcardCheck } from "../src/file-checks";
+  signatureCheck } from "../src/file-checks";
 import { cardFace, letterhead, printPdf, BLEED, CARD, SAFE } from
   "../src/print";
 import { CARD_MM } from "../src/takumi-cards";
 import { chunks, deckPptx, MAX_CHARS } from "../src/pptx-out";
-import { profileDocx } from "../src/docx-out";
+import { letterheadDocx } from "../src/docx-out";
 import { encode, qrSvg } from "../src/qr";
 import { mm, rect } from "../src/page";
 import { sections } from "../src/content";
-import { vcard } from "../src/vcard";
 import { KitRefused, parseSheet } from "../src/types";
 import { edit, identity, sheet } from "./fixtures";
 
@@ -93,19 +92,6 @@ describe("email signature", () => {
   it("flags a signature over 10 KB", () => {
     expect(signatureCheck("s", html + "x".repeat(11000), []).detail)
       .toContain("over 10 KB");
-  });
-});
-
-describe("vcard check", () => {
-  it("flags a card with no phone, wrong version or missing name", () => {
-    const c = vcardCheck("v", "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:A\r\n" +
-      "END:VCARD\r\n", ["B"]);
-    expect(c.ok).toBe(false);
-    expect(c.detail.join(" ")).toMatch(/4\.0/);
-    expect(c.detail.join(" ")).toMatch(/no FN B/);
-    expect(c.detail.join(" ")).toMatch(/no phone/);
-    expect(vcardCheck("v", vcard(en, ar, 0), ["Mariam Al Hosani"]).ok)
-      .toBe(true);
   });
 });
 
@@ -189,7 +175,7 @@ describe("print pieces", () => {
 describe("docx and deck checks", () => {
   it("flags a DOCX with no right-to-left markup for an Arabic edition",
     async () => {
-      const docx = await profileDocx(identity, en);
+      const docx = await letterheadDocx(identity, en);
       const c = docxCheck("d", docx, "ar", ["Kuthban Contracting LLC"]);
       expect(c.ok).toBe(false);
       expect(c.detail.join(" ")).toMatch(/right-to-left paragraph/);

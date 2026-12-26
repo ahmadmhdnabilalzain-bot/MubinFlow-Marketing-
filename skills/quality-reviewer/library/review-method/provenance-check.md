@@ -125,8 +125,9 @@ file says what the file can show.
 
 ## 5. Choosing
 
-- **A supplier's stock or UGC with a "not AI" claim:** the full method;
-  the claim rests on raw files or a record, with the manifest as support.
+- **A supplier's stock or customer footage with a "not AI" claim:** the full
+  method; the claim rests on raw files or a record, with the manifest as
+  support.
 - **Our own generated output going to a client:** the disclosure record
   from the tool's own report; the manifest check confirms the tool wrote
   one and that the final export kept it. An export that stripped it is

@@ -178,7 +178,7 @@ describe("tool host: escalate", () => {
 describe("tool host: platform_read", () => {
   const q = { client: CLIENT, platform: "instagram",
     question: "results" };
-  it("returns the answer as data, cut to a size", async () => {
+  it("returns the answer as data, in parts that join to it all", async () => {
     const r = await m2aRig();
     const { task, step } = await runFor(r, "performance-lead", "start",
       "performance-report");
@@ -189,7 +189,13 @@ describe("tool host: platform_read", () => {
     expect(a.ok).toBe(true);
     expect(a.output.asData).toBe(true);
     expect(a.output.dataText.length).toBeLessThanOrEqual(12);
-    expect(a.output.cut).toBe(true);
+    const got = [a.output.dataText as string];
+    for (let part = 2; part <= a.output.parts; part += 1) {
+      got.push(ASK(await host.call("platform_read", { ...q, part }))
+        .output.dataText);
+    }
+    expect(a.output.parts).toBeGreaterThan(1);
+    expect(() => JSON.parse(got.join(""))).not.toThrow();
   });
   it("refuses a platform that is not linked, and another client",
     async () => {

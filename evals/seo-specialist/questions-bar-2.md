@@ -24,4 +24,4 @@ What must match between a product feed and its page?
 Expected: Price, availability, shipping and returns; mismatches cause
 disapproval.
 
-File: playbooks/marketplace-and-feed-seo.md
+File: playbooks/product-feed-seo.md

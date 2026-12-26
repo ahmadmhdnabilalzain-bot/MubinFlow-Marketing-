@@ -36,8 +36,8 @@ const gated = <A extends Keyed>(f: (c: string, i: A) => Ans<object>) =>
 
 const AUDIENCE = "Meta's saved_audiences edge page says creating is not "
   + "possible there, and its node page was not found; an audience's "
-  + "targeting goes into each ad set of a plan instead. A customer list "
-  + "needs the client's consent record, which this unit does not hold";
+  + "targeting goes into each ad set of a plan instead. We build no "
+  + "audience from a customer list";
 const RAISE = "raising a total needs a limit from the caller, which "
   + "this call has no place for; make a new plan within a new limit";
 

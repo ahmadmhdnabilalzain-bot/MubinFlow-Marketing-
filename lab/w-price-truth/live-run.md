@@ -5,14 +5,14 @@ Command, from `packages/runner`:
 
 `PT_REPLAY=<first-run events> node --import tsx ../../lab/w-price-truth/live-run.ts <out>`
 
-The real costing analyst and the real account manager (Claude Sonnet 5.5,
+The real project manager and the real account manager (Claude Sonnet 5.5,
 no Opus, no Gemini) take one realistic case through the real tool host:
 a salon (fictional) that buys a website, a logo with full identity and
 social package 1. Then the coded quote and the coded order flow price it.
 
 ## What the agents did
 
-1. **Costing analyst, live** (`live/1-costing-analyst-first-run-events.json`):
+1. **Project Manager, live** (`live/1-project-manager-first-run-events.json`):
    20 turns, USD 0.4392. It read its template and `price-rule.md`, costed
    the three items on the rate card, and wrote a cost-model that the tool
    host's shape check accepted after several corrections. The store refused
@@ -32,7 +32,7 @@ social package 1. Then the coded quote and the coded order flow price it.
 
    The document is `live/cost-model-from-the-real-agent.json`. No line
    carries a multiplier; the price is the sum of the table prices.
-2. **Costing analyst, asked for an unpriced item** (`live/2-unpriced-probe-events.json`):
+2. **Project Manager, asked for an unpriced item** (`live/2-unpriced-probe-events.json`):
    17 turns, USD 0.1994. The host answered one attempt with
    `not-ready: the cost model sells Social package 1: Social package 1:
    no price: the owner sets it.` (the agent had named the item by words,

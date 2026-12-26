@@ -1,11 +1,11 @@
 // What the owner's own files decide about the knowledge map (LEDGER
-// 4on, 4rw, 4tz): each check returns its faults, [] when the map holds
+// 4on, 5di, 4tz): each check returns its faults, [] when the map holds
 // to them. `repoFaults` runs them all; tools/build-pool.mjs refuses on
 // any.
 import fs from "node:fs";
 import path from "node:path";
 import { plan, loadMap, staleLeftOut } from "./pool-map.mjs";
-import { SERVICES, UGC_PACKS, resolve, dirOf } from "./pool-packs.mjs";
+import { SERVICES, PICTURE_PACKS, resolve, dirOf } from "./pool-packs.mjs";
 import { WEB_ORDER, FILE_OWNERS, OWNERS } from "./pool-steps.mjs";
 
 const json = (root, f) => JSON.parse(fs.readFileSync(path.join(root, f),
@@ -53,13 +53,13 @@ export function doorFaults(root, map, reg) {
   return faults;
 }
 
-/** Pack rules equal 4on (the map's aliases), UGC added for its packs. */
+/** Pack rules equal 4on (the map's aliases), plus pictures and video. */
 export function packFaults(root, map) {
   const faults = [], rows = json(root, "org/pack-services.json").packs;
   for (const [id, row] of Object.entries(rows)) {
     const want = resolve(row, map.aliases, map.ignore);
-    const ugc = UGC_PACKS.includes(id) ? ["ugc-photo-video"] : [];
-    const exp = SERVICES.filter((s) => want.includes(s) || ugc.includes(s));
+    const held = PICTURE_PACKS.includes(id) ? ["pictures-and-video"] : [];
+    const exp = SERVICES.filter((s) => want.includes(s) || held.includes(s));
     const dir = dirOf(id, root);
     const rule = map.sources.find((r) => r.match === dir && !r.pattern);
     if (!rule) { faults.push(`${id}: no rule in the map`); continue; }
@@ -92,7 +92,7 @@ export function fileFaults(root, map) {
   return faults;
 }
 
-/** Order steps (4rw, 4gl): a step is carried whole only where it is
+/** Order steps (5di, 4gl): a step is carried whole only where it is
  * owned; a website order file is an order step of the website only. */
 export function stepFaults(root, map) {
   const faults = [], by = seats(root, map);

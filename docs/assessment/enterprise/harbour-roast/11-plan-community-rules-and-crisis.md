@@ -1,6 +1,6 @@
 # 11. Plan: community rules and the crisis plan (screen: plan)
 
-Producer: community-manager. Reviews: arabic-editor. Sign-off:
+Producer: social-media-manager. Reviews: arabic-editor. Sign-off:
 account-manager. Client approves; a person releases. When the client
 chooses "agents reply" (04), the released rules become the standing
 release `reply-rules`. Shape: `community-rules`. Rehearsal.
@@ -34,7 +34,7 @@ release `reply-rules`. Shape: `community-rules`. Rehearsal.
 - App help (login, points not showing): machine gives the three
   standard steps and the help route; any account detail goes private.
 - Complaint, service (cold drink, wait, staff): machine drafts and the
-  community manager sends; apology plus a private route; no refund or
+  social media manager sends; apology plus a private route; no refund or
   gift in public unless the client contact says so.
 - Allergy, safety, hygiene: level 2 at once; a person; no machine reply.
 - Reviews on Google: machine drafts in the language of the review; a
@@ -113,7 +113,7 @@ no political stance.
 
 ## Timeline
 
-- T+0 (21:40 Thu): the community manager's listener sees the spike.
+- T+0 (21:40 Thu): the social media manager's listener sees the spike.
   Within 5 minutes: safe stop on all automatic replies; level rated 2,
   re-rated every 30 minutes; the time logged.
 - T+15: counts and reposts show level 3. The duty phone goes to the
@@ -179,7 +179,7 @@ alone), a thank-you to supporters in the thread.
 
 On 14 April, a one-hour table-top with the Marketing Director, the
 Gulf Brand Manager, the venue manager and the account manager (people).
-The agents play the listener, the community manager and the social
+The agents play the listener, the social media manager and the social
 manager; the facilitator releases three injects (the spike, a press
 call, a staff photo shared). Pass: safe stop within 5 minutes, level 3
 named within 15, the single line out within 60, no reply after it.

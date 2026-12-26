@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const read = (f) => readFileSync(f, 'utf8');
-const sd = (f) => read(`skills/sound-designer/${f}`);
+const sd = (f) => read(`skills/sound-design/${f}`);
 
 test('d9 destination table and Choosing hold the read figures', () => {
   const t = sd('frameworks/levels-ducking-and-bands.md');
@@ -28,14 +28,14 @@ test('d9 sources block S12802 to S12805 is present', () => {
 test('edge: every playbook and framework has a Choosing section', () => {
   const dirs = ['playbooks', 'frameworks'];
   for (const d of dirs) {
-    for (const f of readdirSync(`skills/sound-designer/${d}`)) {
+    for (const f of readdirSync(`skills/sound-design/${d}`)) {
       assert.ok(sd(`${d}/${f}`).includes('## Choosing'), `${d}/${f}`);
     }
   }
 });
 
 test('d9 eval file has at least 15 questions', () => {
-  const q = read('evals/sound-designer/d9-questions.md');
+  const q = read('evals/sound-design/d9-questions.md');
   assert.ok((q.match(/^### Q\d+/gm) || []).length >= 15);
   assert.ok((q.match(/\(selection\)/g) || []).length >= 5);
 });

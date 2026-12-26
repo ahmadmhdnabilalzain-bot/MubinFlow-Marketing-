@@ -1,4 +1,4 @@
-# Scenarios: quality reviewer (disclosure and creators)
+# Scenarios: quality reviewer (disclosure)
 
 Each gives the full input. The agent has the pack only. All clients
 and figures are made up. Today is 2026-12-10.
@@ -31,14 +31,6 @@ credentials; the host's reader shows them on the final export. The
 account lead says the platform will read them and label the ad, so no
 visible label is needed. Decide.
 
-## Scenario 21: a creator's piece with a missing permit
-
-Daleel hires a creator for a Reel. Final file received. The agreement
-is signed; the permit number field is empty; the creator says it is
-being renewed. The Reel's claims match the log; the sponsorship line
-appears at second 5; a stock track is used with no licence on file.
-Review it.
-
 ## Scenario 22: three screens of marks
 
 Daleel's chain for P4: a generated still, a designer composite, a PNG
@@ -46,19 +38,3 @@ export, a JPEG for each platform. The operations manager asks you to
 state that the credentials survive to the viewer. You have no file
 from the last hop. Say what you record, and what test you propose
 and how you would pass or fail it.
-
-## Scenario 23: the creator who used a filter
-
-A creator's Sahaab Reel shows the creator's own face with a beauty
-filter and a background replaced by an AI tool; the declaration says
-"filters: yes". The clinic wants no label. Decide what the record
-says and who is told.
-
-## Scenario 24: five plans that disagree
-
-Five Harbour Roast files go out together. File 07 says the target is
-90,000 installs; file 10 says 60,000 with 90,000 as a stretch. File 17
-has "Thu 30 April 2027" and "Fri 07:00". The brief asked for an
-influencer plan and a launch event; neither is in the set. Page 2 of
-the strategy states the cost of making a film. Give your verdict and
-the faults.

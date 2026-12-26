@@ -24,7 +24,6 @@ import {
 import {
   marketingTalkTask, marketingTalkTurns,
 } from "./talks-unclosed";
-import { marketingToldCut } from "./told-cut";
 
 /** What became of a step's task. */
 export type MarketingTaskOutcome =
@@ -196,7 +195,7 @@ export async function marketingSetTask(store: MarketingStore,
       : { ...rest, state, blockedReason: blocked.reason,
         blockedAt: blocked.at,
         ...(blocked.note === undefined ? {}
-          : { blockedNote: marketingToldCut(blocked.note, 200) }) };
+          : { blockedNote: blocked.note }) };
     const w = await tx.replace(client, "task", next, t.version);
     return w.ok ? marketingOk() : marketingRefuse("store-failed", w.message);
   });

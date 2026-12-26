@@ -4,12 +4,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { marketingClientLineHeld } from "@payroll/contract";
+import { groupsOf } from "./intake-groups";
 
 const LETTERS = /[\u0600-\u06FF]/;
 const ROOT = new URL("../../../../../", import.meta.url);
 const SERVICES = ["website", "organic-social", "paid", "paid-social",
   "paid-search", "search-keywords", "search-optimisation",
-  "email-and-messaging", "conversion", "logo-identity"];
+  "logo-identity"];
 
 const load = async (gated: string[]) => {
   vi.resetModules();
@@ -24,7 +25,8 @@ const texts = (set: { service: string; name: { ar: string };
   guardrails: { directions: { ar: string[] }[] } }) => [
   set.name.ar,
   ...set.stages.flatMap((s) => [s.title.ar, ...s.questions.filter((q) =>
-    !marketingClientLineHeld(`intake-${set.service}.q.${q.id}`)).flatMap(
+    !marketingClientLineHeld(
+      `intake-${groupsOf(set.service).get(q.id)}.q.${q.id}`)).flatMap(
     (q) => [q.ar.join(" "), ...(q.choices ?? []).map((c) => c.ar)])]),
   ...set.guardrails.directions.map((d) => d.ar.join(" "))];
 
@@ -49,7 +51,7 @@ describe("the intake sets read their Arabic from the gated store", () => {
     }
   });
   it("shows the stored Arabic once the group has passed", async () => {
-    const m = await load(SERVICES.map((s) => `intake-${s}`));
+    const m = await load([...SERVICES, "every"].map((s) => `intake-${s}`));
     for (const s of SERVICES) {
       const set = m.marketingIntakeSet(s as never);
       for (const t of texts(set as never)) {

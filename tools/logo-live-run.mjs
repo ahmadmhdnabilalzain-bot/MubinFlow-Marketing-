@@ -102,7 +102,8 @@ export async function main() {
   // the brief of this made-up cafe is the fixture's; no agent writes it
   const brief = async () => ({ ok: true, reviewer: 'stand-in',
     brief: 'Zaytoon Cafe: the fixture brief.' });
-  const m = { ...makers({ st, ask, seatAsk, readBack, symbols }), brief };
+  const m = { ...makers({ st, ask, seatAsk, readBack, symbols, job: JOB }),
+    brief };
 
   const WP = '../packages/worker-service/src';
   const { logoOrderPorts, logoJobs } = await import(`${WP}/logo-ports.ts`);

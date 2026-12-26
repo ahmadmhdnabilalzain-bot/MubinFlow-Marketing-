@@ -11,7 +11,7 @@ addresses are invented). Command:
 (run on the code of this branch before the judging-hold guard below.)
 
 What ran for real: the order job (packages/worker-service logoJobs) over
-the real makers: the logo designer's agent (Sonnet) for routes and the
+the real makers: the Brand Identity Designer's agent (Sonnet) for routes and the
 adjustment and the revision; the library's marks drawn as real lockups;
 the business kit (cards, signatures, vcards, profile, letterheads) and
 four vector stamps, in English and Arabic, with all 55 of its own

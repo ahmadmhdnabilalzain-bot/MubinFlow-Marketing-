@@ -22,12 +22,12 @@ keylines?
 Equal-area keylines; the same box makes a circle look small beside a
 square. `optical-correction.md` [S15200].
 
-### Q4 What layout size does Apple give for an iOS app icon and for watchOS?
-1024 by 1024 px for iOS, iPadOS, macOS and visionOS; 1088 by 1088 for
-watchOS; tvOS 800 by 480. `marks-that-scale.md` [S15206].
+### Q4 Which web icon files does a site need besides the SVG favicon?
+An ICO fallback, a 180 px touch icon, 192 and 512 px manifest icons
+and a maskable 512. `marks-that-scale.md` [S3].
 
-### Q5 (expert) Which does Apple say to leave to the system in a layered icon?
-Highlights, shadows between layers, bevels, blurs and glows.
+### Q5 (expert) Which two things does a small icon avoid to stay crisp?
+Thin lines and sharp corners; text only when essential.
 `marks-that-scale.md` [S15206].
 
 ### Q6 (selection)
@@ -262,17 +262,19 @@ foil. `marks-for-making.md`.
 A missing dot makes another word; the maker may drop fine dots.
 `marks-for-making.md`.
 
-### Q56 (selection) A one-week brief needs a name drawn. Set, adjust or custom?
-Set (licensed face, spaced by hand); custom needs time.
-`write-the-concepts.md`, `lettering-and-letterforms.md`.
+### Q56 (selection) A plain wordmark is the obvious answer and it is right
+for this heritage client. Reject it as too safe?
+No: keep it and say why in the client's own terms; sometimes the plain choice
+is the idea. `write-the-concepts.md`.
 
 ### Q57 (expert) What makes a test sheet's threshold useful?
 The pass number is written before the render, not after.
 `size-test-sheet.md`.
 
-### Q58 (selection) A client's main use is an app icon. Which real-device check?
-The client's developer views it on a phone beside system icons;
-until then it is marked open. `size-test-sheet.md`.
+### Q58 (selection) A client's home-screen icon is made. Which real-device
+check?
+The client's developer views it on a phone beside other icons; until
+then it is marked open. `size-test-sheet.md`.
 
 ### Q59 (expert) What does the SIL Open Font License require of a derivative?
 Conditions on the name of a derivative; read the licence text itself.

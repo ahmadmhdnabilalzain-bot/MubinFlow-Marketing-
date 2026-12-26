@@ -37,7 +37,7 @@ File: `sound-in-blender.md`
 ### E102
 (S) A dialogue-heavy film?
 
-Expected answer: A DAW and a sound designer; Blender is not a mixing console.
+Expected answer: A DAW and the sound pass; Blender is not a mixing console.
 File: `sound-in-blender.md`
 
 ### E103

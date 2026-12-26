@@ -71,8 +71,7 @@ const WEBSITE_ONLY = ["template-art", "cd-judge", "mockup-beat",
   "shaders-beat", "floor-all", "effects-imagery-judge"];
 const ONE = { "scheduler-scenario": "social-campaigns",
   "floor-social": "social-content", "logo-beat": "logo-and-identity",
-  "logo-live-run": "logo-and-identity", "card-art": "logo-and-identity",
-  "profile-pictures": "social-content" };
+  "logo-live-run": "logo-and-identity", "card-art": "logo-and-identity" };
 export const SERVICE_BY_PATH = {
   ...Object.fromEntries(WEBSITE_ONLY.map((n) => [`tools/${n}.mjs`,
     ["website", WEB]])),

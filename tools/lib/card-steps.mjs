@@ -9,7 +9,8 @@ import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { fileCardRows, talkReply } from './card-talk-step.mjs';
+import { carryTalks, fileCardRows, heldAsFiled, talkReply, talkWaits }
+  from './card-talk-step.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
 import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
@@ -72,12 +73,16 @@ function filed(file) {
 async function cardsStep({ file, deps, jobNumber }) {
   const order = readOrder(file);
   const dir = path.join(docsDir(file), 'journal', 'cards');
-  const asked = askedAfresh(filed(file));
+  const before = filed(file);
+  const waits = heldAsFiled(file, before, jobNumber);
+  if (waits) return fail('failed', waits);
+  const asked = askedAfresh(before);
   const d = { models: deps.models, job: jobNumber, jobsRoot: deps.jobsRoot,
     ask: afreshAsk(keptOnly(deps.ask), (call) => journaled(dir, 'cards',
       call), deps.models, asked) };
-  const rec = await runCards(order, d);
+  const rec = await carryTalks(await runCards(order, d), before, file, d);
   const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec, asked,
+    ...(talkWaits(rec) ? { rowFiled: true } : {}),
     at: new Date().toISOString() };
   const doc = fileDoc(file, 'concept-cards', body);
   await fileCardRows(file, rec, d);

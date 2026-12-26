@@ -1,15 +1,15 @@
-// Shared by the tests: the CRM connector and the email connector, each
-// on its own recorded stand-in (no live call), a clock fixed to Monday
-// 11:00 Gulf time, one form spec and a post that a person would send.
+// Shared by the tests: the CRM connector on its recorded stand-in and
+// the plain mail door on a recorded transport (no live call), a clock
+// fixed to Monday 11:00 Gulf time, one form spec and a post that a
+// person would send.
 import { randomUUID } from "node:crypto";
 import {
   CLIENT, json, rig as crmRig, START, type Route,
 } from "../../connect-crm/tests/kit";
-import { DOMAIN, rig as mailRig, type World }
-  from "../../connect-email/tests/kit";
-import { createFormHandler, emailInbox, type Doors } from "../src";
+import { createFormHandler, plainInbox, type Doors, type InboxNote }
+  from "../src";
 
-export { CLIENT, DOMAIN, START, json };
+export { CLIENT, START, json };
 export const T0 = Date.parse(START);
 
 export const upsertOk: Route = (r, u) => r.method === "POST"
@@ -30,16 +30,23 @@ export const post = (over: object = {}) => ({ formId: "contact",
   consent: "on", openedAt: String(T0 - 60_000),
   consentAt: String(T0 - 5_000), ...over });
 
+/** The transport: keeps each note it took; `down` makes it refuse. */
+export function outbox(down = false) {
+  const sent: InboxNote[] = [];
+  return { sent, send: async (note: InboxNote) => {
+    if (down) throw Object.assign(new Error("down"),
+      { code: "provider-down" });
+    sent.push(note);
+    return { messageId: `msg-${sent.length}` };
+  } };
+}
+
 export async function world(route: Route = upsertOk,
-  w: Partial<World> = {}, s: object = spec()) {
+  w: { down?: boolean } = {}, s: object = spec()) {
   const crm = await crmRig(route);
-  const mail = await mailRig(w);
-  const inbox = emailInbox(mail.email, { domain: DOMAIN,
-    from: { address: `hello@${DOMAIN}`, name: "Demo Bakery" },
-    authorisedAt: "2026-12-01T08:00:00.000Z",
-    unsubscribe: { urlTemplate: "https://demobakery.example/u/{id}" } });
-  const doors: Doors = { crm: crm.crm, inbox, cap: crm.cap,
-    clock: crm.host.ports.clock };
+  const mail = outbox(w.down);
+  const doors: Doors = { crm: crm.crm, inbox: plainInbox(mail.send),
+    cap: crm.cap, clock: crm.host.ports.clock };
   return { crm, mail, doors, form: createFormHandler(s, doors) };
 }
 export type World2 = Awaited<ReturnType<typeof world>>;

@@ -3,7 +3,7 @@
 // the agency does not post.
 import { describe, expect, it } from "vitest";
 import { inflateRawSync } from "node:zlib";
-import { contentZip, NOT_POSTED, type ContentPiece } from
+import { contentZip, HOW_POSTED, type ContentPiece } from
   "../src/server/content-zip";
 
 function read(buf: Buffer): Map<string, string> {
@@ -43,8 +43,8 @@ describe("the content zip", () => {
       piece("2026-12-20", "Instagram")] });
     if (!r.ok) throw new Error(r.reason);
     const z = read(r.zip);
-    expect(z.get("README.txt")).toContain("we do not post it");
-    expect(z.get("README.txt")).toBe(`${NOT_POSTED}\n`);
+    expect(z.get("README.txt")).toContain("we schedule it");
+    expect(z.get("README.txt")).toBe(`${HOW_POSTED}\n`);
     expect([...z.keys()].sort()).toEqual([
       "2026-12-20-instagram-01/caption.txt",
       "2026-12-20-instagram-01/reel-one.mp4",
@@ -74,10 +74,9 @@ describe("the content zip", () => {
         .toBe("date,platform,folder,caption,caption_ar,files");
       const g = z.get("usage-guide.txt")!;
       expect(g).toContain("How to use your content package");
-      // no `social` line has judged Arabic, so the guide has no Arabic
-      // half rather than the English twice
+      // lines of the guide are held, so it has no Arabic half at all
       expect(g).not.toContain("=".repeat(40));
-      expect(g).toContain("we do not post it");
+      expect(g).toContain("we schedule it");
       expect(g).not.toMatch(/team member|someone from|our staff/i);
     });
   it("refuses a day that is not a day", () => {

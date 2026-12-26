@@ -34,7 +34,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 3: senior tells: one hour, one light direction, one lens family and one
   palette per scene; changes only at a scene change and written in the row;
   face reads as a different person with a new lens or light; regenerates shot
-  4 to the scene settings; gives the sheet to the colourist; grade is not used
+  4 to the scene settings; gives the sheet to the film editor; grade is not used
   to hide a mismatch.
 
 ## Scenario M5: the client's own product

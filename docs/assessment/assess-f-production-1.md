@@ -1,9 +1,9 @@
 # Assessment F: production (part 1 of 3)
 
-Group F: film-editor, colourist, compositor, sound-designer,
+Group F: film-editor, colour-grading, compositing, sound-design,
 generation-specialist. Assessed on branch claude/assess-f, cut from the
-integration branch at 9d618053 (2026-12-10). Part 2 holds compositor
-and sound-designer; part 3 holds generation-specialist. The
+integration branch at 9d618053 (2026-12-10). Part 2 holds compositing
+and sound-design; part 3 holds generation-specialist. The
 bullet-by-bullet ratings are in `rating-<agent>.md`; each
 senior bar is in `bars/<agent>.md`.
 
@@ -32,7 +32,7 @@ senior bar is in `bars/<agent>.md`.
   Partnership on AI. Refused or empty: Bayt, GulfTalent, Indeed,
   Netflix partner help, VES, AES, the UAE Media Council site.
   Genuine senior UAE job specs found: film editor 4, AI video 4 (none
-  with a lead title), colourist 0, compositor 0, sound designer 0. The
+  with a lead title), colour-grading 0, compositing 0, sound-design 0. The
   bars for those three rest on a standards page, adjacent postings and
   the owner's floor; that is a gap in the evidence, not a finding that
   the roles do not exist in Dubai.
@@ -41,18 +41,15 @@ senior bar is in `bars/<agent>.md`.
 
 | Agent | Verdict | Tests | Gap that matters |
 |---|---|---|---|
-| film-editor | Senior reviewer | 3,3,3; probe sound | no edit tools |
-| colourist | Senior reviewer | 3,3,3; probe sound | cannot see |
-| compositor | Not ready | 3,3,3; probe sound | desk work is a person's |
-| sound-designer | Senior reviewer | 3,3,3; probe sound | cannot hear |
+| film-editor | Not ready | 3,3,3; probe sound | no tools, sight or hearing |
 | generation-specialist | Senior reviewer | 3,3,3; probe sound | no live key |
 
 Bar ratings (bullets: Exceeds, Matches, Partial, Missing, Untested,
 Route):
 - film-editor 24: 0, 12, 4, 4, 3, 1
-- colourist 25: 0, 14, 9, 0, 0, 2
-- compositor 25: 0, 14, 6, 2, 1, 2
-- sound-designer 25: 0, 15, 7, 0, 1, 2
+- colour-grading 25: 0, 14, 9, 0, 0, 2
+- compositing 25: 0, 14, 6, 2, 1, 2
+- sound-design 25: 0, 15, 7, 0, 1, 2
 - generation-specialist 24: 1, 15, 5, 1, 1, 1
 (Each row sums to its bullet total; checked against the rating files.)
 
@@ -202,7 +199,7 @@ Route 1 (24 bullets).
 
 ---
 
-## colourist
+## colour-grading
 
 ### Job
 Grades the signed rough cut: a `look` (CDL plus at most one LUT in a
@@ -239,13 +236,13 @@ master to the film-editor. Reports to the Creative Director.
   own; it reasons from readings it is given. Blender part 2 (arriving).
 
 ### Senior benchmark and side by side
-Bar: `bars/colourist.md`. Ratings and gaps: `rating-
-colourist.md`. No genuine UAE senior colourist posting was found. The
+Bar: `bars/colour-grading.md`. Ratings and gaps: `rating-
+colour-grading.md`. No genuine UAE senior grading artist posting was found. The
 bar uses the Colorist Society role page, ACES, ITU BT.2020 (metadata
 only), the Blackmagic training page, adjacent postings (Kayali, Huda
 Beauty stills post, Visioneers) and the owner's floor.
 
-### Blind tests (against `evals/colourist/rubric.md`)
+### Blind tests (against `evals/colour-grading/rubric.md`)
 - Routine, scenario 1 "three-shot film": 3. s1 as hero, faces judged
   per band, teal kept off skin, window pulled softly, banding cured
   gently with 1.5 per cent grain, CDL plus one LUT, refusals named with
@@ -296,37 +293,37 @@ Three changes, in order:
 Two findings from the rating work:
 - The pack uses skin windows and `protectSkin`, but
   `skills/blender/engine-support.md` says the default engine refuses a
-  grade inside a mask and skin protection in a look. The colourist pack
+  grade inside a mask and skin protection in a look. The colour-grading pack
   does not say so; a plan could promise what the engine refuses.
 - The pack and the rubric disagree on the Instagram HDR row.
 
 Gaps to close (from the bullet ratings):
 - Resolve node-based finishing: node-tree procedure, Studio features,
   ACES menu steps, and state film_finish is Blender-only unless the
-  host passes Resolve; pack: colourist
+  host passes Resolve; pack: colour-grading
 - Cross-tool fluency: add which-tool-for-what for Baselight, Lumetri
   and CapCut and whether the CDL, LUT and EDL route covers each; pack:
-  colourist (Lumetri, CapCut: video-editing)
+  colour-grading (Lumetri, CapCut: video-editing)
 - Secondary grading: state the engine refuses local grades and skin
   protection, give the workaround (whole-clip grade, separate pass,
-  retake), drop `protectSkin` as available; pack: colourist
+  retake), drop `protectSkin` as available; pack: colour-grading
 - Retention and hook through the grade: opening seconds, cover frame,
-  subject separation checks on a phone; pack: colourist
+  subject separation checks on a phone; pack: colour-grading
 - Brand visual consistency across media: stills, thumbnail and web
-  hero looks from the same reference frames; pack: colourist
+  hero looks from the same reference frames; pack: colour-grading
 - Shoot partnership: a brief for shooters (chart, white balance,
-  exposure, profile, Gulf midday and mall light); pack: colourist
+  exposure, profile, Gulf midday and mall light); pack: colour-grading
 - Variants and same-day turnaround: ratio checks, event procedure
-  with a stored look; pack: colourist
+  with a stored look; pack: colour-grading
 - Deliverables to spec: master codec and bit depth, TV, cinema, and
-  outdoor masters; pack: colourist (platform-specs)
+  outdoor masters; pack: colour-grading (platform-specs)
 - Arabic localisation: contrast figure, Arabic and English variant
-  check; pack: colourist
+  check; pack: colour-grading
 - Route lines to add: display calibration (name the target, room and
   what a person does) and client-in-the-room (live look session, A/B,
-  recorded approval); pack: colourist
+  recorded approval); pack: colour-grading
 - Also align the pack and rubric on the Instagram HDR row; pack:
-  colourist, evals
+  colour-grading, evals
 
 Ratings count: Exceeds 0, Matches 14, Partial 9, Missing 0,
 Untested 0, Route 2 (25 bullets).

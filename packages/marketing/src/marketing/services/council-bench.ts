@@ -7,7 +7,6 @@ import type {
 } from "@payroll/contract";
 import { z } from "zod";
 import { jsonOf } from "./council-prompts";
-import { marketingToldCut } from "./told-cut";
 
 /** The owner's numbered items, as plain lines. Fewer than five is an
  * error: the reference is not the owner's five. */
@@ -31,7 +30,7 @@ const SYSTEM = [
   "suite. You do not know who wrote either. Judge the sets, not the",
   "wording: boldness, how different the five are from each other, and",
   'fit for the business. Answer {"better": "X" | "Y" | "tie", "why":',
-  "one short paragraph}.",
+  "all your reasons, in full}.",
 ].join(" ");
 
 const Verdict = z.object({ better: z.enum(["X", "Y", "tie"]),
@@ -57,7 +56,7 @@ export function readVerdict(text: string, flip: boolean):
   { verdict: "council" | "reference" | "tie"; why: string } {
   const v = Verdict.parse(jsonOf(text));
   const council = flip ? "Y" : "X";
-  return { why: marketingToldCut(v.why, 600),
+  return { why: v.why,
     verdict: v.better === "tie" ? "tie"
     : v.better === council ? "council" : "reference" };
 }

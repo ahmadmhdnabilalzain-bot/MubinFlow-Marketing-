@@ -5,7 +5,7 @@ website, written after `website-visuals` and `website-copy` are signed off:
 each page designed around the approved pictures. Words a visitor reads or
 clicks (headline, buttons, prices, legal lines) are live text in code, never
 pixels in a picture; a picture may be split into layers for depth.
-`quality-reviewer` and `cro-specialist` check each page; the
+`quality-reviewer` checks each page; the
 `creative-director` approves; the animation concepts of `website-motion`
 come after. It stays inside the agency: the owner and the client are not
 approvers here and the document has no client approval or release. Where
@@ -21,8 +21,7 @@ something does not apply write "Not applicable:" and why.
   superseded
 - Built from: `website-visuals` v<n> (signed off, required);
   `website-copy` v<n> (signed off, required)
-- Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD;
-  `cro-specialist`: agree | change | object, YYYY-MM-DD
+- Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 
 ## Pages

@@ -12,8 +12,8 @@ export { notice } from "./notices";
 export type { Notice } from "./notices";
 export { plusPhone, splitName } from "./submission";
 export type { CrmPort, InboxAnswer, InboxNote, InboxPort } from "./ports";
-export { emailInbox } from "./inbox";
-export type { InboxConfig } from "./inbox";
+export { plainInbox } from "./inbox";
+export type { PlainSend } from "./inbox";
 export type {
   Door, Doors, Handed, Hold, Receipt, SubmitAnswer, SubmitCode,
 } from "./answer";

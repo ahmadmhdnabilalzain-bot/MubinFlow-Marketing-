@@ -146,23 +146,3 @@ File: `playbook-social-cutdown.md`
 Expected answer: Cut each length from the master; parallel jobs one per core
 for a dozen; not a delivery file as the source.
 File: `playbook-social-cutdown.md`
-
-### D97
-(E) A quiet voice and the audiogram waveform?
-
-Expected answer: A -30 dB sine drew 6 px in a 100 px box: add gain to the
-waveform branch only.
-File: `playbook-podcast-audiogram.md`
-
-### D98
-(S) A social clip from a podcast and the full episode for a host?
-
-Expected answer: A captioned audiogram; the audio file with metadata and
-chapters; not a video render.
-File: `playbook-podcast-audiogram.md`
-
-### D99
-(E) How do you find a place to cut a clip?
-
-Expected answer: `silencedetect=n=-40dB:d=0.3`, cutting inside a pause.
-File: `playbook-podcast-audiogram.md`

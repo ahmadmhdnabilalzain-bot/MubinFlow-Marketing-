@@ -5,7 +5,6 @@ import type { Evidence, Finding, Level, Owner } from "./types";
 type Meta = [Level, Owner, string, string];
 const SEO: Owner = "seo-specialist";
 const WEB: Owner = "web-developer";
-const CRO: Owner = "cro-specialist";
 const ARB: Owner = "arabic-editor";
 
 export const RULES: Record<string, Meta> = {
@@ -102,18 +101,18 @@ export const RULES: Record<string, Meta> = {
     "Resize and compress; serve WebP or AVIF."],
   "image-broken": ["medium", WEB, "Images that do not load",
     "Fix or remove each image address."],
-  "no-contact-route": ["medium", CRO, "No way to get in touch on home",
+  "no-contact-route": ["medium", WEB, "No way to get in touch on home",
     "Put a phone number, WhatsApp link, email or form on the home page."],
-  "cro-cta-missing": ["medium", CRO, "No call to action found",
+  "cro-cta-missing": ["medium", WEB, "No call to action found",
     "Add one clear action (book, call, order, WhatsApp) near the top."],
-  "cro-cta-below-fold": ["medium", CRO,
+  "cro-cta-below-fold": ["medium", WEB,
     "The first call to action comes late in the page",
     "Move one clear action into the first screen (a markup-order "
     + "estimate, not a layout measure)."],
-  "cro-form-long": ["low", CRO, "Forms that ask for many fields",
+  "cro-form-long": ["low", WEB, "Forms that ask for many fields",
     "Ask only for what a reply needs (a name and one contact route); "
     + "collect the rest after the first reply."],
-  "cro-no-trust-marks": ["low", CRO, "No trust marks on the home page",
+  "cro-no-trust-marks": ["low", WEB, "No trust marks on the home page",
     "Show proof the client really holds: reviews, a licence number, "
     + "a guarantee, years or clients served."],
   "engine-raw-html-thin": ["medium", SEO,

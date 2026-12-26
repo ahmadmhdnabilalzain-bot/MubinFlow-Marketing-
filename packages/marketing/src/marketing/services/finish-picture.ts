@@ -56,7 +56,7 @@ export async function marketingKeepPictures(env: MarketingToolEnv,
       ...(f ? { file: f.ref, profile: f.profile } : {}),
       outcome: f ? "done" : j.state === "failed"
         || j.state === "not-connected" ? "failed" : "refused",
-      ...(f ? {} : { reason: (j.message ?? "no file").slice(0, 300) }),
+      ...(f ? {} : { reason: (j.message ?? "no file") }),
       at: j.at });
     if (!last.ok) return last;
   }

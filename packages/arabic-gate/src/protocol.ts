@@ -3,7 +3,7 @@
 // reads: a line that starts with a keyword begins a record; any other
 // line continues the one before.
 //   VERDICT: pass | faults
-//   SAID: <one sentence, the seat's own words for the talk on it>
+//   SAID: <all the seat has to say, own words for the talk on it>
 //   FAULT <line id>: <what is wrong> | FIX: <the corrected Arabic>
 //   CLEAR <ref>: <why the checker's finding is not a fault>
 //   LINE <line id>: <the corrected Arabic>
@@ -46,7 +46,7 @@ export function reviewTask(role: "editor" | "second",
     + `Findings of the checkers run on this machine (each must be a CLEAR `
     + `with a reason, or a FAULT):\n${f}\n\nAnswer only in these lines: `
     + "one VERDICT line (pass only if no fault stands), one SAID line "
-    + "(one sentence in your words on your verdict), a FAULT line for "
+    + "(your words on your verdict, each point in full), a FAULT line for "
     + "each fault (the line id, what is wrong, and FIX: the corrected "
     + "line), and a CLEAR line for each finding above that is not a "
     + "fault. Do not review the English.";
@@ -69,7 +69,8 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
 export const receiptTask = (ruling: string): string =>
   `The ruling on the text is final:\n${ruling}\nAnswer only in two lines: `
   + "CONFIRMED: yes if you have it and accept it, else CONFIRMED: no; "
-  + "and SAID: <one sentence in your words on what you now do>.";
+  + "and SAID: <what you now do, or your question about the ruling: each "
+  + "point, in full>.";
 
 type Rec = { key: string; id: string; body: string };
 
@@ -110,8 +111,8 @@ function refsOf(id: string, body: string): string[] {
 
 /** The seat's own words in a reply, or null where it gave none. */
 export function seatWords(text: string): string | null {
-  const got = records(text, false).find((r) => r.key === "SAID")?.body;
-  return got ? got.slice(0, 300) : null;
+  const got = records(text).find((r) => r.key === "SAID")?.body;
+  return got || null;
 }
 
 /** A side's receipt of a ruling: only a plain yes confirms. */

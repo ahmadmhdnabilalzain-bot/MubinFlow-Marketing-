@@ -7,11 +7,6 @@ why not the others. Paths are under `skills/logo-designer/library/j7/`.
 ### J1 What contrast ratio does WCAG ask of normal text and of large text?
 4.5:1 for text, 3:1 for large-scale text. `colour-meaning.md` [S8300].
 
-### J2 Are logotypes held to the text contrast rule? Why test them anyway?
-No, text that is part of a logo has no contrast requirement; so the
-ratio is only a screen, and a sign needs a field test.
-`signage-and-livery.md` [S8300].
-
 ### J3 What is the range of a contrast ratio?
 1:1 (same colour) to 21:1 (black on white). `colour-meaning.md` [S8300].
 
@@ -22,42 +17,6 @@ results. `scripts/mark-checks.mjs` [S8300].
 ### J5 What contrast do graphics needed to understand content need?
 3:1 against adjacent colours (non-text contrast). `colour-meaning.md`
 [S8301].
-
-### J6 Abu Dhabi: how much of a sign may a phone number or website cover?
-At most 10 per cent of the sign area; it may be 2D. `signage-and-livery.md`
-[S8307].
-
-### J7 Which sign types may be lit from outside under version 5.0?
-Only 3D without background, and banners. Others are lit from inside.
-`signage-and-livery.md` [S8307].
-
-### J8 What is the greatest height of a horizontal sign's zone, and when
-does the sign go on the fascia?
-1 m maximum for the zone; on the fascia when the fascia is 80 cm or more.
-`signage-and-livery.md` [S8307].
-
-### J9 What is the area cap for a projecting sign and how far may it stand
-from the wall?
-0.56 m2 (75 x 75, 85 x 65 and 100 x 50 cm are the examples); up to 15 cm
-from the wall, up to 15 cm thick. `signage-and-livery.md` [S8307].
-
-### J10 (expert) A fascia zone is 6 m wide and 0.9 m high. Which lockup and why?
-Ratio about 6.7 to 1: a horizontal lockup. A stacked lockup would be 0.9 m
-tall and about 1.3 m wide and use a fifth of the width.
-`signage-and-livery.md`.
-
-### J11 (expert) Letter height for a shop sign read at 25 m?
-And what moves it?
-About 208 mm (25 mm per 3 m, judgment); Arabic 20 per cent more; the sign
-maker's figure governs. `signage-and-livery.md`, `scripts/mark-checks.mjs`.
-
-### J12 How far does a car at 60 km/h travel in 3 seconds?
-50 m. `signage-and-livery.md`, `scripts/mark-checks.mjs letter` and
-`glance`.
-
-### J13 (expert) Why is window perforated film a trap for a mark?
-It reads softer from outside; thin strokes and small Arabic vanish; test a
-sample from the film maker. `signage-and-livery.md` [judgment].
 
 ### J14 What are the two things a mock-up must not do?
 Flatter one route with a better scene, and rescue a mark that fails the
@@ -71,25 +30,6 @@ with the file. `mockups.md`.
 A photographic scene of the real frontage, with no other brand in it.
 Not a flat card (hides scale), not a render (a day to build), not a
 printed sample (money for a mark that may change). `mockups.md`.
-
-### J17 What two figures does a sonic logo's first test say, and why a phone?
-1 to 3 s starting length [judgment]; test on the worst speaker because a
-phone speaker carries little below about 300 Hz [judgment]. `sonic-logo.md`.
-
-### J18 What integrated loudness is the EBU R 128 target?
--23.0 LUFS; 1.0 LU where not practical, 0.2 LU QC (a broadcast
-convention). `sonic-logo.md` [S8308].
-
-### J19 (expert) A sting read -28.6 LUFS, -27.1 dBFS. After `loudnorm`?
-To -23 and to -16: what were the loudness and the peak?
--23.0 LUFS with -21.5 dBFS; -16.0 LUFS with -14.5 dBFS. A platform sets
-its own target: ask on the day. `sonic-logo.md`.
-
-### J20 (selection) One shop, a podcast, no video: which audio form?
-Sonic logo, jingle, sound palette or a voice sign-off?
-A voice sign-off, perhaps with a short motif; a jingle and a palette cost
-more than the shop returns; a long sonic logo has no touchpoint.
-`sonic-logo.md`.
 
 ### J21 Where does the tagline sit, and what goes first at small size?
 In its own artwork, never part of the mark; it is dropped first, so the
@@ -130,7 +70,7 @@ words). `trade-mark-search.md`, `cultural-review.md` [S8305].
 
 ### J29 Which kinds of mark does the UAE law list beyond words and logos?
 3D, colour, sound, scent, hologram, position and motion marks.
-`sonic-logo.md`, `trade-mark-search.md` [S8305].
+`trade-mark-search.md` [S8305].
 
 ### J30 (selection) Final mark, retail brand: which depth of screen?
 Knockout, class sweep or the agent's register search?
@@ -202,3 +142,7 @@ UFO: a folder of plain files, human readable and application independent
 ### J44 Which licence is the common open font choice, since when?
 SIL Open Font License 1.1, unchanged since 2007 [S8314].
 `custom-typeface.md`.
+
+### J45 (selection) A mark for a retail brand: quick knockout or sweep?
+The class sweep: all variants, neighbour classes and an image search; a
+quick knockout fits routes only. `trade-mark-search.md`.

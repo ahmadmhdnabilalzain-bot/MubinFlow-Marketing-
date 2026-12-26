@@ -25,85 +25,7 @@
     "Owner, LEDGER 5av; 4pa and 4zm for the two models"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "packages/media-gen/src",
-     "file": "video-routing.ts",
-     "line": 21,
-     "says": [
-      "Every clip without a Happy Wan limit goes to Muse as the cheaper."
-     ],
-     "becomes": [
-      "Kept results and a small test choose; price only between equals."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "performance-prompts.md",
-     "line": 66,
-     "says": [
-      "Muse for UGC and talking; Happy Wan for sport, dance, physics."
-     ],
-     "becomes": [
-      "Starting points only; the per-shot results decide."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/playbooks",
-     "file": "choose-the-model.md",
-     "line": 58,
-     "says": [
-      "Muse where live action, UGC or cinematic feel at 720p serves."
-     ],
-     "becomes": [
-      "Same condition as above."
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "video-from-text.md",
-     "line": 112,
-     "says": [
-      "Muse for live action, UGC, cinematic; Happy Wan for limits."
-     ],
-     "becomes": [
-      "Same condition as above."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "makers-video.md",
-     "line": 16,
-     "says": [
-      "Muse for live action, UGC, cinematic at 720p."
-     ],
-     "becomes": [
-      "Same condition as above."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "recipe-happy-wan.md",
-     "line": 132,
-     "says": [
-      "Under 15 s, one shot, no frame: Muse."
-     ],
-     "becomes": [
-      "Same condition as above."
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "model-parameters.md",
-     "line": 51,
-     "says": [
-      "The Muse rows that follow name it first choice for live action."
-     ],
-     "becomes": [
-      "Same condition as above."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "picture-models",
@@ -122,107 +44,7 @@
     "Owner, LEDGER 4zm, in place of 4pc"
    ],
    "date": "2026-12-22",
-   "places": [
-    {
-     "dir": "packages/media-gen/src",
-     "file": "video-routing.ts",
-     "line": 8,
-     "says": [
-      "Pictures are Nano Banana 3 only."
-     ],
-     "becomes": [
-      "Three picture models, by kind of picture."
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "choosing-models.md",
-     "line": 31,
-     "says": [
-      "No other picture model is a route."
-     ],
-     "becomes": [
-      "Name the three."
-     ]
-    },
-    {
-     "dir": "skills/creative-director/frameworks",
-     "file": "ai-asset-direction.md",
-     "line": 26,
-     "says": [
-      "Nano Banana 3 is the only picture maker."
-     ],
-     "becomes": [
-      "Name the three."
-     ]
-    },
-    {
-     "dir": "skills/graphic-designer",
-     "file": "tools.md",
-     "line": 83,
-     "says": [
-      "Nano Banana 3 only."
-     ],
-     "becomes": [
-      "Name the three."
-     ]
-    },
-    {
-     "dir": "skills/graphic-designer/frameworks",
-     "file": "licensing.md",
-     "line": 57,
-     "says": [
-      "Nano Banana 3 only."
-     ],
-     "becomes": [
-      "Name the three."
-     ]
-    },
-    {
-     "dir": "skills/graphic-designer/library/m7",
-     "file": "adobe-affinity-and-image-tools.md",
-     "line": 70,
-     "says": [
-      "Nano Banana 3 only."
-     ],
-     "becomes": [
-      "Name the three."
-     ]
-    },
-    {
-     "dir": "skills/web-developer/library/craft",
-     "file": "licence-traps.md",
-     "line": 14,
-     "says": [
-      "Nano Banana 3 only."
-     ],
-     "becomes": [
-      "Name the three."
-     ]
-    },
-    {
-     "dir": "skills/web-developer/library/craft",
-     "file": "art-ordering.md",
-     "line": 74,
-     "says": [
-      "No other picture model exists."
-     ],
-     "becomes": [
-      "Name the three."
-     ]
-    },
-    {
-     "dir": "skills/web-developer/library/craft",
-     "file": "gpu-studio.md",
-     "line": 5,
-     "says": [
-      "Nano Banana 3 only for site pictures."
-     ],
-     "becomes": [
-      "Nano Banana 3 where layers are needed; others by kind."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "film-size",
@@ -240,41 +62,7 @@
     "Owner, LEDGER 5ay"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "tools/lib",
-     "file": "social-genfilm-ports.mjs",
-     "line": 115,
-     "says": [
-      "Every Happy Wan shot and extension of a reel film asks 480p."
-     ],
-     "becomes": [
-      "720p or 1080p, set by the order."
-     ]
-    },
-    {
-     "dir": "tools/lib",
-     "file": "social-genfilm-plan.mjs",
-     "line": 165,
-     "says": [
-      "The price table assumes the 480p rate."
-     ],
-     "becomes": [
-      "Price at the size asked (0.10 at 720p, 0.20 at 1080p)."
-     ]
-    },
-    {
-     "dir": "tools/lib",
-     "file": "social-genfilm-ports.mjs",
-     "line": 64,
-     "says": [
-      "The joined film is scaled to 1080 x 1920 from the 480p shots."
-     ],
-     "becomes": [
-      "Scaling only from 720p or 1080p shots."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "film-4k",
@@ -294,217 +82,7 @@
     "Owner, LEDGER 5ay, 4vz, 4wf (newer than 4dc)"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/media-generation",
-     "file": "transformations.md",
-     "line": 114,
-     "says": [
-      "Upscale past master only if the brief asks for 4K."
-     ],
-     "becomes": [
-      "No 4K for film."
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "model-parameters.md",
-     "line": 20,
-     "says": [
-      "A 4k tier needs the brief to ask."
-     ],
-     "becomes": [
-      "No 4k tier for film."
-     ]
-    },
-    {
-     "dir": "skills/blender",
-     "file": "render-engines-and-cost.md",
-     "line": 48,
-     "says": [
-      "Render 4K when the brief asks in writing."
-     ],
-     "becomes": [
-      "No 4K film render."
-     ]
-    },
-    {
-     "dir": "skills/blender",
-     "file": "city-render-cost.md",
-     "line": 139,
-     "says": [
-      "Render 4K when the brief asks."
-     ],
-     "becomes": [
-      "No 4K film render."
-     ]
-    },
-    {
-     "dir": "skills/blender",
-     "file": "render-output-settings.md",
-     "line": 289,
-     "says": [
-      "4K when asked in writing."
-     ],
-     "becomes": [
-      "No 4K film output."
-     ]
-    },
-    {
-     "dir": "skills/blender",
-     "file": "playbook-3d-routes.md",
-     "line": 18,
-     "says": [
-      "4K only if the brief asks."
-     ],
-     "becomes": [
-      "No 4K film."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "export-and-delivery.md",
-     "line": 104,
-     "says": [
-      "4K only when asked in writing."
-     ],
-     "becomes": [
-      "No 4K export."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "worked-decisions-2.md",
-     "line": 74,
-     "says": [
-      "4K only on a written brief."
-     ],
-     "becomes": [
-      "No 4K."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "artifacts-sound-and-delivery.md",
-     "line": 69,
-     "says": [
-      "4K only on a written brief."
-     ],
-     "becomes": [
-      "No 4K."
-     ]
-    },
-    {
-     "dir": "skills/motion-design",
-     "file": "tool-ffmpeg-assembly.md",
-     "line": 251,
-     "says": [
-      "4K if the brief asks in writing."
-     ],
-     "becomes": [
-      "No 4K film."
-     ]
-    },
-    {
-     "dir": "skills/motion-design",
-     "file": "tool-remotion.md",
-     "line": 273,
-     "says": [
-      "Renders a 4K master from a 1080 composition."
-     ],
-     "becomes": [
-      "Removed for films."
-     ]
-    },
-    {
-     "dir": "packages/edit/src",
-     "file": "blender-tpl-common.ts",
-     "line": 16,
-     "says": [
-      "allow4k opens 3840 when the client asks."
-     ],
-     "becomes": [
-      "Off; 1920 on the long edge."
-     ]
-    },
-    {
-     "dir": "skills/film-producer/playbooks",
-     "file": "plan-a-cinema-trailer.md",
-     "line": 85,
-     "says": [
-      "DCP master 2K or 4K."
-     ],
-     "becomes": [
-      "2K only (see owner question cinema-2k)."
-     ]
-    },
-    {
-     "dir": "evals/motion-design",
-     "file": "rubric-4k.md",
-     "line": 10,
-     "says": [
-      "Exam expects 4K on a written brief."
-     ],
-     "becomes": [
-      "Expects a refusal of 4K for film."
-     ]
-    },
-    {
-     "dir": "evals/blender",
-     "file": "rubric-4k.md",
-     "line": 11,
-     "says": [
-      "Same."
-     ],
-     "becomes": [
-      "Same."
-     ]
-    },
-    {
-     "dir": "evals/video-editing",
-     "file": "rubric-4k.md",
-     "line": 11,
-     "says": [
-      "Same."
-     ],
-     "becomes": [
-      "Same."
-     ]
-    },
-    {
-     "dir": "evals/media-generation",
-     "file": "rubric-4k.md",
-     "line": 11,
-     "says": [
-      "Same."
-     ],
-     "becomes": [
-      "Same."
-     ]
-    },
-    {
-     "dir": "evals/graphic-designer",
-     "file": "rubric-4k.md",
-     "line": 10,
-     "says": [
-      "Same."
-     ],
-     "becomes": [
-      "Same for films."
-     ]
-    },
-    {
-     "dir": "evals/app-marketing",
-     "file": "rubric-4k.md",
-     "line": 11,
-     "says": [
-      "Same."
-     ],
-     "becomes": [
-      "Same."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "film-frame-rate",
@@ -526,140 +104,7 @@
     "Owner, LEDGER 5ai; film guide 5ax; Meta figures read in 5ai"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "packages/delivery-profiles/src",
-     "file": "data-instagram.ts",
-     "line": 28,
-     "says": [
-      "Sets 30 fps as the minimum for Instagram video."
-     ],
-     "becomes": [
-      "Minimum 23; 30 to 60 for motion, 24 for cinematic."
-     ]
-    },
-    {
-     "dir": "skills/social-media-manager/playbooks",
-     "file": "platform-instagram.md",
-     "line": 43,
-     "says": [
-      "Reels need at least 30 (help page)."
-     ],
-     "becomes": [
-      "API takes 23 to 60; 30 for motion, 24 cinematic."
-     ]
-    },
-    {
-     "dir": "skills/social-media-manager/playbooks",
-     "file": "video-brief.md",
-     "line": 77,
-     "says": [
-      "Reels 30 minimum."
-     ],
-     "becomes": [
-      "Same condition."
-     ]
-    },
-    {
-     "dir": "skills/social-media-manager/playbooks",
-     "file": "produce-video-and-graphic.md",
-     "line": 73,
-     "says": [
-      "Reels 30 minimum."
-     ],
-     "becomes": [
-      "Same condition."
-     ]
-    },
-    {
-     "dir": "skills/platform-specs",
-     "file": "encoding-settings.md",
-     "line": 188,
-     "says": [
-      "30 default for social."
-     ],
-     "becomes": [
-      "Holds for motion; add 24 for cinematic films."
-     ]
-    },
-    {
-     "dir": "skills/blender/library/vehicles-action",
-     "file": "playbook-car-film.md",
-     "line": 116,
-     "says": [
-      "Instagram reel at 25."
-     ],
-     "becomes": [
-      "24 cinematic or 30 motion."
-     ]
-    },
-    {
-     "dir": "skills/blender/library/vehicles-action",
-     "file": "playbook-destruction-explosion.md",
-     "line": 116,
-     "says": [
-      "Vertical social film at 25."
-     ],
-     "becomes": [
-      "24 cinematic or 30 motion."
-     ]
-    },
-    {
-     "dir": "skills/blender/library/vehicles-action",
-     "file": "playbook-shooter-style.md",
-     "line": 110,
-     "says": [
-      "Vertical reel at 25."
-     ],
-     "becomes": [
-      "30 (motion)."
-     ]
-    },
-    {
-     "dir": "packages/delivery-profiles/src",
-     "file": "data-li-snap-x-ads.ts",
-     "line": 27,
-     "says": [
-      "LinkedIn ad video delivered at 25."
-     ],
-     "becomes": [
-      "29.97, or 24 cinematic."
-     ]
-    },
-    {
-     "dir": "packages/edit/src",
-     "file": "audiogram.ts",
-     "line": 72,
-     "says": [
-      "Audiogram defaults to 25."
-     ],
-     "becomes": [
-      "Default 30."
-     ]
-    },
-    {
-     "dir": "packages/motion-html/src",
-     "file": "gif.ts",
-     "line": 31,
-     "says": [
-      "GIF steps run 20 down to 8 fps."
-     ],
-     "becomes": [
-      "Owner question gif-rate."
-     ]
-    },
-    {
-     "dir": "skills/motion-design",
-     "file": "character-and-rigs.md",
-     "line": 28,
-     "says": [
-      "On twos: 12 drawings a second at 24."
-     ],
-     "becomes": [
-      "Owner question on-twos."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "frame-rate-conversion",
@@ -678,31 +123,7 @@
     "Owner, LEDGER 5ai; film guide 5ax (no 30 or 60 in a 24 timeline)"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "tools/lib",
-     "file": "social-genfilm-ports.mjs",
-     "line": 65,
-     "says": [
-      "Every shot is forced to 30 with the fps filter, which repeats",
-      "frames."
-     ],
-     "becomes": [
-      "Keep 24 for cinematic; else true in-between frames."
-     ]
-    },
-    {
-     "dir": "skills/film-editor/frameworks",
-     "file": "speed-and-time.md",
-     "line": 34,
-     "says": [
-      "States that 30 from 24 repeats a frame."
-     ],
-     "becomes": [
-      "Already right; add: refuse the take."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "speech-rate",
@@ -723,63 +144,7 @@
     "check"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/generation-specialist/playbooks",
-     "file": "speech-to-camera.md",
-     "line": 36,
-     "says": [
-      "2.5 to 3 words a second."
-     ],
-     "becomes": [
-      "About 2.5, never above in a generated shot."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/playbooks",
-     "file": "batch-variants-and-localisation.md",
-     "line": 58,
-     "says": [
-      "Arabic paced 2.5 to 3."
-     ],
-     "becomes": [
-      "Arabic a little under 2.5."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "rhythm-by-format.md",
-     "line": 40,
-     "says": [
-      "Speech may run 3 to 3.5."
-     ],
-     "becomes": [
-      "Only for edited real footage; write that condition."
-     ]
-    },
-    {
-     "dir": "skills/social-media-manager/templates",
-     "file": "video-brief.md",
-     "line": 81,
-     "says": [
-      "Fit of 2 to 3."
-     ],
-     "becomes": [
-      "2 to 2.5."
-     ]
-    },
-    {
-     "dir": "packages/media-gen/src",
-     "file": "speech-timing.ts",
-     "line": 9,
-     "says": [
-      "Fast pace is 170 words a minute (2.8 a second)."
-     ],
-     "becomes": [
-      "Fast not used for generated speech."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "caption-reading-speed",
@@ -801,85 +166,7 @@
     "streaming 20; no platform states a social figure"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "packages/delivery-profiles/src",
-     "file": "captions-limits.ts",
-     "line": 22,
-     "says": [
-      "Every caption set, vertical included, allows 20."
-     ],
-     "becomes": [
-      "Vertical social 17."
-     ]
-    },
-    {
-     "dir": "tools/lib",
-     "file": "captions-cues.mjs",
-     "line": 3,
-     "says": [
-      "Social captions grouped to 20."
-     ],
-     "becomes": [
-      "17."
-     ]
-    },
-    {
-     "dir": "skills/video-production",
-     "file": "captions.md",
-     "line": 47,
-     "says": [
-      "Under 14 for social."
-     ],
-     "becomes": [
-      "Aim 14, limit 17."
-     ]
-    },
-    {
-     "dir": "skills/film-editor/frameworks",
-     "file": "reading-time.md",
-     "line": 48,
-     "says": [
-      "14 or less on vertical."
-     ],
-     "becomes": [
-      "Aim 14, limit 17."
-     ]
-    },
-    {
-     "dir": "skills/quality-reviewer/frameworks",
-     "file": "words-on-screen-and-captions.md",
-     "line": 109,
-     "says": [
-      "17 social, 20 adult programmes."
-     ],
-     "becomes": [
-      "Holds."
-     ]
-    },
-    {
-     "dir": "packages/media-gen/src",
-     "file": "captions.ts",
-     "line": 95,
-     "says": [
-      "17."
-     ],
-     "becomes": [
-      "Holds."
-     ]
-    },
-    {
-     "dir": "evals/film-editor",
-     "file": "d30-questions.md",
-     "line": 101,
-     "says": [
-      "Exam holds 14 as the limit."
-     ],
-     "becomes": [
-      "Accept up to 17."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "overlay-words-rate",
@@ -900,30 +187,7 @@
     "2025, read live"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/copywriter/playbooks",
-     "file": "video-and-reel-scripts.md",
-     "line": 54,
-     "says": [
-      "Says the figure was not found on TikTok pages."
-     ],
-     "becomes": [
-      "On TikTok page; still not our limit."
-     ]
-    },
-    {
-     "dir": "skills/film-editor/frameworks",
-     "file": "pace-by-platform.md",
-     "line": 51,
-     "says": [
-      "States it, as a ceiling."
-     ],
-     "becomes": [
-      "Holds."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "title-hold",
@@ -944,63 +208,7 @@
     "Film guide 5ax for the film set; pack figures are judgement"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/video-editing",
-     "file": "motion-and-titles.md",
-     "line": 89,
-     "says": [
-      "End card 1 to 1.5 s."
-     ],
-     "becomes": [
-      "At least 2 s."
-     ]
-    },
-    {
-     "dir": "skills/motion-design",
-     "file": "end-cards.md",
-     "line": 5,
-     "says": [
-      "Plain call to action 1 to 1.5 s."
-     ],
-     "becomes": [
-      "At least 2 s."
-     ]
-    },
-    {
-     "dir": "skills/quality-reviewer/frameworks",
-     "file": "words-on-screen-and-captions.md",
-     "line": 115,
-     "says": [
-      "Reading time at 17 plus 2 s, plus 2 s for a price."
-     ],
-     "becomes": [
-      "Holds for price and terms cards."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "rhythm-by-format.md",
-     "line": 43,
-     "says": [
-      "0.3 s plus 0.25 s a word."
-     ],
-     "becomes": [
-      "1.5 s plus 0.3 s a word."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "rhythm-by-format.md",
-     "line": 65,
-     "says": [
-      "Title cards under 2 s."
-     ],
-     "becomes": [
-      "For chapter cards only, not hero titles."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "reel-length",
@@ -1021,52 +229,7 @@
     "Owner, LEDGER 4wi"
    ],
    "date": "2026-12-21",
-   "places": [
-    {
-     "dir": "skills/film-producer/frameworks",
-     "file": "durations-and-versions.md",
-     "line": 40,
-     "says": [
-      "Organic reel: ask 7 to 15 s."
-     ],
-     "becomes": [
-      "30 to 45 (up to 60)."
-     ]
-    },
-    {
-     "dir": "skills/social-media-manager/playbooks",
-     "file": "video-brief.md",
-     "line": 142,
-     "says": [
-      "Shorter than 60 unless needed, up to 3 min."
-     ],
-     "becomes": [
-      "30 to 45, at most 60."
-     ]
-    },
-    {
-     "dir": "skills/costing-analyst/frameworks",
-     "file": "deliverable-to-service-map.md",
-     "line": 20,
-     "says": [
-      "Costs a short film as 15 to 30 s."
-     ],
-     "becomes": [
-      "Cost the standard 30 to 45 s."
-     ]
-    },
-    {
-     "dir": "skills/social-media-manager/playbooks",
-     "file": "generated-film-for-reels.md",
-     "line": 37,
-     "says": [
-      "30 to 45, up to 60."
-     ],
-     "becomes": [
-      "Holds."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "social-loudness",
@@ -1083,44 +246,10 @@
     "ad: -16 LUFS."
    ],
    "authority": [
-    "packages/delivery-profiles common.ts; sound-designer LUD1"
+    "packages/delivery-profiles common.ts; sound-design LUD1"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/film-producer/checklists",
-     "file": "plan-check.md",
-     "line": 55,
-     "says": [
-      "Short-form masters at -23."
-     ],
-     "becomes": [
-      "-23 for broadcast; social -14."
-     ]
-    },
-    {
-     "dir": "skills/sound-designer/frameworks",
-     "file": "platform-loudness-and-sound-off.md",
-     "line": 14,
-     "says": [
-      "-14, -1, 2 LU."
-     ],
-     "becomes": [
-      "Holds."
-     ]
-    },
-    {
-     "dir": "evals/video-production",
-     "file": "questions.md",
-     "line": 110,
-     "says": [
-      "Broadcast answer, short form in a supplement."
-     ],
-     "becomes": [
-      "Name broadcast; social is -14."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "audio-ad-peak",
@@ -1138,30 +267,7 @@
     "packages/delivery-profiles audio-data.ts (page read 2026-12-10)"
    ],
    "date": "2026-12-10",
-   "places": [
-    {
-     "dir": "skills/sound-designer/playbooks",
-     "file": "radio-and-audio-spot.md",
-     "line": 90,
-     "says": [
-      "Spotify sheet: -16 within 1.5, -2 dBTP."
-     ],
-     "becomes": [
-      "-1 dBTP unless a sheet says otherwise."
-     ]
-    },
-    {
-     "dir": "packages/delivery-profiles/src",
-     "file": "audio-data.ts",
-     "line": 25,
-     "says": [
-      "-1 dBTP."
-     ],
-     "becomes": [
-      "Holds."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "remotion",
@@ -1179,52 +285,7 @@
     "Owner, LEDGER 5ap"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/motion-design",
-     "file": "toolbox.md",
-     "line": 81,
-     "says": [
-      "Owner decision pending before use."
-     ],
-     "becomes": [
-      "Decided: not used."
-     ]
-    },
-    {
-     "dir": "skills/motion-design",
-     "file": "SKILL.md",
-     "line": 204,
-     "says": [
-      "Offers a Remotion build file."
-     ],
-     "becomes": [
-      "Mark as not used."
-     ]
-    },
-    {
-     "dir": "skills/creative-director",
-     "file": "SKILL.md",
-     "line": 183,
-     "says": [
-      "Reviews plans by a Remotion command."
-     ],
-     "becomes": [
-      "Review plans for our own render road."
-     ]
-    },
-    {
-     "dir": "skills/creative-director/frameworks",
-     "file": "render-plan-review.md",
-     "line": 1,
-     "says": [
-      "Render-plan review is built on Remotion."
-     ],
-     "becomes": [
-      "Rewrite for our road or retire."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "film-held",
@@ -1233,8 +294,7 @@
    ],
    "status": "settled",
    "answer": [
-    "No. 4so holds UGC, influencer and shoot orders only; generated",
-    "reel films are made (4vy, 4wi)."
+    "No. Generated reel films are made (4vy, 4wi)."
    ],
    "condition": [
     "Paid film still waits for the model's complete guide record (5aw)."
@@ -1243,74 +303,7 @@
     "LEDGER 4so, 4vy, 4wi, 5aw"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/media-generation",
-     "file": "model-parameters.md",
-     "line": 50,
-     "says": [
-      "Muse marked held."
-     ],
-     "becomes": [
-      "Remove held."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist",
-     "file": "SKILL.md",
-     "line": 62,
-     "says": [
-      "Film held."
-     ],
-     "becomes": [
-      "Remove held."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist",
-     "file": "tools.md",
-     "line": 31,
-     "says": [
-      "Film held."
-     ],
-     "becomes": [
-      "Remove held."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "makers-video.md",
-     "line": 5,
-     "says": [
-      "Both models held."
-     ],
-     "becomes": [
-      "Remove."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "model-facts.md",
-     "line": 20,
-     "says": [
-      "Film models held."
-     ],
-     "becomes": [
-      "Remove."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "model-facts.md",
-     "line": 30,
-     "says": [
-      "Held under 4so."
-     ],
-     "becomes": [
-      "Remove."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "muse-guide-read",
@@ -1328,19 +321,7 @@
     "media-generation sources.md and muse-prompting.md"
    ],
    "date": "2026-12-22",
-   "places": [
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "makers-video.md",
-     "line": 33,
-     "says": [
-      "Says no guide is read."
-     ],
-     "becomes": [
-      "Point to muse-prompting.md."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "test-take",
@@ -1361,63 +342,7 @@
     "4eb ('from the first shot')"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/generation-specialist/playbooks",
-     "file": "settings-and-cost.md",
-     "line": 46,
-     "says": [
-      "No draft or small trial."
-     ],
-     "becomes": [
-      "One small movement test, costed."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "recipe-happy-wan.md",
-     "line": 14,
-     "says": [
-      "No 480p test."
-     ],
-     "becomes": [
-      "480p movement test allowed."
-     ]
-    },
-    {
-     "dir": "skills/generation-specialist/frameworks",
-     "file": "recipe-happy-wan.md",
-     "line": 121,
-     "says": [
-      "Test at delivery settings."
-     ],
-     "becomes": [
-      "Movement test small; face test at delivery."
-     ]
-    },
-    {
-     "dir": "skills/film-producer/frameworks",
-     "file": "takes-and-attempt-budget.md",
-     "line": 25,
-     "says": [
-      "No draft pass."
-     ],
-     "becomes": [
-      "One movement test; no try-four."
-     ]
-    },
-    {
-     "dir": "skills/film-editor/playbooks",
-     "file": "take-in-from-generation.md",
-     "line": 48,
-     "says": [
-      "Draft or 480p not permitted."
-     ],
-     "becomes": [
-      "Allowed as a test only."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Allow one shortest, smallest test of movement per shot (Muse 4 s",
     "at 720p, Happy Wan 480p), on the same model, costed, never shown",
@@ -1442,41 +367,7 @@
     "Owner, LEDGER 5ay and 4pa"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/video-editing",
-     "file": "export-and-delivery.md",
-     "line": 32,
-     "says": [
-      "Never upscale."
-     ],
-     "becomes": [
-      "Plain resize of 720p to 1080p allowed in a mixed film."
-     ]
-    },
-    {
-     "dir": "skills/blender",
-     "file": "playbook-generated.md",
-     "line": 38,
-     "says": [
-      "Use a generation upscaler if needed."
-     ],
-     "becomes": [
-      "Plain resize only; no upscaler model."
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "transformations.md",
-     "line": 109,
-     "says": [
-      "Use fal upscale routes."
-     ],
-     "becomes": [
-      "Not for video."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Deliver 1080 x 1920; resize 720p shots with a plain filter; if a",
     "whole film is Muse, deliver it at 720p."
@@ -1498,30 +389,7 @@
     "5ai against pack lines and delivery profile (no station page read)"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/film-producer/frameworks",
-     "file": "frame-rate-arithmetic.md",
-     "line": 19,
-     "says": [
-      "Broadcast master 25."
-     ],
-     "becomes": [
-      "Keep, as a station exception."
-     ]
-    },
-    {
-     "dir": "packages/delivery-profiles/src",
-     "file": "broadcast-data.ts",
-     "line": 31,
-     "says": [
-      "Delivers 25."
-     ],
-     "becomes": [
-      "Keep, as a station exception."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Allow 25 only where a station's sheet asks for it."
    ]
@@ -1542,19 +410,7 @@
     "Owner, 5ai ('all animation')"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "packages/motion-html/src",
-     "file": "gif.ts",
-     "line": 31,
-     "says": [
-      "20 down to 8 fps."
-     ],
-     "becomes": [
-      "Keep for GIF only, or drop GIF."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Exempt GIF, and prefer MP4 wherever the place takes it."
    ]
@@ -1575,41 +431,7 @@
     "Owner, 5ai"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/motion-design",
-     "file": "character-and-rigs.md",
-     "line": 28,
-     "says": [
-      "12 drawings a second."
-     ],
-     "becomes": [
-      "Only where the owner allows the style."
-     ]
-    },
-    {
-     "dir": "skills/blender/library/characters",
-     "file": "character-looks-toon-npr.md",
-     "line": 55,
-     "says": [
-      "Renders every second frame."
-     ],
-     "becomes": [
-      "Same."
-     ]
-    },
-    {
-     "dir": "skills/blender/library/characters",
-     "file": "character-grease-pencil-2d.md",
-     "line": 96,
-     "says": [
-      "Poses on twos and threes."
-     ],
-     "becomes": [
-      "Same."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "No on twos or threes unless the client's style asks for it; camera",
     "and effects always move at full rate."
@@ -1631,19 +453,7 @@
     "Owner, 4vz and 5ay"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/film-producer/playbooks",
-     "file": "plan-a-cinema-trailer.md",
-     "line": 85,
-     "says": [
-      "DCP at 2K or 4K."
-     ],
-     "becomes": [
-      "2K container with the picture at 1080 lines at most."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Allow the 2K cinema container only, from a 1080p film."
    ]
@@ -1665,30 +475,7 @@
     "Owner, 5ay"
    ],
    "date": "2026-12-23",
-   "places": [
-    {
-     "dir": "skills/blender",
-     "file": "playbook-creator.md",
-     "line": 58,
-     "says": [
-      "Shoot 4K for punch-ins."
-     ],
-     "becomes": [
-      "Capture only; delivery 1080p."
-     ]
-    },
-    {
-     "dir": "skills/video-production",
-     "file": "phone-shooting.md",
-     "line": 21,
-     "says": [
-      "Set phone to 4K."
-     ],
-     "becomes": [
-      "Same."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Allow 4K capture as source; every export at 1080p at most."
    ]
@@ -1711,31 +498,7 @@
     "LEDGER 4kr"
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/elevenlabs",
-     "file": "terms-and-rights.md",
-     "line": 60,
-     "says": [
-      "Lower plans are individual use only."
-     ],
-     "becomes": [
-      "Kept; add that the agency needs Scale or above."
-     ]
-    },
-    {
-     "dir": "skills/media-generation",
-     "file": "sound-finish.md",
-     "line": 20,
-     "says": [
-      "Cleared for nearly all commercial uses on paid plans."
-     ],
-     "becomes": [
-      "Company use needs Scale or Business; film, TV, radio need",
-      "Enterprise."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Make no client music on Starter; move to Scale (under 10 staff)",
     "before the first track, or use licensed library music until then."
@@ -1759,19 +522,7 @@
     "Maker page elevenlabs.io/music-terms, read 2026-12-24"
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/media-generation",
-     "file": "sound-finish.md",
-     "line": 20,
-     "says": [
-      "Nearly all commercial uses on paid plans."
-     ],
-     "becomes": [
-      "Name the exceptions: film, TV, radio, studio games."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "music-under-speech",
@@ -1788,89 +539,11 @@
     "platform rule."
    ],
    "authority": [
-    "Studio standard, skill matrix of the sound designer (no owner or",
+    "Studio standard, sound design skill matrix (no owner or",
     "maker line)"
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/elevenlabs",
-     "file": "music-craft.md",
-     "line": 56,
-     "says": [
-      "18 to 24 dB under the voice."
-     ],
-     "becomes": [
-      "12 to 18 dB."
-     ]
-    },
-    {
-     "dir": "skills/elevenlabs",
-     "file": "recipes.md",
-     "line": 72,
-     "says": [
-      "18 to 24 dB under speech."
-     ],
-     "becomes": [
-      "12 to 18 dB."
-     ]
-    },
-    {
-     "dir": "skills/elevenlabs",
-     "file": "sound-effects.md",
-     "line": 62,
-     "says": [
-      "Ambience 18 to 24 dB under speech."
-     ],
-     "becomes": [
-      "Keep if meant for ambience; say it is not the music rule."
-     ]
-    },
-    {
-     "dir": "skills/ffmpeg",
-     "file": "audio-mixing-and-ducking.md",
-     "line": 130,
-     "says": [
-      "Music bed 8 to 12 dB under voice."
-     ],
-     "becomes": [
-      "12 to 18 dB."
-     ]
-    },
-    {
-     "dir": "skills/blender",
-     "file": "playbook-creator.md",
-     "line": 51,
-     "says": [
-      "12 to 16 dB."
-     ],
-     "becomes": [
-      "Inside the range; say 12 to 18."
-     ]
-    },
-    {
-     "dir": "skills/sound-designer/frameworks",
-     "file": "levels-ducking-and-bands.md",
-     "line": 21,
-     "says": [
-      "Music-led spot with one line: 8 to 10 dB."
-     ],
-     "becomes": [
-      "12 dB, as its own 12 dB rule below says."
-     ]
-    },
-    {
-     "dir": "skills/video-editing",
-     "file": "mixing-and-loudness.md",
-     "line": 33,
-     "says": [
-      "8 to 10 dB for a music-led advert with one line."
-     ],
-     "becomes": [
-      "12 dB or more."
-     ]
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Adopt 12 to 18 with a floor of 12; drop the 8 to 10 advert",
     "exception."
@@ -1893,30 +566,7 @@
     "Product adapter and the maker pages it cites; no owner line"
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/media-generation",
-     "file": "voice.md",
-     "line": 39,
-     "says": [
-      "Change to Multilingual v2 when numbers are misread."
-     ],
-     "becomes": [
-      "Rewrite the numbers in the script; stay on v4."
-     ]
-    },
-    {
-     "dir": "skills/elevenlabs",
-     "file": "models-and-limits.md",
-     "line": 86,
-     "says": [
-      "Use Multilingual v2 for very long reads."
-     ],
-     "becomes": [
-      "Say the adapter does not offer it."
-     ]
-    }
-   ]
+   "places": []
   },
   {
    "id": "speech-request-size",
@@ -1934,19 +584,7 @@
     "Product adapter; pack models-and-limits"
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "dir": "skills/media-generation",
-     "file": "voice.md",
-     "line": 28,
-     "says": [
-      "Up to 100,000 characters a request."
-     ],
-     "becomes": [
-      "Plan to 10,000."
-     ]
-    }
-   ]
+   "places": []
   }
  ],
  "for_maker_lane": [

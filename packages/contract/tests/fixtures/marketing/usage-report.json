@@ -24,13 +24,13 @@
       },
       {
         "to": "project-manager",
-        "next": "Read the spend before the next step starts",
+        "next": {
+          "$lines": [
+            "Read the spend before the next step starts; set the",
+            "spend against the cost model"
+          ]
+        },
         "by": "2027-03-05"
-      },
-      {
-        "to": "costing-analyst",
-        "next": "Set the spend against the cost model",
-        "by": "2027-03-08"
       },
       {
         "to": "account-manager",

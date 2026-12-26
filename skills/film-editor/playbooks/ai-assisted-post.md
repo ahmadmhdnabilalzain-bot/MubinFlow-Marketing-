@@ -30,7 +30,7 @@ judged for fit and logged before it enters a cut or a file.
 - Generated clip: the fault list at start, middle and end; the window of
   fault-free frames.
 - Voice: the words equal the approved copy, names and numbers; the
-  `sound-designer` judges delivery.
+  sound pass judges delivery.
 - B-roll suggestions: fit with the brand, a rights row, no face with a
   release problem.
 - Long to short repurposing: the clip's meaning stands alone; claims keep

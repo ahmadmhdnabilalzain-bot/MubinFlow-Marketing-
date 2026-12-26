@@ -15,7 +15,7 @@ export const LEFT_OUT = [
     "pool-ingests", "pool-cache-live"),
   ...org("selling prices: read by the engine, never by a maker", "prices",
     "packages", "logo-package", "mubinflow-family"),
-  ...org("service and pack scope: the map is built from it (4on, 4rw)",
+  ...org("service and pack scope: the map is built from it (4on, 5di)",
     "pack-services", "pack-file-services", "services", "service-chats",
     "packs", "org", "product", "intake-fields", "artifacts"),
   ...org("the door's own registry: its documents are in the pool",
@@ -47,7 +47,7 @@ export const LEFT_OUT = [
   ...g("generated from the packs: the packs are in the pool", "agents/"),
   ...g("the lead's hand-over file, not guidance for making", "HANDOVER.md"),
   ...g("the owner's plans: read by the lead, quoted in the ledger",
-    "docs/direction/", "docs/owner/", "docs/plan/"),
+    "docs/owner/", "docs/plan/"),
   ...g("the ledger's side files: the ledger itself is carried",
     "docs/ledger/readings.md", "docs/ledger/removed.md"),
 ];

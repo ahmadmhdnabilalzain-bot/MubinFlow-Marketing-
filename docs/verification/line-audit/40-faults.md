@@ -371,7 +371,7 @@ One line a fault: file, line after mending, said, now, why.
 - skills/social-media-manager/playbooks/live-selling-show.md line 38: said:
   "chosen at intake, the host, the approved claims list, the [live
   settings](live-and-event-coverage.md), a moderator from the
-  community-manager pack."; now: "chosen at intake, the host, the approved
+  community pack."; now: "chosen at intake, the host, the approved
   claims list, the [live settings](live-and-event-coverage.md), the client's
   own moderator, working to the ..."; why: advice only: the agency does not
   moderate the show.

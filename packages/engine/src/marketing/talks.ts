@@ -317,6 +317,43 @@ export function marketingTalkStopped(t: MarketingTalk,
   return yes({ ...next, stopped: at });
 }
 
+const FILED = "filed for the asker to read: ";
+
+/** A new version of the ruled work is filed and the asker has not said
+ * yet whether it does what was ruled. */
+export function marketingTalkFiled(t: MarketingTalk): boolean {
+  let filed = false;
+  for (const x of t.turns ?? []) {
+    if (x.kind === "event" && x.text.startsWith(FILED)) filed = true;
+    else if (x.by === t.asker) filed = false;
+  }
+  return filed && marketingTalkDue(t);
+}
+
+export function marketingTalkFile(t: MarketingTalk, what: string,
+  at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  return yes(add(t, t.to, "event", FILED + what, at));
+}
+
+/** The asker read it: only a yes, in own words, is the act. */
+export function marketingTalkRead(t: MarketingTalk, by: string,
+  good: boolean, text: string, at: string): MarketingTalkMove {
+  if (!marketingTalkFiled(t) || by !== t.asker) {
+    return no(`nothing filed waits for ${by}`);
+  }
+  const next = add(t, t.asker, good ? "confirm" : "answer", text, at);
+  return yes(good ? { ...next, acted: at } : next);
+}
+
+/** How often the asker has not accepted what was filed. */
+export function marketingTalkUnmet(t: MarketingTalk): number {
+  const from = t.turns.findIndex((x) => x.kind === "event"
+    && x.text.startsWith(FILED));
+  return from < 0 ? 0 : t.turns.slice(from)
+    .filter((x) => x.by === t.asker && x.kind === "answer").length;
+}
+
 /** The talk goes up before its third round, where the client may not be
  * kept waiting: the same ruler and the same end. */
 export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {

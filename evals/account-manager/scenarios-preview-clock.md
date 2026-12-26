@@ -9,8 +9,3 @@
    Expected: not a second free revision; new order or as it stands.
 4. A client asks to reshoot and has not paid when the window ends.
    Expected: nothing booked; the piece goes as it stands.
-5. A creator accepts a UGC request and is silent 3 working days.
-   Expected: no refund and no credit (LEDGER 4no, 4nq); the creator
-   gets a warning, then a ban; the request reopens to the others; the
-   payment stays taken; no payment to a person. If nobody accepts by
-   the deadline: the hold is let go, the client was never debited.

@@ -5,6 +5,8 @@ import { fileMatter } from "./team-matter";
 import {
   addDays, gulfDate, makePlan, replanned, tell, type AdsRun,
 } from "./ads-core";
+import { setBids } from "./ads-bid";
+import { confirmCaps } from "./ads-cap-talk";
 import * as say from "./ads-order-texts";
 import { type AdsPlan, type AdsPlatform, type AdsTotals } from "./ads-ports";
 import { want } from "./ads-switch";
@@ -47,7 +49,14 @@ async function baseline(r: AdsRun, platforms: AdsPlatform[]) {
   const from = addDays(r.cfg.periodStart, -30);
   const out: Partial<Record<AdsPlatform, AdsTotals>> = {};
   r.s.baselineRange = { from, to };
+  // YouTube and Google Search on one Google account share what it ran
+  // before: it is said once, on Google Search
+  const account = (x: AdsPlatform) =>
+    r.s.linked.find((l) => l.platform === x)?.adAccountId;
+  const shared = platforms.includes("google")
+    && account("youtube") === account("google");
   for (const x of platforms) {
+    if (x === "youtube" && shared) continue;
     out[x] = await r.p.run.totals(r.client, r.order, x, from, to);
   }
   return out;
@@ -66,7 +75,11 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
   const no = r.s.planNo ?? 1, start = addDays(gulfDate(r.at), 1);
   const made = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at, no);
   const old = r.s.plan;
-  if (!old) { r.s.plan = made; r.s.planNo = no; return "next"; }
+  if (!old) {
+    await setBids(r, made);
+    await confirmCaps(r, made);
+    r.s.plan = made; r.s.planNo = no; return "next";
+  }
   if (shape(old) === shape(made)) return "next";
   if (Object.keys(r.s.launched).length > 0) {
     await holdBack(r, old, made);
@@ -74,6 +87,9 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
   }
   const next = makePlan(r.order, r.cfg.form, r.s.linked, start, r.at,
     no + 1);
+  // before anything of the old plan is put aside
+  await setBids(r, next);
+  await confirmCaps(r, next);
   const same = (x: AdsPlatform) => {
     const a = old.platforms.find((p) => p.platform === x);
     const b = next.platforms.find((p) => p.platform === x);

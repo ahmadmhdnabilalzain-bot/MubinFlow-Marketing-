@@ -68,53 +68,38 @@ describe("the build check's ruling", () => {
 
 describe("the council's ruling", () => {
   const RULED = "Keep the price line.";
-  const council = (acts: (string | null)[], rulings = [true]) => {
-    let objections = 0, n = 0, m = 0;
-    const asked: string[] = [];
+  const council = (rulings = [true], stands = false) => {
+    let objections = 0, m = 0;
+    const asked: string[] = [], other: string[] = [];
     const say: MarketingCouncilSay = async (id, _s, prompt, read) => {
       if (prompt.startsWith("Rule on")) {
         asked.push(id);
         if (!rulings[m++]) return null;
-        return read({ ruling: RULED, stands: false });
+        return read({ ruling: RULED, stands });
       }
       if (prompt.startsWith("A seat objects")) {
         return read({ answer: "Not taken." });
       }
-      if (prompt.startsWith("The ruling says")) {
-        const a = acts[Math.min(n++, acts.length - 1)]!;
-        return a === null ? null : read({ ruling: a });
-      }
+      if (!prompt.startsWith("Confirm")) other.push(prompt);
       return read({ confirm: (objections += 1) > 3, words: "Noted." });
     };
-    return { asked, acts: () => n, run: () => marketingCouncilTalk(
+    return { asked, other, run: () => marketingCouncilTalk(
       "C-0001-J001", "beta", "alpha", "The five stand.", say) };
   };
-  const NEW = `${RULED} So the second of the five is redrawn.`;
 
-  it("is asked of the director and met only by a new ruling", async () => {
-    const c = council([NEW]);
-    const out = await c.run();
-    expect(c.asked).toEqual(["managing-director"]);
-    expect(out.state).toBe("confirmed");
-    expect(out.turns.at(-1)).toMatchObject({ by: "alpha", kind: "answer",
-      text: NEW });
-  });
-  it.each(["I refuse.", "I change nothing.", RULED,
-    `${RULED} The five stand.`])("takes \"%s\" for no act", async (a) => {
-    const c = council([a]);
-    const out = await c.run();
-    expect(out.state).toBe("open");
-    expect(c.acts()).toBe(2);
-    expect(out.turns.filter((x) => x.by === "alpha")
-      .map((x) => x.text)).not.toContain(a);
-  });
-  it("asks a lost act call once more", async () => {
-    const c = council([null, NEW]);
+  it("is asked of the director and, standing, ends the talk", async () => {
+    const c = council([true], true);
     expect((await c.run()).state).toBe("confirmed");
-    expect(c.acts()).toBe(2);
+    expect(c.asked).toEqual(["managing-director"]);
+  });
+  // the picks are not remade in the talk, so no words of the chair act
+  it("that does not stand holds, and no replacement is asked", async () => {
+    const c = council();
+    expect((await c.run()).state).toBe("open");
+    expect(c.other).toEqual([]);
   });
   it("is held after two askings that bring no ruling", async () => {
-    const c = council([NEW], [false, false, true]);
+    const c = council([false, false, true]);
     expect((await c.run()).state).not.toBe("confirmed");
     expect(c.asked).toHaveLength(2);
   });

@@ -12,7 +12,7 @@ import { requireClientPerson } from "../../../server/seat";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
-/** The service of the chat a form belongs to (LEDGER 4rw, 4rk): the
+/** The service of the chat a form belongs to (LEDGER 5di, 4rk): the
  * website's when the form names none. */
 const svc = (f: FormData) => {
   const s = text(f, "service");

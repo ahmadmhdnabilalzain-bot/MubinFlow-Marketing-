@@ -240,10 +240,9 @@ describe("refused with no request", () => {
       expect(x.d.gets).toHaveLength(0);
     });
   }
-  it("an audience with interests, or a customer list", async () => {
+  it("an audience with interests, or a lookalike", async () => {
     for (const a of [aud({ targeting: { locations: ["AE"], languages: [],
-      interests: ["Bakeries"] } }), aud({ source: "customer-list",
-      listFile: "files/list-1" })]) {
+      interests: ["Bakeries"] } }), aud({ source: "lookalike" })]) {
       const x = await ready(door(), a);
       expect((await make(x, spec())).ok).toBe(false);
       expect(x.d.posts).toHaveLength(0);

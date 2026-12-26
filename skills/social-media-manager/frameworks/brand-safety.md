@@ -4,10 +4,10 @@ Verified: 2026-12-06
 
 ## When to use
 
-Use before publishing anything paid, generated, creator-made or sensitive,
+Use before publishing anything paid, generated or sensitive,
 and when choosing where a brand's content and comments appear.
 
-## Paid and creator content
+## Paid content
 
 - Label by the platform tool and in words. Instagram partnership ads
   accept up to two sponsor tags through the API. [S54] TikTok
@@ -90,7 +90,7 @@ shared, pinned or boosted again.
 - A real customer's reaction needs their written consent, in their
   language, that names the use (organic, paid, how long).
 - In the case note say which parts were real, staged or generated
-  ([award craft](award-craft.md)).
+  ([idea tests](idea-tests-and-results-note.md)).
 
 ## Filming in homes and private places
 

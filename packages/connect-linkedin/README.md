@@ -80,7 +80,7 @@ without `files` and `check` nothing that needs a file is sent.
 
 ## Not offered, and why
 
-- Stories, `interactive`, `shoppable`, `customer-content`: no page
+- Stories, `interactive`, `shoppable`: no page
   read shows how.
 - A post limited to followers or private (`privacy`): Page posts go
   out PUBLIC here; no page read allows otherwise.

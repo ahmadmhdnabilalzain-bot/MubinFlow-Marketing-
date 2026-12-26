@@ -36,7 +36,7 @@ Not for: mixing craft and loudness targets, which are in video-editing
   re-wrapped without re-encoding the picture. Targets are the
   destination's, from `loudness-standards.md`. [judgment]
 - Dialogue repair (noise, de-ess, room tone), music editing and
-  sound design beyond fades and ducking: the sound designer's tools,
+  sound design beyond fades and ducking: the sound pass's tools,
   not the sequencer's.
 - Spoken-word timing from transcripts: take it from the transcript
   and place strips by frame.

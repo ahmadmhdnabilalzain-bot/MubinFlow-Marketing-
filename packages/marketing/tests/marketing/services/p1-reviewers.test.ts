@@ -7,8 +7,7 @@ import {
 } from "../../../src/marketing/services/orchestrator-steps";
 import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
 
-const THREE = ["creative-director", "social-media-manager",
-  "performance-lead"];
+const TWO = ["creative-director", "performance-lead"];
 
 async function stepsFor(reviewed: string[], without: string[]) {
   const r = await m2aRig();
@@ -24,16 +23,16 @@ async function stepsFor(reviewed: string[], without: string[]) {
   return (s.ok ? s.steps : []).filter((x) => x.artifact === "win-plan");
 }
 
-describe("the win plan's four reviewers", () => {
-  it("asks the trend analyst for a client with no organic social",
+describe("the win plan's three reviewers", () => {
+  it("asks the social media manager for a client with no organic social",
     async () => {
-      const steps = await stepsFor(THREE, ["organic-social"]);
+      const steps = await stepsFor(TWO, ["organic-social"]);
       expect(steps.map((s) => `${s.kind}:${s.by}`))
-        .toEqual(["review:trend-analyst"]);
+        .toEqual(["review:social-media-manager"]);
     });
-  it("gives the signer only after all four, with no one excused",
+  it("gives the signer only after all three, with no one excused",
     async () => {
-      const steps = await stepsFor([...THREE, "trend-analyst"],
+      const steps = await stepsFor([...TWO, "social-media-manager"],
         ["organic-social"]);
       expect(steps.map((s) => `${s.kind}:${s.by}`))
         .toEqual(["sign-off:managing-director"]);

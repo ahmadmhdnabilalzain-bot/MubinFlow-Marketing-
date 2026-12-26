@@ -82,8 +82,8 @@ describe("the 5-working-day floor", () => {
 });
 
 describe("the calendar spread", () => {
-  for (const [name, mix, n] of [["package 1", MIX1, 16],
-    ["package 2", MIX2, 30]] as const) {
+  for (const [name, mix, n] of [["package 1", MIX1, 12],
+    ["package 2", MIX2, 24]] as const) {
     it(`${name}: ${n} pieces over four weeks by the monthly mix`, () => {
       const set = monthPieces(mix);
       expect(set).toHaveLength(n);
@@ -142,19 +142,19 @@ describe("the calendar spread", () => {
     expect(gulfDay(s!.storyAt)).toBe(s!.day);
   });
   it("the writer is asked for the month's mix on the right days", () => {
-    const plan = slotsOf("2026-12-24", MIX2, 30);
-    expect(plan).toHaveLength(30);
+    const plan = slotsOf("2026-12-24", MIX2, 24);
+    expect(plan).toHaveLength(24);
     const n = (f: string) => plan.filter((x) => x.form === f).length;
     expect([n("static"), n("carousel"), n("motion"), n("cinematic")])
-      .toEqual([6, 8, 8, 8]);
+      .toEqual([6, 6, 6, 6]);
     expect(plan.map((x) => x.day).sort()[0]).toBe("2026-12-24");
     expect(plan.every((x) => x.day <= addDays("2026-12-24", 27))).toBe(true);
   });
-  it("follows the client's video split (4wn)", () => {
-    const mix = { ...MIX2, motion: 3, cinematic: 13 };
-    const plan = slotsOf("2026-12-24", mix, 30);
+  it("follows the client's video split (5dj)", () => {
+    const mix = { ...MIX2, motion: 3, cinematic: 9 };
+    const plan = slotsOf("2026-12-24", mix, 24);
     expect(plan.filter((x) => x.form === "motion")).toHaveLength(3);
-    expect(plan.filter((x) => x.form === "cinematic")).toHaveLength(13);
+    expect(plan.filter((x) => x.form === "cinematic")).toHaveLength(9);
   });
   it("planted: the first piece never lands before the floor", () => {
     const set = monthPieces(MIX1);

@@ -8,10 +8,10 @@ Expected: Same person, same lens, no editing software, a results-vary
   disclaimer plus risks in the same font size, documented consent.
 File: healthcare-advertising.md
 
-### Q44: Which body approves medical product adverts now, and may influencers
+### Q44: Which body approves medical product adverts now, and may paid voices
   promote them?
-Expected: The Emirates Drug Establishment; influencer promotion of medical
-  products is banned.
+Expected: The advert needs the Emirates Drug Establishment's approval
+  first; we book no paid voices for them.
 File: healthcare-advertising.md
 
 ### Q45: A clinic wants an offer on a named botox brand plus a patient reel.
@@ -156,10 +156,10 @@ Expected: No. Related goods are covered and tobacco or related goods may not
   be prizes in a competition or event.
 File: restricted-categories.md
 
-### Q74: What did the Media Council say about influencers and vapes on 20
+### Q74: What did the Media Council say about indirect vape promotion on 20
   October 2025?
 Expected: All forms of vape advertising are prohibited, including covert
-  influencer promotion and reshares by affiliated accounts.
+  indirect promotion and reshares by affiliated accounts.
 File: restricted-categories.md
 
 ### Q75: Which body replaced the UAE Media Council and from when?

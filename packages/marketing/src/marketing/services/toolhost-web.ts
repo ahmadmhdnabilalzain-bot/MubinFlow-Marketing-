@@ -3,6 +3,8 @@
 // opened, counts the call against the task, writes its audit entry,
 // and runs the reader or the capture of our own packages. A refusal,
 // a sign-in wall and a robots refusal come back as answers to act on.
+import { marketingFirstPart, marketingNextPart }
+  from "@payroll/contract";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -104,17 +106,21 @@ async function begin(env: MarketingToolEnv, tool: Tool, address: string,
   return got.ok ? { url: a.url, n: got.n } : { no: got };
 }
 
-/** The text of a page, cut so that the answer holds at most `room`
- * characters of it; the cut is said. */
-function cut(text: string, room: number): { text: string; cut: boolean } {
-  return text.length <= room ? { text, cut: false }
-    : { text: text.slice(0, room), cut: true };
+const noPart = () => marketingToolNo("bad-input", "there is no such part: "
+  + "read part 1 first, which says how many there are");
+const key = (address: string) => `web:${address}`;
+
+/** A later part of a page already read: from the kept copy. */
+function later(env: MarketingToolEnv, i: MarketingWebReadInput) {
+  const k = marketingNextPart(env.run, key(i.address), i.part!);
+  return k ? marketingOk({ output: { asData: true, notice: NOTICE,
+    mode: i.mode, address: i.address, ...k } }) : noPart();
 }
 
 /** What a refusal of the reader says, as a status to act on. */
 function failed(e: unknown) {
   const why = (e instanceof Error ? e.message : "the page was not read")
-    .slice(0, 400);
+;
   const status = /robots/i.test(why) ? "robots"
     : /sign-in|log.?in/i.test(why) ? "walled"
       : /private|local|address|not allowed|refus/i.test(why) ? "refused"
@@ -137,27 +143,29 @@ async function readOne(env: MarketingToolEnv, url: string,
       ?? MARKETING_WEB_LIMITS.crawlPages, MARKETING_WEB_LIMITS.crawlPages) });
     const room = Math.floor(MARKETING_WEB_LIMITS.answerChars
       / Math.max(1, c.pages.length));
-    return { status: "crawled", pages: c.pages.map((p) => page(p, room)),
+    return { status: "crawled", pages: c.pages.map((p) => page(env, p, room)),
       skipped: c.skipped.slice(0, 20), notes: c.notes };
   }
   const p = await t.read(url, o);
-  return page(p, MARKETING_WEB_LIMITS.answerChars);
+  return page(env, p, MARKETING_WEB_LIMITS.answerChars, url);
 }
 
 type Got = Awaited<ReturnType<MarketingWebTools["read"]>>;
-function page(p: Got, room: number) {
-  const k = cut(p.markdown, room);
+function page(env: MarketingToolEnv, p: Got, room: number, asked?: string) {
+  if (asked) marketingFirstPart(env.run, key(asked), p.markdown, room);
+  const k = marketingFirstPart(env.run, key(p.finalUrl), p.markdown, room);
   const wall = p.notes.some((n) => /sign-in wall/.test(n));
   return { status: wall ? "walled" : "read", address: p.finalUrl,
     httpStatus: p.status, title: p.title, lang: p.lang,
     byline: p.byline, published: p.published, rendered: p.rendered,
-    text: k.text, cut: k.cut ? `cut at ${room} characters` : null,
+    ...k,
     links: p.links.slice(0, 40), notes: p.notes };
 }
 
 /** `web_read`: any role may read a public page. */
 export async function marketingToolWebRead(env: MarketingToolEnv,
   i: MarketingWebReadInput): Promise<MarketingToolAnswer> {
+  if ((i.part ?? 1) > 1) return later(env, i);
   const b = await begin(env, "web_read", i.address);
   if ("no" in b) return b.no;
   const started = Date.now();

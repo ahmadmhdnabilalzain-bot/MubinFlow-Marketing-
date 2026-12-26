@@ -1,7 +1,7 @@
 # Framework: the film brief page
 
 One page per film, written before any shot is made and read by the
-`generation-specialist`, the `colourist`, the `sound-designer` and you.
+`generation-specialist`, the `film-editor` (cut, grade and sound).
 A film that cannot be cut from this page is not briefed. Playbook:
 [write a film brief](../playbooks/write-a-film-brief.md). Fill every
 field; write "Not applicable:" and why, or "Not known:" and how it will

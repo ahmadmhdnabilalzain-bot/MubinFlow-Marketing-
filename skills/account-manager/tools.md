@@ -35,9 +35,9 @@ relying on one.
 
 ## Meeting notes and recording
 
-Advice only: we hold no calls or meetings with clients. The record is the
-written message in the client's app. Google Meet notes [S11] are background
-only; never record anyone without their agreement.
+We hold no calls or meetings with clients. The record is the written message in
+the client's app. Google Meet notes [S11] are background only; never record
+anyone without their agreement.
 
 ## Dashboards and reports
 
@@ -63,7 +63,7 @@ only; never record anyone without their agreement.
 - Shared calendar: internal dates only; no client meetings.
 - Email: one thread per topic; subject lines that carry the decision needed
   ("Decision needed by Thu: acne claims v2").
-- Templates: store the `client-update`, `account-plan` and `escalation`
+- Templates: store the `client-update` and `escalation`
   templates where the team can find them.
 
 ## What a program can do

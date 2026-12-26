@@ -100,7 +100,9 @@ export async function marketingStudyOf(ports: Ports, client: string,
   const s = await marketingSiteSurvey(ports, client, opts);
   if (!s.ok) return why(s.message);
   const r = await ports.store.list(client, "site-reading");
-  const readings = r.ok ? r.records.map((x) => x.record) : [];
+  // a rival's or a directory's page is not the client's site
+  const readings = r.ok ? r.records.map((x) => x.record)
+    .filter((x) => !x.other) : [];
   const key = marketingAddressKey(address);
   const home = readings.find((x) => marketingAddressKey(x.address) === key)
     ?? readings[0];

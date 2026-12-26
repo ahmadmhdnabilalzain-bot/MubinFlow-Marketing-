@@ -66,7 +66,7 @@ choice from "Choosing".
 
 - Variable font: a site with four or more weights or a design system.
   Misfit: one weight used once; a static file is smaller.
-- Static families: email, documents, Office tools, print vendors that
+- Static families: email, documents, Office tools, printers that
   ask for static files. Misfit: a responsive site with weight changes.
 - Custom axes: a brand with a living weight or width effect. Misfit:
   a brand that never moves its type.

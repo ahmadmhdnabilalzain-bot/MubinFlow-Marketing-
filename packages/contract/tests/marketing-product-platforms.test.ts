@@ -76,7 +76,8 @@ describe("what an advertising platform serves", () => {
   it("boosts only posts of publishing platforms", () => {
     for (const a of ads) {
       const b = (MARKETING_AD_SERVES as Record<string, any>)[a].boosts;
-      expect(b.length).toBeGreaterThan(0);
+      // we post nothing on Reddit, so its ads have nothing to boost
+      expect(b.length > 0).toBe(a !== "reddit-ads");
       for (const p of b) expect(kindOf(p)).toBe("publishing");
       expect(new Set(b).size).toBe(b.length);
     }
@@ -88,6 +89,7 @@ describe("what an advertising platform serves", () => {
     expect(a["linkedin-ads"].boosts).toEqual(["linkedin"]);
     expect(a["snapchat-ads"].boosts).toEqual(["snapchat"]);
     expect(a["x-ads"].boosts).toEqual(["x"]);
+    expect(a["reddit-ads"].boosts).toEqual([]);
   });
   it("fails on a service id the data does not know", () => {
     expect(known.has("paid-telepathy")).toBe(false);

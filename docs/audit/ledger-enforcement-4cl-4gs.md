@@ -635,19 +635,19 @@ table, then evidence and fix per entry.
 
 - Class: rule. Grade: text only.
 - Files:
-  - `skills/business-kit-designer/library`
-  - `skills/business-kit-designer/sources.md`
+  - `skills/business-kit/library`
+  - `skills/business-kit/sources.md`
 - Evidence: Library entries record technique and links. The rule "keeps no
   downloaded images" is not checked. DesignRush is closed to agents (4ef
   correction).
-- Gap and fix: Check: no image files under skills/business-kit-designer.
+- Gap and fix: Check: no image files under skills/business-kit.
 
 ### 4ee. Brochure templates as inspiration
 
 - Class: rule. Grade: text only.
 - Files:
-  - `skills/business-kit-designer/library`
-  - `skills/business-kit-designer/sources.md`
+  - `skills/business-kit/library`
+  - `skills/business-kit/sources.md`
 - Evidence: As 4ed. Envato is closed to agents (4ef correction) and its
   subscription is refused by 4eh.
 - Gap and fix: Same check as 4ed.
@@ -831,7 +831,7 @@ table, then evidence and fix per entry.
 - Files:
   - `evals/film-editor/questions-bar.md`
   - `evals/gulf-reader/scenarios-stretch.md`
-- Evidence: 30 of 31 agents have a file named stretch; film-producer has p1 to
+- Evidence: 30 agents have a file named stretch; film-producer has p1 to
   p4 papers instead. Exams are model-sat, so nothing in CI fails.
 - Gap and fix: Test: each agent has a stretch or bar paper in evals.
 
@@ -1252,7 +1252,7 @@ table, then evidence and fix per entry.
 
 - Class: rule. Grade: conflict.
 - Files:
-  - `skills/costing-analyst/SKILL.md`
+  - `skills/costing/SKILL.md`
   - `tools/landed-scheduling-bundles.test.mjs`
 - Evidence: costing pack: "campaign work is cost x 20" and a test pins
   "campaigns are x 20, not x 5". 4hq: "Paid ads management is one service at AED

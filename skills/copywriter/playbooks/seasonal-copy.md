@@ -2,8 +2,7 @@
 
 ## Trigger
 
-A `content-calendar` row, campaign brief or a client's own lifecycle
-flow (advice only) lands on
+A `content-calendar` row or campaign brief lands on
 Ramadan, Eid al-Fitr, Eid al-Adha, National Day (Eid Al Etihad), Flag
 Day, Commemoration Day or a Hijri new year, or on the working week
 (Monday to Friday timing, Friday prayer, summer). Dates, hours and
@@ -78,8 +77,7 @@ working week and tone-and-imagery page
    fasting, so no daytime food or drink invitation in image notes or
    in lines meant to be read by day; evening copy may speak of iftar
    and suhoor [judgment]. Time offers to "after iftar", not a clock
-   time that moves. Social posts go out after iftar. Advise a client's
-   own email after iftar and SMS or WhatsApp 09:00 to 18:00; we send none. For
+   time that moves. Social posts go out after iftar. For
    B2B, working hours are shorter in Ramadan
    (see the working week page): promise answers by a day, not by "this morning".
 6. **Check the working week.** The federal week is Monday to Thursday
@@ -153,16 +151,14 @@ with a `date status` line per asset and the greeting list.
 
 ## Worked example (Rimal Roastery, Ramadan gifting)
 
-Brief: Ramadan and Eid gifting; subscription push; evening focus.
+Brief: Ramadan and Eid gifting; subscription posts; evening focus.
 
 - Date status: Ramadan "estimate, about 8 February 2027"; Eid asset
   `date-free`.
-- Job per asset (email and WhatsApp are advice for Rimal's own sends):
-  post 1 (week before): "Give: a box for the family table"; email 1
-  (evening): "Coffee after iftar, at your door by
+- Job per asset: post 1 (week before): "Give: a box for the family
+  table"; post 2 (evening): "Coffee after iftar, at your door by
   Thursday" (working days stated, cut-off added only once the Eid date
-  is confirmed); WhatsApp template: delivery cut-off after the
-  announcement.
+  is confirmed).
 - Cliché removed: "Ramadan Sale!" becomes "Gift box for four, AED 280,
   roasted on Monday".
 - Arabic: "رمضان كريم" in the greeting; the line "قهوتكم بعد الإفطار" (your

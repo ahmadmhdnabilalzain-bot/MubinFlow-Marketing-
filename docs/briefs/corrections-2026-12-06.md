@@ -68,12 +68,6 @@ goes to the client". You consume `research-dossier`. The copywriter drafts
 the verbal identity section (voice guide and messaging framework) of
 `brand-guidelines`; you own and sign the guidelines.
 
-### crm-email-specialist
-
-You produce a new artifact, `lifecycle-report` (monthly email, CRM and
-WhatsApp performance): add `templates/lifecycle-report.md` and a job for it.
-You consume `optimisation-plan`.
-
 ### cro-specialist
 
 You consume `optimisation-plan` and `qa-report`.
@@ -93,8 +87,8 @@ Your escalation job consumes `escalation`.
 
 ### marketing-analyst
 
-You consume the new `lifecycle-report` (from the CRM specialist) and
-`task-log` (from the Project Manager). "Acting alone": weekly and monthly
+You consume `task-log` (from the Project Manager). "Acting alone": weekly and
+monthly
 reports go to the Account Manager, never straight to a client.
 
 ### marketing-strategist
@@ -120,10 +114,10 @@ row per task state change, produced by the Project Manager) and
 
 Add a job "Run SEO and paid search as one programme: shared query data, when
 to bid on terms already ranked, shared landing pages, testing messages in ads
-before using them in titles". You consume `research-dossier` and the new
-`lifecycle-report` (monthly email, CRM and WhatsApp performance, produced by
-the CRM specialist). `optimisation-plan` is acted on by the SEO, PPC, CRO and
-CRM specialists: write it for them.
+before using them in titles". You consume `research-dossier`.
+`optimisation-plan` is acted on by the SEO, PPC, CRO
+and
+Conversion Specialists: write it for them.
 
 ### ppc-specialist
 

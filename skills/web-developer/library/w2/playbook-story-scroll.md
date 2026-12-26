@@ -11,7 +11,7 @@ Inputs: the brief, brand files from the `graphic-designer`, copy in the
 chosen languages, product images or a 3D model, the call to action and
 its destination, the reports in
 [scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md).
-Output: a `landing-page-build`, a `qa-report`, and the motion spec.
+Output: a `website-build`, a `qa-report`, and the motion spec.
 
 Verified: 2026-12-13. The code in the linked files was built and run
 (see each file). Method sources: [GSAP core](gsap-core.md),

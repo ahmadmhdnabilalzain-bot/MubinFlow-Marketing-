@@ -1,7 +1,7 @@
 # Content credentials: the editor's hand-off steps
 
 Verified: 2026-12-14. Topic T68. What a manifest is and the disclosure
-law are in the compositor pack (content-credentials framework) and the
+law are in the compositing pack (content-credentials framework) and the
 compliance pack (`ai-generated-content.md`). This file gives the steps
 an editor takes so provenance is neither lost nor faked in the cut.
 

@@ -110,6 +110,7 @@ describe("the month report over the doors", () => {
       const g = gscAnswering([{ keys: [], clicks: 3, impressions: 90,
         ctr: 0.03, position: 12.1 }]);
       const ports = searchDoors({ ask, out: "/tmp/sf", now: NOW,
+        store: {} as never,
         gsc: g.door });
       const o = order();
       o.languages = ["en", "ar"];

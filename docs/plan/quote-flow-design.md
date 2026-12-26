@@ -29,11 +29,11 @@ Before the quote (artifact: maker; reviewers; signer; needs):
 3. assessment-social: SMM; none; AM; brief.
 4. assessment-copy, -design, -arabic: copywriter, GD, AE; none; CD;
    brief.
-5. win-plan: strategist; CD, SMM, PL, trend-analyst; MD; brief and
+5. win-plan: strategist; CD, SMM, PL; MD; brief and
    all assessments.
 6. agency-recommendation: AM; strategist, analyst, PM, CD, PL,
    ops-manager; MD; brief, assessments, win-plan. Client chooses.
-7. cost-model: costing-analyst; ops-manager; MD; needs nothing, so it
+7. cost-model: project-manager; ops-manager; MD; needs nothing, so it
    waits for no plan (its playbook: "the client's plan of post types if
    one exists"). Listed first in the onboarding order, feeds `proposal`.
 
@@ -46,12 +46,12 @@ After acceptance (all behind the strategy, so none can start sooner):
     AE, GR for guidelines; AM; strategy+CA.
 12. creative-brief, creative-direction: CD; none; none or AM.
 13. copy-deliverable: copywriter; SEO, PPC, CRM, SMM, AE, GR; CD.
-14. content-calendar: SMM; CD, AE, GR, trend-analyst; AM, CA.
+14. content-calendar: SMM; CD, AE, GR; AM, CA.
 15. video-brief: SMM; AE; CD; calendar, pillars, copy.
 16. production-plan: film-producer; SMM, GD, GS, film-editor; CD.
-17. generation-plan: GS; QR, sound-designer; CD; production-plan.
+17. generation-plan: GS; QR, film-editor; CD; production-plan.
 18. design-deliverable, rough-cut, passes, video-deliverable: GD,
-    film-editor, colourist, sound-designer, compositor; QR; CD, CA.
+    film-editor; QR; CD, CA.
 
 So `content-calendar`, `production-plan` and `generation-plan` sit
 after acceptance. `cost-model` sits before it but is tied to no plan.
@@ -88,9 +88,9 @@ stores and does the margin arithmetic (4hf, 4ml).
 - P3 Plan the 22-piece package once: creative-direction,
   creative-brief (CD), content-calendar (SMM); then per piece in
   parallel copy-deliverable (copywriter), video-brief (SMM),
-  production-plan (film-producer, sound lines from sound-designer),
+  production-plan (film-producer, sound lines from film-editor),
   generation-plan (GS: the final prompts, Opus).
-- P4 Costing: cost-model (costing-analyst) from the generation-plans;
+- P4 Costing: cost-model (project-manager) from the generation-plans;
   the calculator shows the margin against the fixed prices and the 13 and 9
   subsets.
 - P5 Quote: agency-recommendation (AM): three packages, price, what
@@ -117,11 +117,11 @@ every generating step. `win-plan` leaves the social path (see E4).
   analyst.
 - marketing-strategy: CD; AM, and MD (first strategy is major). Drops PL.
 - brand-guidelines: AE; AM. Drops GR (kept at release, below).
-- content-calendar: CD; AM. Drops AE, GR, trend-analyst.
+- content-calendar: CD; AM. Drops AE, GR.
 - copy-deliverable: AE; CD. Drops SEO, PPC, CRM, SMM, GR.
 - video-brief: AE; CD. As today.
 - production-plan: none; CD. Drops SMM, GD, GS, film-editor.
-- generation-plan: QR; CD. Drops sound-designer.
+- generation-plan: QR; CD. Drops film-editor.
 - cost-model: ops-manager; MD. As today.
 - agency-recommendation: ops-manager; MD. Drops five.
 
@@ -129,11 +129,12 @@ No document before the quote needs two reviewers. The Gulf reader's
 check stays on the existing Arabic check shown to the client before
 release (`product.json`, `arabicCheck`); see E3.
 
-Agents that take part (16 of 31): client-onboarding, SMM, copywriter,
-GD, AE, strategist, trend-analyst (list refresh), CD, film-producer,
-sound-designer, GS, QR, costing-analyst, ops-manager, AM, MD. Not
+Agents that take part: client-onboarding, SMM (also the list
+refresh), copywriter,
+GD, AE, strategist, CD, film-producer,
+film-editor, GS, QR, project-manager, ops-manager, AM, MD. Not
 needed for a social quote: analyst, SEO, PPC, CRO, CRM, web, logo, kit,
-PL, PM, colourist, compositor, film-editor, community-manager, GR.
+PL, PM, GR.
 
 ### B3. Largest package once; the others are subsets
 
@@ -152,7 +153,7 @@ generate.
   Entry: `category`, `asOf`, five `accounts` (handle, site, why it
   works, studied post ids), `source`. Dubai is the bar for every client
   (4he); UAE only (4fq).
-- Fresh: the trend-analyst refreshes each category monthly with the
+- Fresh: the social-media-manager refreshes each category monthly with the
   same 30-post reading as the client study; the strategist signs; a
   quote that meets an entry older than 45 days refreshes it first. A
   new category is built once, on first use.
@@ -202,11 +203,11 @@ generate.
 - `skills/generation-specialist/playbooks/shot-plan-from-reports.md:
   11-14` inputs `social-report`, `competitor-watch`, `trend-watch`;
   `social-report` is made after posting.
-- `skills/costing-analyst/playbooks/estimate-a-package.md` (Inputs)
+- `skills/costing/playbooks/estimate-a-package.md` (Inputs)
   "the client's plan of post types if one exists"; the plan now always
-  exists. `skills/costing-analyst/SKILL.md:25` "The Managing Director
+  exists. `skills/costing/SKILL.md:25` "The Managing Director
   quotes your the owner's fixed price".
-- `skills/costing-analyst/frameworks/token-budgets.md` "Model: ...
+- `skills/costing/frameworks/token-budgets.md` "Model: ...
   Fable 5.2, USD 8 in and 40 out" and "none is chosen to save money on
   a line": both conflict with 4hg.
 - `skills/marketing-strategist/playbooks/win-plan.md:3-6` "never shown
@@ -326,7 +327,7 @@ every client of that category.
 4. `win-plan`. Recommend dropping it from the social path (the strategy
    covers it) and keeping it for other services.
 5. Who writes "the final prompt" on Opus. Recommend GS only; the
-   sound-designer's music and voice lines go through its plan.
+   film-editor's music and voice lines go through its plan.
 6. Where the acceptance gate sits. Recommend CA on
    `agency-recommendation` as the one gate, added to
    `design-deliverable` and `rough-cut`; strategy and calendar

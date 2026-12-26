@@ -35,9 +35,8 @@ in-app upload may allow more. Re-check in the app.
   lines, so a hashtag glued to Arabic text without a space is lost.
 - Duet, Stitch and comment switches are forced off where the creator's
   own privacy setting says so; the API cannot override them.
-- An AI-generated flag exists and adds a visible label. When it is
-  required and what counts: [AI labels](ai-content-labels.md). Paid
-  creator posts: [creator partnerships](creator-partnerships.md).
+- An AI-generated flag exists and adds a visible label. When it is required and
+  what counts: [AI labels](ai-content-labels.md).
 
 ## Profile
 - Profile photo and bio limits: not read [unverified].

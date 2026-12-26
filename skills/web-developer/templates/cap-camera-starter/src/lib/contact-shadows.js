@@ -2,8 +2,8 @@
 // from below into a small target, blurred twice, drawn as a floor decal.
 // Pattern from the three.js example webgl_shadow_contact (MIT).
 import {
-  Group, Mesh, MeshBasicMaterial, MeshDepthMaterial, OrthographicCamera,
-  PlaneGeometry, ShaderMaterial, WebGLRenderTarget,
+  Color, Group, Mesh, MeshBasicMaterial, MeshDepthMaterial,
+  OrthographicCamera, PlaneGeometry, ShaderMaterial, WebGLRenderTarget,
 } from 'three';
 import { HorizontalBlurShader } from '@add/shaders/HorizontalBlurShader.js';
 import { VerticalBlurShader } from '@add/shaders/VerticalBlurShader.js';
@@ -27,7 +27,9 @@ export class ContactShadows extends Group {
     this.cam = new OrthographicCamera(-h, h, h, -h, 0, height);
     this.cam.rotation.x = Math.PI / 2;
     this.add(this.cam);
-    this.depth = depthMaterial(darkness);
+    this.depth = new MeshDepthMaterial();
+    this.depth.depthTest = this.depth.depthWrite = false;
+    this.grade = gradeMaterial(darkness);
     this.blurPlane = new Mesh(geo);
     this.blurPlane.visible = false;
     this.add(this.blurPlane);
@@ -41,21 +43,28 @@ export class ContactShadows extends Group {
     const r = this.renderer;
     const bg = scene.background, vis = this.plane.visible;
     const alpha = r.getClearAlpha();
+    const colour = r.getClearColor(new Color());
     const hidden = this.hide.filter((o) => o.visible);
     hidden.forEach((o) => { o.visible = false; });
-    r.setClearAlpha(0);
+    r.setClearColor(0x000000, 0);
     scene.background = null;
     scene.overrideMaterial = this.depth;
     this.plane.visible = false;
-    r.setRenderTarget(this.rt);
+    r.setRenderTarget(this.rtBlur);
     r.clear();
     r.render(scene, this.cam);
     scene.overrideMaterial = null;
     this.plane.visible = vis;
+    // The depth picture, grey and bright when near, as shadow alpha.
+    this.blurPlane.visible = true;
+    this.blurPlane.material = this.grade;
+    this.grade.uniforms.tDepth.value = this.rtBlur.texture;
+    r.setRenderTarget(this.rt);
+    r.render(this.blurPlane, this.cam);
     this.pass(this.blur);
     this.pass(this.blur * 0.4);
     r.setRenderTarget(null);
-    r.setClearAlpha(alpha);
+    r.setClearColor(colour, alpha);
     hidden.forEach((o) => { o.visible = true; });
     scene.background = bg;
   }
@@ -77,16 +86,24 @@ export class ContactShadows extends Group {
   }
 }
 
-function depthMaterial(darkness) {
-  const m = new MeshDepthMaterial();
-  m.userData.darkness = { value: darkness };
-  m.onBeforeCompile = (shader) => {
-    shader.uniforms.darkness = m.userData.darkness;
-    shader.fragmentShader = 'uniform float darkness;\n'
-      + shader.fragmentShader.replace(
-        'gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );',
-        'gl_FragColor = vec4( vec3( 0.0 ), ( 1.0 - fragCoordZ ) * darkness );');
-  };
-  m.depthTest = m.depthWrite = false;
-  return m;
+function gradeMaterial(darkness) {
+  return new ShaderMaterial({
+    uniforms: { tDepth: { value: null }, darkness: { value: darkness } },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix
+          * vec4( position, 1.0 );
+      }`,
+    fragmentShader: `
+      uniform sampler2D tDepth;
+      uniform float darkness;
+      varying vec2 vUv;
+      void main() {
+        float depth = texture2D( tDepth, vUv ).g;
+        gl_FragColor = vec4( vec3( 0.0 ), min( 1.0, depth * darkness ) );
+      }`,
+    depthTest: false, depthWrite: false,
+  });
 }

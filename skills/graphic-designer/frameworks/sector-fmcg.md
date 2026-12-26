@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Load this file when the brief is a pack, shelf strip, retail-media
+Load this file when the brief is a pack, shelf strip, marketplace
 banner or Ramadan range.
 
 ## What the client buys
@@ -36,11 +36,8 @@ Layout
 - Test the pack at three sizes: a 1 m shelf view, a handheld view and
   a 360 px thumbnail on a quick-commerce app. The brand and variant
   must read in all three [judgment].
-- Hierarchy on pack: brand, variant, benefit, then the legal block.
-  Label content and Arabic panels are set before art (see
-  `frameworks/packaging-and-finishing.md`).
 - Shelf strips and wobblers: one message, the pack's colour, no
-  new type. Retail-media banners: product first, price second,
+  new type. Marketplace banners: product first, price second,
   pack at readable size; use the retailer's template limits from
   `platform-specs`.
 
@@ -57,7 +54,7 @@ Imagery (see `frameworks/photo.md`)
   what is inside. Never retouch a texture or size beyond the pack's
   truth. Product cut-outs follow `frameworks/cutouts-and-masters.md`.
 
-Formats (see `frameworks/packaging-and-finishing.md`, `frameworks/print.md`)
+Formats (see `frameworks/print.md`)
 - Packs: dieline first; keep type off folds, seams and heat-seal
   zones; proof on the real substrate; foil or emboss as separate
   artwork [S74].
@@ -107,9 +104,9 @@ date read before acting.
 - Creative Director: distinctive assets, range architecture.
 - Copywriter: pack and shelf copy; see copywriter
   `frameworks/sector-fmcg.md`.
-- `ecommerce` pack: marketplace and retail-media specs.
+- `ecommerce` pack: marketplace and marketplace specs.
 - `compliance`: label, claims, offers.
-- Print vendor via the Director: substrate and proof.
+- Printer via the Director: substrate and proof.
 
 ## Choosing
 
@@ -117,7 +114,7 @@ date read before acting.
   look, because constant redesign can weaken recognition [S90].
 - A new brand on a crowded shelf: one dominant colour block and one
   hero at pack size. Not a story told in small text.
-- A retail-media banner: the pack and one claim at banner size. Not a
+- A marketplace banner: the pack and one claim at banner size. Not a
   lifestyle scene where the pack shrinks.
 - A Ramadan range: a seasonal skin on the same pack system (a token
   swap). Not a new pack, unless the range is a separate product.

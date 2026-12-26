@@ -8,7 +8,7 @@ report), with one exception stated below. Report to the lead (the
 session named in your kickoff message).
 
 Read first: `LEDGER.md` 4bh, 4bi, 4bn, 4bo and
-`docs/direction/2026-12-07-owner-direction-55.md` (the owner's
+`docs/history/chat-owner-2026-12-07-55.md` (the owner's
 words: they are the goal); `docs/briefs/p-common.md`; the cost
 table, its parts and bases, `pricesToFollow` and the sizing's
 refusal (`claude/p2-costs-measured`, merged); the records unit

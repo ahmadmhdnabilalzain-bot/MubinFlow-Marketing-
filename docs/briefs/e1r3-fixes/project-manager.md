@@ -70,10 +70,10 @@ words "back-plan", "launch date", "campaign window"):
    Splitting a hero piece to run in parallel is allowed; the finished
    piece still gets its five-day preview. Never shorten the preview.
 3. Options, each with days, the decider and the answer date, priced
-   as a line from the costing analyst's cost sheet x 5 (never your
+   as a line from the project manager's cost sheet x 5 (never your
    own rate): a second resource, a corrected render by the generation
    agents, a staged opening. Where no cost sheet exists, write
-   "not priced: cost sheet from the costing analyst".
+   "not priced: cost sheet from the project manager".
 4. Verdict first: "holds", "holds only if", "does not hold".
 5. Script `scripts/back-plan.mjs`: due date, durations, holidays;
    prints latest start and the preview send date.

@@ -1,4 +1,4 @@
-# Assessment B, part 2: analyst and trend analyst
+# Assessment B, part 2: analyst and Trends
 
 Continues `assess-b-strategy-1.md`. The caveats there apply here: same
 model family scored the tests, test agents were Sonnet 5.5 with
@@ -77,7 +77,7 @@ persuasion.
 
 ---
 
-## 3. Trend and Culture Analyst
+## 3. Trends
 
 ### Job
 Tells the agency what is rising in the Emirates, what fits each
@@ -99,14 +99,14 @@ the daily scan. Reports to the Account Manager; the strategist reviews
 ### Capabilities
 - Today: draft the weekly note, screen, send internal alerts,
   propose calendar overrides. No release classes
-  (`org/release-policy/trend-analyst.json` is empty): it never posts.
+  (`org/release-policy/social-media-manager.json` is empty): it never posts.
 - Needs a key: `public_read` needs the public-figures token (not yet
   given; ScrapeCreators arriving). Google Trends has no program route
   (pack: official interface is an alpha). TikTok Creative Center and
   platform lists need a person to read them.
 - Cannot: post, comment, message, buy data, store commenters.
 
-### Blind tests (`evals/trend-analyst/rubric.md`)
+### Blind tests (`evals/trends/rubric.md`)
 - Routine, Scenario 1, is it rising: score 2.5. Pour-over rising on
   two rules and two kinds of source, with ratios and counts (12 and 0
   posts; 0.21 against 0.11; "v60" 26 against 11); hashtag not rising;

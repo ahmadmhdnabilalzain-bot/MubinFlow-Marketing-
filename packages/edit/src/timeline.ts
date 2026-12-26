@@ -128,7 +128,7 @@ export const timelineSchema = z.strictObject({
     height: z.number().int().min(64).max(3840),
     fps: z.number().int().min(MAKER_FPS.min).max(MAKER_FPS.max) }),
   sources: z.array(z.strictObject({ id, path: z.string().min(1),
-    note: z.string().max(200).optional() })).min(1).max(200),
+    note: z.string().max(100_000).optional() })).min(1).max(200),
   tracks: z.array(trackSchema).min(1).max(12),
   /** A grade for the whole film and a look (a table) over it. */
   grade: gradeSchema.optional(),

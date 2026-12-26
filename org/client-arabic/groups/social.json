@@ -4,11 +4,6 @@
       "Tell us about your business and what you want to post. ",
       "Your brief is read back to you before anything is made."
     ],
-    "lines.payment": [
-      "Your brief is confirmed. Pay for your content package ",
-      "to start: your first posts are ready minutes after ",
-      "payment."
-    ],
     "lines.making": [
       "Payment received. We are writing and designing your ",
       "first {count} posts now, in English and Arabic."
@@ -36,16 +31,6 @@
       "Your changed post for {day} on {platform} is ready. ",
       "Sign in to approve it. With no answer it is approved ",
       "for you in {hours} hours."
-    ],
-    "lines.revision-used": [
-      "This post has had its free round of changes. We would be ",
-      "glad to make you a new post instead."
-    ],
-    "lines.delivery": [
-      "All your posts are approved. Download your content ",
-      "package from your order page. It holds every post, its ",
-      "pictures, a schedule and a short guide on using them. ",
-      "We make your content; we do not post it."
     ],
     "lines.done": [
       "Your content order is complete. Thank you."
@@ -76,7 +61,6 @@
       "and both captions, to load into any scheduling tool you ",
       "use."
     ],
-    "guide.steps_title": "To use a post",
     "guide.step1": [
       "1. Open the post's folder and copy the caption in the ",
       "language you want to post."
@@ -88,10 +72,6 @@
     "guide.step3": [
       "3. Post it on its day, or schedule it in your tool for ",
       "that day."
-    ],
-    "guide.own": [
-      "We make your content; we do not post it. Every post is ",
-      "yours to use as you wish."
     ],
     "guide.changes": [
       "Want another post? Ask for it in your messages: we will ",
@@ -127,10 +107,6 @@
       "أخبرنا عن نشاطك التجاري وما تريد نشره. نعرض عليك ملخص ",
       "طلبك قبل البدء بأي عمل."
     ],
-    "lines.payment": [
-      "تم تأكيد طلبك. ادفع ثمن باقة المحتوى لنبدأ: تصلك أولى ",
-      "منشوراتك بعد دقائق من الدفع."
-    ],
     "lines.making": [
       "وصلنا الدفع. نكتب ونصمم الآن أولى منشوراتك وعددها ",
       "{count}، بالإنجليزية والعربية."
@@ -158,15 +134,6 @@
       "الدخول لاعتماده. إن لم يصلنا ردّ فسنعتمده نيابةً عنك ",
       "بعد {hours} ساعة."
     ],
-    "lines.revision-used": [
-      "استُخدمت جولة التعديل المشمولة على هذا المنشور. ",
-      "يسعدنا أن نصنع لك منشورًا جديدًا بدلًا منه."
-    ],
-    "lines.delivery": [
-      "اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. ",
-      "تضم كل منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. ",
-      "نحن نصنع المحتوى ولا ننشره."
-    ],
     "lines.done": "اكتمل طلب المحتوى الخاص بك. شكرًا لك.",
     "lines.hold": [
       "نصقل منشورك ليوم {day} على {platform} قبل أن تراه. ",
@@ -192,7 +159,6 @@
       "‏schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، ",
       "لتحميله في أي أداة جدولة تستخدمها."
     ],
-    "guide.steps_title": "لاستخدام منشور",
     "guide.step1": [
       "1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر ",
       "بها."
@@ -202,10 +168,6 @@
     ],
     "guide.step3": [
       "3. انشر المنشور في يومه، أو جدوله في أداتك لذلك اليوم."
-    ],
-    "guide.own": [
-      "نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما ",
-      "تشاء."
     ],
     "guide.changes": [
       "تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك."

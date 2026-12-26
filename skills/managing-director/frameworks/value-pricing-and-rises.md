@@ -32,12 +32,12 @@ client's numbers and compare it with the price.
 
 Worked case: Rawdah Dental (fictional) books 40 new patients a month
 from ads; a patient is worth AED 2,400 in gross profit over a year. The
-30-piece package costs what the price table holds per period (none is set
+24-piece package costs what the price table holds per period (none is set
 yet, 5ca); the plan expects 3 to 6 extra patients a month. Yearly
 incremental gross profit: low end 3 x 12 x 2,400 = AED 86,400, high end
 AED 172,800. Divide each by twelve periods of the price once the owner
-has set it. If the low end is under 1, the 30-piece package is not sold
-as it stands: offer the 16-piece package and a six-month measurement
+has set it. If the low end is under 1, the 24-piece package is not sold
+as it stands: offer the 12-piece package and a six-month measurement
 date. [judgment]
 
 Trap: a ratio built on the high end. Show the low end first.
@@ -54,7 +54,7 @@ A regulated sector never carries an outcome promise
 
 For the agency's own packages, willingness to pay is learned from won
 and lost proposals and from structured price research
-(the costing analyst's price-research file holds Van Westendorp,
+(the costing pack's price-research file holds Van Westendorp,
 Gabor-Granger and conjoint, with a script). Three rules:
 
 1. Research tells which package shape to build and which variants to
@@ -92,9 +92,6 @@ sheet is not an inflation adjustment and is not labelled as one.
 Trap: bundling a rise with a scope increase so the client cannot see
 either. Show them apart.
 
-When the client threatens to leave over a rise, the hold-or-concede test
-in [pricing under pressure](pricing-under-pressure.md) section 2 applies;
-the answer is the smaller scope, never a smaller price.
 
 ## Choosing
 

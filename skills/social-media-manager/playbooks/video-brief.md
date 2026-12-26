@@ -57,7 +57,7 @@ location, client approver for claims.
    -14 LUFS, -1 dBTP (LUD1); the piece working muted (LUD11, LUD12).
    Done when every sound has a visible event and an id, and the review
    bar (sound craft review bar) has its measured checks listed.
-7. List risks: claims and their approvers, talent releases, minors,
+7. List risks: claims and their approvers, likeness releases, minors,
    disclosure, AI use, sensitive content in the UAE (religion, dress,
    alcohol, gambling, medical outcomes).
 8. Add a cut-down plan: 8 to 15 second versions and a still. For each
@@ -82,8 +82,8 @@ location, client approver for claims.
 
 ## Decision points
 
-- Who is on screen: a generated person, or the client's own staff in
-  clips they film. Creators and shoots are not sold yet (4so).
+- Who is on screen: a generated person, or the client's own staff in clips they
+  film. We sell no shoots (4so).
 - A trend format: only when the message survives the format; if the
   brand has to bend, skip it.
 - Medical content: the client's doctor approves the script before the

@@ -118,7 +118,7 @@ anecdote.
 Files read: gd/frameworks/cro-aware-layout.md.
 
 ### Q16: who owns the test
-The CRO specialist owns test design, sample, duration and the verdict;
+The Conversion Specialist owns test design, sample, duration and the verdict;
 the `measurement` pack holds the statistics. The designer supplies
 variants that differ in one field, with a name, screenshot, hypothesis and
 stopping rule.

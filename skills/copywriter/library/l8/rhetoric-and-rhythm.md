@@ -52,8 +52,6 @@ These are working devices [judgment]; each has a trap.
 
 - A tagline or headline: contrast (2) or rule of three (1), tested
   aloud.
-- A speech: anaphora (3) plus the turn (7)
-  ([billboard and speech](billboard-and-speech.md)).
 - A trust or luxury brand: understatement (5) and concrete image (6).
 - A feature list: parallel structure (4), nothing fancier.
 

@@ -61,7 +61,7 @@
    "match": {
     "join": [
      "^skills/(account-manager|operations-manager|proj",
-     "ect-manager|managing-director|costing-analyst|qu",
+     "ect-manager|managing-director|costing|qu",
      "ality-reviewer|compliance|client-onboarding|indu",
      "stry-playbooks|judge-standards)/"
     ]
@@ -72,10 +72,10 @@
    "why": "media craft with no call site yet, or planning first",
    "match": {
     "join": [
-     "^skills/(blender|compositor|colourist|ffmpeg|vid",
+     "^skills/(blender|compositing|colour-grading|ffmpeg|vid",
      "eo-editing|video-production|film-editor|film-pro",
      "ducer|motion-design|media-generation|generation-",
-     "specialist|sound-designer|elevenlabs|gemini)/"
+     "specialist|sound-design|elevenlabs|gemini)/"
     ]
    },
    "count": 630
@@ -86,16 +86,11 @@
     "join": [
      "^skills/(platform-specs|zernio|scrapecreators|go",
      "ogle-data|web-library|web-blocks|social-listenin",
-     "g|uae-media-buying|measurement|ecommerce|app-mar",
-     "keting|out-of-home|uae-market)/"
+     "g|measurement|ecommerce|uae-",
+     "market)/"
     ]
    },
    "count": 336
-  },
-  {
-   "why": "campaign advice: we send none (4uf), no action opens it",
-   "match": "^skills/crm-email-specialist/playbooks/email-campaign\\.md$",
-   "count": 1
   },
   {
    "why": "not yet tied to an action: retrieval only today",

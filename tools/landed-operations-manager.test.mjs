@@ -80,8 +80,6 @@ test("F4 margin memo: steps 7 to 10, Router words, example", () => {
   has(f, "never split one piece of work into two orders", "memo step 10");
   routerLine(["margin memo", "order limit", "approval limit"],
     "scope-and-new-orders");
-  assert.ok(fs.existsSync(path.join(pack, "examples/margin-memo-ajman.md")),
-    "examples/margin-memo-ajman.md (worked example) is missing");
 });
 
 test("F5 replay: section, Router words, example", () => {
@@ -93,8 +91,6 @@ test("F5 replay: section, Router words, example", () => {
     "the playbook must tell the agent to run the script");
   routerLine(["tool was down", "replay", "catch up the queue"],
     "incident-response");
-  assert.ok(fs.existsSync(path.join(pack, "examples/replay-dubai-clinic.md")),
-    "examples/replay-dubai-clinic.md (worked example) is missing");
 });
 
 test("F6 dashboard: hand-in check and sign-off draw", () => {

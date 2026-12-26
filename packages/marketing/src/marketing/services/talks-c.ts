@@ -7,13 +7,15 @@ import type {
   MarketingTask,
 } from "@payroll/contract";
 import {
-  marketingTalkActed, marketingTalkAgain,
+  marketingSaid,
+  marketingTalkAgain,
   marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRefused, marketingTalkRule,
   marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
-import { MARKETING_TALK_RULING_ASKS } from "@payroll/contract";
+import {
+  MARKETING_SAY_FULL, MARKETING_TALK_RULING_ASKS } from "@payroll/contract";
 import { jsonOf } from "./council-fields";
 import { each, type CouncilRun } from "./council-round";
 import type { MarketingCouncilMember } from "./council-types";
@@ -21,7 +23,6 @@ import { judgeOf } from "./council-distinct";
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
-import { marketingToldCut } from "./told-cut";
 import { actionTask, makeTasks, meetingNotes } from "./meeting-state";
 import { meetingActionId } from "./meeting-text";
 import { marketingTalkFollow } from "./talks";
@@ -37,9 +38,9 @@ export const marketingActionTalk = (meeting: string, n: number) =>
  * record dissent. */
 function proposedText(m: MarketingMeeting,
   p: MarketingMeetingProposed): string {
-  return marketingToldCut(`The chair closed the ${m.kind} meeting on `
+  return `The chair closed the ${m.kind} meeting on `
     + `"${m.agenda}" with ${p.decisions.length} decision(s), for each `
-    + "attendee to confirm or dissent.", 400);
+    + "attendee to confirm or dissent.";
 }
 
 /** The chair's close as a proposal, and one talk for each attendee. */
@@ -54,7 +55,7 @@ export async function marketingMeetingPropose(tx: Tx,
       channel: "meeting-decisions", opener: a, to: m.chair,
       event: "opener", question: proposedText(m, p), askerTask: id,
       consultTask: id, ...(p.decisions.length === 0 ? {} : {
-        answered: marketingToldCut(p.decisions.join(" "), 600) }) }, p.at);
+        answered: marketingSaid(p.decisions.join(" ")) }) }, p.at);
     const c = await tx.create(m.client, "consult", t);
     const got = c.ok ? await tx.get(m.client, "consult", id) : c;
     if (!got.ok) return marketingRefuse("store-failed", "no talk");
@@ -72,7 +73,7 @@ function dissentOf(talks: readonly MarketingTalk[]) {
     const said = t.turns.filter((x) => x.kind === "again")
       .map((x) => x.text);
     return said.length === 0 ? [] : [{ attendee: t.asker,
-      why: marketingToldCut(said.join(" "), 300) }];
+      why: marketingSaid(said.join(" ")) }];
   });
 }
 
@@ -90,8 +91,8 @@ async function actionTalks(tx: Tx, m: MarketingMeeting,
     const id = marketingActionTalk(m.id, n);
     const t = marketingTalkOpen({ id, client: m.client,
       channel: "meeting-action", opener: m.chair, to: a.owner as string,
-      event: "answerer", question: marketingToldCut("The meeting set an "
-        + `action: ${a.what} (due ${a.due}).`, 400), askerTask: id,
+      event: "answerer", question: "The meeting set an "
+        + `action: ${a.what} (due ${a.due}).`, askerTask: id,
       consultTask: ids[n]! }, at);
     const c = await tx.create(m.client, "consult", t);
     if (!c.ok && c.code !== "exists") return c.message;
@@ -152,7 +153,7 @@ const words = (o: Record<string, unknown>, k: string): string => {
   if (typeof v !== "string" || v.trim() === "") {
     throw new Error(`no ${k} in the answer`);
   }
-  return marketingToldCut(v, 600);
+  return marketingSaid(v);
 };
 
 const jsonAnswer = (text: string): Record<string, unknown> => {
@@ -172,18 +173,6 @@ const must = (m: MarketingTalkMove) => {
 const ruled = (t: MarketingTalk) =>
   t.turns.some((x) => x.kind === "ruling");
 
-const plain = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
-
-/** A new ruling that carries the director's words and is not the old one
- * said again: a refusal or "no change" is neither. */
-const carries = (next: string, over: string, old: string) =>
-  plain(next).includes(plain(over))
-  && plain(next).length > plain(over).length
-  && !plain(next).includes(plain(old));
-
-/** The ruler's words are short enough to be quoted whole. */
-const RULING_CHARS = 300;
-
 /** One move of the talk by whoever it waits for; null when lost. */
 async function councilMove(t: MarketingTalk, who: string,
   chair: string, say: MarketingCouncilSay):
@@ -195,25 +184,15 @@ async function councilMove(t: MarketingTalk, who: string,
     return say(by, `${SYSTEM} You are the ${by}.`,
       "Rule on the ruling the two cannot agree. Answer "
       + '{"ruling": words, "stands": true or false}: false says the '
-      + "ruling of the chair does not stand. At most "
-      + `${RULING_CHARS} characters.${body}`, (o) => {
+      + "ruling of the chair does not stand. " + MARKETING_SAY_FULL
+      + body, (o) => {
         if (typeof o["stands"] !== "boolean") {
           throw new Error("no stands true or false");
         }
-        return { words: marketingToldCut(words(o, "ruling"), RULING_CHARS),
+        return { words: words(o, "ruling"),
           stands: o["stands"] };
       }).then((r) => r === null ? null
         : must(marketingTalkRule(t, by, r.words, AT, r.stands)));
-  }
-  if (marketingTalkDue(t)) {
-    const over = t.turns.filter((x) => x.kind === "ruling").at(-1)!.text;
-    return say(chair, SYSTEM, "The ruling says your ruling does not "
-      + "stand. Give the ruling that replaces yours, quoting these words "
-      + `whole in it: "${over}". {"ruling": words}.${body}`,
-      (o) => words(o, "ruling")).then((next) => next === null
-        || !carries(next, over,
-          t.turns.find((x) => x.kind === "answer")!.text) ? null
-        : must(marketingTalkActed(t, { words: next }, AT)));
   }
   if (t.state === "open") {
     return say(chair, SYSTEM, "A seat objects to the ruling. "
@@ -248,7 +227,7 @@ export async function marketingCouncilTalk(job: string, seat: string,
     question: "The chair ruled on this seat's points.",
     answered: ruling }, AT);
   let lost = 0;
-  while (t.state !== "confirmed" || marketingTalkDue(t)) {
+  while (t.state !== "confirmed") {
     const who = marketingTalkWaits(t)[0] ?? t.to;
     const next = await councilMove(t, who, chair, say);
     // nothing usable is asked once more, then the talk is held
@@ -261,6 +240,7 @@ export async function marketingCouncilTalk(job: string, seat: string,
     // a no to the final ruling leaves the talk open, to be shown
     if (ruled(t) && t.turns.at(-1)!.kind === "again") break;
   }
+  // the picks are not remade here: a ruling that does not stand holds
   return { seat, state: marketingTalkDue(t) ? "open" : t.state,
     turns: t.turns.map((x) => ({ by: x.by, kind: x.kind,
       text: x.text })) };
@@ -280,8 +260,8 @@ function rulingFor(seat: string, w: Ruled): string {
       : "not taken"}`);
   const dropped = w.dropped.filter((d) => d.drafter === seat).map((d) =>
     `${d.id} dropped (${d.why})`);
-  return marketingToldCut(`The five: ${five.join("; ")}. Yours: `
-    + [...mine, ...dropped].join("; "), 600);
+  return marketingSaid(`The five: ${five.join("; ")}. Yours: `
+    + [...mine, ...dropped].join("; "));
 }
 
 /** Each sitting seat but the chair confirms the ruling with the chair. */

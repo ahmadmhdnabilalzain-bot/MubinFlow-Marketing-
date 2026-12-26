@@ -216,7 +216,7 @@ describe("concepts, pick and brief (LEDGER 4qp)", () => {
       expect((await say.run!(ports, B, { id: "ord-a",
         body: { text: "hi" } })).status).toBe(404);
     });
-  it("a service's own chat is reached by its service (LEDGER 4rw)",
+  it("a service's own chat is reached by its service (LEDGER 5di)",
     async () => {
       const ports = fakePorts();
       const seen: (string | undefined)[] = [];

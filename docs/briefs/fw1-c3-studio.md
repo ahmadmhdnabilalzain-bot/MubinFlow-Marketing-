@@ -23,10 +23,10 @@ here (other units own them). Regenerate `agents/` with `npm run gen`
 and commit the result; the lead regenerates again when merging.
 
 Branch: `claude/fw1-c3-studio`. Packs: `skills/film-editor`,
-`skills/colourist`, `skills/creative-director`,
-`skills/logo-designer`, `skills/sound-designer`,
-`skills/compositor`, `skills/generation-specialist`,
-`skills/graphic-designer`, `skills/business-kit-designer`,
+`skills/colour-grading`, `skills/creative-director`,
+`skills/logo-designer`, `skills/sound-design`,
+`skills/compositing`, `skills/generation-specialist`,
+`skills/graphic-designer`, `skills/business-kit`,
 `skills/copywriter`.
 
 ## Items
@@ -46,8 +46,8 @@ Branch: `claude/fw1-c3-studio`. Packs: `skills/film-editor`,
 5. copywriter: a final `task_update` carries a note and, for a never
    item, the alternative (R3); `builtFrom` lists only what the piece
    was built from; escalate only where R1-R5 say so.
-6. business-kit-designer and every pack here: a `done` carries a
+6. logo-designer and every pack here: a `done` carries a
    `ref` only to what the task made (R8); a widening of scope is the
    client's decision.
-7. colourist, sound-designer, compositor, graphic-designer: R11 ("not
+7. film-editor, graphic-designer: R11 ("not
    checked") and R10 where they review or are reviewed.

@@ -37,14 +37,6 @@
         "version": 1
       },
       {
-        "artifact": "assessment-conversion",
-        "version": 1
-      },
-      {
-        "artifact": "assessment-lifecycle",
-        "version": 1
-      },
-      {
         "artifact": "assessment-website",
         "version": 1
       }
@@ -64,11 +56,6 @@
         "by": "performance-lead",
         "verdict": "agree",
         "date": "2027-02-11"
-      },
-      {
-        "by": "trend-analyst",
-        "verdict": "agree",
-        "date": "2027-02-11"
       }
     ],
     "signOff": {
@@ -83,7 +70,7 @@
         "by": "2027-02-13"
       },
       {
-        "to": "trend-analyst",
+        "to": "social-media-manager",
         "next": "Read what none of them does",
         "by": "2027-02-13"
       }
@@ -161,18 +148,6 @@
         "what": "Do the paid work from what the client proves",
         "restsOn": "finding",
         "basis": "assessment-paid finding 1"
-      },
-      {
-        "discipline": "conversion",
-        "what": "Do the conversion work from what the client proves",
-        "restsOn": "figure",
-        "basis": "Leaders' median 3.2% on reels (38 posts)"
-      },
-      {
-        "discipline": "lifecycle",
-        "what": "Do the lifecycle work from what the client proves",
-        "restsOn": "finding",
-        "basis": "assessment-lifecycle finding 1"
       },
       {
         "discipline": "website",

@@ -24,7 +24,6 @@ const FORMATS = {
   svg: (b) => /<svg[\s>]/.test(b.toString()) && !!viewBoxOf(b.toString()),
   html: (b) => /<[a-z!]/i.test(b.toString()), json, webmanifest: json,
   xml: (b) => b.toString().startsWith('<?xml'),
-  vcf: starts('BEGIN:VCARD'),
   css: (b) => b.length > 0, md: (b) => b.length > 0,
   txt: (b) => b.length > 0,
 };

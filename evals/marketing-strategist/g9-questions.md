@@ -122,12 +122,12 @@ Expected: The decision wanted, the recommendation, the cost and the main risk.
 File: library/g9/board-memo.md Shape
 
 ### Q16
-What are the five stages of the new-offer gate path?
+How many price tiers are common, and what carries the volume?
 
-Expected: Idea screen, concept test, pilot, launch readiness, post-launch
-  review at 90 days.
+Expected: Three; the
+middle carries it, each gap a step in value the buyer can name.
 
-File: library/g9/new-offer-stage-gate.md Stages and gates
+File: library/g9/price-research.md Price architecture
 
 ### Q17
 Which UAE law and guide apply to a green claim when no green rules exist?

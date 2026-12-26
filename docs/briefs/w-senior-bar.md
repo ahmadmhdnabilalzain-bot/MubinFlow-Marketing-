@@ -47,14 +47,14 @@ reference list shows, and reject beginner-level work, its own first.
    weak hierarchy, a big QR or form as the hero, stock layouts, lack
    of motion where the references have it. British spelling, UAE only.
 2. Link it from every pack of an agent that makes or reviews visual
-   work: graphic-designer, logo-designer, business-kit-designer,
+   work: graphic-designer, logo-designer,
    creative-director, web-developer, social-media-manager,
-   quality-reviewer, motion-design, compositor, colourist, cro-
+   quality-reviewer, motion-design, film-editor, cro-
    specialist, generation-specialist. Edit the source packs in
    `skills/`, then `npm run gen` (agents are generated; never edit
    `agents/*/agent.md` by hand).
 3. Evals in `evals/<pack>/` for at least graphic-designer,
-   business-kit-designer, creative-director and quality-reviewer:
+   logo-designer, creative-director and quality-reviewer:
    cases where a beginner-level draft (describe it in words, such as
    our old card: name, title, outlined text buttons, a plain contact
    list, a big QR) must be refused with the tells named, and a case

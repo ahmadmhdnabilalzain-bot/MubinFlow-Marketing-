@@ -9,6 +9,7 @@ import { runCardStep } from './lib/card-steps.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { releaseAll } from './lib/card-release-testkit.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { HAVE_ASK } from './lib/talks.mjs';
 
@@ -63,7 +64,7 @@ function order(seat) {
       rows: (JSON.parse(fs.readFileSync(file, 'utf8')).approvals ?? [])
         .filter((x) => x.kind === 'held') };
   };
-  return { run, calls };
+  return { run, calls, release: () => releaseAll(file) };
 }
 
 /** A headline of a card a clean run keeps. */
@@ -72,14 +73,12 @@ async function victim() {
   return got.rec.kept[0].filled.headline;
 }
 
-const others = (calls) => calls.filter((c) => c !== 'have');
-
 for (const [name, yes] of [['a no', no], ['prose', 'Not yet, I cannot.']]) {
   for (const stands of [true, false]) {
     test(`held on ${name}, ruled ${stands}: ten runs ask only that`,
       async () => {
         const seat = { yes, stands, low: await victim() };
-        const { run } = order(seat);
+        const { run, release } = order(seat);
         const first = await run();
         assert.equal(first.ok, false);
         // held: no card is named in the place of one whose talk waits
@@ -92,10 +91,11 @@ for (const [name, yes] of [['a no', no], ['prose', 'Not yet, I cannot.']]) {
         for (let n = 2; n <= 10; n++) {
           const again = await run();
           assert.equal(again.ok, false);
-          assert.deepEqual(others(again.calls), [], `run ${n}`);
+          assert.deepEqual(again.calls, [], `run ${n}`);
           assert.deepEqual(again.rows.map((r) => r.matter), rows);
         }
         seat.yes = had('I have it.');
+        release();
         const late = await run();
         assert.equal(late.ok, true, late.message);
         assert.deepEqual(late.rows, []);

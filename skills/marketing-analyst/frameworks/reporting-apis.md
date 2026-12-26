@@ -69,8 +69,6 @@ number is late or truncated. Operating detail per tool is in
 - **Shopify.** Admin GraphQL has cost-based leaky-bucket limits; back
   off about a second when throttled [S129]. ShopifyQL queries run via
   the Admin API [S130].
-- **Klaviyo.** Rate tiers from 1 per second and 15 per minute (XS) to
-  350 per second and 3,500 per minute (XL) [S131].
 - **Google Sheets.** 20 million cells per spreadsheet since September
   2026 [S105]. IMPORTRANGE allows 10 MB per request [S108]. Apps Script
   allows 20,000 URL fetches a day for consumer and 100,000 for
@@ -99,7 +97,7 @@ number is late or truncated. Operating detail per tool is in
   days) and for views [S211]. Ad-squad and campaign breakdowns work only
   on specific endpoints [S211]. Match the window to the one shown in Ads
   Manager, or the figures will not reconcile [S211].
-- **Click-to-WhatsApp ads.** Meta's Ads Manager reports conversations
+- **Click-to-WhatsApp promotions.** Meta's Ads Manager reports conversations
   started and cost per conversation; a conversation is not an outcome
   [unverified]. The conversation opens in WhatsApp, so analytics sees
   nothing. Carry a source code in the prefilled message, log the

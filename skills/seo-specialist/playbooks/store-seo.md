@@ -1,6 +1,6 @@
 # Playbook: store SEO (category, product and filter pages)
 
-Trigger: an online store (Rimal Roastery). Inputs: `landing-page-build`
+Trigger: an online store (Rimal Roastery). Inputs: `website-build`
 (templates), catalogue export, platform (Shopify, WooCommerce), `keyword-map`.
 Outputs: audit section, templates in a `seo-change-set`. General store practice
 lives in the [ecommerce pack](../../ecommerce/SKILL.md).

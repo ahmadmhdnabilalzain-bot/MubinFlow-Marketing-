@@ -12,7 +12,7 @@ Total ink is C + M + Y + K added up, per cent.
   12647-2:2013 substrate 5, wood-free uncoated), is built by ECI
   with a maximum total area coverage of 300% and maximum black of
   96% [S33600] [S33601].
-- A device-link conversion service lists 280% for PSO Uncoated v3
+- A device-link converter lists 280% for PSO Uncoated v3
   and 300% for PSO Coated v3 [S113]. That is a service setting, not
   the standard.
 - The FOGRA52 data file is a test chart that runs to 400%: it is no

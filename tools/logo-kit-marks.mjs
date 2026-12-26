@@ -17,15 +17,15 @@ import { drawnSample } from './lib/lettering-sample.mjs';
 const BK = '../packages/brand-kit/src/';
 const bk = (f) => import(new URL(BK + f, import.meta.url).href);
 const { parseIdentity } = await bk('index.ts');
-const [{ appIconFiles }, { coverFiles }, { mockupFiles }, { socialFiles }] =
-  await Promise.all(['app-icons.ts', 'covers.ts', 'mockups.ts', 'social.ts']
+const [{ appIconFiles }, { mockupFiles }, { socialFiles }] =
+  await Promise.all(['app-icons.ts', 'mockups.ts', 'social.ts']
     .map(bk));
 
 /** What an order delivers beyond the small kit: a mark that fails here
  * would be refused after the client has picked it. */
 export function deliveryFaults(id) {
   const full = parseIdentity(id);
-  return [appIconFiles, coverFiles, mockupFiles, socialFiles]
+  return [appIconFiles, mockupFiles, socialFiles]
     .flatMap((f) => f(full)).flatMap((f) => f.checks)
     .filter((c) => !c.ok).flatMap((c) => c.detail);
 }

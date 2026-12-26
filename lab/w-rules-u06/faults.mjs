@@ -9,7 +9,7 @@ const sh = (cmd, args, cwd = '.') => spawnSync(cmd, args, { cwd,
 const NODE = (f) => ['node', ['--test', f]];
 const VITEST = ['npx', ['vitest', 'run', 'tests/live.test.ts']];
 const P = 'docs/benchmarks/routes/';
-const KIT = 'skills/business-kit-designer/';
+const KIT = 'skills/business-kit/';
 const FAULTS = [
   ['4cz gap file gone', 'tools/rules-u06.test.mjs', { del:
     `${P}g04-ai-character.md` }],

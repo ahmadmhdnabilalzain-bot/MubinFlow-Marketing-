@@ -41,7 +41,7 @@ export function editOver(h: ProdHost, rec: AdsRecords,
     if (bad) return { ok: false, why: bad };
     const read = given !== undefined ? given : await readerOf(process.env,
       { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
-        channel: "reader-panel" })
+        channel: "reader-panel", service: "paid-social" })
       .catch(() => null);
     if (!read) return { ok: false, why: "your words could not be checked "
       + "just now; please try again" };

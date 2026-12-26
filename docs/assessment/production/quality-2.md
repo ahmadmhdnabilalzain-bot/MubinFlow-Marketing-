@@ -44,16 +44,16 @@ to a loudness target.
 - Clean-up and composite: edit suite does denoise, steady, mask and
   titles; it refuses cut-out, relight, removal and enlargement; the
   finished composite is a person's work in a desk tool
-  (`compositor/tools.md`). Generative edit exists as Seedance 2.5
+  (`compositing/tools.md`). Generative edit exists as Seedance 2.5
   video-edit and Genjutsu object swap (`seedance-2-5.md`,
   `genjutsu.md`) but both redraw the object.
-- Grade: a strong pack (`colourist/`: CDL and LUT discipline, scopes,
+- Grade: a strong pack (`colour-grading/`: CDL and LUT discipline, scopes,
   skin range, faults of generated footage, platform re-encoding) that
   needs Resolve or Blender to apply; HDR is off by default.
-- Sound: `sound-designer/` writes the design; ElevenLabs makes sound
+- Sound: `sound-design/` writes the design; ElevenLabs makes sound
   effects (0.5 to 30 s, `eleven_text_to_sound_v3`), music (`music_v2_5`,
   prompt or section plan, instrumental option) and speech (Eleven v4)
-  (`sound-designer/tools.md`, `elevenlabs/models-and-limits.md`).
+  (`sound-design/tools.md`, `elevenlabs/models-and-limits.md`).
   Loudness to target: `video-editing/loudness-standards.md`.
 - Voice-over in Arabic: v4 lists Arabic, but no page names a Gulf
   accent setting; the accent comes from the voice's own training
@@ -67,7 +67,7 @@ to a loudness target.
 Match on paper. Upscale, real compositing and Gulf Arabic voice are
 the open items.
 **Closes it.** Verify an upscaler on one clip and record it; give the
-compositor a desk tool run by a person for hero shots; choose and
+film editor a desk tool run by a person for hero shots; choose and
 audition two Gulf-Arabic voices with a native listener before any
 client use.
 
@@ -82,7 +82,7 @@ type) that is recognisably the brand's.
   craft.md`, `music-editing.md`, `variants-and-sound-off.md`,
   `video-production/structure.md`, `story-craft.md`, `formats-and-
   trends.md`.
-- The brand's look: `colourist/frameworks/looks-by-sector.md` and
+- The brand's look: `colour-grading/frameworks/looks-by-sector.md` and
   `playbooks/build-a-look.md`; brand across media
   (`brand-across-media.md`).
 - Limit stated in `higgsfield/judging-output.md`: an agent cannot
@@ -130,7 +130,7 @@ source; identical objects change count; face morph on turns; teeth
 merging; jump at 4, 5 or 10 s where a model joined segments; generic
 music, speech that is not a language, a loop seam; drift late in the
 clip; waxy skin; banding; flicker; mirrored or garbled Arabic
-(`higgsfield/judging-output.md`, `colourist/frameworks/generated-
+(`higgsfield/judging-output.md`, `colour-grading/frameworks/generated-
 footage-faults.md`).
 
 **Checks that exist.**
@@ -140,7 +140,7 @@ footage-faults.md`).
   mean of 2.5 or more; a zero on product or legal rejects
   (`judging-output.md`, `media-generation/scoring-sheet.md`).
 - Product fidelity is a hard gate (`product-fidelity.md`); the
-  colourist's measures catch flicker (1.5 per cent frame-to-frame
+  film editor's measures catch flicker (1.5 per cent frame-to-frame
   luma) and banding; the editing pack's `final-check.md`.
 - Attempt cap: two attempts per step, twice the estimate per piece
   (`media-generation/attempt-budget.md`).
@@ -194,7 +194,7 @@ Said plainly, from the packs and the arithmetic above:
 - No verified upscaler; transformations.md says "[unverified]".
 - No pack measures label legibility or product drift on our account;
   `product-fidelity.md` says the pages do not state it.
-- `compositor/tools.md`: cut-out and relight refused; no desk-tool
+- `compositing/tools.md`: cut-out and relight refused; no desk-tool
   runner exists for a hero composite.
 - `elevenlabs/`: no Gulf voice form; no Arabic quality measure.
 - No automated defect detector for label and count changes.

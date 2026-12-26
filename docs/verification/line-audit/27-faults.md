@@ -150,7 +150,7 @@
   commissioned artist and a vector build by us. Now the picture models make
   illustrations (5bd); the artist route is the client's own.
 - skills/graphic-designer/library/f1/sahaab-retouch-and-icons.md: a logo mark
-  simplified by the designer. Now the logo designer supplies it (5bd).
+  simplified by the designer. Now the Brand Identity Designer supplies it (5bd).
 - skills/graphic-designer/library/f1/image-craft.md and
   skills/graphic-designer/library/f1/retouching.md: said to reshoot. Now ask the
   client for a new picture; no shoot is orderable.

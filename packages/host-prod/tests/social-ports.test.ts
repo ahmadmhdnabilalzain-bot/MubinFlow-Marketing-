@@ -2,6 +2,7 @@
 // 4ry): the order machine runs on the clock's jobs table with its facts
 // read from the sign-up book and the client-brief document, and the
 // client's acts (the app's own act source) reach it. SOC-07, 11, 12.
+import { made } from "./social-made";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -30,8 +31,8 @@ const piece = (id: string): SocialPiece => ({ id, kind: "post",
 function seams() {
   const calls = { make: 0, revise: [] as string[], deliver: 0 };
   const s: SocialSeams = {
-    makeSet: async (_c, _o, n) => { calls.make++; return { ok: true,
-      pieces: Array.from({ length: n }, (_x, i) => piece(`p${i + 1}`)) }; },
+    makeSet: async (_c, _o, n, _at, _day, mix) => { calls.make++;
+      return { ok: true, pieces: made(n, mix, piece) }; },
     senior: async () => ({ ok: true }),
     repair: async (_c, _o, p) => p,
     revise: async (_c, _o, p, req) => { calls.revise.push(req); return p; },
@@ -103,7 +104,7 @@ const profile = (client: string) => ({ client, names: { en: "Demo Bakery",
   "not-regulated", value: false, source: "licence-activity",
   tableVersion: 1, sectors: [], decidedAt: "2026-12-06T09:00:00Z" },
 languages: ["en", "ar"], links: [{ kind: "website",
-  url: "https://demo.example" }], cameBy: "proposal", sample: true });
+  url: "https://demo.example" }], sample: true });
 
 describe("SOC-07: the writer's brief is the signed document", () => {
   it("is read from the client-brief document; none signed, none read",
@@ -120,7 +121,7 @@ describe("SOC-07: the writer's brief is the signed document", () => {
 });
 
 describe("the order's form sets the size of the package", () => {
-  it("package 1 is 16 pieces a month, package 2 is 30 (4wn); no form, "
+  it("package 1 is 12 pieces a month, package 2 is 24 (5dj); no form, "
     + "the smallest package of the book", async () => {
     const w = await world({ pay: true });
     const p = socialBookPorts(w.h);
@@ -134,9 +135,9 @@ describe("the order's form sets the size of the package", () => {
         music: "calm", voiceover: { voice: "female", language: "ar",
           dialect: "Lebanese" } } });
     await put(1);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(16);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(12);
     await put(2);
-    expect((await p.facts(CLIENT, w.order)).count).toBe(30);
+    expect((await p.facts(CLIENT, w.order)).count).toBe(24);
     await w.h.close();
   }, 60_000);
 });

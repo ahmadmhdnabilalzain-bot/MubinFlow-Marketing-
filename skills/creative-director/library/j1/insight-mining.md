@@ -106,4 +106,4 @@ generous without showing off, but a big box can read as boastful, so
 they carry a plain bag and apologise." Reverse test: "want to show
 off" fails against the quotes. Job: arrive with something that says
 respect. Route answer: a well-sized box and a line that gives the
-guest the words to present it ([positioning](positioning-and-platform.md)).
+guest the words to present it ([positioning](positioning.md)).

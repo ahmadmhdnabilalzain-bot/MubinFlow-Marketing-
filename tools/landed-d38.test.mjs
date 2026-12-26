@@ -5,30 +5,12 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const rd = (p) => readFileSync(p, 'utf8');
 const FILES = {
-  'cro-specialist': [
-    'frameworks/conversion-counting', 'frameworks/session-replay-and-privacy',
-    'frameworks/trust-and-social-proof', 'frameworks/analytics-for-cro',
-    'frameworks/prompts-and-overlays', 'frameworks/seo-split-tests',
-    'frameworks/accessibility-for-conversion',
-    'frameworks/page-speed-and-mobile', 'frameworks/arabic-rtl-evidence',
-    'playbooks/clarity-settings', 'playbooks/test-platform-statistics',
-    'frameworks/calls-to-action', 'frameworks/friction-and-anxiety',
-    'frameworks/wallet-and-bnpl-tests', 'frameworks/microcopy-and-ux-writing',
-    'frameworks/survey-design', 'frameworks/message-match-and-first-screen',
-    'frameworks/offers-and-dark-patterns',
-    'frameworks/behaviour-models-and-evidence',
-    'playbooks/cro-audit', 'playbooks/experiment-plan',
-    'playbooks/hypotheses-and-backlog', 'playbooks/low-traffic-pages',
-    'playbooks/user-research', 'playbooks/usability-tests-and-interviews',
-    'playbooks/forms-and-lead-flows', 'playbooks/store-conversion',
-    'playbooks/landing-page-spec',
-  ],
   'performance-lead': [
     'frameworks/incrementality-and-holdouts', 'frameworks/unit-economics',
     'frameworks/blended-vs-platform', 'frameworks/marginal-returns',
     'frameworks/demand-creation-capture', 'frameworks/creative-lever',
-    'frameworks/ltv-and-payback', 'frameworks/guaranteed-buy-pacing',
-    'frameworks/when-to-call-a-lift-test', 'frameworks/channel-roles',
+    'frameworks/ltv-and-payback', 'frameworks/when-to-call-a-lift-test',
+    'frameworks/channel-roles',
     'frameworks/automation-governance',
     'playbooks/accept-or-constrain-automation',
     'playbooks/scale-decision', 'playbooks/weekly-review',
@@ -40,16 +22,14 @@ const FILES = {
     'playbooks/competitor-analysis', 'playbooks/budget-forecast',
     'frameworks/strategy-kernel', 'playbooks/objectives-kpi-tree',
     'frameworks/content-planning', 'frameworks/emerging-channels',
-    'frameworks/lifecycle-strategy',
     'frameworks/content-inventory-and-authorship',
     'playbooks/positioning-messaging', 'playbooks/situation-analysis',
-    'playbooks/audience-segmentation', 'playbooks/naming',
-    'playbooks/launch-with-uncertain-date', 'playbooks/effectiveness-case',
+    'playbooks/audience-segmentation',
+    'playbooks/launch-with-uncertain-date',
     'playbooks/roadmap-90d', 'playbooks/strategy-document',
   ],
 };
 const IDS = {
-  'cro-specialist': [15700, 15727],
   'performance-lead': [15708, 15718],
   'marketing-strategist': [15700, 15707],
 };

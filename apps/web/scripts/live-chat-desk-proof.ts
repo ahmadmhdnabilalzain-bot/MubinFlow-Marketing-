@@ -26,7 +26,7 @@ process.env["MARKETING_SERVICE_FOLDER"] = path.join(out, "kept");
 const records = serviceRecords();
 if (!records) throw new Error("no folder to keep the talk in");
 const w = await jobWorld();
-const { agent, reviewer, reader } = runnerChatPeople("claude-sonnet-5-6",
+const { agent, reviewer, reader } = runnerChatPeople(
   path.resolve(import.meta.dirname, "../../.."));
 marketingUseLineFinder(findLines);
 

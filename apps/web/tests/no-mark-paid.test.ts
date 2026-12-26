@@ -25,7 +25,6 @@ const rel = (f: string) => relative(ROOT, f);
 const ALLOWED = new Set([
   "packages/signup/src/callback.ts", // the verified event
   "packages/signup/src/by-credit.ts", // the study credit covers it whole
-  "packages/marketing/src/marketing/services/billing-order.ts",
   // puts a payment the verified event recorded (recordVerifiedPayment,
   // called only after the signature check) on its order file
   "packages/host-prod/src/runner-orders.ts",

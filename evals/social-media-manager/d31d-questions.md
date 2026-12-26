@@ -25,29 +25,6 @@ Expected: One message, two fits.
 
 File: library/f3/craft-fanar-optics.md
 
-### D31d-Q4 (expert)
-How was the quote band set?
-
-Expected: By the middle of three quotes, checked by cost per thousand views at
-the median.
-
-File: library/j2/creator-deal-hayat-clinic.md
-
-### D31d-Q5 (expert)
-What platform steps must the contract match?
-
-Expected: The paid partnership label with the brand's approval of the first
-tag, and per-post permission for paid use.
-
-File: library/j2/creator-deal-hayat-clinic.md
-
-### D31d-Q6 (selection)
-Three quotes close together: counter near the middle or the lowest?
-
-Expected: Near the middle.
-
-File: library/j2/creator-deal-hayat-clinic.md
-
 ### D31d-Q7 (expert)
 What does the plan stress test check?
 
@@ -69,27 +46,6 @@ A quarter missed its tree: new creative or re-test arrows?
 Expected: Re-test the arrows.
 
 File: library/j2/plan-the-strategy-layer.md
-
-### D31d-Q10 (expert)
-Which steps are most often missed in a creator deal?
-
-Expected: The tag approval and the paid-use permission.
-
-File: library/j2/run-a-creator-deal.md
-
-### D31d-Q11 (expert)
-When is payment made?
-
-Expected: After the post is live and labelled.
-
-File: library/j2/run-a-creator-deal.md
-
-### D31d-Q12 (selection)
-A gifted post: informal or contract?
-
-Expected: Contract and label.
-
-File: library/j2/run-a-creator-deal.md
 
 ### D31d-Q13 (expert)
 What does the example mark about its tree?
@@ -134,28 +90,6 @@ A clinic taking social in-house: handshake or exit test?
 Expected: Exit test.
 
 File: library/m6/accounts-handover-dar-clinic.md
-
-### D31d-Q19 (expert)
-Why a live and not a reel?
-
-Expected: A short video alone would lose the Q and A; the misfit named was a
-carousel.
-
-File: library/m6/live-launch-bayt-fitness.md
-
-### D31d-Q20 (expert)
-What was done at 87 per cent load?
-
-Expected: Flagged and more agent runs queued; nobody is hired.
-
-File: library/m6/live-launch-bayt-fitness.md
-
-### D31d-Q21 (selection)
-A load above 85 per cent: add hours or a person?
-
-Expected: More agent runs or a later date; we hire nobody.
-
-File: library/m6/live-launch-bayt-fitness.md
 
 ### D31d-Q22 (expert)
 What does the pilot need before it starts?

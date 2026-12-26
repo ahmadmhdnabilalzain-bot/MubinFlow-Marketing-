@@ -6,8 +6,9 @@
 // changed build back with the client.
 import {
   MARKETING_REVISION_ROUNDS,
-  MARKETING_ROUNDS_USED_MESSAGE, marketingStepRecordKey,
+  MARKETING_ROUNDS_USED_MESSAGE, marketingModelOf, marketingStepRecordKey,
   type MarketingJobBy,
+  MARKETING_ARTIFACTS,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
@@ -17,9 +18,16 @@ import {
   type MarketingJobEnv, type MarketingStepKey,
 } from "./job";
 import {
-  marketingDoneAdjustment, MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
+  marketingDoneAdjustment,
 } from "./job-launch";
 import { marketingBuildTalk, type MarketingBuildMove } from "./talks-s";
+
+const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
+/** Who makes a build and who reviews it, from the roster. */
+export const MARKETING_BUILD_MAKER: string = BUILD?.producer
+  ?? "web-developer";
+export const MARKETING_BUILD_REVIEWER: string = BUILD?.reviewers[0]
+  ?? "quality-reviewer";
 
 /** The rounds of change an order includes: two, and no more (LEDGER
  * 4qr). A third is refused as a round; nothing is priced for it
@@ -115,7 +123,8 @@ async function makeStarted(env: MarketingJobEnv, k: K,
   const had = await env.store.get(k.client, "step-record",
     marketingStepRecordKey({ jobNumber: k.job, ...mk }));
   if (had.ok) return marketingOk();
-  const r = await marketingStartJobStep(env, mk, by, "claude-sonnet-5-6", 1);
+  const r = await marketingStartJobStep(env, mk, by,
+    marketingModelOf(MARKETING_BUILD_MAKER), 1);
   return r.ok ? marketingOk() : r;
 }
 
@@ -136,7 +145,8 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
   const had = await env.store.get(k.client, "step-record",
     marketingStepRecordKey({ jobNumber: k.job, ...rk }));
   const r = !had.ok
-    ? await marketingStartJobStep(env, rk, by, "claude-sonnet-5-6", 1)
+    ? await marketingStartJobStep(env, rk, by,
+      marketingModelOf(MARKETING_BUILD_REVIEWER), 1)
     : had.record.done ? await marketingReopenStep(env, rk, by) : had;
   return r.ok ? marketingOk() : r;
 }

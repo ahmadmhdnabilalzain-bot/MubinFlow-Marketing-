@@ -6,9 +6,7 @@ Read when planning, shooting or reading the results of a batch of
 paid social video and image creative made for volume. The idea system
 (what the brand says and why) belongs to the creative director; this
 file turns ideas into a batch the ad system can use and reads the
-results back. Rights for creator posts and the Arabic and screen
-cut-downs are in
-[performance-rights-and-screens.md](performance-rights-and-screens.md).
+results back.
 We sell no shoot: any shoot below is the client's own; without one, the
 concepts are generated.
 
@@ -139,6 +137,54 @@ campaigns without it [S47]; that is a vendor figure, so test it on the
 account before relying on it [judgment]. A real person's likeness is
 never generated without written consent (see
 [ai-video.md](ai-video.md)).
+
+## Arabic-first variants
+
+Treat Arabic as its own concept, not a translation, when the audience
+reads Arabic first (see [uae-market](../uae-market/SKILL.md),
+languages).
+
+- **Write for the ear in Arabic first**, then adapt to English; a
+  line that scans in English is often too long in Arabic. Budget more
+  seconds for Arabic voice-over and test the read aloud [judgment].
+- **Hook in the viewer's language.** The hook line, the on-screen
+  text and the voice must be in the same language in the first three
+  seconds; a mixed opening reads as two ads [judgment].
+- **Text and layout run right to left**: hook text, bullets and
+  end-card buttons mirror; keep numbers and Latin brand names in
+  their direction and check them by eye (see
+  [captions.md](captions.md)).
+- **Register**: Modern Standard Arabic suited to the UAE unless the concept
+  calls for Khaleeji dialect; each line passes the gulf-reader's attested-usage
+  check (`../gulf-reader/frameworks/attested-usage.md`).
+- **Faces and settings** the audience recognises (family, majlis,
+  Friday gatherings, Ramadan evenings) carry more than a translated
+  line over a foreign set [judgment]. Calendar and taboos are in
+  uae-market.
+- **Report apart**: log hook and hold rate for Arabic and English
+  variants separately; a combined average hides which language wins.
+- **Test, do not assume**: one concept in both languages, same spend,
+  same audience, one week. Record the result in the creative log;
+  treat it as the account's evidence, not a rule for the market.
+
+Worked example, Sahaab Skin Clinic (fictional): a concept on first
+visits for acne. Arabic version: a woman in her thirties talks to
+camera in a clear UAE register ("بشرتك تستحق خطة واضحة" - your skin
+deserves a clear plan), on-screen text mirrored, and the doctor's
+sign-off logged before release. English version: a different
+structure, a short Q and A with the clinic's nurse. Each is reviewed
+by Dr Reem; no result claims, per the clinic's constraints, and the
+regulator route comes before it runs.
+
+## One master, three lengths
+
+- **Plan the master before the cut**: frame wide with a centred safe
+  area so 9:16, 1:1 and 16:9 can be cut from the same frame; keep the
+  action inside the middle third
+  ([framing-composition.md](framing-composition.md)).
+- **Length**: build 6, 15 and 30 second cuts from the same modules;
+  the shortest cut is a new edit with its own hook, not a trim of the
+  long one [judgment].
 
 ## Creative analytics: reading by concept
 

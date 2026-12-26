@@ -2,9 +2,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { DOT, num, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
-import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
 import { SERVICE_CHATS, serviceChat } from
   "../../../lib/service-chats";
+import { payMend } from "../../../lib/pay-mend";
 import Link from "next/link";
 import {
   Card, Frame, Problem,
@@ -108,9 +108,6 @@ export default async function Checkout({ params, searchParams }: {
               defaultChecked={x.intake === chosen} />
             {x.name[locale === "ar" ? "ar" : "en"]}</label>)}
       </fieldset>
-      {MARKETING_SIGNUP_COMING.map((s) => <p key={s} data-testid="coming"
-        className="text-sm text-ink-3">{t(`service.coming.${s}` as never)}
-      </p>)}
       {order && order.state !== "paid" ? <fieldset
         className="grid gap-1 text-sm" data-testid="changes">
         <legend>{change("title")}</legend>
@@ -149,7 +146,11 @@ export default async function Checkout({ params, searchParams }: {
         {t("paid")} <Link className="underline"
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>
         : <PayStep client={client} order={order.id} action={startPayment}
-          waiting={paying.ok ? null : paying.code} />}
+          waiting={paying.ok ? null : paying.code}
+          missing={paying.ok ? undefined
+            : (paying as { message?: string }).message}
+          mend={paying.ok ? null : payMend(paying.code, order.service
+            ?? order.orderedServices?.[0] ?? "", order.id)} />}
       {!gate.ok ? <p className="mt-2 text-xs text-ink-3"
         data-testid="gate">{t("held")}</p> : null}
     </Card> : null}

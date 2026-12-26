@@ -75,6 +75,17 @@ export function marketingClientArabicLines(group: string):
     en: join(EN[group]?.[k]) }));
 }
 
+/** What a page lists of one group: the store's lines, then the held
+ * ones, English in both (4wa). The gate reads the store alone. */
+export function marketingClientShownLines(group: string):
+  { id: string; ar: string; en: string }[] {
+  const held = Object.entries(HELD[group] ?? {})
+    .filter(([k]) => marketingClientLineHeld(`${group}.${k}`))
+    .map(([k, v]) => ({ id: `client.${group}.${k}`, ar: join(v),
+      en: join(v) }));
+  return [...marketingClientArabicLines(group), ...held];
+}
+
 /** One message for both readers: the English, then the Arabic; the
  * English alone while the Arabic is not shown. */
 export const marketingClientBoth = (l: MarketingClientLine): string =>

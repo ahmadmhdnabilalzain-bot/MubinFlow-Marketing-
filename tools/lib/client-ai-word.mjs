@@ -18,11 +18,16 @@ export const CLIENT_FILES = [
   'apps/web/src/server/site-reports.ts',
   'skills/account-manager/templates/agency-recommendation.md',
   'skills/client-onboarding/templates/client-brief.md',
-  'skills/managing-director/templates/proposal.md',
   'skills/seo-specialist/templates/ranking-report.md',
   'skills/film-editor/templates/video-deliverable.md',
   'skills/graphic-designer/templates/design-deliverable.md',
-  'skills/operations-manager/templates/security-questionnaire-answers.md',
+  'skills/marketing-analyst/templates/client-report.md',
+  'skills/account-manager/templates/client-update.md',
+  'skills/copywriter/templates/website-copy.md',
+  'skills/creative-director/templates/concept-cards.md',
+  'skills/generation-specialist/templates/card-preview.md',
+  'skills/client-onboarding/templates/onboarding-pack.md',
+  'skills/client-onboarding/templates/access-checklist.md',
 ];
 export const CLIENT_DIRS = ['org/intake'];
 

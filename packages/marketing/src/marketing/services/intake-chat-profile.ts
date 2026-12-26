@@ -1,7 +1,6 @@
 // The intake and the client's one profile (LEDGER 4zq): a chat starts
 // from what the profile holds, shows it and asks if it still stands,
 // never asks it again, and files what the client gives back into it.
-import { marketingToldCut } from "./told-cut";
 import {
   marketingDossierArea,
   marketingDossierBlock, marketingDossierFor, marketingDossierOfIntake,
@@ -101,7 +100,7 @@ function answerOf(says: string[]): string {
     kept.push(say);
   }
   // one line longer than an answer holds is told as shortened
-  return marketingToldCut(marketingChatClean(kept.join("; ")), HELD);
+  return marketingChatClean(kept.join("; "));
 }
 
 /** The floor answers the profile already holds for this service. */

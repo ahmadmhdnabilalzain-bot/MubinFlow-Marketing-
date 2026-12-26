@@ -1,61 +1,73 @@
 # Handover
 
-Updated: 2026-12-25T00:52Z (lead). Written whole every 30 minutes, by the
-owner's order of 24 December ("Update handover every 30 minutes fully").
+Updated: 2026-12-25T19:32Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE NOW (5db to 5df, 25 Dec 00:36Z)
+## THE ORDER IN FORCE NOW (5db to 5dx, 25 Dec, the owner awake)
 
-He wants one thing at a time, confirmed facts only, and "done" only after
-the lead's own proof on `main`. Only these five sessions run:
-
-- THE 23 AGENTS (5de), brief docs/briefs/w-org-23.md, four parts. Part 1
-  2fb6Lf7Am818gLYsdC `claude/w-org-23`; parts 2 to 4 `-packs-a`,
-  `-packs-b`, `-docs` (2fvRRW9QgeY1ubgwwe, 2gFGW8LK3XUjhKjAKr,
-  2dSUc8e1RYYRPeEGx3) run from df38b07453 since 00:56Z.
-- THE CLOSED LOOP (5df), brief docs/briefs/w-closed-loop.md:
-  2eP3Geud4dx9TuyazX `claude/w-closed-loop`.
-- THEN: the lead reviews and joins both, an independent review each, clears
-  LEDGER.md and this file of the eight names, deletes the two briefs,
-  makes PR 69 green and merges it (his word: "merge it"), runs the proof
-  on `main`, sends him the new chart, and tells him.
-- NOTHING ELSE RUNS and nothing else joins until he says so.
+THREE MERGES (19:10Z): 1 = 23 agents, PR 69; 2 = loops + services, frozen,
+M's branch; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv, 5dw. Then four, five.
+NO ONE runs host-prod/tests/six-orders.test.ts without `w-talks-q2`
+7eaf52c2: it starts the REAL model (111 calls, USD 35.72 known, told).
+1. THE 23 AGENTS (5de, 5dh). 2fb6Lf7Am818gLYsdC `claude/w-org-23` 839795da:
+   merged into this branch; merge when PR 69 is green. More: org-23.md.
+2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
+   80f108e4; next J 9207c8ca, E, I, N, Q, L, C, G. THE MEASURE: tools judge
+   2eyGofKkN6RMWLfFJC, `w-review-loops-tools` a000bb7d (new row: what
+   starts the change; 21 talks to clear). ONE RULE: stands:false hands its
+   words to the maker, one rework, asker checks, else HELD, account manager
+   told. NEW (5dp, brief w-full-talks): A Q 2fvRRW9QgeY1ubgwwe c1f09619,
+   B H 2eNy3j6D6s93EfmEuV d6ce8fec. THEN I
+   2dcDznHVwUcBBfXqFQ 62d31f38, L 2cfnmfnfSwqDsyZ7KA 35240370, G
+   2epCbE78tq3qrkVhCi fe7834c6 (patch), web 2cfYPrHtCimGnQSWG1 1db02169, E
+   2fsMdCezphqDxnGJ29 a52986f1, J j3 9207c8ca, T 2gMXHuAxpNHLcRSbgh de1fa0cc, N
+   2dfyTdusDqehizQ4Sg 6f08afb5, K 2e6PQSRBPrWR6T2pZc 07d8db96 yes, D
+   2ecpFHfEvD3gRVAPpR c1e086c5, p2 2fb6Lf7Am818gLYsdC 4ee6663f. JUDGES:
+   2dSUc8e1RYYRPeEGx3 (Q, web, N), app 2ejzLyJih7An4ezfrB (K, D), F
+   2g7pXfwnPEeM5j28bC (K, T, J), B 2eLuH5fiSqFcGyTiLC (G, I, L), J (E, L2), P
+   2gFGW8LK3XUjhKjAKr. C 2fg5y8GQYiGh914xG7 dd007de5 (tools judge).
+3. FIVE SERVICES (5di to 5dk): share 1 2gAiQEg8oUhH1EZipz
+   `w-services-only-five` 3bdbec5b, 879ca078: yes of 2gWqNddtE8CPqP3A4U;
+   yes too: Arabic 2ehDAU9eN2GumQaRnf 9f4fdab9, CI 2fJsWnxv1b2qqWE2mW, click cap
+   1381e88e. PAYMENT DOOR 2eRR9MBAvVreW15gMw d0ecdcfc. NO ORDER IS WALKED.
+4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
+5. CLEAN-UP (5dm, 5do: now, BESIDE the three, joined after them): brief
+   w-clean-up; 2cre8xjFoLm3HSrX9E `w-clean-lab`, 2hLXYKhrvyYV7NYHEW
+   `w-clean-docs`. Kept: screenshots of Insurance Brokers and Projects, the
+   study of the 53 websites. His website order and all old trials go.
+   THEN (5dn) small tests, one at a time, by his word, each run twice.
+JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` d2b2da5e, services in; reds
+with CI 2fJsWnxv1b2qqWE2mW. Then freeze (R reads), briefs deleted, proof.
+HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
+HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
+is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
+5dt: OLD POOL CUT 2gWqNddtE8CPqP3A4U; 5du: compare only, p2.
+5dq 5dr 5ds, first chat (w-intake-study): list 2ezDMnL8xJ6wTHvFRw, browser
+2cubj9sbXTYXePY6LW, reader 2ea827aggcuDG88VCF, no limit 2fnRiF7RtmfAjEJtiw,
+old ways 2g3XogYceJ7Gevey7p, map 2ghZ3bdpHXz6ykAPau, logo first (service
+order) 2gAiQEg8oUhH1EZipz, content L; 5dv: T; 5dw: payment door.
+JOIN: app = w-talks-k (K), w-join-chat 2ehDAU9eN2GumQaRnf, M all.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
-All below is saved and idle. Next was the Insurance Brokers page (5da).
 - BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
   blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
   (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
-  used: `node tools/clean-pool-entry.mjs list`. "used" is 0 everywhere.
-- GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
-  ACCEPTED: speed 46b5d1f41, materials and fonts 067b39a76, motion
-  6b9b79259 (last points), toolkit 877a2a964 (three page moments owed).
+  used: `node tools/clean-pool-entry.mjs list`.
+- GUIDES, claude/w-make-*. Read, yes of a judge: speed 46b5d1f41,
+  materials 067b39a76, motion 6b9b79259, toolkit 877a2a964 (3 moments).
   LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
   (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
   words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting PDF
   2hKLrfyvKazbrxJKRR (ten mends).
-- RAISE, the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh: 810bf2798, frame
-  and client-photos pages accepted; its after-test on my word only.
-- Materials 2fX2m6hhRoXxjGSoP8 looks for real restaurant and Arabic-first
-  sites to study; the lead chooses.
-- DOOR 2gGuUdgGoSbJAAd6Tj: built; live proof on two invented businesses
-  waits for the one hash and my word.
-- BLOCK 2fXQKsK8mej718dWpP f71d2578f; EXAM 2h8mbnDrnYyNx9sKv6 runs its
-  first six (at most 10 dollars), then stops for the lead.
-- Rules 5cu to 5cy stand in LEDGER.md; briefs w-site-one-picture-maker,
-  w-open-talk, w-clear-out, w-ban-attack; font 2fcmHqKT2ComYMwMTz.
-- ASKED HIM 23:41Z, no answer yet: Nano Banana 3 test pictures under 5
-  dollars to prove the guide (5cm against 5cs). Never assume yes.
-- TRIAL JOIN 2hFUgCaqgBywcKBgrd takes the reviewed branches in order.
-Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
-3D IS MADE meanwhile (5cm), and later none without its filed reason.
-PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
-marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
-(5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
+- RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK
+  2fXQKsK8mej718dWpP, EXAM 2h8mbnDrnYyNx9sKv6: paused.
+- Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
+Asked, open: Nano Banana 3 test pictures (5cs). Then apps, website (5cl). NO
+PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 
@@ -69,11 +81,9 @@ marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
   has put it beside it and found it equal (5cc). He gave the movement:
   tilt with the pointer, unfold on arrival, hover focus, then walk in
   (5cd).
-- Rule check by meaning, every mend for every client (5br). After the
-  pick agents finish alone (5bu); real material before concepts (5bv);
-  interview worked out per client (5bw), an open conversation without
-  stages (5by); practice clients before real ones (5bx); a chat is never
-  silent, reset or lost (5bz).
+- Rule check by meaning (5br); agents finish alone after the pick (5bu);
+  real material before concepts (5bv); an open interview (5bw, 5by);
+  practice clients first (5bx); a chat is never silent or lost (5bz).
 - Every selling price is 0 = not set yet; no figure, zero or "free" is
   ever stated (5ca). He names prices when the builds give real costs.
 - A product is shown by its strongest screen, examples from several
@@ -84,9 +94,7 @@ marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
   the Brokers code still parks Arabic: told to him twice; settle before
   that page is public.
 
-TO ASK HIM with the prices: a social piece after its free round; working
-days promised for website, logo, search work, films (social: 4xa, 4xb).
-
+TO ASK HIM with the prices: a post after its free round; working days.
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
@@ -94,8 +102,7 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
    (its open points: missed-kinds-part4.md, one code unit after main), 5
    d5d18fc1e, 6 10465851a, 7 3c1ab383b,
    8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
-   hunt-visuals 76de35682, hunt-service 96be34712. A whole read found 28
-   real faults a search had passed over: only whole reading counts.
+   hunt-visuals 76de35682, hunt-service 96be34712.
 2. FIXES IN CODE
    - REASON BEFORE ANYTHING (5cm): 2eG5Jz2iZ6zhX7rJVt `w-strategy-first`
      085cc15ab: strategy, plan, scenario, words, judge in social, ads,
@@ -112,11 +119,10 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
    - 2ciitCvbN4zt2nGcSD `w-page-code`, reviewed (f5ce49da27).
    - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
      lost, five planted faults stopped; rests.
-3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps or
-   Marketing only (advice: all three; the other two need his permission
-   to change their repositories). His lists: docs/standards/app-look*.md.
+3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps
+   (advice) or Marketing only. His lists: docs/standards/app-look*.md.
 4. WEBSITE, PAUSED. Order runs free from pick to approval with stand-ins;
-   55 to 60 dollars left to pay (18 more if two pages are rewritten).
+   55 to 60 dollars left (18 more if two pages are rewritten).
    Walk-in 2fSHW2wf5vguEizvWB 8d735b57d: 8 of 9 mends open, state.md.
    Site order 2cdbKbznsfPMquDmZo ff238fa86; rehearsal
    2en9pm8Py52AdNsojz 2eff2ce51; live 3D 2dA6Ng8JydKWHCLXun 1689a21bd;
@@ -125,21 +131,16 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Code
 
-- PR 69: the reds of 80272883d (cards and replacements of 5cu) are mended
-  in the push that carries 5cv to 5cy. Merge when green (4bb).
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
   picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
   hunt-visuals 76de35682, hunt-service 96be34712, the readers above, and
   the reviewed branches.
-- LATER UNIT: design families out (docs/briefs/w-families-out.md on
-  w-code-backgrounds), after social has its clean pool.
 - UNIT TO START after main: packages/site-deploy still publishes a client's
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
-- OPEN: adsListen, adsCommerce joined nowhere; a film's music.
-- Never join `claude/w-measured-costs`. 62 source entries stay unverified.
+- Never join `claude/w-measured-costs`.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 
@@ -224,7 +225,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5dg. A push of notes alone: [skip ci].
+- next ledger number: 5dt. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
@@ -241,8 +242,7 @@ manager with our app in place of a full team.
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
-- RunPod volume of ours: mf-site-study (140 GB, our recordings).
-- No Anthropic API until go-live (4us).
+- Ours at RunPod: mf-site-study (140 GB). No Anthropic API yet (4us).
 
 ## Reporting to the owner
 

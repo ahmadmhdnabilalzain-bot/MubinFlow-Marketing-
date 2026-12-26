@@ -30,7 +30,7 @@ angles and must join as one place.
 5. Angles from several clips of one place: choose the shared element
    (the cup, the hand, the light) and cut on it; look at the light
    direction and the colour balance of each with `edit_look`
-   [S19]. Done when each pair matches or is marked for the `colourist`.
+   [S19]. Done when each pair matches or is marked for the grade pass.
 6. Multi-camera alignment: where real footage from several cameras is
    supplied (a client's film), align by sound with the suite's
    `align` (the clap's onset; confidence above about 5 is a clear match

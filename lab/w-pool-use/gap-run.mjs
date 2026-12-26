@@ -14,7 +14,7 @@ const WORK = process.env.PROOF_DIR, jobs = path.join(WORK, "gap-jobs");
 const files = (id) => [...new Set([false, true].flatMap((review) => forCall({
   declared: [id], review }).record.opened.map((x) => x.file)))]
   .filter((f) => !f.startsWith("org/"));
-const voice = { role: "sound-designer", service: "social-content",
+const voice = { role: "film-editor", service: "social-content",
   actions: ["voice-over"], system: "You write voice-over for a UAE "
     + "marketing agency.", task: "Write a 20-second voice-over for an "
     + "insurance brokerage in Dubai that helps small businesses renew "

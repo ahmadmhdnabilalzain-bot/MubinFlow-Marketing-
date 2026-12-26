@@ -1,4 +1,4 @@
-# Scenarios (4fy, 4fz, 4gc): client-onboarding
+# Scenarios (4fy, 4fz): client-onboarding
 
 Clients who are not marketers. Invented clients. Answer as the intake
 agent would: what you ask, what you decide, what you write down. The
@@ -30,4 +30,4 @@ do you ask, and what does the brief say about the photos?
 ## Scenario F5: a service with no set price
 Mina Grill's plan has a 30-second Khaleeji-Arabic radio-style reel
 that needs a voice-over. No price for it exists anywhere in the
-agency. What do you put in the brief for the costing desk?
+agency. What do you put in the brief for the costing work?

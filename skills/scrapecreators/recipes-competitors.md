@@ -52,7 +52,7 @@ year compared with today's follower count flatters or punishes it.
 
 ## Recipe 4: creator and partnership map
 
-Who works with a rival. Study only: influencer work is not sold.
+Who works with a rival.
 
 1. Tagged posts (Instagram `user/tagged-posts` by numeric user id)
    and paid-partnership flags on the rival's feed. [S3]

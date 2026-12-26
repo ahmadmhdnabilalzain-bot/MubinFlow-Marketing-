@@ -2,7 +2,8 @@
 // consult. Like the figures' steps, one task each, made when the
 // question was asked (by the tool host), run once, closed on the answer.
 import {
-  marketingTalkDue, marketingTalkWaits, type MarketingStep,
+  marketingTalkDue, marketingTalkFiled, marketingTalkWaits,
+  type MarketingStep,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingTalkTask } from "./talks-unclosed";
@@ -42,14 +43,18 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   // a ruling to act on: the talk has ended, its maker's task has not
   const owed = await ops.list(client, "consult", marketingTalkDue);
   for (const { record: c } of owed.ok ? owed.records : []) {
-    const t = await ops.get(client, "task", c.consultTask);
-    // a task on a document: the talk's own tasks are consult tasks
-    if (!t.ok || t.record.agent !== c.to || t.record.artifact === "consult"
+    const read = marketingTalkFiled(c);
+    const t = await ops.get(client, "task", read ? c.askerTask
+      : c.consultTask);
+    // the maker's is a task on a document, the asker's one of the talk
+    if (!t.ok || t.record.agent !== (read ? c.asker : c.to)
+      || (!read && t.record.artifact === "consult")
       || ["done", "cancelled"].includes(t.record.state)) continue;
     const step: MarketingStep & { task: string } = {
       kind: t.record.step as "submit",
       artifact: t.record.artifact as never, version: t.record.version,
-      period, by: c.to as never, task: t.record.id };
+      period, by: t.record.agent as never, task: t.record.id,
+      ...(t.record.key === undefined ? {} : { key: t.record.key }) };
     steps.set(t.record.id, step);
   }
   return [...steps.values()];

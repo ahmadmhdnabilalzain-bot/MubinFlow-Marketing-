@@ -5,13 +5,12 @@
 // Group reference, "Objective Mapping" (outcome objective, destination
 // type, optimisation goal, promoted object); Ad Set reference (goal
 // list, `destination_type`); Ad Set Promoted Object reference
-// (`pixel_id` needs `custom_event_type`; `object_store_url` needs
-// `application_id`; `page_id`, `whatsapp_phone_number`); Ad Set
-// Destination Type page; Create an ad creative page (`object_story_spec`
-// and `link_data`). Where the pages list more than one goal we hold
-// only the ones named below, and billing is `IMPRESSIONS` throughout:
-// the stricter reading. Messaging links and the store-to-device
-// match are read from the pages' examples and noted where used.
+// (`pixel_id` needs `custom_event_type`; `page_id`,
+// `whatsapp_phone_number`); Ad Set Destination Type page; Create an ad
+// creative page (`object_story_spec` and `link_data`). Where the pages
+// list more than one goal we hold only the ones named below, and
+// billing is `IMPRESSIONS` throughout: the stricter reading. Messaging
+// links are read from the pages' examples and noted where used.
 import { z } from "zod";
 import { LeadForm, questionsOk } from "./ads-leadform";
 
@@ -43,8 +42,6 @@ export const Destination = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("whatsapp"), pageId: id, copy,
     phone: z.string().regex(/^[1-9]\d{7,14}$/) }),
   z.strictObject({ kind: z.literal("messenger"), pageId: id, copy }),
-  z.strictObject({ kind: z.literal("app"), appId: id,
-    store: z.enum(["apple", "google"]), storeUrl: https }),
 ]);
 export type Destination = z.infer<typeof Destination>;
 
@@ -68,13 +65,10 @@ const RULES: Record<Destination["kind"], Rule> = {
     goals: ["CONVERSATIONS"] },
   messenger: { objective: "OUTCOME_ENGAGEMENT", plan: ["messages"],
     goals: ["CONVERSATIONS"] },
-  app: { objective: "OUTCOME_APP_PROMOTION", plan: ["app-installs"],
-    goals: ["APP_INSTALLS", "LINK_CLICKS"] },
 };
 
 /** Plan objectives that need a `destination` in the settings. */
-export const NEEDS_DESTINATION = ["leads", "sales", "messages",
-  "app-installs"];
+export const NEEDS_DESTINATION = ["leads", "sales", "messages"];
 /** The plan objectives that promote an existing Page post. */
 export const FROM_POST = ["awareness", "traffic", "engagement"];
 
@@ -83,18 +77,13 @@ type Pick = { optimizationGoal?: string | undefined;
   destination?: Destination | undefined };
 export type Found = { why: string } | { g: Goal };
 
-const storeOk = (d: Extract<Destination, { kind: "app" }>) =>
-  d.store === "apple" ? /^https:\/\/apps\.apple\.com\//.test(d.storeUrl)
-    : /^https:\/\/play\.google\.com\/store\/apps\//.test(d.storeUrl);
-
 function promoted(d: Destination): Record<string, string> | undefined {
   if (d.kind === "instant-form") return { page_id: d.pageId };
   if (d.kind === "website-sales") return { pixel_id: d.pixelId,
     custom_event_type: d.event };
   if (d.kind === "whatsapp") return { page_id: d.pageId,
     whatsapp_phone_number: d.phone };
-  if (d.kind === "messenger") return { page_id: d.pageId };
-  return { application_id: d.appId, object_store_url: d.storeUrl };
+  return { page_id: d.pageId };
 }
 
 function story(d: Destination): Story | undefined {
@@ -119,8 +108,6 @@ function destWhy(objective: string, d: Destination | undefined,
     + "in the platform settings";
   if (!RULES[d.kind].plan.includes(objective)) return `a ${d.kind} `
     + `destination does not fit the objective "${objective}"`;
-  if (d.kind === "app" && !storeOk(d)) return "the store address is "
-    + `not an ${d.store === "apple" ? "App Store" : "Google Play"} page`;
   if (d.kind === "instant-form" && "name" in d.form) {
     const q = questionsOk(d.form);
     if (q) return q;
@@ -154,7 +141,5 @@ export function resolve(objective: string, meta: string | undefined,
   const st = story(d), pr = promoted(d);
   return { g: { objective: rule.objective, goal, billing: "IMPRESSIONS",
     ...(dt ? { destType: dt } : {}), ...(pr ? { promoted: pr } : {}),
-    ...(d.kind === "app" ? { targeting: { device_platforms: ["mobile"],
-      user_os: [d.store === "apple" ? "iOS" : "Android"] } } : {}),
     ...(st ? { story: st } : {}) } };
 }

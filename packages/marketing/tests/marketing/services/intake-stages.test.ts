@@ -5,6 +5,7 @@
 // client on the list as it now stands. Same pattern for every service.
 import { describe, expect, it } from "vitest";
 import {
+  marketingClientLine,
   MARKETING_INTAKE_FIELDS, MARKETING_INTAKE_SERVICES,
   MarketingSignedIntake, type MarketingIntakeService,
   marketingChatKey, marketingChatRef,
@@ -38,7 +39,7 @@ async function whole(s: MarketingIntakeService, over: object = {},
   const rig = await chatRig([ask("Tell me about the business."),
     turn(s, over)]);
   await rig.chat.start(OPEN(s));
-  // the chat of a service keeps its own key (LEDGER 4rw, 4rk)
+  // the chat of a service keeps its own key (LEDGER 5di, 4rk)
   const ref = marketingChatRef(CLIENT, s);
   const r = await rig.chat.reply(ref, said);
   if (!r.ok) throw new Error(r.message);
@@ -64,7 +65,10 @@ describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
     if (!h.ok) throw new Error(h.message);
     const signed = MarketingSignedIntake.parse(h.signed);
     expect(signed.service).toBe(service);
-    expect(signed.deliverables.list).toEqual(LIST);
+    // a logo list also says whether the stamp is in the delivery
+    expect(signed.deliverables.list).toEqual([...LIST,
+      ...(service === "logo-identity" ? [marketingClientLine(
+        "intake-logo-identity.stamp.waits").en] : [])]);
     expect(signed.benchmarks).toHaveLength(1);
   });
 });
@@ -117,15 +121,14 @@ describe("no reference sites: three style directions", () => {
 describe("the logo intake's old-mark question (4wy: no naming)", () => {
   const qs = () => marketingIntakeSet("logo-identity").stages
     .flatMap((st) => st.questions);
-  it("is asked, is optional, and is held in English until its "
-    + "Arabic is written (4wa); no name is offered", () => {
+  it("is asked, is closed by an answer such as none, and is held "
+    + "in English until its Arabic is written (4wa); no name is "
+    + "offered", () => {
     expect(qs().some((x) => x.field === "naming")).toBe(false);
     for (const f of ["oldmark"]) {
       const q = qs().find((x) => x.field === f);
-      expect(q?.required, f).toBe(false);
-      expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional).toContain(f);
-      expect(MARKETING_INTAKE_FIELDS["logo-identity"].required)
-        .not.toContain(f);
+      expect(q?.required, f).toBe(true);
+      expect(MARKETING_INTAKE_FIELDS["logo-identity"].required).toContain(f);
       expect(q!.ar).toEqual(q!.en);
     }
   });
@@ -141,11 +144,11 @@ describe("the logo intake's rival logos question", () => {
     .flatMap((st) => st.questions);
   const png = { name: "cup.png", bytes: new Uint8Array([137, 80, 78, 71]) };
 
-  it("is asked and is optional", () => {
+  it("is asked, and closed by an answer such as none", () => {
     const q = qs().find((x) => x.field === "rivalLogos");
-    expect(q?.required).toBe(false);
+    expect(q?.required).toBe(true);
     expect(q?.en.join(" ")).toMatch(/rivals we must not look like/);
-    expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional)
+    expect(MARKETING_INTAKE_FIELDS["logo-identity"].required)
       .toContain("rivalLogos");
   });
 

@@ -14,16 +14,19 @@ const order = () => ({ id: "o1", client: "c1", done: [],
 /** A senior seat that never passes the set, so the talk goes up.
  * `acts` is what the maker says when it acts on the ruling. */
 function ports(stands: boolean, acts = "Taken out as ruled.") {
-  const seen = { acted: 0 };
-  return { seen,
+  const count = { acted: 0 }, shown: unknown[] = [];
+  return { count, shown,
     approve: async (_s: unknown, seat: string) =>
       ({ seat, verdict: "returned", at: "", notes: ["mend the title"] }),
     answer: async (_s: unknown, open: string) => {
       if (open !== "Ruled.") return { words: "Kept as is.", drop: [] };
-      seen.acted += 1;
+      count.acted += 1;
       return { words: acts, drop: acts.trim() ? ["b"] : [] };
     },
-    rule: async () => ({ words: "Ruled.", stands, drop: [] }),
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "the signed brief", client: "the client's words", work }),
+    rule: async (...a: unknown[]) => { shown.push(a[2]);
+      return { words: "Ruled.", stands, drop: [] }; },
     have: async () => ({ confirmed: true, words: "Accepted." }) };
 }
 const run = (o: object, p: object) => seniorApproval(o as never,
@@ -34,7 +37,14 @@ describe("a ruling on the search change set", () => {
     const o = order(), p = ports(true);
     await run(o, p);
     expect(o.set.approval!.verdict).toBe("approved");
-    expect(p.seen.acted).toBe(0);
+    expect(p.count.acted).toBe(0);
+  });
+  it("shows the ruler the brief, client's words and set", async () => {
+    const o = order(), p = ports(true);
+    await run(o, p);
+    expect(p.shown[0]).toMatchObject({ brief: "the signed brief",
+      client: "the client's words" });
+    expect((p.shown[0] as { work: string }).work).toContain('"id":"a"');
   });
   it("has the maker act first where the set does not stand", async () => {
     const o = order(), p = ports(false);
@@ -48,7 +58,7 @@ describe("a ruling on the search change set", () => {
     for (let n = 0; n < 10; n += 1) {
       await expect(run(o, p)).rejects.toThrow(/held|not acted/);
     }
-    expect(p.seen.acted).toBe(3);
+    expect(p.count.acted).toBe(3);
     expect(o.set.approval?.verdict).not.toBe("approved");
   });
 });
