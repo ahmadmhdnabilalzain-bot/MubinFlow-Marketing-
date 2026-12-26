@@ -29,10 +29,6 @@ for (const n of ['readFileSync', 'readFile', 'readdirSync',
 for (const n of ['readFile', 'readdir']) trap(fs.promises, n);
 syncBuiltinESMExports();
 
-// not proven: their order set-up fails before the channel is reached, on
-// the intake head as well
-const NOT_RUN = ['concept-judge', 'make-return'];
-
 test('planted: a read of the old pool is seen by the trap', () => {
   fs.readdirSync(path.join(ROOT, 'skills'));
   assert.deepEqual([...read], ['skills']);
@@ -56,5 +52,5 @@ test('every probed road runs without reading the old pool', async () => {
     read.clear();
   }
   assert.deepEqual(bad, []);
-  assert.deepEqual(failed, NOT_RUN);
+  assert.deepEqual(failed, []);
 });
