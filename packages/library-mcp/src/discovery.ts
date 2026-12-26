@@ -15,8 +15,8 @@ import { MARKETING_TOOL_DOCS, marketingToolInputs,
 
 export type MarketingSite = { baseUrl: string; auth: "none" | "bearer" };
 const NAME = MARKETING_SERVER_NAME;
-const ABOUT = "Search, inspect and export live WebGL effects, web "
-  + "technique notes, sound notes and DESIGN.md from a brand identity. "
+const ABOUT = "Search, inspect and export live WebGL effects, and "
+  + "write DESIGN.md from a brand identity. "
   + "Free, read-only, no paid model call.";
 const RESULTS = "Every tool returns one JSON text: {ok: true, ...} or, "
   + "as an error result, {ok: false, error: {code, message, hint?}}. "
@@ -118,9 +118,7 @@ const line = (t: { name: string; description: string }) =>
 
 const KIND_NOTE: Record<MarketingKind, string> = {
   effect: "live WebGL effects that export as a snippet in brand colours",
-  library: "web technique notes: how a thing is built, with its stack",
-  sound: "sound and audio notes: levels, formats, mixing",
-  design: "design guides and the DESIGN.md writer" };
+  design: "the DESIGN.md writer" };
 const TIERS = "Weight tells what an item costs the page: light is a "
   + "still or a few lines of CSS, standard is a small live scene, rich "
   + "is a full WebGL scene or a video.";

@@ -88,7 +88,7 @@ const rivalFiles = (pair) => ['desktop-first.png', 'phone-first.png']
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= J('lab/w-gap-templates/jobs');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');

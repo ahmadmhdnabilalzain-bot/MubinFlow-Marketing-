@@ -105,8 +105,7 @@ export async function marketingLiveJudge(d: MarketingLiveDeps,
   kind: MarketingFloorPieceKind, ids: string[],
   evidence: MarketingVisualEvidence, i: MarketingLiveInput):
   Promise<MarketingLiveResult> {
-  marketingEnsureReferences({ pack: ["creative-director"],
-    guidelines: true, evidence: true });
+  marketingEnsureReferences({ evidence: true });
   const res: MarketingLiveResult = { ours: {}, refs: Object.fromEntries(
     ids.map((id) => [id, {}])), gaps: [], excused: [], absent: {},
   notes: [], costUsd: 0, model: "" };

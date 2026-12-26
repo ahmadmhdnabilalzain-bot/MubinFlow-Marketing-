@@ -1,10 +1,11 @@
+import path from 'node:path';
 // An entry whose text says it replaces an earlier id has a row for that
 // id in org/ledger-supersedes.json (LEDGER 4uh).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { unrecorded } from "./lib/ledger-replaced.mjs";
 import { fixtureRoot } from "./lib/ledger-fixture.mjs";
-import { REPO } from "./lib/knowledge-pool.mjs";
+const REPO = path.resolve(import.meta.dirname, '..');
 
 const LEDGER = `# Project Ledger
 

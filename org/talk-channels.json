@@ -190,27 +190,6 @@
    ]
   },
   {
-   "id": "floor-guide",
-   "road": "app",
-   "about": "client",
-   "gate": "floor-write",
-   "built": true,
-   "opener": "the checking seat that refuses",
-   "answerer": "the writing seat, web-developer",
-   "confirm": "the checker passes the revision; ruled after three",
-   "sites": [
-    "packages/marketing/src/marketing/services/floor-guide.ts",
-    "packages/runner/src/floor-seats.ts",
-    "packages/marketing/src/marketing/services/floor-guide-parts.ts",
-    "packages/marketing/src/marketing/services/floor-guide-rehearse.ts",
-    "packages/marketing/src/marketing/services/floor-guide-pre.ts",
-    "packages/marketing/src/marketing/services/floor-guide-talks.ts"
-   ],
-   "probe": [
-    "packages/marketing/tests/marketing/services/talk-probes-d.test.ts"
-   ]
-  },
-  {
    "id": "team-queue",
    "road": "app",
    "about": "client",
@@ -785,32 +764,6 @@
    ]
   },
   {
-   "id": "guide-dropped",
-   "road": "tools",
-   "gate": "tools",
-   "built": true,
-   "opener": "the maker short of a guide",
-   "answerer": "the research seat",
-   "confirm": "the maker reads why the guide was dropped and the answer",
-   "sites": [
-    "tools/lib/gap-handover.mjs"
-   ]
-  },
-  {
-   "id": "guide-research",
-   "road": "tools",
-   "gate": "tools",
-   "built": true,
-   "opener": "the maker short of a guide",
-   "answerer": "the research seat",
-   "confirm": "the maker: received and usable, or a question back",
-   "sites": [
-    "tools/lib/action-gaps.mjs",
-    "tools/lib/web-guide.mjs",
-    "tools/lib/guide-audit.mjs"
-   ]
-  },
-  {
    "id": "opening-note",
    "road": "tools",
    "gate": "tools",
@@ -1117,7 +1070,7 @@
    "answerer": "creative-director",
    "confirm": "the developer says it can build from what was given",
    "sites": [
-    "tools/lib/studies-choice.mjs",
+    "tools/lib/opening-look.mjs",
     "tools/lib/website-build-maker.mjs",
     "tools/lib/opening-receipt.mjs"
    ]
@@ -1191,6 +1144,7 @@
   {
    "why": "measures our library or bench; no maker is answered in the run",
    "files": [
+    "packages/site-workspace/starters/cap-aiux-starter/src/mock/turn.js",
     "tools/lib/talk-report.mjs",
     "tools/cd-judge.mjs",
     "tools/concept-bench.mjs",
@@ -1202,8 +1156,6 @@
     "tools/lead/replay.mjs",
     "tools/lib/bar-fresh.mjs",
     "tools/lib/bar-judge.mjs",
-    "tools/lib/door-ab-run.mjs",
-    "tools/lib/pool-exam-run.mjs",
     "tools/lib/live-run-exec.mjs",
     "tools/lib/sector-bar-seats-testkit.mjs",
     "apps/web/scripts/live-chat-player.ts",
@@ -1219,7 +1171,6 @@
     "packages/e2e-agency/src/recorded.ts",
     "packages/eval-run/src/pairwise.ts",
     "packages/pilot/src/real.ts",
-    "tools/door-ab.mjs",
     "tools/lib/live-run-table.mjs",
     "tools/lib/live-run.mjs",
     "tools/lib/social-rehearsal.mjs",
@@ -1239,6 +1190,9 @@
   {
    "why": "the model door or meter itself; it passes no work between agents",
    "files": [
+    "packages/runner/src/metered-seat.ts",
+    "tools/lib/gen-loop-pool.mjs",
+    "tools/lib/set-marks.mjs",
     "tools/lib/gemini-door.mjs",
     "tools/lib/claude-ask.mjs",
     "tools/lib/call-name.mjs",
@@ -1260,15 +1214,11 @@
     "tools/lib/concept-repair.mjs",
     "tools/lib/gemini-role.mjs",
     "tools/lib/governor.mjs",
-    "tools/lib/lean-door.mjs",
     "tools/lib/order-consistency.mjs",
     "tools/lib/order-context.mjs",
     "tools/lib/past-seats.mjs",
     "tools/lib/picture-again.mjs",
     "tools/lib/picture-composed.mjs",
-    "tools/lib/pool-ingest-audit.mjs",
-    "tools/lib/pool-page.mjs",
-    "tools/lib/pool-proof.mjs",
     "tools/lib/usage-meter.mjs",
     "tools/lib/website-paid.mjs",
     "tools/lib/website-steps.mjs",
@@ -1348,7 +1298,6 @@
     "packages/marketing/src/marketing/ports/public.ts",
     "packages/marketing/src/marketing/services/billing.ts",
     "packages/marketing/src/marketing/services/changes.ts",
-    "packages/marketing/src/marketing/services/floor-guide-prompts.ts",
     "packages/marketing/src/marketing/services/meter-ledger.ts",
     "packages/marketing/src/marketing/services/public-route.ts",
     "packages/media-gen/src/fal-picture.ts",
@@ -1370,7 +1319,6 @@
     "tools/lib/order-call-sites.mjs",
     "tools/lib/plan-picture.mjs",
     "tools/lib/reference-consumers.mjs",
-    "tools/lib/search-loop.mjs",
     "tools/lib/sector-bar-command.mjs",
     "tools/lib/sector-bar-door.mjs",
     "tools/lib/social-genfilm-parts.mjs",
@@ -1413,7 +1361,6 @@
    ],
    "files": [
     "packages/marketing/src/marketing/services/flagger-text.ts",
-    "packages/runner/src/knowledge.ts",
     "packages/runner/src/sorter.ts",
     "tools/app-art.mjs",
     "tools/card-art.mjs",
@@ -1454,10 +1401,10 @@
     "tools/talk-probes/picture-judge.mjs",
     "tools/talk-probes/read-back.mjs",
     "tools/talk-probes/concept-edit.mjs",
+    "tools/talk-probes/studies-choice.mjs",
     "tools/talk-probes/people-judge.mjs",
     "tools/talk-probes/chat-reply.mjs",
-    "tools/talk-probes/make-judge.mjs",
-    "tools/talk-probes/studies-choice.mjs"
+    "tools/talk-probes/make-judge.mjs"
    ]
   },
   {
@@ -1477,7 +1424,6 @@
     "tools/lib/talk-silent-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",
-    "tools/lib/social-seat-guides-cases.mjs",
     "tools/meaning-check-scenario.mjs",
     "tools/prompt-door-make-scenario.mjs",
     "tools/prompt-door-scenario.mjs"

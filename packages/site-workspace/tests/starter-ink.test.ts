@@ -2,8 +2,8 @@
 // white, chosen from the frame's own pixels under them, with no plate.
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-const INK = path.resolve(import.meta.dirname, "../../../skills",
-  "web-developer/templates/cap-scrollseq-starter/src/ink.js");
+const INK = path.resolve(import.meta.dirname,
+  "../starters/cap-scrollseq-starter/src/ink.js");
 const { coverRegion, inkFor } = await import(INK);
 
 const flat = (...greys: number[]) => Uint8ClampedArray.from(

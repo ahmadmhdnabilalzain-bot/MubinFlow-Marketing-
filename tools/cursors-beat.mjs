@@ -52,7 +52,7 @@ const bytesOf = (dir, names) => names.map((n) => ({ name: n,
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= J('lab/w-gap-cursors/jobs');
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');

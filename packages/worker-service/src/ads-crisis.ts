@@ -7,8 +7,7 @@
 // in plain words what the crisis playbook now does. The client lifts
 // the hold by a signed-in act; silence and a quiet reading never do
 // (the engine's own quiet-reading release is not used here). The
-// playbook is the pool's: skills/community/playbooks/
-// run-a-comment-crisis.md. The sentiment test is a recorded stand-in
+// sentiment test is a recorded stand-in
 // (4sm); a real one replaces `deps.negative` once judging is lifted.
 import {
   detectSpikes, type SpikeBaseline, type SpikeComment, type SpikeVoice,
@@ -38,8 +37,6 @@ import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 
 export const CRISIS = "ads-crisis";
-export const PLAYBOOK =
-  "skills/community/playbooks/run-a-comment-crisis.md";
 /** How far back each pass reads: the detector's window is 6 hours. */
 export const READ_HOURS = 6;
 
@@ -251,7 +248,7 @@ async function raised(c: Ctx, found: SpikeAlarm[],
     const failed = await pauseSpend(c, a.key);
     c.s.pending = [...new Set([...c.s.pending, ...failed])];
     const cause = why.get(a.subject);
-    note(c.s, c.at, `alarm ${a.key} level ${a.level}; playbook ${PLAYBOOK}`
+    note(c.s, c.at, `alarm ${a.key} level ${a.level}`
       + (cause ? `; cause from ${cause.by}: ${cause.words}` : ""));
     // "paused" is said only when the platforms say so
     await tell(c, `${a.key}/${a.level}`, failed.length > 0

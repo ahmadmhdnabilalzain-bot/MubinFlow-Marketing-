@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('the trace run files each call with its packs and rules', () => {
+test('the trace run files each call with its agent and rules', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'trace-'));
   execFileSync(process.execPath, ['--import', 'tsx',
     'lab/w-t2-door/run.mjs', out], { cwd: ROOT, stdio: 'pipe' });
@@ -18,7 +18,7 @@ test('the trace run files each call with its packs and rules', () => {
     .trim().split('\n').map((l) => JSON.parse(l));
   assert.deepEqual(lines.map((l) => l.outcome), ['ok', 'ok', 'breach']);
   for (const l of lines) {
-    assert.ok(l.packs.length > 0, l.step);
+    assert.ok(l.agent, l.step);
     assert.ok(l.rules.version, l.step);
   }
 });

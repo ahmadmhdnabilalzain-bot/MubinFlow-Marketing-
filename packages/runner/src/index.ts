@@ -1,8 +1,7 @@
-export { serviceIds, storedServices } from "./pack-scope";
+export { serviceIds, storedServices } from "./services";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
-export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
 export {
   doorSession, knowledgeSystem, knowledgeMessage, outsiderSession,
@@ -30,9 +29,6 @@ export {
   marketingCouncilDirector, marketingCouncilMembers,
   type MarketingCouncilSeatsConfig,
 } from "./council-members";
-export {
-  marketingFloorSeats, type MarketingFloorSeatsConfig,
-} from "./floor-seats";
 export {
   chatSession, loopSession, type ChatSessionOptions, type LoopSessionOptions,
 } from "./loop-session";

@@ -3,8 +3,7 @@
 // candidate for the lead. The candidate carries the trait, the sector,
 // the channel, the count of clients and the median lift band, and
 // nothing else: no client name or id, no copy, no post or impression
-// count, no figure. The lead turns it into a pack change through
-// `node tools/pool.mjs ingest`; nothing here writes a pack.
+// count, no figure. Nothing here writes a pack.
 
 export const MIN_TRAIT_CLIENTS = 3;
 const TAG = 'result:v1 ';

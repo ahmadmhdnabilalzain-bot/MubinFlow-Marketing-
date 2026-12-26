@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './craft-handover.mjs';
-import { sha16 } from './knowledge-pool.mjs';
+import { sha16 } from './ledger-scope.mjs';
 
 export const LENSES = ['product-led', 'sector-led', 'brand-led'];
 export const DIGEST = 'docs/ledger/rules-in-force.md';

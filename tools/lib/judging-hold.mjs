@@ -10,10 +10,10 @@
 // A map grade alone never lifts it. Order lift: `allow` stays as an
 // override, with which the owner may lift it for one named order.
 // Scope lift (LEDGER 4va): `scopes` names a kind of run the owner
-// lifted the hold for (`pool-exam`; `door-ab` added by 4vh). A scope
+// lifted the hold for (`pool-exam`). A scope
 // opens only when its entry is valid AND its `ledger` item quotes the
 // owner; the scope of a run comes from `withScope`, called by code
-// (tools/pool-exam.mjs, tools/door-ab.mjs), never from a flag or a
+// (tools/pool-exam.mjs), never from a flag or a
 // variable.
 // The order id comes from the run:
 // the order record of the job folder (order-file/order-id.json), never
@@ -94,7 +94,7 @@ function allowed(order, root) {
 }
 
 /** The scopes the code may name: anything else opens nothing. */
-export const SCOPES = ['pool-exam', 'door-ab', 'arabic-gate'];
+export const SCOPES = ['pool-exam', 'arabic-gate'];
 const scoped = new AsyncLocalStorage();
 
 /** Runs `fn` as a run of `scope`; the scope is seen by every call

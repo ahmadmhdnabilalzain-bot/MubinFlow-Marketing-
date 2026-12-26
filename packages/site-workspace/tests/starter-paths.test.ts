@@ -6,7 +6,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(import.meta.dirname,
-  "../../../skills/web-developer/templates");
+  "../starters");
 const SCRIPT = /\.(m?[jt]sx?)$/;
 // a quoted or templated path that starts at the root
 const AT_ROOT = new RegExp("[\"'`]/(?!/)[\\w$.{}/-]*"

@@ -32,7 +32,7 @@ import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
 import { writePlan } from './rich-media-record.mjs';
 
-export const BOUND = ['floor-guidelines', 'website-concept-pictures',
+export const BOUND = ['website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
 
 /** The pre-make kind of each step that makes something to look at
@@ -137,8 +137,6 @@ export async function runBound(step, ctx) {
     guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) }));
   if (made?.ok === false) return made;
   if (made?.waits) return { ok: true, note: made.message };
-  if (step === 'floor-guidelines') return made?.ok === false ? made
-    : { ok: true };
   // 5bb: the built folder's plan comes from the order's records, or the
   // step is refused
   const dir = step === 'website-build' && made.records?.find((r) =>

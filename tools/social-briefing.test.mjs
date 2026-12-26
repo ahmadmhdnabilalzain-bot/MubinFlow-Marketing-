@@ -184,18 +184,11 @@ test("a failing call is a failed result, not a crash", async () => {
   assert.match(r.error, /boom/);
 });
 
-import { open } from "./lib/knowledge-pool.mjs";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   "..");
 const PLAYBOOKS = ["briefing-first-meeting", "briefing-conduct",
   "briefing-hard-cases"].map((n) => `skills/social-media-manager/playbooks/${
   n}.md`);
-
-test("the briefing playbooks ride on every call of the social service", () => {
-  const got = open("social-content", "order-steps", { text: true }).files
-    .filter((f) => f.inline).map((f) => f.path);
-  for (const f of PLAYBOOKS) assert.ok(got.includes(f), `${f} not carried`);
-});
 
 test("the playbooks keep the house words and the package facts", () => {
   // 5ba: a social piece gets one free round

@@ -3,14 +3,12 @@
 
 Run inside the worktree of an unfinished merge:
   python3 resolve.py            spend logs, ledger scope and map, LEDGER.md
-  python3 resolve.py --ingests  org/pool-ingests.json
 """
 import json
 import re
 import subprocess
 import sys
 
-INGESTS = 'org/pool-ingests.json'
 
 
 def git(*args):
@@ -78,21 +76,7 @@ def put(path, text):
     git('add', path)
 
 
-def merge_ingests():
-    """Appends their ingests we do not have; the caller normalises."""
-    a, b = (json.loads(side(n, INGESTS)) for n in (2, 3))
-    key = 'ingests'
-    seen = {json.dumps(x, sort_keys=True) for x in a[key]}
-    a[key] += [x for x in b[key]
-               if json.dumps(x, sort_keys=True) not in seen]
-    with open(INGESTS, 'w', encoding='utf-8') as f:
-        json.dump(a, f, ensure_ascii=False)
-
-
 def main(argv):
-    if '--ingests' in argv:
-        merge_ingests()
-        return
     for path in git('diff', '--name-only', '--diff-filter=U').split():
         text = resolved(path)
         if text is None:

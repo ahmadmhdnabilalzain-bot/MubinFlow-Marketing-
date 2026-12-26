@@ -16,16 +16,14 @@ export const MIN_SHARE = 0.9;
 export const TTL_MS = 3600_000;
 export const SETTLE_MS = 20_000;
 
-/** The prefix a call carried: model, services, pool segments and
- * rules version (what makes the door's prefix bytes), or null for a
- * line that records none of them. */
+/** The prefix a call carried: model, services and rules version (what
+ * makes the door's prefix bytes), or null for a line with none. */
 export function prefixHash(l) {
-  const segs = l.pool?.segments;
   const ver = l.rules?.version ?? l.rulesVersion;
-  if (!Array.isArray(segs) || !segs.length || !ver) return null;
-  const svc = l.rules?.services ?? l.pool?.services ?? [];
+  const svc = l.rules?.services ?? [];
+  if (!ver || !svc.length) return null;
   return crypto.createHash("sha256").update(JSON.stringify([l.model,
-    svc, segs, ver])).digest("hex").slice(0, 16);
+    svc, ver])).digest("hex").slice(0, 16);
 }
 
 /** A call that reached the model and got an answer: a rule breach
@@ -67,7 +65,7 @@ export function analyse(lines, day, opt = {}) {
   return r;
 }
 
-/** The day's cached calls with no pool record: they cannot be judged
+/** The day's cached calls with no rules record: they cannot be judged
  * (older lines, before the door filed the pool). */
 const unkeyed = (lines, day) => lines.filter((l) => cached(l)
   && String(l.at).startsWith(day) && !prefixHash(l)).length;

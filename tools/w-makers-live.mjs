@@ -90,11 +90,6 @@ if (want('build')) {
     ? JSON.stringify({ ...m, plan: undefined })
     : `made ${m.records[0].files[0]}, USD ${m.cost}`);
 }
-if (want('floor')) {
-  const f = await makers['floor-guidelines']({ jobNumber: JOB });
-  console.log('floor-guidelines (preflight, cap USD 3):',
-    JSON.stringify(f));
-}
 for (const s of Object.keys(GAPS)) {
   console.log(`${s}:`, JSON.stringify(await makers[s]({})));
 }

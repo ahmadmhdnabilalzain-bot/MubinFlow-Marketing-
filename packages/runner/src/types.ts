@@ -4,13 +4,13 @@
 /** One thing the sink is told, in order. Nothing carries a secret. */
 export type RunEvent =
   | { kind: "start"; at: string; system: string; task: string;
-    model: string; tools: string[]; skills: string[];
+    model: string; tools: string[];
     limits: RunLimits }
   | { kind: "message"; at: string; role: "assistant" | "system";
     text: string }
   | { kind: "tool"; at: string; id: number; name: string; input: unknown;
     answer: string; accepted: boolean; refusal?: string; ms: number;
-    images: string[]; packFile?: string }
+    images: string[] }
   | { kind: "end"; at: string; state: "done" | "failed" | "cancelled";
     reason: string; turns: number; usage: RunUsage; costMicros: number;
     /** Tokens read from the prompt cache, and written to it, over the
@@ -23,12 +23,6 @@ export type RunEvent =
     /** The run went through the batch endpoint, at its half price
      * (LEDGER 4ma): the cost line says so. */
     batch?: true;
-    packFilesRead: string[]; knowledgeHits: string[];
-    /** The sections the run's searches returned (4vc). */
-    knowledgeSections?: { id: string; sha: string }[];
-    /** Whether the searches were reranked; the warning when not. */
-    knowledgeRerank?: { used: boolean; warning?: string };
-    knowledgeDense?: { used: boolean; warning?: string };
     seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */

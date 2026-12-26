@@ -68,7 +68,7 @@ async function ours(id, out) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= J('lab/w-gap-mockups/jobs');
   const { marketingMockupJudge } = await import(
     '../packages/mockup-studio/src/judge.ts');

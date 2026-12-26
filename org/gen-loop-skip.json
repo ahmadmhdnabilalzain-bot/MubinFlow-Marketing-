@@ -29,9 +29,8 @@
    ]
   },
   {
-   "why": "the audit seat of a missing guide (4zo): it makes no order work",
+   "why": "it reads call sites: it makes no order work",
    "files": [
-    "tools/lib/guide-audit.mjs",
     "tools/lib/actions-scan.mjs"
    ]
   },
@@ -127,7 +126,8 @@
   {
    "why": "council seat, metered (a judge seat)",
    "files": [
-    "packages/runner/src/council-member.ts"
+    "packages/runner/src/council-member.ts",
+    "packages/runner/src/metered-seat.ts"
    ]
   },
   {
@@ -190,12 +190,6 @@
    "files": [
     "packages/host-prod/src/build.ts",
     "packages/pilot/src/host.ts"
-   ]
-  },
-  {
-   "why": "floor seats; their record: gen-loop-floor.mjs",
-   "files": [
-    "packages/runner/src/floor-seats.ts"
    ]
   },
   {
@@ -312,8 +306,7 @@
    "why": "an exam or live-proof run: it tests the pool, makes no work",
    "files": [
     "tools/lib/live-run-exec.mjs",
-    "tools/lib/live-run.mjs",
-    "tools/lib/pool-exam-run.mjs"
+    "tools/lib/live-run.mjs"
    ]
   },
   {
@@ -547,14 +540,6 @@
    ]
   },
   {
-   "why": "live prompt-cache cost proof, not a generation",
-   "files": [
-    "tools/fixtures/door-cache-live.mjs",
-    "tools/fixtures/pool-cache-paths-live.mjs",
-    "tools/fixtures/w-cache-live.mjs"
-   ]
-  },
-  {
    "why": "a live proof run: delivers nothing; metered by the gateway",
    "files": [
     "packages/depth-relight/live/run.ts",
@@ -563,15 +548,8 @@
     "tools/social-video-live.mjs",
     "tools/social-design-live.mjs",
     "tools/web-orders-live.mjs",
-    "tools/fixtures/w-reach-pool-live.mjs",
     "tools/live/web-media/live.mjs",
     "tools/live/web-b-adapt/live.mjs"
-   ]
-  },
-  {
-   "why": "door A/B measurement on test answers; delivers nothing",
-   "files": [
-    "tools/lib/door-ab-run.mjs"
    ]
   },
   {
@@ -590,18 +568,6 @@
    "why": "free proof: the prompt builder with and without cues; no call",
    "files": [
     "tools/video-acting-proof.mjs"
-   ]
-  },
-  {
-   "why": "free proof: the prompt builder and the seam; no call",
-   "files": [
-    "tools/craft-motion-proof.mjs"
-   ]
-  },
-  {
-   "why": "test cases: the seats, the model stubbed, nothing sent",
-   "files": [
-    "tools/lib/social-seat-guides-cases.mjs"
    ]
   },
   {
@@ -648,8 +614,8 @@
    "files": ["tools/lib/interaction-trial.mjs"]
   },
   {
-   "why": "chooses what to read before a make; makes nothing",
-   "files": ["tools/lib/studies-choice.mjs"]
+   "why": "writes the opening's moments before a make; makes nothing",
+   "files": ["tools/lib/opening-look.mjs"]
   },
   {
    "why": "the builder confirms the direction given; makes nothing",

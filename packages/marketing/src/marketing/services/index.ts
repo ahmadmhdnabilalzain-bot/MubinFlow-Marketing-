@@ -175,25 +175,10 @@ export * from "./talks-held";
 export * from "./support-decide";
 export * from "./support-seats";
 export * from "./job-launch-gate";
-export { marketingFloorGuidelines } from "./floor-guide";
-export type {
-  MarketingFloorGuidelinesIn, MarketingFloorGuidelinesRun,
-  MarketingFloorRound,
-} from "./floor-guide";
-export {
-  marketingFloorNamedBrand, marketingFloorSeatsRefusal,
-  MARKETING_FLOOR_CHECKER, MARKETING_FLOOR_CHECKER_MODEL,
-  MARKETING_FLOOR_WRITER, MARKETING_FLOOR_WRITER_MODEL,
-} from "./floor-guide-seats";
 export {
   CLAUDE_UNCAPPED_DURING_BUILD as MARKETING_CLAUDE_UNCAPPED_DURING_BUILD,
   marketingUncapped,
 } from "./claude-uncapped";
-export {
-  MARKETING_FLOOR_DIR, marketingFloorHash, marketingFloorSections,
-  marketingFloorSectorOf,
-  marketingFloorSiteId, marketingReadFloorStudy,
-} from "./floor-guide-study";
 export {
   marketingBackReasons, marketingBackTodo, marketingJudgeLoop,
   marketingVerdictPasses,
@@ -204,39 +189,6 @@ export {
 export {
   marketingStandardsFor, marketingStandardsProblems,
 } from "./standards";
-export {
-  marketingFloorGuidelinesFor, marketingFloorPageProblems,
-  marketingFloorPages, MARKETING_FLOOR_TWIN,
-  marketingLoadFloorGuidelines, marketingSelectFloorGuidelines,
-  marketingWriteFloorGuidelines, type MarketingFloorGuidelineSet,
-} from "./floor-guide-write";
-export {
-  marketingFloorGuidelinesInUse, type MarketingFloorGuidelineItem,
-} from "./floor-guide-use";
-export {
-  FloorBudget as MarketingFloorBudget,
-  floorInputsHash as marketingFloorInputsHash,
-  floorPlan as marketingFloorPlan,
-  floorTimeoutProblems as marketingFloorTimeoutProblems,
-  floorWorstCaseUsd as marketingFloorWorstCaseUsd,
-  floorCheckerCeilings as marketingFloorCheckerCeilings,
-  marketingFloorCheckerCeilingUsd, marketingFloorCheckerCallUsd,
-  MARKETING_FLOOR_LIMITS,
-  marketingFloorMaxOut,
-  type FloorCall as MarketingFloorCall,
-  type FloorPrices as MarketingFloorPrices,
-} from "./floor-guide-guard";
-export {
-  floorTalkCalls as marketingFloorTalkCalls,
-} from "./floor-guide-talk-cost";
-export {
-  marketingFloorPreflight, marketingFloorReceiptProblems,
-  marketingFloorWriteReceipt, type FloorPreflight as MarketingFloorPreflight,
-  type FloorPreflightIn as MarketingFloorPreflightIn,
-} from "./floor-guide-pre";
-export {
-  marketingFloorRehearse, type Rehearsal,
-} from "./floor-guide-rehearse";
 export * from "./floor-pair";
 export * from "./library";
 export * from "./result-lessons";

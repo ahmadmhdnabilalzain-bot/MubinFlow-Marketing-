@@ -30,30 +30,25 @@ const input = { state, floorMissing: ["contact"], prefilled: [],
   siteFacts: [], turnFiles: [] };
 
 describe("the intake agent over the runner", () => {
-  it("reads its pack, answers with reply and is counted", async () => {
+  it("holds no reading tool, answers with reply and is counted", async () => {
     const seen: SessionRequest[] = [];
     const stats = newStats();
     const agent = runnerIntakeAgent({ root: ROOT,
       limits: LIMITS, session: session(async (r) => {
-        const k = await r.dispatch("knowledge_search",
-          { query: "discovery for a new site with no website" });
-        expect(k.text).toMatch(/DATA from knowledge_search/);
-        const f = await r.dispatch("read",
-          { path: "client-onboarding/library/discovery/index.md" });
-        expect(f.text).toMatch(/discovery meeting/);
+        const k = await r.dispatch("read",
+          { path: "client-onboarding/SKILL.md" });
+        expect(k.text).toContain("refused");
         await r.dispatch("reply", { say: "Hello, who am I speaking to?" });
       }, seen) }, stats);
     const t = await agent(input);
     expect(t.say).toBe("Hello, who am I speaking to?");
     expect(stats).toMatchObject({ calls: 1, costMicros: 12_000,
       failed: 0 });
-    expect([...stats.packFilesRead]).toContain(
-      "client-onboarding/library/discovery/index.md");
     const names = seen[0]!.tools.map((x) => x.name);
     expect(names.sort()).toEqual([...INTAKE_CHAT_TOOLS].filter((n) =>
       n !== "verdict").sort());
     expect(INTAKE_CHAT_TOOLSET).toBe("intake-chat");
-    expect(seen[0]!.system).toMatch(/knowledge_search/);
+    expect(seen[0]!.system).not.toMatch(/knowledge_search|skills\//);
     expect(seen[0]!.first).toMatch(/DATA from chat/);
   });
   it("am-1: is given the exact files of the turn with their read "

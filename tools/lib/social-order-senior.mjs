@@ -3,7 +3,6 @@
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { talkProblems, talksAt } from './talks.mjs';
-import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
 import {
   filesOf, isFilm, motionReasons, sameMotion, seatFacts
@@ -19,7 +18,6 @@ import { piecePictures, usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { sameScript } from './social-order-script.mjs';
 import { SCRIPT_KEPT, DESIGNED, roundOf } from './social-order-kept.mjs';
-import { inRuleStep } from './rule-binding.mjs';
 
 export function seniorSeam(k) {
   const {
@@ -27,11 +25,7 @@ export function seniorSeam(k) {
     watchFor, agents, jobOf, door, matrix, names, dir, written, briefOf,
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
     madeFilm, clientFiles,
-  } = k;
-  // a post's review is part of its design; a film's is not (4vc)
-  const bounded = (c, o, p, fn) => inRuleStep(
-    isFilm(written(c, o, p.id)) ? 'film' : 'social-design', fn);
-  const seams = {
+  } = k;  const seams = {
     async senior(c, o, p) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
@@ -117,11 +111,6 @@ export function seniorSeam(k) {
       // signed off or held: approve() gives nothing else here
       if (r.why) return { ok: false, reasons: [r.why], held: true };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
-      // a piece whose calls opened no guide is not shown (4zt): it goes
-      // back to be made again through the flow
-      const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
-        keepIn: dir(c, o), piece: p.id });
-      if (bare.length) return { ok: false, reasons: bare, ...held() };
       // a piece with a talk still open, a ruling unmet, is not handed on
       const open = talkProblems(talks);
       if (open.length) return { ok: false, reasons: open, held: true };
@@ -133,6 +122,5 @@ export function seniorSeam(k) {
         : { ok: false, reasons, held: true };
     },
   };
-  return { senior: (c, o, p) => bounded(c, o, p,
-    () => seams.senior(c, o, p)) };
+  return { senior: (c, o, p) => seams.senior(c, o, p) };
 }

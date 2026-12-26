@@ -1,6 +1,6 @@
 // LEDGER 4zi: whoever writes or judges a picture or a film shot is
-// handed the craft pages of that work; a prompting guide nobody reads
-// turns this red. No model is called.
+// handed the craft pages of that work; a missing section turns this red.
+// No model is called.
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -57,16 +57,8 @@ test('the maker page follows the model that renders', () => {
   assert.match(craftFor({ work: 'picture-write', model: 'x1' }).missing
     .join(), /no maker page/);
   for (const work of Object.keys(craftMap().works)) {
-    assert.deepEqual(craftFor({ work, people: true }).missing, [], work);
+    assert.deepEqual(craftFor({ work }).missing, [], work);
   }
-});
-
-test('people work carries casting, light, skin and the tells', () => {
-  const w = craftFor({ work: 'picture-write', people: true }).text;
-  assert.match(w, /Skin, hair and faces/);
-  assert.match(w, /Photoreal skin and materials/);
-  assert.match(craftFor({ work: 'picture-judge', people: true }).text,
-    /Tells that mark a picture as made/);
 });
 
 test('web design bans go to web work only', async () => {
@@ -85,34 +77,4 @@ test('a renamed section is an error, never an empty hand-over', () => {
   assert.throws(() => sectionOf('## A\nx', 'B', 'f.md'), /no section/);
   assert.equal(sectionOf('## A\nx\n### a1\ny\n## B\nz', 'A', 'f'),
     '## A\nx\n### a1\ny');
-});
-
-// the prompting guides of the pool, by where they live
-const GUIDES = [/^docs\/benchmarks\/makers\/(picture|video)-/,
-  /^skills\/generation-specialist\/(frameworks|playbooks)\//,
-  /^skills\/media-generation\//, /^skills\/video-editing\/performance-/,
-  // the seats that brief, shoot or judge: their camera and light pages
-  new RegExp('^skills/(graphic-designer|creative-director|film-producer|'
-    + 'social-media-manager|video-production|sound-design)/.*'
-    + '(prompt|photo-|photography|camera|light)[^/]*[.]md$'),
-  /^skills\/taste\/slop-picture-film\.md$/,
-  /^skills\/graphic-designer\/playbooks\/ai-images\.md$/];
-
-export function unreadGuides(files, map = craftMap()) {
-  const rows = [...Object.values(map.works), ...Object.values(map.people),
-    ...map.makers.map(([, r]) => r)].flat();
-  const known = new Set([...rows.map((r) => r[0]),
-    ...map.notRead.flatMap((g) => g.why ? g.files : [])]);
-  return files.filter((f) => f.endsWith('.md')
-    && GUIDES.some((g) => g.test(f)) && !known.has(f));
-}
-
-test('every prompting guide is read or listed with a reason', () => {
-  const all = ['skills', 'docs/benchmarks/makers'].flatMap((d) =>
-    fs.readdirSync(`${ROOT}/${d}`, { recursive: true })
-      .map((f) => `${d}/${f}`));
-  assert.ok(all.length > 100, 'the guides are on disk');
-  assert.deepEqual(unreadGuides(all), []);
-  const planted = 'skills/media-generation/new-prompt-guide.md';
-  assert.deepEqual(unreadGuides([planted]), [planted]);
 });

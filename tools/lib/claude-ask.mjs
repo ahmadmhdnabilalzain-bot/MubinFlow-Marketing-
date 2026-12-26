@@ -14,7 +14,7 @@ import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
-import { withKnowledge, withPassages } from "./model-door.mjs";
+import { withKnowledge } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { openAsk } from "./open-talk.mjs";
@@ -156,7 +156,7 @@ async function askOnce({ model, system = "", task, files = [],
     if (!own) return withKnowledge(told, k, guidesText(guides, k));
     return k.prefix ? `${k.prefix}\n${told}` : told;
   };
-  const passages = (k) => (own ? task : withPassages(task, k));
+  const passages = (k) => (own ? task : task);
   // a run of several pages reads one text for its actions, so each of
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;

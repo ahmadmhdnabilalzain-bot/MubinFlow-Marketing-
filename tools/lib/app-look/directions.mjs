@@ -8,7 +8,7 @@ import { arabicSample, brandLines, data, OWNER_BAR, screenText, shotFiles }
 import { keepHeld } from './carried.mjs';
 import { checkComp } from './comp-checks.mjs';
 import { shaderLines } from './library.mjs';
-import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
+import { dirOf, fileRecord, sha } from './order.mjs';
 import { readOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
 import { confirmedBy, directorReview, lookSeats, pointsOf, ROUNDS }
@@ -220,8 +220,6 @@ export async function makeDirections(ctx) {
   const kept = keep(ctx.file, shown, work);
   fs.writeFileSync(path.join(dirOf(ctx.file), 'docs', 'app-directions.json'),
     `${JSON.stringify({ directions: kept }, null, 1)}\n`);
-  const bare = guideFaults(ctx.file, load(ctx.file), 'app-directions');
-  if (bare.length) throw new Error(bare.join('; '));
   fileRecord(ctx.file, { artifact: 'app-directions', role: MAKER,
     kind: 'make', points, talks, files: kept.map((d) => d.file),
     sha256s: kept.map((d) => d.sha256), costUsd: ctx.spent.usd,

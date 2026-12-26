@@ -8,7 +8,7 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { FRESH_SYSTEM, freshTask } from './fresh-eyes.mjs';
 import { SYSTEM } from './rule-reader.mjs';
 import { promptsRead, rulesCarried } from './set-marks.mjs';
-import { sha16 } from './knowledge-pool.mjs';
+import { sha16 } from './ledger-scope.mjs';
 
 const DRAFT = /^--- (the draft|draft \S+) ---\n/;
 const ANSWER = ['findings', 'notes', 'setAside', 'drafts'];

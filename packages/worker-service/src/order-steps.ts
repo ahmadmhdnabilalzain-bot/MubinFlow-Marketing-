@@ -27,7 +27,6 @@ export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
 /** Automatic steps: what they make. How long they take is the
  * measured table of step-times.ts, in minutes, never in days. */
 export const AUTO_STEPS: Readonly<Record<string, Words>> = {
-  "floor-guidelines": say("auto.floor-guidelines"),
   "council-record": say("auto.council-record"),
   "concept-cards": say("auto.concept-cards"),
   "card-preview": say("auto.card-preview"),

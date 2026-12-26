@@ -1,127 +1,15 @@
-// Share D of the talk rule: the floor guidelines and the team queue. A
-// talk ends only on the opener's own confirmation; until then the set is
-// not written and the order is not delivered.
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
+// Share D of the talk rule: the team queue. A talk ends only on the
+// raiser's own confirmation; until then the order is not delivered.
 import { describe, expect, it } from "vitest";
-import {
-  MarketingConsult, MarketingFloorGuidelines,
-} from "@payroll/contract";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import {
-  marketingFloorGuidelines, marketingMemoryStore, marketingTalkHold,
+  marketingMemoryStore, marketingTalkHold,
   marketingTeamTalkId, marketingTeamTalkOpen, marketingTeamTalkRun,
-  MarketingTeamActFailed, type MarketingTeamSeats,
+  type MarketingTeamSeats,
 } from "../../../src/marketing";
-import {
-  checkerOn, floorRoot, goodDraft, onceRefusing, rulerOn, studyOf,
-  verdicts, writerOn,
-} from "../floor-guide-kit";
 
 const NOW = () => "2026-12-25T08:00:00Z";
-const written = (root: string) =>
-  existsSync(path.join(root, "org/floor-guidelines.json"));
 const kinds = (t: MarketingTalk) => t.turns!.map((x) => `${x.by}:${x.kind}`);
-const draftOf = (root: string) =>
-  JSON.stringify(goodDraft(studyOf(root).sites));
-const VAGUE = "vague: it names no number a gate can read";
-
-describe("floor-guide: the checker ends its own refusal", () => {
-  it("writes nothing while its refusal is open, and names the talk",
-    async () => {
-      const root = floorRoot();
-      const d = draftOf(root);
-      let checks = 0;
-      const out = await marketingFloorGuidelines({ root, now: NOW,
-        writer: writerOn(() => d), ruler: rulerOn(),
-        checker: checkerOn((_, k) => (checks += 1) > 1
-          ? new Error("relay down") : verdicts(k.prompt,
-            { "general-speed": VAGUE })) });
-      expect(out.status).toBe("held");
-      expect(written(root)).toBe(false);
-      if (out.status !== "held") return;
-      expect(out.why).toContain("talks still open: general-speed (");
-      expect(out.why).toContain("creative-director with web-developer");
-      expect(out.talks[0]!.state).not.toBe("confirmed");
-    });
-  it("ends on the checker's verdict on the revision, by no one else",
-    async () => {
-      const root = floorRoot();
-      const d = draftOf(root);
-      const out = await marketingFloorGuidelines({ root, now: NOW,
-        writer: writerOn(() => d), ruler: rulerOn(),
-        checker: checkerOn(onceRefusing({ "general-speed": VAGUE })) });
-      expect(out.status).toBe("accepted");
-      expect(written(root)).toBe(true);
-      expect(kinds(out.talks[0]!)).toEqual(["creative-director:ask",
-        "web-developer:answer", "creative-director:confirm"]);
-    });
-  it("takes the third refusal up, and both seats have the ruling",
-    async () => {
-      const root = floorRoot();
-      const d = draftOf(root);
-      const ruler = rulerOn();
-      const out = await marketingFloorGuidelines({ root, now: NOW, ruler,
-        writer: writerOn(() => d),
-        checker: checkerOn((_, k) => verdicts(k.prompt,
-          { "general-speed": VAGUE })) });
-      expect(out.status).toBe("accepted");
-      expect(ruler.calls).toHaveLength(1);
-      expect(kinds(out.talks[0]!).slice(-3)).toEqual([
-        "managing-director:ruling", "creative-director:confirm",
-        "web-developer:confirm"]);
-    });
-  it("acts on a ruling that drops the guideline by the drop",
-    async () => {
-      const root = floorRoot();
-      const d = draftOf(root);
-      const out = await marketingFloorGuidelines({ root, now: NOW,
-        ruler: rulerOn(() => false), writer: writerOn(() => d),
-        checker: checkerOn((_, k) => verdicts(k.prompt,
-          { "general-speed": VAGUE })) });
-      const t = out.talks[0]!;
-      expect(t.stands).toBe(false);
-      expect(t.acted).toBeDefined();
-      expect(t.turns!.at(-1)).toMatchObject({ kind: "event",
-        text: "The guideline was dropped from the draft." });
-    });
-  it("holds a run whose seat will not confirm the ruling", async () => {
-    const root = floorRoot();
-    const d = draftOf(root);
-    const w = writerOn(() => d);
-    const ask = w.ask.bind(w);
-    w.ask = async (a) => a.prompt.startsWith("RULINGS:")
-      ? { text: "{}", costUsd: 0 } : ask(a);
-    const out = await marketingFloorGuidelines({ root, now: NOW,
-      writer: w, ruler: rulerOn(),
-      checker: checkerOn((_, k) => verdicts(k.prompt,
-        { "general-speed": VAGUE })) });
-    expect(out.status).toBe("held");
-    expect(written(root)).toBe(false);
-  });
-  it("is taken up again from the kept answers after a lost call",
-    async () => {
-      const root = floorRoot();
-      const d = draftOf(root);
-      const parts = mkdtempSync(path.join(tmpdir(), "floor-talks-"));
-      const c = onceRefusing({ "general-speed": VAGUE });
-      let n = 0;
-      let down = true;
-      const run = () => marketingFloorGuidelines({ root, now: NOW,
-        partsDir: parts, writer: writerOn(() => d), ruler: rulerOn(),
-        checker: checkerOn((k, q) => down && (n += 1) > 1
-          ? new Error("relay down") : c(k, q)) });
-      expect((await run()).status).toBe("held");
-      const kept = JSON.parse(readFileSync(path.join(parts, "talks.json"),
-        "utf8")) as MarketingTalk[];
-      expect(kept.map((t) => t.id)).toEqual(["general-speed"]);
-      down = false;
-      const again = await run();
-      expect(again.status).toBe("accepted");
-      expect(again.talks[0]!.state).toBe("confirmed");
-    });
-});
 
 const CLIENT = "cafe";
 const open = (store: ReturnType<typeof marketingMemoryStore>) =>

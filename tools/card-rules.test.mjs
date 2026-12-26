@@ -82,13 +82,9 @@ test('the judge answers every pair; of a same pair one card goes',
     assert.match(r.below[0].faults[0], /same arrangement/);
   });
 
-test('a card says how it reaches its references, from the pool', () => {
-  const study = 'Business and audience: buyers of electric trucks and SUVs';
-  assert.deepEqual(reachFaults({ reaches: 'x', studyLines: study }, 'c'),
-    []);
-  assert.match(reachFaults({ reaches: 'x', studyLines: 'A line of no study '
-    + 'in the pool' }, 'c').join(), /not in the pool/);
-  assert.equal(reachFaults({}, 'c').length, 2);
+test('a card says how it reaches its references', () => {
+  assert.deepEqual(reachFaults({ reaches: 'x' }, 'c'), []);
+  assert.equal(reachFaults({}, 'c').length, 1);
 });
 
 test('the phone and the build are said, and Arabic when the site has it',

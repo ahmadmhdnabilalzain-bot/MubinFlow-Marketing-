@@ -79,7 +79,7 @@ export type MarketingTalkReadInput = z.infer<typeof MarketingTalkReadInput>;
 /** The channels on which the app holds talks between agents. */
 export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "hand-over", "review-point", "override", "return",
-  "meeting-decisions", "meeting-action", "council", "floor-guide",
+  "meeting-decisions", "meeting-action", "council",
   "team-queue", "intake-review", "floor-judge", "arabic-approve",
   "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
   "ad-reading", "intake-watch", "lesson", "build-review", "support",

@@ -142,7 +142,6 @@ export * from "./marketing-figures";
 export * from "./marketing-floor";
 export * from "./marketing-floor-all";
 export * from "./marketing-floor-aspects";
-export * from "./marketing-floor-guidelines";
 export * from "./marketing-floor-verdict";
 export * from "./marketing-help-ticket";
 export * from "./marketing-hidden-names";

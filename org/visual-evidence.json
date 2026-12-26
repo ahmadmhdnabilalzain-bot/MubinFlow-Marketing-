@@ -10,7 +10,7 @@
   "shots.sha256; tools/visual-recapture.mjs makes them again.",
   "Each entry is studied on 15 aspects (LEDGER 4nu).",
   "Each entry carries `sectors` (LEDGER 4oq, 4pg): one or more",
-  "sector ids of org/floor-guidelines.json, never empty and never",
+  "sector ids of org/rule-data/study-sectors.json, never empty, never",
   "`general`. Look up with tools/lib/reference-index.mjs.",
   "An entry marked `retired` has no sector-specific case filed;",
   "it is skipped by every lookup (LEDGER 4pg)."

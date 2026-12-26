@@ -47,7 +47,7 @@ export async function main() {
   // owner's holds stand (4oj, 4ok judging; 4tr visual making). Only a
   // dry run, with stand-in agents, goes on.
   if (!process.argv.includes('--dry')) {
-    await ensureReferences({ pack: ['logo-designer'] });
+    await ensureReferences({});
   }
 
   // The order file every agent call is given first (LEDGER 4kh, 4px).

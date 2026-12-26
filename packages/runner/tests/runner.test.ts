@@ -9,23 +9,19 @@ import { loopConfig } from "../../../tools/lib/gen-loop-config.mjs";
 import { END, ROOT, TASK, clock, fakeHost, make, scripted } from "./kit";
 
 describe("the prompt and tools", () => {
-  it("builds the prompt only from the agent's file and its packs",
+  it("builds the prompt only from the agent's file",
     async () => {
       const s = scripted(async () => undefined);
       const { runner } = make(s);
       const { host } = fakeHost();
       await runner.run(TASK.client, { task: TASK, tools: host });
       const r = s.seen[0]!;
-      // the lean prompt (LEDGER 4lp): role, protocol, hard rules
       expect(r.system).toContain("## Your role");
       expect(r.system).toContain("## Core protocol");
       expect(r.system).toContain("## Hard rules");
       expect(r.system).toContain("### Never, for your role");
-      expect(r.system).not.toContain("### Artifacts you produce");
-      for (const id of ["client-onboarding", "compliance",
-        "document-shapes", "uae-market"]) {
-        expect(r.system).toContain(`\`${id}\``);
-      }
+      expect(r.system).toContain("### Artifacts you produce");
+      expect(r.system).not.toMatch(/skills\/|knowledge_search|SKILL\.md/);
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
       // The seat's model is org/runtime.json's (an Opus seat stays on
       // Opus); the pool segments go before the first message.
@@ -44,7 +40,7 @@ describe("the prompt and tools", () => {
       const r = s.seen[0]!;
       // The file lists every tool of the contract, which it is made
       // from; the step gets its subset of them (tool-rules.ts), in the
-      // file's order, plus the local reads.
+      // file's order, and no reading tool.
       const file = readFileSync(new URL(
         "../../../agents/client-onboarding/agent.md", import.meta.url),
       "utf8");
@@ -52,18 +48,16 @@ describe("the prompt and tools", () => {
         .map((m) => m[1]);
       expect(custom).toEqual(Object.keys(MARKETING_TOOLS));
       const got = r.tools.map((t) => t.name);
-      expect(got.slice(0, 4)).toEqual(["read", "glob", "grep",
-        "knowledge_search"]);
       const step = [
         "artifact_read", "artifact_submit", "artifact_check",
         "release_request", "task_update", "escalate", "consult",
         "talk_close", "talk_read", "platform_read", "intake_read",
         "web_read", "site_look", "site_survey", "lesson_propose",
         "lesson_list"];
-      expect(got.slice(4))
+      expect(got)
         .toEqual(custom.filter((n) => step.includes(n!)));
       // every one of the step's tools stands there, and no other
-      expect(got).toHaveLength(4 + step.length);
+      expect(got).toHaveLength(step.length);
       expect(got).not.toContain("ad_build");
       expect(r.native).toEqual(["web_search", "web_fetch"]);
       expect(JSON.stringify(r.tools.find((t) => t.name === "task_update")
@@ -186,12 +180,11 @@ describe("the run", () => {
       expect(a.system).not.toMatch(/\d{4}-\d{2}-\d{2}|00000000-0000/);
       expect(b.first).not.toBe(a.first);
     });
-  it("records the prompt, task, messages, calls and pack files",
+  it("records the prompt, task, messages, and calls",
     async () => {
       const s = scripted(async (r) => {
         r.emit({ kind: "message", text: "starting" });
         await r.dispatch("read", { path: "client-onboarding/SKILL.md" });
-        await r.dispatch("read", { path: "client-onboarding/../../x" });
       });
       const { runner, events } = make(s);
       await runner.run(TASK.client, { task: TASK,
@@ -201,11 +194,10 @@ describe("the run", () => {
       expect(start?.kind === "start" && start.system.length)
         .toBeGreaterThan(1000);
       expect(events.map((e) => e.kind)).toEqual(["start", "message",
-        "tool", "tool", "end"]);
-      const end = events.at(-1);
-      expect(end?.kind === "end" && end.packFilesRead)
-        .toEqual(["client-onboarding/SKILL.md"]);
-      expect(events[3]).toMatchObject({ accepted: false });
+        "tool", "end"]);
+      // a try to open a pack file is refused aloud
+      expect(events[2]).toMatchObject({ accepted: false,
+        refusal: "not-listed" });
     });
   it("ends past the turn limit as a failed run with the reason",
     async () => {
@@ -306,7 +298,7 @@ describe("the port", () => {
       /sk-ant-abc|Bearer abcdef/);
   });
 
-  it("refuses an agent whose pack is not written, saying so", async () => {
+  it("refuses an agent with no definition, saying so", async () => {
     const s = scripted(async () => { throw new Error("must not run"); });
     const root = mkdtempSync(path.join(tmpdir(), "no-pack-"));
     const events: unknown[] = [];
@@ -317,7 +309,8 @@ describe("the port", () => {
     const r = await runner.run(TASK.client, { task: {
       ...TASK, agent: "film-editor" }, tools: host });
     expect(r).toMatchObject({ ok: false, code: "unavailable",
-      message: "The agent film-editor has no pack yet, so it does not run." });
+      message:
+        "The agent film-editor has no definition yet, so it does not run." });
     expect(s.seen).toEqual([]);
     expect(events).toEqual([]);
   });

@@ -144,8 +144,7 @@ test('4va: withScope is called by the four scoped tools only', () => {
   } };
   walk(here); walk(path.join(here, '..', 'packages'));
   assert.deepEqual(hits.filter((h) => h !== 'tools/lib/judging-hold.mjs')
-    .sort(), ['tools/arabic-gate.mjs', 'tools/claude-seat.mjs',
-      'tools/door-ab.mjs', 'tools/pool-exam.mjs']);
+    .sort(), ['tools/arabic-gate.mjs', 'tools/claude-seat.mjs']);
 });
 
 /** A copy of the hold module with `from` replaced by `to`, loaded

@@ -78,9 +78,7 @@ const codeLines = (t) => {
 /** The source files, apart from its own, that use a probe's export
  * in code (not in an import, a re-export or a comment). */
 export const UNWIRED = 'no code of the flow calls it, only tests';
-export const NOT_CARRIED = 'roles on the path do not list it: ';
-export const isUnwired = (why) => why.endsWith(UNWIRED)
-  || why.includes(NOT_CARRIED);
+export const isUnwired = (why) => why.endsWith(UNWIRED);
 
 const pkgOf = (f) => /^packages\/[^/]+/.exec(f)?.[0] ?? null;
 const isRoot = (f) => f.startsWith('tools/') || f.startsWith('apps/');
@@ -147,7 +145,7 @@ export function usedBy(root, p) {
 export function probeLabel(p) {
   return p.catalogue ? `catalogue ${p.catalogue} ${p.key} ${p.value}`
     : p.row ? `row ${p.row} ${p.key} ${p.value}`
-    : p.pack ? `pack skills/${p.pack}` : `${p.file} ${p.fn}`;
+    : `${p.file} ${p.fn}`;
 }
 
 const named = (t, n) => new RegExp(`\\b${esc(n)}\\b`).test(t);
@@ -197,7 +195,7 @@ function rowProblems(p, life) {
 
 /** Why a probe fails: [] when the code it names exists and a test
  * file names it. `life` is the lifecycle rows by artifact id. */
-export function probeProblems(root, p, life, cat, extra = {}) {
+export function probeProblems(root, p, life, cat) {
   if (p.catalogue) return [...(cat?.get(p.catalogue)?.[p.key] === p.value
     ? [] : [`${probeLabel(p)}: the catalogue does not hold it`]),
   ...[`'${p.catalogue}'`, p.key, p.value].flatMap((n) =>
@@ -205,13 +203,6 @@ export function probeProblems(root, p, life, cat, extra = {}) {
   if (p.row) return [...rowProblems(p, life),
     ...[`'${p.row}'`, p.key, p.value].flatMap((n) =>
       testProblems(root, p, n))];
-  if (p.pack) {
-    const dir = path.join(root, 'skills', p.pack);
-    const miss = extra.guideMissing ?? [];
-    return [...(fs.existsSync(dir) ? [] : [`${probeLabel(p)}: not built`]),
-      ...(miss.length > 0 ? [`${probeLabel(p)}: ${NOT_CARRIED}`
-        + miss.join(', ')] : []), ...testProblems(root, p, p.pack)];
-  }
   const text = read(root, p.file);
   if (text === null) return [`${probeLabel(p)}: file ${p.file} is missing`];
   const out = exportsName(text, p.fn) ? []
@@ -228,10 +219,10 @@ export function probeProblems(root, p, life, cat, extra = {}) {
  * probes and none fails. The gap is the ledger wording, or the
  * failing probes. A soft requirement names code still being built
  * elsewhere: its failing probes are a gap, not a problem. */
-export function requirementInfo(root, r, life, cat, extra) {
+export function requirementInfo(root, r, life, cat) {
   const probes = (r.probes ?? []).map((p) => ({
     ...p, label: probeLabel(p),
-    problems: probeProblems(root, p, life, cat, extra) }));
+    problems: probeProblems(root, p, life, cat) }));
   const bad = probes.flatMap((p) => p.problems);
   const proven = probes.length > 0 && bad.length === 0;
   const out = { id: r.id, ledger: r.ledger, text: r.text, proven,

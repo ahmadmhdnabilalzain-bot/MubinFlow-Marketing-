@@ -533,7 +533,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -742,7 +741,6 @@
           "runners": [
             "tools/approvals-live.mjs",
             "tools/check-org.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/social-order-scenario.mjs",
             "tools/visual-flow.mjs",
@@ -1165,18 +1163,9 @@
         {
           "id": "council-knowledge",
           "ledger": "4lp",
-          "text": [
-            "every member carries the shared website pack and",
-            "the core do's and don'ts"
-          ],
+          "text": "every member carries the core do's and don'ts",
           "proven": true,
           "probes": [
-            {
-              "pack": "website-guide",
-              "test": "tools/flow-map.test.mjs",
-              "label": "pack skills/website-guide",
-              "problems": []
-            },
             {
               "file": "packages/runner/src/council-core.ts",
               "fn": "marketingReadCouncilCore",
@@ -1384,7 +1373,6 @@
           "runners": [
             "tools/approvals-live.mjs",
             "tools/check-org.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/social-order-scenario.mjs",
             "tools/visual-flow.mjs",
@@ -1427,7 +1415,6 @@
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1451,7 +1438,6 @@
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1473,7 +1459,6 @@
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1495,7 +1480,6 @@
             "tools/concept-gates.mjs",
             "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1518,7 +1502,6 @@
           ],
           "runners": [
             "tools/concept-distinct.mjs",
-            "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
           ]
@@ -1690,7 +1673,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1856,7 +1838,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1874,7 +1855,6 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1890,7 +1870,6 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1907,7 +1886,6 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -1923,7 +1901,6 @@
             "tools/lib/visual-flow-send.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
           ]
@@ -2000,7 +1977,6 @@
           ],
           "runners": [
             "tools/handover-scenario.mjs",
-            "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
           ]
@@ -2256,7 +2232,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2274,7 +2249,6 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2290,7 +2264,6 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2414,7 +2387,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2432,7 +2404,6 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2575,7 +2546,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -2590,11 +2560,9 @@
           "calledBy": [
             "tools/lib/talk-silent-testkit.mjs",
             "tools/lib/visual-flow-records.mjs",
-            "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -3119,7 +3087,6 @@
           ],
           "runners": [
             "tools/approvals-live.mjs",
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -3134,11 +3101,9 @@
           "calledBy": [
             "tools/lib/talk-silent-testkit.mjs",
             "tools/lib/visual-flow-records.mjs",
-            "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
-            "tools/retrieval-live.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
@@ -3784,42 +3749,22 @@
         ]
       },
       {
-        "id": "floorg",
+        "id": "pay",
         "kind": "step",
-        "label": "Floor guidelines from the studies, checked",
-        "actors": [],
+        "label": "Brief confirmed, then the client pays in full",
+        "step": "payment",
+        "actors": [
+          "client"
+        ],
         "artifacts": [],
         "agents": [
           {
-            "role": "creative-director",
-            "model": "claude-opus-5-6"
+            "role": "account-manager",
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
         "proof": [
-          {
-            "id": "floor-guidelines",
-            "ledger": "4mj",
-            "text": [
-              "the creative director's agent turns the floor",
-              "studies into guidelines, a different Claude",
-              "model (Opus) checks them, and the gate marks",
-              "each met"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "tools/lib/council-gate.mjs floorProblem",
-                "test": "tools/council-gate.test.mjs",
-                "problems": []
-              },
-              {
-                "label": "tools/lib/brand-source.mjs nextStep",
-                "test": "tools/council-gate.test.mjs",
-                "problems": []
-              }
-            ]
-          },
           {
             "id": "floor-set",
             "ledger": "4mg",
@@ -3838,26 +3783,7 @@
                 "problems": []
               }
             ]
-          }
-        ]
-      },
-      {
-        "id": "pay",
-        "kind": "step",
-        "label": "Brief confirmed, then the client pays in full",
-        "step": "payment",
-        "actors": [
-          "client"
-        ],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "account-manager",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
-        "proof": [
+          },
           {
             "id": "pay-first",
             "ledger": "4re, 4qs",
@@ -4131,17 +4057,9 @@
           {
             "id": "council-knowledge",
             "ledger": "4lp",
-            "text": [
-              "every member carries the shared website pack and",
-              "the core do's and don'ts"
-            ],
+            "text": "every member carries the core do's and don'ts",
             "proven": true,
             "probes": [
-              {
-                "label": "pack skills/website-guide",
-                "test": "tools/flow-map.test.mjs",
-                "problems": []
-              },
               {
                 "label": [
                   "packages/runner/src/council-core.ts",
@@ -6038,13 +5956,6 @@
       },
       {
         "from": "strategy",
-        "to": "floorg",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "floorg",
         "to": "pay",
         "kind": "next",
         "proof": [],
@@ -6910,1610 +6821,67 @@
   "roles": {
     "account-manager": {
       "agentFile": "agents/account-manager/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "account-manager",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "taste",
-        "uae-market",
-        "website-guide",
-        "zernio"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "arabic-editor": {
       "agentFile": "agents/arabic-editor/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "arabic-editor",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "taste",
-        "uae-market",
-        "website-guide"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "client-onboarding": {
       "agentFile": "agents/client-onboarding/agent.md",
-      "model": "claude-opus-5-6",
-      "packs": [
-        "client-onboarding",
-        "ai-search",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "google-data",
-        "industry-playbooks",
-        "measurement",
-        "platform-specs",
-        "uae-market",
-        "website-guide"
-      ],
-      "websiteGuide": true
+      "model": "claude-opus-5-6"
     },
     "copywriter": {
       "agentFile": "agents/copywriter/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "copywriter",
-        "ai-search",
-        "compliance",
-        "design-foundations",
-        "document-shapes",
-        "ecommerce",
-        "elevenlabs",
-        "industry-playbooks",
-        "measurement",
-        "media-generation",
-        "platform-specs",
-        "studio-catalogue",
-        "taste",
-        "uae-market",
-        "video-editing",
-        "website-guide"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "claude-opus-5-6",
-      "packs": [
-        "creative-director",
-        "blender",
-        "business-kit",
-        "colour-grading",
-        "compliance",
-        "compositing",
-        "copywriter",
-        "design-foundations",
-        "document-shapes",
-        "ecommerce",
-        "elevenlabs",
-        "ffmpeg",
-        "film-editor",
-        "film-producer",
-        "gemini",
-        "generation-specialist",
-        "graphic-designer",
-        "industry-playbooks",
-        "judge-standards",
-        "logo-designer",
-        "measurement",
-        "media-generation",
-        "motion-design",
-        "platform-specs",
-        "social-design",
-        "sound-design",
-        "studio-catalogue",
-        "taste",
-        "uae-market",
-        "video-editing",
-        "video-production",
-        "web-blocks",
-        "web-developer",
-        "web-library",
-        "website-guide",
-        "external/_blender-bridge",
-        "external/_bridge",
-        "external/blender-animation",
-        "external/blender-asset-qa",
-        "external/blender-camera-framing",
-        "external/blender-compositing",
-        "external/blender-core",
-        "external/blender-export",
-        "external/blender-geometry-nodes",
-        "external/blender-lighting-lookdev",
-        "external/blender-rendering",
-        "external/blender-simulation",
-        "external/blender-video-editing",
-        "external/explainer-default",
-        "external/explainer-engaging",
-        "external/explainer-high-energy",
-        "external/lottiefiles-motion-design",
-        "external/product-launch-motion",
-        "external/sound-effects"
-      ],
-      "websiteGuide": true
+      "model": "claude-opus-5-6"
     },
     "cro-specialist": {
       "agentFile": "agents/cro-specialist/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "cro-specialist",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "taste",
-        "uae-market",
-        "website-guide",
-        "external/cro"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "generation-specialist": {
       "agentFile": "agents/generation-specialist/agent.md",
-      "model": "claude-opus-5-6",
-      "packs": [
-        "generation-specialist",
-        "blender",
-        "compliance",
-        "design-foundations",
-        "document-shapes",
-        "ecommerce",
-        "elevenlabs",
-        "ffmpeg",
-        "gemini",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "media-generation",
-        "motion-design",
-        "platform-specs",
-        "studio-catalogue",
-        "taste",
-        "uae-market",
-        "video-production",
-        "website-guide",
-        "external/_blender-bridge",
-        "external/_bridge",
-        "external/blender-animation",
-        "external/blender-asset-qa",
-        "external/blender-camera-framing",
-        "external/blender-compositing",
-        "external/blender-core",
-        "external/blender-export",
-        "external/blender-geometry-nodes",
-        "external/blender-lighting-lookdev",
-        "external/blender-rendering",
-        "external/blender-simulation",
-        "external/blender-video-editing",
-        "external/explainer-default",
-        "external/explainer-engaging",
-        "external/explainer-high-energy",
-        "external/lottiefiles-motion-design",
-        "external/product-launch-motion",
-        "external/sound-effects"
-      ],
-      "websiteGuide": true
+      "model": "claude-opus-5-6"
     },
     "graphic-designer": {
       "agentFile": "agents/graphic-designer/agent.md",
-      "model": "claude-opus-5-6",
-      "packs": [
-        "graphic-designer",
-        "compliance",
-        "design-foundations",
-        "document-shapes",
-        "ecommerce",
-        "ffmpeg",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "media-generation",
-        "motion-design",
-        "platform-specs",
-        "social-design",
-        "studio-catalogue",
-        "taste",
-        "uae-market",
-        "video-editing",
-        "video-production",
-        "website-guide",
-        "external/_bridge",
-        "external/explainer-default",
-        "external/explainer-engaging",
-        "external/explainer-high-energy",
-        "external/lottiefiles-motion-design",
-        "external/product-launch-motion",
-        "external/sound-effects"
-      ],
-      "websiteGuide": true
+      "model": "claude-opus-5-6"
     },
     "gulf-reader": {
       "agentFile": "agents/gulf-reader/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "gulf-reader",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "social-listening",
-        "taste",
-        "uae-market",
-        "website-guide"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "managing-director": {
       "agentFile": "agents/managing-director/agent.md",
-      "model": "claude-opus-5-6",
-      "packs": [
-        "managing-director",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "taste",
-        "uae-market",
-        "website-guide",
-        "external/status-report"
-      ],
-      "websiteGuide": true
+      "model": "claude-opus-5-6"
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
-      "model": "claude-opus-5-6",
-      "packs": [
-        "marketing-strategist",
-        "ai-search",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "social-listening",
-        "taste",
-        "uae-market",
-        "video-production",
-        "website-guide",
-        "external/status-report"
-      ],
-      "websiteGuide": true
+      "model": "claude-opus-5-6"
     },
     "operations-manager": {
       "agentFile": "agents/operations-manager/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "operations-manager",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "elevenlabs",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "taste",
-        "uae-market",
-        "website-guide",
-        "external/risk-assessment"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "project-manager": {
       "agentFile": "agents/project-manager/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "project-manager",
-        "blender",
-        "compliance",
-        "costing",
-        "document-shapes",
-        "ecommerce",
-        "elevenlabs",
-        "gemini",
-        "industry-playbooks",
-        "measurement",
-        "media-generation",
-        "platform-specs",
-        "scrapecreators",
-        "uae-market",
-        "website-guide",
-        "zernio",
-        "external/risk-assessment"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "quality-reviewer": {
       "agentFile": "agents/quality-reviewer/agent.md",
-      "model": "claude-opus-5-6",
-      "packs": [
-        "quality-reviewer",
-        "blender",
-        "business-kit",
-        "colour-grading",
-        "compliance",
-        "compositing",
-        "copywriter",
-        "document-shapes",
-        "ecommerce",
-        "elevenlabs",
-        "ffmpeg",
-        "film-editor",
-        "film-producer",
-        "gemini",
-        "generation-specialist",
-        "graphic-designer",
-        "industry-playbooks",
-        "judge-standards",
-        "logo-designer",
-        "measurement",
-        "media-generation",
-        "platform-specs",
-        "sound-design",
-        "taste",
-        "uae-market",
-        "video-editing",
-        "video-production",
-        "web-developer",
-        "web-library",
-        "website-guide",
-        "external/_blender-bridge",
-        "external/blender-animation",
-        "external/blender-asset-qa",
-        "external/blender-camera-framing",
-        "external/blender-compositing",
-        "external/blender-core",
-        "external/blender-export",
-        "external/blender-geometry-nodes",
-        "external/blender-lighting-lookdev",
-        "external/blender-rendering",
-        "external/blender-simulation",
-        "external/blender-video-editing",
-        "external/risk-assessment"
-      ],
-      "websiteGuide": true
+      "model": "claude-opus-5-6"
     },
     "seo-specialist": {
       "agentFile": "agents/seo-specialist/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "seo-specialist",
-        "ai-search",
-        "compliance",
-        "document-shapes",
-        "ecommerce",
-        "google-data",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "taste",
-        "uae-market",
-        "website-guide"
-      ],
-      "websiteGuide": true
+      "model": "claude-sonnet-5-6"
     },
     "web-developer": {
       "agentFile": "agents/web-developer/agent.md",
-      "model": "claude-sonnet-5-6",
-      "packs": [
-        "web-developer",
-        "ai-search",
-        "blender",
-        "compliance",
-        "design-foundations",
-        "document-shapes",
-        "ecommerce",
-        "industry-playbooks",
-        "judge-standards",
-        "measurement",
-        "platform-specs",
-        "studio-catalogue",
-        "taste",
-        "uae-market",
-        "web-blocks",
-        "web-library",
-        "website-guide",
-        "external/_blender-bridge",
-        "external/blender-animation",
-        "external/blender-asset-qa",
-        "external/blender-camera-framing",
-        "external/blender-compositing",
-        "external/blender-core",
-        "external/blender-export",
-        "external/blender-geometry-nodes",
-        "external/blender-lighting-lookdev",
-        "external/blender-rendering",
-        "external/blender-simulation",
-        "external/blender-video-editing"
-      ],
-      "websiteGuide": true
-    }
-  },
-  "packs": {
-    "account-manager": {
-      "id": "account-manager",
-      "path": "skills/account-manager",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 12,
-        "frameworks": 17,
-        "playbooks": 17,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "ai-search": {
-      "id": "ai-search",
-      "path": "skills/ai-search",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 4,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "arabic-editor": {
-      "id": "arabic-editor",
-      "path": "skills/arabic-editor",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 9,
-        "frameworks": 23,
-        "playbooks": 20,
-        "named": {
-          "count": 1,
-          "files": [
-            "library/m1/arabic-search-rules.md"
-          ]
-        }
-      }
-    },
-    "blender": {
-      "id": "blender",
-      "path": "skills/blender",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "business-kit": {
-      "id": "business-kit",
-      "path": "skills/business-kit",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 2,
-        "frameworks": 19,
-        "playbooks": 17,
-        "named": {
-          "count": 2,
-          "files": [
-            "frameworks/what-we-never-state.md",
-            "library/j3/image-rules.md"
-          ]
-        }
-      }
-    },
-    "client-onboarding": {
-      "id": "client-onboarding",
-      "path": "skills/client-onboarding",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 4,
-        "frameworks": 27,
-        "playbooks": 16,
-        "named": {
-          "count": 1,
-          "files": [
-            "frameworks/question-banks.md"
-          ]
-        }
-      }
-    },
-    "colour-grading": {
-      "id": "colour-grading",
-      "path": "skills/colour-grading",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 2,
-        "frameworks": 15,
-        "playbooks": 19,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "compliance": {
-      "id": "compliance",
-      "path": "skills/compliance",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 5,
-          "files": [
-            "central-bank-exact-clauses.md",
-            "central-bank-outsourcing-and-op-risk.md",
-            "minors-capacity-and-age-rules.md",
-            "stop-rules.md",
-            "vat-core-rules.md"
-          ]
-        }
-      }
-    },
-    "compositing": {
-      "id": "compositing",
-      "path": "skills/compositing",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 2,
-        "frameworks": 18,
-        "playbooks": 19,
-        "named": {
-          "count": 1,
-          "files": [
-            "frameworks/safe-areas-and-bands.md"
-          ]
-        }
-      }
-    },
-    "copywriter": {
-      "id": "copywriter",
-      "path": "skills/copywriter",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 6,
-        "frameworks": 38,
-        "playbooks": 18,
-        "named": {
-          "count": 2,
-          "files": [
-            "examples/fragrance-test-rule.md",
-            "frameworks/hook-starter-bank.md"
-          ]
-        }
-      }
-    },
-    "costing": {
-      "id": "costing",
-      "path": "skills/costing",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 1,
-        "frameworks": 31,
-        "playbooks": 8,
-        "named": {
-          "count": 3,
-          "files": [
-            "frameworks/price-rule.md",
-            "library/g5/ad-spend-rules.md",
-            "library/m5/ai-model-pricing-rules.md"
-          ]
-        }
-      }
-    },
-    "creative-director": {
-      "id": "creative-director",
-      "path": "skills/creative-director",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 8,
-        "frameworks": 48,
-        "playbooks": 17,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "cro-specialist": {
-      "id": "cro-specialist",
-      "path": "skills/cro-specialist",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 1,
-        "frameworks": 10,
-        "playbooks": 4,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "design-foundations": {
-      "id": "design-foundations",
-      "path": "skills/design-foundations",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "document-shapes": {
-      "id": "document-shapes",
-      "path": "skills/document-shapes",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "ecommerce": {
-      "id": "ecommerce",
-      "path": "skills/ecommerce",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "elevenlabs": {
-      "id": "elevenlabs",
-      "path": "skills/elevenlabs",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/_blender-bridge": {
-      "id": "external/_blender-bridge",
-      "path": "skills/external/_blender-bridge",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/_bridge": {
-      "id": "external/_bridge",
-      "path": "skills/external/_bridge",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-animation": {
-      "id": "external/blender-animation",
-      "path": "skills/external/blender-animation",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-asset-qa": {
-      "id": "external/blender-asset-qa",
-      "path": "skills/external/blender-asset-qa",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-camera-framing": {
-      "id": "external/blender-camera-framing",
-      "path": "skills/external/blender-camera-framing",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-compositing": {
-      "id": "external/blender-compositing",
-      "path": "skills/external/blender-compositing",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-core": {
-      "id": "external/blender-core",
-      "path": "skills/external/blender-core",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-export": {
-      "id": "external/blender-export",
-      "path": "skills/external/blender-export",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-geometry-nodes": {
-      "id": "external/blender-geometry-nodes",
-      "path": "skills/external/blender-geometry-nodes",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-lighting-lookdev": {
-      "id": "external/blender-lighting-lookdev",
-      "path": "skills/external/blender-lighting-lookdev",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-rendering": {
-      "id": "external/blender-rendering",
-      "path": "skills/external/blender-rendering",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-simulation": {
-      "id": "external/blender-simulation",
-      "path": "skills/external/blender-simulation",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/blender-video-editing": {
-      "id": "external/blender-video-editing",
-      "path": "skills/external/blender-video-editing",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/cro": {
-      "id": "external/cro",
-      "path": "skills/external/cro",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/explainer-default": {
-      "id": "external/explainer-default",
-      "path": "skills/external/explainer-default",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/explainer-engaging": {
-      "id": "external/explainer-engaging",
-      "path": "skills/external/explainer-engaging",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/explainer-high-energy": {
-      "id": "external/explainer-high-energy",
-      "path": "skills/external/explainer-high-energy",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/lottiefiles-motion-design": {
-      "id": "external/lottiefiles-motion-design",
-      "path": "skills/external/lottiefiles-motion-design",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/product-launch-motion": {
-      "id": "external/product-launch-motion",
-      "path": "skills/external/product-launch-motion",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/risk-assessment": {
-      "id": "external/risk-assessment",
-      "path": "skills/external/risk-assessment",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/sound-effects": {
-      "id": "external/sound-effects",
-      "path": "skills/external/sound-effects",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "external/status-report": {
-      "id": "external/status-report",
-      "path": "skills/external/status-report",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "ffmpeg": {
-      "id": "ffmpeg",
-      "path": "skills/ffmpeg",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "film-editor": {
-      "id": "film-editor",
-      "path": "skills/film-editor",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 5,
-        "frameworks": 25,
-        "playbooks": 34,
-        "named": {
-          "count": 2,
-          "files": [
-            "frameworks/action-cut-rules.md",
-            "frameworks/cut-point-rule.md"
-          ]
-        }
-      }
-    },
-    "film-producer": {
-      "id": "film-producer",
-      "path": "skills/film-producer",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 1,
-        "frameworks": 9,
-        "playbooks": 13,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "gemini": {
-      "id": "gemini",
-      "path": "skills/gemini",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "generation-specialist": {
-      "id": "generation-specialist",
-      "path": "skills/generation-specialist",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 3,
-        "frameworks": 42,
-        "playbooks": 38,
-        "named": {
-          "count": 1,
-          "files": [
-            "frameworks/makers-picture-nano-banana.md"
-          ]
-        }
-      }
-    },
-    "google-data": {
-      "id": "google-data",
-      "path": "skills/google-data",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "graphic-designer": {
-      "id": "graphic-designer",
-      "path": "skills/graphic-designer",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 2,
-        "frameworks": 47,
-        "playbooks": 27,
-        "named": {
-          "count": 2,
-          "files": [
-            "examples/daleel-banners.md",
-            "playbooks/banners.md"
-          ]
-        }
-      }
-    },
-    "gulf-reader": {
-      "id": "gulf-reader",
-      "path": "skills/gulf-reader",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 2,
-        "frameworks": 14,
-        "playbooks": 6,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "industry-playbooks": {
-      "id": "industry-playbooks",
-      "path": "skills/industry-playbooks",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "judge-standards": {
-      "id": "judge-standards",
-      "path": "skills/judge-standards",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "logo-designer": {
-      "id": "logo-designer",
-      "path": "skills/logo-designer",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 2,
-        "frameworks": 27,
-        "playbooks": 15,
-        "named": {
-          "count": 2,
-          "files": [
-            "frameworks/revision-rules.md",
-            "library/m15/playbook-voice-and-image-rules.md"
-          ]
-        }
-      }
-    },
-    "managing-director": {
-      "id": "managing-director",
-      "path": "skills/managing-director",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 6,
-        "frameworks": 26,
-        "playbooks": 15,
-        "named": {
-          "count": 1,
-          "files": [
-            "library/g12/banking-and-credit.md"
-          ]
-        }
-      }
-    },
-    "marketing-strategist": {
-      "id": "marketing-strategist",
-      "path": "skills/marketing-strategist",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 5,
-        "frameworks": 43,
-        "playbooks": 21,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "measurement": {
-      "id": "measurement",
-      "path": "skills/measurement",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 1,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "media-generation": {
-      "id": "media-generation",
-      "path": "skills/media-generation",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 1,
-          "files": [
-            "never-in-a-request.md"
-          ]
-        }
-      }
-    },
-    "motion-design": {
-      "id": "motion-design",
-      "path": "skills/motion-design",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "operations-manager": {
-      "id": "operations-manager",
-      "path": "skills/operations-manager",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 9,
-        "frameworks": 15,
-        "playbooks": 22,
-        "named": {
-          "count": 1,
-          "files": [
-            "playbooks/watch-rules.md"
-          ]
-        }
-      }
-    },
-    "platform-specs": {
-      "id": "platform-specs",
-      "path": "skills/platform-specs",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 1,
-          "files": [
-            "ads/display-banners.md"
-          ]
-        }
-      }
-    },
-    "project-manager": {
-      "id": "project-manager",
-      "path": "skills/project-manager",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 6,
-        "frameworks": 16,
-        "playbooks": 20,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "quality-reviewer": {
-      "id": "quality-reviewer",
-      "path": "skills/quality-reviewer",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 12,
-        "frameworks": 27,
-        "playbooks": 20,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "scrapecreators": {
-      "id": "scrapecreators",
-      "path": "skills/scrapecreators",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "seo-specialist": {
-      "id": "seo-specialist",
-      "path": "skills/seo-specialist",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 3,
-        "frameworks": 34,
-        "playbooks": 33,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "social-design": {
-      "id": "social-design",
-      "path": "skills/social-design",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "social-listening": {
-      "id": "social-listening",
-      "path": "skills/social-listening",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "sound-design": {
-      "id": "sound-design",
-      "path": "skills/sound-design",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 3,
-        "frameworks": 20,
-        "playbooks": 22,
-        "named": {
-          "count": 1,
-          "files": [
-            "frameworks/levels-ducking-and-bands.md"
-          ]
-        }
-      }
-    },
-    "studio-catalogue": {
-      "id": "studio-catalogue",
-      "path": "skills/studio-catalogue",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "taste": {
-      "id": "taste",
-      "path": "skills/taste",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 1,
-          "files": [
-            "library/cards/erik-penser-bank.md"
-          ]
-        }
-      }
-    },
-    "uae-market": {
-      "id": "uae-market",
-      "path": "skills/uae-market",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "video-editing": {
-      "id": "video-editing",
-      "path": "skills/video-editing",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "video-production": {
-      "id": "video-production",
-      "path": "skills/video-production",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "web-blocks": {
-      "id": "web-blocks",
-      "path": "skills/web-blocks",
-      "exists": true,
-      "validation": "not-in-packs-json",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "web-developer": {
-      "id": "web-developer",
-      "path": "skills/web-developer",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 11,
-        "frameworks": 53,
-        "playbooks": 38,
-        "named": {
-          "count": 2,
-          "files": [
-            "frameworks/3d-asset-rules.md",
-            "frameworks/never-ship-may-bend.md"
-          ]
-        }
-      }
-    },
-    "web-library": {
-      "id": "web-library",
-      "path": "skills/web-library",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "website-guide": {
-      "id": "website-guide",
-      "path": "skills/website-guide",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
-    },
-    "zernio": {
-      "id": "zernio",
-      "path": "skills/zernio",
-      "exists": true,
-      "validation": "PASS",
-      "rules": {
-        "checklists": 0,
-        "frameworks": 0,
-        "playbooks": 0,
-        "named": {
-          "count": 0,
-          "files": []
-        }
-      }
+      "model": "claude-sonnet-5-6"
     }
   },
   "gaps": [
@@ -8565,214 +6933,6 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
-      ]
-    },
-    {
-      "pack": "document-shapes",
-      "gap": [
-        "a role loads skills/document-shapes, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "judge-standards",
-      "gap": [
-        "a role loads skills/judge-standards, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "studio-catalogue",
-      "gap": [
-        "a role loads skills/studio-catalogue, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "social-design",
-      "gap": [
-        "a role loads skills/social-design, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "web-blocks",
-      "gap": [
-        "a role loads skills/web-blocks, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/_blender-bridge",
-      "gap": [
-        "a role loads skills/external/_blender-bridge,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/_bridge",
-      "gap": [
-        "a role loads skills/external/_bridge, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/blender-animation",
-      "gap": [
-        "a role loads skills/external/blender-animation,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/blender-asset-qa",
-      "gap": [
-        "a role loads skills/external/blender-asset-qa,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/blender-camera-framing",
-      "gap": [
-        "a role loads",
-        "skills/external/blender-camera-framing, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/blender-compositing",
-      "gap": [
-        "a role loads",
-        "skills/external/blender-compositing, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/blender-core",
-      "gap": [
-        "a role loads skills/external/blender-core, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/blender-export",
-      "gap": [
-        "a role loads skills/external/blender-export,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/blender-geometry-nodes",
-      "gap": [
-        "a role loads",
-        "skills/external/blender-geometry-nodes, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/blender-lighting-lookdev",
-      "gap": [
-        "a role loads skills/external/",
-        "blender-lighting-lookdev, which org/packs.json",
-        "does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/blender-rendering",
-      "gap": [
-        "a role loads skills/external/blender-rendering,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/blender-simulation",
-      "gap": [
-        "a role loads skills/external/blender-simulation,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/blender-video-editing",
-      "gap": [
-        "a role loads",
-        "skills/external/blender-video-editing, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/explainer-default",
-      "gap": [
-        "a role loads skills/external/explainer-default,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/explainer-engaging",
-      "gap": [
-        "a role loads skills/external/explainer-engaging,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/explainer-high-energy",
-      "gap": [
-        "a role loads",
-        "skills/external/explainer-high-energy, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/lottiefiles-motion-design",
-      "gap": [
-        "a role loads skills/external/",
-        "lottiefiles-motion-design, which org/packs.json",
-        "does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/product-launch-motion",
-      "gap": [
-        "a role loads",
-        "skills/external/product-launch-motion, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/sound-effects",
-      "gap": [
-        "a role loads skills/external/sound-effects,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/cro",
-      "gap": [
-        "a role loads skills/external/cro, which",
-        "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "pack": "external/status-report",
-      "gap": [
-        "a role loads skills/external/status-report,",
-        "which org/packs.json does not list: not",
-        "validated"
-      ]
-    },
-    {
-      "pack": "external/risk-assessment",
-      "gap": [
-        "a role loads skills/external/risk-assessment,",
-        "which org/packs.json does not list: not",
-        "validated"
       ]
     }
   ]

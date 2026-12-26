@@ -36,7 +36,7 @@ export function stableOf(k, own = "") {
   const bad = volatileIn(own);
   if (bad.length) throw new Error(`stable guides: ${bad.join("; ")}`);
   // a run of several pages: what they all carry is cached here
-  return [k.barBlock, k.stepGuides || k.shared ? k.guides : null,
+  return [k.stepGuides || k.shared ? k.guides : null,
     k.shared ? k.taskPassages ?? k.passageBlock : null, own]
     .filter(Boolean).join("\n\n");
 }

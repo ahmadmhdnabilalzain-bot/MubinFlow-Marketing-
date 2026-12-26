@@ -238,7 +238,7 @@ test('the writer call is the render\'s plan id', async () => {
   assert.equal(r.sent[0].planId, 'stand-in-write');
   const line = (callId, costUsd, more) => ({ callId, costUsd,
     step: 'concept-cards', outcome: 'ok', role: 'marketing-strategist',
-    delivered: true, pool: { segments: ['s'] }, ...more });
+    delivered: true, rules: { version: 'r1' }, ...more });
   const rec = { seats: [{ lens: 'sector-led', round: 1, costUsd: 0.09 }] };
   const kept = { id: 'card-s-3', lens: 'sector-led' };
   const lines = [line('old', 0.08), line('mine', 0.09),

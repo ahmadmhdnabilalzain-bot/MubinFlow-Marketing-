@@ -7,7 +7,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(import.meta.dirname,
-  "../../../skills/web-developer/templates");
+  "../starters");
 
 const PAINTS: Record<string, string> = {
   "cap-aiux-starter/src/field.js": "flowing lines",

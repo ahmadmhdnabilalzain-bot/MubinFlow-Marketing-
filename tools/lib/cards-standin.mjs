@@ -180,12 +180,11 @@ const SETS = { 'product-led': (o) => fit(product(o)),
   'sector-led': (o) => fit(sector(o)), 'brand-led': (o) => fit(brand(o)) };
 
 /** A line of the pool's own study notes, quoted word for word. */
-const STUDY = 'Business and audience: buyers of electric trucks and SUVs';
 
 /** What each card says beside its seven fields. */
 const beside = (order, cards) => cards.map((c) => ({ ...c,
   reaches: 'A real model and a directed camera, as its sector leads do.',
-  studyLines: STUDY, phone: 'The same scene upright, moved by swipe.',
+  phone: 'The same scene upright, moved by swipe.',
   carries: '3D made in advance', ...(hasArabic(order) ? {
     headlineAr: '\u0646\u0638\u0627\u0645 \u0648\u0627\u062d\u062f',
     leadAr: '\u0646\u0638\u0627\u0645 \u0644\u0643\u0644 '

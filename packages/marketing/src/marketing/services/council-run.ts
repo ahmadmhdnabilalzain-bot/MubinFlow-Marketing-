@@ -9,7 +9,6 @@
 import {
   marketingBrandKept, MarketingCouncilRun,
   MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_FAILURES_MAX,
-  MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_DRAFTS_MAX, MARKETING_COUNCIL_MEMBERS_MIN,
   MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_MODELS_MIN,
@@ -89,24 +88,12 @@ function quorum(r: CouncilRun, round: string): void {
 }
 
 /** A round-1 note, if its member carries the core: it says the core's
- * id back and, when it reaches packs by itself, has read the guide. */
+ * id back. */
 function carried(r: CouncilRun, i: MarketingCouncilInput,
   m: MarketingCouncilMember, a: MarketingCouncilAnswer) {
   const note = readNote(a.text);
   if (note.core !== coreId(i)) {
-    throw new Error("the answer does not carry the website knowledge core");
-  }
-  const files = [...(r.read.get(m.id) ?? [])];
-  if (m.readsPacks === true) {
-    if (!files.some((f) => f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {
-      throw new Error(`read no file of the ${MARKETING_COUNCIL_PACK} pack`);
-    }
-    const bare = (f: string) => f.replace(/^skills\//, "");
-    const lacks = i.core.files.filter((f) => !files.includes(bare(f)));
-    if (lacks.length > 0) {
-      throw new Error(`did not read the core's whole files: ${lacks
-        .join(", ")}`);
-    }
+    throw new Error("the answer does not carry the owner's rules");
   }
   r.acked.set(m.id, i.core.hash);
   return note;
@@ -115,7 +102,7 @@ function carried(r: CouncilRun, i: MarketingCouncilInput,
 async function brainstorm(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, w: Work) {
   const got = await each(r, "brainstorm", COUNCIL_SYSTEM,
-    (m) => brainstormPrompt(i, kept, m.readsPacks === true),
+    () => brainstormPrompt(i, kept),
     (m, a) => carried(r, i, m, a));
   w.notes = got.map(({ member, value: { core: _c, ...n } }) =>
     ({ member: member.id, ...n }));
@@ -136,7 +123,7 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
     return stop(e instanceof Error ? e.message : "no statements dealt");
   }
   const got = await each(r, "draft", COUNCIL_SYSTEM,
-    (m) => draftPrompt(i, kept, w.notes, m.readsPacks === true,
+    (m) => draftPrompt(i, kept, w.notes,
       dealt.get(m.id) ?? [], rooms.get(m.id) ?? []),
     (_m, a) => readConcepts(a.text, (c) => fillFacts(c, i, kept)));
   for (const { member, value } of got) {
@@ -214,7 +201,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
   const got = await each(r, "review", COUNCIL_SYSTEM,
-    (m) => reviewPrompt(i, kept, shown, count, m.readsPacks === true),
+    () => reviewPrompt(i, kept, shown, count),
     (_m, a) => {
       const b = readBacks(a.text);
       if (b.backs.some((l) => !labels.has(l))
@@ -254,9 +241,7 @@ async function judge(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
 
 function seatsOf(r: CouncilRun, w: Work) {
   return [...r.seats.values()].map((s) => ({ ...s, ms: Math.round(s.ms),
-    core: { hash: r.acked.get(s.id) ?? "", filesRead: [...(r.read.get(s.id)
-      ?? [])], readsPacks: r.members.find((m) => m.id === s.id)
-      ?.readsPacks === true },
+    core: { hash: r.acked.get(s.id) ?? "" },
     cited: [...new Set(w.drafts.filter((d) => d.drafter === s.id)
       .flatMap((d) => d.cites))] }));
 }

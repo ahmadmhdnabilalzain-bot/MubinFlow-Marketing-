@@ -13,13 +13,37 @@ import { planShots } from './lib/social-genfilm-plan.mjs';
 import { fakePorts } from './lib/genfilm-fakes.mjs';
 import { CRAFT_FILES, REVIEW_BAR, accentCap, craftLines, planFaults,
   soundPlan, unknownCites } from './lib/social-genfilm-sound.mjs';
-import { BRIEFS } from './craft-sound-dry-run.mjs';
-import { retrieve } from './lib/pool-retrieve.mjs';
-import { QUESTIONS as Q } from './lib/sound-craft-questions.mjs';
 
 const text = (f) => fs.readFileSync(f, 'utf8');
 const ID = /\b(?:SFX|KIT|MUS|MIX|LUD|PRM)\d+\b/g;
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'sc-'));
+
+const BRIEFS = [
+  { name: 'Cafe in Jumeirah, Dubai: cardamom latte reel, 15 s, no voice',
+    film: { sector: 'cafe', shots: [
+      { scene: 'Slow push-in on a cardamom latte on a marble counter',
+        seconds: 4 },
+      { scene: 'Whip pan to a tray of warm pastries by the window',
+        seconds: 3 },
+      { scene: 'The barista slides the cup across the counter to a guest',
+        seconds: 4 },
+      { scene: 'Reveal of the menu board with the launch price',
+        seconds: 4 }],
+    score: { prompt: 'Soft lo-fi, warm keys and light brushes, 96 BPM, '
+      + 'instrumental only' } } },
+  { name: 'Apartment tour in Dubai Marina: one Arabic line, voice-led',
+    film: { sector: 'property', speaker: { look: 'A man in his forties in '
+      + 'a plain white shirt at a marina window', voice: {
+      language: 'ar' } }, shots: [
+      { scene: 'The agent stands at the window of a marina apartment',
+        seconds: 4, line: 'مرحبا بكم في شقتكم الجديدة في مارينا' },
+      { scene: 'Slow pan across a sunlit living room with a marble floor',
+        seconds: 4 },
+      { scene: 'Final shot: the balcony door opens to the marina and the '
+        + 'offer is revealed', seconds: 4 }],
+    score: { prompt: 'Warm acoustic guitar, soft piano and a light pad, '
+      + '90 BPM' } } },
+];
 
 test('1: the craft files are sized, dated and carry unique line ids',
   () => {
@@ -120,13 +144,3 @@ test('6: a plan that breaks a line is told which line', () => {
   assert.ok(!move.cues.some((c) => c.kind === 'whoosh'), 'SFX1');
 });
 
-test('7: ten paraphrased questions reach the craft files in the top '
-  + 'three', () => {
-  const mine = new Set([...CRAFT_FILES, REVIEW_BAR]);
-  for (const [kind, service, query] of Q) {
-    const got = retrieve({ services: [service], role: 'film-editor',
-      kind, query, limit: 3 });
-    const top = [...new Set(got.map((p) => p.path))].slice(0, 3);
-    assert.ok(top.some((p) => mine.has(p)), `${query}\n  got ${top}`);
-  }
-});

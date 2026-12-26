@@ -1,14 +1,13 @@
 // The live-3D interaction step (the owner, 24 December: "it is purely the
 // agents working with each other"): after the pick and before anything is
-// built, the creative director says what the visitor should feel, what to
-// read is chosen by meaning from the whole pool, three or more ideas are
-// planned and one picked, a second agent scores it to 90 and it is
-// adjusted. Nothing here asks the client. Every call is metered under the
-// order's spend rule, its answer kept, and held by 4ts like any review.
+// built, the creative director says what the visitor should feel, three
+// or more ideas are planned from the ready parts and our modules and one
+// picked, a second agent scores it to 90 and it is adjusted. Nothing
+// here asks the client. Every call is metered under the order's spend
+// rule, its answer kept, and held by 4ts like any review.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { forCall } from './actions.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { RuleBreach } from './model-door.mjs';
 import { conceptOf } from './concept-of.mjs';
@@ -29,8 +28,7 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { withUsage } from './usage.mjs';
 import { planNotes } from './interaction-notes.mjs';
 import * as P from './interaction-plan.mjs';
-import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
-  from './interaction-index.mjs';
+import { entries, indexText } from './interaction-index.mjs';
 
 export const PLAN_DOC = path.join('docs', 'interaction-plan.json');
 const SYSTEM = 'You are a senior of a UAE marketing agency planning a '
@@ -62,10 +60,8 @@ function caller(ctx, deps, record) {
   return async (name, { role, model, actions, task, review,
     system = SYSTEM }) => {
     const kept = path.join(dir, `${name}-${sha(`${model}\n${task}`)}.txt`);
-    const guides = forCall({ declared: actions, review }).record;
     const row = { step: `website-interaction-${name}`, role, model,
-      taskChars: task.length, guideChars: guides.chars,
-      guides: guides.opened.map((g) => g.file), costUsd: 0 };
+      taskChars: task.length, costUsd: 0 };
     record.calls.push(row);
     if (fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
     const meter = (sent) => withUsage({ job: ctx.jobNumber, step: row.step,
@@ -119,30 +115,20 @@ function knownOf(ctx, concept, own) {
       : 'The client has no idea of their own: you make it.'].join('\n\n');
 }
 
-/** Intent, then the choice of what to open: { intent, sel, got, known }. */
-async function choose(ask, ctx, concept, record) {
+/** The intent, and what there is to build with: { intent, known }. */
+async function choose(ask, ctx, concept) {
   const own = ownIdeaOf(ctx.order);
   const known = knownOf(ctx, concept, own);
   const intent = await gated(ask, 'intent', { role: 'creative-director',
     model: ctx.models.review, actions: ['opening-interaction'],
     task: `${P.INTENT_TASK}\n\n${known}` },
   (x) => (x.feel && x.do?.length ? [] : ['say feel and do']));
-  const list = entries();
-  const index = indexText(list);
-  const sel = await gated(ask, 'select', { role: 'creative-director',
-    model: ctx.models.draft, actions: ['opening-interaction'],
-    task: `${P.SELECT_TASK}\n${SELECT_LIMIT_NOTE}\n\n${data('the intent',
-      JSON.stringify(intent))}\n\n${known}\n\n${data('the index', index)}` },
-  (x) => selectionFaults(x, list));
-  const got = opened(sel, list);
-  Object.assign(record, { index: { entries: list.length, chars: index.length },
-    opened: got.rows, passed: sel.passed });
-  return { intent, got, known, own };
+  return { intent, known, own };
 }
 
 const planTask = (c) => `${P.PLAN_TASK}\n\n${data('the intent',
-  JSON.stringify(c.intent))}\n\n${c.known}\n\n${data('what was opened',
-  c.got.text)}`;
+  JSON.stringify(c.intent))}\n\n${c.known}\n\n${data(
+  'the ready parts and our modules', indexText(entries()))}`;
 
 /** The words noticed in a plan, for the reader to judge by meaning. */
 const noted = (plan) => {
@@ -174,8 +160,7 @@ function planTalk(talks, root, { key, same }) {
 /** The quality reviewer's talk with the director: scored until 90, and
  * after three rounds ruled by the manager above both. */
 async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
-  const faults = (p) => P.planFaults(p, { open: c.got.rows.map((r) => r.id),
-    own: c.own });
+  const faults = (p) => P.planFaults(p, { own: c.own });
   const { base, done } = planTalk(record.talks,
     `${ctx.jobNumber}/interaction-score`, which);
   let now = record.plan ??= plan;
@@ -243,11 +228,11 @@ async function steps(ctx, deps, concept, file, record, which) {
   const cfg = deps.loop ?? loopConfig();
   const ask = caller(ctx, deps, record);
   const run = { ...ctx, models: loopModels(cfg) };
-  const c = await choose(ask, run, concept, record);
+  const c = await choose(ask, run, concept);
   const plan = await gated(ask, 'plan', { role: 'creative-director',
     model: run.models.review,
     actions: ['opening-interaction', 'live-3d-scene'], task: planTask(c) },
-  (p) => P.planFaults(p, { open: c.got.rows.map((r) => r.id), own: c.own }));
+  (p) => P.planFaults(p, { own: c.own }));
   if (!mayReview(cfg, ctx, deps)) {
     file({ status: 'review-held', plan });
     return fail('not-connected', 'review held (4ts): the plan is not final');
@@ -257,7 +242,6 @@ async function steps(ctx, deps, concept, file, record, which) {
     { keep, ...which });
   const open = talkProblems(record.talks);
   if (open.length) return fail('failed', open.join('; '));
-  record.used = final.used;
   file({ status: 'final', plan: final });
   return { ok: true, plan: final, record };
 }
@@ -290,7 +274,7 @@ export async function interactionStep(ctx, deps = {}) {
     writeAtomic(at, `${JSON.stringify({ key, ...more, record }, null, 1)}\n`);
   };
   try {
-    // the door opens the sector guide only for a call that names the order
+    // paid media is refused for a website call that names no order
     return await withOrderFile(ctx.file, () => steps(ctx, deps, concept,
       file, record, { key, same }));
   } catch (e) {

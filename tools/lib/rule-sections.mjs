@@ -1,44 +1,49 @@
-// The sections the rule reader is sent (LEDGER 5br): the service's whole
-// `rules` (the review bar gives the quality review its number and is not
-// sent here) and the step's own subcategory (the pool's
-// order steps, of the writing seat's packs when the job names one).
-// Every file goes whole, numbered line by line, so a finding can name
-// its rule's line; a file that is not sent whole is refused.
-import { open, sha16 } from "./knowledge-pool.mjs";
-import { ownedPacks, packOf } from "./pool-retrieve.mjs";
+// The sections the rule reader is sent (LEDGER 5br, 5dt): the owner's
+// rules of each service and the ban lists the door binds to it, whole
+// and numbered, so a finding can name its rule's line. No page of the
+// old pool. A section that is not sent whole is refused.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ruleSection, sha16 } from "./ledger-scope.mjs";
 
-export const RULE_SEGMENTS = ["rules"];
-export const STEP_SEGMENT = "order-steps";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  "..", "..");
+
 export const BATCH_CHARS = 400_000;
 
 export class SectionRefusal extends Error {
   constructor(m) { super(`rule reader refused: ${m}`); }
 }
 
-/** The step's subcategory: the order steps of the writing seat's own
- * packs; all of them when no seat is named or none is its own. */
-function stepFiles(files, role, root) {
-  const own = role ? ownedPacks(root, role) : new Set();
-  const mine = files.filter((f) => f.path.includes(`/${role}/`)
-    || own.has(packOf(f.path)));
-  return mine.length ? mine : files;
+const json = (root, f) => JSON.parse(
+  fs.readFileSync(path.join(root, f), "utf8"));
+const lines = (text) => text.split("\n").length;
+
+/** The files of the door's modules for a service, outside the pool. */
+function banFiles(root, service) {
+  const table = json(root, "org/door-services.json");
+  const ids = table.services[table.aliases[service] ?? service] ?? [];
+  const mods = json(root, "org/model-door.json").modules;
+  return mods.filter((m) => ids.includes(m.id)).flatMap((m) => m.files)
+    .filter((f) => !f.startsWith("skills/")).map((f) => {
+      const text = fs.readFileSync(path.join(root, f), "utf8");
+      return { path: f, sha: sha16(text), text, lines: lines(text) };
+    });
 }
 
-/** [{ id: "<service>/<segment>", sha, files: [{ path, sha, lines,
- * text }] }] for the services, opened from the pool with their text. */
+/** [{ id: "<service>/rules", sha, listed, files: [{ path, sha, lines,
+ * text }] }]: each service's owner rules and its ban lists. */
 export function sectionsOf(services, o = {}) {
-  const root = o.root;
-  return [].concat(services).flatMap((s) => [...RULE_SEGMENTS,
-    STEP_SEGMENT].map((seg) => {
-    const g = open(s, seg, { ...(root ? { root } : {}), text: "all" });
-    let files = g.files;
-    if (seg === STEP_SEGMENT) files = stepFiles(files, o.role, root
-      ?? process.cwd());
-    return { id: g.segment, sha: sha16(files.map((f) => f.sha).join("")),
-      listed: files.map((f) => f.path),
-      files: files.map((f) => ({ path: f.path, sha: f.sha, text: f.text,
-        lines: String(f.text ?? "").split("\n").length })) };
-  }));
+  const root = o.root ?? ROOT;
+  return [].concat(services).map((s) => {
+    const r = ruleSection(root, s);
+    if (!r) throw new SectionRefusal(`no owner rules for ${s}`);
+    const files = [{ path: r.path, sha: r.sha, text: r.text,
+      lines: lines(r.text) }, ...banFiles(root, s)];
+    return { id: r.id, files, listed: files.map((f) => f.path),
+      sha: sha16(files.map((f) => f.sha).join("")) };
+  });
 }
 
 /** One file as it is sent: its path, then every line numbered. */

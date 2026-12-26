@@ -9,7 +9,7 @@ import { ROOT } from './capture.mjs';
 import { cssFaults } from './css.mjs';
 import { directionsOf } from './directions.mjs';
 import { pieceLines } from './library.mjs';
-import { dirOf, fileRecord, guideFaults, lastOf, load, sha } from './order.mjs';
+import { dirOf, fileRecord, lastOf, load, sha } from './order.mjs';
 import { readOf } from './read.mjs';
 import { ROUNDS } from './review.mjs';
 import { askSeat, forget, MAKER, unfence } from './seat.mjs';
@@ -127,8 +127,6 @@ export async function makePart(ctx, part, told = []) {
 }
 
 function filed(ctx, artifact, parts) {
-  const bare = guideFaults(ctx.file, load(ctx.file), artifact);
-  if (bare.length) throw new Error(bare.join('; '));
   fileRecord(ctx.file, { artifact, role: MAKER, kind: 'make',
     files: parts.map((p) => path.relative(dirOf(ctx.file),
       partFile(ctx.file, p))),

@@ -6,6 +6,7 @@
  ],
  "sites": {
   "tools/lib/website-motion-maker.mjs": ["motion-script"],
+  "packages/runner/src/metered-seat.ts": ["web-copy", "judge:web-copy"],
   "tools/lib/people-door.mjs": ["picture-person", "picture-edit"],
   "tools/lib/people-read.mjs": ["picture-person", "picture-edit"],
   "tools/claude-seat.mjs": ["arabic-wording"],
@@ -102,8 +103,7 @@
    "article-answer"
   ],
    "packages/pilot/src/host.ts": ["judge:film-shot"],
-  "packages/task-visitor/src/cli.ts": ["judge:page-layout"],
-  "packages/runner/src/floor-seats.ts": ["web-copy", "judge:web-copy"]
+  "packages/task-visitor/src/cli.ts": ["judge:page-layout"]
  },
  "byArtifact": {
   "document steps: the artifact names the actions": [
@@ -134,9 +134,6 @@
   ],
   "a dry run with stand-in seats: it makes nothing for an order": [
    "tools/lib/motion-model-kit.mjs"
-  ],
-  "it checks a guide, and makes nothing for an order": [
-    "tools/lib/guide-audit.mjs"
   ],
   "a read or a sort of the client's own files: it makes nothing": [
    "packages/intake-reader/src/sdk-see.ts",

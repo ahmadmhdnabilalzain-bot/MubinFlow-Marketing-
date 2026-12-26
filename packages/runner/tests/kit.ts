@@ -7,7 +7,7 @@ import {
 } from "@payroll/marketing/marketing";
 import "../../../tools/lib/gen-loop-open-testkit.mjs";
 import { createRunner } from "../src";
-import { serviceIds } from "../src/pack-scope";
+import { serviceIds } from "../src/services";
 import type {
   ModelSession, RunEvent, SessionEnd, SessionRequest,
 } from "../src/types";

@@ -41,7 +41,7 @@ test('the colleague is asked as itself, the seat confirms, cost is whole',
     assert.equal(Math.round(r.costUsd * 100), 3);
     const [, dev] = w.seen;
     assert.match(dev.system, /You are the .*\(web-developer\)/);
-    assert.match(dev.system, /## Your knowledge packs/);
+    assert.match(dev.system, /## Your role/);
     const lines = w.usage().filter((l) => l.outcome === 'ok');
     assert.deepEqual(lines.map((l) => [l.role, l.step]), [
       ['copywriter', 'web-copy'], ['web-developer', 'web-copy-talk'],

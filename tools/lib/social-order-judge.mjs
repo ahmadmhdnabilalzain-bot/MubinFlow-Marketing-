@@ -14,9 +14,9 @@ import { languagesOf, strayArabic } from './social-languages.mjs';
 import { layoutReasons, leftToDesigner } from './social-layout-seam.mjs';
 import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
-import { inRuleStep } from './rule-binding.mjs';
-import { isFilm } from './social-film.mjs';
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
+import { readAnswer } from './gen-loop-answer.mjs';
+import { LoopRefusal } from './gen-loop-config.mjs';
 import { bossTalk, nextTalkId } from './talk-seat.mjs';
 import { askUntil, onNewWork } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
@@ -211,8 +211,6 @@ export function judgingDoors(k) {
       throw new Error(talkProblems([done]).join('; '));
     }
   };
-  // the designer and the readers of a post read one rule prefix (4vc)
-  const designed = (c, o, w0, ...rest) => inRuleStep(
-    isFilm(w0) ? 'film' : 'social-design', () => design(c, o, w0, ...rest));
-  return { look, coldLook, reading, buyerLook, seenBy, designed };
+  return { look, coldLook, reading, buyerLook, seenBy,
+    designed: design };
 }

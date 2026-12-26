@@ -30,7 +30,7 @@ const flowStub = (log, refuse = false) => ({ main: async (argv) => {
 
 test('every later step is bound, in the flow\'s order', () => {
   const order = SEQUENCE.filter((s) => BOUND.includes(s));
-  assert.deepEqual(order, ['floor-guidelines', 'website-concept-pictures',
+  assert.deepEqual(order, ['website-concept-pictures',
     'website-visuals', 'website-design', 'website-motion',
     'website-build']);
 });
@@ -169,10 +169,4 @@ test('4tn: the maker hands the guideline files to its seat and the plan '
   assert.deepEqual(tasks[0].files, lifted.requiredGuidelines);
   assert.match(tasks[0].text, /\[DATA guideline docs\/standards\/ui-bans/);
   assert.ok(tasks[0].text.length > 5000);
-});
-
-test('the floor guidelines are not a visual step: no pause', () => {
-  assert.equal(VISUAL_KIND['floor-guidelines'], undefined);
-  assert.equal(allow({ spend: { cap: 5 } }, 'floor-guidelines',
-    { premake: paused }).ok, true);
 });
