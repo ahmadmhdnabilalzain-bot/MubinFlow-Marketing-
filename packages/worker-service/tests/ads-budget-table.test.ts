@@ -169,9 +169,23 @@ describe("a raise is measured from the lowest figure since the stop", () => {
     expect(await t.open()).toEqual([]);
     t.budget(0.6);
     await pass(41);
-    expect(await t.open()).toHaveLength(1);
-    t.budget(low);
+    const month = who === "closed";
+    const sum = (share: number) => `AED ${
+      Math.round((month ? 12001 : 400) * share)}`;
+    const said = async () => {
+      const open = await t.open();
+      expect(open).toHaveLength(1);
+      return open[0]!.figures;
+    };
+    const raised = (to: number) => `the client raised the budget from ${
+      sum(low)} to ${sum(to)} a ${month ? "month" : "day"}`;
+    expect(await said()).toContain(raised(0.6));
+    t.budget(0.8);
     await pass(42);
+    expect(await said()).toContain(raised(0.8));
+    expect((await t.rows()).filter((a) => !a.closedAt)).toHaveLength(1);
+    t.budget(low);
+    await pass(43);
     expect(await t.open()).toEqual([]);
   });
 });

@@ -12,8 +12,8 @@ import {
   addDays, COLL, gulfDate, makePlan, type AdsRun, type AdsState,
 } from "./ads-core";
 import {
-  budgetSays, closedSays, endedSays, plannedEnd, stoppedSays, unpausedSays,
-  waitsSays,
+  budgetSays, closedSays, endedSays, plannedEnd, raiseSays, stoppedSays,
+  unpausedSays, waitsSays,
 } from "./ads-budget-say";
 import type {
   AdsPlan, AdsPlatform, AdsPlatformPlan, AdsPorts,
@@ -137,7 +137,8 @@ async function stoppedRow(r: AdsRun, c: Switch, subject: string,
   aed: number, end: string) {
   const x = c.platform, held = stoppedAt(c);
   const done = held ? await confirmed(r.p, c) : await seenEnded(r.p, c);
-  const raised = aed > (r.s.atStop?.[x] ?? aed)
+  const from = r.s.atStop?.[x] ?? aed;
+  const raised = aed > from
     && !await runsAnew(r, x, held ?? end);
   if (done && !raised) {
     await endRow(r.e, r.client, subject,
@@ -146,8 +147,8 @@ async function stoppedRow(r: AdsRun, c: Switch, subject: string,
   }
   const unsure = !held || c.holds.days ? endedSays(r, x, end)
     : unpausedSays(r, x);
-  const figures = done ? stoppedSays(r, x, aed, held ?? end)
-    : unsure + (raised ? `; the budget is now AED ${aed} a day` : "");
+  const figures = done ? stoppedSays(r, x, from, aed, held ?? end)
+    : unsure + (raised ? `; ${raiseSays(from, aed, "day")}` : "");
   await tellRow(r.e, r.client, subject, r.at, { figures, agreedAed: aed,
     repeats: true, dueBy: done ? undefined : held, noRun: "stopped" });
   return !done;
@@ -233,5 +234,5 @@ export async function raisedAfterClose(e: JobEnv, p: AdsPorts, client: string,
     return endRow(e, client, subject, "no raise is left to see to", at);
   }
   await tellRow(e, client, subject, at, { agreedAed: 0, repeats: false,
-    noRun: "stopped", figures: closedSays(order, monthly) });
+    noRun: "stopped", figures: closedSays(order, closed.lowest, monthly) });
 }

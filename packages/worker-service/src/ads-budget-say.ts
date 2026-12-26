@@ -53,12 +53,16 @@ function unread(r: AdsRun, x: AdsPlatform, days: RunState["days"],
 const since = (r: AdsRun, x: AdsPlatform) =>
   r.s.agreed?.[x]?.at.slice(0, 16).replace("T", " ");
 
-/** The campaign the manager stopped, when the client's figure changes. */
-export const stoppedSays = (r: AdsRun, x: AdsPlatform, want: number,
-  held: string) => `the client's budget is now AED ${want} a day, after `
-  + `the campaign was stopped on ${gulfDate(held)}; it does not run; to `
-  + `run it again, open a new ads order for the client: it asks them for `
-  + `the money (order ${r.order}, ${x}; asked since ${since(r, x)})`;
+/** The client's raise since a stop, from the figure before it. */
+export const raiseSays = (from: number, to: number, per: "day" | "month") =>
+  `the client raised the budget from AED ${from} to AED ${to} a ${per}`;
+
+/** A campaign that was stopped, when the client raises the budget. */
+export const stoppedSays = (r: AdsRun, x: AdsPlatform, from: number,
+  want: number, held: string) => `${raiseSays(from, want, "day")} after the `
+  + `campaign was stopped on ${gulfDate(held)}; it does not run; to run it `
+  + `again, open a new ads order for the client: it asks them for the money `
+  + `(order ${r.order}, ${x})`;
 
 /** A stop asked that the platform does not confirm. */
 export const unpausedSays = (r: AdsRun, x: AdsPlatform) =>
@@ -79,9 +83,9 @@ export const waitsSays = (r: AdsRun, x: AdsPlatform, want: number) =>
   + `asked since ${since(r, x)})`;
 
 /** A raise on an order that has closed. */
-export const closedSays = (order: string, monthly: number) =>
-  `the order is closed; the client's budget is now AED ${monthly} a month: `
-  + `a raise needs a new ads order (order ${order})`;
+export const closedSays = (order: string, from: number, monthly: number) =>
+  `the order is closed; ${raiseSays(from, monthly, "month")} after the `
+  + `campaign stopped: a raise needs a new ads order (order ${order})`;
 
 /** A campaign past its end and not known to have stopped. */
 export const endedSays = (r: AdsRun, x: AdsPlatform, end: string) =>
