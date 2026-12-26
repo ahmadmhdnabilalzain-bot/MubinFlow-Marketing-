@@ -1,5 +1,5 @@
-// One row a held matter: told when an open row stands, reopened when the
-// matter stands again, closed by itself when it is over.
+// One row a held matter: told when an open row stands, reopened when a
+// closed one stands again or an answered one changes, closed when over.
 import { describe, expect, it } from "vitest";
 import { marketingAlarmsToEscalate } from "@payroll/engine/marketing";
 import {
@@ -28,21 +28,54 @@ describe("a held matter's row", () => {
     expect([row!.figures, row!.raisedAt]).toEqual(["second", AT]);
     expect(row!.history?.map((h) => h.figures)).toEqual(["first"]);
   });
-  it.each(["closed", "answered"])("reopens a %s one", async (how) => {
+  it("reopens a closed one", async () => {
     const w = world();
     await w.raise("first");
     const got = await w.s.get(C, "alarm", "talk-held/m1");
     if (!got.ok) throw new Error(got.message);
-    await w.s.replace(C, "alarm", { ...got.record,
-      ...(how === "closed" ? { closedAt: AT } : { answer: {
-        by: "account-manager", at: AT, kind: "action", words: "Seen." } }) },
-    got.version);
+    await w.s.replace(C, "alarm", { ...got.record, closedAt: AT },
+      got.version);
     expect(await w.raise("first", LATER)).toBe(true);
     const [row] = await w.rows();
     // the same matter: its first day and its deadline stand
-    expect([row!.closedAt, row!.answer, row!.raisedAt, row!.answerBy])
-      .toEqual([undefined, undefined, AT, got.record.answerBy]);
+    expect([row!.closedAt, row!.raisedAt, row!.answerBy])
+      .toEqual([undefined, AT, got.record.answerBy]);
     expect(row!.history).toHaveLength(1);
+  });
+  const answered = async (waitsOn?: "act-owed", words = "Seen.") => {
+    const w = world();
+    const raise = (why: string, at = AT) => marketingHeldAlarm(w.s, C,
+      "m1", "the matter", why, at, undefined, "account-manager", waitsOn);
+    await raise("first");
+    const got = await w.s.get(C, "alarm", "talk-held/m1");
+    if (!got.ok) throw new Error(got.message);
+    await w.s.replace(C, "alarm", { ...got.record, answer: {
+      by: "account-manager", at: AT, kind: "action", words } },
+    got.version);
+    const days = async (why: string) => {
+      for (let d = 21; d < 25; d += 1) {
+        expect(await raise(why, `2026-12-${d}T09:00:00.000Z`)).toBe(true);
+      }
+      return (await w.rows())[0]!;
+    };
+    return { days };
+  };
+  it("leaves a told-once row as the person left it", async () => {
+    const w = await answered();
+    for (const why of ["first", "second"]) {
+      expect((await w.days(why)).answer?.words).toBe("Seen.");
+    }
+  });
+  it("opens an answered one only when its matter changes", async () => {
+    const w = await answered("act-owed");
+    expect((await w.days("first")).answer?.words).toBe("Seen.");
+    const row = await w.days("second");
+    expect([row.answer, row.raisedAt]).toEqual([undefined, AT]);
+    expect(row.history).toHaveLength(1);
+  });
+  it("opens one answered only until something", async () => {
+    const w = await answered("act-owed", "Held until Monday.");
+    expect((await w.days("first")).answer).toBeUndefined();
   });
   it("goes up again after it was sent up, closed and reopened",
     async () => {

@@ -33,13 +33,19 @@ type WaitsOn = MarketingAlarm["waitsOn"];
 const talkOver = (t: MarketingTalk) =>
   t.state === "confirmed" && !marketingTalkDue(t);
 
-/** What ends each reason a row waits on: the one table the sweep asks. A
- * thing not sent, not there or not begun has no line here: its talk may
- * end long before it, so only the code that sees it done closes it. */
-const ENDS: Record<NonNullable<WaitsOn>,
-  (t: MarketingTalk) => boolean> = {
-  "talk-open": talkOver,
-  "act-owed": talkOver,
+/** Each reason a row waits on: when the sweep ends it, and whether one a
+ * person answered opens again. A reason with no line here (a thing not
+ * sent, not there, not begun, or told once) is closed only by the code
+ * that sees it done, and stays as the person left it. */
+type Rule = { over: (t: MarketingTalk) => boolean;
+  again: (was: MarketingAlarm, now: MarketingAlarm) => boolean };
+const ENDS: Record<NonNullable<WaitsOn>, Rule> = {
+  // the answer releases the talk and a later hold has its own name: a
+  // shelf may tell of this one before it has read that answer
+  "talk-open": { over: talkOver, again: () => false },
+  "act-owed": { over: talkOver, again: (was, now) =>
+    was.figures !== now.figures
+    || /\buntil\b/i.test(was.answer!.words) },
 };
 
 /** `was` brought up to what `now` says. The same matter keeps its first
@@ -66,9 +72,8 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
 }
 
 /** A held matter's one row. True when a row of that subject stands: an
- * open one is brought up to now, and a closed or answered one whose
- * matter stands again is reopened, in one write. An answered hold's row
- * (`talk …`) stays as answered. */
+ * open one is brought up to now, a closed one whose matter stands again
+ * is reopened, and an answered one only as its reason says. */
 export async function marketingHeldAlarm(store: MarketingStore,
   client: string, subject: string, what: string, figures: string,
   at: string, shelf?: Shelf,
@@ -89,11 +94,8 @@ export async function marketingHeldAlarm(store: MarketingStore,
     if (!got.ok) return false;
     const was = got.record;
     const open = was.closedAt === undefined && was.answer === undefined;
-    // a hold's answer releases it, and the next hold has a name of its
-    // own: a shelf may tell of the hold before it has read that answer
-    if (was.answer !== undefined && subject.startsWith("talk ")) {
-      return true;
-    }
+    if (was.answer !== undefined
+      && !(waitsOn && ENDS[waitsOn].again(was, alarm))) return true;
     if (open && was.figures === alarm.figures && was.waitsOn === waitsOn) {
       return true;
     }
@@ -228,7 +230,7 @@ export async function marketingTalkRowsOver(store: MarketingStoreOps,
       row.subject.split(" #")[0] === `talk ${c.id}`
       || row.subject === marketingTalkActSubject(c)
       || row.subject === `act ${c.consultTask}`);
-    if (!t || !ENDS[row.waitsOn!](t)) continue;
+    if (!t || !ENDS[row.waitsOn!].over(t)) continue;
     if (!await marketingHeldOver(store, client, row.subject,
       `talk ${t.id} is confirmed`, at)) {
       throw new Error(`talk-held/${row.subject} could not be closed`);
