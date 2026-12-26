@@ -983,9 +983,14 @@ send it to the lead; never pick.
 - SEO and GEO work beats the filed rivals (4nj). A website's rivals are the
   biggest companies worldwide in the client's kind of service (4yj); they show
   the general outlook only, and our work is held higher (4yk).
-- MubinFlow - Marketing is the only product a visitor uses on our own site
-  (4sw); its support-form entries are also emailed to the owner's management
-  address (4rt).
+- A client's complaint about our service goes to the support form, whose entries
+  are emailed to the owner's management address (4rt).
+- A film's app screens are the client's own capture, never rebuilt.
+- Never imitate a person's voice or a named style.
+- No leader is named in anything a client sees.
+- Arabic is composed as Arabic, never mirrored from the English.
+- A library mark is never delivered twice.
+- Particles form only the brand's word or mark.
 - Our own brand is all-in-one for every company size in the UAE; the brand site
   shows no prices (4yb). Each sector gets one complete system built from its
   real needs, never modules: one system in place of several, less paperwork and

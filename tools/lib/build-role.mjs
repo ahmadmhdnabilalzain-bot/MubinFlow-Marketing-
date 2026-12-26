@@ -1,4 +1,5 @@
 // The "Your role" section of an agent file, written from the org data.
+import { SEAT_LINES } from './seat-lines.mjs';
 import { fromPacks } from './held-packs.mjs';
 import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
@@ -292,9 +293,7 @@ const WORK_RULES = [
   'SEO and GEO work beats the filed rivals (4nj). A website\'s rivals are the'
     + ' biggest companies worldwide in the client\'s kind of service (4yj);'
     + ' they show the general outlook only, and our work is held higher (4yk).',
-  'MubinFlow - Marketing is the only product a visitor uses on our own site'
-    + ' (4sw); its support-form entries are also emailed to the owner\'s'
-    + ' management address (4rt).',
+  ...SEAT_LINES,
   'Our own brand is all-in-one for every company size in the UAE; the brand'
     + ' site shows no prices (4yb). Each sector gets one complete system built'
     + ' from its real needs, never modules: one system in place of several,'

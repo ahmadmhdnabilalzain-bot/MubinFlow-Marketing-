@@ -5,7 +5,9 @@
   "service holds that service's row and its own. An id leaves only with",
   "the ledger entry that replaced it, named under `left`."
  ],
- "left": {},
+ "left": {
+  "4sw": "lead 2026-12-26: our own site; it enters by the own order's brief"
+ },
  "common": [
   "4mn", "4ne", "4no", "4nr", "4nt", "4nu", "4og", "4oh", "4oi", "4ox",
   "4pa", "4pb", "4pc", "4pg", "4ph", "4pi", "4pj", "4pu", "4px", "4qb",

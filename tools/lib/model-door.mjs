@@ -9,6 +9,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
 import { cardsFor } from "./ledger-scope.mjs";
+import { SEAT_LINES } from "./seat-lines.mjs";
+import { gateLines } from "./web-gate-rules.mjs";
 import { isTalk, talkPrefix } from "./talk-core.mjs";
 import { cacheMark, cacheMarkProblems, stableOf, systemWith }
   from "./prompt-cache.mjs";
@@ -169,6 +171,16 @@ function moduleText(root, m, agent) {
     text: m.inline === "whole" ? files.join("\n\n") : "" };
 }
 
+// every website call is told every gate its page must pass; by service,
+// never by agent, so the prefix stays one cacheable part
+function seatBlock(services) {
+  const gates = services.includes("website");
+  return ["### Lines that bind every seat",
+    ...SEAT_LINES.map((t) => `- ${t}`), "",
+    ...(gates ? ["### What the build checks on a website page",
+      ...gateLines(), ""] : [])];
+}
+
 /** Assembles what a call of `role` carries, or throws DoorRefusal. */
 export function assemble(role, root = REPO, opts = {}) {
   const reg = registry(root);
@@ -192,7 +204,8 @@ export function assemble(role, root = REPO, opts = {}) {
   const prefix = talk ? talkPrefix(root)
     : ["## Rules that bind you on every call", "",
       `### Owner rules for ${services.join(" and ")} client work`, cards,
-      "", ...mods.filter((x) => x.text)
+      "", ...seatBlock(services),
+      ...mods.filter((x) => x.text)
         .flatMap((x) => [`### ${x.m.id}`, x.text, ""])].join("\n");
   // the order's brief comes after the role's own words, so the stable
   // part stays one cacheable prefix (4sk, W-CACHE)
