@@ -35,7 +35,8 @@ async function rig(orders: ComboRecord["orders"] = { logo: "o-l",
   let t = 0, n = 0;
   const seen: string[] = [];
   const chat = marketingComboChat({ records, tries: 2,
-    ports: { store: marketingMemoryStore(), clock: { now: async () => ({ ok: true as const,
+    ports: { store: marketingMemoryStore(),
+      clock: { now: async () => ({ ok: true as const,
       instant: new Date(Date.UTC(2026, 11, 20, 9, 0, t++)).toISOString() }) }
     } as never,
     agent: async (i) => { seen.push(i.notice ?? "");

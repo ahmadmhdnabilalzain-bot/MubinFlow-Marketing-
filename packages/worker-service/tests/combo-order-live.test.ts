@@ -178,7 +178,8 @@ describe("live run: one bakery orders its logo and its website", () => {
     const go = (turns: ComboAgentTurn[]) => {
       let n = 0, t = 0;
       return marketingComboChat({ records: rec as never, tries: 1,
-        ports: { store: marketingMemoryStore(), clock: { now: async () => ({ ok: true as const,
+        ports: { store: marketingMemoryStore(),
+      clock: { now: async () => ({ ok: true as const,
           instant: new Date(Date.parse(w.h.time.iso()) + 1000 * t++)
             .toISOString() }) } } as never,
         agent: async () => turns[Math.min(n++, turns.length - 1)]! });

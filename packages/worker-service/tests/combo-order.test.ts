@@ -37,7 +37,8 @@ function chatOf(r: ReturnType<typeof memoryRecords>,
   script: ComboAgentTurn[]) {
   let n = 0, t = 0;
   const chat = marketingComboChat({ records: r, tries: 1,
-    ports: { store: marketingMemoryStore(), clock: { now: async () => ({ ok: true as const,
+    ports: { store: marketingMemoryStore(),
+      clock: { now: async () => ({ ok: true as const,
       instant: new Date(Date.UTC(2026, 11, 20, 9, 1, t++)).toISOString() })
     } } as never,
     agent: async () => script[Math.min(n++, script.length - 1)]! });
