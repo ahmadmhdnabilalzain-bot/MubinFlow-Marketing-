@@ -20,7 +20,7 @@ export async function ruling(r, t, spec, at) {
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
   if (rulerAsks(t) >= limit) {
-    throw new Error(`${stop}; the talk is kept and the clock asks again`);
+    throw new Error(`${stop}; the talk is kept for the clock or a person`);
   }
   // a call that only opens a talk has no one to ask
   if (!spec.rule) return LATER;
