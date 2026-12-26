@@ -189,3 +189,29 @@ clocked('loop review: a check of the ruled draft that throws waits for the '
   assert.ok(at.includes(360), 'asked again on the clock');
   assert.equal(w.rows().length, 1);
 });
+
+for (const who of ['confirm', 'ack', 'have']) {
+  clocked(`a call that throws (${who}): one ask a time on the clock`,
+    async (t) => {
+      const most = { now: 0, seen: 0 };
+      const broke = () => { most.now += 1; return boom(); };
+      const over = { confirm: () => said(who !== 'have'),
+        [who]: broke };
+      if (who === 'have') over.confirm = () => said(false);
+      if (who === 'ack') over.adjust = () => outcome('draft v1');
+      if (who === 'have') over.review = (c) => faults(bent, c);
+      const w = world(over, { kind: who === 'have' ? 'text' : 'picture' });
+      const at = [];
+      for (let m = 0; m <= 30 * 60; m += 10) {
+        mock.timers.setTime(START + m * MIN);
+        most.now = 0;
+        await w.run();
+        if (most.now) at.push(m);
+        most.seen = Math.max(most.seen, most.now);
+      }
+      t.diagnostic(`${who} throws: asked at ${at.join(',')}; most in one `
+        + `run ${most.seen}`);
+      assert.equal(most.seen, 1);
+      assert.deepEqual(at, [0, 10, 60, 360, 720, 1080, 1440, 1800]);
+    });
+}

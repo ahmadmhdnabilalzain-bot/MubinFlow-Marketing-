@@ -2,7 +2,7 @@
 // is filed on the talk and the seat is asked again by the clock. A mend
 // that does not come through is tried twice over all runs, then held until
 // a release. A refusal of ours (the spend gate, a wrong model) is loud.
-import { askUntil } from './talk-ask.mjs';
+import { askUntil, BROKE } from './talk-ask.mjs';
 import { sinceRelease } from './talk-manager.mjs';
 import { silentHeld } from './talk-ruling.mjs';
 import { readSaid, saidWords } from './strict-answer.mjs';
@@ -12,13 +12,13 @@ import { UsageRefusal } from './usage.mjs';
 /** True where the fault is our own: it is never taken for silence. */
 export const ours = (e) => e instanceof UsageRefusal || e?.ours === true;
 
-/** `ask()`, or no words where the call broke. */
+/** `ask()`, or BROKE where the call broke. */
 export const quiet = async (ask) => {
   try {
     return await ask();
   } catch (e) {
     if (ours(e)) throw e;
-    return '';
+    return BROKE;
   }
 };
 
@@ -50,7 +50,7 @@ export const makerWords = (reply) => {
   return got.kind === 'passed' ? got.words : undefined;
 };
 
-const BROKE = "The maker's mend did not come through";
+const MEND_NOTE = "The maker's mend did not come through";
 
 /** `mend()` for `who`, or LATER. The second mend that fails, over all
  * runs, holds the talk until a person releases it: nothing more is paid.
@@ -62,8 +62,8 @@ export async function mendOrHold(t, who, mend, save, mine = () => true) {
   } catch (e) {
     if (ours(e) || !mine(e)) throw e;
     const again = sinceRelease(t).some((x) => x.by === who
-      && x.text.startsWith(BROKE));
-    t.turns.push({ by: who, kind: 'event', text: `${BROKE}: ${e.message}`,
+      && x.text.startsWith(MEND_NOTE));
+    t.turns.push({ by: who, kind: 'event', text: `${MEND_NOTE}: ${e.message}`,
       at: new Date().toISOString(),
       ...(again ? { refusal: true, stays: true } : {}) });
     await save?.();
