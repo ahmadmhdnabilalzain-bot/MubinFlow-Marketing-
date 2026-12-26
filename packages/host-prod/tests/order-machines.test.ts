@@ -321,6 +321,8 @@ describe("a signed paid event reaches each order machine", () => {
       const file = await pgRecords(h.db, h.time.iso).get<{
         intake?: unknown }>("logo-order-file", `${CLIENT}/${OID}`);
       expect(file?.intake).toEqual({ name: "Demo Bakery",
+        // 5dq: the client's own answers travel with it, whole
+        clientAnswers: expect.stringContaining("warm, friendly"),
         sector: "food-drink", feelings: "warm, friendly",
         uses: "Shop sign, boxes", direction: "refined-wordmark",
         // 4zq: the client's one profile travels with the intake

@@ -18,3 +18,9 @@ message 2: Reach me, Sara, on 050 000 2222, please keep that one private.
 3. page with the shop line: published
 
 3. page with the private number: not published: it holds a phone number the client did not call public
+
+Second run: real publishSite and publicOf, made-up client.
+public details, confirmed: published; files out: 2
+private address: not published: it holds a postal address the client did not call public; files out: 0
+no confirmed chat: not published: it holds a phone number the client did not call public; files out: 0
+no confirmed chat, no contact: published; files out: 2
