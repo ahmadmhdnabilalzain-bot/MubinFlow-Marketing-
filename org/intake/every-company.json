@@ -8,7 +8,6 @@
    "questions": [
     {
      "id": "contact", "field": "contact", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
@@ -20,7 +19,6 @@
     },
     {
      "id": "tradeName", "field": "tradeName", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What is the business called, as your customers know it?",
       "Write it in each language you use."
@@ -36,10 +34,9 @@
     },
     {
      "id": "offer", "field": "offer", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "In one plain sentence, what do you sell and who is your",
-      "ideal buyer?"
+      "Tell me fully what you sell: each thing you offer, who it is",
+      "for, what it costs or the range, and what sets you apart."
      ],
      "what": "What the business does, in the client's words",
      "usedBy": ["all/client-brief", "all/marketing-strategy"],
@@ -49,7 +46,6 @@
     },
     {
      "id": "services", "field": "services", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "List every product or service you sell. Which should",
       "come first, and which must we never show?"
@@ -70,7 +66,6 @@
     },
     {
      "id": "since", "field": "since", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["In which year did the business start?"],
      "what": "Since when the business works",
      "usedBy": ["all/client-brief", "all/website-build"],
@@ -79,7 +74,6 @@
     },
     {
      "id": "size", "field": "size", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["How many people work in the business?"],
      "what": "The size of the business",
      "usedBy": ["all/client-brief", "all/marketing-strategy"],
@@ -88,7 +82,6 @@
     },
     {
      "id": "branches", "field": "branches", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which branches do you have, and which areas and emirates",
       "do you serve?"
@@ -101,10 +94,9 @@
     },
     {
      "id": "buyer", "field": "buyer", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Who buys from you, exactly: what kind of person or",
-      "company, and who decides? A few words or a voice note is", "enough."
+      "Who buys from you, exactly: what kind of person or company,",
+      "and who decides? Tell me all you can; a voice note is fine."
      ],
      "what": "Who buys and who decides",
      "usedBy": [
@@ -116,7 +108,6 @@
     },
     {
      "id": "worries", "field": "worries", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What do buyers worry about, and what do they ask you", "first?"],
      "what": "What buyers worry about and ask first",
      "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
@@ -126,7 +117,6 @@
     },
     {
      "id": "today", "field": "today", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ],
@@ -137,7 +127,6 @@
     },
     {
      "id": "annoys", "field": "annoys", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What annoys them about doing it that way?"],
      "what": "What annoys buyers about that way",
      "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
@@ -146,7 +135,6 @@
     },
     {
      "id": "whyUs", "field": "whyUs", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["Why do your best customers choose you over the others?"],
      "what": "Why customers choose this business",
      "usedBy": ["all/marketing-strategy", "all/copy-deliverable"],
@@ -156,7 +144,6 @@
     },
     {
      "id": "rivals", "field": "rivals", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["Who are your two or three closest rivals? Name them."],
      "what": "The two or three rivals by name",
      "usedBy": [
@@ -168,7 +155,6 @@
     },
     {
      "id": "proof", "field": "proof", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
@@ -185,7 +171,6 @@
     },
     {
      "id": "proofRights", "field": "proofRights", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "May we use each of those reviews, names and numbers in",
       "public? Say which ones we may not."
@@ -199,7 +184,6 @@
     },
     {
      "id": "goal", "field": "goal", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What should your social media do for the business first:",
       "enquiries, bookings, sales, awareness or trust?"
@@ -213,7 +197,6 @@
     },
     {
      "id": "measure", "field": "measure", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["How will you judge that it worked?"],
      "what": "How the client will judge the result",
      "usedBy": ["all/measurement-plan", "all/client-report"], "readFrom": [],
@@ -222,7 +205,6 @@
     },
     {
      "id": "notReady", "field": "notReady", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -236,7 +218,6 @@
     },
     {
      "id": "tried", "field": "tried", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What have you tried before for this, and what went", "wrong?"],
      "what": "What was tried before and what went wrong",
      "usedBy": ["all/client-brief", "all/marketing-strategy"],
@@ -246,7 +227,6 @@
     },
     {
      "id": "ownerGoAhead", "field": "ownerGoAhead", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Are you the owner? If you are an agency or acting on",
       "behalf of the owner: who is the owner, their written",
@@ -261,18 +241,20 @@
     },
     {
      "id": "rebrand", "field": "rebrand", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Are you renaming, rebranding or moving? If so, the old",
       "name, the new name and the date it goes live; if not,", "say none."
      ],
      "what": "A rename or move and its date", "usedBy": ["all/project-plan"],
      "readFrom": [], "inHand": "The names and date, or none", "answer": "fact",
-     "ownYes": true
+     "ownYes": true,
+     "touches": [
+      "domain", "logoFiles", "nameSpelling", "names", "publicEmail",
+      "stampYes", "tradeName"
+     ]
     },
     {
      "id": "storyStart", "field": "storyStart", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "How did the idea come to you, and why did you open this",
       "business? Tell it as you would to a friend: what you",
@@ -289,7 +271,6 @@
     },
     {
      "id": "steps", "field": "steps", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Walk me through what you do, step by step, from a",
       "customer's first call or visit to the finished job: who",
@@ -306,7 +287,6 @@
     },
     {
      "id": "serviceStories", "field": "serviceStories", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Now each service or product on its own: what it is, who",
       "it is for, what is included, how long it takes, and from",
@@ -325,7 +305,6 @@
     },
     {
      "id": "onlyPlanned", "field": "onlyPlanned", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What is true today and what is only planned: services,",
       "staff, places, numbers, reviews? We never show as fact",
@@ -342,13 +321,64 @@
     },
     {
      "id": "yearAhead", "field": "yearAhead", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["Where do you want the business to be a year from now?"],
      "what": "The year ahead",
      "usedBy": ["all/marketing-strategy", "all/roadmap-90d"], "readFrom": [],
      "inHand": "Their aim for the year", "answer": "fact", "ownYes": true,
      "skipIf": {"line": "site", "address": true},
      "notNeeded": "their site shows it", "minWords": 8
+    },
+    {
+     "id": "partner", "field": "partner", "required": true,
+     "en": [
+      "Is there a partner, a family member or anyone else who",
+      "must agree before we go ahead or publish? Name them and",
+      "how to reach them, or say there is none."
+     ],
+     "what": "Who else must agree", "usedBy": ["all/review-decision"],
+     "readFrom": [], "inHand": "Their name and contact, or none",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "openingDate", "field": "openingDate", "required": true,
+     "en": [
+      "If you have not opened yet, what is your opening date?",
+      "If you are already open, say so."
+     ],
+     "what": "The opening date", "usedBy": ["all/project-plan"],
+     "readFrom": [], "inHand": "A date, or that they are open",
+     "answer": "fact", "ownYes": true
+    },
+    {
+     "id": "payHow", "field": "payHow", "required": true,
+     "en": [
+      "How do your customers pay you today: cash, card, bank",
+      "transfer, a payment link or on delivery?"
+     ],
+     "what": "How customers pay today", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The ways they pay", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "guarantee", "field": "guarantee", "required": true,
+     "en": [
+      "What guarantee, warranty or return terms do you give",
+      "your customers? Say none if you give none."
+     ],
+     "what": "Guarantee and return terms", "usedBy": ["all/copy-deliverable"],
+     "readFrom": [], "inHand": "The terms, or none", "answer": "fact",
+     "ownYes": true
+    },
+    {
+     "id": "mailbox", "field": "mailbox", "required": true,
+     "en": [
+      "Who will create your business e-mail address, in whose",
+      "name and on which domain? Or give the one you already", "use."
+     ],
+     "what": "Who creates the business e-mail",
+     "usedBy": ["all/access-checklist"], "readFrom": [],
+     "inHand": "The address, or who creates it", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -360,7 +390,6 @@
    "questions": [
     {
      "id": "legalName", "field": "legalName", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What is the exact legal name on your trade licence?"],
      "what": "The exact legal name on the trade licence",
      "usedBy": ["all/client-brief", "all/access-checklist", "all/logo-brief"],
@@ -370,7 +399,6 @@
     },
     {
      "id": "publicPhone", "field": "publicPhone", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["Which phone number should customers see?"],
      "what": "The phone number the public may see",
      "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
@@ -380,7 +408,6 @@
     },
     {
      "id": "publicWhatsapp", "field": "publicWhatsapp", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["Which WhatsApp number should customers message?"],
      "what": "The WhatsApp number the public may see",
      "usedBy": [
@@ -391,7 +418,6 @@
     },
     {
      "id": "publicEmail", "field": "publicEmail", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["Which email address should customers use?"],
      "what": "The e-mail address the public may see",
      "usedBy": ["all/client-brief", "all/website-build", "all/logo-brief"],
@@ -400,7 +426,6 @@
     },
     {
      "id": "publicAddress", "field": "publicAddress", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What address may we show the public? If there is none to",
       "show, say so."
@@ -413,7 +438,6 @@
     },
     {
      "id": "hours", "field": "hours", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What are your working days and hours?"],
      "what": "Working hours the public may see",
      "usedBy": ["all/client-brief", "all/website-build", "all/search-set"],
@@ -422,7 +446,6 @@
     },
     {
      "id": "zone", "field": "zone", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Is the business on the mainland or in a free zone, and", "which one?"
      ],
@@ -438,11 +461,11 @@
       "hotels-hospitality", "travel-tourism", "food-drink", "beauty-salons",
       "fitness-wellness"
      ],
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Your trade licence: which authority and emirate issued",
       "it, its number, its expiry date and the activities it",
-      "covers? Which number may a footer show?"
+      "covers? Which number may a footer show? If it is applied",
+      "for and not yet issued, say so: the order waits until", "you send it."
      ],
      "what": "The trade licence",
      "usedBy": [
@@ -456,7 +479,6 @@
     },
     {
      "id": "billTo", "field": "billTo", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Who do we bill: the name on the invoice, the billing",
       "address and e-mail, who pays, and your TRN if you want", "it printed?"
@@ -467,7 +489,6 @@
     },
     {
      "id": "permits", "field": "permits", "required": false,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "If your subject needs a permit (health, property, food,",
       "finance, schools): which permit, its number, who holds",
@@ -485,7 +506,6 @@
     },
     {
      "id": "closed", "field": "closed", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "When are you closed: public holidays, off season or",
       "closure periods? Or say never."

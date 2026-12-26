@@ -86,7 +86,7 @@ async function refill(c: Refilling, all: Ranked[], banned: Set<string>,
   const avoid = avoidText(w, banned, all);
   const got = await each(r, "draft", COUNCIL_SYSTEM, (m) => {
     const mine = slots.get(m.id) ?? [];
-    return draftPrompt(i, kept, w.notes, m.readsPacks === true,
+    return draftPrompt(i, kept, w.notes,
       mine.map((n) => statements[n] as string),
       mine.map((n) => pools[n] ?? []), avoid);
   }, (_m, a) => readRefill(a.text, (c) => fillFacts(c, i, kept)),
@@ -136,7 +136,7 @@ async function reviewed(c: Refilling, fresh: Ranked[], round: number):
   const by = new Map(shown.map((s) => [s.label, s.entry]));
   const others = (id: string) => shown.filter((s) => s.draft.drafter !== id);
   const got = await each(r, "review", COUNCIL_SYSTEM, (m) =>
-    refillReviewPrompt(i, c.kept, others(m.id), m.readsPacks === true),
+    refillReviewPrompt(i, c.kept, others(m.id)),
   (m, a) => readVerdicts(a.text, others(m.id).map((s) => s.label)),
   r.members.filter((m) => others(m.id).length > 0).map((m) => m.id));
   for (const { member, value } of got) {

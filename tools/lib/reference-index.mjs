@@ -23,6 +23,7 @@ export const filmIds = new Set(floor.groups.flatMap((g) =>
 /** There is no `general` sector (LEDGER 4pg): a label of it fails. */
 export const NOT_A_SECTOR = 'general';
 const ADDED = 'org/sector-additions.json';
+const STUDY = 'org/rule-data/study-sectors.json';
 
 /** The sector ids now: the 22 of the sector guideline study and any
  * sector the flow has added for an order (LEDGER 4pi; org/sector-
@@ -31,8 +32,7 @@ export function sectorsNow(root0 = root, env = process.env) {
   const f = env.MF_SECTOR_ADDITIONS ?? path.join(root0, ADDED);
   const added = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))
     .sectors.map((s) => s.sector) : [];
-  return [...read('org/floor-guidelines.json').sectors
-    .map((s) => s.sector), ...added];
+  return [...read(STUDY).sectors, ...added];
 }
 /** Adds a sector for an order whose client is outside the list (LEDGER
  * 4pi): kept with the client's words, marked as needing guidelines and
@@ -51,8 +51,7 @@ export function addSector({ sector, words, order }, env = process.env) {
 }
 
 /** The 22 study sectors alone (the added ones come from sectorsNow). */
-export const SECTORS = read('org/floor-guidelines.json').sectors
-  .map((s) => s.sector);
+export const SECTORS = read(STUDY).sectors;
 
 /** The raw evidence file as it stands now; no entries when missing. */
 export function rawEvidenceNow(env = process.env) {

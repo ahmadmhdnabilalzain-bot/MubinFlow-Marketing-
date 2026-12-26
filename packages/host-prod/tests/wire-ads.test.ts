@@ -22,7 +22,7 @@ const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"],
   languages: ["english", "modern-standard-arabic"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000, tier: "start",
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -189,6 +189,7 @@ describe("WLA-01: the creative maker of a paid order", () => {
     const c = await w.choose("2026-12-21");
     await w.forms.save(CLIENT, c.order.id, FORM);
     const ads = await adsDoorsOf(w.h, { read: null,
+      sign: async () => '{"verdict":"clear","why":"signed"}',
       ask: async () => ANSWER });
     await expect(ads.ports.preview.show(CLIENT, c.order.id, PLAN))
       .rejects.toThrow(/no confirmed brief/);
@@ -201,6 +202,7 @@ describe("WLA-01: the creative maker of a paid order", () => {
     await signBrief(w.h, c.job!);
     const seen: string[] = [];
     const ads = await adsDoorsOf(w.h, {
+      sign: async () => '{"verdict":"clear","why":"signed"}',
       ask: async (a) => { seen.push(a.task); return ANSWER; },
       read: async (a) => JSON.stringify(/promise/.test(a.task)
         ? { verdict: "clear", why: "no claim" }
@@ -236,6 +238,7 @@ describe("WLA-01: the creative maker of a paid order", () => {
         const answer = JSON.stringify({ ads: [{ platform: "meta",
           ...text }] });
         const ads = await adsDoorsOf(w.h, { ask: async () => answer,
+          sign: async () => '{"verdict":"clear","why":"signed"}',
           read: async () => '{"verdict":"clear","why":"plain"}' });
         const shown = await ads.ports.preview.show(CLIENT, c.order.id,
           PLAN);
@@ -252,6 +255,7 @@ describe("WLA-01: the creative maker of a paid order", () => {
       await w.forms.save(CLIENT, c.order.id, FORM);
       await signBrief(w.h, c.job!);
       const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
+        sign: async () => '{"verdict":"clear","why":"signed"}',
         read: async (a) => JSON.stringify(/promise results/.test(a.task)
           ? { verdict: "stop", why: "a claim" }
           : { verdict: "clear", why: "plain" }) });

@@ -12,7 +12,7 @@ import {
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const KEYS = ['brand', 'guidelinesOrdered', 'logoOrder', 'sector',
   'sectorWords', 'sectorNew', 'scenario', 'intake', 'benchmarks',
-  'assetsMissing', 'directionPicked'];
+  'assetsMissing', 'actions'];
 
 /** Why the order cannot take a new intake now; [] when it can. */
 export function reintakeProblems(order, signed) {

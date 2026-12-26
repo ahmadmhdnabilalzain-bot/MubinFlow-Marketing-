@@ -5,7 +5,9 @@
     "a word hit is a note to the rule reader, never a drop; only exact",
     "facts and actions refuse. docs/verification/meaning-check.md lists",
     "the checks still to move.",
-    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning."
+    "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning.",
+    "intake-chat-guard.ts: guards what leaves in a search and the shape",
+    "of an address or file name, never what an answer means."
   ],
   "files": [
     "packages/ai-visibility/src/llms-txt.ts",
@@ -41,6 +43,7 @@
     "packages/marketing/src/marketing/services/council-repair.ts",
     "packages/marketing/src/marketing/services/intake-chat-apply.ts",
     "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "packages/marketing/src/marketing/services/intake-chat-guard.ts",
     "packages/marketing/src/marketing/services/intake-chat-positioning.ts",
     "packages/marketing/src/marketing/services/intake-chat-social.ts",
     "packages/marketing/src/marketing/services/lesson-match.ts",
@@ -152,7 +155,6 @@
     "tools/lib/no-aceternity.mjs",
     "tools/lib/no-email-marketing.mjs",
     "tools/lib/no-person-waits.mjs",
-    "tools/lib/opening-guides.mjs",
     "tools/lib/option-sites.mjs",
     "tools/lib/own-module.mjs",
     "tools/lib/owner-sign.mjs",

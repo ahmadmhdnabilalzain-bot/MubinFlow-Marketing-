@@ -30,30 +30,25 @@ const input = { state, floorMissing: ["contact"], prefilled: [],
   turnFiles: [] };
 
 describe("the intake agent over the runner", () => {
-  it("reads its pack, answers with reply and is counted", async () => {
+  it("holds no reading tool, answers with reply and is counted", async () => {
     const seen: SessionRequest[] = [];
     const stats = newStats();
     const agent = runnerIntakeAgent({ root: ROOT,
       limits: LIMITS, session: session(async (r) => {
-        const k = await r.dispatch("knowledge_search",
-          { query: "discovery for a new site with no website" });
-        expect(k.text).toMatch(/DATA from knowledge_search/);
-        const f = await r.dispatch("read",
-          { path: "client-onboarding/library/discovery/index.md" });
-        expect(f.text).toMatch(/discovery meeting/);
+        const k = await r.dispatch("read",
+          { path: "client-onboarding/SKILL.md" });
+        expect(k.text).toContain("refused");
         await r.dispatch("reply", { say: "Hello, who am I speaking to?" });
       }, seen) }, stats);
     const t = await agent(input);
     expect(t.say).toBe("Hello, who am I speaking to?");
     expect(stats).toMatchObject({ calls: 1, costMicros: 12_000,
       failed: 0 });
-    expect([...stats.packFilesRead]).toContain(
-      "client-onboarding/library/discovery/index.md");
     const names = seen[0]!.tools.map((x) => x.name);
     expect(names.sort()).toEqual([...INTAKE_CHAT_TOOLS].filter((n) =>
       n !== "verdict").sort());
     expect(INTAKE_CHAT_TOOLSET).toBe("intake-chat");
-    expect(seen[0]!.system).toMatch(/knowledge_search/);
+    expect(seen[0]!.system).not.toMatch(/knowledge_search|skills\//);
     expect(seen[0]!.first).toMatch(/DATA from chat/);
   });
   it("am-1: is given the exact files of the turn with their read "
@@ -84,6 +79,24 @@ describe("the intake agent over the runner", () => {
       expect(first.match(/"name": "f.png"/g)).toHaveLength(1);
       expect(first).toMatch(/"name": "f.png",\s+"read": true/);
     });
+  it("is told the social topics and the order's form, and both of its "
+    + "answers come back", async () => {
+    const seen: SessionRequest[] = [];
+    const agent = runnerIntakeAgent({ root: ROOT, limits: LIMITS,
+      session: session(async (r) => {
+        await r.dispatch("reply", { say: "Which music?",
+          social: { music: "calm" }, orderForm: { goal: "followers" } });
+      }, seen) });
+    const t = await agent({ ...input, social: { topics: ["music"] },
+      orderForm: { asks: "goal: followers", held: {} } } as never);
+    expect(t).toMatchObject({ social: { music: "calm" },
+      orderForm: { goal: "followers" } });
+    const props = (seen[0]!.tools.find((x) => x.name === "reply")!
+      .inputSchema as { properties: object }).properties;
+    expect(Object.keys(props)).toEqual(
+      expect.arrayContaining(["social", "orderForm"]));
+    expect(seen[0]!.first).toContain("goal: followers");
+  });
   it("fails loudly with no answer or a wrong shape", async () => {
     const mk = (act: (r: SessionRequest) => Promise<void>) =>
       runnerIntakeAgent({ root: ROOT, limits: LIMITS,
@@ -112,12 +125,33 @@ describe("the reviewer over the runner", () => {
       }, seen) });
     const v = await rv({ service: "website", scenario: "new", floor: {},
       brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
-      directionPicked: undefined, assetsMissing: undefined,
+      assetsMissing: undefined,
       deliverables: [] });
     expect(v).toEqual({ enough: false, gaps: ["no photos held"] });
     expect(seen[0]!.first).toMatch(/"brief"/);
     expect(seen[0]!.first).not.toMatch(/transcript/);
     expect(seen[0]!.tools.map((x) => x.name)).toContain("verdict");
+  });
+  it("is sent each line and asked for one answer a line", async () => {
+    const seen: SessionRequest[] = [];
+    const lines = [{ field: "offer", holds: "what is sold and prices",
+      said: ["Cakes."], saved: "Cakes" }];
+    const rv = runnerIntakeReviewer({ root: ROOT,
+      limits: LIMITS, session: session(async (r) => {
+        await r.dispatch("verdict", { enough: false, gaps: [],
+          words: "No price.", lines: [{ field: "offer", whole: false,
+            missing: "the price" }] });
+      }, seen) });
+    const v = await rv({ service: "website", scenario: "new", floor: {},
+      brief: {}, study: null, uploads: [], benchmarks: [],
+      assetsMissing: undefined, deliverables: [], lines });
+    expect(v.lines).toEqual([{ field: "offer", whole: false,
+      missing: "the price" }]);
+    expect(seen[0]!.first).toContain("what is sold and prices");
+    expect(seen[0]!.system).toMatch(/whole: false/);
+    const tool = seen[0]!.tools.find((x) => x.name === "verdict")!;
+    expect(tool.inputSchema).toMatchObject({
+      required: expect.arrayContaining(["lines"]) });
   });
   it("is never stopped by its cost expectation (4ui)", async () => {
     const stats = newStats();

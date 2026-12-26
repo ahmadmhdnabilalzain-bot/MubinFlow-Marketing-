@@ -12,7 +12,8 @@ import { whoIs } from './social-buyer.mjs';
 import { missingPositioning, positioningFaults }
   from './social-positioning.mjs';
 import { refusedFaults } from './social-refused.mjs';
-import { failedTries, onNewWork } from './talk-ruling.mjs';
+import { askUntil, failedTries, onNewWork, SILENT }
+  from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { askerCheck, bossTalk } from './talk-seat.mjs';
 
@@ -93,6 +94,8 @@ export const pickOf = (a, n) => {
   return Number.isInteger(pick) && pick >= 1 && pick <= n ? pick : null;
 };
 
+const UNCHOSEN = 'no readable choice was given';
+
 // the choice in its shape, asked twice; no readable one takes none
 async function choice(ask, n) {
   let a = null;
@@ -100,7 +103,7 @@ async function choice(ask, n) {
     a = await ask();
     if (pickOf(a, n) !== null) return a;
   }
-  return { pick: 0, why: 'no readable choice was given' };
+  return { pick: 0, why: UNCHOSEN };
 }
 
 const toldOf = ({ request, passed, taken, opening, p, direction }) => [
@@ -137,7 +140,7 @@ async function closed(talks, id, save) {
 // the buyer's seat (the creative director) and the writer talk until the
 // buyer takes one; after three rounds the manager above both rules
 async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
-  let { ideas: offered, a = null, left, no } = work;
+  let { ideas: offered, a = null } = work;
   const renew = async (ruled) => {
     let next = await more(`\n${ruled}The buyer took none of these (${a?.why
       ?? 'no reason given'}): ${offered.map((x) => x.line).join(' | ')}. `
@@ -148,21 +151,25 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     if (next.length) offered = next;
   };
   // new ideas carry a ruling out only when the buyer, who asked, takes one
-  // of them and says so; a no is final: nothing more is bought
+  // of them and says so; a no holds the talk
   const ruledOn = async (order, t) => {
-    if (no) return;
     const was = offered;
     let taken = false;
     try {
       await renew(`The ruling, obey it: ${order}\n`);
       if (offered === was) return;
-      const said = await pick(offered);
-      const n = pickOf(said, offered.length);
-      taken = n > 0 && await askerCheck(t, (task) => say('creative-director',
-        'confirm', task), { idea: offered[n - 1] });
-      no = !taken;
-      left = taken ? undefined : n > 0 ? t.turns.at(-1).text
-        : `the buyer took none of the new ideas: ${said.why}`;
+      const said = await askUntil(t, t.asker, () => pick(offered),
+        (x) => (pickOf(x, offered.length) > 0 || (x.why && x.why !== UNCHOSEN)
+          ? x : undefined), save);
+      const n = said ? pickOf(said, offered.length) : 0;
+      if (!(n > 0)) {
+        t.turns.push({ by: t.asker, kind: said ? 'again' : 'event',
+          text: said?.why ?? SILENT, at: new Date().toISOString(),
+          refusal: true });
+        return;
+      }
+      taken = await askerCheck(t, (task) => say('creative-director',
+        'confirm', task), { idea: offered[n - 1] }, save);
       if (taken) a = said;
     } finally {
       if (!taken) offered = was;
@@ -173,7 +180,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     opener: 'creative-director', answerer: 'copywriter',
     event: 'answerer', about: 'Ideas were handed to the buyer.',
     answer: JSON.stringify(work.first), save,
-    work: () => ({ ...work, ideas: offered, a, ...(left ? { left, no } : {}) }),
+    work: () => ({ ...work, ideas: offered, a }),
     read: async () => {
       a = await pick(offered);
       const n = pickOf(a, offered.length);
@@ -187,7 +194,7 @@ async function ideaTalk({ talks, save, say, id, work, pick, said, more }) {
     ...bossTalk(say) });
   // a talk still held is what stops the run; this only reports it
   if (unsettled(talk)) {
-    const why = [failedTries(talk), left].filter(Boolean).join('; ');
+    const why = failedTries(talk);
     throw new Error(`talk ${id}: the buyer's ruling is not met or not `
       + `confirmed; no line is handed on${why ? `: ${why}` : ''}`);
   }

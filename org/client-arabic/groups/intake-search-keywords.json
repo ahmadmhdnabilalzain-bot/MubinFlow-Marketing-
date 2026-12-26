@@ -19,12 +19,6 @@
    "competitors? Name them if you can."
   ],
   "stage.taste-references": "Taste and references",
-  "q.references": [
-   "Name two or three sites that show up well in search for ",
-   "your field, or that you admire, and tell me what you like ",
-   "about each. No sites in mind? Say: show me three ",
-   "directions."
-  ],
   "q.feel": "Which kind of search should we go after first?",
   "q.feel.c0": "buyers ready to act",
   "q.feel.c1": "questions people ask while they compare",
@@ -51,15 +45,6 @@
   "q.spellings": [
    "Do your buyers spell your name or services in several ways ",
    "in Arabic or English? List the ones you know."
-  ],
-  "dir.buyer-intent-first": [
-   "Buyer-intent first: searches that end in a call or a sale."
-  ],
-  "dir.questions-and-topics": [
-   "Questions and topics: what people ask before they choose."
-  ],
-  "dir.near-me-local": [
-   "Near-me and local: area names, opening hours, maps."
   ]
  },
  "ar": {
@@ -81,11 +66,6 @@
    "اذكرهما إن أمكن."
   ],
   "stage.taste-references": "الذوق والمراجع",
-  "q.references": [
-   "اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك أو ",
-   "تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء ",
-   "في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": "أي نوع من عمليات البحث نبدأ به أولًا؟",
   "q.feel.c0": "مشترون مستعدون للشراء",
   "q.feel.c1": "أسئلة يطرحها الناس أثناء المقارنة",
@@ -113,15 +93,6 @@
   "q.spellings": [
    "هل يكتب مشتروك اسمك أو خدماتك بأكثر من صيغة بالعربية أو ",
    "الإنجليزية؟ اذكر ما تعرفه منها."
-  ],
-  "dir.buyer-intent-first": [
-   "نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع."
-  ],
-  "dir.questions-and-topics": [
-   "الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن يختاروا."
-  ],
-  "dir.near-me-local": [
-   "القريب والمحلي: أسماء المناطق وساعات العمل والخرائط."
   ]
  }
 }

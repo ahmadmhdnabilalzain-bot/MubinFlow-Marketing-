@@ -1,29 +1,15 @@
-// Share P of the closed loop: the read-back page between the account
-// manager and the writer, and the search change set between the senior
-// seat and the maker. Both run for real (the runner's read-back step,
-// the search machine); only the model's words are stood in.
+// Share P of the closed loop: the search change set between the senior
+// seat and the maker. The search machine runs for real; only the
+// model's words are stood in.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
-import { newSearchOrder, queuedMessages, tickSearchOrder,
-  type OrderReadBack, type SearchOrder } from
+import { describe, expect, it } from "vitest";
+import { newSearchOrder, tickSearchOrder, type SearchOrder } from
   "@payroll/marketing-worker-service";
-import { pgRecords } from "../src/kv";
-import { readBackStep, type ReadBackAsk } from "../src/read-back-order";
-import { checkedPage } from "../src/read-back-talk";
 import { searchDoors, type Ask } from "../src/search-doors";
 import { counted } from "../../../tools/talk-probes/calls.mjs";
 import { probeFaults } from "../../../tools/talk-probes/shape.mjs";
-import { CLIENT } from "./kit";
-import { world } from "./order-world";
-
-beforeAll(() => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "tp-")),
-    "prices.json");
-  fs.writeFileSync(file, JSON.stringify({ "logo-identity": "100.00" }));
-  process.env["MARKETING_PRICES_FILE"] = file;
-});
 
 const AT = () => "2026-12-25T08:00:00.000Z";
 const RULES = { seat: "performance-lead" };
@@ -57,28 +43,6 @@ const answering = (say: Say, calls: string[]): Ask => async (a) => {
   return JSON.stringify(v === "OK" ? { verdict: "approved", notes }
     : { verdict: "returned", notes: [v] });
 };
-
-/** A paid order in the real host, its page made by the two seats. */
-async function readBack(ask: Ask) {
-  const page = (o: ReadBackAsk) =>
-    checkedPage(o, { write: ask, check: ask }, AT);
-  const paid: string[] = [];
-  const w = await world("logo-identity", () => ({ readBack: { page },
-    logo: { id: "logo", owns: () => true, paid: async (p) => {
-      paid.push(p.order);
-      return { ok: true };
-    } } }));
-  await w.s.callback(w.ev.body, w.ev.signature);
-  await w.round();
-  const records = pgRecords(w.h.db, w.h.time.iso);
-  const step = readBackStep(w.h, { page });
-  const run = async () => { await step.run().catch(() => undefined); };
-  const record = async () => (await records.get<OrderReadBack>(
-    "order-read-back", `${CLIENT}/${w.order}`))!;
-  const told = async () => (await queuedMessages(records, CLIENT))
-    .map((m) => m.en).filter((t) => t.includes("Page "));
-  return { ...w, records, paid, run, record, told };
-}
 
 /** A search order at its change set's approval, over the real doors. */
 async function searchRun(say: Say) {
@@ -170,62 +134,6 @@ describe("search-change-set", () => {
     });
 });
 
-describe("read-back-page", () => {
-  it("a refused page is not sent and the order does not start",
-    async () => {
-      const w = await readBack(seats({ verdicts: ["A date is added."],
-        lost: ["client-onboarding"] }));
-      await w.run();
-      const r = await w.record();
-      expect(w.paid).toEqual([]);
-      expect(await w.told()).toEqual([]);
-      expect(r.status).toBe("held");
-      expect(r.talks?.map((t) => t.state)).toEqual(["open"]);
-      await w.h.close();
-    }, 60_000);
-
-  it("the checker's OK on the rewritten page confirms, and it is sent",
-    async () => {
-      const calls: string[] = [];
-      const w = await readBack(seats({ verdicts: ["A date is added.", "OK"],
-      }, calls));
-      await w.run();
-      const r = await w.record();
-      expect(calls).toEqual(["client-onboarding", "account-manager",
-        "client-onboarding", "account-manager"]);
-      expect(r.talks?.map((t) => t.state)).toEqual(["confirmed"]);
-      expect((await w.told()).join()).toContain("Page 3");
-      await w.h.close();
-    }, 60_000);
-
-  it("a lost run is taken up in the same talk", async () => {
-    const lost = ["client-onboarding", "client-onboarding"];
-    const w = await readBack(seats({ verdicts: ["Wrong."], lost }));
-    for (let n = 0; n < 4; n += 1) await w.run();
-    const r = await w.record();
-    expect(r.talks?.length).toBe(1);
-    expect(r.talks?.[0]?.state).toBe("confirmed");
-    expect(await w.told()).toHaveLength(1);
-    await w.h.close();
-  }, 60_000);
-
-  it("a talk that keeps being lost stops asking and names itself",
-    async () => {
-      const calls: string[] = [];
-      const lost = Array.from({ length: 9 }, () => "client-onboarding");
-      const w = await readBack(seats({ verdicts: ["Wrong."], lost }, calls));
-      for (let n = 0; n < 6; n += 1) await w.run();
-      // one first page, one check, then three tries of the answer
-      expect(calls).toHaveLength(5);
-      expect((await w.record()).talks?.[0]?.state).toBe("open");
-      const filed = await w.records.get<{ reasons: string[] }>(
-        "senior-queue", `${CLIENT}/read-back/${w.order}`);
-      expect(filed?.reasons.join()).toMatch(/talk .* is not confirmed/);
-      expect(w.paid).toEqual([]);
-      await w.h.close();
-    }, 60_000);
-});
-
 describe("three rounds go up to the manager above both", () => {
   const never = () => Array.from({ length: 9 }, () => "Still wrong.");
 
@@ -246,18 +154,6 @@ describe("three rounds go up to the manager above both", () => {
         .toEqual([]);
     });
 
-  it("read-back: a ruling to hold sends nothing", async () => {
-    const w = await readBack(seats({ verdicts: never(),
-      rule: '{"send":false,"words":"Ask the client."}' }));
-    await w.run();
-    const r = await w.record();
-    expect(r.talks?.[0]?.state).toBe("confirmed");
-    expect(r.status).toBe("held");
-    expect(await w.told()).toEqual([]);
-    expect(probeFaults("read-back-page", await probeReadBack()))
-      .toEqual([]);
-    await w.h.close();
-  }, 120_000);
 });
 
 /** What the real gates say while each talk is open, the talk the
@@ -272,22 +168,4 @@ async function probeSearch() {
   await never.tick();
   return { block: held.o.log, confirmed: good.o.talks![0],
     third: never.o.talks![0] };
-}
-
-async function probeReadBack() {
-  const good = await readBack(seats({ verdicts: ["Wrong.", "OK"] }));
-  await good.run();
-  const never = await readBack(seats({ verdicts: ["a", "b", "c", "d"] }));
-  await never.run();
-  const held = await readBack(seats({ verdicts: ["Wrong."],
-    lost: ["client-onboarding"] }));
-  await held.run();
-  // what the team is told: the matter filed by the held step
-  const filed = await held.records.get<{ reasons: string[] }>(
-    "senior-queue", `${CLIENT}/read-back/${held.order}`);
-  const out = { block: held.paid.length === 0 ? filed?.reasons ?? [] : [],
-    confirmed: (await good.record()).talks![0],
-    third: (await never.record()).talks![0] };
-  await Promise.all([good.h.close(), never.h.close(), held.h.close()]);
-  return out;
 }

@@ -9,6 +9,7 @@ import { config, kit } from "../../../../../server/host";
 import {
   CONNECT_COOKIE, requireClientPerson,
 } from "../../../../../server/seat";
+import { mayConnect } from "../../../../../server/paid-connect";
 import { setupOf } from "../../../../../server/data/mine-setup";
 
 const SETUP = "/client/setup?step=platforms";
@@ -17,6 +18,11 @@ export async function GET(req: NextRequest,
   { params }: { params: Promise<{ id: string }> }) {
   const platform = platformParam((await params).id);
   const seat = await requireClientPerson();
+  // not paid: the platform's page says it comes after payment
+  if (!await mayConnect(seat)) {
+    return NextResponse.redirect(new URL(
+      withBase(`/client/connect/${platform}`), req.url), 303);
+  }
   const setup = await setupOf(seat, seat.client);
   const typed = setup.ok ? setup.value.links
     .find((l) => l.platform === platform)?.url : undefined;

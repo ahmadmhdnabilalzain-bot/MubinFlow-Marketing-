@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 // the service's set with what is answered, and the rules name the
 // stages and the guardrails. No model is called.
 import path from "node:path";
+import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   newStats, runnerIntakeAgent, runnerIntakeReviewer, type ModelSession,
@@ -49,7 +50,7 @@ describe("the agent of a service", () => {
       expect(fields).toContain("cadence");
       expect(fields).not.toContain("enquiries");
       expect(Object.keys(props)).toEqual(expect.arrayContaining([
-        "benchmarks", "directionPick", "assets", "deliverables"]));
+        "benchmarks", "assets", "deliverables"]));
       expect(r.first).toMatch(/"questionSet"/);
       expect(r.first).toMatch(/Social media content creation/);
       expect(r.first).toMatch(/"answered": true/);
@@ -80,7 +81,6 @@ describe("the rules", () => {
       expect(t).toMatch(/no fixed order and no scripted question/);
       expect(t).toMatch(/Never show the client the list of lines/);
       expect(t).not.toMatch(/stage order|a stage at a time/);
-      expect(t).toMatch(/directionPick/);
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
@@ -123,7 +123,7 @@ describe("the rules", () => {
         gaps: [] }) });
     await rv({ service: "logo-identity", scenario: "new", floor: {},
       brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
-      directionPicked: undefined, assetsMissing: undefined,
+      assetsMissing: undefined,
       deliverables: ["a logo"] });
     expect(seen[0]!.system).toMatch(/Logo and identity/);
   });
@@ -133,6 +133,6 @@ describe("the rules", () => {
     const q = d.lines;
     expect(q.find((x) => x.id === "contact")!.answered).toBe(true);
     expect(q.find((x) => x.id === "offer")!.answered).toBe(false);
-    expect(d.directions).toHaveLength(3);
+    expect(d).not.toHaveProperty("directions");
   });
 });

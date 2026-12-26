@@ -21,11 +21,17 @@ export const SHOWN = "ads-shown", ACTS = "ads-act", ROUNDS = "ads-rounds",
 
 /** Makes the creatives of a plan: one for each platform it holds. With
  * `change`, the one ad is written again as the client asked. */
-export type CreativeMaker = (client: string, order: string,
+export type CreativeMaker = ((client: string, order: string,
   plan: AdsPlan, change?: { note: string; old: AdsCreative;
     /** Who asks: the client, or the ads' blind reader. */
     from?: "reader" }) =>
-  Promise<AdsCreative[]>;
+  Promise<AdsCreative[]>) & {
+  /** An ad that waited for its film's report, tried again. */
+  sign?: (client: string, order: string, plan: AdsPlan,
+    ad: AdsCreative) => Promise<AdsCreative>;
+  /** The ad with what has come in since it was made (a film file). */
+  fresh?: (client: string, order: string, ad: AdsCreative) =>
+    Promise<AdsCreative> };
 
 type Env = Pick<JobEnv, "host" | "records">;
 type Rounds = { piece: string; kind: "minor" | "full"; note: string;
@@ -107,6 +113,7 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
     client, key: `ads-preview/${key}`, kind: "stage", at: now(), ...w,
     ...(link ? { link } : {}) });
   return {
+    ...(make.sign ? { sign: make.sign } : {}),
     async show(client, order, plan, keep = []) {
       const key = `${client}/${plan.id}`;
       let shown = await e.records.get<AdsShown>(SHOWN, key);
@@ -121,9 +128,13 @@ export function adsPreviewOver(e: Env, make: CreativeMaker =
           creatives.length);
         await e.records.put(SHOWN, key, shown);
       }
-      await queueClientMessage(e, { client,
-        key: adsShownKey(order, plan.id), kind: "stage", at: now(),
-        ...planWords(plan, shown.creatives), link: shown.link });
+      // an ad that waits is not put to the client
+      const ready = shown.creatives.filter((c) => !c.waiting);
+      if (ready.length) {
+        await queueClientMessage(e, { client,
+          key: adsShownKey(order, plan.id), kind: "stage", at: now(),
+          ...planWords(plan, ready), link: shown.link });
+      }
       return shown;
     },
     async acts(client, order) {

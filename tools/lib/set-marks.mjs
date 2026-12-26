@@ -1,11 +1,11 @@
 // What the gateway writes on a rule reading of a set of prompts (4tz,
-// 5bq): which of the pool's rule sections it was sent whole, and which
-// texts it read and passed. A set writer's call carries no pool, so a
+// 5bq): whose owner rules it was sent whole, and which
+// texts it read and passed. A set writer's call carries no rules, so a
 // render on it needs such a reading of the very words it sends.
 import crypto from 'node:crypto';
 import { ROOT } from './craft-handover.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { loadMap } from './pool-map.mjs';
+import { servicesOf } from './model-door.mjs';
 import { blockOf, sectionsOf } from './rule-sections.mjs';
 
 export const textSha = (s) => crypto.createHash('sha256')
@@ -29,12 +29,15 @@ export function promptsRead(task) {
   return out;
 }
 
-/** The pool's `rules` sections the system text holds whole. */
+/** The services whose owner rules the system text holds whole, under
+ * whichever of its names a service was read. */
 export function rulesCarried(system) {
-  return Object.keys(loadMap(ROOT).services).flatMap((s) => sectionsOf(
-    [s], { root: ROOT })).filter((s) => s.id.endsWith('/rules')
-    && s.files.length && s.files.every((f) => system.includes(blockOf(f))))
-    .map((s) => s.id);
+  const named = [...String(system).matchAll(/^### owner-rules\/(\S+)$/gm)]
+    .map((m) => m[1]);
+  const whole = named.filter((s) => sectionsOf(s, { root: ROOT })
+    .every((x) => x.files.every((f) => system.includes(blockOf(f)))));
+  return whole.length
+    ? servicesOf(whole, ROOT).map((s) => `${s}/rules`) : [];
 }
 
 /** The marks of the texts the answer passed: no finding, not set aside,

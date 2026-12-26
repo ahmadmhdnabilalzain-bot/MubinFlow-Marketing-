@@ -64,7 +64,7 @@ export function marketingClaudeSeat(name: string, o: SeatOptions,
     const [t, out] = [path.join(dir, "task.md"), path.join(dir, "out.md")];
     fs.writeFileSync(t, task);
     await run(["tools/claude-seat.mjs", "--model", model, "--system",
-      path.join(o.repo, "skills", o.role, "SKILL.md"), "--task", t, "--out",
+      path.join(o.repo, "agents", o.role, "agent.md"), "--task", t, "--out",
       out, "--job", o.job, "--step", `${o.step}-${++n}`, "--role", o.role,
       ...(name === "writer" ? ["--answers", "lines"] : [])],
     // the seat is its own process: it must know the job it works for, so

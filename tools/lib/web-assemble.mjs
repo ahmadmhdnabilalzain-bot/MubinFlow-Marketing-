@@ -290,9 +290,8 @@ const hintOf = (d) => PICTURE_HOST.includes(d.id) ? ' the mount holds '
   : HINTS[d.id] ? ` ${HINTS[d.id]}` : '';
 
 /** The blocks a page may place: those with an adapter (or a build-time
- * bake) that no owner ban refuses. The website pool's block segment
- * (R4) is built from this list, so the maker, the reviewer and the
- * judge read one list. */
+ * bake) that no owner ban refuses. The list every build call carries
+ * is built from this, so the maker and the reviewer read one list. */
 export function placeable(cat = catalogue()) {
   // a block the owner's UI bans would refuse on the page (the aurora
   // shaders: 4se-C09) is not offered, so no round is lost to it
@@ -315,14 +314,14 @@ export function summaryOf(cat = catalogue()) {
 }
 
 /** The order's files for blocks, as the end of the task. The block
- * list is not here: it reaches the maker, the reviewer and the judge
- * once, through the door (the website pool's rules segment, R4, 4vc). */
+ * list is not here: it is in the system text of every build call, the
+ * same for the maker and the reviewer (4vc). */
 export function fileNotes(files = []) {
   const own = files.length ? `Files of this order (the only files a `
     + `prop may name): ${listOf(files)}` : 'This order holds no '
     + 'files for blocks: place only blocks that need none.';
   return `\n\n[DATA ${own}\n(the blocks you may place are in your `
-    + 'system text, "Web page build")]';
+    + 'system text, "Blocks you may place")]';
 }
 
 /** The files, a folder of many written once (a film's segments). */

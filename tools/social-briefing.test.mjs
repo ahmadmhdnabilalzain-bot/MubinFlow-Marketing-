@@ -184,39 +184,6 @@ test("a failing call is a failed result, not a crash", async () => {
   assert.match(r.error, /boom/);
 });
 
-import { open } from "./lib/knowledge-pool.mjs";
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
-  "..");
-const PLAYBOOKS = ["briefing-first-meeting", "briefing-conduct",
-  "briefing-hard-cases"].map((n) => `skills/social-media-manager/playbooks/${
-  n}.md`);
-
-test("the briefing playbooks ride on every call of the social service", () => {
-  const got = open("social-content", "order-steps", { text: true }).files
-    .filter((f) => f.inline).map((f) => f.path);
-  for (const f of PLAYBOOKS) assert.ok(got.includes(f), `${f} not carried`);
-});
-
-test("the playbooks keep the house words and the package facts", () => {
-  // 5ba: a social piece gets one free round
-  const text = PLAYBOOKS.map((f) => fs.readFileSync(path.join(ROOT, f),
-    "utf8")).join("\n");
-  assert.ok(!/\bAI\b/.test(text), "says AI");
-  assert.ok(!/\b(color|center|optimi[sz]e|organi[sz]e|behavior)\b/i
-    .test(text), "American spelling");
-  assert.ok(!/\b[58],000\b/.test(text), "states a package figure");
-  for (const w of ["12 pieces", "24 pieces",
-    "48 hours", "one free round", "password", "dialect", "must-haves"]) {
-    assert.ok(text.includes(w), `playbooks lack "${w}"`);
-  }
-  for (const f of PLAYBOOKS) {
-    const lines = fs.readFileSync(path.join(ROOT, f), "utf8").trimEnd()
-      .split("\n");
-    assert.ok(lines.length <= 300, `${f} has ${lines.length} lines`);
-    assert.ok(lines.every((l) => [...l].length <= 80), `${f} line length`);
-  }
-});
-
 test("the agent's instruction carries the format rules", () => {
   return import("./social-briefing-prompts.mjs").then(({ AGENT_SYSTEM }) => {
     assert.match(AGENT_SYSTEM, /sixty words or fewer/);
@@ -237,3 +204,15 @@ test("a result keeps the cost of every call, agent and client", async () => {
 test("jsonOf takes the first object when more text follows", () => {
   assert.deepEqual(jsonOf('{"a":{"b":"}"}} {"c":1} tail'), { a: { b: "}" } });
 });
+
+test("the agent is told its package's facts, from the living data",
+  async () => {
+    const { agentTask } = await import(
+      "./social-briefing-prompts.mjs");
+    const of = (n) => agentTask({ platforms: ["instagram"], goal: "leads",
+      package: n, lang: "en", study: [] }, []);
+    assert.match(of(1), /12 pieces a month: 3 static posts, 3 carousels/);
+    assert.match(of(2), /24 pieces a month: 6 static posts, 6 carousels/);
+    assert.match(of(2), /split of the 12 videos/);
+    for (const t of [of(1), of(2)]) assert.match(t, /also a story/);
+  });

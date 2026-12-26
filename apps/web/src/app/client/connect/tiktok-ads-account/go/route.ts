@@ -3,6 +3,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { cookiePath, withBase } from "../../../../../lib/base-path";
 import { config, kit } from "../../../../../server/host";
+import { mayConnect } from "../../../../../server/paid-connect";
 import { requireClientPerson } from "../../../../../server/seat";
 
 const PAGE = "/client/connect/tiktok-ads-account";
@@ -11,6 +12,9 @@ const COOKIE = "mf_ads_account";
 export async function GET(req: NextRequest) {
   const seat = await requireClientPerson();
   const typed = req.nextUrl.searchParams.get("advertiser")?.trim() ?? "";
+  if (!await mayConnect(seat)) {
+    return NextResponse.redirect(new URL(withBase(PAGE), req.url), 303);
+  }
   const origin = config().origin.replace(/\/+$/, "");
   const { connect } = await kit();
   const r = await connect.address({ client: seat.client,

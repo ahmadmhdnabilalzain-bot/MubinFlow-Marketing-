@@ -6,7 +6,7 @@ import {
   marketingIntakeLine, marketingLineRefusal,
 } from "../../../src/marketing/services/intake-lines";
 import {
-  marketingClientHas, marketingPathWords, marketingServiceWaits,
+  marketingClientHas, marketingOrderAsk, marketingServiceWaits,
 } from "../../../src/marketing/services/service-order";
 
 const NONE = { logo: false, site: false };
@@ -27,15 +27,15 @@ describe("a client with a licence and nothing else", () => {
       expect(marketingServiceWaits(s, NONE), s).toContain("logo");
     }
   });
-  it("is told the whole order at once when it wants all five", () => {
-    const said = marketingPathWords(ALL, NONE);
-    const at = (w: string) => said.indexOf(w);
-    expect(at("logo")).toBeGreaterThanOrEqual(0);
-    expect(at("website")).toBeGreaterThan(at("logo"));
-    expect(at("search")).toBeGreaterThan(at("website"));
+  it("is told what each order needs, and offered the making", () => {
+    for (const s of ALL.filter((x) => x !== "logo-identity")) {
+      expect(marketingOrderAsk(s, NONE), s).toContain("If not, we design");
+    }
   });
   it("is told nothing when nothing is missing", () => {
-    expect(marketingPathWords(ALL, { logo: true, site: true })).toBe("");
+    for (const s of ALL) {
+      expect(marketingOrderAsk(s, { logo: true, site: true }), s).toBe("");
+    }
   });
 });
 
@@ -45,7 +45,8 @@ describe("the talk, when the website is insisted on first", () => {
     "لا يوجد", "ما عندنا شعار"])("%s keeps the line open and says the "
     + "order", (value) => {
     const why = marketingLineRefusal(line(), value);
-    expect(why).toMatch(/logo.*then.*website/s);
+    expect(why).toContain("Your website needs your logo.");
+    expect(why).toContain("If not, we design it first");
     expect(why).toContain("keep every answer");
   });
   it.each(["we attached the logo file", "the logo you designed for us",

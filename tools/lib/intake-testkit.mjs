@@ -14,7 +14,14 @@ export function websiteAnswers(at = '2026-12-16T09:00:00.000Z') {
     pages: f('One landing page'), tools: f('WhatsApp'),
     language: f('English and Arabic'), domain: f('Not yet'),
     launch: f('1 February'), enquiries: f('WhatsApp, Mariam'),
-    licence: f('Trade licence shown as given') };
+    licence: f('Trade licence shown as given'),
+    analytics: f('None yet'), extras: f('None'), traffic: f('Under 100 a day'),
+    maintainer: f('The owner'), hosting: f('Ours'), mapPin: f('None'),
+    motion: f('Calm'), exports: f('None'), testimonials: f('None'),
+    prices: f('On request'), pageWords: f('Ours to write'),
+    serviceDetail: f('Custom cakes'), realPictures: f('Our own'),
+    shop: f('No shop'), legalPages: f('Privacy page'),
+    booking: f('None'), forms: f('A short enquiry form') };
 }
 
 /** The list the client confirmed, with its hash. */

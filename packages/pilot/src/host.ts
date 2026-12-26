@@ -175,7 +175,6 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const base = host.ports;
   const runner: MarketingRunner = { run: (client, input) =>
     createRunner({ root: o.root, limits, clock, ids: host.ids,
-      strictSearch: !o.session,
       session: o.session ? o.session(input.task)
         : doorSession(sdkSession(o.claude), { estimateUsd: 0.12 }),
       services: storedServices(base.store),
@@ -238,6 +237,6 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     mapsSource: src.mapsSource,
     /** The platforms linked for real, to be linked again each run. */
     real: src.real, tokenFor: src.tokenFor,
-    intake: svc.intake, plan: svc.plan, queue: svc.queue,
+    intake: svc.intake, queue: svc.queue,
     switches: svc.switches, close: () => host.close() };
 }

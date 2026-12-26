@@ -1,8 +1,7 @@
 // The finished site beside the sector's references (LEDGER 5af): the
-// same sheets of the same walks, no names; the judge ranks them blind,
-// then answers every point of the bar about our site alone. It passes
-// only at or above the middle of its references with no point answered
-// no; each failing goes back to the seat that mends it.
+// same sheets of the same walks, no names; the judge ranks them blind.
+// It passes only at or above the middle of its references; each failing
+// goes back to the seat that mends it.
 // `barCompareProblems` is the one decision on whether a version may be
 // approved; the flow's approve and the app's approve both reach it
 // through the build match.
@@ -49,7 +48,7 @@ export function blindSet(ours, refs, seed) {
   return { files, labels, counts, ourLabel: labels[mine], labelOf };
 }
 
-/** Our sheets alone, for the call that answers the points. */
+/** Our sheets alone, for a call that judges our site by itself. */
 export const oursAlone = (ours) =>
   filesOf(ours, 'ours', sameCounts([ours]));
 
@@ -70,17 +69,13 @@ export function compareTask({ labels, counts }) {
     + 'recorded as a person used it and cut into sheets of pictures with '
     + `their time: ${Object.keys(counts).join(', ')}. You are not told `
     + 'which is which. Judge the movement as much as the stills. Rank '
-    + 'them from the weakest to the strongest against the points you '
-    + 'carry, and say for every site but the strongest why it is weaker. '
+    + 'them from the weakest to the strongest, and say '
+    + 'for every site but the strongest why it is weaker. '
     + 'Each reason names the aspect it is about, one of '
     + `${Object.keys(SEATS).join(', ')}. Answer JSON only: `
     + '{"weakestFirst":["<letter>",...],"why":{"<letter>":'
     + '[{"aspect":"<aspect>","why":"<what, where>"}]}}';
 }
-
-export const POINTS_TASK = 'These are sheets of one website recorded as a '
-  + 'person used it. Answer every point of the sector bar you carry about '
-  + 'this site, yes or no, from what you see on the sheets alone.';
 
 const fail = (m) => { throw new Error(`bar compare: ${m}`); };
 
@@ -105,29 +100,19 @@ export function readRanking(text, labels) {
   return { order, why: v.why };
 }
 
-/** The judge's answers to every point, or the step fails. */
-export function readPoints(answers, points) {
-  const left = points.filter((p) => !answers?.[p.id]).map((p) => p.id);
-  if (left.length > 0) fail(`no yes or no for: ${left.join(', ')}`);
-  return points.map((p) => ({ id: p.id, ...answers[p.id] }));
-}
-
 const back = (aspect, why) => ({ seat: SEATS[aspect] ?? SEATS.design,
   aspect: SEATS[aspect] ? aspect : 'design', why });
 
-/** Ours stands at or above the middle of its references, and no point
- * is answered no; what fails goes back to its seat. */
-export function verdictOf({ order, why }, ourLabel, points = []) {
+/** Ours stands at or above the middle of its references; what fails goes
+ * back to its seat. */
+export function verdictOf({ order, why }, ourLabel) {
   const beaten = order.indexOf(ourLabel);
   const refs = order.length - 1;
   const below = beaten < Math.ceil(refs / 2);
-  const no = points.filter((p) => !p.yes);
-  const returns = [
-    ...(below ? list(why[ourLabel]).map((r) => back(r.aspect,
-      String(r.why))) : []),
-    ...no.map((p) => back(p.aspect, `${p.id}: ${p.saw}`))];
-  return { weaker: below || no.length > 0, below, place: beaten + 1,
-    of: order.length, no: no.map((p) => p.id), returns };
+  const returns = below ? list(why[ourLabel]).map((r) => back(r.aspect,
+    String(r.why))) : [];
+  return { weaker: below, below, place: beaten + 1,
+    of: order.length, returns };
 }
 
 /** The references the comparison needs, or why it cannot run. */

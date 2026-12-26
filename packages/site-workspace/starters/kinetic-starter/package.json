@@ -1,0 +1,16 @@
+{
+  "name": "kinetic-starter",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "motion": "15.0.2"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  }
+}

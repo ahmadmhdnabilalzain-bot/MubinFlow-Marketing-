@@ -10,6 +10,7 @@ import * as say from "./ads-order-texts";
 import { type AdsMend, type AdsPlatform } from "./ads-ports";
 import { switchBuilt, want } from "./ads-switch";
 import type { AdsGo } from "./ads-order-plan";
+import { waitsOn } from "./ads-order-films";
 
 /** Every platform's campaign is built paused; a platform with no writer
  * yet, or a refusal (a plan above the account's limit), is a named wait. */
@@ -21,7 +22,7 @@ export async function build(r: AdsRun): Promise<AdsGo> {
   }
   delete r.s.held.release;
   for (const pp of r.s.plan!.platforms) {
-    if (r.s.built[pp.platform]) continue;
+    if (r.s.built[pp.platform] || waitsOn(r.s, pp.platform)) continue;
     // a share under the platform's own minimum is refused: nothing is
     // built, and the client is told once to raise the budget or drop it
     const f = r.s.plan!.forecast?.platforms.find((x) =>

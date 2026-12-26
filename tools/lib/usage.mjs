@@ -24,37 +24,30 @@ import path from "node:path";
 import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
   from "./claude-pair.mjs";
 import { geminiRefusal } from "./gemini-role.mjs";
-import { noteWorked } from "./worked-from.mjs";
 import { keepAnswer } from "./answer-keep.mjs";
-import { fileTalks } from "./talk-seat.mjs";
-import { actionContext, shaped, stripAnswer, takeFollowed }
-  from "./actions.mjs";
-import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
-  from "./action-gaps.mjs";
-import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
-import { barDoor, barHttp } from "./sector-bar-door.mjs";
+import { barHttp, needsOrder, returnsNote }
+  from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
 import { passedOf } from "./set-marks.mjs";
 import { makerWriteCall } from "./maker-write.mjs";
 import { outsiderCall } from "./outsider-door.mjs";
 import { cardKnowledge, cardWriteCall } from "./card-write.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
-import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
 import { takeRecord } from "./prompt-record.mjs";
+import { makerPages } from "./maker-pages.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
 import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
 import {
-  assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
+  assemble, checkOutput, REPO, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
 import { answerFaults } from './door-lines.mjs';
 import { PROMPT_MAX, READER_SYSTEMS, readerList }
   from './reader-prompts.mjs';
-import { modelOfAgent } from './seat-model.mjs';
 import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
@@ -384,29 +377,15 @@ function toLine(c, r, e, o) {
 /** The knowledge door (LEDGER 4sk): what a call of this caller's role
  * carries, or a refusal that is logged and thrown. */
 export function doorOf(c, dir) {
-  const a = actionContext();
-  const declared = [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])];
   const order = c.order ?? readOrderId(dir) ?? undefined;
-  // a call that names no action is given its step's (4zt)
-  const { actions, step: byStep } = isFilling() ? { actions: declared }
-    : actionsFor(declared, { step: c.step, askStep: c.askStep,
-      role: c.role, order, stepKind: c.stepKind });
   try {
-    const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
-      blind: c.blind,
-      service: c.services ?? c.service ?? readService(dir),
-      query: c.query, queries: c.queries, gate: c.gate, order, byStep,
-      stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
-      preBrief: c.preBrief, kind: c.kind ?? a.kind,
-      actionText: c.actionText ?? c.query,
-      renderModel: c.renderModel ?? a.model, filling: isFilling(),
-      picked: c.picked, actions });
-    if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
-      + "no pool record");
-    // the receipt of a piece reads this off the line (social-receipt)
-    if (a.pieceId && k.pool.guides) k.pool.guides = { ...k.pool.guides,
-      piece: a.pieceId };
-    return k;
+    const k = assemble(c.role, undefined, { jobsRoot: c.root,
+      step: c.step, blind: c.blind,
+      service: c.services ?? c.service ?? readService(dir), order,
+      preBrief: c.preBrief, gate: c.gate });
+    const pages = makerPages(c, { order, root: REPO });
+    return pages.block ? { ...k, guides: pages.block,
+      makerPages: pages.files, stepGuides: pages.fixed } : k;
   } catch (err) {
     if (err instanceof DoorRefusal) {
       fs.appendFileSync(path.join(dir, "door-refusals.jsonl"),
@@ -418,55 +397,11 @@ export function doorOf(c, dir) {
   }
 }
 
-/** A site call short of the website guide is refused before it is paid. */
-function refuseShort(c, k) {
-  const why = k && openingProblem(c.step, k.pool.guides);
-  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
-}
-
-/** A guide that is missing does not stop the call (4zo): the nearest
- * guides, or a provisional one from research, go with it, and the gap is
- * kept for the audit step. */
-async function withGapsFilled(k, c) {
-  if (!k.gaps?.length || isFilling()) return k;
-  const dir = gapDir(process.env, c.root);
-  // a step in no row has its guides already: recorded, never researched
-  const unlisted = k.gaps.filter((g) => g.undeclared).map((g) => ({
-    action: g.action, why: g.why, used: "nearest" }));
-  for (const g of unlisted) {
-    keepGap(dir, { action: g.action, missing: g.why, used: g.used });
-  }
-  const lacking = k.gaps.filter((g) => !g.undeclared);
-  const got = lacking.length ? await fillGaps(lacking, {
-    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk,
-    maker: c.role ?? "project-manager", say: talkSeat,
-    ...fileTalks(path.join(dir, "talks", `${c.job ?? "none"}.json`)) })
-    : { block: "", record: [] };
-  k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
-  return { ...k, guides: [k.guides, got.block].filter(Boolean)
-    .join("\n\n") };
-}
-
-/** A side of the guide talk, asked under its own role. */
-const talkSeat = (role, step, task, channel) => withUsage({ role,
-  step: `guide-talk-${step}` }, () => seatAsk({ channel,
-  model: modelOfAgent(role), system: "", task }));
-
-/** The research and check seats: metered like any call. */
-async function seatAsk(q) {
-  const { claudeAsk } = await import("./claude-ask.mjs");
-  return (await claudeAsk({ ...q, step: "guide-gap" })).text;
-}
-
 /** A review's notes judge work, they are not client copy: the copy's
  * size-word check (copyAmbitionFaults, 4rb) does not apply to them;
  * every other check does. */
 export const reviewFaults = (c, faults) => c.stepKind !== 'review'
   ? faults : faults.filter((f) => !f.startsWith('copyAmbitionFaults:'));
-
-/** The words a call carried: the rules, guides and passages. */
-const sentText = (k) => k
-  && [k.text, k.guides, k.passageBlock].join("\n");
 
 /** Judges an answer's text against the rules the call carried; a
  * breach is filed and thrown, so it is sent back before anyone sees
@@ -567,32 +502,6 @@ function promptOf(j) {
 /** Providers whose calls are an agent's thinking: they pass the door. */
 const DOOR_PROVIDERS = new Set(["anthropic", "google"]);
 
-/** The words of a request: its messages or parts and its system. */
-const wordsOf = (j) => [j?.system, j?.messages, j?.contents,
-  j?.requests].filter(Boolean).map((x) => typeof x === "string" ? x
-  : JSON.stringify(x)).join("\n");
-
-/** A provider's JSON answer without the guides line, and the line. */
-export function withoutGuides(buf) {
-  try {
-    const j = JSON.parse(buf.toString("utf8"));
-    const parts = j.content ?? j.candidates?.[0]?.content?.parts ?? [];
-    const said = [];
-    for (const p of parts.filter((x) => typeof x.text === "string")) {
-      const got = takeFollowed(p.text);
-      p.text = got.text;
-      if (got.followed) said.push(got.followed);
-    }
-    if (!said.length) return { buf, followed: null };
-    // an empty text block must not go back to the model in a tool turn
-    const full = (x) => x.text !== "";
-    if (j.content) j.content = j.content.filter(full);
-    else parts.splice(0, parts.length, ...parts.filter(full));
-    return { followed: said.join("; "), empty: parts.length === 0
-      || j.content?.length === 0, buf: Buffer.from(JSON.stringify(j)) };
-  } catch { return { buf, followed: null }; }
-}
-
 /** The text a model answered, from the provider's JSON; null if none. */
 function textOfAnswer(provider, buf) {
   try {
@@ -640,30 +549,24 @@ export async function gatedFetch(url, init = {}) {
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
-  // a render names the pool-carrying plan call that made its prompt
+  // a render names the rules-carrying plan call that made its prompt
   const render = isRender(r);
   if (render) {
     const lines = readUsage(dir);
-    const why = planProblem(c.planId, lines, r.json?.prompt)
-      ?? openingPlanProblem(c.step,
-      r.path, c.planId, lines);
+    const why = planProblem(c.planId, lines, r.json?.prompt);
     if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
   }
-  // only a call that SENDS text can carry the pool: reading a batch's
-  // results sends none, and its line files no pool (W-DOOR)
+  // only a call that SENDS text can carry the rules: reading a batch's
+  // results sends none, and its line files none (W-DOOR)
   const sends = r.method === "POST";
   if (sends) barHttp(c, r.provider);
-  const words = sends ? wordsOf(r.json) : "";
-  const k = DOOR_PROVIDERS.has(r.provider) && sends
-    ? await withGapsFilled(doorOf({ ...c,
-      actionText: c.actionText ?? words }, dir), c) : null;
-  refuseShort(c, k);
+  const k = DOOR_PROVIDERS.has(r.provider) && sends ? doorOf(c, dir) : null;
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
-  // a call that cannot carry the pool is refused, never sent; a picture
+  // a call that cannot carry the rules is refused, never sent; a picture
   // or film model is the one listed exception (LEDGER 4tz)
   if (k && !put.delivered && !put.exempt) {
-    fail(`job ${c.job ?? "none"}: the call cannot carry the pool: `
+    fail(`job ${c.job ?? "none"}: the call cannot carry the rules: `
       + `${put.why ?? "it was not delivered"}`);
   }
   // the cap is held on the request as made, before the door's text
@@ -683,47 +586,28 @@ export async function gatedFetch(url, init = {}) {
   let callId = crypto.randomUUID();
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
-  let res, buf, a, good, cut;
-  // the guides line alone is no answer: asked once more, both counted,
-  // and the second answer is treated as the first
-  for (let asks = 0; ; asks += 1) {
-    try {
-      res = await fetch(url, init);
-      buf = Buffer.from(await res.arrayBuffer());
-    } catch (err) {
-      append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
-        door }));
-      throw err;
-    }
-    const headers = Object.fromEntries([...res.headers]
-      .map(([k, v]) => [k.toLowerCase(), v]));
-    a = readAnswer(r, e, res.status, headers, buf);
-    good = res.status >= 200 && res.status < 300;
-    // an answer another model served is paid for, filed and not taken
-    const by = good && r.provider === "anthropic" && r.json?.model
-      ? answeredBy(buf) : null;
-    if (by && !servedExact(r.json.model, [by])) {
-      append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-        callId, door, outcome: "error" }));
-      takenFrom(r.json.model, [by]);
-    }
-    cut = k && good ? withoutGuides(buf) : { buf };
-    if (!cut.empty || asks > 0) break;
-    append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-      callId, door, outcome: "ok" }));
-    checkCap(c, dir, e, r.provider);
-    callId = crypto.randomUUID();
-    append(dir, toLine(c, r, e, { micros: null, outcome: "pending",
-      order, callId, basis: "pending", door }));
+  let res, buf;
+  try {
+    res = await fetch(url, init);
+    buf = Buffer.from(await res.arrayBuffer());
+  } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+      door }));
+    throw err;
   }
   const headers = Object.fromEntries([...res.headers]
     .map(([k, v]) => [k.toLowerCase(), v]));
+  const a = readAnswer(r, e, res.status, headers, buf);
+  const good = res.status >= 200 && res.status < 300;
+  // an answer another model served is paid for, filed and not taken
+  const by = good && r.provider === "anthropic" && r.json?.model
+    ? answeredBy(buf) : null;
+  if (by && !servedExact(r.json.model, [by])) {
+    append(dir, toLine(c, r, e, { ...a, status: res.status, order,
+      callId, door, outcome: "error" }));
+    takenFrom(r.json.model, [by]);
+  }
   if (k && good) {
-    buf = cut.buf;
-    if (cut.followed && door?.pool) door.pool = { ...door.pool,
-      guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
-    noteWorked(door, cut.followed, textOfAnswer(r.provider, buf),
-      sentText(k));
     const costUsd = a.micros == null ? null : a.micros / 1e6;
     await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
@@ -767,36 +651,6 @@ export async function gatedHttp(r) {
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
   return { status: res.status, headers,
     body: new Uint8Array(await res.arrayBuffer()) };
-}
-
-/** One run of a command seat; an answer that is the guides line alone is
- * asked once more, and costs what both cost. */
-async function asked(run, k) {
-  const a = await run(k);
-  const at = typeof a?.text === "string" ? a : a?.answer;
-  if (typeof at?.text !== "string" || !at.text.includes("<guides>")
-    || takeFollowed(at.text).text !== "") return a;
-  const b = await run(k);
-  const both = [a.costUsd, b.costUsd].every(Number.isFinite);
-  return { ...b, costUsd: both ? a.costUsd + b.costUsd : null };
-}
-
-/** The door, with the task's pages chosen by meaning when the caller
- * has a reader (`withUsage({ reader })`): picked before, handed in. */
-async function handedDoor(c, dir) {
-  const k = doorOf(c, dir);
-  if (!c.reader || !k.wants || c.queries) return k;
-  const { pickedPages } = await import("./picked-pages.mjs");
-  const picked = await pickedPages({ ...k.wants, query: c.query,
-    reader: c.reader });
-  return doorOf({ ...c, picked }, dir);
-}
-
-/** The door's knowledge for a call, with the sector bar in front. */
-async function doorWords(c, dir, bar) {
-  const filled = await withGapsFilled(await handedDoor(c, dir), c);
-  refuseShort(c, filled);
-  return bar ? bar.into(filled) : filled;
 }
 
 /** The door's own kind for the search reader: a short list of pages,
@@ -844,13 +698,8 @@ export async function gatedReader(spec, send) {
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
   if (spec.provider === "anthropic") pinned(spec.model);
-  // `query` is the task's words: the door retrieves passages for them
-  const c = { ...usageContext(), ...defined({ query: spec.query,
-    stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
-    queries: spec.queries, named: spec.named,
-    barJudge: spec.barJudge,
-    actions: spec.actions && [...(usageContext().actions ?? []),
-      ...spec.actions], actionText: spec.actionText }) };
+  const c = { ...usageContext(), ...defined({ stepKind: spec.stepKind,
+    answers: spec.answers }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
   // a rule read carries its own rules and nothing else (rule-door.mjs)
@@ -867,11 +716,13 @@ export async function gatedCommand(spec, run) {
   const card = spec.cardWrite ? cardWriteCall(spec) : null;
   if (spec.cardWrite && !card) fail(`job ${c.job ?? "none"}: only a card `
     + "writer's call may carry the card writer's words");
-  // the sector bar (5af): refused before any spend when it is not there
-  const bar = rule || out ? null : barDoor(c);
-  const own = write && bar ? bar.into(write.k) : (rule ?? write ?? out)?.k;
-  const packed = own ?? await doorWords(c, dir, bar);
-  const k = card ? cardKnowledge(packed) : packed;
+  if (!rule && !out) needsOrder(c);
+  const packed = (rule ?? write ?? out)?.k ?? doorOf(c, dir);
+  // what the last comparison sent back to this seat goes with its call
+  const back = rule || out ? "" : returnsNote(c);
+  const told = back ? { ...packed, prefix: `${packed.prefix}\n\n${back}` }
+    : packed;
+  const k = card ? cardKnowledge(told) : told;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -890,11 +741,8 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
-  let met;
   try {
-    a = await asked(run, k);
-    if (bar) ({ answer: a, met } = await bar.take(a,
-      () => asked(run, k), path.join(dir, "order-file")));
+    a = await run(k);
   } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
@@ -902,19 +750,6 @@ export async function gatedCommand(spec, run) {
   }
   // which of the set's texts the reading passed (set-marks.mjs)
   if (door.read) door.passed = passedOf(spec.ruleRead.task, a.text);
-  // the guides the seat says it followed, off the answer and onto the
-  // call's record (4zn)
-  const said = stripAnswer(a) ?? a?.followed;
-  const followed = shaped(said);
-  if (followed && !write && !card) door.pool = { ...door.pool,
-    guides: { ...door.pool.guides, followed } };
-  noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
-    .filter(Boolean).join("\n"),
-    rule || write || out ? "" : sentText(k));
-  if (met) door.bar = met;
-  if (followed && k.gaps?.length && !isFilling()) {
-    keepResults(gapDir(process.env, c.root), k.gaps, followed);
-  }
   // findings are not client work, so no output rules judge them
   if (!rule && !write && !out) await judged(dir, c, r, e, k, a, callId, order);
   append(dir, toLine(c, r, e, { ...reported(a.costUsd),

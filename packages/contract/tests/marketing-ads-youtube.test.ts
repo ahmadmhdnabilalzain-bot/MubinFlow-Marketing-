@@ -26,7 +26,8 @@ describe("YouTube", () => {
   });
   it("takes at least USD 5 a day, rounded up", () => {
     expect(ADS_MINIMUMS.youtube).toEqual({ aed: 19,
-      source: "skills/ppc-specialist/sources.md#S30" });
+      source:
+        "https://support.google.com/google-ads/answer/13695777" });
   });
   it.each([FILM, "https://youtu.be/dQw4w9WgXcQ",
     "https://youtube.com/shorts/dQw4w9WgXcQ?feature=share"])(

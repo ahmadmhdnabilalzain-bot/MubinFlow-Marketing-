@@ -81,7 +81,7 @@ describe("am-10: a draft that leaves the logo out", () => {
   it("tells the draft prompt that the council sets the logo", () => {
     const kept = { logo: "ink.svg", files: ["ink.svg", "paper.svg"],
       colours: ["0A0A0A"] };
-    const p = draftPrompt(input, kept, [], false, ["S1", "S2"], [])
+    const p = draftPrompt(input, kept, [], ["S1", "S2"], [])
       .replace(/\s+/g, " ");
     expect(p).toContain("The council sets the logo.");
     expect(p).toContain("logo file: ink.svg");
@@ -91,8 +91,8 @@ describe("am-10: a draft that leaves the logo out", () => {
       files: ["mubinflow-wordmark-ink.svg", "mubinflow-wordmark-paper.svg",
         "favicon.svg", "app-icon-180.png"] };
     for (const p of [
-      draftPrompt(input, kept, [], true, ["S1", "S2"], [["a", "b"], ["c"]]),
-      draftPrompt(input, kept, [], true, ["S1"], [["a"]], "avoid x")]) {
+      draftPrompt(input, kept, [], ["S1", "S2"], [["a", "b"], ["c"]]),
+      draftPrompt(input, kept, [], ["S1"], [["a"]], "avoid x")]) {
       const task = `${PREFACE}\n\n${p.slice(questionAt(p))}`;
       expect(task.length).toBeLessThanOrEqual(TASK_MAX - 20);
     }

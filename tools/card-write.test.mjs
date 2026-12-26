@@ -1,4 +1,4 @@
-// The card writer's door shape: the rules in force and its passages ride,
+// The card writer's door shape: the rules in force ride,
 // the whole guides do not, and the gates still stop a broken card.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -10,7 +10,7 @@ import { loadScope } from './lib/ledger-scope.mjs';
 import { ROOT } from './lib/craft-handover.mjs';
 import { gateCards, seatsOf } from './lib/concept-cards.mjs';
 import { ownOrder } from './lib/cards-test-kit.mjs';
-import { withKnowledge, withPassages } from './lib/model-door.mjs';
+import { withKnowledge } from './lib/model-door.mjs';
 
 const seat = seatsOf({})[0];
 const shape = { system: writerSystem(seat), files: [], guides: [] };
@@ -24,14 +24,12 @@ test('only a card writer\'s own words take this door', () => {
   assert.equal(cardWriteCall({ provider: 'openai', cardWrite: shape }), null);
 });
 
-test('the rules in force and the passages ride; the guides do not', () => {
+test('the rules in force ride; the guides do not', () => {
   const k = cardKnowledge(full);
   const system = withKnowledge(shape.system, k, '');
   assert.match(system, /^# Rules in force/);
   assert.ok(!system.includes('GGGG') && system.length < 200000,
     `${system.length}`);
-  assert.equal(withPassages('the sheet', k),
-    'the chosen passage\n\nthe sheet');
 });
 
 const idsIn = (text) => [...text.matchAll(/^- (\w+):/gm)].map((m) => m[1]);

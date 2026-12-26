@@ -31,7 +31,7 @@ describe("the product's services over the built host", () => {
     async () => {
       const h = await host(await freshDb());
       const s = hostServices(h);
-      for (const k of ["queue", "plan", "billing", "setup", "intake",
+      for (const k of ["queue", "billing", "setup", "intake",
         "changes", "switches", "meter", "orchestrator", "figures",
         "signup", "tools", "openClient"] as const) {
         expect(s[k], k).toBeDefined();

@@ -20,11 +20,6 @@
    "competitors?"
   ],
   "stage.taste-references": "Brand vibe and visual taste",
-  "q.references": [
-   "Share two or three websites you love, even outside your ",
-   "industry, and tell me in a few words what you like about ",
-   "each. No sites in mind? Say: show me three directions."
-  ],
   "q.feel": [
    "If your brand walked into a room, how would it feel?"
   ],
@@ -58,18 +53,6 @@
    "number or system), and who answers them?"
   ],
   "stage.local-details": "Local details",
-  "dir.dark-editorial-luxury": [
-   "Dark editorial luxury: deep tones, large type, slow ",
-   "reveals."
-  ],
-  "dir.clean-swiss-tech": [
-   "Clean Swiss tech: crisp grid, plain type, one sharp ",
-   "accent."
-  ],
-  "dir.warm-minimalist": [
-   "Warm minimalist: soft light tones, space and real ",
-   "photography."
-  ],
   "q.testimonials": [
    "Has a customer said something we may show? Send their exact ",
    "words in quotation marks, then their name, then (agreed) if they ",
@@ -101,11 +84,6 @@
    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟"
   ],
   "stage.taste-references": "هوية العلامة والذوق البصري",
-  "q.references": [
-   "شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا ",
-   "بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: ",
-   "اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": [
    "لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ",
    "ستتركه؟"
@@ -142,17 +120,6 @@
    "WhatsApp أو نظام)، ومن يردّ عليها؟"
   ],
   "stage.local-details": "التفاصيل المحلية",
-  "dir.dark-editorial-luxury": [
-   "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات ",
-   "هادئة."
-  ],
-  "dir.clean-swiss-tech": [
-   "تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون مميز ",
-   "واحد."
-  ],
-  "dir.warm-minimalist": [
-   "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية."
-  ],
   "q.testimonials": [
    "هل قال أحد العملاء كلامًا يمكننا عرضه؟ أرسل كلماته كما قالها ",
    "بين علامتي تنصيص، ثم اسمه، ثم (وافق) إذا وافق على نشرها، ",

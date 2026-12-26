@@ -1,5 +1,5 @@
 // What makes the flow map wrong (LEDGER 4ln): a stale file, a role
-// whose pack is missing or fails, a step with no gate in code.
+// with no model, a step with no gate in code.
 
 import { isUnwired } from './flow-map-probe.mjs';
 
@@ -49,13 +49,6 @@ export function mapProblems(map) {
   for (const [role, r] of Object.entries(map.roles)) {
     if (!r.agentFile) out.push(`role ${role}: no agents/${role}/agent.md`);
     if (!r.model) out.push(`role ${role}: no model`);
-    for (const id of r.packs) {
-      const p = map.packs[id];
-      if (!p?.exists) out.push(`role ${role}: pack ${id} is missing`);
-      else if (p.validation === 'FAIL') {
-        out.push(`role ${role}: pack ${id} fails validate-pack`);
-      }
-    }
   }
   return out;
 }

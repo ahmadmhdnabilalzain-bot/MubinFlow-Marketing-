@@ -49,6 +49,7 @@ const en = {
     + "them here.",
   filesAdd: "Add a picture or film",
   logoAdd: "Add your logo, for YouTube",
+  filmAdd: "Add the film file your YouTube link plays",
   filesSending: "Sending {name}: {pct}%",
   filesDone: "{name} is added.",
   fileFor: Object.fromEntries(Object.entries(ADS_MEDIA).map(([p, r]) =>
@@ -59,7 +60,6 @@ const en = {
   needs: Object.fromEntries(ADS_NEEDS.map((n) =>
     [n.field, { ask: n.ask, help: n.help }])),
   tier: "Package",
-  tierOpen: "Decide later",
   save: "Save my ads form",
   platform: { meta: "Facebook and Instagram", tiktok: "TikTok",
     google: "Google Search", youtube: "YouTube", snapchat: "Snapchat",
@@ -156,8 +156,9 @@ export default async function AdsForm({ searchParams }:
               defaultValue={was(n)} /></label>)}
       </fieldset>
       <label className="grid gap-1">{w.tier}
-        <select name="tier" className={input} defaultValue={was("tier")}>
-          <option value="">{w.tierOpen}</option>
+        <select name="tier" required className={input}
+          defaultValue={was("tier")}>
+          <option value="">{w.choose}</option>
           {ADS_TIERS.map((t) => <option key={t} value={t}>{w.tiers[t]}
           </option>)}</select></label>
       <Submit size="lg" block>{w.save}</Submit>

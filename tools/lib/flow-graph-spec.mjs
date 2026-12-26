@@ -40,12 +40,10 @@ export const NODES = [
     agents: [INTAKE_FIELDS.reviewer], reqs: ['enough-decision'] }),
   n('strategy', 'Strategy, brand and direction', { step:
     'strategy-chain', reqs: ['chain-signed'] }),
-  n('floorg', 'Floor guidelines from the studies, checked', {
-    codeAgents: ['floor-seat'],
-    reqs: ['floor-guidelines', 'floor-set'] }),
   n('pay', 'Brief confirmed, then the client pays in full', {
     step: 'payment', codeAgents: ['step:payment'],
-    reqs: ['pay-first', 'pay-ask', 'pay-gate', 'pay-invoice', 'pay-link',
+    reqs: ['floor-set', 'pay-first', 'pay-ask', 'pay-gate',
+      'pay-invoice', 'pay-link',
       'pay-order'] }),
   n('council', 'Council on different models', { step: 'council', seats: true,
     reqs: ['council-mix', 'council-run', 'council-slots', 'council-seats',
@@ -142,7 +140,7 @@ export const EDGES = [
     'go back to the chat', reqs: ['enough-loop'] }),
   e('enough', 'strategy', 'yes', { label: 'yes',
     reqs: ['enough-decision'] }),
-  e('strategy', 'floorg'), e('floorg', 'pay'), e('pay', 'council'),
+  e('strategy', 'pay'), e('pay', 'council'),
   e('council', 'distinct'),
   e('distinct', 'council', 'loop', { label: 'a pair is named: back to ' +
     'drafting', reqs: ['distinct-judge'] }),

@@ -44,9 +44,10 @@ export const MARKETING_INTAKE_LINE = {
    * says `none` or none of the `lacks` words. */
   skipIf: z.union([
     z.strictObject({ sector: z.literal(true) }),
-    // bound: id: a line id; left out once it holds a web address
+    // bound: id: a line id; left out once its answer does (true) or
+    // does not (false) give a website of their own
     z.strictObject({ line: z.string().min(1).max(40),
-      address: z.literal(true) }),
+      address: z.boolean() }),
     // bound: id: a line id and words of its answer
     z.strictObject({ line: z.string().min(1).max(40),
       is: z.string().min(1).max(40).optional(),
@@ -58,7 +59,11 @@ export const MARKETING_INTAKE_LINE = {
   touches: z.array(z.string().min(1).max(40)).optional(),
   /** A story: fewer words than this is not yet in hand. */
   // bound: count: words of one answer
+  /** At least one must be named: "none" does not close it. */
+  oneAtLeast: z.boolean().optional(),
   minWords: z.number().int().min(1).max(60).optional(),
+  /** Asking is the must: whatever the client answers closes it. */
+  free: z.boolean().optional(),
   /** The answer names exactly one of these. */
   // bound: id: a choice the later step reads
   oneOf: z.array(z.string().min(1).max(20)).optional(),

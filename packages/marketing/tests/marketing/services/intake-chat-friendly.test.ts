@@ -1,6 +1,6 @@
 // The audit of the order flow: the client is not asked what we know,
 // a licence is asked only of sectors that need one, "show me three
-// directions" is a normal answer, and confirming is one click or a
+// " is a normal answer, and confirming is one click or a
 // short yes in either language, with a friendly refusal otherwise.
 import { describe, expect, it } from "vitest";
 import { MARKETING_INTAKE_SERVICES, marketingClientArabicShown }
@@ -112,24 +112,16 @@ describe("the permit", () => {
   });
 });
 
-describe("three directions", () => {
-  it("is offered in every set, in both languages", () => {
-    for (const s of MARKETING_INTAKE_SERVICES) {
-      const q = marketingIntakeSet(s).stages.flatMap((x) => x.questions)
-        .find((x) => x.id === "references");
-      expect(q?.en.join(" ")).toContain("show me three directions");
-      expect(q?.ar.join(" ")).toContain(marketingClientArabicShown(
-        `intake-${s}`) ? "ثلاثة اتجاهات" : "three directions");
-    }
-  });
-  it("lets a client with no references go on", async () => {
+describe("the examples the client likes", () => {
+  it("lets a client with none go on", async () => {
+    const floor = NEW_FLOOR.map((f) => f.field === "references"
+      ? { field: "references", value: "none" } : f);
     const rig = await chatRig([() => ({ say: "What do you do?" }), () => ({
-      say: `Shall I send this? ${READBACK}`, floor: NEW_FLOOR, brief: BRIEF,
-      brandSource: BRAND_NONE, assets: GUARD.assets,
-      deliverables: LIST, directionPick: "warm-minimalist",
+      say: `Shall I send this? ${READBACK}`, floor, brief: BRIEF,
+      brandSource: BRAND_NONE, assets: GUARD.assets, deliverables: LIST,
       ready: true })]);
     await rig.chat.start(OPEN);
-    const r = await rig.chat.reply(CLIENT, "show me three directions");
+    const r = await rig.chat.reply(CLIENT, "none in mind");
     expect(r.ok && r.state.ready).toBe(true);
   });
 });

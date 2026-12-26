@@ -6,10 +6,11 @@ import { readFileSync } from "node:fs";
 import {
   MARKETING_ARTIFACTS, MARKETING_LIFECYCLE, marketingPayloadHash,
 } from "@payroll/contract";
-import { marketingPlan, marketingQueue, marketingSwitches } from
+import { marketingQueue, marketingSwitches } from
   "../../../src/marketing";
 import { action, uid } from "../kit";
 import { rig, type Rig } from "./kit";
+import { paidPlan } from "./paid-kit";
 
 const DIR = new URL(
   "../../../../contract/tests/fixtures/marketing/", import.meta.url);
@@ -106,30 +107,42 @@ export async function peopleRig(more: object = {}, stated?: any) {
   const r = await rig(more);
   const ports = r.ports as any;
   const queue = marketingQueue(ports, r.settings);
-  const cap = r.host.capabilities.billing;
-  const raw = marketingPlan(ports, r.billing, cap,
-    stated ? { stated } : {});
-  const plan = { approve: raw.approve, raw,
-    settle: (i: unknown) => raw.settle(cap, i) };
   const switches = marketingSwitches(ports, stated ? { stated } : {});
   const other = r.sign({ userId: "u-owner-9", name: "Zed Owner",
     role: "client-owner" }, "other-shop");
-  return { ...r, queue, plan, switches, other };
+  return { ...r, queue, switches, other };
 }
 export type PeopleRig = Awaited<ReturnType<typeof peopleRig>>;
 
-/** A client whose plan is approved, paid and settled, at level 1. */
+/** The plan record takes the period budget's two sums, as the lead has
+ * ruled the paid event will (the payment side's work); today's payment
+ * record holds no boost money. */
+async function nameBudgets(r: Rig) {
+  const store = r.host.ports.store as any;
+  const b = await store.get(r.client, "period-budget", "2026-12-01-31d");
+  const all = await store.list(r.client, "plan-approval");
+  const { record, version } = all.records[0];
+  const w = await store.replace(r.client, "plan-approval",
+    { ...record, budgets: b.record.budgets }, version);
+  if (!w.ok) throw new Error(w.message);
+}
+
+/** A client who paid the period and approved and released the plan's
+ * documents, at level 1. `planApproved` is set here by hand until the
+ * paid event sets it (the payment side's work). */
 export async function plannedRig(more: object = {}, stated?: any) {
   const r = await peopleRig(more, stated);
   await setSwitch(r, { planApproved: false });
   await storePlanDocs(r);
-  const a: any = await r.plan.approve({ session: r.owner, client: r.client,
-    id: uid(1), period: "2026-12-01-31d", cardRef: await r.card(),
-    documents: PLAN_DOCS.map((artifact) => ({ artifact, version: 1 })) });
-  if (!a.ok) throw new Error(a.message);
-  const s: any = await r.plan.settle({ client: r.client,
-    period: "2026-12-01-31d" });
-  if (!s.ok) throw new Error(s.message);
+  await paidPlan(r);
+  await nameBudgets(r);
+  await setSwitch(r, { planApproved: true });
+  for (const artifact of PLAN_DOCS) {
+    const doc = { session: r.owner, client: r.client, artifact, version: 1 };
+    await r.queue.approveDocument(doc);
+    const out: any = await r.queue.releaseDocument(doc);
+    if (!out.ok) throw new Error(`${artifact}: ${out.message}`);
+  }
   return r;
 }
 

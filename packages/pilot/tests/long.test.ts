@@ -27,7 +27,7 @@ describe("a long walk", () => {
       "Nothing is open: every step has been taken.");
     expect(stop?.lines.join(" ")).toMatch(/The client chose the standard/);
     const kinds = readEntered(folder).map((e) => e.kind);
-    expect(kinds).toContain("plan");
+    expect(kinds).toContain("pay");
     expect(kinds).toContain("release-document");
   }, 240_000);
 });

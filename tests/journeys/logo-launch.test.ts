@@ -23,7 +23,7 @@ import {
 } from "../../packages/contract/src";
 import { readZip } from "../../apps/web/src/server/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
-import { confirmLogoBrief, payAndStart, signUp, world, type World }
+import { payAndStart, signUp, world, type World }
   from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
@@ -71,7 +71,7 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
     floor: FLOOR(l), brief: [{ heading: "The business",
       text: "A home bakery in Dubai." }], deliverables: LIST,
     benchmarks: [], assets: { copy: false, photos: false, logo: false },
-    sector: SECTOR, directionPick: "refined-wordmark", ready: true }];
+    sector: SECTOR, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => wholeTurn(
@@ -135,11 +135,9 @@ const walk = (lang: Lang) => async () => {
   expect(signed.floor["feel"]!.value).toBe(FLOOR(lang)[4]!.value);
   expect(signed.floor["usages"]!.value).toBe(FLOOR(lang)[6]!.value);
   expect(signed.sector).toBe("food-drink");
-  expect(signed.directionPicked).toBe("refined-wordmark");
   say(`logo form signed: name "${signed.floor["names"]!.value}", sector `
     + `${signed.sector}, feelings "${signed.floor["feel"]!.value}", uses `
-    + `"${signed.floor["usages"]!.value}", direction `
-    + signed.directionPicked);
+    + `"${signed.floor["usages"]!.value}"`);
   t.did("logo-form");
   // 3. the read-back brief confirmed, the signed Stripe event pays
   const before = order.grossFils;
@@ -152,8 +150,7 @@ const walk = (lang: Lang) => async () => {
   expect(orderFile?.intake).toMatchObject({
     name: signed.floor["names"]!.value, sector: "food-drink",
     feelings: signed.floor["feel"]!.value,
-    uses: signed.floor["usages"]!.value,
-    direction: "refined-wordmark" });
+    uses: signed.floor["usages"]!.value });
   say(`order total before the payment ask: ${w.s.showAed(before)} on `
     + `${order.lines.length} lines (${order.lines.map((l) =>
       l.description).join("; ")})`);
@@ -171,7 +168,6 @@ const walk = (lang: Lang) => async () => {
     say(`+${min} min ${label}: ${ran.map((r) => `${r.slot.split(":")
       .pop()}:${r.state}`).join(", ")}`);
   };
-  await confirmLogoBrief(w, client, order.id);
   say("the client confirmed the logo brief");
   // 4. the concepts shown, each mailed with its page
   const work = await logoWorkOf(rec, client, order.id);

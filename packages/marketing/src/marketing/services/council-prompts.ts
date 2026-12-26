@@ -11,7 +11,6 @@ import {
 } from "@payroll/contract";
 import type { MarketingBrandKept } from "@payroll/contract";
 import { z } from "zod";
-import { coreItemsText, coreNeverText } from "./council-core";
 import { suiteRecord } from "./council-facts";
 import { conceptLimits } from "./council-limits";
 
@@ -83,29 +82,15 @@ const data = (name: string, text: string) =>
 /** The id a member says back to show it was given the core. */
 export const coreId = (i: MarketingCouncilInput) => i.core.hash.slice(0, 16);
 
-/** The core for a member that reads packs: where to read it, not the
- * text (it is the same text, in the pack; the council checks the read). */
-function coreManifest(i: MarketingCouncilInput): string {
-  return [`Core id ${coreId(i)}. Read these files of your pack with`,
-    "`read`, whole, before you answer:", ...i.core.files.map((f) =>
-      `- ${f}`), "and these sections:", ...i.core.sections.map((x) =>
-      `- ${x.file}: ${x.heading}`), "Cite item ids from them."]
-    .join("\n");
-}
-
-/** The intake and the website knowledge core, as the members see it.
- * `reads`: the member reads the core from its pack, not from here. */
-export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
-  reads = false): string {
+/** The intake and the owner's rules, as the members see it. */
+export function packet(i: MarketingCouncilInput,
+  kept: MarketingBrandKept): string {
   return [...(i.orderContext === undefined ? [] : [data("THE CLIENT IN "
     + "THEIR OWN WORDS and how far they mean to go: the Ambition leads "
     + "every concept; the first screens of the leaders are the standard",
   i.orderContext)]),
-  reads ? data("website knowledge core: where to read it (the checks "
-    + "your idea must meet once you have it; not the brief)",
-  coreManifest(i)) : data(`website knowledge core, id ${coreId(i)}: `
-    + "the owner's do's and don'ts, checks your idea meets once you have "
-    + "it; item ids are cited", i.core.text),
+  data(`the owner's rules, id ${coreId(i)}: checks your idea meets once `
+    + "you have it; rule ids are cited", i.core.text),
   data("the brand to keep: no concept changes it", `logo file: ${
     kept.logo}\n${otherLogos(kept)}colours: ${kept.colours.join(", ")}\n${
     brandRest(i)}`),
@@ -132,22 +117,10 @@ export function floorText(i: MarketingCouncilInput): string {
     + "(desktop, phone, footer, the way to the action), imagery, motion, "
     + "interaction, content clarity, speed, the phone experience. Concept "
     + "pictures are judged on the points a picture shows; built pages on "
-    + "all ten. The notes below say what each floor site does on them: "
-    + "they shape concept, design and build before the judge sees them.",
+    + "all ten.",
   `floor sites (${MARKETING_FLOOR_NO_RESKIN} Never copy their brand, `
     + "words or pictures either):",
-  ...f.sites.map((s) => `- ${s.name} ${s.url}`),
-  f.criteria.status === "pending"
-    ? "criteria: pending; the study files are not written yet."
-    : ["criteria files, read whole with `read`:", ...f.criteria.files
-      .map((x) => `- ${x}`)].join("\n"),
-  f.guidelines.status === "pending"
-    ? "guidelines: pending; they are not written yet."
-    : ["guidelines every concept, design and build must meet; the floor "
-      + "gate marks each met or not met, and one not met sends the work "
-      + "back:", ...f.guidelines.items.map((g) =>
-      `- ${g.id}: ${g.sentence} (gate: ${g.check})`)].join("\n")]
-    .join("\n");
+  ...f.sites.map((s) => `- ${s.name} ${s.url}`)].join("\n");
 }
 
 /** The other kept logo files, a line of their own; the first one is
@@ -169,8 +142,8 @@ function brandRest(i: MarketingCouncilInput): string {
 
 /** Round 1: sector, what makes the site attractive, extra value. */
 export const brainstormPrompt = (i: MarketingCouncilInput,
-  kept: MarketingBrandKept, reads = false) => [
-  packet(i, kept, reads), "",
+  kept: MarketingBrandKept) => [
+  packet(i, kept), "",
   "Round 1, brainstorm. Answer as JSON with four keys;",
   "three are paragraphs, each in full:",
   '{"sector": what this client\'s sector and',
@@ -181,13 +154,13 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
 
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
-  kept: MarketingBrandKept, notes: Note[], reads = false,
+  kept: MarketingBrandKept, notes: Note[],
   mine: readonly string[] = [], pools: readonly (readonly string[])[] = [],
   avoid?: string): string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
-  return [packet(i, kept, reads), "", data("round 1 notes of every member",
+  return [packet(i, kept), "", data("round 1 notes of every member",
     JSON.stringify(notes, null, 1)), "",
   data("strategy statements a concept may carry", ids), "",
   `Real product screens or outputs that may be shown: ${screens}.`,
@@ -219,8 +192,8 @@ export function draftPrompt(i: MarketingCouncilInput,
   '"heroTreatment", "suite" (' + suiteAsk(i) + '), "productAndWork",',
   '"motion",',
   '"pagePicturePrompt" (one picture prompt of the page),',
-  '"cites" (ids of core items your concept meets or avoids, like L2',
-  'or G18; only items of the files and sections the packet names),',
+  '"cites" (ids of the owner\'s rules your concept meets, like 4t;',
+  'only ids the list above holds),',
   '"statement" (the id given, such as "S3"),',
   '"shows" ("product", "output" or "none"), "screenIds" (screens or',
   'outputs, from the list), "sampleLabelled" (true when any sample',
@@ -235,13 +208,13 @@ export function draftPrompt(i: MarketingCouncilInput,
  * comes after it. */
 export function reviewPrompt(i: MarketingCouncilInput,
   kept: MarketingBrandKept, shown: { label: string;
-    draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
+    draft: MarketingCouncilDraft }[], backs: number): string {
   const rows = shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
     ({ label, ...c }));
   const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
-  return [packet(i, kept, reads), "",
+  return [packet(i, kept), "",
     data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
-    "", ...(reads ? [`The drafts cite: ${cited.join(", ")}.`, ""] : []),
+    "",
     `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
     "ones as a set: whole designs that differ from each other, bold,",
@@ -259,12 +232,11 @@ const hidden = (shown: { label: string; draft: MarketingCouncilDraft }[]) =>
  * the main review it opens with the packet, so the cache reads it. */
 export function refillReviewPrompt(i: MarketingCouncilInput,
   kept: MarketingBrandKept, shown: { label: string;
-    draft: MarketingCouncilDraft }[], reads = false): string {
+    draft: MarketingCouncilDraft }[]): string {
   const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
-  return [packet(i, kept, reads), "",
+  return [packet(i, kept), "",
     data("refill drafts, drafter hidden", JSON.stringify(hidden(shown),
-      null, 1)), "", ...(reads ? [`The drafts cite: ${cited.join(", ")}.`,
-      ""] : []), "Refill review. These drafts replace ones the judge of",
+      null, 1)), "", "Refill review. These drafts replace ones the judge of",
   "distinctness dropped. Back each that is a whole design, right for the",
   "client, bold, and different from the others shown; reject the rest.",
   'Answer {"verdicts": [{"label": "R1", "backs": true, "why": "one',

@@ -13,21 +13,21 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact", "source": "seo-specialist/playbooks/keyword-research.md",
+     "id": "contact",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer", "source": "seo-specialist/playbooks/keyword-research.md",
+     "id": "offer",
      "en": [
-      "In one plain sentence, what do you sell and who is your",
-      "ideal buyer?"
+      "Tell me fully what you sell: each thing you offer, who it is",
+      "for, what it costs or the range, and what sets you apart."
      ]
     },
     {
-     "id": "goal", "source": "seo-specialist/playbooks/keyword-research.md",
+     "id": "goal",
      "en": [
       "What should people searching for you do next: call,",
       "book, buy or read, and which searches matter most?"
@@ -35,7 +35,6 @@
     },
     {
      "id": "whyUs",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
@@ -43,27 +42,20 @@
     },
     {
      "id": "buyer",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
-      "and who decides? A few words or a voice note is enough."
+      "and who decides? Tell me all you can; a voice note is fine."
      ]
     },
     {
      "id": "today",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
@@ -71,11 +63,20 @@
     },
     {
      "id": "notReady",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
      ]
+    },
+    {
+     "id": "socialPages", "field": "socialPages", "required": true,
+     "en": [
+      "Send the links to your social media pages, such as",
+      "Instagram, or say you have none."
+     ],
+     "what": "Their social pages", "usedBy": ["all/client-brief"],
+     "readFrom": [], "inHand": "The links, or none", "answer": "fact",
+     "ownYes": true
     }
    ]
   },
@@ -84,16 +85,14 @@
    "questions": [
     {
      "id": "references",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
-      "Name two or three sites that show up well in search for",
-      "your field, or that you admire, and tell me what you",
-      "like about each.", "No sites in mind? Say: show me three directions."
+      "When you search for what you sell, which sites that come",
+      "up do you like? Say what you like in each, or say none.",
+      "Only if you like: it is never a must."
      ]
     },
     {
-     "id": "feel", "source": "seo-specialist/playbooks/keyword-research.md",
-     "en": ["Which kind of search should we go after first?"],
+     "id": "feel", "en": ["Which kind of search should we go after first?"],
      "choices": [
       {"en": "buyers ready to act"},
       {"en": "questions people ask while they compare"},
@@ -101,11 +100,8 @@
      ]
     },
     {
-     "id": "assets", "source": "seo-specialist/playbooks/content-gap-brief.md",
-     "en": [
-      "Which of these do you have, and which should we create:",
-      "a keyword list, service pages, a logo? Name each."
-     ]
+     "id": "assets",
+     "en": ["Do you have a keyword list already? Send it, or say", "none."]
     }
    ]
   },
@@ -114,7 +110,6 @@
    "questions": [
     {
      "id": "services",
-     "source": "seo-specialist/playbooks/keyword-research.md",
      "en": [
       "List your main products or services, and any terms or",
       "brands we must never target."
@@ -122,7 +117,6 @@
     },
     {
      "id": "language",
-     "source": "seo-specialist/playbooks/multilingual-seo.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
@@ -130,7 +124,6 @@
     },
     {
      "id": "deliverables",
-     "source": "seo-specialist/playbooks/keyword-research.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
@@ -143,13 +136,9 @@
    "questions": [
     {
      "id": "tools",
-     "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": ["Which tools or reports do you already use for keywords?"]
     },
-    {
-     "id": "launch", "source": "seo-specialist/playbooks/first-90-days.md",
-     "en": ["By what date do you need the keyword map?"]
-    }
+    {"id": "launch", "en": ["By what date do you need the keyword map?"]}
    ]
   },
   {
@@ -157,7 +146,6 @@
    "questions": [
     {
      "id": "spellings", "field": "spellings", "required": true,
-     "source": "seo-specialist/playbooks/multilingual-seo.md",
      "en": [
       "Do your buyers spell your name or services in several",
       "ways in Arabic or English? List the ones you know."
@@ -172,20 +160,6 @@
   }
  ],
  "guardrails": {
-  "directions": [
-   {
-    "id": "buyer-intent-first",
-    "en": ["Buyer-intent first: searches that end in a call or", "a sale."]
-   },
-   {
-    "id": "questions-and-topics",
-    "en": ["Questions and topics: what people ask before they", "choose."]
-   },
-   {
-    "id": "near-me-local",
-    "en": ["Near-me and local: area names, opening hours,", "maps."]
-   }
-  ],
   "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

@@ -15,7 +15,8 @@ export function marketingTaskId(client: string,
       ...(s.version > 1 ? [String(s.version), String(s.by)] : []));
   }
   return marketingKeyedId("task", client, s.kind, s.artifact,
-    s.period ?? "-", s.key ?? "-", String(s.version), String(s.by));
+    s.period ?? "-", s.key ?? "-", String(s.version), String(s.by),
+    ...(s.job === undefined ? [] : [s.job]));
 }
 
 /** What is on file of a document the maker is to revise: its status,
@@ -76,8 +77,8 @@ const READ_SIGNER = " Read the document in parts with `artifact_read`, in "
   + "read to the end of those parts: the host refuses it.";
 const READ_REVIEWER = " Read the document in parts with `artifact_read`: "
   + "the outline (no part), then the part `ledger` and the part "
-  + "`answers` where it has any, then every section your checklist "
-  + "names (part `sections`), each to its last page. A long part is "
+  + "`answers` where it has any, then every section under review "
+  + "(part `sections`), each to its last page. A long part is "
   + "paged by `cursor`. Do not review what you have not read: the host "
   + "refuses it.";
 

@@ -98,7 +98,7 @@ async function sourceReadyOf(ports: MarketingFactsPorts,
   return ok.some(Boolean);
 }
 
-function haveOf(d: Doc): MarketingHaveDoc {
+export function marketingHaveOf(d: Doc): MarketingHaveDoc {
   const e = d.envelope;
   return { artifact: e.artifact, version: e.version, status: e.status,
     clientApproved: e.clientApproval !== undefined,
@@ -223,7 +223,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
       o.reason === MARKETING_NO_BUDGET),
     conditions: held.held, major,
     standing: standing.records.map((r) => r.record), docs: stored,
-    have: stored.map(haveOf),
+    have: stored.map(marketingHaveOf),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
     regulated: marketingMustReleasePublic(pr.record),
     paidAdvertising: marketingPaidOf(pr.record),

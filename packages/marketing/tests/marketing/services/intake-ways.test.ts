@@ -130,7 +130,7 @@ describe("every way it can go differently", () => {
     expect(r.ok).toBe(false);
   });
   it("'you decide' is never an answer, taste or fact", () => {
-    for (const q of fields("website")) {
+    for (const q of fields("website").filter((x) => !x.free)) {
       expect(marketingLineRefusal(q, "you can decide")).toBeDefined();
     }
   });
@@ -198,6 +198,16 @@ describe("every way it can go differently", () => {
       [{ field: first, value: "three" }]);
     expect(r.state.floor[touched]).toBeUndefined();
     expect(marketingIntakeOpen(r.state)).toContain(touched);
+  });
+  it("and what hangs on those lines in turn", () => {
+    const floor = Object.fromEntries(["rebrand", "tradeName", "names"]
+      .map((f) => [f, { value: "one", at: AT }]));
+    const r = after(chat("website",
+      { floor: { ...floor, site: { value: "none", at: AT } } }),
+    [{ field: "rebrand", value: "a new name" }]);
+    expect(r.state.floor["tradeName"]).toBeUndefined();
+    expect(r.state.floor["names"]).toBeUndefined();
+    expect(r.state.ready).toBe(false);
   });
   it("a client who goes quiet: kept, on hold, open where it stopped",
     () => {

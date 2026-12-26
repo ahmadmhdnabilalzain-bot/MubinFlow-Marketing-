@@ -62,7 +62,7 @@ class Budget {
 
 const failedAnswer = (reason: string): Answered => ({ model: "",
   state: "failed", reason, turns: 0, seconds: 0, costMicros: 0,
-  answer: "", shape: "none", actions: [], packFilesRead: [] });
+  answer: "", shape: "none", actions: [] });
 
 /** Runs an eval; returns the result, ready to write. */
 export async function runEval(o: EvalOptions): Promise<ResultFile> {

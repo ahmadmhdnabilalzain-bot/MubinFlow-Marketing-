@@ -47,7 +47,7 @@ export async function main() {
   // owner's holds stand (4oj, 4ok judging; 4tr visual making). Only a
   // dry run, with stand-in agents, goes on.
   if (!process.argv.includes('--dry')) {
-    await ensureReferences({ pack: ['logo-designer'] });
+    await ensureReferences({});
   }
 
   // The order file every agent call is given first (LEDGER 4kh, 4px).
@@ -164,8 +164,7 @@ export async function main() {
   if (!verified.paid) fail('the verified event did not pay the order');
   await add({ kind: 'paid' });
   s = await tick('after payment: the logo brief');
-  if (s.step !== 'brief-approval') fail(`no brief to confirm: ${s.step}`);
-  await add({ kind: 'brief-approved', said: 'yes', at: iso() });
+  if (s.step !== 'routes') fail(`expected routes, got ${s.step}`);
   s = await tick('after payment: five routes');
   if (s.step !== 'pick') fail(`expected pick, got ${s.step}`);
   const sets = st.get('sets.json');

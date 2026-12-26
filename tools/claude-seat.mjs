@@ -18,7 +18,7 @@ import { seatWorkProblem } from "./lib/seat-work.mjs";
 import { isWarm, markWarm } from "./lib/prefix-warmth.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./lib/seat-cost.mjs";
-import { withKnowledge, withPassages } from "./lib/model-door.mjs";
+import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
@@ -95,7 +95,7 @@ async function oneCall(a, { model, system, task, step }) {
       task) }, async (k) => {
     const full = withKnowledge(system, k);
     const j = JSON.parse(await claude(model, full,
-      withPassages(task, k)));
+      task));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});

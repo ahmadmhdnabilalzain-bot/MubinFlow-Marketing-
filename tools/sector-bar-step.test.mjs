@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { barCompareStep, BAR_REPAIRS } from './lib/sector-bar-step.mjs';
-import { barCompareProblems, readPoints, readRanking, verdictOf }
+import { barCompareProblems, readRanking, verdictOf }
   from './lib/sector-bar-compare.mjs';
 import { cutInto, fetchSheets, kindOf, referenceSheets, sameCounts }
   from './lib/sector-bar-sheets.mjs';
@@ -58,9 +58,8 @@ function world(over = {}) {
   return { dir, file, walk };
 }
 
-/** A judge: ours stands above `beaten` references, one call for each;
- * `no` points fail. */
-const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
+/** A judge: ours stands above `beaten` references, one call for each. */
+const judge = (beaten, asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
   if (q.step === 'talk') {
@@ -70,13 +69,6 @@ const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
         ? '{"settled":false,"words":"The concept is weak."}'
         : had('I have it.');
     return { ...base, text };
-  }
-  if (q.step === 'review') {
-    const points = barFor({ sector: 'software' }).points;
-    return { ...base, text: '', barAnswers: Object.fromEntries(points
-      .map((p) => [p.id, no.includes(p.id)
-        ? { yes: false, aspect: 'motion', saw: 'nothing moves at all' }
-        : { yes: true, saw: 'seen plainly on the sheets' }])) };
   }
   const label = q.files.find((f) => f.bytes.toString().startsWith('ours'))
     .name.split('-')[1];
@@ -95,29 +87,22 @@ const deps = (w, ask, extra = {}) => ({ ask, walk: w.walk,
 const step = (w, ask, extra, maker) => barCompareStep({ file: w.file,
   jobNumber: 'J1', maker, flow: undefined, deps: deps(w, ask, extra) });
 
-test('blind: letters only, the same sheets of every walk, then every '
-  + 'point of our site alone', async () => {
+test('blind: letters only, the same sheets of every walk, one call for '
+  + 'each reference', async () => {
   const w = world();
   const asked = [];
-  assert.deepEqual(await step(w, judge(2, [], asked)), { ok: true });
+  assert.deepEqual(await step(w, judge(2, asked)), { ok: true });
   // one blind call for each reference, never more than 20 pictures
-  const ranks = asked.slice(0, -1);
-  const check = asked.at(-1);
-  assert.ok(asked.length > 1);
+  const ranks = asked;
   assert.equal(ranks.length, STUDIES.length);
-  assert.equal(asked.length, STUDIES.length + 1);
-  assert.ok(asked.every((q) => q.files.length <= 20));
+  assert.ok(asked.length > 0 && asked.every((q) => q.files.length <= 20));
   const [rank] = ranks;
   const sent = `${rank.task} ${rank.files.map((f) => f.name).join(' ')}`;
   for (const s of STUDIES) assert.doesNotMatch(sent, new RegExp(s.store));
   assert.equal(rank.step, 'rank');
   assert.equal(rank.files.length, 2 * 3 * 3);
-  assert.equal(check.step, 'review');
-  assert.equal(check.files.length, 3 * 4);
-  assert.ok(check.files.every((f) => f.bytes.toString().startsWith('ours')));
   const entry = read(w.file).barCompare[0];
   assert.equal(entry.place, 3);
-  assert.equal(entry.points.length, 4);
   // the next run is the reviewer's (page-review.test.mjs); once their
   // look has passed, the comparison itself is not asked for again
   const order = read(w.file);
@@ -138,19 +123,6 @@ test('planted: below the middle goes back, each reason to its seat',
     assert.match(barCompareProblems(order, 1, w.file).join(), /middle/);
     assert.match(barCompareProblems({ ...order, barCompare: [] }, 1,
       w.file).join(), /was not compared/);
-  });
-
-test('planted: above every reference, one point answered no still fails',
-  async () => {
-    const w = world();
-    const r = await step(w, judge(3, ['any-2']));
-    assert.equal(r.ok, false);
-    assert.match(r.message, /film-producer: any-2: nothing moves/);
-    const [entry] = read(w.file).barCompare;
-    assert.equal(entry.below, false);
-    assert.deepEqual(entry.no, ['any-2']);
-    assert.match(barCompareProblems(read(w.file), 1, w.file).join(),
-      /any-2/);
   });
 
 test('the middle: three references need two beaten', () => {
@@ -180,25 +152,20 @@ test('the builder is told its reasons and builds again, bounded',
 test('planted: too few references with sheets never passes', async () => {
   const w = world();
   const asked = [];
-  const none = await step(w, judge(2, [], asked), { frames: (row, st) =>
+  const none = await step(w, judge(2, asked), { frames: (row, st) =>
     referenceSheets(row, st, sheets(2, ['main'])) });
   assert.match(none.message, /at least 3 are needed/);
   assert.equal(asked.length, 0);
 });
 
-test('planted: an unanswered point, a hold or no sector stops it',
-  async () => {
-    const w = world();
-    const half = async (q) => (q.step === 'review'
-      ? { text: '', barAnswers: {} } : judge(2)(q));
-    await assert.rejects(step(w, half), /no yes or no for: any-1/);
-    const held = world();
-    const r = await step(held, judge(2), { loop: config(true) });
-    assert.match(r.message, /held by the owner/);
-    assert.match((await step(world({ sector: undefined }), judge(2)))
-      .message, /no sector row/);
-    assert.ok(STAND_IN);
-  });
+test('planted: a hold or no sector stops it', async () => {
+  const held = world();
+  const r = await step(held, judge(2), { loop: config(true) });
+  assert.match(r.message, /held by the owner/);
+  assert.match((await step(world({ sector: undefined }), judge(2)))
+    .message, /no sector row/);
+  assert.ok(STAND_IN);
+});
 
 test('an owner-judged order waits for the owner', async () => {
   const w = world({ ownSite: true, judgeBy: 'owner' });
@@ -212,7 +179,6 @@ test('a ranking that skips a site or gives no reason is refused', () => {
   assert.throws(() => readRanking(JSON.stringify({ weakestFirst: labels,
     why: { A: [{ aspect: 'taste', why: 'does not look good' }] } }),
   labels), /known aspect/);
-  assert.throws(() => readPoints({}, [{ id: 'any-1' }]), /any-1/);
 });
 
 test('recordings are cut into walks by name; the store is read by the '

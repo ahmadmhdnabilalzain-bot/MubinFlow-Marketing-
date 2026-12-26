@@ -9,7 +9,7 @@ import { appLine } from "../../../../lib/app-lines";
 import { idParam } from "../../../../lib/params";
 import { logoScreen } from "../../../../server/logo-view";
 import { requireClientPerson } from "../../../../server/seat";
-import { Brief, Change, Feedback, Files, Gets, Ideas, Send }
+import { Change, Feedback, Files, Gets, Ideas, Send }
   from "./parts";
 import { heldWords } from "./words";
 
@@ -38,8 +38,7 @@ export default async function Logo({ params, searchParams }: {
     </p> : null}
     {early ? <Card>{w("not-open")}</Card> : null}
     <Gets w={w} />
-    {v.brief ? <Brief order={order} text={v.brief} lang={lang} /> : null}
-    {!early && !v.brief && v.ideas.length === 0
+    {!early && v.ideas.length === 0
       ? <Card>{w("waiting")}</Card> : null}
     {v.ideas.length > 0 && !v.done ? <Ideas v={v} order={order} w={w}
       src={(id) => withBase(`/client/logo/${order}/idea/${id}`)} /> : null}

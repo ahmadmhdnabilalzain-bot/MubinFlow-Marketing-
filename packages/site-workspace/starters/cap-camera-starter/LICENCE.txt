@@ -1,0 +1,6 @@
+All CC0 1.0, Poly Haven, retrieved 2026-12-14:
+- hdr/studio_small_09_1k.hdr, Sergej Majboroda
+- models/ceramic_vase_02, James Ray Cock
+- models/brass_vase_03, Rico Cilliers
+- models/brass_diya_lantern, Bhargav Kubal
+- models/marble_bust_01, Rico Cilliers

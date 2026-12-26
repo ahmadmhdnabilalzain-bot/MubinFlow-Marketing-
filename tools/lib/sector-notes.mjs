@@ -65,10 +65,10 @@ export async function ensureSectorNotes(sector, o = {}) {
   return out;
 }
 
-/** Why a run over these files is refused, or null: a folder, a
- * reference outside the sector, or any reference when no sector is
- * given. A file outside the references clone, and the owner's films,
- * are not references and pass. */
+/** Why a run over these files is refused, or null: a folder, a file
+ * outside the references clone (a client's film is never noted in
+ * org/motion-notes), a reference outside the sector, or any reference
+ * when no sector is given. The owner's films pass. */
 export function refusal(files, sector, o = {}) {
   const clone = path.resolve(o.refDir ?? refsDir());
   const allowed = sector === undefined ? new Set()
@@ -79,8 +79,11 @@ export function refusal(files, sector, o = {}) {
     if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) {
       return `${f} is a folder: the references are not described in bulk`;
     }
-    const inClone = abs.startsWith(`${clone}${path.sep}`);
-    if (!inClone || abs.startsWith(path.join(clone, OWN_FILMS))) continue;
+    if (!abs.startsWith(`${clone}${path.sep}`)) {
+      return `${f} is outside the reference clone: only reference films `
+        + 'are noted here (a client\'s film stays on its order)';
+    }
+    if (abs.startsWith(path.join(clone, OWN_FILMS))) continue;
     if (!allowed.has(abs)) {
       return `${f} is a reference outside the order's sector `
         + `${sector ?? '(none given)'}`;

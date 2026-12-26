@@ -5,7 +5,7 @@
 // call goes through the usage gateway (job INT-motion-notes, role
 // motion-notes); a note below the floor of 4os is asked for again, up
 // to three more times, then reported, never used.
-import { claimAudit } from './film-watch-hold.mjs';
+import { claimAudit, claimClientFilm } from './film-watch-hold.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -280,14 +280,14 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
  * (nothing is stored then). `analystAsks` is the question of the seat
  * that asked for the sheet, watching again. */
 export async function describeVideo(file, { usage, date, root, askFn,
-  voiceAsk, withVoice = true, analystAsks }) {
+  voiceAsk, withVoice = true, analystAsks, claim = claimAudit }) {
   const measured = measureVideo(file);
   const mime = MIME_OF(file);
   if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
   const sha256 = hashOf(new Uint8Array(fs.readFileSync(file)));
   // a paid study watch: one film's audit first (5au). A test's ask sends
   // nothing and claims nothing
-  if (!askFn || askFn.paidStudy) claimAudit(sha256);
+  if (!askFn || askFn.paidStudy) claim(sha256);
   const segs = planSegments(measured.durationS);
   const done = [];
   let asks = 0;
@@ -342,15 +342,18 @@ export async function addVoice(file, { usage, root, voiceAsk }) {
  * valid note is never described again. Never frames: a film that falls
  * short after its asks is a gap, thrown. Returns { text, note, made }. */
 export async function describeFilm(file, { usage, root, askFn, date,
-  withVoice = false } = {}) {
+  withVoice = false, claim, gate } = {}) {
   const dir = root ?? path.dirname(file);
   const hash = hashOf(new Uint8Array(fs.readFileSync(file)));
   let note = readNote(hash, dir);
   const made = !note || note.sha256 !== hash
     || noteProblems(note).length > 0;
   if (made) {
+    // a film a seat is shown is a client's: claimed beside its note
     const r = await describeVideo(file, { usage, root: dir, askFn,
-      withVoice, date: date ?? new Date().toISOString().slice(0, 10) });
+      withVoice, claim: claim ?? ((h) => claimClientFilm(h, dir,
+        { jobs: usage?.root, ...gate })),
+      date: date ?? new Date().toISOString().slice(0, 10) });
     if (!r.note) {
       throw new MotionNoteGap(`${path.basename(file)}: the description `
         + `fell short after ${r.asks} asks: ${(r.problems ?? []).join('; ')}`);

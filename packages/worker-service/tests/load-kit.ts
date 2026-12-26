@@ -11,6 +11,7 @@ import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingDemoCapabilities, marketingFixture }
   from "@payroll/marketing/marketing";
 import { scripted } from "../../pilot/tests/kit";
+import { pilotPay } from "../../pilot/src/enter-pay";
 import type { ProdHost } from "../../host-prod/src";
 import type { ServicePorts } from "../src/types";
 import { readWork } from "../src/work";
@@ -224,14 +225,6 @@ async function answering(h: ProdHost, svc: {
   return n;
 }
 
-/** One uuid for each client's plan, so a second answer is the same
- * act, as the pilot's decision id makes it. */
-function stableId(client: string) {
-  const h = createHash("sha256").update(`load:${client}`).digest("hex");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${
-    h.slice(17, 20)}-${h.slice(20, 32)}`;
-}
-
 /** The plan is approved once, over every plan document: a client with
  * work still queued or running is not asked yet (the pilot asks only
  * when the walk has ended). */
@@ -254,20 +247,19 @@ async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
     best.set(e.artifact, Math.max(best.get(e.artifact) ?? 0, e.version));
   }
   if (best.size === 0) { refusals.push("plan: no plan documents"); return 0; }
-  const card = await h.ports.payments.saveCard(client,
-    { providerRef: "pm_demo_a1" });
-  if (!card.ok) {
-    refusals.push(`card ${JSON.stringify(card).slice(0, 120)}`);
-    return 0;
+  const paid = await pilotPay({ ports: h.ports } as never,
+    { client, period, people: { owner: OWNER } } as never,
+    "2026-12-06T09:00:00.000Z");
+  if (!paid.ok) { refusals.push(`pay ${paid.why}`); return 0; }
+  let moved = 0;
+  for (const [artifact, version] of best) {
+    const doc = { session, client, artifact, version };
+    await svc.queue.approveDocument!(doc);
+    const out = await svc.queue.releaseDocument!(doc);
+    if (!out.ok) refusals.push(`plan ${JSON.stringify(out).slice(0, 200)}`);
+    else moved = 1;
   }
-  const a = await svc.plan.approve({ session, client,
-    id: stableId(client), period, cardRef: card.cardRef,
-  documents: [...best].map(([artifact, version]) => ({ artifact,
-    version })) });
-  if (!a.ok) refusals.push(`plan ${JSON.stringify(a).slice(0, 200)}`);
-  if (a.ok) await svc.plan.settle(h.pg.capabilities.billing,
-    { client, period });
-  return a.ok ? 1 : 0;
+  return moved;
 }
 
 export const T0 = Date.UTC(2026, 11, 7, 6);

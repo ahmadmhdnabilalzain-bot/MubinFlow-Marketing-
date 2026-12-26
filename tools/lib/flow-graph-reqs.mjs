@@ -53,12 +53,6 @@ export const GREQS = [
     'sector, and a sector with none uses the whole set', probes: [fn(
     'packages/contract/src/marketing-floor.ts', 'marketingFloorFor',
     'packages/contract/tests/marketing-floor.test.ts')] },
-  { id: 'floor-guidelines', ledger: '4mj', text: 'the creative ' +
-    'director\'s agent turns the floor studies into guidelines, a ' +
-    'different Claude model (Opus) checks them, and the gate marks each met',
-  probes: [fn('tools/lib/council-gate.mjs', 'floorProblem',
-    'tools/council-gate.test.mjs'), fn('tools/lib/brand-source.mjs',
-    'nextStep', 'tools/council-gate.test.mjs')] },
   { id: 'floor-judge', ledger: '4mg, 4mi, 4mw', text: 'the judge seat ' +
     'compares ours with the sector\'s floor sites, blind; ours must be ' +
     'at least the best floor score on every point and noticeably above ' +

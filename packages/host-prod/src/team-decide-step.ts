@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import type { ProdHost } from "./build";
 import { askRetry } from "./launch-held";
 import { readerOf, REPO } from "./model-ask";
-import type { Seat } from "./read-back-website";
+import type { Seat } from "./team-decide";
 import type { jobsEnv, RunnerStep } from "./runner-steps";
 import { decideMatters, type DecideDeps } from "./team-decide";
 

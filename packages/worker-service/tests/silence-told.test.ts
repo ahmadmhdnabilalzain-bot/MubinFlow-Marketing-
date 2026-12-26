@@ -14,7 +14,10 @@ const ports = (hours: number | null = 48) => ({ notify: { put: async () =>
   ({ ok: true }) }, store: { get: async (_c: string, col: string) =>
   col === "settings"
     ? { ok: true, record: { silenceApprovesAfterHours: hours } }
-    : { ok: false, code: "not-found" } } }) as never;
+    : { ok: false, code: "not-found" },
+  // the approval wakes the orders that waited for the logo (4lu)
+  transaction: async (_c: string, fn: (tx: unknown) => unknown) =>
+    fn({ get: async () => ({ ok: false }) }) } }) as never;
 const SHOWN: LogoEvent[] = [{ kind: "intake" }, { kind: "brief-confirmed" },
   { kind: "paid" }, { kind: "routes", set: 1, routes: 5, at: at(0) },
   { kind: "picked", concept: "c1-1", at: at(0) },

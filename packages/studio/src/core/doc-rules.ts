@@ -48,6 +48,6 @@ export const DOC_RULES: readonly DocEntry[] = [
       'any level: full-frame scale 20 per cent per second'],
     call: 'checkLevel(1, [{ subject: "Title", travelPx: 24 }]).refusals',
     expected: ['Title: travel is 24 px, over the limit of 12 px at '
-      + 'motion level 1 (skills/motion-design/restraint.md).'],
+      + 'motion level 1.'],
   },
 ];

@@ -28,7 +28,10 @@ import type { FixDoors } from "../../worker-service/src/search-fix-step";
 import { proposeForOrder, type PageReader } from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
-export type Ask = (a: { role: string; system: string; task: string }) =>
+export type Ask = (a: { role: string; system: string; task: string;
+  /** Pictures and films the seat looks at (tools/lib/claude-ask.mjs). */
+  files?: readonly { name: string; bytes: Uint8Array;
+    note?: unknown }[] }) =>
   Promise<string>;
 
 type Level = "high" | "medium" | "low";
@@ -182,6 +185,13 @@ export function fixesOf(o: DoorOpts): FixDoors | undefined {
 }
 
 /** The ports of the search machine over the real audits and the door. */
+/** What is known of the client, after the task's own facts: their
+ * examples among it, so a judge reads what the writer read (5dv). */
+const knownOf = async (o: DoorOpts, client: string | undefined) => {
+  const known = client ? await o.profile?.(client) : undefined;
+  return known ? `\n${known}` : "";
+};
+
 export function searchDoors(o: DoorOpts): SearchPorts {
   const read = reader(o.out, o);
   const fixes = fixesOf(o);
@@ -198,18 +208,21 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       }
       return geoFindings(site, a, o);
     },
-    approve: async (set, seat, said) => {
+    approve: async (set, seat, said, client) => {
       const text = await o.ask({ role: seat, system: SYSTEM,
         task: JSON.stringify({ ...shown(set),
-          ...(said ? { said: turnsOf(said) } : {}) }) });
+          ...(said ? { said: turnsOf(said) } : {}) })
+          + await knownOf(o, client) });
       return { seat, ...verdictOf(text), at: "" };
     },
-    answer: async (set, open) => replyOf(await o.ask({
+    answer: async (set, open, client) => replyOf(await o.ask({
       role: "seo-specialist", system: MAKER,
-      task: JSON.stringify({ ...shown(set), open }) })),
-    rule: async (set, talk) => replyOf(await o.ask({ role: talk.ruler!,
-      system: RULING, task: JSON.stringify({ ...shown(set),
-        turns: turnsOf(talk) }) })),
+      task: JSON.stringify({ ...shown(set), open })
+        + await knownOf(o, client) })),
+    rule: async (set, talk, client) => replyOf(await o.ask({
+      role: talk.ruler!, system: RULING,
+      task: JSON.stringify({ ...shown(set), turns: turnsOf(talk) })
+        + await knownOf(o, client) })),
     have: async (who, talk) => receiptOf(await o.ask({ role: who,
       system: HAVE, task: talk.answer! })),
     store: async (order: SearchOrder, files) => {

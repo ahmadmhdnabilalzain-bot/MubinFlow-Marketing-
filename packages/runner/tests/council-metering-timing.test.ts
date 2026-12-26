@@ -143,8 +143,8 @@ describe("TIMING: a limit fits the phase and the model", () => {
   });
 });
 
-describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
-  it("files one service's pool, not all six, and is refused with none",
+describe("DOOR: a sitting carries the rules of its service only (4tz)", () => {
+  it("files one service's rules, not all six, and is refused with none",
     async () => {
       const { marketingCouncilMembers } = await import(
         "../src/council-members");
@@ -152,7 +152,7 @@ describe("DOOR: a sitting carries the pool of its service only (4tz)", () => {
         service: "social-content" });
       await seat!.ask(ask("draft"));
       const l = lines().find((x) => x.outcome === "ok");
-      expect(l.pool.services).toEqual(["social-content"]);
+      expect(l.rules.services).toEqual(["social-content"]);
       const [bare] = marketingCouncilMembers(JOB, { root: ROOT });
       await expect(bare!.ask(ask("draft"))).rejects.toThrow(/no service/);
     }, 60_000);

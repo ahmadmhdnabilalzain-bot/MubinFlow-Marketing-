@@ -7,6 +7,7 @@ import { Badge } from "../../../../components/ui/badge";
 import { Card } from "../../../../components/ui/card";
 import { platformParam, signsAlone } from "../../../../lib/platforms";
 import { kit } from "../../../../server/host";
+import { mayConnect } from "../../../../server/paid-connect";
 import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
@@ -18,6 +19,7 @@ import {
 } from "@payroll/contract";
 import { loadServer } from "../../../../server/load";
 
+const WAITS = "mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn";
 const ADS_DOOR = "../../../../packages/host-prod/src/ads-accounts.ts";
 type AdsDoor = { ADS_WIRED_DOORS: Partial<Record<string, object>>;
   adsAccountsOver(h: unknown): Promise<
@@ -53,6 +55,15 @@ async function adsPage(id: string, order: string | undefined) {
     redirect("/client/connect/google-ads");
   }
   const t = await getTranslations("me.connect");
+  // the connector is asked only for a paid order
+  if (order && !await mayConnect(seat, order)) {
+    return <div className="rise mx-auto max-w-md">
+      <h1 className="text-3xl font-semibold tracking-tight">
+        {t("title", { p: ADS_PLATFORM_NAMES[id]! })}</h1>
+      <p role="status" data-testid="after-payment"
+        className={WAITS}>{t("afterPayment")}</p>
+    </div>;
+  }
   const button = await adsButton(id, order, seat.client);
   if (!button) return notFound();
   const { url, replies } = button;
@@ -101,6 +112,7 @@ export default async function Connect({ params, searchParams }:
   const typed = v?.links.find((l) => l.platform === platform)?.url;
   const linked = v?.connections.find((c) => c.platform === platform
     && c.state === "linked");
+  const paid = await mayConnect(seat);
   const { connect } = await kit();
   const why = connect.why(platform);
   const name = p(platform);
@@ -147,7 +159,9 @@ export default async function Connect({ params, searchParams }:
         <input type="hidden" name="platform" value={platform} />
         <Button type="submit" variant="outline" size="sm">
           {t("disconnect")}</Button></form>
-    </Card> : why ? <p role="status" data-testid="not-available"
+    </Card> : !paid ? <p role="status" data-testid="after-payment"
+      className={WAITS}>{t("afterPayment")}</p>
+      : why ? <p role="status" data-testid="not-available"
       className="mt-4 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
       {t("notAvailable")}</p>
       : !signsAlone(platform)

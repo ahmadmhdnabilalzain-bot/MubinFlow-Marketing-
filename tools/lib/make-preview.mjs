@@ -21,7 +21,7 @@ import { loopConfig } from './gen-loop-config.mjs';
 // the pool segments of the website service go to the writer and the
 // judge with the order's context (4ty, 4tz)
 const POOL = (c = loopConfig()) => poolBlock(['website'], c);
-const withPool = (ctx, p) => `${ctx}\n\n[pool segments]\n${p.text}`;
+const withPool = (ctx, p) => `${ctx}\n\n[rules of the services]\n${p.text}`;
 import { sharedOf } from './make-text.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { dirOf, json, logEvent, refuse, rel, uae } from './make-util.mjs';

@@ -30,7 +30,6 @@ import { buildConnectors, type Built } from "./connectors";
 import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
-import { searchPart } from "./search-part";
 import { healthPort } from "./health";
 import { pgKeyValue, pgRecords } from "./kv";
 import { operatorService, type OperatorService } from "./operator";
@@ -79,11 +78,6 @@ export type HostDeps = {
   /** For a test only: stands in for the model that reads a mail which
    * states a sum (5ca). The real host gives none. */
   mailReader?: MarketingMailReader;
-  /** What the knowledge search has on this machine (search-part.ts). */
-  search?: import("./search-part").SearchState;
-  /** Set by the real commands: a making or reviewing step stops when
-   * the knowledge search cannot run in full. */
-  strictSearch?: boolean;
   /** Seams for the finishing engines (a Resolve session, a Python). */
   finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -91,6 +85,9 @@ export type HostDeps = {
   /** The one clock of the host, in milliseconds (the machine's if
    * unset): every part takes its time from it and from nothing else. */
   now?: () => number;
+  /** For a test only: the launch lock's file (4cg). The real host gives
+   * none, so it reads `org/gate.json`. */
+  site?: import("./owner-site").OwnerSiteFile;
   /** The ports that read a client's Instagram page and make the
    * report (the host's own reader behind `igStudyPorts`); without
    * them the order's study step ends as "not connected". */
@@ -108,6 +105,8 @@ export type ProdHost = Omit<PgHost, "close"> & {
   site: SiteWiring;
   /** The host's one clock. */
   time: HostClock;
+  /** A test's launch lock; unset on the real host. */
+  launch?: import("./owner-site").OwnerSiteFile;
   /** The sign-up service gives the applier of payment call-backs. */
   useCallback(fn: (body: string, signature: string) =>
     Promise<{ ok: boolean }>): void;
@@ -288,6 +287,7 @@ Promise<ProdHost> {
     openShared: (token: string) => openShared(share, token),
     tries: marketingPgTries(db),
     time: d.time,
+    ...(d.site ? { launch: d.site } : {}),
     ...inner, report: () => parts.report(d.time.iso()),
     setPart: (id: string, state: PartState, note: string) =>
       parts.set(id, state, note), close: async () => {
@@ -344,7 +344,6 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     tools: { ...toolParts(d, ports, vendors),
       ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
-    ...(d.strictSearch ? { strictSearch: true } : {}),
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
     ...(d.study ? { study: studyStep(pgRecords(db, d.time.iso), d.study,
@@ -360,7 +359,6 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
-  searchPart(parts, d.search);
   return { finishing, operator, alerts, queue, site,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },

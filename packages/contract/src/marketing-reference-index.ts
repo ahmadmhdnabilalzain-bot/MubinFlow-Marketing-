@@ -5,14 +5,13 @@
 // kind, sector or aspect throws; there is no fallback to everything.
 import { z } from "zod";
 import floor from "../../../org/reference-floor.json";
-import guide from "../../../org/floor-guidelines.json";
+import study from "../../../org/rule-data/study-sectors.json";
 import added from "../../../org/sector-additions.json";
 
 /** There is no `general` sector (LEDGER 4pg): a label of it fails. */
 export const MARKETING_NOT_A_SECTOR = "general";
-/** The 22 sector ids of the sector guideline study. */
-export const MARKETING_STUDY_SECTORS: readonly string[] = (guide.sectors as
-  { sector: string }[]).map((s) => s.sector);
+/** The 22 sector ids the list starts from. */
+export const MARKETING_STUDY_SECTORS: readonly string[] = study.sectors;
 /** The sector list: the study's and those the flow added (LEDGER 4pi). */
 export const MARKETING_SECTORS: readonly string[] = [
   ...MARKETING_STUDY_SECTORS, ...(added.sectors as { sector: string }[])

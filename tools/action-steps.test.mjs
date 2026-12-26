@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { actionMap, documentActions, ROOT } from './lib/actions.mjs';
+import { actionMap, isDocument, ROOT } from './lib/actions.mjs';
 import { rowOf, stepTable } from './lib/action-steps.mjs';
 
 // the files that make an order's model calls: social, website, logo
@@ -29,7 +29,7 @@ const TEMPLATED = /^x([-_]x)*([-_](en|ar|tx|repair(-x)?|review))?$/;
 // not the step of a model call
 const NOT = new Set(['spec', 'pick-lock', 'done', 'ready-to-judge',
   'answers-x-vx', // a document's own guides (action-steps docsOf)
-  'intake', 'logo-job', 'floor-guidelines',
+  'intake', 'logo-job',
   'council-record', 'website-concept', 'documents-ready', 'generate',
   'documents-approved', 'documents-changed', 'site-icons', 'none', 'x',
   'optimise-pictures', 'draft', 'review', 'adjust', 'make', 'guide-audit',
@@ -45,7 +45,7 @@ export function namesIn(text, film = false) {
 }
 
 const known = (name, table) => NOT.has(name) || !!rowOf(name, table)
-  || !!table.askSteps[name] || documentActions(name).length > 0;
+  || !!table.askSteps[name] || isDocument(name);
 
 export const unlisted = (text, table = stepTable(), film = false) =>
   namesIn(text, film).filter((n) => !known(n, table));

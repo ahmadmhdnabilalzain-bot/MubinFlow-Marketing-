@@ -40,6 +40,8 @@ export type MarketingStep = {
    * client's scope excuses them. The signer's words say who. */
   excused?: string[];
   person?: "client";
+  /** The job of the order a brief step is for: one brief an order. */
+  job?: string;
   screen?: MarketingScreenId;
   standing?: string;
 };

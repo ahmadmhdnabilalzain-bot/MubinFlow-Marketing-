@@ -9,6 +9,7 @@ import { dirOf } from './make-util.mjs';
 import { orderContext } from './order-context.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
+import { cleared, newWords } from './talk-maker.mjs';
 import { settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -62,19 +63,24 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
   const { talks, save } = fileTalks(path.join(dirOf(ctx.file), 'docs',
     'website-build-talks.json'));
   let talk = talks.findLast((t) => t.id.startsWith(`${prefix}#`));
+  const answer = (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
+    data('the question', question)}\n\n${data('the material', material)}`);
   try {
     if (!talk || unsettled(talk)) {
-      talk = await settle(talks, { id: nextTalkId(talks, prefix),
+      const id = nextTalkId(talks, prefix);
+      talk = await settle(talks, { id,
         channel: 'studies-choice', opener: BUILDER, answerer: DIRECTOR,
         about: 'The builder was handed the study material.',
         event: 'opener', answer: material, save,
         read: async (t) => verdictOf(await say(BUILDER, 'read',
           `${RECEIPT}\n\n${data('the material', material)}${added(t)}`)),
-        again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\n\n${
-          data('the question', question)}\n\n${data('the material',
-          material)}`),
+        again: answer,
+        act: newWords(talks, id, material, (task) => say(DIRECTOR, 'answer',
+          `${ANSWER}\n\n${data('the material', material)}\n\n${task}`),
+        (task) => say(BUILDER, 'confirm', task), save),
         ...bossTalk((role, step, task) => say(role, step, task)) });
     }
+    cleared(talk);
   } catch (e) {
     return { refusal: { ok: false, code: 'failed', message: 'website-build: '
       + `the opening talk is not confirmed: ${e.message}` } };

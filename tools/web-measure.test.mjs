@@ -3,10 +3,10 @@
 // is refused or shortened.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { LIST_MARK, LINE_MARK, measure, measureBlockList }
   from './lib/web-measure.mjs';
+import { blockSection } from './lib/web-block-list.mjs';
 
 test('under the mark nothing is said; over it a warning, never a fault',
   () => {
@@ -34,7 +34,7 @@ test('the generator logs the measure and still passes', () => {
   const r = spawnSync(process.execPath, ['--import', 'tsx',
     'tools/gen-web-blocks.mjs', '--check'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
-  const list = fs.readFileSync('skills/web-blocks/placeable.md', 'utf8');
+  const list = blockSection();
   const big = Math.ceil(list.length / 3.5) > LIST_MARK;
   assert.equal(/warning: the block list is \d+/.test(r.stderr), big);
 });

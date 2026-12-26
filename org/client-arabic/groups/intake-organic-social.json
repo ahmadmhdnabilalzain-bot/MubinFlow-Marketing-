@@ -23,12 +23,6 @@
    "competitors? Name them if you can."
   ],
   "stage.taste-references": "Taste and references",
-  "q.references": [
-   "Share two or three social accounts you love, even outside ",
-   "your industry, and tell me in a few words what you like ",
-   "about each. No sites in mind? Say: show me three ",
-   "directions."
-  ],
   "q.feel": [
    "If your feed were a person, how would it come across?"
   ],
@@ -46,17 +40,7 @@
   ],
   "stage.technical-launch": "Technical and launch",
   "q.launch": "By what date should the first posts go live?",
-  "stage.local-details": "Local details",
-  "dir.polished-premium-feed": [
-   "Polished premium feed: a calm grid, strong photography, ",
-   "few words."
-  ],
-  "dir.playful-short-video": [
-   "Playful short-video first: reels, trends and fast cuts."
-  ],
-  "dir.warm-community": [
-   "Warm community: people, behind the scenes and replies."
-  ]
+  "stage.local-details": "Local details"
  },
  "ar": {
   "name": "التواصل الاجتماعي العضوي",
@@ -82,11 +66,6 @@
    "اذكرهما إن أمكن."
   ],
   "stage.taste-references": "الذوق والمراجع",
-  "q.references": [
-   "شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، حتى من ",
-   "خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا ",
-   "شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
-  ],
   "q.feel": "لو كان حسابك شخصًا، فكيف سيبدو للناس؟",
   "q.feel.c0": "أنيق وراقٍ",
   "q.feel.c1": "مرح وسريع ويواكب الاتجاهات",
@@ -102,15 +81,6 @@
   ],
   "stage.technical-launch": "الجوانب التقنية والإطلاق",
   "q.launch": "في أي تاريخ يجب أن تُنشر أولى المنشورات؟",
-  "stage.local-details": "التفاصيل المحلية",
-  "dir.polished-premium-feed": [
-   "حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة."
-  ],
-  "dir.playful-short-video": [
-   "فيديو قصير مرح أولًا: Reels واتجاهات ومقاطع سريعة."
-  ],
-  "dir.warm-community": [
-   "مجتمع دافئ: وجوه الناس وكواليس العمل والردود."
-  ]
+  "stage.local-details": "التفاصيل المحلية"
  }
 }

@@ -165,8 +165,8 @@ export function knownText(drops, noise = {}) {
     "stood when check 11 (card fidelity) was built: ids and fingerprints",
     "only. Check 11 fails on a drop not listed here, and on a row here",
     "that the card now carries (remove it). The list only shrinks:",
-    "`node tools/pool.mjs fidelity` lists the clauses behind it for the",
-    "lead; fix the card, then drop the row. `noise` holds the hits that",
+    "The check names each new clause; fix the card, then drop the row.",
+    "`noise` holds the hits that",
     "are only fragments of a split owner quote: id, fingerprint, reason."],
   known, ...(Object.keys(noise).length ? { noise } : {}) }, null, 1)}\n`;
 }

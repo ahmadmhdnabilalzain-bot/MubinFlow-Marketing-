@@ -12,6 +12,7 @@ import { withBase } from "../../../../lib/base-path";
 import { pageTitle } from "../../../../lib/page-title";
 import { advertiserNumber } from "../../../../server/connect-names";
 import { kit } from "../../../../server/host";
+import { mayConnect } from "../../../../server/paid-connect";
 import { requireClientPerson } from "../../../../server/seat";
 import { setupOf } from "../../../../server/data/mine-setup";
 import { disconnectPlatform } from "../../actions";
@@ -29,6 +30,7 @@ export default async function AdsAccount({ searchParams }: {
   const setup = await setupOf(seat, seat.client);
   const linked = setup.ok ? setup.value.connections.find((x) =>
     x.platform === "tiktok-ads" && x.state === "linked") : undefined;
+  const paid = await mayConnect(seat);
   const { connect } = await kit();
   const typed = q.advertiser?.trim();
   const ready = typed && advertiserNumber(typed);
@@ -52,7 +54,9 @@ export default async function AdsAccount({ searchParams }: {
         <input type="hidden" name="platform" value="tiktok-ads" />
         <Button type="submit" variant="outline" size="sm">
           {c("disconnect")}</Button></form>
-    </Card> : off ? <p role="status" data-testid="not-available"
+    </Card> : !paid ? <p role="status" data-testid="after-payment"
+      className={WARN}>{c("afterPayment")}</p>
+      : off ? <p role="status" data-testid="not-available"
       className={WARN}>{c("notAvailable")}</p> : <>
       <form method="get" className="mt-4 grid gap-2">
         <label className="text-sm font-medium" htmlFor="advertiser">

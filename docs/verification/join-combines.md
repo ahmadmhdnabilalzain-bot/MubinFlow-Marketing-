@@ -138,3 +138,21 @@ Against `claude/w-old-pool-cut` (`7fdd20d04e`):
 
 Red on this branch until `w-full-talks-b` joins: rows `5dp-line` and
 `5dp-toldcut`.
+
+## Tests changed on the join
+
+- hand-over-draft: draft-row floor 26 to 18. Nine rows left and one
+  arrived; each with its cause is written above the test.
+- mail-reader-door: the stand-in reader gives the `words` of its own
+  that the watcher now requires.
+## Old-pool cut onto join-chat (5dt)
+- queue.ts: spend sink and long-run alarm kept; strict search gone.
+- council-round.ts: no time limit (join) and no files-read map (cut).
+- record.ts: end-event guard kept; no files-read list.
+- runner.ts: long-run watch kept; pack reading, strict search, timer gone.
+- intake-agents.ts: long first message read in parts kept; pack tools gone.
+- floor-guide-question.test.ts: deleted with the guard it tested.
+- Flow map and rules register rebuilt.
+Runner test files the cut deletes (packages/runner/tests), all pack reading:
+council-floor-guidelines, floor-seats, knowledge, pack-scope, packs,
+review-retrieval, search-strict.

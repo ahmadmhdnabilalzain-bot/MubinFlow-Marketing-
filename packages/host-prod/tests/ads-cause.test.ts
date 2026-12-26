@@ -8,6 +8,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { adsCauseView, adsDoorsOf, adsFormStore, fileAdsCause, liftAds }
   from "../src";
+import { CLIENT_WORDS_MAX } from "../../client-api/src/limits";
 import { pgRecords } from "../src/kv";
 import { CLIENT, freshDb, host } from "./kit";
 
@@ -101,7 +102,7 @@ describe("a cause the client files", () => {
   it("is refused empty, too long, or under another's order", async () => {
     const w = await world();
     for (const [seat, a] of [[me, { about: "all", words: " " }],
-      [me, { about: "all", words: "x".repeat(501) }],
+      [me, { about: "all", words: "x".repeat(CLIENT_WORDS_MAX + 1) }],
       [me, { about: "radio", words: "late" }],
       [{ client: "another", name: "X" }, { about: "all", words: "late" }],
     ] as const) {

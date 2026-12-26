@@ -31,6 +31,13 @@ Promise<{ code: string; message: string } | undefined> {
   if (typeof wait === "string") {
     return { code: "form-not-filled", message: wait };
   }
+  if (wait?.code === "order-waits") {
+    // said only where the client has another order that is not paid
+    const others = (await d.book.orders(o.client))
+      .some((x) => x.id !== o.id && x.state !== "paid");
+    return others ? { code: wait.code, message: `${wait.message} `
+      + "Your other orders are saved too." } : wait;
+  }
   if (wait) return wait;
   if (!services?.length || !d.listMissing) {
     return { code: "list-not-complete", message: "Your order waits: we "

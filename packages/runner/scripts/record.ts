@@ -27,8 +27,7 @@ export function fileSink(dir: string, name: string): RunSink {
     } else if (e.kind === "end") {
       put(`## End: ${e.state} (${e.reason})\n\nturns ${e.turns}, `
       + `usage ${JSON.stringify(e.usage)}, cost ${e.costMicros / 1e6} USD, `
-      + `${e.seconds.toFixed(1)} s\n\nfiles read:\n${
-        e.packFilesRead.map((f) => `- ${f}`).join("\n")}\n`);
+      + `${e.seconds.toFixed(1)} s\n`);
     }
   } };
 }

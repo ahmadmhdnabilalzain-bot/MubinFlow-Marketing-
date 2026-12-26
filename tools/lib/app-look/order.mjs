@@ -8,7 +8,6 @@ import { writeAtomic } from '../atomic-write.mjs';
 import { orderFileProblems } from '../step-gates.mjs';
 import { doneProblems } from '../step-loop.mjs';
 import { jobDir } from '../usage.mjs';
-import { receiptFaults } from '../social-receipt.mjs';
 
 export const CLIENT = 'mubinflow-app-look';
 export const STEPS = ['app-read', 'app-directions', 'app-pick',
@@ -59,13 +58,6 @@ export function recordProblems(order, rec) {
   }
   if (rec.done) out.push(...doneProblems(rec));
   return out;
-}
-
-/** A step a seat made or judged opened its guides in every call (4zt). */
-export function guideFaults(file, order, artifact) {
-  const at = jobDir(dirOf(file), order.job);
-  return receiptFaults({ dir: at, keepIn: path.join(dirOf(file), 'receipts'),
-    artifact });
 }
 
 /** Files a record on the order; throws with every reason it may not. */

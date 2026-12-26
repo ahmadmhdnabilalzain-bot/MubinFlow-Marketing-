@@ -9,7 +9,7 @@ import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { gatedCommand, jobDir, writeCap } from './usage.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
-import { barAnswer, withSector } from './sector-bar-testkit.mjs';
+import { withSector } from './sector-bar-testkit.mjs';
 import { emptyReview } from './gen-loop-testkit.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
 
@@ -91,7 +91,7 @@ export async function dryRun(deps) {
       askStep: c.step, estimateUsd: 0.01 }, async (k) => {
       const said = await loop({ ...c, segments: [...String(c.carried)
         .matchAll(/## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
-      return { ...said, text: said.text + barAnswer(k), costUsd: 0.01,
+      return { ...said, text: said.text, costUsd: 0.01,
         units: {} };
     }));
   const real = globalThis.fetch;

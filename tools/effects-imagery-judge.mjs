@@ -80,7 +80,7 @@ const readOut = () => fs.existsSync(VERDICTS)
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  await ensureReferences({});
   process.env.MF_JOBS_ROOT ??= path.join(OUT, 'jobs');
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const usage = await import('./lib/usage.mjs');

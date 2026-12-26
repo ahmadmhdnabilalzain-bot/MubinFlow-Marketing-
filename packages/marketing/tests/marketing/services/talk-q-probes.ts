@@ -10,6 +10,8 @@ import { adsPreviewOver }
 import { ADS_TALKS } from "../../../../worker-service/src/ads-talk";
 import { C as ADS_CLIENT, ORDER, rig as adsRig, START }
   from "../../../../worker-service/tests/ads-kit";
+import { yesSigner }
+  from "../../../../worker-service/tests/ads-sign-kit";
 import { scriptedWith, verdicts, YES } from "./intake-chat-kit";
 import { CLIENT, m2aRig } from "./m2a-kit";
 import { answer, close, talkOf } from "./talk-kit";
@@ -31,7 +33,7 @@ function adDoor(versions: string[], down = () => false) {
       // the reader accepts a ruling it is shown; the history says "best"
       : q.question.includes("have the ruling") ? "clear"
         : q.material.includes("best") ? "stop" : "clear", why: "read",
-    costMicros: 0 }), () => START), () => START);
+    costMicros: 0 }), yesSigner, () => START), () => START);
   const talk = async () => (await a.records.get<{ talks: unknown[] }>(
     ADS_TALKS, `${ADS_CLIENT}/${ORDER}/${PLAN.id}`))!.talks[0];
   return { show: () => preview.show(ADS_CLIENT, ORDER, PLAN), talk };

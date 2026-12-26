@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { assertDeliverable, assetRecordOf, generate, HELD_NOTE } from
   "./lib/gen-loop.mjs";
-import { openPool, POOL_MODULE } from "./lib/gen-loop-pool.mjs";
+import { openPool } from "./lib/gen-loop-pool.mjs";
 import { recordProblems, sha } from "./lib/gen-loop-record.mjs";
 import { config, fakeModel, fakeRender, job } from
   "./lib/gen-loop-testkit.mjs";
@@ -173,15 +173,13 @@ test("media: pre-make runs before any render, final renders the plan",
     assert.equal(log.length, 0);
   });
 
-test("the loop opens W-POOL's real pool when no stub is named", () => {
-  assert.equal(fs.existsSync(POOL_MODULE), true);
+test("5dt: with no stub the loop opens the owner's rules only", () => {
   const p = openPool({ id: "j", service: "logo" });
   assert.deepEqual(p.services, ["logo-and-identity"]);
-  assert.equal(p.segments[0].id, "logo-and-identity/rules");
+  assert.deepEqual(p.segments.map((x) => x.id),
+    ["logo-and-identity/rules"]);
   assert.match(p.segments[0].sha, /^[0-9a-f]{16}$/);
   assert.match(p.segments[0].text, /system text/);
-  assert.ok(p.segments.some((x) => x.id ===
-    "logo-and-identity/order-steps"));
 });
 
 test("a made picture's asset record names model, route and loop id",
@@ -203,3 +201,11 @@ test("a made picture's asset record names model, route and loop id",
       model: fakeModel(), render: draw });
     assert.throws(() => assetRecordOf(held, where), /not delivered/);
   });
+
+test('a segment naming a page of the old pool is refused (5dt)', () => {
+  for (const f of ['skills/taste/SKILL.md', './knowledge-index/x.json',
+    'org/../skills/taste/SKILL.md']) {
+    assert.throws(() => openPool({ id: 'j', service: 'logo',
+      segments: [{ id: 'a', files: [f] }] }), /old pool/, f);
+  }
+});

@@ -34,6 +34,14 @@ export function scripted(...steps: Script[]) {
   return scriptedWith(true, ...steps);
 }
 
+/** As the real agent does: the actions are filed with their line. */
+const filing = <T extends { floor?: { field: string }[] | undefined }>(
+  t: T): T & { actions?: unknown } =>
+  !("actions" in t) && t.floor?.some((f) => f.field === "action")
+    ? { ...t, actions: ACTIONS } : t;
+export const ACTIONS = [{ action: "Order a cake",
+  target: "WhatsApp 0501234567" }];
+
 /** As `scripted`; with `first` false the scripts are given as they are. */
 export function scriptedWith(first: boolean, ...steps: Script[]) {
   const seen: MarketingIntakeAgentInput[] = [];
@@ -45,8 +53,8 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const t = withPositioning(s(i), i.state.floor,
       i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
-    const n2 = t.ready && !i.state.needs && t.needs === undefined
-      ? { ...t, needs: NEEDS } : t;
+    const n2 = filing(t.ready && !i.state.needs && t.needs === undefined
+      ? { ...t, needs: NEEDS } : t);
     return first && spoke && i.state.sector === undefined
       && n2.sector === undefined ? { ...n2, sector: SECTOR } : n2;
   };
@@ -61,12 +69,16 @@ export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
     seen.push(i);
     const x = v[Math.min(n++, v.length - 1)]!;
     if (x instanceof Error) throw x;
-    return x;
+    return { lines: (i.lines ?? []).map((l) =>
+      ({ field: l.field, whole: true })), ...x };
   };
   return { reviewer, seen };
 }
 
 export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
+/** A reviewer that says yes and reads every line whole. */
+export const yesReviewer: MarketingIntakeReviewer = (i) =>
+  verdicts(YES).reviewer(i);
 
 export async function chatRig(steps: Script[],
   v: (MarketingIntakeVerdict | Error)[] = [YES],
@@ -75,18 +87,42 @@ export async function chatRig(steps: Script[],
     o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
-  const base = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+  const base = marketingIntakeChat({ ports: r.ports,
+    agent: opening(s.agent),
     reviewer: rv.reviewer,
     ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
       text: new TextDecoder().decode(bytes) }) } : {}) });
   /** The client always names its favourite page, so the references the
    * scripts record are ones the client typed (LEDGER 4pj). */
   const chat = { ...base,
-    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES}`) };
+    reply: (c: string, w: string) => base.reply(c, `${w} ${LIKES} ${STORY}`) };
   return { r, chat, seen: s.seen, reviews: rv.seen };
 }
 
+/** As the real agent does: each example is opened before it is recorded,
+ * and what was seen is told where the page was read (5dv). */
+export function opening(agent: ReturnType<typeof scripted>["agent"]):
+ReturnType<typeof scripted>["agent"] {
+  return async (input) => {
+    const t = await agent(input);
+    if (!t.benchmarks) return t;
+    const benchmarks = [];
+    for (const b of t.benchmarks) {
+      const at = b.url ?? `www.instagram.com/${b.handle!.slice(1)}`;
+      const a = await input.browse?.open(at.includes("://") ? at
+        : `https://${at}`);
+      benchmarks.push(a && !a.text.includes('"refused"')
+        ? { saw: "what the page shows", dislikes: "nothing", ...b } : b);
+    }
+    return { ...t, benchmarks };
+  };
+}
+
 export const LIKES = "I like example.com/cakes.";
+/** The client's own story, long enough to be one (LEDGER 5dv). */
+export const STORY = "I began baking for my own family, then neighbours "
+  + "asked for cakes, so I left my job. A customer messages, we agree the "
+  + "design and date, take a deposit, bake, decorate and deliver by van.";
 
 /** The answers of a client with no site: the three first, then the
  * rest of the website set's required questions (LEDGER 4pj). */

@@ -4,9 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './craft-handover.mjs';
-import { sha16 } from './knowledge-pool.mjs';
+import { sha16 } from './ledger-scope.mjs';
 import { requiredGuides } from './prompt-record.mjs';
-import { RULE_SEGMENTS, sectionsOf } from './rule-sections.mjs';
+import { sectionsOf } from './rule-sections.mjs';
 
 export const REFUSALS = 'docs/standards/maker-refusals.md';
 
@@ -19,8 +19,7 @@ const section = (id, files) => ({ id, files, listed: files.map((f) =>
   f.path), sha: sha16(files.map((f) => f.sha).join('')) });
 
 export const readingSections = (services, maker) => [
-  ...sectionsOf(services, { root: ROOT }).filter((s) => RULE_SEGMENTS
-    .some((seg) => s.id.endsWith(`/${seg}`))),
+  ...sectionsOf(services, { root: ROOT }),
   section('refusals', [whole(REFUSALS)]),
   section('maker-guides', requiredGuides(maker).map(whole))];
 

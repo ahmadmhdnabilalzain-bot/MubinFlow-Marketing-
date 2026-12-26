@@ -9,7 +9,7 @@ import { captureShots, screenList, shotsOf } from './capture.mjs';
 import { clearCarried, heldFaults } from './carried.mjs';
 import { baselineOf, faultsOf, measure, returnsOf } from './checks.mjs';
 import { directionsOf } from './directions.mjs';
-import { dirOf, fileRecord, guideFaults, lastOf, load, sha }
+import { dirOf, fileRecord, lastOf, load, sha }
   from './order.mjs';
 import { readOf, workOf, worldsOf } from './read.mjs';
 import { mendTalk, talksAt, wasRuled } from '../talk-seats.mjs';
@@ -142,8 +142,6 @@ export async function judgeScreens(ctx) {
       .join(', ')}`);
   }
   const { rows } = last;
-  const bare = guideFaults(ctx.file, load(ctx.file), 'app-judging');
-  if (bare.length) throw new Error(bare.join('; '));
   const shown = keepShown(ctx, rows);
   fileRecord(ctx.file, { artifact: 'app-judging', role: 'creative-director',
     talks: carried.talks,

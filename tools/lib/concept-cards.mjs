@@ -14,7 +14,6 @@ import { estimateSeatTokens } from './seat-cost.mjs';
 import { writerSystem } from './card-write.mjs';
 import { warnOver } from './size-warn.mjs';
 import { CARD_ASK, cardExactFaults } from './opening-moments.mjs';
-import { studyIndex } from './study-lines.mjs';
 import { ARABIC_FIELDS, CARRIES, EXTRA, hasArabic,
 } from './card-text-rules.mjs';
 
@@ -52,9 +51,7 @@ export { writerSystem };
 
 /** What is asked beside the seven fields (5af, 5ag, 5bb, 4qg). */
 const beside = (arabic) => 'reaches: how it reaches the reference sites of '
-  + 'its sector; studyLines: the words you took from the studied sites '
-  + `listed below, as written there, parted by ||; phone: what the `
-  + `phone does.${arabic
+  + `its sector; phone: what the phone does.${arabic
     ? ' headlineAr, leadAr: the headline and lead in Arabic.' : ''}`;
 
 /** A seat's cards that were turned away, with why: written again. */
@@ -128,8 +125,7 @@ export async function draftCards(order, d, round = 1, turned) {
   const sheet = conceptSheet(order);
   warnOver('the concept sheet', sheet.bytes, SHEET_MAX_BYTES);
   const arabic = hasArabic(order);
-  // one index of the studies, a line each, goes with the sheet (4yg)
-  const sent = `${sheet.text}\n\n${studyIndex(order).text}`;
+  const sent = sheet.text;
   // a later round asks only the seats that lost cards, with the reasons
   const seats = await Promise.all(seatsOf(d.models)
     .filter((s) => !turned || turned.some((x) => x.lens === s.lens))
@@ -141,14 +137,13 @@ export async function draftCards(order, d, round = 1, turned) {
 /** The cards that stand the gates and the faults of those that do not:
  * { kept, dropped: [{ id, faults }], again }. Each card meets every gate
  * by itself; `again` names the later of two that say one thing. */
-export function gateCards(order, cards,
-  studies = studyIndex(order).studies) {
+export function gateCards(order, cards) {
   const dropped = [];
   const stands = cards.filter((c) => {
     const faults = gateFindings(CARD_ART, { order, body: { cards: [c] } })
       // a word found is a note for the rule reader, not a drop (5br)
       .filter((f) => f.gate !== 'card-distinct' && !NOTE_GATES.has(f.gate))
-      .map((f) => f.fault).concat(cardExactFaults(c, studies));
+      .map((f) => f.fault).concat(cardExactFaults(c));
     if (faults.length > 0) dropped.push({ id: c.id, faults });
     return faults.length === 0;
   });

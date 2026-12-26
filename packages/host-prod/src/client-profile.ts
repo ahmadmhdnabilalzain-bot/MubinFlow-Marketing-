@@ -1,6 +1,7 @@
 // The production host's part of the client's one profile (LEDGER 4zq):
 // a writer's brief with the profile in it, filled on first read from
 // what the Store holds of earlier orders.
+import { marketingExamplesOf } from "@payroll/marketing/marketing";
 import {
   profileStore, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
@@ -36,8 +37,11 @@ export async function profiled<B extends ProfileBrief>(
   task: "design" | "write" = "write") {
   const product = order
     ? await productOfOrder(store, client, order) : undefined;
-  return briefWithProfile(records, client, brief,
+  const made = await briefWithProfile(records, client, brief,
     { task, older: storeOlder(store), ...(product ? { product } : {}) });
+  const clientExamples = order
+    ? await marketingExamplesOf(store, client, { order }) : undefined;
+  return clientExamples ? { ...made, clientExamples } : made;
 }
 
 const SNAPSHOT = "client-profile.json";
@@ -98,7 +102,9 @@ export function profileDoors(h: ProdHost, env: Env = process.env) {
       dossierOfOrder({ client }, env))),
     "organic-social": brief,
     paid: brief,
-    "search-optimisation": block,
+    "search-optimisation": async (client: string) => [await block(client),
+      await marketingExamplesOf(h.ports.store, client,
+        { service: "search-optimisation" })].filter(Boolean).join("\n"),
     "logo-identity": async (client: string) => JSON.stringify(
       (await facts(client, "design")).facts),
     intake: async (client: string) => JSON.stringify(dossierFacts(

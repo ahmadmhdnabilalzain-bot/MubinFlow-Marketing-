@@ -1,0 +1,31 @@
+main { height: 600svh; position: relative; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.pin canvas.stage { position: absolute; }
+.panel { position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  padding: 24px var(--gutter); max-width: 520px; pointer-events: none;
+  will-change: opacity, transform; }
+.panel h2 { font-size: clamp(28px, 4.6vw, 56px); line-height: 1.02;
+  letter-spacing: -0.03em; margin: 0 0 10px; }
+.panel p { margin: 0; color: var(--mute); max-width: 40ch; }
+@media (min-width: 900px) { .panel { padding: 56px; top: 12vh; } }
+.stills { display: none; }
+body[data-mode="stills"] main { height: auto; }
+body[data-mode="stills"] .pin { display: none; }
+body[data-mode="stills"] .stills { display: block; }
+.stills figure { margin: 0; position: relative; height: 100svh;
+  overflow: hidden; }
+.stills picture { position: absolute; inset: 0; display: block; }
+.stills img { display: block; width: 100%; height: 100%;
+  object-fit: cover; }
+.stills figcaption { position: relative; z-index: 2;
+  padding: 24px var(--gutter); max-width: 520px; }
+.stills h2 { font-size: clamp(28px, 4.6vw, 56px); line-height: 1.02;
+  letter-spacing: -0.03em; margin: 0 0 10px; }
+.stills p { margin: 0; color: var(--mute); max-width: 40ch; }
+@media (min-width: 900px) { .stills figcaption { padding: 56px; } }
+.bare .panel, .bare .copy { visibility: hidden; }
+.bare .hud { display: none; }
+.stills figcaption { color: var(--ink); }
+.stills figure[data-tone="dark"] { --ink: #eef1f7; --mute: #aab3c8; }
+.panel .tag, .copy .tag, .stills .tag { font: 700 15px/1 system-ui,
+  sans-serif; letter-spacing: 0; text-transform: none; }

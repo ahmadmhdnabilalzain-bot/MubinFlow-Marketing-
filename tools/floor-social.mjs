@@ -116,8 +116,7 @@ export async function main(argv) {
   const { reach, refused } = splitRefused(pictures);
   for (const r of refused) console.log(`refused at source: ${r.path} `
     + `(${r.date}, ${r.reason})`);
-  await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: reach });
+  await ensureReferences({ evidence: true, pictures: reach });
   const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
   const claudeAsk = orderAsk(raw, a.order);
   const seat = seatModel();

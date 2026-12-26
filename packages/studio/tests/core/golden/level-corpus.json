@@ -100,7 +100,7 @@
    "refusals": [
     [
      "The title: travel is 24 px, over the limit of 12 px at motion ",
-     "level 1 (skills/motion-design/restraint.md)."
+     "level 1."
     ]
    ]
   },
@@ -109,8 +109,8 @@
    "facts": [{"subject": "The logo", "overshoot": 0.043}],
    "refusals": [
     [
-     "The logo: overshoot is 4.3%, over the limit of 0% at motion ",
-     "level 1 (skills/motion-design/restraint.md)."
+     "The logo: overshoot is 4.3%, over the limit of 0% at motion level ",
+     "1."
     ]
    ]
   },
@@ -120,7 +120,7 @@
    "refusals": [
     [
      "The cards: travel is 40 px, over the limit of 32 px at motion ",
-     "level 2 (skills/motion-design/restraint.md)."
+     "level 2."
     ]
    ]
   },
@@ -129,8 +129,8 @@
    "facts": [{"subject": "The cards", "staggerStepFrames": 4}],
    "refusals": [
     [
-     "The cards: stagger step is 4 frames, over the limit of 3 frames ",
-     "at motion level 2 (skills/motion-design/restraint.md)."
+     "The cards: stagger step is 4 frames, over the limit of 3 frames at ",
+     "motion level 2."
     ]
    ]
   },
@@ -140,7 +140,7 @@
    "refusals": [
     [
      "The badge: overshoot is 16.3%, over the limit of 5% at motion ",
-     "level 3 (skills/motion-design/restraint.md)."
+     "level 3."
     ]
    ]
   },
@@ -150,7 +150,7 @@
    "refusals": [
     [
      "The background: parallax is 5%, over the limit of 3% at motion ",
-     "level 3 (skills/motion-design/restraint.md)."
+     "level 3."
     ]
    ]
   },
@@ -160,7 +160,7 @@
    "refusals": [
     [
      "The mascot: overshoot is 20%, over the limit of 17% at motion ",
-     "level 4 (skills/motion-design/restraint.md)."
+     "level 4."
     ]
    ]
   },
@@ -170,7 +170,7 @@
    "refusals": [
     [
      "The headline: overshoot on type is 10%, over the limit of 5% at ",
-     "motion level 4 (skills/motion-design/kinetic-type.md)."
+     "motion level 4."
     ]
    ]
   },
@@ -179,8 +179,7 @@
    "facts": [{"subject": "The logo", "squash": true}],
    "refusals": [
     [
-     "The logo: squash and stretch is not allowed at motion level 1 ",
-     "(skills/motion-design/restraint.md)."
+     "The logo: squash and stretch is not allowed at motion level 1."
     ]
    ]
   },
@@ -189,8 +188,7 @@
    "facts": [{"subject": "The squash", "squash": true}],
    "refusals": [
     [
-     "The squash: squash and stretch is not allowed at motion level 3 ",
-     "(skills/motion-design/restraint.md)."
+     "The squash: squash and stretch is not allowed at motion level 3."
     ]
    ]
   },
@@ -206,12 +204,10 @@
    "refusals": [
     [
      "The zoom: full-frame scale change per second is 35%, over the ",
-     "limit of 20% at motion level 4 ",
-     "(skills/motion-design/restraint.md)."
+     "limit of 20% at motion level 4."
     ],
     [
-     "The zoom: full-frame rotation is not allowed at motion level 4 ",
-     "(skills/motion-design/restraint.md)."
+     "The zoom: full-frame rotation is not allowed at motion level 4."
     ]
    ]
   },
@@ -221,12 +217,11 @@
    "refusals": [
     [
      "The strobe: flashes in one second is 4, over the limit of 3 at ",
-     "motion level 3 (skills/motion-design/faults-and-diagnosis.md)."
+     "motion level 3."
     ],
     [
-     "The strobe: flashes in any two seconds is 4, over the limit of ",
-     "1 at motion level 3 ",
-     "(docs/research/s3-studio-effects-7-core-sound.md)."
+     "The strobe: flashes in any two seconds is 4, over the limit of 1 ",
+     "at motion level 3."
     ]
    ]
   },
@@ -235,9 +230,8 @@
    "facts": [{"subject": "The pulse", "flashFrames": [0, 40]}],
    "refusals": [
     [
-     "The pulse: flashes in any two seconds is 2, over the limit of 1 ",
-     "at motion level 2 ",
-     "(docs/research/s3-studio-effects-7-core-sound.md)."
+     "The pulse: flashes in any two seconds is 2, over the limit of 1 at ",
+     "motion level 2."
     ]
    ]
   },
@@ -248,8 +242,7 @@
    "refusals": [
     [
      "The slide: step per frame (share of width) is 17.04%, over the ",
-     "limit of 4% at motion level 2 ",
-     "(skills/motion-design/principles-as-numbers.md)."
+     "limit of 4% at motion level 2."
     ]
    ]
   },
@@ -258,9 +251,8 @@
    "facts": [{"subject": "The caption", "restFramesBeforeReading": -3}],
    "refusals": [
     [
-     "The caption: still moving when its reading time begins (3 ",
-     "frames short of rest) at motion level 3 ",
-     "(skills/motion-design/kinetic-type.md)."
+     "The caption: still moving when its reading time begins (3 frames ",
+     "short of rest) at motion level 3."
     ]
    ]
   },
@@ -270,8 +262,7 @@
    "refusals": [
     [
      "The pause: a hold of 2 frames between moves reads as a stutter; ",
-     "use 0 or at least 4 ",
-     "(skills/motion-design/principles-as-numbers.md)."
+     "use 0 or at least 4."
     ]
    ]
   },
@@ -280,8 +271,8 @@
    "facts": [{"subject": "The piece", "motionShare": 0.5}],
    "refusals": [
     [
-     "The piece: share of frames moving is 50%, over the limit of 40% ",
-     "at motion level 2 (skills/motion-design/restraint.md)."
+     "The piece: share of frames moving is 50%, over the limit of 40% at ",
+     "motion level 2."
     ]
    ]
   },
@@ -290,9 +281,8 @@
    "facts": [{"subject": "The ticker", "crawlPxPerFrame": 8}],
    "refusals": [
     [
-     "The ticker: crawl speed is 8 px per frame, over the limit of 5 ",
-     "px per frame at motion level 1 ",
-     "(skills/motion-design/kinetic-type.md)."
+     "The ticker: crawl speed is 8 px per frame, over the limit of 5 px ",
+     "per frame at motion level 1."
     ]
    ]
   },
@@ -310,13 +300,11 @@
    "refusals": [
     [
      "The hero word: stagger step per character is 2 frames, over the ",
-     "limit of 1 frame at motion level 4 ",
-     "(skills/motion-design/kinetic-type.md)."
+     "limit of 1 frame at motion level 4."
     ],
     [
-     "The hero word: stagger spread over characters is 20 frames, ",
-     "over the limit of 12 frames at motion level 4 ",
-     "(skills/motion-design/kinetic-type.md)."
+     "The hero word: stagger spread over characters is 20 frames, over ",
+     "the limit of 12 frames at motion level 4."
     ]
    ]
   },
@@ -331,9 +319,8 @@
    ],
    "refusals": [
     [
-     "The list: stagger spread is 24 frames, over the limit of 18 ",
-     "frames at motion level 2 ",
-     "(docs/research/s3-studio-effects-7-core-sound.md)."
+     "The list: stagger spread is 24 frames, over the limit of 18 frames ",
+     "at motion level 2."
     ]
    ]
   },
@@ -342,8 +329,8 @@
    "facts": [{"subject": "The cards", "staggerStepFrames": 2}],
    "refusals": [
     [
-     "The cards: stagger step is 2 frames, over the limit of 0 frames ",
-     "at motion level 1 (skills/motion-design/restraint.md)."
+     "The cards: stagger step is 2 frames, over the limit of 0 frames at ",
+     "motion level 1."
     ]
    ]
   }

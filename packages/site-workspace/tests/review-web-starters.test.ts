@@ -11,8 +11,8 @@ import { seed } from "../src/seed";
 import { WorkspaceTree } from "../src/tree";
 
 const SKILL = path.resolve(import.meta.dirname,
-  "../../../skills/web-developer");
-const packs = packSource([{ id: "web-developer", dir: SKILL }]);
+  "../starters");
+const packs = packSource([{ id: "starters", dir: SKILL }]);
 let home: string;
 let tree: WorkspaceTree;
 beforeEach(() => {
@@ -57,7 +57,7 @@ describe("the stand-in model", () => {
 });
 
 describe("the scroll sequence starter", () => {
-  const from = "web-developer/templates/cap-scrollseq-starter";
+  const from = "starters/cap-scrollseq-starter";
   it("is held until every frame and still is supplied", () => {
     const got = seed(tree, packs, from);
     record(home, got.copied.map((p) =>
@@ -79,7 +79,7 @@ describe("a starter with picture slots", () => {
     ["kinetic-starter", 2, "public/assets/generated/work-lead.jpg"],
     ["imagery-starter", 4, "assets/generated/hero.jpg"],
   ])("holds %s until its pictures are there", (name, count, one) => {
-    const from = `web-developer/templates/${name}`;
+    const from = `starters/${name}`;
     seed(tree, packs, from);
     const lacks = missingFor(tree.root, { from, to: "" });
     expect(lacks).toHaveLength(count);

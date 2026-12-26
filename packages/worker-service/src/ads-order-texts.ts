@@ -27,6 +27,33 @@ export const moneyAsk = (total: number, daily: number): Words =>
 
 export const launched = (total: number): Words => L("launched", { total });
 
+const named = (platforms: readonly string[]) => platforms.map((p) =>
+  NAME[p] ?? { en: p, ar: p });
+
+/** Started, but for the ads still being checked. */
+export const launchedRest = (total: number, waiting: readonly string[]):
+  Words => adsLine("ads-order.launchedRest",
+  { total, names: named(waiting).map((n) => n.en).join(", ") },
+  { total, names: named(waiting).map((n) => n.ar).join(AR_COMMA) });
+
+/** An ad that waited, when it starts. */
+export const launchedLate = (platform: string, total: number): Words => {
+  const [n] = named([platform]);
+  return adsLine("ads-order.launchedLate", { name: n!.en, total },
+    { name: n!.ar, total });
+};
+
+/** An ad that waited, checked and now put to the client. With hours,
+ * silence may approve its wording after them. */
+export const lateReady = (platform: string, hours: number | null):
+  Words => {
+  const [n] = named([platform]);
+  const id = hours === null ? "ads-order.lateReady"
+    : "ads-order.lateReadySilence";
+  const v = hours === null ? {} : { hours };
+  return adsLine(id, { name: n!.en, ...v }, { name: n!.ar, ...v });
+};
+
 /** A platform whose share is under its own daily minimum: asked once. */
 export const belowMinimum = (platform: string, daily: number,
   minimum: number): Words => {
