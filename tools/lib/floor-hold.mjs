@@ -8,8 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
-import { judgeSeats, talkShelf } from './talk-shelf.mjs';
-import { held, reopen } from './talk-ruling.mjs';
+import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
+import { held, reopen, silentHeld } from './talk-ruling.mjs';
+import { rowGoneIn } from './held-file.mjs';
+import { endedWell } from './talk-state.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
@@ -32,8 +34,12 @@ function tell(a, t) {
     at: new Date().toISOString() });
   fs.mkdirSync(path.dirname(file), { recursive: true });
   // the release opens the talk by the verdict file (talk-release.mjs)
-  fs.writeFileSync(file, `${JSON.stringify([...rows,
-    { ...row, verdict: path.resolve(a.out) }], null, 1)}\n`);
+  // the order's clock asks a silent talk again (held-sweep.mjs)
+  const quiet = silentHeld(t)
+    || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
+  fs.writeFileSync(file, `${JSON.stringify([...rows, { ...row,
+    verdict: path.resolve(a.out), ...(quiet && { clock: true }) }],
+  null, 1)}\n`);
   console.log(`  ${row.why}`);
 }
 
@@ -42,6 +48,12 @@ function tell(a, t) {
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return tell(a, t);
+  // no longer held, so its row goes; a stopped ruling keeps it
+  const root = process.env.MF_JOBS_ROOT;
+  if (t.stopped === undefined && root && a.job) {
+    rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
+  }
+  if (endedWell(t)) return undefined;
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }
@@ -77,23 +89,50 @@ async function checkOrderNumber(out, job) {
   }
 }
 
-/** The release of a held floor piece, from its verdict file: the words
- * are filed and the ruling is put to the maker once more. */
-export async function reopenFloor(out, words, seats) {
+/** The seat a release is signed with; a made-up name is never filed. */
+async function releaser(out, by) {
+  const { MarketingAgentId } = await import(
+    '../../packages/contract/src/marketing-org.ts');
+  if (MarketingAgentId.safeParse(by).success) return by;
+  throw new Error(`${out}: the release names no seat (${by ?? 'none'}): `
+    + 'say who releases it (--by <seat>)');
+}
+
+/** The clock's asking: only the confirmations still missing, on the
+ * come-back rhythm; no words are filed and nothing is made. */
+async function comeBack(v, t, seats, put) {
+  const s = seats ?? judgeSeats({ job: v.jobNumber });
+  const at = new Date().toISOString();
+  put(await withOrderFile(v.orderFile, () => s.back(t, at)));
+}
+
+/** The person's release: their words are filed, then whoever is still
+ * missing is asked, and the maker takes the ruling up. Silence to it all
+ * holds the talk again. */
+async function release(v, t, seats, put, words, by) {
+  const freed = plain(reopen(t, words, by));
+  put(freed);
+  const { marketingTalkEnded, marketingTalkUp } = await import(
+    '../../packages/engine/src/marketing/index.ts');
+  const after = await withOrderFile(v.orderFile, () => marketingTalkUp(freed,
+    seats ?? judgeSeats({ job: v.jobNumber }),
+    () => new Date().toISOString(), put));
+  put(marketingTalkEnded(after, new Date().toISOString()));
+}
+
+/** The release of a held floor piece, from its verdict file; `by` is the
+ * seat that releases it, `clock` the come-back that nobody releases. */
+export async function reopenFloor(out, words, seats, { by, clock } = {}) {
   const v = JSON.parse(fs.readFileSync(out, 'utf8'));
   const t = v.talk?.id && shelfOf(out).get(v.talk.id);
   if (!t) throw new Error(`${out}: its verdict has no kept talk`);
+  const who = clock ? undefined : await releaser(out, by);
   // all checked before anything is filed: the maker is asked under this
   // order, and its call is booked to this order's number
   checkOrderFile(out, v.orderFile);
   if (!seats) await checkOrderNumber(out, v.jobNumber);
-  const freed = reopen(t, words);
-  shelfOf(out).put(freed);
-  const { marketingTalkTake } = await import(
-    '../../packages/engine/src/marketing/index.ts');
-  const ask = () => marketingTalkTake(freed,
-    seats ?? judgeSeats({ job: v.jobNumber }), new Date().toISOString(),
-    shelfOf(out).put);
-  shelfOf(out).put(await withOrderFile(v.orderFile, ask));
+  const { put } = shelfOf(out);
+  if (clock) await comeBack(v, t, seats, put);
+  else await release(v, t, seats, put, words, who);
   return t.id;
 }

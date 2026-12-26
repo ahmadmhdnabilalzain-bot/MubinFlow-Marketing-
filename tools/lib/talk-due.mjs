@@ -1,8 +1,9 @@
 // When a talk held by silence is asked again, by the talk's own turns: 10
 // and 60 minutes after it was first held, then every 360. One asking a
 // wake, no count ends it. Missed times are not made up. A no, a hard rule
-// and used-up work are never woken: only a turn marked `silent` is, and
-// the manager's silence (talk-manager).
+// and used-up work are never woken: only a turn marked `silent` is (every
+// hold that lacks a confirmation and is no refusal), and the manager's
+// silence (talk-manager).
 import { ASKINGS } from './talk-ask.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { reasked } from './talk-ruling.mjs';

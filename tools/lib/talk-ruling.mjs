@@ -103,7 +103,9 @@ export async function confirmHad(r, t, spec, at, file) {
     now = no.talk;
     // n: after a release no new ruling yet marks the first question
     if (n || askedBefore(now, who)) {
-      return holding(now, who, `${who} still asks: ${said}`);
+      // no refusal and no confirmation: the clock asks again (4rd)
+      return holding(now, who, `${who} still asks: ${said}`,
+        { silent: true });
     }
     const got = await answered(now, spec, now, file);
     if (got === LATER) return LATER;

@@ -6,6 +6,7 @@
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
 import './logo-tsx.mjs';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -19,6 +20,7 @@ import { sha } from './logo-symbol.mjs';
 import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
 import { talksAt, upSeats } from './judge-talk.mjs';
+import { keepJson, readKept } from './talks.mjs';
 
 const ACTIONS = ['logo-mark'];
 const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -128,6 +130,25 @@ async function seen(svg, symbol) {
 const pictured = async (name, svg, symbol) => ({ name, type: 'image/png',
   bytes: await seen(svg, symbol) });
 
+/** Where the order keeps each name's drawing and its held rows. */
+export function letteringFiles({ dir, orderFile }) {
+  if (!dir) return {};
+  const folder = path.join(dir, 'order-file');
+  const file = path.join(folder, 'lettering-drawings.json');
+  // the signed brief and the client's own words
+  const signed = readKept(path.join(dir, 'docs', 'client-brief.json'), {});
+  const intake = orderFile && readKept(orderFile, {}).intake?.file;
+  const words = intake ? readKept(intake, {}).brief : undefined;
+  const brief = crypto.createHash('sha256')
+    .update(JSON.stringify([signed.body ?? null, words ?? null]))
+    .digest('hex');
+  return { made: { brief,
+    get: (key) => readKept(file, {})[key],
+    put: (key, drawn) => keepJson(file, { ...readKept(file, {}),
+      [key]: drawn }),
+  }, dir: folder };
+}
+
 /** The names of one route drawn: the draft seat picks the change, code
  * makes it, the review seat judges the drawing (5bd). */
 export const letterPort = (ctx) => async (
@@ -144,6 +165,7 @@ export const letterPort = (ctx) => async (
   const up = upSeats(async (agent, c) => (await seat(ctx,
     'logo-lettering-talk', agent, { ...c, step: 'review' })).text);
   return letterName({ name, face, about, symbol, ...kept, up,
+    job: ctx.job, ...letteringFiles(ctx),
     ask: async (task) => (await made(ctx, { kind: 'logo', task, files,
       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
     'graphic-designer')).content,

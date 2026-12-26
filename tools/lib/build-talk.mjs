@@ -2,9 +2,11 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
-import { fileHeld } from './held-file.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
+import { endedWell } from './talk-state.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
@@ -161,6 +163,19 @@ export async function buildTalks(ctx, kind, entry) {
       && !waiting.some((t) => t.to === to)) continue;
     await one(ctx, talks, save, { kind, to, build, entry });
   }
+  closedWell(ctx, talks, kind);
+}
+
+/** Each seat's latest talk on this comparison: an older one is over. */
+const latest = (talks, kind) => new Map(talks.filter((x) => x.channel
+  === CHANNEL && x.id.startsWith(`${kind}/`)).map((x) => [x.to, x]));
+
+/** A seat whose latest talk on this comparison closed well holds nothing,
+ * whichever build its row was filed on. */
+function closedWell(ctx, talks, kind) {
+  for (const [to, t] of latest(talks, kind)) {
+    if (endedWell(t)) rowGone(ctx.file, `${kind}/${to}/`);
+  }
 }
 
 /** The ruling the builder has not yet built on, or undefined. */
@@ -174,6 +189,22 @@ export function owedRuling(order, kind) {
 /** What the builder is told: the fault, and the ruling where one is owed. */
 export const withRuling = (note, ruling) => (ruling
   ? `${note} The ruling, which you follow: ${ruling}` : note);
+
+/** A ruled talk of this comparison still missing a confirmation is asked
+ * that alone: nothing is compared or built for it. TalkHeld where the yes
+ * does not come. */
+export async function buildAsked(ctx, kind) {
+  const talks = readOrder(ctx.file).talks ?? [];
+  const missing = new Set(talks.filter((t) => t.channel === CHANNEL
+    && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed'
+    && (t.ruler !== undefined || silentHeld(t))).map((t) => t.id));
+  if (!missing.size) return;
+  const { say: _say, ...seats } = seatsOf(ctx);
+  await unfinished({ talks, order: ctx.jobNumber, matter: kind,
+    of: (t) => missing.has(t.id), file: ctx.file, ...seats,
+    material: () => builtOf(ctx, `${kind}: the build as it stands.`),
+    save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
+}
 
 /** Every talk still open goes to the manager, who rules. `left`: a repair
  * is still to be paid for, so nothing is held yet. */
@@ -192,10 +223,10 @@ export async function buildRuled(ctx, kind, fact, left = false) {
     unconfirmed(ctx, kind, done);
     refused(done);
   }
+  closedWell(ctx, talks, kind);
   // no build is left: what was ruled not to stand is held
-  for (const t of left ? [] : talks.filter((x2) => x2.channel === CHANNEL
-    && x2.id.startsWith(`${kind}/`)
-    && x2.stands === false && (!x2.acted || stopped(x2)))) {
+  for (const t of left ? [] : [...latest(talks, kind).values()].filter(
+    (x2) => x2.stands === false && (!x2.acted || stopped(x2)))) {
     held(ctx, t, `${kind} is held: ${t.ruler} ruled the build does not stand `
       + 'and no further build is made');
   }

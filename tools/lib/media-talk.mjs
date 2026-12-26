@@ -12,6 +12,7 @@ import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
+import { rowGone } from './held-file.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + 'exactly: Verdict: pass  or  Verdict: returned\n';
@@ -128,6 +129,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say, newTake(mark, a, say, lines)), save });
   holdFor(a, talk);
+  if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, base);
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
     line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };

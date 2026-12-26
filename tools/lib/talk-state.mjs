@@ -5,6 +5,11 @@
 export const waits = (t) => t.state === 'confirmed' && t.stands === false
   && !t.acted && !t.stopped;
 
+/** Over with nothing to hold: confirmed and it stands, or new work met
+ * the ruling. A stopped ruling is not this. */
+export const endedWell = (t) => t.state === 'confirmed'
+  && (t.stands !== false || (!!t.acted && t.stopped === undefined));
+
 /** Still this matter's talk: not confirmed, or ruled and not acted on.
  * Nothing new opens on the matter while it is. */
 export const unsettled = (t) => t.state !== 'confirmed' || waits(t);
