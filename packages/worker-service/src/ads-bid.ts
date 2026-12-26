@@ -3,6 +3,7 @@
 // stands in for it: without one, the plan is not made. The question is
 // paid, so it is asked twice at most until somebody acts, and an answer
 // is kept for as long as what it was asked about stands.
+import { marketingEmptyWords } from "@payroll/contract";
 import type { AdsPlan, AdsPlatformPlan } from "./ads-ports";
 import type { AdsRun } from "./ads-core";
 import { changeMark } from "./stops";
@@ -39,7 +40,8 @@ export async function bidOf(r: AdsRun, line: AdsPlatformPlan,
     + `${ASKS} times and gave no click cap that can be used`);
   const asked = bids[slot] = { key, mark, tries: tries + 1 };
   const said = await r.p.bid(r.client, r.order, line, note);
-  if (!(said.aed > 0) || said.aed > line.dailyAed || !said.why.trim()) {
+  if (!(said.aed > 0) || said.aed > line.dailyAed
+    || marketingEmptyWords(said.why)) {
     throw new Error("the click cap the ads specialist gave cannot be "
       + "used: it needs a figure within the daily budget and a reason");
   }
