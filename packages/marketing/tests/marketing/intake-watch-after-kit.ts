@@ -56,7 +56,7 @@ export async function world(o: { passes: (reply: string) => boolean;
     if (!w.ok) throw new Error(w.message);
   }
   const read: { reply: string; ruled?: string | undefined }[] = [];
-  const asked: string[] = [];
+  const asked: string[] = [], old: string[][] = [];
   let written = 0;
   const ports: MarketingWatchAfter = {
     watch: async (i) => {
@@ -69,6 +69,7 @@ export async function world(o: { passes: (reply: string) => boolean;
     write: async (i) => {
       written += 1;
       asked.push(i.ruled);
+      old.push(i.refused);
       return { ar: AR, en: o.writes
         ?? (i.ruled.includes("Say it plainly.") ? PLAIN : FIXED) };
     } };
@@ -85,5 +86,5 @@ export async function world(o: { passes: (reply: string) => boolean;
       said: c.records[0]!.record.turns.map((x) => x.text),
       passed: c.records[0]!.record.safeRoad?.passed };
   };
-  return { store, run, get, read, asked, written: () => written };
+  return { store, run, get, read, asked, old, written: () => written };
 }

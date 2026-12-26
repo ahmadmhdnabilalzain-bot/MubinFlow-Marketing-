@@ -22,6 +22,9 @@ describe("a watch talk ruled against", () => {
     await w.run();
     const g = await w.get();
     expect(g.said).toEqual(["Is it 5,000?", SAFE, FIXED]);
+    // the chat agent gets the ruling whole and the line ruled against
+    expect(w.asked.at(-1)).toBe("Say no price is set.");
+    expect(w.old.at(-1)!.length).toBeGreaterThan(0);
     expect([g.talk.acted !== undefined, g.alarms.length]).toEqual([true, 0]);
     expect(g.passed).toMatchObject({ lang: "en", en: FIXED, ar: AR,
       by: "account-manager", hash: expect.stringMatching(/^[0-9a-f]{64}$/) });
