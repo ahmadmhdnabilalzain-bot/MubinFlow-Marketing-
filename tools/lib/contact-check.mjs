@@ -174,13 +174,14 @@ async function checked(ctx, stamp) {
   if (made.refused) return { refused: made.refused };
   const talks = list(readOrder(ctx.file).contactTalks);
   const open = made.audit.findings.filter((f) => !(made.judged.has(f.id)
-    && letGo(talks, f)));
+    && letGo(talks, f, dir)));
   const failed = dead.length || open.length;
   const entry = { record: stamp, outcome: failed ? 'fail' : 'pass',
     at: uae(Date.now()), signedBy: made.by, facts: dead, audit: made.audit,
     open };
   // the talks first: an entry on file says they are open
-  await openFindings({ file: ctx.file, dir }, stamp, open, pages);
+  await openFindings({ file: ctx.file, dir }, stamp, open, pages,
+    made.judged);
   writeOrder(ctx.file, { ...readOrder(ctx.file), contactChecks: [
     ...list(readOrder(ctx.file).contactChecks), entry] });
   return { entry };

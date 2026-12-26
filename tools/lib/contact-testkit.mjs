@@ -39,7 +39,7 @@ export function site({ findings = [FAULT], said = {} } = {}) {
       : a.step;
     calls.push({ ...a, step });
     let v = said[step] ?? base[step];
-    if (typeof v === 'function') v = await v(a);
+    if (typeof v === 'function') v = await v(a) ?? base[step];
     if (v === undefined && step === 'contact-word') {
       v = a.task.includes('"settled"')
         ? { settled: true, words: 'ok' } : '1. I will look again.';

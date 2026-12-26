@@ -1,0 +1,143 @@
+// A silent seat that answers later frees the order, whatever was asked;
+// "stands" counts for one finding on one version of a page; an item of our
+// own check says who asked and never stands among the client's. USD 0.
+import './lib/open-hold-for-tests.mjs';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { releaseRow } from './lib/talk-release.mjs';
+import { talkProblems } from './lib/talks.mjs';
+import { FAULT, read, site } from './lib/contact-testkit.mjs';
+
+const NO = { sign: false, why: 'a page was missed' };
+const YES = { settled: true, words: 'It does.' };
+const stands = { stands: true, words: 'It stands as it is.' };
+
+/** Each ask kind brought to its silence: `run` leaves it held, `good` is
+ * what the seat says once it answers. */
+const KINDS = {
+  audit: { step: 'contact-check', good: undefined },
+  sign: { step: 'contact-sign', good: undefined },
+  're-sign': { step: 'contact-sign', first: NO, good: { sign: true } },
+  word: { step: 'contact-word', first: NO, sign: true, good: undefined },
+  fix: { step: 'contact-confirm', good: YES, built: true },
+  ruled: { step: 'ruled', good: YES, ruling: true },
+};
+
+async function silent(kind) {
+  const k = KINDS[kind];
+  const said = {};
+  const w = site({ said, findings: k.built || k.ruling ? [FAULT] : [] });
+  if (k.ruling) {
+    await w.toRuling();
+    w.page('Call us, mended');
+    w.next();
+  } else if (k.built) {
+    await w.run();
+    w.page('Call us, mended');
+    w.next();
+  }
+  // the mended page holds no fault to report anew
+  if (k.built || k.ruling) {
+    w.said['contact-check'] = { summary: 'Read.', findings: [], leads: [] };
+  }
+  let muted = true;
+  let signs = 0;
+  if (k.sign) {
+    w.said['contact-sign'] = () => {
+      signs += 1;
+      return signs > 1 ? { sign: true } : NO;
+    };
+  }
+  w.said[k.step] = () => {
+    if (k.first && !k.sign) {
+      signs += 1;
+      if (signs === 1) return k.first;
+    }
+    if (muted) return '';
+    return k.good;
+  };
+  if (k.sign) w.said[k.step] = () => (muted ? '' : k.good);
+  const out = await w.run();
+  assert.equal(out.code, 'held', `${kind}: ${JSON.stringify(out)}`);
+  assert.ok(w.rows().length >= 1, `${kind}: no row`);
+  return { w, unmute: () => { muted = false; } };
+}
+
+function free(w, kind, out) {
+  assert.notEqual(out.code, 'held', `${kind}: ${out.message}`);
+  assert.equal(w.rows().length, 0, `${kind}: a row stays`);
+}
+
+for (const kind of Object.keys(KINDS)) {
+  test(`${kind}: released, it answers and the order is free`, async () => {
+    const { w, unmute } = await silent(kind);
+    unmute();
+    for (const r of w.rows()) {
+      await releaseRow(w.file, 'J-1', { matter: r.matter, by:
+        'account-manager', words: 'Ask again.' });
+    }
+    let out = await w.run();
+    if (kind === 'fix' || kind === 'ruled') out = await w.run();
+    free(w, kind, out);
+    assert.deepEqual(talkProblems(w.talks()), [], kind);
+  });
+
+  test(`${kind}: woken by the clock, the same`, async (t) => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2027, 0, 1) });
+    const { w, unmute } = await silent(kind);
+    unmute();
+    t.mock.timers.tick(11 * 60_000);
+    let out = await w.run();
+    if (kind === 'fix' || kind === 'ruled') out = await w.run();
+    free(w, kind, out);
+    assert.deepEqual(talkProblems(w.talks()), [], kind);
+  });
+}
+
+test('two talks changed at the same time both stay', async () => {
+  const { talkList } = await import('./lib/contact-talks-file.mjs');
+  const w = site();
+  const one = talkList(w.file);
+  const two = talkList(w.file);
+  one.talks.push({ id: 'a', turns: [] });
+  two.talks.push({ id: 'b', turns: [] });
+  one.save();
+  two.save();
+  one.save();
+  assert.deepEqual(w.talks().map((x) => x.id).sort(), ['a', 'b']);
+});
+
+/** A judgement ruled to stand on the page as it is. */
+async function standing() {
+  const w = site({ said: { 'contact-rule': stands } });
+  await w.step();
+  for (let n = 0; n < 6 && !w.talks().some((x) => x.stands === true
+    && x.state === 'confirmed'); n += 1) {
+    w.next();
+    await w.step();
+  }
+  assert.ok(w.talks().some((x) => x.stands === true));
+  return w;
+}
+
+test('"stands" lets the same page go with that judgement', async () => {
+  const w = await standing();
+  w.next();
+  assert.deepEqual(await w.step(), { ok: true });
+});
+
+test('"stands" does not cover another fault on a changed page', async () => {
+  const w = await standing();
+  w.page('Go');
+  const { writeFileSync } = await import('node:fs');
+  const path = (await import('node:path')).default;
+  writeFileSync(path.join(w.dir, 'b', 'en', 'index.html'),
+    '<body><button>Join our newsletter</button></body>');
+  w.said['contact-check'] = { summary: 'Read.', leads: [], findings: [
+    { ...FAULT, problem: 'The only button opens a newsletter' }] };
+  w.next();
+  const r = await w.step();
+  assert.equal(r.ok, false, 'the new fault passed with no talk');
+  assert.ok(w.talks().some((x) => x.state !== 'confirmed'), 'no talk');
+  assert.ok(read(w.file));
+});

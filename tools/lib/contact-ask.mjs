@@ -5,8 +5,8 @@
 // Account Manager (talk-unfinished.mjs, talk-due.mjs).
 import path from 'node:path';
 import { keptAsk } from './bar-keep.mjs';
-import { readOrderFile as readOrder, writeOrderFile as writeOrder }
-  from './hand-edit.mjs';
+import { changeTalk, talkList, talksIn } from './contact-talks-file.mjs';
+import { readOrderFile as readOrder } from './hand-edit.mjs';
 import { rowGone } from './held-file.mjs';
 import { due, woken } from './talk-due.mjs';
 import { held } from './talk-ruling.mjs';
@@ -56,15 +56,13 @@ export async function askSeat(ctx, role, q, good) {
   return { text: said.text, failed: failed.why };
 }
 
-const askTalk = (file, kind) => list(readOrder(file).contactTalks)
+const askTalk = (file, kind) => talksIn(file)
   .find((t) => t.id === `${ASK}${kind}`);
 
 /** An answer came: the unanswered ask and its row leave. */
 export function answered(file, kind) {
   if (!askTalk(file, kind)) return;
-  const order = readOrder(file);
-  writeOrder(file, { ...order, contactTalks: order.contactTalks
-    .filter((t) => t.id !== `${ASK}${kind}`) });
+  changeTalk(file, `${ASK}${kind}`, () => null);
   rowGone(file, `${ASK}${kind}`);
 }
 
@@ -94,10 +92,7 @@ const ASKER = { audit: 'creative-director', sign: 'cro-specialist' };
 
 /** Files the unanswered ask on the talk that holds it, and its row. */
 export async function holdAsk({ file, jobNumber }, { kind, seat, message }) {
-  const order = readOrder(file);
-  const talks = list(order.contactTalks);
-  const save = () => writeOrder(file,
-    { ...readOrder(file), contactTalks: talks });
+  const { talks, save } = talkList(file);
   const id = `${ASK}${kind}`;
   await settle(talks, { id, channel: CHANNEL, event: 'answerer',
     opener: ASKER[kind] ?? (seat === 'cro-specialist'
@@ -107,25 +102,21 @@ export async function holdAsk({ file, jobNumber }, { kind, seat, message }) {
   const t = talks.find((x) => x.id === id);
   t.turns.push({ by: seat, kind: 'event', text: message,
     at: new Date().toISOString(), refusal: true, silent: true });
-  await save();
+  save();
   noteTalk(t, { file, order: jobNumber }, id);
 }
 
 /** Why an unanswered ask still waits, or null where it is time to ask: a
  * woken or released one, or one whose clock is due (it is woken here). */
 export function askWaits({ file, jobNumber }) {
-  const order = readOrder(file);
   const now = new Date().toISOString();
   let waiting = null;
-  const talks = list(order.contactTalks).map((t) => {
-    if (!isAsk(t) || !held(t)) return t;
-    if (due(t, now)) return woken(t, now);
-    noteTalk(t, { file, order: jobNumber }, t.id);
-    waiting = talkProblems([t])[0];
-    return t;
-  });
-  if (talks.some((t, i) => t !== order.contactTalks[i])) {
-    writeOrder(file, { ...readOrder(file), contactTalks: talks });
+  for (const t of talksIn(file).filter((x) => isAsk(x) && held(x))) {
+    if (due(t, now)) changeTalk(file, t.id, () => woken(t, now));
+    else {
+      noteTalk(t, { file, order: jobNumber }, t.id);
+      waiting = talkProblems([t])[0];
+    }
   }
   return waiting;
 }

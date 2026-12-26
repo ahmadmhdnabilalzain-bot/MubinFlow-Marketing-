@@ -4,6 +4,7 @@
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { docOf, logEvent, openMakeHost } from './make-util.mjs';
+import { changeTalk, talksIn } from './contact-talks-file.mjs';
 import { CHECK_ASK } from './site-remake.mjs';
 import { unsettled } from './talk-state.mjs';
 import { uaeToday } from './uae-today.mjs';
@@ -20,13 +21,10 @@ const ITEM = 300;
 /** The words kept whole on the copywriter's open talk, for the writer's
  * task to be built from; the talk's id, or undefined where none is. */
 export function keepWords(file, asks) {
-  const order = readOrder(file);
-  const talks = order.contactTalks ?? [];
-  const talk = talks.findLast((t) => t.to === 'copywriter'
+  const talk = talksIn(file).findLast((t) => t.to === 'copywriter'
     && t.asker === BY && unsettled(t));
   if (!talk) return undefined;
-  talk.said = asks.join(' | ');
-  writeOrder(file, { ...order, contactTalks: talks });
+  changeTalk(file, talk.id, (t) => ({ ...t, said: asks.join(' | ') }));
   return talk.id;
 }
 
