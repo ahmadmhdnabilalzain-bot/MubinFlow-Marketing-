@@ -26,9 +26,9 @@ export const MarketingConceptPick = z.strictObject({
   comments: z.string().max(MARKETING_RUNAWAY_CHARS),
   by: z.strictObject({ name: text(1, 80),
     role: z.enum(["client", "owner"]) }),
-  /** When the pick was first made, and when it locks: the same moment
-   * (LEDGER 4yc: no change window; 4rn's five minutes are gone). Work
-   * on the concept starts at once. */
+  /** When the pick was first made, and when it locks. For websites the
+   * same moment (LEDGER 4yc: no change window) and work starts at once;
+   * the logo order keeps 4rn's five minutes. */
   firstAt: Timestamp,
   lockedAt: Timestamp,
   /** How many times the pick was changed. */

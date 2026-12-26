@@ -370,7 +370,7 @@
    "social-campaigns",
    "pictures-and-video"
   ],
-  "4hm": "lead",
+  "4hm": ["seo-geo", "social-campaigns"],
   "4hn": [
    "social-campaigns"
   ],
@@ -1289,7 +1289,7 @@
   "5du": "lead",
   "5dx": "lead",
   "5dw": "lead",
-  "5dv": "lead",
+  "5dv": "all",
   "5ds": "lead",
   "5dj": [
    "social-content"
@@ -1335,6 +1335,14 @@
   ]
  },
  "card": {
+    "4hm": [
+      "Search is monthly work that keeps climbing the client's rank and",
+      "covers being found in AI answers."
+    ],
+    "5dv": [
+      "Never copy an example the client likes: study it and make our own",
+      "work go above it."
+    ],
   "5cw": [
    "Only chance: this talk. Keep asking, openly, until sure you hold",
    "enough for the whole work; then payment, no question after."
@@ -2498,6 +2506,12 @@
   ]
  },
  "more": {
+    "4hm": [
+      {"services": ["social-campaigns"], "text": [
+        "Watch paid ads daily, adjust after three or four days of testing,",
+        "and give every ad its own settings, targeting, placement and link."
+      ]}
+    ],
   "4nt": [
    [
     "Visual pieces (page, concept, logo, card, post, story, ad, report,",
@@ -4154,7 +4168,6 @@
   "4rs": "replaced by 5bf, whose card carries the language rule",
   "4zn": "its rule stands in the card of 4zt: every call opens its guides",
   "4ap": "the same bar stands in the card of 4qo, for every agent",
-  "4hm": "the same bar stands in the card of 4qo, for every agent",
   "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
   "5bp": "one order's pick and the check of its round",
   "5bt": "one order: the lead carries it to the own-site session",
@@ -4177,7 +4190,6 @@
   "5dr": "how the lead applies an order; a test over the rows holds it",
   "5dx": "how the lead spends time; no order's agent does it",
   "5dw": "the payment gate in code carries it, with a test per door",
-  "5dv": "the intake list and the makers' asks carry it, with a test",
   "5du": "how the lead takes in the owner's paper, line by line",
   "5dt": "the code that builds a seat carries it, with a test",
   "5ds": "how the lead reports; the list itself carries it",
