@@ -26,8 +26,8 @@ async function run(confirm, proceed, folder) {
         status: 'applied', reason: 'straightened' }], text: 'draft v2' }),
       rule: () => ruled('as ruled', proceed) })),
     folder: folder && { dir: folder },
-    render: async () => ({ content: 'made', model: 'm',
-      files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
+    render: counted(async () => ({ content: 'made', model: 'm',
+      files: [{ name: 'x.png', bytes: Buffer.from('x') }] })) });
   return { made: await made };
 }
 

@@ -13,7 +13,7 @@ import { SAME, step } from './plant.mjs';
 
 const run = (over, folder) => generate(job(), { config: config(false),
   folder: folder && { dir: folder }, model: counted(fakeModel(over)),
-  render: fakeRender() });
+  render: counted(fakeRender()) });
 const verdict = (settled) => () => JSON.stringify({ settled,
   words: settled ? 'Taken: I accept it.' : 'Line 1 is still long.' });
 
