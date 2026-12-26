@@ -43,7 +43,8 @@ function world({ stands = false, refuses = () => true,
       return { bytes, costUsd: 0.1 };
     },
     judge: async ({ kind }) => (kind === 'place' && refuses(looked += 1)
-      ? { believed: false, change: 'the hand is wrong', ...(taste !== null && { taste }),
+      ? { believed: false, change: 'the hand is wrong',
+        ...(taste !== null && { taste }),
         words: 'The hand is wrong.' }
       : { believed: true, words: 'Real.' }) };
   const run = () => makeGenFilm({ w: { film: FILM }, id: 'p1', dir,
