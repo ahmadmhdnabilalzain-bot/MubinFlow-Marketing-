@@ -1,5 +1,5 @@
 // Which screen stands beside which section: the one the section speaks
-// of, by the words of the screen's own id ("company-fleet": fleet). The
+// of, by the words of the screen's own id ("stock-fleet": fleet). The
 // English copy decides, so both languages show the same pairs. A heading
 // counts for more than the text under it.
 

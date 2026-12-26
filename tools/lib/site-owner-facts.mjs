@@ -1,7 +1,8 @@
-// What the built mubinflow.ae pages must hold by the owner's word
-// (LEDGER 4xg form inbox, 4xh Start button, 4xi social accounts, 4xk
-// Insurance Brokers page; 5bi the Projects page and the three products).
+// What built pages must hold (LEDGER 4xg form inbox, 4xh Start button,
+// 4xi social accounts, 4xk and 5bi each product's page, menu and form).
+// Every product fact comes from the order.
 // `pages`: [{ file, html }] of a built site.
+import { esc } from './site-build/html.mjs';
 import { slug } from './site-build/pages/slug.mjs';
 
 const hrefs = (html) => [...html.matchAll(/href="([^"]*)"/g)]
@@ -10,7 +11,8 @@ const SOCIAL = new RegExp('^https?://(www\\.)?(instagram|linkedin|tiktok|'
   + 'youtube|facebook)\\.com/');
 const CLAIM = new RegExp('compliant|compliance with|certified|'
   + 'regulator[- ]approved|متوافق مع|معتمد من', 'i');
-const BROKERS = /(^|\/)insurance-brokers\.html$/;
+const PRICE = /\bAED\s?\d|\d\s?AED\b|د\.إ\s?\d|\d\s?د\.إ/i;
+const COMING = /coming soon|قريباً|قريبا\b/i;
 
 /** 4xg: the inbox is a host setting; it never ships in a page. */
 export const inboxFaults = (pages, inbox) => pages
@@ -41,42 +43,30 @@ export function socialFaults(pages, confirmed) {
 const mainOf = (html) => /<main[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1]
   ?? '';
 
-/** 4xk: the brokers page claims no compliance and asks for a
- * walkthrough through the site form. */
-export function brokerFaults(pages) {
-  const own = pages.filter((p) => BROKERS.test(p.file));
-  if (own.length === 0) return ['no Insurance Brokers page was built'];
-  return own.flatMap((p) => [
-    ...(CLAIM.test(p.html) ? [`${p.file}: claims compliance`] : []),
-    ...(hrefs(mainOf(p.html)).some((h) => h.includes('contact')) ? []
-      : [`${p.file}: no walkthrough request through the site form`]),
-  ]);
+/** A contact product's button opens the form with that product chosen,
+ * an app's or contact's button reads its own label (in English). */
+function actionFaults(p, { name, kind, label }) {
+  const main = mainOf(p.html);
+  const chosen = new RegExp(`contact[^#]*\\?product=${slug(name)}(&|#|$)`);
+  return [
+    ...(kind === 'contact' && !hrefs(main).some((h) => chosen.test(h))
+      ? [`${p.file}: the button does not choose ${name}`] : []),
+    ...(label && !/(^|\/)ar\//.test(p.file)
+      && !main.includes(esc(label))
+      ? [`${p.file}: the button is not "${label}"`] : [])];
 }
 
-const PROJECTS = /(^|\/)projects\.html$/;
-const PRICE = /\bAED\s?\d|\d\s?AED\b|د\.إ\s?\d|\d\s?د\.إ/i;
-const COMING = /coming soon|قريباً|قريبا\b/i;
-
-/** 5bi: the Projects page is booked by the site form with Projects
- * chosen; no compliance claim, no price, nothing coming. */
-export function projectFaults(pages) {
-  const own = pages.filter((p) => PROJECTS.test(p.file));
-  if (own.length === 0) return ['no Projects page was built'];
-  return own.flatMap((p) => [
+/** 4xk, 5bi: each product's own page: no compliance claim, nothing
+ * coming, no price where the signed brief keeps prices off, and its own
+ * action. `products`: [{ name, kind, label }]. */
+export function productPageFaults(pages, products, { noPrice } = {}) {
+  return products.flatMap((product) => pages.filter((p) => p.file
+    .split('/').at(-1) === `${slug(product.name)}.html`).flatMap((p) => [
     ...(CLAIM.test(p.html) ? [`${p.file}: claims compliance`] : []),
-    ...(PRICE.test(p.html) ? [`${p.file}: shows a price`] : []),
+    ...(noPrice && PRICE.test(p.html) ? [`${p.file}: shows a price`] : []),
     ...(COMING.test(p.html) ? [`${p.file}: marks something coming`] : []),
-    ...(hrefs(mainOf(p.html)).some((h) =>
-      /contact[^#]*\?product=projects(&|#|$)/.test(h)) ? []
-      : [`${p.file}: Book a walkthrough does not choose Projects`]),
-  ]);
+    ...actionFaults(p, product)]));
 }
-
-/** 5bi: the English Projects page's button reads "Book a walkthrough". */
-export const walkthroughFaults = (pages) => pages
-  .filter((p) => PROJECTS.test(p.file) && !/(^|\/)ar\//.test(p.file)
-    && !mainOf(p.html).includes('Book a walkthrough'))
-  .map((p) => `${p.file}: the button is not "Book a walkthrough"`);
 
 const MENU = /<nav[^>]*id="site-menu"[^>]*>([\s\S]*?)<\/nav>/;
 const LIST = /<select[^>]*name="product"[^>]*>([\s\S]*?)<\/select>/;

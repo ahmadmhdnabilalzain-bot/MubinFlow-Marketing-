@@ -2,10 +2,10 @@
 // 4zd): the social guides, the website facts and copy rules.
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { test } from 'node:test';
 import { guidesFor } from './lib/social-guides.mjs';
 import { factsOf } from './lib/site-facts.mjs';
+import { madeSiteOrder } from './lib/made-site.mjs';
 import { RULES } from './lib/site-copy-page.mjs';
 
 test('the social writer is told to write for the buyer', () => {
@@ -21,9 +21,10 @@ test('the website copy seat is told to write for the buyer', () => {
   assert.match(RULES, /`positioning`, write for its buyer/);
 });
 
-test('our own site is written from the filed positioning', () => {
-  const order = JSON.parse(fs.readFileSync(new URL(
-    '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
-  const f = factsOf(order);
-  assert.match(f.positioning.buyer.who, /UAE business/);
-});
+test('the site is written from the positioning filed on its order',
+  async () => {
+    const { order } = await madeSiteOrder();
+    const positioning = { brand: { buyer: { who: 'A shop owner' } } };
+    const f = factsOf({ ...order, positioning });
+    assert.equal(f.positioning.buyer.who, 'A shop owner');
+  });

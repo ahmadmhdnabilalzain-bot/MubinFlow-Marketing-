@@ -54,6 +54,10 @@ export function screenAssetsOf(order) {
       throw new Error(`screenAssets: ${a?.id ?? '?'} needs id, product `
         + 'and a picture file that exists');
     }
+    if (a.crop && sha(a.file).slice(0, 12) !== a.crop.of) {
+      throw new Error(`screenAssets: ${a.id} is a new picture: its crop `
+        + 'was set on another; look at it and file the crop again');
+    }
     return a;
   });
 }

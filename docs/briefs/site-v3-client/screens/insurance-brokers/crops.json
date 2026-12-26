@@ -1,0 +1,30 @@
+{
+ "broker-home": {
+  "width": 119.84,
+  "top": -12.25,
+  "start": -18.91,
+  "sizes": 230,
+  "of": "6dbaef8785df"
+ },
+ "company-fleet": {
+  "width": 105.26,
+  "top": -1.87,
+  "start": -3.16,
+  "sizes": 100,
+  "of": "60efca1be525"
+ },
+ "company-medical": {
+  "width": 105.26,
+  "top": -1.17,
+  "start": -3.16,
+  "sizes": 100,
+  "of": "f756126c124d"
+ },
+ "client-claims": {
+  "width": 105.26,
+  "top": 0.0,
+  "start": -3.16,
+  "sizes": 100,
+  "of": "7f36799c6903"
+ }
+}

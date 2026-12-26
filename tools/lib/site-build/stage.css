@@ -78,21 +78,8 @@ block-size:calc((var(--tall,1.316) - var(--front-b,.458))*100cqi + 2cqi)}
 .st-stack .st-card:nth-child(2){filter:brightness(.96)}
 .st-stack .st-card:nth-child(3){filter:brightness(.92)}
 .st-stack .st-card:nth-child(4){filter:brightness(.88)}
-/* each screen's readable part: whole cards and rows, never through text */
-.st-stack [data-screen=broker-home] img{inline-size:119.84%;
-margin:-12.25% 0 0;margin-inline-start:-18.91%}
-.st-stack [data-screen=company-fleet] img{inline-size:105.26%;
-margin:-1.87% 0 0;margin-inline-start:-3.16%}
-.st-stack [data-screen=company-medical] img{inline-size:105.26%;
-margin:-1.17% 0 0;margin-inline-start:-3.16%}
-.st-stack [data-screen=client-claims] img{inline-size:105.26%;
-margin:0;margin-inline-start:-3.16%}
-/* the calendar is filed already cut to its posts: shown from its corner */
-.st-stack [data-screen=marketing-content-calendar] img{inline-size:100%;
-margin:0}
-/* concepts is filed already cut to its heading and first ideas */
-.st-stack [data-screen=marketing-concepts] img{inline-size:100%;
-margin:0}
+/* a screen fills its card; one with a crop on its record says so inline */
+.st-stack .st-card img{inline-size:100%;margin:0}
 /* a front screen with a phone twin is that twin, whole inside its margin,
 and takes its shape */
 .st-stack .st-card.st-framed img{inline-size:100%;margin:0}

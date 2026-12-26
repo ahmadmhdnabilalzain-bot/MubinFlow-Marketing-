@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { intakeFile } from './need-sources.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
-import { briefPages, shortOf } from './site-source.mjs';
+import { briefPages, shortOf, productsOf } from './site-source.mjs';
 import { factsOf, versionsOf } from './site-facts.mjs';
 import { AMENDMENT, clientWords } from './site-client-words.mjs';
 import { copyDocFaults } from './site-page-checks.mjs';
@@ -34,12 +34,16 @@ export function expectedOf(order) {
   const footer = list(intakeFile(order)?.deliverables?.list)
     .find((d) => /^Footer:/i.test(d)) ?? '';
   const named = briefPages(brief);
+  const live = list(suiteRecordOf(order)?.live);
+  const said = list(intakeFile(order)?.deliverables?.list);
   return { pages: named.map((p) => p.name),
+    apps: productsOf(brief, live, said, order)
+      .filter((p) => p.kind === 'app').map((p) => p.name),
     sections: named.flatMap((p) => p.sections.map((s) =>
       ({ page: p.name, section: s }))),
     footer: [...footer.matchAll(/"([^"]+)"/g)].map((m) => m[1]),
     bans: list(brief.brandAndAssets?.forbiddenClaims),
-    products: list(suiteRecordOf(order)?.live),
+    products: live,
     ownSite: order.ownSite === true,
     goals: list(brief.snapshot?.revenueDrivers) };
 }
@@ -120,9 +124,10 @@ const copyPagesFaults = (body, e, skip) => {
     .map((n) => `site-guard: home has no action for ${n}`)];
 };
 
-const startsFaults = (body, e) => e.products.filter((n) => /marketing/i
-  .test(n) && !list(body.events?.list).some((x) => /_start_clicked$/
-  .test(x.event))).map((n) => `site-guard: the start of ${n} has no event`);
+/** A product started in the client app is counted by its own event. */
+const startsFaults = (body, e) => (list(body.events?.list).some((x) =>
+  /_start_clicked$/.test(x.event)) ? [] : e.apps
+  .map((n) => `site-guard: the start of ${n} has no event`));
 
 /** Rows the signed brief fixes: compared exactly, never "any mention". */
 function rowFaults(body, f) {

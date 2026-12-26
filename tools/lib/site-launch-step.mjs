@@ -15,7 +15,8 @@ import { BACK, LIVE, STAGING, ownLaunch, pagesUp, unsettled }
   from './site-launch-due.mjs';
 import { keep, note, readJson, saveState, wait }
   from './site-launch-file.mjs';
-import { productSetFaults, projectFaults, walkthroughFaults }
+import { factsOf } from './site-facts.mjs';
+import { productPageFaults, productSetFaults }
   from './site-owner-facts.mjs';
 import { slug } from './site-build/pages/slug.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -95,20 +96,23 @@ const elsewhere = (order) => {
     facts: order.hostAccess.facts ?? {} } : null;
 };
 
-/** The built pages of our own site against its live products. */
-export function ownSiteProductFaults(order, file) {
-  if (order.ownSite !== true) return [];
+const NO_PRICE = /\bno prices?\b|\bany price\b/i;
+
+/** The built pages of a site with several products against what the
+ * order says of each: its page, menus, form, action and words. */
+export function productFaults(order, file) {
   const rec = (order.records ?? []).findLast((r) =>
     r.artifact === 'website-build' && r.buildDir);
   const live = suiteRecordOf(order)?.live ?? [];
-  if (!rec || live.length === 0) return [];
+  if (!rec || live.length < 2) return [];
   const dir = path.resolve(path.dirname(path.resolve(file)), rec.buildDir);
   const pages = fs.readdirSync(dir, { recursive: true })
     .filter((f) => f.endsWith('.html')).map((f) => ({ file: f,
       html: fs.readFileSync(path.join(dir, f), 'utf8') }));
+  const facts = factsOf(order);
   return [...productSetFaults(pages, live),
-    ...(live.some((n) => slug(n) === 'projects')
-      ? [...projectFaults(pages), ...walkthroughFaults(pages)] : [])];
+    ...productPageFaults(pages, facts.products, { noPrice: NO_PRICE
+      .test([...facts.forbidden, ...facts.restrictions].join(' ')) })];
 }
 
 const NOT_FOUND = ['site-frame.notFoundTitle', 'site-frame.notFoundText'];
@@ -135,7 +139,7 @@ function blocked(ctx) {
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');
   // 5bi: our own site never goes live without one of its products
-  const left = ownSiteProductFaults(order, file);
+  const left = productFaults(order, file);
   if (left.length) return left.join('; ');
   const wordless = arabicOnlyWordless(order);
   if (wordless) return wordless;

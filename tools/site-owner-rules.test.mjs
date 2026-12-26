@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { brokerFaults, inboxFaults, socialFaults, startFaults }
+import { inboxFaults, productPageFaults, socialFaults, startFaults }
   from './lib/site-owner-facts.mjs';
 import { madeOrder } from './lib/made-order.mjs';
 import { applyOwnerAnswers, ownerJudges } from './lib/judge-by.mjs';
@@ -26,19 +26,22 @@ const CONFIRMED = SOURCE.social.map((s) => s.url);
 const page = (file, body) => ({ file, html: `<main>${body}</main>` });
 const link = (h) => `<a href="${h}">x</a>`;
 
+const STOCK = [{ name: 'Nakhla - Stock', kind: 'contact',
+  label: null }];
+const claims = (pages) => productPageFaults(pages, STOCK);
+
 test('4xg 4xh 4xi 4xk: the checker refuses each planted fault', () => {
-  const good = [page('insurance-brokers.html', link('/en/contact')
+  const good = [page('stock.html', link('/en/contact?product=stock')
     + link(CONFIRMED[0])), page('index.html', link(APP)
     + link(CONFIRMED[1]))];
   assert.deepEqual([...inboxFaults(good, INBOX), ...startFaults(good, APP),
-    ...socialFaults(good, CONFIRMED), ...brokerFaults(good)], []);
-  const bad = [page('insurance-brokers.html', 'Fully compliant '
+    ...socialFaults(good, CONFIRMED), ...claims(good)], []);
+  const bad = [page('stock.html', 'Fully compliant '
     + `${INBOX} ${link('https://instagram.com/someone-else')}`)];
   assert.equal(inboxFaults(bad, INBOX).length, 1);
   assert.equal(startFaults(bad, APP).length, 1);
   assert.match(socialFaults(bad, CONFIRMED)[0], /not a confirmed/);
-  assert.equal(brokerFaults(bad).length, 2);
-  assert.equal(brokerFaults([]).length, 1);
+  assert.equal(claims(bad).length, 2);
 });
 
 test('4xi: a page with a footer must link them; a redirect need not', () => {
@@ -119,8 +122,18 @@ test('4xh: Start opens the app named by SITE_APP_URL', { skip },
 test('4xi: the built footer links the owner\'s accounts only', { skip },
   async () => assert.deepEqual(socialFaults(await site(), CONFIRMED), []));
 
-test('4xk: the brokers page claims nothing and asks a walkthrough',
-  { skip }, async () => assert.deepEqual(brokerFaults(await site()), []));
+const COMMON = /(^|\/)(index|about|contact|404)\.html$/;
+
+test('4xk: a built product page claims nothing and asks by the form',
+  { skip }, async () => {
+    const own = (await site()).filter((p) => !COMMON.test(p.file));
+    assert.ok(own.length, 'the build made no product page');
+    const names = own.map((p) => ({ name: path.basename(p.file, '.html') }));
+    assert.deepEqual(productPageFaults(own, names), []);
+    const asks = /<main[^>]*>[\s\S]*href="[^"]*contact[\s\S]*<\/main>/;
+    assert.ok(own.some((p) => asks.test(p.html)),
+      'no product page asks by the site form');
+  });
 
 test('4xj: the own-site order is never approved by time', () => {
   const order = { ...madeOrder().order, ownSite: true, judgeBy: 'owner' };

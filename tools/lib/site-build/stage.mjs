@@ -40,17 +40,31 @@ export function stageFaults(first, languages) {
 }
 
 // how wide each picture is drawn, its crop included, so a phone and a wide
-// screen both take a sharp file (the dashboard is cut closest on a phone)
+// screen both take a sharp file
 const WIDE = '(min-width: 64rem) 40vw, ';
-const sizesOf = (id) => WIDE + (id === 'broker-home' ? '230vw' : '100vw');
+const sizesOf = (crop) => `${WIDE}${Number(crop?.sizes ?? 100)}vw`;
+
+/** A screen's readable part, as its record on the order says: whole
+ * cards and rows, never through text. Percentages of the card. */
+const cropStyle = (c) => (c ? ` style="inline-size:${Number(c.width)
+}%;margin:${Number(c.top)}% 0 0;margin-inline-start:${Number(c.start)}%"`
+  : '');
+
+/** The staged screens, each with the crop filed on its own record. */
+export const withCrops = (screens, records) => Object.fromEntries(Object
+  .entries(screens).map(([id, s]) => {
+    const crop = records.find((a) => a.id === id)?.crop;
+    return [id, crop ? { ...s, crop } : s];
+  }));
 
 // the first screen is above the fold: nothing in it waits to load. A phone
 // is handed the front screen's own phone twin.
-const shot = (id, s, alt, front) => {
+const shot = (id, s, alt, front, crop) => {
   // in front, a filed twin is what reads at any width
   const seen = front && s.phone ? s.phone : s;
   const img = `<img src="${seen.src}" width="${seen.w}" height="${seen.h
-  }" alt="${esc(alt)}" data-sizes="${sizesOf(id)}"${
+  }" alt="${esc(alt)}" data-sizes="${sizesOf(crop)}"${
+    seen === s ? cropStyle(crop) : ''}${
     front ? ' fetchpriority="high"' : ''}>`;
   const framed = seen === s ? '' : ' st-framed';
   return `<figure class="st-card${framed}" data-screen="${esc(id)}">${
@@ -73,7 +87,7 @@ export const altOf = (g, lang) => [g.product[lang], g.note?.[lang]]
 
 const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
   .map((id, i) => shot(id, screenIn({ screens }, id, lang),
-    altOf(g, lang), i === 0))
+    altOf(g, lang), i === 0, screens[id].crop))
   .join('\n');
 
 /** A product's action as a button, when the copy gives its label. A

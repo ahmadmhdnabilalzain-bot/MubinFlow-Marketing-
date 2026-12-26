@@ -111,13 +111,6 @@ test('each stack leads with its first screen, and none waits to load',
     assert.match(html, /data-screen="a">[^>]*fetchpriority/);
   });
 
-test('each of the six picked screens has its own readable cut', () => {
-  for (const id of ['broker-home', 'company-fleet', 'company-medical',
-    'client-claims', 'marketing-content-calendar', 'marketing-concepts']) {
-    assert.ok(css().includes(`[data-screen=${id}] img{`), id);
-  }
-});
-
 test('the stacks rest still: motion by choice, no mirror images', () => {
   const [still, moving] = css()
     .split('@media(prefers-reduced-motion:no-preference)');

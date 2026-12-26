@@ -18,7 +18,7 @@ import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
 import { formPageKey, linkFaults, placedOn } from './render.mjs';
 import { gateRounds, HELD } from './gate-rounds.mjs';
-import { stageFaults } from './stage.mjs';
+import { stageFaults, withCrops } from './stage.mjs';
 import { cropScreens } from './crop.mjs';
 import { stageOf } from './stage-words.mjs';
 import { composedFaults, isComposed } from './pages/index.mjs';
@@ -150,6 +150,7 @@ export async function buildSite(d) {
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])], base.captures);
+  if (base.first) base.screens = withCrops(base.screens, base.captures);
   const stories = filedStories(base.captures);
   const unfiled = storyFaults(stories);
   if (unfiled.length) return { ok: false, code: 'failed', faults: unfiled };
