@@ -2,7 +2,7 @@
 // stopped the last try, the record says what already happened, so no
 // message is sent to the agent twice.
 import {
-  addLine, edit, LEASE_MS, nextTryAt, pending, talkKey, TOLD_AFTER_FAILS,
+  addLine, edit, LEASE_MS, nextTryAt, pending, talkKey, PARK_AFTER,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { marketingIsHeldLine } from "@payroll/marketing/marketing";
@@ -20,11 +20,14 @@ const AGAIN = new Set(["agent-refused", "reply-out-of-step",
 const answered = (turns: DeskTurn[]) => turns.some((x) =>
   x.from === "agent" && !marketingIsHeldLine(x.text));
 
-/** The oldest message, those that keep failing behind the others. */
-const oldest = (open: Msg[]) => {
-  const rank = (m: Msg) => Math.floor((m.tries ?? 0) / TOLD_AFTER_FAILS);
-  return [...open].sort((a, b) => rank(a) - rank(b)).slice(0, 1);
-};
+/** What may be taken now: the messages in order, and only where none
+ * waits, those put aside whose clock is due. */
+function ready(t: Talk, now: number) {
+  const open = pending(t);
+  const live = t.nextTry > now ? [] : open.filter((m) => !m.parked);
+  return live.length > 0 ? live
+    : open.filter((m) => m.parked && m.parked.due <= now);
+}
 
 /** Takes the waiting messages under a lease, or nothing. */
 async function claim(d: DeskDeps, client: string, service: string) {
@@ -33,8 +36,8 @@ async function claim(d: DeskDeps, client: string, service: string) {
   await edit(d.records, client, service, (t) => {
     const now = d.now();
     mine = [];
-    if ((t.lease && t.lease.until > now) || t.nextTry > now) return;
-    const open = pending(t);
+    if (t.lease && t.lease.until > now) return;
+    const open = ready(t, now);
     const held = open.filter((m) => m.state === "taken");
     // a start or an upload goes alone; words go together
     // newer words take a refused message along: one answer for both
@@ -43,7 +46,7 @@ async function claim(d: DeskDeps, client: string, service: string) {
       : [];
     // while the reply is not reviewed, one reply for one message
     const single = d.engine.oneByOne?.();
-    const next = single ? oldest(open)
+    const next = single ? open.slice(0, 1)
       : held.length > 0 ? [...held, ...more]
       : open[0]?.kind !== "reply"
       ? open.slice(0, 1) : open.filter((m) => m.kind === "reply");
@@ -84,7 +87,9 @@ async function perform(d: DeskDeps, client: string, service: string,
       .map((m) => m.text).join(" ");
     return words ? d.engine.reply(client, service, words, step,
       first.by ?? "", wanted)
-      : d.engine.resume(client, service, step, first.by ?? "", wanted);
+      // later words may follow these in the record: say which are meant
+      : d.engine.resume(client, service, step, first.by ?? "", wanted,
+        mine.map((m) => m.text).join(" "));
   }
   if (heard >= 0) return { ok: true };
   const text = mine.map((m) => m.text).filter(Boolean).join(" ");
@@ -96,7 +101,10 @@ async function perform(d: DeskDeps, client: string, service: string,
 }
 
 const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
-  since: undefined, nextTry: 0, lease: null, run: null, cleared: t.lines.length,
+  since: undefined, nextTry: 0, lease: null, run: null,
+  // the notice about a message still put aside stays
+  cleared: pending(t).some((m) => m.parked && !ids.has(m.id))
+    ? t.cleared : t.lines.length,
   said: t.said.map((m) =>
     m.state === "aside" ? { ...m, settled: true }
       : ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
@@ -133,30 +141,39 @@ async function finish(d: DeskDeps, client: string, service: string,
       return addLine(settle(t, ids), now, "refused", undefined,
         said.message);
     }
-    const fails = t.fails + 1;
     const refused = said.code === "agent-refused";
-    tell = fails === TOLD_AFTER_FAILS;
-    const since = tell ? now : t.since ?? now;
+    const failed = failedOnce(t.said, ids, refused, now);
+    tell = failed.newly;
+    const live = failed.said.some((m) => ids.has(m.id) && !m.parked);
+    const fails = live ? t.fails + 1 : 0;
     // words that came while this try ran are answered at once
     const news = pending(t).some((m) => !ids.has(m.id)
       && m.state === "waiting");
-    const out = { ...t, fails, since, lease: null,
-      nextTry: news && refused ? 0 : nextTryAt(fails, since, now),
-      said: t.said.map((m) => {
-        if (!ids.has(m.id)) return m;
-        const tries = (m.tries ?? 0) + 1;
-        // gone behind: others' replies must not pass for its answer
-        const behind = d.engine.oneByOne?.()
-          && tries % TOLD_AFTER_FAILS === 0;
-        return { ...m, tries,
-          ...(refused || behind ? { unanswered: true } : {}) };
-      }) };
+    const out = { ...t, fails, lease: null, said: failed.said,
+      nextTry: fails === 0 || (news && refused) ? 0
+        : nextTryAt(fails, now, now) };
     // a client that has had the held line hears no second one
     return tell && !held ? addLine(out, now, "failed") : out;
   });
   if (tell) {
     await d.team(client, service, `${said.code}: ${said.message ?? ""}`);
   }
+}
+
+/** The messages of a failed turn: one more try each. Once one is out of
+ * short tries the turn's messages, answered together, are put aside on
+ * their own clock (`newly`: just now). */
+function failedOnce(all: Msg[], ids: Set<string>, refused: boolean,
+  now: number) {
+  const mine = all.filter((m) => ids.has(m.id));
+  const top = Math.max(0, ...mine.map((m) => m.tries ?? 0)) + 1;
+  const since = Math.min(now, ...mine.flatMap((m) => m.parked?.since ?? []));
+  const parked = top < PARK_AFTER ? undefined
+    : { since, due: nextTryAt(top, since, now) };
+  const said = all.map((m) => !ids.has(m.id) ? m : { ...m, tries: top,
+    ...(refused || parked ? { unanswered: true } : {}),
+    ...(parked ? { parked } : {}) });
+  return { said, newly: parked !== undefined && !mine.some((m) => m.parked) };
 }
 
 /** New words arrived: the stopped turn's messages wait again, so the

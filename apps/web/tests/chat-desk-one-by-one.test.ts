@@ -77,12 +77,16 @@ describe("waiting messages", () => {
 
 describe("a message that keeps failing", () => {
   it.each(["agent-refused", "store-failed"])(
-    "does not hold back the ones after it for ever (%s)", async (code) => {
+    "goes aside and holds back none (%s)", async (code) => {
       const turns: DeskTurn[] = [];
       const asked: string[] = [];
+      const team: string[] = [];
+      let broken = true;
       const answer = async (text: string) => {
         asked.push(text);
-        if (text === "one") return { ok: false, code, message: "boom" };
+        if (text === "one" && broken) {
+          return { ok: false, code, message: "boom" };
+        }
         turns.push({ from: "agent", text: `re ${text}` });
         return { ok: true };
       };
@@ -91,24 +95,37 @@ describe("a message that keeps failing", () => {
           turns.push({ from: "client", text });
           return answer(text);
         },
-        resume: async () => answer("one"),
+        resume: async (_c, _s, _p, _b, _w, words) => answer(words!),
         start: async () => ({ ok: true }),
         upload: async () => ({ ok: true }),
         oneByOne: () => true };
       let now = START;
       const desk = chatDesk({ records: memoryRecords(), engine, id: "w",
         now: () => now, judge: async () => ({ check: false, more: true }),
-        team: async () => {} });
+        team: async (_c, _s, why) => { team.push(why); } });
+      const wait = async (times: number, ms: number) => {
+        for (let i = 0; i < times; i += 1) {
+          now += ms;
+          await desk.sweep().catch(() => {});
+        }
+      };
       for (const [id, text] of [["m1", "one"], ["m2", "two"]] as const) {
         await desk.post("demo", "website", { id, text });
         await desk.run("demo", "website").catch(() => {});
       }
-      for (let i = 0; i < 60; i += 1) {
-        now += 30 * 60_000;
-        await desk.sweep().catch(() => {});
-      }
+      await wait(5, 60_000);
+      expect(asked.filter((t) => t === "one")).toHaveLength(3);
       expect(asked.filter((t) => t === "two")).toHaveLength(1);
-      // the failing one is still tried, not dropped
-      expect(asked.filter((t) => t === "one").length).toBeGreaterThan(8);
+      expect(team).toHaveLength(1);
+      // its own clock: 10 min, 1 h, 6 h, then every 6 h
+      await wait(60, 30 * 60_000);
+      const tries = asked.filter((t) => t === "one").length;
+      expect(tries).toBeGreaterThan(6);
+      expect(tries).toBeLessThan(12);
+      expect(team).toHaveLength(1);
+      broken = false;
+      await wait(13, 30 * 60_000);
+      expect(turns.filter((t) => t.text === "re one")).toHaveLength(1);
+      expect((await desk.view("demo", "website")).busy).toBe(false);
     });
 });

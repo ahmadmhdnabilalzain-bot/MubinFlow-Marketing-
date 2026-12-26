@@ -1,7 +1,7 @@
 // A turn that failed is not an answer (LEDGER 5bz): the real desk over
 // the real intake chat, with only the agent scripted to fail. The held
-// line goes out once, the message stays open and is tried again at 5 s,
-// 30 s and 2 min, then on the shared clock, until a real reply.
+// line goes out once, the message stays open and is tried again at 5 s
+// and 30 s; then it is put aside on the shared clock, until a real reply.
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { chatDesk, type DeskEngine } from "../src/server/chat-desk";
@@ -87,27 +87,28 @@ describe("a turn that failed", () => {
     expect(w.team).toEqual([]);
   });
 
-  it("goes on at 30 s and 2 min, the held line said once", async () => {
+  it("goes aside at the third try, answered at ten minutes", async () => {
     const w = await world(3);
     await w.post("m1", "We sell cakes");
     await w.after(5_000);
     await w.after(30_000);
     expect(w.tries()).toBe(3);
-    await w.after(120_000);
+    expect(w.team).toHaveLength(1);
+    await w.after(10 * MIN);
     expect(await w.said()).toEqual(["client We sell cakes", HELD,
       "agent real answer 1"]);
   });
 
-  it("then tells the team once and keeps the shared clock", async () => {
+  it("then keeps the shared clock, the team told once", async () => {
     const w = await world(Infinity);
     await w.post("m1", "We sell cakes");
-    for (const ms of [5_000, 30_000, 120_000]) await w.after(ms);
-    expect(w.tries()).toBe(4);
+    for (const ms of [5_000, 30_000]) await w.after(ms);
+    expect(w.tries()).toBe(3);
     expect(w.team).toHaveLength(1);
     // never every five minutes: each step is due only on its minute
     let at = 0;
-    for (const [due, n] of [[10, 5], [60, 6], [360, 7], [720, 8],
-      [1080, 9], [1440, 10]] as const) {
+    for (const [due, n] of [[10, 4], [60, 5], [360, 6], [720, 7],
+      [1080, 8], [1440, 9]] as const) {
       await w.after((due - at) * MIN - 1_000);
       expect(w.tries()).toBe(n - 1);
       await w.after(1_000);
@@ -121,15 +122,25 @@ describe("a turn that failed", () => {
   });
 
   it("takes a newer message in and answers both at once", async () => {
-    const w = await world(4);
+    const w = await world(1);
     await w.post("m1", "We sell cakes");
-    for (const ms of [5_000, 30_000, 120_000]) await w.after(ms);
-    await w.after(MIN);
     await w.post("m2", "And we deliver");
     expect(w.heard.at(-1)!.map((t) => t.split(" I like")[0]))
       .toEqual(["We sell cakes", "And we deliver"]);
     expect(await w.said()).toEqual(["client We sell cakes", HELD,
       "client And we deliver", "agent real answer 2"]);
+    expect((await w.view()).busy).toBe(false);
+  });
+
+  it("never holds a newer message back once put aside", async () => {
+    const w = await world(3);
+    await w.post("m1", "We sell cakes");
+    for (const ms of [5_000, 30_000]) await w.after(ms);
+    await w.post("m2", "And we deliver");
+    expect(await w.said()).toEqual(["client We sell cakes", HELD,
+      "client And we deliver", "agent real answer 2"]);
+    await w.after(10 * MIN);
+    expect(w.tries()).toBe(5);
     expect((await w.view()).busy).toBe(false);
   });
 

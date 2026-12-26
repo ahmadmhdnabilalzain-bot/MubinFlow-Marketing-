@@ -6,7 +6,6 @@ import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import {
   addLine, DESK, edit, fresh, HUNG_MS, LEASE_MS, MAX_RESTARTS, pending,
   STEP_AFTER_MS, talkKey,
-  TOLD_AFTER_FAILS,
   WORD_AFTER_MS, type LineCode, type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { runTalk } from "./chat-desk-run";
@@ -33,8 +32,8 @@ export type DeskEngine = {
   reply(client: string, service: string, text: string,
     step: OnStep, by: string, wanted: Wanted): Promise<DeskSaid>;
   /** Answers the words the record already holds. */
-  resume(client: string, service: string,
-    step: OnStep, by: string, wanted: Wanted): Promise<DeskSaid>;
+  resume(client: string, service: string, step: OnStep, by: string,
+    wanted: Wanted, words?: string): Promise<DeskSaid>;
   /** The messages the record already holds a reply to. */
   answered?(client: string, service: string): Promise<string[]>;
   /** While replies are not reviewed, each message has its own turn. */
@@ -147,7 +146,8 @@ async function tick(d: DeskDeps, mine: Map<string, Held>,
     }
     const last = Math.max(open[0]!.at, ...t.lines.map((l) => l.at));
     // nothing runs while a failed turn waits its time: nothing to say
-    const waits = t.lease === null && t.fails > 0;
+    const waits = t.lease === null
+      && (t.fails > 0 || open.every((m) => m.parked));
     if (!waits && now - last >= WORD_AFTER_MS) {
       next = addLine(next ?? t, now, "still-working", t.run?.step);
     }
@@ -180,7 +180,7 @@ async function view(d: DeskDeps, client: string,
   const busy = open;
   const running = busy && t.lease !== null;
   return { version: t.version, busy, extras,
-    quiet: busy && !running && t.fails >= TOLD_AFTER_FAILS,
+    quiet: busy && !running && pending(t).every((m) => m.parked),
     step: running && t.run && d.now() - t.run.since >= STEP_AFTER_MS
       ? t.run.step : null };
 }

@@ -99,7 +99,7 @@ export function deskEngine(): DeskEngine {
         : orderChat(guardedKit(await kit(), wanted), seatOf(client, by),
           n, text, false);
     },
-    resume: async (client, talk, step, by, wanted) => {
+    resume: async (client, talk, step, by, wanted, words) => {
       const n = talkName(talk);
       if (n.kind === "intake") {
         return runChat({ kind: "resume", client, service: talk }, step,
@@ -108,7 +108,7 @@ export function deskEngine(): DeskEngine {
       const last = (await turns(client, talk)).filter((t) =>
         t.from === "client").at(-1);
       return orderChat(guardedKit(await kit(), wanted),
-        seatOf(client, by), n, last?.text ?? "", true);
+        seatOf(client, by), n, words ?? last?.text ?? "", true);
     },
     upload,
     stored,

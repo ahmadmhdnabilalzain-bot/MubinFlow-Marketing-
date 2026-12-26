@@ -196,7 +196,8 @@ describe("a failing turn", () => {
     const codes = (await view(w)).extras.map((e) => e.code);
     expect(codes.filter((c) => c === "failed")).toHaveLength(1);
     expect(w.team).toHaveLength(1);
-    w.pass(600_000);
+    // put aside: tried again an hour after it was
+    w.pass(3_600_000);
     await w.desk.sweep();
     expect((await view(w)).busy).toBe(false);
     expect(w.turns.filter((t) => t.from === "client")).toHaveLength(1);

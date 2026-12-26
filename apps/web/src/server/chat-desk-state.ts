@@ -10,9 +10,10 @@ export const WORD_AFTER_MS = 150_000;
 export const STEP_AFTER_MS = 10_000;
 export const LEASE_MS = 60_000;
 /** Waits of the first tries of a failed turn. */
-const RETRY_MS = [5_000, 30_000, 120_000];
-/** The try after those that fails too is told to the team, once. */
-export const TOLD_AFTER_FAILS = RETRY_MS.length + 1;
+const RETRY_MS = [5_000, 30_000];
+/** The try after those that fails too puts its message aside: the team
+ * is told once, the others go on, and it has its own clock. */
+export const PARK_AFTER = RETRY_MS.length + 1;
 
 export type Step = "studying" | "reading-site" | "reading-files"
   | "researching" | "checking-brief";
@@ -28,8 +29,10 @@ export type Msg = { id: string; at: number; text: string;
   settled?: boolean; order?: string; secret?: boolean;
   /** Its turn was refused: the held line is not its answer. */
   unanswered?: boolean;
-  /** Turns for it that failed: one that keeps failing goes behind. */
+  /** Turns for it that failed. */
   tries?: number;
+  /** Put aside after too many: since when, and when it is next tried. */
+  parked?: { since: number; due: number } | undefined;
   /** Who wrote it, for the order chats' own gates. */
   by?: string;
   files?: { name: string; ref: string }[] | undefined };
@@ -48,7 +51,7 @@ export type Talk = { client: string; service: string; said: Msg[];
     /** Times it was started again for news. */
     restarts?: number } | null;
   /** Lines written before the last answer: their news is old. */
-  cleared?: number };
+  cleared?: number | undefined };
 /** A turn with no sign of life this long is stopped. */
 export const HUNG_MS = 180_000;
 /** News restarts a running turn at most this often; then it waits. */
@@ -64,7 +67,7 @@ export const pending = (t: Talk) =>
 
 /** When a turn that has failed `fails` times is tried next: after the
  * short waits, on the clock every held talk keeps (10 min, 1 h, 6 h,
- * 12 h, then every 6 h from the telling). Missed times are not made up;
+ * then every 6 h from the telling). Missed times are not made up;
  * there is no last try. */
 export function nextTryAt(fails: number, since: number, now: number) {
   if (fails <= RETRY_MS.length) return now + RETRY_MS[fails - 1]!;
