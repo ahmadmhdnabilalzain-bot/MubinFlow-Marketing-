@@ -2,6 +2,7 @@
 // eight words, each seat as it is really built, and the code's roads.
 import fs from 'node:fs';
 import path from 'node:path';
+import { ownerLines } from './build-role.mjs';
 
 const PASSAGE = 8;
 /** Where the old pool lies. */
@@ -42,6 +43,8 @@ export function poolGrams(root) {
       for (const g of grams(t)) out.add(g);
     }
   }
+  // the rules as they are rendered, their source split over lines
+  for (const g of grams(ownerLines().join('\n'))) out.delete(g);
   for (const rel of OURS) {
     for (const t of textsUnder(root, rel)) {
       for (const g of grams(t)) out.delete(g);

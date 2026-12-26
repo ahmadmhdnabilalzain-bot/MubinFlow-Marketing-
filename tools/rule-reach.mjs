@@ -79,13 +79,35 @@ export function report(rows) {
   return `${out.join("\n")}\n`;
 }
 
+export const SEAT_IDS = "org/seat-rule-ids.json";
+
+/** What a seat holds on a service: its role file and the door's text. */
+export const seatText = (role, service, root = REPO) => `${fs.readFileSync(
+  path.join(root, "agents", role, "agent.md"), "utf8")}\n${
+  assemble(role, root, { service }).prefix}`;
+
+/** ["<service> <role>: <ids>"]: rule ids a seat held and holds no more.
+ * `text` may be given by a test that plants a loss. */
+export function seatLosses(root = REPO, text = seatText) {
+  const kept = JSON.parse(fs.readFileSync(path.join(root, SEAT_IDS), "utf8"));
+  return Object.entries(kept.services).flatMap(([service, ids]) =>
+    Object.entries(kept.seats).flatMap(([role, own]) => {
+      const held = new Set(text(role, service, root)
+        .match(/\b[1-9][a-z]{1,2}\b/g));
+      const lost = [...kept.common, ...ids, ...own]
+        .filter((id) => !held.has(id) && !kept.left[id]);
+      return lost.length ? [`${service} ${role}: ${lost.join(" ")}`] : [];
+    }));
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const rows = reach();
   if (process.argv.includes("--write")) {
     fs.writeFileSync(path.join(REPO, REPORT), report(rows));
   }
   const lost = rows.flatMap((r) => r.seats.filter((s) => s.lost.length)
-    .map((s) => `${r.piece} ${s.role}: ${s.lost.length} cards not found`));
+    .map((s) => `${r.piece} ${s.role}: ${s.lost.length} cards not found`))
+    .concat(seatLosses());
   console.log(lost.join("\n") || "every binding card reaches every seat");
   process.exit(lost.length ? 1 : 0);
 }

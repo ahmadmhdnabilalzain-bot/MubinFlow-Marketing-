@@ -17,7 +17,7 @@ export const ALLOWED = Object.fromEntries([
     validate-pack lib/held-packs lib/testkit`),
   ...group('writes pool pages from data; no seat is given them',
     `lib/deliverable-rubrics lib/review-bar lib/senior-bar
-    gen-owner-terms lib/result-trait-export lessons-export
+    lib/result-trait-export lessons-export
     craft-cgi-vfx-dry-run`),
   ...group('names the pool to keep it out or to audit it',
     `lib/old-pool-cut lib/rule-sections lib/arabic-scope
