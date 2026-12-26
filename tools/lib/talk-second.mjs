@@ -55,6 +55,12 @@ export const unchanged = (t, work) => {
   return !!ruled && !changed(ruled.on, kept(work));
 };
 
+/** True where `work` is known and is not what the ruling was given on. */
+export const otherWork = (t, work) => {
+  const ruled = work === null || work === undefined ? undefined : first(t);
+  return !!ruled && changed(ruled.on, kept(work));
+};
+
 /** `talk` with the event that its manager took the decision back. */
 export const tookBack = (talk, at) => ({ ...talk, turns: [...talk.turns,
   { by: talk.ruler, kind: 'event', text: TOOK_BACK, at }] });
