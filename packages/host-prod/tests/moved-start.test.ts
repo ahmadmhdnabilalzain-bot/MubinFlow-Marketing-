@@ -2,7 +2,7 @@
 // real host: calendar, pieces and the money read one and the same key.
 import { describe, expect, it } from "vitest";
 import {
-  marketingPeriodAt, marketingRecordPlanPayment, marketingSpendGate,
+  marketingPeriodAt, marketingRecordPaidBudget, marketingSpendGate,
 } from "@payroll/marketing/marketing";
 import { hostServices } from "../src";
 import { CLIENT, FULL, freshDb, hand, host } from "./kit";
@@ -37,7 +37,7 @@ async function world(budgets: string[]) {
 }
 
 describe("a start moved at payment, on the host", () => {
-  it("keeps the plan's key for days, money and approval", async () => {
+  it("keeps the plan's key for days, money and budget", async () => {
     const w = await world([PLANNED]);
     const store = w.h.ports.store;
     expect(w.order.planned).toBe(PLANNED);
@@ -47,12 +47,7 @@ describe("a start moved at payment, on the host", () => {
     await store.create(CLIENT, "signup-payment", { id: "evt-1", client:
       CLIENT, order: w.order.id, kind: "paid", amountFils: 80000,
       at: w.h.time.iso() });
-    const terms = await store.create(CLIENT, "terms", { client: CLIENT,
-      by: { userId: "u1", name: "Noor", role: "client-owner" },
-      at: w.h.time.iso(), termsVersion: "1",
-      wordingHash: "0".repeat(64) });
-    expect(terms).toMatchObject({ ok: true });
-    expect(await marketingRecordPlanPayment(store, { client: CLIENT,
+    expect(await marketingRecordPaidBudget(store, { client: CLIENT,
       order: w.order.id, at: w.h.time.iso(), event: { id: "evt-1",
         amountFils: 80000 } })).toEqual(expect.objectContaining({ ok: true }));
     const gate = marketingSpendGate(store);
