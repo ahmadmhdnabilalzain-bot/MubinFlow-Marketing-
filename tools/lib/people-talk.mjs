@@ -19,8 +19,8 @@ import { LATER, settle, talkProblems } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 import { heldError } from './held-row.mjs';
 import { atHome } from './talk-home.mjs';
-import { refuseRuled, releasesOf, ruledRefusals, tellHeld }
-  from './people-takes.mjs';
+import { keepRefused, refuseRuled, refusedTake, releasesOf, ruledRefusals,
+  tellHeld } from './people-takes.mjs';
 import { rowGoneIn } from './held-file.mjs';
 
 const JUDGE = 'quality-reviewer';
@@ -164,15 +164,19 @@ export function peopleTalks({ job, dir, ask }) {
       const rows = releasesOf(dir, base);
       const t = talksUnder(store.talks, base).at(-1);
       return { order: ordered(t), releases: rows.length,
+        refused: refusedTake(dir, base),
         spent: Boolean(ordered(t)) && usedUp(base),
         kinds: rows.map((r) => r.take ?? 'change'), how: how(base) };
     },
     /** Tells the Account Manager, once, why this work is held. */
     told: ({ key, why }) => tellHeld(dir, idOf(key), why,
       job),
-    async heard({ key, verdict, bytes, carried }) {
+    async heard({ key, verdict, bytes, carried, prompt }) {
       const version = hash(bytes);
       const base = idOf(key);
+      if (!verdict.believed && !verdict.underage && prompt) {
+        keepRefused(dir, base, { bytes, prompt });
+      }
       const tag = versionTag(version);
       takes.set(base, takeWork(`${tag} the take judged last`, bytes));
       let { id, open } = talkFor(store.talks, base, version);

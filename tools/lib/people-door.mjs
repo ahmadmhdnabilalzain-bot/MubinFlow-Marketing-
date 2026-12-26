@@ -4,7 +4,7 @@
 // scene with nobody in it goes the place way. Finals are 2K.
 import { heldError } from './held-row.mjs';
 import { peopleTalks } from './people-talk.mjs';
-import { changeTask, FACELESS, momentTask, ruledTask, writeTask } from
+import { changeTask, FACELESS, momentTask, ruledTake, writeTask } from
   './people-brief.mjs';
 import { bibleText, requirePerson } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
@@ -60,13 +60,16 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
   const take = (more) => takeOf(o, { task, uploads: refs, ...more });
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
   const key = `shot ${keyOf(o, `${person.id} ${task}`, refs)}`;
+  const ruledOne = (words) => take(ruledTake(task, refs, words,
+    talk.gate(key).refused));
   return shootJudged({
     heard: (read) => talk.heard({ key, ...read }),
     gate: () => talk.gate(key),
     spent: () => talk.spent({ key }),
     held: (why) => talk.told({ key, why }),
-    first: (words) => take(words ? { task: ruledTask(task, words) } : {}),
-    change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
+    first: (words) => (words ? ruledOne(words) : take()),
+    change: (t, words) => (words === talk.gate(key).order ? ruledOne(words)
+      : take({ task: changeTask(task, t.prompt, words) })),
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
     faceless: () => take({ task: facelessTask(prompt, person, o.model),
       uploads: [], people: false }),
@@ -112,14 +115,14 @@ export async function placeShot(o, { prompt, uploads = [] }) {
       // only a take that code passes is the judge's to read
       const look = passed ? await talk.looks(bytes) : { believed: false };
       return { underage: !seen.ok, ...seen, passed, ...look };
-    }, make: () => takeOf(own, { task: carried
-      ? ruledTask(asked, carried) : asked, uploads, people: false,
-    role: '' }) });
+    }, make: () => takeOf(own, { people: false, role: '', ...(carried
+      ? ruledTake(asked, uploads, carried, talk.gate(key).refused)
+      : { task: asked, uploads }) }) });
     cost += t.paid;
     takes.push(t);
     if (t.verdict.passed) {
       await talk.heard({ key, verdict: t.verdict, bytes: t.bytes,
-        carried: t.carried ?? null });
+        carried: t.carried ?? null, prompt: t.prompt });
     }
     if (t.verdict.believed) break;
   }

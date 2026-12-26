@@ -107,7 +107,8 @@ export async function shootJudged(ports) {
       keep: ports.keep, carried });
     // a ruling that the take does not stand orders the next one
     const order = await ports.heard?.({ verdict: t.verdict,
-      bytes: t.bytes ?? turn, carried: t.carried ?? null });
+      bytes: t.bytes ?? turn, carried: t.carried ?? null,
+      prompt: t.prompt });
     cost += t.paid;
     ruled = order ?? ruled;
     return { ...t, order };

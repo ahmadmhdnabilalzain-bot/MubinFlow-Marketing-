@@ -76,9 +76,20 @@ export const changeTask = (task, prompt, words) => `${task}\n\n--- the `
   + `--- change, in the judge's words ---\n${words}\n\nAnswer with the `
   + 'whole corrected prompt only.';
 
-/** A first take under a ruling: the manager's words, to be done. */
-export const ruledTask = (task, words) => `${task}\n\n--- the manager `
-  + `ruled: do this ---\n${words}\n\nAnswer with the whole prompt only.`;
+/** A take under a ruling: the manager's words, to be done, and the
+ * refused picture's prompt where one was refused. */
+export const ruledTask = (task, words, prompt) => `${task}\n\n--- the `
+  + `manager ruled: do this ---\n${words}${prompt ? '\n\n--- the refused '
+    + 'picture, the last reference attached, was made from this prompt; do '
+    + `what is ruled, never repeat that picture ---\n${prompt}` : ''}`
+  + '\n\nAnswer with the whole prompt only.';
+
+/** `{ task, uploads }` of a take under a ruling: the maker has the words,
+ * the refused picture and its prompt. */
+export const ruledTake = (task, uploads, words, refused) => ({
+  task: ruledTask(task, words, refused?.prompt),
+  uploads: refused ? [...uploads, { label: 'refused-take',
+    bytes: refused.bytes }] : uploads });
 
 export const momentTask = (task, prompt) => `${task}\n\n--- this moment `
   + `never looked photographed ---\n${prompt}\n\nTake another moment of `

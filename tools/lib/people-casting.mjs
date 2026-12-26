@@ -4,7 +4,7 @@
 import { heldError } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { changeTask, ruledTask } from './people-brief.mjs';
+import { changeTask, ruledTake } from './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile, VIEWS,
   viewPrompt } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
@@ -38,16 +38,17 @@ async function viewOf(o, { bible, id, view, before, scene }) {
     const turn = `cast-${view.id}-${n}`;
     order ??= talk.gate(key).order;
     const carried = files.filed?.(turn) ? undefined : order;
-    const asked = carried && !last ? ruledTask(task, carried)
-      : carried ? changeTask(task, last.prompt, carried) : task;
+    const asked = carried ? ruledTake(task, before, carried,
+      talk.gate(key).refused) : { task, uploads: before };
     last = await turnTake({ turn, files, carried,
-      make: () => takeOf(own, { task: asked, uploads: before,
-        sizes: VIEW_SIZES,
-        role: 'The same person as image 1, unchanged: ' }),
+      make: () => takeOf(own, { ...asked, sizes: VIEW_SIZES,
+        role: before.length ? 'The same person as image 1, unchanged: '
+          : '' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible) }),
       keep: o.dir && ((t, v, at) => keepTake(o.dir, t, v, at)) });
     order = await talk.heard({ key, verdict: last.verdict,
-      bytes: last.bytes ?? `${n}`, carried: last.carried ?? null });
+      bytes: last.bytes ?? `${n}`, carried: last.carried ?? null,
+      prompt: last.prompt });
     if (last.verdict.believed) return { ...last, id: view.id };
     if (!order) task = changeTask(task, last.prompt, last.verdict.change);
   }

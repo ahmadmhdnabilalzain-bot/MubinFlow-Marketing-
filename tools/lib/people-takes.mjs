@@ -4,6 +4,7 @@
 // told once, in `people/held.json`, why the work is held.
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -38,6 +39,25 @@ export function refuseRuled(dir, talk, version, words) {
   fs.writeFileSync(file, `${JSON.stringify([...rowsIn(file),
     { talk, version, words }], null, 1)}
 `);
+}
+
+const refusedAt = (dir, talk, ext) => fileIn(dir, `refused-${
+  createHash('sha256').update(talk).digest('hex').slice(0, 12)}.${ext}`);
+
+/** The take last refused on this work: what the maker of a take under a
+ * ruling is given. One that may show someone under age is never kept. */
+export function keepRefused(dir, talk, { bytes, prompt }) {
+  fs.mkdirSync(path.join(dir, 'people'), { recursive: true });
+  fs.writeFileSync(refusedAt(dir, talk, 'png'), bytes);
+  fs.writeFileSync(refusedAt(dir, talk, 'json'), JSON.stringify({ prompt }));
+}
+
+/** { bytes, prompt } of the take last refused, or undefined. */
+export function refusedTake(dir, talk) {
+  const file = refusedAt(dir, talk, 'json');
+  if (!fs.existsSync(file)) return undefined;
+  return { ...JSON.parse(fs.readFileSync(file, 'utf8')),
+    bytes: fs.readFileSync(refusedAt(dir, talk, 'png')) };
 }
 
 /** The row the talk door filed on this work's talk (`matter`, or a later
