@@ -2,6 +2,8 @@
 // agent's own instruction, the client player's, the extractor's and the
 // grader's.
 
+import fs from "node:fs";
+
 export const TAGS = {
   brand: "logo, colours, brand guide, a name spelled two ways",
   language: "caption language or languages",
@@ -51,7 +53,7 @@ export const AGENT_SYSTEM = [
   "still open in one compact message, then give it. Before the summary",
   "say in one sentence your defaults for posting days and times,",
   "subtitles, logo use and what you do if sad news comes. Promise",
-  "nothing about the package beyond what the order form says.",
+  "nothing about the package beyond the order form and its facts.",
 ].join("\n");
 
 const FORM = (s) => [
@@ -62,6 +64,24 @@ const FORM = (s) => [
 
 const join = (v) => [].concat(v).join(" ");
 
+const PACKAGES = JSON.parse(fs.readFileSync(new URL(
+  "../org/packages.json", import.meta.url), "utf8")).packages;
+
+/** The facts of package 1 or 2: its counts from org/packages.json (5dj),
+ * the rest the owner's rules (4ul, 5ba, 4ry). */
+export function packageFacts(n) {
+  const p = PACKAGES[n - 1];
+  const x = p.perPeriod;
+  const split = p.videoChoice ? ` He picks the split of the ${
+    p.videoChoice.total} videos; 6 motion and 6 cinematic by default.` : "";
+  return `Package facts: ${p.piecesPerMonth} pieces a month: ${x.static} `
+    + `static posts, ${x.carousel} carousels, ${x.motion} motion reels, ${
+      x.cinematic} cinematic reels.${split} Every piece is also a story; `
+    + "scheduling through his own connected accounts is included; one free "
+    + "change per piece; 48 hours of silence approves a piece, never for a "
+    + "regulated client.";
+}
+
 /** The agent's task: the form, the study summary, the chat so far. */
 export function agentTask(s, chat) {
   const study = s.study.map((x) => `- ${join(x)}`).join("\n");
@@ -69,7 +89,8 @@ export function agentTask(s, chat) {
     ? "(The chat is empty: open it with your first message.)"
     : chat.map((m) => `${m.who === "client" ? "Client" : "You"}: ${m.text}`)
       .join("\n\n");
-  return `${FORM(s)}\n\nProfile study summary:\n${study}\n\n`
+  return `${FORM(s)}\n${packageFacts(s.package)}\n\n`
+    + `Profile study summary:\n${study}\n\n`
     + `Chat so far:\n${said}\n\nWrite your next message to the client.`;
 }
 

@@ -204,3 +204,15 @@ test("a result keeps the cost of every call, agent and client", async () => {
 test("jsonOf takes the first object when more text follows", () => {
   assert.deepEqual(jsonOf('{"a":{"b":"}"}} {"c":1} tail'), { a: { b: "}" } });
 });
+
+test("the agent is told its package's facts, from the living data",
+  async () => {
+    const { agentTask } = await import(
+      "./social-briefing-prompts.mjs");
+    const of = (n) => agentTask({ platforms: ["instagram"], goal: "leads",
+      package: n, lang: "en", study: [] }, []);
+    assert.match(of(1), /12 pieces a month: 3 static posts, 3 carousels/);
+    assert.match(of(2), /24 pieces a month: 6 static posts, 6 carousels/);
+    assert.match(of(2), /split of the 12 videos/);
+    for (const t of [of(1), of(2)]) assert.match(t, /also a story/);
+  });
