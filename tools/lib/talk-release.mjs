@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
+import { grant } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
@@ -94,8 +95,14 @@ const waiting = (t) => {
 /** The release of one matter of the order; `seats` are the floor's. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
-  const verdicts = openRows(orderFile, job)
-    .filter((r) => r.matter === matter && r.verdict).map((r) => r.verdict);
+  const rows = openRows(orderFile, job).filter((r) => r.matter === matter);
+  const verdicts = rows.filter((r) => r.verdict).map((r) => r.verdict);
+  // a person's release of spent makes gives one more (paid-pictures.mjs)
+  const spent = said.clock ? [] : rows.filter((r) => r.makes);
+  if (spent.length && !(words?.trim() && by)) {
+    throw new Error(`${matter}: a release names who releases it and why`);
+  }
+  for (const f of new Set(spent.map((r) => r.makes))) grant(f, words, by);
   let stillHeld = false;
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {

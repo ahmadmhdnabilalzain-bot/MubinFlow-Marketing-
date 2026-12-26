@@ -6,7 +6,7 @@
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
-import { heldOf, TRIES } from './card-preview-paid.mjs';
+import { heldOf, mineOf } from './paid-pictures.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
@@ -18,22 +18,24 @@ const RULE = ' "stands" true: the better of the two pictures is used, '
   + 'save that a picture with a fault no ruling lifts stays held; false: '
   + 'the card is held. No third picture is bought.';
 
-const facts = (paid) => paid.pictures.map((p, n) => {
+const facts = (pictures) => pictures.map((p, n) => {
   const held = p.faults && heldOf(p);
-  return `picture ${n + 1}: ${(p.faults ?? []).join('; ') || 'not read'}${
+  const none = p.file ? 'not read' : 'paid for and never received (lost)';
+  return `picture ${n + 1}: ${(p.faults ?? []).join('; ') || none}${
     held?.length ? ` (no ruling lifts, so it stays held: ${
       held.join('; ')})` : ''}`;
 }).join(' | ');
-const spent = (words) => `The reader holds: ${words}\nEvent: both paid `
-  + `pictures are made and no third is bought. ${holds('answer')}`;
+const spent = (words) => `The reader holds: ${words}\nEvent: every paid `
+  + `picture is made and no further one is bought. ${holds('answer')}`;
 const overruled = (order) => 'The manager ruled that the picture cannot '
   + `stay: ${order}\n${holds('answer')}`;
 
 /** An empty answer is asked once more; a second stops the talk. The
  * check's faults go beside each task. */
-const door = (card, paid, d) => async (q) => {
-  const task = `${q.task}\n\nEvent: held to the records: ${facts(paid)}`;
-  const ask = () => d.ask({ ...q, task, step: 'review', card: card.id });
+export const door = (card, k, d) => async (q) => {
+  const task = `${q.task}\n\nEvent: held to the records: ${facts(
+    mineOf(k.paid, k.identity))}`;
+  const ask = () => k.talker({ ...q, task, step: 'review', card: card.id });
   const first = await ask();
   return first.text?.trim() ? first : ask();
 };
@@ -44,12 +46,16 @@ async function wordOf(ask, agent, task) {
   return ask({ channel: 'card-preview', agent, model, system, task });
 }
 
-/** `remake(more)` buys and reads the second picture, or answers null once
- * both are bought. Ends with `paid.verdict` where a manager ruled. */
-export function talkCard(card, k, paid, d, remake) {
+/** `first`: the picture the talk is about, one that arrived and was read.
+ * `remake(more)` buys and reads a further one, or answers null once none
+ * may be bought. Ends with `paid.verdict` where a manager ruled. */
+export function talkCard(card, k, paid, first, ask, remake) {
   const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
-  const ask = door(card, paid, d);
-  const [first] = paid.pictures;
+  const mine = () => mineOf(paid, k.identity);
+  const room = () => mine().length < k.limit();
+  // a picture bought before a stop, which the talk has not yet heard
+  const unheard = (t) => mine().slice(mine().indexOf(first) + 1)
+    .find((p) => p.faults && !t.turns.some((x) => x.text === p.prompt));
   let fresh = null;
   const seats = doorSeats(ask, RULE);
   return settle(store.talks, { id: `${k.job}/card-preview-${card.id}`,
@@ -58,8 +64,8 @@ export function talkCard(card, k, paid, d, remake) {
     material: () => JSON.stringify(fresh ?? first),
     fact: `held to the records: ${first.faults.join('; ')}`,
     // a ruled picture is remade only while a paid take is left, never more
-    act: onNewWork(() => paid.pictures.length, async (order) => {
-      const task = paid.pictures.length < TRIES ? overruled(order)
+    act: onNewWork(() => mine().length, async (order) => {
+      const task = room() ? overruled(order)
         : `${overruled(order)} No take is left and none is bought.`;
       const { text } = await wordOf(ask, MAKER, task);
       if (await remake([`Ruling to follow: ${order}`, text])) {
@@ -68,8 +74,8 @@ export function talkCard(card, k, paid, d, remake) {
       }
       return text;
     }),
-    again: async (words) => {
-      fresh = await remake();
+    again: async (words, t) => {
+      fresh = unheard(t) ?? await remake();
       if (fresh) return fresh.prompt;
       return (await wordOf(ask, MAKER, spent(words))).text;
     },
@@ -86,7 +92,7 @@ export function talkCard(card, k, paid, d, remake) {
       const reply = await seats.rule(t);
       const ruled = ruleOf(reply);
       if (ruled) {
-        paid.verdict = ruled;
+        paid.verdict = { ...ruled, readPrint: k.readPrint };
         paid.save();
       }
       return reply;

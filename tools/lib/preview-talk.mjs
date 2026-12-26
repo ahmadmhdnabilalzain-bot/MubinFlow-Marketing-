@@ -8,10 +8,11 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
-  talksAt,
-  talksUnder, wasRuled } from './talk-seats.mjs';
+  spokeOf,
+  talksAt, talksUnder, versionTag, wasRuled } from './talk-seats.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { readKept, settle } from './talks.mjs';
+import { keepJson, readKept, settle } from './talks.mjs';
+import { standRow } from './floor-hold.mjs';
 import { holds } from './talk-say.mjs';
 import { stays, unfinished } from './talk-unfinished.mjs';
 
@@ -28,15 +29,22 @@ const spentAsk = (refused) => `The creative director holds: ${refused}\n`
 const rulingOf = (t) => (wasRuled(t)
   ? ruledText(t) : undefined);
 
-/** Why a floor-judge talk kept in the concept's folder still holds it. Its
- * row is the floor's own (floor-hold.mjs). */
+/** The floor-judge talk kept in the concept's folder that still holds it. */
 const floorHeld = (dir) => fs.readdirSync(dir)
   .filter((f) => /^talk-.*\.json$/.test(f))
-  .map((f) => stays(readKept(path.join(dir, f), undefined)))
-  .find(Boolean);
+  .map((f) => readKept(path.join(dir, f), undefined))
+  .find((t) => t && stays(t));
+
+/** The floor's row, made from the talk on file: a run that died before it
+ * was filed leaves none, so every run that finds the talk sees to it. */
+function floorRow({ dir, job, concept, orderFile, root }, talk) {
+  const out = path.join(dir, `${concept}.held-verdict.json`);
+  keepJson(out, { jobNumber: job, orderFile, talk });
+  standRow({ out, job, root, kind: 'pictures', subject: concept }, talk);
+}
 
 /** `dir`: the concept's folder; `ask`: the seats' metered door. */
-export function previewTalk({ dir, job, concept, ask }) {
+export function previewTalk({ dir, job, concept, ask, orderFile, root: at }) {
   const store = talksAt(path.join(dir, 'talks.json'));
   const root = `${job}/preview-${concept}`;
   const door = (q) => ask({ ...q, step: 'review' });
@@ -75,8 +83,12 @@ export function previewTalk({ dir, job, concept, ask }) {
      * one or the floor judge's, is held. Else undefined. */
     async holds() {
       const floor = floorHeld(dir);
-      if (floor) return `the floor talk is held: ${floor}`;
-      return this.unended();
+      if (floor) {
+        floorRow({ dir, job, concept, orderFile, root: at }, floor);
+      }
+      // both sorts are looked at, so each held talk has its row
+      const own = await this.unended();
+      return floor ? `the floor talk is held: ${stays(floor)}` : own;
     },
     /** A talk ruled and not settled by both holds the concept: the owed
      * yes is asked and its row filed beside the talk (the run rewrites
@@ -103,6 +115,13 @@ export function previewTalk({ dir, job, concept, ask }) {
         files: [{ name: 'preview.png', bytes }] };
       const { id, open } = talkFor(store.talks, root, version);
       if (passed && !open) return;
+      // a picture read again after a later one was filed says nothing new
+      const had = store.talks.find((t) => t.id === id);
+      const newest = had?.turns.findLast((x) => x.text.startsWith('[v '));
+      if (newest && spokeOf(had, version)
+        && !newest.text.startsWith(versionTag(version))) {
+        return rulingOf(had);
+      }
       const fact = passed ? filedAs(version)
         : `${filedAs(version)} ${plain.join('; ')}`;
       return rulingOf(await settleSoFar(store.talks, {
