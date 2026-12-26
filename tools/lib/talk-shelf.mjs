@@ -5,6 +5,10 @@
 import { createHash } from 'node:crypto';
 import { atHome } from './talk-home.mjs';
 import { withFile } from './file-lock.mjs';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
+import { NO_JOB } from './job-name.mjs';
+import { teamRoot } from './held-rows.mjs';
 import { unsettled } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,32 +39,41 @@ function filesOf(dir, id) {
 
 const first = (t) => t?.turns?.[0];
 
-/** What a matter is: its first words and who said them. Never a time or
- * anything else that differs from one run to the next. */
-const matter = (x) => `${x.by} ${x.kind} ${x.text}`;
+/** A talk as it was opened: who spoke first, what, and when. */
+const opening = (t) => {
+  const x = t?.turns?.[0];
+  return x?.at ? JSON.stringify([x.by, x.kind, x.text, x.at]) : undefined;
+};
 
-/** `t` where `there`, filed under its id, is an unfinished talk on another
- * matter: it takes an id of its own, and `there` stays and is asked on. */
-function ownId(there, t) {
-  const [a, b] = [first(there), first(t)];
-  // only a filed turn has a time: a bare record is written over
-  if (!a?.at || !b?.at || !unsettled(there) || matter(a) === matter(b)) return;
-  t.id = `${ownOf(t.id)}${printOf(matter(b), 12)}`;
+/** The row of a run that waits for the talk under `id`. */
+const waitsRow = (id) => `piece-waits/${id}`;
+
+/** `t` may not be written over `there`, an unfinished talk another run
+ * opened: that piece waits, told in one row, until the first ends. */
+function waitFor(there, t) {
+  const [a, b] = [opening(there), opening(t)];
+  if (!a || !b || a === b || !unsettled(there)) return;
+  const why = `talk ${t.id} waits: an unfinished talk holds this id; the `
+    + 'new piece is held until it ends';
+  const root = teamRoot();
+  if (root) {
+    fs.mkdirSync(root, { recursive: true });
+    fileHeldIn(root, heldRow({ order: NO_JOB, matter: waitsRow(t.id),
+      seat: t.asker ?? 'account-manager', at: new Date().toISOString(), why }));
+  }
+  throw new Error(why);
 }
 
-/** How the id of a talk filed beside `id` begins. */
-const ownOf = (id) => `${id.slice(0, LONG)}~m`;
+/** Once no talk is open under the id, nothing waits for it. */
+function freed(t) {
+  const root = teamRoot();
+  if (root && t.turns?.length && !unsettled(t)) {
+    rowGoneIn(root, waitsRow(t.id));
+  }
+}
 
-/** The ids of the open talks filed beside `id`. */
-const besideIn = (dir, id) => (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
-  .filter((f) => /^talk-.*\.json$/.test(f))
-  .map((f) => readKept(path.join(dir, f), undefined))
-  .filter((t) => t?.id?.startsWith(ownOf(id)) && t.turns?.length
-    && unsettled(t))
-  .map((t) => t.id).sort();
-
-/** One file a talk. `put` may give `t` another id (ownId), which the
- * talk keeps from then on. A talk with no turns is no talk. */
+/** One file a talk, and one unfinished talk an id. A talk with no turns is
+ * no talk. */
 export function talkShelf(dir) {
   const held = (id) => filesOf(dir, id)
     .find((f) => readKept(f, undefined)?.id === id);
@@ -69,13 +82,13 @@ export function talkShelf(dir) {
     return t?.turns?.length ? t : undefined;
   };
   const file = (t) => {
-    ownId(get(t.id), t);
+    waitFor(get(t.id), t);
     const [plain, printed] = filesOf(dir, t.id);
     keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
+    freed(t);
   };
   return {
     get,
-    beside: (id) => besideIn(dir, id),
     // one writer at a time: the look and the write are one step
     put: (t) => {
       fs.mkdirSync(dir, { recursive: true });

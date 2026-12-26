@@ -16,6 +16,10 @@ const REPO = fileURLToPath(new URL('../..', import.meta.url));
 export const allJobs = (env = process.env) => !env.NODE_TEST_CONTEXT
   && (env.MF_JOBS_ROOT || path.join(REPO, 'jobs'));
 
+/** The folder whose list every order reads; none in a test that names
+ * none. */
+export const teamRoot = () => process.env.MF_JOBS_ROOT || allJobs();
+
 /** The lists of talks no road placed: one row for every order to see and
  * release, holding none of them. */
 const teamLists = () => [...new Set([process.env.MF_JOBS_ROOT, allJobs()]

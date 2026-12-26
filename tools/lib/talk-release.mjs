@@ -139,8 +139,14 @@ const waiting = (t) => {
 /** The release of one matter of the order; `seats` are the floor's. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
-  const verdicts = openRows(orderFile, job)
-    .filter((r) => r.matter === matter && r.verdict).map((r) => r.verdict);
+  const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
+  const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
+  // a row of the team's list names the file its talk lies in
+  for (const { talkFile } of mine) {
+    if (talkFile) {
+      releaseFile(talkFile, words, by, matter, [], said.clock);
+    }
+  }
   let stillHeld = false;
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {

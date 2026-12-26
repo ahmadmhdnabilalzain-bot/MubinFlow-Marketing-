@@ -13,6 +13,12 @@ type Row = { kind?: string; order?: string | null; matter?: string;
   why?: string; at?: string };
 type Env = Record<string, string | undefined>;
 
+const REPO = path.resolve(import.meta.dirname, "../../..");
+
+/** The same folder of all jobs as the tools tell on. */
+export const jobsRoot = (env: Env) => env["MF_JOBS_ROOT"]
+  || path.join(REPO, "jobs");
+
 /** Our own work is filed under this client. */
 const OWN = "us";
 
@@ -89,11 +95,7 @@ async function tell(h: ProdHost, root: string, file: string) {
 
 export function jobRowsStep(h: ProdHost, env: Env = process.env): RunnerStep {
   return { id: "job-rows", everyMs: 10 * 60_000, run: async () => {
-    const root = env["MF_JOBS_ROOT"];
-    if (!root) {
-      throw new Error("MF_JOBS_ROOT is not set: held rows of job folders "
-        + "with no order are not read");
-    }
+    const root = jobsRoot(env);
     const failed: string[] = [];
     // one list that fails silences no other
     for (const file of lists(root)) {

@@ -94,17 +94,18 @@ function homeless(talk) {
   }
   fs.mkdirSync(root, { recursive: true });
   const file = path.join(root, 'held.json');
-  withFile(file, () => keepRow(file, talk));
+  withFile(file, () => keepRow(file, talk, homeOf(talk)?.file));
 }
 
-function keepRow(file, talk) {
+/** `talkFile`: where the talk lies, for its release, when a road said. */
+function keepRow(file, talk, talkFile) {
   const rows = heldList(file) ?? [];
   if (rows.some(ours(talk, talk.id))) return;
   // no order to name: the sweep reads this list and raises the alarm
   const row = { ...heldRow({ order: 'none', matter: talk.id, talk: talk.id,
     seat: waitsFor(talk), at: new Date().toISOString(),
     why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}` }),
-  order: null };
+  order: null, ...(talkFile && { talkFile: path.resolve(talkFile) }) };
   writeList(file, [...rows, row]);
 }
 

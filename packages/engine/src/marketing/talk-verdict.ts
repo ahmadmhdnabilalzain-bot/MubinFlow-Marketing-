@@ -29,8 +29,6 @@ export type MarketingTalkShelf = {
   get: (id: string) => MarketingTalk | undefined
     | Promise<MarketingTalk | undefined>;
   put: (t: MarketingTalk) => void | Promise<void>;
-  /** The ids of the open talks on other matters filed beside `id`. */
-  beside?: (id: string) => string[] | Promise<string[]>;
 };
 /** The whole signed brief, the client's own words (intake chat and every
  * later message) and the work with every version ruled on. */
@@ -398,22 +396,8 @@ async function keepRuled(shelf: MarketingTalkShelf,
   await shelf.put({ ...was, id: `${was.id}~${n}` });
 }
 
-/** One verdict by the id a road asks with: every open talk of that id
- * reads it. Gives back one still open, where there is one. */
-export async function marketingTalkJudged(shelf: MarketingTalkShelf,
-  v: MarketingTalkVerdict, seats?: MarketingTalkSeats):
-  Promise<MarketingTalk | undefined> {
-  const mine = await judged(shelf, v, seats);
-  const all = [mine];
-  for (const id of await shelf.beside?.(v.id) ?? []) {
-    if (id !== mine?.id) all.push(await judged(shelf, { ...v, id }, seats));
-  }
-  return all.find((t) => t !== undefined
-    && (t.state !== "confirmed" || marketingTalkDue(t))) ?? mine;
-}
-
 /** One verdict, kept on the shelf, and taken up where it goes up. */
-async function judged(shelf: MarketingTalkShelf,
+export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   v: MarketingTalkVerdict, seats?: MarketingTalkSeats):
   Promise<MarketingTalk | undefined> {
   let was = await shelf.get(v.id);
@@ -446,14 +430,9 @@ export async function marketingTalkLine(shelf: MarketingTalkShelf,
   base: string): Promise<MarketingTalk[]> {
   const line: MarketingTalk[] = [];
   let t = await shelf.get(base);
-  for (let n = 2; t !== undefined; n += 1) {
-    // those beside it first: the line's last talk stays the one by its id
-    for (const id of await shelf.beside?.(t.id) ?? []) {
-      const other = await shelf.get(id);
-      if (other !== undefined) line.push(other);
-    }
+  while (t !== undefined) {
     line.push(t);
-    t = await shelf.get(`${base}:${n}`);
+    t = await shelf.get(`${base}:${line.length + 1}`);
   }
   return line;
 }
@@ -463,8 +442,7 @@ export function marketingTalkNextId(line: readonly MarketingTalk[],
   base: string): string {
   const last = line.at(-1);
   if (last === undefined) return base;
-  const own = line.filter((t) => !t.id.includes("~m")).length;
-  return last.state === "confirmed" ? `${base}:${own + 1}` : last.id;
+  return last.state === "confirmed" ? `${base}:${line.length + 1}` : last.id;
 }
 
 /** Why talks still hold the work, or null. */

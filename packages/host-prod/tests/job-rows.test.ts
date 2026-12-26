@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { jobsRoot } from "../src/job-rows-step";
 import { runnerSteps } from "../src/runner-steps";
 import { CLIENT, freshDb, host } from "./kit";
 
@@ -86,12 +87,9 @@ describe("a held list that cannot be read", () => {
     await h.close();
   });
 
-  it("fails its step where no jobs folder is named", async () => {
-    const h = await host(await freshDb());
-    const step = runnerSteps(h, {}, "runner")
-      .find((s) => s.id === "job-rows")!;
-    delete process.env["MF_JOBS_ROOT"];
-    await expect(step.run()).rejects.toThrow("MF_JOBS_ROOT");
-    await h.close();
+  it("reads the repository's own jobs folder where none is named", () => {
+    const repo = path.resolve(import.meta.dirname, "../../..");
+    expect(jobsRoot({})).toBe(path.join(repo, "jobs"));
+    expect(jobsRoot({ MF_JOBS_ROOT: "/x" })).toBe("/x");
   });
 });

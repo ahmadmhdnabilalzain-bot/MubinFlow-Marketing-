@@ -110,16 +110,10 @@ export class ArabicTalks {
   async verdict(role: ArabicRole, open: string | null, words: string) {
     const line = await marketingTalkLine(this.shelf, this.id(role));
     const id = marketingTalkNextId(line, this.id(role));
-    const v = { id, client: "mubinflow-arabic",
-      channel: "arabic-approve" as const,
-      opener: READER, answerer: WRITER, open, words, at: this.now() };
-    const t = marketingTalkVerdict(line.at(-1), v);
+    const t = marketingTalkVerdict(line.at(-1), {
+      id, client: "mubinflow-arabic", channel: "arabic-approve",
+      opener: READER, answerer: WRITER, open, words, at: this.now() });
     if (t) await this.shelf.put(t);
-    // an open talk beside it, on another matter, reads the verdict too
-    for (const was of line.filter((x) => x.id.includes("~m"))) {
-      const other = marketingTalkVerdict(was, { ...v, id: was.id });
-      if (other) await this.shelf.put(other);
-    }
   }
 
   /** At the end of a text given up on: what is open goes up, is ruled
