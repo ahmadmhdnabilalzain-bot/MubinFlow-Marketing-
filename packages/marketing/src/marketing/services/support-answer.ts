@@ -22,6 +22,9 @@ import {
 import {
   marketingSupportHeld, marketingSupportReask,
 } from "./support-reask";
+import {
+  marketingSupportQueue as queue, marketingSupportRelease as release,
+} from "./support-release";
 import { marketingTalkPeriod, marketingTalkTell } from "./talks-s";
 
 /** What a seat is asked to settle. */
@@ -93,6 +96,7 @@ export async function marketingAnswerSupport(env: Env,
       if (!rs.ok) continue;
       const prior = rs.records.map((x) => x.record);
       await marketingSupportReask(env, draft, e);
+      if (!await release(env, e, prior)) out.failed += 1;
       if (prior.some((r) => ["answered", "held", "owner"]
         .includes(r.outcome))) continue;
       const waits = prior.filter((r) => r.outcome === "deferred")
@@ -131,7 +135,11 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
     const id = `reply-${e.id}-r${round}`;
     const text = settled && d.ok ? { en: line(d.en), ar: line(d.ar) }
       : null;
-    if (text && !await queue(env, e, id, text)) { out.failed += 1; return; }
+    // passed up: the words wait until the passing seat has confirmed
+    if (text && round === 1 && !await queue(env, e, id, text)) {
+      out.failed += 1;
+      return;
+    }
     if (text && round > 1
       && !await back(env, e, seat, text.en)) {
       out.failed += 1;
@@ -140,7 +148,8 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
     const w = await env.store.create(e.client, "support-reply", {
       id: `${e.id}/r${round}`, entry: e.id, client: e.client, round, seat,
       outcome: settled ? "answered" : "escalated",
-      ...(text ? { message: id } : {}), at: env.now() });
+      ...(text ? { message: id } : {}),
+      ...(text && round > 1 ? { waits: text } : {}), at: env.now() });
     if (!w.ok && w.code !== "exists") { out.failed += 1; return; }
     out[settled ? "answered" : "escalated"] += 1;
     if (settled) return;
@@ -148,14 +157,6 @@ async function settle(env: Env, draft: MarketingSupportDrafter,
     seat = e.escalatesTo;
   }
 }
-
-const queue = async (env: Env, e: MarketingSupportEntry, id: string,
-  text: { en: string; ar: string }) => {
-  const m = await env.store.create(e.client, "client-message", {
-    id, client: e.client, direction: "out", state: "queued",
-    reason: "support-reply", text, to: e.email, at: env.now() });
-  return m.ok || m.code === "exists";
-};
 
 /** What the seat above did, told to the seat that passed the matter.
  * Where it drafted nothing, no answer is filed and the question stays
@@ -185,7 +186,12 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
   const text = { en: line(`${d ? `${line(d.en)} ` : ""}${ml.en}`),
     ar: line(`${d ? `${line(d.ar)} ` : ""}${ml.ar}`) };
   const id = `reply-${e.id}-r${round}`;
-  if (!await queue(env, e, id, text)) { out.failed += 1; return; }
+  // nothing drafted leaves nothing to confirm: the line goes at once
+  const waits = round > 1 && d !== null;
+  if (!waits && !await queue(env, e, id, text)) {
+    out.failed += 1;
+    return;
+  }
   // the seat's draft only: the management line is the code's, for the client
   if (round > 1 && !await back(env, e, seat, d ? line(d.en) : undefined)) {
     out.failed += 1;
@@ -204,7 +210,8 @@ async function toOwner(env: Env, e: MarketingSupportEntry, seat: string,
   if (!od.ok && od.code !== "exists") { out.failed += 1; return; }
   const w = await env.store.create(e.client, "support-reply", {
     id: `${e.id}/r${round}`, entry: e.id, client: e.client, round, seat,
-    outcome: "owner", message: id, at: env.now() });
+    outcome: "owner", message: id,
+    ...(waits ? { waits: text } : {}), at: env.now() });
   if (!w.ok && w.code !== "exists") { out.failed += 1; return; }
   out.owner += 1;
 }
