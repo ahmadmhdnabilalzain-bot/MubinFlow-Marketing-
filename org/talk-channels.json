@@ -153,7 +153,8 @@
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
-    "packages/marketing/src/marketing/services/orchestrator-meeting.ts"
+    "packages/marketing/src/marketing/services/orchestrator-meeting.ts",
+    "packages/marketing/src/marketing/services/talks-meeting-redo.ts"
    ]
   },
   {
@@ -166,7 +167,8 @@
    "answerer": "each action owner",
    "confirm": "the owner reports done and the chair confirms",
    "sites": [
-    "packages/marketing/src/marketing/services/toolhost-meeting-close.ts"
+    "packages/marketing/src/marketing/services/toolhost-meeting-close.ts",
+    "packages/marketing/src/marketing/services/talks-meeting-redo.ts"
    ]
   },
   {
