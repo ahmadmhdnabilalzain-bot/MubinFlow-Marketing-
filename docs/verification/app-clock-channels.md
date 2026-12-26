@@ -12,11 +12,12 @@ minutes, 1 hour and 6 hours after it was held, then every 6 hours.
 | lesson, build-review, support | the talks clock |
 | team-queue | its team-decide step |
 | reader-panel | the gate-talks step |
-| arabic-approve | NOT woken: its talks are kept in job files |
+| arabic-approve | not this clock: job files, the tools' clock |
 | search-change-set | the search order's job (search-jobs.ts) |
 | ad-reading | the ads order's job (ads-talk.ts) |
-| floor-guide, floor-judge | not on this branch yet |
-| meeting-decisions, meeting-action | not on this branch yet |
+| floor-judge | the order's clock (tools/talk-floor-clock.test.mjs) |
+| floor-guide | no order, not clocked (a re-run does not read it yet) |
+| meeting-decisions, meeting-action | the talks clock |
 | read-back-page | left out: the read-back is to be removed |
 
 The talks clock is host-prod/src/talks-wake-step.ts, each minute, over
