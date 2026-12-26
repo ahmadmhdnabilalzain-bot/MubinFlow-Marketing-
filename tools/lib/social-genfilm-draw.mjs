@@ -8,6 +8,7 @@ import path from 'node:path';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { sizeOf } from './social-genfilm-rules.mjs';
 import { heldError } from './held-row.mjs';
+import { ruledTake } from './people-brief.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
@@ -51,6 +52,19 @@ function spentOn(k, what, row) {
   throw new Held(gate?.how ? `${why}; ${gate.how}` : why);
 }
 
+/** The next make's words and references: under a ruling, the manager's
+ * words with the refused picture and its prompt. */
+function nextAsk(k, row, prompt, refs, ruled) {
+  if (ruled) {
+    const { task, uploads } = ruledTake(prompt, refs.map((bytes) =>
+      ({ bytes })), ruled, k.d.parts.talk.gate(row.talk).refused);
+    return { prompt: task, refs: uploads.map((u) => u.bytes) };
+  }
+  return { refs, prompt: row.why
+    ? `${prompt} The last picture was refused: ${row.why}. Mend that.`
+    : prompt };
+}
+
 /** One judged picture, else the film is held. Each take is counted in the
  * film's own record before it is paid: no crash or rerun gives it back. */
 async function judgedPicture(k, what, name, { kind, prompt, entry,
@@ -59,17 +73,16 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const row = k.made.takes[name] ??= { talk: `${kind} ${prompt}`, n: 0 };
   let had = k.d.parts.talk?.gate(row.talk).order ?? null;
   while (mayTake(k, row)) {
-    const why = had ?? row.why;
-    const ask = why
-      ? `${prompt} The last picture was refused: ${why}. Mend that.` : prompt;
+    const ask = nextAsk(k, row, prompt, refs, had);
     row.n += 1;
     k.keep();
     k.pay(k.d.parts.price, `${kind} picture`);
-    const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
-      shape: shapeOfFilm(k.film) });
+    const got = await k.d.parts.picture({ kind, entry, ...ask,
+      same: refs.length > 0, shape: shapeOfFilm(k.film) });
     const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
     had = await k.d.parts.talk?.heard({ key: row.talk, verdict: v,
-      bytes: got.bytes, carried: had }) ?? null;
+      bytes: got.bytes, carried: had,
+      prompt: got.prompt ?? ask.prompt }) ?? null;
     if (v.believed) return got.bytes;
     row.why = had ?? v.change;
     k.keep();
