@@ -1134,12 +1134,6 @@
  ],
  "noTalk": [
   {
-   "why": "names the files whose cuts stay; a list of text, it calls nothing",
-   "files": [
-    "tools/lib/words-whole.mjs"
-   ]
-  },
-  {
    "why": "reads a seat's verdict into the engine's moves for the channels",
    "files": [
     "packages/engine/src/marketing/talk-verdict.ts",
