@@ -47,7 +47,8 @@ async function readPicture(card, k, d, small) {
     throw new Unreadable('not the lists asked');
   };
   try {
-    return (await askRead({ root: k.out, order: k.job, ask,
+    // the row lies under the order, wherever the pictures are put
+    return (await askRead({ root: k.home ?? k.out, order: k.job, ask,
       matter: `${k.job}/unread-card-${card.id}`, seat: READER,
       read: (value) => ({ kind: 'passed', value }) })).value;
   } catch (e) {
@@ -141,7 +142,7 @@ export async function previewCard(card, i, d) {
   fs.mkdirSync(dir, { recursive: true });
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
-    facts: i.facts, rounds: 0, cost: 0,
+    home: i.home, facts: i.facts, rounds: 0, cost: 0,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);
   // the writer sees the whole real screens, to choose their crops

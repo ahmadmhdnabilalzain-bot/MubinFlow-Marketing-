@@ -12,6 +12,8 @@ import { readSheetCheck, sheetTalk } from './lib/document-sheet-talk.mjs';
 import { judgingDoors } from './lib/social-order-judge.mjs';
 import { resumer } from './lib/social-order-sorted.mjs';
 import { askRead } from './lib/unread-ask.mjs';
+import { sheetOf } from './lib/document-sheet.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const JUDGED_NOTHING = ['{}', '{"error":"cannot see the pictures"}',
   '{"faults":"cut off at the top"}', '{"faults":{"x":"cut off"}}',
@@ -119,3 +121,34 @@ test('social: a silent reader holds the order, the writer is not paid',
     assert.deepEqual(rows(dir).map((r) => [r.matter, r.clock]),
       [['p1/unread-stranger', true]]);
   });
+
+test('the sheet: held is one row for the order, found by the sweep',
+  async (t) => {
+    const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-'));
+    const before = process.env.MF_JOBS_ROOT;
+    process.env.MF_JOBS_ROOT = jobs;
+    t.after(() => {
+      if (before === undefined) delete process.env.MF_JOBS_ROOT;
+      else process.env.MF_JOBS_ROOT = before;
+    });
+    const ask = async ({ role }) => ({ text: role === 'client-onboarding'
+      ? '{"facts":[{"area":"product","say":"It sorts post","page":1}]}'
+      : '{"error":"I could not read the document"}' });
+    const run = () => sheetOf({ ask, name: 'a.pdf', doc: 'doc-1',
+      order: 'J-1', text: '[Page 1, text layer]\nIt sorts post.',
+      keep: { state: {} } });
+    await assert.rejects(run, /no readable answer/);
+    await assert.rejects(run, /no readable answer/);
+    const orderAt = path.join(jobs, 'J-1', 'order.json');
+    assert.deepEqual(openRows(orderAt, 'J-1').map((r) => [r.matter,
+      r.clock]), [['J-1/unread-doc-1/sheet-1', true]]);
+  });
+
+test('app-look: the held row is found by the sweep', async () => {
+  const { file } = order();
+  const ctx = contextOf(file, { job: 'APP-1' },
+    { ask: async () => ({ text: '{}' }) });
+  await assert.rejects(directorReview(ctx, { step: 's', ids: ['a'],
+    what: 'w', files: [], ask: 'fit?' }));
+  assert.equal(openRows(file, 'APP-1').length, 1);
+});

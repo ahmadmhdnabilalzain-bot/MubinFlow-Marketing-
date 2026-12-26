@@ -139,8 +139,8 @@ const compared = (v) => rowsOf(v?.differences, 'differences');
 
 /** The reader's JSON, its faults and differences as words; null where it
  * does not say all that was asked: the lines, the faults, the logo and
- * each screen of `ids` compared. */
-export function parseRead(text, ids = []) {
+ * each screen of `ids` compared (where the caller names them). */
+export function parseRead(text, ids) {
   const got = readFaultLists(text, ['lines', 'faults'],
     { rows: { lines: drawn } });
   if (got.kind === 'unreadable') return null;
@@ -151,8 +151,8 @@ export function parseRead(text, ids = []) {
         : { ...s, differences: compared(s) }));
     const seen = screens.map((s) => s.id);
     if (new Set(seen).size < seen.length
-      || seen.some((id) => !ids.includes(id))
-      || ids.some((id) => !seen.includes(id))) return null;
+      || (ids && (seen.some((id) => !ids.includes(id))
+        || ids.some((id) => !seen.includes(id))))) return null;
     return { ...value, faults: lists.faults,
       logo: { ...value.logo, differences: compared(value.logo) }, screens };
   } catch { return null; }
