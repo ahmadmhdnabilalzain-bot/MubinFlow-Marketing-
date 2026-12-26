@@ -1,0 +1,110 @@
+// What the walk (judge-walk.test.mjs) knows of each module that asks a
+// judge. READ: how its answer is fed to its own reading; true means the
+// answer was taken as a pass or a verdict. WAITS: a reader another work
+// mends; its name leaves this list when it no longer passes. UNFED: no
+// reading the walk can call, so the walk cannot see it.
+const thrown = (read) => async (text) => {
+  try { return await read(text); } catch { return false; }
+};
+const json = (text) => JSON.parse(/\{[\s\S]*\}/.exec(text)[0]);
+const lib = (name) => import(`./lib/${name}.mjs`);
+/** Taken where the reader returns at all: it throws on what it refuses. */
+const returns = (name, fn, ...rest) => thrown(async (text) => {
+  await (await lib(name))[fn](text, ...rest);
+  return true;
+});
+
+export const READ = {
+  'talk-say': returns('talk-say', 'verdictOf'),
+  'talk-seat': returns('talk-seat', 'verdictOf'),
+  talks: thrown(async (t) => {
+    const { haveOf, ruleOf } = await lib('talks');
+    const h = haveOf(t);
+    return ruleOf(t) !== null || (h.confirmed && !h.unread && !!h.words);
+  }),
+  'card-preview-read': thrown(async (t) =>
+    (await lib('card-preview-read')).parseRead(t) !== null),
+  'document-sheet-talk': thrown(async (t) =>
+    (await lib('document-sheet-talk')).readSheetCheck(t).kind === 'passed'),
+  'social-stranger': thrown(async (t) => {
+    const { strangerFaults, strangerReader } = await lib('social-stranger');
+    const a = await strangerReader(async () => ({ text: t }))(
+      { w: { picture: 'p' } });
+    return strangerFaults(a).length === 0;
+  }),
+  'social-buyer': thrown(async (t) =>
+    (await lib('social-buyer')).shapeFaults(json(t)).length === 0),
+  'gen-loop-record': thrown(async (t) => {
+    const g = await lib('gen-loop-record');
+    const took = (f) => { try { f(); return true; } catch { return false; } };
+    return took(() => g.parseReview(t, [{ id: 's' }]))
+      || took(() => g.parseAdjust(t, 1));
+  }),
+  'cd-judge': returns('cd-judge', 'parseCd', ['idea']),
+  'floor-social': returns('floor-social', 'parseScores', ['A']),
+  'bar-judge': returns('bar-judge', 'readRanks',
+    [{ label: 'A', concepts: [{}] }]),
+  'page-review-verdict': returns('page-review-verdict', 'readScores', ['A']),
+  'sector-bar-compare': returns('sector-bar-compare', 'readRanking',
+    ['A', 'B']),
+  'second-read': returns('second-read', 'choiceOf'),
+  'concept-distinct-judge': returns('concept-distinct-judge',
+    'parseDifference'),
+  'fresh-eyes': thrown(async (t) => {
+    const { freshAnswers, freshFaults } = await lib('fresh-eyes');
+    return freshFaults(freshAnswers(t), [{ id: 'c' }],
+      { sector: ['bakery'], offer: ['bread'] }).length === 0;
+  }),
+  'rule-answer': returns('rule-answer', 'parseRead', [],
+    [{ id: 1, text: 'a', notes: [] }]),
+  'concept-select': thrown(async (t) => Object.keys((await lib(
+    'concept-select')).parseScores(t)).length > 0),
+};
+
+export const WAITS = {
+  // the chat work's
+  'gen-loop-talk': returns('gen-loop-talk', 'verdict'),
+  // the engine work's
+  'wish-checks': thrown(async (t) => (await (await lib('wish-checks'))
+    .judgeWishes({ ask: async () => ({ text: t }), model: 'm',
+      wishes: [{ say: 'no red' }], piece: { design: {} } })).length === 0),
+};
+
+const say = (v) => JSON.stringify(v);
+const yes = say({ settled: true, words: 'I go on.' });
+const scored = { score: 8, seen: 'a clear headline',
+  page: 'home' };
+const words = { visual: 'v', copy: 'c', critique: 'k' };
+
+/** One answer each reading must take: the probe is alive. */
+export const GOOD = {
+  'talk-say': yes,
+  'talk-seat': yes,
+  talks: say({ stands: true, words: 'It stands.' }),
+  'card-preview-read': say({ lines: ['H'], faults: [] }),
+  'document-sheet-talk': say({ lost: [], wrong: [] }),
+  'social-stranger': say({ stops: true, puzzling: [] }),
+  'social-buyer': say({ myBusiness: true, clearInThree: true,
+    coverShows: true, offerClear: true, wantsMore: true, stronger: true,
+    memorable: true, drama: false, standIns: [], repeats: [], silly: [],
+    offered: 'bread', differs: 'fresh' }),
+  'gen-loop-record': say({ adjustments: [],
+    checked: [{ segment: 's', reason: 'read' }] }),
+  'cd-judge': say({ scores: { idea: 8 }, critique: { idea: words },
+    template: { yes: false, reason: 'own' },
+    notes: { concept: 'a', copy: 'b', art: 'c' } }),
+  'floor-social': say({ A: { type: 8, colour: 8, layout: 8, imagery: 8,
+    clarity: 8, originality: 8 } }),
+  'bar-judge': say({ setRanks: ['A'], conceptRanks: ['A1'] }),
+  'page-review-verdict': say({ sites: { A: { originality: 8,
+    points: Object.fromEntries(['type', 'colour', 'layout', 'navigation',
+      'imagery', 'motion', 'interaction', 'clarity', 'phone', 'copy',
+      'icons', 'texture', 'forms'].map((p) => [p, scored])) } } }),
+  'sector-bar-compare': say({ weakestFirst: ['A', 'B'],
+    why: { A: [{ aspect: 'design', why: 'the headline is cut off' }] } }),
+  'second-read': say({ road: 'ask-client', words: 'w', ar: 'ع' }),
+  'concept-distinct-judge': say({ difference: 8, reason: 'r' }),
+  'fresh-eyes': say({ c: { sector: 'bakery', offer: 'bread' } }),
+  'rule-answer': say({ findings: [], notes: [] }),
+  'concept-select': say({ scores: { a: {} } }),
+};
