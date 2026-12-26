@@ -14,6 +14,7 @@ import { madeProblems } from './picture-record.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
 import { dirOf, json, rel, uae } from './make-util.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 export const PREVIEW = 'concept-preview';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -138,7 +139,7 @@ export function supersedePreview(order, fileName) {
   const dir = path.join(dirOf(fileName), 'superseded');
   fs.mkdirSync(dir, { recursive: true });
   const at = new Date().toISOString().replace(/[:.]/g, '-');
-  fs.writeFileSync(path.join(dir, `${at}-${PREVIEW}.records.json`),
+  writeAtomic(path.join(dir, `${at}-${PREVIEW}.records.json`),
     json({ records: old }));
   order.records = order.records.filter((r) => r.artifact !== PREVIEW);
   order.signed = list(order.signed).filter((a) => a !== PREVIEW);

@@ -67,7 +67,7 @@ export function versionOf(made) {
 export async function signStep({ file, step, flow }, made,
   { model, reviewFile: review }) {
   const recFile = path.join(docsDir(file), `${step}-sign-off.json`);
-  fs.writeFileSync(recFile, JSON.stringify({ ...signRecord(readOrder(file),
+  writeAtomic(recFile, JSON.stringify({ ...signRecord(readOrder(file),
     made, { model, reviewFile: review }) }, null, 2));
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
