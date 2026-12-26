@@ -95,7 +95,7 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   // the beat's own job takes the row; with none, a held talk refuses aloud
   const root = process.env.MF_JOBS_ROOT;
   atHome(rec.talks, root && job ? { dir: jobDir(root, job), job }
-    : { nowhere: true });
+    : { nowhere: true, file });
   const base = `${piece
     ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
   const save = () => keepJson(file, rec);

@@ -9,6 +9,7 @@ import { onNewWork } from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 import { askerCheck, bossTalk, nextTalkId, verdictOf }
   from './talk-seat.mjs';
+import { atHome } from './talk-home.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const WRITER = 'copywriter';
@@ -101,8 +102,10 @@ export const scriptHolds = (got) => [
  * until the director says it is settled (the film-seats talk). Kept in
  * `got.talks`; `save()` files `got` after each move. */
 export async function settleScript(a) {
-  const { got, door = bare, save } = a;
+  const { got, door = bare, save, file } = a;
   got.talks ??= [];
+  // `file`: the script's own, beside which a held talk files its row
+  if (file) atHome(got.talks, { file });
   const say = seatSay(a.ask, door);
   const boss = bossTalk(say);
   const run = { ...a, door };

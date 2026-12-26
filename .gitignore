@@ -152,3 +152,6 @@ jobs/*/internal/**/page-review.*
 # Clean pool picture sheets show other sites: kept in the private store,
 # listed by sha256 in clean-pool/websites/pictures.json, never committed.
 clean-pool/websites/pictures/
+# the list of all jobs a live run tells on where no jobs folder is named
+/jobs/held.json
+/jobs/team-talks/

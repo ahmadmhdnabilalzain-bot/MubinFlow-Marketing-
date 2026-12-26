@@ -52,16 +52,20 @@ function floor() {
     talkShelf(path.dirname(out)).put(talk);
     holdRuled(a, { id: talk.id });
   };
+  // one talk through every step, as the judge's own shelf carries it
+  let had;
+  const one = async () => structuredClone(had ??= await heldTalk(
+    'floor:logo'));
   // asked again and answered: ruled, not yet built on, nothing spent
   return { back: async () => {
-      const t = await heldTalk('floor:logo');
+      const t = await one();
       await judge({ ...t, turns: t.turns.filter((x) => !x.refusal
         && x.kind !== 'event') });
     },
-    stop: async () => judge({ ...await heldTalk('floor:logo'),
+    stop: async () => judge({ ...await one(),
       stands: false, stopped: { at: 'now' } }),
-    hold: async () => judge(await heldTalk('floor:logo')),
-    close: async () => judge({ ...await heldTalk('floor:logo'),
+    hold: async () => judge(await one()),
+    close: async () => judge({ ...await one(),
       stands: true }),
     rows: () => rowsAt(path.join(jobs, 'J1', 'people', 'held.json')) };
 }
