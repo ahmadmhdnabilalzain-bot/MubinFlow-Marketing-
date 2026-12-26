@@ -6,7 +6,10 @@ import {
   marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
   marketingTalkUnheard, marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import * as wake from "../../../src/marketing/services/talks-wake";
+import { marketingTalkAskers } from
+  "../../../src/marketing/services/talks-ask";
+import { marketingTalksWake } from
+  "../../../src/marketing/services/talks-wake";
 import { CLIENT, m2aRig } from "./m2a-kit";
 
 const AT = "2026-12-06T09:00:00.000Z";
@@ -15,7 +18,9 @@ const FILE = new URL("../../../../../org/talk-channels.json",
   import.meta.url);
 const APP = (JSON.parse(readFileSync(FILE, "utf8")).channels as
   { id: MarketingTalk["channel"]; road: string }[])
-  .filter((c) => c.road === "app").map((c) => c.id);
+  .filter((c) => c.road === "app").map((c) => c.id)
+  // an alarm sent up is stored as an escalation (talks-alarm.ts)
+  .filter((c) => (c as string) !== "alarm-up");
 const SIDES = ["answerer", "opener", "manager"] as const;
 
 /** `side` said nothing until its askings were used up. */
@@ -41,25 +46,27 @@ function silent(channel: MarketingTalk["channel"],
   return t;
 }
 
-/** The host's askers for `r`: not written yet. */
+/** The host's askers over the rig's own runner and tools. */
 const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
-  (wake as unknown as { marketingTalkAskers?: (x: unknown) =>
-    wake.MarketingTalkAskers }).marketingTalkAskers?.(r) ?? {};
+  marketingTalkAskers({ ports: r.ports, options: {}, owner: "wake",
+    deps: { run: r.host.capabilities.run, tools: r.tools,
+      meter: r.meter } });
 
 describe("each app channel, one side silent", () => {
-  it("counts the channels", () => expect(APP).toHaveLength(24));
+  it("counts the channels", () => expect(APP).toHaveLength(23));
   describe.each(APP)("%s", (channel) => {
     it.each(SIDES)("asks the silent %s once and makes nothing",
       async (side) => {
         const r = await m2aRig(), store = r.ports.store;
-        await store.create(CLIENT, "consult", silent(channel, side));
+        expect(await store.create(CLIENT, "consult",
+          silent(channel, side))).toMatchObject({ ok: true });
         const count = async (c: "agent-run" | "document") => {
           const l = await store.list(CLIENT, c);
           return l.ok ? l.records.length : -1;
         };
         const before = [await count("agent-run"),
           await count("document")];
-        const got = await wake.marketingTalksWake(store, CLIENT, LATER,
+        const got = await marketingTalksWake(store, CLIENT, LATER,
           askersOf(r));
         expect(got.unasked).toEqual([]);
         expect(got.failed).toEqual([]);

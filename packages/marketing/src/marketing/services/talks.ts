@@ -123,7 +123,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
 }
 
 /** The task for `who` to make its move of a talk, made once. */
-async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
+export async function marketingTalkMoveTask(tx: Tx, t: MarketingTalk, who: Agent,
   at: { now: string; period: string },
   todo: string, built: MarketingTask["builtFrom"]):
   Promise<string | null> {
@@ -235,7 +235,7 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     // the opener's own blocked task takes the answer and goes on
     if (opener && t.state === "answered" && (await moreOut(tx, t)
       || await resumeOpener(tx, t) || await atWork(tx, t))) continue;
-    const id = await moveTask(tx, t, who, at,
+    const id = await marketingTalkMoveTask(tx, t, who, at,
       marketingTalkTodo(t, who), built);
     if (id === null) return marketingRefuse("store-failed", "no task");
     if (opener) t.askerTask = id;

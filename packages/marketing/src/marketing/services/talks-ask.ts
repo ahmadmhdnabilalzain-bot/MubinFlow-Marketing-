@@ -1,0 +1,81 @@
+// The one asker of a woken talk whose turn is a task: the silent side's
+// seat gets a talk task of its own, with the matter and the missing
+// question, and that one task is run. It is never the seat's work task,
+// so nothing is made again; an unpaid step stays held.
+import type { MarketingTalk } from "@payroll/engine/marketing";
+import { marketingTalkTodo } from "./orchestrator-todo";
+import { marketingExecuteStep, marketingStepPaid } from "./orchestrator-run";
+import type { MarketingWalk } from "./orchestrator";
+import type { MarketingWalkEnv } from "./orchestrator-walk";
+import { marketingGulfDay, marketingPeriodAt } from "./period-at";
+import { marketingFreeTalkTurn } from "./talk-before-payment";
+import { marketingTalkMoveTask } from "./talks";
+import type { MarketingTalkAsker, MarketingTalkAskers } from "./talks-wake";
+
+/** The channels whose sides answer in a task: one asker serves them all.
+ * A channel after its yes is followed by consult_confirm, as always. An
+ * alarm sent up (`alarm-up`) is stored as an escalation. */
+export const MARKETING_TALK_TASK_CHANNELS = ["consult", "escalation",
+  "hand-over", "review-point", "override", "return",
+  "council", "intake-review", "attempt-judge", "intake-watch", "lesson",
+  "build-review", "support"] as const;
+
+type Store = MarketingWalkEnv["ports"]["store"];
+
+async function periodOf(store: Store, client: string, t: MarketingTalk,
+  now: string): Promise<string> {
+  for (const id of [t.askerTask, t.consultTask]) {
+    const got = await store.get(client, "task", id);
+    if (got.ok && got.record.period) return got.record.period;
+  }
+  const p = await marketingPeriodAt(store, client, marketingGulfDay(now));
+  if (!p) throw new Error(`talk ${t.id}: no period to ask it in`);
+  return p;
+}
+
+/** Places the talk task of `who` and notes it on the talk. */
+async function place(store: Store, client: string, id: string,
+  who: string, now: string): Promise<string> {
+  const got = await store.get(client, "consult", id);
+  if (!got.ok) throw new Error(got.message);
+  const t = { ...got.record };
+  const seat = who as MarketingTalk["asker"];
+  const task = await marketingTalkMoveTask(store, t, seat,
+    { now, period: await periodOf(store, client, t, now) },
+    marketingTalkTodo(t, seat), t.refs ?? (t.ref ? [t.ref] : []));
+  if (task === null) throw new Error(`talk ${id}: no task for ${who}`);
+  if (seat === t.asker) t.askerTask = task;
+  else t.consultTask = task;
+  const w = await store.replace(client, "consult", t, got.version);
+  if (!w.ok) throw new Error(w.message);
+  return task;
+}
+
+export function marketingTalkTaskAsker(e: MarketingWalkEnv):
+  MarketingTalkAsker {
+  return async (client, talk, who) => {
+    const store = e.ports.store, clock = await e.ports.clock.now();
+    if (!clock.ok) throw new Error("no time to ask at");
+    const now = clock.instant;
+    const id = await place(store, client, talk.id, who, now);
+    const got = await store.get(client, "task", id);
+    if (!got.ok) throw new Error(got.message);
+    const t = got.record, period = t.period!;
+    const w: MarketingWalk = { skipped: false, ran: [], stopped: [],
+      waiting: [], boundReached: false };
+    const free = await marketingFreeTalkTurn(store, client, id);
+    if (!free && !await marketingStepPaid(e.ports, e.deps, t, period, w,
+      now)) return;
+    await marketingExecuteStep(e.ports, e.deps, { task: t, paid: !free,
+      step: { kind: "start", artifact: "consult" as never,
+        version: t.version, period, by: t.agent,
+        ...(t.key === undefined ? {} : { key: t.key }) } }, w);
+  };
+}
+
+export const marketingTalkAskers = (e: MarketingWalkEnv):
+MarketingTalkAskers => {
+  const ask = marketingTalkTaskAsker(e);
+  return Object.fromEntries(MARKETING_TALK_TASK_CHANNELS
+    .map((c) => [c, ask]));
+};
