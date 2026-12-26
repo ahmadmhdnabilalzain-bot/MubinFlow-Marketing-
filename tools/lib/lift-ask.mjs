@@ -80,7 +80,7 @@ function judged(review, own, second) {
 }
 
 /** The first asking and three by the clock. */
-const ASKS = 4;
+export const ASKS = 4;
 
 /** One answer of one seat, kept on the talk; asked again only on the
  * clock. -> the rows, or undefined while none is in. */

@@ -117,3 +117,22 @@ test('silent for ever: one row, four askings, then nobody is asked',
     assert.equal(asked, 8);
     assert.equal(rows(file).length, 1);
   });
+
+test('after the asks stop the row is told again each day, way out on it',
+  async () => {
+    const file = order();
+    await run(file, () => '');
+    for (const minutes of [11, 61, 361]) {
+      later(file, minutes);
+      await clockHandOvers(file, 'J-1', { ask: asks(() => '') });
+    }
+    const told = () => rows(file)[0].handUp ?? 0;
+    assert.equal(told(), 0);
+    for (const day of [1, 2]) {
+      later(file, 24 * 60);
+      await clockHandOvers(file, 'J-1', { ask: asks(() => '') });
+      assert.equal(told(), day);
+    }
+    assert.equal(rows(file).length, 1);
+    assert.match(rows(file)[0].why, /Way out/);
+  });
