@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T19:23Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T19:48Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,30 +91,30 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 19:23Z, branches claude/w-. YES / NO = a reader's word on that head;
+Rows, 19:48Z, branches claude/w-. YES / NO = a reader's word on that head;
 every NO is with its author. Rulings: 2026-12-26-rulings.md, then -b.md.
-- core: closed-loop 1f9424dd holds take-back, hand-over, failed-reads and
-  the strict module; the door's join a588a6d2 (YES) is merged locally.
-  Next: open-sweep 71782313, one-lock-join 050dd07a (one red mended
-  first), told-walk f4f1427a (that commit only), outcomes.
-- YES: talks-i3-join a588a6d2; open-sweep 71782313; one-lock 32b53681;
-  told-walk f4f1427a; no-paid-repeat 4a1a11ae (after paid-collected);
-  app-paid-once e9398c0a; talk-ids f7ad6956 (order numbers looked at
-  again); app-clock-engine 917ade15 but for the stuck order's new reason.
-- app: app-core-join 744cb6db all green; paid-once and names join now.
-- app reader: failed-reads-app ec8e93d7; then talks-k's next head. Second:
-  ads aff6fd34 NO, support ca92c7d1 NO, both mending in one session.
-- builds reader: client-yes-b b0b15d98, step1-ruled 8154231f, then
-  work-returned 4d7be847. Tools reader: talks-release 23613b09.
-  Reader 2: contact-check fff38349 (that commit only), talks-copy
-  13355bb2. 58-kinds reader: may-lift and strict callers when sent.
-- mending: paid-collected (lock per piece in the door), strict callers
-  29e7c973, may-lift 4affba1a (hand-over joins it), outcomes 33e6e4cf,
-  work-returned, ruled approvals on contact-check's tip, talks-copy's tip
-  (half of the kinds), wish-talk 454d7b3a, chat-reply 3dfe96b3, one-lock.
-- builds talks-d 2509fd10 holds core and the lock.
-- Void: 6e5da063, 73c30b2b, 531967a1, w-held-answers, 1d7890cc. Nine test
-  files unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
+- core: closed-loop 767e8ebb; the door's join a588a6d2 runs locally. Next:
+  open-sweep 71782313, one-lock-join (hash to come), the central strict
+  commit (hash to come, after abd9b6d8), told-walk f4f1427a (that commit
+  only), outcomes 31d8ea16. Then failed-reads 396f55c9 through the sweep.
+- YES: the above but the two to come; no-paid-repeat 4a1a11ae (after
+  paid-collected); step1-ruled 0ef8a264; talks-copy 13355bb2;
+  work-returned 3c271576 for the hand-in road; support 9e59265d;
+  talk-ids c5e01060; app-paid-once e9398c0a.
+- app: app-core-join 6c2b70a0 NO on one red (its claims folder moves);
+  paid-once, names and support are merged locally, whole run going.
+- readers: app 2 ads f1cae616; app the payment sweep; builds
+  client-yes-b 3fe35f80; tools outcomes ea3d7e16, then paid-collected's
+  next head first; tools 2 told-walk 3672c942, contact c28ca8c8;
+  58 kinds the strict follower, then one-lock-join.
+- mending: paid-collected (three wait for it), may-lift b33925166f (four
+  points after its merge), told-walk's tip, talks-release 23613b09,
+  talks-k 387284996c, chat-reply f89d1786, failed-reads-app, wish-talk.
+- marked-judge table: talks-copy 13 done, work-returned 7 of 18, builds
+  4, contact 1, talks-release its preview.
+- Void: 6e5da063, 73c30b2b, 531967a1, w-held-answers, 1d7890cc, and in
+  step 2 failed-reads 0b17e16a. Nine test files unsaved in
+  q1oYhPWu9C1qiboFwj until the owner allows a push.
 - Machines: about 30 at once. A stop sent to a worker halts it wholly.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
