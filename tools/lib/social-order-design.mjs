@@ -88,6 +88,11 @@ async function framesOf({ ws, business, order, job, dir, door,
   const c = characterOf({ business, order,
     dress: ws[idx[0]].design.people.dress });
   if (!c.ok) throw new Error(c.why);
+  // a replaced person is cast anew, and no old frame stands for them
+  const turn = replaced(dir, order);
+  const who = turn ? { ...c.character, id: `${c.character.id}-${turn}` }
+    : c.character;
+  if (turn) first = undefined;
   // the written fields of the post's own person go to the casting
   const written = ws[idx[0]].design.people;
   const doors = door ?? falDoor({ job, dir });
@@ -96,7 +101,7 @@ async function framesOf({ ws, business, order, job, dir, door,
   if (!doors.person && fs.existsSync(onFile)) {
     first = { bytes: fs.readFileSync(onFile), standIn: false };
   }
-  const set = await makePeopleSet({ character: { ...c.character,
+  const set = await makePeopleSet({ character: { ...who,
     ...(written.sex ? written : {}) }, ratio,
     // a first frame already in hand is not bought again
     scenes: [...(first ? [ws[idx[0]].picture] : []),
@@ -111,6 +116,17 @@ async function framesOf({ ws, business, order, job, dir, door,
   return Object.fromEntries(want.map((i, k) => [i, { bytes:
     frames[k].bytes, standIn: frames[k].standIn,
     character: set.character.id, why: frames[k].why }]));
+}
+
+const turnFile = (dir, order) => path.join(dir, `set-person-${order}.turn`);
+const replaced = (dir, order) => (fs.existsSync(turnFile(dir, order))
+  ? Number(fs.readFileSync(turnFile(dir, order), 'utf8')) : 0);
+
+/** The set's person is not used again: the next frame makes another. */
+export function replacePerson(dir, order) {
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(turnFile(dir, order), String(replaced(dir, order) + 1));
+  fs.rmSync(path.join(dir, `set-person-${order}.png`), { force: true });
 }
 
 // one set at a time: two late pieces make its person once

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { jobDir } from './social-pictures.mjs';
 import { isFilm } from './social-film.mjs';
 import { monthWriter } from './social-order-next.mjs';
-import { peopleFrames } from './social-order-design.mjs';
+import { peopleFrames, replacePerson } from './social-order-design.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
 import { scriptPiece, scriptSeams } from './social-order-script.mjs';
@@ -43,16 +43,22 @@ export function makingDoors(k) {
   // that piece, made when the judge has passed it (made again from the
   // kept pictures, which are never paid twice)
   // the person the set's other posts show: edited from their first frame
-  const latePerson = async (c, o, id) => {
+  const piecesOf = (c, o) => {
     const ids = fs.readdirSync(dir(c, o))
       .filter((f) => /^p\d+\.json$/.test(f)).map((f) => f.slice(0, -5))
       .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
-    const ws = ids.map((x) => written(c, o, x));
+    return { ids, ws: ids.map((x) => written(c, o, x)) };
+  };
+  // the other posts whose frame shows the set's person
+  const shownWith = (c, o, id, { ids, ws }) => ids.filter((x, i) => x !== id
+    && ws[i].design?.people && !ws[i].unmade
+    && fs.existsSync(path.join(dir(c, o), `${x}-art.png`)));
+  const latePerson = async (c, o, id) => {
+    const set = piecesOf(c, o);
+    const { ids, ws } = set;
     const at = ids.indexOf(id);
     if (!ws[at]?.design?.people) return undefined;
-    const made = ids.find((x, i) => i !== at && ws[i].design?.people
-      && !ws[i].unmade && fs.existsSync(path.join(dir(c, o),
-        `${x}-art.png`)));
+    const [made] = shownWith(c, o, id, set);
     return (await peopleFrames({ ws, skip: (i) => i !== at,
       first: made && artOf(c, o, made, {}), order: o, job: jobOf(o),
       business: (await briefOf(c, o)).business,
@@ -78,6 +84,15 @@ export function makingDoors(k) {
     if (String(e?.message).includes(STOPPED)) return null;
     throw e;
   });
+  // the seat declared this face wrong: another person for the set, this
+  // post drawn with them now; the passed ones are only named
+  const newFace = async (c, o, id, w) => {
+    if (!w.design?.people) return [];
+    const passed = shownWith(c, o, id, piecesOf(c, o));
+    replacePerson(jobDir(jobsRoot, jobOf(o)), o);
+    await picture(c, o, id, w, await latePerson(c, o, id));
+    return passed;
+  };
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
     keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
@@ -86,5 +101,5 @@ export function makingDoors(k) {
   const next = (c, o, w, id, person) => isFilm(w)
     ? scriptPiece(c, o, id, w, keep)
     : whole(c, o, w, id, person, pictured);
-  return { writeMonth, forPiece, whole, late, script, next };
+  return { writeMonth, forPiece, whole, late, script, next, newFace };
 }

@@ -79,7 +79,7 @@ const { withStopLook, stoppedNow, STOPPED } =
 
 // two unmade pieces of a set; the fake picture door looks for a stop
 // where the real paid door does: before anything goes out
-function world(during = async () => {}) {
+function world(during = async () => {}, send) {
   const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'late-'));
   const dir = path.join(jobs, 'pieces');
   fs.mkdirSync(dir);
@@ -101,7 +101,8 @@ function world(during = async () => {}) {
     artOf: (_c, _o, id) => ({ bytes: fs.readFileSync(path.join(dir,
       `${id}-art.png`)), standIn: false }),
     picture: async (_c, _o, id) => {
-      if (await stoppedNow()) throw new Error(STOPPED);
+      if (send) await send(jobs);
+      else if (await stoppedNow()) throw new Error(STOPPED);
       n.sent += 1;
       fs.writeFileSync(path.join(dir, `${id}-art.png`), 'art');
       return { bytes: Buffer.from('art'), files: [`${id}.png`],
@@ -134,4 +135,37 @@ test('two late pieces at once make the set\'s person once', async () => {
   await Promise.all([x.doors.late('c', 'o1', { id: 'p1' }),
     x.doors.late('c', 'o1', { id: 'p2' })]);
   assert.deepEqual([x.n.sent, x.n.face], [2, 1]);
+});
+
+// the real paid door, with only the provider's send replaced
+const media = await import('../packages/media-gen/src/index.ts');
+const { injectGate, openGate } = await import('./lib/pre-make.mjs');
+const { withUsage } = await import('./lib/usage.mjs');
+injectGate(openGate());
+
+function paidDoor() {
+  const posts = [];
+  const http = async (r) => { if (r.method === 'POST') posts.push(r.url);
+    return { status: 400, headers: {}, body: Buffer.from('{}') }; };
+  const send = (jobs) => withUsage({ job: 'INT-late' }, async () => {
+    const got = await media.runFalOp({ client: 'agency', key: 'a:b', http,
+      jobs: path.join(jobs, 'paid'), timeoutMs: 100, sleep: async () => {},
+      planId: 'p', ceilings: {}, references: [], filmDelivery: 'inline' },
+    media.planFalOp('nano_banana_3', 'generate', { prompt: 'a loaf' },
+      { check: { notes: [], sections: [] } }));
+    if (!got.ok) throw new Error(got.message);
+  });
+  return { send, posts };
+}
+
+test('the real door sends nothing once stop is said', async () => {
+  for (const [stops, sent] of [[true, 0], [false, 1]]) {
+    let stop = false;
+    const door = paidDoor();
+    const x = world(async () => { stop = stops; }, door.send);
+    const made = await x.doors.late('c', 'o1', { id: 'p1' },
+      async () => stop).catch((e) => e.message);
+    assert.equal(door.posts.length, sent, String(made));
+    if (stops) assert.equal(made, null);
+  }
 });

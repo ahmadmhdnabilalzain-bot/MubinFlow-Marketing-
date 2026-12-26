@@ -28,7 +28,7 @@ export function seniorSeam(k) {
     jobsRoot, catalogue, motion, describe, describePicture, wishFaults,
     watchFor, late, agents, jobOf, door, matrix, names, dir, written, briefOf,
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
-    madeFilm, clientFiles,
+    madeFilm, clientFiles, newFace,
   } = k;
   // a post's review is part of its design; a film's is not (4vc)
   const bounded = (c, o, p, fn) => inRuleStep(
@@ -41,6 +41,7 @@ export function seniorSeam(k) {
       let film = p.film;
       let reasons = [];
       let sheet;
+      let named = [];
       // judged again as drawn: a wish may be newer than the piece
       let broken;
       try { broken = await wishFaults?.(c, o, cur, p.id) ?? []; } catch (e) {
@@ -94,6 +95,11 @@ export function seniorSeam(k) {
         const a = await door('social-seat', i.seat, c, o,
           () => agents.seat(seatBrief, read, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
+        if (!a.ok && a.face === true) {
+          const passed = await newFace(c, o, p.id, cur);
+          if (passed.length) named = [`the set's person was replaced; `
+            + `passed with the old one: ${passed.join(', ')}`];
+        }
         return { verdict: a.ok ? 'approve' : 'return', reasons: a.reasons };
       };
       // a returned post goes back to the writer before the seat reads it
@@ -140,7 +146,8 @@ export function seniorSeam(k) {
         brief: JSON.stringify(b), order: jobOf(o),
         job: jobOf(o), root: k.root });
       // held, by a talk or with none open: a row, so the alarm goes out
-      const stop = (why) => ({ ok: false, reasons: why, held: true,
+      const stop = (why) => ({ ok: false, reasons: [...why, ...named],
+        held: true,
         rows: pieceRows(dir(c, o), jobOf(o), p.id, r.by, why.join('; ')) });
       if (r.why) return stop([r.why]);
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
@@ -158,8 +165,9 @@ export function seniorSeam(k) {
       dropRows(dir(c, o), jobOf(o), p.id);
       // passed: what was made late is made, and no longer marked unmade
       if (cur.unmade) await keep(c, o, p.id, { ...cur, unmade: undefined });
+      const left = [...cur.left ?? [], ...named];
       return { ok: true, piece: { ...now, caption: cur.caption,
-        ...(cur.left ? { left: cur.left } : {}),
+        ...(left.length ? { left } : {}),
         files: film ? filesOf(p.id, film) : now.files,
         ...(film ? { film: sheet ? { ...film, planSheet: sheet }
           : film } : {}) } };
