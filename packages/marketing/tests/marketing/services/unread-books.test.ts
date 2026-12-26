@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { marketingAnswerAlarm } from "../../../src/marketing";
 import { marketingUnreadForget }
   from "../../../src/marketing/services/talks-read";
-import { CLIENT, m2aRig, PERIOD } from "./m2a-kit";
+import { CLIENT, m2aRig, PERIOD, runFor } from "./m2a-kit";
 
 beforeEach(marketingUnreadForget);
 
@@ -212,4 +212,24 @@ describe("the run list unread", () => {
       expect(await unread(x)).toEqual([]);
       expect((await rows(x)).length).toBeGreaterThan(0);
     });
+});
+
+describe("a lost take's row", () => {
+  it("is a person's to answer: no agent is asked or may", async () => {
+    const x = await rig();
+    x.state.cut = ["create agent-run", "replace run-start"];
+    x.state.idle = true;
+    await x.walk();
+    x.state.cut = [];
+    for (let n = 0; n < 4; n += 1) await x.walk();
+    const [row] = await rows(x);
+    const asked = (await x.all("task")).filter((t: any) =>
+      t.todo.includes(row.subject));
+    expect(asked).toEqual([]);
+    const h = await runFor(x.r, "account-manager", "start", "escalation");
+    const a = await h.host.call("alarm_answer", { client: CLIENT,
+      kind: "talk-held", subject: row.subject, answer: { kind: "action",
+        words: "Run it once more, please." } });
+    expect(a.ok).toBe(false);
+  });
 });

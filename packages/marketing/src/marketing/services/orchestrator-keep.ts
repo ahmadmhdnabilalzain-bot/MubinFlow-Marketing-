@@ -24,6 +24,9 @@ type Deps = MarketingOrchestratorDeps;
 /** A task held over a run that is not yet all on the books. */
 export const MARKETING_RUN_KEPT = "run kept: ";
 export const marketingRunSubject = (task: string) => `run ${task}`;
+/** A lost take's row: its answer spends again, so a person gives it. */
+export const marketingRunRow = (subject: string) =>
+  subject.startsWith(marketingRunSubject(""));
 
 export const marketingRunInstant = async (p: Ports) => {
   const now = await p.clock.now();

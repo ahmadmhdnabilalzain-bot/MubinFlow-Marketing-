@@ -11,6 +11,7 @@ import {
   marketingAskDue, marketingAskKey, marketingKeyOf, marketingLateTodo,
   marketingReplyTodo,
 } from "./support-row";
+import { marketingRunRow } from "./orchestrator-keep";
 
 const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
@@ -37,8 +38,9 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
     a.answer === undefined
     && (a.closedAt === undefined || a.escalatedAt !== undefined));
   for (const { record: a } of alarms.ok ? alarms.records : []) {
-    // told not to send: the client waits and nobody is asked
-    if (a.waits) continue;
+    // told not to send: the client waits and nobody is asked; a lost
+    // take waits for a person, never for an agent
+    if (a.waits || marketingRunRow(a.subject)) continue;
     let key = marketingAlarmStepKey(a);
     if (a.draft) {
       const n = await marketingAskDue(ops, client, key, now);
