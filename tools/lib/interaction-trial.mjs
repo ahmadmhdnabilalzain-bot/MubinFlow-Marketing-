@@ -22,6 +22,7 @@ import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
 import { raiseNow } from './talk-seats.mjs';
+import { atHome } from './talk-home.mjs';
 import { LATER, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { rowGone } from './held-file.mjs';
@@ -150,15 +151,18 @@ function holdFor(ctx, talk) {
   }
   // still in its rounds: nothing to hold yet
   if (!wasRuled(talk)) return;
-  if (ctx.order.approvals?.some((r) => r.matter === talk.id)) return;
-  const row = heldRow({ order: ctx.jobNumber, matter: talk.id,
+  const on = (o) => o?.approvals?.find((r) => r.matter === talk.id);
+  if (on(ctx.order)) return;
+  const filed = ctx.file && fs.existsSync(ctx.file)
+    ? JSON.parse(fs.readFileSync(ctx.file, 'utf8')) : undefined;
+  // the door files an open talk's row on the file: one row, not two
+  const row = on(filed) ?? heldRow({ order: ctx.jobNumber, matter: talk.id,
     seat: 'web-developer', at: new Date().toISOString(), why: `${talk.id} is `
       + `held: ${talk.state === 'confirmed' ? 'no further page is due and none '
         + 'met the ruling' : 'both sides have not confirmed the ruling'}` });
   const add = (o) => { o.approvals = [...(o.approvals ?? []), row]; };
   add(ctx.order);
-  if (!ctx.file || !fs.existsSync(ctx.file)) return;
-  const filed = JSON.parse(fs.readFileSync(ctx.file, 'utf8'));
+  if (!filed || on(filed)) return;
   add(filed);
   writeAtomic(ctx.file, `${JSON.stringify(filed, null, 2)}\n`);
 }
@@ -187,6 +191,8 @@ export function trialOf(ctx, deps, plan) {
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];
     const { talks, save } = kept;
+    atHome(talks, ctx.file ? { file: ctx.file, job: ctx.jobNumber }
+      : { on: ctx.order, job: ctx.jobNumber });
     const before = latestTalk(talks, base);
     let faults = [];
     const look1 = async () => {
