@@ -54,7 +54,9 @@ async function mine(tx: MarketingStoreOps, t: MarketingTalk) {
   const l = await tx.list(t.client, "document", (d) =>
     d.envelope.artifact === ref.artifact
     && (t.jobNumber === undefined || d.jobNumber === t.jobNumber));
-  if (!l.ok || l.records.length === 0) return null;
+  // a failed read says nothing of what is there
+  if (!l.ok) return "unread" as const;
+  if (l.records.length === 0) return null;
   return { artifact: ref.artifact, version:
     Math.max(...l.records.map((r) => r.record.envelope.version)) };
 }
@@ -72,6 +74,7 @@ export async function marketingActAsk(tx: MarketingStoreOps,
     return marketingMeetingRedo(tx, t, at.now, again);
   }
   const doc = await mine(tx, t);
+  if (doc === "unread") return false;
   if (doc === null) {
     const m = marketingTalkActed(t,
       { event: "The ruling is the answer." }, at.now);
