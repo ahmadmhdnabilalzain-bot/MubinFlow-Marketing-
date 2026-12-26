@@ -2,8 +2,8 @@
 // before any money moves, and what it stores and records.
 import { beforeAll, describe, expect, it } from "vitest";
 import {
-  b64, CLIENT, dec, enc, falQueue, json, PNG, request, rig, scripted,
-  sha, sheet,
+  b64, CLIENT, dec, enc, falQueue, json, PNG, request, rig, scripted, sha,
+  sheet, MP3,
 } from "./kit";
 import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 
@@ -169,7 +169,7 @@ describe("what comes back", () => {
   it("says so where a provider states no mark", async () => {
     const r = await rig({ http: scripted(() => ({ status: 200,
       headers: { "content-type": "audio/mpeg" },
-      body: PNG })).http });
+      body: MP3 })).http });
     const ref = await sheet(r, { kind: "voice", prompt: "x", voice: {
       id: "voice-abc12345", language: "en" } });
     const g: any = await r.media.generate(CLIENT, request("voice",

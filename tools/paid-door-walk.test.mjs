@@ -13,9 +13,12 @@ import { tempDir } from './lib/cards-test-kit.mjs';
 
 const SENDS = new RegExp('(?<![.\\w])(spawnClaude|gatedFetch|gatedHttp|'
   + 'geminiFetch)\\(|\\brunFalOp\\b|=\\s*gatedFetch\\b|'
+  + '\\?\\?\\s*gatedHttp\\b|'
   + '\\.generate\\(\\{ \\.\\.\\.');
-// the store of paid answers, or for a machine the record of its rental
-const KEEPS = /(?<![.\w])(answeredMedia|answered|rentedAlready)\(/;
+// the store of paid answers; for a machine the record of its rental; for
+// media the one order of a paid call (paid-call.mjs) and its jobs folder
+const KEEPS = new RegExp('(?<![.\\w])(answeredMedia|answered|rentedAlready|'
+  + 'queuedOnce|paidCall|atPlace)\\(|jobs: paidJobsDir\\(\\)|paidRecords');
 const SKIP = /testkit|standin|-scan\.mjs|\.test\.|-live\.|scenario|\.d\.mts$/;
 
 /** Senders with no kept answer, each by its kind; each kind is tested. */
@@ -47,10 +50,6 @@ const NAMED = {
   'template-art.mjs': 'by hand',
 };
 
-/** Paid and kept by the other branch's table (claude/w-paid-collected):
- * each leaves this list when it is joined, and the test below insists. */
-const JOINING = ['lib/fal-scribe.mjs', 'lib/asset-3d/photo-model.mjs'];
-
 function files(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
@@ -75,16 +74,15 @@ const source = (name) => code(fs.readFileSync(
 const of = (kind) => Object.keys(NAMED).filter((n) => NAMED[n] === kind);
 
 test('a file that sends a paid call keeps its answer, or has a kind', () => {
-  const bare = senders().filter((n) => !NAMED[n] && !JOINING.includes(n)
+  const bare = senders().filter((n) => !NAMED[n]
     && !KEEPS.test(source(n)));
   assert.deepEqual(bare, []);
 });
 
 test('every name is a file that still sends', () => {
   const sending = senders();
-  assert.deepEqual([...Object.keys(NAMED), ...JOINING]
+  assert.deepEqual(Object.keys(NAMED)
     .filter((n) => !sending.includes(n)), []);
-  assert.deepEqual(JOINING.filter((n) => /queuedOnce\(/.test(source(n))), []);
   assert.deepEqual(Object.values(NAMED).filter((k) => !['transport',
     'local', 'reads', 'by hand'].includes(k)), []);
 });

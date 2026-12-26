@@ -243,9 +243,10 @@ Promise<MatteDone | MatteFail> {
   const est = estimateRunpod(j.frames, d.secondsPerFrame);
   if (!est.ok) return est;
   const bytes = await (d.read ?? readFile)(j.src);
-  const jobs = d.jobs ?? (d.http === fetchHttp ? paidJobsDir() : undefined);
-  const key = jobs ? jobKey("matte", scope(d.client), d.endpointId,
-    createHash("sha256").update(bytes).digest("hex"), j.fps, j.longSide) : "";
+  // never without a folder: the piece is this source, at this size
+  const jobs = d.jobs ?? paidJobsDir();
+  const key = jobKey("matte", scope(d.client), d.endpointId,
+    createHash("sha256").update(bytes).digest("hex"), j.fps, j.longSide);
   const open = claim(jobs, key);
   if (open.busy) return fail(inProgress("runpod: this cut-out"));
   try {

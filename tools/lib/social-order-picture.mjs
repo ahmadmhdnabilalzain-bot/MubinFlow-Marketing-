@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { writeAtomic } from './atomic-write.mjs';
 import { monitored } from './social-monitors.mjs';
 
 const BARE = 'the carousel was not made as slides';
@@ -27,7 +28,7 @@ async function paidFor(file, make) {
   const r = await make();
   if (!r.standIn) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, r.bytes);
+    writeAtomic(file, r.bytes);
   }
   return r;
 }
@@ -43,7 +44,7 @@ function keptSeer(see, fileOf) {
     if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file));
     const found = await see(bytes, n, phone);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(found));
+    writeAtomic(file, JSON.stringify(found));
     return found;
   });
 }

@@ -29,11 +29,12 @@ export function rowsFor(ctx) {
 }
 
 /** What the job is made from: its task, its reference files' bytes, and
- * `of`, what a maker makes it from that neither says (size, references). */
-const madeFrom = (job) => tag(job.files?.length || job.of
+ * `of`, what a maker makes it from that neither says (size, references);
+ * and the place and take it is for, where its caller counts takes. */
+const madeFrom = (job) => tag(job.files?.length || job.of || job.place
   ? JSON.stringify([job.task, (job.files ?? [])
-    .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : [])])
-  : job.task);
+    .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : []),
+  ...(job.place ? [job.place] : [])]) : job.task);
 
 /** { had, save(part), done(talks), waiting, kept, rows, job } of one job:
  * `kept` files its rule read, `rows` (its folder) its held rows, in

@@ -1,8 +1,8 @@
 // The render of a people or place picture on fal: the model from the one
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
-import { answeredMedia, hasFile } from './paid-answers.mjs';
-import { keptThenLetGo, paidJobsDir }
+import { placeNow } from './paid-place.mjs';
+import { paidJobsDir }
   from './paid-jobs.mjs';
 import { pictureFor } from './people-size.mjs';
 import { ACTIONS, admit, makeReader } from './people-read.mjs';
@@ -71,16 +71,20 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   const ctx = { client: 'agency', key: 'x', http: d.http ?? u.gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-    references: [], planId, checklist: files, ...(work && { work }),
+    references: [], planId, checklist: files,
+    // a released take's own name, and the place and take it is made in
+    ...((work || placeNow()) && { work: [work, placeNow()
+      && `${placeNow()}|${step}`].filter(Boolean).join('|') }),
     ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await u.withUsage({ actions: ACTIONS, job, step,
     role: 'generation-specialist',
     service: 'social-content', planId, checklist: files },
-  () => answeredMedia(op, () => (d.run ?? m.runFalOp)(ctx, op), hasFile));
-  if (got.ok === false) throw new Error(got.message);
+  () => (d.run ?? m.runFalOp)(ctx, op));
+  if (got.ok === false) {
+    throw Object.assign(new Error(got.message), { state: got.state });
+  }
   if (!got.files?.[0]) throw new Error('no picture came back');
-  // copies are saved now; the job stays readable until the take is filed
-  keptThenLetGo(dir, { ...got, stored: undefined });
+  // the job is let go by whoever files the piece or the take
   return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
-    stored: got.stored };
+    paidRecords: got.record ? [got.record] : [], stored: got.stored };
 }

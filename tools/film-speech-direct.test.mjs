@@ -13,6 +13,8 @@ import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { ROOT } from './lib/craft-handover.mjs';
 import { jobDir } from './lib/usage.mjs';
 
+// a whole small sound: a cut or wrong answer is not filed
+const SOUND = new Uint8Array([73, 68, 51, 3, 0, 0, 0, 0, 0, 0, 255, 251]);
 const GUIDE = 'docs/benchmarks/makers/sound-elevenlabs.md';
 const LINE = 'Fresh from the oven at seven, come by.';
 const PAID = async () => ({ tier: 'creator' });
@@ -42,7 +44,7 @@ async function withPorts(written, account, run) {
       http: async (r) => {
         sent.push({ url: r.url, body: JSON.parse(r.body) });
         return { status: 200, headers: { 'content-type': 'audio/mpeg' },
-          body: new Uint8Array([1, 2]) };
+          body: SOUND };
       } });
     return await run({ d, calls, sent });
   } finally {
@@ -55,7 +57,7 @@ async function withPorts(written, account, run) {
 test('speech goes straight to ElevenLabs with the guide', async () => {
   await withPorts(`[warmly] ${LINE}`, PAID, async (x) => {
     const got = await x.d.speech(say);
-    assert.deepEqual([...got.bytes], [1, 2]);
+    assert.deepEqual([...got.bytes], [...SOUND]);
     assert.ok(got.costUsd > 0);
     const guide = fs.readFileSync(`${ROOT}/${GUIDE}`, 'utf8').trim();
     assert.ok(x.calls.length >= 2);

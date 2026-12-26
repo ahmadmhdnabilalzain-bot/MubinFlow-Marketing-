@@ -7,9 +7,7 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
-import { answeredMedia, hasFile } from './paid-answers.mjs';
-import { keptThenLetGo, paidJobsDir }
-  from './paid-jobs.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -92,17 +90,18 @@ async function render({ prompt: full, ratio, job, dir, planId,
   const got = await withUsage({ actions: ACTIONS,
     job, step: 'social-picture',
     role: 'generation-specialist', planId, checklist: files },
-    () => answeredMedia(op, () => m.runFalOp({ ...c, planId }, op),
-      hasFile));
-  if (got.ok === false) throw new Error(got.message);
+    () => m.runFalOp({ ...c, planId }, op));
+  if (got.ok === false) {
+    throw Object.assign(new Error(got.message), { state: got.state });
+  }
   if (!got.files?.[0]) throw new Error('no picture came back');
-  keptThenLetGo(dir, got);
   const made = Buffer.from(got.files[0]);
   const bytes = stage !== 'draft' && at.enlarge
     ? enlarge(made, at.enlarge) : made;
   return { content: bytes, files: [{ name: 'picture.png', bytes }],
     note: 'the picture', costUsd: got.cost / 1e6,
-    model, route: 'fal' };
+    model, route: 'fal', after: got.after,
+    paidRecords: got.record ? [got.record] : [] };
 }
 
 /** One picture, through the five-step loop (LEDGER 4ty): Sonnet writes

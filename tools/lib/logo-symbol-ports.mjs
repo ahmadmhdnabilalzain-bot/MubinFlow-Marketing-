@@ -5,7 +5,8 @@
 // (4ty). Every call is under the order's job and its usage gateway.
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
-import { answeredMedia, hasFile } from './paid-answers.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { atPlace } from './paid-place.mjs';
 import './logo-tsx.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ import path from 'node:path';
 import { loopConfig } from './gen-loop-config.mjs';
 import { orderAsk } from './order-context.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
-import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
@@ -29,10 +30,10 @@ const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const HELD = 'judging is held (4ts): no seat answers';
 
 /** The call under the job's meter. */
-async function metered({ job, dir }, step, role, fn) {
+async function metered({ job, dir }, step, role, fn, more = {}) {
   const { withUsage } = await import('./usage.mjs');
   return withUsage({ actions: ACTIONS, job, dir, root: dir, step, role,
-    service: 'logo-and-identity' }, fn);
+    service: 'logo-and-identity', ...more }, fn);
 }
 
 /** One metered seat call; `d.ask` stands in for the network. The order's
@@ -190,21 +191,27 @@ export const letterPort = (ctx) => async (
     } });
 };
 
-async function falRun({ job, dir, maxUsd, op, planId, files }) {
+/** `call`: the loop's answered call that wrote the prompt, which the
+ * render names to the gate (4tz). */
+async function falRun({ job, dir, maxUsd, op, planId, files, call }) {
   const { writeCap, gatedHttp } = await import('./usage.mjs');
   writeCap(dir, maxUsd);
   const m = await import(src('media-gen/src/index.ts'));
   const c = { client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-    checklist: files, jobs: paidJobsDir(), references: [], planId,
+    checklist: files, jobs: paidJobsDir(), references: [],
+    planId: call ?? planId,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
   const got = await metered({ job, dir }, 'logo-symbol-picture',
-    'generation-specialist', () => answeredMedia(op,
-      () => m.runFalOp(c, op), hasFile));
-  if (got.ok === false) throw new Error(got.message);
+    'generation-specialist', () => m.runFalOp(c, op),
+    { planId: call, checklist: files });
+  if (got.ok === false) {
+    throw Object.assign(new Error(got.message), { state: got.state });
+  }
   if (!got.files?.[0]) throw new Error('no picture came back');
-  keptThenLetGo(dir, got);
-  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
+  // the job is let go by whoever files the piece (gen-loop-make.mjs)
+  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
+    paidRecords: got.record ? [got.record] : [] };
 }
 
 /** One candidate: the loop writes the prompt from the built request,
@@ -214,6 +221,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
   let n = 0;
   // the loop writes one prompt for an idea; each candidate is drawn of it
   const passed = new Map();
+  const calls = new Map();
   return async (request) => {
     n += 1;
     const seed = n;
@@ -235,8 +243,13 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
     const check = await motionNoteCheck()('agency');
     if (!check) throw new Error('the reference notes are not on disk');
     const drawn = new Map();
+    // the jobs behind the drawings, let go once the loop files them
+    const paidRecords = [];
     let costUsd = 0;
-    const render = async ({ plan }) => {
+    // this candidate's own name: its paid asks, on a rerun too
+    const place = `logo/${job}/${request.id}/${seed}`;
+    const render = async ({ plan, planId: call }) => {
+      if (call) calls.set(request.id, call);
       if (!drawn.has(plan)) {
         gate(plan);
         roundMeter(dir)('pictures');
@@ -245,17 +258,18 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
         { check, uploads: [] });
         if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
         const planId = sha(`${request.id}:${seed}:${plan}`).slice(0, 32);
-        const got = await (d.run ?? falRun)({ job, dir, maxUsd, op, planId,
-          files });
+        const got = await atPlace(place, () => (d.run ?? falRun)({ job, dir,
+          maxUsd, op, planId, files, call: calls.get(request.id) }));
+        paidRecords.push(...got.paidRecords ?? []);
         costUsd += got.costUsd;
         fs.mkdirSync(path.join(dir, 'symbols'), { recursive: true });
-        fs.writeFileSync(path.join(dir, 'symbols', `${planId}.png`),
+        writeAtomic(path.join(dir, 'symbols', `${planId}.png`),
           got.bytes);
         drawn.set(plan, got.bytes);
       }
       const bytes = drawn.get(plan);
       return { content: bytes, files: [{ name: 'symbol.png', bytes }],
-        note: 'the picture', model, route: 'fal' };
+        note: 'the picture', model, route: 'fal', paidRecords };
     };
     if (passed.has(request.id)) {
       const again = await render({ plan: passed.get(request.id) });
