@@ -1081,6 +1081,23 @@
             "file": "agents/x/agent.md",
             "text": "email signatures and stamp), built on"
            }
+          },
+          {
+           "id": "5di-client-names",
+           "order": "5di",
+           "old": "our product naming told to an agent unscoped",
+           "words": [
+            "Name products \"MubinFlow",
+            "MubinFlow is \"all-in-one\""
+           ],
+           "only": [
+            "^agents/",
+            "^tools/lib/build-role\\.mjs$"
+           ],
+           "plant": {
+            "file": "agents/x/agent.md",
+            "text": "uses public pages. Name products \"MubinFlow -"
+           }
           }
  ]
 }
