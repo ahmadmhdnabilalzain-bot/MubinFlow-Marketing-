@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T02:40Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T02:44Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
@@ -15,13 +15,13 @@ MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
    STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` e7087f82. Waits ONLY for:
    the payment mend, a green check, my proof, PR 70. NOW: M pushes all but
    payments (H, L 2d87cfdf, K 0738f6f9, records d8bc38b8, CI 7987327d); at
-   once start check.yml on it. Then ONE LAST push: payment `w-step1-payment`
-   f7a9e263 (2ea827aggcuDG88VCF; read by me; needs the yes of reader P
-   2gFGW8LK3XUjhKjAKr; K's fedb57df is NOT used), H `w-step1-app` e820bf04
-   (judge 2ejzLyJih7An4ezfrB), CI 2fJsWnxv1b2qqWE2mW's one-at-a-time browser
-   group 0202d961 once proven. Known talk faults: step 2, named in the proof.
-   Two files in jobs/internal/guide-gaps: I delete them at my join (owner's
-   yes).
+   once start check.yml on it. Then ONE LAST push: payment
+   `w-step1-payment-tests` (2ea827aggcuDG88VCF, K's design: a held order stays
+   unpaid; fcf7d611 + one save; needs the yes of reader P 2gFGW8LK3XUjhKjAKr;
+   `w-step1-payment` f7a9e263 is DROPPED) and CI 2fJsWnxv1b2qqWE2mW's
+   one-at-a-time browser group 0202d961 once proven. Support answers (H) went
+   to step 2. Known talk faults: step 2, named in the proof. Two files in
+   jobs/internal/guide-gaps: I delete them at my join (owner's yes).
    STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` c46823f8 (holds step 1's
    e7087f82). To join: L 2cfnmfnfSwqDsyZ7KA 7c9e24f0; Q 2fvRRW9QgeY1ubgwwe
    a4bee849; web 2cfYPrHtCimGnQSWG1 7ae6eae3 (now `w-talks-copy` + the
