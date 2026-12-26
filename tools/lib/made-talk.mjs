@@ -3,6 +3,8 @@
 // and alone confirms. No make is bought past the two allowed: then the
 // maker answers in words. After three rounds the manager above both
 // rules whether the thing is used.
+import { createHash } from 'node:crypto';
+import { markOf } from './really-changed.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { held } from './talk-ruling.mjs';
@@ -41,6 +43,11 @@ function heard(ctx, make, faults) {
   make.read(faults);
 }
 
+/** The made thing as one mark: its content and what its files hold. */
+const thing = (m) => markOf({ content: m?.content, files: (m?.files ?? [])
+  .map((f) => (f?.bytes ? createHash('sha256').update(f.bytes)
+    .digest('hex') : f)) });
+
 /** After a ruling: its whole words reach the maker where a make is left,
  * and the judge reads what was made. A make already bought on it and not
  * yet read is read, never bought again. No new make, or a no: held. A
@@ -49,12 +56,18 @@ function ruledRemake(ctx, make, seats, reviewer) {
   return Object.assign(async (order, t) => {
     if (!make.unread()) {
       if (!make.left()) return { nothing: true };
+      const before = thing(make.made());
       try {
         await make.rebuy(`The ruling, which you follow: ${order}`);
       } catch (e) {
         return { nothing: true, why: e.message };
       }
       if (!make.unread()) return { nothing: true };
+      // the same thing again is no work: read as before, and not asked
+      if (thing(make.made()) === before) {
+        make.read(ctx.record.judged.at(-1));
+        return { nothing: true };
+      }
     }
     const ok = await askerCheck(t, (task) => seats.say(reviewer, 'confirm',
       task, make.made().files), make.sheet(), () => seats.save());
