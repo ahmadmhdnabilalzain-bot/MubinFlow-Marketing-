@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
-import { makes, seesNew, step, walking }
+import { makes, MARK, seesNew, step, walking }
   from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
@@ -26,8 +26,11 @@ const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
 const ask = async (r) => {
   if (!r.system.startsWith('Rule read.')) {
     const words = 'The mark goes; the writer drops it.';
-    if (`${r.system}${r.task}`.includes('"settled"')
-      && (!walking() || seesNew(r.task))) {
+    if (`${r.system}${r.task}`.includes('"settled"')) {
+      // once ruled, the walk's reader takes only a draft with the change
+      if (walking() && r.task.includes(MARK) && !seesNew(r.task)) {
+        return opus({ settled: false, words: 'The change is not there.' });
+      }
       return opus({ settled: true, words: 'The mark is gone.' });
     }
     return opus(r.system.includes('"confirmed"')
