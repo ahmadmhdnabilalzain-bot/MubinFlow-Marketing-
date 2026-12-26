@@ -57,6 +57,29 @@ test('a holder that lives and hangs holds no one for ever: one row, no buy',
     assert.equal(w.rows().length, 1);
   });
 
+test('a second ask named by its words alone leaves one row, buys nothing',
+  async () => {
+    const w = world();
+    let go;
+    const gate = new Promise((r) => { go = r; });
+    let sends = 0;
+    const one = () => withUsage({ job: JOB, root: w.root }, () => paidCall({
+      jobs: w.jobs, key: 'bb', piece: 'p', kind: 'json',
+      look: async () => ({}), send: async () => {
+        sends += 1;
+        await gate;
+        return { done: [Buffer.from('{}')] };
+      } }));
+    const first = one();
+    await new Promise((r) => { setTimeout(r, 50); });
+    assert.equal((await one()).state, 'busy');
+    assert.equal(w.rows().length, 1);
+    go();
+    await first;
+    assert.equal(sends, 1);
+    assert.equal(w.rows().length, 0);
+  });
+
 test('a holder that died is taken over and its job collected', async () => {
   const w = world();
   fs.mkdirSync(w.jobs, { recursive: true });
@@ -147,7 +170,7 @@ test('every start directory finds the same folder for one order', () => {
 /** Every file that reaches a paid door, and how it names folder and piece.
  * A new one fails here until it is listed. */
 const CALLERS = {
-  'tools/lib/preview-image.mjs': [/jobs: paidJobsDir\(\)/, /work: piece/],
+  'tools/lib/preview-image.mjs': [/jobs: paidJobsDir\(\), piece/],
   'tools/lib/people-render.mjs': [/jobs: paidJobsDir\(\)/, /placeNow\(\)/],
   'tools/lib/logo-symbol-ports.mjs': [/jobs: paidJobsDir\(\)/],
   'tools/lib/social-pictures.mjs': [/jobs: paidJobsDir\(\)/],

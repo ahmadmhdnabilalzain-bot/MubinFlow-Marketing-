@@ -236,8 +236,13 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
     await new Promise((done) => setTimeout(done, 200));
     open = claim(jobs, key);
   }
-  // an ask named by its words alone says it is under way
-  if (open.busy && !placeNow()) return { state: 'busy' };
+  // an ask named by its words alone is not waited for: it has its row,
+  // which goes when the other run files what it made
+  if (open.busy && !placeNow()) {
+    holdRow(`paid:${key}`, 'another run is making this now: nothing was '
+      + 'bought twice');
+    return { state: 'busy' };
+  }
   if (open.busy) {
     const why = 'another run has held this ask too long: nothing was bought';
     holdRow(`paid:${key}`, why);

@@ -229,8 +229,9 @@ async function make(c, i, d, k) {
   const w = await writePrompt(c, i, d, k);
   fs.writeFileSync(path.join(k.dir, 'prompt.txt'), k.log.join('\n'));
   if (w.faults) return { kind: 'gate', plain: w.faults };
+  // this round's folder is this picture's place and take
   const img = await d.image({ prompt: w.prompt, refs: k.refs,
-    planId: k.planId });
+    planId: k.planId, place: `${k.dir}#${k.round}` });
   k.calls.image += 1;
   spend(i, k, img.costUsd ?? 0);
   const png = path.join(k.dir, 'preview.png');

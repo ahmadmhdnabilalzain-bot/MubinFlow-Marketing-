@@ -6,14 +6,15 @@
 // from the supplied SVG, never redrawn) and the concept's screens, sent
 // as data addresses by the `/edit` function. Run under `node --import
 // tsx`; every part that reaches the network is replaceable (`d`).
-import { jobKey, paidJobsDir } from './paid-jobs.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
+import { placeNow } from './paid-place.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
-import { paidImage, slotNow } from './paid-job.mjs';
+import { paidImage, slotPlace } from './paid-job.mjs';
 import { MODELS } from './people-door.mjs';
 import { FIRST_MODEL } from './picture-models.mjs';
 import { screenFolders } from './preview-screens.mjs';
@@ -188,11 +189,15 @@ export async function makeImage(i, d = {}) {
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
   const seen = { refusal: null };
-  // no send without its folder and its piece: this slot and what it asks
-  const piece = jobKey(slotNow() ?? '', i.prompt,
-    i.refs.map((r) => jobKey(String(r.bytes))));
+  // the piece is the place and take, never the words: other words under
+  // one take are handed nothing
+  const piece = i.place ?? placeNow() ?? slotPlace();
+  if (!piece) {
+    throw new Error('a preview picture names its place and take: none was '
+      + 'given, so nothing was sent');
+  }
   const ctx = { ...await contextOf(d, seen), planId: i.planId,
-    jobs: paidJobsDir(), work: piece };
+    jobs: paidJobsDir(), piece };
   // the caller's context stays whole: its job, step and service (4tz)
   const u = await import('./usage.mjs');
   const now = u.usageContext();

@@ -90,12 +90,13 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   const slot = nextSlot();
   // no caller is without a folder, so none is without the lock
   const jobs = c.jobs ?? paidJobsDir();
-  const key = slot
+  const key = c.piece ? jobKey("piece", scope(c.client), c.piece,
+    s.submitUrl) : slot
     ? jobKey("place", scope(c.client), c.work ?? "", slot, s.submitUrl)
     : jobKey("queue", scope(c.client), c.work ?? "", s.submitUrl, s.body);
   const auth = { authorization: `Key ${c.key}` };
   const got = await paidCall({ jobs, key, kind: kindOf(s.noun),
-    piece: slot ?? c.work, limit: c.timeoutMs,
+    piece: c.piece ?? slot ?? c.work, limit: c.timeoutMs,
     // the whole request, words included: another's answer is never ours
     asked: jobKey(s.submitUrl, s.body),
     how: { by: "queue", kind: kindOf(s.noun), noun: s.noun ?? "film",
