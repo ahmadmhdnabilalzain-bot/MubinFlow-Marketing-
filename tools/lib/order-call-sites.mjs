@@ -12,6 +12,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(claudeAsk, file)' },
   { file: 'tools/lib/opening-look.mjs', call: 'opening moments',
     needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/site-used.mjs', call: 'source use and its talk',
+    needle: 'orderAsk(claudeAsk, ctx.file)' },
   { file: 'tools/lib/website-interaction.mjs', call: 'interaction plan',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'review and bench',
