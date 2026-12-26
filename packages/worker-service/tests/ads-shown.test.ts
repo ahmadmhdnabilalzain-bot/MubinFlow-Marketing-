@@ -145,3 +145,39 @@ describe("the row of a retired campaign", () => {
       expect((await stale(r))[0]).toContain("It is paused at the platform");
     });
 });
+
+describe("a money yes the changed bytes overtook", () => {
+  const asks = async (r: ReturnType<typeof rig>) =>
+    (await r.records.list("client-message"))
+      .filter((x) => String((x.value as { key?: string }).key)
+        .includes("/money/")).length;
+  const rows = async (r: ReturnType<typeof rig>) =>
+    (await r.records.list<{ reasons: string[] }>("senior-queue"))
+      .filter((x) => String(x.value.reasons).includes("yes to the money"));
+
+  it.each([["queued", false], ["already taken", true]])(
+    "%s: one row, and the money is asked once more", async (_n, taken) => {
+      const r = await shown();
+      await approved(r, 1);
+      expect(await asks(r)).toBe(1);
+      r.st.pay = !taken;
+      await r.yesMoney(at(2));
+      if (taken) await r.tick(at(2));
+      r.st.bytes = "b";
+      await r.tick(at(3));
+      await r.tick(at(4));
+      expect((await r.state()).money).toBeUndefined();
+      expect(await rows(r)).toHaveLength(1);
+      expect(await asks(r)).toBe(1);
+      r.st.pay = true;
+      await r.yes("cr-meta");
+      await r.tick(at(5));
+      await r.tick(at(6));
+      expect(await asks(r)).toBe(2);
+      expect(await rows(r)).toHaveLength(1);
+      expect(starts(r)).toEqual([]);
+      await r.yesMoney(at(7));
+      await r.tick(at(7));
+      expect(starts(r)).toContain("start:meta");
+    });
+});

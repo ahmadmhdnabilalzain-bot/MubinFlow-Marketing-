@@ -31,7 +31,7 @@ import {
   countsLive, over, settle, switchBuilt, syncLaunched, want,
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
-import { acts, rewrite } from "./ads-order-acts";
+import { acts, rewrite, moneyAgain } from "./ads-order-acts";
 import { build, renew, staleStill } from "./ads-order-build";
 import { link, plan, StrangerAccount, type AdsGo }
   from "./ads-order-plan";
@@ -136,7 +136,8 @@ async function ask(r: AdsRun): Promise<AdsGo> {
   const p = r.s.plan!;
   if (!r.s.moneyAsked) {
     r.s.moneyAsked = r.at;
-    await tell(r, `money/${p.id}`, say.moneyAsk(p.totalAed,
+    const n = r.s.moneyAgain;
+    await tell(r, `money/${p.id}${n ? `/${n}` : ""}`, say.moneyAsk(p.totalAed,
       Math.max(...p.platforms.map((x) => x.dailyAed))));
   }
   await acts(r);
@@ -229,13 +230,16 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
   if (s.step === "running") return { job, slot: "running", state: "done" };
   await syncLaunched(e, client, order, s);
-  for (const id of await dropMoved(s, at, mediaOf(p, client))) {
+  const taken = s.money !== undefined;
+  const moved = await dropMoved(s, at, mediaOf(p, client));
+  for (const id of moved) {
     await fileMatter(e, `${key}/ad-moved/${id}`, { client, order,
       kind: "ads-held", at, reasons: [`ad ${id} is no longer what was `
         + "approved: it is shown to the client again"] });
   }
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
+  if (taken && moved.length > 0) await moneyAgain(r);
   await staleStill(r);
   const began = s.step;
   const had = { plan: !!s.plan, build: Object.keys(s.built).length > 0 };

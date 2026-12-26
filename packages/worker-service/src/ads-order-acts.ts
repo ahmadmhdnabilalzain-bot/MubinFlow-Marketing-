@@ -43,7 +43,7 @@ export async function acts(r: AdsRun): Promise<void> {
       r.s.lastRoundAt = a.at;
       (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
-    } else if (a.kind === "approve-money") money(r, a);
+    } else if (a.kind === "approve-money") await money(r, a);
   }
 }
 
@@ -94,7 +94,21 @@ function edit(r: AdsRun, c: AdsState["creatives"][string],
   delete c.told;
 }
 
-function money(r: AdsRun, a: { by: string; at: string; plan: string;
+/** The client's yes to the money was to ads that have since changed:
+ * a person is told, and the money is asked once more, as the first time,
+ * when the ads are approved again. */
+export async function moneyAgain(r: AdsRun) {
+  const n = r.s.moneyAgain = (r.s.moneyAgain ?? 0) + 1;
+  delete r.s.money;
+  delete r.s.moneyAsked;
+  await fileMatter(r.e, `${r.client}/${r.order}/money-again/${n}`, {
+    client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    reasons: ["The client's yes to the money was for the ads as they "
+      + "stood before a file changed. It is not taken: they are asked "
+      + "again once the ads are approved."] });
+}
+
+async function money(r: AdsRun, a: { by: string; at: string; plan: string;
   totalAed: number; shown?: string }) {
   const p = r.s.plan;
   if (!p || a.plan !== p.id || a.totalAed !== p.totalAed) {
@@ -103,8 +117,7 @@ function money(r: AdsRun, a: { by: string; at: string; plan: string;
   }
   const saw = moneyShown(Object.values(r.s.creatives));
   if (saw !== undefined && a.shown !== saw) {
-    r.s.held.money = ["the approval is not of the ads as they stand"];
-    return;
+    return moneyAgain(r);
   }
   delete r.s.held.money;
   r.s.money = { plan: p.id, totalAed: p.totalAed, by: a.by.trim() || "client",

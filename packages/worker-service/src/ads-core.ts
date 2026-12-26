@@ -68,6 +68,8 @@ export type AdsState = { step: AdsStep; since: string;
   /** The prints a build was sent with, until it is recorded. */
   building?: Partial<Record<AdsPlatform, string>>;
   remakes?: Partial<Record<AdsPlatform, number>>;
+  /** How often the money is asked again for changed files. */
+  moneyAgain?: number;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
   /** Paused campaigns of an earlier plan, kept (never deleted): the
