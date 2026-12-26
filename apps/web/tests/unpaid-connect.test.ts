@@ -1,7 +1,8 @@
-// LEDGER 5dq, 5dw: accounts are connected after payment. Every file of
-// the connect folder is found on disk and walked: before payment no
-// platform or connector is asked and nothing is stored; after payment
-// each goes on. A new one without the check fails here.
+// LEDGER 5dq, 5dw: a sign-in opens only where a paid order of the
+// client names that platform for that use. Every file of the connect
+// folder is found on disk and walked: before payment no platform or
+// connector is asked and nothing is stored; after payment each goes on.
+// A new one without the check fails here.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { NextRequest } from "next/server";
@@ -9,8 +10,10 @@ import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const w = vi.hoisted(() => ({ orders: [] as { id: string; state: string;
-  service?: string; lines?: { kind: string }[] }[], asked: [] as string[] }));
-const SAYS = "You connect this account after you pay.";
+  service?: string; lines?: { kind: string; description: string }[] }[],
+forms: {} as Record<string, string[]>, asked: [] as string[] }));
+const SAYS = "You can connect this account once a paid order of yours "
+  + "includes it.";
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en",
   getTranslations: async () => (k: string) => `[${k}]` }));
 vi.mock("next/navigation", () => ({
@@ -22,16 +25,17 @@ vi.mock("../src/server/seat", () => ({ CONNECT_COOKIE: "mf_connect",
 vi.mock("../src/server/data/mine-money", () => ({ moneyOf: async () =>
   ({ ok: true, value: { orders: w.orders, invoices: [] } }) }));
 vi.mock("../src/server/data/mine-setup", () => ({ setupOf: async () =>
-  ({ ok: true, value: { connections: [], links: [{
-    platform: "instagram",
-    url: "https://www.instagram.com/demobakery/" }] } }) }));
+  ({ ok: true, value: { connections: [], links:
+    ["instagram", "tiktok", "linkedin"].map((platform) => ({ platform,
+      url: `https://www.${platform}.com/demobakery` })) } }) }));
 vi.mock("../src/server/sign-in-off", () => ({
   signInOff: async () => new Set() }));
 vi.mock("../src/server/host", () => {
   const asked = (what: string, answer: unknown) => async () => {
     w.asked.push(what); return answer; };
   return { config: () => ({ origin: "https://app.test" }),
-    kit: async () => ({ prod: {}, connect: { why: () => "off",
+    kit: async () => ({ prod: { db: {}, time: { iso: () => "" } },
+      connect: { why: () => "off",
       returnId: (p: string) => p, unlink: asked("unlink", { ok: true }),
       address: asked("address",
         { ok: true, url: "https://platform.example/auth" }),
@@ -41,6 +45,13 @@ vi.mock("../src/server/host", () => {
       choose: asked("choose", { ok: true }) } } }) };
 });
 vi.mock("../src/server/load", () => ({ loadServer: async () => ({
+  socialFormRecords: () => ({}),
+  readSocialForm: async (_r: unknown, _c: string, o: string) =>
+    w.forms[o] && { platforms: w.forms[o].map((platform) =>
+      ({ platform })) },
+  adsFormStore: () => ({ read: async (o: string) => w.forms[o] && {
+    client: "demo-bakery",
+    platforms: w.forms[o].map((platform) => ({ platform })) } }),
   ADS_WIRED_DOORS: {}, adsAccountsOver: async () => ({
     buttons: async () => { w.asked.push("buttons"); return [{
       platform: "google", url: "https://connector.example/auth" }]; },
@@ -102,8 +113,13 @@ async function walk(file: string) {
   return out.join("\n");
 }
 
-beforeEach(() => { w.asked = [];
-  w.orders = [{ id: "o1", state: "pending", service: "paid-social" }]; });
+/** o1 the advertising order, o3 the content order, their forms filed. */
+const both = (ads: string, content: string) => [
+  { id: "o1", state: ads, service: "paid-social" },
+  { id: "o3", state: content, service: "organic-social" }];
+
+beforeEach(() => { w.asked = []; w.orders = both("pending", "pending");
+  w.forms = { o1: ["google", "tiktok"], o3: ["instagram"] }; });
 
 it("walks every file that talks to a connector", () => {
   expect(WALKED.length).toBeGreaterThan(6);
@@ -123,30 +139,11 @@ describe.each(WALKED)("%s", (file) => {
     expect(out).not.toMatch(/platform\.example|connector\.example|r=ok/);
   });
   it("after payment goes on", async () => {
-    w.orders = [{ id: "o1", state: "paid", service: "paid-social" }];
+    w.orders = both("paid", "paid");
     const out = await walk(file);
     // a page may only show its button; a route or act asks the platform
     if (file.endsWith("page.tsx")) expect(out).not.toContain(SAYS);
     else expect(w.asked.length).toBeGreaterThan(0);
-  });
-});
-
-describe("what an unpaid client reads", () => {
-  it.each(["client/connect/[id]/page.tsx",
-    "client/connect/google-ads-account/page.tsx",
-    "client/connect/tiktok-ads-account/page.tsx"])("%s says why", async (f) => {
-    expect(await walk(f)).toContain(SAYS);
-  });
-  it("is not let in by another order's payment", async () => {
-    w.orders.push({ id: "o2", state: "paid" });
-    expect(await call("client/connect/[id]/page.tsx", "google"))
-      .toContain(SAYS);
-    expect(w.asked).toEqual([]);
-  });
-  it("opens no ads return on a paid order of another service", async () => {
-    w.orders.push({ id: "o2", state: "paid", service: "website" });
-    await call("client/connect/zernio/return/route.ts", "-");
-    expect(w.asked).toEqual([]);
   });
 });
 
@@ -156,47 +153,95 @@ const platforms = async () => {
   const { prelude } = await prerender(el as never);
   return new Response(prelude).text();
 };
+const links = async () => [...(await platforms())
+  .matchAll(/href="\/client\/connect\/([a-z-]+)"/g)].map((m) => m[1]).sort();
 
-// an advertising account waits for a paid order that advertises
-describe("a paid logo beside unpaid advertising (5dq)", () => {
-  beforeEach(() => { w.orders = [
-    { id: "o2", state: "paid", service: "logo-identity" },
-    { id: "o1", state: "pending", service: "paid-social" }]; });
-  it.each(["client/connect/google-ads-account/actions.ts",
+/** What the sign-in start and return of a platform asked for. */
+async function signIn(p: string) {
+  w.asked = [];
+  if (p === "tiktok-ads") {
+    await call("client/connect/tiktok-ads-account/go/route.ts", "-");
+    await call("client/connect/tiktok-ads-account/return/route.ts", "-");
+  } else {
+    await call("client/connect/[id]/go/route.ts", p);
+    await call("client/connect/[id]/return/route.ts", p);
+  }
+  return w.asked;
+}
+const OPEN = ["address", "complete"];
+
+describe("what an unpaid client reads", () => {
+  it.each(["client/connect/[id]/page.tsx",
     "client/connect/google-ads-account/page.tsx",
-    "client/connect/tiktok-ads-account/go/route.ts",
-    "client/connect/tiktok-ads-account/return/route.ts"])(
-    "%s asks nothing", async (f) => {
-      await walk(f);
-      expect(w.asked).toEqual([]);
-    });
-  it.each(["go", "return"])("google sign-in %s asks nothing", async (leg) => {
-    await call(`client/connect/[id]/${leg}/route.ts`, "google-ads");
-    expect(w.asked).toEqual([]);
+    "client/connect/tiktok-ads-account/page.tsx"])("%s says why", async (f) => {
+    expect(await walk(f)).toContain(SAYS);
   });
-  it("set-up offers no advertising sign-in", async () => {
-    const html = await platforms();
-    expect(html).not.toContain("/client/connect/google-ads");
-    expect(html).not.toContain("/client/connect/tiktok-ads-account");
-  });
-  it("a paid monthly tier with boosting advertises", async () => {
-    w.orders.push({ id: "o3", state: "paid",
-      lines: [{ kind: "boosting" }] });
-    await walk("client/connect/tiktok-ads-account/go/route.ts");
-    expect(w.asked).toEqual(["address"]);
-  });
-});
-
-describe("the set-up page's buttons", () => {
-  it("are not there before payment, and it says why", async () => {
+  it("is told so on the set-up page, with no sign-in to click", async () => {
     const html = await platforms();
     expect(html).not.toContain("/client/connect/");
     expect(html).toContain(SAYS);
   });
-  it("are there after payment", async () => {
-    w.orders = [{ id: "o1", state: "paid", service: "paid-social" }];
-    const html = await platforms();
-    expect(html).toContain('href="/client/connect/instagram"');
-    expect(html).toContain('href="/client/connect/tiktok-ads-account"');
+});
+
+describe("only what a paid order names", () => {
+  it.each(["logo-identity", "website"])("a paid %s opens nothing",
+    async (service) => {
+      w.orders = [{ id: "o2", state: "paid", service }];
+      w.forms["o2"] = ["instagram", "google", "tiktok"];
+      for (const f of WALKED) await walk(f);
+      expect(w.asked).toEqual([]);
+      expect(await links()).toEqual([]);
+    });
+  it("content paid, advertising unpaid, one platform in both", async () => {
+    w.forms["o3"] = ["tiktok"];
+    w.orders = both("pending", "paid");
+    expect(await signIn("tiktok")).toEqual(OPEN);
+    expect(await signIn("tiktok-ads")).toEqual([]);
+    expect(await signIn("google-ads")).toEqual([]);
+    expect(await links()).toEqual(["tiktok"]);
+  });
+  it("advertising paid, content unpaid, one platform in both", async () => {
+    w.forms["o3"] = ["tiktok"];
+    w.orders = both("paid", "pending");
+    expect(await signIn("tiktok")).toEqual([]);
+    expect(await signIn("tiktok-ads")).toEqual(OPEN);
+    expect(await signIn("google-ads")).toEqual(OPEN);
+    expect(await links()).toEqual(["google-ads", "tiktok-ads-account"]);
+  });
+  it("a platform the paid order does not name stays shut", async () => {
+    w.forms = { o1: ["meta"], o3: ["tiktok"] };
+    w.orders = both("paid", "paid");
+    for (const p of ["linkedin", "instagram", "tiktok-ads", "google-ads"]) {
+      expect(await signIn(p)).toEqual([]);
+    }
+    expect(await links()).toEqual(["tiktok"]);
+    expect(await call("client/connect/[id]/page.tsx", "linkedin"))
+      .toContain(SAYS);
+  });
+  it("YouTube advertising is bought on the Google Ads account", async () => {
+    w.forms["o1"] = ["youtube"];
+    w.orders = both("paid", "pending");
+    expect(await links()).toEqual(["google-ads"]);
+  });
+  it("two orders: only the paid one's platforms", async () => {
+    w.orders = both("pending", "paid");
+    w.orders.push({ id: "o4", state: "pending", service: "organic-social" });
+    w.forms["o4"] = ["linkedin"];
+    expect(await links()).toEqual(["instagram"]);
+    w.orders[2]!.state = "paid";
+    expect(await links()).toEqual(["instagram", "linkedin"]);
+  });
+  it("a paid order that records no platforms opens nothing", async () => {
+    w.orders = [{ id: "t1", state: "paid", lines: [
+      { kind: "content", description: "reel on instagram" },
+      { kind: "boosting", description: "Boosting of published pieces" }] }];
+    for (const f of WALKED) await walk(f);
+    expect(w.asked).toEqual([]);
+    expect(await links()).toEqual([]);
+  });
+  it("the ads return marks nothing when only content is paid", async () => {
+    w.orders = both("pending", "paid");
+    await call("client/connect/zernio/return/route.ts", "-");
+    expect(w.asked).toEqual([]);
   });
 });

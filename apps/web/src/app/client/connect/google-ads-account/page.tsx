@@ -26,7 +26,7 @@ export default async function GoogleAdsAccount({ searchParams }:
   const t = await getTranslations("me.googleAds");
   const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
   const held = (id: string) => appLine("ads-app", id, lang);
-  const paid = await mayConnect(seat, undefined, "google-ads");
+  const paid = await mayConnect(seat, "google-ads");
   const view = paid
     ? await (await kit()).connect.gads?.view(seat.client) : undefined;
   const back = <Link href="/client/connect/google-ads" className={

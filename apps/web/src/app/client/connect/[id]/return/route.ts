@@ -20,7 +20,8 @@ export async function GET(req: NextRequest,
   // not paid: nothing is exchanged or kept, and the set-up says why
   const asks = id === ADS_RETURN ? id
     : req.cookies.get(CONNECT_COOKIE)?.value ?? id;
-  if (!await mayConnect(await requireClientPerson(), undefined, asks)) {
+  if (!await mayConnect(await requireClientPerson(),
+    asks === ADS_RETURN ? "ads" : asks)) {
     const no = NextResponse.redirect(new URL(withBase(`${SETUP}&w=pay`),
       req.url), 303);
     no.cookies.delete({ name: CONNECT_COOKIE,

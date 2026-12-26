@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
   let ok = false;
   let waits = false;
   const paid = async (order: string) => {
-    const yes = await mayConnect(seat, order);
+    const yes = await mayConnect(seat, "ads", order);
     waits ||= !yes;
     return yes;
   };

@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
   const code = q.get("auth_code") ?? q.get("code");
   const typed = req.cookies.get(COOKIE)?.value;
   let to = PAGE; // not paid: nothing is exchanged, the page says why
-  if (await mayConnect(seat, undefined, "tiktok-ads")) {
+  if (await mayConnect(seat, "tiktok-ads")) {
     const { connect } = await kit();
     const r = await connect.complete({ client: seat.client,
       platform: "tiktok-ads", session: seat.session,

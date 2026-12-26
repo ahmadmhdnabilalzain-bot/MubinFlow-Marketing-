@@ -8,7 +8,7 @@ import {
 import { BASE_PATH } from "../../lib/base-path";
 import { POSTING, SIGNED } from "../../lib/platforms";
 import {
-  afterPayment, mayConnect,
+  afterPayment, openSignIns,
 } from "../../server/paid-connect";
 import { requireClientPerson } from "../../server/seat";
 import { signInOff } from "../../server/sign-in-off";
@@ -91,10 +91,10 @@ export async function Platforms({ v }: { v: SetupView }) {
   const done = (p: string) => v.connections.some((c) => c.platform === p
     && c.state === "linked");
   const off = await signInOff([...POSTING, ...SIGNED]);
-  // accounts are connected after payment (5dq); addresses are asked now
-  const seat = await requireClientPerson();
-  const paid = await mayConnect(seat);
-  const ads = await mayConnect(seat, undefined, "google-ads");
+  // a sign-in is offered where a paid order names it (5dq); addresses
+  // are asked now
+  const open = await openSignIns(await requireClientPerson());
+  const shut = [...POSTING, ...SIGNED, "tiktok-ads"].some((p) => !open(p));
   return <form action={savePlatforms} className="grid gap-3">
     {foundAny ? <p className={
       "rounded-2xl bg-warn-wash p-3 text-sm text-warn"
@@ -109,7 +109,7 @@ export async function Platforms({ v }: { v: SetupView }) {
           <Input name={`url-${p}`} type="url" inputMode="url"
             defaultValue={l?.url ?? ""} placeholder={t("addressHint")}
             aria-label={t("address", { p: t(`platform.${p}`) })} />
-          {paid ? <Link href={`/client/connect/${p}`}
+          {open(p) ? <Link href={`/client/connect/${p}`}
             data-testid={`connect-${p}`}
             className={"inline-flex min-h-11 items-center gap-2 "
               + "justify-self-start rounded-xl border border-line px-4 "
@@ -122,16 +122,16 @@ export async function Platforms({ v }: { v: SetupView }) {
         </div>
       </div>;
     })}
-    {paid ? null : <p role="status" data-testid="after-payment"
-      className="text-sm text-ink-2">{afterPayment(await getLocale())}</p>}
-    {SIGNED.filter((p) => p === "google-ads" ? ads : paid)
-      .map((p) => <Link key={p} href={`/client/connect/${p}`}
+    {shut ? <p role="status" data-testid="after-payment"
+      className="text-sm text-ink-2">{afterPayment(await getLocale())}</p>
+      : null}
+    {SIGNED.filter(open).map((p) => <Link key={p} href={`/client/connect/${p}`}
       data-testid={`connect-${p}`} className={"inline-flex min-h-11 "
         + "items-center gap-2 text-sm font-medium"}>
       <Plug size={14} aria-hidden />{t(`platform.${p}`)}
       {done(p) ? <Badge tone="accent">{t("linkedBadge")}</Badge>
         : off.has(p) ? <Badge>{t("soon")}</Badge> : null}</Link>)}
-    {ads ? <AdsAccountLine /> : null}
+    {open("tiktok-ads") ? <AdsAccountLine /> : null}
     <p className="text-xs text-ink-2">{t("platformsNote")}</p>
     <Button type="submit">{t("save")}</Button>
   </form>;

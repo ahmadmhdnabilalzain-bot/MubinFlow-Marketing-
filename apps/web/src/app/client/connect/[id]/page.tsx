@@ -58,7 +58,7 @@ async function adsPage(id: string, order: string | undefined) {
   }
   const t = await getTranslations("me.connect");
   // the connector is asked only for a paid order
-  if (order && !await mayConnect(seat, order)) {
+  if (order && !await mayConnect(seat, `ads:${id}`, order)) {
     return <div className="rise mx-auto max-w-md">
       <h1 className="text-3xl font-semibold tracking-tight">
         {t("title", { p: ADS_PLATFORM_NAMES[id]! })}</h1>
@@ -114,7 +114,7 @@ export default async function Connect({ params, searchParams }:
   const typed = v?.links.find((l) => l.platform === platform)?.url;
   const linked = v?.connections.find((c) => c.platform === platform
     && c.state === "linked");
-  const paid = await mayConnect(seat, undefined, platform);
+  const paid = await mayConnect(seat, platform);
   const { connect } = await kit();
   const why = connect.why(platform);
   const name = p(platform);
