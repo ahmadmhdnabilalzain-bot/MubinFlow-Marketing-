@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
-import { fileHeldIn } from './held-file.mjs';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
@@ -256,6 +256,11 @@ async function takeUp(t) {
         continue;
       }
       r = await run(t, x);
+      // its own "which piece" row, if it had one, goes with it
+      if (load(t.seat.file).find((y) => y.id === x.id)?.state
+        === 'confirmed') {
+        rowGoneIn(path.dirname(path.dirname(t.seat.file)), x.id);
+      }
     }
   }
   return r;

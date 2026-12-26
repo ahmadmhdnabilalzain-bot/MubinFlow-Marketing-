@@ -116,3 +116,34 @@ test('media-review: a take made before the ruling is no try on it',
     assert.ok(!asked.slice(before).some((t) => t.includes('Confirm or not')),
       'an early take was judged on the ruling');
   });
+
+test('open-talk: the "which piece" row goes when its talk is confirmed',
+  async () => {
+    let dies = true;
+    const seats = (c) => {
+      if (c.agent === 'web-developer') {
+        return c.task.includes('"confirmed"') ? had('I have it.') : 'ANSWER';
+      }
+      if (c.agent !== 'copywriter') return 'ok';
+      if (!c.task.includes('## Your talks')) {
+        return c.task.includes('PIECE-A') && dies ? JSON.stringify({ ask:
+          { to: 'web-developer', question: 'A?' } }) : 'work';
+      }
+      if (dies) throw new Error('the run dies here');
+      return 'SETTLED: done.\nwork';
+    };
+    const w = openTalkWorld();
+    const rows = () => JSON.parse(fs.readFileSync(
+      path.join(w.dir, 'held.json'), 'utf8'));
+    await assert.rejects(w.run(seats, 'web-copy', 'PIECE-A'), /dies/);
+    const was = process.env.NODE_TEST_CONTEXT;
+    delete process.env.NODE_TEST_CONTEXT;
+    try {
+      await w.run(seats, 'web-copy', 'PIECE-B');
+      assert.equal(rows().length, 1);
+      dies = false;
+      await w.run(seats, 'web-copy', 'PIECE-A');
+    } finally { process.env.NODE_TEST_CONTEXT = was; }
+    assert.ok(w.talks().every((t) => t.state === 'confirmed'));
+    assert.deepEqual(rows(), [], 'the row stays for good');
+  });
