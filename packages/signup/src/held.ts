@@ -29,6 +29,7 @@ export function changesBought(was: Order, to: Order): boolean {
 export type Owed = { code: string; message: string; missing?: string[] };
 
 const PAID = "We have your payment.";
+const NO_SERVICE = "no-service";
 
 /** One plain sentence for the client: what stands between the payment
  * and the work. */
@@ -36,6 +37,10 @@ export function heldWhy(owed: Owed | undefined): string {
   if (!owed) {
     return `${PAID} Your order changed after the payment page opened, `
       + "so our team is checking it before work starts.";
+  }
+  if (owed.code === NO_SERVICE) {
+    return `${PAID} Your order names no service yet, so no work has `
+      + "started: our team will write to you.";
   }
   if (owed.missing?.length) {
     return `${PAID} Work starts by itself once we have: `
@@ -59,6 +64,8 @@ export function holding(o: Order, e: PayEvent, at: string,
   }
   const why = heldWhy(owed);
   return { ...o, session: e.session, held: { session: e.session,
-    amountFils: e.amount, at, missing: owed !== undefined, why },
+    amountFils: e.amount, at, why,
+    // only what the client can still bring starts the work by itself
+    missing: owed !== undefined && owed.code !== NO_SERVICE },
   notices: [...o.notices, { kind: "held", at, text: note(why) }] };
 }
