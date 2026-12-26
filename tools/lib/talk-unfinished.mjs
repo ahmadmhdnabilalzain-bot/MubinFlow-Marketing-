@@ -6,6 +6,7 @@
 //   await unfinished({ talks, save,   // or { shelf, id }
 //     order, matter: piece, channel,   // order: job number; or of: (t) =>
 //     file, // the order file; or dir: the job folder; or on: the order
+//     key: (talkId) => ..., // the row's matter, where ids repeat
 //     rule: (t) => ..., have: (who, t) => ...,    // the channel's seats
 //     material: () => work,            // what a ruling is asked about
 //     confirm: (t) => ... });          // the asker's yes, where none ruled
@@ -20,13 +21,11 @@ import { askUntil } from './talk-ask.mjs';
 import { fileHeld, fileHeldIn, rowOn, rowsOff } from './held-file.mjs';
 import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
-import { held, reasked, silentHeld } from './talk-ruling.mjs';
+import { due } from './talk-due.mjs';
+import { managerOwes } from './talk-manager.mjs';
+import { held, silentHeld } from './talk-ruling.mjs';
 import { unsettled } from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
-
-/** Minutes before the missing confirmation is asked again: the come-back
- * rhythm, the last one repeating. */
-export const COME_BACK = [10, 60, 360];
 
 const later = async () => LATER;
 const ruled = (t) => t.ruler !== undefined;
@@ -34,18 +33,6 @@ const ruled = (t) => t.ruler !== undefined;
 /** Ruled on, or waiting on the asker's word; an open round is the flow's. */
 const pending = (t, confirm) => unsettled(t)
   && (ruled(t) || silentHeld(t) || (!!confirm && t.state !== 'open'));
-
-/** A new answer asks at once; else the come-back time must have passed. */
-function dueAgain(t, now) {
-  const since = t.turns.slice(t.turns.findLastIndex((x) => x.released) + 1);
-  const refused = since.findLastIndex((x) => x.refusal);
-  if (since.slice(refused + 1).some((x) => x.kind === 'answer')) return true;
-  const n = since.filter((x) => x.reasked).length;
-  // from the last asking by the run's clock, else from the silence itself
-  const from = since.findLast((x) => x.reasked) ?? since[refused];
-  const wait = COME_BACK[Math.min(n, COME_BACK.length - 1)] * 60_000;
-  return Date.parse(now) - Date.parse(from.at) >= wait;
-}
 
 /** The asker's word on unruled work, counted on the kept talk; silence to
  * the last asking is filed as a fact, and holds. */
@@ -56,7 +43,8 @@ const reading = (confirm, save, at) => !confirm ? later : async (t) => {
   }, save);
   if (got === undefined) {
     t.turns.push({ by: t.asker, kind: 'event',
-      text: `${t.asker} gave no confirmation.`, at: at(), refusal: true });
+      text: `${t.asker} gave no confirmation.`, at: at(), refusal: true,
+      silent: true });
     await save?.();
   }
   return !got || got === LATER ? LATER
@@ -75,13 +63,9 @@ async function close(talks, id, o, save, at) {
   const i = talks.findIndex((x) => x.id === id);
   const t = talks[i];
   if (!t) return undefined;
-  if (silentHeld(t)) {
-    if (!dueAgain(t, at())) return t;
-    talks[i] = reasked(t, at());
-    await save?.();
-  }
+  if ((silentHeld(t) || managerOwes(t)) && !due(t, at())) return t;
   try {
-    return await settle(talks, specOf(talks[i], o, save, at), at);
+    return await settle(talks, specOf(t, o, save, at), at);
   } catch (e) {
     if (!held(talks[i])) throw e;
     return talks[i];
@@ -119,11 +103,28 @@ function rowsOf(o) {
     drop: (id) => changeRows(file, o.order, id, () => null) };
 }
 
-const waitsFor = (t) => (t.ruler && !t.turns.some((x) => x.kind === 'ruling')
-  ? t.ruler : t.to);
+const waitsFor = (t) => (t.ruler && (managerOwes(t)
+  || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
+
+/** The one row of a matter, filed once. */
+function note(rows, o, matter, seat, why) {
+  const row = heldRow({ order: o.order, matter, seat, why,
+    at: (o.at ?? (() => new Date().toISOString()))() });
+  if (!rows.has(row.matter)) rows.put(row);
+  return row;
+}
+
+/** A held talk the sweep found: its row, unless it has one. */
+export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
+  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`);
+
+/** A talk file nobody can read holds, and the alarm says which. */
+export const noteUnreadable = (name, why, o) => note(rowsOf(o), o, name,
+  'operations-manager', `talk file ${name} cannot be read: ${why}`);
 
 export async function unfinished(o) {
   const rows = rowsOf(o);
+  const key = o.key ?? ((id) => id);
   const { talks, save } = talksOf(o);
   const at = o.at ?? (() => new Date().toISOString());
   const mine = () => talks.filter(about(o));
@@ -136,12 +137,11 @@ export async function unfinished(o) {
     const why = taken.has(t.id) ? stays(t)
       : (held(t) ? talkProblems([t])[0] : undefined);
     if (why === undefined) {
-      if (rows.has(t.id)) rows.drop(t.id);
+      if (rows.has(key(t.id))) rows.drop(key(t.id));
       continue;
     }
-    const row = heldRow({ order: o.order, matter: t.id, seat: waitsFor(t),
-      why: `${o.matter} is held: ${why}`, at: at() });
-    if (!rows.has(t.id)) rows.put(row);
+    const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
+      `${o.matter} is held: ${why}`);
     first ??= row;
   }
   if (first) {

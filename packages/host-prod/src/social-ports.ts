@@ -181,6 +181,7 @@ SocialOrderPorts {
     ...(seams.directions ? { directions: seams.directions } : {}),
     ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
+    ...(seams.release ? { release: seams.release } : {}),
     // what a caption is checked against: the order's signed-off brief
     captionRules: async (c, o) => await orderOf(c, o)
       ? captionRulesOf(await briefOfBook(h)(c, o))

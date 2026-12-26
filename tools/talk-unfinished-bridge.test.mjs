@@ -41,10 +41,12 @@ test('held talk, alarm, answer in words: the step runs again, asks only '
   assert.deepEqual(w.rows().map((r) => r.matter), ['copy-review:p1']);
   const [alarm, ...more] = await w.alarms();
   assert.equal(more.length, 0);
-  // unanswered, nothing runs the step again
+  // unanswered, the clock runs it a day on: silent still, nothing made
   const runs = w.runs();
   assert.equal(await w.tick(1), 'held');
-  assert.equal(w.runs(), runs);
+  assert.equal(w.runs(), runs + 1);
+  assert.equal(made, 0);
+  assert.equal((await w.alarms()).length, 1);
   says = had('I have it.');
   asked.length = 0;
   await w.answer(alarm.subject);
