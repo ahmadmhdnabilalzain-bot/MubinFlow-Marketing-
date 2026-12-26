@@ -1,0 +1,38 @@
+From 15ce1181eada507c8e9c98090c779c411208a852 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 22:37:49 +0000
+Subject: [PATCH] The language test reads each form's composed set [skip ci]
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013JoX2ezDMnL8xJ6wTHvFRw
+---
+ tools/intake-language.test.mjs | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/tools/intake-language.test.mjs b/tools/intake-language.test.mjs
+index 1e226a429c..9ba273fa13 100644
+--- a/tools/intake-language.test.mjs
++++ b/tools/intake-language.test.mjs
+@@ -2,14 +2,17 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
++import { intakeSet } from './lib/intake-gate.mjs';
+ 
+ const dir = new URL('../org/intake/', import.meta.url);
+ 
+ test('5bf: every order form requires the language question', () => {
+-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
++  // every-* are lines the forms share, not a form
++  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')
++    && !f.startsWith('every-'));
+   assert.ok(files.length >= 8);
+   for (const f of files) {
+-    const set = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'));
++    const set = intakeSet(f.replace(/\.json$/, ''));
+     const q = set.stages.flatMap((s) => s.questions)
+       .find((x) => x.field === 'language');
+     assert.equal(q?.required, true, `${f} does not require it`);
+-- 
+2.43.0
+

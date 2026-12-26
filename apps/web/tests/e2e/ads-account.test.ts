@@ -2,6 +2,7 @@
 // browser: from the connect list, the number, the sign-in that stands
 // in for TikTok, linked, ended; in Arabic too. Nothing leaves the
 // machine.
+import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -15,7 +16,11 @@ let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
 beforeAll(async () => {
   if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-  app = await startApp(makeRun(), PORT, { MARKETING_AUTH: "scripted",
+  const folder = makeRun();
+  const paid = spawnSync("npx", ["tsx", "scripts/add-paid-order.ts", folder],
+    { cwd: path.resolve(import.meta.dirname, "../.."), encoding: "utf8" });
+  if (paid.status !== 0) throw new Error(paid.stderr || paid.stdout);
+  app = await startApp(folder, PORT, { MARKETING_AUTH: "scripted",
     MARKETING_CONNECT: "scripted",
     APP_ORIGIN: `http://localhost:${PORT}` });
   browser = await chromium.launch();

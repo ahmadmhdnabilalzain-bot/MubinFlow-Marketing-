@@ -32,6 +32,21 @@ async function saveWebsite(ports: Ports, client: string, address: string,
   });
 }
 
+/** The address a client gave on a list with no survey of it: kept at
+ * their yes, so no later step asks for it again. */
+export async function marketingSiteKept(ports: Ports,
+  st: { client: string; floor: Record<string, { value: string }> },
+  at: string) {
+  const said = st.floor["site"]?.value.trim() ?? "";
+  if (!/^(https?:\/\/)?[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?$/i.test(said)) {
+    return;
+  }
+  const held = await ports.store.get(st.client, "intake", st.client);
+  if (held.ok && held.record.website) return;
+  await saveWebsite(ports, st.client,
+    /^https?:\/\//i.test(said) ? said : `https://${said}`, at);
+}
+
 /** What the home page's logo hints say: yes (a strong hint, with the
  * address), no (looked, found none), unknown (not looked, or only the
  * weak og:image, whose address is kept). */

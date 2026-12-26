@@ -15,6 +15,10 @@ import {
   marketingDeliverablesHash, marketingIntakeSet,
 } from "./intake-chat-sets";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
+import { marketingConfirmed } from "./intake-chat-examples";
+import {
+  marketingAddressForm, marketingAddressesIn,
+} from "./intake-chat-guard";
 import { marketingPlaceholderFaults } from "./intake-chat-facts";
 
 type Result<T> = { value: T; changed: boolean; problems: string[] };
@@ -32,10 +36,24 @@ function typedAsAddress(typed: string, addr: string): boolean {
   return new RegExp(`(^|[^\\w@.-])${esc}`).test(typed);
 }
 
+/** What a kept example holds of the client's and the agent's words. */
+const words = (b: { named?: string | undefined;
+  dislikes?: string | undefined; saw?: string | undefined }) =>
+  Object.fromEntries((["named", "dislikes", "saw"] as const).flatMap((k) => {
+    const v = marketingChatClean(b[k] ?? "");
+    return v ? [[k, v]] : [];
+  }));
+
+/** The yes this example was already recorded with. */
+function heldYes(st: MarketingIntakeChatState,
+  is: (b: MarketingBenchmark) => boolean) {
+  return st.benchmarks.find((b) => b.confirmedBy && is(b))?.confirmedBy;
+}
+
 /** The reference sites and accounts the client named; the turn's list
- * replaces the last one. A site is a web address that the client itself
- * typed in the chat, never one the agent made up; an account is a
- * handle with its platform and stays a handle. */
+ * replaces the last one. Each was typed by the client, or named by them,
+ * shown to them and said yes to (5dv): never one the agent made up. An
+ * account is a handle with its platform and stays a handle. */
 export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, spoke: boolean): Result<MarketingBenchmark[]> {
   if (t.benchmarks === undefined) {
@@ -53,48 +71,48 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
     const like = marketingChatClean(b.like);
     if (like === "") problems.push("say what the client likes about "
       + "each reference");
-    else if (b.handle !== undefined) {
+    else if (b.url === undefined && b.handle === undefined) {
+      const named = marketingChatClean(b.named ?? "");
+      if (named === "" || !said.includes(flat(named))) problems.push(
+        `"${named}" is not a name the client typed`);
+      else if (!seen.has(named)) {
+        seen.add(named); value.push({ named, like });
+      }
+    } else if (b.handle !== undefined) {
       const h = marketingChatClean(b.handle, 80).toLowerCase();
       const plat = MARKETING_HANDLE_PLATFORMS.find((p) => p === b.platform);
-      if (!/^@[\w.]{1,60}$/.test(h) || !said.includes(h)) problems.push(
-        `"${h.slice(0, 60)}" is not a handle the client typed`);
+      const by = said.includes(h) ? undefined
+        : heldYes(st, (x) => "handle" in x && x.handle === h)
+          ?? marketingConfirmed(st, b.named, (x) => flat(x).includes(h),
+            b.confirm);
+      if (!/^@[\w.]{1,60}$/.test(h) || by === null) problems.push(
+        `"${h.slice(0, 60)}" is not a handle the client typed or `
+        + "confirmed: show it and wait for their answer");
       else if (!plat) problems.push(`${h}: the platform is one of ${
         MARKETING_HANDLE_PLATFORMS.join(", ")}`);
       else if (!seen.has(h)) {
-        seen.add(h); value.push({ handle: h, platform: plat, like });
+        seen.add(h); value.push({ handle: h, platform: plat, like,
+          ...words(b), ...(by ? { confirmedBy: by } : {}) });
       }
     } else {
       const url = marketingChatAddress(b.url ?? "");
+      const form = marketingAddressForm(url ?? "");
+      const by = !url || typedAsAddress(typed, bare(url)) ? undefined
+        : heldYes(st, (x) => "url" in x && x.url === url)
+          ?? marketingConfirmed(st, b.named, (x) =>
+            marketingAddressesIn(x).includes(form!), b.confirm);
       if (!url) problems.push(`"${String(b.url).slice(0, 60)}" is not a `
         + "web address; an account handle goes in `handle` with its "
         + "platform and is never made into a web address");
-      else if (!typedAsAddress(typed, bare(url))) problems.push(`${url} is not `
-        + "an address the client typed: never make up an address; keep "
-        + "an account as a handle");
-      else if (!seen.has(url)) { seen.add(url); value.push({ url, like }); }
+      else if (by === null) problems.push(`${url} is not an address the `
+        + "client typed or said yes to: show it, and put their words in "
+        + "`confirm`; on no yes, ask again or record `named` alone");
+      else if (!seen.has(url)) { seen.add(url); value.push({ url, like,
+        ...words(b), ...(by ? { confirmedBy: by } : {}) }); }
     }
   }
-  if (value.length > 5) problems.push("at most 5 references");
   const same = JSON.stringify(value) === JSON.stringify(st.benchmarks);
   return { value, changed: !same, problems };
-}
-
-/** The style direction picked: one of the set's three, by id. */
-export function marketingScopeDirection(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, spoke: boolean):
-Result<string | undefined> {
-  if (t.directionPick === undefined) {
-    return { value: st.directionPicked, changed: false, problems: [] };
-  }
-  const ids = marketingIntakeSet(st.service).guardrails.directions
-    .map((d) => d.id);
-  const pick = marketingChatClean(t.directionPick, 40);
-  const problems = !spoke ? ["no direction is recorded before the "
-    + "client speaks"] : ids.includes(pick) ? []
-    : [`directionPick is one of: ${ids.join(", ")}`];
-  return { value: problems.length > 0 ? st.directionPicked : pick,
-    changed: problems.length === 0 && pick !== st.directionPicked,
-    problems };
 }
 
 /** Which assets the client lacks: recorded when given, never guessed. */

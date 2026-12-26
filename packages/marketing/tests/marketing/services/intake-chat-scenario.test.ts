@@ -1,8 +1,7 @@
 // A live-style run of the intake chat for a Dubai dental clinic
-// start-up with no site and no references: the contact is taken from
-// sign-up and only confirmed, the three directions stand in for the
-// references, and the client approves with one click. The agent and
-// the reviewer are stubs; every gate is the real code.
+// start-up with no site and no examples in mind: the contact is taken
+// from sign-up and only confirmed, and the client approves with one
+// click. The agent and the reviewer are stubs; every gate is real code.
 import { describe, expect, it } from "vitest";
 import {
   BRAND_NONE, BRIEF, CLIENT, LIST, READBACK, allOf, chatRig,
@@ -26,17 +25,14 @@ describe("a Dubai clinic start-up", () => {
         + "visitor do first, and why do patients choose you?",
       floor: FLOOR([["site", "none"], ["offer", "Dental care for families "
         + "in Dubai"]]) }),
-      () => ({ say: "Got it. Which look feels right? Say show me three "
-        + "directions if you have no sites you love.",
+      () => ({ say: "Got it. Which look feels right? Any sites you "
+        + "like? Say none if not.",
       floor: FLOOR([["action", "Book a visit on WhatsApp"],
         ["whyUs", "Gentle, same-week appointments"]]) }),
-      () => ({ say: "Three directions: dark editorial luxury, clean Swiss "
-        + "tech, warm minimalist. Which one, and how should the clinic "
-        + "feel?",
+      () => ({ say: "How should the clinic feel?",
       floor: FLOOR([["feel", "warm, trustworthy and approachable"]]) }),
-      () => ({ say: "Warm minimalist it is. Pages, tools, language, "
-        + "domain, launch date and where enquiries go?",
-      directionPick: "warm-minimalist" }),
+      () => ({ say: "Pages, tools, language, domain, launch date and "
+        + "where enquiries go?" }),
       () => ({ say: "Last: does the footer show your DHA licence number?",
         floor: FLOOR([["pages", "Home, treatments, team, contact"],
           ["tools", "WhatsApp booking"], ["language", "English and Arabic"],

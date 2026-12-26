@@ -257,7 +257,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   return { step: s, task: o.task, paid: money === "paid" };
 }
 
-/** The payment rule for a step on this document; undefined: no gate. */
+/** The payment rule for a step; undefined: no gate. */
 export function stepGate(p: Ports, d: Deps, artifact: string,
   task?: string) {
   const may = d.maySpend;

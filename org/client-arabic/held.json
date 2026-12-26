@@ -66,6 +66,9 @@
    ]
   },
   "app-start-ads": {
+   "filmAdd": [
+    "Add the film file your YouTube link plays"
+   ],
    "platform.google": [
     "Google Search"
    ],
@@ -850,9 +853,8 @@
     "their source, live talk or sent, and language?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "an old mark, brand colours, a tagline, photos of your ",
-    "sign or cards? Name each."
+    "Do you have pictures of your sign or cards as they are ",
+    "today? Send them, or say none."
    ],
    "q.pieces": [
     "Which pieces are in the order: cards, e-mail signature, ",
@@ -867,6 +869,15 @@
    "q.leadScript": [
     "In a two-language mark, which script leads: Arabic or ",
     "English?"
+   ],
+   "q.references": [
+    "Are there logos or brands you like? A name is enough; ",
+    "say what you like in each, or say none. Only if you ",
+    "like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
    ]
   },
   "logo": {
@@ -1268,6 +1279,24 @@
    ]
   },
   "ads-order": {
+   "lateReady": [
+    "We have now checked your {name} ad and it is ready for ",
+    "you to see. Nothing is spent on it before you see it."
+   ],
+   "lateReadySilence": [
+    "We have now checked your {name} ad and it is ready ",
+    "for you to see. If we hear nothing within {hours} hours, ",
+    "the wording goes ahead as shown."
+   ],
+   "launchedLate": [
+    "Your {name} ad has now started, within the AED {total} ",
+    "you approved."
+   ],
+   "launchedRest": [
+    "Your campaigns have started within the AED {total} you ",
+    "approved, except your {names} ad, which we are still ",
+    "checking. We will write to you about it."
+   ],
    "belowMinimum": [
     "Your {name} ads were not set up: the share of your budget ",
     "for {name} is AED {daily} a day, and {name} needs at least ",
@@ -1314,8 +1343,8 @@
     "What annoys them about doing it that way?"
    ],
    "q.proof": [
-    "What can you show for it? A review, a photo, a number or ",
-    "a finished job is enough."
+    "What can you show for it besides what customers said? A ",
+    "photo, a number or a finished job is enough."
    ],
    "q.notReady": [
     "Is anything not ready yet that we must not talk about? ",
@@ -1334,8 +1363,7 @@
     "facts you give?"
    ],
    "q.serviceDetail": [
-    "For each service: what is included, who is it for, and ",
-    "what is its price, or that no price is shown?"
+    "For each service: what is included and who is it for?"
    ],
    "q.realPictures": [
     "Please send real pictures of your product or place. ",
@@ -1373,9 +1401,8 @@
     "payment."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, page text, product or team ",
-    "photos? Name each."
+    "Do you have page text already written? Send it, or say ",
+    "none."
    ],
    "q.pages": [
     "Do you need one landing page or several? Name each page, ",
@@ -1405,6 +1432,26 @@
     "What is the Google Maps location pin of each branch, and ",
     "who will point the domain (without breaking your e-mail ",
     "records)?"
+   ],
+   "q.references": [
+    "Are there websites you like, even outside your line of ",
+    "work? A name is enough; say what you like in each, or ",
+    "say none. Only if you like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
+   ],
+   "q.serviceStories": [
+    "Now each service or product on its own: what it is, who ",
+    "it is for, what is included and how long it takes. Take ",
+    "them one by one."
+   ],
+   "q.pictures": [
+    "Which photos and films do you have? Do you own them, and ",
+    "did the people in them agree to their use? Send real ",
+    "pictures of your product or place; behind a sign-in, ",
+    "screenshots with no private data."
    ]
   },
   "fx-marquee": {
@@ -2091,9 +2138,8 @@
     "or your own idea?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, photos, videos, written captions? ",
-    "Name each."
+    "Do you have captions or post text already written? Send ",
+    "it, or say none."
    ],
    "q.cadence": [
     "Which posting days and times do you want for the package ",
@@ -2127,8 +2173,10 @@
     "account?"
    ],
    "q.promotions": [
-    "Giveaways, competitions or paid ",
-    "partnerships: which do you want, or none?"
+    "In the months of this order, do you plan anything our ",
+    "posts must announce: an offer, an opening or a ",
+    "competition of your own? Give each with its dates and ",
+    "exact terms, or say nothing is planned."
    ],
    "q.complaints": [
     "A complaint or bad comment: who do we tell, and how ",
@@ -2137,6 +2185,11 @@
    "q.site": [
     "What is the address of your website today? If there is ",
     "none, say none."
+   ],
+   "q.references": [
+    "Are there social accounts you like? A name is enough; ",
+    "say what you like in each, or say none. Only if you ",
+    "like: it is never a must."
    ]
   },
   "intake-paid": {
@@ -2217,6 +2270,10 @@
     "Send the link of your YouTube film, tell me you own all ",
     "in it, and the website a click should open."
    ],
+   "q.youtubeFilmSame": [
+    "Please send me the film file itself too. Is it exactly the ",
+    "same film as the one behind your YouTube link?"
+   ],
    "q.xPayment": [
     "Does your X Ads account hold a payment method? Tell me ",
     "which kind."
@@ -2239,9 +2296,8 @@
     "Which of our ad packages do you take?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, product photos or videos, ad ",
-    "copy? Name each."
+    "Do you have ad copy already written? Send it, or say ",
+    "none."
    ],
    "q.runDates": [
     "How long should the ads run: the start and end date?"
@@ -2286,6 +2342,15 @@
    "q.site": [
     "What is the address of your website today? If there is ",
     "none, say none."
+   ],
+   "q.references": [
+    "Are there ads or brands you like? A name is enough; say ",
+    "what you like in each, or say none. Only if you like: it ",
+    "is never a must."
+   ],
+   "q.channels": [
+    "Which channels do you want considered: search, social, ",
+    "video, display?"
    ]
   },
   "intake-paid-social": {
@@ -2313,9 +2378,13 @@
     "card, and will they connect them after payment?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, product photos or videos, ad ",
-    "copy? Name each."
+    "Do you have ad copy already written? Send it, or say ",
+    "none."
+   ],
+   "q.references": [
+    "Are there ads or brands you like? A name is enough; say ",
+    "what you like in each, or say none. Only if you like: it ",
+    "is never a must."
    ]
   },
   "intake-paid-search": {
@@ -2347,8 +2416,13 @@
     "Say nothing if all is ready."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "ad copy, a logo, a landing page? Name each."
+    "Do you have ad copy already written? Send it, or say ",
+    "none."
+   ],
+   "q.references": [
+    "Are there ads or brands you like? A name is enough; say ",
+    "what you like in each, or say none. Only if you like: it ",
+    "is never a must."
    ]
   },
   "intake-search-keywords": {
@@ -2372,8 +2446,17 @@
     "Say nothing if all is ready."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a keyword list, service pages, a logo? Name each."
+    "Do you have a keyword list already? Send it, or say ",
+    "none."
+   ],
+   "q.references": [
+    "When you search for what you sell, which sites that come ",
+    "up do you like? Say what you like in each, or say none. ",
+    "Only if you like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
    ]
   },
   "intake-search-optimisation": {
@@ -2444,9 +2527,8 @@
     "Who approves changes and new pages?"
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "page copy, case studies, reviews, photos, a logo? Name ",
-    "each."
+    "Do you have page copy or case studies already written? ",
+    "Send them, or say none."
    ],
    "q.noSite": [
     "If you have no website: do we build a website first, or ",
@@ -2463,6 +2545,15 @@
    "q.oldNames": [
     "Old business names or old addresses people still search ",
     "for? Or none."
+   ],
+   "q.references": [
+    "When you search for what you sell, which sites that come ",
+    "up do you like? Say what you like in each, or say none. ",
+    "Only if you like: it is never a must."
+   ],
+   "q.socialPages": [
+    "Send the links to your social media pages, such as ",
+    "Instagram, or say you have none."
    ]
   },
   "app-client-job": {
@@ -3078,21 +3169,22 @@
    "q.licence": [
     "Your trade licence: which authority and emirate issued ",
     "it, its number, its expiry date and the activities it ",
-    "covers? Which number may a footer show?"
+    "covers? Which number may a footer show? If it is applied ",
+    "for and not yet issued, say so: the order waits until ",
+    "you send it."
    ],
    "q.deliverables": [
     "Here is the exact list of what we will deliver. Please ",
     "read it, then press Approve or say yes."
    ],
    "q.references": [
-    "Share two or three websites you love, even outside your ",
-    "industry, and tell me in a few words what you like about ",
-    "each. No sites in mind? Say: show me three directions."
+    "Are there examples you like, even outside your line of ",
+    "work? A name is enough; say what you like in each, or ",
+    "say none. Only if you like: it is never a must."
    ],
    "q.assets": [
-    "Which of these do you have, and which should we create: ",
-    "a logo, brand colours, page text, product or team ",
-    "photos? Name each."
+    "Do you have page text or post text already written? Send ",
+    "it, or say none."
    ],
    "q.billTo": [
     "Who do we bill: the name on the invoice, the billing ",
@@ -3152,8 +3244,8 @@
     "one only."
    ],
    "q.dateAgreed": [
-    "What start date do you expect? If we cannot meet your ",
-    "date, do we agree a new date, or is the order not taken?"
+    "If we cannot meet the date you need, do we agree a new ",
+    "one, or is the order not taken?"
    ],
    "q.term": [
     "For a monthly service: how many months, when does it ",
@@ -3188,6 +3280,28 @@
    ],
    "q.yearAhead": [
     "Where do you want the business to be a year from now?"
+   ],
+   "q.partner": [
+    "Is there a partner, a family member or anyone else who ",
+    "must agree before we go ahead or publish? Name them and ",
+    "how to reach them, or say there is none."
+   ],
+   "q.openingDate": [
+    "If you have not opened yet, what is your opening date? ",
+    "If you are already open, say so."
+   ],
+   "q.payHow": [
+    "How do your customers pay you today: cash, card, bank ",
+    "transfer, a payment link or on delivery?"
+   ],
+   "q.guarantee": [
+    "What guarantee, warranty or return terms do you give ",
+    "your customers? Say none if you give none."
+   ],
+   "q.mailbox": [
+    "Who will create your business e-mail address, in whose ",
+    "name and on which domain? Or give the one you already ",
+    "use."
    ]
   }
  }

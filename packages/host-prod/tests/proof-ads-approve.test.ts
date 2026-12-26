@@ -2,6 +2,8 @@
 // the real door, preview records and order machine, with a stand-in
 // writer and platforms. Its printed text is filed in
 // docs/verification/fix-ads-stop.txt.
+import { signingMaker } from
+  "../../worker-service/tests/ads-sign-kit";
 import { expect, it } from "vitest";
 import {
   ADS_ORDER_STATE, adsPreviewOver, type AdsState,
@@ -16,13 +18,14 @@ const say = (l: string) => out.push(l);
 it("approve, change asked, early approval, new words, launch", async () => {
   const r = rig();
   let clock = at(0), writer = false;
-  r.ports.preview = adsPreviewOver(r.e as never, async (_c, _o, plan, ch) => {
+  r.ports.preview = adsPreviewOver(r.e as never, signingMaker(r.records,
+    async (_c, _o, plan, ch) => {
     if (ch && !writer) throw new Error("the writer is busy");
     return plan.platforms.map((p) => ({ id: `cr-${p.platform}`,
       platform: p.platform, text: ch
         ? { en: "Warm bread today", ar: "خبز دافئ اليوم" }
         : { en: "Fresh bread", ar: "خبز طازج" } }));
-  }, () => clock);
+  }), () => clock);
   r.st.linked = [own("meta"), own("tiktok")];
   const rec = r.records as never;
   const tick = async (h: number) => { clock = at(h); await r.tick(clock); };

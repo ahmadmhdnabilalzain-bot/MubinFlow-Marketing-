@@ -2,12 +2,14 @@
 // ad (LEDGER 4un): an approval covers the version the page showed, and
 // words at the platform are not changed.
 import { adChanging, adMark } from "./ads-mark";
+import { ADS_SIGNED, adSignKey } from "./ads-signature";
 import { COLL, type AdsState } from "./ads-order";
 import { adsActsOf } from "./ads-preview";
 import type { AdsAct } from "./ads-ports";
 import type { JobEnv } from "./jobs";
 
-export type AdsRefusal = "changing" | "changed" | "already made";
+export type AdsRefusal = "changing" | "changed" | "already made"
+  | "unsigned";
 
 export async function adActRefusal(records: JobEnv["records"],
   client: string, order: string, a: { kind: AdsAct["kind"];
@@ -23,5 +25,8 @@ export async function adActRefusal(records: JobEnv["records"],
   if (adChanging(s, await adsActsOf(records, client, order), a.creative!)) {
     return "changing";
   }
-  return a.shown === adMark(c.creative, c.rounds) ? null : "changed";
+  if (a.shown !== adMark(c.creative, c.rounds)) return "changed";
+  // no signature, no approval (org/artifacts.json, copy-deliverable)
+  return await records.get(ADS_SIGNED, adSignKey(client, order, c.creative))
+    ? null : "unsigned";
 }

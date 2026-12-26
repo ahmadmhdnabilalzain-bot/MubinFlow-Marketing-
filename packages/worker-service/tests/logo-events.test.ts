@@ -9,7 +9,8 @@ describe("a verified payment on a logo order (LEDGER 4qx)", () => {
     expect(await recordLogoPayment(r, "cafe", "L1", "evt-1")).toBe(true);
     expect(await recordLogoPayment(r, "cafe", "L1", "evt-1")).toBe(false);
     const kinds = (await ev.list("cafe", "L1")).map((e) => e.kind);
-    expect(kinds).toEqual(["intake", "brief-confirmed", "paid"]);
+    expect(kinds).toEqual(["intake", "brief-confirmed",
+      "brief-approved", "paid"]);
     expect(await ev.orders("cafe")).toEqual(["L1"]);
     expect(logoState(await ev.list("cafe", "L1"), "2026-12-20T06:00:00Z")
       .step).toBe("brief");

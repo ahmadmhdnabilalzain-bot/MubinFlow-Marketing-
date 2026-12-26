@@ -10,7 +10,7 @@ import { MARKETING_PATH_CHARS } from "./marketing-bounds";
 /** The parts of the intake an agent may ask for, one at a time. */
 export const MarketingIntakePart = z.enum([
   "profile", "links", "notes", "choices", "budgets", "files",
-  "sorted", "sizing",
+  "sorted", "sizing", "signed",
 ]);
 export type MarketingIntakePart = z.infer<typeof MarketingIntakePart>;
 

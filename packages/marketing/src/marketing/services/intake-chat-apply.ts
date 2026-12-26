@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import type { MarketingSaidYes } from "./intake-chat-examples";
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -25,7 +26,7 @@ import {
   marketingPositioningTaken, marketingPositioningUnshown,
 } from "./intake-chat-positioning";
 import {
-  marketingScopeAssets, marketingScopeBenchmarks, marketingScopeDirection,
+  marketingScopeAssets, marketingScopeBenchmarks,
   marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
 
@@ -48,22 +49,29 @@ export type MarketingIntakeAgentTurn = {
   /** Lines filled from what was read, to be shown to the client. */
   found?: { field: string; value: string; from: string[] }[]
     | undefined;
-  floor?: { field: string; value: string }[] | undefined;
+  floor?: { field: string; value: string;
+    from?: number[] | undefined }[] | undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
   /** The reference sites the client named so far, with what they like
    * about each (the whole list; it replaces the last). */
   benchmarks?: { url?: string | undefined; handle?: string | undefined;
-    platform?: string | undefined; like: string }[] | undefined;
-  /** The style direction the client picked when it named no sites. */
-  directionPick?: string | undefined;
+    platform?: string | undefined; like: string;
+    named?: string | undefined; dislikes?: string | undefined;
+    saw?: string | undefined;
+    /** The client's words on the address shown, as the agent read them. */
+    confirm?: MarketingSaidYes | undefined }[] | undefined;
   /** Which of copy, photos and logo the client does not have. */
   assets?: MarketingAssetsMissing | undefined;
   /** The exact deliverable list, one line each; read back in `say`. */
   deliverables?: string[] | undefined;
   /** The draft brief: a heading and the agent's text under it. */
   brief?: { heading: string; text: string }[] | undefined;
+  /** Fields of the order's form, as the client has answered them. */
+  orderForm?: Record<string, unknown> | undefined;
+  /** The visitor's actions in the client's order, with targets. */
+  actions?: unknown;
   /** The business sector (LEDGER 4ph, 4pi), asked first: the client's
    * own words and the sector id the agent resolved them to. A sector
    * not on our list is a new one, added for this order. */
@@ -219,7 +227,6 @@ export function marketingChatApply(st: MarketingIntakeChatState,
       sectorWords: sec.sectorWords ?? "",
       sectorNew: sec.sectorNew === true }),
     benchmarks: s.benchmarks,
-    ...(s.direction ? { directionPicked: s.direction } : {}),
     ...(s.assets ? { assetsMissing: s.assets } : {}),
     ...(listed ? { deliverables: listed } : {}),
     ...(bs.value ? { brandSource: bs.value } : {}),
@@ -262,9 +269,6 @@ function owedOf(st: MarketingIntakeChatState): string[] {
   const out = [...marketingChatMissing(st),
     ...Object.keys(st.prefilled ?? {}).map((k) => `${k} (to confirm)`)];
   if (st.assetsMissing === undefined) out.push("assets");
-  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
-    out.push("references");
-  }
   if (st.deliverables === undefined) out.push("deliverables");
   return [...new Set(out)];
 }
@@ -289,12 +293,11 @@ MarketingIntakeChatState {
 function scopeOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, said: boolean) {
   const bm = marketingScopeBenchmarks(st, t, said);
-  const dr = marketingScopeDirection(st, t, said);
   const as = marketingScopeAssets(st, t, said);
   const dl = marketingScopeList(st, t, said);
-  return { benchmarks: bm.value, direction: dr.value, assets: as.value,
+  return { benchmarks: bm.value, assets: as.value,
     deliverables: dl.value,
-    changed: bm.changed || dr.changed || as.changed || dl.changed,
-    problems: [...bm.problems, ...dr.problems, ...as.problems,
+    changed: bm.changed || as.changed || dl.changed,
+    problems: [...bm.problems, ...as.problems,
       ...dl.problems] };
 }

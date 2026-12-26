@@ -16,7 +16,7 @@ function usage(x: Facts) {
     c.order ? (of.get(c.order)?.service ?? null) : null;
   const byOrder = sorted(group(x.costs, (c) => c.order ?? ""))
     .map(([o, cs]): Cell[] => [o === "" ? l("Unassigned", "غير مُسنَد")
-      : o, o === "" ? null : cs[0]!.client,
+      : o, cs[0] && of.get(o) ? of.get(o)!.client : null,
     serviceL(cs[0] ? svc(cs[0]) : null), cs.length,
     sum(cs.map((c) => c.costMicros))]);
   const byService = sorted(group(x.costs, (c) => svc(c) ?? ""))

@@ -128,6 +128,7 @@
    "answerer": "the maker",
    "confirm": "the signer: each reason settled or not",
    "sites": [
+    "packages/worker-service/src/ads-signature.ts",
     "packages/marketing/src/marketing/services/revisions.ts",
     "packages/marketing/src/marketing/services/talks-b.ts",
     "packages/marketing/src/marketing/services/toolhost-docs.ts"
@@ -666,8 +667,6 @@
    "confirm": "the account manager: takes the page or asks again",
    "sites": [
     "tools/lib/read-back.mjs",
-    "packages/host-prod/src/read-back-order.ts",
-    "packages/host-prod/src/read-back-website.ts",
     "tools/lib/read-back-talk.mjs"
    ]
   },
@@ -922,21 +921,6 @@
     "packages/reader-panel/src/reader.ts",
     "packages/reader-panel/src/talks.ts",
     "packages/reader-panel/src/ruler.ts"
-   ]
-  },
-  {
-   "id": "read-back-page",
-   "road": "app",
-   "about": "client",
-   "gate": "app",
-   "built": true,
-   "opener": "account-manager",
-   "answerer": "client-onboarding",
-   "confirm": "the account manager: OK on the rewritten page",
-   "probe": "packages/host-prod/tests/talk-share-p.test.ts",
-   "sites": [
-    "packages/host-prod/src/read-back-talk.ts",
-    "packages/host-prod/src/read-back-wiring.ts"
    ]
   },
   {

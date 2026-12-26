@@ -9,10 +9,10 @@ import type { ServiceRecords } from "./records";
 const EVENTS = "logo-events";
 const FILE = "logo-order-file";
 
-/** The logo form's answers: the name, the sector, the feelings, the
- * uses and the style direction the client picked. */
+/** The logo form's answers: the name, the sector, the feelings and
+ * the uses. */
 export type LogoIntake = { name: string; sector?: string;
-  feelings: string; uses: string; direction?: string;
+  feelings: string; uses: string;
   /** The client's profile (4zq), one line a fact. */
   facts?: string[] };
 
@@ -107,6 +107,12 @@ export async function markLogoPaid(r: ServiceRecords, client: string,
 async function addPaid(r: ServiceRecords, client: string, order: string,
   at: string): Promise<void> {
   const ev = logoEvents(r);
-  if ((await ev.list(client, order)).some((e) => e.kind === "paid")) return;
+  const list = await ev.list(client, order);
+  if (list.some((e) => e.kind === "paid")) return;
+  // their yes to the whole brief approves it: the link opens on nothing
+  // less, so no second yes is asked after payment (LEDGER 5dw)
+  if (!list.some((e) => e.kind === "brief-approved")) {
+    await ev.add(client, order, { kind: "brief-approved", said: "yes", at });
+  }
   await ev.add(client, order, { kind: "paid", at });
 }

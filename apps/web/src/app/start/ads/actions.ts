@@ -21,6 +21,9 @@ const CARRIED = 6000;
 function keepTyped(u: URLSearchParams, f: FormData) {
   let left = CARRIED;
   for (const [k, v] of f) {
+    // the word that film and video are the same is for the link it was
+    // given with: never carried back beside a link that may be changed
+    if (k === "youtube-film-same") continue;
     if (k === "order" || k.startsWith("$") || typeof v !== "string"
       || v === "") continue;
     const size = new URLSearchParams([[k, v]]).toString().length;

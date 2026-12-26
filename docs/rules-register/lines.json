@@ -39834,9 +39834,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:402",
+   "id": "org/talk-channels.json:403",
    "file": "org/talk-channels.json",
-   "line": 402,
+   "line": 403,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -39851,9 +39851,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:979",
+   "id": "org/talk-channels.json:963",
    "file": "org/talk-channels.json",
-   "line": 979,
+   "line": 963,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -39869,9 +39869,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1085",
+   "id": "org/talk-channels.json:1069",
    "file": "org/talk-channels.json",
-   "line": 1085,
+   "line": 1069,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -39887,9 +39887,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1095",
+   "id": "org/talk-channels.json:1079",
    "file": "org/talk-channels.json",
-   "line": 1095,
+   "line": 1079,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","

@@ -23,6 +23,10 @@ export const FILL_THE_FORM = "Your ads order needs its form first: the "
   + "platforms you want, your goal, where in the UAE, the languages and "
   + "your own monthly ad budget. Fill it in, then pay.";
 
+/** The package is chosen before payment. */
+export const CHOOSE_PACKAGE = "Choose your package on your ads form, "
+  + "save it, then pay.";
+
 /** A saved form as the fields that would save it again. */
 const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
   goal: f.goal, emirates: f.emirates, languages: f.languages,
@@ -56,7 +60,8 @@ export function adsFormGate(h: ProdHost) {
         ?? adsOffRefusal(on, await adsBuildable(h))
         ?? adsSiteRefusal(on, f.goal, own.site)
         ?? adsNameRefusal(on, own.name)
-        ?? adsMediaRefusal(on, await clientAssets(h).files(client));
+        ?? adsMediaRefusal(on, await clientAssets(h).files(client))
+        ?? (f.package.tier === null ? CHOOSE_PACKAGE : undefined);
     },
     opened: async (client: string, o: Opened): Promise<void> => {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;

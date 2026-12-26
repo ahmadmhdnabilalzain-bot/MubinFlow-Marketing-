@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 // the service's set with what is answered, and the rules name the
 // stages and the guardrails. No model is called.
 import path from "node:path";
+import { MARKETING_INTAKE_SERVICES } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   newStats, runnerIntakeAgent, runnerIntakeReviewer, type ModelSession,
@@ -49,7 +50,7 @@ describe("the agent of a service", () => {
       expect(fields).toContain("cadence");
       expect(fields).not.toContain("enquiries");
       expect(Object.keys(props)).toEqual(expect.arrayContaining([
-        "benchmarks", "directionPick", "assets", "deliverables"]));
+        "benchmarks", "assets", "deliverables"]));
       expect(r.first).toMatch(/"questionSet"/);
       expect(r.first).toMatch(/Social media content creation/);
       expect(r.first).toMatch(/"answered": true/);
@@ -74,11 +75,19 @@ describe("a handle in the reply", () => {
 });
 
 describe("the rules", () => {
+  it("say plainly what we do not sell, in every service's chat", () => {
+    for (const s of MARKETING_INTAKE_SERVICES) {
+      expect(stagedChatRules(s).replace(/\s+/g, " "), s).toContain(
+        "a thing outside our five services (website, logo and identity, "
+        + "social content, search, paid ads) is said plainly to be one "
+        + "we do not do.");
+    }
+  });
   it("name the stages, the three guardrails and the confirming word",
     () => {
       const t = stagedChatRules("website");
       expect(t).toMatch(/stage order/);
-      expect(t).toMatch(/directionPick/);
+      expect(t).toMatch(/never a must/);
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
       expect(t).toMatch(/whether the client has a website/);
@@ -121,7 +130,7 @@ describe("the rules", () => {
         gaps: [] }) });
     await rv({ service: "logo-identity", scenario: "new", floor: {},
       brief: { A: "b" }, study: null, uploads: [], benchmarks: [],
-      directionPicked: undefined, assetsMissing: undefined,
+      assetsMissing: undefined,
       deliverables: ["a logo"] });
     expect(seen[0]!.system).toMatch(/Logo and identity/);
   });
@@ -130,6 +139,6 @@ describe("the rules", () => {
     const q = d.stages[0]!.questions;
     expect(q.find((x) => x.id === "contact")!.answered).toBe(true);
     expect(q.find((x) => x.id === "offer")!.answered).toBe(false);
-    expect(d.directions).toHaveLength(3);
+    expect(d).not.toHaveProperty("directions");
   });
 });

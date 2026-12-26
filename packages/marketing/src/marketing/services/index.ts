@@ -34,6 +34,7 @@ export * from "./intake-chat-facts";
 export * from "./intake-chat-fields";
 export * from "./intake-chat-positioning";
 export * from "./intake-chat-profile";
+export * from "./intake-chat-read";
 export * from "./intake-chat-sign";
 export * from "./intake-chat-watch";
 export * from "./intake-release";
@@ -52,11 +53,11 @@ export * from "./queue";
 export * from "./queue-types";
 export * from "./queue-silence";
 export * from "./queue-view";
-export * from "./plan";
 export * from "./switches";
 export {
   marketingExpertUse, type MarketingExpertAsk,
 } from "./switches-expert";
+export * from "./plan-fields";
 export * from "./plan-stated";
 export * from "./public-route";
 export {
@@ -195,3 +196,8 @@ export * from "./library";
 export * from "./result-lessons";
 export * from "./result-lessons-guards";
 export * from "./result-lessons-trait";
+export * from "./examples-of";
+export { marketingBriefHash, marketingBriefShown }
+  from "./intake-chat-brief";
+export type { MarketingFormGuide, MarketingFormPort,
+  MarketingOrderForm } from "./intake-chat-order-form";

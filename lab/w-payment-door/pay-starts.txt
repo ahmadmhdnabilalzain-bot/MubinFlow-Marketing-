@@ -1,0 +1,9 @@
+Timed run, payment to start, on the production worker loop (serveWorker).
+Stand-in agents and makers: no model time, no live call. Stated at most 60 s.
+Command: npx vitest run tests/journeys/pay-starts --disableConsoleIntercept
+
+pay-starts website: started 2297 ms
+pay-starts logo-identity: started 2194 ms, logo.run 2127 ms
+pay-starts organic-social: started 3954 ms, social.makePlan 183 ms
+pay-starts paid-social: started 2117 ms
+      Tests  4 passed (4)

@@ -237,6 +237,6 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     mapsSource: src.mapsSource,
     /** The platforms linked for real, to be linked again each run. */
     real: src.real, tokenFor: src.tokenFor,
-    intake: svc.intake, plan: svc.plan, queue: svc.queue,
+    intake: svc.intake, queue: svc.queue,
     switches: svc.switches, close: () => host.close() };
 }

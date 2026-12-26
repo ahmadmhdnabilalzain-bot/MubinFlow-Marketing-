@@ -47,7 +47,8 @@ function door<T>(port: T | undefined, what: string): T {
 
 async function verdictOfSeat(o: SearchOrder, p: SearchPorts, seat: string,
   said?: MarketingTalk): Promise<Approval> {
-  const a = await p.approve(o.set as ChangeSet, seat, said);
+  const a = await p.approve(o.set as ChangeSet, seat, said,
+    o.client);
   if (a.seat !== seat) throw new Error(`approved by ${a.seat}, not ${seat}`);
   if (a.seat === MAKER) throw new Error("no self-approval");
   return a;
@@ -87,9 +88,9 @@ export async function seniorApproval(o: SearchOrder, p: SearchPorts,
       return { settled: last.verdict === "approved", words: said(last) };
     },
     again: (open) => took(o, MAKER, () => door(p.answer, "answer the notes")
-      .call(p, set(), open)),
+      .call(p, set(), open, o.client)),
     rule: (t) => took(o, t.ruler!, () => door(p.rule, "rule")
-      .call(p, set(), t)),
+      .call(p, set(), t, o.client)),
     have: (who, t) => door(p.have, "confirm a ruling").call(p, who, t),
   }, () => at);
   (o.set as ChangeSet).approval = { seat: talk.ruler ?? r.seat,

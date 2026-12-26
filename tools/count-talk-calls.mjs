@@ -19,7 +19,7 @@ if (!process.argv[2]) throw new Error('usage: <new-empty-folder>');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const LIST = read('org/talk-channels.json').channels;
 const MODELS = read('org/runtime.json').models;
-const HOST = ['read-back-page', 'search-change-set'];
+const HOST = ['search-change-set'];
 
 function collect(cwd, cmd, args) {
   spawnSync(process.execPath, [path.join(ROOT, 'tools/collect-talks.mjs'),

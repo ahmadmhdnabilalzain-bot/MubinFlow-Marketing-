@@ -34,6 +34,9 @@ function rig(start: LogoEvent[]) {
       logoClient: { events: ev } } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
+        // the approval wakes the orders that waited for the logo (4lu)
+        transaction: async (_c: string, fn: (tx: unknown) => unknown) =>
+          fn({ get: async () => ({ ok: false }) }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;

@@ -17,7 +17,7 @@ const paid = async (w: W) => {
 describe("4qq: no price or payments off: the order waits at payment",
 () => {
   let w: W;
-  beforeAll(async () => { w = await jobWorld({ price: false }); },
+  beforeAll(async () => { w = await jobWorld({ list: true, price: false }); },
   120_000);
   it("payments are off: refused, even with the brief confirmed",
     async () => {

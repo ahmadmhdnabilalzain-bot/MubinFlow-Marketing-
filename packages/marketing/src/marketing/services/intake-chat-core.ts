@@ -3,6 +3,8 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
+import { marketingExampleFault, marketingExamplesFilled }
+  from "./intake-chat-examples";
 import { marketingOrderNote } from "./service-order";
 import {
   marketingIntakeAsked, marketingIntakeJudged,
@@ -27,8 +29,7 @@ import {
   marketingChatClean, marketingChatProblems, marketingChatScenario,
 } from "./intake-chat-fields";
 import {
-  marketingNeedsResearch, marketingResearched, marketingVagueNew,
-  marketingVagueNotice,
+  marketingNeedsResearch, marketingResearched,
 } from "./intake-chat-positioning";
 import { marketingPrefillFromStudy } from "./intake-chat-prefill";
 import {
@@ -54,6 +55,12 @@ import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
+import { marketingActionsFault, marketingActionsKept }
+  from "./intake-chat-actions";
+import { marketingFormFault, marketingFormGuide }
+  from "./intake-chat-order-form";
+import { marketingReadApply, marketingReadLines }
+  from "./intake-chat-read";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
@@ -119,7 +126,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (silent) return { silent: true as const };
     const input = { ...reviewInput(
       await marketingWithoutRemoved(d.profile, st)),
-    ...(open.length ? { open } : {}) };
+    ...(open.length ? { open } : {}),
+    lines: marketingReadLines(st) };
     const ask = () => d.reviewer(input).catch(asError);
     let v = await ask();
     // a verdict on open points carries the reviewer's own words, and a
@@ -131,6 +139,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (mute()) return { error: "the reviewer gave no words" };
     }
     if (v instanceof Error) return { error: v.message };
+    const read = marketingReadApply(st, v.lines);
+    if ("error" in read) return { error: read.error };
     // the reviewer's verdict moves its talk with the onboarding agent
     const j = await marketingIntakeJudged(d.ports.store, { ...talk,
       enough: v.enough, gaps: v.gaps, words: v.words }, d.ruler)
@@ -142,9 +152,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         .filter(Boolean),
       by: "account-manager",
       briefVersion: st.briefVersion,
-      scenario: marketingChatScenario(st) ?? "new", at };
-    return { state: { ...st, review: r, ready: r.enough },
-      held: j.held };
+      scenario: marketingChatScenario(st) ?? "new", at,
+      whole: read.whole };
+    return { state: { ...read.state, review: r,
+      ready: r.enough && read.short.length === 0 },
+    held: j.held, short: read.short };
   }
 
   /** The social answers kept so far; undefined for other services. */
@@ -183,27 +195,24 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const a = marketingChatApply(r.cur, t, at);
     if (!a.ok) { r.notice = a.problems.join("; ");
       return "again"; }
+    // after the address itself is allowed: was it opened, and told?
+    const unopened = await marketingExampleFault(d, r.cur, t);
+    if (unopened) { r.notice = unopened; return "again"; }
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
-    const vague = marketingVagueNew(r.cur, t.floor);
-    r.cur = a.state; r.notice = undefined;
+    r.cur = marketingActionsKept(r.cur, a.state, t.actions);
+    r.notice = undefined;
+    if (t.orderForm) r.cur = { ...r.cur,
+      orderForm: { ...r.cur.orderForm, ...t.orderForm } };
     if (so?.ok) r.sa = so.answers;
     if (a.site) r.cur = await surveyed(r.cur, a.site, at);
+    if (t.benchmarks) r.cur = await marketingExamplesFilled(d, r.cur);
     if (d.research && marketingNeedsResearch(r.cur)) {
       d.step?.("researching");
       r.cur = await marketingResearched(d.research, r.cur, at);
     }
-    if (vague.length > 0) return followUp(r, vague);
     if (a.site) return "again";
     return a.wantsReview ? "review" : "on";
-  }
-
-  /** A vague answer is followed up once, never a second time. */
-  function followUp(r: Run, fields: string[]): Go {
-    r.cur = { ...r.cur, followedUp:
-      [...(r.cur.followedUp ?? []), ...fields] };
-    r.notice = marketingVagueNotice(fields);
-    return "again";
   }
 
   /** The brief's own checks, then the reviewer's yes. */
@@ -211,6 +220,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const g = marketingChatProblems(r.cur, true);
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
+    const owed = marketingActionsFault(r.cur)
+      ?? await marketingFormFault(d.forms, r.cur);
+    if (owed) { r.notice = `not ready: ${owed}`; return "again"; }
     const v = await review(r.cur, at, t.words);
     if ("silent" in v) {
       r.notice = "the reviewer's points are still open: give `words`, one "
@@ -220,6 +232,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if ("error" in v) { r.notice = `the reviewer failed: ${v.error}`;
       return "stop"; }
     r.cur = v.state;
+    if (v.short.length) {
+      r.notice = `not whole yet, ask the client for exactly this: ${
+        v.short.join("; ")}`;
+      return "again";
+    }
     if (!r.cur.ready) { r.notice = `the reviewer says not enough: ${
       r.cur.review!.gaps.join("; ") || v.held}`; return "again"; }
     return "on";
@@ -320,6 +337,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         await marketingWithoutRemoved(d.profile, r.cur),
         takenOver ? [...why].join("\n") : r.notice, r.sa, known),
         browse: marketingChatBrowser(d, r.cur) };
+      const form = await marketingFormGuide(d.forms, r.cur);
+      if (form) input.orderForm = form;
       const path = await marketingOrderNote(d.ports.store, r.cur);
       if (path) input.orderOfWork = path;
       d.step?.("studying");

@@ -158,9 +158,7 @@ export {
   marketingUseMailReader, plainProblems, queueClientMessage,
   type MarketingMailReader,
 } from "./client-messages";
-export { answerOpenReadBack, answerReadBack, openOrderReadBack,
-  ORDER_READ_BACK,
-  type OrderReadBack, type PageDraft } from "./order-read-back";
+
 export { HAVE_FORM, receiptOf, runTalk, unconfirmed,
   type TalkReceipt, type TalkSeats } from "./talk-run";
 export { rulesOf } from "./silence";
@@ -201,6 +199,10 @@ export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
 export type { AdWords, ClaimProof } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
+export {
+  adSignKey, ADS_SIGNED, signAsWritten, type AdsSigner,
+  type AdsFilm, type AdsReport,
+} from "./ads-signature";
 export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
   from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }

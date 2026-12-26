@@ -17,7 +17,7 @@ export const OMITTED = {
   social: ["video", "revise", "direction"],
   // the logo brief is sent and confirmed on the thread, and has no line
   // of its own yet
-  logo: ["intake", "brief", "brief-approval", "routes-more", "adjust",
+  logo: ["intake", "brief", "routes-more", "adjust",
     "fix", "revise", "kit-gates", "approval"],
   ads: ["running"],
 };

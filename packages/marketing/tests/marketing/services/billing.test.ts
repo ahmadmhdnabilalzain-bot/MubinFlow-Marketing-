@@ -1,45 +1,40 @@
 import { describe, expect, it, vi } from "vitest";
 import { marketingBilling } from "../../../src/marketing";
 import { rig, uid } from "./kit";
+import { topUpInput } from "./paid-kit";
 
 // the figures here are a frozen table: the real one holds none (5ca)
 vi.mock("../../../../../org/prices.json", () =>
   import("../../../../engine/tests/marketing/frozen-prices.json"));
 
-const plan = (r: any, over = {}) => ({ session: r.owner,
-  client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef: "",
-  documents: [{ artifact: "budget-allocation", version: 1 }],
-  standingReleases: [], ...over });
-async function go(r: any, over: any = {}, who = r.owner) {
-  return r.billing.approvePlan(plan(r, { cardRef: await r.card(),
-    session: who, ...over }));
+async function go(r: any, over: object = {}, who = r.owner) {
+  return r.billing.topUp(topUpInput(r, await r.card(), uid(6),
+    { session: who, ...over }));
 }
 const count = async (r: any, c: any) =>
   ((await r.host.ports.store.list(r.client, c)) as any).records.length;
 const inbox = async (r: any) => ((await r.host.ports.notify.list(r.client,
   { kind: "user", userId: "u-owner-1", role: "client-owner" })) as any).items;
 
-describe("billing: plan approval", () => {
-  it("charges the content budget in full, once, and invoices it",
+describe("billing: one charge", () => {
+  it("charges the top-up in full, once, and invoices it",
     async () => {
       const r = await rig();
       const a: any = await go(r);
-      expect(a).toMatchObject({ ok: true, already: false, charged: true });
-      expect(a.charge).toMatchObject({ amount: "1500.00",
-        state: "succeeded", for: { kind: "plan", planApproval: uid(1) } });
+      expect(a).toMatchObject({ ok: true, already: false });
+      expect(a.charge).toMatchObject({ amount: "20.00",
+        state: "succeeded", for: { kind: "top-up", topUp: uid(6) } });
       expect(a.charge.invoice).toMatchObject(
-        { net: "1500.00", gross: "1500.00" });
+        { net: "20.00", gross: "20.00" });
       expect(a.charge.invoice.tax).toBeUndefined();
       expect(r.host.test.payments.effects()).toBe(1);
       expect(r.books).toHaveLength(1);
       const p: any = await r.host.ports.store.get(r.client,
-        "plan-approval", uid(1));
+        "top-up", uid(6));
       expect(p.record.charge).toBe(a.charge.id);
       const t: any = await r.host.ports.audit.list(r.client);
       expect(t.entries.map((e: any) => e.kind)).toContain("charge");
       expect(await inbox(r)).toHaveLength(1);
-      expect(await r.billing.planInForce({ client: r.client,
-        period: "2026-12-01-31d" })).toMatchObject({ ok: true, inForce: true });
     });
   it("submitted twice: one charge, one invoice, one finance record",
     async () => {
@@ -49,7 +44,7 @@ describe("billing: plan approval", () => {
       expect(b).toMatchObject({ ok: true, already: true });
       expect(r.host.test.payments.effects()).toBe(1);
       expect(await count(r, "charge")).toBe(1);
-      expect(await count(r, "plan-approval")).toBe(1);
+      expect(await count(r, "top-up")).toBe(1);
       expect(r.books).toHaveLength(1);
     });
   it("submitted three times at the same instant: still one of each",
@@ -62,7 +57,7 @@ describe("billing: plan approval", () => {
       expect(await go(r)).toMatchObject({ ok: true, already: true });
       expect(r.host.test.payments.effects()).toBe(1);
       expect(await count(r, "charge")).toBe(1);
-      expect(await count(r, "plan-approval")).toBe(1);
+      expect(await count(r, "top-up")).toBe(1);
       expect(r.books).toHaveLength(1);
     });
   it("a time-out then a retry: still one of each", async () => {
@@ -70,7 +65,6 @@ describe("billing: plan approval", () => {
     r.host.test.payments.script(["timeout"]);
     const a: any = await go(r);
     expect(a).toMatchObject({ ok: false, code: "timeout" });
-    expect(await count(r, "plan-approval")).toBe(0);
     expect((await inbox(r))[0]).toMatchObject({ kind: "failure-notice" });
     expect((await inbox(r))[0].refersTo).toContain("charge-failed");
     const b: any = await go(r);
@@ -90,7 +84,6 @@ describe("billing: plan approval", () => {
           : real(c, f) } as any;
       const a: any = await go(r);
       expect(a).toMatchObject({ ok: false, code: "store-failed" });
-      expect(await count(r, "plan-approval")).toBe(0);
       broken = false;
       const b: any = await go(r);
       expect(b).toMatchObject({ ok: true, already: false });
@@ -113,79 +106,24 @@ describe("billing: plan approval", () => {
       expect(r.host.test.payments.effects()).toBe(0);
       expect(await count(r, "charge")).toBe(0);
     });
-  it("a failed charge leaves no plan in force and no standing release",
+  it("a failed charge keeps no book entry and tells the client",
     async () => {
       const r = await rig();
       r.host.test.payments.script(["fail"]);
-      const a: any = await go(r, { standingReleases:
-        ["released-content-calendar-2026-12"] });
+      const a: any = await go(r);
       expect(a).toMatchObject({ ok: false, code: "declined" });
-      for (const c of ["plan-approval", "standing-release",
-        "standing-usage"]) expect(await count(r, c)).toBe(0);
       const ch: any = await r.host.ports.store.list(r.client, "charge");
       expect(ch.records.map((x: any) => x.record.state))
         .toEqual(["failed"]);
       expect(r.books).toHaveLength(0);
       expect((await inbox(r))[0].refersTo).toContain("charge-failed");
-      expect(await r.billing.planInForce({ client: r.client,
-        period: "2026-12-01-31d" })).toMatchObject({ inForce: false });
     });
-  it("refuses a plan with no budget allocation, charging nothing",
-    async () => {
-      const r = await rig();
-      expect(await go(r, { documents: [] })).toMatchObject(
-        { ok: false, code: "bad-input" });
-      expect(r.host.test.payments.effects()).toBe(0);
-    });
-  it("charges one plan for a client and period", async () => {
-    const r = await rig();
-    await go(r);
-    const b: any = await go(r, { id: uid(2) });
-    expect(b).toMatchObject({ ok: false, code: "period-already-charged" });
-    const c: any = await Promise.all([go(r, { id: uid(3) }),
-      go(r, { id: uid(4) })]);
-    expect(c.every((x: any) => x.code === "period-already-charged"))
-      .toBe(true);
-    expect(r.host.test.payments.effects()).toBe(1);
-    expect(await count(r, "plan-approval")).toBe(1);
-  });
-  it("two different approvals at once charge once", async () => {
-    const r = await rig();
-    const all: any[] = await Promise.all([go(r, { id: uid(2) }),
-      go(r, { id: uid(3) })]);
-    expect(all.filter((x) => x.ok)).toHaveLength(1);
-    expect(r.host.test.payments.effects()).toBe(1);
-    expect(await count(r, "plan-approval")).toBe(1);
-  });
-  it("stores a zero content budget plan, in force, with no charge",
-    async () => {
-    const r = await rig();
-    const cur: any = await r.host.ports.store.get(r.client,
-      "period-budget", "2026-12-01-31d");
-    await r.host.ports.store.replace(r.client, "period-budget",
-      { ...cur.record, budgets: { contentCreating: "0.00",
-        boostingAndOthers: "800.00" } }, cur.version);
-    const a: any = await go(r);
-    expect(a).toMatchObject({ ok: true, charged: false });
-    expect(r.host.test.payments.effects()).toBe(0);
-    expect(await count(r, "charge")).toBe(0);
-    expect(r.books).toHaveLength(0);
-    const p: any = await r.host.ports.store.get(r.client, "plan-approval",
-      uid(1));
-    expect(p.record.charge).toBeUndefined();
-    expect(await r.billing.planInForce({ client: r.client,
-      period: "2026-12-01-31d" })).toMatchObject({ inForce: true,
-      approval: uid(1) });
-    expect(await go(r)).toMatchObject({ ok: true, already: true });
-    expect(await go(r, { id: uid(2) })).toMatchObject(
-      { ok: false, code: "period-already-charged" });
-  });
   it("puts a tax line on the invoice once registered", async () => {
     const r = await rig({ tax: { status: "registered", number: "TRN-1",
       rate: "5" } });
     const a: any = await go(r);
-    expect(a.charge.invoice).toMatchObject({ gross: "1500.00",
-      net: "1428.57", tax: { rate: "5", amount: "71.43",
+    expect(a.charge.invoice).toMatchObject({ gross: "20.00",
+      net: "19.05", tax: { rate: "5", amount: "0.95",
         number: "TRN-1" } });
   });
 });
@@ -298,8 +236,8 @@ describe("billing: card data", () => {
       expect(c).toMatchObject({ ok: false, code: "bad-input" });
       expect(await count(r, "cost-entry")).toBe(0);
       expect(r.host.test.payments.effects()).toBe(0);
-      const p: any = await r.billing.approvePlan(plan(r,
-        { cardRef: "4242424242424242" }));
+      const p: any = await r.billing.topUp(topUpInput(r,
+        "4242424242424242"));
       expect(p).toMatchObject({ ok: false, code: "bad-input" });
       expect(r.host.test.payments.effects()).toBe(0);
     });

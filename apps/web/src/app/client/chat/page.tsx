@@ -72,6 +72,8 @@ export default async function Messages({ searchParams }: {
   meta: (name: string, size: string) => t("downloadMeta", { name, size }),
   job: (job: string) => t("job", { job }) };
   const intake = th?.intake;
+  const seenField = <input type="hidden" name="seen"
+    value={intake?.brief?.hash ?? ""} />;
   const [order, pid] = (q["piece"] ?? "").split("/");
   const shown = order && pid ? await pieceOf(seat, seat.client, order,
     pid) : null;
@@ -138,12 +140,9 @@ export default async function Messages({ searchParams }: {
       </Card> : null}
       {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
         <p lang="en" dir="auto" className="font-medium">
-          {teamQ.brief ? appLine("app-logo", "brief-title", lang)
-            : appLine("app-client-chat", "team-question", lang)}</p>
+          {appLine("app-client-chat", "team-question", lang)}</p>
         {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
           : "en"} className="whitespace-pre-line">{teamQ.ask}</p> : null}
-        {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
-          {appLine("app-logo", "brief-yes", lang)}</p> : null}
         {q.e === "new-order" ? <p role="alert" data-testid="new-order"
           lang="en" dir="auto" className="text-app-bad">
           {appLine("app-client-chat", "new-order", lang)}{" "}
@@ -175,13 +174,6 @@ export default async function Messages({ searchParams }: {
             </WordGuard>
             <Button type="submit">{t("sendIntake")}</Button>
           </form>}
-        {th.reply.chat === "readback" ? <form action={sendThread}>
-          {svcField}
-          <input type="hidden" name="chat" value="readback" />
-          <input type="hidden" name="job" value={th.reply.job} />
-          <input type="hidden" name="text" value="Confirmed" />
-          <Button type="submit">{t("confirmPage")}</Button>
-        </form> : null}
         {th.reply.chat === "intake" ? <details
           className="border-t border-app-line pt-3">
           <summary className={"flex min-h-11 cursor-pointer items-center "
@@ -195,10 +187,13 @@ export default async function Messages({ searchParams }: {
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
-      {intake?.status === "open" && intake.ready ? <>
-        <form action={approveChat}>{svcField}<Button type="submit"
+      {intake?.brief ? <>
+        <p className="app-t-small whitespace-pre-line" dir="auto"
+          data-testid="brief-shown">{intake.brief.text}</p>
+        <form action={approveChat}>{svcField}{seenField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>
         <form action={confirmChat} className="grid gap-2">{svcField}
+          {seenField}
           <p className="app-t-small" data-testid="rounds-included">
             {MARKETING_ROUNDS_TEXT.included[lang]}</p>
           <Input name="text" dir="auto" maxLength={40} required

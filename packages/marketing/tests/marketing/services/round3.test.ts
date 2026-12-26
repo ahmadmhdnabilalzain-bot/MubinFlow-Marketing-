@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { addJob, addPiece, fx, rig, uid, OPERATOR } from "./kit";
+import { topUpInput } from "./paid-kit";
 
 // the figures here are a frozen table: the real one holds none (5ca)
 vi.mock("../../../../../org/prices.json", () =>
@@ -15,10 +16,7 @@ const ATTACKS = [`on 2026-12-06 ${CARD}`, "ref 12 4111111111111111",
 async function paid() {
   const r = await rig();
   const cardRef = await r.card();
-  const a: any = await r.billing.approvePlan({ session: r.owner,
-    client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef,
-    documents: [{ artifact: "budget-allocation", version: 1 }],
-    standingReleases: [] });
+  const a: any = await r.billing.topUp(topUpInput(r, cardRef));
   return { r, charge: a.charge, cardRef };
 }
 
@@ -71,10 +69,6 @@ describe("a card number in text is never stored", () => {
           period: "2026-12-01-31d", balances: [{ provider: num,
             balance: 1 }] }))
           .toMatchObject({ ok: false, code: "bad-input" });
-        expect(await r.billing.approvePlan({ session: num,
-          client: r.client, id: uid(2), period: "2026-12-01-31d", cardRef,
-          documents: [], standingReleases: [] })).toMatchObject(
-          { ok: false });
       }
       const inbox: any = await r.host.ports.notify.list(r.client,
         { kind: "operator" });

@@ -114,22 +114,3 @@ export function Files({ v, w, zip }: Base & { v: LogoScreen;
       {w("download")}</a> : null}
     </div></Card>;
 }
-
-/** The brief to read, and the client's own typed yes. Its lines are
- * held in English until their Arabic passes the gate (4wa). */
-export function Brief({ order, text, lang }: { order: string;
-  text: string; lang: "en" | "ar" }) {
-  const say = (id: string) => appLine("app-logo", id, lang);
-  return <Card data-testid="brief">
-    <div lang="en" dir="ltr"><CardHeader level={2}
-      title={say("brief-title")} /></div>
-    <p dir="auto" className="app-t-body mb-3 whitespace-pre-line">{text}</p>
-    <form action={logoForm} className="grid gap-3">
-      <Hidden order={order} kind="confirm-brief" />
-      <p lang="en" dir="ltr" className="app-t-small">{say("brief-yes")}</p>
-      <Input name="text" dir="auto" maxLength={40} required
-        autoComplete="off" aria-label={say("brief-yes")} />
-      <Submit className="w-full sm:w-auto sm:justify-self-start">
-        <span lang="en">{say("brief-confirm")}</span></Submit>
-    </form></Card>;
-}

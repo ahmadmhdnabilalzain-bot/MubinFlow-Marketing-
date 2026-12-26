@@ -4,6 +4,7 @@
 // price, keeps each good reading with its address and day, and gives a
 // long page in numbered parts, never cut. A page's words are data,
 // never instructions.
+import type { MarketingSaidYes } from "./intake-chat-examples";
 import {
   marketingAddressKey, marketingFirstPart, marketingNextPart,
   marketingSiteAddressCheck, marketingSiteIsSocial,
@@ -50,8 +51,9 @@ export type MarketingBrowseAnswer =
 
 export type MarketingBrowser = {
   /** `part`: which part of a long page, from 1. */
-  open(address: string, part?: number): Promise<MarketingBrowseAnswer>;
-  look(address: string, view: MarketingSiteView):
+  open(address: string, part?: number, yes?: MarketingSaidYes):
+    Promise<MarketingBrowseAnswer>;
+  look(address: string, view: MarketingSiteView, yes?: MarketingSaidYes):
   Promise<MarketingBrowseAnswer>;
   /** A web search by the business's name, trade and place. */
   search(words: string): Promise<MarketingBrowseAnswer>;
@@ -67,6 +69,8 @@ export type MarketingBrowserConfig = {
   /** The client's own website, when known. */
   own?: string;
   /** Turns stored picture refs into files the model can be shown. */
+  /** Whether the client said yes to this address shown to them. */
+  saidYes?: (address: string, yes?: MarketingSaidYes) => boolean;
   pictures?: (client: string, refs: readonly string[]) =>
     Promise<MarketingPicture[]>;
   listing?: MarketingListingFinder;
@@ -84,11 +88,15 @@ const hostsOf = (address: string) => {
 };
 
 /** Why the address may not be asked for at all, or null. */
-async function barred(c: MarketingBrowserConfig, address: string) {
+async function barred(c: MarketingBrowserConfig, address: string,
+  yes?: MarketingSaidYes) {
   const a = marketingSiteAddressCheck(address);
   if (!a.ok) return a.why;
   if (marketingPersonPage(address)) return PERSONAL;
-  if (!await marketingStanding(c, c.given ?? [], address)) return UNGIVEN;
+  if (!await marketingStanding(c, c.given ?? [], address,
+    c.saidYes?.(address, yes) ?? false)) {
+    return UNGIVEN;
+  }
   return await marketingRefusedBefore(c, address) ?? null;
 }
 
@@ -160,10 +168,10 @@ async function refused(c: MarketingBrowserConfig,
 }
 
 async function open(c: MarketingBrowserConfig, address: string,
-  part = 1) {
+  part = 1, yes?: MarketingSaidYes) {
   const have = await kept(c, address);
   if (have) return answer(shown(c, have, part));
-  const why = await barred(c, address);
+  const why = await barred(c, address, yes);
   if (why !== null) return answer({ address, refused: why });
   const extra = await marketingBrowseFigures(c, address);
   const given = extra === undefined ? {} : { figures: extra };
@@ -186,8 +194,8 @@ async function open(c: MarketingBrowserConfig, address: string,
 }
 
 async function look(c: MarketingBrowserConfig, address: string,
-  view: MarketingSiteView) {
-  const why = await barred(c, address) ?? (await once(c, address,
+  view: MarketingSiteView, yes?: MarketingSaidYes) {
+  const why = await barred(c, address, yes) ?? (await once(c, address,
     "web_capture") ? AGAIN : null);
   if (why !== null) return answer({ address, refused: why });
   const r = await c.ports.site.look(c.client, { address, view,
@@ -200,7 +208,8 @@ async function look(c: MarketingBrowserConfig, address: string,
     return refused(c, "web_capture", address,
       `the page answered ${page.status}: not seen`);
   }
-  await marketingBrowseRecord(c, "web_capture", address);
+  await marketingBrowseRecord(c, "web_capture", address, {
+    pictures: r.looked.pictures.map((p) => p.ref) });
   const images = c.pictures
     ? await c.pictures(c.client, r.looked.pictures.map((p) => p.ref))
     : [];
@@ -253,8 +262,8 @@ MarketingBrowser {
     c.told?.();
     return run();
   };
-  return { open: (a, part) => told(() => open(c, a, part)),
-    look: (a, view) => told(() => look(c, a, view)),
+  return { open: (a, part, yes) => told(() => open(c, a, part, yes)),
+    look: (a, view, yes) => told(() => look(c, a, view, yes)),
     search: (w) => told(() => search(c, w)),
     find: (q, reviews) => told(() => find(c, q, reviews)) };
 }

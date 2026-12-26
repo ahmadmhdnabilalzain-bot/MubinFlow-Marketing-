@@ -2,7 +2,7 @@
 // asks the staged questions of the service in its own words; the code
 // holds: the required answers (the sector among them), the scenario
 // that follows from the site fact, the three guardrails (reference
-// sites or a style direction, the assets flag, the confirmed
+// sites, the assets flag, the confirmed
 // deliverable list), and the problems that stop a hand-over.
 import {
   MARKETING_INTAKE_FIELDS,
@@ -70,10 +70,6 @@ export const marketingChatListConfirmed = (
 /** The guardrails of the set: why the brief is not whole yet. */
 function guardrailProblems(st: MarketingIntakeChatState): string[] {
   const out: string[] = [];
-  if (st.benchmarks.length === 0 && st.directionPicked === undefined) {
-    out.push("no reference sites: propose the three style directions "
-      + "and have the client pick one");
-  }
   if (st.assetsMissing === undefined) out.push("whether copy, photos and "
     + "logo are missing is not recorded (assets)");
   if (st.deliverables === undefined) out.push("no deliverable list: "

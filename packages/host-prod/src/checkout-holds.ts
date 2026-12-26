@@ -3,7 +3,7 @@
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
 import { marketingChatKey } from "@payroll/contract";
 import {
-  marketingClientHas, marketingPathWords, marketingServiceWaits,
+  marketingClientHas, marketingOrderAsk, marketingServiceWaits,
 } from "@payroll/marketing/marketing";
 import { fileMatter, logoEvents } from "@payroll/marketing-worker-service";
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
@@ -45,6 +45,16 @@ async function logoApproved(prod: ProdHost | undefined, client: string) {
   return false;
 }
 
+/** The website chat recorded no brand: a logo answer in words is not a
+ * logo, and the paid order would stop to have one designed. */
+async function noBrand(store: Store, client: string, o: Order) {
+  if (o.service !== "website") return false;
+  const r = await store.get(client, "intake-chat",
+    marketingChatKey(client, "website"));
+  return r.ok && r.record.order === o.id
+    && r.record.brandSource?.kind === "none";
+}
+
 /** LEDGER 4lu, 5dq: no money for a service whose turn has not come. */
 async function orderWait(store: Store, prod: ProdHost | undefined,
   client: string, o: Order) {
@@ -56,12 +66,13 @@ async function orderWait(store: Store, prod: ProdHost | undefined,
   if (o.service === "search-optimisation" && prod && !search) {
     return undefined;
   }
+  const approved = await logoApproved(prod, client);
   const has = await marketingClientHas(store, client,
-    { logoApproved: await logoApproved(prod, client),
-      siteGiven: search !== undefined });
+    { logoApproved: approved, siteGiven: search !== undefined });
+  if (!approved && await noBrand(store, client, o)) has.logo = false;
   if (!marketingServiceWaits(o.service, has).length) return undefined;
   return { code: "order-waits",
-    message: marketingPathWords([o.service], has) };
+    message: marketingOrderAsk(o.service, has) };
 }
 
 const FILL = { "organic-social": "Your content order needs its form "

@@ -213,10 +213,29 @@ export async function writeSocialForm(r: OnceRecords, client: string,
   order: string, i: SocialFormInput): Promise<FormCheck> {
   const c = checkSocialForm(i);
   if (!c.ok) return c;
+  const said = await r.get<SocialForm["answers"]>(SAID, `${client}/${order}`);
+  Object.assign(c.form.answers, { ...said, ...c.form.answers });
   const won = await fileOnce(r, `${client}/${order}`, c.form);
   return won ? c : bad("already-filed", "this order's form is already "
     + "filed");
 }
+
+/** The chat's own filing: the latest of what the client said stands,
+ * and the answers of the briefing stay. */
+export async function fileSocialAnswers(r: OnceRecords, client: string,
+  order: string, i: SocialFormInput): Promise<FormCheck> {
+  const c = checkSocialForm(i);
+  if (!c.ok) return c;
+  const key = `${client}/${order}`;
+  const held = (await readSocialForm(r, client, order))?.answers
+    ?? await r.get<SocialForm["answers"]>(SAID, key);
+  await r.put(FORM_COLLECTION, key, { ...c.form,
+    answers: { ...held, ...c.form.answers } });
+  return c;
+}
+
+/** The briefing's answers, kept here until the form is filed. */
+const SAID = "social-answers";
 
 /** The answers of the briefing chat, as the chat's port reads and
  * writes them on the form record (the shape of the chat's own
@@ -233,11 +252,14 @@ export type SocialChatPort = {
  * platforms, the goal or the package. */
 export function socialChatPort(r: ServiceRecords): SocialChatPort {
   return {
-    read: async (c, o) => (await readSocialForm(r, c, o))?.answers,
+    read: async (c, o) => (await readSocialForm(r, c, o))?.answers
+      ?? await r.get<SocialForm["answers"]>(SAID, `${c}/${o}`),
     write: async (c, o, answers) => {
       const f = await readSocialForm(r, c, o);
-      if (!f) return { ok: false, message: "the order's form is not "
-        + "filed yet" };
+      if (!f) {
+        await r.put(SAID, `${c}/${o}`, answers);
+        return { ok: true };
+      }
       // the chat does not ask for them, so it never drops them
       const { languages, dialect } = f.answers;
       await r.put(FORM_COLLECTION, `${c}/${o}`, { ...f, answers: {

@@ -36,10 +36,8 @@ MarketingIntakeFile {
           ar: one(`q.${q.id}.c${i}`) })) }) })) }));
   const g = raw["guardrails"] as Row | undefined;
   if (g === undefined) return { ...raw, stages };
-  const directions = (g["directions"] as Row[]).map((d) => ({ ...d,
-    ar: lines(`dir.${String(d["id"])}`, d["en"]) }));
   return { ...raw, name: { ...(raw["name"] as Row), ar: one("name") },
-    stages, guardrails: { ...g, directions } };
+    stages, guardrails: g };
 }
 
 /** The question set of a service; throws when its file is not a set. */
@@ -60,10 +58,6 @@ MarketingIntakeSet {
 /** A text of lines, as one line of words. */
 export const marketingIntakeText = (lines: readonly string[]): string =>
   lines.join(" ");
-
-/** The pack file a question came from. */
-export const marketingIntakeSource = (q: MarketingIntakeQuestion):
-string => typeof q.source === "string" ? q.source : q.source.join("");
 
 /** The fields a set fills: the required ones (with the fields a
  * required question also fills) and the optional ones. */

@@ -310,7 +310,6 @@ describe("a signed paid event reaches each order machine", () => {
         status: "handed-over", sector: "food-drink", scenario: null,
         turns: [], brief: {}, briefVersion: 1, uploads: [],
         study: null, ready: true, startedAt: at,
-        directionPicked: "refined-wordmark",
         floor: { names: { value: "Demo Bakery", at },
           feel: { value: "warm, friendly", at },
           usages: { value: "Shop sign, boxes", at } } } as never);
@@ -322,7 +321,7 @@ describe("a signed paid event reaches each order machine", () => {
         intake?: unknown }>("logo-order-file", `${CLIENT}/${OID}`);
       expect(file?.intake).toEqual({ name: "Demo Bakery",
         sector: "food-drink", feelings: "warm, friendly",
-        uses: "Shop sign, boxes", direction: "refined-wordmark",
+        uses: "Shop sign, boxes",
         // 4zq: the client's one profile travels with the intake
         facts: ["brand: warm, friendly", "business: Demo Bakery",
           "answer: Shop sign, boxes"] });

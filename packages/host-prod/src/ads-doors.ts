@@ -43,9 +43,12 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
-import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
+import {
+  adSigner, adsMaker, panelReadOver, preflightedMaker,
+} from "./ads-maker";
 import { pgRecords } from "./kv";
-import { askOf, decideOf, readerOf } from "./model-ask";
+import { askOf, decideOf, filmWatchOf, readerOf } from "./model-ask";
+import { filmReports, type FilmWatch } from "./ads-film-report";
 import { bidderOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
@@ -62,6 +65,10 @@ export type AdsSeams = { http?: Http;
   /** The model doors of the creative maker and its blind readers; none
    * is a named hold (WLA-01), never canned text. */
   ask?: Ask | null; read?: Ask | null;
+  /** The creative director's door (the ad's signature). */
+  sign?: Ask | null;
+  /** The film watcher a film ad's report comes from. */
+  film?: FilmWatch;
   /** The weekly listening digest, the catalogue ads and the comment
    * crisis watch (WLA-03): each runs only with its door. */
   listen?: ListenDeps; commerce?: JobPorts["adsCommerce"];
@@ -248,12 +255,19 @@ Promise<CreativeMaker> {
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
       channel: "reader-panel", service: "paid-social" })
     .catch(() => null);
+  const sign = s.sign !== undefined ? s.sign : await readerOf(process.env,
+    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
+      channel: "return", service: "paid-social" }).catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
-  return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
-    media: assets.media,
+  const brief = briefOfBook(h);
+  return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
+    film: assets.film,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
-  h.time.iso);
+  adSigner(sign, brief, assets.bytes, filmReports({ records: e.records,
+    bytes: assets.bytes, watch: s.film ?? filmWatchOf(process.env, {
+      job: "INT-ads-films", capEnv: "MARKETING_ADS_FILM_CAP_USD",
+      service: "paid-social" }) })), h.time.iso);
 }
 
 /** The client's signed-in lift of a comment alarm: written under the
@@ -362,7 +376,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ...(s.listen ? { adsListen: s.listen } : {}),
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
     adsCrisis: s.crisis ?? crisisDoors(h, ports) };
-  const edit = editOver(h, rec, s.read);
+  const edit = editOver(h, rec, s.read, s.sign, undefined,
+    s.film);
   return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
 }
 
@@ -432,7 +447,9 @@ export async function viewOver(rec: AdsRecords, client: string,
   const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
   if (!s?.plan || s.plan.id !== plan) return null;
   const acts = await adsActsOf(rec, client, order);
-  return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
+  // an ad that waits for its film's report is not put to the client
+  const ready = Object.values(s.creatives).filter((c) => !c.creative.waiting);
+  return { plan: s.plan, creatives: ready.map((c) => ({
     mark: adMark(c.creative, c.rounds),
     changing: adChanging(s, acts, c.creative.id),
     id: c.creative.id, platform: c.creative.platform,

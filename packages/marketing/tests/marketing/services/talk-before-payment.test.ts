@@ -80,7 +80,7 @@ describe("a talk turn before payment", () => {
     // a third side holds no turn
     expect(await may("consult", await taskOf(r, "account-manager")))
       .toBe(false);
-    for (const artifact of ["consult", "client-brief", "content-calendar",
+    for (const artifact of ["consult", "content-calendar",
       "copy-deliverable"]) {
       expect(await may(artifact), artifact).toBe(false);
       expect(await may(artifact, "another-task"), artifact).toBe(false);
