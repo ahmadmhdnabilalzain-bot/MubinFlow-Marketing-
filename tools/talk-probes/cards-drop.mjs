@@ -6,6 +6,7 @@ import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { counted } from './calls.mjs';
+import { readOrder } from '../lib/card-record.mjs';
 import { runCardStep } from '../lib/card-steps.mjs';
 import { cardOrder, standInDeps } from '../lib/card-steps-testkit.mjs';
 import { standInAsk } from '../lib/cards-standin.mjs';
@@ -43,18 +44,29 @@ export async function run({ silent = false, ...say } = {},
   return { rec, asked };
 }
 
+/** The cards a plain run drafts from the step's own made-up order. */
+export async function stepCards() {
+  const file = cardOrder();
+  return (await runCards(readOrder(file), { models: MODELS, job: 'J1',
+    ask: standInDeps(file).deps.ask })).kept;
+}
+
 /** The real card step (journal, filed record, held rows) on a made-up
- * order file, held and run once more; the record it filed last.
+ * order file, held and run once more; the record the first run filed.
  * `seats(base)` is the model door. */
-export async function stepRun(seats, more) {
-  const file = cardOrder(more);
+export async function stepRun(seats) {
+  const file = cardOrder();
+  const filed = path.join(path.dirname(file), 'docs', 'concept-cards.json');
+  let first;
   const { deps } = standInDeps(file);
   const door = counted(seats(deps.ask));
-  await step(() => runCardStep('concept-cards', { file,
-    deps: { ...deps, ask: door }, jobNumber: 'job-1' }),
-  (r) => (r.ok ? '' : r.message), SAME);
-  return JSON.parse(fs.readFileSync(path.join(path.dirname(file), 'docs',
-    'concept-cards.json'), 'utf8'));
+  await step(async () => {
+    const out = await runCardStep('concept-cards', { file,
+      deps: { ...deps, ask: door }, jobNumber: 'job-1' });
+    first ??= JSON.parse(fs.readFileSync(filed, 'utf8'));
+    return out;
+  }, (r) => (r.ok ? '' : r.message), SAME);
+  return first;
 }
 
 const dropsOf = (rec) => rec.talks.filter((t) => t.channel
