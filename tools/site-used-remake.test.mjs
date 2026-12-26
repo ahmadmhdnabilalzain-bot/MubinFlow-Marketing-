@@ -86,7 +86,7 @@ test('the maker has the ruling whole and the old document, the asker '
   [1, 'MENU-NAMED', 2, 'signed-off']);
 });
 
-test('a filed source gets the next round, signed by the asker\'s yes', async () => {
+test('a filed source gets the next round, signed by that yes', async () => {
   const w = world({ filed: true });
   await w.run();
   const r = w.order.records.at(-2);
