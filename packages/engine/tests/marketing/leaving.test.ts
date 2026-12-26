@@ -8,10 +8,17 @@ import {
 } from "../../src/marketing/common";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 
-const small = FULL.filter((s) => s !== "organic-social");
+/** A document the client approves, of a service with a signer and no
+ * approver, and the scope without that service. Social has none now: its
+ * plan documents are the managers' to release. */
+const ASKS = MARKETING_ARTIFACTS.find((a) => a.inProduct
+  && marketingServiceOf(a.id) !== null && a.signOff !== null
+  && a.approval === null && rowOf(a.id as never)?.release
+  && rowOf(a.id as never)!.clientApproval === "always")!.id;
+const small = FULL.filter((s) => s !== marketingServiceOf(ASKS as never));
 const mine = (pred: (id: string) => boolean) => MARKETING_ARTIFACTS.find(
-  (a) => a.inProduct && marketingServiceOf(a.id) === "organic-social"
-    && pred(a.id))!.id;
+  (a) => a.inProduct && marketingServiceOf(a.id)
+    === marketingServiceOf(ASKS as never) && pred(a.id))!.id;
 const run = (status: string, id: string, over = {}) => marketingNextSteps(
   [docOf(id, { status: status as never, ...over })],
   facts({ scope: small }));
@@ -20,9 +27,7 @@ const kinds = (r: ReturnType<typeof run>) => r.ok
 const blocked = (r: ReturnType<typeof run>) => r.ok ? r.blocked : [];
 
 describe("a document that leaves scope while in flight", () => {
-  const signed = mine((id) => entryOf(id).signOff !== null
-    && rowOf(id as never)!.clientApproval === "always"
-    && rowOf(id as never)!.release && entryOf(id).approval === null);
+  const signed = ASKS;
   const reviewed = mine((id) => entryOf(id).signOff !== null
     && entryOf(id).reviewers.length > 0);
   it("a draft: no agent step, and it says it waits for the submit", () => {
@@ -81,10 +86,10 @@ describe("level 0 holds back, and says what", () => {
     expect(signed.ok && signed.steps).toEqual([]);
     expect(signed.ok && signed.blocked[0]?.why).toMatch(/paused/);
   });
-  it("no plan: the opening documents can be approved and released", () => {
+  it("no plan: an opening document is its manager's to release", () => {
     const signed = reasons("no-plan", "signed-off");
     expect(signed.ok && signed.steps.filter((s) => s.kind !== "start")
-      .map((s) => s.kind)).toEqual(["client-approve"]);
+      .map((s) => s.kind)).toEqual(["release"]);
   });
   it("no plan: a document no opening screen lists still waits", () => {
     const other = MARKETING_ARTIFACTS.find((a) => a.inProduct

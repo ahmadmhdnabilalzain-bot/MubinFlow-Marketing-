@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import {
   marketingApplyMove,
   marketingFactsAgree,
@@ -87,5 +88,28 @@ describe("nothing in the status module throws", () => {
     expect(marketingMoveProblem(proxy())).toEqual(expect.any(String));
     expect(() => marketingIsMajor(null as never)).not.toThrow();
     expect(() => marketingLastDate(null as never)).not.toThrow();
+  });
+});
+
+describe("our plan documents after payment (ruling 5dw)", () => {
+  const PLAN = [["budget-allocation", "managing-director"],
+    ["creative-direction", "account-manager"],
+    ["content-calendar", "account-manager"],
+    ["community-rules", "account-manager"],
+    ["paid-media-plan", "performance-lead"]] as const;
+  it.each(PLAN)("%s: released by its signing manager, never the maker, "
+    + "and asks the client nothing", (id, seat) => {
+    const row = marketingLifecycleRow(id)!;
+    const e = MARKETING_ARTIFACTS.find((a) => a.id === id)!;
+    expect(row).toMatchObject({ clientApproval: "none",
+      releasedBy: "agent", releaseSeat: seat });
+    expect(e.signOff).toBe(seat);
+    expect(seat).not.toBe(e.producer);
+  });
+  it("what the client says yes to is untouched", () => {
+    for (const id of ["logo-routes", "website-concept",
+      "website-motion-choice", "agency-recommendation"] as const) {
+      expect(marketingLifecycleRow(id)?.clientApproval, id).not.toBe("none");
+    }
   });
 });
