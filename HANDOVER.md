@@ -1,11 +1,13 @@
 # Handover
 
-Updated: 2026-12-26T06:29Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T14:19Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
-Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
-The owner is "they". Never ask again what stands here or in the decisions.
+Lead: session_01PsTmpzu15od9Xm98LvY44S, branch
+`claude/exciting-albattani-mxrvhs` (it holds the former lead's branch
+`claude/adoring-rubin-ijyjx6` whole). The owner is "they". Never ask again
+what stands here or in the decisions.
 
 ## START HERE
 
@@ -19,15 +21,12 @@ The owner is "they". Never ask again what stands here or in the decisions.
    repository is public.
 3. Merge this branch into yours, `pnpm install`, one small request to each
    connection. Keys only by the secure form.
-4. 06:18Z: "just hold everything and give me handover on current
-   checkpoint". Their "carry on" lifts it. Then make again: a check of the
-   workers every 5 minutes, the half-hour renewal of this file and of
-   their live checklist.
-5. The former account's workers are STOPPED and cannot be reached from
-   another account. All is pushed. Start one worker for each row below from
-   its branch; its brief = "left" + that worker's last words in the private
-   file (private/step2-last-words.md). If few new sessions can be opened:
-   core, door, app first.
+4. The owner's "carry on" of 14:00Z lifted the hold of 06:18Z. The lead
+   checks the workers every 5 minutes and renews this file and the live
+   checklist every 30 (artifact ba4b683e-0f17-4de2-a2ad-fda565b16361).
+5. The former account's workers cannot be reached. New ones run since
+   14:06Z, one per row below, on the same branches. Their common brief is
+   docs/briefs/w-step2-wrap.md; each one's own list was in its message.
 
 ## THE FIVE TASKS, IN THEIR ORDER
 
@@ -47,31 +46,30 @@ SIX MERGES in all, two are in:
 - fifth: the clean-up. Stopped. Sixth: task 4. Not begun.
 Tasks 2 and 3 are whole only when the fourth is on main.
 
-## STEP 1: WHAT IS LEFT
+## STEP 1: PROVEN ON MAIN
 
 - My proof on main ended 06:04Z, all passed: 99 of 99, talks 400 of 400,
   typecheck of 137 packages, web build, name search (23 agents).
-- Main's own check, run 51905347776, 48 parts, ended: 45 passed,
-  THREE RED, so step 1 is NOT yet proven on main. The same files passed all
-  48 parts before the merge (run 51902355929). Read by the lead, cause not
-  proven: "devices" was cut at 15 minutes, GitHub's download hung, no test
-  ran; site-judge tests/judge.test.ts:88, a slowed phone came out 8 ms
-  faster than the normal one; web tests/e2e/ads-words.test.ts "on a phone",
-  the saved words were not yet on the page. Not re-run: the
-  owner held all. FIRST ACT: ONE
-  `gh api -X POST repos/{owner}/{repo}/actions/runs/{id}/rerun-failed-jobs`;
-  red again = a real fault, mend it, never loosen the test.
-- All 48 green = step 1 is proven. THEN the one report they were promised:
-  what was checked, the faults that move to step 2, skipped tests by name,
-  what a proof of code cannot show. Its text: private file, proof notes.
+- Main's own check, run 51905347776 on 030b8e90: 48 of 48 green at 14:18Z.
+  Three parts were red at first and passed on the one re-run ("devices",
+  the slow-phone speed test, the phone test of the ads words); the cause
+  of the first reds is not proven. If one of the last two comes red again,
+  it is a real fault. STEP 1 IS PROVEN; the report was given 26 December.
 - DEPLOY NOTHING over an old store: records saved by older code do not open
   (28 of 100 kinds before, 53 now). The mend is in `w-agent-lines`
   1f4ca134, fourth merge. No client is touched; no client exists yet.
 
 ## STEP 2: WRAP UP (5ef)
 
-HELD at 06:18Z ("hold everything"): each worker was told to save, send its
-last words and stop. `git fetch` first: a head may be newer than here.
+Workers since 14:06Z (prefix session_01PsTm; the old letters in brackets):
+core q2H7se4rtaULfd7xxe; door pyDS33h1jZnsdgCYNN (I, word); people
+pzjGSdYhix4iGoQdcb (N); take-back q1yHagRBwcfKsDwK5h (Q); builds
+pxQjubfVrH5AaxHatQ (D); page q23y7RabypD3kJQYXg (J); website talks
+q1RDWnEncozMRkE3Vs (web); nothing paid twice pxJ74G49g3BBG5oWNh (gWq);
+app engine pwcamHRTbahcmdVNuC (H); app join pyJnWLfWFcMXLhv4Vx (fn); chat
+py89HnSupWLdiepgfE (p2); outward doors pwkFeNu3GSj8BKtpDN (K). L's part is
+closed at 20d9dc93. Readers: the 58 kinds q1oYhPWu9C1qiboFwj, tools
+pwdy7HJwcphbsJu9vH, app pxfiKhPNDG8N3UrjMz.
 Goal: every talk comes back by itself, ends confirmed, tells the Account
 Manager when held, buys nothing twice, and a manager's change reaches the
 maker. Scope is FROZEN: each worker closes its list and stops; unfinished
@@ -85,7 +83,7 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Session prefix session_013JoX, branches claude/w-. Heads at 06:29Z.
+Rows below: the former workers, branches claude/w-, heads at 06:29Z.
 - core 2eP3Geud4dx9TuyazX: closed-loop c328280b (9 reds, named in it). LEFT:
   join in this order: main, page-quiet a0e569c9 (4 clashes; its try at this
   was not pushed), talks-l9 20d9dc93, talks-copy f0e14bda, talks-word
@@ -226,8 +224,9 @@ Prefix claude/w-, session prefix session_013JoX; each session is idle.
   the endpoint `gpu-studio`. Nothing in the store is deleted.
 - LATER, on their word: packages/site-deploy still publishes a client's
   site; we never host (4qt). Never join `claude/w-measured-costs`.
-- Ledger rows due 26 and 27 December turn the map test red from the 27th:
-  the LEAD settles them (org/ledger-debt.json) before the next check.
+- Ledger rows: those of paused work moved to 15 January by 5ed; five closed
+  by their tests; the talks' two rows are due 29 December, 5ea to 5ef on
+  the 28th: settle them before that day ends.
 
 ## Services and keys (they do not move with the account)
 

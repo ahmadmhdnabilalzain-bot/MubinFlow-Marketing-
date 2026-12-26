@@ -31035,11 +31035,10 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The 23 agents everywhere, and the test over every file."
+   "check": "code",
+   "evidence": [
+    "tools/org-23.test.mjs",
+    "tools/review-org-23.test.mjs"
    ],
    "kinds": "all"
   },
@@ -31100,12 +31099,11 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The two agents on Opus, and a test that holds the eight by ",
-    "name."
+   "check": "code",
+   "evidence": [
+    "tools/runtime-models.test.mjs",
+    "packages/contract/tests/ruling-model.test.ts",
+    "tools/talk-ruling-model.test.mjs"
    ],
    "kinds": "all"
   },
@@ -31141,11 +31139,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The two packages at 12 and 24, everywhere they are read."
+   "check": "code",
+   "evidence": [
+    "packages/package-plan/tests/sizes.test.ts",
+    "packages/host-prod/tests/social-package-sizes.test.ts",
+    "packages/worker-service/tests/review-logo-kit.test.ts"
    ],
    "kinds": "all"
   },
@@ -31161,11 +31159,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The name, the platforms, a writer for each; no Pinterest."
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-platforms.test.ts",
+    "packages/host-prod/tests/ads-new-writers.test.ts"
    ],
    "kinds": "all"
   },

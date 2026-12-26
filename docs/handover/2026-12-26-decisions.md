@@ -19,7 +19,7 @@ their places are in the private file, never here: the repository is public.
 - Correct a wrong word openly and at once. Never call visual work good.
 - Every 5 minutes a check of the workers, two to five lines to them. Every
   30 minutes HANDOVER.md and the live checklist, artifact
-  111b8251-6945-4726-8244-1d9fb790db1c, made from docs/owner-orders.md
+  ba4b683e-0f17-4de2-a2ad-fda565b16361, made from docs/owner-orders.md
   (new account: make the page again, private, and give them the link).
 - Do not ask about: a date, prices, costing, the repository being public,
   RunPod credit, the weekly allowance, the 53 studies or the knowledge pool
