@@ -17,7 +17,7 @@ const LATER = "2026-12-06T09:10:00.000Z";
 const FILE = new URL("../../../../../org/talk-channels.json",
   import.meta.url);
 const ROWS = (JSON.parse(readFileSync(FILE, "utf8")).channels as
-  { id: string; road: string; filedAs?: string }[])
+  { id: string; road: string; filedAs?: string; notClocked?: string }[])
   .filter((c) => c.road === "app");
 /** Left openly: the read-back and its talk are deleted in merge 3. */
 const DELETED = ["read-back-page"];
@@ -29,7 +29,8 @@ const ON_FILE = ["floor-judge"];
 /** The channels as the store knows them: a row filed as another one is
  * covered by that one. */
 const APP = ROWS.filter((c) => !c.filedAs && !DELETED.includes(c.id)
-  && !OWN_TIMER.includes(c.id) && !ON_FILE.includes(c.id))
+  && !OWN_TIMER.includes(c.id) && !ON_FILE.includes(c.id)
+  && !c.notClocked)
   .map((c) => c.id as MarketingTalk["channel"]);
 const SIDES = ["answerer", "opener", "manager"] as const;
 
@@ -64,7 +65,10 @@ const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
 
 describe("each app channel, one side silent", () => {
   it("counts the rows, and what covers each one left out", () => {
-    expect([ROWS.length, APP.length]).toEqual([24, 18]);
+    expect([ROWS.length, APP.length]).toEqual([24, 17]);
+    // an exception stands by name and reason in the table itself
+    expect(ROWS.filter((r) => r.notClocked).map((r) => r.id))
+      .toEqual(["floor-guide"]);
     for (const c of ROWS.filter((r) => r.filedAs)) {
       expect(APP).toContain(c.filedAs);
     }

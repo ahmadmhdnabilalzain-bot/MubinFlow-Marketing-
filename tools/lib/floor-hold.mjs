@@ -33,6 +33,8 @@ function tell(a, t) {
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
   const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
     : t.turns.at(-1).text;
+  // a silent manager has nobody above: the operations manager is told
+  const top = t.turns.findLast((x) => x.refusal)?.by === t.ruler;
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
     why: `${a.kind} ${a.subject} is held: ${why}`,
     at: new Date().toISOString() });
@@ -40,6 +42,7 @@ function tell(a, t) {
   // the release opens the talk by the verdict file (talk-release.mjs)
   fs.writeFileSync(file, `${JSON.stringify([...rows,
     { ...row, verdict: path.resolve(a.out),
+      ...(top && { to: 'operations-manager' }),
       ...(mute(t) && { clock: true }) }], null, 1)}\n`);
   console.log(`  ${row.why}`);
 }
@@ -84,6 +87,21 @@ async function checkOrderNumber(out, job) {
   }
 }
 
+/** The ruling where none came yet, then each side and the maker's take.
+ * A manager silent again is held again. */
+async function upAgain(out, t, seats) {
+  const m = await import('../../packages/engine/src/marketing/index.ts');
+  const shelf = shelfOf(out);
+  const now = () => new Date().toISOString();
+  try {
+    shelf.put(await m.marketingTalkUp(t, seats, now, shelf.put));
+  } catch (e) {
+    const kept = shelf.get(t.id);
+    if (!m.marketingTalkSilenced(kept).includes(kept.ruler)) throw e;
+    shelf.put(m.marketingTalkMute(kept, kept.ruler, now()));
+  }
+}
+
 /** The release of a held floor piece, from its verdict file: the words
  * are filed, or with `clock` nobody's are, and the ruling is put to the
  * maker once more. */
@@ -95,14 +113,12 @@ export async function reopenFloor(out, words, seats, clock) {
   // order, and its call is booked to this order's number
   checkOrderFile(out, v.orderFile);
   if (!seats) await checkOrderNumber(out, v.jobNumber);
-  const freed = clock ? reasked(t, new Date().toISOString())
+  const quiet = t.turns.findLast((x) => x.refusal)?.by;
+  const freed = clock ? reasked(t, new Date().toISOString(), quiet)
     : reopen(t, words);
   shelfOf(out).put(freed);
-  const { marketingTalkTake } = await import(
-    '../../packages/engine/src/marketing/index.ts');
-  const ask = () => marketingTalkTake(freed,
-    seats ?? judgeSeats({ job: v.jobNumber }), new Date().toISOString(),
-    shelfOf(out).put);
-  shelfOf(out).put(await withOrderFile(v.orderFile, ask));
+  const ask = () => upAgain(out, freed,
+    seats ?? judgeSeats({ job: v.jobNumber }));
+  await withOrderFile(v.orderFile, ask);
   return t.id;
 }

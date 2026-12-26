@@ -9,6 +9,8 @@ import {
   marketingTalkOpen, marketingTalkRule, marketingTalkRuler,
   marketingTalkUp,
 } from '../packages/engine/src/marketing/index.ts';
+import { marketingFloorTalk }
+  from '../packages/marketing/src/marketing/services/talks-n-judge.ts';
 import { holdRuled } from './lib/floor-hold.mjs';
 import { world } from './lib/held-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
@@ -74,3 +76,50 @@ test('the maker takes it: the hold ends and the row goes', async () => {
   assert.deepEqual(f.asked, ['graphic-designer']);
   assert.deepEqual(f.rows(), []);
 });
+
+/** Three refusals take it up; the manager then says nothing. */
+async function muteRuler() {
+  const w = world({});
+  const out = path.join(w.jobs, 'WL-15', 'floor', 'logo.verdict.json');
+  const shelf = talkShelf(path.dirname(out));
+  const asked = [];
+  const seats = { rule: async (t) => { asked.push(t.ruler); return ''; },
+    have: async () => ({ confirmed: true, words: 'I have it.' }),
+    take: async () => ({ takes: true, words: 'I do it.' }),
+    answer: async () => 'I changed it.' };
+  let talk;
+  for (let n = 1; n <= 3; n += 1) {
+    talk = await marketingFloorTalk({ talks: shelf, seats }, { id: ID,
+      maker: 'graphic-designer', open: 'Crowded.', words: 'Crowded.',
+      made: `Version ${n}.`, version: `round ${n}`, at: AT });
+  }
+  keepJson(out, { jobNumber: 'WL-15', talk, orderFile: w.order });
+  holdRuled({ out, job: 'WL-15', kind: 'logo', subject: 'the mark' }, talk);
+  const rows = () => openRows(w.order, 'WL-15');
+  const clock = (ruling) => releaseRow(w.order, 'WL-15',
+    { matter: rows()[0].matter, words: '', by: 'clock', clock: true },
+    { ...seats, ...ruling && { rule: async (t) => {
+      asked.push(t.ruler); return ruling; } } });
+  return { rows, asked, clock, talk: () => shelf.get(ID) };
+}
+
+test('a manager silent mid-judging holds it, for the clock', async () => {
+  const f = await muteRuler();
+  assert.equal(f.rows()[0].clock, true);
+  assert.equal(f.rows()[0].to, 'operations-manager');
+});
+
+test('nobody is above: the clock asks the same manager each time',
+  async () => {
+    const f = await muteRuler();
+    for (const n of [1, 2]) {
+      const before = f.asked.length;
+      await f.clock();
+      assert.equal(f.asked.length, before + 1, `asking ${n}`);
+      assert.equal(f.rows().length, 1);
+    }
+    assert.ok(f.asked.every((x) => x === BOSS));
+    await f.clock({ stands: true, words: 'It stands.' });
+    assert.equal(f.talk().state, 'confirmed');
+    assert.deepEqual(f.rows(), []);
+  });

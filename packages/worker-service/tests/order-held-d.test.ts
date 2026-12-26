@@ -64,6 +64,13 @@ describe("a run that ends held", () => {
     expect(a).toMatchObject({ kind: "talk-held",
       owner: "account-manager", figures: `job WL-15: ${WHY}` });
   });
+  it("tells the operations manager once where the row says", async () => {
+    const w = world(() => ({ ...HELD, held: [{ ...HELD.held[0]!,
+      to: "operations-manager" }] }) as JobResult);
+    for (let day = 0; day < 3; day += 1) await w.tick(day);
+    expect((await w.alarms()).map((x) => x.owner))
+      .toEqual(["operations-manager"]);
+  });
   it("is not retried, triaged or told as a delay", async () => {
     const w = world();
     for (let day = 0; day < 8; day += 1) await w.tick(day);
