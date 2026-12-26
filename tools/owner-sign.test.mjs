@@ -9,6 +9,7 @@ import path from 'node:path';
 import {
   ownerSign, ownerView, readBackCurrent,
 } from './lib/owner-sign.mjs';
+import { briefOf } from './lib/model-door.mjs';
 import { madeAwaitingBrief } from './lib/made-order.mjs';
 
 const copyOrder = async () => (await madeAwaitingBrief()).file;
@@ -56,6 +57,9 @@ test('the right word signs the brief in the copy, history logged', async () => {
   assert.ok(o.signed.includes('client-brief'));
   assert.ok(!o.awaiting.some((a) => a.artifact === 'client-brief'));
   assert.equal(ownerView(f).next, 'readback-pending');
+  // the signed brief is one the model door takes, changes and all
+  assert.equal(briefOf(o.orderId, path.dirname(f)).amendments,
+    o.amendments.length);
   const j = fs.readFileSync(path.join(`${f}.store`, 'store',
     `${o.client}.jsonl`), 'utf8');
   assert.match(j, /approved client-brief/);
