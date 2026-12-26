@@ -3,10 +3,11 @@
 import { marketingMarkOf } from "@payroll/engine/marketing";
 import type { MarketingArabicLine } from "./types";
 
-/** The line as a reader sees it: no direction marks, stretching or vowel
- * marks. Spacing and order are the engine's one check's own. */
+/** The line as a reader sees it: no unseen format characters (marks,
+ * joiners, isolates, soft hyphen), stretching or vowel marks. Spacing and
+ * order are the engine's one check's own. */
 const read = (ar: string) => ar.normalize("NFC")
-  .replace(/[\u200E\u200F\u061C\u0640\u064B-\u065F\u0670]/gu, "");
+  .replace(/[\p{Cf}\u0640\u064B-\u065F\u0670]/gu, "");
 
 /** True where every line ruled on came back as it was. With no line
  * named, the whole text is what the ruling was on. */
