@@ -78,3 +78,18 @@ test('work declared inside a talk is kept; a remake that carries the '
   assert.equal(await spent(made('Write the page.\nRefused: A page.\n'
     + 'Points: too long.')), 1);
 });
+
+test('two orders of one client with the same talk id and turn never share',
+  async () => {
+    fs.writeFileSync(say, '{"confirmed":true,"words":"I have it."}');
+    const at = (job) => () => withUsage({ job, step: 'turn',
+      role: 'logo-designer', service: 'logo-and-identity' }, () => asTalk(
+      () => claudeAsk({ model: 'claude-sonnet-5-6', system: 'You answer.',
+        task: `Do you have it?\n${HAVE_ASK}`, channel: 'floor-judge' }),
+      talk(2)));
+    for (const job of ['INT-turn-a', 'INT-turn-b']) {
+      writeCap(path.join(dir, 'jobs', 'internal', job), 100);
+      assert.equal(await spent(at(job)), 1, job);
+      assert.equal(await spent(at(job)), 0, job);
+    }
+  });

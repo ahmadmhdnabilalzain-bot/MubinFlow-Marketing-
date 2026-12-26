@@ -24,3 +24,19 @@ test('run 1 buys, runs 2 and 3 buy nothing; a talk asks anew', async () => {
   assert.deepEqual(counts, [1, 0, 0, 1, 1]);
   assert.equal(new Set(got.slice(0, 3)).size, 1);
 });
+
+test('each world of a probe has its own talks', async () => {
+  let bought = 0;
+  const seat = async () => {
+    bought += 1;
+    return { text: '{"confirmed":true,"words":"yes"}' };
+  };
+  const world = () => ({});
+  const worlds = [world(), world()];
+  const talk = { id: 'x/1', turns: [] };
+  for (const w of [...worlds, ...worlds]) {
+    await asRun(() => asTalk(() => underDoor(seat, 's', { world: w })(
+      { task: 'Do you have it?' }), talk));
+  }
+  assert.equal(bought, 2);
+});

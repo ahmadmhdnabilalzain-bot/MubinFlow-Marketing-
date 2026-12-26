@@ -38,9 +38,15 @@ const worldOf = (o) => worlds.get(o) ?? worlds.set(o, count += 1).get(o);
 /** `work`: the seat makes (its call declares work in the flow). `world`:
  * the object the probe's world is kept in, so that a talk's question is
  * kept by that world's turn; with none it goes to the seat every time. */
+/** A world has a job and a folder of its own, as an order does: the same
+ * talk id and turn in another world is another question. */
+const at = (world) => {
+  const job = world ? `INT-probe-${worldOf(world)}` : 'INT-probe';
+  return { job, dir: path.join(dir, job) };
+};
+
 export const underDoor = (seat, name, { work, world } = {}) => (...args) =>
-  withUsage({ dir, job: 'INT-probe', role: 'probe',
-    step: world ? `${name}-${worldOf(world)}` : name }, async () => {
+  withUsage({ ...at(world), step: name, role: 'probe' }, async () => {
   const made = work || askedIn(args).work;
   if (inTalk() && !made && !world) return seat(...args);
   doorIn();
