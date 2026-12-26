@@ -3,10 +3,14 @@
 // same work with no new make; after three wakes the manager has it. A no
 // is never lifted.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import './lib/ts-load.mjs';
 import { onNewWork, silent } from './lib/talk-ruling.mjs';
 import { askerCheck, checked } from './lib/talk-seat.mjs';
+import { unfinished } from './lib/talk-unfinished.mjs';
 import { LATER, settle } from './lib/talks.mjs';
 
 const T0 = Date.parse('2026-12-01T08:00:00Z');
@@ -106,4 +110,26 @@ test('a caller that keeps no work to ask about again files it unmet',
     const last = w.talks[0].turns.at(-1);
     assert.notEqual(last.by, 'creative-director',
       'what came of the ruling is filed after the silence');
+  });
+
+test('after unfinished() takes the wake, the real caller asks in that run',
+  async () => {
+    const w = world();
+    await w.run(0);
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'asker-')),
+      'order.json');
+    fs.writeFileSync(file, '{"jobNumber":"j1"}');
+    const sweep = (m) => unfinished({ talks: w.talks, order: 'j1',
+      matter: 'p1', channel: 'copy-review', file, at: at(m),
+      rule: async () => LATER, have: async () => LATER }).catch((e) => e);
+    const rows = () => JSON.parse(fs.readFileSync(file)).approvals ?? [];
+    assert.equal((await sweep(5)).name, 'TalkHeld', 'held until due');
+    assert.equal(rows().length, 1);
+    const before = w.asks;
+    assert.equal(await sweep(10), 'closed');
+    w.say = YES;
+    await w.run(10);
+    assert.equal(w.asks - before, 1);
+    assert.ok(w.talks[0].acted);
+    assert.equal(w.made, 1);
   });
