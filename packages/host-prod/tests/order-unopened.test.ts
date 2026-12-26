@@ -53,3 +53,31 @@ it("keeps a row for a paid order with no signed intake", async () => {
   expect((await rows())[0]!.closedAt).toBeDefined();
   await w.h.close();
 }, 120_000);
+
+it("keeps the same row when the flow refuses to open it", async () => {
+  const w = await world("website", (dir, tools) => ({ env: {
+    MARKETING_ORDERS_DIR: dir }, order: { files: filesIn(dir), tools,
+    flow: { main: async () => {
+      console.log("REFUSED order number taken");
+      process.exitCode = 1;
+    } }, makers: {} } }), { now: hand() });
+  expect((await w.s.callback(w.ev.body, w.ev.signature)).ok).toBe(true);
+  // the signed intake is there: only the flow stands in the way
+  const get = w.h.ports.store.get.bind(w.h.ports.store);
+  w.h.ports.store.get = (async (c: string, kind: string, key: string) =>
+    kind === "intake-chat"
+      ? { ok: true, version: 1, record: { order: w.order,
+        signedRef: "intake-ref" } }
+      : get(c, kind as never, key)) as never;
+  w.h.ports.files.read = async () => ({ ok: true,
+    bytes: Buffer.from("{}") });
+  await w.round();
+  const l = await w.h.ports.store.list(CLIENT, "alarm", () => true);
+  const rows = (l.ok ? l.records : []).map((x) => x.record)
+    .filter((a) => a.subject === `order-open ${w.order}`);
+  expect(rows).toHaveLength(1);
+  for (const word of ["PAID", "order number taken", "account manager"]) {
+    expect(rows[0]!.figures).toContain(word);
+  }
+  await w.h.close();
+}, 120_000);

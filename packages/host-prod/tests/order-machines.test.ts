@@ -300,6 +300,17 @@ describe("a signed paid event reaches each order machine", () => {
     expect(got).toEqual([OID]);
     await w.h.close();
   }, 60_000);
+  it("a paid search order this host cannot start is still told it "
+    + "was received", async () => {
+    const none = await paidOther("search-optimisation", { env: {} });
+    await none.round();
+    const { queuedMessages } = await import(
+      "@payroll/marketing-worker-service");
+    const said = await queuedMessages(pgRecords(none.h.db,
+      none.h.time.iso), CLIENT);
+    expect(said.map((m) => m.key)).toContain(`order/${OID}/received`);
+    await none.h.close();
+  }, 60_000);
   it("logo: the signed intake's answers reach the order's file",
     async () => {
       process.env["MARKETING_PAYMENTS"] = "1";

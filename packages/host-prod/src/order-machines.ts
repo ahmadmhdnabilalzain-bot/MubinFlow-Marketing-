@@ -244,6 +244,8 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       return { ok: true, ...(first ? { first } : {}),
         ...(said.length ? { message: said.join("; ") } : {}) };
     }
+    // paid is received, whatever this host can start
+    if (events.length > 0) await tellReceived(h, client, order);
     return { ok: true, message: `${service || order}: no order machine `
       + "is joined for it on this host" };
   };
