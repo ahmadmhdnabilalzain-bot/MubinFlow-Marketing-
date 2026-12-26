@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { approvalOrder, orderOf, WORD }
   from './fixtures/site-approval-order.mjs';
 import { openMakeHost, docOf } from './lib/make-host.mjs';
+import { file as filing } from './lib/visual-flow-filing.mjs';
 import { approveSiteDocs, askDocChange, siteDocsView }
   from './lib/site-client.mjs';
 
@@ -99,26 +100,30 @@ test('an empty note or a document not waiting is refused', async () => {
     { note: 'x', by, shown })).code, 'not-ready');
 });
 
-test('words written over an approved document are never shown as '
-  + 'approved', async () => {
-  const { file, order } = await approvalOrder();
-  const at = order.awaiting.find((a) => a.artifact === 'website-brief');
+test('under a new version the client reads what they signed, filed by '
+  + 'the flow', async () => {
+  const { file } = await approvalOrder();
   const r = await approveSiteDocs(file,
     { typed: WORD, by, shown: shownOf(siteDocsView(file)) });
   assert.equal(r.ok, true);
-  // a new version is filed at the same path, signed by our own seat
-  const doc = JSON.parse(fs.readFileSync(at.doc, 'utf8'));
-  doc.body.marker = 'NEW UNSEEN WORDS';
-  fs.writeFileSync(at.doc, JSON.stringify(doc));
-  const now = orderOf(file);
-  now.records = [...now.records.filter((x) => !(x.kind === 'sign-off'
-    && x.artifact === 'website-brief')), { artifact: 'website-brief',
-    kind: 'sign-off', verdict: 'approved', version: 2, files: [at.doc] }];
-  now.awaiting = [...now.awaiting, { ...at, version: 2 }];
-  now.signed = now.signed.filter((a) => a !== 'website-brief');
-  fs.writeFileSync(file, JSON.stringify(now));
+  const order = orderOf(file);
+  // the order's signed business read, which every make needs (4jz)
+  order.businessRead = { file: 'read.md', version: 1,
+    writtenBy: 'marketing-strategist', signedBy: 'account-manager' };
+  const w = await openMakeHost(file, order);
+  try {
+    const old = (await docOf(w, 'website-brief')).record;
+    const doc = { record: { envelope: { ...old.envelope, version: 2 },
+      body: { ...old.body, objective: 'NEW UNSEEN WORDS' } } };
+    const runs = [{ role: 'marketing-strategist', kind: 'make' },
+      { role: 'account-manager', kind: 'sign-off', status: 'signed-off' }];
+    await filing(w, file, order, 'website-brief', { doc, runs },
+      { row: { clientApproval: 'typed' } }, { agents: null,
+        write: (f, o) => fs.writeFileSync(f, JSON.stringify(o)) });
+  } finally { await w.close(); }
   const d = siteDocsView(file).docs.find((x) =>
     x.artifact === 'website-brief');
+  assert.equal(d.state, 'waiting');
   assert.match(d.text, /NEW UNSEEN WORDS/);
   assert.equal(d.approved.version, 1);
   assert.doesNotMatch(d.approved.text, /NEW UNSEEN WORDS/);

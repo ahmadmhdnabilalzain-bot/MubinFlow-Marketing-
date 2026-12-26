@@ -22,6 +22,8 @@ export type SiteDoc = {
   approved?: Content & { version: number };
   /** A newer version than the one shown is being finished. */
   newer?: true;
+  /** A new version is being checked and no signed copy is kept. */
+  checking?: true;
   artifact: "website-brief"
   | "arabic-brand-sheet" | "website-copy"; state: DocState;
   token?: string; text?: string;
@@ -62,7 +64,10 @@ function fileOf(client: string): string | null {
 export const heldDocs = (docs: SiteDoc[], shut: ReadonlySet<string>):
   SiteDoc[] => docs.flatMap((d): SiteDoc[] => {
   if (!shut.has(d.artifact)) return [d];
-  if (!d.approved) return [];
+  // no copy of what they signed: nothing is shown as approved
+  if (!d.approved) {
+    return [{ artifact: d.artifact, state: "preparing", checking: true }];
+  }
   const { version: _v, ...content } = d.approved;
   return [{ artifact: d.artifact, state: "approved", newer: true,
     ...content }];

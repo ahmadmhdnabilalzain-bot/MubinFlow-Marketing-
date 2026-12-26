@@ -63,7 +63,8 @@ export function SiteDocument({ doc, locale, action }: { doc: SiteDoc;
     <CardHeader title={title} level={2} />
     {doc.state !== "waiting" ? <p className="app-t-body">
       <DocWords id={`state-${doc.state}`} locale={locale} /></p> : null}
-    {doc.newer ? <Finishing newer /> : null}
+    {doc.newer ? <Finishing line="finishingNew" /> : null}
+    {doc.checking ? <Finishing line="checkingNew" /> : null}
     {doc.text ? <div lang="en" dir="ltr"
       className="app-t-small whitespace-pre-wrap">{doc.text}</div> : null}
     {doc.pages ? <Pages pages={doc.pages} locale={locale} /> : null}

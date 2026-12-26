@@ -53,13 +53,14 @@ describe("the ads preview", () => {
 });
 
 describe("a held document", () => {
-  it("keeps the approved version readable, drops one never seen", () => {
+  it("keeps the signed copy readable, shows no other words", () => {
     const docs = heldDocs([
       { artifact: "website-brief", state: "waiting", text: "new",
         approved: { version: 1, text: "old" } },
       { artifact: "website-copy", state: "waiting", text: "draft" }],
     new Set(["website-brief", "website-copy"]));
     expect(docs).toEqual([{ artifact: "website-brief",
-      state: "approved", newer: true, text: "old" }]);
+      state: "approved", newer: true, text: "old" },
+    { artifact: "website-copy", state: "preparing", checking: true }]);
   });
 });

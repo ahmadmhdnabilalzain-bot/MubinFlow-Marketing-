@@ -1,6 +1,7 @@
 // The client's sign-off of a made document (LEDGER 4lm): the typed
 // confirming word alone.
 import { waitFile } from './wait-file.mjs';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { conceptDocFaults } from './concept-set.mjs';
@@ -16,15 +17,16 @@ import {
   uae,
 } from './make-util.mjs';
 
-/** The words the client approved, kept in a file of their own that no
- * later version writes over, so they stay readable while one waits. */
+/** The exact words the client signed, in a file named by their print,
+ * written once: they stay readable while a later version waits. */
 function keepApproved(fileName, order, artifact, version, words) {
+  const print = createHash('sha256').update(words).digest('hex');
   const file = path.join(path.dirname(path.resolve(fileName)), 'approved',
-    `${artifact}-v${version}.json`);
+    `${artifact}-${print}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, words);
+  if (!fs.existsSync(file)) fs.writeFileSync(file, words, { flag: 'wx' });
   order.clientApproved = { ...order.clientApproved,
-    [artifact]: { version, file } };
+    [artifact]: { version, file, print } };
 }
 
 /** What the client's approval puts on the order: the record, the

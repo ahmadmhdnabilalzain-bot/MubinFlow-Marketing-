@@ -1,6 +1,7 @@
 // A document whose new version waits still hands the client the version
 // they approved.
 import assert from 'node:assert';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,7 +17,9 @@ test('the approved version is kept beside the waiting one', () => {
       doc: path.join(dir, 'two.json'),
       since: '2026-12-02T08:00:00Z' }],
     clientApproved: { 'website-brief': { version: 1,
-      file: path.join(dir, 'one.json') } } };
+      file: path.join(dir, 'one.json'), print: createHash('sha256')
+        .update(JSON.stringify({ body: { summary: 'The first words' } }))
+        .digest('hex') } } };
   fs.writeFileSync(file, JSON.stringify(order));
   for (const [doc, words] of [[path.join(dir, 'one.json'),
     'The first words'], [path.join(dir, 'two.json'),
@@ -30,4 +33,9 @@ test('the approved version is kept beside the waiting one', () => {
   assert.equal(d.state, 'waiting');
   assert.equal(d.approved.version, 1);
   assert.match(d.approved.text, /The first words/);
+  // a copy that is not what was signed is not shown
+  fs.writeFileSync(path.join(dir, 'one.json'),
+    JSON.stringify({ body: { summary: 'Other words' } }));
+  assert.equal(siteDocsView(file).docs.find((x) =>
+    x.artifact === 'website-brief').approved, undefined);
 });

@@ -76,9 +76,13 @@ function approvedDoc(file, order, artifact) {
   // been written over by a version they never saw
   const kept = order.clientApproved?.[artifact];
   if (!kept) return {};
-  const raw = fs.readFileSync(waitFile(file, order, kept.file), 'utf8');
-  return { approved: { version: kept.version, ...contentOf(artifact,
-    byLanguage(artifact, JSON.parse(raw).body)) } };
+  try {
+    const raw = fs.readFileSync(waitFile(file, order, kept.file), 'utf8');
+    const print = createHash('sha256').update(raw).digest('hex');
+    if (print !== kept.print) return {};
+    return { approved: { version: kept.version, ...contentOf(artifact,
+      byLanguage(artifact, JSON.parse(raw).body)) } };
+  } catch { return {}; }
 }
 
 function docState(file, order, step, artifact) {
