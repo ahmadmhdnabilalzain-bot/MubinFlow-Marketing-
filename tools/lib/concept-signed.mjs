@@ -164,9 +164,10 @@ function pageProblems(c, facts) {
 /** Why an approved concept breaks a signed fact that code can read. */
 export function signedProblems(body, order, suite, facts) {
   const f = facts ?? signedFactsOf(order);
-  return [...list(f.unread), ...list(body?.landingConcepts).filter((c) => c.status
-    === 'approved').flatMap((c) => [...labelProblems(c, f, suite),
-    ...switchProblems(c, f),
+  const approved = list(body?.landingConcepts)
+    .filter((c) => c.status === 'approved');
+  return [...list(f.unread), ...approved.flatMap((c) => [
+    ...labelProblems(c, f, suite), ...switchProblems(c, f),
     ...pageProblems(c, f)])];
 }
 
