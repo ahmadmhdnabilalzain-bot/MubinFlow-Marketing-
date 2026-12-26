@@ -267,7 +267,9 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
     const record = jobs ? `${jobs}/${key}` : '';
     // every record says whose it is and how to look: the sweep needs both
     const put = (next) => open.put({ home: home(), how: x.how,
-      ...(placeNow() && { placed: true }),
+      // an ask with a place, whoever passed it, is kept after filing: a
+      // death before the file, or a second run, finds it there
+      ...((placeNow() || x.placed) && { placed: true }),
       piece, ...(x.asked && { asked: x.asked }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
       matter: `paid:${key}`, row });

@@ -97,6 +97,7 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   const auth = { authorization: `Key ${c.key}` };
   const got = await paidCall({ jobs, key, kind: kindOf(s.noun),
     piece: c.piece ?? slot ?? c.work, limit: c.timeoutMs,
+    placed: Boolean(c.piece),
     // the whole request, words included: another's answer is never ours
     asked: jobKey(s.submitUrl, s.body),
     how: { by: "queue", kind: kindOf(s.noun), noun: s.noun ?? "film",
