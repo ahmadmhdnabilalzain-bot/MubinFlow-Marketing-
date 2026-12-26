@@ -3,6 +3,7 @@ import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { marketingFloorCompare } from
   '../../packages/contract/src/marketing-floor-verdict.ts';
@@ -31,7 +32,7 @@ async function run(ours, t = ends(),
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
       rival: { id: 'r' }, ours: still, theirs: still });
     // as each judging command does: the talk, then its own stop
-    stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer',
+    stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer', job: 'INT-logo-beat',
       say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);
@@ -46,6 +47,8 @@ const ended = () => {
 };
 
 export default async function probe() {
+  // every real caller names its job, where a held talk files its row
+  process.env.MF_JOBS_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-'));
   const open = await run([4]);
   ended();
   const good = await run([4, 9]);

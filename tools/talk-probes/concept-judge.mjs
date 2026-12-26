@@ -13,7 +13,7 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { reading, step } from './plant.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
@@ -36,12 +36,24 @@ function seats(verdicts, alike) {
   };
 }
 
+/** The signer's first reading of a text is a look, not a make; the same
+ * text read a second time is bought again and counts. */
+export function firstLooks(seat) {
+  const had = new Set();
+  return (a) => {
+    const review = a.system.startsWith('---\nname: managing-director')
+      && !had.has(a.task);
+    had.add(a.task);
+    return review ? reading(seat)(a) : seat(a);
+  };
+}
+
 async function run(name, verdicts, alike, keep = {}) {
   const w = await prepare(name);
   const one = versioned(good(w, await keptOf()));
   const talks = () => JSON.parse(fs.readFileSync(path.join(w.dir, 'docs',
     'website-concept-talks.json'), 'utf8'));
-  const ask = counted(seats(verdicts, alike));
+  const ask = firstLooks(counted(seats(verdicts, alike)));
   // set before the first run, which may stop part way
   keep.again = async () => ({ r: await make(w, {}, inOrder(maker(one)),
     ask) });
@@ -77,7 +89,8 @@ export default async function probe() {
   const never = await step(() => unchecked(async () => (await run(
     'talk-up', ['approved'], true, kept))), (x) => (x.r.code ? x.r.out : ''),
   () => unchecked(() => kept.again()));
-  if (!/^(unhad|stop)/.test(process.env.TALK_PLANT ?? '')) {
+  // a side that withholds its yes holds the talk before the ruled stop
+  if (!/^(unhad|stop|late|quiet|twice)/.test(process.env.TALK_PLANT ?? '')) {
     assert.match(never.r.out, /make-ruled-out/);
   }
   return { block: recordProblems({ version: 1, talks: stuck.talks }),

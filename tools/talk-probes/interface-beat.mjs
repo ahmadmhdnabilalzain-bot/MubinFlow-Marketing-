@@ -1,6 +1,8 @@
 // Runs the real filing step and its talk for the interface-beat channel.
 import 'tsx';
 import { counted } from './calls.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileBeat } from '../interface-beat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -34,6 +36,8 @@ const ended = () => {
 };
 
 export default async function probe() {
+  // every real caller names its job, where a held talk files its row
+  process.env.MF_JOBS_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-'));
   const kept = {};
   return { block: talkProblems([await run(1, false)]),
     confirmed: await run(1, true),

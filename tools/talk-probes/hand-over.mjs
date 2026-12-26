@@ -51,9 +51,9 @@ export default async function probe() {
   const confirmed = await run(() => true);
   // the never-content reader again, on a file the next run takes up
   const never = order();
-  const ask = counted(seats(() => false));
+  const stubborn = counted(seats(() => false));
   const over = async () => {
-    await runHandOvers(never, {}, { ask });
+    await runHandOvers(never, {}, { ask: stubborn });
     return read(never);
   };
   const last = await step(over,
