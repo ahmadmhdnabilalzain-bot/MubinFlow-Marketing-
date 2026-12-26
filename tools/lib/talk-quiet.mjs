@@ -1,18 +1,23 @@
 // A seat that says nothing, or whose call breaks, has not answered: that
-// is filed on the talk and the seat is asked again by the clock. A refusal
-// of ours (the spend gate, a wrong model) is no silence.
-import { LoopRefusal } from './gen-loop-config.mjs';
+// is filed on the talk and the seat is asked again by the clock. A mend
+// that does not come through is tried twice over all runs, then held until
+// a release. A refusal of ours (the spend gate, a wrong model) is loud.
 import { askUntil } from './talk-ask.mjs';
+import { sinceRelease } from './talk-manager.mjs';
 import { silentHeld } from './talk-ruling.mjs';
+import { readSaid, saidWords } from './strict-answer.mjs';
 import { LATER } from './talks.mjs';
 import { UsageRefusal } from './usage.mjs';
+
+/** True where the fault is our own: it is never taken for silence. */
+export const ours = (e) => e instanceof UsageRefusal || e?.ours === true;
 
 /** `ask()`, or no words where the call broke. */
 export const quiet = async (ask) => {
   try {
     return await ask();
   } catch (e) {
-    if (e instanceof LoopRefusal || e instanceof UsageRefusal) throw e;
+    if (ours(e)) throw e;
     return '';
   }
 };
@@ -29,3 +34,43 @@ export async function answerOrFile(t, who, ask, read, save) {
   await save?.();
   return LATER;
 }
+
+/** The reviewer's verdict { settled, words }, or undefined where the
+ * answer gives no true yes or no in words. */
+export function readable(reply) {
+  const got = readSaid(reply);
+  return got.kind === 'unreadable' ? undefined
+    : { settled: got.kind === 'passed', words: got.words };
+}
+
+/** The maker's words: its own text, or the "words" of a plain yes. */
+export const makerWords = (reply) => {
+  if (!/^\s*(\{|```)/.test(String(reply))) return saidWords(reply);
+  const got = readSaid(reply, { key: 'confirmed' });
+  return got.kind === 'passed' ? got.words : undefined;
+};
+
+const BROKE = "The maker's mend did not come through";
+
+/** `mend()` for `who`, or LATER. The second mend that fails, over all
+ * runs, holds the talk until a person releases it: nothing more is paid.
+ * `mine(e)`: false where `e` is no fault of the mend. */
+export async function mendOrHold(t, who, mend, save, mine = () => true) {
+  if (silentHeld(t)) return LATER;
+  try {
+    return await mend();
+  } catch (e) {
+    if (ours(e) || !mine(e)) throw e;
+    const again = sinceRelease(t).some((x) => x.by === who
+      && x.text.startsWith(BROKE));
+    t.turns.push({ by: who, kind: 'event', text: `${BROKE}: ${e.message}`,
+      at: new Date().toISOString(),
+      ...(again ? { refusal: true, stays: true } : {}) });
+    await save?.();
+    return LATER;
+  }
+}
+
+/** What `judge` last said on the talk: events are nobody's points. */
+export const lastPoints = (t, judge) => t.turns.findLast((x) => x.by === judge
+  && x.kind !== 'event')?.text ?? t.question;

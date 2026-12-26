@@ -9,10 +9,11 @@ import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
-import { heldRowOf, readable, ruling, seatsOf, TALK_FORM }
+import { heldRowOf, ruling, seatsOf, TALK_FORM }
   from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
-import { answerOrFile, quiet } from './talk-quiet.mjs';
+import { answerOrFile, lastPoints, makerWords, mendOrHold, quiet, readable }
+  from './talk-quiet.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -137,17 +138,20 @@ export async function madeTalk(ctx, faults, make, seats) {
     }
     return v;
   };
-  const again = async (points, t) => {
+  const again = async (_, t) => {
     if (silentHeld(t)) return LATER;
+    const points = lastPoints(t, reviewer);
     let what = ASK;
     if (!wordsOwed(t, maker, reviewer)) {
-      const got = await make.rebuy(points);
+      const got = await mendOrHold(t, maker, () => make.rebuy(points),
+        row.save, (e) => e.mend === true);
+      if (got === LATER) return LATER;
       if (got?.words) return got.words;
       what = got?.bought ? AGAIN : got ? SAME : SPENT;
     }
     return answerOrFile(t, maker, () => seats.say(maker, 'ack',
       `--- the judge holds ---\n${points}\n\n${what}`),
-    (x) => String(x ?? '').trim() || undefined, row.save);
+    makerWords, row.save);
   };
   const act = ruledRemake(ctx, make, seats, reviewer);
   const done = await settle(talks, {

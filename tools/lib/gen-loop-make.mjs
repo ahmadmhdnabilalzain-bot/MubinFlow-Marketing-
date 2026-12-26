@@ -4,6 +4,7 @@
 // named fault makes it again, two at most, and the judge who named it
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
+import { judgedOnClock } from "./first-judging.mjs";
 import { changed } from "./really-changed.mjs";
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
@@ -35,7 +36,8 @@ async function faultsOf(ctx, plan, made, steps) {
   const files = made.files ?? [];
   if (files.length === 0) {
     if (ctx.job.visual) {
-      throw new LoopRefusal("the review of a visual job carries no picture");
+      throw Object.assign(new LoopRefusal("the review of a visual job "
+        + "carries no picture"), { ours: true });
     }
     return null;
   }
@@ -114,9 +116,16 @@ export async function makeJudged(ctx, sheet, steps) {
  * make where one is left. { words, bought }; null where none is left. */
 const remake = (ctx, shelf, at, steps) => async (points) => {
   if (at.n >= MOST_MAKES) return null;
-  const mended = await steps.mend(at.plan, [{ what: points,
-    where: "the made thing", rule: "the make talk" }]);
-  const plan = await steps.fit(mended.text);
+  let mended;
+  let plan;
+  try {
+    mended = await steps.mend(at.plan, [{ what: points,
+      where: "the made thing", rule: "the make talk" }]);
+    plan = await steps.fit(mended.text);
+  } catch (e) {
+    // marked, so that it is told from a vendor that did not make
+    throw Object.assign(e, { mend: true });
+  }
   // the maker's own reasons; with none, it is asked in words (made-talk)
   const words = mended.rows.map((r) => r.reason).filter(Boolean)
     .join("; ");
@@ -132,7 +141,8 @@ const remake = (ctx, shelf, at, steps) => async (points) => {
 /** The first judging; true where the thing passes it. */
 async function passes(ctx, at, steps) {
   if (at.faults === undefined) {
-    at.faults = await faultsOf(ctx, at.plan, at.made, steps);
+    at.faults = await judgedOnClock(ctx, at,
+      () => faultsOf(ctx, at.plan, at.made, steps));
   }
   ctx.record.judged.push(at.faults ?? UNSEEN(ctx.job.kind));
   return !at.faults?.length;

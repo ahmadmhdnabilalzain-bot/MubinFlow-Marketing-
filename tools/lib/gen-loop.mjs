@@ -51,6 +51,10 @@ const FORM = {
 };
 const MAKER_STEPS = ["draft", "adjust", "ack"];
 
+/** Our own fault, never a seat's silence. */
+const wrongModel = (why) => Object.assign(new LoopRefusal(why),
+  { ours: true });
+
 async function ask(ctx, step, model, task, files = []) {
   // the segments ride in the message, not the system argument: the
   // command line's argument limit is already near the door's size
@@ -58,7 +62,7 @@ async function ask(ctx, step, model, task, files = []) {
   const system = step === "review" && ctx.media ? FORM[step] + FOLLOWED
     : FORM[step];
   const want = MAKER_STEPS.includes(step) ? isSonnet : isOpus;
-  if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
+  if (!want(model)) throw wrongModel(`${step} runs on ${model}`);
   // the job's actions reach the door whichever seam the site wired
   const a = await withActions({ actions: ctx.job.actions,
     kind: ctx.job.kind, model: ctx.job.model }, () => ctx.ports.model({
@@ -67,8 +71,9 @@ async function ask(ctx, step, model, task, files = []) {
     step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
     segments: ctx.pool.segments, job: ctx.job }));
-  if (!want(a.model ?? model)) throw new LoopRefusal(`${step} was `
-    + `served by ${a.model}`);
+  if (!want(a.model ?? model)) {
+    throw wrongModel(`${step} was served by ${a.model}`);
+  }
   // a render made from this text names this call as its plan (4tz)
   // (a review writes no prompt: the draft's call stays the plan)
   if (step === "draft" || step === "adjust") ctx.planId = a.callId;

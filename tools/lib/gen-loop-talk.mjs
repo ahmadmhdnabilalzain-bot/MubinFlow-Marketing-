@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
-import { answerOrFile, quiet } from './talk-quiet.mjs';
-import { RULE_ASK, HAVE_ASK, onRoster, settle,
+import { answerOrFile, lastPoints, mendOrHold, quiet, readable }
+  from './talk-quiet.mjs';
+import { RULE_ASK, HAVE_ASK, LATER, onRoster, settle,
   talkProblems, unsettled } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -50,11 +51,6 @@ const ownWords = (id) => fs.readFileSync(
 export const ruling = (id, body) => `--- you are ${id}, the manager above both `
   + `---\n${ownWords(id)}\n\n${body}`;
 
-/** The reviewer's verdict, or undefined where it cannot be read. */
-export const readable = (reply) => {
-  try { return verdict(reply); } catch { return undefined; }
-};
-
 /** The talk `id` after the shared helper has filed its one held row, or
  * taken it away: in the job's folder, else on the record. */
 export async function heldRowOf(ctx, id, seats) {
@@ -90,8 +86,9 @@ export async function reviewTalk(ctx, review, first, tools) {
       throw new LoopRefusal('the ruling was not applied');
     }
   }, { free: true }), async (t) => {
-    const ok = await askerCheck(t, (task) => say(reviewer, 'confirm',
-      ctx.models.review, task), { ruling: ruledText(t), draft: text },
+    const ok = await askerCheck(t, (task) => quiet(() => say(reviewer,
+      'confirm', ctx.models.review, task)),
+    { ruling: ruledText(t), draft: text },
     () => save?.(text));
     if (!ok && t.turns.at(-1).kind === 'again') text = ctx.record.beforeRuled;
     return ok;
@@ -120,9 +117,12 @@ export async function reviewTalk(ctx, review, first, tools) {
       : JSON.stringify(ctx.record.adjustments),
     read: (t) => answerOrFile(t, reviewer, () => say(reviewer, 'confirm',
       ctx.models.review, shown()), readable, () => save?.(text)),
-    again: async (what) => {
-      const row = await mend(what);
-      return `${row.outcome}: ${row.reason || what}`;
+    again: async (_, t) => {
+      const what = lastPoints(t, reviewer);
+      const row = await mendOrHold(t, maker, () => mend(what),
+        () => save?.(text));
+      return row === LATER ? LATER
+        : `${row.outcome}: ${row.reason || what}`;
     },
     rule,
     act: ruledDraft(),

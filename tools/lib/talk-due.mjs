@@ -34,6 +34,8 @@ function silence(t, rerun) {
   if (managerOwes(t)) return now.findLast(quiet);
   if (askerOwes(t)) return now.findLast(quiet);
   if (t.state === 'confirmed') return undefined;
+  // a hold only a release lifts: no clock and no rerun wakes it
+  if (now.some((x) => x.stays)) return undefined;
   const open = now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal);
   return rerun || open.every((x) => x.silent) ? open.at(-1) : undefined;
