@@ -8,6 +8,9 @@ import {
   marketingTalkHold, marketingTalkShut,
 } from "../../../src/marketing";
 import { fx, rig, uid } from "./kit";
+import { peopleRig, storePlanDocs } from "./people-kit";
+import { marketingSeatReleases }
+  from "../../../src/marketing/services/orchestrator-seat-release";
 import {
   activation, madeCampaign, postAction, release, workerHost,
 } from "./worker-kit";
@@ -154,5 +157,25 @@ describe("an order road's delivery", () => {
       marketingTalkHold(store, r.client, undefined, order);
     expect(await held("o1")).toContain("talk-m");
     expect(await held("o2")).toBeNull();
+  });
+});
+
+describe("a seat's release", () => {
+  it("waits on an open talk about the document", async () => {
+    const r = await peopleRig();
+    const store = r.host.ports.store;
+    await storePlanDocs(r, ["client-brief"]);
+    await talk(store, r.client, ref("client-brief"));
+    const step = { kind: "release", by: "account-manager",
+      artifact: "client-brief", version: 1 };
+    const run = () => marketingSeatReleases({ store }, { client: r.client,
+      today: "2026-12-06", level: 0, major: false } as never,
+    [step as never]);
+    expect(await run()).toEqual({ released: 0, refused: [] });
+    const g: any = await store.get(r.client, "consult", "talk-m");
+    await store.replace(r.client, "consult", { ...g.record,
+      state: "confirmed", answer: "Yes.", answeredAt: AT }, g.version);
+    const after = await run();
+    expect(after.released + after.refused.length).toBe(1);
   });
 });
