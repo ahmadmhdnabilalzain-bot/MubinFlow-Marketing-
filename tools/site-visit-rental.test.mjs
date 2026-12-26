@@ -19,8 +19,8 @@ const fresh = () => {
   return dir;
 };
 const rows = () => {
-  const file = path.join(process.env.MF_JOBS_ROOT, 'INT-site-visit',
-    'held.json');
+  const file = path.join(process.env.MF_JOBS_ROOT, 'internal',
+    'INT-site-visit', 'held.json');
   return fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
 };

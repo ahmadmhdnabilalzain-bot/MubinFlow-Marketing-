@@ -26,7 +26,9 @@ const run = (...args) => spawnSync(process.execPath, ['--import', 'tsx',
     ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', NO_PROXY: '127.0.0.1' } });
 
 for (const args of [['tools/door-ab.mjs', 'run', '--out', dir],
-  ['tools/social-briefing-run.mjs', '--only', 's01']]) {
+  ['tools/social-briefing-run.mjs', '--only', 's01'], ['tools/app-art.mjs'],
+  ['tools/card-art.mjs'], ['tools/effects-imagery.mjs'],
+  ['tools/template-art.mjs']]) {
   test(`${args[0]} does not start without --pay`, () => {
     const got = run(...args);
     assert.notEqual(got.status, 0);

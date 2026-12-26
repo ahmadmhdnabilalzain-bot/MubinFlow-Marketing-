@@ -3,7 +3,7 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 // editorial pictures from Nano Banana 3 through the metered gateway
 // (job INT-card-art, a runaway guard only, no budget). Files go to
 // packages/site-shaders/demo/art/NN.jpg. Needs ffmpeg.
-//   node --import tsx tools/card-art.mjs [--only n] [--redo]
+//   node --import tsx tools/card-art.mjs [--only n] [--redo] --pay
 import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -89,7 +89,12 @@ export async function main(argv) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main(process.argv.slice(2)).catch((e) => {
+  const argv = process.argv.slice(2);
+  // by hand, never by the program: nothing is bought without --pay
+  const run = argv.includes('--pay')
+    ? main(argv.filter((a) => a !== '--pay'))
+    : Promise.reject(new Error('this buys pictures, run by hand: add --pay'));
+  run.catch((e) => {
     console.error(e.message);
     process.exitCode = 1;
   });

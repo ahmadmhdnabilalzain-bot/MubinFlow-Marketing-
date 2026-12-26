@@ -7,7 +7,8 @@ import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { call, dropState, fetchFile, health, loadState, lock, outDir,
   saveState } from './lib/visit/client.mjs';
-import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
+import { end, graphql, laneName, pods, rent } from './lib/visit/rent.mjs';
+import { backIn, giveBack } from './lib/visit/rental.mjs';
 import { billed, charge, chargeEnd } from './lib/visit/money.mjs';
 import { settleGone } from './lib/visit/settle.mjs';
 import { keepCommand, store } from './lib/visit/keep-cli.mjs';
@@ -65,8 +66,9 @@ export async function start(lane, args, d = { rent, health, sleep,
     ...(args.card ? { cards: args.card.split(',') } : {}),
     may: (pod) => mayReplace(lane, pod, args),
     idleMs: args.idle && Number(args.idle) * 60_000 });
-  const state = { ...got, token };
-  if (old) await d.charge?.(old); // it was replaced
+  const state = { token, ...got };
+  // it was replaced
+  if (old && old.id !== got.id) await d.charge?.(old);
   saveState(lane, state);
   const end = d.clock() + 12 * 60_000;
   while (d.clock() < end) {
@@ -82,7 +84,7 @@ export async function start(lane, args, d = { rent, health, sleep,
 }
 
 async function end_(lane, state, d, why) {
-  await d.terminate(state.id);
+  await backIn(laneName(lane), () => d.terminate(state.id));
   await d.charge?.(state);
   dropState(lane);
   throw new Error(why);
@@ -121,7 +123,7 @@ export async function stop(lane, d = { pods, end, ask: call, billed },
           + `${only.join(', ')}. Fetch them, or stop --discard`);
       }
     }
-    await d.end(state.id);
+    await backIn(laneName(lane), () => d.end(state.id));
   }
   const line = charge(state, { billed: await d.billed?.(state.id) });
   dropState(lane);
@@ -152,7 +154,9 @@ export async function link(lane, state, d = { store, call }) {
 }
 
 export async function main(argv,
-  d = { settle, settleGone, start, keepCommand }) {
+  d = { settle, settleGone, start, keepCommand,
+    giveBack: () => giveBack(graphql) }) {
+  const sweep = () => d.giveBack?.().catch(() => {});
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;
   if (cmd === 'start') {
@@ -160,12 +164,18 @@ export async function main(argv,
     try {
       await d.settle(lane);
       await d.settleGone().catch(() => {});
+      await sweep();
       return await d.start(lane, args);
     } finally { free(); }
   }
-  if (cmd === 'stop') return stop(lane, undefined, args);
+  if (cmd === 'stop') {
+    const done = await stop(lane, undefined, args);
+    await sweep();
+    return done;
+  }
   if (cmd === 'keep' || cmd === 'kept') {
     await d.settleGone().catch(() => {});
+    await sweep();
     const r = await d.keepCommand(cmd, rest, lane, args);
     if (r.failed?.length) process.exitCode = 1;
     return r;

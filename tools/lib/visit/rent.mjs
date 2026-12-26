@@ -1,11 +1,12 @@
 // Renting and ending the one machine of a lane, through RunPod's API (the
 // network adds the key). Only machines of our own name are ever touched.
 import { execFileSync } from 'node:child_process';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gatedFetch, jobDir, readUsage, spentUsd, withUsage,
   writeCap } from '../usage.mjs';
+import { forget, listed, rentedAlready, ROOT,
+  write } from './rental.mjs';
 
 export const API = 'https://api.runpod.io/graphql';
 export const PREFIX = 'mf-site-visit-';
@@ -23,8 +24,6 @@ export const MIN_CORES = 12;
 const IMAGE = 'node:22-bookworm';
 const AGENT = path.join(path.dirname(fileURLToPath(import.meta.url)),
   'agent');
-const ROOT = () => process.env.MF_JOBS_ROOT
-  ?? path.join(os.homedir(), '.site-visit', 'jobs');
 
 /** The gate wants a cap on the job: the credit there is, on top of what
  * it already holds, so that old calls never stay in the way. */
@@ -170,10 +169,13 @@ export async function rent({ lane, token, idleMs, gql = graphql,
   now = Date.now(), cards = CARDS, cap = capAt, replace = false, may,
   wait }) {
   const name = laneName(lane);
-  const me = await pods(gql);
+  const me = await listed(name, () => pods(gql));
   cap(me.clientBalance);
+  const had = !replace && rentedAlready(name, me);
+  if (had) return had;
   await clear(name, me, { replace, gql, may });
   const usd = await price(gql);
+  write(name, { token, at: now, slot: lane, over: false });
   const why = [];
   for (const card of cards) {
     const hours = spare(me) / usd[card];
@@ -182,6 +184,7 @@ export async function rent({ lane, token, idleMs, gql = graphql,
       continue;
     }
     try {
+      write(name, { card });
       const p = await deploy(gql,
         deployInput({ card, name, token, idleMs, now }))
         .catch(async (e) => await lookAgain(name, gql, me.pods, e, wait)
@@ -194,6 +197,7 @@ export async function rent({ lane, token, idleMs, gql = graphql,
       why.push(`${card}: ${e.message}`);
     }
   }
+  forget(name);
   throw new Error(`no machine rented (a card needs ${MIN_HOURS} h of `
     + `credit):\n  ${why.join('\n  ')}`);
 }
