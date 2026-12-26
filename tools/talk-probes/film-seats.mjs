@@ -3,6 +3,9 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { scriptHolds, settleScript } from '../lib/social-film-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { step, makes, seesNew, walkingRuled, PASSED }
@@ -31,7 +34,8 @@ const reading = (ok) => ({ myBusiness: true, clearInThree: true,
 // recorded stand-ins of the seats: the buyer's reading, one line for a
 // ruling; `lost` fails the second reading, as a run that dies would
 const run = ({ content, lost }, got = { script: SCRIPT, base: '',
-  reading: reading(false) }) => {
+  reading: reading(false) }, file = path.join(
+  fs.mkdtempSync(path.join(os.tmpdir(), 'film-')), 'script.json')) => {
   let reads = 0;
   const ask = async (c) => {
     if (c.task.includes('you have this ruling')) {
@@ -64,9 +68,10 @@ const run = ({ content, lost }, got = { script: SCRIPT, base: '',
   // told the ruling
   const write = async (task) => JSON.stringify(walkingRuled()
     ? { ...SCRIPT, caption: `${SCRIPT.caption}${makes(task)}` } : SCRIPT);
+  // the board's own call: it names the script's file
   return { got, done: settleScript({ ask: counted(ask),
-    write: counted(write), brief: BRIEF, got }),
-  again: () => run({ content, lost }, got).done };
+    write: counted(write), brief: BRIEF, got, file }),
+  again: () => run({ content, lost }, got, file).done };
 };
 
 export default async function probe() {

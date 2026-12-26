@@ -49,6 +49,15 @@ const run = (write, o = {}) => mendRound({ sections: SECTIONS,
   role: 'copywriter', drafts: [{ id: 'c1', text: `Ours, ${BAD}.` }],
   ...folder(), ...o });
 const got = async (p) => (await p).get('c1').record;
+/** Why a draft is blocked, as the command says it: its talks, else the
+ * findings still open. */
+const why = (r) => talkProblems(r.talks).join('; ') || r.findings
+  .map((f) => `${f.file}:${f.line} "${f.words}" (${f.why})`).join('; ');
+
+/** Why a draft is blocked, as the command says it: its talks, else the
+ * findings still open. */
+const why = (r) => talkProblems(r.talks).join('; ') || r.findings
+  .map((f) => `${f.file}:${f.line} "${f.words}" (${f.why})`).join('; ');
 
 export default async function probe() {
   await assert.rejects(run(async () => {
@@ -65,9 +74,12 @@ export default async function probe() {
   };
   const never = await step(
     async () => (kept = await got(run(stays, at))),
-    (r) => r.status === 'blocked'
-      && `blocked: ${talkProblems(r.talks).join('; ')}` || '',
-    () => got(run(stays, { ...at, drafts: [{ id: 'c1',
+    (r) => (r.status === 'blocked' ? `blocked: ${why(r)}` : ''),
+    // run again: the writer now does what was said to it; under the walk
+    // only where it was told
+    () => got(run(walking() ? stays
+      : async (d) => d.replace(BAD, 'ready'), { ...at, drafts: [{
+      id: 'c1',
       text: `Ours, ${BAD}.`, talks: kept?.talks }] })));
   // the record gate on the same read, its talk filed unfinished
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));

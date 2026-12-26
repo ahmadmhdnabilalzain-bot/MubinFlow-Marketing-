@@ -14,6 +14,7 @@ import { changeRows } from './held-rows.mjs';
 import { askRead } from './unread-ask.mjs';
 import { openingRow, openingRowsOff } from './opening-row.mjs';
 import { latest, rework } from './talk-rework.mjs';
+import { woken } from './talk-due.mjs';
 import { atHome } from './talk-home.mjs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -40,11 +41,15 @@ const TAKE = 'The creative director wrote it again on the manager\'s '
 function seatCall({ ctx, deps, silence, id, told }) {
   return async (role, step, task) => {
     const s = await agentSeat(role);
+    let threw = false;
     const ask = async () => (await withUsage({ job: ctx.jobNumber,
       step: `opening-${step}`, role, service: 'website', root: deps.jobsRoot,
       spend: ctx.order.spend }, () => orderAsk(deps.ask ?? claudeAsk,
       ctx.file)({ channel: CHANNEL, model: s.model, system: s.system,
-      task, step: 'review' })).catch(() => ({}))).text ?? '';
+      task, step: 'review' })).catch(() => {
+      threw = told.threw = true;
+      return {};
+    })).text ?? '';
     if (step === 'rework' || step === 'confirm') {
       return askRead({ root: dirOf(ctx.file), order: ctx.jobNumber,
         matter: id, seat: role, ask, read: (got) => (got.trim() ? got
@@ -57,7 +62,7 @@ function seatCall({ ctx, deps, silence, id, told }) {
       const got = await ask();
       if (engine || got.trim()) return got;
     }
-    await silence(role);
+    await silence(role, threw);
     throw new Error(`talk: ${role} gave no words, asked twice`);
   };
 }
@@ -68,14 +73,28 @@ const untried = (told, act) => Object.assign(async (order, t) => {
   return told.row ? LATER : did;
 }, act);
 
-/** `role`'s silence on the talk `id`: the clock asks it again. */
-const silenceOn = (kept, id) => async (role) => {
+/** `role`'s silence on the talk `id`: the clock asks it again. A call that
+ * threw is marked, so that the same command asks it again at once. */
+const silenceOn = (kept, id) => async (role, threw) => {
   const t = kept.talks.find((x) => x.id === id);
   t.turns.push({ by: role, kind: 'event',
     text: `${role} gave no confirmation.`, at: new Date().toISOString(),
-    refusal: true, silent: true });
+    refusal: true, silent: true, ...(threw && { threw: true }) });
   await kept.save();
 };
+
+/** A talk a thrown call left, woken for the command run again. */
+async function wakeThrown(kept, id) {
+  const i = kept.talks.findIndex((t) => t.id === id);
+  const t = kept.talks[i];
+  if (!t || !unsettled(t)) return;
+  // only a silence nothing has woken yet: the clock's own wake stands
+  const mute = t.turns.findLastIndex((x) => x.silent);
+  if (!t.turns[mute]?.threw
+    || mute < t.turns.findLastIndex((x) => x.reasked)) return;
+  kept.talks[i] = woken(kept.talks[i], new Date().toISOString(), true);
+  await kept.save();
+}
 
 /** The note as it stands: the director's new one replaces the old. */
 const standing = (talk, note) => (latest(talk, note) === note ? note
@@ -105,6 +124,7 @@ export function closedNote(ctx, note) {
 export async function openingTalk(ctx, deps, note) {
   const kept = talksOf(ctx);
   const id = idOf(note);
+  await wakeThrown(kept, id);
   const told = {};
   const say = seatCall({ ctx, deps, id, told,
     silence: silenceOn(kept, id) });
@@ -126,6 +146,13 @@ export async function openingTalk(ctx, deps, note) {
   let talk;
   try { talk = cleared(await run()); }
   catch (e) {
+    // the engine files a ruling step's silence: the throw is noted on it
+    const mute = kept.talks.find((t) => t.id === id)?.turns
+      .findLast((x) => x.silent);
+    if (told.threw && mute) {
+      mute.threw = true;
+      await kept.save();
+    }
     // the unread helper's row is the one: the door's goes
     if (told.row) {
       changeRows(ctx.file, ctx.jobNumber, id, (r) => (r.clock ? r : null));

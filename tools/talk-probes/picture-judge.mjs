@@ -122,15 +122,33 @@ function wordsOnRow({ file }) {
     && r.why.includes(MARK))) seen.reached += 1;
 }
 
+/** The client's photo, sent by the upload road: on the signed intake. */
+function sendPhoto({ dir, file }) {
+  const photo = path.join(dir, 'shop.png');
+  fs.writeFileSync(photo, 'the shop');
+  const intake = path.join(dir, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
+    ref: photo, look: { own: true, sharp: true, privateData: false,
+      shows: 'the shop' } }] }));
+  fs.writeFileSync(file, JSON.stringify({ ...read(file),
+    intake: { kind: 'chat', file: intake } }));
+}
+
 export default async function probe() {
   const good = await run((n) => n > 1);
   const kept = setUp();
+  // the refused step's own way out is the client's photo: where the row is
+  // released or the clock comes, it is sent, and the director reads it
+  const freed = () => {
+    sendPhoto(kept);
+    return run(() => true, kept);
+  };
   const never = await step(() => run(() => false, kept), (o) => (o.signed
     .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
-    || 'not signed'), !walking() ? SAME : () => {
+    || 'not signed'), walking() ? () => {
     handPhoto(kept);
     return run(() => false, kept);
-  });
+  } : /^(late|quiet)/.test(process.env.TALK_PLANT ?? '') ? freed : SAME);
   wordsOnRow(kept);
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
