@@ -1,4 +1,5 @@
 // A ruled Arabic gate talk (lib/arabic-talk.mjs writerGate).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
