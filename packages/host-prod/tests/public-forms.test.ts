@@ -88,7 +88,7 @@ const site = (files: Record<string, string | Buffer>) => {
 };
 
 describe("every file and reply", () => {
-  it.each(["app.webmanifest", "site.map", ".htaccess", "contact.php",
+  it.each(["app.webmanifest", ".htaccess", "contact.php",
     "humans"])("reads %s", (name) => {
     expect(site({ "index.html": "<h1>Hi</h1>",
       [name]: '{"email":"sara@nakhla.example"}' }))
@@ -112,7 +112,8 @@ describe("every file and reply", () => {
       "a.png": Buffer.from("\0sara@nakhla.example") })())
       .toBe(true);
   });
-  const chats = { list: async () => ({ ok: true, records: [] }) };
+  const chats = { list: async () => ({ ok: true, records: [] }),
+    get: async () => ({ ok: false }) };
   it("a connector reply passes the door", async () => {
     let calls = 0;
     const gate = deliveryGate({ reply: async () => { calls += 1; } } as

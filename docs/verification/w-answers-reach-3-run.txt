@@ -39,3 +39,10 @@ tracked runtime files 20, refused 2
   lab/reach/adapters-markup/pages/markup/mf-runtime.js: not published: it holds a phone number the client did not call public
 files 103, with new contacts 0
 uuids refused before 4 now 0; 16-hex before 0 now 0
+
+Two checks (lead's ruling): known private anywhere, look-alikes only
+in read text. Real publishSite:
+tracked runtime files 20, refused 0
+private number inside a script -> not published: it holds a phone number the client did not call public
+look-alike inside a script -> published
+number on the page -> not published: it holds a phone number the client did not call public

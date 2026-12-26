@@ -18,7 +18,8 @@ export function publishSite(builds: string | undefined, job: string,
       + "is not published");
     return false;
   }
-  publicDoor(folderWords(from), allowed);
+  const found = folderWords(from);
+  publicDoor(found.read, allowed, found.code);
   publishBuild({ root: builds, name: job.toLowerCase() }, from);
   return true;
 }

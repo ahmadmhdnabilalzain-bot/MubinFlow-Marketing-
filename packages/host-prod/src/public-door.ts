@@ -4,20 +4,26 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  marketingContactRefusal, marketingPublicAnswers,
+  type MarketingAllowed, marketingContactRefusal, marketingPrivateAnswers,
+  marketingPublicAnswers,
 } from "@payroll/contract";
 import type { ProdHost } from "./build";
 
 // keys of a record that hold no words shown to anyone
 const NOT_WORDS = /^(id|at|ref|sha\w*|\w*Id|\w*At|\w*Sha256)$/;
 
-/** What the client called public. */
+/** What the client called public, and what they filed as private: the
+ * answers on the other lines and the sign-up e-mail and mobile. */
 export async function publicOf(store: ProdHost["ports"]["store"],
-  client: string): Promise<string[]> {
+  client: string): Promise<MarketingAllowed> {
   const got = await store.list(client, "intake-chat",
     (c) => "floor" in (c as object));
   if (!got.ok) throw new Error(`public answers not read: ${got.message}`);
-  return marketingPublicAnswers(got.records.map((r) => r.record));
+  const chats = got.records.map((r) => r.record);
+  const a = await store.get(client, "signup-account", client);
+  const own = a.ok ? [a.record.email, a.record.mobile ?? ""] : [];
+  return Object.assign(marketingPublicAnswers(chats),
+    { known: [...marketingPrivateAnswers(chats), ...own] });
 }
 
 /** Every string a record or a folder would put in front of people. */
@@ -37,18 +43,35 @@ function textOf(raw: Buffer): string {
   return raw.toString("utf8");
 }
 
-/** Every file's name, and the words of every file that is text whatever
- * its name: one with a zero byte is a picture, a font or an archive. */
-export function folderWords(dir: string): string[] {
-  const files = fs.readdirSync(dir, { withFileTypes: true, recursive: true })
-    .filter((f) => f.isFile());
-  return [...files.map((f) => f.name), ...files
-    .map((f) => textOf(fs.readFileSync(path.join(f.parentPath, f.name))))
-    .filter((t) => !t.includes("\0"))];
+const CODE_FILE = /\.(m?js|cjs|css|map)$/i;
+const MARKUP = /\.(html?|svg|xml)$/i;
+// script and style blocks; data a search engine shows stays read
+const BLOCKS = new RegExp("<(script(?![^>]*ld\\+json)|style)\\b[^>]*>"
+  + "[\\s\\S]*?</\\1>", "gi");
+
+/** A built folder as two lots: `read`, what a person reads (file names,
+ * page text and links, data files), and `code`, what only runs. A file
+ * with a zero byte is a picture, a font or an archive. */
+export function folderWords(dir: string):
+  { read: string[]; code: string[] } {
+  const read: string[] = [], code: string[] = [];
+  for (const f of fs.readdirSync(dir, { withFileTypes: true,
+    recursive: true })) {
+    if (!f.isFile()) continue;
+    read.push(f.name);
+    const text = textOf(fs.readFileSync(path.join(f.parentPath, f.name)));
+    if (text.includes("\0")) continue;
+    if (CODE_FILE.test(f.name)) { code.push(text); continue; }
+    if (!MARKUP.test(f.name)) { read.push(text); continue; }
+    read.push(text.replace(BLOCKS, " "));
+    code.push(text);
+  }
+  return { read, code };
 }
 
-/** Throws when the words may not go out. */
-export function publicDoor(words: string[], allowed: string[]): void {
-  const why = marketingContactRefusal(words, allowed);
+/** Throws when this may not go out. */
+export function publicDoor(words: string[], allowed: MarketingAllowed,
+  code: string[] = []): void {
+  const why = marketingContactRefusal(words, allowed, code);
   if (why) throw new Error(why);
 }
