@@ -3,8 +3,8 @@
 // row stays until the answer to its alarm has released it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
+import { heldList, writeList } from './held-list.mjs';
 
 /** The order's own folder and, where there is one, its job's. */
 export function heldDirs(orderFile, job) {
@@ -26,8 +26,8 @@ const lists = (orderFile, job) => [...new Set(heldDirs(orderFile, job)
     .map((n) => path.join(d, String(n))))
   .filter((f) => path.basename(f) === 'held.json'))];
 /** Another file may share the name and hold no rows. */
-const rowsIn = (file) => {
-  const v = read(file);
+const rowsIn = (file, job) => {
+  const v = heldList(file, job);
   return Array.isArray(v) ? v : [];
 };
 /** A row holds the order it names, whichever folder it lies in. */
@@ -36,7 +36,8 @@ const isOf = (job) => (r) => r.kind === 'held'
 
 export function openRows(orderFile, job) {
   return [...(read(orderFile)?.approvals ?? []),
-    ...lists(orderFile, job).flatMap(rowsIn)].filter(isOf(job));
+    ...lists(orderFile, job).flatMap((f) => rowsIn(f, job))]
+    .filter(isOf(job));
 }
 
 /** Each row of this order's `matter` becomes `to(row)`; null takes it away. */
@@ -54,9 +55,7 @@ export function changeRows(orderFile, job, matter, to) {
       { ...order, approvals: change(order.approvals) });
   }
   for (const file of lists(orderFile, job)) {
-    const rows = rowsIn(file);
-    if (changed(rows)) {
-      writeAtomic(file, `${JSON.stringify(change(rows), null, 1)}\n`);
-    }
+    const rows = rowsIn(file, job);
+    if (changed(rows)) writeList(file, change(rows));
   }
 }

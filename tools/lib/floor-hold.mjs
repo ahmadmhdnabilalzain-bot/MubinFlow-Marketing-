@@ -6,6 +6,7 @@
 // `talk-reopen.mjs`, which puts the ruling to the maker once more.
 import fs from 'node:fs';
 import path from 'node:path';
+import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
@@ -23,8 +24,7 @@ function tell(a, t) {
     return;
   }
   const file = path.join(root, a.job, 'people', 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
   const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
@@ -37,9 +37,8 @@ function tell(a, t) {
   // the order's clock asks a silent talk again (held-sweep.mjs)
   const quiet = silentHeld(t)
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
-  fs.writeFileSync(file, `${JSON.stringify([...rows, { ...row,
-    verdict: path.resolve(a.out), ...(quiet && { clock: true }) }],
-  null, 1)}\n`);
+  writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
+    ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
 
