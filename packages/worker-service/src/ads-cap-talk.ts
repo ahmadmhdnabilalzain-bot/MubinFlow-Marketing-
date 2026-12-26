@@ -7,7 +7,7 @@
 // no count ends it. A new budget is a new matter. Code writes no seat's
 // words.
 import { createHash } from "node:crypto";
-import { marketingEmptyWords } from "@payroll/contract";
+import { marketingSpoken } from "@payroll/contract";
 import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
@@ -74,7 +74,7 @@ async function seat(o: Run, ask: CapAsk) {
   o.kept.talk = marketingTalkUnheard(o.kept.talk, ask.role, o.r.at);
   await o.save();
   const got = await call(o.r.client, o.r.order, ask);
-  if (typeof got.yes !== "boolean" || marketingEmptyWords(got.words)) {
+  if (typeof got.yes !== "boolean" || !marketingSpoken(got.words)) {
     throw held(`${ask.role} gave no answer`);
   }
   delete asked[ask.role];

@@ -9,7 +9,7 @@ import {
   MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
   MARKETING_TALK_RULING_ASKS, marketingSeatsAbove, type MarketingConsult,
   type MarketingTalkChannel, type MarketingTalkTurn,
-  marketingEmptyWords,
+  marketingSpoken,
 } from "@payroll/contract";
 
 export type MarketingTalk = MarketingConsult;
@@ -164,7 +164,7 @@ export function marketingTalkConfirm(t: MarketingTalk, by: string,
   if (!marketingTalkWaits(t).includes(by as Agent)) {
     return no(`this talk does not wait for ${by}`);
   }
-  if (marketingEmptyWords(line)) return no("a confirmation says something");
+  if (!marketingSpoken(line)) return no("a confirmation says something");
   const next = add(t, by as Agent, "confirm", line, at);
   const done = t.ruler === undefined
     || marketingTalkWaits(next).length === 0;
