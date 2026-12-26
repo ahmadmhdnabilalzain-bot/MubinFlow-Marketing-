@@ -24,6 +24,7 @@ async function world() {
   const calls: string[] = [];
   const seats = { silent: true };
   const ports: SearchJobPorts = { rules,
+    seen: async (_o, work) => ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage" ? [{ id: "title-missing",
       level: "high", owner: "seo-specialist", count: 1,
       evidence: [{ url: "https://client.example/" }] }] : []),

@@ -15,7 +15,7 @@ const v = { id: "t1", client: "c1", channel: "floor-judge" as const,
 
 /** The manager cuts the figure, the maker asks, the manager "stands". */
 function seats(back?: () => unknown) {
-  let rulings = 0, asked = 0;
+  let rulings = 0, asked = 0, taken = 0;
   const questions: string[] = [], confirmedWhileOwed: string[] = [];
   const s: MarketingTalkSeats = {
     rule: async () => (rulings += 1) === 1
@@ -31,8 +31,13 @@ function seats(back?: () => unknown) {
       questions.push(q);
       return back();
     } } : {}),
+    // the maker taking the ruling on as work: it buys
+    take: async () => {
+      taken += 1;
+      return { takes: true, words: "I cut it." };
+    },
   };
-  return { s, questions, confirmedWhileOwed, rulings: () => rulings };
+  return { s, questions, confirmedWhileOwed, taken: () => taken };
 }
 
 /** Three noes send the matter up, where the seats take it on. */
@@ -44,7 +49,7 @@ async function judged(s: MarketingTalkSeats) {
   }
   const run = () => marketingTalkJudged(shelf, { ...v, mended: "v4" }, s);
   const out = await run().catch(() => undefined);
-  return { t: (out ?? shelf.get(v.id))!, run, shelf };
+  return { t: (out ?? await shelf.get(v.id))! };
 }
 
 describe("a ruling that does not stand", () => {
@@ -78,6 +83,8 @@ describe("a ruling that does not stand", () => {
       expect(marketingTalkTakeBackOwed(t)).toBe(true);
       expect(marketingTalkNeedsPerson(t)).toBe(true);
       expect(x.questions).toHaveLength(3);
+      // nothing is made or bought while the question is open
+      expect(x.taken()).toBe(0);
       for (const who of ["creative-director", "web-developer",
         t.ruler!]) {
         expect(marketingTalkConfirm(t, who, "yes", AT).ok).toBe(false);
