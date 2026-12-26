@@ -42,6 +42,27 @@ function whichPiece(t, talk, keep) {
   if (process.env.NODE_TEST_CONTEXT) throw new Error(`open talk: ${why}`);
 }
 
+/** A talk filed before pieces were recorded is never passed over. The call
+ * its id is about takes it up, as that piece; else one row asks which piece
+ * it is, and it stays held until that piece runs or the row is released.
+ * Gives the talk to take up, else undefined. */
+function adopted(t, talk, keep) {
+  if (talk.id.includes(`@${t.seat.about}#`)) {
+    const { unclear, ...rest } = talk;
+    const named = { ...rest, ...workMarks(t) };
+    keep(t, { ...named, unclear: false });
+    rowGoneIn(jobOf(t), talk.id);
+    return named;
+  }
+  if (talk.unclear) return undefined;
+  keep(t, { ...talk, unclear: true });
+  fileHeldIn(jobOf(t), heldRow({ order: t.seat.job, matter: talk.id,
+    seat: 'operations-manager', at: new Date().toISOString(),
+    why: `which piece is this talk about? ${talk.id} (${t.seat.step}) was `
+      + 'filed with no piece named' }));
+  return undefined;
+}
+
 /** Takes up what a run left open on this piece. `list`: the talks on file;
  * `going(talk)`: true where this process still runs it; `keep`, `run`:
  * the road's own. Gives back the reply that came with a confirmation. */
@@ -49,7 +70,9 @@ export async function takeUp(t, { list, going, keep, run }) {
   let r = null;
   const name = pieceName(t);
   const version = versionOf(t.o);
-  for (const x of list.filter((y) => unsettled(y) && y.piece === name)) {
+  for (const y of list.filter(unsettled)) {
+    const x = y.piece === undefined ? adopted(t, y, keep) : y;
+    if (x?.piece !== name) continue;
     const other = x.content !== version;
     if (going(x)) {
       if (other && !actionContext().pieceId) whichPiece(t, x, keep);
