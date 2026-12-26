@@ -40,7 +40,7 @@ export const dataOf = (v) => `<data>${JSON.stringify(v)}</data>`;
 /** A seat's confirmation: a real yes or no in words of its own, else a
  * throw, so it is an unanswered ask. */
 export function verdictOf(text) {
-  const got = readSaid(text, { also: null });
+  const got = readSaid(text);
   if (got.kind === 'unreadable') {
     throw new Error(`talk: the confirmation is not the JSON asked: ${
       got.why}`);

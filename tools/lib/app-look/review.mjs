@@ -60,8 +60,7 @@ export function lookSeats(ctx, pictures) {
  * that does not say so for every part is no verdict (unread-ask.mjs). */
 export async function directorReview(ctx, { step, what, ids, files, ask,
   describe }) {
-  const read = (answer) => readFaultsById(answer, ids,
-    { also: describe ? ['shows'] : [] });
+  const read = (answer) => readFaultsById(answer, ids);
   const spec = { step, role: DIRECTOR, judging: true, system: SYSTEM, files,
     check: (answer) => { readable(read(answer)); },
     task: `${what}\n\n${ask}\n\nThe owner's bar, in his words:\n${

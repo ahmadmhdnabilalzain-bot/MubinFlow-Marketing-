@@ -134,23 +134,28 @@ export function readFaults(read, card, facts, ids = []) {
 
 const drawn = (v) => (typeof v === 'string' ? v : undefined);
 
-/** A comparison, where given, must say its differences as a list. */
-const compared = (v) => (v?.differences === undefined ? []
-  : rowsOf(v.differences, 'differences'));
+/** A comparison asked for says its differences as a list. */
+const compared = (v) => rowsOf(v?.differences, 'differences');
 
-/** The reader's JSON, or null where it says nothing that can be taken: an
- * error, "faults" or "lines" that is no list, a row that is no words. */
-export function parseRead(text) {
+/** The reader's JSON, its faults and differences as words; null where it
+ * does not say all that was asked: the lines, the faults, the logo and
+ * each screen of `ids` compared. */
+export function parseRead(text, ids = []) {
   const got = readFaultLists(text, ['lines', 'faults'],
-    { also: ['logo', 'screens'], rows: { lines: drawn } });
+    { rows: { lines: drawn } });
   if (got.kind === 'unreadable') return null;
-  const { logo, screens = [] } = got.value;
+  const { value, lists } = got;
   try {
-    if (logo !== undefined) compared(logo);
-    const ids = rowsOf(screens, 'screens', (s) => (compared(s), s?.id));
-    if (new Set(ids).size < ids.length) return null;
+    const screens = rowsOf(value.screens ?? [], 'screens', (s) => (
+      s?.id === undefined ? undefined
+        : { ...s, differences: compared(s) }));
+    const seen = screens.map((s) => s.id);
+    if (new Set(seen).size < seen.length
+      || seen.some((id) => !ids.includes(id))
+      || ids.some((id) => !seen.includes(id))) return null;
+    return { ...value, faults: lists.faults,
+      logo: { ...value.logo, differences: compared(value.logo) }, screens };
   } catch { return null; }
-  return got.value;
 }
 
 /** The picture small enough to send (JPEG, 1920 wide); the PNG itself

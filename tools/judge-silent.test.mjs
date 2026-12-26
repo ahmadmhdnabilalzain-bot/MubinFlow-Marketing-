@@ -71,16 +71,20 @@ test('the document sheet: an unread check confirms nothing', async () => {
   }
 });
 
-test('the card reader: faults that are no list are no reading', () => {
+test('the card reader: what was asked must be said', () => {
   const lines = ['Headline'];
-  for (const bad of [{ lines }, { lines, faults: 'the hand is soft' },
-    { lines, faults: { a: 'x' } }, { lines, faults: [], error: 'x' },
-    { lines, faults: [true] }, { lines, faults: [], notes: ['x'] },
-    { lines, faults: [], logo: { differences: 'redrawn' } },
-    { lines, faults: [], screens: { id: 'a' } }]) {
-    assert.equal(parseRead(JSON.stringify(bad)), null, JSON.stringify(bad));
+  const logo = { differences: [] };
+  const good = { lines, faults: [], logo,
+    screens: [{ id: 'a', differences: [] }] };
+  for (const bad of [{ lines, logo }, { ...good, faults: 'soft hand' },
+    { ...good, faults: { a: 'x' } }, { ...good, error: 'x' },
+    { ...good, faults: [true] }, { ...good, logo: undefined },
+    { ...good, logo: { differences: 'redrawn' } },
+    { ...good, screens: [] }, { ...good, screens: { id: 'a' } }]) {
+    assert.equal(parseRead(JSON.stringify(bad), ['a']), null,
+      JSON.stringify(bad));
   }
-  assert.ok(parseRead(JSON.stringify({ lines, faults: [] })));
+  assert.ok(parseRead(JSON.stringify({ ...good, notes: ['x'] }), ['a']));
 });
 
 test('the helper counts over runs and holds with no verdict', async () => {

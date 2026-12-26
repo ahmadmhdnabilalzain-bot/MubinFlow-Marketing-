@@ -6,7 +6,8 @@
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
 import { talkProblems } from './talks.mjs';
-import { readFaultLists, saidWords } from './strict-answer.mjs';
+import { readFaultLists, saidWords, wholeOf }
+  from './strict-answer.mjs';
 import { ASKINGS } from './talk-ask.mjs';
 import { Unreadable } from './unread-ask.mjs';
 
@@ -23,12 +24,10 @@ const RULING = 'Rule on this talk: the writer and the second reader of a '
 
 const fact = (v) => (v && typeof v === 'object' && !Array.isArray(v)
   ? v : saidWords(v));
-const line = (v) => (Number.isInteger(v) && v > 0 ? v : undefined);
 
 /** The second reader's answer, both lists said (strict-answer.mjs). */
 export const readSheetCheck = (said) => readFaultLists(said,
-  ['lost', 'wrong'], { also: ['leftOut', 'facts'],
-    rows: { lost: fact, wrong: line } });
+  ['lost', 'wrong'], { rows: { lost: fact, wrong: wholeOf } });
 
 /** The reader's answer as taken, asked again where it cannot be read; a
  * sheet nobody read is never filed. */
