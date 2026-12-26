@@ -6,7 +6,7 @@
 import { waitingAt } from './waiting-work.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { isOutcome } from './talk-outcome.mjs';
+import { isOutcome, later, sameWork } from './talk-outcome.mjs';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
   from './talk-ruling.mjs';
 import { dataOf, FORM, FULL, ruledCase } from './talk-say.mjs';
@@ -128,8 +128,12 @@ export const checked = (act, check) => Object.assign(async (order, t) => {
   // only new work is put to the one who asked
   if (did === LATER || did?.nothing
     || (isOutcome(did) && did.outcome !== 'acted')) return did;
-  return await check(t, did?.words) ? did
-    : { nothing: true, made: madeOf(did) };
+  const had = t.turns.length;
+  if (await check(t, did?.words)) return did;
+  // the asker's no is a counted try; its silence is none
+  const silent = t.turns.slice(had).some((x) => x.silent);
+  return { ...(silent ? later('no word on the new work') : sameWork('')),
+    made: madeOf(did) };
 }, { counted: act?.counted, free: act?.free, check });
 
 /** `who`'s own verdict on `material`, from its own call. */

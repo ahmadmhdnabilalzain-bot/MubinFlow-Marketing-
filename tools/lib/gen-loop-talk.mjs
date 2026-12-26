@@ -10,7 +10,7 @@ import { LoopRefusal } from './gen-loop-config.mjs';
 import { RULE_ASK, HAVE_ASK, onRoster, settle,
   talkProblems, unsettled } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { usageContext, withUsage } from './usage.mjs';
@@ -82,7 +82,8 @@ export async function reviewTalk(ctx, review, first, tools) {
   const ruledDraft = () => checked(onNewWork(() => text, async (order) => {
     ctx.record.beforeRuled = text;
     if ((await mend(order)).outcome === 'refused') {
-      throw new LoopRefusal('the ruling was not applied');
+      // the maker's own "I cannot": an answer, so a try
+      throw new Refused('the ruling was not applied');
     }
   }, { free: true }), async (t) => {
     const ok = await askerCheck(t, (task) => say(reviewer, 'confirm',

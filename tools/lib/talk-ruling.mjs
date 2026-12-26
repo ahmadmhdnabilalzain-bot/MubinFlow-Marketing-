@@ -13,6 +13,9 @@ import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
+import { paidSent, watch } from './usage-watch.mjs';
+import { BY_OUTCOME, holding, noted, unmet }
+  from './talk-by-outcome.mjs';
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
 import { acted, isOutcome, later, sameWork }
@@ -64,11 +67,6 @@ const haveRead = (reply) => {
   const h = haveOf(reply);
   return h.unread || !h.words ? undefined : h;
 };
-
-/** A turn that holds the talk until `reopen`. */
-const holding = (now, at, who, text, more) => ({ ok: true, held: true,
-  talk: { ...now, turns: [...now.turns, { by: who, kind: 'event', text,
-    at: at(), refusal: true, ...more }] } });
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
 const answered = (now, spec, shown, file, read = ruleOf, asked) => askUntil(
@@ -171,6 +169,9 @@ const orderOf = (t) => [ruledText(t),
 /** A maker's readable no: an answer, so a try. */
 export class Refused extends Error {}
 
+/** A counted try whose reason is also said aloud to the caller. */
+const loud = (why) => ({ ...sameWork(why), loud: true });
+
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
  * words, or LATER where it has not acted. Nothing new (a refusal, or a
@@ -178,22 +179,21 @@ export class Refused extends Error {}
 export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   async (order, t) => {
   const was = laid(await work());
+  const sent = [];
   let words;
   try {
-    words = await make(order, t);
+    words = await watch(sent, () => make(order, t));
   } catch (e) {
-    // a throw or an unreadable make is a try on every road, said to have
-    // brought nothing back
-    return { nothing: true, why: e instanceof Refused ? e.message
-      : `${LOST}${e.message}` };
+    // the maker's own "I cannot" is an answer; a paid make sent is a try,
+    // broken or not; anything else is asked again on the clock
+    if (e instanceof Refused) return loud(e.message);
+    if (paidSent(e, sent)) return loud(`${LOST}${e.message}`);
+    return { ...later(`${LOST}${e.message}`), failed: true };
   }
   if (words === LATER) return later('the maker has not acted yet');
   if (laid(await work()) === was) return sameWork('');
   return acted({ event: APPLIED, words });
   }, { counted: true, free });
-
-const noted = (t, text, at) => ({ ...t,
-  turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
 
 /** True where free work was refused twice and the manager has not yet
  * been asked about it. */
@@ -204,12 +204,6 @@ function askManager(t) {
   return at !== undefined
     && !now.slice(at).some((x) => x.kind === 'ruling');
 }
-
-/** Files that nothing came of one try, and why where the try failed; the
- * ruling stays not acted on. */
-const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
-  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
-  ...(why ? { stop: why } : {}) });
 
 /** The manager is asked about work still refused: its answer is the
  * ruling as it now is, which both sides then confirm. */
@@ -262,40 +256,6 @@ async function recheck(r, t, spec, at, file, act) {
   return unmet(now, undefined, at(), spent(now));
 }
 
-/** Held at once on what the act said; the asker is told why. */
-const heldOn = (t, now, at, why, more) => holding(
-  // a try is on file, so the row can say why it came to nothing
-  now === t ? noted(t, TRIED, at()) : now, at, t.to,
-  `${NOTHING_NEW} ${why} ${t.asker} is told.`, more);
-
-/** What each outcome does (talk-outcome.mjs). `t` is the talk before this
- * try, `now` the talk with the try filed. */
-const BY_OUTCOME = {
-  acted: ({ r, now, at, said }) => {
-    if (!said.words && !said.event) {
-      throw new Error(`talk ${now.id}: acted with no new piece named`);
-    }
-    return r.marketingTalkActed(now,
-      { words: said.words, event: said.event }, at());
-  },
-  // nothing came yet: the try is not counted, and waits for its time
-  later: async ({ t, now, said, file }) => {
-    if (now !== t || said.at) {
-      await file(said.at ? { ...t, notBefore: said.at } : t);
-    }
-    return LATER;
-  },
-  // the same work back is an answer: one of the two tries, then asked once
-  // more, and nothing is thrown at the caller
-  'same-work': ({ t, now, at, said }) => ({ ...unmet(now === t
-    ? noted(t, TRIED, at()) : now, said.why, at(), true), stop: undefined }),
-  'cannot-say': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
-  'nobody-to-act': ({ t, now, at, said }) => heldOn(t, now, at,
-    `Nobody can act on it: ${said.who} is missing.`,
-    { row: 'account-manager' }),
-  'none-left': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
-};
-
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is
  * filed. A maker that returns nothing is asked once more, then it stops;
@@ -327,14 +287,15 @@ export async function carryOut(r, t, spec, at, file) {
       if (now !== t) await file(t);
       return LATER;
     }
-    if (isOutcome(said)) {
+    if (isOutcome(said) && !said.made) {
       return BY_OUTCOME[said.outcome]({ r, t, now, at, said, file });
     }
-    if (said?.outcome !== undefined) {
+    if (said?.outcome !== undefined && !said.made) {
       throw new Error(`talk ${spec.id}: ${t.to} answered the unknown `
         + `outcome "${said.outcome}"`);
     }
-    if (said?.nothing) {
+    // `made`: the work is there, and the one who asked has not taken it
+    if (said?.nothing || said?.made) {
       // the asker said nothing: the made work waits for the clock
       if (said.made && muteKept(now, t.turns.length, said.made, at())) {
         return { ok: true, held: true, talk: now };

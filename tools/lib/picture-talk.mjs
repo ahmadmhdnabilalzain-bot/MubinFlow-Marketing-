@@ -13,7 +13,7 @@ import { composeStep, fileComposed, isComposed }
   from './picture-composed.mjs';
 import { readRecord } from '../media-review.mjs';
 import { cannotLift } from './may-lift.mjs';
-import { failedTries, onNewWork } from './talk-ruling.mjs';
+import { failedTries, onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
   talkFor, talksUnder } from './talk-seats.mjs';
@@ -63,7 +63,7 @@ const ruledAway = ({ file, step, made, flow }, say, save) => checked(
       + 'step is composed without it. Say in full what you now do.');
     const refused = await fileComposed({ file, step,
       fileRemade: await filing(file, step, flow) }, [order]);
-    if (refused) throw new Error(refused.message);
+    if (refused) throw new Refused(refused.message);
     return told;
   }, { free: true }), (t, said) => askerCheck(t, (task) => say(SIGNER, task),
     { work: composedNote(file, step), said }, save));

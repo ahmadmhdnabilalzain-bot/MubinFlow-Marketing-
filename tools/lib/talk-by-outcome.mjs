@@ -1,0 +1,62 @@
+// What each declared outcome of an act does to a ruled talk
+// (talk-outcome.mjs): the turns it files, and what holds.
+import { dueAfter } from './talk-due.mjs';
+import { NOTHING_NEW, TRIED } from './talk-held.mjs';
+import { LATER } from './talks.mjs';
+
+/** A turn that holds the talk until `reopen`. */
+export const holding = (now, at, who, text, more) => ({ ok: true, held: true,
+  talk: { ...now, turns: [...now.turns, { by: who, kind: 'event', text,
+    at: at(), refusal: true, ...more }] } });
+
+export const noted = (t, text, at) => ({ ...t,
+  turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
+
+/** Files that nothing came of one try, and why where the try failed; the
+ * ruling stays not acted on. */
+export const unmet = (t, why, at, stays) => ({ ok: true, held: stays,
+  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
+  ...(why ? { stop: why } : {}) });
+
+/** Held at once on what the act said; the asker is told why. */
+const heldOn = (t, now, at, why, more) => holding(
+  // a try is on file, so the row can say why it came to nothing
+  now === t ? noted(t, TRIED, at()) : now, at, t.to,
+  `${NOTHING_NEW} ${why} ${t.asker} is told.`, more);
+
+/** What each outcome does (talk-outcome.mjs). `t` is the talk before this
+ * try, `now` the talk with the try filed. */
+export const BY_OUTCOME = {
+  acted: ({ r, now, at, said }) => {
+    if (!said.words && !said.event) {
+      throw new Error(`talk ${now.id}: acted with no new piece named`);
+    }
+    return r.marketingTalkActed(now,
+      { words: said.words, event: said.event }, at());
+  },
+  // nothing came yet: the try is not counted, and waits for its time
+  later: async ({ t, now, at, said, file }) => {
+    // a failure comes back at the clock's times, without end
+    const broke = said.failed && { n: (t.broke?.n ?? 0) + 1,
+      since: t.broke?.since ?? at(), why: said.why };
+    const due = broke ? new Date(Date.parse(broke.since)
+      + dueAfter(broke.n - 1) * 60_000).toISOString() : said.at;
+    if (now !== t || due) {
+      await file({ ...t, ...(broke ? { broke } : {}),
+        ...(due ? { notBefore: due } : {}) });
+    }
+    return LATER;
+  },
+  // the same work back is an answer: one of the two tries, then asked once
+  // more, and nothing is thrown at the caller
+  'same-work': ({ t, now, at, said }) => {
+    const got = unmet(now === t ? noted(t, TRIED, at()) : now, said.why,
+      at(), true);
+    return said.loud ? got : { ...got, stop: undefined };
+  },
+  'cannot-say': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
+  'nobody-to-act': ({ t, now, at, said }) => heldOn(t, now, at,
+    `Nobody can act on it: ${said.who} is missing.`,
+    { row: 'account-manager' }),
+  'none-left': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
+};

@@ -8,25 +8,29 @@ import { acted, cannotSay, later, nobodyToAct, noneLeft, sameWork }
 import { unfinished } from './lib/talk-unfinished.mjs';
 import { settle } from './lib/talks.mjs';
 import { onNewWork } from './lib/talk-ruling.mjs';
+import { noteLine } from './lib/usage-watch.mjs';
 import { askerCheck, checked } from './lib/talk-seat.mjs';
 
 const at = () => '2026-12-01T08:00:00.000Z';
 
+/** A talk ruled against, with `act` as its maker's. */
+const specFor = (act) => ({ id: 'job-1/made', channel: 'make-judge',
+  opener: 'quality-reviewer', answerer: 'generation-specialist',
+  about: 'the handle is bent', answer: 'It is straight.',
+  material: () => 'the sheet',
+  read: async () => ({ settled: false, words: 'Still bent.' }),
+  again: async () => 'It is straight.',
+  rule: async () => '{"stands":false,"words":"Draw it straight."}',
+  have: async () => '{"confirmed":true,"words":"I have it."}',
+  act });
+
 /** One talk ruled against, whose maker's act answers `said`. */
 async function run(said, talks = [], now = at) {
   const seen = { acts: 0 };
-  const spec = { id: 'job-1/made', channel: 'make-judge',
-    opener: 'quality-reviewer', answerer: 'generation-specialist',
-    about: 'the handle is bent', answer: 'It is straight.',
-    material: () => 'the sheet',
-    read: async () => ({ settled: false, words: 'Still bent.' }),
-    again: async () => 'It is straight.',
-    rule: async () => '{"stands":false,"words":"Draw it straight."}',
-    have: async () => '{"confirmed":true,"words":"I have it."}',
-    act: Object.assign(async () => {
-      seen.acts += 1;
-      return said;
-    }, { counted: true }) };
+  const spec = specFor(Object.assign(async () => {
+    seen.acts += 1;
+    return said;
+  }, { counted: true }));
   const talk = await settle(talks, spec, now);
   const order = { approvals: [] };
   await unfinished({ talks, order: 'INT-1', matter: 'job-1', on: order,
@@ -148,3 +152,41 @@ test('the one who asked is silent on the new work: asked without end, and '
   assert.ok(asked.some((m) => m >= 30 * 60), `asked at ${asked}`);
   assert.ok(talks[0].acted, 'the work is read');
 });
+
+for (const [name, paid, asked] of [
+  // the clock's times; the last asking answers
+  ['an unpaid make that throws is no try, asked on the clock', false,
+    [0, 10, 60, 360, 720]],
+  ['a paid make sent and broken is a try, two and no more', true, [0, 10]],
+]) {
+  test(name, async () => {
+    const start = Date.parse(at());
+    const talks = [];
+    const times = [];
+    let down = true;
+    let made = 0;
+    let rows = 0;
+    const act = onNewWork(() => made, async () => {
+      times.push(minute);
+      if (paid) noteLine({ callId: `c${times.length}`, provider: 'fal' });
+      if (down) throw new Error('the maker is away');
+      made += 1;
+    });
+    let minute = 0;
+    for (minute = 0; minute <= 800; minute += 10) {
+      down = minute < 720;
+      const now = () => new Date(start + minute * 60_000).toISOString();
+      await settle(talks, { ...specFor(act) }, now).catch((e) => {
+        if (!/nothing came back/.test(e.message)) throw e;
+      });
+      const order = { approvals: [] };
+      await unfinished({ talks: structuredClone(talks), order: 'INT-1',
+        matter: 'job-1', on: order, of: () => true, at: now })
+        .catch((e) => { if (e.name !== 'TalkHeld') throw e; });
+      rows = Math.max(rows, order.approvals.length);
+    }
+    assert.deepEqual(times, asked);
+    assert.equal(rows, 1);
+    assert.equal(Boolean(talks[0].acted), !paid);
+  });
+}
