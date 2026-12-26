@@ -12,6 +12,10 @@ export const atPlace = (place, fn) => {
   return at.run({ name: outer ? `${outer}/${place}` : place, asked: 0 }, fn);
 };
 
+/** As `atPlace`, for a piece that has one name whichever road asks for it:
+ * the place it is already in is not put in front. */
+export const atPiece = (place, fn) => at.run({ name: place, asked: 0 }, fn);
+
 export const placeNow = () => at.getStore()?.name;
 
 /** The name of this ask within the place: the second ask of one make is
