@@ -15,7 +15,8 @@ import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   from './talk-manager.mjs';
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
-import { isOutcome } from './talk-outcome.mjs';
+import { acted, isOutcome, later, sameWork }
+  from './talk-outcome.mjs';
 
 export { ASKINGS, askUntil };
 export { against, AGREED, disowned, stopped, UNREAD }
@@ -186,9 +187,9 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
     return { nothing: true, why: e instanceof Refused ? e.message
       : `${LOST}${e.message}` };
   }
-  if (words === LATER) return LATER;
-  if (laid(await work()) === was) return { nothing: true };
-  return { event: APPLIED, words };
+  if (words === LATER) return later('the maker has not acted yet');
+  if (laid(await work()) === was) return sameWork('');
+  return acted({ event: APPLIED, words });
   }, { counted: true, free });
 
 const noted = (t, text, at) => ({ ...t,
@@ -278,8 +279,10 @@ const BY_OUTCOME = {
       { words: said.words, event: said.event }, at());
   },
   // nothing came yet: the try is not counted, and waits for its time
-  later: async ({ t, said, file }) => {
-    await file(said.at ? { ...t, notBefore: said.at } : t);
+  later: async ({ t, now, said, file }) => {
+    if (now !== t || said.at) {
+      await file(said.at ? { ...t, notBefore: said.at } : t);
+    }
     return LATER;
   },
   // the same work back is an answer: one of the two tries, then asked once

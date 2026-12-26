@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { sameWork } from './talk-outcome.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
@@ -216,7 +217,9 @@ export function actOn(run, t) {
   });
   const made = Object.assign(async (order, now) => {
     const got = await act(order, now);
-    return done ? got : { nothing: true, why: got?.why };
+    // new work whose maker has not confirmed it counts as the same
+    return done || got.outcome !== 'acted' ? got
+      : sameWork('');
   }, { counted: true });
   // one who consulted reads the changed piece; a no leaves it unmet
   return step(run, t, { act: t.channel !== 'approval-consult' ? made
