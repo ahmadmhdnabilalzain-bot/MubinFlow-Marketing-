@@ -11,8 +11,6 @@
 // `o.gate(text)` is the owner-terms gate (FIX-ROLE): its faults send
 // the answer back once, whatever the hold says. Each reply files a loop
 // record through `o.onRecord`, and rides on the end as `loop`.
-import fs from "node:fs";
-import { keptAsk } from "./bar-keep.mjs";
 import { replyBook, replyTalk } from "./chat-talk.mjs";
 import { LoopRefusal, loopConfig, reviewHeld } from
   "./gen-loop-config.mjs";
@@ -199,25 +197,21 @@ export function chatAsk(ask, o = {}) {
     const cost = { usd: 0 };
     const book = replyBook(ctx, base);
     stillHeld(book);
-    // while a talk holds the reply back, what was bought for it is kept
-    const bought = keptAsk(book.kept, ask);
-    const seen = keptAsk(book.kept, o.ask
-      ?? (async (q) => (await import("./claude-ask.mjs")).claudeAsk(q)));
     // a request that names its channel is not also named as own work
     const own = (work) => (a.channel ? {} : { work });
-    let r = await bought({ ...own("draft"), ...a, model: cfg.models.draft,
+    let r = await ask({ ...own("draft"), ...a, model: cfg.models.draft,
       task: base });
     let paid = r.costUsd ?? 0;
     let adj = gate(r.text).map((f) => ({ what: f, where: "answer",
       rule: "owner-terms gate" }));
     let reviewed = false;
     if (!reviewHeld(cfg) && adj.length === 0) {
-      adj = (await review({ ...o, ask: seen }, pool, cfg.models, ctx, r.text,
+      adj = (await review(o, pool, cfg.models, ctx, r.text,
         cost)).adjustments;
       reviewed = adj.length > 0;
     }
     const mend = async (list) => {
-      r = await bought({ ...own("adjust"),
+      r = await ask({ ...own("adjust"),
         ...a, model: cfg.models.draft, task: `${base}\n\n`
         + `--- your answer ---\n${r.text}\n\n--- adjustments ---\n`
         + `${JSON.stringify(list)}\nAnswer again, in the same form.` });
@@ -231,10 +225,6 @@ export function chatAsk(ask, o = {}) {
       } });
     if (reviewed) await replyTalk({ ...talk(), points: adj });
     else await owedTalk(talk());
-    // the reply is settled: the same question later is a new one
-    const forget = () => book.kept && fs.rmSync(book.kept,
-      { recursive: true, force: true });
-    forget();
     if (gate(r.text).length) throw new Error("the owner-terms gate "
       + "refused the answer again");
     o.onRecord?.({ version: 1, kind: "chat-ask", service:
