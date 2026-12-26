@@ -8,6 +8,7 @@ import { HARD_KINDS, TASTE_KINDS } from './may-lift.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { objectOf, rowsOf, saidWords } from './strict-answer.mjs';
 import { LATER } from './talks.mjs';
+import { ASKS } from './lift-words.mjs';
 
 const KINDS = [...TASTE_KINDS, ...HARD_KINDS];
 /** In order of preference; the first that is none of the taken. */
@@ -78,9 +79,6 @@ function judged(review, own, second) {
   }
   return '';
 }
-
-/** The first asking and three by the clock. */
-export const ASKS = 4;
 
 /** One answer of one seat, kept on the talk; asked again only on the
  * clock. -> the rows, or undefined while none is in. */

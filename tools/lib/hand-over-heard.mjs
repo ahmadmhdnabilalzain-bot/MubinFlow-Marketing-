@@ -5,7 +5,8 @@
 // the talk is over.
 import fs from 'node:fs';
 import { rowOn, rowsOff } from './held-file.mjs';
-import { keptRefused, whyRefused } from './lift-gate.mjs';
+import { keptRefused, refusedWhy, silentDays }
+  from './lift-gate.mjs';
 import { afterTalk } from './held-join.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { filed } from './talk-rework.mjs';
@@ -83,16 +84,17 @@ const whyOf = (t) => `hand-over: ${t.to} has not met the ruling on talk `
  * each one over. True where the rows changed. `now`: the hand-overs the
  * order still has; a refusal of any other version keeps no row. */
 export function followRows(order, job, now) {
+  const has = (t) => now?.has(t.id) ?? true;
   const before = JSON.stringify(order.approvals ?? []);
   const mine = (order.talks ?? [])
     .filter((t) => t.id.startsWith('hand-over/'));
   const stays = (t) => held(t)
-    || (now.has(t.id) && (unlifted(t) || keptRefused(t)));
+    || (has(t) && (unlifted(t) || keptRefused(t)));
   // a ruling filed before lifting was asked holds, and its row says so
   for (const t of mine.filter((x) => stays(x) && !held(x)
     && !unlifted(x))) {
     rowOn(order, { order: job, matter: t.id, seat: t.to,
-      why: whyRefused(t.id) });
+      why: refusedWhy(t) });
   }
   for (const t of mine.filter((x) => held(x) || (stays(x) && unlifted(x)))) {
     const own = () => order.approvals?.find((r) => r.matter === t.id
@@ -103,6 +105,9 @@ export function followRows(order, job, now) {
       noteTalk(t, { on: order, order: job }, t.id);
     }
     const row = own();
+    // silent seats of a "stands": raised for each day, like any hold
+    const days = unlifted(t) ? silentDays(t) : 0;
+    if (row && days > (row.handUp ?? 0)) row.handUp = days;
     // the talk's own words for it: they die with the talk
     if (spoken && row && !row.reasons) {
       Object.assign(row, { why: whyOf(t), owner: 'door' });

@@ -40,7 +40,7 @@ test('a late yes buys no review and no take', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review.md'), '--job', 'J1', '--step', 'pictures', '--media',
+    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece', 'item-1', '--media',
     at('a.png', 'take one')];
   const run = async () => {
     await main(argv, { ask });
@@ -58,8 +58,8 @@ test('a late yes buys no review and no take', async () => {
   await run();
   assert.deepEqual([state.reviews, state.asks], [bought, 0]);
   // the clock comes back to it
-  releaseFile(at('J1-pictures.talks.json'), '', 'clock',
-    'J1/pictures/media-review', [], true);
+  const [{ id }] = JSON.parse(fs.readFileSync(at('J1-pictures.talks.json')));
+  releaseFile(at('J1-pictures.talks.json'), '', 'clock', id, [], true);
   await run();
   assert.equal(state.reviews, bought, 'a review was bought again');
   assert.ok(state.asks, 'the yes was not asked for');

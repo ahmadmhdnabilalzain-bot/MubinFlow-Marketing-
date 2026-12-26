@@ -11,6 +11,9 @@
  "the lift to picture-talk.mjs."
  ],
  "lifts": {
+  "tools/lib/hand-over-heard.mjs": ["nothing",
+    "a refused hand-over keeps its row"
+  ],
   "tools/lib/hand-over.mjs": ["two-marks",
     "a reader's objection to a handed document"
   ],
@@ -19,10 +22,6 @@
   ],
   "tools/lib/picture-talk.mjs": ["two-marks",
     "the director's return of a picture"
-  ],
-  "tools/lib/people-door.mjs": ["two-marks",
-    "the judge's no of taste on a take; never a",
-    "real person, age or consent"
   ],
   "tools/lib/people-talk.mjs": ["two-marks",
     "both marks of a people take"

@@ -171,7 +171,7 @@ test('a person who does not look real is hard, whoever rules', async () => {
     'Stands: taste.', 'filed as said');
   assert.equal(got.t.stands, false, 'not closed as standing');
   const rows = JSON.parse(fs.readFileSync(
-    path.join(got.dir, 'people', 'held.json'), 'utf8'));
+    path.join(got.dir, 'held.json'), 'utf8'));
   assert.equal(rows.length, 1);
   assert.match(rows[0].why, /a manager cannot lift this/);
   assert.match(rows[0].why, /release one more take, or another person/);

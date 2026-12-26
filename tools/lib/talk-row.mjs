@@ -11,7 +11,8 @@ import { NO_JOB, jobName } from './job-name.mjs';
 import { homeOf } from './talk-home.mjs';
 import { afterTalk, joinRows } from './held-join.mjs';
 import { held } from './talk-ruling.mjs';
-import { waits } from './talk-state.mjs';
+import { unlifted, waits } from './talk-state.mjs';
+import { refusedWhy } from './lift-words.mjs';
 import { talkProblems } from './talks.mjs';
 import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
@@ -141,7 +142,8 @@ export function talkRow(talk, { nextRun = false } = {}) {
   const mine = ours(talk, matter);
   const [had, ...more] = rowsHad(at, mine);
   // a run that brings no reason keeps the one the row has
-  const reason = home.reason ?? had?.reason;
+  const reason = unlifted(talk) ? refusedWhy(talk)
+    : home.reason ?? had?.reason;
   // what the step hands over with the hold: its release data and piece
   const given = { ...home.data, ...(home.piece && { piece: home.piece }) };
   // exactly one row a talk, naming who owes the answer now, and why

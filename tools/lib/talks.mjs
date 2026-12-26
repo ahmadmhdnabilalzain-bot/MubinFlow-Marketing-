@@ -72,7 +72,7 @@ export { unsettled };
 
 const heldBy = (t) => {
   if (unlifted(t)) {
-    return 'ruled "stands" and nothing lifts: the piece stays refused';
+    return 'ruled "stands", not lifted';
   }
   if (!waits(t)) {
     const why = silentHeld(t) ? ` (${t.turns.findLast((x) => x.refusal)
