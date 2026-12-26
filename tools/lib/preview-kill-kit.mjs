@@ -71,7 +71,7 @@ async function killedAt(kind, story, nth, whole) {
 /** The kill test of each of `stories` of one kind of preview. */
 export function killTests(kind, stories) {
   for (const story of stories) {
-    test(`${kind}, ${story}: nothing bought twice, held is told`, async () => {
+    test(`${kind}, ${story}: nothing bought twice, held is told`, async (t) => {
       const whole = await clean(kind, story);
       assert.ok((whole.calls.image ?? 0) <= 2, JSON.stringify(whole));
       assert.equal(whole.outcome, story === 'pass' ? 'passed' : 'held',
@@ -79,11 +79,14 @@ export function killTests(kind, stories) {
       assert.equal(rows(whole.dir).length, story === 'pass' ? 0 : 1,
         JSON.stringify([whole, rows(whole.dir)]));
       let nth = 1;
+      let points = 0;
       for (let more = true; more; nth += 6) {
         const some = await Promise.all([0, 1, 2, 3, 4, 5].map((n) =>
           killedAt(kind, story, nth + n, whole)));
         more = some.every(Boolean);
+        points += some.filter(Boolean).length;
       }
+      t.diagnostic(`${kind}, ${story}: ${points} kill points`);
       assert.ok(nth > 6, 'no write was reached');
     });
   }
