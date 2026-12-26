@@ -76,7 +76,3 @@ it("keeps the working limits and the calls of one text", {
     expect(await most(true)).toEqual({ total: 38, editor: 6, second: 5,
       writer: 5, ruler: 11, receipts: 18, rewrites: 5 });
 });
-    // a writer that repeats itself is asked once more: the real most
-    expect(await most(true)).toEqual({ total: 38, editor: 6, second: 5,
-      writer: 5, ruler: 9, receipts: 18, rewrites: 5 });
-});
