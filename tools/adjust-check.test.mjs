@@ -68,10 +68,13 @@ test('a ruler that never says whether it stands is asked twice', async (t) => {
   }
   let rulings = 0;
   const marks = [];
-  const ask = async (a) => (marks.push([a.step, inTalk()]), { text: a.step === 'adjust-rule
-        const ask = async (a) => (marks.push([a.step, inTalk()]), { text: a.step === 'adjust-rule'
+  const reply = (step) => (step === 'adjust-rule'
     ? (rulings += 1, JSON.stringify({ words: 'Add the price.' }))
-    : JSON.stringify({ pass: false, words: 'No price on the page.' }) });
+    : JSON.stringify({ pass: false, words: 'No price on the page.' }));
+  const ask = async ({ step }) => {
+    marks.push([step, inTalk()]);
+    return { text: reply(step) };
+  };
   const w = { client: C, job, env: { now: () => now }, store,
     m: { MARKETING_BUILD_MAKER: i.maker,
       MARKETING_BUILD_REVIEWER: i.reviewer,
