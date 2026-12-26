@@ -26217,6 +26217,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-checkout.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** True where saving `now` over `was` must close an open ",
+    "payment page:"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/ads-needs-host.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/ads-doors.ts",
    "rules": 9,
    "kinds": "all",

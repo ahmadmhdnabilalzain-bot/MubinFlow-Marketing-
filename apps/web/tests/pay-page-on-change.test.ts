@@ -1,9 +1,10 @@
-// A change the client makes in the chat closes the open payment page
-// first, over the real chat and the real sign-up flow. An act the chat
-// does not take leaves the page; a page that will not close stops it.
+// The open payment page closes when what it was made for changes or an
+// answer in hand goes missing, and only then: over the real chat and the
+// real sign-up flow. A page that will not close stops the change.
+import { marketingChatKey } from "@payroll/contract";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { signedUp } from "../../../packages/signup/tests/kit";
+import { PERIOD, signedUp } from "../../../packages/signup/tests/kit";
 import { giveList } from "../../../packages/signup/tests/list-kit";
 
 const s = vi.hoisted(() => ({ kit: undefined as unknown,
@@ -43,6 +44,7 @@ const WHY = "another date, like https://example.com/";
 async function paying() {
   s.stuck = false;
   delete (globalThis as { __signup?: unknown }).__signup;
+  delete (globalThis as { __mubinChat?: unknown }).__mubinChat;
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   s.kit = { ports: host.ports, capabilities: host.capabilities };
   const { world } = await import("../src/server/signup-world");
@@ -61,11 +63,77 @@ async function paying() {
     return (await w.book.order(client, order.id))!.session!;
   };
   const open = async () => (await w.book.order(client, order.id))!.session;
-  return { act, page, open };
+  const read = async () => (await w.book.order(client, order.id))!;
+  /** The chat left open with the client's yes still on record. */
+  const chatOpen = async () => {
+    const key = marketingChatKey(client, "website");
+    const had = await host.ports.store.get(client, "intake-chat", key);
+    if (!had.ok) throw new Error(had.message);
+    const put = await host.ports.store.replace(client, "intake-chat",
+      { ...had.record, status: "open", turns: [{ from: "client",
+        text: "our site is https://example.com/",
+        at: "2026-12-07T09:00:00.000Z" }] }, had.version);
+    if (!put.ok) throw new Error(put.message);
+  };
+  /** The provider's signed word that this page was paid. */
+  const paid = async (session: string) => {
+    const o = await read();
+    const c = w.callPending({ id: `evt-${session}`, kind: "paid", session,
+      client, period: order.id, amount: o.grossFils - o.creditFils,
+      currency: "AED" });
+    return w.callback(c.body, c.signature);
+  };
+  const tier = () => w.flow.choose(client, "lean", PERIOD, "website");
+  return { act, page, open, read, chatOpen, paid, tier };
+}
+
+/** An agent whose turn changes nothing on the record. */
+async function quiet() {
+  const { setChatPeople } = await import("../src/server/chat");
+  setChatPeople({ agent: async () => ({ say: "You are welcome." }) as never,
+    reviewer: async () => ({ enough: true, gaps: [] }) });
 }
 
 describe("a chat change while a payment page is open", () => {
-  it("closes the page when the act is taken", async () => {
+  const SAYS = [{ kind: "reply", text: "thanks" },
+    { kind: "upload", text: "thanks", files: [{ name: "note.txt",
+      bytes: new TextEncoder().encode("see you") }] }];
+  it.each(SAYS)("keeps the page: a $kind changes nothing", async (a) => {
+    const t = await paying();
+    const session = await t.page();
+    await t.chatOpen();
+    await quiet();
+    expect(await t.act(a)).toMatchObject({ ok: true });
+    expect(await t.open()).toBe(session);
+    await t.paid(session);
+    const o = await t.read();
+    expect([o.state, o.held]).toEqual(["paid", undefined]);
+  });
+  it("closes the page when a chat line loses an answer", async () => {
+    const t = await paying();
+    await t.page();
+    await t.chatOpen();
+    // the stand-in writes the list anew: the client's yes is not on it
+    expect(await t.act(SAYS[0]!)).toMatchObject({ ok: true });
+    expect(await t.open()).toBeUndefined();
+  });
+  it("keeps the change out while that page will not close", async () => {
+    const t = await paying();
+    const session = await t.page();
+    await t.chatOpen();
+    s.stuck = true;
+    expect(await t.act(SAYS[0]!))
+      .toMatchObject({ ok: false, code: "payment-page-open" });
+    expect([await t.open(), (await t.read()).state])
+      .toEqual([session, "awaiting-payment"]);
+  });
+  it("closes the page when what it was made for changes", async () => {
+    const t = await paying();
+    await t.page();
+    expect(await t.tier()).toMatchObject({ ok: true });
+    expect(await t.open()).toBeUndefined();
+  });
+  it("closes the page when an answer in hand goes missing", async () => {
     const t = await paying();
     await t.page();
     expect(await t.act({ kind: "reopen", text: WHY }))
