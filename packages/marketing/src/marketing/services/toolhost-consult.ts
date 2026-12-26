@@ -210,8 +210,9 @@ async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
   const r = c.record;
   // a receiver confirms a hand-over from whichever task of its own
   const handed = r.channel === "hand-over" && r.asker === run.agent;
-  // tasks running side by side may each be handed the same version
-  if (handed && r.state === "confirmed") {
+  // tasks running side by side may each be handed the same version;
+  // a new version filed after a ruling still waits for the yes
+  if (handed && r.state === "confirmed" && !marketingTalkFiled(r)) {
     return marketingOk({ talk: r.id, state: r.state, asker: r.asker });
   }
   const m = rule(r);
