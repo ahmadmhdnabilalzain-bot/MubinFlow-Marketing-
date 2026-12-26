@@ -4,12 +4,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { planted, rows } from './lib/talk-rows.mjs';
-import { yesFault } from './lib/talk-unhad-verdict.mjs';
+import { walkFault } from './lib/talk-walk-verdict.mjs';
 
-/** A row whose talk is not held is well ended where the next run goes on
- * by itself and leaves no row: end state and row, both. */
-const verdict = (run, mode) => yesFault(run.again === '' && !run.left?.length
-  ? { ...run, misnamed: [] } : run, mode);
+test('a kind that goes on for ever, with no end, is red', async () => {
+  const was = process.env.TALK_CLOCK;
+  process.env.TALK_CLOCK = '1';
+  try {
+    const run = await planted('forever', 'quiet1');
+    assert.deepEqual([run.again, run.open], ['', ['forever']], run.error);
+    assert.match(walkFault(run, 'quiet1'), /names no held talk/);
+  } finally {
+    if (was === undefined) delete process.env.TALK_CLOCK;
+    else process.env.TALK_CLOCK = was;
+  }
+});
 
 test('a release, or the clock alone, moves every held talk', async () => {
   const was = process.env.TALK_CLOCK;
@@ -21,7 +29,7 @@ test('a release, or the clock alone, moves every held talk', async () => {
     await Promise.all([1, 2, 3].map(async () => {
       while (queue.length) {
         const [id, mode] = queue.shift();
-        const why = verdict(await planted(id, mode), mode);
+        const why = walkFault(await planted(id, mode), mode);
         if (why) faults.push(`${id} ${mode}: ${why.slice(0, 80)}`);
       }
     }));

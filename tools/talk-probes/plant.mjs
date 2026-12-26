@@ -169,7 +169,7 @@ async function once(fn, read) {
  * from what the second run did. */
 async function later(fn, read) {
   const [n, m] = [seen.remade, seen.made.length];
-  await worded(fn, read);
+  seen.third = await worded(fn, read);
   seen.after = seen.remade - n;
   seen.remade = n;
   seen.made.length = m;
