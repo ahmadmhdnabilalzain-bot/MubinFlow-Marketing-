@@ -1,2 +1,2 @@
-Order writer (writeOrderFile), run of 2026-12-26 on 437cca4798.
+Order writer (writeOrderFile), run of 2026-12-26 on 568967bbba.
 200 rounds of two processes, random pause up to 120 ms: 200 of 200 kept both rows and the approval, ended row gone; 0 wrong
