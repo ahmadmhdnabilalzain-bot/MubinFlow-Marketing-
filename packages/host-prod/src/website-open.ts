@@ -5,6 +5,7 @@
 // signed (kept as a file by `handOver`), never by hand. A verified
 // payment calls it before its payment is put on the file. A paid order
 // with no signed intake is named, not faked.
+import { marketingHeldAlarm } from "@payroll/marketing/marketing";
 import fs from "node:fs";
 import path from "node:path";
 import { marketingChatKey } from "@payroll/contract";
@@ -20,8 +21,8 @@ import { underOrderFile } from "./order-file-lock";
 import { recordUploads } from "./site-assets";
 
 export type Opened = { ok: true; file: string; opened: boolean }
-  | { ok: false; code: "no-intake" | "refused" | "no-tools";
-    message: string };
+  | { ok: false; code: "no-intake" | "refused" | "no-tools"
+    | "other-order"; message: string };
 
 type Flow = { main(argv: string[]): Promise<void> };
 type Chat = { signedRef?: string };
@@ -112,6 +113,34 @@ async function readyForDocs(h: ProdHost, d: OrderDeps, client: string,
   await recordUploads(h, client, job, path.dirname(file));
 }
 
+export const OTHER_ORDER = "another order's file stands";
+
+/** True where the client's one order file stands and is not this
+ * order's: a file that names no order is not this one's either. */
+export function otherOrderStands(dir: string, client: string,
+  order: string): boolean {
+  const file = path.resolve(dir, client, "order.json");
+  if (!fs.existsSync(file)) return false;
+  const on = JSON.parse(fs.readFileSync(file, "utf8")) as
+    { orderId?: string };
+  return on.orderId !== order;
+}
+
+/** The account manager's one row for a paid order that is not started. */
+export async function tellOtherOrder(h: ProdHost, client: string,
+  order: string): Promise<void> {
+  const jobs = await h.ports.store.list(client, "job",
+    (j) => j.order === order);
+  const job = jobs.ok ? jobs.records[0]?.record.number : undefined;
+  const named = job === undefined ? `order ${order}`
+    : `order ${order} (${job})`;
+  if (!await marketingHeldAlarm(h.ports.store, client,
+    `order-file ${order}`, named, `${named} is PAID and not started: `
+    + `${OTHER_ORDER}`, h.time.iso(), "run")) {
+    throw new Error(`no row could be raised for ${named}`);
+  }
+}
+
 /** Opens the order file of a paid website order, once; a file that
  * stands is left as it is. Then records the verified payment and puts
  * every recorded payment on the file: the payment is kept before the
@@ -126,6 +155,9 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
   // below, takes the lock for itself
   const alone = <T>(fn: () => Promise<T>) =>
     underOrderFile(h.db, p.client, fn);
+  if (otherOrderStands(dir, p.client, p.order)) {
+    return { ok: false, code: "other-order", message: OTHER_ORDER };
+  }
   if (fs.existsSync(file)) {
     await alone(() => readyForDocs(h, d, p.client, file));
     await recordVerifiedPayment(h.db, p);

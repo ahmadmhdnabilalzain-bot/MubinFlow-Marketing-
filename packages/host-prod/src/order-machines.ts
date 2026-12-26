@@ -22,7 +22,9 @@ import { afterReadBack } from "./read-back-order";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
-import { openWebsiteOrder } from "./website-open";
+import {
+  OTHER_ORDER, openWebsiteOrder, otherOrderStands, tellOtherOrder,
+} from "./website-open";
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
@@ -42,6 +44,9 @@ export interface OrderMachine {
   owns(client: string, order: string, service: string):
   boolean | Promise<boolean>;
   paid(p: Paid): Promise<Started>;
+  /** Why a paid order cannot be started here, told to our team by the
+   * call: then the client is told of no next step. */
+  held?(client: string, order: string): Promise<string | null>;
 }
 
 /** The search order's doors: the ports the jobs table's search order
@@ -117,6 +122,12 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
     x.slot);
   if (w.order) out.push({ id: "website",
     owns: (_c, _o, v) => v.startsWith("web"),
+    async held(client, order) {
+      const dir = w.env?.MARKETING_ORDERS_DIR;
+      if (!dir || !otherOrderStands(dir, client, order)) return null;
+      await tellOtherOrder(h, client, order);
+      return `website: ${OTHER_ORDER}`;
+    },
     async paid(p) {
       // the paid order's file is opened from its signed intake first
       // (WL-1); the payment is kept either way (WL-2)
@@ -200,6 +211,9 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "
         + "payment event is on record for this order: nothing is paid" };
+      // an order that cannot start: nothing is applied or promised
+      const held = await m.held?.(client, order);
+      if (held) return { ok: true, message: held };
       // said at payment, whatever the work or the read-back does next
       await tellReceived(h, client, order);
       let first: string | undefined, again = false;
