@@ -24,6 +24,30 @@ const THEN = ": find the filed document with artifact_read and cite that "
   + "version; if none is filed, say it is missing and escalate. Never leave "
   + "a source out to get the write through";
 
+type Job = { number?: string; order?: string } | null | undefined;
+type Chat = { briefYes?: { order: string; hash: string } };
+type Cited = { envelope?: { artifact?: string; version?: number;
+  clientApproval?: { proof: string } }; jobNumber?: string };
+
+/** A paid order's documents cite the client-brief the client said yes
+ * to: the brief's approval proof holds the hash of the order's yes. A
+ * job that is no order asks nothing. */
+export function marketingBriefYesRule(refs: readonly Ref[],
+  held: readonly unknown[], job: Job,
+  chats: readonly unknown[]): string | null {
+  if (job?.order === undefined) return null;
+  const yes = (chats as Chat[]).map((c) => c.briefYes)
+    .find((y) => y?.order === job.order)?.hash;
+  const wrong = refs.filter((r) => r.artifact === "client-brief"
+    && !(held as Cited[]).some((d) => d.envelope?.artifact === r.artifact
+      && d.envelope.version === r.version && yes !== undefined
+      && d.envelope.clientApproval?.proof.includes(yes) === true
+      && (d.jobNumber === undefined || d.jobNumber === job.number)));
+  return wrong.length === 0 ? null : `the document builds on client-brief v${
+    wrong[0]!.version}, which is not the brief the client said yes to for `
+    + `this order${THEN}`;
+}
+
 /** Why the write is refused, or null. A document that names no job is
  * the client's own and stands for every order. */
 export function marketingBuiltFromRule(refs: readonly Ref[],

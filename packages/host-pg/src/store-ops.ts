@@ -3,7 +3,8 @@
 // handle of a transaction (the transaction's connection, the lock
 // already held). Each decision is the in-memory Store's.
 import {
-  marketingBuiltFromNew, marketingBuiltFromRule,
+  marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
+  marketingJobNamed,
   marketingCopy, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
   marketingTalkEmpty, MARKETING_TALK_EMPTY,
   marketingTalkDropped, MARKETING_TALK_KEPT,
@@ -98,9 +99,15 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
     const refs = marketingBuiltFromNew(c, k.record,
       before ? asRecord(before.record) : undefined);
     if (refs.length > 0) {
-      const unheld = marketingBuiltFromRule(refs, k.record,
-        (await db.run(S.recList, "document")).rows
-          .map((r) => asRecord(r.record)));
+      const rows = async (coll: "document" | "intake-chat") =>
+        (await db.run(S.recList, coll)).rows.map((r) => asRecord(r.record));
+      const held = await rows("document");
+      const named = marketingJobNamed(k.record);
+      const job = named === undefined ? undefined
+        : (await db.run(S.recGet, "job", named)).rows[0];
+      const unheld = marketingBuiltFromRule(refs, k.record, held)
+        ?? (job ? marketingBriefYesRule(refs, held,
+          asRecord(job.record) as never, await rows("intake-chat")) : null);
       if (unheld) return no("invalid-record", unheld);
     }
     // read first: the write below is pinned to the version read here

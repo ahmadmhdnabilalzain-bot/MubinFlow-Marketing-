@@ -6,7 +6,7 @@ import {
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
-  marketingBuiltFromNew, marketingBuiltFromRule,
+  marketingBriefYesRule, marketingBuiltFromNew, marketingBuiltFromRule,
   marketingJobRule, marketingOk, marketingTalkNamed, MARKETING_TALK_UNHELD,
   marketingTalkEmpty, MARKETING_TALK_EMPTY,
   marketingTalkDropped, MARKETING_TALK_KEPT,
@@ -116,8 +116,11 @@ export function marketingStoreOps(
     const refs = live
       ? marketingBuiltFromNew(c, k.record, at?.record) : [];
     if (refs.length > 0) {
-      const unheld = marketingBuiltFromRule(refs, k.record,
-        [...table(d, "document").values()].map((x) => x.record));
+      const held = [...table(d, "document").values()].map((x) => x.record);
+      const unheld = marketingBuiltFromRule(refs, k.record, held)
+        ?? (named === undefined ? null : marketingBriefYesRule(refs, held,
+          d.get("job")?.get(named)?.record as never,
+          [...table(d, "intake-chat").values()].map((x) => x.record)));
       if (unheld) return no("invalid-record", unheld);
     }
     if (version === null && at) return no("exists", "the key is taken");
