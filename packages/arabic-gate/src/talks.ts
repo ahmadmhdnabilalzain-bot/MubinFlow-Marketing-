@@ -33,7 +33,12 @@ export class ArabicTalks {
     private readonly now: () => string,
     private readonly shelf: MarketingTalkShelf = marketingTalkMemory(),
     /** The print of the text as it came in: its asks are counted. */
-    private readonly print: string = "") {}
+    private readonly print: string = "") {
+    // without it every run would count from nothing
+    if (typeof shelf.claim !== "function") {
+      throw new Error("the talk shelf cannot claim: nothing is asked");
+    }
+  }
 
   private id(role: ArabicRole) {
     return `${this.subject.slice(0, 100)}:${role}`;

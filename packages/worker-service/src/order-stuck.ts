@@ -33,8 +33,14 @@ type Had = { step: string; since: string;
   told?: string | undefined;
   row?: string | undefined; n?: number | undefined };
 
-/** A count or an id that moves is not another reason. */
-const reason = (why: string) => why.replace(/\d+/g, "#");
+/** What changes by itself, known by its form: a time stamp, a message's
+ * or request's id. An amount, a page or an order number is the reason. */
+const STAMP = "\\d{4}-\\d\\d-\\d\\dT[\\d:.]+(Z|[+-]\\d\\d:\\d\\d)?";
+const HEX = "[0-9a-f]";
+const BY_ITSELF = new RegExp([STAMP, "\\b(msg|req)_[A-Za-z0-9]+",
+  `\\b${HEX}{8}-${HEX}{4}-${HEX}{4}-${HEX}{4}-${HEX}{12}\\b`]
+  .join("|"), "g");
+const reason = (why: string) => why.replace(BY_ITSELF, "~");
 
 /** Call each time the order is found waiting: the first call of a step
  * starts its time, and one long enough after raises the alarm; another

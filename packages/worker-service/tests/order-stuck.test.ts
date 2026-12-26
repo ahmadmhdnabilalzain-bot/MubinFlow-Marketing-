@@ -60,34 +60,31 @@ describe("a stuck order", () => {
       expect(await r.rows()).toHaveLength(1);
     });
 
-  it("keeps one row when only a number in the reason moves", async () => {
-    const r = rig();
-    await r.pass(0, "missing-tool: retry 1");
-    await r.pass(2, "missing-tool: retry 1");
-    await r.pass(3, "missing-tool: retry 2");
-    expect(await r.rows()).toHaveLength(1);
-  });
+  it("keeps one row, newest words, when only a stamp or an id moves",
+    async () => {
+      const r = rig();
+      const why = (n: number) =>
+        `not-connected: req_0a${n} at 2026-01-05T0${n}:00:00.000Z`;
+      await r.pass(0, why(1));
+      await r.pass(2, why(2));
+      await r.pass(3, why(3));
+      expect(await r.rows()).toHaveLength(1);
+      expect((await r.rows())[0]!.figures).toContain("req_0a3");
+    });
 
-  it("shows the figures as they stand now, on its one row", async () => {
-    const r = rig();
-    await r.pass(0, "missing-money: AED 500 is not paid");
-    await r.pass(2, "missing-money: AED 500 is not paid");
-    await r.pass(3, "missing-money: AED 5000 is not paid");
-    await r.pass(30, "missing-money: AED 5000 is not paid");
-    expect(await r.rows()).toHaveLength(1);
-    expect((await r.rows())[0]!.figures).toContain("AED 5000");
-  });
-
-  it("keeps an answer for its day though the figure moves", async () => {
-    const r = rig();
-    await r.pass(0, "missing-money: AED 500 is not paid");
-    await r.pass(2, "missing-money: AED 500 is not paid");
-    await r.answer(3);
-    await r.pass(4, "missing-money: AED 5000 is not paid");
-    expect(await r.open()).toHaveLength(0);
-    await r.pass(28, "missing-money: AED 5000 is not paid");
-    expect((await r.open())[0]!.figures).toContain("AED 5000");
-  });
+  it.each([["AED 500 is not paid", "AED 5000 is not paid"],
+    ["order 1042 waits", "order 2077 waits"],
+    ["page 2 is missing", "page 3 is missing"]])(
+    "tells a change from '%s' at once", async (was, now) => {
+      const r = rig();
+      await r.pass(0, was);
+      await r.pass(2, was);
+      await r.answer(3);
+      await r.pass(4, now);
+      const open = await r.open();
+      expect(open).toHaveLength(1);
+      expect(open[0]!.figures).toContain(now);
+    });
 
   it("closes its row when the order moves on", async () => {
     const r = rig();

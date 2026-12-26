@@ -13,40 +13,14 @@ import { describe, expect, it, vi } from "vitest";
 import { talkShelf } from "../../../tools/lib/talk-shelf.mjs";
 import { marketingArabicApproved } from "../src/approve";
 import { marketingArabicTextHash } from "../src/record";
-import { CLEAN, failing, LINES, PASS, rewrite } from "./kit";
+import { LINES } from "./kit";
+import { stubborn } from "./stubborn";
 
 const rounds = vi.hoisted(() => ({ n: 3 }));
 vi.mock("@payroll/contract", async (real) => {
   const c = await real<Record<string, unknown>>();
   return { ...c, get MARKETING_TALK_ROUNDS() { return rounds.n; } };
 });
-
-/** Both readers refuse, the writer repeats itself, the ruler rules each
- * time and takes turns at "stands". */
-function stubborn(talks = marketingTalkMemory()) {
-  const count = { ruler: 0 };
-  const seat = (who: string, say: (task: string) => string) => ({
-    seat: who === "editor" ? "arabic-editor" : who,
-    model: who === "second" ? "opus-test" : "sonnet-test",
-    ask: async (task: string) => task.startsWith("The ruling on the text")
-      ? "CONFIRMED: yes\nSAID: I have it." : say(task) });
-  const run = (dies = Infinity, lines = LINES) => marketingArabicApproved(
-    { subject: "t", lines }, {
-      editor: seat("editor", () => failing("a")),
-      second: seat("second", () => failing("a")),
-      writer: seat("writer", () => rewrite("a", "سجّل الدخول إلى حسابك.")),
-      ruler: seat("ruler", (task) => {
-        if (count.ruler === dies) throw new Error("killed");
-        count.ruler += 1;
-        return JSON.stringify(
-          task.includes("take your earlier decision back")
-            ? { takeBack: false, words: "No." }
-            : { stands: count.ruler % 2 === 0, words: "So." });
-      }),
-      talks, runTools: async () => CLEAN,
-      now: () => "2026-12-25T09:00:00.000Z" } as never);
-  return { run, count, talks };
-}
 
 const counted = async (talks: ReturnType<typeof marketingTalkMemory>) =>
   (await Promise.all(["t:editor", "t:second"].map((id) =>
