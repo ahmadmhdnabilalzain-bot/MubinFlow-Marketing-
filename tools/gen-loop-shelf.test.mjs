@@ -1,6 +1,6 @@
 // The owner, 24 December: a re-run takes what is on file and never buys it
 // again; two makes at most over the order; a refused thing is kept.
-import test from "node:test";
+import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -50,10 +50,13 @@ test("a re-run takes the filed thing and buys nothing", async () => {
   assert.equal(b.record.taken, true);
 });
 
-test("a judge call that failed judges the same file again", async () => {
+test("a judge call that failed judges the same file again", async (t) => {
+  mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  t.after(() => mock.timers.reset());
   const shelf = taking(), calls = [];
   await assert.rejects(() => run(shelf, () => {
     throw new Error("the judge timed out"); }, calls), /timed out/);
+  mock.timers.setTime(Date.now() + 10 * 60_000);
   const r = await run(shelf, passes, calls);
   assert.equal(calls.length, 1);
   assert.equal(String(r.content), "made 1");
@@ -132,9 +135,11 @@ test("a make the spend gate refused is not counted", async () => {
     model: seat(passes), render: async () => {
       asked += 1;
       throw new UsageRefusal("the order's cap is reached"); } });
-  for (let i = 0; i < 2; i += 1) await assert.rejects(refused, UsageRefusal);
-  // no retry within a run: the gate would refuse again
-  assert.equal(asked, 2);
+  for (let i = 0; i < 2; i += 1) await assert.rejects(refused, /cap is/);
+  // held with its row: the gate is not asked again on the next run
+  assert.equal(asked, 1);
+  // the row answered: it is looked at again
+  fs.rmSync(path.join(shelf.dir, "held.json"));
   const r = await run(shelf, passes, calls);
   assert.equal(String(r.content), "made 1");
 });

@@ -5,7 +5,7 @@ import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { BAKERY_AR } from './fixtures/talk-probe-samples.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { talkProblems } from './lib/talks.mjs';
@@ -122,10 +122,16 @@ test('a returner who does not take the new version holds it', async () => {
 const dies = () => () => { throw new Error('the line dropped'); };
 
 test('a run lost at the asker: the filed version is asked about, not made',
-  async () => {
+  async (t) => {
+    mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    t.after(() => mock.timers.reset());
     const [a, b] = await play('ruled-die',
       (o) => [...toRuling(o), anew(o, 5), dies()],
-      () => [signs('demo-bakery', 'client-brief', 'pass', 5), answer(true)]);
+      () => {
+        // a dropped call is asked again on the clock, ten minutes on
+        mock.timers.setTime(Date.now() + 11 * 60_000);
+        return [signs('demo-bakery', 'client-brief', 'pass', 5), answer(true)];
+      });
     assert.ok(!a.talk.acted, a.out);
     assert.equal(told(b), 0, 'the maker is not asked again');
     assert.ok(b.talk.acted, b.out);

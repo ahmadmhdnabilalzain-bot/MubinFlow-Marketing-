@@ -11,7 +11,7 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { createHash } from 'node:crypto';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, SAME_WORK, upSeats }
   from './judge-talk.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { atHome } from './talk-home.mjs';
 import { jobDir } from './usage.mjs';
 import { askerCheck } from './talk-seat.mjs';
@@ -51,7 +51,9 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
           text: got.words || `${maker} gave no answer on the ruling.`,
           ...(got.words ? {} : { silent: true }),
           at: new Date().toISOString() });
-        throw new Error(t.turns.at(-1).text);
+        // words are the maker's "I cannot"; silence is asked again
+        const No = got.words ? Refused : Error;
+        throw new No(t.turns.at(-1).text);
       }
       had = { talk: t.id, version: first ? version : had.version,
         said: got.words, freed };
@@ -63,7 +65,8 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
     // an empty piece is no new work: it stays waiting on its row
     if (pictures.some((p) => !p.bytes?.length)) return LATER;
     if (!await check(t, { ruling: order, maker: had.said })) {
-      throw new Error(t.turns.at(-1).text);
+      const No = t.turns.at(-1).silent ? Error : Refused;
+      throw new No(t.turns.at(-1).text);
     }
     seen = version;
     return had.said;

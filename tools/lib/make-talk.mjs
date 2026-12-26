@@ -9,7 +9,7 @@ import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { laid, markOf } from './really-changed.mjs';
-import { onNewWork, stopped } from './talk-ruling.mjs';
+import { onNewWork, stopped, Refused } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
@@ -82,7 +82,8 @@ function actOf(c) {
     const ask = (task) => seatsOf({ ...c, signer: t.asker,
       shared: shownOf(work) })(t.asker, task);
     if (!await askerCheck(t, ask, { work }, c.file.save)) {
-      throw new Error(`${t.asker} did not take the work on the ruling`);
+      const No = t.turns.at(-1).silent ? Error : Refused;
+      throw new No(`${t.asker} did not take the work on the ruling`);
     }
     accepted = work;
   });

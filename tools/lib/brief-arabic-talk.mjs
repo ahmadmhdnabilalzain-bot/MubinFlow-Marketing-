@@ -15,7 +15,7 @@ import { changeRows } from './held-rows.mjs';
 import { readSaid } from './strict-answer.mjs';
 import { askerCheck, checked, receipt } from './talk-seat.mjs';
 import { sinceRelease } from './talk-manager.mjs';
-import { silent, silentHeld } from './talk-ruling.mjs';
+import { Refused, silent, silentHeld } from './talk-ruling.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { superseded } from './talk-superseded.mjs';
 import { noteTalk, unfinished } from './talk-unfinished.mjs';
@@ -258,6 +258,6 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
   }
   await rowFor(run, t, rows);
   const open = talkProblems([t]);
-  if (open.length) throw new Error(`brief-arabic: ${open.join('; ')}`);
+  if (open.length) throw new Refused(`brief-arabic: ${open.join('; ')}`);
   return ar;
 }

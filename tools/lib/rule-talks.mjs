@@ -6,6 +6,7 @@
 // own words.
 import { jsonOf } from './gen-loop-record.mjs';
 import { held, onNewWork } from './talk-ruling.mjs';
+import { sameWork } from './talk-outcome.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
   from './talks.mjs';
@@ -135,8 +136,8 @@ export async function carryRead(o, s, mend, clear) {
       return { event: 'The draft as it stands reads clean.' };
     }
     const did = await made(order, talk);
-    if (did.nothing) return did;
-    return clear() && await passes(talk) ? did : { nothing: true };
+    if (did.outcome !== 'acted') return did;
+    return clear() && await passes(talk) ? did : sameWork('');
   };
   const marked = Object.assign(act, { counted: true, free: true });
   await step(o, s, { act: marked }, t.id);
