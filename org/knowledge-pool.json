@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285749
+   "bytes": 285754
   },
   "ugc-photo-video/studies": {
    "files": 966,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264148
+   "bytes": 264153
   },
   "seo-geo/rules": {
    "files": 28,
-   "bytes": 212842
+   "bytes": 212847
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227503
+   "bytes": 227508
   },
   "website/review-bar": {
    "files": 284,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 241973
+   "bytes": 241978
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 205850
+   "bytes": 205855
   },
   "website/taste": {
    "files": 91,
@@ -11879,23 +11879,23 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Performed by: the person the held item names.",
-     "1d4be137c313951b",
+     "7e10a8b2f72a45ca",
      "rules",
-     9498
+     9703
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: website-concept-pictures needs brand-guide...",
-     "3f0acaa5cf638cb8",
+     "Row: website-copy needs arabic-brand-sheet (sig...",
+     "9c6cb4d352a07791",
      "rules",
-     9426
+     9221
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: quarterly.",
-     "3f97b54beca81411",
+     "75368c130711b5ba",
      "rules",
-     8534
+     8539
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
