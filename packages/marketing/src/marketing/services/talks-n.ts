@@ -20,6 +20,7 @@ import {
 import { marketingKeyedId } from "./common";
 import type { MakeAttempt } from "./make-attempts";
 import { marketingActHeld } from "./talks-acted";
+import { marketingNewBytes } from "./attempt-bytes";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
 
@@ -241,12 +242,11 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
     + "in full";
 }
 
-/** A ruled attempt made again with another file waits for the
+/** A ruled attempt made again with other bytes waits for the
  * reviewer's verdict. */
 async function remade(env: MarketingToolEnv, t: MarketingTalk,
   a: MakeAttempt, before: readonly MakeAttempt[]) {
-  const same = before.some((x) => x.asset === a.asset && x.file === a.file);
-  if (t.to !== env.run.agent || !a.file || same) return;
+  if (t.to !== env.run.agent || !await marketingNewBytes(env, a, before)) return;
   const m = marketingTalkFile(t, `attempt ${a.attempt} of ${a.asset}`, a.at);
   if (!m.ok) return;
   const w = await save(env.ports.store, m.talk);

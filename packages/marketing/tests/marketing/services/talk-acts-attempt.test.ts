@@ -66,4 +66,17 @@ describe("an attempt ruled not to stand", () => {
       { note: "Still cold" })));
     expect(await due(a)).toBe(true);
   });
+  it("stays owed where the new file holds the old bytes", async () => {
+    const a = await ruled();
+    const files = a.r.ports.files;
+    const read = files.read.bind(files);
+    files.read = async (c: string, ref: string) => {
+      const got = await read(c, ref);
+      return got.ok ? { ...got, bytes: new Uint8Array([1, 2, 3]) } : got;
+    };
+    await remake(a.r, a.id);
+    ask(await a.q.call("media_make", judge("still-one", 2, "accept",
+      { words: "The light is warm now." })));
+    expect(await due(a)).toBe(true);
+  });
 });
