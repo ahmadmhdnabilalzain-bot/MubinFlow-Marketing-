@@ -198,9 +198,10 @@ const workPrint = (spec) => {
 };
 
 /** The talk that settled this very work, asked the same, or -1: finished
- * work gets no new number. A new fact is a new finding. */
+ * work gets no new number. A new fact, or a finding the caller says is
+ * `found`, is put in a talk of its own. */
 const settledOver = (talks, spec) => {
-  if (spec.fact) return -1;
+  if (spec.fact || spec.found) return -1;
   const base = spec.id.replace(/#\d+$/, '');
   const i = talks.findLastIndex((t) => t.id === base
     || t.id.startsWith(`${base}#`));
