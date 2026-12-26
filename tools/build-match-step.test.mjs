@@ -10,6 +10,8 @@ import { config } from './lib/gen-loop-testkit.mjs';
 import { buildMatchStep, REPAIRS } from './lib/build-match-step.mjs';
 import { lockRun, unlockRun } from './lib/run-lock.mjs';
 import { matchDue } from './lib/build-match.mjs';
+import { buildOf } from './lib/build-folder.mjs';
+import { launchDue } from './lib/site-launch-due.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { builder, capture, page, put, read, run, seat, world }
   from './lib/build-match-testkit.mjs';
@@ -109,12 +111,16 @@ test('a held review and a held judge each mean waiting, said in words',
   });
 
 test('a comparison is due until the newest build matches (4lc)', () => {
-  const order = read(world().file);
-  assert.equal(matchDue(order), true);
-  const matched = [{ verdict: 'match', record: '1|build|a' }];
-  assert.equal(matchDue({ ...order, buildMatch: matched }), false);
+  const { file } = world();
+  const order = read(file);
+  assert.equal(matchDue(order, file), true);
+  const matched = [{ verdict: 'match', record: '1|build|a',
+    build: buildOf(order, file) }];
+  assert.equal(matchDue({ ...order, buildMatch: matched }, file), false);
   assert.equal(matchDue({ ...order, buildMatch: matched, records: [
-    ...order.records, { ...order.records[0], finished: 'b' }] }), true);
+    ...order.records, { ...order.records[0], finished: 'b' }] }, file),
+  true);
+  assert.throws(() => matchDue(order), /the order file is needed/);
 });
 
 test('a repair whose comparison then throws still reports the new build',
@@ -174,10 +180,11 @@ test('a waiting order names the build it waits on, to be told once',
   });
 
 test('the state names which build the comparison is of', () => {
-  const base = read(world().file);
+  const { file } = world();
+  const base = read(file);
   const at = (records) => stateOf({ ...base, records,
     signed: ['brief-confirm', 'website-build'], conceptPath: 'cards',
-    cardPick: undefined });
+    cardPick: undefined }, file);
   assert.equal(at(base.records).step, 'build-match');
   assert.equal(at(base.records).round, 1);
   assert.equal(at([...base.records, { ...base.records[0],
@@ -222,10 +229,15 @@ for (const how of ['match', 'stands']) {
       const verdict = how === 'match' ? 'match' : 'differs';
       const ask = seat([verdict], asked, true);
       assert.equal((await run(w, { ask })).ok, true);
+      const env = { MARKETING_SITE_STAGING_ACCOUNT_ID: 'ours' };
+      const built = () => ({ ...read(w.file), signed: ['website-build'] });
+      assert.equal(launchDue(built(), w.file, env), 'site-staging');
       const before = asked.length;
       assert.equal((await run(w, { ask })).note, 'build-match: not due');
       assert.equal(asked.length, before, 'the same bytes: nothing asked');
       put(path.join(w.dir, 'build', 'index.html'), page(99));
+      assert.equal(stateOf(built(), w.file).step, 'build-match');
+      assert.equal(launchDue(built(), w.file, env), null);
       const after = await run(w, { ask: seat(['differs'], asked, false) });
       assert.notEqual(after.note, 'build-match: not due');
       assert.ok(asked.length > before, 'the new bytes are asked about');
