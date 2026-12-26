@@ -5,13 +5,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
+const END = { '.png': '49454e44ae426082', '.jpg': 'ffd9',
+  '.jpeg': 'ffd9' };
+
 /** { bytes, sha } of the file, or { none } saying why there is none. */
 function read(file) {
   try {
     if (fs.statSync(file).isDirectory()) return { none: 'is a folder' };
     const got = fs.readFileSync(file);
+    const end = END[path.extname(file).toLowerCase()];
     return { bytes: got.length,
-      sha: createHash('sha256').update(got).digest('hex') };
+      sha: createHash('sha256').update(got).digest('hex'),
+      // a picture that ends as its kind does is whole
+      ...(end && { whole: got.toString('hex').endsWith(end) }) };
   } catch (e) {
     if (e.code === 'ELOOP') return { none: 'is a link that goes round' };
     return { none: e.code === 'ENOENT' ? 'is missing'
@@ -29,28 +35,29 @@ function howOf(was, now) {
   if (now.none) return now.none;
   if (now.sha === was.sha) return null;
   if (!now.bytes) return 'is empty';
-  return now.bytes < was.bytes ? 'is cut short' : 'holds other bytes';
+  // a whole picture is cut when it lost its end; anything else, when shorter
+  const cut = was.whole ? !now.whole : now.bytes < was.bytes;
+  return cut ? 'is cut short' : 'holds other bytes';
 }
 
 /** The first file that is not as it was ruled on: { file, name, how }. */
 export function changedSince(prints) {
   for (const was of prints ?? []) {
     const how = howOf(was, read(was.file));
-    if (how) return { file: was.file, name: path.basename(was.file), how };
+    if (how) {
+      return { file: was.file, name: path.basename(was.file), how,
+        whole: was.whole };
+    }
   }
   return null;
 }
 
-const END = { '.png': '49454e44ae426082', '.jpg': 'ffd9',
-  '.jpeg': 'ffd9' };
-
-/** False where the manager cannot be asked about the file as it is now:
- * not there to be read, empty, or a picture cut off before its end. */
-export function rulable({ file }) {
+/** False where nothing can be said of the file as it is now: not there to
+ * be read, empty, or a whole picture since cut off before its end. */
+export function rulable({ file, whole }) {
   const now = read(file);
   if (now.none || !now.bytes) return false;
-  const end = END[path.extname(file).toLowerCase()];
-  return !end || fs.readFileSync(file).toString('hex').endsWith(end);
+  return !(whole && now.whole === false);
 }
 
 /** What is said of a changed file, and the ways out of the hold. */

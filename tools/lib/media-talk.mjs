@@ -15,6 +15,7 @@ import { askerCheck } from './talk-seat.mjs';
 import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
+import { fileSaid, onFile } from './work-print.mjs';
 import { orderText, workRead } from './ruled-order.mjs';
 import { ruledText } from './talk-state.mjs';
 import { rowGone } from './held-file.mjs';
@@ -72,11 +73,15 @@ function holdFor(a, talk, unlifted) {
   if (!(owed(talk) || unlifted) || !a.order || !fs.existsSync(a.order)) return;
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
   const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
-    seat: a.maker, at: new Date().toISOString(),
-    why: unlifted ? `${talk.id} is held: ${unlifted}`
-      : handInWhy(talk, a.maker), clock: !unlifted })];
+  const why = unlifted ? `${talk.id} is held: ${unlifted}`
+    : onFile(talk) ? `${talk.id} is held: ${fileSaid(talk)}`
+      : handInWhy(talk, a.maker);
+  const row = heldRow({ order: a.job, matter: talk.id, seat: a.maker,
+    at: new Date().toISOString(), why, clock: !unlifted });
+  const mine = (r) => r.kind === 'held' && r.matter === talk.id;
+  // one row, saying what holds it now
+  if (rows.some((r) => mine(r) && r.why === row.why)) return;
+  order.approvals = [...rows.filter((r) => !mine(r)), row];
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 

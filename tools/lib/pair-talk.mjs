@@ -58,6 +58,8 @@ function onNewPiece({ rec, base, version, maker, say, check, save,
       if (first) return LATER;
     }
     if (!version || !had.version || version === had.version) return LATER;
+    // an empty piece is no new work: it stays waiting on its row
+    if (pictures.some((p) => !p.bytes?.length)) return LATER;
     if (!await check(t, { ruling: order, maker: had.said })) {
       throw new Error(t.turns.at(-1).text);
     }
