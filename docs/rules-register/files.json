@@ -14535,7 +14535,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 64,
+   "rules": 65,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15559,7 +15559,7 @@
   },
   {
    "id": "org/intake/every-company.json",
-   "rules": 9,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "\"come first, and which must we never show?\" ⏎ \"Every ",

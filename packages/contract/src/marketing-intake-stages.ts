@@ -63,10 +63,6 @@ export const MARKETING_INTAKE_FIELDS = Object.fromEntries(
 
 const Lines = z.array(marketingData(200)).min(1);
 const Pair = z.strictObject({ en: Lines, ar: Lines });
-const Source = z.union([marketingData(200),
-  // bound: path: a pack file and its heading
-  z.array(marketingData(100)).length(2)]);
-
 /** One question of a set. */
 export const MarketingIntakeQuestion = z.strictObject({
   id: boundedData(40, "id"),
@@ -76,7 +72,6 @@ export const MarketingIntakeQuestion = z.strictObject({
   alsoFills: z.array(marketingData(40)).optional(),
   /** Asked, and required, only of a client in one of these sectors. */
   requiredFor: z.array(marketingData(40)).min(1).optional(),
-  source: Source,
   choices: z.array(z.strictObject({ en: marketingData(120),
     ar: marketingData(120) })).min(2).optional(),
   en: Lines, ar: Lines,

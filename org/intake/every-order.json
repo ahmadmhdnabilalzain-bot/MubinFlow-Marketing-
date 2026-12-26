@@ -10,7 +10,6 @@
    "questions": [
     {
      "id": "logoFiles", "field": "logoFiles", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Please send the best copy of your logo, or tell me there", "is none."
      ],
@@ -21,11 +20,10 @@
      ],
      "readFrom": ["site-look", "site-text"],
      "inHand": ["The files, or a clear statement that there are none"],
-     "answer": "fact", "ownYes": true
+     "answer": "fact", "ownYes": true, "touches": ["brandColours", "stampYes"]
     },
     {
      "id": "brandColours", "field": "brandColours", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which colours and fonts do you use, and is there a brand",
       "guide? Tell me if there is none."
@@ -42,7 +40,6 @@
     },
     {
      "id": "feel", "field": "feel", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["If your brand walked into a room, how would it feel?"],
      "what": "How it should feel",
      "usedBy": [
@@ -60,7 +57,6 @@
     },
     {
      "id": "dislike", "field": "dislike", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "What do you dislike in look or words? If nothing, say", "nothing."
      ],
@@ -71,7 +67,6 @@
     },
     {
      "id": "pictures", "field": "pictures", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which photos and films do you have? Do you own them, and",
       "did the people in them agree to their use?"
@@ -93,7 +88,6 @@
     },
     {
      "id": "references", "field": "references", "free": true, "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Are there examples you like, even outside your line of",
       "work? A name is enough; say what you like in each, or",
@@ -107,10 +101,9 @@
     },
     {
      "id": "assets", "records": "assets", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "Which of these do you have, and which are missing: a",
-      "logo, brand colours, page text, product or team photos?", "Name each."
+      "Do you have page text or post text already written? Send",
+      "it, or say none."
      ],
      "what": "Which of copy, photos and logo are missing",
      "usedBy": ["all/production-plan", "all/generation-plan"],
@@ -124,7 +117,6 @@
    "questions": [
     {
      "id": "language", "field": "language", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is Modern Standard Arabic unless you want a",
@@ -146,7 +138,6 @@
     },
     {
      "id": "nameSpelling", "field": "nameSpelling", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "How is your business name, and any product name, written",
       "in English and in Arabic?"
@@ -159,7 +150,6 @@
     },
     {
      "id": "never", "field": "never", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": ["What must we never say or show? If nothing, say nothing."],
      "what": "What must never be said or shown",
      "usedBy": [
@@ -172,7 +162,6 @@
     {
      "id": "deliverables", "records": "deliverables", "required": true,
      "askLast": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
@@ -183,7 +172,6 @@
     },
     {
      "id": "people", "field": "people", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which people appear in what we make or use, has each",
       "agreed, and for a child, their guardian? Are men, women",
@@ -198,7 +186,6 @@
     },
     {
      "id": "aiMedia", "field": "aiMedia", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "May we use generated pictures, film or voice: all,",
       "only some (which), or none?"
@@ -209,7 +196,6 @@
     },
     {
      "id": "rights", "field": "rights", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "For fonts, music, pictures or an old logo you hand us:",
       "who made each, and do you own it or hold a licence to", "use it?"
@@ -221,7 +207,6 @@
     },
     {
      "id": "priceVat", "field": "priceVat", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Prices we may show: with or without VAT, in AED, and",
       "valid until when? Or say no prices are shown."
@@ -233,7 +218,6 @@
     },
     {
      "id": "brands", "field": "brands", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Which brands or branches are in this order: is there",
       "more than one brand? Name each and what differs, or say", "one only."
@@ -249,7 +233,6 @@
    "questions": [
     {
      "id": "accessGiver", "field": "accessGiver", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Who will give us access to your accounts and files, and",
       "who is the backup?"
@@ -262,7 +245,6 @@
     },
     {
      "id": "approver", "field": "approver", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Who is the one person who approves our work, with their",
       "number or email, and who stands in when they are away?"
@@ -279,7 +261,6 @@
     },
     {
      "id": "launch", "field": "launch", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Is there a date this depends on, such as an opening or a",
       "season? Give the date and why, or tell me there is none."
@@ -292,7 +273,6 @@
     },
     {
      "id": "afterPayment", "field": "afterPayment", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "After you pay we connect the accounts this work needs",
       "and start. Please say you have read this and agree."
@@ -306,7 +286,6 @@
     },
     {
      "id": "reports", "field": "reports", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Who receives our reports, and how do we reach your",
       "approver: which channel, what hours, which language do", "we talk in?"
@@ -318,7 +297,6 @@
     },
     {
      "id": "arabicCheck", "field": "arabicCheck", "required": false,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "Who writes the Arabic and who on your side checks it",
       "before it goes out?"
@@ -330,10 +308,9 @@
     },
     {
      "id": "dateAgreed", "field": "dateAgreed", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
-      "What start date do you expect? If we cannot meet your",
-      "date, do we agree a new date, or is the order not taken?"
+      "If we cannot meet the date you need, do we agree a new",
+      "one, or is the order not taken?"
      ],
      "what": "Start date and what happens if missed",
      "usedBy": ["all/project-plan"], "readFrom": [],
@@ -342,7 +319,6 @@
     },
     {
      "id": "term", "field": "term", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "For a monthly service: how many months, when does it",
       "start, how does it renew and what notice stops it? Say",
@@ -354,7 +330,6 @@
     },
     {
      "id": "calendar", "field": "calendar", "required": true,
-     "source": "client-onboarding/playbooks/write-client-brief.md",
      "en": [
       "The calendar for the whole term: offers, events and",
       "occasions to keep or skip in each following month? With",

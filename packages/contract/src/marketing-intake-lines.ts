@@ -44,9 +44,10 @@ export const MARKETING_INTAKE_LINE = {
    * says `none` or none of the `lacks` words. */
   skipIf: z.union([
     z.strictObject({ sector: z.literal(true) }),
-    // bound: id: a line id; left out once it holds a web address
+    // bound: id: a line id; left out once its answer does (true) or
+    // does not (false) give a website of their own
     z.strictObject({ line: z.string().min(1).max(40),
-      address: z.literal(true) }),
+      address: z.boolean() }),
     // bound: id: a line id and words of its answer
     z.strictObject({ line: z.string().min(1).max(40),
       is: z.string().min(1).max(40).optional(),

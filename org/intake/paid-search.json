@@ -12,21 +12,21 @@
    "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact", "source": "ppc-specialist/playbooks/google-ads-build.md",
+     "id": "contact",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer", "source": "ppc-specialist/playbooks/google-search.md",
+     "id": "offer",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
     },
     {
-     "id": "goal", "source": "ppc-specialist/playbooks/google-search.md",
+     "id": "goal",
      "en": [
       "What should a click on your ad become: a call, a form, a",
       "WhatsApp message or a sale, and what is one worth in", "AED?"
@@ -34,7 +34,6 @@
     },
     {
      "id": "whyUs",
-     "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Why do your best customers choose you over your top two",
       "competitors? Name them if you can."
@@ -42,7 +41,6 @@
     },
     {
      "id": "buyer",
-     "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
       "and who decides? A few words or a voice note is enough."
@@ -50,19 +48,13 @@
     },
     {
      "id": "today",
-     "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
-    {
-     "id": "annoys",
-     "source": "ppc-specialist/playbooks/assess-from-outside.md",
-     "en": ["What annoys them about doing it that way?"]
-    },
+    {"id": "annoys", "en": ["What annoys them about doing it that way?"]},
     {
      "id": "proof",
-     "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
       "a finished job is enough."
@@ -70,7 +62,6 @@
     },
     {
      "id": "notReady",
-     "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
       "Say nothing if all is ready."
@@ -83,7 +74,6 @@
    "questions": [
     {
      "id": "references",
-     "source": "ppc-specialist/playbooks/assess-from-outside.md",
      "en": [
       "Are there ads or brands you like? A name is enough; say",
       "what you like in each, or say none. Only if you like: it",
@@ -91,19 +81,15 @@
      ]
     },
     {
-     "id": "feel", "source": "ppc-specialist/frameworks/arabic-ad-copy.md",
-     "en": ["How should your ad copy sound?"],
+     "id": "feel", "en": ["How should your ad copy sound?"],
      "choices": [
       {"en": "formal and premium"}, {"en": "direct, offer-first and urgent"},
       {"en": "friendly, local and reassuring"}
      ]
     },
     {
-     "id": "assets", "source": "ppc-specialist/playbooks/google-ads-build.md",
-     "en": [
-      "Which of these do you have, and which are missing: ad",
-      "copy, a logo, a landing page? Name each."
-     ]
+     "id": "assets",
+     "en": ["Do you have ad copy already written? Send it, or say", "none."]
     }
    ]
   },
@@ -112,7 +98,6 @@
    "questions": [
     {
      "id": "services", "field": "services", "required": true,
-     "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "Which products or services should we advertise first,",
       "and which should we never advertise?"
@@ -124,7 +109,6 @@
     },
     {
      "id": "campaigns", "field": "campaigns", "required": true,
-     "source": "ppc-specialist/playbooks/pmax-shopping.md",
      "en": [
       "Which campaign types do you want: search, shopping,",
       "performance max, video? Say I don't know to let us", "advise."
@@ -133,12 +117,9 @@
      "readFrom": [], "inHand": "Named types, or that we advise",
      "answer": "taste", "ownYes": false
     },
+    {"id": "budget", "en": ["What is your monthly ad budget in AED?"]},
     {
-     "id": "budget", "source": "ppc-specialist/playbooks/paid-media-plan.md",
-     "en": ["What is your monthly ad budget in AED?"]
-    },
-    {
-     "id": "language", "source": "ppc-specialist/playbooks/google-search.md",
+     "id": "language",
      "en": [
       "Which language or languages should the ads be in: English,",
       "Arabic or both? Arabic is formal Arabic unless you want a",
@@ -150,7 +131,6 @@
     },
     {
      "id": "deliverables",
-     "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
       "read it, then press Approve or say yes."
@@ -163,7 +143,6 @@
    "questions": [
     {
      "id": "landing", "field": "landing", "required": true,
-     "source": "ppc-specialist/playbooks/google-search.md",
      "en": [
       "Which page should the ads send people to, and who can", "edit it?"
      ],
@@ -173,16 +152,12 @@
     },
     {
      "id": "tracking",
-     "source": "ppc-specialist/playbooks/google-ads-build.md",
      "en": [
       "Do you have a Google Ads account, analytics and call or",
       "form tracking, and who owns them?"
      ]
     },
-    {
-     "id": "launch", "source": "ppc-specialist/playbooks/launch-72h.md",
-     "en": ["By what date should the first ads run?"]
-    }
+    {"id": "launch", "en": ["By what date should the first ads run?"]}
    ]
   },
   {"id": "local-details", "title": {"en": "Local details"}, "questions": []}
