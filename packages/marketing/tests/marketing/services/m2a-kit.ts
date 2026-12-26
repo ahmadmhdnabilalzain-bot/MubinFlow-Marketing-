@@ -1,6 +1,7 @@
 // What the tool host and orchestrator tests share: a host whose agents
 // are scripted, a client with a signed-off brief and no plan, and the
 // documents the scripts submit, made from the contract's fixtures.
+import { paidOrder } from "./paid-kit";
 import {
   MARKETING_ACTION_CLASSES, MARKETING_ARTIFACTS, MARKETING_LIFECYCLE,
   MarketingOperatorSettings,
@@ -179,6 +180,8 @@ export async function m2aRig(more: {
   script?: (t: MarketingTask) => MarketingScript | undefined;
   orchestrator?: MarketingOrchestratorOptions;
   store?: (s: any) => any;
+  /** false: no order of the period is paid (no plan work, 5dw). */
+  paid?: boolean;
 } = {}) {
   const host = marketingMemoryHost({ scriptFor: (t) =>
     withUsed(t, (more.script ?? scriptOf)(t)) });
@@ -204,6 +207,7 @@ export async function m2aRig(more: {
       clientApproval: { name: "Faisal", role: "Operations manager",
         date: DATE, proof: "Email" } } });
   if (!put.ok) throw new Error(put.message);
+  if (more.paid !== false) await paidOrder({ client: CLIENT, host });
   const ports = host.ports;
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));

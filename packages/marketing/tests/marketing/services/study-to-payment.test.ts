@@ -48,7 +48,7 @@ async function pay(r: M2aRig) {
 describe("payment, then the study, then the first paid step", () => {
   it("makes nothing before payment, nor in an unpaid next period",
     async () => {
-      const r = await m2aRig();
+      const r = await m2aRig({ paid: false });
       expect(await walkGated(r)).toEqual([]);
       expect(await has(r, "agency-recommendation")).toBe(false);
       const runs = await r.ports.store.list(CLIENT, "agent-run");
@@ -63,7 +63,7 @@ describe("payment, then the study, then the first paid step", () => {
 
 describe("the charge of the plan and the rivals watch", () => {
   it("does not watch rivals before payment either", async () => {
-    const r = await m2aRig();
+    const r = await m2aRig({ paid: false });
     const gate = marketingSpendGate(r.ports.store as never);
     for (const artifact of ["competitor-watch", "agency-recommendation",
       "win-plan"]) {

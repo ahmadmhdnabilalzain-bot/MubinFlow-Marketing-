@@ -11,6 +11,25 @@ import {
 import type { Decisions } from "./decisions";
 import type { Pilot } from "./host";
 
+/** A practice client has paid once its intake is in, as a real one pays
+ * after its brief: no plan work is done before payment (5dw). A practice
+ * order stands at 0 (5ca). */
+export async function pilotPaidOrder(p: Pilot, d: Decisions, at: string):
+  Promise<void> {
+  const period = marketingPeriodOf(d.period);
+  const owner = d.people.owner;
+  if (!period || !owner) return;
+  const w = await p.ports.store.create(d.client, "signup-order", {
+    id: `${d.client}-${d.period}`, client: d.client, period,
+    tier: "standard", service: "organic-social",
+    lines: [{ kind: "service", description: "Practice plan", quantity: 1,
+      unitFils: 0, netFils: 0 }],
+    netFils: 0, grossFils: 0, state: "paid",
+    briefYes: { at, by: owner.userId, hash: "0".repeat(64) }, paidAt: at,
+    notices: [], createdAt: at });
+  if (!w.ok && w.code !== "exists") throw new Error(w.message);
+}
+
 export async function pilotPay(p: Pilot, d: Decisions, at: string):
   Promise<{ ok: true; amountFils: number } | { ok: false; why: string }> {
   const store = p.ports.store;
