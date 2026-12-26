@@ -39,7 +39,7 @@ test('a ruled template waits on one row until a new one is handed in',
     }
     assert.equal(rows().length, 1, flat(rows()));
     const [row] = [rows()[0].rows ?? rows()[0]].flat();
-    for (const part of ['web-developer', RULING, 'Hand it in with: node']) {
+    for (const part of ['web-developer', RULING, 'Hand it in with: cd ']) {
       assert.ok(row.why.includes(part), row.why);
     }
     assert.equal(row.clock, true);
