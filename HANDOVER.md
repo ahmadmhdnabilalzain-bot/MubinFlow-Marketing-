@@ -1,10 +1,10 @@
 # Handover
 
-Updated: 2026-12-26T04:36Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T04:53Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
-## THE ORDER IN FORCE NOW (5db to 5ec, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5ed, the owner awake)
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
 69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
 services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
@@ -12,16 +12,13 @@ services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 58d79214 on GitHub; M makes
-   the LAST push now: closed list, payment picks of K 2e6PQSRBPrWR6T2pZc
-   `w-talks-k` (abe49841 and before), `w-held-screens` 9afc625f; 9aa8f10a is
-   OUT (it doubled a mock); four host fixtures (b5400358 or M's own). Reader P
-   2gFGW8LK3XUjhKjAKr: YES on all payment. Then: check.yml on it (last run
-   51886931420: 40 of 47, six mended by report), my proof, PR 70, main, proof
-   on main. Known talk faults go to step 2, named in the proof. Two files in
-   jobs/internal/guide-gaps: I delete them at my join (owner's yes).
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 032da56c, next push D
-   01b71c31, L 3e6c9673, word cc0bf980. A reader's table of 57 kinds (never
+   STEP 1 = `w-join-23-loops` 15dcdd93 (M 2f4mwkwaPS2J9Z1aG4, whole: payment
+   in, reader's yes), joined on my branch; the two guide-gaps files are gone.
+   GitHub's whole check on it: run 51898772884, from 04:47Z. Then my proof on
+   my head, PR 70, main, proof on main. Known talk faults go to step 2, named
+   in the proof. Reds: M; payment K 2e6PQSRBPrWR6T2pZc; browser and package
+   jobs 2fJsWnxv1b2qqWE2mW. P 2gFGW8LK3XUjhKjAKr checks the payment files.
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 43b41b94. A reader's table of 57 kinds (never
    pushed): 7 whole. ONE door files every held row: 2ghZ3bdpHXz6ykAPau
    `w-talks-one-row` c956bb74 (red, last to join), also website-design round
    2. Paid repeats: 2gWqNddtE8CPqP3A4U `w-no-paid-repeat`, owns
@@ -35,7 +32,11 @@ MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
    eda100a4; H then `w-wish-talk`, p2 `w-chat-reply`. Readers:
    2eyGofKkN6RMWLfFJC, 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3,
    2ehDAU9eN2GumQaRnf. Then check.yml on it.
-MERGE 3. Joined version: `w-old-pool-join` d34bbfdd (2hLXYKhrvyYV7NYHEW;
+ONLY STEPS 1 AND 2 HAVE WORKERS (5ed, 04:51Z): "Start wrapping up the sub
+sessions that are not related to step 1 and 2." Those of merge 3 and of the
+clean-up save, hand over and stay idle; their branches are kept; nobody
+goes on with them before the owner's word.
+MERGE 3 (STOPPED). Joined version: `w-old-pool-join` d34bbfdd (2hLXYKhrvyYV7NYHEW;
    signing, connect gates, tiers in). Next browser 97baded8, examples 976014d4
    (2gAiQEg8oUhH1EZipz), agent lines d1a40941 (2g3XogYceJ7Gevey7p; I read
    37baf3c9 before merge 3), ads budget cfbb56d6. List 2ezDMnL8xJ6wTHvFRw
@@ -204,7 +205,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5ed. A push of notes alone: [skip ci].
+- next ledger number: 5ee. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 

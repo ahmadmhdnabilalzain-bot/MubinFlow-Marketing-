@@ -5802,3 +5802,7 @@ The owner's words are in
   be confirmed: "audit report is useless now cause the whole code changed":
   that confirmation is no longer owed.
   Rule: old paused work stays shut.
+- **5ed** (2026-12-26) Owner: "Start wrapping up the sub sessions that are
+  not related to step 1 and 2." At 04:51 UTC the workers of merge 3 and of
+  the clean-up were told to save, hand over and stop; nothing is deleted.
+  Rule: only steps 1 and 2 have workers until the owner says otherwise.

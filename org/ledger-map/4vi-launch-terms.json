@@ -1811,6 +1811,15 @@
   "why": "a version with work written before the five tasks fails"
  },
  {
+  "id": "5ed",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "how the lead runs the workers; no code acts on it"
+ },
+ {
   "id": "5eb",
   "class": "rule",
   "grade": "partial",

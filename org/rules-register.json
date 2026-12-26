@@ -31585,6 +31585,27 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ed",
+   "source": {
+    "ledger": "5ed",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Start wrapping up the sub sessions that are not related ",
+    "to step 1 and 2.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The lead runs workers for steps 1 and 2 only."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

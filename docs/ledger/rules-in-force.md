@@ -2872,3 +2872,4 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ea: merge 2 lands in two steps; loops are done only after both.
 - 5eb: no worker waits for the weekly allowance.
 - 5ec: old paused work stays shut.
+- 5ed: only steps 1 and 2 have workers until the owner says otherwise.
