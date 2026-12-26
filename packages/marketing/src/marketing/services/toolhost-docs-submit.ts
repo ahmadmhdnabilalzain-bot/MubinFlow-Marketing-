@@ -164,10 +164,8 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         return marketingFaultsRefusal(faults);
       }
       const { doc, envelope } = plan;
-      // the hash of a built site is the runner's word, never an agent's
-      const { contentHash: _agents, ...body } = doc.body;
       const w = await tx.create(run.client, "document", { ...doc,
-        body, envelope });
+        envelope });
       if (!w.ok) return marketingRefuse(w.code === "exists"
         ? "version-taken" : "store-failed", w.message);
       const shown = marketingShownByDocument(envelope.artifact, doc.body,

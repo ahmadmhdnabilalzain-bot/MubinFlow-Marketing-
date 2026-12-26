@@ -1,28 +1,41 @@
 // A change of a site ruled not to stand is acted on only by a build
-// filed after the ruling whose content differs from every earlier one,
-// and a reviewer's pass that names that content.
+// unlike every one judged before, handed to the reviewer by the code,
+// and the reviewer's pass of it. A pass not accepted closes nothing.
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_BUILD_MAKER, MARKETING_BUILD_REVIEWER,
+  marketingAdjustmentMade, marketingAdjustmentReviewed,
+  marketingAnswerAlarm, MARKETING_BUILD_MAKER,
+  MARKETING_BUILD_REVIEWER, type MarketingBuildMove,
 } from "../../../src/marketing";
-import { marketingBuildTalk, type MarketingBuildMove } from
-  "../../../src/marketing/services/talks-s";
-import { buildWorld, only } from "./talk-kit-s";
+import {
+  marketingBuildTalk,
+} from "../../../src/marketing/services/talks-s";
+import { buildWorld, hold, only } from "./talk-kit-s";
 
-const H1 = "1".repeat(64);
-const H2 = "2".repeat(64);
+const OLD = "1".repeat(64);
+const NEW = "2".repeat(64);
+const maker = { kind: "agent", id: MARKETING_BUILD_MAKER } as const;
+const checker = { kind: "agent", id: MARKETING_BUILD_REVIEWER } as const;
 
-async function refused(before: string[] = []) {
+async function refused() {
   const w = await buildWorld();
-  for (const h of before) await w.build(h);
-  await w.made();
-  await w.ask();
-  for (let n = 1; n <= 3; n += 1) {
-    await w.made();
-    await w.ask(`Not yet ${n}.`);
+  const made = async () => {
+    const m = await marketingAdjustmentMade(w.env, w.k, maker, "Done.");
+    expect(m.ok, m.ok ? "" : m.message).toBe(true);
+  };
+  const review = async (verdict: "approved" | "changes-asked",
+    handed?: string) => {
+    const r = await marketingAdjustmentReviewed(w.env, w.k, checker,
+      verdict, "The number reads well.", "Made larger.", handed);
+    if (!r.ok) throw new Error(r.message);
+    return r;
+  };
+  for (let n = 0; n < 4; n += 1) {
+    await made();
+    await review("changes-asked", OLD);
   }
   const t = () => only(w.r, "build-review");
-  const move = async (m: MarketingBuildMove, said: string, by?: string,
+  const move = async (m: MarketingBuildMove, said: string, by: string,
     stands?: boolean) => {
     const got = await marketingBuildTalk(w.r.ports.store, { ...w.k,
       now: w.env.now(), maker: MARKETING_BUILD_MAKER,
@@ -30,40 +43,54 @@ async function refused(before: string[] = []) {
     expect(got.ok).toBe(true);
   };
   const { ruler, asker, to } = await t();
-  await move("ruled", "The number must be larger.", ruler, false);
+  await move("ruled", "The number must be larger.", ruler!, false);
   await move("confirmed", "I have the ruling.", asker);
   await move("confirmed", "I have the ruling.", to);
-  const pass = async (words: string) => {
-    await move("made", "Done.");
-    await move("passed", words);
-    return (await t()).acted;
+  const round = async () => {
+    const l = await w.r.ports.store.list(w.k.client, "job-adjustment");
+    return l.ok && l.records[0]!.record.done;
   };
   const alarms = async () => {
-    const a = await w.r.ports.store.list(w.k.client, "alarm",
-      (x) => x.kind === "talk-held" && x.closedAt === undefined);
-    return a.ok ? a.records.length : -1;
+    const a = await w.r.ports.store.list(w.k.client, "alarm", (x) =>
+      x.kind === "talk-held" && x.answer === undefined
+      && x.closedAt === undefined);
+    return a.ok ? a.records : [];
   };
-  return { ...w, pass, alarms };
+  return { ...w, made, review, t, round, alarms };
 }
 
 describe("build-review: after a ruling against", () => {
-  it("words alone are not the act, and somebody is told", async () => {
-    const w = await refused([H1]);
-    expect(await w.pass(`Passed ${H1}.`)).toBeUndefined();
-    expect(await w.alarms()).toBe(1);
+  it.each([["the same build", OLD], ["no build", undefined]])(
+    "a pass on %s closes nothing and somebody is told", async (_, h) => {
+      const w = await refused();
+      await w.made();
+      const r = await w.review("approved", h);
+      expect(r.backToClient).toBe(false);
+      expect(r.held).toContain("build");
+      expect([await w.round(), (await w.t()).acted])
+        .toEqual([false, undefined]);
+      expect(await hold(w.r)).not.toBe("");
+      expect(await w.alarms()).toHaveLength(1);
+    });
+  it("a pass in normal words on a new build is a pass", async () => {
+    const w = await refused();
+    await w.made();
+    expect((await w.review("approved", NEW)).backToClient).toBe(true);
+    expect([await w.round(), (await w.t()).acted !== undefined])
+      .toEqual([true, true]);
   });
-  it("is acted by a new build whose content the pass names", async () => {
-    const w = await refused([H1]);
-    await w.build(H2);
-    expect(await w.pass(`Passed ${H2}.`)).toBeDefined();
-  });
-  it.each([
-    ["the pass names no content", H2, "Passed."],
-    ["the content is as before", H1, `Passed ${H1}.`],
-    ["the build carries no hash", undefined, "Passed."],
-  ])("is not acted where %s", async (_, hash, words) => {
-    const w = await refused([H1]);
-    await w.build(hash);
-    expect(await w.pass(words)).toBeUndefined();
-  });
+  it("goes on after a refused pass, and after the alarm's answer",
+    async () => {
+      const w = await refused();
+      await w.made();
+      await w.review("approved", OLD);
+      const [a] = await w.alarms();
+      expect(await marketingAnswerAlarm(w.r.ports.store, w.k.client,
+        "talk-held", a!.record.subject, w.env.now(), "account-manager",
+        { kind: "action", words: "Make it anew." })).toMatchObject(
+        { ok: true });
+      await w.made();
+      expect((await w.review("approved", NEW)).backToClient).toBe(true);
+      expect(await hold(w.r)).toBe("");
+    });
 });

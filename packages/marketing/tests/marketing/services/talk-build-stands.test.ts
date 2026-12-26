@@ -28,6 +28,15 @@ async function goneUp() {
     if (!got.ok) throw new Error(got.message);
     return got.record;
   };
+  // the build judged before any ruling
+  const seen = await store.create(C, "job-history", { client: C,
+    jobNumber: I.job, seq: 1, at: I.now, kind: "adjustment",
+    by: { kind: "agent", id: I.reviewer }, ref: `build ${"1".repeat(64)}`,
+    what: "Judged." });
+  if (!seen.ok) throw new Error(seen.message);
+  /** The reviewer's pass of a build whose content is new. */
+  const passNew = (words: string) => marketingBuildTalk(store,
+    { ...I, handed: "2".repeat(64) }, "passed", words);
   await move("asked", "The price is missing.");
   for (const n of [1, 2, 3]) {
     await move("made", `Change ${n}.`);
@@ -39,7 +48,7 @@ async function goneUp() {
       && x.state === "queued");
     return l.ok ? l.records.map((r) => r.record.todo ?? "") : [l.message];
   };
-  return { move, read, open };
+  return { move, read, open, passNew };
 }
 
 describe("the build check's ruling", () => {
@@ -51,17 +60,21 @@ describe("the build check's ruling", () => {
     expect((await read()).turns.some((t) => t.kind === "ruling"))
       .toBe(false);
   });
-  // what does act is in build-acted.test.ts
-  it("that does not stand is not acted on by words handed in and passed",
+  it("that does not stand is owed until a change is handed in and passed",
     async () => {
-      const { move, read } = await goneUp();
+      const { move, read, open, passNew } = await goneUp();
       const ruler = (await read()).ruler!;
       await move("ruled", "Show the price.", ruler, false);
       await move("confirmed", "I will add it.", I.maker);
       await move("confirmed", "I have it.", I.reviewer);
-      await move("made", "I added the price under the headline.");
-      await move("passed", "The price reads well now.");
+      // the reviewer's pass alone, with nothing handed in, is no act
+      await move("passed", "It reads well.");
       expect(marketingTalkDue(await read())).toBe(true);
+      await move("made", "I added the price under the headline.");
+      expect(marketingTalkDue(await read())).toBe(true);
+      await passNew("The price reads well now.");
+      expect(marketingTalkDue(await read())).toBe(false);
+      expect(await open()).toEqual([]);
     });
 });
 
