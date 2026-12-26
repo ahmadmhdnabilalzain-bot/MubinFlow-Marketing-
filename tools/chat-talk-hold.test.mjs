@@ -22,9 +22,10 @@ const clean = (task) => JSON.stringify({ adjustments: [], checked:
 async function twice(passes) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-hold-'));
   const seen = { checked: [], records: [] };
-  const checker = { silent: false };
+  const checker = { silent: false, calls: 0 };
   let run = 1;
   const ask = async (a) => {
+    checker.calls += 1;
     const all = `${a.system ?? ''}\n${a.task}`;
     let text = run === 1 ? 'the first answer' : 'the second answer';
     if (/"settled"/.test(all)) {
@@ -82,9 +83,10 @@ test('a silent checker: nothing sent until the clock asks it again',
     await assert.rejects(send());
     const asked = seen.checked.length;
     checker.silent = false;
-    // not yet due: nobody is asked and nothing goes out
-    await assert.rejects(send());
-    assert.equal(seen.checked.length, asked);
+    // not yet due: no call at all, so a desk that retries pays nothing
+    const calls = checker.calls;
+    await assert.rejects(send(), /nothing is sent/);
+    assert.equal(checker.calls, calls);
     age(dir, 11);
     assert.equal((await send()).text, 'the second answer');
     assert.equal(seen.checked.length, asked + 1);

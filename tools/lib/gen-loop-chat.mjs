@@ -18,11 +18,23 @@ import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
 import { orderAsk } from "./order-context.mjs";
 import { clientTextFaults } from "./owner-terms-gate.mjs";
+import { due } from "./talk-due.mjs";
+import { silent } from "./talk-ruling.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { usageContext, withUsage } from "./usage.mjs";
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["judge:client-message"];
+
+/** A talk held by silence that the clock is not yet due to ask refuses
+ * the run before anything is bought: a draft could not be sent. */
+function stillHeld(book) {
+  const last = book.talks.at(-1);
+  if (last && unsettled(last) && silent(last)
+    && !due(last, new Date().toISOString())) {
+    throw new LoopRefusal(`talk ${last.id} holds this reply: nothing is sent`);
+  }
+}
 
 /** A talk still unconfirmed on this reply, from an earlier run, holds it
  * where this run's review asked nothing: the checker reads the new words
@@ -105,6 +117,7 @@ async function chat(inner, r, o) {
   const first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };
   const book = replyBook(ctx, first);
+  stillHeld(book);
   const rec = { version: 1, job: `${ctx.job ?? "chat"}:${ctx.step ?? ""}`,
     kind: "chat", service: services.join(","), pool: { segments:
       pool.segments.map((s) => ({ id: s.id, sha: s.sha })) },
@@ -182,6 +195,8 @@ export function chatAsk(ask, o = {}) {
     const gate = o.gate ?? ownerTerms([].concat(services));
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
+    const book = replyBook(ctx, base);
+    stillHeld(book);
     // a request that names its channel is not also named as own work
     const own = (work) => (a.channel ? {} : { work });
     let r = await ask({ ...own("draft"), ...a, model: cfg.models.draft,
@@ -202,7 +217,6 @@ export function chatAsk(ask, o = {}) {
         + `${JSON.stringify(list)}\nAnswer again, in the same form.` });
       paid += r.costUsd ?? 0;
     };
-    const book = replyBook(ctx, base);
     if (adj.length > 0) await mend(adj);
     const talk = () => ({ ctx, cfg, book, reply: r.text, words: r.text,
       say: talkSay(o, ctx, cost), adjust: async (what) => {
