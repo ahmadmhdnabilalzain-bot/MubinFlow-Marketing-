@@ -1,7 +1,7 @@
 // The watch's talk after a manager ruled against (LEDGER 4rm, 5ca), once
 // a tick: what the client was really sent is read by the watcher with
-// the ruling before it; where it does not pass, the account manager
-// writes one more line in the client's language, sent only if the watch
+// the ruling before it; where it does not pass, the chat agent writes
+// one more line in the client's language, sent only if the watch
 // passes it and recorded on the safe road. Once per alarm, never after
 // the client has written; then it waits.
 import {
@@ -25,7 +25,7 @@ import { marketingTalkHeldAlarm, marketingTalkReleased } from "./talks-held";
 
 export type MarketingWatchAfter = {
   watch: MarketingWatch["read"];
-  /** The account manager's line in both languages; null where none. */
+  /** The chat agent's line in both languages; null where none. */
   write: (i: { input: MarketingWatchInput; ruled: string;
     lang: "en" | "ar"; refused: string[] }) =>
     Promise<MarketingSupportWords | null> };

@@ -24,3 +24,10 @@ Record<MarketingSupportTopic, MarketingSupportRoute> = {
 /** The route for a topic. */
 export const marketingSupportRoute = (t: MarketingSupportTopic):
 MarketingSupportRoute => MARKETING_SUPPORT_ROUTES[t];
+
+/** Who reads and passes the first seat's own words: never that seat. The
+ * seat above it; for the top seat, the account manager. */
+export const marketingSupportReader = (e: { seat: string;
+  escalatesTo: string | null }): string =>
+  e.escalatesTo ?? (e.seat === "account-manager"
+    ? "managing-director" : "account-manager");

@@ -205,13 +205,15 @@ describe("support: a matter passed up is confirmed back", () => {
     expect(got.ok && got.records.map((a) => [a.record.kind,
       a.record.owner])).toEqual([["talk-held", "account-manager"]]);
   });
-  it("tells it once, and only after a matter is passed up", async () => {
+  it("tells it once, a first seat's own reply too", async () => {
     const x = await supportTalk();
     await marketingAnswerSupport(x.env, drafts(true));
     expect(await talks(x.r)).toHaveLength(1);
     const y = await supportTalk(true, async () => ({ ok: true,
       en: "Here it is.", ar: "تفضل.", settled: true }));
-    expect(await talks(y.r)).toHaveLength(0);
+    const [own] = await talks(y.r);
+    expect([await talks(y.r).then((l) => l.length), own!.asker !== own!.to])
+      .toEqual([1, true]);
   });
   it("the seat above asked again answers again", async () => {
     const x = await supportTalk();

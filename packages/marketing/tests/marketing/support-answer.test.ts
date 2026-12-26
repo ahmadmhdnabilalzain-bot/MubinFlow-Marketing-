@@ -44,6 +44,9 @@ describe("seats answer entries", () => {
       });
       expect(r).toMatchObject({ answered: 1, failed: 0 });
       expect(asked).toEqual(["operations-manager:1"]);
+      expect((await out(w)).filter((m) => m.reason === "support-reply"))
+        .toEqual([]);
+      await confirmed(w.env);
       const reply = (await out(w)).find((m) => m.reason === "support-reply");
       expect(reply).toMatchObject({ to: "visitor@placeholder.example",
         state: "queued", direction: "out",
@@ -52,6 +55,7 @@ describe("seats answer entries", () => {
   it("answers an entry once, however often it runs", async () => {
     const w = await world();
     await marketingAnswerSupport(w.env, settles);
+    await confirmed(w.env);
     const again = await marketingAnswerSupport(w.env, settles);
     expect(again).toEqual({ answered: 0, escalated: 0, held: 0, owner: 0,
       failed: 0, deferred: 0 });
@@ -103,6 +107,7 @@ describe("seats answer entries", () => {
     const r = await marketingAnswerSupport({ ...w.env, ownerDays: 3 },
       never);
     expect(r).toMatchObject({ escalated: 0, owner: 1, held: 0 });
+    await confirmed(w.env);
     const m = (await out(w)).find((x) => x.reason === "support-reply");
     expect(m?.text.en).toContain("within 3 working days");
     const od = await w.store.list("operator-own", "owner-decision");

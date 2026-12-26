@@ -10,6 +10,7 @@ import {
 import { CLIENT } from "./services/m2a-kit";
 import { answer, call, moveOf, talkOf } from "./services/talk-kit";
 import { drafts, only, supportTalk } from "./services/talk-kit-s";
+import { confirmed } from "./support-confirm-kit";
 
 type Talk = Awaited<ReturnType<typeof supportTalk>>;
 
@@ -32,10 +33,13 @@ describe("one road out", () => {
     const x = await supportTalk(true, async () => ({ ok: true,
       en: "It is on the order page.", ar: "هو في صفحة الطلب.",
       settled: true }));
+    // the seat above passes the first seat's own words
+    expect(await replies(x)).toEqual([]);
+    await confirmed(x.env as never, CLIENT);
     const l = await x.r.ports.store.list(CLIENT, "support-reply",
       (r) => r.passed !== undefined);
     expect(l.ok && l.records.map((r) => r.record.passed!.by))
-      .toEqual([x.entry.seat]);
+      .toEqual([x.entry.escalatesTo]);
     expect(await replies(x)).toEqual(["It is on the order page."]);
   });
   it("sends no reply that has no record", async () => {

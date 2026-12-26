@@ -84,6 +84,10 @@ Promise<boolean> {
   }
   if (!prior.some((r) => r.waits || r.id.endsWith("/r9"))
     && t.record.stands !== false) return true;
+  // the owner has answered: the line that says they will is out of date
+  const told = await env.store.get(e.client, "owner-answer", `oa-${e.id}`);
+  if (told.ok) return closed(env, e.client, t.record.id);
+  if (told.code !== "not-found") return false;
   const w = passedOf(t.record);
   if (w === null) {
     return marketingSupportHeld(env.store, e, t.record.to, env.now(),
