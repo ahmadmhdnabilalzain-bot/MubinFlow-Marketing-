@@ -92,7 +92,8 @@ test('words that only say nothing was seen are no verdict', () => {
     'no - لم أنظر.', 'no - لم أر القطعة.', 'no - تعذر فتح الملف.',
     'yes - No file was attached.',
     'no - I was not able to see it.',
-    'no - I can not see it.', 'no - The file would not open.']) assert.deepEqual(door(words), {}, words);
+    'no - I can not see it.',
+    'no - The file would not open.']) assert.deepEqual(door(words), {}, words);
 });
 
 test('a fault that names what is missing stays a fault', () => {
