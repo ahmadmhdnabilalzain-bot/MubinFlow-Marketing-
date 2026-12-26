@@ -1,7 +1,9 @@
 // A ruled approval through the live seat calls (lib/approval-seats.mjs).
 import 'tsx';
 import { seatAsk } from '../lib/approval-seats.mjs';
-import { approve } from '../lib/approval-run.mjs';
+import os from 'node:os';
+import path from 'node:path';
+import { decideOnOrder } from '../lib/approval-gate.mjs';
 import { counted } from './calls.mjs';
 import { matrix } from './approval-kit.mjs';
 import fs from 'node:fs';
@@ -47,12 +49,22 @@ export default async function probe() {
   const call = (a) => (/"(verdict|stance)"/.test(a.task)
     ? look : answer)(a);
   const talks = onDisk([]);
-  await step(() => approve({ artifact: 'copy-deliverable', matrix, agents,
-    talks,
-    ask: seatAsk({ root, docOf: () => 'The hero line.', call,
-      // a stand-in picture: the seats of a visual piece must see one
-      look: async () => [{ name: 'page.png', type: 'image/png',
-        bytes: Buffer.from('png') }] }),
-    rework: async () => {} }), heldWords(talks), SAME);
+  // the order on file, decided and filed as `approve` does it
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'seats-')),
+    'order.json');
+  fs.writeFileSync(file, '{"jobNumber":"J1"}');
+  const decide = async () => {
+    const order = { ...JSON.parse(fs.readFileSync(file, 'utf8')), talks };
+    const save = () => fs.writeFileSync(file, JSON.stringify(order));
+    try {
+      return await decideOnOrder(order, 'copy-deliverable', { matrix, agents,
+        save, ask: seatAsk({ root, docOf: () => 'The hero line.', call,
+          // a stand-in picture: a visual piece's seats must see one
+          look: async () => [{ name: 'page.png', type: 'image/png',
+            bytes: Buffer.from('png') }] }),
+        rework: async () => {} });
+    } finally { save(); }
+  };
+  await step(decide, heldWords(talks), SAME);
   return { third: talks[0] };
 }
