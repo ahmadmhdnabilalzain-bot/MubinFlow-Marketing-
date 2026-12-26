@@ -30,7 +30,6 @@ is copied from them. See `docs/briefs/build-in-code.md`.
 - `makeShip`, `makeSkyline`, `makeArcade`, `makeProps`: seeded models
   (OBJ and MTL out). Same seed, same model.
 
-Proof run: `scripts/proof-textures.ts` (a few paid calls, capped).
 ## Terrain and places (BC-B)
 
 `src/terrain/` does the same job as BlenderGIS (domlysz/BlenderGIS):

@@ -13,8 +13,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const OUT = path.join(root, 'lab/w-gap-image-fx/src');
 const RELAY = 'https://mf-gemini-relay.mubinflow.workers.dev/'
   + 'generativelanguage.googleapis.com/v1beta/interactions';
-const TAIL = ' Real photograph look, sharp, no text, no letters, no logos,'
-  + ' no watermark.';
+export const TAIL = ' Real photograph look, sharp, no text,'
+  + ' no letters, no logos, no watermark.';
 export const SOURCES = [
   ['portrait', '3:4', 'Studio portrait of a man in his thirties with a '
     + 'trimmed beard and a dark roll-neck, side-lit by a warm window, '
@@ -68,7 +68,7 @@ async function make(subject, ratio, gatedFetch, withUsage) {
   // The proxy swaps the dummy key for the real one.
   const key = { authorization: 'Key dummy:dummy' };
   const call = (url, init) => withUsage({ job: 'INT-image-fx',
-    step: 'source', service: 'website', role: 'media-generation',
+    step: 'source', service: 'website', role: 'generation-specialist',
     spend: NO_CAP },
   () => gatedFetch(url,
     { ...init, headers: { ...key, ...init.headers } }));

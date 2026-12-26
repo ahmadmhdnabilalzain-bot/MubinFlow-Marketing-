@@ -58,7 +58,7 @@ JSON (kind, length, LUFS, peak, tags); tests for loudness, clipping,
 length and catalogue; the waveform pictures (small) and the catalogue
 in `lab/w-sound-library/`; audio out of git, listed by sha256 (push
 to the private references repo under ours/ if you have access).
-Read `skills/sound-designer/` first and follow it.
+Read `skills/sound-design/` first and follow it.
 In scope: `tools/sound-library.mjs`, `tools/lib/sound/`,
 `tools/sound-library.test.mjs`, `lab/w-sound-library/`.
 Out of scope: every package (read only).

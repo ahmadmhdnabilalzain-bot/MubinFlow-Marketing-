@@ -20,8 +20,8 @@ en /owner/quality: 200 dir=ltr kpis=5 rows=5 vat=false
 ar /owner/quality: 200 dir=rtl kpis=5 rows=5 vat=false
 en /owner/standing: 200 dir=ltr kpis=3 rows=3 vat=false
 ar /owner/standing: 200 dir=rtl kpis=3 rows=3 vat=false
-en /owner/agents: 200 dir=ltr kpis=3 rows=31 vat=false
-ar /owner/agents: 200 dir=rtl kpis=3 rows=31 vat=false
+en /owner/agents: 200 dir=ltr kpis=3 rows=every-agent vat=false
+ar /owner/agents: 200 dir=rtl kpis=3 rows=every-agent vat=false
 en /owner/rules: 200 dir=ltr kpis=5 rows=93 vat=false
 ar /owner/rules: 200 dir=rtl kpis=5 rows=93 vat=false
 en /owner/reports?subject=costs: 200 dir=ltr kpis=4 rows=26 vat=false

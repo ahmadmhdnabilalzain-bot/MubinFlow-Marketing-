@@ -20,19 +20,19 @@
    "date": "2026-12-24",
    "places": [
     {
-     "file": "skills/trend-analyst/playbooks/new-client-baseline.md",
+     "file": "skills/trends/playbooks/new-client-baseline.md",
      "line": 17,
      "says": ["five stored leaders (org/category-rivals.json)"],
      "becomes": "one list, named the same in both"
     },
     {
-     "file": "skills/trend-analyst/playbooks/weekly-trend-watch.md",
+     "file": "skills/trends/playbooks/weekly-trend-watch.md",
      "line": 11,
      "says": ["research-dossier (its five city leaders)"],
      "becomes": "one list, named the same in both"
     },
     {
-     "file": "skills/trend-analyst/playbooks/read-named-accounts.md",
+     "file": "skills/trends/playbooks/read-named-accounts.md",
      "line": 11,
      "says": ["five leaders named in the research-dossier"],
      "becomes": "one list, named the same in both"

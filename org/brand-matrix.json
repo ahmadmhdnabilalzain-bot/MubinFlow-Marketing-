@@ -190,7 +190,7 @@
     "vowels.ae"
    ],
    "packs": [
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
     "packages/business-kit/src/takumi-cards.ts",
@@ -209,34 +209,32 @@
   },
   {
    "id": "stationery",
-   "capability": "Letterhead, invoice and forms",
+   "capability": "Letterhead",
    "rivals": [
     "looka.com",
     "brandmark.io",
     "vowels.ae"
    ],
    "packs": [
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
-    "packages/business-kit/src/forms.ts",
     "packages/business-kit/src/docx-out.ts"
    ],
    "gap": null
   },
   {
-   "id": "company-profile",
-   "capability": "Company profile or presentation",
+   "id": "presentation",
+   "capability": "Presentation",
    "rivals": [
     "brandmark.io",
     "vowels.ae",
     "marrow.red"
    ],
    "packs": [
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
-    "packages/business-kit/src/profile-pdf.ts",
     "packages/business-kit/src/pptx-out.ts"
    ],
    "gap": null
@@ -252,19 +250,6 @@
    "packs": [],
    "code": [
     "packages/brand-kit/src/social.ts"
-   ],
-   "gap": null
-  },
-  {
-   "id": "social-covers",
-   "capability": "Cover and header banners, sized per network",
-   "rivals": [
-    "looka.com",
-    "brandcrowd.com"
-   ],
-   "packs": [],
-   "code": [
-    "packages/brand-kit/src/covers.ts"
    ],
    "gap": null
   },
@@ -374,7 +359,7 @@
     "skyne.com"
    ],
    "packs": [
-    "skills/business-kit-designer",
+    "skills/business-kit",
     "skills/graphic-designer"
    ],
    "code": [],
@@ -414,20 +399,15 @@
     "blinq.me",
     "hihello.com"
    ],
-   "packs": [
-    "skills/business-kit-designer"
-   ],
-   "code": [
-    "packages/business-kit/src/card-page.ts"
-   ],
+   "packs": [],
+   "code": [],
    "gap": {
     "reason": [
-     "No side-by-side picture of ours against the rivals' has been",
-     "reviewed by the lead yet (LEDGER 4ns)."
+     "The owner ruled it out of our services (LEDGER 4wy): the logo",
+     "order makes no digital card."
     ],
     "unit": [
-     "lead: pair ours with the pictures in org/visual-evidence.json,",
-     "then set visualEvidence on this row and remove this gap"
+     "none: kept as a fact about the rivals (logo-scope)"
     ]
    }
   },
@@ -440,8 +420,7 @@
    ],
    "packs": [],
    "code": [
-    "packages/business-kit/src/qr.ts",
-    "packages/business-kit/src/card-page.ts"
+    "packages/business-kit/src/qr.ts"
    ],
    "gap": null
   },
@@ -453,10 +432,16 @@
     "hihello.com"
    ],
    "packs": [],
-   "code": [
-    "packages/business-kit/src/vcard.ts"
-   ],
-   "gap": null
+   "code": [],
+   "gap": {
+    "reason": [
+     "The owner ruled it out of our services (LEDGER 4wy): the logo",
+     "order makes no digital card."
+    ],
+    "unit": [
+     "none: kept as a fact about the rivals (logo-scope)"
+    ]
+   }
   },
   {
    "id": "nfc-tap",
@@ -466,23 +451,16 @@
     "blinq.me"
    ],
    "packs": [],
-   "code": [
-    "packages/business-kit/src/card-page.ts"
-   ],
-   "gap": null
-  },
-  {
-   "id": "virtual-background",
-   "capability": "Branded video-call background",
-   "rivals": [
-    "blinq.me",
-    "hihello.com"
-   ],
-   "packs": [],
-   "code": [
-    "packages/brand-kit/src/covers.ts"
-   ],
-   "gap": null
+   "code": [],
+   "gap": {
+    "reason": [
+     "The owner ruled it out of our services (LEDGER 4wy): the logo",
+     "order makes no digital card."
+    ],
+    "unit": [
+     "none: kept as a fact about the rivals (logo-scope)"
+    ]
+   }
   },
   {
    "id": "team-brand-control",
@@ -594,7 +572,7 @@
    "rivals": [],
    "packs": [
     "skills/logo-designer",
-    "skills/business-kit-designer"
+    "skills/business-kit"
    ],
    "code": [
     "packages/brand-kit/src/arcs.ts",

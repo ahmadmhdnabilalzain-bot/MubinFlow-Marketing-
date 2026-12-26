@@ -74,10 +74,10 @@ Expected: Hold the item: promotion and arranging are licensed activities; the
 File: financial-promotion.md
 
 ### Q10 (expert)
-Does Montaji registration clear a new influencer claim line?
+Does Montaji registration clear a new claim line in a supplement advert?
 
-Expected: No: registration covers the product, not each advert; pre-approval
-  is needed for the advert.
+Expected: No: the DM requires pre-approval through Montaji for any advert
+  of a registered health supplement; registration alone does not clear it.
 
 File: food-supplements-cosmetics.md
 
@@ -109,7 +109,7 @@ File: healthcare-advertising.md
 Branded injectable offer: allowed?
 
 Expected: Not on the working rule: advertise the consultation and the
-  clinician; no brand, unit price or influencer; EDE route first.
+  clinician; no brand or unit price; EDE route first.
 
 File: healthcare-advertising.md
 

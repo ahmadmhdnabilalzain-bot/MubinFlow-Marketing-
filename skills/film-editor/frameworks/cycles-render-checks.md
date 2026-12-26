@@ -72,4 +72,4 @@ From the Cycles manual [S35462] [S35463]:
    object, baked physics, lights parented to the camera or not.
 3. The frame rate of the plate it is to sit beside.
 Link back to the [faults](generated-faults.md) when a frame shows a
-fault, and to the compositor for added blur.
+fault, and to compositing for added blur.

@@ -78,7 +78,7 @@ export const repeatedOf = (text) => ONCE.filter((re) => (
 
 test('no agent file carries a stale owner-rule phrase', () => {
   const all = agents();
-  assert.ok(all.length >= 30, 'agent files found');
+  assert.equal(all.length, 23, 'agent files found');
   for (const [d, text] of all) assert.deepEqual(staleOf(text), [], d);
 });
 

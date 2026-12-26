@@ -14,8 +14,8 @@ staging test, freeze, checks at 1, 4 and 24 hours; 7-day warning noted.
 
 Must: Opens trademark-policy.md. Keywords are not restricted on Google but
 restriction is on ad text, on complaint; resellers allowed on a page that
-sells and shows prices and is clear it is a reseller; Microsoft differs (ad
-text, comparison needs substantiation); complaint route with dated captures;
+sells and shows prices and is clear it is a reseller; a comparison needs
+substantiation; complaint route with dated captures;
 counsel for the law; not legal advice line.
 
 ## U06-P3

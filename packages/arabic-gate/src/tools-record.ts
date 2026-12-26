@@ -2,6 +2,7 @@
 // open-source checkers alone, no judged seat. It names the exact text
 // (by hash), each tool with its version and what it found, and the
 // findings a named reason clears. Pure: it reads a record, runs no tool.
+import { MARKETING_RUNAWAY_CHARS } from "@payroll/contract";
 import { z } from "zod";
 import { judgedProblems } from "./judged-lines";
 import { marketingArabicTextHash } from "./text-hash";
@@ -10,11 +11,12 @@ import type { MarketingArabicLine } from "./types";
 const Found = z.strictObject({
   tool: z.enum(["hunspell", "languagetool", "camel"]),
   line: z.string().min(1).max(80),
-  excerpt: z.string().max(5000), message: z.string().max(300),
-  fix: z.string().max(300).optional(),
+  excerpt: z.string().max(5000), message: z.string().max(
+    MARKETING_RUNAWAY_CHARS),
+  fix: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
   /** Why this finding is not a fault in the text (correct Arabic the
    * tool's dictionary lacks, or a rule that misfires); none = open. */
-  clearedBecause: z.string().min(8).max(300).optional(),
+  clearedBecause: z.string().min(8).max(MARKETING_RUNAWAY_CHARS).optional(),
 });
 const Tool = z.strictObject({
   tool: z.enum(["hunspell", "languagetool", "camel"]),

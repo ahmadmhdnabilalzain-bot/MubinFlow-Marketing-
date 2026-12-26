@@ -34,13 +34,9 @@ const table = {
     socialCovers: count((p) => /^social\/.*-\d+x\d+-/.test(p)),
     appIcons: count((p) => /^(app|icons)\//.test(p)),
     businessCards: count((p) => /^print\/card-/.test(p)),
-    digitalCardPages: count((p) => /^card\/.*\.html$/.test(p)),
-    vcards: count((p) => /^vcard\//.test(p)),
-    nfcRecords: count((p) => /^nfc\//.test(p)),
     qrCodes: count((p) => /^qr\//.test(p)),
     emailSignatures: count((p) => /^signature\/.*\.html$/.test(p)),
     letterheads: count((p) => /^letterhead\//.test(p)),
-    profiles: count((p) => /^profile\//.test(p)),
     decks: count((p) => /^deck\//.test(p)),
   },
   has: {

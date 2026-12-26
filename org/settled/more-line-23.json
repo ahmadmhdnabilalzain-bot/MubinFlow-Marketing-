@@ -32,32 +32,7 @@
    "authority": [
     "LEDGER 4gi; the settled entry on Affinity and Adobe"
    ],
-   "places": [
-    {
-     "dir": "skills/cro-specialist/library/f5",
-     "file": "feature-flags.md",
-     "line": 85,
-     "says": "a hosted free tier goes to the managing-director agent"
-    },
-    {
-     "dir": "skills/cro-specialist/library/f5",
-     "file": "growthbook-setup.md",
-     "line": 70,
-     "says": "the managing-director agent settles ... any spend"
-    },
-    {
-     "dir": "skills/cro-specialist/library/j8",
-     "file": "listing-tests.md",
-     "line": 60,
-     "says": "the managing-director agent settles spend"
-    },
-    {
-     "dir": "skills/cro-specialist/library/f5",
-     "file": "test-engineering.md",
-     "line": 95,
-     "says": "Paid tools (...): needs the owner."
-    }
-   ]
+   "places": []
   }
  ]
 }

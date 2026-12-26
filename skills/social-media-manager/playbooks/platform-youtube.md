@@ -70,8 +70,8 @@ quoting a limit to a client.
 Long form: the report's "Intro" is the share still watching after 30
 seconds, and the first leak is an opening that does not match the title
 and thumbnail, so open on what the title promised. Move the best
-content earlier because audiences shrink with length. For a talk or
-podcast, give a cold open (the best line first), chapters, the
+content earlier because audiences shrink with length. For a talk, give a cold
+open (the best line first), chapters, the
 sponsor mention placed on purpose and clip hooks cut for Shorts
 [judgment]. Shorts: "jump in", tight framing, audio that announces
 itself, a real person using the product. [S175] The paid-promotion
@@ -149,7 +149,7 @@ of 100 uploads a day at 1 unit each; comment writes cost 50 units.
   a question.
 - Launch or event inside a week: Shorts plus a vertical live. Not
   long-form: it needs weeks to rank.
-- Talk, panel or podcast: one long video, chapters, three clips as
+- Talk or panel: one long video, chapters, three clips as
   Shorts. Not Shorts only: the search value is lost.
 - Sensitive topic or a wave of abuse: Hold all, blocked words, hold
   links. Not None or Basic: the first insult shows before anyone looks.

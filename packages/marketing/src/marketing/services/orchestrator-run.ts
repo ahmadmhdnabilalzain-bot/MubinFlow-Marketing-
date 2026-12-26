@@ -78,7 +78,7 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   task: task.id, agent: task.agent, model: "none", state: "failed",
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
   actualCost: 0, startedAt: at, endedAt: at,
-  errorData: why.replace(/[^\x20-\x7e]/g, "?").slice(0, 400) || "failed" };
+  errorData: why.replace(/[^\x20-\x7e]/g, "?") || "failed" };
   await p.store.create(task.client, "agent-run", run);
 }
 
@@ -139,7 +139,7 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
   }
   const waits = await waitsForColleague(p, client, task.id);
   const owed = waits ? []
-    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+    : await marketingTalksOwed(p.store, task);
   const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
     await failedRun(p, task, owed.length > 0

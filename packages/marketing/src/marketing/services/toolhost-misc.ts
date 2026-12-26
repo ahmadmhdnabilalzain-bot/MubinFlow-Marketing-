@@ -1,10 +1,12 @@
 // The three small tools: say how a task stands, hand a matter on, and
 // ask a linked platform a read-only question.
+import { marketingFirstPart, marketingNextPart, type MarketingPart }
+  from "@payroll/contract";
 import type {
   MarketingEscalateInput, MarketingPlatformReadInput,
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
-import { marketingTalkOpen } from "@payroll/engine/marketing";
+import { marketingTalkDue, marketingTalkOpen } from "@payroll/engine/marketing";
 import { marketingBriefAsks } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
@@ -19,7 +21,6 @@ import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
-import { marketingToldCut } from "./told-cut";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
@@ -86,7 +87,7 @@ async function cancelTask(env: MarketingToolEnv, tx: Tx,
       + "cancelled" : null;
   if (why !== null) return marketingRefuse("already-decided", why);
   const { blockedReason: _r, blockedAt: _a, ...rest } = s;
-  const note = marketingToldCut(i.note ?? "", 200);
+  const note = i.note ?? "";
   const w = await tx.replace(run.client, "task",
     { ...rest, state: "cancelled", blockedNote: note }, t.version);
   if (!w.ok) return marketingRefuse("store-failed", w.message);
@@ -152,8 +153,9 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
     + `\`consult_answer\` (consult "${key}"): your decision.`;
   const talk = marketingTalkOpen({ id: key, client: run.client,
     channel: "escalation", opener: run.agent, to: i.to,
-    question: `Escalated: ${i.reason}.`, event: "answerer",
-    askerTask: run.task.id,
+    // a fact from the closed list of reasons, not the agent's speech
+    event: "answerer",
+    question: `Escalated: ${i.reason}.`, askerTask: run.task.id,
     consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
   const r = await ports.store.transaction(run.client, async (tx) => {
     const job = run.task.jobNumber;
@@ -223,6 +225,19 @@ export async function marketingBriefFieldIn(env: MarketingToolEnv,
   return hit?.field ?? null;
 }
 
+/** The id the matter is under now: the first of its line whose talk has
+ * not ended. An ended talk is kept, never taken for a new escalation. */
+async function matterKey(env: MarketingToolEnv, matter: string[]) {
+  const { run, ports } = env;
+  for (let n = 1; ; n += 1) {
+    const key = marketingKeyedId("escalation", run.client, ...matter,
+      ...(n === 1 ? [] : [String(n)]));
+    const t = await ports.store.get(run.client, "consult", key);
+    if (!t.ok || t.record.state !== "confirmed"
+      || marketingTalkDue(t.record)) return key;
+  }
+}
+
 /** `escalate`: a task to an agent, or an inbox item to a person; never
  * both, and never for another client. */
 export async function marketingToolEscalate(env: MarketingToolEnv,
@@ -247,26 +262,29 @@ export async function marketingToolEscalate(env: MarketingToolEnv,
       + '"figures not read: no source connected", add the open item, and '
       + "go on with the document");
   }
-  const key = marketingKeyedId("escalation", env.run.client,
-    env.run.task.id, String(i.to), i.reason,
-    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-");
+  const key = await matterKey(env, [env.run.task.id, String(i.to), i.reason,
+    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-"]);
   return i.to === "person" ? toPerson(env, i, key)
     : toAgent(env, i, key);
 }
 
-/** Cuts a platform's answer to `max` characters of its JSON text. */
-function cut(v: unknown, max: number): { text: string; cut: boolean } {
-  const s = JSON.stringify(v) ?? "null";
-  return { text: s.slice(0, max), cut: s.length > max };
-}
-
 /** `platform_read`: one read-only question to a linked platform, for the
- * task's client; the answer is data, cut to a size. It changes nothing. */
+ * task's client; the data comes in parts where long. Changes nothing. */
 export async function marketingToolPlatform(env: MarketingToolEnv,
   i: MarketingPlatformReadInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
+  }
+  const { part = 1, ...asked } = i;
+  const key = `platform:${JSON.stringify(asked)}`;
+  const data = (k: MarketingPart) => marketingOk({ output: { asData: true,
+    platform: i.platform, question: i.question, dataText: k.text,
+    part: k.part, parts: k.parts } });
+  if (part > 1) {
+    const k = marketingNextPart(run, key, part);
+    return k ? data(k) : marketingToolNo("bad-input", "there is no such "
+      + "part: read part 1 first, which says how many there are");
   }
   const link = await ports.store.get(run.client, "connection", i.platform);
   if (!link.ok || link.record.state !== "linked") {
@@ -277,8 +295,6 @@ export async function marketingToolPlatform(env: MarketingToolEnv,
     return marketingToolNo(r.code === "rate-limited" ? "over-quota"
       : "store-failed", r.message);
   }
-  const max = env.opts.readBytes ?? 8000;
-  const c = cut(r.answer.data, max);
-  return marketingOk({ output: { asData: true, platform: i.platform,
-    question: i.question, dataText: c.text, cut: c.cut, cutTo: max } });
+  return data(marketingFirstPart(run, key,
+    JSON.stringify(r.answer.data) ?? "null", env.opts.readBytes ?? 8000));
 }

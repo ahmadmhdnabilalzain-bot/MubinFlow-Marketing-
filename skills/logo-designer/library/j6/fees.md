@@ -47,7 +47,7 @@ first. Another: forgetting rights and fonts
 ## Worked example (invented)
 
 Mirsaal courier brief. Scope line: five routes, two revision rounds
-(a swap to another route counts as one), a van door and an app icon as
+(a swap to another route counts as one), a van door and a home-screen icon as
 the applications, the files of the file matrix, rights written.
 Excludes: the font licence, trade mark filing. The client sees what
 the order holds before any drawing starts; nothing in the note is a

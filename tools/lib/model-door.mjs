@@ -101,11 +101,10 @@ export function packHash(root, id) {
 
 /** The roster agent a role names, or a refusal. */
 export function agentOf(role, root = REPO) {
-  const reg = registry(root);
-  const id = reg.aliases?.[role] ?? role;
+  const id = role;
   if (!id || !fs.existsSync(path.join(root, "agents", id, "agent.md"))) {
     throw new DoorRefusal(`role "${role ?? "none"}" is not a roster `
-      + "agent and has no alias in org/model-door.json");
+      + "agent");
   }
   return id;
 }
@@ -338,7 +337,7 @@ export function assemble(role, root = REPO, opts = {}) {
     ...(brief ? { brief: brief.pending ? { pending: true }
       : { sha256: brief.sha256, version: brief.version,
         amendments: brief.amendments } } : {}),
-    checks: (reg.uncheckedSeats ?? []).includes(role) ? []
+    checks: opts.blind === true ? []
       : mods.filter((x) => x.m.check && (!x.m.checkRoles
         || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }

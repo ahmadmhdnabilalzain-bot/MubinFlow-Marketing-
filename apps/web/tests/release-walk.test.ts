@@ -19,6 +19,7 @@ import { actOn } from "../src/server/social-view";
 import { keepZip } from "../src/server/zip-store";
 import { readMark } from "../../../tools/lib/watermark.mjs";
 import { CLIENT, jobWorld } from "./job-world";
+import { asSold } from "./social-sold";
 
 const seats = new Map<string, unknown>();
 vi.mock("../src/server/api-v1", async (orig) => ({
@@ -61,7 +62,7 @@ beforeAll(async () => {
     revise: async (_c, _o, p) => p,
     deliver: async () => ({ ok: true, ref: keepZip(CLIENT, zip),
       bytes: zip.length, sha256: sha(zip) }) });
-  tick = socialTick(rec, ports, CLIENT);
+  tick = socialTick(rec, asSold(ports, 2), CLIENT);
 }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 

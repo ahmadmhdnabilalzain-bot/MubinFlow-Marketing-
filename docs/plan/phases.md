@@ -1,7 +1,7 @@
 # The plan in six phases
 
 The owner's plan, in his words:
-`docs/direction/2026-12-06-owner-direction-49.md` (`LEDGER.md` 4bd,
+`docs/history/chat-owner-2026-12-06-49.md` (`LEDGER.md` 4bd,
 4be). This page turns it into work. It replaces the order of work
 in `stronger-than-any-agency.md`; that page's measures still hold.
 
@@ -79,7 +79,7 @@ editor; reviewers and signers; "let the expert decide".
   film, animation, carousels, pictures) is chosen from what works
   for the leaders and for the client's own best posts, with the
   evidence beside each choice.
-- 2.2 A trend and culture analyst: what is rising in the field, the
+- 2.2 A social media manager: what is rising in the field, the
   city and each platform (sounds, formats, subjects, the Emirates'
   calendar), feeding the calendar's open slots daily.
 - 2.3 For every piece: the hook, the cover and its words, a caption
@@ -150,8 +150,8 @@ engine with a draft engine behind it; sound to a loudness target.
   from our timeline, grade, transitions, titles, mix, render to
   the delivery profile), Blender as the second engine; a machine
   starts for a job and stops after it.
-- 4.2 The finishing agents: film editor, colourist, sound designer
-  and mixer, compositor.
+- 4.2 The finishing agents: film editor, film
+  editor, film-editor.
 - 4.3 Sound: a voice for each brand, effects to picture, music,
   the mix.
 - 4.4 Repair and finish by model: enlargement, added frames,

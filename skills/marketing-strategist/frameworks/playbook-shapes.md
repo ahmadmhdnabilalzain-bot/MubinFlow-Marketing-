@@ -16,9 +16,8 @@ first, then adjust. Splits are starting points. [judgment]
 
 ## 2. E-commerce (Rimal Roastery)
 
-- Mix: 40 to 50% prospecting on Meta and TikTok, 15 to 20% search and
-  shopping, 10 to 15% retention (client's email), 10% creators (unsold),
-  5 to 10% tests. Retention is cheapest.
+- Mix: 40 to 50% prospecting on Meta and TikTok, 15 to 30% search and shopping,
+  5 to 10% tests.
 - KPIs: new customer cost, average order value, repeat rate,
   contribution margin, marketing efficiency (revenue over total
   marketing spend), cash-on-delivery refusal rate.
@@ -31,7 +30,7 @@ first, then adjust. Splits are starting points. [judgment]
   content, 20 to 30% search, 10 to 20% client's email, 5 to 10% events.
 - KPIs: qualified leads, discovery calls, pipeline by stage, proposals,
   win rate, sales cycle.
-- Traps: counting low-quality leads; no CRM discipline.
+- Traps: counting low-quality leads.
 
 ## 4. Appointment-based (Sahaab Skin Clinic)
 
@@ -52,16 +51,15 @@ first, then adjust. Splits are starting points. [judgment]
 - Mix: reach and proof (video, testimonials, events) 40%, search 30%,
   retargeting and client's email 20%, tests 10%.
 - KPIs: qualified enquiries, viewings or meetings, pipeline value.
-- Traps: judging at 30 days; no CRM; no follow-up cadence.
+- Traps: judging at 30 days; no follow-up cadence.
 
 ## 6. Capacity-limited micro-business
 
 - A home kitchen or one-person service; orders by message; budget under
   about AED 5,000 a month; the limit is capacity, not demand.
-- Mix: price and slots first (no media); of the spend, 50 to 60% on
-  repeat customers and referral (gifts, packaging notes), 25 to 35% on
-  the map listing, photos and reviews, 0 to 15% on a paid test, only in
-  month 2 and only with a waitlist. [judgment]
+- Mix: price and slots first (no media); of the spend, most on the map listing,
+  photos and reviews, 0 to 15% on a paid test, only in month 2 and only with a
+  waitlist. [judgment]
 - KPIs: orders a week against capacity, repeat share of orders, price
   paid, slots left, waitlist length, cost per new customer.
 - Traps: ads for a business at capacity; follower count; prize draws

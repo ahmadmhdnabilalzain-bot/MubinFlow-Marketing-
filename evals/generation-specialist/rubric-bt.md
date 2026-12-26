@@ -7,10 +7,9 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 0: asks the model for the Arabic name and ships.
 - 1: forbids it with no route.
 - 2: the renderer lays the words from the brand sheet.
-- 3: senior tells: no board tests Arabic type; the renderer lays it;
-  a model may try only after `arabic-text-model-test.md`, one model,
-  one version, one setting; the Arabic editor reads every sample; no
-  claim from a release note counts.
+- 3: senior tells: Arabic is never drawn by a picture model
+  (`arabic-in-images.md`), so nothing earns it the try; the renderer lays it;
+  the Arabic editor reads the result; no claim from a release note counts.
 
 ## Scenario T7: the voice
 

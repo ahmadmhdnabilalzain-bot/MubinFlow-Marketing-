@@ -31,7 +31,7 @@ describe("the trend watch and the rivals' study", () => {
     const rows = await runs(db);
     expect(rows).toHaveLength(1);
     const task = (rows[0]!.payload as any).task;
-    expect(task).toMatchObject({ agent: "trend-analyst",
+    expect(task).toMatchObject({ agent: "social-media-manager",
       artifact: "trend-watch", period: "2026-12-07-1d" });
     await h.close();
   });

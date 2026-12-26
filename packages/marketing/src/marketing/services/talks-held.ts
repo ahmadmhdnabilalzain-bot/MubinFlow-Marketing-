@@ -3,30 +3,26 @@
 // in words is the way out; no time and no silent closing releases it.
 import { MarketingAlarm } from "@payroll/contract";
 import {
-  marketingAlarmWords, marketingAnswerBy, marketingMarkOf,
-  marketingTalkNeedsPerson,
-  marketingTalkRetries, marketingTalkDue, marketingTalkRetry,
+  marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
+  marketingTalkRetries, marketingTalkDue, marketingTalkFiled,
+  marketingTalkRetry, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
-import { marketingToldCut } from "./told-cut";
 
 /** The alarm of this hold of `t`: a later hold has its own. */
 export function marketingTalkHeldSubject(t: MarketingTalk): string {
   const n = marketingTalkRetries(t);
   const again = n ? ` #${n + 1}` : "";
-  const name = `talk ${t.id}`, room = 80 - again.length;
-  if (name.length <= room) return name + again;
-  // cut names keep the whole id's mark, so no two talks share a row
-  const mark = ` ${marketingMarkOf(t.id)}`;
-  return marketingToldCut(name, room - mark.length) + mark + again;
+  return `talk ${t.id}` + again;
 }
 
 /** The alarm of a ruling its maker has not acted on: one a task placed. */
 export const marketingTalkActSubject = (t: MarketingTalk) =>
-  marketingToldCut(`act ${t.consultTask}`, 80);
+  // the task it waits on: the asker's read once a version is filed
+  `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
 
 type Shelf = MarketingAlarm["shelf"];
 
@@ -37,7 +33,7 @@ export async function marketingHeldAlarm(store: MarketingStore,
   owner: MarketingAlarm["owner"] = "account-manager"): Promise<boolean> {
   const alarm = MarketingAlarm.parse({ client, kind: "talk-held", subject,
     raisedAt: at, answerBy: marketingAnswerBy(at),
-    figures: marketingToldCut(figures, 400),
+    figures,
     clientWords: marketingAlarmWords("talk-held", what),
     owner, ...shelf ? { shelf } : {} });
   const w = await store.create(client, "alarm", alarm);
@@ -74,6 +70,22 @@ export async function marketingTalkReleased(store: MarketingStore,
   return a ? marketingTalkRetry(t, a.at, { by: a.by, words: a.words }) : t;
 }
 
+/** A task blocked for leaving the talk owed is placed again. */
+async function queuedAgain(store: MarketingStoreOps, client: string,
+  t: MarketingTalk): Promise<boolean> {
+  for (const id of [t.consultTask, t.askerTask]) {
+    const got = await store.get(client, "task", id);
+    if (!got.ok || got.record.blockedReason !== "no-progress"
+      || !marketingTalkWaits(t).includes(got.record.agent)) continue;
+    const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest }
+      = got.record;
+    const w = await store.replace(client, "task",
+      { ...rest, state: "queued" }, got.version);
+    if (!w.ok) return false;
+  }
+  return true;
+}
+
 /** The answer to a talk-held alarm releases its talk, once, the words
  * filed as the speaker's own turn. False where no shelf knows it. */
 export async function marketingTalkHeldRelease(store: MarketingStoreOps,
@@ -87,9 +99,9 @@ export async function marketingTalkHeldRelease(store: MarketingStoreOps,
     marketingTalkDue(t) && marketingTalkActSubject(t) === alarm.subject);
   if (!owed.ok) return false;
   for (const { record, version } of l.records) {
-    const w = await store.replace(client, "consult",
-      marketingTalkRetry(record, at, { by, words }), version);
-    if (!w.ok) return false;
+    const next = marketingTalkRetry(record, at, { by, words });
+    const w = await store.replace(client, "consult", next, version);
+    if (!w.ok || !await queuedAgain(store, client, next)) return false;
   }
   return l.records.length + owed.records.length > 0
     || alarm.shelf !== undefined;

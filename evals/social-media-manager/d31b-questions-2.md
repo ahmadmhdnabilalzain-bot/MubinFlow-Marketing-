@@ -55,76 +55,29 @@ Expected: No; give a baseline-based range.
 
 File: playbooks/instagram-account-stages.md
 
-### D31b-Q37 (expert)
-What can a collab post not do?
-
-Expected: Be scheduled; it is published live; it invites up to three
-co-authors.
-
-File: playbooks/brand-collaborations.md
-
-### D31b-Q38 (expert)
-What happens with the label for a partner brand until approval?
-
-Expected: It shows without the brand name until the brand approves the first
-tag.
-
-File: playbooks/brand-collaborations.md
-
-### D31b-Q39 (selection)
-A partner will not label a swap: proceed?
-
-Expected: Stop; hidden swaps are a rejected tactic.
-
-File: playbooks/brand-collaborations.md
-
 ### D31b-Q40 (expert)
-How does Effie judge and weight cases?
+What are the five tests of a strong idea?
 
-Expected: Three rounds; four scores per case from the Effie Framework,
-weighted toward results; creative and written case both judged; a category can
-have zero winners.
+Expected: One sentence a stranger repeats, a true insight from the client's
+data, craft in the first second, a mechanic the brand owns, a result with a
+control.
 
-File: frameworks/award-craft.md
+File: frameworks/idea-tests-and-results-note.md
 
 ### D31b-Q41 (expert)
-What is a result-first case?
+What does writing a results note results-first mean?
 
 Expected: Write the results with baseline, period and source first, then the
 insight and idea that lead to them.
 
-File: frameworks/award-craft.md
+File: frameworks/idea-tests-and-results-note.md
 
 ### D31b-Q42 (selection)
-Strong craft with only reach results: enter an effectiveness category?
+Strong craft with only reach results: what is claimed?
 
-Expected: No; keep a case note for the client.
+Expected: Reach only; no business effect.
 
-File: frameworks/award-craft.md
-
-### D31b-Q43 (expert)
-How is a creator's kit verified?
-
-Expected: Check the kit's median against the visible views of the last ten
-public posts; a gap over a third in the creator's favour means the best posts
-were used.
-
-File: frameworks/creator-media-kit.md
-
-### D31b-Q44 (expert)
-How are usage rights priced?
-
-Expected: As separate lines: organic, paid with platform permission and
-period, exclusivity.
-
-File: frameworks/creator-media-kit.md
-
-### D31b-Q45 (selection)
-A creator with no insights: guess from followers?
-
-Expected: Decline.
-
-File: frameworks/creator-media-kit.md
+File: frameworks/idea-tests-and-results-note.md
 
 ### D31b-Q46 (expert)
 What is the stress test of an idea?

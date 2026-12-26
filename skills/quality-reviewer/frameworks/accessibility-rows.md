@@ -52,7 +52,7 @@ passed, with the evidence. Shared method: the
   upload), not a conversion you made: the general-flash and the
   red-flash tests, counting flashes in any one-second window with
   `scripts/flash-window.mjs <fps> <frames...>`; over three fails.
-  The thresholds and test method are in the colourist pack file
+  The thresholds and test method are in the colour-grading pack file
   `frameworks/photosensitivity-flash-tests.md` (plain text).
   No test upload possible: `not checked: platform re-encode`, hold
   ([audit a film](../playbooks/audit-finished-film.md)).

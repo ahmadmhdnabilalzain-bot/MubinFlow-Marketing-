@@ -113,8 +113,11 @@ describe("a question of the signed brief", () => {
       { chat: "facts", job: q!.job }, text);
     expect(await say("Pay with 4111 1111 1111 1111"))
       .toMatchObject({ ok: false, code: "card" });
-    expect(await say("Can you also design a menu?"))
+    // more of what we make is a new order; what we do not make is said so
+    expect(await say("Can you also design a business card?"))
       .toMatchObject({ ok: false, code: "new-order" });
+    expect(await say("Can you also design a menu?"))
+      .toMatchObject({ ok: false, code: "not-offered" });
     expect((await openQuestionFor(w.owner, CLIENT))?.job).toBe(q!.job);
     expect(await say("We close on Mondays")).toMatchObject({ ok: true });
     expect((await openQuestionFor(w.owner, CLIENT))?.job).not.toBe(q!.job);

@@ -1,7 +1,7 @@
 2026-12-17
 validate-pack on real packs (3g lint, run via script):
 ffmpeg 2 skills/ffmpeg/encoding-h264.md:163
-business-kit-designer 1 skills/business-kit-designer/examples/warda-small-budget-triage.md:4
+logo-designer 1 skills/business-kit/examples/warda-small-budget-triage.md:4
 app-marketing 1 skills/app-marketing/launch-and-audit-playbook.md:60
 out-of-home 1 skills/out-of-home/reading-a-spec-sheet.md:67
 taste 4 skills/taste/library/websites/index.md:222

@@ -3,7 +3,7 @@
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
 import {
-  marketingHeldAlarm, marketingToldCut,
+  marketingHeldAlarm,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
@@ -39,7 +39,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const job = row.order ?? order;
     // the row's own time: an old answer releases no later hold, and the
     // same row read twice raises one alarm
-    const name = `${marketingToldCut(`run ${job} ${row.matter}`, 59)} `;
+    const name = `run ${job} ${row.matter} `;
     const old = await e.host.ports.store.get(client, "alarm",
       `talk-held/${name}${row.at}`);
     // a row that outlived its answer is a new hold, never the old one

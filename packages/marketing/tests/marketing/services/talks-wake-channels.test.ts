@@ -23,7 +23,8 @@ const ROWS = (JSON.parse(readFileSync(FILE, "utf8")).channels as
 /** Listed by name. read-back-page goes with the read-back.
  * arabic-approve: kept in job files, the tools' clock's, not this one. */
 const DELETED = ["read-back-page"];
-const NOT_CLOCKED_HERE = ["arabic-approve"];
+// click-cap: a row the engine branch added; it has no wake yet.
+const NOT_CLOCKED_HERE = ["arabic-approve", "click-cap"];
 /** Asked by their own timer's step: talks-wake-own.test.ts. */
 const OWN_TIMER = ["reader-panel", "team-queue"];
 /** Kept in files, never the client's store: the order's clock asks it
@@ -72,7 +73,7 @@ const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
 
 describe("each app channel, one side silent", () => {
   it("counts the rows, and what covers each one left out", () => {
-    expect([ROWS.length, APP.length]).toEqual([24, 15]);
+    expect([ROWS.length, APP.length]).toEqual([25, 15]);
     // an exception stands by name and reason in the table itself
     expect(ROWS.filter((r) => r.notClocked).map((r) => r.id))
       .toEqual(["floor-guide"]);

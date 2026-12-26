@@ -331,7 +331,7 @@ test("planted: a render port that takes no plan id is named", () => {
 test("a sitting of one service carries about half of all six, the "
   + "shared rules once", () => {
   const all = ["website", "logo-and-identity", "social-content",
-    "seo-geo", "social-campaigns", "ugc-photo-video"];
+    "seo-geo", "social-campaigns", "pictures-and-video"];
   const six = assemble("creative-director", undefined, { services: all });
   const one = assemble("creative-director", undefined,
     { service: "social-content" });

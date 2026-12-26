@@ -61,9 +61,12 @@ function heldText(text: string): boolean {
     string, Record<string, string | string[]>>;
   const esc = (t: string) => t.replace(/[.*+?^$()|[\]\\]/g, "\\$&")
     .replace(/\{\w+\}/g, "\u0000").split("\u0000").join(".+");
-  return Object.values(held).flatMap((g) => Object.values(g)).some((v) =>
-    new RegExp(`^${esc(Array.isArray(v) ? v.join("") : v)}$`)
-      .test(text));
+  // a line that is mostly slots would match sentences it is not
+  const own = (t: string) => !/\{\w+\}/.test(t)
+    || (t.replace(/\{\w+\}/g, "").match(/\p{L}/gu)?.length ?? 0) >= 8;
+  return Object.values(held).flatMap((g) => Object.values(g))
+    .map((v) => Array.isArray(v) ? v.join("") : v).filter(own)
+    .some((v) => new RegExp(`^${esc(v)}$`).test(text));
 }
 
 /** The picked concept and the Arabic editor's recorded approval of its

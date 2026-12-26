@@ -22,17 +22,6 @@ Authority is personal and layered; siding breaks the trail to the budget holder
 and signatory. Put the question to them and record the answer. File:
 group-clients.md.
 
-### QM26 [expert]: why can a fixed-price contract not simply be raised mid-term,
-and what must you avoid saying?
-A fixed price binds for its term unless an indexation clause or agreement
-exists. The exceptional-circumstances rule (old article 249, new article 224) is
-a court remedy; do not threaten it. File: price-rise-talk.md.
-
-### QM27 [expert]: what is the effect on your reach of a stronger BATNA, and the
-trap of take-it-or-leave-it?
-A stronger BATNA raises your reach; a final offer without a real alternative can
-end the deal and the relationship. File: negotiation-moves.md.
-
 ### QM28 [expert]: what are the insight, swap and falsify tests?
 Insight: the audience says 'that is me' and rivals could not say it. Swap:
 replace the brand name; if it still works it is generic. Falsify: name the
@@ -56,31 +45,14 @@ They cannot be assigned or waived; economic rights can be assigned with limits
 on future works, and a work made for another may belong to that person. File:
 clause-reading.md.
 
-### QM32 [expert]: an invoice is 316 days old and small; what steps apply?
-Counsel step by the clock, but first check whether the cause is ours; pause new
-scope per the contract. File: chase-payment.md.
-
 ### QM33 [expert]: why is a Net Promoter score of 40 from five answers not a
 trend?
 One answer moves the score by 20 points; use the comments and the names, and
 compare only with the same respondents. File: client-satisfaction.md.
 
-### QM34 [expert]: what does a price-rise reservation point protect, and where
-is it set?
-It stops a concession below the agreed floor; it is set in writing with the
-managing director agent before any client talk and not moved in it. File:
-price-rise-talk.md.
-
 ### QM35 [expert]: why is 'all IP at signing' a clause to push back on?
 The agency's pre-existing tools stay its own, and transfer should follow full
 payment of the final deliverables. File: clause-reading.md.
-
-### QM36 [selection]: a family group, first meeting, a founder who rarely uses
-email. Which format?
-Advice for the client's own meeting (we hold none): in person, a long
-opening, no deck, a written recap after. Not agenda-first
-15 minutes (reads as disrespect), not a long deck. File:
-gulf-meeting-protocol.md.
 
 ### QM37 [selection]: a ministry-backed buyer invites you to lunch after an
 award. What do you do?
@@ -91,12 +63,6 @@ risk is personal. Not accept and log it. File: gifts-and-hospitality.md.
 order, 30 days late. Which step?
 Fix the cause: credit note and a new invoice with the number, agree a date. Not
 the formal letter; the fault is ours. File: invoicing-queries.md.
-
-### QM39 [selection]: a client with a strong result but a flat budget at
-renewal. Which play?
-Rise with a value story and options (keep scope at a higher rate, reduce scope
-at the same rate, longer term at the middle). Not a flat discount. File:
-price-rise-talk.md.
 
 ### QM40 [selection]: a new marketing head replaces your sponsor two months
 before renewal. Which play?
@@ -118,4 +84,3 @@ Not AI-assisted volume without checks. File: ai-talk-tracks.md.
 recommended one. What do you do?
 Ask what the others must do that this does not; if it is a new brief, it is a
 new order. Not produce a quick second route for free. File: present-creative.md.
-

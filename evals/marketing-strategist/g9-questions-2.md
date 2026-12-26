@@ -58,12 +58,12 @@ Expected: The exact words, the part covered, the evidence, date and checker,
 File: library/g9/claims-and-cause.md Claims register
 
 ### Q26 (expert)
-An owner wants the brand valued at one figure. What do you give?
+How many respondents give about plus or minus 10 points on an asset score?
 
-Expected: A strength scorecard and a relief-from-royalty range with inputs,
-  marked not a formal valuation; the adviser confirms.
+Expected: 100
+per brand at the 95 per cent level; 50 is a direction and is said so.
 
-File: library/g9/brand-valuation.md A relief-from-royalty sketch
+File: library/g9/distinctive-assets.md The audit
 
 ### Q27 (expert)
 The budget rule gives AED 840,000 and the task list AED 720,000. What now?

@@ -10,6 +10,7 @@ import type { MarketingClientMessage } from "@payroll/contract";
 import { marketingOk, type MarketingAnswer } from "../ports/common";
 import type { MarketingJobEnv } from "./job";
 import { marketingLogIn } from "./job";
+import { marketingSupportHash } from "./support-words";
 
 /** What a channel is handed: one message, in both languages. */
 export type MarketingOutgoing = { id: string; client: string;
@@ -88,7 +89,10 @@ export async function marketingSendQueued(env: MarketingJobEnv,
     if (m.direction !== "out" || m.state !== "queued"
       || have.has(`${m.id}/sent`)) continue;
     const addr = m.to ?? to;
-    if (addr === null) { out.held.push(m.id); continue; }
+    if (addr === null || !await asPassed(env, m)) {
+      out.held.push(m.id);
+      continue;
+    }
     const r = await channel.send({ id: m.id, client, to: addr,
       subject: SUBJECTS[m.reason] ?? SUBJECT, en: m.text.en, ar: m.text.ar,
       reason: m.reason });
@@ -98,6 +102,17 @@ export async function marketingSendQueued(env: MarketingJobEnv,
     out.sent.push(m.id);
   }
   return marketingOk(out);
+}
+
+/** A support reply that was passed is sent only in the very words its
+ * record holds, checked by their hash at the moment of sending. */
+async function asPassed(env: MarketingJobEnv, m: MarketingClientMessage) {
+  const entry = m.reason === "support-reply"
+    && /^reply-(.+)-passed$/.exec(m.id)?.[1];
+  if (!entry) return true;
+  const r = await env.store.get(m.client, "support-reply", `${entry}/r9`);
+  return r.ok && r.record.passed !== undefined
+    && marketingSupportHash(m.text) === r.record.passed.hash;
 }
 
 function fileSent(env: MarketingJobEnv, m: MarketingClientMessage):

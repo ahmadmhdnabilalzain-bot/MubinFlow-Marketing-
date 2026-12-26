@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Read when a client sells to, signs up, features or hires someone under
 21, when a form or terms text states an age, when a competition or
-influencer brief names an age, or when a platform's under-15 rule hits
+brief names an age, or when a platform's under-15 rule hits
 a campaign. Data on children, consent steps and the under-13 rule:
 [children's data](children-data.md). Photos, voice and releases:
 [people in media](people-consent-in-media.md). Creator permits:
@@ -115,9 +115,6 @@ What this means for work [judgment]:
 - No behavioural or profile targeting of anyone under 18: contextual
   only (Resolution 106 Art 5, written for platforms; we apply it)
   [judgment].
-- A teen influencer under 15 cannot hold the account that carries the
-  campaign. The parent or an adult runs it, and the disclosure goes on
-  that account.
 - Do not rely on a platform's own minimum age of 13: the UAE rule is 15.
 
 ## 5. What to write in terms, forms and briefs

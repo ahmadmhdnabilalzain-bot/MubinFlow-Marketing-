@@ -23,8 +23,8 @@ typing, not judgment.
 
 ## The routes, in order of preference
 
-1. **The voice is generated and you hold the script.** Ask the
-   `sound-designer` for the speech with its own timing: the speech
+1. **The voice is generated and you hold the script.** Take from
+   the sound pass the speech with its own timing: the speech
    endpoint with timestamps returns character timings of the text, and
    the normalised timing matches the audio for spoken numbers
    ([elevenlabs](../../elevenlabs/SKILL.md), transcription and alignment).

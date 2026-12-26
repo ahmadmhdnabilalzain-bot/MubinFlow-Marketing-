@@ -9,7 +9,7 @@ speed or SEO job lands on a site made with one.
 **Inputs**: `access-checklist`, the platform plan name and renewal
 date, the measurement plan, the latest `assessment-website` if any.
 **Output**: a platform note (what the site can and cannot do) added
-to the `assessment-website`, `landing-page-build` or `qa-report`.
+to the `assessment-website`, `website-build` or `qa-report`.
 
 The rule for all of them: learn the platform's three limits before
 promising anything: where custom code may go, how its API is

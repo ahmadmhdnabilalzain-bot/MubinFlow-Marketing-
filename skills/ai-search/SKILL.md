@@ -72,7 +72,7 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
 - [Entity and brand signals](entity-and-brand-signals.md): read when
   fixing brand facts across the web or building knowledge-base entries.
 - [Third-party citations](third-party-citations.md): read when
-  planning digital PR, reviews or directory work aimed at AI answers.
+  planning reviews or directory work aimed at AI answers.
 - [Shopping and local](shopping-and-local.md): read when a client sells
   products or serves a local area.
 - [Agent readiness](ai-agent-readiness.md): read when a client wants AI
@@ -87,7 +87,7 @@ pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
 - [GEO decision test](geo-decision-test.md): read when asked whether a
   brand should invest in AI search at all.
 - [Paid in answers](paid-in-answers.md): read when a client asks about
-  ads in ChatGPT, Google AI Mode or AI Overviews, or Bing and Copilot.
+  ads in Google AI Mode or AI Overviews.
 - [Evidence table](evidence-table.md): read before recommending any
   tactic, or when a client quotes a claim from the web.
 - [Audit playbook](playbooks/audit.md): read when checking a company's

@@ -1,8 +1,8 @@
 # Code coverage, unit CC4: shared packs
 
 Keys as in `cc4.md` (P = `packages/`, file names omit `.ts`). The
-`costing-analyst` pack is not on this branch (it is built on
-`claude/costing-analyst`); it is not assessed here. Its code (price =
+`costing` pack is not on this branch (it is built on
+the costing branch); it is not assessed here. Its code (price =
 five times API cost) is in `cc4.md` under managing-director.
 
 ## compliance

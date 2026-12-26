@@ -1,6 +1,8 @@
 // The seats of a panel talk that goes up: the manager above both rules,
 // then each party says it has the ruling; each in its own pack, on the
 // panel's model session.
+import { marketingRuling } from "@payroll/contract/ruling";
+import { MARKETING_SAY_FULL } from "@payroll/contract";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -37,19 +39,20 @@ export function panelRuler(session: ModelSession, model: string,
     return r.value;
   };
   return {
-    rule: async (t) => {
+    rule: marketingRuling(async (t) => {
       const { stands, words } = await call(t.ruler!, "A reader and the "
         + "writer did not agree on a piece. Rule in two sentences in "
         + "words. Set stands to true where the piece goes on as it is, or "
         + "false where the writer must change it as you say.", t, Ruling);
       // without the flag the engine reads it as no ruling, and holds
       return { stands, words } as MarketingTalkRuling;
-    },
+    }),
     word: (who, t) => call(who, "This talk waits for your word and you "
       + "have said nothing. Say in words where you stand on the point. Set "
       + "confirmed to true only if nothing is left open for you.", t, Have),
     have: (who, t) => call(who, "Your manager has ruled and the ruling is "
       + "final. Set confirmed to true only if you have it and accept it, "
-      + "and say in one line in words what you now do.", t, Have),
+      + "and say in words what you now do, or your question about the "
+      + `ruling. ${MARKETING_SAY_FULL}`, t, Have),
   };
 }

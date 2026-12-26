@@ -63,8 +63,7 @@ it("the dry run through the host clock", async () => {
       "not-regulated", value: false, source: "licence-activity",
       tableVersion: 1, sectors: [], decidedAt: "2026-12-06T09:00:00Z" },
     languages: ["en", "ar"], links: [{ kind: "website",
-      url: "https://fixture.example" }], cameBy: "proposal",
-    sample: true } as never);
+      url: "https://fixture.example" }], sample: true } as never);
     await openAdsOrder(env, { client: c, order: ORDER, at,
       event: { id: "evt-1" } });
     await recs.put("ads-order", `${c}/${ORDER}`, { step: "running",

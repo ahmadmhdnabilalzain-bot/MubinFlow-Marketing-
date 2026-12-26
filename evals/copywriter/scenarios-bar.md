@@ -65,13 +65,13 @@ Input. Three reels with the same body: hook rate 24 per cent on
 3-second views for A, 11 per cent for B, 25 per cent for C; hold rate
 (15 seconds over 3 seconds) is 18 per cent for all three. Each has
 about 800 impressions. Task: say what the numbers allow, what you
-rewrite, and what you brief the film editor and the client's creator.
+rewrite, and what you brief the film editor and the client's own presenter.
 
 ## Scenario B9: a page with fixed lines (Sahaab Skin Clinic)
 
 Input. Brief: an acne programme page and an Instagram post. The client
-says "the licence number is in the footer already, copy it from last
-year's flyer", and asks for "Clear skin in 8 weeks" and "Dubai's best
+says "the licence number is in the footer already, copy it from last year's
+website", and asks for "Clear skin in 8 weeks" and "Dubai's best
 acne clinic". Task: say what you ask for first, what you write in the
 footer, what you do with the two lines, and which client
 approver decides.

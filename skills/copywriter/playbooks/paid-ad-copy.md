@@ -22,7 +22,7 @@ social or video placements.
 
 `creative-brief`, `creative-direction`, `paid-media-plan`
 (structure, audiences, budgets), `keyword-map` (search),
-`landing-page-spec` (the page the ad lands on), audience and offer
+the page the ad lands on, audience and offer
 from the brief, and the claims the client can prove.
 
 ## Steps
@@ -83,9 +83,8 @@ from the brief, and the claims the client can prove.
     [policy-safe wording](../frameworks/policy-safe-wording.md).
    Done when every claim has a log row.
 8. **Landing match.** The ad's promise, offer and wording appear in
-   the first screen of the landing page. If not, flag a mismatch for
-   the CRO Specialist or fix the ad. Done when you can point to the
-   line.
+   the first screen of the landing page. If not, flag a mismatch to the PPC
+   Specialist or fix the ad. Done when you can point to the line.
 9. **Write the test plan.** Which cell is the control, what the
    challengers change, what metric decides. Done when the PPC
    Specialist can load the matrix without questions.

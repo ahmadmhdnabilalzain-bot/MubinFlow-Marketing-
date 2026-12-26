@@ -36,8 +36,7 @@ decides with others over weeks: high-ticket, fit-out, fleet leasing.
    only those against targets.
 2. Track the pipeline in the CRM by stage and source; require a source
    field at creation.
-3. Pair reach (LinkedIn, events, partners) with capture (search for
-   problem terms) and nurture (the client's own email, 1,900 contacts).
+3. Pair reach (LinkedIn) with capture (search for problem terms).
 4. Use account-based lists for the top 200 target companies when the
    average client is AED 30,000 a year and lasts 3.4 years (about
    AED 102,000 revenue per client, before margin).
@@ -48,16 +47,15 @@ decides with others over weeks: high-ticket, fit-out, fleet leasing.
 
 ## Worked mini-example
 
-Tharwa converts 22% of qualified leads into clients, so AED 900 per
-qualified lead is AED 4,091 per client against a client lifetime of
-AED 102,000 revenue, about AED 53,040 of contribution (30,000 x 3.4 x
-0.52), so lifetime contribution is 13 times the media cost per client
-and payback is about 3.1 months (method and the full example are in the
-[measurement](../../measurement/SKILL.md) pack, unit economics file).
-Tharwa: 25 qualified leads at AED 900 means AED 22,500 media a month
-at the goal; budget is AED 12,000, so the budget alone funds about
-13 at AED 900. The plan relies on referrals (existing) plus CRM email
-and LinkedIn partner-led content to close the gap, and says so.
+Tharwa converts 22% of qualified leads into clients, so AED 900 per qualified
+lead is AED 4,091 per client against a client lifetime of AED 102,000 revenue,
+about AED 53,040 of contribution (30,000 x 3.4 x 0.52), so lifetime contribution
+is 13 times the media cost per client and payback is about 3.1 months (method
+and the full example are in the [measurement](../../measurement/SKILL.md) pack,
+unit economics file). Tharwa: 25 qualified leads at AED 900 means AED 22,500
+media a month at the goal; budget is AED 12,000, so the budget alone funds about
+13 at AED 900. The plan says so: referrals, which we do not run, and LinkedIn
+content must close the gap.
 
 ## Failure modes
 

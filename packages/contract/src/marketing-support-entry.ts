@@ -62,6 +62,18 @@ export const MarketingSupportReply = z.strictObject({
   until: Timestamp.optional(),
   /** The queued message, when one was queued. */
   message: text(1, 120).optional(),
+  /** The draft of a matter passed up, as put to the passing seat. It
+   * marks that a reply waits; nothing is ever sent from it. */
+  waits: z.strictObject({ en: text(1, 1200), ar: text(1, 1200) })
+    .optional(),
+  /** The one reply that may go out: the very words the passing seat
+   * passed, their sha-256, who passed them, and the client's language.
+   * What is sent is read from here and checked against the hash. */
+  passed: z.strictObject({ lang: Lang, en: text(1, 1200),
+    ar: text(1, 1200), hash: z.string().regex(/^[0-9a-f]{64}$/),
+    by: Seat,
+    /** The owner's decision whose draft these words replace. */
+    decision: text(1, 80).optional() }).optional(),
   at: Timestamp,
 }).superRefine((r, ctx) => {
   if ((r.outcome === "deferred") !== (r.until !== undefined)) {

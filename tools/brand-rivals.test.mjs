@@ -76,9 +76,10 @@ test('4nk a measured table with no date or no rival line fails', () => {
   has(run(matrix(), rivals(), e), 'no measured line for hihello.com');
 });
 
-test('4nk the card page, NFC record and covers are measured', () => {
+test('4nk the covers and the card QR are measured', () => {
   const c = measured().counts;
-  assert.ok(c.digitalCardPages >= 2 && c.nfcRecords >= 1);
-  assert.ok(c.socialCovers >= 8 && c.vcards >= 1 && c.qrCodes >= 1);
+  assert.ok(c.socialCovers >= 8 && c.qrCodes >= 1);
+  // 4wy: no digital card page, tag record or contact file
+  assert.equal(c.digitalCardPages ?? c.nfcRecords ?? c.vcards, undefined);
   assert.equal(measured().paidCalls, 0);
 });

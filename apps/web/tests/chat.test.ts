@@ -12,13 +12,16 @@ import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
+import { allOf }
+  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const C = "demo-bakery";
-const FLOOR = ["contact", "site", "offer", "action", "whyUs",
+// the made-up client answers the whole website list
+const FLOOR = allOf("website", ["contact", "site", "offer", "action", "whyUs",
   "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
   "licence"].map((field) => ({ field,
   value: field === "site" ? "none" : `answer for ${field}` }))
-  .concat(ASKED);
+  .concat(ASKED));
 const LIST = ["1 landing page", "WhatsApp link"];
 // what the real agent works out and sends (LEDGER 5bw)
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",

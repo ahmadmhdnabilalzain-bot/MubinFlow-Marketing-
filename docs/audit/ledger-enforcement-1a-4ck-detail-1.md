@@ -157,7 +157,7 @@ Evidence:
 rule, enforced
 Evidence:
 - org/release-policy/ppc-specialist.json
-- org/release-policy/crm-email-specialist.json
+- org/release-policy/cro-specialist.json
 - org/release-policy/web-developer.json
 - packages/marketing/tests/marketing/services/p6-tools.test.ts
 - packages/engine/tests/marketing/conditions.test.ts

@@ -47,7 +47,7 @@ afterAll(async () => {
 describe("the scene card", () => {
   it("is closed with no seat to answer", async () => {
     delete slot.__mubinScene;
-    delete process.env["MARKETING_CHAT_MODEL"];
+    delete process.env["MARKETING_CHAT"];
     const r = await sceneCard(w.owner, CLIENT, w.job);
     expect(r.ok && r.value.open).toBe(false);
   });

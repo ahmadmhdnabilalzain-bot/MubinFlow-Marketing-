@@ -66,9 +66,6 @@ tune, and offers kept to search and retargeting.
 - Brand work that carries no assets. Detect: remove the logo and
   nobody can say whose it is.
 
-The effectiveness case is the `marketing-analyst` effectiveness-case
-template; link it by that name only.
-
 ## What the sources add, read 14 Dec 2026
 
 - A Nielsen analysis of about 500 campaigns put creative at 47 per cent

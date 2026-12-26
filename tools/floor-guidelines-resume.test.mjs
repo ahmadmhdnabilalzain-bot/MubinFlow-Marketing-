@@ -54,7 +54,7 @@ test('a silent side is on the filed talk and was asked once', () => {
   assert.match(first.out, /HELD for the operator/);
   assert.equal(first.calls.filter((c) => c === 'silent').length, 1);
   assert.deepEqual(silences(first.talks[0]).map((x) => x.by),
-    ['web-developer']);
+    ['creative-director']);
 });
 
 test('started again it takes up that talk and buys nothing twice', () => {

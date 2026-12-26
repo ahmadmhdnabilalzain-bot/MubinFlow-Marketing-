@@ -20,12 +20,9 @@ formats and limits from `platform-specs`.
 
 1. List the pieces and the reading mode of each (scan, study,
    reference, glance). Done when each piece has one mode.
-2. Choose the format file and read it: [long
-   documents](long-documents.md),
+2. Choose the format file and read it:
    [slides](slide-design.md),
-   [email](email-design.md),
-   [share images](share-image-matrix.md),
-   [stickers](stickers.md). Done when the limits are
+   [share images](share-image-matrix.md). Done when the limits are
    written on the note.
 3. Set the grid first ([grids](grids.md)): margins,
    columns, gutters, baseline, and the text area as a whole number

@@ -16,15 +16,19 @@ import {
   ENV, FULL, freshDb, hand, host,
 } from "../../packages/host-prod/tests/kit";
 import { giveRecommendation } from "../../packages/signup/tests/kit";
+import { completeList } from "../../packages/signup/tests/list-kit";
+import { marketingChatKey } from "../../packages/contract/src";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { writeSearchForm } from "../../packages/host-prod/src/search-form";
 import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
   from "../../packages/worker-service/src";
 import { asMade } from "./made-logos";
 import { noPicture } from "./no-picture";
+import { socialStandIns } from "./social-writer";
 import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
@@ -179,19 +183,54 @@ export async function confirmBrief(w: World, client: string, job: string) {
     body: f["body"] } as never);
 }
 
+/** The search client's own form: the till asks for it (5dp). It takes a
+ * public address only; the walk's audit reads the chat's local one. */
+export async function fillSearchForm(w: World, client: string,
+  order: string) {
+  const site = "https://demo-bakery.example/";
+  const r = await writeSearchForm(pgRecords(w.db, w.h.time.iso), client,
+    order, { site, sector: "food", areas: ["dubai"], goals: ["calls"],
+      languages: ["en", "ar"] });
+  if (!r.ok) throw new Error(`search form refused: ${JSON.stringify(r)}`);
+}
+
+/** Whether the order's chat has had the client's yes. */
+async function listInHand(w: World, client: string, id: string) {
+  const o = (await w.s.book.order(client, id))!;
+  const got = await w.h.ports.store.get(client, "intake-chat",
+    marketingChatKey(client, o.service as "website"));
+  return got.ok && got.record.order === id && !!got.record.confirmedAt;
+}
+
+/** The stand-in client's answers to every line its order asks for, where
+ * the journey's chat has not had the client's yes (LEDGER 5dp). What the
+ * chat already holds for this order stays as it was said. */
+export async function answerList(w: World, client: string, id: string) {
+  const o = (await w.s.book.order(client, id))!;
+  for (const s of o.service ? [o.service] : o.orderedServices ?? []) {
+    await completeList(w.h.ports.store, client, id, s);
+  }
+}
+
 /** The walk every service shares after sign-up: the brief read back and
  * confirmed, payment only by a SIGNED event (a forged one is refused),
  * the unit the verified event puts, and what the production door did
  * with it. Returns the unit's answer, for the journey to read. */
 export async function payAndStart(w: World, t: {
   did(step: string): void }, up: { client: string; order: { id: string };
-  job: string }, secret = SECRET) {
+  job: string; atTill?: () => Promise<void> }, secret = SECRET) {
   const { client, order, job } = up;
-  const early = await w.s.flow.pay(client, order.id,
-    { success: "/ok", cancel: "/no" });
-  if (early.ok) throw new Error("payment was asked before the brief");
+  // while the service's list is not all in hand, no payment is taken
+  // (5dp); a journey that has held its chat has nothing left to refuse
+  if (!await listInHand(w, client, order.id)) {
+    const early = await w.s.flow.pay(client, order.id,
+      { success: "/ok", cancel: "/no" });
+    if (early.ok) throw new Error("payment was asked before the list");
+  }
   await confirmBrief(w, client, job);
   t.did("readback-confirm");
+  await up.atTill?.();
+  await answerList(w, client, order.id);
   const asked = await w.s.flow.pay(client, order.id,
     { success: "/ok", cancel: "/no" });
   if (!asked.ok) throw new Error(asked.message);
@@ -217,31 +256,19 @@ export async function payAndStart(w: World, t: {
   return JSON.stringify(u.rows.at(-1) ?? null);
 }
 
-const AR_LINE = "خبز طازج كل صباح";
-const wrote = { kind: "post" as const, platform: "instagram",
-  day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready for your morning.", ar: AR_LINE },
-  hashtags: ["#UAE", "#Dubai"] };
-
 /** The production seams, records and matrix over the host's database;
- * only the writer and the seats are scripted. */
+ * only the writer, the seats and the makers are scripted. */
 async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   dir: string) {
   const { socialOrderWiring } = await import(
     "../../tools/lib/social-order-wiring.mjs") as { socialOrderWiring:
     (o: object) => Promise<{ ports: NonNullable<
       Awaited<ReturnType<typeof wiringOf>>["social"]> }> };
-  const agents = { write: async (_b: unknown, days: string[]) =>
-    days.map((day) => ({ ...wrote, day })),
-    seat: async () => ({ ok: true }), repair: async (_b: unknown,
-      p: object) => p, revise: async (_b: unknown, p: { caption: {
-      en: string; ar: string } }, req: string) => ({ ...p, caption: {
-      en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
-  // no picture model in a journey: its stand-ins are files (4sm)
+  // no picture or film model in a journey: stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
     model: "claude-sonnet-5-6", base: path.join(dir, "social"),
-    jobsRoot: path.join(dir, "jobs"), agents })).ports;
+    jobsRoot: path.join(dir, "jobs"), ...await socialStandIns() })).ports;
 }
 
 /** The client reads their logo brief and types yes: only then is any

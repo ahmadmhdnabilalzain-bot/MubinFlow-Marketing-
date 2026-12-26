@@ -8,9 +8,9 @@ filled ([audit](../playbooks/seo-audit-run.md)). Strand definition
 (LEDGER 4kw): SXO is search experience: the page a searcher lands on
 answers the intent, loads fast, reads well on a phone and leads to the
 next step. SXO is where SEO and conversion meet; the SEO specialist
-finds and specifies, the `cro-specialist` owns tests and conversion
-reading, the `web-developer` builds. No ranking and no conversion lift
-is promised.
+finds and specifies, the `cro-specialist` checks each page leads to contact or
+buy before approval, the `web-developer` builds. No ranking and no conversion
+lift is promised.
 
 ## What Google says, and what it does not
 
@@ -78,14 +78,13 @@ is allowed and written down.
 4. **Specify** the change as `seo-change-set` rows with the strand SXO,
    a before and after check, and the report line
    ([change set](../playbooks/on-page-change-set.md)). Layout and copy
-   decisions on conversion go to the `cro-specialist`; code to the
+   decisions on conversion go to the `web-developer`; code to the
    `web-developer`; Arabic copy to the copywriter and Arabic editor.
-5. **Test or roll out with monitoring.** Where traffic allows, a split
-   test run by the `cro-specialist`; for low-traffic UAE sites a
-   before-and-after read with a stated window and an honest range
-   ([small samples](../../measurement/small-sample-decisions.md),
-   [SEO tests](seo-test-designs.md)). Change one class of thing at a time
-   and date it.
+5. **Roll out with monitoring.** A before-and-after read with a stated window
+   and an honest range ([small
+   samples](../../measurement/small-sample-decisions.md), [SEO
+   tests](seo-test-designs.md)). Change one class of thing at a time and date
+   it.
 6. **Re-read** the checks after launch and at 30 and 60 days.
 
 ## Joint work (who does what)
@@ -93,12 +92,12 @@ is allowed and written down.
 | Step | SEO specialist | `cro-specialist` | `web-developer` |
 |------|----------------|------------------|-----------------|
 | Page choice and intent | Owns | Reviews | Informed |
-| First-screen content | Specifies answer | Owns layout and test | Builds |
+| First-screen content | Specifies answer | Audits it | Builds |
 | Speed and phone layout | Measures, ranks | Reviews friction | Owns fixes |
-| Next-step links | Specifies anchors | Owns calls to action | Builds |
-| Read-out | Search reading | Conversion reading | Release check |
+| Next-step links | Specifies anchors | Audits calls to action | Builds |
+| Read-out | Search reading | Pass or fail | Release check |
 
-Conflicts (a layout that tests well but hides the answer text; a
+Conflicts (a layout that converts well but hides the answer text; a
 script that speeds one page and breaks rendering) go to the
 performance-lead with both readings
 ([cross-functional](../playbooks/cross-functional-alignment.md)).
@@ -156,7 +155,6 @@ first phone screen is a large photo and a slogan; price and delivery
 dates are on the third screen. Check 3 passes. Check 5 partly fails:
 the only step is a footer link. Cause: answer buried. Change set row
 (strand SXO): price from AED, delivery dates and an order button on the
-first phone screen. The `cro-specialist` approves the layout, the
-`web-developer` builds it. Report line: orders per 100 organic visits,
-before and after over four weeks, with the stated range; no lift is
-promised.
+first phone screen. The `web-developer` builds it and the `cro-specialist`
+audits it. Report line: orders per 100 organic visits, before and after over
+four weeks, with the stated range; no lift is promised.

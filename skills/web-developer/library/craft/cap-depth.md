@@ -42,7 +42,7 @@ they line up when stacked.
   toward the horizon colour for the far range, 40, 20, 8, 0 for the
   nearer plates). Export WebP, 1920x1080, 15 to 115 KB each.
 - The lamp scene also needs `normal.webp` (colour = n * 0.5 + 0.5),
-  from a depth tool through the compositor; with none, leave the lamp
+  from a depth tool through compositing; with none, leave the lamp
   scene out.
 - A real surface in the picture: sun discs, arches, waves and
   blobs are placeholder art and fail review.

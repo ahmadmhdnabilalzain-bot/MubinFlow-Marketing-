@@ -3,7 +3,7 @@
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
 Read for: making the one master a job is encoded from, an
-intermediate for a colourist or compositor, or an archive file.
+intermediate for a grade or composite pass, or an archive file.
 
 ## What a master is for
 

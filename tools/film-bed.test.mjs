@@ -1,4 +1,4 @@
-// A film's bed comes from the licensed CC0 library, picked by the sound
+// A film's bed comes from the licensed CC0 library, picked by the film-editor
 // seat, laid 12 to 18 dB under speech; none fitting: the film says so.
 import './lib/ts-load.mjs';
 import fs from 'node:fs';

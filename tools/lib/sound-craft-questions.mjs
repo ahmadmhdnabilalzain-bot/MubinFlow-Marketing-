@@ -8,7 +8,7 @@ export const QUESTIONS = [
     + 'it end relative to the reveal frame?'],
   ['make', 'social-campaigns', 'What sound kit do I use for a cafe pour '
     + 'shot and a cup set on marble?'],
-  ['make', 'ugc-photo-video', 'Which tempo makes the beat a whole number '
+  ['make', 'pictures-and-video', 'Which tempo makes the beat a whole number '
     + 'of frames so cuts land on the music?'],
   ['make', 'social-content', 'How do I fit a 30 second music bed to a 15 '
     + 'second cut-down without a click?'],
@@ -18,7 +18,7 @@ export const QUESTIONS = [
     + 'for a reel, and does the piece work muted?'],
   ['make', 'website', 'Write the prompt for a sound effect of a '
     + 'jewellery box closing, close and dry'],
-  ['make', 'ugc-photo-video', 'Which sounds do we avoid for a clinic ad: '
+  ['make', 'pictures-and-video', 'Which sounds do we avoid for a clinic ad: '
     + 'impacts, risers, heartbeat?'],
   ['review', 'social-content', 'Review the sound of this reel: which '
     + 'checks are measured and which must a viewer hear?'],

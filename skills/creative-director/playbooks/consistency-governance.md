@@ -9,9 +9,7 @@ handover.
 ## Inputs
 
 `brand-guidelines`, the live asset set (last 90 days per channel),
-the approval log, and the `agency-scorecard` (Delivery section: first-
-time approval rate; Accounts section: account health) to see where
-inconsistency costs rounds.
+and the approval log, to see where inconsistency costs rounds.
 
 ## Steps
 

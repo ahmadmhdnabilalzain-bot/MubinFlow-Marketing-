@@ -63,6 +63,16 @@ const setOf = (f: string) => /^scenarios(?:-(.+))?\.md$/.exec(f)?.[1];
 const natural = (a: string, b: string) =>
   a.localeCompare(b, "en", { numeric: true });
 
+/** The agent that sits a pack's exam: the holder `org/packs.json` names
+ * for a pack an agent took over, else the agent of the pack's name. */
+export function holderOf(root: string, pack: string): string {
+  const f = path.join(root, "org", "packs.json");
+  if (!existsSync(f)) return pack;
+  const { packs } = JSON.parse(readFileSync(f, "utf8")) as {
+    packs: Record<string, { heldBy?: string }> };
+  return packs[pack]?.heldBy ?? pack;
+}
+
 /** The sets a pack has: "" for `scenarios.md`, else the suffix. */
 export function setsOf(root: string, name: string): string[] {
   const dir = path.join(root, "evals", name);

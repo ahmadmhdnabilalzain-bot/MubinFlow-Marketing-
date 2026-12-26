@@ -5,7 +5,7 @@ Verified: 2026-12-16
 ## Trigger
 
 A website order needs the brand's own marks and icons built for the
-web: favicon and app icons, the logo as delivered files, an icon set,
+web: favicon and home-screen icons, the logo as delivered files, an icon set,
 the share image. The hero and section pictures are
 [web visuals](web-visuals.md); the icon drawing rules are in
 [iconography](../library/f1/iconography.md); the flow is in
@@ -22,7 +22,7 @@ card).
 ## Steps
 
 1. List the marks the page needs and who draws each: logo lockups come
-   from the Logo Designer; you build the small, flat and web versions.
+   from the Brand Identity Designer; you build the small, flat and web versions.
    Done when each slot names a file.
 2. Logo lockups for the web, each an SVG: horizontal, stacked, symbol
    only; light and dark. The English and Arabic wordmarks are separate

@@ -24,13 +24,13 @@ Say whether the freelancer can do it, what Studio adds, and what you do.
 
 A freelancer with Final Cut Pro on a Mac will cut a 15 second Daleel Home
 Care story the same afternoon from your locked 360-frame timeline at 24
-fps. The sound-designer has made stems. Write the package, what travels
+fps. The sound pass has made stems. Write the package, what travels
 and what does not, and the check on the return, which arrives at 359
 frames.
 
-## Scenario B4: a creator's CapCut file and a logo reveal
+## Scenario B4: a staff member's CapCut file and a logo reveal
 
-A creator for Rimal sends a 20 second CapCut export: burned word-by-word
+A member of Rimal's staff sends a 20 second CapCut export: burned word-by-word
 captions, a template end card with a watermark, trending music. The
 Director also wants a custom 2 second logo reveal "in After Effects".
 Say what you do with each and who does what.

@@ -42,7 +42,7 @@ export const PROBES = [
       "royalty-free )?stock (photos?|images?|photography)")],
   ["4qq/4qy", "pricing is parked: no AED figure or worked fee in the "
     + "costing pack", re("\\bAED ?\\d|\\d ?AED\\b"),
-  /costing-analyst/, untold]];
+  /costing/, untold]];
 
 /** One item per pack line against an owner entry. */
 export function ownerItems(ctx) {

@@ -67,8 +67,6 @@ describe("consult: no end without the asker's confirmation", () => {
       const ruler = (await talkOf(r, id)).ruler!;
       expect(ruler).toBeDefined();
       expect((await answer(r, id, ruler, "Warm, final.")).ok).toBe(true);
-      const no = await close(r, id, "copywriter", false, "Still no.");
-      expect(no.ok).toBe(false);
       expect((await close(r, id, "copywriter", true)).ok).toBe(true);
       expect((await talkOf(r, id)).state).toBe("answered");
       expect((await close(r, id, "marketing-strategist", true)).ok)

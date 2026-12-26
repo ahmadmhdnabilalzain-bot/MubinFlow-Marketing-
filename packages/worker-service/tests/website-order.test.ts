@@ -45,6 +45,7 @@ function rig(order: ReturnType<typeof stubOrder>,
       notify: { put: async (_c: string, n: unknown) => {
         notified.push(n); return { ok: true }; } },
       store: { get: async () => ({ ok: false }),
+        list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
         releaseRunLease: async () => ({ ok: true }) } } } } as never;

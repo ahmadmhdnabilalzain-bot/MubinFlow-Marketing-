@@ -61,7 +61,7 @@ ffmpeg -loglevel info -i in.mp4 -af silencedetect=n=-50dB:d=0.3 \
 ```
 
 Prints 0 for the continuous tone. `n` is the threshold (-50 dB, from
-the sound designer's judgment of a noise floor) and `d` the length
+the film editor's judgment of a noise floor) and `d` the length
 [S2]. Use it to find dead air, a missing audio track (the whole file
 is one silence) and gaps at joins.
 

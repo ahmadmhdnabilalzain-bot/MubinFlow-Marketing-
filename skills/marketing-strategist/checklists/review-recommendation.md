@@ -7,7 +7,7 @@ unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
 You are the only reviewer of this document, the recommendation, which
-reaches you after `cost-model` is signed. Your note opens with your
+reaches you after the cost sheet is signed. Your note opens with your
 department's position: `agree`, `change: <what and why>` or
 `object: <what and why>`.
 You judge whether the recommendation fits the dossier and leaves the

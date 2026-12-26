@@ -43,8 +43,7 @@ export type BuildGuideDeps = { operator: string; drafter: GuideDrafter;
   arabic?: GuideArabicGate };
 type Task = MarketingGuideTask;
 type Out = { task: Task };
-const cut = (s: string, n = 380) => s.replace(/\s+/g, " ").trim()
-  .slice(0, n) || "no note";
+const note = (s: string) => s.trim() || "no note";
 
 async function checkRound(d: BuildGuideDeps, draft: MarketingGuideDraft,
   read: GuidePage[]) {
@@ -57,11 +56,11 @@ async function checkRound(d: BuildGuideDeps, draft: MarketingGuideDraft,
   const steps = draft.steps.map((s) => {
     const x = v.steps.find((y) => y.id === s.id);
     return { id: s.id, ok: x?.ok === true,
-      note: cut(x ? x.note : "the checker gave no verdict on this step") };
+      note: note(x ? x.note : "the checker gave no verdict on this step") };
   });
   return { steps, said: v.said };
 }
-const failed = (who: string, e: unknown) => cut(`the ${who} failed: ${
+const failed = (who: string, e: unknown) => note(`the ${who} failed: ${
   e instanceof Error ? e.message : String(e)}`);
 
 async function arabicOk(d: BuildGuideDeps, g: MarketingGuideDraft) {
@@ -109,7 +108,7 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
     let said: string | undefined;
     if (made instanceof Error || bad.length > 0) {
       steps = bad.slice(0, 40).map((b) => ({ id: "draft", ok: false,
-        note: cut(b) }));
+        note: note(b) }));
     } else {
       draft = made.draft as MarketingGuideDraft;
       try {
@@ -143,10 +142,18 @@ export async function marketingBuildGuide(env: MarketingJobEnv,
       if (!w.ok) throw new Error(`guide talk not kept: ${w.message}`);
     });
   }
-  const ruling = talk?.turns.find((t) => t.kind === "ruling")?.text;
+  // ruled to stand: it is published, where the checker read this draft
+  // and the code found nothing wrong with its shape
+  const read = !task.checks.at(-1)?.steps.some((x) =>
+    x.id === "draft" || x.id === "check");
+  if (talk?.state === "confirmed" && talk.stands === true && read
+    && task.draft) {
+    return finish(env, d, client, task, task.draft, keep);
+  }
+  const ruling = talk?.turns.filter((t) => t.kind === "ruling").at(-1)?.text;
   const why = [...(ruling ? [ruling] : []), findings.join("; ")];
   const held = await keep({ ...task, state: "held", closedAt: env.now(),
-    heldBecause: cut(why.join(" | "), 590) });
+    heldBecause: note(why.join(" | ")) });
   return held.ok ? marketingOk({ task }) : held;
 }
 

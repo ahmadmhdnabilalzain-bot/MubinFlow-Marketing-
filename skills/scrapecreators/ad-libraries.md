@@ -24,7 +24,7 @@ audience for commercial ads.
 
 Consequence for the UAE: the only broad public source for a UAE
 rival's commercial ads is the Meta Ad Library website
-(the trend analyst's `read-ad-library` playbook).
+(the trends pack's `read-ad-library` playbook).
 The provider endpoints below are not called while this pack is held
 (4ic, 4uo). Say what was not read in every deliverable.
 

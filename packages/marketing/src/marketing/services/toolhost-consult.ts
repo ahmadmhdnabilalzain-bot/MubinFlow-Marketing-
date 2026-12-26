@@ -9,13 +9,22 @@ import {
 } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkOpen, marketingTalkRule, marketingTalkWaits,
+  marketingTalkFiled, marketingTalkOpen,
+  marketingTalkRead,
+  marketingTalkRefused, marketingTalkRule,
+  marketingTalkRuled, marketingTalkWaits,
   type MarketingTalk, type MarketingTalkMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import {
   marketingActDue, marketingActHeld,
 } from "./talks-acted";
+import { marketingLessonConfirmed } from "./lesson-talks";
+import { marketingHeldTalkJoined } from "./talks-join";
+import {
+  marketingSupportDoor, MARKETING_SUPPORT_FORM,
+} from "./support-words";
+import { marketingMeetingRefiled } from "./talks-meeting-again";
 import { refusal } from "./toolhost-refusal";
 import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingEffortBook } from "./effort";
@@ -170,6 +179,13 @@ export async function marketingToolConsult(env: MarketingToolEnv,
   const to = [...new Set(Array.isArray(i.to) ? i.to : [i.to])];
   const early = refusedAtOnce(env, to);
   if (early !== null) return no(early);
+  const held = to.length === 1
+    ? await marketingHeldTalkJoined(ports.store, run.task, to[0]!) : null;
+  if (held !== null) {
+    return marketingOk({ output: { consult: held, consults: [held],
+      to: i.to, joined: true, notice: "This matter is already open with "
+        + "them; answer its alarm and they are asked again." } });
+  }
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("store-failed", "no clock");
   const r = await ports.store.transaction(run.client,
@@ -208,8 +224,9 @@ async function apply(tx: Tx, env: MarketingToolEnv, id: string, now: string,
   const r = c.record;
   // a receiver confirms a hand-over from whichever task of its own
   const handed = r.channel === "hand-over" && r.asker === run.agent;
-  // tasks running side by side may each be handed the same version
-  if (handed && r.state === "confirmed") {
+  // tasks running side by side may each be handed the same version;
+  // a new version filed after a ruling still waits for the yes
+  if (handed && r.state === "confirmed" && !marketingTalkFiled(r)) {
     return marketingOk({ talk: r.id, state: r.state, asker: r.asker });
   }
   const m = rule(r);
@@ -253,6 +270,11 @@ async function moved(env: MarketingToolEnv, id: string,
     (tx) => change(tx, now.instant));
   if (!r.ok) return refusal(r.code, r.message);
   await logMove(env, id, run.agent);
+  const told = await ports.store.get(run.client, "consult", id);
+  if (told.ok && told.record.channel === "lesson"
+    && told.record.state === "confirmed" && told.record.stands !== false) {
+    marketingLessonConfirmed(env, id);
+  }
   await marketingTalkShowMany(env, id);
   const t = await ports.store.get(run.client, "task", run.task.id);
   if (t.ok) await marketingEffortBook(env, t.record);
@@ -286,16 +308,28 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
       return marketingRefuse("bad-input", "only a manager's ruling says "
         + "whether the work stands");
     }
+    // an action done again has no document: the report is read
+    if (due && got.record.channel === "meeting-action") {
+      return marketingMeetingRefiled(tx, { client: run.client,
+        period: run.task.period }, i.consult, i.answer, now);
+    }
     // words are never the act: the new version is
     if (due) {
       unacted = got.record;
+      const act = got.record.channel === "meeting-decisions"
+        ? "put the decisions again with `meeting_close`"
+        : "file its new version with `artifact_submit`";
       return marketingRefuse("already-decided", "the work does not stand: "
-        + "file its new version with `artifact_submit`; words change "
-        + "nothing and the order stays held");
+        + `${act}; words change nothing and the order stays held`);
+    }
+    const said = rules ? i.answer : marketingSupportDoor(got.record,
+      i.answer);
+    if (said === null) {
+      return marketingRefuse("bad-input", MARKETING_SUPPORT_FORM);
     }
     return apply(tx, env, i.consult, now, [i.consult], (t) => rules
         ? marketingTalkRule(t, run.agent, i.answer, now, i.stands)
-        : marketingTalkAnswer(t, run.agent, i.answer, now),
+        : marketingTalkAnswer(t, run.agent, said, now),
     i.choice === undefined ? {} : { choice: i.choice });
   });
   // refused as no act: told outside the move that was not stored
@@ -339,11 +373,17 @@ export async function marketingToolTalkClose(env: MarketingToolEnv,
   return moved(env, i.talk, async (tx, now) => {
     const got = await tx.get(run.client, "consult", i.talk);
     if (!got.ok) return marketingRefuse("no-such-document", "no such talk");
-    const rule: Rule = (t) => i.settled
+    // a no to a ruling is filed and goes back to the manager who ruled
+    const rule: Rule = (t) => marketingTalkFiled(t)
+      ? marketingTalkRead(t, run.agent, i.settled, i.words, now)
+      : i.settled
       ? marketingTalkConfirm(t, run.agent, i.words, now)
-      : marketingTalkAgain(t, run.agent, i.words, now);
+      : marketingTalkRuled(t)
+        ? marketingTalkRefused(t, run.agent, i.words, now)
+        : marketingTalkAgain(t, run.agent, i.words, now);
     const parts = await partsOf(tx, got.record);
-    if (parts.length > 1 && got.record.asker === run.agent) {
+    if (parts.length > 1 && got.record.asker === run.agent
+      && !marketingTalkFiled(got.record)) {
       return closeAll(tx, env, parts, now, rule);
     }
     if (!here(env, got.record)) return notYours();

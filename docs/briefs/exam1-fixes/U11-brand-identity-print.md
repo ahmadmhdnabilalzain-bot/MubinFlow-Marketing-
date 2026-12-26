@@ -36,7 +36,7 @@ was not led to.
 
 - skills/graphic-designer/
 - skills/logo-designer/
-- skills/business-kit-designer/
+- skills/business-kit/
 - and their evals folders
 
 

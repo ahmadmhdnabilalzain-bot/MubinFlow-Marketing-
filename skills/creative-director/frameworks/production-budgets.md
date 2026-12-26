@@ -5,56 +5,50 @@
 Use it when scoping a film, choosing between formats or explaining a
 scope to a client. Skip it for template-based static posts.
 
-**Shoot lines are advice only: we sell no shoot.** They help a client
-who films for themselves; our films are generated or cut from the
-client's own material.
-
+We sell no shoot: our films are generated or cut from the client's own
+material.
 ## Where money shows
 
 Rank the spend by what the viewer sees [judgment]:
 
 1. **Idea and script.** Free to improve, costly to fix later.
-2. **Talent and performance.** A natural, well-directed person beats
-   an expensive set. Casting is the best spend.
+2. **People and performance.** A natural person in the client's own
+   footage, or a well-directed generated one, beats a busy set.
 3. **Light and lens.** Good light on a simple set looks expensive;
    bad light on a lavish set does not.
-4. **Location and set.** A real, interesting location is cheaper than
-   building a set.
-5. **Sound.** Clean audio, licensed music and a good mix. Poor audio
+4. **Sound.** Clean audio, licensed music and a good mix. Poor audio
    reads as cheap faster than poor picture.
-6. **Edit and grade.** A strong editor and a consistent grade lift
+5. **Edit and grade.** A strong editor and a consistent grade lift
    everything.
-7. **VFX and CGI.** Last. Spend only where the idea requires it.
+6. **VFX and CGI.** Last. Spend only where the idea requires it.
 
 ## Scope, not price
 
 Pricing is parked (4qq, 4qy): this pack quotes no day rate, fee or
 figure in dirhams. Scope levers that cut effort without cutting quality:
 
-- Shoot once, cut many: plan 6 to 10 outputs from one day.
-- Use the client's real premises instead of a rented space.
-- Casting from the client's real staff and customers (with signed
-  consent forms).
-- One camera and a skilled crew in place of a large unit.
-- Fewer locations, fewer wardrobe changes, one day not two.
-- Remote-edit; the rounds of the order are included (two for a website
+- Make once, cut many: plan 6 to 10 outputs from one set of
+  material.
+- Use the client's own photographs and footage (with consent records
+  for people shown).
+- The rounds of the order are included (two for a website
   or a logo, one per social piece, 5ba), further rework
   is refused plainly.
 
 ## Scope review
 
-1. Ask for the plan by part: pre-production, crew, equipment, talent,
-   location, licences, post, reserve.
+1. Ask for the plan by part: script, generation, edit, sound, post,
+   licences, reserve.
 2. Check the reserve is the likely second attempts, not a share
    ([production scope](production-quotes.md)).
-3. Check usage rights: media, territory, duration, buy-outs for talent
-   and music ([rights](../playbooks/rights-clearance.md)).
+3. Check usage rights: media, territory, duration, buy-outs for music
+   and likeness ([rights](../playbooks/rights-clearance.md)).
 4. Compare two plans on like-for-like scope.
 5. Present the client a choice of two scopes with what each loses.
 
 ## Splitting a hero effort (worked)
 
-Take a plan of ten effort units (crew, talent, music, post, reserve;
+Take a plan of ten effort units (generation, music, post, reserve;
 media is separate). The hero takes six or seven. Choose six and a half.
 The reserve is one unit for the likely second attempts (two per
 component at most), held inside the total. The rest, two and a half
@@ -68,8 +62,8 @@ When the budget falls ("we are short", "what can we drop"), rank the
 cuts [judgment]:
 
 1. **Reversible first:** scope that can be added back (a cutdown, an
-   extra version, a second location, a second shoot day).
-2. **Then losses the viewer sees:** a lighter set, a smaller cast, a
+   extra version, a second setting).
+2. **Then losses the viewer sees:** a simpler scene, fewer people, a
    simpler grade. Say what the viewer will notice.
 3. **Never cut** the text and rights checks, quality control or the
    Arabic checks. A cut there moves cost to the client's risk.
@@ -78,10 +72,10 @@ Offer the client a decision, not a menu: each cut with what it removes
 and what returns if the limit lifts. Show the sum against the new
 limit and keep the reserve ([production scope](production-quotes.md)).
 
-Worked case (invented, limit from 10 units to 7.5): second location 0.9
-(returns); two extra cutdowns 0.6 (returns); smaller cast 0.7 (viewer
+Worked case (invented, limit from 10 units to 7.5): second setting 0.9
+(returns); two extra cutdowns 0.6 (returns); fewer people 0.7 (viewer
 sees fewer faces); simpler grade 0.3 (viewer sees it); "skip the Arabic
-read" 0.15, refused. Cut the first two, 1.5; the cast, 0.7; the grade,
+read" 0.15, refused. Cut the first two, 1.5; the people, 0.7; the grade,
 0.3: 2.5 in all, and the 0.15 stays.
 
 ### A refused cut stays in the totals
@@ -122,44 +116,39 @@ When the client's budget is small, work from one retellable mechanism:
 ## Worked mini-example (Daleel Home Care)
 
 Budget goal: eight technician portraits and six 12-second clips.
-Plan (the client's own filming): one half-day at the Abu Dhabi depot;
-real technicians with signed consent forms; one camera; shot list ties each
-clip to a service. Spend rises on sound and light, not on set.
+Plan: the client sends phone photos and clips of real technicians,
+with signed consent records; each clip ties to a service. Effort goes on
+sound and grade.
 Outputs: 9:16 and 4:5 from one frame set.
 
 ## Failure modes
 
-- Paying for a set the cutdown never shows. Detect: map each shot to
-  an output before the day.
+- Making a scene the cutdown never shows. Detect: map each shot to
+  an output before anything is made.
 - No usage rights in the plan. Detect: no media or term line.
 - Cuts listed with costs but not ranked. Detect: no "returns if"
   column, or a check on the list of cuts.
 
 ## Choosing
 
-- One camera, one day, shoot once and cut many: fits a client under a
-  hero budget; six to ten outputs from one day. Near alternative, two
-  locations over two days: why not, each added day multiplies crew,
-  kit and post.
-- Client premises and real staff: fits a service or food brand with a
-  real story; consent forms signed. Rented set and cast: fits a launch
-  that needs control.
+- Make once, cut many: fits a client under a hero budget; six to ten
+  outputs from one set of material. Near alternative, a new set per
+  output: why not, each one adds generation and checks.
+- The client's own photos and footage: fits a service or food brand
+  with a real story; consent records signed. Generated scenes: fit a
+  launch that needs control.
 - Two scopes with what each loses: fits any client who asks to cut;
-  never cut the second pass of colour and sound before a location.
-- A plan by part from two suppliers: fits any film or shoot.
+  never cut the second pass of colour and sound before a setting.
 - A reserve from the open parts ([production scope](production-quotes.md)):
   not a percentage.
 
 ## What the sources add, read 14 Dec 2026
 
-- Usage is part of the price: talent and music buy-outs depend on media,
+- Usage is part of the price: music buy-outs depend on media,
   territory and duration [S35]; stock and platform music licences differ
   by use [S17][S19][S20][S46].
-- Permit lead times are not quoted here; read the issuing body's page
-  of the day, and mark any number not read as [unverified].
-
 ## More traps
 
-- A plan with talent usage left open.
+- A plan with likeness usage left open.
 - A cut that removes the reserve first.
-- A split that puts nearly all the effort on the shoot.
+- A split that puts nearly all the effort on one part.

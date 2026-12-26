@@ -4,6 +4,7 @@
 // is kept; the viewer looks at the file before it can be called usable.
 import {
   MARKETING_MAKE_CALLERS, MARKETING_MAKE_WEB_ARTIFACTS, MarketingFileRef,
+  marketingTaskPiece,
   type MarketingGenerationAsset, type MarketingMediaMakeInput,
 } from "@payroll/contract";
 import {
@@ -40,7 +41,8 @@ import {
 type Input = MarketingMediaMakeInput;
 type Rows = MakeAttempt[];
 
-function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
+async function door(env: MarketingToolEnv, i: Input):
+  Promise<MarketingToolAnswer | null> {
   const { run } = env;
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
@@ -48,23 +50,24 @@ function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
   const who: readonly string[] = MARKETING_MAKE_CALLERS[i.act];
   const web: readonly string[] = MARKETING_MAKE_WEB_ARTIFACTS;
   // the maker's task for a refused attempt makes it again
-  const talk = i.act === "make" && marketingAttemptTalkTask(env, i);
+  const talk = i.act === "make"
+    && await marketingAttemptTalkTask(env, i);
   const place = run.agent !== "web-developer"
     || (i.act === "make" && (web.includes(run.task.artifact) || talk));
   const mine = who.includes(run.agent) && place
     && run.task.agent === run.agent
-    && (i.act === "judge" || ((run.task.key === i.piece || talk)
+    && (i.act === "judge" || ((marketingTaskPiece(run.task) === i.piece || talk)
       && run.step.by === run.agent));
   return mine ? null : marketingToolNo("not-your-task", i.act === "make"
-    ? "only the generation specialist, or the web developer in a landing "
-      + "page build, makes, in the task of its piece"
+    ? "only the generation specialist, or the web developer in a website "
+      + "build, makes, in the task of its piece"
     : "only the quality reviewer judges an attempt");
 }
 
 /** `media_make`. */
 export async function marketingToolMake(env: MarketingToolEnv,
   i: Input): Promise<MarketingToolAnswer> {
-  const early = door(env, i);
+  const early = await door(env, i);
   if (early) return early;
   const plan = await loadPlan(env, i);
   if (!("view" in plan)) return plan;
@@ -229,9 +232,9 @@ function refusedBy(c: Ctx, code: string, message: string):
   MarketingToolAnswer {
   return code === "not-connected" ? marketingToolNo("not-connected",
     `the adapter "${c.route.provider}" is not connected: `
-    + `${message.slice(0, 300)}`, "unavailable")
+    + `${message}`, "unavailable")
     : marketingToolNo("make-refused", `the adapter says: `
-      + `${message.slice(0, 500)}`);
+      + `${message}`);
 }
 
 async function spend(c: Ctx, req: MarketingMediaRequest,
@@ -311,7 +314,7 @@ async function looked(c: Ctx, row: MakeAttempt):
     "output-fault");
   const done: MakeAttempt = { ...row, looked: look.looked };
   await attempts.update(done);
-  await marketingAttemptAnswered(env, done, c.i.words);
+  await marketingAttemptAnswered(env, done, c.i.words, c.rows);
   const a = await marketingAuditMove(env.ports, env.run.client,
     env.run.agent, ["make", row.key]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);

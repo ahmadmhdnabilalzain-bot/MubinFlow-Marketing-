@@ -16,7 +16,8 @@ checks share images, stickers, icons and email weight.
   choosing from a contact sheet.
 - [illustration](illustration.md): read for choosing a style, commissioning,
   building flat vector art.
-- [iconography](iconography.md): read for icon sets, app icons, favicons, right-
+- [iconography](iconography.md): read for icon sets, home-screen icons,
+  favicons, right-
   to-left mirroring.
 - [geometric-pattern](geometric-pattern.md): read for Islamic geometry, repeat
   tiles, texture and grain.
@@ -29,16 +30,10 @@ checks share images, stickers, icons and email weight.
   mirroring.
 - [density-and-rhythm](density-and-rhythm.md): read for whitespace, density,
   spacing scale, a page that feels wrong.
-- [long-documents](long-documents.md): read for books, reports, brochures,
-  styles, imposition, binding.
 - [slide-design](slide-design.md): read for decks, master slides, action titles,
   Arabic decks.
-- [email-design](email-design.md): read for HTML email width, 102 KB clipping,
-  dark mode, Arabic email.
 - [share-image-matrix](share-image-matrix.md): read for link preview and Open
   Graph image sizes and tags.
-- [stickers](stickers.md): read for WhatsApp sticker packs, custom emoji,
-  animated weight.
 
 ## Tools without Adobe
 
@@ -62,11 +57,7 @@ checks share images, stickers, icons and email weight.
   decks, emails, share images.
 - [free-tool-route](free-tool-route.md): read for delivering without a paid
   design suite.
-- [rimal-share-sticker-email](rimal-share-sticker-email.md): read for share
-  image, sticker pack and email, with the spec check.
 - [sahaab-retouch-and-icons](sahaab-retouch-and-icons.md): read for clinic
-  portraits and app icons.
-- [daleel-free-tool-brochure](daleel-free-tool-brochure.md): read for 16 page
-  brochure on Scribus and Inkscape.
+  portraits and home-screen icons.
 - [marjan-pattern-and-mockup](marjan-pattern-and-mockup.md): read for date box
   pattern, illustration and mockup (fictional).

@@ -66,7 +66,7 @@ describe("one piece at a time", () => {
   it("is set when the order is opened", async () => {
     const records = memoryRecords();
     const f = await openSocialOrder(records, { client: "c", order: "o",
-      business: "b", count: 16, regulated: false, oneByOne: true });
+      business: "b", count: 12, regulated: false, oneByOne: true });
     expect(f.oneByOne).toBe(true);
   });
 });

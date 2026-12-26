@@ -1,4 +1,4 @@
-// The ads run door over Zernio's recorded stand-in (LEDGER 4un, 4rw):
+// The ads run door over Zernio's recorded stand-in (LEDGER 4un, 5di):
 // an approved plan, the launch, a daily read in dirhams, and a pause
 // after three dear days; no start without the approved plan id; no
 // reach into another order's campaign. No real ad account is touched.
@@ -21,6 +21,7 @@ const at = (h: number) => new Date(T0 + h * 3_600_000).toISOString();
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
   monthlyAdBudgetAed: 3000, tier: null,
+  accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
 

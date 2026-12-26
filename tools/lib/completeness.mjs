@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { STATUS_WORDS } from './frame-lines.mjs';
+import { templatePack } from './held-packs.mjs';
 
 const has = (root, rel) => fs.existsSync(path.join(root, rel));
 
@@ -43,12 +44,13 @@ function oneArtifact(root, a, packs) {
   const out = [];
   const need = (ok, what) => { if (!ok) out.push(`${at}: ${what}`); };
   if (!awaiting(packs, a.producer)) {
-    need(has(root, `skills/${a.producer}/templates/${a.id}.md`),
-      `no template skills/${a.producer}/templates/${a.id}.md`);
-    const ex = exampleFor(root, a.producer, a.id);
-    need(ex !== null, `no example in skills/${a.producer}/examples`);
+    const pack = templatePack(root, packs, a.producer, a.id);
+    need(has(root, `skills/${pack}/templates/${a.id}.md`),
+      `no template skills/${pack}/templates/${a.id}.md`);
+    const ex = exampleFor(root, pack, a.id);
+    need(ex !== null, `no example in skills/${pack}/examples`);
     if (ex !== null) {
-      need(finished(root, a.producer, a.id, ex),
+      need(finished(root, pack, a.id, ex),
         `example ${ex} is not a finished artifact (no standard Status)`);
     }
   }

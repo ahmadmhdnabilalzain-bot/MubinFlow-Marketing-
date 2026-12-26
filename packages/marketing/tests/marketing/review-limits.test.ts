@@ -7,6 +7,7 @@ import {
   marketingAnswerSupport, marketingFileSupport, marketingMemoryStore,
   marketingProposalGiven, type MarketingSupportDrafter,
 } from "../../src/marketing";
+import { confirmed } from "./support-confirm-kit";
 import { marketingChatClean, marketingChatKeep }
   from "../../src/marketing/services/intake-chat-fields";
 import { marketingScopeList }
@@ -65,7 +66,7 @@ const sent = async (env: Awaited<ReturnType<typeof world>>) => {
 describe("a support reply is sent whole", () => {
   const draft = (settled: boolean): MarketingSupportDrafter =>
     async () => ({ ok: true, en: long(PAST.reply, "EN-END"),
-      ar: long(PAST.reply, "AR-END"), settled });
+      ar: `رد: ${long(PAST.reply, "AR-END")}`, settled });
 
   it("when the seat settles it", async () => {
     const env = await world();
@@ -79,6 +80,7 @@ describe("a support reply is sent whole", () => {
     async () => {
       const env = await world();
       await marketingAnswerSupport(env, draft(false));
+      await confirmed(env);
       const t = (await sent(env))?.text as { en: string; ar: string };
       expect(t.en).toContain("EN-END");
       expect(t.ar).toContain("AR-END");

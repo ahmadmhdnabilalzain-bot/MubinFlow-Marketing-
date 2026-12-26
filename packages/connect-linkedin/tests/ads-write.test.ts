@@ -190,7 +190,7 @@ describe("refused before any request", () => {
       expect(x.s.posts).toHaveLength(0);
     });
   }
-  it("a customer list audience", async () => {
+  it("a lookalike audience", async () => {
     const x = await ready({}, [aud(AUD, { source: "lookalike" })]);
     expect(await run(x, 9)).toMatchObject({ ok: false,
       code: "operation-not-offered" });

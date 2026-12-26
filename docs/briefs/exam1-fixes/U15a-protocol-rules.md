@@ -99,7 +99,7 @@ Use the contract's existing escalation reasons only: `stop-rule`,
   generated asset; a role asks for one through its hand-off row, or,
   with no artifact of its own, through its manager.
 - **Film export (45).** The film editor owns `export`.
-- **Pass makers (46).** A colourist, sound designer or compositor fix
+- **Pass makers (46).** A film editor fix
   is a new version of its pass, whose note names the deliverable's
   open item it answers.
 - **Restarts (49).** "Never restart on your own" holds unless a

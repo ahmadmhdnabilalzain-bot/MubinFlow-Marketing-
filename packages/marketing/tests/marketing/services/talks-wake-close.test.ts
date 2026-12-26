@@ -60,7 +60,9 @@ async function world(channel: Channel, side: Side,
       && side === "answerer");
     const call = answers
       ? { tool: "consult_answer", input: { client: CLIENT,
-        consult: idOf(channel), answer: "The first offer.",
+        consult: idOf(channel), answer: channel !== "support"
+            ? "The first offer."
+            : "The first offer.\nArabic: العرض الأول.",
         ...(rules ? { stands: true } : {}) } }
       : { tool: "talk_close", input: { client: CLIENT, talk: idOf(channel),
         settled: true, words: "I write the first offer." } };

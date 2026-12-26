@@ -11,7 +11,6 @@ import type { MarketingStore } from "../ports";
 import {
   marketingTalkHeldAlarm, marketingTalksHeldTold,
 } from "./talks-held";
-import { marketingClip } from "./common";
 import { marketingStoreTalks } from "./talks-n";
 import { marketingTalkWoken } from "./talks-wake";
 
@@ -40,7 +39,7 @@ async function askSide(t: MarketingTalk, who: string,
   seats: MarketingTalkSeats, now: string): Promise<MarketingTalk> {
   if (!seats.word) throw new Error(`no seat can ask ${who}`);
   const got = await seats.word(who, t);
-  const words = marketingClip(got.words);
+  const words = got.words;
   if (!words.trim()) return marketingTalkUnheard(t, who, now);
   if (who === t.to) return marketingTalkMended(t, words, now);
   const move = (got.confirmed ? marketingTalkConfirm : marketingTalkAgain)(

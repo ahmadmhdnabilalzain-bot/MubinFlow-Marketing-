@@ -138,7 +138,7 @@ to the medical director.
   advertisement without approval or licence and one without a licence
   number or expiry date. [S13717] A press report of November 2026
   names the Emirates Drug Establishment as the body to approve medical
-  product advertisements and says influencer endorsement of medical
+  product advertisements and says third-party endorsement of medical
   products is prohibited; the governing statute is given two ways
   by two law firms (Federal Law 8 of 2019, Federal Decree-Law 38 of
   2024). [S13717] [unverified] Consequence for the editor: an Arabic

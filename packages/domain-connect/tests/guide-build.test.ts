@@ -285,6 +285,18 @@ describe("the check of a guide is a talk (build-review)", () => {
       expect([DEV, QA]).not.toContain(t.talk?.ruler);
       expect(t.heldBecause).toContain("Hold it");
     });
+  it("a ruling that the guide stands publishes it", async () => {
+    const w = await world();
+    const r = await marketingBuildGuide(w.env, { operator: OP,
+      drafter: drafting([draft()]), checker: checking([false]),
+      seats: { rule: async () => ({ stands: true,
+        words: "The page shows the step." }), have: SEATS.have } },
+    C, w.job, "zedhosting");
+    expect(r.ok && r.task.state).toBe("checked");
+    expect((await taskOf(w)).state).toBe("checked");
+    expect((await w.store.get(OP, "provider-guide", "zedhosting")).ok)
+      .toBe(true);
+  });
   it("a seat with no words is asked once more, then the run stops",
     async () => {
       const w = await world();

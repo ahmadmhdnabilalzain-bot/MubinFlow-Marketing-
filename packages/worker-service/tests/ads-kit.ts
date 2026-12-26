@@ -33,6 +33,23 @@ type Opt = { form?: MarketingAdsForm | undefined; regulated?: boolean;
 
 export type Rig = ReturnType<typeof rig>;
 
+/** The store with the order's signed brief and the client's words, which
+ * a ruling is shown. */
+export function withSigned<S extends { list: (...a: never[]) => unknown }>(
+  store: S): S {
+  const held: Record<string, unknown> = {
+    "intake-chat": { client: C, turns: [{ from: "client", at: START,
+      text: "keep it warm, please" }] },
+    document: { jobNumber: ORDER, envelope: { artifact: "client-brief",
+      status: "signed-off", version: 1, clientApproval: {} },
+    body: { goal: "sell more bread" } } };
+  const list = store.list as unknown as (...a: unknown[]) => unknown;
+  return { ...store, list: (async (...a: unknown[]) =>
+    a[0] === C && held[a[1] as string]
+      ? { ok: true, records: [{ record: held[a[1] as string] }] }
+      : list(...a)) as never };
+}
+
 export function rig(o: Opt = {}) {
   const log: string[] = [];
   const st = { linked: [] as AdsLinked[], acts: [] as AdsAct[],
@@ -86,7 +103,7 @@ export function rig(o: Opt = {}) {
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
     host: { run: {}, ports: { notify: { put: async (_c: string,
       _n: unknown) => ({ ok: true }) },
-    store: marketingMemoryStore() } } } as never as JobEnv;
+    store: withSigned(marketingMemoryStore()) } } } as never as JobEnv;
   const tick = (at: string) => adsOrderJobs(e, ports, C, at);
   const pay = (at = START) => openAdsOrder(e, { client: C, order: ORDER,
     at, event: { id: "evt-1" } });

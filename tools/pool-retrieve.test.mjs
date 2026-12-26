@@ -156,8 +156,8 @@ test("a seat's own pack is searched though no opened guide is in it", () => {
   // the case of the fault: guides of other packs opened, the answer in
   // the seat's own pack
   const got = retrieve({ services: ["website"], role: "cro-specialist",
-    query: "heatmaps and session recordings on a booking site, consent "
-      + "banner and data layer",
+    query: "where the call to action sits on a booking page, and its "
+      + "size on a phone",
     opened: { actions: [], packs: new Set(["web-developer"]) } });
   assert.ok(got.some((p) => p.path.startsWith("skills/cro-specialist/")),
     got.map((p) => p.path).join("\n"));

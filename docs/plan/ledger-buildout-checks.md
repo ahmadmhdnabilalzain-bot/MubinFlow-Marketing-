@@ -15,8 +15,6 @@ Companion to `docs/plan/ledger-buildout.md`. Grade is today's grade.
 - 4bx (partial): The six packs exist and validate. Nothing ties a provider...
 - 4gh (text only): test no licence refusal
 - 4gi (partial): stale-phrase test on skills
-- 4gj (partial): add UGC service
-- 4gk (partial): see 4gj
 - 4gl (partial): build content zip export
 - 4gm (partial): pin one-click in packs
 - 4hf (conflict): Owner to confirm whether 4hf still stands; record it
@@ -55,7 +53,7 @@ Companion to `docs/plan/ledger-buildout.md`. Grade is today's grade.
 - 4ag (text only): Lead behaviour (frames looked at, 'not judged'). Viewer...
 - 4aj (partial): Skills come in by data and the run is audited. 'The lead...
 - 4by (partial): Matrix shape is tested. Whether the gaps closed is judged...
-- 4cc (partial): 28 bars for 31 agents: film-producer, logo-designer and...
+- 4cc (partial): 28 bars for the agents: film-producer, logo-designer and...
 - 4ef-c (partial): host deny list test
 - 4en (partial): matrix gate on service
 - 4eo (partial): see 4en
@@ -147,7 +145,6 @@ Companion to `docs/plan/ledger-buildout.md`. Grade is today's grade.
 
 ## U09
 
-- 4gb (missing): build UGC chat and clocks
 - 4ge (text only): brief model linter
 - 4gn (text only): see 4go
 - 4go (missing): build connect-zernio

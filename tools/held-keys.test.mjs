@@ -32,3 +32,28 @@ test('4wa: a key leaving held.json leaves the pinned list too', () => {
   const stale = pinned.filter((k) => !held.includes(k));
   assert.deepEqual(stale, []);
 });
+
+test('4wa: a screen listed as held has a reason and waiting lines', () => {
+  const gated = read('gated.json').gated;
+  const lines = read('held.json').lines;
+  const screens = Object.entries(read('held-list.json').screens);
+  assert.deepEqual(screens.map(([s]) => s).sort(),
+    ['/client/chat', '/start/social']);
+  for (const [screen, d] of screens) {
+    assert.ok(d.why.length > 20, `${screen} says why`);
+    for (const g of d.groups) {
+      assert.ok(!gated.includes(g) || Object.keys(lines[g] ?? {}).length,
+        `${screen}: ${g} has its Arabic again, so take it off the list`);
+    }
+  }
+});
+
+// A line that is only slots has nothing to translate, and as a pattern
+// it matches every sentence: the Arabic check then sees nothing.
+test('4wa: every held line has words of its own', () => {
+  const bare = Object.entries(read('held.json').lines).flatMap(([g, d]) =>
+    Object.entries(d).filter(([, parts]) => !/\p{L}{2}/u.test(
+      [parts].flat().join('').replace(/\{\w+\}/g, '')))
+      .map(([k]) => `${g}.${k}`));
+  assert.deepEqual(bare, []);
+});

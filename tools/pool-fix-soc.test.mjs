@@ -5,17 +5,17 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PACKS = [
-  'social-media-manager', 'community-manager', 'film-editor',
-  'sound-designer', 'performance-lead', 'scrapecreators',
+  'social-media-manager', 'community', 'film-editor',
+  'sound-design', 'performance-lead', 'scrapecreators',
 ].map((p) => `skills/${p}`);
 const DOCS = [
   'docs/standards/fixture-clients.md',
-  'docs/standards/skill-matrix-sound-designer.md',
+  'docs/standards/skill-matrix-sound-design.md',
   'docs/standards/video-sheets.md',
 ];
 const SKIP = new Set([
   'skills/social-media-manager/owner-terms.md',
-  'skills/sound-designer/owner-terms.md',
+  'skills/sound-design/owner-terms.md',
 ]);
 
 function walk(rel, out = []) {
@@ -82,11 +82,11 @@ test('each duplicated rule lives in one file', () => {
   }
 });
 
-test('the 11 platform playbooks link the Arabic register file', () => {
+test('the 10 platform playbooks link the Arabic register file', () => {
   const dir = 'skills/social-media-manager/playbooks';
   const plats = fs.readdirSync(path.join(ROOT, dir))
     .filter((f) => /^platform-.*\.md$/.test(f) && f !== 'platform-strategy.md');
-  assert.equal(plats.length, 11);
+  assert.equal(plats.length, 10);
   for (const f of plats) {
     const t = fs.readFileSync(path.join(ROOT, dir, f), 'utf8');
     assert.match(t, /frameworks\/arabic-register\.md/, f);
@@ -94,7 +94,7 @@ test('the 11 platform playbooks link the Arabic register file', () => {
 });
 
 test('the reply window figure is stated once, in the community skill', () => {
-  const dir = 'skills/community-manager/playbooks';
+  const dir = 'skills/community/playbooks';
   const names = [
     'triage-the-shift.md', 'write-reply-sets-and-holding-line.md',
   ];
@@ -104,7 +104,7 @@ test('the reply window figure is stated once, in the community skill', () => {
     assert.match(t, /SKILL\.md#operating-principles/, f);
   }
   const s = fs.readFileSync(
-    path.join(ROOT, 'skills/community-manager/SKILL.md'), 'utf8');
+    path.join(ROOT, 'skills/community/SKILL.md'), 'utf8');
   assert.match(s, /reply window is 15 minutes/);
   assert.match(s, /Owner rule \(4gj, 4hq, 4hr, 4uo\)/);
 });

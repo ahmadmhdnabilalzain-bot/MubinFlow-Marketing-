@@ -120,7 +120,7 @@ missing is stated.
 - Transcreation review: **held**.
   `arabic-editor/playbooks/review-transcreated-advert.md`
 - Translation quality frameworks (MQM, TAUS, ISO 17100): **held**.
-  `arabic-editor/library/m1/mqm-and-iso-17100.md` 
+  `arabic-editor/library/m1/mqm-and-iso-17100.md`
   (TAUS named only; its page was not readable)
 - Severity ranking of errors: **held**.
   `arabic-editor/frameworks/severity-ranking.md`

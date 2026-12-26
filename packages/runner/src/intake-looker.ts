@@ -27,7 +27,7 @@ const TOOL = { name: "seen", description: "What you saw. Call it once.",
     privateData: bool, note: str } } };
 
 const RULES = "## Looking at a client's picture\n\nLook at the picture. "
-  + "Say in one line what it shows. `own`: it plausibly is the client's "
+  + "Say all it shows. `own`: it plausibly is the client's "
   + "own product, work, place or people (false for a stock picture, "
   + "another firm's page or a mock-up). `sharp`: it stays clear at full "
   + "width on a web page (false when blurred, tiny or cut off). "

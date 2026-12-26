@@ -115,7 +115,7 @@ describe("a brief that asks what was read is returned (4bp)", () => {
     questions: [{ field: "snapshot.phone", group: "business",
       ask: "a", why: "b" }] } };
   const read = (recorded: string[]) => marketingBriefReview({
-    cameBy: "self-serve", body: brief, stated: "", observed: "",
+    body: brief, stated: "", observed: "",
     recorded });
   it("returns it when the field was read from the licence", () => {
     const r = read(["snapshot.phone"]);

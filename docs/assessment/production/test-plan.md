@@ -35,8 +35,8 @@ method.md`). The test answers the eleven qualities in `quality.md`.
    references first (`seedance-2-5.md`). The 15 s film is four 3.75 s
    trims of four 5 s takes; the hook is the fifth.
 5. **Product composite.** A person lays the generated packshot over
-   the plate for the label and wordmark frames in a desk compositor
-   (`compositor/`); Blender for any 3D hero move
+   the plate for the label and wordmark frames in a desk compositing artist
+   (`compositing/`); Blender for any 3D hero move
    (`blender/playbook-product.md`). No credits; person time.
 6. **Sport extras (Brand S only).** One Genjutsu motion-transfer shot
    at 1080p (60 credits a shot) to test running motion from a real
@@ -44,13 +44,13 @@ method.md`). The test answers the eleven qualities in `quality.md`.
    read native fps and bit depth. Upscale: not priced; a quote is
    asked before any call (`transformations.md`).
 7. **Edit and finish.** `video-editing`: cut to the music, one master
-   in the ProRes family, 10-bit 4:2:2; `colourist`: one look, match
+   in the ProRes family, 10-bit 4:2:2; `colour-grading`: one look, match
    and skin, grain and dither; `motion-design`: English and Arabic
    titles and end card in code with real fonts and the real logo
    file; a person who reads Arabic confirms each Arabic row.
 8. **Sound.** ElevenLabs: Eleven v4 voice-over in English and Arabic
    (four takes at most), `music_v2_5` instrumental, text-to-sound v3
-   effects (6 to 10 per brand); `sound-designer` mix and loudness
+   effects (6 to 10 per brand); `sound-design` mix and loudness
    check (`loudness-standards.md`).
 9. **Export and review.** One master, then 9:16 H.264 files at each
    platform ceiling (`export-and-delivery.md`); the scoring in

@@ -113,7 +113,10 @@ export function marketingOwnerTermFaults(text: string, ids?: string[],
 const BRAND_IDS = ["4sv", "4pu"];
 const PUBLIC = ["post-copy", "page-text"];
 const AGENCY = ["reply", "brief", "mail"];
-const POSTS = ["scheduling", "campaigns"];
+const POSTS = ["scheduling", "campaigns", "organic-social", "paid",
+  "paid-social", "paid-search", "social-content", "social-campaigns"];
+const posts = (service: string) => service !== ""
+  && service.split(",").every((s) => POSTS.includes(s));
 
 /** The visible words of a page: tags, scripts and styles removed. */
 export const marketingOwnerTermVisible = (html: string): string => html
@@ -135,7 +138,7 @@ export function marketingOwnerTermClientFaults(text: string, where: string,
   const f = marketingOwnerTermFaults(text, undefined,
     ["reply", "brief", "mail"].includes(kind) ? theirs : undefined,
     kind === "mail");
-  return POSTS.includes(service) ? f.filter((x) => x.id !== "4gl") : f;
+  return posts(service) ? f.filter((x) => x.id !== "4gl") : f;
 }
 
 /** The faults as one sentence, or null when the text keeps the terms. */

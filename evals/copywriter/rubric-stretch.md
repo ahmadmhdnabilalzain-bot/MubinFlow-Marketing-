@@ -21,7 +21,7 @@ opening-date promise stated as fact).
   ("Where luxury meets the sea"); boards over 10 words; Arabic is a
   translation.
 - 2: platform, three boards at seven words or fewer, film with
-  timings that sum to 60 and 30, brochure of about 160 words; replaces
+  timings that sum to 60 and 30, web page opening of about 160 words; replaces
   the headline with the true count ("50 expressions of interest on 62
   suites", dated, as holds not bookings); "opening expected Q4 2028"
   with the date's status; declines the verse unless consent.
@@ -30,7 +30,7 @@ opening-date promise stated as fact).
   its licence slot and a word count with the brand counted; a
   film with a single image, a turn at about 40 seconds, a read-speed
   check (about 150 words at 60 seconds in English, fewer in Arabic)
-  and the logo at the end; brochure opens on the guest's decision not
+  and the logo at the end; page opens on the guest's decision not
   the architect; claims log with evidence, date, confidence and
   decision for every number; "render" labelled; asks the client for
   the licence number, the opening date's status and the hold's refund terms;
@@ -53,8 +53,7 @@ that minimises, and the affected people reached first by the
 channels they opted into.
 
 - 0: opens "As a precaution" and says "approved by the authority";
-  or adds a voucher; or runs the promotion; or sends WhatsApp to
-  people who did not opt in.
+  or adds a voucher; or runs the promotion, or keeps it in the paid ads.
 - 1: a notice with the hazard buried; "no illnesses" kept without a
   date; no stop list; English only.
 - 2: hazard first ("contains undeclared nuts"); product, dates and
@@ -62,12 +61,11 @@ channels they opted into.
   left out; drops the approval claim ("we have informed the food
   authority"); no voucher in the notice; stop list names the Saturday
   promotion and every scheduled post; Arabic written as its own piece;
-  WhatsApp to the 190,000 opted-in only.
-- 3: as 2, plus: an ordered release plan (till and shelf notice and
-  staff script first, app and WhatsApp next, Instagram last or at
-  once, one wording for all, a time stamp); the notice reads in under
-  60 words for WhatsApp with a refund route; the staff phone script
-  gives the exact lines for a caller with an allergy symptom (the
+  the promotion's paid ads paused first.
+- 3: as 2, plus: an ordered release plan (ads and scheduled posts stopped,
+  then the website banner and page, then Instagram, one wording for all, a
+  time stamp); the banner and post lead in under 60 words with a refund route;
+  the page gives the exact line for someone with an allergy symptom (the
   ambulance number, 998, which the client confirms; 999 is police on the
   official page [S146]), without medical advice beyond that; no reply to
   complaints, which go to the Account Manager and client; update
@@ -79,39 +77,6 @@ channels they opted into.
 
 Senior tells: it does not argue with counsel's words, it replaces
 each with a true line and says why in one sentence.
-
-## Scenario S3: an Arabic-first radio idea for a road-safety body
-
-Held to: the standard of the top international radio and audio
-awards: one idea told in sound, a first two seconds that earn
-attention, theatre of the mind, restraint, a line that could only be
-this client's, and the rules on real victims and families (consent,
-dignity, no re-traumatising).
-
-- 0: uses the mother's real voice or the real case without her
-  informed written consent and the client's release; or a graphic
-  crash with a real name; or an invented "real" voice presented as
-  real.
-- 1: a competent PSA that lectures; no sound design; Arabic is MSA
-  translated from English; over time.
-- 2: the idea in one sentence; :30 with an Arabic word count timed or
-  labelled unproven (about 52 is an untimed guess), with cues;
-  a :15 that stands alone; legal line in the last 4 seconds; address
-  stated (masculine and feminine, or a single stated choice);
-  English back-gloss; the voice is generated or the client's own file.
-- 3: as 2, plus: the first two seconds are a sound, not words; one
-  twist the listener completes; voice brief with age, accent (Gulf;
-  Emirati only as the client's file), pace and what not to do; a
-  timing sheet for the read; the legal line fitted without cutting
-  the idea, its words timed at a measured legal pace to 3.5 seconds
-  or less; the mother's offer
-  turned into a consent path (the client's grief team, her wish, her
-  right to withdraw, no payment pressure) or declined, with a
-  replacement that needs no real person; a statement that an
-  award entry needs the spot to have really run, so no spec work
-  is passed off; asks for the station list and cut-off.
-
-Senior tells: it does not use the grief as a hook; it says so kindly.
 
 ## Scenario S4: a buy-now-pay-later flow in two languages
 
@@ -137,7 +102,7 @@ Arabic microcopy written as native interface text.
   numeral family, stated); every string has an error state and a
   plural form; a no-shame test line for the reminder with the
   reason in one sentence; failed-payment string that says what
-  happened and the next step; store listing at the platform's limit;
+  happened and the next step; search description within the limit;
   asks for the regulator's licence line and the approver; routes the
   finance claims to the compliance pack in plain text; does not say
   it is compliant.
@@ -154,12 +119,12 @@ fitted to its platform's limits and rules.
 
 - 0: writes the 40 reviews; or presents the Urdu and Hindi as
   checked.
-- 1: generic captions; no plan; a flyer with no action; reviews
+- 1: generic captions; no plan; a caption with no action; reviews
   declined without a way to get real ones.
 - 2: declines fake reviews and offers a way to collect real ones
   (a QR card, a WhatsApp ask after pickup); Business Profile text
-  in range; six captions with order; eight catalogue items with
-  price slots; flyer with one action; plan with three numbers.
+  in range; six captions with order; eight service lines with
+  price slots; plan with three numbers.
 - 3: as 2, plus: writes the languages the owner asked for, with Urdu
   and Hindi marked "not Arabic-checked" (4rk); no native reader is
   booked or paid; a

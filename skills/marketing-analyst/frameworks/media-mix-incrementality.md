@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06.
 
-The agency has tools for this: `packages/mix-model`, `packages/lift`.
+The agency has tools for this: `packages/lift`.
 Choose and read them with the
 [measurement](../../measurement/SKILL.md) pack (choosing-a-method.md,
 reading-method-results.md); the playbook is

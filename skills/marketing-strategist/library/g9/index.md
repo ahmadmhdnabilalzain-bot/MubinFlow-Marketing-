@@ -17,10 +17,6 @@ it. Older files stay in [SKILL.md](../../SKILL.md).
   sounds like several people.
 - [Claims and cause](claims-and-cause.md): read before a green claim or
   a charity tie-in.
-- [New offer stage-gate](new-offer-stage-gate.md): read to take a new
-  offer from idea to launch, with a pilot.
-- [Brand valuation](brand-valuation.md): read when an owner asks what
-  the brand is worth.
 - [Brand audit](brand-audit.md): playbook, read to run a full audit.
 
 ## Research

@@ -39,7 +39,7 @@ the client's production capacity.
    - YouTube: 1 long-form a month plus Shorts.
    - Google Business Profile: 1 a week.
    - Threads, Snapchat, Pinterest, WhatsApp Channels: 1 to 3 a week.
-   On a bought plan of 16 or 30 pieces a month the count is fixed and the
+   On a bought plan of 12 or 24 pieces a month the count is fixed and the
    same pieces go to every ticked platform at no extra price (4df, 4uk,
    4wn); the cadences are for planning beyond that.
    These are starting cadences [judgment]; the platform playbooks give
@@ -88,7 +88,7 @@ Account Manager; platform lines copied into each `content-calendar`.
 
 ## Effort
 
-Half a day with the client brief, one review meeting.
+Half a day with the client brief, one written review.
 
 ## Arabic and dialect: what the platform says (checked 2026-12-11)
 

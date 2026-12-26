@@ -5,11 +5,11 @@ Verified: 2026-12-11
 Use when generated speech, a dub or a song carries Arabic, or an English
 line is aimed at a Gulf listener. It sets how the generation plan makes
 and tests the voice. The register, the rules for spoken Arabic and the
-casting are in the sound-designer's and the ElevenLabs files, which this
+casting are in the sound-design and ElevenLabs files, which this
 file links and does not repeat:
 `../../elevenlabs/arabic-and-gulf.md`,
-`../../sound-designer/frameworks/gulf-and-standard-arabic.md`,
-`../../sound-designer/frameworks/gulf-voice-shortlist.md` (a dated list,
+`../../sound-design/frameworks/gulf-and-standard-arabic.md`,
+`../../sound-design/frameworks/gulf-voice-shortlist.md` (a dated list,
 re-read before casting) and
 `../../gulf-reader/frameworks/attested-usage.md`. Method:
 [sound method](sound-method.md). Timing: [beats and
@@ -44,7 +44,7 @@ our own test, never a promise.
    `../../elevenlabs/adapter-and-gaps.md`.
 3. An existing film into Arabic: ElevenLabs dubbing (`ar`), then a read-back
    by the `audio-check` package and the Arabic gate; see
-   `../../sound-designer/playbooks/dub-an-arabic-film.md` and
+   `../../sound-design/playbooks/dub-an-arabic-film.md` and
    `../../elevenlabs/dubbing.md`.
 4. A spokesperson whose lips must match: make the voice first; Muse Video 2
    or Happy Wan speaks it in the shot, or the mouth is out of frame ([speech to
@@ -86,7 +86,7 @@ A voice that sounds right on English demo text proves nothing.
    and compare with the script: wrong, dropped, added words.
 3. No model rates the accent (Gemini never touches Arabic, 4mn): write
    "accent not verified" on the sheet and use Modern Standard (voice
-   test: `../../sound-designer/playbooks/native-listener-test.md`). No
+   test: `../../sound-design/playbooks/native-listener-test.md`). No
    person listens (ledger 4er); the agent never marks an Arabic
    delivery "approved" itself.
 4. Check the cheap tells: digits or English read out where Arabic was
@@ -123,7 +123,7 @@ run starts only then.
 - A voice needs a recorded right: consent, licence of the library voice
   for commercial use, and no clone
   of a real person, consent or not
-  (`../../sound-designer/frameworks/sound-rights-and-consent.md`).
+  (`../../sound-design/frameworks/sound-rights-and-consent.md`).
 - Library voices can be withdrawn by their owners after a notice period
   [shortlist file]: pin the voice id and log the notice days.
 - Label generated voice and music where the rules or the platform ask;

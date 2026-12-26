@@ -118,7 +118,7 @@ export const talkIds = (prompt: string): string[] => (JSON.parse(
 /** A seat's confirmation that it has each ruling. */
 export const haveAll = (prompt: string): string =>
   JSON.stringify({ have: talkIds(prompt).map((id) => ({ id,
-    words: `I have the ruling on ${id}.` })) });
+    confirmed: true, words: `I have the ruling on ${id}.` })) });
 /** The managing director: keeps, or drops when `keep` says so. */
 export const rulerOn = (keep: (id: string) => boolean = () => true) =>
   seat("anthropic", CHECKER_MODEL, (_n, c) => JSON.stringify({ rulings:

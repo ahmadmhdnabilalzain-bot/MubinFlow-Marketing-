@@ -33,7 +33,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   the client's own. WhatsApp auto-replies may come later as a
   feature.
 - **Decided**: these fixed prices replace times five for these
-  services, as 4hj did for the packages. The costing analyst keeps
+  services, as 4hj did for the packages. The project manager keeps
   each service's cost at full scope and flags any service whose cost
   passes half its price to the Managing Director. The website is
   costed again at the full scope above.
@@ -71,7 +71,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   conversations" for DMs on the client's social accounts (WhatsApp
   stays out, 4ho). The route: the scheduling service's webhook
   events (comment and message received) reach the agency's worker;
-  the community manager answers within the details the client
+  the social media manager answers within the details the client
   confirmed at intake (4gj); complaints, refunds, health, legal,
   prices or offers not confirmed, and anything angry go to the client
   and the account manager instead of an answer. The agent never
@@ -94,7 +94,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   logo package (4ho).
 - **Decided**: the cards start only after the logo is confirmed;
   three drafts, one chosen, both faces, English and Arabic, print-
-  ready files. Printing is not included. The costing analyst adds
+  ready files. Printing is not included. The project manager adds
   the card work to the logo cost line and flags it if the package
   passes half its price.
 
@@ -106,7 +106,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   with the trade name in English and Arabic exactly as on the
   client's trade licence, and delivered as a vector file ready for a
   stamp maker. Making the physical stamp is not included. The
-  costing analyst adds it to the logo cost line with the cards.
+  project manager adds it to the logo cost line with the cards.
 
 ### 4hv. Card details asked; stamp in blue and black (owner, 14 Dec)
 

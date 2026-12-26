@@ -85,5 +85,5 @@
 |----|-------------------|----|
 | `managing-director` | Sign off the report | 2026-12-17 |
 | `project-manager` | Read the spend before the next step starts | 2026-12-17 |
-| `costing-analyst` | Set the spend against the cost model | 2026-12-23 |
+| `project-manager` | Set the spend against the cost model | 2026-12-23 |
 | `account-manager` | No client; no change of price to tell | 2026-12-17 |

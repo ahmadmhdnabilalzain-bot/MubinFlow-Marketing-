@@ -23,7 +23,9 @@ the plan's destinations; the rights and AI-use records; the cost.
 1. Export each destination from the finishing engine with the
    delivery sheet's settings; draft-engine renders are not delivered
    [S19]. Probe each file: size, rate, duration, loudness, true peak,
-   bytes. Done when each file has a row.
+   bytes. Done when each file has a row. A destination is a page of the
+   client's website or a social feed or ad; a screen order is refused
+   (5di).
 2. Name each file by the creative pattern of the plan; the version token
    is destination and language. Done when a script, not a hand, has
    named them.

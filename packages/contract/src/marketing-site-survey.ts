@@ -61,6 +61,9 @@ export const MarketingPageLink = z.strictObject({
 });
 export type MarketingPageLink = z.infer<typeof MarketingPageLink>;
 
+/** The most letters of one page kept: far above any real page. */
+const PAGE_WORDS = 2_000_000;
+
 /** The cheap read of one page. Key: its address. */
 export const MarketingSiteReading = z.strictObject({
   client: MarketingClientId,
@@ -72,6 +75,13 @@ export const MarketingSiteReading = z.strictObject({
   language: marketingData(12, 0),
   headings: z.array(z.strictObject({ level: z.number().int().min(1)
     .max(6), text: marketingData(160) })).max(40),
+  /** Read by the chat's agent and not the client's own page: a
+   * rival's or a directory's. */
+  other: z.literal(true).optional(),
+  /** The system the site is built on, where the page shows it. */
+  system: marketingData(40).optional(),
+  /** The page's words, whole: a long one is given in parts. */
+  text: marketingData(PAGE_WORDS, 0).optional(),
   words: count,
   // bound: security: the list comes from a page outside
   links: z.array(MarketingPageLink).max(120),
@@ -188,6 +198,8 @@ export type MarketingSiteSurveyInput =
 export const MarketingPageRead = MarketingSiteReading
   .omit({ client: true, readAt: true }).extend({
     wall: z.boolean(),
+    /** The page's words, cut at 8000; absent: not taken. */
+    // bound: security: the list comes from a page outside
     // bound: security: the list comes from a page outside
     dates: z.array(marketingData(30)).max(30),
     posts: z.array(z.strictObject({ address, date: marketingData(30, 0) }))

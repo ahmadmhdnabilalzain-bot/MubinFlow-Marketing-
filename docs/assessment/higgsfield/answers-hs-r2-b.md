@@ -40,7 +40,7 @@ beat, and a model cannot place a sound by a timestamp.
 **Where sound sits.** Voice at 0.3 s and at 13 s; cry from 4 s to 12.0 s
 with a hard cut, not a fade; paper effects on each move; silence 12.0 to
 13.0 s. One sound accent per three seconds at most. No music in the
-film; a bed may be added by the sound designer.
+film; a bed may be added by the film editor.
 
 **What must not appear on screen.** A baby, a crib, a face or a shadow
 behind the screen; any text, lettering or Arabic script, no subtitles;

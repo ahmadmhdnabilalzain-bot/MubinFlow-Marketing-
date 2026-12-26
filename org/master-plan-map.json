@@ -1,6 +1,6 @@
 {
  "note": [
-  "Master build plan (docs/direction/master-build-plan.md) mapped",
+  "Master build plan (docs/history/chat-owner-master-build-plan.md) mapped",
   "against this repository, one row per numbered section and",
   "sub-section, 1 to 19 (LEDGER 4nn). Written 2026-12-17 by",
   "w-plan-gap from the code and a live run (lab/w-plan-gap).",
@@ -182,7 +182,7 @@
    "status": "partial",
    "where": ["org/org.json", "agents", "skills"],
    "gap": [
-    "31 agents with packs and release rules. Not typed per agent",
+    "23 agents with packs and release rules. Not typed per agent",
     "with spend limits and failure behaviour as the plan lists."
    ],
    "ledger": ["3b", "3m"]
@@ -194,7 +194,7 @@
    "where": [
     "agents/managing-director", "agents/account-manager",
     "agents/operations-manager", "agents/quality-reviewer",
-    "agents/costing-analyst", "agents/client-onboarding",
+    "agents/project-manager", "agents/client-onboarding",
     "packages/watch/src"
    ],
    "gap": [
@@ -208,10 +208,11 @@
    "title": "Specialist studio agents",
    "status": "partial",
    "where": [
-    "agents/logo-designer", "agents/business-kit-designer",
-    "agents/web-developer", "agents/social-media-manager",
-    "agents/ppc-specialist", "agents/seo-specialist",
-    "agents/community-manager"
+    "agents/logo-designer",
+    "agents/web-developer",
+    "agents/social-media-manager",
+    "agents/ppc-specialist",
+    "agents/seo-specialist"
    ],
    "gap": [
     "Brand, web, social, paid and search roles exist. Creator",
@@ -358,7 +359,7 @@
    "title": "What \"viral\" means in the system",
    "status": "partial",
    "where": [
-    "packages/experiment-stats", "packages/lift", "packages/attribution",
+    "packages/lift", "packages/attribution",
     "packages/engine/src/marketing/measures.ts"
    ],
    "gap": [
@@ -386,8 +387,9 @@
    "title": "Workflow",
    "status": "partial",
    "where": [
-    "agents/logo-designer", "agents/business-kit-designer",
-    "packages/brand-kit", "packages/business-kit"
+    "agents/logo-designer",
+    "packages/brand-kit",
+    "packages/business-kit"
    ],
    "gap": [
     "Strategy, logo, system and collateral run. No naming step",
@@ -401,7 +403,7 @@
    "status": "partial",
    "where": [
     "packages/brand-kit/src/file-matrix.ts",
-    "packages/business-kit/src/qr.ts", "packages/business-kit/src/vcard.ts",
+    "packages/business-kit/src/qr.ts",
     "packages/business-kit/src/signature.ts",
     "packages/business-kit/src/idml", "packages/vector-kit"
    ],
@@ -646,8 +648,7 @@
    "status": "partial",
    "where": [
     "packages/signup/src/invoice.ts", "packages/pay-stripe",
-    "packages/engine/src/marketing/billing-rules.ts",
-    "packages/host-prod/src/terms.ts"
+    "packages/engine/src/marketing/billing-rules.ts"
    ],
    "gap": [
     "Terms accepted before pay, one charge a period, partial",
@@ -757,12 +758,11 @@
    "status": "partial",
    "where": [
     "packages/connect-meta", "packages/connect-google",
-    "packages/connect-linkedin", "packages/connect-whatsapp",
-    "packages/connect-email", "packages/connect-crm", "packages/pay-stripe",
+    "packages/connect-linkedin", "packages/connect-crm", "packages/pay-stripe",
     "packages/connect-shopify"
    ],
    "gap": [
-    "Social, search read, CRM, email, WhatsApp, payments held.",
+    "Social, search read, CRM, payments held.",
     "Missing: Bing, TikTok and Google Ads writes, stock,",
     "accounting export."
    ],
@@ -944,7 +944,6 @@
    "title": "Initial scorecards",
    "status": "partial",
    "where": [
-    "packages/contract/src/marketing-art-agency-scorecard.ts",
     "org/floor-margin.json", "packages/beat-gate"
    ],
    "gap": [

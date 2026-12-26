@@ -37,7 +37,7 @@ the piece will run on.
    is `stop` and the route is the creative director to compliance.
    Done when each is answered yes or no.
 4. **Read each rule page.** For every platform and placement
-   (organic, paid, boosted creator post) open the platform's page
+   (organic or paid) open the platform's page
    and write the action and the date read. Done when no row is
    older than 7 days at release [judgment].
 5. **Write the visible label.** Wording in each language of the piece
@@ -124,7 +124,6 @@ date read before acting.
 - Rule page unreadable today (login wall, rendering): mark the row
   `not checked`, hold the platform, release the others; never write
   an action from memory.
-- Boosted creator post: read the paid rule, not the organic one.
 - A stop case (a real person's face or voice without consent, a
   public figure, a national symbol, a minor): `stop`, route to the
   creative director before any label work.

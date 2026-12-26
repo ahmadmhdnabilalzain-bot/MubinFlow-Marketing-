@@ -1,4 +1,4 @@
-# Senior Social Media Manager and Content Creator bar
+# Senior Social Media Manager bar
 
 A senior owns audience growth, brand storytelling, multi-format production and
 measurable conversion on a client's social channels in the Gulf.

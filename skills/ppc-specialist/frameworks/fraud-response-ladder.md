@@ -54,8 +54,6 @@ display and video patterns and sets the escalation.
    client's exclusion list.
 4. Claim the credit for the invalid share: platforms credit
    invalid activity after the event, not cash [S306].
-   Direct publishers: a make-good or credit
-   ([make-goods](make-goods.md)).
 5. Escalate to the platform investigation for large cases; do not
    accuse a named rival or publisher in writing without evidence.
 6. Stop the supply source if repeated; report to the performance lead.

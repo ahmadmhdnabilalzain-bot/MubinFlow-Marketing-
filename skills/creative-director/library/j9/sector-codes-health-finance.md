@@ -68,9 +68,9 @@ frame at readable size; risk line in both languages.
   for health products [S85]; read the page of the day before a supplement
   or clinic ad runs.
 - UAE media content standards and the advertiser permit apply to paid
-  and influencer posts [S31][S50][S56]; the facility's licence decides
+  and paid posts [S31][S50][S56]; the facility's licence decides
   the health rulebook (see the first lines).
-- The ICC code asks for truthful, honest ads and covers influencer
+- The ICC code asks for truthful, honest ads and covers paid endorsement
   marketing and environmental claims [S84].
 
 ## Method: a claim ledger

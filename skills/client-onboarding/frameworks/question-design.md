@@ -70,10 +70,10 @@ the rate used.
 
 ## Failure modes
 
-- Interrogation tone. Alternate questions with a short reflection of
-  what you heard.
-- Explaining more than asking. Keep each message to one question and
-  one line of why.
+- Interrogation tone. Alternate questions with a reflection of all
+  you heard.
+- Explaining more than asking. Ask one question after the other,
+  each with why it is needed.
 - Taking the first number as final. Re-ask the same number a
   different way near the end; large gaps mean the number is soft.
 
@@ -82,7 +82,7 @@ the rate used.
 - Fact you can observe: look first.
 - Opinion or history: open question, then a closed check.
 - Sensitive topic (money, rivals): give a range choice.
-- Non-native English: short questions, one at a time.
+- Non-native English: plain words, one question after the other.
 
 ## Traps
 

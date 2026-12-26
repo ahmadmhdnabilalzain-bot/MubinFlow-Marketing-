@@ -219,12 +219,12 @@ Expected: The sector half, then craft leaders from any field; never
 File: frameworks/reference-sets.md Choosing
 
 ### Q27
-A team says a film "will place". What does the reviewer write?
+How does a model judge go wrong in a lineup?
 
-Expected: "At the level", "below" or "not judged" for idea, craft and
-  case; never a prediction.
+Expected: It prefers the answer in a given position, a longer answer and its
+own kind of work; hide owner and order and score each piece alone.
 
-File: frameworks/award-entry-hold.md Choosing
+File: frameworks/blind-comparison.md Why blind
 
 ### Q28 (expert)
 A brand pairing fails 4.5 to 1 body-text contrast. Which wins?

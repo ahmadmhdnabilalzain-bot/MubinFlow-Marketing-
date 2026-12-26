@@ -1,7 +1,7 @@
 export declare const PASS_MARK: number;
 export declare const ROUND_SIZE: number;
 export declare const ROUND_DIR: string;
-export declare const INTERVIEW_MODEL: string;
+export declare const INTERVIEW_MODELS: string;
 export declare const SERVICES: string[];
 export type Passable = { ending: string; score: number;
   guesses: { matters: boolean }[] };

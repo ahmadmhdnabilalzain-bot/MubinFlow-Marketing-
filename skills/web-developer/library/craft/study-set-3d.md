@@ -84,11 +84,11 @@ site's code, design or assets.
 - To match it, our agent needs: a modelled hero object and landscape
   as supplied, scanned or generated glb files; baked noise and
   volume textures; the scroll recipe; bloom and fog from the post
-  recipe; cues by Web Audio synthesis or from the sound designer; a
+  recipe; cues by Web Audio synthesis or from the sound artist; a
   poster fallback ([poster](3d-poster-fallback.md)) and a tier check
   ([tier](3d-performance-tier.md)).
 - Grade: agency-scale. The modelled terrain, volume effects and scored
-  sound need a 3D artist and a sound designer, not generated pictures.
+  sound need a 3D artist and a sound artist, not generated pictures.
 - Source: [S41115]
 
 ### Scale & Form (https://scfo.de)
@@ -157,7 +157,7 @@ site's code, design or assets.
   choose the open stack in engine choice, supplied project films, and
   an unsupported-device page that still shows the work as video.
 - Grade: agency-scale. A bespoke engine plus a team of 3D artists and
-  sound designers is beyond what the agent can generate.
+  sound artists is beyond what the agent can generate.
 - Source: [S41118]
 
 ### Bruno Simon (https://bruno-simon.com)
@@ -204,7 +204,7 @@ site's code, design or assets.
   [web audio](../m13/web-audio.md).
 - To match it, our agent needs: a supplied or generated hero glb, short
   clips as video loops, bespoke card art, cues from synthesis or the
-  sound designer, a mute-first default and the scroll recipe with a
+  sound artist, a mute-first default and the scroll recipe with a
   reduced-motion path.
 - Grade: agency-scale. Bespoke 3D, art-directed film and cards, and
   tuned shaders across many sections are studio work.

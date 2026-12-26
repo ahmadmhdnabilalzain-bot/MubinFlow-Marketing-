@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  addVoice, describeVideo, MOTION_JOB, MOTION_ROLE,
+  addVoice, describeVideo, MOTION_JOB, MOTION_ROLE, MOTION_USE,
 } from './lib/motion-gemini.mjs';
 import { measureVideo } from './lib/motion-measure.mjs';
 import { hashOf, noteProblems, readNote } from './lib/motion-notes.mjs';
@@ -52,7 +52,8 @@ function prepare(a, env) {
   if (a.cap !== undefined) writeCap(dir, Number(a.cap));
   if (readCap(dir) === null) throw new Error('no cap: give --cap usd');
   return { job: MOTION_JOB, step: 'describe', role: MOTION_ROLE,
-    service: 'ugc-photo-video', root };
+    use: MOTION_USE,
+    service: 'pictures-and-video', root };
 }
 
 async function one(file, a, usage) {

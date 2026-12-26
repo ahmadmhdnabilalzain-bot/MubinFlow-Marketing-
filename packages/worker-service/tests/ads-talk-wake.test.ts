@@ -35,7 +35,7 @@ describe("the ad reader that says nothing", () => {
     const preview = adsPreviewOver(r.e as never, preflightMaker(
       r.e as never, async () => { made += 1;
         return [ad(made === 1 ? "The best bread." : "Fresh bread.")]; },
-      read, () => at), () => at);
+      read, async () => undefined, () => at), () => at);
     const talk = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
       `${C}/${ORDER}/${PLAN.id}`))!.talks[0]!;
     const run = () => preview.show(C, ORDER, PLAN)

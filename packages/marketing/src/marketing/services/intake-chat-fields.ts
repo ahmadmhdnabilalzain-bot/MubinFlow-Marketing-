@@ -5,22 +5,23 @@
 // sites or a style direction, the assets flag, the confirmed
 // deliverable list), and the problems that stop a hand-over.
 import {
-  MARKETING_CHAT_ASKED, MARKETING_INTAKE_FIELDS,
+  MARKETING_INTAKE_FIELDS,
   type MarketingIntakeChatState,
   type MarketingIntakeScenario,
 } from "@payroll/contract";
 import { marketingPositioningProblems } from "./intake-chat-positioning";
 import {
-  marketingDeliverablesHash, marketingIntakeFieldsFor, marketingIntakeSet,
+  marketingDeliverablesHash,
 } from "./intake-chat-sets";
+import { marketingLinesMissing } from "./intake-lines";
 import { marketingNeedsProblems } from "./intake-needs";
+import { marketingLogoHoldsOf } from "./intake-logo";
 
-/** Text made safe for a record: no control or direction marks, one
- * line. Words are kept whole (4za): `max` is only for an id, or for a
- * caller that refuses what passes it. */
-export function marketingChatClean(s: string, max?: number): string {
+/** One clean line, whole: a caller that has a maximum refuses what passes
+ * it. */
+export function marketingChatClean(s: string): string {
   return s.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]+/g,
-    " ").replace(/\s+/g, " ").trim().slice(0, max);
+    " ").replace(/\s+/g, " ").trim();
 }
 
 /** Text kept as the agent wrote it, line breaks kept, made safe. */
@@ -32,7 +33,7 @@ export function marketingChatKeep(s: string): string {
 
 /** The address the client gave, as a web address, or null. */
 export function marketingChatAddress(raw: string): string | null {
-  const t = marketingChatClean(raw, 400);
+  const t = marketingChatClean(raw);
   if (t === "") return null;
   try {
     const u = new URL(/^[a-z]+:\/\//i.test(t) ? t : `https://${t}`);
@@ -54,14 +55,7 @@ export function marketingChatScenario(
 }
 
 /** The required answers not yet given. */
-export function marketingChatMissing(st: MarketingIntakeChatState):
-string[] {
-  const need = [...MARKETING_INTAKE_FIELDS[st.service].required,
-    ...MARKETING_CHAT_ASKED,
-    ...marketingIntakeFieldsFor(marketingIntakeSet(st.service),
-      st.sector)];
-  return need.filter((f) => st.floor[f] === undefined);
-}
+export const marketingChatMissing = marketingLinesMissing;
 
 /** The deliverable list is confirmed: the client typed the word on
  * this very list. */
@@ -82,7 +76,7 @@ function guardrailProblems(st: MarketingIntakeChatState): string[] {
   if (st.assetsMissing === undefined) out.push("whether copy, photos and "
     + "logo are missing is not recorded (assets)");
   if (st.deliverables === undefined) out.push("no deliverable list: "
-    + "summarise exactly what will be delivered (deliverables)");
+    + "list everything that will be delivered (deliverables)");
   else if (!marketingChatListConfirmed(st)) out.push("the client has "
     + "not typed the confirming word on the current deliverable list");
   return out;
@@ -101,7 +95,7 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
   const need = MARKETING_INTAKE_FIELDS[st.service];
   const toConfirm = Object.keys(st.prefilled ?? {});
   if (toConfirm.length > 0) out.push("already known, still to be "
-    + "confirmed or corrected by the client in one short line (then "
+    + "confirmed or corrected by the client, said back whole (then "
     + `record it): ${toConfirm.join(", ")}`);
   if (need.site && marketingChatScenario(st) === "upgrade"
     && st.study === null) {
@@ -115,6 +109,7 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
     out.push(...marketingPositioningProblems(st));
   }
   out.push(...marketingNeedsProblems(st));
+  out.push(...marketingLogoHoldsOf(st));
   const g = guardrailProblems(st);
   out.push(...(beforeConfirm && st.deliverables !== undefined
     ? g.filter((p) => !p.includes("confirming word")) : g));

@@ -65,7 +65,7 @@ turns them into something a maker can use:
 - The proposition is a value ("quality", "trust"). Detect it: every
   competitor says it.
 - The idea only works in one format. Detect it: try it as a 6-second
-  vertical, a static and a radio line; fail two and it has no legs
+  vertical, a static and a spoken line; fail two and it has no legs
   ([evaluation](idea-evaluation.md)).
 - Insight borrowed from a trend deck. Detect it: no client customer
   could be quoted saying it.

@@ -202,7 +202,7 @@ or older [S91]. Escalate (stop rules).
   beans, a fee or a commission is branded content. Use the paid
   partnership tag, brief the creator in writing, and keep the label
   on when boosting. Whether a label alone satisfies UAE permit and
-  disclosure law is a legal question in the influencer file.
+  disclosure law is a legal question in the advertiser permit file.
 - Failure mode: the creator removes the label after approval.
   Check live posts weekly.
 

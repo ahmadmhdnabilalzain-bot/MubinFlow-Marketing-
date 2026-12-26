@@ -31,7 +31,7 @@ The strategy's Hand-off table has rows for the Creative Director and
 the Performance Lead only. Is that enough?
 
 Expected answer: No. One row for each consumer the catalogue lists (11
-for `marketing-strategy`, including `community-manager` and
+for `marketing-strategy`, including `social-media-manager` and
 `arabic-editor`). `"all"` is used only when the consumers are all
 agents, which none of this role's documents has.
 File: `submitting.md`

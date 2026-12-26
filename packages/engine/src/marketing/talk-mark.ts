@@ -2,9 +2,25 @@
 // stand": the work as one short mark, taken when the ruling is put to its
 // maker and again when the maker says it is done.
 
+/** Marks of layout that show as nothing; joiners are letters' own. */
+const INVISIBLE = /[\u200B\u200E\u200F\u2060\uFEFF]/g;
+
+/** JSON written as text is read as what it says. */
+function inner(text: string): unknown {
+  if (!/^\s*[[{"]/.test(text)) return undefined;
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
 function plain(v: unknown, skip: readonly string[]): unknown {
   if (typeof v === "string") {
-    return v.replace(/\s+/g, " ").trim().toLowerCase();
+    const held = inner(v);
+    if (held !== undefined) return plain(held, skip);
+    return v.normalize("NFC").replace(INVISIBLE, "").replace(/\s+/g, " ")
+      .trim().toLowerCase();
   }
   if (Array.isArray(v)) return v.map((x) => plain(x, skip));
   if (v === null || typeof v !== "object") return v;
@@ -23,7 +39,8 @@ function fnv(s: string, start: number): string {
   return h.toString(16).padStart(8, "0");
 }
 
-/** Key order, spacing and case make no difference; `skip` names the
+/** Key order, spacing, case, invisible marks and the way a letter is
+ * composed make no difference; `skip` names the
  * fields that are not the work, at any depth. */
 export function marketingMarkOf(work: unknown,
   skip: readonly string[] = []): string {

@@ -43,7 +43,9 @@ async function world(channel: MarketingTalk["channel"],
     const answers = rules || (t.agent === SEAT && !seats.said.slice(0, -1)
       .includes(ASKER) && side !== "manager");
     const call = answers ? { tool: "consult_answer", input: {
-      client: CLIENT, consult: "talk-1", answer: "The first offer.",
+      client: CLIENT, consult: "talk-1", answer: channel !== "support"
+        ? "The first offer."
+        : "The first offer.\nArabic: العرض الأول.",
       ...(rules ? { stands: true } : {}) } }
       : { tool: "talk_close", input: { client: CLIENT, talk: "talk-1",
         settled: true, words: "I write the first offer." } };
@@ -130,7 +132,8 @@ it("two long talk names never share one row", () => {
     id, client: CLIENT, n: 1, channel: "support", opener: ASKER, to: SEAT,
     question: "Which?" }, `${DATE}T08:00:00.000Z`));
   expect(name(`${long}:editor`)).not.toBe(name(`${long}:gulf`));
-  expect(name(`${long}:editor`).length).toBeLessThanOrEqual(80);
+  // no name is cut: it holds the whole of the talk's own id
+  expect(name(`${long}:editor`)).toContain(`${long}:editor`);
 });
 
 describe.each(CHANNELS)("%s, gone up", (channel) => {

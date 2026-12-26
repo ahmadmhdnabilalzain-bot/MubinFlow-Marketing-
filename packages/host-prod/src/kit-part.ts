@@ -32,13 +32,13 @@ export function brandKitPart(store: MarketingStoreOps,
       const issues = (e as { issues?: { path: unknown[]; message: string
       }[] }).issues;
       if (e instanceof KitRefused) return marketingRefuse("kit-refused",
-        e.reasons.join("; ").slice(0, 900));
+        e.reasons.join("; "));
       if (e instanceof Error && e.message.startsWith("identity decision "
         + "refused")) return marketingRefuse("kit-refused",
-        e.message.slice(0, 900));
+        e.message);
       return issues ? marketingRefuse("kit-refused", `the identity is not `
         + `in its shape: ${issues.slice(0, 6).map((i) => `${i.path.join(
-          ".")}: ${i.message}`).join("; ")}`.slice(0, 900))
+          ".")}: ${i.message}`).join("; ")}`)
         : marketingRefuse("failed", "the kit could not be built");
     }
     const c = await ledger.claim(client, key, shape, "kit");

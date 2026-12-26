@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"8d0c9debfc",
+   "hash":"h8d0c9debfc",
    "tags":[
    "skills","file","read","scripts","name","references","agents",
    "blender"
@@ -15,7 +15,7 @@
   ]},
   {"file":
    "SKILL.md",
-   "hash":"a4f4328348",
+   "hash":"ha4f4328348",
    "tags":[
    "export","object","blend","checks","animated","delivery","file",
    "inspect"
@@ -30,7 +30,7 @@
  {"dir":"references","files":[
   {"file":
    "godot-web.md",
-   "hash":"87521416be",
+   "hash":"h87521416be",
    "tags":[
    "compression","gltf","blender","godot","mesh","export","meshopt",
    "import"
@@ -42,7 +42,7 @@
   ]},
   {"file":
    "roblox.md",
-   "hash":"dd6c5b3eab",
+   "hash":"hdd6c5b3eab",
    "tags":[
    "roblox","cage","scale","blender","docs","mesh","parts","bodies"
   ],"sections":[
@@ -56,7 +56,7 @@
   ]},
   {"file":
    "unity.md",
-   "hash":"23c798f39e",
+   "hash":"h23c798f39e",
    "tags":[
    "unity","root","bones","hips","import","packed","smoothing",
    "transform"
@@ -70,7 +70,7 @@
   ]},
   {"file":
    "unreal.md",
-   "hash":"b6ea9c16fa",
+   "hash":"hb6ea9c16fa",
    "tags":[
    "bone","meshes","root","imports","armature","skeletal","asset","name"
   ],"sections":[
@@ -84,7 +84,7 @@
   ]},
   {"file":
    "verify-delivery.md",
-   "hash":"0dfc142185",
+   "hash":"h0dfc142185",
    "tags":[
    "check","source","frame","export","file","importing","morphs","skin"
   ],"sections":[

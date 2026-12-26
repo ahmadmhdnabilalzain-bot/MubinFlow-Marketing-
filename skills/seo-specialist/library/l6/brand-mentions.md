@@ -1,7 +1,7 @@
 # Brand mentions and unlinked mentions
 
 Use when a client is named in press, forums, directories or on social
-without a link, when a brand search is weak, or when planning digital PR
+without a link, when a brand search is weak, or when planning links
 that aims at mentions and not only links.
 
 Verified: 2026-12-14.
@@ -91,8 +91,5 @@ corrected fact or a visit.
   brand with thousands a month.
 - Outreach for links from mentions: fits a mention on a relevant, real
   page; does not fit a forum thread or a scraper site.
-- Digital PR ([playbook](../../playbooks/digital-pr-data-studies.md)):
-  fits when there is a story to tell; does not fit a business with
-  nothing new to say, where a clean profile and reviews come first.
 - Brand-query tracking: fits judging awareness work; does not prove a
   ranking gain by itself.

@@ -120,7 +120,7 @@ have no winner.
 A body of work is built from the first day, not at the end.
 
 1. **Credit log per piece.** Role, name, company, date, usage period,
-   for every maker: agent role, freelancer, studio, talent. Done when
+   for every maker: agent role, freelancer, studio. Done when
    a stranger could reconstruct who made what.
 2. **Permission to show.** Agree with the client in writing whether
    and where the piece may be shown, and whether the client's name may
@@ -180,7 +180,7 @@ sunset" passes the swap test (no rival coffee brand's idea). Craft
 line: the pour at 0:07 and the held silence before the first sip at 0:12,
 defended in one line each. Evidence line: read on repeat orders in the
 four weeks, baseline last year's four weeks, no discount in either.
-Credits: the client's own footage, graded by the colourist agent,
+Credits: the client's own footage, graded by the film editor agent,
 scored by licensed music. Permission to show: not given yet, so no
 client name is used. No award is claimed anywhere.
 

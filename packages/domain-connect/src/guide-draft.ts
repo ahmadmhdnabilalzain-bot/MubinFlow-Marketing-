@@ -28,7 +28,7 @@ export function marketingDraftGuide(
 ): Guide {
   const steps = pages.flatMap((p, source) => numbered(p.markdown)
     .map((en, i) => ({ id: `p${source + 1}-s${i + 1}`, source,
-      screen: `to be decided by the reviewer, for: ${en.slice(0, 80)}`,
+      screen: `to be decided by the reviewer, for: ${en}`,
       text: { en, ar: "" } })));
   return { id, checked: false, read: today, provider: { en: name, ar: "" },
     root: { en: "@", ar: "" }, nameServers: [], steps,

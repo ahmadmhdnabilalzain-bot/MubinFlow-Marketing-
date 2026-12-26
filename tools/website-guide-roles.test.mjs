@@ -8,11 +8,16 @@ import { WEBSITE_ROLES } from './build-agents.mjs';
 const ROLES = ['account-manager', 'arabic-editor', 'client-onboarding',
   'copywriter', 'creative-director', 'cro-specialist',
   'generation-specialist', 'graphic-designer', 'gulf-reader',
-  'marketing-strategist', 'operations-manager', 'project-manager',
-  'quality-reviewer', 'seo-specialist', 'web-developer'];
+  'managing-director', 'marketing-strategist', 'operations-manager',
+  'project-manager', 'quality-reviewer', 'seo-specialist',
+  'web-developer'];
+const CHART = JSON.parse(fs.readFileSync('org/org.json', 'utf8'))
+  .agents.map((r) => r.id);
 
-test('the roles on the website path are the owner\'s fifteen', () => {
+test('the website path holds the roles of LEDGER 4lp and the concept\'s '
+  + 'signer, all on the chart', () => {
   assert.deepEqual([...WEBSITE_ROLES].sort(), ROLES);
+  assert.deepEqual(ROLES.filter((r) => !CHART.includes(r)), []);
 });
 
 test('each of them lists the website guide in its generated file', () => {
@@ -31,8 +36,9 @@ test('a role off the website path does not', () => {
 
 // Every council seat and every role named on a website step holds the
 // guide (LEDGER 4lp): none is left out because its pack omits it.
-const SEATS = [...fs.readFileSync('packages/runner/src/council-members.ts',
-  'utf8').matchAll(/claude\(\s*"[\w-]+",\s*"([\w-]+)"/g)].map((m) => m[1]);
+const LIST = /const seats = \[([^\]]*)\]/.exec(fs.readFileSync(
+  'packages/runner/src/council-members.ts', 'utf8'))?.[1] ?? '';
+const SEATS = [...LIST.matchAll(/"([\w-]+)"/g)].map((m) => m[1]);
 
 test('every council seat is on the website path and holds the guide', () => {
   assert.ok(SEATS.length >= 3, `seats found: ${SEATS}`);

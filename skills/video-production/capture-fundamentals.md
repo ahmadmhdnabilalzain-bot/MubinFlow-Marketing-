@@ -1,10 +1,10 @@
 # Capture fundamentals: exposure, sensor, focus, range, codec
 
-Read when briefing a person who films, choosing a camera or phone
-mode, or judging why footage looks wrong at capture. The agent writes
-the settings into the shot list and checks a still frame; a person
-sets the camera. What happens after capture (grade, edit, export,
-delivery files) belongs to the `video-editing` pack and
+Read when a client films their own clips, when judging why their
+footage looks wrong, or for the camera words a prompt uses (lens,
+focus, depth, exposure). The client's person sets the camera; we brief
+no crew. What happens after capture (grade, edit, export, delivery
+files) belongs to the `video-editing` pack and
 [platform-specs](../platform-specs/SKILL.md). Shutter, frame rate and
 flicker: [camera-movement-and-lenses.md](camera-movement-and-lenses.md)
 (one home; not repeated here). Light: [light.md](light.md).
@@ -143,11 +143,9 @@ delivery files are in the `video-editing` pack.
   product with a critical colour: ProRes or the camera's 10-bit mode
   with a storage plan (a minute can run to gigabytes [S40]).
   [judgment]
-- The agent writes the format into the shot list as `Format: ProRes
-  422 HQ, 4K, 30 fps` only for a known model; otherwise "highest
-  quality the phone offers, 10-bit if available". Card or storage size
-  and a transfer plan are on the call sheet
-  ([preproduction.md](preproduction.md)).
+- Tell the client `Format: ProRes 422 HQ, 4K, 30 fps` only for a
+  known model; otherwise "highest quality the phone offers, 10-bit if
+  available", and check the free space first.
 
 ## What to check first when footage looks wrong at capture
 
@@ -160,7 +158,7 @@ delivery files are in the `video-editing` pack.
    shutter and flicker rule in
    [camera-movement-and-lenses.md](camera-movement-and-lenses.md).
 
-## Worked mini-example (Rimal Roastery, packing-room shoot)
+## Worked mini-example (Rimal Roastery, the client's own clip)
 
 Window to the left, white wall right, LED ceiling lights off. The
 bag's white label and the dark roasted beans sit in one frame: expose
@@ -187,4 +185,4 @@ camera-movement-and-lenses.md and light-numbers.md.
 - Footage that looks wrong: run the "check first" list in the order
   given; not a fix in the edit.
 - Near alternative: shoot at 4K standard profile for a social cut
-  and grade lightly, when no colourist is involved.
+  and grade lightly, when no grading artist is involved.

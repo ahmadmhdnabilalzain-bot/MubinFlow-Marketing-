@@ -1,4 +1,4 @@
-# Scenarios (4fy, 4fz, 4gc): managing-director
+# Scenarios (4fy, 4fz): managing-director
 
 Invented clients. You sign off a package before it reaches the client.
 Say pass or return, and the reason.

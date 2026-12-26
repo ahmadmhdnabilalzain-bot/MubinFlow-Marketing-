@@ -100,9 +100,9 @@ another's. `co-brand-marks.md` [S8215].
 Primary, stacked, compact, symbol, optical small. `responsive-families.md`
 [S8206].
 
-### J25 Android adaptive icon: layer size and logo range?
-Layers 108 x 108 dp; logo 48 to 66 dp, as the inner 66 dp shows. `responsive-
-families.md` [S8203].
+### J25 A logo slot on screen is 100 px wide. Which form shows?
+Compact: the symbol and the short name, or a wordmark alone (65 to 119 px).
+`responsive-families.md`.
 
 ### J26 (expert) Which SVG element holds several forms in one sprite?
 `<symbol>` with its own viewBox, instantiated with `<use>`; not rendered

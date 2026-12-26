@@ -33,8 +33,6 @@ route is stated where it limits the recipe (see
   and let the client convert.
 - Script: complete sentences, no tags, short menu options, digits spoken
   one by one with commas [S8][judgment].
-- A phone prompt is not a service we sell: advice only. The adapter
-  offers no Flash model.
 - Effects: reverb and pan are refused on ulaw, alaw and pcm outputs
   [S2]; whether a filter preset works on them is not stated, so test.
 

@@ -11,9 +11,9 @@ One standard, `docs/standards/quality-bar.md`, that says in checkable
 terms how good a piece of media must be before this agency lets it
 out, and how that is judged. The owner's instruction is that the work
 must be better than that of the leading Dubai agencies
-(`docs/direction/2026-12-06-owner-direction-21.md`) and must meet his
+(`docs/history/chat-owner-2026-12-06-21.md`) and must meet his
 specification of a professional media creator
-(`docs/direction/2026-12-06-owner-direction-27-blueprint.md`; the
+(`docs/history/chat-owner-2026-12-06-27-blueprint.md`; the
 lead's reading is `LEDGER.md` sections 4t and 4x). The packs hold the
 craft; this document holds the bar and names where each part of it is
 measured. It restates no craft.

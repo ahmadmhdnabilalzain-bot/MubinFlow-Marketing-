@@ -120,7 +120,7 @@ export class PackAccess {
       : [`${ROLE_PACK}/${ROLE_FILE}`];
     return [...this.ids().flatMap((p) => this.files(p)
       .map((f) => `${p}/${f}`)), ...mine]
-      .filter((v) => re.test(v)).slice(0, 500);
+      .filter((v) => re.test(v));
   }
 
   /** Lines matching a regular expression, in one pack or all. */
@@ -133,7 +133,7 @@ export class PackAccess {
     if (this.role !== undefined && (!where || where === ROLE_PACK)) {
       this.role.split("\n").forEach((l, i) => {
         if (hits.length < MAX_HITS && re.test(l)) {
-          hits.push(`${ROLE_PACK}/${ROLE_FILE}:${i + 1}:${l.slice(0, 300)}`);
+          hits.push(`${ROLE_PACK}/${ROLE_FILE}:${i + 1}:${l}`);
         }
       });
       if (where === ROLE_PACK) return hits;
@@ -145,7 +145,7 @@ export class PackAccess {
           .split("\n");
         lines.forEach((l, i) => {
           if (hits.length < MAX_HITS && re.test(l)) {
-            hits.push(`${p}/${f}:${i + 1}:${l.slice(0, 300)}`);
+            hits.push(`${p}/${f}:${i + 1}:${l}`);
           }
         });
       }

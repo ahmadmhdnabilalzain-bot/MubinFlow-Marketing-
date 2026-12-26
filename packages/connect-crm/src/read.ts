@@ -1,11 +1,10 @@
-// Reads: contacts and deals (HubSpot or Zoho), lists and flows
-// (Klaviyo). Each opens the client's key for the call, follows the
-// provider's cursor up to the page limit and says if it stopped early.
+// Reads: contacts and deals (HubSpot or Zoho). Each opens the client's
+// key for the call, follows the provider's cursor up to the page limit
+// and says if it stopped early.
 import { marketingRefuse } from "@payroll/marketing/marketing";
 import { openKey, type Ans } from "./call";
 import type { CrmCtx, Provider } from "./ctx";
 import * as hubspot from "./hubspot";
-import * as klaviyo from "./klaviyo";
 import { pages, type Page } from "./page";
 import * as zoho from "./zoho";
 
@@ -41,8 +40,3 @@ export function readDeals(ctx: CrmCtx, client: string, input: In):
   return read(ctx, client, p, input, p === "hubspot"
     ? hubspot.dealsPage : zoho.dealsPage);
 }
-
-export const readLists = (ctx: CrmCtx, client: string, input: In) =>
-  read(ctx, client, "klaviyo", input, klaviyo.listsPage);
-export const readFlows = (ctx: CrmCtx, client: string, input: In) =>
-  read(ctx, client, "klaviyo", input, klaviyo.flowsPage);

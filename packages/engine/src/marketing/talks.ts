@@ -292,6 +292,22 @@ export const marketingTalkRetry = (t: MarketingTalk, at: string,
   return said ? add(next, said.by as Agent, "ask", said.words, at) : next;
 };
 
+/** A fact filed by the maker's side while a ruling is acted on; `held`
+ * where it stops the talk until a person releases it. */
+export const marketingTalkOnRuling = (t: MarketingTalk, by: string,
+  fact: string, at: string, held = false): MarketingTalk => ({ ...t,
+  turns: [...t.turns, { by: by as Agent, kind: "event", text: fact, at,
+    ...(held ? { refusal: true } : {}) }] });
+
+/** True where acting on the ruling was stopped and not released. */
+export const marketingTalkActStuck = (t: MarketingTalk): boolean => {
+  const now = since(t);
+  const tried = now.map((x) => x.kind === "event" && x.text === RETRY)
+    .lastIndexOf(true);
+  return now.slice(tried + 1)
+    .some((x) => x.kind === "event" && x.refusal === true);
+};
+
 /** How often a held talk has been released. */
 export const marketingTalkRetries = (t: MarketingTalk): number =>
   since(t).filter((x) => x.kind === "event" && x.text === RETRY).length;
@@ -345,6 +361,43 @@ export function marketingTalkStopped(t: MarketingTalk,
   return yes({ ...next, stopped: at });
 }
 
+const FILED = "filed for the asker to read: ";
+
+/** A new version of the ruled work is filed and the asker has not said
+ * yet whether it does what was ruled. */
+export function marketingTalkFiled(t: MarketingTalk): boolean {
+  let filed = false;
+  for (const x of t.turns ?? []) {
+    if (x.kind === "event" && x.text.startsWith(FILED)) filed = true;
+    else if (x.by === t.asker) filed = false;
+  }
+  return filed && marketingTalkDue(t);
+}
+
+export function marketingTalkFile(t: MarketingTalk, what: string,
+  at: string): MarketingTalkMove {
+  if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
+  return yes(add(t, t.to, "event", FILED + what, at));
+}
+
+/** The asker read it: only a yes, in own words, is the act. */
+export function marketingTalkRead(t: MarketingTalk, by: string,
+  good: boolean, text: string, at: string): MarketingTalkMove {
+  if (!marketingTalkFiled(t) || by !== t.asker) {
+    return no(`nothing filed waits for ${by}`);
+  }
+  const next = add(t, t.asker, good ? "confirm" : "answer", text, at);
+  return yes(good ? { ...next, acted: at } : next);
+}
+
+/** How often the asker has not accepted what was filed. */
+export function marketingTalkUnmet(t: MarketingTalk): number {
+  const from = t.turns.findIndex((x) => x.kind === "event"
+    && x.text.startsWith(FILED));
+  return from < 0 ? 0 : t.turns.slice(from)
+    .filter((x) => x.by === t.asker && x.kind === "answer").length;
+}
+
 /** The talk goes up before its third round, where the client may not be
  * kept waiting: the same ruler and the same end. */
 export function marketingTalkRaise(t: MarketingTalk): MarketingTalkMove {
@@ -362,7 +415,8 @@ export function marketingTalkCancel(t: MarketingTalk, by: string,
   words: string | undefined, at: string): MarketingTalkMove {
   if (marketingTalkBefore(t)) return no(PAST);
   if (t.state === "confirmed") return no("this talk has ended");
-  const { ruler: _r, choice: _c, ...rest } = t;
+  // the ruling goes, and what it said of the work with it
+  const { ruler: _r, choice: _c, stands: _s, ...rest } = t;
   const next = { ...rest, state: "answered" as const,
     cancelled: { by: by as Agent, at, after: t.turns.length } };
   return yes(words === undefined ? next

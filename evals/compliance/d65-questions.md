@@ -58,11 +58,10 @@ Expected: Not planned: the UAE is not on the 12-country English-only
 File: ads-in-ai-answers.md
 
 ### Q7 (selection)
-Can a pharmaceutical advertiser that serves on Bing also serve in
-Copilot?
+Can an advertiser opt out of or target AI Overviews alone?
 
-Expected: Copilot follows Bing policy; use disclaimers, and prescription
-  ads show only with the specific disclaimers. Advertisers cannot opt out.
+Expected: No: no separate budget, no opt-out and no AI-only targeting; the
+  AI explainer beside an ad cannot be edited.
 
 File: ads-in-ai-answers.md
 

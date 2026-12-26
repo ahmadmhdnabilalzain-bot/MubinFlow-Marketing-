@@ -82,8 +82,7 @@ account's story insights.
   [judgment].
 - Poll results and the permit: a poll that gives a prize needs the
   competition check in the [UAE file](../uae.md).
-- Patient or child faces: consent first; see the
-  [creator and shoot permits](../checklists/creator-and-shoot-permits.md).
+- Patient or child faces: consent first.
 
 ## Quality gate
 

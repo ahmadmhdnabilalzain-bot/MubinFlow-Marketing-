@@ -7,7 +7,7 @@ Notes on how to read this list
 - external: vendored copies are kept as published; overrides are in the two
   bridge pages. Identical copies (md5 checked) were read once.
 
-Mends by theme (business-kit-designer)
+Mends by theme (business-kit)
 - Languages: the order chooses; no default second language or face (5bf).
 - Checks by agents and code; no physical phone or person test waits.
 - Card, QR, margin and type numbers brought to the settled design answers.
@@ -17,7 +17,7 @@ Mends by theme (business-kit-designer)
 Mends (external bridge pages)
 - Frame rate, size, loudness, music, sound check, no questions to the user.
 
-## business-kit-designer: 126 of 126 read whole
+## business-kit: 126 of 126 read whole
 
 SKILL.md | whole | mended +22 -22
 checklists/pre-handoff.md | whole | mended +6 -7

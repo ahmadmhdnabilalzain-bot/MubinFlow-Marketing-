@@ -8,7 +8,7 @@ generation plan checks loudness before the mix; the targets themselves
 and the mixing numbers are in the standing files and are not repeated
 here: `../../video-editing/loudness-standards.md` (EBU R 128, ITU-R
 BS.1770, destination figures, read 2026-12-06) and
-`../../sound-designer/frameworks/levels-ducking-and-bands.md`. Platform
+`../../sound-design/frameworks/levels-ducking-and-bands.md`. Platform
 audio specs: `../../platform-specs/SKILL.md`. Method:
 [sound method](sound-method.md). Guidance for marketers, not legal
 advice; a broadcaster's written specification wins.
@@ -23,10 +23,10 @@ advice; a broadcaster's written specification wins.
   volume from ffmpeg; the BS.1770 measure is gated and weighted and
   differs. Measure with the meter, never read the mean as the target.
 - Clips and lines made apart differ by 2 to 4 LU between takes
-  [sound-designer: generated voice]. Set each to one level before any
+  [sound-design: generated voice]. Set each to one level before any
   bus.
 - Generated speech is clean with no room; music beds are dense in the
-  mids [sound-designer: generated voice, music].
+  mids [sound-design: generated voice, music].
 - No page read states a loudness target for either film model's
   native sound, nor for ElevenLabs output [not found]. Treat every
   generated file as unmeasured until you have measured it.
@@ -97,7 +97,7 @@ and music and voice laid, or native effects only.
 - Phone speakers lose bass below about 150 Hz: check the music and
   effects on a small speaker; an impact built on sub-bass vanishes. Add
   the 1 to 4 kHz transient that carries it
-  (`../../sound-designer/frameworks/phone-playback.md`).
+  (`../../sound-design/frameworks/phone-playback.md`).
 - A listen on the phone, on earphones and in a noisy room is run by
   `audio-check` (phone-speaker profile); report `not checked` until it has run.
 
@@ -113,7 +113,7 @@ and music and voice laid, or native effects only.
   limiter ceiling to -2 dBTP and re-export, because the encode adds
   overshoot [judgment].
 - Music made by a platform with an ID or provenance mark: do not strip
-  it (sound-designer, never list).
+  it (sound-design, never list).
 
 ## Failure modes
 

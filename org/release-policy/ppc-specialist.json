@@ -92,6 +92,19 @@
       "person": "client",
       "inProduct": true,
       "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "upload-audience-or-outcomes-to-ad-platform",
+      "what": "Upload an audience or outcomes to an ad platform",
+      "owner": "ppc-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/ppc-specialist/SKILL.md"]
     }
   ]
 }

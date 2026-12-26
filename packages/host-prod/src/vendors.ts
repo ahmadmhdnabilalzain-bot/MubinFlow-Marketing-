@@ -1,9 +1,8 @@
 // The vendors behind their ports: public figures (Meta's own, the data
 // provider, Google), the media that makes (the studio's render and
 // every generating provider that is on), the metered model interface,
-// the payment provider, and the email and WhatsApp connectors. Each is
-// made only when it is switched on and its secret is stored; each says
-// what it is in the report.
+// and the payment provider. Each is made only when it is switched on
+// and its secret is stored; each says what it is in the report.
 import {
   marketingPublicOff, marketingPublicRoute, type MarketingAdapterCapability,
   type MarketingClock, type MarketingMedia, type MarketingPorts,
@@ -12,9 +11,6 @@ import {
 import {
   pageSpeed, placesSource, youtubeFigures,
 } from "@payroll/marketing-connect-google";
-import { createEmailConnector } from "@payroll/marketing-connect-email";
-import { createWhatsAppConnector }
-  from "@payroll/marketing-connect-whatsapp";
 import {
   createGeneratingMedia, priceOf, RUNPOD_STUDIO_PRICES, type FirstShotGate,
   type ProviderId,
@@ -32,7 +28,6 @@ import { priceTable, type MeteredConfig } from "@payroll/marketing-queue";
 import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
 import { paidRendersRefused } from "./paid-renders";
 import type { HostConfig } from "./config";
-import { ledgerService } from "./ledger";
 import type { HostClock } from "./clock";
 import {
   hostFirstShot, lockBook, type HostShotExtras, type LockBook,
@@ -53,8 +48,6 @@ export type Vendors = {
   readonly speed: ((client: string, ask: { address: string;
     view: "mobile" | "desktop" }) => Promise<any>) | undefined;
   metered: MeteredConfig;
-  email?: ReturnType<typeof createEmailConnector>;
-  whatsapp?: ReturnType<typeof createWhatsAppConnector>;
   /** The asset locks of each client, read by the gate (4db). */
   locks: LockBook;
   /** The payment provider: Stripe when its secrets open (LEDGER 4rj:
@@ -182,7 +175,7 @@ function payParts(d: VendorDeps) {
 }
 
 export function buildVendors(d: VendorDeps): Vendors {
-  const c = d.config, ledgers = ledgerService(d.ports.store, d.time.iso);
+  const c = d.config;
   const model = c.vendors.model;
   const found: { maps?: Source; speed?: unknown } = {};
   const locks = lockBook(pgKeyValue(d.db, "asset-locks", d.time.iso));
@@ -210,18 +203,5 @@ export function buildVendors(d: VendorDeps): Vendors {
       return r;
     } };
   payParts(d);
-  if (gate(d, "email", c.email.on, c.email.keySecret)) {
-    out.email = createEmailConnector({ secrets: d.ports.secrets,
-      adapter: d.cap.adapter, clock: d.clock, region: c.email.region,
-      keyRef: () => d.vault.ref(c.email.keySecret), ledger:
-        ledgers.email(), ...(d.http?.email ? { http: d.http.email }
-        : {}) });
-  }
-  if (gate(d, "whatsapp", c.whatsapp.on, c.whatsapp.tokenSecret)) {
-    out.whatsapp = createWhatsAppConnector({ secrets: d.ports.secrets,
-      adapter: d.cap.adapter, clock: d.clock, ledger: ledgers.whatsapp(),
-      account: async () => undefined,
-      ...(d.http?.whatsapp ? { http: d.http.whatsapp } : {}) });
-  }
   return out;
 }

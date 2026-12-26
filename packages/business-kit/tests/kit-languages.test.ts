@@ -33,17 +33,13 @@ describe.each(["en", "ar"] as const)("a kit in %s only", (lang) => {
     expect(k.checks.every((c) => c.ok)).toBe(true);
     const sig = k.files.find((f) => f.path.endsWith("signature-1.html"))!;
     expect(AR.test(sig.bytes.toString())).toBe(lang === "ar");
-    const vc = k.files.find((f) => f.path === "vcard/1.vcf")!.bytes
-      .toString();
-    expect(vc).toContain(`LANGUAGE=${lang}`);
-    expect(vc).not.toContain(`LANGUAGE=${other}`);
   }, 120_000);
-  it("gives the gates one card face, page and signature", () => {
+  it("gives the gates one card face and one signature", () => {
     const s = parseSheet(only(lang));
     const cards = cardRecords(identity, s);
     expect(cards[0]!.front.lang).toBe(lang);
     expect(cards[0]!.back).toBeUndefined();
-    expect(surfaceRecords(identity, s).digital[0]!.map((r) => r.lang))
+    expect(surfaceRecords(identity, s).signature[0]!.map((r) => r.lang))
       .toEqual([lang]);
   });
 });

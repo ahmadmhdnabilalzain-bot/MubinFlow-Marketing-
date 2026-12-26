@@ -42,7 +42,7 @@ function StageIcon({ s }: { s: Stage }) {
       : <Circle size={18} aria-hidden className={`${c} text-[var(--ink-4)]`} />;
 }
 
-/** The brief, the nine assessments and the recommendation, each as
+/** The brief, the seven assessments and the recommendation, each as
  * waiting, in progress or done. */
 export async function Progress({ p }: { p: ProgressView }) {
   const t = await getTranslations("signup.checkout.progress");

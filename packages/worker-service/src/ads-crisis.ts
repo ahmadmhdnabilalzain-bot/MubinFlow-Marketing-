@@ -7,7 +7,7 @@
 // in plain words what the crisis playbook now does. The client lifts
 // the hold by a signed-in act; silence and a quiet reading never do
 // (the engine's own quiet-reading release is not used here). The
-// playbook is the pool's: skills/community-manager/playbooks/
+// playbook is the pool's: skills/community/playbooks/
 // run-a-comment-crisis.md. The sentiment test is a recorded stand-in
 // (4sm); a real one replaces `deps.negative` once judging is lifted.
 import {
@@ -39,7 +39,7 @@ import type { ServiceRecords } from "./records";
 
 export const CRISIS = "ads-crisis";
 export const PLAYBOOK =
-  "skills/community-manager/playbooks/run-a-comment-crisis.md";
+  "skills/community/playbooks/run-a-comment-crisis.md";
 /** How far back each pass reads: the detector's window is 6 hours. */
 export const READ_HOURS = 6;
 
@@ -286,7 +286,7 @@ async function pass(c: Ctx, platforms: AdsPlatform[]): Promise<JobRan> {
     all = await comments(c, platforms);
     filed = await c.d.causes?.(c.client, c.order) ?? [];
   } catch (x) {
-    c.s.held = [String((x as Error).message).slice(0, 200)];
+    c.s.held = [String((x as Error).message)];
     await c.e.records.put(CRISIS, keyOf(c.client, c.order), c.s);
     return { job, slot: c.at, state: "retrying" };
   }
