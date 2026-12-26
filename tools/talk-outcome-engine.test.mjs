@@ -23,10 +23,10 @@ async function run(said, talks = [], now = at) {
     again: async () => 'It is straight.',
     rule: async () => '{"stands":false,"words":"Draw it straight."}',
     have: async () => '{"confirmed":true,"words":"I have it."}',
-    act: async () => {
+    act: Object.assign(async () => {
       seen.acts += 1;
       return said;
-    } };
+    }, { counted: true }) };
   const talk = await settle(talks, spec, now);
   const order = { approvals: [] };
   await unfinished({ talks, order: 'INT-1', matter: 'job-1', on: order,
@@ -46,8 +46,21 @@ test('acted with no new piece named is a fault', async () => {
   await assert.rejects(run(acted()), /no new piece/);
 });
 
+test('same work: one try used, asked once more, then held', async () => {
+  const said = sameWork('the same bytes came');
+  const first = await run(said);
+  assert.equal(first.seen.acts, 1);
+  assert.equal(first.talk.acted, undefined);
+  const next = await run(said, first.talks);
+  assert.equal(next.seen.acts, 1, 'the maker is asked once more');
+  assert.equal(next.rows.length, 1);
+  assert.match(next.rows[0].why, /same bytes/);
+  const last = await run(said, next.talks);
+  assert.equal(last.seen.acts, 0, 'two tries, never a third');
+  assert.equal(last.rows.length, 1);
+});
+
 for (const [name, said, why, seat] of [
-  ['same work', sameWork('the same bytes came'), /same bytes/],
   ['cannot say', cannotSay('the look cannot be compared'), /compared/],
   ['nobody to act', nobodyToAct('a video editor'), /video editor/,
     'account-manager'],

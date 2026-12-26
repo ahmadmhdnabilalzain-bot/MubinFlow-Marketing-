@@ -282,7 +282,10 @@ const BY_OUTCOME = {
     await file(said.at ? { ...t, notBefore: said.at } : t);
     return LATER;
   },
-  'same-work': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
+  // the same work back is an answer: one of the two tries, then asked once
+  // more, and nothing is thrown at the caller
+  'same-work': ({ t, now, at, said }) => ({ ...unmet(now === t
+    ? noted(t, TRIED, at()) : now, said.why, at(), true), stop: undefined }),
   'cannot-say': ({ t, now, at, said }) => heldOn(t, now, at, said.why),
   'nobody-to-act': ({ t, now, at, said }) => heldOn(t, now, at,
     `Nobody can act on it: ${said.who} is missing.`,
