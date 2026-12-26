@@ -72,6 +72,19 @@ export type TimelineRecords = {
   orderId?: string | undefined;
 };
 
+/** What may have happened before an order is paid: no work is made
+ * before payment (LEDGER 5dw). */
+const BEFORE_PAYMENT: readonly TimelineStep[] = ["order-placed",
+  "brief-signed", "brief-amended", "social-briefed", "logo-briefed",
+  "ads-linked"];
+
+/** The entries of an order that waits for payment: made work is never
+ * listed. A service's own record of payment counts as payment. */
+export const beforePayment = <T extends { step: TimelineStep }>(
+  entries: readonly T[]): T[] => entries.some((e) => e.step === "paid")
+  ? [...entries]
+  : entries.filter((e) => BEFORE_PAYMENT.includes(e.step));
+
 const BUILD_STEPS = ["website-design", "website-motion", "website-build"];
 
 const docsOf = (r: TimelineRecords, artifact: string) =>

@@ -391,6 +391,9 @@
    ]
   },
   "app-home": {
+   "work-starts": [
+    "Work starts as soon as you pay."
+   ],
    "answers-title": [
     "Waiting for your answers"
    ],

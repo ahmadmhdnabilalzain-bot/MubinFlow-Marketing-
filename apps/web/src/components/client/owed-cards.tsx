@@ -77,14 +77,16 @@ export async function OwedCards({ more, client }:
     return null;
   }
   const s = await getTranslations("me.plan.orderState");
-  const p = await getTranslations("payFirst");
   const o = await getTranslations("me.orders");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   return <div className="mb-4 grid gap-4">
     {more.owed.map((x) => <Card key={x.id}>
       <h2 className="text-lg font-semibold">
         {s(x.failed ? "payment-failed" : "awaiting-payment")}</h2>
-      <p className="mt-1 text-sm">{p("waits")}</p>
+      <p className="mt-1 text-sm"
+        lang={shownLang(lang, "app-home.work-starts")}
+        dir={shownDir(lang, "app-home.work-starts")}>
+        {appLine("app-home", "work-starts", lang)}</p>
       <Link className={go} href={`/checkout/${client}?order=${x.id}`}>
         {o("pay")}</Link></Card>)}
     {more.answers.map((x) => <Card key={x.id} data-testid="answers-due">

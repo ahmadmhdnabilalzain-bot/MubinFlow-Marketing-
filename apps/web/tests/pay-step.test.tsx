@@ -45,7 +45,7 @@ describe("the payment step", () => {
       expect(waiting, code).toContain(owed.includes(code)
         ? (l === "en" ? en : ar).signup.checkoutHeld.listNotComplete
         : m[code as "payments-off"]);
-      expect(waiting, code).toContain(m.waits);
+      expect(waiting, code).toContain("Work starts as soon as you pay.");
       expect(waiting, code).toContain(`data-code="${code}"`);
     }
   });
