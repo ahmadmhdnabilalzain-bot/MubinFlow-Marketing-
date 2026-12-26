@@ -5,7 +5,8 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  marketingChatKey, marketingClientLine, marketingPublicAnswers }
+  marketingAnswersBlock, marketingChatKey, marketingClientLine,
+  marketingPublicAnswers }
   from "@payroll/contract";
 import { logoEvents, openFact, queueClientMessage, type LogoMakers,
   type ServiceRecords } from "@payroll/marketing-worker-service";
@@ -69,7 +70,11 @@ export async function sheetOfIntake(h: ProdHost, client: string,
       }
       return { name: u.name, bytes: got.bytes };
     }));
-  return { ...made, rivals };
+  // 5dq: the logo makers read every answer the client confirmed, whole
+  const answers = c.ok ? marketingAnswersBlock([{ turns: [],
+    ...c.record as object, service: "logo-identity" } as never], null) : "";
+  return { ...made, rivals, brief: { ...made.brief,
+    ...(answers ? { clientAnswers: answers } : {}) } };
 }
 
 /** Asks the client, on their message thread, for the next fact the kit

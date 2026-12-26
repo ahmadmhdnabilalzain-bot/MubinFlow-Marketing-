@@ -8,7 +8,6 @@ import {
 } from "@payroll/contract";
 import type { ProdHost } from "./build";
 
-const TEXT = /\.(html?|txt|md|json|js|css|svg|vcf|xml|csv)$/i;
 // keys of a record that hold no words shown to anyone
 const NOT_WORDS = /^(id|at|ref|sha\w*|\w*Id|\w*At|\w*Sha256)$/;
 
@@ -29,10 +28,13 @@ export function wordsOf(x: unknown): string[] {
     .flatMap(([, v]) => wordsOf(v));
 }
 
+/** Every file that is text, whatever its name: one with a zero byte is a
+ * picture, a font or an archive. */
 export function folderWords(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true, recursive: true })
-    .filter((f) => f.isFile() && TEXT.test(f.name))
-    .map((f) => fs.readFileSync(path.join(f.parentPath, f.name), "utf8"));
+    .filter((f) => f.isFile())
+    .map((f) => fs.readFileSync(path.join(f.parentPath, f.name), "utf8"))
+    .filter((t) => !t.includes("\0"));
 }
 
 /** Throws when the words may not go out. */

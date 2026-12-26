@@ -10,7 +10,8 @@ import {
   type ApprovedFact,
   type ReplyFacts,
 } from "@payroll/marketing-worker-service";
-import { marketingClientLine } from "@payroll/contract";
+import { marketingClientLine, marketingContactRefusal }
+  from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { eachClient } from "./each-client";
 import { pgRecords } from "./kv";
@@ -102,11 +103,14 @@ async function digest(h: ProdHost, client: string, order: string,
 /** The replies door with no confirmed brief behind it: every message
  * is held and nothing is sent in the client's name. */
 export function briefGated(port: AdsRepliesPort,
-  facts: ReturnType<typeof replyFactsOf>): AdsRepliesPort {
+  facts: ReturnType<typeof replyFactsOf>,
+  allowed: (client: string) => Promise<string[]>): AdsRepliesPort {
   return { ...port,
     draft: async (c, o, m) => await facts(c, o) ? port.draft(c, o, m)
       : { text: "", hold: "no-brief" },
+    // a reply is read in public: it passes the same door (5dq)
     send: async (c, o, to, t) => await facts(c, o)
+      && !marketingContactRefusal([t], await allowed(c))
       ? port.send(c, o, to, t) : { ok: false, why: "refused" } };
 }
 

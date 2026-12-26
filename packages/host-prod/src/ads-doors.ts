@@ -335,7 +335,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     doors: s.doors ?? ADS_WIRED_DOORS,
     now: h.time.iso, model: s.model ?? recordedReplyModel,
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
-      ?? { approved: [], never: [], regulated: true } }), facts), rec);
+      ?? { approved: [], never: [], regulated: true } }), facts,
+  (c) => publicOf(h.ports.store, c)), rec);
   const order = adsOrderPort(h);
   const decide = s.ask !== undefined ? s.ask : await decideOf(
     process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",

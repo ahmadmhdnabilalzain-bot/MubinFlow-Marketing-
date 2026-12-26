@@ -88,5 +88,10 @@ export function deliveryGate(inner: MarketingConnector,
       : { ok: false, code: "not-permitted", message: "the post goes out "
         + "once it is approved and its order is paid" } as never;
   };
-  return { ...inner, publish };
+  // a reply written in public passes the same door (5dq)
+  const reply: MarketingConnector["reply"] = async (cap, client, i) => {
+    publicDoor([i.words], await publicOf(store, client));
+    return inner.reply(cap, client, i);
+  };
+  return { ...inner, publish, reply };
 }

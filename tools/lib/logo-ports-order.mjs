@@ -35,7 +35,9 @@ export function orderFileOf(dir, brief, sheet) {
   put('business-read.md', `${sheet.tradeName.en}: ${sheet.about.en}\n`);
   put('order.json', JSON.stringify({
     intake: { file: path.join(at, 'intake.json') },
-    businessRead: { file: path.join(at, 'business-read.md') } }));
+    businessRead: { file: path.join(at, 'business-read.md') },
+    // every seat's door adds these to what it reads (5dq)
+    ...(brief?.clientAnswers ? { clientSaid: brief.clientAnswers } : {}) }));
   return path.join(at, 'order.json');
 }
 

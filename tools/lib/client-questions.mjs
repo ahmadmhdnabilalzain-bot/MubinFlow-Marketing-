@@ -150,6 +150,9 @@ export async function fileQuestion(order, q, deps) {
 /** The answer: by option key or in words. Returns { order, answer } or
  * { problems }. The words are kept verbatim. */
 export function answerQuestion(order, id, by, o, now = new Date()) {
+  if (!Array.isArray(order.clientAnswers ?? [])) {
+    return { problems: ['the order\'s answers are not a list'] };
+  }
   const q = questionsOf(order).find((x) => x.id === id);
   if (!q) return { problems: [`no question ${id} on this order`] };
   if (q.status !== 'open') {

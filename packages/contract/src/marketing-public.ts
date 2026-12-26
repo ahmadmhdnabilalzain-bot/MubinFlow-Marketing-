@@ -3,30 +3,37 @@
 // lines; any other phone, e-mail or postal address in an output is
 // refused, naming its kind and never its value. With no confirmed
 // chat nothing is known to be public, so the door is shut.
+import { marketingTextReadings } from "./marketing-public-text";
 
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/g;
-const PHONE = /(\+|\b00)?\d[\d ().-]{6,}\d/g;
+const EMAIL = new RegExp("[\\p{L}\\p{M}\\p{N}._%+-]+@[\\p{L}\\p{M}\\p{N}-]+"
+  + "(\\.[\\p{L}\\p{M}\\p{N}-]+)+", "gu");
+// a UAE number, or any written with its country code; the digits may be
+// parted by spaces, dots, brackets, hyphens or slashes
+const D = "[ ().\\/-]*\\d";
+const PHONE = new RegExp("(?<![A-Za-z0-9.])(?:"
+  + `(?:\\+|00)[ (]*[1-9](?:${D}){7,14}`
+  + `|971(?:${D}){8,9}`
+  + `|0[ ().-]*(?:5(?:${D}){8}|[234679](?:${D}){7})`
+  + "|800[ -]?\\d{4,7}|600[ -]?(?:\\d{6}|\\d{2}[ -]\\d{4})"
+  + ")(?![A-Za-z0-9])", "g");
 // picture and style names such as logo@2x.png are no address
 const FILE = /\.(png|jpe?g|webp|svg|avif|gif|css|js)$/i;
 // drawing data is digits that are no phone
 const DRAWN = /\s(d|points|viewBox)="[^"]*"/g;
 
-const latin = (s: string) => s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
-  (d) => String(d.charCodeAt(0) & 0xf));
-
-/** A UAE phone as 971..., or null when the run is no phone. */
+/** A phone as its digits, country code first; null for a decimal. */
 function phone(run: string): string | null {
   if (/^\d+\.\d+$/.test(run.trim())) return null;
   const d = run.replace(/\D/g, "").replace(/^00/, "");
-  const n = /^0\d{8,9}$/.test(d) ? `971${d.slice(1)}` : d;
-  return /^971\d{7,9}$/.test(n) ? n : null;
+  // the 0 of "+971 (0)50" is not dialled
+  return d.replace(/^9710/, "971").replace(/^0/, "971");
 }
 
 // A UAE postal address has no one shape: these are its numbered
 // parts, in English and Arabic.
 // a naming word, then perhaps "no.", then the number
 const numbered = (words: string, tail = "") => new RegExp(`(?:${words})`
-  + `\\s*(?:no\\.?|number|رقم|#)?\\s*(\\d+)${tail}`, "gi");
+  + `\\s*(?:no|number|رقم)?\\s*[.:#-]*\\s*(\\d+)${tail}`, "gi");
 const NOT_RATIO = "(?![\\d/%])";
 const PLACES: [string, RegExp][] = [
   ["box", new RegExp("(?:\\bp\\.?\\s?o\\.?\\s?box|ص\\.?\\s?ب\\.?"
@@ -39,6 +46,11 @@ const PLACES: [string, RegExp][] = [
     NOT_RATIO)],
   ["street", numbered("\\bstreet|\\bst\\.|شارع")],
   ["street", /\b(\d+)\s?(?:st|nd|rd|th)\s+street\b/gi],
+  // "12 Al Wasl Road": a number, then a named road
+  ["street", new RegExp("\\b(\\d+),?\\s+(?:[A-Z][\\p{L}'-]*\\s+){1,4}"
+    + "(?:Road|Rd|Street|St)\\b", "gu")],
+  ["building", numbered("\\b(?:building|bldg)|مبنى|بناية")],
+  ["makani", /(?:\bmakani|مكاني)\D{0,8}(\d{5}\s?\d{5})/gi],
 ];
 
 type Contact = { way: string;
@@ -46,12 +58,15 @@ type Contact = { way: string;
 
 /** Every phone, e-mail and numbered address part, one spelling each. */
 export function marketingContactsIn(text: string): Contact[] {
-  const t = latin(text.replace(DRAWN, " "));
+  return marketingTextReadings(text.replace(DRAWN, " ")).flatMap(read);
+}
+
+function read(t: string): Contact[] {
   const mails = (t.match(EMAIL) ?? []).filter((e) => !FILE.test(e));
   const phones = (t.replace(EMAIL, " ").match(PHONE) ?? []).map(phone)
     .filter((n): n is string => n !== null);
   const places = PLACES.flatMap(([part, re]) =>
-    [...t.matchAll(re)].map((m) => `${part} ${m[1]}`));
+    [...t.matchAll(re)].map((m) => `${part} ${m[1]!.replace(/\s/g, "")}`));
   return [...mails.map((e) => ({ kind: "e-mail address" as const,
     way: e.toLowerCase() })),
   ...phones.map((way) => ({ kind: "phone number" as const, way })),
@@ -63,7 +78,7 @@ export function marketingContactsIn(text: string): Contact[] {
 export function marketingPublicAnswers(chats: { status: string;
   floor: Record<string, { value: string }> }[]): string[] {
   return chats.filter((c) => c.status !== "open").flatMap((c) =>
-    Object.entries(c.floor).filter(([f]) => f.startsWith("public"))
+    Object.entries(c.floor ?? {}).filter(([f]) => f.startsWith("public"))
       .map(([, v]) => v.value));
 }
 
