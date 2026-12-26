@@ -31,13 +31,31 @@ export type ThreadInput = {
     link?: string | undefined }[];
   deliveries: { job: string; version: number; name: string;
     bytes: number; sha256: string }[];
-  notices: { id: string; kind: "live" | "waiting"; job: string;
-    domain: string; at: string; read: boolean }[];
+  notices: ({ id: string; at: string; read: boolean } & (
+    { kind: "live" | "waiting"; job: string; domain: string }
+    /** A paid month is about to end: confirm and pay the next one. */
+    | { kind: "month-ends"; end: string; service?: string }))[];
 };
 
 const same = (t: string): Both => ({ en: t, ar: t });
 export const downloadUrl = (job: string, version: number) =>
   `/client/messages/download/${encodeURIComponent(job)}/${version}`;
+
+function noticeEntry(n: ThreadInput["notices"][number]): ThreadEntry {
+  const base = { id: `notice:${n.id}`, at: n.at, from: "system" as const,
+    unread: !n.read, download: null };
+  if (n.kind !== "month-ends") {
+    return { ...base, kind: n.kind === "live" ? "site-live"
+      : "site-waiting", text: liveNotice(n.kind, n.domain), job: n.job,
+      link: null };
+  }
+  return { ...base, kind: "notice", job: null,
+    text: same(`Your month ends on ${n.end}. To go on, confirm and pay `
+      + "the next one."),
+    link: n.service
+      ? `/client/chat?service=${encodeURIComponent(n.service)}`
+      : "/client/chat" };
+}
 
 /** An agent turn waits for an answer only while its chat takes one. */
 /** The record's turns with what was asked while we worked, each just
@@ -101,10 +119,7 @@ export function buildThread(i: ThreadInput): ThreadEntry[] {
     ...i.adjust.flatMap((a) => turnsOf("adjust", a.job, a.turns, a.open)),
     ...i.messages.filter((m) => !mirror(m.id))
       .map((m) => messageEntry(m, by)),
-    ...i.notices.map((n): ThreadEntry => ({ id: `notice:${n.id}`,
-      at: n.at, kind: n.kind === "live" ? "site-live" : "site-waiting",
-      from: "system", text: liveNotice(n.kind, n.domain), job: n.job,
-      unread: !n.read, download: null, link: null })),
+    ...i.notices.map(noticeEntry),
   ];
   return all.map((e, n) => ({ e, n }))
     .sort((a, b) => a.e.at < b.e.at ? -1 : a.e.at > b.e.at ? 1

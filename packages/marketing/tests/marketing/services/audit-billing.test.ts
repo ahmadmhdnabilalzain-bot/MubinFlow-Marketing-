@@ -1,15 +1,14 @@
-// Audit of the money paths of the scope: a plan paid at a later attempt
-// is in force.
+// Audit of the money paths of the scope: a top-up paid at a later
+// attempt holds that charge.
 import { describe, expect, it } from "vitest";
 import {
   marketingBilling,
 } from "../../../src/marketing";
-import { rig, uid } from "./kit";
+import { rig } from "./kit";
+import { topUpInput } from "./paid-kit";
 
-const PERIOD = "2026-12-01-31d";
-
-describe("a plan whose first charge failed after it was pending", () => {
-  it("is in force once the next attempt is paid", async () => {
+describe("a top-up whose first charge failed after it was pending", () => {
+  it("holds the charge of the next attempt once paid", async () => {
     const r = await rig();
     let providerFailed = false;
     const payments = { ...r.ports.payments,
@@ -20,20 +19,16 @@ describe("a plan whose first charge failed after it was pending", () => {
       } };
     const billing = marketingBilling({ ...r.ports, payments },
       r.host.capabilities.billing, r.settings);
-    const input = { session: r.owner, client: r.client, id: uid(1),
-      period: PERIOD, cardRef: await r.card(),
-      documents: [{ artifact: "budget-allocation", version: 1 }],
-      standingReleases: [] };
+    const input = topUpInput(r, await r.card());
     r.say.charge = { state: "pending" };
-    expect(await billing.approvePlan(input))
+    expect(await billing.topUp(input))
       .toMatchObject({ ok: false, code: "charge-pending" });
     delete r.say.charge;
     providerFailed = true;
-    const again: any = await billing.approvePlan(input);
-    expect(again).toMatchObject({ ok: true, charged: true });
-    const p: any = await r.ports.store.get(r.client, "plan-approval", uid(1));
-    expect(p.record.charge).toBe(again.charge.id);
-    expect(await billing.planInForce({ client: r.client, period: PERIOD }))
-      .toMatchObject({ ok: true, inForce: true });
+    const again: any = await billing.topUp(input);
+    expect(again).toMatchObject({ ok: true, already: false });
+    const t: any = await r.ports.store.get(r.client, "top-up",
+      "00000000-0000-4000-8000-000000000006");
+    expect(t.record.charge).toBe(again.charge.id);
   });
 });
