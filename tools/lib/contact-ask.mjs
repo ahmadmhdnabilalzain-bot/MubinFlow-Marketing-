@@ -5,13 +5,13 @@
 // Account Manager (talk-unfinished.mjs, talk-due.mjs).
 import path from 'node:path';
 import { keptAsk } from './bar-keep.mjs';
-import { changeTalk, talkList, talksIn } from './contact-talks-file.mjs';
+import { changeTalk, talksIn } from './contact-talks-file.mjs';
 import { readOrderFile as readOrder } from './hand-edit.mjs';
 import { rowGone } from './held-file.mjs';
 import { due, woken } from './talk-due.mjs';
 import { held } from './talk-ruling.mjs';
 import { modelOfSeat } from './talk-say.mjs';
-import { LATER, settle, talkProblems } from './talks.mjs';
+import { talkProblems, talkRules } from './talks.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -92,17 +92,19 @@ const ASKER = { audit: 'creative-director', sign: 'cro-specialist' };
 
 /** Files the unanswered ask on the talk that holds it, and its row. */
 export async function holdAsk({ file, jobNumber }, { kind, seat, message }) {
-  const { talks, save } = talkList(file);
+  const r = await talkRules();
   const id = `${ASK}${kind}`;
-  await settle(talks, { id, channel: CHANNEL, event: 'answerer',
+  const at = new Date().toISOString();
+  const open = () => r.marketingTalkOpen({ id, client: 'us', channel: CHANNEL,
     opener: ASKER[kind] ?? (seat === 'cro-specialist'
-      ? 'creative-director' : 'cro-specialist'),
-    answerer: seat, about: `An answer is asked for: ${kind}.`, save,
-    again: async () => LATER });
-  const t = talks.find((x) => x.id === id);
-  t.turns.push({ by: seat, kind: 'event', text: message,
-    at: new Date().toISOString(), refusal: true, silent: true });
-  save();
+      ? 'creative-director' : 'cro-specialist'), to: seat,
+    event: 'answerer', question: `An answer is asked for: ${kind}.` }, at);
+  const silence = { by: seat, kind: 'event', text: message, at,
+    refusal: true, silent: true };
+  const t = changeTalk(file, id, (was) => {
+    const talk = was ?? open();
+    return { ...talk, turns: [...talk.turns, silence] };
+  });
   noteTalk(t, { file, order: jobNumber }, id);
 }
 

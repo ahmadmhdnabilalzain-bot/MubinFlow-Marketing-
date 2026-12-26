@@ -24,9 +24,9 @@ export const talkOf = (item) => ON_TALK.exec(item)?.[1];
 
 /** The words of an ask: whole, from the talk's record where the item
  * names one, for an item holds only 300 characters of them. */
-function wordsOf(ask, order) {
-  const id = talkOf(ask);
-  if (!id) return ask;
+function wordsOf(one, order) {
+  const id = talkOf(one);
+  if (!id) return one;
   const said = list(order?.contactTalks).find((t) => t.id === id)?.said;
   if (!said) throw new Error(`no words are kept on talk ${id}`);
   return said;
@@ -42,7 +42,7 @@ export const askItems = (envelope) => list(envelope?.openItems)
     .map((p) => ({ text: o.item.slice(p.length), ours: p === CHECK_ASK })));
 
 export const asksOf = (envelope, order) => askItems(envelope)
-  .map((ask) => wordsOf(ask.text, order));
+  .map((one) => wordsOf(one.text, order));
 
 /** The waiting document's file, when its source no longer gives it. */
 export function staleFile(fileName, order, wait) {

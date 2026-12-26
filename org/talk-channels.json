@@ -429,6 +429,7 @@
    "answerer": "the specialist, or who must mend the page",
    "confirm": "the opener's own yes on the audit or the mended page",
    "sites": [
+    "tools/lib/contact-ask.mjs",
     "tools/lib/contact-check.mjs",
     "tools/lib/contact-talk.mjs",
     "tools/talk-probes/contact-check.mjs"
@@ -1471,6 +1472,7 @@
     "tools/lib/app-look/standin.mjs",
     "tools/lib/comment-reading-cases.mjs",
     "tools/lib/concept-testkit.mjs",
+    "tools/lib/contact-testkit.mjs",
     "tools/lib/held-loops-testkit.mjs",
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",

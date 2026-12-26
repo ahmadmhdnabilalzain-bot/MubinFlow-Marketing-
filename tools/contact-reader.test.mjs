@@ -19,6 +19,12 @@ const KINDS = {
   sign: { step: 'contact-sign', good: undefined },
   're-sign': { step: 'contact-sign', first: NO, good: { sign: true } },
   word: { step: 'contact-word', first: NO, sign: true, good: undefined },
+  // the director refuses, and the specialist is silent on reading again
+  're-read': { step: 'contact-check', refused: true, good: undefined },
+  // the director never signs, so the talk goes up and one above is silent
+  rule: { step: 'contact-rule', argued: true, good: stands },
+  have: { step: 'contact-have', argued: true,
+    good: { confirmed: true, words: 'I have it' } },
   fix: { step: 'contact-confirm', good: YES, built: true },
   ruled: { step: 'ruled', good: YES, ruling: true },
 };
@@ -57,10 +63,36 @@ async function silent(kind) {
     return k.good;
   };
   if (k.sign) w.said[k.step] = () => (muted ? '' : k.good);
+  if (k.argued) {
+    w.said['contact-sign'] = NO;
+    if (k.step !== 'contact-rule') w.said['contact-rule'] = stands;
+  }
+  if (k.refused) {
+    let reads = 0;
+    let asks = 0;
+    w.said['contact-sign'] = () => {
+      asks += 1;
+      return asks > 1 ? { sign: true } : NO;
+    };
+    w.said[k.step] = () => {
+      reads += 1;
+      return reads > 1 && muted ? '' : undefined;
+    };
+  }
   const out = await w.run();
   assert.equal(out.code, 'held', `${kind}: ${JSON.stringify(out)}`);
   assert.ok(w.rows().length >= 1, `${kind}: no row`);
   return { w, unmute: () => { muted = false; } };
+}
+
+/** Two clean runs after the yes: no paid call in either. */
+async function boughtNothing(w, kind) {
+  for (const n of [1, 2]) {
+    const before = w.calls.length;
+    await w.run();
+    assert.deepEqual(w.calls.slice(before).map((c) => c.step), [],
+      `${kind}: rerun ${n} bought`);
+  }
 }
 
 function free(w, kind, out) {
@@ -80,9 +112,11 @@ for (const kind of Object.keys(KINDS)) {
     if (kind === 'fix' || kind === 'ruled') out = await w.run();
     free(w, kind, out);
     assert.deepEqual(talkProblems(w.talks()), [], kind);
+    await boughtNothing(w, kind);
   });
 
-  test(`${kind}: woken by the clock, the same`, async (t) => {
+  if (kind !== 'rule') test(`${kind}: woken by the clock, the same`,
+    async (t) => {
     t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2027, 0, 1) });
     const { w, unmute } = await silent(kind);
     unmute();
@@ -91,6 +125,7 @@ for (const kind of Object.keys(KINDS)) {
     if (kind === 'fix' || kind === 'ruled') out = await w.run();
     free(w, kind, out);
     assert.deepEqual(talkProblems(w.talks()), [], kind);
+    await boughtNothing(w, kind);
   });
 }
 
