@@ -21,7 +21,6 @@ export type MarketingTalkAct =
 export const MARKETING_TALK_ACTS:
 Readonly<Record<MarketingTalkChannel, MarketingTalkAct>> = {
   consult: "question", escalation: "question", council: "question",
-  support: "question",
   "hand-over": "version", "review-point": "version", return: "version",
   override: "version",
   "attempt-judge": "attempt",
@@ -31,6 +30,8 @@ Readonly<Record<MarketingTalkChannel, MarketingTalkAct>> = {
   "floor-judge": "own", "team-queue": "own", "arabic-approve": "own",
   "reader-panel": "own", "read-back-page": "own",
   "search-change-set": "own", "ad-reading": "own", "contact-check": "own",
+  // a new reply, read by the passing seat, then sent
+  support: "own",
   "click-cap": "own",
 };
 

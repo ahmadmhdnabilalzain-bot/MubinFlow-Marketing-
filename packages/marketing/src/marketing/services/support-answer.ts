@@ -96,7 +96,7 @@ export async function marketingAnswerSupport(env: Env,
       if (!rs.ok) continue;
       const prior = rs.records.map((x) => x.record);
       await marketingSupportReask(env, draft, e);
-      if (!await release(env, e, prior)) out.failed += 1;
+      if (!await release(env, draft, e, prior)) out.failed += 1;
       if (prior.some((r) => ["answered", "held", "owner"]
         .includes(r.outcome))) continue;
       const waits = prior.filter((r) => r.outcome === "deferred")

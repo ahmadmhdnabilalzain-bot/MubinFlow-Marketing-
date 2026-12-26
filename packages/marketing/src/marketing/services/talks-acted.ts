@@ -154,6 +154,8 @@ export async function marketingActRead(tx: MarketingStoreOps,
       + (marketingMeetingTalk(t)
         ? `and it is done again: ${what}. Read that, `
         : t.channel === "lesson" ? `and the decision is changed: ${what}, `
+        : t.channel === "support" ? `and a new reply is drafted: ${
+          marketingQuoted(what)} Read it, `
           : `and a new version is ${what}. Read it with \`artifact_read\`, `)
       + `then \`talk_close\` (talk "${t.id}"): \`settled\` true only `
       + "if it does what was ruled, false with what is missing. The "
