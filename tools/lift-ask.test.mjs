@@ -6,13 +6,16 @@ import { test } from 'node:test';
 import { liftAsk } from './lib/lift-ask.mjs';
 
 const REVIEW = 'The light is flat. The crop is tight.';
-const f = (kind, quote) => ({ finding: quote, fault: quote, kind, quote });
-const mine = (rows) => JSON.stringify({ verdict: 'fault', findings:
-  rows.map(({ finding, kind, quote, count = 1 }) =>
-    ({ finding, kind, quote, count })) });
-const theirs = (rows) => JSON.stringify({ verdict: 'fault', faults:
-  rows.map(({ fault, kind, quote, count = 1 }) =>
-    ({ fault, kind, quote, count })) });
+const f = (kind, quote) => ({ kind, quote });
+const cut = (review) => review.split(/[.!?؟۔\n]+/).map((x) => x.trim())
+  .filter(Boolean);
+/** A seat's answer: one entry a sentence, its faults under it. */
+const answer = (rows, review = REVIEW) => JSON.stringify({ verdict: 'fault',
+  sentences: cut(review).map((quote, i) => ({ n: i + 1, quote,
+    faults: rows.filter((r) => quote.startsWith(r.quote.replace(/\.$/, '')))
+      .map((r) => ({ fault: 'p', kind: r.kind })) })) });
+const mine = (rows) => answer(rows);
+const theirs = (rows) => answer(rows);
 const TASTE = [f('light', 'The light is flat.'),
   f('crop', 'The crop is tight.')];
 
@@ -25,7 +28,7 @@ function world(first, second, now = () => 0) {
     save: () => { saved += 1; },
     ask: async (seat, task) => {
       asked.push({ seat, task });
-      return task.includes('"findings"') ? first() : second();
+      return task.includes('you wrote') ? first() : second();
     } });
   return { talk, asked, run, saved: () => saved };
 }
@@ -38,7 +41,7 @@ test('both say taste for each quote: lifted, asked once each', async () => {
     ['creative-director', 'quality-reviewer']);
   assert.match(w.asked[0].task, /The crop is tight\.[\s\S]*the work|the work/);
   assert.doesNotMatch(w.asked[0].task, /stands|ruling|lift/i);
-  assert.doesNotMatch(w.asked[1].task, /"light"|"crop"/);
+  assert.doesNotMatch(w.asked[1].task, /"kind":"(light|crop)"/);
 });
 
 for (const [name, first, second] of [
@@ -47,8 +50,6 @@ for (const [name, first, second] of [
   ['the second seat names a hard kind', TASTE,
     [TASTE[0], f('claim', TASTE[1].quote)]],
   ['a sentence is in no finding', [TASTE[0]], [TASTE[0]]],
-  ['a quote is not in the review', [...TASTE, f('mood', 'Never said.')],
-    TASTE],
   ['the second seat reads another quote', TASTE, [TASTE[0]]],
   ['the reviewer lists nothing', [], TASTE]]) {
   test(`${name}: nothing is lifted`, async () => {
@@ -78,37 +79,53 @@ for (const [name, answer] of [['silence', ''], ['a blank object', '{}'],
     });
 }
 
-const rows = (xs) => xs.map(([quote, kind, count = 1]) =>
-  ({ finding: 'p', fault: 'p', kind, quote, count }));
+const given = (review, entries) => JSON.stringify({ verdict: 'fault',
+  sentences: entries });
+const one = (n, quote, ...kinds) => ({ n, quote,
+  faults: kinds.map((kind) => ({ fault: 'p', kind })) });
 const ask2 = async (review, own, second) => {
   const talk = {};
   return liftAsk(talk, { review, reviewer: 'creative-director',
     taken: ['creative-director'], ask: async (_s, task) => (
-      task.includes('"findings"') ? own : second) });
+      task.includes('you wrote') ? own : second) });
 };
-const both = (review, xs, ys = xs) => ask2(review, mine(rows(xs)),
-  theirs(rows(ys)));
+const both = (review, xs, ys = xs) => ask2(review, given(review, xs),
+  given(review, ys));
+const TWO = 'The light is flat. The crop is tight.';
 
-for (const quote of ['The', 'ال']) {
-  test(`a tiny quote covers no sentence: ${quote}`, async () => {
-    const review = 'The light is flat. The crop is tight. الإضاءة باهتة.';
-    const got = await both(review, [[quote, 'light']]);
+for (const [name, entries] of [
+  ['a tiny quote', [one(1, 'The', 'light'), one(2, 'The', 'crop')]],
+  ['one quote of two sentences', [one(1, TWO, 'light')]],
+  ['a number missing', [one(1, 'The light is flat', 'light')]],
+  ['a number twice', [one(1, 'The light is flat', 'light'),
+    one(1, 'The light is flat', 'light'), one(2, 'The crop is tight',
+      'crop')]],
+  ['another sentence under the number', [one(1, 'The crop is tight',
+    'crop'), one(2, 'The light is flat', 'light')]]]) {
+  test(`${name}: unread, held`, async () => {
+    const got = await both(TWO, entries);
     assert.equal(got.lifted, false);
-    assert.match(got.why, /unlisted/);
+    assert.equal(got.waiting, true);
   });
 }
+
+test('every sentence cut by code, in Arabic too', async () => {
+  const review = 'الإضاءة باهتة؟ القص ضيق۔ الألوان هادئة';
+  assert.equal((await both(review, [one(1, 'الإضاءة باهتة', 'light'),
+    one(2, 'القص ضيق', 'crop'), one(3, 'الألوان هادئة', 'colour')])).lifted,
+  true);
+});
 
 test('two faults in one sentence: each counted by both seats', async () => {
   const review = 'The light is flat, the shop name is misread.';
   const q = review.slice(0, -1);
-  assert.equal((await both(review, [[q, 'light']])).lifted, true,
-    'one fault each, as said');
-  assert.equal((await both(review, [[q, 'light']],
-    [[q, 'light', 2], [q, 'mood', 2]])).lifted, false, 'numbers differ');
-  assert.equal((await both(review, [[q, 'light', 2], [q, 'defect', 2]]))
-    .lifted, false, 'one of them hard');
-  assert.equal((await both(review, [[q, 'light', 2]])).lifted, false,
-    'a count without its rows');
+  assert.equal((await both(review, [one(1, q, 'light')])).lifted, true);
+  assert.equal((await both(review, [one(1, q, 'light')],
+    [one(1, q, 'light', 'mood')])).lifted, false, 'numbers differ');
+  assert.equal((await both(review, [one(1, q, 'light', 'defect')])).lifted,
+    false, 'one of them hard');
+  assert.equal((await both(review, [one(1, q)])).lifted, false,
+    'a sentence with no fault is unlisted');
 });
 
 for (const [name, wrap] of [['words first', (a) => `I cannot read it. ${a}`],
@@ -117,7 +134,7 @@ for (const [name, wrap] of [['words first', (a) => `I cannot read it. ${a}`],
   test(`an answer with ${name} is unread, asked once more`, async () => {
     const asked = [];
     const talk = {};
-    const good = mine(rows([['The light is flat', 'light']]));
+    const good = given('', [one(1, 'The light is flat', 'light')]);
     const got = await liftAsk(talk, { review: 'The light is flat.',
       reviewer: 'creative-director', taken: [], ask: async () => {
         asked.push(1);
@@ -129,10 +146,11 @@ for (const [name, wrap] of [['words first', (a) => `I cannot read it. ${a}`],
 }
 
 for (const said of ['She does not look real.', 'The skin looks plastic.',
-  'It looks fake.', 'لا يبدو حقيقياً.', 'بشرة بلاستيكية.']) {
+  'It looks fake.', 'لا يبدو حقيقياً.', 'بشرة بلاستيكية.',
+  'شكلها كالدمية.', 'She looks like a doll.', 'A waxy face.']) {
   test(`not looking real is hard whatever the flag says: ${said}`,
     async () => {
-      const got = await both(said, [[said.slice(0, -1), 'style']]);
+      const got = await both(said, [one(1, said.slice(0, -1), 'style')]);
       assert.equal(got.lifted, false);
     });
 }

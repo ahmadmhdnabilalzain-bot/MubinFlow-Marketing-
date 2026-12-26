@@ -46,8 +46,9 @@ export const HARD_WORDS = {
   'rival': [en('rival|competitor'), ar('منافس')],
   'defect': [en('missing|deformed|extra fingers?|six fingers|fake|plastic'
     + '|artificial|uncanny|AI.?generated|not (?:look |looks )?real'
-    + '|does not look real|looks? unreal'),
-    ar('مفقود|ناقص|مشوه|لا يبدو حقيقي|غير حقيقي|مزيف|مصطنع|بلاستيك')],
+    + '|does not look real|looks? unreal|dolls?|doll-?like|wax(?:y|work)?'),
+    ar('مفقود|ناقص|مشوه|لا يبدو حقيقي|غير حقيقي|مزيف|مصطنع|بلاستيك'
+      + '|دمية|كالدمية|شمع')],
 };
 
 /** True where `text` speaks of a hard matter. */

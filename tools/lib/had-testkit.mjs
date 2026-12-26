@@ -47,22 +47,16 @@ export const seatsSay = { mode: undefined, asked: 0 };
  * of the review a finding of `kind`, its quote the sentence itself.
  * undefined for any other ask. */
 export function lifting(task, kind = 'mood') {
-  // the ask's own words, never the review or the work under them
-  const asking = task.split('--- the review ---')[0];
-  const own = asking.includes('"findings":[');
-  if (!task.includes('--- the review ---')
-    || !own && !asking.includes('"faults":[')) return undefined;
+  if (!task.includes('--- the sentences ---')) return undefined;
   seatsSay.asked += 1;
   if (seatsSay.mode === 'silent') return '{}';
   if (seatsSay.mode === 'hard') kind = 'defect';
-  const review = task.split('--- the review ---\n')[1]
-    .split('\n--- the work ---')[0];
-  const rows = [...new Set(review.split(/[.!?؟\n]+/).map((s) => s.trim())
-    .filter((s) => /\p{L}/u.test(s)))]
-    .map((s, i) => ({ [own ? 'finding' : 'fault']: `point ${i + 1}`, kind,
-      quote: s, count: 1 }));
-  return JSON.stringify({ verdict: 'fault',
-    [own ? 'findings' : 'faults']: rows });
+  const listed = task.split('--- the sentences ---\n')[1]
+    .split('\n--- the work ---')[0].split('\n');
+  return JSON.stringify({ verdict: 'fault', sentences: listed.map((line) => {
+    const [, n, quote] = /^(\d+)\. (.*)$/.exec(line);
+    return { n: Number(n), quote, faults: [{ fault: `point ${n}`, kind }] };
+  }) });
 }
 
 /** The same answer in the shape a model door gives back, or undefined. */
