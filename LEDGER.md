@@ -5872,4 +5872,7 @@ The owner's words are in
 - **5eb** (2026-12-26) Owner, told that 86% of the week's AI allowance was
   used and that the workers of later steps were paused for it: "dont worry
   about weekly balance". The workers went back to work the same minute.
+  Told at 04:22 UTC that it stood at 94%, that all work stops at 100% until
+  30 December, and asked whether to hold the later steps for step 1:
+  "Dont hold".
   Rule: no worker waits for the weekly allowance.
