@@ -7,9 +7,7 @@ import {
   marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
-import {
-  MarketingPeriodBudget, marketingOrderPlanKey,
-} from "@payroll/contract";
+import { marketingOrderPlanKey } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 
 /** The state of one client's period (its key), read from the store. A

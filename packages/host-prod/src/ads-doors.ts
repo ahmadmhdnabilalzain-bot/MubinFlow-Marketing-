@@ -100,6 +100,14 @@ async function periodOf(h: ProdHost, client: string, order: string,
     && p.days > 0 ? p.days : 30 };
 }
 
+/** A read that fails is thrown: the job's next pass reads again. */
+async function agreedAed(h: ProdHost, client: string, order: string) {
+  const r = await h.ports.store.get(client, "signup-order", order);
+  if (!r.ok && r.code !== "not-found") throw new Error(r.message);
+  return r.ok && r.record.state === "paid" ? r.record.adYes?.aed
+    : undefined;
+}
+
 /** The order list and settings: the orders opened at payment, each one
  * read with its form record, the client's rules and the order's period.
  * A form that is another client's is no form for this one. */
@@ -113,10 +121,16 @@ export function adsOrderPort(h: ProdHost): AdsOrderPort {
       const mine = await rec.get<{ paidAt: string; closed?: boolean }>(
         ADS_ORDERS, `${client}/${order}`);
       const f = await forms.read(order);
-      const form: MarketingAdsForm | undefined = f?.client === client
-        ? f : undefined;
+      const own = f?.client === client ? f : undefined;
+      // the budget is the figure the client said yes to for this order,
+      // once it is paid; a figure typed since then is not it
+      const agreed = own ? await agreedAed(h, client, order) : undefined;
+      const form: MarketingAdsForm | undefined = own && agreed
+        ? { ...own, adBudget: { ...own.adBudget, monthlyAed: agreed } }
+        : undefined;
       const rules = await rulesOf(rec, client, h.ports);
       return { ...(form ? { form } : {}),
+        ...(own && !agreed ? { unagreed: true } : {}),
         regulated: await regulated(h, client),
         silenceHours: rules.silenceHours,
         ...(mine?.closed ? { closed: true } : {}),

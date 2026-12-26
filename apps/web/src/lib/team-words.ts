@@ -70,6 +70,10 @@ export const KINDS: Record<string, L> = {
   "client-not-told": l("A message to a client has not been sent, so "
     + "nothing is approved by silence", "لم تُرسل رسالة إلى العميل، فلا "
     + "يُعتمد شيء بالسكوت"),
+  "ad-budget-not-agreed": l("A paid ads order has no ad budget the "
+    + "client agreed to",
+  "طلب إعلانات مدفوع بلا ميزانية وافق "
+    + "عليها العميل"),
   "card-failed-thrice": l("A client's card has failed three times on one "
     + "order. Nothing was charged and no work has started. Contact them",
     "تعذر الدفع ببطاقة العميل ثلاث مرات في طلب واحد. لم يُخصم أي مبلغ "

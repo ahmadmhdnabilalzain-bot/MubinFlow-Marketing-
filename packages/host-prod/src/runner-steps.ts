@@ -24,7 +24,6 @@ import {
   applyPayments, deliverDue, loadTools, websiteOrders, type Deliver,
   type OrderDeps,
 } from "./runner-orders";
-import { budgetStep } from "./paid-budget";
 import { pgRecords } from "./kv";
 import { teamDecideStep, type TeamSeat } from "./team-decide-step";
 import { tellTeam } from "./team-notice";
@@ -271,7 +270,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), toolWaitStep(h, w, owner), budgetStep(h),
+    jobsStep(h, w, owner), toolWaitStep(h, w, owner),
     ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
       w.teamSeat)] : []),
     lessonsExportStep(h), siteBarStep(h, w),

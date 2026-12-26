@@ -65,6 +65,11 @@ const SignupOrderBase = z.strictObject({
    * of the brief as shown (5dw). Gone when the brief is reopened. */
   briefYes: z.strictObject({ at: Timestamp, by: text(1, 120),
     hash: z.string().regex(/^[0-9a-f]{64}$/) }).optional(),
+  /** The monthly ad budget of a paid ads order, as the client last said
+   * yes to it (4gr, 4hn). Kept when the brief is reopened. */
+  adYes: z.strictObject({ aed: z.number().int().positive(),
+    at: Timestamp, by: text(1, 120),
+    hash: z.string().regex(/^[0-9a-f]{64}$/) }).optional(),
   session: text(1, 200).optional(),
   paidAt: Timestamp.optional(),
   /** When the work the payment starts was handed to the host: empty on

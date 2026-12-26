@@ -311,8 +311,11 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const sw = await socialOf(st0);
     // the product may only now be named: what is known of it goes in
     const now = await stamp(d.ports);
-    const st1 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
+    const st2 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
       : st0;
+    const held = st2.orderForm ? undefined
+      : await d.forms?.held?.(st2.client, st2.order, st2.service);
+    const st1 = held ? { ...st2, orderForm: held } : st2;
     const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw,
       refused: 0,
       form: await d.form?.(st1.client, st1.order) ?? [] };

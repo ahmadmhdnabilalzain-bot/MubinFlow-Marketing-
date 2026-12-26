@@ -210,8 +210,8 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const key = `${client}/${order}`, job = `ads-run:${order}`;
   const rec = await e.records.get<AdsOrderRecord>(ORDERS, key);
   if (!rec) return null;
-  const shut = rec.closed === true
-    || (await p.order.config(client, order)).closed === true;
+  const cfg = await p.order.config(client, order);
+  const shut = rec.closed === true || cfg.closed === true;
   // a closed order is the close job's to set right
   if (shut) return null;
   // every run sets each campaign beside what the platform says of it
@@ -231,7 +231,9 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   }
   await syncLaunched(e, client, order, s);
   const c: Ctx = { e, p, client, order, at, today, s, plan: s.plan, rs,
-    cap: Math.min(s.plan.totalAed, s.money.totalAed) };
+    // a lower budget agreed since the approval counts from now
+    cap: Math.min(s.plan.totalAed, s.money.totalAed,
+      cfg.form?.adBudget.monthlyAed ?? s.money.totalAed) };
   if (live(c).length === 0) return { job, slot: today, state: "done" };
   const bad = await readAll(c);
   const unpaused = await act(c);

@@ -17,7 +17,6 @@ import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { tellReceived } from "./order-received";
-import { budgetPaid } from "./paid-budget";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
@@ -200,11 +199,8 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       let first: string | undefined, again = false;
       const said: string[] = [];
       for (const ev of events) {
-        const paid = { client, order, at: h.time.iso(),
-          event: { id: ev.id, amountFils: ev.amountFils } };
-        // the paid event makes the period's budget for this order
-        if (m.id === "social" || m.id === "ads") await budgetPaid(h, paid);
-        const r = await m.paid(paid);
+        const r = await m.paid({ client, order, at: h.time.iso(),
+          event: { id: ev.id, amountFils: ev.amountFils } });
         if (!r.ok) return { ok: false, message: r.message ?? "not started" };
         first ??= r.first;
         if (r.message) said.push(r.message);

@@ -7,6 +7,7 @@ import {
 } from "@payroll/contract";
 import type { MarketingFormPort }
   from "@payroll/marketing/marketing";
+import { adsFieldsOf } from "./ads-checkout";
 import { adsFormStore } from "./ads-form";
 import type { ProdHost } from "./build";
 import {
@@ -90,6 +91,10 @@ function doors(prod: Host) {
         return { ok: true as const };
       } },
     "paid-social": ads && {
+      held: async (c: string, o: string) => {
+        const f = await ads.read(o);
+        return f?.client === c ? adsFieldsOf(f) : undefined;
+      },
       filed: async (c: string, o: string) =>
         (await ads.read(o))?.client === c,
       file: async (c: string, o: string, f: Record<string, unknown>) => {
@@ -105,6 +110,8 @@ export function chatFormsPort(prod: Host): MarketingFormPort {
   return {
     asks: (s) => of(s) ? ASKS[s]?.() : undefined,
     fault: (s, f) => FAULTS[s]?.(f),
+    held: async (c, o, s) => s === "paid-social"
+      ? at["paid-social"]?.held(c, o) : undefined,
     filed: async (c, o, s) => await of(s)?.filed(c, o) ?? false,
     file: async (c, o, s, f) => {
       const door = of(s);

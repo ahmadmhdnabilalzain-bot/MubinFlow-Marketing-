@@ -9,11 +9,14 @@ export type MarketingOrderYes = { at: string; by: string; hash: string };
  * chat with no order on file yet has nothing to mark. */
 export async function marketingYesOnOrder(
   store: Pick<MarketingStore, "get" | "replace">, client: string,
-  order: string, yes: MarketingOrderYes | null): Promise<boolean> {
+  order: string, yes: MarketingOrderYes | null,
+  adAed?: number): Promise<boolean> {
   const r = await store.get(client, "signup-order", order);
   if (!r.ok) return true;
   const { briefYes: _was, ...rest } = r.record;
   const w = await store.replace(client, "signup-order",
-    yes ? { ...rest, briefYes: yes } : rest, r.version);
+    yes ? { ...rest, briefYes: yes,
+      ...(adAed ? { adYes: { aed: adAed, ...yes } } : {}) } : rest,
+    r.version);
   return w.ok;
 }

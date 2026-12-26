@@ -26,6 +26,8 @@ export type AdsMoney = { ok: true } | { ok: false; reason: string };
 /** What the machine reads of an order. `form` is the order's record
  * (CAM-03); absent: the order is a named hold, nothing is done. */
 export type AdsConfig = { form?: MarketingAdsForm; regulated: boolean;
+  /** The form is filled, but no yes to its budget is on the order. */
+  unagreed?: true;
   /** The client's own silence window in hours, or never. */
   silenceHours: number | "never"; closed?: boolean;
   periodStart: string; periodDays: number };

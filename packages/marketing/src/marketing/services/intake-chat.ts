@@ -196,9 +196,12 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       await marketingSiteKept(d.ports, st, at);
       const list = st.deliverables;
       const yes = { at, by: who.by ?? client, hash };
+      const ad = st.service === "paid-social"
+        ? Number(st.orderForm?.["monthlyAdBudgetAed"]) : 0;
+      const agreed = ad > 0 && Number.isInteger(ad) ? ad : undefined;
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
-        yes)) return marketingRefuse("store-failed", "your yes was not "
-        + "kept: say yes again");
+        yes, agreed)) return marketingRefuse("store-failed", "your yes was "
+        + "not kept: say yes again");
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         briefYes: { order: st.order, ...yes },
         deliverables: { ...list, confirmedAt: at,
