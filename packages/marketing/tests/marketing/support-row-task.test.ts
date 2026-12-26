@@ -8,6 +8,8 @@ import {
 } from "../../src/marketing";
 import { marketingEnsureTask } from
   "../../src/marketing/services/orchestrator-tasks";
+import { marketingPrepareStep } from
+  "../../src/marketing/services/orchestrator-run";
 import { marketingSupportRead } from
   "../../src/marketing/services/support-words";
 import {
@@ -82,7 +84,7 @@ async function held(en = DRAFT, ar = "تمت الموافقة على الاست�
     const l = await store.list(CLIENT, "agent-run", (x) => x.task === t.id);
     if (l.ok && l.records.length) return false;
     const w = await store.create(CLIENT, "agent-run", { id: randomUUID(),
-      jobNumber: t.jobNumber, client: CLIENT, task: t.id, agent: t.agent,
+      noOrder: t.noOrder, client: CLIENT, task: t.id, agent: t.agent,
     model: "stand-in", state: "done", startedAt: now(), endedAt: now(),
     usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
     actualCost: 0 } as never);
@@ -90,12 +92,6 @@ async function held(en = DRAFT, ar = "تمت الموافقة على الاست�
     return true;
   };
   await tick();
-  // the client's job comes after the talk was filed: now a seat can have
-  // a task, which before a job there was none to file under
-  const job = await store.create(CLIENT, "job", { client: CLIENT,
-    number: "C-0007-J001", n: 1, kind: "website", title: "Order",
-    openedBy: { kind: "system", id: "test" }, openedAt: now() } as never);
-  if (!job.ok) throw new Error(job.message);
   return { r, tick, open, sent, due, task, call, ran,
     at: (m: number) => { minute = m; } };
 }
@@ -231,4 +227,42 @@ describe("a support seat that gives nothing usable", () => {
       expect(await sent()).toEqual([]);
       expect(r).toBeDefined();
     });
+});
+
+describe("a folder that requires a job and has none", () => {
+  it("24 hourly passes buy the clock's asks, with the row on file",
+    async () => {
+      const x = await silentSeat();
+      await x.r.ports.store.create(CLIENT, "client-file", { client: CLIENT,
+        number: "C-0007", strict: true, createdAt: x.env.now() } as never);
+      const asked: number[] = [];
+      for (let h = 0; h < 24; h += 1) {
+        x.at(h * 60);
+        await marketingAnswerSupport(x.env, async (a) => {
+          asked.push(a.round);
+          return { ok: true, settled: false, en: "We look into it.",
+            ar: "نحن ننظر في الأمر." };
+        });
+      }
+      // each of the two seats drafts once: nothing is bought again
+      expect(asked).toEqual([1, 2]);
+      expect((await x.open()).length).toBeGreaterThan(0);
+    });
+});
+
+describe("a task the store refuses", () => {
+  it("is named in what stopped, never swallowed", async () => {
+    const r = await m2aRig();
+    await r.ports.store.create(CLIENT, "client-file", { client: CLIENT,
+      number: "C-0007", strict: true,
+      createdAt: "2026-12-06T09:00:00.000Z" } as never);
+    const w = { stopped: [] as { task: string; why: string }[] };
+    const step = { kind: "start", artifact: "escalation", version: 1,
+      period: PERIOD, key: "a1", by: "operations-manager" };
+    expect(await marketingPrepareStep(r.ports, {} as never,
+      { client: CLIENT, docs: [], period: PERIOD } as never, step as never,
+      w as never, 9)).toBe("stopped");
+    expect(w.stopped).toHaveLength(1);
+    expect(w.stopped[0]!.why).toContain("names its job");
+  });
 });

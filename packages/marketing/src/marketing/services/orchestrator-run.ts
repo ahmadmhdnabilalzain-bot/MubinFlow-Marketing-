@@ -79,6 +79,7 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   const run: MarketingAgentRun = { id: marketingKeyedId("run", task.id,
     String(n.ok ? n.records.length : 0)), client: task.client,
   task: task.id, agent: task.agent, model: "none", state: "failed",
+    ...(task.noOrder ? { noOrder: true as const } : {}),
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
   actualCost: 0, startedAt: at, endedAt: at,
   errorData: why.replace(/[^\x20-\x7e]/g, "?") || "failed" };
@@ -138,9 +139,10 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     await tellOnce(p, client, task.id, "failed");
     return "failed";
   }
+  const of = task.noOrder ? { ...r.run, noOrder: true as const } : r.run;
   const kept = await p.store.create(client, "agent-run", owed.length > 0
-    ? { ...r.run, errorData: marketingUnclosedMark(owed, r.run.errorData) }
-    : r.run);
+    ? { ...of, errorData: marketingUnclosedMark(owed, of.errorData) }
+    : of);
   if (!kept.ok) await tellOnce(p, client, r.run.id, "run-not-kept");
   if (r.run.actualCost > 0) {
     // the cost of a run is a cost entry linked to its task, agent and
@@ -208,7 +210,13 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
     retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
       s, marketingTaskId(v.client, s), now.instant)));
-  if (!t.ok) return "stopped";
+  if (!t.ok) {
+    // a task the store refuses is named, never swallowed
+    const task = marketingTaskId(v.client, s);
+    w.stopped.push({ task, why: t.message });
+    await tellOnce(p, v.client, task, "stopped");
+    return "stopped";
+  }
   const o = t.outcome;
   if (o.kind === "stopped") {
     await marketingTellUnclosed(p, v.client, o.task);

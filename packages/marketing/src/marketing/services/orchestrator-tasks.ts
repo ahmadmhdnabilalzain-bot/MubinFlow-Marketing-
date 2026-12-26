@@ -103,7 +103,7 @@ async function latestJob(tx: Parameters<Parameters<
   const l = await tx.list(client, "job");
   const n = l.ok ? l.records.map((x) => x.record)
     .sort((a, b) => b.n - a.n)[0]?.number : undefined;
-  return n === undefined ? {} : { jobNumber: n };
+  return n === undefined ? { noOrder: true as const } : { jobNumber: n };
 }
 
 /** Makes the step's task if it is not there, in one transaction, and
