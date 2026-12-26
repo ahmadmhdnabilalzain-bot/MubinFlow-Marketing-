@@ -1,6 +1,6 @@
 // What a manager's "stands" may lift of a review: matters of taste, by two
 // marks. The reviewer's list names a taste kind, with no word of a hard
-// matter; and a second seat, shown the whole review (lift-second.mjs),
+// matter; and a second seat, shown the whole review (lift-ask.mjs),
 // finds only taste in it. Everything else is hard, an odd shape and a
 // review that lists nothing among it.
 import { hardSaid, HARD_WORDS } from './hard-words.mjs';

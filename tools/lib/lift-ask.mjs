@@ -5,12 +5,15 @@
 import { createHash } from 'node:crypto';
 import { hardSaid, levelled } from './hard-words.mjs';
 import { HARD_KINDS, TASTE_KINDS } from './may-lift.mjs';
-import { secondSeat } from './lift-second.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { objectOf, rowsOf, saidWords } from './strict-answer.mjs';
 import { LATER } from './talks.mjs';
 
 const KINDS = [...TASTE_KINDS, ...HARD_KINDS];
+/** In order of preference; the first that is none of the taken. */
+const SEATS = ['quality-reviewer', 'marketing-strategist', 'arabic-editor',
+  'gulf-reader'];
+export const secondSeat = (...taken) => SEATS.find((s) => !taken.includes(s));
 const taste = (x) => TASTE_KINDS.includes(x.kind);
 
 /** The review's sentences, cut by code; a quote answers to one number. */

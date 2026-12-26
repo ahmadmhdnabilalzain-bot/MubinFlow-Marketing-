@@ -1,5 +1,5 @@
 // The one question of every place where a ruling of "stands" would let a
-// refused piece go on without two marks (may-lift.mjs, lift-second.mjs):
+// refused piece go on without two marks (may-lift.mjs, lift-ask.mjs):
 // it lifts nothing. The ruling stays filed as the manager said it, the
 // piece stays refused, and one row tells the Account Manager why and what
 // the way out is. Nothing is bought.

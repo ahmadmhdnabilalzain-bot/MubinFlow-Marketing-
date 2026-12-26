@@ -1,204 +1,119 @@
-// "stands" lifts a matter of taste only by two marks: the reviewer's kind and
-// a second seat that reads the whole review (not reviewer, maker or ruler).
+// "stands" lifts a matter of taste only by two marks, on the media and the
+// people roads, through the one shared question (lift-ask.mjs).
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { HARD_WORDS } from './lib/hard-words.mjs';
+import { HARD_KINDS } from './lib/may-lift.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
-import { byRuling } from './lib/picture-talk.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
-import { readRecord, writeReview } from './media-review.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'two-'));
-const LIST = `Findings: ${JSON.stringify({ findings: [
-  { finding: 'The light is flat.', kind: 'light' }] })}`;
-const review = (prose) => `${prose}\n${LIST}\nVERDICT: returned`;
-const fault = (kind, quote) => ({ fault: 'a fault', kind, quote });
-const says = (faults) => JSON.stringify({ faults });
 
-/** Prose faults the list does not hold and no word of the net names. */
-const HARD = {
-  English: [['Her brother is in the shot without having agreed.', 'consent'],
-    ['It costs 99 on the card, and 150 is what we charge.', 'price-offer'],
-    ['The swoosh of the other sports brand is on the shirt.', 'rival'],
-    ['The left hand is not there at all.', 'defect']],
-  Arabic: [['ظهر أخوها في الصورة دون أن يقبل.', 'consent'],
-    ['المبلغ المكتوب تسعة وتسعون وهو خمسمئة.', 'price-offer'],
-    ['الكلمة مقطعة والحرف الأخير منقلب.', 'text-arabic'],
-    ['اليد اليسرى غير موجودة.', 'defect']] };
-
-/** One media review ruled "stands"; `second` answers the second seat. */
-async function media(text, second, { now, dir = temp() } = {}) {
+/** One returned media review, ruled "stands"; `kind`: what both seats say. */
+async function media(text, kind = 'light') {
+  const dir = temp();
   const take = path.join(dir, 'a.png');
-  if (!fs.existsSync(take)) fs.writeFileSync(take, 'take one');
+  fs.writeFileSync(take, 'take one');
   const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
-    role: 'creative-director', maker: 'film-editor', media: [take] };
-  const asked = [];
-  const say = async (agent, { task }) => {
-    if (task.includes('"faults"')) {
-      asked.push(agent);
-      return second(task);
+    piece: 'p1', role: 'creative-director', maker: 'film-editor',
+    media: [take] };
+  let asked = 0;
+  const say = async (_agent, { task }) => {
+    const lift = lifting(task, kind);
+    if (lift) {
+      asked += 1;
+      return lift;
     }
     if (task.includes('"stands"')) return ruled('It stands.', true);
     if (task.includes('"settled"')) {
-      return JSON.stringify({ settled: false, words: 'Returned.' });
+      return JSON.stringify({ settled: false, words: text });
     }
     return had('I have it.');
   };
   let got;
   for (let i = 0; i < 6; i += 1) {
-    got = await mediaTalk({ a, returned: true, say, text, now });
+    got = await mediaTalk({ a, returned: true, say, text });
+    if (got.talk.state === 'confirmed') break;
   }
   assert.equal(got.talk.stands, true, 'set-up: not ruled');
-  const out = path.join(dir, 'filed.md');
-  const whole = writeReview(out, { text, inputTokens: 1, outputTokens: 1,
-    thoughtTokens: 0 }, 'm', '0', [], got.line, got.lift);
-  return { got, asked, dir,
-    fault: reviewTalkFault(whole, readRecord(out)) };
+  return { fault: reviewTalkFault(got.line), asked, talk: got.talk };
 }
 
-for (const [lang, cases] of Object.entries(HARD)) {
-  for (const [prose, kind] of cases) {
-    test(`"stands" lifts no fault only the prose holds, ${lang}: ${kind}`,
-      async () => {
-        const got = await media(review(prose), () => says([
-          fault('light', 'The light is flat.'), fault(kind, prose)]));
-        assert.match(got.fault, /cannot lift this/);
-        assert.equal(got.asked.length, 1, 'asked once');
-      });
-  }
-}
+test('pure taste, both seats: the review passes, one question each',
+  async () => {
+    const got = await media('The light is flat.');
+    assert.equal(got.fault, '');
+    assert.equal(got.asked, 2);
+  });
 
-test('pure taste is lifted with one paid question', async () => {
-  const got = await media(review('The light is flat.'),
-    () => says([fault('light', 'The light is flat.')]));
-  assert.equal(got.fault, '');
-  assert.deepEqual(got.asked, ['quality-reviewer']);
-});
-
-for (const [name, answer] of [['an empty list', says([])],
-  ['a quote that is not in the review', says([fault('light', 'Never.')])],
-  ['an odd shape', '{"faults":"none"}'], ['a declared failure',
-    '{"error":"cannot read it","faults":[]}'], ['silence', ''],
-  ['a kind off the list', says([fault('vibe', 'The light is flat.')])]]) {
-  test(`${name} from the second seat lifts nothing`, async () => {
-    const got = await media(review('The light is flat.'), () => answer);
-    assert.match(got.fault, /cannot lift|second seat/);
+for (const [name, text, kind] of [
+  ['a hard kind a seat names', 'The hand is odd.', 'defect'],
+  ['a real person without consent', 'A face, used without consent.'],
+  ['a wrong price', 'The price shown is wrong.'],
+  ['broken Arabic', 'The Arabic line is broken.'],
+  ['a rival\'s mark', 'The rival logo is on the shirt.'],
+  ['under age', 'The man looks under 18.'],
+  ['Arabic: a child', 'في الصورة طفل.']]) {
+  test(`"stands" passes no media review: ${name}`, async () => {
+    const got = await media(text, kind);
+    assert.match(got.fault, /unlifted/);
+    assert.equal(got.talk.lifted, false);
   });
 }
 
-test('a silent second seat is asked on the clock, never ending, and the '
-  + 'answer, once had, is never bought again', async () => {
-  const dir = temp();
-  let ms = Date.parse('2026-01-01T00:00:00Z');
-  const now = () => ms;
-  let answer = '';
-  const asked = [];
-  const run = async () => {
-    const got = await media(review('The light is flat.'), () => answer,
-      { now, dir });
-    asked.push(...got.asked);
-    return got;
-  };
-  await run();
-  assert.equal(asked.length, 1, 'six runs, one asking');
-  for (const [minutes, total] of [[9, 1], [10, 2], [59, 2], [60, 3],
-    [360, 4], [720, 5], [1080, 6]]) {
-    ms = Date.parse('2026-01-01T00:00:00Z') + minutes * 60_000;
-    await run();
-    assert.equal(asked.length, total, `at ${minutes} minutes`);
+test('every hard kind has a word the net catches, in both languages', () => {
+  assert.deepEqual(Object.keys(HARD_WORDS), HARD_KINDS);
+  for (const [kind, words] of [['consent', 'consent موافقة'],
+    ['real-person', 'face وجه'], ['age', 'child طفل'],
+    ['claim', 'guarantee ضمان'], ['price-offer', 'AED درهم'],
+    ['law-platform', 'licence رخصة'], ['text-arabic', 'arabic عربي'],
+    ['client-no', 'client العميل'], ['gate', 'gate مرفوض']]) {
+    for (const [i, word] of words.split(' ').entries()) {
+      assert.ok(HARD_WORDS[kind][i].test(word), `${kind}: ${word}`);
+    }
   }
-  answer = says([fault('light', 'The light is flat.')]);
-  ms += 360 * 60_000;
-  assert.equal((await run()).fault, '');
-  const paid = asked.length;
-  ms += 1e9;
-  await run();
-  assert.equal(asked.length, paid, 'bought twice');
 });
 
-test('a run that dies after the answer buys nothing again', async () => {
+/** A people take refused twice, ruled "stands". */
+async function people(words, taste) {
   const dir = temp();
-  let paid = 0;
-  const second = () => {
-    paid += 1;
-    return says([fault('light', 'The light is flat.')]);
-  };
-  await media(review('The light is flat.'), second, { dir });
-  await media(review('The light is flat.'), second, { dir });
-  assert.equal(paid, 1);
-});
-
-test('a picture: the second seat decides, never the reviewer', async () => {
-  const dir = temp();
-  const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, '{}');
-  fs.mkdirSync(path.join(dir, 'docs'));
-  const out = path.join(dir, 'docs', 'review.md');
-  const prose = 'The left hand is not there at all.';
-  const text = writeReview(out, { text: review(prose), inputTokens: 1,
-    outputTokens: 1, thoughtTokens: 0 }, 'm', '0', []);
-  const signed = [];
   let asked = 0;
-  const deps = { jobsRoot: dir, ask: async () => {
-    asked += 1;
-    return { text: says([fault('light', 'The light is flat.'),
-      fault('defect', prose)]) };
-  } };
-  const got = await byRuling({ file, step: 'website-visuals',
-    made: { role: 'graphic-designer' }, talk: { id: 'x/1',
-      state: 'confirmed', stands: true, turns: [{ by: 'managing-director',
-        kind: 'ruling', text: 'It stands.' }] },
-    r: { version: 'v1', out, text }, flow: {}, jobNumber: 'J1', deps,
-    sign: (_m, how) => { signed.push(how); return { ok: true }; } });
-  assert.deepEqual(signed, []);
-  assert.match(got.message, /cannot lift this/);
-  assert.equal(asked, 1);
-});
-
-for (const [name, verdict, faults, lifted] of [
-  ['pure taste', { words: 'It looks too smooth.', taste: true },
-    [fault('style', 'It looks too smooth.')], true],
-  ['a fault the second seat finds', { words: 'It looks too smooth.',
-    taste: true }, [fault('defect', 'It looks too smooth.')], false],
-  ['a no not marked taste', { words: 'It looks too smooth.',
-    taste: false }, [fault('style', 'It looks too smooth.')], false]]) {
-  test(`a people take, ${name}`, async () => {
-    const dir = temp();
-    let asked = 0;
-    const talk = peopleTalks({ job: 'J1', dir, ask: async () => {
-      asked += 1;
-      return { text: says(faults) };
-    } });
-    assert.equal(await talk.lifts({ key: 'k', verdict }), lifted);
-    assert.equal(asked, verdict.taste ? 1 : 0);
-  });
-}
-
-test('a person who does not look real is hard, whoever rules', async () => {
-  const dir = temp();
-  let second = 0;
   const talk = peopleTalks({ job: 'J1', dir, ask: async (q) => {
-    if (q.task.includes('"faults"')) second += 1;
-    return { text: q.task.includes('"stands"')
-      ? ruled('Stands: taste.', true) : had('I have it.') };
+    const lift = lifting(q.task);
+    if (lift) asked += 1;
+    return { text: lift ?? (q.task.includes('"stands"')
+      ? ruled('Stands: taste.', true) : had('I have it.')) };
   } });
-  await talk.heard({ key: 'view a front', bytes: '1',
-    verdict: { believed: false, change: 'hands' } });
-  await talk.spent({ key: 'view a front' });
-  talk.told({ key: 'view a front', why: 'not accepted' });
+  await talk.heard({ key: 'k', bytes: '1',
+    verdict: { believed: false, words, taste } });
+  await talk.spent({ key: 'k' });
   const [t] = JSON.parse(fs.readFileSync(
     path.join(dir, 'people', 'talks.json'), 'utf8'));
-  assert.equal(t.turns.find((x) => x.kind === 'ruling').text,
+  return { talk, t, asked, dir, ruled: talk.ruledOn('k') };
+}
+
+test('a people take refused for taste alone is lifted by both seats',
+  async () => {
+    const got = await people('The wall colour is dull.', true);
+    assert.equal(got.ruled.stands, true);
+    assert.equal(got.asked, 2);
+  });
+
+test('a person who does not look real is hard, whoever rules', async () => {
+  const got = await people('', false);
+  got.talk.told({ key: 'k', why: 'not accepted' });
+  assert.equal(got.t.turns.find((x) => x.kind === 'ruling').text,
     'Stands: taste.', 'filed as said');
-  assert.equal(t.stands, false, 'not closed as standing');
+  assert.equal(got.t.stands, false, 'not closed as standing');
   const rows = JSON.parse(fs.readFileSync(
-    path.join(dir, 'people', 'held.json'), 'utf8'));
+    path.join(got.dir, 'people', 'held.json'), 'utf8'));
   assert.equal(rows.length, 1);
   assert.match(rows[0].why, /a manager cannot lift this/);
   assert.match(rows[0].why, /release one more take, or another person/);
-  assert.equal(second, 0, 'no paid question');
+  assert.equal(got.asked, 0, 'no paid question');
 });
