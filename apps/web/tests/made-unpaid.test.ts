@@ -273,7 +273,7 @@ describe("a download while a talk is open", () => {
     const talk = { ...marketingTalkOpen({ id: "talk-zip", client: CLIENT,
       n: 1, channel: "consult", opener: "copywriter",
       to: "creative-director", askerTask: "a1", consultTask: "c1",
-      question: "Which one?" }, at), order: SOCIAL };
+      question: "Which one?" }, at) };
     const made = await s.create(CLIENT, "consult", talk);
     expect(made.ok, JSON.stringify(made)).toBe(true);
     const zip = async () => (await zipOf(w.owner, CLIENT, SOCIAL, 1)).ok;
