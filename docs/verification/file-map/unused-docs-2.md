@@ -1,11 +1,5 @@
 # Unused: docs (2)
 
-## docs/plan/parity
-8 files, 0.1 MB.
-Was: Parity audit: logo and identity, social campaigns, seo and geo
-other-services.md, seo-checks.md, social-static.md, video-a.md, video-b.md,
-web-a.md, web-b.md, web-c.md
-
 ## docs/pool-report
 6 files, 0.0 MB.
 Was: Pool report: logo-and-identity (LEDGER 4vo)
@@ -275,3 +269,9 @@ five-profiles.json
 1 files, 0.0 MB.
 Was: no description; .json
 agreement-check.json
+
+## docs/verification/social-study/runs
+8 files, 0.0 MB.
+Was: no description; .txt .json
+grid-gemini.txt, grid-sonnet.txt, reel0-gemini.txt, reel0-sonnet.txt,
+reel3-gemini.txt, reel3-sonnet-14f.txt, reel3-sonnet.txt, runs.json

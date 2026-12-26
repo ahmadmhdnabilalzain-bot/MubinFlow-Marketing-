@@ -1,6 +1,6 @@
 # The deletion list by group
 
-9259 files, 551.4 MB. Nothing is deleted yet.
+9252 files, 551.3 MB. Nothing is deleted yet.
 
 Sentences come from each folder's notes or brief; the
 file names are in the unused-*.md pages.
@@ -259,34 +259,37 @@ file names are in the unused-*.md pages.
 - **lab/w-cd-gemini** (1, 1 KB)
   Trial of the creative director running on Gemini.
 
-## Documents (docs/): 990 files, 10.2 MB
+## Documents (docs/): 983 files, 10.1 MB
 
 - **docs/verification** (314, 5.4 MB)
-  Records of past checks and runs. Includes 122 line audit rows that the
-  audit tool, which stays, reads: take them off the list if the audit is
-  still used.
+  Run outputs of past checks and live runs, mostly 20 to 24 December; none
+  named by the ledger or org/. File by file in docs-*.md.
 - **docs/assessment** (238, 2.1 MB)
-  Past exam and assessment scores and reports.
+  Exam bars, tasks, answers, scores and coverage for role knowledge, 10 to
+  25 December; tool tests name many, so the deletion test must pass.
 - **docs/briefs** (362, 1.9 MB)
-  Briefs of finished work units and their attachments.
+  Briefs for work units, 6 to 25 December, and their attachments. File by
+  file in docs-*.md; only titles and openings were read.
 - **docs/plan** (37, 0.5 MB)
-  Old plans and parity studies; the current phase plan stays.
-- **docs/handover** (3, 69 KB)
-  Old handover notes and a saved bundle of the app look.
-- **docs/knowledge-drafts** (6, 62 KB)
-  Draft knowledge notes.
+  Studies, audits, build plans and descriptions of roads. Several look
+  living: see docs-read.md before deleting.
 - **docs/reviews** (4, 41 KB)
-  Past reviews of the site and the build.
+  Four reviews of 16 December: build roles, early home page copy and
+  pictures.
 - **docs/proof** (9, 34 KB)
-  Printed proofs of calls to picture and video providers.
+  Printed model calls showing which guide pages were sent, 21 to 24
+  December; tool tests write them.
 - **docs/pool-report** (6, 28 KB)
-  Reports on the knowledge pool, per service.
+  Generated knowledge pool reports, 21 and 25 December.
 - **docs/superpowers** (1, 17 KB)
-  One old specification.
+  Product design of 6 December.
 - **docs/proofs** (8, 14 KB)
-  Pictures proving order handling.
+  Run notes and pictures of the order_pictures tool, 24 December; a register
+  in org/ names three.
+- **docs/handover** (2, 11 KB)
+  Two handover notes of 23 December; the study stays.
 - **docs/screens** (2, 7 KB)
-  Two screens of the owner's pages.
+  Pictures of two owner report screens.
 
 ## Job records (jobs/): 31 files, 6.6 MB
 

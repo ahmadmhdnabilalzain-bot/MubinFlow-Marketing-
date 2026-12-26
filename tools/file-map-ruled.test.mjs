@@ -157,6 +157,7 @@ test('screens, the website study and the ledger are never listed', () => {
     'lab/sector-bar-a/e.md', 'docs/briefs/w-broker-screens.md',
     'skills/taste/library/sector-bars/f.md', 'spend/g.json', 'LEDGER.md',
     'docs/history/h.md', 'docs/ledger/i.md', 'docs/owner-orders.md',
+    'docs/knowledge-drafts/k.md', 'docs/handover/app-look.bundle',
     'packages/x/migrations/1.sql'];
   const repo = repoOf(never, () => '');
   const edges = (f) => edgesOf(repo, f);

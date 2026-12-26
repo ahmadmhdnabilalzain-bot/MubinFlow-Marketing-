@@ -252,15 +252,9 @@ Was: W-G3: the SEO and GEO blacklist, as code (LEDGER 4tc)
 brief.md
 
 ## docs/handover
-3 files, 0.1 MB.
+2 files, 0.0 MB.
 Was: Code units at the move of 23 December (19:15Z)
-2026-12-23-code.md, 2026-12-23-decisions.md, app-look.bundle
-
-## docs/knowledge-drafts
-6 files, 0.1 MB.
-Was: Playbook: 3D and immersive website blocks (web-b), one recipe each
-cm-b-know.md, rv-k-roi-wording.md, rv-k-roi.md, rv-k-seo-fix.md,
-rv-k-site-commerce.md, rv-k-site-story.md
+2026-12-23-code.md, 2026-12-23-decisions.md
 
 ## docs/plan
 23 files, 0.2 MB.
@@ -278,3 +272,9 @@ w-converge-spec.md
 6 files, 0.1 MB.
 Was: Capability map: social-static
 social-static.md, video-b-units.md, video-b.md, web-a.md, web-b.md, web-c.md
+
+## docs/plan/parity
+8 files, 0.1 MB.
+Was: Parity audit: logo and identity, social campaigns, seo and geo
+other-services.md, seo-checks.md, social-static.md, video-a.md, video-b.md,
+web-a.md, web-b.md, web-c.md
