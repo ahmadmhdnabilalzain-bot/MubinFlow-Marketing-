@@ -16,7 +16,7 @@ import { held } from './talk-ruling.mjs';
 import { holds } from './talk-say.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { mendTalk, upSeats } from './talk-seats.mjs';
-import { waits } from './talk-state.mjs';
+import { ruledText, waits } from './talk-state.mjs';
 import { answered, CHANNEL, isAsk, SPECIALIST, takeAnswer, Unread }
   from './contact-ask.mjs';
 import { DATA, keepPrint, keepRows, meetsRuling, stoppedWork }
@@ -143,9 +143,8 @@ export async function signTalk({ file, say, jobNumber }, stamp,
     material: work });
 }
 
-/** The manager's words on a talk, or ''. */
-export const ruledOn = (t) => (t.turns ?? [])
-  .findLast((x) => x.kind === 'ruling')?.text ?? '';
+/** Every standing ruling of a talk, whole, or ''. */
+export const ruledOn = (t) => ruledText(t);
 
 const names = (t, f) => t.question.includes(`${f.page}: `);
 
@@ -167,14 +166,16 @@ export function withRulings(file, findings) {
 const quoted = (v) => String(v).toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-/** True where a ruling already lets this judgement go: the finding ruled,
- * known by its page as it was then and the words it quotes there. Any other
- * is new, for one question too many is cheap and a passed fault is not. The
- * caller asks for no fault the specialist called a fact. */
+/** True where a ruling already lets this judgement go: that one finding,
+ * known by its page as it was then, the words it quotes there and the
+ * fault it names. Any other, or one in doubt, is new, for one question too
+ * many is cheap and a passed fault is not. The caller asks for no fault the
+ * specialist called a fact. */
 export const letGo = (talks, f, dir) => talks.some((t) => t.to === f.owner
   && t.asker === SPECIALIST && !unsettled(t) && t.stands === true
   && t.judged?.some((j) => j.page === f.page
-    && j.words === quoted(f.evidence) && j.print === printOf(dir, f.page)));
+    && j.words === quoted(f.evidence) && j.fault === quoted(f.problem)
+    && j.print === printOf(dir, f.page)));
 
 /** The pages of a talk's judgements as they are when the manager rules. */
 function ruledPrints(t, dir) {
@@ -243,7 +244,7 @@ export async function openFindings({ file, dir, jobNumber }, stamp,
     const t = opened.at(-1);
     t.judged = mine.filter((f) => judged.has(f.id))
       .map((f) => ({ page: f.page, words: quoted(f.evidence),
-        print: printOf(dir, f.page) }));
+        fault: quoted(f.problem), print: printOf(dir, f.page) }));
     t.pages = mine.map((f) => ({ page: f.page, print: printOf(dir, f.page) }));
     await keepPrint(t, dir);
     kept.save();

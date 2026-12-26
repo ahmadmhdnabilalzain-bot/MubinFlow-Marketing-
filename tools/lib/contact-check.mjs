@@ -5,9 +5,10 @@
 // (contact-talk.mjs). It runs on our own site too, once for each build.
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { askSeat, askWaits, holdAsk, isAsk, takeAnswer }
-  from './contact-ask.mjs';
-import { talksIn } from './contact-talks-file.mjs';
+import { lockRun, unlockRun } from './run-lock.mjs';
+import { answered, askSeat, askWaits, holdAsk, isAsk, takeAnswer,
+  Unread } from './contact-ask.mjs';
+import { changeTalk, talksIn } from './contact-talks-file.mjs';
 import { auditOf, signOf, worded } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
@@ -21,7 +22,7 @@ import { uae } from './make-util.mjs';
 import { noteTalk } from './talk-unfinished.mjs';
 import { homed } from './talk-home.mjs';
 import { held as holds } from './talk-ruling.mjs';
-import { keepable } from './talks.mjs';
+import { keepable, ruleOf } from './talks.mjs';
 import { freeChanged, holding } from './contact-ruled.mjs';
 
 register();
@@ -41,12 +42,19 @@ export function contactDue(order) {
       r.record === build.stamp && r.outcome === 'pass'));
 }
 
-/** A side's word in a talk of this channel. A call that throws stops the
- * run as it is: the talk counts its own askings, one a run that died. */
+/** A side's word in a talk of this channel. A ruler who gives no ruling,
+ * or whose call throws, is an unanswered ask at once. A side's call that
+ * throws stops the run: the talk counts its own askings, one a run. */
 const sayOf = (ctx) => async (role, step, task) => {
   const said = await askSeat(ctx, role, { step, task, files: [] },
     (text) => worded(text) && keepable(task, text));
-  if (said.failed) throw new Error(said.failed);
+  if (step === 'contact-rule') {
+    if (!ruleOf(said.text)) {
+      throw new Unread('rule', role, `${role} gave no ruling${
+        said.failed ? ` (${said.failed})` : ''}`);
+    }
+    answered(ctx.file, 'rule');
+  } else if (said.failed) throw new Error(said.failed);
   return said.text;
 };
 
@@ -218,14 +226,25 @@ function tellHeld({ file, jobNumber }) {
   return mine.length;
 }
 
-/** A seat that gave nothing holds the order on its own talk and row; so
- * does a talk its manager never ruled on. */
-function heldBy(ctx, e) {
-  if (e.name === 'Unread') {
-    return holdAsk(ctx, { kind: e.kind, seat: e.seat, message: e.message })
-      .then(() => stop(e.message));
+/** A silent ruler holds the talk they rule, for the one clock and row;
+ * true where there is such a talk. */
+function heldRuling(ctx, e) {
+  const t = talksIn(ctx.file).findLast((x) => !isAsk(x) && x.ruler
+    && x.state !== 'confirmed' && !x.turns.some((y) => y.kind === 'ruling'));
+  if (e.kind !== 'rule' || !t) return false;
+  changeTalk(ctx.file, t.id, (was) => ({ ...was, turns: [...was.turns,
+    { by: was.ruler, kind: 'event', text: e.message,
+      at: new Date().toISOString(), refusal: true, silent: true }] }));
+  tellHeld(ctx);
+  return true;
+}
+
+/** A seat that gave nothing holds the order on a talk and its row. */
+async function heldBy(ctx, e) {
+  if (e.name !== 'Unread') throw e;
+  if (!heldRuling(ctx, e)) {
+    await holdAsk(ctx, { kind: e.kind, seat: e.seat, message: e.message });
   }
-  if (!/gave no ruling/.test(e.message) || !tellHeld(ctx)) throw e;
   return stop(e.message);
 }
 
@@ -254,9 +273,21 @@ async function step(ctx) {
     ...entry.open ?? entry.audit.findings]) };
 }
 
+/** One run at a time on an order: two at once would each pay, and file
+ * a row each. */
+async function alone(ctx, run) {
+  const lock = `${ctx.file}.contact-run`;
+  if (!lockRun(lock)) return stop('another run is checking this order now');
+  try { return await run(); } finally { unlockRun(lock); }
+}
+
 /** { ok: true } when the build passed or none is due; { ok: false,
  * findings } with what goes back; else why it could not be read. */
 export async function contactStep(ctx) {
+  return alone(ctx, () => checkedStep(ctx));
+}
+
+async function checkedStep(ctx) {
   keepRows(ctx.file, ctx.jobNumber);
   let out;
   try { out = await step(ctx); } catch (e) { out = await heldBy(ctx, e); }

@@ -147,6 +147,6 @@ test('silent ruler, 30 h by the clock: asks, one row', async (t) => {
     asks = w.count('contact-rule');
   }
   // only the ruler is asked again; nothing else is bought
-  assert.equal(w.calls.length - all, asks - 2);
+  assert.equal(w.calls.length - all, asks - 1);
   console.log(`contact-rule asks in 30 h: ${asks}`);
 });

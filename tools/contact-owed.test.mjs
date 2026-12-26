@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { contactDue } from './lib/contact-check.mjs';
+import { ruledOn } from './lib/contact-talk.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { FAULT, read, site } from './lib/contact-testkit.mjs';
@@ -112,12 +113,55 @@ test('"stands" lets go the ruled finding, not the next one', async () => {
   assert.ok(w.talks().some((t) => t.state !== 'confirmed'), 'no talk');
 });
 
-test('"stands" covers the ruled finding reworded', async () => {
+test('the same words with another fault are a new finding', async () => {
   const w = await standing();
   w.said['contact-check'] = { summary: 'Read.', leads: [], findings: [
-    { ...FAULT, problem: 'The call says too little',
-      evidence: '"go."', recommendation: 'Say more in the call' }] };
+    { ...FAULT, problem:
+      'The button starts a phone call, not the booking the shop sells' }] };
+  const out = await w.run();
+  assert.notEqual(out.ok, true, 'the other fault passed');
+  assert.ok(w.talks().some((t) => t.state !== 'confirmed'), 'no talk');
+});
+
+test('"stands" lets the very finding go, however punctuated', async () => {
+  const w = await standing();
+  w.said['contact-check'] = { summary: 'Read.', leads: [], findings: [
+    { ...FAULT, problem: 'vague call!', evidence: '"go."',
+      recommendation: 'Another way to say it' }] };
   assert.deepEqual(await w.run(), { ok: true });
+});
+
+for (const [name, answer] of [['throws', () => {
+  throw new Error('the ruler is down');
+}], ['says nothing', ''], ['says a dash', '-']]) {
+  test(`a ruler who ${name}: one row at once, asked on the clock`,
+    async (t) => {
+      t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2027, 0, 1) });
+      const w = site({ findings: [], said: {
+        'contact-sign': { sign: false, why: 'a page was missed' },
+        'contact-rule': answer } });
+      const out = await w.run();
+      assert.equal(out.code, 'held');
+      assert.equal(out.held[0].clock, true);
+      assert.equal(w.count('contact-rule'), 1);
+      for (const at of [10, 60, 360, 720, 1860]) {
+        t.mock.timers.setTime(Date.UTC(2027, 0, 1) + at * 60_000);
+        await w.step();
+        assert.equal(w.rows().length, 1, `rows at ${at} min`);
+      }
+      assert.equal(w.count('contact-rule'), 6);
+      w.said['contact-rule'] = { stands: true, words: 'File it.' };
+      t.mock.timers.tick(7 * 3_600_000);
+      assert.deepEqual(await w.run(), { ok: true });
+      assert.equal(w.rows().length, 0);
+    });
+}
+
+test('every standing ruling reaches the maker', () => {
+  const t = { turns: [{ kind: 'ruling', text: 'First.' },
+    { kind: 'ruling', text: 'Second.' }] };
+  assert.equal(ruledOn(t), 'First.\nSecond.');
+  assert.equal(ruledOn({ turns: [] }), '');
 });
 
 test('a silent asker on a changed page: one row, the clock\'s', async () => {

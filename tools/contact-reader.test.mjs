@@ -115,7 +115,7 @@ for (const kind of Object.keys(KINDS)) {
     await boughtNothing(w, kind);
   });
 
-  if (kind !== 'rule') test(`${kind}: woken by the clock, the same`,
+  test(`${kind}: woken by the clock, the same`,
     async (t) => {
     t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2027, 0, 1) });
     const { w, unmute } = await silent(kind);
