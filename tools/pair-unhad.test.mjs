@@ -87,12 +87,24 @@ for (const silent of ['creative-director', 'logo-designer']) {
   });
 }
 
-test('every pair beat names its job for the held row', () => {
-  for (const name of ['interface', 'logo', 'pack', 'templates']) {
-    const src = fs.readFileSync(path.join(import.meta.dirname,
-      `${name}-beat.mjs`), 'utf8');
-    assert.match(src, /maker: '[a-z-]+', (say, )?job: JOB,/, name);
-  }
+test('a pair beat that names no job fails aloud once held', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nojob-'));
+  t.after(() => {
+    process.exitCode = 0;
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  const file = path.join(dir, 'row.json');
+  fs.writeFileSync(file, '{}');
+  const say = async (_agent, c) => (c.task.startsWith('Rule on') ? ''
+    : c.task.includes('"settled"')
+      ? '{"settled": false, "words": "Still thin."}' : 'noted');
+  await assert.rejects(async () => {
+    for (let round = 1; round <= 10; round += 1) {
+      await pairTalk(file, { round, version: 'one', outcome: 'lose',
+        reasons: { verdict: [`weak ${round}`] } },
+      { maker: 'logo-designer', say });
+    }
+  }, /tells nobody/);
 });
 
 test('the row goes once both sides have confirmed', async (t) => {

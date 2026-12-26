@@ -27,7 +27,7 @@ test('the row follows the job and who owes; closing leaves none', () => {
   assert.deepEqual(order.approvals, []);
 });
 
-test('a held chat reply files where its job is; a jobless one fails aloud', () => {
+test('a held chat reply files where its job is; a jobless one throws', () => {
   const chat = { ...talkOf(), id: 'J2/reply', channel: 'chat-reply' };
   assert.throws(() => talkRow({ ...chat }), /tells nobody/);
   const order = {};

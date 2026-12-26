@@ -154,7 +154,8 @@ function holdFor(ctx, talk) {
   if (!wasRuled(talk) || talk.state !== 'confirmed') return;
   const row = heldRow({ order: ctx.jobNumber, matter: talk.id,
     seat: 'web-developer', at: new Date().toISOString(),
-    why: `${talk.id} is held: no further page is due and none met the ruling` });
+    why: `${talk.id} is held: no further page is due and none met the `
+      + 'ruling' });
   const had = (o) => o.approvals?.some((r) => r.matter === row.matter
     && r.why === row.why);
   const add = (o) => { o.approvals = [...(o.approvals ?? []), row]; };
