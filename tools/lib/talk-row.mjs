@@ -14,7 +14,7 @@ import { held } from './talk-ruling.mjs';
 import { unlifted, waits } from './talk-state.mjs';
 import { refusedWhy } from './lift-words.mjs';
 import { talkProblems } from './talks.mjs';
-import { noteTalk, raised, waitsFor } from './talk-unfinished.mjs';
+import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
 const INSIDE = new Set(['docs', 'talks', 'arabic-talk', 'people']);
 
@@ -78,9 +78,8 @@ function drop(at, matter, mine) {
 
 /** What a step added to a row, so that rewriting it loses none. */
 const added = (row = {}) => {
-  // the clock mark is given anew each time: it ends with the waiting
   const { kind, order, matter, seat, to, why, at, reason, talk, handUp,
-    reasons, clock, ...more } = row;
+    reasons, ...more } = row;
   return more;
 };
 
@@ -146,13 +145,10 @@ export function talkRow(talk, { nextRun = false } = {}) {
   const reason = unlifted(talk) ? refusedWhy(talk)
     : home.reason ?? had?.reason;
   // what the step hands over with the hold: its release data and piece
-  // seats of a "stands" still silent: the order's clock comes back to it
-  const given = { ...home.data, ...(home.piece && { piece: home.piece }),
-    ...(talk.liftWaits && { clock: true }) };
+  const given = { ...home.data, ...(home.piece && { piece: home.piece }) };
   // exactly one row a talk, naming who owes the answer now, and why
   if (had && !more.length && had.seat === waitsFor(talk)
     && had.reason === reason && carries(had, given)
-    && (had.handUp ?? 0) >= raised(talk)
     && (!home.job || had.order === home.job)) return;
   if (home.dir) fs.mkdirSync(home.dir, { recursive: true });
   const to = { ...at, reason, keep: { ...added(had), ...given },

@@ -26,7 +26,6 @@ import { heldError, heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { due, woken } from './talk-due.mjs';
 import { handUps, managerOwes } from './talk-manager.mjs';
-import { silentDays } from './lift-words.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
 import { unasked, unlifted, unsettled } from './talk-state.mjs';
 import { haveOf, LATER, settle, talkProblems } from './talks.mjs';
@@ -173,14 +172,9 @@ function note(rows, o, matter, seat, why, handUp, more = {}) {
   return row;
 }
 
-/** How often the matter has since gone up: past a silent manager, and for
- * each day the seats of a "stands" stayed silent. The row clock tells the
- * Account Manager each time it rises. */
-export const raised = (t) => handUps(t) + silentDays(t);
-
 /** A held talk the sweep found: its row, unless it has one. */
 export const noteTalk = (t, o, matter) => note(rowsOf(o), o, matter,
-  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, raised(t),
+  waitsFor(t), `talk ${t.id} is held: ${talkProblems([t])[0]}`, handUps(t),
   { ...o.keep, talk: t.id, ...(o.reason && { reason: o.reason }) });
 
 /** A talk file nobody can read holds, and the alarm says which. */
@@ -210,7 +204,7 @@ export async function unfinished(o) {
       continue;
     }
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
-      `${o.matter} is held: ${why}`, raised(t),
+      `${o.matter} is held: ${why}`, handUps(t),
       // these words are the talk's: the door's own take their place
       { talk: t.id, owner: 'door' });
     first ??= row;
