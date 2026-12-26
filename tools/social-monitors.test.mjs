@@ -170,7 +170,7 @@ test('a photograph whose monitor shows our data says so', () => {
     brand: { name: 'N', colours: { ground: '#10151c', ink: '#f4f6f8',
       accent: '#f7c948' } }, copy: { headline: 'H' },
     photo: path.resolve(import.meta.dirname, '..',
-      'jobs/mubinflow-social-1/desktop/broker-people.png'),
+      'tools/fixtures/made-order/screens/stock-home.png'),
     frame: { ...frame(500), picture: { ...out.frames[0].picture,
       box: { x: 0, y: 0, w: 10, h: 10 } } } });
   assert.match(html, /class="label"[^>]*>Example data</);
