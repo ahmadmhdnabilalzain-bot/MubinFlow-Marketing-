@@ -9,7 +9,7 @@ import { queuedMessages } from "@payroll/marketing-worker-service";
 import { filesIn } from "../src";
 import { pgRecords } from "../src/kv";
 import { openWebsiteOrder } from "../src/website-open";
-import { CLIENT } from "./kit";
+import { CLIENT, hand } from "./kit";
 import { listStandIn } from "./list-stand";
 import { world } from "./order-world";
 import "../../../tools/lib/gate-testkit.mjs";
@@ -36,9 +36,17 @@ async function secondOrder(w: Awaited<ReturnType<typeof world>>) {
 it.each([["with its order id", true], ["with no order id", false]] as const)(
   "a second website order is held, the first one's file %s",
   async (_n, named) => {
+    const clock = hand();
     const w = await world("website", (dir, tools) => ({ env: {
       MARKETING_ORDERS_DIR: dir }, order: { files: filesIn(dir), tools,
-      flow: { main: async () => undefined }, makers: {} } }));
+      flow: { main: async () => undefined }, makers: {} } }),
+    { now: clock });
+    const sent: string[] = [];
+    const put = w.h.ports.notify.put.bind(w.h.ports.notify);
+    w.h.ports.notify.put = async (client, n) => {
+      sent.push((n as { refersTo: string[] }).refersTo.join(" "));
+      return put(client, n);
+    };
     const file = path.join(w.dir, CLIENT, "order.json");
     fs.mkdirSync(path.dirname(file), { recursive: true });
     const first = { client: CLIENT, job: "client", jobNumber: "J-1",
@@ -63,6 +71,20 @@ it.each([["with its order id", true], ["with no order id", false]] as const)(
     expect(mine[0]).toMatchObject({ owner: "account-manager" });
     expect(mine[0]!.figures).toMatch(/PAID/);
     expect(mine[0]!.figures).toContain(c.job);
+    expect(mine[0]!.figures).toContain(
+      "The client has heard nothing yet: tell them");
+    // nothing is said to them of this order in either language
+    const lines = (await queuedMessages(records, CLIENT)).filter((m) =>
+      m.key.includes(c.order.id));
+    expect(lines).toEqual([]);
+    // told again by the clock while nobody has acted
+    const told = () => sent.filter((k) =>
+      k.includes(c.order.id.toLowerCase())).length;
+    const before26 = told();
+    clock.add(26 * 3_600_000);
+    await w.round();
+    await w.round();
+    expect(told()).toBeGreaterThan(before26);
     const units = await w.h.db.query("select * from marketing_queue_unit "
       + "where payload::text like $1", [`%${c.order.id}%`]).catch(() => ({
       rows: [] }));

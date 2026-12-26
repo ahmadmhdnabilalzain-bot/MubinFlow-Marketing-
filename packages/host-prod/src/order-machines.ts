@@ -46,7 +46,8 @@ export interface OrderMachine {
   paid(p: Paid): Promise<Started>;
   /** Why a paid order cannot be started here, told to our team by the
    * call: then the client is told of no next step. */
-  held?(client: string, order: string): Promise<string | null>;
+  held?(client: string, order: string):
+  Promise<{ why: string; again: boolean } | null>;
 }
 
 /** The search order's doors: the ports the jobs table's search order
@@ -125,8 +126,8 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
     async held(client, order) {
       const dir = w.env?.MARKETING_ORDERS_DIR;
       if (!dir || !otherOrderStands(dir, client, order)) return null;
-      await tellOtherOrder(h, client, order);
-      return `website: ${OTHER_ORDER}`;
+      return { why: `website: ${OTHER_ORDER}`,
+        again: await tellOtherOrder(h, client, order) };
     },
     async paid(p) {
       // the paid order's file is opened from its signed intake first
@@ -213,7 +214,11 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         + "payment event is on record for this order: nothing is paid" };
       // an order that cannot start: nothing is applied or promised
       const held = await m.held?.(client, order);
-      if (held) return { ok: true, message: held };
+      // queued again by the clock while nobody has acted
+      if (held) {
+        return { ok: true, message: held.again ? `${held.why}; `
+          + await openLater(h, client, order, held.why) : held.why };
+      }
       // said at payment, whatever the work or the read-back does next
       await tellReceived(h, client, order);
       let first: string | undefined, again = false;
