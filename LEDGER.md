@@ -5792,7 +5792,8 @@ The owner's words are in
   `docs/owner-orders.md` the moment it comes. A point is confirmed only when
   the lead has seen it in the code, run its test, searched for anything
   against it and found it on main with green checks. The owner gets the
-  list, confirmed or not. No test the owner directs is run before all these points pass again. No limit ends a conversation.
+  list, confirmed or not. No test the owner directs is run before all these
+  points pass again. No limit ends a conversation.
 - **5dt** (2026-12-25) Owner: "Part of the cleanup would be also a
   confirmation that there isn't a single agent or anywhere in the code where
   those agents are linked to the old pool. So the old pool is gone totally.
