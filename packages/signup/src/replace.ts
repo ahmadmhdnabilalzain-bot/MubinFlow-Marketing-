@@ -23,7 +23,7 @@ export async function replaceOrder(d: { book: Book; pay: PayPort },
   old: Order, id: string): Promise<R<object, ReplaceCode>> {
   let held: Order | undefined;
   await d.book.amend(old.client, old.id, (now) => {
-    held = now.state === "paid"
+    held = now.state === "paid" || now.held !== undefined
       || (now.replacedBy !== undefined && now.replacedBy !== id)
       ? undefined : now;
     return held ? { replacedBy: id } : {};

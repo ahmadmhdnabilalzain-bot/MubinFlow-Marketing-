@@ -1,0 +1,53 @@
+// A payment page takes money only for what the order says now, and
+// money that arrives for anything else is kept on the order, starts no
+// work, and is released by itself when nothing is owed any more.
+import type { Order } from "./book";
+import type { PayEvent } from "./pay";
+
+/** What a page is made for; its sum is compared beside it. */
+export const pageKey = (o: Order) =>
+  [o.service ?? (o.orderedServices ?? []).join("+"), o.tier,
+    o.package ?? 0].join("|");
+
+/** The order has another service, tier or package than the page. */
+export const pageDiffers = (o: Order, session: string) => {
+  const made = o.pages?.[session];
+  return made !== undefined && made !== pageKey(o);
+};
+
+export type Owed = { code: string; message: string; missing?: string[] };
+
+const PAID = "We have your payment.";
+
+/** One plain sentence for the client: what stands between the payment
+ * and the work. */
+export function heldWhy(owed: Owed | undefined): string {
+  if (!owed) {
+    return `${PAID} Your order changed after the payment page opened, `
+      + "so our team is checking it before work starts.";
+  }
+  if (owed.missing?.length) {
+    return `${PAID} Work starts by itself once we have: `
+      + `${owed.missing.join("; ")}.`;
+  }
+  return `${PAID} Work starts by itself once what your order still `
+    + "needs is in.";
+}
+
+const note = (why: string) => why.length <= 300 ? why
+  : `${PAID} Work starts by itself once your order has what it still `
+    + "needs: see your order.";
+
+/** The order with this payment kept on it and no work open. */
+export function holding(o: Order, e: PayEvent, at: string,
+  owed: Owed | undefined): Order {
+  if (o.held) {
+    return o.held.session === e.session ? o : { ...o, differs: [
+      ...(o.differs ?? []), { session: e.session, dueFils: 0,
+        paidFils: e.amount }] };
+  }
+  const why = heldWhy(owed);
+  return { ...o, session: e.session, held: { session: e.session,
+    amountFils: e.amount, at, missing: owed !== undefined, why },
+  notices: [...o.notices, { kind: "held", at, text: note(why) }] };
+}

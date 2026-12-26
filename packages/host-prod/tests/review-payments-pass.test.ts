@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { paymentsStep } from "../src/runner-payments";
 import { signupOf } from "../src/signup";
+import { giveList } from "../../signup/tests/list-kit";
 import { CLIENT, FULL, freshDb, host } from "./kit";
 
 const ORDER = `${CLIENT}-study-order`;
@@ -25,6 +26,8 @@ async function world(sessions: object[]) {
     business: "Demo Bakery", email: "o@demo.example",
     mobile: "+971500000000", createdAt: h.time.iso() });
   const w = await signupOf(h);
+  // LEDGER 5dp: an order is paid for only with its list answered
+  await giveList(h.ports.store, CLIENT, ORDER, "website");
   await w.book.saveOrder({ id: ORDER, client: CLIENT, tier: "standard",
     service: "website", lines: [{ kind: "service", description: "Work",
       quantity: 1, unitFils: 5000, netFils: 5000 }], netFils: 5000,

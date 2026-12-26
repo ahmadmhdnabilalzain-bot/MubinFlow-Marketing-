@@ -5,6 +5,7 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { closeOpenPage } from "./pay-page";
 import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import { chatStandIn } from "./chat-standin";
@@ -108,8 +109,15 @@ async function releaseGate() {
   return m.hostRelease();
 }
 
+/** The chat acts that change what the order says. */
+const CHANGES = ["reply", "upload", "confirm", "reopen"];
+
 export async function runChat(a: ChatAct,
   step?: ChatPeople["step"], wanted?: () => boolean) {
+  if (CHANGES.includes(a.kind)) {
+    const open = await closeOpenPage(a.client, a.service ?? "website");
+    if (open) return open;
+  }
   const p = await people();
   // the app lacks no check the practice harness has (5ca)
   if (p.agent && !p.watch && !chatStandIn()) {

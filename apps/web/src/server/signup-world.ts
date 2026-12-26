@@ -141,7 +141,8 @@ async function open(k: HostKit) {
     progress: (client: string) => studyProgress(k.ports.store, client),
     /** The provider's call-back, verified and acted on once. */
     callback: (body: string, sig: string) => handleCallback({ book,
-      pay: chosen.port, supplier: SUPPLIER, now, onPaid }, body, sig),
+      pay: chosen.port, supplier: SUPPLIER, now, onPaid,
+      owed: flow.owed, onHeld: holds.onHeld }, body, sig),
     /** An invoice as a PDF: asked of the book, never from the URL. */
     async pdf(client: string, number: string) {
       const v = await book.invoice(client, number);

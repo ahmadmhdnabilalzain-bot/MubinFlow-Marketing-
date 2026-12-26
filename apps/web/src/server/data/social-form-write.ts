@@ -4,6 +4,7 @@
 // by file address as Node loads it, never bundled; this file holds the
 // seat checks and the order check. The form record holds no price: the
 // order's package names it (4vf).
+import { closeOpenPage } from "../pay-page";
 import { loadServer } from "../load";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
@@ -96,6 +97,9 @@ Promise<Result<Filed> & { field?: string; studyWaits?: true }> {
   const f = await form();
   const r = f.socialFormRecords(o.value.kit.prod);
   if (!r) return no("not-connected", "the form cannot be kept yet");
+  const open = o.value.paid ? undefined
+    : await closeOpenPage(o.value.client, SOCIAL_SERVICE);
+  if (open) return no(open.code, open.message);
   const w = await f.writeSocialForm(r, o.value.client, order, input);
   // the form is once-only: a queue that refused the study at the first
   // filing is asked again here (the unit's key keeps it to one)

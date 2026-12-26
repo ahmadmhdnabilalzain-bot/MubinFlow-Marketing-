@@ -3,6 +3,7 @@
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
 import type { Book, Order } from "./book";
+import { holding, pageDiffers, type Owed } from "./held";
 import { ensureInvoice, type Supplier } from "./invoice";
 import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
@@ -19,6 +20,11 @@ export type CallbackDeps = {
    * no `startedAt` (the first call threw), so it must keep one start
    * for one order. Never for a forged event or a failed payment. */
   onPaid?: (order: Order) => Promise<void>;
+  /** What the client still owes an order: asked as money arrives, and
+   * again before held money starts the work. */
+  owed?: (order: Order) => Promise<Owed | undefined>;
+  /** Money was taken and is held: the team hears, once. */
+  onHeld?: (order: Order) => Promise<void>;
 };
 
 /** `applied` is false when the event had been handled before. */
@@ -44,11 +50,41 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   const at = d.now().toISOString();
   // one page is one payment, however many events tell of it
   const again = e.kind === "paid" && taken(o, e.session);
+  // the same page held already: a repeat changes nothing
+  if (o.held?.session === e.session) {
+    await finishPaid(d, o.client, o.id);
+    return { ok: true, applied: false };
+  }
+  const hold = e.kind === "paid" && o.state !== "paid"
+    ? await holdFor(d, o, e.session) : undefined;
   const first = again ? false : await d.book.settle({ id: e.id,
     client: e.client, order: o.id, kind: e.kind, amountFils: e.amount,
-    at }, (now) => nextOf(now, e, at));
-  if (e.kind === "paid") await finishPaid(d, o.client, o.id);
+    at }, (now) => hold && now.state !== "paid"
+      ? holding(now, e, at, hold.owed) : nextOf(now, e, at));
+  if (hold && first && !o.held) await tellHeld(d, o);
+  else if (e.kind === "paid") await finishPaid(d, o.client, o.id);
   return { ok: true, applied: first };
+}
+
+/** Why this payment may not start the work, if it may not. */
+async function holdFor(d: CallbackDeps, o: Order, session: string):
+Promise<{ owed: Owed | undefined } | undefined> {
+  if (o.held) return { owed: undefined };
+  const owed = await d.owed?.(o);
+  return owed || pageDiffers(o, session) ? { owed } : undefined;
+}
+
+async function tellHeld(d: CallbackDeps, o: Order) {
+  await d.onHeld?.((await d.book.order(o.client, o.id)) ?? o);
+}
+
+/** Money held for missing answers opens the order once they are in. */
+async function release(d: CallbackDeps, o: Order, at: string) {
+  const h = o.held;
+  if (!h?.missing || h.amountFils !== o.grossFils - o.creditFils
+    || pageDiffers(o, h.session) || await d.owed?.(o)) return;
+  await d.book.amend(o.client, o.id, (now) => now.held ? paid(
+    { ...now, held: undefined }, at) : {});
 }
 
 /** The order of an event: by its page, else (a page made before the
@@ -76,6 +112,21 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   if (e.kind !== "paid" || taken(o, e.session)) {
     return { ok: true, applied: false };
   }
+  // the page was closed for an answer that is still owed: keep the money
+  const due = o.grossFils - o.creditFils;
+  if (o.state !== "paid" && !o.held && e.amount === due
+    && !pageDiffers(o, e.session)) {
+    const owed = await d.owed?.(o);
+    if (owed) {
+      const at = d.now().toISOString();
+      const first = await d.book.settle({ id: e.id, client: e.client,
+        order: o.id, kind: "paid", amountFils: e.amount, at },
+      (now) => holding(now, e, at, owed));
+      if (first) await tellHeld(d, o);
+      return { ok: true, applied: first };
+    }
+  }
+  if (o.held?.session === e.session) return { ok: true, applied: false };
   await d.book.amend(o.client, o.id, (now) => taken(now, e.session) ? {}
     : { differs: [...(now.differs ?? []), { session: e.session,
       dueFils: now.grossFils - now.creditFils, paidFils: e.amount }] });
@@ -88,7 +139,9 @@ const taken = (o: Order, session: string) =>
   || (o.differs ?? []).some((x) => x.session === session);
 
 function nextOf(o: Order, e: PayEvent, at: string): Order {
-  if (e.kind !== "paid") return o.state === "paid" ? o : failed(o, at);
+  if (e.kind !== "paid") {
+    return o.state === "paid" || o.held ? o : failed(o, at);
+  }
   if (o.state !== "paid") return paid(atPageSum(o, e), at, e.invoice);
   // paid already, and this is another page: a second payment
   return o.session === e.session ? o : { ...o, differs: [
@@ -115,6 +168,8 @@ function atPageSum(o: Order, e: PayEvent): Order {
 export async function finishPaid(d: CallbackDeps, client: string,
   id: string): Promise<void> {
   const at = d.now().toISOString();
+  const had = await d.book.order(client, id);
+  if (had?.held) await release(d, had, at);
   const now = await d.book.order(client, id);
   if (now?.state !== "paid") return;
   // at 0 nothing was charged (a practice order, 5ca): no invoice

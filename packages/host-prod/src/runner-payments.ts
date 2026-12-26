@@ -47,6 +47,11 @@ async function overOrders(h: ProdHost, w: SignupWorld, client: string) {
     if (o.state === "paid" && o.service !== undefined && !o.startedAt) {
       await w.finishPaid(client, o.id);
     }
+    if (o.held) {
+      await w.finishPaid(client, o.id);
+      const still = await w.book.order(client, o.id);
+      if (still?.held) await w.onHeld(still);
+    }
     for (const d of o.differs ?? []) {
       await tell(h, client, o.id, d.session, lineOf(o, d));
     }
