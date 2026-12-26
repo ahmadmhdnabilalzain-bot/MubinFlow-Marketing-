@@ -101,9 +101,12 @@ describe("answering the talk-held alarm", () => {
     if (!got.ok) throw new Error(got.message);
     await s.replace(CLIENT, "alarm",
       { ...got.record, closedAt: NOW() }, got.version);
+    expect((await answer(s, first)).ok).toBe(false);
     const x = seats();
     await run(s, x.of, 3);
     expect(x.asked).toEqual([]);
-    expect((await answer(s, first)).ok).toBe(false);
+    // still silent: the same row stands open again for words
+    expect((await alarms(s)).map((a) => [a.subject, a.closedAt]))
+      .toEqual([[first, undefined]]);
   });
 });
