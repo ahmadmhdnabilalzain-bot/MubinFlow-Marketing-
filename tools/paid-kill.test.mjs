@@ -1,0 +1,120 @@
+// A run killed at any file write of a paid road never pays twice for a
+// job it knows, never leaves its piece stuck, and files or holds it. Real
+// processes are killed; the number of writes is the clean run's own.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { PIECE, seed } from './lib/paid-kill-roads.mjs';
+import { madeBytes, submits } from './lib/paid-kill-fal.mjs';
+
+const RUN = new URL('./lib/paid-kill-run.mjs', import.meta.url).pathname;
+const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
+const LOST = /tried twice, nothing came back/;
+
+const run = (road, root, at = 0, env = {}) => new Promise((done, fail) => {
+  const p = spawn(process.execPath, ['--import', 'tsx', RUN, road, root,
+    String(at)], { env: { ...process.env, ...env },
+    stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = '';
+  p.stdout.on('data', (d) => (out += d));
+  p.stderr.on('data', (d) => (out += d));
+  p.on('error', fail);
+  p.on('close', (_code, signal) => {
+    const line = out.split('\n').find((l) => l.startsWith('@@'));
+    if (signal === 'SIGKILL') return done({ killed: true });
+    if (!line) return fail(new Error(`no answer:\n${out.slice(-2000)}`));
+    done(JSON.parse(line.slice(2)));
+  });
+});
+
+const fresh = () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'paid-kill-'));
+  seed(path.join(root, 'work'));
+  return root;
+};
+const files = (dir) => fs.readdirSync(dir, { recursive: true,
+  withFileTypes: true }).filter((e) => e.isFile())
+  .map((e) => path.join(e.parentPath, e.name));
+const log = (root) => path.join(root, 'fal.log');
+
+/** Whether what was bought can still be had without buying: the job's id
+ * or the made bytes are on disk. */
+const known = (root) => files(path.join(root, 'work')).some((f) => {
+  const text = fs.readFileSync(f, 'latin1');
+  return /"job":\s*\{/.test(text) || text.includes('made-1');
+});
+
+const rows = (root) => files(path.join(root, 'work'))
+  .filter((f) => /(held|order)\.json$/.test(f))
+  .flatMap((f) => {
+    const x = JSON.parse(fs.readFileSync(f, 'utf8'));
+    return Array.isArray(x) ? x : x.approvals ?? [];
+  }).filter((r) => r.kind === 'held');
+
+/** What is wrong after a kill at write `at` and clean reruns, or ''. */
+async function fault(road, at) {
+  const root = fresh();
+  try {
+    if (!(await run(road, root, at)).killed) return `${at}: not killed`;
+    const had = { sent: submits(log(root)), known: known(root) };
+    let last = await run(road, root);
+    if (!last.ok) last = await run(road, root);
+    const sent = submits(log(root));
+    const where = `${at}: sent ${had.sent} at death, ${sent} in all`;
+    if (!last.ok) return `${where}; stuck: ${last.why}`;
+    if (sent > 2 || (sent === 2 && had.known)) return `${where}; twice`;
+    const piece = fs.readFileSync(path.join(root, 'work', PIECE[road]));
+    if (!piece.equals(madeBytes(sent))) return `${where}; wrong piece`;
+    return '';
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
+async function each(n, fn) {
+  const out = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => {
+    while (next < n) {
+      const i = (next += 1);
+      out[i - 1] = await fn(i);
+    }
+  }));
+  return out;
+}
+
+for (const road of Object.keys(PIECE)) {
+  test(`${road}: a kill at every write, then clean reruns`, async () => {
+    const root = fresh();
+    const clean = await run(road, root);
+    assert.equal(clean.ok, true, clean.why);
+    assert.equal(submits(log(root)), 1);
+    assert.ok(clean.writes > 5);
+    fs.rmSync(root, { recursive: true, force: true });
+    const bad = (await each(clean.writes, (at) => fault(road, at)))
+      .filter(Boolean);
+    assert.deepEqual(bad, [], `${clean.writes} writes`);
+  });
+
+  test(`${road}: two tries with nothing back are held, one row`,
+    async () => {
+      const root = fresh();
+      for (let i = 0; i < 2; i += 1) {
+        assert.ok((await run(road, root, 0, { DIE_ON_SUBMIT: '1' })).killed);
+      }
+      for (let i = 0; i < 2; i += 1) {
+        const out = await run(road, root);
+        assert.equal(out.ok, false);
+        assert.match(out.why, LOST);
+      }
+      assert.equal(submits(log(root)), 2);
+      const held = rows(root);
+      assert.equal(held.length, 1, JSON.stringify(held));
+      assert.match(held[0].why, LOST);
+      assert.equal(held[0].to, 'account-manager');
+      fs.rmSync(root, { recursive: true, force: true });
+    });
+}
