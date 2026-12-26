@@ -70,6 +70,20 @@ const unpricedOf = (prod: ProdHost | undefined) =>
         kind: "price-not-set", at: prod.time.iso(), reasons: [why] });
   };
 
+/** Money is in and something is still owed: the Account Manager is
+ * told once, and no work starts. */
+const owedOf = (prod: ProdHost | undefined) =>
+  async (o: { client: string; id: string }, why: string) => {
+    if (!prod) {
+      console.error("paid, still owed, no host to tell", o.client, o.id, why);
+      return;
+    }
+    await fileMatter({ records: pgRecords(prod.db, prod.time.iso) } as never,
+      `${o.client}/paid-owed/${o.id}`, { client: o.client, order: o.id,
+        seat: "account-manager", kind: "paid-still-owed",
+        at: prod.time.iso(), reasons: [why] });
+  };
+
 /** The hooks. The ads form lives in the production host's database, so
  * without a host there is no ads form to ask for. */
 export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
@@ -78,6 +92,7 @@ export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
   return {
     practice: practiceOf(store),
     unpriced: unpricedOf(prod),
+    owed: owedOf(prod),
     readyToPay: async (client: string, o: Order) =>
       await ads?.readyToPay(client, o)
       ?? await socialDialectWait(store, forms, client, o)

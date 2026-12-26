@@ -46,6 +46,9 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 
 /** Who holds a chat: the agent, the reviewer, the file reader. */
 export type ChatPeople = { agent: MarketingIntakeAgent;
+  /** Closes the open payment pages of a service before its confirmed
+   * list is reopened; false when the provider could not. */
+  closePages?: (client: string, service: string) => Promise<boolean>;
   reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
   /** Rules a brief talk that goes up. */
   ruler?: NonNullable<MarketingIntakeChatDeps["ruler"]>;
@@ -89,6 +92,12 @@ export async function chatAct(ports: ChatPorts, who: ChatPeople,
   if ("text" in a && tooLong(a.text, "chat")) {
     return { ok: false, code: "too-long",
       message: "shorten the words and send them again" };
+  }
+  // the page closes first: one that cannot leaves the answers as they are
+  if (a.kind === "reopen"
+    && await who.closePages?.(a.client, a.service ?? "website") === false) {
+    return { ok: false, code: "payment-page-open", message: "Your payment "
+      + "page could not be closed. Finish paying there, or try again." };
   }
   const r = await run(marketingIntakeChat({ ports, ...who }), a);
   if (!r.ok) return { ok: false, code: r.code, message: r.message };

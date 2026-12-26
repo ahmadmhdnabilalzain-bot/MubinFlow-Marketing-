@@ -67,6 +67,10 @@ const SignupOrderBase = z.strictObject({
   creditedTo: text(1, 100).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   session: text(1, 200).optional(),
+  /** What the open payment page was made for: service, tier, package. */
+  pageFor: text(1, 300).optional(),
+  /** Paid, and no work starts: something is still owed (5dp). */
+  held: Timestamp.optional(),
   paidAt: Timestamp.optional(),
   /** When the work the payment starts was handed to the host: empty on
    * a paid service order means it is still to be handed over. */
@@ -88,7 +92,7 @@ const SignupOrderBase = z.strictObject({
     id: boundedText(1, 100, "id"), url: boundedText(1, MARKETING_URL_CHARS,
       "url").optional() }).optional(),
   notices: z.array(z.strictObject({
-    kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
+    kind: z.enum(["paid", "payment-failed"]), text: text(1, 4000),
     at: Timestamp })),
   createdAt: Timestamp,
 });

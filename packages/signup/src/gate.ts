@@ -11,7 +11,8 @@ import { refuse, type R } from "./result";
 /** The tier name of the study fee's order. */
 export const STUDY = "study";
 
-export type GateCode = "no-order" | "unpaid" | "payment-failed";
+export type GateCode = "no-order" | "unpaid" | "payment-failed"
+  | "on-hold";
 
 /** May spending work for this client and period (its key) start? */
 export async function maySpend(book: Book, client: string,
@@ -20,6 +21,10 @@ export async function maySpend(book: Book, client: string,
     x.tier !== STUDY && marketingOrderPlanKey(x) === period);
   const p = mine.find((x) => x.state === "paid") ?? mine[0];
   if (!p) return refuse("no-order", "No order for this period.");
+  if (p.state === "paid" && p.held) {
+    return refuse("on-hold", "The payment is in; work waits for what "
+      + "the client still owes.");
+  }
   if (p.state === "paid") {
     return { ok: true, by: "payment" };
   }

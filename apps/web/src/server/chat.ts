@@ -7,6 +7,7 @@ import type {
 } from "@payroll/marketing/marketing";
 import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
+import { signupWorld } from "./signup";
 import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
   from "./data/social-form-write";
@@ -141,6 +142,8 @@ export async function runChat(a: ChatAct,
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
+      closePages: async (c, s) => (await (await signupWorld()).flow
+        .closePages(c, s)).ok,
       records: await records(), ...(step ? { step } : {}) }, a);
     });
 }

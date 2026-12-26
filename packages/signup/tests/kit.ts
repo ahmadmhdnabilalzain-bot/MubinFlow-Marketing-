@@ -124,7 +124,8 @@ export async function payByEvent(w: ReturnType<typeof world>,
     session: p.session!, client, period: p.id,
     amount: p.grossFils - p.creditFils, currency: "AED" });
   const done = await handleCallback({ book: w.book, pay: w.pay.port,
-    supplier: w.supplier, now: w.now }, c.body, c.signature);
+    supplier: w.supplier, now: w.now,
+    listMissing: async () => [] }, c.body, c.signature);
   if (!done.ok) throw new Error(done.code);
 }
 

@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { paymentsStep } from "../src/runner-payments";
 import { signupOf } from "../src/signup";
+import { giveList } from "../../signup/tests/list-kit";
 import { CLIENT, FULL, freshDb, host } from "./kit";
 
 const ORDER = `${CLIENT}-study-order`;
@@ -31,6 +32,8 @@ async function world(sessions: object[]) {
     grossFils: 5000, creditFils: 0, state: "awaiting-payment",
     session: "cs_1", notices: [], createdAt: h.time.iso(),
     period: { start: "2026-12-08", end: "2026-12-08", days: 1 } });
+  // the client owes nothing, so the money starts the work (5dp)
+  await giveList(h.ports.store, CLIENT, ORDER, "website");
   const queued = async () => (await h.db.query("select unique_key from "
     + "queue_units where kind = 'website-order-start'")).rows;
   const toTeam = async () => (await h.db.query("select key from host_kv "

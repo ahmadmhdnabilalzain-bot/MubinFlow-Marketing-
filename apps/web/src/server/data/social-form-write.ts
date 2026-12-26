@@ -77,11 +77,13 @@ export async function ordersOf(seat: Seat): Promise<string[]> {
     .map((o) => o.id) : [];
 }
 
-/** Keeps the package on the order; a failure never undoes the form, and
- * a later submit stamps it again (the stamp is the same each time). */
+/** Keeps the package on the order. Refused when the page made at another
+ * package's price cannot be closed. Any other failure never undoes the
+ * form: a later submit stamps it again. */
 async function stamp(client: string, order: string, pkg: 1 | 2) {
-  try { await (await signupWorld()).stampPackage(client, order, pkg); }
-  catch { /* the form stays filed */ }
+  try {
+    return await (await signupWorld()).stampPackage(client, order, pkg);
+  } catch { return undefined; /* the form stays filed */ }
 }
 
 /** Files the form of one of the seat's own orders, once. Refusals
@@ -96,6 +98,12 @@ Promise<Result<Filed> & { field?: string; studyWaits?: true }> {
   const f = await form();
   const r = f.socialFormRecords(o.value.kit.prod);
   if (!r) return no("not-connected", "the form cannot be kept yet");
+  // the page closes first: one that cannot leaves the package as it was
+  if ((input.package === 1 || input.package === 2)
+    && !await f.readSocialForm(r, o.value.client, order)) {
+    const shut = await stamp(o.value.client, order, input.package);
+    if (shut && !shut.ok) return no(shut.code, shut.message);
+  }
   const w = await f.writeSocialForm(r, o.value.client, order, input);
   // the form is once-only: a queue that refused the study at the first
   // filing is asked again here (the unit's key keeps it to one)

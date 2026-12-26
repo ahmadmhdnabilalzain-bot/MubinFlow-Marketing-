@@ -3,7 +3,9 @@
 // spending work and tells the client. The same event twice does
 // nothing the second time; a forged one does nothing at all.
 import type { Book, Order } from "./book";
+import { heldBack, OPENED, type HoldDeps } from "./held";
 import { ensureInvoice, type Supplier } from "./invoice";
+import type { ListMissing } from "./list-door";
 import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
 
@@ -19,7 +21,14 @@ export type CallbackDeps = {
    * no `startedAt` (the first call threw), so it must keep one start
    * for one order. Never for a forged event or a failed payment. */
   onPaid?: (order: Order) => Promise<void>;
+  /** LEDGER 5dp: asked again when the money lands. */
+  listMissing: ListMissing;
+  owed?: HoldDeps["owed"];
 };
+/** What the hand-over needs: the flow's own covered road has asked the
+ * list already and may lack it. */
+export type FinishDeps = Omit<CallbackDeps, "listMissing" | "pay">
+  & { listMissing?: ListMissing | undefined };
 
 /** `applied` is false when the event had been handled before. */
 export async function handleCallback(d: CallbackDeps, body: string,
@@ -112,7 +121,7 @@ function atPageSum(o: Order, e: PayEvent): Order {
 
 /** What follows a payment, safe to run again: the invoice, then the
  * hand-over of the work, marked once it has gone. */
-export async function finishPaid(d: CallbackDeps, client: string,
+export async function finishPaid(d: FinishDeps, client: string,
   id: string): Promise<void> {
   const at = d.now().toISOString();
   const now = await d.book.order(client, id);
@@ -123,7 +132,7 @@ export async function finishPaid(d: CallbackDeps, client: string,
       supplier: d.supplier, order: now, at });
     if (inv) await d.book.amend(client, id, { invoice: inv.number });
   }
-  if (!d.onPaid || now.startedAt) return;
+  if (now.startedAt || await heldBack(d, now) || !d.onPaid) return;
   await d.onPaid(now);
   await d.book.amend(client, id, { startedAt: at });
 }
@@ -132,7 +141,7 @@ const paid = (o: Order, at: string, invoice?: PayEvent["invoice"]):
   Order => ({ ...o, state: "paid", paidAt: at,
   ...(invoice ? { providerInvoice: invoice } : {}),
   notices: [...o.notices, { kind: "paid", at,
-    text: "Payment received. Your work has opened." }] });
+    text: OPENED }] });
 
 const failed = (o: Order, at: string): Order =>
   ({ ...o, state: "payment-failed", notices: [...o.notices,

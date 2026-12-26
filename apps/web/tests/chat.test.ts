@@ -88,6 +88,29 @@ describe("the chat page's hand-over gate", () => {
         .toBe(true);
       expect((await chatView(ports, C))?.status).toBe("handed-over");
     });
+  it("does not reopen while an open payment page cannot be closed",
+    async () => {
+      const ports = world();
+      const asked: string[] = [];
+      const who = { reviewer: says(true), agent: agentOf(
+        { say: "Tell me about it." }, { say: `Send this? ${READ}`,
+          ready: true, floor: FLOOR, brief: BRIEF, brandSource: BRAND,
+          ...GUARD }),
+      closePages: async (c: string, s: string) => {
+        asked.push(`${c} ${s}`);
+        return false;
+      } };
+      await act(ports, who, { kind: "start", client: C, order: "o-1" });
+      await act(ports, who, { kind: "reply", client: C,
+        text: "all, I like example.com" });
+      await act(ports, who, { kind: "confirm", client: C,
+        text: "Confirmed" });
+      expect(await act(ports, who, { kind: "reopen", client: C,
+        text: "change the date" })).toMatchObject({ ok: false,
+        code: "payment-page-open" });
+      expect((await chatView(ports, C))?.status).toBe("confirmed");
+      expect(asked).toEqual([`${C} website`]);
+    });
   it("reopens a handed-over chat; it needs the word again", async () => {
     const ports = world();
     const send = { say: `Send this? ${READ}`, ready: true, floor: FLOOR,
