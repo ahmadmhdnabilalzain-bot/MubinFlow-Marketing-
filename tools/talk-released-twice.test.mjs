@@ -8,6 +8,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { ruled } from './lib/had-testkit.mjs';
 import { atHome } from './lib/talk-home.mjs';
+import { allJobs } from './lib/talk-row.mjs';
 import { held, reopen } from './lib/talk-ruling.mjs';
 import { settle } from './lib/talks.mjs';
 
@@ -30,3 +31,11 @@ test('a side that asks twice after a release is held, not a crash',
     await settle(talks, spec(talks));
     assert.ok(held(talks[0]), 'held again after the release');
   });
+
+// a live run with no jobs folder named still has one list to tell on
+test('the list of all jobs is the repository\'s own by default', () => {
+  const repo = path.resolve(import.meta.dirname, '..');
+  assert.equal(allJobs({}), path.join(repo, 'jobs'));
+  assert.equal(allJobs({ MF_JOBS_ROOT: '/x' }), '/x');
+  assert.equal(allJobs({ NODE_TEST_CONTEXT: 'child' }), false);
+});

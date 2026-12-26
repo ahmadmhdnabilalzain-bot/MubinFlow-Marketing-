@@ -3,6 +3,7 @@
 // talk filed in no job tells nobody, which is refused aloud.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { withFile } from './file-lock.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
@@ -16,6 +17,8 @@ import { talkProblems } from './talks.mjs';
 import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
 const INSIDE = new Set(['docs', 'talks', 'arabic-talk', 'people']);
+/** The repository's root, whatever folder a command starts in. */
+const REPO = fileURLToPath(new URL('../..', import.meta.url));
 
 /** The job of a talk's home: { dir, order }. The folder holding the order,
  * else the job folder itself, whose rows go to held.json. */
@@ -88,8 +91,8 @@ const carries = (row, given) => Object.entries(given)
 
 /** Where a talk with no home is told on a live run: the list of the folder
  * of all jobs. A throw there would follow paid asks; in a test it throws. */
-const allJobs = () => !process.env.NODE_TEST_CONTEXT
-  && process.env.MF_JOBS_ROOT;
+export const allJobs = (env = process.env) => !env.NODE_TEST_CONTEXT
+  && (env.MF_JOBS_ROOT || path.join(REPO, 'jobs'));
 
 function homeless(talk) {
   const root = allJobs();
