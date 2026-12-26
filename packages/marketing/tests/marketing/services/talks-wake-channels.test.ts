@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   marketingTalkAnswer, marketingTalkOpen, marketingTalkRuler,
-  marketingTalkWaits, type MarketingTalk,
+  marketingTalkUnheard, marketingTalkWakeAt, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import * as wake from "../../../src/marketing/services/talks-wake";
 import { CLIENT, m2aRig } from "./m2a-kit";
@@ -18,23 +18,27 @@ const APP = (JSON.parse(readFileSync(FILE, "utf8")).channels as
   .filter((c) => c.road === "app").map((c) => c.id);
 const SIDES = ["answerer", "opener", "manager"] as const;
 
-const rule: wake.MarketingTalkWakeRule = {
-  wakeAt: () => LATER,
-  wake: (talk) => ({ talk, who: marketingTalkWaits(talk)[0] }),
-};
-
+/** `side` said nothing until its askings were used up. */
 function silent(channel: MarketingTalk["channel"],
   side: typeof SIDES[number]): MarketingTalk {
-  const t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
+  let t = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
     channel, opener: "copywriter", to: "creative-director",
     askerTask: "a1", consultTask: "c1", question: "Which offer?" }, AT);
-  if (side === "answerer") return t;
   if (side === "manager") {
-    return { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
+    t = { ...t, ruler: marketingTalkRuler(t.asker, t.to) };
   }
-  const m = marketingTalkAnswer(t, t.to, "The first.", AT);
-  if (!m.ok) throw new Error(m.why);
-  return m.talk;
+  if (side === "opener") {
+    const m = marketingTalkAnswer(t, t.to, "The first.", AT);
+    if (!m.ok) throw new Error(m.why);
+    t = m.talk;
+  }
+  const who = side === "manager" ? t.ruler!
+    : side === "opener" ? t.asker : t.to;
+  for (let n = 0; n < 9 && !marketingTalkWakeAt(t); n += 1) {
+    t = marketingTalkUnheard(t, who, AT);
+  }
+  if (!marketingTalkWakeAt(t)) throw new Error("not held by silence");
+  return t;
 }
 
 /** The host's askers for `r`: not written yet. */
@@ -56,7 +60,7 @@ describe("each app channel, one side silent", () => {
         const before = [await count("agent-run"),
           await count("document")];
         const got = await wake.marketingTalksWake(store, CLIENT, LATER,
-          rule, askersOf(r));
+          askersOf(r));
         expect(got.unasked).toEqual([]);
         expect(got.failed).toEqual([]);
         expect(await count("agent-run")).toBe(before[0]! + 1);
