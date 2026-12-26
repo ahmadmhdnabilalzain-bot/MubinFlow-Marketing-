@@ -61,7 +61,6 @@ const SAID = (l: Lang) => [
   { field: "licence", value: "Trade licence 1234567, Dubai" },
   // what both languages' files print, in the client's own words
   { field: "services", value: "Custom cakes, Cupcakes" },
-  { field: "legalName", value: LEGAL },
   ...Object.entries(OWN_ARABIC).map(([field, value]) =>
     ({ field, value }))];
 /** The whole list, the walk's own words over the stand-in's. */
@@ -81,7 +80,7 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: SECTOR }, { say: "Where will the logo be used?" },
   { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
-    floor: allOf("logo-identity", FLOOR(l)), brief: [{ heading: "The business",
+    floor: FLOOR(l), brief: [{ heading: "The business",
       text: "A home bakery in Dubai." }], deliverables: LIST,
     benchmarks: [], assets: { copy: false, photos: false, logo: false },
     sector: SECTOR, ready: true }];
@@ -98,9 +97,7 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   const said = [[SAY[l][0]!, ...Object.values(OWN_ARABIC)].join("\n"),
     SAY[l][1]!, [...FLOOR(l).map((f) => f.value), SAY[l][2]!].join(". ")];
   for (const x of said) {
-    // with their story, long enough to be one (5dv): a story line is
-    // counted in the message it is answered from
-    expect((await chat.reply(ref, `${x}\n${STORY}`)).ok).toBe(true);
+    expect((await chat.reply(ref, x)).ok).toBe(true);
   }
   const yes = await chat.confirm(ref, SAY[l][3]!);
   expect(yes.ok, JSON.stringify(yes)).toBe(true);

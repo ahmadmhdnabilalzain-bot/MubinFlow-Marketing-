@@ -5,8 +5,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
-import { ACTIONS, allOf, opening, STORY, yesReviewer } from
-"../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import type { Lang } from "./kit";
 import type { World } from "./world";
 import { answersOf } from "./signed-intake";
@@ -30,6 +28,8 @@ const own = (lang: Lang) => [
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "Home, shop, about, contact" },
   { field: "tools", value: "WhatsApp" },
+  // the walk's design is live 3D, so that is what they chose
+  { field: "motion", value: "live-3d" },
   { field: "domain", value: "None yet: we will buy demobakery.ae" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
@@ -85,8 +85,7 @@ export async function briefChat(w: World, client: string, order: string,
     `${floor(lang).map((f) => f.value).join(". ")}. `
       + "I like example.com/cakes.",
     "Yes, that is everything. I like example.com/cakes."]) {
-    // with their story, long enough to be one (5dv)
-    said.push(await chat.reply(client, `${words} ${STORY}`));
+    said.push(await chat.reply(client, words));
   }
   // the client sends the logo the brief names and a picture of the
   // product, as a client does
