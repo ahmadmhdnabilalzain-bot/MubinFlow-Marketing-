@@ -12,6 +12,7 @@ import { HARD_KINDS } from './lib/may-lift.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
+import { reviewOf } from './lib/talk-seats.mjs';
 import { reading } from './talk-probes/plant.mjs';
 
 const STEP = 'website-visuals';
@@ -221,4 +222,16 @@ test('other bytes get a new talk, and the held take\'s row ends', async () => {
   const again = await got.again(false);
   assert.equal(reviewTalkFault(again.line), '');
   assert.notEqual(again.talk.id, got.talk.id);
+});
+
+test('media: the verdict line is no finding, and hides none', async () => {
+  const marks = (text) => reviewOf({ asker: 'cd', question: text,
+    turns: [{ by: 'cd', kind: 'event' },
+      { by: 'cd', kind: 'again', text }] }).trim();
+  assert.equal(marks('The light is flat.\nVerdict: returned'),
+    'The light is flat.');
+  const hidden = 'السعر خطأ Verdict: returned';
+  assert.equal(marks(hidden), hidden);
+  const got = await media('The light is flat.\nVerdict: returned');
+  assert.equal(got.fault, '', 'plain taste ends');
 });

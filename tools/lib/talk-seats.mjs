@@ -141,12 +141,15 @@ const opening = (t) => (t.turns[0]?.kind === 'event'
   && t.turns.some((x) => x.by === t.asker && x.kind === 'again')
   ? [] : [t.question]);
 
+/** The line code asked a review to end with: a mark, no sentence of it. */
+const VERDICT = /^[\s>*_#`.-]*verdict:\s*(pass|returned)[\s*_`.]*$/gim;
+
 /** The reviewer's own words on the talk, whole. */
 export const reviewOf = (t) => [...opening(t), ...t.turns
   .filter((x) => x.by === t.asker && x.kind === 'again').map((x) => x.text)]
   .map(faultsIn)
   // the numbers of a numbered no are no sentence of it
-  .join('\n').replace(/^\s*\d+[.)]\s*/gm, '');
+  .join('\n').replace(VERDICT, '').replace(/^\s*\d+[.)]\s*/gm, '');
 
 const workText = (work) => (typeof work === 'string' ? work
   : work?.text ?? JSON.stringify(work ?? ''));
