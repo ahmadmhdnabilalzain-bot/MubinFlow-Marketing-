@@ -14,7 +14,7 @@ import {
 import type { ProdHost } from "./build";
 import { adsDoorsOf } from "./ads-doors";
 import { clientAssets } from "./ads-assets";
-import { adsFormStore } from "./ads-form";
+import { adsAnswerLost, adsFormStore } from "./ads-form";
 
 export const ADS_SERVICE = "paid-social";
 
@@ -39,6 +39,31 @@ export const adsBuildable = async (h: ProdHost):
 Promise<ReadonlySet<string>> =>
   new Set(Object.keys((await adsDoorsOf(h)).ports.writers));
 
+/** Why a saved form would not be let to pay, or undefined: a form
+ * saved before a rule is not paid for either. */
+export async function adsPayFault(h: ProdHost, client: string,
+  f: MarketingAdsForm): Promise<string | undefined> {
+  const on = f.platforms.map((p) => p.platform);
+  const own = await clientAssets(h).business(client);
+  return adsGoalRefusal(f.goal, on)
+    ?? adsNeedsRefusal(on, f.accounts)
+    ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
+    ?? adsOffRefusal(on, await adsBuildable(h))
+    ?? adsSiteRefusal(on, f.goal, own.site)
+    ?? adsNameRefusal(on, own.name)
+    ?? adsMediaRefusal(on, await clientAssets(h).files(client));
+}
+
+/** True where saving `now` over `was` must close an open payment page:
+ * an answer goes missing, or the change stops the form being payable. */
+export async function adsPageMustClose(h: ProdHost, client: string,
+  was: MarketingAdsForm, now: MarketingAdsForm): Promise<boolean> {
+  if (adsAnswerLost(was, now)) return true;
+  const fault = await adsPayFault(h, client, now);
+  return fault !== undefined
+    && fault !== await adsPayFault(h, client, was);
+}
+
 /** The sign-up flow's two hooks for the ads service. */
 export function adsFormGate(h: ProdHost) {
   const forms = adsFormStore(h.db, h.time.iso);
@@ -48,16 +73,7 @@ export function adsFormGate(h: ProdHost) {
       if (o.service !== ADS_SERVICE) return undefined;
       const f = await forms.read(o.id);
       if (f?.client !== client) return FILL_THE_FORM;
-      // a form saved before a rule is not paid for either
-      const on = f.platforms.map((p) => p.platform);
-      const own = await clientAssets(h).business(client);
-      return adsGoalRefusal(f.goal, on)
-        ?? adsNeedsRefusal(on, f.accounts)
-        ?? adsBudgetRefusal(f.adBudget.monthlyAed, on)
-        ?? adsOffRefusal(on, await adsBuildable(h))
-        ?? adsSiteRefusal(on, f.goal, own.site)
-        ?? adsNameRefusal(on, own.name)
-        ?? adsMediaRefusal(on, await clientAssets(h).files(client));
+      return adsPayFault(h, client, f);
     },
     opened: async (client: string, o: Opened): Promise<void> => {
       if (o.service !== ADS_SERVICE || await forms.read(o.id)) return;
