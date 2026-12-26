@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { answerAndReturn } from "./answer-kit";
 import { chromium, pickTierForOrder, signInAs, startApp, type Server }
   from "./kit";
+import { orderService, testPrices } from "./order-kit";
 
 // frozen test prices (5ca: the real table holds none yet)
 const PRICES = path.resolve(import.meta.dirname, "..", "..", "..", "..",
@@ -24,7 +25,8 @@ type Page = import("playwright").Page;
 
 const up = () => startApp(folder, 3130, { MARKETING_AUTH: "scripted",
   MARKETING_SIGNUP: "scripted",
-  MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_PRICES_FILE: PRICES });
+  MARKETING_SIGNUP_DEMO_TIERS: "1",
+  MARKETING_PRICES_FILE: testPrices(folder) });
 
 /** The client answers their order's list, then looks at it again. */
 async function answer(p: Page, client: string, email: string,
@@ -50,11 +52,8 @@ async function signUp(p: Page, email: string, business: string) {
   return p.url().split("/checkout/")[1]!;
 }
 
-async function pay(p: Page, client: string, email: string,
-  tier: string, result: "paid" | "failed") {
-  await pickTierForOrder(p, tier);
-  await p.waitForSelector("[data-testid=order]");
-  await answer(p, client, email);
+/** Pays the order on the checkout page, its list answered. */
+async function pay(p: Page, result: "paid" | "failed") {
   await p.click("form:has(input[name=order]) button");
   await p.waitForURL(/\/checkout\/hosted\//);
   await p.click(`button[value=${result}]`);
@@ -67,8 +66,7 @@ describe("sign-up, tier, payment, invoice", () => {
         height: 844 } });
       const p = await ctx.newPage();
       const client = await signUp(p, "owner@example.test", "Rimal Cafe");
-      await pickTierForOrder(p, "standard");
-      await p.waitForSelector("[data-testid=order]");
+      await orderService(p, app.url, client, "website");
       expect(await p.locator("[data-testid=vat]").count()).toBe(0);
       expect(await p.locator("[data-testid=order]").innerText())
         .not.toContain("VAT");
@@ -78,9 +76,7 @@ describe("sign-up, tier, payment, invoice", () => {
       expect(await p.locator("[data-testid=gate]").innerText())
         .toContain("on hold");
       await answer(p, client, "owner@example.test");
-      await p.click("form:has(input[name=order]) button");
-      await p.waitForURL(/\/checkout\/hosted\//);
-      await p.click("button[value=paid]");
+      await pay(p, "paid");
       await p.waitForURL(/\/invoices\//);
       expect(await p.locator("main").innerText())
         .toContain("INV-operator-own-");
@@ -97,7 +93,9 @@ describe("sign-up, tier, payment, invoice", () => {
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
     const client = await signUp(p, "other@example.test", "Dune Studio");
-    await pay(p, client, "other@example.test", "lean", "failed");
+    await orderService(p, app.url, client, "organic-social");
+    await answer(p, client, "other@example.test");
+    await pay(p, "failed");
     await p.waitForURL(/\/checkout\/[^/?]+$/);
     const body = await p.locator("main").innerText();
     expect(body).toContain("did not go through");
@@ -110,8 +108,7 @@ describe("sign-up, tier, payment, invoice", () => {
       const ctx = await browser.newContext();
       const p = await ctx.newPage();
       const client = await signUp(p, "third@example.test", "Sidr Bakery");
-      await pickTierForOrder(p, "standard");
-      await p.waitForSelector("[data-testid=order]");
+      await orderService(p, app.url, client, "website");
       await answer(p, client, "third@example.test", true);
       expect(await p.locator("form:has(input[name=order]) button")
         .count()).toBe(0);
@@ -129,8 +126,19 @@ describe("sign-up, tier, payment, invoice", () => {
       const b = await browser.newContext();
       const pb = await b.newPage();
       const cb = await signUp(pb, "b@example.test", "Beta Foods");
-      await pay(pb, cb, "b@example.test", "lean", "paid");
+      // two services together: both ordered, answered and paid
+      await orderService(pb, app.url, cb, "website");
+      await orderService(pb, app.url, cb, "logo-identity", "31");
+      await answer(pb, cb, "b@example.test");
+      await pay(pb, "paid");
       await pb.waitForURL(/\/invoices\//);
+      // the older one is paid from the client's own orders
+      await pb.goto(`${app.url}/client/orders`);
+      await pb.getByRole("link", { name: "Go to payment" }).click();
+      await pb.waitForSelector("[data-testid=pay-step]");
+      await pay(pb, "paid");
+      await pb.waitForURL(/\/invoices\//);
+      expect(await pb.locator("main li").count()).toBe(2);
       // signed up after the other has paid: the app restarts for that
       const a = await browser.newContext();
       const pa = await a.newPage();
