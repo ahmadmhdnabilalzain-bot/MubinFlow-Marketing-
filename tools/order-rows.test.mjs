@@ -1,0 +1,117 @@
+// An order saved from an old read: what others filed stays, what others
+// ended stays ended, and a talk both changed is held in one row.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
+import { talksOn } from './lib/order-talks.mjs';
+
+const held = (matter) => ({ kind: 'held', order: 'j', matter,
+  seat: 'copywriter', why: matter, at: '2026-12-26T00:00:00.000Z' });
+const onDisk = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+function order(value) {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'or-')),
+    'order.json');
+  fs.writeFileSync(file, `${JSON.stringify({ jobNumber: 'j', ...value })}\n`);
+  return file;
+}
+const matters = (file) => (onDisk(file).approvals ?? [])
+  .map((r) => r.matter ?? r.by).sort();
+const lib = JSON.stringify(new URL('./lib/hand-edit.mjs', import.meta.url)
+  .href);
+
+/** Files a row, ends a row and files an approval, on each file in turn,
+ * while the first process holds its old read of it. */
+const OTHER = `const { readOrderFile, writeOrderFile } = await import(${lib});
+const o = readOrderFile(process.argv[1]);
+o.approvals = [...o.approvals.filter((r) => r.matter !== 'ends'),
+  { kind: 'held', order: 'j', matter: 'new', seat: 'copywriter', why: 'new',
+    at: '2026-12-26T00:00:00.000Z' }, { by: 'client', version: 1 }];
+writeOrderFile(process.argv[1], o);`;
+const other = (file) => new Promise((done) => spawn(process.execPath,
+  ['--import', 'tsx', '--input-type=module', '-e', OTHER, file],
+  { stdio: 'inherit' }).on('exit', done));
+
+test('an old read saved late loses nothing and raises nothing, 50 of 50',
+  async () => {
+    let good = 0;
+    for (let n = 0; n < 50; n += 1) {
+      const file = order({ approvals: [held('ends'), held('stays')] });
+      const old = readOrderFile(file);
+      assert.equal(await other(file), 0);
+      old.note = 'late';
+      writeOrderFile(file, old);
+      writeOrderFile(file, old);
+      assert.deepEqual(matters(file), ['client', 'new', 'stays']);
+      assert.equal(onDisk(file).note, 'late');
+      good += 1;
+    }
+    assert.equal(good, 50);
+  });
+
+test('a row the writer ends goes; a spread copy remembers its read', () => {
+  const file = order({ approvals: [held('a'), held('b')] });
+  const mine = readOrderFile(file);
+  const theirs = readOrderFile(file);
+  theirs.approvals.push(held('c'));
+  writeOrderFile(file, theirs);
+  writeOrderFile(file, { ...mine,
+    approvals: mine.approvals.filter((r) => r.matter !== 'a') });
+  assert.deepEqual(matters(file), ['b', 'c']);
+});
+
+test('an order built afresh only adds', () => {
+  const file = order({ approvals: [held('a')] });
+  writeOrderFile(file, { jobNumber: 'j', approvals: [held('b')] });
+  assert.deepEqual(matters(file), ['a', 'b']);
+});
+
+const talk = (...texts) => ({ id: 't', state: 'open',
+  turns: texts.map((text) => ({ by: 'a', kind: 'ask', text })) });
+
+test('a talk both changed: the filed one stands, one row keeps the words',
+  () => {
+    const file = order({ talks: [talk('start')] });
+    const mine = readOrderFile(file);
+    const theirs = readOrderFile(file);
+    theirs.talks[0].turns.push({ by: 'b', kind: 'again', text: 'theirs' });
+    writeOrderFile(file, theirs);
+    const [held1] = mine.talks;
+    held1.turns.push({ by: 'a', kind: 'again', text: 'mine' });
+    writeOrderFile(file, mine);
+    writeOrderFile(file, mine);
+    assert.deepEqual(onDisk(file).talks[0].turns.map((t) => t.text),
+      ['start', 'theirs']);
+    assert.equal(mine.talks[0], held1, 'the caller still holds the talk');
+    const rows = onDisk(file).approvals.filter((r) => r.matter === 't');
+    assert.equal(rows.length, 1);
+    assert.match(rows[0].why, /Not written: mine/);
+  });
+
+test('a note another added takes nothing from the writer\'s change', () => {
+  const file = order({ talks: [talk('start')] });
+  const mine = readOrderFile(file);
+  const theirs = readOrderFile(file);
+  theirs.talks[0].turns.push({ by: 'b', kind: 'event', text: 'note' });
+  writeOrderFile(file, theirs);
+  mine.talks[0].turns.push({ by: 'a', kind: 'again', text: 'mine' });
+  writeOrderFile(file, mine);
+  assert.deepEqual(onDisk(file).talks[0].turns.map((t) => t.text),
+    ['start', 'mine', 'note']);
+  assert.equal(onDisk(file).approvals, undefined);
+});
+
+test('a talk save keeps what was signed since the talks were read', () => {
+  const file = order({ talks: [talk('start')] });
+  const kept = talksOn(file);
+  const later = readOrderFile(file);
+  later.signed = ['copy'];
+  writeOrderFile(file, later);
+  kept.talks[0].turns.push({ by: 'a', kind: 'again', text: 'mine' });
+  kept.save();
+  assert.deepEqual(onDisk(file).signed, ['copy']);
+  assert.equal(onDisk(file).talks[0].turns.length, 2);
+});

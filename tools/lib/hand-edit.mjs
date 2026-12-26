@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { keepOrderFile } from './order-profile.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { homed } from './talk-home.mjs';
+import { reconcile, remember } from './order-rows.mjs';
 
 /** False once any file of the record was changed outside the flow. */
 export const madeByAgent = (rec) => !rec?.handEdited?.length;
@@ -133,8 +134,14 @@ export function readOrderFile(file) {
   if (recordsIn(order).length) {
     markHandEdits(path.dirname(path.resolve(file)), order);
   }
-  return homed(order, file);
+  return homed(remember(order), file);
 }
+
+const onDisk = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
+    return undefined; // no file yet, or one that holds nothing to keep
+  }
+};
 
 /** A flow step that writes a filed document again files no new record
  * (the owner's answers on the preview): the maker's record takes the new
@@ -151,10 +158,14 @@ export function writeOrderFile(file, order) {
   // the one lock of every writer of the order (LEDGER 5dp), taken here so
   // that no caller can forget it
   withFile(file, () => {
+    // what others filed since this order was read is not written over
+    const disk = onDisk(file);
+    if (disk) reconcile(order, disk);
     stampNew(file, order);
     // 4zq: what the client said is on their profile in the same step
     const kept = keepOrderFile(file, order);
     writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
+    remember(order);
   });
   homed(order, file);
 }

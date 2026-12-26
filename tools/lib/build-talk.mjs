@@ -13,6 +13,7 @@ import { handed, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
+import { talksOn } from './order-talks.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { FORM } from './talk-say.mjs';
@@ -237,7 +238,7 @@ export const withRuling = (note, ruling) => (ruling
  * that alone: nothing is compared or built for it. TalkHeld where the yes
  * does not come. */
 export async function buildAsked(ctx, kind) {
-  const talks = readOrder(ctx.file).talks ?? [];
+  const { talks, save } = talksOn(ctx.file);
   const missing = new Set(talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed'
     && (t.ruler !== undefined || silentHeld(t))).map((t) => t.id));
@@ -247,7 +248,7 @@ export async function buildAsked(ctx, kind) {
     of: (t) => missing.has(t.id), file: ctx.file, ...seats,
     nextRun: true,
     material: () => builtOf(ctx, `${kind}: the build as it stands.`),
-    save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
+    save });
 }
 
 /** The builder's latest talk on this comparison. */
@@ -264,9 +265,7 @@ export const ruledYes = (order, kind) =>
  * held yet. */
 export async function buildRuled(ctx, kind, fact, left = false,
   owed = () => left) {
-  const order = readOrder(ctx.file);
-  const talks = order.talks ?? [];
-  const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
+  const { talks, save } = talksOn(ctx.file);
   const open = talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
   for (const t of open) {
