@@ -70,7 +70,7 @@ describe("the search judges read them too", () => {
   it("the approver, the answer and the ruler", async () => {
     const tasks: string[] = [];
     const ports = searchDoors({ out: "/tmp/x", now: () => "2026-12-25",
-      rules: {} as never, profile: async (c) => `warm tone of ${c}`,
+      profile: async (c) => `warm tone of ${c}`,
       ask: async (a) => { tasks.push(a.task); return "{}"; } });
     const set = { site: "https://example.com", items: [] } as never;
     const talk = { ruler: "head", turns: [] } as never;

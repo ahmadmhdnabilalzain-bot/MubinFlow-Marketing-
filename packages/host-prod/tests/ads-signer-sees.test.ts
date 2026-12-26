@@ -49,8 +49,8 @@ function world(lifted = true) {
         return noteOf(b); } } });
   const signer = adSigner(async (a) => {
     // the door reads a film's note from the folder the host writes
-    const notes = await notesRootOf(a.files ?? []);
-    seen.push(door.contentOf(a.task, a.files ?? [], notes));
+    const notes = await notesRootOf([...a.files ?? []]);
+    seen.push(door.contentOf(a.task, [...a.files ?? []], notes));
     return '{"verdict":"clear","why":"seen"}';
   }, async () => ({ business: "Demo" }) as never, bytes, reports);
   const sign = (c: AdsCreative) => signAsWritten({ records:
