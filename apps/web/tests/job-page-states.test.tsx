@@ -74,9 +74,10 @@ describe("a closed job asks for nothing more", () => {
 describe("7: a payment the checkout refuses", () => {
   it("says what is needed first, with its link", async () => {
     const h = await pay({ payable: false, need: {
-      code: "brief-not-confirmed", href: "/client/brief" } });
-    expect(words(h)).toContain("Confirm your brief first");
-    expect(h).toContain('href="/client/brief"');
+      code: "list-not-complete", href: "/client/chat" } });
+    expect(words(h)).toContain("Some answers are missing");
+    expect(words(h)).toContain("Finish your answers");
+    expect(h).toContain('href="/client/chat"');
     expect(h).not.toContain('data-testid="pay-link"');
   });
   it("says the price is not set", async () => {

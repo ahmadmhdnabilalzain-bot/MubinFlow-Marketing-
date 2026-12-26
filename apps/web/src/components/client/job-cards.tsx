@@ -1,6 +1,6 @@
 // The smaller cards of the client's job page: payment (only where
 // payments are on), the changes asked for, and the final approval.
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { MARKETING_REVISION_ROUNDS } from "@payroll/contract";
@@ -8,7 +8,6 @@ import type { JobView } from "../../server/data/mine-job";
 import type { Typed } from "../../server/job-typed";
 import { Badge, Card, CardHeader, Status, Textarea, Field, Button }
   from "../app";
-import { StepWords } from "./step-words";
 import { Submit } from "./submit";
 import { WordGuard } from "./word-guard";
 import { approveFinal, askChange, chooseMotionAction } from
@@ -24,7 +23,6 @@ export async function JobPay({ v, client }: P) {
   if (v.ended && !v.paid) return null;
   const t = await getTranslations("me.job");
   const p = await getTranslations("payFirst");
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const need = v.payable === false ? v.need : undefined;
   return <Card data-testid="pay">
     <CardHeader level={2} title={t("pay.title")} action={v.paid
@@ -36,7 +34,7 @@ export async function JobPay({ v, client }: P) {
           : t("pay.ask")}</p>
       {need?.href ? <Button asChild className="mt-3 w-full sm:w-auto">
         <Link data-testid="pay-first" href={need.href}>
-          <StepWords id="brief-confirm" line="step" lang={lang} /></Link>
+          {p("finish")}</Link>
       </Button> : null}
       {v.order && v.payable !== false ? <Button asChild
         className="mt-3 w-full sm:w-auto">

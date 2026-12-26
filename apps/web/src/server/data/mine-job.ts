@@ -31,7 +31,7 @@ Promise<Result<JobView>> {
   const payable = v.order && !v.paid
     ? await payableNow(client, v.order, "awaiting-payment") : false;
   const need = v.order && !v.paid && !payable
-    ? await payNeed(seat, client, v.order) : undefined;
+    ? await payNeed(client, v.order) : undefined;
   return yes({ ...v, payable, need });
 }
 

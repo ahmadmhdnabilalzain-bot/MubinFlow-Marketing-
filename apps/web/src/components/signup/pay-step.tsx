@@ -2,8 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "../ui/button";
 
 /** LEDGER 4re: where payment is asked. It says, in plain words, that
- * payment opens the design work; the button shows only once the brief
- * is confirmed and a price is set, else the reason it waits. */
+ * payment opens the design work; the button shows only when nothing
+ * holds the order, else the reason it waits. */
 export async function PayStep({ client, order, waiting, action }: {
   client: string; order: string;
   /** The code the order waits on, or null when payment may be asked. */

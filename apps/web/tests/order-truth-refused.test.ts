@@ -23,7 +23,7 @@ describe("an order the checkout refuses", () => {
       const t = await truth();
       expect(t.payable).toBe(false);
       expect(t.step?.href ?? null).toBeNull();
-      const need = await payNeed(w.owner, CLIENT, w.orderId);
+      const need = await payNeed(CLIENT, w.orderId);
       expect(need?.code).toBe("brief-not-confirmed");
       expect(need?.href).toMatch(/^\/client\/(brief|chat)/);
       const job = await jobOf(w.owner, CLIENT, w.job);
@@ -33,7 +33,7 @@ describe("an order the checkout refuses", () => {
     await seedBrief(w.kit, w.job);
     expect(await payable()).toBe(false);
     expect((await truth()).payable).toBe(false);
-    expect(await payNeed(w.owner, CLIENT, w.orderId))
+    expect(await payNeed(CLIENT, w.orderId))
       .toEqual({ code: "no-price", href: null });
   });
 });
