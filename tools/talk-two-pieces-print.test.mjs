@@ -6,7 +6,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { had } from './lib/had-testkit.mjs';
+import './lib/open-hold-for-tests.mjs';
 import { mediaTalk, returnedBy } from './lib/media-talk.mjs';
+import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { makerWords } from './talk-probes/version-kit.mjs';
 
 test('media-review: a yes on print A passes no print B', async () => {
@@ -28,4 +31,26 @@ test('media-review: a yes on print A passes no print B', async () => {
   assert.notEqual(b.talk.id, a.talk.id, 'B took up A\'s yes');
   assert.notEqual(b.talk.state, 'confirmed', 'B passed on A\'s yes');
   assert.doesNotMatch(b.line, /confirmed/);
+});
+
+// reader: a re-run whose task moved
+test('open-talk: a re-run with a longer task keeps its talk', async () => {
+  let dies = true;
+  const seats = (c) => {
+    if (c.agent === 'web-developer') {
+      return c.task.includes('"confirmed"') ? had('I have it.') : 'ANSWER';
+    }
+    if (c.agent !== 'copywriter') return 'ok';
+    if (!c.task.includes('## Your talks')) {
+      return dies ? JSON.stringify({ ask: { to: 'web-developer',
+        question: 'How long for A?' } }) : 'work';
+    }
+    if (dies) throw new Error('the run dies here');
+    return 'SETTLED: done.\nwork';
+  };
+  const w = openTalkWorld();
+  await assert.rejects(w.run(seats, 'web-copy', 'PIECE-A: write it.'));
+  dies = false;
+  await w.run(seats, 'web-copy', 'PIECE-A: write it. Mend line 2.');
+  assert.deepEqual(w.talks().filter((t) => t.state !== 'confirmed'), []);
 });

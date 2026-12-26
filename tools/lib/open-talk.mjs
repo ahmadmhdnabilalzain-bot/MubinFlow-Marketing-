@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
+import { actionContext } from './actions.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, whole }
@@ -190,9 +191,21 @@ async function run(t, talk) {
   return t.next;
 }
 
-/** The piece a talk is on: the print of the task it was opened under. */
-const pieceOf = (t) => crypto.createHash('sha256')
-  .update(String(t.o.task)).digest('hex').slice(0, 12);
+const printOf = (v) => crypto.createHash('sha256').update(String(v))
+  .digest('hex').slice(0, 12);
+
+/** The piece a talk is on: the caller's piece id, where it names one,
+ * else the task it was opened under. */
+const pieceOf = (t) => printOf(actionContext().pieceId ?? t.o.task);
+
+/** True where `talk` is on this call's piece. With no piece id, a task
+ * that only grew on the old one is the same piece. */
+function onPiece(t, talk) {
+  if (talk.id.includes(`#${pieceOf(t)}-`)) return true;
+  if (actionContext().pieceId || !talk.task) return false;
+  const [now, was] = [String(t.o.task), talk.task];
+  return now.startsWith(was) || was.startsWith(now);
+}
 
 async function talkWith(t, ask) {
   const { marketingTalkOpen } = await talkRules();
@@ -201,12 +214,13 @@ async function talkWith(t, ask) {
     }-${crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
     to: ask.to, question: whole(ask.question.trim(), t.seat.id),
     jobNumber: t.seat.job }, new Date().toISOString());
-  keep(t, talk);
+  const named = { ...talk, task: String(t.o.task) };
+  keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `
       + `call, USD ${t.spent.toFixed(4)} spent in it so far`);
   }
-  return run(t, talk);
+  return run(t, named);
 }
 
 /** Why a question cannot be put; null when it can. */
@@ -227,7 +241,7 @@ function refusal(t, ask) {
 async function takeUp(t) {
   let r = null;
   for (const x of load(t.seat.file)) {
-    if (x.state !== 'confirmed' && x.id.includes(`#${pieceOf(t)}-`)
+    if (x.state !== 'confirmed' && onPiece(t, x)
       && !running.has(`${t.seat.file}#${x.id}`)) {
       r = await run(t, x);
     }
