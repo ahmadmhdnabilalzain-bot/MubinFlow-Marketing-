@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "roads": {
+  "open-talk": "website",
+  "make-judge": "website",
+  "chat-reply": "website",
+  "loop-review": "website",
+  "rule-read": "website",
+  "approval-return": "website",
+  "approval-consult": "website",
+  "second-read": "website",
+  "page-review": "website",
+  "copy-review": "website",
+  "site-return": "website",
+  "arabic-pass": "website",
+  "site-legal": "website",
+  "concept-judge": "website",
+  "cards-review": "website",
+  "cards-drop": "website",
+  "card-preview": "website",
+  "picture-judge": "website",
+  "people-judge": "website",
+  "app-look": "website",
+  "film-seats": "website",
+  "film-bar": "website",
+  "stranger-buyer": "social",
+  "direction": "website",
+  "read-back": "website",
+  "build-compare": "website",
+  "screen-choice": "website",
+  "wish-check": "website",
+  "document-sheet": "social",
+  "comment-reading": "website",
+  "guide-dropped": "website",
+  "guide-research": "website",
+  "opening-note": "website",
+  "interaction-score": "website",
+  "module-review": "website",
+  "interaction-trial": "website",
+  "media-review": "website",
+  "lettering-judge": "logo",
+  "studies-choice": "website",
+  "make-return": "website",
+  "concept-bar": "website",
+  "concept-edit": "website"
+ },
+ "noRoad": {
+  "contact-check": {
+   "startedBy": "a website job, by tools/lib/contact-check.mjs",
+   "why": "the engine branch added it; no way back is built for it yet",
+   "servesClient": true,
+   "owner": "operations-manager"
+  },
+  "templates-beat": {
+   "startedBy": "the tech lead, by tools/templates-beat.mjs",
+   "why": "a library check of our own templates",
+   "servesClient": false
+  },
+  "interface-beat": {
+   "startedBy": "the tech lead, by tools/interface-beat.mjs",
+   "why": "a check of our own agent interface",
+   "servesClient": false
+  },
+  "study-sheet": {
+   "startedBy": "the tech lead, by tools/social-study.mjs",
+   "why": "a study of a public profile, billed to an internal job",
+   "servesClient": false
+  },
+  "pair-judge": {
+   "startedBy": "the tech lead, by tools/logo-beat.mjs or pack-beat.mjs",
+   "why": "a library check of our own logos and packs",
+   "servesClient": false
+  }
+ }
+}

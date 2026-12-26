@@ -54,7 +54,7 @@ export function world(seats) {
     { floorSeats: seats }), state: async () => ({ step: 'council-record' }),
     maySpend: async () => ({ ok: true }) };
   const store = leased(marketingMemoryStore());
-  const env = { records: memoryRecords(), settings: SERVICE_DEFAULTS,
+  let env = { records: memoryRecords(), settings: SERVICE_DEFAULTS,
     owner: 't', host: { run: {}, ports: { store,
       notify: { put: async () => ({ ok: true }) } } },
     ports: { platforms: async () => [], posts: async () => [],
@@ -67,7 +67,16 @@ export function world(seats) {
       return (Array.isArray(v) ? v : v.approvals ?? [])
         .filter((r) => r.kind === 'held');
     });
-  return { jobs, dir, order, rows, runs: () => runs,
+  const tickAt = async (minute) => {
+    now = new Date(Date.parse(day(0)) + minute * 60_000).toISOString();
+    return (await runJobs(env, 'cafe', now))
+      .find((j) => j.job === 'website-order:w1')?.state;
+  };
+  return { jobs, dir, order, rows, runs: () => runs, tickAt,
+    now: () => now,
+    record: () => env.records.get('website-order', 'cafe/w1'),
+    // another process takes over: only what was stored is left
+    restart: () => { env = { ...env, owner: 'u' }; },
     step: (fn) => { work = fn; },
     tick: async (n) => {
       now = day(n);

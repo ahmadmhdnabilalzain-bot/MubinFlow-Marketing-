@@ -3,6 +3,7 @@
 // (lib/held-rows.mjs) where the order is held.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { openRows } from './held-rows.mjs';
+import { sweepHeld } from './held-sweep.mjs';
 
 const said = new AsyncLocalStorage();
 let tapped = false;
@@ -21,8 +22,9 @@ function tap() {
 }
 
 const held = (rows) => ({ ok: false, code: 'held', message: rows[0].why,
-  held: rows.map(({ order, matter, why, at }) => (
-    { order, matter, why, at })) });
+  held: rows.map(({ order, matter, why, at, clock, to }) => (
+    { order, matter, why, at, ...(clock && { clock }),
+      ...(to === 'operations-manager' && { to }) })) });
 
 /** `run`'s result, with what the flow said of it. A row still open holds
  * the run, whenever it was filed, so a restart loses none. */
@@ -31,15 +33,19 @@ export async function withOutcome(file, run, job) {
   const lines = [];
   let r;
   let thrown;
+  let fault;
   try { r = await said.run(lines, run); } catch (e) {
-    if (!e.held) throw e;
-    thrown = e.held;
+    if (e.held) thrown = e.held;
+    else fault = e;
   }
-  const rows = openRows(file, job);
+  // a step that could not go on: no held talk of the order without a row
+  const marked = r?.ok ? (rows) => rows : sweepHeld(file, job);
+  const rows = marked(openRows(file, job));
   if (thrown && !rows.some((x) => x.matter === thrown.matter)) {
     rows.push(thrown);
   }
   if (rows.length > 0) return held(rows);
+  if (fault) throw fault;
   const why = lines.filter((l) => l.startsWith('REFUSED '))
     .map((l) => l.slice('REFUSED '.length));
   return !r.ok && why.length > 0

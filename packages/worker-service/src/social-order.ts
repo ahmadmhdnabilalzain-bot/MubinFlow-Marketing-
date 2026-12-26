@@ -13,7 +13,7 @@ import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
-import { raiseHeld } from "./social-order-held";
+import { heldAnswered, raiseHeld } from "./social-order-held";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
@@ -263,6 +263,9 @@ async function one(c: Ctx) {
   }
   await startMaking(c, f);
   if (!c.rec.made) {
+    if (c.rec.talkHeld && !await heldAnswered(c, c.rec, () => save(c))) {
+      return save(c);
+    }
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:make`,
       `social-order:${c.order}`, c.at, c.zone,
       () => makeFirstSet(c, f));

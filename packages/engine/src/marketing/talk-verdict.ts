@@ -4,8 +4,9 @@
 // only the judge's next verdict confirms it; the third refusal goes to
 // the manager above both, whose ruling both sides confirm. The callers
 // give every seat's words; none is written for an agent.
-import { MARKETING_RUNAWAY_CHARS, type MarketingTalkChannel }
-  from "@payroll/contract";
+import {
+  MARKETING_RUNAWAY_CHARS, marketingEmptyWords, type MarketingTalkChannel,
+} from "@payroll/contract";
 import {
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm,
@@ -65,6 +66,8 @@ export type MarketingTalkSeats = {
   answer?: (t: MarketingTalk, piece: string) => Promise<string>;
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** A side that was silent before any ruling, asked for its word. */
+  word?: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
 export type MarketingTalkTake = { takes: boolean; words: string };
 /** The ruler's words, and whether the work stands as it is. */
@@ -112,7 +115,7 @@ export function marketingSaid(s: string, who = "a seat"): string {
   return t;
 }
 const spoke = (s: string | undefined): s is string =>
-  s !== undefined && s.trim() !== "";
+  s !== undefined && !marketingEmptyWords(s);
 
 function took(m: MarketingTalkMove): MarketingTalk {
   if (!m.ok) throw new Error(`talk: ${m.why}`);
@@ -365,6 +368,12 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
     : hold(asked.t, t.asker, `${t.asker} passed the work and did not say `
       + "the matter is closed", v.at, { silent: !heard });
 }
+
+/** A manager that said nothing in every asking: held by silence, so the
+ * clock asks it again. Nobody is above the managing director. */
+export const marketingTalkMute = (t: MarketingTalk, by: string,
+  at: string): MarketingTalk =>
+  hold(t, by, `${by} gave no ruling`, at, { silent: true });
 
 /** One verdict, kept on the shelf, and taken up where it goes up. */
 export async function marketingTalkJudged(shelf: MarketingTalkShelf,

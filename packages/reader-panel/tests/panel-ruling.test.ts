@@ -18,10 +18,13 @@ const ruler = (stands: boolean): MarketingTalkSeats => ({
   have: async () => ({ confirmed: true, words: "I have it." }) });
 const writer = (words: string) => async () =>
   ({ lines: PIECE.lines, words });
-const run = (more: Partial<PanelOptions>) => readPanel(PIECE, {
+const run = (more: Partial<PanelOptions>, piece = PIECE) => readPanel(piece, {
   session: recorded(stubborn), model: "m",
   now: () => new Date("2026-12-25T10:00:00Z"),
   rewrite: writer("I changed line one."), ...more });
+/** A new version of the piece: the first line is said again. */
+const NEW = { ...PIECE,
+  lines: ["أهلاً بكم في مقهانا", ...PIECE.lines.slice(1)] };
 const editorTalk = (r: Awaited<ReturnType<typeof run>>) =>
   r.talks.find((t) => t.id.endsWith(":editor"))!;
 
@@ -60,7 +63,7 @@ describe("a ruling on a piece a reader will not pass", () => {
       const r = await run({ talks, ruler: ruler(false),
         session: recorded((w) => w === "back-translation" ? back()
           : w === "compare" ? same : pass),
-        rewritten: "I said it in plain words." });
+        rewritten: "I said it in plain words." }, NEW);
       expect(r.status).toBe("passed");
       const t = editorTalk(r);
       expect(marketingTalkDue(t)).toBe(false);
@@ -71,11 +74,32 @@ describe("a ruling on a piece a reader will not pass", () => {
     const talks = marketingTalkMemory();
     await run({ ruler: ruler(false), talks });
     const first = (await run({ talks, ruler: ruler(false),
-      rewritten: "I said it in plain words." })).talks
+      rewritten: "I said it in plain words." }, NEW)).talks
       .filter((t) => t.id.includes(":editor"));
     expect(first).toHaveLength(2);
     expect(first[0]!.turns!.map((x) => x.kind)).toContain("ruling");
     expect(first[0]!.turns!.map((x) => x.text))
       .toContain("I said it in plain words.");
+  });
+  it("is not passed by the same lines and \"Done.\"", async () => {
+    const talks = marketingTalkMemory();
+    await run({ ruler: ruler(false), talks });
+    const asked: string[] = [];
+    const same_ = async (_p: unknown, why: { notes: string[] }) => {
+      asked.push(why.notes.join(" "));
+      // spacing and hidden marks are no change
+      return { words: "Done.",
+        lines: PIECE.lines.map((l) => ` ${l}\u200f `) };
+    };
+    const happy: Script = (w) => w === "back-translation" ? back()
+      : w === "compare" ? same : pass;
+    const again = () => run({ talks, ruler: ruler(false),
+      session: recorded(happy), rewritten: "Done.", rewrite: same_ });
+    const r = await again();
+    expect(r.status).toBe("refused");
+    expect(asked).toEqual(["Say it in plain words."]);
+    expect((await again()).status).toBe("refused");
+    expect(asked).toHaveLength(1);
+    expect(marketingTalkDue(editorTalk(await again()))).toBe(true);
   });
 });

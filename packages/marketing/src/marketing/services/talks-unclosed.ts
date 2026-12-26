@@ -6,14 +6,14 @@
 import { type MarketingTask } from "@payroll/contract";
 import {
   marketingTalkDue, marketingTalkFiled, marketingTalkRetries,
-  marketingTalkWaits,
+  marketingTalkSilent, marketingTalkUnheard, marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
   MarketingClock, MarketingStore, MarketingStoreOps,
 } from "../ports";
 import {
-  marketingTalkHeldAlarm, marketingTalkHeldSubject,
+  marketingAboutHeld, marketingTalkHeldAlarm, marketingTalkHeldSubject,
 } from "./talks-held";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
@@ -64,12 +64,33 @@ export async function marketingTalkTurns(ops: MarketingStoreOps,
   // a released talk has begun too: its turns are counted anew
   return { talks, begun: used.some((n) => n > 0)
     || talks.some((t) => marketingTalkRetries(t) > 0),
+    times: Math.max(0, ...used),
     spent: used.length > 0
       && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }
 
+/** Turns used up without a word is silence, and is written on the talk:
+ * the clock then comes back to it (talks-wake.ts). */
+async function silence(ops: MarketingStoreOps, client: string, id: string,
+  who: MarketingTalk["asker"], at: string): Promise<void> {
+  const got = await ops.get(client, "consult", id);
+  if (!got.ok) throw new Error(got.message);
+  let t: MarketingTalk = got.record;
+  // a talk that waits for nothing of theirs holds no silence of theirs
+  while (marketingTalkWaits(t).includes(who)
+    && !marketingTalkSilent(t, who)) {
+    const next = marketingTalkUnheard(t, who, at);
+    if (next === t) break;
+    t = next;
+  }
+  if (t === got.record) return;
+  const w = await ops.replace(client, "consult", t, got.version);
+  if (!w.ok) throw new Error(w.message);
+}
+
 /** Once the turns are used up the account manager is told, as of every
- * held talk, by the talk and the two who hold it. */
+ * held talk, by the talk and the two who hold it, and the silent seat is
+ * marked. */
 export async function marketingTellUnclosed(
   p: { store: MarketingStoreOps; clock: Pick<MarketingClock, "now"> },
   client: string, taskId: string): Promise<void> {
@@ -80,10 +101,12 @@ export async function marketingTellUnclosed(
   const now = await p.clock.now();
   if (!now.ok) throw new Error("no clock: a held talk was not told");
   for (const c of owed.talks) {
+    await silence(p.store, client, c.id, t.record.agent, now.instant);
     const what = `${c.asker} with ${c.to}: ${t.record.agent} ended its `
       + "turns with the talk still open";
-    if (!await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
-      what, now.instant)) {
+    if (!await marketingAboutHeld(p.store, c)
+      && !await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
+        what, now.instant)) {
       throw new Error(`no alarm could be raised on talk ${c.id}`);
     }
   }

@@ -10,6 +10,12 @@ import test from 'node:test';
 import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 
+const { heldTalk } = await import('./lib/held-testkit.mjs');
+const { heldMake, releasePiece } = await import('./lib/social-held.mjs');
+const { held } = await import('./lib/talk-ruling.mjs');
+const { keepJson, readKept, settle, LATER } = await import(
+  './lib/talks.mjs');
+const { unfinished } = await import('./lib/talk-unfinished.mjs');
 const { standInTalk } = await import('./lib/social-talk-standin.mjs');
 const { seniorSeam } = await import('./lib/social-order-senior.mjs');
 const { loadApprovals } = await import('./lib/approvals.mjs');
@@ -122,4 +128,101 @@ test('held on a social piece: a row and an alarm a talk, no queue note; '
     assert.equal(t.state, 'confirmed', t.id);
     assert.ok(t.turns.some((u) => u.released && u.text === WORDS), t.id);
   }
+});
+
+/** An order still being made: `make` is what its make step does. */
+function making() {
+  const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'social-make-'));
+  process.env.MF_JOBS_ROOT = jobs;
+  const dir = path.join(jobs, 'pieces', 'o1');
+  fs.mkdirSync(dir, { recursive: true });
+  const k = stub({}, { count: 1 });
+  let work = async () => ({ ok: true, pieces: [] });
+  let tries = 0;
+  const socialOrders = { ...k.ports,
+    makeSet: (c, o) => heldMake(dir, 'INT-social-o1', () => {
+      tries += 1; return work(c, o); }),
+    release: (c, o, said) => releasePiece(dir, 'INT-social-o1', said) };
+  const store = Object.assign(Object.create(marketingMemoryStore()), {
+    acquireRunLease: async () => ({ ok: true }),
+    renewRunLease: async () => ({ ok: true }),
+    releaseRunLease: async () => ({ ok: true }) });
+  const records = memoryRecords();
+  const env = { records, settings: SERVICE_DEFAULTS, owner: 't',
+    host: { run: {}, ports: { store,
+      notify: { put: async () => ({ ok: true }) } } },
+    ports: { platforms: async () => [], posts: async () => [],
+      socialOrders } };
+  let now = '2026-12-21T08:00:00Z';
+  return { dir, make: (fn) => { work = fn; }, tries: () => tries,
+    tick: async (day) => { now = `2026-12-${21 + day}T08:00:00Z`;
+      await runJobs(env, 'demo-bakery', now); },
+    record: async () => records.get('social-order', 'demo-bakery/o1'),
+    alarms: async () => (await store.list('demo-bakery', 'alarm',
+      () => true)).records.map((r) => r.record)
+      .filter((a) => a.kind === 'talk-held'),
+    answer: (subject) => answerAlarm({ store,
+      now: async () => now.replace('T08', 'T09') }, 'demo-bakery',
+    'talk-held', subject, { kind: 'action', words: WORDS }) };
+}
+
+test('held while the month is being made: an alarm, nothing made again '
+  + 'until it is answered, then the month is made once', async () => {
+  const x = making();
+  const talk = path.join(x.dir, 'talks', 'wish-check.json');
+  keepJson(talk, { talks: [await heldTalk('wish-check:1')] });
+  let made = 0;
+  x.make(async () => {
+    if (held(readKept(talk).talks[0])) throw new Error('cannot go on');
+    made += 1;
+    return { ok: true, pieces: [] };
+  });
+  await x.tick(0);
+  assert.equal((await x.record()).talkHeld.length, 1);
+  const tries = x.tries();
+  await x.tick(2);
+  assert.equal(x.tries(), tries, 'no time starts it again');
+  const [alarm, ...more] = await x.alarms();
+  assert.equal(more.length, 0);
+  await x.answer(alarm.subject);
+  await x.tick(3);
+  assert.equal(made, 1);
+  assert.equal((await x.record()).talkHeld, undefined);
+});
+
+test('a silent talk holds the month: the clock asks again on the order\'s '
+  + 'own run, one alarm, and a yes lets the month be made', async () => {
+  const x = making();
+  const file = path.join(x.dir, 'talks', 'wish-check.json');
+  const talks = [];
+  await settle(talks, { id: 'wish-check:p1', channel: 'wish-check',
+    opener: 'creative-director', answerer: 'copywriter', about: 'x',
+    answer: 'y', spent: true, read: async () => LATER,
+    again: async () => LATER, rule: async () => ({ stands: true,
+      words: 'Cut it.' }), have: async () => ({ words: '' }),
+    act: async () => LATER });
+  keepJson(file, { talks });
+  let says = { words: '' };
+  let asked = 0;
+  let made = 0;
+  x.make(async () => {
+    const kept = readKept(file);
+    await unfinished({ talks: kept.talks, save: () => keepJson(file, kept),
+      order: 'INT-social-o1', matter: 'p1', dir: x.dir,
+      rule: async () => ({ stands: true, words: 'Cut it.' }),
+      have: async () => { asked += 1; return says; } });
+    made += 1;
+    return { ok: true, pieces: [] };
+  });
+  await x.tick(0);
+  assert.equal(made, 0);
+  await x.tick(1);
+  assert.ok(asked > 0, 'the clock asked again');
+  assert.equal(made, 0);
+  assert.equal((await x.alarms()).length, 1);
+  assert.equal((await x.record()).talkHeld[0].tries, 1);
+  says = { confirmed: true, words: 'I have it.' };
+  await x.tick(2);
+  assert.equal(made, 1);
+  assert.equal((await x.record()).talkHeld, undefined);
 });

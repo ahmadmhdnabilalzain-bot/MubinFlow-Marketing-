@@ -3,8 +3,10 @@
 // the real adapters of the host, keeps the order in the service's own
 // records, and queues one plain message when the order reaches a client
 // step, starts work, or is whole. No step waits on a person of ours.
-import { marketingTalkReleased,
-  marketingTalksHeldTold } from "@payroll/marketing/marketing";
+import {
+  marketingTalkReleased,
+  marketingTalksHeldTold, marketingTalkWoken,
+} from "@payroll/marketing/marketing";
 import {
   changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
   unchanged,
@@ -142,8 +144,23 @@ async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
     key: `search/${o.id}/${id}`, kind: "stage", at, en: w.en, ar: w.ar });
 }
 
+/** A seat that fell silent on the order's talk is due: the order goes on
+ * in this pass, resting or not, and that seat is asked. */
+async function woke(e: JobEnv, o: SearchOrder, at: string) {
+  let any = false;
+  for (const [i, t] of (o.talks ?? []).entries()) {
+    const next = await marketingTalkWoken(e.host.ports.store, o.client, t,
+      at);
+    if (next !== t) { o.talks![i] = next; any = true; }
+  }
+  if (!any) return false;
+  if (o.stuck) release(o);
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  return true;
+}
+
 async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
-  at: string, out: JobRan[]) {
+  at: string, out: JobRan[], again: boolean) {
   const was = o.done.length;
   if (o.talks) {
     o.talks = await Promise.all(o.talks.map((t) =>
@@ -176,7 +193,8 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     // the step alone names the slot; the whole reason is the why
     out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,
       state: "gave-up", why: o.stuck });
-    await tellStop(e, o, at);
+    // a stop the client has heard of is not told again at each asking
+    if (!again) await tellStop(e, o, at);
   }
   else if (r.held) {
     out.push({ job: `search-order:${o.id}`, slot: nextStep(o)!.id,
@@ -244,8 +262,9 @@ export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
         // read again, now that no act can change it under us
         const o = await e.records.get<SearchOrder>(COLLECTION, key)
           ?? value;
-        if (o.stuck && !await rested(e, p, o, at)) return;
-        if (nextStep(o)) await one(e, p, o, at, out);
+        const again = await woke(e, o, at);
+        if (!again && o.stuck && !await rested(e, p, o, at)) return;
+        if (nextStep(o)) await one(e, p, o, at, out, again);
         if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
       });
     } catch (x) {

@@ -74,7 +74,9 @@ describe("a held search talk", () => {
   it("is asked again after the answer and confirmed", async () => {
     const w = await world();
     const before = w.asked();
-    expect(await w.alarms()).toHaveLength(1);
+    // one row, under the talk's own name
+    expect((await w.alarms()).map((a) => a.subject))
+      .toEqual([`talk ${(await w.talk()).id}`]);
     expect(await w.answer()).toBe(true);
     w.speak();
     await w.tick(NEXT);
@@ -85,7 +87,9 @@ describe("a held search talk", () => {
     const w = await world();
     await w.answer();
     for (let i = 0; i < 6; i += 1) await w.tick(NEXT);
-    expect(await w.alarms()).toHaveLength(2);
+    // one row a hold: the clock's telling is that same row
+    expect((await w.alarms()).map((x) => x.owner).sort()).toEqual(
+      ["account-manager", "account-manager"]);
   });
 });
 

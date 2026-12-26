@@ -47,7 +47,11 @@ export function seniorSeam(k) {
       const { talks, save } = talksAt(at);
       // held on a talk, nothing is made again, whatever else is wrong
       const held = () => (talkProblems(talks).length ? { held: true } : {});
-      if (broken.length) return { ok: false, reasons: broken, ...held() };
+      if (broken.length) {
+        return { ok: false, reasons: broken, ...held(),
+          ...(held().held ? { rows: pieceRows(dir(c, o), jobOf(o), p.id,
+            'account-manager', broken.join('; ')) } : {}) };
+      }
       const notes = await watchFor?.() ?? [];
       const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
       const ask = async (i) => {

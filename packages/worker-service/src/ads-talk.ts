@@ -13,7 +13,7 @@ import {
   marketingTalkHanded, marketingTalkOpen, marketingTalkUp,
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingTalkReleased, marketingJobSeen,
+import { marketingTalkReleased, marketingTalkWoken, marketingJobSeen,
   marketingTalksHeldTold }
   from "@payroll/marketing/marketing";
 import {
@@ -210,6 +210,9 @@ export async function talkedAds(o: AdsTalkRun,
     }
     state.talks[i] = await marketingTalkReleased(
       o.env.host.ports.store, o.client, state.talks[i]!);
+    // a seat that fell silent is asked again at its slot
+    state.talks[i] = await marketingTalkWoken(o.env.host.ports.store,
+      o.client, state.talks[i]!, o.now());
     await save();
     await settle(o, state, i, n, save).catch(async (e: Error) => {
       await marketingTalksHeldTold(o.env.host.ports.store, o.client,

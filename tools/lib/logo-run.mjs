@@ -274,13 +274,16 @@ async function approveKit(st, seatAsk, order, rework) {
     ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
       files: await logoLook(path.join(st.dir, 'kit')) }, st),
     maker: 'logo-designer', rework, work: () => kitMark(st), talks,
+    heldAt: { dir: st.dir },
     save: () => st.put('talks.json', talks) });
   st.put('approval.json', r);
   // (b) no kit is passed on while a talk on it is open
   const open = talkProblems(talks);
   if (r.status !== 'signed-off' || open.length) {
     return { ok: false, code: 'failed',
-      message: open.join('; ') || `held at ${r.by}` };
+      message: open.join('; ') || `held at ${r.by}`,
+      ...(r.status === 'held'
+        ? { stopped: { matter: 'business-kit', seat: r.by } } : {}) };
   }
   return { ok: true };
 }
