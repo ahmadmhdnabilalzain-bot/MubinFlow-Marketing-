@@ -170,4 +170,35 @@ describe("the host's gate when the panel never agrees", () => {
       await allConfirmed(h);
       await h.close();
     });
+  it("comes back to a writer that answered blank, by the live path",
+    async () => {
+      const said: string[] = [];
+      const inner = session(said, undefined, true);
+      let blank = true;
+      const s = { run: async (r: any) => {
+        if (blank && /^Seat: copywriter/.test(r.system)) {
+          said.push("blank");
+          await r.dispatch("submit_words",
+            { words: " ", confirmed: false });
+          return USE;
+        }
+        return inner.run(r);
+      } };
+      const clock = hand();
+      const h = await world(s, clock);
+      await run(h, s).catch(() => undefined);
+      // no mark is written here: the gate's own run left the silence
+      const due = (await talks(h)).filter((t) => marketingTalkWakeAt(t));
+      expect(due.length).toBeGreaterThan(0);
+      blank = false;
+      said.length = 0;
+      clock.add(5 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual([]);
+      clock.add(6 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual(due.map(() => "copywriter"));
+      await allConfirmed(h);
+      await h.close();
+    });
 });

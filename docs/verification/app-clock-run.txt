@@ -1,21 +1,96 @@
-Live-code run, 26 December 2026: the real tool host and store in
-memory, the timer's own pass (marketingWakeClient), a scripted
-stand-in in place of a model; no model and no paid call. A colleague
-had said nothing; no order walked the client.
+Live-path run, 26 December 2026, head 2eb8c9d977 with its
+working changes. Real tool host and store; stand-in seats in place of a
+model; no paid call. Silence marks are left by the product: a stand-in
+that answers nothing. In talks-wake-own only the two cases named below
+are live; its other cases write marks by hand and are left out.
 
-pass 1: woken [{"id":"talk-1","who":"creative-director"}]
-  run as queued []
-  seats run so far ["creative-director"]; talk answered
-pass 2: woken []
-  run as queued [{"id":"talk-1","who":"copywriter"}]
-  seats run so far ["creative-director","copywriter"]; talk confirmed
-pass 3: woken []
-  run as queued []
-  seats run so far ["creative-director","copywriter"]; talk confirmed
-turn copywriter ask: Which offer?
-turn creative-director event: creative-director gave no words when asked
-turn creative-director event: creative-director gave no words when asked
-turn creative-director event: creative-director gave no words when asked
-turn creative-director event: creative-director is asked again
-turn creative-director answer: The first offer.
-turn copywriter confirm: I write the first offer.
+talks-wake-live.test.ts > consult, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-own.test.ts > team-queue > marks a mute seat itself, then wakes
+  it: nothing by hand
+talks-wake-meeting.test.ts > a meeting's decisions and actions come back >
+  asks the silent sides and closes the meeting on their yes
+talks-wake-live.test.ts > consult, live > a silent opener is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > consult, live > a silent manager is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > escalation, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > escalation, live > a silent opener is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > escalation, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-meeting.test.ts > a meeting's decisions and actions come back >
+  asks a silent owner of an action and closes it on the chair's yes
+talks-wake-live.test.ts > hand-over, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > hand-over, live > a silent opener is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > hand-over, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > review-point, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > review-point, live > a silent opener is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > review-point, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > override, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > override, live > a silent opener is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > override, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > return, live > a silent answerer is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > return, live > a silent opener is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > return, live > a silent manager is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > council, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > council, live > a silent opener is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > council, live > a silent manager is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > intake-review, live > a silent answerer is
+  marked, woken and closes on the yes
+talks-wake-live.test.ts > intake-review, live > a silent opener is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > intake-review, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > attempt-judge, live > a silent answerer is
+  marked, woken and closes on the yes
+talks-wake-live.test.ts > attempt-judge, live > a silent opener is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > attempt-judge, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > intake-watch, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > intake-watch, live > a silent opener is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > intake-watch, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > lesson, live > a silent answerer is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > lesson, live > a silent opener is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > lesson, live > a silent manager is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > build-review, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > build-review, live > a silent opener is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > build-review, live > a silent manager is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > support, live > a silent answerer is marked,
+  woken and closes on the yes
+talks-wake-live.test.ts > support, live > a silent opener is marked, woken
+  and closes on the yes
+talks-wake-live.test.ts > support, live > a silent manager is marked, woken
+  and closes on the yes
+tests/gate-talks.test.ts > the host's gate when the panel never agrees >
+  comes back to a writer that answered blank, by the live path
+tests/search-talk-wake.test.ts > the search order's talk > asks the silent
+  maker alone at each slot, then closes
+tests/ads-talk-wake.test.ts > the ad reader that says nothing > is asked
+  once at its slot, then closes on its yes

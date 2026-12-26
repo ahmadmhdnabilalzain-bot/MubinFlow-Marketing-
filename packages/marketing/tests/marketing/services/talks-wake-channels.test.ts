@@ -22,7 +22,7 @@ const ROWS = (JSON.parse(readFileSync(FILE, "utf8")).channels as
 /** Left openly: the read-back and its talk are deleted in merge 3. */
 const DELETED = ["read-back-page"];
 /** Asked by their own timer's step: talks-wake-own.test.ts. */
-const OWN_TIMER = ["reader-panel", "arabic-approve", "team-queue"];
+const OWN_TIMER = ["reader-panel", "team-queue"];
 /** Kept in files, never the client's store: the order's clock asks it
  * (tools/talk-floor-clock.test.mjs). */
 const ON_FILE = ["floor-judge"];
@@ -68,7 +68,7 @@ const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
 
 describe("each app channel, one side silent", () => {
   it("counts the rows, and what covers each one left out", () => {
-    expect([ROWS.length, APP.length]).toEqual([24, 16]);
+    expect([ROWS.length, APP.length]).toEqual([24, 17]);
     for (const c of ROWS.filter((r) => r.filedAs)) {
       expect(APP).toContain(c.filedAs);
     }

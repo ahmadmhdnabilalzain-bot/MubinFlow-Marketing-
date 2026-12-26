@@ -26,7 +26,7 @@ async function world(channel: MarketingTalk["channel"]) {
   return store;
 }
 
-describe.each(["reader-panel", "arabic-approve"] as const)("%s",
+describe.each(["reader-panel"] as const)("%s",
   (channel) => {
     const gate = (called: string[]): MarketingTalkSeats => ({
       rule: async () => { called.push("ruler");
@@ -113,4 +113,38 @@ describe("team-queue", () => {
         return { settled: true, words: "Taken." }; } }, LATER);
     expect(called).toEqual([boss]);
   });
+  it("marks a mute seat itself, then wakes it: nothing by hand",
+    async () => {
+      const r = await m2aRig(), store = r.ports.store;
+      await store.create(CLIENT, "consult", marketingTalkOpen({
+        id: "talk-1", client: CLIENT, n: 1, channel: "team-queue",
+        opener: "arabic-editor", to: "copywriter", askerTask: "a1",
+        consultTask: "c1", question: "Which?" }, AT));
+      const called: string[] = [];
+      let mute = true;
+      const seats = {
+        decide: async (_t: unknown, who: string) => { called.push(who);
+          return mute ? null : { words: "The first line." }; },
+        confirm: async (_t: unknown, who: string) => { called.push(who);
+          return { settled: true, words: "Taken." }; } };
+      const talk = async () => {
+        const l = await store.list(CLIENT, "consult");
+        if (!l.ok) throw new Error(l.message);
+        return l.records[0]!.record as MarketingTalk;
+      };
+      const run = (at: string) =>
+        marketingTeamTalkRun(store, CLIENT, seats, at);
+      // the step counts one asking a pass, and holds after its count
+      for (let i = 0; i < 3; i += 1) await run(AT);
+      expect(marketingTalkWakeAt(await talk())).toBeDefined();
+      expect(called).toEqual(["copywriter", "copywriter", "copywriter"]);
+      mute = false;
+      called.length = 0;
+      await run("2026-12-06T09:05:00.000Z");
+      expect(called).toEqual([]);
+      await run(LATER);
+      expect(called).toEqual(["copywriter"]);
+      await run("2026-12-06T09:20:00.000Z");
+      expect((await talk()).state).toBe("confirmed");
+    });
 });
