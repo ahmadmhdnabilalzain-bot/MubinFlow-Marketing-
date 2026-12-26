@@ -28,6 +28,7 @@ import {
 } from "../src/server/social-test-kit";
 import { fileHeld } from "../src/server/made-work";
 import { handOut } from "../src/server/release-ref";
+import { fileTalkShut } from "../src/server/talk-shut";
 import { signPreviewLink } from "../src/lib/preview-link";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
 import { keepZip } from "../src/server/zip-store";
@@ -276,14 +277,15 @@ describe("a download while a talk is open", () => {
     const made = await s.create(CLIENT, "consult", talk);
     expect(made.ok, JSON.stringify(made)).toBe(true);
     const zip = async () => (await zipOf(w.owner, CLIENT, SOCIAL, 1)).ok;
-    const file = () => handOut("client", CLIENT, AD_REF);
+    const file = () => fileTalkShut(s, CLIENT, AD_REF);
     expect(await zip()).toBe(false);
-    expect(await file()).toBeNull();
+    expect(await file()).toBe(true);
+    expect(await handOut("client", CLIENT, AD_REF)).toBeNull();
     const g = await s.get(CLIENT, "consult", "talk-zip");
     if (!g.ok) throw new Error(g.message);
     await s.replace(CLIENT, "consult", { ...g.record,
       state: "confirmed", answer: "Yes.", answeredAt: at }, g.version);
     expect(await zip()).toBe(true);
-    expect(await file()).not.toBeNull();
+    expect(await file()).toBe(false);
   }, 60_000);
 });
