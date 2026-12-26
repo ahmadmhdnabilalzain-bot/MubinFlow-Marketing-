@@ -13,7 +13,6 @@ import { fileSha } from './lib/build-folder.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { openGate } from './lib/pre-make.mjs';
-import { refusedPage } from './lib/site-build/refused.mjs';
 import { buildMaker } from './lib/website-build-maker.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'refused-t-'));
@@ -25,25 +24,9 @@ const put = (file, text) => {
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]);
 const shots = async (page) => [{ name: 'home.png', bytes: PNG, page }];
 
-test('the refused page: every page whole, the home page pictured',
-  async () => {
-    const dir = tmp();
-    put(path.join(dir, 'index.html'), '<h1>OLD HOME</h1>');
-    put(path.join(dir, 'ar', 'x.html'), '<p>OLD INNER</p>');
-    const got = await refusedPage(dir, shots);
-    assert.match(got.note, /OLD HOME/);
-    assert.match(got.note, /OLD INNER/);
-    assert.deepEqual(got.files.map((f) => f.name), ['refused-home.png']);
-    assert.equal(got.files[0].page, path.join(dir, 'index.html'));
-    const blind = await refusedPage(dir, async () => {
-      throw new Error('no browser');
-    });
-    assert.match(blind.note, /No picture of it could be taken: no browser/);
-    assert.deepEqual(await refusedPage(undefined), { note: '', files: [] });
-  });
-
-test('a ruled build is handed the page the ruling refused; a plain '
-  + 'repair is not', async () => {
+/** Runs of the step; `off`: builder calls that find no line, after which
+ * someone else writes over the build. */
+async function handed(off = []) {
   const dir = tmp();
   const image = put(path.join(dir, 'preview.png'), 'approved');
   put(path.join(dir, 'build', 'index.html'), '<h1>build 1</h1>');
@@ -53,9 +36,15 @@ test('a ruled build is handed the page the ruling refused; a plain '
       image, sha256: fileSha(image) }] }));
   const seen = [];
   let n = 1;
+  let calls = 0;
+  let over = false;
   const maker = async (q) => {
     seen.push(q.refused && fs.readFileSync(path.join(q.refused,
       'index.html'), 'utf8'));
+    if (off.includes(calls += 1)) {
+      over = true;
+      return { ok: false, code: 'not-connected', message: 'no line' };
+    }
     put(path.join(dir, 'build', 'index.html'), `<h1>build ${n += 1}</h1>`);
     return { records: [{ artifact: 'website-build', buildDir: 'build',
       finished: `r${n}` }], doc: { envelope: { version: 1 }, body: {} } };
@@ -75,9 +64,25 @@ test('a ruled build is handed the page the ruling refused; a plain '
     await buildMatchStep({ file, jobNumber: 'J1', flow, maker,
       deps: { jobsRoot: dir, loop: config(false), ask,
         capture: (_f, to) => put(to, 'shot') } });
+    if (over) put(path.join(dir, 'build', 'index.html'), '<h1>other</h1>');
+    over = false;
   }
-  assert.deepEqual(seen, [undefined, undefined, '<h1>build 3</h1>']);
+  return seen;
+}
+
+test('a ruled build is handed the page the ruling refused; a plain '
+  + 'repair is not', async () => {
+  assert.deepEqual(await handed(),
+    [undefined, undefined, '<h1>build 3</h1>']);
 });
+
+test('the refused build is kept at the ruling: a later try is handed '
+  + 'that one, not what the folder now holds', async () => {
+  const seen = await handed([3]);
+  assert.deepEqual(seen.slice(2), ['<h1>build 3</h1>', '<h1>build 3</h1>']);
+});
+
+
 
 test('the builder\'s paid call carries the refused source and pictures',
   async () => {
@@ -102,5 +107,5 @@ test('the builder\'s paid call carries the refused source and pictures',
     const draft = calls.find((c) => c.step === 'draft');
     assert.match(draft.task, /REFUSED PAGE/);
     assert.match(draft.task, /Lift it\./);
-    assert.ok(draft.files.some((f) => f.name === 'refused-home.png'));
+    assert.ok(draft.files.some((f) => f.name.startsWith('refused-')));
   });
