@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, mock, test } from 'node:test';
 import './lib/ts-load.mjs';
+import { handInOf, keepHandIn } from './lib/hand-in-note.mjs';
 import { holdRuled } from './lib/floor-hold.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { sweepHeld } from './lib/held-sweep.mjs';
@@ -65,3 +66,34 @@ test('a floor talk waiting for its maker says how to hand the piece in',
     assert.equal(more.length, 0);
     assert.match(row.why, /Hand it in with: cd .* #/);
   });
+
+test('a talk whose own file cannot be read keeps its row, whatever a copy says',
+  () => {
+    mock.timers.enable({ apis: ['Date'], now: START });
+    const w = job();
+    put(w.shelf, ruled);
+    mock.timers.setTime(START + 11 * 60_000);
+    sweepHeld(w.file, 'INT-f');
+    put(path.join(w.dir, 'floor', 'verdict-2.json'), { talk: acted });
+    fs.writeFileSync(w.shelf, '{"id');
+    sweepHeld(w.file, 'INT-f');
+    assert.ok(openRows(w.file, 'INT-f').some((r) => r.talk === 'floor:v1'));
+  });
+
+test('with no note the row still says which tool takes the piece', () => {
+  mock.timers.enable({ apis: ['Date'], now: START });
+  const w = job();
+  put(w.shelf, ruled);
+  mock.timers.setTime(START + 11 * 60_000);
+  sweepHeld(w.file, 'INT-f');
+  assert.match(openRows(w.file, 'INT-f')[0].why,
+    /Hand it in with: .*tools\/floor-gate\.mjs/);
+});
+
+test('two ids that read alike keep two notes', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'note-'));
+  keepHandIn(dir, 'floor:v1', 'one');
+  keepHandIn(dir, 'floor/v1', 'two');
+  assert.match(handInOf(dir, 'floor:v1'), /one/);
+  assert.match(handInOf(dir, 'floor/v1'), /two/);
+});
