@@ -4,7 +4,10 @@
 // clock's time for it (talk-due). One row a talk that is held, gone once
 // the talk is over.
 import { rowsOff } from './held-file.mjs';
-import { failedTries, held, silentHeld } from './talk-ruling.mjs';
+import { dueAfter } from './talk-due.mjs';
+import { filed } from './talk-rework.mjs';
+import { failedTries, held, reasked, silentHeld }
+  from './talk-ruling.mjs';
 import { wasRuled } from './talk-seats.mjs';
 import { unsettled, waits } from './talk-state.mjs';
 import { LATER } from './talks.mjs';
@@ -31,6 +34,33 @@ export async function heard(c, t, who, call, read = (x) => x) {
     at: new Date().toISOString(), refusal: true, silent: true });
   await c.save();
   return LATER;
+}
+
+const ON_WORK = 'gave no answer on the new text.';
+const onWork = (x) => x.silent && x.text.endsWith(ON_WORK);
+
+/** No answer on the new text from `who`: filed on `t` as silence, which
+ * is no try. `text`: what the maker had written, kept for the next asking. */
+export async function unanswered(c, t, { who, text }) {
+  if (text) filed(t, t.to, text.record, text.made);
+  t.turns.push({ by: who, kind: 'event', text: `${who} ${ON_WORK}`,
+    at: new Date().toISOString(), refusal: true, silent: true,
+    ...(text && { unchecked: true }) });
+  await c.save();
+}
+
+/** `t` to be asked for its new text again where the time for that has come
+ * (the one rhythm, without end), else undefined. */
+export function rewriteDue(t, at) {
+  const from = t.turns.findLastIndex((x) => x.released) + 1;
+  const turns = t.turns.slice(from);
+  const first = turns.find(onWork);
+  const last = turns.findLast(onWork);
+  if (!first || turns.slice(turns.indexOf(last)).some((x) => x.reasked)
+    || t.acted) return undefined;
+  const asked = turns.filter(onWork).length - 1;
+  const minutes = (Date.parse(at) - Date.parse(first.at)) / 60_000;
+  return minutes >= dueAfter(asked) ? reasked(t, at) : undefined;
 }
 
 /** A call whose own count is kept by the talk (ruling, confirmation): one

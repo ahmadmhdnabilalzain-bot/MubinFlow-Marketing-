@@ -25,7 +25,7 @@ function world() {
   const n = { make: 0 };
   const ask = async ({ task }) => {
     if (task.includes('cannot stay as it is')) { n.make += 1;
-      return { text: '{"document":"The hero line, for phones."}' }; }
+      return { text: '{"kind":"document","document":"For phones."}' }; }
     if (task.includes('Confirm or not')) {
       return { text: '{"settled":true,"words":"ok"}' }; }
     if (task.includes('Rule on it')) return { text: ruled('Name it.', false) };

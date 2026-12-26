@@ -4,7 +4,7 @@
 // (LEDGER 4rd). A website document is not here: it is made again
 // (lib/site-stale.mjs).
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
-import { followRows } from './hand-over-heard.mjs';
+import { followRows, rewriteDue } from './hand-over-heard.mjs';
 import { unfiled } from './hand-over-round.mjs';
 import { handOvers, runHandOvers } from './hand-over.mjs';
 import { SITE_DOCS } from './site-stale.mjs';
@@ -26,9 +26,21 @@ const mine = (order) => (order.talks ?? []).filter((t) => {
  * one whose silent seat is due again, and a filed round not yet asked. */
 function dueNow(file, at) {
   const order = readOrderFile(file);
-  const open = mine(order).filter((t) => unsettled(t));
-  const ids = open.filter((t) => due(t, at)
-    || (wasRuled(t) && t.stands === false && !t.acted && !held(t)))
+  const woken = new Map(mine(order).map((t) => [t.id, rewriteDue(t, at)])
+    .filter(([, t]) => t));
+  if (woken.size) {
+    order.talks = order.talks.map((t) => woken.get(t.id) ?? t);
+    writeOrderFile(file, order);
+  }
+  // every open one that nothing holds: a run may have died on it. One
+  // written to in the last ten minutes may be another run's still
+  const left = (t) => !held(t)
+    && Date.parse(at) - Date.parse(t.turns.at(-1)?.at ?? at) >= 600_000;
+  // a ruled one with a try left is taken at once
+  const tryLeft = (t) => wasRuled(t) && t.stands === false && !t.acted
+    && !held(t);
+  const ids = mine(order).filter((t) => unsettled(t)
+    && (due(t, at) || woken.has(t.id) || left(t) || tryLeft(t)))
     .map((t) => t.id);
   const lost = (order.talks ?? []).filter((t) => {
     const artifact = /^hand-over\/(.+)@\d+>/.exec(t.id)?.[1];

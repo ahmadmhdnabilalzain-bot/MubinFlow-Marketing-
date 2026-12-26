@@ -8,7 +8,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JUDGED_STEPS } from './judged-steps.mjs';
 import { loadLifecycle } from './split.mjs';
+import { objectOf, readSaid, saidWords } from './strict-answer.mjs';
 import { latest, rework } from './talk-rework.mjs';
+import { LATER, worded } from './talks.mjs';
 import { askerSignOff } from './visual-flow-records.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -94,46 +96,77 @@ export async function fileRound(c, h, talk, { record, by }) {
 }
 
 // a maker's no, in the first words of it
-const DECLARE = 'Answer one JSON object only: {"document": "the whole new '
-  + 'text"}. Anything else is read as your answer, never as the document.';
+const DECLARE = 'Answer one JSON object only, in one of two forms: '
+  + '{"kind":"document","document":"the whole new text"} or '
+  + '{"kind":"cannot","why":"your reason"}. Any other shape is no answer.';
 
-const jsonOf = (s) => {
-  try { return JSON.parse(s.trim().replace(/^```(json)?|```$/g, '')); } catch {
-    return undefined;
+/** The maker's answer in its closed form: { document } or { why }; else
+ * undefined, which is no answer. Data beside the kind is taken only where
+ * the record it replaces is data. */
+function answerIn(got, record) {
+  const { value } = objectOf(got, ['kind', 'document', 'why']);
+  if (value?.kind === 'cannot') {
+    const why = saidWords(value.why);
+    return why ? { why } : undefined;
   }
-};
-
-/** The document the maker declared in `got`, else undefined. Data is
- * taken as data only where the record it replaces is data. */
-function declared(got, record) {
-  const doc = jsonOf(got)?.document;
-  if (typeof doc === 'string') return doc;
-  return doc && typeof doc === 'object' && typeof jsonOf(record) === 'object'
-    ? JSON.stringify(doc, null, 2) : undefined;
+  if (value?.kind !== 'document') return undefined;
+  const doc = value.document;
+  if (typeof doc === 'string') {
+    return worded(doc) ? { document: doc } : undefined;
+  }
+  const data = (v) => v !== null && typeof v === 'object';
+  return data(doc) && data(objectOf(record).value)
+    ? { document: JSON.stringify(doc, null, 2) } : undefined;
 }
 
 /** The talk's `act`: the rework. `fileRound` files what it made. */
-export function nextRound(c, h, { record, write, check }) {
+export function nextRound(c, h, { record, write, check, silent }) {
+  // one ask: a verdict that cannot be read is no answer
+  const checked = async (task) => {
+    if (!silent) return check(task);
+    let got;
+    try {
+      got = await check(task);
+    } catch (e) {
+      c.broke ??= e;
+    }
+    return got !== undefined && readSaid(got).kind !== 'unreadable'
+      ? got : LATER;
+  };
   // what is not text no seat can write again: the talk holds
   const text = !record.includes('\0');
   const one = h.files.length === 1;
   const keep = one ? '' : ' Keep every "--- file ---" heading line.';
   const old = bare(h, record);
-  return rework({ record: old, save: c.save, check,
+  return rework({ record: old, save: c.save, check: checked,
+    unchecked: silent && ((t, made) =>
+      silent(t.id, h.reader, { record: old, made })),
     write: async (task, t) => {
-      const got = text
-        ? String(await write(`${task}${keep}\n${DECLARE}`) ?? '') : '';
-      const made = declared(got, old);
-      if (made === undefined) {
-        // what it said instead is its answer of the talk, never a document
-        if (got.trim()) {
-          t.turns.push({ by: t.to, kind: 'event',
-            text: `Gave no new document but: ${got.trim().slice(0, 2000)}`,
-            at: new Date().toISOString() });
-        }
+      // what is not text no seat can write again: the talk holds
+      if (!text) return '';
+      // a caller with no clock of its own for silence keeps plain text
+      if (!silent) {
+        const plain = String(await write(`${task}${keep}`) ?? '');
+        if (!one && !split(h.files, plain)) return '';
+        return one ? plain.replace(new RegExp(HEAD, 'm'), '') : plain;
+      }
+      let got;
+      try {
+        got = answerIn(await write(`${task}${keep}\n${DECLARE}`), old);
+      } catch (e) {
+        c.broke ??= e;
+      }
+      if (got?.why) {
+        t.turns.push({ by: t.to, kind: 'event',
+          text: `Gave no new document: ${got.why}`,
+          at: new Date().toISOString() });
         return '';
       }
-      if (!one && !split(h.files, made)) return '';
-      return one ? made.replace(new RegExp(HEAD, 'm'), '') : made;
+      if (!got || (!one && !split(h.files, got.document))) {
+        silent(t.id, t.to);
+        return LATER;
+      }
+      return one ? got.document.replace(new RegExp(HEAD, 'm'), '')
+        : got.document;
     } });
 }

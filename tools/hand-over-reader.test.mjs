@@ -1,0 +1,101 @@
+// The seats' answers to a hand-over in closed forms, and silence on the
+// clock's one rhythm without end. Stand-in seats.
+import 'tsx';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { doc, NEW, world } from './lib/hand-over-silent-testkit.mjs';
+
+const filed = (w) => w.order().records.filter((r) => r.reworked)
+  .map((r) => fs.readFileSync(path.join(w.dir, r.files[0]), 'utf8'));
+const count = (w, k) => w.calls.filter((c) => c === k).length;
+/** `hours` pass, the clock looking every six. */
+async function pass(w, hours) {
+  for (let h = 0; h < hours; h += 6) {
+    w.later(361);
+    await w.clock();
+  }
+}
+
+for (const said of ["Happy to help, but I'd leave v1 as it is.",
+  'I’m unable to change it.', 'Which screen do you mean?',
+  '{"document":"A line."}', '{"kind":"other","document":"A line."}',
+  '{"kind":"document","document":"..."}']) {
+  test(`F1 not the closed form, nothing filed: ${said}`, async () => {
+    const w = world({ make: () => said });
+    await w.run();
+    assert.deepEqual(filed(w), []);
+    assert.equal(w.rows().length, 1);
+  });
+}
+
+for (const text of ['No. 1 choice for Dubai families.',
+  'Sorry we missed you. Book a new visit today.']) {
+  test(`F2 a declared document is filed whatever it opens with: ${text}`,
+    async () => {
+      const w = world({ make: () => doc(text) });
+      await w.run();
+      assert.deepEqual(filed(w), [text]);
+    });
+}
+
+test('F1 "cannot" is an answer and counts as a try', async () => {
+  const w = world({ make: () => '{"kind":"cannot","why":"No facts."}' });
+  await w.run();
+  await w.run();
+  assert.deepEqual(filed(w), []);
+  assert.equal(count(w, 'make'), 2);
+  assert.equal(w.rows().length, 1);
+});
+
+for (const [seat, k] of [['maker', 'make'], ['checker', 'check']]) {
+  test(`F3 a silent ${seat} of the new text is asked without end`,
+    async () => {
+      const w = world({ [k]: () => '' });
+      await w.run();
+      if (k === 'make') assert.equal(count(w, k), 1, 'once at hour 0');
+      await pass(w, 72);
+      const at72 = count(w, k);
+      await pass(w, 72);
+      assert.ok(count(w, k) >= at72 + 8, `${at72} then ${count(w, k)}`);
+      assert.equal(w.rows().length, 1);
+      // silence was no try: its answer is still taken
+      w.seats[k] = k === 'make' ? () => doc(NEW)
+        : () => '{"settled":true,"words":"I take it."}';
+      await pass(w, 24);
+      assert.deepEqual(filed(w), [NEW]);
+      assert.deepEqual(w.rows(), []);
+    });
+}
+
+for (const words of ['...', '👍', '✓']) {
+  test(`F4 a verdict of no words is no answer: ${words}`, async () => {
+    const w = world({ read: () => JSON.stringify({ 'website-design':
+      { usable: true, words } }) });
+    await w.run();
+    assert.equal(w.rows().length, 1);
+    const asked = w.calls.length;
+    await w.run();
+    await w.clock();
+    assert.equal(w.calls.length, asked);
+  });
+}
+
+test('F5 a run killed early leaves a talk the clock takes up', async () => {
+  const real = fs.renameSync;
+  for (let k = 2; k <= 13; k += 1) {
+    const w = world({});
+    let writes = 0;
+    fs.renameSync = (...a) => {
+      writes += 1;
+      if (writes >= k) throw new Error('killed');
+      return real(...a);
+    };
+    await w.run().finally(() => { fs.renameSync = real; });
+    if (!(w.order().talks ?? []).length) continue;
+    await pass(w, 42);
+    assert.ok(filed(w).length === 1 || w.rows().length === 1,
+      `killed at write ${k}: ${w.calls.join(',')}`);
+  }
+});

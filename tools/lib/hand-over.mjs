@@ -13,7 +13,9 @@ import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
 import { against } from './talk-ruling.mjs';
-import { followRows, heard, quietly } from './hand-over-heard.mjs';
+import { followRows, heard, quietly, unanswered }
+  from './hand-over-heard.mjs';
+import { saidWords } from './strict-answer.mjs';
 import { newWords } from './talk-maker.mjs';
 import { awaitsSign, fileRound, nextRound, unsigned }
   from './hand-over-round.mjs';
@@ -170,7 +172,7 @@ const askAll = (c, reader, list) => seatCall(c, reader,
 
 const verdict = (got, name) => {
   const v = got?.[name];
-  if (typeof v?.usable !== 'boolean' || !String(v.words ?? '').trim()) {
+  if (typeof v?.usable !== 'boolean' || !saidWords(v.words)) {
     throw new Error(`hand-over: no verdict on ${name}`);
   }
   return { settled: v.usable, words: v.words };
@@ -180,6 +182,7 @@ const verdict = (got, name) => {
  * `hold`: file that verdict and ask no maker yet. */
 async function talkOf(c, talks, h, first, hold) {
   let seen = first;
+  let mute;
   const about = (x) => `${h.artifact} v${h.version}\n${textOf(c.dir, h)}\n\n`
     + x.turns.map((t) => `${t.by}: ${t.text}`).join('\n');
   const talk = await settle(talks, { id: idOf(h, h.reader),
@@ -200,16 +203,18 @@ async function talkOf(c, talks, h, first, hold) {
     again: (words, x) => (hold ? null : heard(c, x, h.maker,
       () => seatCall(c, h.maker,
         `${about(x)}\n\nAnswer the open question.`),
-      (got) => String(got ?? '').trim())),
+      saidWords)),
     rule: (x) => quietly(c, x.ruler, () => seatCall(c, x.ruler,
       `${about(x)}\n\nRule on it. ${RULE_ASK}`)),
     // one road a talk: a website document is made again by make
     act: PRODUCER[h.artifact] ? async () => LATER : nextRound(c, h, {
       record: textOf(c.dir, h, Infinity),
+      silent: (id, who, text) => { mute = { who, text }; },
       write: (task) => seatCall(c, h.maker, task),
       check: (task) => seatCall(c, h.reader, task) }),
     have: (who, x) => quietly(c, who, () => seatCall(c, who, `${about(x)}\n\n`
       + `The ruling: ${x.answer}\n${HAVE_ASK}`)) });
+  if (mute) await unanswered(c, talk, mute);
   if (!PRODUCER[h.artifact]) {
     await fileRound(c, h, talk, { record: textOf(c.dir, h, Infinity),
       by: h.reader });
