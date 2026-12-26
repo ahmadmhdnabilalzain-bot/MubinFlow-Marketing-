@@ -5,6 +5,7 @@
 // ruled on again, three rulings at most; a silent seat gets three askings
 // in all. Then the talk holds, no seat is called and the account manager
 // is told once. No talk closes without each side's own confirmation.
+import { marketingTalkWoken } from "./talks-wake";
 import {
   marketingSaid,
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
@@ -153,6 +154,8 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       if (w.ok) [t, version] = [to, w.version];
       return w.ok;
     };
+    const woke = await marketingTalkWoken(store, client, t, now);
+    if (woke !== t && !await keep(woke)) continue;
     const asked = new Set<string>();
     for (let seat = next(t, asked); seat; seat = next(t, asked)) {
       const m = await moveOf(t, seat, seats, now);
@@ -168,6 +171,8 @@ export async function marketingTeamTalkRun(store: MarketingStore,
       // a new ruling is a new question for each side
       if (m.talk.turns.at(-1)?.kind === "ruling"
         || m.talk.turns.at(-2)?.kind === "ruling") asked.clear();
+      // a wake is one asking: the rest goes on at the next pass
+      if (woke !== got.record) break;
     }
     if (held(t) && !await marketingTalkHeldAlarm(store, client, t,
       `talk ${t.id} on a team matter is held: ${t.question}`, now)) {

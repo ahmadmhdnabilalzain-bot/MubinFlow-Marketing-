@@ -19,9 +19,12 @@ import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
 import {
-  marketingTalksOwed, marketingTalkTask, marketingTalkTurns,
-  marketingTellUnclosed, marketingUnclosedMark,
+  marketingTalksOwed, marketingTalkTask, marketingTellUnclosed,
+  marketingUnclosedMark,
 } from "./talks-unclosed";
+import {
+  marketingAskAgain, marketingCloseRun,
+} from "./talks-confirm-wait";
 
 type Ports = MarketingOrchestratorPorts;
 type Deps = MarketingOrchestratorDeps;
@@ -90,20 +93,6 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
     && t.record.blockedReason === "consult";
 }
 
-/** The talk is still this seat's to move: queued again, or, its turns
- * used up, held and told. */
-async function askAgain(p: Ports, task: MarketingTask) {
-  if (!(await marketingTalkTurns(p.store, task)).spent) {
-    await marketingSetTask(p.store, task.client, task.id, "queued");
-    return;
-  }
-  const now = await p.clock.now();
-  await marketingSetTask(p.store, task.client, task.id, "blocked", {
-    reason: "no-progress", note: "a talk is still open",
-    at: now.ok ? now.instant : "1970-01-01T00:00:00.000Z" });
-  await marketingTellUnclosed(p, task.client, task.id);
-}
-
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   task: MarketingTask) {
   try {
@@ -139,12 +128,12 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
   }
   const waits = await waitsForColleague(p, client, task.id);
   const owed = waits ? []
-    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+    : await marketingTalksOwed(p.store, task);
   const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
     await failedRun(p, task, owed.length > 0
       ? marketingUnclosedMark(owed, r.message) : r.message);
-    if (again) await askAgain(p, task);
+    if (again) await marketingAskAgain(p, task);
     else await marketingSetTask(p.store, client, task.id, "failed");
     await tellOnce(p, client, task.id, "failed");
     return "failed";
@@ -163,8 +152,8 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
-  if (again) await askAgain(p, task);
-  else if (!waits) await marketingSetTask(p.store, client, task.id, state);
+  if (again) await marketingAskAgain(p, task);
+  else if (!waits) await marketingCloseRun(p, task, state, owed.length > 0);
   if (state === "failed") await tellOnce(p, client, task.id, "failed");
   return state;
 }

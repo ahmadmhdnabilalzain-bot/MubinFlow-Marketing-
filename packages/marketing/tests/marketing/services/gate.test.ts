@@ -78,13 +78,14 @@ describe("the release gate", () => {
   for (const stands of [true, false]) {
     it(`takes a ruling that the piece ${stands ? "stands" : "does not"}`,
       async () => {
-        const notes: string[][] = [];
+        const notes: string[][] = [], old: string[][] = [];
         const ruler = { rule: async () => ({ stands,
           words: "Say it in plain words." }),
         have: async () => ({ confirmed: true, words: "I have it." }) };
         const bad = session({ bad: true });
         const r = await marketingGate(base, { session: bad, ruler,
           rewrite: async (p, back) => {
+            old.push(p.lines);
             notes.push(back.notes);
             return { lines: p.lines, words: "I changed it." };
           } });
@@ -92,6 +93,9 @@ describe("the release gate", () => {
         // only a text that does not stand is sent back with the ruling
         expect(notes.at(-1)!.join()).toEqual(expect.stringContaining(
           stands ? "" : "Say it in plain words."));
+        // beside the words it is to change
+        expect(old.at(-1)!.length).toBeGreaterThan(0);
+        expect(old.at(-1)).toEqual(old[0]);
       });
   }
   it("leaves out text the readers still fail after the rewrite",

@@ -16,6 +16,9 @@ import {
   marketingTalkAnewId, marketingTalkOldOwed, marketingTalkOldStuck,
 } from "./talks-before";
 import { marketingActHeld, marketingActTask } from "./talks-acted";
+import {
+  MARKETING_TALK_WAIT, marketingConfirmedTasksEnd,
+} from "./talks-confirm-wait";
 import { marketingTalkSettle, marketingTalkStuck } from "./talks-alarm";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
@@ -129,6 +132,7 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
   client: string, now: string): Promise<number> {
   const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return 0;
+  await marketingConfirmedTasksEnd(ops, client);
   let taken = await askAnew(ops, client, now);
   // a task to act that ended without the act: never a silent hold
   const owed = await ops.list(client, "consult", marketingTalkDue);
@@ -142,7 +146,8 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
     for (const who of marketingTalkWaits(c)) {
       const t = await ops.get(client, "task", taskOf(c, who));
       if (!t.ok || t.record.agent !== who || t.record.artifact === "consult"
-        || !["done", "cancelled"].includes(t.record.state)) continue;
+        || !(["done", "cancelled"].includes(t.record.state)
+          || t.record.blockedNote === MARKETING_TALK_WAIT)) continue;
       const r = await again(ops, client, c.id,
         { now, period: t.record.period! });
       if (r === true) taken += 1;

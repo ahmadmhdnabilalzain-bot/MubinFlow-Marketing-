@@ -39,10 +39,13 @@ const FORM = async () => ({ goal: "more walk-ins" });
 
 function door(versions: string[], read: PanelRead) {
   const r = rig();
-  const notes: string[] = [];
+  const notes: string[] = [], olds: string[] = [];
   const preview = adsPreviewOver(r.e as never, preflightMaker(r.e as never,
     async (_c, _o, _p, change) => {
-      if (change) notes.push(`${change.from}: ${change.note}`);
+      if (change) {
+        notes.push(`${change.from}: ${change.note}`);
+        olds.push(change.old.text.en);
+      }
       return [ad(versions[Math.min(notes.length, versions.length - 1)]!)];
     }, read, FORM, () => START), () => START);
   const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
@@ -54,7 +57,7 @@ function door(versions: string[], read: PanelRead) {
     await r.records.put(ADS_TALKS, key, { ...was,
       talks: was.talks.map((t) => marketingTalkRetry(t, START)) });
   };
-  return { r, notes, preview, talks, retry };
+  return { r, notes, olds, preview, talks, retry };
 }
 const turns = (t: AdsTalks["talks"][number], kind: string) =>
   t.turns!.filter((x) => x.kind === kind);
@@ -109,6 +112,9 @@ describe("the reader's point is told to the writer and confirmed", () => {
       .toEqual(["copywriter", "quality-reviewer"]);
     expect(t!.state).toBe("confirmed");
     expect(d.notes).toHaveLength(4);
+    // the writer gets the ruling whole and the ad it was ruled on
+    expect(d.notes.at(-1)).toBe("reader: the manager ruled: plain");
+    expect(d.olds.at(-1)).toBe(BAD);
   });
   it("lets the ruling hold an ad but never lift the claims gate", async () => {
     for (const [text, ruling, held] of [["Stuff in Dubai.", "stop", true],

@@ -174,6 +174,9 @@ describe("the click cap before the plan", () => {
     await w.r.pay();
     await w.run();
     expect(w.notes.at(-1)).toBe("Set it lower.");
+    // beside the cap that was ruled on, not the first one
+    const bid = vi.mocked(w.r.ports.bid!).mock.calls;
+    expect(bid.at(-1)![2].bid).toEqual({ aed: 3, why: "reason 3" });
     expect(w.notes).toHaveLength(4);
     expect((await w.talks())[0]!.state).toBe("confirmed");
     expect((await w.state()).plan.platforms[0].bid.why).toBe("reason 4");

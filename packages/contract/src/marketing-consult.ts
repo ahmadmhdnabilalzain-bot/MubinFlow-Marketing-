@@ -103,7 +103,7 @@ const Turn = z.strictObject({
   released: z.boolean().optional(),
   /** A missing confirmation is asked again: askings new, tries kept. */
   reasked: z.boolean().optional(),
-  /** A hold for saying nothing: the only kind the clock wakes. */
+  /** A hold for saying nothing: waking the seat lifts it. */
   silent: z.boolean().optional(),
 });
 export type MarketingTalkTurn = z.infer<typeof Turn>;
@@ -142,6 +142,8 @@ export const MarketingConsult = z.strictObject({
   jobNumber: text(1, 70).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
+  /** Which of that order's chats: one order has a chat a service. */
+  service: boundedText(1, 40, "id").optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
   /** The ruling's outcome: false, the maker acts on it first. */

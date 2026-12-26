@@ -163,12 +163,13 @@ describe("support: a matter passed up is confirmed back", () => {
   });
   const spoken = (t: { turns?: { kind: string; text: string }[]
     | undefined }) => (t.turns ?? []).filter((x) => x.kind !== "event");
-  it("to management: the answer is the seat's draft, not the code's line",
+  it("to management: the passing seat reads all the client would",
     async () => {
       const x = await supportTalk(false);
       const t = await only(x.r, "support");
-      expect(spoken(t).map((u) => u.text))
-        .toEqual(["We have sent it again."]);
+      const [said] = spoken(t).map((u) => u.text);
+      expect(said).toMatch(/^We have sent it again\..*management/);
+      expect(said).toContain("\nArabic: ");
     });
   it("asks a seat with no words three times, then holds", async () => {
     let asked = 0;
@@ -204,19 +205,21 @@ describe("support: a matter passed up is confirmed back", () => {
     expect(got.ok && got.records.map((a) => [a.record.kind,
       a.record.owner])).toEqual([["talk-held", "account-manager"]]);
   });
-  it("tells it once, and only after a matter is passed up", async () => {
+  it("tells it once, a first seat's own reply too", async () => {
     const x = await supportTalk();
     await marketingAnswerSupport(x.env, drafts(true));
     expect(await talks(x.r)).toHaveLength(1);
     const y = await supportTalk(true, async () => ({ ok: true,
       en: "Here it is.", ar: "تفضل.", settled: true }));
-    expect(await talks(y.r)).toHaveLength(0);
+    const [own] = await talks(y.r);
+    expect([await talks(y.r).then((l) => l.length), own!.asker !== own!.to])
+      .toEqual([1, true]);
   });
   it("the seat above asked again answers again", async () => {
     const x = await supportTalk();
     const t = await only(x.r, "support");
     await close(x.r, t.id, t.asker, false, "Was it opened?");
-    expect((await answer(x.r, t.id, t.to, "Yes.")).ok).toBe(true);
+    expect((await answer(x.r, t.id, t.to, "Yes.\nArabic: نعم.")).ok).toBe(true);
     expect((await close(x.r, t.id, t.asker, true)).ok).toBe(true);
     expect(await hold(x.r)).toBe("");
   });

@@ -163,5 +163,8 @@ export * from "./spike-words";
 export * from "./spike-detect";
 export * from "./spike-alarm";
 export * from "./talk-mark";
+export * from "./talk-wake";
 export * from "./talks";
+export * from "./talk-acts";
+export * from "./talk-mark";
 export * from "./talk-verdict";

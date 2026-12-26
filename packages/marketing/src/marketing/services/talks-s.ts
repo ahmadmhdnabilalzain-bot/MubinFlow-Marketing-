@@ -4,8 +4,9 @@
 import { marketingDayPeriodKey } from "@payroll/contract";
 import {
   marketingSaid,
-  marketingTalkActed, marketingTalkAgain,
-  marketingTalkDue, marketingTalkAnswer, marketingTalkConfirm,
+  marketingTalkAgain,
+  marketingTalkDue, marketingTalkFile, marketingTalkFiled,
+  marketingTalkRead, marketingTalkAnswer, marketingTalkConfirm,
   marketingTalkOpen, marketingTalkRule, marketingTalkUnclear,
   marketingTalkVague,
   type MarketingTalk,
@@ -14,6 +15,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 } from "../ports";
+import { marketingBuildUnproven } from "./build-new";
 import { marketingKeyedId } from "./common";
 import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 import { marketingTalkFollow } from "./talks";
@@ -51,7 +53,9 @@ export async function marketingTalkTell(store: MarketingStore,
 }
 
 export type MarketingBuildCheck = { client: string; job: string;
-  round: number; maker: string; reviewer: string; now: string };
+  round: number; maker: string; reviewer: string; now: string;
+  /** The hash of the built folder the code handed the reviewer. */
+  handed?: string | undefined };
 /** The reviewer asks a change, the maker says it is made, or the
  * reviewer passes it: that pass is the confirmation. A talk gone up is
  * ruled, and each side confirms in its own words (`by`). */
@@ -60,12 +64,21 @@ export type MarketingBuildMove =
 
 const next = (t: MarketingTalk, i: MarketingBuildCheck,
   move: MarketingBuildMove, words: string, by: string,
-  stands?: boolean) => {
-  // after "does not stand" the maker's word is no act: only the
-  // reviewer's pass on the site as it then stands is
-  if (move === "passed" && marketingTalkDue(t)) {
-    return marketingTalkActed(t,
-      { event: "the reviewer passed the change then on record" }, i.now);
+  stands?: boolean, unproven?: string | null) => {
+  if (move === "passed" && unproven) {
+    return { ok: false as const, unproven: true, why: unproven };
+  }
+  // after "does not stand": the maker hands a change in, then the
+  // reviewer's pass is the act, only of a build that is really new
+  if (move !== "confirmed" && move !== "ruled" && marketingTalkDue(t)) {
+    if (move === "made") return marketingTalkFile(t, words, i.now);
+    if (marketingTalkFiled(t) && (move === "passed" || move === "asked")) {
+      return marketingTalkRead(t, i.reviewer, move === "passed", words,
+        i.now);
+    }
+    if (move === "passed") {
+      return { ok: false as const, why: "no change was handed in" };
+    }
   }
   if (move === "made") {
     return marketingTalkAnswer(t, i.maker, words, i.now);
@@ -110,6 +123,8 @@ export async function marketingBuildTalk(store: MarketingStore,
   const id = marketingBuildTalkId(i.client, i.job, i.round);
   const words = marketingSaid(said);
   const period = await marketingTalkPeriod(store, i.client, i.now);
+  const unproven = move === "passed" ? await marketingBuildUnproven(store,
+    i.client, i.job, id, i.handed) : null;
   return store.transaction(i.client, async (tx) => {
     const got = await tx.get(i.client, "consult", id);
     if (!got.ok) {
@@ -120,8 +135,14 @@ export async function marketingBuildTalk(store: MarketingStore,
         to: i.maker, question: words, jobNumber: i.job }, i.now));
       return made.ok ? marketingOk({}) : made;
     }
-    const m = next(got.record, i, move, words, by, stands);
-    if (!m.ok) return marketingOk({});
+    const m = next(got.record, i, move, words, by, stands, unproven);
+    if (!m.ok) {
+      return !("unproven" in m) || await marketingTalkHeldAlarm(
+        tx as unknown as MarketingStore, i.client, got.record,
+        `${m.why}; the order is held`, i.now)
+        ? marketingOk({ held: m.why }) : marketingRefuse("store-failed",
+          "nobody was told");
+    }
     // two askings and still no word on it: the account manager is told
     if (move === "unclear" && marketingTalkUnclear(m.talk, by)
       && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
