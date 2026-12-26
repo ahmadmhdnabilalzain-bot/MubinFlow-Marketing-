@@ -11,14 +11,14 @@ import { sweepHeld } from './lib/held-sweep.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 import { onNewWork, Refused, reopen } from './lib/talk-ruling.mjs';
-import { LATER, settle } from './lib/talks.mjs';
+import { LATER, settle, talkProblems } from './lib/talks.mjs';
 
 const T0 = Date.parse('2026-12-01T08:00:00Z');
 const STEP = 5;
 const iso = (m) => new Date(T0 + m * 60_000).toISOString();
 
 /** `maker(minute)`: 'silent', 'no', 'same' or 'do'. */
-function world(maker) {
+function world(maker, free = true) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'maker-clock-'));
   const order = path.join(dir, 'order.json');
   fs.writeFileSync(order, '{}');
@@ -30,7 +30,7 @@ function world(maker) {
     if (how === 'no') throw new Refused('I will not.');
     if (how === 'do') w.made += 1;
     return 'Here it is.';
-  }, { free: true });
+  }, { free });
   w.spec = { id: 'copy-review:p1', channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter', about: 'x',
     answer: 'y', spent: true, read: async () => LATER,
@@ -84,6 +84,21 @@ for (const [name, how] of [['refuses', 'no'],
       assert.ok(!w.mark(w.rows())[0].clock, 'no further wake');
     });
 }
+
+test('a paid make that throws twice: two calls, one row that says so',
+  async () => {
+    const w = world(() => 'silent', false);
+    await w.pass();
+    assert.equal(w.calls.length, 2);
+    assert.equal(w.rows().length, 1);
+    assert.match(talkProblems(w.talks)[0], /tried twice, nothing came back/);
+  });
+
+test('a maker that refuses is not said to have sent nothing', async () => {
+  const w = world(() => 'no', false);
+  await w.pass(60);
+  assert.doesNotMatch(talkProblems(w.talks)[0], /nothing came back/);
+});
 
 test('the order clock wakes a silent maker\'s row', async () => {
   const w = world((m) => (m ? 'do' : 'silent'));

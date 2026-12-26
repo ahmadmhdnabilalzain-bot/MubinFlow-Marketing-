@@ -155,6 +155,7 @@ export async function confirmHad(r, t, spec, at, file) {
 
 const APPLIED = 'New work came on the ruling.';
 const DIED = 'the run stopped during it';
+const LOST = 'nothing came back: ';
 export const SILENT = 'The one who asked gave no answer on the new work.';
 
 /** What the maker must do: the ruling, then what the one who asked said
@@ -180,8 +181,10 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   try {
     words = await make(order, t);
   } catch (e) {
-    return { nothing: true, why: e.message,
-      ...(free && !(e instanceof Refused) ? { mute: true } : {}) };
+    if (e instanceof Refused) return { nothing: true, why: e.message };
+    // a make may have been paid: it counts, and is said to have sent none
+    return free ? { nothing: true, why: e.message, mute: true }
+      : { nothing: true, why: `${LOST}${e.message}` };
   }
   if (words === LATER) return LATER;
   if (laid(await work()) === was) return { nothing: true };
@@ -240,7 +243,10 @@ export function failedTries(t) {
       else if (out.at(-1) === DIED) out[out.length - 1] = 'nothing new came';
     }
   }
-  return out.map((why, i) => `try ${i + 1}: ${why}`).join('; ');
+  const none = out.length === 2
+    && out.every((why) => why === DIED || why.startsWith(LOST));
+  return [...(none ? ['tried twice, nothing came back'] : []),
+    ...out.map((why, i) => `try ${i + 1}: ${why}`)].join('; ');
 }
 
 /** A wake for the silent asker: the same work, one asking; past its
