@@ -1,5 +1,6 @@
 // "Ask for a change" through the real service: a maker is given the
-// client's words, or the account manager has one row with them.
+// client's words, or the account manager has one row with them. The same
+// request sent twice is one.
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
@@ -23,10 +24,15 @@ describe("a change the client asks", () => {
       chosen: "minor" });
 
     let from = m.prompts.length;
-    const first = await ask(W1, await m.post(1), randomUUID());
+    const one = await m.post(1);
+    const first = await ask(W1, one, randomUUID());
     await m.ticks();
-    console.log("POST", JSON.stringify(first),
-      JSON.stringify(await reached(m, W1, from)));
+    expect(first).toMatchObject({ ok: true });
+    expect(await reached(m, W1, from)).toMatchObject({ rows: 1 });
+    // the same request pressed again is the same request
+    await ask(W1, one, randomUUID());
+    await m.ticks();
+    expect(await reached(m, W1, from)).toMatchObject({ rows: 1 });
 
     from = m.prompts.length;
     const docs = await m.store.list(CLIENT, "document");
@@ -43,8 +49,9 @@ describe("a change the client asks", () => {
       if ((second as { ok: boolean }).ok) { sent = e.artifact; break; }
     }
     await m.ticks();
-    console.log("DOCUMENT", sent, JSON.stringify(second),
-      JSON.stringify(await reached(m, W2, from)));
+    const doc = await reached(m, W2, from);
+    expect(sent).not.toBe("");
+    expect(doc.makers).toBeGreaterThan(0);
 
     const again = await m.post(2);
     await ask("one small change first", again, randomUUID());
@@ -52,10 +59,10 @@ describe("a change the client asks", () => {
     from = m.prompts.length;
     const last = await ask(W3, await m.asksAgain(again.post),
       randomUUID());
-    const n = 2;
+    expect(last).toMatchObject({ code: "request-routing" });
     await m.ticks();
-    console.log("PAST", n, JSON.stringify(last),
-      JSON.stringify(await reached(m, W3, from)));
-    expect(first).toBeTruthy();
+    expect(await reached(m, W3, from)).toMatchObject({ rows: 1 });
+    await ask(W3, again, randomUUID());
+    expect(await reached(m, W3, from)).toMatchObject({ rows: 1 });
   }, 300_000);
 });

@@ -3,6 +3,7 @@
 // client's queue; a document goes back through the status machine. The
 // comment is kept as a record the maker and the operator read, and an
 // audit entry says who asked.
+import { marketingSentBackRow } from "./sent-back";
 import type { MarketingSigner } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import {
@@ -118,8 +119,15 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
       ...(i.revision && i.about.type === "piece"
         ? { revision: i.revision } : {}),
       wordsData: i.wordsData, at: seat.now });
-    return w.ok || w.code === "exists" ? marketingOk({})
-      : marketingActRefuse("store-failed", w.message);
+    if (!w.ok && w.code !== "exists") {
+      return marketingActRefuse("store-failed", w.message);
+    }
+    // a post has no maker that takes it back by itself
+    if (i.about.type === "piece") {
+      await marketingSentBackRow(s, i.client, `sent back ${i.id}`,
+        "The client asks a change on a post.", i.wordsData, seat.now);
+    }
+    return marketingOk({});
   });
   if (!tx.ok) return tx as never;
   const refers = i.about.type === "piece" ? i.about.action

@@ -1,5 +1,6 @@
 // The task of a step: made once, run once, and never run again when
 // the step stayed open after its run.
+import type { MarketingStoreOps } from "../ports";
 import {
   marketingVisualKindOf,
   type MarketingAgentId,
@@ -88,6 +89,18 @@ function returned(s: MarketingStep, v: MarketingView):
   return { status: d.envelope.status, by, notes, blocking };
 }
 
+/** `back` with what the client wrote in sending that version back. */
+async function withTheirs(tx: MarketingStoreOps, client: string,
+  s: MarketingStep, back: MarketingReturned | undefined) {
+  if (!back || s.kind !== "submit") return back;
+  const sent = await tx.list(client, "client-change", (c) =>
+    c.about.type === "document" && c.about.artifact === s.artifact
+    && c.about.version === s.version && c.about.key === s.key);
+  const last = sent.ok ? sent.records.map((r) => r.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  return last ? { ...back, theirs: last.wordsData } : back;
+}
+
 /** The floor sector of the order, for a step on a judged piece (LEDGER
  * 4pi): the sector the intake recorded on the client brief, never one
  * guessed from the facts; null for any other piece. */
@@ -128,7 +141,8 @@ export async function marketingEnsureTask(store: MarketingStore,
     const sector = sectorOf(s, v);
     const built = builtFrom(s, v);
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),
-      returned(s, v), marketingBriefLine(s, v) + (lessons?.() ?? ""));
+      await withTheirs(tx, client, s, returned(s, v)),
+      marketingBriefLine(s, v) + (lessons?.() ?? ""));
     const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact
       && b.version === d.envelope.version)));

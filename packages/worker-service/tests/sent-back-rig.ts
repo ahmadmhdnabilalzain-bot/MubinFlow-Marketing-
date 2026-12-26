@@ -61,10 +61,13 @@ async function madePost() {
 export async function month() {
   const prompts: string[] = [];
   const inner = scripted();
-  const session = { ...inner, run: async (q: any) => {
-    prompts.push(`${q.system}\n${q.first}`);
-    return inner.run(q);
-  } };
+  const session = (t: any) => {
+    const s = inner(t);
+    return { run: async (q: any) => {
+      prompts.push(`${q.system}\n${q.first}`);
+      return s.run(q);
+    } };
+  };
   const c = movingClock("2026-12-07T09:00:00.000Z");
   const p = await open({ clock: c.clock, folder: tempRun(),
     session: session as never });

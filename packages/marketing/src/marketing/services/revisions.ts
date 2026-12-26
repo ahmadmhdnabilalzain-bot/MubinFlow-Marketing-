@@ -6,6 +6,8 @@
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one stored on the period's approved plan, so
 // the count is read from what was kept, never from memory.
+import { marketingPrint } from "./consent-record";
+import { marketingSentBackRow } from "./sent-back";
 import { marketingCardRefusal } from "./card-words";
 import { marketingPeriodHas } from "@payroll/contract";
 import {
@@ -130,6 +132,17 @@ async function orderFor(d: Deps, a: RevisionAsk,
     reason: v.reason, reasonData: v.message,
     wordsData: a.words, state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
+  // a change already taken with these words is that request pressed again
+  const taken = await d.store.list(a.client, "client-change", (c) =>
+    c.about.type === "piece" && c.about.post === a.piece
+    && c.wordsData === a.words);
+  if (w.ok && !(taken.ok && taken.records.length)) {
+    // the same words on the same piece are one row, however often sent
+    const same = marketingPrint(Buffer.from(`${a.piece}\n${a.words}`));
+    await marketingSentBackRow(d.store, a.client, `past allowance ${same}`,
+      "The client asks a change past what the package includes.", a.words,
+      (d.now ?? (() => new Date().toISOString()))());
+  }
   return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
     message: v.message, order: a.id,
     ...(v.offer ? { offer: v.offer } : {}) }
