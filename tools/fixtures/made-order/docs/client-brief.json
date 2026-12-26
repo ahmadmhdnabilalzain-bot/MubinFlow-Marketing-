@@ -30,6 +30,11 @@
    "zone": "mainland",
    "address": "Al Majaz, Sharjah",
    "website": "nakhla.example",
+   "licenceAuthority": "Sharjah Economic Development Department",
+   "licenceNumber": "7001234",
+   "phone": "+971 6 000 0000",
+   "customerLanguageShare": "About half each, as the client states",
+   "contractStart": "2026-12-01",
    "business": "Two systems for UAE shops and clinics: stock and bookings",
    "markets": [
     "Sharjah",
@@ -41,27 +46,538 @@
    ],
    "serviceLines": [
     "Website"
+   ],
+   "businessModel": {
+    "$lines": [
+     "Fees per demo and per plan programme;",
+     "no memberships"
+    ]
+   },
+   "revenueDrivers": [
+    "First demos that become programmes",
+    "Repeat stock sessions",
+    "Upgrades on a owner's advice"
    ]
   },
   "offerAndSalesProcess": {
    "heroStock": [
     {
      "product": "Nakhla - Stock",
-     "inStock": true
+     "inStock": true,
+     "source": "Mariam, in the chat",
+     "date": "2026-12-01"
     },
     {
      "product": "Nakhla - Bookings",
-     "inStock": true
+     "inStock": true,
+     "source": "Mariam, in the chat",
+     "date": "2026-12-01"
     }
    ],
    "enquiryChannels": [
     "phone",
     "whatsapp"
-   ]
+   ],
+   "pricePoints": [
+    {
+     "item": "First visit",
+     "amount": "650.00"
+    },
+    {
+     "item": "Plans",
+     "amount": {
+      "notKnown": "Sami sends the price list by 2026-12-11",
+      "askedOf": "Sami, the decision-maker"
+     }
+    }
+   ],
+   "marginPercent": {
+    "value": 60,
+    "unit": "percent"
+   },
+   "whoAnswers": "Two staff answer",
+   "openingHours": "10:00 to 21:00, Saturday to Thursday",
+   "responseTime": {
+    "typical": {
+     "value": 2,
+     "unit": "hours"
+    },
+    "range": {
+     "$lines": [
+      "Median of the last five WhatsApp enquiries; replies took from 25",
+      "minutes to 5 hours"
+     ]
+    }
+   },
+   "enquiryToSale": "No CRM: bookings are written in a sheet.",
+   "offerTerms": {
+    "eligibility": {
+     "$lines": [
+      "Adults only; a owner decides whether a plan",
+      "suits"
+     ]
+    },
+    "limits": "A programme expires after 12 months",
+    "commercialTerms": {
+     "$lines": [
+      "Paid per session; the first visit is a paid",
+      "demo; no refund once a session is done"
+     ]
+    }
+   },
+   "competitivePosition": {
+    "$lines": [
+     "Owner-led and mid-priced; Shelf Sharjah is",
+     "cheaper, Counter Dubai ranks higher in search",
+     "(observed)"
+    ]
+   },
+   "categoryConventions": {
+    "$lines": [
+     "Companys show a owner's name and licence, and use",
+     "before-and-after images, which the company may not",
+     "use yet"
+    ]
+   }
   },
   "customers": {
    "idealCustomerWho": "Owners of small shops and clinics",
-   "idealCustomerWhere": "Sharjah and Dubai"
+   "idealCustomerWhere": "Sharjah and Dubai",
+   "idealCustomerLanguage": [
+    "en",
+    "ar"
+   ],
+   "idealCustomerTrigger": "Stock counted on paper goes wrong",
+   "idealCustomerObjection": "Changing systems takes too long",
+   "secondSegment": "Small cafes",
+   "buyerVersusUser": "same-person",
+   "sourceOfClaims": "stated",
+   "statedBy": [
+    {
+     "name": "Mariam",
+     "role": "Owner"
+    },
+    {
+     "name": "Sami",
+     "role": "Operations manager"
+    }
+   ]
+  },
+  "people": {
+   "decisionMaker": {
+    "name": "Mariam",
+    "role": "Owner",
+    "language": "en"
+   },
+   "approver": {
+    "name": "Mariam",
+    "role": "Owner",
+    "turnaroundWorkingDays": 2
+   },
+   "dayToDayContact": {
+    "name": "Sami",
+    "role": "Shop manager",
+    "languages": [
+     "en",
+     "ar"
+    ],
+    "hoursReachable": "09:00 to 17:00"
+   },
+   "brandVoiceOwner": {
+    "name": "Mariam",
+    "role": "Owner"
+   },
+   "veto": {
+    "name": "Mariam",
+    "role": "Owner",
+    "on": "Any medical claim or image"
+   }
+  },
+  "businessGoal": {
+   "quote": "We want shop and clinic owners to try the two systems.",
+   "successAtDay90": "A steady flow of demo bookings."
+  },
+  "goalTargetCeilingLeadDefinition": {
+   "metric": "Demo bookings a month",
+   "baselineValue": {
+    "notKnown": "Not counted yet",
+    "askedOf": "Mariam"
+   },
+   "baselineSource": "None yet",
+   "targetValue": {
+    "notKnown": "Set after the first month",
+    "askedOf": "Mariam"
+   },
+   "targetDate": "2027-06-30",
+   "costCeiling": {
+    "notKnown": "Not set",
+    "askedOf": "Mariam"
+   },
+   "resultDefinition": "A booked demo",
+   "leadDefinition": {
+    "counts": {
+     "$lines": [
+      "A booked consultation is a confirmed slot with a name and a phone",
+      "number; an attended consultation is a first visit with a doctor."
+     ]
+    },
+    "doesNotCount": "Staff and repeat patients do not count."
+   },
+   "valueFirstVisit": {
+    "notKnown": "Not set yet",
+    "askedOf": "Mariam"
+   },
+   "valueTwelveMonth": {
+    "notKnown": "Not set yet",
+    "askedOf": "Mariam"
+   },
+   "closeRates": [
+    {
+     "step": "Demos that buy",
+     "rate": {
+      "value": 30,
+      "unit": "percent"
+     }
+    }
+   ],
+   "capacityCeiling": {
+    "notKnown": "Not set yet",
+    "askedOf": "Mariam"
+   }
+  },
+  "budget": {
+   "mediaMonthly": {
+    "notKnown": "Not set",
+    "askedOf": "Mariam"
+   },
+   "vatBasis": {
+    "notKnown": "Not set",
+    "askedOf": "Mariam"
+   },
+   "agencyFee": {
+    "notKnown": "Not set",
+    "askedOf": "Mariam"
+   },
+   "platformPayer": "client-card",
+   "resultsBoughtAtCeiling": {
+    "results": {
+     "value": 96,
+     "unit": "count"
+    },
+    "arithmetic": "25,000 / 260 = 96 booked consultations a month"
+   },
+   "extraResultsNeeded": {
+    "results": {
+     "value": 40,
+     "unit": "count"
+    },
+    "arithmetic": "95 - 55 = 40 a month"
+   },
+   "coverage": {
+    "value": {
+     "value": 2.4,
+     "unit": "ratio"
+    },
+    "assumption": {
+     "$lines": [
+      "All 55 current bookings are organic (no paid history is known)"
+     ]
+    }
+   },
+   "verdict": "workable"
+  },
+  "competitors": [
+   {
+    "name": "Shelf Sharjah",
+    "siteAddress": "shelfsharjah.example",
+    "kind": "direct",
+    "whyListed": "Named by Sami",
+    "evidence": "observed"
+   },
+   {
+    "name": "Counter Dubai",
+    "siteAddress": "counterderm.example",
+    "kind": "direct",
+    "whyListed": "Ranks higher",
+    "evidence": "observed"
+   },
+   {
+    "name": "Pharmacies",
+    "siteAddress": {
+     "notApplicable": "A category"
+    },
+    "kind": "indirect",
+    "whyListed": "Substitute",
+    "evidence": "stated"
+   },
+   {
+    "name": "Dubai company",
+    "siteAddress": {
+     "notKnown": "Mariam names it",
+     "askedOf": "Mariam"
+    },
+    "kind": "aspirational",
+    "whyListed": "Tone",
+    "evidence": "stated"
+   }
+  ],
+  "brandAndAssets": {
+   "inventoryResultPerAsset": [
+    {
+     "asset": "Logo",
+     "result": "poor",
+     "finding": "Raster only, no vector master"
+    },
+    {
+     "asset": "Photography",
+     "result": "poor",
+     "finding": "40 images, 12 of usable size, no model releases"
+    },
+    {
+     "asset": "Brand guide",
+     "result": "missing",
+     "finding": "No brand guide"
+    },
+    {
+     "asset": "Consent forms for before-and-after images",
+     "result": "missing",
+     "finding": "Missing"
+    }
+   ],
+   "toneOfVoiceObserved": "Consistent and clean on Instagram posts",
+   "approvalRoute": {
+    "$lines": [
+     "Sami checks facts, then Mariam approves every medical claim and",
+     "image"
+    ]
+   },
+   "reputation": {
+    "$lines": [
+     "4.3 from 212 reviews; praise for the owners, a",
+     "few complaints about waiting time (observed,",
+     "Business Profile)"
+    ]
+   },
+   "strategicPriorities": [
+    "Fill weekday slots",
+    "Build the stock line"
+   ],
+   "forbiddenClaims": [
+    "No cure or guaranteed result",
+    "No naming a patient",
+    "No price comparison with another company"
+   ]
+  },
+  "channelsAndHistory": {
+   "accounts": [
+    {
+     "account": "Instagram, 8,100 followers, two posts a week",
+     "owner": "The company",
+     "origin": "linked-from-site",
+     "confirmation": "asked"
+    },
+    {
+     "account": "Google Business Profile, 4.3 from 212 reviews",
+     "owner": "The company"
+    },
+    {
+     "account": "WordPress site, English only, slow on mobile",
+     "owner": "The company"
+    }
+   ],
+   "ranBefore": "No paid history known",
+   "claimedResults": {
+    "notKnown": "Not stated; ask Sami",
+    "askedOf": "Sami, the decision-maker"
+   },
+   "neverTried": [
+    "Paid search",
+    "WhatsApp follow-up flows"
+   ],
+   "conversionEvents": [
+    {
+     "name": "page_view",
+     "tool": "site analytics",
+     "firesOn": "Every page",
+     "lastVerified": "2026-12-06"
+    }
+   ]
+  },
+  "baseline": {
+   "takenOn": "2026-12-06",
+   "numbers": [
+    {
+     "number": "Bookings",
+     "value": {
+      "value": 55,
+      "unit": "count"
+     },
+     "sourceAndWindow": "Booking sheet, 2026-08 to 2026-10",
+     "trackingClass": "trusted"
+    },
+    {
+     "number": "Instagram followers",
+     "value": {
+      "value": 8100,
+      "unit": "count"
+     },
+     "sourceAndWindow": "Profile, 2026-12-06",
+     "trackingClass": "trusted"
+    },
+    {
+     "number": "Google rating",
+     "value": {
+      "value": 4.3,
+      "unit": "stars"
+     },
+     "sourceAndWindow": "Business Profile, 2026-12-06",
+     "trackingClass": "trusted"
+    },
+    {
+     "number": "Google reviews",
+     "value": {
+      "value": 212,
+      "unit": "count"
+     },
+     "sourceAndWindow": "Business Profile, 2026-12-06",
+     "trackingClass": "trusted"
+    },
+    {
+     "number": "Search clicks",
+     "value": {
+      "notKnown": "From export",
+      "askedOf": "Sami, the decision-maker"
+     },
+     "sourceAndWindow": "Search Console, 16 mo",
+     "trackingClass": "partial"
+    },
+    {
+     "number": "Site visits",
+     "value": {
+      "notKnown": "GA4 starts 2026-12-06",
+      "askedOf": "Sami, the decision-maker"
+     },
+     "sourceAndWindow": "GA4, from install",
+     "trackingClass": "broken"
+    },
+    {
+     "number": "Booking events",
+     "value": {
+      "value": 0,
+      "unit": "count"
+     },
+     "sourceAndWindow": "GA4, page views only",
+     "trackingClass": "broken"
+    }
+   ]
+  },
+  "constraintsAndPermits": {
+   "permits": [
+    {
+     "permit": "Advertisement licence",
+     "status": "outstanding",
+     "number": {
+      "notKnown": "Sami sends it by 2026-12-11",
+      "askedOf": "Sami, the decision-maker"
+     }
+    }
+   ],
+   "claimsRestrictions": [
+    "No paid ads before the advertisement licence number",
+    "No before-and-after images until consent forms exist",
+    "A owner reviews all medical content"
+   ],
+   "seasonality": "Laser demand peaks October to March",
+   "capacityLimits": {
+    "notKnown": "Owner hours; Sami gives them by 2026-12-11",
+    "askedOf": "Sami, the decision-maker"
+   },
+   "blackoutDates": {
+    "notKnown": "Sami lists company closures by 2026-12-11",
+    "askedOf": "Sami, the decision-maker"
+   }
+  },
+  "questionsForClient": {
+   "questions": [
+    {
+     "field": "snapshot.licenceNumber",
+     "group": "access",
+     "ask": "What is your trade licence number?",
+     "why": "It goes on every document that names you."
+    },
+    {
+     "field": "snapshot.phone",
+     "group": "business",
+     "ask": "Which phone number do customers call?",
+     "why": "We copy it from your site; you confirm."
+    },
+    {
+     "field": "snapshot.customerLanguageShare",
+     "group": "customers",
+     "ask": "What share of customers speak Arabic, and English?",
+     "why": "It sets the language of each piece."
+    },
+    {
+     "field": "goalTargetCeilingLeadDefinition.capacityCeiling",
+     "group": "business",
+     "ask": "How many patients can you serve a month?",
+     "why": "A target above capacity makes a queue."
+    },
+    {
+     "field": "budget.vatBasis",
+     "group": "money",
+     "ask": "Are your budget figures with VAT or without?",
+     "why": "Otherwise a fifth could be counted wrongly."
+    },
+    {
+     "field": "competitors.3.siteAddress",
+     "group": "customers",
+     "ask": "Which company did Mariam mean, and its website?",
+     "why": "We study it only from what it publishes."
+    },
+    {
+     "field": "offerAndSalesProcess.pricePoints.1.amount",
+     "group": "money",
+     "ask": "Please send the programme price list.",
+     "why": "We cannot judge a booking's cost without it."
+    },
+    {
+     "field": "channelsAndHistory.claimedResults",
+     "group": "business",
+     "ask": "What did earlier marketing bring, as you recall?",
+     "why": "It shows what to test first."
+    },
+    {
+     "field": "baseline.numbers.4.value",
+     "group": "access",
+     "ask": "Please export the last 90 days of bookings.",
+     "why": "Every target is measured from this line."
+    },
+    {
+     "field": "baseline.numbers.5.value",
+     "group": "access",
+     "ask": "When did booking tracking start?",
+     "why": "Until it runs, no result can be read."
+    },
+    {
+     "field": "constraintsAndPermits.permits.0.number",
+     "group": "access",
+     "ask": "What is the advertisement licence number?",
+     "why": "No paid advertising runs before it."
+    },
+    {
+     "field": "constraintsAndPermits.capacityLimits",
+     "group": "business",
+     "ask": "How many owner hours a month take new patients?",
+     "why": "It sets the ceiling of every plan."
+    },
+    {
+     "field": "constraintsAndPermits.blackoutDates",
+     "group": "business",
+     "ask": "On which dates is the company closed?",
+     "why": "We keep posts off those dates."
+    }
+   ]
   }
  }
 }

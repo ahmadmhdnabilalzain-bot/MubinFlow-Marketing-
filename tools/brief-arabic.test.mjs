@@ -5,8 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+import { madeAwaitingBrief } from './lib/made-order.mjs';
 import { ownerView } from './lib/owner-sign.mjs';
 import {
   BRIEF_ARABIC_SEAT, BRIEF_ARABIC_STATUS, arabicDraftProblems,
@@ -17,22 +17,10 @@ import { briefTalkProblems, briefWriter }
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { toTalk } from './lib/had-testkit.mjs';
 
-const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
-  import.meta.url)
-  .pathname;
 const NAMES = JSON.parse(fs.readFileSync(new URL(
   '../org/product-names.json', import.meta.url), 'utf8'));
 
-function copyOrder() {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'barab-'));
-  fs.cpSync(REAL, d, { recursive: true });
-  const f = path.join(d, 'order.json');
-  const o = JSON.parse(fs.readFileSync(f, 'utf8'));
-  o.awaiting = (o.awaiting ?? []).map((a) => ({ ...a, doc: a.doc
-    .replace(/^jobs\/mubinflow-ae-site\//, `${d}/`) }));
-  fs.writeFileSync(f, JSON.stringify(o, null, 2));
-  return f;
-}
+const copyOrder = async () => (await madeAwaitingBrief()).file;
 const MARK = '\u0645\u0644\u062e\u0635 ';
 // a stub seat: Arabic word first, the English line kept for names
 const SETTLED = JSON.stringify({ settled: true,
@@ -44,14 +32,14 @@ const ask = (seats) => async ({ seat, task }) => {
     `${MARK}${l}`)) };
 };
 
-test('the Arabic card has no Arabic until the step has run', () => {
-  const v = ownerView(copyOrder());
+test('the Arabic card has no Arabic until the step has run', async () => {
+  const v = ownerView(await copyOrder());
   assert.equal(v.next, 'sign-brief');
   assert.equal(v.brief.ar, null);
 });
 
 test('the step drafts through the Arabic seat and queues it', async () => {
-  const f = copyOrder();
+  const f = await copyOrder();
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const wait = order.awaiting.find((a) => a.artifact === 'client-brief');
   const lines = linesOfBody(JSON.parse(fs.readFileSync(wait.doc,
@@ -79,7 +67,7 @@ test('the step drafts through the Arabic seat and queues it', async () => {
 });
 
 test('an Arabic draft for an older English brief is not shown', async () => {
-  const f = copyOrder();
+  const f = await copyOrder();
   const o = JSON.parse(fs.readFileSync(f, 'utf8'));
   o.briefArabic = { status: BRIEF_ARABIC_STATUS, sha: 'old', ar: 'x',
     version: 1, gate: 'passed' };
@@ -87,7 +75,7 @@ test('an Arabic draft for an older English brief is not shown', async () => {
   assert.equal(ownerView(f).brief.ar, null);
 });
 
-test('planted: a short, English, renamed or AI draft is refused', () => {
+test('planted: a short, English, renamed or AI draft is refused', async () => {
   const en = ['Scope: MubinFlow - Marketing is live', 'Next step'];
   const ok = ['\u0627\u0644\u0646\u0637\u0627\u0642: MubinFlow - Marketing'
     + ' \u0645\u0641\u0639\u0651\u0644', '\u0627\u0644\u062e\u0637\u0648'
@@ -103,7 +91,7 @@ test('planted: a short, English, renamed or AI draft is refused', () => {
 });
 
 test('the command is in the flow and files the draft', async () => {
-  const f = copyOrder();
+  const f = await copyOrder();
   const writes = [];
   const seats = [];
   await clientCommand('brief-arabic', f, {}, {
@@ -117,7 +105,7 @@ test('the command is in the flow and files the draft', async () => {
 
 test('4ta talks: a lost reading keeps the draft; a writer never content'
   + ' goes to the seat above', async () => {
-  const f = copyOrder();
+  const f = await copyOrder();
   let order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const lines = ['Scope: MubinFlow - Marketing is live', 'Next step'];
   const calls = [];
