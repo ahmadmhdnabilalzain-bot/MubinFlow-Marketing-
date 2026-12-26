@@ -5,8 +5,7 @@
 // the talk is over.
 import fs from 'node:fs';
 import { rowOn, rowsOff } from './held-file.mjs';
-import { keptRefused, refusedWhy, silentDays }
-  from './lift-gate.mjs';
+import { keptRefused, refusedWhy } from './lift-gate.mjs';
 import { afterTalk } from './held-join.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { filed } from './talk-rework.mjs';
@@ -105,9 +104,6 @@ export function followRows(order, job, now) {
       noteTalk(t, { on: order, order: job }, t.id);
     }
     const row = own();
-    // silent seats of a "stands": raised for each day, like any hold
-    const days = unlifted(t) ? silentDays(t) : 0;
-    if (row && days > (row.handUp ?? 0)) row.handUp = days;
     // the talk's own words for it: they die with the talk
     if (spoken && row && !row.reasons) {
       Object.assign(row, { why: whyOf(t), owner: 'door' });
