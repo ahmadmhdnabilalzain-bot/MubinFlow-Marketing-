@@ -4,6 +4,8 @@
 // have the ruling.
 import { createHash } from 'node:crypto';
 import { atHome } from './talk-home.mjs';
+import { withFile } from './file-lock.mjs';
+import { unsettled } from './talk-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -12,27 +14,56 @@ import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
 const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
+const printOf = (s, n) => createHash('sha256').update(s).digest('hex')
+  .slice(0, n);
+/** An id's part of a file name, short enough for a lock beside it. */
+const LONG = 100;
+const named = (id) => (safe(id).length > LONG
+  ? `${safe(id).slice(0, LONG)}-${printOf(id, 8)}` : safe(id));
 
 /** The files a talk may be in, the one it takes first. A kept talk
  * (`<id>~<n>`) keeps its `~`, which no live id's file name holds; where a
  * name holds another id, this one adds a short print of its own; the last
- * is the name files had before, found by the id inside. */
+ * is the name files had before, found by the id inside. A long id's name
+ * is cut and printed. */
 function filesOf(dir, id) {
   const kept = /^(.*)~(\d+)$/s.exec(id);
-  const plain = kept ? `${safe(kept[1])}~${kept[2]}` : safe(id);
-  const print = createHash('sha256').update(id).digest('hex').slice(0, 8);
-  return [...new Set([plain, `${plain}-${print}`, safe(id)])]
+  const plain = kept ? `${named(kept[1])}~${kept[2]}` : named(id);
+  return [...new Set([plain, `${plain}-${printOf(id, 8)}`, safe(id)])]
     .map((name) => path.join(dir, `talk-${name}.json`));
 }
 
+const first = (t) => t?.turns?.[0];
+
+/** `t` where `there`, filed under its id, is an unfinished talk on another
+ * matter: it takes an id of its own, and `there` stays and is asked on. */
+function ownId(there, t) {
+  const [a, b] = [first(there), first(t)];
+  if (!a?.at || !b?.at || !unsettled(there)
+    || (a.at === b.at && a.text === b.text)) return;
+  t.id = `${t.id.slice(0, LONG)}~m${printOf(`${b.at} ${b.text}`, 12)}`;
+}
+
+/** One file a talk. `put` may give `t` another id (ownId), which the
+ * talk keeps from then on. A talk with no turns is no talk. */
 export function talkShelf(dir) {
   const held = (id) => filesOf(dir, id)
     .find((f) => readKept(f, undefined)?.id === id);
+  const get = (id) => {
+    const t = readKept(held(id) ?? '', undefined);
+    return t?.turns?.length ? t : undefined;
+  };
+  const file = (t) => {
+    ownId(get(t.id), t);
+    const [plain, printed] = filesOf(dir, t.id);
+    keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
+  };
   return {
-    get: (id) => readKept(held(id) ?? '', undefined),
+    get,
+    // one writer at a time: the look and the write are one step
     put: (t) => {
-      const [plain, printed] = filesOf(dir, t.id);
-      keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
+      fs.mkdirSync(dir, { recursive: true });
+      withFile(dir, () => file(t));
     },
   };
 }
