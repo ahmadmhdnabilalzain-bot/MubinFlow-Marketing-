@@ -118,7 +118,7 @@ async function review(o, pool, models, ctx, said, cost) {
 }
 
 /** One seat call of the reply talk. */
-const talkSay = (o, ctx, cost) => async (who, model, system, task) => {
+export const talkSay = (o, ctx, cost) => async (who, model, system, task) => {
   const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
   // metered under the caller's job, as the review is
   const a = await withUsage({ actions: ACTIONS, ...ctx, role: who,
