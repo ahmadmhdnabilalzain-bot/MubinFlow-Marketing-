@@ -41,7 +41,9 @@ const filmShape = (langs) => '`film` is '
   + 'placement (where each person stands, when `person`), sound: { music: '
   + '"none", speech: the words or "none" }, refs: [{ name, job }], '
   + 'blender: { none: why }, model: "muse_video_2_0" (the default, 4 '
-  + 'seconds at least) or "happy_wan", reason }.';
+  + 'seconds at least) or "happy_wan", reason }.'
+  + ' People moving fast or a travelling camera need a Blender version, '
+  + 'which no seat can make yet: keep the camera still or slow.';
 
 const LAID = 'Our own designer lays the piece out from your words, '
   + 'the client\'s colours and wordmark and their filed product screens: '
