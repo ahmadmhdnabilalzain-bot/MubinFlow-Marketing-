@@ -47,6 +47,10 @@ function world() {
         Object.values(answered).every(Boolean) ? 'All are answered.'
           : 'The first question has no answer.' }) };
     }
+    // a drafted or adjusted answer is words, as a client reads them
+    if (a.work === 'draft' || a.work === 'adjust') {
+      return { costUsd: 0, text: 'Our hours are nine to six.' };
+    }
     return { costUsd: 0, text: points({ ...w, task: a.task }) };
   };
   const inner = { run: async (r) => {

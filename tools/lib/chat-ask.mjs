@@ -21,6 +21,8 @@ import { turnMessage }
 import { carried, ownerTerms }
   from "./chat-seat.mjs";
 import { review, talkSay } from "./gen-loop-chat.mjs";
+import { rowed, showsInternals, stuck, unstuck }
+  from "./chat-stuck.mjs";
 import { usageContext }
   from "./usage.mjs";
 
@@ -76,8 +78,8 @@ export function chatAsk(ask, o = {}) {
       where: "answer", rule: "owner-terms gate" }));
     let reviewed = kept?.reviewed ?? false;
     if (!kept && !reviewHeld(cfg) && adj.length === 0) {
-      adj = (await review(o, pool, cfg.models, ctx, r.text,
-        cost)).adjustments;
+      adj = (await rowed(book, ctx, cfg, "the review of a reply failed",
+        () => review(o, pool, cfg.models, ctx, r.text, cost))).adjustments;
       reviewed = adj.length > 0;
     }
     const mend = async (list) => {
@@ -105,6 +107,16 @@ export function chatAsk(ask, o = {}) {
       if (reviewed) await replyTalk({ ...talk(), points: adj });
       else await owedTalk(talk());
     }
+    // words this chat stores for the client show none of our workings
+    if (o.store && await showsInternals(r.text)) {
+      await mend([{ what: "Say it again in plain words.", where: "answer",
+        rule: "our workings are never shown" }]);
+      if (await showsInternals(r.text)) {
+        const why = "a reply kept showing our own workings";
+        stuck(book, ctx, cfg, why);
+        throw new Error(why);
+      }
+    }
     if (!reviewHeld(cfg)) {
       await lastChecks({ text: () => r.text, book, ctx, checks: [
         () => reviewerReads({ read, book, text: () => r.text,
@@ -125,6 +137,7 @@ export function chatAsk(ask, o = {}) {
         id: s.id, sha: s.sha })) }, adjustments: adj,
     talks: book.talks, finalHash:
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" };
+    unstuck(book);
     past.write({ answer: r, record });
     await send(r.text);
     o.onRecord?.(record);

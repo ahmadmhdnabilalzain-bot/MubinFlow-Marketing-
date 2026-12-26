@@ -24,6 +24,7 @@ import { LoopRefusal, loopConfig, reviewHeld } from
 import { openPool } from "./gen-loop-pool.mjs";
 import { parseReview, sha } from "./gen-loop-record.mjs";
 import { unsettled } from "./talk-state.mjs";
+import { rowed, showsInternals, stuck, unstuck } from "./chat-stuck.mjs";
 import { lastChecks, mustBeRead, reviewerReads }
   from "./chat-final.mjs";
 import { answeredTalk } from "./chat-answered.mjs";
@@ -154,8 +155,8 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const read = new Set(kept?.read ?? []);
   if (kept) rec.adjustments = kept.adjustments;
   else if (!reviewHeld(cfg) && adj.length === 0) {
-    adj = (await review(o, pool, cfg.models, ctx, t.said, cost))
-      .adjustments;
+    adj = (await rowed(book, ctx, cfg, "the review of a reply failed",
+      () => review(o, pool, cfg.models, ctx, t.said, cost))).adjustments;
     reviewed = adj.length > 0;
     if (!reviewed) read.add(tagOf(t.said));
   }
@@ -163,11 +164,10 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
     t = await held(inner, r, `${first}\n\n--- your reply ---\n${t.said}\n\n`
       + `--- adjustments ---\n${JSON.stringify(list)}${NOTE}`,
     cfg.models.draft, calls, true);
-    const m = OUT.exec(t.prose);
-    if (!t.spoke) {
-      t.said = t.said.replace(OUT, "").trimEnd();
-      t.messages = t.said ? [t.said] : [];
-    }
+    // the outcomes block is ours, wherever the maker put it
+    const m = OUT.exec(t.prose) ?? OUT.exec(t.said);
+    t.said = t.said.replace(OUT, "").trimEnd();
+    t.messages = t.said ? [t.said] : [];
     cost.micros += t.end.costMicros;
     const outs = m ? outcomesOf(m[1]) : [];
     return list.map((a, i) => ({ ...a, outcome:
@@ -201,13 +201,27 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   }
   // older messages' talks, the reply's points and the check of each
   // message: whichever mends the reply, all of them read the new words
+  const plain = async (words) => {
+    if (!await showsInternals(words, r.tools)) return;
+    const why = "a reply kept showing our own workings";
+    stuck(book, ctx, cfg, why);
+    throw new LoopRefusal(`nothing is sent: ${why}`);
+  };
   await lastChecks({ text: () => t.said, book, ctx, checks: [
+    async () => {
+      if (!await showsInternals(t.said, r.tools)) return;
+      rec.adjustments.push(...await mend([{ what: "Say it again in plain "
+        + "words: no fenced block, data, tool name or file path.",
+      where: "reply", rule: "our workings are never shown" }]));
+      await plain(t.said);
+    },
     () => coverOlder(talk, turnMessages(), name, bookOf),
     async () => {
       if (reviewHeld(cfg)) return;
       await reviewerReads({ read, book, text: () => t.said,
-        review: async (words) => (await review(o, pool, cfg.models, ctx,
-          words, cost)).adjustments,
+        review: async (words) => (await rowed(book, ctx, cfg,
+          "the review of a reply failed", () => review(o, pool, cfg.models,
+            ctx, words, cost))).adjustments,
         reread: async () => {
           const done = await rereadTalk(talk(), adj);
           if (done) keep(done.talk);
@@ -241,6 +255,13 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
       error: "the owner-terms gate refused the reply again", loop: rec };
   }
   if (!reviewHeld(cfg)) mustBeRead(read, book, t.said);
+  // the tool is given the very words that go out
+  const call = t.spoke && calls.findLast((c) =>
+    c.name === r.tools?.at(-1)?.name);
+  if (call && call.input.say !== t.said) {
+    await r.dispatch(call.name, { ...call.input, say: t.said }, true);
+  }
+  unstuck(book);
   rec.status = reviewHeld(cfg) ? "chat-draft" : "final";
   if (reviewHeld(cfg)) rec.note = "review off while the owner's hold "
     + "stands (4ua)";
