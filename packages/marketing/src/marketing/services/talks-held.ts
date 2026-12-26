@@ -24,7 +24,7 @@ export function marketingTalkHeldSubject(t: MarketingTalk): string {
 export const marketingTalkActSubject = (t: MarketingTalk) =>
   // cancelled work waits on no task: one name for its one row. Else the
   // task it waits on: the asker's read once a version is filed
-  marketingTalkDropped(t) ? `cancelled ${t.id}`.slice(0, 80)
+  marketingTalkDropped(t) ? `cancelled ${t.id}`
     : `act ${marketingTalkFiled(t) ? t.askerTask : t.consultTask}`;
 
 type Shelf = MarketingAlarm["shelf"];

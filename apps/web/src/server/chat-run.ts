@@ -117,7 +117,7 @@ async function searchStarted(ports: ChatPorts, who: ChatPeople,
     .startSearchFromChat(ports, who.records, client) : null;
   const at = await ports.clock.now();
   if (!at.ok) throw new Error("the time could not be read");
-  const subject = `start search ${client}`.slice(0, 80);
+  const subject = `start search ${client}`;
   if (!o?.started) {
     const why = NOT_STARTED[o?.why ?? "no-records"] ?? o?.why ?? "";
     if (!await marketingHeldAlarm(ports.store, client, subject,
