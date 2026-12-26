@@ -21,7 +21,7 @@ import { answered, CHANNEL, isAsk, SPECIALIST, takeAnswer, Unread }
   from './contact-ask.mjs';
 import { DATA, keepPrint, keepRows, meetsRuling, stoppedWork }
   from './contact-ruled.mjs';
-import { saidOf } from './contact-read.mjs';
+import { HONEST, saidOf } from './contact-read.mjs';
 import { printOf } from './contact-ways.mjs';
 import { HAVE_ASK, LATER, RULE_ASK, ruleOf, settle, talkRules, unsettled }
   from './talks.mjs';
@@ -227,7 +227,7 @@ export async function closeFindings(at, stamp, pages) {
         task: 'You named these faults. Read the mended pages and say '
           + `whether each is put right. ${DATA} Answer one JSON object `
           + 'only: {"settled":true|false,"words":"what you accept, or what '
-          + `is still open"}. ${holds('approval', 'change')}\n\n${
+          + `is still open"}. ${holds('approval', 'change')} ${HONEST}\n\n${
             turnsOf(t)}\n\n${JSON.stringify(pages)}` }),
       // a ruling against is owed until a changed page meets it
       ...above(say, file), act: meetsRuling({ ...at, save }, who,

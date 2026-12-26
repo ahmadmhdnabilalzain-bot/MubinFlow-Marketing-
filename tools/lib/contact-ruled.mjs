@@ -2,7 +2,7 @@
 // the page the talk is about, the asker's word on the page as it now is,
 // and the one row that stays open meanwhile.
 import { CHANNEL, isAsk, SPECIALIST, takeAnswer } from './contact-ask.mjs';
-import { saidOf } from './contact-read.mjs';
+import { HONEST, saidOf } from './contact-read.mjs';
 import { changeTalk, talksIn } from './contact-talks-file.mjs';
 import { printOf } from './contact-ways.mjs';
 import { readOrderFile as readOrder } from './hand-edit.mjs';
@@ -131,7 +131,7 @@ export const meetsRuling = ({ file, ctx, dir, save }, who, pages) =>
       task: 'You named a fault and the manager ruled. The page has changed. '
         + 'Say in your own words whether it now does what the manager '
         + `asked. ${DATA} Answer one JSON object only: `
-        + '{"settled":true|false,"words":"..."}.'
+        + `{"settled":true|false,"words":"..."}. ${HONEST}`
         + `\n\n--- the finding, talk ${t.id} ---\n${t.question}`
         + `\n\n--- the manager's ruling ---\n${order}\n\n--- the pages `
         + `---\n${JSON.stringify(pages)}` });

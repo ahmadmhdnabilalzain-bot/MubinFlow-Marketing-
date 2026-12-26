@@ -8,7 +8,7 @@ import { register } from 'tsx/esm/api';
 import { answered, askSeat, askWaits, takeAnswer, Unread }
   from './contact-ask.mjs';
 import { alone, heldBy, stop, tellHeld } from './contact-hold.mjs';
-import { auditOf, signOf, worded } from './contact-read.mjs';
+import { auditOf, HONEST, signOf } from './contact-read.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, keepRows, letGo, openFindings, openSign, ruledOn,
   ruleAgain,
@@ -18,7 +18,7 @@ import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
-import { keepable, ruleOf } from './talks.mjs';
+import { keepable, ruleOf, worded } from './talks.mjs';
 import { freeChanged, holding } from './contact-ruled.mjs';
 
 register();
@@ -122,7 +122,7 @@ async function readBy(ctx, pages, stamp, dead, note) {
   };
   const said = await takeAnswer(ctx, { kind: 'audit', role: SPECIALIST,
     step: 'contact-check', read,
-    task: `${askTask(pages)}${note ? `\n\n${note}` : ''}` });
+    task: `${askTask(pages)}${note ? `\n\n${note}` : ''}\n\n${HONEST}` });
   return { audit: bodyOf(said, pages, readOrder(ctx.file), stamp, dead),
     judged: judgements(namedIn(said, pages, dead)) };
 }
@@ -134,7 +134,7 @@ const asked = (ctx, audit, pages, dead, talk) => takeAnswer(ctx, {
   task: 'Sign this audit of whether every page leads to contact or buy, '
     + 'or say why not. Answer JSON only: {"sign":true|false,"why":"..."}'
     + ` with a reason when you do not sign.\n\n${JSON.stringify(
-      { audit, codeFoundDeadEnds: dead, pages })}${
+      { audit, codeFoundDeadEnds: dead, pages })}\n\n${HONEST}${
       talk ? `\n(turn ${talk.turns.length})` : ''}` });
 
 /** The audit the director signs, or the Managing Director rules on. */
