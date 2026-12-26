@@ -1,8 +1,11 @@
 // What follows the director's "changes-asked": the maker makes the picture
-// once more, only what the points name, and it is judged anew. There is no
-// third paid make and nothing is delivered without the picture: after that
-// the manager above both rules, and else the step is held with its row
+// once more, only what the points name, and it is judged anew. After those
+// two paid makes one more is bought only for each release of a ruling
+// (make-count.mjs). Nothing is delivered without the picture: the manager
+// above both rules, and else the step is held with its row
 // (picture-talk.mjs).
+import { withFile } from './file-lock.mjs';
+import { mostMakes } from './make-count.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -76,12 +79,21 @@ async function makeOne(deps, ask) {
   }
 }
 
-/** True while the step's one new picture is still to be bought: never a
- * third paid make. */
+/** The step's picture talk, as the order has it. */
+const talkOn = (order, step) => order.talks?.findLast((t) => t.id
+  .split('#')[0] === `${step}/picture`);
+
+/** The pictures bought of the step, each counted before it is paid. */
+const bought = (order, step) => Math.max(roundOf(order, step), 1
+  + (order.remakeTried ?? []).filter((s) => s === step).length);
+
+/** True while one more picture may be bought (make-count.mjs). */
 export const makeLeft = (order, step, deps) => Boolean(deps.make)
   && !makeSpent(order, step);
-export const makeSpent = (order, step) => roundOf(order, step) >= 2
-  || Boolean(order.remakeTried?.includes(step));
+export const makeSpent = (order, step) => bought(order, step)
+  >= mostMakes(talkOn(order, step));
+/** True once the two normal makes are bought, releases aside. */
+export const normalSpent = (order, step) => bought(order, step) >= 2;
 
 /** The talk whose ruling on the step's picture still waits. */
 const ruledTalk = (order, step) => order.talks?.findLast((t) => t.id
@@ -136,8 +148,18 @@ export async function remake({ file, step, order, made, flow, jobNumber,
     return { ok: false, code: 'not-connected',
       message: `${step}: ${gone}` };
   }
-  writeOrderFile(file, { ...now,
-    remakeTried: [...(now.remakeTried ?? []), step] });
+  // claimed under the order's lock: two runs at once buy one
+  const round = withFile(file, () => {
+    const held = readOrder(file);
+    if (!makeLeft(held, step, deps)) return 0;
+    writeOrderFile(file, { ...held,
+      remakeTried: [...(held.remakeTried ?? []), step] });
+    return bought(held, step) + 1;
+  });
+  if (!round) {
+    return { ok: false, code: 'failed',
+      message: `${step}: no new picture is left to buy` };
+  }
   const out = await makeOne(deps, { step, order, file, jobNumber,
     guidelines: guidelinesOf(premakeConfig()),
     remake: { points, previous: made.files } });
@@ -150,7 +172,7 @@ export async function remake({ file, step, order, made, flow, jobNumber,
     return notYet(step, out);
   }
   if (out?.ok === false) return out;
-  const refused = await fileRemade(file, step, out.records[0], flow);
+  const refused = await fileRemade(file, step, out.records[0], flow, round);
   return refused ?? { ok: false, code: 'not-connected', message: `${step}: `
     + 'remade once, waits for the creative director\'s second review' };
 }

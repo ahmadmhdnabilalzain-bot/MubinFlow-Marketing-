@@ -50,14 +50,16 @@ const door = ({ step, jobNumber, deps }, order) => ({ agent, ...q }) =>
 const versionNow = (file, step) => (readOrder(file).records ?? [])
   .filter((r) => r.artifact === step && r.kind === 'make').length;
 
-/** A ruling against the picture buys the one new picture, told the
- * ruling's words; with none left, nothing comes of it. */
+/** A ruling against the picture buys a new picture where one is left,
+ * told the ruling's words; with none left, nothing comes of it. */
 const ruledAct = (ctx) => onNewWork(() => versionNow(ctx.file, ctx.step),
   async (order) => {
     const now = readOrder(ctx.file);
     // looked for once more right before the act: held, nothing bought
     if (fileGone(ctx.file, ctx.step, ctx.made, ctx.jobNumber)) return LATER;
-    if (makeLeft(now, ctx.step, ctx.deps)) {
+    // the client's own photo, where it waits, is taken before any make
+    if (makeLeft(now, ctx.step, ctx.deps)
+      && !photoWaits(ctx.file, ctx.step, ctx.jobNumber)) {
       await remake({ ...ctx, order: now }, [order]);
     } else await filePhoto(ctx);
     return 'A new picture is made on the ruling.';

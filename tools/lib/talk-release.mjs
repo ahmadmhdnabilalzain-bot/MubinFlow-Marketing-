@@ -17,6 +17,7 @@ import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { superseded } from './talk-superseded.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { talkAt } from './team-rows.mjs';
+import { talkMatter } from './picture-client.mjs';
 
 const isTalk = (v) => typeof v.id === 'string' && Array.isArray(v.turns)
   && typeof v.state === 'string';
@@ -207,7 +208,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   }
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
-      releaseHeld(d, words, by, matter, said.clock);
+      releaseHeld(d, words, by, talkMatter(matter), said.clock);
     }
   }
   const dirs = heldDirs(orderFile, job);

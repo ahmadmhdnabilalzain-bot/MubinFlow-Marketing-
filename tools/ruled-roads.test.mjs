@@ -45,6 +45,7 @@ const NO_MAKER = {
   'talk-against': 'why a ruled document is not taken on',
   'talk-held': 'whether the talk is held',
   'ledger-digest': 'a ledger entry, no talk',
+  'make-count': 'counts releases after a ruling',
   'made-talk': 'asks whether a ruling is there',
   'media-rows': 'the row a person reads',
   'media-take': 'counts rulings, to date a take',
