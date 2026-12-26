@@ -174,7 +174,9 @@ jobs:
   # into shards of even time by tools/package-suites.mjs
   package-suites:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # the tests' own limit is on their step; this adds room for a setup
+    # on a slow mirror, seen to take 16 minutes
+    timeout-minutes: 40
     env:
       # no test starts a real model: the client would find a dead address
       ANTHROPIC_BASE_URL: http://127.0.0.1:9
@@ -210,7 +212,15 @@ jobs:
         run: pnpm --filter @payroll/marketing-studio assets
       # image-score's tests run its Python ones too, with -I: the libraries
       # must be the system's, not the runner user's
-      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+      # only the shard that holds image-score pays for its libraries
+      - id: python
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          units=$(node tools/package-suites.mjs ${{ matrix.shard }}/14 --list)
+          case "$units" in *marketing-image-score*)
+            echo "needed=yes" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - if: ${{ !cancelled() && steps.python.outputs.needed == 'yes' }}
         run: >-
           sudo python3 -m pip install --break-system-packages
           -r packages/image-score/py/requirements.txt
@@ -225,6 +235,7 @@ jobs:
           sudo mkdir -p /opt/pw-browsers
           sudo ln -sfn "$MARKETING_SITE_CHROMIUM" /opt/pw-browsers/chromium
       - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        timeout-minutes: 22
         run: >-
           node tools/tmp.mjs node tools/package-suites.mjs
           ${{ matrix.shard }}/14
