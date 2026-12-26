@@ -33,6 +33,38 @@ function rerunFault(one) {
   return one.remade ? `made again when run again: ${one.remade} calls` : '';
 }
 
+/** Why the rows found are not the ones the road says it leaves. */
+function rowsFault(found, want) {
+  const said = () => found.map((r) => `${r.matter}${r.talk ? ' (talk)'
+    : ''}: ${r.why}`).join(' | ') || 'no row';
+  if (found.length !== want.length) {
+    return `rows: ${found.length}, should be ${want.length}: ${said()}`;
+  }
+  const miss = want.find((w) => !found.some((r) => r.matter === w.matter
+    && r.talk === w.talk && new RegExp(w.says).test(r.why)));
+  return miss ? `no row as told for ${miss.matter}: ${said()}` : '';
+}
+
+/** The fault of a row that must stay held after the yes (talk-probes
+ * held-end.mjs): the words, the rows, who was asked, nothing made; and
+ * what closes it must close it. */
+export function heldFault({ again, told, end }, side) {
+  const { truth } = end;
+  if (again === '') return 'went on, though it must stay held';
+  if (!new RegExp(truth.words).test(again)) return `held for else: ${again}`;
+  const rows = rowsFault(end.rows, truth.rows);
+  if (rows) return rows;
+  if (told > 1) return `told ${told} times of one held matter`;
+  // the side asked first was had where the second was the one missing
+  const asks = truth.asks[side - 1];
+  if (end.asks !== asks) return `asked ${end.asks} times, should be ${asks}`;
+  if (end.open !== truth.open) return `${end.open} talks open`;
+  if (end.remade) return `made while held: ${end.remade} calls`;
+  if (end.closed !== '') return `what closes it does not: ${end.closed}`;
+  return end.closedRows.length
+    ? `row open after the close: ${end.closedRows.join(', ')}` : '';
+}
+
 /** The fault of a row whose missing yes then comes: the run had stopped
  * as it was asked (`stop`), or the held talk was released (`late`). ''
  * where the same command goes on and makes nothing. */
@@ -44,6 +76,7 @@ export function yesFault(run, mode) {
   if (mode.startsWith('late') && !run.released) {
     return 'no held talk on file to release';
   }
+  if (run.end) return heldFault(run, Number(mode.at(-1)));
   if (run.misnamed?.length) {
     return `a held row names no held talk: ${run.misnamed.join(', ')}`;
   }
