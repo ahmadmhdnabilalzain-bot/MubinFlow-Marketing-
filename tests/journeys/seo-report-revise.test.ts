@@ -95,7 +95,7 @@ async function payAgain(w: World, up: { client: string;
   const session = `cs_month_${order.id}`;
   await w.s.book.saveOrder({ ...kept, session } as never);
   const ev = signedPaid({ session, client, order: kept.id,
-    amount: kept.grossFils - kept.creditFils, secret: SECRET,
+    amount: kept.grossFils, secret: SECRET,
     nowMs: w.h.time.ms(), id: `j-${order.id}` });
   if (!(await w.s.callback(ev.body, ev.header)).ok) {
     throw new Error("the signed event was refused");
