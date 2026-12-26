@@ -59,7 +59,8 @@ function gone(r: Read, u: MarketingPictureMarks["uploads"][number]) {
 function holding(r: Read, order: OrderMeant): string[] {
   const meant = new Set(order === "order-unknown" ? []
     : [...order.orders ?? [], ...r.jobs
-      .filter((j) => order.jobs?.includes(j.number)).map((j) => j.order)]);
+      .filter((j) => order.jobs?.includes(j.number)).map((j) => j.order)
+      .filter(Boolean)]);
   const of = (o: string) => meant.size === 0 || meant.has(o);
   const marked = r.marks.filter((m) => of(m.order)).flatMap((m) =>
     m.uploads.filter((u) => gone(r, u)).map((u) => u.name));
