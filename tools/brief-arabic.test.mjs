@@ -163,7 +163,9 @@ test('after a no: the maker gets the refused text; writer checks', async () => {
     const ask = async ({ system = '', task }) => {
       const t = `${system}${task}`;
       if (/"confirmed"|--- the ruling ---/.test(t)) return { text: had('OK.') };
-      if (/"stands"/.test(t)) return { text: ruled('Say the offer only.', false) };
+      if (/"stands"/.test(t)) {
+        return { text: ruled('Say the offer only.', false) };
+      }
       if (t.includes(fresh)) {
         checks.push(task);
         return { text: JSON.stringify({ settled: takes, words: 'Read it.' }) };
