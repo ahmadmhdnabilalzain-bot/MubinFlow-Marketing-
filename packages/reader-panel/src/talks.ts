@@ -8,12 +8,11 @@
 // in its own words with the new version. Code files no act.
 import {
   marketingTalkActed, marketingTalkDue,
-  marketingTalkForced, marketingTalkHeld, marketingTalkLine,
+  marketingMarkOf, marketingTalkForced, marketingTalkHeld, marketingTalkLine,
   marketingTalkMended, marketingTalkNextId,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
-import { createHash } from "node:crypto";
 import type { ReaderId, ReadingRecord } from "./types";
 
 const WRITER = "copywriter";
@@ -39,12 +38,9 @@ function openOf(id: ReaderId, r: ReadingRecord | undefined,
       || (drift ? "the meaning drifted" : `verdict ${r.verdict}`) };
 }
 
-/** The lines as one short mark. Spacing and marks nobody sees are no
- * change. */
-const markOf = (lines: readonly string[]) => createHash("sha256")
-  .update(lines.map((l) => l.normalize("NFKC")
-    .replace(/[\p{Cf}\u0640]/gu, "").replace(/\s+/g, " ").trim())
-    .join("\n")).digest("hex");
+/** The shared mark, over lines with marks nobody sees taken out too. */
+const markOf = (lines: readonly string[]) => marketingMarkOf(lines.map((l) =>
+  l.normalize("NFKC").replace(/[\p{Cf}\u0640]/gu, "")));
 
 const note = (t: MarketingTalk, text: string, at: string): MarketingTalk =>
   ({ ...t, turns: [...t.turns, { by: WRITER, kind: "event", text, at }] });
