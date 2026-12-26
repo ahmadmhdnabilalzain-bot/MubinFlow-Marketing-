@@ -146,3 +146,19 @@ export async function marketingOrderPicturesShut(ops: MarketingPictureOps,
   return `pictures that may no longer be used may be in it: ${
     names.join(", ")}`;
 }
+
+/** Files each order's row as soon as something holds it, outside any
+ * door: a door that asks inside a transaction it then refuses keeps no
+ * row of its own. */
+export async function marketingOrderPicturesRows(ops: MarketingPictureOps,
+  client: string): Promise<void> {
+  const marks = await ops.list(client, "picture-marks");
+  const chats = await ops.list(client, "intake-chat");
+  if (!marks.ok || !chats.ok) return;
+  const orders = new Set([...marks.records.map((r) => r.record.order),
+    ...chats.records.filter((r) => r.record.signedRef)
+      .map((r) => r.record.order)]);
+  for (const o of orders) {
+    await marketingOrderPicturesShut(ops, client, { orders: [o] });
+  }
+}

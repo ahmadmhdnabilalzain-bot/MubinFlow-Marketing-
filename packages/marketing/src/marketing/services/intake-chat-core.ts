@@ -44,6 +44,7 @@ import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
 import { marketingConsentSettle } from "./consent-record";
+import { marketingOrderPicturesRows } from "./consent-order";
 import { marketingClaimsChecked } from "./intake-material-door";
 import { marketingAsked } from "./intake-chat-asked";
 import {
@@ -112,7 +113,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
           + "read it again and say it once more");
     });
     // what the client just wrote counts at once, a no above all
-    if (kept.ok) await marketingConsentSettle(d.ports.store, st.client);
+    if (kept.ok) {
+      await marketingConsentSettle(d.ports.store, st.client);
+      await marketingOrderPicturesRows(d.ports.store, st.client);
+    }
     return kept;
   };
   const failed = (w: { code: string; message: string }) => marketingRefuse(

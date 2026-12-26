@@ -6,6 +6,7 @@ import type {
 } from "@payroll/contract";
 import { marketingConsentMay } from "./consent-door";
 import { marketingLookGate } from "./consent-look";
+import { marketingOrderPicturesRows } from "./consent-order";
 import { marketingPrint } from "./consent-record";
 import type { MarketingIntakeLooker } from "./intake-chat-types";
 import { marketingHeldAlarm } from "./talks-held";
@@ -124,6 +125,7 @@ export async function marketingMarkUploads(d: MarketingMarkDeps,
       ? { ...use, was: true } : use });
   }
   await keepMarks(d, s, out, at, had.version);
+  await marketingOrderPicturesRows(d.ports.store, s.client);
   const held = out.filter((u) => u.use && !u.use.allowed)
     .map((u) => u.name);
   if (held.length) {

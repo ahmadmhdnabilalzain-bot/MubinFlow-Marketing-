@@ -2,7 +2,8 @@
 // longer be used: the outward door's one question, on the app's store.
 import { describe, expect, it } from "vitest";
 import {
-  marketingGoingOf, marketingMarkUploads, marketingOrderPicturesShut,
+  marketingGoingOf, marketingMarkUploads, marketingOrderPicturesRows,
+  marketingOrderPicturesShut,
 } from "../../../src/marketing";
 import { CLIENT, rig } from "./order-pictures-rig";
 
@@ -77,6 +78,20 @@ describe("the whole-order hold", () => {
     const again = await x.mark();
     expect(again[0]!.use).toMatchObject({ allowed: false, was: true });
     expect(await x.shut()).toMatch(/shop\.png/);
+  });
+});
+
+describe("the row", () => {
+  it("is filed when the no arrives, before any door asks", async () => {
+    const x = await filed();
+    await x.mark();
+    await x.sign();
+    expect(await x.rows()).toEqual([]);
+    await x.t.said("please remove it");
+    await marketingOrderPicturesRows(x.ports.store, CLIENT);
+    const [row, ...more] = await x.rows();
+    expect(more).toEqual([]);
+    expect(row!.record.figures).toMatch(/shop\.png/);
   });
 });
 
