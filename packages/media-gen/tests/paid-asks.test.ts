@@ -1,6 +1,6 @@
-// Every paid send of fal and ElevenLabs (pictures, the symbol, film,
-// voice, dub, music, effects all pass one of the two) goes out twice at
-// most for the same ask of an order; then it is held with the reason.
+// Every paid send goes out twice at most for the same ask of an order,
+// then it is held with the reason. A fal send the provider refuses is held
+// at once (the one outcome table, tools/lib/paid-call.mjs).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -19,10 +19,43 @@ const ctx = (http: any, jobs: string): any => ({ client: CLIENT, key: "a:b",
 const posts = (seen: { method: string }[]) =>
   seen.filter((r) => r.method === "POST").length;
 
+const fal = (c: any) => runFalOp(c, planFalOp("nano_banana_3",
+  "generate", { prompt: "a loaf" },
+  { check: { notes: [], sections: [] } }) as any);
+
+describe("fal (picture, symbol, film, dub)", () => {
+  it("a refused request is held at once, in the provider's words",
+    async () => {
+      const s = scripted(() => json(400, { detail: "the maker is down" }));
+      const jobs = dir();
+      const out: any[] = [];
+      for (let i = 0; i < 4; i++) {
+        out.push(await withUsage({ job: "INT-asks" }, () =>
+          fal(ctx(s.http, jobs))));
+      }
+      expect(posts(s.seen)).toBe(1);
+      expect(out[3].ok).toBe(false);
+      expect(out[3].message).toContain("HTTP 400");
+    });
+
+  it("is another ask for another order", async () => {
+    const s = scripted(() => json(400, { detail: "down" }));
+    const jobs = dir();
+    for (const job of ["INT-a", "INT-a", "INT-b"]) {
+      await withUsage({ job }, () => fal(ctx(s.http, jobs)));
+    }
+    expect(posts(s.seen)).toBe(2);
+  });
+
+  it("does not count a refused key: nothing was bought", async () => {
+    const s = scripted(() => json(401, { detail: "no" }));
+    const jobs = dir();
+    for (let i = 0; i < 4; i++) await fal(ctx(s.http, jobs));
+    expect(posts(s.seen)).toBe(4);
+  });
+});
+
 const DOORS = {
-  "fal (picture, symbol, film, speech, dub)": (c: any) => runFalOp(c,
-    planFalOp("nano_banana_3", "generate", { prompt: "a loaf" },
-      { check: { notes: [], sections: [] } }) as any),
   "elevenlabs (voice, music, effects, dub)": (c: any) => elevenSend(c,
     { method: "POST", path: "/v1/music", json: { prompt: "a tune" } }),
 };
@@ -78,9 +111,9 @@ it("a cut-out on the GPU is sent twice at most", async () => {
 // Every file of this package that sends a POST, and what holds it to two.
 // A new one fails here until it is under the limit or named with a reason.
 const SENDS: Record<string, string> = {
-  "queue-film.ts": "limited: every fal send (picture, symbol, film, voice)",
+  "queue-film.ts": "paidCall: every fal send (picture, symbol, film, dub)",
   "eleven-call.ts": "limited: elevenSend",
-  "eleven-common.ts": "limited: the adapters' voice and music",
+  "eleven-common.ts": "paidCall: the adapters' voice and music",
   "google-common.ts": "limited: google pictures and film",
   "stt-scribe.ts": "limited: transcription",
   "stt-gemini.ts": "limited: the second transcription",
@@ -100,6 +133,7 @@ it("lists every door that sends, each under the limit", () => {
   expect(found).toEqual(Object.keys(SENDS).sort());
   for (const [file, how] of Object.entries(SENDS)) {
     expect(text(file), file).toContain(how.startsWith("limited")
-      ? "limited(" : "elevenSend(");
+      ? "limited(" : how.startsWith("paidCall") ? "paidCall("
+        : "elevenSend(");
   }
 });

@@ -2,8 +2,6 @@
 // tools/lib/paid-asks.mjs): the same ask of an order goes out twice at
 // most. Every send of this package that buys something passes here.
 import { createHash } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
 import { asking } from "../../../tools/lib/paid-asks.mjs";
 import { jobKey, scope } from "../../../tools/lib/paid-jobs.mjs";
 
@@ -15,26 +13,17 @@ export type Ask = {
 };
 
 /** A send that cost nothing is not counted. */
-const FREE = /did not accept the key|nothing was sent|answer lost/;
+const FREE = /did not accept the key|nothing was sent/;
 
 const hashed = (_k: string, v: unknown) => v instanceof Uint8Array
   ? createHash("sha256").update(v).digest("hex") : v;
-
-const keyOfAsk = (a: Ask) => jobKey("ask", scope(a.client), a.work ?? "",
-  a.url, JSON.stringify(a.body, hashed));
-
-/** Forgets the count of an ask whose send is held as lost: only a person's
- * release lets one more go. */
-export const clearAsk = (a: Ask) => {
-  if (a.jobs) fs.rmSync(path.join(a.jobs, "asks", keyOfAsk(a)),
-    { recursive: true, force: true });
-};
 
 /** `send`, unless this ask has failed twice: then `held(why)`. */
 export async function limited<T extends { ok: boolean }, H>(a: Ask,
   send: () => Promise<T>, held: (why: string) => H): Promise<T | H> {
   if (!a.jobs) return send();
-  const ask = asking(a.jobs, keyOfAsk(a));
+  const ask = asking(a.jobs, jobKey("ask", scope(a.client), a.work ?? "",
+    a.url, JSON.stringify(a.body, hashed)));
   if (ask.refused !== undefined) return held(ask.refused);
   const got = await send().catch((e: unknown) => {
     ask.failed(e);

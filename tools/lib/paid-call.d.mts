@@ -1,4 +1,4 @@
-export const LOOK_AGAIN: number[];
+export const MOST_FAILED: number;
 export const ROW_FROM: number;
 export function holdRow(matter: string, why: string): void;
 export function releasePaid(matter: string, dir?: string): void;

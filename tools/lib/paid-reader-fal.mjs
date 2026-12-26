@@ -8,6 +8,11 @@ const json = (body, status = 200) => ({ status,
 const bytes = (body) => ({ status: 200, headers: {}, body });
 
 function submit(m, log, path) {
+  if (m === 'conn') {
+    throw Object.assign(new TypeError('fetch failed'),
+      { cause: { code: 'ECONNREFUSED' } });
+  }
+  if (m === 'reject') return json({ detail: 'bad input' }, 422);
   if (!['drop', 'noid', '500'].includes(m)) return null;
   real.appendFileSync(log, `${path}\n`);
   if (m === 'drop') {
@@ -17,8 +22,8 @@ function submit(m, log, path) {
   return m === 'noid' ? json({ detail: 'ok' }) : json({ detail: 'x' }, 500);
 }
 
-function file(m, id) {
-  if (m === 'cut') return bytes(madeBytes(id).subarray(0, 20));
+function file(m, id, kind) {
+  if (m === 'cut') return bytes(madeBytes(id, kind).subarray(0, 20));
   if (m === 'junk') return bytes(Buffer.from('<html>error</html>'));
   return null;
 }
@@ -44,7 +49,8 @@ export const readerFal = (log) => {
     }
     if (r.method !== 'GET') return json({});
     const id = url.pathname.match(/r-(\d+)/)?.[1];
-    const got = url.host === 'files.fal.media' ? file(m, id)
+    const got = url.host === 'files.fal.media'
+      ? file(m, id, url.pathname.split('.').pop())
       : job(m, url.pathname.endsWith('/status'));
     return got ?? good(r);
   };

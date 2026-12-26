@@ -217,15 +217,3 @@ export function mayHaveBeenTaken(e) {
   return lost.test(words)
     || /fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
 }
-
-/** For a script that calls a queued render itself: the files are saved
- * in its job folder, and only then is the job's record let go. */
-export function keptThenLetGo(dir, got) {
-  if (dir) {
-    const files = got.files ?? [got.bytes ?? got.audio].filter(Boolean);
-    files.forEach((f, i) => saveWhole(
-      path.join(dir, 'paid', `${jobKey(got.id)}-${i}`), f));
-  }
-  got.stored?.();
-  return got;
-}

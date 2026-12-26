@@ -17,7 +17,10 @@ async function submit({ send, read, job }) {
     return { job: job(await read(res)) };
   } catch (e) {
     const gone = res.ok || res.status >= 500;
-    return { state: gone ? 'lost' : 'refused', why: e.message, no: e };
+    // our key, or too many at once: nothing was taken
+    const ours = [401, 403, 429].includes(res.status);
+    return { state: gone ? 'lost' : ours ? 'unsent' : 'refused',
+      why: e.message, no: e };
   }
 }
 
@@ -46,7 +49,7 @@ export async function queuedOnce(door) {
     return { answer: JSON.parse(got.files[0]), record: got.record,
       after: got.after };
   }
-  const why = got.no instanceof Error ? got.no
+  const why = got.no instanceof Error && got.state !== 'refused' ? got.no
     : new Error(`fal: ${got.why}`);
   throw Object.assign(why, { state: got.state });
 }

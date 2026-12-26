@@ -202,6 +202,8 @@ export async function genFilmPorts(o) {
       paidRecords: r.paidRecords };
   };
   return {
+    // each paid door here counts its own sends
+    counted: true,
     parts: partsPorts(o),
     ...titlePorts(),
     brief: o.brief,

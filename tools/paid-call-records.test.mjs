@@ -1,6 +1,6 @@
 // Every script that sends a queued render records the job and lets the
-// record go only once the files are saved: by its own saved copy, or by
-// handing the record to whoever files the piece.
+// record go only once the piece is filed: it hands the record to whoever
+// files it.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +24,7 @@ test('every paid render a script sends is recorded', () => {
     .filter((f) => {
       const code = fs.readFileSync(path.join(ROOT, f), 'utf8');
       return !/paidJobsDir\(\)/.test(code)
-        || !/keptThenLetGo\(|paidRecords:/.test(code);
+        || !/paidRecords:/.test(code);
     });
   assert.deepEqual(bare, []);
 });

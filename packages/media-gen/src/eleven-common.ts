@@ -4,11 +4,10 @@
 // /music/compose and /docs/eleven-api/resources/errors, read on
 // 2026-12-06. The key goes in the `xi-api-key` header alone. The
 // pages state no billed figure in an answer, so cost is by table.
-import { inProgress, jobKey, letGo, scope }
+import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
   from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
 import { marked } from "../../../tools/lib/paid-mark.mjs";
-import { clearAsk, limited } from "./ask-limit";
 import {
   noPlan, errorWords, keyRefused, providerWords, notSent, unknownCharge,
 } from "./answer";
@@ -22,29 +21,20 @@ export async function postAudio(c: CallContext, path: string, body: object):
 Promise<{ ok: true; bytes: Uint8Array; record?: string } | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
-  const ask = { jobs: c.jobs, client: c.client, work: c.work, url: path,
-    body };
   const key = c.jobs ? jobKey("eleven", scope(c.client), c.work ?? "",
     path, body) : "";
-  let held = false;
   const got = await paidCall({ jobs: c.jobs, key, kind: "sound",
     look: async () => ({ state: "unknown" }),
     send: async () => {
-      const r = await limited(ask, () => audioOf(c, path, body),
-        (why): Failure => {
-          held = true;
-          return { ok: false, code: "render-refused",
-            message: `elevenlabs: ${why}` };
-        });
+      const r = await audioOf(c, path, body);
       if (r.ok) return { done: [r.bytes] };
-      return { state: r.chargeUnknown ? "lost" : held ? "exhausted"
-        : "refused", why: r.message, no: r };
+      return { state: r.chargeUnknown ? "lost" : r.state ?? "refused",
+        why: r.message, no: r };
     } });
   if (got.state === "busy") {
     return providerWords(inProgress("elevenlabs: this work"));
   }
   if (got.state === "lost") {
-    clearAsk(ask);
     return { ...unknownCharge(`elevenlabs: ${got.why}`), state: "lost" };
   }
   if (got.state !== "done") return { ...got.no, state: got.state };
@@ -65,12 +55,19 @@ Promise<{ ok: true; bytes: Uint8Array } | Failure> {
       headers: { "content-type": "application/json",
         "xi-api-key": c.key }, body: JSON.stringify(body) });
   } catch (e) {
-    return notSent("elevenlabs", e)
-      ?? unknownCharge("elevenlabs: the call went out and no answer "
-      + "came; whether money was taken is not known");
+    const unsent = notSent("elevenlabs", e) ?? (mayHaveBeenTaken(e) ? null
+      : providerWords("elevenlabs: nothing was sent (no connection)"));
+    return unsent ? { ...unsent, state: "unsent" }
+      : unknownCharge("elevenlabs: the call went out and no answer "
+        + "came; whether money was taken is not known");
   }
   if (res.status === 401 || res.status === 403) {
-    return keyRefused("elevenlabs", "the elevenlabs key");
+    return { ...keyRefused("elevenlabs", "the elevenlabs key"),
+      state: "unsent" };
+  }
+  if (res.status === 429) {
+    return { ...providerWords(`elevenlabs ${errorWords(res, c.key)}`),
+      state: "unsent" };
   }
   if (res.status < 200 || res.status > 299) {
     const words = `elevenlabs ${errorWords(res, c.key)}`;

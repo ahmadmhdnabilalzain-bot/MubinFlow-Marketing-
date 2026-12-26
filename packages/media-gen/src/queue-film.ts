@@ -13,7 +13,6 @@ import {
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
 import { marked } from "../../../tools/lib/paid-mark.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
-import { clearAsk, limited } from "./ask-limit";
 import { makeRefusal } from "./make-gate";
 import type { Fault } from "./fault-types";
 import {
@@ -87,17 +86,14 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined = c.join): Promise<Done> {
   const key = c.jobs ? jobKey("queue", scope(c.client), c.work ?? "",
     s.submitUrl, s.body) : "";
-  const ask = { jobs: c.jobs, client: c.client, work: c.work,
-    url: s.submitUrl, body: s.body };
   const auth = { authorization: `Key ${c.key}` };
   const got = await paidCall({ jobs: c.jobs, key, kind: kindOf(s.noun),
-    send: () => submit(c, s, name, join, auth, ask),
+    send: () => submit(c, s, name, join, auth),
     look: (job: PaidJob) => look(c, s, name, auth, job, join) });
   if (got.state === "busy") {
     return providerWords(inProgress(`${name}: this work`));
   }
   if (got.state === "lost") {
-    clearAsk(ask);
     return { ...unknownCharge(`${name}: ${got.why}`), state: "lost" };
   }
   if (got.state !== "done") return { ...got.no, state: got.state };
@@ -112,22 +108,14 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
 
 /** The one send: the job's id, or what stopped it. */
 async function submit(c: CallContext, s: QueueSpec, name: string,
-  join: QueueJoin | undefined, auth: Record<string, string>,
-  ask: Parameters<typeof clearAsk>[0]) {
+  join: QueueJoin | undefined, auth: Record<string, string>):
+Promise<Sent> {
   const no = makeRefusal(c, s.noun, s.body);
   if (no) {
     return { state: "unsent", no: { ok: false, code: "render-refused",
       message: no } as Failure };
   }
-  // twice at most for one ask of an order, then held (ask-limit.ts)
-  let sent: Sent | undefined;
-  const got = await limited(ask, async () => {
-    sent = await once(c, s, name, join, auth);
-    return "job" in sent ? { ok: true } : sent.no;
-  }, (why): Failure => ({ ok: false, code: "render-refused",
-    message: `${name}: ${why}` }));
-  if (sent) return sent;
-  return { state: "exhausted", no: got as Failure };
+  return once(c, s, name, join, auth);
 }
 
 type Sent = { job: PaidJob }
@@ -138,9 +126,12 @@ async function once(c: CallContext, s: QueueSpec, name: string,
 Promise<Sent> {
   // the error itself, before it is classified: it says if it ever left
   let thrown: unknown;
+  let answered: HttpResponse | undefined;
   const out = marked(c.http);
   const http: typeof c.http = async (r) => {
-    try { return await out(r); } catch (e) { thrown = e; throw e; }
+    try { return (answered = await out(r)); } catch (e) {
+      thrown = e; throw e;
+    }
   };
   const put = await submitOnce({ ...c, http }, { method: "POST", url:
       s.submitUrl,
@@ -154,12 +145,22 @@ Promise<Sent> {
           c.key)})`) };
     }
     const f = submitFailed(name, c.key, put.fault);
-    return { state: f.chargeUnknown ? "lost" : "refused", why: f.message,
-      no: f };
+    const said = put.fault.status ?? 0;
+    const state = f.chargeUnknown ? "lost" : [401, 403, 429].includes(said)
+      ? "unsent" : "refused";
+    // refused: told in the provider's own words
+    const no = state === "refused" && answered
+      ? providerWords(`${name} ${errorWords(answered, c.key)}`) : f;
+    return { state, why: no.message, no };
   }
   const sub = put.response;
+  // our key, or too many at once: nothing was taken
   if (sub.status === 401 || sub.status === 403) {
-    return { state: "refused", no: keyRefused(name, "") };
+    return { state: "unsent", no: keyRefused(name, "") };
+  }
+  if (sub.status === 429) {
+    return { state: "unsent",
+      no: providerWords(`${name} ${errorWords(sub, c.key)}`) };
   }
   const sj = json(sub);
   const a = sub.status < 300 && sj ? s.addresses(sj) : null;

@@ -10,7 +10,6 @@ import { createHash } from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
-import { holdRow } from './paid-call.mjs';
 import { alone, letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
@@ -82,6 +81,8 @@ const partsOf = (args) => Object.fromEntries(Object.entries(args ?? {})
 // the jobs behind an answer are the store's own matter, not the film's
 const answerOf = ({ paidRecords: _jobs, ...got }) => got;
 
+const NONE = { done() {}, failed() {}, unsent() {} };
+
 /** `d` with each paid door answering from `dir` when the same was asked
  * before. A door that throws keeps nothing. `id` names the film whose
  * refused shots are remembered (`d.refusals`). */
@@ -106,14 +107,11 @@ export function paidOnce(d, dir, id = 'film') {
         return answerOf(had);
       }
       // the same shot, whatever its words: they are rewritten on a retry
-      const ask = asking(path.join(dir, 'paid'), sha(JSON.stringify(
-        [id, name, args.shot ?? '', args.model ?? ''])));
+      // the real doors count their own sends (paid-call.mjs)
+      const ask = d.counted ? NONE : asking(path.join(dir, 'paid'),
+        sha(JSON.stringify([id, name, args.shot ?? '', args.model ?? ''])));
       const slot = `${name} ${args.shot ?? ''}`.trim();
       if (ask.refused) {
-        if (!ask.told) {
-          holdRow(`paid:${id} ${slot}`, `${slot}: ${ask.refused}`,
-            { dir, job: d.job ?? id });
-        }
         throw Object.assign(new Error(`${name}${args.shot
           ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
       }
@@ -138,10 +136,7 @@ export function paidOnce(d, dir, id = 'film') {
         // a lost answer is looked up, not bought again
         // only a provider's no counts: a look, a wait and a lost send
         // are not tries of the ask (paid-call.mjs)
-        if (e.state === 'lost') ask.done();
-        else if (openCall(e) || ['working', 'unknown', 'busy'].includes(
-          e.state)) ask.unsent();
-        else ask.failed(e);
+        if (openCall(e)) ask.unsent(); else ask.failed(e);
         throw e;
       }
   };

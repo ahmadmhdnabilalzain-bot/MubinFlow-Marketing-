@@ -13,7 +13,7 @@ import path from 'node:path';
 import { loopConfig } from './gen-loop-config.mjs';
 import { orderAsk } from './order-context.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
-import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
@@ -198,8 +198,9 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
     'generation-specialist', () => m.runFalOp(c, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
-  keptThenLetGo(dir, got);
-  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
+  // the job is let go by whoever files the piece (gen-loop-make.mjs)
+  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
+    paidRecords: got.record ? [got.record] : [] };
 }
 
 /** One candidate: the loop writes the prompt from the built request,
