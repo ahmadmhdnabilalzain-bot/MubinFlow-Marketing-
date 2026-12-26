@@ -31,6 +31,8 @@ export const MarketingConsent = z.strictObject({
   /** How many messages each chat of the client held when it went out. */
   after: z.record(boundedData(120, "id"), z.number().int().min(0)),
   answer: z.enum(MARKETING_CONSENT_ANSWERS),
+  /** What a no took out of the order's pictures: names, refs, prints. */
+  took: z.array(marketingData(200)).optional(),
   /** What the client said, as typed. */
   reply: marketingData(4000).optional(),
 });

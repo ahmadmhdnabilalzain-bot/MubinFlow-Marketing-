@@ -25,6 +25,7 @@ import {
 import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
+import { marketingPieceHeld } from "./consent-release";
 import { marketingNoBudgetFor, marketingSpendFacts } from "./toolhost-spend";
 import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
@@ -190,6 +191,21 @@ async function actionId(tx: MarketingStoreOps, client: string, i: Input,
   }
 }
 
+/** A piece made with a picture since refused does not leave. */
+async function pictureHold(env: MarketingToolEnv, i: Input) {
+  if (i.ref === undefined) return null;
+  const g = await marketingFindDoc(env.ports.store, env.run.client, i.ref,
+    env.run.step);
+  const content = [i, g?.record.body];
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
+  const piece = i.ref.artifact;
+  const held = await marketingPieceHeld(env.ports.store, env.run.client,
+    piece, content, now.instant);
+  return held.length ? marketingToolNo("action-refused", `${piece} uses a `
+    + `picture the client has not left in use: ${held.join(", ")}`) : null;
+}
+
 async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
   i: Input, v: MarketingView) {
   if (i.ref === undefined) return null;
@@ -213,6 +229,8 @@ export async function marketingToolRelease(env: MarketingToolEnv,
     return marketingToolNo("action-refused", "the win plan is the "
       + "agency's own paper: it is never shown to a client (LEDGER 4ba)");
   }
+  const pictured = await pictureHold(env, i);
+  if (pictured) return pictured;
   const r = await store(env, i);
   if (!r.ok && r.code === "gated") {
     return marketingRefuse("refused" as const, r.message);

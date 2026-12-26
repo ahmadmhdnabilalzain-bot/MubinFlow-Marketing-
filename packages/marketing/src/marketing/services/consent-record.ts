@@ -71,13 +71,16 @@ export async function marketingConsentSettle(store: MarketingStore,
   const out: MarketingConsent[] = [];
   for (const { record, version } of all.records) {
     const now = marketingConsentNow(record, chats);
-    const next = { ...record, answer: now.answer,
+    let next: MarketingConsent = { ...record, answer: now.answer,
       ...(now.reply ? { reply: now.reply } : {}) };
     if (now.answer !== record.answer) {
+      if (next.answer === "no") {
+        const took = await marketingWithdrawn(store, next);
+        if (took.length) next = { ...next, took };
+      }
       const w = await store.replace(client, "client-consent", next,
         version);
       if (!w.ok) return null;
-      if (next.answer === "no") await marketingWithdrawn(store, next);
     }
     out.push(next);
   }
