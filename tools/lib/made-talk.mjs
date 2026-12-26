@@ -8,12 +8,13 @@ import { markOf } from './really-changed.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { held } from './talk-ruling.mjs';
-import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
+import { held, silentHeld } from './talk-ruling.mjs';
+import { heldRowOf, readable, ruling, seatsOf, TALK_FORM }
+  from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
-import { spoken } from './seat-words.mjs';
-import { askerCheck } from './talk-seat.mjs';
-import { settle, unsettled } from './talks.mjs';
+import { answerOrFile, quiet } from './talk-quiet.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
+import { LATER, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
 export const HELD_FOR = 'held for the Account Manager';
@@ -52,38 +53,43 @@ const thing = (m) => markOf({ content: m?.content, files: (m?.files ?? [])
 /** After a ruling: its whole words reach the maker where a make is left,
  * and the judge reads what was made. A make already bought on it and not
  * yet read is read, never bought again. No new make, or a no: held. A
- * judge's call that fails is the run's failure, and is asked again. */
+ * judge who says nothing leaves it unread, for the clock. */
 function ruledRemake(ctx, make, seats, reviewer) {
-  return Object.assign(async (order, t) => {
-    if (!make.unread()) {
-      if (!make.left()) return { nothing: true };
-      const before = thing(make.made());
-      try {
-        await make.rebuy(`The ruling, which you follow: ${order}`);
-      } catch (e) {
-        return { nothing: true, why: e.message };
-      }
-      if (!make.unread()) return { nothing: true };
-      // the same thing again is no work: read as before, and not asked
-      if (thing(make.made()) === before) {
-        make.read(ctx.record.judged.at(-1));
-        return { nothing: true };
-      }
+  const remake = Object.assign(async (order) => {
+    if (make.unread()) return { event: MADE_ON_RULING };
+    if (!make.left()) return { nothing: true };
+    const before = thing(make.made());
+    try {
+      await make.rebuy(`The ruling, which you follow: ${order}`);
+    } catch (e) {
+      return { nothing: true, why: e.message };
     }
-    const ok = await askerCheck(t, (task) => seats.say(reviewer, 'confirm',
-      task, make.made().files), make.sheet(), () => seats.save());
-    heard(ctx, make, ok ? [] : [{ what: t.turns.at(-1).text }]);
-    return ok ? { event: MADE_ON_RULING } : { nothing: true };
+    if (!make.unread()) return { nothing: true };
+    // the same thing again is no work: read as before, and not asked
+    if (thing(make.made()) === before) {
+      make.read(ctx.record.judged.at(-1));
+      return { nothing: true };
+    }
+    return { event: MADE_ON_RULING };
   }, { counted: true });
+  return checked(remake, async (t) => {
+    const ok = await askerCheck(t, (task) => quiet(() => seats.say(reviewer,
+      'confirm', task, make.made().files)), make.sheet(), () => seats.save());
+    if (!t.turns.at(-1).silent) {
+      heard(ctx, make, ok ? [] : [{ what: t.turns.at(-1).text }]);
+    }
+    return ok;
+  });
 }
 
 /** The manager's ruling on a made thing; `left()`: a make can still be had. */
-const madeRule = (ask, left) => (t) => ask(t.ruler, 'rule', ruling(t.ruler,
-  `${TALK_FORM.rule}${RULED}${left() ? ONCE_MORE : NONE}\n\n`
-  + `--- the talk ---\n${said(t)}`), (reply) => reply);
+const madeRule = (seats, left) => (t) => quiet(() => seats.say(t.ruler,
+  'rule', ruling(t.ruler, `${TALK_FORM.rule}`
+    + `${RULED}${left() ? ONCE_MORE : NONE}\n\n--- the talk ---\n${said(t)}`)));
 
-const asking = (seats) => (who, step, task, read) => spoken(
-  (words) => seats.say(who, step, words), task, read);
+/** A side's word on the ruling, as given. */
+const madeHave = (seats, reviewer) => (who, t) => quiet(() => seats.say(who,
+  who === reviewer ? 'have' : 'ack', `--- the ruling ---\n${t.answer}`));
 
 /** A ruling given and not yet confirmed by both. */
 const unheard = (t) => t.state !== 'confirmed'
@@ -95,17 +101,20 @@ const unheard = (t) => t.state !== 'confirmed'
 export function earlierMade(ctx, seats, left) {
   const id = madeTalkId(ctx.job);
   const { reviewer } = seatsOf(ctx);
-  const ask = asking(seats);
   return unfinished({ talks: ctx.record.talks, save: seats.save,
     ...rowsFor(ctx), matter: id,
     // a confirmed talk stays in sight, so that its row is removed
     // (one held for another reason is the make's own to refuse)
     of: (t) => t.id === id && (unheard(t)
       || (t.state === 'confirmed' && !held(t))),
-    rule: madeRule(ask, left),
-    have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
-      `--- the ruling ---\n${t.answer}`) });
+    rule: madeRule(seats, left), have: madeHave(seats, reviewer) });
 }
+
+/** True where the maker was asked for words on the judge's last points and
+ * gave none: the make on them is bought, only the words are owed. */
+const wordsOwed = (t, maker, judge) => t.turns.slice(t.turns
+  .findLastIndex((x) => x.by === judge && x.kind === 'again') + 1)
+  .some((x) => x.by === maker && x.silent);
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
  * `make`: { left(), unread(), read(faults), made(), sheet(), rebuy(points) }:
@@ -115,33 +124,46 @@ export async function madeTalk(ctx, faults, make, seats) {
   const talks = ctx.record.talks;
   const id = madeTalkId(ctx.job);
   const had = talks.find((t) => t.id === id);
-  if (had && !unsettled(had)) return had;
   const { maker, reviewer } = seatsOf(ctx);
-  const ask = asking(seats);
-  const read = (t) => spoken((words) => seats.say(reviewer, 'confirm',
-    words, make.made().files), `${make.sheet()}\n\n--- the talk ---\n${
-    said(t)}`, verdict).then((v) => {
-    heard(ctx, make, v.settled ? [] : [{ what: v.words }]);
+  const row = { rule: madeRule(seats, make.left),
+    have: madeHave(seats, reviewer), save: () => seats.save() };
+  if (had && !unsettled(had)) return heldRowOf(ctx, id, row);
+  const read = async (t) => {
+    const v = await answerOrFile(t, reviewer, () => seats.say(reviewer,
+      'confirm', `${make.sheet()}\n\n--- the talk ---\n${said(t)}`,
+      make.made().files), readable, row.save);
+    if (v !== LATER) {
+      heard(ctx, make, v.settled ? [] : [{ what: v.words }]);
+    }
     return v;
-  });
-  const again = async (points) => {
-    const got = await make.rebuy(points);
-    if (got?.words) return got.words;
-    const what = got?.bought ? AGAIN : got ? SAME : SPENT;
-    return ask(maker, 'ack', `--- the judge holds ---\n${points}\n\n${what}`);
+  };
+  const again = async (points, t) => {
+    if (silentHeld(t)) return LATER;
+    let what = ASK;
+    if (!wordsOwed(t, maker, reviewer)) {
+      const got = await make.rebuy(points);
+      if (got?.words) return got.words;
+      what = got?.bought ? AGAIN : got ? SAME : SPENT;
+    }
+    return answerOrFile(t, maker, () => seats.say(maker, 'ack',
+      `--- the judge holds ---\n${points}\n\n${what}`),
+    (x) => String(x ?? '').trim() || undefined, row.save);
   };
   const act = ruledRemake(ctx, make, seats, reviewer);
-  return settle(talks, {
-    id, channel: 'make-judge', opener: reviewer, answerer: maker,
-    material: () => ({ text: make.sheet(), files: make.made().files ?? [] }),
-    // a talk taken up keeps its question: a made thing not yet read has none
-    about: had?.question ?? faults.map((f) => f.what).join('; '),
-    read, again,
-    rule: madeRule(ask, make.left),
-    have: (who, t) => ask(who, who === reviewer ? 'have' : 'ack',
-      `--- the ruling ---\n${t.answer}`),
-    save: seats.save, act,
-  });
+  try {
+    await settle(talks, {
+      id, channel: 'make-judge', opener: reviewer, answerer: maker,
+      material: () => ({ text: make.sheet(),
+        files: make.made().files ?? [] }),
+      // a talk taken up keeps its question: a thing not yet read has none
+      about: had?.question ?? faults.map((f) => f.what).join('; '),
+      read, again, ...row, act,
+    });
+  } catch (e) {
+    await heldRowOf(ctx, id, row);
+    throw e;
+  }
+  return heldRowOf(ctx, id, row);
 }
 
 /** The words that refuse a thing the ruling stops. */
