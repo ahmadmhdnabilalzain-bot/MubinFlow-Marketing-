@@ -264,6 +264,22 @@ export const marketingTalkRetry = (t: MarketingTalk, at: string,
   return said ? add(next, said.by as Agent, "ask", said.words, at) : next;
 };
 
+/** A fact filed by the maker's side while a ruling is acted on; `held`
+ * where it stops the talk until a person releases it. */
+export const marketingTalkOnRuling = (t: MarketingTalk, by: string,
+  fact: string, at: string, held = false): MarketingTalk => ({ ...t,
+  turns: [...t.turns, { by: by as Agent, kind: "event", text: fact, at,
+    ...(held ? { refusal: true } : {}) }] });
+
+/** True where acting on the ruling was stopped and not released. */
+export const marketingTalkActStuck = (t: MarketingTalk): boolean => {
+  const now = since(t);
+  const tried = now.map((x) => x.kind === "event" && x.text === RETRY)
+    .lastIndexOf(true);
+  return now.slice(tried + 1)
+    .some((x) => x.kind === "event" && x.refusal === true);
+};
+
 /** How often a held talk has been released. */
 export const marketingTalkRetries = (t: MarketingTalk): number =>
   since(t).filter((x) => x.kind === "event" && x.text === RETRY).length;
