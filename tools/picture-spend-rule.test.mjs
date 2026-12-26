@@ -37,8 +37,11 @@ function world(t, seat) {
   const answer = (task) => {
     const version = /^Version: \w+$/m.exec(task)?.[0];
     if (version) {
-      return `VERDICT: ${seat.verdict()}\n- The light is flat.\n{"taste":${
-        seat.taste}}\n${version}`;
+      // a finding of taste is listed as one; unlisted, nothing is lifted
+      const found = seat.taste ? 'Findings: {"findings":[{"finding":'
+        + '"The light is flat.","kind":"light"}]}\n' : '';
+      return `${found}VERDICT: ${seat.verdict()}\n- The light is flat.\n${
+        version}`;
     }
     if (task.includes('"confirmed"')) {
       return '{"confirmed":true,"words":"I have it."}';

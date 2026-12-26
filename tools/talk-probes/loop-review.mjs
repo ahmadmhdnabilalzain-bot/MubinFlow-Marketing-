@@ -19,7 +19,8 @@ const verdict = (settled) => () => JSON.stringify({ settled,
 
 export default async function probe() {
   const lost = () => { throw new Error('the reviewer run failed'); };
-  await assert.rejects(run({ confirm: lost }), /reviewer run failed/);
+  // a reviewer whose call breaks has not answered: held, not delivered
+  await assert.rejects(run({ confirm: lost }), /gave no confirmation/);
   const good = await run({ confirm: verdict(true) });
   const open = { ...good.record, talks: good.record.talks.map((t) =>
     ({ ...t, state: 'answered' })) };

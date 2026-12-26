@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { CONFIRM, verdictFaults } from './arabic-verdict.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { RULE_ASK, settle, talkProblems } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
@@ -30,7 +30,7 @@ async function reading(run) {
     task: JSON.stringify(sent) });
   const a = jsonOf(r.text, 'the brief writer\'s reading');
   const bad = verdictFaults(a, sent.map((l) => l.id));
-  if (bad.length > 0) throw new Error(`brief-arabic: the writer's reading `
+  if (bad.length > 0) throw new Refused(`brief-arabic: the writer's reading `
     + `is no verdict: ${bad.map((b) => `${b.field} ${b.fault}`).join('; ')}`);
   kept.open = a.open ?? [];
   return { settled: a.settled, words: a.words };
@@ -44,7 +44,7 @@ async function mend(run, ruling = '') {
   const why = run.kept.open.map((o) => o.why).join(' ');
   const got = await run.translate(at.map((i) => run.lines[i]),
     `These lines were not said as meant: ${why} ${ruling}`.trim());
-  if (got.problems) throw new Error(`brief-arabic: ${got.problems}`);
+  if (got.problems) throw new Refused(`brief-arabic: ${got.problems}`);
   at.forEach((i, n) => { run.ar[i] = got.ar[n]; });
   return JSON.stringify(got.ar);
 }
@@ -80,6 +80,6 @@ export async function confirmBrief({ id, lines, ar, kept, ask, translate,
       `--- the ruling ---\n${t.answer}`),
   });
   const open = talkProblems([t]);
-  if (open.length) throw new Error(`brief-arabic: ${open.join('; ')}`);
+  if (open.length) throw new Refused(`brief-arabic: ${open.join('; ')}`);
   return ar;
 }

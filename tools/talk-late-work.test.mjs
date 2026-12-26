@@ -28,7 +28,9 @@ function withheld(model, steps) {
   return async (call) => {
     steps.push(call.step);
     const got = await model(call);
-    return confirms(got.text) ? { ...got, text: silent } : got;
+    // only the ruling's confirmation: a round's answer is the maker's words
+    return confirms(got.text) && String(call.task).includes('--- the ruling')
+      ? { ...got, text: silent } : got;
   };
 }
 

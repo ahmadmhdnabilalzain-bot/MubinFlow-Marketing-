@@ -36055,9 +36055,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:131",
+   "id": "org/option-sites.json:134",
    "file": "org/option-sites.json",
-   "line": 131,
+   "line": 134,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -36069,9 +36069,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:198",
+   "id": "org/option-sites.json:201",
    "file": "org/option-sites.json",
-   "line": 198,
+   "line": 201,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -36083,9 +36083,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:231",
+   "id": "org/option-sites.json:234",
    "file": "org/option-sites.json",
-   "line": 231,
+   "line": 234,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -36097,9 +36097,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:273",
+   "id": "org/option-sites.json:276",
    "file": "org/option-sites.json",
-   "line": 273,
+   "line": 276,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -36110,9 +36110,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:312",
+   "id": "org/option-sites.json:315",
    "file": "org/option-sites.json",
-   "line": 312,
+   "line": 315,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -36124,9 +36124,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:324",
+   "id": "org/option-sites.json:327",
    "file": "org/option-sites.json",
-   "line": 324,
+   "line": 327,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -36815,9 +36815,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:431",
+   "id": "org/talk-channels.json:433",
    "file": "org/talk-channels.json",
-   "line": 431,
+   "line": 433,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -36832,9 +36832,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1058",
+   "id": "org/talk-channels.json:1060",
    "file": "org/talk-channels.json",
-   "line": 1058,
+   "line": 1060,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36850,9 +36850,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1165",
+   "id": "org/talk-channels.json:1167",
    "file": "org/talk-channels.json",
-   "line": 1165,
+   "line": 1167,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36868,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1180",
+   "id": "org/talk-channels.json:1182",
    "file": "org/talk-channels.json",
-   "line": 1180,
+   "line": 1182,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36886,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1188",
+   "id": "org/talk-channels.json:1190",
    "file": "org/talk-channels.json",
-   "line": 1188,
+   "line": 1190,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
