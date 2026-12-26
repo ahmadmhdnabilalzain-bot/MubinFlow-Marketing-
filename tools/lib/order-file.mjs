@@ -42,8 +42,12 @@ const plain = (v) => v !== null && typeof v === 'object'
 const idOf = (x) => x?.id ?? (x?.kind === 'held' ? `held ${x.matter}`
   : JSON.stringify(x));
 
-const moved = (at) => Object.assign(new Error(`${at} was changed by two `
-  + 'writers at once: nothing is written'), { moved: true });
+const moved = (at, talk, lost) => Object.assign(new Error(`${at} was `
+  + 'changed by two writers at once: nothing is written'),
+{ moved: true, talk, lost });
+/** What the refused writer had added to a talk. */
+const added = (x, was) => x.turns.slice(was?.turns?.length ?? 0)
+  .map((t) => t.text).join(' / ');
 
 function mergeList(base, mine, theirs, at) {
   const was = new Map(base.map((x) => [idOf(x), x]));
@@ -55,7 +59,7 @@ function mergeList(base, mine, theirs, at) {
     if (same(x, was.get(id))) continue;
     const other = out.get(id);
     if (x?.turns && other && !same(other, was.get(id)) && !same(other, x)) {
-      throw moved(`${at} ${id}`);
+      throw moved(`${at} ${id}`, x.id, added(x, was.get(id)));
     }
     out.set(id, x);
   }

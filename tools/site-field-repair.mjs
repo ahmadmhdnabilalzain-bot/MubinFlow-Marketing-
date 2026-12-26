@@ -21,8 +21,7 @@ import { onNewWork } from './lib/talk-ruling.mjs';
 import { managerOf, readerOf, talksOf } from './lib/site-talk.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 import { jobNumberOf } from './lib/website-order-port.mjs';
-import { keepOrder, readOrderText } from './lib/order-file.mjs';
-import { withFile } from './lib/file-lock.mjs';
+import { retried, talksOn } from './lib/order-talks.mjs';
 
 const RULES = 'You repair one passage of an approved UAE business '
   + 'website, in its calm plain voice. Use only the facts given: invent '
@@ -94,10 +93,12 @@ const spoken = async (ctx, ask, step, task) => seatRepaired(ctx, {
 /** The talk of an agent that asked: the passage it confirms. The turns
  * hold the copywriter's own words; the passage travels as its work. */
 async function confirmed(file, ask, ctx) {
-  const save = () => withFile(file, () => keepOrder(file,
-    { ...readOrderText(file), talks: talksOf(ctx) }));
+  const kept = talksOn(file);
   const facts = ask.facts ?? {};
+  // the list the whole step works on is the one read from the file
+  ctx.order.talks = kept.talks;
   const talks = talksOf(ctx);
+  const { save } = kept;
   const base = `website-copy:field:${ask.name}`;
   const stuck = (t) => {
     const [why] = talkProblems([t]);
@@ -144,7 +145,8 @@ async function confirmed(file, ask, ctx) {
 /** { ok, faults, to }: asks the seat, then files through the gate. */
 export async function repairField(file, ask, { ctx, gate }) {
   const a = ask.by !== 'copywriter' && isAgent(ask.by)
-    ? await confirmed(file, ask, ctx)
+    ? await retried({ file, job: ctx.jobNumber },
+      () => confirmed(file, ask, ctx))
     : await written(ctx, ask, `field-${ask.name}`, taskOf(ask));
   const to = Object.fromEntries(['en', 'ar'].map((l) => [l, ask.keep
     ? `${ask.from[l]}\n\n${a[l].trim()}` : a[l].trim()]));

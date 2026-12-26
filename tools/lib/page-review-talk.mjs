@@ -5,8 +5,9 @@
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
-import { readOrderFile as readOrder, writeOrderFile as writeOrder }
+import { readOrderFile as readOrder }
   from './hand-edit.mjs';
+import { retried, talksOn } from './order-talks.mjs';
 import { buildOf } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
@@ -45,9 +46,9 @@ export function pageHeld(file, jobNumber) {
 /** A page ruled on and not confirmed by both: the missing yes is asked in
  * its time and its held row filed. Why it still holds the order, else
  * null: nothing is sent back and nothing goes on meanwhile. */
-export async function pageUnended({ file, jobNumber }, ask) {
+async function pageUnendedOnce({ file, jobNumber }, ask) {
   const order = readOrder(file);
-  const talks = list(order.talks);
+  const { talks, save } = talksOn(file);
   const ids = new Set(pageTalks(order)
     .filter((t) => wasRuled(t) && !goesOn(t)).map((t) => t.id));
   if (!ids.size) return null;
@@ -55,7 +56,7 @@ export async function pageUnended({ file, jobNumber }, ask) {
   try {
     await unfinished({ talks, file, order: jobNumber, matter: 'the page',
       of: (t) => ids.has(t.id), nextRun: true,
-      save: () => writeOrder(file, { ...readOrder(file), talks }),
+      save,
       rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
       have: (who, t) => said(who, 'have', `--- the ruling ---\n${
         t.answer}`) });
@@ -71,9 +72,9 @@ const saying = (ask) => async (role, move, task) => (await ask(role, {
 
 /** Moves the page's talk by the review `seen` of one build; returns the
  * ruling when the talk went up. `ask(role, q)`: one metered seat call. */
-export async function pageTalk({ file, jobNumber }, seen, ask) {
+async function pageTalkOnce({ file, jobNumber }, seen, ask) {
   const order = readOrder(file);
-  const talks = list(order.talks);
+  const { talks, save } = talksOn(file);
   const at = talks.findIndex((t) => t.channel === 'page-review'
     && unsettled(t));
   // a page that passes takes away what an earlier build was held for
@@ -95,11 +96,21 @@ export async function pageTalk({ file, jobNumber }, seen, ask) {
       : { event: `New ${stamp}.` }),
     rule: (t) => said(t.ruler, 'rule', JSON.stringify(t.turns)),
     have: (who, t) => said(who, 'have', `--- the ruling ---\n${t.answer}`),
-    save: () => writeOrder(file, { ...readOrder(file), talks }),
+    save,
     // with no repair left, pageHeld files the row
     nextRun: true,
   });
   const stands = talk.stands !== false || talk.acted;
   if (talk.state === 'confirmed' && stands) passed();
   return talk.turns.find((x) => x.kind === 'ruling')?.text;
+}
+
+export function pageUnended(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => pageUnendedOnce(...args));
+}
+
+export function pageTalk(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => pageTalkOnce(...args));
 }

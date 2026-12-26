@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { unsettled, waits } from './talk-state.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
-import { writeOrderFile } from './hand-edit.mjs';
+import { retried, talksOn } from './order-talks.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { composeStep, fileComposed, isComposed }
@@ -31,9 +31,9 @@ import { atHome } from './talk-home.mjs';
 
 /** The order's talks, and how they are saved back onto it. */
 function onOrder(file) {
-  const talks = atHome(readOrder(file).talks ?? [], { file });
-  return { talks, save: () => writeOrderFile(file,
-    { ...readOrder(file), talks }) };
+  const kept = talksOn(file);
+  atHome(kept.talks, { file });
+  return kept;
 }
 
 /** The seats' door, metered under the job like the review itself. */
@@ -75,7 +75,7 @@ const refusal = (t) => t.turns.findLast((x) => x.refusal)?.text
 /** After a reading of `version`: opens the talk on a refusal, and moves it
  * with the director's verdict once a new version has answered. Resolves
  * with the talk, or nothing where nothing was ever refused. */
-export async function reviewTalk(ctx, { version, ok, points }) {
+async function reviewTalkOnce(ctx, { version, ok, points }) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
   const { id, open } = talkFor(store.talks, talkId(step), version);
@@ -98,7 +98,7 @@ export async function reviewTalk(ctx, { version, ok, points }) {
 
 /** A ruled talk a side has not confirmed: the missing yes is asked in its
  * time and its held row filed. Why it still holds the step, else null. */
-export async function unended(ctx, id) {
+async function unendedOnce(ctx, id) {
   const { file, step, jobNumber } = ctx;
   const store = onOrder(file);
   try {
@@ -126,7 +126,7 @@ const sayer = (ask, channel) => async (agent, task) => {
 
 /** The composition ends the step with no new reading of a picture, so the
  * director is asked once whether the open matter is settled by it. */
-export async function composedTalk(ctx) {
+async function composedTalkOnce(ctx) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
   const had = talksUnder(store.talks, talkId(step)).at(-1);
@@ -178,4 +178,19 @@ export async function byRuling({ file, step, made, r, talk, sign, flow,
   stampTalk(out, talk);
   const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
   return sign(made, { model, reviewFile: out });
+}
+
+export function reviewTalk(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => reviewTalkOnce(...args));
+}
+
+export function unended(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => unendedOnce(...args));
+}
+
+export function composedTalk(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => composedTalkOnce(...args));
 }

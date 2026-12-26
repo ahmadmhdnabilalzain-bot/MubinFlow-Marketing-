@@ -120,3 +120,14 @@ test('no caller hands the lock work that waits', () => {
     .map((f) => path.relative(TOOLS, f)), []);
   assert.match('withFile(file, async () => 1)', WAITS);
 });
+
+/** An order read afresh with a talk list laid over it: whatever another
+ * writer changed on a talk is replaced without a word. */
+const WHOLE_LIST = /\.\.\.\s*read\w*\([^()]*\),\s*\w*[tT]alks\b/;
+
+test('no file sets a whole talk list on an order', () => {
+  assert.deepEqual(ROOTS.flatMap(code)
+    .filter((f) => WHOLE_LIST.test(fs.readFileSync(f, 'utf8')))
+    .map((f) => path.relative(TOOLS, f)), []);
+  assert.match('write(file, { ...readOrder(file), talks })', WHOLE_LIST);
+});

@@ -11,8 +11,9 @@ import { goesOn } from './talk-state.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
-import { readOrderFile as readOrder, writeOrderFile as writeOrder }
+import { readOrderFile as readOrder }
   from './hand-edit.mjs';
+import { retried, talksOn } from './order-talks.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { FORM } from './talk-say.mjs';
@@ -148,13 +149,12 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
 /** Brings the talks of one kind of comparison (`build-match`,
  * `bar-compare`) up to its latest `entry`: { record, holds, blame:
  * { seat: why } }. The owner comparing is a person, not a talk. */
-export async function buildTalks(ctx, kind, entry) {
+async function buildTalksOnce(ctx, kind, entry) {
   const order = readOrder(ctx.file);
   if (!entry || ownerJudges(order)) return;
   const build = buildRecordOf(order).stamp;
-  const talks = atHome(order.talks ?? [],
-    { file: ctx.file, job: ctx.jobNumber });
-  const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
+  const { talks, save } = talksOn(ctx.file);
+  atHome(talks, { file: ctx.file, job: ctx.jobNumber });
   const waiting = talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && unsettled(t));
   const seats = new Set([MAKER, ...Object.keys(entry.blame),
@@ -195,8 +195,8 @@ export const withRuling = (note, ruling) => (ruling
 /** A ruled talk of this comparison still missing a confirmation is asked
  * that alone: nothing is compared or built for it. TalkHeld where the yes
  * does not come. */
-export async function buildAsked(ctx, kind) {
-  const talks = readOrder(ctx.file).talks ?? [];
+async function buildAskedOnce(ctx, kind) {
+  const { talks, save } = talksOn(ctx.file);
   const missing = new Set(talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed'
     && (t.ruler !== undefined || silentHeld(t))).map((t) => t.id));
@@ -206,15 +206,13 @@ export async function buildAsked(ctx, kind) {
     of: (t) => missing.has(t.id), file: ctx.file, ...seats,
     nextRun: true,
     material: () => builtOf(ctx, `${kind}: the build as it stands.`),
-    save: () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks }) });
+    save });
 }
 
 /** Every talk still open goes to the manager, who rules. `left`: a repair
  * is still to be paid for, so nothing is held yet. */
-export async function buildRuled(ctx, kind, fact, left = false) {
-  const order = readOrder(ctx.file);
-  const talks = order.talks ?? [];
-  const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
+async function buildRuledOnce(ctx, kind, fact, left = false) {
+  const { talks, save } = talksOn(ctx.file);
   const open = talks.filter((t) => t.channel === CHANNEL
     && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
   for (const t of open) {
@@ -250,4 +248,19 @@ export function ranked(e) {
   const { place, of, points } = e;
   return { record: e.record, blame, holds: e.why,
     found: { place, of, points } };
+}
+
+export function buildTalks(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => buildTalksOnce(...args));
+}
+
+export function buildAsked(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => buildAskedOnce(...args));
+}
+
+export function buildRuled(...args) {
+  const { file, jobNumber: job } = args[0];
+  return retried({ file, job }, () => buildRuledOnce(...args));
 }
