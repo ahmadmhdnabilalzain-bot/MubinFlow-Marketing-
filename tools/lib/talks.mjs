@@ -277,8 +277,8 @@ async function move(r, t, spec, at, file) {
   // a silent asker is read again only when the clock has woken it
   if (silentHeld(t)) return LATER;
   let v = await spec.read(t, t.answer);
-  // a clean reply with no words of its own is asked once more
-  if (v !== LATER && v?.settled === true && spokenOf(v) === undefined) {
+  // a reply with no words of its own is asked once more
+  if (typeof v?.settled === 'boolean' && spokenOf(v) === undefined) {
     v = await spec.read(t, t.answer, { wordsWanted: true });
   }
   if (v === LATER) return LATER;
@@ -287,13 +287,13 @@ async function move(r, t, spec, at, file) {
   }
   const said = spokenOf(v);
   // still none: the seat is silent, and code settles nothing for it
-  if (v.settled && said === undefined) {
+  if (said === undefined) {
     await file(unsaid(t, t.asker, at()));
     return LATER;
   }
   return v.settled
     ? r.marketingTalkConfirm(t, t.asker, words(said, t.asker), at())
-    : r.marketingTalkAgain(t, t.asker, words(said ?? v.words, t.asker),
+    : r.marketingTalkAgain(t, t.asker, words(said, t.asker),
       at());
 }
 

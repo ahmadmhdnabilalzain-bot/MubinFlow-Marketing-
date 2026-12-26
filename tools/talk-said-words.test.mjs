@@ -87,6 +87,33 @@ test('prose beside an object: its words field alone is filed', async () => {
   assert.ok(!w.said().includes('Sure.'));
 });
 
+const UNREAD = { 'two objects': '{"lost":[]} {"x":1}',
+  'prose and a bare list': 'Sure. []', 'broken JSON': 'Done. {"lost":[]',
+  'a name twice': 'So: {"lost":[],"lost":[]}',
+  'two objects, a refusal': '{"lost":["x"]} {"x":1}' };
+
+for (const [what, reply] of Object.entries(UNREAD)) {
+  test(`${what}: no words, so silence, the clock and one row`, async () => {
+    const w = talk([reply]);
+    const read = [];
+    for (const m of [0, 0, 1, 2, 5, 9, 10, 11, 60, 61, 360]) {
+      const was = w.asked;
+      await w.run(m);
+      if (w.asked > was) read.push([m, w.asked - was]);
+    }
+    assert.deepEqual(read, [[0, 2], [10, 2], [60, 2], [360, 2]]);
+    assert.equal(w.rows(), 1);
+    assert.ok(unsettled(w.talks[0]));
+    assert.ok(!w.said().includes('lost'));
+  });
+}
+
+test('words with brackets of their own are still words', async () => {
+  const w = talk(['{"lost":[],"words":"Page [1] is all there."}']);
+  await w.run();
+  assert.equal(w.talks[0].state, 'confirmed');
+});
+
 test('a refusal needs no words: its points are its words', async () => {
   const w = talk(['{"lost":["the price"]}']);
   await w.run().catch(() => {});
