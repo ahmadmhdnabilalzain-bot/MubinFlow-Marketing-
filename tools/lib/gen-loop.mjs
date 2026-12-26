@@ -251,7 +251,7 @@ export async function generate(job, ports) {
     part };
   if (part) {
     atHome(record.talks,
-      { file: path.join(part.rows, 'held.json'), job: part.job });
+      { file: path.join(part.rows, 'held.json'), job: part.job ?? job.id });
   } else {
     // only a test's unfiled config gets here: its rows are let go
     atHome(record.talks, { on: {}, job: job.id });
