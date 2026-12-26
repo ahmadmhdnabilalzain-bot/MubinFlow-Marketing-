@@ -41,8 +41,9 @@ const files = (dir) => fs.readdirSync(dir, { recursive: true,
 const log = (root) => path.join(root, 'fal.log');
 
 /** Whether what was bought can still be had without buying: the job's id
- * or the made bytes are on disk. */
-const known = (root) => files(path.join(root, 'work')).some((f) => {
+ * or the made bytes are saved (a part file not yet renamed saves nothing). */
+const known = (root) => files(path.join(root, 'work'))
+  .filter((f) => !/\.(part|tmp)$/.test(f)).some((f) => {
   const text = fs.readFileSync(f, 'latin1');
   return /"job":\s*\{/.test(text) || text.includes('made-1');
 });

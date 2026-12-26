@@ -40,7 +40,7 @@ const shot = (via) => async ({ jobs, work, http }) => {
   fs.mkdirSync(dir, { recursive: true });
   const ports = await genFilmPorts({ job: JOB, jobsRoot: jobs, dir,
     brief: {}, via, http, config: config(false), ask: seat });
-  const got = await paidOnce({ shot: ports.shot }, dir, 'film').shot({
+  const got = await paidOnce(ports, dir, 'film').shot({
     shot: 's1', fn: 'text-to-video', prompt: 'Flour on a marble counter',
     seconds: 3, model: 'happy_wan' });
   writeAtomic(path.join(dir, 'piece.mp4'), got.bytes);

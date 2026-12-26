@@ -18,6 +18,7 @@
 // an internal job INT-<name> sits in <root>/internal/<job>/). The cap
 // is `order-file/cap.json` in the job folder: {"capUsd": 5}.
 import { noteLine } from "./usage-watch.mjs";
+import { writeAtomic } from "./atomic-write.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -166,7 +167,7 @@ export function readCap(dir) {
 /** Writes the cap of a job into its order file. */
 export function writeCap(dir, capUsd) {
   fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
-  fs.writeFileSync(path.join(dir, CAP_FILE),
+  writeAtomic(path.join(dir, CAP_FILE),
     `${JSON.stringify({ capUsd })}\n`);
 }
 

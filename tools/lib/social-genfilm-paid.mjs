@@ -7,8 +7,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { writeAtomic } from './atomic-write.mjs';
+import { fileHeldIn } from './held-file.mjs';
 import { openCall } from './paid-job.mjs';
-import { asking } from './paid-asks.mjs';
+import { asking, LOST } from './paid-asks.mjs';
+import { letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
 
@@ -35,10 +38,11 @@ const held = (file) => {
 function keep(file, got) {
   const { bytes, content, files: _f, ...rest } = got;
   const body = bytes ?? content;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (body) fs.writeFileSync(`${file}.bin`, body);
-  fs.writeFileSync(`${file}.json`, JSON.stringify({
+  if (body) saveWhole(`${file}.bin`, body);
+  saveWhole(`${file}.json`, JSON.stringify({
     bytes: Boolean(body), rest }));
+  // this record holds the bytes now: the provider's job is let go
+  letGo(rest.paidRecords);
 }
 
 function taken(file) {
@@ -67,7 +71,7 @@ function bought(dir, id) {
       was[slot] = { keys: [...(was[slot]?.keys ?? []), key],
         parts: partsOf(args) };
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, JSON.stringify(was));
+      writeAtomic(file, JSON.stringify(was));
     },
   };
 }
@@ -95,13 +99,23 @@ export function paidOnce(d, dir, id = 'film') {
         if (held && had) keep(entry(key), had);
         memo.asked(args.shot, key, words);
       }
-      if (had) return had;
+      if (had) {
+        letGo(had.paidRecords);
+        return had;
+      }
       // the same shot, whatever its words: they are rewritten on a retry
       const ask = asking(path.join(dir, 'paid'), sha(JSON.stringify(
         [id, name, args.shot ?? '', args.model ?? ''])));
-      if (ask.refused) throw Object.assign(new Error(`${name}${args.shot
-        ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
       const slot = `${name} ${args.shot ?? ''}`.trim();
+      /** One row for the Account Manager where nothing came back. */
+      const tell = (words) => words.includes(LOST) && fileHeldIn(dir, {
+        order: d.job ?? id, matter: `paid:${id} ${slot}`,
+        seat: 'generation-specialist', why: `${slot}: ${LOST}` });
+      if (ask.refused) {
+        tell(ask.refused);
+        throw Object.assign(new Error(`${name}${args.shot
+          ? ` ${args.shot}` : ''}: ${ask.refused}`), { unprepared: true });
+      }
       let changed = past.changed(slot, key, args);
       if (changed === null) {
         if (!memo.wasRefused(key)) throw Object.assign(new Error(`${slot} was `
@@ -114,14 +128,15 @@ export function paidOnce(d, dir, id = 'film') {
       countDoor(dir, id, name, args, said ? [...changed, said] : changed);
       try {
         const got = await d[name](args);
-        ask.done();
         keep(entry(key), got);
         past.add(slot, key, args);
+        ask.done();
         if (name === 'shot') memo.boughtNow(args.shot);
         return got;
       } catch (e) {
         // a lost answer is looked up, not bought again
         if (openCall(e)) ask.unsent(); else ask.failed(e);
+        tell(String(e?.message ?? e));
         throw e;
       }
     }]);

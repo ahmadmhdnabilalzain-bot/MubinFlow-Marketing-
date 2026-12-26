@@ -8,9 +8,10 @@ import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import {
-  claim, heldUnknown, inProgress, jobKey, mayHaveBeenTaken, scope,
-  unknownWords, type Claim,
+  claim, inProgress, jobKey, letGo, mayHaveBeenTaken, savedPaid, savePaid,
+  scope, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
+import { LOST } from "../../../tools/lib/paid-asks.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { limited } from "./ask-limit";
 import { makeRefusal } from "./make-gate";
@@ -49,6 +50,13 @@ export type QueueSpec = {
 
 export type Queued = { bytes: Uint8Array; units?: string; id: string;
   more?: Uint8Array[];
+  /** The provider's address of the job. */
+  job?: PaidJob;
+  /** Tries of this work that were lost before this one was sent. */
+  after?: number;
+  /** The job's record (no ending): a caller files it beside the bytes
+   * and lets it go (`letGo`) once its own record holds them. */
+  record?: string;
   /** Call once the files are safely stored: only then is the job's
    * record let go, so a run killed before that collects it again. */
   stored?: () => void };
@@ -69,7 +77,9 @@ const onHost = (u: string, hosts: string[]) => {
 type Done = { ok: true; got: Queued } | Failure;
 
 /** Runs one queued call to its file. A job already accepted for the
- * same work, whose answer was lost, is collected: nothing is sent. */
+ * same work is collected, from the saved bytes first, and nothing is sent.
+ * A submit that never got its job id is a lost try: one more is made, and
+ * with that lost as well the work is held. */
 export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined = c.join): Promise<Done> {
   const key = c.jobs ? jobKey("queue", scope(c.client), c.work ?? "",
@@ -77,19 +87,41 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   const open = claim(c.jobs, key);
   if (open.busy) return providerWords(inProgress(`${name}: this work`));
   try {
-    if (heldUnknown(open.rec)) {
-      return unknownCharge(`${name}: ${unknownWords(c.jobs!, key)}`);
+    const record = c.jobs ? `${c.jobs}/${key}` : "";
+    const rec = open.rec ?? {};
+    const done = (got: Queued): Done => ({ ok: true, got: { ...got,
+      ...(record ? { record, stored: () => letGo([record]) } : {}) } });
+    const had = rec.job as PaidJob | undefined;
+    const kept = rec.saved ? savedPaid(record, rec.saved as number) : null;
+    if (had && kept) {
+      return done({ bytes: kept[0]!, id: had.id, more: kept.slice(1),
+        ...(rec.units ? { units: rec.units as string } : {}) });
     }
+    const lost = !had && rec.unknown ? Number(rec.tries ?? 1) : 0;
+    if (lost >= 2) {
+      return { ...unknownCharge(`${name}: ${LOST}`), lost: true };
+    }
+    const tries = had ? Number(rec.tries ?? 1) : lost + 1;
+    // nothing went, or nothing was charged: the lost try is remembered
+    const forget = () => (lost
+      ? open.put({ unknown: true, tries: lost }) : open.drop());
     const auth = { authorization: `Key ${c.key}` };
-    const had = open.rec?.job as PaidJob | undefined;
     const got = had ? await resumeQueued(c, s, name, had, join)
-      : await submit(c, s, name, join, auth, open);
-    if (got.ok) {
-      return { ok: true, got: { ...got.got, stored: () => open.drop() } };
+      : await submit(c, s, name, join, auth, { ...open, drop: forget },
+        tries);
+    if (!got.ok) {
+      // ended at the provider: nothing is left to look up
+      if (!got.chargeUnknown) forget();
+      return got;
     }
-    // ended at the provider: nothing is left to look up
-    if (!got.chargeUnknown) open.drop();
-    return got;
+    const made = got.got;
+    if (record) {
+      const files = [made.bytes, ...(made.more ?? [])];
+      savePaid(record, files);
+      open.put({ job: made.job!, tries, saved: files.length,
+        ...(made.units ? { units: made.units } : {}), keepMs: KEPT_MS });
+    }
+    return done({ ...made, ...(lost && !had ? { after: lost } : {}) });
   } finally {
     open.done();
   }
@@ -97,7 +129,7 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
 
 async function submit(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>,
-  open: Claim): Promise<Done> {
+  open: Claim, tries: number): Promise<Done> {
   const no = makeRefusal(c, s.noun, s.body);
   if (no) {
     open.drop();
@@ -106,7 +138,7 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
   // twice at most for one ask of an order, then held (ask-limit.ts)
   return limited({ jobs: c.jobs, client: c.client, work: c.work,
     url: s.submitUrl, body: s.body },
-  () => sent(c, s, name, join, auth, open), (why): Failure => {
+  () => sent(c, s, name, join, auth, open, tries), (why): Failure => {
     open.drop();
     return { ok: false, code: "render-refused", message: `${name}: ${why}` };
   });
@@ -114,9 +146,9 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
 
 async function sent(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>,
-  open: Claim): Promise<Done> {
-  // noted before it is sent: a run killed now does not buy it again
-  open.put({ unknown: true });
+  open: Claim, tries: number): Promise<Done> {
+  // noted before it is sent: a run killed now counts it as a try
+  open.put({ unknown: true, tries });
   // the error itself, before it is classified: it says if it ever left
   let thrown: unknown;
   const http: typeof c.http = async (r) => {
@@ -147,7 +179,7 @@ async function sent(c: CallContext, s: QueueSpec, name: string,
   if (!a || ![a.status, a.result, a.cancel].every((u) =>
     onHost(u, s.hosts))) return providerWords(
     `${name} ${errorWords(sub, c.key)}`);
-  open.put({ job: a, keepMs: KEPT_MS });
+  open.put({ job: a, tries, keepMs: KEPT_MS });
   return waitFor(c, s, name, auth, a, join);
 }
 
@@ -271,7 +303,7 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
     status: "completed", fileUrl: url });
   const units = s.unitsHeader ? r.headers[s.unitsHeader.toLowerCase()]
     : undefined;
-  return { ok: true as const, got: { bytes: f.body, id: a.id,
+  return { ok: true as const, got: { bytes: f.body, id: a.id, job: a,
     ...(units ? { units } : {}), ...(more.length ? { more } : {}) } };
 }
 

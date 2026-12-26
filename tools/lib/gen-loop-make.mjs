@@ -10,6 +10,8 @@ import { locked } from "./gen-loop-lock.mjs";
 import { HELD_FOR, madeTalk, madeTalkId, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
+import { LOST } from "./paid-asks.mjs";
+import { letGo } from "./paid-jobs.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
 
@@ -48,17 +50,25 @@ function refusal(ctx, message, made) {
 }
 
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
- * accepted the call, so it is a try and the count is taken back. */
+ * accepted the call, so it is a try and the count is taken back. A make an
+ * earlier run counted and never filed (`at.owed`) is not counted again:
+ * its job is collected. Only where that try was lost is a new one. */
 async function attempt(ctx, shelf, at, steps) {
   const entry = { job: ctx.job.id, n: at.n + 1, of: MOST_MAKES,
     at: new Date().toISOString() };
-  shelf.count(entry);
+  const owed = at.owed === entry.n;
+  if (!owed) shelf.count({ ...entry, plan: at.plan });
   ctx.record.makes.push(entry);
   ctx.ports.making?.(entry);
   const sent = [];
   try {
     const made = await watch(sent, () => steps.render(at.plan));
     at.n = entry.n;
+    at.owed = undefined;
+    if (owed && made.after) {
+      at.n += 1;
+      shelf.count({ ...entry, n: at.n, plan: at.plan });
+    }
     return { made };
   } catch (e) {
     if (!neverAccepted(e, sent)) throw e;
@@ -79,20 +89,27 @@ async function buy(ctx, shelf, at, steps) {
   }
   let got;
   for (let tries = 1; !got?.made; tries += 1) {
-    got = await attempt(ctx, shelf, at, steps);
+    got = await attempt(ctx, shelf, at, steps).catch((e) => {
+      if (e.lost && shelf.take) held(ctx, shelf, `${HELD_FOR}: ${LOST}`);
+      throw e;
+    });
     if (got.error && tries >= MOST_TRIES) throw got.error;
   }
   Object.assign(at, { made: got.made, faults: undefined, filed: at.n,
     status: "made" });
   shelf.put(at.filed, { plan: at.plan, made: at.made, status: "made" });
   ctx.part?.waiting?.put(at);
+  // filed here: the provider's job may be let go
+  if (shelf.take || ctx.part?.waiting) letGo(at.made.paidRecords);
 }
 
 /** Where a run starts: the filed thing, its sheet and its faults. */
 async function start(ctx, shelf, sheet, steps) {
-  const { n, filed } = shelf.last();
+  const { n, filed, owed } = shelf.last();
+  if (owed) return { n: n - 1, owed: n, plan: owed.plan };
   if (!filed) return { n, plan: await steps.fit(sheet) };
   ctx.record.taken = true;
+  letGo(filed.made.paidRecords);
   return { n, plan: filed.plan, made: filed.made, faults: filed.faults,
     filed: filed.n, status: filed.status };
 }

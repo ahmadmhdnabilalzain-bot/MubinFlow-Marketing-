@@ -13,8 +13,7 @@ import { barSayDoor, compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
 import { distinctFrames, measureRate } from './frame-measure.mjs';
-import { keptThenLetGo, paidJobsDir }
-  from './paid-jobs.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
 import { FPS } from './social-genfilm-rules.mjs';
 import { partsPorts } from './social-genfilm-parts-ports.mjs';
@@ -175,8 +174,11 @@ export async function genFilmPorts(o) {
     root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
   const send = async (step, op, run = m.runFalOp) => {
     const got = await metered(step, () => run(ctx(), op));
-    if (got.ok === false) throw new Error(got.message);
-    return keptThenLetGo(o.jobsRoot && paidJobsDir(), got);
+    if (got.ok === false) {
+      throw Object.assign(new Error(got.message), { lost: got.lost });
+    }
+    // let go by whoever files the bytes: the loop, or the paid store
+    return { ...got, paidRecords: got.record ? [got.record] : [] };
   };
   const planned = (op) => { if (op.ok === false) throw new Error(
     `plan refused: ${op.message}`); return op; };
@@ -196,7 +198,8 @@ export async function genFilmPorts(o) {
     ask, { config: o.config, render: ({ plan }) => build(plan),
       folder: { job: o.job, root: o.jobsRoot } });
     if (r.held) throw new Error('review held (4ts): the film is not made');
-    return { bytes: r.content, costUsd: r.costUsd };
+    return { bytes: r.content, costUsd: r.costUsd,
+      paidRecords: r.paidRecords };
   };
   return {
     parts: partsPorts(o),
@@ -227,7 +230,8 @@ export async function genFilmPorts(o) {
         const got = await send('social-film-plate', op);
         const bytes = Buffer.from(got.files[0]);
         return { content: bytes, bytes, files: [{ name: 'plate.png',
-          bytes }], note: 'the plate', costUsd: got.cost / 1e6 };
+          bytes }], note: 'the plate', costUsd: got.cost / 1e6,
+          paidRecords: got.paidRecords };
       }, { model: 'nano_banana_3', fixed: [PLATE] });
       return { bytes: made.bytes, standIn: false, costUsd: made.costUsd };
     },
@@ -281,7 +285,7 @@ export async function genFilmPorts(o) {
         const got = await send('social-film-shot', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
-          bytes: Buffer.from(got.files[0]) };
+          bytes: Buffer.from(got.files[0]), paidRecords: got.paidRecords };
       }, { model: filmModel });
     },
     /** A client's clip made again (f-restyle): Muse video-to-video for
@@ -292,7 +296,7 @@ export async function genFilmPorts(o) {
         const got = await send('social-film-restyle', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the clip made again', costUsd: got.cost / 1e6,
-          bytes: Buffer.from(got.files[0]) };
+          bytes: Buffer.from(got.files[0]), paidRecords: got.paidRecords };
       }, { model: a.mode === 'restyle' ? 'muse_video_2_0' : 'happy_wan' });
     },
     /** The retry ladder (takes-ladder): the next step for a shot's

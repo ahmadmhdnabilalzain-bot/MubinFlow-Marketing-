@@ -158,6 +158,32 @@ export function openJobs(dir, kind) {
     .filter((r) => r.kind === kind);
 }
 
+const savedAt = (record, i) => path.join(path.dirname(record), 'paid',
+  `${path.basename(record)}-${i}`);
+
+/** The bytes of a job, saved the moment they arrive: `record` is its
+ * record's path without the ending. */
+export const savePaid = (record, files) => files
+  .forEach((f, i) => saveWhole(savedAt(record, i), f));
+
+/** The saved bytes, all `n` of them, or null. */
+export function savedPaid(record, n) {
+  const at = Array.from({ length: n }, (_v, i) => savedAt(record, i));
+  return at.every((f) => fs.existsSync(f))
+    ? at.map((f) => fs.readFileSync(f)) : null;
+}
+
+/** Lets go of jobs whose bytes a piece's own record now holds: the record
+ * first, so no record ever points at bytes that are gone. */
+export function letGo(records = []) {
+  for (const record of records) {
+    fs.rmSync(`${record}.json`, { force: true });
+    for (let i = 0; fs.existsSync(savedAt(record, i)); i += 1) {
+      fs.rmSync(savedAt(record, i), { force: true });
+    }
+  }
+}
+
 /** A PNG with every chunk present, each with its right check sum. */
 export function wholePng(buf) {
   if (!buf || buf.length < 45) return false;
