@@ -6,12 +6,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CARDS, rent } from './lib/visit/rent.mjs';
-import { rentKeeper } from './lib/visit/store.mjs';
+import { CARDS, PREFIX, rent } from './lib/visit/rent.mjs';
+import { KEEPER, rentKeeper } from './lib/visit/store.mjs';
 import { backIn, giveBack, record } from './lib/visit/rental.mjs';
 import { saveState } from './lib/visit/client.mjs';
 import { tempDir } from './lib/cards-test-kit.mjs';
 
+const PREFIXES = [PREFIX, KEEPER];
 const fresh = () => {
   const dir = tempDir('rental-');
   process.env.SITE_VISIT_HOME = path.join(dir, 'home');
@@ -120,8 +121,8 @@ test('a machine whose step is over or gone is given back, once, and '
   c.pods.push({ id: 'x', name: 'gpu-studio' },
     { id: 'y', name: 'mf-site-visit-unknown' });
   // lane a was just asked, lane b long ago with no state: it is gone
-  await giveBack(c.gql);
-  await giveBack(c.gql);
+  await giveBack(c.gql, PREFIXES);
+  await giveBack(c.gql, PREFIXES);
   assert.deepEqual(c.ended, ['m2']);
   assert.equal(record('mf-site-visit-b'), null);
 });
@@ -134,10 +135,59 @@ test('a give-back that fails is one row, tried at the next', async () => {
   const stop = () => backIn('mf-site-visit-a', () => c.gql(
     'podTerminate', { i: { podId: got.id } }));
   await assert.rejects(stop(), /not ended/);
-  await giveBack(c.gql);
+  await giveBack(c.gql, PREFIXES);
   assert.equal(rows().length, 1);
   c.stuck = false;
-  await giveBack(c.gql);
+  await giveBack(c.gql, PREFIXES);
   assert.deepEqual(c.pods, []);
   assert.equal(rows().length, 0);
 });
+
+test('two runs at once on one lane rent one machine', async () => {
+  fresh();
+  const c = cloud();
+  const slow = async (q, v) => {
+    await new Promise((r) => setTimeout(r, 20));
+    return c.gql(q, v);
+  };
+  const got = await Promise.all([ask(c, { gql: slow }),
+    ask(c, { gql: slow, token: 'other' })]);
+  assert.equal(c.rented, 1);
+  assert.equal(got[0].id, got[1].id);
+});
+
+test('a cut rental record is set aside with one row', async () => {
+  fresh();
+  const c = cloud();
+  await ask(c);
+  const folder = path.join(process.env.SITE_VISIT_HOME, 'rentals');
+  fs.writeFileSync(path.join(folder, 'mf-site-visit-a.json'), '{"tok');
+  await giveBack(c.gql, PREFIXES);
+  await giveBack(c.gql, PREFIXES);
+  assert.equal(fs.readdirSync(folder).filter((f) => f.includes(
+    '.unreadable-')).length, 1);
+  assert.equal(rows().length, 1);
+  assert.match(rows()[0].why, /mf-site-visit-a/);
+  assert.deepEqual(c.ended, []);
+  // the list says the name is taken: none more is rented beside it
+  await assert.rejects(ask(c), /already running/);
+  assert.equal(c.rented, 1);
+});
+
+test('a machine of ours with no rental here is told once, never ended',
+  async () => {
+    fresh();
+    const c = cloud({ pods: [{ id: 'y', name: 'mf-site-visit-stray' },
+      { id: 'k', name: 'mf-site-study-keep-stray' },
+      { id: 'x', name: 'gpu-studio' }] });
+    await giveBack(c.gql, PREFIXES);
+    const first = rows().map((r) => r.why);
+    await giveBack(c.gql, PREFIXES);
+    assert.deepEqual(rows().map((r) => r.why), first);
+    assert.equal(first.length, 2);
+    assert.match(first[0], /mf-site-visit-stray.*since 20\d\d-/i);
+    assert.deepEqual(c.ended, []);
+    c.pods = [];
+    await giveBack(c.gql, PREFIXES);
+    assert.equal(rows().length, 0);
+  });
