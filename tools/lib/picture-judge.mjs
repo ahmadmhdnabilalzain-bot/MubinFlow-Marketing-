@@ -14,9 +14,9 @@ import { writeAtomic } from './atomic-write.mjs';
 import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
   writeReview } from '../media-review.mjs';
 import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
-import { dueAfter } from './talk-due.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
+import { openRows } from './held-rows.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
@@ -30,7 +30,7 @@ import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
 import { makeLeft, remake, roundOf }
   from './picture-remake.mjs';
-import { rowGone } from './held-file.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
 import { TASTE_IS, tasteOf } from './taste-class.mjs';
 import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
@@ -182,12 +182,6 @@ export async function reviewOf(order, step, made, file, ctx) {
 const ASK_AGAIN = 'You reviewed a picture and asked for no change that '
   + 'can be read. Say what is wrong with it. ' + FINDINGS_NOTE;
 
-/** True where the clock asks a silent reviewer again: at once the first
- * time, then by the rhythm of a held talk. */
-const dueNow = (asked, at) => !asked.length
-  || (Date.parse(at) - Date.parse(asked[0])) / 60_000
-    >= dueAfter(asked.length - 1);
-
 /** The findings the reviewer lists when asked again, or none where they
  * stay silent. */
 async function listedAgain(answer, order, step, ctx) {
@@ -206,19 +200,22 @@ async function listedAgain(answer, order, step, ctx) {
   }
 }
 
+/** The row of a reviewer who has listed nothing: one a step. */
+const findingsRow = (step) => `${step}/findings`;
+
 /** The record of the review `r`, with the findings its reviewer declared:
  * asked again for them, in words and never by a make, where it declared
- * none. A review filed before its record was kept is its filed text. */
+ * none. While their row is open nobody is asked: the order's clock or a
+ * release takes it away. A review filed before its record was kept is its
+ * filed text. */
 async function recordOfReview(r, order, step, ctx) {
   const record = readRecord(r.out)
     ?? { verdict: null, answer: bodyOf(r.text), findings: [] };
-  const asked = record.unanswered ?? [];
-  const at = new Date().toISOString();
-  if (declared(record.findings).length || !dueNow(asked, at)) return record;
-  // the ask is on file before it is made: a run that dies has used it
-  writeRecord(r.out, { ...record, unanswered: [...asked, at] });
+  if (declared(record.findings).length) return record;
+  if (openRows(ctx.file, ctx.jobNumber)
+    .some((x) => x.matter === findingsRow(step))) return record;
   const findings = await listedAgain(record.answer, order, step, ctx);
-  if (!findings) return readRecord(r.out);
+  if (!findings) return record;
   writeRecord(r.out, { ...record, findings });
   return readRecord(r.out);
 }
@@ -256,7 +253,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const ok = approvedFor(r.text, r.version);
   // the maker is told the reviewer's whole answer, never a selection
   const record = ok ? readRecord(r.out)
-    : await recordOfReview(r, order, step, { jobNumber, deps });
+    : await recordOfReview(r, order, step, { file, jobNumber, deps });
   const points = record ? [record.answer] : [];
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points, taste: tasteOf(r.text) });
@@ -275,12 +272,19 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   if (!ok) {
     const found = declared(record.findings).length > 0;
+    if (!found) {
+      const why = `${step}: held: the picture is refused and its reviewer `
+        + 'has named nothing to change; they are asked again';
+      fileHeld(file, { order: jobNumber, matter: findingsRow(step),
+        seat: SIGNER, why, clock: true });
+      return wait(step, why);
+    }
+    rowGone(file, findingsRow(step));
     if (found && makeLeft(readOrder(file), step, deps)) {
       return remake({ ...ctx, order }, points);
     }
-    return holdPicture(ctx, talk, found ? 'the picture is refused and no new '
-      + 'one is left to buy' : 'the picture is refused and its reviewer has '
-      + 'named nothing to change; they are asked again');
+    return holdPicture(ctx, talk, 'the picture is refused and no new one is '
+      + 'left to buy');
   }
   return sign(made, { model: modelOf(r.text), reviewFile: r.out });
 }

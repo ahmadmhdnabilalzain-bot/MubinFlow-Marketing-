@@ -11,6 +11,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { judgingHeld } from './lib/judging-hold.mjs';
+import { withOutcome } from './lib/run-outcome.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
+import { marketingMemoryStore }
+  from '../packages/marketing/src/marketing/memory/store.ts';
+import { carried, holdRun }
+  from '../packages/worker-service/src/order-held.ts';
 import {
   approvedFor, heldWhy, judgeStep, reviewOf, signRecord, versionOf,
   withApproval,
@@ -220,7 +226,17 @@ async function judged(said, again = 'I have nothing to add.',
     await run();
     const rows = () => (JSON.parse(fs.readFileSync(file)).approvals ?? [])
       .filter((r) => r.kind === 'held');
-    return { made, asks, run, rows };
+    const outcome = async () => {
+      const was = [process.env.MF_JUDGING_HOLD_FILE,
+        process.env.MF_JUDGED_RUNS_FILE];
+      process.env.MF_JUDGING_HOLD_FILE = LIFTED;
+      delete process.env.MF_JUDGED_RUNS_FILE;
+      try { return await withOutcome(file, run, 'J-1'); } finally {
+        process.env.MF_JUDGING_HOLD_FILE = was[0];
+        process.env.MF_JUDGED_RUNS_FILE = was[1];
+      }
+    };
+    return { made, asks, run, rows, file, outcome };
   } finally {
     process.env.MF_JUDGING_HOLD_FILE = HELD;
     process.env.MF_JUDGED_RUNS_FILE = runs;
@@ -254,26 +270,38 @@ test('findings given when asked again buy the remake', async () => {
 });
 
 test('faults listed, none declared, the reviewer silent for 40 hours: one '
-  + 'row, asked on the clock, no make', async (t) => {
+  + 'row on the host\'s clock, no make', async () => {
   const start = Date.parse('2026-12-26T08:00:00Z');
-  t.mock.timers.enable({ apis: ['Date'], now: start });
   const got = await judged(ANSWERS[0], '', true);
-  const asked = [0];
+  const store = marketingMemoryStore();
+  // the real store, its leases granted: there is no run context here
+  const env = { host: { ports: { store: Object.assign(Object.create(store), {
+    acquireRunLease: async () => ({ ok: true }),
+    renewRunLease: async () => ({ ok: true }),
+    releaseRunLease: async () => ({ ok: true }) }) } } };
+  const at = (min) => new Date(start + min * 60_000).toISOString();
+  const rec = {};
+  // what the host does with a run that ended held (order-held.ts)
+  const run = async (min) => {
+    const out = await got.outcome();
+    assert.equal(out.code, 'held', JSON.stringify(out));
+    await holdRun(env, 'demo-bakery', 'J-1', rec, out, at(min));
+  };
+  await run(0);
+  const woken = [];
   for (const min of [5, 11, 30, 61, 300, 361, 721, 1081, 1441, 1801, 2161,
     2400]) {
-    t.mock.timers.setTime(start + min * 60_000);
-    const n = got.asks.length;
-    const hold = process.env.MF_JUDGING_HOLD_FILE;
-    const runs = process.env.MF_JUDGED_RUNS_FILE;
-    process.env.MF_JUDGING_HOLD_FILE = LIFTED;
-    delete process.env.MF_JUDGED_RUNS_FILE;
-    try { await got.run(); } finally {
-      process.env.MF_JUDGING_HOLD_FILE = hold;
-      process.env.MF_JUDGED_RUNS_FILE = runs;
-    }
-    if (got.asks.length > n) asked.push(min);
+    const due = await carried(env, 'demo-bakery', rec, at(min),
+      (said) => releaseRow(got.file, 'J-1', said), async () => {});
+    if (!due || !got.rows().length && woken.at(-1) === min) continue;
+    if (got.rows().length) continue;
+    woken.push(min);
+    await run(min);
   }
-  assert.deepEqual(asked, [0, 11, 61, 361, 721, 1081, 1441, 1801, 2161]);
+  assert.deepEqual(woken, [11, 61, 361, 721, 1081, 1441, 1801, 2161]);
+  assert.equal(got.asks.filter((t) => !t.startsWith('Judge ')).length, 9);
   assert.equal(got.made.length, 0);
   assert.equal(got.rows().length, 1);
+  const alarms = await store.list('demo-bakery', 'alarm');
+  assert.equal(alarms.records.length, 1, 'told once');
 });
