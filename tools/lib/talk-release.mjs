@@ -86,13 +86,11 @@ export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
   const verdicts = openRows(orderFile, job)
     .filter((r) => r.matter === matter && r.verdict).map((r) => r.verdict);
-  // the floor's own way asks its maker (talk-reopen.mjs): no clock there
-  if (said.clock && verdicts.length) return;
   let stillHeld = false;
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {
     if (!held(floorTalk(file) ?? { turns: [] })) continue;
-    await reopenAny({ file, words, by }, seats);
+    await reopenAny({ file, words, by, clock: said.clock }, seats);
     stillHeld ||= held(floorTalk(file));
   }
   if (!stillHeld) {

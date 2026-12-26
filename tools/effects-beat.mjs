@@ -10,6 +10,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // MF_JOBS_ROOT defaults to lab/w-effects-beat/jobs (job INT-effects-beat).
 import 'tsx';
 import fs from 'node:fs';
+import { holdJudged } from './lib/judge-held.mjs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -143,6 +144,8 @@ export async function main(argv) {
       ours, theirs: bytesOf(dir, theirs) });
     fs.writeFileSync(VERDICTS, `${JSON.stringify(fileVerdict(
       readVerdicts(), v), null, 1)}\n`);
+    holdJudged({ dir: path.dirname(VERDICTS), job: JOB, kind: 'effect',
+      subject: p.effect }, v.talk);
     console.log(`${p.effect} vs ${rival.id}/${piece.key} r${a.round}: `
       + `${v.outcome}; ours ${v.oursOverall} originality `
       + `${v.oursOriginality} vs ${v.rivalOriginality}; falls `

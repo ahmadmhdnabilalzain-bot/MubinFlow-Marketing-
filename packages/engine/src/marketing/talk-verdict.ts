@@ -325,7 +325,8 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
 
 /** A ruled talk no call can move any more, a side silent or still not
  * confirming, is held: its row is filed and a release opens it. */
-function ended(t: MarketingTalk, at: string): MarketingTalk {
+export function marketingTalkEnded(t: MarketingTalk,
+  at: string): MarketingTalk {
   if (t.ruler === undefined || t.state === "confirmed" || stuck(t)
     || !marketingTalkNeedsPerson(t)) return t;
   const who = marketingTalkSilenced(t)[0] ?? marketingTalkNoes(t)[0];
@@ -354,7 +355,7 @@ export async function marketingTalkJudged(shelf: MarketingTalkShelf,
     await shelf.put(t);
     t = await openersWord(t, v, seats, shelf.put);
     t = await marketingTalkUp(t, seats, () => v.at, shelf.put);
-    t = ended(t, v.at);
+    t = marketingTalkEnded(t, v.at);
   }
   await shelf.put(t);
   return t;
