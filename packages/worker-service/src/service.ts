@@ -10,20 +10,17 @@ import { idFrom, logError } from "./error-log";
 import { idle } from "./idle";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
-import {
-  marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
-} from "@payroll/marketing/marketing";
+import { marketingMakePosts, marketingPublishingLog, marketingSilenceSweep }
+  from "@payroll/marketing/marketing";
 import { talkHoldsStep } from "./talk-holds";
-import {
-  approveBySilence, rulesOf, type SilenceDone,
-} from "./silence";
+import { approveBySilence, rulesOf, type SilenceDone }
+  from "./silence";
 import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
-import {
-  periodOf, readWork, runsIn, runsOn, type ClientWork,
-} from "./work";
+import { periodOf, readWork, runsIn, runsOn, type ClientWork }
+  from "./work";
 
 export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
