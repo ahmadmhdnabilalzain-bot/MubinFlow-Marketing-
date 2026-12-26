@@ -94,6 +94,14 @@ export function factDiff(brief, back) {
   return out;
 }
 
+/** The client's one yes to the whole brief, given in the chat before
+ * the link, is the order's read-back (LEDGER 5dw): nothing is asked of
+ * them after payment. It stands only for the facts as they are now. */
+export const briefYesReadBack = (order, yes) => ({ ...order,
+  readBack: { status: 'confirmed', factsHash: hashOf(factsOf(order)),
+    confirmedBy: yes.by, confirmedAt: yes.at, confirmedIn: 'chat',
+    briefHash: yes.hash, talks: [] } });
+
 /** Faults of the page itself: one page, both languages, and the facts
  * it claims are on the page in words. */
 export function summaryProblems(s, facts, signed) {

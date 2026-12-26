@@ -9,10 +9,13 @@ import type { MarketingStore } from "@payroll/marketing/marketing";
 import {
   plainProblems, queueClientMessage, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
-import type { Seat } from "./read-back-website";
 import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
   from "./team-queue";
 import { openTeamTalk, runTeamTalks } from "./team-talk";
+
+/** One senior seat's model call. */
+export type Seat = (a: { seat: string; system: string; task: string;
+  actions: string[] }) => Promise<{ text: string }>;
 
 export type DecideDeps = { records: ServiceRecords; at: string;
   /** null: no seat may be asked now, so nothing is decided. */

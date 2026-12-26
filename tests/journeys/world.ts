@@ -26,7 +26,6 @@ import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
 import { asMade } from "./made-logos";
 import { noPicture } from "./no-picture";
 import { socialStandIns } from "./social-writer";
-import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
 
@@ -212,7 +211,6 @@ export async function payAndStart(w: World, t: {
   }
   t.did("payment-verified-event");
   await w.round();
-  if (await confirmPage(w, client, order.id)) t.did("page-confirmed");
   const u = await w.db.query("select state, result from queue_units "
     + "where kind = $1 and payload->>$2 = $3", ["website-order-start", "order",
     order.id]);

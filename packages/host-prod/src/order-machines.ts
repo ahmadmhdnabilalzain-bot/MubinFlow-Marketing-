@@ -18,7 +18,6 @@ import { marketingRecordPlanPayment } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { tellReceived } from "./order-received";
-import { afterReadBack } from "./read-back-order";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
@@ -169,10 +168,7 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
   // the ads management service (4un) has its own form and machine,
   // joined by the host's wiring (ads-doors.ts); it is asked first
   if (w.campaigns) out.unshift(w.campaigns);
-  // only the client's confirmation starts a paid order; the website's
-  // own steps are held by its read-back on the order file
-  return w.readBack ? out.map((m) => m.id === "website" ? m
-    : afterReadBack(h, m)) : out;
+  return out;
 }
 
 /** The production caller of `useStartOrder`: the unit's handler. Each
@@ -202,7 +198,7 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "
         + "payment event is on record for this order: nothing is paid" };
-      // said at payment, whatever the work or the read-back does next
+      // said at payment, whatever the work does next
       await tellReceived(h, client, order);
       let first: string | undefined, again = false;
       const said: string[] = [];
