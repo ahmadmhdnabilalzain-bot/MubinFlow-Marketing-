@@ -37,11 +37,11 @@ async function lost(p: Ports, task: MarketingTask,
   await marketingSetTask(p.store, task.client, task.id, "blocked",
     { reason: "no-progress", at,
       note: `${MARKETING_RUN_KEPT}started, no result` });
-  const what = `a paid run of task ${task.id} started at ${start.at} and `
-    + "gave no result";
+  const what = `the last take of task ${task.id} was paid and its result `
+    + `was lost (started at ${start.at})`;
   if (!await marketingHeldAlarm(p.store, task.client,
     marketingRunSubject(task.id), what,
-    `${what}, is not bought again, and an answer allows one more take`, at,
+    `${what}; a person's press on the team's queue buys ONE new take`, at,
     "run")) {
     throw new Error(`nobody could be told that ${what}`);
   }
