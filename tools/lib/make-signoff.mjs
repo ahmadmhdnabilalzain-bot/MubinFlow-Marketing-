@@ -26,7 +26,8 @@ function signOrder(fileName, order, artifact, who, typed, doc, said) {
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
     // the whole sentence the word was in, with the question and date
     ...(said ? { said } : {}),
-    round: 1, done: true, talks: [],
+    // the round is the version shown: a yes counts for no other
+    round: mark.version ?? 1, done: true, talks: [],
     at: uae(Date.now()), files: [mark.doc], findings: 0, points: [],
     returns: 0, decidedBy: null, costUsd: 0,
     orderFileVersion: order.orderVersion ?? 1 });
