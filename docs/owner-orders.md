@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-26T00:37Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-26T00:43Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk is back; the second reader says yes to it
 - **2.2** No talk ends without a final confirmation
-  `----` Count of 56 kinds: 31 come back alone, 20 wait, 5 redo some work
+  `----` 56 kinds: 4 still stay stuck, by report; the reader checks next
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -71,7 +71,7 @@ is added here the moment it comes.
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
-  `----` Clock: first version refused by its reader, being rebuilt in one place
+  `----` One clock in one place, built; silent managers and app to come
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk

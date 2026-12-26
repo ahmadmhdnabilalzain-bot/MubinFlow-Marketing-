@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T00:37Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T00:43Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch). The owner must
@@ -23,18 +23,18 @@ MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
    2e6PQSRBPrWR6T2pZc). Verdicts asked of both judges: does any talk CLOSE
    without a confirmation. Then R 2dFZnQpwKynzTo4UMo, my proof, PR 70.
    STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`: every talk comes back
-   by itself. Judge's count on 568cb3ba: 31 of 56 do, 20 held, 5 redo work.
-   settle() clock: web 2cfYPrHtCimGnQSWG1; silent manager: Q
-   2fvRRW9QgeY1ubgwwe; cards: L 2cfnmfnfSwqDsyZ7KA; read-back, concept-judge,
-   module-review: G 2epCbE78tq3qrkVhCi; 24 app channels: p2
-   2fb6Lf7Am818gLYsdC `w-app-clock`, engine H 2eNy3j6D6s93EfmEuV; rule-read
+   by itself. web 2cfYPrHtCimGnQSWG1 eab9071e: settle() asks, 4 of 56 still
+   held (shelf real; rule-read, make-return, second-read), 5 redo; silent manager: Q
+   2fvRRW9QgeY1ubgwwe; cards: L 2cfnmfnfSwqDsyZ7KA; concept-judge, module-review:
+   G 2epCbE78tq3qrkVhCi; read-back goes in merge 3; 24 app channels: p2
+   2fb6Lf7Am818gLYsdC `w-app-clock`, engine H 2eNy3j6D6s93EfmEuV 038cdd74; rule-read
    D 2ecpFHfEvD3gRVAPpR; J 2h9orvwKfzN3Su1HbN f83f1de2. Judges: tools
    2eyGofKkN6RMWLfFJC, app 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3. Rules: 10
    min, 1 h, every 6 h; one asking a wake; never ends by a count.
 MERGE 3. List 2ezDMnL8xJ6wTHvFRw 5d9d4633, now `w-tiers-out` (lists to the
    lead before deletion); payment 2eRR9MBAvVreW15gMw fa4a1241 (level = paid
-   and yes; nothing public or paid without its yes); p2 `w-org-23` 7eafd080,
-   `w-answers-reach` 46191bca, reader N 2dfyTdusDqehizQ4Sg; browser
+   and yes; nothing public or paid without its yes); `w-org-23`, `w-answers-reach`: NO of
+   reader N 2dfyTdusDqehizQ4Sg, C repairs on `w-answers-reach-2`; browser
    2cubj9sbXTYXePY6LW c23a4e42; chat join 2ehDAU9eN2GumQaRnf a8eccc1e,
    `w-join-floor-line` c8977352; examples, ad signature 2gAiQEg8oUhH1EZipz
    9dc844a5; no limits 820ca445; Q `w-full-talks-c` d388c360; H bb695614; C
