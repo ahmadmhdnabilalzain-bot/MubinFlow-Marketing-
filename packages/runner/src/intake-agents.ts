@@ -137,13 +137,13 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
   + "judgement: is the brief enough to write concepts and build, yes or "
-  + "no, the gaps that block when no (at most 3), and what is only "
+  + "no, every gap that blocks when no, and what is only "
   + "nice to have (`later`). Call it once.", inputSchema: {
   type: "object", required: ["enough", "gaps", "words"], properties: {
     enough: { type: "boolean" }, words: { type: "string", description:
       "Your own words on this verdict, in full; where earlier "
       + "points of yours are listed as open, say how they stand." },
-    gaps: { type: "array", maxItems: 3,
+    gaps: { type: "array",
       items: str }, later: { type: "array", items: str } } } };
 
 type Run<T> = { value?: T; error?: string };

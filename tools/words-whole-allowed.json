@@ -84,6 +84,9 @@
     "has": "for (const part of [p.title, p.text.slice(0, 600)]) {",
     "why": "the start of a page matched to guess its kind; nothing is kept" }
 ], "asks": [
+  { "file": "contract/src/marketing-ads-needs.ts",
+    "has": "shows a business name of at most",
+    "why": "the ad platform's own limit: it refuses a longer name" },
   { "file": "arabic-gate/src/protocol.ts",
     "has": "You are the writer of this fixed Arabic text. \u2026\n\nThe text",
     "why": "a limit or layout of the made thing, not seat words" },

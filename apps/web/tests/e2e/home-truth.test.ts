@@ -31,7 +31,7 @@ beforeAll(async () => {
   process.env["MARKETING_ZIPS_DIR"] = mkdtempSync(
     path.join(tmpdir(), "walk-zips-"));
   browser = await chromium.launch();
-  world = await jobWorld();
+  world = await jobWorld({ list: true });
   await world.kit.close();
 }, 120_000);
 afterAll(async () => {
