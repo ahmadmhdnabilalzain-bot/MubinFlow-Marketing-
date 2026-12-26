@@ -77,7 +77,7 @@ export function fileRuledOut(c, base) {
     && x.id.startsWith(`${base.job}/concept-`));
   if (!t) return;
   fileHeld(c.orderFile, { order: c.order.jobNumber ?? base.job,
-    matter: t.id, talk: t.id, seat: t.to,
+    matter: t.id, talk: t.id, owner: 'talk', seat: t.to,
     why: `${t.id} is held: the ruling refuses this document` });
   sameRows(c, `${base.job}/concept-`);
 }

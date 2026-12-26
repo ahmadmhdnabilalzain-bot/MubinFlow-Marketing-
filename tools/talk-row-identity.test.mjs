@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileHeld } from './lib/held-file.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 import { heldRow } from './lib/held-row.mjs';
 import { rowClosed, talkRow } from './lib/talk-row.mjs';
 import { atHome, fromList } from './lib/talk-home.mjs';
@@ -30,7 +31,7 @@ function world() {
     at: '2026-01-01T00:00:00.000Z' }));
   const rows = () => JSON.parse(fs.readFileSync(file, 'utf8')).approvals
     ?? [];
-  return { door, step, rows };
+  return { door, step, rows, file };
 }
 
 test('two talks of one seat on one matter keep two rows', () => {
@@ -59,8 +60,11 @@ for (const first of ['door', 'step']) {
       assert.equal(row.why.match(/The take is owed/g).length, 1);
       assert.equal(row.verdict, 'v.json');
       assert.equal(row.clock, true);
+      // the step's reason names the talk and is still the step's (ruled
+      // 17:16): it stays with its release data until the step takes it
       rowClosed(talk);
-      assert.deepEqual(w.rows(), []);
+      assert.deepEqual(w.rows().map((r) => [r.why, r.verdict]),
+        [['The take is owed.', 'v.json']]);
     });
 }
 
@@ -76,4 +80,32 @@ test('a road\'s own hold shares the row and outlives the talk', () => {
   rowClosed(talk);
   assert.deepEqual(w.rows().map((r) => [r.seat, r.why, r.talk]),
     [['web-developer', 'No build is left.', undefined]]);
+});
+
+test('each road seat keeps its reason, and its latest words', () => {
+  const w = world();
+  const talk = talkOf('J-1/a');
+  w.door(talk);
+  w.step('J-1/a', { seat: 'web-developer', why: '2 of 9 are held' });
+  w.step('J-1/a', { seat: 'film-producer', why: 'no take is left' });
+  w.step('J-1/a', { seat: 'web-developer', why: '5 of 9 are held' });
+  const [row, ...more] = w.rows();
+  assert.deepEqual(more, []);
+  assert.match(row.why, /held: .*5 of 9 are held\. No take is left\.$/);
+  assert.doesNotMatch(row.why, /2 of 9/);
+});
+
+test('a road\'s row alone follows its latest words', () => {
+  const w = world();
+  w.step('J-1/a', { why: '2 of 9 are held' });
+  w.step('J-1/a', { why: '5 of 9 are held' });
+  assert.deepEqual(w.rows().map((r) => r.why), ['5 of 9 are held.']);
+});
+
+test('a person\'s answer to a shared row leaves the road\'s hold', async () => {
+  const w = world();
+  w.door(talkOf('J-1/a'));
+  w.step('J-1/a', { seat: 'web-developer', why: 'no build is left' });
+  await releaseRow(w.file, 'J-1', { matter: 'J-1/a', words: 'go', by: 'p' });
+  assert.deepEqual(w.rows().map((r) => r.why), ['No build is left.']);
 });
