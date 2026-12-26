@@ -98,10 +98,12 @@ Promise<Result<Filed> & { field?: string; studyWaits?: true }> {
   const f = await form();
   const r = f.socialFormRecords(o.value.kit.prod);
   if (!r) return no("not-connected", "the form cannot be kept yet");
-  // the page closes first: one that cannot leaves the package as it was
-  if ((input.package === 1 || input.package === 2)
+  // only a form that will be taken touches the order; its page closes
+  // first, and one that cannot leaves the package as it was
+  if (f.checkSocialForm(input).ok
     && !await f.readSocialForm(r, o.value.client, order)) {
-    const shut = await stamp(o.value.client, order, input.package);
+    const shut = await stamp(o.value.client, order,
+      input.package as 1 | 2);
     if (shut && !shut.ok) return no(shut.code, shut.message);
   }
   const w = await f.writeSocialForm(r, o.value.client, order, input);

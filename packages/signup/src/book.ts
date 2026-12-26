@@ -14,6 +14,7 @@ import {
   type MarketingStore,
 } from "@payroll/marketing/marketing";
 import { SOCIAL_CONTENT_SERVICE } from "./prices";
+import { changesPaid, pagesOf } from "./held";
 
 export type Order = MarketingSignupOrder;
 export type Invoice = MarketingSignupInvoice;
@@ -130,8 +131,16 @@ export function storeBook(store: MarketingStore,
     orders: (c) => list(c, "signup-order"),
     async saveOrder(o) {
       const had = await get(o.client, "signup-order", o.id);
-      // a paid order stays paid, whatever an older read would write
-      if (had?.record.state === "paid" && o.state !== "paid") return;
+      // a paid order stays paid and as paid, whatever a late write says
+      const was = had?.record as Order | undefined;
+      if (was?.state === "paid"
+        && (o.state !== "paid" || changesPaid(was, o))) return;
+      // an open payment page is never dropped unless it was closed
+      const kept = [...pagesOf(o), ...o.closedPages ?? []];
+      if (was && o.state !== "paid"
+        && pagesOf(was).some((x) => !kept.includes(x))) {
+        throw new Error("order not kept: its payment page is open");
+      }
       const to = had ? o : await withPackage(o, () => list(o.client,
         "signup-order"));
       const r = had
@@ -167,9 +176,12 @@ export function storeBook(store: MarketingStore,
       for (let tries = 0; tries < 5; tries++) {
         const had = await get(client, "signup-order", id);
         if (!had) return;
-        const r = await store.replace(client, "signup-order",
-          { ...had.record as Order, ...(typeof more === "function"
-            ? more(had.record as Order) : more) }, had.version);
+        const was = had.record as Order;
+        const to = { ...was, ...(typeof more === "function"
+          ? more(was) : more) };
+        if (changesPaid(was, to)) throw new Error("a paid order stays");
+        const r = await store.replace(client, "signup-order", to,
+          had.version);
         if (r.ok) return;
       }
       throw new Error("order not kept: it kept changing");

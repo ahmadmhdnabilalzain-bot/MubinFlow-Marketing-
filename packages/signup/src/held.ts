@@ -16,18 +16,26 @@ export type HoldDeps = { book: Book; listMissing?: ListMissing | undefined;
   owed?: ((o: Order, why: string) => Promise<void>) | undefined;
   now: () => Date };
 
+/** What a paid order's money bought. It never changes again. */
+export const changesPaid = (had: Order, to: Order): boolean =>
+  had.state === "paid" && [had, to].map((o) => JSON.stringify([pageKey(o),
+    o.grossFils, o.creditFils])).reduce((a, b) => a === b ? "" : "x") !== "";
+
 export const OPENED = "Payment received. Your work has opened.";
 const CHANGED = "your order changed after the payment page was made";
+const UNKNOWN = "we cannot yet tell what this order needs from you";
 
 async function whyHeld(d: HoldDeps, o: Order): Promise<string | undefined> {
   if (o.pageFor !== undefined && o.pageFor !== pageKey(o)) return CHANGED;
   const services = o.service ? [o.service] : o.orderedServices;
-  if (o.tier === "study" || !services?.length || !d.listMissing) return;
+  if (o.tier === "study" || !d.listMissing) return;
+  // services not known: it stays shut, as before payment (stillOwed)
+  if (!services?.length) return UNKNOWN;
   const missing = await d.listMissing(o.client, o, services);
   return missing.length ? missing.join("; ") : undefined;
 }
 
-const said = (why: string) => why === CHANGED
+const said = (why: string) => why === CHANGED || why === UNKNOWN
   ? `Payment received; no work has started because ${why}, and our team `
     + "will write to you."
   : `Payment received; your work starts once you give us: ${why}.`;
@@ -45,9 +53,10 @@ export async function heldBack(d: HoldDeps, o: Order): Promise<boolean> {
     return false;
   }
   if (!o.held) {
+    // told first: a telling that fails leaves no mark and is tried again
+    await d.owed?.(o, why);
     await d.book.amend(o.client, o.id, (now) => ({
       held: d.now().toISOString(), notices: notice(now, said(why)) }));
-    await d.owed?.(o, why);
   }
   return true;
 }
@@ -55,19 +64,25 @@ export async function heldBack(d: HoldDeps, o: Order): Promise<boolean> {
 const SHUT = "Your payment page could not be closed. Finish paying there, "
   + "or try again.";
 
-/** Closes an order's open page with the provider; refused when the
+/** Every page of an order that can still take money. */
+export const pagesOf = (o: Order): string[] => [...o.openPages ?? [],
+  ...(o.session ? [o.session] : [])];
+
+/** Closes an order's open pages with the provider; refused when the
  * provider cannot, and then nothing may change. */
 export async function closePage(d: { book: Book; pay: PayPort },
   o: Order): Promise<R<object, "payment-page-open">> {
-  const session = o.session;
-  if (session === undefined || o.state === "paid") return { ok: true };
-  if (!(await d.pay.expire?.(session))?.ok) {
-    return refuse("payment-page-open", SHUT);
+  if (o.state === "paid") return { ok: true };
+  for (const session of pagesOf(o)) {
+    if (!(await d.pay.expire?.(session))?.ok) {
+      return refuse("payment-page-open", SHUT);
+    }
+    await d.book.amend(o.client, o.id, (now) => ({
+      closedPages: [...(now.closedPages ?? []), session],
+      openPages: (now.openPages ?? []).filter((x) => x !== session),
+      ...(now.session === session
+        ? { session: undefined, pageFor: undefined } : {}) }));
   }
-  await d.book.amend(o.client, o.id, (now) => ({
-    closedPages: [...(now.closedPages ?? []), session],
-    ...(now.session === session
-      ? { session: undefined, pageFor: undefined } : {}) }));
   return { ok: true };
 }
 

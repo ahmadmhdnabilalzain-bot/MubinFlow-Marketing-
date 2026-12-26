@@ -16,7 +16,7 @@ import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
 import { settleCovered, startPaid, stillOwed } from "./by-credit";
-import { closePage, closePages, pageKey, type HoldDeps } from "./held";
+import { closePage, closePages, pageKey, pagesOf, type HoldDeps } from "./held";
 import { type ListMissing, tierServices } from "./list-door";
 import { changedOrder, releaseCredit, replaceOrder, unclaim }
   from "./replace";
@@ -281,23 +281,24 @@ export function createFlow(d: FlowDeps) {
       // the page stays only for the same services, tier, package and sum
       const sameSum = had?.session
         && had.grossFils - had.creditFils === owed
-        && pageKey(had) === pageKey({ tier: draft.tier, ...sold, ...kept });
+        && had.pageFor === pageKey({ tier: draft.tier, ...sold, ...kept });
       // a page open for another sum is closed with the provider first,
       // so that the plan changes at once and no old page takes money
       let closed = had?.closedPages ?? [];
-      if (had?.session && !sameSum) {
-        if (!(await d.pay.expire?.(had.session))?.ok) {
+      for (const session of had && !sameSum ? pagesOf(had) : []) {
+        if (!(await d.pay.expire?.(session))?.ok) {
           return refuse("payment-page-open", "Your payment page could "
             + "not be closed. Finish paying there, or try again.");
         }
-        closed = [...closed, had.session];
+        closed = [...closed, session];
       }
       // the credit is taken before the order is written: of two orders
       // chosen at once, one gets it and the other asks the full sum
       if (creditFils > 0 && study
         && !await d.book.claimCredit(client, study.id, id)) creditFils = 0;
       const open = had?.session && sameSum
-        ? { session: had.session, pageFor: had.pageFor } : {};
+        ? { session: had.session, pageFor: had.pageFor,
+          ...(had.openPages ? { openPages: had.openPages } : {}) } : {};
       const order: Order = { ...draft, id, client, period, ...open,
         ...sold, ...kept, creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
@@ -341,14 +342,26 @@ export function createFlow(d: FlowDeps) {
     /** The content package of a social order: another one closes the
      * page made at the old one's price. */
     async stampPackage(client: string, id: string, pkg: 1 | 2):
-    Promise<R<object, "payment-page-open">> {
+    Promise<R<object, "payment-page-open" | "already-paid">> {
       const o = await d.book.order(client, id);
       if (!o || o.service !== "organic-social" || o.package === pkg) {
         return { ok: true };
       }
+      if (o.state === "paid") {
+        return refuse("already-paid", o.package
+          ? `You have paid for package ${o.package}: choose it here.`
+          : "This order is paid: its package cannot change.");
+      }
       const shut = await closePage({ book: d.book, pay: d.pay }, o);
-      if (shut.ok) await d.book.amend(client, id, () => ({ package: pkg }));
-      return shut;
+      if (!shut.ok) return shut;
+      // a page made while the last one closed was made at the old price
+      let open = false;
+      await d.book.amend(client, id, (now) => {
+        open = pagesOf(now).length > 0;
+        return open ? {} : { package: pkg };
+      });
+      return open ? refuse("payment-page-open", "Your order changed. "
+        + "Try again.") : shut;
     },
     /** Whether the order may be paid now, or the code that says it
      * waits (LEDGER 4re): used by the page before it shows a button. */
@@ -390,13 +403,22 @@ export function createFlow(d: FlowDeps) {
         return { ok: true, url: urls.success,
           watchedBy: marketingStepAgent("payment") };
       }
+      // a page is reused only for what it was made for: any other, and
+      // one that failed, is closed before a new one is made
+      const made = pageKey(p);
+      const stale = o.session !== undefined && o.pageFor !== made;
+      if (stale) {
+        const shut = await closePage({ book: d.book, pay: d.pay }, o);
+        if (!shut.ok) return shut;
+      }
+      const closed = (p.closedPages?.length ?? 0) + (stale ? 1 : 0);
       // a page that failed or ran out is not handed out again
       const failures = p.notices
         .filter((n) => n.kind === "payment-failed").length;
       const r = await d.pay.create({ client, period: p.id,
         email: a.email, idempotencyKey: `${p.id}:${due}`
           + (failures ? `:${failures}` : "")
-          + (p.closedPages?.length ? `:c${p.closedPages.length}` : ""),
+          + (closed ? `:c${closed}` : ""),
         amount: due, successUrl: urls.success,
         cancelUrl: urls.cancel, lines: p.creditFils > 0
           ? [{ description: `${p.tier} ${p.period.start}, after the credit `
@@ -404,21 +426,35 @@ export function createFlow(d: FlowDeps) {
           : [...p.lines.map((l) => ({ description: l.description,
             quantity: l.quantity, unit: l.unitFils }))] });
       if (!r.ok) return r;
-      // only what paying owns is written: a change made in another tab
-      // meanwhile stands, and the page just made is closed
-      let lost: "paid" | "replaced" | undefined;
+      // only what paying owns is written: an order that changed while
+      // the page was made never gets it, and that page is closed
+      const read = await d.book.order(client, id);
+      const again = read?.state === "paid" ? undefined
+        : read && await priceOfJob(read);
+      const same = again?.ok === true && pageKey(again.order) === made
+        && again.order.grossFils - again.order.creditFils === due;
+      let lost: "paid" | "replaced" | "changed" | undefined;
       await d.book.amend(client, id, (now) => {
         lost = now.state === "paid" ? "paid"
-          : now.replacedBy ? "replaced" : undefined;
+          : now.replacedBy ? "replaced"
+          : !same || pageKey(now) !== pageKey(o)
+            || now.grossFils - now.creditFils
+              !== o.grossFils - o.creditFils ? "changed" : undefined;
+        // a lost page stays on record as closed: its money buys no work
         return lost ? { closedPages: [...(now.closedPages ?? []),
-          r.session] } : { lines: p.lines, netFils: p.netFils,
-          grossFils: p.grossFils, creditFils: p.creditFils,
-          session: r.session, pageFor: pageKey(now),
-          state: "awaiting-payment" as const };
+          r.session], ...(now.session === r.session
+          ? { session: undefined, pageFor: undefined } : {}) }
+          : { lines: p.lines, netFils: p.netFils, grossFils: p.grossFils,
+            creditFils: p.creditFils, session: r.session, pageFor: made,
+            ...(now.session && now.session !== r.session ? { openPages:
+              [...(now.openPages ?? []), now.session] } : {}),
+            state: "awaiting-payment" as const };
       });
       if (lost) {
         await d.pay.expire?.(r.session);
-        return lost === "paid" ? paidAlready() : replaced();
+        if (lost === "paid") return paidAlready();
+        return lost === "replaced" ? replaced() : refuse("payment-page-open",
+          "Your order changed while the payment page was made. Try again.");
       }
       return { ok: true, url: r.url,
         watchedBy: marketingStepAgent("payment") };

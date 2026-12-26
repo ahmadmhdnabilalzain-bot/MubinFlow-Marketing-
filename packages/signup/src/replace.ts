@@ -3,6 +3,7 @@
 // new order first (so two changes at once cannot both have it), its page
 // is closed with the provider and its study credit given back.
 import type { Book, Order } from "./book";
+import { pagesOf } from "./held";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 
@@ -31,15 +32,17 @@ export async function replaceOrder(d: { book: Book; pay: PayPort },
   if (!held) {
     return refuse("order-replaced", "That order has already changed.");
   }
-  const session = (held as Order).session;
-  if (session === undefined) return { ok: true };
-  if (!(await d.pay.expire?.(session))?.ok) {
-    await unclaim(d.book, old, id);
-    return refuse("payment-page-open", "Your payment page could not be "
-      + "closed. Finish paying there, or try again.");
+  for (const session of pagesOf(held as Order)) {
+    if (!(await d.pay.expire?.(session))?.ok) {
+      await unclaim(d.book, old, id);
+      return refuse("payment-page-open", "Your payment page could not be "
+        + "closed. Finish paying there, or try again.");
+    }
+    await d.book.amend(old.client, old.id, (now) => ({
+      closedPages: [...(now.closedPages ?? []), session],
+      openPages: (now.openPages ?? []).filter((x) => x !== session),
+      ...(now.session === session ? { session: undefined } : {}) }));
   }
-  await d.book.amend(old.client, old.id, (now) => ({ session: undefined,
-    closedPages: [...(now.closedPages ?? []), session] }));
   return { ok: true };
 }
 

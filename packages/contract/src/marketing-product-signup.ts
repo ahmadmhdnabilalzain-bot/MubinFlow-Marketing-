@@ -69,6 +69,8 @@ const SignupOrderBase = z.strictObject({
   session: text(1, 200).optional(),
   /** What the open payment page was made for: service, tier, package. */
   pageFor: text(1, 300).optional(),
+  /** Earlier pages of this order not yet closed with the provider. */
+  openPages: z.array(text(1, 300)).optional(),
   /** Paid, and no work starts: something is still owed (5dp). */
   held: Timestamp.optional(),
   paidAt: Timestamp.optional(),

@@ -45,7 +45,7 @@ async function fromProvider(h: ProdHost, w: SignupWorld) {
 async function overOrders(h: ProdHost, w: SignupWorld, client: string) {
   for (const o of await w.book.orders(client)) {
     if (o.state === "paid" && !o.startedAt
-      && (o.service !== undefined || o.held)) {
+      && (o.tier !== "study" || o.service !== undefined || o.held)) {
       await w.finishPaid(client, o.id);
     }
     for (const d of o.differs ?? []) {
