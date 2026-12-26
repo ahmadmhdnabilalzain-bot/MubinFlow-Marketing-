@@ -194,11 +194,41 @@ test('media-review: an empty withdrawal is no withdrawal', async () => {
   text, returned: returnedBy(text),
   say: async (who, c) => makerWords(c.task) });
   await run('The sign is cut off.\nVerdict: returned');
-  for (const none of ['Withdrawn:', 'Withdrawn: —',
-    'Withdrawn: <why it no longer stands>']) {
+  for (const none of ['Withdrawn:', 'Withdrawn: —', 'Withdrawn: ok',
+    'Withdrawn: not needed', 'Withdrawn: اللافتة كاملة',
+    'Withdrawn: <why it no longer stands>',
+    'Withdrawn: why it no longer stands.',
+    'Withdrawn:\nthe sign is whole']) {
     const got = await run(`${none}\nVerdict: pass`);
     assert.notEqual(got.talk.state, 'confirmed', none);
   }
-  const ar = await run('Withdrawn: اللافتة كاملة\nVerdict: pass');
+  const ar = await run('Withdrawn: اللافتة كاملة الآن\nVerdict: pass');
   assert.equal(ar.talk.state, 'confirmed');
 });
+
+test('open-talk: a remade picture ends the old talk as replaced',
+  async () => {
+    let dies = true;
+    const seats = (c) => {
+      if (c.agent === 'web-developer') {
+        return c.task.includes('"confirmed"') ? had('I have it.') : 'ANSWER';
+      }
+      if (c.agent !== 'copywriter') return 'ok';
+      if (!c.task.includes('## Your talks')) {
+        return dies ? JSON.stringify({ ask: { to: 'web-developer',
+          question: 'Is the sign whole?' } }) : 'work';
+      }
+      if (dies) throw new Error('the run dies here');
+      return 'SETTLED: done.\nwork';
+    };
+    const w = openTalkWorld();
+    const look = (bytes) => withActions({ pieceId: 'frame-1' },
+      () => w.run(seats, 'web-copy', 'Judge it.', 'copywriter',
+        [{ name: 'frame.png', bytes: Buffer.from(bytes) }]));
+    await assert.rejects(look('take 1'), /dies/);
+    dies = false;
+    await look('take 2');
+    const [old] = w.talks();
+    assert.match(old.turns.at(-1).text, /^Replaced by /);
+    assert.deepEqual(w.talks().filter((t) => t.state !== 'confirmed'), []);
+  });

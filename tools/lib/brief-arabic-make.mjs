@@ -43,7 +43,7 @@ async function mend(run, ruling, unrefused) {
     ? `These lines were not said as meant: ${why} ${ruling}` : '',
   kept.fault ? `Your last text was not taken: ${kept.fault}.` : '',
   before(run)].join(' ').trim();
-  const got = await run.translate(at.map((i) => lines[i]), said);
+  const got = await run.translate(at.map((i) => lines[i]), said, at);
   if (got.problems) return String(got.problems);
   const next = [...ar];
   at.forEach((i, n) => { next[i] = got.ar[n]; });

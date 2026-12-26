@@ -68,12 +68,13 @@ const SYSTEM = 'Translate each English line of a business brief into '
 
 /** Translates the brief's `lines` through `deps.ask` (the Arabic
  * editor's seat), in chunks that keep the order. */
-export async function translateLines(lines, deps, note = '') {
+export async function translateLines(lines, deps, note = '',
+  place = lines.map((_, i) => i)) {
   const out = [];
   for (let i = 0; i < lines.length; i += 60) {
     const chunk = lines.slice(i, i + 60);
     // a call that writes names its work, so what was paid is kept
-    const r = await withActions({ pieceId: `brief-lines-${i}` },
+    const r = await withActions({ pieceId: `brief-lines-${place[i]}` },
       () => deps.ask({ work: 'client-brief', seat: BRIEF_ARABIC_SEAT,
         system: note ? `${SYSTEM} ${note}` : SYSTEM,
         task: JSON.stringify(chunk) }));
@@ -119,7 +120,7 @@ export async function briefArabic(order, lines, version, deps) {
   if (gone.length) deps.keep?.(held());
   await confirmBrief({ id: sha, lines, ar, kept, ask: deps.ask,
     seat: BRIEF_ARABIC_SEAT, check, rows,
-    translate: (some, note) => translateLines(some, deps, note),
+    translate: (some, note, at) => translateLines(some, deps, note, at),
     save: () => deps.keep?.(held()) });
   const mended = check(ar);
   if (mended.length > 0) return { problems: mended };
