@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { paidCall } from './paid-call.mjs';
-import { paidJobsDir } from './paid-jobs.mjs';
+import { jobFolders } from './order-usage.mjs';
+import { jobsRootDir, paidDirFor, paidJobsDir } from './paid-jobs.mjs';
 import { gatedHttp, withUsage } from './usage.mjs';
 
 const read = (file) => {
@@ -51,20 +52,26 @@ const keys = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir)
   .filter((n) => /^[0-9a-f]+\.json$/.test(n))
   .map((n) => n.slice(0, -5)) : []);
 
+/** The environment's folder and every order's own. */
+const folders = (dir, root) => [...new Set([dir,
+  ...jobFolders(root).map((f) => paidDirFor(f, null)).filter(Boolean)])];
+
 /** One pass. Returns { key, state } of every record it took up. `now` and
  * `http` stand in for the clock and the network in tests. */
 export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
-  http } = {}) {
+  http, root = jobsRootDir() } = {}) {
   const out = [];
   const reads = http ?? gatedHttp;
-  for (const key of keys(dir)) {
-    const rec = read(path.join(dir, `${key}.json`));
+  for (const [at, key] of folders(dir, root)
+    .flatMap((f) => keys(f).map((k) => [f, k]))) {
+    const rec = read(path.join(at, `${key}.json`));
     if (!rec?.home || rec.saved || !(rec.job || rec.unknown)) continue;
     if (rec.job && now() < Date.parse(rec.nextAt)) continue;
     const got = await withUsage({ job: rec.home.job, dir: rec.home.dir,
-      step: 'paid-sweep' }, () => paidCall({ jobs: dir, key, now,
+      step: 'paid-sweep' }, () => paidCall({ jobs: at, key, now,
       // the record is the piece: the sweep only looks, and never sends
-      piece: key, how: rec.how, kind: rec.how.kind, due: true, send: never,
+      piece: rec.piece ?? key, how: rec.how, kind: rec.how.kind, due: true,
+      send: never,
       look: (job) => LOOKERS[rec.how.by](rec.how, job, reads) }));
     out.push({ key, state: got.state });
   }

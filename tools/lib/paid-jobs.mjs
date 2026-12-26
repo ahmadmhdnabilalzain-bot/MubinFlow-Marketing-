@@ -28,6 +28,27 @@ export const paidJobsDir = (env = process.env) => path.resolve(REPO,
     ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
     : path.join(os.homedir(), '.mubinflow', 'paid-jobs')));
 
+let differed = false;
+
+/** Where an order's paid records live: in the order's own folder, whatever
+ * the environment or the start folder says; `other` (the environment's)
+ * only where there is no order file. */
+export function paidDirFor(orderDir, other = paidJobsDir()) {
+  const at = orderDir && path.resolve(REPO, orderDir);
+  if (!at || !fs.existsSync(path.join(at, 'order.json'))) return other;
+  const own = path.join(at, '.paid-jobs');
+  if (process.env.MARKETING_PAID_JOBS && !differed) {
+    differed = true;
+    console.warn('paid records stay in the order\'s own folder, not in '
+      + 'MARKETING_PAID_JOBS');
+  }
+  return own;
+}
+
+/** The jobs folder the host keeps orders in. */
+export const jobsRootDir = (env = process.env) =>
+  path.resolve(REPO, env.MF_JOBS_ROOT || 'jobs');
+
 export const jobKey = (...parts) => createHash('sha256')
   .update(JSON.stringify(parts)).digest('hex').slice(0, 32);
 

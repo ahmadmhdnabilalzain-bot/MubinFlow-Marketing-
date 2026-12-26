@@ -62,7 +62,8 @@ async function hours(road, root, mode, list) {
 }
 
 for (const road of Object.keys(PIECE)) {
-  const PAID = road === 'model3d' ? 2 : 1;
+  // two paid makes: the 3D picture and mesh; the logo's two candidates
+  const PAID = ['model3d', 'logo'].includes(road) ? 2 : 1;
   test(`${road}: nothing was sent: tried again, one row that closes`,
     async () => {
       const root = fresh();

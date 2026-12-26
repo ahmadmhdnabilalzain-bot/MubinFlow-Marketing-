@@ -22,7 +22,8 @@ function world() {
     const f = path.join(jobDir(root, JOB), 'held.json');
     return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [];
   };
-  const run = (fn) => withUsage({ job: JOB, step: 'preview', root }, fn);
+  const run = (fn, job = JOB) => withUsage({ job, step: 'preview', root },
+    fn);
   return { root, deps, rows, run, sent: () => sends };
 }
 
@@ -56,3 +57,13 @@ test('a slot names its order: the same card of two orders is two',
     }
     assert.equal(w.sent(), 2);
   });
+
+test('one worded place of two orders is two pictures', async () => {
+  const w = world();
+  for (const job of ['INT-one', 'INT-two']) {
+    await assert.rejects(w.run(() => makeImage({ prompt: 'a red jug',
+      refs: [{ label: 'w', bytes: PNG }], planId: 'plan-1',
+      place: 'card c1, take 1' }, w.deps), job), /submit went out/);
+  }
+  assert.equal(w.sent(), 2);
+});

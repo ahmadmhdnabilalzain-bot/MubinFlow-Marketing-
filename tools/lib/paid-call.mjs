@@ -12,7 +12,8 @@ import { LOST } from './paid-asks.mjs';
 import { marking } from './paid-mark.mjs';
 import { placeNow } from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
-import { claim, letGo, PAID_KEEP_MS, paidJobsDir, savedPaid, savePaid }
+import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
+  savePaid }
   from './paid-jobs.mjs';
 import { dueAfter } from './talk-due.mjs';
 import { jobDir, usageContext } from './usage.mjs';
@@ -65,6 +66,10 @@ function clock(rec, now = Date.now()) {
     + dueAfter(n) * 60_000).toISOString() };
 }
 
+/** The place in plain words for a row; a bare hash says nothing. */
+const named = (piece) => (/^[0-9a-f]{32,}$/.test(piece) ? ''
+  : ` (waiting: ${String(piece).replace(/^\/.*\/(?=[^/]+\/[^/]+$)/, '')})`);
+
 const refusal = (state, why) => ({ state, why,
   no: { ok: false, code: 'render-refused', message: why } });
 
@@ -76,14 +81,14 @@ const OUTCOME = {
     x.open.put({ failed: x.failed, ...clock(rec, x.now()) });
     const why = got.no?.code === 'not-connected'
       ? `the key or the account was refused: ${got.why}` : got.why;
-    holdRow(x.matter, `not sent, it is tried again: ${why}`);
+    x.row(`not sent, it is tried again: ${why}`);
     return got;
   },
   // the provider will not take this request: held at once, in its words
   refused(x, got) {
     const why = `the provider refused it: ${got.why}`;
     x.open.put({ refused: why, failed: x.failed });
-    holdRow(x.matter, why);
+    x.row(why);
     return got;
   },
   // one try gone; at the last of them it is held
@@ -91,12 +96,12 @@ const OUTCOME = {
     x.failed += 1;
     const why = `paid, provider says failed: ${got.why}`;
     x.open.put({ failed: x.failed, why });
-    if (x.failed >= MOST_FAILED) holdRow(x.matter, why);
+    if (x.failed >= MOST_FAILED) x.row(why);
     return got;
   },
   // out, and no id came back: never sent again by itself
   lost(x, got) {
-    holdRow(x.matter, LOST);
+    x.row(LOST);
     return { state: 'lost', why: `${got.why ? `${got.why}; ` : ''}${LOST}` };
   },
   // at the provider and not here yet: asked again, told from the third
@@ -106,7 +111,7 @@ const OUTCOME = {
     x.open.put({ job: x.job, failed: x.failed, looks, ...at,
       keepMs: PAID_KEEP_MS });
     if (looks >= ROW_FROM) {
-      holdRow(x.matter, `paid, still working since ${at.since}: ${got.why}`);
+      x.row(`paid, still working since ${at.since}: ${got.why}`);
     }
     return got;
   },
@@ -181,7 +186,7 @@ async function ordered(x) {
   if (rec.asked && x.asked && rec.asked !== x.asked) {
     const why = 'what is on file under this name was asked with other words '
       + 'or files: held, nothing served and nothing bought';
-    holdRow(x.matter, why);
+    x.row(why);
     return refusal('refused', why);
   }
   x.failed = rec.failed ?? 0;
@@ -202,10 +207,10 @@ async function ordered(x) {
   } else if (rec.unknown) {
     return OUTCOME.lost(x, {});
   } else if (rec.refused) {
-    holdRow(x.matter, rec.refused);
+    x.row(rec.refused);
     return refusal('refused', rec.refused);
   } else if (x.failed >= MOST_FAILED && !rec.released) {
-    holdRow(x.matter, rec.why);
+    x.row(rec.why);
     return refusal('failed', rec.why);
   }
   for (;;) {
@@ -228,6 +233,8 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
       + `piece: ${jobs ? 'the piece' : 'the folder'} is missing, so nothing `
       + 'was sent');
   }
+  jobs = paidDirFor(home()?.dir, jobs);
+  const row = (why) => holdRow(`paid:${key}`, `${why}${named(piece)}`);
   let open = claim(jobs, key);
   // the other run's answer is waited for, then read, never bought again;
   // no longer than the ask itself may take, and a minute
@@ -239,13 +246,13 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
   // an ask named by its words alone is not waited for: it has its row,
   // which goes when the other run files what it made
   if (open.busy && !placeNow()) {
-    holdRow(`paid:${key}`, 'another run is making this now: nothing was '
+    row('another run is making this now: nothing was '
       + 'bought twice');
     return { state: 'busy' };
   }
   if (open.busy) {
     const why = 'another run has held this ask too long: nothing was bought';
-    holdRow(`paid:${key}`, why);
+    row(why);
     return refusal('busy', why);
   }
   try {
@@ -253,9 +260,9 @@ export async function paidCall({ jobs, key, piece, limit = 900_000,
     // every record says whose it is and how to look: the sweep needs both
     const put = (next) => open.put({ home: home(), how: x.how,
       ...(placeNow() && { placed: true }),
-      ...(x.asked && { asked: x.asked }), ...next });
+      piece, ...(x.asked && { asked: x.asked }), ...next });
     const got = await ordered({ ...x, now, open: { ...open, put }, record,
-      matter: `paid:${key}` });
+      matter: `paid:${key}`, row });
     return { ...got, record };
   } finally {
     open.done();

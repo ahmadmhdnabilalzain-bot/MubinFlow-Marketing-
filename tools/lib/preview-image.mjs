@@ -191,6 +191,7 @@ export async function makeImage(i, d = {}) {
   const seen = { refusal: null };
   // the piece is the place and take, never the words: other words under
   // one take are handed nothing
+  // the paid key holds the order as well, so a worded place is enough
   const piece = i.place ?? placeNow() ?? slotPlace();
   if (!piece) {
     throw new Error('a preview picture names its place and take: none was '

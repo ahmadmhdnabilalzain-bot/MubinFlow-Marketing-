@@ -9,9 +9,10 @@ import path from 'node:path';
 import { PIECE, seed } from './lib/paid-kill-roads.mjs';
 import { submits } from './lib/paid-kill-fal.mjs';
 
-// the 3D model is two paid makes (a picture, its mesh); speech and music
+// the 3D model is two paid makes (a picture, its mesh), the logo two
+// candidates; speech and music
 // answer at once, so there is no job to wait for or fetch again
-const PAID = (road) => (road === 'model3d' ? 2 : 1);
+const PAID = (road) => (['model3d', 'logo'].includes(road) ? 2 : 1);
 const SYNC = ['speech', 'music'];
 // where the answer is a file fetched from the job
 const FILES = (road) => !SYNC.includes(road) && road !== 'words';
