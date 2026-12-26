@@ -50,3 +50,48 @@ describe("held rows of a job folder with no order", () => {
     expect(alarms.every((a) => a.owner === "account-manager")).toBe(true);
   });
 });
+
+const open = async (root: string, h: Awaited<ReturnType<typeof host>>) => {
+  const step = runnerSteps(h, {}, "runner").find((s) => s.id === "job-rows")!;
+  process.env["MF_JOBS_ROOT"] = root;
+  try {
+    await step.run();
+    await step.run();
+  } finally { delete process.env["MF_JOBS_ROOT"]; }
+  const got = await h.ports.store.list(CLIENT, "alarm",
+    (a) => a.kind === "talk-held");
+  return got.ok ? got.records.map((r) => r.record) : [];
+};
+
+describe("a held list that cannot be read", () => {
+  it("raises one alarm naming the file, closed once it reads", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const at = `clients/${CLIENT}/jobs/cut/held.json`;
+    const loop = `clients/${CLIENT}/jobs/loop/held.json`;
+    put(root, at, []);
+    fs.writeFileSync(path.join(root, at), '[{"kind":"held",');
+    fs.mkdirSync(path.dirname(path.join(root, loop)), { recursive: true });
+    fs.symlinkSync("held.json", path.join(root, loop));
+    const h = await host(await freshDb());
+    const first = await open(root, h);
+    expect(first.map((a) => a.figures.includes("cannot be read")))
+      .toEqual([true, true]);
+    expect(first.map((a) => a.figures).join(" ")).toContain("jobs/cut/");
+    fs.writeFileSync(path.join(root, at), "[]");
+    fs.rmSync(path.join(root, loop));
+    fs.writeFileSync(path.join(root, loop), "[]");
+    const then = await open(root, h);
+    expect(then).toHaveLength(2);
+    expect(then.every((a) => a.closedAt)).toBe(true);
+    await h.close();
+  });
+
+  it("fails its step where no jobs folder is named", async () => {
+    const h = await host(await freshDb());
+    const step = runnerSteps(h, {}, "runner")
+      .find((s) => s.id === "job-rows")!;
+    delete process.env["MF_JOBS_ROOT"];
+    await expect(step.run()).rejects.toThrow("MF_JOBS_ROOT");
+    await h.close();
+  });
+});

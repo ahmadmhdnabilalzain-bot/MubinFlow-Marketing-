@@ -18,9 +18,9 @@ function jobOf(file) {
   if (path.basename(dir) === 'people') dir = path.dirname(dir);
   try {
     const o = JSON.parse(fs.readFileSync(path.join(dir, 'order.json')));
-    return o.jobNumber ?? o.orderId ?? path.basename(dir);
+    return o.jobNumber ?? o.orderId ?? null;
   } catch {
-    return path.basename(dir);
+    return null;
   }
 }
 
@@ -29,10 +29,14 @@ function jobOf(file) {
 function setAside(file, why, job) {
   const aside = `${file}.unreadable-${Date.now()}`;
   fs.copyFileSync(file, aside);
-  const rows = [heldRow({ order: job ?? jobOf(file), matter: 'held.json',
+  const order = job ?? jobOf(file);
+  // no order to hold: the row says where it lies and guesses no job
+  const row = heldRow({ order: order ?? 'none', matter: 'held.json',
     seat: 'account-manager', at: new Date().toISOString(),
     why: `the held list could not be read and is kept as ${
-      path.basename(aside)}; this order waits for a person (${why})` })];
+      order ? path.basename(aside) : aside}; ${order ? 'this order waits'
+      : 'it waits'} for a person (${why})` });
+  const rows = [{ ...row, order }];
   writeList(file, rows);
   return rows;
 }
