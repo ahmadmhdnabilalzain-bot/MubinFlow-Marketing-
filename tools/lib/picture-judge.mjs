@@ -13,7 +13,7 @@ import { documentMark, standing, trailOf }
 import { writeAtomic } from './atomic-write.mjs';
 import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
   writeReview } from '../media-review.mjs';
-import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
+import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { openRows } from './held-rows.mjs';
@@ -274,8 +274,10 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return wait(step, 'remade on the ruling, waits for the creative '
       + 'director\'s review');
   }
+  // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
-    && spokeOf(talk, r.version)) return byRuling(ctx);
+    && spokeOf(talk, r.version) && !(talk.stands !== false
+      && cannotLift(readRecord(r.out)?.findings))) return byRuling(ctx);
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);

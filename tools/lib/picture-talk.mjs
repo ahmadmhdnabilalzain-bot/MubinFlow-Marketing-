@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
-import { modelOf } from '../media-review.mjs';
+import { modelOf, readRecord } from '../media-review.mjs';
+import { cannotLift } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { fileGone, makeLeft, makeSpent, remake }
   from './picture-remake.mjs';
@@ -90,12 +91,14 @@ export async function reviewTalk(ctx, { version, ok, points, taste }) {
       : { settled: ok, words: said }),
     again: laterAnswer(version, drawn), ...seats,
     ...(refusal && { work: () => ({ refusal }) }) };
-  const talk = await settleSoFar(store.talks, spec);
+  let talk = await settleSoFar(store.talks, spec);
   // the new picture is spent: the manager above both rules on it now
-  if (ok || talk?.ruler || !makeSpent(readOrder(file), step)) {
-    return talk;
+  if (!ok && !talk?.ruler && makeSpent(readOrder(file), step)) {
+    talk = await settleSoFar(store.talks, { ...spec, spent: true });
   }
-  return settleSoFar(store.talks, { ...spec, spent: true });
+  // a ruled picture that is no longer the one ruled on gets its row
+  if (talk?.ruler) fileGone(file, step, made, ctx.jobNumber);
+  return talk;
 }
 
 /** The client's photo arriving frees a held step: a ruling still waiting
@@ -147,6 +150,8 @@ export async function byRuling({ file, step, made, r, talk, sign,
     return holdPicture({ file, step, jobNumber, deps }, talk,
       `the picture is refused and no new one is left to buy: ${ruling.text}`);
   }
+  const hard = cannotLift(readRecord(r.out)?.findings);
+  if (hard) return held(step, hard);
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);

@@ -291,7 +291,11 @@ export function judgementProblems(rec, read) {
     return [`${at}: ${rec.reviewFile} is not a ${REVIEW_MODEL} review `
       + 'with its cost'];
   }
-  const open = reviewTalkFault(text);
+  let record;
+  try { record = JSON.parse(read(recordPath(rec.reviewFile))); } catch {
+    record = undefined;
+  }
+  const open = reviewTalkFault(text, record);
   return open ? [`${at}: ${open}`] : [];
 }
 
@@ -348,13 +352,14 @@ export async function main() {
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
-  const { talk, line } = await mediaTalk({ a, text: r.text, returned,
+  const { talk, line, unlifted } = await mediaTalk({ a, text: r.text, returned,
     say: meteredSay({ job: a.job, step: a.step,
       door: orderAsk(claudeAsk, a.order) }) });
   writeReview(a.out, r, r.model, usd, sent, wrapLong(tail) + line);
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
     + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
-  if (talk.state !== "confirmed" || line.includes(" stopped")) {
+  if (unlifted) console.log(unlifted);
+  if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {
     console.error(pv?.returned
       ? "premium bar: RETURNED (not premium or no verdict)"
       : "RETURNED: the talk with the maker is not closed");

@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { briefOf } from './model-door.mjs';
 import { contextParts } from './order-context.mjs';
-import { deciding, modelNow, workDecided } from './ruling-model.mjs';
+import { deciding, modelNow, questionDecided, workDecided }
+  from './ruling-model.mjs';
 import { workOf } from './work-read.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 
@@ -43,7 +44,12 @@ export function rulingCase(at = usageContext()) {
  * the model door, and for a seat that has a door of its own. */
 export function ruledTask(task, at) {
   if (!deciding()) return task;
-  return [task, ...workOf(workDecided()).said, rulingCase(at)].join('\n\n');
+  // last, so it is what the manager answers: the one place every road's
+  // prompt gets it
+  const put = questionDecided();
+  return [task, ...workOf(workDecided()).said, rulingCase(at),
+    ...(put ? ['--- the question now put to you ---', put] : [])]
+    .join('\n\n');
 }
 
 /** The call `o` as it goes out: a manager's decision goes on the ruling
