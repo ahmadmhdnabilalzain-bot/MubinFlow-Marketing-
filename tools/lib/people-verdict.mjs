@@ -1,8 +1,8 @@
 // Which judge looks at a people or place picture: the loop's own models.
 import crypto from 'node:crypto';
-import { actionContext, withActions } from './actions.mjs';
 import { judgePeople, lookAge, QUESTION } from './people-judge.mjs';
 import { seatOf } from './people-take.mjs';
+import { atPlace } from './talk-piece.mjs';
 
 // our own screens are laid on afterwards (4zd)
 const BLANK = 'The plain white computer screens are asked for and are no '
@@ -11,12 +11,8 @@ const BLANK = 'The plain white computer screens are asked for and are no '
 /** A picture's talks are named by its place (the order's pieceId, and
  * the caller's own slot under it, `item`), never by its bytes. The bytes
  * are the version: a remake is the same piece's new one. */
-const onPiece = (item, bytes, fn) => {
-  const name = [actionContext().pieceId, item].filter(Boolean).join('/');
-  const version = crypto.createHash('sha256').update(bytes).digest('hex');
-  return withActions({ ...(name ? { pieceId: name } : {}),
-    pieceVersion: version }, fn);
-};
+const onPiece = (item, bytes, fn) => atPlace(item, fn, { pieceVersion:
+  crypto.createHash('sha256').update(bytes).digest('hex') });
 
 async function modelsOf(o) {
   const { loopConfig, loopModels } = await import('./gen-loop-config.mjs');

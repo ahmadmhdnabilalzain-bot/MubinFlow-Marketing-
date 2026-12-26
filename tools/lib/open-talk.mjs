@@ -14,6 +14,7 @@ import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
 import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { superseded } from './talk-superseded.mjs';
+import { printOf, versionOf } from './talk-piece.mjs';
 import { heldRow } from './held-row.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
@@ -199,18 +200,6 @@ async function run(t, talk) {
   return t.next;
 }
 
-const printOf = (v) => crypto.createHash('sha256')
-  .update(Buffer.isBuffer(v) ? v : String(v)).digest('hex').slice(0, 12);
-
-/** The version of the work a talk is on: the task, and the pictures shown
- * with it, or the caller's own `pieceVersion` where what it shows moves
- * from run to run. */
-function versionOf(t) {
-  const shown = actionContext().pieceVersion
-    ?? (t.o.files ?? []).map((f) => printOf(f.bytes ?? f)).join();
-  return printOf(shown ? `${t.o.task}\0${shown}` : t.o.task);
-}
-
 /** A talk's piece is named from what every call carries: job, step and
  * channel; a caller with more than one piece under them adds its
  * pieceId. Never from the task's words. */
@@ -239,7 +228,7 @@ async function talkWith(t, ask) {
     }-${crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
     to: ask.to, question: whole(ask.question.trim(), t.seat.id),
     jobNumber: t.seat.job }, new Date().toISOString());
-  const named = { ...talk, content: versionOf(t) };
+  const named = { ...talk, content: versionOf(t.o) };
   keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `
@@ -258,7 +247,7 @@ function refusal(t, ask) {
   if (had) return `you asked that already and have ${ask.to}'s answer`;
   // no new ask is paid while this version's talk with them is open
   if (openOn(t).some((x) => x.to === ask.to
-    && x.content === versionOf(t))) {
+    && x.content === versionOf(t.o))) {
     return `your talk with ${ask.to} on this work is still open`;
   }
   return agents().some((a) => a.id === ask.to) ? null
@@ -278,7 +267,7 @@ const openOn = (t) => load(t.seat.file).filter((x) => x.state
 async function takeUp(t) {
   let r = null;
   for (const x of openOn(t)) {
-    const other = x.content !== versionOf(t);
+    const other = x.content !== versionOf(t.o);
     if (running.has(`${t.seat.file}#${x.id}`)) {
       if (other && !actionContext().pieceId) whichPiece(t, x);
       continue;
