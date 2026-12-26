@@ -328,3 +328,16 @@ test('the host job once: the fault reaches the builder, one talk', async () => {
     [['web-developer', 'open']]);
   assert.deepEqual(w.rows(), []);
 });
+
+test('after "does not stand" the specialist reads with the ruling',
+  async () => {
+    const words = 'RULED-WORDS: read the footer as well.';
+    const w = site({ findings: [], said: {
+      'contact-sign': { sign: false, why: 'a page was missed' },
+      'contact-rule': { stands: false, words } } });
+    await w.run();
+    const from = w.calls.findIndex((c) => c.step === 'contact-rule');
+    assert.ok(from >= 0, 'no ruling was asked');
+    assert.ok(w.calls.slice(from).some((c) => c.step === 'contact-check'
+      && c.task.includes(words)), 'the ruling never reached the reading');
+  });

@@ -139,7 +139,7 @@ export async function signTalk({ file, say, jobNumber }, stamp,
       left = await sign(mine());
       return left ? [left] : [];
     },
-    remake: () => again(left), up: above(say, file), save,
+    remake: (list) => again(list.join('\n')), up: above(say, file), save,
     material: work });
 }
 

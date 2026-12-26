@@ -9,7 +9,7 @@ import { contactStep } from '../lib/contact-check.mjs';
 import { withOutcome } from '../lib/run-outcome.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { counted } from './calls.mjs';
-import { SAME, step } from './plant.mjs';
+import { MARK, SAME, step } from './plant.mjs';
 import { read } from './version-kit.mjs';
 
 const VAGUE = { page: 'index.html', problem: 'Vague call', evidence: 'Go',
@@ -33,13 +33,17 @@ function world() {
   return { dir, file };
 }
 
-/** The stand-in seats; `signs` says yes or no to each asked signature. */
+/** What the specialist writes once it has read with the manager's ruling. */
+const AS_RULED = 'Read again, as ruled.';
+
+/** The stand-in seats; `signs` says yes or no to each asked signature. The
+ * director signs a reading made with the ruling. */
 function seats(signs, findings = []) {
   const say = (body) => ({ costUsd: 0, model: 'm',
     text: typeof body === 'string' ? body : JSON.stringify(body) });
   const ask = counted(async (q) => {
     if (q.step === 'contact-sign') {
-      return say(signs.shift() ? { sign: true }
+      return say(signs.shift() || q.task.includes(AS_RULED) ? { sign: true }
         : { sign: false, why: 'a page was missed' });
     }
     if (q.step === 'contact-word') {
@@ -52,7 +56,8 @@ function seats(signs, findings = []) {
     if (q.step === 'contact-have') {
       return say({ confirmed: true, words: 'I have it' });
     }
-    return say({ summary: 'Read.', findings });
+    return say({ summary: q.task.includes(MARK) ? AS_RULED : 'Read.',
+      findings });
   });
   return ask;
 }
