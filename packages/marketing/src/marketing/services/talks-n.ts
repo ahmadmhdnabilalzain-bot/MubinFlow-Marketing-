@@ -50,6 +50,33 @@ export function marketingStoreTalks(store: MarketingStore, client: string,
     } };
 }
 
+/** The talk a matter is on now: an ended talk is kept, and what comes
+ * after it takes the next id. */
+async function latest(store: MarketingStore, client: string,
+  ids: (n: number) => string) {
+  let id = ids(1);
+  let t = await kept(store, client, id);
+  for (let n = 2; t !== undefined; n += 1) {
+    const next = await kept(store, client, ids(n));
+    if (next === undefined) break;
+    [id, t] = [ids(n), next];
+  }
+  return { id, t };
+}
+
+/** Where a refusal is written: the matter's talk, or a new one where
+ * that talk has ended. */
+async function refusedOn(store: MarketingStore, client: string,
+  ids: (n: number) => string) {
+  const at = await latest(store, client, ids);
+  if (at.t?.state !== "confirmed" || marketingTalkDue(at.t)) return at;
+  let n = 1;
+  while (ids(n) !== at.id) n += 1;
+  return { id: ids(n + 1), t: undefined };
+}
+
+const nth = (n: number) => n === 1 ? [] : [String(n)];
+
 // ---- intake-review -------------------------------------------------
 
 const INTAKE_ASKS = "account-manager";
@@ -60,8 +87,8 @@ export type MarketingIntakeRuler = {
   have: MarketingTalkSeats["have"];
 };
 
-const intakeId = (client: string, order: string) =>
-  marketingKeyedId("talk", client, "intake-review", order);
+const intakeIds = (client: string, order: string) => (n: number) =>
+  marketingKeyedId("talk", client, "intake-review", order, ...nth(n));
 
 /** Before the reviewer reads: what the onboarding agent said it
  * changed answers the talk. Returns the points still open, for the
@@ -69,7 +96,8 @@ const intakeId = (client: string, order: string) =>
 export async function marketingIntakeAsked(store: MarketingStore,
   c: { client: string; order: string; words?: string | undefined;
     at: string }): Promise<{ open: string[]; silent: boolean }> {
-  const t = await kept(store, c.client, intakeId(c.client, c.order));
+  const { t } = await latest(store, c.client,
+    intakeIds(c.client, c.order));
   if (!t) return { open: [], silent: false };
   // ruled not to stand: the maker's words on what it did are its act
   if (marketingTalkDue(t)) {
@@ -96,13 +124,15 @@ export async function marketingIntakeJudged(store: MarketingStore,
     words?: string | undefined; at: string },
   ruler?: MarketingIntakeRuler):
   Promise<{ enough: boolean; held: string | null }> {
-  const id = intakeId(c.client, c.order);
+  const ids = intakeIds(c.client, c.order);
   // the refusal is the reviewer's turn: its gaps, else its words
   const refusal = c.gaps.join("; ").trim() || c.words?.trim();
   if (!c.enough && !refusal) {
     throw new Error("the reviewer gave no words on what is missing");
   }
-  let t = marketingTalkVerdict(await kept(store, c.client, id), { id,
+  const { id, t: was } = c.enough ? await latest(store, c.client, ids)
+    : await refusedOn(store, c.client, ids);
+  let t = marketingTalkVerdict(was, { id,
     client: c.client, channel: "intake-review", opener: INTAKE_ASKS,
     answerer: INTAKE_ANSWERS, at: c.at, words: c.words,
     open: c.enough ? null : refusal! });
@@ -132,16 +162,19 @@ export async function marketingIntakeJudged(store: MarketingStore,
 
 const JUDGE = "quality-reviewer";
 
-export const marketingAttemptTalkId = (client: string, piece: string,
-  asset: string) =>
-  marketingKeyedId("talk", client, "attempt", piece, asset);
+const attemptIds = (client: string, piece: string, asset: string) =>
+  (n: number) => marketingKeyedId("talk", client, "attempt", piece, asset,
+    ...nth(n));
 
 /** True on the maker's own task for this talk, where it may make. */
-export const marketingAttemptTalkTask = (env: MarketingToolEnv,
-  i: Pick<MarketingMediaMakeInput, "piece" | "asset">) =>
-  env.run.task.artifact === ("consult" as never) && i.asset !== undefined
-  && env.run.task.key === marketingAttemptTalkId(env.run.client, i.piece,
-    i.asset);
+export async function marketingAttemptTalkTask(env: MarketingToolEnv,
+  i: Pick<MarketingMediaMakeInput, "piece" | "asset">) {
+  if (env.run.task.artifact !== ("consult" as never)
+    || i.asset === undefined) return false;
+  const { id } = await latest(env.ports.store, env.run.client,
+    attemptIds(env.run.client, i.piece, i.asset));
+  return env.run.task.key === id;
+}
 
 /** Store the talk, then the tasks of its next move. */
 async function follow(env: MarketingToolEnv, t: MarketingTalk,
@@ -164,9 +197,10 @@ async function follow(env: MarketingToolEnv, t: MarketingTalk,
   return r;
 }
 
-const stored = (env: MarketingToolEnv, a: MakeAttempt) =>
-  kept(env.ports.store, env.run.client,
-    marketingAttemptTalkId(env.run.client, a.piece, a.asset));
+const stored = async (env: MarketingToolEnv,
+  a: Pick<MakeAttempt, "piece" | "asset">) =>
+  (await latest(env.ports.store, env.run.client,
+    attemptIds(env.run.client, a.piece, a.asset))).t;
 
 /** Why this call must carry `words`: a talk on the asset waits for the
  * caller's own answer (the maker) or confirmation (the reviewer). */
@@ -174,8 +208,7 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
   i: Pick<MarketingMediaMakeInput, "piece" | "asset" | "words">):
   Promise<string | null> {
   if (i.words?.trim() || i.asset === undefined) return null;
-  const t = await kept(env.ports.store, env.run.client,
-    marketingAttemptTalkId(env.run.client, i.piece, i.asset));
+  const t = await stored(env, { piece: i.piece, asset: i.asset });
   if (!t || t.ruler !== undefined) return null;
   const owed = t.state === "open" ? t.to
     : t.state === "answered" ? t.asker : null;
@@ -205,8 +238,10 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   a: MakeAttempt, refused: { cause: string; said: string } | null,
   words?: string):
   Promise<void> {
-  const id = marketingAttemptTalkId(env.run.client, a.piece, a.asset);
-  const was = await stored(env, a);
+  const ids = attemptIds(env.run.client, a.piece, a.asset);
+  const { id, t: was } = refused === null
+    ? await latest(env.ports.store, env.run.client, ids)
+    : await refusedOn(env.ports.store, env.run.client, ids);
   const now = await env.ports.clock.now();
   if (!now.ok) return;
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
