@@ -239,7 +239,7 @@ async function oneRound(c, i, d, k) {
   }
   if (passed) return { kind: 'pass' };
   keepBest(k, m.png, j.verdict);
-  // a ruled concept buys no further picture
+  // ruled: the next picture, if any, is made to the ruling
   if (ruling) {
     return { kind: 'ruled', had: m.had, plain: [...plainOf(j.verdict),
       `ruled: ${ruling}`], fix: [`Ruling to follow: ${ruling}`,
@@ -280,14 +280,14 @@ async function rounds(c, i, d, k) {
     if (r.kind === 'gate') break;
     k.fix = r.fix;
     if (r.kind === 'ruled') {
-      // a ruled concept buys no further picture but a release's one
+      // the ruling starts one new picture where a paid try is left, and
       // pictures on file the talk has not judged are still looked at
-      if (!owed(k.paid, k.talks())
+      if (!mayBuy(k.paid, k.drawn, k.talks())
         && !mine(k).filter((p) => p.file)[k.round]) {
         k.ruled = true;
         break;
       }
-      k.forced = true;
+      k.forced = owed(k.paid, k.talks());
       k.refused = mine(k).filter((p) => p.file)[k.round - 1];
     }
   }
@@ -344,7 +344,9 @@ async function worked(c, i, d, dir) {
     refused: () => {
       const last = k.drawn && mine(k).filter((p) => p.file).at(-1);
       return last && refusedWork(k.paid, last);
-    }, note: () => refusedToo(k.paid), orderFile: i.orderFile,
+    }, note: () => refusedToo(k.paid),
+    room: () =>
+      !!k.drawn && mayBuy(k.paid, k.drawn, k.talks()), orderFile: i.orderFile,
     root: i.jobsRoot, ask: async (q) => {
       const r = await said(q);
       spend(i, k, r.costUsd ?? 0);

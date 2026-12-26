@@ -12,7 +12,7 @@ import { agentSeat, doorSeats, filedAs, laterAnswer, metByWork, settleSoFar,
   spokeOf,
   talksAt, talksUnder, versionTag, wasRuled } from './talk-seats.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { keepJson, readKept, settle } from './talks.mjs';
+import { keepJson, LATER, readKept, settle } from './talks.mjs';
 import { standRow } from './floor-hold.mjs';
 import { holds } from './talk-say.mjs';
 import { askOrSilent } from './talk-ask.mjs';
@@ -47,7 +47,7 @@ function floorRow({ dir, job, concept, orderFile, root }, talk) {
 
 /** `dir`: the concept's folder; `ask`: the seats' metered door. */
 export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
-  refused: work, note: added }) {
+  refused: work, note: added, room = () => false }) {
   const store = talksAt(path.join(dir, 'talks.json'));
   const root = `${job}/preview-${concept}`;
   const door = (q) => ask({ ...q, step: 'review' });
@@ -64,9 +64,11 @@ export function previewTalk({ dir, job, concept, ask, orderFile, root: at,
     return (await door({ channel: 'picture-judge', agent: JUDGE, model,
       system, task })).text;
   };
-  // no picture follows a ruling: the writer says what is made in its
-  // place, and the director's own yes on those words meets the ruling
+  // while a paid try is left the new picture is what follows the ruling;
+  // with none, the writer says what is made in its place, and the
+  // director's own yes on those words meets the ruling
   const act = Object.assign(async (order, t) => {
+    if (room()) return LATER;
     const said = await lastWords(`The ruling, which you follow: ${order}`,
       work?.());
     const words = said.text.trim();

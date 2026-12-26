@@ -77,6 +77,8 @@ async function attempt(card, k, d, paid, fix, forced) {
   const w = out ? await again(k, out) : await fresh(card, k, d, paid, fix,
     forced);
   if (!w) return null;
+  // the run cleared the card's folder: the record the door asks for
+  if (out) fileKept(k, out);
   k.sent = w.refs;
   k.sending = true;
   const img = await bought(paid, { drawn: k.drawn, prompt: w.prompt, forced,
@@ -94,6 +96,9 @@ async function attempt(card, k, d, paid, fix, forced) {
 /** The references of a take still out, as it was sent. */
 const again = async (k, take) => ({ prompt: take.prompt, keep: {},
   refs: await cropsOf(k, take.crops) });
+
+const fileKept = (k, take) => fs.writeFileSync(recordPath(k.dir),
+  `${JSON.stringify(take.record, null, 2)}\n`);
 
 const cropsOf = async (k, crops) => [k.refs[0], ...await Promise.all(k.ids
   .map(async (id, n) => ({ label: `screen ${id}`, bytes: await cropOf(
@@ -119,7 +124,7 @@ async function fresh(card, k, d, paid, fix, forced) {
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
     `=== picture ${paid.pictures.length + 1} ===\n${w.prompt}\n`);
   return { prompt: w.prompt, refs: w.refs, keep: { crops: w.crops,
-    planId: w.record.writerCallId ?? card.planId } };
+    record: w.record, planId: w.record.writerCallId ?? card.planId } };
 }
 
 const stop = (why) => Object.assign(new Error(why.join('; ')),
