@@ -61,8 +61,7 @@ export function parseDifference(answer) {
   if (!Number.isFinite(v) || v < 0 || v > 10) {
     throw new Error('the rating is missing or not 0 to 10');
   }
-  return { difference: v, reason: String(JSON.parse(m[0]).reason ?? '')
-    .slice(0, 200) };
+  return { difference: v, reason: String(JSON.parse(m[0]).reason ?? '') };
 }
 
 const pairs = (items) => items.flatMap((a, i) => items.slice(i + 1)

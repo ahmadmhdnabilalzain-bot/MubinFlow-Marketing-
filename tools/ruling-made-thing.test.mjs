@@ -85,7 +85,8 @@ test('a maker whose thing was made again is not told none was bought',
   });
 
 /** The sheet stays as it was until the ruling: one paid make is left. */
-function oneLeft(confirmAfter) {
+function oneLeft(confirmAfter, { after = 'draft, straight handle',
+  same = false } = {}) {
   const seen = { makes: 0, mends: [] };
   let ruledYet = false;
   const made = generate(job({ kind: 'picture', madeBy: 'gateway',
@@ -96,7 +97,7 @@ function oneLeft(confirmAfter) {
       adjust: (c) => {
         seen.mends.push(c.task);
         return JSON.stringify({ outcomes: [{ index: 0, status: 'applied' }],
-          text: ruledYet ? 'draft, straight handle' : 'draft v1' });
+          text: ruledYet ? after : 'draft v1' });
       },
       ack: (c) => (/--- the ruling ---/.test(c.task) ? had('I have it.')
         : 'I have it.'),
@@ -107,7 +108,7 @@ function oneLeft(confirmAfter) {
     part: { save: (p) => { seen.filed = p.record; }, done: () => {} },
     render: async () => {
       seen.makes += 1;
-      return { content: `made ${seen.makes}`, model: 'm',
+      return { content: same ? 'made 1' : `made ${seen.makes}`, model: 'm',
         files: [{ name: 'x.png', bytes: Buffer.from('x') }] };
     } });
   return { seen, made };
@@ -183,6 +184,7 @@ test('the judge dies on the remade thing: a rerun asks again, held',
 
 test('an unreadable confirmation is asked again of the judge itself',
   async () => {
+    let drawn = 0;
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-twice-'));
     let ruledYet = false;
     const reads = [];
@@ -205,14 +207,15 @@ test('an unreadable confirmation is asked again of the judge itself',
           ruledYet = true;
           return ruled('Draw the handle straight.', false);
         } }),
-      render: async () => ({ content: 'made', model: 'm',
+      render: async () => ({ content: `made ${drawn += 1}`, model: 'm',
         files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
-    assert.equal(out.content, 'made');
+    assert.equal(out.content, `made ${drawn}`);
     assert.equal(reads.length, 2);
   });
 
 test('the manager who rules on a made thing is sent the sheet and it',
   async () => {
+    let drawn = 0;
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-sent-'));
     const sent = [];
     let ruledYet = false;
@@ -232,9 +235,25 @@ test('the manager who rules on a made thing is sent the sheet and it',
           sent.push(ruledTask(c.task));
           return ruled('Draw the handle straight.', false);
         } }),
-      render: async () => ({ content: 'made', model: 'm',
+      render: async () => ({ content: `made ${drawn += 1}`, model: 'm',
         files: [{ name: 'x.png', bytes: Buffer.from('x') }] }) });
     assert.match(sent[0], /the work as it stands ---/);
     assert.match(sent[0].split('the work as it stands')[1], /draft v1/);
     assert.match(sent[0], /attached: x\.png/);
+  });
+
+test('ruled no: a sheet that differs only in spacing buys nothing',
+  async () => {
+    const { seen, made } = oneLeft('{"settled":true,"words":"Straight."}',
+      { after: ' draft   v1 ' });
+    await assert.rejects(made, /held for the Account Manager|not acted on/);
+    assert.equal(seen.makes, 1);
+  });
+
+test('ruled no: the same thing made again is not put to the judge',
+  async () => {
+    const { seen, made } = oneLeft('{"settled":true,"words":"Straight."}',
+      { same: true });
+    await assert.rejects(made, /held for the Account Manager|not acted on/);
+    assert.equal(seen.makes, 2);
   });

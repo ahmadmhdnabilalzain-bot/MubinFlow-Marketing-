@@ -1,12 +1,36 @@
-// A maker whose work is its own words, ruled against. It answers in the
-// shared form: `confirmed` false is a refusal. New words are ones the talk
-// never held from it, and the one who asked then takes them or does not.
+// A ruling against a maker who answers in words, in the shared form:
+// `confirmed` false is a refusal. The work is the file or record the talk
+// is about, changed; for a pure question, words the talk never held. Only
+// the one who asked passes either (LEDGER 5dp).
 import { askerCheck, TalkHeld } from './talk-seat.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { HAVE_ASK, haveOf, talkProblems, unsettled } from './talks.mjs';
+import { changed, markOf } from './really-changed.mjs';
+import { HAVE_ASK, haveOf, LATER, talkProblems, unsettled }
+  from './talks.mjs';
 
 const RULED = 'Do what the manager ruled and give the new work as your '
   + 'words; answer confirmed false if you will not.';
+
+// a pure question has no record to compare: the asker judges by meaning,
+// point by point (the lead's ruling), and code reads no words
+const POINTS = 'Above are the ruling, the old answer and the new one. '
+  + 'First state, for each point the ruling named, what the new answer SAYS '
+  + 'about it, then yes or no. A point it says nothing on is a no. Answer '
+  + 'one JSON object: {"points":[{"point":"…","says":"…, or empty"}],'
+  + '"settled":true|false,"words":"…"}.';
+
+/** The asker's `reply`; a no where a point has nothing said on it, and
+ * unread where it went through no points. */
+function pointed(reply) {
+  let got;
+  try { got = JSON.parse(/\{[\s\S]*\}/.exec(reply)?.[0] ?? 'null'); }
+  catch { got = null; }
+  if (!Array.isArray(got?.points) || !got.points.length) return '';
+  const open = got.points.filter((p) => !String(p?.says ?? '').trim());
+  // the point goes back in the asker's own words
+  return open.length ? JSON.stringify({ settled: false,
+    words: open[0]?.point }) : reply;
+}
 
 /** The maker's words as they stand on `talk`, or undefined. */
 export const lastSaid = (talk) => talk?.turns
@@ -15,25 +39,66 @@ export const lastSaid = (talk) => talk?.turns
 const saidBefore = (t, first, words) => [first, ...t.turns
   .filter((x) => x.kind === 'answer' && x.by === t.to).map((x) => x.text)]
   // handed-over notes hold each earlier answer on a line of its own
-  .some((x) => x === words || x?.includes(`\n${words}`));
+  .some((x) => x && (!changed(x, words) || x.includes(`\n${words.trim()}`)));
 
 /** The `act` of talk `id` in `talks`. `first` is what the maker had given
- * before the talk held words of its own; `ask(task, t)` asks the maker
- * and `check(task, t)` the one who asked, counted by `save`. No `check`
- * where the caller's talk asks that itself (`received`). */
-export function newWords(talks, id, first, ask, check, save) {
-  let made = null;
-  return onNewWork(() => made, async (order, t) => {
+* before the talk held words of its own; `ask(task, t)` asks the maker
+* and `check(task, t)` the one who asked, counted by `save`. `work()`: the
+* file or record the talk is about. Without one the talk is a pure
+* question, and new words are the work. */
+export function newWords({ first, ask, check, save, work }) {
+  const answer = async (order, t) => {
     const h = haveOf(await ask(`${RULED}\nThe ruling: ${order}\n${HAVE_ASK}`,
       t));
     if (!h.confirmed) {
       throw new Error(`${t.to} does not confirm: ${h.words}`);
     }
-    if (!h.words || saidBefore(t, first, h.words)) return undefined;
-    if (check && !await askerCheck(t, (task) => check(task, t),
-      { work: h.words }, save)) return undefined;
-    made = h.words;
+    return h.words || undefined;
+  };
+  if (work) return realWork(work, answer, check, save);
+  let made = null;
+  return onNewWork(() => made, async (order, t) => {
+    const words = await answer(order, t);
+    if (!words || saidBefore(t, first, words)) return undefined;
+    const answers = { ruling: order, old: lastSaid(t) ?? first, new: words };
+    if (!await askerCheck(t, async (task) => pointed(await check(
+      `${task}\n${POINTS}`, t)), answers, save)) return undefined;
+    made = words;
     return made;
+  }, { free: true });
+}
+
+// what was ruled on, filed on the talk before the maker's turn, so that
+// a later run compares with it and not with what it finds
+const MARK = /^The work ruled on: ([0-9a-f]{16})\.$/;
+const markedOn = (t) => t.turns
+  .slice(t.turns.findLastIndex((x) => x.kind === 'ruling') + 1)
+  .map((x) => MARK.exec(x.text ?? '')?.[1]).find(Boolean);
+const short = async (work) => markOf(await work()).slice(0, 16);
+
+async function ruledMark(t, work) {
+  const had = markedOn(t);
+  if (had) return had;
+  const mark = await short(work);
+  t.turns.push({ by: t.to, kind: 'event', at: new Date().toISOString(),
+    text: `The work ruled on: ${mark}.` });
+  return mark;
+}
+
+/** An act met only by a real change the one who asked then takes.
+ * `work()`: the file or record the talk is about; `make(order, t)`: the
+ * maker's turn, giving its words or LATER; `check(task, t)`: the asker. */
+export function realWork(work, make, check, save, by) {
+  let passed = 0;
+  return onNewWork(() => passed, async (order, t) => {
+    const ruled = await ruledMark(t, work);
+    const words = await make(order, t);
+    if (words === LATER) return LATER;
+    if (await short(work) === ruled) return undefined;
+    const yes = await askerCheck(t, (task) => check(task, t),
+      { work: await work() }, save, by);
+    if (yes) passed += 1;
+    return yes ? words : undefined;
   }, { free: true });
 }
 

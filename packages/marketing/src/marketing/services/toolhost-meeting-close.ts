@@ -9,8 +9,13 @@ import {
   marketingGulfDate, marketingRefuse,
 } from "../ports";
 import { roundIn } from "./meeting-state";
-import { marketingMeetingClosedOutput, marketingMeetingPropose }
-  from "./talks-c";
+import {
+  marketingMeetingClosedOutput, marketingMeetingPropose,
+  marketingMeetingRepropose,
+} from "./talks-c";
+import {
+  marketingDecisionTalks, marketingRedoOwed,
+} from "./talks-meeting-redo";
 import { refusal } from "./toolhost-refusal";
 import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -48,7 +53,11 @@ export async function marketingToolMeetingClose(env: MarketingToolEnv,
     if (m.chair !== run.agent) {
       return marketingRefuse("not-your-task", "only the chair closes it");
     }
-    if (m.state === "closed" || m.proposed !== undefined) {
+    const talks = m.proposed === undefined ? null
+      : await marketingDecisionTalks(tx, run.client, m.id);
+    const redo = !!talks?.ok
+      && marketingRedoOwed(talks.records.map((x) => x.record));
+    if (m.state === "closed" || (m.proposed !== undefined && !redo)) {
       return marketingRefuse("already-decided", "the meeting is closed "
         + "or waits for its attendees to confirm");
     }
@@ -57,7 +66,8 @@ export async function marketingToolMeetingClose(env: MarketingToolEnv,
     }
     const bad = badClose(m, i, marketingGulfDate(now.instant));
     if (bad !== null) return marketingRefuse("bad-input", bad);
-    return await marketingMeetingPropose(tx, m, got.version,
+    const put = redo ? marketingMeetingRepropose : marketingMeetingPropose;
+    return await put(tx, m, got.version,
       { at: now.instant, decisions: i.decisions, actions: i.actions })
       ?? marketingClosedOk();
   });

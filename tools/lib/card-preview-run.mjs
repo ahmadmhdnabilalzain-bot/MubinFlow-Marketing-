@@ -275,9 +275,12 @@ async function decided(card, k, d) {
 /** The best picture's row. A held card whose release is still open buys
  * that one take first. */
 async function shownRow(card, k, d, paid, mine) {
-  // a ruling that stands lifts judgement, never what code holds
-  const against = (p) => (paid.verdict?.stands ? heldOf(p) : p.faults
-    .concat(paid.verdict ? [`ruled: ${paid.verdict.words}`] : []));
+  // a ruling that stands lifts judgement, never what code holds, and only
+  // once both sides have confirmed it
+  const open = openTalk(card, k);
+  const against = (p) => (paid.verdict?.stands && !open.length ? heldOf(p)
+    : [...open, ...p.faults,
+      ...(paid.verdict ? [`ruled: ${paid.verdict.words}`] : [])]);
   let shown = best(mine());
   if (against(shown).length && owed(paid, [k.talks])) {
     const take = await attempt(card, k, d, paid, against(shown), true);
@@ -286,7 +289,8 @@ async function shownRow(card, k, d, paid, mine) {
   const png = path.join(k.dir, 'preview.png');
   fs.copyFileSync(path.join(k.out, shown.file), png);
   recordMade(png, shown);
-  const why = shown.released && !shown.faults.length ? [] : against(shown);
+  const why = shown.released && !shown.faults.length && !open.length
+    ? [] : against(shown);
   const note = why.length && releasedNote(paid);
   if (note) why.push(note);
   if (!why.length) {

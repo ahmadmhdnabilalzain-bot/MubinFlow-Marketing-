@@ -208,3 +208,29 @@ test('4zj: a remade take with the very same bytes still counts as the '
   assert.equal(log.filter((l) => l.name === 'shot'
     && l.arg?.shot === 's2').length, 2);
 });
+
+test('a replaced shot whose talk is not confirmed holds the film', async () => {
+  const dir = tmp();
+  const unhad = peopleTalks({ job: 'J1', dir, ask: async (q) => ({
+    text: q.task.includes('"stands"') ? ruled(ORDER, true)
+      : '{"confirmed":false,"words":"I do not have it."}' }) });
+  const film = async () => {
+    const log = [], judged = [];
+    const got = await makeGenFilm({ w: { film: PLAIN },
+      plate: Buffer.from('p'), id: 'p1', dir, d: { ...doors(log, judged, []),
+        talk: unhad, direct: async () => ({}), looksReal: async (f) => (s2(f)
+          ? { believed: false, change: 'tell', words: 'It looks made.' }
+          : { believed: true, words: 'Real.' }) } })
+      .catch((e) => ({ error: e.message }));
+    return { got, bought: log.filter((l) => l.name === 'shot') };
+  };
+  await film();
+  for (const n of [2, 3]) {
+    const r = await film();
+    assert.match(r.got.error ?? '', /not confirmed/, `run ${n}`);
+  }
+  assert.deepEqual((await film()).bought, []);
+  const rows = JSON.parse(fs.readFileSync(path.join(dir, 'people',
+    'held.json'), 'utf8'));
+  assert.equal(rows.length, 1);
+});

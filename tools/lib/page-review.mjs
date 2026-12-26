@@ -18,7 +18,7 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
-import { pageTalk, pageTalkProblems, waitingReview }
+import { pageTalk, pageTalkProblems, pageUnended, waitingReview }
   from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -148,7 +148,13 @@ export async function pageReviewStep(ctx) {
     seen = made.seen;
   }
   const ask = metered(ctx);
-  const ruling = await pageTalk(ctx, seen, (role, q) => ask(q, role));
+  const seat = (role, q) => ask(q, role);
+  const ruling = await pageTalk(ctx, seen, seat);
+  const held = await pageUnended(ctx, seat);
+  if (held) {
+    return { ok: false, code: 'not-connected',
+      message: `page review: held: ${held}` };
+  }
   if (seen.outcome === 'pass') return { ok: true };
   return { ok: false, returns: [...(ruling ? [`ruling: ${ruling}`] : []),
     ...list(seen.returns)] };

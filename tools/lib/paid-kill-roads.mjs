@@ -1,0 +1,135 @@
+// The three paid roads a run can die on, each as the order drives it: the
+// real ports, record files and loop; the seats and fal are stand-ins.
+import fs from 'node:fs';
+import path from 'node:path';
+import './gate-testkit.mjs';
+import { real } from './paid-kill-fs.mjs';
+import { config, emptyReview, withFixed }
+  from './gen-loop-testkit.mjs';
+import { makeModel3d } from './asset-3d/photo-model.mjs';
+import { openGate } from './pre-make.mjs';
+import { approvedScript } from './prompt-record-testkit.mjs';
+import { standInPng } from './social-pictures.mjs';
+import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
+import { genFilmPorts } from './social-genfilm-ports.mjs';
+import { paidOnce } from './social-genfilm-paid.mjs';
+import { pictureOrStandIn } from './social-pictures.mjs';
+import { pictureSteps } from './social-order-picture.mjs';
+import { standInReading } from './prompt-write.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { jobDir, withUsage, writeCap } from './usage.mjs';
+
+const JOB = 'INT-kill';
+const LINE = 'Fresh from the oven at seven, come by.';
+
+// the line a real seat's call leaves, which a render names (4tz)
+function note(step) {
+  real.appendFileSync(path.join(process.env.MF_JOBS_ROOT, 'internal', JOB,
+    'usage.jsonl'), `${JSON.stringify({ outcome: 'ok', delivered: true,
+    step: `social-picture-${step}`, pool: { segments: [{ id: 'x' }] },
+    callId: `call-${step}` })}\n`);
+}
+
+// a real seat words a draft anew on each run; its review asks nothing
+const read = async (c) => {
+  const got = JSON.parse((await emptyReview(c)).text);
+  const { followed } = JSON.parse(standInReading(
+    { draft: '', maker: 'nano_banana_3' }).text);
+  return JSON.stringify({ ...got, followed });
+};
+const seat = async (c) => (note(c.step), {
+  text: c.step === 'review' ? await read(c)
+    // the voice writer may add delivery tags only
+    : withFixed(c.task, String(c.task).includes('this spoken line') ? LINE
+      : `a loaf on a counter, take ${process.pid}`),
+  model: c.model, callId: `call-${c.step}`, costUsd: 0 });
+
+const shot = (via) => async ({ jobs, work, http }) => {
+  const dir = path.join(work, 'film');
+  fs.mkdirSync(dir, { recursive: true });
+  const ports = await genFilmPorts({ job: JOB, jobsRoot: jobs, dir,
+    brief: {}, via, http, config: config(false), ask: seat });
+  const got = await paidOnce(ports, dir, 'film').shot({
+    shot: 's1', fn: 'text-to-video', prompt: 'Flour on a marble counter',
+    seconds: 3, model: 'happy_wan' });
+  writeAtomic(path.join(dir, 'piece.mp4'), got.bytes);
+};
+
+const picture = async ({ jobs }) => {
+  const dir = jobDir(jobs, JOB);
+  const piece = path.join(dir, 'p1.png');
+  const steps = pictureSteps({ dir: () => dir, standIns: false,
+    make: (_c, _o, w) => pictureOrStandIn({ prompt: w.picture, job: JOB,
+      dir, ratio: '4:5', ask: seat, config: config(false),
+      read: async () => ({ people: false, under21: false, why: '' }),
+      look: async () => ({ ok: true }) }),
+    finish: async (_c, _o, _id, _w, r) => {
+      writeAtomic(piece, r.bytes);
+      return { files: ['p1.png'] };
+    } });
+  await steps.pictured({}, {}, 'p1', { kind: 'post',
+    picture: 'a loaf on a marble counter' });
+};
+
+/** One paid door of the film, asked as the film asks it, then filed. */
+const door = (name, args, piece = (got) => got.bytes) => async (
+  { jobs, work, http }) => {
+  const dir = path.join(work, 'film');
+  fs.mkdirSync(dir, { recursive: true });
+  process.env.ELEVENLABS_API_KEY = 'stand-in';
+  const ports = await genFilmPorts({ job: JOB, jobsRoot: jobs, dir,
+    brief: {}, via: 'loop', http, config: config(false), ask: seat,
+    musicPlanInPlace: true, account: async () => ({ tier: 'creator' }) });
+  const got = await paidOnce(ports, dir, 'film')[name](
+    typeof args === 'function' ? args(work) : args);
+  writeAtomic(path.join(dir, 'piece.mp4'), piece(got));
+};
+
+const model3d = async ({ jobs, http }) => {
+  const dir = jobDir(jobs, JOB);
+  const made = await withUsage({ job: JOB, step: 'model', root: jobs,
+    role: 'generation-specialist' }, () =>
+  makeModel3d('a baby cot', `${JOB}:cot`, {
+    service: 'website', config: config(false), premake: openGate(),
+    ask: seat, shelf: { dir, take: true }, folder: { dir, job: JOB },
+    views: async () => [{ name: 'front.png', bytes: standInPng() }],
+    get: async (url) => Buffer.from((await http({ url, method: 'GET' }))
+      .body) }));
+  writeAtomic(path.join(dir, 'cot.glb'), made.content);
+};
+
+export const ROADS = { 'film-direct': shot('direct'),
+  'film-loop': shot('loop'), picture, model3d,
+  restyle: door('restyle', { mode: 'restyle', prompt: 'At dusk',
+    source: Buffer.from('\0\0\0\x18ftypisom-a-clip'), seconds: 5,
+    ratio: '9:16' }),
+  speech: door('speech', { text: LINE, voice: 'made-up-voice',
+    language: 'en' }),
+  music: door('music', { prompt: 'Calm oud', seconds: 8 }),
+  words: door('voiceCheck', (work) => ({ bytes: fs.readFileSync(
+    path.join(work, 'voice.mp3')), text: LINE, language: 'en', seconds: 3 }),
+  (got) => Buffer.from(got.heard ?? '')) };
+
+/** Where each road files its piece. */
+export const PIECE = { 'film-direct': 'film/piece.mp4',
+  'film-loop': 'film/piece.mp4',
+  model3d: `jobs/internal/${JOB}/cot.glb`, restyle: 'film/piece.mp4',
+  speech: 'film/piece.mp4', music: 'film/piece.mp4',
+  words: 'film/piece.mp4',
+  picture: `jobs/internal/${JOB}/p1.png` };
+
+/** What a run finds before it starts: the order's own answered writer
+ * call, which a film render names. */
+export function seed(work) {
+  const dir = jobDir(path.join(work, 'jobs'), JOB);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'usage.jsonl'), `${JSON.stringify({
+    outcome: 'ok', delivered: true, step: 'social-film-draft',
+    pool: { segments: [{ id: 'x' }] }, callId: 'call-seed' })}\n`);
+  writeCap(dir, 3);
+  const film = path.join(work, 'film');
+  fs.mkdirSync(film, { recursive: true });
+  approvedScript(film, LINE);
+  ffmpeg(['-f', 'lavfi', '-i', 'sine=duration=3',
+    path.join(work, 'voice.mp3')]);
+}

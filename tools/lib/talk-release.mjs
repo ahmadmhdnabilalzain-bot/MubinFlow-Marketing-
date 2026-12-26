@@ -8,6 +8,8 @@ import path from 'node:path';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
 import { grant } from './paid-pictures.mjs';
+import { releasePaid } from './paid-call.mjs';
+import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
@@ -63,7 +65,10 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
     return done;
   }
   const value = released(kept, how, done);
-  if (done.length > before) keepJson(file, value);
+  if (done.length > before) {
+    keepJson(file, value);
+    refreshTalks(file);
+  }
   return done;
 }
 
@@ -95,6 +100,8 @@ const waiting = (t) => {
 /** The release of one matter of the order; `seats` are the floor's. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
+  // a paid send with no answer: the release lets one more go
+  if (matter?.startsWith('paid:')) releasePaid(matter);
   const rows = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = rows.filter((r) => r.verdict).map((r) => r.verdict);
   // a person's release of spent makes gives one more (paid-pictures.mjs)

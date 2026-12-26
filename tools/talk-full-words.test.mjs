@@ -32,6 +32,7 @@ const run = (over = {}) => {
     answerer: 'creative-director', about: 'Is it usable?', answer: 'Draft.',
     read: async () => ({ settled: false, words: 'The hour is missing.' }),
     again: async () => 'Still no hour.', act: null,
+    material: () => 'the draft',
     rule: async () => ruled('Say the hour.'),
     have: async () => had('I have it.'), ...over };
   return { talks, done: () => settle(talks, spec) };

@@ -17,7 +17,7 @@ export const COVERED = [...SUITES, "@payroll/marketing-studio"];
 export const UNMEASURED = 60;
 /** Too long for one shard: their test files are cut into this many
  * parts (vitest's own `--shard`), so every file still runs once. */
-export const PARTS = { "@payroll/marketing-web": 5,
+export const PARTS = { "@payroll/marketing-web": 14,
   "@payroll/marketing-host-prod": 3,
   "@payroll/marketing-worker-service": 2 };
 /** Minutes one unit (a package, or a part of one) may take. */
@@ -91,12 +91,14 @@ function runAll(names) {
 }
 
 /** `n` shards of units: longest first, each into the lightest so far.
- * A part takes its share of its package's seconds. */
+ * A part takes its own measured seconds, else its share of its
+ * package's. */
 export function shardsOf(names, seconds, n) {
   const out = Array.from({ length: n }, () => ({ total: 0, names: [] }));
   const took = (unit) => {
     const [name] = unit.split(" ");
-    return (seconds[name] ?? UNMEASURED) / (PARTS[name] ?? 1);
+    return seconds[unit]
+      ?? (seconds[name] ?? UNMEASURED) / (PARTS[name] ?? 1);
   };
   for (const x of units(names).sort((a, b) => took(b) - took(a)
     || a.localeCompare(b))) {

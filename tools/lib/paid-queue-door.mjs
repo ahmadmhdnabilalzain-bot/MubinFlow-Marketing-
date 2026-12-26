@@ -1,0 +1,57 @@
+// One paid call to fal's queue for the doors outside media-gen (speech to
+// text, the 3D model), in the one order of every paid call (paid-call.mjs).
+import { paidCall } from './paid-call.mjs';
+import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
+  from './paid-jobs.mjs';
+
+/** Sends; says what a send with no job id came to. */
+async function submit({ send, read, job }) {
+  let res;
+  try {
+    res = await send();
+  } catch (e) {
+    return { state: mayHaveBeenTaken(e) ? 'lost' : 'unsent', why: e.message,
+      no: e };
+  }
+  try {
+    return { job: job(await read(res)) };
+  } catch (e) {
+    const gone = res.ok || res.status >= 500;
+    // our key, or too many at once: nothing was taken
+    const ours = [401, 403, 429].includes(res.status);
+    return { state: gone ? 'lost' : ours ? 'unsent' : 'refused',
+      why: e.message, no: e };
+  }
+}
+
+/** { answer, record, after }. `door`: { jobs, url, body, send() and
+ * read(res) of the submit, job(submitted) -> what is needed to ask again,
+ * wait(job) -> the finished answer; it throws `failed` set where the
+ * provider says so }. With no `jobs` nothing is kept. The caller lets
+ * `record` go once it has filed what it made. */
+export async function queuedOnce(door) {
+  const { jobs, url, body } = door;
+  const key = jobs ? jobKey('door', scope(), url, body) : '';
+  const got = await paidCall({ jobs, key, kind: 'json',
+    send: () => submit(door),
+    look: async (job) => {
+      try {
+        const answer = await door.wait(job);
+        return { state: 'done',
+          files: [Buffer.from(JSON.stringify(answer))] };
+      } catch (e) {
+        return { state: e.failed ? 'failed' : 'unknown', why: e.message,
+          no: e };
+      }
+    } });
+  if (got.state === 'busy') throw new Error(inProgress('fal: this work'));
+  if (got.state === 'done') {
+    return { answer: JSON.parse(got.files[0]), record: got.record,
+      after: got.after };
+  }
+  const why = got.no instanceof Error && got.state !== 'refused' ? got.no
+    : new Error(`fal: ${got.why}`);
+  throw Object.assign(why, { state: got.state });
+}
+
+export { letGo };

@@ -52,6 +52,7 @@ test('chat: a crash in the act, then other words: one talk, acted once',
 const spec = (over = {}) => ({ id: 'k1', channel: 'x',
   opener: 'creative-director', answerer: 'copywriter', about: 'the words',
   answer: 'v1', read: async () => ({ settled: false, words: 'Still not.' }),
+  material: () => 'the draft',
   again: async () => 'v2', rule: async () => ruled('Cut it.', false),
   have: async () => had('I have it.'), ...over });
 const lose = async () => { throw new Error('lost in the act'); };
@@ -70,7 +71,8 @@ test('a new version does not open a talk over a ruling not acted on',
 test('a judged piece acts on the ruling on record before a new talk',
   async () => {
     const talks = [];
-    const up = { rule: spec().rule, have: spec().have, act: null };
+    const up = { material: () => 'the draft',
+      rule: spec().rule, have: spec().have, act: null };
     const judged = (over) => judgeTalk(talks, { base: 'j/1', channel: 'x',
       opener: 'creative-director', answerer: 'copywriter', about: 'the words',
       look: spec().read, remake: async () => ({ event: 'Made again.' }),

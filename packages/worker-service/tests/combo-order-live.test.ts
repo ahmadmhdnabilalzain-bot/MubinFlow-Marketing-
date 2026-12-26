@@ -50,8 +50,7 @@ const LIST = ["logo", "business cards", "email signature", "stamp"];
 // writes them before payment: nothing is translated for them
 const ARABIC = { aboutAr: "كيك منزلي يخبز صباح كل يوم",
   servicesAr: "كيك حسب الطلب، كب كيك",
-  addressAr: "فيلا ١٢، شارع ٤، مردف، دبي",
-  legalName: "مخبز ديمو ذ.م.م", authorityAr: "دائرة الاقتصاد في دبي" };
+  addressAr: "فيلا ١٢، شارع ٤، مردف، دبي" };
 const NAME = "Demo Bakery / مخبز ديمو";
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: "Custom cakes for families in Dubai" },

@@ -6,12 +6,13 @@
 // `talk-reopen.mjs`, which puts the ruling to the maker once more.
 import fs from 'node:fs';
 import path from 'node:path';
+import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { endedWell } from './talk-state.mjs';
+import { goesOn } from './talk-state.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
 
@@ -23,8 +24,7 @@ export function standRow(a, t) {
     return;
   }
   const file = path.join(root, a.job, 'people', 'held.json');
-  const rows = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  const rows = heldList(file, a.job) ?? [];
   if (rows.some((r) => r.matter === t.id)) return;
   const ruling = t.turns.findLast((x) => x.kind === 'ruling')?.text;
   const why = ruling ? `${t.ruler} ruled against it: ${ruling}`
@@ -38,9 +38,8 @@ export function standRow(a, t) {
   // or one a stopped run left short of its confirmations
   const quiet = silentHeld(t) || !held(t)
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
-  fs.writeFileSync(file, `${JSON.stringify([...rows, { ...row,
-    verdict: path.resolve(a.out), ...(quiet && { clock: true }) }],
-  null, 1)}\n`);
+  writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
+    ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
 
@@ -54,7 +53,7 @@ export function holdRuled(a, talk) {
   if (t.stopped === undefined && root && a.job) {
     rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
   }
-  if (endedWell(t)) return undefined;
+  if (goesOn(t)) return undefined;
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
 }

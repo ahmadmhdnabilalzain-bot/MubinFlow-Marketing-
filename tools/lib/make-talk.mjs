@@ -3,17 +3,18 @@
 // mended document. Where the seat above signed instead, the signer who
 // returned it reads it once and says settled or what is still open; after
 // three rounds the manager above both rules, and both confirm having it.
-import { createHash } from 'node:crypto';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { laid, onNewWork, stopped } from './talk-ruling.mjs';
+import { laid, markOf } from './really-changed.mjs';
+import { onNewWork, stopped } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
   upSeats } from './talk-seats.mjs';
+import { goesOn } from './talk-state.mjs';
 import { keepJson, LATER, readKept, settle,
   unsettled } from './talks.mjs';
 import { returnedOf } from './make-text.mjs';
@@ -50,7 +51,6 @@ function mine(talks, c) {
 
 // filed before the maker's run, so a run that dies leaves what it began from
 const MARK = 'The work ruled on: ';
-const markOf = (work) => createHash('sha256').update(laid(work)).digest('hex');
 
 /** True where the work on file was made on the ruling and its asker has
  * not yet answered: it is asked about next, never made again. */
@@ -151,11 +151,13 @@ export async function signed(c) {
   return bad ?? talks.find(rejected);
 }
 
-/** A ruling that says the document is not used. */
-export const rejected = (t) => waiting(t) || stopped(t);
+/** A ruled talk that does not let the document go on. */
+export const rejected = (t) => wasRuled(t) && !goesOn(t);
 
 export const heldByRuling = (artifact, t) => `make-held: ${t.ruler} ruled `
-  + `${artifact} is not used (the talk with ${t.asker})`;
+  + (t.stands === false ? `${artifact} is not used`
+    : `on ${artifact} and both sides have not confirmed it`)
+  + ` (the talk with ${t.asker})`;
 
 /** The sign-off talks, each on the order too as it is kept: an order
  * stopped with one open cannot close (lib/talk-gate.mjs). */

@@ -88,7 +88,10 @@ test('the wish writer hears the ruling and the breach', async () => {
   const wish = { say: 'Never use see.', ban: ['see'] };
   await settleWishes({ caption: 'Come and see it' }, { id: 'o1/w', held: {},
     check: (w) => wishFaults([wish], w),
-    say: async (seat, system, task) => boss(`${system}${task}`)
+    // the director takes the piece once it is mended
+    say: async (seat, system, task) => (asked.length > 3
+      && system.includes('Confirm or not')
+      ? '{"settled":true,"words":"I take it."}' : boss(`${system}${task}`))
       ?? (system.includes('Rule on') ? ruled(WORDS, false)
         : JSON.stringify({ settled: false, words: 'Not yet.' })),
     mend: async (was, why) => {

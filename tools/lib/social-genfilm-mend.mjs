@@ -5,6 +5,7 @@
 // one more take, rewritten by the director's seat (5av) under the manager's
 // ruling. What was said and decided is kept beside the paid answers, so a
 // rerun takes the same road and buys nothing.
+import { goesOn } from './talk-state.mjs';
 import { heldError } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,6 +107,18 @@ async function step({ x, s, now, film, made, keys, memo, d }) {
   return 'replaced';
 }
 
+/** The refused shot's talk is told it is left out; a talk a side has not
+ * confirmed holds the film, with its one row. */
+async function leftOut(d, x, memo, keys) {
+  const key = `film ${x.id}`;
+  const talk = await d.talk?.replaced({ key,
+    by: `shot ${memo.replacedBy(keys.get(x.id))}` });
+  if (!talk || goesOn(talk)) return;
+  const why = `shot ${x.id} is left out, but its talk is not confirmed`;
+  const row = d.talk.told({ key, why });
+  throw row ? heldError(row) : held(why);
+}
+
 /** The shots made and every one believed, mended where they were not.
  * `make(plan, film)` makes them; kept answers are not bought again. */
 export async function lookedShots({ plan, film, dir, d, make }) {
@@ -128,16 +141,15 @@ export async function lookedShots({ plan, film, dir, d, make }) {
       return memo.refusedTakes(keys.get(x.id)).length >= TAKES;
     });
     if (!why) return made;
+    // a talk still open on a shot holds the film, with nothing to mend
+    if (typeof why === 'string') throw held(why);
     const no = why.no;
     for (const x of no) {
       const now = cur.plan.shots.find((s) => s.id === x.id);
       const next = await step({ x, s: plan.shots.find((s) => s.id === x.id),
         now: { model: now.model, scene: cur.film.shots[
           Number(x.id.slice(1)) - 1].scene }, film, made, keys, memo, d });
-      if (next === 'replaced') {
-        await d.talk?.replaced({ key: `film ${x.id}`,
-          by: `shot ${memo.replacedBy(keys.get(x.id))}` });
-      }
+      if (next === 'replaced') await leftOut(d, x, memo, keys);
       if (next === 'remake') throw held(why.text);
       again = true;
     }

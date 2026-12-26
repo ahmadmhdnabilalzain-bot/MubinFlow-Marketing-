@@ -1,7 +1,7 @@
 // The render of a people or place picture on fal: the model from the one
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
-import { keptThenLetGo, paidJobsDir }
+import { paidJobsDir }
   from './paid-jobs.mjs';
 import { pictureFor } from './people-size.mjs';
 import { ACTIONS, admit, makeReader } from './people-read.mjs';
@@ -78,6 +78,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
-  keptThenLetGo(dir, got);
-  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
+  // the job is let go by whoever files the piece (gen-loop-make.mjs)
+  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
+    paidRecords: got.record ? [got.record] : [] };
 }

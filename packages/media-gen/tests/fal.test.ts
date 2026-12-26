@@ -10,7 +10,9 @@ import {
   genModelIds,
   planFalOp, runFalOp, validateFal,
 } from "../src";
-import { CLIENT, falQueue, request, rig, sheet } from "./kit";
+import {
+  CLIENT, falQueue, request, rig, sheet, PNG,
+} from "./kit";
 
 const IMG = "https://example.com/a.png";
 const VID = "https://example.com/a.mp4";
@@ -183,7 +185,7 @@ describe("running an operation", () => {
   beforeAll(() => injectGate(openGate()));
 
   it("sends one submit to the endpoint and returns every file", async () => {
-    const s = falQueue("image", (i) => new Uint8Array([137, 80, i]), 3);
+    const s = falQueue("image", (i) => Uint8Array.from([...PNG, i]), 3);
     const r = await rig({ http: s.http });
     const op: any = planFalOp("nano_banana_3", "layers", MIN.layers!, CK);
     const out: any = await runFalOp({ client: CLIENT, planId: "plan-call-1",

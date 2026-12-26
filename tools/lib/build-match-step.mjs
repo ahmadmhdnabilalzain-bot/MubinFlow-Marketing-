@@ -12,6 +12,7 @@ import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
+import { reopened, rowFiled } from './build-release.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   withRuling } from './build-talk.mjs';
@@ -133,8 +134,12 @@ const differsStill = (what) => 'the built pages still differ from the '
 const heard = (ctx) => buildTalks(ctx, 'build-match',
   matched(list(readOrder(ctx.file).buildMatch).at(-1)));
 
-const repairsLeft = (file) => tried(readOrder(file), 'repair').length
-  < REPAIRS;
+/** A release gives the repairs anew: only those since the last count. */
+const repairsLeft = (file) => {
+  const all = list(readOrder(file).buildMatchTries);
+  const since = all.slice(all.findLastIndex((t) => t.kind === 'release') + 1);
+  return since.filter((t) => t.kind === 'repair').length < REPAIRS;
+};
 /** The open talk is ruled; a repair still to be paid for is said so. */
 const ruled = (ctx, why) => (repairsLeft(ctx.file)
   ? buildRuled(ctx, 'build-match', `The builder has not repaired it: ${why}. `
@@ -211,13 +216,16 @@ const made = (again) => ({ rebuilt: true,
   ...(again.doc ? { doc: again.doc } : {}) });
 
 /** An order told it is held: the confirmation a release opened is still
- * asked, and a ruling that the build stands then lets it on. */
+ * asked, and a ruling that the build stands then lets it on. null: the
+ * release sends the build back to the builder. */
 async function heldStill(ctx, told) {
+  const again = reopened(ctx, told, uae(Date.now()));
   try { await buildAsked(ctx, 'build-match'); } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
     return still(e.message);
   }
   if (passed(ctx.file)) return { ok: true };
+  if (again) return null;
   // a confirmed ruling that the build does not stand keeps its row
   await buildRuled(ctx, 'build-match', told.note);
   return passed(ctx.file) ? { ok: true } : still(told.note);
@@ -227,6 +235,14 @@ async function heldStill(ctx, told) {
  * model }, maker }. Returns { ok, message?, doc?, rebuilt?, told?,
  * waits? }: `waits` names the build nothing is asked about yet. */
 export async function buildMatchStep(ctx) {
+  try {
+    return await stepped(ctx);
+  } finally {
+    rowFiled(ctx);
+  }
+}
+
+async function stepped(ctx) {
   const { file, maker } = ctx;
   const order = readOrder(file);
   if (!matchDue(order)) {
@@ -238,7 +254,16 @@ export async function buildMatchStep(ctx) {
   const why = blocked(order, ctx.deps);
   if (why) return { ...wait(why), waits: stamp };
   const told = order.buildMatchTold;
-  if (told?.record === stamp) return heldStill(ctx, told);
+  if (told?.record === stamp) {
+    const still = await heldStill(ctx, told);
+    if (still) return still;
+  }
+  return compared(ctx);
+}
+
+/** Compare, and repair what differs while a repair is left. */
+async function compared(ctx) {
+  const { file, maker } = ctx;
   let built = {};
   for (;;) {
     const { entry, out } = await comparedOf(ctx);

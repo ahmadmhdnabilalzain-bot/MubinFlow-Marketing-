@@ -2,6 +2,8 @@
 // forward: one set of hooks for the sign-up flow, used by the host and
 // by the app, so the two cannot differ (LEDGER 5bf, 4un).
 import { marketingChatKey } from "@payroll/contract";
+import { heldReasons, secondReason, secondsOf }
+  from "@payroll/marketing-signup";
 import { fileMatter } from "@payroll/marketing-worker-service";
 import { languagesAsked } from "../../../tools/lib/social-languages.mjs";
 import { adsFormGate } from "./ads-checkout";
@@ -70,6 +72,35 @@ const unpricedOf = (prod: ProdHost | undefined) =>
         kind: "price-not-set", at: prod.time.iso(), reasons: [why] });
   };
 
+/** Money held, or paid twice: the account manager's matter, each filed
+ * once. */
+const heldOf = (prod: ProdHost | undefined) =>
+  async (o: Parameters<typeof heldReasons>[0]
+    & { client: string; id: string }) => {
+    if (!prod) {
+      console.error("money to settle, no host to tell", o.client, o.id);
+      return;
+    }
+    const records = pgRecords(prod.db, prod.time.iso);
+    const matter = (reasons: string[]) => ({ client: o.client,
+      order: o.id, seat: "account-manager", status: "open",
+      at: prod.time.iso(), reasons,
+      by: { kind: "system", id: "payments" } });
+    const filed = (key: string) => records.get("senior-queue", key);
+    // each kind stands at its own put: team-kinds.test reads it there
+    const held = `${o.client}/${o.id}/payment-held`;
+    if (o.held && !await filed(held)) {
+      await records.put("senior-queue", held,
+        { kind: "payment-held", ...matter(heldReasons(o)) });
+    }
+    for (const x of secondsOf(o)) {
+      const twice = `${o.client}/${o.id}/payment-twice/${x.session}`;
+      if (await filed(twice)) continue;
+      await records.put("senior-queue", twice,
+        { kind: "payment-twice", ...matter([secondReason(o, x)]) });
+    }
+  };
+
 /** The hooks. The ads form lives in the production host's database, so
  * without a host there is no ads form to ask for. */
 export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
@@ -78,6 +109,7 @@ export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
   return {
     practice: practiceOf(store),
     unpriced: unpricedOf(prod),
+    onHeld: heldOf(prod),
     readyToPay: async (client: string, o: Order) =>
       await ads?.readyToPay(client, o)
       ?? await socialDialectWait(store, forms, client, o)

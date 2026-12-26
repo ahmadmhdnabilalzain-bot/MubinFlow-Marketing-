@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 23,
    "kinds": "all",
    "words": [
-    "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ only; never touch its online demo). It still ",
-    "lists parts as example"
+    "kinds (never pushed): 7 whole. WAITS MOST FOR one door ",
+    "that files every ⏎ (compare pages opened in a browser, ",
+    "never source), H 2eNy3j6D6s93EfmEuV"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15057,7 +15057,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-logo-identity.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, \", ⏎ ",
@@ -15075,7 +15075,7 @@
     "org/client-arabic/records/client_intake-logo-identity.to",
     "ols.json"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, \", ⏎ ",
@@ -15089,39 +15089,8 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_intake-organic-social.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "org/client-arabic/records/client_intake-organic-social.t",
-    "ools.json"
-   ],
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/records/client_intake-paid-search.json",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "\"page that is ready, or must we write and build them?\" ⏎ ",
@@ -15136,7 +15105,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-paid-search.tools.json",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"page that is ready, or must we write and build them?\" ⏎ ",
@@ -15150,40 +15119,11 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_intake-paid-social.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/client-arabic/records/client_intake-paid-social.tools.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"give us and never claim compliance.\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/client-arabic/records/client_intake-paid.json",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"What result must paid media deliver: leads, sales, \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"What result must paid media deliver: leads, sales, \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15194,11 +15134,10 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-paid.tools.json",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"What result must paid media deliver: leads, sales, \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"What result must paid media deliver: leads, sales, \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15244,11 +15183,11 @@
     "org/client-arabic/records/client_intake-search-optimisat",
     "ion.json"
    ],
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"reviews, photos and a logo we can use, or must they \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"screen is \\\"Approve\\\", so it must be written in Latin \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15262,11 +15201,10 @@
     "org/client-arabic/records/client_intake-search-optimisat",
     "ion.tools.json"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "\"reviews, photos and a logo we can use, or must they \", ⏎ ",
-    "\"give us and never claim compliance.\""
+    "\"reviews, photos and a logo we can use, or must they \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21185,6 +21123,22 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-empty-words.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// clear up (LEDGER 4eb), and what code alone refuses in a ",
+    "ruling or a ⏎ // layout that shows as nothing is dropped, ",
+    "never read as a gap"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-envelope.ts",
    "rules": 3,
    "kinds": "all",
@@ -25306,8 +25260,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/talk-words.test.ts",
-    "packages/engine/tests/marketing/talks-resume.test.ts"
+    "packages/engine/tests/marketing/talk-cancel-ruled.test.ts",
+    "packages/engine/tests/marketing/talk-words.test.ts"
    ]
   },
   {
@@ -25322,7 +25276,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/review-talk-top.test.ts",
-    "packages/engine/tests/marketing/talk-top.test.ts"
+    "packages/engine/tests/marketing/talk-cancel-ruled.test.ts"
    ]
   },
   {
@@ -26263,6 +26217,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-checkout.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** True where saving `now` over `was` must close an open ",
+    "payment page:"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-goal-table.test.ts",
+    "packages/host-prod/tests/ads-needs-host.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/ads-doors.ts",
    "rules": 9,
    "kinds": "all",
@@ -26830,7 +26798,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-doors.test.ts",
-    "packages/host-prod/tests/order-starter.test.ts"
+    "packages/host-prod/tests/held-starts-nothing.test.ts"
    ]
   },
   {
@@ -26927,8 +26895,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/read-back-order.test.ts",
-    "packages/host-prod/tests/review-today-page-once.test.ts"
+    "packages/host-prod/tests/held-starts-nothing.test.ts",
+    "packages/host-prod/tests/read-back-order.test.ts"
    ]
   },
   {
@@ -27020,15 +26988,17 @@
   },
   {
    "id": "packages/host-prod/src/runner-payments.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// our orders, so a call-back that never came loses no ",
-    "payment; a paid"
+    "payment; a paid ⏎ // held money that will never start by ",
+    "itself also reaches our team"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-payments-pass.test.ts"
+    "packages/host-prod/tests/payment-held-manager.test.ts",
+    "packages/host-prod/tests/payment-held.test.ts"
    ]
   },
   {
@@ -27310,8 +27280,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/team-decide.test.ts",
-    "packages/host-prod/tests/team-kit.ts"
+    "packages/host-prod/tests/team-acts.test.ts",
+    "packages/host-prod/tests/team-decide.test.ts"
    ]
   },
   {
@@ -29259,12 +29229,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/floor-guide-talks.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// talks.ts): a guideline the checker refuses is a talk ",
-    "the checker ⏎ /** Both sides say they have the ruling; ",
-    "they cannot refuse it. */"
+    "the checker"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31257,12 +31226,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/talk-stands.",
-     "test.ts"
+     "packages/marketing/tests/marketing/services/talk-share-a",
+     ".test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talks-acted-",
-     "name.test.ts"
+     "packages/marketing/tests/marketing/services/talk-stands.",
+     "test.ts"
     ]
    ]
   },
@@ -31306,6 +31275,25 @@
     "// ruled on again, three rulings at most; a silent seat ",
     "gets three askings ⏎ * to act on. `fact` is what was done: ",
     "filed as an event, never as a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/talks-meeting-",
+    "redo.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A ruling that a meeting's decisions, or an action's ",
+    "report, do not ⏎ // stand has no document to redo, and the ",
+    "ruling is never its own answer."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36283,11 +36271,12 @@
   },
   {
    "id": "packages/signup/src/book.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* written once and never removed, so no number is given ",
-    "twice. */"
+    "// an open page is never dropped from an order unless ",
+    "closed ⏎ * written once and never removed, so no number is ",
+    "given twice. */"
    ],
    "check": "code",
    "evidence": [
@@ -36326,7 +36315,7 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
@@ -36349,6 +36338,21 @@
    "check": "code",
    "evidence": [
     "packages/signup/tests/moved-start.test.ts"
+   ]
+  },
+  {
+   "id": "packages/signup/src/held.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* tier, package, sum) never changes again. A package not ",
+    "yet named may"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -43075,11 +43079,9 @@
     "// a row that outlived its answer is a new hold, never the ",
     "old one"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-held-handup.test.ts"
    ]
   },
   {
@@ -43105,6 +43107,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/order-held-handup.test.ts",
     "packages/worker-service/tests/review-missing-tool.test.ts"
    ]
   },

@@ -39,7 +39,8 @@ function world(stands) {
 
 const answer = (w, q) => {
   if (q.step !== 'talk') {
-    return JSON.stringify({ verdict: 'differs', note: 'the headline' });
+    return JSON.stringify({ verdict: w.verdict ?? 'differs',
+      note: 'the headline' });
   }
   if (q.task.includes('"stands"')) return ruled('My decision.', w.stands);
   if (!q.task.includes('this ruling')) return 'Understood.';
@@ -52,7 +53,8 @@ const answer = (w, q) => {
  * repairs are used up and the order is told it is held. */
 function builder(w) {
   w.builds = 1;
-  return async () => {
+  return async ({ differences } = {}) => {
+    w.told = differences;
     w.builds += 1;
     put(path.join(w.dir, 'build', 'index.html'), `<h1>${w.builds}</h1>`);
     return { records: [{ artifact: 'website-build', buildDir: 'build',
@@ -150,13 +152,52 @@ test('released and still no yes: held, one row', async () => {
   assert.equal(heldRows(w).length, 1);
 });
 
-test('a confirmed ruling against the build keeps its row', async () => {
+/** Held on a ruling against the build, then released with the yes. */
+async function against() {
   const w = world(false);
   await run(w);
   await release(w);
   w.yes = true;
+  return w;
+}
+
+test('released, a ruling against goes to the builder', async () => {
+  const w = await against();
+  const builds = w.builds;
+  w.verdict = 'match';
+  const got = await run(w);
+  assert.equal(got.ok, true, got.message);
+  assert.equal(w.builds, builds + 1, 'one new build meets it');
+  assert.match(w.told, /The ruling, which you follow: My decision\./);
+  assert.deepEqual(heldRows(w), []);
+  w.asked = [];
+  assert.equal((await run(w)).ok, true);
+  assert.deepEqual([w.asked, w.builds], [[], builds + 1]);
+});
+
+test('released and still differing: two builds, then one row', async () => {
+  const w = await against();
+  const builds = w.builds;
   assert.equal((await run(w)).ok, false);
+  assert.equal(w.builds, builds + 2);
   assert.deepEqual(heldRows(w).map((r) => r.to), ['account-manager']);
+  w.asked = [];
+  assert.equal((await run(w)).ok, false);
+  assert.equal((await run(w)).ok, false);
+  assert.deepEqual([w.asked, w.builds], [[], builds + 2], 'bought again');
+  assert.equal(heldRows(w).length, 1);
+});
+
+test('held and not released, nothing is built', async () => {
+  const w = world(false);
+  w.yes = true;
+  await run(w);
+  const builds = w.builds;
+  w.asked = [];
+  await run(w);
+  await run(w);
+  assert.deepEqual([w.asked, w.builds], [[], builds]);
+  assert.equal(heldRows(w).length, 1);
 });
 
 test('a run that died as it was asked goes on, on the yes', async () => {

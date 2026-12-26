@@ -3,11 +3,12 @@
 // killed, leaves the provider's job id here, and the next run collects
 // that job instead of buying it again. Frames already paid for are kept
 // beside them.
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { crc32 } from 'node:zlib';
+import { tryLock } from './file-lock.mjs';
 import { usageContext } from './usage.mjs';
 
 /** How long a submit with no answer (so no job id) holds its work. */
@@ -52,55 +53,29 @@ const NONE = { rec: null, held: false, busy: false, put() {}, drop() {},
   done() {} };
 const TAKEN = { ...NONE, busy: true };
 
-// who holds a claim: this run of this process on this boot of this host
-const BOOT = (() => {
-  try {
-    return fs.readFileSync('/proc/sys/kernel/random/boot_id', 'utf8').trim();
-  } catch {
-    return String(Math.round(Date.now() / 1000 - os.uptime()));
-  }
-})();
-const ME = { host: os.hostname(), boot: BOOT, pid: process.pid,
-  run: randomUUID() };
-/** A holder refreshes its lock; one silent this long is gone. */
+/** The holder touches its lock this often: a holder on another host
+ * cannot be asked whether it lives, so file-lock.mjs judges it by age. */
 export const BEAT_MS = 15_000;
-const SILENT_MS = 8 * BEAT_MS;
 
-/** Whether the holder written in a lock is gone. */
-function gone(lock) {
-  const o = read(lock);
-  let at;
-  try { at = fs.statSync(lock).mtimeMs; } catch { return true; }
-  if (Date.now() - at > SILENT_MS) return true;
-  if (!o || o.host !== ME.host) return false;
-  if (o.boot !== ME.boot) return true;
-  // a pid used again: our own number in another run
-  if (o.pid === ME.pid) return o.run !== ME.run;
-  return !alive(o.pid);
+/** Runs `fn` alone on the lock at `file`: a second run waits for it. */
+export async function alone(file, fn, every = 200) {
+  let release;
+  while (!(release = tryLock(file))) {
+    await new Promise((done) => setTimeout(done, every));
+  }
+  const beat = setInterval(() => touch(file), BEAT_MS);
+  beat.unref();
+  try {
+    return await fn();
+  } finally {
+    clearInterval(beat);
+    release();
+  }
 }
 
-/** Creates the lock, or takes over a dead holder's; false when held. */
-function lockIt(lock) {
-  const words = JSON.stringify(ME);
-  try {
-    fs.writeFileSync(lock, words, { flag: 'wx', mode: 0o600 });
-    return true;
-  } catch (e) {
-    if (e.code !== 'EEXIST') throw e;
-  }
-  if (!gone(lock)) return false;
-  // one taker for each dead holder
-  let dead;
-  try { dead = fs.readFileSync(lock, 'utf8'); } catch { return lockIt(lock); }
-  const turn = `${lock}.${jobKey(dead, fs.statSync(lock).mtimeMs)}`;
-  try {
-    fs.writeFileSync(turn, words, { flag: 'wx' });
-  } catch {
-    return false;
-  }
-  saveWhole(lock, words);
-  return true;
-}
+const touch = (file) => {
+  try { fs.utimesSync(file, new Date(), new Date()); } catch { /* gone */ }
+};
 
 /** Takes the record of one piece of work before anything is done for it.
  * While another caller holds it the answer is `busy`: in progress, and
@@ -111,10 +86,9 @@ export function claim(dir, key) {
   const file = path.join(dir, `${key}.json`);
   const lock = path.join(dir, `${key}.lock`);
   fs.mkdirSync(dir, { recursive: true });
-  if (!lockIt(lock)) return TAKEN;
-  const beat = setInterval(() => {
-    try { fs.utimesSync(lock, new Date(), new Date()); } catch { /* gone */ }
-  }, BEAT_MS);
+  const release = tryLock(lock);
+  if (!release) return TAKEN;
+  const beat = setInterval(() => touch(lock), BEAT_MS);
   beat.unref();
   const found = read(file);
   const old = found?.keepMs && Date.now() - found.at > found.keepMs;
@@ -127,7 +101,7 @@ export function claim(dir, key) {
     drop: () => fs.rmSync(file, { force: true }),
     done: () => {
       clearInterval(beat);
-      fs.rmSync(lock, { force: true });
+      release();
     },
   };
 }
@@ -157,6 +131,35 @@ export function openJobs(dir, kind) {
     .map((n) => ({ key: n.slice(0, -5), ...read(path.join(dir, n)) }))
     .filter((r) => r.kind === kind);
 }
+
+const savedAt = (record, i) => path.join(path.dirname(record), 'paid',
+  `${path.basename(record)}-${i}`);
+
+/** The bytes of a job, saved the moment they arrive: `record` is its
+ * record's path without the ending. */
+export const savePaid = (record, files) => files
+  .forEach((f, i) => saveWhole(savedAt(record, i), f));
+
+/** The saved bytes, all `n` of them, or null. */
+export function savedPaid(record, n) {
+  const at = Array.from({ length: n }, (_v, i) => savedAt(record, i));
+  return at.every((f) => fs.existsSync(f))
+    ? at.map((f) => fs.readFileSync(f)) : null;
+}
+
+/** Lets go of jobs whose bytes a piece's own record now holds: the record
+ * first, so no record ever points at bytes that are gone. */
+export function letGo(records = []) {
+  for (const record of records) {
+    fs.rmSync(`${record}.json`, { force: true });
+    for (let i = 0; fs.existsSync(savedAt(record, i)); i += 1) {
+      fs.rmSync(savedAt(record, i), { force: true });
+    }
+  }
+}
+
+/** How long a provider keeps a job's result, and so do we. */
+export const PAID_KEEP_MS = 7 * 24 * 3_600_000;
 
 /** A PNG with every chunk present, each with its right check sum. */
 export function wholePng(buf) {
@@ -213,16 +216,4 @@ export function mayHaveBeenTaken(e) {
   const lost = /time(d)? ?out|abort|socket|hang up|reset|terminated/i;
   return lost.test(words)
     || /fetch failed|network|HTTP 5\d\d|no answer/i.test(words);
-}
-
-/** For a script that calls a queued render itself: the files are saved
- * in its job folder, and only then is the job's record let go. */
-export function keptThenLetGo(dir, got) {
-  if (dir) {
-    const files = got.files ?? [got.bytes ?? got.audio].filter(Boolean);
-    files.forEach((f, i) => saveWhole(
-      path.join(dir, 'paid', `${jobKey(got.id)}-${i}`), f));
-  }
-  got.stored?.();
-  return got;
 }

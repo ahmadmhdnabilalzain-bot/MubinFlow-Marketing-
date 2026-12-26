@@ -66,7 +66,7 @@ export async function mixEffects(film, cues) {
       ...got.flatMap((g) => ['-i', g.file]), '-filter_complex', graph,
       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a',
       '192k', out], { encoding: 'utf8' });
-    if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
+    if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
     fs.copyFileSync(out, film);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   return cues.map((c) => ({ kind: c.kind, at: c.frame / FPS,

@@ -22,7 +22,8 @@ vi.mock("../src/server/data/mine-money", () => ({ moneyOf: async () =>
   ({ ok: true, value: { orders: [{ id: "o1" }] } }) }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({ prod: {
   db: {}, time: { iso: () => "2026-12-23T00:00:00Z" },
-  ports: { store: { get: async () => ({ ok: true }) } } } }) }));
+  ports: { store: { get: async () => ({ ok: true,
+    record: {} }) } } } }) }));
 vi.mock("../src/server/load", () => ({ loadServer: async () => ({
   adsFormStore: () => ({ save: async () =>
     ({ ok: false, code: "bad-input", why: "budget" }) }) }) }));
