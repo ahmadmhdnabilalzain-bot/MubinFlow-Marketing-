@@ -199,6 +199,11 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
           : /^Ten/.test(task) ? 'bench' : /^Read the five/.test(task)
             ? 'independent' : /^\[DATA concept/.test(task) ? 'distinct'
               : 'review');
+    // and confirms the narrowed concepts it then reads as the one who asked
+    if (task.startsWith('Confirm or not.') && task.includes(' on site"')) {
+      return answered({ ...base,
+        text: '{"settled":true,"words":"they read narrowed now"}' });
+    }
     // the blind judge keeps its narrowing to the end, and is upheld
     if (system === JUDGE_SYSTEM && task.startsWith('Confirm or not.')) {
       return answered({ ...base,
@@ -206,7 +211,13 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
     }
     if (task.startsWith('Rule on this talk')) {
       return answered({ ...base,
-        text: '{"stands":true,"words":"the narrowing stands"}' });
+        text: '{"stands":false,"words":"the concepts must be narrowed"}' });
+    }
+    // ruled against: the maker narrows each concept it is shown
+    if (task.startsWith('The manager ruled that these concepts')) {
+      const { concepts } = JSON.parse(/<data>(.*)<\/data>/s.exec(task)[1]);
+      return answered({ ...base, text: JSON.stringify({ concepts: concepts
+        .map((c) => ({ ...c, headline: `${c.headline} on site` })) }) });
     }
     if (task.startsWith('Say whether you have this ruling')) {
       return answered({ ...base, text: had('I have the ruling.') });

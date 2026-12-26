@@ -65,7 +65,7 @@ const en = {
     google: "Google Search", youtube: "YouTube", snapchat: "Snapchat",
     linkedin: "LinkedIn", x: "X", reddit: "Reddit" },
   goals: { enquiries: "Enquiries", sales: "Sales", visits: "Visits",
-    followers: "Followers", bookings: "Bookings", installs: "App installs",
+    followers: "Followers", bookings: "Bookings",
     awareness: "Awareness" },
   emirate: { "abu-dhabi": "Abu Dhabi", dubai: "Dubai",
     sharjah: "Sharjah", ajman: "Ajman",

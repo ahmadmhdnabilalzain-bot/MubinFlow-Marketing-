@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
+import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck } from './talk-seat.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -95,6 +96,19 @@ export async function raise(run, channel, seat, answerer, about, more) {
   return step(run, { id: `${channel}:${run.artifact}:${n}`, channel,
     asker: seat, to: answerer, question: about, ...more });
 }
+
+/** The piece's talks on file: only the missing confirmation is asked;
+ * held, TalkHeld with the talk's own row. */
+export const finishPiece = (run) => unfinished({ talks: run.talks,
+  save: run.save, order: run.order, matter: run.artifact, on: run.rows,
+  at: run.now, of: (x) => x.id.split(':')[1] === run.artifact,
+  rule: (x) => specOf(run, x).rule(x),
+  have: (who, x) => specOf(run, x).have(who, x),
+  material: () => run.work?.() ?? run.artifact });
+
+/** A ruled talk still open after its maker was asked, or nothing. */
+export const leftRuled = (run) => heldTalks(run.talks, run.artifact)
+  .find((x) => x.turns.some((y) => y.kind === 'ruling'));
 
 /** The answerer's own words on what is open, when the talk waits for
  * them. */

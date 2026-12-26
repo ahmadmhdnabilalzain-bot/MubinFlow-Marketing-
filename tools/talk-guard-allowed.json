@@ -50,7 +50,7 @@
   {
     "file": "tools/lib/read-back-talk.mjs",
     "line": "await seatTalk(state.talks, { id: open?.id ?? fresh,",
-    "reason": "settle() carries the ruling out itself, by act or again." },
+    "reason": "seatTalk() carries the ruling out itself, by act." },
   {
     "file": "tools/lib/site-arabic-confirm.mjs",
     "line": "again: (_open, t) => mend(run, t),",

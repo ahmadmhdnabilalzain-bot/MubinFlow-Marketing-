@@ -28,6 +28,6 @@ export const seats = (by) => async (i) => (i.kind === 'review'
   : spoken(i));
 
 export const run = (o) => approve({ artifact: 'copy-deliverable', matrix,
-  agents, talks: [], ...o, ask: counted(o.ask),
+  agents, talks: [], order: 'J1', ...o, ask: counted(o.ask),
   rework: counted(o.rework ?? (async () => {})),
   ...(o.secondRead ? { secondRead: counted(o.secondRead) } : {}) });

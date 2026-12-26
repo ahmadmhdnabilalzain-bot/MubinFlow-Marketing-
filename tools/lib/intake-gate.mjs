@@ -14,53 +14,15 @@ import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeSectorProblems } from './reference-index.mjs';
 import { changeProblems } from './visual-flow-amend.mjs';
 import { fileURLToPath } from 'node:url';
+import { intakeSet, requiredFields } from './intake-set.mjs';
+
+export { intakeSet, requiredFields };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const FIELDS = JSON.parse(fs.readFileSync(
   path.join(root, 'org', 'intake-fields.json'), 'utf8'));
 export const INTAKE_FIELDS = FIELDS;
-
-const rawSet = (name) => JSON.parse(fs.readFileSync(
-  path.join(root, 'org', 'intake', `${name}.json`), 'utf8'));
-const parts = (name) => (name === 'every'
-  ? ['every-company', 'every-order'] : [name]);
-
-/** A set with the lines it shares (`with`) merged by id, as the
- * contract merges them; a stage it lacks is refused, never dropped. */
-export function composeSet(service, read = rawSet) {
-  const own = read(service);
-  const by = new Map();
-  const home = new Map();
-  const names = [...(own.with ?? []).flatMap(parts), service];
-  for (const st of names.flatMap((n) => read(n).stages)) {
-    if (!own.stages.some((x) => x.id === st.id)) {
-      throw new Error(`intake ${service}: it has no stage "${st.id}"`);
-    }
-    for (const q of st.questions) {
-      if (!home.has(q.id)) home.set(q.id, st.id);
-      by.set(q.id, { ...by.get(q.id), ...q });
-    }
-  }
-  return { ...own, stages: own.stages.map((st) => ({ ...st, questions:
-    [...by.values()].filter((q) => home.get(q.id) === st.id) })) };
-}
-
-/** The question set of a service, or null when it has none. */
-export function intakeSet(service) {
-  const f = path.join(root, 'org', 'intake', `${service}.json`);
-  if (!/^[a-z-]+$/.test(String(service)) || !fs.existsSync(f)) return null;
-  return composeSet(service);
-}
-
-/** The answers a set requires: each required question's field and the
- * fields it also fills. A line its own rule may leave out is held by
- * the chat, which reads the answers; here only its sector is read. */
-export function requiredFields(set, sector) {
-  return set.stages.flatMap((s) => s.questions).filter((q) => q.field
-    && (q.requiredFor?.includes(sector) || (q.required && !q.skipIf)))
-    .flatMap((q) => [q.field, ...(q.alsoFills ?? [])]);
-}
 
 /** The hash of a deliverable list (the same as the chat's). */
 export const listHash = (list) => crypto.createHash('sha256')

@@ -116,3 +116,13 @@ OFF. Set MARKETING_SOCIAL=on in its place.
 that this part's commits touched have no current row in
 `docs/verification/line-audit/`. They were not read whole, so no row was
 stamped. The lead made this a later unit.
+
+## Jobs without an agent or road
+
+- Signed posts on a website order's file: no step files `copy-deliverable`
+  there, so what needs it cannot be made or approved from that file.
+- Approving `publishing-log`: no seat has this job. The matrix lists it
+  under `noApproval` (`org/approvals.json`), so this is by design; the
+  command's refusal says only that it is no matrix artefact.
+- Approving `video-brief`: the command asks for signed posts, though the
+  lifecycle needs only their draft.

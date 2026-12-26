@@ -44,8 +44,10 @@ const above = (say) => ({
 });
 
 /** The director's refusal, argued to its end. `sign()` -> '' for a yes,
- * else why not; `again(why)` has the specialist read once more. */
-export async function signTalk({ file, say }, stamp, { why, sign, again }) {
+ * else why not; `again(why)` has the specialist read once more; `work()`
+ * is the audit and pages a ruling is on. */
+export async function signTalk({ file, say }, stamp,
+  { why, sign, again, work }) {
   const kept = store(file);
   let left = why;
   return mendTalk(kept.talks, {
@@ -55,7 +57,8 @@ export async function signTalk({ file, say }, stamp, { why, sign, again }) {
       left = await sign();
       return left ? [left] : [];
     },
-    remake: () => again(left), up: above(say), save: kept.save });
+    remake: () => again(left), up: above(say), save: kept.save,
+    material: work });
 }
 
 /** The manager's words on a talk, or ''. */
@@ -90,13 +93,13 @@ export async function closeFindings({ file, say }, stamp, pages) {
         + `still open"}. ${holds('approval', 'change')}\n\n${turnsOf(t)}`
         + `\n\n${JSON.stringify(pages)}`)),
       // a ruling against stops the work: the fault stays open
-      ...above(say), act: null }));
+      ...above(say), act: null, material: () => JSON.stringify(pages) }));
   }
   return read;
 }
 
 /** One talk for each who must answer; none while one is still open. */
-export async function openFindings({ file }, stamp, findings) {
+export async function openFindings({ file }, stamp, findings, pages) {
   const kept = store(file);
   const opened = [];
   for (const who of ['web-developer', 'copywriter']) {
@@ -106,7 +109,8 @@ export async function openFindings({ file }, stamp, findings) {
       channel: CHANNEL, opener: SPECIALIST, answerer: who, save: kept.save,
       event: 'answerer', handedOver: true,
       about: `[build ${stamp}] ${mine.map(wordsOf).join(' | ')}`,
-      again: async () => LATER }));
+      again: async () => LATER,
+      material: () => JSON.stringify({ findings: mine, pages }) }));
   }
   return opened;
 }

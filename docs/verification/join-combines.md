@@ -166,3 +166,58 @@ So a needless call is gone and no confirmation is skipped:
 - runs held with a talk not confirmed: 2,298 before, 2,180 now.
 
 All figures are from scripted seats; no model was called.
+- reader ced9070662 picked alone (app installs and customer lists out);
+  its branch also carries chat work that waits for merge 3.
+
+## From the core's join
+
+## The interaction trial and the media review count their tries (A)
+
+Neither counted a try after a ruling, so a faulted piece was never held;
+the trial also read one refused page twice in a run. Code first. A page is
+agent work: two new ones are read, then held. A media take is a paid make:
+one more only, two in all (its test expectation is unchanged).
+
+- interaction-trial, "a new page the director still faults": no look after
+  one no; now one more new page is read, then held (LEDGER 5dp), and a
+  refused page is never read again.
+- interaction-trial, "says no on a later page": the held row after one no;
+  now after two.
+
+## Motion choice and film ruling (A)
+
+Code: a ruling was redone twice (by the talk, then by followRuling, now
+deleted), and the motion choice sent it as "The maker asks". Stand-ins:
+
+- review-talks-followed: rulings are given in the asked shape; the motion
+  maker changes its choice once ruled and its director says yes; the film
+  makers say nothing of their own go.
+
+## Chat, "two rounds, then the manager rules" (A)
+
+The ruled reply was sent with no yes from the reviewer. The reviewer reads
+the ruled reply before it goes, so the stand-in now says yes to it.
+
+## Film script and ideas, an asker who says no or is silent (A)
+
+These predate "a no sends the work back" (0c0df63d6a). Words cost no make:
+two tries refused, the manager asked again, one more, then held; silence is
+asked thrice and holds after one try.
+
+- social-ruled-new-work: one try on a no, now three and two rulings. The
+  film stand-in counts only checks of the ruled script; the director's
+  readings before the ruling use the same ask and are not checks.
+- clean-lab: a yes leaves no talks file; every talk kind asserted; its
+  duplicate site-used skip row and stale option row dropped.
+- reader b67c3b2744: its one composer (the contract function) replaces
+  the gate composer; the dropped-stage guard now checks the real files.
+- film-bar: core files the held row (needs a job) ruled or not; Ks case
+  now passes the job and takes either wording of the hold.
+## A held approval always has its row (web)
+`tools/approval-run.test.mjs`, "the final seat decides; three returns hold
+it": the run now names its order, and its last record is the held row. Why:
+before, this hold filed no row, so no alarm went out and nothing could
+release it (lead: after three returns a hold has its row like every talk).
+Every other record is still an agent's decision.
+- N bf49f89582 and reader 30f692185d answer one red two ways: kept the
+  reader (no service: the client chat asks), N's throw test left out.

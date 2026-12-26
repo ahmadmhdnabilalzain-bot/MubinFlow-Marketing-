@@ -11,6 +11,7 @@ import { talkProblems } from './lib/talks.mjs';
 const ORDER = 'Make the button visible.';
 const up = { rule: async () => ruled(ORDER, false),
   have: async () => had('I have it.'),
+  holds: async () => 'The button is still hidden.',
   reread: async () => ({ settled: true, words: 'It reads right.' }) };
 
 function world(remake) {

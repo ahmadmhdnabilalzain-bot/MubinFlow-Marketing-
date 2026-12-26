@@ -270,45 +270,9 @@
             "minLength": 1,
             "maxLength": 100000,
             "aim": 200
-          },
-          "customerLists": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "consentedCount": {"$ref": "#/$defs/__schema19"},
-                  "basis": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 300
-                  }
-                },
-                "required": ["consentedCount", "basis"],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "notApplicable": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 100000,
-                    "aim": 300
-                  }
-                },
-                "required": ["notApplicable"],
-                "additionalProperties": false
-              }
-            ]
           }
         },
-        "required": [
-          "prospecting",
-          "retargeting",
-          "exclusions",
-          "customerLists"
-        ],
+        "required": ["prospecting", "retargeting", "exclusions"],
         "additionalProperties": false
       },
       "creativeAndOffer": {

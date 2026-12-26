@@ -146,3 +146,68 @@ test('4rd: a crash in the ruled rework stops the run, and the '
   assert.equal(r.status, 'returned');
   assert.deepEqual(m.sent, [[ORDER]]);
 });
+
+/** The maker never confirms the ruling until `later` says so. */
+async function unconfirmed() {
+  const talks = [];
+  const m = shop(true);
+  let says = { confirmed: false, words: 'Cut which act?' };
+  const s = seats({ have: async () => says });
+  // each run comes back later than the longest wait between askings
+  let hours = 0;
+  const run = () => { const at = Date.now() + 7 * 3_600_000 * hours++;
+    return approve({ ...base, talks, ask: s.ask, work: m.work,
+      rework: m.rework, now: () => new Date(at).toISOString() }); };
+  const first = await run();
+  const since = (n) => s.asked.slice(n).map((i) => i.kind);
+  return { talks, m, s, run, first, since,
+    confirms: () => { says = { confirmed: true, words: 'I have it.' }; } };
+}
+
+test('4rd: a rerun on an unconfirmed ruling asks the confirmation only: '
+  + 'no review, no rework, on every run', async () => {
+  const u = await unconfirmed();
+  assert.equal(u.first.status, 'held');
+  const made = u.m.sent.length;
+  for (let n = 0; n < 2; n += 1) {
+    const at = u.s.asked.length;
+    const r = await u.run();
+    assert.equal(r.status, 'held');
+    assert.match(r.records.at(-1).why, /confirm|still asks/);
+    const kinds = u.since(at);
+    assert.ok(kinds.includes('have'), kinds.join());
+    assert.ok(kinds.every((k) => k === 'have' || k === 'rule'), kinds.join());
+    assert.ok(kinds.length <= 3, kinds.join());
+  }
+  assert.equal(u.m.sent.length, made);
+});
+
+test('4rd: the confirmation comes on a rerun: the ruled work goes on',
+  async () => {
+    const u = await unconfirmed();
+    u.confirms();
+    const made = u.m.sent.length;
+    const at = u.s.asked.length;
+    const r = await u.run();
+    assert.equal(u.since(at)[0], 'have');
+    assert.ok(ruledTalk(u.talks).acted);
+    assert.deepEqual(u.m.sent.slice(made), [[ORDER]]);
+    assert.equal(r.status, 'signed-off');
+  });
+
+test('4rd: a ruling whose tries are used is held with no new review',
+  async () => {
+    const talks = [];
+    const s = seats({ act: async () => ({ words: 'No.' }) });
+    const m = shop(false);
+    const run = () => approve({ ...base, talks, ask: s.ask, work: m.work,
+      rework: m.rework });
+    await run();
+    await run();
+    const at = s.asked.length;
+    const made = m.sent.length;
+    const r = await run();
+    assert.equal(r.status, 'held');
+    assert.deepEqual(s.asked.slice(at), []);
+    assert.equal(m.sent.length, made);
+  });

@@ -214,6 +214,7 @@ test('a correction is the writer\'s adjust step, not a review', async () => {
   const { o, d, card } = await one();
   const asked = [];
   await meaningRead(o, [card], { ...d, ask: reader(asked) }, SEAT);
-  assert.deepEqual(asked.map((q) => [q.step, q.model]),
+  const corrections = asked.filter((q) => MEND.test(q.task));
+  assert.deepEqual(corrections.map((q) => [q.step, q.model]),
     [['adjust', MODELS.sonnet]]);
 });

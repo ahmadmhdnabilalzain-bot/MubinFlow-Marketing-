@@ -49,7 +49,7 @@ describe("an ads order on the app", () => {
     await h.close();
   }, 120_000);
   it("tells the client each hold in its own words", () => {
-    expect(en.payFirst["form-not-filled"]).toMatch(/form/);
+    expect(en.signup.checkoutHeld.listNotComplete).toMatch(/questions/);
     expect(en.payFirst["arabic-logo-not-ready"]).toMatch(/Arabic only/);
   });
 });

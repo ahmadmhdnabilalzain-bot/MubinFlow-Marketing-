@@ -14522,10 +14522,10 @@
   },
   {
    "id": "org/client-arabic/held-list.json",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "\"app-home.figure-never\","
+    "\"app-home.figure-never\", ⏎ \"intake-every.q.never\","
    ],
    "check": "code",
    "evidence": [
@@ -14534,7 +14534,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 46,
+   "rules": 47,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -15604,7 +15604,7 @@
   },
   {
    "id": "org/intake/organic-social.json",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "\"must be in hand before payment. `with`: files whose lines ",
@@ -21724,8 +21724,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* never entries held here. */ ⏎ * that carry no money or ",
-    "status. An adapter must also refuse any"
+    "/** A group of people to reach. Never from a customer ",
+    "list: we build ⏎ * that carry no money or status. An ",
+    "adapter must also refuse any"
    ],
    "check": "code",
    "evidence": [
@@ -42336,6 +42337,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ads-cap-talk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* talk takes, a hash of the order, so two orders never ",
+    "share one. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-cap-rows.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-changed.ts",
    "rules": 1,
    "kinds": "all",
@@ -42563,7 +42577,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-bid.test.ts",
-    "packages/worker-service/tests/ads-commerce.test.ts"
+    "packages/worker-service/tests/ads-cap-talk.test.ts"
    ]
   },
   {

@@ -6,6 +6,8 @@
 // door and the reply doors are seams, and with none nothing reaches an
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
+import { marketingTalkHeldAlarm, marketingTalkReleased }
+  from "@payroll/marketing/marketing";
 import { fieldsOf } from "./ads-checkout";
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
@@ -47,7 +49,7 @@ import {
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
 import { askOf, decideOf, readerOf } from "./model-ask";
-import { bidderOf } from "./ads-bidder";
+import { bidderOf, capSeatOf } from "./ads-bidder";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -338,6 +340,9 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const decide = s.ask !== undefined ? s.ask : await decideOf(
     process.env, { job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
       service: "paid-social", decision: "click-cap" }).catch(() => null);
+  const seat = s.ask !== undefined ? s.ask : await readerOf(process.env, {
+    job: "INT-ads-bids", capEnv: "MARKETING_ADS_CAP_USD",
+    service: "paid-social", channel: "click-cap" }).catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
@@ -346,6 +351,12 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
   const ports: AdsPorts = { order: holdOrders(h, "ads", order),
     accounts: google.accounts,
     bid: bidderOf(decide, (o) => forms.read(o)),
+    ...(seat ? { capSeat: capSeatOf(seat) } : {}),
+    capDoor: {
+      held: (c, t, f, at) => marketingTalkHeldAlarm(h.ports.store, c, t,
+        f, at, "ads"),
+      released: (c, t) => marketingTalkReleased(h.ports.store, c, t),
+    },
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: google.writers, run: google.run, replies,

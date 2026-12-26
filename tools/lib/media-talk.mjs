@@ -82,7 +82,7 @@ const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
 
 /** A changed file is the maker's new take: it meets the ruling once the
  * one who asked says so in own words. The same file closes nothing. */
-const newTake = (marks, a, say, review) => async (order, t) => {
+const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
   const mark = `${marks}-${fileOf(t.id)}`;
   const now = takeOf(a.media);
   const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
@@ -99,9 +99,16 @@ const newTake = (marks, a, say, review) => async (order, t) => {
     { ...await agentSeat(a.role), task, channel: t.channel }),
   { ruling: order, review });
   // an accepted take is not marked: a run that dies here asks again
-  if (!yes) keep();
+  if (!yes) {
+    keep();
+    // two takes are paid in all, the first and this: held, no third
+    t.turns.push({ by: t.to, kind: 'event', refusal: true,
+      text: 'No further take is bought: two are made.',
+      at: new Date().toISOString() });
+  }
   return yes ? { event: 'New work came on the ruling.' } : { nothing: true };
-};
+// a take is a paid make: the look is counted before it is asked
+}, { counted: true });
 
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */

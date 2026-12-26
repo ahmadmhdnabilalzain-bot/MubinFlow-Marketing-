@@ -107,7 +107,7 @@
    "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
    "test": [
     "packages/signup/tests/pay-first.test.ts:refuses ",
-    "while the brief is not confirmed"
+    "while the list is short"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-j-readback",
@@ -418,7 +418,7 @@
    "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
    "test": [
     "packages/signup/tests/pay-first.test.ts:refuses while th",
-    "e brief is not confirmed"
+    "e list is short"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "W-Z3",
@@ -1335,7 +1335,7 @@
    "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
    "test": [
     "packages/signup/tests/pay-first.test.ts:refuses ",
-    "while the brief is not confirmed"
+    "while the list is short"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "W-Z3",

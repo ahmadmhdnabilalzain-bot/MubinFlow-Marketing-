@@ -3,11 +3,13 @@
 // the service map (the sign-up list in the contract, and a chat that
 // starts for that service) or no intake path (a question set under
 // org/intake and a field set in the contract).
-// It reads sources as text, so it needs no build. Gaps are expected to
-// fail: docs/plan/launch-readiness.md lists them.
+// Gaps are expected to fail: docs/plan/launch-readiness.md lists them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {
+  MARKETING_INTAKE_FIELDS,
+} from '../packages/contract/src/marketing-intake-stages.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const read = (f) => fs.readFileSync(`${root}${f}`, 'utf8');
@@ -36,8 +38,9 @@ function listOf(file, name) {
 
 const signup = listOf(CHAT, 'MARKETING_SIGNUP_SERVICES');
 const intake = listOf(STAGES, 'MARKETING_INTAKE_SERVICES');
-const fieldKeys = [...read(STAGES).matchAll(/^ {2}"([a-z-]+)": \{/gm)]
-  .map((x) => x[1]);
+// the contract composes the field sets: read the value it exports
+const fieldKeys = Object.keys(MARKETING_INTAKE_FIELDS)
+  .filter((id) => MARKETING_INTAKE_FIELDS[id].required.length > 0);
 
 test('the readers find the lists (the test is not vacuous)', () => {
   assert.ok(signup.includes('website'));

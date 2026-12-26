@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { ruled } from "./lib/had-testkit.mjs";
 import { askRich } from "./lib/rich-ask.mjs";
 import { comparedWithBar, readBar } from "./lib/film-bar.mjs";
 
@@ -14,12 +15,16 @@ test("a ruling on the motion choice is carried out", async () => {
   const chosen = [];
   const ask = async (a) => {
     chosen.push(a.task);
-    return { costUsd: 0, text: '{"routes":[{"kind":"film","why":"motion"}],'
+    // told the ruling, the maker chooses again, and otherwise
+    const why = /ruling to follow/.test(a.task) ? "still" : "motion";
+    return { costUsd: 0, text: `{"routes":[{"kind":"film","why":"${why}"}],`
       + '"pages":[],"references":["https://example.ae"]}' };
   };
   const have = '{"confirmed":true,"words":"I have the ruling."}';
-  const say = async (_role, step) => ({ rule: "Keep it still.", have,
-    read: '{"settled":false,"words":"Why none?"}' })[step];
+  const say = async (_role, step) => ({ have,
+    rule: ruled("Keep it still.", false),
+    read: '{"settled":false,"words":"Why none?"}',
+    confirm: '{"settled":true,"words":"It is still now."}' })[step];
   await askRich(CONCEPT, ask, undefined, undefined, { talks: [], say });
   assert.equal(chosen.length, 4, chosen.join().slice(0, 300));
   assert.match(chosen.at(-1), /ruling to follow: Keep it still\./);
@@ -32,7 +37,7 @@ test("a ruling on the film is told to whoever remakes it", async () => {
     { pass: false, seen: "no sound on the pour" }]));
   const d = { compareBar: async () => ({ aspects: bad }),
     barSay: async (_role, step) => (step === "rule"
-      ? "Record the pour sound."
+      ? ruled("Record the pour sound.", false)
       : '{"confirmed":true,"words":"I have the ruling."}') };
   let why = "";
   for (let n = 0; n < 4; n += 1) {
@@ -44,6 +49,8 @@ test("a ruling on the film is told to whoever remakes it", async () => {
   }
   assert.match(why, /ruled: Record the pour sound\./);
   const rec = JSON.parse(fs.readFileSync(path.join(dir, "x-bar.json")));
-  // a remade film is a fact: the maker is given no words
-  assert.equal(rec.talks[0].turns.some((t) => t.kind === "answer"), false);
+  // what the maker says in the talk is its seat's words, never code's
+  const answers = rec.talks[0].turns.filter((t) => t.kind === "answer");
+  assert.deepEqual([...new Set(answers.map((t) => t.text))],
+    ["I have the ruling."]);
 });

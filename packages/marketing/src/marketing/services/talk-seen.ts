@@ -24,6 +24,17 @@ async function chatted(store: Store, client: string): Promise<string[]> {
   return said.sort((a, b) => a.at.localeCompare(b.at)).map((t) => t.text);
 }
 
+/** The alarm of this miss. One that was answered with the words still
+ * missing is done with: the next miss has its own, `#n`. */
+async function missing(store: Store, client: string): Promise<string> {
+  const name = `no words of client ${client}`;
+  for (let n = 1; ; n += 1) {
+    const subject = n > 1 ? `${name} #${n}` : name;
+    const got = await store.get(client, "alarm", `talk-held/${subject}`);
+    if (!got.ok || !got.record.answer) return subject;
+  }
+}
+
 /** The client's own words, whole: what they typed in a form, question
  * beside answer, and every chat message, oldest first. */
 export async function marketingClientWords(store: Store, client: string,
@@ -35,9 +46,11 @@ export async function marketingClientWords(store: Store, client: string,
     const why = `client ${client} has no form answers and no chat message `
       + "on record: the account manager must get the client's words "
       + "before this is ruled";
-    const subject = `no words of client ${client}`;
-    if (!await marketingHeldAlarm(store, client, subject, subject, why,
-      new Date().toISOString())) {
+    const subject = await missing(store, client);
+    // the next pass reads the store again: this shelf keeps the answer
+    if (!await marketingHeldAlarm(store, client, subject,
+      `no words of client ${client}`, why, new Date().toISOString(),
+      "client-words")) {
       throw new Error(`no alarm could be raised: ${why}`);
     }
     throw new Error(why);
