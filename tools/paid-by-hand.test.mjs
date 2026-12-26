@@ -44,7 +44,7 @@ test('the same watch of the same film is bought once', async () => {
   const usage = { job: 'INT-x', step: 'social-study', role: 'film-editor',
     service: 'social-content' };
   const watch = () => command(() => falAsk(Buffer.from('v'), 'video/mp4',
-    'watch', usage, undefined, send));
+    'watch', usage, (a) => a.answer !== undefined, send));
   const first = await watch();
   assert.deepEqual((await watch()).answer, first.answer);
   assert.equal(bought, 1);

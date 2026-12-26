@@ -31,10 +31,8 @@ const NAMED = {
   'lib/social-layers.mjs': 'takes free assets for a shot',
   'lib/fal-scribe.mjs': 'the speech-to-text sender',
   'lib/asset-3d/photo-model.mjs': 'the 3D sender',
-  'lib/door-ab-run.mjs': 'an experiment run by hand: no road calls it',
-  'claude-seat.mjs': 'a seat run as its own process',
-  'social-briefing-ask.mjs': 'an experiment run by hand: no road calls it',
-  'social-study-read.mjs': 'the study files its own sheet',
+  'lib/door-ab-run.mjs': 'by hand, never by the program (--pay)',
+  'social-briefing-ask.mjs': 'by hand, never by the program (--pay)',
 };
 
 function files(dir, out = []) {

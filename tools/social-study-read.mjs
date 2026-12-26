@@ -12,6 +12,7 @@ import path from 'node:path';
 export { askClaude } from './lib/study-claude.mjs';
 import { describeVideo } from './lib/motion-gemini.mjs';
 import { writeAtomic } from './lib/atomic-write.mjs';
+import { answeredMedia } from './lib/paid-answers.mjs';
 import { assertStudyWatch } from './lib/film-watch-hold.mjs';
 import { UnseenPiece } from './lib/seen-piece.mjs';
 import { gatedFetch, jobDir, withUsage, writeCap } from './lib/usage.mjs';
@@ -34,8 +35,10 @@ export const usageOf = (role, root) => ({ job: JOB, step: 'social-study',
 /** What fal reported each Gemini pass cost, in dollars (4ui: logged). */
 export const FAL_COSTS = [];
 
-export const falAsk = (bytes, mime, prompt, usage) => withUsage(usage,
-  () => falRun(bytes, mime, prompt));
+export const falAsk = (bytes, mime, prompt, usage, reading,
+  send = falRun) => withUsage(usage, () => answeredMedia({ via: 'fal',
+  model: WATCH_MODEL, mime, prompt, film: bytes },
+() => send(bytes, mime, prompt), reading));
 falAsk.paidStudy = true;
 
 async function falRun(bytes, mime, prompt) {

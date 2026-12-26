@@ -128,8 +128,7 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
       .filter(Boolean);
   };
   const reply = async (role, system, extra, work) => (await ask({
-    role, system, task: task(name, chunk, extra, about),
-    ...(work && { work }) })).text;
+    role, system, task: task(name, chunk, extra, about), work })).text;
   // the writer makes and mends: that is work, kept as such
   const write = async (system, extra) => jsonOf(await reply(SEATS.writer,
     system, extra, SHEET_WORK));
