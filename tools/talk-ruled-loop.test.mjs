@@ -12,7 +12,7 @@ const consult = (question = 'Is the tone right?', seat = 'copywriter') =>
 
 async function review(reviews, over = {}) {
   const log = [];
-  const talks = over.talks ?? [];
+  const talks = over.talks ?? jobTalks();
   const base = seats({ 'creative-director': [...reviews] });
   const ask = async (i) => {
     log.push(`${i.kind}:${i.seat}`);

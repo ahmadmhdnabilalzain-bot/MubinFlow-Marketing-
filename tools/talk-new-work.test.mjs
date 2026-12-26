@@ -71,7 +71,7 @@ test('the try is on file before the maker is asked, two over all runs',
       dead = undefined;
       await run(talks);
       // every run is taken for dead at the ask
-      talks = structuredClone(dead ?? talks);
+      talks = jobTalks(structuredClone(dead ?? talks));
     }
     assert.equal(asked, 2);
     assert.equal(talkProblems(talks).length, 1);
@@ -100,7 +100,7 @@ test('a try whose run stopped is named too', async () => {
     act: onNewWork(() => 'the same', async () => {
       dead = structuredClone(filed);
     }) });
-  await run([]);
+  await run(jobTalks());
   assert.match(talkProblems(dead)[0], /try 1: the run stopped during it/);
 });
 

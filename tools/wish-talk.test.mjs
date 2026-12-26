@@ -1,5 +1,6 @@
 // The wish-check talk (LEDGER 4zh): code's finding is an event, and every
 // line a seat is filed as saying came from that seat's own call.
+import { jobTalks } from './lib/had-testkit.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -20,7 +21,7 @@ const say = async (seat, system) => {
 
 test('code finds the breach as an event; the seats speak for themselves',
   async () => {
-    const held = {};
+    const held = { talks: jobTalks() };
     await settleWishes({ caption: 'Come and see it' }, { id: 'o1/wish',
       check, held, say, mend: async () => ({ caption: 'Come and try it' }) });
     const turns = held.talks[0].turns.map((x) => [x.kind, x.by, x.text]);
@@ -34,7 +35,7 @@ test('code finds the breach as an event; the seats speak for themselves',
 
 test('a director who accepts a piece code still refuses ends nothing',
   async () => {
-    const held = {};
+    const held = { talks: jobTalks() };
     const bad = { caption: 'Come and see it' };
     await assert.rejects(settleWishes(bad, { id: 'o1/wish', check, held,
       say, mend: async () => bad }), /breaks a standing wish/);

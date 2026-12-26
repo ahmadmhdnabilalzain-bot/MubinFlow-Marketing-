@@ -24,6 +24,10 @@ export const atHome = (talks, home) => {
   return talks;
 };
 
+/** A list no road has placed lies where its caller says its rows go. */
+export const atHomeIfNone = (talks, home) => homes.has(talks) ? talks
+  : atHome(talks, home);
+
 /** Talk `talk` of `talks` takes the list's home: what its road said
  * stands over the file it happens to be kept in. */
 export function fromList(talks, talk) {

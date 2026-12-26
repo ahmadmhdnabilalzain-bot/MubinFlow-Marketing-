@@ -31,13 +31,13 @@ test('a no twice keeps the talk open and holds the work', async () => {
 });
 
 test('a no then a yes is confirmed, the no kept', async () => {
-  const t = await run([], [no, yes, yes]);
+  const t = await run(jobTalks(), [no, yes, yes]);
   assert.equal(t.state, 'confirmed');
   assert.ok(t.turns.some((x) => x.text === 'I do not accept.'));
 });
 
 test('plain words with no flag close nothing', async () => {
-  const t = await run([], ['I do not accept this.']);
+  const t = await run(jobTalks(), ['I do not accept this.']);
   assert.notEqual(t.state, 'confirmed');
 });
 

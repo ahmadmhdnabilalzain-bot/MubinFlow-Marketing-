@@ -49,7 +49,7 @@ test('a ruling with no flag is paid for twice in all, on record',
       save: () => { saved = structuredClone(talks); } });
     await assert.rejects(settle(talks, bare), /no ruling of stands/);
     assert.equal(bought, 2);
-    const kept = structuredClone(saved);
+    const kept = jobTalks(structuredClone(saved));
     await assert.rejects(settle(kept, bare), /a person/);
     await assert.rejects(settle(kept, bare), /a person/);
     assert.equal(bought, 2, 'a later run buys nothing');

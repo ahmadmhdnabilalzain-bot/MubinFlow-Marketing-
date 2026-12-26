@@ -29,6 +29,7 @@ test('loop review: the same text after a ruling holds', async () => {
       status: 'applied' }], text: 'draft v1' }) });
   await assert.rejects(generate(job(), { config: config(false),
     render: fakeRender(), model, part: { had: null, done: () => {},
+      job: 'J-test', rows: fs.mkdtempSync(path.join(os.tmpdir(), 'rn-')),
       save: (p) => saved.push(structuredClone(p.record.talks)) } }), HOLDS);
   assert.ok(clean(saved.at(-1)));
 });

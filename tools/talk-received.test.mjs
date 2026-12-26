@@ -60,7 +60,7 @@ test('runs that die at the ask are counted: three in all', async () => {
   const w = world({ reads: [new Error('OUTAGE')] });
   for (let n = 0; n < 3; n += 1) {
     await assert.rejects(w.run(), /OUTAGE/);
-    w.talks = structuredClone(w.dead);
+    w.talks = jobTalks(structuredClone(w.dead));
   }
   const talk = await w.run();
   assert.equal(w.asks, 3);
