@@ -6,8 +6,11 @@ import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { runCardStep } from './lib/card-steps.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
+import { producerSays } from './lib/site-used.mjs';
 
 for (const nth of [1, 2, 3, 4]) {
   test(`stopped at order write ${nth} of the picture step`, async () => {
@@ -32,3 +35,26 @@ for (const nth of [1, 2, 3, 4]) {
       .map((t) => t.id), []);
   });
 }
+
+test('a producer who answers neither settled nor open: held, one row',
+  async () => {
+    const order = { jobNumber: 'job-1' };
+    const ctx = { order, jobNumber: 'job-1', save: () => {},
+      cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'used-')),
+      seat: async ({ step }) => {
+        if (step === 'used-read') return 'Hmm.';
+        if (step === 'used-answer') {
+          return '{"wrong":false,"words":"It is right."}';
+        }
+        return JSON.stringify({ 'business-read@1': { wrong: true,
+          words: 'The date is off.' }, own: { wrong: false } });
+      } };
+    const sources = [{ at: 'business-read@1', artifact: 'business-read',
+      version: 1, maker: 'marketing-strategist', text: 'A read.' }];
+    for (let run = 0; run < 3; run += 1) {
+      const got = await producerSays(ctx, 'concept-cards',
+        'generation-specialist', null, sources);
+      assert.match(got.hold ?? '', /not confirmed/);
+      assert.equal(order.approvals.length, 1);
+    }
+  });

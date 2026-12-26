@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { askOrSilent } from './talk-ask.mjs';
 import { rowOn, rowsOff } from './held-file.mjs';
 import { keyOf } from './site-seat.mjs';
 import { bossTalk, verdictOf } from './talk-seat.mjs';
@@ -173,6 +174,10 @@ const openDoubt = (talks, source, agent) => {
     && (t.id === base || t.id.startsWith(`${base}#`)))?.question;
 };
 
+const readable = (text) => {
+  try { return verdictOf(text); } catch { return undefined; }
+};
+
 /** The doubt to the source's maker and back until the producer confirms
  * (three rounds, then the manager): `{ words }`, the producer's last, or
  * `{ why }` the source may not be built on. */
@@ -183,10 +188,11 @@ async function talked(ctx, agent, source, doubt) {
     channel: 'hand-over', opener: agent, answerer: source.maker,
     about: doubt, save: ctx.save, material: () => source.text,
     again: (_q, now) => makerSays(ctx, source, now),
-    read: async (t) => (disowned(t) ? LATER
-      : verdictOf(await say(ctx, agent, 'used-read',
-        `${heard(source, t)}\n\nAnswer one JSON object: {"settled":`
-        + `true|false,"words":"…"}. ${holds('approval', 'change')}`))),
+    // neither settled nor open is no answer: asked again, then held
+    read: async (t) => (disowned(t) ? LATER : askOrSilent(t, t.asker,
+      () => say(ctx, agent, 'used-read', `${heard(source, t)}\n\nAnswer `
+        + 'one JSON object: {"settled":true|false,"words":"…"}. '
+        + holds('approval', 'change')), readable, ctx.save)),
     // a ruling waits for the source's writer (site-ruled.mjs)
     act: async () => LATER,
     ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
