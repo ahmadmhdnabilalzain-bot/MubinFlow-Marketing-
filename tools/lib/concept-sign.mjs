@@ -12,6 +12,7 @@ import { markOf } from './make-util.mjs';
 import { passedReview, scoreOf, verdictOf }
   from './make-rules.mjs';
 import { directorSignOff } from './visual-flow-records.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 const ART = 'website-concept';
 const fail = (code, message) => ({ ok: false, code, message });
@@ -42,7 +43,7 @@ export async function signConcept({ file, flow }) {
   }
   const { version } = JSON.parse(text).envelope;
   const recFile = path.join(docsDir(file), `${ART}-sign-off.json`);
-  fs.writeFileSync(recFile, JSON.stringify(directorSignOff(order, made, {
+  writeAtomic(recFile, JSON.stringify(directorSignOff(order, made, {
     version, model: /^Model: (\S+)\s*$/m.exec(review)?.[1] }), null, 2));
   const why = await refusedBy(flow, ['step', file, recFile, '--doc', doc]);
   if (signedNow(readOrder(file), ART)) return { ok: true };

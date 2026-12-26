@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { ruled } from './lib/had-testkit.mjs';
+import { ruled, jobTalks } from './lib/had-testkit.mjs';
 import { test } from 'node:test';
 import { haveOf, LATER, settle, talkProblems } from './lib/talks.mjs';
 
@@ -21,7 +21,7 @@ const run = (talks, replies, seen = []) => settle(talks, { id: 'J/x',
   } });
 
 test('a no twice keeps the talk open and holds the work', async () => {
-  const talks = [];
+  const talks = jobTalks();
   const seen = [];
   const t = await run(talks, [no], seen);
   assert.notEqual(t.state, 'confirmed');
@@ -32,13 +32,13 @@ test('a no twice keeps the talk open and holds the work', async () => {
 });
 
 test('a no then a yes is confirmed, the no kept', async () => {
-  const t = await run([], [no, yes, yes]);
+  const t = await run(jobTalks(), [no, yes, yes]);
   assert.equal(t.state, 'confirmed');
   assert.ok(t.turns.some((x) => x.text === 'I do not accept.'));
 });
 
 test('plain words with no flag close nothing', async () => {
-  const t = await run([], ['I do not accept this.']);
+  const t = await run(jobTalks(), ['I do not accept this.']);
   assert.notEqual(t.state, 'confirmed');
 });
 

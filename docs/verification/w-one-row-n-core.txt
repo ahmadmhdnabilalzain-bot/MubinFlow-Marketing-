@@ -1,0 +1,8 @@
+claude/w-one-row-n: note for the join into core
+
+Join order: the door first (claude/w-talks-i3, 75703e9bdd or later), then
+this branch.
+
+Without the door, tests of this branch that read a held row's reason are
+red: the reason is handed over (talk home, `reason`) and only the door
+writes it on the row. They turn green at the join.

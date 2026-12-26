@@ -32,14 +32,14 @@ export function drawingDoors(k) {
     business: (await briefOf(c, o)).business });
   const doorOf = (o, more) => peopleDoor ?? falDoor({ job: jobOf(o),
     dir: jobDir(jobsRoot, jobOf(o)), ...more });
-  const sceneDoor = async (c, o, w, cover, keepIt, pin) => sceneSet({ w,
-    cover, pin, who: await whoOf(c, o), keep: keepIt,
+  const sceneDoor = async (c, o, w, cover, keepIt, pin, id) => sceneSet({ w,
+    cover, pin, piece: id, who: await whoOf(c, o), keep: keepIt,
     doors: doorsOf(doorOf(o), jobDir(jobsRoot, jobOf(o))),
     edit: async (a) => doorOf(o, { blankScreens: a.blankScreens })
       .edit(a) });
   // the cover: who it shows is cast from written fields; a refusal for
   // age rewrites the scene and never stops the order
-  const coverShot = async (c, o, w, words) => {
+  const coverShot = async (c, o, w, words, id) => {
     const base = isFilm(w) ? null : personOf(w, await whoOf(c, o));
     const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
     // a test's own picture maker asks no seat
@@ -56,7 +56,7 @@ export function drawingDoors(k) {
         ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
         planCheck: (full) => picturePromptFaults({ ...w, picture: scene },
           full),
-        dir: jobDir(jobsRoot, jobOf(o)) });
+        dir: jobDir(jobsRoot, jobOf(o)), piece: `${id} cover` });
         if (r.underAge) throw new AgeRefused(r.why);
         return r;
       } });
@@ -69,11 +69,12 @@ export function drawingDoors(k) {
     scenes: sceneDoor,
     monitors: monitorsOf({ brandFor, seeScreens, door, talksOf, talkSay }),
     chosen: (c, o, w) => lockedShot(w, jobDir(jobsRoot, jobOf(o))),
-    own: async (c, o, w, keep, pin, see) => ownScenes({ w, keep, pin, see,
+    own: async (c, o, w, keep, pin, see, id) => ownScenes({ w, keep, pin, see,
+      piece: id,
       who: await whoOf(c, o),
       doors: doorsOf(doorOf(o), jobDir(jobsRoot, jobOf(o))),
       doorFor: () => doorOf(o, { blankScreens: true }) }),
-    make: (c, o, w, words = '') => coverShot(c, o, w, words),
+    make: (c, o, w, words = '', id) => coverShot(c, o, w, words, id),
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business,

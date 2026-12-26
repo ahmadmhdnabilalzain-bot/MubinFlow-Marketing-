@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { cardFacts, cardRefs } from './card-preview.mjs';
+import { holdFor, unreadFaults } from './needed-file.mjs';
 import { standInWriter, writerModel } from './card-prompt-write.mjs';
 import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
@@ -158,7 +159,10 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
   if (paid && !opts['job-number']) {
     return refuse('REFUSED: a paid run needs --job-number (its spend line)');
   }
-  const { cards, i } = inputsOf(orderFile, opts, io.read(orderFile));
+  const order = io.read(orderFile);
+  const unread = holdFor(orderFile, opts['job-number'], unreadFaults(order));
+  if (unread.length) return refuse(`REFUSED: ${unread.join('; ')}`);
+  const { cards, i } = inputsOf(orderFile, opts, order);
   const model = readerModel();
   const concept = paid ? conceptOf(i.order) : null;
   if (concept && stillOnly(concept, i.order)

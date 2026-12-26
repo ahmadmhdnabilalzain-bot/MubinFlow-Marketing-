@@ -1,0 +1,18 @@
+Step 2, the one door: a run on stand-in seats (no real model).
+Real chat ask, talk engine and door.
+
+1. a chat with a client and no job
+  run ends: generation loop refused: talk chat/reply: quality-reviewer with
+copywriter is answered, not confirmed (quality-reviewer still asks: Still
+wrong.)
+  C-0001 copywriter Talk chat/reply is held: talk chat/reply:
+quality-reviewer with copywriter is answered, not confirmed (quality-reviewer
+still asks: Still wrong.).
+2. a chat with neither job nor client
+  run ends: talk chat/reply is held and tells nobody: it is filed in no job,
+so its road must name one (talk-home atHome)
+3. ruled, the maker has not acted; nextRun true
+    (no row)
+3. ruled, the maker has not acted; nextRun false
+  J-7 creative-director Talk J-7/direction is held: talk J-7/direction:
+copywriter with creative-director is ruled and not acted on.

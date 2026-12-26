@@ -48,7 +48,7 @@ function keptSeer(see, fileOf) {
   });
 }
 
-/** `make(c, o, w, words)` pays the picture maker; `finish(c, o, id, w, r)`
+/** `make(c, o, w, words, id)` pays the picture maker; `finish(c, o, id, w, r)`
  * lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
  * own screens, or nothing. `scenes(c, o, w, cover, keep, pin)`: the
  * pictures of the slides that carry their own. `monitors(c, o)`: { desktop,
@@ -71,7 +71,7 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
         w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),
-      () => make(c, o, w, words));
+      () => make(c, o, w, words, id));
       return { ...r, blank: r.bytes };
     });
     // a cover of the client's own screens is drawn free, never bought
@@ -82,8 +82,8 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     // screens still blank, never from a stand-in
     const keep = (name, what, mk) => paidFor(fileOf(name, what), mk);
     const more = r.standIn ? {} : { ...await scenes?.(c, o, w,
-      r.blank ?? r.bytes, keep, pin),
-    ...await own?.(c, o, w, keep, pin, keptSeer(m?.see, fileOf)) };
+      r.blank ?? r.bytes, keep, pin, id),
+    ...await own?.(c, o, w, keep, pin, keptSeer(m?.see, fileOf), id) };
     const f = await finish(c, o, id, w, { ...r, scenes: more });
     return { ...r, ...f, bytes: r.bytes, scenes: more };
   };

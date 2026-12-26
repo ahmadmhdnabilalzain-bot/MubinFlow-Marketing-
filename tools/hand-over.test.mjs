@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { handOverProblems, handOvers, runHandOvers }
   from './lib/hand-over.mjs';
+import { later } from './lib/hand-over-later-testkit.mjs';
 import { orderTalkProblems } from './lib/talk-gate.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
 import { barSaid, fakeCommand } from './lib/open-talk-testkit.mjs';
@@ -67,6 +68,9 @@ test('a lost run leaves the order held, and is taken up', async () => {
   await assert.rejects(runHandOvers(w.file, {},
     { ask: async () => { throw new Error('lost run'); } }), /lost run/);
   assert.ok(handOverProblems(w.order()).length > 0);
+  // asked again at its time, not at once
+  await runHandOvers(w.file, {}, { ask: async () => assert.fail('early') });
+  later(w.file, 11);
   assert.deepEqual(await runHandOvers(w.file, {},
     { ask: async () => ({ text: usable() }) }), []);
 });

@@ -19,7 +19,7 @@ import { marketingReadView, type MarketingView } from "./orchestrator-facts";
 import {
   MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
 } from "./orchestrator-reviewers";
-import { marketingRowsOver, marketingStandingRow }
+import { marketingNoTalkRows, marketingRowsOver }
   from "./standing-row";
 import { marketingFiling, type MarketingToolEnv } from "./toolhost-types";
 
@@ -136,12 +136,11 @@ export async function marketingMoveStored(env: MarketingToolEnv,
   if (!done.ok && done.code === "no-talk") {
     const now = await ports.clock.now();
     // the words whole, in as many rows as they need
-    const parts = `${run.agent}: ${done.message}`.match(/[\s\S]{1,400}/g)!;
-    for (const [n, part] of now.ok ? parts.entries() : []) {
-      await marketingStandingRow(ports.store, run.client, {
-        subject: `no-talk ${ref.artifact}@${ref.version} ${run.agent} ${n + 1}`,
-        what: "a verdict found no talk", head: "a verdict found no talk:",
-        why: part }, (now as { instant: string }).instant);
+    if (now.ok) {
+      await marketingNoTalkRows(ports.store, run.client,
+        `${ref.artifact}@${ref.version} ${run.agent}`,
+        `${run.agent}: ${done.message}`,
+        (now as { instant: string }).instant);
     }
   }
   return done;

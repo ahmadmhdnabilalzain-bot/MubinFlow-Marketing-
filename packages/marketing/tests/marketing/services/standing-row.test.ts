@@ -3,7 +3,8 @@
 // shortened aloud; rows whose cause is gone close.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingMemoryStore, marketingRowsOver,
+  marketingAnswerAlarm, marketingMemoryStore, marketingNoTalkRows,
+  marketingRowsOver,
   marketingShown, marketingStandingRow,
 } from "../../../src/marketing";
 
@@ -77,5 +78,38 @@ describe("a standing row", () => {
     await marketingRowsOver(r.store, C, "which-order copy ", "found",
       { now: async () => ({ ok: true, instant: at(1) }) });
     expect((await r.row()).closedAt).toBeDefined();
+  });
+
+  it.each([440, 2000])("loses no character of %i a reviewer wrote",
+    async (size) => {
+      const store = marketingMemoryStore();
+      const words = Array.from({ length: size }, (_, i) =>
+        "abcdefghij"[i % 10]).join("");
+      await marketingNoTalkRows(store, C, "copy@1 editor", words, at(0));
+      const l = await store.list(C, "alarm");
+      const kept = (l.ok ? l.records.map((x) => x.record) : [])
+        .sort((a, b) => Number(a.subject.split(" ").at(-1))
+          - Number(b.subject.split(" ").at(-1)))
+        .map((a) => a.figures.replace("a verdict found no talk: ", ""));
+      expect(kept.join("")).toBe(words);
+    });
+
+  it("counts the days it has stood at each telling", async () => {
+    const r = rig("x 3");
+    await r.pass(0, "still so");
+    await r.answer(1);
+    await r.pass(26, "still so");
+    await r.pass(121, "still so");
+    expect((await r.row()).figures).toContain("Standing 5 days");
+  });
+
+  it("rests an answered row though its words were long", async () => {
+    const store = marketingMemoryStore();
+    const long = { subject: "x 4", what: "m", head: "h".repeat(200),
+      why: "w".repeat(230) };
+    await marketingStandingRow(store, C, long, at(0));
+    await marketingAnswerAlarm(store, C, "talk-held", "x 4", at(1),
+      "account-manager", { kind: "reason", words: "seen" });
+    expect(await marketingStandingRow(store, C, long, at(2))).toBe("rests");
   });
 });

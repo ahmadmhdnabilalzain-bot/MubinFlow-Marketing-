@@ -90,7 +90,8 @@ function broughtUp(was: MarketingAlarm, now: MarketingAlarm) {
   }
   return { ...kept, figures: now.figures, clientWords: now.clientWords,
     ...history.length ? { history } : {},
-    ...now.waitsOn ? { waitsOn: now.waitsOn } : {} };
+    ...now.waitsOn ? { waitsOn: now.waitsOn } : {},
+    ...now.cause ? { cause: now.cause } : {} };
 }
 
 /** The row of a talk's first hold, where `subject` names a later one: the
@@ -105,7 +106,7 @@ async function firstHold(store: MarketingStore, client: string,
 
 type Held = [what: string, figures: string, at: string];
 type Rest = [owner?: MarketingAlarm["owner"] | undefined,
-  waitsOn?: WaitsOn | undefined];
+  waitsOn?: WaitsOn | undefined, cause?: string | undefined];
 
 /** Who takes the answer is part of the call: a shelf, or the talk whose
  * own row it is. A call with neither does not typecheck. */
@@ -116,7 +117,7 @@ export async function marketingHeldAlarm(store: MarketingStore,
   | [subject: string, ...held: Held, shelf: Shelf, ...rest: Rest]):
 Promise<boolean> {
   const [named, what, figures, at, shelf,
-    owner = "account-manager", waitsOn] = row;
+    owner = "account-manager", waitsOn, cause] = row;
   const subject = typeof named === "string" ? named : named.subject;
   const ofTalk = typeof named === "string" ? undefined : named.talk.id;
   const first = await firstHold(store, client, subject);
@@ -126,7 +127,7 @@ Promise<boolean> {
     figures,
     clientWords: marketingAlarmWords("talk-held", what),
     owner, ...shelf ? { shelf } : {}, ...ofTalk ? { ofTalk } : {},
-    ...waitsOn ? { waitsOn } : {} });
+    ...waitsOn ? { waitsOn } : {}, ...cause ? { cause } : {} });
   const w = await store.create(client, "alarm", alarm);
   if (w.ok) return true;
   if (w.code !== "exists") return false;
@@ -137,7 +138,8 @@ Promise<boolean> {
     const was = got.record;
     const open = was.closedAt === undefined && was.answer === undefined;
     if (was.answer !== undefined && !opensAgain(was, alarm)) return true;
-    if (open && was.figures === alarm.figures && was.waitsOn === waitsOn) {
+    if (open && was.figures === alarm.figures && was.waitsOn === waitsOn
+      && was.cause === alarm.cause) {
       return true;
     }
     if ((await store.replace(client, "alarm", broughtUp(was, alarm),

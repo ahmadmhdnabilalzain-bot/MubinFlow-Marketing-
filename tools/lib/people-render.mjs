@@ -59,7 +59,7 @@ function planOf({ m, check, model, size, prompt, ratio, uploads }) {
 
 /** One render on fal of an endpoint, metered under the job. */
 export async function renderPeople({ model, size, prompt, ratio, uploads,
-  step, planId, job, dir, d }) {
+  step, planId, job, dir, d, work }) {
   await admit(prompt, d.read ?? makeReader({ job, dir, ask: d.small }),
     { editing: uploads.length > 0 });
   const u = await import('./usage.mjs');
@@ -70,7 +70,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   const ctx = { client: 'agency', key: 'x', http: d.http ?? u.gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-    references: [], planId, checklist: files,
+    references: [], planId, checklist: files, ...(work && { work }),
     ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await u.withUsage({ actions: ACTIONS, job, step,
     role: 'generation-specialist',
@@ -78,6 +78,8 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
   () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
-  keptThenLetGo(dir, got);
-  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
+  // copies are saved now; the job stays readable until the take is filed
+  keptThenLetGo(dir, { ...got, stored: undefined });
+  return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
+    stored: got.stored };
 }

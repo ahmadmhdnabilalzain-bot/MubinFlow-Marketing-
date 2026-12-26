@@ -9,6 +9,7 @@
 import { ASKINGS } from './talk-ask.mjs';
 import { managerOwes, RULE_AGAIN } from './talk-manager.mjs';
 import { askerOwes } from './talk-asker.mjs';
+import { makerOwes, NOTHING_NEW } from './talk-held.mjs';
 import { reasked } from './talk-ruling.mjs';
 
 /** The come-back rhythm, in minutes after the hold; the last repeats. */
@@ -25,7 +26,8 @@ const sinceRelease = (t) => t.turns
 const minutes = (a, b) => (Date.parse(b) - Date.parse(a)) / 60_000;
 
 /** A turn that records somebody's silence. */
-const quiet = (x) => (x.refusal && x.silent) || x.text === RULE_AGAIN;
+const quiet = (x) => (x.refusal && x.silent) || x.text === RULE_AGAIN
+  || x.text.startsWith(NOTHING_NEW);
 
 /** The turn that holds `t` now and may be asked again, or nothing. */
 function silence(t, rerun) {
@@ -33,7 +35,8 @@ function silence(t, rerun) {
   // the manager's: also with no ruling yet, and on the new work
   if (managerOwes(t)) return now.findLast(quiet);
   if (askerOwes(t)) return now.findLast(quiet);
-  if (t.state === 'confirmed') return undefined;
+  // ruled on and not acted on: the maker's try comes back the same way
+  if (t.state === 'confirmed') return makerOwes(t);
   const open = now.slice(now.findLastIndex((x) => x.reasked) + 1)
     .filter((x) => x.refusal);
   return rerun || open.every((x) => x.silent) ? open.at(-1) : undefined;

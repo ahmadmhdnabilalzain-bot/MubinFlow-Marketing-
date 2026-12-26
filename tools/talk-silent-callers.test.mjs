@@ -10,7 +10,7 @@ import './lib/ts-load.mjs';
 import { actOn } from './lib/approval-talks.mjs';
 import { onRuling } from './lib/film-bar-talk.mjs';
 import { reviewTalk } from './lib/gen-loop-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, jobTalks, ruled } from './lib/had-testkit.mjs';
 import { ruledRework } from './lib/interaction-ruling.mjs';
 import { silent } from './lib/talk-ruling.mjs';
 import { LATER, settle } from './lib/talks.mjs';
@@ -22,7 +22,7 @@ const YES = '{"settled":true,"words":"It is right now."}';
 /** A talk ruled against its maker and confirmed, the ruled work not yet
  * made: `act: later` says so. */
 async function ruledOn(channel) {
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: `${channel}:website-design:up:1`, channel,
     opener: 'creative-director', answerer: 'copywriter', about: 'x',
     answer: 'y', spent: true, read: async () => LATER,

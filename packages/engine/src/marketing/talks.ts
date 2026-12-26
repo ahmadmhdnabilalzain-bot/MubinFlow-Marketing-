@@ -5,6 +5,7 @@
 // refuse. Silence, time or a finished task is never a confirmation. A
 // cancelled task hands the matter back to the opener, to be confirmed or
 // opened again from the start.
+import { marketingTalkTookBack } from "./talk-take-back";
 import {
   MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
   MARKETING_TALK_RULING_ASKS, marketingSeatsAbove, type MarketingConsult,
@@ -385,7 +386,9 @@ export function marketingTalkRuleAnswer(t: MarketingTalk, by: string,
     return no("no ruling is being confirmed");
   }
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
-  if (t.stands === false && stands) return no(LIFTS);
+  if (t.stands === false && stands && !marketingTalkTookBack(t)) {
+    return no(LIFTS);
+  }
   return yes({ ...add(t, t.ruler, "ruling", text, at),
     answer: t.answer?.split("\n").includes(text) ? t.answer
       : `${t.answer}\n${text}`, answeredAt: at, stands });
@@ -397,7 +400,7 @@ export function marketingTalkRuledAgain(t: MarketingTalk, by: string,
   text: string, at: string, stands: boolean): MarketingTalkMove {
   if (!marketingTalkDue(t)) return no("no ruling waits to be acted on");
   if (by !== t.ruler) return no(`only ${t.ruler} rules this talk`);
-  if (stands) return no(LIFTS);
+  if (stands && !marketingTalkTookBack(t)) return no(LIFTS);
   return yes({ ...add(t, t.ruler, "ruling", text, at), state: "answered",
     answer: `${t.answer}\n${text}`, answeredAt: at, stands });
 }

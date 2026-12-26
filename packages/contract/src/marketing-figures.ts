@@ -255,6 +255,8 @@ const AlarmRow = z.strictObject({
   closedAt: Timestamp.optional(),
   /** What closed a held matter's row. */
   closedWhy: text(1, 400).optional(),
+  /** A key of what the row stands for, whatever its words. */
+  cause: z.string().max(64).optional(), // bound: id
   /** The talk whose own row this is: the talk takes the answer. */
   ofTalk: z.string().min(1).max(200).optional(), // bound: id
   /** Its writer named no shelf: filed with "run", to be answerable. */
