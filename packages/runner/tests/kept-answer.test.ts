@@ -69,4 +69,16 @@ describe("a kept answer", () => {
     await keptAnswer(ask, pay("yes"), took);
     expect(paid).toBe(2);
   });
+
+  it("is asked once more where it was lost on the way", async () => {
+    paid = 0;
+    await run("e", () => keptAnswer(ask, async () => {
+      paid += 1;
+      throw new Error("lost in flight");
+    }, took)).catch(() => {});
+    for (let n = 0; n < 3; n += 1) {
+      await run("e", () => keptAnswer(ask, pay("yes"), took));
+    }
+    expect(paid).toBe(2);
+  });
 });
