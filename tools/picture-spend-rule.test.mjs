@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { rowGone } from './lib/held-file.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
 
 const STEP = 'website-visuals';
@@ -76,9 +77,14 @@ const times = async (w, n) => {
   return got;
 };
 
-for (const [name, seat] of [
-  ['ruled against', { taste: true, stands: false }],
-  ['a hard fault ruled for', { taste: false, stands: true }],
+const TALK = 'website-visuals/picture';
+const REFUSED = 'website-visuals/picture-refused';
+const matters = (w) => w.rows().map((r) => r.matter).sort();
+
+for (const [name, seat, held] of [
+  // the talk itself is held too: each hold has its row and its reason
+  ['ruled against', { taste: true, stands: false }, [TALK, REFUSED]],
+  ['a hard fault ruled for', { taste: false, stands: true }, [REFUSED]],
 ]) {
   test(`refused twice, ${name}: one new picture, held, nothing composed`,
     async (t) => {
@@ -88,9 +94,24 @@ for (const [name, seat] of [
       assert.equal(w.makes, 1, 'never a third paid make');
       assert.deepEqual(w.order().signed, ['website-concept']);
       assert.ok(!w.order().records.some((r) => r.composed));
-      assert.equal(w.rows().length, 1, 'held with no row');
+      assert.deepEqual(matters(w), held);
     });
 }
+
+test('two holds on one step: lifting one leaves the other', async (t) => {
+  const w = world(t, { taste: true, stands: false, verdict: refused });
+  await times(w, 5);
+  const [talk, own] = [TALK, REFUSED]
+    .map((m) => w.rows().find((r) => r.matter === m));
+  assert.notEqual(talk.why, own.why);
+  assert.match(own.why, /client's own photo/);
+  rowGone(w.file, TALK);
+  assert.deepEqual(matters(w), [REFUSED]);
+  await w.run();
+  assert.deepEqual(matters(w), [TALK, REFUSED]);
+  rowGone(w.file, REFUSED);
+  assert.deepEqual(matters(w), [TALK]);
+});
 
 test('refused twice for taste, ruled for: signed on the ruling', async (t) => {
   const w = world(t, { taste: true, stands: true, verdict: refused });
@@ -106,8 +127,8 @@ test('held, then the client\'s photo arrives: on it goes, no make',
     const w = world(t, { taste: false, stands: false,
       verdict: () => ((readings += 1) > 2 ? 'approved' : 'changes-asked') });
     await times(w, 4);
-    assert.equal(w.rows().length, 1);
-    assert.match(w.rows()[0].why, /client's own photo, sent in the chat/);
+    assert.match(w.rows().find((r) => r.matter === REFUSED).why,
+      /client's own photo, sent in the chat/);
     // the upload road: the looked-at photo is on the signed intake
     const dir = path.dirname(w.file);
     const photo = path.join(dir, 'shop.png');

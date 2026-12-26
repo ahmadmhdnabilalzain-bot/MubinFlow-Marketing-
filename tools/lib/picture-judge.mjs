@@ -26,6 +26,8 @@ import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
 import { afterChanges, makeLeft, pointsOf, roundOf }
   from './picture-remake.mjs';
+import { rowGone } from './held-file.mjs';
+import { refusedMatter } from './picture-client.mjs';
 import { TASTE_IS, tasteOf } from './taste-class.mjs';
 import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
   from './picture-talk.mjs';
@@ -69,8 +71,11 @@ export async function signStep({ file, step, flow }, made,
   writeAtomic(file, `${JSON.stringify(withApproval(readOrder(file), step,
     uae(Date.now())), null, 2)}\n`);
   const why = await refusedBy(flow, ['step', file, recFile]);
-  return (readOrder(file).signed ?? []).includes(step) ? { ok: true }
-    : unsignedResult(step, why);
+  if (!(readOrder(file).signed ?? []).includes(step)) {
+    return unsignedResult(step, why);
+  }
+  rowGone(file, refusedMatter(step));
+  return { ok: true };
 }
 
 export const approvedFor = (review, version) =>

@@ -8,7 +8,8 @@ import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { makeLeft, makeSpent, remake } from './picture-remake.mjs';
-import { filePhoto, FREES, photoWaits } from './picture-client.mjs';
+import { filePhoto, FREES, photoWaits, refusedMatter }
+  from './picture-client.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -17,7 +18,6 @@ import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
 import { talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
-import { openRows } from './held-rows.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -122,10 +122,12 @@ export async function holdPicture(ctx, talk, said) {
     if (e.name !== 'TalkHeld') throw e;
     why = e.message;
   }
+  const byTalk = why !== undefined;
   why ??= talkProblems([talk])[0] ?? said ?? `talk ${talk.id} is not confirmed`;
-  if (!openRows(file, jobNumber).some((r) => r.matter === talk.id)) {
-    fileHeld(file, heldRow({ order: jobNumber, matter: talk.id,
-      seat: talk.to, why: `${step} is held: ${why}. ${FREES}`,
+  // the talk's hold has its row; the step's own hold has another
+  if (!byTalk || makeSpent(readOrder(file), step)) {
+    fileHeld(file, heldRow({ order: jobNumber, matter: refusedMatter(step),
+      seat: talk.to, why: `${step} is held: ${said ?? why}. ${FREES}`,
       at: new Date().toISOString() }));
   }
   return held(step, why);

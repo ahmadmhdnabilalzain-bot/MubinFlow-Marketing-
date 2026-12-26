@@ -13,6 +13,10 @@ import { fileRemade, makeSpent, roundOf } from './picture-remake.mjs';
 export const FREES = 'It is freed by the client\'s own photo, sent in the '
   + 'chat.';
 
+/** The matter of the step's own hold, where no talk is what holds it: a
+ * row apart from the talk's, so neither hides or lifts the other. */
+export const refusedMatter = (step) => `${step}/picture-refused`;
+
 /** A usable photo of the client's that the step has not yet carried. */
 function photoFor(order, step) {
   const used = [...order.records ?? [], ...order.superseded ?? []]
@@ -26,7 +30,7 @@ function photoFor(order, step) {
 export function photoWaits(file, step, jobNumber) {
   const order = readOrder(file);
   return openRows(file, jobNumber)
-    .some((r) => r.matter === `${step}/picture`)
+    .some((r) => [`${step}/picture`, refusedMatter(step)].includes(r.matter))
     && makeSpent(order, step) && Boolean(photoFor(order, step));
 }
 
