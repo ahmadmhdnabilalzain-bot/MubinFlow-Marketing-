@@ -150,6 +150,7 @@ async function run(reads, more = {}) {
         return { text: 'The lettering is what I could make.' };
       }
       read.push(q.files.map((f) => f.name));
+      more.during?.(out);
       const more1 = Array.isArray(more.read)
         ? more.read[Math.min(n, 1)] : more.read;
       return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
@@ -367,4 +368,15 @@ test('the reader\'s yes on a remade picture is the reader\'s own words',
     const [t] = r.talks;
     assert.equal(t.turns.at(-1).by, 'quality-reviewer');
     assert.equal(t.turns.at(-1).text, 'Now it is right.');
+  });
+
+test('bytes rewritten while the reader looks are not the judged picture',
+  async () => {
+    const swap = (out) => fs.writeFileSync(path.join(out,
+      `${card.id}-picture-1.png`), 'OTHER BYTES');
+    const r = await run([good], { during: swap });
+    assert.deepEqual(fs.readFileSync(path.join(r.dir, 'preview.png')), PNG);
+    const before = r.read.length;
+    await r.again();
+    assert.equal(r.read.length, before + 1, 'the new bytes are judged anew');
   });

@@ -4,6 +4,7 @@
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
 import { recordMade } from './picture-record.mjs';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cardRefs } from './card-preview.mjs';
@@ -90,18 +91,27 @@ async function attempt(card, k, d, paid, fix) {
 const stop = (why) => Object.assign(new Error(why.join('; ')),
   { stop: why });
 
-/** A filed picture's reading, made once; unread, the card stops with
- * the picture standing, to be read again. */
+const printOf = (bytes) => crypto.createHash('sha256').update(bytes)
+  .digest('hex');
+
+/** A filed picture's reading, made once for the bytes shown to the
+ * reader; other bytes are read anew. Unread, the card stops with the
+ * picture standing, to be read again. */
 async function readEntry(card, k, d, paid, entry) {
-  if (entry.faults) return entry;
   const png = fs.readFileSync(path.join(k.out, entry.file));
+  const print = printOf(png);
+  // the card shows these bytes, whatever the file holds later
+  k.shown.set(entry.file, png);
+  if (entry.faults && entry.print === print) return entry;
+  // a ruling on other bytes is none on these
+  if (entry.print && entry.print !== print) delete paid.verdict;
   k.sent ??= k.refs;
   const read = await readPicture(card, k, d, smallOf(png));
   if (read === null) throw stop(['the reader gave no readable answer']);
   k.lines = read.lines;
   const faults = readFaults(read, card, k.facts, k.ids);
   const judged = new Set(judgedFaults(read, k.ids));
-  Object.assign(entry, { said: k.said, faults,
+  Object.assign(entry, { said: k.said, faults, print,
     held: faults.filter((f) => !judged.has(f)) });
   paid.save();
   return entry;
@@ -132,7 +142,7 @@ export async function previewCard(card, i, d) {
   fs.mkdirSync(dir, { recursive: true });
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
-    facts: i.facts, rounds: 0, cost: 0,
+    facts: i.facts, rounds: 0, cost: 0, shown: new Map(),
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);
   // the writer sees the whole real screens, to choose their crops
@@ -169,7 +179,7 @@ async function decided(card, k, d) {
   }
   const shown = best(paid);
   const png = path.join(k.dir, 'preview.png');
-  fs.copyFileSync(path.join(k.out, shown.file), png);
+  fs.writeFileSync(png, k.shown.get(shown.file));
   recordMade(png, shown);
   // a ruling that stands lifts judgement, never what code holds, and only
   // once both sides have confirmed it
