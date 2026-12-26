@@ -238,3 +238,24 @@ manager with our app in place of a full team.
   release. A release while the ruling is unconfirmed waits unspent.
 - A take-back is a question of its own with its own field.
 - A talk that names no order holds every delivery of that one client.
+
+## Rulings of the lead, 26 December, 14:46Z to 15:16Z
+
+- One matching rule for every way out: the caller names the client, the
+  order and, for one piece, that piece. An open talk of an order holds all
+  about that order; only another piece of it goes when both name a piece.
+  Unknown = held. Another order is never held.
+- Before a charge: the provider's side is settled first, then all is read
+  again: approved, same version, print, amount, period. Else a new yes.
+- What goes to a client on a person's answer goes on a declared field, with
+  the print of the draft; no list of phrases decides a yes.
+- A client's yes is for the thing, version and use they were shown; a no, a
+  silence or an unclear word grants nothing, and nobody stands in for it.
+- A ruling is against the document version, for every reader; the asker's
+  confirmed reading signs the new version.
+- What was paid is filed the moment it arrives, before it is judged. A
+  counted try with nothing back is "lost", never "refused". A paid make that
+  breaks midway counts as a try.
+- An answer whose caller names no reader is kept unread, given back once to
+  a later run, accepted when that run goes on, else bought anew.
+- Marks, a bare object or a lone true/false are no words.
