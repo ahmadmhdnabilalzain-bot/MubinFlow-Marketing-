@@ -2,6 +2,7 @@
 // move, the task where the next agent makes its move; the gate that
 // keeps a task from ending while a talk waits for its agent; and the
 // hold on delivering an order while a talk is not confirmed.
+import { marketingTalkTask } from "./talks-unclosed";
 import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
   from "./talk-before-payment";
 import { type MarketingTask } from "@payroll/contract";
@@ -222,6 +223,21 @@ async function closeMoved(tx: Tx, t: MarketingTalk, moved: string) {
   return w.ok || unmoved(moved, w.message);
 }
 
+/** A talk's own task left waiting on a silent seat ends once the talk
+ * no longer waits for that seat. A wake makes a task of its own, so the
+ * one left waiting is found by the talk it waits on. */
+async function closeSilent(tx: Tx, t: MarketingTalk) {
+  const l = await tx.list(t.client, "task", (x) => x.state === "blocked"
+    && x.blockedReason === "consult" && marketingTalkTask(x)
+    && x.blockedNote === `waiting for consult ${t.id}`
+    && !marketingTalkWaits(t).includes(x.agent));
+  if (!l.ok) return false;
+  for (const { record } of l.records) {
+    if (!await closeMoved(tx, t, record.id)) return false;
+  }
+  return true;
+}
+
 /** The tasks of the next move, and the talk stored with their ids. */
 export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   version: number, at: MarketingTalkAfter) {
@@ -229,6 +245,9 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   const built = t.refs ?? (t.ref ? [t.ref] : []);
   if (at.moved && !await closeMoved(tx, t, at.moved)) {
     return marketingRefuse("store-failed", "the task did not close");
+  }
+  if (!await closeSilent(tx, t)) {
+    return marketingRefuse("store-failed", "a waiting task did not close");
   }
   for (const who of marketingTalkWaits(t)) {
     const opener = who === t.asker;

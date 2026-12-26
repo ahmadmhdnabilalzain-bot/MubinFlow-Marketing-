@@ -9,8 +9,11 @@ import {
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import type {
-  MarketingClock, MarketingNotify, MarketingStoreOps,
+  MarketingClock, MarketingNotify, MarketingStore, MarketingStoreOps,
 } from "../ports";
+import {
+  marketingAboutHeld, marketingTalkHeldAlarm,
+} from "./talks-held";
 import { marketingToldCut } from "./told-cut";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
@@ -75,8 +78,8 @@ async function silence(ops: MarketingStoreOps, client: string, id: string,
   if (!w.ok) throw new Error(w.message);
 }
 
-/** Once the turns are used up, the team is told, once for each talk, by
- * the talk and the two who hold it, and the silent seat is marked. */
+/** Once the turns are used up, the silent seat is marked, and the account
+ * manager and the operator are told, once for each talk. */
 export async function marketingTellUnclosed(
   p: { store: MarketingStoreOps; notify: MarketingNotify;
     clock: MarketingClock },
@@ -89,6 +92,10 @@ export async function marketingTellUnclosed(
   if (!now.ok) throw new Error("no time to mark the silence at");
   for (const c of owed.talks) {
     await silence(p.store, client, c.id, t.record.agent, now.instant);
+    if (!await marketingAboutHeld(p.store, c)
+      && !await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
+      `talk ${c.id}: ${t.record.agent} said nothing and is asked again`,
+      now.instant)) throw new Error(`talk ${c.id}: nobody was told`);
     await p.notify.put(client, { to: { kind: "operator" },
       kind: "operator-advice",
       refersTo: [c.id, `${c.asker}-with-${c.to}`],

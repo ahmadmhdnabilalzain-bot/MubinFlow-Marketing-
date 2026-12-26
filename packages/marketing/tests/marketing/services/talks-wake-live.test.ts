@@ -14,12 +14,18 @@ import {
   marketingWakeClient,
 } from "../../../src/marketing/services/talks-ask";
 import {
+  marketingExecuteStep,
+} from "../../../src/marketing/services/orchestrator-run";
+import {
   marketingAnswerAlarm,
 } from "../../../src/marketing/services/figures-learning";
 import {
   marketingTalkHeldSubject,
 } from "../../../src/marketing/services/talks-held";
-import { CLIENT, DATE, m2aRig, scriptOf } from "./m2a-kit";
+import {
+  marketingTaskId,
+} from "../../../src/marketing/services/orchestrator-todo";
+import { CLIENT, DATE, m2aRig, PERIOD, scriptOf } from "./m2a-kit";
 
 const SEAT = "creative-director", ASKER = "copywriter";
 const USAGE = { inputTokens: 1, outputTokens: 1, cachedTokens: 0 };
@@ -55,20 +61,50 @@ async function world(channel: MarketingTalk["channel"],
       instant: new Date(now).toISOString() }) } },
   deps: { run: r.host.capabilities.run, tools: r.tools, meter: r.meter } };
   const at = new Date(now).toISOString();
+  const taskOf = (by: string) => marketingTaskId(CLIENT, { kind: "start",
+    artifact: "consult" as never, version: 1, period: PERIOD,
+    by: by as never, key: "talk-1" });
   const open = marketingTalkOpen({ id: "talk-1", client: CLIENT, n: 1,
-    channel, opener: ASKER, to: SEAT, askerTask: "a1", consultTask: "c1",
+    channel, opener: ASKER, to: SEAT, askerTask: taskOf(ASKER),
+    consultTask: taskOf(boss === mute ? boss : SEAT),
     question: "Which offer?" }, at);
   await r.ports.store.create(CLIENT, "consult",
     side === "manager" ? { ...open, ruler: boss } : open);
   // the first asking, by the product's own asker
   await marketingTalkTaskAsker(env)(CLIENT, open,
     side === "manager" ? boss : SEAT);
-  const list = async <K extends "consult" | "document" | "alarm">(k: K) => {
+  const list = async <
+    K extends "consult" | "document" | "alarm" | "task">(k: K) => {
     const l = await r.ports.store.list(CLIENT, k);
     if (!l.ok) throw new Error(l.message);
     return l.records.map((x) => x.record);
   };
-  return { seats, mute, list, store: r.ports.store,
+  /** The seat's own task carries the talk: run while it is queued. */
+  const carried = async () => {
+    // the first asking may have made the seat's task already
+    const had = (await list("task")).find((t) => t.agent === mute
+      && t.state === "queued");
+    const id = had?.id ?? taskOf(mute);
+    if (!had) {
+      const made = await r.ports.store.create(CLIENT, "task", { id,
+        client: CLIENT, agent: mute, artifact: "consult" as never,
+        version: 1, key: "talk-1", todo: "Move the talk.", step: "start",
+        builtFrom: [], period: PERIOD, state: "queued", createdAt: at });
+      if (!made.ok) throw new Error(made.message);
+    }
+    const task = async () => (await list("task")).find((t) => t.id === id)!;
+    for (let n = 0; n < 6 && (await task()).state === "queued"; n += 1) {
+      const t = await task();
+      await marketingExecuteStep(env.ports as never, env.deps as never,
+        { task: t, paid: false, step: { kind: "start",
+          artifact: "consult" as never, version: t.version,
+          period: t.period, by: mute as never, key: "talk-1" } },
+        { skipped: false, ran: [], stopped: [], waiting: [],
+          boundReached: false });
+    }
+    return task;
+  };
+  return { seats, mute, list, carried, store: r.ports.store,
     talk: async () => (await list("consult"))[0] as MarketingTalk,
     /** A timer pass `min` later; how many seats it ran. */
     pass: async (min: number) => {
@@ -147,4 +183,26 @@ describe.each(CHANNELS)("%s, gone up", (channel) => {
       [x.to, x.handUp])])).toEqual([["account-manager",
       [["operations-manager", 1]]]]);
   });
+});
+
+// A silence on a talk a task carries never ends in a dead task: the talk
+// waits on its own clock, the account manager is told once, and the task
+// is not run again by its own count.
+describe.each(CHANNELS)("%s, carried by a task", (channel) => {
+  it.each(SIDES)("a silent %s: task waits, told once, and it ends",
+    async (side) => {
+      const w = await world(channel, side);
+      const task = await w.carried();
+      expect([(await task()).state, (await task()).blockedReason])
+        .toEqual(["blocked", "consult"]);
+      expect((await w.list("alarm")).map((a) => [a.owner, a.subject]))
+        .toEqual([["account-manager", "talk talk-1"]]);
+      expect(marketingTalkWakeAt(await w.talk())).toBeDefined();
+      w.seats.quiet = false;
+      await w.pass(15);
+      for (let n = 0; n < 4; n += 1) await w.pass(1);
+      expect((await w.talk()).state).toBe("confirmed");
+      expect((await task()).state).toBe("done");
+      expect(await w.list("alarm")).toHaveLength(1);
+    });
 });

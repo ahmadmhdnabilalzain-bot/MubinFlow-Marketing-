@@ -1,5 +1,5 @@
 // A seat that ends its run without closing its talk is really asked
-// again, and after its last turn the task stops, loudly (4sm). On the
+// again, and after its last turn its task waits on the talk, loudly (4sm). On the
 // real host and queue: a finished run is never handed back as a new one.
 import { describe, expect, it } from "vitest";
 import { workRound } from "@payroll/marketing-queue";
@@ -72,15 +72,25 @@ async function consults(h: Awaited<ReturnType<typeof world>>["h"]) {
 }
 
 describe("a seat that stays silent on its talk", () => {
-  it("is asked afresh each turn, then the task stops", async () => {
+  it("is asked afresh each turn, then the task waits", async () => {
     asked = 0;
     const { h, clock, walk, end } = await talking();
     for (let i = 0; i < TURNS + 3; i++) {
       await walk();
       clock.add(3_600_000);
     }
-    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     expect(asked).toBe(TURNS);
+    // and it never ends dead: the account manager has its one row
+    for (let i = 0; i < 8; i++) {
+      clock.add(86_400_000);
+      await walk();
+    }
+    const rows = await h.ports.store.list(CLIENT, "alarm",
+      (a) => a.subject.startsWith("talk "));
+    expect(rows.ok && rows.records.map((a) => a.record.owner))
+      .toEqual(["account-manager"]);
+    expect((await consults(h))[0]).toEqual(["blocked", "consult"]);
     await end();
   }, 90_000);
 
@@ -108,7 +118,7 @@ describe("a seat that stays silent on its talk", () => {
       clock.add(3_600_000);
     }
     expect(died).toBe(1);
-    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     expect(asked).toBe(TURNS);
     await end();
   }, 90_000);
@@ -132,7 +142,7 @@ describe("a seat that stays silent on its talk", () => {
       clock.add(3_600_000);
       await walk();
     }
-    expect(await consults(h)).toEqual([["blocked", "no-progress"]]);
+    expect(await consults(h)).toEqual([["blocked", "consult"]]);
     expect(asked).toBe(TURNS);
     await end();
   }, 90_000);

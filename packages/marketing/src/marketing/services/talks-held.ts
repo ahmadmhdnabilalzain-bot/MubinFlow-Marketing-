@@ -44,6 +44,16 @@ export async function marketingHeldAlarm(store: MarketingStore,
   return w.ok || w.code === "exists";
 }
 
+/** A talk about a held row files none of its own, or each row would beget
+ * the next: the alarm sent up, and whatever is asked while answering it. */
+export async function marketingAboutHeld(ops: MarketingStoreOps,
+  t: MarketingTalk): Promise<boolean> {
+  if (t.question.startsWith("talk-held/talk ")) return true;
+  const got = await ops.get(t.client, "task", t.askerTask);
+  return got.ok && got.record.artifact === "escalation"
+    && (got.record.key ?? "").startsWith("alarm-talk-held-talk-");
+}
+
 /** `figures` states what happened to `t`. */
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, t: MarketingTalk, figures: string, at: string,

@@ -6,7 +6,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
 import {
-  marketingHeldAlarm, marketingTalkHeldSubject,
+  marketingAboutHeld, marketingHeldAlarm, marketingTalkHeldSubject,
 } from "./talks-held";
 
 /** How one channel asks one seat, once. */
@@ -35,7 +35,7 @@ function isDue(t: MarketingTalk, at: string, clientAt?: string) {
  * talk such a row later becomes files none of its own. */
 async function alarmed(store: MarketingStore, client: string,
   t: MarketingTalk, who: string, at: string, up: boolean): Promise<void> {
-  if (t.question.startsWith("talk-held/talk ")) return;
+  if (await marketingAboutHeld(store, t)) return;
   const subject = marketingTalkHeldSubject(t);
   if (!await marketingHeldAlarm(store, client, subject, subject,
     `talk ${t.id} (${t.channel}): ${who} said nothing and is asked again`,
