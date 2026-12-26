@@ -277,6 +277,9 @@ describe("the budget row of a running campaign", () => {
       await t.tick(6);
       expect(await t.open()).toEqual([]);
       await t.tick(400);
+      // an answer lets it sleep a day, then it opens once
+      expect(await t.open()).toEqual([]);
+      await t.tick(1446);
       expect(await t.open()).toHaveLength(1);
       expect(await t.rows()).toHaveLength(1);
       await t.set(6000);

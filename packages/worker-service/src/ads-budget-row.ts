@@ -4,7 +4,6 @@
 // raised budget may be declined with words. A lowered one is the client's
 // money: it is told again by the clock until the campaign is at or under.
 import { createHash } from "node:crypto";
-import { marketingTalkWakeSlot } from "@payroll/engine/marketing";
 import {
   marketingHeldAlarm, marketingHeldOver,
 } from "@payroll/marketing/marketing";
@@ -31,18 +30,6 @@ function state(r: AdsRun, was: AdsPlatformPlan,
       was.platform}: AED ${was.dailyAed} a day runs, AED ${want} asked)` };
 }
 
-/** A row that was answered is told again only where its figures moved,
- * or, for a lowered budget, when the clock comes to it. */
-async function answeredStands(r: AdsRun, subject: string,
-  s: { lowered: boolean; figures: string }) {
-  const got = await r.e.host.ports.store.get(r.client, "alarm",
-    `talk-held/${subject}`);
-  const a = got.ok ? got.record : undefined;
-  if (!a?.answer || a.figures !== s.figures) return false;
-  return !s.lowered || r.at < marketingTalkWakeSlot(
-    a.history?.[0]?.raisedAt ?? a.raisedAt, a.answer.at);
-}
-
 /** Brings each running campaign's row up to the plan `now` asks for. */
 export async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
   const store = r.e.host.ports.store;
@@ -51,10 +38,10 @@ export async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
     const subject = `ads budget ${hash(`${r.order}/${was.platform}`)}`;
     const s = state(r, was,
       now.platforms.find((p) => p.platform === was.platform));
-    if (s && await answeredStands(r, subject, s)) continue;
     const told = s
       ? await marketingHeldAlarm(store, r.client, subject, "your ad budget",
-        s.figures, r.at, "ads")
+        s.figures, r.at, "ads", "account-manager",
+        s.lowered ? "ads-over-budget" : undefined)
       : await marketingHeldOver(store, r.client, subject,
         "the campaign and the budget agree again", r.at);
     if (!told) throw new Error(`nobody was told of ${subject}`);
