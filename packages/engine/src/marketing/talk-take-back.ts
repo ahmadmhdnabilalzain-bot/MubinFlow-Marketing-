@@ -2,7 +2,7 @@
 // question shows the earlier decision and the "stands" that followed, and
 // its answer has a field of its own.
 import {
-  MARKETING_SAY_TAKE_BACK, marketingEmptyWords,
+  MARKETING_SAY_TAKE_BACK, marketingSpoken,
 } from "@payroll/contract";
 import {
   marketingTalkTakeBackOwed, type MarketingTalk, type MarketingTalkMove,
@@ -34,7 +34,7 @@ export function marketingTakeBackRead(reply: unknown):
   }
   const o = got as { takeBack?: unknown; words?: unknown } | null | undefined;
   return typeof o?.takeBack === "boolean" && typeof o.words === "string"
-    && !marketingEmptyWords(o.words)
+    && marketingSpoken(o.words)
     ? { takeBack: o.takeBack, words: o.words } : null;
 }
 

@@ -153,3 +153,17 @@ describe("team-queue: a \"stands\" after \"does not stand\"", () => {
       expect(await talk(s)).toMatchObject({ stands, state: "confirmed" });
     });
 });
+
+describe("team-queue: words that are none", () => {
+  it.each(["-", "{}", "true", "null", "…"])(
+    "are an unanswered ask on the clock: %s", async (words) => {
+      const s = await opened();
+      const of: MarketingTeamSeats = {
+        decide: async () => ({ words }),
+        confirm: async () => ({ settled: true, words }) };
+      await turns(s, of, 10);
+      expect((await talk(s)).state).toBe("answered");
+      expect(await by(s, "confirm")).toEqual([]);
+      expect(await alarms(s)).toEqual(["talk-held"]);
+    });
+});

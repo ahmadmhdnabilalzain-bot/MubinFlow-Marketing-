@@ -1,6 +1,7 @@
 // The release gate's talks that a stopped run or a failed ruling left
 // open: after a while with no move, each goes up, is ruled and both
 // sides say they have it, so none holds a client's delivery for good.
+import { marketingSpoken } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkConfirm, marketingTalkDue,
   marketingTalkForced, marketingTalkMended, marketingTalkUnheard,
@@ -40,12 +41,12 @@ async function askSide(t: MarketingTalk, who: string,
   if (!seats.word) throw new Error(`no seat can ask ${who}`);
   const got = await seats.word(who, t);
   const words = got.words;
-  if (!words.trim()) return marketingTalkUnheard(t, who, now);
+  if (!marketingSpoken(words)) return marketingTalkUnheard(t, who, now);
   if (who === t.to) return marketingTalkMended(t, words, now);
   const move = (got.confirmed ? marketingTalkConfirm : marketingTalkAgain)(
     t, t.asker, words, now);
-  if (!move.ok) throw new Error(move.why);
-  return move.talk;
+  // a move the talk will not take is noted, so the asking is counted
+  return move.ok ? move.talk : marketingTalkUnheard(t, who, now);
 }
 
 /** Whose word is owed before the manager may be called: the seat just

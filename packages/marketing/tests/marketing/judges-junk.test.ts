@@ -45,3 +45,18 @@ describe("a junk answer to a judge", () => {
     expect(taken).toEqual([]);
   });
 });
+
+/** The right shape with no words for why. */
+const MUTE = ["", " ", "...", "-", "{}", "null"];
+const SCOPE = (why: string) => [1, 2, 3, 4, 5].map((n) =>
+  ({ n, holds: true, why }));
+
+describe("a council judge's answer with no words", () => {
+  it.each(MUTE)("passes nothing: %j", (why) => {
+    expect(() => readPairs(JSON.stringify({ same: [], why }), 5)).toThrow();
+    expect(() => readPairs(JSON.stringify({ same: [], why: "All differ.",
+      scope: SCOPE(why) }), 5, true)).toThrow();
+    expect(() => readVerdict(JSON.stringify({ better: "X", why }), false))
+      .toThrow();
+  });
+});

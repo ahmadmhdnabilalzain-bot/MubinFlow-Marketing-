@@ -27,3 +27,9 @@ export function marketingEmptyWords(value: string): boolean {
 /** Whether the two say the same words, marks and case aside. */
 export const marketingSameWords = (a: string, b: string): boolean =>
   bare(a) === bare(b);
+
+/** Words a seat said: not marks alone, a bare object or a lone JSON
+ * value. The one check of whether an answer is an answer. */
+export const marketingSpoken = (value: string): boolean =>
+  !marketingEmptyWords(value)
+  && !/^\s*(\{[\s\S]*\}|true|false|null)\s*$/i.test(value);
