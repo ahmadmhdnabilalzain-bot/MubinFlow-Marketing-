@@ -187,7 +187,7 @@ const POINT = { id: "P1", text: "The offer is vague.", rule: "brief",
 export async function jobScenario(store: MarketingStore) {
   const w = await world(store);
   const j = await marketingOpenJob(w.env, { client: C, kind: "website",
-    title: "Website", by });
+    title: "Website", order: KIT_ORDER, by });
   const n = j.ok ? j.job.number : "";
   const rev = { kind: "agent", id: "quality-reviewer" } as const;
   const k = { client: C, job: n, artifact: "creative-brief",
@@ -204,7 +204,9 @@ export async function jobScenario(store: MarketingStore) {
   const doc = fx("stored-document", C);
   doc.envelope = { ...doc.envelope, client: C };
   await fileCited(store, C, { ...doc, jobNumber: n } as never);
-  await marketingSaveVersion(w.env, by, { ...doc, jobNumber: n });
+  const saved = { ...doc, jobNumber: n };
+  await underYes(store, C, saved, () =>
+    marketingSaveVersion(w.env, by, saved));
   await marketingFileCost(w.env, by, fx("cost-entry", C,
     { id: uid(22), jobNumber: n }));
   const all = await marketingClientFolder(store, C);
