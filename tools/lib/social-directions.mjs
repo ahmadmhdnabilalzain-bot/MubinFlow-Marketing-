@@ -3,7 +3,7 @@
 // each with one line on why it would catch their buyer, and the one we
 // would pick. The client taps one or says what they would rather.
 import { gateClientText } from './owner-terms-gate.mjs';
-import { received } from './talk-seat.mjs';
+import { heldAnswer, received } from './talk-seat.mjs';
 import { talkProblems } from './talks.mjs';
 
 const TASK = 'You plan one campaign for a business in the United Arab '
@@ -62,7 +62,8 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
       }
     }
   };
-  let got = await three('');
+  const kept = heldAnswer(talks, 'direction/campaign');
+  let got = kept ? JSON.parse(kept) : await three('');
   const talk = await received(talks, {
     prefix: 'direction/campaign', channel: 'direction',
     maker: 'copywriter', director: 'creative-director', say, save,

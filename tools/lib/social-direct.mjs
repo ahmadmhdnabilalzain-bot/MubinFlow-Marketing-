@@ -8,7 +8,7 @@ import path from 'node:path';
 import { sceneProblems } from './social-design-spec.mjs';
 import { MOST, monitorFaults } from './social-monitors.mjs';
 import { STYLES } from './social-monitor-forms.mjs';
-import { received } from './talk-seat.mjs';
+import { heldAnswer, received } from './talk-seat.mjs';
 import { talkProblems } from './talks.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 
@@ -53,10 +53,12 @@ export const monitorsOf = ({ brandFor, seeScreens, door, talksOf,
   see: seeScreens && (async (bytes, n, phone) => {
     const look = (asked) => door('social-monitors', 'creative-director', c,
       o, () => seeScreens(bytes, n, phone, asked));
-    let got = await look();
     const shot = createHash('sha256').update(bytes).digest('hex');
+    const prefix = `direction/screens/${shot.slice(0, 12)}`;
+    const kept = heldAnswer(talksOf(c, o).talks, prefix);
+    let got = kept ? JSON.parse(kept) : await look();
     const talk = await received(talksOf(c, o).talks, { channel: 'direction',
-      prefix: `direction/screens/${shot.slice(0, 12)}`,
+      prefix,
       maker: 'generation-specialist', director: 'creative-director',
       material: () => JSON.stringify(got), say: talkSay(c, o),
       redo: async (q) => { got = await look(q); },
@@ -192,9 +194,11 @@ export async function directStep({ w, review, brief, brand, door, c, o, id,
     throw new Error(`${id}: the pictures were not directed: ${
       faults.join('; ')}`);
   };
-  let got = await scenes('');
+  const prefix = `direction/scenes/${id}`;
+  const kept = heldAnswer(talks, prefix);
+  let got = kept ? JSON.parse(kept) : await scenes('');
   const talk = await received(talks, {
-    prefix: `direction/scenes/${id}`,
+    prefix,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(got), save,
     redo: async (q) => { got = await scenes(`\n\nThe maker asks: ${q}`); },

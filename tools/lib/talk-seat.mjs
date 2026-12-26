@@ -167,6 +167,12 @@ export function fileTalks(file) {
   return files.get(at);
 }
 
+/** What the held talk under `prefix` was given, as its maker last gave it:
+ * a later run goes on from it and buys nothing again. */
+export const heldAnswer = (talks, prefix) => talks.findLast((t) =>
+  t.id.startsWith(`${prefix}#`) && unsettled(t))
+  ?.turns.findLast((x) => x.kind === 'answer')?.text;
+
 /** A release wrote `file`: the list in memory takes it up, so the next
  * save does not write the hold back over it. */
 export function refreshTalks(file) {
