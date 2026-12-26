@@ -3,13 +3,13 @@
 // mended document. Where the seat above signed instead, the signer who
 // returned it reads it once and says settled or what is still open; after
 // three rounds the manager above both rules, and both confirm having it.
-import { createHash } from 'node:crypto';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { laid, onNewWork } from './talk-ruling.mjs';
+import { laid, markOf } from './really-changed.mjs';
+import { onNewWork, stopped } from './talk-ruling.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { wasRuled, settleSoFar, talksAt, talksUnder, TalkWaits,
@@ -51,7 +51,6 @@ function mine(talks, c) {
 
 // filed before the maker's run, so a run that dies leaves what it began from
 const MARK = 'The work ruled on: ';
-const markOf = (work) => createHash('sha256').update(laid(work)).digest('hex');
 
 /** True where the work on file was made on the ruling and its asker has
  * not yet answered: it is asked about next, never made again. */

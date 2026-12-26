@@ -191,8 +191,7 @@ export async function bakeAll(html, ctx, cat) {
     const r = await MAKERS[m.id]({ props, m, dir: ctx.dir,
       files: ctx.files ?? [], model: ctx.model, keep: ctx.keep,
       exports: ctx.exports }).catch((e) => ({
-      faults: [`${m.id}: it could not be baked: ${String(e.message)
-        .slice(0, 160)}`] }));
+      faults: [`${m.id}: it could not be baked: ${String(e.message)}`] }));
     if (r.faults) { faults.push(...r.faults); continue; }
     // a bake may hand its file to a mount of another block (mark-3d)
     if (r.modelFile) (ctx.files ??= []).push(r.modelFile);

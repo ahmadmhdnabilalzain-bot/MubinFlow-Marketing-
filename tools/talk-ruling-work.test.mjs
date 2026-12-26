@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { settle } from './lib/talks.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
@@ -59,7 +60,9 @@ function made(text, name) {
 const HELPERS = ['talks.mjs', 'talk-say.mjs', 'talk-seats.mjs',
   'judge-talk.mjs'];
 // `settle` of these files is their own function, no talk
-const NOT_A_TALK = /settle\((page|cues, lim|root, j, ctx|ctx|f, screen)/;
+const NOT_A_TALK = /settle\((page\)|cues, lim|root, j, ctx|ctx\)|f, screen)/;
+// an object with no `rule` and nothing spread into it is never ruled on
+const NEVER_RULED = /^\w+\([^{}()]+,\s*\{(?![\s\S]*(\brule\b|\.\.\.))/;
 const sites = [...new Set(channels.filter((c) => c.road === 'tools')
   .flatMap((c) => c.sites))]
   .filter((f) => f.startsWith('tools/') && f.endsWith('.mjs'));
@@ -73,7 +76,8 @@ function without(file) {
   return calls.filter((m) => {
     if (/function\s+$/.test(text.slice(0, m.index))) return false;
     const call = whole(text, m.index, m.index + m[0].length - 1);
-    if (NOT_A_TALK.test(call) || GIVES.test(call)) return false;
+    if (NOT_A_TALK.test(call) || NEVER_RULED.test(call)
+      || GIVES.test(call)) return false;
     // the talk is built elsewhere in the file: there it gives the work
     const names = [...call.matchAll(
       /\.\.\.(\w+)|^\w+\(\s*[\w.]+,\s*(\w+)\b/g)].map((n) => n[1] ?? n[2]);
@@ -89,4 +93,31 @@ test('every talk of every tools channel hands its work to a ruling', () => {
 test('a talk that gives no work is found', () => {
   assert.equal(GIVES.test("settle(talks, { id, rule, have })"), false);
   assert.equal(GIVES.test('settle(talks, { id, material: () => x })'), true);
+  assert.equal(NOT_A_TALK.test('settle(ctx.record.talks, {'), false);
+  assert.equal(NEVER_RULED.test('settle(talks, { id, rule, have })'), false);
 });
+
+const spec = (over) => ({ id: 'x/1', channel: 'direction',
+  opener: 'copywriter', answerer: 'web-developer', about: 'Is it usable?',
+  event: 'answerer', answer: 'A draft.', spent: true,
+  read: async () => ({ settled: false, words: 'No.' }),
+  again: async () => 'Another.', have: async () =>
+    '{"confirmed":true,"words":"I have it."}', act: null, ...over });
+
+test('a ruling with no work is refused aloud before anyone is asked',
+  async () => {
+    let asked = 0;
+    const rule = async () => {
+      asked += 1;
+      return '{"stands":true,"words":"It stands."}';
+    };
+    for (const material of [undefined, () => '', () => undefined]) {
+      await assert.rejects(settle([], spec({ rule, material })),
+        /x\/1: a ruling was asked with no work/);
+    }
+    assert.equal(asked, 0);
+    // where no work can be, the caller says why: that is what goes
+    await settle([], spec({ rule,
+      material: () => 'No draft exists: the maker never filed one.' }));
+    assert.equal(asked, 1);
+  });
