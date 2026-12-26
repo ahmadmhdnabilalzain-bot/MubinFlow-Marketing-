@@ -184,7 +184,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -216,7 +216,7 @@ jobs:
       - id: python
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
-          units=$(node tools/package-suites.mjs ${{ matrix.shard }}/14 --list)
+          units=$(node tools/package-suites.mjs ${{ matrix.shard }}/15 --list)
           case "$units" in *marketing-image-score*)
             echo "needed=yes" >> "$GITHUB_OUTPUT" ;;
           esac
@@ -238,7 +238,7 @@ jobs:
         timeout-minutes: 22
         run: >-
           node tools/tmp.mjs node tools/package-suites.mjs
-          ${{ matrix.shard }}/14
+          ${{ matrix.shard }}/15
   studio-tests:
     # the rendered studio suites run on the real media; a media or
     # browser gap fails here, it is never a skip
