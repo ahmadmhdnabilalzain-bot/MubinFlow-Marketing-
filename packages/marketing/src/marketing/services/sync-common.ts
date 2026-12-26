@@ -2,6 +2,7 @@
 // client, a notice told once, an audit entry written once.
 import type { z } from "zod";
 import { marketingDoor, marketingKeyedId } from "./common";
+import { marketingPaidOrder } from "./paid-order";
 import { marketingRefuse, type MarketingPorts } from "../ports";
 import type { MarketingSyncAnswer, MarketingSyncPorts } from "./sync-types";
 
@@ -39,16 +40,14 @@ export async function syncToday(p: Pick<MarketingPorts, "clock">):
   return r.ok ? r.date : null;
 }
 
-/** The client owner to tell: the one named, whoever approved the last
- * plan, or whoever signed the terms; null when none is known. */
+/** The client owner to tell: the one named, whoever said yes to the
+ * last paid order, or whoever signed the terms; null when none is known. */
 export async function syncOwner(
   p: Pick<MarketingSyncPorts, "store">, client: string, named?: string,
 ): Promise<string | null> {
   if (named) return named;
-  const l = await p.store.list(client, "plan-approval");
-  const last = l.ok ? l.records.map((r) => r.record)
-    .sort((a, b) => a.approvedAt.localeCompare(b.approvedAt)).pop() : null;
-  if (last) return last.approvedBy.userId;
+  const yes = (await marketingPaidOrder(p.store, client))?.briefYes;
+  if (yes) return yes.by;
   const t = await p.store.list(client, "terms");
   return t.ok ? t.records[0]?.record.by.userId ?? null : null;
 }

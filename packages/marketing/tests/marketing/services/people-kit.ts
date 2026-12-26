@@ -114,19 +114,6 @@ export async function peopleRig(more: object = {}, stated?: any) {
 }
 export type PeopleRig = Awaited<ReturnType<typeof peopleRig>>;
 
-/** The plan record takes the period budget's two sums, as the lead has
- * ruled the paid event will (the payment side's work); today's payment
- * record holds no boost money. */
-async function nameBudgets(r: Rig) {
-  const store = r.host.ports.store as any;
-  const b = await store.get(r.client, "period-budget", "2026-12-01-31d");
-  const all = await store.list(r.client, "plan-approval");
-  const { record, version } = all.records[0];
-  const w = await store.replace(r.client, "plan-approval",
-    { ...record, budgets: b.record.budgets }, version);
-  if (!w.ok) throw new Error(w.message);
-}
-
 /** A client who paid the period and approved and released the plan's
  * documents, at level 1. `planApproved` is set here by hand until the
  * paid event sets it (the payment side's work). */
@@ -135,7 +122,6 @@ export async function plannedRig(more: object = {}, stated?: any) {
   await setSwitch(r, { planApproved: false });
   await storePlanDocs(r);
   await paidPlan(r);
-  await nameBudgets(r);
   await setSwitch(r, { planApproved: true });
   for (const artifact of PLAN_DOCS) {
     const doc = { session: r.owner, client: r.client, artifact, version: 1 };

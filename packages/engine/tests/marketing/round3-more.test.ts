@@ -1,19 +1,13 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { MARKETING_NEVER, MARKETING_SCREENS, MARKETING_STANDING_RELEASES }
-  from "@payroll/contract";
+import { MARKETING_NEVER } from "@payroll/contract";
 import type { MarketingNeverId } from "@payroll/contract";
 import * as engine from "../../src/marketing";
 import { marketingMayCarryOut } from "../../src/marketing/carry-out";
-import {
-  marketingOnSwitch,
-  marketingStandingFromPlan,
-} from "../../src/marketing/standing-plan";
 import { marketingDue } from "../../src/marketing/due";
 import {
-  action, classBy, operatorRelease, release, request, spendFacts, uid, usage,
+  action, classBy, operatorRelease, release, request, spendFacts, uid,
 } from "./outward-kit";
-import type { Class } from "./outward-kit";
 import { marketingApplyMove } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
@@ -28,8 +22,6 @@ describe("2. nothing throws, whatever it is given", () => {
     ["batch", engine.marketingMayCarryOutBatch as never],
     ["fits", engine.marketingRecordFits as never],
     ["covers", engine.marketingStandingCovers as never],
-    ["plan", engine.marketingStandingFromPlan as never],
-    ["switch", engine.marketingOnSwitch as never],
     ["spend", engine.marketingSpendCheck as never],
     ["due", engine.marketingDue as never],
   ];
@@ -84,8 +76,6 @@ describe("2. nothing throws, whatever it is given", () => {
     expect(marketingDue({ now: "2026-12-20T10:00:00Z", today: "x",
       actions: [], lastServed: [], shared: [], daily: [],
       connections: [] } as never)).toMatchObject({ ok: false });
-    expect(marketingOnSwitch({ today: "x" } as never)).toMatchObject({
-      ok: false, code: "invalid-request" });
   });
 });
 
@@ -110,60 +100,6 @@ describe("7. waivedBy from the data", () => {
     expect(run({ waivedBy: ["reply-rules"] })).toBe(
       "standing-release-invalid");
     expect(run({ waivedBy: [coveringKind(e), "reply-rules"] })).toBe("ok");
-  });
-});
-
-describe("8. the carry across two switches", () => {
-  const docs = ["content-calendar", "community-rules",
-    "budget-allocation", "paid-media-plan"].map((artifact) =>
-    ({ artifact, version: 1 }));
-  const plan = { approval: { id: uid(1), client: "test-client",
-    period: "2026-12-01-31d", approvedBy: { userId: "u", name: "F",
-      role: "client-owner" }, approvedAt: "2026-12-03T08:00:00Z",
-    budgets: { contentCreating: "3000.00", boostingAndOthers: "1500.00" },
-    documents: docs, standingReleases: [],
-    charge: uid(2) } as never, replies: "agents" as const };
-  const made = (level: 1 | 2) => {
-    const r = marketingStandingFromPlan({ ...plan, level,
-      releasedOn: "2026-12-03" });
-    if (!r.ok) throw new Error(r.message);
-    return r.create;
-  };
-  const sw = (from: 0 | 1 | 2, to: 0 | 1 | 2, today: string, records:
-    ReturnType<typeof made>, usages: object[]) => marketingOnSwitch({ plan,
-    from, to, today, records, usage: usages as never });
-  const paidUse = (rs: ReturnType<typeof made>, spent: Record<string, string>
-    = {}) => rs.filter((r) => r.limits?.budgetCap).map((r) => usage(r, {
-    amountSpent: spent[r.kind] ?? "0.00" }));
-  it("2 to 1 to 2 keeps the 400.00 already spent", () => {
-    const first = made(2);
-    const down = sw(2, 1, "2026-12-10", first, paidUse(first,
-      { "released-paid-plan": "400.00" }));
-    if (!down.ok) throw new Error(down.message);
-    const all = [...first, ...down.issue];
-    const ended = first.map((r) => r.id);
-    const live = all.map((r) => ended.includes(r.id)
-      ? { ...r, status: "ended" as const } : r);
-    expect(down.issue.map((r) => r.kind)).not.toContain("released-paid-plan");
-    const up = sw(1, 2, "2026-12-11", live, paidUse(live,
-      { "released-paid-plan": "400.00" }));
-    if (!up.ok) throw new Error(up.message);
-    const again = up.issue.find((r) => r.kind === "released-paid-plan")!;
-    expect(again.limits?.budgetCap).toBe("1100.00");
-  });
-  it("a missing usage for any paid record of the period is refused", () => {
-    const first = made(2);
-    const live = first.map((r) => ({ ...r, status: "ended" as const }));
-    const some = paidUse(live).slice(1);
-    expect(sw(1, 2, "2026-12-11", live, some)).toMatchObject({ ok: false,
-      code: "usage-missing" });
-  });
-  it("the same level still ends an active record above it", () => {
-    const first = made(2);
-    const r = sw(1, 1, "2026-12-11", first, paidUse(first));
-    if (!r.ok) throw new Error(r.message);
-    expect(r.end.sort()).toEqual(first.map((x) => x.id).sort());
-    expect(r.issue).toEqual([]);
   });
 });
 
