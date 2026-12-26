@@ -18,7 +18,7 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
   remade: 0, made: [], released: 0, told: 0, left: [],
   refused: 0, step: undefined, files: new Set(),
   at: new Set(), after: 0, ruledOn: 0, lost: [], second: undefined,
-  open: [], asks: 0 };
+  open: [], asks: 0, opened: [] };
 
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
@@ -147,10 +147,10 @@ export const SAME = true;
 
 /** `twice`: released, held again, released again. */
 async function once(fn, read) {
-  agreed = 0;
-  await released();
+  // `agreed` stays: the side still missing is never handed its yes here
+  seen.opened.push(await released());
   seen.second = await worded(fn, read);
-  await released();
+  seen.opened.push(await released());
 }
 
 /** One more run of the same command; `after` counts what it made, apart
