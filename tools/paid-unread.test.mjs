@@ -1,0 +1,142 @@
+// A caller with no reading function: its answer is filed unread at once,
+// given back once to a later run, and kept for good only when that run
+// went on. A bad one costs one free repeat at most and never sticks.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { claudeAsk } from './lib/claude-ask.mjs';
+import { writeCap, withUsage } from './lib/usage.mjs';
+import { answeredMedia, command, hasFile } from './lib/paid-answers.mjs';
+import { tempDir } from './lib/cards-test-kit.mjs';
+
+const dir = tempDir('paid-unread-');
+const calls = path.join(dir, 'calls');
+fs.mkdirSync(path.join(dir, 'bin'));
+fs.writeFileSync(calls, '');
+// the stand-in answers "answer N", N its own run number
+fs.writeFileSync(path.join(dir, 'bin', 'claude'), `#!/usr/bin/env node
+const fs = require("fs");
+const a = process.argv.slice(2);
+process.stdin.resume();
+process.stdin.on("end", () => {
+  fs.appendFileSync(${JSON.stringify(calls)}, "x");
+  const n = fs.readFileSync(${JSON.stringify(calls)}, "utf8").length;
+  console.log(JSON.stringify({ type: "result", total_cost_usd: 0.01,
+    result: "answer " + n, session_id: "s", usage: {},
+    modelUsage: { [a[a.indexOf("--model") + 1]]: {} } }));
+});
+`, { mode: 0o755 });
+process.env.PATH = `${path.join(dir, 'bin')}${path.delimiter}${
+  process.env.PATH}`;
+process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
+process.env.MF_WARM_FILE = path.join(dir, 'warm.json');
+writeCap(path.join(dir, 'jobs', 'internal', 'INT-unread'), 100);
+
+const bought = () => fs.readFileSync(calls, 'utf8').length;
+const spent = async (fn) => {
+  const was = bought();
+  const out = await fn();
+  return [bought() - was, out];
+};
+const at = (step, role = 'logo-designer') => ({ job: 'INT-unread', step,
+  role, service: 'logo-and-identity' });
+const ask = (step, task = 'Name one bakery.') => withUsage(at(step),
+  () => claudeAsk({ model: 'claude-sonnet-5-6', system: 'You answer.',
+    task, work: 'draft' }));
+const heldErr = () => Object.assign(new Error('held'), { held: true });
+const run = (fn, end = 'well') => command(async () => {
+  const out = await fn();
+  if (end === 'held') throw heldErr();
+  if (end === 'throw') throw new Error('refused');
+  return out;
+}).catch(() => {});
+const times = async (fn, ends) => {
+  const out = [];
+  for (const end of ends) out.push((await spent(() => run(fn, end)))[0]);
+  return out;
+};
+
+test('held runs: paid once, however often it runs again', async () => {
+  const one = () => ask('held');
+  assert.deepEqual(await times(one, ['held', 'held', 'held', 'held']),
+    [1, 0, 0, 0]);
+});
+
+test('a throw with it as the last answer: one free repeat, then bought',
+  async () => {
+    const one = () => ask('bad');
+    assert.deepEqual(await times(one, ['throw', 'throw', 'throw', 'throw',
+      'well', 'well']), [1, 0, 1, 0, 1, 0]);
+  });
+
+test('the same run asking again buys, and never gets the unread one back',
+  async () => {
+    let got;
+    const twice = async () => {
+      const a = await ask('twice');
+      const b = await ask('twice');
+      got = [a.text, b.text];
+    };
+    assert.deepEqual(await times(twice, ['held']), [2]);
+    assert.notEqual(got[0], got[1]);
+    const first = got;
+    assert.deepEqual(await times(twice, ['held']), [0]);
+    assert.deepEqual(got, first);
+  });
+
+test('a later door call proves the answer: a throw after it keeps it',
+  async () => {
+    const two = async () => {
+      await ask('prove', 'One.');
+      await ask('prove', 'Two.');
+    };
+    // run 2 reads One (proved by Two) and Two, then fails: Two is suspect
+    assert.deepEqual(await times(two, ['throw', 'throw', 'well', 'well']),
+      [2, 0, 1, 0]);
+  });
+
+test('parallel asks are all in flight: a throw leaves each suspect',
+  async () => {
+    const both = () => Promise.all([ask('par', 'A.'), ask('par', 'B.')]);
+    assert.deepEqual(await times(both, ['throw', 'throw', 'well']),
+      [2, 0, 2]);
+  });
+
+test('a run killed after being given the answer: bought anew', () => {
+  const script = path.join(dir, 'killed.mjs');
+  fs.writeFileSync(script, `import { claudeAsk } from '${import.meta.dirname}/lib/claude-ask.mjs';
+import { withUsage } from '${import.meta.dirname}/lib/usage.mjs';
+import { command } from '${import.meta.dirname}/lib/paid-answers.mjs';
+await command(async () => {
+  await withUsage({ job: 'INT-unread', step: 'kill', role: 'logo-designer',
+    service: 'logo-and-identity' }, () => claudeAsk({ model:
+    'claude-sonnet-5-6', system: 'You answer.', task: 'Kill me.',
+    work: 'draft' }));
+  if (process.argv[2] === 'die') process.kill(process.pid, 'SIGKILL');
+});
+`);
+  const child = (end) => {
+    const was = bought();
+    spawnSync(process.execPath, ['--import', 'tsx', script, end],
+      { env: process.env, cwd: path.resolve(import.meta.dirname, '..') });
+    return bought() - was;
+  };
+  // bought and killed; given once and killed; bought anew
+  assert.deepEqual([child('die'), child('die'), child('well'),
+    child('well')], [1, 0, 1, 0]);
+});
+
+test('a picture is filed when its bytes arrive, whatever follows',
+  async () => {
+    let paid = 0;
+    const buy = () => withUsage(at('pic'), () => answeredMedia({ p: 'x' },
+      async () => {
+        paid += 1;
+        return { ok: true, files: [new Uint8Array([paid])] };
+      }, hasFile));
+    await run(buy, 'throw');
+    await run(buy, 'well');
+    assert.equal(paid, 1);
+  });

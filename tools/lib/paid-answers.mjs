@@ -1,11 +1,17 @@
 // What the paid doors keep (LEDGER 4ty, credits are not spent twice): the
 // answer to a request, by the request as it is sent, under the call's own
-// name in the order. An answer is kept only once its caller's reading
-// function has accepted it. One tool command is one process: the accepted
-// answers of a finished piece are filed when another begins, the rest
-// when the command ends well or held. One that ends in an error files no
-// unfinished piece. A file once written is never deleted here.
+// name in the order. Every answer is written the moment it may be kept, so
+// a run that is killed loses only what was in flight. A file is never
+// deleted here, only rewritten with its state:
+//   accepted  a reader took it (or a later run went on with it): read back
+//   unread    no reader: given once to a later run, never to its own
+//   given     handed to that later run; suspect unless that run went on
+//   suspect   not to be read back: the next ask buys and writes over it
+// A run goes on when it makes a later door call after the answer returned,
+// or ends well or held. One ending in an error also marks suspect what its
+// unfinished pieces accepted.
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
@@ -18,38 +24,49 @@ const pieces = new AsyncLocalStorage();
 /** Pieces that are still running, by name. */
 const live = new Map();
 
-const fresh = () => ({ taken: new Map(), groups: new Map() });
+const fresh = () => ({ run: randomUUID(), seq: 0, taken: new Map(),
+  groups: new Map(), given: new Set() });
 let whole = null;
 
-const write = (file, answer) => {
+const write = (file, record) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeAtomic(file, JSON.stringify(answer, (k, v) => (v?.type === 'Buffer'
+  writeAtomic(file, JSON.stringify(record, (k, v) => (v?.type === 'Buffer'
     ? { $bytes: Buffer.from(v.data).toString('base64') }
     : v instanceof Uint8Array
       ? { $bytes: Buffer.from(v).toString('base64') } : v)));
 };
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'),
   (k, v) => (v?.$bytes !== undefined ? Buffer.from(v.$bytes, 'base64') : v));
+const file_ = (entry, state) => write(entry.file,
+  { state, run: entry.run, got: entry.got });
 
-const keep = (group) => {
-  for (const [file, answer] of group) write(file, answer);
-};
+/** The run went on: what it was given is its own now. */
+function prove(s, before = Infinity) {
+  for (const e of s.given) {
+    if (!(e.at < before)) continue;
+    file_(e, 'accepted');
+    s.given.delete(e);
+  }
+}
 
-/** The end of a command: `ok` files what is accepted and waits. */
+/** The end of a command: `ok` keeps all, else the unfinished pieces'
+ * answers are not read back; what was only given stays unproved. */
 function end(s, ok) {
-  if (ok) for (const group of s.groups.values()) keep(group);
+  if (ok) prove(s);
+  else for (const group of s.groups.values()) {
+    for (const e of group) file_(e, 'suspect');
+  }
+  s.given.clear();
   s.groups.clear();
 }
 
-/** The group of `tag`; a new one first files every finished piece. */
+/** The group of `tag`; a new one first closes every finished piece. */
 function groupOf(s, tag) {
   if (s.groups.has(tag)) return s.groups.get(tag);
-  for (const [name, group] of s.groups) {
-    if (live.get(name)) continue;
-    keep(group);
-    s.groups.delete(name);
+  for (const name of s.groups.keys()) {
+    if (!live.get(name)) s.groups.delete(name);
   }
-  const group = new Map();
+  const group = new Set();
   s.groups.set(tag, group);
   return group;
 }
@@ -62,6 +79,13 @@ function current() {
     process.on('exit', (code) => end(whole, code === 0 || sawHeld()));
   }
   return whole;
+}
+
+/** A caller has come to the door: every answer given that had returned
+ * before now is proved. */
+export function doorIn() {
+  const s = current();
+  prove(s, ++s.seq);
 }
 
 /** A command run inside a longer process (a test, a host). */
@@ -94,35 +118,71 @@ const folderOf = (c) => c.dir
   ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
 
 const nothing = () => {};
+const plain = (got) => ({ got, accept: nothing, returned: nothing });
 
-/** The answer on file for `request`, or `pay()`'s: { got, accept }. A new
- * answer is filed only if `accept` is called; `free` is one read back. */
-async function once(request, pay, { good, free, talk }) {
+/** The record of this ask of `request`: the next one not yet used in this
+ * run. The same words asked again are another call. */
+function slot(s, dir, print) {
+  const n = (s.taken.get(print) ?? 0) + 1;
+  return { file: path.join(dir, 'answers', `${print}-${n}.json`),
+    use: () => s.taken.set(print, n) };
+}
+
+/** What is on file for this ask, handed over free, or null. */
+function filed(s, dir, print, free) {
+  const { file, use } = slot(s, dir, print);
+  if (!fs.existsSync(file)) return null;
+  const rec = read(file);
+  if (rec.state === 'accepted') {
+    use();
+    return plain(free(rec.got));
+  }
+  if (rec.state !== 'unread' || rec.run === s.run) return null;
+  use();
+  // marked before it is handed out
+  const entry = { file, run: s.run, got: rec.got };
+  file_(entry, 'given');
+  s.given.add(entry);
+  return { got: free(rec.got),
+    accept: () => { file_(entry, 'accepted'); s.given.delete(entry); },
+    returned: () => { entry.at = ++s.seq; } };
+}
+
+/** A new answer: with no reader it is filed unread at once; `accept` files
+ * it for good, in the piece `tag` while that piece is open. */
+function bought(s, dir, print, got, { unread, tag }) {
+  let entry;
+  const put = (state) => {
+    if (!entry) {
+      const { file, use } = slot(s, dir, print);
+      use();
+      entry = { file, run: s.run, got };
+    }
+    file_(entry, state);
+  };
+  if (unread) put('unread');
+  return { got, returned: nothing, accept: () => {
+    put('accepted');
+    if (tag) groupOf(s, tag).add(entry);
+  } };
+}
+
+/** The answer on file for `request`, or `pay()`'s: { got, accept,
+ * returned }. `free` is one read back; `unread` says no reader will look. */
+async function once(request, pay, { good, free, talk, unread, inPiece }) {
   const c = usageContext();
   const dir = folderOf(c);
-  if (!dir || (talk && inTalk())) return { got: await pay(), accept: nothing };
+  if (!dir || (talk && inTalk())) return plain(await pay());
   const s = current();
-  const named = pieces.getStore();
-  const tag = named ?? `${c.step}|${c.role}`;
-  groupOf(s, tag);
+  const tag = inPiece ? pieces.getStore() ?? `${c.step}|${c.role}` : null;
+  if (tag) groupOf(s, tag);
   const print = printOf(request, { job: c.job, step: c.step, role: c.role,
     order: c.order });
-  // the same words asked again after an accepted answer are another call
-  const fileOf = () => path.join(dir, 'answers',
-    `${print}-${(s.taken.get(print) ?? 0) + 1}.json`);
-  const had = fileOf();
-  if (fs.existsSync(had)) {
-    s.taken.set(print, (s.taken.get(print) ?? 0) + 1);
-    return { got: free(read(had)), accept: nothing };
-  }
+  const had = filed(s, dir, print, free);
+  if (had) return had;
   const got = await pay();
-  if (!good(got)) return { got, accept: nothing };
-  const accept = () => {
-    const file = fileOf();
-    s.taken.set(print, (s.taken.get(print) ?? 0) + 1);
-    groupOf(s, tag).set(file, got);
-  };
-  return { got, accept };
+  if (!good(got)) return plain(got);
+  return bought(s, dir, print, got, { unread, tag });
 }
 
 /** True where the caller's reading function took the answer. */
@@ -138,22 +198,26 @@ export async function accepts(reading, answer) {
 const says = (text) => /[\p{L}\p{N}]/u.test(text);
 
 /** The model door's call: `request` is all that is sent; `right(got)` says
- * the model asked for answered. The caller accepts once its reading
- * function has taken the answer. */
-export const answered = (request, pay, right) => once(request, pay, {
-  talk: true,
-  good: (got) => !got.is_error && right(got)
-    && says(String(got.result ?? '')),
-  free: (got) => ({ ...got, total_cost_usd: 0, usage: {} }),
-});
+ * the model asked for answered. A caller with a reading function accepts
+ * once it has taken the answer; `unread` says it has none. */
+export const answered = (request, pay, right, { unread } = {}) =>
+  once(request, pay, {
+    talk: true,
+    unread,
+    inPiece: true,
+    good: (got) => !got.is_error && right(got)
+      && says(String(got.result ?? '')),
+    free: (got) => ({ ...got, total_cost_usd: 0, usage: {} }),
+  });
 
 /** The readings of a render: a file came, or a made sound. */
 export const hasFile = (got) => Boolean(got.files?.[0]?.length);
 export const hasSound = (got) => Boolean(got.made?.bytes?.length);
 
-/** A picture, film or sound render, kept once `reading(got)` took it:
- * what was paid for costs nothing. */
+/** A picture, film or sound render, filed as soon as `reading(got)` finds
+ * its bytes, before anything judges it: what was paid for costs nothing. */
 export async function answeredMedia(request, pay, reading) {
+  doorIn();
   const { got, accept } = await once(request, pay, {
     good: (a) => a.ok !== false,
     free: (a) => ({ ...a, ...(a.cost !== undefined && { cost: 0 }),

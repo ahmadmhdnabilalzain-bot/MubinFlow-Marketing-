@@ -16,7 +16,7 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
-import { accepts, answered } from "./paid-answers.mjs";
+import { accepts, answered, doorIn } from "./paid-answers.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { askedIn, openAsk } from "./open-talk.mjs";
 import { unnamedProblem } from "./call-name.mjs";
@@ -143,6 +143,7 @@ export function claudeAsk(o) {
 async function askOnce({ model, system = "", task, files = [],
   step, actions, actionText, notesRoot, guides = [], maker, queries,
   cardWrite, invite, channel, work, read }) {
+  doorIn();
   const alias = aliasOf(model);
   // a rule read goes with its own rules only, a blind read with
   // nothing but its line (rule-door.mjs)
@@ -164,6 +165,7 @@ async function askOnce({ model, system = "", task, files = [],
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
   let accept = () => {};
+  let returned = () => {};
   const out = await gatedCommand({ provider: "anthropic", model,
     query: task, queries,
     named: { channel, work },
@@ -186,9 +188,10 @@ ${acted}`,
     const door = await answered({ model, task, system: full, content,
       channel, work, step }, () => leadCache([k.prefix, full], model,
       (started) => run(model, full, content, started)),
-    (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
+    (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))),
+    { unread: !read });
     const j = door.got;
-    accept = door.accept;
+    ({ accept, returned } = door);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
@@ -202,5 +205,6 @@ ${acted}`,
   // A seat's question to a colleague is read by the open talk itself
   if ((invite && askedIn(out.text))
     || await accepts(read, out.text)) accept();
+  returned();
   return out;
 }

@@ -68,8 +68,7 @@ test('1: a talk\'s question is asked anew under any step name', async () => {
 test('2: an answer its reading function does not take is not kept',
   async () => {
     for (const [said, read] of [['...', (t) => t], ['{"words":""}', words],
-      ['not JSON', words], ['{"a":1}', (t) => JSON.parse(t).b],
-      ['fine', undefined]]) {
+      ['not JSON', words], ['{"a":1}', (t) => JSON.parse(t).b]]) {
       const run = held(() => ask(`SAY ${said}`, read, 'two'));
       assert.equal(await spent(run), 1, said);
       assert.equal(await spent(run), 1, `${said} again`);
