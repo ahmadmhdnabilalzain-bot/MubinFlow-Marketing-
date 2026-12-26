@@ -33,6 +33,8 @@ test('four processes, fifty rounds: nothing lost, nothing twice',
     const all = NAMES.flatMap((me) => Array.from({ length: ROUNDS },
       (_, n) => `${me}-${n}`)).sort();
     assert.deepEqual(json('held.json').map((r) => r.matter).sort(), all);
+    assert.deepEqual(json('people', 'held.json').map((r) => r.matter).sort(),
+      all);
     assert.deepEqual(json('people', 'spent.json').map((r) => r.slot).sort(),
       all);
     assert.deepEqual(json('people', 'talks.json').map((t) => t.id).sort(), all);

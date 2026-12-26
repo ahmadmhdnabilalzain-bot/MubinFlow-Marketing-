@@ -3,6 +3,8 @@
 // writes in the order's `people/releases.json`, and the Account Manager is
 // told once, in `people/held.json`, why the work is held.
 import { heldRow } from './held-row.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { withFile } from './file-lock.mjs';
 import { openRows } from './held-rows.mjs';
 import { atHome, fromList } from './talk-home.mjs';
 import { talkRow } from './talk-row.mjs';
@@ -32,9 +34,8 @@ export const ruledRefusals = (dir, talk) => rowsIn(fileIn(dir,
 export function refuseRuled(dir, talk, version, words) {
   const file = fileIn(dir, 'ruled.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify([...rowsIn(file),
-    { talk, version, words }], null, 1)}
-`);
+  withFile(file, () => writeAtomic(file, `${JSON.stringify(
+    [...rowsIn(file), { talk, version, words }], null, 1)}\n`));
 }
 
 /** The row the talk door filed on this work's talk (`matter`, or a later
@@ -64,6 +65,11 @@ export function tellHeld(dir, matter, why, order,
   const door = doorRow(dir, matter, order);
   if (door) return withReason(dir, matter, order, door, talks, why);
   const file = fileIn(dir, 'held.json');
+  return withFile(file, () => fileRow(file, { order, matter, seat, why }));
+}
+
+/** The work's own row in `file`, read and written under its lock. */
+function fileRow(file, { order, matter, seat, why }) {
   const rows = rowsIn(file);
   const had = rows.find((r) => r.matter === matter);
   const now = heldRow({ order, matter, seat, why,
@@ -73,6 +79,6 @@ export function tellHeld(dir, matter, why, order,
     { why: had.why, at: had.at }] } : now;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const all = had ? rows.map((r) => (r === had ? row : r)) : [...rows, row];
-  fs.writeFileSync(file, `${JSON.stringify(all, null, 1)}\n`);
+  writeAtomic(file, `${JSON.stringify(all, null, 1)}\n`);
   return row;
 }
