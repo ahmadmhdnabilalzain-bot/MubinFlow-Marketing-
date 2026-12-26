@@ -9,6 +9,7 @@ import { MARKETING_RUNAWAY_CHARS, type MarketingTalkChannel }
 import {
   marketingTalkActed, marketingTalkAgain, marketingTalkAnswer,
   marketingTalkConfirm,
+  marketingTalkActStuck,
   marketingTalkDue, marketingTalkEvent, marketingTalkNoDue,
   marketingTalkNoes, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule, marketingTalkRuled, marketingTalkRuler,
@@ -230,7 +231,8 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
  * refused. It waits for a person. */
 export function marketingTalkNeedsPerson(t: MarketingTalk): boolean {
   if (t.state === "confirmed") {
-    return marketingTalkDue(t) && marketingTalkSilent(t, t.to);
+    return marketingTalkDue(t)
+      && (marketingTalkSilent(t, t.to) || marketingTalkActStuck(t));
   }
   return marketingTalkSilenced(t).length > 0
     || (t.ruler !== undefined && marketingTalkUnclear(t, t.ruler))

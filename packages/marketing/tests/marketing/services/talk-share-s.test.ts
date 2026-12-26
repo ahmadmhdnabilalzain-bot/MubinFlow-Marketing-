@@ -146,6 +146,21 @@ describe("support: a matter passed up is confirmed back", () => {
     expect(await hold(x.r)).toContain(t.id);
     expect(await lost(x.r, t.id, t.asker)).toEqual([t.asker]);
   });
+  const mail = async (x: Awaited<ReturnType<typeof supportTalk>>) => {
+    await marketingAnswerSupport(x.env, drafts(true));
+    const m = await x.r.ports.store.list(CLIENT, "client-message",
+      (y) => y.reason === "support-reply");
+    return m.ok ? m.records.map((y) => y.record.text.en) : [m.message];
+  };
+  it.each([true, false])("writes to the client only once the passing seat "
+    + "has confirmed (settled %s)", async (settled) => {
+    const x = await supportTalk(settled);
+    expect(await mail(x)).toEqual([]);
+    const t = await only(x.r, "support");
+    expect((await close(x.r, t.id, t.asker, true)).ok).toBe(true);
+    expect((await mail(x))[0]).toContain("We have sent it again.");
+    expect(await mail(x)).toHaveLength(1);
+  });
   const spoken = (t: { turns?: { kind: string; text: string }[]
     | undefined }) => (t.turns ?? []).filter((x) => x.kind !== "event");
   it("to management: the answer is the seat's draft, not the code's line",
