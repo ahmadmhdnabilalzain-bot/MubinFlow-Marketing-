@@ -75,11 +75,16 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
  * are read, so another file's fault is not this answer's. */
 export function releaseHeld(dir, words, by, matter, clock) {
   const done = [];
+  const rows = new Set(openRows(path.join(dir, 'order.json'))
+    .map((r) => r.matter));
+  // a piece's talk with its own `piece/talk` row is not this bare row's
+  const theirs = (file) => {
+    const piece = /^talks-(.+)\.json$/.exec(path.basename(file))?.[1];
+    return piece && rows.has(`${piece}/${matter}`);
+  };
   for (const name of fs.readdirSync(dir, { recursive: true })) {
     const file = path.join(dir, String(name));
-    // a piece's talks have `piece/talk` rows, released by their own road
-    if (fs.statSync(file).isFile()
-      && !/^talks-.+\.json$/.test(path.basename(file))) {
+    if (fs.statSync(file).isFile() && !theirs(file)) {
       releaseFile(file, words, by, matter, done, clock);
     }
   }

@@ -18,9 +18,20 @@ test('a bare row reopens its own talk, never a piece\'s', () => {
   for (const f of ['talks.json', 'talks-p1.json']) {
     fs.writeFileSync(path.join(dir, f), JSON.stringify(held()));
   }
+  fs.writeFileSync(path.join(dir, 'held.json'), JSON.stringify([{
+    kind: 'held', order: 'J-1', matter: 'p1/copy', seat: 'copywriter',
+    to: 'account-manager', why: 'Held.', at: '2026-12-26T00:00:00.000Z' }]));
   const piece = fs.readFileSync(path.join(dir, 'talks-p1.json'), 'utf8');
   assert.deepEqual(releaseHeld(dir, 'Look again.', 'account-manager',
     'copy'), ['copy']);
   assert.equal(fs.readFileSync(path.join(dir, 'talks-p1.json'), 'utf8'),
     piece);
+});
+
+test('a talk file of one card, with no piece row, is released', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'own-file-'));
+  fs.writeFileSync(path.join(dir, 'talks-card-1.json'),
+    JSON.stringify(held()));
+  assert.deepEqual(releaseHeld(dir, 'Look again.', 'account-manager',
+    'copy'), ['copy']);
 });
