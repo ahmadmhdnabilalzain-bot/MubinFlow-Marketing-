@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:setup-choices",
  "textHash": [
-  "83cf034208b6b4ec06b1e087a838da9cdcb9c8622953a8a05553",
-  "d1fe69502052"
+  "251722917e7d6c9effa07a86ebf1870a88847563a60054922f03",
+  "7a7d925b095b"
  ],
  "lines": [
   {
@@ -116,6 +116,11 @@
    "id": "client.setup-choices.item.store-and-product-feed",
    "ar": "المتجر وقائمة المنتجات",
    "en": "Store and product feed"
+  },
+  {
+   "id": "client.setup-choices.item.customer-list-and-email",
+   "ar": "قائمة العملاء والبريد الإلكتروني",
+   "en": "Customer list and email"
   },
   {
    "id": "client.setup-choices.item.crm-and-messaging",
