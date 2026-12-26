@@ -2,6 +2,8 @@
 // its order (the job), whoever writes it. It has no store in it: both
 // Stores read the client's documents, then ask this.
 
+import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
+
 type Ref = { artifact: string; version: number };
 type Doc = { jobNumber?: string; envelope?: { artifact?: string;
   version?: number; builtFrom?: readonly Ref[] } };
@@ -24,18 +26,31 @@ const THEN = ": find the filed document with artifact_read and cite that "
   + "version; if none is filed, say it is missing and escalate. Never leave "
   + "a source out to get the write through";
 
-type Job = { number?: string; order?: string } | null | undefined;
+type Job = { number?: string; order?: string; kind?: string;
+  client?: string } | null | undefined;
 type Chat = { briefYes?: { order: string; hash: string } };
 type Cited = { envelope?: { artifact?: string; version?: number;
   clientApproval?: { proof: string } }; jobNumber?: string };
 
+/** The agency's own client: its internal jobs are no orders. */
+const OWN = "operator-own";
+const SOLD: readonly string[] = MARKETING_SIGNUP_SERVICES;
+
 /** A paid order's documents cite the client-brief the client said yes
  * to: the brief's approval proof holds the hash of the order's yes. A
- * job that is no order asks nothing. */
+ * client's job for a sold service that carries no order can hold no yes,
+ * and is refused; our own jobs and other kinds of job ask nothing. */
 export function marketingBriefYesRule(refs: readonly Ref[],
   held: readonly unknown[], job: Job,
   chats: readonly unknown[]): string | null {
-  if (job?.order === undefined) return null;
+  const brief = refs.find((r) => r.artifact === "client-brief");
+  if (!brief || !job) return null;
+  if (job.order === undefined) {
+    if (job.client === OWN || !SOLD.includes(job.kind ?? "")) return null;
+    return `the document builds on client-brief v${brief.version}, and ${
+      job.number} is a ${job.kind} job with no order, so no yes to its `
+      + `brief is on file${THEN}`;
+  }
   const yes = (chats as Chat[]).map((c) => c.briefYes)
     .find((y) => y?.order === job.order)?.hash;
   const wrong = refs.filter((r) => r.artifact === "client-brief"

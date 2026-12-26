@@ -7,6 +7,7 @@ import {
 } from "../../marketing/src/marketing";
 import { freshHost } from "./kit";
 
+const OWN = "operator-own";
 const C = "demo-bakery", JOB = "C-0001-J001", ORDER = "order-1";
 const AT = "2026-12-06T09:00:00Z";
 const HASH = "a".repeat(64), OTHER = "b".repeat(64);
@@ -36,20 +37,25 @@ const said = (w: { ok: boolean; message?: string }) =>
 const WRONG = new RegExp("client-brief v1, which is not the brief the "
   + "client said yes to.*Never leave a source out");
 
-/** A client with one job; `order` when the job is a paid order. */
+const as = (d: never, client: string) => { const x = d as {
+  client: string; envelope: { client: string } };
+  return { ...x, client, envelope: { ...x.envelope, client } } as never; };
+
+/** `client` with one job; `order` when the job is a paid order. */
 async function world(make: () => Promise<MarketingStore>,
-  order: string | undefined, yes?: string, forOrder = ORDER) {
+  order: string | undefined, yes?: string, forOrder = ORDER,
+  client = C, kind = "website") {
   const s = await make();
   const put = async (c: string, r: never) => expect(
-    said(await s.create(C, c as never, r)), c).toBe("kept");
-  await put("client-file", { client: C, number: "C-0001", strict: false,
+    said(await s.create(client, c as never, r)), c).toBe("kept");
+  await put("client-file", { client, number: "C-0001", strict: false,
     createdAt: AT } as never);
-  await put("job", { client: C, number: JOB, n: 1, kind: "website",
+  await put("job", { client, number: JOB, n: 1, kind,
     title: "Website", openedBy: { kind: "client", id: "sam" },
     openedAt: AT, ...(order ? { order } : {}) } as never);
   if (yes) await put("intake-chat", chat(yes, forOrder));
   return { s, put, cite: async () =>
-    said(await s.create(C, "document", citing())) };
+    said(await s.create(client, "document", as(citing(), client))) };
 }
 
 describe.each(STORES)("the cited brief in the %s store", (_n, make) => {
@@ -78,9 +84,17 @@ describe.each(STORES)("the cited brief in the %s store", (_n, make) => {
     await w.put("document", brief(HASH));
     expect(await w.cite()).toMatch(WRONG);
   });
-  it("asks nothing of a job that is no order", async () => {
-    const w = await world(make, undefined);
-    await w.put("document", brief());
+  it.each(["website", "logo-identity", "organic-social",
+    "search-optimisation", "paid-social"])(
+    "is refused for a client's %s job with no order", async (kind) => {
+      const w = await world(make, undefined, undefined, ORDER, C, kind);
+      await w.put("document", brief(HASH));
+      expect(await w.cite()).toMatch(new RegExp(`client-brief v1, and ${
+        JOB} is a ${kind} job with no order.*Never leave a source out`));
+    });
+  it("passes our own internal job (client operator-own)", async () => {
+    const w = await world(make, undefined, undefined, ORDER, OWN);
+    await w.put("document", as(brief(), OWN));
     expect(await w.cite()).toBe("kept");
   });
 });
