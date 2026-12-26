@@ -22,9 +22,10 @@ import { pictureFile } from './seat-eyes.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
 import { raiseNow } from './talk-seats.mjs';
-import { LATER, talkProblems } from './talks.mjs';
+import { keepJson, LATER, readKept, talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 import { rowGone } from './held-file.mjs';
+import { folderSha } from './build-folder.mjs';
 
 /** Milliseconds after the press at which a frame is taken. */
 export const AFTER = [100, 400, 900, 1800];
@@ -182,6 +183,7 @@ export function trialOf(ctx, deps, plan) {
   let seats = null;
   const folder = (file) => path.join(path.dirname(path.resolve(file)), '..',
     'interaction-trial');
+  let looked = false;
   const check = async (file) => {
     const dir = folder(file);
     kept = talksAt(path.join(dir, 'talks.json'));
@@ -195,6 +197,7 @@ export function trialOf(ctx, deps, plan) {
       const got = await look(ctx, deps, plan, file, n + 1);
       if (got.unread) throw new Error(got.unread);
       faults = got;
+      looked = !got.length;
       return { settled: !got.length, words: got.reply };
     };
     // the ruled work was made again: one look says whether it passes
@@ -230,7 +233,22 @@ export function trialOf(ctx, deps, plan) {
       : [...faults, ...talkProblems([talk])];
     return judged;
   };
-  return Object.assign(check, {
+  // a build and plan that passed a look are not looked at again
+  const once = async (file) => {
+    const dir = folder(file);
+    const passed = path.join(dir, 'passed.json');
+    const of = createHash('sha256').update(folderSha(path.dirname(
+      path.resolve(file)))).update(JSON.stringify(plan)).digest('hex');
+    const had = readKept(passed, []);
+    kept = talksAt(path.join(dir, 'talks.json'));
+    judged = [];
+    if (had.includes(of)) return judged;
+    looked = false;
+    const out = await check(file);
+    if (looked && !out.length) keepJson(passed, [...had, of]);
+    return out;
+  };
+  return Object.assign(once, {
     /** Before the build beside `file` asks for a page: `note`, the whole
      * ruling still to be met; `stop`, the fault of a held talk. */
     told(file) {

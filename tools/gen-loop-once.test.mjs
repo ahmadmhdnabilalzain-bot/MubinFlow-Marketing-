@@ -3,6 +3,9 @@
 // made once, judged, and made again only for a named fault, two at most.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { openGate } from "./lib/pre-make.mjs";
 import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
@@ -90,3 +93,19 @@ test("held (4ts): no vendor call at all", async () => {
   assert.equal(a.content, null);
   assert.equal(calls.length, 0);
 });
+
+for (const kind of ["text", "picture"]) {
+  test(`${kind}: a finished part asked for again pays nothing`, async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "part-once-"));
+    const calls = [], log = [];
+    const one = () => generate(kind === "text" ? job() : media(kind),
+      { config: config(false), model: seat(0, log), folder: { dir },
+        render: vendor(calls) });
+    const first = await one();
+    const paid = [log.length, calls.length];
+    const again = await one();
+    assert.deepEqual([log.length, calls.length], paid);
+    assert.deepEqual(again.content, first.content);
+    assert.equal(again.record.finalHash, first.record.finalHash);
+  });
+}

@@ -47,14 +47,14 @@ export function ownerWords(text) {
   let rest = text;
   for (let k = 0; k < 6; k++) {
     const q = from(rest);
-    if (q) return q.slice(0, 500);
+    if (q) return q;
     const next = rest.indexOf('"', rest.indexOf('"') + 1);
     if (next < 0) break;
     rest = rest.slice(next + 1);
   }
   const head = /^(?:### \S+\.? [^(]*\([^)]*\)\s*|- \*\*\S+\*\* \([^)]*\)\s*)/;
   const body = text.replace(head, '');
-  return body.slice(0, 240);
+  return body;
 }
 
 /** One row per ledger rule the lists and clauses do not already split. */

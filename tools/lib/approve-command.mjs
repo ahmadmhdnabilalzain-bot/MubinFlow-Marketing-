@@ -3,8 +3,8 @@
 // it, may send it back, consult or escalate, and every decision is filed
 // on the order. No person approves; a name on the command is refused.
 import fs from 'node:fs';
-import { decideOnOrder, documentMark, documentOf, seatNameProblems }
-  from './approval-gate.mjs';
+import { decideOnOrder, documentMark, documentOf, seatNameProblems,
+  signedAlready } from './approval-gate.mjs';
 import { loadApprovals, matterOf } from './approvals.mjs';
 import { startProblems } from './step-loop.mjs';
 import { seatAsk } from './approval-seats.mjs';
@@ -63,11 +63,32 @@ const priorOf = (order, subject) => (seat) => (order.approvals ?? [])
   .filter((a) => a.kind === 'return' && a.artifact === subject
     && a.seat === seat).length;
 
+/** The round the order stands in: what the client has changed so far. */
+const roundOf = (order) => (order.amendments?.length ?? 0)
+  + (order.adjustments?.length ?? 0);
+
+/** Who signed off these very words of a decision this round, else
+ * nothing. */
+function decidedAlready(order, subject, about) {
+  const was = (order.decisions ?? []).findLast((d) => d.subject === subject);
+  return was?.status === 'signed-off' && was.about === String(about)
+    && was.round === roundOf(order) ? was.by : undefined;
+}
+
 export async function approveCommand(file, subject, opts, deps) {
   const order = deps.read(file);
   const matrix = loadApprovals(root);
   const bad = problems(order, subject, opts, matrix, deps);
   if (bad.length > 0) return refuse(bad);
+  // the verdict on this very text is on file: it is not bought again
+  const by = matrix.decisions?.[subject]
+    ? decidedAlready(order, subject, opts.about)
+    : signedAlready(order, subject, matrix);
+  if (by) return console.log(`SIGNED-OFF ${subject} by ${by} (on file)`);
+  // a signature is for one text: a changed one is no longer signed
+  if (matterOf(matrix, subject) !== undefined) {
+    order.signed = (order.signed ?? []).filter((x) => x !== subject);
+  }
   const ask = deps.ask ?? seatAsk({ root, order: file,
     docOf: () => docText(order, subject, opts),
     look: (artifact) => orderLook(order, artifact) });
@@ -75,12 +96,15 @@ export async function approveCommand(file, subject, opts, deps) {
     text: () => docText(order, subject, opts) });
   const r = await decideOnOrder(order, subject, { root, matrix, ask,
     ...remake,
+    // read after the run: the maker may have changed the text in it
+    docMark: () => documentMark(order, subject),
     stopOnReturn: true, prior: priorOf(order, subject),
     save: () => deps.write(file, order),
     now: () => new Date().toISOString() });
   if (matrix.decisions?.[subject]) {
     order.decisions = [...(order.decisions ?? []), { subject,
-      status: r.status, by: r.by, about: String(opts.about) }];
+      status: r.status, by: r.by, about: String(opts.about),
+      round: roundOf(order) }];
   }
   deps.write(file, order);
   for (const x of r.records) {
