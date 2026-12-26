@@ -53,3 +53,49 @@ test('the same film, compared again, is not watched again', async () => {
   await run();
   assert.equal(watched, 1, `the same film was watched ${watched} times`);
 });
+
+test('a signed piece of several files is read again when any one changes',
+  async () => {
+    const dir = temp('paid-pages-');
+    const files = ['a.html', 'b.html'].map((n) => path.join(dir, n));
+    for (const f of files) fs.writeFileSync(f, `page ${path.basename(f)}`);
+    const file = path.join(dir, 'order.json');
+    fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', records: [
+      { kind: 'make', artifact: 'sop', role: 'copywriter', files }] }));
+    let asked = 0;
+    const deps = { needsOf: () => ({ needs: [] }),
+      read: (f) => JSON.parse(fs.readFileSync(f, 'utf8')),
+      write: (f, o) => fs.writeFileSync(f, JSON.stringify(o)),
+      ask: async () => {
+        asked += 1;
+        return { verdict: 'approve', reasons: ['reads well'] };
+      } };
+    await approveCommand(file, 'sop', {}, deps);
+    const first = asked;
+    fs.writeFileSync(files[1], 'page b, rewritten');
+    await approveCommand(file, 'sop', {}, deps);
+    process.exitCode = 0;
+    assert.ok(asked > first, 'the changed second page was never read');
+  });
+
+test('a film is compared again when the judge or its instructions change',
+  async () => {
+    const dir = temp('paid-judge-');
+    const out = path.join(dir, 'film.mp4');
+    fs.writeFileSync(out, 'take 1');
+    let watched = 0;
+    const run = (judge) => {
+      const compareBar = async (_f, aspects) => {
+        watched += 1;
+        return { aspects: Object.fromEntries(aspects.map((a) => [a.id,
+          { pass: true, seen: `${a.id} is met` }])) };
+      };
+      compareBar.print = () => judge;
+      return comparedWithBar({ out, id: 'p1', dir, job: 'J1',
+        d: { compareBar } });
+    };
+    await run('judge one');
+    await run('judge one');
+    await run('judge two');
+    assert.equal(watched, 2);
+  });

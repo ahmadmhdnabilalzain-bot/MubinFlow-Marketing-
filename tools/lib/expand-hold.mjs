@@ -47,7 +47,7 @@ export function spendLift(order, runsDir, version, cfg = loopConfig(),
 
 /** Keeps the reviews read so far for a run that stops; a lift spent on
  * this version stays on the record. */
-export function keepReviews(runsDir, version, reviews) {
+export function keepReviews(runsDir, version, reviews, print) {
   const file = path.join(runsDir, LOOP_FILE);
   let was = {};
   try { was = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
@@ -56,22 +56,25 @@ export function keepReviews(runsDir, version, reviews) {
   fs.mkdirSync(runsDir, { recursive: true });
   fs.writeFileSync(file, JSON.stringify({
     ...(was.docVersion === version ? { ownerLift: was.ownerLift } : {}),
-    docVersion: version, reviews }, null, 1));
+    docVersion: version, print, reviews }, null, 1));
 }
 
-/** The reviews already paid for up to this version of the document.
+/** The reviews already paid for up to this version of the document
+ * (`print`: the fingerprint of its text).
  * `reviews`: [{ text, abs, costUsd }]; `of`: the version the last one
  * read; `sentBack`: it asked for changes on this very version, so the
  * maker is next; `approved`: it approved this very version. A run carries
  * on from them and never pays for the same review again. */
-export function reviewsOf(runsDir, version, first) {
+export function reviewsOf(runsDir, version, first, print) {
   const none = { reviews: [], sentBack: false, approved: false };
   let rec;
   try {
     rec = JSON.parse(fs.readFileSync(path.join(runsDir, LOOP_FILE),
       'utf8'));
   } catch { return none; }
-  if (!(rec.docVersion <= version)) return none;
+  // that version's number on another text is not the text reviewed
+  if (!(rec.docVersion <= version) || (rec.docVersion === version
+    && rec.print && print && rec.print !== print)) return none;
   // a record of 21 December names no file: it was the first review
   const files = rec.reviews?.length ? rec.reviews : [first];
   if (!files.every((f) => fs.existsSync(f))) return none;

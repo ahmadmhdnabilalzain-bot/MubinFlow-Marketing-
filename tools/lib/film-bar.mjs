@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { printOf } from './ask-print.mjs';
 import { keepJson, readKept } from './talks.mjs';
 import { barTalk } from './film-bar-talk.mjs';
 
@@ -55,8 +56,8 @@ export async function comparedWithBar({ out, id, dir, d, job, shots = [],
   bar = readBar() }) {
   const lines = bar.aspects.map((a) => ({ id: a.id, bar: text(a.bar) }));
   const film = hashOf(out);
-  const asked = createHash('sha256').update(JSON.stringify(lines))
-    .digest('hex');
+  // the lines, and what the judge is told and runs on
+  const asked = printOf(lines, d.compareBar?.print?.(lines));
   const name = `${id}-bar.json`;
   const was = barRecord(dir, id);
   const had = judged(was, film, asked, bar);

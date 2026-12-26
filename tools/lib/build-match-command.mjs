@@ -3,7 +3,7 @@
 // captures the built page and files one comparison with the picture the
 // owner approved. A `differs` entry is filed too, and keeps the final
 // approval shut until a later one matches.
-import { fileMatch } from './build-match.mjs';
+import { approvedPictures, fileMatch } from './build-match.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { standing } from './build-match-step.mjs';
 import { ownerJudges } from './judge-by.mjs';
@@ -17,7 +17,9 @@ const ACTIONS = ['judge:page-layout'];
 /** A seat's comparison of this very build, on file, else null. */
 function onFile(order, file, opts) {
   const was = ownerJudges(order) ? null : standing(order, file);
-  return was?.version === Number(opts.version)
+  const kept = was && approvedPictures(order)
+    .find((p) => p.concept === was.concept);
+  return was?.version === Number(opts.version) && kept?.sha256 === was.picture
     && (!opts.concept || was.concept === opts.concept) ? was : null;
 }
 

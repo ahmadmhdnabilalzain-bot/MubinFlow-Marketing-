@@ -9,6 +9,7 @@ import { approve } from './approval-run.mjs';
 import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
   from './approvals.mjs';
 import { markOf } from './make-util.mjs';
+import { printOf } from './ask-print.mjs';
 import { talkProblems } from './talks.mjs';
 import { rowsOff } from './held-file.mjs';
 
@@ -30,7 +31,12 @@ export function documentOf(order, artifact) {
 /** The version of that document, as an approval keeps it. */
 export function documentMark(order, artifact) {
   const rec = documentOf(order, artifact);
-  return rec ? markOf(fs.readFileSync(rec.files[0], 'utf8')) : undefined;
+  if (!rec) return undefined;
+  const first = markOf(fs.readFileSync(rec.files[0], 'utf8'));
+  // one file keeps the mark its signatures already hold
+  return rec.files.length === 1 ? first : printOf(first, rec.files.slice(1)
+    .map((f) => [path.basename(f), fs.existsSync(f)
+      ? fs.readFileSync(f) : null]));
 }
 
 /** The approvals of `seat` filed since the last return of `artifact`. */

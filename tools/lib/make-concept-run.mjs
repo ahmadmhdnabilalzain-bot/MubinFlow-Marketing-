@@ -12,6 +12,7 @@ import {
 import fs from 'node:fs';
 import path from 'node:path';
 import { documentMark, trailOf } from './approval-gate.mjs';
+import { printOf } from './ask-print.mjs';
 import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import {
@@ -235,13 +236,15 @@ const cardHeld = (order, base, deps, c, ahead = 0) => (cardPickOf(order)
 async function seatRead(c, deps, body) {
   const file = path.join(c.dir,
     `${ART}-independent-${c.doc.record.envelope.version}.json`);
+  const print = printOf(body);
   if (fs.existsSync(file)) {
-    return { ...JSON.parse(fs.readFileSync(file, 'utf8')), costUsd: 0 };
+    const was = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!was.print || was.print === print) return { ...was, costUsd: 0 };
   }
   const s = await independentCheck(deps, c.ctx, (body.landingConcepts
     ?? []).filter((x) => x.status === 'approved'), c.seat);
   fs.mkdirSync(c.dir, { recursive: true });
-  fs.writeFileSync(file, json(s));
+  fs.writeFileSync(file, json({ ...s, print }));
   return s;
 }
 
@@ -312,7 +315,8 @@ async function judge(w, order, base, deps, c) {
     spendLift(order, base.runsDir, version, deps.loopCfg, files);
   }
   // no score is no verdict: it is asked again, never taken up
-  if (!r.unscored && !paid.had) keepReviews(base.runsDir, version, files);
+  if (!r.unscored && !paid.had) keepReviews(base.runsDir, version, files,
+    printOf(body));
   if (r.verdict === 'approved') return bySeat(c, deps, body);
   // a missing number is the reviewer's fault: no maker is paid for it
   if (r.unscored) return { kind: 'unscored' };
@@ -338,7 +342,7 @@ async function carryOn(w, base, c) {
   const none = { reviews: [], sentBack: false };
   if (!c.doc) return none;
   const had = reviewsOf(base.runsDir, c.doc.record.envelope.version,
-    reviewPath(c.dir, ART, 1));
+    reviewPath(c.dir, ART, 1), printOf(c.doc.record.body));
   if (had.reviews.length === 0) return none;
   Object.assign(c, { reviews: had.reviews,
     approved: had.approved ? had.of : undefined,
@@ -514,7 +518,8 @@ async function expandCard(w, fileName, order, life, base, deps, council,
     // stored one, or the next when that one was already sent back
     const at = currentOf(had, from)?.record.envelope.version;
     const paid = at === undefined ? {} : reviewsOf(base.runsDir, at,
-      reviewPath(c.dir, ART, 1));
+      reviewPath(c.dir, ART, 1), at === had.record.envelope.version
+        ? printOf(had.record.body) : undefined);
     const held = paid.approved ? null : reviewBlock(order, base.runsDir,
       deps.loopCfg, at === undefined ? (from.after ?? 0) + 1
         // sent back, or filed with other text: judged as the next one

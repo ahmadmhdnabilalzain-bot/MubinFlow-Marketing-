@@ -1,6 +1,7 @@
 // The real watch of our own finished film against the bar: the video
 // viewer writes what it sees under each line of the bar, judging nothing,
 // and the judge seat weighs those words against the line.
+import { printOf } from './ask-print.mjs';
 import { judged } from './people-shoot.mjs';
 import { watchPeople } from './motion-people.mjs';
 import { withUsage } from './usage.mjs';
@@ -20,8 +21,8 @@ const TASK = (aspects, seen) => 'You did not see the film. A viewer who did '
 
 /** The port: `compareBar(file, aspects)`. `watch(file, prompt)` is the
  * viewer; `ask` the judge seat, on `model`. */
-export const compareBarDoor = ({ watch, ask, model }) => async (file,
-  aspects) => {
+export const compareBarDoor = ({ watch, ask, model }) => {
+  const compare = async (file, aspects) => {
   const got = await judged((f) => watch(f, viewerPrompt(aspects)), file);
   if (!got?.seen || aspects.some((a) => !String(got.seen[a.id] ?? '')
     .trim())) throw new Error('the viewer did not write of every line of '
@@ -30,6 +31,11 @@ export const compareBarDoor = ({ watch, ask, model }) => async (file,
     step: 'judge', model, task: TASK(aspects, got.seen),
     files: [] });
   return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
+};
+  // everything the two seats are given besides the film itself
+  compare.print = (aspects) => printOf(viewerPrompt(aspects),
+    TASK(aspects, null), model);
+  return compare;
 };
 
 /** The port `barSay(role, step, task)`: a seat of the judge's talk, the

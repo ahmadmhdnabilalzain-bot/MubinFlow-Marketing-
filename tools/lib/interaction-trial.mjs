@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { printOf } from './ask-print.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
@@ -237,8 +238,8 @@ export function trialOf(ctx, deps, plan) {
   const once = async (file) => {
     const dir = folder(file);
     const passed = path.join(dir, 'passed.json');
-    const of = createHash('sha256').update(folderSha(path.dirname(
-      path.resolve(file)))).update(JSON.stringify(plan)).digest('hex');
+    const of = printOf(folderSha(path.dirname(path.resolve(file))), plan,
+      (deps.loop ?? loopConfig()).models);
     const had = readKept(passed, []);
     kept = talksAt(path.join(dir, 'talks.json'));
     judged = [];

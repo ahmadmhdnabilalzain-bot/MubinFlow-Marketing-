@@ -280,4 +280,11 @@ test('the build-match command compares one build once', async () => {
   await run();
   assert.equal(compared, 1, `one build was compared ${compared} times`);
   assert.equal(deps.read().buildMatch.length, 1);
+  // the owner keeps another picture: the same build is compared with it
+  const next = put('preview-2.png', 'another approved picture');
+  const now = deps.read();
+  Object.assign(now.keptPreviews[0], { image: next, sha256: fileSha(next) });
+  deps.write(file, now);
+  await run();
+  assert.equal(compared, 2, 'the new picture was never compared');
 });

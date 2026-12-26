@@ -71,4 +71,8 @@ test('a page that passed the trial is not looked at again', async () => {
   assert.deepEqual(await check(), []);
   await check();
   assert.equal(looks, 1, `the unchanged page was looked at ${looks} times`);
+  deps.loop = { ...deps.loop, models: { ...deps.loop.models,
+    review: 'claude-opus-another' } };
+  await check();
+  assert.equal(looks, 2, 'another reviewing model never looked');
 });
