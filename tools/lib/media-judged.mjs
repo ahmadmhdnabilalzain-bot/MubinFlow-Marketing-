@@ -26,6 +26,7 @@ export function keptJudgement(a) {
   const kept = JSON.parse(fs.readFileSync(judgedFile(a), 'utf8'));
   const { talks } = talksAt(talksFile(a));
   const talk = latestTalk(talks, baseOf(talks, a));
-  return kept.take === takeOf([a.task, ...a.media]) && waits(talk)
-    ? kept : undefined;
+  // `talked` false: the run died before its talk had this judgement
+  return kept.take === takeOf([a.task, ...a.media])
+    && (kept.talked === false || waits(talk)) ? kept : undefined;
 }

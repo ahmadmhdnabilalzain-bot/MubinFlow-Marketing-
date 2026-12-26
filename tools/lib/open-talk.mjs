@@ -13,7 +13,7 @@ import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { takeUp, workMarks } from './open-talk-versions.mjs';
+import { stillOpen, takeUp, workMarks } from './open-talk-versions.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
@@ -163,12 +163,15 @@ async function verdict(t, talk) {
     }
     const ask = askedIn(r.text);
     if (ask?.to === talk.to) return { settled: false, words: ask.question };
-    if (ask && !refusal(t, ask)) r = (await talkWith(t, ask))
-      ?? await turn(t, want);
+    const why = ask && refusal(t, ask);
+    if (ask && !why) r = (await talkWith(t, ask)) ?? await turn(t, want);
     else if (reminded++) {
       throw new Error(`talk ${talk.id}: ${t.seat.id} did not say SETTLED `
         + 'or ask again');
-    } else r = await turn(t, want);
+    } else {
+      if (why) t.notes.push(`Your question was not put: ${why}.`);
+      r = await turn(t, want);
+    }
   }
 }
 
@@ -250,6 +253,9 @@ function refusal(t, ask) {
     && x.to === ask.to
     && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
+  if (stillOpen(t, load(t.seat.file), ask.to)) {
+    return `your talk with ${ask.to} on this work is still open`;
+  }
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }

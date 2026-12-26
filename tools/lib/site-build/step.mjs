@@ -103,9 +103,7 @@ export function loopAsk(ctx, deps) {
         step: `website-build-${unit}-${c.step}`, role: ROLE,
         service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
       () => (deps.ask ?? claudeAsk)({ ...c, unit,
-        // a ruled repair's seats are shown what was refused
-        files: c.step === 'draft'
-          ? [...(c.files ?? []), ...files, ...deps.refused ?? []]
+        files: c.step === 'draft' ? [...(c.files ?? []), ...files]
           : c.files, system: `${SYSTEM}\n\n${c.system}` }));
       if (c.step === 'draft' && said.text) onDraft?.(said.text);
       return said;

@@ -22,6 +22,12 @@ export const workMarks = (t) => ({ piece: pieceName(t),
 
 const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
 
+/** True where this version's talk with `to` is on file and not confirmed:
+ * the seat is told, and no second ask is paid. */
+export const stillOpen = (t, list, to) => list.some((x) => unsettled(x)
+  && x.to === to && x.piece === pieceName(t)
+  && x.content === versionOf(t.o));
+
 /** Nothing is guessed: that talk is held with its row and the run goes on
  * with its own work. A test run throws, so that the walk finds the
  * caller. */

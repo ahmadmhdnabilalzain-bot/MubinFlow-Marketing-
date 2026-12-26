@@ -330,9 +330,6 @@ async function bought(a, bar, ask) {
   const shown = files.slice(0, a.media.length).reduce((h, f) => h
     .update(f.bytes), createHash('sha256')).digest('hex');
   const take = takeOf([a.task, ...a.media]);
-  // the print of what the judge is shown: a later change is not it
-  a.shown = files.slice(0, a.media.length).reduce((h, f) => h
-    .update(f.bytes), createHash('sha256')).digest('hex');
   let c;
   try {
     c = await withUsage({ actions: ACTIONS,
@@ -387,12 +384,14 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     : orderAsk(claudeAsk, a.order);
   const kept = keptJudgement(a);
   const judged = kept ?? await bought(a, bar, ask);
+  // filed before the talk: a death inside it buys no second judgement
+  if (!kept) keepJudgement(a, { ...judged, talked: false });
   a.shown = judged.shown;
   const { talk, line, unlifted } = await mediaTalk({ a, text: judged.text,
     returned: judged.returned,
     say: meteredSay({ job: a.job, step: a.step,
       door: ask }) });
-  if (!kept) keepJudgement(a, judged);
+  keepJudgement(a, { ...judged, talked: true });
   const { review: r } = judged;
   writeReview(a.out, r, r.model, r.costUsd.toFixed(4), judged.sent,
     judged.tail + line);

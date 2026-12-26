@@ -58,3 +58,30 @@ test('a talk of piece A is not taken up by piece B', async () => {
   assert.doesNotMatch(seen[0], /How long may A be/);
   assert.equal(w.talks().length, 1);
 });
+
+test('while the talk with a colleague is open, no second one is paid',
+  async () => {
+    const w = openTalkWorld();
+    const to = (id, question) => JSON.stringify({ ask: { to: id, question } });
+    let told = 0;
+    const say = (c) => {
+      if (c.agent !== 'copywriter') return 'An answer.';
+      if (c.task.includes('is still open')) {
+        told += 1;
+        return 'SETTLED: done.\nBuilt.';
+      }
+      if (!c.task.includes('## Your talks')) {
+        return to('web-developer', 'How long may it be?');
+      }
+      // asked of the reader while the developer's talk waits, then of the
+      // developer again from inside the reader's talk
+      if (!c.task.includes('with gulf-reader')) {
+        return to('gulf-reader', 'Does it read well?');
+      }
+      return /gulf-reader \(confirmed\)/.test(c.task)
+        ? 'SETTLED: done.\nBuilt.' : to('web-developer', 'May it break?');
+    };
+    await w.run(say);
+    assert.ok(told, 'the seat was not told its talk is open');
+    assert.equal(w.talks().filter((t) => t.to === 'web-developer').length, 1);
+  });

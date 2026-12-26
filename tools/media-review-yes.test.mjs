@@ -75,3 +75,26 @@ test('a late yes buys no review and no take', async () => {
   await run();
   assert.equal(state.reviews, bought + 1);
 });
+
+test('a death inside the talk buys no second judgement', async () => {
+  let reviews = 0;
+  const talks = at('J2-pictures.talks.json');
+  const ask = async (q) => {
+    if (q.task.startsWith('Judge the pictures.')) {
+      reviews += 1;
+      // the talk cannot be filed while this folder stands in its place
+      if (reviews === 1) fs.mkdirSync(talks);
+    }
+    return { text: 'The cut drags.\nVerdict: returned', costUsd: 0,
+      model: 'claude-opus-5-6', units: { tokensIn: 1, tokensOut: 1 } };
+  };
+  const argv = ['--role', 'creative-director', '--maker', 'film-editor',
+    '--task', at('task.md', 'Judge the pictures.'), '--out',
+    at('review2.md'), '--job', 'J2', '--step', 'pictures', '--piece', 'cut',
+    '--media', at('b.png', 'take one')];
+  await assert.rejects(main(argv, { ask }));
+  fs.rmdirSync(talks);
+  await main(argv, { ask });
+  process.exitCode = 0;
+  assert.equal(reviews, 1, 'the judge was bought again');
+});
