@@ -1,7 +1,7 @@
 // The version of an ad as a page shows it: what an approval is bound to,
 // and whether the ad is being changed.
 import { createHash } from "node:crypto";
-import type { AdsAct, AdsCreative } from "./ads-ports";
+import type { AdsAct, AdsCreative, AdsPorts } from "./ads-ports";
 import type { AdsState } from "./ads-order";
 
 /** The mark of one ad's words, media and round of change. */
@@ -10,24 +10,59 @@ export const adMark = (c: AdsCreative, rounds: number): string =>
     c.search ?? null, c.media ?? null,
     ...(c.film ? [c.film] : [])])).digest("hex").slice(0, 16);
 
-/** Whether an approval is still of the ad as it is now: a remake that
- * died before its status was reset is not approved. */
-export const approvedStill = (c: AdsState["creatives"][string]): boolean =>
-  c.status !== "approved" || c.approvedMark === undefined
-  || c.approvedMark === adMark(c.creative, c.rounds);
+type Creative = AdsState["creatives"][string];
+/** Reads the print of one media file. */
+export type MediaRead = (file: string) => Promise<string | undefined>;
 
-/** An ad no longer what was approved waits for the client again. */
-export function dropMoved(s: AdsState, at: string): string[] {
+/** The host's reader for one client; a failed read is no print. */
+export const mediaOf = (p: AdsPorts, client: string): MediaRead =>
+  async (file) => p.mediaPrint?.(client, file).catch(() => undefined);
+
+/** Whether an approval is still of the ad as it is recorded: its words,
+ * and with media, the print of the bytes shown. No print: asked anew. */
+export const approvedStill = (c: Creative): boolean =>
+  c.status !== "approved" || c.approvedMark === adMark(c.creative,
+    c.rounds) && (!c.creative.media || c.print !== undefined);
+
+/** Keeps the print of the media each ad not yet approved is shown with. */
+export async function stampPrints(s: AdsState, read: MediaRead) {
+  for (const c of Object.values(s.creatives)) {
+    if (!c.creative.media || c.status === "approved" || c.print) continue;
+    const print = await read(c.creative.media.file);
+    if (print !== undefined) c.print = print;
+  }
+}
+
+/** An ad that is no longer what was shown or approved (other words, or
+ * other, cut or missing bytes) waits for the client again. */
+export async function dropMoved(s: AdsState, at: string, read: MediaRead):
+  Promise<string[]> {
   const moved: string[] = [];
   for (const c of Object.values(s.creatives)) {
-    if (approvedStill(c)) continue;
+    const file = c.creative.media?.file;
+    const now = file === undefined ? undefined : await read(file);
+    const bytes = file !== undefined && c.print !== undefined
+      && now !== c.print;
+    if (approvedStill(c) && !bytes) continue;
+    if (bytes && now !== undefined) c.print = now;
+    else if (bytes) delete c.print;
     moved.push(c.creative.id);
-    Object.assign(c, { status: "shown", shownAt: at });
+    Object.assign(c, { moved: true, shownAt: at,
+      status: c.status === "rewriting" ? "rewriting" : "shown" });
     delete c.how;
     delete c.told;
     delete c.approvedMark;
   }
   return moved;
+}
+
+/** The client's or silence's yes, bound to what was shown; an ad whose
+ * media has no print cannot be approved. */
+export function approve(c: Creative, how: "client-signed-in" | "silence") {
+  if (c.creative.media && c.print === undefined) return;
+  Object.assign(c, { status: "approved", how,
+    approvedMark: adMark(c.creative, c.rounds) });
+  delete c.moved;
 }
 
 /** A change is asked for and not yet taken up, or is being written. */

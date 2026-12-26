@@ -5,7 +5,7 @@ import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
 import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
 import { type AdsAct } from "./ads-ports";
-import { adMark } from "./ads-mark";
+import { adMark, approve } from "./ads-mark";
 
 /** The client's acts, each taken once. An act of another client's
  * sign-in counts for nothing; money counts only when it was asked and
@@ -28,8 +28,7 @@ export async function acts(r: AdsRun): Promise<void> {
       // never an ad being changed, nor a version no longer standing
       if (c.status !== "rewriting" && (a.shown === undefined
         || a.shown === adMark(c.creative, c.rounds))) {
-        Object.assign(c, { status: "approved", how: "client-signed-in",
-          approvedMark: adMark(c.creative, c.rounds) });
+        approve(c, "client-signed-in");
       }
     } else if (a.kind === "edit" && c) {
       edit(r, c, a);
@@ -63,6 +62,7 @@ export async function rewrite(r: AdsRun) {
         c.note ?? "");
       Object.assign(c, { status: "shown", shownAt: r.at });
       delete c.told;
+      delete c.print;
       delete c.note; delete r.s.held[id];
       await clearMatter(r.e, key);
     } catch (e) {

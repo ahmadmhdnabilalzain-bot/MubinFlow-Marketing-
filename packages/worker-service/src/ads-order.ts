@@ -7,7 +7,9 @@
 import { recordStops } from "./stops";
 import { deliveryHold } from "./talk-hold";
 import { fileMatter } from "./team-matter";
-import { adMark, dropMoved } from "./ads-mark";
+import {
+  approve, dropMoved, mediaOf, stampPrints,
+} from "./ads-mark";
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
   requiredScriptReasons,
@@ -86,8 +88,10 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       shownAt: r.at, status: "shown", rounds: 0,
       told: adsShownKey(r.order, r.s.plan!.id) };
   }
+  await stampPrints(r.s, mediaOf(r.p, r.client));
   await acts(r);
   await rewrite(r);
+  await stampPrints(r.s, mediaOf(r.p, r.client));
   const open = Object.values(r.s.creatives).filter((c) =>
     c.status !== "approved");
   for (const c of open.filter((x) => x.status === "shown")) {
@@ -101,8 +105,7 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
       step: "client-approve", shownAt: heard?.since ?? r.at, now: r.at,
       window: heard?.window ?? "never", regulated: false });
     const age = Date.parse(r.at) - Date.parse(c.shownAt);
-    if (v.approved) Object.assign(c, { status: "approved",
-      how: "silence", approvedMark: adMark(c.creative, c.rounds) });
+    if (v.approved) approve(c, "silence");
     else if (v.why === "not-yet" && age >= MARKETING_REMINDER_HOURS * HOUR
       && !r.s.reminded.includes(r.s.plan!.id)) {
       r.s.reminded.push(r.s.plan!.id);
@@ -225,7 +228,7 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
   if (s.step === "running") return { job, slot: "running", state: "done" };
   await syncLaunched(e, client, order, s);
-  for (const id of dropMoved(s, at)) {
+  for (const id of await dropMoved(s, at, mediaOf(p, client))) {
     await fileMatter(e, `${key}/ad-moved/${id}`, { client, order,
       kind: "ads-held", at, reasons: [`ad ${id} is no longer what was `
         + "approved: it is shown to the client again"] });

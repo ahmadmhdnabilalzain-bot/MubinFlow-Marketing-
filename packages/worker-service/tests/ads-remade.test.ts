@@ -47,3 +47,29 @@ describe("an ad remade after its approval", () => {
     expect(r.log.filter((l) => l.startsWith("start:"))).toEqual([]);
   });
 });
+
+describe("media of the same name with other bytes", () => {
+  const key = `${C}/${ORDER}`;
+  it.each([["other bytes", "print-b"], ["a missing file", ""]])(
+    "%s: nothing is started, the client is asked again",
+    async (_n, now) => {
+      const r = rig();
+      r.st.bytes = "print-a";
+      await r.pay();
+      r.st.linked = [own("meta"), own("tiktok")];
+      await r.tick(START);
+      r.act({ kind: "approve-creative", creative: "cr-meta" });
+      r.act({ kind: "approve-creative", creative: "cr-tiktok" });
+      await r.tick(at(1));
+      const s: any = await r.records.get("ads-order", key);
+      expect(s.creatives["cr-meta"].status).toBe("approved");
+      r.act({ kind: "approve-money", plan: s.plan.id,
+        totalAed: s.plan.totalAed, at: at(2) });
+      r.st.bytes = now;
+      await r.tick(at(3));
+      expect(r.log.filter((l) => l.startsWith("start:"))).toEqual([]);
+      const after: any = await r.records.get("ads-order", key);
+      expect(after.creatives["cr-meta"]).toMatchObject({
+        status: "shown", moved: true });
+    });
+});

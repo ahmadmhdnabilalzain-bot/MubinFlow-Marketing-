@@ -36,6 +36,10 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   how?: "client-signed-in" | "silence"; rounds: number;
   /** The mark of the ad as it was approved. */
   approvedMark?: string;
+  /** The sha256 of the media's bytes as they were shown. */
+  print?: string;
+  /** It changed after it was shown: said so until approved again. */
+  moved?: true;
   /** The change asked for, until the new words are made. */
   note?: string;
   /** The mail that told the client of this version; unset for one

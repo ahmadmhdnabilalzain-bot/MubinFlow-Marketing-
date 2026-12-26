@@ -222,6 +222,9 @@ export interface AdsRepliesPort {
  * attach as their writers land. `maySpend` is the run budget's own
  * gate (`spendGates(...).unit`), asked before a start. */
 export interface AdsPorts {
+  /** The sha256 of a creative's media file as it is now; undefined where
+   * it cannot be read. Absent: media cannot be told, so none goes. */
+  mediaPrint?(client: string, file: string): Promise<string | undefined>;
   order: AdsOrderPort; accounts: AdsAccountsPort; preview: AdsPreviewPort;
   writers: Partial<Record<AdsPlatform, AdsCampaignPort>>;
   run: AdsRunPort; replies: AdsRepliesPort;

@@ -55,7 +55,8 @@ export function rig(o: Opt = {}) {
   const st = { linked: [] as AdsLinked[], acts: [] as AdsAct[],
     pay: o.pay ?? true, regulated: o.regulated ?? false,
     form: ("form" in o ? o.form : FORM) as MarketingAdsForm | undefined,
-    shows: 0, rounds: 0 };
+    shows: 0, rounds: 0,
+    bytes: undefined as string | undefined };
   const writer = (platform: AdsPlatform) => ({
     build: async (_c: string, _o: string, p: AdsPlan["platforms"][number]) => {
       log.push(`build:${platform}`);
@@ -87,10 +88,13 @@ export function rig(o: Opt = {}) {
       return { link: `https://app.example/preview/${plan.id}`,
         creatives: plan.platforms.map((x) => ({ id: `cr-${x.platform}`,
           platform: x.platform,
-          text: { en: "Fresh bread", ar: "خبز طازج" } })) };
+          text: { en: "Fresh bread", ar: "خبز طازج" },
+          ...(x.platform === "meta" && st.bytes ? { media: {
+            kind: "image" as const, file: "files/c/ad.jpg" } } : {}) })) };
     }, acts: async () => st.acts,
     revise: async () => st.rounds >= 2 ? { ok: false,
       why: "the two rounds are used" } : { ok: true, round: ++st.rounds } },
+    mediaPrint: async () => st.bytes || undefined,
     writers,
     run: { spend: async () => ({ spentAed: 0, results: 0 }),
       pause: async () => {}, totals: async () => ({ spendAed: 0, reach: 100,

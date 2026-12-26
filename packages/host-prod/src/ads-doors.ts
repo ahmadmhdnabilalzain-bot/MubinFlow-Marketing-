@@ -20,7 +20,7 @@ import type { OrderWatch } from "@payroll/marketing-site-deploy";
 import {
   ADS_ORDER_STATE, ADS_ORDERS, adsOrderWatch, adsPreviewOver, adsReplies,
   pauseClosed, recordAdsAct, adActRefusal, adChanging, adMark, adsActsOf,
-  approvedStill,
+  approvedStill, type MediaRead,
   recordedReplyModel, rulesOf, serviceSettings,
   spendGates,
   type AdsAct, type AdsConfig, type AdsOrderPort, type AdsPlatform,
@@ -349,7 +349,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
       ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
       ...s.writers }, run: s.run ?? await runOver(h, s, rec) });
-  const ports: AdsPorts = { order: holdOrders(h, "ads", order),
+  const ports: AdsPorts = { mediaPrint: mediaPrintOf(h),
+    order: holdOrders(h, "ads", order),
     accounts: google.accounts,
     bid: bidderOf(decide, (o) => forms.read(o)),
     ...(seat ? { capSeat: capSeatOf(seat) } : {}),
@@ -437,22 +438,40 @@ Promise<{ ok: true } | { ok: false; why: string }> {
  * with its state and the changes left, and the money. No fee of ours. */
 export async function adsViewOf(h: ProdHost, client: string, order: string,
   plan: string) {
-  return viewOver(records(h), client, order, plan);
+  return viewOver(records(h), client, order, plan,
+    (file) => mediaPrintOf(h)(client, file));
 }
+
+/** The print of a kept file's bytes as they are now. */
+const mediaPrintOf = (h: ProdHost) => async (client: string,
+  file: string) => {
+  const f = await h.ports.files.read(client, file);
+  return f.ok ? createHash("sha256").update(f.bytes).digest("hex")
+    : undefined;
+};
 
 /** The same view over any records. */
 export async function viewOver(rec: AdsRecords, client: string,
-  order: string, plan: string) {
+  order: string, plan: string, media?: MediaRead) {
   const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
   if (!s?.plan || s.plan.id !== plan) return null;
   const acts = await adsActsOf(rec, client, order);
+  // an ad whose words or bytes are no longer what was shown says so
+  const gone = new Set<string>();
+  for (const c of Object.values(s.creatives)) {
+    const file = c.creative.media?.file;
+    if (!approvedStill(c) || c.moved || media && file !== undefined
+      && c.print !== undefined && await media(file) !== c.print) {
+      gone.add(c.creative.id);
+    }
+  }
   return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
     mark: adMark(c.creative, c.rounds),
     changing: adChanging(s, acts, c.creative.id),
     id: c.creative.id, platform: c.creative.platform,
     text: c.creative.text,
-    status: approvedStill(c) ? c.status : "shown",
-    ...(approvedStill(c) ? {} : { moved: true as const }),
+    status: gone.has(c.creative.id) ? "shown" : c.status,
+    ...(gone.has(c.creative.id) ? { moved: true as const } : {}),
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
     ...(c.creative.film ? { film: c.creative.film } : {}),
