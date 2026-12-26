@@ -3,6 +3,7 @@
 // alone takes the task on. Nothing is called by hand.
 import { describe, expect, it } from "vitest";
 import { J, answer, closeJob, rows, walking } from "./which-order-kit";
+import { CLIENT } from "./m2a-kit";
 
 const BOTH = `answer with the number only: ${J[0]} or ${J[1]}`;
 
@@ -52,4 +53,41 @@ describe("which order, through the walk", () => {
     expect((await rows(w.r)).filter((a) => !a.answer && !a.closedAt))
       .toHaveLength(1);
   });
+  it("keeps the asked orders with the row: a later write that fails "
+    + "loses nothing", async () => {
+      const w = await walking();
+      // the reader's probe: the first later write of the list fails
+      const store = w.r.ports.store as unknown as Record<string,
+        (...a: unknown[]) => Promise<unknown>>;
+      const real = store.replace!.bind(store);
+      let failed = 0;
+      store.replace = (...a) => a[1] === "alarm"
+        && (a[2] as { asked?: unknown }).asked && failed++ === 0
+        ? Promise.resolve({ ok: false, code: "failed", message: "x" })
+        : real(...a);
+      await w.walk();
+      await answer(w.r, J[1]);
+      for (let n = 0; n < 3; n++) await w.walk();
+      expect(await w.task()).toMatchObject({ jobNumber: J[1],
+        state: "done" });
+    });
+  it("asks which order again for a row filed without its list",
+    async () => {
+      const w = await walking();
+      await w.walk();
+      const l = await w.r.ports.store.list(CLIENT, "alarm", (a) =>
+        a.subject.startsWith("which-order"));
+      for (const { record, version } of l.ok ? l.records : []) {
+        const { asked: _a, ...old } = record;
+        await w.r.ports.store.replace(CLIENT, "alarm", old, version);
+      }
+      await answer(w.r, J[1]);
+      await w.walk();
+      const open = (await rows(w.r)).filter((a) => !a.answer && !a.closedAt);
+      expect(open.map((a) => a.asked)).toEqual([[...J]]);
+      await answer(w.r, J[1]);
+      for (let n = 0; n < 3; n++) await w.walk();
+      expect(await w.task()).toMatchObject({ jobNumber: J[1],
+        state: "done" });
+    });
 });

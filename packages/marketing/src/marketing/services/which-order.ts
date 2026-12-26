@@ -45,15 +45,16 @@ async function openOf(store: MarketingStore, client: string,
   return open;
 }
 
-/** Keeps the orders a row asked about on the row itself. */
-async function keepAsked(store: MarketingStore, client: string,
-  subject: string, orders: string[]): Promise<boolean> {
-  const got = await store.get(client, "alarm", `talk-held/${subject}`);
-  if (!got.ok) return false;
-  if (got.record.asked) return true;
-  return (await store.replace(client, "alarm", { ...got.record,
-    asked: orders as MarketingAlarm["asked"] }, got.version)).ok;
-}
+const wordsOf = (artifact: string, orders: readonly string[],
+  open: readonly string[]) => `${artifact} is on file under ${
+  orders.join(", ")}: answer with the number only: ${
+  open.join(" or ") || "none open"}`;
+
+/** Files the question with the orders it asks about, in one write. */
+const raise = (store: MarketingStore, client: string, subject: string,
+  words: string, orders: string[], at: string) => marketingHeldAlarm(store,
+  client, subject, "a run with no order", words, at, "run", undefined,
+  undefined, undefined, orders as MarketingAlarm["asked"]);
 
 /** The order answered for this task and document, or the question. */
 async function meant(env: MarketingToolEnv, artifact: string,
@@ -66,17 +67,16 @@ async function meant(env: MarketingToolEnv, artifact: string,
     const got = await ports.store.get(run.client, "alarm",
       `talk-held/${subject}`);
     if (!got.ok) {
-      const words = `${why}${artifact} is on file under ${orders.join(", ")
-      }: answer with the number only: ${open.join(" or ") || "none open"}`;
+      const words = `${why}${wordsOf(artifact, orders, open)}`;
       const now = await ports.clock.now();
-      const kept = got.code === "not-found" && now.ok
-        && await marketingHeldAlarm(ports.store, run.client, subject,
-          "a run with no order", words, now.instant, "run")
-        && await keepAsked(ports.store, run.client, subject, orders);
+      const kept = got.code === "not-found" && now.ok && await raise(
+        ports.store, run.client, subject, words, orders, now.instant);
       return { asked: kept ? `${words}; end your run`
         : "the question was not kept" };
     }
     const said = got.record.answer?.words;
+    // one replaced by a later question is passed over
+    if (said === undefined && got.record.closedAt !== undefined) continue;
     if (said === undefined) {
       return { asked: `${got.record.figures}; end your run` };
     }
@@ -169,12 +169,36 @@ export async function marketingWhichOrderAgain(store: MarketingStore,
   }
 }
 
+/** A row filed without its list asks which orders again, in the next row
+ * of its task; false where no two orders hold the document any more. */
+async function askAnew(store: MarketingStore, client: string,
+  row: MarketingAlarm, now: string): Promise<boolean> {
+  const [, task, artifact, n] = row.subject.split(" ");
+  const held = await store.get(client, "task", task!);
+  const l = await store.list(client, "document",
+    (d) => d.envelope.artifact === artifact);
+  if (!held.ok || !l.ok) return true;
+  const orders = marketingOrdersAsked(l.records, {
+    artifact: artifact!, period: held.record.period });
+  if (orders.length === 0) return false;
+  const open = await openOf(store, client, orders);
+  if (await raise(store, client, `which-order ${task} ${artifact} ${
+    Number(n) + 1}`, wordsOf(artifact!, orders, open), orders, now)) {
+    await marketingHeldOver(store, client, row.subject, "asked again", now);
+  }
+  return true;
+}
+
 async function takeOn(store: MarketingStore, client: string,
   row: MarketingAlarm, now: string): Promise<void> {
   const id = row.subject.split(" ")[1]!;
   const got = await store.get(client, "task", id);
   if (!got.ok && got.code !== "not-found") return;
   const task = got.ok ? got.record : undefined;
+  if (task && !row.asked && task.state !== "done"
+    && task.state !== "cancelled" && await askAnew(store, client, row, now)) {
+    return;
+  }
   if (!task || task.state === "done" || task.state === "cancelled") {
     await marketingHeldOver(store, client, row.subject,
       task?.jobNumber && row.answer ? "the task ran with it"
@@ -197,6 +221,4 @@ async function takeOn(store: MarketingStore, client: string,
   await marketingStandingRow(store, client, { subject: row.subject,
     what: "a run with no order", head: "Still to answer:",
     why: row.history?.[0]?.figures ?? row.figures }, now);
-  await keepAsked(store, client, row.subject,
-    row.asked as unknown as string[]);
 }
