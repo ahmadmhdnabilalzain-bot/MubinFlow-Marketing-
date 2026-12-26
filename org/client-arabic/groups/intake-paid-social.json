@@ -6,10 +6,6 @@
    "What is your name, and what is the best number or email to ",
    "reach you on?"
   ],
-  "q.offer": [
-   "In one plain sentence, what do you sell and who is your ",
-   "ideal buyer?"
-  ],
   "q.goal": [
    "What should a social ad make people do: message you, fill ",
    "a form, buy or visit, and what is one result worth in AED?"
@@ -24,10 +20,6 @@
   "q.feel.c1": "bold, high-energy and offer-led",
   "q.feel.c2": "warm, human and proof-led",
   "stage.scope": "Scope",
-  "q.channels": [
-   "Which platforms should run ads: Instagram, Facebook, ",
-   "TikTok, Snapchat, LinkedIn?"
-  ],
   "q.budget": "What is your monthly ad budget in AED?",
   "q.audience": [
    "Where are your buyers (which emirates), what languages do ",
@@ -55,10 +47,6 @@
   "q.contact": [
    "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
   ],
-  "q.offer": [
-   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
-   "لديك؟"
-  ],
   "q.goal": [
    "ما الذي يجب أن يدفع الإعلان الاجتماعي الناس إلى فعله: ",
    "مراسلتك، تعبئة نموذج، الشراء أم الزيارة، وكم تساوي كل ",
@@ -74,10 +62,6 @@
   "q.feel.c1": "جريئة ونشيطة تركز على العرض",
   "q.feel.c2": "دافئة وإنسانية تعتمد على الإثباتات",
   "stage.scope": "النطاق",
-  "q.channels": [
-   "على أي المنصات تريد الإعلانات: Instagram، Facebook، ",
-   "TikTok، Snapchat، LinkedIn؟"
-  ],
   "q.budget": "كم ميزانيتك الإعلانية الشهرية بالدرهم؟",
   "q.audience": [
    "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",

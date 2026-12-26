@@ -676,6 +676,10 @@
    ]
   },
   "intake-logo-identity": {
+   "q.offer": [
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
+   ],
    "q.aboutAr": [
     "If you chose Arabic: write that description of your business ",
     "in Arabic, in your own words."
@@ -791,7 +795,7 @@
    ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -1303,6 +1307,21 @@
    ]
   },
   "intake-website": {
+   "q.maintainer": [
+    "After launch, what on the site will change (stock, listings, ",
+    "staff, offers, subscriptions), how often, and who changes it? ",
+    "Give any dates you already plan."
+   ],
+   "q.action": [
+    "What should a visitor do on your site (book, call, ",
+    "WhatsApp, buy, ask for an offer)? Name each, the most ",
+    "important first, and where it leads: number, address or ",
+    "page. One is enough."
+   ],
+   "q.offer": [
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
+   ],
    "q.exports": [
     "Would you like a video file of a moving scene to keep in your ",
     "hand-off folder? Name the format (MP4 or WebM), the width (1280 ",
@@ -1312,7 +1331,7 @@
    ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -2045,9 +2064,13 @@
    ]
   },
   "intake-organic-social": {
+   "q.offer": [
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -2174,7 +2197,7 @@
   "intake-paid": {
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -2333,9 +2356,17 @@
    ]
   },
   "intake-paid-social": {
+   "q.channels": [
+    "Which platforms should run ads: Instagram, Facebook, ",
+    "TikTok, Snapchat, LinkedIn, X, Reddit, YouTube and Google Search?"
+   ],
+   "q.offer": [
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -2367,6 +2398,10 @@
    ]
   },
   "intake-paid-search": {
+   "q.offer": [
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
+   ],
    "q.language": [
     "Which language or languages should the ads be in: English, ",
     "Arabic or both? Arabic is formal Arabic unless you want a ",
@@ -2377,7 +2412,7 @@
    ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -2405,9 +2440,13 @@
    ]
   },
   "intake-search-keywords": {
+   "q.offer": [
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -2439,9 +2478,13 @@
    ]
   },
   "intake-search-optimisation": {
+   "q.offer": [
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
-    "and who decides? A few words or a voice note is enough."
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.today": [
     "Before they come to you, what do those buyers use or do ",
@@ -3007,8 +3050,8 @@
     "What is the exact legal name on your trade licence?"
    ],
    "q.offer": [
-    "In one plain sentence, what do you sell and who is your ",
-    "ideal buyer?"
+    "Tell me fully what you sell: each thing you offer, who it is ",
+    "for, what it costs or the range, and what sets you apart."
    ],
    "q.services": [
     "List every product or service you sell. Which should ",
@@ -3041,9 +3084,8 @@
     "What are your working days and hours?"
    ],
    "q.buyer": [
-    "Who buys from you, exactly: what kind of person or ",
-    "company, and who decides? A few words or a voice note is ",
-    "enough."
+    "Who buys from you, exactly: what kind of person or company, ",
+    "and who decides? Tell me all you can; a voice note is fine."
    ],
    "q.worries": [
     "What do buyers worry about, and what do they ask you ",

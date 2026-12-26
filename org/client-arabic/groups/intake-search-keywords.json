@@ -6,10 +6,6 @@
    "What is your name, and what is the best number or email to ",
    "reach you on?"
   ],
-  "q.offer": [
-   "In one plain sentence, what do you sell and who is your ",
-   "ideal buyer?"
-  ],
   "q.goal": [
    "What should people searching for you do next: call, book, ",
    "buy or read, and which searches matter most?"
@@ -52,10 +48,6 @@
   "stage.business-goal": "النشاط والهدف",
   "q.contact": [
    "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
-  ],
-  "q.offer": [
-   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
-   "لديك؟"
   ],
   "q.goal": [
    "ماذا يجب أن يفعل من يبحث عنك بعد ذلك: الاتصال، الحجز، ",
