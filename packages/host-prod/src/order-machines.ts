@@ -128,9 +128,8 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
     async held(client, order) {
       const dir = w.env?.MARKETING_ORDERS_DIR;
       if (!dir || !otherOrderStands(dir, client, order)) return null;
-      return { why: `website: ${OTHER_ORDER}`,
-        again: await tellOtherOrder(h, client, order,
-          standingOrder(dir, client)) };
+      await tellOtherOrder(h, client, order, standingOrder(dir, client));
+      return { why: `website: ${OTHER_ORDER}`, again: true };
     },
     async paid(p) {
       // the paid order's file is opened from its signed intake first

@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
+import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { filesIn } from "../src";
 import { CLIENT, hand } from "./kit";
 import { world } from "./order-world";
@@ -40,6 +41,32 @@ it("keeps a row for a paid order with no signed intake", async () => {
   await w.round();
   await w.round();
   expect(told()).toBeGreaterThan(before);
+  expect(await rows()).toHaveLength(1);
+  // "I will chase it" rests the row a day, never for good
+  const [row] = await rows();
+  expect(await marketingAnswerAlarm(w.h.ports.store, CLIENT, row!.kind,
+    row!.subject, w.h.time.iso(), "account-manager",
+    { kind: "reason", words: "I will chase it" }))
+    .toMatchObject({ ok: true });
+  const rested = told();
+  const day = async () => {
+    clock.add(25 * 3_600_000);
+    await w.round();
+    await w.round();
+  };
+  clock.add(3 * 3_600_000);
+  await w.round();
+  expect(told()).toBe(rested);
+  let had = rested;
+  for (let n = 0; n < 5; n += 1) {
+    await day();
+    expect(told()).toBeGreaterThan(had);
+    had = told();
+    const [now] = await rows();
+    expect(now!.answer).toBeUndefined();
+    expect(now!.figures).toContain("I will chase it");
+    expect(now!.figures).toMatch(/\d+ days?/);
+  }
   expect(await rows()).toHaveLength(1);
   // the order's file now stands: the next try finds it and it starts
   const file = path.join(w.dir, CLIENT, "order.json");

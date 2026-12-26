@@ -1,5 +1,5 @@
 // A paid order that is not started: the account manager's one row, said
-// again each day until it is answered, closed when the order starts.
+// again each day while it stands, closed when the order starts.
 import {
   marketingHeldAlarm, marketingHeldOver, marketingKeyedId,
 } from "@payroll/marketing/marketing";
@@ -14,24 +14,36 @@ export async function namedOrder(h: ProdHost, client: string,
   return job === undefined ? `order ${order}` : `order ${order} (${job})`;
 }
 
-/** Raises or keeps the row under `subject`. False once somebody has
- * acted: nothing more is said. */
+const DAY_MS = 86_400_000;
+
+/** Raises or keeps the row under `subject`. An answer rests it one day:
+ * the order still not started, it opens again with the answer quoted. */
 export async function tellNotStarted(h: ProdHost, client: string,
-  order: string, subject: string, words: string): Promise<boolean> {
+  order: string, subject: string, words: string): Promise<void> {
   const named = await namedOrder(h, client, order);
-  if (!await marketingHeldAlarm(h.ports.store, client, subject, named,
-    `${named} is PAID and not started: ${words}`.slice(0, 400),
-    h.time.iso(), "run")) {
-    throw new Error(`no row could be raised for ${named}`);
-  }
+  const at = h.time.iso();
   const got = await h.ports.store.get(client, "alarm",
     `talk-held/${subject}`);
-  if (got.ok && got.record.answer) return false;
+  const row = got.ok ? got.record : undefined;
+  if (row?.answer && Date.parse(at) - Date.parse(row.answer.at) < DAY_MS) {
+    return;
+  }
+  // an open row is left as it reads; a new or answered one is written
+  if (!row || row.answer || row.closedAt) {
+    const days = row ? Math.floor((Date.parse(at)
+      - Date.parse(row.raisedAt)) / DAY_MS) : 0;
+    const before = row?.answer ? ` Unstarted ${days} day${days === 1
+      ? "" : "s"}; answered: "${row.answer.words.slice(0, 80)}".` : "";
+    if (!await marketingHeldAlarm(h.ports.store, client, subject, named,
+      `${named} is PAID and not started:${before} ${words}`.slice(0, 400),
+      at, "run", undefined, "step-stuck")) {
+      throw new Error(`no row could be raised for ${named}`);
+    }
+  }
   await h.ports.notify.put(client, { to: { kind: "operator" },
     kind: "to-read", refersTo: ["order-not-opened", order.toLowerCase()],
     idempotencyKey: marketingKeyedId("order-file", client, order,
-      h.time.iso().slice(0, 10)) });
-  return true;
+      at.slice(0, 10)) });
 }
 
 const unopened = (order: string) => `order-open ${order}`;
@@ -50,10 +62,13 @@ export const tellUnopened = (h: ProdHost, client: string, order: string,
   code: keyof typeof WAY, why: string) => tellNotStarted(h, client, order,
   unopened(order), `${why.slice(0, 150)}. ${WAY[code]}`);
 
+/** The order has started: both its rows close. */
 export async function openedAtLast(h: ProdHost, client: string,
   order: string): Promise<void> {
-  if (!await marketingHeldOver(h.ports.store, client, unopened(order),
-    "the order was opened", h.time.iso())) {
-    throw new Error(`the row of order ${order} could not be closed`);
+  for (const subject of [unopened(order), `order-file ${order}`]) {
+    if (!await marketingHeldOver(h.ports.store, client, subject,
+      "the order was opened", h.time.iso())) {
+      throw new Error(`the row of order ${order} could not be closed`);
+    }
   }
 }
