@@ -246,7 +246,8 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
  * reviewer's verdict. */
 async function remade(env: MarketingToolEnv, t: MarketingTalk,
   a: MakeAttempt, before: readonly MakeAttempt[]) {
-  if (t.to !== env.run.agent || !await marketingNewBytes(env, a, before)) return;
+  if (t.to !== env.run.agent
+    || !await marketingNewBytes(env, a, before)) return;
   const m = marketingTalkFile(t, `attempt ${a.attempt} of ${a.asset}`, a.at);
   if (!m.ok) return;
   const w = await save(env.ports.store, m.talk);
