@@ -23,6 +23,7 @@ import { sameScript } from './social-order-script.mjs';
 import { SCRIPT_KEPT, DESIGNED, roundOf } from './social-order-kept.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { STOPPED, withStopLook } from './stop-look.mjs';
+import { askFace, faceHeld } from './social-set-face.mjs';
 
 export function seniorSeam(k) {
   const {
@@ -42,7 +43,10 @@ export function seniorSeam(k) {
       let film = p.film;
       let reasons = [];
       let sheet;
-      let named = [];
+      // a set that waits on its two faces buys nothing
+      const waits = () => (cur.design?.people
+        ? faceHeld(dir(c, o), jobOf(o)) : null);
+      if (waits()) return waits();
       // judged again as drawn: a wish may be newer than the piece
       let broken;
       try { broken = await wishFaults?.(c, o, cur, p.id) ?? []; } catch (e) {
@@ -98,8 +102,7 @@ export function seniorSeam(k) {
         if (!a.ok) reasons = a.reasons;
         if (!a.ok && a.face === true) {
           const passed = await newFace(c, o, p.id, cur);
-          if (passed.length) named = [`the set's person was replaced; `
-            + `passed with the old one: ${passed.join(', ')}`];
+          if (passed.length) askFace(dir(c, o), passed);
         }
         return { verdict: a.ok ? 'approve' : 'return', reasons: a.reasons };
       };
@@ -147,8 +150,7 @@ export function seniorSeam(k) {
         brief: JSON.stringify(b), order: jobOf(o),
         job: jobOf(o), root: k.root });
       // held, by a talk or with none open: a row, so the alarm goes out
-      const stop = (why) => ({ ok: false, reasons: [...why, ...named],
-        held: true,
+      const stop = (why) => ({ ok: false, reasons: why, held: true,
         rows: pieceRows(dir(c, o), jobOf(o), p.id, r.by, why.join('; ')) });
       if (r.why) return stop([r.why]);
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
@@ -164,11 +166,12 @@ export function seniorSeam(k) {
         return stop(reasons.length ? reasons : [`${r.by} did not pass it`]);
       }
       dropRows(dir(c, o), jobOf(o), p.id);
+      // still marked unmade while the set waits: it is drawn after
+      if (waits()) return waits();
       // passed: what was made late is made, and no longer marked unmade
       if (cur.unmade) await keep(c, o, p.id, { ...cur, unmade: undefined });
-      const left = [...cur.left ?? [], ...named];
       return { ok: true, piece: { ...now, caption: cur.caption,
-        ...(left.length ? { left } : {}),
+        ...(cur.left ? { left: cur.left } : {}),
         files: film ? filesOf(p.id, film) : now.files,
         ...(film ? { film: sheet ? { ...film, planSheet: sheet }
           : film } : {}) } };

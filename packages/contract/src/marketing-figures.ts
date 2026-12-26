@@ -199,6 +199,8 @@ export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 export const MarketingAlarmReply = z.discriminatedUnion("do", [
   z.strictObject({ do: z.literal("stop") }),
   z.strictObject({ do: z.literal("go-on") }),
+  // a set's two faces: the named posts are made again
+  z.strictObject({ do: z.literal("remake") }),
 ]);
 export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
 

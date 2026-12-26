@@ -67,7 +67,7 @@ const ANSWER_HELD = 600;
 
 /** A row of a held piece or comment: only a declared reply decides it. */
 export const marketingDeclaredRow = (subject: string) =>
-  / (wish-judge|comment-sort)\//.test(subject);
+  / (wish-judge|comment-sort|set-face)\//.test(subject);
 
 /** Records an answer on an alarm: once, but for a declared reply. */
 export async function marketingAnswerAlarm(store: MarketingStoreOps,

@@ -84,11 +84,44 @@ test('only the declared face replaces the person', async () => {
     const got = await seam(said, calls)('c', 'o', { id: 'p1',
       caption: { en: 'x' }, files: [] });
     assert.deepEqual(calls, want);
-    const named = JSON.stringify([got.reasons, got.piece?.left])
-      .includes('passed with the old one: p2');
-    assert.equal(named, want.length > 0, JSON.stringify(got));
+    assert.equal(got.ok, want.length === 0, JSON.stringify(got));
   }
 });
+
+test('the set waits under one row, and nothing more is bought', async () => {
+  const calls = [];
+  const senior = seam({ ok: false, reasons: ['x'], face: true }, calls);
+  const ask = (id) => senior('c', 'o', { id, caption: { en: 'x' },
+    files: [] });
+  const [a, b] = [await ask('p1'), await ask('p3')];
+  for (const got of [a, b]) {
+    assert.deepEqual([got.ok, got.held], [false, true]);
+    assert.match(got.reasons.join(), /passed with the old one: p2/);
+    assert.equal(got.rows[0].matter, 'set-face/p2');
+  }
+  assert.equal(a.rows[0].at, b.rows[0].at, 'one alarm');
+  assert.deepEqual(calls, ['p1']);
+});
+
+const { releasePiece } = await import('./lib/social-held.mjs');
+
+test('"remake them" unmakes those posts; "two people" leaves them',
+  async () => {
+    for (const [said, remade] of [[{ remake: true }, true], [{}, false]]) {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'face-'));
+      const at = (f) => path.join(dir, f);
+      fs.writeFileSync(at('set-face.json'),
+        JSON.stringify({ posts: ['p2'], at: '2026-12-21T08:00:00Z' }));
+      fs.writeFileSync(at('p2.json'), JSON.stringify(person('at the oven')));
+      fs.writeFileSync(at('p2-art.png'), 'old');
+      await releasePiece(dir, 'INT-x', { matter: 'set-face/p2', words: '',
+        by: 'lead', ...said });
+      assert.equal(fs.existsSync(at('set-face.json')), false);
+      assert.equal(fs.existsSync(at('p2-art.png')), !remade);
+      assert.equal(!!JSON.parse(fs.readFileSync(at('p2.json'), 'utf8'))
+        .unmade, remade);
+    }
+  });
 
 const { stoppedNow } = await import('./lib/stop-look.mjs');
 

@@ -3,33 +3,10 @@
 // plain sentence, and no row stays open.
 import { describe, expect, it } from "vitest";
 import { act, rig, stub } from "./social-order-kit";
+import { alarms } from "./social-alarm-kit";
 
 const row = { order: "o1", matter: "wish-judge/x", why: "x is held",
   clock: true, at: "2026-12-21T08:00:00Z" };
-
-/** The alarms of the held rows, kept in a small store. */
-function alarms(r: ReturnType<typeof rig>) {
-  const kept = new Map<string, object>();
-  const said: { do?: "stop" | undefined } = {};
-  const store = (r.e as never as { host: { ports: { store:
-    Record<string, unknown> } } }).host.ports.store;
-  const answer = () => said.do ? { answer: { reply: { do: said.do },
-    words: "stop", by: "lead" } } : {};
-  store.get = async (_c: string, col: string, id: string) =>
-    col === "alarm" && kept.has(id)
-      ? { ok: true, version: 1, record: { ...kept.get(id), ...answer() } }
-      : { ok: false, code: "not-found" };
-  const put = async (_c: string, _col: string, ...rest: unknown[]) => {
-    const rec = rest.find((x) => typeof x === "object") as
-      { subject: string };
-    kept.set(`talk-held/${rec.subject}`, rec);
-    return { ok: true };
-  };
-  store.create = put;
-  store.replace = put;
-  return { said, open: () => [...kept.values()]
-    .filter((x) => !("closedAt" in x)).length };
-}
 
 describe("a stop on a held change", () => {
   it.each(["the comment is not read", "the changed piece is not judged"])(

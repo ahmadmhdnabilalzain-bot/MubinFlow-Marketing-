@@ -1,6 +1,7 @@
 // The held rows of a social piece (tools/lib/held-row.mjs): every piece's
 // talks carry the same ids, so a row's matter is `piece/talk`. The host
 // raises the alarm from the row; its answer is carried back here.
+import { faceAnswered } from './social-set-face.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileHeldIn } from './held-file.mjs';
@@ -43,6 +44,7 @@ export function dropRows(dir, job, piece) {
 
 /** The answer to a row's alarm: its talk reopened, the row taken away. */
 export async function releasePiece(dir, job, said) {
+  if (said.matter.startsWith('set-face/')) return faceAnswered(dir, said);
   if (said.stop || said.goOn) {
     const file = path.join(dir, 'talks', said.matter.startsWith(
       'comment-sort/') ? 'comment-sort.json' : 'wish-passed.json');

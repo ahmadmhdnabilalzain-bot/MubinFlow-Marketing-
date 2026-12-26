@@ -66,7 +66,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
 }
 
 type Said = { matter: string; words: string; by: string; clock?: boolean;
-  stop?: boolean; goOn?: boolean };
+  stop?: boolean; goOn?: boolean; remake?: boolean };
 
 const due = (h: Noted, at: string) => h.clock === true
   && Date.parse(at) - Date.parse(h.since!) >= dueAfter(h.tries!) * 60_000;
@@ -74,7 +74,7 @@ const due = (h: Noted, at: string) => h.clock === true
 /** A row decided by a declared reply only: free words are filed on its
  * alarm and change nothing. */
 const declaredRow = (matter: string) =>
-  /^(wish-judge|comment-sort)\//.test(matter);
+  /^(wish-judge|comment-sort|set-face)\//.test(matter);
 
 async function alarmOf(e: JobEnv, client: string, alarm: string) {
   const got = await e.host.ports.store.get(client, "alarm",
@@ -93,6 +93,13 @@ async function saidOf(e: JobEnv, client: string, h: Noted, at: string):
       : clock();
   }
   const stop = answer?.reply?.do === "stop";
+  // two faces in a set: its own two answers, and no clock
+  if (h.matter.startsWith("set-face/")) {
+    const reply = answer?.reply?.do;
+    return answer && (reply === "remake" || reply === "go-on")
+      ? { matter: h.matter, words: answer.words, by: answer.by,
+        remake: reply === "remake" } : undefined;
+  }
   if (answer && stop !== !!h.stopped) {
     return { matter: h.matter, words: answer.words, by: answer.by,
       ...(stop ? { stop } : { goOn: true }) };
@@ -142,6 +149,9 @@ export async function carried(e: JobEnv, client: string,
       : after(h, said, at));
     await keep();
     if (said.stop) await closeRows(e, client, [h], "stopped", at);
+    if (said.remake !== undefined) {
+      await closeRows(e, client, [h], "answered", at);
+    }
   });
   if ((rec.held ?? []).some((h) => !h.woken)) return false;
   if (!rec.held?.length) delete rec.held;
