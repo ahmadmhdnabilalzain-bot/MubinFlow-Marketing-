@@ -95,8 +95,8 @@ export const owed = (paid, talkFiles) => granted(paid, talkFiles)
 /** What the person said in releasing the take now owed, for its writer. */
 export function releaserSays(paid, talkFiles) {
   const words = owed(paid, talkFiles) && paid.grants.at(-1)?.words;
-  return words ? [`The person who released one more picture says: ${
-    words}`] : [];
+  return words ? ['The person who released one more picture says, in '
+    + `their own words: "${words}"`] : [];
 }
 
 /** A prompt the gate refused twice: the piece is not written again. */
