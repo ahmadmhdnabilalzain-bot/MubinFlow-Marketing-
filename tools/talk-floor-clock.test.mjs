@@ -15,7 +15,7 @@ import { holdRuled } from './lib/floor-hold.mjs';
 import { world } from './lib/held-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
-import { talkShelf } from './lib/talk-shelf.mjs';
+import { back, talkShelf } from './lib/talk-shelf.mjs';
 import { keepJson } from './lib/talks.mjs';
 
 const AT = '2026-12-06T09:00:00.000Z';
@@ -122,4 +122,25 @@ test('nobody is above: the clock asks the same manager each time',
     await f.clock({ stands: true, words: 'It stands.' });
     assert.equal(f.talk().state, 'confirmed');
     assert.deepEqual(f.rows(), []);
+  });
+
+test('a maker silent on a ruling, 30 h: asked on the clock, one row',
+  async () => {
+    const f = await filed();
+    const [first] = f.talk().turns.filter((x) => x.refusal);
+    const at = (min) => new Date(Date.parse(first.at) + min * 60_000)
+      .toISOString();
+    let talk = f.talk();
+    const asked = [];
+    const come = back('WL-15', { take: async (t) => {
+      asked.push(t.to); return SILENT; } });
+    const times = [];
+    for (let min = 0; min <= 30 * 60; min += 5) {
+      const before = asked.length;
+      talk = await come(talk, at(min));
+      if (asked.length > before) times.push(min);
+    }
+    assert.deepEqual(times, [10, 60, 360, 720, 1080, 1440, 1800]);
+    assert.ok(asked.every((x) => x === 'graphic-designer'));
+    assert.equal(f.rows().length, 1);
   });

@@ -18,10 +18,11 @@ export function marketingTalkSince(t: MarketingTalk): MarketingTalkTurn[] {
 
 const SPOKEN = ["answer", "ruling", "confirm", "again"];
 
-/** A hold that stands: one for silence is lifted by waking that seat. */
+/** A hold that stands: one for silence is lifted by asking again, and a
+ * no never is. */
 export const marketingTalkStuck = (t: MarketingTalk): boolean =>
-  marketingTalkSince(t).some((x, i, all) => x.refusal && !(x.silent
-    && all.slice(i + 1).some((y) => y.reasked && y.by === x.by)));
+  marketingTalkSince(t).some((x, i, all) => x.refusal
+    && !(x.silent && all.slice(i + 1).some((y) => y.reasked)));
 
 /** Whether `by` may still be asked for `mark`: three times, and once
  * after a wake, until it next speaks. */

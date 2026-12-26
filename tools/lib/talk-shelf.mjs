@@ -103,12 +103,35 @@ export function judgeSeats({ job, ask, models, service }) {
         orderOf(t)}`, t.channel)),
   };
   // a talk with no order has no row, and nobody to come back for
-  return job ? { ...seats, back: backOn(job, seats) } : seats;
+  return job ? { ...seats, back: back(job, seats) } : seats;
 }
 
-/** The held talk, through the helper every unfinished talk goes through.
- * The floor files its own row (floor-hold.mjs), with its verdict file. */
-const backOn = (job, seats) => async (t, at) => {
+/** The manager not yet heard, or a confirmed ruling not acted on: the
+ * engine wakes that one seat and takes the talk on from there. */
+async function askRuled(t, at, seats) {
+  const engine = await import('../../packages/engine/src/marketing/index.ts');
+  const { talk, who } = engine.marketingTalkWake(t, at);
+  if (who === undefined) return t;
+  let last = talk;
+  try {
+    return plain(await engine.marketingTalkUp(talk, seats, () => at,
+      (x) => { last = x; }));
+  } catch (e) {
+    const { marketingTalkMute, marketingTalkSilenced } = engine;
+    const mute = marketingTalkSilenced(last)[0];
+    if (mute === undefined || mute !== last.ruler) throw e;
+    return plain(marketingTalkMute(last, mute, at));
+  }
+}
+
+const forSeat = (t) => t.ruler !== undefined && (t.state === 'confirmed'
+  || !t.turns.some((x) => x.kind === 'ruling'));
+
+/** The held talk asked again now, through the helper every unfinished talk
+ * goes through. The floor files its own row (floor-hold.mjs), with its
+ * verdict file. */
+export const askAgain = (job, seats) => async (t, at) => {
+  if (forSeat(t)) return askRuled(t, at, seats);
   const { unfinished } = await import('./talk-unfinished.mjs');
   const talks = [t];
   try {
@@ -119,6 +142,17 @@ const backOn = (job, seats) => async (t, at) => {
     if (e.name !== 'TalkHeld') throw e;
   }
   return plain(talks[0]);
+};
+
+/** `askAgain` where the engine's clock is not asked by someone else: a
+ * seat the engine wakes is asked only at its own time. */
+export const back = (job, seats) => async (t, at) => {
+  const { marketingTalkWakeAt } = await import(
+    '../../packages/engine/src/marketing/index.ts');
+  const due = marketingTalkWakeAt(t);
+  if (forSeat(t)
+    && (due === undefined || Date.parse(at) < Date.parse(due))) return t;
+  return askAgain(job, seats)(t, at);
 };
 
 /** A judge's talk goes into its verdict, which the strict contract reads:

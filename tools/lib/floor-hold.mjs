@@ -10,7 +10,8 @@ import path from 'node:path';
 import { heldList, writeList } from './held-list.mjs';
 import { heldRow } from './held-row.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
-import { judgeSeats, plain, talkShelf } from './talk-shelf.mjs';
+import { askAgain, judgeSeats, plain, talkShelf }
+  from './talk-shelf.mjs';
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { goesOn } from './talk-state.mjs';
@@ -38,7 +39,9 @@ function tell(a, t) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
+  // a silent maker of a confirmed ruling is marked on the hold itself
   const quiet = silentHeld(t)
+    || t.turns.findLast((x) => x.refusal)?.silent === true
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
   writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
     ...(top && { to: 'operations-manager' }),
@@ -106,7 +109,8 @@ async function releaser(out, by) {
 async function comeBack(v, t, seats, put) {
   const s = seats ?? judgeSeats({ job: v.jobNumber });
   const at = new Date().toISOString();
-  put(await withOrderFile(v.orderFile, () => s.back(t, at)));
+  put(await withOrderFile(v.orderFile,
+    () => askAgain(v.jobNumber, s)(t, at)));
 }
 
 /** The person's release: their words are filed, then whoever is still
