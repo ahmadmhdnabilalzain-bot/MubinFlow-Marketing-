@@ -7,8 +7,6 @@ import {
   marketingAnswerAlarm, MARKETING_BUILD_MAKER,
   MARKETING_BUILD_REVIEWER,
 } from "../../../src/marketing";
-import type { MarketingBuildMove } from
-  "../../../src/marketing/services/talks-s";
 import {
   marketingBuildTalk, type MarketingBuildMove,
 } from "../../../src/marketing/services/talks-s";

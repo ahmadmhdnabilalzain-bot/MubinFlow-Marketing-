@@ -111,7 +111,7 @@ test('4xe: owner-judged, the made steps run straight to the build, '
   // the build is signed by the flow's own build command; then only the
   // owner's approval is left
   o.signed.push('website-build');
-  assert.equal(stateOf(o).step, 'approve');
+  assert.equal(stateOf(o, f).step, 'approve');
 });
 
 test('a step the flow would refuse is stopped before it is paid for',

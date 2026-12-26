@@ -8,7 +8,8 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
-import { intakeProblems, intakeRecord } from './intake-gate.mjs';
+import { intakeProblems, intakeRecord, typedProblems }
+  from './intake-gate.mjs';
 import { withClientRecord } from './client-memory-hooks.mjs';
 import {
   addSector, sectorProblem,
@@ -79,7 +80,9 @@ export function openedOrder(opts) {
   const intake = { intake: opts.intake,
     standIn: opts['stand-in-brief'] ?? opts['stand-in'],
     job: opts.job ?? 'client' };
-  const bad = intakeProblems(intake);
+  const bad = [...typedProblems('intake', opts.intake),
+    ...typedProblems('stand-in-brief', intake.standIn)];
+  if (bad.length === 0) bad.push(...intakeProblems(intake));
   if (bad.length > 0) return { problems: bad };
   const signed = opts.intake ? read(opts.intake) : undefined;
   const lbad = languageFlagProblems(opts.languages, signed);
