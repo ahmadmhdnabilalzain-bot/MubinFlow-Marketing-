@@ -29812,11 +29812,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-held-line.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// A reply that was refused never ends in silence: the ",
-    "client who spoke"
+    "client who spoke ⏎ /** True for the held line, which is ",
+    "never the answer to a message: the"
    ],
    "check": "review",
    "reasonKey": "guidance",
