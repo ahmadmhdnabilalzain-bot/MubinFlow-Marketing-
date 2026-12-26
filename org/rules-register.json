@@ -31732,12 +31732,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "A test refuses a version that holds a commit of old paused ",
-    "work."
+   "check": "code",
+   "evidence": [
+    "tools/old-work.test.mjs"
    ],
    "kinds": "all"
   },

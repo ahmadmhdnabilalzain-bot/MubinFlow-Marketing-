@@ -1816,11 +1816,11 @@
  {
   "id": "5ec",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "HANDOVER.md"
+   "tools/old-work.test.mjs"
   ],
-  "why": "the list is in HANDOVER.md; its test is being built"
+  "why": "a version with work written before the five tasks fails"
  },
  {
   "id": "5eb",

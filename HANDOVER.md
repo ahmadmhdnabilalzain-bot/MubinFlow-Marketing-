@@ -70,7 +70,7 @@ and commit from before 25 December 2026, 00:45 UTC, that is not on main;
 merge, no pick of a commit, no deleting, until the owner says so in chat.
 An older line anywhere that says one of them "waits to join" is void. No
 commit written before that time is in a version now being made (checked
-26 December, 04:41Z, 16 versions); `claude/w-old-work-shut` makes the test.
+26 December, 04:41Z, 16 versions); `tools/old-work.test.mjs` refuses one.
 Main itself was built on the work of 23 to 25 December (merge 1).
 One worker is older than the tasks, 2cre8xjFoLm3HSrX9E: it does task five
 on new branches; its old `w-clear-out` a1f64c9cd0 is shut too.
