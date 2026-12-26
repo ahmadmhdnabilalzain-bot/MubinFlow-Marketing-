@@ -10,6 +10,8 @@ import { EDITOR, remade, takesOf } from './film-remake.mjs';
 import path from 'node:path';
 import { LATER, settle, talkProblems } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
+import { atHome } from './talk-home.mjs';
+import { held as heldTalk } from './talk-ruling.mjs';
 import { fileWork } from './ruling-case.mjs';
 import { askerCheck, bossTalk, checked, nextTalkId }
   from './talk-seat.mjs';
@@ -111,13 +113,24 @@ function spec(a, talkId) {
  * something to assemble, or { hold } with the error that holds the film. */
 export async function barTalk(a) {
   const { record, fault, save } = a;
+  // this road files its own row (holdRow): the door adds no second one
+  atHome(record.talks, { on: { approvals: [] }, job: a.job });
   const last = record.talks.at(-1);
   // a ruling that let the work stand asks no rework of the talk itself:
   // the maker still has their one go, outside it
   const over = last?.state === 'confirmed' && last.ruler
     && last.stands !== false;
-  const talk = over ? last : await settle(record.talks,
-    spec(a, nextTalkId(record.talks, `film-bar/${a.id}`)));
+  let talk = last;
+  if (!over) {
+    try {
+      talk = await settle(record.talks,
+        spec(a, nextTalkId(record.talks, `film-bar/${a.id}`)));
+    } catch (e) {
+      const left = record.talks.at(-1);
+      if (!left || !heldTalk(left)) throw e;
+      return { hold: holdRow(a, rulingOf(left), talkProblems([left])[0]) };
+    }
+  }
   if (a.changed) return { remake: true };
   const ruling = rulingOf(talk);
   // a ruled talk one side never confirmed holds the film, whatever it ruled

@@ -8,6 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { mock, test } from 'node:test';
 import { writerGate } from './lib/arabic-talk.mjs';
+import { copyTalk } from './lib/copy-review-talk.mjs';
+import { barTalk } from './lib/film-bar-talk.mjs';
+import { rowsAt } from './lib/held-roads-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { confirmArabic } from './lib/site-arabic-confirm.mjs';
 
@@ -127,3 +130,38 @@ test('site copy: a silent Arabic talk has one row under the job',
     assert.deepEqual(rowsOf(file), []);
     time.off();
   });
+
+const silentRuling = JSON.stringify({ stands: false, words: 'Not that.' });
+
+test('film bar: a silent talk tells the Account Manager once', async () => {
+  const { dir } = orderAt();
+  const record = { film: 'abc', recut: {}, talks: [], aspects: {} };
+  const d = { barSay: async (who, move) => (move === 'rule' ? silentRuling
+    : move === 'confirm' ? '' : '') };
+  const run = () => barTalk({ record, dir, id: 'f1', job: 'J-7', shots: [],
+    out: path.join(dir, 'f.mp4'), bar: { aspects: [{ id: 'sfx' }] },
+    fault: () => 'thin', d, held: (w) => new Error(w), changed: false,
+    save: async () => {} });
+  for (let n = 0; n < 2; n += 1) {
+    assert.ok((await run()).hold);
+  }
+  const all = [...rowsAt(path.join(dir, 'people', 'held.json')),
+    ...rowsAt(path.join(dir, 'held.json')),
+    ...rowsAt(path.join(dir, 'order.json'))];
+  assert.equal(all.length, 1, JSON.stringify(all));
+  assert.equal(all[0].order, 'J-7');
+  assert.equal(all[0].matter, 'film-bar/f1');
+});
+
+test('copy review: a silent talk has one row under the job', async () => {
+  const { dir, file } = orderAt();
+  const record = { talks: [], open: { home: { points: 1,
+    faults: ['thin'] } }, refused: {}, rounds: { home: 3 } };
+  const io = { home: { rows: file, job: 'J-7' },
+    confirm: async () => '', rule: async () => silentRuling,
+    have: async () => '', rewrite: async () => ({ name: 'home' }) };
+  const run = () => copyTalk(record, [{ name: 'home' }], io);
+  for (let n = 0; n < 2; n += 1) await run().catch(() => {});
+  oneRow(file, 'J-7');
+  assert.ok(dir);
+});
