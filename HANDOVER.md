@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T21:57Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T22:25Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,30 +91,29 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 21:57Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
-- core: closed-loop 3f23922c YES (told-walk b400e5a5, talks-d 40173dd0
-  in). In its gate: failed-reads C 42edeb81 (by hash, never the branch
-  tip) + told-walk e891d4e6, both YES; the push waits for their
-  authors' last suite lines.
-- Reds on core: talk-late-yes, comes-back (chat, contact, work-returned,
-  previews); talk-ruled (work-returned, contact); talk-guard (told-walk);
-  picture-spend taste (may-lift); ruling-arrives (contact);
-  contact-ruling (failed-reads C); talk-channels, pre-make (talks-d).
-- Order: outcomes or strict, work-returned, may-lift-b, contact,
-  paid-collected, no-paid-repeat, previews, one-lock-join, talks-d,
-  client-yes-b, app join. Each author takes 3f23922c in his own branch.
-- App line: app-core-join 46c17376 (app side YES), next 8af93718;
-  then talks-k 5cfaca30 YES (join 4996eae0 at its reader), app-clock-b
-  f199d781 YES (suite open), failed-reads-app, names, chat, wish.
-- YES, join under way: outcomes ea3d7e16; strict 6299e634; previews
-  758f0e90; contact 46010db1; wish-talk 33a6efd0.
-- mending: one-lock-join 611861c3 (NO, five points), no-paid-repeat
-  d7a6e8fa (NO, one), failed-reads-app 2d2ea329 (NO, one), talk-ids
-  caa27267 (NO, one), chat-reply e39656bd, work-returned 16ab22e7,
-  may-lift-b 1da71647, paid-collected af838747, client-yes-b 31c124c0.
+Rows, 22:25Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
+- core: closed-loop 3f23922c YES. In its gate, all YES: failed-reads C
+  42edeb81 (by hash, never the branch tip), told-walk e891d4e6, talks-d
+  dcc06b98; the push waits for the whole tools suite on C (its author
+  and reader pwgTvoc3 split it).
+- Next: strict 2083cdf9 (YES; one small commit owed: a judge that saw
+  nothing), outcomes b1306f4f (strict in; to its reader), work-returned
+  5fcde669 (picture/people proof owed), contact d61994e9, paid-collected
+  af838747, no-paid-repeat 2672161f (joins paid-collected: one door),
+  previews f9176c8d, one-lock-join 568967bb, may-lift-b fe970b2b (whole
+  suite running), client-yes-b 4b34df52 (at its reader), app join.
+- A local rehearsal of the whole join is run by the talks-d worker.
+- App line: app-core-join 5ce2d8c4; then ads app-clock-b f199d781 YES,
+  talk-ids ae63f19f (YES, suites open), talks-k dfbfcfb0 (re-read),
+  failed-reads-app 79ebc119, chat b91e8f54, wish-talk 33a6efd0 YES:
+  suites or joins running.
+- failed-reads second head f00158d1: YES. A third, the last of all: one
+  look-up helper before every buy.
+- After each join first `node --check` over every tools .mjs. The app's
+  address is /marketing/sign-in.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
-  ac1f38f1; w-held-answers; failed-reads 0b17e16a, faba1bda. Nine test
-  files unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
+  ac1f38f1, 4996eae0; w-held-answers; failed-reads 0b17e16a, faba1bda.
+  Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
 - About 30 machines at once. A stop sent to a worker halts it wholly.
 
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
