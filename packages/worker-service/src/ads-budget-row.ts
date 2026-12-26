@@ -114,11 +114,19 @@ async function runsAnew(r: AdsRun, x: AdsPlatform, since: string) {
   return false;
 }
 
-/** A campaign the platform confirms stopped: its row ends, unless the
- * manager stopped it and the client's figure changed since. */
+/** When a campaign was stopped for good by us; a closed order's stop is
+ * not one the client's budget is told against. */
+function stoppedAt(c: Switch) {
+  if (c.holds.closed || c.holds.retired) return undefined;
+  return Object.entries(c.holds).filter(([k]) => k !== "crisis")
+    .map(([, at]) => at).sort()[0];
+}
+
+/** A campaign the platform confirms stopped: its row ends, unless we
+ * stopped it and the client's figure changed since. */
 async function stoppedRow(r: AdsRun, c: Switch, subject: string,
   aed: number) {
-  const x = c.platform, held = c.holds.manager;
+  const x = c.platform, held = stoppedAt(c);
   if (held && aed > 0 && r.s.agreed![x]!.at > held
     && !await runsAnew(r, x, held)) {
     return tellRow(r.e, r.client, subject, stoppedSays(r, x, aed, held),

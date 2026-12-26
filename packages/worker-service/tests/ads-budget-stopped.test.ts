@@ -97,3 +97,21 @@ describe("a day read while it ran", () => {
     expect(asked()).toBe(2);
   });
 });
+
+describe("a budget raised after the daily run stopped it", () => {
+  it.each(["at its total", "for unread spend"])(
+    "is told when the stop was %s", async (how) => {
+      const t = await live();
+      t.reads();
+      if (how === "at its total") t.t.spend = () => 100000;
+      else t.t.fail.add("meta");
+      for (let d = 1; d <= 4; d += 1) await t.tick(24);
+      expect(t.paused()).toHaveLength(1);
+      t.budget(2);
+      for (let d = 1; d <= 3; d += 1) await t.tick(24);
+      const [row] = await figures(t);
+      expect(row).toContain("AED 800 a day");
+      expect(row).toContain("does not run");
+      expect(await t.open()).toHaveLength(1);
+    });
+});
