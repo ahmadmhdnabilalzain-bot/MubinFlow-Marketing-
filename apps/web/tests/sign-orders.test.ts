@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -8,16 +7,16 @@ import {
 } from "../src/server/sign/orders";
 import { ownerUserId } from "../src/server/directory";
 import { jobWorld } from "./job-world";
+import { MADE_ID as ID, madeBrief } from "./made-brief";
 
 // LEDGER 4te, 4tm: the owner signs what we will build, in the app, by
-// the typed word, on a copy of the real order. A non-owner is refused,
+// the typed word, on a made-up order. A non-owner is refused,
 // a wrong or missing word signs nothing, the act is in the job's
 // history and the door opens after the brief is signed.
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
 let root: string;
 const REPO = path.resolve(__dirname, "../../..");
-const ID = "mubinflow-ae-site";
 const OWNER = "boss@example.test";
 const owner = { session: "s", client: null, reader: "operator" as const,
   signer: { userId: ownerUserId(OWNER), name: "Owner",
@@ -27,16 +26,7 @@ const text = () => fs.readFileSync(file(), "utf8");
 
 beforeAll(async () => {
   w = await jobWorld();
-  root = fs.mkdtempSync(path.join(os.tmpdir(), "so-"));
-  const home = path.join(root, ID);
-  // a frozen copy of the order awaiting its brief, not the live order
-  fs.cpSync(path.join(REPO, "jobs/fixtures/site-order-awaiting-brief"), home,
-    { recursive: true });
-  const o = JSON.parse(fs.readFileSync(file(), "utf8"));
-  o.awaiting = o.awaiting.map((a: { doc: string }) => ({ ...a,
-    doc: a.doc.replace(/^jobs\/mubinflow-ae-site\//, `${home}/`) }));
-  delete o.materials; // the source clones are this machine's, not CI's
-  fs.writeFileSync(file(), JSON.stringify(o, null, 2));
+  root = madeBrief(REPO, "so-").root;
   process.env["MF_JOBS_ROOT"] = root;
   process.env["MARKETING_OWNER_EMAILS"] = OWNER;
   process.env["MARKETING_REPO_ROOT"] = REPO;
@@ -65,11 +55,12 @@ describe("the owner's page for signing", () => {
     const r = await ownerOrder(owner, ID);
     expect(r.ok && r.value.next).toBe("sign-brief");
     const b = r.ok ? r.value.brief : null;
-    expect(b?.version).toBe(8);
-    expect(b?.changes.length).toBeGreaterThanOrEqual(9);
-    expect(b?.changes.some((c) => /all in one solution/.test(c.said)))
-      .toBe(true);
-    expect(b?.text).toMatch(/all-in-one/);
+    expect(b?.version).toBe(1);
+    expect(b?.changes.map((c) => c.said)).toEqual([
+      "Name Nakhla - Stock first and Nakhla - Bookings second.",
+      "Say that we are based in Sharjah.",
+      "The one thing a visitor should do is book a demo."]);
+    expect(b?.text).toMatch(/Nakhla - Stock/);
     expect(b?.text.length).toBeGreaterThan(5000);
   });
   it("planted: no word, a blank word or a wrong word signs nothing",
@@ -89,6 +80,16 @@ describe("the owner's page for signing", () => {
     expect(await signOrder(owner, ID, "readback", "Confirmed"))
       .toMatchObject({ ok: false, code: "not-ready" });
   });
+  it("planted: the owner signs nothing for a client's order", async () => {
+    const before = text();
+    const { ownSite: _, ...theirs } = JSON.parse(before);
+    fs.writeFileSync(file(), JSON.stringify(theirs));
+    expect(await signOrder(owner, ID, "brief", "Confirmed"))
+      .toMatchObject({ ok: false, code: "not-ready",
+        message: expect.stringMatching(/signoff-self-signed/) });
+    expect(JSON.parse(text()).signed).not.toContain("client-brief");
+    fs.writeFileSync(file(), before);
+  });
   it("the word signs the brief, logs it, and the door opens", async () => {
     const door = await import(/* @vite-ignore */ pathToFileURL(path.join(
       REPO, "tools/lib/model-door.mjs")).href);
@@ -99,7 +100,7 @@ describe("the owner's page for signing", () => {
       "store", `${ID}.jsonl`), "utf8");
     expect(log).toMatch(/approved client-brief/);
     const b = door.briefOf(ID, root, REPO);
-    expect(b.version).toBe(8);
+    expect(b.version).toBe(1);
     const v = await ownerOrder(owner, ID);
     expect(v.ok && v.value.next).toBe("readback-pending");
   });
