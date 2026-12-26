@@ -67,6 +67,19 @@ export function shownNow(ctx) {
 export const roundOf = (ctx, kind) =>
   readOrder(ctx.file).releasedRounds?.[kind];
 
+/** True where the round a release opened runs: its ruler alone talks of
+ * it until it ends. */
+export const releasedRound = (ctx, kind) =>
+  Boolean(roundOf(ctx, kind)?.released);
+
+/** True while a round runs: a released one, or one on an ordinary ruling
+ * for as long as that ruling's talk is still owed. */
+export const roundOpen = (ctx, kind) => {
+  const round = roundOf(ctx, kind);
+  return Boolean(round) && (Boolean(round.released)
+    || round.on === owedTalk(readOrder(ctx.file), kind)?.id);
+};
+
 export function keepRound(ctx, kind, round) {
   const order = readOrder(ctx.file);
   if (!round && !order.releasedRounds?.[kind]) return;
@@ -117,35 +130,43 @@ async function seenBy(ctx, kind, note) {
 export function takeRelease(ctx, kind) {
   if (!released(ctx, kind)) return false;
   const round = roundOf(ctx, kind);
-  keepRound(ctx, kind, round ? { ...round, asks: undefined }
-    : { built: 0 });
-  return !round;
+  keepRound(ctx, kind, { ...(round ?? { built: 0 }), asks: undefined,
+    released: true });
+  return !round?.released;
 }
 
 /** The round's next build, counted before it is paid for: { words }, or
  * { wait } for the ruler, or {} where nothing more is bought. `note`: what
  * the comparison of the build as it stands says. */
 export async function nextInRound(ctx, kind, note) {
-  const round = roundOf(ctx, kind) ?? { built: 0 };
+  const on = owedTalk(readOrder(ctx.file), kind)?.id;
+  const was = roundOf(ctx, kind);
+  // another ruling, outside a release, is built on once of its own
+  const round = was && (was.released || was.on === on) ? was
+    : { built: 0, on };
   const ruling = owedRuling(readOrder(ctx.file), kind);
   if (!ruling || round.built > 1 || unchanged(ctx, kind)) return {};
   if (!round.built) {
-    keepRound(ctx, kind, { built: 1, seen: shownNow(ctx) });
+    keepRound(ctx, kind, { ...round, built: 1, seen: shownNow(ctx) });
     return { words: ruling };
   }
   const { no, wait } = await seenBy(ctx, kind, note);
   if (wait) return { wait };
   keepRound(ctx, kind, { ...roundOf(ctx, kind), no });
   if (!no) return {};
-  keepRound(ctx, kind, { built: 2, seen: shownNow(ctx), no });
+  keepRound(ctx, kind, { ...roundOf(ctx, kind), built: 2,
+    seen: shownNow(ctx), no, asks: undefined });
   return { words: `${ruling} Having seen the changed build: ${no}` };
 }
 
 /** One build of the round by `build(words)`: { again } what it returned,
- * `over` true where nothing more is bought, `wait` why nothing is yet. */
-export async function roundBuild(ctx, kind, note, build) {
+ * `over` true where nothing more is bought, `wait` why nothing is yet.
+ * `left()`: the step's repairs still to be paid for; a round's build is
+ * one of them, so only a release buys past them. */
+export async function roundBuild(ctx, kind, note, build, left) {
   const was = roundOf(ctx, kind) ?? { built: 0 };
   takeRelease(ctx, kind);
+  if (!left()) return { over: true };
   const { words, wait } = await nextInRound(ctx, kind, note);
   if (wait) return { wait };
   if (!words) return { over: true };

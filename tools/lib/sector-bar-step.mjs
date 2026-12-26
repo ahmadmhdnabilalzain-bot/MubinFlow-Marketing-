@@ -8,8 +8,8 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
-import { keepRound, roundBuild, rowFiled, roundOf, takeRelease, unchanged }
-  from './build-release.mjs';
+import { keepRound, releasedRound, roundBuild, roundOpen, rowFiled,
+  takeRelease, unchanged } from './build-release.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, owedRuling, ranked,
@@ -127,7 +127,7 @@ const tries = (order, kind, stamp) => triedCount(order, KEY, kind, stamp);
 const heard = (ctx) => buildTalks(ctx, 'bar-compare',
   ranked(list(readOrder(ctx.file).barCompare).at(-1)));
 /** A released round is talked of by its ruler alone until it passes. */
-const unlessRound = (ctx) => (roundOf(ctx, BAR) ? null : heard(ctx));
+const unlessRound = (ctx) => (releasedRound(ctx, BAR) ? null : heard(ctx));
 
 const repairsLeft = (ctx) => repairsSince(ctx.file, KEY, BAR_REPAIRS);
 /** The open talks are ruled; a repair still to be paid for is said so. */
@@ -153,7 +153,7 @@ async function inRound(ctx, told, why) {
   const { again, over, wait } = await roundBuild(ctx, BAR, why, (words) => {
     note(ctx.file, 'repair');
     return repair(ctx, withRuling(told, words));
-  });
+  }, () => repairsLeft(ctx));
   if (wait) return { ok: false, code: 'failed', message: `${BAR}: ${wait}` };
   if (again?.ok) {
     return { ok: true, rebuilt: true,
@@ -174,7 +174,7 @@ async function sendBack(ctx, entry) {
     return failed(e.message);
   }
   if (takeRelease(ctx, BAR)) note(ctx.file, 'round');
-  const onRuling = roundOf(ctx, BAR) || (repairsLeft(ctx)
+  const onRuling = roundOpen(ctx, BAR) || (repairsLeft(ctx)
     && owedRuling(readOrder(ctx.file), BAR));
   if (ctx.maker && mine.length && onRuling && !passed(ctx, entry)) {
     return inRound(ctx, mine.map((r) => r.why).join('; '), why);

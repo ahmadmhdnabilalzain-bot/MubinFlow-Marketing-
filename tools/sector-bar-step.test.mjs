@@ -4,7 +4,7 @@
 // to its seat. Scripted seats; the judging hold stands.
 import './lib/open-hold-for-tests.mjs';
 import { STAND_IN } from './lib/sector-bar-testkit.mjs';
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -260,7 +260,7 @@ test('a build changed after it passed is compared again', async () => {
   assert.equal(read(w.file).barCompare.length, 2);
 });
 
-/** Four runs of a weak site with a builder that does `plan`, the `at`-th
+/** Five runs of a weak site with a builder that does `plan`, the `at`-th
  * call dropped once. */
 async function bounced(plan, at) {
   const w = world();
@@ -286,10 +286,14 @@ async function bounced(plan, at) {
     may(q.step);
     return judged(q);
   };
-  for (let n = 0; n < 4; n += 1) {
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  for (let n = 0; n < 5; n += 1) {
+    // an ask that failed is made again on the clock's wait
+    mock.timers.setTime(Date.now() + 11 * 60_000);
     await barCompareStep({ file: w.file, jobNumber: 'J1', maker, flow,
       deps: deps(w, ask) }).catch((e) => threw.push(e.message));
   }
+  mock.timers.reset();
   const rows = (read(w.file).approvals ?? []).filter((r) => r.kind === 'held');
   const held = [...new Set(rows.map((r) => r.seat))].sort().join('+');
   return { calls, told, rows: rows.length, held, threw };

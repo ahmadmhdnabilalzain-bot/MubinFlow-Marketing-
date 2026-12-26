@@ -12,8 +12,10 @@ import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
-import { keepRound, roundBuild, rowFiled, roundOf, shownNow, takeRelease,
-  unchanged } from './build-release.mjs';
+import {
+  keepRound, roundBuild, roundOpen, rowFiled, shownNow, takeRelease,
+  unchanged
+} from './build-release.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
@@ -132,7 +134,7 @@ const heard = (ctx) => buildTalks(ctx, 'build-match',
 
 const repairsLeft = (file) => repairsSince(file, KEY, REPAIRS);
 /** True where the builder has a ruling to build on. */
-const onRuling = (ctx) => Boolean(roundOf(ctx, 'build-match')
+const onRuling = (ctx) => Boolean(roundOpen(ctx, 'build-match')
   || (ctx.maker && repairsLeft(ctx.file)
     && owedRuling(readOrder(ctx.file), 'build-match')));
 /** The open talk is ruled; a repair still to be paid for is said so. */
@@ -235,7 +237,7 @@ async function inRound(ctx, entry) {
     entry.note, (words) => {
       note(ctx.file, 'repair');
       return repair(ctx, withRuling(entry.note, words));
-    });
+    }, () => repairsLeft(ctx.file));
   if (wait) return { out: still(wait) };
   // the same page again: nothing is compared or built on it
   if (again?.ok && unchanged(ctx, 'build-match')) {

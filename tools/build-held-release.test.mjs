@@ -343,8 +343,9 @@ async function ruledEarly(judge) {
   return w;
 }
 
-for (const [judge, more] of [['silent', 1], ['no', 2]]) {
-  test(`no build on an unconfirmed ruling; then ${more} (judge ${judge})`,
+// the ruled build is the second repair: not even a no buys a third
+for (const judge of ['silent', 'no']) {
+  test(`no build on an unconfirmed ruling; then one (judge ${judge})`,
     async (t) => {
       clocked(t);
       const w = await ruledEarly(judge);
@@ -353,7 +354,7 @@ for (const [judge, more] of [['silent', 1], ['no', 2]]) {
       w.yes = true;
       for (let i = 0; i < 4; i += 1) await run(w);
       assert.deepEqual([w.builds, marks(w), heldRows(w).length],
-        [2 + more, 0, 1]);
+        [3, 0, 1]);
       for (const said of w.all.slice(1)) assert.match(said, /My decision/);
     });
 }
