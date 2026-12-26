@@ -210,3 +210,14 @@ describe("a row of a ruled talk that waits on work", () => {
     await h.close();
   });
 });
+
+describe("a long reason", () => {
+  it("reaches the Account Manager whole", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const why = `held: ${"the verb is wrong; ".repeat(40)}run it again.`;
+    put(root, `clients/${CLIENT}/jobs/j1/held.json`,
+      [{ ...row("J-1")[0], why }]);
+    expect((await pass(root)).map((a) => a.figures))
+      .toEqual([`job J-1: ${why}`]);
+  });
+});
