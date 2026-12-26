@@ -1,5 +1,5 @@
 // W-CRAFT sfx-music: the plan the generated-film flow records obeys the
-// rules it names by id (fake doors, no spend).
+// sound rules code holds (fake doors, no spend).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,7 +40,7 @@ const BRIEFS = [
       + '90 BPM' } } },
 ];
 
-test('4: the flow records a sound plan that names real lines, free',
+test('4: the flow records a sound plan, free',
   async () => {
     for (const b of BRIEFS) {
       const log = [];
@@ -48,29 +48,28 @@ test('4: the flow records a sound plan that names real lines, free',
         'plate'), id: 'sc', dir: tmp(), d: fakePorts(log) });
       assert.equal(r.error, undefined, b.name);
       const sp = r.soundPlan;
-      assert.ok(sp && sp.craft.length >= 12, b.name);
-      for (const c of sp.cues) assert.ok(c.craft.length > 0, c.kind);
+      assert.ok(sp && sp.cues.length > 0 && sp.bed.bpm > 0, b.name);
       assert.ok(log.length > 5, 'the flow ran through its fake doors');
     }
   });
 
-test('5: the plan obeys the lines it cites', () => {
+test('5: the plan obeys its rules', () => {
   for (const b of BRIEFS) {
     const plan = planShots(b.film);
     const sp = soundPlan(b.film, plan, { sector: b.film.sector });
     const accents = sp.cues.filter((c) => c.kind !== 'sting');
-    assert.ok(accents.length <= accentCap(plan.total), 'SFX10 cap');
+    assert.ok(accents.length <= accentCap(plan.total), 'accent cap');
     // a riser and the impact it ends on are one build
     const spots = accents.filter((c) => c.kind !== 'riser');
     for (const a of spots) for (const o of spots) {
       if (a !== o) assert.ok(Math.abs(a.at - o.at) >= 3 || a.at === o.at,
-        `SFX10 spacing ${a.kind} ${o.kind}`);
+        `accent spacing ${a.kind} ${o.kind}`);
     }
-    assert.ok(Math.abs(sp.bed.offFrames) <= 1, 'MUS4 whole beats');
-    assert.ok(Number.isInteger(sp.bed.beatFrames), 'MUS2 whole frames');
+    assert.ok(Math.abs(sp.bed.offFrames) <= 1, 'whole beats');
+    assert.ok(Number.isInteger(sp.bed.beatFrames), 'whole frames');
     for (const c of sp.cues.filter((x) => x.kind === 'impact')) {
       const hit = Math.round(c.at * 24);
-      assert.ok(hit - c.frame >= 1 && hit - c.frame <= 2, 'SFX17 early');
+      assert.ok(hit - c.frame >= 1 && hit - c.frame <= 2, 'impact early');
     }
     assert.equal(sp.mix.loudness.targetLufs, -14);
     assert.equal(sp.mix.kind, plan.shots.some((s) => s.spoken)
@@ -78,21 +77,21 @@ test('5: the plan obeys the lines it cites', () => {
   }
 });
 
-test('6: a plan that breaks a line is told which line', () => {
+test('6: a plan that breaks a rule is told why', () => {
   const b = BRIEFS[1], plan = planShots(b.film);
   const sp = soundPlan(b.film, plan, { sector: b.film.sector });
-  assert.match(sp.faults.join(' '), /MUS21, PRM10/);
+  assert.match(sp.faults.join(' '), /does not say "instrumental only"/);
   const bad = { ...sp, cap: 1 };
-  assert.match(planFaults(bad, b.film).join(' '), /SFX10/);
+  assert.match(planFaults(bad, b.film).join(' '), /accents; 1 is the most/);
   const health = soundPlan({}, planShots({ shots: [
     { scene: 'A smiling dentist greets a patient', seconds: 4 },
     { scene: 'Final reveal of the new clinic logo', seconds: 4 }] }),
   { sector: 'health' });
   assert.ok(!health.cues.some((c) => c.kind === 'riser'
-    || c.kind === 'impact'), 'SFX25');
+    || c.kind === 'impact'), 'no build in health');
   const move = soundPlan({}, planShots({ shots: [
     { scene: 'A tray of dates on a table', seconds: 4 },
     { scene: 'Another tray of dates on a table', seconds: 4 }] }), {});
-  assert.ok(!move.cues.some((c) => c.kind === 'whoosh'), 'SFX1');
+  assert.ok(!move.cues.some((c) => c.kind === 'whoosh'), 'no move, no whoosh');
 });
 
