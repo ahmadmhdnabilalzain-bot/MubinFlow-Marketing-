@@ -25,7 +25,7 @@ export const SECOND_ASK = 'A reviewer returned a piece of work. Below is '
 
 const keyOf = (review) => createHash('sha256').update(review).digest('hex');
 
-export function faultsOf(answer, review) {
+function faultsOf(answer, review) {
   const got = objectOf(answer, ['faults']);
   if (!got.value) return undefined;
   const whole = levelled(review);

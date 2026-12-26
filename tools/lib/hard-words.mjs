@@ -44,8 +44,10 @@ export const HARD_WORDS = {
     + '|(?:national|uae) flag|bare (?:shoulders?|midriff)'),
     ar('مسيء|إساءة|غير محتشم|خمر|خنزير')],
   'rival': [en('rival|competitor'), ar('منافس')],
-  'defect': [en('missing|deformed|extra fingers?|six fingers'),
-    ar('مفقود|ناقص|مشوه')],
+  'defect': [en('missing|deformed|extra fingers?|six fingers|fake|plastic'
+    + '|artificial|uncanny|AI.?generated|not (?:look |looks )?real'
+    + '|does not look real|looks? unreal'),
+    ar('مفقود|ناقص|مشوه|لا يبدو حقيقي|غير حقيقي|مزيف|مصطنع|بلاستيك')],
 };
 
 /** True where `text` speaks of a hard matter. */

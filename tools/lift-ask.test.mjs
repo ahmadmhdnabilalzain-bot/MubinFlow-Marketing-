@@ -7,10 +7,12 @@ import { liftAsk } from './lib/lift-ask.mjs';
 
 const REVIEW = 'The light is flat. The crop is tight.';
 const f = (kind, quote) => ({ finding: quote, fault: quote, kind, quote });
-const mine = (rows) => JSON.stringify({ findings: rows.map(({ finding,
-  kind, quote }) => ({ finding, kind, quote })) });
-const theirs = (rows) => JSON.stringify({ faults: rows.map(({ fault, kind,
-  quote }) => ({ fault, kind, quote })) });
+const mine = (rows) => JSON.stringify({ verdict: 'fault', findings:
+  rows.map(({ finding, kind, quote, count = 1 }) =>
+    ({ finding, kind, quote, count })) });
+const theirs = (rows) => JSON.stringify({ verdict: 'fault', faults:
+  rows.map(({ fault, kind, quote, count = 1 }) =>
+    ({ fault, kind, quote, count })) });
 const TASTE = [f('light', 'The light is flat.'),
   f('crop', 'The crop is tight.')];
 
@@ -67,11 +69,70 @@ for (const [name, answer] of [['silence', ''], ['a blank object', '{}'],
       assert.equal((await w.run()).waiting, true);
       ms = 9 * 60_000;
       await w.run();
-      assert.equal(w.asked.length, 1);
+      assert.equal(w.asked.length, 2, 'asked once more, then the clock');
       said = mine(TASTE);
       ms = 10 * 60_000;
       assert.equal((await w.run()).lifted, true);
-      assert.equal(w.asked.length, 3);
+      assert.equal(w.asked.length, 4);
       assert.ok(w.saved() >= 2);
+    });
+}
+
+const rows = (xs) => xs.map(([quote, kind, count = 1]) =>
+  ({ finding: 'p', fault: 'p', kind, quote, count }));
+const ask2 = async (review, own, second) => {
+  const talk = {};
+  return liftAsk(talk, { review, reviewer: 'creative-director',
+    taken: ['creative-director'], ask: async (_s, task) => (
+      task.includes('"findings"') ? own : second) });
+};
+const both = (review, xs, ys = xs) => ask2(review, mine(rows(xs)),
+  theirs(rows(ys)));
+
+for (const quote of ['The', 'ال']) {
+  test(`a tiny quote covers no sentence: ${quote}`, async () => {
+    const review = 'The light is flat. The crop is tight. الإضاءة باهتة.';
+    const got = await both(review, [[quote, 'light']]);
+    assert.equal(got.lifted, false);
+    assert.match(got.why, /unlisted/);
+  });
+}
+
+test('two faults in one sentence: each counted by both seats', async () => {
+  const review = 'The light is flat, the shop name is misread.';
+  const q = review.slice(0, -1);
+  assert.equal((await both(review, [[q, 'light']])).lifted, true,
+    'one fault each, as said');
+  assert.equal((await both(review, [[q, 'light']],
+    [[q, 'light', 2], [q, 'mood', 2]])).lifted, false, 'numbers differ');
+  assert.equal((await both(review, [[q, 'light', 2], [q, 'defect', 2]]))
+    .lifted, false, 'one of them hard');
+  assert.equal((await both(review, [[q, 'light', 2]])).lifted, false,
+    'a count without its rows');
+});
+
+for (const [name, wrap] of [['words first', (a) => `I cannot read it. ${a}`],
+  ['words after it', (a) => `${a} Form: {}`],
+  ['no verdict', (a) => a.replace('"verdict":"fault",', '')]]) {
+  test(`an answer with ${name} is unread, asked once more`, async () => {
+    const asked = [];
+    const talk = {};
+    const good = mine(rows([['The light is flat', 'light']]));
+    const got = await liftAsk(talk, { review: 'The light is flat.',
+      reviewer: 'creative-director', taken: [], ask: async () => {
+        asked.push(1);
+        return wrap(good);
+      } });
+    assert.equal(got.waiting, true);
+    assert.equal(asked.length, 2);
+  });
+}
+
+for (const said of ['She does not look real.', 'The skin looks plastic.',
+  'It looks fake.', 'لا يبدو حقيقياً.', 'بشرة بلاستيكية.']) {
+  test(`not looking real is hard whatever the flag says: ${said}`,
+    async () => {
+      const got = await both(said, [[said.slice(0, -1), 'style']]);
+      assert.equal(got.lifted, false);
     });
 }
