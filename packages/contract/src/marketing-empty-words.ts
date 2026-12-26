@@ -9,7 +9,10 @@ export const MARKETING_VAGUE = [
   "make it nicer", "redo", "start again", "from scratch",
 ];
 
-const bare = (s: string) => s.toLowerCase()
+// layout that shows as nothing is dropped, never read as a gap
+const INVISIBLE = /[\u00AD\u061C\u200B-\u200F\u2060\u2066-\u2069\uFEFF]/g;
+
+const bare = (s: string) => s.toLowerCase().replace(INVISIBLE, "")
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** Whether there are no words at all: empty or punctuation. What words
