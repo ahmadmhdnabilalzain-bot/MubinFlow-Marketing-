@@ -5846,7 +5846,7 @@ The owner's words are in
 - **5dx** (2026-12-25) Owner: "Don't worry about the costing now because
   we're not done. We'll do the costing later, so I don't want you to spend
   time or sub-sessions just to check the costing."
-  Rule: no work on cost figures, tables or estimates until the owner asks.
+  Rule: no work on cost figures until the owner asks.
 - **5dy** (2026-12-25) Owner, on the guides for the picture, film and voice
   tools: "No need to cut them. You can keep them in the new pool"; "You got
   them from official sources, and we actually need them". On the lines that
@@ -5855,8 +5855,8 @@ The owner's words are in
   by others: "You have to audit that".
   Rule: the tool guides (docs/benchmarks/makers) stay and move to the new
   pool after the five tasks. Every line in them that
-  is not the maker's own is checked first: where it came from, why, and
-  whether it is true today; the owner sees the list.
+  is not the maker's own is checked first: its source, reason and truth
+  today; the owner sees the list.
 - **5dz** (2026-12-25) Owner, asked again about the 53-website study: "i said
   the 53 and the pool are later."
   Rule: no work on, or question about, the study and the pool before the
@@ -5876,3 +5876,10 @@ The owner's words are in
   30 December, and asked whether to hold the later steps for step 1:
   "Dont hold".
   Rule: no worker waits for the weekly allowance.
+- **5ec** (2026-12-26) Owner, told that the older sessions from before the
+  five tasks are paused: "the old ones should never merge or continue their
+  work. keep them for later cause their work might be totally against my
+  plan. even if another claude account took over, they shouldnt be touched";
+  then: "keep that in the handover". The list stands in HANDOVER.md. It ends
+  every earlier plan to join one of them after main.
+  Rule: old paused work stays shut.

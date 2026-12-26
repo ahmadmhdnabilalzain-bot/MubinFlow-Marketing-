@@ -31718,6 +31718,30 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ec",
+   "source": {
+    "ledger": "5ec",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the old ones should never merge or continue their work. ",
+    "keep them for later cause their work might be totally ",
+    "against my plan. even if another claude account took over, ",
+    "they shouldnt be touched\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A test refuses a version that holds a commit of old paused ",
+    "work."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

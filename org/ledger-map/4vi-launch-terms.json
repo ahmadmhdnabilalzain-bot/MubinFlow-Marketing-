@@ -1814,6 +1814,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5ec",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the list is in HANDOVER.md; its test is being built"
+ },
+ {
   "id": "5eb",
   "class": "rule",
   "grade": "partial",

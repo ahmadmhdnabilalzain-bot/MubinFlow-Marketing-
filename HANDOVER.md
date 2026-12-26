@@ -1,10 +1,10 @@
 # Handover
 
-Updated: 2026-12-26T04:07Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T04:36Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
-## THE ORDER IN FORCE NOW (5db to 5eb, the owner awake)
+## THE ORDER IN FORCE NOW (5db to 5ec, the owner awake)
 THREE MERGES: 1 = 23 agents, ON MAIN since 20:27Z (75bd4e8a, pull request
 69), main's own check 51843490795: 31 of 31, PROVEN; 2 = loops +
 services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
@@ -12,64 +12,91 @@ services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 58d79214. Waits ONLY for:
-   the payment mend, a green check, my proof, PR 70. Run 51886931420 over: 40
-   of 47 green, 6 red mended, tools-tests 3 hung in checkout (clean
-   elsewhere). M holds the closed list; the payment list K 2e6PQSRBPrWR6T2pZc
-   `w-talks-k`, cherry-picks only, in order: 7f23834e, 61c3acbb, 761c9977,
-   7832f116, c0282cd0, a06e47b8, 12bc103a, 41bc8669, 8a9e2f8e, 9aa8f10a,
-   b5400358, keeper 2a920337 and ONE more: invoices page and home of a HELD
-   order say no pay words. Reader P 2gFGW8LK3XUjhKjAKr then says yes; M
-   pushes; I start check.yml. Known talk faults: step 2, named in the proof.
-   Two files in jobs/internal/guide-gaps: I delete them at my join (owner's
-   yes).
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 08e586d3, then D
-   2ecpFHfEvD3gRVAPpR c2b4e5ea, L 2cfnmfnfSwqDsyZ7KA 3e6c9673 (picture-judge),
-   Q 2fvRRW9QgeY1ubgwwe 768fb58b, web 2cfYPrHtCimGnQSWG1 `w-talks-copy`
-   0a61acca, guard b585d002. ONE door files the held row for every kind:
-   2ghZ3bdpHXz6ykAPau `w-talks-one-row`. J 2h9orvwKfzN3Su1HbN: page review
-   refused, first. App: 2fnRiF7RtmfAjEJtiw `w-app-clock-b` 67808cb1 joins p2
-   2fb6Lf7Am818gLYsdC 53b72c88 (empty yes to mend) and H 2eNy3j6D6s93EfmEuV
-   97309759. Judges: 2eyGofKkN6RMWLfFJC (table: 17 of 57 whole),
-   2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3. Then check.yml on it.
-MERGE 3. Joined version: `w-old-pool-join` bc22bd43 (2hLXYKhrvyYV7NYHEW) takes
-   list 2ezDMnL8xJ6wTHvFRw `w-tiers-out` 2c5a55e3, signing 2dfyTdusDqehizQ4Sg
-   b4c0cab7, browser 2cubj9sbXTYXePY6LW 5335374d (then `w-intake-reds`), ads
-   budget 2gWqNddtE8CPqP3A4U cfbb56d6. Payment 2eRR9MBAvVreW15gMw f4d23fed
-   (one paid-order function, 13x5 table); 13 journeys CI 2fJsWnxv1b2qqWE2mW; C
-   2fg5y8GQYiGh914xG7 `w-answers-reach-3` d87a267a (refused), then client logo
-   to posts; agent lines 2g3XogYceJ7Gevey7p 815ca53a (I read 37baf3c9 before
-   merge 3); `w-client-references` 2gAiQEg8oUhH1EZipz, no limits 820ca445, H
-   bb695614, `w-job-dir`, chat join 862ea6bf, one door for made files (K);
-   `w-old-ways` joins last; file map 69e57f3c (9,249 files, 551 MB) made anew
-   at the end.
+   STEP 1 = M 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 58d79214 on GitHub; M makes
+   the LAST push now: closed list, payment picks of K 2e6PQSRBPrWR6T2pZc
+   `w-talks-k` (abe49841 and before), `w-held-screens` 9afc625f; 9aa8f10a is
+   OUT (it doubled a mock); four host fixtures (b5400358 or M's own). Reader P
+   2gFGW8LK3XUjhKjAKr: YES on all payment. Then: check.yml on it (last run
+   51886931420: 40 of 47, six mended by report), my proof, PR 70, main, proof
+   on main. Known talk faults go to step 2, named in the proof. Two files in
+   jobs/internal/guide-gaps: I delete them at my join (owner's yes).
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 032da56c, next push D
+   01b71c31, L 3e6c9673, word cc0bf980. A reader's table of 57 kinds (never
+   pushed): 7 whole. ONE door files every held row: 2ghZ3bdpHXz6ykAPau
+   `w-talks-one-row` c956bb74 (red, last to join), also website-design round
+   2. Paid repeats: 2gWqNddtE8CPqP3A4U `w-no-paid-repeat`, owns
+   approve-command.mjs. D 2ecpFHfEvD3gRVAPpR: a release without a yes bought
+   builds. J 2h9orvwKfzN3Su1HbN: ONE helper for what a visitor sees changed,
+   page and build review; then make-preview. N 2dfyTdusDqehizQ4Sg
+   `w-carried-held`. Q 2fvRRW9QgeY1ubgwwe 768fb58b, web 2cfYPrHtCimGnQSWG1
+   `w-talks-copy` 0a61acca, L 2cfnmfnfSwqDsyZ7KA (deletes the roads without a
+   picture). App: 2fnRiF7RtmfAjEJtiw `w-app-clock-b` 67808cb1 joins p2
+   2fb6Lf7Am818gLYsdC f242617a (reader's yes) and H 2eNy3j6D6s93EfmEuV
+   eda100a4; H then `w-wish-talk`, p2 `w-chat-reply`. Readers:
+   2eyGofKkN6RMWLfFJC, 2ejzLyJih7An4ezfrB, 2dSUc8e1RYYRPeEGx3,
+   2ehDAU9eN2GumQaRnf. Then check.yml on it.
+MERGE 3. Joined version: `w-old-pool-join` d34bbfdd (2hLXYKhrvyYV7NYHEW;
+   signing, connect gates, tiers in). Next browser 97baded8, examples 976014d4
+   (2gAiQEg8oUhH1EZipz), agent lines d1a40941 (2g3XogYceJ7Gevey7p; I read
+   37baf3c9 before merge 3), ads budget cfbb56d6. List 2ezDMnL8xJ6wTHvFRw
+   `w-tiers-out` 4987f1d4; the three old SIZES go only after step 1's payment
+   is in there (docs/verification/tiers-readers.md). Payment
+   2eRR9MBAvVreW15gMw 956e8801 (refused, in work); 13 journeys CI
+   2fJsWnxv1b2qqWE2mW; C 2fg5y8GQYiGh914xG7 `w-answers-reach-3` d87a267a
+   (private numbers refused twice), then client logo to posts; browser B
+   2cubj9sbXTYXePY6LW `w-intake-reds`; no limits 820ca445, H bb695614,
+   `w-job-dir`, chat join 862ea6bf, one door for made files (K); `w-old-ways`
+   joins last; file map 69e57f3c (9,249 files, 551 MB) made anew at the end.
    Before EVERY merge: rev-list each branch of the day. NO ORDER WALKED.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
 5. CLEAN-UP (5dm, 5do: BESIDE the three, joined after them): w-clean-up;
-   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order` 7315ebe6;
+   2cre8xjFoLm3HSrX9E `w-clean-lab` 4413a3a9, now `w-made-up-order` 0eef33a5;
    `w-clean-docs` fee5435a. Kept: screens of Brokers, Projects, the 53
    study. His website order, old trials go.
    THEN (5dn) small tests, one at a time, by his word, each run twice.
 HE DECIDES: ad pictures; HubSpot, Zoho; shop payment; our delivery check.
 HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
 is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
-## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
+## OLD WORK: NOBODY TOUCHES IT (5ec), WHOEVER THE LEAD IS
 
-- BASE for everybody: shape 14a0964ad (folders, MAP.md, keeper of the
-  blacklist 2h6vEg2TPHVr8PMwfr) and entry check 90778deaa
-  (2frjvC9Vsj5nDnysax): being made one hash. List of pages, tried, read,
-  used: `node tools/clean-pool-entry.mjs list`.
-- GUIDES, claude/w-make-*. Read, yes of a judge: speed 46b5d1f41,
-  materials 067b39a76, motion 6b9b79259, toolkit 877a2a964 (3 moments).
-  LAST ROUND: 3d 49add73525 (2cvSqbjkouBDFxWoxZ), blender with fast
-  (2hBYo7KRZM45uJYybX). OPEN: pictures d1facbbf3, a layers page, then
-  words (2eb935Cr4Z9qFP4P54); secure 2exNjLwqZJhxYgDZXN; hosting
-  2hKLrfyvKazbrxJKRR.
-- RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK
-  2fXQKsK8mej718dWpP, EXAM 2h8mbnDrnYyNx9sKv6: paused.
-- Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
-Asked: Nano Banana 3 test pictures (5cs). Then apps, website (5cl). NO
-PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
+Owner, 26 December: "the old ones should never merge or continue their
+work. keep them for later cause their work might be totally against my
+plan. even if another claude account took over, they shouldnt be touched".
+So for all sessions and branches below: no message, no resuming, no merge,
+no pick of a commit, no deleting, until the owner says so in chat. An older
+line anywhere that says one of them "waits to join" is void. None of their
+commits is in any version now being made (checked 26 December, 04:33Z).
+Prefix claude/w-, session prefix session_013JoX; each session is idle.
+
+- CLEAN POOL: page-plan ff7d568ad and make-words c2b259890, make-pictures
+  22366a325 (2eb935Cr4Z9qFP4P54); clean-pool-entry dd855d7c1c
+  (2frjvC9Vsj5nDnysax); clean-pool-door 2ec22c104 (2gGuUdgGoSbJAAd6Tj);
+  clean-pool-cheap ef8a8181f (2fXQKsK8mej718dWpP); clean-pool-exam
+  5fb1bacf7e (2h8mbnDrnYyNx9sKv6); clean-pool-shape 75beb3442
+  (2h6vEg2TPHVr8PMwfr); every other clean-pool-*; ban-attack-a bfb2c042d
+  (2giCzpCnjNWYj4ZPRw), -b (2fkHykwpCavdGqT6UX), -c (2f7WQbZ6SzGW4YmWBb);
+  pool-raise 5250c1317 (2eidjGs1rxH3kY7Ezh); trial-join 2f0cf7471
+  (2hFUgCaqgBywcKBgrd); page-guides (never, by an earlier order too).
+- GUIDES make-*: hosting bcc19db11e (2hKLrfyvKazbrxJKRR), secure 65dc88db5b
+  (2exNjLwqZJhxYgDZXN), 3d 87a4ba3499 (2cvSqbjkouBDFxWoxZ), blender
+  323130ecf and fast d6383a561 (2hBYo7KRZM45uJYybX), motion 53ff0a35f
+  (2g7Vgvwjf1rd1QdhGq), toolkit faa29d754 (2g8WhSPJhMmAXdtwuQ), materials
+  43e0f42ed (2fX2m6hhRoXxjGSoP8).
+- POOL READING: reading-1 514b01f5ea, -2 ed38921cb5, -3 75a72dbdf,
+  -4 1f69193414, -5 d5d18fc1e, -6 10465851a0, -7 3c1ab383be, -8 894a87afb5,
+  -9 de131c248; hunt-visuals 76de35682f, hunt-service 96be347129.
+- CODE: strategy-first 085cc15ab7 (2eG5Jz2iZ6zhX7rJVt), picture-direction
+  baa20cdf72, code-backgrounds 663b4eb520 (2e4ZmXbEq8E6ZonMfs), live-chat
+  e8bdda9a5a (2fugHNxiJibBiim1Rf), open-talk bb98f3acb4
+  (2fZtQ8744TNnQSaAhV), site-one-picture-maker 76ceae93e
+  (2dkZnXTRaXkFBAXbYh), site-font-choice 1e404c923 (2fcmHqKT2ComYMwMTz),
+  each with its review-*: rule-order 77f916b5b (2h15W48oRRzPv1Gu9j),
+  meaning-check 59c1402d8 (2gQmW6yyiYjLi8YcB7), page-code f5ce49da27
+  (2ciitCvbN4zt2nGcSD), no-operator f6d005a07c (2fsJuJ4wt18PDPqMjS).
+- WEBSITE: walk-in 8d735b57d7 (2fSHW2wf5vguEizvWB), own-site-go,
+  site-rehearsal-2 2eff2ce51 (2en9pm8Py52AdNsojz), live-3d-step 1689a21bd0
+  (2dA6Ng8JydKWHCLXun), marketing-showcase 3e9c0262f (2h5B4HsvWVQB35i87b),
+  practice-clients 3526673b88 (2gYrgA66WX9FSCFbPf).
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 
@@ -97,69 +124,19 @@ PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
   that page is public.
 
 TO ASK HIM with prices: a post after its free round; working days.
-## Where each step stands (sessions: prefix session_013JoX)
-
-1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
-   join after main: reading 1 681e2b076, 2 ed38921cb, 3 75a72dbdf, 4 1f69193414
-   (its open points: missed-kinds-part4.md, one code unit after main), 5
-   d5d18fc1e, 6 10465851a, 7 3c1ab383b,
-   8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
-   hunt-visuals 76de35682, hunt-service 96be34712.
-2. FIXES IN CODE
-   - REASON BEFORE ANYTHING (5cm): 2eG5Jz2iZ6zhX7rJVt `w-strategy-first`
-     085cc15ab: strategy, plan, scenario, words, judge in social, ads,
-     logo, website, search, on stand-ins only; holds picture-direction
-     (no generation at all; no picture without its chain). RESTS.
-   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check`, reviewed (59c1402d8): one reader
-     by meaning; word lists refuse until it is proved.
-   - 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` b20ccbfb5: no code-drawn
-     pictures; generated block pages and trend posts now; then
-     `w-families-out` deletes the 16 stock layouts, separately.
-   - 2fsJuJ4wt18PDPqMjS `w-no-operator` f6d005a07: cost shown before each
-     call; reading 1 (2cYTFCscbr2E4ucPRM) still tests beside it.
-   - 2h15W48oRRzPv1Gu9j `w-rule-order` 77f916b5b, 2ciitCvbN4zt2nGcSD
-     `w-page-code` f5ce49da27: both reviewed, rest.
-   - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
-     lost, five planted faults stopped; rests.
-3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps
-   (advice) or Marketing only. His lists: docs/standards/app-look*.md.
-4. WEBSITE, PAUSED. Order runs free from pick to approval with stand-ins;
-   55 to 60 dollars left (18 more if two pages are rewritten).
-   Walk-in 2fSHW2wf5vguEizvWB 8d735b57d: 8 of 9 mends open, state.md.
-   Site order 2cdbKbznsfPMquDmZo ff238fa86; rehearsal
-   2en9pm8Py52AdNsojz 2eff2ce51; live 3D 2dA6Ng8JydKWHCLXun 1689a21bd;
-   app home 2h5B4HsvWVQB35i87b; practice clients 2gYrgA66WX9FSCFbPf
-   3526673b8 (docs/plan/interview-pause.md: talker and recorder).
-
 ## Code
 
-- WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
-  the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
-  picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
-  hunt-visuals 76de35682, hunt-service 96be34712, the readers above, and
-  the reviewed branches.
-- UNIT TO START after main: packages/site-deploy still publishes a client's
-  site; we never host (4qt), guidance only. Our own site's part stays.
+- LATER, only on the owner's word: packages/site-deploy still publishes a
+  client's site; we never host (4qt). Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
 - Never join `claude/w-measured-costs`.
 
-## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
+## ONE CONFIRMATION STILL OWED (asked 24 December, 13:44Z)
 "confirm once all fixes that came from audit report are done, tested,
-green and merged". Tell him only when every line is on `main`:
-
-- [ ] order of rules in every agent's reading (joined, not on main)
-- [ ] examples and templates against the rules (joined, not on main)
-- [ ] 4bq and 4br worded so 5by cannot be misread (same)
-- [ ] the page missing from the pool, linked from five (same)
-- [ ] every deliverable has a rubric that fits it (same)
-- [ ] no work waits for a person who is not there (`w-no-operator`)
-- [ ] claims stand on opened pages; connectors told truly (joined)
-- [ ] no price figure anywhere (`w-review-today`, `w-hunt-service`)
-- [ ] no refused rule offered as active: hunts joined, page reading
-      passed with its hidden faults found, line audit exits 0
-- [x] pull request 69 green and merged
-- [ ] he has the second-supplier proposal and a fresh pool file
+green and merged". Part of those fixes lies in the old work above, which
+stays closed (5ec): it cannot be confirmed until the owner opens it. Never
+say it is done.
 
 ## Rules that are easy to break
 
@@ -225,7 +202,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- next ledger number: 5ec. A push of notes alone: [skip ci].
+- next ledger number: 5ed. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
