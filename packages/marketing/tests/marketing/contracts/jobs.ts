@@ -201,6 +201,7 @@ export async function jobScenario(store: MarketingStore) {
   await marketingCloseStep(w.env, k, rev, "approved");
   const doc = fx("stored-document", C);
   doc.envelope = { ...doc.envelope, client: C };
+  await fileCited(store, C, { ...doc, jobNumber: n } as never);
   await marketingSaveVersion(w.env, by, { ...doc, jobNumber: n });
   await marketingFileCost(w.env, by, fx("cost-entry", C,
     { id: uid(22), jobNumber: n }));
