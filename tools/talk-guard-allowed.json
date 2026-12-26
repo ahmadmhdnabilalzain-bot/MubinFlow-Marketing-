@@ -5,7 +5,7 @@
     "reason": "Scripted stand-in seats (file header): no agent is called." },
   {
     "file": "tools/lib/hand-over.mjs",
-    "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
+    "line": "again: (words, x) => (hold ? null : heard(c, x, h.maker,",
     "reason":
       "The maker's reply is the turn; the literal is its instruction" },
   {
