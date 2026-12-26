@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { statesOf } from './page-seen-states.mjs';
+import { keepLook, keptLook } from './page-seen-shelf.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 export const SIZES = [{ width: 1440, height: 900 },
@@ -185,12 +186,15 @@ const marks = (all) => Object.entries(all)
 /** { mark, files, views, unshown } of the folder: the mark of what shows,
  * the print of what is served, and each view's pictures on disk. `unshown`
  * names what no picture holds, for the judge. { cannot: why } where no
- * honest answer can be given. */
-export async function seenOf(dir) {
+ * honest answer can be given. `keep`: a folder where looks are kept. */
+export async function seenOf(dir, { keep } = {}) {
   if (!fs.existsSync(dir)) return { cannot: 'the build is not on disk' };
   const root = path.resolve(dir);
   const pages = pagesIn(root);
   if (!pages.length) return { cannot: 'the build holds no page' };
+  const files = filesOf(root);
+  const had = keep && keptLook(keep, files);
+  if (had) return had;
   const site = await serve(root);
   let browser;
   try {
@@ -207,8 +211,9 @@ export async function seenOf(dir) {
     }
     const unshown = [...new Set(Object.values(one)
       .flatMap((v) => v.unshown))].sort();
-    return { mark: sha(JSON.stringify(marks(one))), files: filesOf(root),
+    const look = { mark: sha(JSON.stringify(marks(one))), files,
       views: one, unshown };
+    return keep ? keepLook(keep, look) : look;
   } catch (e) {
     return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
   } finally {

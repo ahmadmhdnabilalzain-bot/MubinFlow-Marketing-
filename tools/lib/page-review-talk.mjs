@@ -53,8 +53,11 @@ const folderOf = (file, buildDir) =>
 export class CannotSay extends Error {}
 
 /** What a visitor sees of one built folder, looked at once a step. */
-async function looked({ looks = new Map(), deps }, dir) {
-  if (!looks.has(dir)) looks.set(dir, (deps?.seen ?? seenOf)(dir));
+async function looked({ file, looks = new Map(), deps }, dir) {
+  if (!looks.has(dir)) {
+    looks.set(dir, (deps?.seen ?? seenOf)(dir,
+      { keep: path.join(path.dirname(file), 'looks') }));
+  }
   const seen = await looks.get(dir);
   if (seen.cannot) throw new CannotSay(seen.cannot);
   return seen;
