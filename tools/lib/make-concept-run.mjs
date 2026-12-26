@@ -37,7 +37,7 @@ import { passedReview, scoreOf, verdictOf } from './make-rules.mjs';
 import {
   brandHeader, CONCEPT_TODO, conceptsOf, makerShared, ownTokens, reviewContext,
   reviewOf, reviewTask,
-} from './make-concept.mjs';
+  SIGNER } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
@@ -161,9 +161,6 @@ async function freshEyes(order, job, body, deps) {
       /: a reader who[\s\S]*?so the /, ': ')).join('|'));
   return faultsOf(r.text);
 }
-
-/** Who signs a website concept, and so reviews it (LEDGER 5de). */
-const SIGNER = 'managing-director';
 
 /** The managing director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:

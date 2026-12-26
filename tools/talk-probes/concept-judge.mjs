@@ -22,7 +22,7 @@ const maker = (input) => session(counted(async (r) => {
   r.emit({ kind: 'message', text: 'Submitted for review.' });
 }));
 
-const REVIEW = 'You are the creative director. Review';
+const REVIEW = 'You are the managing director. Review';
 
 /** `verdicts` for the director's reviews; the talk's own seats answered. */
 function seats(verdicts, alike) {
