@@ -11,9 +11,12 @@ import path from 'node:path';
 import { documentMark, standing, trailOf }
   from './approval-gate.mjs';
 import { writeAtomic } from './atomic-write.mjs';
-import { reviewFile, systemText } from '../media-review.mjs';
+import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
+  writeReview } from '../media-review.mjs';
+import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
+import { openRows } from './held-rows.mjs';
 import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
@@ -25,9 +28,9 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { afterChanges, makeLeft, pointsOf, roundOf }
+import { fileGone, makeLeft, remake, roundOf }
   from './picture-remake.mjs';
-import { rowGone } from './held-file.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
 import { TASTE_IS, tasteOf } from './taste-class.mjs';
 import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
@@ -115,6 +118,7 @@ const taskOf = (order, step, version) => [
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
   `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
+  FINDINGS_NOTE,
 ].join('\n');
 
 /** Writes a film's note if it has none; refused while the owner holds
@@ -168,11 +172,52 @@ export async function reviewOf(order, step, made, file, ctx) {
     step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
-  const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,
-    outputTokens: r.units?.tokensOut, thoughtTokens: 0 }, r.model,
-  Number(r.costUsd ?? 0).toFixed(4))}Version: ${version}\n`;
-  fs.writeFileSync(out, text);
+  const text = writeReview(out, { text: r.text,
+    inputTokens: r.units?.tokensIn, outputTokens: r.units?.tokensOut,
+    thoughtTokens: 0 }, r.model, Number(r.costUsd ?? 0).toFixed(4), [],
+  `Version: ${version}\n`);
   return { out, text, version };
+}
+
+const ASK_AGAIN = 'You reviewed a picture and asked for no change that '
+  + 'can be read. Say what is wrong with it. ' + FINDINGS_NOTE;
+
+/** The findings the reviewer lists when asked again, or none where they
+ * stay silent. */
+async function listedAgain(answer, order, step, ctx) {
+  try {
+    const said = await withUsage({ actions: ACTIONS, job: ctx.jobNumber,
+      step: `${step}-review`, role: SIGNER, service: 'website',
+      root: ctx.deps.jobsRoot, spend: order.spend }, () => ctx.deps.ask({
+      channel: 'picture-judge', model: MODEL, step: 'review',
+      system: systemText(SIGNER, []), files: [],
+      task: `${ASK_AGAIN}\n\nYour review:\n${answer}` }));
+    return declared(findingsOf(said.text)).length
+      ? findingsOf(said.text) : null;
+  } catch {
+    // a seat that gives nothing is an unanswered ask: the clock's
+    return null;
+  }
+}
+
+/** The row of a reviewer who has listed nothing: one a step. */
+const findingsRow = (step) => `${step}/findings`;
+
+/** The record of the review `r`, with the findings its reviewer declared:
+ * asked again for them, in words and never by a make, where it declared
+ * none. While their row is open nobody is asked: the order's clock or a
+ * release takes it away. A review filed before its record was kept is its
+ * filed text. */
+async function recordOfReview(r, order, step, ctx) {
+  const record = readRecord(r.out)
+    ?? { verdict: null, answer: bodyOf(r.text), findings: [] };
+  if (declared(record.findings).length) return record;
+  if (openRows(ctx.file, ctx.jobNumber)
+    .some((x) => x.matter === findingsRow(step))) return record;
+  const findings = await listedAgain(record.answer, order, step, ctx);
+  if (!findings) return record;
+  writeRecord(r.out, { ...record, findings });
+  return readRecord(r.out);
 }
 
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
@@ -193,6 +238,13 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   if (!deps?.ask) return wait(step, 'no creative director seat is '
     + 'connected');
+  const gone = () => {
+    const why = fileGone(file, step, made,
+      jobNumber ?? order.jobNumber ?? order.orderId);
+    return why ? wait(step, why) : null;
+  };
+  const missing = gone();
+  if (missing) return missing;
   const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>
     signStep({ file, step, flow }, m, by);
   const photo = await freeByPhoto({ file, step, flow, jobNumber, made,
@@ -206,28 +258,45 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     throw e;
   }
   const ok = approvedFor(r.text, r.version);
+  // the maker is told the reviewer's whole answer, never a selection
+  const record = ok ? readRecord(r.out)
+    : await recordOfReview(r, order, step, { file, jobNumber, deps });
+  const points = record ? [record.answer] : [];
   const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
-    { ...r, ok, points: pointsOf(r.text), taste: tasteOf(r.text) });
+    { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);
+  // gone while it was reviewed: held before anything is bought or signed
+  const since = gone();
+  if (since) return since;
   const ctx = { file, step, made, r, talk, sign, flow, jobNumber, deps };
   // the ruling's act bought the new picture: it is judged anew
   if (roundOf(readOrder(file), step) > roundOf(order, step)) {
     return wait(step, 'remade on the ruling, waits for the creative '
       + 'director\'s review');
   }
+  // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
-    && spokeOf(talk, r.version)) return byRuling(ctx);
+    && spokeOf(talk, r.version) && !(talk.stands !== false
+      && cannotLift(readRecord(r.out)?.findings))) return byRuling(ctx);
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);
   }
   if (!ok) {
-    if (makeLeft(readOrder(file), step, deps)) {
-      return afterChanges({ ...ctx, order, review: r.text });
+    const found = declared(record.findings).length > 0;
+    if (!found) {
+      const why = `${step}: held: the picture is refused and its reviewer `
+        + 'has named nothing to change; they are asked again';
+      fileHeld(file, { order: jobNumber, matter: findingsRow(step),
+        seat: SIGNER, why, clock: true });
+      return wait(step, why);
+    }
+    rowGone(file, findingsRow(step));
+    if (found && makeLeft(readOrder(file), step, deps)) {
+      return remake({ ...ctx, order }, points);
     }
     return holdPicture(ctx, talk, 'the picture is refused and no new one is '
       + 'left to buy');
   }
-  const model = /^Model: (\S+)\s*$/m.exec(r.text)?.[1];
-  return sign(made, { model, reviewFile: r.out });
+  return sign(made, { model: modelOf(r.text), reviewFile: r.out });
 }

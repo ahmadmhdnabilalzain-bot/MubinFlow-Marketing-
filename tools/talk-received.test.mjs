@@ -1,6 +1,7 @@
 // "Received and usable?" and every asker's check: three askings in all,
 // each on the talk's record before it is made, over restarts; then held
 // with the reason. One ruling buys one redo, and only new material.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -82,7 +83,8 @@ test('one ruling buys one redo, told that it is a ruling', async () => {
   const w = world({ reads: [NO] });
   await w.run();
   const ruledRedos = w.redos.filter(([, isRuling]) => isRuling);
-  assert.deepEqual(ruledRedos, [['Say the hour.', true]]);
+  assert.deepEqual(ruledRedos.map(([q, ruled]) => [wordsOf(q), ruled]),
+    [['Say the hour.', true]]);
   assert.deepEqual(talkProblems(w.talks), []);
 });
 

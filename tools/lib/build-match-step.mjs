@@ -68,10 +68,10 @@ async function compare(file, jobNumber, deps) {
 
 /** The builder is told the differences and builds again; the last good
  * build stays on disk when the new one is refused. */
-export const repair = (ctx, note) => oneBuild(ctx.file,
-  () => repaired(ctx, note));
+export const repair = (ctx, note, refused) => oneBuild(ctx.file,
+  () => repaired(ctx, note, refused));
 
-async function repaired(ctx, note) {
+async function repaired(ctx, note, refused) {
   const { file, maker, jobNumber, flow } = ctx;
   const order = readOrder(file);
   const rec = buildRecordOf(order);
@@ -86,7 +86,7 @@ async function repaired(ctx, note) {
   try {
     const made = await maker({ step: BUILD, order, file, jobNumber,
       limits: limitsOf(order), guidelines: guidelinesOf(premakeConfig()),
-      differences: note });
+      differences: note, refused });
     if (made?.ok === false) return made;
     // the new build is the next version of the job's build document
     if (made.doc) made.doc.envelope.version = rec.n + 1;
@@ -148,8 +148,9 @@ const ruled = (ctx, why) => (repairsLeft(ctx.file)
 /** The builder's next repair of `entry`, the ruling's words with it. */
 const rebuild = (ctx, entry) => {
   note(ctx.file, 'repair');
-  return repair(ctx, withRuling(entry.note,
-    owedRuling(readOrder(ctx.file), 'build-match')));
+  const owed = owedRuling(readOrder(ctx.file), 'build-match');
+  // a ruled repair shows the builder the page that was refused
+  return repair(ctx, withRuling(entry.note, owed), Boolean(owed));
 };
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',

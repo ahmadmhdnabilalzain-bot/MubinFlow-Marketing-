@@ -62,7 +62,9 @@ export default async function probe() {
           // a stand-in picture: a visual piece's seats must see one
           look: async () => [{ name: 'page.png', type: 'image/png',
             bytes: Buffer.from('png') }] }),
-        rework: async () => {} });
+        // the document as it stands, as approve-remake.mjs gives it
+        work: () => 'The hero line.',
+        rework: counted(async () => {}) });
     } finally { save(); }
   };
   await step(decide, heldWords(talks), SAME);

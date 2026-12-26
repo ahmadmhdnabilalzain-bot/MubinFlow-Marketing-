@@ -28,10 +28,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
+import { fileSaid, onFile } from './work-print.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
-import { unsettled, waits } from './talk-state.mjs';
+import { ruledText, unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -71,8 +72,10 @@ const heldBy = (t) => {
       .text})` : '';
     return `${t.state}, not confirmed${why}`;
   }
+  if (onFile(t)) return `held: ${fileSaid(t)}`;
   const tries = failedTries(t);
-  return `ruled and not acted on${tries ? ` (${tries})` : ''}`;
+  return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
+    t.turns ? ruledText(t) : ''}"`;
 };
 
 /** Why talks still hold the work; [] when every one is confirmed. */
@@ -132,6 +135,20 @@ export function ruleOf(reply) {
   const said = worded(o?.words) ? o.words.trim() : '';
   return typeof o?.stands === 'boolean' && said
     ? { stands: o.stands, words: said } : null;
+}
+
+/** The manager's answer to a take-back question, in a field of its own:
+ * "stands" is never read as one, and anything but a true `takeBack` keeps
+ * the decision. null where the manager said nothing. */
+export function takeBackOf(reply) {
+  let o = reply;
+  if (typeof reply === 'string') {
+    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
+      return null;
+    }
+  }
+  return worded(o?.words)
+    ? { takeBack: o.takeBack === true, words: o.words.trim() } : null;
 }
 
 /** A side's reply to a ruling, as its seat gave it: text or the object

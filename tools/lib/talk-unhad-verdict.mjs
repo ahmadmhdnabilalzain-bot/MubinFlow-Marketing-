@@ -23,7 +23,7 @@ function firstFault(both, one, always) {
   }
   // held where both confirmed too: only its words can say it is for this
   return both.step === '' || /answered, not confirmed/.test(one.step) ? ''
-    : `held, but not shown to be for this: ${one.step.slice(0, 120)}`;
+    : `held, but not shown to be for this: ${one.step}`;
 }
 
 /** The same command once more, nothing answered in between. */
@@ -47,7 +47,7 @@ export function yesFault(run, mode) {
   if (run.misnamed?.length) {
     return `a held row names no held talk: ${run.misnamed.join(', ')}`;
   }
-  if (run.again !== '') return `still held: ${run.again.slice(0, 100)}`;
+  if (run.again !== '') return `still held: ${run.again}`;
   if (run.told > 1) return `told ${run.told} times of one held matter`;
   if (run.left?.length) return `held row still open: ${run.left.join(', ')}`;
   const paid = madeAgain(run);

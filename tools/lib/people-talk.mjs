@@ -4,6 +4,7 @@
 // shows a refused take.
 import { takeWork } from './ruling-case.mjs';
 import { goesOn, ruledText, waits } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,7 +45,7 @@ const stores = new Map();
 /** The ruling's words where the work does not stand and no take has been
  * made under it yet: the next paid take does what they say. */
 const ordered = (t) => (t && waits(t)
-  ? ruledText(t) : undefined);
+  ? orderText(t) : undefined);
 /** The take the ruling asks for is made outside the talk. */
 const later = async () => LATER;
 
@@ -147,8 +148,8 @@ export function peopleTalks({ job, dir, ask }) {
     /** The ruling on this work, where there was one. */
     ruledOn(key) {
       const t = talksUnder(store.talks, idOf(key)).at(-1);
-      const words = t?.turns.findLast((x) => x.kind === 'ruling')?.text;
-      return words && { stands: t.stands === true && goesOn(t), words };
+      const all = t && ruledText(t);
+      return all && { stands: t.stands === true && goesOn(t), words: all };
     },
     /** What holds the next take of this work: the ruling's words still to
      * be carried out, the takes a person released, and how to release. */

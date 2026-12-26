@@ -1,7 +1,8 @@
 // The concept-judge talks (org/talk-channels.json): what the distinctness
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
-import { ruledText } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
+import { ruledText, unsettled } from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
 import { fileHeld } from './held-file.mjs';
@@ -115,6 +116,8 @@ async function hearOne(c, j, name, base, deps) {
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     material: () => JSON.stringify(j),
+    // the manager is shown the verdict; the maker's work is the document
+    refused: () => JSON.stringify(c.doc.record.body),
     about: open ? undefined : said, fact: filedAs(version, file),
     // content: the words of the call that was read, else the seat is asked
     read: async (t) => {
@@ -139,7 +142,7 @@ export async function hearConcept(c, j, base, deps) {
     && path.relative(c.dir, path.resolve(review)).startsWith('..');
   if (review && !elsewhere) {
     stampTalk(review,
-      talks.find((t) => t.state !== 'confirmed') ?? talks.at(-1));
+      talks.find(unsettled) ?? talks.at(-1));
   }
   return up;
 }
@@ -152,7 +155,7 @@ async function hearMatters(c, j, base, deps) {
     // a ruling is on the version it was made on, not on a later one
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, version)) continue;
-    const ruling = ruledText(t);
+    const ruling = orderText(t);
     if (t.stands !== false) return { accept: true };
     return t.acted ? { remade: true } : { reject: ruling };
   }

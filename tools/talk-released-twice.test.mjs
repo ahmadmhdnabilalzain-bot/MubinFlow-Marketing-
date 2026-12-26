@@ -11,6 +11,7 @@ const asks = JSON.stringify({ confirmed: false, words: 'Which line?' });
 const spec = (talks) => ({ id: 't/1', channel: 'module-review',
   opener: 'quality-reviewer', answerer: 'web-developer', about: 'x',
   again: async () => 'the same', rule: async () => ruled('Keep it.'),
+  material: () => 'the page under review',
   read: async () => ({ settled: false, words: 'Not mended.' }),
   have: async () => asks, talks });
 
