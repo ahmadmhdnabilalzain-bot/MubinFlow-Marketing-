@@ -37,6 +37,7 @@ import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { supersede, file } from './visual-flow-filing.mjs';
+import { againOf, inputsOf, waitsForClient } from './make-waits.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -296,6 +297,20 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     extra: council?.problems ?? (SITE_DOCS.includes(artifact)
       ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
+  const why = againOf(opts);
+  if (why === null) {
+    return refuse(['again-empty: --again needs the reason, in words']);
+  }
+  // the website documents and concept steps keep their own remake rules
+  const plain = !SITE_DOCS.includes(artifact)
+    && !['website-concept', 'concept-preview'].includes(artifact);
+  const inputs = plain ? inputsOf(order, deps.premake) : undefined;
+  const stands = () => against(order.talks, `${artifact}@${life?.after}`)
+    .length === 0;
+  if (plain && !why && waitsForClient(order, artifact, inputs, stands())) {
+    console.log(`${artifact} waits for the client: it is not made again`);
+    return;
+  }
   const unheard = await draftSay({ file: fileName, artifact, jobsRoot,
     jobNumber: opts['job-number'], seat: deps.seat });
   if (unheard) return refuse([unheard]);
@@ -334,7 +349,11 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
-    await file(w, fileName, order, artifact, made, life, d);
+    await file(w, fileName, order, artifact, { ...made, inputs }, life, d);
+    if (why && order.remakes?.length) {
+      order.remakes.at(-1).why = why;
+      d.write(fileName, order);
+    }
   } finally { await w.close(); }
 }
 
