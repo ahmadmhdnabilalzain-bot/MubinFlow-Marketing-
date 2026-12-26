@@ -8,7 +8,8 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
-import { intakeProblems, intakeRecord } from './intake-gate.mjs';
+import { filedName, intakeProblems, intakeRecord }
+  from './intake-gate.mjs';
 import { withClientRecord } from './client-memory-hooks.mjs';
 import {
   addSector, sectorProblem,
@@ -124,7 +125,7 @@ export function openedOrder(opts) {
     payments: [], job: opts.job ?? 'client',
     scenario: signed?.scenario ?? opts.scenario ?? 'new',
     ownSite: opts.job === 'agency-only',
-    standIn: opts['stand-in'] ? { file: opts['stand-in'],
+    standIn: opts['stand-in'] ? { file: filedName(opts['stand-in']),
       by: opts['stand-in-by'] } : undefined, orderVersion: Number(
       opts['order-version'] ?? 1), businessRead: opts.read ? {
       file: opts.read, version: 1,

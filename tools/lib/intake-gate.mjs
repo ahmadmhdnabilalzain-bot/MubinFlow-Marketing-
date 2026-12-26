@@ -159,8 +159,19 @@ export function intakeProblems(opts) {
     `signed intake: ${p}`);
 }
 
+const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+
+/** The name an order files for `typed`, the same wherever a later command
+ * is started: from the repository root, whole where it lies outside it or
+ * directly in it. Never a bare name. */
+export function filedName(typed) {
+  const whole = path.resolve(typed);
+  const from = path.relative(ROOT, whole);
+  return from.startsWith('..') || path.dirname(from) === '.' ? whole : from;
+}
+
 /** What the order records of its intake. */
 export function intakeRecord(opts) {
-  return opts.intake ? { kind: 'chat', file: opts.intake }
-    : { kind: 'stand-in', file: opts.standIn };
+  return opts.intake ? { kind: 'chat', file: filedName(opts.intake) }
+    : { kind: 'stand-in', file: filedName(opts.standIn) };
 }

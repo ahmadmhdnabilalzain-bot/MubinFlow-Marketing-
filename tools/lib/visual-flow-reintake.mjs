@@ -8,6 +8,8 @@ import path from 'node:path';
 import {
   intakeIdentityProblems, openedOrder, orderBegan, refuse,
 } from './visual-flow-init.mjs';
+import { filedName } from './intake-gate.mjs';
+import { atRoot } from './needed-file.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const KEYS = ['brand', 'guidelinesOrdered', 'logoOrder', 'sector',
@@ -43,7 +45,7 @@ export function reintake(file, opts) {
       e.message}`]);
   }
   const bad = reintakeProblems(order, signed);
-  if (!bad.length && !fs.existsSync(order.intake.file)) {
+  if (!bad.length && !fs.existsSync(atRoot(order.intake.file))) {
     bad.push('the order\'s current intake file is gone: nothing to keep');
   }
   if (bad.length > 0) return refuse(bad);
@@ -58,12 +60,12 @@ export function reintake(file, opts) {
   const kept = path.join(dir, `${at.replace(/[:.]/g, '-')}-${
     path.basename(order.intake.file)}`);
   fs.mkdirSync(dir, { recursive: true });
-  fs.copyFileSync(order.intake.file, kept);
+  fs.copyFileSync(atRoot(order.intake.file), kept);
   const next = { ...order };
   for (const k of KEYS) next[k] = opened.order[k];
   next.intakeHistory = [...(order.intakeHistory ?? []), { at,
     superseded: order.intake.file, kept,
-    replacedBy: opts.intake }];
+    replacedBy: filedName(opts.intake) }];
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
   console.log(`intake replaced: ${file} (old kept as ${kept})`);
 }
