@@ -7,7 +7,7 @@ import { returnedCopy } from './site-copy-return.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { say } from './site-used.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { ruledText } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
 import { laid } from './really-changed.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { settle, unsettled } from './talks.mjs';
@@ -25,7 +25,7 @@ export const ruledOn = (order, artifact) => list(order.talks).filter((t) =>
 /** What the writer is to do: each ruling, and what its asker last said
  * was still missing. */
 const wordsOf = (due) => due.map((t) => [
-  ruledText(t),
+  orderText(t),
   t.turns.findLast((x) => x.kind === 'again' && x.by === t.asker
     && t.turns.indexOf(x) > t.turns.findIndex((y) => y.kind === 'ruling'))
     ?.text].filter(Boolean).join('\nStill missing: ')).join('\n');

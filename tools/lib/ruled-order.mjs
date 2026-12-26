@@ -34,7 +34,8 @@ export function refusedOf(t, now) {
 
 /** `words` with the refused work of `t` after them. */
 export function withRefused(words, t, now) {
-  const work = refusedOf(t, now);
+  // where the manager ruled the work stands, nothing was refused
+  const work = t.stands === true ? [] : refusedOf(t, now);
   return work.length ? `${words}\n\n${REFUSED}\n${work.join('\n\n')}` : words;
 }
 

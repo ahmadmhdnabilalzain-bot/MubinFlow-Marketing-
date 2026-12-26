@@ -6,7 +6,7 @@ import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
 import { cleared, lastSaid } from './talk-maker.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { ruledText } from './talk-state.mjs';
+import { orderText } from './ruled-order.mjs';
 import { onRoster, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
@@ -30,7 +30,7 @@ function ruledBlock(talk, block, notes) {
   const acted = talk.acted
     ? `\n\n### the research seat on the ruling\n${lastSaid(talk)}` : '';
   const ruled = wasRuled(talk)
-    ? `\n\n### the manager ruled\n${ruledText(talk)}` : '';
+    ? `\n\n### the manager ruled\n${orderText(talk)}` : '';
   return `${block}${acted}${ruled}`;
 }
 

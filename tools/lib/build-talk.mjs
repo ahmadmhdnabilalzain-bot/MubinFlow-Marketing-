@@ -6,6 +6,7 @@ import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { orderText } from './ruled-order.mjs';
 import { goesOn } from './talk-state.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
@@ -183,7 +184,7 @@ export function owedRuling(order, kind) {
   const t = (order.talks ?? []).findLast((x) => x.channel === CHANNEL
     && x.to === MAKER && x.id.startsWith(`${kind}/`) && x.stands === false
     && !x.acted);
-  return t?.turns.findLast((x) => x.kind === 'ruling')?.text;
+  return t && orderText(t);
 }
 
 /** What the builder is told: the fault, and the ruling where one is owed. */
