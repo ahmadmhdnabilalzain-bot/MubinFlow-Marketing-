@@ -9,6 +9,7 @@ import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows } from './held-rows.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
+import { afterRelease } from './held-join.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
@@ -115,5 +116,5 @@ export async function releaseRow(orderFile, job, said, seats) {
     }
   }
   changeRows(orderFile, job, matter, (r) => (stillHeld
-    ? { ...r, at: new Date().toISOString() } : null));
+    ? { ...r, at: new Date().toISOString() } : afterRelease(r)));
 }

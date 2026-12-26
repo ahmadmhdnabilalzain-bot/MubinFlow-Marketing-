@@ -105,9 +105,9 @@ const about = (o) => o.of ?? ((t) => (!o.channel || t.channel === o.channel)
 const renamed = (r, row) => (sameHold(r, row)
   ? joinRows({ ...r, order: row.order }, row) : r);
 
-/** A held row of `id` that no other talk owns. */
+/** A held row of `id` that is this talk's: a road's own names none. */
 const theirs = (id, talk) => (r) => r.kind === 'held' && r.matter === id
-  && (!r.talk || r.talk === talk);
+  && r.talk === talk;
 
 /** Where the rows lie: `has`, `put` and `drop` by the talk's id. */
 function rowsOf(o) {

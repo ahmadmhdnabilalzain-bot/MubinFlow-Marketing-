@@ -71,7 +71,7 @@ function seatsOf({ file, jobNumber, deps }) {
 }
 
 const held = (ctx, t, why) => fileHeld(ctx.file, { order: ctx.jobNumber,
-  matter: t.id, talk: t.id, seat: t.to, why });
+  matter: t.id, talk: t.id, owner: 'talk', seat: t.to, why });
 
 /** A ruling that the build stands, not confirmed by both, holds the order:
  * the Account Manager is told. */
