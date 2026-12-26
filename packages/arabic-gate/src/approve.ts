@@ -87,7 +87,8 @@ export async function marketingArabicApproved(
   let drift: MarketingArabicFinding[] = [];
   let base = input.lines;
   const rounds: Round[] = [];
-  const talks = new ArabicTalks(input.subject, now, d.talks);
+  const talks = new ArabicTalks(input.subject, now, d.talks,
+    marketingArabicTextHash(input.lines).slice(0, 16));
   await talks.wake();
   let held: string | undefined;
   // the side that said nothing, where one did

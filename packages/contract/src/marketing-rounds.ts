@@ -4,6 +4,8 @@
 
 /** After this many answers not confirmed, the talk goes up; after this
  * many rulings refused, it holds. */
+import { z } from "zod";
+
 export const MARKETING_TALK_ROUNDS = 3;
 
 /** A seat that says nothing is asked this often in all, then held. */
@@ -34,3 +36,7 @@ export const MARKETING_SAY_TAKE_BACK = "Reply with one JSON object only: "
   + '{"takeBack": true or false, "words": "why, point by point"}. '
   + '"takeBack" is true only where you take your earlier decision back; '
   + "false keeps it in force. " + MARKETING_SAY_FULL;
+
+/** One claim of a paid question, written once. */
+export const MarketingArabicAsk = z.strictObject({
+  client: z.string().min(1), id: z.string().min(1).max(200) });

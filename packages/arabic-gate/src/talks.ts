@@ -11,7 +11,8 @@ import { marketingRuling } from "@payroll/contract/ruling";
 import {
   marketingTalkActed, marketingTalkDue, marketingTalkForced,
   marketingTalkHeld, marketingTalkLine, marketingTalkNextId,
-  marketingTalkMemory, marketingTalkMended, marketingTalkSilenced,
+  marketingTalkMemory, marketingTalkMended, marketingTalkReleases,
+  marketingTalkSilenced,
   marketingTalkRetry,
   marketingTalkUp, marketingTalkVerdict, type MarketingTalk,
   type MarketingTalkRuling, type MarketingTalkShelf,
@@ -30,7 +31,9 @@ const turnsOf = (t: MarketingTalk) => (t.turns ?? [])
 export class ArabicTalks {
   constructor(private readonly subject: string,
     private readonly now: () => string,
-    private readonly shelf: MarketingTalkShelf = marketingTalkMemory()) {}
+    private readonly shelf: MarketingTalkShelf = marketingTalkMemory(),
+    /** The print of the text as it came in: its asks are counted. */
+    private readonly print: string = "") {}
 
   private id(role: ArabicRole) {
     return `${this.subject.slice(0, 100)}:${role}`;
@@ -117,24 +120,47 @@ export class ArabicTalks {
     if (t) await this.shelf.put(t);
   }
 
-  /** The manager's questions asked on this text, over every run. */
-  private async asked(): Promise<number> {
-    return (await this.all()).flatMap((t) => t.turns ?? [])
-      .filter((x) => x.kind === "event" && x.text === ASKED).length;
+  private readonly own = new Set<string>();
+
+  private mark() {
+    return `${ASKED} ${this.print}`;
+  }
+
+  /** One claim for good, on the shelf or, where it has none, here. */
+  private async claim(key: string): Promise<boolean> {
+    if (this.shelf.claim) return this.shelf.claim(key);
+    if (this.own.has(key)) return false;
+    this.own.add(key);
+    return true;
+  }
+
+  /** The asks this text may have: the ceiling, and it again for each
+   * release a person gave on a talk still open or one that asked about
+   * it. */
+  private async allowed(): Promise<number> {
+    const released = (await this.all())
+      .filter((t) => t.state !== "confirmed"
+        || (t.turns ?? []).some((x) => x.text === this.mark()))
+      .reduce((n, t) => n + marketingTalkReleases(t), 0);
+    return MARKETING_ARABIC_RULER_ASKS * (1 + released);
   }
 
   /** True once the ceiling stopped a question on this text. */
   capped = false;
 
-  /** One paid question to the manager: counted on the talk and saved
-   * before it is asked, and not asked at all past the ceiling. */
+  /** One paid question to the manager: its number is claimed for good,
+   * and noted on the talk, before it is asked; no number, no question. */
   private async put(ruler: MarketingSeat, t: MarketingTalk,
     question: string): Promise<string> {
-    if (await this.asked() >= MARKETING_ARABIC_RULER_ASKS) {
+    const most = await this.allowed();
+    const key = `${this.subject.slice(0, 100)}:${this.print}`;
+    let n = 0;
+    while (n < most && !await this.claim(`${key}:${n}`)) n += 1;
+    if (n >= most) {
       this.capped = true;
       throw new Error(CAPPED);
     }
-    t.turns!.push({ by: t.ruler!, kind: "event", text: ASKED,
+    t.turns!.push({ by: t.ruler!, kind: "event", text: this.mark(),
       at: this.now() });
     await this.shelf.put(t);
     return ruler.ask(question);

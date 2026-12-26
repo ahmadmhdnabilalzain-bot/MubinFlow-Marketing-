@@ -47,6 +47,13 @@ async function save(store: MarketingStore, t: MarketingTalk) {
 export function marketingStoreTalks(store: MarketingStore, client: string,
   of: { jobNumber?: string; order?: string } = {}): MarketingTalkShelf {
   return { get: (id) => kept(store, client, id),
+    claim: async (id) => {
+      const w = await store.create(client, "arabic-ask", { client, id });
+      if (!w.ok && w.code !== "exists") {
+        throw new Error(`the claim was not stored: ${w.message}`);
+      }
+      return w.ok;
+    },
     put: async (t) => {
       const w = await save(store, { ...of, ...t, client });
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);

@@ -2,11 +2,12 @@
 // nothing more is asked, the text is held and never goes out, and the
 // count stays with the text's talks over a restart.
 import {
-  marketingTalkLine, marketingTalkMemory,
+  marketingTalkLine, marketingTalkMemory, marketingTalkRetry,
 } from "@payroll/engine/marketing";
 import { MARKETING_ARABIC_RULER_ASKS } from "@payroll/contract";
 import { describe, expect, it, vi } from "vitest";
 import { marketingArabicApproved } from "../src/approve";
+import { marketingArabicTextHash } from "../src/record";
 import { CLEAN, failing, LINES, PASS, rewrite } from "./kit";
 
 const rounds = vi.hoisted(() => ({ n: 3 }));
@@ -24,8 +25,8 @@ function stubborn(talks = marketingTalkMemory()) {
     model: who === "second" ? "opus-test" : "sonnet-test",
     ask: async (task: string) => task.startsWith("The ruling on the text")
       ? "CONFIRMED: yes\nSAID: I have it." : say(task) });
-  const run = (dies = Infinity) => marketingArabicApproved(
-    { subject: "t", lines: LINES }, {
+  const run = (dies = Infinity, lines = LINES) => marketingArabicApproved(
+    { subject: "t", lines }, {
       editor: seat("editor", () => failing("a")),
       second: seat("second", () => failing("a")),
       writer: seat("writer", () => rewrite("a", "سجّل الدخول إلى حسابك.")),
@@ -45,15 +46,13 @@ function stubborn(talks = marketingTalkMemory()) {
 const counted = async (talks: ReturnType<typeof marketingTalkMemory>) =>
   (await Promise.all(["t:editor", "t:second"].map((id) =>
     marketingTalkLine(talks, id)))).flat().flatMap((t) => t.turns!)
-    .filter((x) => x.text === "The manager is asked.").length;
+    .filter((x) => x.text.startsWith("The manager is asked.")).length;
 
-/** A talk of this text on which the manager was asked `n` times. */
-const used = (n: number) => ({ id: "t:editor", client: "mubinflow-arabic",
-  channel: "arabic-approve", asker: "arabic-editor", to: "copywriter",
-  state: "open", question: "q", askedAt: "x", askerTask: "t",
-  consultTask: "t", turns: Array.from({ length: n }, () => ({
-    by: "creative-director", kind: "event",
-    text: "The manager is asked.", at: "x" })) }) as never;
+const PRINT = marketingArabicTextHash(LINES).slice(0, 16);
+/** The first `n` numbers of this text's asks are taken. */
+const used = (talks: ReturnType<typeof marketingTalkMemory>, n: number) => {
+  for (let i = 0; i < n; i += 1) talks.claim!(`t:${PRINT}:${i}`);
+};
 
 describe("the manager's paid questions on one text", () => {
   it.each([2, 3, 4])("never pass the ceiling at %i rounds", async (n) => {
@@ -71,7 +70,7 @@ describe("the manager's paid questions on one text", () => {
     async () => {
       rounds.n = 3;
       const s = stubborn();
-      await s.talks.put(used(MARKETING_ARABIC_RULER_ASKS));
+      used(s.talks, MARKETING_ARABIC_RULER_ASKS);
       const got = await s.run();
       expect(s.count.ruler).toBe(0);
       expect(got.approved).toBe(false);
@@ -81,7 +80,7 @@ describe("the manager's paid questions on one text", () => {
   it("stop in the middle of a run, at the last one allowed", async () => {
     rounds.n = 3;
     const s = stubborn();
-    await s.talks.put(used(MARKETING_ARABIC_RULER_ASKS - 1));
+    used(s.talks, MARKETING_ARABIC_RULER_ASKS - 1);
     const got = await s.run();
     expect(s.count.ruler).toBe(1);
     expect(got.approved).toBe(false);
@@ -96,4 +95,39 @@ describe("the manager's paid questions on one text", () => {
     for (let i = 0; i < 6; i += 1) await s.run().catch(() => {});
     expect(s.count.ruler).toBeLessThanOrEqual(MARKETING_ARABIC_RULER_ASKS);
   });
+
+  it("are counted afresh for a text that came in changed", async () => {
+    rounds.n = 3;
+    const s = stubborn();
+    used(s.talks, MARKETING_ARABIC_RULER_ASKS);
+    await s.run(Infinity, LINES.map((l) => ({ ...l, ar: `${l.ar} الآن` })));
+    expect(s.count.ruler).toBeGreaterThan(0);
+  });
+
+  it("are one where one is left and three runs go at once", async () => {
+    rounds.n = 3;
+    const s = stubborn();
+    used(s.talks, MARKETING_ARABIC_RULER_ASKS - 1);
+    await Promise.allSettled([s.run(), s.run(), s.run()]);
+    expect(s.count.ruler).toBe(1);
+  });
+
+  it("are allowed again when a person releases the held text",
+    async () => {
+      rounds.n = 3;
+      const s = stubborn();
+      used(s.talks, MARKETING_ARABIC_RULER_ASKS - 1);
+      await s.run();
+      await s.run();
+      expect(s.count.ruler).toBe(1);
+      const held = (await Promise.all(["t:editor", "t:second"].map((id) =>
+        marketingTalkLine(s.talks, id)))).flat()
+        .filter((t) => t.state !== "confirmed");
+      for (const t of held) {
+        await s.talks.put(marketingTalkRetry(t, "2026-12-26T09:00:00.000Z",
+          { by: "account-manager", words: "Ask again." }));
+      }
+      await s.run();
+      expect(s.count.ruler).toBeGreaterThan(1);
+    });
 });

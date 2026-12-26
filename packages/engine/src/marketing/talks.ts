@@ -348,6 +348,12 @@ export const marketingTalkActStuck = (t: MarketingTalk): boolean => {
 export const marketingTalkRetries = (t: MarketingTalk): number =>
   since(t).filter((x) => x.kind === "event" && x.text === RETRY).length;
 
+/** How often a person has released this talk: the clock's own asking,
+ * which carries nobody's words, is not counted. */
+export const marketingTalkReleases = (t: MarketingTalk): number =>
+  (t.turns ?? []).filter((x, i, all) => x.kind === "event"
+    && x.text === RETRY && all[i + 1]?.kind === "ask").length;
+
 /** Work ruled not to stand whose task was then cancelled: it stays held,
  * and nothing is bought to redo it. */
 export const marketingTalkDropped = (t: MarketingTalk): boolean => {

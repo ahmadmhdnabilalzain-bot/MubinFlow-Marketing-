@@ -35,6 +35,9 @@ export type MarketingTalkShelf = {
   get: (id: string) => MarketingTalk | undefined
     | Promise<MarketingTalk | undefined>;
   put: (t: MarketingTalk) => void | Promise<void>;
+  /** Takes `key` for good: true for the one caller that got it, over
+   * every run that shares the shelf. */
+  claim?: (key: string) => boolean | Promise<boolean>;
 };
 /** The whole signed brief, the client's own words (intake chat and every
  * later message) and the work with every version ruled on. */
@@ -89,7 +92,9 @@ export type MarketingTalkHave = { confirmed: boolean; words: string };
 
 export function marketingTalkMemory(): MarketingTalkShelf {
   const kept = new Map<string, MarketingTalk>();
+  const taken = new Set<string>();
   return { get: (id) => kept.get(id),
+    claim: (key) => !taken.has(key) && Boolean(taken.add(key)),
     put: (t) => {
       marketingTalkKeeps(kept.get(t.id), t);
       kept.set(t.id, t);
