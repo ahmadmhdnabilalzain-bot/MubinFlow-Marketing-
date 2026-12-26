@@ -10,7 +10,7 @@ import { marketingMayFrom } from "./consent-door";
 import { marketingMaterialHeld } from "./consent-material";
 import { marketingPrint } from "./consent-record";
 import {
-  marketingClientRow, marketingClientQuote,
+  marketingClientRow, marketingClientQuote, MARKETING_ROW_ROOM,
 } from "./consent-row";
 import { marketingConsentNow, MARKETING_ASKING }
   from "./consent-state";
@@ -161,7 +161,8 @@ function figuresOf(names: string[]) {
   const ask = `Answer "${MARKETING_NONE_IN_IT}" or get the picture's yes.`;
   const named = `Check whether a made piece shows: ${names.join(", ")}. `
     + ask;
-  return named.length <= 400 ? named : `Check whether a made piece shows `
+  return named.length <= MARKETING_ROW_ROOM ? named
+    : `Check whether a made piece shows `
     + `any of ${names.length} pictures marked in the signed intake. ${ask}`;
 }
 
@@ -184,7 +185,8 @@ async function declared(ops: MarketingPictureOps, client: string,
     const figures = figuresOf(names);
     const whole = `${figures} ${theirs}`.trim();
     await marketingClientRow(ops as MarketingStore,
-      client, subject, whole.length <= 400 ? whole : figures, at);
+      client, subject,
+      whole.length <= MARKETING_ROW_ROOM ? whole : figures, at);
   }
   return false;
 }

@@ -12,6 +12,18 @@ const WORDS = "consent words ";
 const ASKS = "consent asks ";
 const ORDER = "order pictures ";
 const PIECE = "piece ";
+const MARKS = "pictures ";
+const BACK = "sent back ";
+
+/** The post a person was told of has been made again. */
+async function remade(store: MarketingStore, client: string,
+  subject: string): Promise<boolean> {
+  const change = await store.get(client, "client-change",
+    subject.slice(BACK.length));
+  if (!change.ok || change.record.about.type !== "piece") return false;
+  const post = await store.get(client, "post", change.record.about.post);
+  return post.ok && post.record.state !== "changes-requested";
+}
 
 type Cause = (subject: string) => Promise<boolean>;
 
@@ -49,15 +61,17 @@ function asksLifted(all: readonly MarketingConsent[]): Cause {
 export async function marketingConsentLift(store: MarketingStore,
   client: string, at: string): Promise<void> {
   const open = await store.list(client, "alarm", (a: MarketingAlarm) =>
-    a.kind === "talk-held" && !a.closedAt && !a.answer
-    && [WORDS, ASKS, ORDER, PIECE].some((s) => a.subject.startsWith(s)));
+    a.kind === "talk-held" && !a.closedAt
+    && [WORDS, ASKS, ORDER, PIECE, MARKS, BACK].some((s) =>
+      a.subject.startsWith(s)));
   if (!open.ok || !open.records.length) return;
   const all = await marketingConsentSettle(store, client);
   if (!all) return;
   const none = await marketingPicturesHeld(store, client) === 0;
   for (const { record, version } of open.records) {
     const s = record.subject;
-    const lifted = s.startsWith(ORDER) || s.startsWith(PIECE) ? none
+    const lifted = [ORDER, PIECE, MARKS].some((x) => s.startsWith(x))
+      ? none : s.startsWith(BACK) ? await remade(store, client, s)
       : s.startsWith(ASKS) ? await asksLifted(all)(s)
         : await wordsLifted(store, client, all, none)(s);
     if (lifted) {

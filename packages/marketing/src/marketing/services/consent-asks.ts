@@ -6,7 +6,7 @@ import type {
 } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
 import {
-  marketingClientRow, marketingOneLine,
+  marketingClientRow, marketingOneLine, MARKETING_ROW_ROOM,
 } from "./consent-row";
 import { marketingPlain } from "./consent-words";
 import type { MarketingStore } from "../ports";
@@ -48,7 +48,7 @@ export async function marketingAskRow(store: MarketingStore,
     + `"${MARKETING_PHONE_NO}".`;
   const whole = `${name}: asked twice. They wrote: ${said || "nothing"}. `
     + ask;
-  const figures = whole.length <= 400 ? whole
+  const figures = whole.length <= MARKETING_ROW_ROOM ? whole
     : `A picture: asked twice; their words are on the record. ${ask}`;
   const subject = marketingAskSubject(last);
   await marketingClientRow(store,

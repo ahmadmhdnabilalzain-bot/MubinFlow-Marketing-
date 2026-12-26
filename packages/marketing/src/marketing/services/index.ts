@@ -252,5 +252,6 @@ export * from "./consent-order";
 export * from "./consent-said";
 export * from "./consent-due";
 export * from "./consent-job";
+export { marketingClientRow } from "./consent-row";
 export { marketingMessageKey } from "./consent-state";
 export * from "./consent-pictures";

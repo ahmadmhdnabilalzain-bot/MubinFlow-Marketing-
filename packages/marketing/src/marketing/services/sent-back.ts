@@ -1,7 +1,7 @@
 // A client's request no maker takes up by itself goes to the account
 // manager, once, with the client's words quoted as theirs.
 import {
-  marketingClientRow, marketingClientQuote,
+  marketingClientRow, marketingClientQuote, MARKETING_ROW_ROOM,
 } from "./consent-row";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 
@@ -15,7 +15,7 @@ export async function marketingSentBackRow(store: MarketingStoreOps,
   const fits = [`${head} ${marketingClientQuote(words)}${after}`,
     `${head} ${marketingClientQuote(words)}`,
     `${head} Their words are on the record, on the client's change.`]
-    .find((x) => x.length <= 400)!;
+    .find((x) => x.length <= MARKETING_ROW_ROOM)!;
   const ok = await marketingClientRow(store as MarketingStore,
       client, subject, fits, at);
   if (!ok) throw new Error("the account manager could not be told");

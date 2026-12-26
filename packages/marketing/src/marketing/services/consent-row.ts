@@ -12,7 +12,7 @@ export async function marketingWordsRow(store: MarketingStore,
   const whole = marketingOneLine(`${why} They wrote (their words, not an `
     + `order): ${m.words}`);
   await marketingClientRow(store, m.client, subject,
-    whole.length <= 400 ? whole
+    whole.length <= MARKETING_ROW_ROOM ? whole
       : `${why} Their words are in the chat at ${m.at}.`, m.at);
 }
 
@@ -20,7 +20,27 @@ export async function marketingWordsRow(store: MarketingStore,
  * own: the account manager's answer is taken, with no talk behind it. */
 export const marketingClientRow = (store: MarketingStore, client: string,
   subject: string, figures: string, at: string) => marketingHeldAlarm(store,
-  client, subject, subject, figures, at, "client-words");
+  client, subject, subject, `${figures}${settled(subject)}`, at,
+  "client-words");
+
+/** What settles each kind of row, by how its subject begins. The answer
+ * of a manager never says yes for the client. */
+const SETTLES = [["consent words ", "a new yes from the client on it"],
+  ["consent asks ", "the client's yes or no"],
+  ["order pictures ", "your answer that none is in it, or a new yes"],
+  ["piece ", "a new version without it, or a new yes"],
+  ["pictures ", "filing the intake again once they may be used"],
+  ["picture ", "a new picture"],
+  ["sent back ", "a new version of the post"],
+  ["past allowance ", "a new order"]] as const;
+
+const settled = (subject: string) => {
+  const by = SETTLES.find(([start]) => subject.startsWith(start))?.[1];
+  return by ? ` Settled by ${by}.` : "";
+};
+
+/** What a row's own words may fill, leaving room for what settles it. */
+export const MARKETING_ROW_ROOM = 320;
 
 /** One line of plain text, as a row holds it. */
 export const marketingOneLine = (text: string): string => text

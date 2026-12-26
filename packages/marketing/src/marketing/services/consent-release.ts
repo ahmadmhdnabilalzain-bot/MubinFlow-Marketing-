@@ -5,7 +5,7 @@ import { marketingUsableMaterial } from "./consent-material";
 import { marketingPrint } from "./consent-record";
 import { marketingClientChats } from "./consent-chats";
 import {
-  marketingClientRow, marketingClientQuote,
+  marketingClientRow, marketingClientQuote, MARKETING_ROW_ROOM,
 } from "./consent-row";
 import { marketingNoWords } from "./consent-state";
 import type { MarketingStore } from "../ports";
@@ -59,8 +59,9 @@ export async function marketingRefusedWords(store: MarketingStore,
 /** A new piece without the refused picture: its row is done. */
 async function closed(store: MarketingStore, client: string,
   begins: string, at: string) {
+  // an answered one closes too: the thing it waited for has happened
   const open = await store.list(client, "alarm", (a) => !a.closedAt
-    && !a.answer && a.figures.startsWith(begins));
+    && a.figures.startsWith(begins));
   for (const { record, version } of open.ok ? open.records : []) {
     await store.replace(client, "alarm", { ...record, closedAt: at },
       version);
@@ -83,7 +84,7 @@ export async function marketingPieceHeld(store: MarketingStore,
     const theirs = await marketingRefusedWords(store, client, names);
     const whole = `${figures} ${theirs}`.trim();
     await marketingClientRow(store,
-      client, subject, whole.length <= 400 ? whole
+      client, subject, whole.length <= MARKETING_ROW_ROOM ? whole
         : `${figures} Their words are on the record.`, at);
   } else await closed(store, client, begins, at);
   return names;

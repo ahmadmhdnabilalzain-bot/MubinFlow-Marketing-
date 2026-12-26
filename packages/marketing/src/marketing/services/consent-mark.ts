@@ -1,7 +1,9 @@
 // The door decides once for each picture of an intake as it is filed,
 // and writes the answer on the picture's entry. Held pictures make one
 // row for the account manager that names them and the way out.
-import { marketingClientRow } from "./consent-row";
+import {
+  marketingClientRow, MARKETING_ROW_ROOM,
+} from "./consent-row";
 import type {
   MarketingIntakeUpload, MarketingSignedIntake,
 } from "@payroll/contract";
@@ -33,7 +35,8 @@ const WAY_OUT = "file the intake again on the server";
  * and where they are written. Nothing is cut. */
 function figuresOf(held: string[]) {
   const named = `not used: ${held.join(", ")}. Way out: ${WAY_OUT}.`;
-  return named.length <= 400 ? named : `not used: ${held.length} pictures, `
+  return named.length <= MARKETING_ROW_ROOM ? named
+    : `not used: ${held.length} pictures, `
     + `each marked in the signed intake with why. Way out: ${WAY_OUT}.`;
 }
 
