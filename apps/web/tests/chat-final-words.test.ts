@@ -55,10 +55,11 @@ it("the words checked are the words sent", async () => {
 });
 
 /** Two messages; the check of each finds one left out `misses` times. */
-async function mended(misses: number) {
+async function mended(misses: number, points = true) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "final-"));
   let made = 0, left = misses;
-  const read = { points: [] as string[], each: [] as string[] };
+  const read = { points: [] as string[], each: [] as string[],
+    review: [] as string[] };
   const sent: string[] = [];
   const ask = async (a: { system?: string; task: string }) => {
     const all = `${a.system}${a.task}`;
@@ -74,7 +75,8 @@ async function mended(misses: number) {
       read.points.push(a.task.split("--- the reply now ---\n")[1]!);
       return say({ settled: true, words: "OK to send." });
     }
-    return say({ adjustments: made === 1
+    read.review.push(a.task);
+    return say({ adjustments: points && made === 1
       ? [{ what: "shorter", where: "all", rule: "support/bar" }] : [],
     checked: [...a.task.matchAll(/^## segment (\S+)$/gm)]
       .map((m) => ({ segment: m[1], reason: "read" })) });
@@ -105,4 +107,11 @@ it("after a mend, every check reads the new words", async () => {
   // unchanged words are not read twice by the same check
   expect(new Set(x.read.points).size).toBe(x.read.points.length);
   expect(new Set(x.read.each).size).toBe(x.read.each.length);
+});
+
+it("after a pass at once, a mend is read by the review too", async () => {
+  const x = await mended(1, false);
+  expect(x.sent).toEqual(["words 2"]);
+  expect(x.read.review.at(-1)).toContain("words 2");
+  expect(x.read.each.at(-1)).toBe("words 2");
 });

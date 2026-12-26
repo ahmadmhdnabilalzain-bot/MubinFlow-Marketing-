@@ -1,5 +1,6 @@
 // The seat calls of a chat reply: the review and one call of the reply
 // talk, and the words the maker is told and answers with.
+import { clientTextFaults } from "./owner-terms-gate.mjs";
 import { parseReview, jsonOf } from "./gen-loop-record.mjs";
 import { orderAsk } from "./order-context.mjs";
 import { withUsage } from "./usage.mjs";
@@ -49,3 +50,8 @@ export const talkSay = (o, ctx, cost) => async (who, model, system, task) => {
 /** The words of the maker's outcomes: its status and its reason. */
 export const told = (rows) => rows.map((r) =>
   [r.outcome, r.reason].filter(Boolean).join(": ")).join("; ");
+
+/** The owner-terms gate at the chat's exit: a fault per line. */
+export const ownerTerms = (services) => (t) => clientTextFaults(t,
+  `reply:${services.join(",")}`).map((f) =>
+  `${f.id}: the term "${f.term}" (line ${f.line})`);

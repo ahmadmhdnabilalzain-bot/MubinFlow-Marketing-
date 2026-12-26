@@ -269,7 +269,8 @@
     "tools/lib/chat-settle.mjs",
     "tools/lib/chat-turn.mjs",
     "tools/lib/chat-talk.mjs",
-    "tools/lib/gen-loop-chat.mjs"
+    "tools/lib/gen-loop-chat.mjs",
+    "tools/lib/chat-ask.mjs"
    ]
   },
   {
