@@ -36,7 +36,9 @@ test('the list names no place that does not act, and none twice', () => {
 });
 
 test('each lifting place says by what kind, and what', () => {
-  for (const [file, [kind, ...what]] of Object.entries(list.lifts)) {
+  const lifts = Object.entries(list.lifts);
+  assert.ok(lifts.length, 'no lifting place is listed');
+  for (const [file, [kind, ...what]] of lifts) {
     assert.ok(['taste', 'quality', 'unmarked'].includes(kind), file);
     assert.ok(what.join(' ').trim(), file);
   }
