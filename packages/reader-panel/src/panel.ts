@@ -105,7 +105,18 @@ export async function readPanel(piece: Piece, o: PanelOptions):
   let findings: Finding[] = [];
   const talks = new PanelTalks(o.talks ?? marketingTalkMemory(),
     o.matter ?? `${piece.channel}:${piece.intent}`);
-  if (o.rewritten) await talks.answer(o.rewritten, now().toISOString());
+  if (o.rewritten) {
+    const at = now().toISOString();
+    const rulings = o.rewrite ? await talks.askAgain(cur.lines, at) : [];
+    if (rulings.length > 0) {
+      const got = await o.rewrite!(cur, { findings: [], notes: rulings });
+      if (got.words.trim()) {
+        await talks.answer(got.words, at, got.lines);
+        cur = { ...cur, lines: got.lines };
+      }
+    }
+    await talks.answer(o.rewritten, at, cur.lines);
+  }
   for (let round = 1; ; round++) {
     // the talks are added by `end`, the one way out
     type Read = Omit<PanelResult, "talks">;
@@ -116,7 +127,8 @@ export async function readPanel(piece: Piece, o: PanelOptions):
       Promise<PanelResult> => {
       // an open talk nobody answered goes up: no word is made for anyone
       const lifted = res.status !== "passed" || await talks.held() !== null
-        ? await talks.finish(o.ruler, () => now().toISOString()) : null;
+        ? await talks.finish(o.ruler, () => now().toISOString(), cur.lines)
+        : null;
       const held = await talks.held();
       const stands = res.status === "refused" && seen !== undefined
         && lifted !== null && lifted.size > 0
@@ -142,7 +154,7 @@ export async function readPanel(piece: Piece, o: PanelOptions):
     const got = await o.rewrite(cur, { findings: r.findings,
       notes: r.notes.concat(r.drift ? ["the meaning drifted"] : []) });
     if (!got.words.trim()) return end(res, r);
-    await talks.answer(got.words, now().toISOString());
+    await talks.answer(got.words, now().toISOString(), got.lines);
     cur = { ...cur, lines: got.lines };
   }
 }
