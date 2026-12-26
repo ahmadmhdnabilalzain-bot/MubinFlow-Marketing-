@@ -110,8 +110,9 @@ test('media-review: a take made before the ruling is no try on it',
     for (let n = 1; n <= 3; n += 1) ({ talk } = await run(`take ${n}`));
     assert.equal(talk.stands, false, 'not ruled');
     const before = asked.length;
-    // take 4 was made before the ruling: it is no try
-    await run('take 4', new Date(Date.now() - 3_600_000));
+    // the judged take again with a new file time is no new take, and an
+    // older take brought back is none either, however new its file
+    await run('take 2', new Date(Date.now() + 3_600_000));
     assert.ok(!asked.slice(before).some((t) => t.includes('Confirm or not')),
       'an early take was judged on the ruling');
   });

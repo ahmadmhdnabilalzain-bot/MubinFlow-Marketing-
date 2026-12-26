@@ -76,15 +76,30 @@ const takeOf = (media) => media.reduce((h, f) => h.update(
 /** A talk's id as part of a file name: each ruling keeps its own files. */
 const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
 
+/** Each take is noted, as it is filed, with how many rulings stood then:
+ * that order says whether it can answer one, whatever its file's time. */
+function noteTake(file, a, rulings) {
+  withFile(file, () => {
+    const notes = readKept(file, {});
+    const take = takeOf(a.media);
+    if (notes[take] === undefined) keepJson(file, { ...notes,
+      [take]: rulings });
+  });
+}
+const rulingsOf = (t) => t?.turns.filter((x) => x.kind === 'ruling')
+  .length ?? 0;
+
 /** A changed file is the maker's new take: it meets the ruling once the
  * one who asked says so in own words. The same file closes nothing. */
 const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
   const mark = `${marks}-${fileOf(t.id)}`;
   const now = takeOf(a.media);
-  // only a take made after the ruling is a try on it
+  // only a take made after the ruling is a try on it; a take filed
+  // before takes were noted goes by its files' time
+  const noted = readKept(`${marks}-takes.json`, {})[now];
   const ruled = Date.parse(t.turns.findLast((x) => x.kind === 'ruling').at);
-  const early = a.media.every((f) => fs.statSync(f, {
-    throwIfNoEntry: false })?.mtimeMs < ruled);
+  const early = noted === undefined ? a.media.every((f) => fs.statSync(f, {
+    throwIfNoEntry: false })?.mtimeMs < ruled) : noted < rulingsOf(t);
   const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
   if (now === seen) return LATER;
   if (early) {
@@ -195,6 +210,8 @@ export async function mediaTalk({ a, text, returned, say }) {
     : baseOf(talks, `${stem}:${piece}@`, a);
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
+  noteTake(`${mark}-takes.json`, a, rulingsOf(talks.findLast((t) =>
+    t.id.split('#')[0] === base)));
   const talk = await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
