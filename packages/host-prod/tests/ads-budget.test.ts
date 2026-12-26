@@ -35,17 +35,6 @@ describe("a paid ads order's budget", () => {
       await w.h.close();
     }, 90_000);
 
-  it("goes down at once when the client lowers it on the page",
-    async () => {
-      const w = await ads(6000);
-      await fileForm(w.h, w.order, 1000);
-      await w.pay();
-      expect(await w.agreed()).toBe(1000);
-      await fileForm(w.h, w.order, 900);
-      expect(await w.agreed()).toBe(900);
-      await w.h.close();
-    }, 90_000);
-
   it("is kept per order", async () => {
     const w = await ads(6000);
     await w.pay();

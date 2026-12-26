@@ -28,6 +28,7 @@ export * from "./worker";
 export * from "./intake";
 export * from "./intake-ad-media";
 export * from "./intake-chat";
+export * from "./intake-chat-reopened";
 export * from "./intake-chat-history";
 export * from "./intake-chat-apply";
 export * from "./intake-chat-facts";

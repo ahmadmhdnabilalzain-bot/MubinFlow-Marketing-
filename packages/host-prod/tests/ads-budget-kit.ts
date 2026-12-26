@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { marketingChatKey } from "@payroll/contract";
 import { expect } from "vitest";
 import { marketingIntakeChat } from "@payroll/marketing/marketing";
 import {
@@ -55,6 +56,18 @@ export async function chatYes(h: H, order: string,
   expect(said.ok ? said.state.notice ?? "" : said.message).toBe("");
   const yes = await chat.confirm(ref, "yes");
   expect(yes.ok ? "" : yes.message).toBe("");
+  return chat;
+}
+
+/** A confirmed chat of this order's own, in place of the list the world
+ * stood in: the chat the client would say yes in again. */
+export async function ownChat(h: H, order: string, aed: number) {
+  const key = marketingChatKey(CLIENT, "paid-social");
+  const had = await h.ports.store.get(CLIENT, "intake-chat", key);
+  if (had.ok) {
+    await h.ports.store.remove(CLIENT, "intake-chat", key, had.version);
+  }
+  return chatYes(h, order, formOf(aed));
 }
 
 export async function fileForm(h: H, order: string, aed: number) {

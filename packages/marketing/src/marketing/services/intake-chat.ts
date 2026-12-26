@@ -38,6 +38,7 @@ import { marketingBriefHash } from "./intake-chat-brief";
 import { marketingSiteKept } from "./intake-chat-study";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { marketingReopenedState } from "./intake-chat-reopened";
 import { marketingYesOnOrder } from "./intake-chat-yes";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
 import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
@@ -230,18 +231,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const why = marketingWords(reason);
       if (why === "" || !at) return marketingRefuse("empty", "say why");
-      const { confirmedAt: _c, review: _r, signedRef: _s,
-        briefYes: _y, ...rest } = st;
-      const list = st.deliverables;
+      const { review: _r, ...open } = marketingReopenedState(st, why, at,
+        `[the client reopened the confirmed intake: ${why}]`);
       if (!await marketingYesOnOrder(d.ports.store, st.client, st.order,
         null)) return marketingRefuse("store-failed", "not reopened");
-      return advance({ ...rest, status: "open", ready: false,
-        ...(list ? { deliverables: { list: list.list,
-          sha256: list.sha256 } } : {}),
-        reopenings: [...(st.reopenings ?? []), { at, reason: why,
-          ...(st.signedRef ? { supersededRef: st.signedRef } : {}) }],
-        turns: [...st.turns, { from: "client" as const, at,
-          text: `[the client reopened the confirmed intake: ${why}]` }] }, st);
+      return advance({ ...open, ready: false }, st);
     },
     /** Signs the intake of a confirmed chat and keeps it as a file. */
     async handOver(ref: string) {

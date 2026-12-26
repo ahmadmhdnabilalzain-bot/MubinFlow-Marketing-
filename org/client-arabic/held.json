@@ -72,6 +72,25 @@
    ]
   },
   "app-start-ads": {
+   "standing.agreed": [
+    "Monthly ad budget agreed: AED {aed}. Nothing is spent before ",
+    "you pay."
+   ],
+   "standing.notAgreed": [
+    "AED {aed} a month is not agreed yet: say yes to your brief in ",
+    "your ads chat, then pay."
+   ],
+   "standing.inForce": [
+    "Monthly ad budget in force: AED {aed} a month."
+   ],
+   "standing.higher": [
+    "The budget in force stays AED {aed}. To spend AED {typed} a ",
+    "month, say yes to your updated brief in your ads chat."
+   ],
+   "standing.none": [
+    "No ad budget is in force yet: nothing is spent until you say ",
+    "yes to your brief in your ads chat."
+   ],
    "filmAdd": [
     "Add the film file your YouTube link plays"
    ],

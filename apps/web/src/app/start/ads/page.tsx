@@ -5,6 +5,9 @@ import {
   ADS_PLATFORMS, ADS_TIERS,
 } from "@payroll/contract";
 import { BASE_PATH } from "../../../lib/base-path";
+import { fill } from "../../../lib/fill";
+import { kit } from "../../../server/host";
+import { loadServer } from "../../../server/load";
 import { Submit } from "../../../components/client/submit";
 import { Card, Frame } from "../../../components/signup/frame";
 import { signedWords } from "../../../server/signed-words";
@@ -23,6 +26,17 @@ const en = {
     + "ad platforms yourself; our fee is a separate amount.",
   saved: "Saved. We have your ads form.",
   error: "The form could not be saved.",
+  standing: {
+    agreed: "Monthly ad budget agreed: AED {aed}. Nothing is spent "
+      + "before you pay.",
+    notAgreed: "AED {aed} a month is not agreed yet: say yes to your "
+      + "brief in your ads chat, then pay.",
+    inForce: "Monthly ad budget in force: AED {aed} a month.",
+    higher: "The budget in force stays AED {aed}. To spend AED {typed} "
+      + "a month, say yes to your updated brief in your ads chat.",
+    none: "No ad budget is in force yet: nothing is spent until you say "
+      + "yes to your brief in your ads chat.",
+  },
   platforms: "Where should we advertise?",
   account: "Your ad account (leave empty if you have none)",
   goal: "What do you want most?",
@@ -78,6 +92,20 @@ const en = {
 const ar: typeof en = appArabic("app-start-ads", en);
 const WORDS = { en, ar };
 
+const ADS_PAGE = "../../../../packages/host-prod/src/ads-form-page.ts";
+
+type Say = keyof (typeof en)["standing"];
+/** The budget as the host holds it now, never read from the address. */
+async function standing(client: string, order: string) {
+  const prod = (await kit()).prod;
+  if (!prod) return undefined;
+  const m = await loadServer<{ adsBudgetStanding(h: unknown,
+    client: string, order: string):
+    Promise<{ say: Say; aed: number; typed: number } | undefined> }>(
+    ADS_PAGE);
+  return m.adsBudgetStanding(prod, client, order);
+}
+
 type Q = { order?: string; saved?: string; error?: string; why?: string }
   & Record<string, string | string[] | undefined>;
 const box = "flex items-center gap-2 app-t-small";
@@ -89,16 +117,19 @@ const input = "app-focus rounded-app-control bg-app-sunken px-3 py-2 "
  * (typed by them, paid to the platforms) and the package, unpriced. */
 export default async function AdsForm({ searchParams }:
   { searchParams: Promise<Q> }) {
-  await requireSeat();
+  const seat = await requireSeat();
   const ready = await adsBuilders();
   const soon = (await getTranslations("me.setup"))("soon");
   const q = await searchParams;
   const w = WORDS[(await getLocale()) === "ar" ? "ar" : "en"];
   const was = (k: string) => [q[k] ?? []].flat()[0] ?? "";
   const had = (k: string, v: string) => [q[k] ?? []].flat().includes(v);
+  const at = q.saved && seat.client && q.order
+    ? await standing(seat.client, q.order) : undefined;
   return <Frame title={w.title} lead={w.lead}>
-    {q.saved ? <p role="status" className="app-t-small">{w.saved}</p>
-      : null}
+    {q.saved ? <p role="status" className="app-t-small">{w.saved}{" "}
+      {at ? fill(w.standing[at.say], { aed: at.aed, typed: at.typed })
+        : null}</p> : null}
     {q.error ? <p role="alert" dir="auto" className="app-t-small">
       {w.error} {signedWords(was("why"), was("sig"))}</p> : null}
     <Card><form action={saveAdsForm} className="flex flex-col gap-5">

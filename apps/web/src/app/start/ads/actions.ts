@@ -8,9 +8,7 @@ import { requireSeat } from "../../../server/seat";
 import { moneyOf } from "../../../server/data/mine-money";
 
 type Saved = { ok: true } | { ok: false; code: string; why: string };
-type Store = { save(client: string, order: string, fields: unknown):
-  Promise<Saved> };
-const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
+const ADS_PAGE = "../../../../packages/host-prod/src/ads-form-page.ts";
 
 /** The most characters of typed words an address carries safely. */
 const CARRIED = 6000;
@@ -62,10 +60,10 @@ export async function saveAdsForm(form: FormData) {
   if (!own.ok) return back({ error: "not-yours",
     why: "this order is not one of yours" });
   // loaded by file address, as the host is: never bundled
-  const m = await loadServer<{ adsFormStore(db: unknown,
-    now: () => string): Store }>(ADS_FORM);
-  const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
-    order, marketingAdsFormFields(form));
+  const m = await loadServer<{ adsFormSaved(h: unknown, client: string,
+    order: string, fields: unknown): Promise<Saved> }>(ADS_PAGE);
+  const r = await m.adsFormSaved(prod, seat.client, order,
+    marketingAdsFormFields(form));
   if (!r.ok) return back({ error: r.code, why: r.why }, true);
   return back({ saved: "1" });
 }
