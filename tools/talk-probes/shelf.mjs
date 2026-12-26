@@ -104,6 +104,19 @@ export const told = () => {
   return Math.max(0, ...Object.values(n));
 };
 
+/** The matters of rows that name no held talk: releasing one by its name
+ * opens nothing, whatever the sweep of `released` then opens. */
+export const misnamed = [];
+/** The held talks that no row names: nobody is told to release them. */
+export const unrowed = [];
+
+async function named(row) {
+  const { held } = await import('../lib/talk-ruling.mjs');
+  const talks = [...talksOnFile(), ...lists.flat()];
+  return talks.some((t) => (t.id === row.matter
+    || t.id.startsWith(`${row.matter}#`)) && held(t));
+}
+
 /** The account manager's release, over all of it; how many it opened.
  * `clock`: the release the clock gives a due row, with no words. */
 export async function released(clock) {
@@ -115,7 +128,13 @@ export async function released(clock) {
     .length;
   let n = 0;
   // the answer to each alarm first, as the account manager gives it
-  for (const r of heldRows()) {
+  const { held } = await import('../lib/talk-ruling.mjs');
+  const rows = heldRows();
+  unrowed.push(...[...talksOnFile(), ...lists.flat()].filter((t) => held(t)
+    && !rows.some((r) => t.id === r.matter
+      || t.id.startsWith(`${r.matter}#`))).map((t) => t.id));
+  for (const r of rows) {
+    if (!r.verdict && !await named(r)) misnamed.push(r.matter);
     await releaseRow(r.file, r.order,
       { matter: r.matter, words, by, clock });
     n += 1;

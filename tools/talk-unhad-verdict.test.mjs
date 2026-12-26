@@ -59,4 +59,6 @@ test('the late yes goes on and makes nothing', () => {
   assert.match(at({ again: undefined }), /cannot run/);
   assert.match(at({}, 'late1'), /to release/);
   assert.equal(at({ released: 1 }, 'late1'), '');
+  assert.match(at({ released: 1, misnamed: ['film-bar/p1'] }, 'late1'),
+    /row names no held talk: film-bar\/p1/);
 });

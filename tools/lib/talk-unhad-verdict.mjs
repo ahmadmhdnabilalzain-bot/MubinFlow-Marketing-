@@ -38,6 +38,9 @@ export function yesFault(run, mode) {
   if (mode.startsWith('late') && !run.released) {
     return 'no held talk on file to release';
   }
+  if (run.misnamed?.length) {
+    return `a held row names no held talk: ${run.misnamed.join(', ')}`;
+  }
   if (run.again !== '') return `still held: ${run.again.slice(0, 100)}`;
   if (run.told > 1) return `told ${run.told} times of one held matter`;
   if (run.left?.length) return `held row still open: ${run.left.join(', ')}`;
