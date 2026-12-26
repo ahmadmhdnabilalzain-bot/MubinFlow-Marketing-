@@ -34,10 +34,15 @@ export async function marketingRevisionState(
       && c.about.type === "piece");
   const plans = await store.list(client, "plan-approval",
     (a) => a.period === period);
-  if (!posts.ok || !changes.ok || !plans.ok) return null;
+  const answers = await store.list(client, "post-answer",
+    (x) => x.givenBack);
+  if (!posts.ok || !changes.ok || !plans.ok || !answers.ok) return null;
+  // a change that left every part as it was costs no round
+  const back = new Set(answers.records.map((r) => r.record.id));
   const used = changes.records.flatMap((r) => {
     const c = r.record;
     return c.revision !== undefined && c.about.type === "piece"
+      && !back.has(c.id)
       ? [{ piece: c.about.post, kind: c.revision }] : [];
   });
   const plan = plans.records.map((r) => r.record)

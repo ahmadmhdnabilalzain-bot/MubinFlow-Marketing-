@@ -46,7 +46,7 @@ type Go = { s: MarketingStoreOps; i: In; signer: MarketingSigner;
   now: string; today: string };
 
 type Moved = MarketingActAnswer<{ post: string;
-  returned?: MarketingGoneBack | null }>;
+  returned?: MarketingGoneBack }>;
 
 async function piece(g: Go, action: string): Promise<Moved> {
   const a = await g.s.get(g.i.client, "action", action);
@@ -121,7 +121,8 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
     const w = await s.create(i.client, "client-change", { id: i.id,
       client: i.client, by: seat.signer, about: i.about.type === "piece"
         ? { type: "piece", post: moved.post, action: i.about.action,
-          ...(moved.returned ? { returned: moved.returned } : {}) }
+          ...(moved.returned?.length
+            ? { returned: moved.returned } : {}) }
         : i.about,
       ...(i.revision && i.about.type === "piece"
         ? { revision: i.revision } : {}),
@@ -130,7 +131,7 @@ async function ask(p: Ports, input: unknown, allow?: Allow):
       return marketingActRefuse("store-failed", w.message);
     }
     // where no maker takes it, a person is told
-    if (i.about.type === "piece" && !moved.returned) {
+    if (i.about.type === "piece" && !moved.returned?.length) {
       await marketingSentBackRow(s, i.client, `sent back ${i.id}`,
         "The client asks a change on a post.", i.wordsData, seat.now);
     }

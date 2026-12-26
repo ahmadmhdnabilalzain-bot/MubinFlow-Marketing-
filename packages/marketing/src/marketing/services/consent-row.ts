@@ -32,6 +32,7 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["pictures ", "filing the intake again once they may be used"],
   ["picture ", "a new picture"],
   ["sent back ", "a new version of the post"],
+  ["export ", "the new files being exported"],
   ["past allowance ", "a new order"]] as const;
 
 const settled = (subject: string) => {

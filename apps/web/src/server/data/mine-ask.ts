@@ -22,11 +22,16 @@ type Returns = Map<string,
 /** What the client has said to each piece it sent back, oldest first. */
 async function returnsOf(k: HostKit, client: string): Promise<Returns> {
   const l = await k.ports.store.list(client, "client-change");
+  const a = await k.ports.store.list(client, "post-answer");
+  // no maker has it where every part was left as it was
+  const ours = new Set(a.ok ? a.records.filter((r) => r.record.givenBack)
+    .map((r) => r.record.id) : []);
   const out: Returns = new Map();
   for (const c of l.ok ? l.records.map((r) => r.record) : []) {
     if (c.about.type !== "piece") continue;
     out.set(c.about.post, [...(out.get(c.about.post) ?? []),
-      { words: c.wordsData, at: c.at, maker: !!c.about.returned }]);
+      { words: c.wordsData, at: c.at, maker: !!c.about.returned &&
+          !ours.has(c.id) }]);
   }
   for (const v of out.values()) v.sort((a, b) => a.at.localeCompare(b.at));
   return out;

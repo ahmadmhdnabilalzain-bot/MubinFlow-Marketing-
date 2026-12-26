@@ -93,15 +93,16 @@ function returned(s: MarketingStep, v: MarketingView):
 async function withTheirs(tx: MarketingStoreOps, client: string,
   s: MarketingStep, back: MarketingReturned | undefined) {
   if (!back || s.kind !== "submit") return back;
-  const sent = await tx.list(client, "client-change", (c) => {
-    // the document itself, or the post that was made from it
-    const of = c.about.type === "document" ? c.about : c.about.returned;
-    return of?.artifact === s.artifact && of.version === s.version
-      && of.key === s.key;
-  });
+  const match = (of: { artifact: string; version: number;
+    key?: string | undefined }) => of.artifact === s.artifact
+    && of.version === s.version && of.key === s.key;
+  const sent = await tx.list(client, "client-change", (c) =>
+    c.about.type === "document" ? match(c.about)
+      : !!c.about.returned?.some(match));
   const last = sent.ok ? sent.records.map((r) => r.record)
     .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
-  return last ? { ...back, theirs: last.wordsData } : back;
+  return last ? { ...back, theirs: last.wordsData,
+    ofPost: last.about.type === "piece" } : back;
 }
 
 /** The floor sector of the order, for a step on a judged piece (LEDGER

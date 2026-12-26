@@ -123,18 +123,22 @@ export async function month() {
     const all = await store.list(CLIENT, "document");
     const design = (all.ok ? all.records : []).map((r) => r.record)
       .find((d) => d.envelope.artifact === "design-deliverable")!;
+    await files(design.key!, 1);
+    const why = await marketingMakePosts(store as never, CLIENT);
+    return { key: design.key!, asked: () => asked(design.key!), why };
+  };
+  /** The maker's export of the slot's files, the `n`th round of it. */
+  const files = async (key: string, n: number) => {
     for (const platform of ["instagram", "tiktok", "facebook", "x",
       "linkedin", "snapchat"]) {
       await marketingRecordAct(store, { client: CLIENT,
-        piece: marketingPieceIdOf(CLIENT, design.key!, "slot"),
-        pass: "video-deliverable", n: 1, act: "export", engine: "resolve",
+        piece: marketingPieceIdOf(CLIENT, key, "slot"),
+        pass: "video-deliverable", n, act: "export", engine: "resolve",
         device: "test", machineMs: 1,
-        file: `${CLIENT}/media/${platform}.jpg`,
+        file: `${CLIENT}/media/${platform}-${n}.jpg`,
         profile: `${platform}.carousel-item`, outcome: "done",
         at: "2026-12-06T09:00:00Z" });
     }
-    const why = await marketingMakePosts(store as never, CLIENT);
-    return { key: design.key!, asked: () => asked(design.key!), why };
   };
   /** The post of a slot and the asking open on it. */
   const asked = async (key: string) => {
@@ -152,7 +156,7 @@ export async function month() {
       .map((d) => `${d.key ?? ""} v${d.envelope.version} ${
         d.envelope.status}`);
   };
-  return { p, store, prompts, post, asksAgain, ownPost, designs, svc,
+  return { p, store, prompts, post, asksAgain, ownPost, designs, files, svc,
     clock: c, session: session1,
     changes: marketingChanges(p.ports as never),
     ticks: async () => { for (let i = 0; i < 3; i += 1) {

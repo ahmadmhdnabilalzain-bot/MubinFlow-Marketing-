@@ -6,6 +6,7 @@
 // platform; where none exists the post is not made and the reason is
 // named. A returned piece's new version replaces the post's content and
 // asks the client again.
+import { marketingClientRow } from "./consent-row";
 import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
@@ -73,10 +74,13 @@ type Files = { media: string[];
 /** The files exported for a platform, and the frame-rate classes their
  * exports named. */
 async function filesFor(s: MarketingStoreOps, client: string,
-  piece: string, platform: string, many: boolean): Promise<Files> {
+  piece: string, platform: string, many: boolean,
+  version: number): Promise<Files> {
   const acts = (await marketingActsOf(s, client, piece)).filter((a) =>
     (a.act === "export" || a.act === "export-picture")
     && a.outcome === "done" && a.file !== undefined
+    // an old version's file never goes with a new one
+    && (a.docVersion ?? 1) === version
     && a.profile?.startsWith(`${platform}.`)).sort((a, b) => a.n - b.n);
   const files = [...new Set(acts.map((a) => a.file!))];
   const media = many ? files : files.slice(-1);
@@ -143,7 +147,8 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
   const { media, classes, holds } = text
     ? { media: [], classes: [], holds: {} }
     : await filesFor(s, client, piece, slot.platform,
-      kind === "carousel" || kind === "story");
+      kind === "carousel" || kind === "story",
+      made?.envelope.version ?? 1);
   if (!text && media.length === 0) return { ...out, why: "no file is "
     + `exported for ${slot.platform}` };
   if (classes.length > 1) return { ...out, why: "its films were exported "
@@ -176,6 +181,20 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
     : { ...out, why: a.message };
 }
 
+/** A post sent back that cannot be made for want of its new files is
+ * told to the account manager, outside the rolled-back making. */
+async function waitingOnFiles(store: Pick<
+  import("../ports").MarketingStore, "get">, client: string, cal: Doc,
+slot: Slot, made: MarketingMadePost | undefined) {
+  if (!made?.why?.startsWith("no file")) return;
+  const id = marketingKeyedId("post", client, slot.id, slot.platform);
+  const post = await store.get(client, "post", id);
+  if (!post.ok || post.record.state !== "changes-requested") return;
+  await marketingClientRow(store as never, client, `export ${id}`,
+    `A post the client sent back waits: ${made.why}.`,
+    `${cal.envelope.date}T00:00:00Z`);
+}
+
 /** Makes the posts the signed pieces of a client call for. */
 export async function marketingMakePosts(store: Pick<
   import("../ports").MarketingStore, "get" | "list" | "transaction">,
@@ -194,6 +213,7 @@ client: string): Promise<MarketingMadePost[]> {
         return x.why ? marketingRefuse("not-made", x.why) : marketingOk();
       });
       void r;
+      await waitingOnFiles(store, client, cal, slot, out.at(-1));
     }
   }
   return out;

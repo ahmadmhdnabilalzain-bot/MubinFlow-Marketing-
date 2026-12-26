@@ -158,8 +158,8 @@ tools:
       builtFrom,reviews,openItems,handOff],additionalProperties: false},body:
       {type: object,propertyNames: &s29 {type: string},additionalProperties:
       {}}},required:[envelope,body],additionalProperties: false},as: &s30 {type:
-      string,enum:[draft,for-review]}},required: &s31 [document,as],
-      additionalProperties: false}
+      string,enum:[draft,for-review]},unchanged:{type: string,minLength: 1,
+      maxLength: 300}},required: &s31 [document,as],additionalProperties: false}
   - type: custom
     name: artifact_check
     description: "Dry run of `artifact_submit` (same input): all faults; \

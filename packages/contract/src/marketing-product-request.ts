@@ -1,4 +1,5 @@
 // What a client's own user asked of the agency, in their words.
+import { MarketingEnvelope } from "./marketing-envelope";
 import { z } from "zod";
 import { Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
@@ -31,12 +32,16 @@ export const MarketingClientChange = z.strictObject({
   about: z.discriminatedUnion("type", [
     z.strictObject({ type: z.literal("piece"), post: MarketingId,
       action: MarketingId,
-      /** The post's own document, gone back to its maker with these
-       * words. Absent: no maker takes it, and a person is told. */
-      returned: z.strictObject({ artifact: MarketingArtifactId,
+      /** The post's own documents, gone back to their makers with
+       * these words. Absent: no maker takes it, and a person is told.
+       * `signOff` is what stands again if the maker changes nothing. */
+      returned: z.array(z.strictObject({ artifact: MarketingArtifactId,
         version: z.number().int().min(1),
         key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/)
-          .optional() }).optional() }),
+          .optional(),
+        signOff: MarketingEnvelope.shape.signOff }))
+        // bound: rule: the piece and its copy
+        .max(2).optional() }),
     z.strictObject({ type: z.literal("document"),
       artifact: MarketingArtifactId, version: z.number().int().min(1),
       period: MarketingPeriod.optional(),
@@ -54,6 +59,20 @@ export const MarketingClientChange = z.strictObject({
   }
 });
 export type MarketingClientChange = z.infer<typeof MarketingClientChange>;
+
+/** What the makers of a post's parts answered to a change that left
+ * their part as it was. Key: the change's id. `givenBack`: every part
+ * said so, and the round is the client's again. */
+export const MarketingPostAnswer = z.strictObject({
+  client: MarketingClientId,
+  id: MarketingId,
+  unchanged: z.array(z.strictObject({ artifact: MarketingArtifactId,
+    reason: marketingData(300) }))
+    // bound: rule: the piece and its copy
+    .max(2),
+  givenBack: z.boolean(),
+});
+export type MarketingPostAnswer = z.infer<typeof MarketingPostAnswer>;
 
 /** What a client reads when a change is past the allowance: the page
  * shows this line, and the account manager is told they read it. */
