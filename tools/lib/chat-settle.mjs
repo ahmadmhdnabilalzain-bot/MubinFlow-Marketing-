@@ -14,7 +14,8 @@
 // when the clock is due.
 import fs from 'node:fs';
 import path from 'node:path';
-import { keptDraft } from './chat-kept.mjs';
+import { answeredTalk } from './chat-answered.mjs';
+import { backed, keptDraft } from './chat-kept.mjs';
 import { delivered, replyTalk } from './chat-talk.mjs';
 import { LoopRefusal, loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { talkSay } from './gen-loop-chat.mjs';
@@ -47,11 +48,10 @@ export const chatTalkOf = (dir, id) => tags(dir)
 async function one(dir, tag, o, cfg) {
   const book = bookOf(dir, tag);
   if (!open(book.talks.at(-1))) return undefined;
-  const draft = keptDraft(dir, tag);
+  const draft = backed(keptDraft(dir, tag), book.talks);
   const off = reviewHeld(cfg);
-  const kept = draft.read() ?? (off ? null
-    : await remade(dir, { o, cfg, book, draft }));
-  const ctx = { ...kept?.ctx, ...book.talks.at(-1).request?.ctx, dir };
+  const kept = draft.read();
+  const ctx = { ...kept?.ctx, dir };
   const order = ctx.job ?? ctx.client ?? path.basename(dir);
   if (kept && unsettled(book.talks.at(-1)) && !off) {
     await ask(dir, { tag, o, cfg, book, draft, kept, ctx, order });
@@ -65,24 +65,6 @@ async function one(dir, tag, o, cfg) {
   return { talk: t.id, state: t.state };
 }
 
-/** A direct reply whose draft is gone is written once more, from the
- * request kept on its talk, and then checked like any other. */
-async function remade(dir, { o, cfg, book, draft }) {
-  const last = book.talks.at(-1);
-  const q = last.request;
-  if (!q || last.remade || !unsettled(last)) return null;
-  const say = talkSay(o, { ...q.ctx, dir }, { usd: 0 });
-  const text = await say(q.ctx.role, cfg.models.draft, q.system ?? '',
-    q.task);
-  last.remade = true;
-  await book.save();
-  const value = { message: q.message, points: [{ what: last.question }],
-    answer: { text, costUsd: 0, model: cfg.models.draft }, reviewed: true,
-    ctx: q.ctx };
-  draft.write(value);
-  return value;
-}
-
 async function ask(dir, { tag, o, cfg, book, draft, kept, ctx, order }) {
   const say = talkSay(o, ctx, { usd: 0 });
   let text = kept.answer?.text ?? kept.said;
@@ -91,10 +73,20 @@ async function ask(dir, { tag, o, cfg, book, draft, kept, ctx, order }) {
       `--- the ruling ---\n${what}\n\n--- the reply now ---\n${text}`);
     return { words: text, text };
   };
+  const own = { ...book, dir, tag, order, draft };
+  const last = book.talks.at(-1);
   try {
-    const done = await replyTalk({ ctx, cfg, book: { ...book, dir, tag,
-      order, draft }, points: kept.points, reply: text, words: text, say,
-    adjust });
+    if (last.covers) {
+      await answeredTalk({ ctx, cfg, book: own, ids: last.covers.ids,
+        texts: last.covers.texts, reply: text, say,
+        adjust: async (what) => (await adjust(what)).words });
+      draft.write({ ...kept, ...(kept.answer ? { answer: { ...kept.answer,
+        text } } : { said: text, messages: [...kept.messages.slice(0, -1),
+        text] }) });
+      return;
+    }
+    const done = await replyTalk({ ctx, cfg, book: own,
+      points: kept.points, reply: text, words: text, say, adjust });
     const reply = kept.answer ? { answer: { ...kept.answer,
       text: done.text } } : { said: done.text,
       messages: [...kept.messages.slice(0, -1), done.text] };
@@ -119,7 +111,7 @@ export async function settleChatTalks(dir, o = {}) {
  * sent and its row goes. Safe to say again. */
 export async function markSent(dir, ids) {
   for (const tag of tags(dir)) {
-    const draft = keptDraft(dir, tag);
+    const draft = backed(keptDraft(dir, tag), bookOf(dir, tag).talks);
     const kept = draft.read();
     if (!kept || !ids.includes(kept.message)) continue;
     const book = { ...bookOf(dir, tag), dir, tag, draft,

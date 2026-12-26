@@ -53,7 +53,7 @@ async function claim(d: DeskDeps, client: string, service: string) {
 /** What the agent still owes for these messages, then does it. */
 async function perform(d: DeskDeps, client: string, service: string,
   mine: Msg[], step: (s: Step) => void,
-  wanted: Wanted): Promise<DeskSaid> {
+  wanted: Wanted, turn: Turn): Promise<DeskSaid> {
   const first = mine[0]!;
   const turns = await d.engine.turns(client, service);
   if (first.kind === "start") {
@@ -63,6 +63,8 @@ async function perform(d: DeskDeps, client: string, service: string,
   }
   const after = turns.slice(first.base);
   const heard = after.findIndex((x) => x.from === "client");
+  // what the client already has is never said to them again
+  turn.said = after.filter((x) => x.from === "agent").map((x) => x.text);
   if (heard >= 0 && (first.unanswered || !answered(after.slice(heard)))) {
     // what the record does not yet hold is said; else the turn is redone
     const words = mine.filter((m) => !m.unanswered && !after.some((x) =>
@@ -160,7 +162,8 @@ async function requeue(d: DeskDeps, client: string, service: string,
 }
 
 /** What a try says of itself: the messages it made its reply for. */
-type Turn = { messages?: string[]; answered?: string[] };
+type Turn = { messages?: string[]; answered?: string[];
+  said?: string[] };
 
 /** One try of the turn, which the desk may stop while it runs. */
 function attempt(d: DeskDeps, client: string, service: string,
@@ -193,7 +196,7 @@ function attempt(d: DeskDeps, client: string, service: string,
   turn.messages = messages;
   const done = inTurn(Object.assign(turn, { signal: ctl.signal, beat,
     texts: mine.map((m) => m.text), message: messages.at(-1)! }), () =>
-    perform(d, client, service, mine, step, () => live)).catch(
+    perform(d, client, service, mine, step, () => live, turn)).catch(
     (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
       message: e instanceof Error ? e.message : String(e) }));
   return Promise.race([done, stopped]);

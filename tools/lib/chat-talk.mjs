@@ -9,7 +9,7 @@ import { askUntil, onNewWork, SILENT, silent, silentHeld }
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
 import { alone } from './chat-book.mjs';
 import { due } from './talk-due.mjs';
-import { tagOf } from './chat-kept.mjs';
+import { copied, tagOf } from './chat-kept.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck } from './talk-seat.mjs';
 
@@ -17,11 +17,11 @@ export const CHAT_ROUNDS = 2;
 
 /** The checker's yes or no on the reply as it now is. Silent in every
  * asking: the talk is held for the clock, which asks it once a wake. */
-async function checkerRead(t, ask, save) {
+export async function checkerRead(t, ask, save, parse = (reply) => {
+  try { return verdict(reply); } catch { return undefined; }
+}) {
   if (silentHeld(t)) return LATER;
-  const v = await askUntil(t, t.asker, ask, (reply) => {
-    try { return verdict(reply); } catch { return undefined; }
-  }, save);
+  const v = await askUntil(t, t.asker, ask, parse, save);
   if (v) return v;
   t.turns.push({ by: t.asker, kind: 'event', text: SILENT,
     at: new Date().toISOString(), refusal: true, silent: true });
@@ -90,11 +90,7 @@ export async function replyTalk(o) {
   try {
     done = await settle(talks, spec);
   } finally {
-    // a direct caller's request: what a lost draft is written again from
-    if (o.request && talks.length) {
-      talks.at(-1).request = o.request;
-      await save?.();
-    }
+    if (o.book.draft) await copied(o.book);
     await rows(o, talks);
   }
   // a reply the talk still holds is not sent
@@ -106,7 +102,7 @@ export async function replyTalk(o) {
 
 /** One row for a held reply talk, gone once it confirms: filed through
  * the one door (talk-unfinished), and by the run that found it held. */
-async function rows(o, talks) {
+export async function rows(o, talks) {
   const { book, ctx } = o;
   if (!book.dir || !talks.length) return;
   // a talk about a reply ends only when the reply is delivered: the row
@@ -166,11 +162,14 @@ export function stillHeld(book) {
   }
 }
 
+/** The latest talk on the reply's own points, not the answered check. */
+export const replyTalkOf = (book) => book.talks.findLast((t) => !t.covers);
+
 /** A talk still unconfirmed on this reply, from an earlier run, holds it
  * where this run's review asked nothing: the checker reads the new words
  * and passes them in its own words, or they are not sent. */
 export async function owedTalk(o) {
-  const last = o.book.talks.at(-1);
+  const last = replyTalkOf(o.book);
   if (!last || !unsettled(last)) return undefined;
   if (reviewHeld(o.cfg)) {
     throw new LoopRefusal(`an earlier talk on this reply is not confirmed `

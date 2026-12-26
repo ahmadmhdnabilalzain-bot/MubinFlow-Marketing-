@@ -20,6 +20,20 @@ export function keptDraft(dir, tag) {
   };
 }
 
+/** `draft`, with the copy its talk holds: a lost draft file loses nothing
+ * that was bought. The copy counts only until the reply is sent. */
+export const backed = (draft, talks) => ({ ...draft, read: () => draft.read()
+  ?? talks.findLast((t) => t.kept && !t.sent)?.kept ?? null });
+
+/** Puts the copy of the draft on the talk just moved, and files it. */
+export async function copied(book) {
+  const value = book.draft.read();
+  const last = book.talks.at(-1);
+  if (!value || !last) return;
+  last.kept = value;
+  await book.save?.();
+}
+
 /** A delivered reply by the print of the whole request (`parts`: all the
  * draft saw, and the message's name where the caller gives one): the same
  * request again drafts nothing; anything else is a new request. */

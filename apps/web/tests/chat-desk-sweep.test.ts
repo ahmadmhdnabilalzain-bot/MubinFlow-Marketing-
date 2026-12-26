@@ -38,7 +38,8 @@ function world(words: (typeof LANGS)["en"]) {
       ? (w.speaks ? '{"settled":true,"words":"يمكن إرساله."}' : "")
       : a.system?.startsWith("For each client message")
         ? JSON.stringify({ answered: Object.fromEntries([...a.task
-          .matchAll(/^([\w/-]+): /gm)].map((m) => [m[1], true])) })
+          .matchAll(/^([\w/-]+): /gm)].map((m) => [m[1], true])),
+          words: "All are answered." })
         : JSON.stringify({ adjustments: a.task.includes(words.r1)
           ? [{ what: "shorter", where: "all", rule: "support/bar" }] : [],
         checked: [...a.task.matchAll(/^## segment (\S+)$/gm)]

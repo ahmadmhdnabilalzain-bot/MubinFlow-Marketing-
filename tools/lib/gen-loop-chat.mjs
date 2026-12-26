@@ -15,15 +15,18 @@ import { alone, needsFolder, needsMessage, replyBook }
   from "./chat-book.mjs";
 import { deliveredReply, keptFor, passed, replay, sayAgain, tagOf }
   from "./chat-kept.mjs";
-import { coverOlder, delivered, owedTalk, replyTalk, stillHeld }
+import { coverOlder, delivered, owedTalk, replyTalk, replyTalkOf,
+  stillHeld }
   from "./chat-talk.mjs";
-import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
+import { LoopRefusal, loopConfig, reviewHeld } from
+  "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { sha } from "./gen-loop-record.mjs";
 import { clientTextFaults } from "./owner-terms-gate.mjs";
 import { unsettled } from "./talk-state.mjs";
-import { askAll, everyAnswered, passedOlder } from "./chat-turn.mjs";
-import { turnAnswered, turnMessage, turnMessages, turnTexts }
+import { answeredTalk } from "./chat-answered.mjs";
+import { askAll, passedOlder } from "./chat-turn.mjs";
+import { turnAnswered, turnMessage, turnMessages, turnStored, turnTexts }
   from "./turn-stop.mjs";
 import { carried, NOTE, OUT, outcomesOf, review, talkSay, told }
   from "./chat-seat.mjs";
@@ -86,14 +89,19 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const finish = async () => {
     if (turnMessage() === undefined) await delivered(book, ctx);
   };
+  // words the client already has are not said again, only marked
+  const stored = (messages) => messages.length > 0
+    && messages.every((m) => turnStored().includes(m));
   const older = passedOlder(ids, name, bookOf);
   if (older) {
     turnAnswered([older.id]);
-    return sayAgain(r, older.kept, rec, o);
+    return sayAgain(r, stored(older.kept.messages)
+      ? { ...older.kept, messages: [] } : older.kept, rec, o);
   }
   turnAnswered(ids.length ? ids : undefined);
   if (sent) {
-    const again = await sayAgain(r, sent, rec, o);
+    const again = await sayAgain(r, stored(sent.messages)
+      ? { ...sent, messages: [] } : sent, rec, o);
     await finish();
     return again;
   }
@@ -125,16 +133,13 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
       outs[i]?.status ?? "applied", reason: outs[i]?.reason ?? "" }));
   };
   if (adj.length > 0 && !kept) rec.adjustments = await mend(adj);
-  if (!kept && !reviewHeld(cfg)) {
-    rec.adjustments.push(...await everyAnswered({ ids, texts: turnTexts(),
-      say: (system, task) => talkSay(o, ctx, cost)("quality-reviewer",
-        cfg.models.review, system, task), mend, reply: () => t.said }));
-  }
+
   const keep = (talk) => book.draft.write({ message, calls, end: t.end,
     messages: t.messages, said: t.said, points: adj, reviewed,
     adjustments: rec.adjustments, ctx, ...(talk ? { talk } : {}) });
-  const owed = reviewed || (book.talks.length
-    && unsettled(book.talks.at(-1)));
+  const last = replyTalkOf(book);
+  const owed = reviewed || Boolean(last && unsettled(last));
+  const several = ids.length > 1 && Boolean(turnTexts());
   const talk = () => ({ ctx, cfg, book, reply: t.said,
     words: told(rec.adjustments) || t.said,
     say: talkSay(o, ctx, cost), adjust: async (what) => {
@@ -145,10 +150,25 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
       return { words: told(rows), text: t.said,
         refused: rows[0].outcome === "refused" };
     } });
+  // the reply is kept before any checker is asked
+  if (owed || several) keep(kept?.talk);
   if (!passed(book, kept)) {
-    if (owed) keep();
-    if (reviewed) await replyTalk({ ...talk(), points: adj });
-    else await owedTalk(talk());
+    const done = reviewed ? await replyTalk({ ...talk(), points: adj })
+      : await owedTalk(talk());
+    if (done) keep(done.talk);
+  }
+  const open = book.talks.some((x) => x.covers && unsettled(x));
+  if (several && !reviewHeld(cfg)) {
+    await answeredTalk({ ...talk(), ids, texts: turnTexts(),
+      adjust: async (what) => {
+        rec.adjustments.push(...await mend([{ what, where: "reply",
+          rule: "every message is answered" }]));
+        keep(book.draft.read()?.talk);
+        return t.said;
+      } });
+  } else if (open) {
+    throw new LoopRefusal("the reply's check of each message is open: "
+      + "nothing is sent");
   }
   // older messages answered by this one reply: their talks read it too
   await coverOlder(talk, turnMessages(), name, bookOf);
@@ -246,10 +266,7 @@ export function chatAsk(ask, o = {}) {
       reviewed, ctx });
     const owed = reviewed || (book.talks.length
       && unsettled(book.talks.at(-1)));
-    const request = { system: a.system, task: base, ctx,
-      message: name ?? tagOf(base) };
-    const talk = () => ({ ctx, cfg, book, request, reply: r.text,
-      words: r.text,
+    const talk = () => ({ ctx, cfg, book, reply: r.text, words: r.text,
       say: talkSay(o, ctx, cost), adjust: async (what) => {
         await mend([{ what, where: "answer", rule: "the review talk" }]);
         keep();

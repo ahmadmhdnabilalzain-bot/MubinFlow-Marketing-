@@ -264,6 +264,7 @@
    "rounds": 2,
    "roundsWhy": "a client waits in a live chat: the manager rules after two",
    "sites": [
+    "tools/lib/chat-answered.mjs",
     "tools/lib/chat-seat.mjs",
     "tools/lib/chat-settle.mjs",
     "tools/lib/chat-turn.mjs",

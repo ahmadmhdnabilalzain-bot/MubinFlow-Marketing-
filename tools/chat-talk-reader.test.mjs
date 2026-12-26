@@ -41,8 +41,11 @@ function world() {
     }
     if (a.system?.startsWith('For each client message')) {
       const ids = [...a.task.matchAll(/^([\w/]+): /gm)].map((m) => m[1]);
-      return { costUsd: 0, text: JSON.stringify({ answered: Object
-        .fromEntries(ids.map((id) => [id, !w.leaves?.(id)])) }) };
+      const answered = Object.fromEntries(ids.map((id) =>
+        [id, !w.leaves?.(id)]));
+      return { costUsd: 0, text: JSON.stringify({ answered, words:
+        Object.values(answered).every(Boolean) ? 'All are answered.'
+          : 'The first question has no answer.' }) };
     }
     return { costUsd: 0, text: points({ ...w, task: a.task }) };
   };
@@ -210,7 +213,7 @@ clocked('nothing passed: every waiting message is asked and answered',
     const both = { messages: ['m1', 'm2'], texts: ['hours?', 'price?'] };
     assert.equal(await w.send('m2', 'price?', both), 'finished');
     assert.match(w.asks.at(-2), /m1: hours\?\nm2: price\?/);
-    assert.match(w.asks.at(-1), /answer the client message m1/);
+    assert.match(w.asks.at(-1), /The first question has no answer/);
   });
 
 clocked('a reply that leaves a message out is not sent', async (t) => {
@@ -220,7 +223,7 @@ clocked('a reply that leaves a message out is not sent', async (t) => {
   at(t, START);
   const both = { messages: ['m1', 'm2'], texts: ['hours?', 'price?'] };
   assert.equal(await w.send('m2', 'price?', both), 'held');
-  assert.match(w.why, /leaves a client message unanswered/);
+  assert.match(w.why, /nothing is sent/);
   assert.deepEqual(w.sent, []);
 });
 
@@ -262,7 +265,7 @@ clocked('a switch held by a person: the row says so', async (t) => {
   assert.match(w.rows()[0].why, /passed, not sent/);
 });
 
-test('a direct reply whose draft is gone is written again once, checked',
+test('a lost draft comes back from its talk: checked, nothing bought',
   async () => {
     const w = world();
     w.pass = false;
@@ -279,9 +282,10 @@ test('a direct reply whose draft is gone is written again once, checked',
       path.join(w.dir, 'talks'))[0]);
     fs.writeFileSync(at1, JSON.stringify([talks]));
     w.pass = true;
+    const before = w.calls;
     const [got] = await settleChatTalks(w.dir, w.chat);
     assert.equal(got.state, 'confirmed');
-    assert.equal(w.talks()[0].remade, true);
+    assert.equal(w.calls, before + 1, 'the confirmation only');
     await run();
     const calls = w.calls;
     await run();

@@ -4,7 +4,7 @@
 import path from 'node:path';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { locked } from './gen-loop-lock.mjs';
-import { keptDraft, tagOf } from './chat-kept.mjs';
+import { backed, keptDraft, tagOf } from './chat-kept.mjs';
 import { talksAt } from './talks.mjs';
 import { chatFolder } from './chat-folder.mjs';
 
@@ -20,7 +20,8 @@ export function replyBook(ctx, seat, message) {
     : { talks: none, save: undefined };
   // what a held row is filed under: never none
   const order = ctx.job ?? ctx.client ?? (dir && path.basename(dir));
-  return { ...held, tag, dir, order, draft: keptDraft(dir, tag) };
+  return { ...held, tag, dir, order,
+    draft: backed(keptDraft(dir, tag), held.talks) };
 }
 
 /** A review that may open a talk needs a folder to keep it in: without
