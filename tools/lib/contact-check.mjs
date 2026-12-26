@@ -86,7 +86,7 @@ function bodyOf(said, pages, order, stamp, dead) {
       evidence: f.evidence, recommendation: f.recommendation,
       owner: f.owner }));
   return c.MarketingCroAuditBody.parse({
-    scope: { business: String(order.client ?? 'the client').slice(0, 300),
+    scope: { business: String(order.client ?? 'the client'),
       build: String(stamp), pages: pages.map((p) => p.page) },
     verdict: { result: findings.length ? 'fail' : 'pass',
       summary: said.summary },

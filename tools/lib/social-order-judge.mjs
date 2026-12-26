@@ -1,7 +1,7 @@
 // The words of a post or carousel judged before anything is paid for:
 // the stranger, the buyer and our own checks, in bounded tries (4zd).
-import { changed } from './really-changed.mjs';
 import { fileSha } from './build-folder.mjs';
+import { changed } from './really-changed.mjs';
 import { ideaFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
