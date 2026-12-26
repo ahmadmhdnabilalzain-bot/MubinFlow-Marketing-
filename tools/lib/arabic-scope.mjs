@@ -314,7 +314,8 @@ export const RULES = [
     'tools/lib/site-build/blocks/story.mjs',
     'tools/lib/site-build/pages/about.mjs',
     'tools/lib/site-build/stage-scenes.mjs', 'tools/lib/social-claims.mjs',
-    'tools/lib/social-piece-faults.mjs', 'tools/lib/web-guide.mjs'],
+    'tools/lib/social-piece-faults.mjs', 'tools/lib/web-guide.mjs',
+    'tools/lib/social-safe.mjs'],
   'sentence ends, figures, money and claim words the checks look for; '
     + 'never shown'),
   S('tools/lib/site-standins-rich.mjs',
