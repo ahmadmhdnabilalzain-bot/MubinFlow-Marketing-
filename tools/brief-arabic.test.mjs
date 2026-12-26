@@ -2,7 +2,6 @@
 // step (the Arabic editor's seat), queued for the held Arabic gate and
 // shown as awaiting the check; the Arabic card never shows English as
 // final. Copy of the real order in a temp folder; a stub translator.
-import { atHome } from './lib/talk-home.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -202,8 +201,6 @@ test('after a no: the maker gets the refused text; writer checks', async () => {
       last = `${bad} ${'ا'.repeat(notes.length)}`;
       return { ar: [note.includes('Say the offer only.') ? fresh : last] };
     };
-    // the home its real caller gives (brief-arabic.mjs)
-    atHome(kept.talks, { on: { jobNumber: 'J1' } });
     return { kept, ar, done: confirmBrief({ id: 'x', lines: ['Offer'], ar,
       kept, ask, translate, save: () => {}, seat: BRIEF_ARABIC_SEAT }) };
   };

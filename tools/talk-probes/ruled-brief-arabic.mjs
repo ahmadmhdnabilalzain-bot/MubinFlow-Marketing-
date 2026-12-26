@@ -1,5 +1,9 @@
 // A ruled talk on the Arabic of a brief (lib/brief-arabic-talk.mjs).
 import 'tsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { atHome } from '../lib/talk-home.mjs';
 import { confirmBrief } from '../lib/brief-arabic-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
@@ -34,7 +38,10 @@ export default async function probe() {
   const translate = counted(async (some, note) => ({
     ar: [`${AR}${'ا'.repeat(takes += 1)}.${
       makes(note)}`] }));
-  const kept = { talks: onDisk([]), open: [] };
+  // filed in a job, as the order's road does: a held talk tells there
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-job-'));
+  const kept = { talks: onDisk(atHome([], { dir, job: 'INT-brief' })),
+    open: [] };
   await step(() => confirmBrief({ id: 'x', lines: ['Offer'], ar: [AR], kept,
     ask,
     translate, save: () => {}, seat: 'arabic-editor' }),

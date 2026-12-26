@@ -1,6 +1,1 @@
-[
-  { "id": "direction",
-    "file": "packages/worker-service/src/social-direction.ts",
-    "line": "if (!c.rec.direction) await propose(c);",
-    "reason": "The social order's clock proposes again while ruled." }
-]
+[]
