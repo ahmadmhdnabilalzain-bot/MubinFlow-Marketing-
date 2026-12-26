@@ -109,15 +109,8 @@ async function releaseGate() {
   return m.hostRelease();
 }
 
-/** The chat acts that change what the order says. */
-const CHANGES = ["reply", "upload", "confirm", "reopen"];
-
 export async function runChat(a: ChatAct,
   step?: ChatPeople["step"], wanted?: () => boolean) {
-  if (CHANGES.includes(a.kind)) {
-    const open = await closeOpenPage(a.client, a.service ?? "website");
-    if (open) return open;
-  }
   const p = await people();
   // the app lacks no check the practice harness has (5ca)
   if (p.agent && !p.watch && !chatStandIn()) {
@@ -149,7 +142,9 @@ export async function runChat(a: ChatAct,
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
-      records: await records(), ...(step ? { step } : {}) }, a);
+      records: await records(), ...(step ? { step } : {}),
+      beforeChange: async () => (await closeOpenPage(a.client,
+        a.service ?? "website"))?.message }, a);
     });
 }
 

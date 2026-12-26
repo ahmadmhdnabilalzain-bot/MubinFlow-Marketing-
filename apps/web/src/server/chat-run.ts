@@ -58,6 +58,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   social?: NonNullable<MarketingIntakeChatDeps["social"]>;
   /** Keeps a paying client out while no practice round stands. */
   release?: MarketingIntakeChatDeps["release"];
+  /** Closes the order's open payment page before a change. */
+  beforeChange?: MarketingIntakeChatDeps["beforeChange"];
   /** What the client typed into the order's forms (5ca). */
   form?: MarketingIntakeChatDeps["form"];
   /** Reads each reply before it goes; the app may not run without. */

@@ -114,16 +114,8 @@ async function open(k: HostKit) {
       ...(pkg === undefined ? {} : { package: pkg }) });
     return key === null ? null : marketingPriceOf(prices, key);
   };
-  /** Keeps the package the client picked on the content order, so the
-   * checkout and every renewal charge its price. */
-  const stampPackage = async (client: string, id: string, pkg: 1 | 2) => {
-    const o = await book.order(client, id);
-    if (o && o.service === SOCIAL_CONTENT_SERVICE) {
-      await book.saveOrder({ ...o, package: pkg });
-    }
-  };
   return { flow, book, proof, texts, now, showAed, fromFils,
-    socialPrice, stampPackage,
+    socialPrice, stampPackage: flow.stampPackage,
     shows: (o: Parameters<typeof marketingPriceShown>[1]) =>
       marketingPriceShown(prices, o),
     /** Which provider takes the payment: said on the page. */

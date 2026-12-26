@@ -7,7 +7,16 @@ import { describe, expect, it, vi } from "vitest";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
 
 const state = vi.hoisted(() => ({ prod: undefined as unknown,
-  paid: true }));
+  paid: true, touched: [] as string[] }));
+vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({
+  stampPackage: async () => {
+    state.touched.push("package");
+    return { ok: true };
+  },
+  flow: { closePage: async () => {
+    state.touched.push("page");
+    return { ok: true };
+  } } }) }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({
   prod: state.prod,
   ports: { identity: { require: async () => ({ ok: true }) } } }) }));
@@ -72,6 +81,16 @@ describe("the study of a filed form", () => {
       expect(queued.map((x) => x.key)).toEqual(["study:o1"]);
       await h.close();
     }, 60_000);
+  it("leaves page and package alone for a refused form", async () => {
+    const h = await host(await freshDb());
+    state.prod = { ...h, queue: { enqueue: async () => {} } };
+    state.paid = false;
+    state.touched.length = 0;
+    await fileSocialForm(seat, "o1", { ...input, goal: "x", package: 2 });
+    state.paid = true;
+    expect(state.touched).toEqual([]);
+    await h.close();
+  }, 60_000);
   it("is not queued by a refused form", async () => {
     const h = await host(await freshDb());
     const queued: unknown[] = [];

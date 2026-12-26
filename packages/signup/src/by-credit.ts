@@ -44,7 +44,11 @@ Promise<{ code: string; message: string; short?: number;
     return { code: "form-not-filled", message: wait };
   }
   if (wait) return wait;
-  if (!services?.length || !d.listMissing) {
+  if (!services?.length) {
+    return { code: "no-service", message: "Your order waits: it names no "
+      + "service yet. Our team will write." };
+  }
+  if (!d.listMissing) {
     return { code: "list-not-complete", message: "Your order waits: we "
       + "cannot yet tell what it needs from you. Our team will write." };
   }
