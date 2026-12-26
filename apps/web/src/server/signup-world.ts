@@ -7,7 +7,7 @@
 import { loadServer } from "./load";
 import path from "node:path";
 import {
-  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  buildPdf, closePayPage, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
   priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
   showAed, storeBook, storeListMissing, storeTiers,
@@ -127,6 +127,8 @@ async function open(k: HostKit) {
       marketingPriceShown(prices, o),
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
+    closePage: (client: string, id: string) =>
+      closePayPage({ book, pay: chosen.port }, client, id),
     callPending: scripted.call,
     /** May this client's spending work start today: its period of the
      * day (its plan, budget or order) must be paid. */

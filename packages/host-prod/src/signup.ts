@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import {
   applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
   fromFils, handleCallback,
-  invoiceRows, loadPriceTable, loadTexts, maySpendOn, scriptedPay,
+  closePayPage, invoiceRows, loadPriceTable, loadTexts, maySpendOn, scriptedPay,
   scriptedProof, showAed, storeBook, storeListMissing,
   storeTiers, studyProgress, supplierOf, uaeDay,
   type PayEvent, type Supplier,
@@ -68,6 +68,8 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
+    closePage: (client: string, id: string) =>
+      closePayPage({ book, pay: chosen.port }, client, id),
     callPending: scripted.call, callback,
     /** For the runner's pass: the provider's paid pages, one of them
      * taken as its call-back would be, and a hand-over not yet done. */

@@ -43,15 +43,29 @@ async function changed(h: ProdHost, client: string, order: string,
     fields: adsFieldsOf(form), at: h.time.iso() });
 }
 
+/** The open payment page's closer, of the sign-up service. */
+export type ClosePage = (client: string, order: string) =>
+  Promise<{ ok: true } | { ok: false; code: string; message: string }>;
+
+/** A changed form closes the unpaid order's page first; a page that
+ * cannot be closed keeps the old form, and says so. */
 export async function adsFormSaved(h: ProdHost, client: string,
-  order: string, fields: unknown) {
+  order: string, fields: unknown, close: ClosePage) {
   const forms = adsFormStore(h.db, h.time.iso);
   const was = await forms.read(order);
   const saved = await forms.save(client, order, fields);
-  if (saved.ok && !(was && isDeepStrictEqual(adsFieldsOf(was),
-    adsFieldsOf(saved.record)))) {
-    await changed(h, client, order, saved.record);
+  if (!saved.ok || (was && isDeepStrictEqual(adsFieldsOf(was),
+    adsFieldsOf(saved.record)))) return saved;
+  const r = await orderOf(h, client, order);
+  // with no earlier form nothing could be paid: there is no page
+  if (was && r && r.record.state !== "paid") {
+    const shut = await close(client, order);
+    if (!shut.ok) {
+      await forms.save(client, order, adsFieldsOf(was));
+      return { ok: false as const, code: shut.code, why: shut.message };
+    }
   }
+  await changed(h, client, order, saved.record);
   return saved;
 }
 

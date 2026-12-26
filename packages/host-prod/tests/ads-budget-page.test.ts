@@ -2,6 +2,7 @@
 // payment a change voids the yes; after it a lower figure binds at once
 // and a higher one waits for a new yes.
 import { describe, expect, it } from "vitest";
+import { adsFormStore } from "../src/ads-form";
 import { adsFormSaved } from "../src/ads-form-page";
 import { chatYes, formOf, order, ownChat } from "./ads-budget-kit";
 import { CLIENT } from "./kit";
@@ -12,7 +13,8 @@ type W = Awaited<ReturnType<typeof order>>;
 const ads = () => order("paid-social",
   (h, id) => chatYes(h, id, formOf(6000)));
 const page = async (w: W, aed: number) => expect(await adsFormSaved(w.h,
-  CLIENT, w.order, formOf(aed))).toMatchObject({ ok: true });
+  CLIENT, w.order, formOf(aed), w.s.closePage))
+  .toMatchObject({ ok: true });
 const askPay = (w: W) => w.s.flow.pay(CLIENT, w.order,
   { success: "/ok", cancel: "/no" });
 
@@ -22,13 +24,33 @@ describe("a form saved before payment", () => {
     const chat = await ownChat(w.h, w.order, 6000);
     await page(w, 6000);
     expect((await w.onFile()).briefYes).toBeDefined();
-    await page(w, 1000);
+    const open = (await w.onFile()).session!;
+    await page(w, 9000);
     expect((await w.onFile()).briefYes).toBeUndefined();
+    expect((await w.onFile()).session).toBeUndefined();
+    expect((await w.onFile()).closedPages).toContain(open);
+    expect(w.s.pending.get(open)).toBeUndefined();
     expect(await askPay(w)).toMatchObject({ ok: false });
+    await page(w, 1000);
     const yes = await chat.approve(REF);
     expect(yes.ok ? "" : yes.message).toBe("");
     expect((await w.onFile()).adYes?.aed).toBe(1000);
     expect(await askPay(w)).toMatchObject({ ok: true });
+    await w.h.close();
+  }, 90_000);
+});
+
+describe("a payment page that will not close", () => {
+  it("keeps the old form and yes, and says why", async () => {
+    const w = await ads();
+    await ownChat(w.h, w.order, 6000);
+    const stuck = await adsFormSaved(w.h, CLIENT, w.order, formOf(9000),
+      async () => ({ ok: false, code: "payment-page-open",
+        message: "not closed" }));
+    expect(stuck).toMatchObject({ ok: false, why: "not closed" });
+    expect((await adsFormStore(w.h.db, w.h.time.iso).read(w.order))!
+      .adBudget.monthlyAed).toBe(6000);
+    expect((await w.onFile()).briefYes).toBeDefined();
     await w.h.close();
   }, 90_000);
 });

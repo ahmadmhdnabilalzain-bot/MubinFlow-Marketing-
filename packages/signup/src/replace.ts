@@ -19,6 +19,22 @@ export const unclaim = (book: Book, o: Order, id: string) =>
   book.amend(o.client, o.id, (now) => now.replacedBy === id
     ? { replacedBy: undefined } : {});
 
+/** Closes an order's open payment page with the provider, so what it
+ * asked for can no longer be paid on it. */
+export async function closePayPage(d: { book: Book; pay: PayPort },
+  client: string, id: string):
+  Promise<R<object, "payment-page-open">> {
+  const session = (await d.book.order(client, id))?.session;
+  if (session === undefined) return { ok: true };
+  if (!(await d.pay.expire?.(session))?.ok) {
+    return refuse("payment-page-open", "Your payment page could not be "
+      + "closed. Finish paying there, or try again.");
+  }
+  await d.book.amend(client, id, (now) => ({ session: undefined,
+    closedPages: [...(now.closedPages ?? []), session] }));
+  return { ok: true };
+}
+
 export async function replaceOrder(d: { book: Book; pay: PayPort },
   old: Order, id: string): Promise<R<object, ReplaceCode>> {
   let held: Order | undefined;
@@ -31,14 +47,7 @@ export async function replaceOrder(d: { book: Book; pay: PayPort },
   if (!held) {
     return refuse("order-replaced", "That order has already changed.");
   }
-  const session = (held as Order).session;
-  if (session === undefined) return { ok: true };
-  if (!(await d.pay.expire?.(session))?.ok) {
-    await unclaim(d.book, old, id);
-    return refuse("payment-page-open", "Your payment page could not be "
-      + "closed. Finish paying there, or try again.");
-  }
-  await d.book.amend(old.client, old.id, (now) => ({ session: undefined,
-    closedPages: [...(now.closedPages ?? []), session] }));
-  return { ok: true };
+  const closed = await closePayPage(d, old.client, old.id);
+  if (!closed.ok) await unclaim(d.book, old, id);
+  return closed;
 }
