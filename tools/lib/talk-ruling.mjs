@@ -171,6 +171,17 @@ export class Refused extends Error {}
 /** A counted try whose reason is also said aloud to the caller. */
 const loud = (why) => ({ ...sameWork(why), loud: true });
 
+/** What a make that threw `e` answers, by the gate lines `sent`. The
+ * maker's own "I cannot", or an answer that arrived and cannot be used, is
+ * a try; so is a paid make sent. Nothing arriving is asked on the clock. */
+export function broken(e, sent) {
+  if (e instanceof Refused || String(e.answer ?? '').trim()) {
+    return loud(e.message);
+  }
+  if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
+  return { ...later(e.message), failed: true };
+}
+
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own
  * words, or LATER where it has not acted. Nothing new (a refusal, or a
@@ -183,11 +194,7 @@ export const onNewWork = (work, make, { free = false } = {}) => Object.assign(
   try {
     words = await watch(sent, () => make(order, t));
   } catch (e) {
-    // the maker's own "I cannot" is an answer; a paid make sent is a try,
-    // broken or not; anything else is asked again on the clock
-    if (e instanceof Refused) return loud(e.message);
-    if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
-    return { ...later(e.message), failed: true };
+    return broken(e, sent);
   }
   if (words === LATER) return later();
   if (laid(await work()) === was) return sameWork('');

@@ -12,6 +12,8 @@ import { held, silentHeld } from './talk-ruling.mjs';
 import { heldRowOf, ruling, seatsOf, TALK_FORM }
   from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
+import { broken } from './talk-ruling.mjs';
+import { watch } from './usage-watch.mjs';
 import { answerOrFile, lastPoints, makerWords, mendOrHold, quiet, readable }
   from './talk-quiet.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
@@ -69,11 +71,12 @@ function ruledRemake(ctx, make, seats, reviewer) {
     if (make.replaced() === undefined) {
       if (make.unread()) return { event: MADE_ON_RULING };
       if (!make.left()) return { nothing: true };
+      const sent = [];
       try {
-        await make.rebuy(`The ruling, which you follow: ${order}`,
-          thing(make.made()));
+        await watch(sent, () => make.rebuy(
+          `The ruling, which you follow: ${order}`, thing(make.made())));
       } catch (e) {
-        return { nothing: true, why: e.message };
+        return broken(e, sent);
       }
       if (make.replaced() === undefined) return { nothing: true };
     }
@@ -190,7 +193,8 @@ export async function madeTalk(ctx, faults, make, seats) {
 
 /** The words that refuse a thing the ruling stops. */
 export function stopped(t, makes) {
-  if (!ruledStop(t) || t.acted) return null;
+  // a make that brought nothing back is still to be tried: nothing is said
+  if (!ruledStop(t) || t.acted || (t.broke && !held(t))) return null;
   const last = t.turns.findLast((x) => ['ask', 'again'].includes(x.kind));
   return new LoopRefusal(`${HELD_FOR}: made ${makes} times and still `
     + `faulty: ${last.text}`);
