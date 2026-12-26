@@ -12,6 +12,8 @@ import { ownerOf } from "./silence";
 export type ClientMessage = {
   client: string; key: string; kind: string; at: string;
   en: string; ar: string; queued: true;
+  /** Its in-app notice is put. */
+  told?: boolean;
   /** A page the client signs in to open (a piece's preview). */
   link?: string;
 };
@@ -117,14 +119,31 @@ export async function queueClientMessage(
   if (await e.records.get(COLLECTION, key) !== undefined) return false;
   await checkClientMessage(m);
   await e.records.put(COLLECTION, key, { ...m, queued: true });
-  const owner = await ownerOf(e.host.ports, m.client);
-  if (owner !== undefined) {
-    const id = marketingKeyedId("client-message", m.client, m.key);
-    await e.host.ports.notify.put(m.client, { to: { kind: "user",
-      userId: owner, role: "client-owner" }, kind: "to-read",
-    refersTo: [id], idempotencyKey: marketingKeyedId("tell-message", id) });
-  }
+  await tell(e, key, { ...m, queued: true });
   return true;
+}
+
+type Sending = { host: { ports: ServicePorts }; records: ServiceRecords };
+
+/** Puts a message's in-app notice and marks it put; the same key makes a
+ * second put the same notice. */
+async function tell(e: Sending, key: string, m: ClientMessage) {
+  const owner = await ownerOf(e.host.ports, m.client);
+  if (owner === undefined) return;
+  const id = marketingKeyedId("client-message", m.client, m.key);
+  await e.host.ports.notify.put(m.client, { to: { kind: "user",
+    userId: owner, role: "client-owner" }, kind: "to-read",
+  refersTo: [id], idempotencyKey: marketingKeyedId("tell-message", id) });
+  await e.records.put(COLLECTION, key, { ...m, told: true });
+}
+
+/** The notices a death lost: each message queued and not yet told. */
+export async function tellMissed(e: Sending, client: string) {
+  const all = await e.records.list<ClientMessage>(COLLECTION,
+    `${client}/`);
+  for (const { key, value: m } of all) {
+    if (!m.told) await tell(e, key, m);
+  }
 }
 
 /** Every message queued so far, for the sender and for tests. */

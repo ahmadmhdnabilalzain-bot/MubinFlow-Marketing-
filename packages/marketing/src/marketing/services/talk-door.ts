@@ -127,7 +127,8 @@ export async function marketingTalkShut(ops: Reads, client: string,
   const held = open.records.map((r) => r.record)
     .filter((t) => holds(t, about, m));
   return held.length === 0 ? null : "a talk about it is not yet "
-    + `confirmed (${held.map((t) => t.id).join(", ")})`;
+    + `confirmed (${held.map((t) => t.jobNumber ?? t.order ? t.id
+      : `${t.id}, which names no order`).join("; ")})`;
 }
 
 /** A post: its documents, and their jobs or periods. */

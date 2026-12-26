@@ -4,6 +4,7 @@
 // agent, in turn, within the limits. It does nothing that belongs to a
 // person. Nothing it needs lives in memory: kill it at any moment and
 // another process takes the work up when the leases lapse.
+import { tellMissed } from "./client-messages";
 import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
@@ -175,6 +176,8 @@ export function createService(o: ServiceOptions) {
         steps: [...r.work.agent, ...r.work.waiting],
         payHeld: async (c) => await host.payHeld?.(c).catch((x) =>
           (log(`${c}: held payment: ${String(x)}`), [])) ?? [] });
+    await tellMissed({ host, records }, client).catch((x) =>
+      log(`${client}: missed notices: ${String(x)}`));
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
     const win = (await rulesOf(records, client, host.ports)).silenceHours;
