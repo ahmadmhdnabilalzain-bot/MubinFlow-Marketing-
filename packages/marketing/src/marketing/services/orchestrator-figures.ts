@@ -71,9 +71,13 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   if (!a) return undefined;
   const up = a.escalatedAt === undefined ? ""
     : " It was not answered in time and has been sent up to you.";
+  // only a declared figure ends a lowered budget's row
+  const done = a.waitsOn === "ads-over-budget" ? "This row ends only when "
+    + "the campaign is lowered or paused: then add \"reply\":{\"do\":"
+    + "\"done\",\"dailyAed\":<the daily figure now set, 0 if paused>}. " : "";
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
-    + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `
+    + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. ${done}`
     + "Call alarm_answer with kind, subject and an answer: an action "
     + "(what is being done) or a reason (why nothing is), in plain "
     + "words. The client sees the alarm in these words: "

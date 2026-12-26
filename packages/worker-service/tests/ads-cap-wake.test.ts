@@ -286,3 +286,48 @@ describe("the budget row of a running campaign", () => {
       expect(await t.open()).toEqual([]);
     });
 });
+
+describe("a lowered budget declared done", () => {
+  async function lowered() {
+    const w = cap(() => AYE);
+    await w.r.pay();
+    await w.r.tick(START);
+    const key = `${C}/${ORDER}`;
+    const state = (await w.r.records.get<{ plan: AdsPlan }>("ads-order",
+      key))!;
+    await w.r.records.put("ads-order", key, { ...state,
+      launched: { youtube: { campaignId: "youtube-c1", at: START } } });
+    w.r.st.form!.adBudget.monthlyAed = 3000;
+    const tick = (m: number) => w.r.tick(plus(START, m));
+    await tick(1);
+    const store = w.r.e.host.ports.store;
+    const open = async () => {
+      const l = await store.list(C, "alarm");
+      return (l.ok ? l.records.map((x) => x.record) : []).filter((a) =>
+        a.subject.startsWith("ads budget") && !a.closedAt && !a.answer);
+    };
+    const done = async (m: number, dailyAed: number) => {
+      const [a] = await open();
+      expect(await marketingAnswerAlarm(store, C, a!.kind, a!.subject,
+        plus(START, m), "account-manager", { kind: "action",
+          words: "I set it on the platform.",
+          reply: { do: "done", dailyAed } })).toEqual({ ok: true });
+    };
+    return { tick, open, done, sent: () => w.r.st.shows };
+  }
+  it.each([100, 0])("ends the row at AED %i a day, for good", async (aed) => {
+    const t = await lowered();
+    await t.done(2, aed);
+    for (const m of [3, 1500, 3000, 6000]) await t.tick(m);
+    expect(await t.open()).toEqual([]);
+  });
+  it("above the client's budget, ends nothing", async () => {
+    const t = await lowered();
+    await t.done(2, 150);
+    await t.tick(3);
+    await t.tick(1500);
+    const [row] = await t.open();
+    expect(row!.figures).toContain("up to AED 150 a day");
+    expect(row!.figures).toContain("AED 100: lower or pause");
+  });
+});

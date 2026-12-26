@@ -8,7 +8,9 @@ import {
   marketingHeldAlarm, marketingHeldOver,
 } from "@payroll/marketing/marketing";
 import type { AdsRun } from "./ads-core";
-import type { AdsPlan, AdsPlatformPlan } from "./ads-ports";
+import type {
+  AdsPlan, AdsPlatform, AdsPlatformPlan,
+} from "./ads-ports";
 
 const hash = (s: string) =>
   createHash("sha256").update(s).digest("hex").slice(0, 16);
@@ -16,18 +18,32 @@ const hash = (s: string) =>
 /** What the row says of one campaign, or undefined where all agree. */
 function state(r: AdsRun, was: AdsPlatformPlan,
   asked: AdsPlatformPlan | undefined) {
-  const cap = r.s.built[was.platform]?.dailyAed ?? was.dailyAed;
+  const hand = r.s.setByHand?.[was.platform];
+  const cap = hand?.aed ?? r.s.built[was.platform]?.dailyAed ?? was.dailyAed;
   const want = asked?.dailyAed ?? 0;
   if (want < cap) {
     return { lowered: true, figures: `the campaign still spends up to AED ${
       cap} a day; the client asked for AED ${want}: lower or pause it `
       + `(order ${r.order}, ${was.platform})` };
   }
+  // set by hand at or under what is still asked: nothing left to say
+  if (hand && hand.asked === want) return undefined;
   if (asked && asked.dailyAed === was.dailyAed
     && asked.totalAed === was.totalAed) return undefined;
   return { lowered: false, figures: `order ${r.order}: the client changed `
     + `the budget, the running campaign still has the old one (${
       was.platform}: AED ${was.dailyAed} a day runs, AED ${want} asked)` };
+}
+
+/** A declared "done" on the row: the figure now set is the cap. */
+async function declared(r: AdsRun, subject: string, platform: AdsPlatform,
+  asked: number) {
+  const got = await r.e.host.ports.store.get(r.client, "alarm",
+    `talk-held/${subject}`);
+  const reply = got.ok ? got.record.answer?.reply : undefined;
+  if (reply?.do === "done") {
+    (r.s.setByHand ??= {})[platform] = { aed: reply.dailyAed, asked };
+  }
 }
 
 /** Brings each running campaign's row up to the plan `now` asks for. */
@@ -36,8 +52,9 @@ export async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
   for (const was of old.platforms) {
     if (!r.s.launched[was.platform]) continue;
     const subject = `ads budget ${hash(`${r.order}/${was.platform}`)}`;
-    const s = state(r, was,
-      now.platforms.find((p) => p.platform === was.platform));
+    const next = now.platforms.find((p) => p.platform === was.platform);
+    await declared(r, subject, was.platform, next?.dailyAed ?? 0);
+    const s = state(r, was, next);
     const told = s
       ? await marketingHeldAlarm(store, r.client, subject, "your ad budget",
         s.figures, r.at, "ads", "account-manager",

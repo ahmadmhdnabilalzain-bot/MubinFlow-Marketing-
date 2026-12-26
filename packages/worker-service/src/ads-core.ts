@@ -56,6 +56,9 @@ export type AdsState = { step: AdsStep; since: string;
   plan?: AdsPlan; planNo?: number; link?: string;
   creatives: Record<string, CreativeState>; reminded: string[];
   built: Partial<Record<AdsPlatform, AdsBuilt>>;
+  /** Daily figures declared set on a platform by hand, each with what
+   * the client asked for then. */
+  setByHand?: Partial<Record<AdsPlatform, { aed: number; asked: number }>>;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
   /** Paused campaigns of an earlier plan, kept (never deleted): the
