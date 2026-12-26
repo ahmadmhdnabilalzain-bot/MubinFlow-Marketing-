@@ -1,6 +1,7 @@
 // A seat that ends its run without closing its talk is really asked
-// again, and after its last turn its task waits on the talk, loudly (4sm). On the
-// real host and queue: a finished run is never handed back as a new one.
+// again, and after its last turn its task waits on the talk, loudly (4sm).
+// On the real host and queue: a finished run is never handed back as a new
+// one.
 import { describe, expect, it } from "vitest";
 import { workRound } from "@payroll/marketing-queue";
 import { marketingFixture, marketingIntakeChat }
