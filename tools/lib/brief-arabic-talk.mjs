@@ -57,6 +57,12 @@ const textOf = (run, q) => run.ask({ channel: CHANNEL, ...q })
 const said = (run, seat, move, task) => textOf(run,
   { seat, system: talkSystem(seat, move), task });
 
+/** A side's "I have this ruling". A call that throws stops the run, so
+ * that the same command asks again: it is not a side that said nothing. */
+const haveIt = async (run, seat, task) => String((await run.ask({
+  channel: CHANNEL, seat, system: talkSystem(seat, 'have'), task }))?.text
+  ?? '');
+
 /** After a refusal every text goes back to the one who refused it, and
  * only a yes declared to that finding lets it be filed. */
 const DECLARE = ' A text was refused before, as given with why. Where you '
@@ -160,7 +166,7 @@ const spec = (run, id, fresh = !run.ar.length) => ({
     { turns: t.turns, open: run.kept.open })}\nArabic the writer refused `
     + `is never filed by a ruling.\n${RULE_ASK}`),
   act: checked(ruledWork(run), writerChecks(run)),
-  have: (who, t) => said(run, who, 'have', `--- the ruling ---\n${t.answer}`),
+  have: (who, t) => haveIt(run, who, `--- the ruling ---\n${t.answer}`),
 });
 
 /** The one held row of this matter, filed or taken away as the talk is. */
