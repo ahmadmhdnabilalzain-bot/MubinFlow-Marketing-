@@ -5,7 +5,7 @@
 // the page, and decides; a silent one is asked again on the one clock, and
 // the Account Manager is told by one row.
 import fs from 'node:fs';
-import { codeLines } from './page-seen-code.mjs';
+import { codeLines, figuresOf } from './page-seen-code.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -47,8 +47,20 @@ const filed = (file, tag, more) => {
     [tag]: { ...order.pageAsks?.[tag], ...more } } });
 };
 
+/** The lines the reviewer is shown, or null where the build is to be
+ * reviewed as changed: a figure or link differs, or not all could be shown
+ * (a yes on part of a change is no yes). */
+async function toShow(ctx, order, was) {
+  const now = await lookNow(ctx, order);
+  const before = await buildOfMark(ctx, order, (m) => m === was.mark);
+  if (!before) return null;
+  if (figuresOf(before.code.text) !== figuresOf(now.code.text)) return null;
+  const lines = codeLines(before.code.text, now.code.text);
+  return lines.complete ? { now, lines: lines.text } : null;
+}
+
 /** The reviewer's one answer on `tag`; null while it has none. */
-async function asked({ ctx, tag, was, ask }) {
+async function asked({ ctx, tag, was, ask, show }) {
   const { file, jobNumber } = ctx;
   const order = readOrder(file);
   const had = order.pageAsks?.[tag] ?? {};
@@ -57,10 +69,7 @@ async function asked({ ctx, tag, was, ask }) {
   const silent = had.silent ?? [];
   const matter = `page-review:${jobNumber}:code`;
   if (due(silent, at)) {
-    const now = await lookNow(ctx, order);
-    const before = await buildOfMark(ctx, order, (m) => m === was.mark);
-    const lines = before ? codeLines(before.code.text, now.code.text)
-      : 'the refused build is no longer on disk';
+    const { now, lines } = show;
     const files = Object.entries(now.views)
       .filter(([k, v]) => v.shot && /@(1440|390)$/.test(k)).slice(0, 6)
       .map(([k, v]) => ({ name: `now ${k}.png`,
@@ -101,7 +110,9 @@ export async function nothingShows(ctx, order, ask) {
   }
   const was = refused.findLast((r) => lookOf(r.mark) === lookOf(tag));
   if (!was) return null;
-  const got = await asked({ ctx, tag, was, ask });
+  const show = await toShow(ctx, order, was);
+  if (!show) return null;
+  const got = await asked({ ctx, tag, was, ask, show });
   if (!got) {
     return { result: { ok: false, code: 'not-connected',
       message: 'page review: held: the reviewer has not answered' } };

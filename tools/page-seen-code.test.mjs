@@ -1,0 +1,56 @@
+// The lines the refusing reviewer is shown where only code differs, and
+// the figures and links in hidden words that count as a change by
+// themselves (lib/page-seen-code.mjs).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { codeLines, codeOf, figuresOf } from './lib/page-seen-code.mjs';
+
+function of(files) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'code-'));
+  for (const [f, v] of Object.entries(files)) {
+    fs.writeFileSync(path.join(dir, f), v);
+  }
+  return codeOf(dir);
+}
+const page = (body) => of({ 'index.html': `<!doctype html>${body}` });
+const diff = (a, b) => codeLines(page(a).text, page(b).text);
+const PAD = 'word '.repeat(200);
+
+test('a change deep in a long line stands in the lines', () => {
+  const got = diff(`<p hidden>${PAD}Sunday only ${PAD}</p>`,
+    `<p hidden>${PAD}Monday only ${PAD}</p>`);
+  assert.ok(got.complete);
+  assert.match(got.text, /^- .*Sunday only/m);
+  assert.match(got.text, /^\+ .*Monday only/m);
+});
+
+test('lines swapped or repeated show', () => {
+  const [a, b] = ['<p hidden>Amal</p>', '<p hidden>Badr</p>'];
+  assert.match(diff(a + b, b + a).text, /^[-+] /m);
+  assert.match(diff(a, a + a).text, /^\+ .*Amal|^\+ <p/m);
+});
+
+test('more than the room is said to be left out', () => {
+  const many = (w) => Array.from({ length: 90 }, (_, i) =>
+    `<p hidden>${w} ${i}</p>`).join('');
+  assert.equal(diff(many('one'), many('two')).complete, false);
+  const long = 'x'.repeat(2000);
+  assert.equal(diff(`<p>${long}</p>`, `<p>${'y'.repeat(2000)}</p>`)
+    .complete, false);
+});
+
+test('a figure or address in hidden words is a change', () => {
+  const same = (a, b) => figuresOf(page(a).text) === figuresOf(page(b).text);
+  const hid = (s) => `<div hidden>${PAD}${s}</div>`;
+  for (const [a, b] of [['AED 500', 'AED 600'], ['+971 4 111', '+971 4 112'],
+    ['a@x.ae', 'b@x.ae'], ['1 May 2026', '2 May 2026']]) {
+    assert.ok(!same(hid(a), hid(b)), a);
+  }
+  assert.ok(!same(hid('AED 5') + hid('AED 9'), hid('AED 9') + hid('AED 5')));
+  assert.ok(same('<meta name="built" content="1">',
+    '<meta name="built" content="2">'));
+  assert.ok(same('<!-- 1 --><p>AED 5</p>', '<p>AED 5</p>\n'));
+});

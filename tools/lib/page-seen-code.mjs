@@ -43,17 +43,105 @@ export function codeOf(dir) {
   return { print: sha(JSON.stringify(text)), text };
 }
 
-const MOST = 60;
+// figures (prices, phones, dates) and e-mail addresses; where links go is
+// read resolved by the look itself
+const FIGURE = new RegExp('[\\w.+-]+@[\\w-]+\\.[\\w.]+|'
+  + '\\p{Nd}(?:[\\p{Nd}.,:/ -]*\\p{Nd})?', 'gu');
+/** Those of every page's words, shown or not, in their order. */
+export function figuresOf(text) {
+  return JSON.stringify(Object.keys(text).filter((f) => /\.html?$/i.test(f))
+    .sort().map((f) => {
+      const words = text[f].replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+        .replace(/<[^>]*>/g, '\n');
+      return [f, words.match(FIGURE) ?? []];
+    }));
+}
 
-/** The lines one build has and the other has not, file by file. */
+// lines shown, characters of one, and how large a file is still compared
+const MOST = 60;
+const WIDE = 300;
+const CELLS = 4e6;
+
+/** The lines only one of `a` and `b` has, in order, or null past CELLS. */
+function hunks(a, b) {
+  let head = 0;
+  while (head < a.length && a[head] === b[head]) head += 1;
+  let tail = 0;
+  while (tail < Math.min(a.length, b.length) - head
+    && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail += 1;
+  const [x, y] = [a, b].map((l) => l.slice(head, l.length - tail));
+  if (x.length * y.length > CELLS) return null;
+  const kept = Array.from({ length: x.length + 1 },
+    () => new Uint32Array(y.length + 1));
+  for (let i = x.length - 1; i >= 0; i -= 1) {
+    for (let j = y.length - 1; j >= 0; j -= 1) {
+      kept[i][j] = x[i] === y[j] ? kept[i + 1][j + 1] + 1
+        : Math.max(kept[i + 1][j], kept[i][j + 1]);
+    }
+  }
+  const out = [];
+  let [i, j, gone, came] = [0, 0, [], []];
+  const close = () => {
+    if (gone.length || came.length) out.push({ gone, came });
+    [gone, came] = [[], []];
+  };
+  while (i < x.length || j < y.length) {
+    if (i < x.length && j < y.length && x[i] === y[j]) {
+      close();
+      i += 1;
+      j += 1;
+    } else if (j >= y.length
+      || (i < x.length && kept[i + 1][j] >= kept[i][j + 1])) {
+      gone.push(x[i]);
+      i += 1;
+    } else {
+      came.push(y[j]);
+      j += 1;
+    }
+  }
+  close();
+  return out;
+}
+
+/** `line` cut to the room around where it differs from `other`; `whole`
+ * false where the difference itself does not fit. */
+function around(line, other) {
+  if (line.length <= WIDE) return { shown: line, whole: true };
+  if (other === undefined) return { shown: line.slice(0, WIDE), whole: false };
+  let p = 0;
+  while (p < line.length && line[p] === other[p]) p += 1;
+  let q = 0;
+  while (q < Math.min(line.length, other.length) - p
+    && line[line.length - 1 - q] === other[other.length - 1 - q]) q += 1;
+  const from = Math.max(0, p - 80);
+  return { shown: `…${line.slice(from, from + WIDE)}…`,
+    whole: line.length - q <= from + WIDE };
+}
+
+/** { text, complete }: the lines that differ, file by file; `complete`
+ * false where anything of them is left out. */
 export function codeLines(was, now) {
   const out = [];
+  let complete = true;
   for (const f of new Set([...Object.keys(was), ...Object.keys(now)])) {
     if (was[f] === now[f]) continue;
-    const [a, b] = [was, now].map((x) => (x[f] ?? '').split('\n'));
-    const [had, has] = [new Set(a), new Set(b)];
-    out.push(`--- ${f}`, ...a.filter((l) => !has.has(l)).map((l) => `- ${l}`),
-      ...b.filter((l) => !had.has(l)).map((l) => `+ ${l}`));
+    const got = hunks(...[was, now].map((x) => (x[f] ?? '').split('\n')));
+    if (!got) {
+      complete = false;
+      continue;
+    }
+    out.push(`--- ${f}`);
+    for (const { gone, came } of got) {
+      for (const [mark, lines, others] of [['-', gone, came],
+        ['+', came, gone]]) {
+        lines.forEach((l, i) => {
+          const cut = around(l, others[i]);
+          complete &&= cut.whole;
+          out.push(`${mark} ${cut.shown}`);
+        });
+      }
+    }
   }
-  return out.slice(0, MOST).map((l) => l.slice(0, 300)).join('\n');
+  return { text: out.slice(0, MOST).join('\n'),
+    complete: complete && out.length <= MOST };
 }
