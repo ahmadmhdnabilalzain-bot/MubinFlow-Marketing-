@@ -83,7 +83,9 @@ describe("a held search talk", () => {
     const w = await world();
     await w.answer();
     for (let i = 0; i < 6; i += 1) await w.tick(NEXT);
-    expect(await w.alarms()).toHaveLength(2);
+    // the held talk's alarm again, and the clock's one to Operations
+    expect((await w.alarms()).map((x) => x.owner).sort()).toEqual(
+      ["account-manager", "account-manager", "operations-manager"]);
   });
 });
 

@@ -1135,6 +1135,12 @@
   }
  ],
  "noTalk": [
+{
+ "why": "the clock asks a talk already filed again; its channel is its row",
+ "files": [
+  "packages/marketing/src/marketing/services/talks-wake.ts"
+ ]
+},
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
    "files": [

@@ -41,6 +41,8 @@ export type MarketingTalkSeats = {
   answer?: (t: MarketingTalk, piece: string) => Promise<string>;
   /** The opener's yes, where it passed a piece and said nothing. */
   confirm?: (t: MarketingTalk) => Promise<MarketingTalkHave>;
+  /** A side that was silent before any ruling, asked for its word. */
+  word?: (who: string, t: MarketingTalk) => Promise<MarketingTalkHave>;
 };
 export type MarketingTalkTake = { takes: boolean; words: string };
 /** The ruler's words, and whether the work stands as it is. */

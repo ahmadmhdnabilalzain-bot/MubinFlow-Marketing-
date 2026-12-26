@@ -20,17 +20,24 @@ const ROWS = (JSON.parse(readFileSync(FILE, "utf8")).channels as
   { id: string; road: string; filedAs?: string; notClocked?: string }[])
   .filter((c) => c.road === "app");
 /** Left openly: the read-back and its talk are deleted in merge 3. */
+/** Listed by name. read-back-page goes with the read-back.
+ * arabic-approve: kept in job files, the tools' clock's, not this one. */
 const DELETED = ["read-back-page"];
+const NOT_CLOCKED_HERE = ["arabic-approve"];
 /** Asked by their own timer's step: talks-wake-own.test.ts. */
-const OWN_TIMER = ["reader-panel", "arabic-approve", "team-queue"];
+const OWN_TIMER = ["reader-panel", "team-queue"];
 /** Kept in files, never the client's store: the order's clock asks it
  * (tools/talk-floor-clock.test.mjs). */
 const ON_FILE = ["floor-judge"];
+/** Kept on the order's own record and asked by the order's job:
+ * worker-service's search-talk-wake and ads-talk-wake tests. */
+const BY_JOB = ["search-change-set", "ad-reading"];
 /** The channels as the store knows them: a row filed as another one is
  * covered by that one. */
 const APP = ROWS.filter((c) => !c.filedAs && !DELETED.includes(c.id)
   && !OWN_TIMER.includes(c.id) && !ON_FILE.includes(c.id)
-  && !c.notClocked)
+  && !BY_JOB.includes(c.id)
+  && !NOT_CLOCKED_HERE.includes(c.id) && !c.notClocked)
   .map((c) => c.id as MarketingTalk["channel"]);
 const SIDES = ["answerer", "opener", "manager"] as const;
 
@@ -65,7 +72,7 @@ const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
 
 describe("each app channel, one side silent", () => {
   it("counts the rows, and what covers each one left out", () => {
-    expect([ROWS.length, APP.length]).toEqual([24, 17]);
+    expect([ROWS.length, APP.length]).toEqual([24, 15]);
     // an exception stands by name and reason in the table itself
     expect(ROWS.filter((r) => r.notClocked).map((r) => r.id))
       .toEqual(["floor-guide"]);

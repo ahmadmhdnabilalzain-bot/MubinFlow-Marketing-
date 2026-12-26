@@ -45,6 +45,9 @@ export function panelRuler(session: ModelSession, model: string,
       // without the flag the engine reads it as no ruling, and holds
       return { stands, words } as MarketingTalkRuling;
     },
+    word: (who, t) => call(who, "This talk waits for your word and you "
+      + "have said nothing. Say in words where you stand on the point. Set "
+      + "confirmed to true only if nothing is left open for you.", t, Have),
     have: (who, t) => call(who, "Your manager has ruled and the ruling is "
       + "final. Set confirmed to true only if you have it and accept it, "
       + "and say in one line in words what you now do.", t, Have),

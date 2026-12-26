@@ -108,7 +108,8 @@ describe.each(MARKETING_TALK_TASK_CHANNELS)("%s, a silent manager",
     async () => {
       // two seats whose manager has one above: it slept through three
       const boss = marketingSeatsAbove("creative-director")[0]!;
-      const slept = [1, 2, 3].map((n) => ({ by: "creative-director",
+      const slept: MarketingTalk["turns"] = [1, 2, 3].map((n) => ({
+        by: "creative-director" as const,
         kind: "event" as const, reasked: true,
         text: "creative-director is asked again",
         at: `2026-12-01T1${n}:00:00.000Z` }));
