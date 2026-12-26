@@ -14,7 +14,7 @@ export function paidOf(out, card) {
   const kept = readKept(file, { pictures: [] });
   return { ...kept, save() {
     keepJson(file, { pictures: this.pictures, verdict: this.verdict,
-      round: this.round });
+      round: this.round, told: this.told });
   } };
 }
 

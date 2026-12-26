@@ -93,6 +93,13 @@ export function talkCard(card, k, paid, d, remake, handed) {
     act: checked(onNewWork(() => paid.pictures.length, async (order) => {
       if (paid.pictures.length >= TRIES) {
         home.reason = wayIn(k.out, card);
+        // the maker hears a ruling once, though nothing more is bought
+        if (paid.told !== (paid.round ?? 1)) {
+          await wordOf(ask, MAKER, `${overruled(order)} No take is left and `
+            + 'none is bought.');
+          paid.told = paid.round ?? 1;
+          paid.save();
+        }
         return await handed() ? 'A picture was handed in.' : LATER;
       }
       const { text } = await wordOf(ask, MAKER, overruled(order));
