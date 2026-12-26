@@ -34,6 +34,8 @@ export const lock = (door: string) => ["--no-sandbox", "--hide-scrollbars",
   "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
   "--disable-quic", "--disable-background-networking", "--no-pings",
   "--disable-component-update", "--disable-sync",
+  // background networking off still leaves the sign-in check
+  "--gaia-url=http://127.0.0.1:1",
   "--disable-features=PrivateNetworkAccessChecks",
   "--force-webrtc-ip-handling-policy",
   "--webrtc-ip-handling-policy=disable_non_proxied_udp"];
