@@ -123,10 +123,12 @@ export function adsOrderPort(h: ProdHost): AdsOrderPort {
       const f = await forms.read(order);
       const own = f?.client === client ? f : undefined;
       // the budget is the figure the client said yes to for this order,
-      // once it is paid; a figure typed since then is not it
+      // once it is paid; one lowered on the page counts at once, a
+      // higher one only with a new yes
       const agreed = own ? await agreedAed(h, client, order) : undefined;
       const form: MarketingAdsForm | undefined = own && agreed
-        ? { ...own, adBudget: { ...own.adBudget, monthlyAed: agreed } }
+        ? { ...own, adBudget: { ...own.adBudget,
+          monthlyAed: Math.min(agreed, own.adBudget.monthlyAed) } }
         : undefined;
       const rules = await rulesOf(rec, client, h.ports);
       return { ...(form ? { form } : {}),
