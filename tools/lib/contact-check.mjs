@@ -8,7 +8,7 @@ import { register } from 'tsx/esm/api';
 import { modelOfSeat } from './talk-say.mjs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { closeFindings, letGo, openFindings, openSign, ruledOn, SIGNER,
-  signTalk, SPECIALIST, unended } from './contact-talk.mjs';
+  signTalk, SPECIALIST, unended, withRulings } from './contact-talk.mjs';
 import { builtPages, deadEnds } from './contact-ways.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -172,7 +172,8 @@ async function signed(ctx, pages, stamp, dead) {
   return { audit, judged, by: talk.ruler ?? SIGNER };
 }
 
-export const lineOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}`;
+export const lineOf = (f) => `${f.page}: ${f.problem}. ${f.recommendation}${
+  f.ruling ? ` The manager ruled: ${f.ruling}` : ''}`;
 
 async function checked(ctx, stamp) {
   const order = readOrder(ctx.file);
@@ -182,7 +183,8 @@ async function checked(ctx, stamp) {
   const dead = deadEnds(pages).map((f) => ({ ...f, by: 'code' }));
   const say = (role, step, task) => metered(ctx, role)({ step, task,
     files: [] }).then((r) => r.text);
-  await closeFindings({ file: ctx.file, say }, stamp, pages);
+  await closeFindings({ file: ctx.file, say, dir,
+    jobNumber: ctx.jobNumber }, stamp, pages);
   const made = await signed(ctx, pages, stamp, dead);
   if (made.refused) return { refused: made.refused };
   const talks = list(readOrder(ctx.file).contactTalks);
@@ -223,6 +225,6 @@ export async function contactStep(ctx) {
     return held.length ? { ok: false, code: 'failed', told: true,
       message: held.join('; ') } : { ok: true };
   }
-  return { ok: false, findings: [...entry.facts,
-    ...entry.open ?? entry.audit.findings] };
+  return { ok: false, findings: withRulings(ctx.file, [...entry.facts,
+    ...entry.open ?? entry.audit.findings]) };
 }
