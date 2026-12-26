@@ -63,9 +63,17 @@ async function run(ok, dies = false, stands = false, seen = [],
   return { row, talk };
 }
 
+/** A card beside the step: its folder, held row and all, goes with it. */
+async function apart(ok, dies) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'));
+  const got = await run(ok, dies, false, [], dir);
+  fs.rmSync(dir, { recursive: true, force: true });
+  return got;
+}
+
 export default async function probe() {
-  const open = await run(() => false, true);
-  const good = await run((n) => n > 1);
+  const open = await apart(() => false, true);
+  const good = await apart((n) => n > 1);
   const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'));
   // both pictures carry a mark the reader faults and the manager lets
   // stand: only the talk can hold this card

@@ -29,7 +29,8 @@ const file = path.resolve(given);
 const order = JSON.parse(fs.readFileSync(file, 'utf8'));
 const id = path.basename(path.dirname(file));
 const BEFORE = BOUND.slice(0, BOUND.indexOf(STEP));
-const at = () => stateOf(JSON.parse(fs.readFileSync(file, 'utf8'))).step;
+const at = () => stateOf(JSON.parse(fs.readFileSync(file, 'utf8')),
+  file).step;
 const due = BEFORE.includes(at());
 if (due) say(`note ${at()} runs first`);
 const found = preflight({ order, step: due ? STEP : at(),

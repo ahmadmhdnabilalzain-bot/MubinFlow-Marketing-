@@ -8,13 +8,14 @@
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
 import 'tsx';
-import fs from 'node:fs';
 import { appendFileSync, writeSync } from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { folders, heldRows, released, ruledTalks, told, unconfirmed }
   from './shelf.mjs';
 
 import { onReplay } from '../lib/call-journal.mjs';
+import { renewed } from './renewed.mjs';
 import { TALK } from './talk-asks.mjs';
 
 export const SHORT = 'PLANTED-RULING 7Q: move the thing that was named';
@@ -35,6 +36,31 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
+// The walk to `acted`: under `fresh` the maker's stand-in adds DONE to its
+// new work only where its own prompt holds the ruling whole, and the judge
+// passes only work it is handed that carries it. `old`: the maker gives the
+// work as it was, and the talk must not end acted.
+export const DONE = 'MOVED7Q';
+export const walking = () => ['fresh', 'old'].includes(mode());
+
+/** True where `x`, a prompt or what was sent with it, holds `mark`. */
+function holds(x, mark, been = new Set()) {
+  if (typeof x === 'string') return x.includes(mark);
+  if (ArrayBuffer.isView(x)) return Buffer.from(x).includes(mark);
+  if (!x || typeof x !== 'object' || been.has(x)) return false;
+  been.add(x);
+  return Object.values(x).some((y) => holds(y, mark, been));
+}
+
+/** What the maker's stand-in adds to the work it makes now, or ''. */
+export const makes = (...given) => (mode() === 'fresh'
+  && holds(given, MARK) ? ` ${DONE}` : '');
+/** True where what the judge is handed carries that change. */
+export const seesNew = (...given) => holds(given, DONE);
+
+/** That judge's yes, point by point, as the shared check asks it. */
+export const PASSED = JSON.stringify({ points: [{ point: 'the thing',
+  says: 'it is moved' }], settled: true, words: 'It is right now.' });
 // `stop1`, `stop2`: as unhad, but the run stops as that side is asked;
 // `late1`, `late2`: it refuses, and the held talk is then released. In both
 // the yes comes on the second run. `quiet1`, `quiet2`: it says nothing at
@@ -75,21 +101,6 @@ function turned(out, files, given) {
     // the manager asked again with the side's question before them
     words: mode() === 'two' && given.includes('Which thing?') ? SECOND
       : MARK });
-}
-
-/** Work no call gave before: each string of the reply says so. */
-function renewed(v, n) {
-  const more = (x) => {
-    if (typeof x === 'string') return `${x} New ${n}.`;
-    if (Array.isArray(x)) return x.map(more);
-    if (!x || typeof x !== 'object' || ArrayBuffer.isView(x)) return x;
-    return Object.fromEntries(Object.entries(x)
-      .map(([k, y]) => [k, more(y)]));
-  };
-  const said = typeof v === 'string' ? json(v) : json(v?.text);
-  if (said && typeof said === 'object') return inShape(v, more(said));
-  if (typeof v === 'string') return more(v);
-  return typeof v?.text === 'string' ? { ...v, text: more(v.text) } : v;
 }
 
 /** `mine` as the reply `out` was shaped. */
@@ -318,7 +329,7 @@ export function plant(fn) {
           `${JSON.stringify(given)}\n`);
       }
       if (mode() === 'fresh' && !asked && !TALK.test(given)) {
-        return renewed(v, seen.calls);
+        return renewed(v, seen.calls, inShape);
       }
       if (mode() !== 'same') return v;
       const had = work.has(exact) ? exact : loose;
