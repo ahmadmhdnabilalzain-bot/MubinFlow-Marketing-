@@ -2,7 +2,7 @@
 // no job) has no task a seat could run: a declared answer on its alarm is
 // the pass. No words are read as a yes, and the writer passes nothing.
 import type {
-  MarketingAlarmReply, MarketingSupportEntry, MarketingSupportReply,
+  MarketingAlarm, MarketingSupportEntry, MarketingSupportReply,
 } from "@payroll/contract";
 import {
   marketingTalkConfirm, type MarketingTalk,
@@ -10,6 +10,7 @@ import {
 import type { MarketingStore } from "../ports/store";
 import { marketingSupportQueue } from "./support-release";
 import { marketingSupportHeld } from "./support-reask";
+import { marketingSupportEnd } from "./support-matter";
 import {
   marketingSupportDoor, marketingSupportHash, marketingSupportRead,
   marketingSupportSay, type MarketingSupportWords,
@@ -25,8 +26,7 @@ export type MarketingSupportRelease = {
   closed: (env: Env, client: string, talk: string) => Promise<boolean>;
 };
 
-type Said = { by: string; words: string;
-  reply?: MarketingAlarmReply | undefined };
+type Said = NonNullable<MarketingAlarm["answer"]>;
 
 /** The words this answer lets out, or why nothing leaves. */
 function letOut(t: MarketingTalk, said: Said,
@@ -106,5 +106,8 @@ export async function marketingSupportByPerson(env: Env,
   if (!done.ok) throw new Error(`support talk ${t.id}: ${done.why}`);
   const put = await env.store.replace(e.client, "consult", done.talk,
     version);
-  return put.ok && how.closed(env, e.client, t.id);
+  if (!put.ok || !await how.closed(env, e.client, t.id)) return false;
+  // an own reply ends the matter: what waits on its rows is withdrawn
+  return said.reply?.do !== "own-reply" || marketingSupportEnd(env, e,
+    { ...said, silent: false, drafted: false });
 }

@@ -31,8 +31,8 @@ import {
 import { marketingSupportSilent as silent } from "./support-silent";
 import {
   marketingSupportClose as closeAll, marketingSupportDeclared as declared,
-  marketingSupportTalkId as talkId, marketingSupportEnd as end,
-  marketingSupportNo as no,
+  marketingSupportEnd as end,
+  marketingSupportNo as no, marketingSupportFinish as finish,
   type MarketingSupportDeclared,
 } from "./support-matter";
 import {
@@ -96,6 +96,7 @@ export async function marketingAnswerSupport(env: Env,
       // unread replies are not no replies: the next pass looks again
       if (!rs.ok) continue;
       const prior = rs.records.map((x) => x.record);
+      if (!await finish(env.store, e)) { out.failed += 1; continue; }
       // one matter on all its rows: what was declared counts first
       const said = await declared(env.store, e);
       if (no(said)) {
@@ -242,16 +243,7 @@ async function ownReply(env: Env, e: MarketingSupportEntry,
     if (!made.ok && made.code !== "exists") return false;
   }
   if (!await queue(env, e, id, w)) return false;
-  const t = await env.store.get(e.client, "consult", talkId(e));
-  if (t.ok && t.record.state !== "confirmed") {
-    const done = await env.store.replace(e.client, "consult", { ...t.record,
-      state: "confirmed", answer: marketingSupportSay(w),
-      answeredAt: env.now(), turns: [...t.record.turns, {
-        by: said.by, kind: "confirm", text: said.words, at: env.now() }],
-    }, t.version);
-    if (!done.ok) return false;
-  }
-  return closeAll(env, e);
+  return end(env, e, said);
 }
 
 /** A reply refused over its cap: not retried each tick. It waits

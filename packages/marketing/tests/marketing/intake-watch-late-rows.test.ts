@@ -193,9 +193,11 @@ describe("a client who may be giving up", () => {
     const open = await x.open();
     expect(open).toHaveLength(1);
     expect(open[0]!.figures).toContain("may be giving up");
+    // words open one new round of two, then it is held again
     await x.answer("I will call them.");
     for (let n = 0; n < 10; n += 1) await x.run();
-    expect(x.writes()).toBe(2);
+    expect(x.writes()).toBe(4);
+    expect(await x.open()).toHaveLength(1);
   });
 });
 

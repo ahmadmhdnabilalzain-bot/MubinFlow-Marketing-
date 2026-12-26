@@ -16,7 +16,7 @@ import { marketingWatchInput } from "./intake-chat-watch";
 import { marketingWatchLang } from "./intake-watch-lang";
 import {
   marketingSupportPassedBy, marketingSupportSay,
-  marketingSupportBlank,
+  marketingSupportBlank, marketingSupportRead,
 } from "./support-words";
 import { marketingSupportLine } from "./support-asked";
 import { marketingHeldAlarm } from "./talks-held";
@@ -55,18 +55,33 @@ async function put(env: Env, c: Chat, road: Road, said?: string) {
 }
 
 /** Two drafts and the client may be giving up: the chat's one row says
- * so for a person to write, and nothing more is bought by itself. */
-async function givingUp(env: Env, c: Chat, name: string) {
-  const got = await env.store.get(c.st.client, "alarm", `talk-held/${name}`);
-  if (!got.ok) throw new Error(got.message);
-  const w = await env.store.replace(c.st.client, "alarm", { ...got.record,
-    figures: `${name}: the client may be giving up: write to them `
-      + "yourself" }, got.version);
+ * so and names the ways on. Said from what is stored, every pass. */
+async function givingUp(env: Env, client: string, name: string) {
+  const figures = `${name}: the client may be giving up. Answer with words `
+    + 'or reply {"do":"change"} for one new round; {"do":"own-reply"} with '
+    + 'both languages to send your own; {"do":"no-answer-needed"} or '
+    + '{"do":"do-not-send"} to end it';
+  const got = await env.store.get(client, "alarm", `talk-held/${name}`);
+  if (!got.ok) {
+    if (!await row(env, client, name, name, figures)) {
+      throw new Error(`nobody was told of ${name}`);
+    }
+    return;
+  }
+  if (got.record.figures === figures) return;
+  const w = await env.store.replace(client, "alarm",
+    { ...got.record, figures }, got.version);
   if (!w.ok) throw new Error(w.message);
-  const road = c.st.safeRoad!;
-  const kept = await put(env, c, { ...road,
-    late: { tries: road.late?.tries ?? [], stuck: true } });
-  if (!kept.ok) throw new Error(kept.message);
+}
+
+/** The person's own reply goes as written, and the hand-over is done. */
+async function ownWords(env: Env, c: Chat, words: string, by: string) {
+  const w = marketingSupportRead(words);
+  if (!w) return false;
+  const passed = marketingSupportPassedBy(w, marketingWatchLang(c.st), by);
+  const { late: _late, ...road } = c.st.safeRoad!;
+  return (await put(env, c, { ...road, passed },
+    passed[marketingWatchLang(c.st)])).ok;
 }
 
 /** A write the store would not take: told, and nothing more is bought. A
@@ -125,11 +140,12 @@ async function mended(env: Env, client: string, name: string,
 
 /** One asking that sent nothing; `drop` where the line was not passed. */
 async function tried(env: Env, c: Chat, drop: boolean, faulted = false,
-  refusedNow = false) {
+  refusedNow = false, lost = false) {
   const road = c.st.safeRoad!;
   const noes = (road.late?.noes ?? 0) + (refusedNow ? 1 : 0);
   const late = { tries: [...road.late?.tries ?? [], env.now()],
     ...(noes ? { noes } : {}),
+    ...(lost ? { lost: true as const } : {}),
     ...(drop || !road.late?.draft ? {} : { draft: road.late.draft }),
     ...(faulted ? { faulted: true as const } : {}) };
   const w = await put(env, c, { ...road, late });
@@ -137,13 +153,15 @@ async function tried(env: Env, c: Chat, drop: boolean, faulted = false,
 }
 
 async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
-  name: string): Promise<boolean> {
+  name: string, said?: string): Promise<boolean> {
   const lang = marketingWatchLang(c.st);
+  const ruled = said === undefined ? WAITED
+    : `${WAITED} A person says: ${said}`;
   const input = (reply: string) => ({
-    ...marketingWatchInput(c.st, reply, false), ruled: WAITED });
+    ...marketingWatchInput(c.st, reply, false), ruled });
   let draft = c.st.safeRoad!.late?.draft;
   if (!draft) {
-    const w = await ports.write({ input: input(""), ruled: WAITED, lang,
+    const w = await ports.write({ input: input(""), ruled, lang,
       refused: [] });
     draft = w ? { en: marketingSupportLine(w.en),
       ar: marketingSupportLine(w.ar) } : undefined;
@@ -159,9 +177,9 @@ async function step(env: Env, ports: MarketingWatchAfter, c: Chat,
   const v = await ports.watch(input(marketingSupportSay(draft)));
   if (!v.ok || v.lost || !marketingSpoken(v.words)) {
     // a client who may be giving up is a refusal too
-    await tried(env, c, true, false, !v.ok || v.lost);
+    await tried(env, c, true, false, !v.ok || v.lost, v.lost);
     if (v.lost && (c.st.safeRoad!.late?.noes ?? 0) >= 2) {
-      await givingUp(env, c, name);
+      await givingUp(env, c.st.client, name);
     }
     return false;
   }
@@ -182,9 +200,17 @@ export async function marketingWatchLate(env: Env,
   for (const { record: st, version } of l.records) {
     const name = `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
     const c = { st, version };
-    // the declared no, with its reason, ends the matter
-    if ((await rowsOf(env, client, name)).some((x) =>
-      x.record.answer?.reply?.do === "do-not-send")) {
+    // a declared end, or the person's own words, ends the matter
+    const end = (await rowsOf(env, client, name))
+      .map((x) => x.record.answer).find((a) => a?.reply !== undefined);
+    if (end?.reply?.do === "own-reply") {
+      if (await ownWords(env, c, end.words, end.by)) {
+        await mended(env, client, name, name);
+        out.acted += 1;
+      } else out.failed += 1;
+      continue;
+    }
+    if (end) {
       const road = st.safeRoad!;
       const done = await put(env, c, { ...road,
         late: { tries: road.late?.tries ?? [], stuck: true } });
@@ -194,11 +220,14 @@ export async function marketingWatchLate(env: Env,
     }
     // two refused drafts hold it until words on its row open a round
     const late = st.safeRoad!.late;
+    let said: string | undefined;
     if ((late?.noes ?? 0) >= 2) {
+      if (late!.lost) await givingUp(env, client, name);
       const since = late!.tries.at(-1)!;
-      if (!(await rowsOf(env, client, name)).some((x) =>
-        x.record.noted?.some((n) => n.at > since))) continue;
-      const { noes: _noes, ...rest } = late!;
+      said = (await rowsOf(env, client, name)).flatMap((x) =>
+        x.record.noted ?? []).filter((n) => n.at > since).at(-1)?.words;
+      if (said === undefined) continue;
+      const { noes: _noes, lost: _lost, ...rest } = late!;
       const opened = await put(env, c,
         { ...st.safeRoad!, late: rest });
       if (!opened.ok) { out.failed += 1; continue; }
@@ -207,7 +236,7 @@ export async function marketingWatchLate(env: Env,
       "a chat handed to a person still waits");
     try {
       if (!told) throw new Error(`nobody was told of ${name}`);
-      if (await step(env, ports, c, name)) out.acted += 1;
+      if (await step(env, ports, c, name, said)) out.acted += 1;
       // the line reached the client: every row of the chat is done with
       await mended(env, client, name,
         c.st.safeRoad?.passed ? name : `${name} fault`);

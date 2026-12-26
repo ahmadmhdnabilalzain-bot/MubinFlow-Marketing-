@@ -4,10 +4,14 @@
 import type {
   MarketingAlarm, MarketingSupportEntry,
 } from "@payroll/contract";
+import {
+  marketingTalkConfirm, type MarketingTalk,
+} from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
 import { marketingAlarmTalkId } from "./talks-alarm";
 import { marketingAlarmStepKey } from "./orchestrator-figures";
+import { marketingTalkReleased } from "./talks-held";
 import { marketingKeyOf } from "./support-row";
 
 export const marketingSupportTalkId = (e: MarketingSupportEntry) =>
@@ -38,6 +42,18 @@ export async function marketingSupportDeclared(store: MarketingStore,
       ? [{ ...a.answer, silent: !a.draft && !a.waits,
         drafted: a.draft !== undefined }] : [])
     .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+}
+
+/** Releases the talk of a row whose answer is on it and whose release
+ * never ran. */
+export async function marketingSupportFinish(store: MarketingStore,
+  e: MarketingSupportEntry): Promise<boolean> {
+  const t = await store.get(e.client, "consult",
+    marketingSupportTalkId(e));
+  if (!t.ok) return t.code === "not-found";
+  const next = await marketingTalkReleased(store, e.client, t.record);
+  if (next.turns.length === t.record.turns.length) return true;
+  return (await store.replace(e.client, "consult", next, t.version)).ok;
 }
 
 /** An answer that says nothing more goes to the client. */
@@ -94,11 +110,15 @@ export async function marketingSupportEnd(env: { store: MarketingStore;
   if (!await withdraw(env.store, e.client,
     [t.record.askerTask, t.record.consultTask])) return false;
   if (t.record.state === "confirmed") return true;
-  const why = `The matter is over: ${said.words}`;
-  return (await env.store.replace(e.client, "consult", { ...t.record,
-    state: "confirmed", answer: t.record.answer ?? why,
-    answeredAt: t.record.answeredAt ?? at, turns: [...t.record.turns,
-      { by: said.by, kind: "confirm", text: why, at }] }, t.version)).ok;
+  // closed by the engine's own move, on the words of who ended it
+  const read = { ...t.record, state: "answered" as const,
+    asker: said.by as MarketingTalk["asker"],
+    answer: t.record.answer ?? said.words,
+    answeredAt: t.record.answeredAt ?? at };
+  const done = marketingTalkConfirm(read, said.by, said.words, at);
+  if (!done.ok) return false;
+  return (await env.store.replace(e.client, "consult", done.talk,
+    t.version)).ok;
 }
 
 /** Closes every open row of a matter that has ended; a row that waits
