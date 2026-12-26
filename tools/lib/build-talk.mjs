@@ -143,7 +143,7 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
   const due = (answer) => answer === ready(kind, verdict.record)
     || (signs && !String(answer).startsWith('Build '));
   const id = open?.id ?? `${kind}/${to}/${entry.record}`;
-  const done = await ruledBy(ctx, kind, talks, id, () => settle(talks, {
+  const run = () => settle(talks, {
     id,
     channel: CHANNEL, opener: signs ? SIGNER : OPENER, answerer: to,
     event: 'opener',
@@ -165,7 +165,8 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
     act: (_order, t) => (to !== MAKER || handed(t) === ready(kind, build)
       || why !== undefined ? { nothing: true }
       : { event: ready(kind, build) }),
-    ...up, save, nextRun: true }));
+    ...up, save, nextRun: true });
+  const done = await ruledBy(ctx, kind, { talks, save }, id, run);
   unconfirmed(ctx, kind, done);
   refused(done);
 }
