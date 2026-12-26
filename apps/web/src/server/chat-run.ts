@@ -1,7 +1,8 @@
 // The acts of the intake chat page (LEDGER 4lm), over the ports and
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
-import { marketingHeldAlarm } from "@payroll/marketing/marketing";
+import { marketingHeldAlarm, marketingHeldOver }
+  from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
@@ -126,12 +127,9 @@ async function searchStarted(ports: ChatPorts, who: ChatPeople,
     }
     return false;
   }
-  const row = await ports.store.get(client, "alarm",
-    `talk-held/${subject}`);
-  if (row.ok && row.record.closedAt === undefined) {
-    const w = await ports.store.replace(client, "alarm",
-      { ...row.record, closedAt: at.instant }, row.version);
-    if (!w.ok) throw new Error(w.message);
+  if (!await marketingHeldOver(ports.store, client, subject,
+    "the search order is on file", at.instant)) {
+    throw new Error("the row on the search order could not be closed");
   }
   return true;
 }

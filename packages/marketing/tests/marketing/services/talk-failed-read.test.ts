@@ -100,3 +100,33 @@ describe("a waiting talk whose task", () => {
     expect(task.ok && task.record.state).toBe("queued");
   });
 });
+
+describe("the row closes by itself", () => {
+  const open = async (r: Rig) => {
+    const l = await r.ports.store.list(CLIENT, "alarm");
+    return (l.ok ? l.records.map((x) => x.record) : [])
+      .filter((a) => !a.closedAt).map((a) => a.subject);
+  };
+  const finish = async (r: Rig, id: string) => {
+    const t = await talkOf(r, id);
+    await answer(r, id, t.to, "Here is the answer.");
+    await close(r, id, t.asker, true);
+    await marketingTalksTakeUp(r.ports.store, CLIENT, NOW);
+    await walkAll(r, {}, false);
+  };
+  it("after an unreadable task is read and the talk ends", async () => {
+    const r = await m2aRig();
+    const { id } = await asked(r);
+    const was = (await talkOf(r, id)).consultTask;
+    const get = r.ports.store.get.bind(r.ports.store);
+    let down = true;
+    r.ports.store.get = ((c: string, what: never, key: string) =>
+      down && key === was ? Promise.resolve({ ok: false,
+        code: "store-failed", message: "x" })
+        : get(c, what, key)) as never;
+    await marketingTalksTakeUp(r.ports.store, CLIENT, NOW);
+    down = false;
+    await finish(r, id);
+    expect(await open(r)).toEqual([]);
+  });
+});

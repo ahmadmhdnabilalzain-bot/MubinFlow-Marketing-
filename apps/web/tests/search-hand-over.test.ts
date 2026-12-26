@@ -105,3 +105,21 @@ describe("a search hand-over that starts no order", () => {
     expect(await x.rows()).toEqual([]);
   });
 });
+
+describe("a closed row that comes up again", () => {
+  it("opens again when a hand-over starts nothing", async () => {
+    const x = await handOver({ ...GOOD, site: "none" });
+    const l = await x.ports.store.list(C, "alarm");
+    if (!l.ok) throw new Error(l.message);
+    const { record, version } = l.records[0]!;
+    await x.ports.store.replace(C, "alarm", { ...record, closedAt: at },
+      version);
+    for (const [kind, more] of [
+      ["reopen", { text: "Please try again" }],
+      ["reply", { text: "all, I like example.com" }],
+      ["confirm", { text: "Confirmed" }], ["hand-over", {}]] as const) {
+      expect((await x.act(kind, more)).ok).toBe(true);
+    }
+    expect(await x.rows()).toHaveLength(1);
+  });
+});

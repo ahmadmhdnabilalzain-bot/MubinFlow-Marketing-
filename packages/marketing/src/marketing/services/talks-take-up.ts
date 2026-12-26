@@ -1,6 +1,8 @@
 // A talk whose turn sits in a task that has ended is given a new task:
 // an ended, cancelled or finished task never ends or strands a talk.
-import { marketingTalkHeldAlarm } from "./talks-held";
+import {
+  marketingTalkHeldAlarm, marketingTalkRowsOver,
+} from "./talks-held";
 import { type MarketingTask } from "@payroll/contract";
 import {
   marketingTalkAct, marketingTalkDropped, marketingTalkDue,
@@ -135,6 +137,7 @@ export async function marketingTalksTakeUp(ops: MarketingStore,
   const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
   if (!l.ok) return 0;
   await marketingConfirmedTasksEnd(ops, client);
+  await marketingTalkRowsOver(ops, client, now);
   let taken = await askAnew(ops, client, now);
   // a task to act that ended without the act: never a silent hold
   const owed = await ops.list(client, "consult", marketingTalkDue);

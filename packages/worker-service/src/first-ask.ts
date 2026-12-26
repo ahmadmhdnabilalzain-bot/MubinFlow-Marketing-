@@ -6,7 +6,8 @@ import {
   marketingTalkAsk, marketingTalkOpen, type MarketingTalk,
 } from "@payroll/engine/marketing";
 import {
-  marketingTalkReleased, marketingTalksHeldTold, marketingTalkWoken,
+  marketingHeldOver, marketingTalkReleased, marketingTalksHeldTold,
+  marketingTalkWoken,
   type MarketingStore,
 } from "@payroll/marketing/marketing";
 
@@ -28,10 +29,11 @@ async function closed(o: FirstAsk) {
     a.kind === "talk-held" && a.subject.startsWith(`talk ${o.id}`)
     && a.closedAt === undefined);
   if (!l.ok) throw new Error(l.message);
-  for (const { record, version } of l.records) {
-    const w = await o.store.replace(o.client, "alarm",
-      { ...record, closedAt: o.now() }, version);
-    if (!w.ok) throw new Error(w.message);
+  for (const { record } of l.records) {
+    if (!await marketingHeldOver(o.store, o.client, record.subject,
+      "the first reading was answered", o.now())) {
+      throw new Error(`talk-held/${record.subject} could not be closed`);
+    }
   }
 }
 
