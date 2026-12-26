@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { paidJobsDir } from './paid-jobs.mjs';
+import { marked } from './paid-mark.mjs';
 import { queuedOnce } from './paid-queue-door.mjs';
 import { gatedFetch } from './usage.mjs';
 
