@@ -8,9 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { heldRow } from './held-row.mjs';
-import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
+import { judgeTalk, latestTalk, ruledStop, talksAt, upSeats }
+  from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { cannotLift, FINDINGS_NOTE } from './may-lift.mjs';
+import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { LATER } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
@@ -23,16 +24,18 @@ export const returnedBy = (text) => ([...text.matchAll(
   /^\W*Verdict:\s*(pass|returned)\W*$/gim)].at(-1)?.[1] ?? 'returned')
   .toLowerCase() === 'returned';
 
+/** True where the review's last verdict line says it is not passed. */
+const returnedSaid = (text) => /^(returned|changes-asked)$/i.test([
+  ...text.matchAll(
+    /^\W*Verdict:\s*(pass|approved|returned|changes-asked)\W*$/gim)]
+  .at(-1)?.[1] ?? '');
+
 /** The line of a review that passed with nothing ever refused. */
 const NO_TALK = 'none nothing-refused';
 
 /** The footer line that says where the review's talk stands. */
-// a returned review passed by the manager's word, not by new work: the
-// reader of the footer is told
-const passed = (talk, returned) => (returned && talk.state === 'confirmed'
-  && talk.stands === true ? 'ruled' : talk.state);
-export const talkLine = (talk, returned) => (talk ? `Talk: ${talk.id} ${
-  !talk.acted && ruledStop(talk) ? 'stopped' : passed(talk, returned)}\n`
+export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
+  !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
   : `Talk: ${NO_TALK}\n`);
 
 /** The maker's own work on a new ruling: it has the whole of it and writes
@@ -60,15 +63,17 @@ const owedWith = async (talk, a, say, file) => (owed(talk)
     await nextAsk(talk, a, say, file)}\n` : '');
 
 /** One row on the order's file for the account manager, while no take has
- * met the ruling: the take itself is made by the step's worker. */
-function holdFor(a, talk) {
-  if (!owed(talk) || !a.order || !fs.existsSync(a.order)) return;
+ * met the ruling, or the ruling could not lift what was found: the take
+ * itself is made by the step's worker. */
+function holdFor(a, talk, unlifted) {
+  if (!(owed(talk) || unlifted) || !a.order || !fs.existsSync(a.order)) return;
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
   const rows = order.approvals ?? [];
   if (rows.some((r) => r.kind === 'held' && r.matter === talk.id)) return;
   order.approvals = [...rows, heldRow({ order: a.job, matter: talk.id,
     seat: a.maker, at: new Date().toISOString(),
-    why: `${talk.id} is held until a new take meets the ruling` })];
+    why: unlifted ? `${talk.id} is held: ${unlifted}`
+      : `${talk.id} is held until a new take meets the ruling` })];
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 
@@ -122,35 +127,51 @@ export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
     a.out)), `${a.job}-${a.step}.talks.json`));
   // the manager is told what their word cannot lift
-  const hard = returned ? cannotLift(text) : '';
+  const hard = returned ? cannotLift(findingsOf(text)) : '';
   const lines = hard ? `${text.trim()}\n${hard}` : text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const base = `${a.job}/${a.step}/media-review`;
   const mark = path.join(path.dirname(path.resolve(a.out)),
     `${a.job}-${a.step}.ruled-take`);
-  const talk = await judgeTalk(talks, {
+  // a "stands" that lifted nothing is filed: the same take is not asked
+  // about or bought again, however often it runs
+  const spent = `${mark}-hard`;
+  const before = latestTalk(talks, base);
+  const same = hard && before?.stands === true && fs.existsSync(spent)
+    && fs.readFileSync(spent, 'utf8') === takeOf(a.media);
+  const talk = same ? before : await judgeTalk(talks, {
     base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
     material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say, newTake(mark, a, say, lines)), save });
-  holdFor(a, talk);
-  if (talk?.state === 'confirmed' && !owed(talk)) rowGone(a.order, base);
+  const unlifted = hard && talk?.stands === true ? hard : '';
+  if (unlifted) {
+    fs.mkdirSync(path.dirname(spent), { recursive: true });
+    fs.writeFileSync(spent, takeOf(a.media));
+  }
+  holdFor(a, talk, unlifted);
+  if (talk?.state === 'confirmed' && !owed(talk) && !unlifted) {
+    rowGone(a.order, base);
+  }
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
-  return { talk,
-    line: `${await owedWith(talk, a, say, asked)}${
-      talkLine(talk, returned)}` };
+  return { talk, unlifted,
+    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
- * is the file's last line; a file without one is refused. */
-export function reviewTalkFault(text) {
+ * is the file's last line; a file without one is refused. `record`: the
+ * review's own, filed beside it. */
+export function reviewTalkFault(text, record) {
   const m = /(?:^|\n)Talk: (\S+) (\S+)\s*$/.exec(text);
   if (!m) return 'the review file has no Talk: line';
-  if (`${m[1]} ${m[2]}` === NO_TALK || m[2] === 'confirmed') return '';
-  // a ruling lifts taste alone: the review keeps what is hard
-  if (m[2] === 'ruled') return cannotLift(text);
+  if (`${m[1]} ${m[2]}` === NO_TALK) return '';
+  // whatever way its talk ended, a returned review keeps what is hard
+  if (m[2] === 'confirmed') {
+    return returnedSaid(text.slice(0, m.index))
+      ? cannotLift(record?.findings) : '';
+  }
   return m[2] === 'stopped' ? `the ruling of talk ${m[1]} stops the work`
     : `talk ${m[1]} is ${m[2]}, not confirmed`;
 }
