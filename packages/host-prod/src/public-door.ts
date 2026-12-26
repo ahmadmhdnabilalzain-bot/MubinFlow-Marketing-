@@ -16,7 +16,7 @@ const NOT_WORDS = /^(id|at|ref|sha\w*|\w*Id|\w*At|\w*Sha256)$/;
 export async function publicOf(store: ProdHost["ports"]["store"],
   client: string): Promise<string[]> {
   const got = await store.list(client, "intake-chat",
-    () => true);
+    (c) => "floor" in (c as object));
   if (!got.ok) throw new Error(`public answers not read: ${got.message}`);
   return marketingPublicAnswers(got.records.map((r) => r.record));
 }
