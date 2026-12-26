@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { orderAsk } from './order-context.mjs';
 import { pageWords } from './page-review-words.mjs';
 import { oursAlone } from './sector-bar-compare.mjs';
@@ -55,9 +56,11 @@ const turns = (t) => (t?.turns ?? []).map((x) => ({ by: x.by,
   said: x.text }));
 
 /** The reviewer's verdict on the built site, or null. */
+const folderOf = (c) => path.resolve(path.dirname(c.file),
+  buildOf(c.order, c.file).dir);
+
 async function verdict(c, request) {
-  const dir = path.resolve(path.dirname(c.file),
-    buildOf(c.order, c.file).dir);
+  const dir = folderOf(c);
   // the code hands over the build and keeps its hash; nobody types it
   const { buildHash } = await import(pkg('host-prod/src/build-hash.ts'));
   const handed = buildHash(dir) ?? undefined;
@@ -133,6 +136,28 @@ const refuse = (why) => {
   process.exitCode = 1;
 };
 
+const UNCHANGED = 'build-unchanged';
+
+/** After a ruling that the work does not stand, the same build brought
+ * back keeps that judgement: nobody is asked, one row says so. */
+async function sameBuild(c) {
+  const { t } = await talkOf(c);
+  if (!t) return false;
+  const { marketingBuildUnproven } = await import(
+    pkg('marketing/src/marketing/services/build-new.ts'));
+  const { buildHash } = await import(pkg('host-prod/src/build-hash.ts'));
+  const why = await marketingBuildUnproven(c.w.store, c.w.client, c.job,
+    t.id, buildHash(folderOf(c)) ?? undefined);
+  if (!why?.includes('has not changed')) {
+    rowGone(c.file, UNCHANGED);
+    return false;
+  }
+  fileHeld(c.file, { order: c.job, matter: UNCHANGED, open: true,
+    seat: 'account-manager', why: `round ${c.round}: ${why}` });
+  refuse(`${why}: held, the account manager is told`);
+  return true;
+}
+
 /** `{round, change}`: hand in, check, and end the round only on a pass. */
 export async function checkRound(w, i, opts) {
   const c = { w, opts, job: w.job, ...i };
@@ -143,6 +168,7 @@ export async function checkRound(w, i, opts) {
   if (open?.turns.some((x) => x.kind === 'ruling') && !await rule(c)) {
     return refuse('the ruling is not confirmed yet: run again');
   }
+  if (await sameBuild(c)) return;
   const made = await w.m.marketingAdjustmentMade(w.env, k,
     { kind: 'agent', id: w.m.MARKETING_BUILD_MAKER }, c.change ?? '');
   if (!made.ok) return refuse(made.message);

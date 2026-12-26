@@ -185,7 +185,8 @@ test('the buyer chooses among the ideas before one is written',
     const asked = [];
     const choose = ideaChooser(async (c) => { asked.push(c.task);
       return { text: JSON.stringify(asked.length === 1 ? three
-        : { pick: 2, why: 'true', mend: 'shorter' }) }; });
+        : { pick: 2, why: 'true', mend: 'shorter',
+          words: 'I take the second.' }) }; });
     const got = await choose({ brief: { positioning: P }, door,
       request: 'too silly', passed: 'The old call' });
     assert.match(got, /among 4[\s\S]*Line 2/);
@@ -199,7 +200,8 @@ test('a buyer who takes none gets new ideas with the reason', async () => {
     const asked = [];
     const choose = ideaChooser(async (c) => { asked.push(c.task);
       return { text: JSON.stringify(c.task.includes('<ideas>')
-        ? { pick: asked.length > 2 ? 3 : none, why: 'all stale' }
+        ? { pick: asked.length > 2 ? 3 : none, why: 'all stale',
+            words: 'My choice, as said.' }
         : three) }; });
     const got = await choose({ brief: { positioning: P }, door });
     assert.match(got, /Line 3/);
@@ -209,7 +211,7 @@ test('a buyer who takes none gets new ideas with the reason', async () => {
 
 test('too few ideas stop nothing', async () => {
   const one = ideaChooser(async (c) => ({ text: JSON.stringify(
-    c.task.includes('<ideas>') ? { pick: 1 }
+    c.task.includes('<ideas>') ? { pick: 1, words: 'I take the first.' }
       : { ideas: [three.ideas[0]] }) }));
   assert.match(await one({ brief: { positioning: P }, door }), /Line 1/);
   const no = ideaChooser(async () => ({ text: 'no' }));

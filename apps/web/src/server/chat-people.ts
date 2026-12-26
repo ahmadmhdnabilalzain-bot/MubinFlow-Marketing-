@@ -53,9 +53,10 @@ export const runnerSheetAsk: SheetAsk = async ({ role, system, task,
   const service = POOLS.find(([re]) => re.test(from ?? ""))?.[1]
     ?? "website";
   // a question is named as one, so that a no is never kept as work
-  const named = work ? { work } : { channel: "document-sheet" };
-  return withUsage({ role, step: "fact-sheet", service }, () => claudeAsk({
-    ...named, model: modelOfAgent(role), system, task }));
+  const asked = { model: modelOfAgent(role), system, task };
+  return withUsage({ role, step: "fact-sheet", service }, () => work
+    ? claudeAsk({ work, ...asked })
+    : claudeAsk({ channel: "document-sheet", ...asked }));
 };
 
 /** The account manager as the adjustment chat's agent. */

@@ -5,6 +5,7 @@
 // planned and one picked, a second agent scores it to 90 and it is
 // adjusted. Nothing here asks the client. Every call is metered under the
 // order's spend rule, its answer kept, and held by 4ts like any review.
+import { WORDS_AGAIN } from './said-words.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -181,12 +182,13 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   const { base, done } = planTalk(record.talks,
     `${ctx.jobNumber}/interaction-score`, which);
   let now = record.plan ??= plan;
-  const look = async () => {
+  const look = async (_t, _answer, again) => {
+    const more = again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '';
     const text = await ask(`review-${record.reviews.length + 1}`, {
       role: 'quality-reviewer', model: ctx.models.review, review: true,
       actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
       task: `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
-        JSON.stringify(now))}${noted(now)}` });
+        JSON.stringify(now))}${noted(now)}${more}` });
     const score = Number(jsonOf(text, 'the review').score);
     const { adjustments } = parseReview(text, []);
     const review = { score, adjustments, reply: text.trim() };
