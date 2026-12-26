@@ -88,7 +88,9 @@ export function readReview(text) {
   const score = scoreOf(got.value.score);
   if (score === undefined) return no('"score" is not 0 to 100');
   let adjustments;
-  try { ({ adjustments } = parseReview(text, [])); } catch (e) {
+  try {
+    ({ adjustments } = parseReview(JSON.stringify(got.value), []));
+  } catch (e) {
     return no(e.message);
   }
   return judged(got, score >= PASS ? 'pass' : 'fault',

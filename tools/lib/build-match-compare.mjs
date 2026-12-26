@@ -3,6 +3,7 @@
 // folder, so no other picture can stand in for the page. On an
 // owner-judged order the owner compares (4xe); else the creative
 // director's seat.
+import { judgingObject } from './judging-object.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -30,8 +31,7 @@ export async function seatVerdict(files, ask, model) {
     model, task: SEAT_TASK, step: 'review',
     files: files.flatMap((f, i) => (f ? [{ name: `${SENT[i]}${
       path.extname(f)}`, bytes: fs.readFileSync(f) }] : [])) });
-  const found = /\{[\s\S]*\}/.exec(String(r.text ?? ''));
-  const v = found ? JSON.parse(found[0]) : {};
+  const v = judgingObject(String(r.text ?? '')) ?? {};
   if (!VERDICTS.includes(v.verdict)) {
     throw new Error('build match: the seat gave no match or differs');
   }

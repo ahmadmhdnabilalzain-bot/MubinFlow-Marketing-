@@ -90,7 +90,8 @@ test('4mq: a refusal writes every reason in full to the run folder',
     assert.match(r.out, /website-concept-refusal\.txt/);
     const long = scriptedAsk(['changes-asked']);
     const ask = (a) => long.ask(a).then((x) => (/^(Ten|\[DATA)/.test(a.task)
-      ? x : { ...x, text: `${x.text}\n${'Reason. '.repeat(400)}END` }));
+      // a ranking is an answer, not a review: it stays as given
+      // a ranking is an answer, not a review: it stays whole
     const w2 = await prepare('b-long2');
     const one = planted(w2, kept, []);
     const r2 = await make(w2, {}, sessions(3, one), ask);

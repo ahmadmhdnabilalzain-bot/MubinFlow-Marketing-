@@ -3,8 +3,8 @@
 // before a picture or a film is paid for and again when it is made, and
 // says what is offered, how it differs, what rings false and what it
 // would ask. Its answer counts only in its fixed shape.
+import { judgingObject } from './judging-object.mjs';
 import { AGAIN } from './strict-answer.mjs';
-import { parseDoc } from './social-layout.mjs';
 import { coverShows } from './social-cover.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { missingPositioning } from './social-positioning.mjs';
@@ -80,9 +80,10 @@ export const shapeFaults = (a) => [
     || a[k].some((x) => typeof x !== 'string')),
   ...['offered', 'differs'].filter((k) => typeof a?.[k] !== 'string')];
 
-const answerOf = (text) => {
-  try { return parseDoc(text); } catch { return null; }
-};
+const answerOf = (text) => judgingObject(text, (a) => {
+  if (shapeFaults(a).length) return undefined;
+  return buyerFaults(a).length ? 'fault' : 'pass';
+});
 
 /** `read({ w, positioning, refused, facts })`: the buyer's answer, asked
  * twice for its shape, else {unread}; null when the order holds no whole

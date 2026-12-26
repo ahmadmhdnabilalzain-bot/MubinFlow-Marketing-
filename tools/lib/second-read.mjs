@@ -4,6 +4,7 @@
 // true to the brief, or a plain question to the client. The same signer
 // then reads the result at the same bar. It happens once for each
 // document of an order; a second stop is told to the owner.
+import { judgingObject } from './judging-object.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -42,9 +43,8 @@ export const caseOf = ({ artifact, brief, body, reasons }) => [
 
 /** The seat's choice from its answer; throws when it is not usable. */
 export function choiceOf(text) {
-  const found = /\{[\s\S]*\}/.exec(text);
-  if (!found) throw new Error('the second read gave no JSON object');
-  const c = JSON.parse(found[0]);
+  const c = judgingObject(text);
+  if (!c) throw new Error('the second read gave no JSON object');
   if (!ROADS.includes(c.road)) {
     throw new Error(`the second read chose no road: ${c.road}`);
   }

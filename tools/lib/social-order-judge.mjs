@@ -1,5 +1,7 @@
 // The words of a post or carousel judged before anything is paid for:
 // the stranger, the buyer and our own checks, in bounded tries (4zd).
+import { byFlag, judgingObject } from './judging-object.mjs';
+import { saidWords } from './strict-answer.mjs';
 import { fileSha } from './build-folder.mjs';
 import { changed } from './really-changed.mjs';
 import { ideaFaults, tourFaults } from './social-idea.mjs';
@@ -32,11 +34,9 @@ const ASK = 'You read this piece. The faults below are what the checks and '
 
 /** A yes or a no is read from `confirmed` alone, never from the words.
  * Without it, or as a yes while faults stand, the answer is unclear. */
-const verdictOn = (faults) => (text) => {
-  let o = null;
-  try { o = JSON.parse(/\{[\s\S]*\}/.exec(String(text))?.[0] ?? 'null'); }
-  catch { o = null; }
-  const words = String(o?.words ?? '').trim();
+export const verdictOn = (faults) => (text) => {
+  const o = judgingObject(String(text), byFlag('confirmed'));
+  const words = saidWords(o?.words);
   const clear = typeof o?.confirmed === 'boolean' && words
     && !(o.confirmed && faults.length);
   // unclear (no flag, or a yes while faults stand): asked again

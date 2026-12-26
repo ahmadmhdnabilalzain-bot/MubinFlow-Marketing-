@@ -32,8 +32,6 @@ export const READ = {
       { w: { picture: 'p' } });
     return strangerFaults(a).length === 0;
   }),
-  'social-buyer': thrown(async (t) =>
-    (await lib('social-buyer')).shapeFaults(json(t)).length === 0),
   'gen-loop-record': thrown(async (t) => {
     const g = await lib('gen-loop-record');
     const took = (f) => { try { f(); return true; } catch { return false; } };
@@ -67,6 +65,19 @@ export const READ = {
   'build-match-compare': thrown(async (t) => !!(await (await lib(
     'build-match-compare')).seatVerdict([], async () => ({ text: t }),
     'm')).verdict),
+  // the buyer through its own reader
+  'social-buyer': thrown(async (t) => {
+    const { buyerFaults, buyerReader } = await lib('social-buyer');
+    const a = await buyerReader(async () => ({ text: t }),
+      {})({ w: { picture: 'p', caption: { en: 'c' } }, positioning: {
+        buyer: { say: 'b' }, today: [{ say: 't' }], cost: [{ say: 'c' }],
+        difference: [{ say: 'd' }] } });
+    // no positioning would read nothing and prove nothing
+    if (a === null) return true;
+    return buyerFaults(a).length === 0;
+  }),
+  'social-order-judge': thrown(async (t) => (await lib('social-order-judge'))
+    .verdictOn([])(t) !== undefined),
   'rule-answer': returns('rule-answer', 'parseRead', [],
     [{ id: 1, text: 'a', notes: [] }]),
   'concept-select': thrown(async (t) => Object.keys((await lib(
@@ -93,6 +104,11 @@ const scored = { score: 8, seen: 'a clear headline',
 const words = { visual: 'v', copy: 'c', critique: 'k' };
 
 /** One answer each reading must take: the probe is alive. */
+/** A good answer quoted by a seat that saw nothing: never a verdict. */
+export const QUOTED = [
+  (good) => `I could not see the piece. The form would be:\n${good}`,
+  (good) => `لم أتمكن من رؤية العمل. الشكل المطلوب:\n${good}`];
+
 export const GOOD = {
   'people-judge': say({ believed: true, youngest: 30, words: 'ok' }),
   'build-match-compare': say({ verdict: 'match' }),
@@ -103,6 +119,7 @@ export const GOOD = {
     logo: { differences: [] } }),
   'document-sheet-talk': say({ lost: [], wrong: [] }),
   'social-stranger': say({ stops: true, puzzling: [] }),
+  'social-order-judge': say({ confirmed: true, words: 'I take it.' }),
   'social-buyer': say({ myBusiness: true, clearInThree: true,
     coverShows: true, offerClear: true, wantsMore: true, stronger: true,
     memorable: true, drama: false, standIns: [], repeats: [], silly: [],

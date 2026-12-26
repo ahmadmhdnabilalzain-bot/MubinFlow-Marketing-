@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { GOOD, READ, WAITS, WAITS_UNFED } from './judge-walk-testkit.mjs';
+import { GOOD, QUOTED, READ, WAITS, WAITS_UNFED }
+  from './judge-walk-testkit.mjs';
 
 const LIB = new URL('./lib/', import.meta.url).pathname;
 const DOOR = new RegExp(['step: [\'"](review|judge|read)[\'"]',
@@ -63,6 +64,15 @@ for (const [name, read] of Object.entries(READ)) {
   test(`${name}: an answer that judges nothing is not taken`, async () => {
     assert.deepEqual(await taken(read), []);
   });
+}
+
+for (const [name, read] of Object.entries(READ)) {
+  test(`${name}: its good answer quoted by a blind seat is not taken`,
+    async () => {
+      for (const quoted of QUOTED) {
+        assert.equal(await read(quoted(GOOD[name])), false);
+      }
+    });
 }
 
 // a probe that takes nothing at all would prove nothing
