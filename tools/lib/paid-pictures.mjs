@@ -13,6 +13,8 @@ import { writeAtomic } from './atomic-write.mjs';
 import { keptAsk } from './bar-keep.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
+import { openRows } from './held-rows.mjs';
+import { jobDir } from './usage.mjs';
 import { openCall } from './paid-job.mjs';
 import { fileRecord } from './prompt-record.mjs';
 import { claim, inProgress } from './paid-jobs.mjs';
@@ -269,11 +271,17 @@ const gateMatter = (a) => `preview-gate:${a.job ?? 'preview'}/${a.piece}`;
 /** True for the spend gate's no: nothing was sent and nothing is owed. */
 export const gateSaidNo = (e) => /usage refused/.test(String(e?.message));
 
+const doorTold = ({ root, job }, why) => !!(root && job) && openRows(
+  path.join(jobDir(root, job), 'order.json'), job).some((r) =>
+  r.matter.startsWith('paid:') && r.why.includes(why));
+
 /** The gate's no on a piece: one open row, with its own reason and what
  * to do. It stays until the picture is made; the clock only looks. */
 export function gateRow(a, e) {
   const why = String(e.message).replace(/^.*?usage refused: /, '')
-    .replace(/; nothing was sent$/, '');
+    .replace(/\)?; nothing was sent\)?$/, '');
+  // one cause, one row: the paid door may have filed this refusal already
+  if (doorTold(a, why)) return;
   fileRow(a, { matter: gateMatter(a), why: `the preview of ${a.piece} waits: `
     + `the spend gate refused the picture (${why}). Raise the cap or lift `
     + 'the hold, then run the picture step again' },

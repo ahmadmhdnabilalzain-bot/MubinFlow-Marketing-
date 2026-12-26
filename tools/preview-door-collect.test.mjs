@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { openRows } from './lib/held-rows.mjs';
+import { jobDir } from './lib/usage.mjs';
 import { out, run, sent, tmp } from './lib/preview-kill-kit.mjs';
 
 for (const [kind, file] of [['concept', 'make-1.png'],
@@ -63,8 +64,13 @@ test('a record that no longer fits its words is refused, with a row',
     assert.equal(out(dir).outcome, 'held');
     assert.match(out(dir).reasons.join(), /no written record/);
     process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
-    const rows = openRows(path.join(dir, 'order.json'), 'INT-test');
+    const rows = openRows(path.join(dir, 'order.json'), 'INT-test')
+      .concat(openRows(path.join(jobDir(process.env.MF_JOBS_ROOT,
+        'INT-test'), 'order.json'), 'INT-test'))
+      .filter((r, n, all) => all.findIndex((x) => x.matter
+        === r.matter) === n);
     // one cause, one row
     assert.deepEqual(rows.map((r) => r.matter.split(':')[0]),
-      ['preview-gate'], JSON.stringify(rows));
+      ['paid'], JSON.stringify(rows));
+    assert.match(rows[0].why, /no written record/);
   });
