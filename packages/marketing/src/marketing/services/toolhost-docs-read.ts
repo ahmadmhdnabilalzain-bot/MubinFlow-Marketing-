@@ -109,7 +109,11 @@ export async function marketingToolRead(env: MarketingToolEnv,
   if (!l.ok) return marketingToolNo("store-failed", l.message);
   const top = marketingPickDoc(l.records,
     { ...marketingRunAt(run), period: run.task.period })?.record;
-  if (!top) return marketingToolNo("no-such-document", "none stored");
+  if (!top) {
+    return marketingToolNo("no-such-document", l.records.length === 0
+      ? "none stored" : `no ${i.artifact} for ${run.task.period} on file: `
+        + "say so and end your run");
+  }
   const now = await ports.clock.now();
   if (!now.ok || !await marketingHandOverRead(ports.store, run.task, top,
     now.instant)) {

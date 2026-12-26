@@ -71,4 +71,18 @@ describe("a paid order with no step", () => {
         "2026-12-06T09:30:00.000Z");
       expect(await rows(r)).toHaveLength(1);
     });
+  it("is begun where the order's own machine says so, and then ends",
+    async () => {
+      const r = await world(true, { service: "organic-social" });
+      const later = "2026-12-06T11:00:00.000Z";
+      await marketingOrdersUnstarted(r.ports.store, CLIENT, later);
+      expect(await rows(r)).toHaveLength(1);
+      await marketingOrdersUnstarted(r.ports.store, CLIENT, later,
+        async (order) => order === "order-2");
+      expect((await rows(r))[0]!.closedAt).toBe(later);
+      const x = await world(true, { service: "organic-social" });
+      await marketingOrdersUnstarted(x.ports.store, CLIENT, later,
+        async () => true);
+      expect(await rows(x)).toEqual([]);
+    });
 });

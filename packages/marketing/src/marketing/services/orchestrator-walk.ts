@@ -13,7 +13,6 @@ import {
 } from "./orchestrator-facts";
 import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingTakeUp } from "./orchestrator-run";
-import { marketingOrdersUnstarted } from "./orchestrator-orders";
 import { marketingMeetingTurn } from "./orchestrator-meeting";
 import { marketingExpertApprovals } from "./queue-expert";
 import {
@@ -80,10 +79,6 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       if (batch === 1) {
         await marketingTakeUp(ports, e.deps, client, period);
-        const now = await ports.clock.now();
-        if (now.ok) {
-          await marketingOrdersUnstarted(ports.store, client, now.instant);
-        }
       }
       const v = await marketingReadView(ports, ports.store, client, period);
       if (!v.ok) return failClosed(e, client, period, v.message);

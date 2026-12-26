@@ -2,6 +2,8 @@
 // then the highest version. A January task reading "latest" never gets
 // December's higher version.
 import { describe, expect, it } from "vitest";
+import { marketingFindDoc }
+  from "../../../src/marketing/services/toolhost-moves";
 import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
 
 const DOC = "creative-direction";
@@ -38,4 +40,18 @@ describe("one finder for every reader", () => {
       const got = await read(p);
       expect(got.talks.map((t) => t.ref?.version)).toEqual([v]);
     });
+});
+
+describe("never a neighbour's month", () => {
+  const rows = (docs: [string | undefined, string | undefined][]) => ({
+    list: async () => ({ ok: true, records: docs.map(([period, job]) => ({
+      record: { period, jobNumber: job, envelope: { artifact: DOC,
+        version: 1 } } })) }) }) as never;
+  const find = (docs: [string | undefined, string | undefined][],
+    at: object) => marketingFindDoc(rows(docs), CLIENT,
+    { artifact: DOC, version: 1 }, { artifact: "copy-deliverable",
+      ...at });
+  it("gives a January step no December plan", async () => {
+    expect(await find([[PERIOD, undefined]], { period: NEXT })).toBeNull();
+  });
 });

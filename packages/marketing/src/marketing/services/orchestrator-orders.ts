@@ -1,7 +1,7 @@
-// A paid order the walk has no step for: an earlier order of the client
-// already has the documents, so none starts by itself. It is never
-// silent: one row to the account manager, closed when a step of the
-// order starts.
+// A paid order nothing has begun: an earlier order of the client already
+// has the documents, so no step of the walk starts by itself, and no
+// machine of its own has run. It is never silent: one row to the account
+// manager, closed when a step or a run of the order begins.
 import type { MarketingStore } from "../ports";
 import { marketingHeldAlarm } from "./talks-held";
 
@@ -28,13 +28,18 @@ async function close(store: MarketingStore, client: string, job: string,
     { ...got.record, closedAt: now }, got.version);
 }
 
+/** True where the order's own machine has a run that names it. */
+export type MarketingBegun = (order: string) => Promise<boolean>;
+
 export async function marketingOrdersUnstarted(store: MarketingStore,
-  client: string, now: string): Promise<void> {
+  client: string, now: string, begun: MarketingBegun = async () => false):
+  Promise<void> {
   const jobs = await store.list(client, "job");
   const named = await started(store, client);
   if (!jobs.ok || named === null) return;
   for (const { record: job } of jobs.records) {
-    if (named.has(job.number)) {
+    if (named.has(job.number)
+      || (job.order !== undefined && await begun(job.order))) {
       await close(store, client, job.number, now);
       continue;
     }

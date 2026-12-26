@@ -66,8 +66,10 @@ type Ref = { artifact: string; version: number };
 
 /** Where a run is: its step, and the order of its task. */
 export const marketingRunAt = (run: { step: MarketingDocAt;
-  task: { jobNumber?: string | undefined } }): MarketingDocAt =>
-  ({ ...run.step, jobNumber: run.task.jobNumber });
+  task: { jobNumber?: string | undefined; period?: string | undefined } }):
+  MarketingDocAt =>
+  ({ ...run.step, period: run.step.period ?? run.task.period,
+    jobNumber: run.task.jobNumber });
 
 /** The stored document a reference names, as every reader picks it. */
 export async function marketingFindDoc(ops: MarketingStoreOps,
