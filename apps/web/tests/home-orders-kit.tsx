@@ -11,8 +11,6 @@ export const state = {
   docs: false,
   job: {} as Record<string, unknown>,
   held: {} as Record<string, string>,
-  timeline: { entries: [] as unknown[], order: undefined as
-    string | undefined },
 };
 export type Row = { id: string; tier: string; state: string;
   stage: string; job: string | null; service?: string;
@@ -24,8 +22,7 @@ export const row = (id: string, o: Partial<Row> = {}): Row => ({ id,
 
 export function reset() {
   Object.assign(state, { orders: [], steps: {}, ended: {},
-    payable: {}, asks: [], docs: false, held: {},
-    timeline: { entries: [], order: undefined } });
+    payable: {}, asks: [], docs: false, held: {} });
 }
 
 export const nextIntl = () => {

@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Card, Frame } from "../../../components/signup/frame";
-import { Received } from "../../../components/signup/received";
 import { signupWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
 import { pageTitle } from "../../../lib/page-title";
@@ -16,11 +15,8 @@ export default async function Invoices({ params }:
   const t = await getTranslations("signup");
   const mine = await w.book.invoices(client);
   const gate = await w.spend(client);
-  // money is in and waits: that is what is said, not that work is unpaid
-  const why = (await w.book.orders(client)).find((o) => o.held)?.held?.why;
   return <Frame title={t("invoices.title")}
-    lead={gate.ok ? t("invoices.open") : why ? "" : t("checkout.held")}>
-    {why ? <Received why={why} /> : null}
+    lead={gate.ok ? t("invoices.open") : t("checkout.held")}>
     <Card>{mine.length === 0 ? <p>{t("invoices.none")}</p>
       : <ul className="flex flex-col gap-2">{mine.map((i) =>
         <li key={i.number} className="flex justify-between text-sm">
