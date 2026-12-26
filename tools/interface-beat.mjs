@@ -111,7 +111,7 @@ export async function fileBeat(file, v, say) {
     ...(ruledOn ? { ruledOn } : {}) });
   const passed = v.outcome === 'ours';
   return stopIfRuled(await pairTalk(file, v, {
-    maker: 'web-developer', say, passed,
+    maker: 'web-developer', say, job: JOB, passed,
     channel: 'interface-beat', handed: `verdict of ${v.date}`,
     words: passed ? 'the blind judge found ours the better'
       : `the blind judge found: ${v.rounds.map((r) => r.reason)

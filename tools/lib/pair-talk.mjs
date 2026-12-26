@@ -6,6 +6,9 @@
 // and the judge confirms that version; else the piece stays held.
 import { fileWork } from './ruling-case.mjs';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -72,12 +75,24 @@ export function stopIfRuled(talk) {
   return talk;
 }
 
+/** The Account Manager has one row, on the beat's own job `job`, for a
+ * ruled talk a side has not confirmed; it goes once both sides have. */
+function tell(job, talk) {
+  const root = process.env.MF_JOBS_ROOT;
+  if (!talk?.ruler || !root || !job) return;
+  const dir = path.join(root, job, 'people');
+  if (talk.state === 'confirmed') return rowGoneIn(dir, talk.id);
+  fs.mkdirSync(dir, { recursive: true });
+  fileHeldIn(dir, { order: job, matter: talk.id, seat: talk.ruler,
+    why: `${talk.id} is held: it is not confirmed by both sides` });
+}
+
 /** Runs the talk on the verdict `v` just filed in `file`. A beat that
  * words its verdict differently says what `passed`, what was found
  * (`words`), and names its own channel, piece and judge. */
 export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   opener = 'creative-director', piece, passed = v.outcome === 'win',
-  words = sentence(v), handed = `round ${v.round}` }) {
+  words = sentence(v), handed = `round ${v.round}`, job }) {
   const rec = readKept(file, {});
   rec.talks ??= [];
   const base = `${piece
@@ -115,5 +130,6 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     console.log(`held: ${e.message}`);
   }
   save();
+  tell(job, talk);
   return talk;
 }
