@@ -231,3 +231,43 @@ for (const who of ['confirm', 'ack', 'have']) {
       assert.deepEqual(at, [0, 10, 60, 360, 720, 1080, 1440, 1800]);
     });
 }
+
+const nothingBack = { throws: boom, 'is blank': nothing };
+for (const [how, broke] of Object.entries(nothingBack)) {
+  clocked(`a ruled remake that ${how}: no try is spent, asked on the clock`,
+    async () => {
+      let down = true;
+      let ruledYet = false;
+      const w = world({
+        adjust: (c) => {
+          if (!String(c.task).includes('The ruling')) {
+            return outcome('draft v1');
+          }
+          return down ? broke(c) : outcome('draft straight');
+        },
+        rule: () => { ruledYet = true; return ruled('Mend it.', false); },
+        confirm: (c, me) => said(ruledYet && me.renders === 2) });
+      const at = await thirty(w, 'adjust');
+      assert.ok(at.filter((m) => m >= 360).length >= 3, `asked at ${at}`);
+      assert.equal(w.renders, 1);
+      assert.equal(w.rows().length, 1);
+      down = false;
+      mock.timers.setTime(START + 36 * 60 * MIN);
+      assert.equal(await w.run(), 'delivered', w.why);
+      assert.equal(w.renders, 2);
+      assert.deepEqual(w.rows(), []);
+    });
+}
+
+clocked('a ruled remake answered in prose: two tries, then held', async () => {
+  const w = world({
+    adjust: (c) => (String(c.task).includes('The ruling') ? 'I will not.'
+      : outcome('draft v1')),
+    rule: () => ruled('Mend it.', false) });
+  await thirty(w, 'adjust');
+  const paid = w.calls.adjust;
+  await thirty(w, 'adjust');
+  assert.equal(w.calls.adjust, paid, 'held: nothing more is asked');
+  assert.equal(w.renders, 1);
+  assert.equal(w.rows().length, 1);
+});
