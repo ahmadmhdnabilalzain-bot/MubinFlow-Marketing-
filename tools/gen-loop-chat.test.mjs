@@ -34,7 +34,8 @@ async function go(held, o = {}, says = []) {
   const s = chatSession(inner(log, says), { services: ["support"],
     config: config(held), ask, gate: o.gate,
     onRecord: (r) => log.rec.push(r) });
-  const end = await withUsage({ job: "J", step: "chat", role: "am", dir: folder() },
+  const end = await withUsage({ job: "J", step: "chat", role: "am",
+    dir: folder() },
     () => s.run({ first: "hello", model: "x",
       emit: (e) => log.said.push(e.text) }));
   return { log, end };
