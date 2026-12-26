@@ -26,6 +26,7 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { homed, rowClosed } from './talk-home.mjs';
+import { talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -279,21 +280,35 @@ export async function settle(talks, spec,
     talks[i] = t;
     await kept(talks, i, spec);
   };
-  while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
-    const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
-      talks[i], spec, at, file);
-    if (m === LATER) break;
-    if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
-    talks[i] = m.talk;
-    // where a client waits, the matter goes up before the third round
-    const again = m.talk.turns.filter((x) => x.kind === 'again').length;
-    if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
-      talks[i] = r.marketingTalkRaise(m.talk).talk;
-    }
-    await kept(talks, i, spec);
-    if (m.stop) throw new Error(m.stop);
-    if (m.held) break;
+  try {
+    await moves();
+  } finally {
+    // however the road then stops (a throw, an exit code, a printed
+    // line): a talk left ruled or silent has told, a closed one is off
+    told(talks[i]);
   }
-  if (!unsettled(talks[i])) rowClosed(talks[i]);
   return talks[i];
+
+  async function moves() {
+    while (talks[i].state !== 'confirmed' || r.marketingTalkDue(talks[i])) {
+      const m = await (talks[i].state === 'confirmed' ? carryOut : move)(r,
+        talks[i], spec, at, file);
+      if (m === LATER) break;
+      if (!m.ok) throw new Error(`talk ${spec.id}: ${m.why}`);
+      talks[i] = m.talk;
+      // where a client waits, the matter goes up before the third round
+      const again = m.talk.turns.filter((x) => x.kind === 'again').length;
+      if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
+        talks[i] = r.marketingTalkRaise(m.talk).talk;
+      }
+      await kept(talks, i, spec);
+      if (m.stop) throw new Error(m.stop);
+      if (m.held) break;
+    }
+  }
+}
+
+function told(t) {
+  if (!unsettled(t)) rowClosed(t);
+  else if (t.ruler !== undefined || silentHeld(t)) talkRow(t);
 }

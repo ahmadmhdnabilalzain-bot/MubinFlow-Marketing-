@@ -87,3 +87,20 @@ test('a talk filed nowhere is refused aloud, never silently', async () => {
     async () => LATER));
   assert.throws(() => cleared(held), /tells nobody/);
 });
+
+// a road may end a held talk with an exit code, `return null` or a printed
+// line: the row is filed as the talk ends, whatever the road does next
+for (const channel of TOOLS) {
+  test(`${channel}: ruled and not met, the road throwing nothing: a row`,
+    async () => {
+      const dir = job();
+      const { talks, save } = talksAt(path.join(dir, 'docs', 'talks.json'));
+      const got = await settle(talks, { ...spec(channel, save,
+        async () => ({ settled: false, words: 'Name the room.' })),
+      spent: true, rule: async () => ({ stands: false, words: 'Name it.' }),
+      have: async () => ({ confirmed: true, words: 'I will.' }),
+      act: async () => LATER });
+      assert.equal(got.stands, false);
+      assert.equal(rows(dir).length, 1);
+    });
+}
