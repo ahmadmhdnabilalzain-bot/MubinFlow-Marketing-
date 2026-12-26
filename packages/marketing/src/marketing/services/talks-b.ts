@@ -20,6 +20,7 @@ import {
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingOneJob } from "./job-of";
 import { marketingKeyedId } from "./common";
+import { marketingKept } from "./talks-read";
 import {
   marketingFitTodo, marketingQuoted, marketingTaskId,
 } from "./orchestrator-todo";
@@ -43,10 +44,8 @@ const talkId = (c: Ctx, p: Point) => marketingKeyedId("talk",
 const refOf = (d: Doc) => ({ artifact: d.envelope.artifact,
   version: d.envelope.version });
 
-async function read(c: Ctx, id: string) {
-  const r = await c.tx.get(c.env.run.client, "consult", id);
-  return r.ok ? r : null;
-}
+const read = (c: Ctx, id: string) =>
+  marketingKept(c.tx, c.env.run.client, "consult", id);
 
 /** A talk that went up goes on with its tasks; any other waits for the
  * seat's own next act, and needs none. */
@@ -75,7 +74,8 @@ function fresh(c: Ctx, p: Point, channel: "review-point" | "return" |
 async function step(c: Ctx, p: Point,
   rule: (t: MarketingTalk) => MarketingTalkMove): Promise<Fail> {
   const got = await read(c, talkId(c, p));
-  if (!got) return null;
+  if (got.is === "unreadable") return failed(got.why);
+  if (got.is === "none") return null;
   const m = rule(got.record);
   return m.ok ? save(c, m.talk, got.version) : null;
 }
@@ -104,7 +104,9 @@ async function judged(c: Ctx, move: Judging): Promise<Fail> {
     if (!p) continue;
     const words = "words" in x ? x.words : undefined;
     const got = await read(c, talkId(c, p));
-    if (!got
+    // the verdict waits: a close over an unread talk would be lost
+    if (got.is === "unreadable") return failed(got.why);
+    if (got.is === "none"
       || !rule(x.how, words ?? p.id)(got.record).ok) continue;
     if (words === undefined) { silent.push(p.id); continue; }
     const bad = await step(c, p, rule(x.how, words));
@@ -143,7 +145,8 @@ async function overridden(c: Ctx, p: Point, items: readonly Item[]):
   const text = decision(p, items);
   if (text === undefined) return failed("no open item for " + p.id);
   const got = await read(c, talkId(c, p));
-  if (!got) {
+  if (got.is === "unreadable") return failed(got.why);
+  if (got.is === "none") {
     const t = fresh(c, p, "override", by, text);
     const w = await c.tx.create(t.client, "consult", t);
     return w.ok ? { id: t.id } : failed(w.message);
@@ -187,8 +190,9 @@ function talksTodo(talks: readonly MarketingTalk[]): string {
 
 /** A task no talk waits on any more is done. */
 async function retire(c: Ctx, id: string): Promise<Fail> {
-  const got = await c.tx.get(c.env.run.client, "task", id);
-  if (!got.ok || got.record.state === "done") return null;
+  const got = await marketingKept(c.tx, c.env.run.client, "task", id);
+  if (got.is === "unreadable") return failed(got.why);
+  if (got.is === "none" || got.record.state === "done") return null;
   const l = await c.tx.list(c.env.run.client, "consult", (t) =>
     (t.askerTask === id || t.consultTask === id)
     && marketingTalkWaits(t).includes(got.record.agent));
@@ -215,10 +219,18 @@ async function taskFor(c: Ctx, talks: readonly MarketingTalk[]):
   return w.ok || w.code === "exists" ? id : null;
 }
 
+/** The talks of `ids`; one unread refuses them all. */
+async function allRead(c: Ctx, ids: readonly string[]) {
+  const got = await Promise.all(ids.map((id) => read(c, id)));
+  const lost = got.find((g) => g.is === "unreadable");
+  if (lost?.is === "unreadable") return failed(lost.why);
+  return got.flatMap((g) => g.is === "found" ? [g] : []);
+}
+
 /** One task for each opener, for all its talks answered now. */
 async function askAll(c: Ctx, ids: readonly string[]): Promise<Fail> {
-  const got = await Promise.all(ids.map((id) => read(c, id)));
-  const all = got.flatMap((g) => g ? [g] : []);
+  const all = await allRead(c, ids);
+  if (!Array.isArray(all)) return all;
   for (const who of new Set(all.map((g) => g.record.asker))) {
     const mine = all.filter((g) => g.record.asker === who);
     const task = await taskFor(c, mine.map((g) => g.record));
@@ -299,8 +311,8 @@ export async function marketingAnswerTalks(env: MarketingToolEnv,
   const later = new Set<string>(next.reviews.map((r) => r.by));
   const notAsked = (who: string) => marketingSignerOnly(next)
     ? who !== MARKETING_ARABIC_REVIEWER : later.has(who);
-  const got = await Promise.all(ids.map((id) => read(c, id)));
-  return askAll(c, got.flatMap((g) => g
-    && g.record.channel === "review-point" && notAsked(g.record.asker)
-    ? [g.record.id] : []));
+  const got = await allRead(c, ids);
+  if (!Array.isArray(got)) return got;
+  return askAll(c, got.flatMap((g) => g.record.channel === "review-point"
+    && notAsked(g.record.asker) ? [g.record.id] : []));
 }

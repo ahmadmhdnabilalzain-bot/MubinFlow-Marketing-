@@ -8,6 +8,7 @@ import {
   marketingCollect, type MarketingWalkEnv,
 } from "./orchestrator-walk";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
+import { marketingKeptAll } from "./talks-read";
 
 /** Runs each turn that is due: queued, held for payment, or failed with
  * a try left. A run that ended with its task still open (the process
@@ -19,10 +20,12 @@ export async function marketingTalkTurns(e: MarketingWalkEnv,
   const store = e.ports.store, retries = e.options.retries ?? 1;
   // no period: only the talks, of whatever period, are taken up
   await marketingCollect(e, client, "");
-  const l = await store.list(client, "task", (t) => t.artifact === "consult"
+  const l = await marketingKeptAll(store, client, "task", (t) =>
+    t.artifact === "consult"
     && (t.state === "queued" || t.state === "failed"
       || (t.state === "blocked" && t.blockedReason === "payment")));
-  if (!l.ok) return w;
+  // unread: the next call runs them; the walk tells after three
+  if (l.is === "unreadable") return w;
   for (const { record: t } of l.records) {
     if (!await marketingFreeTalkTurn(store, client, t.id)) continue;
     if (t.state === "failed") {

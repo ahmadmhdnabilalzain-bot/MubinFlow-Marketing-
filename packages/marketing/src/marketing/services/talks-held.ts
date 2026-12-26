@@ -12,6 +12,9 @@ import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
 
+/** An alarm on a read that kept failing has a subject starting so. */
+export const MARKETING_UNREAD = "unread ";
+
 /** The alarm of this hold of `t`: a later hold has its own. */
 export function marketingTalkHeldSubject(t: MarketingTalk): string {
   const n = marketingTalkRetries(t);
@@ -102,6 +105,8 @@ export async function marketingTalkHeldRelease(store: MarketingStoreOps,
       marketingTalkRetry(record, at, { by, words }), version);
     if (!w.ok) return false;
   }
+  // a read that failed is asked again by the clock: the answer is noted
   return l.records.length + owed.records.length > 0
-    || alarm.shelf !== undefined;
+    || alarm.shelf !== undefined
+    || alarm.subject.startsWith(MARKETING_UNREAD);
 }

@@ -1,6 +1,7 @@
 // The engine's list of open steps for a view, with the triggers that
 // call for work. The reviewers asked are those in scope; a version that
 // carries Arabic is marked so, and the engine adds the Arabic editor.
+import { marketingKeptAll } from "./talks-read";
 import {
   marketingPeriodHas, type MarketingStoredDocument,
 } from "@payroll/contract";
@@ -85,17 +86,19 @@ export async function marketingTriggers(ops: MarketingStoreOps,
   Promise<MarketingTrigger[]> {
   const out: MarketingTrigger[] = withDeclared(v,
     marketingPlanTriggers(released(v)));
-  const ev = await ops.list(v.client, "callback-event");
+  const ev = await marketingKeptAll(ops, v.client, "callback-event");
+  if (ev.is === "unreadable") throw new Error(ev.why);
   const through = await letThrough(ops, v.client);
-  for (const e of ev.ok ? ev.records.map((r) => r.record) : []) {
+  for (const e of ev.records.map((r) => r.record)) {
     if (!through(e)) continue;
     if (e.kind === "deauthorisation" || e.kind === "data-deletion") {
       out.push({ artifact: "escalation", key: e.id, period: v.period,
         from: { event: e.kind } });
     }
   }
-  const asked = await ops.list(v.client, "client-request");
-  for (const r of asked.ok ? asked.records.map((x) => x.record) : []) {
+  const asked = await marketingKeptAll(ops, v.client, "client-request");
+  if (asked.is === "unreadable") throw new Error(asked.why);
+  for (const r of asked.records.map((x) => x.record)) {
     if (!marketingPeriodHas(v.period, marketingGulfDay(r.at))) continue;
     out.push({ artifact: "work-request", key: r.id, period: v.period,
       from: { event: "client-request" } });

@@ -93,7 +93,7 @@ async function waitsForColleague(p: Ports, client: string, id: string) {
 /** The talk is still this seat's to move: queued again, or, its turns
  * used up, held and told. */
 async function askAgain(p: Ports, task: MarketingTask) {
-  if (!(await marketingTalkTurns(p.store, task)).spent) {
+  if (!(await marketingTalkTurns(p.store, task))?.spent) {
     await marketingSetTask(p.store, task.client, task.id, "queued");
     return;
   }
@@ -138,8 +138,10 @@ async function finish(p: Ports, d: Deps, task: MarketingTask,
     return "not-started";
   }
   const waits = await waitsForColleague(p, client, task.id);
-  const owed = waits ? []
-    : (await marketingTalksOwed(p.store, task)).map((c) => c.id);
+  const talks = waits ? [] : await marketingTalksOwed(p.store, task);
+  // unread: nothing is kept of the run, so the walk takes it up again
+  if (talks === null) return "pending";
+  const owed = talks.map((c) => c.id);
   const again = owed.length > 0 && marketingTalkTask(task);
   if (!r.ok) {
     await failedRun(p, task, owed.length > 0

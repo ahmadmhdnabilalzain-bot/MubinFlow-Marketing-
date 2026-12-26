@@ -17,22 +17,24 @@ import {
   marketingOk, marketingRefuse, type MarketingStore,
 } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingKept, marketingUnreadTell } from "./talks-read";
 import type { MakeAttempt } from "./make-attempts";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 
-async function kept(store: MarketingStore, client: string, id: string):
-  Promise<MarketingTalk | undefined> {
-  const r = await store.get(client, "consult", id);
-  return r.ok ? r.record : undefined;
-}
+const kept = (store: Pick<MarketingStore, "get">, client: string,
+  id: string) => marketingKept(store, client, "consult", id);
 
 /** Stored as it is, whether new or moved on. */
 async function save(store: MarketingStore, t: MarketingTalk) {
   return store.transaction(t.client, async (tx) => {
-    const now = await tx.get(t.client, "consult", t.id);
-    const w = now.ok ? await tx.replace(t.client, "consult", t, now.version)
+    const now = await kept(tx, t.client, t.id);
+    if (now.is === "unreadable") {
+      return marketingRefuse("store-failed", now.why);
+    }
+    const w = now.is === "found"
+      ? await tx.replace(t.client, "consult", t, now.version)
       : await tx.create(t.client, "consult", t);
     return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
       w.message);
@@ -42,8 +44,17 @@ async function save(store: MarketingStore, t: MarketingTalk) {
 /** A shelf in the store, under `client`: for the talks of a gate that
  * reads one client's piece, so that a restart takes them up. */
 export function marketingStoreTalks(store: MarketingStore, client: string,
-  of: { jobNumber?: string; order?: string } = {}): MarketingTalkShelf {
-  return { get: (id) => kept(store, client, id),
+  of: { jobNumber?: string; order?: string } = {},
+  now: () => Date = () => new Date()): MarketingTalkShelf {
+  return { get: async (id) => {
+    const got = await kept(store, client, id);
+    if (got.is !== "unreadable") {
+      return got.is === "found" ? got.record : undefined;
+    }
+    // a shelf has no third answer: it throws, and the gate holds
+    await marketingUnreadTell(store, client, now().toISOString());
+    throw new Error(got.why);
+  },
     put: async (t) => {
       const w = await save(store, { ...of, ...t, client });
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
@@ -68,9 +79,15 @@ const intakeId = (client: string, order: string) =>
  * reviewer; `silent` where the talk waits and the agent said nothing. */
 export async function marketingIntakeAsked(store: MarketingStore,
   c: { client: string; order: string; words?: string | undefined;
-    at: string }): Promise<{ open: string[]; silent: boolean }> {
-  const t = await kept(store, c.client, intakeId(c.client, c.order));
-  if (!t) return { open: [], silent: false };
+    at: string }):
+  Promise<{ open: string[]; silent: boolean } | { unread: string }> {
+  const got = await kept(store, c.client, intakeId(c.client, c.order));
+  if (got.is === "unreadable") {
+    await marketingUnreadTell(store, c.client, c.at);
+    return { unread: got.why };
+  }
+  if (got.is === "none") return { open: [], silent: false };
+  const t = got.record;
   // ruled not to stand: the maker's words on what it did are its act
   if (marketingTalkDue(t)) {
     const words = c.words?.trim();
@@ -102,7 +119,13 @@ export async function marketingIntakeJudged(store: MarketingStore,
   if (!c.enough && !refusal) {
     throw new Error("the reviewer gave no words on what is missing");
   }
-  let t = marketingTalkVerdict(await kept(store, c.client, id), { id,
+  const got = await kept(store, c.client, id);
+  if (got.is === "unreadable") {
+    await marketingUnreadTell(store, c.client, c.at);
+    return { enough: false, held: got.why };
+  }
+  const was = got.is === "found" ? got.record : undefined;
+  let t = marketingTalkVerdict(was, { id,
     client: c.client, channel: "intake-review", opener: INTAKE_ASKS,
     answerer: INTAKE_ANSWERS, at: c.at, words: c.words,
     open: c.enough ? null : refusal! });
@@ -149,8 +172,11 @@ async function follow(env: MarketingToolEnv, t: MarketingTalk,
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingRefuse("store-failed", "no clock");
   const r = await env.ports.store.transaction(t.client, async (tx) => {
-    const had = await tx.get(t.client, "consult", t.id);
-    if (!had.ok) {
+    const had = await kept(tx, t.client, t.id);
+    if (had.is === "unreadable") {
+      return marketingRefuse("store-failed", had.why);
+    }
+    if (had.is === "none") {
       const made = await tx.create(t.client, "consult", t);
       if (!made.ok) return marketingRefuse("store-failed", made.message);
     }
@@ -168,15 +194,28 @@ const stored = (env: MarketingToolEnv, a: MakeAttempt) =>
   kept(env.ports.store, env.run.client,
     marketingAttemptTalkId(env.run.client, a.piece, a.asset));
 
+/** Files the row of a read that keeps failing, by the run's clock. */
+async function tell(env: MarketingToolEnv) {
+  const now = await env.ports.clock.now();
+  if (now.ok) {
+    await marketingUnreadTell(env.ports.store, env.run.client, now.instant);
+  }
+}
+
 /** Why this call must carry `words`: a talk on the asset waits for the
  * caller's own answer (the maker) or confirmation (the reviewer). */
 export async function marketingAttemptOwes(env: MarketingToolEnv,
   i: Pick<MarketingMediaMakeInput, "piece" | "asset" | "words">):
   Promise<string | null> {
   if (i.words?.trim() || i.asset === undefined) return null;
-  const t = await kept(env.ports.store, env.run.client,
+  const got = await kept(env.ports.store, env.run.client,
     marketingAttemptTalkId(env.run.client, i.piece, i.asset));
-  if (!t || t.ruler !== undefined) return null;
+  if (got.is === "unreadable") {
+    await tell(env);
+    return `${got.why}: nothing is made or accepted; try again`;
+  }
+  if (got.is === "none" || got.record.ruler !== undefined) return null;
+  const t = got.record;
   const owed = t.state === "open" ? t.to
     : t.state === "answered" ? t.asker : null;
   return owed !== env.run.agent ? null : "a talk on this asset waits for "
@@ -187,8 +226,12 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
 /** The maker's next attempt answers the reviewer's refusal. */
 export async function marketingAttemptAnswered(env: MarketingToolEnv,
   a: MakeAttempt, words: string | undefined): Promise<void> {
-  const t = await stored(env, a);
-  if (!t || t.state !== "open" || t.ruler !== undefined
+  const got = await stored(env, a);
+  // unread: the talk stays open and owed, so it holds what it holds
+  if (got.is === "unreadable") return tell(env);
+  if (got.is === "none") return;
+  const t = got.record;
+  if (t.state !== "open" || t.ruler !== undefined
     || t.to !== env.run.agent) return;
   // made from another task: the one asking for it is done, or it would
   // pay for the same thing again
@@ -206,7 +249,12 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   words?: string):
   Promise<void> {
   const id = marketingAttemptTalkId(env.run.client, a.piece, a.asset);
-  const was = await stored(env, a);
+  const got = await stored(env, a);
+  if (got.is === "unreadable") {
+    await tell(env);
+    throw new Error(`the verdict was not filed: ${got.why}`);
+  }
+  const was = got.is === "found" ? got.record : undefined;
   const now = await env.ports.clock.now();
   if (!now.ok) return;
   const t = marketingTalkVerdict(was, { id, client: env.run.client,

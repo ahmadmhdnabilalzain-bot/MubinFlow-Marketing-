@@ -21,6 +21,7 @@ import {
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
+import { marketingUnreadTell } from "./talks-read";
 
 /** What a walk is made of. */
 export type MarketingWalkEnv = {
@@ -82,7 +83,16 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       }
       const v = await marketingReadView(ports, ports.store, client, period);
       if (!v.ok) return failClosed(e, client, period, v.message);
-      const trig = await marketingTriggers(ports.store, v.view);
+      const trig = await marketingTriggers(ports.store, v.view)
+        .catch((x: Error) => x.message);
+      const clock = await ports.clock.now();
+      // every read that keeps failing has its row, whoever met it
+      if (clock.ok) {
+        await marketingUnreadTell(ports.store, client, clock.instant);
+      }
+      if (typeof trig === "string") {
+        return failClosed(e, client, period, trig);
+      }
       const s = marketingStepsOf(v.view, trig);
       if (!s.ok) return failClosed(e, client, period, s.message);
       const at = await ports.clock.now();

@@ -121,8 +121,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function review(st: State, at: string, words?: string) {
     d.step?.("checking-brief");
     const talk = { client: st.client, order: st.order, at };
-    const { open, silent } = await marketingIntakeAsked(d.ports.store,
+    const asked = await marketingIntakeAsked(d.ports.store,
       { ...talk, words });
+    if ("unread" in asked) return { error: asked.unread };
+    const { open, silent } = asked;
     if (silent) return { silent: true as const };
     const input = { ...reviewInput(
       await marketingWithoutRemoved(d.profile, st)),

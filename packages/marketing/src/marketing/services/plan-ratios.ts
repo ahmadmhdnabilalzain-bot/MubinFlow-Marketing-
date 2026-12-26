@@ -7,6 +7,7 @@ import { PROFILES, shapeFor } from "@payroll/marketing-delivery-profiles";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
 import type { MarketingToolEnv } from "./toolhost-types";
+import { marketingKeptAll } from "./talks-read";
 
 /** The placement a kind of post takes a picture at. */
 const USE: Record<string, string> = { static: "feed",
@@ -49,10 +50,10 @@ export async function marketingPlanRatioCheck(env: MarketingToolEnv,
   const piece = (i.document.body as Body).piece;
   const key = env.run.step.key ?? env.run.task.key;
   if (piece?.kind !== "picture" || key === undefined) return null;
-  const l = await tx.list(env.run.client, "document", (d) =>
+  const l = await marketingKeptAll(tx, env.run.client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
-  if (!l.ok) return null;
+  if (l.is === "unreadable") return marketingRefuse("not-ready", l.why);
   for (const r of l.records) {
     const slot = marketingSlotOf(r.record.body, key);
     const gap = slot && marketingPlanRatioGap(piece.ratios ?? [], slot);

@@ -11,6 +11,7 @@ import {
   marketingPeriodOf, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
+import { marketingKeptAll } from "./talks-read";
 
 /** The day in Dubai of an instant: the contract's one reading. */
 export const marketingGulfDay = marketingDubaiDay;
@@ -62,9 +63,10 @@ export async function marketingPeriodAt(
   if (scopes.ok && scopes.records.length > 0) {
     return latestStart(scopes.records.map((r) => r.record.period));
   }
-  const tasks = await ops.list(client, "task", (t) => holds(t.period));
-  return tasks.ok ? latestStart(tasks.records.map((r) => r.record.period))
-    : null;
+  const tasks = await marketingKeptAll(ops, client, "task",
+    (t) => holds(t.period));
+  if (tasks.is === "unreadable") throw new Error(tasks.why);
+  return latestStart(tasks.records.map((r) => r.record.period));
 }
 
 /** The period the set-up is about: the one that holds `day`, else the

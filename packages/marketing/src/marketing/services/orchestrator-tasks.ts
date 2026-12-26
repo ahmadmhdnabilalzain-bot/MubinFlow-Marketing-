@@ -160,6 +160,10 @@ retries: number, now: string): Promise<Step> {
   // a talk still owed has its own turns, whatever the retries
   const owed = marketingTalkTask(task)
     ? await marketingTalkTurns(tx, task) : undefined;
+  if (owed === null) {
+    return say({ kind: "stopped", task: task.id, first: false,
+      why: "its talks could not be read" });
+  }
   const begun = owed?.begun === true;
   if (!owed?.spent && ((open && (runs <= retries || begun))
     || (task.state === "done" && begun))) {

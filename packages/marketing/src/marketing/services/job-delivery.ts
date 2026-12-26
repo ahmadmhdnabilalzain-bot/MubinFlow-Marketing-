@@ -21,6 +21,7 @@ import { marketingAskAdjustmentIn, marketingRecordHosting }
   from "./job-launch";
 import { marketingStepAgent, type MarketingStepAgent }
   from "./step-agents";
+import { marketingKeptAll } from "./talks-read";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Env = MarketingJobEnv;
@@ -65,10 +66,13 @@ export async function marketingBuildFactsOf(s: Reads, client: string,
   job: string, period: string, extra: MarketingJobFacts = {}):
   Promise<MarketingBuildFacts> {
   const service = marketingServiceOf("website-build");
-  const docs = await s.list(client, "document", (d) => d.jobNumber === job
+  const docs = await marketingKeptAll(s, client, "document", (d) =>
+    d.jobNumber === job
     && d.envelope.artifact === "website-motion-choice");
-  const top = docs.ok ? docs.records.map((d) => d.record)
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0] : undefined;
+  // a motion choice unread would ask for fewer documents: hold
+  if (docs.is === "unreadable") throw new Error(docs.why);
+  const top = docs.records.map((d) => d.record)
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
   const motion = (top?.body as { choice?: { motion?: string } } | undefined)
     ?.choice?.motion;
   const held = marketingConditions({ inScope: service ? [service] : [],
@@ -83,9 +87,10 @@ export async function marketingBuildFactsOf(s: Reads, client: string,
  * the job's documents and the payment of its own order. */
 export async function marketingMayBuild(s: Reads, client: string,
   job: string, f: MarketingBuildFacts): Promise<MarketingStartResult> {
-  const docs = await s.list(client, "document",
+  const docs = await marketingKeptAll(s, client, "document",
     (d) => d.jobNumber === job);
-  const have = docs.ok ? docs.records.map((d) => haveOf(d.record)) : [];
+  if (docs.is === "unreadable") throw new Error(docs.why);
+  const have = docs.records.map((d) => haveOf(d.record));
   const pay = await marketingOrderFacts(s, client, job);
   return marketingCanStart("website-build", have, { scope: f.scope,
     period: f.period, conditions: f.conditions,
