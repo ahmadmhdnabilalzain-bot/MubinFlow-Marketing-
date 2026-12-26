@@ -5,6 +5,7 @@
 // planned and one picked, a second agent scores it to 90 and it is
 // adjusted. Nothing here asks the client. Every call is metered under the
 // order's spend rule, its answer kept, and held by 4ts like any review.
+import { Refused } from './talk-ruling.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -103,7 +104,9 @@ async function gated(ask, name, spec, check) {
         .join('\n- ')}\nAnswer the whole corrected JSON.` });
     ({ out, bad } = parsed(text, name, check));
   }
-  if (bad.length) throw new Error(`${name} does not stand: ${bad.join('; ')}`);
+  if (bad.length) {
+    throw new Refused(`${name} does not stand: ${bad.join('; ')}`);
+  }
   return out;
 }
 
