@@ -32,6 +32,7 @@ function world() {
     confirm: async () => (w.quiet ? '' : w.said),
     rule: async () => ruled('Say only what the facts hold.', false),
     have: async () => had('I have the ruling.') };
+  w.io = io;
   w.talk = () => JSON.parse(fs.readFileSync(kept, 'utf8')).talks[0];
   w.run = () => {
     const before = fs.existsSync(kept)
@@ -78,4 +79,25 @@ test('a release reaches it; the director\'s yes, in their words, ends it',
     const made = w.made;
     await w.run();
     assert.ok(made > 0);
+  });
+
+test('a release with a change is one new rewrite, told the words',
+  async () => {
+    const w = world();
+    const asked = [];
+    const rewrite = w.io.rewrite;
+    w.io.rewrite = async (name, asks) => {
+      asked.push(String(asks));
+      return rewrite();
+    };
+    await w.run().catch(() => {});
+    const [row] = w.rows();
+    const made = w.made;
+    await releaseRow(w.order, 'INT-c', { matter: row.matter,
+      words: 'Cut the claim.', by: 'account-manager' });
+    w.said = YES;
+    await w.run();
+    await w.run();
+    assert.equal(w.made, made + 1, 'one release, one rewrite');
+    assert.match(asked.at(-1), /Cut the claim\./);
   });
