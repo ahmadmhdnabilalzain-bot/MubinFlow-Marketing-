@@ -20,8 +20,11 @@ export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + 'files you returned, first withdraw the finding on purpose, on its own '
   + 'line: Withdrawn: <why it no longer stands>\n';
 
-/** True where the review takes its finding back, in words. */
-const withdrawn = (text) => /^\W*Withdrawn:\W*[\p{L}\p{N}]/imu.test(text);
+/** True where the review takes its finding back, in words on that line:
+ * not an empty line, a dash, or the note's own placeholder. */
+const withdrawn = (text) => [...text.matchAll(
+  /^[ \t>*_#`-]*Withdrawn[ \t*_]*:(.*)$/gim)].some(([, why]) =>
+  /[\p{L}\p{N}]/u.test(why.replace(/<[^>]*>/g, '')));
 
 /** The open talk a pass may not close: it passes the very files returned
  * and withdraws nothing, so unchanged work would pass as changed. */

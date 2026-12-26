@@ -181,3 +181,24 @@ test('open-talk: page A left open stays open when page B runs later',
     assert.notEqual(a.state, 'confirmed', 'B ended A');
     assert.equal(a.replacedBy, undefined);
   });
+
+test('media-review: an empty withdrawal is no withdrawal', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'empty-w-'));
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, '{"jobNumber":"J1"}');
+  const file = path.join(dir, 'a.png');
+  fs.writeFileSync(file, 'take 1');
+  const run = (text) => mediaTalk({ a: { role: 'creative-director',
+    maker: 'film-editor', job: 'J1', order, step: 'pictures',
+    piece: 'item-1', media: [file], out: path.join(dir, 'review.md') },
+  text, returned: returnedBy(text),
+  say: async (who, c) => makerWords(c.task) });
+  await run('The sign is cut off.\nVerdict: returned');
+  for (const none of ['Withdrawn:', 'Withdrawn: —',
+    'Withdrawn: <why it no longer stands>']) {
+    const got = await run(`${none}\nVerdict: pass`);
+    assert.notEqual(got.talk.state, 'confirmed', none);
+  }
+  const ar = await run('Withdrawn: اللافتة كاملة\nVerdict: pass');
+  assert.equal(ar.talk.state, 'confirmed');
+});
