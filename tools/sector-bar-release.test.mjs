@@ -110,11 +110,13 @@ const rows = (w) => (read(w.file).approvals ?? [])
   .filter((r) => r.kind === 'held' && r.seat === 'web-developer');
 
 /** A site held after its repairs: `w.run(beaten)` is one more step. */
-async function heldSite() {
+async function heldSite(mute = false) {
   const w = world();
+  w.mute = mute;
   w.builds = 1;
   const maker = async ({ differences } = {}) => {
     w.told = differences;
+    (w.all ??= []).push(differences);
     w.builds += 1;
     put(path.join(w.dir, 'build', 'index.html'),
       `<!doctype html><p>${w.builds}</p>`);
@@ -123,8 +125,22 @@ async function heldSite() {
       body: {} } };
   };
   w.asked = [];
+  const seat = (beaten) => {
+    const base = judge(beaten, [], w.asked);
+    return async (q) => {
+      const say = (text) => ({ model: 'claude-opus-5-6', costUsd: 0, text });
+      if (q.step === 'talk' && q.task.includes('Having seen the changed')) {
+        return say(w.judge === 'no' ? JSON.stringify({ settled: false,
+          words: 'The type is still small.' }) : '');
+      }
+      if (q.step === 'talk' && q.task.includes('this ruling') && w.mute) {
+        return say(JSON.stringify({ confirmed: false, words: 'Again.' }));
+      }
+      return base(q);
+    };
+  };
   w.run = (beaten) => barCompareStep({ file: w.file, jobNumber: 'J1',
-    maker, flow, deps: deps(w, judge(beaten, [], w.asked)) });
+    maker, flow, deps: deps(w, seat(beaten)) });
   for (let i = 0; i <= BAR_REPAIRS + 1; i += 1) await w.run(0);
   assert.equal(rows(w).length, 1, 'held with one row');
   return w;
@@ -157,11 +173,36 @@ test('released, the builder gets the ruling and the words', async () => {
   assert.deepEqual(rows(w), []);
 });
 
-test('released and still weak: its repairs again, then one row', async () => {
+const ticks = async (w) => {
+  for (let i = 0; i < 5; i += 1) await w.run(0);
+  return [w.builds, rows(w).length];
+};
+
+test('released without a yes: nothing is built', async () => {
+  const w = await heldSite(true);
+  const builds = w.builds;
+  await release(w);
+  assert.deepEqual(await ticks(w), [builds, 1]);
+});
+
+test('released, a silent judge buys no second build', async () => {
   const w = await heldSite();
   const builds = w.builds;
   await release(w);
-  for (let i = 0; i <= BAR_REPAIRS + 2; i += 1) await w.run(0);
-  assert.equal(w.builds, builds + BAR_REPAIRS);
-  assert.equal(rows(w).length, 1);
+  assert.deepEqual(await ticks(w), [builds + 1, 1]);
 });
+
+test('the judge says no: a second build with every word, then one row',
+  async () => {
+    const w = await heldSite();
+    const builds = w.builds;
+    await release(w);
+    w.judge = 'no';
+    w.all = [];
+    assert.deepEqual(await ticks(w), [builds + 2, 1]);
+    for (const said of w.all) {
+      assert.match(said, /It goes back\./);
+      assert.match(said, /releasing the hold: Make the type larger\./);
+    }
+    assert.match(w.all[1], /The type is still small\./);
+  });

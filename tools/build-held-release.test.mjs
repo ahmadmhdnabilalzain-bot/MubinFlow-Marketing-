@@ -42,6 +42,12 @@ const answer = (w, q) => {
     return JSON.stringify({ verdict: w.verdict ?? 'differs',
       note: 'the headline' });
   }
+  if (q.task.includes('Having seen the changed build')) {
+    return w.judge === 'no' ? JSON.stringify({ settled: false,
+      words: 'The headline is still small.' })
+      : w.judge === 'yes' ? JSON.stringify({ settled: true,
+        words: 'This now meets it.' }) : '';
+  }
   if (q.task.includes('"stands"')) return ruled('My decision.', w.stands);
   if (!q.task.includes('this ruling')) return 'Understood.';
   if (w.yes === 'dies') throw new Error('the run stopped here');
@@ -55,8 +61,12 @@ function builder(w) {
   w.builds = 1;
   return async ({ differences } = {}) => {
     w.told = differences;
+    (w.all ??= []).push(differences);
     w.builds += 1;
-    put(path.join(w.dir, 'build', 'index.html'), `<h1>${w.builds}</h1>`);
+    const page = path.join(w.dir, 'build', 'index.html');
+    put(page, w.blank
+      ? `${fs.readFileSync(page, 'utf8')}\u200b<!-- ${w.builds} -->`
+      : `<h1>${w.builds}</h1>`);
     return { records: [{ artifact: 'website-build', buildDir: 'build',
       finished: `r${w.builds}` }], doc: { envelope: { version: 1 },
       body: {} } };
@@ -189,17 +199,59 @@ test('the words of a release reach the builder whole, on a confirmed '
   assert.match(w.told, /account-manager, releasing the hold: Ask again\./);
 });
 
-test('released and still differing: two builds, then one row', async () => {
-  const w = await against();
+/** Three more ticks: what was bought and how many rows stand. */
+async function ticks(w) {
+  for (let i = 0; i < 3; i += 1) await run(w);
+  return [w.builds, heldRows(w).length];
+}
+
+test('released without a yes: nothing is built, over three ticks',
+  async () => {
+    const w = world(false);
+    await run(w);
+    const builds = w.builds;
+    await release(w);
+    assert.deepEqual(await ticks(w), [builds, 1]);
+    assert.ok(read(w.file).buildMatchTold, 'the order stays told');
+  });
+
+for (const judge of ['silent', 'yes']) {
+  test(`one build, and a judge who is ${judge} buys no second`, async () => {
+    const w = await against();
+    const builds = w.builds;
+    w.judge = judge;
+    assert.deepEqual(await ticks(w), [builds + 1, 1]);
+  });
+}
+
+test('the judge says no: a second build with every word, then one row',
+  async () => {
+    const w = await against();
+    const builds = w.builds;
+    w.judge = 'no';
+    w.all = [];
+    assert.deepEqual(await ticks(w), [builds + 2, 1]);
+    for (const said of w.all) {
+      assert.match(said, /My decision\./);
+      assert.match(said, /releasing the hold: Ask again\./);
+    }
+    assert.doesNotMatch(w.all[0], /still small/);
+    assert.match(w.all[1], /The headline is still small\./);
+    w.asked = [];
+    await run(w);
+    assert.deepEqual(w.asked, []);
+  });
+
+test('a build that looks the same is no new work', async () => {
+  const w = world(false);
+  w.yes = true;
+  await run(w);
+  await release(w);
+  // the builder's work differs in bytes alone, and the comparison passes it
   const builds = w.builds;
+  Object.assign(w, { blank: true, verdict: 'match', judge: 'no' });
   assert.equal((await run(w)).ok, false);
-  assert.equal(w.builds, builds + 2);
-  assert.deepEqual(heldRows(w).map((r) => r.to), ['account-manager']);
-  w.asked = [];
-  assert.equal((await run(w)).ok, false);
-  assert.equal((await run(w)).ok, false);
-  assert.deepEqual([w.asked, w.builds], [[], builds + 2], 'bought again');
-  assert.equal(heldRows(w).length, 1);
+  assert.deepEqual([w.builds, heldRows(w).length], [builds + 1, 1]);
 });
 
 test('held and not released, nothing is built', async () => {

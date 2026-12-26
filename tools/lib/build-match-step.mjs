@@ -12,7 +12,9 @@ import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
-import { released, rowFiled } from './build-release.mjs';
+import { keepRound, released, roundBuild, rowFiled, roundOf, shownNow,
+  unchanged } from './build-release.mjs';
+import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
   withRuling } from './build-talk.mjs';
@@ -111,15 +113,9 @@ function tell(file, note) {
     record: buildRecordOf(order).stamp, note, at: uae(Date.now()) } });
 }
 
-/** Each paid attempt is on the order before it is paid, so a failed or
- * unconnected one counts and a crash never pays it again for free. */
-const tried = (order, kind, stamp) => list(order.buildMatchTries)
-  .filter((t) => t.kind === kind && (!stamp || t.record === stamp));
-function note(file, kind) {
-  const order = readOrder(file);
-  writeOrder(file, { ...order, buildMatchTries: [...list(order.buildMatchTries),
-    { kind, record: buildRecordOf(order).stamp, at: uae(Date.now()) }] });
-}
+const KEY = 'buildMatchTries';
+const tried = (order, kind, stamp) => triedCount(order, KEY, kind, stamp);
+const note = (file, kind) => noteTry(file, KEY, kind);
 
 const still = (why) => ({ ok: false, code: 'failed', told: true,
   message: `build-match: ${why}` });
@@ -134,12 +130,7 @@ const differsStill = (what) => 'the built pages still differ from the '
 const heard = (ctx) => buildTalks(ctx, 'build-match',
   matched(list(readOrder(ctx.file).buildMatch).at(-1)));
 
-/** A release gives the repairs anew: only those since the last count. */
-const repairsLeft = (file) => {
-  const all = list(readOrder(file).buildMatchTries);
-  const since = all.slice(all.findLastIndex((t) => t.kind === 'release') + 1);
-  return since.filter((t) => t.kind === 'repair').length < REPAIRS;
-};
+const repairsLeft = (file) => repairsSince(file, KEY, REPAIRS);
 /** The open talk is ruled; a repair still to be paid for is said so. */
 const ruled = (ctx, why) => (repairsLeft(ctx.file)
   ? buildRuled(ctx, 'build-match', `The builder has not repaired it: ${why}. `
@@ -169,8 +160,7 @@ async function comparedOf({ file, jobNumber, deps }) {
   const have = standing(readOrder(file), file);
   if (have) return { entry: have };
   const stamp = buildRecordOf(readOrder(file)).stamp;
-  const left = () => COMPARES - tried(readOrder(file), 'compare',
-    stamp).length;
+  const left = () => COMPARES - tried(readOrder(file), 'compare', stamp);
   const failed = (why) => `the build could not be compared in ${COMPARES} `
     + `tries: ${why}`;
   if (left() <= 0) return { out: give(file, failed('each try failed')) };
@@ -187,9 +177,10 @@ async function comparedOf({ file, jobNumber, deps }) {
  * { out } that ends the step. */
 async function oneRepair(ctx, entry) {
   const { file } = ctx;
+  const was = shownNow(ctx);
   let again = await rebuild(ctx, entry);
-  const same = () => buildOf(readOrder(file), file)?.sha256
-    === entry.build?.sha256;
+  // nothing a visitor can see is no new work
+  const same = () => shownNow(ctx) === was;
   if (again.ok) {
     await heard(ctx);
     // the same files again: comparing them would pay for the same answer
@@ -215,14 +206,40 @@ async function oneRepair(ctx, entry) {
 const made = (again) => ({ rebuilt: true,
   ...(again.doc ? { doc: again.doc } : {}) });
 
+/** The released round is over: held, one row, nothing more is bought. */
+async function roundOver(ctx, entry) {
+  keepRound(ctx, 'build-match');
+  note(ctx.file, 'spent');
+  await ruled(ctx, 'the release has had its builds');
+  return { out: passed(ctx.file) ? { ok: true }
+    : give(ctx.file, differsStill(entry.note)) };
+}
+
+/** A build of the released round, as oneRepair returns it. */
+async function inRound(ctx, entry) {
+  if (entry.verdict === 'match' && !unchanged(ctx, 'build-match')) {
+    keepRound(ctx, 'build-match');
+    await heard(ctx);
+    return { out: { ok: true } };
+  }
+  const { again, over } = await roundBuild(ctx, 'build-match', entry.note,
+    (words) => {
+      note(ctx.file, 'repair');
+      return repair(ctx, withRuling(entry.note, words));
+    });
+  if (again?.ok) return { built: made(again) };
+  const ended = over ? await roundOver(ctx, entry) : null;
+  return again ? { out: again } : ended;
+}
+
 /** True where a release sends the build back: the order is told no longer,
  * and the repairs are counted anew from here. */
-function reopened(ctx, told) {
+function reopened(ctx) {
   if (!released(ctx, 'build-match')) return false;
   const { buildMatchTold: _was, ...order } = readOrder(ctx.file);
-  writeOrder(ctx.file, { ...order, buildMatchTries: [
-    ...list(order.buildMatchTries),
-    { kind: 'release', record: told.record, at: uae(Date.now()) }] });
+  writeOrder(ctx.file, order);
+  note(ctx.file, 'release');
+  keepRound(ctx, 'build-match', { built: 0 });
   return true;
 }
 
@@ -230,13 +247,13 @@ function reopened(ctx, told) {
  * asked, and a ruling that the build stands then lets it on. null: the
  * release sends the build back to the builder. */
 async function heldStill(ctx, told) {
-  const again = reopened(ctx, told);
+  // no build before the yes: the release is taken up only once it is in
   try { await buildAsked(ctx, 'build-match'); } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
     return still(e.message);
   }
   if (passed(ctx.file)) return { ok: true };
-  if (again) return null;
+  if (reopened(ctx)) return null;
   // a confirmed ruling that the build does not stand keeps its row
   await buildRuled(ctx, 'build-match', told.note);
   return passed(ctx.file) ? { ok: true } : still(told.note);
@@ -258,6 +275,7 @@ async function stepped(ctx) {
   const order = readOrder(file);
   if (!matchDue(order)) {
     // a passed and confirmed build is never opened again
+    keepRound(ctx, 'build-match');
     if (!buildRecordOf(order) || !passed(ctx.file)) await heard(ctx);
     return { ok: true, note: 'build-match: not due' };
   }
@@ -279,6 +297,12 @@ async function compared(ctx) {
   for (;;) {
     const { entry, out } = await comparedOf(ctx);
     if (out) return { ...out, ...built };
+    if (roundOf(ctx, 'build-match') && !passed(file)) {
+      const turn = await inRound(ctx, entry);
+      if (turn.out) return { ...turn.out, ...built };
+      built = turn.built;
+      continue;
+    }
     // the seat reads the answer; after three rounds the manager rules
     await heard(ctx);
     if (entry.verdict === 'match' || passed(file)) {

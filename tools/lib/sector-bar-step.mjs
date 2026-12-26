@@ -8,10 +8,12 @@
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { repair } from './build-match-step.mjs';
-import { released, rowFiled } from './build-release.mjs';
+import { keepRound, released, roundBuild, rowFiled, roundOf, unchanged }
+  from './build-release.mjs';
+import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
-import { buildRuled, buildTalks, owedRuling, ranked, withRuling }
-  from './build-talk.mjs';
+import { buildAsked, buildRuled, buildTalks, owedRuling, ranked,
+  withRuling } from './build-talk.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { uae } from './make-util.mjs';
@@ -117,26 +119,17 @@ export function fileCompare(order, entry) {
 const reasons = (entry) => entry.returns.map((r) =>
   `${r.seat}: ${r.why}`).join(' | ');
 
-function note(file, kind) {
-  const order = readOrder(file);
-  const stamp = buildRecordOf(order).stamp;
-  writeOrder(file, { ...order, barTries: [...list(order.barTries),
-    { kind, record: stamp, at: uae(Date.now()) }] });
-}
-
-const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
-  t.kind === kind && (!stamp || t.record === stamp)).length;
+const KEY = 'barTries';
+const note = (file, kind) => noteTry(file, KEY, kind);
+const tries = (order, kind, stamp) => triedCount(order, KEY, kind, stamp);
 
 /** The talk brought up to the latest comparison on file. */
 const heard = (ctx) => buildTalks(ctx, 'bar-compare',
   ranked(list(readOrder(ctx.file).barCompare).at(-1)));
+/** A released round is talked of by its ruler alone until it passes. */
+const unlessRound = (ctx) => (roundOf(ctx, BAR) ? null : heard(ctx));
 
-/** A release gives the repairs anew: only those since the last count. */
-const repairsLeft = (ctx) => {
-  const all = list(readOrder(ctx.file).barTries);
-  const since = all.slice(all.findLastIndex((t) => t.kind === 'release') + 1);
-  return since.filter((t) => t.kind === 'repair').length < BAR_REPAIRS;
-};
+const repairsLeft = (ctx) => repairsSince(ctx.file, KEY, BAR_REPAIRS);
 /** The open talks are ruled; a repair still to be paid for is said so. */
 const ruled = (ctx, why) => (ctx.maker && repairsLeft(ctx)
   ? buildRuled(ctx, 'bar-compare', `The builder has not repaired it: ${why}. `
@@ -146,12 +139,46 @@ const ruled = (ctx, why) => (ctx.maker && repairsLeft(ctx)
 const passed = (ctx, entry) => ruledOn(readOrder(ctx.file), 'bar-compare',
   entry.record);
 
+/** The released round is over: held, nothing more is bought. */
+async function roundOver(ctx, why) {
+  keepRound(ctx, BAR);
+  note(ctx.file, 'spent');
+  await ruled(ctx, 'the release has had its builds');
+  pageHeld(ctx.file, ctx.jobNumber);
+  return failed(`${why}; it goes back to the seats named`);
+}
+
+/** A build of the released round on the builder's reasons `told`. */
+async function inRound(ctx, told, why) {
+  const { again, over } = await roundBuild(ctx, BAR, why, (words) => {
+    note(ctx.file, 'repair');
+    return repair(ctx, withRuling(told, words));
+  });
+  if (again?.ok) {
+    return { ok: true, rebuilt: true,
+      ...(again.doc ? { doc: again.doc } : {}) };
+  }
+  const ended = over ? await roundOver(ctx, why) : null;
+  return again ?? ended;
+}
+
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
   const why = entry.why ?? 'the site is below the middle of its '
     + `references or fails a point (${reasons(entry)})`;
-  if (released(ctx, BAR)) note(ctx.file, 'release');
+  // no build before the yes
+  try { await buildAsked(ctx, BAR); } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    return failed(e.message);
+  }
+  if (released(ctx, BAR)) {
+    note(ctx.file, 'release');
+    keepRound(ctx, BAR, { built: 0 });
+  }
+  if (ctx.maker && mine.length && roundOf(ctx, BAR) && !passed(ctx, entry)) {
+    return inRound(ctx, mine.map((r) => r.why).join('; '), why);
+  }
   if (!ctx.maker || mine.length === 0 || !repairsLeft(ctx)) {
     await ruled(ctx, 'no repair is left for the builder');
     pageHeld(ctx.file, ctx.jobNumber);
@@ -169,7 +196,7 @@ async function sendBack(ctx, entry) {
     }
     return again;
   }
-  await heard(ctx);
+  await unlessRound(ctx);
   return { ok: true, rebuilt: true,
     ...(again.doc ? { doc: again.doc } : {}) };
 }
@@ -240,6 +267,7 @@ async function stepped(ctx) {
   const contact = await contacted(ctx);
   if (!contact.ok || contact.rebuilt) return contact;
   if (!barDue(order, file)) {
+    keepRound(ctx, BAR);
     await heard(ctx);
     return reviewed(ctx);
   }
@@ -252,7 +280,7 @@ async function stepped(ctx) {
   const have = list(order.barCompare).findLast((e) => e.record === stamp
     && e.build?.sha256 === sha);
   if (have) {
-    await heard(ctx);
+    await unlessRound(ctx);
     return sendBack(ctx, have);
   }
   if (tries(order, 'compare', stamp) >= COMPARES) {
@@ -263,7 +291,13 @@ async function stepped(ctx) {
   note(file, 'compare');
   const entry = await compare(ctx, got);
   writeOrder(file, fileCompare(readOrder(file), entry));
+  if (entry.weaker) {
+    await unlessRound(ctx);
+    return sendBack(ctx, entry);
+  }
+  if (unchanged(ctx, BAR)) return roundOver(ctx, 'nothing seen changed');
+  keepRound(ctx, BAR);
   await heard(ctx);
   // the reviewer's look is the next run of this step
-  return entry.weaker ? sendBack(ctx, entry) : { ok: true };
+  return { ok: true };
 }
