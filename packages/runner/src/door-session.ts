@@ -18,11 +18,6 @@ import type { ModelSession } from "./types";
 
 /** The system text of a call with the door's knowledge: the rules,
  * the step's guides, the call's own system, then the pack list. */
-/** The point ids of the bar this call was asked with; none, then none. */
-const barIds = (k: object): string[] => (k as {
-  bar?: { points: { id: string }[] };
-}).bar?.points.map((p) => p.id) ?? [];
-
 export const knowledgeSystem = (system: string,
   k: { prefix: string; tail: string; order?: string; guides?: string;
     barBlock?: string; stepGuides?: boolean;
@@ -52,8 +47,7 @@ export function doorSession(inner: ModelSession,
       const system = knowledgeSystem(r.system, k);
       const model = marketingModelNow(spec.model ?? r.model);
       end = await leadCache([k.prefix, system], model, (started) =>
-        barless(guideless(inner), said, barIds(k))
-          .run({ ...r, model, system, started,
+        barless(guideless(inner), said).run({ ...r, model, system, started,
           first: knowledgeMessage(r.first, k) }));
       // `images`: the pictures the call carried (fix-seat-sees)
       // `wrote`: a loop seat's work is in its tool inputs, not its answer

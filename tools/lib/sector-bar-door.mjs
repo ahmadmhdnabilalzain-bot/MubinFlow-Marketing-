@@ -171,13 +171,23 @@ export function takeBar(a, ids) {
     && !UNJUDGED.test(words)));
 }
 
+/** The point ids a run's own messages list; none listed, none; a run that
+ * carries no message of its own (undefined) is not asked to know them. */
+function askedIn(r) {
+  if (r.system === undefined) return undefined;
+  return [r.system, r.first].filter((t) => typeof t === 'string')
+    .flatMap((t) => t.split('### The points, by number\n').slice(1))
+    .flatMap((part) => [...part.split('\n\n')[0]
+      .matchAll(/^- ([a-z0-9-]+-\d+):/gm)].map((m) => m[1]));
+}
+
 /** An agent's session with the block taken off its messages and kept in
  * `said`: its run returns no text of its own. */
-export function barless(session, said, ids) {
+export function barless(session, said) {
   return { run: (r) => session.run({ ...r, emit: (e) => {
     if (e.kind !== 'message') return r.emit(e);
     const at = { text: e.text };
-    const got = takeBar(at, ids);
+    const got = takeBar(at, askedIn(r));
     said.push(...Object.entries(got).map(([k, v]) => `${k}: ${v}`));
     return at.text === '' ? undefined : r.emit({ ...e, text: at.text });
   } }) };

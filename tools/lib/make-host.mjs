@@ -191,8 +191,7 @@ export function metered(inner, spec, deps, lc) {
       barJudge: barJudged(spec) },
     async (k) => {
       const said = [];
-      const end = await barless(guideless(inner), said,
-        k.bar?.points.map((p) => p.id) ?? []).run({ ...r, model,
+      const end = await barless(guideless(inner), said).run({ ...r, model,
         ...sentOf(spec, r, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
