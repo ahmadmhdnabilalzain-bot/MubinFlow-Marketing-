@@ -11,6 +11,7 @@ import path from 'node:path';
 import { judged, takeBar, withOrderFile } from './lib/sector-bar-door.mjs';
 import { withOutcome } from './lib/run-outcome.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-held-'));
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
@@ -56,6 +57,15 @@ test('a maker step refused after the re-ask is one row, never a crash',
     assert.equal(again.code, 'held');
     assert.equal(rows(file).length, 1);
     assert.equal(rows(file)[0].history, undefined);
+    // the way back: the answer to the row's alarm releases it, and the
+    // step runs again
+    await releaseRow(file, 'INT-held-maker', { matter: r.held[0].matter,
+      words: 'run it again', by: 'account-manager' });
+    assert.deepEqual(rows(file), []);
+    const back = await run(file, 'website-concept', 'INT-held-maker',
+      (k) => `the work${barAnswer(k)}`, []);
+    assert.equal(back.ok, true);
+    assert.deepEqual(rows(file), []);
   });
 
 test('a judge who saw nothing is asked once more, then one row',
