@@ -2,6 +2,7 @@
 // our orders, so a call-back that never came loses no payment; a paid
 // order whose work was not handed over is handed over; and every sum
 // that differs from what was asked is put before our team, once.
+import { secondsOf } from "@payroll/marketing-signup";
 import type { Order } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { tellOnce } from "./build-record";
@@ -52,6 +53,7 @@ async function overOrders(h: ProdHost, w: SignupWorld, client: string) {
       const still = await w.book.order(client, o.id);
       if (still?.held) await w.onHeld(still);
     }
+    if (secondsOf(o).length > 0) await w.onHeld(o);
     for (const d of o.differs ?? []) {
       await tell(h, client, o.id, d.session, lineOf(o, d));
     }

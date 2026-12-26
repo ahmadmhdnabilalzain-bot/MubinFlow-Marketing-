@@ -10,7 +10,7 @@ const ORDER = `${CLIENT}-study-order`;
 const paid = { id: "cs_1", payment_status: "paid", amount_total: 5000,
   currency: "aed", metadata: { client: CLIENT, order: ORDER } };
 
-async function held(services: object) {
+async function held(services: object, kind = "payment-held") {
   const h = await host(await freshDb(), { http: { stripe: async () => ({
     status: 200, body: JSON.stringify({ data: [paid],
       has_more: false }) }) } } as never, { secrets: { ...FULL.secrets,
@@ -21,11 +21,12 @@ async function held(services: object) {
     mobile: "+971500000000", createdAt: h.time.iso() });
   const w = await signupOf(h);
   await w.book.saveOrder({ id: ORDER, client: CLIENT, tier: "standard",
-    ...services, lines: [{ kind: "service", description: "Work",
+    lines: [{ kind: "service", description: "Work",
       quantity: 1, unitFils: 5000, netFils: 5000 }], netFils: 5000,
     grossFils: 5000, creditFils: 0, state: "awaiting-payment",
     session: "cs_1", notices: [], createdAt: h.time.iso(),
     period: { start: "2026-12-08", end: "2026-12-08", days: 1 } });
+  await w.book.amend(CLIENT, ORDER, services);
   await paymentsStep(h).run();
   const asked: { seat: string; task: string }[] = [];
   const seat = async () => async (a: { seat: string; task: string }) => {
@@ -36,7 +37,7 @@ async function held(services: object) {
     .find((s) => s.id === "team-decide")!;
   await step.run();
   await step.run();
-  return asked.filter((a) => a.task.includes("payment-held"));
+  return asked.filter((a) => a.task.includes(kind));
 }
 
 describe("a held payment", () => {
@@ -49,5 +50,14 @@ describe("a held payment", () => {
     const asked = await held({});
     expect(asked.map((a) => a.seat)).toEqual(["account-manager"]);
     expect(asked[0]!.task).toContain("names no service");
+  });
+  it("a second payment is put to them too, with both sums", async () => {
+    const asked = await held({ service: "website", state: "paid",
+      session: "cs_0", grossFils: 7000, netFils: 7000, lines: [{
+      kind: "service", description: "Work", quantity: 1, unitFils: 7000,
+      netFils: 7000 }] }, "payment-twice");
+    expect(asked.map((a) => a.seat)).toEqual(["account-manager"]);
+    expect(asked[0]!.task).toContain("AED 70.00");
+    expect(asked[0]!.task).toContain("AED 50.00");
   });
 });
