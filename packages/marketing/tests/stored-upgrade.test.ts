@@ -10,7 +10,7 @@ import { marketingStoreOps }
 
 const AT = "2026-12-01T09:00:00Z";
 const ID = "3b241101-e2bb-4255-8caf-4136c566a962";
-const order = { id: ID, client: "mubinflow-ae-site",
+const order = { id: ID, client: "nakhla-site",
   route: "website", state: "paid", inquiry: "A new site",
   estimate: { sheetDate: "2026-12-01", rateDate: "2026-12-01",
     price: "100.00", roundsSold: 1,
@@ -18,7 +18,7 @@ const order = { id: ID, client: "mubinflow-ae-site",
   terms: { version: "v1", wordingHash: "a".repeat(64), at: AT,
     by: { role: "client-owner", name: "Owner", userId: ID } },
   charge: ID, paidAt: AT, roundsUsed: 1, changes: [], openedAt: AT };
-const routing = { client: "mubinflow-ae-site", jobNumber: "C-0001-J001",
+const routing = { client: "nakhla-site", jobNumber: "C-0001-J001",
   n: 1, request: "Add a shop", reason: "not-a-revision",
   state: "quoted", askedAt: AT, priceFils: 50000, quotedAt: AT };
 
@@ -57,25 +57,25 @@ describe("a stored record of the old shape", () => {
 });
 
 describe("the retired key cameBy (LEDGER 5di)", () => {
-  const profile = { client: "mubinflow-ae-site", cameBy: "self-serve" };
+  const profile = { client: "nakhla-site", cameBy: "self-serve" };
   const ops = (record: object) => marketingStoreOps(() => new Map([[
-    "profile", new Map([["mubinflow-ae-site",
+    "profile", new Map([["nakhla-site",
       { version: 1, record }]])]]) as never);
 
   it("is dropped on a read at self-serve only", async () => {
     expect(marketingUpgradeStored("profile", profile))
-      .toEqual({ client: "mubinflow-ae-site" });
+      .toEqual({ client: "nakhla-site" });
     expect(marketingStoredRefusal("profile", profile)).toBe(null);
-    const got = await ops(profile).get("mubinflow-ae-site", "profile",
-      "mubinflow-ae-site");
+    const got = await ops(profile).get("nakhla-site", "profile",
+      "nakhla-site");
     expect(got.ok && "cameBy" in got.record).toBe(false);
   });
   it("is refused by name at any other value, on every read", async () => {
     const old = { ...profile, cameBy: "proposal" };
     const store = ops(old);
     for (const got of [
-      await store.get("mubinflow-ae-site", "profile", "mubinflow-ae-site"),
-      await store.list("mubinflow-ae-site", "profile"),
+      await store.get("nakhla-site", "profile", "nakhla-site"),
+      await store.list("nakhla-site", "profile"),
     ]) {
       expect(got).toMatchObject({ ok: false, code: "invalid-record" });
       expect(JSON.stringify(got)).toContain("cameBy");
@@ -84,7 +84,7 @@ describe("the retired key cameBy (LEDGER 5di)", () => {
   it("is refused in a new write, whatever it holds", async () => {
     const store = marketingStoreOps(() => new Map() as never);
     for (const cameBy of ["self-serve", "proposal"]) {
-      const got = await store.create("mubinflow-ae-site", "profile",
+      const got = await store.create("nakhla-site", "profile",
         { ...profile, cameBy } as never);
       expect(got).toMatchObject({ ok: false, code: "invalid-record" });
     }

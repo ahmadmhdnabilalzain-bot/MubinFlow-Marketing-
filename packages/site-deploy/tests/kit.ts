@@ -1,6 +1,7 @@
 // Shared by the tests: a made-up client, a vault that holds a made-up
 // key, and a scripted stand-in for each host. Nothing here makes a
 // live call.
+import { OWN_SITE_ORDER } from "../src/own-site";
 import type {
   MarketingAdapterCapability, MarketingSecrets,
 } from "@payroll/marketing/marketing";
@@ -96,4 +97,4 @@ export const file = (path: string, s: string) =>
   ({ path, bytes: enc(s) });
 
 /** Our own site's order with the owner's yes: the one that goes live. */
-export const OWN = { order: "mubinflow-ae-site", ownerYes: "t" };
+export const OWN = { order: OWN_SITE_ORDER, ownerYes: "t" };

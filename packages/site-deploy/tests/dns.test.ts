@@ -1,3 +1,4 @@
+import { OWN_SITE_ORDER } from "../src/own-site";
 import { describe, expect, it } from "vitest";
 import {
   applyPlan, cloudflareDns, hashOf, isMail, mailDiff, NEVER_TOUCHED,
@@ -6,7 +7,7 @@ import {
 } from "../src";
 
 // our own site, with the owner's yes: the one DNS we write
-const OWN = { order: "mubinflow-ae-site", ownerYes: "t" };
+const OWN = { order: OWN_SITE_ORDER, ownerYes: "t" };
 import { on, reply, scripted } from "./kit";
 
 const r = (type: string, name: string, content: string, id: string,

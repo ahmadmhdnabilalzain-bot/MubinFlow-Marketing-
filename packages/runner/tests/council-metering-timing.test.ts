@@ -1,4 +1,4 @@
-// Two faults of the paid council run of order mubinflow-ae-site: its
+// Two faults of a paid council run: its
 // seats' calls never reached the order's usage log (LEDGER 4la), and
 // its Opus draft was stopped by a limit that did not fit the work.
 import { barLines } from "./with-order";

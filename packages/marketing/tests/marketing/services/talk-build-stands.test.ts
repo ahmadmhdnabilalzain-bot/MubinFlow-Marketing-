@@ -9,7 +9,7 @@ import { marketingCouncilTalk, type MarketingCouncilSay } from
   "../../../src/marketing/services/talks-c";
 import { marketingMemoryStore } from "../../../src/marketing/memory/store";
 
-const C = "mubinflow-ae-site";
+const C = "nakhla-site";
 const I = { client: C, job: "C-0001-J001", round: 1,
   maker: "web-developer", reviewer: "quality-reviewer",
   now: "2026-12-25T09:00:00.000Z" };

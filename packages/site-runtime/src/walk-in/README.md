@@ -1,8 +1,7 @@
 # Walk-in opening
 
 A hinged 3D folio whose screens the visitor walks into. One JSON file
-directs it (shape: `spec.ts`; example:
-`jobs/mubinflow-ae-site/walk-in/walk-in.json`). Leaves show in list
+directs it (shape: `spec.ts`). Leaves show in list
 order; each `id` is the product's address (`#/id`).
 
 ## Commands (from `packages/site-runtime`)

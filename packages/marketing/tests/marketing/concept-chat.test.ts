@@ -2,8 +2,7 @@
 // more is asked what is missing; the agent names the closest concept and
 // the exact change; one `concept-adjust` is filed only after the
 // client's yes. A wish for a third set is met with a question, never a
-// flat refusal. The agent's words are scripted here; the live agent is
-// run in lab/w-site-mubinflow/4rq-chat-run.txt.
+// flat refusal. The agent's words are scripted here.
 import { describe, expect, it } from "vitest";
 import {
   marketingConceptChat, marketingMemoryStore, marketingOpenJob,

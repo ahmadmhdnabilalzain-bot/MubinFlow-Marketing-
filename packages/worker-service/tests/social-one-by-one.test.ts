@@ -1,6 +1,7 @@
 // LEDGER 4wr: in the owner's social test order pieces are made one at a
 // time; the next is not made until the owner approves or comments, and
 // the comments feed it. Nothing is approved by silence.
+import judged from "../../../org/judged-runs.json";
 import { describe, expect, it, vi } from "vitest";
 import { openSocialOrder } from "../src/social-order-store";
 import { memoryRecords } from "../src/records";
@@ -86,7 +87,10 @@ describe("our own order", () => {
   });
   it("planted: the flag alone pays for nothing", async () => {
     expect(await run("o1", true)).toBe(0);
-    expect(await run("mubinflow-ae-site", true)).toBe(0);
+    // listed, but for another service
+    const other = judged.runs.find((r) => "order" in r
+      && r.service !== "social-content") as { order: string };
+    expect(await run(other.order, true)).toBe(0);
     expect(await run("mubinflow-social-1", false)).toBe(0);
   });
 });

@@ -200,7 +200,8 @@ describe("silence approves a piece", () => {
       expect((await piece(p))?.clientApproval?.name).toBe("Silence rule");
       // the filed run is rewritten only when asked (PROOF=1)
       if (process.env.PROOF) {
-        fs.writeFileSync(new URL("../../../lab/w-site-mubinflow/4ry-run.txt",
+        fs.writeFileSync(new URL(
+          "../../../docs/verification/silence-4ry-run.txt",
           import.meta.url), `4ry: one piece, fake clock\n${
           log.join("\n")}\n`);
       }

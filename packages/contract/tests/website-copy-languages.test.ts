@@ -1,15 +1,13 @@
 // LEDGER 5bf: website text is held by language code. An old record is
 // converted once, loses nothing and is never rewritten on disk.
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { marketingCopyByLanguage }
   from "../src/marketing-website-copy-languages";
 import { MarketingStoredDocument }
   from "../src/marketing-product-stored";
+import { oldCopy } from "./old-copy-kit";
 
-const file = new URL("../../../jobs/mubinflow-ae-site/docs/website-copy"
-  + ".json", import.meta.url);
-const own = () => JSON.parse(readFileSync(file, "utf8")).body;
+const own = () => oldCopy().body;
 
 /** The page rows and legal changes a converted copy holds. */
 type Words = { body: string; seoTitle: string; seoDescription: string };
@@ -49,7 +47,7 @@ describe("an old two-language website copy", () => {
 
 describe("an old record at the store's check (5bf)", () => {
   const stored = () => {
-    const doc = JSON.parse(readFileSync(file, "utf8"));
+    const doc = oldCopy();
     return { client: doc.envelope.client, envelope: doc.envelope,
       body: doc.body };
   };
