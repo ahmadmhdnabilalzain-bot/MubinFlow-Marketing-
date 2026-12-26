@@ -30,6 +30,10 @@ export function rework({ record, write, check, save, by, taker }) {
     if (!made) return undefined;
     now = made;
     const author = by ?? t.to;
+    // the one it replaces stays in the talk's history
+    t.turns.push({ by: author, kind: 'event',
+      text: `The version before:\n${latest(t, record)}`,
+      at: new Date().toISOString() });
     t.turns.push({ by: author, kind: 'event', text: `${FILED}${made}`,
       at: new Date().toISOString() });
     // words returned are filed as the answerer's: only its own are
