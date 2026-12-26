@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { marketingIsPieceDocument } from "@payroll/engine/marketing";
 import {
   marketingChanges, marketingMakePosts, marketingPieceIdOf,
-  marketingRecordAct,
+  marketingRecordAct, 
 } from "@payroll/marketing/marketing";
 import { drive } from "@payroll/marketing-pilot";
 import { planned } from
@@ -117,7 +117,42 @@ export async function month() {
     records: sending(memoryRecords()) });
   await tickUntilQuiet(svc);
   const session1 = sessions(p, d(have))("owner")!;
-  return { p, store, prompts, post, asksAgain, svc, clock: c, session: session1,
+  /** Exports the files of the month's signed design, so that the
+   * service's own post maker builds its post; returns how it is asked. */
+  const ownPost = async () => {
+    const all = await store.list(CLIENT, "document");
+    const design = (all.ok ? all.records : []).map((r) => r.record)
+      .find((d) => d.envelope.artifact === "design-deliverable")!;
+    for (const platform of ["instagram", "tiktok", "facebook", "x",
+      "linkedin", "snapchat"]) {
+      await marketingRecordAct(store, { client: CLIENT,
+        piece: marketingPieceIdOf(CLIENT, design.key!, "slot"),
+        pass: "video-deliverable", n: 1, act: "export", engine: "resolve",
+        device: "test", machineMs: 1,
+        file: `${CLIENT}/media/${platform}.jpg`,
+        profile: `${platform}.carousel-item`, outcome: "done",
+        at: "2026-12-06T09:00:00Z" });
+    }
+    const why = await marketingMakePosts(store as never, CLIENT);
+    return { key: design.key!, asked: () => asked(design.key!), why };
+  };
+  /** The post of a slot and the asking open on it. */
+  const asked = async (key: string) => {
+    const l = await store.list(CLIENT, "action");
+    const a = (l.ok ? l.records : []).map((r) => r.record).find((x) =>
+      x.item?.id === key && x.payload.type === "post"
+      && ["stored", "held", "awaiting-holder"].includes(x.state));
+    return a && a.payload.type === "post"
+      ? { action: a.id, post: a.payload.ref } : undefined;
+  };
+  const designs = async () => {
+    const all = await store.list(CLIENT, "document");
+    return (all.ok ? all.records : []).map((r) => r.record)
+      .filter((d) => d.envelope.artifact === "design-deliverable")
+      .map((d) => `${d.key ?? ""} v${d.envelope.version} ${
+        d.envelope.status}`);
+  };
+  return { p, store, prompts, post, asksAgain, ownPost, designs, svc, clock: c, session: session1,
     changes: marketingChanges(p.ports as never),
     ticks: async () => { for (let i = 0; i < 3; i += 1) {
       c.hours(1); await tickUntilQuiet(svc); } } };

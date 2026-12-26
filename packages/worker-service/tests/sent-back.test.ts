@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
-  marketingPeriodAt, marketingRequestRevision,
+  marketingAnswerAlarm, marketingPeriodAt, marketingRequestRevision,
 } from "@payroll/marketing/marketing";
 import { CLIENT, month, reached } from "./sent-back-rig";
 
@@ -57,6 +57,16 @@ describe("a change the client asks", () => {
     await ask(W1, one, randomUUID());
     await m.ticks();
     expect(await reached(m, W1, from)).toMatchObject({ rows: 1 });
+    // answered through the real door; on a new version the same words
+    // are a new request
+    const open = await m.store.list(CLIENT, "alarm",
+      (a) => a.subject.startsWith("sent back "));
+    expect(await marketingAnswerAlarm(m.store, CLIENT, "talk-held",
+      open.ok ? open.records[0]!.record.subject : "", m.clock.at(),
+      "account-manager", { kind: "action", words: "Called them." }))
+      .toEqual({ ok: true });
+    await ask(W1, await m.asksAgain(one.post), randomUUID());
+    expect(await reached(m, W1, from)).toMatchObject({ rows: 2 });
 
     const again = await m.post(2);
     await ask("one small change first", again, randomUUID());

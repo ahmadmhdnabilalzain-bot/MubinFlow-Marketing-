@@ -30,7 +30,13 @@ export const MarketingClientChange = z.strictObject({
     { message: "the client owner asks for a change" }),
   about: z.discriminatedUnion("type", [
     z.strictObject({ type: z.literal("piece"), post: MarketingId,
-      action: MarketingId }),
+      action: MarketingId,
+      /** The post's own document, gone back to its maker with these
+       * words. Absent: no maker takes it, and a person is told. */
+      returned: z.strictObject({ artifact: MarketingArtifactId,
+        version: z.number().int().min(1),
+        key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/)
+          .optional() }).optional() }),
     z.strictObject({ type: z.literal("document"),
       artifact: MarketingArtifactId, version: z.number().int().min(1),
       period: MarketingPeriod.optional(),

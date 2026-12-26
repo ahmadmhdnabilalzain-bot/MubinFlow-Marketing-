@@ -132,13 +132,12 @@ async function orderFor(d: Deps, a: RevisionAsk,
     reason: v.reason, reasonData: v.message,
     wordsData: a.words, state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });
-  // a change already taken with these words is that request pressed again
+  // a change already taken on this very asking is that press again
   const taken = await d.store.list(a.client, "client-change", (c) =>
-    c.about.type === "piece" && c.about.post === a.piece
-    && c.wordsData === a.words);
+    c.about.type === "piece" && c.about.action === a.action);
   if (w.ok && !(taken.ok && taken.records.length)) {
-    // the same words on the same piece are one row, however often sent
-    const same = marketingPrint(Buffer.from(`${a.piece}\n${a.words}`));
+    // one asking of one version is one row, however often pressed
+    const same = marketingPrint(Buffer.from(a.action));
     await marketingSentBackRow(d.store, a.client, `past allowance ${same}`,
       "The client asks a change past what the package includes.", a.words,
       (d.now ?? (() => new Date().toISOString()))(), v.message);

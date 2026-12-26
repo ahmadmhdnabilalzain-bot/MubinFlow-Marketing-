@@ -93,9 +93,12 @@ function returned(s: MarketingStep, v: MarketingView):
 async function withTheirs(tx: MarketingStoreOps, client: string,
   s: MarketingStep, back: MarketingReturned | undefined) {
   if (!back || s.kind !== "submit") return back;
-  const sent = await tx.list(client, "client-change", (c) =>
-    c.about.type === "document" && c.about.artifact === s.artifact
-    && c.about.version === s.version && c.about.key === s.key);
+  const sent = await tx.list(client, "client-change", (c) => {
+    // the document itself, or the post that was made from it
+    const of = c.about.type === "document" ? c.about : c.about.returned;
+    return of?.artifact === s.artifact && of.version === s.version
+      && of.key === s.key;
+  });
   const last = sent.ok ? sent.records.map((r) => r.record)
     .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
   return last ? { ...back, theirs: last.wordsData } : back;

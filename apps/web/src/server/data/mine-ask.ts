@@ -16,7 +16,8 @@ type Entry = { client: string; kind: string; id: string; for: string;
   canAct: boolean; why: { message: string };
   prepared: Record<string, any> };
 
-type Returns = Map<string, { words: string; at: string }[]>;
+type Returns = Map<string,
+  { words: string; at: string; maker: boolean }[]>;
 
 /** What the client has said to each piece it sent back, oldest first. */
 async function returnsOf(k: HostKit, client: string): Promise<Returns> {
@@ -25,7 +26,7 @@ async function returnsOf(k: HostKit, client: string): Promise<Returns> {
   for (const c of l.ok ? l.records.map((r) => r.record) : []) {
     if (c.about.type !== "piece") continue;
     out.set(c.about.post, [...(out.get(c.about.post) ?? []),
-      { words: c.wordsData, at: c.at }]);
+      { words: c.wordsData, at: c.at, maker: !!c.about.returned }]);
   }
   for (const v of out.values()) v.sort((a, b) => a.at.localeCompare(b.at));
   return out;
@@ -39,7 +40,8 @@ PostView | null {
     words: String(p.words ?? ""), media: Array.isArray(p.media)
       ? p.media.map(String) : [], dueAt: String(p.dueAt ?? ""),
     state: String(p.state ?? ""), version: returned.length + 1,
-    returned };
+    returned: returned.map(({ words, at }) => ({ words, at })),
+    withMaker: returned.at(-1)?.maker === true };
 }
 
 /** Every entry of the queue that is the client's to act on. */
