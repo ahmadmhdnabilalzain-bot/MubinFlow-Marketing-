@@ -33,6 +33,9 @@ import {
   MARKETING_CONFIRM_HINT, MARKETING_NOT_YET, marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
+import { marketingFormFiled } from "./intake-chat-order-form";
+import { marketingBriefHash } from "./intake-chat-brief";
+import { marketingSiteKept } from "./intake-chat-study";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
@@ -153,7 +156,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
      * for this brief and the word is taken on the deliverable list as
      * it now is. The turn keeps the exact words and the time. */
-    async confirm(client: string, typed: string, click = false) {
+    async confirm(client: string, typed: string, click = false,
+      who: { by?: string | undefined; seen?: string | undefined } = {}) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
@@ -181,14 +185,25 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
+      // a page left open shows an older brief: its yes is not for this
+      const hash = marketingBriefHash(st);
+      if (who.seen && who.seen !== hash) {
+        return marketingRefuse("not-ready", MARKETING_BRIEF_MOVED);
+      }
+      const unfiled = await marketingFormFiled(d.forms, st);
+      if (unfiled) return marketingRefuse("not-ready", unfiled);
+      await marketingSiteKept(d.ports, st, at);
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
+        briefYes: { order: st.order, at, by: who.by ?? client, hash },
         deliverables: { ...list, confirmedAt: at,
           confirmedSha256: marketingDeliverablesHash(list.list) },
         turns: [...st.turns, { from: "client", text: said, at }] }, st);
     },
     /** One click on Approve: the same as typing yes. */
-    approve(client: string) { return this.confirm(client, "", true); },
+    approve(client: string, who?: { by?: string; seen?: string }) {
+      return this.confirm(client, "", true, who);
+    },
     /** The client changes the list after confirming: the chat opens
      * again, the confirmation and the review are cleared, a signed
      * intake file is marked superseded (kept) and the reopening is
@@ -211,7 +226,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           + "characters or less; nothing was changed");
       }
       if (why === "" || !at) return marketingRefuse("empty", "say why");
-      const { confirmedAt: _c, review: _r, signedRef: _s, ...rest } = st;
+      const { confirmedAt: _c, review: _r, signedRef: _s,
+        briefYes: _y, ...rest } = st;
       const list = st.deliverables;
       return advance({ ...rest, status: "open", ready: false,
         ...(list ? { deliverables: { list: list.list,
@@ -240,6 +256,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     },
   };
 }
+
+const MARKETING_BRIEF_MOVED = "The brief has changed since this page "
+  + "was opened. Read it again, then say yes.";
 
 /** A film is far larger than a logo (4wj): it is kept as one. */
 const FILM = /^(mp4|mov|m4v|webm)$/;

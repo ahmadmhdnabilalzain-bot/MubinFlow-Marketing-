@@ -244,3 +244,7 @@ export * from "./library";
 export * from "./result-lessons";
 export * from "./result-lessons-guards";
 export * from "./result-lessons-trait";
+export { marketingBriefHash, marketingBriefShown }
+  from "./intake-chat-brief";
+export type { MarketingFormGuide, MarketingFormPort,
+  MarketingOrderForm } from "./intake-chat-order-form";

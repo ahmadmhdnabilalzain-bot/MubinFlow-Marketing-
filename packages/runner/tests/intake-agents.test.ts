@@ -84,6 +84,24 @@ describe("the intake agent over the runner", () => {
       expect(first.match(/"name": "f.png"/g)).toHaveLength(1);
       expect(first).toMatch(/"name": "f.png",\s+"read": true/);
     });
+  it("is told the social topics and the order's form, and both of its "
+    + "answers come back", async () => {
+    const seen: SessionRequest[] = [];
+    const agent = runnerIntakeAgent({ root: ROOT, limits: LIMITS,
+      session: session(async (r) => {
+        await r.dispatch("reply", { say: "Which music?",
+          social: { music: "calm" }, orderForm: { goal: "followers" } });
+      }, seen) });
+    const t = await agent({ ...input, social: { topics: ["music"] },
+      orderForm: { asks: "goal: followers", held: {} } } as never);
+    expect(t).toMatchObject({ social: { music: "calm" },
+      orderForm: { goal: "followers" } });
+    const props = (seen[0]!.tools.find((x) => x.name === "reply")!
+      .inputSchema as { properties: object }).properties;
+    expect(Object.keys(props)).toEqual(
+      expect.arrayContaining(["social", "orderForm"]));
+    expect(seen[0]!.first).toContain("goal: followers");
+  });
   it("fails loudly with no answer or a wrong shape", async () => {
     const mk = (act: (r: SessionRequest) => Promise<void>) =>
       runnerIntakeAgent({ root: ROOT, limits: LIMITS,

@@ -1,6 +1,7 @@
 // The host side of the tools. It knows the calling agent, the
 // client and the task from the run, never from the input; it parses
 // the input at the door, asks the engine and writes through the Store.
+import { marketingOfJob } from "./orchestrator-job-store";
 import { marketingMemoryShotLedger } from "./first-shot-types";
 import {
   MARKETING_TOOLS, MarketingAgentId, MarketingTask,
@@ -279,6 +280,12 @@ export function marketingBounded(env: MarketingToolEnv,
   return marketingPageAnswer(env, text, cursor ?? 1);
 }
 
+function ofRun(ports: MarketingToolPorts, run: MarketingToolRun) {
+  const { jobNumber, artifact } = run.task;
+  return jobNumber === undefined || artifact !== "client-brief" ? ports
+    : { ...ports, store: marketingOfJob(ports.store, jobNumber) };
+}
+
 /** Makes the tool host over the ports it needs; `forRun` gives the
  * host of one run, fixed to its agent, client and task. */
 export function marketingToolHost(ports: MarketingToolPorts,
@@ -308,8 +315,8 @@ export function marketingToolHost(ports: MarketingToolPorts,
         if (!same) return marketingToolNo("not-your-task",
           "the run is not whole", "unavailable");
         try {
-          return await door({ ports, flagger, opts, run, reads }, name,
-            input);
+          return await door({ ports: ofRun(ports, run), flagger, opts, run,
+            reads }, name, input);
         } catch {
           return marketingToolNo("internal", "the tool failed; nothing "
             + "was kept", "unavailable");

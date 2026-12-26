@@ -5,7 +5,6 @@ import {
 } from "@payroll/contract";
 import {
   marketingMemoryHost, type MarketingIntakeAgent,
-  type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 import {
   chatAct, chatView, type ChatPeople,
@@ -14,6 +13,8 @@ import { SERVICE_HOOKS, startServiceOrder } from
   "../src/server/service-hooks";
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
+import { allOf, opening, yesReviewer, STORY } from
+  "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 // LEDGER 5di, 4rk, 4ri: the five services launch together, each with
@@ -35,16 +36,13 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
   way: "known" as const, status: "met" as const }];
 const floorOf = (service: MarketingIntakeService) => {
-  const f = MARKETING_INTAKE_FIELDS[service];
-  return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? "none"
-      : field === "notReady" ? "nothing" : `answer for ${field}` }));
+  return allOf(service, [{ field: "site", value: "none" }]
+    .filter(() => MARKETING_INTAKE_FIELDS[service].site));
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
-  return { reviewer: (async () => ({ enough: true, gaps: [] })) as
-    MarketingIntakeReviewer,
-  agent: (async () => n++ < 1 ? { say: "Tell me about it." }
+  return { reviewer: yesReviewer,
+  agent: opening(async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
       ready: true, floor: floorOf(service), needs: NEEDS,
@@ -129,14 +127,16 @@ describe("the signed intake starts the order machine (5di)", () => {
       const st = await chatAct(ports, p, { kind: "start",
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",
-        client: CLIENT, text: "all, I like example.com", service: s });
+        client: CLIENT, service: s,
+        text: `all, I like example.com. ${STORY}` });
       const cf = await chatAct(ports, p, { kind: "confirm",
         client: CLIENT, text: "Confirmed", service: s });
       expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
         .toEqual([true, true, true]);
       const done = await chatAct(ports, p, { kind: "hand-over",
         client: CLIENT, service: s });
-      expect(done).toMatchObject({ ok: true, machine: "search-order" });
+      // the yes itself handed over and started it
+      expect(done).toMatchObject({ ok: true, machine: "already" });
       const h = await ports.store.list(CLIENT, "job-history",
         (e) => e.jobNumber === job!.number && e.step === "order-machine");
       expect(h.ok && h.records.map((x) => x.record.ref))

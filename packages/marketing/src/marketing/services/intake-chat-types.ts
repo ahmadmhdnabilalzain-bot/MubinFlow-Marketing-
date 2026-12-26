@@ -19,6 +19,8 @@ import type { MarketingTurnFile } from "./intake-chat-facts";
 import type {
   MarketingSocialGuide, MarketingSocialPort, MarketingSocialTurn,
 } from "./intake-chat-social";
+import type { MarketingFormGuide, MarketingFormPort }
+  from "./intake-chat-order-form";
 import type { MarketingPositioningResearcher }
   from "./intake-chat-positioning";
 import type { MarketingIntakeReader } from "./intake-types";
@@ -62,6 +64,8 @@ export type MarketingIntakeAgentInput = {
   positioning?: MarketingIntakeChatState["positioning"];
   /** The social order's own topics (SOC-03); absent for others. */
   social?: MarketingSocialGuide;
+  /** The order's form, for services that have one. */
+  orderForm?: MarketingFormGuide;
   /** What the client's profile holds (4zq): never asked again. */
   profile?: string;
   /** The order of work for this client (LEDGER 4lu). */
@@ -125,6 +129,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   /** The social form record's answers; organic-social is gated by the
    * social topics only when it is given (the host wiring passes it). */
   social?: MarketingSocialPort;
+  /** The order forms the chat fills and files. */
+  forms?: MarketingFormPort;
   /** What the client typed into the order's own forms, as sentences: a
    * sum found there is the client's (5ca). */
   form?: ((client: string, order: string) => Promise<string[]>) | undefined;
