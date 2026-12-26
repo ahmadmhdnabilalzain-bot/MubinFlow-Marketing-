@@ -1,6 +1,7 @@
 // "Ask for a change" through the real service: a maker is given the
 // client's words, or the account manager has one row with them. The same
 // request sent twice is one.
+import { MARKETING_PAST_ALLOWANCE_LINE } from "@payroll/contract";
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
@@ -79,7 +80,9 @@ describe("a change the client asks", () => {
     expect(await reached(m, W3, from)).toMatchObject({ rows: 1 });
     const l = await m.store.list(CLIENT, "alarm",
       (a) => a.figures.includes(W3));
-    expect(l.ok && l.records[0]!.record.figures).toContain("We told them:");
+    expect(l.ok && l.records[0]!.record.figures).toContain(
+      `We told them: "${MARKETING_PAST_ALLOWANCE_LINE.en}"`);
+    expect(l.ok && l.records[0]!.record.figures).not.toContain("new piece");
     await ask(W3, again, randomUUID());
     expect(await reached(m, W3, from)).toMatchObject({ rows: 1 });
   }, 300_000);

@@ -55,6 +55,13 @@ export const MarketingClientChange = z.strictObject({
 });
 export type MarketingClientChange = z.infer<typeof MarketingClientChange>;
 
+/** What a client reads when a change is past the allowance: the page
+ * shows this line, and the account manager is told they read it. */
+export const MARKETING_PAST_ALLOWANCE_LINE = {
+  en: "Your changes are used up. Our team has your request.",
+  ar: "نفدت التعديلات المشمولة لكم. طلبكم لدى فريقنا.",
+} as const;
+
 /** A request past the allowance, kept as an order for the operator to
  * price (LEDGER 4ez, step 12). Key: its id, the change's id. */
 export const MarketingRevisionOrder = z.strictObject({

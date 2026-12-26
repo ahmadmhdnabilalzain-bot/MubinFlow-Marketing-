@@ -6,6 +6,7 @@
 // piece and the reason. The kind is a field of the change record, and
 // the package size is the one stored on the period's approved plan, so
 // the count is read from what was kept, never from memory.
+import { MARKETING_PAST_ALLOWANCE_LINE } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
 import { marketingSentBackRow } from "./sent-back";
 import { marketingCardRefusal } from "./card-words";
@@ -140,7 +141,8 @@ async function orderFor(d: Deps, a: RevisionAsk,
     const same = marketingPrint(Buffer.from(a.action));
     await marketingSentBackRow(d.store, a.client, `past allowance ${same}`,
       "The client asks a change past what the package includes.", a.words,
-      (d.now ?? (() => new Date().toISOString()))(), v.message);
+      (d.now ?? (() => new Date().toISOString()))(),
+      MARKETING_PAST_ALLOWANCE_LINE.en);
   }
   return w.ok || w.code === "exists" ? { ok: false, code: "request-routing",
     message: v.message, order: a.id,
