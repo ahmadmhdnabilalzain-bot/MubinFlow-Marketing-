@@ -2,7 +2,8 @@
 // ruling a stand-in gives says the work does not stand, in words no code
 // holds. What the stand-ins are asked after it shows whether the maker was
 // handed those words. TALK_PLANT=same makes each stand-in then give what it
-// gave before: a maker that changes nothing. A run that asks more than
+// gave before: a maker that changes nothing.
+// TALK_PLANT=fresh makes each then give new work. A run that asks more than
 // TALK_CAP times never ends: it is stopped and says so. TALK_PLANT=unhad1
 // and unhad2: the ruling lets the work stand, and the first or the second
 // side asked to say it has the ruling never does.
@@ -72,6 +73,21 @@ function turned(out, files, given) {
     // the manager asked again with the side's question before them
     words: mode() === 'two' && given.includes('Which thing?') ? SECOND
       : MARK });
+}
+
+/** Work no call gave before: each string of the reply says so. */
+function renewed(v, n) {
+  const more = (x) => {
+    if (typeof x === 'string') return `${x} New ${n}.`;
+    if (Array.isArray(x)) return x.map(more);
+    if (!x || typeof x !== 'object' || ArrayBuffer.isView(x)) return x;
+    return Object.fromEntries(Object.entries(x)
+      .map(([k, y]) => [k, more(y)]));
+  };
+  const said = typeof v === 'string' ? json(v) : json(v?.text);
+  if (said && typeof said === 'object') return inShape(v, more(said));
+  if (typeof v === 'string') return more(v);
+  return typeof v?.text === 'string' ? { ...v, text: more(v.text) } : v;
 }
 
 /** `mine` as the reply `out` was shaped. */
@@ -275,6 +291,9 @@ export function plant(fn) {
       if (process.env.TALK_PROMPTS && !asked) {
         appendFileSync(process.env.TALK_PROMPTS,
           `${JSON.stringify(given)}\n`);
+      }
+      if (mode() === 'fresh' && !asked && !TALK.test(given)) {
+        return renewed(v, seen.calls);
       }
       if (mode() !== 'same') return v;
       const had = work.has(exact) ? exact : loose;
