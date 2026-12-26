@@ -14,13 +14,13 @@ const WHOLE = new RegExp(`^(${[
     + '(was|am) (unable|not able) to) ?(see|open|view|read|load|look( at)?|'
     + 'check)( (it|this|that|them|anything|the (piece|file)))?( at all)?',
   '(i )?(saw|seen) nothing', 'nothing (loaded|was shown|was sent)',
-  'no (file|image|picture|attachment) (was|is) (attached|sent|provided|shown)',
-  '(the )?(file|image|picture|attachment) (would not|did not|didn\'t|'
+  'no (file|attachment) (was|is) (attached|sent|provided|shown)',
+  '(the )?(file|attachment) (would not|did not|didn\'t|'
     + 'won\'t|failed to) (open|load)( for me)?',
   '(أنا )?(لم أتمكن من|لا أستطيع) (رؤيت|فتح)(ها|ه)',
   '(أنا )?لم أر(ها|ه| شيئا?ً?| القطعة| العمل| الملف)?',
   '(أنا )?(لم أنظر|لم يظهر شيء|لا أرى شيئا?ً?)',
-  'تعذ[ّ]?ر( علي[ّ]?)? (فتح|عرض|قراءة) (الملف|الصورة|القطعة)',
+  'تعذ[ّ]?ر( علي[ّ]?)? (فتح|عرض|قراءة) (الملف|القطعة)',
 ].join('|')})$`, 'i');
 const LEAD = /^(yes|no)\b\s*(\([a-z]+\))?\s*[-:\u2013]\s*/i;
 

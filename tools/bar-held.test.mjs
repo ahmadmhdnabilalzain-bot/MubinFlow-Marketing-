@@ -102,6 +102,9 @@ test('a fault that names what is missing stays a fault', () => {
     'no - I could not open the menu on a phone',
     'no - the file would not open from the download button',
     'no - لم أر السعر',
+    'no - no image is shown', 'no - no picture is shown',
+    'no - the image did not load', 'no - the picture did not open',
+    'no - تعذر فتح الصورة',
     'no - السعر غير ظاهر في الصفحة']) {
     assert.equal(door(words)['any-1']?.yes, false, words);
   }
