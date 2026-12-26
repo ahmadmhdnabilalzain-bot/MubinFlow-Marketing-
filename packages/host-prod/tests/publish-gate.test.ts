@@ -37,7 +37,8 @@ const silent = (hours: number) => act({ by: "silence-rule", hours });
 
 describe("the publishing worker's connector", () => {
   it("sends nothing while a talk is not confirmed", async () => {
-    const open = [{ id: "talk-1", state: "open", turns: [] }];
+    const open = [{ id: "talk-1", state: "open", turns: [],
+      jobNumber: "J1" }];
     const out = await send(store({ action: person, consult: open }, theirs));
     expect(out.sent).toBe(0);
     expect(out.r.message).toContain("talk-1");

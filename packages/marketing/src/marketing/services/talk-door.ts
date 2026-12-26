@@ -1,7 +1,8 @@
 // The one question every outward door asks (owner, 25 December): nothing
 // goes on or out while a talk about it has no final confirmation. A talk
 // about a piece holds that piece; a talk about an order holds that order;
-// another order's talk holds neither. No limit ends a talk (5ds).
+// another order's talk, or one that names nothing, holds neither. No limit
+// ends a talk (5ds).
 import { marketingTalkHeld, type MarketingTalk }
   from "@payroll/engine/marketing";
 import {
@@ -19,7 +20,7 @@ export const marketingTalkGoesOn = (t: MarketingTalk) =>
 /** What is about to go on or out. */
 export type MarketingAbout = {
   /** The documents the piece is, or is built from. */
-  artifacts?: readonly string[];
+  artifacts?: readonly string[] | undefined;
   jobs?: readonly (string | undefined)[];
   orders?: readonly (string | undefined)[];
   /** Plan periods: the sign-up orders they belong to are meant. */
@@ -64,8 +65,7 @@ function holds(t: MarketingTalk, a: MarketingAbout,
     return (t.jobNumber === undefined || m.jobs.size === 0 || itsJob)
       && refs.some((r) => a.artifacts?.includes(r.artifact) === true);
   }
-  // a talk with neither a job nor an order holds all of the client's
-  if (t.jobNumber === undefined && t.order === undefined) return true;
+  // a talk that names no document, job or order holds nothing going out
   return itsJob || (t.order !== undefined && m.orders.has(t.order));
 }
 
@@ -111,3 +111,19 @@ export const marketingAboutDocument = (d: Pick<MarketingStoredDocument,
   "envelope" | "jobNumber" | "period">): MarketingAbout => ({
   artifacts: [d.envelope.artifact], jobs: [d.jobNumber],
   periods: d.jobNumber ? [] : [d.period] });
+
+/** The messages that say something is ready or ask for a yes or money.
+ * Every other kind, a delay notice first of all, goes at once. */
+const WAITS = ["stage", "preview", "reminder", "approve-money",
+  "approve-creative", "ads-release"];
+const BY_ORDER = ["order", "ads", "ads-preview", "logo", "schedule",
+  "social", "search", "comment"];
+
+/** What a worker's note is about, or null when no talk holds it. */
+export function marketingAboutNote(m: { key: string; kind?: string }):
+  MarketingAbout | null {
+  if (!WAITS.includes(m.kind ?? "")) return null;
+  const [head, second] = m.key.split("/");
+  if (head === "piece") return { artifacts: [second!] };
+  return BY_ORDER.includes(head!) ? { orders: [second] } : null;
+}

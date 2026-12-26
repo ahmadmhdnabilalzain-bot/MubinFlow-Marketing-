@@ -18,7 +18,8 @@ describe("the clock step for held releases", () => {
     const t = { ...marketingTalkOpen({ id: "talk-1", client: r.client,
       n: 1, channel: "consult", opener: "copywriter",
       to: "creative-director", askerTask: "a1", consultTask: "c1",
-      question: "Which offer?" }, AT) };
+      question: "Which offer?" }, AT),
+    ref: { artifact: "client-brief", version: 1 } };
     await s.create(r.client, "consult", t);
     const i = { session: r.owner, client: r.client,
       artifact: "client-brief", version: 1 };
