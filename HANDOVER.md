@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T19:00Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T19:23Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,31 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 19:00Z, branches claude/w-. YES / NO = a reader's word on that head;
+Rows, 19:23Z, branches claude/w-. YES / NO = a reader's word on that head;
 every NO is with its author. Rulings: 2026-12-26-rulings.md, then -b.md.
-- core: closed-loop cb65d7da holds take-back and hand-over; its tests run.
-  No further join until the tools reader has explained one race.
-- YES: strict module 895aba85; lock one-lock 32b53681 (never 1d7890cc);
-  talk-ids f7ad6956; app-clock-engine 917ade15; outcomes d66b599b;
-  failed-reads 2cff940b (last f7173204); previews 1b9bf352.
-- door: talks-i3 7c29a454 at the 58-kinds reader for its last point; the
-  join is prepared as claude/w-talks-i3-join.
-- app: app-core-join 744cb6db holds the engine; worker and e2e runs go.
-  Then paid-once e9398c0a, talk-ids, app-clock-b, the rest on their YES.
-- app reader: app-paid-once e9398c0a, app-clock-b c06d987d. Mending:
-  talks-k a38a2d20, wish-talk d24d8321, chat-reply a6552022, support-person,
-  failed-reads-app 1b80f056.
-- builds reader: no-paid-repeat 7d520ad2; next step1-ruled ca8d87ba,
-  told-walk 87340d03, client-yes-b efb2848d (never w-client-yes).
-- tools reader: the race, then failed-reads, open-sweep a3db7ff7, lock.
-  Reader 2: paid-collected db9a85e1, then talks-copy 7ee705cf.
-- mending: may-lift 50394a64, contact-check 1ac53fa6, strict callers
-  7d3ae3c0, work-returned 052d3802, one-lock; talks-release 23613b09 runs.
-- builds talks-d 35614999 holds core; its wide run goes.
-- Void: 6e5da063, 73c30b2b, 531967a1, w-held-answers. Nine test files
-  unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
-- Machines: about 30 at once. A stop sent to a worker halts it wholly:
-  follow it with a word that its task goes on.
+- core: closed-loop 1f9424dd holds take-back, hand-over, failed-reads and
+  the strict module; the door's join a588a6d2 (YES) is merged locally.
+  Next: open-sweep 71782313, one-lock-join 050dd07a (one red mended
+  first), told-walk f4f1427a (that commit only), outcomes.
+- YES: talks-i3-join a588a6d2; open-sweep 71782313; one-lock 32b53681;
+  told-walk f4f1427a; no-paid-repeat 4a1a11ae (after paid-collected);
+  app-paid-once e9398c0a; talk-ids f7ad6956 (order numbers looked at
+  again); app-clock-engine 917ade15 but for the stuck order's new reason.
+- app: app-core-join 744cb6db all green; paid-once and names join now.
+- app reader: failed-reads-app ec8e93d7; then talks-k's next head. Second:
+  ads aff6fd34 NO, support ca92c7d1 NO, both mending in one session.
+- builds reader: client-yes-b b0b15d98, step1-ruled 8154231f, then
+  work-returned 4d7be847. Tools reader: talks-release 23613b09.
+  Reader 2: contact-check fff38349 (that commit only), talks-copy
+  13355bb2. 58-kinds reader: may-lift and strict callers when sent.
+- mending: paid-collected (lock per piece in the door), strict callers
+  29e7c973, may-lift 4affba1a (hand-over joins it), outcomes 33e6e4cf,
+  work-returned, ruled approvals on contact-check's tip, talks-copy's tip
+  (half of the kinds), wish-talk 454d7b3a, chat-reply 3dfe96b3, one-lock.
+- builds talks-d 2509fd10 holds core and the lock.
+- Void: 6e5da063, 73c30b2b, 531967a1, w-held-answers, 1d7890cc. Nine test
+  files unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
+- Machines: about 30 at once. A stop sent to a worker halts it wholly.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
