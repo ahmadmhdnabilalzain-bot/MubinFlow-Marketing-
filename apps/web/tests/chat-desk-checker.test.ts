@@ -203,4 +203,22 @@ describe("the reply's checker", () => {
       expect(x.got()).toEqual([PRICE]);
       expect(x.rows()).toEqual([]);
     });
+
+  it("two messages, a lost draft, then silence: one answer to each",
+    async () => {
+      const x = world();
+      await x.say("m1", "What is the price?");
+      await x.say("m2", "Do you work Sundays?");
+      x.w.speaks = true;
+      vi.setSystemTime(START + 11 * MIN);
+      await settleChatTalks(x.dir, { ask: async () => ({ costUsd: 0,
+        text: '{"settled":true,"words":"OK to send."}' }),
+        config: config(false) });
+      fs.rmSync(path.join(x.dir, "chat-drafts"), { recursive: true,
+        force: true });
+      await x.run(180);
+      expect(x.got().filter((t) => t === PRICE)).toHaveLength(1);
+      expect(x.got().filter((t) => t === SUNDAY)).toHaveLength(1);
+      expect(x.rows()).toEqual([]);
+    });
 });
