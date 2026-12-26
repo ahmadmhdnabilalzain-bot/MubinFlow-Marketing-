@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T05:12Z (lead). Owner: "Update handover every 30 minutes".
+Updated: 2026-12-26T05:20Z (lead). Owner: "Update handover every 30 minutes".
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, `claude/adoring-rubin-ijyjx6`.
 
@@ -12,16 +12,17 @@ services, frozen, only repairs; 3 = first chat, 5dp rest, 5dq, 5dt, 5dv,
 NO ONE runs host-prod/tests/six-orders.test.ts without 7eaf52c2: it starts
 the REAL model. No worker is held back for the weekly allowance (5eb).
 MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
-   STEP 1 = `w-join-23-loops` 15dcdd93 (M 2f4mwkwaPS2J9Z1aG4), joined on my
-   branch. GitHub's whole check, run 51898772884: 41 of 48 good, three faults:
-   (1) w-door-batch, mended 0d6a651c on `w-talks-k`, M holds it; (2)
-   team-kinds: no words on the team's screen for held money, K
-   2e6PQSRBPrWR6T2pZc; (3) eval-run's first call over 5 s, 2fJsWnxv1b2qqWE2mW.
-   M pushes ONCE with all three, then whole check, my proof anew, PR 70, main,
-   proof on main. My proof on 15dcdd93: 99 of 99, talks 400 of 400, typecheck,
-   web build good. P 2gFGW8LK3XUjhKjAKr: YES on its payment. Left out on
-   purpose: 41f764b9 (merge 3), 7d708a9c (step 2, in `w-app-clock-b`). Known
-   talk faults go to step 2, named in the proof.
+   STEP 1 = `w-join-23-loops` 2773ed42 (M 2f4mwkwaPS2J9Z1aG4), joined on my
+   branch. GitHub's check of 15dcdd93: 46 of 48 good; its three faults (chat's
+   default service, words for held money, eval-run's first load) are mended in
+   2773ed42 and read by me. The whole check runs on MY head through PR 70
+   (pushed 05:2xZ without skip ci): push NOTHING to this branch until it ends,
+   a new push replaces the run. Then my proof anew (names, services, talks,
+   typecheck, web build: all good on 15dcdd93), PR 70 out of draft, main, the
+   same proof on main. Reds: M; payment K 2e6PQSRBPrWR6T2pZc; browser and
+   packages 2fJsWnxv1b2qqWE2mW. P 2gFGW8LK3XUjhKjAKr: YES on its payment. Left
+   out on purpose: 41f764b9 (merge 3), 7d708a9c (step 2, in `w-app-clock-b`).
+   Known talk faults go to step 2, named in the proof.
    STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop`. A reader's table of 57
    kinds (never pushed): 7 whole. WAITS MOST FOR one door that files every
    held row: 2ghZ3bdpHXz6ykAPau `w-talks-one-row` c956bb74 (209 of 4,330 red),
