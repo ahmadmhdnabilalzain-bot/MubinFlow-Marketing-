@@ -4,7 +4,8 @@ import { confirmBrief } from '../lib/brief-arabic-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { AR } from '../lib/site-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step }
+  from './plant.mjs';
 import { onDisk } from './shelf.mjs';
 
 const no = JSON.stringify({ settled: false, words: 'Not meant.',
@@ -14,12 +15,20 @@ export default async function probe() {
   const ask = counted(async ({ task, system = '' }) => {
     const t = `${system}${task}`;
     const text = () => {
+      if (seesNew(t) && !/"confirmed"|--- the ruling ---/.test(t)) {
+        return JSON.stringify({ settled: true, words: 'It says it now.',
+          putRight: true });
+      }
       if (/"confirmed"|--- the ruling ---/.test(t)) return had('I have it.');
       return /"stands"/.test(t) ? ruled('Say the offer only.') : no;
     };
     return { text: text() };
   });
-  const translate = counted(async () => ({ ar: [`${AR}.`] }));
+  // a new text each round: the same one twice would hold before a ruling
+  let takes = 0;
+  const translate = counted(async (some, note) => ({
+    ar: [`${AR}${'ا'.repeat(takes += 1)}.${
+      makes(note)}`] }));
   const kept = { talks: onDisk([]), open: [] };
   await step(() => confirmBrief({ id: 'x', lines: ['Offer'], ar: [AR], kept,
     ask,

@@ -17,12 +17,15 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   if (!fs.existsSync(order)) fs.writeFileSync(order, '{"jobNumber":"J1"}');
   const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
     order,
-    step: 'pictures', media: [path.join(dir, 'a.png')],
+    step: 'pictures', piece: 'item-1', media: [path.join(dir, 'a.png')],
     out: path.join(dir, 'review.md') };
   fs.writeFileSync(a.media[0], take);
   let got;
   for (const v of verdicts) {
-    const text = `Read.\nVerdict: ${v}`;
+    // the same bytes pass after a return only by a declared withdrawal
+    const back = v === 'pass'
+      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : '';
+    const text = `Read.\n${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,
     c) => makerWords(c.task)) });

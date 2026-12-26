@@ -15,6 +15,8 @@
     "tools/lib/media-talk.mjs: reads the shape of the verdict line."
   ],
   "files": [
+    "tools/lib/strict-answer.mjs",
+    "tools/lib/hard-words.mjs",
     "packages/ai-visibility/src/llms-txt.ts",
     "packages/arabic-gate/src/protocol.ts",
     "packages/asset-pipe/src/fetch.ts",

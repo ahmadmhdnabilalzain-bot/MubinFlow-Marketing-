@@ -67,7 +67,8 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     k.pay(k.d.parts.price, `${kind} picture`);
     const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
       shape: shapeOfFilm(k.film) });
-    const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
+    const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry,
+      name });
     had = await k.d.parts.talk?.heard({ key: row.talk, verdict: v,
       bytes: got.bytes, carried: had }) ?? null;
     if (v.believed) return got.bytes;

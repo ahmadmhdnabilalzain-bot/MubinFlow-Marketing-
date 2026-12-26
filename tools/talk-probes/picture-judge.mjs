@@ -11,7 +11,8 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { SAME, reading, step } from './plant.mjs';
+import { DONE, reading, SAME, seesNew, step, walking }
+  from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
@@ -46,13 +47,14 @@ function setUp() {
 async function run(passes, t = setUp()) {
   let readings = 0;
   let pictures = 1;
-  const ask = async ({ task, model }) => {
+  const ask = async ({ task, model, files }) => {
     const units = { tokensIn: 0, tokensOut: 0 };
     let text = had('I have it.');
     if (task.startsWith('Judge the ')) {
       readings += 1;
       const version = /^Version: (\w+)$/m.exec(task)[1];
-      text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
+      text = `VERDICT: ${passes(readings) || seesNew(files)
+        ? 'approved' : 'changes-asked'}`
         + `\nVersion: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('The manager ruled that the picture')) {
       text = 'I will compose the step from the brand.';
@@ -88,16 +90,35 @@ async function run(passes, t = setUp()) {
   }
 }
 
+/** Both pictures are bought by the time the manager rules: the new work
+ * is then the client's own photo, on the signed intake. */
+function handPhoto({ dir, file }) {
+  const photo = path.join(dir, 'shop.png');
+  // under `old` the photo is the refused picture over again
+  fs.writeFileSync(photo, process.env.TALK_PLANT === 'old' ? 'picture 2'
+    : `the shop ${DONE}`);
+  const intake = path.join(dir, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
+    ref: photo, look: { own: true, sharp: true, privateData: false,
+      shows: 'the shop' } }] }));
+  fs.writeFileSync(file, JSON.stringify({ ...read(file),
+    intake: { kind: 'chat', file: intake } }));
+}
+
 export default async function probe() {
   const good = await run((n) => n > 1);
   const kept = setUp();
   const never = await step(() => run(() => false, kept), (o) => (o.signed
     .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
-    || 'not signed'), SAME);
+    || 'not signed'), !walking() ? SAME : () => {
+    handPhoto(kept);
+    return run(() => false, kept);
+  });
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),
     { model: modelOfAgent('creative-director'), reviewFile: '/none' });
   return { block: doneProblems(rec), confirmed: good.talks[0],
-    third: never.talks[0] };
+    third: walking()
+      ? read(kept.file).talks[0] : never.talks[0] };
 }

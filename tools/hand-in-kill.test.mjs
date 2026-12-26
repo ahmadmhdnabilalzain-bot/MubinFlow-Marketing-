@@ -70,7 +70,8 @@ function media(dir) {
   real.writeFileSync(take, png('one'));
   real.writeFileSync(order, '{"jobNumber":"J1"}');
   const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's', order,
-    role: 'creative-director', maker: 'film-editor', media: [take] };
+    role: 'creative-director', maker: 'film-editor', media: [take],
+    piece: 'one' };
   const run = () => mediaTalk({ a, returned: true, say,
     text: 'Judged.\nVerdict: returned' });
   return { first: run, again: () => {
@@ -113,7 +114,10 @@ async function road(t, make, writes) {
   await run(w.again);
   life.left = Infinity;
   process.exitCode = 0;
-  return { acted: Boolean(w.talk()?.acted), rows: w.rows().length,
+  // the rows of the met ruling; a later "returned" opens its own talk
+  const met = w.talk()?.id;
+  return { acted: Boolean(w.talk()?.acted),
+    rows: w.rows().filter((r) => r.matter === met).length,
     writes: life.done };
 }
 

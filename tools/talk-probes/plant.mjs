@@ -34,6 +34,31 @@ export const seen = { ruled: 0, reached: 0, fresh: 0, calls: 0,
 // a ruling's call site is many awaits down
 Error.stackTraceLimit = 80;
 const mode = () => process.env.TALK_PLANT;
+// The walk to `acted`: under `fresh` the maker's stand-in adds DONE to its
+// new work only where its own prompt holds the ruling whole, and the judge
+// passes only work it is handed that carries it. `old`: the maker gives the
+// work as it was, and the talk must not end acted.
+export const DONE = 'MOVED7Q';
+export const walking = () => ['fresh', 'old'].includes(mode());
+
+/** True where `x`, a prompt or what was sent with it, holds `mark`. */
+function holds(x, mark, been = new Set()) {
+  if (typeof x === 'string') return x.includes(mark);
+  if (ArrayBuffer.isView(x)) return Buffer.from(x).includes(mark);
+  if (!x || typeof x !== 'object' || been.has(x)) return false;
+  been.add(x);
+  return Object.values(x).some((y) => holds(y, mark, been));
+}
+
+/** What the maker's stand-in adds to the work it makes now, or ''. */
+export const makes = (...given) => (mode() === 'fresh'
+  && holds(given, MARK) ? ` ${DONE}` : '');
+/** True where what the judge is handed carries that change. */
+export const seesNew = (...given) => holds(given, DONE);
+
+/** That judge's yes, point by point, as the shared check asks it. */
+export const PASSED = JSON.stringify({ points: [{ point: 'the thing',
+  says: 'it is moved' }], settled: true, words: 'It is right now.' });
 // `stop1`, `stop2`: as unhad, but the run stops as that side is asked;
 // `late1`, `late2`: it refuses, and the held talk is then released. In both
 // the yes comes on the second run. `quiet1`, `quiet2`: it says nothing at

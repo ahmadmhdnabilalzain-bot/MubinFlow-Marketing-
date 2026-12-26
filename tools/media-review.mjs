@@ -60,12 +60,12 @@ export function parseArgs(argv) {
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
     } else if (["--role", "--task", "--out", "--kit", "--business",
-      "--job", "--step", "--order", "--maker"]
+      "--job", "--step", "--order", "--maker", "--piece"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
-  for (const k of ["role", "task", "out", "maker"]) {
+  for (const k of ["role", "task", "out", "maker", "piece"]) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   return a;

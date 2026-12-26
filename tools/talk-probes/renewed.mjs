@@ -6,11 +6,12 @@ const KEPT = new RegExp(['^(pass|fail|fault|approved?|yes|no|applied|met|ok)$',
   '^\\d{4}-', '^[\\w-]+(\\.[\\w-]+)+$'].join('|'), 'i');
 const KEYS = new Set(('verdict status severity id rule ref kind step seat '
   + 'agent file path action choice pick type segment lang day platform '
-  + 'confirmed settled stands').split(' '));
+  + 'confirmed settled stands to').split(' '));
 /** For each probe whose new work is one of set values: [from, to]. */
 const SWAPPED = { 'ruled-brief-arabic': ['التجاري.', 'التجاري الآن.'],
   'lettering-judge': ['"cut-3"', '"cut-6"'],
-  'stranger-buyer': ['by six', 'by seven'] };
+  'stranger-buyer': ['by six', 'by seven'],
+  'module-review': ["'x'", "'y'"] };
 
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
 
