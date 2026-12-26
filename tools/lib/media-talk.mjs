@@ -179,6 +179,13 @@ export async function mediaTalk({ a, text, returned, say }) {
     // the judge's own words only: what code adds is shown, never said by it
     look: async () => ({ settled: !returned, words: text.trim() }),
     up, save });
+  // the take a ruling is about is marked as it is ruled: the next one made
+  // is then judged against it, never taken for the refused one
+  const ruledOnTake = `${mark}-${fileOf(talk?.id ?? '')}`;
+  if (ruledStop(talk) && !talk.acted && !fs.existsSync(ruledOnTake)) {
+    fs.mkdirSync(path.dirname(mark), { recursive: true });
+    writeAtomic(ruledOnTake, takeOf(a.media));
+  }
   const unlifted = hard && talk?.stands === true ? hard : '';
   if (unlifted) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });
