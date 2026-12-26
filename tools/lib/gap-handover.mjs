@@ -3,7 +3,8 @@
 // a dropped guide hears why and answers.
 import { renderGuide } from './web-guide.mjs';
 import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
-import { cleared, lastSaid, newWords } from './talk-maker.mjs';
+import { cleared, lastSaid } from './talk-maker.mjs';
+import { rework } from './talk-rework.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { onRoster, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -42,9 +43,8 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
       'guide-dropped'),
     read: async (_t, answer) => verdictOf(await say(maker, 'read',
       `${CHECK}\n\nThe research seat:\n${answer}`, 'guide-dropped')),
-    act: newWords({ save, work: () => blockOf(x),
-      ask: (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
-        'guide-dropped'),
+    act: rework({ record: blockOf(x), save,
+      write: (task) => say(researcher, 'answer', task, 'guide-dropped'),
       check: (task) => say(maker, 'confirm', task, 'guide-dropped') }),
     ...bossTalk(say) });
   return `\n\n### the research seat on its dropped guide\n${
@@ -78,9 +78,8 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
   const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
   const had = onFile(talks, prefix, notes);
   if (had) return ruledBlock(had.talk, had.block);
-  const act = newWords({ save, work: () => notes,
-    ask: (task) => say(researcher, 'answer', `From these notes only, answer. ${
-      holds('answer')}\n\n${block}\n\n${task}`, 'guide-research'),
+  const act = rework({ record: notes, save,
+    write: (task) => say(researcher, 'answer', task, 'guide-research'),
     check: (task) => say(maker, 'confirm', task, 'guide-research') });
   const talk = await received(talks, { channel: 'guide-research',
     prefix, act,

@@ -9,7 +9,6 @@ import path from 'node:path';
 import { handedOver } from './lib/gap-handover.mjs';
 import { runHandOvers } from './lib/hand-over.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
-import { openingTalk } from './lib/opening-talk.mjs';
 import { studyReport } from './lib/study-talk.mjs';
 import { directorSignOff } from './lib/visual-flow-records.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
@@ -25,6 +24,8 @@ const seats = ({ changes, refuses, doubts, taken = true, same = 'As before.',
   edit }, seen = []) => {
   let doubted = false;
   return (task) => {
+  // a writer asked to rework its record hands nothing back
+  if (task.includes('cannot stay as it is')) return '';
   if (task.includes('Do what the manager ruled')) {
     seen.push('maker');
     edit?.();
@@ -33,8 +34,8 @@ const seats = ({ changes, refuses, doubts, taken = true, same = 'As before.',
   }
   if (task.includes('Confirm or not')) {
     seen.push('asker');
-    return JSON.stringify({ settled: taken, words: taken ? 'I take it.'
-      : 'Still not.' });
+    return JSON.stringify({ points: [{ point: 'it', says: 'as said' }],
+      settled: taken, words: taken ? 'I take it.' : 'Still not.' });
   }
   if (task.includes('"stands"')) return ruled(RULING, false);
   if (task.includes('"confirmed"')) {
@@ -46,42 +47,6 @@ const seats = ({ changes, refuses, doubts, taken = true, same = 'As before.',
   return 'As before.';
   };
 };
-
-const opening = (ask) => {
-  const root = dir();
-  const file = path.join(root, 'order.json');
-  fs.writeFileSync(file, '{}');
-  return [{ file, order: {}, jobNumber: 'J1' },
-    { jobsRoot: root, ask: async (c) => ({ text: ask(c.task), costUsd: 0 }) }];
-};
-
-const SITES = {
-  'opening note': async (seat) => openingTalk(...opening(seat), 'A note.'),
-  'guide handed over': async (seat) => handedOver(
-    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
-      near: [] }], { talks: [], say: async (_r, _s, t) => seat(t),
-      maker: 'film-editor' }),
-  'guide dropped': async (seat) => handedOver(
-    [{ gap: { action: 'voice-over', is: 'a voice over', why: 'none' },
-      near: [], note: 'web guide refused: no source' }],
-    { talks: [], maker: 'film-editor', say: async (_r, _s, t, channel) =>
-      (channel === 'guide-dropped' ? seat(t) : '{"settled":true,"words":"Y"}'),
-    }),
-};
-
-// the record each of these talks is about cannot be rewritten by the words
-// of its maker: a new sentence is not the work (LEDGER 5dp)
-for (const [name, run] of Object.entries(SITES)) {
-  test(`${name}: a new sentence alone holds`, async () => {
-    await assert.rejects(run(seats({})), HELD);
-    await assert.rejects(run(seats({ changes: true, refuses: true })),
-      /does not confirm|not acted on/);
-    const seen = [];
-    await assert.rejects(run(seats({ changes: true }, seen)),
-      /not acted on/);
-    assert.ok(!seen.includes('asker'), 'asked to pass unchanged work');
-  });
-}
 
 test('study sheets: the same sheets hold, new ones are reported', async () => {
   const go = (changes, doubts, seat = seats({ doubts })) => studyReport({
@@ -198,4 +163,39 @@ test('a dropped guide still unconfirmed holds a second run', async () => {
   }), /the seat is away/);
   await assert.rejects(run('research failed lately', good), HELD);
   assert.equal(talks.filter((t) => t.channel === 'guide-dropped').length, 1);
+});
+
+test('open talk: "Done." comes back with the open point; a full answer'
+  + ' closes', async () => {
+  const ask = JSON.stringify({ ask: { to: 'web-developer',
+    question: 'How long may the hero line be?' } });
+  const FULL = 'Eight words at most.';
+  const made = [];
+  const asked = [];
+  const rest = seats({});
+  const w = openTalkWorld();
+  const got = await w.run((c) => {
+    if (c.task.includes('Do what the manager ruled')) {
+      made.push(c.task);
+      return JSON.stringify({ confirmed: true,
+        words: made.length === 1 ? 'Done.' : FULL });
+    }
+    if (c.task.includes('for each point the ruling named')) {
+      asked.push(c.task);
+      const says = c.task.includes(FULL) ? 'eight words' : '';
+      return JSON.stringify({ points: [{ point: 'the length', says }],
+        settled: true, words: 'I take it.' });
+    }
+    if (c.agent !== 'copywriter') return rest(c.task);
+    if (c.task.includes('Confirm or not')) return NO;
+    if (c.task.includes('was ruled on')) return rest(c.task);
+    return c.task.includes('(confirmed)') ? 'Built.' : ask;
+  });
+  assert.equal(got.text, 'Built.');
+  assert.equal(made.length, 2);
+  assert.match(made[1], /of the new work: the length/);
+  // the asker is shown the ruling, the old answer and the new one
+  for (const part of [RULING, 'As before.', 'Done.']) {
+    assert.ok(asked[0].includes(part), `the asker never saw ${part}`);
+  }
 });

@@ -4,7 +4,9 @@
 // composed and JSON written as text are all layout.
 import { createHash } from 'node:crypto';
 
-const INVISIBLE = /[\u200B\uFEFF]/g;
+// layout that shows as nothing: soft hyphen, zero widths, joiners,
+// direction marks and isolates. Only the comparison drops them.
+const INVISIBLE = /[\u00AD\u061C\u200B-\u200F\u2060\u2066-\u2069\uFEFF]/g;
 
 const inner = (text) => {
   if (!/^\s*[[{"]/.test(text)) return undefined;

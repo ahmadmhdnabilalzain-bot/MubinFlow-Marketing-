@@ -11,6 +11,27 @@ import { HAVE_ASK, haveOf, LATER, talkProblems, unsettled }
 const RULED = 'Do what the manager ruled and give the new work as your '
   + 'words; answer confirmed false if you will not.';
 
+// a pure question has no record to compare: the asker judges by meaning,
+// point by point (the lead's ruling), and code reads no words
+const POINTS = 'Above are the ruling, the old answer and the new one. '
+  + 'First state, for each point the ruling named, what the new answer SAYS '
+  + 'about it, then yes or no. A point it says nothing on is a no. Answer '
+  + 'one JSON object: {"points":[{"point":"…","says":"…, or empty"}],'
+  + '"settled":true|false,"words":"…"}.';
+
+/** The asker's `reply`; a no where a point has nothing said on it, and
+ * unread where it went through no points. */
+function pointed(reply) {
+  let got;
+  try { got = JSON.parse(/\{[\s\S]*\}/.exec(reply)?.[0] ?? 'null'); }
+  catch { got = null; }
+  if (!Array.isArray(got?.points) || !got.points.length) return '';
+  const open = got.points.filter((p) => !String(p?.says ?? '').trim());
+  // the point goes back in the asker's own words
+  return open.length ? JSON.stringify({ settled: false,
+    words: open[0]?.point }) : reply;
+}
+
 /** The maker's words as they stand on `talk`, or undefined. */
 export const lastSaid = (talk) => talk?.turns
   .findLast((x) => x.kind === 'answer' && x.by === talk.to)?.text;
@@ -39,8 +60,9 @@ export function newWords({ first, ask, check, save, work }) {
   return onNewWork(() => made, async (order, t) => {
     const words = await answer(order, t);
     if (!words || saidBefore(t, first, words)) return undefined;
-    if (!await askerCheck(t, (task) => check(task, t), { work: words },
-      save)) return undefined;
+    const answers = { ruling: order, old: lastSaid(t) ?? first, new: words };
+    if (!await askerCheck(t, async (task) => pointed(await check(
+      `${task}\n${POINTS}`, t)), answers, save)) return undefined;
     made = words;
     return made;
   }, { free: true });
