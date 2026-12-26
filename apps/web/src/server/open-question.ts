@@ -1,9 +1,8 @@
 // The team's open question a client can answer on the message thread
-// once the intake is signed: a logo brief waiting for the client's yes,
-// a logo order's missing fact, then the signed brief's unanswered
-// questions. The answer is kept with the business facts and its date;
-// more work is a new order, not an answer, and a thing we do not make
-// is said so.
+// once the intake is signed: a logo order's missing fact, then the
+// signed brief's unanswered questions. The answer is kept with the
+// business facts and its date; more work is a new order, not an answer,
+// and a thing we do not make is said so.
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { asksNewWork, asksUnsold } from "../lib/new-work";
@@ -11,24 +10,19 @@ import { withinScope } from "./scope-guard";
 import { saveAnswersOf } from "./data/mine-answers";
 import { questionsOf } from "./data/mine-questions";
 import { seatFor } from "./data/common";
-import { logoDo, orderAskingFact, orderAwaitingBrief }
-  from "./logo-view";
+import { logoDo, orderAskingFact } from "./logo-view";
 import { profileStoreForSeat } from "./profile-view";
 import { remember } from "../../../../tools/lib/client-dossier.mjs";
 import type { Seat } from "./seat";
 
 export type OpenQuestion = { job: string;
   /** The words of the question; a logo fact is asked in the thread. */
-  ask: string | null;
-  /** `ask` is the logo brief itself, and the answer is their yes. */
-  brief?: true };
+  ask: string | null };
 
 export async function openQuestionFor(seat: Seat, client: string):
 Promise<OpenQuestion | null> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return null;
-  const brief = await orderAwaitingBrief(seat, client);
-  if (brief) return { job: brief.order, ask: brief.text, brief: true };
   const order = await orderAskingFact(seat, client);
   if (order) return { job: order, ask: null };
   const qs = await questionsOf(seat, client);
@@ -46,10 +40,6 @@ export async function answerQuestion(seat: Seat, client: string,
   if (!q || q.job !== job) return "not-open";
   if (!text.trim()) return "say-what";
   if (tooLong(text)) return "too-long";
-  // their confirmation is kept on the order, word for word with its date
-  if (q.brief) {
-    return logoDo(seat, client, job, { kind: "confirm-brief", text });
-  }
   if (marketingCardRefusal(text)) return "card";
   // outside the five services: said so, and nothing of it is kept
   let code = "not-offered";

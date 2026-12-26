@@ -46,7 +46,10 @@ const FAULTS: Record<string,
   (f: Record<string, unknown>) => string | undefined> = {
     "organic-social": (f) => {
       const c = checkSocialForm(socialInput(f));
-      return c.ok ? undefined : c.message;
+      if (!c.ok) return c.message;
+      // no work starts without it (5bf): asked before the link
+      return c.form.answers.languages ? undefined
+        : "languages: ask which: en, ar or both";
     },
     "search-optimisation": (f) => {
       const c = checkSearchForm(searchInput(f));

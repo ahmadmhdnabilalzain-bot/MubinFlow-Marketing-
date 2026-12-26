@@ -10,7 +10,7 @@ import { freshDb, host } from "./kit";
 
 const prod = async () => host(await freshDb());
 const SOCIAL = { platforms: [{ platform: "instagram", handle: "shop" }],
-  goal: "enquiries", package: 1 };
+  goal: "enquiries", package: 1, languages: ["en"] };
 const SEARCH = { site: "shop.ae", sector: "food", areas: ["dubai"],
   goals: ["calls"], languages: ["en"] };
 
@@ -38,6 +38,13 @@ describe("the forms the chat fills", () => {
       .toBeUndefined();
     expect(port.asks("paid-social")).not.toContain("| null");
   });
+  it("asks which language, or the work would stop to ask after paying",
+    async () => {
+      const port = chatFormsPort(await prod());
+      const { languages: _l, ...without } = SOCIAL;
+      expect(port.fault("organic-social", without))
+        .toMatch(/^languages: /);
+    });
   it("files the social form, with what the chat already heard",
     async () => {
       const h = await prod();

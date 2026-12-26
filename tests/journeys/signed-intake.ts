@@ -49,13 +49,19 @@ const wordsOf = (s: MarketingIntakeService) => ["We bake cakes.",
 const FORMS: Partial<Record<MarketingIntakeService,
   Record<string, unknown>>> = {
   "organic-social": { platforms: [{ platform: "instagram",
-    handle: "flourandfig" }], goal: "enquiries", package: 1 },
+    handle: "flourandfig" }], goal: "enquiries", package: 1,
+    languages: ["en"] },
   "search-optimisation": { site: SITE, sector: "food", areas: ["dubai"],
     goals: ["calls"], languages: ["en"] },
   "paid-social": { ...FORM, tier: "start" },
 };
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
+
+const BRAND = { kind: "existing", confirmedByClient: true,
+  logo: { file: ["logo.svg"], from: "client-upload" },
+  colours: [{ hex: "0E3A53", from: "client-upload" }],
+  fonts: [], tone: [] };
 
 function turnsOf(s: MarketingIntakeService) {
   const list = ["a short list"];
@@ -72,8 +78,10 @@ function turnsOf(s: MarketingIntakeService) {
       ...(FORMS[s] ? { orderForm: FORMS[s] } : {}),
       positioning: { ...POSITIONING, notYet: [{
         say: `We say ${odd("notReady")}`, source: "client:notReady" }] },
+      // they have a logo (no website is paid without one)
       ...(MARKETING_INTAKE_FIELDS[s].brandSource
-        ? { brandSource: { kind: "none" } } : {}) }];
+        ? { brandSource: s === "website" ? BRAND : { kind: "none" } }
+        : {}) }];
 }
 
 /** The client answers, says yes and the intake is handed over. */

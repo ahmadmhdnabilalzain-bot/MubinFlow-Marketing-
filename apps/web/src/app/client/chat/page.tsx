@@ -140,12 +140,9 @@ export default async function Messages({ searchParams }: {
       </Card> : null}
       {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
         <p lang="en" dir="auto" className="font-medium">
-          {teamQ.brief ? appLine("app-logo", "brief-title", lang)
-            : appLine("app-client-chat", "team-question", lang)}</p>
+          {appLine("app-client-chat", "team-question", lang)}</p>
         {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
           : "en"} className="whitespace-pre-line">{teamQ.ask}</p> : null}
-        {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
-          {appLine("app-logo", "brief-yes", lang)}</p> : null}
         {q.e === "new-order" ? <p role="alert" data-testid="new-order"
           lang="en" dir="auto" className="text-app-bad">
           {appLine("app-client-chat", "new-order", lang)}{" "}

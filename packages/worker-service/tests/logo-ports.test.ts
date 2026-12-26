@@ -179,7 +179,7 @@ describe("a fact the intake does not hold", () => {
       "your public phone number: “+971 4 555 0182”");
     expect(logoState(r.events, iso(T0)).step).toBe("brief");
     await r.tick();
-    expect(r.ran).toEqual(["brief"]);
+    expect(r.ran[0]).toBe("brief");
   });
 
   it("takes no reply when nothing was asked", async () => {
@@ -190,22 +190,11 @@ describe("a fact the intake does not hold", () => {
 });
 
 describe("the signed brief comes before any design call", () => {
-  it("writes it, waits for the client's own words, then designs",
+  it("writes it, then designs with nothing asked of the client",
     async () => {
       const r = rig(paid);
       await r.tick();
-      await r.tick();
-      expect(r.ran).toEqual(["brief"]);
-      expect(logoState(r.events, iso(T0)).step).toBe("brief-approval");
-      const env = { records: r.records, host: {} } as never;
-      const say = (text: string) => logoAct(env, r.ev, "cafe", "L1",
-        { kind: "confirm-brief", text }, iso(T0));
-      expect(await say("make it blue")).toMatchObject({ ok: false,
-        code: "not-a-yes" });
-      await r.tick();
-      expect(r.ran).toEqual(["brief"]);
-      expect(await say("yes")).toEqual({ ok: true });
-      await r.tick();
+      // their yes before payment approved it: nothing is asked (5dw)
       expect(r.ran).toEqual(["brief", "routes"]);
     });
 });
