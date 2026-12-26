@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T06:18Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T06:29Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -13,15 +13,16 @@ The owner is "they". Never ask again what stands here or in the decisions.
    order since 25 December in their words, what was promised, what is open,
    the rulings, how to talk to them. Then LEDGER.md 5db to 5ef.
 2. The PRIVATE file, sent to them in the chat on 26 December
-   (mubinflow-private-handover-2026-12-26.zip): the lead's whole memory,
+   (mubinflow-private-handover-FINAL.zip): the lead's whole memory,
    the open faults with their places, proof notes, private word list, the
-   chat of 24 to 26 December. Never
-   any part of it in git: this repository is public.
+   chat of 23 to 26 December. Never any part of it in git: this
+   repository is public.
 3. Merge this branch into yours, `pnpm install`, one small request to each
    connection. Keys only by the secure form.
-4. Make again: a check of the workers every 5 minutes ("check sub sessions
-   every 5 minutes for update") and the half-hour renewal of this file and
-   of their live checklist.
+4. 06:18Z: "just hold everything and give me handover on current
+   checkpoint". Their "carry on" lifts it. Then make again: a check of the
+   workers every 5 minutes, the half-hour renewal of this file and of
+   their live checklist.
 5. The former account's workers are STOPPED and cannot be reached from
    another account. All is pushed. Start one worker for each row below from
    its branch; its brief = "left" + that worker's last words in the private
@@ -50,13 +51,14 @@ Tasks 2 and 3 are whole only when the fourth is on main.
 
 - My proof on main ended 06:04Z, all passed: 99 of 99, talks 400 of 400,
   typecheck of 137 packages, web build, name search (23 agents).
-- Main's own check, run 51905347776, 48 parts: 42 passed, 3 ran at 06:18Z,
+- Main's own check, run 51905347776, 48 parts, ended: 45 passed,
   THREE RED, so step 1 is NOT yet proven on main. The same files passed all
   48 parts before the merge (run 51902355929). Read by the lead, cause not
   proven: "devices" was cut at 15 minutes, GitHub's download hung, no test
   ran; site-judge tests/judge.test.ts:88, a slowed phone came out 8 ms
   faster than the normal one; web tests/e2e/ads-words.test.ts "on a phone",
-  the saved words were not yet on the page. When the run has ended: ONE
+  the saved words were not yet on the page. Not re-run: the
+  owner held all. FIRST ACT: ONE
   `gh api -X POST repos/{owner}/{repo}/actions/runs/{id}/rerun-failed-jobs`;
   red again = a real fault, mend it, never loosen the test.
 - All 48 green = step 1 is proven. THEN the one report they were promised:
@@ -83,39 +85,39 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Session prefix session_013JoX, branches claude/w-. Heads at 06:18Z.
-- core 2eP3Geud4dx9TuyazX: closed-loop c328280b. LEFT: join in this order:
-  main, page-quiet a0e569c9, talks-l9 20d9dc93, talks-copy f0e14bda,
-  talks-word 345f7f5d, then the door, then the rest.
-- I 2dcDznHVwUcBBfXqFQ: talks-i3 af80444f. LEFT: carry the door onto core: 4
-  clashes, 10 reds of the join; a row when the manager above is silent.
-- word 2ghZ3bdpHXz6ykAPau: talks-one-row 527ede02. LEFT: THE DOOR: its own
-  reds, a chat without a job, full count by name.
-- N 2dfyTdusDqehizQ4Sg: one-row-n b95a2a28. LEFT: two door rulings, six older
-  reds, people-judge gets the refused picture.
-- Q 2fvRRW9QgeY1ubgwwe: full-talks-c 562137de. LEFT: take-back must be said in
-  words; six reds in core; empty signs.
-- D 2ecpFHfEvD3gRVAPpR: talks-d f3392d9c, NO. LEFT: drop test; clean draft
-  stays blocked; ruled-used; build-compare.
-- J 2h9orvwKfzN3Su1HbN: step1-ruled b371c72c, talks-release 5d498ae6. LEFT:
-  contact check hands on the manager's words.
-- web 2cfYPrHtCimGnQSWG1: talks-copy f0e14bda, yes. LEFT: broken held.json;
-  floor-guide prompts; ruled-brief-arabic; 32 calls of a second stop; chat
-  talks in the sweep.
-- gWq 2gWqNddtE8CPqP3A4U: no-paid-repeat 43a15313. LEFT: paid answers kept,
-  text door first, then the picture door.
-- H 2eNy3j6D6s93EfmEuV: app-clock-engine 23ea1c8f, wish-talk b49ab5ae, both
-  NO. LEFT: judge's three points; an answer that throws; passes kept in
-  parallel.
-- fn 2fnRiF7RtmfAjEJtiw: app-clock-b 3adade7e. LEFT: THE APP'S JOIN: H, p2, K,
-  core; the click-cap talk comes back.
-- p2 2fb6Lf7Am818gLYsdC: chat-reply 00e7f3af. LEFT: a failed chat turn is
-  answered later, its row through the door.
-- K 2e6PQSRBPrWR6T2pZc: talks-k de2c3e8e. LEFT: nothing leaves while a talk
-  about it is open; suites running.
-- L 2cfnmfnfSwqDsyZ7KA: talks-l9 20d9dc93. LEFT: a client's late photo: only
-  if ready, else fourth merge.
-Readers: 2eyGofKkN6RMWLfFJC (the 58; tests in review-loops-tools b5e7f687),
+Session prefix session_013JoX, branches claude/w-. Heads at 06:29Z.
+- core 2eP3Geud4dx9TuyazX: closed-loop c328280b (9 reds, named in it). LEFT:
+  join in this order: main, page-quiet a0e569c9 (4 clashes; its try at this
+  was not pushed), talks-l9 20d9dc93, talks-copy f0e14bda, talks-word
+  345f7f5d, the door through I, full-talks-c 562137de, then the rest.
+- I 2dcDznHVwUcBBfXqFQ: talks-i3 4a464159: the door on the core, its 10
+  reds mended. LEFT: the full tools run; the door's own reds; newest word, N.
+- word 2ghZ3bdpHXz6ykAPau: talks-one-row e61d45b9. LEFT: THE DOOR: 11 reds
+  of its own; the callers of a chat without a job; 527ede02 = without WIP.
+- N 2dfyTdusDqehizQ4Sg: one-row-n 01f006e2 (holds 527ede02). LEFT: which
+  sentence a held run ends on; the second ruling; people-judge.
+- Q 2fvRRW9QgeY1ubgwwe: full-talks-c e0a8be10; clean head 562137de. LEFT: a
+  side can confirm while the manager's take-back is open: three reds.
+- D 2ecpFHfEvD3gRVAPpR: talks-d f3392d9c, not re-read. LEFT: it counts ruled
+  builds inside the two repairs: must be 2+1+1; ruled-used; build-compare.
+- J 2h9orvwKfzN3Su1HbN: step1-ruled fbf8e1ff, talks-release 5d498ae6,
+  both NO. LEFT: hover and opened menus; a held preview buys one picture.
+- web 2cfYPrHtCimGnQSWG1: talks-copy cf864f6c (yes at f0e14bda). LEFT: 16
+  reds; floor-guide prompts swapped; ruled-brief-arabic; chat talks.
+- gWq 2gWqNddtE8CPqP3A4U: no-paid-repeat c58927e5, not re-read. LEFT: a
+  reader, the wide run; answers a caller refuses.
+- H 2eNy3j6D6s93EfmEuV: app-clock-engine 61df7ce8 not re-read,
+  wish-talk b49ab5ae NO. LEFT: an answer that throws; passes lost
+  when six run at once.
+- fn 2fnRiF7RtmfAjEJtiw: app-clock-b 483a92fa. LEFT: THE APP'S JOIN: H, p2, K,
+  newest core; the click-cap talk comes back; tools suite not run whole.
+- p2 2fb6Lf7Am818gLYsdC: chat-reply ffd5f25c. LEFT: a retry buys a
+  paid answer again; 28 reds not compared with the base; seven points.
+- K 2e6PQSRBPrWR6T2pZc: talks-k de2c3e8e. LEFT: three more suites, a reader; a
+  held charge is not tried again; held client messages tell nobody.
+- L 2cfnmfnfSwqDsyZ7KA: talks-l9 20d9dc93 ONLY; its later e6a5ca43 breaks
+  the late-photo ruling: fourth merge, its last words say how.
+Readers: 2eyGofKkN6RMWLfFJC (the 58; tests in review-loops-tools 0da75ce2),
 2ejzLyJih7An4ezfrB (app: H, K, fn), 2ehDAU9eN2GumQaRnf (D),
 2dSUc8e1RYYRPeEGx3 (J, word, web), 2eLuH5fiSqFcGyTiLC (gWq, ads and
 search), 2gFGW8LK3XUjhKjAKr (free). Reds of main: 2f4mwkwaPS2J9Z1aG4,
@@ -132,10 +134,10 @@ no-limit mends; `w-tiers-out` ad8fc320 with `w-intake-list` 9aebb16c;
 docs/verification/2026-12-26-agent-lines-hand-off.txt there);
 `w-payment-door` 224da4c0, refused: paid 12, form 24, made 24;
 `w-paid-budget` 9fe6689b; `w-journeys-reds` afad67ee, 12 red;
-`w-answers-reach-3` d87a267a and `w-built-from` 686939cd (its hand-off is
-awaited from 2fg5y8GQYiGh914xG7); the three old sizes
-(docs/verification/tiers-readers.md); no limits 820ca445 (revert 88de7841
-and c0394f93); `w-full-talks-b` bb695614, `w-job-dir` 10ac6bc3,
+`w-answers-reach-3` d87a267a and `w-built-from` 686939cd (first check
+that the signed brief is filed with the hash of the client's yes); the three old
+sizes (docs/verification/tiers-readers.md); no limits 820ca445 (revert
+88de7841 and c0394f93); `w-full-talks-b` bb695614, `w-job-dir` 10ac6bc3,
 `w-join-held-text-2` 862ea6bf, `w-service-order` aeebb102, e7814034,
 8389c2de; 41f764b9, 7e30ea37, 17ae19aa; `w-made-up-order` e131a1d1 and
 -b b4c0cab7; `w-old-ways` de78aa8b LAST, once; the file map made anew.

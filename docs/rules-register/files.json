@@ -24,11 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "The owner is \"they\". Never ask again what stands here or ",
-    "in the decisions. ⏎ chat of 24 to 26 December. Never"
+    "in the decisions. ⏎ chat of 23 to 26 December. Never any ",
+    "part of it in git: this"
    ],
    "check": "review",
    "reasonKey": "guidance",
