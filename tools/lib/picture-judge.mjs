@@ -28,7 +28,7 @@ import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
 import { verdictOf } from './make-rules.mjs';
-import { makeLeft, remake, roundOf }
+import { fileGone, makeLeft, remake, roundOf }
   from './picture-remake.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
@@ -220,23 +220,6 @@ async function recordOfReview(r, order, step, ctx) {
   return readRecord(r.out);
 }
 
-/** A step whose picture file is gone holds with one row naming it, which
- * the order's clock asks again: nothing is made from a name alone. Null
- * where every file is there, and the row is then taken away. */
-function fileGone(file, step, made, order) {
-  const gone = made.files.filter((f) => !fs.existsSync(path.resolve(f)));
-  const matter = `${step}/file`;
-  if (!gone.length) {
-    rowGone(file, matter);
-    return null;
-  }
-  const why = `${step}: held: ${gone.map((f) => path.basename(f))
-    .join(', ')} is missing; it goes on when the file is back or a new `
-    + 'version is filed';
-  fileHeld(file, { order, matter, seat: SIGNER, why, clock: true });
-  return wait(step, why);
-}
-
 /** `deps`: { ask, jobsRoot, make }: the seat's door and the maker. */
 export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const order = readOrder(file);
@@ -255,8 +238,11 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   if (!deps?.ask) return wait(step, 'no creative director seat is '
     + 'connected');
-  const gone = () => fileGone(file, step, made,
-    jobNumber ?? order.jobNumber ?? order.orderId);
+  const gone = () => {
+    const why = fileGone(file, step, made,
+      jobNumber ?? order.jobNumber ?? order.orderId);
+    return why ? wait(step, why) : null;
+  };
   const missing = gone();
   if (missing) return missing;
   const sign = (m, by = { model: m.model, reviewFile: m.files[0] }) =>

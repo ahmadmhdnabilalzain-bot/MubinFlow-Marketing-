@@ -8,7 +8,8 @@ import { docsDir, readOrder } from './card-record.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { modelOf } from '../media-review.mjs';
 import { stampTalk } from './media-talk.mjs';
-import { makeLeft, makeSpent, remake } from './picture-remake.mjs';
+import { fileGone, makeLeft, makeSpent, remake }
+  from './picture-remake.mjs';
 import { filePhoto, FREES, photoWaits, refusedMatter }
   from './picture-client.mjs';
 import { releaseRow } from './talk-release.mjs';
@@ -16,7 +17,7 @@ import { TASTE_RULING } from './taste-class.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
   from './talk-seats.mjs';
-import { talkProblems } from './talks.mjs';
+import { LATER, talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { unfinished } from './talk-unfinished.mjs';
@@ -52,6 +53,8 @@ const versionNow = (file, step) => (readOrder(file).records ?? [])
 const ruledAct = (ctx) => onNewWork(() => versionNow(ctx.file, ctx.step),
   async (order) => {
     const now = readOrder(ctx.file);
+    // looked for once more right before the act: held, nothing bought
+    if (fileGone(ctx.file, ctx.step, ctx.made, ctx.jobNumber)) return LATER;
     if (makeLeft(now, ctx.step, ctx.deps)) {
       await remake({ ...ctx, order: now }, [order]);
     } else await filePhoto(ctx);

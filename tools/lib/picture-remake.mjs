@@ -11,6 +11,7 @@ import { refusedBy } from './flow-step.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { openCall } from './paid-job.mjs';
 import { excused, isOutage, mayHaveBilled } from './picture-outage.mjs';
 
@@ -80,6 +81,23 @@ export const makeLeft = (order, step, deps) => Boolean(deps.make)
 export const makeSpent = (order, step) => roundOf(order, step) >= 2
   || Boolean(order.remakeTried?.includes(step));
 
+/** A step whose picture file is gone holds with one row naming it, which
+ * the order's clock asks again: nothing is made from a name alone. Gives
+ * the reason, or null where every file is there and the row is gone. */
+export function fileGone(file, step, made, order) {
+  const gone = made.files.filter((f) => !fs.existsSync(path.resolve(f)));
+  const matter = `${step}/file`;
+  if (!gone.length) {
+    rowGone(file, matter);
+    return null;
+  }
+  const why = `held: ${gone.map((f) => path.basename(f)).join(', ')} is `
+    + 'missing; it goes on when the file is back or a new version is filed';
+  fileHeld(file, { order, matter, seat: 'creative-director',
+    why: `${step}: ${why}`, clock: true });
+  return why;
+}
+
 /** Buys the one new picture. It is on the order before it is paid, so a
  * failed or unconnected one is never paid again. */
 export async function remake({ file, step, order, made, flow, jobNumber,
@@ -89,9 +107,11 @@ export async function remake({ file, step, order, made, flow, jobNumber,
     return { ok: false, code: 'failed',
       message: `${step}: no new picture is left to buy` };
   }
-  if (made.files.some((f) => !fs.existsSync(path.resolve(f)))) {
-    return { ok: false, code: 'not-connected', message: `${step}: held: the `
-      + 'picture to correct is missing, so no new one is made' };
+  const gone = fileGone(file, step, made, jobNumber ?? order.jobNumber
+    ?? order.orderId);
+  if (gone) {
+    return { ok: false, code: 'not-connected',
+      message: `${step}: ${gone}` };
   }
   writeOrderFile(file, { ...now,
     remakeTried: [...(now.remakeTried ?? []), step] });

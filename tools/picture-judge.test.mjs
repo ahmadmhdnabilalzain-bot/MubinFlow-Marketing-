@@ -5,6 +5,8 @@
 // each test, so the suite says the same whatever the owner's file
 // says; verdicts are stand-ins at function level.
 import './lib/gate-testkit.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { reviewTalk } from './lib/picture-talk.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -347,4 +349,31 @@ test('a picture file gone before or during the review: one row naming it, '
     process.env.MF_JUDGING_HOLD_FILE = HELD;
     process.env.MF_JUDGED_RUNS_FILE = runs;
   }
+});
+
+test('a picture removed after the ruling: the act buys nothing, one row '
+  + 'names the file', async () => {
+  const { file, made, png } = order();
+  fs.mkdirSync(path.join(path.dirname(file), 'docs'));
+  let makes = 0;
+  const ask = async ({ task, model }) => {
+    let text = had('I have it.');
+    if (task.startsWith('Rule on this talk')) {
+      fs.rmSync(png, { force: true });
+      text = ruled('Cut the light.', false);
+    }
+    return { text, model, costUsd: 0, units: {} };
+  };
+  const ctx = { file, step: STEP, made, flow: {}, jobNumber: 'J-1',
+    deps: { ask, make: async () => { makes += 1; return { ok: false }; },
+      loopCfg: { reviewHold: { held: false } } } };
+  for (const version of ['a', 'b', 'c', 'd']) {
+    await reviewTalk(ctx, { version, ok: false, points: ['It is flat.'] });
+  }
+  const got = JSON.parse(fs.readFileSync(file));
+  assert.equal(got.talks[0].stands, false);
+  assert.equal(makes, 0);
+  const rows = got.approvals.filter((r) => /a\.png is missing/.test(r.why));
+  assert.equal(rows.length, 1);
+  assert.ok(rows[0].clock);
 });
