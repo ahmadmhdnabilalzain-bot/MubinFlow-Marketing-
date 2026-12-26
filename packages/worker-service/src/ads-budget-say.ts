@@ -72,6 +72,17 @@ export function plannedEnd(r: AdsRun, was: AdsPlatformPlan) {
   return addDays(began < start ? began : start, was.days - 1);
 }
 
+/** A raise while a crisis hold keeps every campaign still. */
+export const waitsSays = (r: AdsRun, x: AdsPlatform, want: number) =>
+  `the client's budget is now AED ${want} a day; the raise waits until the `
+  + `crisis hold is lifted, and is asked again then (order ${r.order}, ${x}; `
+  + `asked since ${since(r, x)})`;
+
+/** A raise on an order that has closed. */
+export const closedSays = (order: string, monthly: number) =>
+  `the order is closed; the client's budget is now AED ${monthly} a month: `
+  + `a raise needs a new ads order (order ${order})`;
+
 /** A campaign past its end and not known to have stopped. */
 export const endedSays = (r: AdsRun, x: AdsPlatform, end: string) =>
   `planned end ${end}, the platform does not confirm it stopped: look `

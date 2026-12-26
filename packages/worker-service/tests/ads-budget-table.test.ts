@@ -55,8 +55,6 @@ const CASES = WHO.flatMap((who) => PAUSE.flatMap((how) =>
 
 /** Open rows the account manager has after the case. */
 function rows(who: Who, how: Pause, raise: boolean) {
-  // a closed order takes no more budget, and had no row before
-  if (who === "closed") return 0;
   if (raise) return 1;
   // unraised: only a stop nobody confirms is left to tell of
   return how !== "confirmed" && (who === "manager" || who === "end"
@@ -69,7 +67,12 @@ describe("who stopped, was it confirmed, was it raised", () => {
     platform(t, how);
     await stop(t, who);
     if (raise) t.budget(2);
-    for (let d = 0; d < 3; d += 1) await t.tick(24);
+    for (let d = 0; d < 3; d += 1) {
+      await t.tick(24);
+      if (who === "closed") {
+        await adsCloseJobs(t.e, t.ports, C, day(3 + d));
+      }
+    }
     const said = (await t.msgs()).map((m) => m.en).join(" ");
     expect(said).not.toContain("could not pause");
     const open = await t.open();
@@ -102,5 +105,48 @@ describe("a stopped campaign's row", () => {
     await Promise.all([t.tick(24), t.tick(24)]);
     expect(await t.rows()).toHaveLength(1);
     expect(await t.open()).toHaveLength(1);
+  });
+});
+
+describe("a raise where nothing can run", () => {
+  it("on a closed order: one row, a new order, gone if undone",
+    async () => {
+      const t = await live();
+      t.reads();
+      await stop(t, "closed");
+      t.budget(2);
+      for (const d of [3, 4, 5]) {
+        await adsCloseJobs(t.e, t.ports, C, day(d));
+      }
+      const [row] = await t.open();
+      expect(row!.figures).toContain("the order is closed");
+      expect(row!.figures).toContain("a raise needs a new ads order");
+      expect(await t.rows()).toHaveLength(1);
+      t.budget(1);
+      await adsCloseJobs(t.e, t.ports, C, day(6));
+      expect(await t.open()).toEqual([]);
+    });
+  it("during a crisis hold: it waits, and is asked once after", async () => {
+    const t = await live();
+    t.reads();
+    await stop(t, "crisis");
+    const id = (await switches(t.records, C, ORDER))[0]!.built.campaignId;
+    t.budget(2);
+    await t.tick(24);
+    const [row] = await t.open();
+    expect(row!.figures).toContain("waits until the crisis hold is lifted");
+    expect(row!.figures).not.toContain("raise it on the platform");
+    const said = await t.say({ do: "done", dailyAed: 800 });
+    expect(said.ok === false && said.why).toContain("crisis hold");
+    await t.answer();
+    await t.tick(48);
+    expect(await t.open()).toEqual([]);
+    await want(t.e, C, ORDER, id, (s) => { delete s.holds.crisis; });
+    await settle(t.e, t.ports, C, ORDER, id, t.now());
+    await t.tick(24);
+    expect((await t.open())[0]!.figures).toContain("raise it on the");
+    await t.answer();
+    await t.tick(48);
+    expect(await t.open()).toEqual([]);
   });
 });

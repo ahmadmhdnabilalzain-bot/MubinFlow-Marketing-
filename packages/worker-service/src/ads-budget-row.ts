@@ -12,7 +12,8 @@ import {
   addDays, COLL, gulfDate, makePlan, type AdsRun, type AdsState,
 } from "./ads-core";
 import {
-  budgetSays, endedSays, plannedEnd, stoppedSays, unpausedSays,
+  budgetSays, closedSays, endedSays, plannedEnd, stoppedSays, unpausedSays,
+  waitsSays,
 } from "./ads-budget-say";
 import type {
   AdsPlan, AdsPlatform, AdsPlatformPlan, AdsPorts,
@@ -24,22 +25,27 @@ import {
 import type { JobEnv } from "./jobs";
 
 const WHAT = "your ad budget";
-const subjectOf = (order: string, x: AdsPlatform) => "ads budget "
+const subjectOf = (order: string, x: AdsPlatform | "closed") => "ads budget "
   + createHash("sha256").update(`${order}/${x}`).digest("hex")
     .slice(0, 16);
 
 const rowOf = (e: JobEnv, client: string, subject: string) =>
   e.host.ports.store.get(client, "alarm", `talk-held/${subject}`);
 
-/** Raises or brings up the row, and keeps on it the figure a done must
- * name. `repeats`: answered and still so, it is asked again by the clock;
- * `dueBy`: an urgent row is due no later than this. */
+type Row = { figures: string; agreedAed: number;
+  /** Answered and still so, it is asked again by the clock. */
+  repeats: boolean;
+  /** An urgent row is due no later than this. */
+  dueBy?: string | undefined;
+  noRun?: "stopped" | "crisis" };
+
+/** Raises or brings up the row, and keeps on it what a done may name. */
 async function tellRow(e: JobEnv, client: string, subject: string,
-  figures: string, at: string, agreedAed: number, repeats: boolean,
-  dueBy?: string, stopped = false) {
-  const store = e.host.ports.store;
-  if (!await marketingHeldAlarm(store, client, subject, WHAT, figures, at,
-    "ads", "account-manager", repeats ? "ads-over-budget" : undefined)) {
+  at: string, row: Row) {
+  const store = e.host.ports.store, { agreedAed, noRun, dueBy } = row;
+  if (!await marketingHeldAlarm(store, client, subject, WHAT, row.figures,
+    at, "ads", "account-manager",
+    row.repeats ? "ads-over-budget" : undefined)) {
     throw new Error(`nobody was told of ${subject}`);
   }
   for (let go = 0; go < 3; go += 1) {
@@ -48,9 +54,9 @@ async function tellRow(e: JobEnv, client: string, subject: string,
     const was = got.record;
     const answerBy = dueBy && dueBy < was.answerBy ? dueBy : was.answerBy;
     if (was.agreedAed === agreedAed && was.answerBy === answerBy
-      && (was.stopped ?? false) === stopped) return;
+      && was.noRun === noRun) return;
     if ((await store.replace(client, "alarm",
-      { ...was, agreedAed, answerBy, stopped }, got.version)).ok) return;
+      { ...was, agreedAed, answerBy, noRun }, got.version)).ok) return;
   }
   throw new Error(`the figure of ${subject} could not be kept`);
 }
@@ -105,7 +111,8 @@ const seenEnded = async (p: AdsPorts, c: Switch) => {
 };
 
 /** A new order of the client that runs this platform since `since`. */
-async function runsAnew(r: AdsRun, x: AdsPlatform, since: string) {
+async function runsAnew(r: Pick<AdsRun, "e" | "p" | "client" | "order">,
+  x: AdsPlatform, since: string) {
   for (const order of await r.p.order.orders(r.client)) {
     if (order === r.order) continue;
     const s = await r.e.records.get<AdsState>(COLL,
@@ -141,8 +148,8 @@ async function stoppedRow(r: AdsRun, c: Switch, subject: string,
     : unpausedSays(r, x);
   const figures = done ? stoppedSays(r, x, aed, held ?? end)
     : unsure + (raised ? `; the budget is now AED ${aed} a day` : "");
-  await tellRow(r.e, r.client, subject, figures, r.at, aed, true,
-    done ? undefined : held, true);
+  await tellRow(r.e, r.client, subject, r.at, { figures, agreedAed: aed,
+    repeats: true, dueBy: done ? undefined : held, noRun: "stopped" });
   return !done;
 }
 
@@ -160,9 +167,12 @@ async function oneRow(r: AdsRun, was: AdsPlatformPlan,
     return stoppedRow(r, c, subject, aed, end);
   }
   const says = budgetSays(r, was, next, rs?.days ?? {}, rs?.part);
-  if (says) {
-    await tellRow(r.e, r.client, subject, says.figures, r.at, aed,
-      says.over || says.unread === true);
+  if (says && c?.holds.crisis && !says.over && !says.unread) {
+    await tellRow(r.e, r.client, subject, r.at, { agreedAed: aed,
+      figures: waitsSays(r, x, aed), repeats: false, noRun: "crisis" });
+  } else if (says) {
+    await tellRow(r.e, r.client, subject, r.at, { figures: says.figures,
+      agreedAed: aed, repeats: says.over || says.unread === true });
   } else {
     await endRow(r.e, r.client, subject,
       "the campaign and the budget agree again", r.at);
@@ -195,7 +205,26 @@ export async function budgetClosed(e: JobEnv, p: AdsPorts,
     return endRow(e, client, subject,
       "the campaign is paused: the order is closed", at);
   }
-  await tellRow(e, client, subject, "the order is closed and the pause is "
-    + `not confirmed: the campaign may still spend (order ${order}, ${x})`,
-  at, 0, true);
+  await tellRow(e, client, subject, at, { agreedAed: 0, repeats: true,
+    noRun: "stopped", figures: "the order is closed and the pause is not "
+      + `confirmed: the campaign may still spend (order ${order}, ${x})` });
+}
+
+/** A budget raised after the order closed starts nothing: one row says a
+ * new order is needed; it goes if the raise is undone or a new order runs. */
+export async function raisedAfterClose(e: JobEnv, p: AdsPorts, client: string,
+  order: string, plan: AdsPlan, closedAt: string, at: string) {
+  const form = (await p.order.config(client, order)).form;
+  const monthly = form?.adBudget.monthlyAed ?? 0;
+  const subject = subjectOf(order, "closed");
+  let raised = monthly > plan.monthlyAed;
+  for (const pp of plan.platforms) {
+    raised &&= !await runsAnew({ e, p, client, order }, pp.platform,
+      closedAt);
+  }
+  if (!raised) {
+    return endRow(e, client, subject, "no raise is left to see to", at);
+  }
+  await tellRow(e, client, subject, at, { agreedAed: 0, repeats: false,
+    noRun: "stopped", figures: closedSays(order, monthly) });
 }

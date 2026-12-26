@@ -11,7 +11,7 @@ import { readLast } from "./ads-run";
 import {
   countsLive, settleOrder, syncLaunched, want,
 } from "./ads-switch";
-import { budgetClosed } from "./ads-budget-row";
+import { budgetClosed, raisedAfterClose } from "./ads-budget-row";
 import { queueClientMessage } from "./client-messages";
 import { adsLine } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
@@ -54,6 +54,9 @@ export async function pauseClosed(e: JobEnv, p: AdsPorts, client: string,
   for (const x of all) {
     const mine = now.filter((w) => w.platform === x);
     if (mine.length) await budgetClosed(e, p, mine, at);
+  }
+  if (s.plan) {
+    await raisedAfterClose(e, p, client, order, s.plan, done.at, at);
   }
   if (todo.length === 0 && unread.length === 0) return null;
   done.paused = [...new Set([...done.paused, ...stopped])];

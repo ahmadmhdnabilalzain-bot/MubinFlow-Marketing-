@@ -77,9 +77,12 @@ function budgetRefusal(a: MarketingAlarm, by: string,
   if (!MarketingAlarmReply.safeParse(reply).success) {
     return "a done needs dailyAed: the daily figure now set, as a number";
   }
-  if (a.stopped && reply.dailyAed > 0) {
-    return "nothing can run: this campaign was stopped; to run it again, "
-      + "open a new ads order for the client";
+  if (a.noRun !== undefined && reply.dailyAed > 0) {
+    return a.noRun === "crisis"
+      ? "nothing is raised while the crisis hold is on: it is asked again "
+        + "when the hold is lifted"
+      : "nothing can run: this campaign was stopped; to run it again, "
+        + "open a new ads order for the client";
   }
   const paused = reply.dailyAed === 0 && a.waitsOn === "ads-over-budget";
   return paused || reply.dailyAed === a.agreedAed ? undefined
