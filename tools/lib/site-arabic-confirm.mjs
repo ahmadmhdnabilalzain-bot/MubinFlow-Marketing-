@@ -13,6 +13,7 @@ import { reglossedBody } from './site-copy-gloss.mjs';
 import { LEGAL } from './site-facts.mjs';
 import { gateGroups, splitPage } from './site-gate-lines.mjs';
 import { keyOf, seatRepaired } from './site-seat.mjs';
+import { atHome } from './talk-home.mjs';
 import { RULE_ASK, settle, talkProblems, unsettled }
   from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -157,6 +158,8 @@ export async function confirmArabic(ctx, f, body, was) {
     ? JSON.parse(fs.readFileSync(file, 'utf8'))
     : { open: [], mended: {} };
   kept.talks ??= [];
+  atHome(kept.talks, { ...(ctx.file ? { rows: ctx.file }
+    : { dir: ctx.cacheDir }), job: ctx.jobNumber });
   const next = structuredClone(body);
   for (const [id, ar] of Object.entries(kept.mended)) put(next, id, ar);
   const save = () => {

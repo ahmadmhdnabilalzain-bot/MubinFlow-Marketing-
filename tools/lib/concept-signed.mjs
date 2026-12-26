@@ -5,7 +5,8 @@
 // constants of one client. A fact the order does not store is not
 // guessed: its check stays silent. Pure but for reading the order files.
 import fs from 'node:fs';
-import path from 'node:path';
+import { atRoot, filedFile, unreadOf } from './needed-file.mjs';
+import { parseJson } from './own-record.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const words = (s) => String(s ?? '').toLowerCase().replace(/&/g, ' and ')
@@ -16,11 +17,11 @@ const keyOf = (s) => words(s).replace(/\bmubinflow\b/g, ' ')
 const names = (s, k) => k !== '' && ` ${words(s)} `.includes(` ${k} `);
 
 const readJson = (f) => {
-  try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); }
+  try { return parseJson(fs.readFileSync(atRoot(f), 'utf8')); }
   catch { return null; }
 };
 const readText = (f) => {
-  try { return fs.readFileSync(path.resolve(f), 'utf8'); } catch {
+  try { return fs.readFileSync(atRoot(f), 'utf8'); } catch {
     return '';
   }
 };
@@ -47,12 +48,16 @@ const langsOf = (s) => LANGS.filter(([, re]) => re.test(String(s ?? '')))
 
 /** The signed facts of the order that these checks need: `actions`
  * ({product, verb}), `languages` and `pages` (names); each undefined
- * when the order does not store it. */
+ * when the order does not store it. `unread`: why a file the order does
+ * name could not be read. */
 export function signedFactsOf(order) {
   const facts = {};
-  const sheet = list(order?.records).find((r) => r.artifact
-    === 'website-brief' && r.files?.[0]);
-  const body = sheet ? readJson(sheet.files[0])?.body : null;
+  const sheet = filedFile(order, 'website-brief');
+  const unread = [sheet && unreadOf('signed website sheet', sheet),
+    order?.intake?.file && unreadOf('intake', order.intake.file)]
+    .filter(Boolean);
+  if (unread.length > 0) facts.unread = unread;
+  const body = sheet ? readJson(sheet)?.body : null;
   if (body) {
     const pages = list(body.pages).map((p) => p.name).filter(Boolean);
     if (pages.length > 0) facts.pages = pages;
@@ -159,9 +164,11 @@ function pageProblems(c, facts) {
 /** Why an approved concept breaks a signed fact that code can read. */
 export function signedProblems(body, order, suite, facts) {
   const f = facts ?? signedFactsOf(order);
-  return list(body?.landingConcepts).filter((c) => c.status
-    === 'approved').flatMap((c) => [...labelProblems(c, f, suite),
-    ...switchProblems(c, f), ...pageProblems(c, f)]);
+  const approved = list(body?.landingConcepts)
+    .filter((c) => c.status === 'approved');
+  return [...list(f.unread), ...approved.flatMap((c) => [
+    ...labelProblems(c, f, suite), ...switchProblems(c, f),
+    ...pageProblems(c, f)])];
 }
 
 /** The sentence that names the four rules for the maker (am-19). */

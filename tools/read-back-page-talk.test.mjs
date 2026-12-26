@@ -9,7 +9,8 @@ import { pageTalk } from './lib/read-back-talk.mjs';
 import { talkProblems } from './lib/talks.mjs';
 
 const SEAT = 'quality-reviewer';
-const io = (key) => ({ seat: SEAT, system: '', task: `brief ${key}`,
+const io = (key) => ({ seat: SEAT, order: 'J-test', system: '',
+  task: `brief ${key}`,
   actions: ['client-message'], faults: () => [], key });
 const page = (n) => ({ summary: `page ${n}`, facts: { n } });
 
@@ -93,3 +94,33 @@ test('the same page after a ruling against it holds the talk', async () => {
   assert.equal(got.talks[0].acted, undefined);
   assert.equal(talkProblems(got.talks).length, 1);
 });
+
+test('a ruled page not written again stays the talk when facts change',
+  async () => {
+    const state = {};
+    let n = 0;
+    let rulings = 0;
+    const ask = async ({ seat, system }) => {
+      if (seat === SEAT && /ruling/.test(system)) {
+        return { text: had('I write it as ruled.') };
+      }
+      // once ruled on, the seat writes nothing readable for the first facts
+      if (seat === SEAT) {
+        const blank = rulings && state.key === 'a';
+        return { text: blank ? '' : JSON.stringify(page(n += 1)) };
+      }
+      if (/did not agree/.test(system)) {
+        rulings += 1;
+        return { text: ruled('Say the date.', false) };
+      }
+      if (/this ruling/.test(system)) return { text: had('I have it.') };
+      return { text: '{"settled":false,"words":"The date is missing."}' };
+    };
+    await assert.rejects(pageTalk(io('a'), { ask }, state));
+    const [was] = state.talks;
+    assert.equal(was.state, 'confirmed');
+    assert.equal(was.acted, undefined);
+    await pageTalk(io('b'), { ask }, state).catch(() => {});
+    assert.equal(state.talks.length, 1, 'no new talk');
+    assert.equal(rulings, 1, 'no new ruling');
+  });

@@ -4,7 +4,8 @@
 // takes the ruling back. The question carries the ruling and the work.
 import { changed, markOf, marksTold } from './really-changed.mjs';
 import { sinceRelease } from './talk-manager.mjs';
-import { LATER } from './talks.mjs';
+import { TOOK_BACK } from './talk-state.mjs';
+import { LATER, takeBackOf } from './talks.mjs';
 
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
 
@@ -43,28 +44,44 @@ const difference = (was, now) => {
     ...only(now, was).map((x) => `+ ${x}`)].join('\n');
 };
 
-/** What the manager is asked about `work`, shown with its answer; the
- * talk as it is where no work was kept. */
+const TAKE_BACK_SHAPE = 'This replaces the reply shape asked above. Reply '
+  + 'with one JSON object only: {"stands": false, "takeBack": true or false, '
+  + '"words": "why"}. takeBack is true only where you take your earlier '
+  + 'decision back; "stands" is not read.';
+
+/** True where `work` is known and is not what the ruling was given on. */
+export const otherWork = (t, work) => {
+  const ruled = work === null || work === undefined ? undefined : first(t);
+  return !!ruled && changed(ruled.on, kept(work));
+};
+
+/** `talk` with the event that its manager took the decision back. */
+export const tookBack = (talk, at) => ({ ...talk, turns: [...talk.turns,
+  { by: talk.ruler, kind: 'event', text: TOOK_BACK, at }] });
+
+/** What the manager is asked about `work`: { shown, ask }, the talk with
+ * the question and the question alone. Only a take-back lifts the ruling,
+ * also where the work has changed. */
 export function secondAsk(t, work) {
   const ruled = first(t);
-  if (!ruled) return t;
+  if (!ruled) {
+    return put(t, `Do you take your ruling back? ${TAKE_BACK_SHAPE}`);
+  }
   const head = `Your ruling: ${ruled.text}`;
   const now = kept(work);
   const ask = changed(ruled.on, now)
     ? [head, `The work you ruled on:\n${text(ruled.on)}`,
       `The work now:\n${text(now)}`,
       `What changed:\n${difference(ruled.on, now)}`,
-      'By your ruling, is what was asked there? stands is true only where '
-      + 'it is, and your words say where.']
+      'By your ruling, is what was asked there? Take the ruling back only '
+      + 'where it is, and your words say where.', TAKE_BACK_SHAPE]
     : [head, 'You are asked because the work has not changed since: do you '
-      + 'take that ruling back, and why, point by point? stands is true '
-      + 'only where you take it back.'];
-  return { ...t, answer: `${t.answer}\n\n${ask.join('\n\n')}` };
+      + 'take that ruling back, and why, point by point?', TAKE_BACK_SHAPE];
+  return put(t, ask.join('\n\n'));
 }
 
-const TAKE_BACK = 'You answered "stands": do you take your earlier decision '
-  + 'back? stands is true only where you take it back, and your words say '
-  + 'so and why; false keeps your earlier decision in force.';
+const put = (t, ask) => ({ ask,
+  shown: { ...t, answer: `${t.answer}\n\n${ask}` } });
 
 /** Head the two events that file a take-back before it is asked: the
  * question, and the "stands" given to it. No ruling since: still owed. */
@@ -89,11 +106,6 @@ function owe(now, question, answer, at) {
   }
 }
 
-/** `talk` with the event that its manager took the decision back. */
-const tookBack = (talk, at) => ({ ...talk, turns: [...talk.turns,
-  { by: talk.ruler, kind: 'event',
-    text: 'The manager took the earlier decision back.', at }] });
-
 const ruleOn = (r, t, words, at, stands) => r.marketingTalkRuleAnswer(t,
   t.ruler, words, at(), stands);
 
@@ -101,12 +113,14 @@ const ruleOn = (r, t, words, at, stands) => r.marketingTalkRuleAnswer(t,
  * after the decision, the question and the answer given to it. LATER, or
  * null where it says nothing. */
 export async function takeBack(r, now, owed, at, ask) {
-  const back = await ask({ ...now, answer: `${now.answer}\n\n${
-    owed.question}\n\nYou answered: ${owed.answer}\n\n${TAKE_BACK}` });
+  const q = put(now, [owed.question, `You answered: ${owed.answer}`,
+    'The work has not changed since you ruled. You answered "stands": do you '
+    + 'take your earlier decision back?', TAKE_BACK_SHAPE].join('\n\n'));
+  const back = await ask(q.shown, takeBackOf, q.ask);
   if (back === LATER) return { later: true };
   if (!back) return { silent: true };
-  return ruleOn(r, back.stands ? tookBack(now, at()) : now,
-    `${owed.answer}\n${back.words}`, at, back.stands);
+  return ruleOn(r, back.takeBack ? tookBack(now, at()) : now,
+    `${owed.answer}\n${back.words}`, at, back.takeBack);
 }
 
 /** The ruling as it is after the manager's answer `got` to a side's

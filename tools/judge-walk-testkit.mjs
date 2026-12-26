@@ -78,6 +78,9 @@ export const READ = {
   }),
   'social-order-judge': thrown(async (t) => (await lib('social-order-judge'))
     .verdictOn([])(t) !== undefined),
+  // the reader of the trial's and the plan's scored reviews
+  'interaction-plan': thrown(async (t) => (await lib('interaction-plan'))
+    .readReview(t).kind === 'passed'),
   'rule-answer': returns('rule-answer', 'parseRead', [],
     [{ id: 1, text: 'a', notes: [] }]),
   'concept-select': thrown(async (t) => Object.keys((await lib(
@@ -115,6 +118,7 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'interaction-plan': '{"score":95,"adjustments":[]}',
   'people-judge': say({ believed: true, youngest: 30, words: 'ok' }),
   'build-match-compare': say({ verdict: 'match' }),
   'talk-say': yes,

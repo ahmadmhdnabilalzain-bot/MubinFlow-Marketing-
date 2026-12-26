@@ -4,7 +4,10 @@
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
 import { HONEST } from './strict-answer.mjs';
+import { talkRow } from './talk-row.mjs';
+import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';
+import { readAs } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil, held, onNewWork, SILENT, silentHeld }
@@ -86,6 +89,7 @@ export async function askerCheck(t, ask, work, save, by = t.asker) {
 export class TalkHeld extends Error {
   constructor(talk, why, cause) {
     super(why, { cause });
+    talkRow(talk); // the one door: every held throw tells someone
     this.name = 'TalkHeld';
     this.talk = talk;
   }
@@ -165,6 +169,8 @@ export async function received(talks, { prefix, channel, maker, director,
       (task) => say(maker, 'confirm', task, channel),
       { work: material(), said }, save)),
     ...bossTalk(say) }));
+  // a caller that handles it keeps the row, not the throw
+  if (handlesHeld && unsettled(talk)) talkRow(talk);
   return handlesHeld ? talk : unheld(talk);
 }
 
@@ -197,13 +203,21 @@ export const heldAnswer = (talks, prefix) => talks.findLast((t) =>
 export function refreshTalks(file) {
   const kept = files.get(path.resolve(file));
   if (kept) {
+    const filed = fs.readFileSync(file, 'utf8');
     kept.talks.splice(0, kept.talks.length, ...talksAt(file).talks);
+    // the list is now what the file holds: the next save is measured so
+    readAs(kept.talks, filed);
   }
 }
 
-/** The talks of one client order, beside its pieces. */
-export const orderTalks = (base, c, o) => fileTalks(path.join(base,
-  'pieces', c, o, 'talks.json'));
+/** The talks of one client order, beside its pieces; `job` is the id the
+ * host asks the order's held rows by (never the folder's name). */
+export function orderTalks(base, c, o, job) {
+  const at = path.join(base, 'pieces', c, o, 'talks.json');
+  const kept = fileTalks(at);
+  atHome(kept.talks, { file: at, job });
+  return kept;
+}
 
 /** A seat of a talk over the metered call `ask`, on `model`. */
 export const channelSeat = (ask, model) => async (task, channel) =>

@@ -1,5 +1,6 @@
 // The store a release reads: every talk file a probe wrote, and every list
 // it keeps in memory, put on disk as the flow's own store would have it.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,6 +18,12 @@ if (process.env.TALK_PLANT) {
 
 /** The folders the probe wrote that are still there. */
 export const folders = () => dirs.filter((d) => fs.existsSync(d));
+
+/** A folder of another case of a probe: nothing of it is this step's. */
+export const forget = (dir) => {
+  const at = dirs.indexOf(dir);
+  if (at >= 0) dirs.splice(at, 1);
+};
 
 /** `list`, a probe's own talks, as one a release can find. */
 export const onDisk = (list) => {

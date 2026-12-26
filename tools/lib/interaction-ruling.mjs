@@ -40,7 +40,8 @@ export function heldPlan(ctx, talk) {
     : 'the ruling is not acted on';
   if (held(talk) && ctx.file && fs.existsSync(ctx.file)) {
     fileHeld(ctx.file, { order: ctx.jobNumber, matter: talk.id,
-      seat: 'creative-director', why: `${talk.id} is held: ${why}` });
+      talk: talk.id, owner: 'talk', seat: 'creative-director',
+      why: `${talk.id} is held: ${why}` });
   }
   return new Error(`talk ${talk.id}: ${why}: the plan is held, it goes to `
     + 'our own team, never to the client');

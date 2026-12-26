@@ -34,7 +34,7 @@ function world() {
     have: async () => ({ confirmed: true, words: 'I have it.' }),
     rule: async () => { w.rules += 1;
       return w.rules === 1 ? { stands: false, words: 'Mend it.' }
-        : { stands: true, words: 'It will do.' }; } };
+        : { stands: true, takeBack: true, words: 'It will do.' }; } };
   w.spec = spec;
   w.run = (m) => settle(w.talks, spec, at(m)).catch((e) => e);
   /** The minutes at which a run asked the asker. */
@@ -157,13 +157,21 @@ test('changed work: the manager is shown the ruling, old and new whole',
   async () => {
     const { asked, t } = await toManager((w) => (w.made
       ? 'Book now. AED 50.' : 'Book now.'),
-    { stands: true, words: 'The price is there: AED 50.' });
+    { takeBack: true, words: 'The price is there: AED 50.' });
     const q = asked.at(-1);
     for (const part of ['Name the price.', 'Book now.', 'Book now. AED 50.',
       'What changed', 'is what was asked there']) {
       assert.ok(q.includes(part), part);
     }
     assert.ok(!unsettled(t), 'passed on the manager\'s own words');
+  });
+
+test('asked anew, "stands" alone lifts nothing, changed work too',
+  async () => {
+    const { t } = await toManager((w) => `page ${w.made}`,
+      { stands: true, words: 'It will do.' });
+    assert.equal(t.stands, false);
+    assert.ok(!t.acted);
   });
 
 test('changed work only in marks: the manager is told which', async () => {
@@ -181,12 +189,16 @@ test('changed work and no word that it is there: not passed', async () => {
 
 test('unchanged work passes only on an express take-back', async () => {
   const kept = await toManager(() => 'the page',
-    { stands: false, words: 'The price is still missing.' });
+    { takeBack: false, words: 'The price is still missing.' });
   const q = kept.asked.at(-1);
   for (const part of ['Name the price.', 'the work has not changed since',
     'do you take that ruling back']) assert.ok(q.includes(part), part);
   assert.ok(unsettled(kept.t), 'the first ruling stays in force');
-  const back = await toManager(() => 'the page', { stands: true,
+  // "stands" lifts nothing here: only the take-back's own field does
+  const read = await toManager(() => 'the page',
+    { stands: true, words: 'No, I do not take it back.' });
+  assert.ok(unsettled(read.t));
+  const back = await toManager(() => 'the page', { takeBack: true,
     words: 'I take it back: the price is on the card beside it.' });
   assert.ok(!unsettled(back.t));
 });

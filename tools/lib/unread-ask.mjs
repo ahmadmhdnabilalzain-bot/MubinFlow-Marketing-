@@ -88,6 +88,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
   change((t) => Object.assign(t, { why, told: t.told ?? now,
     wakes: t.wakes ?? 0 }));
   const row = tellHeld(root, matter, `${matter} has no verdict: ${seat} `
-    + `gave no readable answer (${why})`, order, seat, { clock: true });
+    + `gave no readable answer (${why})`, order, seat,
+    undefined, { clock: true });
   throw heldError(row);
 }

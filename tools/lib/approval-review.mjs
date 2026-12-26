@@ -1,8 +1,8 @@
 // One seat's reading of a document (LEDGER 4rd), to its end: the consults
 // it asks, the matters already ruled, and the stop where nothing new is said.
 import { PERSON_WORDS } from './approvals.mjs';
-import { answered, answerOpen, handUp, judged, openOf, raise, said, decided,
-  ruledOn } from './approval-talks.mjs';
+import { answered, answerOpen, decided, earlier, handUp, judged, openOf,
+  raise, ruledOn, said } from './approval-talks.mjs';
 import { askConsult, askReview, STANCES } from './approval-asks.mjs';
 import { ruledAlready } from './approval-same.mjs';
 
@@ -59,8 +59,10 @@ export async function review(run, seat) {
     run.read = against(run);
     // a piece read unchanged since its ruled matter takes no new list
     const piece = `${seat}\n${run.work?.() ?? ''}`;
-    const r = await askReview(run, seat,
-      run.closing.has(piece) ? { closing: true } : {});
+    const past = earlier(run, seat);
+    const r = await askReview(run, seat, {
+      ...(run.closing.has(piece) ? { closing: true } : {}),
+      ...(past.length ? { positions: [...run.records, ...past] } : {}) });
     const before = decided(run, seat);
     await heard(run, seat, r);
     // a ruling made just now is new: the seat reads once more

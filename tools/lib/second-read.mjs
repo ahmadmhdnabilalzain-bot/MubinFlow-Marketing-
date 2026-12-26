@@ -5,6 +5,7 @@
 // then reads the result at the same bar. It happens once for each
 // document of an order; a second stop is told to the owner.
 import { judgingObject } from './judging-object.mjs';
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -139,6 +140,7 @@ export const answerDue = (order, artifact) => (order.approvals ?? [])
 const runOf = (order, artifact, ask) => {
   const run = { talks: (order.talks ??= []), artifact, ask, records: [],
     open: (id) => run.talks.find((t) => t.id === id) };
+  atHome(run.talks, { on: order });
   return run;
 };
 

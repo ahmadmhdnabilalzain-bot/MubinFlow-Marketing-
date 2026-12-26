@@ -3,6 +3,7 @@
 // any film clip: the owner approves the script before the film is made.
 //   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
 //   verbs: script | mend (take up the talk) | revise <notes> | board | page
+import { atHome } from './lib/talk-home.mjs';
 import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
@@ -64,6 +65,7 @@ async function writeScript(how) {
       kept: fileTalks(path.join(dir, 'talks.json')),
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   const save = () => keepJson(file, got);
+  atHome(got.talks ??= [], { file });
   save();
   await settleScript({ ...again, got, save });
   console.log(JSON.stringify(got.script, null, 1), got.reading,
@@ -111,7 +113,8 @@ async function board(only) {
   const make = async (x) => {
     try {
       const t = await piecewise(() => door.peopleShot(o,
-        { prompt: x.prompt, scene: x.still, character: c.id }));
+        { prompt: x.prompt, scene: x.still, character: c.id,
+          piece: `${piece} shot-${x.n}` }));
       fs.writeFileSync(path.join(dir, `shot-${x.n}.png`), t.bytes);
       console.log(x.n, t.faceless ? 'faceless' : 'accepted');
     } catch (e) { console.log(x.n, 'ERR', e.message.slice(0, 300)); }

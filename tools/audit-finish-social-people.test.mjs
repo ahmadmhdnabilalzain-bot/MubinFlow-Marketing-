@@ -27,7 +27,8 @@ function door(people, log) {
     run: async () => { log.runs += 1;
       return { ok: true, files: [PNG], cost: 1000 }; } });
 }
-const scene = { prompt: 'a shop shelf', ratio: '4:5', people: false };
+const scene = { prompt: 'a shop shelf', ratio: '4:5', people: false,
+  piece: 'p1 cover' };
 
 test('two takes that still show people are no picture', async () => {
   const log = { runs: 0 };

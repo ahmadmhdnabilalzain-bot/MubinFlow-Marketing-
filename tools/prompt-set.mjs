@@ -13,6 +13,7 @@ import { estimateSet, rereadSet, writeSet }
   from './lib/prompt-set.mjs';
 import { seatAsk } from './lib/prompt-write.mjs';
 import { jobDir, withUsage } from './lib/usage.mjs';
+import { writeAtomic } from './lib/atomic-write.mjs';
 
 const [file, ...rest] = process.argv.slice(2);
 if (!file) throw new Error('give the set file (see the head of this tool)');
@@ -44,7 +45,7 @@ if (!rest.includes('--estimate')) {
       // the asked model writes; the rule reader is always the seat's Opus
       ask: (q) => seatAsk(q.maker ? { ...q, model } : q) }));
   fs.mkdirSync(set.out, { recursive: true });
-  fs.writeFileSync(path.join(set.out, 'records.json'), `${JSON.stringify(
+  writeAtomic(path.join(set.out, 'records.json'), `${JSON.stringify(
     { job: set.job, maker: set.maker, model, estimateUsd: est, ...got },
     null, 1)}\n`);
   console.log(`written ${Object.keys(got.prompts).length}, refused ${

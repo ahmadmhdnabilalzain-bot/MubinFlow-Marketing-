@@ -6,6 +6,8 @@
 import { against } from './talk-ruling.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
+import { atRoot, filedFile, unreadOf } from './needed-file.mjs';
+import { parseJson } from './own-record.mjs';
 import { holdProblems } from './order-holds.mjs';
 import { businessReadProblems } from './business-read.mjs';
 import { staleReadProblems } from './read-brief.mjs';
@@ -105,13 +107,15 @@ export function filedVersion(order, artifact) {
   return wait ? wait.version ?? 1 : have ? 1 : 0;
 }
 
-/** The envelope of the filed client brief ({} when unreadable). */
+/** The envelope of the filed client brief ({} where none is filed). One
+ * that cannot be read throws: it never reads as "not amended". */
 function briefEnvelope(order) {
-  const f = list(order.records).find((r) => r.artifact === 'client-brief'
-    && r.files?.[0])?.files[0];
-  try {
-    return JSON.parse(fs.readFileSync(f, 'utf8')).envelope ?? {};
-  } catch { return {}; }
+  const f = filedFile(order, 'client-brief');
+  if (!f) return {};
+  const why = unreadOf('client brief', f);
+  if (why) throw Object.assign(new Error(why), { unprepared: true });
+  return f.endsWith('.json')
+    ? parseJson(fs.readFileSync(atRoot(f), 'utf8')).envelope ?? {} : {};
 }
 
 /** True when an amendment is dated after the filed client brief. */
