@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { imageSize } from './rules-assets.mjs';
+import { mustRead } from './named-intake.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const PICTURE = /\.(png|jpe?g|webp)$/i;
@@ -12,11 +13,15 @@ const MARK = /wordmark|logo|favicon|app-icon/i;
 
 /** The signed intake of an order; {} for a stand-in brief or none. */
 export function signedIntake(order) {
+  mustRead(order);
   if (order?.intake?.kind !== 'chat') return {};
   try {
     return JSON.parse(fs.readFileSync(path.resolve(order.intake.file),
       'utf8'));
-  } catch { return {}; }
+  } catch (e) {
+    mustRead(order, e);
+    return {};
+  }
 }
 
 /** Why a looked-at file may not be used; [] when it may, or when

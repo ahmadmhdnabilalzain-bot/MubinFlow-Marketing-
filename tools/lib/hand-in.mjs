@@ -10,16 +10,17 @@ import { ruledText } from './talk-state.mjs';
 const SETTINGS = ['MF_ORDER_FILE', 'MF_JOBS_ROOT', 'MF_SPEND_ROOT',
   'MF_USAGE_SERVICE', 'MF_RUN_BUDGET_USD'];
 
-const quoted = (s) => (/^[\w./:=@-]+$/.test(s) ? s
+export const quoted = (s) => (/^[\w./:=@-]+$/.test(s) ? s
   : `'${String(s).replaceAll("'", "'\\''")}'`);
 
 /** The command this process was started with, to be run again. */
-export const commandNow = (known = {}) => ['cd', quoted(process.cwd()), '&&',
+export const commandNow = (known = {}, argv = process.argv.slice(1),
+  from = process.cwd()) => ['cd', quoted(from), '&&',
   ...SETTINGS.map((k) => [k, process.env[k] || known[k]])
     .filter(([, v]) => v).map(([k, v]) => `${k}=${quoted(v)}`),
   quoted(process.execPath), ...[...process.execArgv
     .filter((a) => !a.startsWith('--test')),
-  ...process.argv.slice(1)].map(quoted)].join(' ');
+  ...argv].map(quoted)].join(' ');
 
 /** The command as a row ends with it. */
 export const byCommand = (command = commandNow()) => `Hand it in with: ${
