@@ -60,7 +60,23 @@ async function looked({ file, looks = new Map(), deps }, dir) {
   }
   const seen = await looks.get(dir);
   if (seen.cannot) throw new CannotSay(seen.cannot);
-  return seen;
+  return { ...seen, dir };
+}
+
+const PICTURE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
+
+/** The pictures that are other than they were, each as it was and is: a
+ * view may hold neither. */
+function pictures(was, now) {
+  const at = (look, f) => {
+    const file = path.join(look.dir, f);
+    return fs.existsSync(file) ? fs.readFileSync(file) : null;
+  };
+  return Object.keys({ ...was.code.text, ...now.code.text })
+    .filter((f) => PICTURE.test(f) && was.code.text[f] !== now.code.text[f])
+    .slice(0, 3).flatMap((f) => [['before', was], ['now', now]]
+      .map(([when, look]) => ({ name: `${when} ${f}`, bytes: at(look, f) }))
+      .filter((x) => x.bytes));
 }
 
 const newest = (order, file) =>
@@ -158,6 +174,7 @@ async function sinceRuled(ctx, order) {
   const files = views.slice(0, 6).flatMap((k) => [...[['before', was],
     ['now', now]].filter(([, at]) => at?.views[k]?.shot).map(([when, at]) =>
     picture(`${when} ${k}.png`, at.views[k].shot)), ...states(k)]);
+  if (was) files.push(...pictures(was, now));
   const unshown = now.unshown?.length
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
   return { files, text: `${names}${unshown}` };

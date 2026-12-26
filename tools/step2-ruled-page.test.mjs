@@ -240,3 +240,23 @@ test('ruled, not confirmed: a passing build does not go on', async () => {
   assert.equal(pageReviewDue(read(file)), false);
   assert.deepEqual(rows(file), []);
 });
+
+test('a picture no view holds reaches the reviewer, old and new', async () => {
+  const file = order();
+  const at = (d, v) => fs.writeFileSync(path.join(path.dirname(file), d,
+    'offer.png'), v);
+  // every build holds the picture from the start
+  for (let n = 1; n <= 4; n += 1) {
+    if (n > 1) rebuild(file, n);
+    at(read(file).records.at(-1).buildDir, 'red');
+    await run(file, 3, NO);
+    if (read(file).talks.some((t) => t.ruler)) break;
+  }
+  copy(file, read(file).records.at(-1).buildDir, 'again');
+  at('again', 'blue');
+  const asked = [];
+  await run(file, 9, refuses(true, asked));
+  const names = asked[0].files.map((f) => f.name);
+  assert.ok(names.includes('before offer.png'), names.join());
+  assert.ok(names.includes('now offer.png'), names.join());
+});
