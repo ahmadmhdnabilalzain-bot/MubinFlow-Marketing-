@@ -47,6 +47,17 @@ describe("billing: one charge", () => {
       expect(await count(r, "top-up")).toBe(1);
       expect(r.books).toHaveLength(1);
     });
+  it("two real top-ups of the same amount both count", async () => {
+    const r = await rig();
+    const card = await r.card();
+    expect(await r.billing.topUp(topUpInput(r, card, uid(7))))
+      .toMatchObject({ ok: true, already: false });
+    expect(await r.billing.topUp(topUpInput(r, card, uid(8))))
+      .toMatchObject({ ok: true, already: false });
+    expect(r.host.test.payments.effects()).toBe(2);
+    expect(await count(r, "charge")).toBe(2);
+    expect(r.books).toHaveLength(2);
+  });
   it("submitted three times at the same instant: still one of each",
     async () => {
       const r = await rig();

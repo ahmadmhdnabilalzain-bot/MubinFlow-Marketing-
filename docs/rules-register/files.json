@@ -25228,21 +25228,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/standing-plan.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** Records already held for the client: a new id never ",
-    "reuses one. */ ⏎ * already spent is never reset by a ",
-    "second switch. When the level is"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/engine/tests/marketing/fuzz-exports.test.ts",
-    "packages/engine/tests/marketing/round2-more.test.ts"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/status-core.ts",
    "rules": 1,
    "kinds": "all",
@@ -30426,10 +30411,8 @@
    ],
    "check": "code",
    "evidence": [
-    [
-     "packages/marketing/tests/marketing/services/seat-release",
-     ".test.ts"
-    ]
+    "packages/marketing/tests/marketing/services/people-kit.ts",
+    "packages/marketing/tests/marketing/services/people-kit.ts"
    ]
   },
   {
@@ -30868,11 +30851,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/revisions.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// the count is read from what was kept, never from ",
-    "memory."
+    "memory. ⏎ // no paid order, no allowance: never a count of ",
+    "posts"
    ],
    "check": "review",
    "reasonKey": "guidance",

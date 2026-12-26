@@ -10,7 +10,14 @@ import { marketingQueue, marketingSwitches } from
   "../../../src/marketing";
 import { action, uid } from "../kit";
 import { rig, type Rig } from "./kit";
+import {
+  marketingRecordPaidYes,
+} from "../../../src/marketing/services/paid-level";
 import { paidPlan } from "./paid-kit";
+import { marketingLifecycleRow } from "@payroll/engine/marketing";
+import {
+  marketingSeatReleases,
+} from "../../../src/marketing/services/orchestrator-seat-release";
 
 const DIR = new URL(
   "../../../../contract/tests/fixtures/marketing/", import.meta.url);
@@ -114,36 +121,31 @@ export async function peopleRig(more: object = {}, stated?: any) {
 }
 export type PeopleRig = Awaited<ReturnType<typeof peopleRig>>;
 
-/** The plan record takes the period budget's two sums, as the lead has
- * ruled the paid event will (the payment side's work); today's payment
- * record holds no boost money. */
-async function nameBudgets(r: Rig) {
-  const store = r.host.ports.store as any;
-  const b = await store.get(r.client, "period-budget", "2026-12-01-31d");
-  const all = await store.list(r.client, "plan-approval");
-  const { record, version } = all.records[0];
-  const w = await store.replace(r.client, "plan-approval",
-    { ...record, budgets: b.record.budgets }, version);
-  if (!w.ok) throw new Error(w.message);
-}
-
-/** A client who paid the period and approved and released the plan's
- * documents, at level 1. `planApproved` is set here by hand until the
- * paid event sets it (the payment side's work). */
+/** A client who paid the period, so is at level 1 by their yes, with
+ * the plan's documents released by their managers. */
 export async function plannedRig(more: object = {}, stated?: any) {
   const r = await peopleRig(more, stated);
   await setSwitch(r, { planApproved: false });
   await storePlanDocs(r);
   await paidPlan(r);
-  await nameBudgets(r);
-  await setSwitch(r, { planApproved: true });
-  for (const artifact of PLAN_DOCS) {
-    const doc = { session: r.owner, client: r.client, artifact, version: 1 };
-    await r.queue.approveDocument(doc);
-    const out: any = await r.queue.releaseDocument(doc);
-    if (!out.ok) throw new Error(`${artifact}: ${out.message}`);
-  }
+  const yes = await marketingRecordPaidYes(r.host.ports.store as never,
+    { client: r.client, order: `${r.client}-2026-12-01-31d`,
+      at: "2026-12-01T09:00:00.000Z" });
+  if (!yes.ok) throw new Error(yes.why);
+  await managersRelease(r);
   return r;
+}
+
+/** Each plan document released by its signing manager, as the walk
+ * does it: the client only reads them. */
+export async function managersRelease(r: Rig) {
+  const steps = PLAN_DOCS.map((artifact) => ({ kind: "release" as const,
+    artifact, version: 1, period: "2026-12-01-31d",
+    by: marketingLifecycleRow(artifact as never)!.releaseSeat! }));
+  const out = await marketingSeatReleases(r.host.ports, { client: r.client,
+    period: "2026-12-01-31d", today: "2026-12-06", level: 1,
+    major: false } as never, steps as never);
+  if (out.refused.length) throw new Error(out.refused[0]!.why);
 }
 
 /** A stored document and its version, found by its artifact. */

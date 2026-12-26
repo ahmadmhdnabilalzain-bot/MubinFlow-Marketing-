@@ -12,7 +12,8 @@ type Rig = { client: string; host: { ports: { store: Store } } };
 
 /** A paid order of this client, the yes given by `by`. */
 export async function paidOrder(r: Rig, o: { service?: string;
-  start?: string; days?: number; by?: string; id?: string } = {}) {
+  start?: string; days?: number; by?: string; id?: string;
+  package?: 1 | 2 } = {}) {
   const period = marketingPeriodFrom(o.start ?? "2026-12-01",
     o.days ?? 31)!;
   const at = "2026-12-01T09:00:00.000Z";
@@ -21,6 +22,7 @@ export async function paidOrder(r: Rig, o: { service?: string;
     id: o.id ?? `${r.client}-${period.start}-${period.days}d`,
     client: r.client, period, tier: "standard",
     service: o.service ?? "organic-social",
+    ...(o.package ? { package: o.package } : {}),
     lines: [{ kind: "service", description: "Plan", quantity: 1,
       unitFils: 100_000, netFils: 100_000 }],
     netFils: 100_000, grossFils: 100_000, state: "paid",

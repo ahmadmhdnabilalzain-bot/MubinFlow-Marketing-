@@ -10,7 +10,7 @@ import {
 import {
   marketingChargeCounts, marketingFilsToMoney, marketingFixedPriceFils,
   marketingPriceHeld,
-  marketingMoneyToFils, marketingPlanInForce,
+  marketingMoneyToFils,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingBillingCapability } from "../ports";
 import {
@@ -25,7 +25,7 @@ import {
   type MarketingBillingEnv, type MarketingBillingPorts,
 } from "./billing-types";
 import {
-  MarketingPlanStateIn, MarketingTopUpIn,
+  MarketingTopUpIn,
 } from "./input";
 import { marketingListMissing } from "./list-missing";
 
@@ -52,8 +52,6 @@ export function marketingBilling(
     event: guard((i) => marketingHandleEvent(env, i)),
     /** Tells the client the next plan awaits approval. */
     renewal: guard((i) => marketingRenewalNotice(env, i)),
-    /** Whether a period's plan is in force: approved and paid. */
-    planInForce: guard((i) => planInForce(env, i)),
   };
 }
 
@@ -65,27 +63,6 @@ async function owner(e: Env, session: string, client: string):
   const now = await marketingNow(e.ports);
   return now.ok ? marketingOk({ signer: r.signer, now: now.instant })
     : marketingBillingRefuse("no-clock", now.message);
-}
-
-async function planInForce(e: Env, input: unknown):
-  Promise<MarketingBillingAnswer<{ inForce: boolean;
-    approval?: string }>> {
-  const d = marketingDoor(MarketingPlanStateIn, input);
-  if (!d.ok) return d;
-  const { client, period } = d.value;
-  const plans = await e.ports.store.list(client, "plan-approval",
-    (p) => p.period === period);
-  const charges = await e.ports.store.list(client, "charge");
-  if (!plans.ok || !charges.ok) {
-    return marketingBillingRefuse("store-failed", "cannot read");
-  }
-  const state = new Map(charges.records.map((c) =>
-    [c.record.id, c.record.state]));
-  const hit = plans.records.find((p) => marketingPlanInForce({
-    approved: true, nothingToCharge: !p.record.charge,
-    chargeState: p.record.charge ? state.get(p.record.charge) : undefined }));
-  return marketingOk({ inForce: !!hit,
-    ...(hit ? { approval: hit.record.id } : {}) });
 }
 
 /** No money is taken while the list of a service is short (5dp). */

@@ -62,22 +62,6 @@ describe("payment, then the study, then the first paid step", () => {
 });
 
 describe("the charge of the plan and the rivals watch", () => {
-  it("is not paid when its own charge failed, order or not", async () => {
-    const r = await m2aRig();
-    await pay(r);
-    const store = r.ports.store;
-    const plan = fx("plan-approval", CLIENT);
-    const charge = fx("charge", CLIENT, { state: "failed",
-      invoice: undefined });
-    for (const [col, rec] of [["charge", charge], ["plan-approval",
-      { ...plan, period: PERIOD, charge: charge.id }]] as const) {
-      const w = await store.create(CLIENT, col, rec as never);
-      if (!w.ok) throw new Error(w.message);
-    }
-    expect((await marketingPeriodPayment(store as never, CLIENT, PERIOD))
-      .paid).toBe(false);
-  });
-
   it("does not watch rivals before payment either", async () => {
     const r = await m2aRig();
     const gate = marketingSpendGate(r.ports.store as never);

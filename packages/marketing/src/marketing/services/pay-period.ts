@@ -1,51 +1,24 @@
 // Whether a client's period is paid (LEDGER 4ez, step 11; 4nr: there
-// is no month): a paid order's, or one whose approved plan has a
-// charge that succeeded, or nothing to charge. The orchestrator and
+// is no month): a paid order's. The orchestrator and
 // the queue ask this before anything that spends; the client's preview
 // page asks it too.
 import {
-  marketingPlanInForce, maySpend, type PeriodPayment, type SpendVerdict,
+  maySpend, type PeriodPayment, type SpendVerdict,
 } from "@payroll/engine/marketing";
+import { marketingPaidOrder } from "./paid-order";
 import { marketingFreeTalkTurn } from "./talk-before-payment";
 import {
   MarketingPeriodBudget, marketingOrderPlanKey,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
 
-/** The state of one client's period (its key), read from the store. A
- * period with no approved plan is unpaid; an unreadable fact is unpaid,
- * with why. */
+/** The state of one client's period (its key): paid by a paid order of
+ * it, and by nothing else. An unreadable store is unpaid, with why. */
 export async function marketingPeriodPayment(store: MarketingStore,
   client: string, period: string): Promise<PeriodPayment> {
-  const l = await store.list(client, "plan-approval",
-    (a) => a.period === period);
-  if (!l.ok) return { period, paid: false, note: "plans unreadable" };
-  const a = l.records.map((r) => r.record)
-    .sort((x, y) => y.approvedAt.localeCompare(x.approvedAt))[0];
-  // the approval's own charge decides; a paid order of the period counts
-  // only where no charge of an approval says otherwise
-  if (a?.charge === undefined && await paidOrder(store, client, period)) {
-    return { period, paid: true };
-  }
-  if (a === undefined) return { period, paid: false,
-    note: "no approved plan" };
-  if (a.charge === undefined) return { period, paid: marketingPlanInForce(
-    { approved: true, nothingToCharge: true }) };
-  const c = await store.get(client, "charge", a.charge);
-  if (!c.ok) return { period, paid: false, note: "charge unreadable" };
-  const paid = marketingPlanInForce({ approved: true, nothingToCharge:
-    false, chargeState: c.record.state });
-  return paid ? { period, paid } : { period, paid,
-    note: `charge ${c.record.state}` };
-}
-
-/** A paid order, of any service but the study, whose period this is. */
-async function paidOrder(store: MarketingStore, client: string,
-  period: string): Promise<boolean> {
-  const l = await store.list(client, "signup-order", (o) =>
-    o.state === "paid" && o.tier !== "study"
-      && marketingOrderPlanKey(o) === period);
-  return l.ok && l.records.length > 0;
+  const order = await marketingPaidOrder(store, client, { period });
+  return order ? { period, paid: true } : { period, paid: false,
+    note: order === null ? "orders unreadable" : "no paid order" };
 }
 
 /** May an agent step on this document run? The one rule over the whole
