@@ -148,8 +148,8 @@ export function peopleTalks({ job, dir, ask }) {
     /** The ruling on this work, where there was one. */
     ruledOn(key) {
       const t = talksUnder(store.talks, idOf(key)).at(-1);
-      const words = t && ruledText(t);
-      return words && { stands: t.stands === true && goesOn(t), words };
+      const all = t && ruledText(t);
+      return all && { stands: t.stands === true && goesOn(t), words: all };
     },
     /** What holds the next take of this work: the ruling's words still to
      * be carried out, the takes a person released, and how to release. */

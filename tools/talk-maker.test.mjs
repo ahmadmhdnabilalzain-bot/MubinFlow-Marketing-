@@ -49,7 +49,8 @@ test('study sheets: the same sheets hold, new ones are reported', async () => {
   const go = (changes, doubts, seat = seats({ doubts })) => studyReport({
     dir: dir(), stills: [],
     sheets: async (why) => [{ title: 'Reel 1',
-      text: changes && why === RULING ? 'watched again' : 'watch' }],
+      text: changes && why?.startsWith(RULING) ? 'watched again'
+        : 'watch' }],
     task: (parts) => `report on ${parts[0].text}`,
     claude: async ({ task, role }) => {
       if (role) return { text: seat(task) };

@@ -1,6 +1,7 @@
 // The later step of a ruling on a website document: its writer is asked by
 // lib/site-ruled.mjs, the road `make` takes. The writer is the probe's own
 // seat call.
+import 'tsx';
 import { remade, rewritten, ruledOn } from '../lib/site-ruled.mjs';
 
 export const REFUSED_LINE = 'The refused line of the document.';
