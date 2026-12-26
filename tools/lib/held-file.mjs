@@ -3,6 +3,7 @@
 // with no order (the rows are lib/held-row.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { afterRoad, joinRows, sameHold } from './held-join.mjs';
@@ -55,6 +56,10 @@ export const rowsOff = (order, matters) => offRows(order, onAny(matters));
 
 /** `row`: { order (job number), matter, seat, why }. */
 export function fileHeld(file, row) {
+  withFile(file, () => fileRow(file, row));
+}
+
+function fileRow(file, row) {
   const order = readOrderFile(file);
   const named = { ...row, order: row.order ?? order.jobNumber
     ?? order.orderId };
@@ -67,18 +72,20 @@ export function fileHeldIn(dir, row) {
   const order = path.join(dir, 'order.json');
   if (fs.existsSync(order)) return fileHeld(order, row);
   const file = path.join(dir, 'held.json');
-  // the filer's job names a broken list's row: none is guessed
-  const rows = added(heldList(file, row.order) ?? [], row);
-  if (!rows) return;
-  const next = rows;
   fs.mkdirSync(dir, { recursive: true });
-  writeList(file, next);
+  withFile(file, () => {
+    // the filer's job names a broken list's row: none is guessed
+    const rows = added(heldList(file, row.order) ?? [], row);
+    if (rows) writeList(file, rows);
+  });
 }
 
 function dropFrom(file, over) {
   if (!file || !fs.existsSync(file)) return;
-  const order = readOrderFile(file);
-  if (offRows(order, over)) writeOrderFile(file, order);
+  withFile(file, () => {
+    const order = readOrderFile(file);
+    if (offRows(order, over)) writeOrderFile(file, order);
+  });
 }
 
 /** `where`: an order file, or a job folder (its order and held.json). */
@@ -87,8 +94,11 @@ function drop(where, over) {
   if (where.endsWith('.json')) return dropFrom(where, over);
   dropFrom(path.join(where, 'order.json'), over);
   const file = path.join(where, 'held.json');
-  const kept = { approvals: heldList(file) };
-  if (kept.approvals && offRows(kept, over)) writeList(file, kept.approvals);
+  if (!fs.existsSync(file)) return;
+  withFile(file, () => {
+    const kept = { approvals: heldList(file) };
+    if (kept.approvals && offRows(kept, over)) writeList(file, kept.approvals);
+  });
 }
 
 /** `matter` closed well: its rows leave the order file, and the copy

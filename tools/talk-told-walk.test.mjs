@@ -48,7 +48,7 @@ const TOLD = {
   'own-module-step.mjs': ['own-module-step.mjs', 'atHome'],
   'page-review-talk.mjs': ['page-review-talk.mjs', 'unfinished'],
   'pair-talk.mjs': ['pair-talk.mjs', 'atHome'],
-  'people-talk.mjs': ['people-talk.mjs', 'talksAt'],
+  'people-talk.mjs': ['people-talk.mjs', 'atHome'],
   'picture-talk.mjs': ['picture-talk.mjs', 'atHome'],
   'preview-talk.mjs': ['preview-talk.mjs', 'atHome'],
   'read-back-talk.mjs': ['read-back-talk.mjs', 'atHome'],
@@ -78,7 +78,7 @@ const TOLD = {
 
 /** Helpers that run a talk on a list their caller has already homed. */
 const HELPERS = new Set(['judge-talk.mjs', 'talk-maker.mjs', 'talk-seats.mjs',
-  'talk-unfinished.mjs', 'talks.mjs', 'talk-gate.mjs']);
+  'talk-unfinished.mjs', 'talks.mjs', 'talk-gate.mjs', 'talk-rework.mjs']);
 
 /** Not yet told, each with who is mending it. It ends empty: a module
  * that is told leaves this list. */

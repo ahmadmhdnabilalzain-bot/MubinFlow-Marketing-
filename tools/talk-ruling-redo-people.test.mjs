@@ -130,12 +130,13 @@ test('people-judge, a scene with a person: the ruled take gets the words, '
     w.log.casting = true;
     const { id } = await w.door.person(HIM);
     w.log.casting = false;
-    return { ratio: '4:5', prompt: 'a baker kneading dough', character: id };
+    return { ratio: '4:5', prompt: 'a baker kneading dough', character: id,
+      piece: 'p1 cover' };
   }), []);
 });
 
 test('people-judge, a scene with nobody: the ruled take gets the words, '
   + 'the refused picture and its prompt', async () => {
   assert.deepEqual(await ruledTake(async () => ({ ratio: '4:5',
-    prompt: 'a shop shelf', people: false, refs: [] })), []);
+    prompt: 'a shop shelf', people: false, refs: [], piece: 'p1 cover' })), []);
 });

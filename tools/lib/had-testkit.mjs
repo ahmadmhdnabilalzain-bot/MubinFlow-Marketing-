@@ -10,6 +10,10 @@ export const had = (words) => JSON.stringify({ confirmed: true, words });
 export const ruled = (words, stands = true) =>
   JSON.stringify({ stands, words });
 
+/** A manager's answer to the take-back question. */
+export const tookIt = (words, takeBack = true) =>
+  JSON.stringify({ takeBack, words });
+
 /** One stand-in seat for every move of a talk: what `prompt` asks for. */
 export const toTalk = (prompt, words, stands = true) => {
   if (/"stands"/.test(prompt)) return ruled(words, stands);

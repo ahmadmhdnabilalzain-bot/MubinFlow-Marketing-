@@ -2,9 +2,6 @@
 // seat that owes the answer changing, moves the row; closing leaves none.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { rowClosed, talkRow } from './lib/talk-row.mjs';
 import { atHome, fromList } from './lib/talk-home.mjs';
 
@@ -31,7 +28,6 @@ test('the row follows the job and who owes; closing leaves none', () => {
 });
 
 test('a held chat reply files where its job is; a jobless one throws', () => {
-  process.env.MF_JOBS_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'team-'));
   const chat = { ...talkOf(), id: 'J2/reply', channel: 'chat-reply' };
   assert.throws(() => talkRow({ ...chat }), /tells nobody/);
   const order = {};

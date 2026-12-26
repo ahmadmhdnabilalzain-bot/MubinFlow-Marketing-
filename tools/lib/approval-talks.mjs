@@ -8,6 +8,8 @@ import { LATER, settle, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
+import { otherWork } from './talk-second.mjs';
+import { ruledText } from './talk-state.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 let producers;
@@ -67,14 +69,25 @@ const consults = (run, seat) => run.talks.filter((t) => t.channel
   === 'approval-consult' && t.id.split(':')[1] === run.artifact
   && t.asker === seat);
 
-/** How many of `seat`'s consults a ruling has closed. */
-export const decided = (run, seat) => consults(run, seat)
+/** A ruling belongs to the version it was made on: `seat`'s consults that
+ * speak of the one that stands. */
+const onThis = (run, seat) => consults(run, seat)
+  .filter((t) => !otherWork(t, run.work?.()));
+
+/** The rulings given on other versions, shown beside a fresh reading. */
+export const earlier = (run, seat) => consults(run, seat)
+  .filter((t) => t.ruler && otherWork(t, run.work?.()))
+  .map((t) => ({ seat: t.ruler, kind: 'ruling on an earlier version',
+    reasons: [ruledText(t)] }));
+
+/** How many of `seat`'s consults on this version a ruling has closed. */
+export const decided = (run, seat) => onThis(run, seat)
   .filter((t) => t.ruler && t.state === 'confirmed').length;
 
 /** What a consult would only say again, or null. A matter that went up is
  * not put to the colleague again: the same words stop, new ones go up. */
 export function ruledOn(run, seat, want) {
-  const mine = consults(run, seat);
+  const mine = onThis(run, seat);
   const gone = mine.find((t) => t.to === want.seat && t.ruler);
   if (!gone) {
     const open = openOf(run, 'approval-consult', seat)?.to === want.seat;

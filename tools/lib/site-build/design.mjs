@@ -39,6 +39,7 @@ export function systemTask(c) {
     data('the concept', c.conceptText), ...toMend(c),
     data('the pages', c.pages.map((p) => `${p.key}: ${p.name}: `
       + p.purpose).join('\n')),
+    ...(c.refused?.shared ? [c.refused.shared] : []),
     'The design board picture, when attached, is the look to keep.',
     FOOTER_RULE, DIRECTION_RULE,
     'JSON: {"direction":"precision"|"editorial"|"cinematic",'
@@ -80,6 +81,7 @@ export function pageTask(c, page) {
   data('the concept', c.conceptText), ...toMend(c),
   data('the site system', c.system),
   data('the page', outline(page, c.filed)),
+  ...[c.refused?.of(page)].filter(Boolean),
   ...guideOf(page, c.filed),
   `Product screens (real, shown unaltered): ${c.screenIds.join(', ')
     || 'none'}.`,

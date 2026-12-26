@@ -29,11 +29,13 @@ import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
+import { readAs, writeRead } from './file-lock.mjs';
+import { leaseTalk } from './talk-lease.mjs';
+import { parseJson } from './own-record.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
-import { unsettled, waits } from './talk-state.mjs';
+import { ruledText, unsettled, waits } from './talk-state.mjs';
 
 const ORG = new URL('../../org/org.json', import.meta.url);
 export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
@@ -74,7 +76,8 @@ const heldBy = (t) => {
     return `${t.state}, not confirmed${why}`;
   }
   const tries = failedTries(t);
-  return `ruled and not acted on${tries ? ` (${tries})` : ''}`;
+  return `ruled and not acted on${tries ? ` (${tries})` : ''}: the ruling is "${
+    t.turns ? ruledText(t) : ''}"`;
 };
 
 /** Why talks still hold the work; [] when every one is confirmed. */
@@ -86,9 +89,10 @@ export const talkProblems = (talks) => (!Array.isArray(talks)
 /** What `file` keeps; `empty` where there is none. A file that cannot
  * be read may hold a talk, so nothing starts over on it. */
 export function readKept(file, empty) {
-  if (!fs.existsSync(file)) return empty;
+  if (!fs.existsSync(file)) return readAs(empty, '');
   try {
-    return homed(JSON.parse(fs.readFileSync(file, 'utf8')), file);
+    const filedBytes = fs.readFileSync(file, 'utf8');
+    return readAs(homed(parseJson(filedBytes, file), file), filedBytes);
   } catch (e) {
     throw new Error(`talk: ${file} is half written or broken (${e.message}); `
       + 'mend it by hand, nothing is started over', { cause: e });
@@ -98,7 +102,7 @@ export function readKept(file, empty) {
 /** Files `value` whole: a reader meets the old file or the new one. */
 export function keepJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  writeAtomic(file, `${JSON.stringify(value, null, 1)}\n`);
+  writeRead(file, value, `${JSON.stringify(value, null, 1)}\n`);
   homed(value, file);
 }
 
@@ -137,6 +141,20 @@ export function ruleOf(reply) {
   const said = worded(o?.words) ? o.words.trim() : '';
   return typeof o?.stands === 'boolean' && said
     ? { stands: o.stands, words: said } : null;
+}
+
+/** The manager's answer to a take-back question, in a field of its own:
+ * "stands" is never read as one, and anything but a true `takeBack` keeps
+ * the decision. null where the manager said nothing. */
+export function takeBackOf(reply) {
+  let o = reply;
+  if (typeof reply === 'string') {
+    try { o = JSON.parse(/\{[\s\S]*\}/.exec(reply)[0]); } catch {
+      return null;
+    }
+  }
+  return worded(o?.words)
+    ? { takeBack: o.takeBack === true, words: o.words.trim() } : null;
 }
 
 /** A side's reply to a ruling, as its seat gave it: text or the object
@@ -270,6 +288,16 @@ async function move(r, t, spec, at, file) {
  * it stopped. */
 export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
+  // the host's sweep leaves a talk alone for as long as a run works on it
+  const at0 = homeOf(talks);
+  const free = leaseTalk(spec.id, at0?.file ?? at0?.rows
+    ?? (at0?.dir && path.join(at0.dir, 'order.json')));
+  try {
+    return await settled(talks, spec, at);
+  } finally { free(); }
+}
+
+async function settled(talks, spec, at) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
   // a talk held by silence whose time has come is asked before anything;
@@ -320,6 +348,6 @@ export async function settle(talks, spec,
 function told(t, { nextRun }) {
   if (!unsettled(t)) return rowClosed(t);
   if (t.ruler === undefined && !silentHeld(t)) return false;
-  talkRow(t, { nextRun, filedIsTold: true });
+  talkRow(t, { nextRun });
   return Boolean(homeOf(t)?.on);
 }

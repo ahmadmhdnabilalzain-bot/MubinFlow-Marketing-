@@ -40,7 +40,7 @@ export async function opening(o, s) {
   const ids = new Set(waited.map((t) => t.id));
   if (s.talks.some((t) => ids.has(t.id) && t.state !== 'confirmed')) {
     s.done = 'held';
-  } else if (letStand(s)) s.done = 'stood';
+  }
 }
 
 export function file(kept, s) {

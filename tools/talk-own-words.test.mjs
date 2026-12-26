@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { openRows } from './lib/held-rows.mjs';
 import { test } from 'node:test';
 import { clearCarried } from './lib/app-look/carried.mjs';
 import { lookSeats, pointsOf } from './lib/app-look/review.mjs';
@@ -129,6 +130,7 @@ async function place(people, judge,
       files: [Buffer.concat([PNG, Buffer.from([take])])] }) });
   let error = null;
   const shot = await door.edit({ prompt: 'a shop shelf', ratio: '4:5',
+      piece: 'p1 cover',
     people: false, refs: [] }).catch((e) => { error = e; });
   const talks = storeOf(dir).talks;
   return { talks, asked, error, dir, shot, bought: take };
@@ -236,8 +238,13 @@ test('a silent judge stops the place shot after two asks', async () => {
 test('a judge\'s no on the last take goes to the manager, no third take',
   async () => {
     const got = await place([false, true], () => no('A hand at the edge.'));
-    assert.equal(said(got),
-      'The judge did not confirm the scene; ruled: No person.');
+    const { id } = got.talks[0];
+    const why = `Talk ${id} is held: talk ${id}: quality-reviewer with `
+      + 'generation-specialist is ruled and not acted on: the ruling is "No '
+      + 'person.". the judge did not confirm the scene; ruled: No person.';
+    assert.equal(said(got), why);
+    assert.deepEqual(openRows(path.join(got.dir, 'order.json'))
+      .map((r) => r.why), [why]);
     assert.equal(got.talks[0].state, 'confirmed');
     assert.equal(got.bought, 2);
     const again = await place([false, true], () => no('x'), got.dir);

@@ -2,36 +2,37 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { createHash } from 'node:crypto';
 import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
-import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
-/** The talk filed at `file` stays beside it where `next` is another one:
- * named by the print of its first turn, so a put done again after a stop
- * writes the same file. No talk is ever written over another. */
-function keepBefore(file, next) {
-  const old = readKept(file, undefined);
-  const first = (t) => JSON.stringify(t?.turns?.[0]);
-  if (!old?.turns || first(old) === first(next)) return;
-  const print = createHash('sha256').update(first(old)).digest('hex');
-  keepJson(file.replace(/\.json$/, `~${print.slice(0, 12)}.json`), old);
+const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
+
+/** The files a talk may be in, the one it takes first. A kept talk
+ * (`<id>~<n>`) keeps its `~`, which no live id's file name holds; where a
+ * name holds another id, this one adds a short print of its own; the last
+ * is the name files had before, found by the id inside. */
+function filesOf(dir, id) {
+  const kept = /^(.*)~(\d+)$/s.exec(id);
+  const plain = kept ? `${safe(kept[1])}~${kept[2]}` : safe(id);
+  const print = createHash('sha256').update(id).digest('hex').slice(0, 8);
+  return [...new Set([plain, `${plain}-${print}`, safe(id)])]
+    .map((name) => path.join(dir, `talk-${name}.json`));
 }
 
-/** One file a talk id: the talk now open under it; the ones before it
- * stand beside it as `talk-<id>~<print>.json`. */
 export function talkShelf(dir) {
-  const file = (id) => path.join(dir,
-    `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
+  const held = (id) => filesOf(dir, id)
+    .find((f) => readKept(f, undefined)?.id === id);
   return {
-    get: (id) => readKept(file(id), undefined),
+    get: (id) => readKept(held(id) ?? '', undefined),
     put: (t) => {
-      keepBefore(file(t.id), t);
-      keepJson(file(t.id), t);
+      const [plain, printed] = filesOf(dir, t.id);
+      keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
     },
   };
 }
@@ -56,8 +57,7 @@ async function dropFreed(root, job, dir) {
   const file = path.join(root, job, 'order.json');
   for (const name of fs.readdirSync(dir)) {
     const t = readKept(path.join(dir, name), undefined);
-    // an earlier talk of the same id says nothing of the row
-    if (name.includes('~') || !t?.turns || held(t)) continue;
+    if (!t?.turns || held(t)) continue;
     for (const r of openRows(file, job)) {
       if (r.matter === t.id || r.matter.endsWith(`/${t.id}`)) {
         changeRows(file, job, r.matter, () => null);

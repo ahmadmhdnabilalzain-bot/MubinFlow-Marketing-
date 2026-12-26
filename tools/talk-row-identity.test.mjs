@@ -109,3 +109,31 @@ test('a person\'s answer to a shared row leaves the road\'s hold', async () => {
   await releaseRow(w.file, 'J-1', { matter: 'J-1/a', words: 'go', by: 'p' });
   assert.deepEqual(w.rows().map((r) => r.why), ['No build is left.']);
 });
+
+test('two roads\' reasons on one talk\'s matter both stand', () => {
+  const w = world();
+  w.step('J-1/a', { talk: 'J-1/a', seat: 'web-developer', why: 'one' });
+  w.step('J-1/a', { talk: 'J-1/a', seat: 'film-producer', why: 'two' });
+  const [row, ...more] = w.rows();
+  assert.deepEqual(more, []);
+  assert.equal(row.why, 'One. Two.');
+});
+
+test('a changed step reason keeps the road\'s and the talk\'s', () => {
+  const w = world();
+  const talk = talkOf('J-1/a');
+  const say = (reason) => {
+    const talks = atHome([talk], { file: w.file, job: 'J-1', reason });
+    fromList(talks, talk);
+    talkRow(talk);
+  };
+  say('first');
+  w.step('J-1/a', { seat: 'web-developer', why: 'no build is left' });
+  say('second');
+  const [row, ...more] = w.rows();
+  assert.deepEqual(more, []);
+  assert.equal(row.talk, 'J-1/a');
+  assert.match(row.why, /^Talk J-1\/a is held: .*second\. No build is left\.$/);
+  w.step('J-1/a', { seat: 'web-developer', why: 'no build is left' });
+  assert.equal(w.rows().length, 1);
+});

@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks, tookIt } from './lib/had-testkit.mjs';
 import { held, onNewWork } from './lib/talk-ruling.mjs';
 import { askerCheck } from './lib/talk-seat.mjs';
 import { settle } from './lib/talks.mjs';
@@ -30,7 +30,10 @@ function world({ checks, free = false, rulings = [['Say the hour.', false]] }) {
     again: async () => 'Still.', save: () => {},
     read: async () => ({ settled: false, words: 'No hour.' }),
     material: () => 'the draft',
-    rule: async () => ruled(...rulings[r++]),
+    rule: async () => {
+      const [words, stands] = rulings[r++];
+      return stands === 'back' ? tookIt(words) : ruled(words, stands);
+    },
     have: async () => had('I have it.'), act };
   const run = () => settle(talks, spec);
   return { run, made, talks, rules: () => r };
@@ -68,7 +71,7 @@ test('free: after two noes the manager is asked, then one more make',
 test('free: the manager says it stands, and nothing more is made',
   async () => {
     const w = world({ free: true, checks: [no, no], rulings:
-      [['Say the hour.', false], ['It stands as made.', true]] });
+      [['Say the hour.', false], ['I take it back: as made.', 'back']] });
     const t = await w.run();
     assert.equal(w.made.length, 2);
     assert.equal(t.stands, true);

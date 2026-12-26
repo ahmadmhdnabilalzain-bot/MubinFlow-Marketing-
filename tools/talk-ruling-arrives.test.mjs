@@ -87,6 +87,7 @@ test('site-return: the writer has the ruling and the old copy', () => {
     .map((c) => c.role));
   assert.deepEqual([...askers].filter((a) => !read3.has(a)), [],
     'an asker was not asked about the change');
+  assert.ok(talks.length > 0, 'no talk is on file');
   assert.ok(talks.every((t) => t.acted), 'a talk is not closed as acted');
 });
 
@@ -186,7 +187,11 @@ test('hand-over: a ruled record goes back to its maker with the old one',
     const asked = [];
     const ask = async ({ task }) => {
       asked.push(task);
-      if (task.includes('cannot stay as it is')) return { text: 'NEW-LINE.' };
+      // the maker declares its document in the closed form asked for
+      if (task.includes('cannot stay as it is')) {
+        return { text: JSON.stringify(
+          { kind: 'document', document: 'NEW-LINE.' }) };
+      }
       if (task.includes('Rule on it')) return { text: ruled(WORDS, false) };
       if (task.includes('"confirmed"')) return { text: had('I have it.') };
       if (task.includes('Answer the open')) return { text: 'For phones.' };

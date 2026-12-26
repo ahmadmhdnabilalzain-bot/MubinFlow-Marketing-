@@ -4,6 +4,7 @@
 // next read is recorded on that record as a hand edit, and such an
 // output is not signed off. A document is fingerprinted by its body, so
 // the status changes code makes to its envelope do not count.
+import { withFile } from './file-lock.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -147,9 +148,13 @@ export function refiled(file, order, doc) {
 }
 
 export function writeOrderFile(file, order) {
-  stampNew(file, order);
-  // 4zq: what the client said is on their profile in the same step
-  const kept = keepOrderFile(file, order);
-  writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
+  // the one lock of every writer of the order (LEDGER 5dp), taken here so
+  // that no caller can forget it
+  withFile(file, () => {
+    stampNew(file, order);
+    // 4zq: what the client said is on their profile in the same step
+    const kept = keepOrderFile(file, order);
+    writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
+  });
   homed(order, file);
 }

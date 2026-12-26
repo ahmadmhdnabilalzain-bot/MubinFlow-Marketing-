@@ -12,6 +12,8 @@ import { filePhoto, FREES, photoWaits, refusedMatter }
   from './picture-client.mjs';
 import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
+import { readRecord } from '../media-review.mjs';
+import { cannotLift } from './may-lift.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
   from './talk-seats.mjs';
@@ -64,7 +66,7 @@ const held = (step, why) => ({ ok: false, code: 'not-connected',
 /** After a reading of `version`: opens the talk on a refusal, and moves it
  * with the director's verdict once a new version has answered. Resolves
  * with the talk, or nothing where nothing was ever refused. */
-export async function reviewTalk(ctx, { version, ok, points, taste }) {
+export async function reviewTalk(ctx, { version, ok, points, hard }) {
   const { file, step, made } = ctx;
   const store = onOrder(file, ctx.jobNumber);
   const { id, open } = talkFor(store.talks, talkId(step), version);
@@ -74,7 +76,7 @@ export async function reviewTalk(ctx, { version, ok, points, taste }) {
   const ask = door(ctx, readOrder(file));
   // only a no of taste may be ruled through; the class stays on the talk
   const refusal = ok ? store.talks.find((t) => t.id === id)?.work?.refusal
-    : taste ? 'taste' : 'hard';
+    : hard ? 'hard' : 'taste';
   const seats = { ...doorSeats(ask, refusal === 'taste' ? TASTE_RULING
     : RULING), act: ruledAct(ctx) };
   const spec = { id,
@@ -135,15 +137,17 @@ export async function holdPicture(ctx, talk, said) {
 }
 
 /** The managing director's ruling on a picture no make is left for: used
- * and signed where the no was of taste and the ruling says it stands; else
- * the step is held. */
+ * and signed where the ruling says it stands and the findings are all of a
+ * kind it may lift; else the step is held. */
 export async function byRuling({ file, step, made, r, talk, sign,
   jobNumber, deps }) {
   const ruling = talk.turns.find((x) => x.kind === 'ruling');
-  if (talk.stands !== true || talk.work?.refusal !== 'taste') {
+  if (talk.stands !== true) {
     return holdPicture({ file, step, jobNumber, deps }, talk,
       `the picture is refused and no new one is left to buy: ${ruling.text}`);
   }
+  const hard = cannotLift(readRecord(r.out)?.findings);
+  if (hard) return held(step, hard);
   const out = path.join(docsDir(file), `${step}-ruling.md`);
   fs.writeFileSync(out, `VERDICT: approved\nVersion: ${r.version}\nRuled by `
     + `${ruling.by} after three readings: ${ruling.text}\n`);

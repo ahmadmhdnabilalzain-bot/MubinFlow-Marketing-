@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks, tookIt } from './lib/had-testkit.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 
 const ASK = '{"confirmed":false,"words":"Which hour?"}';
@@ -25,7 +25,10 @@ async function run(rulings, asks, times = 1) {
     // no more rulings given: the manager says nothing
     rule: async (t) => {
       seen.push(String(t.answer));
-      return rulings[n] ? ruled(...rulings[n++]) : '{"words":""}';
+      if (!rulings[n]) return '{"words":""}';
+      const [words, how] = rulings[n++];
+      return typeof how === 'string' ? tookIt(words, how === 'back')
+        : ruled(words, how);
     },
     have: async (who, t) => {
       heard.push([who, t.answer]);
@@ -51,7 +54,7 @@ const asksOf = (heard) => heard.join('\n');
 test('"stands" to a question lifts nothing by itself: asked once',
   async () => {
     const { t, acted, seen } = await run([['Say the hour.', false],
-      ['It stands.', true], ['No: my decision is what stands.', false]],
+      ['It stands.', true], ['No: my decision is what stands.', 'keep']],
     { copywriter: 1 });
     assert.ok(asksOf(seen.slice(2)).includes(TAKE), 'asked once');
     for (const part of ['Say the hour.', 'Which hour?', 'It stands.']) {
@@ -65,7 +68,7 @@ test('"stands" to a question lifts nothing by itself: asked once',
 test('an express take-back lifts it, written as an event, both confirm',
   async () => {
     const { t, acted } = await run([['Say the hour.', false],
-      ['It stands after all.', true], ['I take it back: it is there.', true]],
+      ['It stands after all.', true], ['I take it back: it is there.', 'back']],
     { copywriter: 1 });
     assert.equal(t.stands, true);
     assert.deepEqual(acted, []);
@@ -130,6 +133,7 @@ for (const [name, back] of unanswered) {
       assert.deepEqual(confirmed, []);
       assert.notEqual(t.state, 'confirmed');
       assert.equal(t.stands, false);
+      assert.ok(asked.length > 2, 'no take-back was asked');
       assert.ok(asked.slice(2).every(Boolean), 'only the take-back');
     });
 }
@@ -139,7 +143,7 @@ test('the clock asks the take-back once, not the question again',
     let calls = 0;
     const { t, asked, confirmed } = await pending(() => {
       calls += 1;
-      return calls > 3 ? ruled('I take it back.') : '{"words":""}';
+      return calls > 3 ? tookIt('I take it back.') : '{"words":""}';
     }, [NOW, WAKE]);
     assert.deepEqual(asked, [false, false, true, true, true, true]);
     assert.equal(t.stands, true);
@@ -150,14 +154,14 @@ test('the clock asks the take-back once, not the question again',
 test('taken back and then ruled again: the whole ruling is followed',
   async () => {
     const { t, acted, heard } = await run([['Say the hour.', false],
-      ['It stands.', true], ['I take it back.', true],
+      ['It stands.', true], ['I take it back.', 'back'],
       ['No: say the hour.', false]],
     { copywriter: 1, 'creative-director': 1 });
     assert.equal(t.stands, false);
     assert.equal(acted.length, 1);
-    for (const part of ['Say the hour.', 'It stands.', 'No: say the hour.']) {
-      assert.ok(acted[0].includes(part), part);
-    }
+    assert.ok(acted[0].includes('No: say the hour.'));
+    // what was taken back is no longer ordered
+    assert.ok(!acted[0].includes('Say the hour.'), acted[0]);
     assert.deepEqual(confirms(t), BOTH);
     assert.ok(heard.at(-1)[1].includes('No: say the hour.'));
   });
@@ -169,3 +173,20 @@ test('a side that asks a second time holds the talk', async () => {
   assert.deepEqual(acted, []);
   assert.equal(talkProblems([t]).length, 1);
 });
+
+test('"stands" is never read as a take-back', async () => {
+  const { t } = await run([['Say the hour.', false], ['It stands.', true],
+    ['No, I do not take it back.', true]], { copywriter: 1 });
+  assert.equal(t.stands, false);
+});
+
+test('after a lift and a new ruling the maker gets what is in force',
+  async () => {
+    const { acted } = await run([['Say the hour.', false],
+      ['It stands.', true], ['I take it back.', 'back'],
+      ['No: say the price.', false]],
+    { copywriter: 1, 'creative-director': 1 });
+    assert.equal(acted.length, 1);
+    assert.ok(acted[0].includes('No: say the price.'));
+    assert.ok(!acted[0].includes('Say the hour.'), acted[0]);
+  });

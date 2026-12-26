@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import './lib/ts-load.mjs';
+import { lockRun } from './lib/run-lock.mjs';
 const { brandFrom, openOwnOrder } = await import(
   './lib/social-own-order.mjs');
 const { briefWithBrand } = await import('./lib/social-order-wiring.mjs');
@@ -52,7 +53,8 @@ test('the order runs from intake to delivery on stand-ins', () => {
 test('planted: a second real run at the same time spends nothing', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'run-'));
   fs.mkdirSync(path.join(home, 'work'));
-  fs.writeFileSync(path.join(home, 'work', 'next.lock'), 'held');
+  // held by a living run, this one: a lock naming nobody is free at once
+  assert.equal(lockRun(path.join(home, 'work', 'next.lock')), true);
   const r = spawnSync(process.execPath, ['--import', 'tsx',
     'tools/social-order-run.mjs', 'next', '--spend'], { cwd: root,
     encoding: 'utf8', timeout: 200_000,

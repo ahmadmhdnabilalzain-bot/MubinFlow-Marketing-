@@ -3,6 +3,7 @@
 import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { openingReceipt } from '../lib/opening-receipt.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -39,8 +40,11 @@ async function run(t, verdicts, dir = temp(t, 'opening-')) {
 
 export default async function probe() {
   const t = ends();
-  const open = await run(t, () => null);
+  const away = temp(t, 'opening-');
+  const open = await run(t, () => null, away);
   assert.match(open.got.refusal.message, /not confirmed/);
+  // this case ends held by design: its row is not the planted talk's
+  fs.rmSync(away, { recursive: true });
   const good = await run(t, () => true);
   assert.equal(good.got.refusal, undefined);
   // the planted step's rows are its own folder's alone

@@ -93,8 +93,6 @@ test('a pair beat that names no job fails aloud once held', async (t) => {
     process.exitCode = 0;
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  // the refused talk goes on the team's list: a jobs folder of its own
-  process.env.MF_JOBS_ROOT = dir;
   const file = path.join(dir, 'row.json');
   fs.writeFileSync(file, '{}');
   const say = async (_agent, c) => (c.task.startsWith('Rule on') ? ''

@@ -203,7 +203,9 @@ export async function unfinished(o) {
       continue;
     }
     const row = note(rows, { ...o, at }, key(t.id), waitsFor(t),
-      `${o.matter} is held: ${why}`, handUps(t), { talk: t.id });
+      `${o.matter} is held: ${why}`, handUps(t),
+      // these words are the talk's: the door's own take their place
+      { talk: t.id, owner: 'door' });
     first ??= row;
   }
   if (first) {

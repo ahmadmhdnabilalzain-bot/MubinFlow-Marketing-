@@ -76,9 +76,33 @@ export const changeTask = (task, prompt, words) => `${task}\n\n--- the `
   + `--- change, in the judge's words ---\n${words}\n\nAnswer with the `
   + 'whole corrected prompt only.';
 
-/** A first take under a ruling: the manager's words, to be done. */
-export const ruledTask = (task, words) => `${task}\n\n--- the manager `
-  + `ruled: do this ---\n${words}\n\nAnswer with the whole prompt only.`;
+/** A take under a ruling: the manager's words, to be done, and, where a
+ * take was refused, that the attached picture is it, what was wrong with it
+ * and its prompt. */
+export const ruledTask = (task, words, refused) => `${task}\n\n--- the `
+  + `manager ruled: do this ---\n${words}${refused ? '\n\n--- the attached '
+    + 'picture was refused, never repeat it; what was wrong ---\n'
+    + `${refused.why}\n\n--- the prompt it was made from ---\n${
+      refused.prompt}` : ''}\n\nAnswer with the whole prompt only.`;
+
+const oneLine = (text) => unbanned(text).replace(/\s+/g, ' ').trim();
+
+/** `{ task, uploads, files, lines }` of a take under a ruling. The writer
+ * of the prompt is shown the refused picture (`files`). The image model is
+ * given it only beside other references, and then its prompt names it the
+ * refused one and says what to change (`lines`): alone or unnamed it could
+ * be drawn again. */
+export function ruledTake(task, uploads, words, refused) {
+  const beside = Boolean(refused && uploads.length);
+  return { task: ruledTask(task, words, refused),
+    uploads: beside ? [...uploads, { label: 'refused-take',
+      bytes: refused.bytes }] : uploads,
+    files: refused ? [{ name: 'refused-picture.png',
+      bytes: refused.bytes }] : [],
+    lines: beside ? [oneLine('The last reference picture is the refused '
+      + 'one, to be changed as follows, never a likeness to copy: '
+      + `${words}. Wrong in it: ${refused.why}`)] : [] };
+}
 
 export const momentTask = (task, prompt) => `${task}\n\n--- this moment `
   + `never looked photographed ---\n${prompt}\n\nTake another moment of `

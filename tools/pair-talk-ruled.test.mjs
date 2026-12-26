@@ -12,9 +12,6 @@ import { reopenHeld } from './talk-reopen.mjs';
 
 const ORDER = 'Set the headline in the heavier face.';
 
-// a refused talk with no job goes on the team's list: a jobs folder here
-process.env.MF_JOBS_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'team-'));
-
 function seats(t, answers = {}) {
   const asked = [];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-ruled-'));

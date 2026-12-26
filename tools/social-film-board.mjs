@@ -109,7 +109,8 @@ async function board(only) {
   const make = async (x) => {
     try {
       const t = await piecewise(() => door.peopleShot(o,
-        { prompt: x.prompt, scene: x.still, character: c.id }));
+        { prompt: x.prompt, scene: x.still, character: c.id,
+          piece: `${piece} shot-${x.n}` }));
       fs.writeFileSync(path.join(dir, `shot-${x.n}.png`), t.bytes);
       console.log(x.n, t.faceless ? 'faceless' : 'accepted');
     } catch (e) { console.log(x.n, 'ERR', e.message.slice(0, 300)); }
