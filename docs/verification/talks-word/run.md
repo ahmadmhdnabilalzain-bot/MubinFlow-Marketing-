@@ -1,9 +1,10 @@
 # After "does not stand": only changed work, taken by the asker
 
-Stand-in answers, no model call. Run at b93f4bd8de.
+Stand-in answers, no model call. Run at e70965e320.
 
 ```
 node --import tsx --test \
+  tools/talk-rework.test.mjs \
   tools/talk-maker.test.mjs \
   tools/talk-real-work.test.mjs \
   tools/talk-real-work-reader.test.mjs \
@@ -25,34 +26,60 @@ ok 8 - an answer with no confirmed field is asked again
 ok 9 - the director's no holds against a reading that passes
 ok 10 - a yes while its own faults stand is unclear
 ok 11 - a silent director is asked three times over all runs
-ok 12 - laid out otherwise is the same work
-ok 13 - another word, mark, order or number is new work
-ok 14 - nothing at all is still a value
-ok 15 - ruled no after two makes: held, nothing bought, also on a rerun
-ok 16 - a maker whose thing was made again is not told none was bought
-ok 17 - ruled no with a make left: the maker follows the ruling once more
-ok 18 - ruled no, made once more and still refused by the judge: held
-ok 19 - the judge dies on the remade thing: a rerun asks again, passed
-ok 20 - the judge dies on the remade thing: a rerun asks again, held
-ok 21 - an unreadable confirmation is asked again of the judge itself
-ok 22 - the manager who rules on a made thing is sent the sheet and it
-ok 23 - ruled no: a sheet that differs only in spacing buys nothing
-ok 24 - ruled no: the same thing made again is not put to the judge
-ok 25 - opening note: a new sentence alone holds
-ok 26 - studies choice: a new sentence alone holds
-ok 27 - guide handed over: a new sentence alone holds
-ok 28 - guide dropped: a new sentence alone holds
-ok 29 - study sheets: the same sheets hold, new ones are reported
-ok 30 - open talk: the same answer holds; a new one ends it
-ok 31 - hand-over: only a changed document the reader takes ends it
-ok 32 - handed over: the same answer on a rerun is still no act
-ok 33 - a dropped guide still unconfirmed holds a second run
-ok 34 - stranger-buyer: spaces alone are no work on a ruling
-ok 35 - stranger-buyer: changed words need the director's own yes
-ok 36 - wish check: a re-spaced piece is no work and no one is asked
-ok 37 - wish check: a changed piece passes only on the director's yes
-ok 38 - wish check: a talk the director leaves unconfirmed shows nothing
-# tests 38
-# pass 38
+ok 12 - the same words: the same work
+ok 13 - other spacing and lines: the same work
+ok 14 - a zero-width space: the same work
+ok 15 - a byte order mark: the same work
+ok 16 - a right-to-left mark: the same work
+ok 17 - a letter composed two ways: the same work
+ok 18 - keys in another order: the same work
+ok 19 - JSON written as text: the same work
+ok 20 - a changed word: new work
+ok 21 - a changed Arabic word: new work
+ok 22 - another order of lines: new work
+ok 23 - a field gone: new work
+ok 24 - a zero-width joiner: the same work
+ok 25 - a zero-width non-joiner: the same work
+ok 26 - a left-to-right mark: the same work
+ok 27 - an Arabic letter mark: the same work
+ok 28 - directional isolates: the same work
+ok 29 - a right-to-left isolate: the same work
+ok 30 - a soft hyphen: the same work
+ok 31 - a word joiner: the same work
+ok 32 - a capital letter: new work
+ok 33 - only the comparison drops them: the work keeps its letters
+ok 34 - nothing at all is still a value
+ok 35 - ruled no after two makes: held, nothing bought, also on a rerun
+ok 36 - a maker whose thing was made again is not told none was bought
+ok 37 - ruled no with a make left: the maker follows the ruling once more
+ok 38 - ruled no, made once more and still refused by the judge: held
+ok 39 - the judge dies on the remade thing: a rerun asks again, passed
+ok 40 - the judge dies on the remade thing: a rerun asks again, held
+ok 41 - an unreadable confirmation is asked again of the judge itself
+ok 42 - the manager who rules on a made thing is sent the sheet and it
+ok 43 - ruled no: a sheet that differs only in spacing buys nothing
+ok 44 - ruled no: the same thing made again is not put to the judge
+ok 45 - study sheets: the same sheets hold, new ones are reported
+ok 46 - open talk: the same answer holds; a new one ends it
+ok 47 - hand-over: only a changed document the reader takes ends it
+ok 48 - handed over: the same answer on a rerun is still no act
+ok 49 - a dropped guide still unconfirmed holds a second run
+ok 50 - open talk: "Done." comes back with the open point; a full answer closes
+ok 51 - stranger-buyer: spaces alone are no work on a ruling
+ok 52 - stranger-buyer: changed words need the director's own yes
+ok 53 - wish check: a re-spaced piece is no work and no one is asked
+ok 54 - wish check: a changed piece passes only on the director's yes
+ok 55 - wish check: a talk the director leaves unconfirmed shows nothing
+ok 56 - studies choice: the director reworks, the developer takes it
+ok 57 - studies choice: the same record again holds, no one asked
+ok 58 - studies choice: a rework the developer does not take holds
+ok 59 - research notes: its writer reworks it and the asker takes it
+ok 60 - research notes: the same record, or a no, holds
+ok 61 - dropped guide: its writer reworks it and the asker takes it
+ok 62 - dropped guide: the same record, or a no, holds
+ok 63 - opening note: its writer reworks it and the asker takes it
+ok 64 - opening note: the same record, or a no, holds
+# tests 64
+# pass 64
 # fail 0
 ```
