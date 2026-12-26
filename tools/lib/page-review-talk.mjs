@@ -66,23 +66,36 @@ async function looked({ file, looks = new Map(), deps }, dir) {
 const newest = (order, file) =>
   folderOf(file, buildRecordOf(order).rec.buildDir);
 
-const marked = (seen) => `[build sha256:${seen.mark}+${seen.said}]`;
-const lookOf = (mark) => mark.split('+')[0];
+const marked = (seen) => `[build sha256:${seen.mark}+${seen.code.print}]`;
 
-const talked = (order) => pageTalks(order).flatMap((t) => t.turns)
-  .flatMap((x) => x.text.match(BUILDS) ?? []);
+/** Each build a page was refused on, with what it was refused for. */
+export const refusedMarks = (order) => pageTalks(order)
+  .filter((t) => t.state !== 'confirmed' || t.stands === false)
+  .flatMap((t) => t.turns.flatMap((x) => x.text.match(BUILDS) ?? [])
+    .map((mark) => ({ mark, why: t.answer ?? t.question })));
 
-/** The mark of the newest build in a talk: what shows of it and what it
- * says. One that looks like an earlier build of the talk and says other
- * words is neither a new build nor the same one. */
-export async function buildMark(ctx, order) {
-  const mark = marked(await looked(ctx, newest(order, ctx.file)));
-  if (talked(order).some((x) => x !== mark && lookOf(x) === lookOf(mark))) {
-    throw new CannotSay('the words differ from an earlier build, and nothing '
-      + 'that shows does');
+/** What a visitor sees of the newest build. */
+export const lookNow = (ctx, order) => looked(ctx, newest(order, ctx.file));
+
+/** The newest build of this mark still on disk, as seen. */
+export async function buildOfMark(ctx, order, is) {
+  const dirs = list(order.records)
+    .filter((r) => r.artifact === 'website-build' && r.buildDir)
+    .map((r) => folderOf(ctx.file, r.buildDir)).reverse();
+  for (const dir of dirs) {
+    const seen = await looked(ctx, dir).catch((e) => {
+      if (e instanceof CannotSay) return null;
+      throw e;
+    });
+    if (seen && is(marked(seen))) return seen;
   }
-  return mark;
+  return null;
 }
+
+/** The mark of the newest build in a talk: what shows of it, and its
+ * code without what says nothing. */
+export const buildMark = async (ctx, order) =>
+  marked(await looked(ctx, newest(order, ctx.file)));
 
 /** Held, and the Account Manager told, where a build cannot be read. */
 export function pageCannot({ file, jobNumber }, why) {
@@ -99,22 +112,6 @@ const ruledAgainst = (order) => new Set(pageTalks(order)
   .flatMap((t) => t.turns.slice(0, t.turns.findLastIndex(
     (x) => x.kind === 'ruling')))
   .flatMap((x) => x.text.match(BUILDS) ?? []));
-
-/** A new build record with files already ruled against: its row, which
- * tells the Account Manager, and why it is held; else null. No later
- * change in between makes these files new. */
-export async function pageUnchanged(ctx) {
-  const { file, jobNumber } = ctx;
-  const order = readOrder(file);
-  const against = ruledAgainst(order);
-  if (!against.size || !against.has(await buildMark(ctx, order))) return null;
-  const talk = pageTalks(order).findLast((t) => t.stands === false);
-  const why = `the pages have not changed since ${talk.ruler} ruled they `
-    + 'do not stand';
-  fileHeld(file, { order: jobNumber, matter: talk.id, seat: MAKER,
-    why: `the page is held: ${why}` });
-  return why;
-}
 
 /** A ruling that says "does not stand" and is not yet met. */
 const owed = (order) => pageTalks(order).findLast((t) => wasRuled(t)
@@ -142,26 +139,11 @@ export async function pageRuleFirst({ file }, ask) {
 const MET = 'Answer with JSON only: {"met": true or false, "words": "why, '
   + 'in your own words"}.';
 
-/** The newest build ruled against that is still on disk, as seen. */
-async function ruledBuild(ctx, order) {
-  const against = ruledAgainst(order);
-  const dirs = list(order.records)
-    .filter((r) => r.artifact === 'website-build' && r.buildDir)
-    .map((r) => folderOf(ctx.file, r.buildDir)).reverse();
-  for (const dir of dirs) {
-    const seen = await looked(ctx, dir).catch((e) => {
-      if (e instanceof CannotSay) return null;
-      throw e;
-    });
-    if (seen && against.has(marked(seen))) return seen;
-  }
-  return null;
-}
-
 /** What changed since that build, in words and in pictures. */
 async function sinceRuled(ctx, order) {
   const now = await looked(ctx, newest(order, ctx.file));
-  const was = await ruledBuild(ctx, order);
+  const against = ruledAgainst(order);
+  const was = await buildOfMark(ctx, order, (m) => against.has(m));
   const diff = was ? seenDiff(was, now) : null;
   const names = diff ? ['changed', 'added', 'removed']
     .map((k) => `${k}: ${diff[k].join(', ') || 'none'}`).join('\n')

@@ -1,23 +1,28 @@
 // What a visitor can see of a built folder, asked of the pages themselves:
 // each page is opened in the browser at a laptop's and a phone's width,
-// motion off and fonts loaded, and its words, form fields, link targets,
-// films and picture are taken, and a picture of each thing a pointer, a
-// key or an opening brings up. Twice: a build whose two takes differ, or a
-// page that will not open, "cannot say". Only the same files are
-// "unchanged"; files that differ with nothing seen to differ are "cannot
-// say" as well.
+// motion off and fonts loaded, and its link targets, films and picture are
+// taken, and a picture of each thing a pointer, a key or an opening brings
+// up; at 900 px and in the dark, its picture at rest. Twice: a build whose
+// two takes differ, or a page that will not open, "cannot say". One build
+// against another is 'unchanged' (the same code, page-seen-code.mjs),
+// 'changed' (something seen or a link differs) or 'code' (the code differs
+// and nothing measured shows).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
 import { readPage } from './page-seen-read.mjs';
+import { codeOf } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 export const SIZES = [{ width: 1440, height: 900 },
-  { width: 390, height: 844 }];
+  { width: 390, height: 844 },
+  // at rest only: a tablet's width, and the dark scheme
+  { width: 900, height: 900, name: '900', rest: true },
+  { width: 1440, height: 900, name: 'dark', scheme: 'dark', rest: true }];
 const DAY = new Date('2026-01-01T08:00:00Z');
 // and letters placed one by one, so an invisible mark between two of them
 // does not move the next by a part of a pixel
@@ -45,9 +50,10 @@ const filesOf = (dir) => sha(JSON.stringify(fs.readdirSync(dir,
   .sort().map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])));
 
 /** A page of this build alone: nothing from elsewhere is fetched. */
-async function opened(browser, origin, size) {
-  const context = await browser.newContext({ viewport: size,
-    reducedMotion: 'reduce', deviceScaleFactor: 1 });
+async function opened(browser, origin, { width, height, scheme }) {
+  const context = await browser.newContext({ viewport: { width, height },
+    reducedMotion: 'reduce', deviceScaleFactor: 1,
+    ...(scheme && { colorScheme: scheme }) });
   await context.route('**/*', (route) => {
     const url = route.request().url();
     return url.startsWith(origin) || url.startsWith('data:')
@@ -151,14 +157,14 @@ async function take({ browser, site, dir, shots }, name, size) {
       return f ? sha(fs.readFileSync(f)) : u.slice(site.origin.length);
     });
     const shot = path.join(shots,
-      `${name.replaceAll('/', '_')}-${size.width}.png`);
+      `${name.replaceAll('/', '_')}-${size.name ?? size.width}.png`);
     const rest = sha(await page.screenshot({ fullPage: true,
       animations: 'disabled', path: shot }));
-    const states = await statesOf({ page, quiet: () => quiet(at) },
-      (n) => shot.replace(/png$/, `state${n}.png`));
+    const states = size.rest ? { found: [] }
+      : await statesOf({ page, quiet: () => quiet(at) },
+        (n) => shot.replace(/png$/, `state${n}.png`));
     // what was asked of elsewhere and refused shows, or not, in the pictures
     return { words: sha(JSON.stringify([read.words, films])),
-    said: sha(JSON.stringify(read.said)),
     picture: rest, shot,
     states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
       ...(states.over ? ['some parts that open or react'] : [])] };
@@ -170,7 +176,7 @@ async function takeAll(at, pages) {
   const out = {};
   for (const name of pages) {
     for (const size of SIZES) {
-      out[`${name}@${size.width}`] = await take(at, name, size);
+      out[`${name}@${size.name ?? size.width}`] = await take(at, name, size);
     }
   }
   return out;
@@ -209,7 +215,7 @@ export async function seenOf(dir, { keep } = {}) {
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
     const one = await takeAll(at(), pages);
     const two = await takeAll(at(), pages);
-    const moved = Object.keys(one).find((k) => ['words', 'said', 'picture']
+    const moved = Object.keys(one).find((k) => ['words', 'picture']
       .some((x) => one[k][x] !== two[k][x]));
     if (moved) {
       const what = one[moved].words === two[moved].words ? 'picture' : 'words';
@@ -221,8 +227,7 @@ export async function seenOf(dir, { keep } = {}) {
     const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
-      said: sha(JSON.stringify(Object.entries(views)
-        .map(([k, v]) => [k, v.said]))), unshown };
+      code: codeOf(root), unshown };
     return keep ? keepLook(keep, look) : look;
   } catch (e) {
     return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
@@ -232,15 +237,13 @@ export async function seenOf(dir, { keep } = {}) {
   }
 }
 
-/** 'changed' (something seen or a link differs), 'unchanged' (the same
- * files, or the same words, links and painted look) or 'cannot' (words
- * differ with nothing seen, or no look), from one build's to the other's. */
+/** 'unchanged', 'changed', 'code' (the code differs and nothing measured
+ * shows) or 'cannot' (no look), from one build's to the other's. */
 export function seenVerdict(was, now) {
   if (was.cannot || now.cannot) return 'cannot';
-  if (was.files === now.files) return 'unchanged';
+  if (was.files && was.files === now.files) return 'unchanged';
   if (was.mark !== now.mark) return 'changed';
-  return was.said !== undefined && was.said === now.said
-    ? 'unchanged' : 'cannot';
+  return was.code && was.code.print === now.code.print ? 'unchanged' : 'code';
 }
 
 /** The views added, removed and changed from one build to the other. */

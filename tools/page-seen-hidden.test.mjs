@@ -42,13 +42,20 @@ const HIDDEN = {
     + '<script src="app.js">'),
 };
 
-// only where words differ that nobody sees is there no answer; the same
-// words, links and painted look are the same build (the lead's ruling)
-const SAID = ['text in a hidden block'];
+// the lead's three outcomes: 'unchanged' is the same code once comments,
+// white space and attribute order are taken out; 'changed' is something
+// measured; 'code' is code that differs with nothing measured showing
+const SAME = ['a trailing newline', 'an HTML comment',
+  'a newline between two tags', 'a self-closing break',
+  'attributes in another order', 'CSS spaced otherwise'];
+// seen at 900 px or in the dark
+const SEEN = ['a picture only between 700 and 1100 px',
+  'a dark-scheme colour'];
 const was = await seenOf(build());
 
 for (const [name, change] of Object.entries(HIDDEN)) {
-  const want = SAID.includes(name) ? 'cannot' : 'unchanged';
+  const want = SAME.includes(name) ? 'unchanged'
+    : SEEN.includes(name) ? 'changed' : 'code';
   test(`${want}: ${name}`, async () => {
     const now = await seenOf(build(change));
     assert.equal(seenVerdict(was, now), want, now.cannot

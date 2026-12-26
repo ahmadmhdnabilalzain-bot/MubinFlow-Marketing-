@@ -15,7 +15,7 @@ const was = await seenOf(build());
 
 test('the build is read at all', () => {
   assert.ok(was.mark, was.cannot);
-  assert.equal(Object.keys(was.views).length, 6);
+  assert.equal(Object.keys(was.views).length, 12);
   assert.ok(was.views['index.html@1440'].states.length > 0);
 });
 // the pointer brings these up, so they may show: never "unchanged"
@@ -52,7 +52,7 @@ test('a build looked at once is not looked at again', async () => {
 
 test('every file that looks is in the print a look is kept by', () => {
   const lib = fs.readdirSync(new URL('./lib/', import.meta.url))
-    .filter((f) => /^page-seen(-read|-states)?\.mjs$/.test(f));
+    .filter((f) => /^page-seen(-read|-states|-code)?\.mjs$/.test(f));
   assert.deepEqual(LOOKER.map((f) => f.slice(2)).sort(), lib.sort());
 });
 
@@ -72,9 +72,10 @@ test('the views that differ are named for the reviewer', async () => {
   const now = await seenOf(build({ 'about.html': null,
     ...edit('index.html', 'Run', 'Grow') }));
   const diff = seenDiff(was, now);
-  assert.deepEqual(diff.removed, ['about.html@1440', 'about.html@390']);
-  assert.deepEqual(diff.changed, ['index.html@1440 (picture)',
-    'index.html@390 (picture)']);
+  const sizes = ['1440', '390', '900', 'dark'];
+  assert.deepEqual(diff.removed, sizes.map((s) => `about.html@${s}`));
+  assert.deepEqual(diff.changed,
+    sizes.map((s) => `index.html@${s} (picture)`));
 });
 
 test('two takes of one build that differ: cannot say', async () => {

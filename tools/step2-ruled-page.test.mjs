@@ -66,15 +66,16 @@ async function against() {
   return assert.fail('never ruled');
 }
 
-/** Held: not ok, one row, still due, and no seat was asked to judge. */
+/** Sent back as "nothing changed": still due, and nobody was asked. */
 async function held(file) {
   for (let i = 0; i < 2; i += 1) {
-    const { done, filed } = await run(file, 9, NO);
+    const asked = [];
+    const { done, filed } = await run(file, 9, refuses(true, asked));
     assert.equal(done.ok, false);
-    assert.match(done.message, /have not changed/);
-    assert.deepEqual(filed, []);
+    assert.ok(done.returns.some((r) => /^nothing changed/.test(r)),
+      JSON.stringify(done));
+    assert.deepEqual([filed, asked], [[], []]);
   }
-  assert.equal(rows(file).length, 1);
   assert.equal(pageReviewDue(read(file)), true);
 }
 
@@ -84,7 +85,6 @@ test('ruled against: the same files built again are held', async () => {
   await held(file);
   rebuild(file, 8);
   assert.deepEqual((await run(file, 9, NO)).done, { ok: true });
-  assert.deepEqual(rows(file), []);
 });
 
 test('ruled against: brought back after a weak change, held', async () => {
@@ -95,12 +95,12 @@ test('ruled against: brought back after a weak change, held', async () => {
   await held(file);
 });
 
-// files that differ in nothing a visitor meets: the same build
+// code that says nothing: the same build
 const touched = (page) => [
-  ['a zero-width mark', (d) => page(d, (h) => h.replace('one', 'o\u200bne'))],
-  ['a direction mark', (d) => page(d, (h) => h.replace('one', '\u202bone'))],
   ['a trailing newline', (d) => page(d, (h) => `${h}\n`)],
   ['an HTML comment', (d) => page(d, (h) => `<!-- again -->${h}`)],
+  ['an added junk file',
+    (d) => fs.writeFileSync(path.join(d, '.DS_Store'), 'x')],
 ];
 const onPage = (dir, change) => {
   const f = path.join(dir, 'index.html');
@@ -108,7 +108,7 @@ const onPage = (dir, change) => {
 };
 
 for (const [name, touch] of touched(onPage)) {
-  test(`ruled against: ${name} is no new build`, async () => {
+  test(`ruled against: ${name} is nothing changed`, async () => {
     const { file, ruledDir } = await against();
     copy(file, ruledDir, 'again');
     touch(path.join(path.dirname(file), 'again'));
@@ -116,11 +116,50 @@ for (const [name, touch] of touched(onPage)) {
   });
 }
 
-test('ruled against: an added junk file is no new build', async () => {
+/** The ruled build again, its code different and nothing to see. */
+async function codeOnly() {
   const { file, ruledDir } = await against();
   copy(file, ruledDir, 'again');
-  fs.writeFileSync(path.join(path.dirname(file), 'again', '.DS_Store'), 'x');
-  await held(file);
+  onPage(path.join(path.dirname(file), 'again'),
+    (h) => h.replace('one', 'o\u200bne'));
+  return file;
+}
+
+for (const met of [true, false]) {
+  test(`code differs, nothing shows: the reviewer is asked once (${met})`,
+    async () => {
+      const file = await codeOnly();
+      const asked = [];
+      const { done } = await run(file, 9, refuses(met, asked));
+      assert.equal(done.ok, met, JSON.stringify(done));
+      assert.equal(asked.length, 1);
+      assert.match(asked[0].task, /\+ .*o\u200bne/);
+      assert.ok(asked[0].files.length >= 1);
+      await run(file, 9, refuses(met, asked));
+      assert.equal(asked.length, 1, 'asked twice');
+    });
+}
+
+test('a silent reviewer: one row, asked again only at its time', async () => {
+  const file = await codeOnly();
+  let calls = 0;
+  const mute = { door: async (q) => {
+    if (q.step !== 'met') return NO.door(q);
+    calls += 1;
+    return { costUsd: 0, model: 'judge-test', text: '...' };
+  } };
+  for (let i = 0; i < 3; i += 1) {
+    assert.equal((await run(file, 9, mute)).done.ok, false);
+  }
+  assert.equal(calls, 1);
+  assert.equal(rows(file).filter((r) => r.matter.endsWith(':code')).length, 1);
+  const o = read(file);
+  for (const ask of Object.values(o.pageAsks)) {
+    ask.silent = ask.silent.map((x) => new Date(Date.parse(x) - 11 * 60_000)
+      .toISOString());
+  }
+  fs.writeFileSync(file, JSON.stringify(o));
+  assert.deepEqual((await run(file, 9, refuses(true))).done, { ok: true });
 });
 
 test('ruled against: a changed build the reviewer says does not meet '

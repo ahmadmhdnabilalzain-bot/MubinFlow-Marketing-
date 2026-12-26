@@ -29,18 +29,9 @@ export function readPage() {
     .filter((v) => v.getAttribute('src')
       && seen(v.closest('video,audio') ?? v));
   words.push(...players.map((v) => `film ${to(v.src)}`));
-  // every word the page holds, shown or not: the same ones, with the same
-  // look and links, make a build the same to a visitor
-  const said = [plain(document.title)];
-  const every = document.createTreeWalker(document.body,
-    NodeFilter.SHOW_TEXT);
-  for (let n = every.nextNode(); n; n = every.nextNode()) {
-    if (n.parentElement.closest('script,style,noscript,template')) continue;
-    if (plain(n.data)) said.push(plain(n.data));
-  }
   const unshown = [
     players.length && 'films (compared by their file, not watched)',
   ].filter(Boolean);
-  return { words, said, unshown,
+  return { words, unshown,
     films: players.map((v) => v.currentSrc || v.src) };
 }
