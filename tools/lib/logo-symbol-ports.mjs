@@ -6,6 +6,7 @@
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
 import { writeAtomic } from './atomic-write.mjs';
+import { refileRecord } from './prompt-record.mjs';
 import { atPlace } from './paid-place.mjs';
 import './logo-tsx.mjs';
 import crypto from 'node:crypto';
@@ -246,10 +247,14 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
     // the jobs behind the drawings, let go once the loop files them
     const paidRecords = [];
     let costUsd = 0;
+    // the words the loop drew, filed with its work: a rerun that takes it
+    // from file still knows what the next candidate is drawn of
+    let words;
     // this candidate's own name: its paid asks, on a rerun too
     const place = `logo/${job}/${request.id}/${seed}`;
     const render = async ({ plan, planId: call }) => {
       if (call) calls.set(request.id, call);
+      words = plan;
       if (!drawn.has(plan)) {
         gate(plan);
         roundMeter(dir)('pictures');
@@ -272,6 +277,8 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
         note: 'the picture', model, route: 'fal', paidRecords };
     };
     if (passed.has(request.id)) {
+      // an earlier run's words: their record is on file in the job folder
+      if (dir) refileRecord(dir, passed.get(request.id));
       const again = await render({ plan: passed.get(request.id) });
       return { bytes: again.content, costUsd };
     }
@@ -280,8 +287,15 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
       // each candidate is one seed of the one reviewed prompt
       draws: ROUNDS.candidates,
       premakeConfig: d.premake, model, task: request.body.prompt },
-    'logo-symbol-prompt', 'generation-specialist', { render });
-    passed.set(request.id, [...drawn.keys()].at(-1));
+    'logo-symbol-prompt', 'generation-specialist', { render,
+      // and the plan call that wrote them, which the render names
+      keep: () => ({ words, call: calls.get(request.id) }),
+      restore: (x) => {
+        words = x?.words;
+        if (x?.call) calls.set(request.id, x.call);
+      } });
+    const last = [...drawn.keys()].at(-1) ?? words;
+    if (last) passed.set(request.id, last);
     return { bytes: r.content, costUsd };
   };
 }

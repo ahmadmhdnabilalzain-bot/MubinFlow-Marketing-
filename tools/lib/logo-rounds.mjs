@@ -3,6 +3,7 @@
 // past it is refused, whatever retried it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeAtomic } from './atomic-write.mjs';
 
 /** Sets of five (4rf), tries at a set's words, pictures an idea, tries
  * at a drawn name, and paid changes after the sets (4rl). */
@@ -36,6 +37,6 @@ export const roundMeter = (dir) => (kind) => {
       + ` ${kind} of ${now.most[kind]}`);
   }
   now.made[kind] += 1;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify(now)}\n`);
+  // whole or not at all: a torn count would stop the order for good
+  writeAtomic(file, `${JSON.stringify(now)}\n`);
 };
