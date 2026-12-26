@@ -226,3 +226,42 @@ describe("a day with no reading is unknown, never nothing", () => {
     expect(await t.open()).toEqual([]);
   });
 });
+
+describe("after the manager's pause", () => {
+  it("a changed figure is a fresh row, and nothing starts", async () => {
+    const t = await lowered();
+    t.reads();
+    await t.say(done(0));
+    await t.tick();
+    await t.tick(30);
+    expect(await t.open()).toEqual([]);
+    const starts = t.starts();
+    t.budget(2);
+    await t.tick();
+    await t.tick(30);
+    const [row] = await figures(t);
+    expect(row).toContain("AED 800");
+    expect(row).toContain("stays stopped");
+    expect(t.starts()).toBe(starts);
+    await t.answer();
+    await t.tick(30);
+    expect(await t.open()).toEqual([]);
+  });
+  it.each(["throws", "stays live"])(
+    "a pause that %s is the team's matter, not the client's", async (how) => {
+      const t = await lowered();
+      t.ports.run.status = async () => "live";
+      if (how === "throws") {
+        t.ports.run.pause = async () => { throw new Error("down"); };
+      }
+      await t.say(done(0));
+      await t.tick();
+      await t.tick(30);
+      const keys = (await t.records.list("client-message"))
+        .map((x) => x.key).filter((k) => k.includes("/switch/"));
+      expect(keys).toEqual([]);
+      expect((await t.records.list("senior-queue")).length)
+        .toBeGreaterThan(0);
+      expect(await t.open()).toHaveLength(1);
+    });
+});

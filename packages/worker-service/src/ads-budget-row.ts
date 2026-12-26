@@ -11,7 +11,7 @@ import {
 import {
   addDays, gulfDate, makePlan, type AdsRun,
 } from "./ads-core";
-import { budgetSays } from "./ads-budget-say";
+import { budgetSays, stoppedSays } from "./ads-budget-say";
 import type { AdsPlan, AdsPlatform, AdsPorts } from "./ads-ports";
 import { RUN, type RunState } from "./ads-run";
 import {
@@ -105,6 +105,13 @@ async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
     await declared(r, subject, x);
     const c = await campaignOf(r, x);
     if (c && await confirmed(r.p, c)) {
+      // the client's figure changed since the manager stopped it
+      const since = r.s.agreed[x]!.at;
+      if (aed > 0 && c.holds.manager && since > c.holds.manager) {
+        await tellRow(r.e, r.client, subject, stoppedSays(r, x, aed), r.at,
+          aed, false);
+        continue;
+      }
       await endRow(r.e, r.client, subject,
         "the campaign's pause is confirmed", r.at);
       continue;

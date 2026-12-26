@@ -242,6 +242,8 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   // days that passed before anything ran: the machine says it itself,
   // as it plans new ones
   if (s.refused?.mend === "ended" && !s.ran) return;
+  // a pause the account manager asked: the team's matter alone
+  if (goal !== "live" && Object.keys(s.holds).join() === "manager") return;
   const what = outside ? "outside" : goal;
   await queueClientMessage(e, { client: s.client, kind: "stage", at,
     key: `ads/${s.order}/switch/${s.built.campaignId}/${what}/${since}`,

@@ -47,6 +47,13 @@ function unread(r: AdsRun, x: AdsPlatform, days: RunState["days"]) {
   return undefined;
 }
 
+/** The campaign the manager paused, when the client's figure changes. */
+export const stoppedSays = (r: AdsRun, x: AdsPlatform, want: number) =>
+  `the campaign was paused on this row and stays stopped; the client now `
+  + `asks for AED ${want} a day: tell the client, then answer in words `
+  + `(order ${r.order}, ${x}; asked since ${
+    r.s.agreed?.[x]?.at.slice(0, 16).replace("T", " ")})`;
+
 /** What the row says of one campaign, or undefined where all agree. */
 export function budgetSays(r: AdsRun, was: AdsPlatformPlan,
   asked: AdsPlatformPlan | undefined, days: RunState["days"]):
