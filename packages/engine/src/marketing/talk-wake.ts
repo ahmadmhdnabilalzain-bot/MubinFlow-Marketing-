@@ -1,19 +1,19 @@
-// A talk held by silence comes back by itself: due 10 minutes after it
-// was held, then an hour after the last asking, then six hours after
-// each, and no count ends it. A wake is a note on the record, not a try a
-// person asked for: the silent side alone, one asking. A hold for a no
-// is never woken.
+// A talk held by silence comes back by itself: due 10 minutes, one hour
+// and six hours after it was held, then every further six, and no count
+// ends it. One clock a talk and one asking a wake; times missed are not
+// made up. A wake is a note, not a try a person asked for. A hold for a
+// no is never woken.
 import {
   marketingSeatsAbove, type MarketingTalkTurn,
 } from "@payroll/contract";
 import {
+  marketingTalkAfterWord,
   marketingTalkDue,
   marketingTalkHeldSince,
   marketingTalkNoDue,
   marketingTalkRuled,
   marketingTalkSilent,
   marketingTalkUnclear,
-  marketingTalkUnheardAt,
   marketingTalkWaits,
   type MarketingTalk,
 } from "./talks";
@@ -21,8 +21,8 @@ import { marketingTalkSince, marketingTalkStuck } from "./talk-asked";
 
 type Agent = MarketingTalk["asker"];
 
-const FIRST_WAITS = [10, 60];
-const LATER = 360;
+const FIRST_SLOTS = [10, 60];
+const EVERY = 360;
 /** Wakes a manager may sleep through before the one above is asked. */
 const MANAGER_WAKES = 3;
 
@@ -47,29 +47,29 @@ function wakes(t: MarketingTalk, who: string): MarketingTalkTurn[] {
     .filter((x) => x.by === who && x.reasked);
 }
 
-const later = (from: string, minutes: number) =>
-  new Date(Date.parse(from) + minutes * 60_000).toISOString();
+const minute = (iso: string) => Date.parse(iso) / 60_000;
 
-/** The first wait counts from the hold; each after from the last asking
- * that brought nothing. */
-function dueAt(t: MarketingTalk, who: string,
-  held: string): string {
-  const n = wakes(t, who).length;
-  const from = n === 0 ? held : marketingTalkUnheardAt(t, who) ?? held;
-  return later(from, FIRST_WAITS[n] ?? LATER);
+/** The first of 10, 60, 360, 720, ... minutes after the hold that is
+ * later than the last wake. */
+function slot(held: string, woke: string | undefined): string {
+  const past = woke === undefined ? 0 : minute(woke) - minute(held);
+  const after = FIRST_SLOTS.find((m) => m > past)
+    ?? (Math.floor(past / EVERY) + 1) * EVERY;
+  return new Date(Date.parse(held) + after * 60_000).toISOString();
 }
 
-/** Each silent seat with its due time, the next one first; seats due at
- * one time keep the order they are waited for in. */
-const due = (t: MarketingTalk) => silent(t).flatMap((who) => {
-  const held = marketingTalkHeldSince(t, who);
-  return held === undefined ? []
-    : [{ who, at: dueAt(t, who, held) }];
-}).sort((a, b) => a.at.localeCompare(b.at));
-
 /** When the talk is next due; undefined while silence holds nobody. */
-export const marketingTalkWakeAt = (t: MarketingTalk): string | undefined =>
-  due(t)[0]?.at;
+export function marketingTalkWakeAt(t: MarketingTalk): string | undefined {
+  const held = marketingTalkHeldSince(t);
+  if (held === undefined || silent(t).length === 0) return undefined;
+  return slot(held, marketingTalkAfterWord(t)
+    .filter((x) => x.reasked).at(-1)?.at);
+}
+
+/** The silent seat woken least, else the first waited for. */
+const next = (t: MarketingTalk): Agent | undefined =>
+  marketingTalkWakeAt(t) === undefined ? undefined
+    : silent(t).sort((a, b) => wakes(t, a).length - wakes(t, b).length)[0];
 
 /** Who is woken for `who`: the manager above a ruler that slept through
  * its wakes; at the top there is none, and the same one is asked. */
@@ -80,15 +80,15 @@ function woken(t: MarketingTalk, who: Agent): Agent {
   return marketingSeatsAbove(who)[0] as Agent | undefined ?? who;
 }
 
-/** `t` with the one seat next due to be asked once more, and who that
- * is: the caller asks that seat and no other. */
+/** `t` with one silent seat to be asked once more, and who that is: the
+ * caller asks that seat and no other. */
 export function marketingTalkWake(t: MarketingTalk,
   at: string): { talk: MarketingTalk; who: Agent | undefined } {
-  const next = due(t)[0];
-  if (!next) return { talk: t, who: undefined };
-  const by = woken(t, next.who);
+  const due = next(t);
+  if (!due) return { talk: t, who: undefined };
+  const by = woken(t, due);
   return { who: by, talk: { ...t,
-    ...(by === next.who ? {} : { ruler: by }),
+    ...(by === due ? {} : { ruler: by }),
     turns: [...t.turns, { by, kind: "event", text: `${by} is asked again`,
       at, reasked: true }] } };
 }
