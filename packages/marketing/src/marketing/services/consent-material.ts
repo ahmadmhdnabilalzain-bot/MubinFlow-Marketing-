@@ -63,7 +63,7 @@ export async function marketingUsableMaterial(store: MarketingStore,
 /** Of files the client handed over, those nothing refuses: no no and
  * no taking back of theirs, and no look that found a person in it. */
 export async function marketingUploadsNotRefused<
-  U extends { ref: string; at: string;
+  U extends { ref: string; at: string; name?: string;
     look?: MarketingUploadLook | undefined }>(
   p: { store: MarketingStore; files: MarketingPorts["files"] },
   client: string, uploads: readonly U[]): Promise<U[]> {
@@ -75,7 +75,7 @@ export async function marketingUploadsNotRefused<
   const out: U[] = [];
   for (const u of uploads) {
     const file = await p.files.read(client, u.ref);
-    if (!file.ok) throw new Error(`upload ${u.ref}: ${file.message}`);
+    if (!file.ok) throw new Error(`${u.name ?? u.ref}: ${file.message}`);
     const print = marketingPrint(file.bytes);
     const look = await p.store.get(client, "picture-look", print);
     // never looked at, or a look that cannot say: it goes to no road

@@ -58,9 +58,12 @@ export const MarketingConsentSaid = z.strictObject({
 export type MarketingConsentSaid = z.infer<typeof MarketingConsentSaid>;
 
 /** The field an answering agent adds beside its reply. */
+// bound: url: the longest address; guard: one entry for each picture
 export const MarketingDeclared = z.array(z.strictObject({
   picture: z.string().min(1).max(MARKETING_URL_CHARS),
-  says: z.enum(["yes", "no", "unclear", "not_mentioned"]) })).max(400);
+  says: z.enum(["yes", "no", "unclear", "not_mentioned"]) }))
+  // bound: guard: one entry for each picture on record
+  .max(400);
 export type MarketingDeclared = z.infer<typeof MarketingDeclared>;
 
 /** An answer of the second seat, kept by the print of what it was asked:
@@ -69,6 +72,7 @@ export const MarketingConsentAnswerKept = z.strictObject({
   client: MarketingClientId,
   id: boundedData(120, "id"),
   pictures: z.array(z.strictObject({
+    // bound: url: the longest address the tools open
     picture: z.string().max(MARKETING_URL_CHARS),
     says: z.enum(["yes", "no", "unclear", "not_mentioned"]),
     condition: z.boolean() })),
@@ -93,6 +97,8 @@ export const MarketingConsentRead = z.strictObject({
   tries: z.number().int().min(0).optional(),
   due: Timestamp.optional(),
   words: marketingData(4000).optional(),
+  /** The print of the words a finished reading was of. */
+  of: boundedData(120, "id").optional(),
   question: marketingData(4000).optional(),
   first: MarketingDeclared.optional(),
   /** Said before any picture was there: asked when the first comes. */
@@ -110,7 +116,9 @@ export const MarketingPictureMarks = z.strictObject({
   uploads: z.array(z.strictObject({ name: marketingData(120),
     ref: boundedData(200, "id"), at: Timestamp,
     /** The page it was captured from, when it was. */
+    // bound: url: the longest address the tools open
     page: z.string().max(MARKETING_URL_CHARS).optional(),
+    // bound: id: a sha-256 in hex
     allowed: z.boolean(), print: z.string().max(64),
     was: z.boolean().optional() })),
 });

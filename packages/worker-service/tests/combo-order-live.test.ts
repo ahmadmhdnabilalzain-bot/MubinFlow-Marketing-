@@ -5,8 +5,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { marketingIntakeChat, marketingMemoryStore }
-  from "../../marketing/src/marketing";
+import { holding }
+  from "../../marketing/tests/marketing/services/intake-chat-kit";
+import {
+  marketingIntakeChat, marketingMemoryStore, MARKETING_NO_LIST_SHOWN,
+} from "../../marketing/src/marketing";
 import {
   DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
@@ -82,14 +85,17 @@ async function logoForm(w: World, client: string, order: string) {
     directionPick: "refined-wordmark", needs: NEEDS, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => turns[Math.min(n++, turns.length - 1)] as never,
+    // the form's consent lines stand as ones the client agreed earlier
+    agent: holding(async () =>
+      turns[Math.min(n++, turns.length - 1)] as never),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const ref = `${client}/logo-identity`;
   await chat.start({ client, order, service: "logo-identity" });
   for (const x of ["We bake custom cakes.", "Warm, friendly, playful.",
     "Shop sign, boxes and Instagram.",
     [NAME, ...Object.values(ARABIC)].join("\n")]) await chat.reply(ref, x);
-  await chat.confirm(ref, "Confirmed");
+  // no page here: the test declares that it shows no list
+  await chat.confirm(ref, "Confirmed", false, MARKETING_NO_LIST_SHOWN);
   const hand = await chat.handOver(ref);
   if (!hand.ok) throw new Error(JSON.stringify(hand));
 }

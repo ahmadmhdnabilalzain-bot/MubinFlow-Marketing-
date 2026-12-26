@@ -60,5 +60,5 @@ export async function marketingAskClosed(store: MarketingStore,
   await marketingSaidFiled(store, m, "read", "read");
   await marketingReadFiled(store, { client: m.client, id: key,
     chat: m.chat, at: m.at, done: true,
-    ...(m.words ? { words: m.words.slice(0, 4000) } : {}) });
+    ...(m.words ? { of: marketingConsentKey(m.words) } : {}) });
 }

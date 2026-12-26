@@ -8,7 +8,8 @@ import {
 } from "./consent-chats";
 import { marketingConsentSettle } from "./consent-record";
 import {
-  marketingAgainst, MARKETING_ASKING, MARKETING_STANDING,
+  marketingAgainst, marketingAnswerPending, MARKETING_ASKING,
+  MARKETING_STANDING,
   type MarketingSaidSoFar,
 } from "./consent-state";
 import { marketingUnreadLines } from "./consent-unread";
@@ -55,8 +56,9 @@ function verdict(all: readonly MarketingConsent[],
   const latest = all.filter(same).at(-1);
   if (latest) {
     if (latest.answer !== "yes") {
-      return no(`the client's answer is ${latest.answer}`,
-        latest.answer === "no");
+      const is = marketingAnswerPending(latest, chats, said)
+        ? "unclear, still being read" : latest.answer;
+      return no(`the client's answer is ${is}`, latest.answer === "no");
     }
     const words = latest.reply ?? "";
     return { ok: true, line: `client: ${words}`, yes: true,

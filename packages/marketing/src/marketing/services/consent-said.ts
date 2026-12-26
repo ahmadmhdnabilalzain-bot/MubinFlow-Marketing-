@@ -25,8 +25,9 @@ import {
 import {
   marketingAskedSentences, marketingSentencesHeld,
 } from "./consent-sentences";
-import { marketingMessageKey, MARKETING_STANDING }
-  from "./consent-state";
+import {
+  marketingConsentKey, marketingMessageKey, MARKETING_STANDING,
+} from "./consent-state";
 import { marketingRefusalWord } from "./consent-words";
 import type { MarketingPorts, MarketingStore } from "../ports";
 
@@ -148,7 +149,7 @@ async function one(p: MarketingSaidPorts, m: MarketingMessage,
   const had = await p.store.get(m.client, "consent-read", key);
   // two messages of one instant are told apart by their words
   if (had.ok && (had.record.kept || had.record.done
-    && had.record.words === m.words.slice(0, 4000))) return;
+    && had.record.of === marketingConsentKey(m.words))) return;
   const pictures = await marketingPicturesOf(p, m.client);
   if (!await marketingPicturePresent(p.store, m.client, pictures.length)) {
     if (!had.ok) await keep(p, m, key);
@@ -177,6 +178,8 @@ export async function marketingReadSaid(p: MarketingSaidPorts,
 export async function marketingHeardWords(p: MarketingSaidPorts,
   client: string, chat: string, at: string, words: string,
   declared?: MarketingDeclared): Promise<void> {
-  await marketingReadSaid(p, { client, chat, at, words,
+  // pasted tabs and returns: a space and a line break, else as typed
+  const typed = words.replace(/\r\n?/g, "\n").replace(/\t/g, " ");
+  await marketingReadSaid(p, { client, chat, at, words: typed,
     first: declared });
 }

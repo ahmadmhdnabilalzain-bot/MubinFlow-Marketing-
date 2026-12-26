@@ -104,6 +104,7 @@ export const MarketingIntakeUpload = z.strictObject({
    * filed. The order's tools read this and nothing else of it; absent,
    * the picture is held. */
   use: z.strictObject({ allowed: z.boolean(),
+    // bound: id: a sha-256 in hex, and a question's record id
     print: z.string().max(64), consent: z.string().max(60).optional(),
     why: marketingData(300).optional(),
     /** Held now, and usable or unmarked before: made work may hold it. */

@@ -11,7 +11,8 @@ import {
 } from "./consent-asks";
 import { marketingPlain } from "./consent-words";
 import { marketingClientChats } from "./consent-chats";
-import { marketingConsentNow } from "./consent-state";
+import { marketingAnswerPending, marketingConsentNow }
+  from "./consent-state";
 import { marketingWithdrawn } from "./consent-withdraw";
 import type { MarketingStore } from "../ports";
 
@@ -31,6 +32,9 @@ export async function marketingConsentAsk(store: MarketingStore,
   if (!had.ok) return null;
   const same = marketingAsksOf(had.records.map((r) => r.record), q.kind,
     q.subject);
+  // their answer to the last one is still being read: not asked again
+  const last = same.at(-1);
+  if (last && await marketingBeingRead(store, last)) return last.id;
   // asked twice already: the account manager asks by phone
   if (marketingAsksSpent(same)) {
     await marketingAskRow(store, q.client, same, q.at);
@@ -49,6 +53,16 @@ export async function marketingConsentAsk(store: MarketingStore,
   if (!record.success) return null;
   const w = await store.create(q.client, "client-consent", record.data);
   return w.ok || w.code === "exists" ? id : null;
+}
+
+/** Whether the client's answer to `q` is still waiting to be read. */
+export async function marketingBeingRead(store: MarketingStore,
+  q: MarketingConsent): Promise<boolean> {
+  const said = await store.list(q.client, "consent-said");
+  if (!said.ok) return false;
+  return marketingAnswerPending(q,
+    await marketingClientChats(store, q.client),
+    said.records.map((r) => r.record));
 }
 
 /** Every record of the client, settled and kept; newest last. Null when

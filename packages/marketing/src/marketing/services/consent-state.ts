@@ -41,6 +41,19 @@ export function marketingAgainst(said: MarketingSaidSoFar,
   return mine.some((s) => s.says === "unclear") ? "unclear" : null;
 }
 
+/** Whether what they answered is still waiting for our reading: a
+ * message being read, or one nothing has read yet. That is our silence,
+ * not their answer. */
+export function marketingAnswerPending(q: Pick<MarketingConsent,
+  "chat" | "after" | "kind">, chats: MarketingChats,
+  said: MarketingSaidSoFar): boolean {
+  return marketingAnswerOf(q, chats).answer.some((l) => {
+    const mine = said.filter((s) => s.chat === q.chat && s.at === l.at);
+    return mine.some((s) => s.subject === MARKETING_ASKING)
+      || (!mine.length && q.kind !== "list");
+  });
+}
+
 /** The answer on a question of ours as it now stands. A no is kept. */
 export function marketingConsentNow(q: MarketingConsent,
   chats: MarketingChats, said: MarketingSaidSoFar):
@@ -54,6 +67,9 @@ export function marketingConsentNow(q: MarketingConsent,
     q.phone?.at ?? q.askedAt);
   if (against) return { answer: against, reply };
   if (q.phone) return { answer: "yes", reply: "said by phone" };
+  if (marketingAnswerPending(q, chats, said)) {
+    return { answer: "open", reply };
+  }
   if (!a.answer.length) {
     return { answer: a.closed ? "closed" : "open", reply };
   }

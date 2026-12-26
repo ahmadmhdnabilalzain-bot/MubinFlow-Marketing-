@@ -5,7 +5,9 @@ import type { MarketingIntakeChatState } from "@payroll/contract";
 import {
   marketingAskRow, marketingAsksOf, marketingAsksSpent,
 } from "./consent-asks";
-import { marketingConsentAsk, marketingPrint } from "./consent-record";
+import {
+  marketingBeingRead, marketingConsentAsk, marketingPrint,
+} from "./consent-record";
 import { marketingChatAddress } from "./intake-chat-fields";
 import type { MarketingIntakeAgentTurn } from "./intake-chat-apply";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
@@ -43,6 +45,11 @@ export async function marketingAskRefusal(d: MarketingIntakeChatDeps,
   if (subject === undefined || !all.ok) return undefined;
   const same = marketingAsksOf(all.records.map((r) => r.record), asks.kind,
     subject);
+  const last = same.at(-1);
+  if (last && await marketingBeingRead(d.ports.store, last)) {
+    return "what they answered to that is still being read: do not ask "
+      + "about it again. Answer without that question.";
+  }
   if (!marketingAsksSpent(same)) return undefined;
   await marketingAskRow(d.ports.store, st.client, same, at);
   return "that was asked twice already: do not ask about it again. Our "
