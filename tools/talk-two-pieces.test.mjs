@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { withActions } from './lib/actions.mjs';
 import { had } from './lib/had-testkit.mjs';
 import { mediaTalk, returnedBy } from './lib/media-talk.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
@@ -30,11 +31,12 @@ test('open-talk: piece B does not take up piece A\'s talk', async () => {
     return c.task.includes('has answered') ? 'SETTLED: done.\nwork' : 'work';
   };
   const w = openTalkWorld();
-  await assert.rejects(w.run(seats, 'web-copy', 'PIECE-A: write it.'),
-    /dies/);
+  const piece = (id) => withActions({ pieceId: id },
+    () => w.run(seats, 'web-copy', `PIECE-${id}: write it.`));
+  await assert.rejects(piece('A'), /dies/);
   dies = false;
   const before = w.seen.length;
-  await w.run(seats, 'web-copy', 'PIECE-B: write it.');
+  await piece('B');
   assert.ok(!w.seen.slice(before).some((c) => c.task.includes('for A?')),
     'piece B was given piece A\'s talk');
 });

@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
+import { fileHeldIn } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, whole }
@@ -194,27 +196,32 @@ async function run(t, talk) {
 const printOf = (v) => crypto.createHash('sha256').update(String(v))
   .digest('hex').slice(0, 12);
 
-/** The piece a talk is on: the caller's piece id, where it names one,
- * else the task it was opened under. */
-const pieceOf = (t) => printOf(actionContext().pieceId ?? t.o.task);
+/** A talk's piece is named from what every call carries: job, step and
+ * channel; a caller with more than one piece under them adds its
+ * pieceId. Never from the task's words. */
+const nameOf = (t) => printOf([t.seat.job, t.seat.step, t.o.channel,
+  actionContext().pieceId ?? ''].join('/'));
 
-/** True where `talk` is on this call's piece. With no piece id, a task
- * that only grew on the old one is the same piece. */
-function onPiece(t, talk) {
-  if (talk.id.includes(`#${pieceOf(t)}-`)) return true;
-  if (actionContext().pieceId || !talk.task) return false;
-  const [now, was] = [String(t.o.task), talk.task];
-  return now.startsWith(was) || was.startsWith(now);
+/** Other work under one name, with no pieceId to tell them apart: nothing
+ * is guessed, it is held with its row. */
+function whichPiece(t, talk) {
+  const why = `which piece is this? ${t.seat.step} on ${t.o.channel} came `
+    + `with other work while talk ${talk.id} is open: its caller names no `
+    + 'pieceId';
+  fileHeldIn(path.dirname(path.dirname(t.seat.file)), heldRow({
+    order: t.seat.job, matter: talk.id, seat: 'operations-manager', why,
+    at: new Date().toISOString() }));
+  throw new Error(`open talk: ${why}`);
 }
 
 async function talkWith(t, ask) {
   const { marketingTalkOpen } = await talkRules();
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
-    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${pieceOf(t)
+    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${nameOf(t)
     }-${crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
     to: ask.to, question: whole(ask.question.trim(), t.seat.id),
     jobNumber: t.seat.job }, new Date().toISOString());
-  const named = { ...talk, task: String(t.o.task) };
+  const named = { ...talk, content: printOf(t.o.task) };
   keep(t, named);
   if ((t.talks.size + 1) % MANY_TALKS === 0) {
     console.warn(`MANY TALKS ${talk.id}: talk ${t.talks.size + 1} of this `
@@ -241,8 +248,11 @@ function refusal(t, ask) {
 async function takeUp(t) {
   let r = null;
   for (const x of load(t.seat.file)) {
-    if (x.state !== 'confirmed' && onPiece(t, x)
+    if (x.state !== 'confirmed' && x.id.includes(`#${nameOf(t)}-`)
       && !running.has(`${t.seat.file}#${x.id}`)) {
+      if (!actionContext().pieceId && x.content !== printOf(t.o.task)) {
+        whichPiece(t, x);
+      }
       r = await run(t, x);
     }
   }

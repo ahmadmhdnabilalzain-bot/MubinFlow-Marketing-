@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { withActions } from './lib/actions.mjs';
 import { had } from './lib/had-testkit.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { mediaTalk, returnedBy } from './lib/media-talk.mjs';
@@ -49,8 +50,29 @@ test('open-talk: a re-run with a longer task keeps its talk', async () => {
     return 'SETTLED: done.\nwork';
   };
   const w = openTalkWorld();
-  await assert.rejects(w.run(seats, 'web-copy', 'PIECE-A: write it.'));
+  const run = (task) => withActions({ pieceId: 'A' },
+    () => w.run(seats, 'web-copy', task));
+  await assert.rejects(run('PIECE-A: write it.'));
   dies = false;
-  await w.run(seats, 'web-copy', 'PIECE-A: write it. Mend line 2.');
+  await run('PIECE-A: write it. Mend line 2.');
   assert.deepEqual(w.talks().filter((t) => t.state !== 'confirmed'), []);
 });
+
+test('open-talk: other work under one name with no piece id is held',
+  async () => {
+    const seats = (c) => {
+      if (c.agent === 'web-developer') return 'ANSWER';
+      if (!c.task.includes('## Your talks')) {
+        return JSON.stringify({ ask: { to: 'web-developer', question: 'A?' } });
+      }
+      throw new Error('the run dies here');
+    };
+    const w = openTalkWorld();
+    await assert.rejects(w.run(seats, 'web-copy', 'PIECE-A'), /dies/);
+    await assert.rejects(w.run(seats, 'web-copy', 'PIECE-B'),
+      /which piece is this/);
+    const rows = JSON.parse(fs.readFileSync(path.join(w.dir, 'held.json'),
+      'utf8'));
+    assert.equal(rows.length, 1);
+    assert.match(rows[0].why, /which piece is this/i);
+  });
