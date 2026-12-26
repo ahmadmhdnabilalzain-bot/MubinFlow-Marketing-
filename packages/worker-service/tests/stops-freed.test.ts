@@ -25,7 +25,8 @@ function rig() {
     maySpend: async () => ({ ok: true }), run };
   const records = memoryRecords();
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
-    ports: { websiteOrders, tellOperations: async () => {} } as JobPorts,
+    ports: { websiteOrders, tellOperations: async () => {} } as unknown
+      as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }),
         list: async () => ({ ok: true, records: [] }),
