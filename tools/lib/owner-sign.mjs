@@ -129,14 +129,16 @@ export function viaFlow(args) {
 /** A client's act is signed by that client's own seat, known by its
  * client id and never by a name. A seat with no client is the owner's
  * signing page, which signs only an order whose client is ourselves. */
+export const NOT_YOURS = 'sign-not-your-order: only the order\'s own '
+  + 'client signs for it';
+
 export const maySign = (order, client) => client
   ? client === order.client : order.ownSite === true;
 
 /** The owner's typed word on `step` ('brief' or 'readback'). */
 export function ownerSign(file, step, { typed, by, client }) {
   if (!maySign(read(file), client)) {
-    return Promise.resolve({ ok: false, lines: ['REFUSED '
-      + 'sign-not-your-order: only the order\'s own client signs for it'] });
+    return Promise.resolve({ ok: false, lines: [`REFUSED ${NOT_YOURS}`] });
   }
   if (step === 'readback' && ownerView(file).next !== 'confirm-readback') {
     return Promise.resolve({ ok: false, lines: ['REFUSED the read-back '
@@ -144,8 +146,9 @@ export function ownerSign(file, step, { typed, by, client }) {
       + 'brief is signed)'] });
   }
   const who = ['--typed', String(typed), '--by', String(by)];
+  const seat = client ? ['--client', client] : [];
   const args = step === 'brief'
-    ? ['signoff', file, 'client-brief', ...who]
+    ? ['signoff', file, 'client-brief', ...who, ...seat]
     : ['readback-confirm', file, ...who];
   return serial(() => viaFlow(args));
 }

@@ -73,3 +73,12 @@ describe("a document file that cannot be read", () => {
     log.mockRestore();
   });
 });
+
+describe("the account owner", () => {
+  it("approves, signed under their seat's own client id", async () => {
+    expect(await docs.approveDocs(owner, C, WORD, shown))
+      .toEqual({ ok: true });
+    expect((orderOf(file) as { signed: string[] }).signed)
+      .toContain("website-copy");
+  }, 120_000);
+});

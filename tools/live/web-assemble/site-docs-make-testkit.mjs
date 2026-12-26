@@ -51,7 +51,7 @@ async function makeBriefs(flow, make, file, order) {
     await make('client-brief', scripted(unsaid(kit.briefInput),
       'client-brief'));
     await flow.main(['signoff', file, 'client-brief', '--typed',
-      'Confirmed']);
+      'Confirmed', '--client', order.client]);
   }
   if (!signedOn(file).includes('assessment-website')) {
     await make('assessment-website',
@@ -87,7 +87,8 @@ async function makeSiteDocs(file, jobsRoot, jobNumber, wanted) {
   const alone = asked.length < DOCS.length;
   for (const a of alone ? asked : ['website-documents']) {
     if (signedOn(file).includes(a)) continue;
-    await flow.main(['signoff', file, a, '--typed', 'yes']);
+    await flow.main(['signoff', file, a, '--typed', 'yes',
+      '--client', order.client]);
   }
   const missed = asked.filter((a) => !signedOn(file).includes(a));
   if (missed.length > 0) throw new Error(`not signed: ${missed.join()}`);

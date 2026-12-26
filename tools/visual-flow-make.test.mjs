@@ -21,6 +21,7 @@ import {
   assessInput, briefInput, inOrder, openOrder, read, readText, says,
   signs, submits, workdir, write, writesRead,
 } from './lib/make-testkit.mjs';
+import { ownSeat } from './lib/own-seat-testkit.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..');
@@ -203,17 +204,20 @@ test('the brief waits for the client: the typed word signs, nothing '
   assert.deepEqual(order.records.filter((r) => r.artifact === 'client-brief')
     .map((r) => `${r.kind}:${r.role}`),
   ['make:client-onboarding', 'sign-off:account-manager']);
-  const none = await run('signoff', w.file, 'client-brief', {});
+  const none = await run('signoff', w.file, 'client-brief', {
+    ...ownSeat(w.file) });
   assert.match(none.out, /REFUSED signoff-no-word: /);
   const wrong = await run('signoff', w.file, 'client-brief',
-    { typed: 'Looks fine' });
+    { ...ownSeat(w.file), typed: 'Looks fine' });
   assert.match(wrong.out, /REFUSED signoff-wrong-word: /);
   const by = await run('signoff', w.file, 'client-brief',
-    { typed: 'Confirmed', by: 'account-manager' });
+    { ...ownSeat(w.file), typed: 'Confirmed', by: 'account-manager' });
   assert.match(by.out, /REFUSED signoff-self-signed: /);
   assert.ok(!read(w.file).signed.includes('client-brief'));
   const ok = await run('signoff', w.file, 'client-brief',
-    { typed: 'Confirmed', said: 'Asked "Sign?": "brief confirmed"' });
+    {
+      ...ownSeat(w.file), typed: 'Confirmed',
+      said: 'Asked "Sign?": "brief confirmed"' });
   assert.equal(ok.code, 0, ok.out);
   order = read(w.file);
   assert.match(order.records.findLast((r) => r.artifact === 'client-brief')
@@ -224,7 +228,7 @@ test('the brief waits for the client: the typed word signs, nothing '
   assert.equal(doc.envelope.clientApproval.role, 'client');
   assert.match(doc.envelope.clientApproval.proof, /Confirmed/);
   const again = await run('signoff', w.file, 'client-brief',
-    { typed: 'Confirmed' });
+    { ...ownSeat(w.file), typed: 'Confirmed' });
   assert.match(again.out, /signoff-signed: /);
   const a = await run('make', w.file, 'assessment-website', w.o, inOrder(
     submits(assessInput(read(w.file))),
@@ -245,7 +249,7 @@ test('the Arabic confirming word signs, as the intake\'s own confirm '
     signs('demo-bakery', 'client-brief')));
   assert.equal(b.code, 0, b.out);
   const ok = await run('signoff', w.file, 'client-brief',
-    { typed: 'تم التأكيد' });
+    { ...ownSeat(w.file), typed: 'تم التأكيد' });
   assert.equal(ok.code, 0, ok.out);
 });
 
@@ -274,7 +278,8 @@ test('council --preflight passes once the three are made and signed, '
     signs('demo-bakery', 'client-brief')));
   const waiting = await pre();
   assert.match(waiting, /client-brief is not signed off/);
-  await run('signoff', w.file, 'client-brief', { typed: 'Confirmed' });
+  await run('signoff', w.file, 'client-brief', {
+    ...ownSeat(w.file), typed: 'Confirmed' });
   await run('make', w.file, 'assessment-website', w.o, inOrder(
     submits(assessInput(read(w.file))),
     signs('demo-bakery', 'assessment-website')));
