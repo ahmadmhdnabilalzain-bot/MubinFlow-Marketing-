@@ -4,7 +4,7 @@ export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
-export { keptAnswer } from "./kept-answer";
+export { askedOnce, keptAnswer } from "./kept-answer";
 export {
   doorSession, knowledgeSystem, knowledgeMessage, outsiderSession,
   type DoorSessionSpec,

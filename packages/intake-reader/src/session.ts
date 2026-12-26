@@ -92,6 +92,7 @@ function settle(r: SeeReply, ask: Ask, out: Seen): Field[] {
     out.notes.push("the answer was not the asked shape");
     return [];
   }
+  r.confirm?.();
   for (const p of a.pages) {
     out.seen.set(p.page,
       p.lines.map((l) => l.trim()).filter((l) => l !== ""));

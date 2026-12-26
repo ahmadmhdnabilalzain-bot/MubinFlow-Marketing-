@@ -39,6 +39,9 @@ export type SeeRequest = {
 /** What the seam answers: the model's text, who answered, the cost. */
 export type SeeReply = {
   text: string; model: string; costMicros: number;
+  /** Told once the reader could read the answer: a store of answers
+   * files it only then. */
+  confirm?: () => void;
 };
 
 /** The model that sees. The real one is the signed-in headless client;
