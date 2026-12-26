@@ -11,7 +11,7 @@ Also read: [agency economics](../frameworks/agency-economics.md) (the caps
 and the concentration test) and [sector choice](
 ../frameworks/sector-choice-and-advice.md).
 
-Inputs: `agency-scorecard`, per-client margin and hours, `account-plan`,
+Inputs: monthly figures, per-client margin and hours, account record,
 contract end dates, pipeline.
 
 ## Steps
@@ -24,7 +24,7 @@ contract end dates, pipeline.
    any breach has a written reduction plan.
 3. **Plan key accounts.** For each key account: a named senior sponsor,
    a quarterly business review, a growth idea, and a second client
-   contact. Done when the `account-plan` (signed by you) shows them.
+   contact. Done when the account record (signed by you) shows them.
 4. **Fix the watch list.** For a watch account, choose one:
    re-scope (a new sheet, priced by the owner), move to a lower tier, or exit.
    Done when the choice has a date and a message.
@@ -88,7 +88,7 @@ watch list has decisions; concentration is under the cap or has a plan.
 
 ## Output
 
-Updated tiers, signed `account-plan` entries and a short note in the
+Updated tiers, signed account record entries and a short note in the
 scorecard.
 
 ## Failure modes

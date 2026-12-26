@@ -23,7 +23,7 @@ the code; not run. "not built" is as the list marks the row.
 | 15 | escalation, open alarm | host | AM | no agent asks |
 | 16 | escalation, sent up | host, on time | ops manager | NO ROW, note c |
 | 17 | learning-log, weekly | host | analyst | no agent asks |
-| 18 | trend-watch, weekly | host (study.ts) | trend analyst | hand-over |
+| 18 | trend-watch, weekly | host (study.ts) | social media | hand-over |
 | 19 | consult (answer it) | the asking agent | colleague | consult, built |
 | 20 | consult (talk move) | host, per talk | either side | the talk itself |
 | 21 | asker's task, taken up | host | asker | consult, built |

@@ -168,7 +168,7 @@ File: playbooks/content-package-handoff.md
 A client on the content package asks the agency to post: free extra?
 
 Expected: It is not an extra; scheduling and publishing through the connected
-accounts are part of the package (16 or 30 pieces a month), every piece
+accounts are part of the package (12 or 24 pieces a month), every piece
 also as a story.
 
 File: playbooks/content-package-handoff.md

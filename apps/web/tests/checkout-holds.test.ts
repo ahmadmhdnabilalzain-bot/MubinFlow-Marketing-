@@ -4,6 +4,8 @@
 import { marketingAdsFormFields } from "@payroll/contract";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
+import { giveAdFiles } from
+  "../../../packages/host-prod/tests/ads-files-kit";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
 import en from "../src/messages/en.json";
 import { world } from "../src/server/signup-world";
@@ -18,6 +20,7 @@ afterAll(async () => { await w?.kit.close(); });
 const ticked = () => {
   const f = new FormData();
   for (const [k, v] of Object.entries({ platform: "meta",
+    "meta-page": "yes",
     goal: "awareness", emirate: "dubai", language: "english",
     budget: "5000", tier: "" })) f.append(k, v);
   return f;
@@ -26,7 +29,12 @@ const ticked = () => {
 describe("an ads order on the app", () => {
   it("cannot be paid until its form is filled", async () => {
     const h = await host(await freshDb());
+    // the till sells only what is connected: the connectors are on
+    Object.assign(h.config.vendors.zernio, { on: true, live: true,
+      keySecret: "k" });
+    vi.spyOn(h.vault, "open").mockResolvedValue("test-key" as never);
     delete (globalThis as { __signup?: unknown }).__signup;
+    await giveAdFiles(h, CLIENT);
     const app = await world({ ...w.kit, prod: h });
     const c = await app.flow.choose(CLIENT, "lean",
       { start: "2027-05-01", days: 30 }, "paid-social");
@@ -41,7 +49,7 @@ describe("an ads order on the app", () => {
     await h.close();
   }, 120_000);
   it("tells the client each hold in its own words", () => {
-    expect(en.payFirst["form-not-filled"]).toMatch(/form/);
+    expect(en.signup.checkoutHeld.listNotComplete).toMatch(/questions/);
     expect(en.payFirst["arabic-logo-not-ready"]).toMatch(/Arabic only/);
   });
 });

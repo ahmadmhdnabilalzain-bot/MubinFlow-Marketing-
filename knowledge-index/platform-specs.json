@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"970890bb1d",
+   "hash":"h33d974f026",
    "tags":[
-   "read","organic","limits","building","file","posts","page","video"
+   "read","organic","limits","file","page","posts","meta","placement"
   ],"sections":[
    [14,1,"Platform specs"],
    [21,2,"How to use this pack"],
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "api-limits.md",
-   "hash":"feae3a1600",
+   "hash":"hfeae3a1600",
    "tags":[
    "posts","limits","page","hours","account","read","access","publish"
   ],"sections":[
@@ -35,7 +35,7 @@
   ]},
   {"file":
    "delivery-ceilings.md",
-   "hash":"43dbbab68a",
+   "hash":"h43dbbab68a",
    "tags":[
    "master","files","ceilings","size","instagram","destination",
    "judgment","linkedin"
@@ -57,28 +57,8 @@
    [160,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "email.md",
-   "hash":"e62dc7e2da",
-   "tags":[
-   "gmail","html","clipping","light","sender","test","blocks","dark"
-  ],"sections":[
-   [1,1,"Email: widths, weights, client quirks, dark mode"],
-   [7,2,"Re-read 2026-12-14 [S14485]"],
-   [16,2,"Size and clipping"],
-   [34,2,"Sender threshold that changes format duties"],
-   [42,2,"Gmail CSS rules [S48]"],
-   [55,2,"Outlook desktop"],
-   [65,2,"Dark mode"],
-   [78,2,"Width and images [judgment]"],
-   [89,2,"Deliverability limits that shape format"],
-   [93,2,"Advanced methods"],
-   [104,2,"Choosing"],
-   [113,2,"Traps"],
-   [119,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
    "encoding-settings.md",
-   "hash":"237702a066",
+   "hash":"h237702a066",
    "tags":[
    "rate","frame","file","youtube","reels","judgment","linkedin","mbps"
   ],"sections":[
@@ -96,7 +76,7 @@
   ]},
   {"file":
    "quick-reference.md",
-   "hash":"0f1142afb8",
+   "hash":"h097b96f3c1",
    "tags":[
    "video","files","page","headline","first","image","instagram",
    "judgment"
@@ -108,48 +88,32 @@
    [33,2,"Safe margins on 9:16"],
    [40,2,"Copy that must not be cut"],
    [54,2,"Weights and lengths"],
-   [69,2,"Display banners that cover most buys"],
-   [72,2,"Decision rules"],
-   [76,2,"Traps"],
-   [82,2,"Read log 2026-12-14"]
+   [67,2,"Display banners that cover most buys"],
+   [70,2,"Decision rules"],
+   [74,2,"Traps"],
+   [80,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "refresh-procedure.md",
-   "hash":"efe065b4a7",
+   "hash":"h6aa773841a",
    "tags":[
-   "pages","file","readings","figure","specs","every","help","organic"
+   "pages","file","readings","figure","specs","every","organic","careem"
   ],"sections":[
    [1,1,"Refresh procedure"],
    [8,2,"Intervals [judgment]"],
    [17,2,"Run of 2026-12-14"],
    [25,2,"Procedure per file"],
    [35,2,"Pages by file"],
-   [69,2,"Signs a figure is stale"],
-   [75,2,"Next refreshes due"],
-   [84,2,"Log"],
-   [92,2,"Choosing"],
-   [99,2,"Traps"],
-   [103,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "sms-segments.md",
-   "hash":"e3ba9fde83",
-   "tags":[
-   "characters","message","part","arabic","counts","ucs2","s825","text"
-  ],"sections":[
-   [1,1,"SMS: characters per message, joined messages, Arabic"],
-   [12,2,"Which standard says what"],
-   [27,2,"The numbers"],
-   [39,2,"Which alphabet a message uses"],
-   [53,2,"Choosing"],
-   [61,2,"Counting rules to apply"],
-   [74,2,"Worked case (fictional)"],
-   [82,2,"Traps"],
-   [88,2,"Read log 2026-12-14"]
+   [68,2,"Signs a figure is stale"],
+   [74,2,"Next refreshes due"],
+   [83,2,"Log"],
+   [91,2,"Choosing"],
+   [98,2,"Traps"],
+   [102,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "sources.md",
-   "hash":"d9463a51a0",
+   "hash":"h8afad16de8",
    "tags":[
    "support","title","published","help","https","publisher","tier",
    "retrieved"
@@ -202,346 +166,257 @@
    [399,2,"S46"],
    [408,2,"S47"],
    [417,2,"S48"],
-   [426,2,"S49"],
-   [435,2,"S50"],
-   [444,2,"S51"],
-   [453,2,"S52"],
-   [462,2,"S53"],
-   [471,2,"S54"],
-   [480,2,"S55"],
-   [489,2,"S56"],
-   [498,2,"S57"],
-   [507,2,"S58"],
-   [516,2,"S59"],
-   [525,2,"S60"],
-   [534,2,"S61"],
-   [543,2,"S62"],
-   [552,2,"S63"],
-   [561,2,"S64"],
-   [570,2,"S65"],
-   [579,2,"S66"],
-   [588,2,"S67"],
-   [597,2,"S68"],
-   [606,2,"S69"],
-   [615,2,"S70"],
-   [624,2,"S71"],
-   [633,2,"S72"],
-   [642,2,"S73"],
-   [651,2,"S74"],
-   [660,2,"S75"],
-   [669,2,"S76"],
-   [678,2,"S77"],
-   [687,2,"S78"],
-   [696,2,"S79"],
-   [705,2,"S80"],
-   [714,2,"S81"],
-   [723,2,"S82"],
-   [732,2,"S83"],
-   [741,2,"S84"],
-   [750,2,"S85"],
-   [759,2,"S86"],
-   [768,2,"S87"],
-   [777,2,"S88"],
-   [786,2,"S89"],
-   [795,2,"S90"],
-   [804,2,"S91"],
-   [813,2,"S92"],
-   [822,2,"S93"],
-   [831,2,"S94"],
-   [840,2,"S95"],
-   [849,2,"S96"],
-   [858,2,"S97"],
-   [867,2,"S98"],
-   [876,2,"S99"],
-   [885,2,"S100"],
-   [894,2,"S101"],
-   [903,2,"S102"],
-   [912,2,"S103"],
-   [921,2,"S104"],
-   [930,2,"S105"],
-   [939,2,"S106"],
-   [948,2,"S107"],
-   [957,2,"S108"],
-   [966,2,"S109"],
-   [975,2,"S110"],
-   [984,2,"S111"],
-   [993,2,"S112"],
-   [1002,2,"S113"],
-   [1011,2,"S114"],
-   [1020,2,"S115"],
-   [1029,2,"S116"],
-   [1038,2,"S117"],
-   [1047,2,"S118"],
-   [1056,2,"S119"],
-   [1065,2,"S120"],
-   [1074,2,"S121"],
-   [1083,2,"S122"],
-   [1092,2,"S123"],
-   [1101,2,"S124"],
-   [1110,2,"S125"],
-   [1119,2,"S126"],
-   [1128,2,"S127"],
-   [1137,2,"S128"],
-   [1146,2,"S129"],
-   [1155,2,"S130"],
-   [1164,2,"S131"],
-   [1173,2,"S809"],
-   [1183,2,"S818"],
-   [1192,2,"S821"],
-   [1201,2,"S822"],
-   [1210,2,"S823"],
-   [1219,2,"S824"],
-   [1228,2,"S825"],
-   [1239,2,"S826"],
-   [1250,2,"S8804"],
-   [1262,2,"S14400"],
-   [1273,2,"S14401"],
-   [1283,2,"S14402"],
-   [1293,2,"S14403"],
-   [1303,2,"S14404"],
-   [1313,2,"S14405"],
-   [1324,2,"S14406"],
-   [1334,2,"S14407"],
-   [1344,2,"S14408"],
-   [1354,2,"S14409"],
-   [1365,2,"S14410"],
-   [1375,2,"S14470"],
-   [1389,2,"S14471"],
-   [1400,2,"S14472"],
-   [1410,2,"S14473"],
-   [1419,2,"S14474"],
-   [1431,2,"S14475"],
-   [1441,2,"S14476"],
-   [1453,2,"S14477"],
-   [1464,2,"S14478"],
-   [1475,2,"S14479"],
-   [1485,2,"S14480"],
-   [1495,2,"S14481"],
-   [1506,2,"S14482"],
-   [1515,2,"S14483"],
-   [1525,2,"S14484"],
-   [1537,2,"S14485"],
-   [1547,2,"S14486"],
-   [1557,2,"S14462"],
-   [1569,2,"S14487"],
-   [1580,2,"S14488"],
-   [1590,2,"S14489"],
-   [1600,2,"S14490"],
-   [1609,2,"S16900"],
-   [1621,2,"S16901"],
-   [1633,2,"S16902"],
-   [1645,2,"S16903"],
-   [1654,2,"S16600"],
-   [1663,2,"S16601"],
-   [1671,2,"S16602"],
-   [1679,2,"S16603"],
-   [1687,2,"S16604"],
-   [1696,2,"S16605"],
-   [1705,2,"S16606"],
-   [1714,2,"S16607"],
-   [1723,2,"S16608"],
-   [1732,2,"S16609"],
-   [1741,2,"S16610"],
-   [1751,2,"S16611"],
-   [1760,2,"S16612"],
-   [1769,2,"S16613"],
-   [1778,2,"S16614"],
-   [1787,2,"S16615"],
-   [1796,2,"S16616"],
-   [1805,2,"S16617"],
-   [1814,2,"S16618"],
-   [1823,2,"S16619"],
-   [1833,2,"S20800"],
-   [1843,2,"S30000"],
-   [1855,2,"S30001"],
-   [1867,2,"S30002"],
-   [1877,2,"S30003"],
-   [1889,2,"S30004"],
-   [1900,2,"S30005"],
-   [1911,2,"S30006"],
-   [1921,2,"S30007"],
-   [1931,2,"S30008"],
-   [1941,2,"S30009"],
-   [1952,2,"S30010"],
-   [1962,2,"S30011"],
-   [1973,2,"S30012"],
-   [1984,2,"S30013"],
-   [1994,2,"S30014"],
-   [2003,2,"S30015"],
-   [2014,2,"S30016"],
-   [2025,2,"S30017"],
-   [2036,2,"S30018"],
-   [2046,2,"S30019"],
-   [2057,2,"S30020"],
-   [2068,2,"S30021"],
-   [2078,2,"S30022"],
-   [2088,2,"S30023"],
-   [2098,2,"S30024"],
-   [2108,2,"S30200"],
-   [2119,2,"S30201"],
-   [2129,2,"S30202"],
-   [2139,2,"S30203"],
-   [2149,2,"S30204"],
-   [2159,2,"S30205"],
-   [2169,2,"S30206"],
-   [2179,2,"S30207"],
-   [2189,2,"S30208"],
-   [2199,2,"S30209"],
-   [2209,2,"S30210"],
-   [2219,2,"S30211"],
-   [2230,2,"S30212"],
-   [2240,2,"S30213"],
-   [2250,2,"S30220"],
-   [2260,2,"S30221"],
-   [2270,2,"S30222"],
-   [2280,2,"S30223"],
-   [2290,2,"S30224"],
-   [2300,2,"S30225"],
-   [2310,2,"S30230"],
-   [2321,2,"S30231"],
-   [2331,2,"S30232"],
-   [2342,2,"S30233"],
-   [2352,2,"S30234"],
-   [2362,2,"S30235"],
-   [2372,2,"S30240"],
-   [2382,2,"S30241"],
-   [2391,2,"S30242"],
-   [2401,2,"S30243"],
-   [2411,2,"S30244"],
-   [2420,2,"S30245"],
-   [2430,2,"S30246"],
-   [2440,2,"S30247"],
-   [2450,2,"S30248"],
-   [2460,2,"S30249"],
-   [2470,2,"S30250"],
-   [2480,2,"S37200"],
-   [2490,2,"S37201"],
-   [2500,2,"S37202"],
-   [2510,2,"S37203"],
-   [2520,2,"S37204"],
-   [2531,2,"S37205"],
-   [2541,2,"S37206"],
-   [2551,2,"S37207"],
-   [2561,2,"S37208"],
-   [2571,2,"S37209"],
-   [2581,2,"S37210"],
-   [2592,2,"S37211"],
-   [2602,2,"S37212"],
-   [2613,2,"S37220"],
-   [2623,2,"S37221"],
-   [2633,2,"S37222"],
-   [2643,2,"S37223"],
-   [2652,2,"S37224"],
-   [2662,2,"S37225"],
-   [2672,2,"S37226"],
-   [2682,2,"S37227"],
-   [2691,2,"S37230"],
-   [2700,2,"S37231"],
-   [2709,2,"S37232"],
-   [2718,2,"S37233"],
-   [2727,2,"S37235"],
-   [2737,2,"S37236"],
-   [2746,2,"S37237"],
-   [2755,2,"S39400"],
-   [2770,2,"S39401"],
-   [2783,2,"S39402"],
-   [2795,2,"S39403"],
-   [2808,2,"S39404"],
-   [2820,2,"S39405"],
-   [2835,2,"S39406"],
-   [2850,2,"S39407"],
-   [2861,2,"S39408"],
-   [2874,2,"S39409"],
-   [2886,2,"S39410"],
-   [2898,2,"S39411"],
-   [2916,2,"S39412"],
-   [2930,2,"S39413"],
-   [2943,2,"S39414"],
-   [2956,2,"S39415"],
-   [2967,2,"S39416"],
-   [2979,2,"S39417"],
-   [2991,2,"S39418"],
-   [3003,2,"S39419"],
-   [3015,2,"S39420"],
-   [3028,2,"S40400"]
+   [426,2,"S50"],
+   [435,2,"S51"],
+   [444,2,"S52"],
+   [453,2,"S53"],
+   [462,2,"S54"],
+   [471,2,"S55"],
+   [480,2,"S56"],
+   [489,2,"S57"],
+   [498,2,"S58"],
+   [507,2,"S59"],
+   [516,2,"S60"],
+   [525,2,"S61"],
+   [534,2,"S62"],
+   [543,2,"S63"],
+   [552,2,"S64"],
+   [561,2,"S65"],
+   [570,2,"S66"],
+   [579,2,"S67"],
+   [588,2,"S68"],
+   [597,2,"S69"],
+   [606,2,"S70"],
+   [615,2,"S71"],
+   [624,2,"S72"],
+   [633,2,"S73"],
+   [642,2,"S74"],
+   [651,2,"S75"],
+   [660,2,"S76"],
+   [669,2,"S77"],
+   [678,2,"S78"],
+   [687,2,"S79"],
+   [696,2,"S80"],
+   [705,2,"S81"],
+   [714,2,"S82"],
+   [723,2,"S83"],
+   [732,2,"S84"],
+   [741,2,"S85"],
+   [750,2,"S86"],
+   [759,2,"S87"],
+   [768,2,"S88"],
+   [777,2,"S89"],
+   [786,2,"S92"],
+   [795,2,"S95"],
+   [804,2,"S96"],
+   [813,2,"S99"],
+   [822,2,"S100"],
+   [831,2,"S101"],
+   [840,2,"S103"],
+   [849,2,"S104"],
+   [858,2,"S106"],
+   [867,2,"S107"],
+   [876,2,"S108"],
+   [885,2,"S109"],
+   [894,2,"S110"],
+   [903,2,"S111"],
+   [912,2,"S112"],
+   [921,2,"S113"],
+   [930,2,"S114"],
+   [939,2,"S115"],
+   [948,2,"S116"],
+   [957,2,"S117"],
+   [966,2,"S118"],
+   [975,2,"S119"],
+   [984,2,"S120"],
+   [993,2,"S126"],
+   [1002,2,"S127"],
+   [1011,2,"S128"],
+   [1020,2,"S129"],
+   [1029,2,"S130"],
+   [1038,2,"S131"],
+   [1047,2,"S821"],
+   [1056,2,"S822"],
+   [1065,2,"S823"],
+   [1074,2,"S824"],
+   [1083,2,"S8804"],
+   [1095,2,"S14400"],
+   [1106,2,"S14401"],
+   [1116,2,"S14402"],
+   [1126,2,"S14403"],
+   [1136,2,"S14404"],
+   [1146,2,"S14405"],
+   [1157,2,"S14406"],
+   [1167,2,"S14407"],
+   [1177,2,"S14408"],
+   [1187,2,"S14409"],
+   [1198,2,"S14410"],
+   [1208,2,"S14470"],
+   [1222,2,"S14471"],
+   [1233,2,"S14472"],
+   [1243,2,"S14473"],
+   [1252,2,"S14474"],
+   [1264,2,"S14475"],
+   [1274,2,"S14478"],
+   [1285,2,"S14483"],
+   [1295,2,"S14484"],
+   [1307,2,"S14486"],
+   [1317,2,"S14462"],
+   [1329,2,"S14487"],
+   [1340,2,"S14488"],
+   [1350,2,"S14489"],
+   [1360,2,"S14490"],
+   [1369,2,"S16900"],
+   [1381,2,"S16901"],
+   [1393,2,"S16902"],
+   [1405,2,"S16903"],
+   [1414,2,"S16600"],
+   [1423,2,"S16601"],
+   [1431,2,"S16602"],
+   [1439,2,"S16603"],
+   [1447,2,"S16604"],
+   [1456,2,"S16605"],
+   [1465,2,"S16606"],
+   [1474,2,"S16607"],
+   [1483,2,"S16608"],
+   [1492,2,"S16609"],
+   [1501,2,"S16610"],
+   [1511,2,"S16615"],
+   [1520,2,"S16616"],
+   [1529,2,"S20800"],
+   [1539,2,"S30000"],
+   [1551,2,"S30001"],
+   [1563,2,"S30002"],
+   [1573,2,"S30003"],
+   [1585,2,"S30004"],
+   [1596,2,"S30005"],
+   [1607,2,"S30006"],
+   [1617,2,"S30007"],
+   [1627,2,"S30008"],
+   [1637,2,"S30009"],
+   [1648,2,"S30010"],
+   [1658,2,"S30011"],
+   [1669,2,"S30012"],
+   [1680,2,"S30013"],
+   [1690,2,"S30014"],
+   [1699,2,"S30015"],
+   [1710,2,"S30016"],
+   [1721,2,"S30017"],
+   [1732,2,"S30018"],
+   [1742,2,"S30019"],
+   [1753,2,"S30020"],
+   [1764,2,"S30021"],
+   [1774,2,"S30022"],
+   [1784,2,"S30023"],
+   [1794,2,"S30024"],
+   [1804,2,"S30200"],
+   [1815,2,"S30201"],
+   [1825,2,"S30202"],
+   [1835,2,"S30203"],
+   [1845,2,"S30204"],
+   [1855,2,"S30205"],
+   [1865,2,"S30206"],
+   [1875,2,"S30207"],
+   [1885,2,"S30208"],
+   [1895,2,"S30209"],
+   [1905,2,"S30210"],
+   [1915,2,"S30211"],
+   [1926,2,"S30212"],
+   [1936,2,"S30213"],
+   [1946,2,"S30220"],
+   [1956,2,"S30221"],
+   [1966,2,"S30222"],
+   [1976,2,"S30223"],
+   [1986,2,"S30224"],
+   [1996,2,"S30225"],
+   [2006,2,"S30230"],
+   [2017,2,"S30231"],
+   [2027,2,"S30232"],
+   [2038,2,"S30233"],
+   [2048,2,"S30234"],
+   [2058,2,"S30235"],
+   [2068,2,"S30240"],
+   [2078,2,"S30241"],
+   [2087,2,"S30242"],
+   [2097,2,"S30243"],
+   [2107,2,"S30244"],
+   [2116,2,"S30245"],
+   [2126,2,"S30246"],
+   [2136,2,"S30247"],
+   [2146,2,"S30248"],
+   [2156,2,"S30249"],
+   [2166,2,"S30250"],
+   [2176,2,"S37200"],
+   [2186,2,"S37201"],
+   [2196,2,"S37202"],
+   [2206,2,"S37203"],
+   [2216,2,"S37204"],
+   [2227,2,"S37205"],
+   [2237,2,"S37206"],
+   [2247,2,"S37207"],
+   [2257,2,"S37208"],
+   [2267,2,"S37210"],
+   [2278,2,"S37220"],
+   [2288,2,"S37221"],
+   [2298,2,"S37222"],
+   [2308,2,"S37223"],
+   [2317,2,"S37224"],
+   [2327,2,"S37225"],
+   [2337,2,"S37226"],
+   [2347,2,"S37227"],
+   [2356,2,"S37230"],
+   [2365,2,"S37231"],
+   [2374,2,"S37232"],
+   [2383,2,"S37233"],
+   [2392,2,"S37235"],
+   [2402,2,"S37236"],
+   [2411,2,"S37237"],
+   [2420,2,"S39400"],
+   [2435,2,"S39401"],
+   [2448,2,"S39402"],
+   [2460,2,"S39403"],
+   [2473,2,"S39404"],
+   [2485,2,"S39405"],
+   [2500,2,"S39406"],
+   [2515,2,"S39407"],
+   [2526,2,"S39408"],
+   [2539,2,"S39409"],
+   [2551,2,"S39410"],
+   [2563,2,"S39411"],
+   [2581,2,"S39412"],
+   [2595,2,"S39413"],
+   [2608,2,"S39414"],
+   [2621,2,"S39415"],
+   [2632,2,"S39416"],
+   [2644,2,"S39417"],
+   [2656,2,"S39418"],
+   [2668,2,"S39419"],
+   [2680,2,"S39420"],
+   [2693,2,"S40400"]
   ]}
  ]},
  {"dir":"ads","files":[
   {"file":
    "ai-search-ads.md",
-   "hash":"a7c8a99de9",
+   "hash":"h9fbfaa1a96",
    "tags":[
-   "match","pages","s113","chatgpt","shopping","campaigns","image","mode"
+   "shopping","campaigns","match","mode","s115","search","existing",
+   "pages"
   ],"sections":[
-   [1,1,"AI answer-surface ads: ChatGPT and Google AI Mode"],
+   [1,1,"AI answer-surface ads: Google AI Mode"],
    [10,2,"Re-read 2026-12-14 [S14478]"],
-   [24,2,"ChatGPT Ads [S113][S114][S16611][S16612]"],
-   [49,2,"Google Ads in AI Overviews and AI Mode [S115]"],
-   [71,2,"When the standard move is wrong"],
-   [80,2,"Advanced methods"],
-   [96,2,"Choosing"],
-   [105,2,"Traps"],
-   [110,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "amazon-ads.md",
-   "hash":"1e2430a9d5",
-   "tags":[
-   "video","mbps","pages","seconds","brands","minimum","creative","files"
-  ],"sections":[
-   [1,1,"Amazon ads: sponsored, display, video, streaming TV and…"],
-   [10,2,"Re-read 2026-12-14 [S14477]"],
-   [18,2,"Sponsored Brands video [S93]"],
-   [38,2,"Responsive eCommerce creative (display) [S89]"],
-   [58,2,"Amazon DSP display, uploaded creative"],
-   [68,2,"Online video and streaming TV (DSP)"],
-   [86,2,"Audio ads [S92]"],
-   [97,2,"When the standard move is wrong"],
-   [104,2,"Advanced methods"],
-   [115,2,"Choosing"],
-   [124,2,"Traps"],
-   [129,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "audio-ads.md",
-   "hash":"a8df2cd851",
-   "tags":[
-   "seconds","peak","lufs","page","spotify","audio","file","anghami"
-  ],"sections":[
-   [1,1,"Audio ads: Spotify, Anghami and Amazon"],
-   [9,2,"Re-read 2026-12-14 [S14479]"],
-   [19,2,"Spotify (Ads Manager and direct IO) [S111][S112]"],
-   [44,2,"Anghami"],
-   [58,2,"Amazon (Alexa, Twitch, Fire TV) [S92]"],
-   [64,2,"Mastering table"],
-   [74,2,"When the standard move is wrong"],
-   [83,2,"Advanced methods"],
-   [95,2,"Choosing"],
-   [103,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "broadcast-cinema-and-anghami.md",
-   "hash":"82c152e87f",
-   "tags":[
-   "file","cinema","read","house","lufs","page","sales","unverified"
-  ],"sections":[
-   [1,1,"Masters for UAE TV, cinema and Gulf audio"],
-   [10,2,"Re-read 2026-12-14 [S14481]"],
-   [21,2,"UAE TV: no published channel spec was found"],
-   [41,2,"UAE cinema"],
-   [68,2,"Radio stations and Anghami"],
-   [87,2,"When the standard move is wrong"],
-   [98,2,"Advanced methods"],
-   [110,2,"Choosing"],
-   [118,2,"Traps"],
-   [123,2,"Read log 2026-12-14"]
+   [21,2,"Google Ads in AI Overviews and AI Mode [S115]"],
+   [43,2,"When the standard move is wrong"],
+   [48,2,"Advanced methods"],
+   [60,2,"Choosing"],
+   [67,2,"Traps"],
+   [71,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "ceilings-ads.md",
-   "hash":"7107974cd0",
+   "hash":"h06b194b7be",
    "tags":[
-   "size","block","pages","recommended","video","ceilings","accepts",
+   "size","pages","block","recommended","ceilings","video","accepts",
    "image"
   ],"sections":[
    [1,1,"Paid delivery ceilings"],
@@ -550,15 +425,14 @@
    [44,2,"Google ads ([accepts](google-ads.md))"],
    [58,2,"LinkedIn ads ([accepts](linkedin-ads.md))"],
    [72,2,"TikTok and Snapchat ads ([accepts](tiktok-snap-ads.md))"],
-   [82,2,"Pinterest ads ([accepts](../organic/pinterest-threads.m…"],
-   [88,2,"Display banners ([accepts](display-banners.md))"],
-   [97,2,"Choosing"],
-   [104,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
+   [82,2,"Display banners ([accepts](display-banners.md))"],
+   [91,2,"Choosing"],
+   [98,2,"Traps"],
+   [102,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "display-banners.md",
-   "hash":"5c5e198696",
+   "hash":"h5c5e198696",
    "tags":[
    "sizes","html5","files","judgment","weights","account","display",
    "google"
@@ -575,28 +449,8 @@
    [96,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "dooh.md",
-   "hash":"33cc6e74af",
-   "tags":[
-   "files","owner","pixel","seconds","sheet","loops","judgment","reading"
-  ],"sections":[
-   [1,1,"DOOH: sizes, loops and files"],
-   [9,2,"Re-read 2026-12-14 [S14482]"],
-   [16,2,"What the owner must tell you [S117]"],
-   [21,2,"Image files, from IAB's primer [S117]"],
-   [31,2,"Video files, silent [S117]"],
-   [42,2,"Loops"],
-   [49,2,"Direct-view LED"],
-   [55,2,"UAE notes"],
-   [60,2,"When the standard move is wrong"],
-   [70,2,"Advanced methods"],
-   [82,2,"Choosing"],
-   [90,2,"Traps"],
-   [95,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
    "google-ads.md",
-   "hash":"f970e88c5a",
+   "hash":"hf970e88c5a",
    "tags":[
    "characters","headline","headlines","minimum","descriptions","video",
    "text","name"
@@ -617,7 +471,7 @@
   ]},
   {"file":
    "google-bidding-edges.md",
-   "hash":"83a40a7716",
+   "hash":"h83a40a7716",
    "tags":[
    "target","pinning","conversions","headline","campaign","adjustments",
    "days","roas"
@@ -631,7 +485,7 @@
   ]},
   {"file":
    "linkedin-ads.md",
-   "hash":"80550b8474",
+   "hash":"h80550b8474",
    "tags":[
    "characters","text","video","form","seconds","headline","lead","image"
   ],"sections":[
@@ -651,7 +505,7 @@
   ]},
   {"file":
    "linkedin-tiktok-forms-audiences.md",
-   "hash":"e2d91a6ffe",
+   "hash":"he2d91a6ffe",
    "tags":[
    "budgets","campaign","accounts","name","linkedin","tiktok","forms",
    "audience"
@@ -666,7 +520,7 @@
   ]},
   {"file":
    "meta-ads.md",
-   "hash":"df5308a932",
+   "hash":"hdf5308a932",
    "tags":[
    "feed","reels","video","text","pages","placements","second",
    "instagram"
@@ -691,7 +545,7 @@
   ]},
   {"file":
    "meta-advantage-creative.md",
-   "hash":"653244dffb",
+   "hash":"h653244dffb",
    "tags":[
    "generated","image","text","read","features","creative","crops",
    "opt-in"
@@ -710,7 +564,7 @@
   ]},
   {"file":
    "meta-delivery-limits.md",
-   "hash":"ad91cfb648",
+   "hash":"had91cfb648",
    "tags":[
    "limits","budget","spending","account","call","campaign","goal",
    "marketing"
@@ -725,7 +579,7 @@
   ]},
   {"file":
    "meta-insights-breakdowns.md",
-   "hash":"abe3769b74",
+   "hash":"habe3769b74",
    "tags":[
    "action","breakdowns","device","platform","impression","async",
    "errors","publisher"
@@ -740,7 +594,7 @@
   ]},
   {"file":
    "meta-placement-sizes.md",
-   "hash":"4c8abfdd56",
+   "hash":"h4c8abfdd56",
    "tags":[
    "reels","facebook","instagram","stories","text","minimum","second",
    "headline"
@@ -753,49 +607,11 @@
    [107,2,"Traps"]
   ]},
   {"file":
-   "microsoft-apple-ads.md",
-   "hash":"9fbd68d8ed",
-   "tags":[
-   "pages","search","apple","microsoft","image","text","audience",
-   "character"
-  ],"sections":[
-   [1,1,"Microsoft Advertising and Apple Ads"],
-   [10,2,"Re-read 2026-12-14 [S14476]"],
-   [20,2,"Microsoft Advertising: responsive search ads [S101]"],
-   [33,2,"Microsoft Advertising: audience ads and image extension…"],
-   [51,2,"Apple Ads: creative assets [S104]"],
-   [66,2,"Apple Ads: placements and variations [S105][S106]"],
-   [78,2,"When the standard move is wrong"],
-   [85,2,"Advanced methods"],
-   [97,2,"Choosing"],
-   [104,2,"Traps"],
-   [110,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "noon-talabat-careem.md",
-   "hash":"ca3a13d5ec",
-   "tags":[
-   "brand","banner","page","noon","careem","logo","name","read"
-  ],"sections":[
-   [1,1,"noon Ads, talabat and Careem Ads"],
-   [9,2,"Re-read 2026-12-14 [S14480]"],
-   [18,2,"noon Brand Ads: logo [S96]"],
-   [26,2,"noon Brand Ads: text [S96]"],
-   [36,2,"noon Brand Ads: banners and video [S96]"],
-   [56,2,"talabat"],
-   [67,2,"Careem Ads [S100]"],
-   [83,2,"When the standard move is wrong"],
-   [91,2,"Advanced methods"],
-   [101,2,"Choosing"],
-   [109,2,"Traps"],
-   [114,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
    "tiktok-snap-ads.md",
-   "hash":"a05a450f27",
+   "hash":"h0d44b00e4d",
    "tags":[
-   "seconds","characters","snaps","caption","post","page","sponsored",
-   "spark"
+   "seconds","characters","snaps","caption","page","sponsored","post",
+   "chat"
   ],"sections":[
    [1,1,"TikTok and Snapchat ads"],
    [5,2,"Re-read 2026-12-14 [S14410][S14473]"],
@@ -804,32 +620,32 @@
    [67,2,"When the standard move is wrong"],
    [73,2,"Advanced methods"],
    [90,2,"Choosing"],
-   [100,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
+   [98,2,"Traps"],
+   [106,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "youtube-ctv.md",
-   "hash":"edd973a00d",
+   "youtube-ads.md",
+   "hash":"ha87b5f6c73",
    "tags":[
-   "video","recommended","seconds","line","mbps","file","kbps","s107"
+   "video","seconds","line","s107","recommended","s108","thumbnail",
+   "characters"
   ],"sections":[
-   [1,1,"YouTube and connected TV"],
+   [1,1,"YouTube video ads"],
    [8,2,"Re-read 2026-12-14 [S14474]"],
-   [21,2,"YouTube video ads: file [S107]"],
-   [35,2,"Video ad lengths [S19][S108]"],
-   [57,2,"Connected TV (programmatic, Display and Video 360) [S11…"],
-   [72,2,"Safe zones"],
-   [79,2,"When the standard move is wrong"],
-   [87,2,"Advanced methods"],
-   [100,2,"Choosing"],
-   [110,2,"Traps"],
-   [116,2,"Read log 2026-12-14"]
+   [14,2,"YouTube video ads: file [S107]"],
+   [28,2,"Video ad lengths [S19][S108]"],
+   [46,2,"Safe zones"],
+   [53,2,"When the standard move is wrong"],
+   [59,2,"Advanced methods"],
+   [67,2,"Choosing"],
+   [75,2,"Traps"],
+   [80,2,"Read log 2026-12-14"]
   ]}
  ]},
  {"dir":"organic","files":[
   {"file":
    "ai-content-labels.md",
-   "hash":"492d15e0dc",
+   "hash":"h492d15e0dc",
    "tags":[
    "labels","youtube","content","tiktok","real","realistic","edits",
    "instagram"
@@ -842,7 +658,7 @@
   ]},
   {"file":
    "ceilings-organic.md",
-   "hash":"0f286f2a6f",
+   "hash":"h0f286f2a6f",
    "tags":[
    "page","unverified","judgment","video","accepts","deliver","published",
    "size"
@@ -864,22 +680,8 @@
    [173,2,"Read log 2026-12-14"]
   ]},
   {"file":
-   "creator-partnerships.md",
-   "hash":"8a8b97b753",
-   "tags":[
-   "post","brand","creator","partnerships","code","instagram","tiktok",
-   "boost"
-  ],"sections":[
-   [1,1,"Paid creator partnerships: Instagram and TikTok"],
-   [13,2,"One post, one disclosure"],
-   [21,2,"Instagram"],
-   [58,2,"TikTok"],
-   [76,2,"Brand rights per post"],
-   [94,2,"Method"]
-  ]},
-  {"file":
    "facebook.md",
-   "hash":"011f505227",
+   "hash":"h011f505227",
    "tags":[
    "page","reels","cover","stories","posts","picture","profile",
    "publishing"
@@ -896,7 +698,7 @@
   ]},
   {"file":
    "google-business-profile.md",
-   "hash":"356d0258a8",
+   "hash":"h356d0258a8",
    "tags":[
    "posts","dates","photos","offer","shows","time","upload","business"
   ],"sections":[
@@ -911,7 +713,7 @@
   ]},
   {"file":
    "hashtags-and-handles.md",
-   "hash":"3f990ab5c5",
+   "hash":"h3f990ab5c5",
    "tags":[
    "arabic","page","caption","read","unverified","judgment","tags",
    "hashtags"
@@ -929,29 +731,29 @@
   ]},
   {"file":
    "instagram.md",
-   "hash":"d6095bd248",
+   "hash":"he57fab4db5",
    "tags":[
    "stories","caption","reels","carousel","covers","polls","publishing",
    "read"
   ],"sections":[
    [1,1,"Instagram: feed, carousel, Reels, Stories, profile"],
    [14,2,"Feed image [S38]"],
-   [41,2,"Caption add-ons: polls and comment prompts [S30000][S30…"],
-   [74,2,"Carousel [S38][S16604]"],
-   [82,2,"Reels"],
-   [103,2,"Stories [S38][S14400]"],
-   [132,2,"Insights, links and Highlights"],
-   [144,2,"Safe zones for organic 9:16"],
-   [150,2,"Profile"],
-   [157,2,"Failure modes"],
-   [164,2,"API publishing limits [S14400]"],
-   [188,2,"Traps"],
-   [199,2,"Choosing"],
-   [217,2,"Read log 2026-12-14"]
+   [39,2,"Caption add-ons: polls and comment prompts [S30000][S30…"],
+   [72,2,"Carousel [S38][S16604]"],
+   [80,2,"Reels"],
+   [101,2,"Stories [S38][S14400]"],
+   [130,2,"Insights, links and Highlights"],
+   [142,2,"Safe zones for organic 9:16"],
+   [148,2,"Profile"],
+   [155,2,"Failure modes"],
+   [162,2,"API publishing limits [S14400]"],
+   [186,2,"Traps"],
+   [197,2,"Choosing"],
+   [215,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "linkedin.md",
-   "hash":"8ebe5947f7",
+   "hash":"h8ebe5947f7",
    "tags":[
    "page","posts","admin","manager","image","roles","content","link"
   ],"sections":[
@@ -969,23 +771,22 @@
   ]},
   {"file":
    "pinterest-threads.md",
-   "hash":"d0146613f3",
+   "hash":"he3ea170b0b",
    "tags":[
-   "pinterest","post","video","characters","seconds","text","threads",
-   "counting"
+   "post","pinterest","characters","text","threads","counting","video",
+   "arabic"
   ],"sections":[
    [1,1,"Pinterest and Threads"],
    [5,2,"Pinterest image Pins [S33]"],
    [21,2,"Pinterest video Pins [S33]"],
-   [27,2,"Pinterest ads in brief [S34]"],
-   [37,2,"Threads [S36]"],
-   [57,2,"Traps"],
-   [69,2,"Choosing"],
-   [79,2,"Read log 2026-12-14"]
+   [27,2,"Threads [S36]"],
+   [47,2,"Traps"],
+   [59,2,"Choosing"],
+   [69,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "snapchat.md",
-   "hash":"ab2435ccad",
+   "hash":"hab2435ccad",
    "tags":[
    "judgment","spotlight","seconds","upload","snapchat","snaps",
    "accepted","chat"
@@ -1001,26 +802,26 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"73926e28f8",
+   "hash":"h612f0ef0a7",
    "tags":[
-   "posting","video","caption","chunks","read","judgment","photo","file"
+   "video","caption","posting","chunks","read","judgment","photo","file"
   ],"sections":[
    [1,1,"TikTok: video, photo mode, profile"],
    [11,2,"Video [S39]"],
    [21,2,"Photo mode [S39]"],
    [29,2,"Caption and flags (API) [S14401]"],
-   [42,2,"Profile"],
-   [45,2,"Paid creative"],
-   [52,2,"Safe areas"],
-   [59,2,"Failure modes"],
-   [65,2,"API publishing limits [S14401][S14403]"],
-   [75,2,"Traps"],
-   [84,2,"Choosing"],
-   [96,2,"Read log 2026-12-14"]
+   [41,2,"Profile"],
+   [44,2,"Paid creative"],
+   [51,2,"Safe areas"],
+   [58,2,"Failure modes"],
+   [64,2,"API publishing limits [S14401][S14403]"],
+   [74,2,"Traps"],
+   [83,2,"Choosing"],
+   [95,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "whatsapp.md",
-   "hash":"dba137b411",
+   "hash":"h1888334c2f",
    "tags":[
    "marketing","buttons","messaging","limits","characters","template",
    "hour","templates"
@@ -1033,18 +834,18 @@
    [86,2,"Media sizes [S47]"],
    [98,2,"Messaging limits and throughput"],
    [129,2,"Dates that change what you can send"],
-   [151,2,"Session messages are not templates"],
-   [160,2,"Arabic and character counts"],
-   [166,2,"Status and Channels"],
-   [176,2,"Re-read 2026-12-14 [S14484]"],
-   [186,2,"Advanced methods"],
-   [201,2,"Choosing"],
-   [212,2,"Traps"],
-   [218,2,"Read log 2026-12-14"]
+   [149,2,"Session messages are not templates"],
+   [158,2,"Arabic and character counts"],
+   [164,2,"Status and Channels"],
+   [174,2,"Re-read 2026-12-14 [S14484]"],
+   [184,2,"Advanced methods"],
+   [199,2,"Choosing"],
+   [210,2,"Traps"],
+   [216,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "x-listening-api.md",
-   "hash":"64d93a54a8",
+   "hash":"h64d93a54a8",
    "tags":[
    "matches","trends","posts","search","place","query","reposts","tweets"
   ],"sections":[
@@ -1058,7 +859,7 @@
   ]},
   {"file":
    "x.md",
-   "hash":"ee663f3f6b",
+   "hash":"hee663f3f6b",
    "tags":[
    "posts","read","videos","pages","search","matched","premium","photos"
   ],"sections":[
@@ -1077,7 +878,7 @@
   ]},
   {"file":
    "youtube.md",
-   "hash":"1c34dcd877",
+   "hash":"haad9693eb9",
    "tags":[
    "shorts","upload","file","mbps","thumbnails","recommended","youtube",
    "audio"
@@ -1087,13 +888,13 @@
    [15,2,"Recommended encoding [S44]"],
    [47,2,"Shorts [S45]"],
    [77,2,"Thumbnails [S2]"],
-   [88,2,"Upload API [S30006][S30007][S30008][S30009]"],
-   [110,2,"Channel branding [S42]"],
-   [119,2,"Failure modes"],
-   [124,2,"Reading note for 2026-12-14 [S14487]"],
-   [131,2,"Traps"],
-   [141,2,"Choosing"],
-   [154,2,"Read log 2026-12-14"]
+   [87,2,"Upload API [S30006][S30007][S30008][S30009]"],
+   [109,2,"Channel branding [S42]"],
+   [118,2,"Failure modes"],
+   [123,2,"Reading note for 2026-12-14 [S14487]"],
+   [130,2,"Traps"],
+   [140,2,"Choosing"],
+   [153,2,"Read log 2026-12-14"]
   ]}
  ]}
 ]}

@@ -91,8 +91,7 @@ const outboxDoor = (h: Receiving, site: string,
       const kept = await keep(h, site, note.idempotencyKey, source, {
         client,
         to: note.to, subject: note.subject, reason: "enquiry",
-        en: note.text.replace(/\n+Stop these notices: \{unsubscribe\}$/,
-          "") });
+        en: note.text });
       return kept ? { ok: true, ref: note.idempotencyKey } : { ok: false,
         code: "day-full", message: "no more today" };
     } catch {

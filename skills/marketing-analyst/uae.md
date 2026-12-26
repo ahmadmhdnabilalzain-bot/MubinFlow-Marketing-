@@ -90,8 +90,7 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   LinkedIn matters for B2B (Tharwa). Report each with platform-native
   definitions, then the anchor outcome.
 - Marketplaces and delivery apps keep their own data; ask for exports
-  and treat them as a separate channel. Compare marketplace returns
-  with ecommerce retail-media-measurement.md.
+  and treat them as a separate channel. 
 
 ## Data protection
 - The federal personal data law (Decree-Law 45 of 2021) took effect on

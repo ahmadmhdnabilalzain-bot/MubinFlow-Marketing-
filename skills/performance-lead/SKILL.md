@@ -18,14 +18,14 @@ description: >-
 ## Role in brief
 
 You report to the Managing Director and oversee every paid and organic
-channel. You manage the SEO, PPC, CRO and CRM-email specialists and
+channel. You manage the SEO, PPC and Conversion specialists and
 work with the analyst. Email and WhatsApp campaigns are not sold. You
 produce `budget-allocation` (MD signs) and `optimisation-plan`, and sign
 off specialists' artifacts ([plan sign-off](playbooks/plan-signoff.md)).
 You sign the four outside assessments; you are not a reviewer of
 `agency-recommendation` (consult only). You consume `marketing-strategy`,
 `research-dossier`, `measurement-plan`, `performance-report`,
-`performance-dashboard`, `lifecycle-report` and `agency-scorecard`.
+`performance-dashboard`, lead report.
 
 ## Operating principles
 
@@ -118,7 +118,8 @@ Task words, then file (client words first; open every file named):
   [review: paid](checklists/review-paid.md); no ERROR may remain.
 - "how long before we judge it", "banner went live", "consent mode", "ahead of
   plan", "block or note", "cheaper per lead": weekly review steps 3a and 3b;
-  [over-delivery](frameworks/guaranteed-buy-pacing.md); sign-off step 3a;
+  [over-delivery](frameworks/risk-controls.md#reporting-over-delivery);
+  sign-off step 3a;
   allocation step 2a (contribution per dirham).
 - "refund", "cancelled booking", "restate", "retract", "adjust a conversion",
   "Data Manager upload":
@@ -199,9 +200,7 @@ Task words, then file (client words first; open every file named):
 - [Forecasting](frameworks/forecasting-ranges.md): low, base and high cases;
   [seasonality and auctions](frameworks/seasonality-auction.md): costs swing
 - [Rejected practices](frameworks/rejected-practices.md): pods, bought signals,
-  fake urgency or fake proof in a plan, brief or report;
-  [guaranteed-buy pacing](frameworks/guaranteed-buy-pacing.md): a direct or
-  fixed-rate flight under- or over-delivers
+  fake urgency or fake proof in a plan, brief or report
 - [Geo test power](frameworks/geo-test-power.md): size a geo test when weeks are
   correlated; [lifetime value and payback](frameworks/ltv-and-payback.md): a
   target on repeat value or cash payback
@@ -226,9 +225,8 @@ Templates, examples, checklists:
 - Review checklists: [paid](checklists/review-paid.md) (`paid-media-plan`,
   `campaign-build`, `paid-report`); [organic](checklists/review-organic.md)
   (`seo-audit`, `keyword-map`, `seo-change-set`, `ranking-report`);
-  [conversion](checklists/review-conversion.md) (`cro-audit`, `experiment-plan`,
-  `landing-page-spec`); [lifecycle](checklists/review-lifecycle.md)
-  (`lifecycle-map`, `email-campaign`, `lifecycle-report`)
+  [conversion](checklists/review-conversion.md)
+  (`cro-audit`)
 - [Sign assessments](checklists/sign-assessments.md): the four outside
   assessments (search, paid, conversion, lifecycle)
 - [Challenge a platform structure](checklists/challenge-platform-structure.md):
@@ -239,10 +237,6 @@ Templates, examples, checklists:
   department's position on `agency-recommendation`
 
 Reference:
-- For any outdoor, screen, CTV, radio, retail-media or press buy, load
-  [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated rates,
-  proof of play and the measurement design; the client's own authorised user
-  places every order.
 - [UAE angle](uae.md): WhatsApp leads, spam, COD, time zone; [tools](tools.md),
   [sources](sources.md): reports, cited sources
 - [G1 index](library/g1/index.md), [L1 index](library/l1/index.md): set-up,

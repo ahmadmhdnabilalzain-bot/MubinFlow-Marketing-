@@ -12,7 +12,7 @@ below are new.
 
 ## Units
 
-- D7 (S12600+): costing-analyst. Also:
+- D7 (S12600+): project-manager. Also:
   - Refresh `frameworks/rate-card.md` from the vendors' own pricing
     pages read today (Anthropic, Gemini, Higgsfield, ElevenLabs,
     RunPod and any other paid service the card lists). Keep each
@@ -29,7 +29,7 @@ below are new.
   read UAE sources only (the film commissions, the aviation
   authority, the free-zone film offices, UAE crew-hire pages). If
   none can be read, keep the method and record the attempt.
-- D9 (S12800+): sound-designer (mixing, loudness, voice, music
+- D9 (S12800+): film-editor (mixing, loudness, voice, music
   licensing, Arabic voice-over, hearing accessibility).
-- D10 (S12900+): trend-analyst (signal reading, ad libraries,
+- D10 (S12900+): social-media-manager (signal reading, ad libraries,
   moments calendar, forecasting method, rights in trends).

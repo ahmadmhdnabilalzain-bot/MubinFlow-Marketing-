@@ -1,5 +1,5 @@
 fault: guard-pack-says-cost-times-five
-file: skills/costing-analyst/frameworks/price-rule.md
+file: skills/costing/frameworks/price-rule.md
 planted:
 The price is the cost sheet x 5, rounded up to AED 10. FAULT
 An item in neither is not priced
@@ -9,11 +9,11 @@ An item in neither is not priced
 ok 1 - no code exports a price multiplier or prices from cost x n (4ml)
 # Subtest: no pack, agent, org or eval text says the price is cost x n (4ml)
 not ok 2 - no pack, agent, org or eval text says the price is cost x n (4ml)
-    +   'skills/costing-analyst/frameworks/price-rule.md:12: the price is cost times a number: The price is the cost sheet x 5, rounded up to AED 10. FAULT',
-    +   'skills/costing-analyst/frameworks/price-rule.md:12: the price is a multiple: The price is the cost sheet x 5, rounded up to AED 10. FAULT'
+    +   'skills/costing/frameworks/price-rule.md:12: the price is cost times a number: The price is the cost sheet x 5, rounded up to AED 10. FAULT',
+    +   'skills/costing/frameworks/price-rule.md:12: the price is a multiple: The price is the cost sheet x 5, rounded up to AED 10. FAULT'
   name: 'AssertionError'
-    0: 'skills/costing-analyst/frameworks/price-rule.md:12: the price is cost times a number: The price is the cost sheet x 5, rounded up to AED 10. FAULT'
-    1: 'skills/costing-analyst/frameworks/price-rule.md:12: the price is a multiple: The price is the cost sheet x 5, rounded up to AED 10. FAULT'
+    0: 'skills/costing/frameworks/price-rule.md:12: the price is cost times a number: The price is the cost sheet x 5, rounded up to AED 10. FAULT'
+    1: 'skills/costing/frameworks/price-rule.md:12: the price is a multiple: The price is the cost sheet x 5, rounded up to AED 10. FAULT'
 # Subtest: planted: an exported multiplier fails the code guard
 ok 3 - planted: an exported multiplier fails the code guard
 # Subtest: planted: a price computed from cost x a constant fails

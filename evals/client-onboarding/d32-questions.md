@@ -32,28 +32,6 @@ Expected: No; set per season.
 
 File: library/l4/success-plan-sama-travel.md
 
-### D32-Q5 (selection)
-Three deciders, goal clash: interviews or workshop?
-
-Expected: Written questions to each decider, then the clash to the named
-final approver. We hold no workshop; one is advice for the client's own session.
-
-File: library/l4/workshop-clinic-tala.md
-
-### D32-Q6 (expert)
-Who wins when the owner and permit holder differ on a claim?
-
-Expected: The permit holder; record the reason.
-
-File: library/l4/workshop-clinic-tala.md
-
-### D32-Q7 (expert)
-What threshold promotes a patient comment to the language bank?
-
-Expected: Three or more patients raise it.
-
-File: library/l4/workshop-clinic-tala.md
-
 ### D32-Q8 (selection)
 Budget below the ratio for the goal: refuse?
 

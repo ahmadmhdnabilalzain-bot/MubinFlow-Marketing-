@@ -52,11 +52,6 @@ automatically and lasts over 5 seconds needs one.
 Captions for prerecorded audio; audio description for important
 visual information. `library/j1/sonic-direction.md` [S7707][S7706].
 
-### J12 What does the FEFCO code name?
-Corrugated box styles, by number, in a shared international system.
-Ask the maker for the dieline as a vector file.
-`library/j1/packaging-direction.md` [S7714].
-
 ### J13 Which colour system do VFX studios use to interchange images?
 ACES, with linear scene-referred renders handed over as OpenEXR.
 `library/j1/cgi-vfx-direction.md` [S7715][S7717].
@@ -76,13 +71,13 @@ animation re-renders everything. `library/j1/cgi-vfx-direction.md`.
 
 ### J17 (expert) What are the five components of positioning?
 Competitive alternatives, unique attributes, value, target customer,
-market category (category last). `library/j1/positioning-and-platform.md`
+market category (category last). `library/j1/positioning.md`
 [S7712][S7713].
 
 ### J18 What is the swap test?
 Put a rival's name into the position; if it still reads true it is a
 category claim, not a position.
-`library/j1/positioning-and-platform.md`.
+`library/j1/positioning.md`.
 
 ### J19 (expert) What is the reverse test, and what does a pass look like?
 If the opposite is also a credible position, it is not an insight or
@@ -115,15 +110,6 @@ quotes per theme before it counts. `library/j1/insight-mining.md`
 Incremental 760; value 41,800; ROMI 1.1.
 `scripts/craft-checks.mjs romi 1500 700 38000 --adjust 40 --margin 55`.
 
-### J26 (expert) Why list other causes in an effectiveness case?
-A sceptic names price, offer, media weight, season and rivals first;
-the case must rule each out or remove its effect.
-`library/j1/effectiveness-case.md`.
-
-### J27 What must exist before the work for a case to stand?
-The business objective and its measure, set in the brief, with a
-baseline over a comparable season. `library/j1/effectiveness-case.md`.
-
 ### J28 Capital height for a sign read at 30 m, glance and sustained?
 Distance/100 is 300 mm for a glance; distance/250 is 120 mm for a
 sustained read; test on a mock-up. `scripts/craft-checks.mjs legible`.
@@ -152,16 +138,7 @@ frame is slow. `library/j1/motion-direction.md`.
 
 ### J34 (selection) A challenger with one strong attribute for a clear group.
 Niche or best-for frame. A leader frame fails the evidence test; a new
-category costs a long teaching job. `library/j1/positioning-and-platform.md`.
-
-### J35 (selection) A brand with no history of marketing data wants proof.
-Before-after with controls and the client's own baseline; a mix
-model needs history. `library/j1/effectiveness-case.md`.
-
-### J36 (selection) A seasonal limited run of a premium food range.
-Sleeve over a stock pack: cheap, quick. Custom structure costs tooling
-and lead time; digital short run for variants.
-`library/j1/packaging-direction.md`.
+category costs a long teaching job. `library/j1/positioning.md`.
 
 ### J37 (selection) New category, unknown habits, six weeks.
 Interviews plus a short diary; a survey only bounds what you already

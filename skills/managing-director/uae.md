@@ -25,9 +25,8 @@ are in [compliance](../compliance/SKILL.md).
 - The Media Law, Federal Decree-Law 55 of 2023, regulates media
   activity and sets content standards; breaches may bring fines,
   closure or cancellation of a licence or permit [S36].
-- Advertiser and creator permits: see the [compliance](
-  ../compliance/SKILL.md) pack, file on advertiser and creator permits.
-  Influencer work is not sold until talent signs up: advice only.
+- Advertiser and creator permits: see the [compliance]( ../compliance/SKILL.md)
+  pack, file on advertiser and creator permits.
 
 ## VAT and pricing
 

@@ -33,7 +33,7 @@ describe("the intake agent over the runner", () => {
   it("reads its pack, answers with reply and is counted", async () => {
     const seen: SessionRequest[] = [];
     const stats = newStats();
-    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+    const agent = runnerIntakeAgent({ root: ROOT,
       limits: LIMITS, session: session(async (r) => {
         const k = await r.dispatch("knowledge_search",
           { query: "discovery for a new site with no website" });
@@ -59,7 +59,7 @@ describe("the intake agent over the runner", () => {
   it("am-1: is given the exact files of the turn with their read "
     + "status", async () => {
     const seen: SessionRequest[] = [];
-    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+    const agent = runnerIntakeAgent({ root: ROOT,
       limits: LIMITS, session: session(async (r) => {
         await r.dispatch("reply", { say: "ok" });
       }, seen) });
@@ -72,7 +72,7 @@ describe("the intake agent over the runner", () => {
   it("am-6: a file sent again is listed once, read when any send was",
     async () => {
       const seen: SessionRequest[] = [];
-      const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      const agent = runnerIntakeAgent({ root: ROOT,
         limits: LIMITS, session: session(async (r) => {
           await r.dispatch("reply", { say: "ok" });
         }, seen) });
@@ -86,14 +86,14 @@ describe("the intake agent over the runner", () => {
     });
   it("fails loudly with no answer or a wrong shape", async () => {
     const mk = (act: (r: SessionRequest) => Promise<void>) =>
-      runnerIntakeAgent({ root: ROOT, model: "m", limits: LIMITS,
+      runnerIntakeAgent({ root: ROOT, limits: LIMITS,
         session: session(act) });
     await expect(mk(async () => {})(input)).rejects.toThrow(/no answer/);
     await expect(mk(async (r) => { await r.dispatch("reply",
       { say: "" }); })(input)).rejects.toThrow(/not the asked shape/);
   });
   it("answers only the first submission", async () => {
-    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+    const agent = runnerIntakeAgent({ root: ROOT,
       limits: LIMITS, session: session(async (r) => {
         await r.dispatch("reply", { say: "first" });
         await r.dispatch("reply", { say: "second" });
@@ -105,7 +105,7 @@ describe("the intake agent over the runner", () => {
 describe("the reviewer over the runner", () => {
   it("gives a verdict from the brief alone", async () => {
     const seen: SessionRequest[] = [];
-    const rv = runnerIntakeReviewer({ root: ROOT, model: "m",
+    const rv = runnerIntakeReviewer({ root: ROOT,
       limits: LIMITS, session: session(async (r) => {
         await r.dispatch("verdict", { enough: false,
           gaps: ["no photos held"] });
@@ -121,10 +121,11 @@ describe("the reviewer over the runner", () => {
   });
   it("is never stopped by its cost expectation (4ui)", async () => {
     const stats = newStats();
-    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+    const agent = runnerIntakeAgent({ root: ROOT,
       limits: { ...LIMITS, maxCostMicros: 1_000 },
       session: { run: async (r) => {
-        expect(r.limits.maxCostMicros).toBe(1_000);
+        // the speaker is on Opus: twice the Sonnet figure
+        expect(r.limits.maxCostMicros).toBe(2_000);
         await r.dispatch("reply", { say: "Hello." });
         return { reason: "finished", turns: 1, costMicros: 590_000,
           usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
@@ -133,5 +134,48 @@ describe("the reviewer over the runner", () => {
     expect(t.say).toBe("Hello.");
     expect(stats.failed).toBe(0);
     expect(stats.costMicros).toBe(590_000);
+  });
+});
+
+describe("the intake agent's own browser (LEDGER 5dq)", () => {
+  const browse = { open: async (a: string) => ({ text: `page ${a}`,
+    images: [] }), look: async (a: string, view: string) => ({
+    text: `look ${a} ${view}`, images: [{ path: "/p.png",
+      mediaType: "image/png" }] }),
+    search: async () => ({ text: "", images: [] }),
+    find: async () => ({ text: "", images: [] }) };
+
+  it("opens, looks and searches the web when it is given one",
+    async () => {
+      const seen: SessionRequest[] = [];
+      const agent = runnerIntakeAgent({ root: ROOT, limits: LIMITS,
+        session: session(async (r) => {
+          const a = await r.dispatch("web_open",
+            { address: "https://x.example/" });
+          expect(a.text).toMatch(/DATA from web_open/);
+          expect(a.text).toContain("page https://x.example/");
+          const b = await r.dispatch("web_look",
+            { address: "https://x.example/", view: "mobile" });
+          expect(b.images).toHaveLength(1);
+          await r.dispatch("reply", { say: "ok" });
+        }, seen) });
+      await agent({ ...input, browse });
+      expect(seen[0]!.tools.map((t) => t.name))
+        .toEqual(expect.arrayContaining(["web_open", "web_look"]));
+      // search is the host's, so that its words are checked and paid
+      expect(seen[0]!.native).toEqual([]);
+      expect(seen[0]!.system).toMatch(/your own browser/);
+    });
+
+  it("has none of it without a browser", async () => {
+    const seen: SessionRequest[] = [];
+    const agent = runnerIntakeAgent({ root: ROOT, limits: LIMITS,
+      session: session(async (r) => {
+        await r.dispatch("reply", { say: "ok" });
+      }, seen) });
+    await agent(input);
+    expect(seen[0]!.native).toEqual([]);
+    expect(seen[0]!.tools.map((t) => t.name)).not.toContain("web_open");
+    expect(seen[0]!.system).not.toMatch(/your own browser/);
   });
 });

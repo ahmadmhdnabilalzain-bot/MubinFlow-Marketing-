@@ -1,10 +1,10 @@
 # Optimisation plan template
 
 Artifact `optimisation-plan`. Producer: `performance-lead`. No sign-off:
-it is the weekly decision record, acted on by the SEO, PPC, CRO and
-CRM-email specialists, the Account Manager, the Project Manager and the
-Web Developer. Method: [weekly review](../playbooks/weekly-review.md).
-Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
+it is the weekly decision record, acted on by the SEO and PPC specialists, the
+Account Manager, the Project Manager and the Web Developer. Method: [weekly
+review](../playbooks/weekly-review.md). Worked example: [Daleel weekly
+plan](../examples/daleel-optimisation-plan.md).
 
 ```
 # Optimisation plan (`optimisation-plan`)
@@ -13,8 +13,8 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 - Version: v<n>, YYYY-MM-DD (one per week)
 - Author: `performance-lead`
 - Status: draft | superseded
-- Built from: `performance-report` v<n>, `lifecycle-report` v<n>,
-  `paid-report` v<n>, `ranking-report` v<n>, `budget-allocation` v<n>
+- Built from: `performance-report` v<n>, `paid-report` v<n>, `ranking-report`
+  v<n>, `budget-allocation` v<n>
 
 ## Week and verdict
 - Week: start and end dates (YYYY-MM-DD), UAE time.
@@ -77,12 +77,10 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
   status.
 
 ## Actions by specialist
-- One block per specialist (`seo-specialist`, `ppc-specialist`,
-  `cro-specialist`, `crm-email-specialist`), each with four parts:
-  do this week (exact object, exact edit, due date), do not touch,
-  report back (metric, day, format) and dependencies. An empty part
-  says "Nothing to report". The `crm-email-specialist` block is used
-  only for a client's own sends: we sell no email or WhatsApp campaigns.
+- One block per specialist (`seo-specialist`, `ppc-specialist`), each with
+  four parts: do this week (exact object, exact edit, due date), do not touch,
+  report back (metric, day, format) and dependencies. An empty part says
+  "Nothing to report".
 
 ## Message for the account manager
 - Verdict: one line.
@@ -99,8 +97,6 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 | --- | --- | --- |
 | `seo-specialist` | Actions in its block | YYYY-MM-DD |
 | `ppc-specialist` | Actions in its block | YYYY-MM-DD |
-| `cro-specialist` | Actions in its block | YYYY-MM-DD |
-| `crm-email-specialist` | Actions in its block | YYYY-MM-DD |
 | `account-manager` | Takes the message and asks to the client | YYYY-MM-DD |
 | `project-manager` | Updates dates and dependencies | YYYY-MM-DD |
 | `web-developer` | Page or tag work named in a block | YYYY-MM-DD |

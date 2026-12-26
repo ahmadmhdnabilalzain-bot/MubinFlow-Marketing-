@@ -2,8 +2,8 @@
 
 The month's plan for a social package (LEDGER 4ez, steps 7 and 8).
 
-- `planMix(pkg, findings)`: starts from the costing examples (9, 17,
-  30 posts) and moves up to a fifth of the month towards kinds where
+- `planMix(pkg, findings)`: starts from the sold mixes of org/packages.json (12,
+  24 posts) and moves up to a fifth of the month towards kinds where
   rivals are weak or the client has a gap. At least one motion piece.
 - `planPackage(pkg, writer, findings, topics)`: one `PieceSpec` per
   post. A `Writer` (an agent in production, recorded in tests) writes

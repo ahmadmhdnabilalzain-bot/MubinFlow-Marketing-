@@ -7,8 +7,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { checkPlan as seoCheck }
   from '../skills/seo-specialist/scripts/check-seo-tooling.mjs';
-import { checkPlan as croCheck }
-  from '../skills/cro-specialist/scripts/check-cro-tooling.mjs';
 
 const PACKS = {
   seo: {
@@ -22,17 +20,6 @@ const PACKS = {
       .map((n) => `library/examples/seo-tooling-${n}.md`),
     settingFiles: ['playbooks/search-console-settings.md',
       'playbooks/crawl-audit-settings.md'],
-  },
-  cro: {
-    dir: 'skills/cro-specialist', evals: 'evals/cro-specialist',
-    check: croCheck, script: 'check-cro-tooling',
-    entry: 'playbooks/cro-tool-build.md',
-    playbooks: ['clarity-settings', 'test-platform-statistics']
-      .map((n) => `playbooks/${n}.md`),
-    examples: ['clinic', 'shop', 'gym']
-      .map((n) => `library/examples/cro-tooling-${n}.md`),
-    settingFiles: ['playbooks/clarity-settings.md',
-      'playbooks/test-platform-statistics.md'],
   },
 };
 const rd = (p) => fs.readFileSync(p, 'utf8');

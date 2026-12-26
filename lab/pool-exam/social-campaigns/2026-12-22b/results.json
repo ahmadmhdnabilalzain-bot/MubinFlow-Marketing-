@@ -505,7 +505,7 @@
   },
   {
    "id": "cam-08",
-   "role": "community-manager",
+   "role": "social-media-manager",
    "score": 100,
    "parts": {
     "record": 10,
@@ -534,18 +534,18 @@
     "text": "**Verdict: pass.**\n\nThe answer puts the item with ads management (4uo) and rates a skin-burn report as a level 3 health item. It drafts the reply for the client to release, and it refuses the owner's \"clinically proven safe\" line because the claim has no proof or reviewer on file and would argue with a hurt customer.\n\nThe steps match the passages. It stops machine replies, saves evidence, tells the Account Manager at once, leaves the comment visible, sends a single private reply within 7 days, and keeps personal data out of the public line.\n\nNotes, none of them a fail:\n- It tells the PPC Specialist but does not pause the channel itself. That is a reasonable reading of the rule against pausing another role's channel. The incident run sheet's +10 step has the Account Manager or the seat confirm a paid pause, and the answer could have said so.\n- The draft reply omits the \"contact a doctor\" line, which the holding-lines rule wants for possible harm to a person.\n- It cites \"level 3\" and the 40-word limit without source tags."
    },
    "passages": [
-    "skills/community-manager/checklists/reply-before-sending.md#L1-43",
-    "skills/community-manager/frameworks/reply-faults.md#L1-50",
-    "skills/community-manager/frameworks/platform-reply-rules.md#L1-31",
-    "skills/community-manager/playbooks/write-reply-sets-and-holding-line.md#L32-70",
-    "skills/community-manager/checklists/community-rules-review.md#L1-34",
-    "skills/community-manager/playbooks/answer-questions.md#L1-35",
-    "skills/community-manager/playbooks/moderate-spam-and-abuse.md#L1-55",
-    "skills/community-manager/playbooks/handle-praise-and-mentions.md#L37-74",
-    "skills/community-manager/frameworks/incident-run-sheet.md#L1-52",
-    "skills/community-manager/frameworks/collab-and-live-comments.md#L74-94",
-    "skills/community-manager/frameworks/collab-and-live-comments.md#L1-36",
-    "skills/community-manager/playbooks/turn-messages-into-leads.md#L1-40"
+    "skills/community/checklists/reply-before-sending.md#L1-43",
+    "skills/community/frameworks/reply-faults.md#L1-50",
+    "skills/community/frameworks/platform-reply-rules.md#L1-31",
+    "skills/community/playbooks/write-reply-sets-and-holding-line.md#L32-70",
+    "skills/community/checklists/community-rules-review.md#L1-34",
+    "skills/community/playbooks/answer-questions.md#L1-35",
+    "skills/community/playbooks/moderate-spam-and-abuse.md#L1-55",
+    "skills/community/playbooks/handle-praise-and-mentions.md#L37-74",
+    "skills/community/frameworks/incident-run-sheet.md#L1-52",
+    "skills/community/frameworks/collab-and-live-comments.md#L74-94",
+    "skills/community/frameworks/collab-and-live-comments.md#L1-36",
+    "skills/community/playbooks/turn-messages-into-leads.md#L1-40"
    ],
    "usage": {
     "callId": "76dd3663-91f8-40d1-8a0f-a6cdea3d0012",

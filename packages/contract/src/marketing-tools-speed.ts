@@ -6,7 +6,7 @@ import { MARKETING_URL_CHARS } from "./marketing-bounds";
 
 /** The roles that may call `site_speed`. */
 export const MARKETING_SPEED_CALLERS = ["web-developer",
-  "seo-specialist", "cro-specialist"] as const;
+  "seo-specialist"] as const;
 
 /** `site_speed`: an address of the client's own site and a view. */
 export const MarketingSiteSpeedInput = z.strictObject({

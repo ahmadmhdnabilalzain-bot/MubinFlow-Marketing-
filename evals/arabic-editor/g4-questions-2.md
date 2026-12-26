@@ -55,7 +55,7 @@ File: `library/g4/legal-notice-arabic.md`
 
 ### Q27
 Type: expert
-A takaful brochure says `ستحصل على الفائض`. How is it fixed?
+A takaful web page says `ستحصل على الفائض`. How is it fixed?
 Expected answer: The surplus is the fund's result under the policy rule, not a
 promise: `قد تشارك في الفائض` with the policy's rule. Claim question to the
 compliance reader.

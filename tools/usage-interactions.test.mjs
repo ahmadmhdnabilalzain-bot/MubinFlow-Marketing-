@@ -18,7 +18,7 @@ const BASE = "https://mf-google-relay.mubinflow.workers.dev/"
 const real = globalThis.fetch;
 let root, dir, hits;
 const run = (fn) => withUsage({ job: "INT-ix", step: "image",
-  role: "ai-visibility", root }, fn);
+  role: "marketing-analyst", use: "engine-measure", root }, fn);
 const create = (extra = {}) => run(() => gatedFetch(`${BASE}interactions`,
   { method: "POST", body: JSON.stringify({ model: "models/"
     + "gemini-nano-banana-3", input: [{ type: "image", mime_type:

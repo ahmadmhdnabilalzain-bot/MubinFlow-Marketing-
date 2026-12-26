@@ -1,11 +1,11 @@
 {
-  "_from": "skills/colourist/examples/grade-pass-rimal.md",
+  "_from": "skills/colour-grading/examples/grade-pass-rimal.md",
   "envelope": {
     "artifact": "grade-pass",
     "client": "Rimal Roastery (fictional)",
     "version": 1,
     "date": "2027-02-11",
-    "author": "colourist",
+    "author": "film-editor",
     "status": "draft",
     "builtFrom": [
       {
@@ -17,7 +17,7 @@
     "openItems": [],
     "handOff": [
       {
-        "to": "film-editor",
+        "to": "quality-reviewer",
         "next": "Take the graded shots into the final"
       }
     ]

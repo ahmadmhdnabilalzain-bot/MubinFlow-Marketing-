@@ -55,13 +55,13 @@ Line numbers are those of the text as read.
 - docs/standards/skill-matrix-social-media-manager.md line 358: said "Spend is
   the owner's decision"; now "Spend needs the client's signed-in approval". Why:
   settled: client approves ad spend.
-- docs/standards/skill-matrix-sound-designer.md line 79: said "Gulf or standard,
+- docs/standards/skill-matrix-sound-design.md line 79: said "Gulf or standard,
   for the piece"; now formal Modern Standard; dialect only when the client asks.
   Why: settled Arabic answer.
-- docs/standards/skill-matrix-trend-analyst.md line 9: said points to
+- docs/standards/skill-matrix-trends.md line 9: said points to
   docs/assessment/audit-49/growth.md; now says the audit file is not in the
   repository. Why: link to a file that does not exist.
-- docs/standards/skill-matrix-trend-analyst.md line 195: said "and the EU
+- docs/standards/skill-matrix-trends.md line 195: said "and the EU
   transparency rules as read"; now removed. Why: UAE only.
 - docs/standards/skill-matrix-web.md line 96: said all space a multiple of 8;
   now 4 px base on a 4 and 8 scale. Why: settled design spacing answer.

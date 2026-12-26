@@ -4,8 +4,10 @@
 // `attempt-judge` (the quality reviewer's refusal of an attempt,
 // answered by the maker's next attempt). The reviewer's next verdict
 // confirms or asks again; the third refusal goes up.
+import { marketingRuling } from "@payroll/contract/ruling";
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
+  marketingSaid,
   marketingTalkActed, marketingTalkDue, marketingTalkHeld, marketingTalkUp,
   marketingTalkVerdict,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
@@ -19,7 +21,6 @@ import type { MakeAttempt } from "./make-attempts";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
 
-const clip = (s: string, n = 400) => s.length > n ? s.slice(0, n) : s;
 
 async function kept(store: MarketingStore, client: string, id: string):
   Promise<MarketingTalk | undefined> {
@@ -74,7 +75,7 @@ export async function marketingIntakeAsked(store: MarketingStore,
   if (marketingTalkDue(t)) {
     const words = c.words?.trim();
     const acted = words
-      ? marketingTalkActed(t, { words: clip(words, 600) }, c.at) : null;
+      ? marketingTalkActed(t, { words: marketingSaid(words) }, c.at) : null;
     if (!acted?.ok) return { open: [], silent: true };
     await save(store, acted.talk);
     return { open: [t.answer!], silent: false };
@@ -111,10 +112,10 @@ export async function marketingIntakeJudged(store: MarketingStore,
   if (t && ruler && t.ruler !== undefined && t.state !== "confirmed") {
     await save(store, t);
     const seats: MarketingTalkSeats = { have: ruler.have,
-      rule: async (x) => {
+      rule: marketingRuling(async (x) => {
         const r = await ruler.rule(x);
         return { words: r.words, stands: r.enough };
-      } };
+      }) };
     t = await marketingTalkUp(t, seats, () => c.at, async (x) => {
       const w = await save(store, x);
       if (!w.ok) throw new Error(`the talk was not stored: ${w.message}`);
@@ -179,7 +180,8 @@ export async function marketingAttemptOwes(env: MarketingToolEnv,
   const owed = t.state === "open" ? t.to
     : t.state === "answered" ? t.asker : null;
   return owed !== env.run.agent ? null : "a talk on this asset waits for "
-    + "you: give `words`, one sentence in your own words to the other seat";
+    + "you: give `words`, your own words to the other seat: each point, "
+    + "in full";
 }
 
 /** The maker's next attempt answers the reviewer's refusal. */
@@ -210,7 +212,7 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   const t = marketingTalkVerdict(was, { id, client: env.run.client,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
-    open: refused === null ? null : clip(refused.said),
+    open: refused === null ? null : marketingSaid(refused.said),
     ...(refused === null ? {} : { found: `Attempt ${a.attempt} of asset `
       + `${a.asset}, piece ${a.piece}, is refused: ${refused.cause}` }) });
   if (!t || (was && t === was)) return;

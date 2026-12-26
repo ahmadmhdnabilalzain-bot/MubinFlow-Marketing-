@@ -312,8 +312,8 @@ and learning log in words; the rest are the packs' own records.
   (`conform-and-interchange.md`). Rights and asset manifest: the
   delivery sheet's ids, source log, consent forms, licence records,
   AI-use list, prompt log.
-- QA: the review decision's scorecard and the check report. Test or
-  hypothesis: an `experiment-plan`; after release: the learning log.
+- QA: the review decision's scorecard and the check report. After
+  release: the learning log.
 - Earlier: `creative-brief`, production plan, reference sheet, claims
   log, `video-brief`, selects log, paper edit, mix sheet, grade notes,
   review export, revision log.

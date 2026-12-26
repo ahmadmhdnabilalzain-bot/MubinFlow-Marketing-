@@ -3,13 +3,13 @@
 Verified: 2026-12-14. Topic T37. The general clean-up rules are in
 [dialogue clean-up](../../../video-editing/dialogue-cleanup.md); this
 file adds the premix order, the filter settings that were measured, and
-the rule for when to stop and hand over to the sound-designer pack.
+the rule for when to stop and hand over to the sound-design pack.
 
 ## What a premix is
 
 A premix is the dialogue track made even enough that the cut can be
 judged: one level, no hum, no clicks, room tone under every join. It is
-not the final mix; the sound designer owns that. The editor fixes what
+not the final mix; the sound pass owns that. The edit fixes what
 would mislead the picture decisions, nothing more. [judgment]
 
 ## Method, in order
@@ -58,7 +58,7 @@ needed on the test signal). [S10900]
 
 - Voice with strong reverb: denoise does not remove room; re-record.
 - Wind or generator beat in a location take: ask for a replacement
-  line from the sound-designer pack's voice route.
+  line from the sound-design pack's voice route.
 - Arabic with emphatic consonants: de-essing is rarely needed; test
   before applying `deesser`.
 
@@ -70,7 +70,7 @@ worse than one at a higher setting; choose one.
 
 ## Hand-over
 
-Give the sound designer the unprocessed split tracks plus your premix
+Give the sound pass the unprocessed split tracks plus your premix
 as a guide, and a note of every filter and setting used.
 
 ## Choosing
@@ -81,6 +81,6 @@ as a guide, and a note of every filter and setting used.
   changed nothing, so it needs a stronger setting and a listen.
 - **`arnndn`** (speech model) fits voice over varied noise; needs a
   model file and a licence read for that file; not run here.
-- **The sound-designer pack** fits a hero film, a voice with reverb, any
+- **The sound-design pack** fits a hero film, a voice with reverb, any
   line the whole film hangs on. Do not spend filter time on a line that
   should be re-recorded.

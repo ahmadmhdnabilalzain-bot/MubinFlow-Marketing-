@@ -377,14 +377,6 @@ Each block gives its own retrieval date. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: BNPL data in credit reports from July 2026
-## S38
-- title: UAE issues more than 1,800 advertiser permits for influencers
-- publisher: The National
-- url: https://www.thenationalnews.com/news/uae/2025/09/10/uae-issues-more-than-1800-advertiser-permits-for-influencers
-- published: 2025-09-10
-- retrieved: 2026-12-06
-- tier: S
-- supports: advertiser permit for influencers exists
 ## S43
 - title: Hamdan bin Mohammed issues Resolution on free zone companies
 - publisher: Dubai Government Media Office

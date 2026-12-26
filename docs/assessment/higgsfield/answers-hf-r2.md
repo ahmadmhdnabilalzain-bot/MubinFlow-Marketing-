@@ -100,7 +100,7 @@ A real product is kept as a reference with roles, and the real
 packshot is composited at the end; the model never draws the label.
 "No words on the product" read two ways, both met: the model is
 asked for no lettering, and the label shows only as a blurred
-side-on shape until the final held frame, where the Compositor lays
+side-on shape until the final held frame, where the Film Editor lays
 the real photograph.
 
 Settings (all costly fields set): `mode` omni_reference;
@@ -130,7 +130,7 @@ side-on blur, no hand across the label).
 
 Estimate (2026-12-11): 15 s x 16 credits = 240 credits, about
 USD 11.80 an attempt (derived); two attempts 480 credits, about
-USD 23.50; plate 1.75 credits; compositor time is the real cost.
+USD 23.50; plate 1.75 credits; compositing time is the real cost.
 
 Accept rows: (1) tin shape, lid and proportions equal the client's
 photographs at 0 s and at the last frame; (2) the final composited
@@ -232,7 +232,7 @@ Style lock for the set: one weight, one corner, one grid, same
 three colours, count per icon.
 Mock-up: the plate (blank bag, sign or cup sleeve, empty where the
 mark goes) from GPT Image 2.6 Sunburst, quality high, ratio set.
-The real logo file is placed by the Compositor with matte and
+The real logo file is placed by the Film Editor with matte and
 shadow; the model never draws or redraws the logo.
 Estimate (2026-12-11): Recraft plain form USD 0.035 a picture
 (console, S97); six icons with one redo each, about USD 0.42; plate
@@ -259,7 +259,7 @@ keep two if they split. Claim today: nothing proven for
 Higgsfield's remover; we claim only the dated result on this photo.
 Placing: three generated plates (GPT Image 2.6 Sunburst, quality
 high), each with an empty space, locked camera, one light direction,
-a surface for the shadow, made at final size. The Compositor lays
+a surface for the shadow, made at final size. The Film Editor lays
 the cut-out with a shadow and a reflection; label stays the real
 pixels.
 Estimate (2026-12-11): cut-out under USD 0.10; plates 3 x 1.75

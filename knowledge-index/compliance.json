@@ -2,42 +2,39 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"66323ddf50",
+   "hash":"hb63b06feed",
    "tags":[
-   "read","claims","rules","client","data","media","client's","permits"
+   "read","claims","rules","client","client's","data","media","content"
   ],"sections":[
    [14,1,"Compliance (shared pack)"],
    [24,2,"Words to route on"],
-   [52,2,"How to use it"],
-   [59,2,"Operating principles"],
-   [78,2,"Definition of done"],
-   [89,2,"Router"],
-   [239,2,"Escalation"]
+   [51,2,"How to use it"],
+   [58,2,"Operating principles"],
+   [77,2,"Definition of done"],
+   [88,2,"Router"],
+   [232,2,"Escalation"]
   ]},
   {"file":
    "ads-in-ai-answers.md",
-   "hash":"65411f13ff",
+   "hash":"h1aab68f6b8",
    "tags":[
-   "page","categories","s127","google","listings","market","overviews",
+   "google","answers","overviews","planning","inside","mode","placements",
    "rules"
   ],"sections":[
-   [1,1,"Ads inside AI assistants and AI search"],
-   [14,2,"1. OpenAI (ChatGPT ads)"],
-   [67,2,"2. Google (AI Overviews and AI Mode)"],
-   [90,2,"3. Microsoft (Copilot and Bing AI Overviews)"],
-   [113,2,"4. Check before planning such a buy"],
-   [133,2,"5. Failure modes"],
-   [141,2,"6. Worked example (fictional)"],
-   [148,2,"Choosing"]
+   [1,1,"Ads inside AI search answers"],
+   [14,2,"1. Google (AI Overviews and AI Mode)"],
+   [37,2,"2. Check before planning such a buy"],
+   [51,2,"3. Failure modes"],
+   [58,2,"Choosing"]
   ]},
   {"file":
    "advertiser-and-creator-permits.md",
-   "hash":"4264adddae",
+   "hash":"h2741f027e2",
    "tags":[
-   "permits","licence","media","accounts","creators","posts","activity",
-   "need"
+   "permits","media","licence","accounts","activity","content","posts",
+   "s172"
   ],"sections":[
-   [1,1,"Permits for advertisers, creators and influencers"],
+   [1,1,"Permits for promotional posts"],
    [9,2,"Three different documents, often confused"],
    [22,2,"Legal basis"],
    [35,2,"Who needs the permit"],
@@ -46,17 +43,15 @@
    [123,2,"Who can hold it, and how an agency checks"],
    [160,2,"Penalties"],
    [189,2,"Emirate and free zone level"],
-   [214,2,"Scope"],
-   [221,2,"Operating procedure before any creator work"],
-   [234,2,"When the standard move is wrong"],
-   [246,2,"Worked example: Sahaab Skin Clinic (fictional)"],
-   [260,2,"Worked example: Daleel Home Care (fictional)"],
-   [268,2,"Hold the item and ask the client in writing when"],
-   [276,2,"Choosing"]
+   [212,2,"Scope"],
+   [219,2,"When the standard move is wrong"],
+   [229,2,"Worked example: Daleel Home Care (fictional)"],
+   [237,2,"Hold the item and ask the client in writing when"],
+   [244,2,"Choosing"]
   ]},
   {"file":
    "ai-generated-content.md",
-   "hash":"3a1ab26a39",
+   "hash":"h7109805287",
    "tags":[
    "labels","page","consent","real","rules","content","s101","file"
   ],"sections":[
@@ -72,7 +67,7 @@
   ]},
   {"file":
    "c2pa-labels-and-clauses.md",
-   "hash":"ffb34fca36",
+   "hash":"hffb34fca36",
    "tags":[
    "c2pa","assertion","ingredients","manifests","created","labels",
    "action","actions"
@@ -87,7 +82,7 @@
   ]},
   {"file":
    "central-bank-exact-clauses.md",
-   "hash":"498de3a8fb",
+   "hash":"h498de3a8fb",
    "tags":[
    "bank","outsourcing","board","plans","review","policy","central",
    "operations"
@@ -99,7 +94,7 @@
   ]},
   {"file":
    "central-bank-outsourcing-and-op-risk.md",
-   "hash":"ebe524f18c",
+   "hash":"hebe524f18c",
    "tags":[
    "banks","central","outsourcing","data","clients","board","insurers",
    "notice"
@@ -113,18 +108,18 @@
   ]},
   {"file":
    "change-watch.md",
-   "hash":"ec0dc7648c",
+   "hash":"h9cbc8cf725",
    "tags":[
-   "next","date","files","pages","rule","text","open","read"
+   "date","next","files","pages","rule","open","read","text"
   ],"sections":[
    [1,1,"Change watch: dated rule changes and how the pack stays…"],
    [11,2,"1. Rule changes found by the mastery build"],
-   [92,2,"2. How the pack stays current"],
-   [127,2,"Choosing"]
+   [83,2,"2. How the pack stays current"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "child-product-claims.md",
-   "hash":"e12e5f3b6c",
+   "hash":"he12e5f3b6c",
    "tags":[
    "test","claims","wording","first","products","record","standard",
    "naming"
@@ -138,7 +133,7 @@
   ]},
   {"file":
    "children-data.md",
-   "hash":"2e1cc661c2",
+   "hash":"h2e1cc661c2",
    "tags":[
    "data","list","consent","form","read","under-13","client","entry"
   ],"sections":[
@@ -151,9 +146,9 @@
   ]},
   {"file":
    "comparative-and-endorsements.md",
-   "hash":"f4336b840a",
+   "hash":"h8785ef4f71",
    "tags":[
-   "judgment","claim","reviews","client","advertising","date","label",
+   "judgment","claim","reviews","client","client's","advertising","date",
    "naming"
   ],"sections":[
    [1,1,"Comparative advertising, testimonials, reviews and endo…"],
@@ -162,14 +157,14 @@
    [58,2,"3. Comparative advertising"],
    [78,2,"4. Testimonials and case studies"],
    [99,2,"5. Reviews and ratings"],
-   [121,2,"6. Influencers: disclosure"],
-   [155,2,"7. Worked example (fictional)"],
-   [174,2,"8. Hold the item and ask the client in writing when"],
-   [186,2,"Choosing"]
+   [121,2,"6. Paid relationships: disclosure"],
+   [149,2,"7. Worked example (fictional)"],
+   [168,2,"8. Hold the item and ask the client in writing when"],
+   [180,2,"Choosing"]
   ]},
   {"file":
    "consumer-protection.md",
-   "hash":"03ddd68ebd",
+   "hash":"h03ddd68ebd",
    "tags":[
    "price","consumer","claims","discount","judgment","goods","regulation",
    "client"
@@ -190,7 +185,7 @@
   ]},
   {"file":
    "content-provenance-c2pa-iptc.md",
-   "hash":"9617a585e9",
+   "hash":"h9617a585e9",
    "tags":[
    "c2pa","manifests","file","content","tool","s30814","binding","edits"
   ],"sections":[
@@ -205,7 +200,7 @@
   ]},
   {"file":
    "content-types-and-disclosure.md",
-   "hash":"4eac0f3863",
+   "hash":"hf5217edd49",
    "tags":[
    "label","post","brand","product","sponsored","files","creator","first"
   ],"sections":[
@@ -214,33 +209,33 @@
    [57,2,"2. Four questions that sort a piece"],
    [75,2,"3. What each kind must carry"],
    [97,2,"4. Disclosure on each platform"],
-   [151,2,"5. Common cases"],
-   [172,2,"6. Failure modes"],
-   [186,2,"7. Worked example (fictional)"],
-   [203,2,"Choosing"]
+   [146,2,"5. Common cases"],
+   [167,2,"6. Failure modes"],
+   [181,2,"7. Worked example (fictional)"],
+   [198,2,"Choosing"]
   ]},
   {"file":
    "cookies-and-tracking.md",
-   "hash":"0d0020a782",
+   "hash":"h7eb0fc6154",
    "tags":[
-   "consent","data","judgment","banner","client","tags","page","rule"
+   "consent","data","judgment","banner","client","tags","page","mode"
   ],"sections":[
    [1,1,"Cookies, pixels and tracking consent"],
    [9,2,"1. What the UAE law actually says"],
    [73,2,"2. Which standard to build to"],
    [105,2,"3. Pixels, conversion APIs and server-side tagging"],
-   [139,2,"4. Consent Mode v2"],
-   [181,2,"Choosing: basic or advanced consent mode, and the banner"],
-   [196,2,"5. Banner design: decision rules"],
-   [224,2,"6. Retention"],
-   [240,2,"7. Children"],
-   [253,2,"8. Audit order when tracking is \"broken\" or \"risky\""],
-   [267,2,"9. Worked mini-examples (fictional clients)"],
-   [288,2,"10. Hold the item and ask the client in writing"]
+   [137,2,"4. Consent Mode v2"],
+   [179,2,"Choosing: basic or advanced consent mode, and the banner"],
+   [194,2,"5. Banner design: decision rules"],
+   [222,2,"6. Retention"],
+   [238,2,"7. Children"],
+   [251,2,"8. Audit order when tracking is \"broken\" or \"risky\""],
+   [265,2,"9. Worked mini-examples (fictional clients)"],
+   [286,2,"10. Hold the item and ask the client in writing"]
   ]},
   {"file":
    "copyright-performers-and-recordings.md",
-   "hash":"d3f03e337e",
+   "hash":"hd3f03e337e",
    "tags":[
    "rights","recordings","licence","performers","years","performance",
    "available","music"
@@ -254,7 +249,7 @@
   ]},
   {"file":
    "data-breach-communications.md",
-   "hash":"32d6a5c11c",
+   "hash":"h32d6a5c11c",
    "tags":[
    "client","client's","data","posts","hours","judgment","done","agency"
   ],"sections":[
@@ -270,7 +265,7 @@
   ]},
   {"file":
    "data-protection-choosing.md",
-   "hash":"547ae193c0",
+   "hash":"h547ae193c0",
    "tags":[
    "consent","list","action","data","difc","marketing","basis","holds"
   ],"sections":[
@@ -279,9 +274,9 @@
   ]},
   {"file":
    "data-protection.md",
-   "hash":"1dc101abac",
+   "hash":"hb812b2ce2e",
    "tags":[
-   "data","consent","health","pdpl","difc","judgment","marketing","list"
+   "data","consent","health","pdpl","difc","judgment","list","marketing"
   ],"sections":[
    [1,1,"Personal data: which regime, what consent, what to stop…"],
    [8,2,"1. The three regimes and which one binds a client"],
@@ -298,7 +293,7 @@
   ]},
   {"file":
    "digital-accessibility.md",
-   "hash":"5df0d64f03",
+   "hash":"h5df0d64f03",
    "tags":[
    "text","wcag","judgment","page","accessibility","s154","building",
    "captions"
@@ -314,7 +309,7 @@
   ]},
   {"file":
    "e-invoicing-agency-invoices.md",
-   "hash":"12423914db",
+   "hash":"h12423914db",
    "tags":[
    "invoices","decisions","agency","s150","system","months","notes",
    "dates"
@@ -333,7 +328,7 @@
   ]},
   {"file":
    "education-advertising.md",
-   "hash":"549b8a79eb",
+   "hash":"h549b8a79eb",
    "tags":[
    "khda","approval","dubai","school","advert","approving","needs",
    "advertising"
@@ -352,38 +347,28 @@
    [205,2,"Choosing"]
   ]},
   {"file":
-   "electronic-marketing-choosing.md",
-   "hash":"e0ec939c07",
-   "tags":[
-   "consent","section","calls","picks","channel","record","rules","send"
-  ],"sections":[
-   [3,1,"Electronic marketing: choosing the channel and the send"],
-   [12,2,"Choosing"],
-   [44,2,"Traps"]
-  ]},
-  {"file":
    "electronic-marketing.md",
-   "hash":"f593cd09a4",
+   "hash":"h56720a31be",
    "tags":[
-   "marketing","calls","number","consent","text","sending","senders",
-   "messages"
+   "marketing","calls","number","consent","text","sending","messages",
+   "senders"
   ],"sections":[
    [3,1,"Electronic marketing: SMS, calls, email, WhatsApp"],
-   [11,2,"1. Which instrument applies (check in this order)"],
-   [32,2,"2. Telemarketing rules (Cabinet Resolution 56 of 2024)"],
-   [68,2,"3. The Do Not Call Registry"],
-   [81,2,"4. SMS: what TDRA says, and what it leaves to the telcos"],
-   [170,2,"5. Email"],
-   [199,2,"6. WhatsApp Business messaging as applied in the UAE"],
-   [220,2,"6b. WhatsApp platform changes (read 2026-12-10)"],
-   [260,2,"7. Evidence to keep (opt-in file)"],
-   [269,2,"8. When a complaint or regulator query arrives"],
-   [278,2,"9. Hold the item and ask the client in writing"],
-   [286,2,"10. Worked example: Rimal Roastery (fictional)"]
+   [9,2,"1. Which instrument applies (check in this order)"],
+   [30,2,"2. Telemarketing rules (Cabinet Resolution 56 of 2024)"],
+   [66,2,"3. The Do Not Call Registry"],
+   [79,2,"4. SMS: what TDRA says, and what it leaves to the telcos"],
+   [162,2,"5. Email"],
+   [192,2,"6. WhatsApp Business messaging as applied in the UAE"],
+   [213,2,"6b. WhatsApp platform changes (read 2026-12-10)"],
+   [251,2,"7. Evidence to keep (opt-in file)"],
+   [260,2,"8. When a complaint or regulator query arrives"],
+   [269,2,"9. Hold the item and ask the client in writing"],
+   [277,2,"10. Worked example: Rimal Roastery (fictional)"]
   ]},
   {"file":
    "financial-promotion-regimes.md",
-   "hash":"f4a6af7ad4",
+   "hash":"h5d39d69c7c",
    "tags":[
    "marketing","promotion","financial","activities","licensed","rules",
    "assets","clearly"
@@ -395,53 +380,53 @@
    [100,2,"4. VARA (Dubai, virtual assets)"],
    [168,2,"5. DFSA (DIFC)"],
    [201,2,"6. ADGM (FSRA)"],
-   [216,2,"7. Finfluencers (federal)"],
-   [240,2,"Choosing"]
+   [216,2,"7. People who give recommendations (federal)"],
+   [222,2,"Choosing"]
   ]},
   {"file":
    "financial-promotion.md",
-   "hash":"41b9e08c62",
+   "hash":"h20b789f769",
    "tags":[
-   "licence","client","product","judgment","licensed","marketing","vara",
-   "agency"
+   "licence","client","product","licensed","agency","marketing","vara",
+   "judgment"
   ],"sections":[
    [1,1,"Financial promotion: working rules for a marketing agen…"],
    [12,2,"1. First question: who may promote this, and from where?"],
    [34,2,"2. Which regulator, by product [judgment unless tagged]"],
    [57,2,"3. Intake: obtain these from the client before drafting"],
-   [78,2,"4. Claims you never write"],
-   [101,2,"5. Risk warnings and licence display"],
-   [120,2,"6. Unlicensed parties and what the agency must not do"],
-   [136,2,"7. Finfluencers and paid creators"],
-   [155,2,"8. Decision rules: when to hold the item and ask the cl…"],
-   [180,2,"9. Worked example (fictional client)"],
-   [201,2,"10. If results or approvals go wrong"],
-   [210,2,"Choosing"]
+   [76,2,"4. Claims you never write"],
+   [99,2,"5. Risk warnings and licence display"],
+   [118,2,"6. Unlicensed parties and what the agency must not do"],
+   [134,2,"7. Paid voices"],
+   [140,2,"8. Decision rules: when to hold the item and ask the cl…"],
+   [165,2,"9. Worked example (fictional client)"],
+   [186,2,"10. If results or approvals go wrong"],
+   [195,2,"Choosing"]
   ]},
   {"file":
    "food-supplements-cosmetics.md",
-   "hash":"c83bc8e791",
+   "hash":"h93c46efbcf",
    "tags":[
-   "claims","products","halal","food","cosmetics","needs","drink",
-   "adverts"
+   "claims","products","halal","cosmetics","needs","food","drink",
+   "healthy"
   ],"sections":[
    [1,1,"Food, supplements and cosmetics"],
    [10,2,"Who decides (check first)"],
-   [30,2,"Dubai Municipality: pre-approval of adverts"],
-   [52,2,"Food: claims and \"healthy\""],
-   [99,2,"Halal claims"],
-   [119,2,"Organic and \"natural\""],
-   [137,2,"Dietary supplements"],
-   [166,2,"Slimming and weight-loss claims"],
-   [179,2,"Energy drinks"],
-   [197,2,"Cosmetics"],
-   [223,2,"Mini worked example (fictional)"],
-   [240,2,"Stop rules"],
-   [249,2,"Choosing"]
+   [25,2,"Dubai Municipality: pre-approval of adverts"],
+   [42,2,"Food: claims and \"healthy\""],
+   [83,2,"Halal claims"],
+   [103,2,"Organic and \"natural\""],
+   [121,2,"Dietary supplements"],
+   [150,2,"Slimming and weight-loss claims"],
+   [163,2,"Energy drinks"],
+   [181,2,"Cosmetics"],
+   [207,2,"Mini worked example (fictional)"],
+   [224,2,"Stop rules"],
+   [233,2,"Choosing"]
   ]},
   {"file":
    "free-delivery-and-dated-claims.md",
-   "hash":"76151c9a7c",
+   "hash":"h76151c9a7c",
    "tags":[
    "date","free","delivery","days","order","promise","client","roast"
   ],"sections":[
@@ -458,10 +443,10 @@
   ]},
   {"file":
    "healthcare-advertising.md",
-   "hash":"fac30b4332",
+   "hash":"h3107f70d65",
    "tags":[
-   "patients","medical","facility","products","licence","clinics","posts",
-   "claims"
+   "patients","facility","medical","licence","products","clinics",
+   "claims","doctors"
   ],"sections":[
    [1,1,"Healthcare advertising"],
    [10,2,"Which regulator decides (check first)"],
@@ -470,17 +455,17 @@
    [86,2,"Claims the standard rules out (Dubai)"],
    [117,2,"Before-and-after images"],
    [139,2,"Doctor reviews, testimonials, patient content"],
-   [157,2,"Doctors, influencers and creators"],
-   [184,2,"Medical products: prescription medicines, botox, fillers"],
-   [210,2,"Mini worked example (fictional)"],
-   [229,2,"Stop rules (ask the client in writing)"],
-   [241,2,"Patient-data link"],
-   [250,2,"Gaps"],
-   [257,2,"Choosing"]
+   [157,2,"Doctors and the facility"],
+   [176,2,"Medical products: prescription medicines, botox, fillers"],
+   [202,2,"Mini worked example (fictional)"],
+   [221,2,"Stop rules (ask the client in writing)"],
+   [233,2,"Patient-data link"],
+   [242,2,"Gaps"],
+   [249,2,"Choosing"]
   ]},
   {"file":
    "ip-and-likeness-more.md",
-   "hash":"98c72dec7e",
+   "hash":"hc0bd5921d8",
    "tags":[
    "judgment","flag","public","rule","client","films","person","without"
   ],"sections":[
@@ -498,9 +483,9 @@
   ]},
   {"file":
    "ip-and-likeness.md",
-   "hash":"f560ba6e4e",
+   "hash":"hded3b58082",
    "tags":[
-   "judgment","client","licence","marks","music","asset","writing",
+   "judgment","client","marks","licence","music","asset","writing",
    "image"
   ],"sections":[
    [3,1,"Intellectual property: marks, copyright, music, stock, …"],
@@ -509,15 +494,15 @@
    [71,2,"3. Trade marks"],
    [109,2,"4. Stock images, templates and fonts"],
    [134,2,"5. Music in social videos"],
-   [176,2,"6. UGC, reposts and influencer content"],
-   [194,2,"7. Landmarks and branded buildings"],
-   [217,2,"8. Decision rules"],
-   [243,2,"9. Worked example (fictional)"],
-   [264,2,"Choosing"]
+   [176,2,"6. Reposts and customer content"],
+   [192,2,"7. Landmarks and branded buildings"],
+   [215,2,"8. Decision rules"],
+   [241,2,"9. Worked example (fictional)"],
+   [262,2,"Choosing"]
   ]},
   {"file":
    "labour-and-admin-dates.md",
-   "hash":"a6c9773854",
+   "hash":"ha6c9773854",
    "tags":[
    "years","client","creator","dates","days","freelancer","gratuity",
    "packs"
@@ -530,7 +515,7 @@
   ]},
   {"file":
    "licence-record.md",
-   "hash":"3b22477dbc",
+   "hash":"h95525447ed",
    "tags":[
    "licence","asset","paid","record","date","client","term","logos"
   ],"sections":[
@@ -539,16 +524,16 @@
    [30,2,"2. The fields"],
    [78,2,"3. Reading a licence: rules"],
    [95,2,"4. By asset type: what usually goes wrong"],
-   [135,2,"5. AI-generated assets: the tool's terms are the licence"],
-   [161,2,"6. Expiry and the live-content rule"],
-   [175,2,"7. The record as a template"],
-   [198,2,"8. Failure modes"],
-   [212,2,"9. Worked example (fictional)"],
-   [227,2,"Choosing the record depth"]
+   [134,2,"5. AI-generated assets: the tool's terms are the licence"],
+   [160,2,"6. Expiry and the live-content rule"],
+   [174,2,"7. The record as a template"],
+   [197,2,"8. Failure modes"],
+   [211,2,"9. Worked example (fictional)"],
+   [226,2,"Choosing the record depth"]
   ]},
   {"file":
    "map-of-regulators.md",
-   "hash":"4ab17d46db",
+   "hash":"h4ab17d46db",
    "tags":[
    "media","authority","files","zone","council","licensed","content",
    "name"
@@ -570,7 +555,7 @@
   ]},
   {"file":
    "media-access-and-retention.md",
-   "hash":"c358a0a46b",
+   "hash":"hd5d3ef44a7",
    "tags":[
    "data","files","keep","recordings","rule","copies","deletion","access"
   ],"sections":[
@@ -588,7 +573,7 @@
   ]},
   {"file":
    "media-content-standards.md",
-   "hash":"efcbe5c7d4",
+   "hash":"hefcbe5c7d4",
    "tags":[
    "content","article","client","media","judgment","rules","claims",
    "item"
@@ -609,21 +594,21 @@
   ]},
   {"file":
    "minors-capacity-and-age-rules.md",
-   "hash":"df4684cb29",
+   "hash":"hd4fbc2a58a",
    "tags":[
-   "dates","rule","social","account","data","judgment","media",
-   "permission"
+   "dates","rule","social","data","judgment","media","permission",
+   "platforms"
   ],"sections":[
    [3,1,"Minors: legal age, parental permission and the social m…"],
    [17,2,"1. The age of full capacity is now 18"],
    [50,2,"2. What a person under 18 may do (agency reading)"],
    [65,2,"3. Parental permission in practice"],
    [81,2,"4. Social media: under 15 may not hold accounts"],
-   [123,2,"5. What to write in terms, forms and briefs"]
+   [120,2,"5. What to write in terms, forms and briefs"]
   ]},
   {"file":
    "music-and-broadcast-rights.md",
-   "hash":"39ba1b2774",
+   "hash":"h39ba1b2774",
    "tags":[
    "music","licence","venue","fees","rights","libraries","licenses",
    "s157"
@@ -641,7 +626,7 @@
   ]},
   {"file":
    "national-symbols-and-sacred-text.md",
-   "hash":"9a46f34cf5",
+   "hash":"h9a46f34cf5",
    "tags":[
    "flag","emblem","items","read","rules","client","name","national"
   ],"sections":[
@@ -654,7 +639,7 @@
   ]},
   {"file":
    "online-content-cybercrime.md",
-   "hash":"0f780e87fa",
+   "hash":"ha38f5bf066",
    "tags":[
    "content","posts","comments","page","public","client","publishing",
    "order"
@@ -672,23 +657,8 @@
    [207,2,"Choosing"]
   ]},
   {"file":
-   "outdoor-and-site-permits.md",
-   "hash":"2387d799d7",
-   "tags":[
-   "site","permits","dubai","unverified","holds","owner","read","s136"
-  ],"sections":[
-   [1,1,"Outdoor and site permits: who holds what"],
-   [16,2,"1. Dubai"],
-   [48,3,"Dubai content guidelines (17 October 2026)"],
-   [64,2,"2. Abu Dhabi"],
-   [82,2,"3. Northern emirates"],
-   [92,2,"4. Who applies, and lead times"],
-   [107,2,"5. Hold the item and ask the client in writing when"],
-   [117,2,"Choosing"]
-  ]},
-  {"file":
    "people-consent-in-media.md",
-   "hash":"fbb72b97a3",
+   "hash":"hfbb72b97a3",
    "tags":[
    "person","voice","consent","release","judgment","never","recorded",
    "form"
@@ -705,21 +675,21 @@
   ]},
   {"file":
    "permit-chain-check.md",
-   "hash":"7df3424385",
+   "hash":"h5fc6b89553",
    "tags":[
-   "number","permit","account","record","date","licence","client",
-   "creator"
+   "number","permit","account","licence","record","client","creator",
+   "date"
   ],"sections":[
    [1,1,"Permit chain check"],
    [16,2,"The chain"],
-   [58,2,"Creator line, re-read 2026-12-14"],
-   [70,2,"The sign-off lines"],
-   [81,2,"Choosing the depth of the check"],
-   [94,2,"When the standard move is wrong"]
+   [53,2,"Creator line, re-read 2026-12-14"],
+   [65,2,"The sign-off lines"],
+   [76,2,"Choosing the depth of the check"],
+   [89,2,"When the standard move is wrong"]
   ]},
   {"file":
    "platform-ad-policies-meta-formats.md",
-   "hash":"2b3d0ae469",
+   "hash":"hc58ddc9b4d",
    "tags":[
    "real","check","file","person","judgment","meta","claims","formats"
   ],"sections":[
@@ -733,7 +703,7 @@
   ]},
   {"file":
    "platform-ad-policies-meta-google-more.md",
-   "hash":"04c4d85cf6",
+   "hash":"h04c4d85cf6",
    "tags":[
    "pages","answer","listings","account","google","content","appealed",
    "opened"
@@ -758,7 +728,7 @@
   ]},
   {"file":
    "platform-ad-policies-meta-google.md",
-   "hash":"191645d430",
+   "hash":"h3219cfde2f",
    "tags":[
    "meta","products","pages","lists","rules","restricted","targeting",
    "alcohol"
@@ -785,7 +755,7 @@
   ]},
   {"file":
    "platform-ad-policies-other.md",
-   "hash":"6af359911a",
+   "hash":"h6af359911a",
    "tags":[
    "pages","tiktok","allowed","approval","snap","content","need","s105"
   ],"sections":[
@@ -800,7 +770,7 @@
   ]},
   {"file":
    "preflight-check.md",
-   "hash":"1e7cc360f3",
+   "hash":"hca50aece42",
    "tags":[
    "gate","done","client","item","permits","record","file","read"
   ],"sections":[
@@ -819,7 +789,7 @@
   ]},
   {"file":
    "private-data-in-media.md",
-   "hash":"ba046302c7",
+   "hash":"hba046302c7",
    "tags":[
    "recordings","data","number","name","check","file","screen","shows"
   ],"sections":[
@@ -838,7 +808,7 @@
   ]},
   {"file":
    "promises-and-own-terms.md",
-   "hash":"0ff3b459cf",
+   "hash":"h0ff3b459cf",
    "tags":[
    "terms","policy","refund","client's","words","delivery","warranty",
    "badge"
@@ -852,10 +822,10 @@
   ]},
   {"file":
    "promotions-and-competitions.md",
-   "hash":"bddb95d3ff",
+   "hash":"hea77f26cd3",
    "tags":[
-   "permit","prize","promotions","draws","date","judgment","needs",
-   "dubai"
+   "permit","prize","promotions","draws","date","needs","dubai",
+   "judgment"
   ],"sections":[
    [1,1,"Promotions, competitions, raffles and sales events"],
    [11,2,"1. The rule in one line"],
@@ -865,14 +835,14 @@
    [110,2,"5. Free zones and ADGM"],
    [132,2,"6. Lead times and how to apply"],
    [148,2,"7. Social-media giveaways and competitions"],
-   [170,2,"8. Failure modes"],
-   [182,2,"9. Worked example (fictional)"],
-   [200,2,"10. Hold the item and ask the client in writing when"],
-   [215,2,"Choosing"]
+   [167,2,"8. Failure modes"],
+   [179,2,"9. Worked example (fictional)"],
+   [196,2,"10. Hold the item and ask the client in writing when"],
+   [211,2,"Choosing"]
   ]},
   {"file":
    "property-advertising-permits.md",
-   "hash":"5f8f94d74d",
+   "hash":"hfc4f457a68",
    "tags":[
    "permits","property","project","advert","advertising","pages","client",
    "unverified"
@@ -891,7 +861,7 @@
   ]},
   {"file":
    "restricted-categories-more.md",
-   "hash":"dd7f73e31f",
+   "hash":"h799cad0177",
    "tags":[
    "client","rule","gaming","judgment","gcgra","lotteries","alcohol",
    "federal"
@@ -910,7 +880,7 @@
   ]},
   {"file":
    "restricted-categories.md",
-   "hash":"a8302eed42",
+   "hash":"ha8a8bb9438",
    "tags":[
    "tobacco","judgment","alcohol","promotion","advertising","media",
    "client","licensed"
@@ -918,33 +888,16 @@
    [3,1,"Restricted categories: alcohol, tobacco, shisha and vap…"],
    [10,2,"1. The rule that decides most cases"],
    [37,2,"2. Alcohol"],
-   [73,2,"3. Tobacco and tobacco-related goods"],
-   [118,2,"4. Shisha"],
-   [143,2,"5. Vaping and e-cigarettes"],
-   [173,2,"6. Worked example (fictional client)"],
-   [188,2,"7. Sources of drift"],
-   [196,2,"Choosing"]
-  ]},
-  {"file":
-   "sms-sender-ids-and-opt-out.md",
-   "hash":"488b593da2",
-   "tags":[
-   "consent","operator","text","marketing","sending","number","sender",
-   "policy"
-  ],"sections":[
-   [3,1,"Marketing SMS: sender IDs, opt-out and the sending wind…"],
-   [17,2,"1. The rules in one list"],
-   [58,2,"2. What counts as marketing"],
-   [65,2,"3. The two clocks for a client text"],
-   [74,2,"4. Sender ID registration (operator rules)"],
-   [130,2,"5. The consent file the operator takes"],
-   [149,2,"6. Blocking codes and complaints"],
-   [163,2,"7. Caller name on calls (Kashif)"],
-   [173,2,"8. Traps and one example"]
+   [70,2,"3. Tobacco and tobacco-related goods"],
+   [115,2,"4. Shisha"],
+   [140,2,"5. Vaping and e-cigarettes"],
+   [170,2,"6. Worked example (fictional client)"],
+   [185,2,"7. Sources of drift"],
+   [193,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
-   "hash":"7ec0e9abeb",
+   "hash":"hfd074fc9c7",
    "tags":[
    "published","https","publisher","retrieved","supports","title","tier",
    "media"
@@ -1077,143 +1030,130 @@
    [1081,2,"S125"],
    [1091,2,"S126"],
    [1101,2,"S127"],
-   [1111,2,"S128"],
-   [1121,2,"S129"],
-   [1130,2,"S130"],
-   [1139,2,"S131"],
-   [1148,2,"S132"],
-   [1158,2,"S133"],
-   [1168,2,"S134"],
-   [1177,2,"S135"],
-   [1187,2,"S136"],
-   [1198,2,"S137"],
-   [1207,2,"S138"],
-   [1216,2,"S139"],
-   [1225,2,"S140"],
-   [1234,2,"S144"],
-   [1243,2,"S145"],
-   [1252,2,"S146"],
-   [1261,2,"S147"],
-   [1271,2,"S148"],
-   [1280,2,"S149"],
-   [1290,2,"S150"],
-   [1300,2,"S151"],
-   [1311,2,"S152"],
-   [1321,2,"S153"],
-   [1332,2,"S154"],
-   [1342,2,"S155"],
-   [1351,2,"S156"],
-   [1361,2,"S157"],
-   [1371,2,"S158"],
-   [1382,2,"S159"],
-   [1392,2,"S160"],
-   [1403,2,"S161"],
-   [1414,2,"S162"],
-   [1425,2,"S163"],
-   [1436,2,"S169"],
-   [1446,2,"S170"],
-   [1456,2,"S171"],
-   [1468,2,"S172"],
-   [1479,2,"S173"],
-   [1489,2,"S174"],
-   [1499,2,"S175"],
-   [1510,2,"S176"],
-   [1519,2,"S177"],
-   [1528,2,"S178"],
-   [1538,2,"S184"],
-   [1549,2,"S185"],
-   [1559,2,"S186"],
-   [1569,2,"S187"],
-   [1579,2,"S188"],
-   [1589,2,"S189"],
-   [1599,2,"S196"],
-   [1611,2,"S197"],
-   [1621,2,"S200"],
-   [1632,2,"S8900"],
-   [1642,2,"S14205"],
-   [1653,2,"S14206"],
-   [1663,2,"S14200"],
-   [1674,2,"S14201"],
-   [1685,2,"S14202"],
-   [1696,2,"S14203"],
-   [1706,2,"S14204"],
-   [1718,2,"S14207"],
-   [1728,2,"S14208"],
-   [1738,2,"S14209"],
-   [1749,2,"S14210"],
-   [1760,2,"S14211"],
-   [1771,2,"S14212"],
-   [1783,2,"S14213"],
-   [1793,2,"S18400"],
-   [1805,2,"S18401"],
-   [1817,2,"S18402"],
-   [1827,2,"S18403"],
-   [1840,2,"S18404"],
-   [1854,2,"S18405"],
-   [1867,2,"S18406"],
-   [1879,2,"S18407"],
-   [1890,2,"S18410"],
-   [1902,2,"S18411"],
-   [1913,2,"S18412"],
-   [1924,2,"S18413"],
-   [1935,2,"S18414"],
-   [1945,2,"S18415"],
-   [1955,2,"S19912"],
-   [1966,2,"S19913"],
-   [1977,2,"S19914"],
-   [1989,2,"S19915"],
-   [1999,2,"S19916"],
-   [2011,2,"S19917"],
-   [2022,2,"S19918"],
-   [2034,2,"S19919"],
-   [2045,2,"S19920"],
-   [2058,2,"S19921"],
-   [2068,2,"S19922"],
-   [2078,2,"S19923"],
-   [2088,2,"S19924"],
-   [2099,2,"S19926"],
-   [2112,2,"S30600"],
-   [2124,2,"S30601"],
-   [2136,2,"S30602"],
-   [2148,2,"S30603"],
-   [2157,2,"S30606"],
-   [2169,2,"S30607"],
-   [2179,2,"S30610"],
-   [2190,2,"S30800"],
-   [2203,2,"S30801"],
-   [2215,2,"S30802"],
-   [2226,2,"S30803"],
-   [2237,2,"S30804"],
-   [2249,2,"S30805"],
-   [2259,2,"S30806"],
-   [2270,2,"S30807"],
-   [2280,2,"S30808"],
-   [2290,2,"S30809"],
-   [2300,2,"S30810"],
-   [2310,2,"S30811"],
-   [2320,2,"S30812"],
-   [2331,2,"S30813"],
-   [2342,2,"S30814"],
-   [2353,2,"S30815"],
-   [2362,2,"S30816"],
-   [2373,2,"S30817"],
-   [2384,2,"S37100"],
-   [2398,2,"S37101"],
-   [2409,2,"S37102"],
-   [2421,2,"S39300"],
-   [2445,2,"S39301"],
-   [2474,2,"S39302"],
-   [2519,2,"S39303"],
-   [2532,2,"S39304"],
-   [2543,2,"S39305"],
-   [2554,2,"S39306"],
-   [2563,2,"S39307"],
-   [2572,2,"S39308"],
-   [2581,2,"S39309"]
+   [1111,2,"S130"],
+   [1120,2,"S131"],
+   [1129,2,"S132"],
+   [1139,2,"S133"],
+   [1149,2,"S134"],
+   [1158,2,"S140"],
+   [1167,2,"S144"],
+   [1176,2,"S145"],
+   [1185,2,"S146"],
+   [1194,2,"S147"],
+   [1204,2,"S148"],
+   [1213,2,"S149"],
+   [1223,2,"S150"],
+   [1233,2,"S151"],
+   [1244,2,"S152"],
+   [1254,2,"S153"],
+   [1265,2,"S154"],
+   [1275,2,"S155"],
+   [1284,2,"S156"],
+   [1294,2,"S157"],
+   [1304,2,"S158"],
+   [1315,2,"S159"],
+   [1325,2,"S160"],
+   [1336,2,"S161"],
+   [1347,2,"S162"],
+   [1358,2,"S163"],
+   [1369,2,"S169"],
+   [1379,2,"S170"],
+   [1389,2,"S171"],
+   [1401,2,"S172"],
+   [1412,2,"S173"],
+   [1422,2,"S174"],
+   [1432,2,"S175"],
+   [1443,2,"S176"],
+   [1452,2,"S177"],
+   [1461,2,"S178"],
+   [1471,2,"S184"],
+   [1482,2,"S185"],
+   [1492,2,"S186"],
+   [1502,2,"S187"],
+   [1512,2,"S188"],
+   [1522,2,"S189"],
+   [1532,2,"S196"],
+   [1544,2,"S197"],
+   [1554,2,"S200"],
+   [1565,2,"S14205"],
+   [1576,2,"S14206"],
+   [1586,2,"S14200"],
+   [1597,2,"S14201"],
+   [1608,2,"S14202"],
+   [1619,2,"S14203"],
+   [1629,2,"S14204"],
+   [1641,2,"S14207"],
+   [1651,2,"S14208"],
+   [1661,2,"S14209"],
+   [1672,2,"S14210"],
+   [1683,2,"S14211"],
+   [1694,2,"S14212"],
+   [1706,2,"S14213"],
+   [1716,2,"S18400"],
+   [1728,2,"S18401"],
+   [1740,2,"S18402"],
+   [1750,2,"S18403"],
+   [1763,2,"S18404"],
+   [1777,2,"S18405"],
+   [1790,2,"S18406"],
+   [1802,2,"S18410"],
+   [1814,2,"S18411"],
+   [1825,2,"S18412"],
+   [1836,2,"S18413"],
+   [1847,2,"S18414"],
+   [1857,2,"S18415"],
+   [1867,2,"S19912"],
+   [1878,2,"S19913"],
+   [1889,2,"S19914"],
+   [1901,2,"S19915"],
+   [1911,2,"S19916"],
+   [1923,2,"S19917"],
+   [1934,2,"S19918"],
+   [1946,2,"S19919"],
+   [1957,2,"S19920"],
+   [1970,2,"S19921"],
+   [1980,2,"S19922"],
+   [1990,2,"S19923"],
+   [2000,2,"S19924"],
+   [2011,2,"S19926"],
+   [2024,2,"S30600"],
+   [2036,2,"S30601"],
+   [2048,2,"S30602"],
+   [2060,2,"S30603"],
+   [2069,2,"S30606"],
+   [2081,2,"S30607"],
+   [2091,2,"S30610"],
+   [2102,2,"S30804"],
+   [2114,2,"S30805"],
+   [2124,2,"S30806"],
+   [2135,2,"S30807"],
+   [2145,2,"S30808"],
+   [2155,2,"S30809"],
+   [2165,2,"S30810"],
+   [2175,2,"S30811"],
+   [2185,2,"S30812"],
+   [2196,2,"S30813"],
+   [2207,2,"S30814"],
+   [2218,2,"S30815"],
+   [2227,2,"S30816"],
+   [2238,2,"S30817"],
+   [2249,2,"S37100"],
+   [2263,2,"S37101"],
+   [2274,2,"S37102"],
+   [2286,2,"S39300"],
+   [2310,2,"S39301"],
+   [2339,2,"S39302"],
+   [2384,2,"S39303"],
+   [2397,2,"S39304"],
+   [2408,2,"S39305"],
+   [2419,2,"S39306"],
+   [2428,2,"S39307"],
+   [2437,2,"S39308"],
+   [2446,2,"S39309"]
   ]},
   {"file":
    "stop-rules.md",
-   "hash":"a912d14aa7",
+   "hash":"ha912d14aa7",
    "tags":[
    "client","permit","rules","claim","item","answer","approval","hold"
   ],"sections":[
@@ -1227,7 +1167,7 @@
   ]},
   {"file":
    "third-party-services-and-ai-tools.md",
-   "hash":"88f6c32189",
+   "hash":"h88f6c32189",
    "tags":[
    "data","plan","tools","class","personal","settings","record","content"
   ],"sections":[
@@ -1244,7 +1184,7 @@
   ]},
   {"file":
    "trade-marks-uae.md",
-   "hash":"537edd4628",
+   "hash":"h537edd4628",
    "tags":[
    "marks","days","register","filing","month","date","fees","decision"
   ],"sections":[
@@ -1258,7 +1198,7 @@
   ]},
   {"file":
    "vat-core-rules.md",
-   "hash":"a6acdd5827",
+   "hash":"ha6acdd5827",
    "tags":[
    "invoice","s30600","date","item","months","supply","notes","s30601"
   ],"sections":[
@@ -1273,7 +1213,7 @@
   ]},
   {"file":
    "vat-filing-and-reverse-charge.md",
-   "hash":"360c78fe4a",
+   "hash":"h360c78fe4a",
    "tags":[
    "period","invoice","supply","return","supplier","accountant","cash",
    "charge"

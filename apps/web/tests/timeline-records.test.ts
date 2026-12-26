@@ -39,6 +39,7 @@ import {
 import {
   adsRaw, logoRaw, socialRaw,
 } from "../src/server/service-timeline-node";
+import { asSold } from "./social-sold";
 
 const C = "demo-bakery";
 const T0 = Date.parse("2026-12-01T06:00:00Z");
@@ -68,7 +69,8 @@ const jobEnv = (ports: object) => ({ records: records(),
   settings: SERVICE_DEFAULTS, owner: "t", ports,
   host: { run: {}, ports: {
     notify: { put: async () => ({ ok: true }) },
-    store: { get: async () => ({ ok: false }),
+    store: { list: async () => ({ ok: true, records: [] }),
+      get: async () => ({ ok: false }),
       acquireRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } }) as never;
 /** The client's messages go out, as the sending job does: silence is
@@ -93,7 +95,8 @@ describe("a social order's records", () => {
       sector: "bakery", goals: "orders", tone: "warm", days: [] }, at(1));
     await markSocialPaid(r, C, "o1", { order: "o1", paid: true,
       event: { id: "evt-1", amount: 100, currency: "aed", at: at(2) } });
-    const env = jobEnv({ socialOrders: recordsPorts(r, doors.ports) });
+    const env = jobEnv({ socialOrders: asSold(
+      recordsPorts(r, doors.ports), 3) });
     const tick = async (h: number) => {
       await socialOrderJobs(env, row("social-order"), C, at(h),
         "Asia/Dubai");

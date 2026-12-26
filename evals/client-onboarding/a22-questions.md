@@ -41,8 +41,8 @@ File: frameworks/access-limits-and-states.md
 ### A22-Q5 (selection)
 A bakery says "I don't know" to packages. What do you send?
 
-Expected: the packages are not offered at intake; names the two (16 pieces
-  a month and 30 pieces a month, billed monthly in advance) only if asked,
+Expected: the packages are not offered at intake; names the two (12 pieces
+  a month and 24 pieces a month, billed monthly in advance) only if asked,
   states no price figure, says they are shown last on the order after the
   study, one line on what they get, and "we schedule and publish it through
   your connected

@@ -27,6 +27,8 @@ describe("an act on the order the tick is working on", () => {
     let acted: Promise<unknown> | undefined;
     const log: string[] = [];
     const ports: SearchJobPorts = { rules, approve: gateApprover(),
+      seen: async (_o: unknown, work: string) =>
+        ({ brief: "b", client: "c", work }),
       store: async () => undefined, audit: async () => {
         acted ??= recordClientStep(records, "c1", "S1", "payment", "p2")
           .then(() => log.push("act"));

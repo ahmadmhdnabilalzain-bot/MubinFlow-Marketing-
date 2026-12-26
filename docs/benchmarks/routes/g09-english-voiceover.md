@@ -5,7 +5,7 @@ Dated 2026-12-10. Free reads only; nothing was generated.
 ## Route
 
 - Tool and model: ElevenLabs speech, Eleven v4, a voice from the
-  library chosen by the sound-designer (free list call), with audio
+  library chosen by the sound-design (free list call), with audio
   tags for tone. Voice design for a new voice when none fits.
 - Settings: stability and style per `skills/elevenlabs/voice-settings.md`;
   pronunciation dictionary for brand and place names.

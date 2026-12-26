@@ -2,7 +2,7 @@
 
 ## Trigger
 
-Organic posts, creator videos or UGC are to be boosted or used as ads.
+The client's own posts are to be boosted or used as ads.
 The PPC Specialist or Performance Lead runs the account and budget;
 the social manager builds the creative, picks the candidates and
 keeps rights, disclosure and approval clean. Hand-off steps for a
@@ -10,8 +10,8 @@ single boost are in [boost hand-off](boost-handoff.md).
 
 ## Ad formats that use organic posts
 
-- TikTok Spark Ads: boost an organic post, own or a creator's with
-  authorisation; the engagement stays on the organic post; videos up
+- TikTok Spark Ads: boost the client's own organic post; the engagement stays
+  on the organic post; videos up
   to 10 minutes; an ad account holds up to 10,000 Spark Ads. [S152]
   Read 2026-12-14 on TikTok's help page (updated June 2026) [S18500]:
   no limit on ratio, resolution, file type, bitrate or size; the
@@ -19,15 +19,7 @@ single boost are in [boost hand-off](boost-handoff.md).
   edited in Ads Manager; a sparked video must be un-authorised before
   it can be deleted from the account; the code period is chosen when
   authorising, so match it to the flight. Paid likes, shares and
-  comments count within 1 day of a paid view. A creator's post needs
-  the creator's authorisation first; the authorisation page itself
-  returned "no longer exists" today, so the steps stay [unverified].
-- Instagram and Facebook partnership ads (creator whitelisting): a
-  brand runs ads from a creator's handle with their permission,
-  given per post by the creator; the brand can restrict who may tag it
-  with an approved-creator list [S15011]. The label needs the brand's
-  approval of the first tag [S15005]. See
-  [boost hand-off](boost-handoff.md) for limits already sourced.
+  comments count within 1 day of a paid view. 
 - YouTube: paid promotion and branded content settings. [S44]
 
 ## Steps
@@ -40,7 +32,7 @@ single boost are in [boost hand-off](boost-handoff.md).
    each in the order's languages (5bf).
 3. Native look: shot on a phone, captions on, no studio gloss unless
    the brand is luxury; people talk to camera; no logo opening.
-4. Rights: creator licence for paid use with term and platforms; music
+4. Rights: music
    cleared for paid (see [sonic branding](../frameworks/sonic-branding.md));
    releases for every person.
 5. Disclosure: the platform's branded-content tool and the clear word
@@ -57,7 +49,6 @@ single boost are in [boost hand-off](boost-handoff.md).
 ## Failure modes
 
 - A viral organic post boosted with a claim the client never signed.
-- Creator content boosted past the authorised period.
 - Comments on the ad unmoderated (see TikTok's ad comment tool [S91]).
 - Testing five variables at once.
 
@@ -83,15 +74,12 @@ claim proof, so a swapped hook cannot change what is promised.
 - Permission given for the post but not for its later edits: a cut
   is a new post and needs its own permission.
 - Music cleared for organic but not for paid.
-- A creator's authorisation that lapses while the ad runs [judgment].
 - Testing hook, length and language at once.
 
 ## Choosing
 
 - A post that beat the median on hook rate and saves, seven days old:
   candidate. Not a viral spike without proof.
-- A creator post: partnership ad with per-post permission. Not a
-  reupload of their video.
 - A luxury brand: studio polish allowed. Not the native phone look.
 - A claim in the hook: only with the signed proof. Not a punchier
   unproved line.

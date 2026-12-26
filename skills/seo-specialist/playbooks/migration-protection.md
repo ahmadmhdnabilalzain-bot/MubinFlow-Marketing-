@@ -2,7 +2,7 @@
 
 Trigger: any replatform, redesign, domain change, URL change, HTTPS or
 host move, merge of sites, or language restructure. Inputs:
-`landing-page-build`, `qa-report`, project plan from the web-developer or
+`website-build`, `qa-report`, project plan from the web-developer or
 project-manager, the current crawl, the planned URL map. Output: migration
 section in a `seo-change-set` and a go/no-go call to the performance-lead.
 

@@ -17,10 +17,8 @@ const { services } = json("org/services.json");
 // What leaves the agency as the client's finished work. No email
 // campaign is one: we make none for clients (LEDGER 4uf).
 const FINAL = ["website-launch", "campaign-build", "seo-change-set",
-  "landing-page-build", "business-kit",
-  "service-update"];
-// A piece of a calendar is covered by the report of its cycle: the
-// weekly service-update needs a signed usage-report for the cycle.
+  "business-kit"];
+// A piece of a calendar is covered by the report of its cycle.
 const COVERED = "covered by the cycle report";
 // Released, but not a delivery: an input to later work, or paper.
 const NOT_FINAL = {
@@ -30,10 +28,9 @@ const NOT_FINAL = {
   "budget-allocation": "input", "brand-guidelines": "input",
   "creative-direction": "input", "content-calendar": "input",
   "community-rules": "input", "paid-media-plan": "input",
-  "lifecycle-map": "input", "landing-page-spec": "input",
   "website-concept": "input", "website-copy": "input",
   "website-brief": "input", "website-motion-choice": "input",
-  "logo-brief": "input", "logo-routes": "input", "service-plan": "input",
+  "logo-brief": "input", "logo-routes": "input",
   "request-routing": "commercial paper", "client-update": "status note",
   "copy-deliverable": COVERED, "design-deliverable": COVERED,
   "video-deliverable": COVERED, "client-report": "report",

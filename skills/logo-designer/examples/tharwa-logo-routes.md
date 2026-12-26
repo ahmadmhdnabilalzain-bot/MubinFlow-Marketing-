@@ -57,13 +57,13 @@ lettering is made by code (5bd).
   passes at 16, 24, 32 and 80 pixels. Views: one colour and reversed
   hold; blurred is a square with a smudge; lost among squares on the
   shelf. Mock-ups: LinkedIn
-  avatar, invoice head. Weakest point: the monogram in a square is
+  avatar, letterhead. Weakest point: the monogram in a square is
   the look of many firms in the search.
 - Route C, the open ledger: an open book of two facing pages, one
   Latin, one Arabic. Construction: two rectangles on a plain grid.
   Colours: navy on cream, mono and reverse tested. Size test: passes
   at 24, 32 and 80; at 16 the page gap closes and the small form is
-  one page. Mock-ups: proposal cover, invoice head. Weakest point:
+  one page. Mock-ups: proposal cover, letterhead. Weakest point:
   near the many book marks of schools and publishers.
 - Route D, the balance line: a level line with a short upright at its
   centre, the Latin T and the Arabic ث both reading from it.

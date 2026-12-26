@@ -102,6 +102,8 @@ describe("the note of a week", () => {
 function rig(week?: SearchJobPorts["week"]) {
   const records = memoryRecords();
   const ports: SearchJobPorts = { rules,
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (step) => (step === "audit-onpage"
       ? [{ id: "title-missing", level: "high", owner: "seo-specialist",
         count: 1, evidence: [{ url: "https://client.example/" }] }] : []),

@@ -125,7 +125,7 @@ only the client's own people, supplied with consent.
 
 ## How our agent uses this
 
-Before a profile, brochure or report: pick the nearest two
+Before a company presentation: pick the nearest two
 studies, write the benchmark from topshelf-reports, then check
 the draft against the ten patterns. Reuse the technique, never
 the design.

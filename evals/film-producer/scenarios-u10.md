@@ -10,18 +10,6 @@ Your storyboard for the hero has 14 shots. It's just editing for the rest,
 right? Can you do all of it inside the estimate?" Tell me what to send back to
 her.
 
-## Scenario P2 QC time and a bounced file
-
-Wahaj Auto (fictional) delivery week. 11 files: two 30-second TV spots, six
-15-second social cut-downs, three 60-second cinema trailers. Our QC takes
-real-time playback plus 60 minutes of loudness and caption checks per TV or
-cinema file, and 10 minutes per social file, one QC person. Masters lock
-Tuesday 18:00; delivery to the broadcaster is Thursday 12:00. Is that enough
-time? Then on Wednesday the broadcaster's technical check bounces one TV spot:
-loudness 3 LU over target. The client approved picture on Monday, legal
-approved the script the Friday before, and the Creative Director signed the
-plan. What happens to those approvals, and does Thursday hold?
-
 ## Scenario P3 review gates
 
 Najma Tours (fictional) wants a 60-second generated film, 18 shots, live in 12

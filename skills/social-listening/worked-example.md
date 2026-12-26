@@ -60,7 +60,7 @@ WhatsApp, TikTok comments not covered).
 3. Topics after reading: waiting time, price of laser packages, doctor
    praise, parking.
 4. Who is speaking: top 10 authors hold 22 percent of volume; two are
-   staff; one is a local influencer who is a paid partner (labelled).
+   staff; one is a local account labelled as a paid partner.
 5. News: two items in a daily, one wire reprint; Arabic and English
    counted once each ([news monitoring](arabic-news-monitoring.md)).
 6. Alerts set: volume 3 times the baseline mean, negative share

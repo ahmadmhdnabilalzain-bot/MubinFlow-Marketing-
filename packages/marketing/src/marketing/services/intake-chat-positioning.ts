@@ -55,7 +55,7 @@ export async function marketingResearched(
   } catch (e) {
     const why = e instanceof Error ? e.message : String(e);
     return { ...st, research: { at: day, findings: [], names: [],
-      failed: marketingChatClean(why, WHY_MAX) || "the research failed" } };
+      failed: marketingChatClean(why) || "the research failed" } };
   }
 }
 

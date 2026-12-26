@@ -1,0 +1,71 @@
+Review of claude/w-services-packages against claude/w-org-23, 25 December
+2026, up to commit 5dd12362.
+
+Fixed, each with a test that failed first (tests named review-*, or the
+named existing test):
+1. The order's logo kit held no letterhead or presentation, though the
+   client is told it does (worker-service logo-standin, logo-readme).
+2. A video split of 8 and 8 kept from the old package made a month of 28
+   instead of 24 (social-split withSplit, host-prod mixForForm).
+3. The briefing check passed an agent quoting 16 or 30 pieces a month
+   (tools/social-briefing-check).
+4. Tests still expecting 16 pieces, signage in the brand kit, or a line
+   now held in English (silence-promise, round2-client, parts,
+   marketing-client-arabic).
+
+Open:
+- tools/review-arabic-gate "apply: every real record lands on keys the
+  store holds" fails: the gate record of app-start-social still names the
+  two removed "posts a week" lines. The record was not edited by hand.
+
+Also red on claude/w-org-23, not from this work: spec-cost quote.test (2),
+tools/social-calendar-dry-run.mjs stops at line 133 (its intake steps run;
+the making steps do not).
+
+Not run: the apps/web end-to-end suite.
+
+Live scenario of fixes 1 to 3 (real code, records in memory, stand-in
+makers, no paid call):
+logo kit true gates true deliver true
+logo/logo.txt
+business-cards/card-1.txt
+business-cards/card-2.txt
+business-cards/card-3.txt
+signature/signature.txt
+letterhead/letterhead.txt
+deck/presentation.txt
+stamp/round-blue.svg
+stamp/round-black.svg
+stamp/rect-blue.svg
+stamp/rect-black.svg
+README.txt
+Your logo kit
+
+logo/            your logo. Use it on your sign, packaging, website
+                 and social pages.
+business-cards/  your business card drafts. Give them to a printer.
+signature/       your email signature. Paste it into your email
+                 settings.
+letterhead/      your letterhead. Type your letters in the Word file.
+deck/            your presentation. Open it in PowerPoint.
+stamp/           artwork for your company stamp, round and
+                 rectangular, in blue and in black. Give it to your
+                 own stamp maker; it is not an official stamp.
+guide/           how to point your domain and set up hosting.
+
+
+split "none" -> pieces 24 by week 6/6/6/6 mix {"static":6,"carousel":6,"motion":
+6,"cinematic":6}
+split {"motion":2,"cinematic":10} -> pieces 24 by week 6/6/6/6 mix {"static":6,"
+carousel":6,"motion":2,"cinematic":10}
+split {"motion":8,"cinematic":8} -> pieces 24 by week 6/6/6/6 mix {"static":6,"c
+arousel":6,"motion":6,"cinematic":6}
+package 1: You get 16 pieces a month. -> ["message 1: 16 pieces for package 1"]
+package 1: thirty posts a month -> ["message 1: 30 pieces for package 1"]
+package 1: You get twelve posts a month. -> []
+
+Calendar dry run, intake steps, package 2:
+package: {"id":"social-package-2","perPeriod":{"static":6,"carousel":6,"motion":
+intake.split-refused: {"ok":false,"message":"Your motion and cinematic reels mus
+intake.split: {"ok":true,"split":{"motion":4,"cinematic":8}}
+intake.before-payment: {"note":"5 working days after you pay","earliestIfYouPayN

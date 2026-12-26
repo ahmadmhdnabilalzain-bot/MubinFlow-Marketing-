@@ -22,7 +22,7 @@ route and the rest only trim it.
    ([honest picture](../../frameworks/honest-picture.md),
    [hero film](../../frameworks/hero-film-craft.md)).
 2. Where is it seen, and with sound? A vertical short with sound off
-   needs captions and a first-second hook; a cinema or lobby screen
+   needs captions and a first-second hook; a sound-on placement
    needs sound design
    ([platform-native](../../frameworks/platform-native-creative.md)).
 3. How many versions? Starting point: one hero and up to 6 cuts is a
@@ -31,7 +31,7 @@ route and the rest only trim it.
    ([dynamic creative](../j9/dynamic-creative.md)) [judgment].
 4. How many days to air? Starting point: under 3 working days: choose
    motion graphics from the client's own assets, or generated scenes
-   round their photographs (no stock, 4sg; we sell no shoot)
+   round their photographs (no stock, 4sg)
    [judgment].
 5. Is the budget small? Read
    [small budgets](../../frameworks/small-budget-ideas.md) first. Use
@@ -46,13 +46,11 @@ route and the rest only trim it.
 | Many SKUs, one layout | Template plus data | hand cut per item |
 | Voice of a real person | Own photo or film, with consent | generated face |
 | Mood, rough, pitch | Generated stills, labelled | final media |
-| Roadside (advice only) | Static, 3-second read | small-text video |
-| Lobby, cinema | Sound and slow pace | a social cut projected |
 | Real product, impossible scene | Their photo, generated set | all words |
 
 Each row names the nearest alternative and why not: the misfit column.
-We sell no shoot and no creator work until talent signs up. The hybrid and the
-labels in [smart assets](../../frameworks/ai-asset-direction.md).
+We sell no shoot and no creator work. The hybrid and the
+labels are in [smart assets](../../frameworks/ai-asset-direction.md).
 
 ## Starting points
 

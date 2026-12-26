@@ -67,7 +67,7 @@ practitioners' methods.
    geometry nodes from a seed and renders one frame, plus a
    `.test.mjs` that checks the script's structure and arguments
    (Blender itself need not be installed here; if it is, run it).
-5. **Holders.** The film-editor, compositor, film-producer and
+5. **Holders.** The film-editor, film-producer and
    generation-specialist SKILL.md Router lines gain one line for
    cities and environments pointing at the new playbook (within 250
    lines each). Raise `minTopicFiles` for `blender` in

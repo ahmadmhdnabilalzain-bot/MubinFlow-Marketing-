@@ -1584,7 +1584,250 @@
    "The 23 agents everywhere, and the test over every file."
   ],
   "files": [
-   "org/org.json"
+   "tools/org-23.test.mjs",
+   "tools/find-gone.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5di",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "Only the five services left in the code, and the test for it."
+  ],
+  "files": [
+   "org/services.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dj",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The two packages at 12 and 24, everywhere they are read."
+  ],
+  "files": [
+   "org/packages.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dk",
+  "grade": "partial",
+  "unit": "w-services",
+  "plan": [
+   "The name, the platforms, a writer for each; no Pinterest."
+  ],
+  "files": [
+   "org/service-chats.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dx",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Every cost job stopped; costing waits for the owner's word."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dw",
+  "grade": "partial",
+  "unit": "w-payment-door",
+  "plan": [
+   "The unpaid study road is deleted.",
+   "One test: every door, five services, unpaid, zero calls."
+  ],
+  "files": [
+   "tools/pay-first.test.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dv",
+  "grade": "partial",
+  "unit": "w-client-references",
+  "plan": [
+   "Asked in all five, read, and handed to the makers.",
+   "Every line a must: early answers count, partial ones go deeper."
+  ],
+  "files": [
+   "docs/briefs/w-client-references.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5du",
+  "grade": "partial",
+  "unit": "w-role-duties",
+  "plan": [
+   "Each line compared; a decision per line, nothing built."
+  ],
+  "files": [
+   "docs/briefs/w-role-duties.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dt",
+  "grade": "partial",
+  "unit": "w-old-pool-cut",
+  "plan": [
+   "Every road from an agent to the old pool goes, with a test."
+  ],
+  "files": [
+   "docs/briefs/w-old-pool-cut.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5ds",
+  "grade": "partial",
+  "unit": "w-old-ways",
+  "plan": [
+   "Every point of the owner confirmed by the lead, with its proof."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dr",
+  "grade": "partial",
+  "unit": "w-old-ways",
+  "plan": [
+   "One row an order: the old thing, its search, its test."
+  ],
+  "files": [
+   "docs/briefs/w-old-ways.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dq",
+  "grade": "partial",
+  "unit": "w-intake-study",
+  "plan": [
+   "One full checklist a service, proved from the later steps.",
+   "The first chat studies with its own browser, then asks the rest.",
+   "Payment only when every line is closed."
+  ],
+  "files": [
+   "docs/briefs/w-intake-study.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dp",
+  "grade": "partial",
+  "unit": "w-full-talks",
+  "plan": [
+   "Full words, the manager shown everything, no refusal of a ruling.",
+   "No payment while a must from the client is missing."
+  ],
+  "files": [
+   "docs/briefs/w-full-talks.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5do",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "The test that holds the kept things, then the deletions beside.",
+   "Joined after the three tasks are on main."
+  ],
+  "files": [
+   "docs/briefs/w-clean-up.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dn",
+  "grade": "partial",
+  "unit": "w-directed-tests",
+  "plan": [
+   "The clean-up takes the old runs out as references.",
+   "Then one test at a time, run twice, by the owner's direction."
+  ],
+  "files": [
+   "LEDGER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dm",
+  "grade": "partial",
+  "unit": "w-clean-up",
+  "plan": [
+   "A test that holds the kept screenshots and the study by name.",
+   "Then the old reports, studies and unused tools are deleted."
+  ],
+  "files": [
+   "org/sector-bar.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dl",
+  "grade": "partial",
+  "unit": "w-task-owners",
+  "plan": [
+   "Every task with one agent, and the test over the whole list."
+  ],
+  "files": [
+   "org/lifecycle/production.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dh",
+  "grade": "partial",
+  "unit": "w-org-23",
+  "plan": [
+   "The two agents on Opus, and a test that holds the eight by name."
+  ],
+  "files": [
+   "org/runtime.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dg",
+  "grade": "partial",
+  "unit": "w-open-talks",
+  "plan": [
+   "Open talk in the app and the tools; the one-way call refused."
+  ],
+  "files": [
+   "org/agent-talks.json"
   ],
   "due": "2026-12-27",
   "added": "2026-12-25"
@@ -1646,13 +1889,13 @@
  {
   "id": "5cx",
   "grade": "partial",
-  "unit": "w-clear-out",
+  "unit": "w-clean-up",
   "plan": [
    "List what was replaced and still stands, delete it area by area, and",
    "a check that refuses a replacement whose old part is still there."
   ],
   "files": [
-   "docs/briefs/w-clear-out.md"
+   "docs/briefs/w-clean-up.md"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"

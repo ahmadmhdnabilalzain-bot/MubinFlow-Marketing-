@@ -1,6 +1,6 @@
 # Brief: `ecommerce` (shared pack)
 
-Used by the strategist, CRO, PPC, SEO, CRM, web developer and analyst
+Used by the strategist, CRO, PPC, SEO, web developer and analyst
 agents. Branch: `claude/kb-ecommerce`.
 Build to `docs/standards/knowledge-pack.md` (section 4 for a shared
 pack). Minimums are in `org/packs.json`.
@@ -38,7 +38,6 @@ pack). Minimums are in `org/packs.json`.
 10. Delivery and returns: customer expectations, carriers, the
     economics of returns.
 11. Retention for stores: repeat purchase, subscriptions, loyalty.
-    Flows themselves live in the CRM role pack.
 12. Store KPIs and unit economics. Definitions live in `measurement`:
     link.
 13. Marketplace advertising basics.

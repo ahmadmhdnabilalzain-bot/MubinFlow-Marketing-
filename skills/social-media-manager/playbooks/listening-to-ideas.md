@@ -2,8 +2,8 @@
 
 ## Trigger
 
-Weekly, at the report, and when a topic spikes. The community-manager
-logs and tags what people say (its pack holds the daily craft); the
+Weekly, at the report, and when a topic spikes. You
+log and tag what people say (the community pack holds the daily craft); the
 social-listening pack holds query design and sentiment testing. This
 playbook is the social manager's side: reading that evidence and
 changing the plan.
@@ -38,7 +38,7 @@ exists, `content-pillars`, the open calendar slots.
 ## Rules
 
 - Never quote a customer's comment or image in a post without written
-  permission (see [UGC and advocacy](ugc-and-advocacy.md)).
+  permission.
 - Treat a count below five as a signal to watch, not a trend.
 - Keep sentiment readings with the listening pack's pass line; do not
   report a sentiment percentage the test did not support.

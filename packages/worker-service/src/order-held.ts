@@ -1,9 +1,7 @@
 // A step whose run ended held: the account manager is told by one alarm a
 // held row and the order rests. No retry and no time starts it again: only
 // the answers to those alarms do, each once.
-import {
-  marketingHeldAlarm, marketingToldCut,
-} from "@payroll/marketing/marketing";
+import { marketingHeldAlarm } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
 import type { OrderKind, OrderRecord } from "./order-kind";
 import type { JobResult } from "./types";
@@ -19,7 +17,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const job = row.order ?? order;
     // the row's own time: an old answer releases no later hold, and the
     // same row read twice raises one alarm
-    const name = `${marketingToldCut(`run ${job} ${row.matter}`, 59)} `;
+    const name = `run ${job} ${row.matter} `;
     const old = await e.host.ports.store.get(client, "alarm",
       `talk-held/${name}${row.at}`);
     // a row that outlived its answer is a new hold, never the old one

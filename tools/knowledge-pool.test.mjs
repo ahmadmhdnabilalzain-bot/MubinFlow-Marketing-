@@ -70,7 +70,7 @@ test("every service has the six segments, each with an entry", () => {
       assert.ok(map.services[s].segments[g].when, `${s}/${g}`);
     }
   }
-  assert.ok(map.services["ugc-photo-video"].held);
+  assert.ok(map.services["pictures-and-video"].held);
 });
 
 test("planted: a knowledge file outside the map fails the check", () => {
@@ -151,7 +151,7 @@ test("a call with no service is refused; so is an unknown one", () => {
 });
 
 test("same service, same prefix, whatever the role", () => {
-  const roles = ["logo-designer", "creative-director", "colourist",
+  const roles = ["logo-designer", "creative-director", "film-editor",
     "copywriter", "quality-reviewer"];
   const ks = roles.map((r) => assemble(r, REPO,
     { service: "logo-and-identity" }));
@@ -394,7 +394,7 @@ test("pack scopes are dropped at the pool boundary; unknown refuses", () => {
   assert.deepEqual(resolveServices(["always", "website"]), ["website"]);
   assert.deepEqual(resolveServices(["logo", "website", "logo"]),
     ["logo-and-identity", "website"]);
-  assert.deepEqual(poolRecord(["always", "agency-only", "seo-geo"]).services,
+  assert.deepEqual(poolRecord(["always", "seo-geo"]).services,
     ["seo-geo"]);
   assert.throws(() => resolveServices(["always"]), /names no service/);
   assert.throws(() => resolveServices(["website", "zzz"]),

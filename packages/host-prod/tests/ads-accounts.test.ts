@@ -118,3 +118,22 @@ describe("the Zernio ad account behind a linked account", () => {
       .toBeUndefined();
   });
 });
+
+describe("a Google Ads account buys YouTube ads too", () => {
+  it("is offered to both, with the account each form line names",
+    async () => {
+      const zernio = { connect: async () => "u",
+        accounts: async () => [{ accountId: "g1", platform: "googleads",
+          username: "bakery", profileId: "p1", ads: true }],
+        adAccounts: async (_p: string, platform: string) =>
+          platform === "google" ? [{ id: "z9", platform: "google",
+            platformAdAccountId: "1234567890", currency: "AED" }] : [] };
+      const form = { ...FORM, platforms: [
+        { platform: "youtube", adAccount: "1234567890" }] };
+      const l = await adsAccountsPort({ zernio, profileOf: async () => "p1",
+        form: async () => form as unknown as MarketingAdsForm,
+        redirectUrl: () => "https://x/" }).linked("c-1", "o-1");
+      expect(l.map((x) => [x.platform, x.adAccountId]))
+        .toEqual([["google", "z9"], ["youtube", "z9"]]);
+    });
+});

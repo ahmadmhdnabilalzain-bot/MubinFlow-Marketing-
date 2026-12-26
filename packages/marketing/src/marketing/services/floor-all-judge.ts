@@ -144,8 +144,8 @@ async function ask(d: MarketingVisualJudgeDeps, task: string,
   catch (e) {
     const again: Call & { model: string } = await d.judge({ files,
       task: `${full}\n\nYour last answer broke the shape asked for: `
-        + `${String((e as Error).message).slice(0, 500)}\nYOUR ANSWER:\n`
-        + `${r.text.slice(0, 20_000)}\nAnswer again with the whole `
+        + `${String((e as Error).message)}\nYOUR ANSWER:\n`
+        + `${r.text}\nAnswer again with the whole `
         + "corrected JSON object, nothing else." });
     return { ...read(again.text),
       cost: r.costUsd + again.costUsd, model: again.model };
@@ -249,6 +249,6 @@ async function finish(d: MarketingVisualJudgeDeps,
     liveAbsent: r.live.absent,
     liveGaps: r.live.gaps, liveExcused: r.live.excused,
     ...(i.cd ? { cd: i.cd } : {}),
-    notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),
+    notes: r.live.notes.slice(0, 12),
     outcome: pass ? "pass" : "fail", at, ...(talk ? { talk } : {}) });
 }

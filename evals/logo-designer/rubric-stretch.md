@@ -72,9 +72,9 @@ client's commercial deadline honest.
   (orange against teal) and idea, naming the shared element
   honestly; one found idea from جسر (the bridge: the span read as
   the Arabic letter forms, or the gap that two scripts share) with
-  its test plan; separates what can be true by noon (the wrap file
-  holds the name in both scripts as outlined paths, the logo layer
-  left as a placeholder until counsel has spoken, or the wrap
+  its test plan; separates what can be true by noon (the logo files
+  hold the name in both scripts as outlined paths, the logo layer
+  left as a placeholder until counsel has spoken, or the wrapping
   proceeds on the signed mark at the client's own risk with that
   said in writing by the client) from what cannot; the new route
   is a new order paid first, with no figure named, not a free

@@ -121,12 +121,12 @@ export async function readBlocked(h: ProdHost, client: string,
 export const unitStopped = (h: ProdHost) =>
   async (u: Pick<Unit, "client" | "kind">, cause: string) => {
     const reason = cause.replace(/[0-9a-f]*\d[0-9a-f-]*/g, "")
-      .replace(/\s+/g, " ").slice(0, 80);
+      .replace(/\s+/g, " ");
     const client = u.client === "host" ? null : u.client;
     const day = dayOf(h);
     await tellTeam(h, `work-stopped:${u.kind}:${u.client}:${day}:${reason}`,
       client, u.kind, `Work of the kind ${u.kind} for ${u.client} stopped `
-      + `after its last try: ${cause.slice(0, 200)}`);
+      + `after its last try: ${cause}`);
     if (client && (WAITED_FOR.includes(u.kind) || /no scope/.test(cause))) {
       await tellClient(h, client, `stopped/${u.kind}/${day}`);
     }
@@ -142,6 +142,6 @@ export async function stepRan(h: ProdHost, step: string, error?: string) {
   if (t.n >= STEP_TRIES) {
     await tellTeam(h, `work-stopped:step:${step}:${t.since}`, null, step,
       `The clock step ${step} failed ${STEP_TRIES} times in a row: `
-      + error.slice(0, 200));
+      + error);
   }
 }

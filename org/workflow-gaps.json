@@ -107,7 +107,7 @@
    "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
    "test": [
     "packages/signup/tests/pay-first.test.ts:refuses ",
-    "while the brief is not confirmed"
+    "while the list is short"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-j-readback",
@@ -418,7 +418,7 @@
    "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
    "test": [
     "packages/signup/tests/pay-first.test.ts:refuses while th",
-    "e brief is not confirmed"
+    "e list is short"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "W-Z3",
@@ -1335,7 +1335,7 @@
    "code": "packages/signup/src/brief-confirmed.ts:storeBriefConfirmed",
    "test": [
     "packages/signup/tests/pay-first.test.ts:refuses ",
-    "while the brief is not confirmed"
+    "while the list is short"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "W-Z3",
@@ -1636,8 +1636,8 @@
    "gap": [
     "the pool has one segment, social-campaigns, \"scheduling and",
     "campaign management\"; 4un makes two services. Ads knowledge is",
-    "spread over ppc-specialist, platform-specs and community-",
-    "manager and must be tagged to the ads service, and scheduling",
+    "spread over ppc-specialist, platform-specs and the community",
+    "pack and must be tagged to the ads service, and scheduling",
     "knowledge to the content service, through ingest"
    ]
   },
@@ -1686,7 +1686,7 @@
   {
    "id": "CAM-28",
    "journey": "social-campaigns",
-   "step": "campaign writer: X and Pinterest",
+   "step": "campaign writer: X",
    "code": "packages/connect-x/src/ads-write.ts:xAds",
    "test": "packages/connect-x/tests/ads-write.test.ts",
    "live": "docs/verification/gu-ads-x-pinterest.txt",

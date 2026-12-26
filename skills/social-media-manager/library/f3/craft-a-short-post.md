@@ -38,7 +38,7 @@ transcript and the speaker's contact.
    speaker's written approval, and keep one first line on every
    platform.
 6. **Check the law and the calendar.** UAE content rules in
-   [uae.md](../../uae.md), permits for creators and shoots, no joke on a
+   [uae.md](../../uae.md), no joke on a
    solemn day; then the [pre-publish list](../../checklists/pre-publish.md).
 7. **Hand in** the asset, the beat sheet, the caption pair, the alt
    text, the choice note (arc, model, why not the nearest) and the

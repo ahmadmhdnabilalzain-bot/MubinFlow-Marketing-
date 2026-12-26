@@ -5,16 +5,15 @@ in the [vendor reads](../library/d78/vendor-reads.md)).
 
 ## Trigger
 
-The Web Developer or CRO Specialist needs a hero, section visuals or
+The Web Developer needs a hero, section visuals or
 components for a page.
 
 ## Inputs
 
-`creative-brief`, `brand-guidelines`, `landing-page-spec` and `cro-audit`
+`creative-brief`, `brand-guidelines`, `cro-audit`
 (goal, structure, findings), `copy-deliverable` in the chosen languages,
-`lifecycle-map` when the visuals are for email or message flows the
-client runs,
-`review-decision`. Page goal and the one action come from the spec.
+
+`review-decision`. Page goal and the one action come from the brief.
 
 ## Steps
 

@@ -38,6 +38,7 @@ import { sendMail } from "./mail";
 import {
   briefByChat, fileForm, studyByStep, useBookBrief,
 } from "./social-wire";
+import { approveScripts } from "./social-writer";
 import { piecesForPackage }
   from "../../packages/host-prod/src/social-form";
 
@@ -61,7 +62,7 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     // what the chat's hand-over files (W-C6): the order and its brief
     const rec = pgRecords(w.db, w.h.time.iso);
     await openSocialOrder(rec, { client, order: order.id,
-      business: "Demo Bakery", count: 2, regulated: false });
+      business: "Demo Bakery", count: 12, regulated: false });
     await confirmSocialBrief(rec, client, order.id, { business: "Demo Bakery",
       sector: "food", goals: "orders", tone: "warm", days: [],
       languages: ["en", "ar"] });
@@ -97,11 +98,13 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
       m.key.endsWith("/buyer-ask"))).toHaveLength(1);
     w.clock.add(25 * HOUR);
     await tick(0);
+    await approveScripts(rec, client, order.id,
+      new Date(w.h.time.ms()).toISOString(), () => tick(0));
     // previews then, each with a link that is a route of the app
     const app = new URL("../../apps/web/src/app", import.meta.url).pathname;
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");
-    // the month is shown whole (4wm): one email for both pieces
+    // the month is shown whole (4wm): one email for every piece
     expect(previews.length, await whyNotShown(rec,
       `${client}/${order.id}`)).toBe(1);
     for (const m of previews) {
@@ -112,10 +115,10 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     t.did("previews");
     // the client's acts: what the Messages tab writes (SOC-11, SOC-12)
     const at = new Date(w.h.time.ms()).toISOString();
-    await recordSocialAct(rec, client, order.id,
-      { piece: "p1", kind: "approve" }, at);
-    await recordSocialAct(rec, client, order.id,
-      { piece: "p2", kind: "approve" }, at);
+    for (let i = 1; i <= 12; i++) {
+      await recordSocialAct(rec, client, order.id,
+        { piece: `p${i}`, kind: "approve" }, at);
+    }
     t.did("client-acts");
     await tick(1); await tick(2);
     const d = await rec.get<{ name: string; ref: string; sha256: string }>(
@@ -185,7 +188,9 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     const v = await pay.verify(ev.body, ev.header, now0);
     expect(v.ok).toBe(true);
     const facts: SocialFacts = { briefConfirmed: true, paid: false,
-      regulated: false, count: 3, business: "Demo Bakery" };
+      regulated: false, count: 3, business: "Demo Bakery",
+      // these pieces are posts: the order bought says so (5dj)
+      perPeriod: { static: 3 } };
     const acts: ClientAct[] = [];
     const log: string[] = [];
     // a signed-up client over the host's records, so that the runner's
@@ -320,6 +325,10 @@ describe("social content: one paid order from the form to the first set, "
       { client, order, job })}`);
     await runJobs(jobsEnv(w.h, w.wiring, "journey"), client,
       new Date(w.h.time.ms() + HOUR).toISOString());
+    await approveScripts(rec, client, order.id,
+      new Date(w.h.time.ms() + HOUR).toISOString(),
+      () => runJobs(jobsEnv(w.h, w.wiring, "journey"), client,
+        new Date(w.h.time.ms() + HOUR).toISOString()));
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");
     say(`first set: ${previews.length} preview mail for the client; the `

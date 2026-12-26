@@ -15,6 +15,7 @@
 // door raises a limit; no door asks for a password. Prices are held, so
 // no door shows or stores our fee. All doors are plain async functions:
 // tests and recorded runs stand in for each one.
+import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { MarketingAdsForm } from "@payroll/contract";
 import type { AdScript } from "@payroll/engine/marketing";
 import type { AdsForecast } from "./ads-forecast";
@@ -72,7 +73,12 @@ export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
   /** The plan's first day and the connection's own name for the ad
    * account, given to the writer at the build. */
   startDate?: string; accountRef?: string;
-  dailyAed: number; days: number; totalAed: number };
+  dailyAed: number; days: number; totalAed: number;
+  /** The most one click may cost, as the ads specialist set it for
+   * this order, and why. Only a platform that bids by the click has
+   * one, and it is not built without it. */
+  bid?: AdsBid };
+export type AdsBid = { aed: number; why: string };
 /** The proposed plan: the client's own monthly budget, split. The sum of
  * the platforms' totals never exceeds `monthlyAed`. */
 export type AdsPlan = { id: string; monthlyAed: number; totalAed: number;
@@ -102,7 +108,9 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   /** A search ad's words: the client sees and approves every one. */
   search?: AdsSearchWords;
   /** A creative that names a shape MUST carry a script of that shape. */
-  shape?: string };
+  shape?: string;
+  /** The link of the client's own film the ad plays. */
+  film?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
 
 /** What the client did in the app. The act source (signed-in) fills
@@ -218,6 +226,25 @@ export interface AdsPorts {
   writers: Partial<Record<AdsPlatform, AdsCampaignPort>>;
   run: AdsRunPort; replies: AdsRepliesPort;
   maySpend(client: string, order: string, step: string): Promise<AdsMoney>;
+  /** The ads specialist's click cap for one line of a plan. */
+  bid?(client: string, order: string, line: AdsPlatformPlan,
+    note?: string):
+  Promise<AdsBid>;
+  /** The one door over held talks: raises the order's alarm, and hands
+   * the talk back opened anew once that alarm is answered. */
+  capDoor?: {
+    held(client: string, talk: MarketingTalk, figures: string,
+      at: string): Promise<boolean>;
+    released(client: string, talk: MarketingTalk): Promise<MarketingTalk>;
+  };
+  /** A seat's answer on a click cap: the lead's, the specialist's or
+   * the manager's. `yes` is absent where it said neither. */
+  capSeat?(client: string, order: string, ask: CapAsk):
+    Promise<{ yes?: boolean; words: string }>;
   /** Optional: a queue door, for units that enqueue work. */
   enqueue?(u: NewUnit): Promise<void>;
 }
+
+/** One asking about a click cap; `flag` is the word the answer takes. */
+export type CapAsk = { role: string; question: string; material: string;
+  flag: "confirmed" | "stands" };

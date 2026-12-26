@@ -7,13 +7,12 @@
   "unreachable by the lead. No picture of theirs is committed."
  ],
  "ledger": ["4nt", "4mg", "4ns"],
- "kinds": ["page", "concept", "logo", "kit", "card-page", "post",
+ "kinds": ["page", "concept", "logo", "kit", "post",
   "story", "ad", "report", "deck", "guide", "email", "ui-component"],
  "unreachable": [],
  "artifacts": {
   "website-concept-pictures": "concept",
   "website-build": "page",
-  "landing-page-build": "page",
   "logo-routes": "logo",
   "business-kit": "kit",
   "design-deliverable": "post",
@@ -22,8 +21,7 @@
   "ranking-report": "report",
   "paid-report": "report",
   "performance-report": "report",
-  "client-report": "report",
-  "lifecycle-report": "report"
+  "client-report": "report"
  },
  "aspects": {
   "page": ["copy", "imagery", "type", "colour", "layout", "motion",
@@ -36,8 +34,6 @@
   "logo": ["type", "colour", "layout", "icons", "texture"],
   "kit": ["copy", "type", "colour", "layout", "icons", "texture",
    "templates"],
-  "card-page": ["copy", "imagery", "type", "colour", "layout", "icons",
-   "texture", "menus", "forms"],
   "post": ["copy", "imagery", "type", "colour", "layout", "icons",
    "texture", "templates", "arabic"],
   "story": ["copy", "imagery", "type", "colour", "layout", "motion",
@@ -137,7 +133,7 @@
  },
  {
   "id": "brand",
-  "kinds": ["logo", "kit", "card-page", "deck"],
+  "kinds": ["logo", "kit", "deck"],
   "source": "org/brand-rivals.json",
   "references": [
    {"id": "looka.com", "url": "https://looka.com", "kinds": ["logo", "kit"]},
@@ -149,37 +145,37 @@
    {
     "id": "brandcrowd.com",
     "url": "https://www.brandcrowd.com",
-    "kinds": ["logo", "kit", "card-page", "deck"]
+    "kinds": ["logo", "kit", "deck"]
    },
    {
     "id": "blinq.me",
     "url": "https://blinq.me",
-    "kinds": ["kit", "card-page"]
+    "kinds": ["kit"]
    },
    {
     "id": "hihello.com",
     "url": "https://www.hihello.com",
-    "kinds": ["kit", "card-page"]
+    "kinds": ["kit"]
    },
    {
     "id": "skyne.com",
     "url": "https://skyne.com",
-    "kinds": ["logo", "kit", "card-page", "deck"]
+    "kinds": ["logo", "kit", "deck"]
    },
    {
     "id": "marrow.red",
     "url": "https://www.marrow.red",
-    "kinds": ["logo", "kit", "card-page", "deck"]
+    "kinds": ["logo", "kit", "deck"]
    },
    {
     "id": "vowels.ae",
     "url": "https://vowels.ae",
-    "kinds": ["logo", "kit", "card-page", "deck"]
+    "kinds": ["logo", "kit", "deck"]
    },
    {
     "id": "aimstyle.com",
     "url": "https://www.aimstyle.com",
-    "kinds": ["logo", "kit", "card-page", "deck"]
+    "kinds": ["logo", "kit", "deck"]
    }
   ]
  },

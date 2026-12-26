@@ -40,6 +40,7 @@ import { qualityOf, type BuildBody, type QaBody }
   from "../lib/job-quality";
 import type { HostKit } from "./kit";
 import { guardChange } from "./change-guard";
+import { withinScope } from "./scope-guard";
 import type { Seat } from "./seat";
 import { buildGate, shownLaunch, standsNow } from "./build-gate";
 
@@ -235,10 +236,10 @@ export async function askChange(k: HostKit, seat: Seat, client: string,
   job: string, f: FormData) {
   // the words are kept before anything is decided about them (4zh)
   await keepWords(client, job, text(f, "request").trim());
-  const g = await guardChange(k, seat, client, job, text(f, "request"));
-  if (g) return g;
-  return marketingAdjustmentAsked(envOf(k), client, job, byClient(seat),
-    text(f, "request"));
+  return withinScope(job, text(f, "request"), async (words) =>
+    await guardChange(k, seat, client, job, words)
+      ?? marketingAdjustmentAsked(envOf(k), client, job, byClient(seat),
+        words));
 }
 
 /** The client's approval of the final version. `posted` is what the page

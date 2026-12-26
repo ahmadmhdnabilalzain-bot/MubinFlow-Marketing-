@@ -20,7 +20,7 @@ client in one month (fictional, a mid package):
 Totals are for **10 clients**. Prices move; each line names where its
 price came from. A line marked "not read" means no price page was read
 in this task, so its figure is a planning range only and must be
-re-read before it is used (the costing analyst's rule: a cached price
+re-read before it is used (the project manager's rule: a cached price
 is not the rate).
 
 ## The inventory
@@ -49,7 +49,7 @@ is not the rate).
   of revenue at 10 clients a month; verdict: keep.
 - 12. **Mailgun**: client email sending; charged per message / plan; not read;
   plan range USD 15 to 40 at 10 clients a month; verdict: keep.
-- 13. **HubSpot, Mailchimp, Klaviyo**: the client's own CRM; charged the
+- 13. **HubSpot, Zoho CRM**: the client's own CRM; charged the
   client's plan; about USD 0 to us at 10 clients a month; verdict: keep.
 - 14. **Vercel, Netlify**: client site hosting; charged per plan; not read at
   10 clients a month; verdict: free route.

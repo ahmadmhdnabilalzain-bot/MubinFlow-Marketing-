@@ -8,9 +8,9 @@ import type { SetupView } from "../../server/data/mine-types";
 import { Button } from "../ui/button";
 import { Field, Input, Tick } from "./form";
 
-const KINDS = ["short-video", "carousel", "image", "customer-content",
-  "text", "long-video", "infographic", "interactive", "testimonial",
-  "article", "story", "shoppable"] as const;
+const KINDS = ["short-video", "carousel", "image", "text",
+  "long-video", "infographic", "interactive", "testimonial", "article",
+  "story", "shoppable"] as const;
 
 export async function Content({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");

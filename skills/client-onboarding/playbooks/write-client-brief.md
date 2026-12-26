@@ -4,8 +4,7 @@ Trigger: the intake is read and its questions listed (see
 [intake questions](discovery-interview.md)), and the baseline is under
 way (or its date is set). Inputs: the intake files, links and notes,
 triage note, observed data, and the set-up (profile, content choice,
-settings). The `proposal-draft` too, only for a client who came by one; a
-self-serve client has none, and the brief starts once the intake is
+settings). The brief starts once the intake is
 stored and the set-up is whole. A budget, a baseline, a rate, a target
 or a date may still be absent: write "Not known:", what would make it
 known and who is asked; never zero, never a placeholder.

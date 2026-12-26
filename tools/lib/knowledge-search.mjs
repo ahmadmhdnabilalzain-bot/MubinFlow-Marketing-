@@ -70,6 +70,10 @@ export function queryTerms(query) {
 export const hashOf = (text) => createHash('sha1').update(text)
   .digest('hex').slice(0, 10);
 
+/** The hash as the pack index writes it: the leading letter keeps ten
+ * digits from reading as a phone number. */
+export const indexHash = (text) => `h${hashOf(text)}`;
+
 const HEAD = /^(#{1,3}) +(.+?)\s*#*\s*$/;
 const FENCE = /^\s*(```|~~~)/;
 
@@ -117,7 +121,7 @@ export function tagsOf(text, n = 8) {
 /** What the index keeps of one file. */
 export function fileEntry(text) {
   const heads = headingsOf(text);
-  return { hash: hashOf(text), tags: tagsOf(text),
+  return { hash: indexHash(text), tags: tagsOf(text),
     sections: heads.map((h) => [h.line, h.level, h.heading]) };
 }
 

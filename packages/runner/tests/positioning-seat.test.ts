@@ -26,7 +26,7 @@ ModelSession {
 }
 
 const cfg = (session: ModelSession) =>
-  ({ root: ROOT, model: "m", limits: LIMITS, session });
+  ({ root: ROOT, limits: LIMITS, session });
 const ASKED = { service: "organic-social" as const, sector: "auto",
   sectorWords: "car workshop", answers: { offer: "car repair" },
   siteFacts: [] };

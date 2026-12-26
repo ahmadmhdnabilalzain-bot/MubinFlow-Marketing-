@@ -1,5 +1,6 @@
 // The rest of the logo files, added to a built kit: EPS, JPG, WebP,
-// the web icon files, app icons, avatars, the print PDFs and the notes.
+// the web icon files, app icons,
+// profile pictures, the print PDFs and the notes.
 // Every file is checked as written; one failure refuses the whole set
 // with the reasons. A print file that cannot be made here (no
 // Ghostscript or no profile) is listed as pending with the next step,
@@ -23,11 +24,8 @@ import { type PrintProfile, bundledProfile } from "./print-profile";
 import { gsVersion } from "./print-run";
 import { render } from "./raster";
 import { KitRefused } from "./refs";
-import { signageFiles } from "./signage";
 import { socialFiles } from "./social";
-import { coverFiles } from "./covers";
 import { mockupPaths, MOCKUP_REFUSED } from "./mockups";
-import { coverPhotoFiles } from "./cover-photo";
 import type { Image } from "./raster";
 import { groundHex, layers } from "./svg";
 import { type Identity, VARIANTS, type Variant } from "./types";
@@ -133,7 +131,7 @@ function noteFiles(id: Identity, lks: Lockup[]): Made[] {
 }
 
 export async function buildKitFull(raw: unknown,
-  opts: { profile?: PrintProfile | null; photo?: Image } = {}):
+  opts: { profile?: PrintProfile | null } = {}):
   Promise<FullKit> {
   const kit = buildKit(raw), id = kit.identity;
   const lks = lockupNames(id).map((n) => layout(id, n));
@@ -142,9 +140,8 @@ export async function buildKitFull(raw: unknown,
   const pr = printFiles(id, lks, prof);
   const extra = [...vectorFiles(id, lks), ...jpgFiles(id, lks),
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
-    ...socialFiles(id), ...coverFiles(id),
-    ...(opts.photo ? coverPhotoFiles(id, opts.photo) : []),
-    ...await vectorPrintFiles(id, lks), ...await signageFiles(id),
+    ...socialFiles(id),
+    ...await vectorPrintFiles(id, lks),
     ...pr.files, ...noteFiles(id, lks)];
   // no scene is drawn: the picture seat photographs the mark on things
   const pictureSeat = mockupPaths(id.slug).map((path) =>

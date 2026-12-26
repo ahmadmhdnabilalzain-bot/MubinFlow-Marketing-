@@ -4,6 +4,7 @@
 // missing; the text it hands over is added to the call's system
 // prompt, and the usage line records what the call carried. The caller
 // names its job, step and role with `withUsage`.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import { messageOf, runUnits, systemWith }
   from "../../../tools/lib/prompt-cache.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
@@ -12,6 +13,7 @@ import { barless } from "../../../tools/lib/sector-bar-door.mjs";
 import { leadCache } from "../../../tools/lib/cache-lead.mjs";
 import { OUTSIDER } from "../../../tools/lib/outsider-door.mjs";
 import { sdkSession } from "./sdk-session";
+import { priced } from "./model-cost";
 import type { ModelSession } from "./types";
 
 /** The system text of a call with the door's knowledge: the rules,
@@ -35,15 +37,17 @@ export function doorSession(inner: ModelSession,
   spec: DoorSessionSpec): ModelSession {
   return { run: async (r) => {
     let end!: Awaited<ReturnType<ModelSession["run"]>>;
-    await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
-      query: r.first, estimateUsd: spec.estimateUsd,
+    await gatedCommand({ provider: "anthropic",
+      model: marketingModelNow(spec.model ?? r.model), query: r.first,
+      estimateUsd: priced(marketingModelNow(spec.model ?? r.model),
+        spec.estimateUsd),
       actions: spec.actions }, async (k) => {
       // the sector bar's point lines are taken off the messages (5af)
       const said: string[] = [];
       const system = knowledgeSystem(r.system, k);
-      const model = spec.model ?? r.model;
+      const model = marketingModelNow(spec.model ?? r.model);
       end = await leadCache([k.prefix, system], model, (started) =>
-        barless(guideless(inner), said).run({ ...r, system, started,
+        barless(guideless(inner), said).run({ ...r, model, system, started,
           first: knowledgeMessage(r.first, k) }));
       // `images`: the pictures the call carried (fix-seat-sees)
       // `wrote`: a loop seat's work is in its tool inputs, not its answer
@@ -66,9 +70,11 @@ export function outsiderSession(inner: ModelSession = sdkSession(),
   return { run: async (r) => {
     let end!: Awaited<ReturnType<ModelSession["run"]>>;
     const system = `${OUTSIDER}\n\n${r.system}`;
-    await gatedCommand({ provider: "anthropic", model: r.model,
+    await gatedCommand({ provider: "anthropic",
+      model: marketingModelNow(r.model),
       query: r.first, estimateUsd, outsider: { system } }, async () => {
-      end = await inner.run({ ...r, system });
+      end = await inner.run({ ...r, system,
+        model: marketingModelNow(r.model) });
       return { costUsd: end.costMicros / 1e6,
         units: runUnits(end.usage) };
     });

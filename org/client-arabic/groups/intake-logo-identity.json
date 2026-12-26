@@ -31,20 +31,7 @@
   "q.feel.c0": "ultra-luxury and minimal",
   "q.feel.c1": "bold, high-energy and modern",
   "q.feel.c2": "warm, trustworthy and approachable",
-  "q.assets": [
-   "Do you have an old mark, brand colours, a tagline or ",
-   "photos of your sign or cards, or are we starting from ",
-   "scratch?"
-  ],
   "stage.scope": "Scope",
-  "q.names": [
-   "Write your business name in English and in Arabic exactly ",
-   "as you want it to appear."
-  ],
-  "q.usages": [
-   "Where will the logo appear: sign, cards, vehicle, stamp, ",
-   "app icon, social avatar, invoices?"
-  ],
   "q.avoid": [
    "Is there anything we must avoid: colours, symbols or ",
    "styles you dislike?"
@@ -62,18 +49,8 @@
    "Does anyone besides the approver need to see the routes, ",
    "and how fast do you answer?"
   ],
-  "q.files": [
-   "Which file types do you need at the end (print, screen, ",
-   "signage, stamp)?"
-  ],
   "q.launch": "By what date do you need the final logo?",
   "stage.local-details": "Local details",
-  "q.licence": [
-   "Does the name on your trade licence match the name you ",
-   "gave, and have you checked it can be registered as a mark? ",
-   "We do not give legal advice and never claim a mark is ",
-   "registrable."
-  ],
   "dir.refined-wordmark": [
    "Refined wordmark: the name drawn with care, English and ",
    "Arabic."
@@ -118,19 +95,7 @@
   "q.feel.c0": "فخامة فائقة وبساطة",
   "q.feel.c1": "جريئة ونشيطة وعصرية",
   "q.feel.c2": "دافئة وموثوقة وقريبة من الناس",
-  "q.assets": [
-   "هل لديك شعار قديم أو ألوان للعلامة أو عبارة ترويجية أو صور ",
-   "للافتة أو البطاقات، أم سنبدأ من الصفر؟"
-  ],
   "stage.scope": "النطاق",
-  "q.names": [
-   "اكتب اسم نشاطك بالإنجليزية وبالعربية تمامًا كما تريده أن ",
-   "يظهر."
-  ],
-  "q.usages": [
-   "أين سيظهر الشعار: لافتة، بطاقات، مركبة، ختم، أيقونة تطبيق، ",
-   "صورة حساب اجتماعي، فواتير؟"
-  ],
   "q.avoid": [
    "هل هناك ما يجب أن نتجنبه: ألوان أو رموز أو أساليب لا ",
    "تحبها؟"
@@ -148,17 +113,8 @@
    "هل يحتاج أحد غير المعتمِد إلى الاطلاع على المقترحات، وما ",
    "سرعة ردّك؟"
   ],
-  "q.files": [
-   "ما أنواع الملفات التي تحتاجها في النهاية (طباعة، شاشة، ",
-   "لافتات، ختم)؟"
-  ],
   "q.launch": "في أي تاريخ تحتاج إلى الشعار النهائي؟",
   "stage.local-details": "التفاصيل المحلية",
-  "q.licence": [
-   "هل يطابق الاسم في رخصتك التجارية الاسم الذي ذكرته، وهل ",
-   "تحققت من إمكانية تسجيله علامة تجارية؟ لا نقدّم استشارة ",
-   "قانونية ولا ندّعي أن العلامة قابلة للتسجيل."
-  ],
   "dir.refined-wordmark": [
    "علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية والعربية."
   ],

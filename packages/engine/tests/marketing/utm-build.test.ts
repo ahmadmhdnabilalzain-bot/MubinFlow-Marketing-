@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingBuildUtm, marketingCheckUtm,
 } from "../../src/marketing/utm-build";
+import { marketingCheckName } from "../../src/marketing/utm-names";
 
 const base = { url: "https://rimalroastery.example/collections/gifts",
   campaign: "rim_uae_sal_meta_eid-gifting_202703", placement: "feed",
@@ -54,12 +55,12 @@ describe("utm builder", () => {
     expect(r.params).toMatchObject({ utm_medium: "social",
       utm_id: "123456" });
   });
-  it("needs a sender for email and sms, and gives it its medium", () => {
-    const camp = { campaign: "rim_uae_ret_email_welcome_always" };
-    expect(marketingBuildUtm({ ...base, ...camp })).toMatchObject({
-      ok: false });
-    expect(built({ ...camp, source: "klaviyo" }).params).toMatchObject({
-      utm_source: "klaviyo", utm_medium: "email" });
+  it("tags no email or sms link: we send neither", () => {
+    for (const channel of ["email", "sms"]) {
+      expect(marketingBuildUtm({ ...base, source: "newsletter",
+        campaign: `rim_uae_ret_${channel}_welcome_always` }))
+        .toMatchObject({ ok: false });
+    }
   });
   it("keeps the link's own query and fragment", () => {
     const r = built({ url: "https://a.example/p?size=m#top" });
@@ -113,6 +114,17 @@ describe("utm check", () => {
   it("calls an untagged link untagged, not faulty", () => {
     expect(marketingCheckUtm("https://a.example/?q=1")).toMatchObject({
       tagged: false, faults: [] });
+  });
+  it("still reads a stored email or sms link and its old name", () => {
+    for (const channel of ["email", "sms"]) {
+      const campaign = `rim_uae_ret_${channel}_welcome_always`;
+      const c = marketingCheckUtm("https://a.example/?utm_source=news"
+        + `&utm_medium=${channel}&utm_campaign=${campaign}`);
+      expect(c).toMatchObject({ tagged: true, faults: [],
+        params: { utm_medium: channel } });
+      expect(marketingCheckName("campaign", campaign)).toMatchObject({
+        ok: false, fields: { channel } });
+    }
   });
   it("reports an unreadable link", () => {
     expect(marketingCheckUtm("::")).toMatchObject({ tagged: false });

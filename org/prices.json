@@ -32,7 +32,7 @@
     {
       "id": "seo-geo",
       "held": true,
-      "name": "SEO, GEO, AEO, AIO and SXO",
+      "name": "SEO, GEO and related services",
       "price": 0,
       "per": "package",
       "ledger": [
@@ -70,10 +70,5 @@
         "4hz"
       ]
     }
-  ],
-  "notOffered": [
-    "email-marketing",
-    "whatsapp-marketing"
-  ],
-  "talentMultiplier": 1.2
+  ]
 }

@@ -70,7 +70,7 @@ Read youth humour by platform: what the format is (a reply, a meme
 template, a trend sound), whether the joke needs the format to land,
 and whether an older or resident reader would read it as mockery.
 Rule: a joke that needs a trend to be funny gets the trend's date
-(the trend-analyst pack holds the trend calendar; not copied here). Trap:
+(the trends pack holds the trend calendar; not copied here). Trap:
 reading the text only and missing that the format is the joke.
 
 ## Choosing

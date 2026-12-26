@@ -44,7 +44,7 @@ of returns, with or without VAT, and in AED.
   not shared, use revenue and say contribution is unknown.
 - Revenue-led pack: fits a launch month with no cost data; does not
   fit budget decisions.
-- Marketplace sellers: fit the retail-media pack in the `ecommerce`
+- Marketplace sellers: fit the marketplace pack in the `ecommerce`
   pack instead, where the platform owns the order data.
 
 Not run here: no shop data. The GA4 ecommerce page lists view_item,

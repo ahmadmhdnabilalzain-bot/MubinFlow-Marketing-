@@ -16,6 +16,10 @@ export type { Words };
 export type PieceFilm = { file?: string; contactSheet?: string;
   lengthMs?: number; frames?: number; width?: number; height?: number;
   frameTimesMs?: number[]; error?: string;
+  /** A motion reel: what the studio made it of. */
+  uses?: Record<string, unknown>;
+  /** A generated (cinematic) film: how it was made. */
+  route?: string;
   /** Held for parts or a take, not failed: no seat judges it. */
   unprepared?: boolean };
 
@@ -27,7 +31,10 @@ export type PieceFilm = { file?: string; contactSheet?: string;
 export type PieceDesign = { family?: string; shape?: string;
   look?: string | null; overlay?: unknown[]; sizes?: unknown[];
   variants?: unknown[]; loop?: unknown; trend?: string; seed?: number;
-  people?: string | boolean; skipped?: string[] };
+  people?: string | boolean; skipped?: string[];
+  /** The frames drawn: a design family counts `slides`, a layout
+   * `frames`. */
+  slides?: number; frames?: number };
 
 /** Words in the order's languages alone (4yz). */
 export type Caption = Partial<Words>;

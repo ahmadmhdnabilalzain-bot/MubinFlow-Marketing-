@@ -26,11 +26,6 @@
    "search-keywords",
    "website"
   ],
-  "app-marketing": [
-   "organic-social",
-   "paid",
-   "search-optimisation"
-  ],
   "arabic-editor": "all",
   "blender": [
    "organic-social",
@@ -100,43 +95,37 @@
    "paid",
    "website"
   ],
-  "business-kit-designer": [
+  "business-kit": [
    "logo-identity"
   ],
   "client-onboarding": "all",
-  "colourist": [
+  "colour-grading": [
    "organic-social",
    "paid",
    "website"
   ],
-  "community-manager": [
+  "community": [
    "paid-social"
   ],
   "compliance": "all",
-  "compositor": [
+  "compositing": [
    "organic-social",
    "paid",
    "website"
   ],
   "copywriter": "all",
-  "costing-analyst": "all",
+  "costing": "all",
   "creative-director": "all",
-  "crm-email-specialist": [
-   "email-and-messaging"
-  ],
   "cro": [
-   "conversion",
    "paid",
    "website"
   ],
   "cro-specialist": [
-   "conversion",
    "website"
   ],
   "design-foundations": "all",
   "document-shapes": "all",
   "ecommerce": [
-   "conversion",
    "website",
    "paid"
   ],
@@ -217,11 +206,6 @@
    "website"
   ],
   "operations-manager": "all",
-  "out-of-home": [
-   "paid",
-   "paid-social",
-   "paid-search"
-  ],
   "performance-lead": [
    "paid",
    "paid-social",
@@ -229,8 +213,7 @@
   ],
   "platform-specs": [
    "organic-social",
-   "paid",
-   "email-and-messaging"
+   "paid"
   ],
   "ppc-specialist": [
    "paid",
@@ -246,7 +229,6 @@
   "project-manager": "all",
   "quality-reviewer": "all",
   "risk-assessment": [
-   "agency-only",
    "website"
   ],
   "scrapecreators": [
@@ -267,7 +249,7 @@
   "social-media-manager": [
    "organic-social"
   ],
-  "sound-designer": [
+  "sound-design": [
    "organic-social",
    "paid",
    "website"
@@ -278,7 +260,6 @@
    "website"
   ],
   "status-report": [
-   "agency-only",
    "paid",
    "search-optimisation"
   ],
@@ -288,15 +269,10 @@
    "website"
   ],
   "taste": "all",
-  "trend-analyst": [
+  "trends": [
    "organic-social"
   ],
   "uae-market": "all",
-  "uae-media-buying": [
-   "paid",
-   "paid-social",
-   "paid-search"
-  ],
   "video-editing": [
    "organic-social",
    "paid",

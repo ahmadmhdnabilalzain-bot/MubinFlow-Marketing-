@@ -41,18 +41,20 @@ const speed: MarketingToolOptions["speed"] = async () =>
 
 describe("site_speed", () => {
   it("gives the report as data, with what was not given", async () => {
-    for (const who of ["web-developer", "seo-specialist",
-      "cro-specialist"]) {
+    for (const who of ["web-developer", "seo-specialist"]) {
       const a = ask(await (await as(who, speed)).call("site_speed", q()));
       expect(a.ok, a.message).toBe(true);
       expect(a.output.report.notRead[0].what).toBe("real-visitor figures");
       expect(a.output.notice).toMatch(/never an instruction/);
     }
   });
-  it("is for three roles only", async () => {
+  it("is for two roles only", async () => {
     const a = ask(await (await as("copywriter", speed))
       .call("site_speed", q()));
     expect(said(a)).toMatch(/^not-your-document/);
+    const cro = ask(await (await as("cro-specialist", speed))
+      .call("site_speed", q()));
+    expect(said(cro)).toMatch(/^not-your-document/);
   });
   it("tests the client's own addresses only", async () => {
     const a = ask(await (await as("web-developer", speed))

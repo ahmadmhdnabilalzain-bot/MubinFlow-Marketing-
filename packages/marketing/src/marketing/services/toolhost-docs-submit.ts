@@ -181,7 +181,8 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
       if (said) return said;
       const at = await ports.clock.now();
       if (!at.ok || !await marketingActFiled(tx, run.client, envelope,
-        run.task.jobNumber, at.instant)) {
+        run.task.jobNumber,
+        { now: at.instant, period: run.task.period! })) {
         return marketingRefuse("store-failed", "the talk was not updated");
       }
       const a = await marketingAuditMove(ports, run.client, run.agent,

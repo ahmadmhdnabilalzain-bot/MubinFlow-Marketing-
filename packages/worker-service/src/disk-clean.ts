@@ -113,7 +113,7 @@ export function diskCleanJob(p: DiskPorts, o: CleanOptions = {}):
     const mb = (n: number) => Math.round(n / 1024 ** 2);
     if (r.failed.length > 0) return { ok: false, code: "failed",
       message: `${r.failed.length} file(s) not stored: `
-        + `${r.failed[0]!.path}: ${r.failed[0]!.why}`.slice(0, 250) };
+        + `${r.failed[0]!.path}: ${r.failed[0]!.why}` };
     const temps = r.plan.move.every((f) => f.kind === "temp");
     return { ok: true, note: r.dryRun ? `dry run: ${r.plan.move.length} `
       + `file(s), ${mb(r.plan.bytes)} MB would ${temps ? "go" : "move"}`

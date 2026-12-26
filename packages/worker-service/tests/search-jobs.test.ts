@@ -33,6 +33,8 @@ function rig(over: Partial<SearchJobPorts> = {}) {
   const records = sending(memoryRecords());
   const notified: unknown[] = [];
   const ports: SearchJobPorts = { rules,
+    seen: async (_o: unknown, work: string) =>
+      ({ brief: "b", client: "c", work }),
     audit: async (s) => (s === "audit-onpage"
       ? [fx("title-missing", "high")] : []),
     approve: gateApprover(), store: async () => undefined, ...over };

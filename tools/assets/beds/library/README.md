@@ -8,7 +8,7 @@ seconds or less, 128 kbit/s MP3, tags removed) and what code measures:
 length, tempo (null: no clear beat, so cuts are left as made), loudness,
 dB in each tenth of the track and silence at both ends.
 
-No person has listened to any track. The sound seat picks on the title,
+No person has listened to any track. The film-editor seat picks on the title,
 the album's name and the measures.
 
 ## Ramadan and "no music"

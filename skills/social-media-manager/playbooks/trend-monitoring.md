@@ -78,7 +78,7 @@ and retire trend types that failed three times.
 
 ## Traps
 
-- Reading only the platform's trend page and missing local creators.
+- Reading only the platform's trend page and missing local accounts.
 - Paying for a listening tool before checking Arabic coverage [S8][S9].
 - Joining on a restricted sound [S88].
 - A trend suggestion that arrives after the trend's window.

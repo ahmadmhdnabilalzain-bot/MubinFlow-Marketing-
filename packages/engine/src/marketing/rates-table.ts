@@ -46,7 +46,7 @@ export function marketingRateTable(rows: unknown):
     const i = parsed.error.issues[0];
     const where = i ? i.path.map(String).join(".") : "(rows)";
     return rateRefuse("invalid-request",
-      `${where}: ${i?.message ?? "the rows do not fit"}`.slice(0, 200));
+      `${where}: ${i?.message ?? "the rows do not fit"}`);
   }
   const ids = new Set<string>();
   for (const r of parsed.data) {

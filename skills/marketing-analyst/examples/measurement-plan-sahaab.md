@@ -24,9 +24,8 @@
 Each: decision; owner; cadence (weekly, monthly or quarterly).
 - Scale or cut each channel; `performance-lead`; weekly.
 - Move budget between Meta and Google; `performance-lead`; monthly.
-- Judge landing page changes; `cro-specialist`; monthly.
-- Advise on a no-show reminder the clinic sends itself;
-  `crm-email-specialist`; quarterly.
+- Judge landing page changes; `ppc-specialist`; monthly.
+- Read the no-show rate and tell the clinic; `account-manager`; quarterly.
 
 ## KPI map
 Each KPI of `marketing-strategy` v1: events or source; data source;
@@ -146,8 +145,6 @@ Each task: owner; due; verified by; how verified.
 | `web-developer` | Build and test the four events | 2027-01-12 |
 | `ppc-specialist` | Use the UTM rules; `generate_lead` primary | 2027-01-12 |
 | `seo-specialist` | Use the UTM rules and events | 2027-01-12 |
-| `crm-email-specialist` | Use the events; advise on the reminder | 2027-01-19 |
 | `marketing-strategist` | Check the KPI map | 2027-01-12 |
 | `performance-lead` | Use targets and the weekly rhythm | 2027-01-12 |
-| `cro-specialist` | Use `generate_lead` as the test metric | 2027-01-19 |
 | `social-media-manager` | Use the UTM rules for bio links | 2027-01-12 |

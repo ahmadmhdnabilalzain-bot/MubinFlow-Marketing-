@@ -1,27 +1,25 @@
-# Shooting on a phone
+# A client's own phone clips
 
-Advice only: shoots are not a service we sell.
+Read when a client films their own clips, when judging what they send,
+or for the camera words a prompt uses. The agent cannot film: it writes
+the notes and the check, and the client films. Anyone shown has signed
+consent.
 
-Read when briefing a person who films on a phone, or when judging
-footage someone sends. The agent cannot film: it writes the brief and
-the check, a person films.
+## Notes to send the client
 
-## Brief to the person filming
-
-Send these as a numbered list the person can follow on site.
+Send these as a numbered list the client can follow.
 
 1. Orientation: film vertical 9:16 for Reels, Shorts and TikTok;
    film a second horizontal take only when the video also goes to a
    site or YouTube. Sizes: [platform-specs](../platform-specs/SKILL.md).
-2. Clean the lens with a soft cloth before every shoot; most soft
+2. Clean the lens with a soft cloth before filming; most soft
    footage is a greasy lens. [judgment]
 3. Use the main (1x) camera, not the front camera, for speech and
    product shots; the main lens has the best sensor and stabiliser.
    [judgment]
 4. Lock exposure and focus on the subject by long-pressing on it;
    turn off auto-flash. [judgment]
-5. Set 4K (capture only; we deliver 1080p) at 30 frames per second; 60 frames
-   per
+5. Set 1080p at 30 frames per second (no 4K) for normal speed; 60 frames per
    second only for planned slow motion. Match one frame rate across
    all clips, or the edit stutters. [judgment]
 6. Hold the phone with two hands, elbows in; use a tripod or a
@@ -69,12 +67,11 @@ Send these as a numbered list the person can follow on site.
 - Use the phone's standard stabilisation; avoid digital zoom and
   heavy "cinematic" modes, which crop and soften. [judgment]
 - Move slowly: a walking shot at half the natural pace looks smooth.
-- A gimbal helps for walk-throughs; a tripod helps for everything else.
+- A tripod or a steady surface helps.
 
 ## Judging footage the agent receives
 
-Reject a client's clip, and ask them for another file or generate the
-shot, when: the subject is out of focus
+Reject a clip and ask for a re-shoot when: the subject is out of focus
 at the key moment; faces are in shadow; speech is not intelligible
 without captions; the frame is horizontal when vertical was asked; the
 file is under about 1080p; the clip shows a person without a consent form on
@@ -84,7 +81,7 @@ file. Accept with a note when the problem can be fixed in the edit
 ## Failure modes
 
 - Wrong frame rate mix: check every clip's properties before editing.
-- Phone storage full mid-shoot: ask for 30 GB free per half day at 4K.
+- Phone storage full: check free space before starting.
   [judgment]
 - Overheating in a UAE summer car or sun: keep the phone out of direct
   sun and out of the dashboard.
@@ -95,9 +92,9 @@ Deepened 2026-12-14.
 
 - Speech or a product: the main 1x camera, locked exposure and
   focus; not the front camera or digital zoom.
-- Indoor lamps: 30 fps at 1/100 on a phone app that allows it
-  (camera-movement-and-lenses.md); not 1/60 under UAE mains.
-- A moving subject: a gimbal or a walk with elbows in; not
+- Indoor lamps: 25 fps at 1/50 on a phone app that allows it
+  (camera-movement-and-lenses.md); not 30 fps under UAE mains.
+- A moving subject: a slow walk with elbows in; not
   handheld at full zoom.
 - A product 50 cm away: tap focus on the label edge; not
   autofocus, which hunts.

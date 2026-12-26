@@ -46,7 +46,7 @@ async function main() {
   const files = marketingMemoryFiles(clock);
   const events: ViewerEvent[] = [];
   const v = createFrameViewer({ files, clock,
-    model: process.env["MARKETING_VIEWER_MODEL"] ?? defaultViewerModel(ROOT),
+    model: defaultViewerModel(ROOT),
     session: doorSession(sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]
       ?? "/opt/node22/bin/claude"), { estimateUsd: 0.3 }),
     sink: { event: (e) => { events.push(e); } } });

@@ -106,8 +106,8 @@ fails either is fixed, not sent.
 
 For each finding: area, evidence (the input measured or the frame
 pair), fix, and who must confirm (`viewer-or-check` or the agent
-that re-measures). Notes are written for the film editor,
-compositor, colourist or sound designer that must act: one fix per
+that re-measures). Notes are written for the film editor's
+edit, composite, grade or sound pass that must act: one fix per
 note, with the frame number or time.
 
 ## Worked mini-example
@@ -117,8 +117,8 @@ integrated against the social target; brand colour delta on the pack
 within tolerance in 2 of 3 shots; render report says CPU device, which
 was meant to be GPU, cost over estimate; sample frame 640 shows a
 blue fringe on the keyed pour.
-- Returned: the keyed pour (compositor); the third shot's colour
-  (colourist, through the grade); the device fault (lead, cost).
+- Returned: the keyed pour (composite pass); the third shot's colour
+  (grade pass); the device fault (lead, cost).
 - Held: the five-leaders comparison until a viewer answers.
 Score left blank for craft; the piece does not pass on measures
 alone.

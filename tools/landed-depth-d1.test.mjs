@@ -1,11 +1,11 @@
-// Proves unit D1 (depth: social-media-manager, community-manager).
+// Proves unit D1 (depth: social-media-manager, community).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const read = (p) => readFileSync(p, "utf8");
 const SMM = "skills/social-media-manager";
-const CM = "skills/community-manager";
+const CM = "skills/community";
 const DEEPENED = {
   [SMM]: ["playbooks/platform-youtube.md", "playbooks/platform-gbp.md",
     "playbooks/platform-linkedin.md", "frameworks/best-time-to-post.md",
@@ -18,7 +18,6 @@ const DEEPENED = {
     "playbooks/moderate-spam-and-abuse.md",
     "playbooks/handle-complaints.md", "frameworks/moderation-ladder.md",
     "frameworks/instagram-controls-and-spam-folder.md",
-    "frameworks/whatsapp-economics-and-policy.md",
     "frameworks/platform-reply-rules.md",
     "frameworks/response-windows.md"],
 };
@@ -42,7 +41,10 @@ function block(src, n) {
 
 test("own sources S12000 to S12019 carry a url and a read date", () => {
   const smm = read(`${SMM}/sources.md`);
+  // cut (5di): S12017, LinkedIn newsletters
+  assert.ok(!smm.includes('## S12017\n'));
   for (let n = 12000; n <= 12022; n++) {
+    if (n === 12017) continue;
     const b = block(smm, n);
     assert.match(b, /- url: https:\/\//);
     assert.match(b, /- retrieved: 2026-12-14/);
@@ -53,7 +55,7 @@ test("own sources S12000 to S12019 carry a url and a read date", () => {
 });
 
 test("score tables exist for both packs", () => {
-  for (const p of ["social-media-manager", "community-manager"]) {
+  for (const p of ["social-media-manager", "community"]) {
     const s = read(`docs/assessment/depth/${p}.md`);
     assert.match(s, /^- .+: [0-3]: /m);
   }
@@ -61,7 +63,7 @@ test("score tables exist for both packs", () => {
 
 test("evals hold at least 3 questions per deepened file", () => {
   const sets = [["evals/social-media-manager/d1-questions.md", SMM],
-    ["evals/community-manager/d1-questions.md", CM]];
+    ["evals/community/d1-questions.md", CM]];
   for (const [path, pack] of sets) {
     const s = read(path) + read(path.replace("questions", "questions-2"));
     for (const f of DEEPENED[pack]) {

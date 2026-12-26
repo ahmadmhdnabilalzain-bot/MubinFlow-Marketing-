@@ -40,14 +40,13 @@ severity framework.
 5. Level 4: the phone number at the line end. Fix: "خط المساعدة:" then
    "800 4417" on its own line.
 
-## Counted sizes
+## Counted short pieces
 
-Method: UTF-16 code units, spaces and punctuation included.
-- SMS (70), 62 units:
+Method: characters, spaces and punctuation included.
+- Reply line:
   "توقفوا عن استخدام غطاء PL-6 فوراً. الاستبدال المجاني: 800 4417"
-- Push (40): "مطبخ هوم: توقفوا عن استخدام الغطاء PL-6 فوراً" is 45,
-  over the house limit; trimmed to:
-  "توقفوا عن استخدام غطاء PL-6" = 27.
+  (62).
+- Ad line: "توقفوا عن استخدام غطاء PL-6" (27).
 
 ## Release clock
 

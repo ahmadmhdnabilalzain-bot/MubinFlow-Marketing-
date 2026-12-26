@@ -13,7 +13,7 @@
   "social": "skills/social-media-manager",
   "judge": "skills/judge-standards",
   "mkt": "skills/marketing-strategist",
-  "sound": "skills/sound-designer",
+  "sound": "skills/sound-design",
   "seo": "skills/seo-specialist",
   "arabic": "skills/arabic-editor",
   "logo": "skills/logo-designer",
@@ -596,6 +596,19 @@
    ],
    "judgeGuides": [["@judge/standards-ad.md"]]
   },
+  "ad-bid": {
+   "is": "the most one click of a paid campaign may cost",
+   "makes": ["text"],
+   "why": "the client's money is spent at this figure",
+   "guides": [
+    ["skills/ppc-specialist/frameworks/bidding.md",
+     "Google Smart Bidding", "Choosing a strategy", "Pitfalls"],
+    ["skills/ppc-specialist/playbooks/demand-gen-youtube.md",
+     "Decision points", "Spend guardrail"],
+    ["skills/ppc-specialist/playbooks/small-budget.md",
+     "4. Bid method", "5. Arithmetic"]
+   ]
+  },
   "keyword-research": {
    "is": "search words and the page each belongs to",
    "makes": ["text"],
@@ -1012,6 +1025,7 @@
    "caption",
    "carousel",
    "ad-copy",
+   "ad-bid",
    "client-message",
    "client-question",
    "report",

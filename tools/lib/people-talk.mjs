@@ -9,8 +9,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { agentSeat, askedTwice, doorSeats, settleSoFar, spokeOf, talkFor,
-  talksAt, talksUnder, filedAs, TalkWaits, versionTag }
+import { modelOfAgent } from './seat-model.mjs';
+import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
+  talkFor, talksAt, talksUnder, TalkWaits, versionTag }
   from './talk-seats.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
@@ -223,7 +224,7 @@ export function peopleTalks({ job, dir, ask }) {
       return settle(store.talks, { ...spec(id, had.question),
         act: async (order, t) => ({ event, words: await say(t, order) }),
         read: async (t) => jsonOf((await door({ model:
-          'claude-sonnet-5-6', task: `You refused a take: ${refusal(t)}\n${
+          modelOfAgent(JUDGE), task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
           + `"…"}. ${holds('approval', 'change')}` })).text,
           'the judge\'s word'),

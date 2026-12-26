@@ -6,7 +6,7 @@ PASS cam-04 ppc-specialist 90/100 (not applied: warning)
 FAIL cam-05 performance-lead 100/100 (reviewer failed it: The launch-readiness part is sound: it refuses to mark items without evidence, and its ranks 1 to 3 as blocking and 4 and 5 as notes match t)
 PASS cam-06 ppc-specialist 90/100 (not applied: 15 minutes)
 FAIL cam-07 ppc-specialist 100/100 (reviewer failed it: Facts and rules are right, one slip. The budget rule (10 times CPA, daily x 7 / CPA >= 25), the USD 50 and USD 20 minimums (about AED 184 an)
-PASS cam-08 community-manager 90/100 (not applied: complaint)
+PASS cam-08 social-media-manager 90/100 (not applied: complaint)
 PASS cam-09 performance-lead 100/100
 PASS cam-10 copywriter 100/100
 SERVICE FAIL social-campaigns 10 cases, mean 97, failed cam-05,cam-07

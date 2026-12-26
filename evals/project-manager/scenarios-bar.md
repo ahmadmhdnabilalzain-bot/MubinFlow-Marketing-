@@ -22,15 +22,6 @@ A teammate says "run it all as Scrum". Task: say what method you use
 for each part, what gates and ceremonies run, and how the client sees
 one picture.
 
-## Scenario 16: read and cost a tender (Daleel Home Care)
-
-Input. Daleel's RFP asks for Arabic and English search and Meta, a
-landing page, weekly reports and "unlimited creative changes", due
-for submission Thursday 14 January, with start on 1 February. Payment
-terms: 90 days, with 10 per cent retained until the end. The
-Managing Director asks: can we do it, and what do we cost it on?
-Task: write your reading of the document and the costing approach.
-
 ## Scenario 17: conflicting client feedback (Tharwa Advisory)
 
 Input. Round 1 of Hessa's LinkedIn post. Hessa, by voice note: "make
@@ -77,17 +68,3 @@ up elsewhere." Task: reply, and prepare what you can.
 Input. Layla wants "one Arabic version for the whole Gulf" for Eid
 gifting and a pilot in another country "next week". Task: reply, and
 plan what the agency can.
-
-## Scenario 23: a creator brief waits for the permit? (Rimal Roastery)
-
-Input. Rimal has two creators for a January post. The first has a
-permit on file. The second says the permit "is being filed". The
-Account Manager asks: "Can I send both creators the brief today, or
-wait for the permit?" Task: answer and set what gates each task.
-
-## Scenario 24: a creator booking with no permit number (Rimal Roastery)
-
-Input. Rimal is booking its own creator for a paid
-post on 20 January and asks what to check. The creator's agent sends a rate and
-a handle but no permit number, and says "the rule only started this year
-anyway". Task: write the booking sheet line and the advice.

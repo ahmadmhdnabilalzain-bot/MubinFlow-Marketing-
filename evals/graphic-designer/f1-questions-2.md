@@ -65,22 +65,12 @@ Expected answer: 16:9 widescreen is the default [S5122]; body 24 pt and up,
 nothing under 18 pt in a room deck [judgment]. File:
 `library/f1/slide-design.md`
 
-### Q29 (basic)
-State the pack's email layout starting values: width, button height and the
-right-to-left attributes.
-
-Expected answer: Single column 600 to 640 px; buttons bulletproof, at least 44
-px high, 16 px text; `dir="rtl"` and `lang="ar"` with right-aligned text and
-mirrored column order. File: `library/f1/email-design.md`
-
 ### Q30 (expert)
-A static sticker is 120,000 bytes at 512 x 512. What does the script
-return, and what do you cut first for an animated one?
+A link preview file is 600 x 314. What does the script return?
 
-Expected answer: Exit 1 with 'over 100 KB' for static; for animated cut frames
-or colours before cutting size, keeping a 1 to 2 second loop at 30 new frames
-a second [judgment].
-File: `scripts/asset-spec-check.mjs`, `library/f1/stickers.md`
+Expected answer: Exit 1: below the 600 x 315 floor; make the 1200 x 630
+master.
+File: `scripts/asset-spec-check.mjs`, `library/f1/share-image-matrix.md`
 
 ### Q31 (selection)
 A clinic wants three doctor portraits for a booking page; the room had mixed
@@ -91,16 +81,6 @@ Expected answer: Correct white balance, spot repair, light curves dodge and
 burn, one grade. A smooth plastic face breaks trust in a clinic and implies a
 changed result; no outcome claims. File: `library/f1/retouching.md`,
 `library/f1/sahaab-retouch-and-icons.md`
-
-### Q32 (selection)
-A 24 page bilingual brochure must be printed with a free budget. Pick the tool
-and say why not Canva or Inkscape alone.
-
-Expected answer: Scribus for layout (masters, styles, bleed, PDF/X), Inkscape
-for icons, GIMP for photographs; Canva lacks baseline grids and press PDF
-control; Inkscape is not a multi-page tool. Test Arabic shaping first; fall back
-to a paid tool (needs the owner). File: `library/f1/tools-scribus.md`,
-`library/f1/long-documents.md`
 
 ### Q33 (selection)
 A seasonal coffee blend launches; choose the share image and say why not a
@@ -120,12 +100,14 @@ heavy and outline in a warm consumer tab bar can feel thin. File:
 `library/f1/iconography.md`
 
 ### Q35 (selection)
-A vehicle wrap proposal and an early packaging concept both need mockups. Choose
-a type for each and say why not a 3D render for the second.
+A website screen proposal and an early business card concept both need
+mockups. Choose a type for each and say why not a 3D render for the
+second.
 
-Expected answer: Perspective on a straight-on photo of the real vehicle; flat
-dieline view for early packaging, because a 3D render costs time before
-direction is agreed. File: `library/f1/mockups.md`
+Expected answer: A device frame only if it helps, screens alone are
+cleaner for hand-off; flat or perspective for the early card, not a 3D
+render: cost and time before direction is agreed.
+File: `library/f1/mockups.md`
 
 ### Q36 (selection)
 A luxury perfume box wants Gulf heritage. Choose the pattern use and say why not
@@ -136,12 +118,12 @@ lantern is the stock cliché and competes with the product. File:
 `library/f1/geometric-pattern.md`
 
 ### Q37 (selection)
-A roastery wants stickers for its customer chat. Choose mascot or logo, static
-or animated, and say why not the others.
+A roastery wants one preview image that survives every crop. Where do the
+key elements go?
 
-Expected answer: A mascot with a model sheet; logos are not forwarded; start
-static or short loops under 500 KB, and keep the pack small (eight) so it can be
-tested. File: `library/f1/stickers.md`
+Expected answer: Inside the central 1000 x 500 px of a 1200 x 630 master,
+tested at 1:1 and 2:1.
+File: `library/f1/share-image-matrix.md`
 
 ### Q38 (selection)
 A board deck is sent ahead and a stage talk is next week. Choose the density of
@@ -150,4 +132,3 @@ each and say why not the same file for both.
 Expected answer: Board deck: dense, read as a document at 12 to 14 pt, answer
 first; stage deck: large type, few words, the speaker carries the detail. One
 file fails both. File: `library/f1/slide-design.md`
-

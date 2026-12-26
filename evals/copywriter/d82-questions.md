@@ -67,37 +67,20 @@ Expected: remove both; non-Spark captions carry no clickable links, @
 
 File: library/g2/g2-paid-social-rimal.md Limits
 
-### Q808 (expert)
-A client wants the name "Registered Coffee Co" for a UAE brand. Concern?
-
-Expected: Article 3 of the trademark law bars marks containing
-  "Registered" or "Copyright" and similar terms; flag it for the
-  client's adviser, no verdict from the agency [S20124].
-
-File: playbooks/names-and-taglines.md
-
-### Q809
-How long does UAE trademark protection last, and what puts a mark at
-risk of cancellation?
-
-Expected: ten years from filing, renewable; five years of non-use on
-  request of an interested party [S20124].
-
-File: playbooks/names-and-taglines.md
-
 ### Q810 (selection)
-A job advert says "Females only, under 30, no experience needed". Keep?
+A careers page vacancy says "Females only, under 30, no experience needed".
+Keep?
 
 Expected: no; Article 4 bars discrimination on sex, nationality and
   similar grounds; describe the skill, not the person; a citizen-only
   line only where the adviser cites a rule [S20125].
 
-File: library/l8/job-ads.md
+File: library/l8/careers-page.md
 
 ### Q811
-A recruiter advert says "AED 500 registration fee". Why refuse?
+A careers page vacancy says "AED 500 registration fee". Why refuse?
 
 Expected: Article 6 bars an employer charging the worker recruitment
-  fees; the advert never asks the candidate for a fee [S20125].
+  fees; the page never asks the candidate for a fee [S20125].
 
-File: library/l8/job-ads.md
+File: library/l8/careers-page.md

@@ -6,8 +6,8 @@ Use before any generated film, voice, music bed or effect is planned.
 This is the method; the files that follow carry the detail:
 [beats and timing](sound-method-beats-and-timing.md),
 [loudness](sound-method-loudness.md),
-[Arabic voice](sound-method-arabic-voice.md). It does not replace the
-sound-designer's playbooks (`../../sound-designer/SKILL.md`), which own
+[Arabic voice](sound-method-arabic-voice.md). It does not replace
+the sound-design pack's playbooks (`../../sound-design/SKILL.md`), which own
 the mix and the final listen; it says how the generation plan sets the
 sound up so those playbooks have good material.
 
@@ -43,11 +43,11 @@ the first layer that is wrong; do not reword the layer below.
 1. **Intent.** What the sound must do for the piece: carry the message
    with no picture (radio), add to a muted-first film, or only give
    weight. A film that works muted needs sound that adds, never
-   explains a gap [judgment; sound-designer principle 3]. Decide this
+   explains a gap [judgment; sound-design principle 3]. Decide this
    in the brief. Done when one sentence states the job of the sound.
 2. **Beats.** Where sound changes: the hook, the reveal, the line, the
    end. Sound beats are fewer than picture beats; one accent per three
-   seconds at most [sound-designer principle 5]. Done when each beat
+   seconds at most [sound-design principle 5]. Done when each beat
    has a time and an owner (see beats file).
 3. **Spec.** The route and the settings: native audio in the video
    model, or a separate pass; model, voice, seed, length, format. Done
@@ -97,7 +97,7 @@ edit. The decision follows the job, not the model's menu.
   when), because named sound reads better than unnamed sound, and ends with "no
   music,
   no speech" as an exclusion. The model's track is not used. The bed,
-  effects and voice are laid by the sound designer in finishing,
+  effects and voice are laid by the film editor in finishing,
   from the sound beats. Native audio on is a test, marked as one.
 - Native sound: Muse Video 2.0 and Happy Wan both carry it, and it has no
   field on Muse Video 2.0 [S31]. Re-read the model row the day you plan:
@@ -120,7 +120,7 @@ edit. The decision follows the job, not the model's menu.
 6. Measure the proof: duration to 0.01 s, loudness, peak, transcript
    against the script. Anything not measurable is marked `not heard`.
 7. Make the rest; lay it to the beat grid; hand the stems to the
-   sound-designer for the mix.
+   film editor for the mix.
 8. Log model, voice, seed, settings, price and request id of every
    generated sound, so a remake is one change, not a new film.
 
@@ -137,13 +137,13 @@ edit. The decision follows the job, not the model's menu.
 
 - A film with no speech and a brand that owns a sonic logo: no
   generated bed; the logo and licensed or composed music are cleared
-  and laid [sound-designer: brand sound system].
+  and laid [sound-design: brand sound system].
 - A piece that will run in a venue, on radio or on a broadcaster: take
   the written spec of the destination before any bed is made.
 - A clip under about 6 s: native sound is usually enough; a separate
   mix costs more than it adds [judgment].
 - A client asks for a trending track: it is a licensing question first
-  (`../../sound-designer/playbooks/trending-sound-request.md`).
+  (`../../sound-design/playbooks/trending-sound-request.md`).
 
 ## First checks when a sound is bad
 

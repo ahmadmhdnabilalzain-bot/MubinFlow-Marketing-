@@ -101,8 +101,8 @@ const MOTION = { type: "object", required: ["family", "component",
 properties: { family: str, component: str, props: { type: "object" } } };
 const APPLIED = { type: "array", items: { type: "object", required: ["id",
   "how"], properties: { id: str, how: str } },
-description: "Ids of sections you were given and applied here, with one "
-  + "line on how." };
+description: "Ids of sections you were given and applied here, with how, "
+  + "in full." };
 const FILM = { type: "object", description: "A reel or a story only, "
   + "instead of `motion`: a generated film of one to twelve `shots`, or "
   + "a `script` of beats with the whole film's `seconds` (up to 60), as "

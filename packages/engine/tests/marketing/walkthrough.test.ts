@@ -69,7 +69,7 @@ describe("walk: regulated, level 1", () => {
   });
   it("lets a standing release carry the owner's class", () => {
     const w = walked();
-    const based = ["content-calendar", "lifecycle-map"];
+    const based = ["content-calendar"];
     const kinds = MARKETING_STANDING_RELEASES
       .filter((k) => k.basedOn !== null && based.includes(k.basedOn));
     // the lifecycle map bases no release: we send no campaigns (4uf)

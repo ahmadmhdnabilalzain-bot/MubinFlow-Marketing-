@@ -115,7 +115,7 @@ Pick the entry's advice by the kind of fault:
 - A seam between two sources: composite, or generate both on the same
   light.
 - Near alternative: fix it all in post. Right for a small patch
-  (compositor pack); wrong for a fault in every frame.
+  (compositing pack); wrong for a fault in every frame.
 
 ## Decision rule
 

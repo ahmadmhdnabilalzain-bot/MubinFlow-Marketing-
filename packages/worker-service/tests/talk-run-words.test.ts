@@ -17,6 +17,7 @@ function seats(more: Partial<TalkSeats> = {}) {
     read: async () => ({ settled: false, words: "Still wrong." }),
     again: async () => "I changed it.",
     rule: async () => { asked.push("rule"); return "It stays out."; },
+    seen: () => ({ brief: "b", client: "c", work: "w" }),
     have: async (who) => { asked.push(who);
       return { confirmed: true, words: `${who} has it.` }; },
     ...more };

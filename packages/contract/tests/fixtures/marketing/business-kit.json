@@ -1,11 +1,11 @@
 {
-  "_from": "skills/business-kit-designer/examples/tharwa-business-kit.md",
+  "_from": "skills/business-kit/examples/tharwa-business-kit.md",
   "envelope": {
     "artifact": "business-kit",
     "client": "Tharwa Advisory (fictional)",
     "version": 1,
     "date": "2027-03-01",
-    "author": "business-kit-designer",
+    "author": "logo-designer",
     "status": "draft",
     "builtFrom": [
       {
@@ -65,18 +65,6 @@
         "edition": "both",
         "size": "A4",
         "quantity": 500
-      },
-      {
-        "item": "Envelope",
-        "edition": "english",
-        "size": "DL 110 x 220 mm",
-        "quantity": 500
-      },
-      {
-        "item": "Compliment slip",
-        "edition": "english",
-        "size": "210 x 99 mm",
-        "quantity": 500
       }
     ],
     "proofs": [
@@ -94,16 +82,6 @@
         "item": "Letterhead",
         "result": "pass",
         "note": "Styles hold in Word; fonts embedded; preflight saved."
-      },
-      {
-        "item": "Envelope",
-        "result": "pending",
-        "note": "The window position waits for the printer's sheet."
-      },
-      {
-        "item": "Compliment slip",
-        "result": "pending",
-        "note": "Waits for the envelope."
       }
     ]
   }

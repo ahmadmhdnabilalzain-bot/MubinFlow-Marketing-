@@ -29,11 +29,11 @@ const q = (calc: string, figures: object, client = CLIENT) =>
   ({ client, calc, figures });
 
 describe("ad_math", () => {
-  it("does the sum for each of the four roles", async () => {
+  it("does the sum for each of the three roles", async () => {
     // contribution 200 x 0.4 = 80; at a close rate of 0.25 a lead may
     // cost 80 x 0.25 = 20
     for (const who of ["ppc-specialist", "performance-lead",
-      "marketing-analyst", "cro-specialist"]) {
+      "marketing-analyst"]) {
       const a = ask(await (await as(who)).call("ad_math", q("break_even",
         { price: 200, margin: 0.4, closeRate: 0.25 })));
       expect(a.ok, a.message).toBe(true);

@@ -12,6 +12,7 @@ import {
   guarded, keep, tell, type OrderKind, type OrderRecord,
 } from "./order-kind";
 import { holdRun } from "./order-held";
+import { waitLasts } from "./order-stuck";
 
 /** Once for each set of versions: a changed document asks again. */
 export const tellDocuments = (e: JobEnv, client: string, order: string,
@@ -61,6 +62,9 @@ export async function heldStep(h: Held): Promise<boolean> {
     const now = await k.ports.state(client, order);
     if (ran && (now.round ?? 1) > (st.round ?? 1)) return true;
   }
+  // a held run has its alarm already, one a row
+  if (rec.held === undefined) await waitLasts(e, { client, order, st, why,
+    at });
   await keep(e, k, rk, rec,
     waiting ?? waitedFor(st, why));
   h.out.push({ job: `website-order:${order}`, slot: st.step,

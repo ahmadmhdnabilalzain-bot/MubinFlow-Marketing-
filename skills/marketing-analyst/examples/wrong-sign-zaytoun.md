@@ -2,8 +2,7 @@
 
 Client: Zaytoun Electronics (fictional Dubai electronics retailer).
 Figures invented. Method: step 6a of
-[measurement method](../playbooks/measurement-method.md); spec in
-[mix model spec](../frameworks/mix-model-spec.md).
+[measurement method](../playbooks/measurement-method.md).
 
 ## The finding
 A mix model on 104 national weeks gives outdoor an ROI of -0.6 per

@@ -239,8 +239,6 @@
             "paid-search",
             "search-optimisation",
             "search-keywords",
-            "email-and-messaging",
-            "conversion",
             "website"
           ]
         },
@@ -256,8 +254,6 @@
             "paid-search",
             "search-optimisation",
             "search-keywords",
-            "email-and-messaging",
-            "conversion",
             "website"
           ]
         },
@@ -392,8 +388,6 @@
       "releasedBy": "client",
       "feeds": [
         "content-calendar",
-        "landing-page-spec",
-        "lifecycle-map",
         "video-brief",
         "paid-media-plan"
       ]
@@ -473,7 +467,7 @@
       "needs": [{
         "artifact": "production-plan",
         "status": "signed-off",
-        "anyOf": [{ "artifact": "landing-page-build", "status": "draft" }]
+        "anyOf": [{ "artifact": "website-build", "status": "draft" }]
       }],
       "needsWhen": [
         {

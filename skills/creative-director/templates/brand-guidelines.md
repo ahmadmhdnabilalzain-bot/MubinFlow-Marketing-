@@ -85,7 +85,6 @@ Consent forms: what a signed form states.
 Principle: one sentence.
 Timings: durations in ms or s for text and transitions.
 Logo animation: the reveal and the end frame.
-Sonic asset: the sound and where it plays.
 Subtitle rules: languages and style.
 
 ## Voice and messaging
@@ -125,7 +124,7 @@ person's role; due YYYY-MM-DD.
 |---|---|---|
 `graphic-designer`, `copywriter`, `social-media-manager`,
 `web-developer`, `generation-specialist`, `film-producer`,
-`film-editor`, `sound-designer`, `community-manager`, `colourist`,
-`business-kit-designer`, `creative-director` (holds it as the identity
+`film-editor`,
+`logo-designer`, `creative-director` (holds it as the identity
 rule): what each does next; YYYY-MM-DD.
 ```

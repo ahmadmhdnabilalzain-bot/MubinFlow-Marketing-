@@ -1,6 +1,6 @@
 {
  "ledger": ["4nl"],
- "source": "docs/direction/horizonx-blueprint.md, section 12",
+ "source": "docs/history/chat-owner-horizonx-blueprint.md, section 12",
  "note": [
   "The blueprint's scorecard in code: thirteen capability rows, twelve",
   "0-5 project scores and six hard gates. Each needs a holder of ours (a",

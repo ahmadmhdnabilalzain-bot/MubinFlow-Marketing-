@@ -55,8 +55,8 @@ async function main() {
   await w.kit.close();
   const app = await startApp(folder, 3142, { MARKETING_SIGNUP: "scripted",
     MARKETING_AUTH: "scripted", MARKETING_OPERATOR_EMAILS:
-      "ops@agency.example", ...(process.env["MARKETING_CHAT_MODEL"]
-      ? { MARKETING_CHAT_MODEL: process.env["MARKETING_CHAT_MODEL"] }
+      "ops@agency.example", ...(process.env["MARKETING_CHAT"]
+      ? { MARKETING_CHAT: process.env["MARKETING_CHAT"] }
       : {}) });
   const launch = () => (chromium.launch as (o: object) =>
     ReturnType<typeof chromium.launch>)({ args: ["--no-sandbox",

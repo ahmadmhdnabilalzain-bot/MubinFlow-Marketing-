@@ -22,14 +22,13 @@ pack, the UAE calendar files, the audit of current assets.
 2. Set the [yearly arc](yearly-arc.md) from the sales months. Done when
    bursts, base and rest weeks are on one page.
 3. Split the budget by [budget split](budget-split.md) for each burst and the
-   base. Done when shares sum to 100 and the hold-back is dated. Read
-   `scripts/creator-roi.mjs split`.
+   base. Done when shares sum to 100 and the hold-back is dated. 
 4. Set the [voice chart](voice-chart.md) per platform and language. Done when
    each platform has its sample lines.
 5. Audit [distinctive assets](distinctive-assets.md) and pick the one for the
    quarter. Done when the style sheet names it.
 6. Run the [new-platform test](new-platform-test.md) for any platform the
-   client or the trend analyst raised. Done when each is enter, reserve or
+   client or a trend watch raised. Done when each is enter, reserve or
    ignore.
 7. Write the one-page plan and the quality gate below; hand to the account
    manager for the client.
@@ -62,4 +61,4 @@ with every arrow assumed is a hope, not a plan.
 - A retained client at year start: this playbook. Not a campaign plan.
 - A quarter that missed its tree: re-test the arrows. Not a new
   creative.
-- A single campaign: the creator or campaign playbook. Not this.
+- A single campaign: the campaign playbook. Not this.

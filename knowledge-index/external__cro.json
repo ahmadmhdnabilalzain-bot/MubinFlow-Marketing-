@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"7fe88b20e8",
+   "hash":"h7fe88b20e8",
    "tags":[
    "taken","line","reworded","because","bracketed","needed","note",
    "passage"
@@ -14,7 +14,7 @@
   ]},
   {"file":
    "SKILL.md",
-   "hash":"861a26a602",
+   "hash":"h861a26a602",
    "tags":[
    "page","form","conversions","point","primary","experiments","proof",
    "test"
@@ -50,7 +50,7 @@
  {"dir":"references","files":[
   {"file":
    "form.md",
-   "hash":"b4bd962b5d",
+   "hash":"hb4bd962b5d",
    "tags":[
    "fields","form","button","email","test","name","clear","error"
   ],"sections":[
@@ -115,7 +115,7 @@
   ]},
   {"file":
    "screen-simplification.md",
-   "hash":"7729e70a21",
+   "hash":"h7729e70a21",
    "tags":[
    "words","counts","screen","answers","button","rewrite","steps","test"
   ],"sections":[

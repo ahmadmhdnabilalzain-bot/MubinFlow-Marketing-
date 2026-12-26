@@ -1,5 +1,5 @@
 Pack lane measure: every file of skills/measurement and
-skills/trend-analyst, whether read whole, and what was mended.
+skills/trends, whether read whole, and what was mended.
 Read 2026-12-24. Mended = lines added/removed against the base.
 
 skills/measurement/SKILL.md | whole | mended +1 -1
@@ -68,96 +68,96 @@ skills/measurement/tracking-stack.md | whole | mended +3 -3
 skills/measurement/unit-economics.md | whole | no change
 skills/measurement/utm-case-normalisation.md | whole | no change
 skills/measurement/utm-convention.md | whole | mended +2 -1
-skills/trend-analyst/SKILL.md | whole | no change
-skills/trend-analyst/checklists/pre-handoff.md | whole | no change
-skills/trend-analyst/checklists/trend-watch-review.md | whole | no change
-skills/trend-analyst/examples/brand-pile-on-lamsa.md | whole | no change
-skills/trend-analyst/examples/budget-trend-bahar.md | whole | mended +2 -1
-skills/trend-analyst/examples/ramadan-quarter-sidra.md | whole | no change
-skills/trend-analyst/examples/trend-watch-rimal.md | whole | no change
-skills/trend-analyst/examples/trend-watch-sahaab.md | whole | mended +1 -1
-skills/trend-analyst/frameworks/answer-a-senior.md | whole | no change
-skills/trend-analyst/frameworks/consumption-and-talk.md | whole | no change
-skills/trend-analyst/frameworks/dialect-checklist.md | whole | mended +6 -3
-skills/trend-analyst/frameworks/fit-and-risk.md | whole | no change
-skills/trend-analyst/frameworks/google-trends-surfaces.md | whole | no change
-skills/trend-analyst/frameworks/language-and-search.md | whole | no change
-skills/trend-analyst/frameworks/luxury-and-hospitality-fit.md
+skills/trends/SKILL.md | whole | no change
+skills/trends/checklists/pre-handoff.md | whole | no change
+skills/trends/checklists/trend-watch-review.md | whole | no change
+skills/trends/examples/brand-pile-on-lamsa.md | whole | no change
+skills/trends/examples/budget-trend-bahar.md | whole | mended +2 -1
+skills/trends/examples/ramadan-quarter-sidra.md | whole | no change
+skills/trends/examples/trend-watch-rimal.md | whole | no change
+skills/trends/examples/trend-watch-sahaab.md | whole | mended +1 -1
+skills/trends/frameworks/answer-a-senior.md | whole | no change
+skills/trends/frameworks/consumption-and-talk.md | whole | no change
+skills/trends/frameworks/dialect-checklist.md | whole | mended +6 -3
+skills/trends/frameworks/fit-and-risk.md | whole | no change
+skills/trends/frameworks/google-trends-surfaces.md | whole | no change
+skills/trends/frameworks/language-and-search.md | whole | no change
+skills/trends/frameworks/luxury-and-hospitality-fit.md
   | whole | no change
-skills/trend-analyst/frameworks/noise-and-tiny-base.md | whole | no change
-skills/trend-analyst/frameworks/ramadan-hours.md | whole | no change
-skills/trend-analyst/frameworks/ramadan-time.md | whole | no change
-skills/trend-analyst/frameworks/reading-public-figures.md | whole | no change
-skills/trend-analyst/frameworks/rights-in-trends.md | whole | no change
-skills/trend-analyst/frameworks/sensitivity-screen.md | whole | mended +1 -1
-skills/trend-analyst/frameworks/series-join-and-post-mortem.md
+skills/trends/frameworks/noise-and-tiny-base.md | whole | no change
+skills/trends/frameworks/ramadan-hours.md | whole | no change
+skills/trends/frameworks/ramadan-time.md | whole | no change
+skills/trends/frameworks/reading-public-figures.md | whole | no change
+skills/trends/frameworks/rights-in-trends.md | whole | no change
+skills/trends/frameworks/sensitivity-screen.md | whole | mended +1 -1
+skills/trends/frameworks/series-join-and-post-mortem.md
   | whole | no change
-skills/trend-analyst/frameworks/social-search.md | whole | no change
-skills/trend-analyst/frameworks/sources-and-limits.md | whole | no change
-skills/trend-analyst/frameworks/speed-and-timing.md | whole | no change
-skills/trend-analyst/frameworks/trend-life.md | whole | no change
-skills/trend-analyst/frameworks/what-rising-means.md | whole | no change
-skills/trend-analyst/library/g11/consumer-trends-uae.md | whole | no change
-skills/trend-analyst/library/g11/cultural-codes.md | whole | mended +1 -1
-skills/trend-analyst/library/g11/event-moments.md | whole | no change
-skills/trend-analyst/library/g11/example-culture-map-nakhla-bakehouse.md
+skills/trends/frameworks/social-search.md | whole | no change
+skills/trends/frameworks/sources-and-limits.md | whole | no change
+skills/trends/frameworks/speed-and-timing.md | whole | no change
+skills/trends/frameworks/trend-life.md | whole | no change
+skills/trends/frameworks/what-rising-means.md | whole | no change
+skills/trends/library/g11/consumer-trends-uae.md | whole | no change
+skills/trends/library/g11/cultural-codes.md | whole | mended +1 -1
+skills/trends/library/g11/event-moments.md | whole | no change
+skills/trends/library/g11/example-culture-map-nakhla-bakehouse.md
   | whole | mended +3 -2
-skills/trend-analyst/library/g11/generations.md | whole | no change
-skills/trend-analyst/library/g11/index.md | whole | mended +1 -1
-skills/trend-analyst/library/g11/playbook-uae-culture-map.md
+skills/trends/library/g11/generations.md | whole | no change
+skills/trends/library/g11/index.md | whole | mended +1 -1
+skills/trends/library/g11/playbook-uae-culture-map.md
   | whole | mended +2 -2
-skills/trend-analyst/library/g11/uae-subcultures.md | whole | no change
-skills/trend-analyst/library/l9/audience-research-methods.md | whole | no change
-skills/trend-analyst/library/l9/creator-trend-partnership.md
+skills/trends/library/g11/uae-subcultures.md | whole | no change
+skills/trends/library/l9/audience-research-methods.md | whole | no change
+skills/trends/library/l9/creator-trend-partnership.md
   | whole | mended +2 -0
-skills/trend-analyst/library/l9/data-storytelling-and-sheets.md
+skills/trends/library/l9/data-storytelling-and-sheets.md
   | whole | mended +3 -3
-skills/trend-analyst/library/l9/example-deep-read-hayat-padel.md
+skills/trends/library/l9/example-deep-read-hayat-padel.md
   | whole | no change
-skills/trend-analyst/library/l9/horizon-scanning.md | whole | no change
-skills/trend-analyst/library/l9/index.md | whole | mended +4 -3
-skills/trend-analyst/library/l9/meme-anatomy.md | whole | mended +2 -1
-skills/trend-analyst/library/l9/platform-trend-lists.md | whole | no change
-skills/trend-analyst/library/l9/playbook-deep-read-a-trend.md
+skills/trends/library/l9/horizon-scanning.md | whole | no change
+skills/trends/library/l9/index.md | whole | mended +4 -3
+skills/trends/library/l9/meme-anatomy.md | whole | mended +2 -1
+skills/trends/library/l9/platform-trend-lists.md | whole | no change
+skills/trends/library/l9/playbook-deep-read-a-trend.md
   | whole | mended +3 -3
-skills/trend-analyst/library/l9/read-news-and-forums.md | whole | no change
-skills/trend-analyst/library/l9/semiotics.md | whole | no change
-skills/trend-analyst/library/l9/trend-effect-and-category-map.md
+skills/trends/library/l9/read-news-and-forums.md | whole | no change
+skills/trends/library/l9/semiotics.md | whole | no change
+skills/trends/library/l9/trend-effect-and-category-map.md
   | whole | no change
-skills/trend-analyst/library/l9/trend-forecasting.md | whole | no change
-skills/trend-analyst/library/l9/trend-formats-and-paid.md | whole | mended +2 -1
-skills/trend-analyst/library/l9/trend-statistics.md | whole | mended +2 -2
-skills/trend-analyst/library/l9/trend-to-insight.md | whole | no change
-skills/trend-analyst/playbooks/brand-pile-on.md | whole | no change
-skills/trend-analyst/playbooks/brief-sites-72-hours.md | whole | no change
-skills/trend-analyst/playbooks/budget-and-measure-a-trend.md
+skills/trends/library/l9/trend-forecasting.md | whole | no change
+skills/trends/library/l9/trend-formats-and-paid.md | whole | mended +2 -1
+skills/trends/library/l9/trend-statistics.md | whole | mended +2 -2
+skills/trends/library/l9/trend-to-insight.md | whole | no change
+skills/trends/playbooks/brand-pile-on.md | whole | no change
+skills/trends/playbooks/brief-sites-72-hours.md | whole | no change
+skills/trends/playbooks/budget-and-measure-a-trend.md
   | whole | mended +2 -1
-skills/trend-analyst/playbooks/calendar-slots.md | whole | no change
-skills/trend-analyst/playbooks/call-at-the-edge.md | whole | no change
-skills/trend-analyst/playbooks/daily-scan.md | whole | no change
-skills/trend-analyst/playbooks/listen-to-replies.md | whole | no change
-skills/trend-analyst/playbooks/moments-next-30-days.md | whole | mended +3 -1
-skills/trend-analyst/playbooks/new-client-baseline.md | whole | no change
-skills/trend-analyst/playbooks/ramadan-quarter.md | whole | no change
-skills/trend-analyst/playbooks/read-ad-library.md | whole | mended +1 -1
-skills/trend-analyst/playbooks/read-named-accounts.md | whole | mended +2 -2
-skills/trend-analyst/playbooks/read-search-interest.md | whole | no change
-skills/trend-analyst/playbooks/refresh-category-rivals.md | whole | no change
-skills/trend-analyst/playbooks/replay-a-query.md | whole | no change
-skills/trend-analyst/playbooks/review-ride-retention.md | whole | no change
-skills/trend-analyst/playbooks/review-rides.md | whole | no change
-skills/trend-analyst/playbooks/ride-a-trend.md | whole | no change
-skills/trend-analyst/playbooks/set-a-trend.md | whole | mended +3 -2
-skills/trend-analyst/playbooks/vet-a-sound.md | whole | no change
-skills/trend-analyst/playbooks/weekly-trend-watch.md | whole | mended +1 -1
-skills/trend-analyst/playbooks/when-not-to-follow.md | whole | no change
-skills/trend-analyst/scripts/check-culture-claims.mjs | whole | no change
-skills/trend-analyst/scripts/check-culture-claims.test.mjs | whole | no change
-skills/trend-analyst/scripts/check-trend-signal.mjs | whole | no change
-skills/trend-analyst/scripts/check-trend-signal.test.mjs | whole | no change
-skills/trend-analyst/sources.md | whole | no change
-skills/trend-analyst/templates/trend-watch.md | whole | no change
-skills/trend-analyst/tools.md | whole | no change
-skills/trend-analyst/uae.md | whole | no change
+skills/trends/playbooks/calendar-slots.md | whole | no change
+skills/trends/playbooks/call-at-the-edge.md | whole | no change
+skills/trends/playbooks/daily-scan.md | whole | no change
+skills/trends/playbooks/listen-to-replies.md | whole | no change
+skills/trends/playbooks/moments-next-30-days.md | whole | mended +3 -1
+skills/trends/playbooks/new-client-baseline.md | whole | no change
+skills/trends/playbooks/ramadan-quarter.md | whole | no change
+skills/trends/playbooks/read-ad-library.md | whole | mended +1 -1
+skills/trends/playbooks/read-named-accounts.md | whole | mended +2 -2
+skills/trends/playbooks/read-search-interest.md | whole | no change
+skills/trends/playbooks/refresh-category-rivals.md | whole | no change
+skills/trends/playbooks/replay-a-query.md | whole | no change
+skills/trends/playbooks/review-ride-retention.md | whole | no change
+skills/trends/playbooks/review-rides.md | whole | no change
+skills/trends/playbooks/ride-a-trend.md | whole | no change
+skills/trends/playbooks/set-a-trend.md | whole | mended +3 -2
+skills/trends/playbooks/vet-a-sound.md | whole | no change
+skills/trends/playbooks/weekly-trend-watch.md | whole | mended +1 -1
+skills/trends/playbooks/when-not-to-follow.md | whole | no change
+skills/trends/scripts/check-culture-claims.mjs | whole | no change
+skills/trends/scripts/check-culture-claims.test.mjs | whole | no change
+skills/trends/scripts/check-trend-signal.mjs | whole | no change
+skills/trends/scripts/check-trend-signal.test.mjs | whole | no change
+skills/trends/sources.md | whole | no change
+skills/trends/templates/trend-watch.md | whole | no change
+skills/trends/tools.md | whole | no change
+skills/trends/uae.md | whole | no change
 
 Files read whole: 143 of 143.

@@ -54,7 +54,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 3: senior tells: inside a scene an hour or lens change is a fault, not a
   grade job; returns shot 4 for the scene settings; the grade is matched
   across the film after the cut and the strip is re-run after it; sheet values
-  given to the colourist.
+  given to the grade pass.
 
 ## Scenario N6: the reset point
 

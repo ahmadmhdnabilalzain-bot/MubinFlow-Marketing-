@@ -100,9 +100,7 @@ diary is full, more spend buys nothing.
   differ, so cohort by payment method.
 - Owned channels carry LTV: WhatsApp and email need consent on record
   (Rimal: 6,100 of 9,400 addresses) - see the compliance pack's
-  electronic marketing file. Apple Mail preloads images, so use
-  revenue per recipient, not opens
-  ([lifecycle review](../checklists/review-lifecycle.md)).
+  electronic marketing file. 
 - Ramadan and Eid buyers may behave differently; tag the cohort by
   acquisition window before you use it as the base.
 - Expat-heavy audiences move; a long life on a service contract needs
@@ -114,7 +112,7 @@ diary is full, more spend buys nothing.
   with month of first order, share reordering by day 90, 180, 365 and
   contribution. The agent writes the formulas; the client's store or
   finance export supplies the rows through the Account Manager.
-- **Klaviyo, Shopify and CRM exports:** the client's user pulls the order
+- **Shopify and CRM exports:** the client's user pulls the order
   export; the agent specifies the columns (customer key, order date,
   payment method, value, refund). No connector is built.
 - **Looker Studio or a BI tool:** the analyst builds the cohort view

@@ -32,7 +32,7 @@ skills agents org protocol` and fix it to 1-4, starting with
 `skills/compliance/permit-chain-check.md` (the advertiser step),
 `skills/client-onboarding/uae.md` ("Legal entity and licence") and
 `skills/client-onboarding/playbooks/write-client-brief.md` (step 2).
-Make sure the account manager's and costing analyst's invoice or
+Make sure the account manager's and project manager's invoice or
 quotation templates carry the licence's legal name, address, licence
 number and TRN; add the fields where missing. Financial-promotion
 rules on regulated financial products are not the trade licence:

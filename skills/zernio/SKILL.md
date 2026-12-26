@@ -17,7 +17,7 @@ description: >-
 
 ## What this pack is for
 
-The social media manager, the community manager and the account
+The social media manager and the account
 manager use it. It holds what the best operator of this service knows:
 every setting, limit and failure that matters for the agency's use,
 read from Zernio's own documentation on 2026-12-13, and the methods

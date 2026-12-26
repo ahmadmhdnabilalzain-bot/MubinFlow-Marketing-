@@ -45,7 +45,7 @@ FFmpeg a shared pack at the depth of the Blender pack.
    - Scaling and framing: `scale` flags, aspect, padding and crop for
      9:16, 1:1, 4:5 and 16:9; reframes; `fps` and `minterpolate`.
    - Audio: loudness with `loudnorm` (two-pass, the targets in
-     `skills/sound-designer`), `ebur128` measurement, ducking with
+     `skills/sound-design`), `ebur128` measurement, ducking with
      `sidechaincompress`, `amix`, `amerge`, channel layouts, sample
      rates, AAC and Opus settings.
    - Text and subtitles: Arabic and English captions through
@@ -79,7 +79,7 @@ FFmpeg a shared pack at the depth of the Blender pack.
    is said twice in conflict.
 5. Holders: add the `ffmpeg` pack to the "Shared packs" line of each
    SKILL.md that holds `blender` or `motion-design` (film-editor,
-   colourist, compositor, sound-designer, generation-specialist,
+   generation-specialist,
    quality-reviewer, creative-director, graphic-designer,
    social-media-manager), one link each, keeping SKILL.md within 250
    lines. Add the pack's entry to `org/packs.json` as `blender` has

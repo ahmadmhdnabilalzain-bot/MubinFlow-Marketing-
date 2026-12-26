@@ -9,15 +9,15 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import { capacityCheck } from "../src/server/social-capacity-node";
 
 const NOW = "2026-12-21T08:00:00.000Z";
-const P2 = { static: 6, carousel: 8, motion: 8, cinematic: 8 };
-const FILM = { static: 6, carousel: 8, motion: 0, cinematic: 16 };
+const P2 = { static: 6, carousel: 6, motion: 6, cinematic: 6 };
+const FILM = { static: 6, carousel: 6, motion: 0, cinematic: 12 };
 
 async function busy(n: number) {
   const r = memoryRecords();
   for (let i = 0; i < n; i++) {
     await r.put("social-order", `c${i}/o`, { step: "paid", since: NOW,
       pieces: [], mix: P2, making: { paidAt: NOW, deadline: "d",
-        total: 30, made: 0 } });
+        total: 24, made: 0 } });
   }
   return r;
 }
@@ -48,7 +48,7 @@ describe("the capacity check uses the capacity model", () => {
     const r = await busy(0);
     await r.put("social-order", "me/o", { step: "paid", since: NOW,
       pieces: [], mix: P2, making: { paidAt: NOW, deadline: "d",
-        total: 30, made: 0 } });
+        total: 24, made: 0 } });
     const check = await capacityCheck(r, "me/o");
     expect(check(P2, NOW)).toMatchObject({ ok: true });
   }, 60_000);

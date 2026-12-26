@@ -24,10 +24,11 @@ export function writeCube(file: string, g: Grade, title = "look"): void {
 }
 
 /** The skin mask, as a filter graph fragment: white where the colour
- * is skin-like (chroma box), feathered. Input is labelled `in`. */
+ * is skin-like (chroma box), grown and feathered. Input is labelled `in`. */
 const SKIN = "format=yuv444p,geq=lum='if(between(cb(X,Y),97,126)*"
   + "between(cr(X,Y),136,172)*gt(lum(X,Y),40),255,0)':cb=128:cr=128,"
-  + "gblur=sigma=4,format=gbrp";
+  // grown first, so the soft edge falls outside the skin, not across it
+  + "dilation,dilation,dilation,dilation,gblur=sigma=4,format=gbrp";
 
 /** The graph that applies the look to `[in]` and gives `[out]`.
  * `strength` below 1 mixes the original back in; with `protectSkin`

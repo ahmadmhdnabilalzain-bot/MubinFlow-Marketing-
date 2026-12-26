@@ -18,6 +18,8 @@ describe("a payment made while another order is worked on", () => {
     const records = memoryRecords();
     let paidNow = false;
     const ports: SearchJobPorts = { rules, approve: gateApprover(),
+      seen: async (_o: unknown, work: string) =>
+        ({ brief: "b", client: "c", work }),
       store: async () => undefined, audit: async () => {
         if (!paidNow) { paidNow = true;
           await recordClientStep(records, "c1", "S2", "payment", "evt2"); }

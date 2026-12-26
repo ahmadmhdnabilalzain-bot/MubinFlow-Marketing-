@@ -12,7 +12,7 @@ reads any Arabic.
 
 Definition: the colour decisions as numbers with units and defined
 operations. Done when every value has a unit, every operation says what
-it does and where in the chain, and a second colourist could rebuild
+it does and where in the chain, and a second grading artist could rebuild
 the grade.
 
 Signal scale: every value below acts on the encoded signal `E` of each

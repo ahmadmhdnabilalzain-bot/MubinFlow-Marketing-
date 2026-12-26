@@ -42,11 +42,6 @@ the sheet with the licence record (see
    - Audience outside the UAE: outside scope; stop and pass it to the
      account manager.
    - Where it is recorded: the creator contract schedule.
-4. Site owner (outdoor and screens)
-   - Permit holder, permit number, expiry and issuing body, from
-     [outdoor-and-site-permits.md](outdoor-and-site-permits.md).
-   - Content-approval route and the date approval must be in hand.
-   - Where it is recorded: the buy sheet.
 5. Platform
    - The advertiser's verification on the platform where the platform
      asks for one (advertiser or payer identity, a licence for a

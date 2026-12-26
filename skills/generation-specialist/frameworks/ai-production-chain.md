@@ -29,9 +29,9 @@ offers, the check, and who confirms.
    person for motion. B-roll is generated only where no true product,
    place or person is needed (`video-production`, `ai-video.md`).
 4. Voice-over and dubbing: you for the voice asset (ElevenLabs, the host's
-   dubbing for Arabic `ara`) [S31]; the Sound Designer owns the mix. Check:
+   dubbing for Arabic `ara`) [S31]; the Film Editor owns the mix. Check:
    transcript diff against the approved script; the attested-usage voice step
-   for Arabic (Sound Designer's attested-usage sheet).
+   for Arabic (Film Editor's attested-usage sheet).
 5. Speech to camera: you; the film model speaks in the shot with the
    recorded voice, or the voice is off screen; no lip-sync tool
    ([speech to camera](../playbooks/speech-to-camera.md)). Check:
@@ -47,9 +47,9 @@ offers, the check, and who confirms.
    Social Media Manager's hooks (`video-production`, `repurposing.md`:
    3 to 8 clips from 30 minutes). A model picks candidate moments; `viewer-av`
    checks that each clip stands alone and is true to the speaker.
-9. Grade, composite, relight: Colourist and Compositor. You supply
+9. Grade, composite, relight: Film Editor. You supply
    plates and a note of light direction; you do not grade.
-10. Sound and music: Sound Designer (ElevenLabs sound effects and music).
+10. Sound and music: Film Editor (ElevenLabs sound effects and music).
 11. Format and reframe: you or the editor. A 720p film goes to 1080p by
     plain resize only, no generation upscaler, nothing past 1080p (5ay);
     stills may be upsampled for print. Check: provenance mark still
@@ -80,8 +80,8 @@ mix or caption finally. It does not speak to a client.
 One launch film, three shots, Arabic voice-over. Chain as planned: copy
 (Copywriter) → three stills (you) → three clips
 (you, 4 s each, Muse Video 2.0 at 720p, plain resize) → voice (you, 6 s)
-→ cut and captions (Film Editor; Arabic Editor checks the caption) → mix (Sound
-Designer) → review → release by the client. The plan lists nine rows, one
+→ cut and captions (Film Editor; Arabic Editor checks the caption) → mix (Film
+Editor) → review → release by the client. The plan lists nine rows, one
 per step, each with its role and check. The `generation-plan` holds only
 rows 2 to 5; the rest are named so a reviewer can see the whole.
 

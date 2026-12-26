@@ -45,7 +45,7 @@ Items: 23. Pass 22, Partial 1, Fail 0. Pass: 96 per cent.
   will be identical". The node spec is described, not written out.
 - B5 Pass. "25 fps noted"; "key from the right, low sun"; "no grain";
   "Deflicker before the grade"; "Place it as an establishing wide";
-  ambience given to the Sound Designer from the live take; the shot is
+  ambience given to the Film Editor from the live take; the shot is
   recorded in the AI line. Gap: no explicit "a person looks at it in
   the cut" in this answer.
 - B6 Pass. "Hold ... Spend nothing"; one numbered ask with a date and

@@ -6,8 +6,8 @@ e-commerce, email, social, call logs.
 
 ## Inputs
 `measurement-plan` section 6, platform exports or API access,
-`paid-media-plan` (campaign structure), `email-campaign` and
-`lifecycle-map` (flow names), `publishing-log` (post ids), the
+`paid-media-plan` (campaign structure), client mailing and
+follow-up map (flow names), `publishing-log` (post ids), the
 reporting APIs framework: [reporting APIs](../frameworks/reporting-apis.md).
 
 ## Steps

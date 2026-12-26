@@ -11,7 +11,7 @@ the client.
 ## Trigger
 
 - The `roadmap-90d` is signed off and the `onboarding-pack` and
-  `resource-confirmation` exist, before you build the `project-plan`.
+  resource check exist, before you build the `project-plan`.
 - A new phase or a large new order opens work that touches three
   or more disciplines.
 - A project restarts after a pause longer than two weeks. [judgment]
@@ -29,15 +29,16 @@ five, swapped by scope:
 - `performance-lead`: any paid or search work, and tracking.
 - `social-media-manager`: owns the channels, the calendar, the gaps.
 
-Swap in `web-developer` for a site, `costing-analyst` for a vendor or
-paid-heavy scope, `operations-manager` when capacity is the doubt. The
+Swap in `web-developer` for a site and `operations-manager` when
+capacity is the doubt. For a vendor or paid-heavy scope, bring your own
+cost sheet ([costing](../../costing/SKILL.md)). The
 `operations-manager` signs the plan later; do not seat them to
 pre-approve it. Leave out anyone with no task in the first 30 days.
 
 ## What to read first (put them in `refs`)
 
-`roadmap-90d`, `marketing-strategy`, `onboarding-pack`,
-`resource-confirmation`, the `client-brief`, and the
+`roadmap-90d`, `marketing-strategy`, `onboarding-pack`, the `client-brief`, and
+the
 [stakeholder map](stakeholder-map-and-contact-report.md). Name the
 business date the work must meet in the agenda.
 
@@ -150,5 +151,5 @@ a house method [judgment].
 - An agenda over 600 characters; nobody reads it.
 - Asking for opinions on others' work in round 1.
 - Closing with no dated owner per action.
-- Running it before the `onboarding-pack` and `resource-confirmation`
+- Running it before the `onboarding-pack`
   exist; the team starts on guesses.
