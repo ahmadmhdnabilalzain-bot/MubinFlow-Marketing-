@@ -328,6 +328,12 @@ async function openersWord(t: MarketingTalk, v: MarketingTalkVerdict,
       + "the matter is closed", v.at, { silent: !heard });
 }
 
+/** A manager that said nothing in every asking: held by silence, so the
+ * clock asks it again. Nobody is above the managing director. */
+export const marketingTalkMute = (t: MarketingTalk, by: string,
+  at: string): MarketingTalk =>
+  hold(t, by, `${by} gave no ruling`, at, { silent: true });
+
 /** One verdict, kept on the shelf, and taken up where it goes up. */
 export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   v: MarketingTalkVerdict, seats?: MarketingTalkSeats):

@@ -17,15 +17,13 @@ const LATER = "2026-12-06T09:10:00.000Z";
 const FILE = new URL("../../../../../org/talk-channels.json",
   import.meta.url);
 const ROWS = (JSON.parse(readFileSync(FILE, "utf8")).channels as
-  { id: string; road: string; filedAs?: string }[])
+  { id: string; road: string; filedAs?: string; notClocked?: string }[])
   .filter((c) => c.road === "app");
 /** Left openly: the read-back and its talk are deleted in merge 3. */
 /** Listed by name. read-back-page goes with the read-back.
- * floor-guide: no order, not clocked; its talks.json is written, and a
- * re-run reading it back is not on this branch.
  * arabic-approve: kept in job files, the tools' clock's, not this one. */
 const DELETED = ["read-back-page"];
-const NOT_CLOCKED_HERE = ["floor-guide", "arabic-approve"];
+const NOT_CLOCKED_HERE = ["arabic-approve"];
 /** Asked by their own timer's step: talks-wake-own.test.ts. */
 const OWN_TIMER = ["reader-panel", "team-queue"];
 /** Kept in files, never the client's store: the order's clock asks it
@@ -39,7 +37,7 @@ const BY_JOB = ["search-change-set", "ad-reading"];
 const APP = ROWS.filter((c) => !c.filedAs && !DELETED.includes(c.id)
   && !OWN_TIMER.includes(c.id) && !ON_FILE.includes(c.id)
   && !BY_JOB.includes(c.id)
-  && !NOT_CLOCKED_HERE.includes(c.id))
+  && !NOT_CLOCKED_HERE.includes(c.id) && !c.notClocked)
   .map((c) => c.id as MarketingTalk["channel"]);
 const SIDES = ["answerer", "opener", "manager"] as const;
 
@@ -75,6 +73,9 @@ const askersOf = (r: Awaited<ReturnType<typeof m2aRig>>) =>
 describe("each app channel, one side silent", () => {
   it("counts the rows, and what covers each one left out", () => {
     expect([ROWS.length, APP.length]).toEqual([24, 15]);
+    // an exception stands by name and reason in the table itself
+    expect(ROWS.filter((r) => r.notClocked).map((r) => r.id))
+      .toEqual(["floor-guide"]);
     for (const c of ROWS.filter((r) => r.filedAs)) {
       expect(APP).toContain(c.filedAs);
     }

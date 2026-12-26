@@ -188,6 +188,7 @@
   },
   {
    "id": "floor-guide",
+   "notClocked": "no order, nothing goes on, not clocked: a re-run resumes",
    "road": "app",
    "about": "client",
    "gate": "floor-write",

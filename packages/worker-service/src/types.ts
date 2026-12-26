@@ -59,7 +59,9 @@ export type JobResult =
 
 /** One open held row of a tool's run (tools/lib/held-row.mjs). */
 export type HeldRow = { order: string | null; matter: string; why: string;
-  at: string; clock?: boolean };
+  at: string; clock?: boolean;
+  /** Where not the account manager: a manager with nobody above. */
+  to?: "operations-manager" };
 
 /** What the clock's jobs need of the rest of the product. Each is a
  * small door: the store of daily figures and the readers of platform

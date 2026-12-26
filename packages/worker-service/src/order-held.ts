@@ -45,7 +45,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     // a row that outlived its answer is a new hold, never the old one
     const subject = name + (old.ok && old.record.answer ? at : row.at);
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
-      `job ${job}`, `job ${job}: ${row.why}`, row.at, "run")) {
+      `job ${job}`, `job ${job}: ${row.why}`, row.at, "run", row.to)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     rec.held.push(note(subject, row, at));

@@ -175,8 +175,9 @@ const refusals = (t) => {
 
 /** The talk with its missing confirmation to be asked afresh by a later
  * run: the askings are new, the tries at the ruled work stay used. */
-export const reasked = (t, at) => ({ ...t, asks: {}, turns: [...t.turns,
-  { by: t.to, kind: 'event', text: 'The confirmation is asked again.', at,
+export const reasked = (t, at, by = t.to) => ({ ...t, asks: {},
+  turns: [...t.turns,
+  { by, kind: 'event', text: 'The confirmation is asked again.', at,
     reasked: true }] });
 
 /** A counted try's mark, either kind. */
