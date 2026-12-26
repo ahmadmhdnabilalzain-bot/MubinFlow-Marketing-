@@ -1,7 +1,7 @@
-// A hard finding the manager let stand: no manager lifts it. It is known by
-// its page and the words it quotes there, keeps its row for as long as the
-// newest check names it, and ends only when the page no longer has it or
-// the checker declares it withdrawn.
+// A hard finding the manager let stand: no manager lifts it. It is known
+// by its page, the words it quotes there and the fault it names. Its row
+// stays while the newest check names it; it ends only when the page no
+// longer has it or the checker declares it withdrawn.
 import { SPECIALIST, takeAnswer } from './contact-ask.mjs';
 import { HONEST } from './contact-read.mjs';
 import { changeTalk, talksIn } from './contact-talks-file.mjs';
@@ -17,8 +17,8 @@ export const quoted = (v) => String(v).toLowerCase()
 export const hardOf = (f, text) => ({ page: f.page,
   words: quoted(f.evidence), fault: quoted(f.problem), text });
 
-const same = (h, f) => h.page === f.page && (h.words
-  ? h.words === quoted(f.evidence) : h.fault === quoted(f.problem));
+const same = (h, f) => h.page === f.page
+  && h.words === quoted(f.evidence) && h.fault === quoted(f.problem);
 
 /** A talk the manager ended by letting its hard findings stand. */
 export const letStand = (t) => Boolean(t.hard?.length) && t.stands === true

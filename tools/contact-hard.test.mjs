@@ -123,3 +123,15 @@ test('a release the checker answers with a withdrawal ends the finding',
     w.said['contact-check'] = audit();
     assert.deepEqual(await w.run(), { ok: true });
   });
+
+test('another hard fault quoting the same words has its own talk',
+  async () => {
+    const { w, id } = await stood();
+    w.said['contact-check'] = audit(FACT,
+      { ...FACT, problem: 'Number is wrong' });
+    w.next();
+    await w.run();
+    assert.ok(w.talks().some((t) => t.id !== id
+      && t.question.includes('Number is wrong')),
+    'taken for the finding already ruled on');
+  });

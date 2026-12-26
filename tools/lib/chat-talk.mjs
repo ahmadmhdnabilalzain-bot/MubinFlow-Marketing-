@@ -27,7 +27,9 @@ export function replyBook(ctx, key) {
   const talks = [];
   if (!dir) return { talks, save: undefined };
   const tag = createHash('sha256').update(key).digest('hex').slice(0, 16);
-  return talksAt(path.join(dir, 'talks', `chat-${tag}.json`));
+  // `kept`: what was bought for this reply while a talk holds it back
+  return { ...talksAt(path.join(dir, 'talks', `chat-${tag}.json`)),
+    kept: path.join(dir, 'chat-kept', tag) };
 }
 
 /** The checker's yes or no on the reply as it now is. Silent in every
