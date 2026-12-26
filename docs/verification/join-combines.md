@@ -213,3 +213,9 @@ asked thrice and holds after one try.
   the gate composer; the dropped-stage guard now checks the real files.
 - film-bar: core files the held row (needs a job) ruled or not; Ks case
   now passes the job and takes either wording of the hold.
+
+claude/w-answers-reach-2 (1fe74a5ffd): DO NOT JOIN. It stands on
+46191bca4f, which holds 32 commits of claude/w-no-limits that are still
+waiting; a merge would record them as joined and they could be lost.
+The answers work and its data-loss fix are on claude/w-answers-reach-3,
+cherry-picked on claude/w-org-23 7eafd080d7.
