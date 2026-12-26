@@ -18,29 +18,27 @@ const ASK = 'The client asks: ';
 /** How our contact check words what it asks of the copywriter. */
 export const CHECK_ASK = 'Our contact check asks: ';
 
-/** The most an open item holds (the hand-off envelope). */
-const ITEM = 300;
+/** An item whose whole words are kept on the talk it names. */
+const ON_TALK = /\(talk ([^)]+)\)$/;
+export const talkOf = (item) => ON_TALK.exec(item)?.[1];
 
-/** `text` after `prefix`, as open items: nothing is cut. A long one goes
- * in numbered parts, broken between words where it can be. */
-export function itemsOf(prefix, text) {
-  if (prefix.length + text.length <= ITEM) return [`${prefix}${text}`];
-  const room = ITEM - prefix.length - '(part 999 of 999) '.length;
-  const parts = [];
-  for (let left = text.trim(); left;) {
-    const at = left.length <= room ? left.length
-      : left.lastIndexOf(' ', room);
-    const end = at > 0 ? at : room;
-    parts.push(left.slice(0, end));
-    left = left.slice(end).trim();
-  }
-  return parts.map((p, i) => `${prefix}(part ${i + 1} of ${
-    parts.length}) ${p}`);
+/** The words of an ask: whole, from the talk's record where the item
+ * names one, for an item holds only 300 characters of them. */
+function wordsOf(ask, order) {
+  const id = talkOf(ask);
+  if (!id) return ask;
+  const said = list(order?.contactTalks).find((t) => t.id === id)?.said;
+  if (!said) throw new Error(`no words are kept on talk ${id}`);
+  return said;
 }
 
-export const asksOf = (envelope) => list(envelope?.openItems)
+/** Each ask as its item words it. */
+export const askItems = (envelope) => list(envelope?.openItems)
   .flatMap((o) => [ASK, CHECK_ASK].filter((p) => o.item.startsWith(p))
     .map((p) => o.item.slice(p.length)));
+
+export const asksOf = (envelope, order) => askItems(envelope)
+  .map((ask) => wordsOf(ask, order));
 
 /** The waiting document's file, when its source no longer gives it. */
 export function staleFile(fileName, order, wait) {

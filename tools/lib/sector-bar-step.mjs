@@ -24,7 +24,7 @@ import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { pageHeld } from './page-review-talk.mjs';
 import { pageReviewDue, pageReviewStep } from './page-review.mjs';
-import { contactDue, contactStep, lineOf } from './contact-check.mjs';
+import { contactDue, contactStep, linesOf } from './contact-check.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
   POINTS_TASK, readPoints, readRanking, verdictOf }
   from './sector-bar-compare.mjs';
@@ -204,11 +204,11 @@ async function contacted(ctx) {
   const words = done.findings.filter((f) => f.owner === 'copywriter');
   if (words.length) {
     if (!ctx.copy) return failed('the copy goes back to its writer');
-    const revised = await ctx.copy(words.map(lineOf));
+    const revised = await ctx.copy(linesOf(words));
     if (!revised.ok) return revised;
   }
-  const returns = done.findings.map((f) => ({ seat: BUILD_SEATS[0],
-    why: lineOf(f) }));
+  const returns = linesOf(done.findings).map((why) => ({
+    seat: BUILD_SEATS[0], why }));
   return sendBack(ctx, { why: `a page does not lead to contact or buy: ${
     returns.map((r) => r.why).join(' | ')}`, returns });
 }

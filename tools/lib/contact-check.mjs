@@ -156,6 +156,12 @@ export const lineOf = (f) => `${f.page}: ${f.problem}.${
   f.evidence ? ` Refused: "${f.evidence}".` : ''} ${f.recommendation}${
   f.ruling ? ` The manager ruled: ${f.ruling}` : ''}`;
 
+/** The findings as their maker is handed them: each line whole, a ruling
+ * once however many findings it is about. */
+export const linesOf = (findings) => findings.map((f, i) => lineOf(
+  findings.findIndex((o) => o.ruling === f.ruling) === i ? f
+    : { ...f, ruling: undefined }));
+
 async function checked(ctx, stamp) {
   const order = readOrder(ctx.file);
   const dir = path.resolve(path.dirname(ctx.file),

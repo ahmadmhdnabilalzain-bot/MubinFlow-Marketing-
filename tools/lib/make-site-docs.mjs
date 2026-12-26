@@ -75,7 +75,7 @@ async function ensureBuilt(w, order, artifact, base, deps, words) {
   let facts = factsOf(order);
   const bad = factsProblems(facts);
   if (bad.length > 0) return { bad };
-  const asks = back ? asksOf(back) : [];
+  const asks = back ? asksOf(back, order) : [];
   if (asks.length) facts = { ...facts, clientAsks: asks };
   const ctx = seatContext(order, base, deps);
   if (words) {

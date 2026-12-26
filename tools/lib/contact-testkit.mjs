@@ -65,6 +65,6 @@ export function site({ findings = [FAULT], said = {} } = {}) {
     if (!ruled()) throw new Error('no ruling was reached');
   };
   const count = (s) => calls.filter((c) => c.step === s).length;
-  return { dir, file, page, step, run, next, talks, rows, ruled, toRuling,
+  return { dir, file, deps, page, step, run, next, talks, rows, ruled, toRuling,
     calls, count, said };
 }

@@ -1,9 +1,15 @@
 // The contact check of a client's website: words are never cut, a pass is
 // said, never assumed, and a held talk never goes silent. USD 0.
+import './lib/open-hold-for-tests.mjs';
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import { test } from 'node:test';
-import { sendBack } from './lib/contact-copy-road.mjs';
+import { keepWords, sendBack } from './lib/contact-copy-road.mjs';
 import { lineOf } from './lib/contact-check.mjs';
+import { listed, pointsOf } from './lib/site-copy-points.mjs';
+import { config } from './lib/gen-loop-testkit.mjs';
+import { barCompareStep } from './lib/sector-bar-step.mjs';
+import { revised } from './lib/site-revise.mjs';
 import { talkProblems } from './lib/talks.mjs';
 import { FAULT, read, site, WORDS } from './lib/contact-testkit.mjs';
 
@@ -38,23 +44,6 @@ function copyHost() {
         return { ok: true };
       } } } };
 }
-const flat = (items) => items.map((i) => i
-  .replace(/^Our contact check asks: (\(part \d+ of \d+\) )?/, ''))
-  .join(' ');
-
-test('1, 2: the copy road gets finding, refused words and whole ruling',
-  async () => {
-    const line = lineOf({ ...FAULT, ruling: WORDS });
-    const { seen, w } = copyHost();
-    assert.equal(await sendBack(w, [line]), null);
-    const got = flat(seen.items).replace(/\s+/g, ' ');
-    for (const part of ['Vague call', '"Go"', 'RULING-START',
-      'NEVER promise a same-day visit', 'RULING-END']) {
-      assert.ok(got.includes(part), `lost: ${part}`);
-    }
-    assert.ok(got.includes(WORDS.replace(/\s+/g, ' ')), 'ruling not whole');
-  });
-
 test('1, 2: the builder road gets them through contactStep', async () => {
   const w = site({ findings: [{ ...FAULT, owner: 'web-developer' }] });
   await w.toRuling();
@@ -173,3 +162,63 @@ for (const [n, said] of NOPASS.entries()) {
     assert.equal(w.rows().length, 1);
   });
 }
+
+const LAST = 'NEVER promise a same-day visit.';
+const LONG = `RULING-START ${'The wording stays plain and true. '.repeat(60)}${
+  LAST}`;
+const times = (text, part) => text.split(part).length - 1;
+
+/** The comparison step itself, with the two makers' stand-ins keeping
+ * what each is handed. */
+async function bothRoads() {
+  const w = site({ findings: [FAULT, { ...FAULT, problem: 'No price',
+    evidence: 'Ask us' }], said: { 'contact-rule': { stands: false,
+    words: LONG } } });
+  await w.toRuling();
+  w.next();
+  const got = {};
+  const { seen, w: host } = copyHost();
+  got.out = await barCompareStep({ file: w.file, jobNumber: 'J-1',
+    deps: { ...w.deps, loop: config(false) },
+    maker: async (c) => {
+      got.builder = c.differences;
+      return { ok: false, code: 'failed', told: true, message: 'stop' };
+    },
+    copy: async (asks) => {
+      const talk = keepWords(w.file, asks);
+      assert.equal(await sendBack(host, asks, talk), null);
+      return { ok: true };
+    } });
+  assert.ok(got.builder, JSON.stringify(got.out));
+  return { w, got, seen };
+}
+
+test('2,000 characters of ruling reach both roads, once and whole',
+  async () => {
+    assert.ok(LONG.length > 2000);
+    const { w, got, seen } = await bothRoads();
+    assert.equal(times(got.builder, LONG), 1, 'the builder');
+    assert.equal(times(got.builder, '"Go"'), 1);
+    assert.equal(times(got.builder, '"Ask us"'), 1);
+    assert.equal(seen.items.length, 1, 'one item for one talk');
+    assert.ok(!seen.items[0].includes(LAST), 'the item carries the ruling');
+    const envelope = { version: 1, ledger: [],
+      openItems: [{ item: seen.items[0], owner: 'copywriter' }] };
+    const task = listed(pointsOf(envelope, read(w.file)));
+    for (const part of [LONG, '"Go"', '"Ask us"', 'No price']) {
+      assert.equal(times(task, part), 1, `the writer: ${part.slice(0, 20)}`);
+    }
+    let asked = '';
+    const seat = async (spec) => {
+      asked = spec.task;
+      return JSON.stringify({ answers: [{ point: 'client-1',
+        done: 'The page now says so.' }] });
+    };
+    const { document } = await revised({ seat, order: read(w.file),
+      cacheDir: path.join(w.dir, 'cache') }, {}, envelope, { document: {
+      envelope: { artifact: 'website-copy', openItems: [] }, body: {} } });
+    assert.equal(times(asked, LONG), 1, 'the answering writer');
+    const [echo] = document.envelope.openItems;
+    assert.ok(echo.item.length <= 300 && !echo.item.includes('RULING'));
+    assert.match(echo.item, /^Our answer to talk contact-check:copywriter/);
+  });
