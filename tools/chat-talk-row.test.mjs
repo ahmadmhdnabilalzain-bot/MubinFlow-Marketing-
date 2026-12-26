@@ -49,3 +49,35 @@ test('held, then confirmed: one row, then none', async () => {
   assert.equal((await send()).text, 'the answer');
   assert.equal(rows().length, 0);
 });
+
+test('a silent manager: one row, the one above after three wakes',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-row-'));
+    const ask = async (a) => {
+      const all = `${a.system ?? ''}\n${a.task}`;
+      if (a.system?.startsWith('Rule on')) return { costUsd: 0, text: '' };
+      if (/"settled"/.test(all)) {
+        return { costUsd: 0, text: '{"settled":false,"words":"No."}' };
+      }
+      return { costUsd: 0, text: a.system?.startsWith('Review this')
+        ? points : 'the answer' };
+    };
+    const send = () => assert.rejects(chatAsk(ask, { ask,
+      services: ['support'], config: config(false),
+      usage: { dir, job: 'INT-intake-demo', role: 'web-developer' } })(
+      { task: 'a question' }));
+    const talk = () => read(path.join(dir, 'talks', fs.readdirSync(
+      path.join(dir, 'talks'))[0]))[0];
+    await send();
+    const first = talk().ruler;
+    for (const min of [11, 60, 360, 360, 360]) {
+      age(dir, min);
+      await send();
+    }
+    assert.notEqual(talk().ruler, first);
+    const rows = read(path.join(dir, 'held.json'))
+      .filter((r) => r.kind === 'held');
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].to, 'account-manager');
+    assert.equal(rows[0].handUp, 1);
+  });

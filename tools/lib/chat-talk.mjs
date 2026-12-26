@@ -4,7 +4,6 @@
 // rules; the maker applies the ruling and both sides confirm having it.
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
-import { spoken } from './seat-words.mjs';
 import { askUntil, SILENT, silentHeld } from './talk-ruling.mjs';
 import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
 import { tagOf } from './chat-kept.mjs';
@@ -44,9 +43,10 @@ export async function replyTalk(o) {
   const shown = (t) => `--- your points ---\n${points}\n\n--- the talk `
     + `---\n${t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)
       .join('\n')}\n\n--- the reply now ---\n${text}`;
-  const say = (who, system, task, read) => spoken((words) => o.say(who,
-    who === maker ? cfg.models.draft : cfg.models.review, system, words),
-  task, read);
+  // the reply goes to the talk as given: silence is filed there, and the
+  // clock asks again and takes a silent manager's matter up
+  const say = (who, system, task) => o.say(who,
+    who === maker ? cfg.models.draft : cfg.models.review, system, task);
   const adjust = async (what) => {
     const a = await o.adjust(what);
     text = a.text;
