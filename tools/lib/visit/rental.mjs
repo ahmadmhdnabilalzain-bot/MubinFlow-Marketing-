@@ -3,13 +3,15 @@
 // read before any new one, and a machine of ours whose step is over or
 // gone is given back. A list that cannot be read, or a give-back that
 // fails, is one row and is tried again by the clock. Only machines under
-// our own names with a rental written here are ever ended by themselves.
+// our own names with a rental written here are ever ended by themselves;
+// one with none is told in a row, once. A cut record is set aside.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileHeldIn, rowGoneIn } from '../held-file.mjs';
 import { heldError, heldRow } from '../held-row.mjs';
 import { due } from '../paid-record.mjs';
+import { lockRun, unlockRun } from '../run-lock.mjs';
 import { jobDir } from '../usage.mjs';
 import { home, loadState } from './client.mjs';
 
@@ -23,8 +25,16 @@ const folder = () => path.join(home(), 'rentals');
 const fileOf = (name) => path.join(folder(), `${name}.json`);
 
 /** What is written down of the rental of `name`, or null. */
-export const record = (name) => (fs.existsSync(fileOf(name))
-  ? JSON.parse(fs.readFileSync(fileOf(name), 'utf8')) : null);
+export function record(name) {
+  if (!fs.existsSync(fileOf(name))) return null;
+  try { return JSON.parse(fs.readFileSync(fileOf(name), 'utf8')); } catch (e) {
+    if (!(e instanceof SyntaxError)) throw e;
+    fs.renameSync(fileOf(name), `${fileOf(name)}.unreadable-${Date.now()}`);
+    fileRow(name, `the record of the rental of ${name} was cut and is set `
+      + 'aside: the provider\'s list says whether it is there');
+    return null;
+  }
+}
 
 export function write(name, fields) {
   fs.mkdirSync(folder(), { recursive: true, mode: 0o700 });
@@ -40,6 +50,22 @@ const row = (name, why) => ({ order: JOB, matter: matter(name),
 const fileRow = (name, why) => fileHeldIn(jobDir(ROOT(), JOB),
   row(name, why));
 const rowOff = (name) => rowGoneIn(jobDir(ROOT(), JOB), matter(name));
+
+const WAIT_MS = 10 * 60_000;
+
+/** One run at a time on one name: the look, the note and the rental of two
+ * must never cross. */
+export async function alone(name, fn) {
+  const file = path.join(folder(), `${name}.lock`);
+  fs.mkdirSync(folder(), { recursive: true, mode: 0o700 });
+  for (const until = Date.now() + WAIT_MS; !lockRun(file);) {
+    if (Date.now() >= until) {
+      throw new Error(`another run is still renting ${name}`);
+    }
+    await new Promise((ok) => setTimeout(ok, 200));
+  }
+  try { return await fn(); } finally { unlockRun(file); }
+}
 
 /** The provider's list, read before any rental of `name`; none is made
  * while it cannot be read. */
@@ -95,15 +121,43 @@ const gone = (rec) => rec.over
   || (rec.slot && Date.now() - rec.at >= YOUNG_MS && stateless(rec.slot));
 
 const written = () => (fs.existsSync(folder()) ? fs.readdirSync(folder())
-  : []).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+  : []).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+  .filter((n) => record(n));
+
+/** The state slot of a machine name, `prefixes` the lanes' and the
+ * store's. */
+const slotOf = (name, [lanes, keepers]) => (name.startsWith(keepers)
+  ? `${name.slice(keepers.length)}.store` : name.slice(lanes.length));
+
+const held = (slot, id) => {
+  try { return loadState(slot).id === id; } catch { return false; }
+};
+
+/** A machine under our names that nothing here rented: someone must know,
+ * once. One gone takes its row with it. */
+function strays(pods, prefixes) {
+  const ours = pods.filter((p) => prefixes.some((x) => p.name.startsWith(x)));
+  for (const p of ours) {
+    if (record(p.name) || held(slotOf(p.name, prefixes), p.id)) continue;
+    const since = new Date().toISOString();
+    write(p.name, { stray: since });
+    fileRow(p.name, `the machine ${p.name} has no rental written here, seen `
+      + `since ${since}: it costs by the hour and this tool will not end it`);
+  }
+  for (const name of written()) {
+    if (record(name)?.stray && !ours.some((p) => p.name === name)) {
+      forget(name);
+      rowOff(name);
+    }
+  }
+}
 
 /** At every start and end: each machine written here whose step is over or
- * gone is ended. */
-export async function giveBack(gql) {
-  const old = written().filter((n) => gone(record(n)));
-  if (!old.length) return;
+ * gone is ended, and each stray is told. */
+export async function giveBack(gql, prefixes) {
   const { pods } = (await gql('{ myself { pods { id name } } }')).myself;
-  for (const name of old) {
+  strays(pods, prefixes);
+  for (const name of written().filter((n) => gone(record(n)))) {
     const there = pods.filter((p) => p.name === name);
     await backIn(name, async () => {
       for (const p of there) {

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gatedFetch, jobDir, readUsage, spentUsd, withUsage,
   writeCap } from '../usage.mjs';
-import { forget, listed, rentedAlready, ROOT,
+import { alone, forget, listed, rentedAlready, ROOT,
   write } from './rental.mjs';
 
 export const API = 'https://api.runpod.io/graphql';
@@ -165,7 +165,11 @@ export const spare = (me) => me.clientBalance - KEEP_BACK - MIN_HOURS
 
 /** Ends a forgotten machine of this lane, then rents the first card of
  * the list that is free and that the credit covers for a visit. */
-export async function rent({ lane, token, idleMs, gql = graphql,
+export async function rent(o) {
+  return alone(laneName(o.lane), () => rentNow(o));
+}
+
+async function rentNow({ lane, token, idleMs, gql = graphql,
   now = Date.now(), cards = CARDS, cap = capAt, replace = false, may,
   wait }) {
   const name = laneName(lane);
@@ -175,7 +179,7 @@ export async function rent({ lane, token, idleMs, gql = graphql,
   if (had) return had;
   await clear(name, me, { replace, gql, may });
   const usd = await price(gql);
-  write(name, { token, at: now, slot: lane, over: false });
+  write(name, { token, at: now, slot: lane, over: false, stray: undefined });
   const why = [];
   for (const card of cards) {
     const hours = spare(me) / usd[card];

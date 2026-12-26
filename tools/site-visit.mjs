@@ -7,7 +7,9 @@ import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { call, dropState, fetchFile, health, loadState, lock, outDir,
   saveState } from './lib/visit/client.mjs';
-import { end, graphql, laneName, pods, rent } from './lib/visit/rent.mjs';
+import { end, graphql, laneName, pods, PREFIX, rent }
+  from './lib/visit/rent.mjs';
+import { KEEPER } from './lib/visit/store.mjs';
 import { backIn, giveBack } from './lib/visit/rental.mjs';
 import { billed, charge, chargeEnd } from './lib/visit/money.mjs';
 import { settleGone } from './lib/visit/settle.mjs';
@@ -155,7 +157,7 @@ export async function link(lane, state, d = { store, call }) {
 
 export async function main(argv,
   d = { settle, settleGone, start, keepCommand,
-    giveBack: () => giveBack(graphql) }) {
+    giveBack: () => giveBack(graphql, [PREFIX, KEEPER]) }) {
   const sweep = () => d.giveBack?.().catch(() => {});
   const { cmd, rest, lane, args } = parse(argv);
   if (cmd === 'help') return HELP;

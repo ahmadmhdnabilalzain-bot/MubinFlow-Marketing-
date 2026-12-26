@@ -3,7 +3,7 @@
 // no other machine is ever touched.
 import { API, bundle, capAt, clear, graphql, laneName, lookAgain, pods,
   Unsure } from './rent.mjs';
-import { forget, listed, rentedAlready, write } from './rental.mjs';
+import { alone, forget, listed, rentedAlready, write } from './rental.mjs';
 
 export const VOLUME = 'mf-site-study';
 export const VOLUME_GB = 140;
@@ -53,7 +53,11 @@ export function keeperInput({ size, name, token, vol, idleMs, now }) {
 export const keeperName = (lane) => KEEPER
   + laneName(lane).replace(/^mf-site-visit-/, '');
 
-export async function rentKeeper({ lane, token, idleMs, gql = graphql,
+export async function rentKeeper(o) {
+  return alone(keeperName(o.lane), () => keeperNow(o));
+}
+
+async function keeperNow({ lane, token, idleMs, gql = graphql,
   now = Date.now(), cap = capAt, replaceId, replace = false, wait }) {
   const name = keeperName(lane);
   const me = await listed(name, () => pods(gql));
@@ -62,7 +66,8 @@ export async function rentKeeper({ lane, token, idleMs, gql = graphql,
   if (had) return had;
   await clear(name, me, { replace, replaceId, gql });
   const vol = await volume(gql);
-  write(name, { token, at: now, slot: `${lane}.store`, over: false });
+  write(name, { token, at: now, slot: `${lane}.store`, over: false,
+    stray: undefined });
   const why = [];
   for (const size of CPU_SIZES) {
     try {
