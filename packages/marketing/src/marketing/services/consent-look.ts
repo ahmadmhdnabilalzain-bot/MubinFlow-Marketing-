@@ -40,9 +40,9 @@ async function lookOf(store: MarketingStore, i: MarketingLookAt,
 /** A refusal is one row to the account manager for these bytes. */
 async function told(store: MarketingStore, i: MarketingLookAt,
   print: string, why: string) {
-  const subject = `picture ${print.slice(0, 24)}`;
+  const subject = `picture ${print}`;
   await marketingHeldAlarm(store, i.client, subject, subject,
-    `${i.name}: ${why}`.slice(0, 300), i.at);
+    `${i.name}: ${why}`, i.at);
 }
 
 export async function marketingLookGate(store: MarketingStore,

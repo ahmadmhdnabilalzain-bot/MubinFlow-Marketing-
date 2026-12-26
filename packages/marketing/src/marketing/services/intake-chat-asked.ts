@@ -26,5 +26,5 @@ export async function marketingAsked(d: MarketingIntakeChatDeps,
   const subject = await subjectOf(d, st, asks);
   if (subject === undefined) return;
   await marketingConsentAsk(d.ports.store, { client: st.client,
-    kind: asks.kind, subject, words: words.slice(0, 4000), at });
+    kind: asks.kind, subject, words, at });
 }

@@ -27,13 +27,15 @@ export async function marketingConsentAsk(store: MarketingStore,
   const chats = await marketingClientChats(store, q.client);
   const after = Object.fromEntries(Object.entries(chats)
     .map(([k, v]) => [k, v.length]));
-  const id = `consent-${marketingPrint(Buffer.from([q.kind, q.subject,
-    q.at, JSON.stringify(after), marketingPlain(q.words)].join("\n")))
-    .slice(0, 32)}`;
-  const record = MarketingConsent.parse({ client: q.client, id,
+  const id = `consent-${createHash("sha256").update([q.kind, q.subject,
+    q.at, JSON.stringify(after), marketingPlain(q.words)].join("\n"))
+    .digest("base64url")}`;
+  const record = MarketingConsent.safeParse({ client: q.client, id,
     kind: q.kind, subject: q.subject, words: q.words, askedAt: q.at,
     after, answer: "open" });
-  const w = await store.create(q.client, "client-consent", record);
+  // words too long to keep whole are not filed: no question, no yes
+  if (!record.success) return null;
+  const w = await store.create(q.client, "client-consent", record.data);
   return w.ok || w.code === "exists" ? id : null;
 }
 
@@ -44,13 +46,16 @@ export function marketingConsentNow(q: MarketingConsent,
   if (q.answer === "no") return { answer: "no", reply: q.reply ?? "" };
   const p = marketingAnswerParts(q, chats);
   const back = p.later.map(marketingTakesBack);
-  const reply = p.answer.join("\n").slice(0, 4000);
+  const whole = p.answer.join("\n");
+  // an answer too long to keep whole is no plain yes
+  const reply = whole.length > 4000 ? "" : whole;
   const first = p.answer.length > 0 ? marketingSaid(p.answer)
     : p.closed ? "closed" : "open";
   if (first === "no" || back.includes("no")) {
     return { answer: "no", reply };
   }
-  return { answer: back.includes("unclear") ? "unclear" : first, reply };
+  const doubt = back.includes("unclear") || whole.length > 4000;
+  return { answer: doubt ? "unclear" : first, reply };
 }
 
 /** Every record of the client, settled and kept; newest last. Null when
