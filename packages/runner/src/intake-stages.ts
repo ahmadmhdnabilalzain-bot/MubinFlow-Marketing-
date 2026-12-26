@@ -31,7 +31,17 @@ export function stagedReplyProps(
       + "web address, or exactly the word none.", items: {
       type: "object", required: ["field", "value"], properties: {
         field: { enum: [...marketingIntakeKnown(service)] },
-        value: str } } },
+        value: str, answer: { enum: ["yes", "no", "unclear"],
+          description: "For a line whose `closes` is consent: yes when "
+          + "the client's latest message plainly agrees to exactly this, "
+          + "no when it refuses, unclear for anything else (a doubt, a "
+          + "part, a condition, an answer to another question). Never "
+          + "assume a yes; silence is not one." },
+        words: { type: "string", description: "With `answer`: the "
+          + "client's whole latest message, as typed." },
+        question: { type: "string", description: "With `answer`: the "
+          + "words of your message that asked for this consent and that "
+          + "`words` answers." } } } },
     benchmarks: { type: "array", description: "All the references the "
       + "client has named so far, with what it likes about each "
       + "(replaces the last list). A web address only if the client "
@@ -68,6 +78,7 @@ export function stagedSetData(st: MarketingIntakeChatState) {
     stage: s.id, title: s.title.en, questions: s.questions.map((q) => ({
       id: q.id, ...(q.field ? { field: q.field } : { records: q.records }),
       is: q.what, inHandWhen: q.inHand, readFirstFrom: q.readFrom,
+      closes: q.answer,
       clientsOwnYes: q.ownYes,
       ...(q.notNeeded ? { notNeededWhen: q.notNeeded } : {}),
       ...(q.requiredFor ? { requiredFor: q.requiredFor } : {}),

@@ -25,8 +25,9 @@ export type ChatAct =
   | ({ kind: "reply"; text: string } & Of)
   | ({ kind: "upload"; text: string;
     files: { name: string; bytes: Uint8Array }[] } & Of)
-  | ({ kind: "confirm"; text: string } & Of)
-  | ({ kind: "approve" } & Of)
+  | ({ kind: "confirm"; text: string; shown?: string | undefined } & Of)
+  /** `shown`: the print of the list the client's page showed. */
+  | ({ kind: "approve"; shown?: string | undefined } & Of)
   | ({ kind: "resume" } & Of)
   | ({ kind: "reopen"; text: string } & Of)
   | ({ kind: "hand-over" } & Of);
@@ -82,8 +83,8 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
       service: chatServiceOf(a) as MarketingIntakeService });
     case "reply": return chat.reply(ref, a.text);
     case "upload": return chat.upload(ref, a.files, a.text);
-    case "confirm": return chat.confirm(ref, a.text);
-    case "approve": return chat.approve(ref);
+    case "confirm": return chat.confirm(ref, a.text, false, a.shown);
+    case "approve": return chat.approve(ref, a.shown);
     case "resume": return chat.resume(ref);
     case "reopen": return chat.reopen(ref, a.text);
     default: return chat.handOver(ref);

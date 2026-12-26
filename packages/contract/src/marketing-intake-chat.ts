@@ -123,6 +123,8 @@ export const MarketingIntakeChatState = z.strictObject({
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS),
   floor: z.record(marketingData(40), At),
+  /** Consents the client refused, with the message that did. */
+  declined: z.record(marketingData(40), At).optional(),
   /** Answers already known, put in `floor` before the client spoke and
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */

@@ -75,7 +75,9 @@ const READ: SessionTool[] = [
 
 const Turn = z.object({
   say: z.string().min(1), words: z.string().optional(),
-  floor: z.array(z.object({ field: z.string(), value: z.string() }))
+  floor: z.array(z.object({ field: z.string(), value: z.string(),
+    answer: z.enum(["yes", "no", "unclear"]).optional(),
+    words: z.string().optional(), question: z.string().optional() }))
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
     .optional(),

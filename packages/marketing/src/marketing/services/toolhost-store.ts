@@ -9,8 +9,9 @@ import {
 import type { StoreOptions } from "@payroll/marketing-web-capture";
 import { marketingOk } from "../ports";
 import {
-  marketingClientSaid, marketingFilePicture, NO_YES,
+  marketingClientSaid, marketingFilePicture,
 } from "./toolhost-material";
+import { marketingPermission, NO_YES } from "./toolhost-consent";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -33,11 +34,12 @@ export async function marketingStorePictures(env: MarketingToolEnv,
   if (!i.address || !i.name || !i.shows) {
     return marketingToolNo("bad-input", "store needs address, name, shows");
   }
-  if (!i.clientYes || !(await marketingClientSaid(env, i.clientYes))) {
-    return refused(NO_YES);
-  }
+  // an answer is filed only about a listing that may be read at all
   const no = await listingWhy(env, i.address);
   if (no) return refused(no);
+  const may = await marketingPermission(env,
+    { material: i.address, use: "store" }, i.clientSaid, "");
+  if (!may.ok || !may.yes) return refused(may.ok ? NO_YES : may.why);
   const { storePictures } = await import("@payroll/marketing-web-capture");
   const got = await storePictures(i.address, env.opts.store ?? {});
   if (!got.ok) return refused(got.why);
@@ -52,7 +54,7 @@ export async function marketingStorePictures(env: MarketingToolEnv,
       const m = measurePicture(file);
       const r = await marketingFilePicture(env, { file, product: i.product,
         name: `${i.name}-${n}`, shows: i.shows, source: i.address,
-        from: "store", permission: `client: ${i.clientYes}`,
+        from: "store", permission: may.line,
         width: m.width, height: m.height, covered: [] });
       if (r.ok) filed.push(r.output);
     }

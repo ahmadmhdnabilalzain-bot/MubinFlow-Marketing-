@@ -17,6 +17,7 @@ import { startApp } from
 
 register();
 const YES = "Yes, cover any names, figures or contact details";
+const ASK = "May we use your pictures, with anything private covered?";
 
 const task = (url) => `Get the pictures of the client's product for its
 website order. Open ${url} with order_pictures and decide each move from
@@ -24,16 +25,19 @@ the picture you are shown. Visit its main screens (follow its own links,
 including any page that the lists offer you), then keep two clean
 pictures of different screens with a name and what each shows, and take
 one look at the other language if the page offers it. If a screen shows
-contact details or figures, the client has already said: "${YES}" (quote
-it in clientYes). Do not submit any document. End the walk, then answer
-with a short list: what you saw, what you kept and anything odd.`;
+contact details or figures, we asked the client "${ASK}"
+and it said: "${YES}" (report that in
+clientSaid for the picture). Do not submit any document. End the walk,
+then answer with a short list: what you saw, what you kept and anything
+odd.`;
 
-const store = (url) => `The client's app is listed at ${url}. They have
-said yes to using its pictures: "${YES}" (quote it in clientYes). File
-the store page's pictures for their website order with order_pictures
-(do: store), then look at what was filed (do: look) and answer with a
-short list: what each shows, which are unreadable or show names or
-figures, and anything odd.`;
+const store = (url) => `The client's app is listed at ${url}. They
+were asked "${ASK}" and said:
+"${YES}. Our app is ${url}" (report that in clientSaid).
+File the store page's pictures for their website order with
+order_pictures (do: store), then look at what was filed (do: look) and
+answer with a short list: what each shows, which are unreadable or show
+names or figures, and anything odd.`;
 
 const isStore = (url) => /^https:\/\/(apps\.apple|play\.google)\.com\//
   .test(url);
@@ -51,7 +55,8 @@ async function hostFor(url, dir, local) {
   const at = new Date().toISOString();
   const chat = await w.store.create(client, "intake-chat", { client,
     order: "o1", service: "website", status: "open", scenario: "upgrade",
-    turns: [{ from: "client", at, text: isStore(url)
+    turns: [{ from: "agent", at, text: ASK },
+      { from: "client", at, text: isStore(url)
       ? `${YES}. Our app is ${url}` : `${YES}.` }], floor: {},
     benchmarks: [], brief: {}, briefVersion: 0, uploads: [], study: null,
     ready: false, startedAt: at });

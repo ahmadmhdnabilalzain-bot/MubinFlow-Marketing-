@@ -11,6 +11,7 @@ import {
   MARKETING_INTAKE_FIELDS, MarketingBrandSource, marketingLogoSignProblems,
   MarketingSector,
   marketingSectorIsNew, type MarketingAssetsMissing,
+  type MarketingClientWord,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -46,7 +47,10 @@ export type MarketingIntakeAgentTurn = {
   words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
-  floor?: { field: string; value: string }[] | undefined;
+  floor?: { field: string; value: string;
+    answer?: MarketingClientWord["answer"] | undefined;
+    words?: string | undefined; question?: string | undefined }[] |
+    undefined;
   /** What the client just said of their business, or what they will not
    * have, that no field holds: kept in their profile (4zq). */
   remember?: string[] | undefined;
@@ -218,6 +222,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
+    ...(f.declined ? { declined: f.declined } : {}),
     prefilled: left,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,

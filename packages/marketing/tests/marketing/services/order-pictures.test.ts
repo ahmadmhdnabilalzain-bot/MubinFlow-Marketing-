@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startApp } from
   "../../../../web-capture/tests/fixtures/walk-app.mjs";
 import {
-  CLIENT, picture, rig, YES,
+  answer, CLIENT, picture, rig, YES,
 } from "./order-pictures-rig";
 
 let app: Awaited<ReturnType<typeof startApp>>;
@@ -28,20 +28,23 @@ describe("walking through the host", () => {
       const no = await t.call(keep);
       expect(no.output.why).toMatch(/contact details|email/);
       // a yes the client never said is not a yes
-      const fake = await t.call({ ...keep, clientYes: YES });
+      const yesTo = answer("board", "keep");
+      const fake = await t.call({ ...keep, clientSaid: yesTo });
       expect(fake.output.why).toMatch(/client's yes is needed/);
       expect(await t.filed()).toEqual([]);
-      await t.said(`Fine, ${YES} please.`);
-      const yes = await t.call({ ...keep, clientYes: YES });
+      const words = `Fine, ${YES} please.`;
+      await t.said(words);
+      const clientSaid = answer("board", "keep", words);
+      const yes = await t.call({ ...keep, clientSaid });
       expect(yes.output.status, JSON.stringify(yes)).toBe("filed");
       const [m] = await t.filed();
       expect(m).toMatchObject({ name: "board", from: "walk",
-        shows: "today's board", permission: `client: ${YES}` });
+        shows: "today's board", permission: `client: ${words}` });
       expect(m!.source).toContain("127.0.0.1");
       expect(m!.covered).toContain("email address");
       // the same name again is a re-take: one record, the new picture
       await t.call({ do: "scroll" });
-      const again = await t.call({ ...keep, clientYes: YES,
+      const again = await t.call({ ...keep, clientSaid,
         names: [{ x: 10, y: 10, w: 40, h: 20 }] });
       expect(again.output.picture).toBeTruthy();
       const now = await t.filed();
@@ -116,7 +119,8 @@ describe("uploads", () => {
     expect((await t.call({ ...up, file: ref, names })).output.why)
       .toMatch(/yes is needed/);
     await t.said(YES);
-    const r = await t.call({ ...up, file: ref, names, clientYes: YES });
+    const r = await t.call({ ...up, file: ref, names,
+      clientSaid: answer(ref, "upload") });
     expect(r.output.covered).toEqual(["names or figures"]);
   });
 });
@@ -134,12 +138,16 @@ describe("store page", () => {
   it("needs the yes and a listing the client gave", async () => {
     const t = await rig("client-onboarding", { store: { get,
       allows: async () => true } });
+    await t.said(`Our app is ${listing}`, "Where is your app listed?");
     expect((await t.call(ask1)).output.why).toMatch(/yes is needed/);
-    await t.said(`${YES}. Our app is ${listing}`);
-    const other = await t.call({ ...ask1, clientYes: YES,
-      address: "https://apps.apple.com/ae/app/y/id999" });
+    const words = `${YES}. Our app is ${listing}`;
+    await t.said(words);
+    const y = "https://apps.apple.com/ae/app/y/id999";
+    const other = await t.call({ ...ask1, address: y,
+      clientSaid: answer(y, "store", words) });
     expect(other.output.status).toBe("refused");
-    const r = await t.call({ ...ask1, clientYes: YES });
+    const r = await t.call({ ...ask1,
+      clientSaid: answer(listing, "store", words) });
     expect(r.output.status, JSON.stringify(r)).toBe("filed");
     expect((await t.filed()).map((m) => m.name))
       .toEqual(["store-1", "store-2"]);

@@ -10,6 +10,8 @@ import {
   type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
+import { marketingIntakeLine }
+  from "../../../src/marketing/services/intake-lines";
 import { t9Rig } from "./t9-kit";
 import { NEEDS, withPositioning } from "./intake-positioning-fixture";
 export { NEEDS };
@@ -26,6 +28,24 @@ export type Script = (i: MarketingIntakeAgentInput) =>
  * turn that does not carry one, as the real agent does. */
 export const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
+
+/** As the real agent does for a consent line: its yes or no, the
+ * client's latest message and the question it answers. */
+function declared(i: MarketingIntakeAgentInput,
+  f: NonNullable<MarketingIntakeAgentTurn["floor"]>[number]) {
+  const line = marketingIntakeLine(i.state.service, f.field);
+  if (line?.answer !== "consent" || f.answer !== undefined) return f;
+  const t = i.state.turns;
+  let end = t.length;
+  while (end > 0 && t[end - 1]!.from !== "client") end -= 1;
+  let at = end;
+  while (at > 0 && t[at - 1]!.from === "client") at -= 1;
+  const own = (x: { text: string }) => !x.text.startsWith("[the client ");
+  const words = t.slice(at, end).filter(own).map((x) => x.text).join(" ");
+  const asked = at > 0 ? t[at - 1]!.text.slice(-600) : "";
+  return { ...f, answer: f.value === "no" ? "no" as const : "yes" as const,
+    words, question: asked };
+}
 
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {
@@ -45,8 +65,10 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const spoke = i.state.turns.some((x) => x.from === "client");
     const n2 = t.ready && !i.state.needs && t.needs === undefined
       ? { ...t, needs: NEEDS } : t;
+    const out = n2.floor
+      ? { ...n2, floor: n2.floor.map((f) => declared(i, f)) } : n2;
     return first && spoke && i.state.sector === undefined
-      && n2.sector === undefined ? { ...n2, sector: SECTOR } : n2;
+      && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };
   return { agent, seen };
 }

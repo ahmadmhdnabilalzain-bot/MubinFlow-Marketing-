@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CLIENT, picture, rig, YES } from "./order-pictures-rig";
+import { answer, CLIENT, picture, rig, YES } from "./order-pictures-rig";
 
 const dir = mkdtempSync(join(tmpdir(), "op-cov-"));
 
@@ -28,7 +28,7 @@ describe("covers", () => {
     await t.said(YES);
     const file = await t.upload(picture("big.png", "testsrc", "3136x1000"));
     const v = await t.call({ do: "upload", file, name: "big",
-      shows: "a wide screen", clientYes: YES,
+      shows: "a wide screen", clientSaid: answer(file, "upload"),
       names: [{ x: 100, y: 100, w: 100, h: 50 }] });
     expect(v.output.status, JSON.stringify(v)).toBe("filed");
     // grey (128) where shown-pixel 100..200 falls on the full picture

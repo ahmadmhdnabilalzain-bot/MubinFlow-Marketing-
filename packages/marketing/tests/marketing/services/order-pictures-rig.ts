@@ -15,6 +15,11 @@ const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
 
 export const YES = "yes, cover the contact details";
+export const ASK = "May we use it, with the contact details covered?";
+/** What an agent reports of the client's reply about one thing. */
+export const answer = (material: string, use: "keep" | "store" | "upload",
+  words = YES, a: "yes" | "no" | "unclear" = "yes", question = ASK) =>
+  ({ answer: a, words, question, material, use });
 const dir = mkdtempSync(join(tmpdir(), "op-"));
 export function picture(name: string, filter: string, size: string) {
   const out = join(dir, name);
@@ -46,13 +51,20 @@ export async function rig(agent = "client-onboarding", more: object = {}) {
     step });
   const call = async (input: object) =>
     ask(await host.call("order_pictures", { why: "test", ...input }));
-  const said = async (text: string) => {
+  /** The client replies to a question of ours. */
+  const said = async (text: string, ask = ASK) => {
     const at = "2026-12-06T09:00:00Z";
-    const c = await r.ports.store.create(CLIENT, "intake-chat", {
-      client: CLIENT, order: "o1", service: "website", status: "open",
-      scenario: "upgrade", turns: [{ from: "client", text, at }],
-      floor: {}, benchmarks: [], brief: {}, briefVersion: 0, uploads: [],
-      study: null, ready: false, startedAt: at } as never);
+    const turns = [{ from: "agent" as const, text: ask, at },
+      { from: "client" as const, text, at }];
+    const old = await r.ports.store.get(CLIENT, "intake-chat", CLIENT);
+    const c = old.ok
+      ? await r.ports.store.replace(CLIENT, "intake-chat", { ...old.record,
+        turns: [...old.record.turns, ...turns] }, old.version)
+      : await r.ports.store.create(CLIENT, "intake-chat", {
+        client: CLIENT, order: "o1", service: "website", status: "open",
+        scenario: "upgrade", turns, floor: {}, benchmarks: [], brief: {},
+        briefVersion: 0, uploads: [], study: null, ready: false,
+        startedAt: at } as never);
     if (!c.ok) throw new Error(c.message);
   };
   const filed = async () => {

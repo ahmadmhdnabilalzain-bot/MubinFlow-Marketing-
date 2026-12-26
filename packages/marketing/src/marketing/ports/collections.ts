@@ -1,6 +1,7 @@
 // The records the Store holds, one table: each collection's contract
 // schema and how a record's key is made. A record is validated
 // against its schema on the way in; one that fails is never stored.
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
   MarketingAccountState, MarketingAction, MarketingAgentRun,
@@ -27,7 +28,7 @@ import {
   MarketingRelease,
   MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
   MarketingSpendEntry, MarketingWebUse, MarketingWebMaterial,
-  MarketingWalkStep,
+  MarketingWalkStep, MarketingClientWordOnFile,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
   MarketingIntakeChatState,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
@@ -86,6 +87,11 @@ function def<S extends z.ZodType>(
 ) {
   return { schema, key, createOnly };
 }
+
+/** The key of one material and one use of it. */
+export const marketingThingKey = (t: { material: string; use: string }) =>
+  `${createHash("sha256").update(t.material).digest("hex").slice(0, 32)}/${
+    t.use}`;
 
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
@@ -170,6 +176,8 @@ export const MARKETING_COLLECTIONS = {
   "web-use": def(MarketingWebUse, (r) => `${r.task}/${r.n}`),
   // The pictures filed as the order's material.
   "web-material": def(MarketingWebMaterial, (r) => r.name),
+  "client-word": def(MarketingClientWordOnFile,
+    (r) => marketingThingKey(r)),
   "web-walk-step": def(MarketingWalkStep, (r) => `${r.task}/${r.id}`),
   "site-check-use": def(MarketingSiteCheckUse, (r) => `${r.task}/${r.n}`),
   // The survey of the client's own site (LEDGER 4bl): its pages, a

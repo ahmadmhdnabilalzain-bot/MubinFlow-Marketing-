@@ -30,7 +30,8 @@ import {
 } from "./chat-words";
 import { marketingPrefillAtStart } from "./intake-chat-prefill";
 import {
-  MARKETING_CONFIRM_HINT, MARKETING_NOT_YET, marketingDeliverablesHash,
+  MARKETING_CONFIRM_HINT, MARKETING_LIST_CHANGED, MARKETING_NOT_YET,
+  marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
 import { marketingSocialOpen } from "./intake-chat-social";
@@ -158,8 +159,11 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
      * or a yes in the set's confirming word or a short synonym ("yes",
      * "ok", "approve", "نعم", "موافق"). The reviewer's yes must stand
      * for this brief and the word is taken on the deliverable list as
-     * it now is. The turn keeps the exact words and the time. */
-    async confirm(client: string, typed: string, click = false) {
+     * it now is. `shown` is the print of the list the client's page
+     * showed: an answer to an older list confirms nothing. The turn
+     * keeps the exact words and the time. */
+    async confirm(client: string, typed: string, click = false,
+      shown?: string) {
       const held = await load(client);
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
@@ -178,6 +182,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (st.status !== "open" || st.deliverables === undefined) {
         return marketingRefuse("not-ready", MARKETING_NOT_YET);
       }
+      if (shown !== undefined && shown !== st.deliverables.sha256) {
+        return marketingRefuse("list-changed", MARKETING_LIST_CHANGED);
+      }
       if (!click && !marketingIsConfirmWord(set, typed)) {
         return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
       }
@@ -194,7 +201,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         turns: [...st.turns, { from: "client", text: said, at }] }, st);
     },
     /** One click on Approve: the same as typing yes. */
-    approve(client: string) { return this.confirm(client, "", true); },
+    approve(client: string, shown?: string) {
+      return this.confirm(client, "", true, shown);
+    },
     /** The client changes the list after confirming: the chat opens
      * again, the confirmation and the review are cleared, a signed
      * intake file is marked superseded (kept) and the reopening is

@@ -36,7 +36,7 @@ export type ReplyTarget = { chat: "intake"; job: null }
   | { chat: "readback"; job: string };
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
-    notice: string | null } | null };
+    notice: string | null; list: string | null } | null };
 
 /** The person's own inbox address, and the owner's, where the live
  * check puts its notices (the same person for an owner). */
@@ -164,7 +164,8 @@ export async function threadOf(seat: Seat, client: string,
       : job ? { chat: "adjust", job } : null;
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
-      notice: g.chat.notice ?? null } : null });
+      notice: g.chat.notice ?? null,
+      list: g.chat.deliverables?.sha256 ?? null } : null });
 }
 
 /** The client has opened the thread: its notices and messages are read. */

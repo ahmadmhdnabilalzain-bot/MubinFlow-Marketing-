@@ -18,8 +18,27 @@ const why = text(3, 300);
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,60}$/,
   "lower-case words joined by hyphens");
 const shows = text(3, 300);
-/** The client's own words saying yes, quoted from the chat. */
-const clientYes = text(4, 600);
+/** What one who read the client's words says they were (consent is
+ * never assumed: a yes is said). The code checks what it can. */
+export const MarketingClientWord = z.strictObject({
+  answer: z.enum(["yes", "no", "unclear"]).describe("yes: the client "
+    + "plainly agreed to exactly this; no: they refused; unclear: "
+    + "anything else, such as a doubt, a part, a condition or an answer "
+    + "to another question"),
+  words: text(1, 4000).describe("the client's whole message, as typed, "
+    + "never a part of it"),
+  question: text(3, 600).describe("the words of the message of ours it "
+    + "answers, which asked about this very thing"),
+});
+export type MarketingClientWord = z.infer<typeof MarketingClientWord>;
+/** The answer about one material and one use of it. */
+const clientSaid = MarketingClientWord.extend({
+  material: z.string().min(1).max(MARKETING_URL_CHARS).describe("the "
+    + "one thing asked about: the `name` for keep, the `address` for "
+    + "store, the `file` for upload"),
+  use: z.enum(["keep", "store", "upload"]).describe("the `do` it was "
+    + "asked for"),
+});
 /** A box over a person's name or a figure, in the pixels of the
  * picture you were shown. */
 const box = z.strictObject({ x: z.number().int().min(0).max(20000),
@@ -50,7 +69,7 @@ export const MarketingOrderPicturesInput = z.strictObject({
   name: slug.optional(), shows: shows.optional(),
   /** Which of the order's products it shows, as the order names it. */
   product: text(1, 120).optional(),
-  clientYes: clientYes.optional(), names,
+  clientSaid: clientSaid.optional(), names,
 });
 export type MarketingOrderPicturesInput =
   z.infer<typeof MarketingOrderPicturesInput>;
@@ -75,6 +94,22 @@ export const MarketingWebMaterial = z.strictObject({
   covered: z.array(text(0, 60)).max(12),
 });
 export type MarketingWebMaterial = z.infer<typeof MarketingWebMaterial>;
+
+/** What the client last answered about one material and one use of
+ * it: a yes counts for that alone, and a no stands until a later
+ * message says otherwise. Key: the material's print and the use. */
+export const MarketingClientWordOnFile = z.strictObject({
+  client: MarketingClientId,
+  // bound: url: the longest address the tool opens
+  material: z.string().min(1).max(MARKETING_URL_CHARS),
+  use: clientSaid.shape.use,
+  answer: MarketingClientWord.shape.answer,
+  words: MarketingClientWord.shape.words,
+  question: MarketingClientWord.shape.question,
+  /** The place of that message in the chat: later is higher. */
+  turn: z.number().int().min(0),
+  date: Timestamp,
+});
 
 /** One move of a walk: what was done, why, and what was seen. */
 export const MarketingWalkStep = z.strictObject({

@@ -13,9 +13,8 @@ import {
 } from "@payroll/contract";
 import type { Walk, WalkView } from "@payroll/marketing-web-capture";
 import { marketingOk } from "../ports";
-import {
-  marketingFilePicture, marketingPermission, NO_YES,
-} from "./toolhost-material";
+import { marketingFilePicture } from "./toolhost-material";
+import { marketingPermission } from "./toolhost-consent";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -144,17 +143,18 @@ async function keepShot(env: MarketingToolEnv, i: MarketingOrderPicturesInput,
   if (!i.name || !i.shows) {
     return marketingToolNo("bad-input", "keep needs name and shows");
   }
-  const permission = await marketingPermission(env, i.clientYes,
+  const may = await marketingPermission(env,
+    { material: i.name, use: "keep" }, i.clientSaid,
     "gave this address at intake as their own site or app");
-  if (permission === null) return refused(NO_YES);
+  if (!may.ok) return refused(may.why);
   const { keep } = await import("@payroll/marketing-web-capture");
   const r = await keep(l.walk, { name: i.name, shows: i.shows, why: i.why,
-    coverOk: i.clientYes !== undefined,
+    coverOk: may.yes,
     ...(i.names ? { names: i.names } : {}) });
   if (!r.ok) return refused(r.why);
   return marketingFilePicture(env, { product: i.product,
     file: r.kept.file, name: r.kept.name,
-    shows: r.kept.shows, source: r.kept.url, from: "walk", permission,
+    shows: r.kept.shows, source: r.kept.url, from: "walk", permission: may.line,
     width: r.kept.width, height: r.kept.height, covered: r.kept.covered });
 }
 
