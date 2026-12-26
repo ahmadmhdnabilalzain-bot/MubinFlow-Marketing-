@@ -45,8 +45,9 @@ function stand(mode, seen) {
 }
 
 /** `releases`: how often the one release is read; `runs`: how many runs
- * start at once after it. */
-export async function walk(mode, { releases = 1, runs = 1 } = {}) {
+ * start at once after it; `more`: later releases, each with its run. Mode
+ * `other`: every take is new and none carries the mark. */
+export async function walk(mode, { releases = 1, runs = 1, more = 0 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'make-take-'));
   const seen = { takes: [], judged: [], told: 0 };
   const what = job({ kind: 'picture', madeBy: 'web-developer',
@@ -77,5 +78,10 @@ export async function walk(mode, { releases = 1, runs = 1 } = {}) {
   }
   const [second] = await Promise.all(Array.from({ length: runs }, run));
   await run();
+  for (let n = 0; n < more; n += 1) {
+    releaseHeld(dir, 'Once more.', 'person', 'job-1/made');
+    await run();
+    await run();
+  }
   return { ...seen, first, second, before, rows: rows() };
 }

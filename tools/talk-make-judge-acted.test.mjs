@@ -40,3 +40,13 @@ test('two runs at once after a release buy one take', async () => {
   const got = await walk('old', { runs: 2 });
   assert.equal(got.takes.length, 3);
 });
+
+for (const mode of ['old', 'other']) {
+  test(`each later release buys one more take, never two (${mode})`,
+    async () => {
+      assert.equal((await walk(mode, { more: 1 })).takes.length, 4);
+      const got = await walk(mode, { releases: 2, more: 2 });
+      assert.equal(got.takes.length, 5);
+      assert.deepEqual(held(got), [['account-manager', 'job-1/made']]);
+    });
+}

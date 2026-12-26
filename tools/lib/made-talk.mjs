@@ -8,6 +8,7 @@ import { markOf } from './really-changed.mjs';
 import { rowsFor } from './gen-loop-part.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { unfinished } from './talk-unfinished.mjs';
+import { isTry } from './talk-held.mjs';
 import { held, silentHeld } from './talk-ruling.mjs';
 import { heldRowOf, ruling, seatsOf, TALK_FORM }
   from './gen-loop-talk.mjs';
@@ -56,6 +57,13 @@ const thing = (m) => markOf({ content: m?.content, files: (m?.files ?? [])
   .map((f) => (f?.bytes ? createHash('sha256').update(f.bytes)
     .digest('hex') : f)) });
 
+/** A person released the talk since the try before this one. */
+const releasedSince = (t) => {
+  const last = t.turns.findLastIndex((x) => x.released);
+  return last > (t.turns.map((x, i) => (isTry(x) ? i : -1))
+    .filter((i) => i >= 0).at(-2) ?? last);
+};
+
 /** After a ruling: its whole words reach the maker where a make is left,
  * and the judge reads what was made. A make already bought on it, or not
  * yet read, is read and never bought again. No new make, or a no: held. A
@@ -65,20 +73,26 @@ function ruledRemake(ctx, make, seats, reviewer) {
   const refused = (t) => t.turns.slice(t.turns
     .findLastIndex((x) => x.kind === 'ruling'))
     .some((x) => x.by === reviewer && x.kind === 'again');
+  /** A make bought on the ruling, or on file, that nobody has read. */
+  const pending = (t) => make.unread() || (make.replaced() !== undefined
+    && !refused(t) && thing(make.made()) !== make.replaced());
   const remake = Object.assign(async (order, t) => {
-    if (refused(t)) return { nothing: true };
-    // bought on this ruling already: its verdict may be on file
-    if (make.replaced() === undefined) {
+    const freed = releasedSince(t);
+    if (refused(t) && !freed) return { nothing: true };
+    // bought on this ruling already: its verdict may be on file. A later
+    // release buys again, once what is on file has been read
+    if (make.replaced() === undefined || (freed && !pending(t))) {
       if (make.unread()) return { event: MADE_ON_RULING };
       if (!make.left()) return { nothing: true };
+      const had = thing(make.made());
       const sent = [];
       try {
         await watch(sent, () => make.rebuy(
-          `The ruling, which you follow: ${order}`, thing(make.made())));
+          `The ruling, which you follow: ${order}`, had));
       } catch (e) {
         return broken(e, sent);
       }
-      if (make.replaced() === undefined) return { nothing: true };
+      if (make.replaced() !== had) return { nothing: true };
     }
     // the same thing again is no work: read as before, and not asked
     if (thing(make.made()) === make.replaced()) {
@@ -97,9 +111,7 @@ function ruledRemake(ctx, make, seats, reviewer) {
   });
   // a make on file whose verdict the talk does not have: a run may die
   // between filing the verdict and saving the talk
-  return Object.assign(act, { unread: (t) => make.unread()
-    || (make.replaced() !== undefined && !refused(t)
-      && thing(make.made()) !== make.replaced()) });
+  return Object.assign(act, { unread: pending });
 }
 
 /** The manager's ruling on a made thing; `left()`: a make can still be had. */

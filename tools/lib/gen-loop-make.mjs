@@ -15,6 +15,7 @@ import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { askerOwes } from "./talk-asker.mjs";
+import { isTry } from "./talk-held.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
@@ -55,10 +56,17 @@ function refusal(ctx, message, made) {
 }
 
 /** Two paid makes of a piece, and one more for each release a person has
- * put on its talk. */
-const mostMakes = (ctx) => MOST_MAKES + (ctx.record.talks
-  .find((t) => t.id === madeTalkId(ctx.job))?.turns
-  .filter((x) => x.released).length ?? 0);
+ * put on its talk: a release read again before any try is the same one. */
+const mostMakes = (ctx) => {
+  let open = false;
+  let n = 0;
+  for (const x of ctx.record.talks
+    .find((t) => t.id === madeTalkId(ctx.job))?.turns ?? []) {
+    if (x.released && !open) n += 1;
+    open = x.released || (open && !isTry(x));
+  }
+  return MOST_MAKES + n;
+};
 
 /** Counts make `at.n + 1`, then renders it. Null: the vendor never
  * accepted the call, so it is a try and the count is taken back. */
