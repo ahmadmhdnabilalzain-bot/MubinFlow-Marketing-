@@ -1660,32 +1660,6 @@
   "added": "2026-12-25"
  },
  {
-  "id": "5dy",
-  "grade": "partial",
-  "unit": "lead",
-  "plan": [
-   "The mends of the audit are made when the guides move."
-  ],
-  "files": [
-   "docs/verification/tool-guides-audit.md"
-  ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
- },
- {
-  "id": "5dz",
-  "grade": "partial",
-  "unit": "lead",
-  "plan": [
-   "The study and the pool stay as they are until the five tasks end."
-  ],
-  "files": [
-   "docs/owner-orders.md"
-  ],
-  "due": "2026-12-27",
-  "added": "2026-12-25"
- },
- {
   "id": "5dx",
   "grade": "partial",
   "unit": "lead",
