@@ -113,7 +113,10 @@ export function deskEngine(): DeskEngine {
     upload,
     stored,
     answered: async (client, talk) => talkName(talk).kind === "intake"
-      ? answeredIn(client, talk) : [],
+      ? answeredIn(client, talk)
+      // the order chats' turns are read whole, marks and all
+      : (await turns(client, talk) as (DeskTurn & { answers?: string[] })[])
+        .flatMap((t) => t.answers ?? []),
     oneByOne: () => reviewHeld(loopConfig()),
   };
 }

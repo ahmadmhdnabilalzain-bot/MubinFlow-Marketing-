@@ -9,6 +9,8 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
+import { marketingAnsweringTurns, marketingRepliedWith }
+  from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
@@ -55,7 +57,10 @@ export type MarketingConceptChatDeps = { ports: Ports;
   agent: MarketingConceptAgent; tries?: number;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
-  heard?: boolean; };
+  heard?: boolean;
+  /** The client messages the turn's reply answers, when the host
+   * names them: one reply to them is stored. */
+  answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; adjustment?: number },
   string>;
 const MAX_CHANGE = 600;
@@ -107,7 +112,9 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     const n = await d.ports.clock.now();
     return n.ok ? n.instant : null;
   };
-  const save = async (c: MarketingConceptChat, had: number | null) => {
+  const save = async (chat: MarketingConceptChat, had: number | null) => {
+    const c = { ...chat, turns: marketingAnsweringTurns(chat.turns,
+      d.answers?.()) };
     const w = had === null ? await store.create(c.client, "concept-chat", c)
       : await store.replace(c.client, "concept-chat", c, had);
     return w.ok ? null : marketingRefuse("store-failed", w.message);
@@ -154,6 +161,8 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     }
     const base: MarketingConceptChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
+    const given = marketingRepliedWith(base.turns, d.answers?.());
+    if (given) return marketingOk({ say: given });
     const st: MarketingConceptChat = { ...base,
       turns: d.heard ? base.turns : [...base.turns, ...said] };
     const version = had.ok ? had.version : null;

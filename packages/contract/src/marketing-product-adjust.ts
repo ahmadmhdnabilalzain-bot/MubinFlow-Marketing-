@@ -5,6 +5,7 @@
 // agent from the provider's own help pages and checked by a second
 // agent; only a checked guide is kept for the next client.
 import { z } from "zod";
+import { MarketingAnswersTo } from "./marketing-intake-chat";
 import { MARKETING_TALK_ROUNDS } from "./marketing-rounds";
 import { MARKETING_RUNAWAY_CHARS, Timestamp, text, said }
   from "./primitives";
@@ -15,7 +16,7 @@ import { MARKETING_RUNAWAY_ITEMS, MARKETING_URL_CHARS, boundedText }
   from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
-  text: text(1, 4000), at: Timestamp });
+  text: text(1, 4000), at: Timestamp, answers: MarketingAnswersTo });
 
 /** The chat that takes changes to a built site. Key: the job. The
  * `pending` request is what the agent last said back to the client and

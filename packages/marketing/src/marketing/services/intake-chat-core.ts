@@ -54,7 +54,7 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
-import { marketingStoredOnce } from "./intake-once";
+import { marketingStoredOnce } from "./chat-once";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;

@@ -5,6 +5,8 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
+import { marketingAnsweringTurns, marketingRepliedWith }
+  from "./chat-once";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
@@ -59,6 +61,9 @@ export type MarketingAdjustChatDeps = { ports: Ports;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
   heard?: boolean;
+  /** The client messages the turn's reply answers, when the host
+   * names them: one reply to them is stored. */
+  answers?: (() => string[] | undefined) | undefined;
   /** The rounds the order includes; the shared default (two,
    * LEDGER 4qr) when absent, and never more than two. */
   rounds?: number;
@@ -118,7 +123,9 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const n = await d.ports.clock.now();
     return n.ok ? n.instant : null;
   };
-  const save = async (c: MarketingAdjustChat, had: number | null) => {
+  const save = async (chat: MarketingAdjustChat, had: number | null) => {
+    const c = { ...chat, turns: marketingAnsweringTurns(chat.turns,
+      d.answers?.()) };
     const w = had === null ? await store.create(c.client, "adjust-chat", c)
       : await store.replace(c.client, "adjust-chat", c, had);
     return w.ok ? null : marketingRefuse("store-failed", w.message);
@@ -148,6 +155,8 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     }
     const base: MarketingAdjustChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
+    const given = marketingRepliedWith(base.turns, d.answers?.());
+    if (given) return marketingOk({ say: given });
     const st: MarketingAdjustChat = { ...base,
       turns: d.heard ? base.turns : [...base.turns, ...said] };
     if (no) return used(st, had.ok ? had.version : null, at);

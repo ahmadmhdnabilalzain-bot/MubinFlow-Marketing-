@@ -10,6 +10,8 @@
 // Either half can stand alone: a change for a service the order does
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
+import { marketingAnsweringTurns, marketingRepliedWith }
+  from "./chat-once";
 import { marketingCardRefusal } from "./card-words";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -46,7 +48,8 @@ type Pending = { kind: "concept"; concept: string; headline: string;
   | { kind: "change"; half: ComboHalf; matter: "taste" | "fact";
     change: string; at: string };
 export type ComboChatState = { turns: { from: "client" | "agent";
-  text: string; at: string }[]; pending?: Pending; notice?: string };
+  text: string; at: string; answers?: string[] }[]; pending?: Pending;
+  notice?: string };
 
 export type ComboAgentInput = {
   turns: { from: "client" | "agent"; text: string }[];
@@ -66,7 +69,10 @@ export type ComboAgent = (i: ComboAgentInput) => Promise<ComboAgentTurn>;
 
 export type ComboChatDeps = { records: ComboRecords;
   ports: Pick<MarketingPorts, "clock">; agent: ComboAgent;
-  tries?: number };
+  tries?: number;
+  /** The client messages the turn's reply answers, when the host
+   * names them: one reply to them is stored. */
+  answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
 const MAX_CHANGE = 600;
@@ -201,6 +207,8 @@ export function marketingComboChat(d: ComboChatDeps) {
     if (!combo) return marketingRefuse("no-order", "no such order");
     const st = (await d.records.get<ComboChatState>("combo-chat",
       `${client}/${id}`)) ?? { turns: [] };
+    const given = marketingRepliedWith(st.turns, d.answers?.());
+    if (given) return marketingOk({ say: given });
     const turns = [...st.turns,
       ...marketingWordTurns("client" as const, said, at)];
     return turn({ combo, st: { ...st, turns }, by, at,
@@ -235,8 +243,9 @@ export function marketingComboChat(d: ComboChatDeps) {
     ctx: { concepts: readonly ComboShown[] } }): Promise<Answer> {
     const { combo, st, t, by, at, said } = x;
     const say = marketingWords(t.say);
-    const next: ComboChatState = { turns: [...st.turns,
-      ...marketingWordTurns("agent", say, at)] };
+    const next: ComboChatState = { turns: marketingAnsweringTurns([
+      ...st.turns, ...marketingWordTurns("agent", say, at)],
+    d.answers?.()) };
     const p = st.pending;
     let filed: "concept" | "change" | undefined;
     if (t.confirmed === true && p) {

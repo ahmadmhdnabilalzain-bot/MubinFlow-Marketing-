@@ -34,7 +34,7 @@ it("the words checked are the words sent", async () => {
       .map((m) => ({ segment: m[1], reason: "read" })) });
   };
   const session = chatSession({ run: async (r: {
-    emit(e: unknown): void }) => {
+    first?: string; emit(e: unknown): void }) => {
     w.made += 1;
     r.emit({ kind: "message", text: w.made === 1
       ? "The price is shown before payment." : `words ${w.made}` });
