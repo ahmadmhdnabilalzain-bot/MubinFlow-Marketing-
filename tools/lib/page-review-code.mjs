@@ -5,7 +5,8 @@
 // the page, and decides; a silent one is asked again on the one clock, and
 // the Account Manager is told by one row.
 import fs from 'node:fs';
-import { codeLines, figuresOf } from './page-seen-code.mjs';
+import { codeLines, otherwise } from './page-seen-code.mjs';
+import { readSaid } from './strict-answer.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -23,11 +24,9 @@ const SAME = 'nothing changed: the code of the pages is what was refused';
 const lookOf = (mark) => mark.split('+')[0];
 
 const answerIn = (text) => {
-  let o;
-  try { o = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); } catch { return null; }
-  const words = typeof o.words === 'string' ? o.words.trim() : '';
-  return typeof o.met === 'boolean' && /[\p{L}\p{N}]/u.test(words)
-    ? { met: o.met, words } : null;
+  const got = readSaid(text, { key: 'met' });
+  return got.kind === 'unreadable' ? null
+    : { met: got.kind === 'passed', words: got.words };
 };
 
 /** True where a silent reviewer's time to be asked again has come. */
@@ -48,13 +47,13 @@ const filed = (file, tag, more) => {
 };
 
 /** The lines the reviewer is shown, or null where the build is to be
- * reviewed as changed: a figure or link differs, or not all could be shown
+ * reviewed as changed: words or a shown file differ, or not all could be shown
  * (a yes on part of a change is no yes). */
 async function toShow(ctx, order, was) {
   const now = await lookNow(ctx, order);
   const before = await buildOfMark(ctx, order, (m) => m === was.mark);
   if (!before) return null;
-  if (figuresOf(before.code.text) !== figuresOf(now.code.text)) return null;
+  if (otherwise(before.code.text, now.code.text)) return null;
   const lines = codeLines(before.code.text, now.code.text);
   return lines.complete ? { now, lines: lines.text } : null;
 }

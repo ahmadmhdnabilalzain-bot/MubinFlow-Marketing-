@@ -43,21 +43,51 @@ export function codeOf(dir) {
   return { print: sha(JSON.stringify(text)), text };
 }
 
-// figures (prices, phones, dates) and e-mail addresses; where links go is
-// read resolved by the look itself
-const FIGURE = new RegExp('[\\w.+-]+@[\\w-]+\\.[\\w.]+|'
-  + '\\p{Nd}(?:[\\p{Nd}.,:/ -]*\\p{Nd})?', 'gu');
-/** Those of every page's words, shown or not, in their order. */
-export function figuresOf(text) {
-  return JSON.stringify(Object.keys(text).filter((f) => /\.html?$/i.test(f))
-    .sort().map((f) => {
-      const words = text[f].replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
-        .replace(/<[^>]*>/g, '\n');
-      // and what the page itself marks as an address, which may hold none
-      return [f, words.match(FIGURE) ?? [],
-        text[f].match(/<address\b[\s\S]*?<\/address>/gi) ?? []];
-    }));
+// what a person or a search engine reads, shown or not
+const LABEL = '\\s(?:alt|title|aria-[\\w-]+|placeholder)=';
+const QUOTED = '(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))';
+const ATTRS = new RegExp(LABEL + QUOTED, 'g');
+const META = new RegExp('<meta\\b[^>]*(?:name|property)=["\']?'
+  + '(?:description|keywords|og:|twitter:)[^>]*>', 'gi');
+const LD = /<script\b[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+const plain = (s) => s.replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim();
+const pages = (text) => Object.keys(text).filter((f) => /\.html?$/i.test(f))
+  .sort();
+
+/** Every page's text, labels, description and structured data. */
+export function readOf(text) {
+  return JSON.stringify(pages(text).map((f) => {
+    const html = text[f];
+    const words = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ');
+    return [f, plain(words), [...html.matchAll(ATTRS)]
+      .map((m) => plain(m[1] ?? m[2] ?? m[3])),
+    html.match(META) ?? [], [...html.matchAll(LD)].map((m) => plain(m[1]))];
+  }));
 }
+
+// code a browser runs or lays out; every other file it shows
+const CODE = /\.(html?|css|m?js|json|txt|xml|webmanifest|map|md)$/i;
+const VAL = '("[^"]*"|\'[^\']*\'|[^\\s>]+)';
+const SHOWN = new RegExp('<(?:img|video|audio|source|image|use|input)\\b[^>]*?'
+  + '\\s(?:src|srcset|poster|href|xlink:href)=' + VAL, 'gi');
+const URLS = /url\(\s*([^)]*?)\s*\)|<img\b[^>]*\ssrcset=("[^"]*"|'[^']*')/gi;
+const ref = (s) => String(s).replace(/^["']|["']$/g, '').replace(/^\.\//, '');
+
+/** Each picture, film, font and drawing by its bytes, and what the pages
+ * and styles name to show. */
+export function assetsOf(text) {
+  const files = Object.keys(text).filter((f) => !CODE.test(f)).sort()
+    .map((f) => [f, text[f]]);
+  const named = Object.keys(text).filter((f) => CODE.test(f)).sort()
+    .flatMap((f) => [...text[f].matchAll(SHOWN), ...text[f].matchAll(URLS)]
+      .map((m) => ref(m[1] ?? m[2])));
+  return JSON.stringify([files, named]);
+}
+
+/** True where what is read or shown differs, whatever the pictures say. */
+export const otherwise = (was, now) => readOf(was) !== readOf(now)
+  || assetsOf(was) !== assetsOf(now);
 
 // lines shown, characters of one, and how large a file is still compared
 const MOST = 60;

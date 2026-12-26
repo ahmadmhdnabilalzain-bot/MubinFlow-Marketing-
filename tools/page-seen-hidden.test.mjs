@@ -48,9 +48,11 @@ const HIDDEN = {
 const SAME = ['a trailing newline', 'an HTML comment',
   'a newline between two tags', 'a self-closing break',
   'attributes in another order', 'CSS spaced otherwise'];
-// seen at 900 px or in the dark
+// seen at 900 px or in the dark, or words a search engine reads, or a
+// picture's bytes
 const SEEN = ['a picture only between 700 and 1100 px',
-  'a dark-scheme colour'];
+  'a dark-scheme colour', 'text in a hidden block', 'a file nothing uses',
+  'a site icon'];
 const was = await seenOf(build());
 
 for (const [name, change] of Object.entries(HIDDEN)) {

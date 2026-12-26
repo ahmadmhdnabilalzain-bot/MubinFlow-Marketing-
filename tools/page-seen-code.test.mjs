@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { codeLines, codeOf, figuresOf } from './lib/page-seen-code.mjs';
+import { assetsOf, codeLines, codeOf, readOf } from './lib/page-seen-code.mjs';
 
 function of(files) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'code-'));
@@ -43,7 +43,7 @@ test('more than the room is said to be left out', () => {
 });
 
 test('a figure or address in hidden words is a change', () => {
-  const same = (a, b) => figuresOf(page(a).text) === figuresOf(page(b).text);
+  const same = (a, b) => readOf(page(a).text) === readOf(page(b).text);
   const hid = (s) => `<div hidden>${PAD}${s}</div>`;
   for (const [a, b] of [['AED 500', 'AED 600'], ['+971 4 111', '+971 4 112'],
     ['a@x.ae', 'b@x.ae'], ['1 May 2026', '2 May 2026']]) {
@@ -78,7 +78,40 @@ test('the 61st differing line is not dropped unsaid', () => {
 });
 
 test('an address changed in hidden words is a change', () => {
-  const at = (s) => figuresOf(page(`<div hidden><address>${s}</address>`
+  const at = (s) => readOf(page(`<div hidden><address>${s}</address>`
     + '</div>').text);
   assert.notEqual(at('Al Wasl Road, Dubai'), at('Sheikh Zayed Road, Dubai'));
+});
+
+const same = (f, a, b) => f(of(a).text) === f(of(b).text);
+const html = (body) => ({ 'index.html': `<!doctype html>${body}` });
+
+test('text a person or a search engine reads is a change', () => {
+  for (const [a, b] of [
+    ['<div hidden>Al Wasl Road, Dubai</div>',
+      '<div hidden>Sheikh Zayed Road, Dubai</div>'],
+    ['<script type="application/ld+json">{"streetAddress":"Al Wasl"}'
+      + '</script>', '<script type="application/ld+json">{"streetAddress":'
+      + '"Jumeirah"}</script>'],
+    ['<meta name="description" content="In Deira">',
+      '<meta name="description" content="In Karama">'],
+    ['<img src="a.png" alt="Deira shop">', '<img src="a.png" alt="Karama">'],
+    ['<p title="Deira">x</p>', '<p title="Karama">x</p>'],
+    ['<p aria-label="Deira">x</p>', '<p aria-label="Karama">x</p>'],
+  ]) assert.ok(!same(readOf, html(a), html(b)), a);
+  assert.ok(same(readOf, html('<meta name="built" content="1"><p>A</p>'),
+    html('<!-- x --><meta name="built" content="2">\n<p>A\u200b</p>')));
+});
+
+test('a changed, added or removed picture, film or font is a change', () => {
+  const base = { ...html('<p>A</p>'), 'offer.png': 'red', 'f.woff2': 'one',
+    's.css': 'body{color:red}' };
+  for (const change of [{ 'offer.png': 'blue' }, { 'f.woff2': 'two' },
+    { 'new.mp4': 'film' }, { 'i.svg': '<svg><rect/></svg>' },
+    { 's.css': 'body{background:url(other.png)}' }]) {
+    assert.ok(!same(assetsOf, base, { ...base, ...change }),
+      JSON.stringify(change));
+  }
+  assert.ok(!same(assetsOf, base, html('<p>A</p>')));
+  assert.ok(same(assetsOf, base, { ...base, 's.css': 'body{color:blue}' }));
 });

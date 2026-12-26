@@ -1,5 +1,6 @@
-// Differences nobody can see are not "changed"; a link that goes elsewhere
-// is, wherever it shows (lib/page-seen.mjs).
+// Words a search engine reads, a picture and a link that goes elsewhere
+// are changes, wherever they show; code that says nothing is not
+// (lib/page-seen.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seenOf, seenVerdict } from './lib/page-seen.mjs';
@@ -21,18 +22,18 @@ const seen = (name, before, after, css) => test(`changed: ${name}`,
     assert.equal(seenVerdict(a, b), 'changed', b.cannot);
   });
 
-unseen('white text on white', '<p style="color:#fff">one</p>',
+seen('white text on white', '<p style="color:#fff">one</p>',
   '<p style="color:#fff">two</p>');
-unseen('text of no size', '<p style="font-size:0">one</p>',
+seen('text of no size', '<p style="font-size:0">one</p>',
   '<p style="font-size:0">two</p>');
 const OFF = '<p style="position:absolute;left:-9999px">';
-unseen('text off the screen', `${OFF}one</p>`, `${OFF}two</p>`);
+seen('text off the screen', `${OFF}one</p>`, `${OFF}two</p>`);
 const CLIP = '<p style="position:absolute;width:1px;height:1px;'
   + 'overflow:hidden;clip:rect(0 0 0 0)">';
-unseen('text clipped to a point', `${CLIP}one</p>`, `${CLIP}two</p>`);
+seen('text clipped to a point', `${CLIP}one</p>`, `${CLIP}two</p>`);
 unseen('an outside script that never loads', '',
   '<script src="https://example.invalid/a.js"></script>');
-unseen('an outside pixel of no size', '',
+seen('an outside pixel of no size', '',
   '<img src="https://example.invalid/p.gif" width="0" height="0" alt="">');
 unseen('a link written another way', '<a href="c.html">Go</a>',
   '<a href="./c.html">Go</a>');
@@ -49,3 +50,8 @@ seen('a form that posts elsewhere', '<form action="/a"><button>Go</button>'
 seen('words only a screen reader says',
   '<img src="x.png" alt="one" width="9">',
   '<img src="x.png" alt="two" width="9">');
+
+seen('a picture shown only on a width no picture is taken at', ...[
+  '<p>A</p>', '<p>A</p><img src="two.png">'],
+  'img{display:none}@media (min-width:550px) and (max-width:700px)'
+  + '{img{display:block}}');

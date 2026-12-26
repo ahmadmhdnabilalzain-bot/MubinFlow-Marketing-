@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
 import { readPage } from './page-seen-read.mjs';
-import { codeOf, figuresOf } from './page-seen-code.mjs';
+import { codeOf, otherwise } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 
@@ -243,10 +243,8 @@ export function seenVerdict(was, now) {
   if (was.cannot || now.cannot) return 'cannot';
   if (was.files && was.files === now.files) return 'unchanged';
   if (was.mark !== now.mark) return 'changed';
-  // a price, a phone, a date or a link changed where nothing shows it
-  if (was.code && figuresOf(was.code.text) !== figuresOf(now.code.text)) {
-    return 'changed';
-  }
+  // words someone reads, or a file a browser shows, changed unseen
+  if (was.code && otherwise(was.code.text, now.code.text)) return 'changed';
   return was.code && was.code.print === now.code.print ? 'unchanged' : 'code';
 }
 
