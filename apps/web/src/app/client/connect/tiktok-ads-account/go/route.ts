@@ -12,7 +12,7 @@ const COOKIE = "mf_ads_account";
 export async function GET(req: NextRequest) {
   const seat = await requireClientPerson();
   const typed = req.nextUrl.searchParams.get("advertiser")?.trim() ?? "";
-  if (!await mayConnect(seat)) {
+  if (!await mayConnect(seat, undefined, "tiktok-ads")) {
     return NextResponse.redirect(new URL(withBase(PAGE), req.url), 303);
   }
   const origin = config().origin.replace(/\/+$/, "");

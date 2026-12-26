@@ -32,7 +32,7 @@ export default async function AdsAccount({ searchParams }: {
   const setup = await setupOf(seat, seat.client);
   const linked = setup.ok ? setup.value.connections.find((x) =>
     x.platform === "tiktok-ads" && x.state === "linked") : undefined;
-  const paid = await mayConnect(seat);
+  const paid = await mayConnect(seat, undefined, "tiktok-ads");
   const { connect } = await kit();
   const typed = q.advertiser?.trim();
   const ready = typed && advertiserNumber(typed);

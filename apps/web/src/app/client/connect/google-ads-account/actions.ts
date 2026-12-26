@@ -11,7 +11,7 @@ const PAGE = "/client/connect/google-ads-account";
 export async function saveGoogleAds(f: FormData) {
   const seat = await requireClientPerson();
   // not paid: nothing is saved, the page says why
-  if (!await mayConnect(seat)) redirect(PAGE);
+  if (!await mayConnect(seat, undefined, "google-ads")) redirect(PAGE);
   const { connect } = await kit();
   const r = await connect.gads?.choose(seat.client,
     String(f.get("customer") ?? ""));

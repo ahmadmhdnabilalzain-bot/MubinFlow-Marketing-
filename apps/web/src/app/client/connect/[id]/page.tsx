@@ -114,7 +114,7 @@ export default async function Connect({ params, searchParams }:
   const typed = v?.links.find((l) => l.platform === platform)?.url;
   const linked = v?.connections.find((c) => c.platform === platform
     && c.state === "linked");
-  const paid = await mayConnect(seat);
+  const paid = await mayConnect(seat, undefined, platform);
   const { connect } = await kit();
   const why = connect.why(platform);
   const name = p(platform);

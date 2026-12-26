@@ -9,7 +9,7 @@ import { prerender } from "react-dom/static";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const w = vi.hoisted(() => ({ orders: [] as { id: string; state: string;
-  service?: string }[], asked: [] as string[] }));
+  service?: string; lines?: { kind: string }[] }[], asked: [] as string[] }));
 const SAYS = "You connect this account after you pay.";
 vi.mock("next-intl/server", () => ({ getLocale: async () => "en",
   getTranslations: async () => (k: string) => `[${k}]` }));
@@ -150,20 +150,51 @@ describe("what an unpaid client reads", () => {
   });
 });
 
+const platforms = async () => {
+  const { Platforms } = await import("../src/components/client/steps-a");
+  const el = await Platforms({ v: { connections: [], links: [] } as never });
+  const { prelude } = await prerender(el as never);
+  return new Response(prelude).text();
+};
+
+// an advertising account waits for a paid order that advertises
+describe("a paid logo beside unpaid advertising (5dq)", () => {
+  beforeEach(() => { w.orders = [
+    { id: "o2", state: "paid", service: "logo-identity" },
+    { id: "o1", state: "pending", service: "paid-social" }]; });
+  it.each(["client/connect/google-ads-account/actions.ts",
+    "client/connect/google-ads-account/page.tsx",
+    "client/connect/tiktok-ads-account/go/route.ts",
+    "client/connect/tiktok-ads-account/return/route.ts"])(
+    "%s asks nothing", async (f) => {
+      await walk(f);
+      expect(w.asked).toEqual([]);
+    });
+  it.each(["go", "return"])("google sign-in %s asks nothing", async (leg) => {
+    await call(`client/connect/[id]/${leg}/route.ts`, "google-ads");
+    expect(w.asked).toEqual([]);
+  });
+  it("set-up offers no advertising sign-in", async () => {
+    const html = await platforms();
+    expect(html).not.toContain("/client/connect/google-ads");
+    expect(html).not.toContain("/client/connect/tiktok-ads-account");
+  });
+  it("a paid monthly tier with boosting advertises", async () => {
+    w.orders.push({ id: "o3", state: "paid",
+      lines: [{ kind: "boosting" }] });
+    await walk("client/connect/tiktok-ads-account/go/route.ts");
+    expect(w.asked).toEqual(["address"]);
+  });
+});
+
 describe("the set-up page's buttons", () => {
-  const platforms = async () => {
-    const { Platforms } = await import("../src/components/client/steps-a");
-    const el = await Platforms({ v: { connections: [], links: [] } as never });
-    const { prelude } = await prerender(el as never);
-    return new Response(prelude).text();
-  };
   it("are not there before payment, and it says why", async () => {
     const html = await platforms();
     expect(html).not.toContain("/client/connect/");
     expect(html).toContain(SAYS);
   });
   it("are there after payment", async () => {
-    w.orders = [{ id: "o1", state: "paid" }];
+    w.orders = [{ id: "o1", state: "paid", service: "paid-social" }];
     const html = await platforms();
     expect(html).toContain('href="/client/connect/instagram"');
     expect(html).toContain('href="/client/connect/tiktok-ads-account"');

@@ -19,7 +19,7 @@ export async function GET(req: NextRequest,
   const platform = platformParam((await params).id);
   const seat = await requireClientPerson();
   // not paid: the platform's page says it comes after payment
-  if (!await mayConnect(seat)) {
+  if (!await mayConnect(seat, undefined, platform)) {
     return NextResponse.redirect(new URL(
       withBase(`/client/connect/${platform}`), req.url), 303);
   }

@@ -92,7 +92,9 @@ export async function Platforms({ v }: { v: SetupView }) {
     && c.state === "linked");
   const off = await signInOff([...POSTING, ...SIGNED]);
   // accounts are connected after payment (5dq); addresses are asked now
-  const paid = await mayConnect(await requireClientPerson());
+  const seat = await requireClientPerson();
+  const paid = await mayConnect(seat);
+  const ads = await mayConnect(seat, undefined, "google-ads");
   return <form action={savePlatforms} className="grid gap-3">
     {foundAny ? <p className={
       "rounded-2xl bg-warn-wash p-3 text-sm text-warn"
@@ -122,13 +124,14 @@ export async function Platforms({ v }: { v: SetupView }) {
     })}
     {paid ? null : <p role="status" data-testid="after-payment"
       className="text-sm text-ink-2">{afterPayment(await getLocale())}</p>}
-    {(paid ? SIGNED : []).map((p) => <Link key={p} href={`/client/connect/${p}`}
+    {SIGNED.filter((p) => p === "google-ads" ? ads : paid)
+      .map((p) => <Link key={p} href={`/client/connect/${p}`}
       data-testid={`connect-${p}`} className={"inline-flex min-h-11 "
         + "items-center gap-2 text-sm font-medium"}>
       <Plug size={14} aria-hidden />{t(`platform.${p}`)}
       {done(p) ? <Badge tone="accent">{t("linkedBadge")}</Badge>
         : off.has(p) ? <Badge>{t("soon")}</Badge> : null}</Link>)}
-    {paid ? <AdsAccountLine /> : null}
+    {ads ? <AdsAccountLine /> : null}
     <p className="text-xs text-ink-2">{t("platformsNote")}</p>
     <Button type="submit">{t("save")}</Button>
   </form>;
