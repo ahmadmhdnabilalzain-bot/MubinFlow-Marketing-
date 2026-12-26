@@ -2,6 +2,7 @@ import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { getUnit, workRound } from "@payroll/marketing-queue";
 import { hostServices } from "../src";
+import { giveList } from "../../signup/tests/list-kit";
 import { CLIENT, freshDb, FULL, host } from "./kit";
 
 const ORDER = `${CLIENT}-order`;
@@ -61,6 +62,8 @@ describe("the product's services over the built host", () => {
       const before = await run();
       expect(before.lastCause).toContain("no sign-up service");
       const w = await hostServices(h).signup();
+      // the order's questions are answered, else the money is held
+      await giveList(h.ports.store, CLIENT, ORDER, "website");
       await w.book.saveOrder(awaiting(h.time.iso()));
       // a signature that is not the provider's pays for nothing
       const forged = `t=${call.signature.slice(2).split(",")[0]},v1=`
