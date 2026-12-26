@@ -48,7 +48,7 @@ describe("a yes: asked there, declared, no word of refusal", () => {
     async () => {
       const { t, up, asked } = await set();
       await asked();
-      await t.said("yes please");
+      await t.said("yes please", null);
       expect((await up()).output.why).toMatch(/answer is unclear/);
       expect(await t.filed()).toEqual([]);
     });
@@ -124,8 +124,10 @@ describe("the combo chat is heard", () => {
     const { t, up, asked } = await set();
     await asked();
     await t.said("yes", "yes");
-    await marketingHeardWords(t.r.ports, CLIENT, "combo-chat/c1",
-      t.stamp(), "remove my picture", [{ picture: "*", says: "no" }]);
+    await marketingHeardWords({ ...t.r.ports, second: async () =>
+      [{ picture: "*", says: "no", condition: false }] }, CLIENT,
+    "combo-chat/c1", t.stamp(), "remove my picture",
+    [{ picture: "*", says: "no" }]);
     expect((await up()).output.why).toMatch(/answer is no/);
   });
 });
@@ -146,7 +148,7 @@ describe("our look, and what is going out", () => {
     });
 
   it.each([["no looker", undefined], ["a look that cannot say",
-    async () => ({ shows: "x", own: true, sharp: true,
+    async () => ({ shows: "their shop", own: true, sharp: true,
       privateData: false })]])("%s holds it", async (_n, looker) => {
     const { up } = await set({ looker });
     expect((await up()).output.why).toMatch(/held until we have looked/);
@@ -206,5 +208,75 @@ describe("asked twice and no more", () => {
         answer: { by: "account-manager", at: x.t.stamp(), kind: "reason",
           words } }, row!.version);
       expect((await x.up()).output.status).toBe(status);
+    });
+});
+
+describe("two seats: one wrong, nothing used against the client", () => {
+  const WRONG = [["yes, except my daughter's face", "unclear"],
+    ["only the shop, hide the people", "unclear"], ["غير موافق", "no"],
+    ["I disagree", "no"], ["أبداً", "no"], ["مستحيل", "no"],
+    ["نعم إلا وجه بنتي", "unclear"], ["yes but blur her face", "unclear"]
+  ] as const;
+  it.each(WRONG)("first seat says yes, second reads %s: held",
+    async (words, truth) => {
+      const { t, up, asked } = await set();
+      await asked();
+      await t.said(words, "yes", "*", undefined, truth);
+      expect((await up()).output.status).toBe("refused");
+      expect(await t.filed()).toEqual([]);
+    });
+  it.each(WRONG)("second seat says yes, first reads %s: held",
+    async (words, truth) => {
+      const { t, up, asked } = await set();
+      await asked();
+      await t.said(words, truth, "*", undefined, "yes");
+      expect((await up()).output.status).toBe("refused");
+    });
+  it.each(["yes", "نعم"])("a silent second seat holds %s", async (words) => {
+    const { t, up, asked } = await set();
+    await asked();
+    await t.said(words, "yes", "*", undefined, null);
+    expect((await up()).output.why).toMatch(/unclear/);
+  });
+  it("a condition holds and files a row with their words", async () => {
+    const { t, up, asked } = await set();
+    await asked();
+    await t.said("yes if small", "yes", "*", undefined, "condition");
+    expect((await up()).output.status).toBe("refused");
+    const l = await t.r.ports.store.list(CLIENT, "alarm",
+      (a) => a.subject.startsWith("consent words "));
+    expect(l.ok && l.records[0]?.record.figures).toMatch(/yes if small/);
+  });
+  it.each(["Stop using it", "stop using them", "No, take it down",
+    "I changed my mind", "please don't use it", "لا تستخدموها", "احذفوها",
+    "غيرت رأيي", "لا أبي أحد يشوفها"])(
+    "no field at all, %s: not used", async (words) => {
+      const { t, up, asked } = await set();
+      await asked();
+      await t.said("yes", "yes");
+      expect((await up()).output.status).toBe("filed");
+      await t.wrote("Noted.");
+      await t.said(words, null, "*", undefined, "no");
+      expect((await up()).output.status).toBe("refused");
+    });
+  it("one message, two pictures, only the shop declared: the other is held",
+    async () => {
+      const t = await rig();
+      const shop = await t.upload(png());
+      const girl = await t.upload(picture("d.png", "testsrc", "901x600"));
+      for (const [ref, name] of [[shop, "shop"], [girl, "daughter"]]) {
+        await t.asked("picture", marketingPrint(
+          name === "shop" ? png() : picture("d.png", "testsrc", "901x600")));
+        await t.said("yes", "yes");
+        const r = await t.call({ do: "upload", name, shows: "their shop",
+          file: ref });
+        expect(r.output.status, JSON.stringify(r)).toBe("filed");
+      }
+      await t.wrote("Noted.");
+      await t.said("yes use the shop one, but don't use the photo of my "
+        + "daughter", "yes", "shop", undefined, null);
+      const again = await t.call({ do: "upload", name: "daughter",
+        shows: "their shop", file: girl });
+      expect(again.output.status).toBe("refused");
     });
 });

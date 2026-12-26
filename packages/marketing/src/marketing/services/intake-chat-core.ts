@@ -3,7 +3,9 @@
 // files, the owner terms, the brief's own checks, the survey of the
 // client's site, the social topics and the reviewer's yes), then keeps
 // the turn. Split out of `intake-chat.ts` with no change.
-import { marketingDeclaredFile } from "./consent-said";
+import { marketingPictureNames } from "./consent-pictures";
+import { marketingPicturesMissed, marketingReadSaid }
+  from "./consent-said";
 import {
   marketingIntakeAsked, marketingIntakeJudged,
 } from "./talks-n";
@@ -73,6 +75,8 @@ type Run = { was: State; cur: State; notice: string | undefined;
   /** What the client typed into the order's forms. */
   form: string[];
   refused: number;
+  /** The consent field was asked for once more. */
+  consentAsked?: boolean;
   /** The watch, already reading beside the final review. */
   reading?: Promise<MarketingWatchVerdict | Error> | undefined };
 type Go = "again" | "stop" | "refuse" | "on";
@@ -212,10 +216,24 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function taken(r: Run, t: Turn, at: string):
     Promise<Go | "review"> {
     // what the client's message said counts before anything is claimed
-    await marketingDeclaredFile(d.ports, r.cur.client,
-      `intake-chat/${r.cur.service}`,
-      r.cur.turns.filter((x) => x.from === "client").at(-1)?.at ?? at,
-      t.consent);
+    // every picture of theirs must be spoken for: asked once more
+    const missed = r.consentAsked ? [] : await marketingPicturesMissed(
+      d.ports, r.cur.client, t.consent);
+    const said = r.cur.turns.filter((x) => x.from === "client").at(-1);
+    if (said && missed.length) {
+      r.consentAsked = true;
+      r.notice = `give \`consent\` for every picture of theirs, each `
+        + `yes, no, unclear or not_mentioned. Left out: ${
+          missed.join(", ")}`;
+      return "again";
+    }
+    if (said) {
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: r.cur.client, chat: `intake-chat/${r.cur.service}`,
+          at: said.at, words: said.text, first: t.consent,
+          question: r.cur.turns.filter((x) => x.from === "agent").at(-1)
+            ?.text });
+    }
     const spent = await marketingAskRefusal(d, r.cur, t.asks, at);
     if (spent) { r.notice = spent; return "again"; }
     const a = marketingChatApply(r.cur, t, at,
@@ -355,6 +373,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
         known), browse: marketingChatBrowser(d, r.cur) };
       d.step?.("studying");
+      input.pictures = await marketingPictureNames(d.ports, r.cur.client);
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
         r.notice = `the agent failed: ${t.message}`;

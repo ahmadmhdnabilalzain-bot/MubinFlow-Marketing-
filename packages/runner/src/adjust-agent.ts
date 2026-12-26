@@ -73,7 +73,8 @@ export function runnerAdjustAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingAdjustAgentInput) => {
     const first = ["The chat so far:", asData("chat", JSON.stringify({
       ...(i.earlier ? { earlierTalks: i.earlier } : {}),
-      transcript: i.turns, pendingRequest: i.pending ?? null,
+      transcript: i.turns,
+      picturesOfTheirs: i.pictures ?? [], pendingRequest: i.pending ?? null,
       roundsOfChangeLeft: i.roundsLeft, deliveredItems: i.delivered,
       ...(i.notice ? { refusedBecause: i.notice } : {}) }, null, 1)),
     "Take your next turn."].join("\n\n");

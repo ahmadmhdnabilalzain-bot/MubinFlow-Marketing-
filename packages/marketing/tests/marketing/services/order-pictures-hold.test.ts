@@ -95,6 +95,26 @@ describe("the row", () => {
   });
 });
 
+describe("a door that refuses inside a transaction", () => {
+  it("rolls its own row back; the one filed when they said no stays",
+    async () => {
+      const x = await filed();
+      await x.mark();
+      await x.sign();
+      await x.t.said("please remove it", "no");
+      const before = (await x.rows()).length;
+      expect(before).toBe(1);
+      const refused = await x.ports.store.transaction(CLIENT, async (tx) => {
+        const why = await marketingOrderPicturesShut(tx, CLIENT,
+          "order-unknown");
+        return { ok: false as const, code: "port-failed" as const,
+          message: why ?? "" };
+      });
+      expect(refused.ok).toBe(false);
+      expect((await x.rows()).length).toBe(before);
+    });
+});
+
 describe("the reader's order cases", () => {
   const declare = async (x: Awaited<ReturnType<typeof filed>>) => {
     for (const row of await x.rows()) {

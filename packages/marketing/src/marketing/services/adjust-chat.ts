@@ -5,7 +5,9 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
-import { marketingDeclaredFile } from "./consent-said";
+import { marketingPictureNames } from "./consent-pictures";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
 import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
@@ -31,6 +33,8 @@ import { marketingChatClean } from "./intake-chat-fields";
 
 /** What the agent is given at each turn. */
 export type MarketingAdjustAgentInput = {
+  /** Pictures of theirs: `consent` speaks of every one. */
+  pictures?: string[] | undefined;
   /** The client's other talks, their own words (5bz). */
   earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
@@ -59,6 +63,8 @@ export type MarketingAdjustAgent =
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingAdjustChatDeps = { ports: Ports;
   agent: MarketingAdjustAgent; tries?: number;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingSecondSeat | undefined;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
   heard?: boolean;
@@ -180,6 +186,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
         .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
+        pictures: await marketingPictureNames(d.ports, st.client),
         turns: st.turns.map((x) => ({ from: x.from,
         text: x.text })), pending: st.pending?.request,
       roundsLeft: left,
@@ -193,8 +200,10 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
       const j = judge(t, st.pending?.request,
         d.delivered ?? MARKETING_WEBSITE_PARTS, left);
       if (typeof j === "string") { notice = j; continue; }
-      await marketingDeclaredFile({ store }, st.client,
-        `adjust-chat/${st.jobNumber}`, at, t.consent);
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: st.client, chat: `adjust-chat/${st.jobNumber}`, at: at,
+          words: st.turns.filter((x) => x.from === "client").at(-1)?.text
+            ?? "", first: t.consent });
       return conclude(st, version, t, j, by, at);
     }
     const held: MarketingAdjustChat = { ...st,

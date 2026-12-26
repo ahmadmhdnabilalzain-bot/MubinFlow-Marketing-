@@ -25,11 +25,14 @@ const look = { shows: "The booking screen", own: true, sharp: true,
   privateData: false, face: false, child: false };
 
 /** A chat with a looker and one upload already in the record. */
-async function withLook(steps: Script[], seen = look) {
+async function withLook(steps: Script[], seen = look,
+  second?: "yes" | "no" | "unclear") {
   const r = await t9Rig({});
   const chat = marketingIntakeChat({ ports: r.ports,
     agent: scripted(...steps).agent, reviewer: verdicts(YES).reviewer,
-    looker: async () => seen });
+    looker: async () => seen,
+    ...(second ? { second: async () => [{ picture: "*", says: second,
+      condition: false }] } : {}) });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
   return { chat };
 }
@@ -108,7 +111,8 @@ describe("real material", () => {
       () => ({ say: "May we take screens from that page?",
         ...(page ? { asks: { kind: "page" as const, of: page } } : {}) }),
       ready({ needs: [met], materials: [address],
-        consent: [{ picture: PAGE, says }] })]);
+        consent: [{ picture: PAGE, says },
+          { picture: "*", says: "not_mentioned" }] })], look, says);
     await chat.upload(CLIENT, file, `here they are ${LIKES}`);
     const r = await chat.reply(CLIENT, answer);
     const held = await chat.state(CLIENT);

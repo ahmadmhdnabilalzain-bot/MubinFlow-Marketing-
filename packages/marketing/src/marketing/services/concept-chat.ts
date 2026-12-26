@@ -9,7 +9,9 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
-import { marketingDeclaredFile } from "./consent-said";
+import { marketingPictureNames } from "./consent-pictures";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
 import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
@@ -33,6 +35,8 @@ export type MarketingConceptShown = { id: string; headline: string;
 
 /** What the agent is given at each turn. */
 export type MarketingConceptAgentInput = {
+  /** Pictures of theirs: `consent` speaks of every one. */
+  pictures?: string[] | undefined;
   /** The client's other talks, their own words (5bz). */
   earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
@@ -56,6 +60,8 @@ export type MarketingConceptAgent =
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingConceptChatDeps = { ports: Ports;
   agent: MarketingConceptAgent; tries?: number;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingSecondSeat | undefined;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
   heard?: boolean; };
@@ -168,6 +174,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
         .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
+        pictures: await marketingPictureNames(d.ports, st.client),
         turns: st.turns.map((x) => ({ from: x.from,
         text: x.text })), pending: st.pending
         ? { concept: st.pending.concept, change: st.pending.change }
@@ -181,8 +188,9 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       }
       const j = judge(t, st.pending, ctx.concepts, ctx.lockedTo);
       if (j !== null) { notice = j; continue; }
-      await marketingDeclaredFile({ store }, st.client,
-        `concept-chat/${st.jobNumber}`, at, t.consent);
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: st.client, chat: `concept-chat/${st.jobNumber}`, at: at,
+          words: words, first: t.consent });
       return conclude(st, version, t, by, at, marketingSaidFor(words));
     }
     const held: MarketingConceptChat = { ...st,

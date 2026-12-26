@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  marketingConsentAsk, marketingDeclaredFile, marketingFlagger,
+  marketingConsentAsk, marketingReadSaid, marketingFlagger,
   marketingScriptedClassifier,
   marketingTaskId,
   marketingTodoOf, marketingToolHost,
@@ -17,6 +17,7 @@ const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
 
 export const YES = "yes please";
+type Says = "yes" | "no" | "unclear" | "not_mentioned";
 export const ASK = "May we use it on your website?";
 /** Our look at a picture that may be used. */
 export const CLEAN = { shows: "a screen", own: true, sharp: true,
@@ -71,14 +72,21 @@ export async function rig(agent = "client-onboarding", more: object = {}) {
     if (!c.ok) throw new Error(c.message);
   };
   /** The client writes; `says` is what the answering agent declares of
-   * it, nothing when left out. */
-  const said = async (text: string, says?: "yes" | "no" | "unclear",
-    picture = "*", chat = "intake-chat/website") => {
+   * it (null: no field at all); `second` what the second seat answers,
+   * the same when left out, null when it gives none. */
+  const said = async (text: string, says: Says | null = "not_mentioned",
+    picture = "*", chat = "intake-chat/website",
+    second?: Says | "condition" | null) => {
     await lines({ from: "client", text });
-    if (says) {
-      await marketingDeclaredFile(r.ports, CLIENT, chat,
-        new Date(clock).toISOString(), [{ picture, says }]);
-    }
+    const one = (x: Says) => [{ picture, says: x }, ...picture === "*" ? []
+      : [{ picture: "*", says: "not_mentioned" as const }]];
+    const other = second === undefined ? says ?? "not_mentioned" : second;
+    await marketingReadSaid({ ...r.ports,
+      second: other === null ? undefined : async () => one(other
+        === "condition" ? "yes" : other).map((e) => ({ ...e,
+        condition: other === "condition" })) },
+    { client: CLIENT, chat, at: new Date(clock).toISOString(), words: text,
+      first: says === null ? undefined : one(says) });
   };
   /** We write; nothing is asked. */
   const wrote = (text: string) => lines({ from: "agent", text });

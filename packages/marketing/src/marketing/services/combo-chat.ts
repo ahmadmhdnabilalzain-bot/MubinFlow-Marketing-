@@ -11,7 +11,8 @@
 // not hold is refused in plain words. The order's records are a plain
 // door (a record under a collection and a key), as the service keeps.
 import type { MarketingDeclared } from "@payroll/contract";
-import { marketingHeardWords } from "./consent-said";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
 import { marketingCardRefusal } from "./card-words";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -71,7 +72,7 @@ export type ComboAgent = (i: ComboAgentInput) => Promise<ComboAgentTurn>;
 
 export type ComboChatDeps = { records: ComboRecords;
   ports: Pick<MarketingPorts, "clock" | "store">; agent: ComboAgent;
-  tries?: number };
+  tries?: number; second?: MarketingSecondSeat | undefined };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
 const MAX_CHANGE = 600;
@@ -227,10 +228,10 @@ export function marketingComboChat(d: ComboChatDeps) {
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) { notice = t.message; break; }
       // a no said here counts like one said anywhere
-      await marketingHeardWords(d.ports, combo.client,
-        `combo-chat/${combo.id}`, x.at,
-        st.turns.filter((l) => l.from === "client").at(-1)?.text ?? "",
-        t.consent);
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: combo.client, chat: `combo-chat/${combo.id}`, at: x.at,
+          words: st.turns.filter((l) => l.from === "client").at(-1)?.text
+            ?? "", first: t.consent });
       const j = judge(t, input);
       if (j !== null) { notice = j; continue; }
       return conclude({ ...x, t });

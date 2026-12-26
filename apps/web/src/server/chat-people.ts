@@ -7,6 +7,7 @@ import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   runnerAdjustAgent, runnerConceptAgent, runnerIntakeSeats,
   runnerSceneAgent, runnerScopeAgent, runnerIntakeLooker,
+  runnerConsentReader,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
@@ -39,6 +40,7 @@ export function runnerChatPeople(
     console.error(JSON.stringify({ event: "intake-safe-road", ...n }));
   } };
   return { ...seats, watch, looker: runnerIntakeLooker(cfg, seats.stats),
+    second: runnerConsentReader(cfg, seats.stats),
     reader: createIntakeReader({ see: sdkSee() }).reader };
 }
 
@@ -91,5 +93,13 @@ export function runnerConceptAgentOf(
   return runnerConceptAgent({ root, session: chatSession(
     doorSession(sdkSession(), { estimateUsd: 0.12,
       actions: CONCEPT })),
+    limits: CHAT_LIMITS });
+}
+
+/** The second seat of a client's consent: the words alone, read cold. */
+export function runnerSecondSeatOf(
+  root = path.resolve(process.cwd(), "..", "..")) {
+  return runnerConsentReader({ root, session: chatSession(
+    doorSession(sdkSession(), { estimateUsd: 0.12, actions: ACTIONS })),
     limits: CHAT_LIMITS });
 }

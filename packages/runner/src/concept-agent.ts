@@ -84,7 +84,8 @@ export function runnerConceptAgent(cfg: IntakeAgentsConfig,
   return async (i: MarketingConceptAgentInput) => {
     const first = ["The chat so far:", asData("chat", JSON.stringify({
       ...(i.earlier ? { earlierTalks: i.earlier } : {}),
-      transcript: i.turns, pendingAdjustment: i.pending ?? null,
+      transcript: i.turns,
+      picturesOfTheirs: i.pictures ?? [], pendingAdjustment: i.pending ?? null,
       concepts: i.concepts, setsMade: i.setsMade,
       ...(i.lockedTo ? { lockedTo: i.lockedTo } : {}),
       ...(i.notice ? { refusedBecause: i.notice } : {}) }, null, 1)),

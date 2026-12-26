@@ -256,7 +256,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
       scenario: s.scenario, questionSet: stagedSetData(s),
-      sectorsWeHold: i.sectors,
+      sectorsWeHold: i.sectors, picturesOfTheirs: i.pictures ?? [],
       sectorRecorded: s.sector === undefined ? null : { words:
         s.sectorWords, id: s.sector, isNew: s.sectorNew === true },
       answersGiven: Object.fromEntries(Object.entries(

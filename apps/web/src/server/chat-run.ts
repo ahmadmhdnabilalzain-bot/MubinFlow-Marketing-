@@ -54,6 +54,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   ruler?: NonNullable<MarketingIntakeChatDeps["ruler"]>;
   /** Looks at the pictures a client hands over. */
   looker?: NonNullable<MarketingIntakeChatDeps["looker"]>;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingIntakeChatDeps["second"];
   /** The service's records: the search order is filed here. */
   records?: ServiceRecords;
   /** The social form record's answers (the content order's chat is

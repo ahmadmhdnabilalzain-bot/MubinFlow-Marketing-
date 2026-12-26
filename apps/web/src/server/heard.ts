@@ -2,10 +2,12 @@
 // a picture still count: a refusal of theirs holds it.
 import { marketingHeardWords } from "@payroll/marketing/marketing";
 import { kit } from "./host";
+import { secondSeat } from "./second-seat";
 
 export async function heard(client: string | null | undefined,
   page: string, words: string): Promise<void> {
   if (!client || !words.trim()) return;
-  await marketingHeardWords((await kit()).ports, client, `page/${page}`,
-    new Date().toISOString(), words);
+  const { ports } = await kit();
+  await marketingHeardWords({ ...ports, second: await secondSeat() },
+    client, `page/${page}`, new Date().toISOString(), words);
 }

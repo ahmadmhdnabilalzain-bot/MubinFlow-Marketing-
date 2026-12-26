@@ -1,74 +1,134 @@
-// What an answering agent declared beside its reply is filed against the
-// picture's own print or the page's address, never a name it gives. A
-// name that fits nothing on file stands for any of them.
+// A client's message is read by two seats. The first is the agent that
+// answers it, which must say of every picture of theirs what the message
+// says; the second reads the client's words alone. A picture is allowed
+// only where both say yes with no condition; kept no only where both say
+// no; anything else holds. The word net only decides when the second
+// seat is asked. What a message said is kept by its chat and time.
 import { createHash } from "node:crypto";
 import type { MarketingDeclared } from "@payroll/contract";
 import { marketingOrderPicturesRows } from "./consent-order";
-import { marketingNet } from "./consent-words";
-import { marketingChatAddress } from "./intake-chat-fields";
+import { marketingPicturesOf, type MarketingPictureRef }
+  from "./consent-pictures";
+import { marketingRefusalWord } from "./consent-words";
+import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingPorts, MarketingStore } from "../ports";
 
+type Says = MarketingDeclared[number]["says"];
+/** The second seat: it is given our question, the message and the
+ * pictures' names, and never what the first seat said. */
+export type MarketingSecondSeat = (i: { question?: string | undefined;
+  words: string; pictures: string[] }) => Promise<{ picture: string;
+    says: Says; condition: boolean }[]>;
+
 export type MarketingSaidPorts = { store: MarketingStore;
-  files?: MarketingPorts["files"] | undefined };
+  files?: MarketingPorts["files"] | undefined;
+  second?: MarketingSecondSeat | undefined };
+export type MarketingMessage = { client: string; chat: string; at: string;
+  words: string; question?: string | undefined;
+  first?: MarketingDeclared | undefined };
 
-const hex = (b: Uint8Array | string) =>
-  createHash("sha256").update(b).digest("hex");
+const id = (...of: string[]) => createHash("sha256")
+  .update(of.join("\n")).digest("base64url");
 
-/** Every print on file under a picture's name. */
-async function printsOf(p: MarketingSaidPorts, client: string,
-  name: string): Promise<string[]> {
-  const marks = await p.store.list(client, "picture-marks");
-  const filed = await p.store.list(client, "web-material");
-  const chats = await p.store.list(client, "intake-chat");
-  const out = [
-    ...(marks.ok ? marks.records.flatMap((r) => r.record.uploads) : [])
-      .filter((u) => u.name === name).map((u) => u.print),
-    ...(filed.ok ? filed.records.map((r) => r.record) : [])
-      .filter((m) => m.name === name).flatMap((m) => m.print ?? [])];
-  for (const u of chats.ok && p.files
-    ? chats.records.flatMap((r) => r.record.uploads) : []) {
-    if (u.name !== name) continue;
-    const file = await p.files!.read(client, u.ref);
-    if (file.ok) out.push(hex(file.bytes));
+const entryOf = <E extends { picture: string }>(list: readonly E[]
+  | undefined, p: MarketingPictureRef) => list?.find((e) =>
+  e.picture === p.name || p.also.includes(e.picture))
+  ?? list?.find((e) => e.picture === "*");
+
+/** The two seats' word on one picture; null: neither spoke of it. */
+function joined(first: Says | undefined,
+  second: { says: Says; condition: boolean } | undefined,
+  refusal: boolean): "yes" | "no" | "unclear" | null {
+  if (!second) {
+    return first === "not_mentioned" && !refusal ? null : "unclear";
   }
-  return [...new Set(out.filter(Boolean))];
+  if (first === "not_mentioned" && second.says === "not_mentioned") {
+    return null;
+  }
+  return first === second.says && !second.condition
+    && (first === "yes" || first === "no") ? first : "unclear";
 }
 
-async function subjectsOf(p: MarketingSaidPorts, client: string,
-  picture: string): Promise<string[]> {
-  const page = marketingChatAddress(picture);
-  const prints = await printsOf(p, client, picture);
-  if (prints.length) return prints;
-  return page && /[./]/.test(picture)
-    && !/\.(png|jpe?g|webp)$/i.test(picture) ? [page] : ["*"];
+async function file(p: MarketingSaidPorts, m: MarketingMessage,
+  subject: string, says: "yes" | "no" | "unclear") {
+  const key = id(m.chat, m.at, subject);
+  const record = { client: m.client, id: key, chat: m.chat, at: m.at,
+    subject, says };
+  const had = await p.store.get(m.client, "consent-said", key);
+  const w = had.ok
+    ? await p.store.replace(m.client, "consent-said", record, had.version)
+    : await p.store.create(m.client, "consent-said", record);
+  if (!w.ok) {
+    throw new Error(`what was said could not be filed: ${w.message}`);
+  }
 }
 
-/** Files what was declared of the client's message of `at`, and at once
- * the row of anything it holds. */
-export async function marketingDeclaredFile(p: MarketingSaidPorts,
-  client: string, chat: string, at: string,
-  declared: MarketingDeclared | undefined): Promise<void> {
-  for (const d of declared ?? []) {
-    for (const subject of await subjectsOf(p, client, d.picture)) {
-      const id = createHash("sha256").update([chat, at, subject, d.says]
-        .join("\n")).digest("base64url");
-      const w = await p.store.create(client, "consent-said",
-        { client, id, chat, at, subject, says: d.says });
-      if (!w.ok && w.code !== "exists") {
-        throw new Error(`what was said could not be filed: ${w.message}`);
-      }
+/** One row with the client's words, where a person must look. */
+async function row(p: MarketingSaidPorts, m: MarketingMessage,
+  why: string) {
+  const subject = `consent words ${id(m.chat, m.at)}`;
+  const whole = `${why} They wrote: ${m.words}`;
+  await marketingHeldAlarm(p.store, m.client, subject, subject,
+    whole.length <= 400 ? whole
+      : `${why} Their words are in the chat at ${m.at}.`, m.at);
+}
+
+const needed = (m: MarketingMessage, pictures: MarketingPictureRef[]) =>
+  marketingRefusalWord(m.words) || pictures.some((x) =>
+    entryOf(m.first, x)?.says !== "not_mentioned");
+
+/** Reads one message into what it says of each picture. */
+async function read(p: MarketingSaidPorts, m: MarketingMessage,
+  pictures: MarketingPictureRef[]): Promise<boolean> {
+  if (!needed(m, pictures)) return true;
+  const second = await p.second?.({ question: m.question, words: m.words,
+    pictures: pictures.map((x) => x.name) }).catch(() => undefined);
+  const refusal = marketingRefusalWord(m.words);
+  for (const x of pictures) {
+    const says = joined(entryOf(m.first, x)?.says,
+      second && entryOf(second, x), refusal);
+    if (says) await file(p, m, x.subject, says);
+  }
+  if (second?.some((s) => s.condition)) {
+    await row(p, m, "They set a condition: held.");
+  }
+  if (m.first && pictures.some((x) => !entryOf(m.first, x))) {
+    await row(p, m, "The reading left a picture out: held.");
+  }
+  return second !== undefined;
+}
+
+/** The pictures the first seat's answer leaves out. */
+export async function marketingPicturesMissed(p: MarketingSaidPorts,
+  client: string, first: MarketingDeclared | undefined):
+  Promise<string[]> {
+  return (await marketingPicturesOf(p, client))
+    .filter((x) => !entryOf(first, x)).map((x) => x.name);
+}
+
+/** Reads a message once and files at once the row of what it holds.
+ * With no second seat it is held and read again the next time. */
+export async function marketingReadSaid(p: MarketingSaidPorts,
+  m: MarketingMessage): Promise<void> {
+  const key = id(m.chat, m.at);
+  const done = await p.store.get(m.client, "consent-read", key);
+  const pictures = await marketingPicturesOf(p, m.client);
+  if (!done.ok && pictures.length && await read(p, m, pictures)) {
+    const w = await p.store.create(m.client, "consent-read",
+      { client: m.client, id: key, chat: m.chat, at: m.at });
+    if (!w.ok && w.code !== "exists") {
+      throw new Error(`the reading could not be filed: ${w.message}`);
     }
   }
-  await marketingOrderPicturesRows(p.store, client);
+  await marketingOrderPicturesRows(p.store, m.client);
 }
 
-/** Words the client typed where no agent declares what they say of a
- * picture: the net alone reads them, and can only hold. */
+/** Words typed where no agent answers: the second seat reads them when
+ * the net says so, and without it they can only hold. */
 export async function marketingHeardWords(p: MarketingSaidPorts,
   client: string, chat: string, at: string, words: string,
   declared?: MarketingDeclared): Promise<void> {
-  const net: MarketingDeclared = marketingNet(words)
-    ? [{ picture: "*", says: "unclear" }] : [];
-  await marketingDeclaredFile(p, client, chat, at,
-    declared?.length ? declared : net);
+  if (!declared && !marketingRefusalWord(words)) return;
+  await marketingReadSaid(p, { client, chat, at, words,
+    first: declared });
 }

@@ -59,8 +59,17 @@ export type MarketingConsentSaid = z.infer<typeof MarketingConsentSaid>;
 /** The field an answering agent adds beside its reply. */
 export const MarketingDeclared = z.array(z.strictObject({
   picture: z.string().min(1).max(MARKETING_URL_CHARS),
-  says: z.enum(["yes", "no", "unclear"]) })).max(40);
+  says: z.enum(["yes", "no", "unclear", "not_mentioned"]) })).max(400);
 export type MarketingDeclared = z.infer<typeof MarketingDeclared>;
+
+/** A client message both seats have read: never read, or paid, twice. */
+export const MarketingConsentRead = z.strictObject({
+  client: MarketingClientId,
+  id: boundedData(120, "id"),
+  chat: boundedData(120, "id"),
+  at: Timestamp,
+});
+export type MarketingConsentRead = z.infer<typeof MarketingConsentRead>;
 
 /** The door's marks of an intake as it was last filed: what every way
  * out reads, without opening a file. Key: the order and service. */

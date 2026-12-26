@@ -71,8 +71,10 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const spoke = i.state.turns.some((x) => x.from === "client");
     const n2 = t.ready && !i.state.needs && t.needs === undefined
       ? { ...t, needs: NEEDS } : t;
-    const out = n2.floor
-      ? { ...n2, floor: heldAlready(i, n2.floor) } : n2;
+    const said = { consent: [{ picture: "*",
+      says: "not_mentioned" as const }], ...n2 };
+    const out = said.floor
+      ? { ...said, floor: heldAlready(i, said.floor) } : said;
     return first && spoke && i.state.sector === undefined
       && out.sector === undefined ? { ...out, sector: SECTOR } : out;
   };
