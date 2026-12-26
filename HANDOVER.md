@@ -18,7 +18,8 @@ MERGE 2 IN TWO STEPS (5ea, "Merge in two steps", 00:36Z).
    my head, PR 70, main, proof on main. Known talk faults go to step 2, named
    in the proof. Reds: M; payment K 2e6PQSRBPrWR6T2pZc; browser and package
    jobs 2fJsWnxv1b2qqWE2mW. P 2gFGW8LK3XUjhKjAKr checks the payment files.
-   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 43b41b94. A reader's table of 57 kinds (never
+   STEP 2 = core 2eP3Geud4dx9TuyazX `w-closed-loop` 43b41b94. A reader's table
+   of 57 kinds (never
    pushed): 7 whole. ONE door files every held row: 2ghZ3bdpHXz6ykAPau
    `w-talks-one-row` c956bb74 (red, last to join), also website-design round
    2. Paid repeats: 2gWqNddtE8CPqP3A4U `w-no-paid-repeat`, owns
@@ -36,7 +37,8 @@ ONLY STEPS 1 AND 2 HAVE WORKERS (5ed, 04:51Z): "Start wrapping up the sub
 sessions that are not related to step 1 and 2." Those of merge 3 and of the
 clean-up save, hand over and stay idle; their branches are kept; nobody
 goes on with them before the owner's word.
-MERGE 3 (STOPPED). Joined version: `w-old-pool-join` d34bbfdd (2hLXYKhrvyYV7NYHEW;
+MERGE 3 (STOPPED). Joined version: `w-old-pool-join` d34bbfdd
+(2hLXYKhrvyYV7NYHEW;
    signing, connect gates, tiers in). Next browser 97baded8, examples 976014d4
    (2gAiQEg8oUhH1EZipz), agent lines d1a40941 (2g3XogYceJ7Gevey7p; I read
    37baf3c9 before merge 3), ads budget cfbb56d6. List 2ezDMnL8xJ6wTHvFRw
