@@ -5,8 +5,12 @@
   "service holds that service's row and its own. An id leaves only with",
   "the ledger entry that replaced it, named under `left`."
  ],
+ "ours": [
+  "The lines of tools/lib/seat-lines.mjs that cite no id are ours, not the",
+  "owner's: never quote them as the owner's words."
+ ],
  "left": {
-  "4sw": "lead 2026-12-26: our own site; it enters by the own order's brief"
+  "4sw": "about our own site only"
  },
  "common": [
   "4mn", "4ne", "4no", "4nr", "4nt", "4nu", "4og", "4oh", "4oi", "4ox",

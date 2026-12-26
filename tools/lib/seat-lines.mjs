@@ -1,5 +1,6 @@
 // The lines that bind every seat (the lead's ruling, 2026-12-26): one
 // list, written into every agent file and carried by every door call.
+// A line that cites no id is ours, not the owner's.
 export const SEAT_LINES = [
   'A client\'s complaint about our service goes to the support form, whose'
     + ' entries are emailed to the owner\'s management address (4rt).',

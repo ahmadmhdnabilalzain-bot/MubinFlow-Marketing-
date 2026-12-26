@@ -62,3 +62,10 @@ test('every website door call is told every page gate', () => {
     }
   }
 });
+
+test('the seat record says the plain lines are ours, not the owner\'s', () => {
+  const d = JSON.parse(fs.readFileSync('org/seat-rule-ids.json', 'utf8'));
+  assert.match([].concat(d.ours).join(' '),
+    /seat-lines\.mjs.*ours, not the owner's/);
+  assert.equal(d.left['4sw'], 'about our own site only');
+});
