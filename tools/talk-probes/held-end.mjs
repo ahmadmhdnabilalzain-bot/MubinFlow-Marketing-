@@ -4,10 +4,11 @@
 // on, asks, buys or files anything else than it says here is red.
 export const end = {};
 
-/** `truth`, by kind of walk (stop, late, quiet): { words, asks, open,
- * rows: [{ matter, talk, says }] }; `asks` for side 1 and 2; `talk` true where the row is the talk's own,
- * `words` and `says` regex sources. `close()`: the act that ends the hold,
- * after which the same command goes on and leaves no row. */
+/** `truth`, by kind of walk (stop, late, quiet):
+ *   { words, asks, open, rows: [{ matter, talk, says }] }
+ * `asks` is for side 1 and side 2; `talk` true where the row is the talk's
+ * own; `words` and `says` are regex sources. `close()`: the act that ends
+ * the hold, after which the same command goes on and leaves no row. */
 export function endsHeld(truth, close) {
   Object.assign(end, { truth, close });
 }
