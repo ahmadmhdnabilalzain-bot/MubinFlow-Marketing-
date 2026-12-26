@@ -5,6 +5,7 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { closeOpenPage } from "./pay-page";
 import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import { chatStandIn } from "./chat-standin";
@@ -141,7 +142,9 @@ export async function runChat(a: ChatAct,
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
-      records: await records(), ...(step ? { step } : {}) }, a);
+      records: await records(), ...(step ? { step } : {}),
+      beforeChange: async () => (await closeOpenPage(a.client,
+        a.service ?? "website"))?.message }, a);
     });
 }
 

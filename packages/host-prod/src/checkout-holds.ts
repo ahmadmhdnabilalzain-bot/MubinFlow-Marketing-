@@ -70,6 +70,24 @@ const unpricedOf = (prod: ProdHost | undefined) =>
         kind: "price-not-set", at: prod.time.iso(), reasons: [why] });
   };
 
+/** Money taken and held: the account manager's matter, filed once. */
+const heldOf = (prod: ProdHost | undefined) =>
+  async (o: { client: string; id: string; held?: { why: string } |
+    undefined }) => {
+    if (!prod) {
+      console.error("payment held, no host to tell", o.client, o.id);
+      return;
+    }
+    const records = pgRecords(prod.db, prod.time.iso);
+    const key = `${o.client}/${o.id}/payment-held`;
+    if (await records.get("senior-queue", key)) return;
+    await records.put("senior-queue", key, { client: o.client,
+      order: o.id, seat: "account-manager", kind: "payment-held",
+      status: "open", at: prod.time.iso(),
+      reasons: [o.held?.why ?? "a payment is held"],
+      by: { kind: "system", id: "payments" } });
+  };
+
 /** The hooks. The ads form lives in the production host's database, so
  * without a host there is no ads form to ask for. */
 export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
@@ -78,6 +96,7 @@ export function checkoutHolds(store: Store, prod: ProdHost | undefined) {
   return {
     practice: practiceOf(store),
     unpriced: unpricedOf(prod),
+    onHeld: heldOf(prod),
     readyToPay: async (client: string, o: Order) =>
       await ads?.readyToPay(client, o)
       ?? await socialDialectWait(store, forms, client, o)

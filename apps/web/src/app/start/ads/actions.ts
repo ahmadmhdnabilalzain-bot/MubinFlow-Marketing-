@@ -1,4 +1,5 @@
 "use server";
+import { closeOpenPage } from "../../../server/pay-page";
 import { redirect } from "next/navigation";
 import { marketingAdsFormFields } from "@payroll/contract";
 import { kit } from "../../../server/host";
@@ -58,6 +59,9 @@ export async function saveAdsForm(form: FormData) {
   const own = await prod.ports.store.get(seat.client, "signup-order", order);
   if (!own.ok) return back({ error: "not-yours",
     why: "this order is not one of yours" });
+  const open = (own.record as { session?: string } | undefined)?.session
+    ? await closeOpenPage(seat.client, "paid-social") : undefined;
+  if (open) return back({ error: open.code, why: open.message }, true);
   // loaded by file address, as the host is: never bundled
   const m = await loadServer<{ adsFormStore(db: unknown,
     now: () => string): Store }>(ADS_FORM);
