@@ -10,32 +10,40 @@ import { insideFaults } from "../src/walk-in/checks";
 import { launch } from "./serve";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const screens = path.join(root, "docs/briefs/site-v3-client/screens");
-const shot = (f: string) => path.join(screens, f);
-const leaf = (id: string, wide: string, narrow: string) => ({ id,
-  name: `Product ${id}`, summary: "One line.", points: ["A point."],
-  screen: { wide: shot(wide), narrow: shot(narrow) } });
+const leaf = (id: string) => ({ id, name: `Product ${id}`,
+  summary: "One line.", points: ["A point."],
+  screen: { wide: `${id}.png`, narrow: `${id}-phone.png` } });
+
+/** The leaves' own screens, a wide one and a phone one each, drawn here. */
+async function screens(at: string, ids: string[]) {
+  const page = await browser.newPage();
+  for (const id of ids) {
+    for (const [name, width, height] of [[`${id}.png`, 1440, 900],
+      [`${id}-phone.png`, 390, 844]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.setContent(`<body style="background:#f4f6f8;color:#10151c">
+        <h1 style="font:64px sans-serif">Product ${id}</h1>`);
+      await page.screenshot({ path: path.join(at, name) });
+    }
+  }
+  await page.close();
+}
 
 let dir = "", url = "", browser: Browser;
 beforeAll(async () => {
   dir = await mkdtemp(path.join(tmpdir(), "walk-in-"));
+  browser = await launch();
+  await screens(dir, ["a", "b", "c"]);
   const data = { brand: "Brand", headline: "A headline", lead: "A lead.",
     colours: { ink: "#10151C", paper: "#F4F6F8", accent: "#F7C948",
       slate: "#AEB7C4" }, links: [{ label: "Demo", href: "#contact" }],
     contact: "Write to us.",
     model: path.join(root,
       "packages/site-runtime/src/walk-in/assets/folio.glb"),
-    leaves: [
-      leaf("a", "insurance-brokers/broker-home.webp",
-        "insurance-brokers/broker-home-phone.webp"),
-      leaf("b", "marketing/marketing-concepts.png",
-        "marketing/marketing-concepts-phone.png"),
-      leaf("c", "projects/projects-project-home.png",
-        "projects/projects-project-home-phone.png")] };
+    leaves: [leaf("a"), leaf("b"), leaf("c")] };
   await writeFile(path.join(dir, "data.json"), JSON.stringify(data));
   await buildWalkIn(path.join(dir, "data.json"), path.join(dir, "out"));
   url = pathToFileURL(path.join(dir, "out/index.html")).href;
-  browser = await launch();
 });
 afterAll(async () => {
   await browser.close();
