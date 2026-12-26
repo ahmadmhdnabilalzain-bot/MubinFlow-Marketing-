@@ -63,3 +63,16 @@ for (const [name, both] of [
     assert.deepEqual(handOverProblems(read(file)), []);
   });
 }
+
+test('one taste and one hard fault: both stay, and the row says so',
+  async () => {
+    const file = order();
+    const both = (t) => {
+      const got = JSON.parse(lifting(t));
+      const rows = got.findings ?? got.faults;
+      rows[0].kind = 'claim';
+      return JSON.stringify(got);
+    };
+    assert.equal((await run(file, both)).length, 1);
+    assert.match(rows(file)[0].why, /Every fault stays, any of taste too/);
+  });

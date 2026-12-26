@@ -22,8 +22,11 @@ export function keptRefused(talk, { file, dir, job } = {},
   if (!said || talk.state !== 'confirmed' || talk.lifted === true) {
     return false;
   }
+  // one hard fault holds them all: the manager is told so
+  const kept = talk.notLifted
+    ? `. Every fault stays, any of taste too: ${talk.notLifted}` : '';
   const row = { order: job, matter: talk.id, seat: talk.to,
-    why: whyRefused(talk.id) };
+    why: `${whyRefused(talk.id)}${kept}` };
   if (file) fileHeld(file, row);
   else if (dir && job) fileHeldIn(dir, row);
   return true;

@@ -9,7 +9,7 @@ const ROOT = new URL('../', import.meta.url);
 const list = JSON.parse(fs.readFileSync(new URL('org/talk-lifts.json',
   ROOT), 'utf8'));
 const MARK = new RegExp('\\.stands\\b(?!\\()|\\bruledStop\\(|\\bruledMet\\('
-  + '|\\bgoesOn\\(|\\.released\\b|\\.takeBack\\b');
+  + '|\\bgoesOn\\(|\\.released\\b|\\.takeBack\\b|\\bkeptRefused\\(');
 const COMMENT = /^\s*(\/\/|\*|\/\*)/;
 const SKIP = ['node_modules', 'talk-probes', 'fixtures'];
 
