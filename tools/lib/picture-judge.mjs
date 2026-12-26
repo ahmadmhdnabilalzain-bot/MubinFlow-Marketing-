@@ -33,8 +33,8 @@ import { fileGone, makeLeft, remake, roundOf }
 import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
 import { TASTE_IS, tasteOf } from './taste-class.mjs';
-import { byRuling, freeByPhoto, holdPicture, notMet, reviewTalk, talksOf }
-  from './picture-talk.mjs';
+import { byRuling, freeByPhoto, holdPicture, notMet, reviewTalk, talkId,
+  talksOf } from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { goesOn } from './talk-state.mjs';
 import { uae } from './make-util.mjs';
@@ -76,7 +76,10 @@ export async function signStep({ file, step, flow }, made,
     uae(Date.now())), null, 2)}\n`);
   const why = await refusedBy(flow, ['step', file, recFile]);
   if (!signedNow(readOrder(file), step)) return unsignedResult(step, why);
-  rowGone(file, refusedMatter(step));
+  // a passed picture holds nothing of its own step: the refusal's row, the
+  // talk's and the unnamed finding's all go, whatever road left them
+  for (const matter of [refusedMatter(step), talkId(step),
+    findingsRow(step)]) rowGone(file, matter);
   return { ok: true };
 }
 

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { rowGone } from './lib/held-file.mjs';
+import { fileHeld, rowGone } from './lib/held-file.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
 
 const STEP = 'website-visuals';
@@ -158,4 +158,18 @@ test('the new picture is judged anew and signed', async (t) => {
   await times(w, 2);
   assert.equal(w.makes, 1);
   assert.ok(w.order().signed.includes(STEP));
+});
+
+// whatever road left them: a passed picture holds nothing of its own step
+test('approved: both picture rows of the step go, no other', async (t) => {
+  const w = world(t, { taste: false, stands: false,
+    verdict: () => 'approved' });
+  const other = 'website-concept/picture';
+  for (const matter of [TALK, REFUSED, other]) {
+    fileHeld(w.file, { order: 'J-1', matter, seat: 'generation-specialist',
+      why: `${matter} is held` });
+  }
+  await w.run();
+  assert.ok(w.order().signed.includes(STEP));
+  assert.deepEqual(matters(w), [other]);
 });
