@@ -6,7 +6,7 @@ import { unfinished } from './talk-unfinished.mjs';
 import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
-import { goesOn } from './talk-state.mjs';
+import { goesOn, ruledText } from './talk-state.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
@@ -221,14 +221,19 @@ export async function stillNo(ctx, kind, note) {
   return got.kind === 'passed' ? '' : got.words;
 }
 
-/** The ruling the builder has not yet built on, or undefined. */
+/** Every ruling on this comparison that still stands, whole and oldest
+ * first, with the answers the manager ruled and what released a hold, where
+ * the builder is owed one of them; else undefined. */
 export function owedRuling(order, kind) {
-  const t = owedTalk(order, kind);
-  const at = t ? t.turns.findLastIndex((x) => x.kind === 'ruling') : -1;
-  if (at < 0) return undefined;
-  const said = t.turns.slice(at + 1).filter((x) => x.released)
-    .map((x) => ` ${x.by}, releasing the hold: ${x.text}`);
-  return t.turns[at].text + said.join('');
+  const owed = owedTalk(order, kind);
+  if (!owed?.turns.some((x) => x.kind === 'ruling')) return undefined;
+  return (order.talks ?? []).filter((t) => t.channel === CHANNEL
+    && t.to === MAKER && t.id.startsWith(`${kind}/`) && t.stands === false)
+    .map((t) => {
+      const at = t.turns.findLastIndex((x) => x.kind === 'ruling');
+      return ruledText(t) + t.turns.slice(at + 1).filter((x) => x.released)
+        .map((x) => ` ${x.by}, releasing the hold: ${x.text}`).join('');
+    }).join('\n');
 }
 
 /** What the builder is told: the fault, and the ruling where one is owed. */
