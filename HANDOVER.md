@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-26T21:29Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-26T21:57Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,32 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 21:29Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
-- core: closed-loop 294b621e YES (builds, sweep, failed-reads in). In its
-  gate: told-walk b400e5a5 + talks-d 40173dd0 (YES).
-- Reds on core: talk-released-twice, told-walk x2, talk-guard x2
-  (told-walk); talk-ruled x4 (work-returned, contact); ruling-arrives
-  (contact); picture-spend taste (may-lift); talk-late-yes, comes-back
-  (chat, contact, work-returned, talks-d); contact-ruling (failed-reads).
-- Order: told-walk, outcomes, strict, work-returned (with talks-copy,
-  step1), may-lift-b, contact, paid-collected, no-paid-repeat, previews,
-  client-yes-b, app join. Each author takes 294b into his own branch.
-- App line: app-core-join 46c17376 (app side YES; 24 tools reds of the
-  join being mended); then failed-reads-app 47ed28e7 YES, talks-k
-  5cfaca30 YES (merge f42438b0 unread), ads, names, chat, wish.
+Rows, 21:57Z, claude/w-. YES = a reader's. Rulings: 2026-12-26-rulings*.md.
+- core: closed-loop 3f23922c YES (told-walk b400e5a5, talks-d 40173dd0
+  in). In its gate: failed-reads C 42edeb81 (by hash, never the branch
+  tip) + told-walk e891d4e6, both YES; the push waits for their
+  authors' last suite lines.
+- Reds on core: talk-late-yes, comes-back (chat, contact, work-returned,
+  previews); talk-ruled (work-returned, contact); talk-guard (told-walk);
+  picture-spend taste (may-lift); ruling-arrives (contact);
+  contact-ruling (failed-reads C); talk-channels, pre-make (talks-d).
+- Order: outcomes or strict, work-returned, may-lift-b, contact,
+  paid-collected, no-paid-repeat, previews, one-lock-join, talks-d,
+  client-yes-b, app join. Each author takes 3f23922c in his own branch.
+- App line: app-core-join 46c17376 (app side YES), next 8af93718;
+  then talks-k 5cfaca30 YES (join 4996eae0 at its reader), app-clock-b
+  f199d781 YES (suite open), failed-reads-app, names, chat, wish.
 - YES, join under way: outcomes ea3d7e16; strict 6299e634; previews
-  758f0e90; no-paid-repeat 4a1a11ae; told-walk 892f639c (one head owed).
-- readers: tools: a throwing maker on every road; app: chat bfdce847;
-  app 2: names caa27267, ads da81caf7; builds and 58 kinds free.
-- mending: failed-reads (papers read before a buy, two heads), its app
-  part (queue-runner held unit), work-returned 6558fb51, may-lift-b
-  1da71647, contact d42d1372, paid-collected 54a79483, client-yes-b
-  31c124c0, chat, one-lock-join 437cca47, talks-d (walks over all kinds).
-- Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, w-held-answers, 1d7890cc,
-  ac1f38f1; in step 2 failed-reads 0b17e16a, faba1bda. Nine test files
-  unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
-- Closed: door, may-lift's first half, website talks, page. About 30
-  machines at once. A stop sent to a worker halts it wholly.
+  758f0e90; contact 46010db1; wish-talk 33a6efd0.
+- mending: one-lock-join 611861c3 (NO, five points), no-paid-repeat
+  d7a6e8fa (NO, one), failed-reads-app 2d2ea329 (NO, one), talk-ids
+  caa27267 (NO, one), chat-reply e39656bd, work-returned 16ab22e7,
+  may-lift-b 1da71647, paid-collected af838747, client-yes-b 31c124c0.
+- Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
+  ac1f38f1; w-held-answers; failed-reads 0b17e16a, faba1bda. Nine test
+  files unsaved in q1oYhPWu9C1qiboFwj until the owner allows a push.
+- About 30 machines at once. A stop sent to a worker halts it wholly.
 
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
