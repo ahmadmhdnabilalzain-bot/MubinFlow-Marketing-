@@ -91,6 +91,26 @@ const spoken = async (ctx, ask, step, task) => seatRepaired(ctx, {
   ...String(x.words ?? '').trim() ? []
     : [{ field: 'words', fault: 'say what you did' }]]);
 
+/** The findings a talk is on. */
+const whysOf = (t) => t.work?.whys ?? [t.question];
+
+/** The asker's word on each finding: settled only when each has a yes. */
+async function eachSaid(ctx, facts, t, whys, passage) {
+  const items = whys.map((asked, n) => ({ id: `${t.id}/${n + 1}`, asked,
+    answer: passage }));
+  const got = await seatRepaired(ctx, { role: t.asker, step: 'talk-field',
+    facts, system: `${CHECK} Answer one JSON object {"verdicts":[{"id",`
+      + '"settled":true|false,"words"}]}, one for each finding.',
+    task: JSON.stringify(items) }, (a) => items.flatMap(({ id }) => {
+    const v = a.verdicts?.find((x) => x?.id === id);
+    return typeof v?.settled === 'boolean' && String(v.words ?? '').trim()
+      ? [] : [{ field: 'verdicts', fault: `${id}: say settled, in words` }];
+  }));
+  const mine = items.map(({ id }) => got.verdicts.find((x) => x.id === id));
+  return { settled: mine.every((v) => v.settled),
+    words: mine.map((v) => v.words).join(' ') };
+}
+
 /** The talk of an agent that asked: the passage it confirms. The turns
  * hold the copywriter's own words; the passage travels as its work. */
 async function confirmed(file, ask, ctx) {
@@ -113,14 +133,25 @@ async function confirmed(file, ask, ctx) {
     || t.id.startsWith(`${base}#`));
   const mine = all().filter((t) => t.work?.piece === piece);
   // the same ask on a talk ruled and not acted on buys nothing
-  const over = mine.findLast((t) => t.question === ask.why);
+  const over = mine.findLast((t) => whysOf(t).includes(ask.why));
   if (over?.stands === false && !over.acted) stuck(over);
-  const first = await spoken(ctx, ask, `field-${ask.name}`, taskOf(ask));
   // a later repair of one passage has its own talk, `<id>#2` onwards
   const last = mine.at(-1);
+  // a finding joins the open talk on its passage: each is put to the
+  // writer, and each needs its own yes
+  const open = last && last.state !== 'confirmed' ? last : undefined;
+  const whys = [...new Set([...(open ? whysOf(open) : []), ask.why])];
+  const put = whys.length > 1
+    ? { ...ask, why: whys.map((w, n) => `(${n + 1}) ${w}`).join(' ') } : ask;
+  if (open && !whysOf(open).includes(ask.why)) {
+    talks[talks.indexOf(open)] = { ...open, question: put.why,
+      work: { ...open.work, whys } };
+    await save();
+  }
+  const first = await spoken(ctx, put, `field-${ask.name}`, taskOf(put));
   const same = last?.work?.first === said(first);
   const fresh = all().length ? `${base}#${all().length + 1}` : base;
-  const taken = last && (last.state !== 'confirmed'
+  const taken = last && (open
     || (same && last.question === ask.why.trim()));
   const id = taken ? last.id : fresh;
   let passage = same ? last.work.passage : said(first);
@@ -128,18 +159,21 @@ async function confirmed(file, ask, ctx) {
     () => all().filter((t) => t.state === 'answered'
       && t.work?.piece === piece));
   const rewrite = async (open, now) => {
-    const next = await spoken(ctx, ask, `talk-field-${ask.name}`,
-      `${taskOf(ask)}\nStill open: ${open}\nTurn ${now.turns.length}`);
+    const next = await spoken(ctx, put, `talk-field-${ask.name}`,
+      `${taskOf(put)}\nStill open: ${open}\nTurn ${now.turns.length}`);
     passage = said(next);
     return next.words;
   };
   const talk = await settle(talks, { id, channel: 'site-return', opener: ask.by,
-    answerer: 'copywriter', about: ask.why, answer: first.words,
-    read: (t, answer) => read(t, `${answer}\n\n${passage}`),
+    answerer: 'copywriter', about: put.why, answer: first.words,
+    read: (t, answer) => (whys.length > 1
+      ? eachSaid(ctx, facts, t, whys, passage)
+      : read(t, `${answer}\n\n${passage}`)),
     again: rewrite,
     // on a ruling only a changed passage is new work, not new words
     act: onNewWork(() => passage, rewrite),
-    work: () => ({ piece, first: said(first), passage }),
+    work: () => ({ piece, first: said(first), passage,
+      ...(whys.length > 1 ? { whys } : {}) }),
     ...managerOf(ctx, facts), save });
   stuck(talk);
   rowGone(file, talk.id);
