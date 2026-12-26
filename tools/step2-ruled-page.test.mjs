@@ -331,3 +331,20 @@ test('more than five parts hold: no pass, a row naming the file', async () => {
   assert.ok(rows(file).some((r) => /too long to be read: llms\.txt/
     .test(r.why)), JSON.stringify(rows(file)));
 });
+
+test('the reader: 80 lines changed, the wrong one is line 70', async () => {
+  const file = await prices(80);
+  const dir = path.join(path.dirname(file),
+    read(file).records.at(-1).buildDir, 'llms.txt');
+  fs.writeFileSync(dir, fs.readFileSync(dir, 'utf8')
+    .replace('Item 69 AED 600', 'Item 69 AED 999'));
+  const finds = { door: async (q) => {
+    if (q.step !== 'met') return NO.door(q);
+    const bad = q.task.includes('+ Item 69 AED 999');
+    return { costUsd: 0, model: 'judge-test', text: JSON.stringify({
+      met: !bad, words: bad ? 'Line 70 shows 999.' : 'Right.' }) };
+  } };
+  const { done } = await run(file, 9, finds);
+  assert.equal(done.ok, false);
+  assert.ok(done.returns.some((r) => /Line 70 shows 999/.test(r)));
+});
