@@ -13,11 +13,7 @@ import { kit } from "./host";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 import { orderChat } from "./chat-desk-order";
-import { chatFolder, clientFolders }
-  from "../../../../tools/lib/chat-folder.mjs";
-import { markSent } from "../../../../tools/lib/chat-settle.mjs";
-import { loopConfig, reviewHeld }
-  from "../../../../tools/lib/gen-loop-config.mjs";
+import { loadServer } from "./load";
 
 export type TalkName = { kind: "intake"; service: string }
   | { kind: "adjust" | "scene"; job: string }
@@ -73,18 +69,9 @@ async function upload(client: string, talk: string, text: string,
   return said;
 }
 
-/** The folders this talk's chat files in: the job's for an order chat,
- * else the client's intake folders. */
-async function stored(client: string, talk: string, ids: string[]) {
-  const root = process.env["MF_JOBS_ROOT"];
-  if (!root) return;
-  const n = talkName(talk);
-  const dirs = n.kind === "intake" ? clientFolders(root, client)
-    : [chatFolder({ root, job: n.job })];
-  for (const dir of dirs) if (dir) await markSent(dir, ids);
-}
-
-export function deskEngine(): DeskEngine {
+export async function deskEngine(): Promise<DeskEngine> {
+  const marks = await loadServer<typeof import("./chat-desk-marks")>(
+    "chat-desk-marks.ts");
   return {
     turns,
     start: (client, talk, order, step, wanted) => runChat({ kind: "start",
@@ -111,12 +98,16 @@ export function deskEngine(): DeskEngine {
         seatOf(client, by), n, words ?? last?.text ?? "", true);
     },
     upload,
-    stored,
+    stored: async (client, talk, ids) => {
+      const n = talkName(talk);
+      await marks.markStored(client, n.kind === "intake" ? undefined
+        : n.job, ids);
+    },
     answered: async (client, talk) => talkName(talk).kind === "intake"
       ? answeredIn(client, talk)
       // the order chats' turns are read whole, marks and all
       : (await turns(client, talk) as (DeskTurn & { answers?: string[] })[])
         .flatMap((t) => t.answers ?? []),
-    oneByOne: () => reviewHeld(loopConfig()),
+    oneByOne: marks.onHold,
   };
 }

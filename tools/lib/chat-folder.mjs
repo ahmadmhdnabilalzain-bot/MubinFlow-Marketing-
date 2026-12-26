@@ -2,19 +2,10 @@
 // `chatFolder`, and the clock that runs held chats asks `clientFolders`,
 // built from the same function, so a new place cannot be missed.
 import path from 'node:path';
+import { intakeJob } from './chat-intake-job.mjs';
 import { jobDir } from './usage.mjs';
 
-// a client id as the contract has it (MarketingClientId)
-const CLIENT_ID = /^[a-z0-9][a-z0-9-]{1,62}$/;
-
-/** The job name of a client's intake chat, before and beside any order:
- * the id as it is, so no two clients share a folder. A name is refused. */
-export function intakeJob(client) {
-  if (typeof client !== 'string' || !CLIENT_ID.test(client)) {
-    throw new Error(`chat folder: not a client id: ${String(client)}`);
-  }
-  return `INT-intake-${client}`;
-}
+export { intakeJob };
 
 /** The folder of the chat of `ctx`: its own `dir`, else its job's under
  * the jobs root, else its client's (no job yet). Null where none. */

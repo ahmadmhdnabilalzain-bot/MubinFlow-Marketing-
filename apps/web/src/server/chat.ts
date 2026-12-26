@@ -17,7 +17,7 @@ import {
   type ChatPeople,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
-import { intakeJob } from "../../../../tools/lib/chat-folder.mjs";
+import { intakeJob } from "../../../../tools/lib/chat-intake-job.mjs";
 import { turnAnswers } from "../../../../tools/lib/turn-stop.mjs";
 import { chatOn } from "./chat-on";
 
