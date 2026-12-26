@@ -387,7 +387,8 @@ export function marketingTalkCancel(t: MarketingTalk, by: string,
   words: string | undefined, at: string): MarketingTalkMove {
   if (marketingTalkBefore(t)) return no(PAST);
   if (t.state === "confirmed") return no("this talk has ended");
-  const { ruler: _r, choice: _c, ...rest } = t;
+  // the ruling goes, and what it said of the work with it
+  const { ruler: _r, choice: _c, stands: _s, ...rest } = t;
   const next = { ...rest, state: "answered" as const,
     cancelled: { by: by as Agent, at, after: t.turns.length } };
   return yes(words === undefined ? next
