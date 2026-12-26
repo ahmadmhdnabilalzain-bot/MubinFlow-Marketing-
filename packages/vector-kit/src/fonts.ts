@@ -1,5 +1,7 @@
 // Fonts are fetched at run time into a git-ignored cache from their
 // open sources. None is committed. Each licence is recorded beside it.
+// Each font is pinned by its sha-256: another file is refused by name.
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync,
   writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -14,13 +16,14 @@ const FONTS = `${NOTO}/notofonts.github.io/main/fonts`;
 export type FontSource = {
   id: string; family: string; weight: number;
   script: "latin" | "arabic"; style: string;
-  url: string; licenceUrl: string; licence: "OFL-1.1";
+  url: string; licenceUrl: string; licence: "OFL-1.1"; sha256: string;
 };
 
 function noto(id: string, family: string, dir: string, file: string,
-  script: "latin" | "arabic", style: string, repo: string): FontSource {
+  script: "latin" | "arabic", style: string, repo: string,
+  sha256: string): FontSource {
   return {
-    id, family, weight: 700, script, style,
+    id, family, weight: 700, script, style, sha256,
     url: `${FONTS}/${dir}/hinted/ttf/${file}`,
     licenceUrl: `${NOTO}/${repo}/main/OFL.txt`, licence: "OFL-1.1",
   };
@@ -28,13 +31,17 @@ function noto(id: string, family: string, dir: string, file: string,
 
 export const SOURCES: FontSource[] = [
   noto("noto-sans-bold", "Noto Sans", "NotoSans",
-    "NotoSans-Bold.ttf", "latin", "humanist sans", "latin-greek-cyrillic"),
+    "NotoSans-Bold.ttf", "latin", "humanist sans", "latin-greek-cyrillic",
+    "1df075a380fc7cb898acf64c1f7b3b4dd780de3caa860178bf929de35817a913"),
   noto("noto-sans-arabic-bold", "Noto Sans Arabic", "NotoSansArabic",
-    "NotoSansArabic-Bold.ttf", "arabic", "naskh-based sans", "arabic"),
+    "NotoSansArabic-Bold.ttf", "arabic", "naskh-based sans", "arabic",
+    "4e5462d2e8be880317b9f49b5b2da109ddb6a3563d91cc604b67f3535832a555"),
   noto("noto-kufi-arabic-bold", "Noto Kufi Arabic", "NotoKufiArabic",
-    "NotoKufiArabic-Bold.ttf", "arabic", "kufi", "arabic"),
+    "NotoKufiArabic-Bold.ttf", "arabic", "kufi", "arabic",
+    "1feda69b8b77a5efd9c55f03081f309c8776b08030296638c519d154d9971447"),
   noto("noto-naskh-arabic-bold", "Noto Naskh Arabic", "NotoNaskhArabic",
-    "NotoNaskhArabic-Bold.ttf", "arabic", "naskh", "arabic"),
+    "NotoNaskhArabic-Bold.ttf", "arabic", "naskh", "arabic",
+    "04017b0ccdd1156dcde3bc386734c1b03165261762f16a025c8afc9088ae76e9"),
 ];
 
 export function source(id: string): FontSource {
@@ -83,15 +90,22 @@ function recordLicence(s: FontSource, text: string): void {
   writeWhole(file, JSON.stringify(all, null, 2));
 }
 
+/** The bytes, if they are the pinned file's. */
+export function pinned(s: FontSource, data: Buffer): Buffer {
+  const got = createHash("sha256").update(data).digest("hex");
+  if (got === s.sha256) return data;
+  throw new Error(`font ${s.url}: sha-256 ${got}, not the pinned one`);
+}
+
 /** Fetch a font once; later calls read the cache. */
 export async function ensureFont(id: string): Promise<Buffer> {
   const s = source(id);
   const path = fontPath(id);
-  if (existsSync(path)) return readFileSync(path);
+  if (existsSync(path)) return pinned(s, readFileSync(path));
   mkdirSync(dirname(path), { recursive: true });
   const [font, licence] = await Promise.all(
     [download(s.url), download(s.licenceUrl)]);
-  writeWhole(path, font);
+  writeWhole(path, pinned(s, font));
   recordLicence(s, licence.toString("utf8"));
   return font;
 }

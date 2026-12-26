@@ -2,7 +2,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, expect, it } from "vitest";
-import { download } from "../src/fonts";
+import { download, pinned, source } from "../src/fonts";
 
 let close = () => {};
 afterEach(() => close());
@@ -36,4 +36,9 @@ it("does not ask again for a font that is not there", async () => {
   const s = await server([404]);
   await expect(download(s.url, 1)).rejects.toThrow(/404/);
   expect(s.asked).toHaveLength(1);
+});
+
+it("refuses a file that is not the pinned one, by its address", () => {
+  const s = source("noto-sans-bold");
+  expect(() => pinned(s, Buffer.from("font"))).toThrow(s.url);
 });
