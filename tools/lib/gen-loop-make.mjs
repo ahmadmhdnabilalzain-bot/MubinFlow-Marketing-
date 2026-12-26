@@ -210,7 +210,9 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
     },
     rebuy: remake(ctx, shelf, at, steps) }, steps.seats);
   // an asker who owes a word on the new work has stopped nothing yet
-  const why = askerOwes(talk) ? null : stopped(talk, at.n);
+  // "still faulty" is never said of a make nobody has read
+  const why = askerOwes(talk) || at.status === "made"
+    ? null : stopped(talk, at.n);
   // a talk still open passes nothing: the make waits as it is
   if (!why && unsettled(talk)) {
     keep(at.status);

@@ -24,6 +24,9 @@ const ODD = {
   empty: () => '',
   dots: () => '...',
   'a string for a flag': () => '{"settled":"false"}',
+  prose: () => 'It looks fine to me.',
+  'marks for reasons': (c) => json({ adjustments: [], checked: (c.segments
+    ?? []).map((s) => ({ segment: s.id, reason: '...' })) }),
 };
 
 /** `seat`: the step answered oddly; the manager is reached by a judge
@@ -67,6 +70,8 @@ function world(seat, odd, take) {
 
 for (const seat of ['judging', 'ack', 'confirm', 'rule', 'have']) {
   for (const [how, odd] of Object.entries(ODD)) {
+    // prose is a maker's own words: a fair answer, not an odd one
+    if (seat === 'ack' && how === 'prose') continue;
     for (const take of [false, true]) {
       test(`${seat}: ${how}${take ? ', shelf that takes' : ''}`,
         async (t) => {

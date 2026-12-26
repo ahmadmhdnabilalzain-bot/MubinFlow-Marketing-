@@ -63,7 +63,7 @@ const rowsIn = (fs, dir) => ['held.json', 'order.json'].flatMap((n) => {
 });
 
 /** `seats(w)`: the answers by step; `judge(w, c)` the first judging. */
-function scene({ seats, ends }) {
+function scene({ seats, ends, triesOut = false }) {
   async function run({ take, kill, fs, mock, start }) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'made-crash-'));
     const w = { renders: 0, asks: 0, ruled: false, end: '' };
@@ -111,7 +111,9 @@ function scene({ seats, ends }) {
     const out = [];
     const end = got.end === 'delivered' ? 'delivered' : 'held';
     // a paid make lost with its run may leave no make for the ruling
-    if (end !== ends && !(got.lost && end === 'held')) {
+    // the two tries of a ruling: the broken mend and the run that died
+    const spent = triesOut && got.renders < 2;
+    if (end !== ends && !((got.lost || spent) && end === 'held')) {
       out.push(`ended ${got.end.slice(0, 160)}`);
     }
     if (end === 'delivered' && got.rows) out.push(`${got.rows} rows left`);
@@ -157,6 +159,20 @@ const SCENARIOS = {
     }),
     adjust: adjust(w, (c) => (String(c.task).includes('The ruling')
       ? 'draft straight' : 'draft v1')) }) }),
+  // a mend that made nothing uses up no make, and a paid make is read
+  'ruled remake, the mend breaks once': scene({ ends: 'delivered',
+    triesOut: true, seats: (w) => ({
+      review: review(w, () => true),
+      ...talk(w, () => said(w.ruled && w.renders === 2), () => {
+        w.ruled = true;
+        return ruled('Draw it straight.', false);
+      }),
+      adjust: adjust(w, (c) => {
+        if (!String(c.task).includes('The ruling')) return 'draft v1';
+        if (w.broke) return 'draft straight';
+        w.broke = true;
+        throw new Error('down');
+      }) }) }),
 };
 
 const START = Date.parse('2026-12-01T08:00:00Z');

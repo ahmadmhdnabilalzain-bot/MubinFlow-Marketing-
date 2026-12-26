@@ -364,12 +364,14 @@ export async function carryOut(r, t, spec, at, file) {
   if (act?.check && owedCheck(t)) {
     return askerOwes(t) ? LATER : recheck(r, t, spec, at, file, act);
   }
-  if (spent(t)) return LATER;
+  // a make on file that nobody has read is read before any count
+  const filed = act?.unread?.(t) === true;
+  if (!filed && spent(t)) return LATER;
   // nobody acts on it: the work stops, and nothing is filed as acted
   if (!act) return r.marketingTalkStopped(t, at());
   if (act.free && askManager(t)) return again(r, t, spec, at, file);
   const order = orderOf(t);
-  const now = act?.counted
+  const now = act?.counted && !filed
     ? noted(t, act.free ? FREE_TRIED : TRIED, at()) : t;
   if (now !== t) await file(now);
   for (let n = 0; n < 2; n += 1) {

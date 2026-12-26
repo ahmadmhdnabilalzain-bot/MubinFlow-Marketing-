@@ -59,13 +59,12 @@ const thing = (m) => markOf({ content: m?.content, files: (m?.files ?? [])
  * yet read, is read and never bought again. No new make, or a no: held. A
  * judge who says nothing leaves it unread, for the clock. */
 function ruledRemake(ctx, make, seats, reviewer) {
+  /** The judge's own no on what was made on the ruling is on the talk. */
+  const refused = (t) => t.turns.slice(t.turns
+    .findLastIndex((x) => x.kind === 'ruling'))
+    .some((x) => x.by === reviewer && x.kind === 'again');
   const remake = Object.assign(async (order, t) => {
-    // the judge's own no on what was made on the ruling is on the talk
-    const since = t.turns.slice(t.turns
-      .findLastIndex((x) => x.kind === 'ruling'));
-    if (since.some((x) => x.by === reviewer && x.kind === 'again')) {
-      return { nothing: true };
-    }
+    if (refused(t)) return { nothing: true };
     // bought on this ruling already: its verdict may be on file
     if (make.replaced() === undefined) {
       if (make.unread()) return { event: MADE_ON_RULING };
@@ -85,7 +84,7 @@ function ruledRemake(ctx, make, seats, reviewer) {
     }
     return { event: MADE_ON_RULING };
   }, { counted: true });
-  return checked(remake, async (t) => {
+  const act = checked(remake, async (t) => {
     const ok = await askerCheck(t, (task) => quiet(() => seats.say(reviewer,
       'confirm', task, make.made().files)), make.sheet(), () => seats.save());
     if (!t.turns.at(-1).silent) {
@@ -93,6 +92,11 @@ function ruledRemake(ctx, make, seats, reviewer) {
     }
     return ok;
   });
+  // a make on file whose verdict the talk does not have: a run may die
+  // between filing the verdict and saving the talk
+  return Object.assign(act, { unread: (t) => make.unread()
+    || (make.replaced() !== undefined && !refused(t)
+      && thing(make.made()) !== make.replaced()) });
 }
 
 /** The manager's ruling on a made thing; `left()`: a make can still be had. */

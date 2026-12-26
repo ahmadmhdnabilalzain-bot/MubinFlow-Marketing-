@@ -25,6 +25,7 @@ import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
 import { partOf } from "./gen-loop-part.mjs";
+import { worded } from "./talks.mjs";
 import { unsettled } from './talk-state.mjs';
 import { earlierMade } from './made-talk.mjs';
 import { claimGeneration } from "./generation-lift.mjs";
@@ -126,9 +127,17 @@ const judged = (ctx, task, files) => readAnswer((t) => ask(ctx, "review",
 
 /** The first judging of a made thing: one ask, then the clock's
  * (first-judging.mjs). No repair is asked in the same run. */
-const judgedOnce = async (ctx, task, files) => parseReview(
-  await ask(ctx, "review", ctx.models.review, task, files),
-  ctx.pool.segments);
+const judgedOnce = async (ctx, task, files) => {
+  const review = parseReview(await ask(ctx, "review", ctx.models.review,
+    task, files), ctx.pool.segments);
+  // marks alone are no words: nothing passes or fails on them
+  const said = review.adjustments.length
+    ? review.adjustments.map((a) => a.what)
+    : ctx.pool.segments.map((s) => review.checked
+      .find((c) => c.segment === s.id).reason);
+  if (!said.every(worded)) throw new LoopRefusal("the review says no word");
+  return review;
+};
 
 async function reviewStep(ctx, draft, media) {
   const task = handed(ctx, "judge", `${jobWords(ctx)}\n\n--- draft ---\n${
