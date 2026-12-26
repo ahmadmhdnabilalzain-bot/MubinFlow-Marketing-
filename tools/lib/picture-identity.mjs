@@ -92,6 +92,10 @@ function loseReleaseHeld(dir, talk, slot) {
   return true;
 }
 
+/** True while the talk's last release was tried and nothing came back. */
+export const gaveNothing = (dir, talk) => Boolean(read(slots(dir), [])
+  .findLast((s) => s.talk === talk)?.lost);
+
 /** What the provider layer says of a submit nothing came back from. */
 export const NO_ANSWER = /got no answer|no answer came/;
 

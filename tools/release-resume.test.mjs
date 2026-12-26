@@ -11,6 +11,7 @@ import { test } from 'node:test';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 import { claim, jobKey } from './lib/paid-jobs.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { openGate } from './lib/pre-make.mjs';
@@ -54,6 +55,10 @@ function world() {
         if (!job.rec?.job) {
           state.sent += 1;
           if (state.fault === 'dies') throw new Error('the call died');
+          if (state.fault === 'marked') {
+            job.put({ unknown: true });
+            throw new Error('the run died');
+          }
           if (state.fault === 'silent') {
             job.put({ unknown: true });
             return { ok: false, message: NO_ANSWER };
@@ -154,5 +159,25 @@ for (const [kind, more] of KINDS) {
     for (let n = 0; n < 3; n += 1) await make();
     assert.equal(w.state.sent, sent + 1, 'one submit for one release');
     assert.equal(w.state.made, made + 1);
+  });
+}
+
+for (const [kind, more] of KINDS) {
+  test(`a ${kind}: a death between the mark and the job number leaves one `
+    + 'row that says what is true now', async () => {
+    const w = world();
+    const make = await held(w, more);
+    const rows = () => openRows(path.join(w.dir, 'order.json'));
+    const [before] = rows();
+    w.release(1);
+    w.state.fault = 'marked';
+    await make();
+    w.state.fault = null;
+    for (let n = 0; n < 2; n += 1) await make();
+    const now = rows();
+    assert.equal(now.length, 1, 'the row stays one');
+    assert.match(now[0].why, /released, tried, nothing came back/);
+    assert.match(now[0].why, /release once more or let it go/);
+    assert.notEqual(now[0].at, before.at, 'changed words are news');
   });
 }

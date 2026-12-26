@@ -22,7 +22,8 @@ import { inTurn, storeOf } from './people-store.mjs';
 
 export { storeOf };
 import { refuseRuled, ruledRefusals, tellHeld } from './people-takes.mjs';
-import { bar, barred, claimed, claimRelease, keepRefused, loseRelease,
+import { bar, barred, claimed, claimRelease, gaveNothing, keepRefused,
+  loseRelease,
   NO_ANSWER, refusedTake, releasesOf } from './picture-identity.mjs';
 import { rowGoneIn } from './held-file.mjs';
 
@@ -116,6 +117,10 @@ export function peopleTalks({ job, dir, ask }) {
     ...(refusal === 'taste' ? doorSeats(door, TASTE) : seats),
     // the class of the last no is kept on the talk's record
     ...(refusal && { work: () => ({ refusal }) }) });
+  // the words as things stand, a release that gave nothing said first
+  const asNow = (base, why) => (gaveNothing(dir, base)
+    ? 'released, tried, nothing came back: release once more or let it go; '
+      + why : why);
   const how = (base) => 'no further take is bought; a person may release '
     + `one in people/releases.json: {"talk": "${base}", "by": "...", `
     + '"on": "..."}';
@@ -197,7 +202,7 @@ export function peopleTalks({ job, dir, ask }) {
     unanswered(key, slot, e) {
       const base = idOf(key);
       if (!NO_ANSWER.test(e.message) || !loseRelease(dir, base, slot)) return;
-      throw heldError(tellHeld(dir, base, 'released, tried, nothing came back',
+      throw heldError(tellHeld(dir, base, asNow(base, 'the take is not made'),
         job, undefined, load().talks), how(base));
     },
     /** A picture no ruling lifts: never to be filed for use. */
@@ -212,8 +217,8 @@ export function peopleTalks({ job, dir, ask }) {
         && !barred(dir, took.bytes) ? took : undefined;
     },
     /** Tells the Account Manager, once, why this work is held. */
-    told: ({ key, why }) => tellHeld(dir, idOf(key), why, job, undefined,
-      load().talks),
+    told: ({ key, why }) => tellHeld(dir, idOf(key), asNow(idOf(key), why),
+      job, undefined, load().talks),
     async heard({ key, verdict, bytes, carried, prompt }) {
       const version = hash(bytes);
       const base = idOf(key);
