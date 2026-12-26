@@ -31,9 +31,9 @@ const NAMED = {
   'lib/social-layers.mjs': 'takes free assets for a shot',
   'lib/fal-scribe.mjs': 'the speech-to-text sender',
   'lib/asset-3d/photo-model.mjs': 'the 3D sender',
-  'lib/door-ab-run.mjs': 'an experiment tool',
+  'lib/door-ab-run.mjs': 'an experiment run by hand: no road calls it',
   'claude-seat.mjs': 'a seat run as its own process',
-  'social-briefing-ask.mjs': 'an experiment tool',
+  'social-briefing-ask.mjs': 'an experiment run by hand: no road calls it',
   'social-study-read.mjs': 'the study files its own sheet',
 };
 
@@ -73,4 +73,20 @@ test('the model door hands every answer it buys to the store', () => {
   const door = code(fs.readFileSync(path.join(import.meta.dirname, 'lib',
     'claude-ask.mjs'), 'utf8'));
   assert.match(door, /await answered\(/);
+});
+
+/** The hand tools that send by themselves, and all that may import them. */
+const BY_HAND = { 'door-ab-run.mjs': ['door-ab.mjs'],
+  'social-briefing-ask.mjs': ['social-briefing-run.mjs'],
+  'door-ab.mjs': [], 'social-briefing-run.mjs': [] };
+
+test('no order or host road calls an experiment that sends by itself', () => {
+  const all = files(import.meta.dirname).map((f) => [path.basename(f),
+    fs.readFileSync(f, 'utf8')]);
+  for (const [tool, may] of Object.entries(BY_HAND)) {
+    const by = all.filter(([, text]) => new RegExp(
+      `(from|import\\()\\s*['"][^'"]*/${tool.replace('.', '\\.')}['"]`)
+      .test(text)).map(([name]) => name);
+    assert.deepEqual(by.filter((n) => !may.includes(n)), [], tool);
+  }
 });
