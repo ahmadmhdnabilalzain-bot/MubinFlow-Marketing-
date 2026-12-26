@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { chatSession } from './lib/gen-loop-chat.mjs';
+import { markSent } from './lib/chat-settle.mjs';
+import { chatAsk, chatSession } from './lib/gen-loop-chat.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { withOutcome } from './lib/run-outcome.mjs';
@@ -29,7 +30,7 @@ function world() {
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ orderId: 'o1', jobNumber: JOB }));
   const w = { dir, file, pass: true, clean: false, calls: 0, sent: [],
-    checked: [] };
+    checked: [], asks: [] };
   const ask = async (a) => {
     w.calls += 1;
     const all = `${a.system ?? ''}\n${a.task}`;
@@ -38,10 +39,16 @@ function world() {
       return { costUsd: 0, text: w.pass
         ? '{"settled":true,"words":"This may go out."}' : '' };
     }
+    if (a.system?.startsWith('For each client message')) {
+      const ids = [...a.task.matchAll(/^([\w/]+): /gm)].map((m) => m[1]);
+      return { costUsd: 0, text: JSON.stringify({ answered: Object
+        .fromEntries(ids.map((id) => [id, !w.leaves?.(id)])) }) };
+    }
     return { costUsd: 0, text: points({ ...w, task: a.task }) };
   };
   const inner = { run: async (r) => {
     w.calls += 1;
+    w.asks.push(r.first);
     const about = /ASKED ([\w?]+)/.exec(r.first)?.[1] ?? '';
     r.emit({ kind: 'message', text: `reply about ${about}` });
     return { reason: 'finished', turns: 1, costMicros: 0, usage: {} };
@@ -49,13 +56,20 @@ function world() {
   w.chat = { ask, config: config(false) };
   const session = chatSession(inner, { ask, services: ['support'],
     config: config(false) });
-  w.send = (message, text, { messages } = {}) => inTurn({ message, messages },
-    () => withUsage({ job: JOB, step: 'chat', role: 'account-manager', dir },
-      () => session.run({ first: `ASKED ${text}`,
-        emit: (e) => w.sent.push(e.text) }))).then((e) => e.reason, (e) => {
+  // the desk: the turn, then the reply stored, then marked sent
+  w.send = async (message, text, { messages, texts } = {}) => {
+    const turn = { message, messages, texts };
+    try {
+      const end = await inTurn(turn, () => withUsage({ job: JOB,
+        step: 'chat', role: 'account-manager', dir }, () => session.run({
+        first: `ASKED ${text}`, emit: (e) => w.sent.push(e.text) })));
+      await markSent(dir, turn.answered ?? [message]);
+      return end.reason;
+    } catch (e) {
       w.why = e.message;
       return 'held';
-    });
+    }
+  };
   w.rows = () => openRows(file, JOB);
   w.talks = () => (fs.existsSync(path.join(dir, 'talks'))
     ? fs.readdirSync(path.join(dir, 'talks')).filter((f) =>
@@ -163,6 +177,71 @@ clocked('what cannot be told is never nothing held', async (t) => {
   fs.rmSync(path.join(w.dir, 'chat-drafts'), { recursive: true });
   await release(w.chat);
   assert.equal(w.rows().length, 1, 'the drafts gone');
+});
+
+clocked('a passed reply goes out first, then the newer one', async (t) => {
+  const w = world();
+  w.pass = false;
+  await w.send('m1', 'hours?');
+  const [row] = w.rows();
+  at(t, START + 11 * 60_000);
+  w.pass = true;
+  await releaseRow(w.file, JOB, { matter: row.matter, words: '',
+    by: 'clock', clock: true }, { chat: w.chat });
+  const both = { messages: ['m1', 'm2'], texts: ['hours?', 'price?'] };
+  assert.equal(await w.send('m2', 'price?', both), 'finished');
+  assert.deepEqual(w.sent, ['reply about hours?'], 'the passed one, as is');
+  assert.deepEqual(w.rows(), []);
+  w.clean = true;
+  assert.equal(await w.send('m2', 'price?'), 'finished');
+  assert.deepEqual(w.sent, ['reply about hours?', 'reply about price?']);
+});
+
+clocked('nothing passed: every waiting message is asked and answered',
+  async (t) => {
+    const w = world();
+    w.pass = false;
+    await w.send('m1', 'hours?');
+    at(t, START + 60_000);
+    w.pass = true;
+    w.clean = true;
+    let left = 1;
+    w.leaves = (id) => id === 'm1' && left-- > 0;
+    const both = { messages: ['m1', 'm2'], texts: ['hours?', 'price?'] };
+    assert.equal(await w.send('m2', 'price?', both), 'finished');
+    assert.match(w.asks.at(-2), /m1: hours\?\nm2: price\?/);
+    assert.match(w.asks.at(-1), /answer the client message m1/);
+  });
+
+clocked('a reply that leaves a message out is not sent', async (t) => {
+  const w = world();
+  w.clean = true;
+  w.leaves = (id) => id === 'm1';
+  at(t, START);
+  const both = { messages: ['m1', 'm2'], texts: ['hours?', 'price?'] };
+  assert.equal(await w.send('m2', 'price?', both), 'held');
+  assert.match(w.why, /leaves a client message unanswered/);
+  assert.deepEqual(w.sent, []);
+});
+
+test('a direct caller: stored first, then marked, a death between loses '
+  + 'nothing', async () => {
+  const w = world();
+  const stored = new Map();
+  let dies = true;
+  const run = () => withUsage({ job: JOB, dir: w.dir, message: 'm1' }, () =>
+    chatAsk(w.chat.ask, { ...w.chat, services: ['support'],
+      store: async (id, text) => {
+        if (dies) throw new Error('the process died here');
+        stored.set(id, text);
+      } })({ task: 'ASKED hours?' }));
+  await assert.rejects(run(), /the process died/);
+  assert.ok(w.talks().length && w.talks().every((x) => !x.sent),
+    'nothing stored, not marked sent');
+  dies = false;
+  await run();
+  assert.equal(stored.size, 1);
+  assert.ok(w.talks().every((x) => x.sent));
 });
 
 clocked('the held row says where the draft lies', async () => {

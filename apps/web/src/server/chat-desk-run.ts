@@ -87,10 +87,18 @@ const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
     m.state === "aside" ? { ...m, settled: true }
       : ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
 
-/** Writes how the turn went, unless another worker now holds it. */
+/** Writes how the turn went, unless another worker now holds it. A turn
+ * that answered only some of `mine` leaves the rest unanswered. */
 async function finish(d: DeskDeps, client: string, service: string,
-  mine: Msg[], said: DeskSaid) {
-  const ids = new Set(mine.map((m) => m.id));
+  mine: Msg[], said: DeskSaid, turn: Turn = {}) {
+  const made = (m: Msg) => !said.ok || !turn.answered || turn.answered
+    .includes(`${talkKey(client, service)}/${m.id}`);
+  const ids = new Set(mine.filter(made).map((m) => m.id));
+  // the reply is on record for the client: only now is it marked sent
+  if (said.ok) {
+    await d.engine.stored?.(client, service, [...ids].map((id) =>
+      `${talkKey(client, service)}/${id}`));
+  }
   // did the refused turn leave the client a held line of its own?
   const after = said.ok ? []
     : (await d.engine.turns(client, service)).slice(mine[0]!.base);
@@ -102,7 +110,11 @@ async function finish(d: DeskDeps, client: string, service: string,
     tell = false;
     if (t.lease?.owner !== d.id) return;
     const now = d.now();
-    if (said.ok) return settle(t, ids);
+    if (said.ok) {
+      const next = settle(t, ids);
+      return { ...next, said: next.said.map((m) => mine.some((x) =>
+        x.id === m.id) && !ids.has(m.id) ? { ...m, unanswered: true } : m) };
+    }
     if (!AGAIN.has(said.code ?? "")) {
       return addLine(settle(t, ids), now, "refused", undefined,
         said.message);
@@ -147,9 +159,12 @@ async function requeue(d: DeskDeps, client: string, service: string,
   });
 }
 
+/** What a try says of itself: the messages it made its reply for. */
+type Turn = { messages?: string[]; answered?: string[] };
+
 /** One try of the turn, which the desk may stop while it runs. */
 function attempt(d: DeskDeps, client: string, service: string,
-  mine: Msg[], held: Held): Promise<DeskSaid> {
+  mine: Msg[], held: Held, turn: Turn): Promise<DeskSaid> {
   let live = true, beaten = d.now();
   const ctl = new AbortController();
   // the model's own sign of life, written at most once a second
@@ -175,8 +190,9 @@ function attempt(d: DeskDeps, client: string, service: string,
   });
   // a retry answers the same message; a newer one is a new draft
   const messages = mine.map((m) => `${talkKey(client, service)}/${m.id}`);
-  const done = inTurn({ signal: ctl.signal, beat, messages,
-    message: messages.at(-1)! }, () =>
+  turn.messages = messages;
+  const done = inTurn(Object.assign(turn, { signal: ctl.signal, beat,
+    texts: mine.map((m) => m.text), message: messages.at(-1)! }), () =>
     perform(d, client, service, mine, step, () => live)).catch(
     (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
       message: e instanceof Error ? e.message : String(e) }));
@@ -189,14 +205,15 @@ export async function runTalk(d: DeskDeps, client: string,
   for (;;) {
     const mine = await claim(d, client, service);
     if (mine.length === 0) return;
-    const said = await attempt(d, client, service, mine, held);
+    const turn: Turn = {};
+    const said = await attempt(d, client, service, mine, held, turn);
     held.stop = undefined;
     if (!said.ok) d.log?.(`chat turn ${said.code}: ${said.message}`);
     if (said.code === "news") {
       await requeue(d, client, service, mine);
       continue;
     }
-    await finish(d, client, service, mine, said);
+    await finish(d, client, service, mine, said, turn);
     if (!said.ok) return;
   }
 }

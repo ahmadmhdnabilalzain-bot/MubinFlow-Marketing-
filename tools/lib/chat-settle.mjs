@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { keptDraft } from './chat-kept.mjs';
-import { replyTalk } from './chat-talk.mjs';
+import { delivered, replyTalk } from './chat-talk.mjs';
 import { LoopRefusal, loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { talkSay } from './gen-loop-chat.mjs';
 import { noteUnsent } from './talk-unfinished.mjs';
@@ -90,4 +90,17 @@ export async function settleChatTalks(dir, o = {}) {
     if (got) out.push(got);
   }
   return out;
+}
+
+/** The replies to `ids` are stored for their client: each talk is marked
+ * sent and its row goes. Safe to say again. */
+export async function markSent(dir, ids) {
+  for (const tag of tags(dir)) {
+    const draft = keptDraft(dir, tag);
+    const kept = draft.read();
+    if (!kept || !ids.includes(kept.message)) continue;
+    const book = { ...bookOf(dir, tag), dir, tag, draft,
+      order: kept.ctx.job ?? kept.ctx.client ?? path.basename(dir) };
+    await delivered(book, { ...kept.ctx, dir });
+  }
 }

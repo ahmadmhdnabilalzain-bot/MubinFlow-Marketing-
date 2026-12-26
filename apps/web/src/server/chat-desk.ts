@@ -35,6 +35,9 @@ export type DeskEngine = {
   /** Answers the words the record already holds. */
   resume(client: string, service: string,
     step: OnStep, by: string, wanted: Wanted): Promise<DeskSaid>;
+  /** The replies to these messages are stored for the client: their
+   * held talks are marked sent. Safe to say again. */
+  stored?(client: string, service: string, ids: string[]): Promise<void>;
   upload(client: string, service: string, text: string,
     files: { name: string; ref: string }[],
     step: OnStep, wanted: Wanted): Promise<DeskSaid>;

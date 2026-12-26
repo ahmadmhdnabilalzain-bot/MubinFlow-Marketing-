@@ -19,35 +19,21 @@ import { coverOlder, delivered, owedTalk, replyTalk, stillHeld }
   from "./chat-talk.mjs";
 import { loopConfig, reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
-import { parseReview, jsonOf, sha } from "./gen-loop-record.mjs";
-import { orderAsk } from "./order-context.mjs";
+import { sha } from "./gen-loop-record.mjs";
 import { clientTextFaults } from "./owner-terms-gate.mjs";
 import { unsettled } from "./talk-state.mjs";
-import { turnMessage, turnMessages } from "./turn-stop.mjs";
-import { usageContext, withUsage } from "./usage.mjs";
-
-// what these calls make or judge, for the guides (4zn)
-const ACTIONS = ["judge:client-message"];
+import { askAll, everyAnswered, passedOlder } from "./chat-turn.mjs";
+import { turnAnswered, turnMessage, turnMessages, turnTexts }
+  from "./turn-stop.mjs";
+import { carried, NOTE, OUT, outcomesOf, review, talkSay, told }
+  from "./chat-seat.mjs";
+import { usageContext } from "./usage.mjs";
+export { talkSay };
 
 /** The owner-terms gate at the chat's exit: a fault per line. */
 const ownerTerms = (services) => (t) => clientTextFaults(t,
   `reply:${services.join(",")}`).map((f) =>
   `${f.id}: the term "${f.term}" (line ${f.line})`);
-
-const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
-  .join("\n\n");
-const FORM = "Review this reply to a client against the segments. Answer "
-  + 'one JSON object {"adjustments":[{"what","where","rule"}],"checked":'
-  + '[{"segment","reason"}]}. An empty list needs a reason per segment.';
-const NOTE = "\n\nAdjust your reply as told, say it again whole, and end "
-  + "with a fenced block ```outcomes holding {\"outcomes\":[{\"index\","
-  + '"status":"applied|refused","reason"}]}.';
-const OUT = /```outcomes\s*([\s\S]*?)```/;
-/** The outcomes of a reply; [] when the block cannot be read. */
-const outcomesOf = (block) => {
-  try { return [].concat(jsonOf(block, "the outcomes").outcomes ?? []); }
-  catch { return []; }
-};
 
 /** One run with its messages held back; tools run as they are, and the
  * calls are noted in `calls`. */
@@ -64,34 +50,6 @@ async function held(inner, r, first, model, calls) {
   return { end, messages, said: messages.at(-1) ?? "" };
 }
 
-async function review(o, pool, models, ctx, said, cost) {
-  const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
-  const ask = orderAsk(raw, o.orderFile);
-  const a = await withUsage({ actions: ACTIONS,
-    ...ctx, step: `${ctx.step}-review`,
-    stepKind: "review" }, () =>
-    ask({ channel: "loop-review",
-      model: models.review, system: FORM, step: "review",
-      task: `${carried(pool.segments)}\n\n--- reply ---\n${said}` }));
-  cost.usd += a.costUsd ?? 0;
-  return parseReview(a.text, pool.segments);
-}
-
-/** One seat call of the reply talk. */
-export const talkSay = (o, ctx, cost) => async (who, model, system, task) => {
-  const raw = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
-  // metered under the caller's job, as the review is
-  const a = await withUsage({ actions: ACTIONS, ...ctx, role: who,
-    step: "chat-talk" }, () => orderAsk(raw, o.orderFile)({
-    channel: "chat-reply", model, system, step: "review", task }));
-  cost.usd += a.costUsd ?? 0;
-  return a.text;
-};
-
-/** The words of the maker's outcomes: its status and its reason. */
-const told = (rows) => rows.map((r) =>
-  [r.outcome, r.reason].filter(Boolean).join(": ")).join("; ");
-
 async function chat(inner, r, o) {
   const cfg = o.config ?? loopConfig();
   const ctx = { ...usageContext() };
@@ -106,7 +64,7 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   const services = [].concat(o.services ?? ctx.services ?? ctx.service
     ?? (cfg.stubPool ? ["support"] : []));
   const pool = openPool({ id: ctx.job ?? "chat", services }, undefined, cfg);
-  const first = `${carried(pool.segments)}\n\n${r.first}`;
+  let first = `${carried(pool.segments)}\n\n${r.first}`;
   const cost = { micros: 0, usd: 0 };
   // a reviewed reply already delivered for this very request
   const past = deliveredReply(!reviewHeld(cfg) && book.dir, [name, first,
@@ -122,16 +80,24 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
     adjustments: [], talks: book.talks, status: "chat-draft" };
   // this message's book, and any older one this one reply answers
   const bookOf = (id) => replyBook(ctx, r.tools?.at(-1)?.name, id);
+  const ids = turnMessages() ?? [];
+  // a desk marks sent once it has stored the reply; a direct caller's
+  // emit is the sending
   const finish = async () => {
-    for (const id of turnMessages() ?? []) {
-      if (id !== name) await delivered(bookOf(id), ctx);
-    }
-    await delivered(book, ctx);
+    if (turnMessage() === undefined) await delivered(book, ctx);
   };
-  if (sent) {
-    await finish();
-    return sayAgain(r, sent, rec, o);
+  const older = passedOlder(ids, name, bookOf);
+  if (older) {
+    turnAnswered([older.id]);
+    return sayAgain(r, older.kept, rec, o);
   }
+  turnAnswered(ids.length ? ids : undefined);
+  if (sent) {
+    const again = await sayAgain(r, sent, rec, o);
+    await finish();
+    return again;
+  }
+  first += askAll(ids, turnTexts());
   const gate = o.gate ?? ownerTerms([].concat(services));
   const calls = kept?.calls ?? [];
   let t = kept ? await replay(r, kept)
@@ -159,6 +125,11 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
       outs[i]?.status ?? "applied", reason: outs[i]?.reason ?? "" }));
   };
   if (adj.length > 0 && !kept) rec.adjustments = await mend(adj);
+  if (!kept && !reviewHeld(cfg)) {
+    rec.adjustments.push(...await everyAnswered({ ids, texts: turnTexts(),
+      say: (system, task) => talkSay(o, ctx, cost)("quality-reviewer",
+        cfg.models.review, system, task), mend, reply: () => t.said }));
+  }
   const keep = (talk) => book.draft.write({ message, calls, end: t.end,
     messages: t.messages, said: t.said, points: adj, reviewed,
     adjustments: rec.adjustments, ctx, ...(talk ? { talk } : {}) });
@@ -193,9 +164,9 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   rec.finalHash = sha(t.said);
   // the delivered record first: a death here buys nothing again
   past.write({ calls, end: t.end, messages: t.messages, record: rec });
-  await finish();
   for (const m of t.messages) r.emit({ kind: "message", text: m });
   o.onRecord?.(rec);
+  await finish();
   return { ...t.end, costMicros: cost.micros + Math.round(cost.usd * 1e6),
     loop: rec };
 }
@@ -235,9 +206,15 @@ export function chatAsk(ask, o = {}) {
     const { cfg, ctx, name, book, base, pool, gate, services, cost } = k;
     const past = deliveredReply(!reviewHeld(cfg) && book.dir,
       [name, { ...a, task: base }]);
+    // stored for the client first, under the message's id, then marked
+    const send = async (text) => {
+      if (turnMessage() !== undefined) return;
+      await o.store?.(name, text);
+      await delivered(book, ctx);
+    };
     const sent = past.read();
     if (sent) {
-      await delivered(book, ctx);
+      await send(sent.answer.text);
       o.onRecord?.(sent.record);
       return { ...sent.answer, costUsd: 0 };
     }
@@ -289,7 +266,7 @@ export function chatAsk(ask, o = {}) {
     talks: book.talks, finalHash:
         sha(r.text), status: reviewHeld(cfg) ? "chat-draft" : "final" };
     past.write({ answer: r, record });
-    await delivered(book, ctx);
+    await send(r.text);
     o.onRecord?.(record);
     return { ...r, costUsd: paid + cost.usd };
   };
