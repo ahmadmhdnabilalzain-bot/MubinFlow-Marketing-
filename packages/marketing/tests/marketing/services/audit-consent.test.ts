@@ -25,20 +25,6 @@ describe("ending 'let the expert decide'", () => {
   });
 });
 
-describe("who handles replies", () => {
-  it("goes to the agents again after going back to the client", async () => {
-    const r: any = await plannedRig();
-    const set = (v: string) => r.switches.setReplies({ session: r.owner,
-      client: r.client, replies: v });
-    await set("agents");
-    await set("client");
-    const again = await set("agents");
-    expect(again).toMatchObject({ ok: true });
-    const on = (await rows(r, "standing-release")).filter((x: any) =>
-      x.kind === "reply-rules" && x.status === "active");
-    expect(on).toHaveLength(1);
-  });
-});
 
 
 describe("the scope after a set-up step", () => {

@@ -16,7 +16,6 @@ import {
   marketingTellUser, MARKETING_METER_ACTOR,
 } from "./common";
 import { marketingInvoiceFor } from "./billing-invoice";
-import { marketingBindSavedPlan } from "./billing-plan-bind";
 import { MarketingEventIn } from "./input";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -125,15 +124,6 @@ async function apply(e: Env, f: Found, id: string, kind: string,
     const w = await st.replace(client, "charge", next, cur.version);
     if (!w.ok) return w;
     paid = next;
-    if (p.next !== "failed") {
-      const b = await marketingBindSavedPlan(st, client, next);
-      return !b || b.ok ? w : b;
-    }
-    const plans = await st.list(client, "plan-approval",
-      (a) => a.charge === f.charge.id);
-    for (const a of plans.ok ? plans.records : []) {
-      await st.remove(client, "plan-approval", a.record.id, a.version);
-    }
     return w;
   });
   if (tx.ok) return marketingOk({ fresh: true, paid });
@@ -160,12 +150,8 @@ async function after(e: Env, f: Found, p: MarketingEventEffect,
 }
 
 async function payer(e: Env, client: string, chargeId: string) {
-  const plans = await e.ports.store.list(client, "plan-approval",
-    (a) => a.charge === chargeId);
   const tops = await e.ports.store.list(client, "top-up",
     (a) => a.charge === chargeId);
-  const by = plans.ok && plans.records[0]
-    ? plans.records[0].record.approvedBy
-    : tops.ok && tops.records[0] ? tops.records[0].record.requestedBy : null;
-  return by;
+  return tops.ok && tops.records[0]
+    ? tops.records[0].record.requestedBy : null;
 }

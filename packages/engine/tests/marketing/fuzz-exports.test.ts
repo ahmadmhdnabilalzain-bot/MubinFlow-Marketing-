@@ -4,7 +4,6 @@ import { INHERITED } from "./inherited";
 import * as release from "../../src/marketing/release";
 import * as carry from "../../src/marketing/carry-out";
 import * as cover from "../../src/marketing/standing-cover";
-import * as plan from "../../src/marketing/standing-plan";
 import * as spend from "../../src/marketing/spend";
 import * as due from "../../src/marketing/due";
 import * as statusRelease from "../../src/marketing/status-release";
@@ -12,7 +11,7 @@ import * as statusRelease from "../../src/marketing/status-release";
 /** Every export of every file this unit owns, found by iterating the
  * modules, so a new export is fuzzed without anyone adding it here. */
 const modules: Record<string, Record<string, unknown>> = { release, carry,
-  cover, plan, spend, due, statusRelease };
+  cover, spend, due, statusRelease };
 type Fn = (...a: unknown[]) => unknown;
 const fns: [string, Fn][] = Object.entries(modules).flatMap(([file, m]) =>
   Object.entries(m).filter(([, v]) => typeof v === "function")

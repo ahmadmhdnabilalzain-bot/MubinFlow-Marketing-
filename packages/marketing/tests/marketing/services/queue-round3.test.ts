@@ -233,8 +233,8 @@ describe("8. free text is cleaned at the door", () => {
     });
 });
 
-describe("9. a pause needs no fact it cannot read", () => {
-  it("works when the switch says approved and no plan is stored",
+describe("9. the switches need no stored plan", () => {
+  it("pause and review change both work",
     async () => {
       const r = await peopleRig();
       await setSwitch(r, { planApproved: true });
@@ -243,6 +243,6 @@ describe("9. a pause needs no fact it cannot read", () => {
         reason: "check" })).toMatchObject({ ok: true, level: 0 });
       expect(await r.switches.setReview({ session: r.owner,
         client: r.client, review: "off" }))
-        .toMatchObject({ ok: false, code: "facts-missing" });
+        .toMatchObject({ ok: true, level: 0 });
     });
 });

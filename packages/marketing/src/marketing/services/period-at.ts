@@ -40,11 +40,6 @@ export async function marketingPeriodAt(
   ops: Pick<MarketingStoreOps, "list">, client: string,
     day: string): Promise<string | null> {
   const holds = (k: string) => marketingPeriodHas(k, day);
-  const plans = await ops.list(client, "plan-approval",
-    (a) => holds(a.period));
-  if (plans.ok && plans.records.length > 0) {
-    return latestStart(plans.records.map((r) => r.record.period));
-  }
   const budgets = await ops.list(client, "period-budget",
     (b) => budgetHas(b, day));
   if (budgets.ok && budgets.records.length > 0) {

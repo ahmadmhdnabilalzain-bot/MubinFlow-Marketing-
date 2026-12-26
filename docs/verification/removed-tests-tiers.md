@@ -64,5 +64,4 @@ Each is now released by its signing manager; the client only reads it.
 - community-rules with replies the machine sends alone may be released at
   level 2 only; its manager releases at level 0 or 1 and is refused
   (seat-release, arabic-first-walk, m2a-proof, m2a-round2).
-- No "plan-approval" record is written by a payment (switches,
-  audit-consent, queue-round3 §5, proof-m2b).
+- The plan-approval cases are settled: removed-tests-paid-order.md.

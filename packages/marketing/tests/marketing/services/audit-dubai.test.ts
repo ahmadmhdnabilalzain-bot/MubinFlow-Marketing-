@@ -70,8 +70,9 @@ describe("the publishing log of a period", () => {
         allowedBy: { by: "person", release: "r1" } })),
       release: [{ id: "r1", by: { name: "O", role: "client-owner" },
         at: "2026-10-01T00:00:00Z" }],
-      "plan-approval": ["2026-10-01-31d", "2026-12-01-31d"].map(
-        (period) => ({ period })),
+      "signup-order": ["2026-10-01", "2026-12-01"].map((start) => ({
+        id: start, state: "paid", tier: "standard",
+        period: { start, days: 31 } })),
       document: docs };
     const store = { list: async (_c: string, k: string, f?: any) => ({
       ok: true, records: (rows[k] ?? []).filter((r) => !f || f(r))

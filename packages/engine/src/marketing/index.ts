@@ -7,7 +7,6 @@ export * from "./lifecycle";
 export * from "./spend";
 export * from "./standing-cover";
 export * from "./shower";
-export * from "./standing-plan";
 export * from "./carry-out";
 export * from "./due";
 export * from "./plan-size";

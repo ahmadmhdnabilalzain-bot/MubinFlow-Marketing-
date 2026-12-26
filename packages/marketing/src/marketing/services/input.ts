@@ -79,9 +79,6 @@ export const MarketingRenewalIn = z.object({
   client, period, daysBefore: z.number().int().min(0).max(365),
   ownerUserId: userId.optional(),
 });
-/** A plan to look up. Free: none. */
-export const MarketingPlanStateIn = z.object({ client, period });
-
 /** A step to start: the check and the job in one write. Free:
  * job.component. */
 export const MarketingStartIn = z.object({
