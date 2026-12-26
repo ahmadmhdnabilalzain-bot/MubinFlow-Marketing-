@@ -79,7 +79,7 @@ export const silent = (t) => (silentHeld(t)
 
 /** True where nothing more is asked or bought on the talk by itself. */
 export const held = (t) => silentHeld(t) || managerOwes(t)
-  || (waits(t) && spent(t));
+  || (waits(t) && spent(t)) || makerOwes(t)?.silent === true;
 
 /** The talk with its hold released: fresh tries under the same limits,
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held

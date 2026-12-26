@@ -74,14 +74,12 @@ const film = (rewrite, buyer = onRuled, check = YES) => {
   return w;
 };
 
-test('film: a refused rewrite holds, is tried once more, then no more',
+test('film: a refused rewrite is no try: held for the clock, not rebought',
   async () => {
     const w = film(() => ({ ...script('x'), shots: [] }));
-    for (let n = 0; n < 2; n += 1) {
-      await assert.rejects(w.run(), /film-script ruling/);
-    }
-    for (let n = 0; n < 2; n += 1) await w.run();
-    assert.equal(w.ruled(), 2);
+    await assert.rejects(w.run(), /film-script ruling/);
+    for (let n = 0; n < 3; n += 1) await w.run();
+    assert.equal(w.ruled(), 1);
     assert.equal(scriptHolds(w.got).length, 1);
   });
 
@@ -160,15 +158,13 @@ test('film: the same script with its keys turned is not new work',
     assert.equal(scriptHolds(w.got).length, 1);
   });
 
-test('film: an unreadable rewrite counts as a try, and says why',
+test('film: an unreadable rewrite is no try, and says why it holds',
   async () => {
     const w = film((task) => (task.includes(RULING)
       ? 'I will not.' : script('Bread by 6.')));
     await assert.rejects(w.run());
-    await assert.rejects(w.run());
-    await w.run();
-    await w.run();
-    assert.equal(w.ruled(), 2);
+    for (let n = 0; n < 3; n += 1) await w.run();
+    assert.equal(w.ruled(), 1);
     assert.equal(scriptHolds(w.got).length, 1);
   });
 

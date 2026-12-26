@@ -15,8 +15,9 @@ const open = '{"settled":false,"words":"Still long."}';
 const acts = (t) => t.turns.filter((x) => x.kind === 'event'
   && /New work came|Cut/.test(x.text)).length;
 
-test('chat: a crash in the act, then other words: one talk, acted once',
-  async () => {
+test('chat: a throw in the act, then other words: one talk, acted on the clock',
+  async (test) => {
+    test.mock.timers.enable({ apis: ['Date'], now: Date.now() });
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'due-'));
     const ctx = { dir, job: 'j', role: 'account-manager' };
     const say = async (_who, _model, system, task) => {
@@ -41,6 +42,9 @@ test('chat: a crash in the act, then other words: one talk, acted once',
       } });
     await assert.rejects(run('I made it shorter.', 'shorter one'),
       /lost in the act/);
+    // no answer came: not asked again before its time
+    await assert.rejects(run('Once more.', 'again'), /not acted on/);
+    test.mock.timers.setTime(Date.now() + 11 * 60_000);
     const out = await run('Here is another go.', 'quite another reply');
     const { talks } = replyBook(ctx, 'ask');
     assert.equal(talks.length, 1);
