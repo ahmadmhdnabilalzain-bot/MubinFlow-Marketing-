@@ -1,0 +1,8 @@
+Carried faults held: stand-in run, real talk store, held row and release.
+Seats are stand-ins; nothing paid.
+
+✔ mended faults do not close a talk nobody confirmed
+✔ held with one row; after the late yes a rerun makes nothing
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
