@@ -28,6 +28,7 @@
 import { asTalk, setKeepable } from './paid-held.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
@@ -183,7 +184,36 @@ const moved = (t, spec) => !unsettled(t)
     || (spec.handed !== undefined && !t.turns.some((x) => x.kind === 'event'
       && x.text === words(spec.handed, 'the event'))));
 
+/** The print of the work a talk is about, or null where it names none. */
+const workPrint = (spec) => {
+  // called on the spec: some of these read their own object, and a road
+  // that only takes a talk up may hold no work to read
+  let work;
+  try {
+    work = spec.material?.() ?? spec.work?.() ?? spec.shown?.();
+  } catch (e) {
+    if (!(e instanceof TypeError)) throw e;
+  }
+  return work === undefined ? null : printOf(work);
+};
+
+/** The talk that settled this very work, asked the same, or -1: finished
+ * work gets no new number. A new fact is a new finding. */
+const settledOver = (talks, spec) => {
+  if (spec.fact) return -1;
+  const base = spec.id.replace(/#\d+$/, '');
+  const i = talks.findLastIndex((t) => t.id === base
+    || t.id.startsWith(`${base}#`));
+  const last = talks[i];
+  if (!last?.settledOn) return -1;
+  return !unsettled(last) && last.settledOn === workPrint(spec)
+    && (spec.about === undefined || last.question === spec.about.trim())
+    ? i : -1;
+};
+
 async function opened(r, talks, spec, at) {
+  const done = settledOver(talks, spec);
+  if (done >= 0) return done;
   const same = talks.filter((t) => t.id === spec.id
     || t.id.startsWith(`${spec.id}#`));
   const last = same.at(-1);
@@ -301,6 +331,11 @@ export async function settle(talks, spec,
     await kept(talks, i, spec);
     if (m.stop) throw new Error(m.stop);
     if (m.held) break;
+  }
+  const print = talks[i].state === 'confirmed' ? workPrint(spec) : null;
+  if (print && talks[i].settledOn !== print) {
+    talks[i] = { ...talks[i], settledOn: print };
+    await kept(talks, i, spec);
   }
   return talks[i];
 }

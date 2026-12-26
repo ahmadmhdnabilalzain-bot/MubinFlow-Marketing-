@@ -105,4 +105,4 @@ const backOn = (job, seats) => async (t, at) => {
 
 /** A judge's talk goes into its verdict, which the strict contract reads:
  * the tools' own count of askings stays off it. */
-export const plain = ({ asks: _counted, ...t }) => t;
+export const plain = ({ asks: _counted, settledOn: _work, ...t }) => t;

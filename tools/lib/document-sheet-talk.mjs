@@ -5,7 +5,7 @@
 // ruled and both have it.
 import { dataOf, seatSay, seatTalk } from './talk-say.mjs';
 import { alike, ruledWork } from './talk-baseline.mjs';
-import { talkProblems, unsettled } from './talks.mjs';
+import { talkProblems } from './talks.mjs';
 
 export const SEATS = { writer: 'client-onboarding',
   checker: 'account-manager' };
@@ -26,11 +26,6 @@ const clean = (p) => p.lost.length === 0 && p.wrong.length === 0;
  * the writer's lines, keep(raw) -> the facts code keeps, ask }. `held`:
  * { talks, sheet, save }. Returns the sheet the talk ended on. */
 export async function sheetTalk(held, id, name, io) {
-  // the sheet its talk confirmed is not talked over again
-  const last = held.talks.findLast((t) => t.id === id
-    || t.id.startsWith(`${id}#`));
-  if (last && !unsettled(last)
-    && held.settledOn === JSON.stringify(held.sheet)) return held.sheet;
   let points;
   const read = async () => {
     const got = await io.check(held.sheet);
@@ -66,7 +61,5 @@ export async function sheetTalk(held, id, name, io) {
     } });
   const open = talkProblems(held.talks);
   if (open.length) throw new Error(open.join('; '));
-  held.settledOn = JSON.stringify(held.sheet);
-  await held.save?.();
   return held.sheet;
 }

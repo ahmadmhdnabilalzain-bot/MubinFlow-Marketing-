@@ -9,7 +9,7 @@ import { onNewWork } from './talk-ruling.mjs';
 import { dataOf, FORM } from './talk-say.mjs';
 import { askerCheck, bossTalk, nextTalkId, verdictOf }
   from './talk-seat.mjs';
-import { settle, talkProblems, unsettled } from './talks.mjs';
+import { settle, talkProblems } from './talks.mjs';
 
 const WRITER = 'copywriter';
 const DIRECTOR = 'creative-director';
@@ -103,10 +103,6 @@ export const scriptHolds = (got) => [
 export async function settleScript(a) {
   const { got, door = bare, save } = a;
   got.talks ??= [];
-  // the script its talk confirmed is not talked over again
-  const last = got.talks.at(-1);
-  if (last && !unsettled(last) && got.settledOn === JSON.stringify(
-    got.script)) return got;
   const say = seatSay(a.ask, door);
   const boss = bossTalk(say);
   const run = { ...a, door };
@@ -121,9 +117,8 @@ export async function settleScript(a) {
   act: onNewWork(() => got.script,
     (order, t) => ruledOn(run, say, order, t), { free: true }),
   ...boss });
-  if (t.state === 'confirmed') {
+  if (t.state === 'confirmed' && got.unread) {
     delete got.unread;
-    got.settledOn = JSON.stringify(got.script);
     await save?.();
   }
   return got;
