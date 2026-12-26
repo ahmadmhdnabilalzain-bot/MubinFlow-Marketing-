@@ -81,8 +81,14 @@ async function killedAt(kind, story, nth, whole) {
   return true;
 }
 
-/** The kill test of each of `stories` of one kind of preview. */
-export function killTests(kind, stories) {
+/** The writes a part walks: every `of`th from `part`, six at a time. */
+export const pointsFrom = (part, of, batch) => [0, 1, 2, 3, 4, 5]
+  .map((n) => part + 1 + (batch * 6 + n) * of);
+
+/** The kill test of each of `stories` of one kind of preview; `part` of
+ * `of` where one file would run too long (preview-kill-parts.test.mjs
+ * holds the parts to every point). */
+export function killTests(kind, stories, part = 0, of = 1) {
   for (const story of stories) {
     test(`${kind}, ${story}: nothing bought twice, held is told`, async (t) => {
       const whole = await clean(kind, story);
@@ -92,16 +98,16 @@ export function killTests(kind, stories) {
         JSON.stringify(whole));
       assert.equal(rows(whole.dir).length, good ? 0 : 1,
         JSON.stringify([whole, rows(whole.dir)]));
-      let nth = 1;
       let points = 0;
-      for (let more = true; more; nth += 6) {
-        const some = await Promise.all([0, 1, 2, 3, 4, 5].map((n) =>
-          killedAt(kind, story, nth + n, whole)));
+      for (let batch = 0, more = true; more; batch += 1) {
+        const some = await Promise.all(pointsFrom(part, of, batch).map(
+          (nth) => killedAt(kind, story, nth, whole)));
         more = some.every(Boolean);
         points += some.filter(Boolean).length;
       }
-      t.diagnostic(`${kind}, ${story}: ${points} kill points`);
-      assert.ok(nth > 6, 'no write was reached');
+      t.diagnostic(`${kind}, ${story}: ${points} kill points (part ${
+        part + 1} of ${of})`);
+      assert.ok(points > 0, 'no write was reached');
     });
   }
 }
