@@ -102,7 +102,7 @@ describe("the owner's page for signing", () => {
         await p.fill('[data-testid="word"]', "Confirmed");
         await p.click('[data-testid="sign"]');
         await p.waitForURL(/[?]r=ok/, { timeout: 120_000 });
-        expect(await p.innerText("body")).toContain("writing the page");
+        expect(await p.innerText("body")).toContain("Nothing to confirm");
         await p.screenshot({ path: `${OUT}/signed-copy-${name}.png` });
       }
       await ctx.close();

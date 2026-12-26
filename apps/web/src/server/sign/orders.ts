@@ -13,18 +13,16 @@ import { isOwnerSeat } from "../owner/access";
 import type { Seat } from "../seat";
 
 export type OwnerOrder = { order: string; client: string;
-  next: "sign-brief" | "confirm-readback" | "readback-pending" | "none";
+  next: "sign-brief" | "none";
   brief: { version: number; since: string;
     changes: { n: number; said: string }[]; open: string[];
-    text: string; ar: { status: string; text: string } | null } | null;
-  readBack: { status: string; lang: "en" | "ar"; en: string;
-    ar: string } | null };
+    text: string; ar: { status: string; text: string } | null } | null };
 type Out<T> = { ok: true; value: T } | { ok: false; code: string;
   message: string };
 type Tools = {
   ownerView(file: string): OwnerOrder;
   maySign(order: unknown, client: string | null): boolean;
-  ownerSign(file: string, step: "brief" | "readback",
+  ownerSign(file: string,
     who: { typed: string; by: string; client: string | null }):
     Promise<{ ok: boolean; lines: string[] }>;
 };
@@ -85,10 +83,10 @@ Promise<Out<OwnerOrder>> {
   return { ok: true, value: t.ownerView(f) };
 }
 
-/** The typed word on one step: the owner's on our own order, or the
+/** The typed word on the brief: the owner's on our own order, or the
  * order's own client's from their seat. */
 export async function signOrder(seat: Seat, id: string,
-  step: "brief" | "readback", word: string): Promise<Out<true>> {
+  word: string): Promise<Out<true>> {
   const f = fileOf(id);
   const theirs = f !== undefined && seat.client !== null
     && seat.client === (orderAt(f) as { client?: string }).client;
@@ -100,7 +98,7 @@ export async function signOrder(seat: Seat, id: string,
   const client = theirs ? seat.client : null;
   if (!t.maySign(orderAt(f), client)) return notYours();
   if (word.trim() === "") return no("wrong-word", "type the word");
-  const r = await t.ownerSign(f, step,
+  const r = await t.ownerSign(f,
     { typed: word, by: seat.signer.name, client });
   if (r.ok) return { ok: true, value: true };
   const why = r.lines.join(" ");

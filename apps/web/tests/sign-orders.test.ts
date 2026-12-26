@@ -47,7 +47,7 @@ describe("the owner's page for signing", () => {
       expect(await ownerOrders(s)).toMatchObject({ ok: false,
         code: "not-found" });
       expect(await ownerOrder(s, ID)).toMatchObject({ ok: false });
-      expect(await signOrder(s, ID, "brief", "Confirmed"))
+      expect(await signOrder(s, ID, "Confirmed"))
         .toMatchObject({ ok: false, code: "not-found" });
     }
   });
@@ -67,7 +67,7 @@ describe("the owner's page for signing", () => {
     async () => {
       const before = text();
       for (const word of ["", "   ", "banana"]) {
-        expect(await signOrder(owner, ID, "brief", word))
+        expect(await signOrder(owner, ID, word))
           .toMatchObject({ ok: false, code: "wrong-word" });
       }
       expect(text()).toBe(before);
@@ -76,10 +76,6 @@ describe("the owner's page for signing", () => {
       expect(act).toMatch(/form\.get\("word"\)/);
       expect(act).toMatch(/requireOwner\(\)/);
     });
-  it("the page cannot be confirmed before the brief", async () => {
-    expect(await signOrder(owner, ID, "readback", "Confirmed"))
-      .toMatchObject({ ok: false, code: "not-ready" });
-  });
   it("planted: a client's order is refused aloud to the owner's page",
     async () => {
       const before = text();
@@ -90,10 +86,7 @@ describe("the owner's page for signing", () => {
         role: "operator" } } as never;
       const no = { ok: false, code: "not-yours",
         message: expect.stringMatching(/only that client can sign/) };
-      for (const step of ["brief", "readback"] as const) {
-        expect(await signOrder(named, ID, step, "Confirmed"))
-          .toMatchObject(no);
-      }
+      expect(await signOrder(named, ID, "Confirmed")).toMatchObject(no);
       expect(await ownerOrder(named, ID)).toMatchObject(no);
       expect(await ownerOrders(named)).toEqual({ ok: true, value: [] });
       expect(JSON.parse(text()).signed).not.toContain("client-brief");
@@ -106,9 +99,9 @@ describe("the owner's page for signing", () => {
       const seatOf = (client: string) => ({ session: "s", client,
         reader: "client" as const, signer: { userId: "u", name: "Noor",
           role: "owner" } }) as never;
-      expect(await signOrder(seatOf("other-co"), ID, "brief", "Confirmed"))
+      expect(await signOrder(seatOf("other-co"), ID, "Confirmed"))
         .toMatchObject({ ok: false, code: "not-found" });
-      expect(await signOrder(seatOf(ID), ID, "brief", "Confirmed"))
+      expect(await signOrder(seatOf(ID), ID, "Confirmed"))
         .toEqual({ ok: true, value: true });
       process.env["MF_JOBS_ROOT"] = root;
     });
@@ -116,7 +109,7 @@ describe("the owner's page for signing", () => {
     const door = await import(/* @vite-ignore */ pathToFileURL(path.join(
       REPO, "tools/lib/model-door.mjs")).href);
     expect(() => door.briefOf(ID, root, REPO)).toThrow(/not signed/);
-    expect(await signOrder(owner, ID, "brief", "Confirmed"))
+    expect(await signOrder(owner, ID, "Confirmed"))
       .toEqual({ ok: true, value: true });
     const log = fs.readFileSync(path.join(root, ID, "order.json.store",
       "store", `${ID}.jsonl`), "utf8");
@@ -124,6 +117,6 @@ describe("the owner's page for signing", () => {
     const b = door.briefOf(ID, root, REPO);
     expect(b.version).toBe(1);
     const v = await ownerOrder(owner, ID);
-    expect(v.ok && v.value.next).toBe("readback-pending");
+    expect(v.ok && v.value.next).toBe("none");
   });
 });

@@ -1,14 +1,11 @@
-// LEDGER 4te: the owner's two typed words as app functions, on the made
+// LEDGER 4te: the typed word on a brief as app functions, on the made
 // order in a temp folder (test word only): wrong word refused, nothing
-// changes, the view shows the brief first and the read-back only when
-// current.
+// changes, the view shows the brief until it is signed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  ownerSign, ownerView, readBackCurrent,
-} from './lib/owner-sign.mjs';
+import { ownerSign, ownerView } from './lib/owner-sign.mjs';
 import { briefOf } from './lib/model-door.mjs';
 import { madeAwaitingBrief } from './lib/made-order.mjs';
 
@@ -23,48 +20,29 @@ async function ourOrder() {
   return f;
 }
 
-test('the view shows the brief first, the read-back page not yet', async () => {
+test('the view shows the waiting brief', async () => {
   const v = ownerView(await copyOrder());
   assert.equal(v.next, 'sign-brief');
   assert.equal(v.brief.version, 1);
-  assert.equal(v.readBack, null);
 });
 
 test('a wrong word signs nothing', async () => {
   const f = await copyOrder();
   const before = fs.readFileSync(f, 'utf8');
-  const r = await ownerSign(f, 'brief', { typed: 'banana', by: 'Noor',
+  const r = await ownerSign(f, { typed: 'banana', by: 'Noor',
     client: THEIRS });
   assert.equal(r.ok, false);
   assert.match(r.lines.join(' '), /signoff-wrong-word/);
   assert.equal(fs.readFileSync(f, 'utf8'), before);
 });
 
-test('the read-back refuses a word while the page is not current', async () => {
-  const f = await copyOrder();
-  const r = await ownerSign(f, 'readback', { typed: 'Confirmed',
-    by: 'Noor', client: THEIRS });
-  assert.equal(r.ok, false);
-  assert.match(r.lines[0], /not ready/);
-});
-
-test('a page made before the brief was signed is not current', async () => {
-  const o = { readBack: { status: 'awaiting-client',
-    at: '2026-12-20T05:00:00.000Z' }, awaiting: [],
-  records: [{ artifact: 'client-brief', kind: 'sign-off', typed: 'x',
-    at: '2026-12-20T10:00:00.000+04:00' }] };
-  assert.equal(readBackCurrent(o), false);
-  o.readBack.at = '2026-12-20T07:00:00.000Z';
-  assert.equal(readBackCurrent(o), true);
-});
-
 const signed = async (f, who) => {
-  const r = await ownerSign(f, 'brief', { typed: 'Confirmed', ...who });
+  const r = await ownerSign(f, { typed: 'Confirmed', ...who });
   assert.equal(r.ok, true, r.lines.join('\n'));
   const o = JSON.parse(fs.readFileSync(f, 'utf8'));
   assert.ok(o.signed.includes('client-brief'));
   assert.ok(!o.awaiting.some((a) => a.artifact === 'client-brief'));
-  assert.equal(ownerView(f).next, 'readback-pending');
+  assert.equal(ownerView(f).next, 'none');
   // the signed brief is one the model door takes, changes and all
   assert.equal(briefOf(o.orderId, path.dirname(f)).amendments,
     o.amendments.length);
@@ -86,18 +64,16 @@ test('nobody else signs a client\'s brief, whatever their name', async () => {
   const before = fs.readFileSync(f, 'utf8');
   for (const who of [{ by: 'Test owner' }, { by: 'Mariam' },
     { by: 'Noor', client: 'other-co' }]) {
-    for (const step of ['brief', 'readback']) {
-      const r = await ownerSign(f, step, { typed: 'Confirmed', ...who });
-      assert.equal(r.ok, false, `${step} by ${JSON.stringify(who)}`);
-      assert.match(r.lines[0], /sign-not-your-order/);
-    }
+    const r = await ownerSign(f, { typed: 'Confirmed', ...who });
+    assert.equal(r.ok, false, JSON.stringify(who));
+    assert.match(r.lines[0], /sign-not-your-order/);
   }
   assert.equal(fs.readFileSync(f, 'utf8'), before);
 });
 
 test('another client\'s seat signs nothing of ours', async () => {
   const f = await ourOrder();
-  const r = await ownerSign(f, 'brief', { typed: 'Confirmed', by: 'Noor',
+  const r = await ownerSign(f, { typed: 'Confirmed', by: 'Noor',
     client: 'other-co' });
   assert.match(r.lines[0], /sign-not-your-order/);
 });

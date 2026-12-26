@@ -25,7 +25,7 @@ type Out = { ok: boolean; code?: string };
 type Tools = {
   siteDocsView(file: string): SiteDocs;
   approveSiteDocs(file: string, a: { typed: string; by: string;
-    client?: string;
+    client?: string | null;
     shown: Record<string, string> }): Promise<Out>;
   askDocChange(file: string, artifact: string, a: { note: string;
     by: string; shown: Record<string, string> }): Promise<Out>;
