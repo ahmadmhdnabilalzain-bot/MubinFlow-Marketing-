@@ -225,7 +225,7 @@ async function reviewedAll(run, made) {
   for (const first of made) {
     const had = closedOn(kept.talks,
       `${run.ctx.jobNumber}/module/${first.id}`, first.code);
-    if (had?.dropped) return droppedBy(run, first);
+    if (had?.dropped) return droppedBy(first);
     if (had) {
       passed.push(first);
       continue;
@@ -235,7 +235,7 @@ async function reviewedAll(run, made) {
     if (open.length) return open.map((f) => `interaction: ${f}`);
     // other code since a ruling against it: the module goes on
     if (ruledStop(got.talk)) {
-      if (!ruledMet(got.talk)) return droppedBy(run, first);
+      if (!ruledMet(got.talk)) return droppedBy(first);
     }
     passed.push(got.made);
   }
@@ -244,13 +244,13 @@ async function reviewedAll(run, made) {
       .toISOString().slice(0, 10), order: 'a website order', bytes: m.js
       .length }, m.code, run.deps.catalogueRoot);
   }
-  run.waiting.drop();
+  // the same code is never written or reviewed again
+  run.waiting.put(passed.map((m) => ({ ...m, edited: false, filed: true })));
   return [];
 }
 
-/** The ruling ends the module: nothing of it waits any longer. */
-function droppedBy(run, first) {
-  run.waiting.drop();
+/** The ruling ends the module; it stays kept, so a later run writes none. */
+function droppedBy(first) {
   return [`interaction: the ruling drops the module ${first.id}`];
 }
 
@@ -281,8 +281,8 @@ export async function checkWithModules(ctx, deps, plan, file, root) {
 async function madeAndReviewed(at) {
   const { ctx, deps, plan, file, root, models } = at;
   const waiting = modulesWaiting(talkFileOf(ctx, file), plan);
-  let made = waiting.get();
-  let last = made ? await putBack(deps, plan, made, file, root) : [];
+  let { made, faults: last } = await putBack(at, waiting,
+    talksAt(talkFileOf(ctx, file)).talks);
   for (let n = 1; !made && n <= TRIES; n += 1) {
     const got = await attempt(ctx, deps, plan, file, root, last, models);
     last = got.faults;

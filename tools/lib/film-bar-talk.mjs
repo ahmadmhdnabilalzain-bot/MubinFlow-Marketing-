@@ -115,7 +115,7 @@ export async function barTalk(a) {
   const over = last?.state === 'confirmed' && last.ruler
     && last.stands !== false;
   const talk = over ? last : await settle(record.talks,
-    spec(a, nextTalkId(record.talks, 'film-bar')));
+    spec(a, nextTalkId(record.talks, `film-bar/${a.id}`)));
   if (a.changed) return { remake: true };
   const ruling = rulingOf(talk);
   // a ruled talk one side never confirmed holds the film, whatever it ruled
