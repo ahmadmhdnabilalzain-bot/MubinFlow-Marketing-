@@ -317,3 +317,12 @@ test('media-review: a run that died leaves no row for a closed talk',
     await w.run('light', 'Reads well.\nVerdict: pass');
     assert.deepEqual(w.rows(), []);
   });
+
+test('media-review: a short line of the refusal does not spoil a reason',
+  async () => {
+    const w = reviews();
+    await w.run('dark', 'Read.\nVerdict: returned');
+    const got = await w.run('dark', 'Withdrawn: yes\nBecause: it reads at '
+      + 'full size.\nVerdict: pass');
+    assert.equal(reviewTalkFault(got.line), '');
+  });

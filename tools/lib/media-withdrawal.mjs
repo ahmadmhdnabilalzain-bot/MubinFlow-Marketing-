@@ -17,13 +17,17 @@ const words = (s) => (s.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [])
 const said = (why) => why.split(/[\n.!?؟]+/).map(words)
   .filter((s) => s && !s.startsWith('verdict'));
 
+/** Whole words only: `part` stands inside `all`. */
+const within = (part, all) => ` ${all} `.includes(` ${part} `);
+
 /** True where the review takes its finding back: "Withdrawn: yes", and a
  * reason of its own that is more than a refusal handed back. */
 function withdrawn(text, refusals) {
   if (words(field(text, 'Withdrawn')) !== 'yes') return false;
   const why = words(field(text, 'Because').replace(/<[^>]*>/g, ''));
   return why.split(' ').length >= 3 && !refusals.flatMap(said)
-    .some((s) => s.includes(why) || why.includes(s));
+    .some((s) => within(why, s)
+      || (s.split(' ').length >= 3 && within(s, why)));
 }
 
 /** Notes a returned take; for a pass, what that take's refusals allow:
