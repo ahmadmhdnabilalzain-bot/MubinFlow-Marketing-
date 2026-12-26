@@ -41,8 +41,11 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   rec.held = [];
   for (const row of r.held) {
     const was = before.find((h) => h.matter === row.matter);
+    // "go on" used the alarm up: still held, it is told on a new one
+    const spent = was !== undefined && !was.stopped
+      && (await alarmOf(e, client, was.alarm))?.answer?.reply?.do === "go-on";
     // a row whose words changed since its alarm is told again
-    if (was && !(row.history && was.said !== row.at)) {
+    if (was && !spent && !(row.history && was.said !== row.at)) {
       rec.held.push(note(was.alarm, row, at, was));
       await toldUp(e, client, was.alarm, row, at);
       continue;
@@ -59,7 +62,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
       `job ${job}`, `job ${job}: ${row.why}`, row.at, "run")) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
-    rec.held.push(note(subject, row, at));
+    rec.held.push(note(subject, row, at, spent ? was : undefined));
     await toldUp(e, client, subject, row, at);
   }
   // a matter no longer held closes its row by itself
