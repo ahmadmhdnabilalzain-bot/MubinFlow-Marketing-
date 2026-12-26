@@ -11,14 +11,15 @@ import { refuseByWishes } from './lib/wish-checks.mjs';
 const WISH = { say: 'Never mock a rival.' };
 const PIECE = { caption: 'Come and try it' };
 
-function judge(answer = '{"broken":[]}') {
+const KEPT = '{"broken":[],"kept":[1]}';
+function judge(answer = KEPT) {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wk-')),
     'talks', 'wish-passed.json');
   const calls = [];
-  const run = (piece = PIECE, wishes = [WISH]) => refuseByWishes({ piece,
-    wishes, file, model: 'm', ask: async () => {
+  const run = (piece = PIECE, wishes = [WISH], now) => refuseByWishes({
+    piece, wishes, file, model: 'm', now, ask: async () => {
       calls.push(1);
-      return { text: answer };
+      return { text: typeof answer === 'function' ? answer() : answer };
     } });
   return { run, calls, file };
 }
@@ -30,22 +31,58 @@ test('the same piece and wishes are judged once', async () => {
 });
 
 test('a changed piece or a new wish is judged again', async () => {
-  const j = judge();
+  let n = 0;
+  const j = judge(() => ((n += 1) === 3
+    ? '{"broken":[],"kept":["wish 1",2]}' : KEPT));
   await j.run();
   await j.run({ caption: 'Come and see us' });
   await j.run(PIECE, [WISH, { say: 'No puns.' }]);
   assert.equal(j.calls.length, 3);
 });
 
-test('a refusal or an unread answer is not kept', async () => {
-  for (const answer of ['{"broken":[{"n":1,"why":"it mocks"}]}', 'sorry']) {
-    const j = judge(answer);
-    await j.run();
-    assert.ok((await j.run()).length);
-    assert.equal(j.calls.length, 2);
-  }
+test('a refusal is not kept', async () => {
+  const j = judge('{"broken":[{"n":1,"why":"it mocks"}]}');
+  await j.run();
+  assert.equal((await j.run()).length, 1);
+  assert.equal(j.calls.length, 2);
 });
 
+test('a wish number in words is read where it was put', async () => {
+  const j = judge('{"broken":[{"n":"wish 1","why":"it mocks"}]}');
+  assert.match((await j.run())[0], /Never mock a rival.*it mocks/);
+});
+
+const AT = '2026-12-26T08:00:00.000Z';
+const at = (min) => () => new Date(Date.parse(AT) + min * 60_000)
+  .toISOString();
+const UNREAD = ['{}', '{"error":"I cannot judge"}',
+  '{"broken":"yes, wish 1"}', '{"broken":[{"n":"wish 7"}]}',
+  '{"broken":[]}', 'sorry'];
+
+for (const reply of UNREAD) {
+  test(`${reply} is no pass: asked on the clock, never filed`,
+    async () => {
+      let text = reply;
+      const j = judge(() => text);
+      const held = () => assert.rejects(j.run(PIECE, [WISH], at(0)),
+        /no answer that can be read/);
+      await held();
+      assert.equal(j.calls.length, 3);
+      const file = () => JSON.parse(fs.readFileSync(j.file, 'utf8'));
+      assert.deepEqual(file().passed ?? [], []);
+      const [t] = file().talks;
+      assert.equal(t.turns.at(-1).silent, true);
+      // nothing is bought before the slot
+      await assert.rejects(j.run(PIECE, [WISH], at(9)), /held/);
+      assert.equal(j.calls.length, 3);
+      await assert.rejects(j.run(PIECE, [WISH], at(11)), /no answer/);
+      assert.equal(j.calls.length, 4);
+      text = KEPT;
+      assert.deepEqual(await j.run(PIECE, [WISH], at(75)), []);
+      assert.deepEqual(file().talks, []);
+      assert.equal(file().passed.length, 1);
+    });
+}
 test('pieces judged side by side keep each other\'s passes', async () => {
   const j = judge();
   const three = ['one', 'two', 'three'].map((caption) => ({ caption }));
@@ -55,4 +92,15 @@ test('pieces judged side by side keep each other\'s passes', async () => {
   assert.equal(j.calls.length, 3);
   const file = JSON.parse(fs.readFileSync(j.file, 'utf8'));
   assert.equal(file.passed.length, 3);
+});
+
+test('a mark filed under the old reading does not count', async () => {
+  const j = judge();
+  const { markOf } = await import('./lib/really-changed.mjs');
+  fs.mkdirSync(path.dirname(j.file), { recursive: true });
+  fs.writeFileSync(j.file, JSON.stringify({ passed: [markOf({
+    wishes: [WISH.say], shown: { words: ['Come and try it'],
+      picture: undefined, slides: undefined } })] }));
+  await j.run();
+  assert.equal(j.calls.length, 1);
 });

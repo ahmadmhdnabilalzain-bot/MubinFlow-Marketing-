@@ -737,7 +737,8 @@
    "opener": "the creative director, as wish judge",
    "answerer": "the copywriter",
    "confirm": "the judge reads the mended piece and finds no breach",
-   "sites": ["tools/lib/wish-checks.mjs"]
+   "sites": ["tools/lib/wish-checks.mjs",
+    "tools/lib/wish-judge.mjs"]
   },
   {
    "id": "document-sheet",

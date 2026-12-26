@@ -107,7 +107,7 @@ test('the judge refuses a numbered breach and an empty answer', async () => {
   assert.match(found[0], /dancing key/);
   const none = await judgeWishes({ ask: ask('no idea'), wishes,
     piece: piece('x') });
-  assert.match(none[0], /not shown unchecked/);
+  assert.equal(none, undefined);
 });
 
 test('the judge is not paid for a piece code refuses', async () => {
