@@ -31,9 +31,12 @@ function swapped(v, [from, to]) {
   return typeof v === 'string' ? flat : JSON.parse(flat);
 }
 
+/** Probes whose stand-in maker makes its own new work: left as made. */
+const OWN = new Set(['interaction-score']);
 /** `v` as new work, shaped as it came; `shaped` puts a read reply back. */
 export function renewed(v, n, shaped) {
   const probe = process.argv[2];
+  if (OWN.has(probe)) return v;
   if (SWAPPED[probe]) return swapped(v, SWAPPED[probe]);
   const said = typeof v === 'string' ? json(v) : json(v?.text);
   if (said && typeof said === 'object') return shaped(v, more(said, n));

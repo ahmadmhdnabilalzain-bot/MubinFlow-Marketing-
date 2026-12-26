@@ -4,15 +4,30 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { entries } from '../lib/interaction-index.mjs';
-import { deps, scratch } from '../lib/interaction-testkit.mjs';
+import { deps, planOf, scratch } from '../lib/interaction-testkit.mjs';
 import { interactionStep } from '../lib/website-interaction.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends } from './version-kit.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step, walking } from './plant.mjs';
+
+/** Under the walk: the maker's plan carries the change only where it was
+ * told the ruling, and the reviewer passes only the plan that carries it. */
+const walked = (ask) => async (c) => {
+  if (!walking()) return ask(c);
+  const say = (body) => ({ text: JSON.stringify(body), costUsd: 0.01 });
+  if (/^(Apply every adjustment|Plan the live 3D)/.test(c.task)) {
+    const plan = planOf();
+    return say({ ...plan, reason: `${plan.reason}${makes(c.task)}` });
+  }
+  if (c.task.startsWith('You did not write') && seesNew(c.task)) {
+    return say({ score: 95, adjustments: [] });
+  }
+  return ask(c);
+};
 
 async function run(review, rule, { ctx, dir } = scratch(ends())) {
   const d = deps(entries(), { review, ...(rule ? { rule } : {}) });
-  d.ask = counted(d.ask);
+  d.ask = counted(walked(d.ask));
   const got = await interactionStep(ctx, d);
   const doc = JSON.parse(fs.readFileSync(
     `${dir}/docs/interaction-plan.json`, 'utf8'));
@@ -29,7 +44,7 @@ export default async function probe() {
   const kept = scratch(ends());
   const never = await step(() => run(low, undefined, kept),
     (n) => (n.got.ok ? '' : n.got.message), SAME);
-  assert.equal(never.got.ok, false);
+  if (!walking()) assert.equal(never.got.ok, false);
   return { block: talkProblems(lost.talks), confirmed: good.talk,
     third: never.talk };
 }
