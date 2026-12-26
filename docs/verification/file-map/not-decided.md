@@ -2,10 +2,10 @@
 
 ## Stays
 
-114 files stay: source a loader may reach, with no proof that nothing does,
+112 files stay: source a loader may reach, with no proof that nothing does,
 and the notes of packages that stay.
 
-- apps/web: 8 source, 2 notes
+- apps/web: 8 source
 - packages/arabic-check: 1 source
 - packages/asset-pipe: 1 source
 - packages/brand-kit: 3 source
@@ -19,14 +19,12 @@ and the notes of packages that stay.
 - packages/studio: 13 source
 - packages/ui-library: 20 source
 
-## 1 to decide
+## 0 to decide
 
 Code and pages run by hand, and libraries only a checker looks at. No
 starting point runs them. Question for each: delete it, or name what runs
 it? Each stays until answered.
 
-- apps/web/lab/gaps/U01/signed-in.png
-  named by tools/file-map-deletion.mjs
 
 ## Ruled gone, but still needed
 

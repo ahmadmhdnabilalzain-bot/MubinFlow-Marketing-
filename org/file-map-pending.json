@@ -1,8 +1,5 @@
 {"note":"Unused or not decided, unread by the lead. Only shrinks.",
 "dirs":[
-["apps/web",
-".gitignore",
-"AGENTS.md"],
 ["apps/web/lab/gaps/U01",
 "signed-in.png"],
 ["apps/web/scripts",

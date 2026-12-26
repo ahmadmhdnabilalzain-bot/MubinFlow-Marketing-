@@ -18,7 +18,7 @@ const RECORDS = /\.(json|jsonl|txt|md|html)$/;
 const GUIDE = /^(agents|skills|\.claude|docs\/standards)\/|^CLAUDE\.md$/;
 /** Registers that name every file: naming there is no use. */
 const INDEXES = new RegExp('^org/(file-map|file-reads|kept-by-owner)'
-  + '|^tools/large-files|line-audit|audit-read');
+  + '|^tools/large-files|^docs/.*(line-audit|audit-read)');
 const TOKEN = /(?:\.{0,2}\/)?[\w@.[\]()*-]+(?:\/[\w@.[\]()*-]+)*/g;
 
 const TESTS = new RegExp(String.raw`\.(test|spec)\.\w+$`

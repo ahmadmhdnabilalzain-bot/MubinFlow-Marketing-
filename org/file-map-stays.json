@@ -59,7 +59,9 @@
   "tools/*.test.mjs",
   "packages/*/README.md",
   "packages/*/.gitignore",
-  "apps/arabic-attest.md"
+  "apps/arabic-attest.md",
+  "apps/web/.gitignore",
+  "apps/web/AGENTS.md"
  ],
  "gone": [
   "apps/web/scripts/**",
@@ -67,6 +69,7 @@
   "packages/*/scripts/**",
   "packages/*/proof/**",
   "packages/site-runtime/demo/**",
-  "docs/briefs/site-v3-client/runs/**"
+  "docs/briefs/site-v3-client/runs/**",
+  "apps/web/lab/gaps/U01/signed-in.png"
  ]
 }

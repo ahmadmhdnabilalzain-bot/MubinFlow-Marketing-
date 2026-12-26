@@ -5506,8 +5506,6 @@
 "licence-file.test.mjs",
 "lifecycle-order.test.mjs",
 "lifecycle.test.mjs",
-"line-audit-generated.test.mjs",
-"line-audit-git.test.mjs",
 "logo-bans-routes.test.mjs",
 "logo-bans.test.mjs",
 "logo-brief.test.mjs",

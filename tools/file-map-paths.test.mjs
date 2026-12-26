@@ -93,3 +93,13 @@ test('an address that is only holes and a query names no file', () => {
   assert.deepEqual(edgesOf(repoOf(Object.keys(files), (p) => files[p]),
     'src/main.ts').out, []);
 });
+
+test('a script whose name is like a register still has its imports', () => {
+  const files = { 'tools/line-audit.test.mjs': "import './line-audit.mjs';",
+    'tools/line-audit.mjs': '', 'docs/x/line-audit/1.md': 'tools/a.mjs',
+    'tools/a.mjs': '' };
+  const repo = repoOf(Object.keys(files), (p) => files[p]);
+  assert.deepEqual(edgesOf(repo, 'tools/line-audit.test.mjs').out
+    .map((e) => e.to), ['tools/line-audit.mjs']);
+  assert.deepEqual(edgesOf(repo, 'docs/x/line-audit/1.md').out, []);
+});
