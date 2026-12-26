@@ -30,6 +30,7 @@ async function read(period: string, version?: number) {
     artifact: DOC, ...(version ? { version } : {}) } as never) as
     { ok: boolean; message: string; output?: any };
   expect(a.ok, a.message).toBe(true);
+  expect(a.output.period).toBeDefined();
   const l = await r.ports.store.list(CLIENT, "consult",
     (c) => c.channel === "hand-over");
   return { text: JSON.stringify(a.output),
@@ -59,14 +60,60 @@ describe("never a neighbour's month", () => {
   it("gives a January step no December plan", async () => {
     expect(await find([[PERIOD, undefined]], { period: NEXT })).toBeNull();
   });
-  it("never guesses an order's document for a run with no order",
-    async () => {
-      const docs = rows([[NEXT, "C-0001-J001"]]);
-      expect(marketingPickDoc(await list(docs), { artifact: DOC,
-        period: NEXT })).toBeNull();
-      expect(await find([[NEXT, "C-0001-J001"]], { period: NEXT }))
-        .not.toBeNull();
-      expect(await find([[NEXT, "C-0001-J001"], [NEXT, "C-0001-J002"]],
-        { period: NEXT })).toBeNull();
+  it("takes the only order's document for a run with no order, and none "
+    + "where several orders have one", async () => {
+      const pick = async (docs: [string, string][]) => marketingPickDoc(
+        await list(rows(docs)), { artifact: DOC, period: NEXT });
+      expect((await pick([[NEXT, "C-0001-J001"]]))?.record)
+        .toMatchObject({ jobNumber: "C-0001-J001" });
+      expect(await pick([[NEXT, "C-0001-J001"], [NEXT, "C-0001-J002"]]))
+        .toBeNull();
     });
+});
+
+describe("a record is read up to the task's own period", () => {
+  const log = (periods: string[]) => periods.map((period) => ({
+    record: { period, envelope: { artifact: "learning-log",
+      version: 1 } } })) as never;
+  const pick = (periods: string[]) => (marketingPickDoc(log(periods),
+    { artifact: "creative-brief", period: PERIOD }) as
+    { record: { period: string } } | null)?.record.period;
+  it("reads the latest before, never a later one", () => {
+    expect(pick(["2026-10-01-31d", "2026-11-01-30d", NEXT]))
+      .toBe("2026-11-01-30d");
+    expect(pick([NEXT])).toBeUndefined();
+  });
+});
+
+describe("several orders, no order on the run", () => {
+  it("is one row that names them, and the read says so", async () => {
+    const r = await m2aRig();
+    for (const [v, job] of [[1, "C-0001-J001"], [2, "C-0001-J002"]] as const) {
+      await r.ports.store.create(CLIENT, "job", { client: CLIENT,
+        number: job, n: v, kind: "other", title: job,
+        openedBy: { kind: "system", id: "test" },
+        openedAt: "2026-12-06T09:00:00.000Z" } as never);
+      await storeDoc(r, DOC, v, "signed-off", signed, CLIENT, false,
+        undefined, { jobNumber: job });
+    }
+    const task = { id: crypto.randomUUID(), client: CLIENT,
+      agent: "copywriter" as never, artifact: "copy-deliverable" as never,
+      step: "start", version: 1, todo: "Write it.", period: PERIOD,
+      createdAt: "2026-12-06T09:00:00.000Z", state: "running" as const,
+      builtFrom: [] };
+    await r.ports.store.create(CLIENT, "task", task);
+    const host = r.tools.forRun({ client: CLIENT, agent: task.agent, task,
+      step: { kind: "start", artifact: task.artifact, version: 1,
+        period: PERIOD, by: task.agent } as never });
+    for (let n = 0; n < 2; n++) {
+      const a = await host.call("artifact_read" as never,
+        { client: CLIENT, artifact: DOC } as never) as
+        { ok: boolean; message: string };
+      expect(a.ok).toBe(false);
+      expect(a.message).toContain("C-0001-J001, C-0001-J002");
+    }
+    const l = await r.ports.store.list(CLIENT, "alarm");
+    expect(l.ok && l.records.filter((x) =>
+      x.record.subject.startsWith("which-order"))).toHaveLength(1);
+  });
 });

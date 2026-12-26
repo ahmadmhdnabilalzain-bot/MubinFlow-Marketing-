@@ -1,8 +1,9 @@
 // The one choice of a stored document, for every reader. A run of an
-// order takes its own order's, else one of no order. A plan of a month
-// or a week is its own month's: never a neighbour's. Then: the one of
-// its step, key and period, its own period, the latest before it, the
-// highest version.
+// order takes its own order's, else one of no order. A run with no order
+// takes the only order's; where several have one, it takes none. A plan
+// of a week or a month is its own period's; a record is the latest up to
+// the task's period. Then: the one of its step, key and period, its own
+// period, the latest before it, the highest version.
 import type { MarketingStoredDocument } from "@payroll/contract";
 import { marketingLifecycleRow } from "@payroll/engine/marketing";
 
@@ -12,27 +13,33 @@ export type MarketingDocAt = { artifact: string;
 
 type Row = { record: MarketingStoredDocument };
 
-const oneDocument = ({ record: d }: Row) => `${d.key} ${d.period}`;
-
-// A run with no order never guesses an order's document: it has the one
-// it names exactly, or a document that began under no order.
-function noOrder<T extends Row>(rows: readonly T[], named: boolean): T[] {
-  if (named && rows.length === 1) return [...rows];
-  const free = new Set(rows.filter((r) => r.record.jobNumber === undefined)
-    .map(oneDocument));
-  return rows.filter((r) => free.has(oneDocument(r)));
+/** The orders that hold one of these, where a run with no order cannot
+ * choose among them: two or more, else none. */
+export function marketingOrdersAsked<T extends Row>(rows: readonly T[],
+  at: MarketingDocAt): string[] {
+  if (at.jobNumber !== undefined) return [];
+  const of = [...new Set(rows.filter(inPeriod(at))
+    .flatMap((r) => r.record.jobNumber ?? []))].sort();
+  return of.length > 1 ? of : [];
 }
 
-function ofOrder<T extends Row>(rows: readonly T[], named: boolean,
-  job?: string): T[] {
+const inPeriod = (at: MarketingDocAt) => ({ record: d }: Row) => {
+  const holds = marketingLifecycleRow(d.envelope.artifact)?.holds;
+  if (!holds || at.period === undefined || d.period === undefined) {
+    return true;
+  }
+  return holds === "plan" ? d.period === at.period : d.period <= at.period;
+};
+
+function ofOrder<T extends Row>(rows: readonly T[], job?: string): T[] {
+  if (job === undefined) return [...rows];
   const at = (j?: string) => rows.filter((r) => r.record.jobNumber === j);
-  if (job === undefined) return noOrder(rows, named);
   const own = at(job);
   return own.length > 0 ? own : at(undefined);
 }
 
 export function marketingPickDoc<T extends Row>(rows: readonly T[],
-  at: MarketingDocAt, named = false): T | null {
+  at: MarketingDocAt): T | null {
   const rank = ({ record: d }: T) => {
     const keyed = d.envelope.artifact === at.artifact
       || at.key !== undefined;
@@ -40,13 +47,8 @@ export function marketingPickDoc<T extends Row>(rows: readonly T[],
     if (d.period === at.period || d.period === undefined) return 2;
     return at.period !== undefined && d.period < at.period ? 1 : 0;
   };
-  const ofMonth = ({ record: d }: T) => {
-    const cadence = marketingLifecycleRow(d.envelope.artifact)?.cadence;
-    return at.period === undefined || d.period === undefined
-      || d.period === at.period
-      || (cadence !== "monthly" && cadence !== "weekly");
-  };
-  return ofOrder(rows, named, at.jobNumber).filter(ofMonth).sort((a, b) =>
+  if (marketingOrdersAsked(rows, at).length > 0) return null;
+  return ofOrder(rows.filter(inPeriod(at)), at.jobNumber).sort((a, b) =>
     rank(b) - rank(a)
     || (b.record.period ?? "").localeCompare(a.record.period ?? "")
     || b.record.envelope.version - a.record.envelope.version)[0] ?? null;
