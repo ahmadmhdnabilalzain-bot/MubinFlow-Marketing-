@@ -141,3 +141,43 @@ test('"stands" does not cover another fault on a changed page', async () => {
   assert.ok(w.talks().some((x) => x.state !== 'confirmed'), 'no talk');
   assert.ok(read(w.file));
 });
+
+test('who asked is told at the prompt and in the filed document',
+  async () => {
+    const { pointsOf } = await import('./lib/site-copy-points.mjs');
+    const { revised } = await import('./lib/site-revise.mjs');
+    const { withAsks } = await import('./lib/make-site-docs.mjs');
+    const talk = 'contact-check:copywriter@1|b|';
+    const whole = 'en/index.html: Vague call. The manager ruled: Plain words.';
+    const order = { contactTalks: [{ id: talk, said: whole }] };
+    const before = { version: 1, ledger: [], openItems: [
+      { item: `Our contact check asks: Vague call (talk ${talk})`,
+        owner: 'copywriter' },
+      { item: 'The client asks: Say Dubai first', owner: 'account-manager' }] };
+    assert.deepEqual(pointsOf(before, order).map((p) => p.text), [
+      `Our contact check asks: ${whole}`,
+      'The client asks: Say Dubai first']);
+    assert.deepEqual(withAsks({}, before, order), {
+      clientAsks: ['Say Dubai first'], ourContactCheckAsks: [whole] });
+    let asked = '';
+    const done = 'The call now says what it does.';
+    const seat = async (spec) => {
+      asked = spec.task;
+      return JSON.stringify({ answers: ['client-1', 'client-2']
+        .map((point) => ({ point, done })) });
+    };
+    const { mkdtempSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { document } = await revised({ seat, order,
+      cacheDir: mkdtempSync(`${tmpdir()}/who-`) }, {}, before,
+    { document: { envelope: { artifact: 'website-copy', openItems: [] },
+      body: {} } });
+    assert.match(asked, /client-1: Our contact check asks: en\/index/);
+    assert.match(asked, /The manager ruled: Plain words\./);
+    assert.ok(!/The client asks: en\/index/.test(asked));
+    const [ours, theirs] = document.envelope.openItems;
+    assert.deepEqual(ours, { owner: 'cro-specialist',
+      item: `Our contact check is answered on talk ${talk}.` });
+    assert.equal(theirs.owner, 'client');
+    assert.equal(order.contactTalks[0].answered, done);
+  });

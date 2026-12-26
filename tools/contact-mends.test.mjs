@@ -261,9 +261,9 @@ test('2,000 characters of ruling reach both seats, once and whole',
       }
     }
     assert.ok(prompts.some((x) => x.text.includes(LONG)), 'never asked');
-    const theirs = document.envelope.openItems
-      .filter((o) => o.owner === 'client' && o.item.startsWith('Our answer'));
-    assert.equal(theirs.length, 1);
+    const ours = document.envelope.openItems
+      .filter((o) => o.item.startsWith('Our contact check is answered'));
+    assert.deepEqual(ours.map((o) => o.owner), ['cro-specialist']);
     for (const o of document.envelope.openItems) {
       assert.ok(!/RULING|Vague call|same-day|\(part/.test(o.item), o.item);
     }

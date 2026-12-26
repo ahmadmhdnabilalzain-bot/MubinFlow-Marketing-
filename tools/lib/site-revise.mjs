@@ -1,10 +1,24 @@
 // A returned website document is rebuilt from the repaired facts as the
 // next version (W-SITE-DOCS), answering each open blocking point. The
 // writer states what the new version does about each; it may say none.
-import { askItems, asksOf } from './site-remake.mjs';
+import { changeTalk } from './contact-talks-file.mjs';
+import { askedBy, askItems, asksOf, talkOf } from './site-remake.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+const CHECKER = 'cro-specialist';
+
+/** The writer's answers to our check, whole, on the talks that asked: on
+ * the order held here, which its flow writes, and on the file. */
+function keepAnswers(ctx, asks, done) {
+  for (const a of asks) {
+    const said = done(a.id);
+    const t = list(ctx.order?.contactTalks).find((x) => x.id === a.talk);
+    if (t) t.answered = said;
+    if (ctx.file) changeTalk(ctx.file, a.talk, (x) => ({ ...x,
+      answered: said }));
+  }
+}
 export const openBlocking = (envelope) => list(envelope.ledger)
   .filter((p) => p.state === 'open' && p.kind === 'blocking');
 
@@ -30,8 +44,8 @@ const shownOf = ({ builtFrom, openItems, handOff }) =>
 export async function revised(ctx, facts, before, built, notes = []) {
   const items = askItems(before);
   const asks = asksOf(before, ctx.order).map((text, i) => ({
-    id: `client-${i + 1}`, ours: items[i].ours,
-    text: `The client asks: ${text}` }));
+    id: `client-${i + 1}`, ours: items[i].ours, talk: talkOf(items[i].text),
+    text: `${askedBy(items[i].ours)}${text}` }));
   const open = [...openBlocking(before), ...asks];
   const document = { ...built.document, envelope: {
     ...built.document.envelope, version: before.version + 1 } };
@@ -49,12 +63,15 @@ export async function revised(ctx, facts, before, built, notes = []) {
   const done = (id) => said.answers.find((a) => a.point === id).done.trim();
   document.envelope.answers = openBlocking(before)
     .map((p) => ({ point: p.id, done: done(p.id) }));
-  // the client reads this: our own check's words are never said there
+  // our own check's answer is our matter, never the client's item: the
+  // whole of it lies on the talk, and one line names the talk
   const answer = (a) => (a.ours
-    ? `Our answer to point ${a.id}, from our own contact check.`
-    : `Our answer to "${a.text}": ${done(a.id)}`);
-  document.envelope.openItems = [...asks.map((a) => ({ owner: 'client',
-    item: answer(a) })),
+    ? { owner: CHECKER, item: a.talk
+      ? `Our contact check is answered on talk ${a.talk}.`
+      : `Our contact check is answered: point ${a.id}.` }
+    : { owner: 'client', item: `Our answer to "${a.text}": ${done(a.id)}` });
+  keepAnswers(ctx, asks.filter((a) => a.talk), done);
+  document.envelope.openItems = [...asks.map(answer),
   ...list(document.envelope.openItems)];
   return { document, done: Object.fromEntries(all.map((p) =>
     [p.id, done(p.id)])) };

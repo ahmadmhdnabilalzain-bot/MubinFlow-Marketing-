@@ -32,6 +32,9 @@ function wordsOf(ask, order) {
   return said;
 }
 
+/** Who asks, as a writer is told: the client, or our own check. */
+export const askedBy = (ours) => (ours ? CHECK_ASK : ASK);
+
 /** Each ask as its item words it; `ours`: our check's, not the
  * client's. */
 export const askItems = (envelope) => list(envelope?.openItems)
