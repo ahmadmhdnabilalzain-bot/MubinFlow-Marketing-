@@ -26,7 +26,7 @@ import { clientTextFaults } from "./owner-terms-gate.mjs";
 import { unsettled } from "./talk-state.mjs";
 import { answeredTalk } from "./chat-answered.mjs";
 import { askAll, passedOlder } from "./chat-turn.mjs";
-import { turnAnswered, turnMessage, turnMessages, turnReplyId, turnTexts }
+import { turnAnswered, turnMessage, turnMessages, turnTexts }
   from "./turn-stop.mjs";
 import { carried, NOTE, OUT, outcomesOf, review, talkSay, told }
   from "./chat-seat.mjs";
@@ -180,7 +180,7 @@ async function reply(inner, r, o, { cfg, ctx, name, book }) {
   // the delivered record first: a death here buys nothing again
   past.write({ calls, end: t.end, messages: t.messages, record: rec });
   for (const m of t.messages) {
-    r.emit({ kind: "message", text: m, reply: turnReplyId() });
+    r.emit({ kind: "message", text: m });
   }
   o.onRecord?.(rec);
   await finish();

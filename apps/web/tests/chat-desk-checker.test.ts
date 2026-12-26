@@ -11,6 +11,7 @@ import { chatDesk, type DeskEngine, type DeskTurn }
 import { markSent, settleChatTalks }
   from "../../../tools/lib/chat-settle.mjs";
 import { chatSession } from "../../../tools/lib/gen-loop-chat.mjs";
+import { turnAnswers } from "../../../tools/lib/turn-stop.mjs";
 import { config } from "../../../tools/lib/gen-loop-testkit.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 
@@ -70,13 +71,13 @@ function world() {
         throw new Error("the model is down");
       }
       await withUsage({ job: "INT-intake-demo", dir }, () =>
-        session.run({ first: text, emit: (e: { text: string;
-          reply?: string }) => {
-          // the store takes each reply id once, as the record does
-          if (!e.reply || !stored.has(e.reply)) {
+        session.run({ first: text, emit: (e: { text: string }) => {
+          // the store takes a reply to the same messages once
+          const key = turnAnswers()?.join("+");
+          if (!key || !stored.has(key)) {
             said.push({ from: "agent", text: e.text });
           }
-          if (e.reply) stored.add(e.reply);
+          if (key) stored.add(key);
         } }));
     } catch (e) {
       return { ok: false, code: "agent-refused",

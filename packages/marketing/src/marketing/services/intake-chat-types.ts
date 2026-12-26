@@ -123,9 +123,9 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   profile?: MarketingDossierPort | undefined;
   /** Told what the turn is truly doing now, as it starts (5bz). */
   step?: ((s: MarketingTurnStep) => void) | undefined;
-  /** The fixed id of the reply now being made, where the host names the
-   * messages it answers. */
-  replyId?: (() => string | undefined) | undefined;
+  /** The client messages the turn's reply answers, when the host
+   * names them: the record stores a reply to them once. */
+  answers?: (() => string[] | undefined) | undefined;
   /** Reads every reply before the client does (see the watch file). */
   /** Refuses a paying client while no practice round stands. A host
    * that serves clients must give it. */

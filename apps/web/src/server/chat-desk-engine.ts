@@ -4,7 +4,7 @@
 // The page checks who may write before a word is kept.
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingSceneStateStore } from "@payroll/marketing/marketing";
-import { runChat, viewChat } from "./chat";
+import { answeredIn, runChat, viewChat } from "./chat";
 import type {
   DeskEngine, DeskSaid, DeskTurn, Step, Wanted,
 } from "./chat-desk";
@@ -16,6 +16,8 @@ import { orderChat } from "./chat-desk-order";
 import { chatFolder, clientFolders }
   from "../../../../tools/lib/chat-folder.mjs";
 import { markSent } from "../../../../tools/lib/chat-settle.mjs";
+import { loopConfig, reviewHeld }
+  from "../../../../tools/lib/gen-loop-config.mjs";
 
 export type TalkName = { kind: "intake"; service: string }
   | { kind: "adjust" | "scene"; job: string }
@@ -110,5 +112,8 @@ export function deskEngine(): DeskEngine {
     },
     upload,
     stored,
+    answered: async (client, talk) => talkName(talk).kind === "intake"
+      ? answeredIn(client, talk) : [],
+    oneByOne: () => reviewHeld(loopConfig()),
   };
 }

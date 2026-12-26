@@ -1,0 +1,76 @@
+// While the review hold stands, a waiting message is not combined with
+// another: each has its own turn, oldest first. What the record already
+// answers is not asked again after a death before the mark.
+import { memoryRecords } from "@payroll/marketing-worker-service";
+import { describe, expect, it } from "vitest";
+import { chatDesk, type DeskEngine, type DeskTurn }
+  from "../src/server/chat-desk";
+
+const START = Date.UTC(2026, 11, 7, 9);
+
+function world(held: boolean) {
+  const turns: DeskTurn[] = [];
+  const asked: string[] = [];
+  const answered: string[] = [];
+  const w = { dieAtMark: false };
+  const engine: DeskEngine = { turns: async () => [...turns],
+    reply: async (_c, _s, text) => {
+      asked.push(text);
+      turns.push({ from: "client", text },
+        { from: "agent", text: `re ${text}` });
+      return { ok: true };
+    },
+    resume: async () => ({ ok: true }),
+    start: async () => ({ ok: true }),
+    upload: async () => ({ ok: true }),
+    oneByOne: () => held,
+    answered: async () => [...answered],
+    stored: async (_c, _s, ids) => {
+      answered.push(...ids);
+      if (w.dieAtMark) {
+        w.dieAtMark = false;
+        throw new Error("the process died");
+      }
+    } };
+  let now = START;
+  const desk = chatDesk({ records: memoryRecords(), engine, id: "w",
+    now: () => now, judge: async () => ({ check: false, more: true }),
+    team: async () => {} });
+  const post = (id: string, text: string) =>
+    desk.post("demo", "website", { id, text });
+  const run = () => desk.run("demo", "website").catch(() => {});
+  const wait = async () => {
+    now += 60 * 60_000;
+    await desk.sweep().catch(() => {});
+  };
+  return { w, asked, turns, post, run, wait };
+}
+
+describe("waiting messages", () => {
+  it("under the hold: one turn each, oldest first", async () => {
+    const x = world(true);
+    await x.post("m1", "one");
+    await x.post("m2", "two");
+    await x.run();
+    expect(x.asked).toEqual(["one", "two"]);
+  });
+
+  it("with the hold lifted: one turn for both", async () => {
+    const x = world(false);
+    await x.post("m1", "one");
+    await x.post("m2", "two");
+    await x.run();
+    expect(x.asked).toEqual(["one two"]);
+  });
+
+  it("a death between stored and marked: one reply", async () => {
+    const x = world(true);
+    x.w.dieAtMark = true;
+    await x.post("m1", "one");
+    await x.run();
+    await x.wait();
+    await x.wait();
+    expect(x.asked).toEqual(["one"]);
+    expect(x.turns.filter((t) => t.from === "agent")).toHaveLength(1);
+  });
+});

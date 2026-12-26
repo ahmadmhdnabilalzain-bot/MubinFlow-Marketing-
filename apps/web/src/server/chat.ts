@@ -13,12 +13,12 @@ import { chatSocialPort, SOCIAL_SERVICE }
 import { loadServer } from "./load";
 import { marketingKeyedId } from "@payroll/marketing/marketing";
 import {
-  chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
+  chatAct, chatAnswered, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople,
 } from "./chat-run";
 import { withUsage } from "./usage-context";
 import { intakeJob } from "../../../../tools/lib/chat-folder.mjs";
-import { turnReplyId } from "../../../../tools/lib/turn-stop.mjs";
+import { turnAnswers } from "../../../../tools/lib/turn-stop.mjs";
 import { chatOn } from "./chat-on";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
@@ -143,12 +143,17 @@ export async function runChat(a: ChatAct,
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),
       records: await records(), ...(step ? { step } : {}),
-      replyId: turnReplyId }, a);
+      answers: turnAnswers }, a);
     });
 }
 
 /** Whether an agent holds the intake chat on this host at all. */
 export const chatReady = async () => (await people()).agent !== undefined;
+
+/** The client messages the record holds a reply to. */
+export async function answeredIn(client: string, service: string) {
+  return chatAnswered((await kit()).ports, client, service);
+}
 
 export async function viewChat(client: string, service?: string) {
   return chatView((await kit()).ports, client, service);

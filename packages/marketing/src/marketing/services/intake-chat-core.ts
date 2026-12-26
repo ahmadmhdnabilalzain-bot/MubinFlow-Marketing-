@@ -54,6 +54,7 @@ import {
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 import { marketingHeldLine } from "./intake-held-line";
+import { marketingStoredOnce } from "./intake-once";
 import { marketingWatched } from "./intake-watch-talk";
 
 type State = MarketingIntakeChatState;
@@ -99,7 +100,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       const same = now.ok
         ? JSON.stringify(now.record) === JSON.stringify(base)
         : base === null;
-      return same ? marketingKeepRecord(tx, st.client, "intake-chat", st, key)
+      return same ? marketingKeepRecord(tx, st.client, "intake-chat",
+        marketingStoredOnce(st, base), key)
         : marketingRefuse("changed", "the chat moved on meanwhile; "
           + "read it again and say it once more");
     });
@@ -253,12 +255,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
     const told2 = secret || t.secretSeen
       ? `${MARKETING_SECRET_SAID} ${say}` : say;
-    // one write: a reply the record already holds is passed over
-    const id = d.replyId?.();
-    const said = id && kept.some((x) => x.reply === id) ? []
-      : [...marketingWordTurns("agent" as const, told2, at),
-        ...marketingWordTurns("agent" as const, back, at)]
-        .map((x) => (id ? { ...x, reply: id } : x));
+    const answers = d.answers?.();
+    const said = [...marketingWordTurns("agent" as const, told2, at),
+      ...marketingWordTurns("agent" as const, back, at)]
+      .map((x) => (answers?.length ? { ...x, answers } : x));
     const next = { ...r.cur, turns: [...kept, ...said] };
     delete (next as { notice?: string }).notice;
     if (r.sa && r.sa !== before) {

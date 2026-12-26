@@ -5,7 +5,6 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { unsettled } from './talk-state.mjs';
-import { turnReplyId } from './turn-stop.mjs';
 import { keepJson, readKept } from './talks.mjs';
 
 export const tagOf = (text) => createHash('sha256').update(String(text))
@@ -68,7 +67,7 @@ export async function replay(r, kept) {
 export async function sayAgain(r, sent, rec, o) {
   await replay(r, sent);
   for (const m of sent.messages) {
-    r.emit({ kind: 'message', text: m, reply: turnReplyId() });
+    r.emit({ kind: 'message', text: m });
   }
   const record = { ...rec, ...sent.record };
   o.onRecord?.(record);

@@ -5,7 +5,7 @@ export function inTurn<T>(turn: { signal: AbortSignal;
 export function turnMessage(): string | undefined;
 export function turnMessages(): string[] | undefined;
 export function turnTexts(): string[] | undefined;
-export function turnReplyId(): string | undefined;
+export function turnAnswers(): string[] | undefined;
 export function turnAnswered(ids: string[]): void;
 export function turnBeat(): () => void;
 export function onStop(stop: () => void): () => void;

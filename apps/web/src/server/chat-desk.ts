@@ -35,6 +35,10 @@ export type DeskEngine = {
   /** Answers the words the record already holds. */
   resume(client: string, service: string,
     step: OnStep, by: string, wanted: Wanted): Promise<DeskSaid>;
+  /** The messages the record already holds a reply to. */
+  answered?(client: string, service: string): Promise<string[]>;
+  /** While replies are not reviewed, each message has its own turn. */
+  oneByOne?(): boolean;
   /** The replies to these messages are stored for the client: their
    * held talks are marked sent. Safe to say again. */
   stored?(client: string, service: string, ids: string[]): Promise<void>;
@@ -110,7 +114,10 @@ async function checkIn(d: DeskDeps, client: string, service: string,
     d.log?.(`chat check-in: ${String(e)}`);
     return { check: false, more: true };
   });
-  if (v.more) await restart(d, client, service, running);
+  // one at a time: newer words do not stop the turn under way
+  if (v.more && !d.engine.oneByOne?.()) {
+    await restart(d, client, service, running);
+  }
   if (!v.check) return;
   await edit(d.records, client, service, (t) => {
     const held = t.said.find((x) => x.id === m.id);

@@ -35,8 +35,10 @@ async function claim(d: DeskDeps, client: string, service: string) {
     const more = held.some((m) => m.unanswered)
       ? open.filter((m) => m.state === "waiting" && m.kind === "reply")
       : [];
-    const next = held.length > 0 ? [...held, ...more]
-      : open[0]?.kind !== "reply"
+    // while the reply is not reviewed, one reply for one message
+    const single = d.engine.oneByOne?.();
+    const next = held.length > 0 ? [...held, ...(single ? [] : more)]
+      : single || open[0]?.kind !== "reply"
       ? open.slice(0, 1) : open.filter((m) => m.kind === "reply");
     if (next.length === 0) return;
     const ids = new Set(next.map((m) => m.id));
@@ -55,6 +57,11 @@ async function perform(d: DeskDeps, client: string, service: string,
   mine: Msg[], step: (s: Step) => void,
   wanted: Wanted): Promise<DeskSaid> {
   const first = mine[0]!;
+  // what the record says the client has is not answered again
+  const had = new Set(await d.engine.answered?.(client, service));
+  if (mine.every((m) => had.has(`${talkKey(client, service)}/${m.id}`))) {
+    return { ok: true };
+  }
   const turns = await d.engine.turns(client, service);
   if (first.kind === "start") {
     return turns.length > 0 ? { ok: true }

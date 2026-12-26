@@ -66,8 +66,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   profile?: MarketingIntakeChatDeps["profile"];
   /** Told what a turn is doing, as it starts. */
   step?: MarketingIntakeChatDeps["step"];
-  /** The one id of this turn's reply: a second store of it is dropped. */
-  replyId?: MarketingIntakeChatDeps["replyId"] };
+  /** The messages this turn's reply answers. */
+  answers?: MarketingIntakeChatDeps["answers"] };
 
 async function run(chat: ReturnType<typeof marketingIntakeChat>,
   a: ChatAct) {
@@ -122,6 +122,13 @@ async function startOf(ports: ChatPorts, client: string, service: string) {
 }
 
 /** What the page shows of a client's chat: null when none is open. */
+export async function chatAnswered(ports: ChatPorts, client: string,
+  service: string) {
+  const r = await ports.store.get(client, "intake-chat",
+    marketingChatKey(client, service));
+  return r.ok ? r.record.turns.flatMap((t) => t.answers ?? []) : [];
+}
+
 export async function chatView(ports: ChatPorts, client: string,
   service?: string) {
   const r = await ports.store.get(client, "intake-chat",
