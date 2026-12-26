@@ -97,8 +97,6 @@ test("open: draft, review on Opus, then two repair rounds", async () => {
 const wm = path.join(dir, "wm.png");
 fs.writeFileSync(wm, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]));
 const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
-// a job of its own: a finished part on file is not made or paid again
-const fresh = () => fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-job-"));
 
 function picture(loop) {
   const log = [];
@@ -110,7 +108,7 @@ function picture(loop) {
   const image = async (r) => { log.push(`image:${r.prompt}`);
     return { png, costUsd: 0.2 }; };
   const m = makersFor({ live: true, ask: wrapped, image, wordmark: wm,
-    read, premake, jobsRoot: fresh(), loop })["website-concept-pictures"];
+    read, premake, jobsRoot: dir, loop })["website-concept-pictures"];
   return { log, run: () => m(ctx) };
 }
 
@@ -145,7 +143,7 @@ test("open: the Opus review sees the page at 390 and 1440 px "
   const ask = async (r) => { if (stepOf(r.system) === "review") {
     reviewed.push((r.files ?? []).map((f) => f.name)); }
   return inner(r); };
-  await buildMaker({ live: true, ask, read, premake, jobsRoot: fresh(),
+  await buildMaker({ live: true, ask, read, premake, jobsRoot: dir,
     loop: config(false), clip: async () => [], qa: async () => [] })(ctx);
   assert.ok(reviewed.length > 0);
   for (const names of reviewed) {

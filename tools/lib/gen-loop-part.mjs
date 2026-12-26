@@ -3,7 +3,6 @@
 // mid-talk takes it up there: no draft or review is made or paid again.
 import crypto from 'node:crypto';
 import path from 'node:path';
-import v8 from 'node:v8';
 import { keepJson, readKept } from './talks.mjs';
 import { jobDir, usageContext } from './usage.mjs';
 import { waitingAt } from './waiting-work.mjs';
@@ -33,14 +32,7 @@ export function rowsFor(ctx) {
 const madeFrom = (job) => tag(job.files?.length ? JSON.stringify([job.task,
   job.files.map((f) => tag(f.bytes ?? String(f)))]) : job.task);
 
-/** The finished part, where it was made of the same `of` (the input the
- * file's name does not carry): { record, content, extra }, else null. */
-const finished = (kept, of) => (kept?.done && kept.of === of
-  ? { ...kept, content: v8.deserialize(Buffer.from(kept.made, 'base64')) }
-  : null);
-
-/** { had, save(part), done(talks, made), finished(of), kept, rows, job }
- * of one job: `kept`
+/** { had, save(part), done(talks), kept, rows, job } of one job: `kept`
  * files its rule read, `rows` (its folder) its held rows, in `folder`
  * ({ dir } or { job, root }) or the usage context's; null where neither. */
 export function partOf(job, folder) {
@@ -55,11 +47,8 @@ export function partOf(job, folder) {
     // a job's folder is named by its number
     rows: dir, job: folder?.job ?? usageContext().job ?? path.basename(dir),
     save: (part) => keepJson(file, part), waiting,
-    finished: (of) => finished(kept, of),
-    done: (talks, { content, ...made } = {}) => {
-      keepJson(file, { done: true, talks, ...made,
-        ...(content === undefined ? {}
-          : { made: v8.serialize(content).toString('base64') }) });
+    done: (talks) => {
+      keepJson(file, { done: true, talks });
       waiting.drop();
     } };
 }

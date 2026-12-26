@@ -94,18 +94,20 @@ test("held (4ts): no vendor call at all", async () => {
   assert.equal(calls.length, 0);
 });
 
+// What a caller's closure gives the model (more files, another shape) is
+// out of the loop's sight: a finished part is never handed back as new work.
 for (const kind of ["text", "picture"]) {
-  test(`${kind}: a finished part asked for again pays nothing`, async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "part-once-"));
-    const calls = [], log = [];
-    const one = () => generate(kind === "text" ? job() : media(kind),
+  test(`${kind}: the same job asked again is asked again`, async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "part-new-"));
+    const log = [];
+    const one = (shape) => generate(kind === "text" ? job() : media(kind),
       { config: config(false), model: seat(0, log), folder: { dir },
-        render: vendor(calls) });
-    const first = await one();
-    const paid = [log.length, calls.length];
-    const again = await one();
-    assert.deepEqual([log.length, calls.length], paid);
-    assert.deepEqual(again.content, first.content);
-    assert.equal(again.record.finalHash, first.record.finalHash);
+        render: async () => ({ content: shape, model: "m", route: "fal",
+          files: [{ name: "x.png", bytes: Buffer.from(shape) }] }) });
+    await one("4:5");
+    const paid = log.length;
+    const again = await one("9:16");
+    assert.ok(log.length > paid, "the loop asked nothing");
+    if (kind === "picture") assert.equal(again.content, "9:16");
   });
 }
