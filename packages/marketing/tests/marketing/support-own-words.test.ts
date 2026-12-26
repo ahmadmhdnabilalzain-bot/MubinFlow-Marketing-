@@ -135,3 +135,43 @@ describe("the owner has not answered yet", () => {
     expect(await x.sent()).toHaveLength(1);
   });
 });
+describe("the owner answers after the holding line was queued", () => {
+  it("the line is not sent after the answer", async () => {
+    const x = await filed("payment");
+    await marketingAnswerSupport(x.env, unsettled);
+    await x.pass();
+    const said = await x.r.ports.store.create(CLIENT, "owner-answer", {
+      id: `oa-${x.entry.id}`, decision: `od-${x.entry.id}`,
+      entry: x.entry.id, client: CLIENT, kind: "decline",
+      text: { en: "No.", ar: "لا." }, by: "owner-1", at: NOW() } as never);
+    expect(said.ok).toBe(true);
+    expect(await x.sent()).toEqual([]);
+  });
+});
+
+describe("a strict folder with no job at all", () => {
+  it("keeps the talk on the client's record, held, and drafts once",
+    async () => {
+      const x = await filed("payment");
+      const file = await x.r.ports.store.create(CLIENT, "client-file",
+        { client: CLIENT, number: "C-0007", strict: true,
+          createdAt: NOW() } as never);
+      expect(file.ok).toBe(true);
+      let drafts = 0;
+      const seat = async () => {
+        drafts += 1;
+        return unsettled();
+      };
+      await marketingAnswerSupport(x.env, seat);
+      await marketingAnswerSupport(x.env, seat);
+      expect(drafts).toBe(1);
+      const t = await talkOf(x.r, (await only(x.r, "support")).id);
+      expect(t.state).toBe("answered");
+      const od = await x.r.ports.store.get(CLIENT, "owner-decision",
+        `od-${x.entry.id}`);
+      expect(od.ok ? "" : od.message).toBe("");
+      const a = await x.r.ports.store.list(CLIENT, "alarm",
+        (y) => y.kind === "talk-held");
+      expect(a.ok && a.records.length).toBeGreaterThan(0);
+    });
+});

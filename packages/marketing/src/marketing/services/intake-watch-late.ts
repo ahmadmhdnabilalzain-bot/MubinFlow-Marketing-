@@ -1,0 +1,110 @@
+// A chat handed to a person and left past its time, with no ruling to
+// take: one more message, written by the chat's agent, passed by the
+// watch and sent once. The state lies on the safe road itself, so no
+// talk holds the order; a seat that gives nothing, or words not passed,
+// waits the common clock.
+import type { MarketingIntakeChatState } from "@payroll/contract";
+import {
+  marketingAnswerBy, marketingTalkWakeSlot,
+} from "@payroll/engine/marketing";
+import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
+import type { MarketingWatchAfter } from "./intake-watch-after";
+import { marketingWordTurns } from "./chat-words";
+import { marketingWatchInput } from "./intake-chat-watch";
+import { marketingWatchLang } from "./intake-watch-lang";
+import {
+  marketingSupportPassedBy, marketingSupportSay,
+} from "./support-words";
+import { marketingHeldAlarm } from "./talks-held";
+
+const PASSER = "account-manager";
+const WAITED = "The chat was handed to a person and the client still "
+  + "waits. Say so honestly; promise no time, price or result.";
+
+type Env = { store: MarketingStore; now: () => string };
+type Chat = { st: MarketingIntakeChatState; version: number };
+type Road = NonNullable<MarketingIntakeChatState["safeRoad"]>;
+
+/** True where the hand-over still waits and it is time to ask again. */
+function due(st: MarketingIntakeChatState, at: string): boolean {
+  const r = st.safeRoad;
+  if (!r || r.passed || at < marketingAnswerBy(r.at)
+    || st.turns.slice(r.turn + 1).some((x) => x.from === "client")) {
+    return false;
+  }
+  const tries = r.late?.tries ?? [];
+  return tries.length === 0 || at >= marketingTalkWakeSlot(tries[0]!,
+    tries.length > 1 ? tries.at(-1) : undefined);
+}
+
+/** The chat rewritten with `road`, and with `said` added where given. */
+async function put(env: Env, c: Chat, road: Road, said?: string) {
+  const st = { ...c.st, safeRoad: road, turns: [...c.st.turns,
+    ...(said === undefined ? []
+      : marketingWordTurns("agent" as const, said, env.now()))] };
+  const w = await env.store.replace(c.st.client, "intake-chat", st,
+    c.version);
+  if (!w.ok) return marketingRefuse("store-failed", w.message);
+  c.st = st;
+  c.version = w.version;
+  return marketingOk({});
+}
+
+/** One asking that sent nothing; `drop` where the line was not passed. */
+async function tried(env: Env, c: Chat, drop: boolean) {
+  const road = c.st.safeRoad!;
+  const late = { tries: [...road.late?.tries ?? [], env.now()],
+    ...(drop || !road.late?.draft ? {} : { draft: road.late.draft }) };
+  const w = await put(env, c, { ...road, late });
+  if (!w.ok) throw new Error(w.message);
+}
+
+async function step(env: Env, ports: MarketingWatchAfter, c: Chat):
+  Promise<boolean> {
+  const lang = marketingWatchLang(c.st);
+  const input = (reply: string) => ({
+    ...marketingWatchInput(c.st, reply, false), ruled: WAITED });
+  let draft = c.st.safeRoad!.late?.draft;
+  if (!draft) {
+    const w = await ports.write({ input: input(""), ruled: WAITED, lang,
+      refused: [] });
+    if (!w) { await tried(env, c, true); return false; }
+    draft = w;
+    const road = c.st.safeRoad!;
+    const kept = await put(env, c, { ...road,
+      late: { tries: road.late?.tries ?? [], draft } });
+    if (!kept.ok) throw new Error(kept.message);
+  }
+  const v = await ports.watch(input(marketingSupportSay(draft)));
+  if (!v.ok || v.lost || v.words.trim() === "") {
+    await tried(env, c, true);
+    return false;
+  }
+  const passed = marketingSupportPassedBy(draft, lang, PASSER);
+  const { late: _late, ...road } = c.st.safeRoad!;
+  const sent = await put(env, c, { ...road, passed }, passed[lang]);
+  if (!sent.ok) throw new Error(sent.message);
+  return true;
+}
+
+/** Every waiting hand-over of one client, taken one step. */
+export async function marketingWatchLate(env: Env,
+  ports: MarketingWatchAfter, client: string,
+  out: { acted: number; held: number; failed: number }) {
+  const l = await env.store.list(client, "intake-chat",
+    (c) => due(c, env.now()));
+  if (!l.ok) throw new Error(l.message);
+  for (const { record: st, version } of l.records) {
+    const name = `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
+    const told = await marketingHeldAlarm(env.store, client, name, name,
+      "a chat handed to a person still waits", env.now());
+    const c = { st, version };
+    try {
+      if (!told) throw new Error(`nobody was told of ${name}`);
+      if (await step(env, ports, c)) out.acted += 1;
+    } catch {
+      out.failed += 1;
+      await tried(env, c, false);
+    }
+  }
+}

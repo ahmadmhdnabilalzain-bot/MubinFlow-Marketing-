@@ -142,6 +142,8 @@ export const MarketingConsult = z.strictObject({
   jobNumber: text(1, 70).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
+  /** Which of that order's chats: one order has a chat a service. */
+  service: boundedText(1, 40, "id").optional(),
   /** The manager the talk went up to; its ruling cannot be refused. */
   ruler: MarketingAgentId.optional(),
   /** The ruling's outcome: false, the maker acts on it first. */

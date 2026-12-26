@@ -43,6 +43,6 @@ describe("the watch's seats", () => {
     const tick = watchAfterHook({ ports: { store: store as never } },
       seats(""));
     expect(await tick("2026-12-20T09:00:00.000Z"))
-      .toEqual({ acted: 0, held: 0 });
+      .toEqual({ acted: 0, held: 0, failed: 0 });
   });
 });

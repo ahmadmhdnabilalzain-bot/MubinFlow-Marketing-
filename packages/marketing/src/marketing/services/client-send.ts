@@ -88,6 +88,8 @@ export async function marketingSendQueued(env: MarketingJobEnv,
   for (const { record: m } of all.records) {
     if (m.direction !== "out" || m.state !== "queued"
       || have.has(`${m.id}/sent`)) continue;
+    // the line that says the owner will answer, after they have
+    if (await answeredSince(env, m)) continue;
     const addr = m.to ?? to;
     if (addr === null || !await asPassed(env, m)) {
       out.held.push(m.id);
@@ -102,6 +104,16 @@ export async function marketingSendQueued(env: MarketingJobEnv,
     out.sent.push(m.id);
   }
   return marketingOk(out);
+}
+
+async function answeredSince(env: MarketingJobEnv,
+  m: MarketingClientMessage) {
+  if (m.reason !== "support-reply") return false;
+  const r = await env.store.list(m.client, "support-reply",
+    (x) => x.message === m.id && x.passed?.decision !== undefined);
+  const od = r.ok ? r.records[0]?.record.passed?.decision : undefined;
+  return od !== undefined && (await env.store.get(m.client, "owner-answer",
+    od.replace(/^od-/, "oa-"))).ok;
 }
 
 /** A support reply is sent only in the very words a record passed,

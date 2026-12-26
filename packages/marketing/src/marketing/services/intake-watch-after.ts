@@ -3,7 +3,10 @@
 // the ruling before it; where it does not pass, the chat agent writes
 // one more line in the client's language, sent only if the watch
 // passes it and recorded on the safe road. Once per alarm, never after
-// the client has written; then it waits.
+// the client has written; then it waits. The talk reads its own chat,
+// a line is bought once, a seat that gave nothing is asked again on the
+// common clock, and one talk's fault stops no other. A hand-over with no
+// ruling to take is woken from here too (intake-watch-late.ts).
 import {
   MARKETING_TALK_ROUNDS, type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -14,6 +17,12 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import { marketingWordTurns } from "./chat-words";
+import {
+  marketingWatchDue, marketingWatchFailed, marketingWatchKeep,
+  marketingWatchKept, type MarketingWatchLine,
+} from "./intake-watch-kept";
+import { marketingWatchLang } from "./intake-watch-lang";
+import { marketingWatchLate } from "./intake-watch-late";
 import {
   marketingWatchInput, type MarketingWatch, type MarketingWatchInput,
 } from "./intake-chat-watch";
@@ -35,8 +44,9 @@ const SENT = "reply: ";
 
 /** Every ruled watch talk of every client, taken one step. */
 export async function marketingWatchAfter(env: Env,
-  ports: MarketingWatchAfter): Promise<{ acted: number; held: number }> {
-  const out = { acted: 0, held: 0 };
+  ports: MarketingWatchAfter):
+  Promise<{ acted: number; held: number; failed: number }> {
+  const out = { acted: 0, held: 0, failed: 0 };
   const all = await env.store.operatorViewClientIds();
   if (!all.ok) throw new Error(all.message);
   for (const client of all.clients) {
@@ -44,12 +54,55 @@ export async function marketingWatchAfter(env: Env,
       c.channel === "intake-watch" && marketingTalkDue(c));
     if (!l.ok) throw new Error(l.message);
     for (const r of l.records) {
-      const got = await step(env, ports,
-        { talk: r.record, version: r.version });
-      if (got) out[got] += 1;
+      const talk = r.record;
+      if (!marketingWatchDue(talk, env.now())) continue;
+      try {
+        const got = await step(env, ports, { talk, version: r.version });
+        if (got) out[got] += 1;
+      } catch (e) {
+        out.failed += 1;
+        await failed(env, talk, e);
+      }
     }
+    await marketingWatchLate(env, ports, client, out);
   }
   return out;
+}
+
+/** The fault on record, so the clock holds the next asking; told once. */
+async function failed(env: Env, t: MarketingTalk, e: unknown) {
+  const got = await env.store.get(t.client, "consult", t.id);
+  if (!got.ok) throw new Error(got.message);
+  const w = await env.store.replace(t.client, "consult",
+    marketingWatchFailed(got.record, env.now()), got.version);
+  if (!w.ok) throw new Error(w.message);
+  await hold(env, t, `a seat of the watch gave nothing (${
+    e instanceof Error ? e.message : String(e)}); it is asked again`);
+}
+
+async function hold(env: Env, t: MarketingTalk, why: string) {
+  if (!await marketingTalkHeldAlarm(env.store, t.client, t,
+    `${why}; the order is held`, env.now())) {
+    throw new Error(`nobody was told of ${t.id}`);
+  }
+  return "held" as const;
+}
+
+/** The talk's note kept; the record as it now is. */
+async function note(env: Env, h: Held, talk: MarketingTalk): Promise<Held> {
+  const w = await env.store.replace(talk.client, "consult", talk,
+    h.version);
+  if (!w.ok) throw new Error(w.message);
+  return { talk, version: w.version };
+}
+
+/** The chat the talk names; an old talk names none, so only one may be. */
+async function chatOf(env: Env, t: MarketingTalk) {
+  const l = await env.store.list(t.client, "intake-chat", (c) =>
+    c.order === t.order
+    && (t.service === undefined || c.service === t.service));
+  if (!l.ok) throw new Error(l.message);
+  return l.records.length === 1 ? l.records[0]!.record : undefined;
 }
 
 const spent = (t: MarketingTalk) => marketingTalkUnmet(t)
@@ -65,20 +118,11 @@ function ruledOf(t: MarketingTalk): string {
 async function step(env: Env, ports: MarketingWatchAfter,
   was: Held): Promise<"acted" | "held" | null> {
   const t = await marketingTalkReleased(env.store, was.talk.client, was.talk);
-  const chats = await env.store.list(t.client, "intake-chat",
-    (c) => c.order === t.order);
-  if (!chats.ok) throw new Error(chats.message);
-  const found = chats.records[0];
-  const hold = async (why: string) => {
-    if (!await marketingTalkHeldAlarm(env.store, t.client, t,
-      `${why}; the order is held`, env.now())) {
-      throw new Error(`nobody was told of ${t.id}`);
-    }
-    return "held" as const;
-  };
-  if (!found) return hold("its chat is gone");
-  const st = found.record, sent = st.turns.at(-1);
-  if (spent(t)) return hold("no message that does what was ruled");
+  const st = await chatOf(env, t);
+  if (!st) return hold(env, t, "its chat is not there");
+  const h = { talk: t, version: was.version };
+  const sent = st.turns.at(-1);
+  if (spent(t)) return hold(env, t, "no message that does what was ruled");
   const judged = new Set(t.turns.filter((x) => x.kind === "event"
     && x.text.includes(SENT)).map((x) => marketingMarkOf(
     x.text.slice(x.text.indexOf(SENT) + SENT.length))));
@@ -93,53 +137,100 @@ async function step(env: Env, ports: MarketingWatchAfter,
   };
   const last = sent?.from === "agent" ? sent.text : "";
   if (last && !old.has(marketingMarkOf(last))) {
-    return judge(env, ports, { talk: t, version: was.version }, read(last));
+    return judge(env, ports, h, read(last));
   }
   const since = st.safeRoad?.turn ?? st.turns.length - 1;
   if (st.turns.slice(since + 1).some((x) => x.from === "client")) {
-    return hold("the client has written since; the chat agent answers");
+    return hold(env, t, "the client has written since; the chat agent answers");
   }
-  const asked = st.turns.filter((x) => x.from === "client").at(-1);
-  const lang = /[\u0600-\u06FF]/.test(asked?.text ?? "") ? "ar" : "en";
-  const w = await ports.write({ input: read(""), ruled, lang, refused });
-  const line = w?.[lang].trim() ?? "";
-  const fresh = line !== "" && !old.has(marketingMarkOf(line));
-  // the watch reads both languages; the client is sent their own
-  return judge(env, ports, { talk: t, version: was.version },
-    read(fresh ? marketingSupportSay(w!) : last),
-    fresh ? { st, lang, words: w! } : undefined, !fresh);
+  return another(env, ports, h, { st, read, last, ruled, refused, old });
 }
 
-type Send = { st: MarketingIntakeChatState; lang: "en" | "ar";
-  words: MarketingSupportWords };
+type More = { st: MarketingIntakeChatState; last: string; ruled: string;
+  read: (reply: string) => MarketingWatchInput; refused: string[];
+  old: Set<string> };
+
+/** One more message: the kept line where one stands, else a new one. A
+ * passed line waits, unbought again, until the safe road is open. */
+async function another(env: Env, ports: MarketingWatchAfter, h: Held,
+  m: More): Promise<"acted" | "held" | null> {
+  const { st } = m;
+  let line = marketingWatchKept(h.talk);
+  // words the client wrote after it was drafted make it stale
+  if (line && (m.old.has(marketingMarkOf(line.said ?? ""))
+    || st.turns.slice(line.turn).some((x) => x.from === "client"))) {
+    line = undefined;
+  }
+  if (line?.passed) {
+    return st.safeRoad ? send(env, h, st, line) : "held";
+  }
+  if (!line) {
+    const lang = marketingWatchLang(st);
+    const w = await ports.write({ input: m.read(""), ruled: m.ruled, lang,
+      refused: m.refused });
+    const said = w?.[lang].trim() ?? "";
+    if (said === "" || m.old.has(marketingMarkOf(said))) {
+      return judge(env, ports, h, m.read(m.last), undefined, true);
+    }
+    line = { ...w!, lang, turn: st.turns.length,
+      said: marketingSupportSay(w!) };
+    h = await note(env, h, marketingWatchKeep(h.talk, line, env.now()));
+  }
+  // the watch reads both languages; the client is sent their own
+  return judge(env, ports, h, m.read(marketingSupportSay(line)),
+    { st, line });
+}
+
+type Send = { st: MarketingIntakeChatState; line: MarketingWatchLine };
 
 /** The watcher's reading of one message, kept on the talk; `add` sends
- * it where it passes. A draft that is no new message is not read. */
+ * it where it passes, or keeps it where the road is shut. A draft that
+ * is no new message is not read. */
 async function judge(env: Env, ports: MarketingWatchAfter, h: Held,
   input: MarketingWatchInput, add?: Send,
-  none = false): Promise<"acted" | null> {
+  none = false): Promise<"acted" | "held" | null> {
   const v = none ? { ok: false, lost: false, reason: "",
     words: "Nothing new was written." }
     : await ports.watch(input);
-  const now = env.now();
   const passed = v.ok && !v.lost && v.words.trim() !== "";
-  const filed = marketingTalkFile(h.talk, SENT + input.reply, now);
+  if (passed && add && !add.st.safeRoad) {
+    await note(env, h, marketingWatchKeep(h.talk,
+      { ...add.line, passed: true }, env.now()));
+    return hold(env, h.talk, "the passed line waits for the safe road");
+  }
+  return file(env, h, input.reply,
+    { passed, words: v.words.trim() || v.reason.trim() || "Not passed." },
+    add);
+}
+
+/** The passed line, its reading long filed, now that the road is open. */
+async function send(env: Env, h: Held, st: MarketingIntakeChatState,
+  line: MarketingWatchLine) {
+  return file(env, h, marketingSupportSay(line),
+    { passed: true, words: "It does what was ruled." }, { st, line });
+}
+
+async function file(env: Env, h: Held, reply: string,
+  v: { passed: boolean; words: string },
+  add?: Send): Promise<"acted" | null> {
+  const now = env.now();
+  const filed = marketingTalkFile(h.talk, SENT + reply, now);
   if (!filed.ok) return null;
-  const read = marketingTalkRead(filed.talk, filed.talk.asker, passed,
-    v.words.trim() || v.reason.trim() || "Not passed.", now);
+  const read = marketingTalkRead(filed.talk, filed.talk.asker, v.passed,
+    v.words, now);
   if (!read.ok) return null;
   const w = await env.store.transaction(h.talk.client, async (tx) => {
     const talk = await tx.replace(h.talk.client, "consult", read.talk,
       h.version);
     if (!talk.ok) return marketingRefuse("store-failed", talk.message);
-    if (!passed) return marketingOk({});
+    if (!v.passed) return marketingOk({});
     if (add) {
       const bad = await say(tx, add, h.talk.asker, now);
       if (bad) return bad;
     }
     return closeAlarms(tx, h.talk, now);
   });
-  return w.ok && passed ? "acted" : null;
+  return w.ok && v.passed ? "acted" : null;
 }
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
@@ -147,18 +238,20 @@ type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 /** The passed line into the chat, with its record on the safe road. */
 async function say(tx: Tx, add: Send, by: string, now: string) {
   const chat = await tx.list(add.st.client, "intake-chat",
-    (c) => c.order === add.st.order);
+    (c) => c.order === add.st.order && c.service === add.st.service);
   const c = chat.ok ? chat.records[0] : undefined;
   // the client wrote meanwhile: nothing is sent over it
   if (!c?.record.safeRoad
     || c.record.turns.length !== add.st.turns.length) {
     return marketingRefuse("changed", "the chat moved on");
   }
-  const passed = marketingSupportPassedBy(add.words, add.lang, by);
+  const { line } = add;
+  const passed = marketingSupportPassedBy({ en: line.en, ar: line.ar },
+    line.lang, by);
   const put = await tx.replace(add.st.client, "intake-chat", { ...c.record,
     safeRoad: { ...c.record.safeRoad, passed },
     turns: [...c.record.turns, ...marketingWordTurns("agent" as const,
-      passed[add.lang], now)] }, c.version);
+      passed[line.lang], now)] }, c.version);
   return put.ok ? null : marketingRefuse("store-failed", put.message);
 }
 

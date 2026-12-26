@@ -178,7 +178,13 @@ export const MarketingIntakeChatState = z.strictObject({
   safeRoad: z.strictObject({ at: Timestamp, reason: marketingData(2000),
     turn: z.number().int().min(0), told: z.boolean(),
     /** The one line sent after a manager ruled on the reply stopped. */
-    passed: MarketingPassedWords.optional() }).optional(),
+    passed: MarketingPassedWords.optional(),
+    /** A waiting hand-over's line not yet passed, and when it was
+     * tried and sent nothing. */
+    late: z.strictObject({ tries: z.array(Timestamp)
+      .max(MARKETING_RUNAWAY_ITEMS),
+    draft: z.strictObject({ en: marketingData(2000),
+      ar: marketingData(2000) }).optional() }).optional() }).optional(),
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),

@@ -55,7 +55,8 @@ const minute = (iso: string) => Date.parse(iso) / 60_000;
 
 /** The first of 10, 60, 360, 720, ... minutes after the hold that is
  * later than the last wake. */
-function slot(held: string, woke: string | undefined): string {
+export function marketingTalkWakeSlot(held: string,
+  woke: string | undefined): string {
   const past = woke === undefined ? 0 : minute(woke) - minute(held);
   const after = FIRST_SLOTS.find((m) => m > past)
     ?? (Math.floor(past / EVERY) + 1) * EVERY;
@@ -66,7 +67,7 @@ function slot(held: string, woke: string | undefined): string {
 export function marketingTalkWakeAt(t: MarketingTalk): string | undefined {
   const held = marketingTalkHeldSince(t);
   if (held === undefined || silent(t).length === 0) return undefined;
-  return slot(held, marketingTalkAfterWord(t)
+  return marketingTalkWakeSlot(held, marketingTalkAfterWord(t)
     .filter((x) => x.reasked).at(-1)?.at);
 }
 
