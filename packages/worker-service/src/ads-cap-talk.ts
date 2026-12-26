@@ -95,19 +95,25 @@ function hushed(o: Run) {
   o.kept.talk = t;
 }
 
+/** The specialist's asking, its silence on record: not asked before its
+ * wake time, and a lost or unusable answer counts. */
+async function remake(o: Run, note: string) {
+  due(o, SPECIALIST);
+  try {
+    await again(o, note);
+  } catch (e) {
+    o.kept.talk = marketingTalkUnheard(o.kept.talk, SPECIALIST, o.r.at);
+    hushed(o);
+    throw e;
+  }
+}
+
 /** New caps for every line, from what was said against the last. */
 async function again(o: Run, note: string) {
-  due(o, SPECIALIST);
   const round = o.kept.talk.turns.filter((x) => x.kind === "again"
     || x.kind === "ruling").length;
   for (const l of o.lines) {
-    try {
-      o.kept.caps[l.platform] = await bidOf(o.r, l, note, round);
-    } catch (e) {
-      o.kept.talk = marketingTalkUnheard(o.kept.talk, SPECIALIST, o.r.at);
-      hushed(o);
-      throw e;
-    }
+    o.kept.caps[l.platform] = await bidOf(o.r, l, note, round);
   }
 }
 
@@ -124,7 +130,7 @@ async function ruled(o: Run) {
     }),
     have: async (who, t) => {
       if (t.stands === false && !o.kept.redone) {
-        await again(o, whole(t.turns.filter((x) => x.kind === "ruling")
+        await remake(o, whole(t.turns.filter((x) => x.kind === "ruling")
           .at(-1)!.text));
         o.kept.redone = true;
         await o.save();
@@ -168,7 +174,7 @@ async function settle(o: Run) {
       o.kept.talk = took((got.yes ? marketingTalkConfirm
         : marketingTalkAgain)(t, LEAD, got.words, o.r.at));
     } else {
-      await again(o, t.turns.filter((x) => x.kind === "again").at(-1)!.text);
+      await remake(o, t.turns.filter((x) => x.kind === "again").at(-1)!.text);
       o.kept.talk = took(marketingTalkAnswer(marketingTalkEvent(t,
         SPECIALIST, whole(shown(o)), o.r.at), SPECIALIST,
       whole(o.lines.map((l) => o.kept.caps[l.platform]!.why).join("; ")),
