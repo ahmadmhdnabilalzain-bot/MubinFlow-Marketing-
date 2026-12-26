@@ -11,7 +11,8 @@
     "tools/lib/talk-guard.mjs: a pattern check on code, not on meaning.",
     "tools/lib/strict-answer.mjs: the shape of a reply, not its meaning.",
     "tools/lib/hard-words.mjs: a hit holds a finding from a ruling.",
-    "It drops no work: the net may hold too much (the lead, LEDGER 5dp)."
+    "It drops no work: the net may hold too much (the lead, LEDGER 5dp).",
+    "tools/lib/media-talk.mjs: reads the shape of the verdict line."
   ],
   "files": [
     "packages/ai-visibility/src/llms-txt.ts",
@@ -236,6 +237,7 @@
     "tools/lib/talk-channels.mjs",
     "tools/lib/strict-answer.mjs",
     "tools/lib/hard-words.mjs",
+    "tools/lib/media-talk.mjs",
     "tools/lib/talk-guard.mjs",
     "tools/lib/ui-bans-rules-a.mjs",
     "tools/lib/ui-bans-rules-b.mjs",
