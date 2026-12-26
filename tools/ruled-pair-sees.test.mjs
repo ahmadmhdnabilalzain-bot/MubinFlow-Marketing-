@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { mediaTalk } from './lib/media-talk.mjs';
 import { fileBeat as interfaces } from './interface-beat.mjs';
 import { fileBeat as templates } from './templates-beat.mjs';
 
@@ -76,5 +77,37 @@ for (const name of Object.keys(ROADS)) {
     const w = await run(t, name, false);
     assert.ok((w.got.at(-1) ?? '').includes(w.piece), 'not handed over');
     assert.equal(w.acted, false);
+  });
+}
+
+/** A media review, ruled; then one new take judged, `words` in it. */
+async function media(t, fresh) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sees-media-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const take = path.join(dir, 'a.png');
+  fs.writeFileSync(take, 'the old take');
+  const a = { out: path.join(dir, 'r.md'), job: 'J1', step: 's',
+    piece: 'one', role: 'creative-director', maker: 'film-editor',
+    media: [take] };
+  const { seen, say } = seats();
+  const run = () => mediaTalk({ a, returned: true, say,
+    text: 'Judged.\nVerdict: returned' });
+  let got;
+  for (let i = 0; i < 6 && !got?.talk.ruler; i += 1) got = await run();
+  // the maker reads the ruling whole on the held talk's own words
+  const told = JSON.stringify(got.talk.turns).includes(RULING);
+  const words = fresh && told ? `a new take ${DONE}` : 'another take';
+  fs.writeFileSync(take, words);
+  got = await run();
+  return { acted: Boolean(got.talk.acted), got: seen.got.at(-1) ?? '',
+    words };
+}
+
+for (const [name, fresh] of [['passes the change', true],
+  ['without the change is not acted', false]]) {
+  test(`media review: the new take is seen, and ${name}`, async (t) => {
+    const w = await media(t, fresh);
+    assert.ok(w.got.includes(w.words), 'the new take was not handed over');
+    assert.equal(w.acted, fresh);
   });
 }
