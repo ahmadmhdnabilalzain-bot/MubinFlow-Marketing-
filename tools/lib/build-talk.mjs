@@ -8,8 +8,8 @@ import { folderWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { goesOn, ruledText } from './talk-state.mjs';
-import { buildRecordOf } from './build-folder.mjs';
-import { handed, ready } from './build-ruled.mjs';
+import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { handed, markRuled, ready } from './build-ruled.mjs';
 import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
@@ -87,8 +87,13 @@ function unconfirmed(ctx, kind, t) {
 /** `run()` asks a ruler. One that gave no ruling in its asks, by silence or
  * a call that failed, holds the order with a row; the clock asks again. */
 async function ruledBy(ctx, kind, talks, id, run) {
+  const shown = buildOf(readOrder(ctx.file), ctx.file)?.sha256;
   try {
-    return await run();
+    const done = await run();
+    if (markRuled(done, shown)) {
+      writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
+    }
+    return done;
   } catch (e) {
     const t = talks.find((x) => x.id === id);
     if (!t || !managerOwes(t)) throw e;

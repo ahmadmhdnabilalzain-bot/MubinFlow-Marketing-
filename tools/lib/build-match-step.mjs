@@ -165,7 +165,8 @@ const rebuild = (ctx, entry) => repair(ctx, withRuling(entry.note,
 () => note(ctx.file, 'repair'));
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',
-  buildRecordOf(readOrder(file)).stamp);
+  buildRecordOf(readOrder(file)).stamp,
+  buildOf(readOrder(file), file)?.sha256);
 
 /** The last comparison of the build as it stands, or null. */
 function standing(order, file) {
@@ -332,7 +333,7 @@ export async function buildMatchStep(ctx) {
 async function stepped(ctx) {
   const { file, maker } = ctx;
   const order = readOrder(file);
-  if (!matchDue(order)) {
+  if (!matchDue(order, file)) {
     // a passed and confirmed build is never opened again
     closeRound(ctx, 'build-match');
     if (!buildRecordOf(order) || !passed(ctx.file)) await heard(ctx);

@@ -203,3 +203,13 @@ test('a repair that builds the same page stops unpaid: our own code',
     assert.equal(r.rebuilt, true);
     assert.match(r.message, /same page.*our own page code/);
   });
+
+test('a ruling that the build stands counts for its bytes only', async () => {
+  const w = world();
+  const asked = [];
+  const first = await run(w, { ask: seat(['differs'], asked, true) });
+  assert.equal(first.ok, true, first.message);
+  put(path.join(w.dir, 'build', 'index.html'), page(99));
+  const after = await run(w, { ask: seat(['differs'], asked, false) });
+  assert.notEqual(after.ok, true, 'the old ruling lifts no other bytes');
+});
