@@ -23,28 +23,43 @@ export function readEarlier(order, key, list) {
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const isHeld = (r) => r.kind === 'held';
+/** What names an approval that has no id: its matter and who, and the
+ * version and time it was filed with, which no later edit changes. */
+const nameOf = (r) => {
+  const parts = [r.kind, r.matter ?? r.artifact, r.by ?? r.who ?? r.seat,
+    r.version, r.at];
+  return r.id ?? (parts.some((x) => x !== undefined) ? parts : r);
+};
 /** The same entry in two readings: a held row by its hold (held-join.mjs),
- * any other by its id, else by all it says. */
+ * any other by its name. */
 const sameEntry = (a, b) => (isHeld(a) || isHeld(b) ? sameHold(a, b)
-  : same(a.id ?? a, b.id ?? b));
+  : same(nameOf(a), nameOf(b)));
 const match = (list, r) => list.find((x) => same(x, r))
   ?? list.find((x) => sameEntry(x, r));
-/** Words written since `was`: news, which no ending of the old throws away. */
-const newWords = (r, was) => (isHeld(r) ? r.why !== was.why : !same(r, was));
-const both = (there, mine) => (isHeld(mine) ? joinRows(there, mine) : mine);
+/** A hold's words written since `was` are a new failure, which no release
+ * of the old one throws away; stamps and marks are not words. */
+const newWords = (r, was) => isHeld(r) && r.why !== was.why;
+/** Two writers changed one entry: a held row says both, any other takes
+ * the fields this writer changed. */
+const both = (there, mine, was) => (isHeld(mine) ? joinRows(there, mine)
+  : { ...there, ...Object.fromEntries(Object.entries(mine)
+    .filter(([k, v]) => !same(v, was?.[k]))) });
 
 /** What becomes of this writer's row `r`. */
 function rowNow(r, base, disk) {
-  const was = match(base, r);
-  const there = match(disk, r);
+  // a row whose seat moved says what it said: it is the one that was read
+  const was = match(base, r) ?? (isHeld(r) ? base.find((x) => isHeld(x)
+    && x.matter === r.matter && x.talk === r.talk && x.why === r.why)
+    : undefined);
+  const there = match(disk, r) ?? (was && match(disk, was));
   if (!there) return was && !newWords(r, was) ? [] : [r];
   if (was && same(r, was)) return [there];
   if (same(there, r) || (was && same(there, was))) return [r];
-  return [both(there, r)];
+  return [both(there, r, was)];
 }
 
 /** A row somebody ended since the read stays ended, one this writer ended
- * goes, and words either wrote meanwhile are kept. */
+ * goes, and a new failure either wrote meanwhile stands. */
 function rowsNow(base, mine, disk) {
   const kept = mine.flatMap((r) => rowNow(r, base, disk));
   const others = disk.filter((r) => {
@@ -53,11 +68,6 @@ function rowsNow(base, mine, disk) {
     return !was || newWords(r, was);
   });
   return [...kept, ...others];
-}
-
-/** A writer whose read is not known only adds: what is filed stands. */
-function rowsAdded(mine, disk) {
-  return [...disk, ...mine.filter((r) => !match(disk, r))];
 }
 
 /** The notes another hand added that change nothing of a talk's course;
@@ -133,22 +143,21 @@ function holdLost(order, talk, words) {
     : [...rows, row];
 }
 
+/** True for an order read from a file, or a spread copy of one. */
+export const wasRead = (order) => Boolean(order[READ]);
+
 /** Lays `order`'s lists on the file's (`disk`, as parsed now), in place. */
 export function reconcile(order, disk) {
-  const base = order[READ] && JSON.parse(order[READ]);
-  const rows = base
-    ? rowsNow(base.approvals, order.approvals ?? [], disk.approvals ?? [])
-    : rowsAdded(order.approvals ?? [], disk.approvals ?? []);
-  put(order, 'approvals', rows);
+  const base = JSON.parse(order[READ]);
+  put(order, 'approvals', rowsNow(base.approvals, order.approvals ?? [],
+    disk.approvals ?? []));
   const losses = [];
   const lost = (t, words) => losses.push([t, words]);
   for (const key of ['talks', 'contactTalks']) {
     if (!order[key] && !disk[key]) continue;
     const mine = order[key] ?? [];
-    const filed = disk[key] ?? [];
     if (!order[key]) order[key] = [];
-    put(order, key, base ? talksNow(base[key], mine, filed, lost)
-      : [...filed, ...mine.filter((m) => !filed.some((t) => t.id === m.id))]);
+    put(order, key, talksNow(base[key], mine, disk[key] ?? [], lost));
   }
   for (const [talk, words] of losses) holdLost(order, talk, words);
 }

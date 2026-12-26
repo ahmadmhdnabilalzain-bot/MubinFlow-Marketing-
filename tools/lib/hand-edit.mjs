@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { keepOrderFile } from './order-profile.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { homed } from './talk-home.mjs';
-import { reconcile, remember } from './order-rows.mjs';
+import { reconcile, remember, wasRead } from './order-rows.mjs';
 
 /** False once any file of the record was changed outside the flow. */
 export const madeByAgent = (rec) => !rec?.handEdited?.length;
@@ -160,6 +160,10 @@ export function writeOrderFile(file, order) {
   withFile(file, () => {
     // what others filed since this order was read is not written over
     const disk = onDisk(file);
+    if (disk && !wasRead(order)) {
+      throw new Error(`${file}: an order not read from it (readOrderFile) `
+        + 'is not written over it');
+    }
     if (disk) reconcile(order, disk);
     stampNew(file, order);
     // 4zq: what the client said is on their profile in the same step

@@ -63,10 +63,12 @@ test('a row the writer ends goes; a spread copy remembers its read', () => {
   assert.deepEqual(matters(file), ['b', 'c']);
 });
 
-test('an order built afresh only adds', () => {
+test('an order nobody read from the file is not written over it', () => {
   const file = order({ approvals: [held('a')] });
-  writeOrderFile(file, { jobNumber: 'j', approvals: [held('b')] });
-  assert.deepEqual(matters(file), ['a', 'b']);
+  const before = fs.readFileSync(file, 'utf8');
+  assert.throws(() => writeOrderFile(file, { jobNumber: 'j' }),
+    /not read from it/);
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
 });
 
 const talk = (...texts) => ({ id: 't', state: 'open',
@@ -156,13 +158,30 @@ for (const who of ['the writer', 'the other']) {
   });
 }
 
-test('an unknown read reopens no closed talk and reverts no row', () => {
-  const closed = { ...talk('start'), state: 'confirmed' };
-  const file = order({ talks: [closed], approvals: [held('m')] });
-  writeOrderFile(file, { jobNumber: 'j', talks: [talk('start')],
-    approvals: [{ ...held('m'), why: 'old' }] });
-  assert.equal(onDisk(file).talks[0].state, 'confirmed');
-  assert.deepEqual(onDisk(file).approvals.map((r) => r.why), ['m']);
+test('a released row stays released through the other\'s bookkeeping', () => {
+  const file = order({ approvals: [held('m')] });
+  const clock = readOrderFile(file);
+  const release = readOrderFile(file);
+  release.approvals = [];
+  writeOrderFile(file, release);
+  Object.assign(clock.approvals[0], { at: '2026-12-27T00:00:00.000Z',
+    told: true, seat: 'account-manager', history: [{ why: 'm' }] });
+  writeOrderFile(file, clock);
+  assert.deepEqual(onDisk(file).approvals, []);
+});
+
+test('an approval without id that both edited stands once', () => {
+  const asked = { kind: 'second-read', artifact: 'copy', version: 1,
+    at: '2026-12-26T00:00:00.000Z' };
+  const file = order({ approvals: [asked] });
+  const first = readOrderFile(file);
+  const second = readOrderFile(file);
+  first.approvals[0].answer = 'yes';
+  writeOrderFile(file, first);
+  second.approvals[0].used = true;
+  writeOrderFile(file, second);
+  assert.deepEqual(onDisk(file).approvals,
+    [{ ...asked, answer: 'yes', used: true }]);
 });
 
 /** An order read afresh with a talk list laid over it, which replaces what

@@ -6,9 +6,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { readOrder } from './card-record.mjs';
 import { refusedBy } from './flow-step.mjs';
-import { writeOrderFile } from './hand-edit.mjs';
+import { readOrderFile as readOrder, writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
 import { openCall } from './paid-job.mjs';
