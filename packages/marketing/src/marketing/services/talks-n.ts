@@ -9,7 +9,7 @@ import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
   marketingSaid,
   marketingTalkActed, marketingTalkDue, marketingTalkHeld, marketingTalkUp,
-  marketingTalkVerdict,
+  marketingTalkVerdict, marketingMarkOf, marketingTalkOnRuling,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
   type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
@@ -90,23 +90,29 @@ export type MarketingIntakeRuler = {
 const intakeIds = (client: string, order: string) => (n: number) =>
   marketingKeyedId("talk", client, "intake-review", order, ...nth(n));
 
+const RULED_ON = "The brief as ruled on: ";
+
+/** Ruled against: the brief has changed since, and the maker says so. */
+const reworked = (t: MarketingTalk, work: unknown, made?: string) => {
+  const was = t.turns!.filter((x) => x.text.startsWith(RULED_ON)).at(-1);
+  return !!made?.trim() && !!was
+    && was.text.slice(RULED_ON.length) !== marketingMarkOf(work);
+};
+
 /** Before the reviewer reads: what the onboarding agent said it
  * changed answers the talk. Returns the points still open, for the
  * reviewer; `silent` where the talk waits and the agent said nothing. */
 export async function marketingIntakeAsked(store: MarketingStore,
   c: { client: string; order: string; words?: string | undefined;
-    at: string }): Promise<{ open: string[]; silent: boolean }> {
+    work: unknown; at: string }):
+  Promise<{ open: string[]; silent: boolean }> {
   const { t } = await latest(store, c.client,
     intakeIds(c.client, c.order));
   if (!t) return { open: [], silent: false };
-  // ruled not to stand: the maker's words on what it did are its act
+  // ruled not to stand: nothing is read until the brief is reworked
   if (marketingTalkDue(t)) {
-    const words = c.words?.trim();
-    const acted = words
-      ? marketingTalkActed(t, { words: marketingSaid(words) }, c.at) : null;
-    if (!acted?.ok) return { open: [], silent: true };
-    await save(store, acted.talk);
-    return { open: [t.answer!], silent: false };
+    return reworked(t, c.work, c.words)
+      ? { open: [t.answer!], silent: false } : { open: [], silent: true };
   }
   if (t.state === "confirmed") return { open: [], silent: false };
   const asked = t.turns!.filter((x) => x.by === INTAKE_ASKS
@@ -121,7 +127,8 @@ export async function marketingIntakeAsked(store: MarketingStore,
  * may go on, ruled where it went up. */
 export async function marketingIntakeJudged(store: MarketingStore,
   c: { client: string; order: string; enough: boolean; gaps: string[];
-    words?: string | undefined; at: string },
+    words?: string | undefined; made?: string | undefined; work: unknown;
+    at: string },
   ruler?: MarketingIntakeRuler):
   Promise<{ enough: boolean; held: string | null }> {
   const ids = intakeIds(c.client, c.order);
@@ -132,6 +139,15 @@ export async function marketingIntakeJudged(store: MarketingStore,
   }
   const { id, t: was } = c.enough ? await latest(store, c.client, ids)
     : await refusedOn(store, c.client, ids);
+  // the act is the maker's word, a changed brief and the reviewer's yes
+  if (was && marketingTalkDue(was)) {
+    const done = c.enough && reworked(was, c.work, c.made)
+      ? marketingTalkActed(was, { words: marketingSaid(c.made!) }, c.at)
+      : null;
+    if (done?.ok) await save(store, done.talk);
+    const held = marketingTalkHeld([done?.ok ? done.talk : was]);
+    return { enough: held === null, held };
+  }
   let t = marketingTalkVerdict(was, { id,
     client: c.client, channel: "intake-review", opener: INTAKE_ASKS,
     answerer: INTAKE_ANSWERS, at: c.at, words: c.words,
@@ -152,6 +168,10 @@ export async function marketingIntakeJudged(store: MarketingStore,
     });
     // a ruling stored before this run says whether the brief stands
     enough = t.stands === true;
+  }
+  if (t && marketingTalkDue(t)) {
+    t = marketingTalkOnRuling(t, INTAKE_ANSWERS,
+      RULED_ON + marketingMarkOf(c.work), c.at);
   }
   if (t) await save(store, t);
   const held = marketingTalkHeld([t]);
