@@ -44,7 +44,12 @@ function world() {
         shows: { a: 'rings', b: 'x', c: 'y' } });
     }
     if (/Finished screens/.test(task)) {
-      return JSON.stringify({ faults: { home: [], ...faults('home') } });
+      // every part put is answered by name, and no other
+      const ids = /\{"faults": \{(.*?)\}/.exec(task)[1].match(/"[\w-]+"/g)
+        .map((id) => JSON.parse(id));
+      const found = Object.fromEntries(ids.map((id) => [id, []]));
+      return JSON.stringify({ faults: { ...found,
+        ...(ids.includes('home') ? faults('home') : {}) } });
     }
     return standinSeat('Understood.')('', task);
   };

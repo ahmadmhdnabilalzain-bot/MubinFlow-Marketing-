@@ -36868,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1175",
+   "id": "org/talk-channels.json:1180",
    "file": "org/talk-channels.json",
-   "line": 1175,
+   "line": 1180,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36886,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1183",
+   "id": "org/talk-channels.json:1188",
    "file": "org/talk-channels.json",
-   "line": 1183,
+   "line": 1188,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","

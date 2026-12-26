@@ -4,7 +4,9 @@
 // part that reaches a model or the network is passed in (`d`):
 // { image, ask, model, rasterise? }.
 import { withActions } from './actions.mjs';
+import { AGAIN } from './strict-answer.mjs';
 import { recordMade } from './picture-record.mjs';
+import { askRead, Unreadable } from './unread-ask.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +17,7 @@ import { judgedFaults, parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { wordmarkPng } from './preview-image.mjs';
 import { openCall } from './paid-job.mjs';
-import { handIn, talkCard } from './card-preview-talk.mjs';
+import { handIn, READER, talkCard } from './card-preview-talk.mjs';
 import { best, bought, heldOf, paidOf, TRIES } from './card-preview-paid.mjs';
 import { talksAt } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
@@ -31,22 +33,33 @@ export async function refBytes(refs, d) {
 }
 
 /** The reading of one picture: an answer that cannot be read is kept in
- * unread.txt and asked once more of the same picture. */
+ * unread.txt and the same picture is asked again, up to the held row that
+ * the order's clock wakes (unread-ask.mjs). */
 async function readPicture(card, k, d, small) {
   // the real files beside the picture (4yh)
   const files = [small, ...named(k.sent)];
-  for (let n = 0; n < 2; n += 1) {
+  const ask = async (again) => {
+    const task = readerTask(k.facts, k.ids);
     const r = await withActions({ pieceId: card.id }, () => d.ask({
       channel: 'picture-judge', model: d.model, system: SYSTEM,
-      task: readerTask(k.facts, k.ids), files, step: 'review',
+      task: again ? `${task}\n\n${AGAIN}` : task, files, step: 'review',
       card: card.id }));
     k.cost += r.costUsd ?? 0;
     k.said = r.text;
-    const read = parseRead(r.text);
+    const read = parseRead(r.text, k.ids);
     if (read) return read;
     fs.appendFileSync(path.join(k.dir, 'unread.txt'), `${r.text}\n`);
+    throw new Unreadable('not the lists asked');
+  };
+  try {
+    // the row lies under the order, wherever the pictures are put
+    return (await askRead({ root: k.home ?? k.out, order: k.order, ask,
+      matter: `${k.job}/unread-card-${card.id}`, seat: READER,
+      read: (value) => ({ kind: 'passed', value }) })).value;
+  } catch (e) {
+    if (e.held) throw stop([e.message]);
+    throw e;
   }
-  return null;
 }
 
 /** The written prompt and the references its crops give. The writer
@@ -128,7 +141,6 @@ async function readEntry(card, k, d, paid, entry) {
   }
   k.sent ??= k.refs;
   const read = await readPicture(card, k, d, smallOf(png));
-  if (read === null) throw stop(['the reader gave no readable answer']);
   k.lines = read.lines;
   const faults = readFaults(read, card, k.facts, k.ids);
   const judged = new Set(judgedFaults(read, k.ids));
@@ -163,6 +175,7 @@ export async function previewCard(card, i, d) {
   fs.mkdirSync(dir, { recursive: true });
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, out: i.out, job: i.opts['job-number'] ?? 'preview',
+    home: i.home, order: i.jobNumber ?? i.opts['job-number'] ?? 'preview',
     facts: i.facts, rounds: 0, cost: 0, shown: new Map(),
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
   k.screenFiles = refs.screens.map((s) => s.file);

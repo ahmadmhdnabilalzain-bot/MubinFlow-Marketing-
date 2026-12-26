@@ -89,13 +89,23 @@ function filesOf({ kind, part, job }, entry, list) {
     + 'its shape.']);
 }
 
-function read(dir, file, shot, what) {
+/** A picture or clip the shot is sent with. Missing is said as before;
+ * there and unreadable or empty, the film waits and names the file. */
+export function readRef(dir, file, shot, what) {
   const p = file && path.join(dir, file);
   if (!p || path.basename(file) !== file || !fs.existsSync(p)) {
     throw new Error(`shot ${shot}: ${what} is not on file, so the shot is `
       + 'not sent');
   }
-  return fs.readFileSync(p);
+  try {
+    const bytes = fs.readFileSync(p);
+    if (!bytes.length) throw new Error('it is empty');
+    return bytes;
+  } catch (e) {
+    throw Object.assign(new Error(`shot ${shot}: unreadable: ${what} ${p} `
+      + `cannot be read (${e.message}): put it back; the film waits until `
+      + 'then'), { unprepared: true });
+  }
 }
 
 const said = (list, entry, opens) => {
@@ -119,9 +129,9 @@ export function bindShot({ list, entry, dir, s, model, opens }) {
   if (s.extends && !muse && files.length) throw new Error(`shot ${entry.shot}`
     + ': a Happy Wan extension takes no reference pictures; name Muse');
   const tag = muse ? '@Image' : 'Image ';
-  const refs = files.map(([f]) => read(dir, f, entry.shot, `picture ${f}`));
+  const refs = files.map(([f]) => readRef(dir, f, entry.shot, `picture ${f}`));
   const clip = entry.blender?.file;
-  const video = clip ? read(dir, clip, entry.shot, `blocking ${clip}`)
+  const video = clip ? readRef(dir, clip, entry.shot, `blocking ${clip}`)
     : undefined;
   const words = [...files.map(([, w], i) => `${tag}${i + 1} ${w}`),
     ...(video ? [`${muse ? '@Video1' : 'Video 1'} is a grey blocking clip: `

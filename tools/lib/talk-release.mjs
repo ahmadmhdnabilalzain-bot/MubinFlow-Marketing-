@@ -98,7 +98,7 @@ export function closeLostRow(matter) {
   const file = path.join(teamRoot(), 'held.json');
   return withFile(file, () => {
     const rows = heldList(file) ?? [];
-    const left = rows.filter((r) => r.matter !== matter
+    const left = rows.filter((r) => r.matter !== matter || r.gate
       || (r.talkFile && talkAt(r.talkFile, r.talk)));
     if (left.length === rows.length) return false;
     writeList(file, left);
@@ -118,13 +118,14 @@ function openedAt({ talkFile, talk }, words, by, matter, clock) {
 /** The release of a row of the list of all jobs: its talk is opened first,
  * and only then the row goes. 'none' where there is no row; where nothing
  * opened the row stays: 'ruled' (its talk waits on work), 'lost' (no talk
- * on its file). */
+ * on its file), 'gate' (a gate's own row). */
 export function releaseTeamRow(matter, words, by) {
   const file = path.join(teamRoot(), 'held.json');
   return withFile(file, () => {
     const rows = heldList(file) ?? [];
     const mine = rows.filter((r) => r.matter === matter);
     if (!mine.length) return 'none';
+    if (mine.some((r) => r.gate)) return 'gate';
     const opened = mine.filter((r) => openedAt(r, words, by, matter));
     if (!opened.length) {
       return mine.some((r) => r.talkFile && talkAt(r.talkFile, r.talk))
@@ -215,7 +216,8 @@ export async function releaseRow(orderFile, job, said, seats) {
   // a talk a dead run left open keeps its one row until it closes: the
   // clock only starts its step again
   changeRows(orderFile, job, matter, (r) => {
-    if (shut.has(r.talkFile)) return r;
+    // a gate's row goes when the gate passes, never by words
+    if (r.gate || shut.has(r.talkFile)) return r;
     if (stillHeld) return { ...r, at: new Date().toISOString() };
     return said.clock && r.open ? r : rowAfter(dirs, matter, r);
   });

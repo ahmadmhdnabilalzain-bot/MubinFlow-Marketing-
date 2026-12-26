@@ -15,6 +15,7 @@ import { DONE, MARK, reading, SAME, seen, seesNew, step, walking }
   from './plant.mjs';
 import assert from 'node:assert/strict';
 import { FREES } from '../lib/picture-client.mjs';
+import { endsHeld } from './held-end.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const STEP = 'website-visuals';
@@ -100,16 +101,9 @@ function handPhoto({ dir, file }) {
     .find((r) => r.matter === `${STEP}/picture-refused`);
   assert.ok(row.why.includes(MARK), 'the row lacks the ruling');
   assert.ok(row.why.includes(FREES), 'the row lacks the way in');
-  const photo = path.join(dir, 'shop.png');
   // under `old` the photo is the refused picture over again
-  fs.writeFileSync(photo, process.env.TALK_PLANT === 'old' ? 'picture 2'
+  sendPhoto({ dir, file }, process.env.TALK_PLANT === 'old' ? 'picture 2'
     : `the shop ${DONE}`);
-  const intake = path.join(dir, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
-    ref: photo, look: { own: true, sharp: true, privateData: false,
-      shows: 'the shop' } }] }));
-  fs.writeFileSync(file, JSON.stringify({ ...read(file),
-    intake: { kind: 'chat', file: intake } }));
 }
 
 /** Where the ruling's words go on this road. Before: into the prompt of
@@ -123,9 +117,9 @@ function wordsOnRow({ file }) {
 }
 
 /** The client's photo, sent by the upload road: on the signed intake. */
-function sendPhoto({ dir, file }) {
+function sendPhoto({ dir, file }, bytes = 'the shop') {
   const photo = path.join(dir, 'shop.png');
-  fs.writeFileSync(photo, 'the shop');
+  fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
   fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
     ref: photo, look: { own: true, sharp: true, privateData: false,
@@ -134,21 +128,29 @@ function sendPhoto({ dir, file }) {
     intake: { kind: 'chat', file: intake } }));
 }
 
+// no make is left and no ruling lifts the refusal: the step's own row (no
+// talk's) says the client's photo frees it, and the director passes that
+const held = (asks) => ({ words: 'not signed', asks, open: 0, rows: [{
+  matter: `${STEP}/picture-refused`, talk: false,
+  says: 'freed by the client\'s own photo' }] });
+
 export default async function probe() {
   const good = await run((n) => n > 1);
   const kept = setUp();
-  // the refused step's own way out is the client's photo: where the row is
-  // released or the clock comes, it is sent, and the director reads it
-  const freed = () => {
-    sendPhoto(kept);
-    return run(() => true, kept);
-  };
-  const never = await step(() => run(() => false, kept), (o) => (o.signed
+  // the director refuses what was made and passes the client's own photo
+  let sent = false;
+  // a release asks both sides again; a stop or the clock, the missing one
+  endsHeld({ stop: held([2, 1]), late: held([2, 2]), quiet: held([2, 1]) },
+    () => {
+      sent = true;
+      sendPhoto(kept);
+    });
+  const never = await step(() => run(() => sent, kept), (o) => (o.signed
     .includes(STEP) ? '' : talkProblems(o.talks ?? []).join('; ')
     || 'not signed'), walking() ? () => {
     handPhoto(kept);
     return run(() => false, kept);
-  } : /^(late|quiet)/.test(process.env.TALK_PLANT ?? '') ? freed : SAME);
+  } : SAME);
   wordsOnRow(kept);
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };

@@ -130,7 +130,10 @@ function inputsOf(orderFile, opts, order) {
   const out = opts.out ?? (opts.paid ? path.join(docs, 'card-preview')
     : fs.mkdtempSync(path.join(os.tmpdir(), 'card-preview-')));
   fs.mkdirSync(out, { recursive: true });
-  return { cards, i: { order, opts, out, facts: cardFacts(order) } };
+  // a paid run's held rows lie with its order, whatever --out says
+  const home = opts.paid ? path.dirname(path.resolve(orderFile)) : undefined;
+  return { cards, i: { order, opts, out, home,
+    facts: cardFacts(order) } };
 }
 
 // the prompt's writer is a picture maker: its action's rules and guides

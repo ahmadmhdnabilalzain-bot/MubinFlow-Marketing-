@@ -29,6 +29,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { applyToFiles } from "./lib/arabic-apply.mjs";
 import { holdUnjudged } from "./lib/arabic-hold.mjs";
 import { runToolsTier, writeGated } from "./lib/arabic-tools-gate.mjs";
+import { closeArabic, tellArabic } from "./lib/arabic-row.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { talkShelf } from "./lib/talk-shelf.mjs";
 
@@ -128,9 +129,20 @@ function applyAll(lines, changed) {
 /** The brand every platform text keeps in Latin letters (LEDGER 4pu). */
 export const PLATFORM_BRAND = "MubinFlow";
 
-async function run(subject, f) {
-  const gate = await import(SRC("packages/arabic-gate/src/index.ts"));
-  const lines = await linesOf(subject);
+/** `deps`: a test's stand-ins for the gate and the subject's lines. */
+export async function run(subject, f, deps = {}) {
+  try {
+    return await judged(subject, f, deps);
+  } catch (e) {
+    tellArabic(subject, f, e.message);
+    throw e;
+  }
+}
+
+async function judged(subject, f, deps) {
+  const gate = deps.gate
+    ?? await import(SRC("packages/arabic-gate/src/index.ts"));
+  const lines = deps.lines ?? await linesOf(subject);
   const log = f.log ?? path.join(ROOT, "lab/w-arabic/live/spend.jsonl");
   const o = { repo: ROOT, role: "arabic-editor", step: `gate-${subject
     .replace(/[^a-z0-9]+/gi, "-")}`, job: f.job, jobsRoot: f["jobs-root"],
@@ -168,7 +180,11 @@ async function run(subject, f) {
     console.log(`  ${l.id}\n    was: ${lines.find((x) => x.id === l.id).ar}`
       + `\n    now: ${l.ar}`);
   }
-  if (!r.approved) console.log(`  held: ${r.record.heldBecause}`);
+  if (r.approved) closeArabic(subject, f);
+  else {
+    console.log(`  held: ${r.record.heldBecause}`);
+    tellArabic(subject, f, r.record.heldBecause);
+  }
   // The writer's fixes are kept even when the text is held: the next
   // run starts from them, and the held record is never served.
   if (f.apply === "yes" && changed.length > 0) {

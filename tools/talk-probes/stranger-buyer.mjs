@@ -51,7 +51,8 @@ async function run({ takes, lost },
     return JSON.stringify({ confirmed: clean, words: clean
       ? 'I take this version.' : 'The buyer still does not take it.' });
   };
-  const { designed } = judgingDoors({ dir: () => dir, talksOf,
+  const { designed } = judgingDoors({ dir: () => dir, jobOf: () => 'J-1',
+    talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
     buyer: looking(counted(async (...shown) => reading(reads++

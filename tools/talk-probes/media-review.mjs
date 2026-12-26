@@ -10,6 +10,7 @@ import { mediaTalk, returnedBy } from '../lib/media-talk.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
+import { endsHeld } from './held-end.mjs';
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   take = 'a take') {
@@ -45,6 +46,14 @@ export default async function probe() {
   const t = ends();
   const kept = temp(t, 'media-');
   let times = 3;
+  // "stands" lifts no finding of a review (may-lift.mjs): the talk stays
+  // closed by both, the judgement held, until a new make passes
+  let verdict = 'returned';
+  endsHeld({ stop: { words: 'the manager cannot lift this', rows: [{
+    matter: 'J1/pictures/media-review', talk: true,
+    says: 'cannot lift this: .*needs: a new make' }], asks: [2, 1],
+    open: 0 } },
+  () => { verdict = 'pass'; });
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
     (n) => n.gate.join('; '), () => {
       times = 1;
@@ -52,10 +61,7 @@ export default async function probe() {
       if (process.env.TALK_PLANT === 'fresh') {
         return run(['returned'], t, kept, 'another take');
       }
-      // the yes comes late: "stands" lifts nothing, so the way out left
-      // is a new make, which the director passes
-      return late ? run(['pass'], t, kept, 'another take')
-        : run(['returned'], t, kept);
+      return run([verdict], t, kept);
     });
   if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it

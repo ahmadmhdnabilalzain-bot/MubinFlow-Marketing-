@@ -123,7 +123,9 @@ const cli = (...a) => {
   try {
     return execFileSync(process.execPath, ['tools/visual-flow.mjs',
       'cards', 'jobs/mubinflow-ae-site/order.json', ...a],
-    { cwd: ROOT, encoding: 'utf8' });
+    // the repo's order is read; what the run files goes to a temp folder
+    { cwd: ROOT, encoding: 'utf8', env: { ...process.env,
+      MF_JOBS_ROOT: jobsRoot() } });
   } catch (e) { return String(e.stdout); }
 };
 
