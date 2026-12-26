@@ -4,9 +4,10 @@
 import { marketingUsableMaterial } from "./consent-material";
 import { marketingPrint } from "./consent-record";
 import { marketingClientChats } from "./consent-chats";
-import { marketingClientQuote } from "./consent-row";
+import {
+  marketingClientRow, marketingClientQuote,
+} from "./consent-row";
 import { marketingNoWords } from "./consent-state";
-import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore } from "../ports";
 
 /** Every mark by which a piece could name a picture now held: its name,
@@ -81,8 +82,8 @@ export async function marketingPieceHeld(store: MarketingStore,
       + "again without it.";
     const theirs = await marketingRefusedWords(store, client, names);
     const whole = `${figures} ${theirs}`.trim();
-    await marketingHeldAlarm(store, client, subject, subject,
-      whole.length <= 400 ? whole
+    await marketingClientRow(store,
+      client, subject, whole.length <= 400 ? whole
         : `${figures} Their words are on the record.`, at);
   } else await closed(store, client, begins, at);
   return names;

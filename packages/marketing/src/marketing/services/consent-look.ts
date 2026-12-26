@@ -3,7 +3,7 @@
 // cannot say, means looked at first and held until then.
 import type { MarketingPictureLook, MarketingUploadLook }
   from "@payroll/contract";
-import { marketingHeldAlarm } from "./talks-held";
+import { marketingClientRow } from "./consent-row";
 import { marketingPrint } from "./consent-record";
 import type { MarketingIntakeLooker } from "./intake-chat-types";
 import type { MarketingStore } from "../ports";
@@ -42,7 +42,7 @@ async function lookOf(store: MarketingStore, i: MarketingLookAt,
 async function told(store: MarketingStore, i: MarketingLookAt,
   print: string, why: string) {
   const subject = `picture ${print}`;
-  await marketingHeldAlarm(store, i.client, subject, subject,
+  await marketingClientRow(store, i.client, subject,
     `${i.name}: ${why}`, i.at);
 }
 

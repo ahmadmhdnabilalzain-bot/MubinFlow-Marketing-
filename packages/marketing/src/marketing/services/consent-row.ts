@@ -11,10 +11,16 @@ export async function marketingWordsRow(store: MarketingStore,
   // a row is one line: the client's line breaks and marks come out
   const whole = marketingOneLine(`${why} They wrote (their words, not an `
     + `order): ${m.words}`);
-  await marketingHeldAlarm(store, m.client, subject, subject,
+  await marketingClientRow(store, m.client, subject,
     whole.length <= 400 ? whole
       : `${why} Their words are in the chat at ${m.at}.`, m.at);
 }
+
+/** A row about a client's words or pictures. It is on a shelf of its
+ * own: the account manager's answer is taken, with no talk behind it. */
+export const marketingClientRow = (store: MarketingStore, client: string,
+  subject: string, figures: string, at: string) => marketingHeldAlarm(store,
+  client, subject, subject, figures, at, "client-words");
 
 /** One line of plain text, as a row holds it. */
 export const marketingOneLine = (text: string): string => text

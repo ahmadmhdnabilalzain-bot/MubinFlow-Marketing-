@@ -9,11 +9,12 @@ import { marketingClientChats } from "./consent-chats";
 import { marketingMayFrom } from "./consent-door";
 import { marketingMaterialHeld } from "./consent-material";
 import { marketingPrint } from "./consent-record";
-import { marketingClientQuote } from "./consent-row";
+import {
+  marketingClientRow, marketingClientQuote,
+} from "./consent-row";
 import { marketingConsentNow, MARKETING_ASKING }
   from "./consent-state";
 import { marketingNet, marketingPlain } from "./consent-words";
-import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
 
 /** What the doors hand over; `create` files the one row. */
@@ -182,8 +183,8 @@ async function declared(ops: MarketingPictureOps, client: string,
   if (ops.create) {
     const figures = figuresOf(names);
     const whole = `${figures} ${theirs}`.trim();
-    await marketingHeldAlarm(ops as MarketingStore, client, subject,
-      subject, whole.length <= 400 ? whole : figures, at);
+    await marketingClientRow(ops as MarketingStore,
+      client, subject, whole.length <= 400 ? whole : figures, at);
   }
   return false;
 }

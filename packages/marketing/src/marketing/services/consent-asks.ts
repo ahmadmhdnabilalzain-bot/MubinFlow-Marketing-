@@ -5,9 +5,10 @@ import type {
   MarketingAskKind, MarketingConsent,
 } from "@payroll/contract";
 import { marketingPrint } from "./consent-record";
-import { marketingOneLine } from "./consent-row";
+import {
+  marketingClientRow, marketingOneLine,
+} from "./consent-row";
 import { marketingPlain } from "./consent-words";
-import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingStore } from "../ports";
 
 const ASKS = 2;
@@ -50,7 +51,8 @@ export async function marketingAskRow(store: MarketingStore,
   const figures = whole.length <= 400 ? whole
     : `A picture: asked twice; their words are on the record. ${ask}`;
   const subject = marketingAskSubject(last);
-  await marketingHeldAlarm(store, client, subject, subject, figures, at);
+  await marketingClientRow(store,
+      client, subject, figures, at);
 }
 
 /** Files the row for every thing asked twice with no clear answer. */

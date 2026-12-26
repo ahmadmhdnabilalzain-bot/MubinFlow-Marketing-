@@ -44,7 +44,7 @@ describe("a change the client asks", () => {
         id: randomUUID(), session: m.session, about: { type: "document",
           artifact: e.artifact, version: e.version,
           ...(record.key ? { key: record.key } : {}),
-          ...(e.period ? { period: e.period } : {}) }, wordsData: W2 });
+        }, wordsData: W2 });
       if (second.ok) { sent = e.artifact; break; }
     }
     expect(sent).not.toBe("");

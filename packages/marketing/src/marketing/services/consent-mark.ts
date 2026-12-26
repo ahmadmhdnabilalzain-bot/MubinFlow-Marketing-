@@ -1,6 +1,7 @@
 // The door decides once for each picture of an intake as it is filed,
 // and writes the answer on the picture's entry. Held pictures make one
 // row for the account manager that names them and the way out.
+import { marketingClientRow } from "./consent-row";
 import type {
   MarketingIntakeUpload, MarketingSignedIntake,
 } from "@payroll/contract";
@@ -11,7 +12,6 @@ import { marketingAskEarlier } from "./consent-earlier";
 import type { MarketingSecondSeat } from "./consent-second";
 import { marketingPrint } from "./consent-record";
 import type { MarketingIntakeLooker } from "./intake-chat-types";
-import { marketingHeldAlarm } from "./talks-held";
 import type { MarketingPorts } from "../ports";
 
 export type MarketingMarkDeps = {
@@ -139,8 +139,8 @@ export async function marketingMarkUploads(d: MarketingMarkDeps,
   if (held.length) {
     const subject = `pictures ${marketingPrint(Buffer.from(
       held.join("\n")))}`;
-    await marketingHeldAlarm(d.ports.store, s.client, subject, subject,
-      figuresOf(held), at);
+    await marketingClientRow(d.ports.store,
+      s.client, subject, figuresOf(held), at);
   }
   return out;
 }
