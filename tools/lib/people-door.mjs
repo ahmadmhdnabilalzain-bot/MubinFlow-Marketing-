@@ -4,7 +4,7 @@
 // scene with nobody in it goes the place way. Finals are 2K.
 import { heldError } from './held-row.mjs';
 import { peopleTalks } from './people-talk.mjs';
-import { changeTask, FACELESS, momentTask, ruledTask, writeTask } from
+import { changeTask, FACELESS, momentTask, ruledTake, writeTask } from
   './people-brief.mjs';
 import { bibleText, requirePerson } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
@@ -16,8 +16,9 @@ import { ageOf, judgeOf } from './people-verdict.mjs';
 import { needOf } from './people-render.mjs';
 import { pictureFor } from './people-size.mjs';
 import { makeReader, makeRewriter } from './people-read.mjs';
-import { keepTake, shootJudged, takeFiles, turnTake } from
+import { hearOnce, keepTake, shootJudged, takeFiles, turnTake } from
   './people-shoot.mjs';
+import { pictureKey, print } from './picture-identity.mjs';
 import { takeOf } from './people-take.mjs';
 
 export { MODELS, pictureModel, renderPeople, SIZES, VIEW_SIZES, needOf }
@@ -46,27 +47,37 @@ export function facelessTask(prompt, person, model) {
     : ' Any hands, sleeves or back are an adult\'s, modestly dressed.'}`;
 }
 
-const keyOf = (o, words, uploads) => `${o.model} ${o.ratio} ${words} ${
-  uploads.map((u) => u.bytes?.length).join()}`;
-
 /** One believed scene with the accepted person, or an error: never
  * one that looks made, never a person who is not on file. */
-export function peopleShot(o, { prompt, uploads = [], character, scene }) {
+export function peopleShot(o, { prompt, uploads = [], character, scene,
+  piece }) {
   adultsOnly(prompt);
   const person = requirePerson(o.dir, character ?? o.character);
   const refs = [...person.refs, ...uploads.filter((u) =>
     u.label !== 'character-sheet')];
   const task = mainTask(prompt, prompt, o.model, person.bible);
-  const take = (more) => takeOf(o, { task, uploads: refs, ...more });
+  // the release a released take runs on
+  let work;
+  const take = (more) => takeOf({ ...o, piece, work }, { task, uploads: refs,
+    ...more });
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
-  const key = `shot ${keyOf(o, `${person.id} ${task}`, refs)}`;
+  const what = pictureKey({ piece, who: person.id, model: o.model,
+    ratio: o.ratio, words: task, uploads: refs });
+  const key = `shot ${what}`;
+  talk.formerly(key, `shot ${o.model} ${o.ratio} ${person.id} ${task} ${
+    refs.map((u) => u.bytes?.length).join()}`);
+  const ruledOne = (words) => take(ruledTake(task, refs, words,
+    talk.gate(key).refused));
   return shootJudged({
     heard: (read) => talk.heard({ key, ...read }),
     gate: () => talk.gate(key),
+    spend: (turn) => Boolean(work = talk.spend(key, turn)),
+    unanswered: (turn, e) => talk.unanswered(key, turn, e),
     spent: () => talk.spent({ key }),
     held: (why) => talk.told({ key, why }),
-    first: (words) => take(words ? { task: ruledTask(task, words) } : {}),
-    change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
+    first: (words) => (words ? ruledOne(words) : take()),
+    change: (t, words) => (words === talk.gate(key).order ? ruledOne(words)
+      : take({ task: changeTask(task, t.prompt, words) })),
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
     faceless: () => take({ task: facelessTask(prompt, person, o.model),
       uploads: [], people: false }),
@@ -74,7 +85,7 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
       age: person.bible.age, scene: scene ?? prompt }),
     judgeFaceless: (bytes) => judgeOf(o, bytes, { scene: scene ?? prompt,
       question: `${FACELESS_QUESTION}${QUESTION}` }),
-    files: takeFiles(o.dir, keyOf(o, `${person.id} ${task}`, refs)),
+    files: takeFiles(o.dir, what),
     keep: (t, verdict, turn) => o.dir
       && keepTake(o.dir, t, verdict, turn) });
 }
@@ -82,54 +93,69 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
 const EMPTY_WORDS = ' No person and no part of a person is in the picture.';
 
 /** A scene with nobody: the place or product way, looked at for age. */
-export async function placeShot(o, { prompt, uploads = [] }) {
+export async function placeShot(o, { prompt, uploads = [], piece }) {
   adultsOnly(prompt);
   const at = pictureFor('place', o.need);
-  const own = { ...o, model: at.model, finalSize: at.size,
+  const own = { ...o, piece, model: at.model, finalSize: at.size,
     enlarge: at.enlarge };
   const task = 'Write the full prompt of one picture for this art '
     + `direction. Answer with the prompt only.\n\n${prompt}`;
-  const files = takeFiles(o.dir, keyOf(own, task, uploads));
+  const what = pictureKey({ piece, model: own.model, ratio: own.ratio,
+    words: task, uploads });
+  const files = takeFiles(o.dir, what);
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
-  const key = `place ${task}`;
+  const key = `place ${what}`;
+  talk.formerly(key, `place ${task}`);
   let cost = 0;
   let t;
   const takes = [];
   const held = talk.gate(key);
+  // one wording of one hold, on the run that made it and on every rerun
+  const unmet = (words) => `the judge did not confirm the scene; ruled: ${
+    words}`;
   if (held.order && !held.releases && !files.filed?.('place')) {
-    throw heldError(talk.told({ key,
-      why: `the scene is held under a ruling: ${held.order}` }), held.how);
+    const words = talk.ruledOn(key)?.words;
+    // no release since: the standing hold is repeated, not reworded
+    throw heldError(talk.standing(key) ?? talk.told({ key, why: words
+      ? unmet(words) : `the scene is held: ${held.order}` }), held.how);
   }
   const turns = [['place', ''], ['place-again', EMPTY_WORDS],
     ...Array.from({ length: held.releases }, (_, n) =>
       [`released-${n + 1}`, EMPTY_WORDS])];
   for (const [turn, more] of turns) {
+    let work;
+    if (turn.startsWith('released') && !files.filed?.(turn)
+      && !(work = talk.spend(key, turn))) break;
     const carried = files.filed?.(turn) ? undefined : talk.gate(key).order;
     const asked = `${task}${more}`;
-    t = await turnTake({ turn, files, carried, judge: async (bytes) => {
+    t = await turnTake({ turn, files, carried,
+      failed: (e) => talk.unanswered(key, turn, e), judge: async (bytes) => {
       const seen = await ageOf(o, bytes);
       const passed = seen.ok && seen.youngest === 'nobody';
       // only a take that code passes is the judge's to read
       const look = passed ? await talk.looks(bytes) : { believed: false };
       return { underage: !seen.ok, ...seen, passed, ...look };
-    }, make: () => takeOf(own, { task: carried
-      ? ruledTask(asked, carried) : asked, uploads, people: false,
-    role: '' }) });
+    }, make: () => takeOf({ ...own, work }, { people: false, role: '',
+      ...(carried
+        ? ruledTake(asked, uploads, carried, talk.gate(key).refused)
+        : { task: asked, uploads }) }) });
     cost += t.paid;
     takes.push(t);
     if (t.verdict.passed) {
-      await talk.heard({ key, verdict: t.verdict, bytes: t.bytes,
-        carried: t.carried ?? null });
+      await hearOnce(files, turn, t, () => talk.heard({ key,
+        verdict: t.verdict, bytes: t.bytes, carried: t.carried ?? null,
+        prompt: t.prompt }));
     }
     if (t.verdict.believed) break;
   }
   let ruled;
   if (!t.verdict.believed) {
     await talk.spent({ key });
-    ruled = talk.ruledOn(key);
-    // only a no of taste is lifted; what code refuses never reaches this
-    const stood = ruled?.stands && takes.findLast((x) => x.verdict.passed
-      && x.verdict.taste);
+    ruled = talk.ruledOn(key)?.words;
+    // one named take, by the print of its bytes; code's own no is not it
+    const took = talk.lifted(key);
+    const stood = took && takes.findLast((x) => x.verdict.passed
+      && print(x.bytes) === took.print);
     if (stood) return { ...stood, costUsd: cost };
   }
   // a person where none may be is a hard refusal: the take is out, and
@@ -139,8 +165,7 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   }
   // people in it were judged for age only, never for looking made
   if (!t.verdict.believed) {
-    const why = ruled
-      ? `the judge did not confirm the scene; ruled: ${ruled.words}`
+    const why = ruled ? unmet(ruled)
       : 'the scene asked with nobody in it still shows people';
     throw heldError(talk.told({ key, why }), held.how);
   }
@@ -154,6 +179,7 @@ export async function oneTake(o, { prompt, character, label = 'one' }) {
   const person = requirePerson(o.dir, character);
   const t = await takeOf(o, { task: mainTask(prompt, prompt, o.model,
     person.bible), uploads: person.refs });
+  t.stored();
   const verdict = await judgeOf(o, t.bytes, { reference: person.refs[0],
     age: person.bible.age, scene: prompt });
   return { ...t, verdict, record: o.dir
@@ -170,9 +196,10 @@ async function idFor(o, cast, { character, scene, prompt }) {
     .id;
 }
 
-/** `{ make, edit, person, cast, read, rewrite }`. `d` replaces the
- * network (`media`, `run`, `http`), the seats (`ask`, `small` for the
- * age, cast and rewrite seat) and the judge. */
+/** `{ make, edit, person, cast, read, rewrite }`. Every `make` and
+ * `edit` names its `piece`: the post, film or page, and the place. `d`
+ * replaces the network (`media`, `run`, `http`), the seats (`ask`,
+ * `small` for the age, cast and rewrite seat) and the judge. */
 export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
   character, ...d }) {
   const read = d.read ?? makeReader({ job, dir, ask: d.small });
@@ -182,10 +209,13 @@ export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
   const cast = (who, more) => castFor({ character: who, job, dir,
     ask: d.small, ...more });
   const shot = async (a) => {
+    // asked before anything is bought, the casting included
+    if (!a.piece) throw new Error('a picture\'s key names its piece');
     const own = { ...o, ratio: a.ratio };
     const uploads = a.refs ?? [];
     if (a.people === false) return placeShot(own, { ...a, uploads });
     return peopleShot(own, { prompt: a.prompt, scene: a.scene, uploads,
+      piece: a.piece,
       character: await idFor(own, cast, a) });
   };
   return { make: shot, edit: shot, cast, read,

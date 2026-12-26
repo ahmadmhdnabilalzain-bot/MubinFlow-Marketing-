@@ -3,6 +3,7 @@
 // there the talk is in words; after three rounds the manager above both
 // rules whether the better picture stands. What code holds against a
 // picture is an event, never a seat's words.
+import { atHome } from './talk-home.mjs';
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
@@ -47,7 +48,9 @@ async function wordOf(ask, agent, task) {
 /** `remake(more)` buys and reads the second picture, or answers null once
  * both are bought. Ends with `paid.verdict` where a manager ruled. */
 export function talkCard(card, k, paid, d, remake) {
-  const store = talksAt(path.join(k.out, `talks-${card.id}.json`));
+  const at = path.join(k.out, `talks-${card.id}.json`);
+  const store = talksAt(at);
+  atHome(store.talks, { file: at, job: k.job });
   const ask = door(card, paid, d);
   const [first] = paid.pictures;
   let fresh = null;

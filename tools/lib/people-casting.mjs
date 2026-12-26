@@ -4,7 +4,7 @@
 import { heldError } from './held-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { changeTask, ruledTask } from './people-brief.mjs';
+import { changeTask, ruledTake } from './people-brief.mjs';
 import { acceptView, bibleOf, bibleText, filePerson, personOnFile, VIEWS,
   viewPrompt } from './people-cast.mjs';
 import { adultsOnly, AgeRefused } from './people-age.mjs';
@@ -12,20 +12,26 @@ import { castFor } from './cast-of.mjs';
 import { peopleTalks } from './people-talk.mjs';
 import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
-import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
+import { hearOnce, keepTake, takeFiles, turnTake } from
+  './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
 import { TAKES } from './people-takes.mjs';
+import { ORDER_CAST, pictureKey } from './picture-identity.mjs';
 
 /** One plain reference view, taken again in the judge's words until it
  * is accepted (two takes), edited from the views before it. */
 async function viewOf(o, { bible, id, view, before, scene }) {
   let task = `Write the full prompt of one casting picture. Answer with the `
     + `prompt only.\n\n${viewPrompt(bible, view, scene)}`;
-  const files = takeFiles(o.dir, `view ${id} ${view.id} ${bibleText(bible)}`);
   const own = { ...o, ratio: view.ratio, model: pictureModel('cast'),
     finalSize: undefined, enlarge: null };
   const talk = peopleTalks({ job: o.job, dir: o.dir, ask: o.d?.ask });
-  const key = `view ${id} ${view.id}`;
+  // the scene only sets the backdrop: a view serves every piece's scene
+  const key = pictureKey({ piece: ORDER_CAST, who: `${id} ${view.id}`,
+    model: own.model, ratio: own.ratio, words: bibleText(bible),
+    uploads: before });
+  const files = takeFiles(o.dir, key);
+  talk.formerly(key, `view ${id} ${view.id}`);
   // two paid takes a view over all runs; past them a person releases one
   const held = talk.gate(key);
   if (held.order && !held.releases && !files.filed?.(`cast-${view.id}-0`)) {
@@ -36,19 +42,25 @@ async function viewOf(o, { bible, id, view, before, scene }) {
   let order = held.order;
   for (let n = 0; n < TAKES + held.releases; n += 1) {
     const turn = `cast-${view.id}-${n}`;
+    let work;
+    if (n >= TAKES && !files.filed?.(turn)
+      && !(work = talk.spend(key, turn))) break;
     order ??= talk.gate(key).order;
     const carried = files.filed?.(turn) ? undefined : order;
-    const asked = carried && !last ? ruledTask(task, carried)
-      : carried ? changeTask(task, last.prompt, carried) : task;
+    const asked = carried ? ruledTake(task, before, carried,
+      talk.gate(key).refused) : { task, uploads: before };
     last = await turnTake({ turn, files, carried,
-      make: () => takeOf(own, { task: asked, uploads: before,
-        sizes: VIEW_SIZES,
-        role: 'The same person as image 1, unchanged: ' }),
+      failed: (e) => talk.unanswered(key, turn, e),
+      make: () => takeOf({ ...own, work }, { ...asked, sizes: VIEW_SIZES,
+        role: before.length ? 'The same person as image 1, unchanged: '
+          : '' }),
       judge: (bytes) => judgeOf(o, bytes, { question: acceptView(bible),
         item: `${id}-${view.id}` }),
       keep: o.dir && ((t, v, at) => keepTake(o.dir, t, v, at)) });
-    order = await talk.heard({ key, verdict: last.verdict,
-      bytes: last.bytes ?? `${n}`, carried: last.carried ?? null });
+    order = await hearOnce(files, turn, last, () => talk.heard({ key,
+      verdict: last.verdict, bytes: last.bytes ?? `${n}`,
+      carried: last.carried ?? null, prompt: last.prompt }),
+    () => talk.gate(key).order);
     if (last.verdict.believed) return { ...last, id: view.id };
     if (!order) task = changeTask(task, last.prompt, last.verdict.change);
   }

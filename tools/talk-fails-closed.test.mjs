@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { makeDirections } from './lib/social-directions.mjs';
 import { sources, treeOf } from './lib/talk-guard.mjs';
 import { received, TalkHeld } from './lib/talk-seat.mjs';
@@ -14,7 +14,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const NO = '{"settled":false,"words":"The hour is missing."}';
 
 const run = (say, more = {}) => {
-  const talks = [];
+  const talks = jobTalks();
   return { talks, done: received(talks, { prefix: 'direction/x',
     channel: 'direction', maker: 'copywriter',
     director: 'creative-director', say, material: () => 'v1',
@@ -53,7 +53,8 @@ test('a caller that handles a held talk gets it, given a reason',
 
 test('the campaign directions stop on a silent writer', async () => {
   const option = (say) => ({ say, why: 'It fits.' });
-  await assert.rejects(makeDirections({ model: 'm', brief: {}, talks: [],
+  await assert.rejects(makeDirections({ model: 'm', brief: {},
+    talks: jobTalks(),
     say: silent, ask: async () => ({ text: JSON.stringify({ pick: 1,
       options: [option('Morning bread'), option('A queue at the door'),
         option('The baker sleeps at last')] }) }) }), TalkHeld);

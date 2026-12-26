@@ -104,7 +104,7 @@ export function peoplePrompt({ character, scene, frame = 0 }) {
  * is a reference. Without it the first frame is the reference; frames
  * after a stand-in first frame are stand-ins. */
 export async function makePeopleSet({ character, scenes, ratio = '4:5',
-  make, edit, person }) {
+  make, edit, person, pieces = [] }) {
   const prompts = scenes.map((scene, frame) => peoplePrompt({ character,
     scene, frame: person ? 0 : frame }));
   const bad = prompts.find((p) => !p.ok);
@@ -120,7 +120,8 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
     try {
       // each frame is its own piece for the talks of its judges
       got = await atPlace(`frame-${i + 1}`, () => frameOf({ i, p, ratio,
-        cast, first: frames[0], make, edit, scene: scenes[i] }));
+        cast, first: frames[0], make, edit, scene: scenes[i],
+        piece: pieces[i] }));
     } catch (e) {
       if (e?.held) throw e;
       got = { standIn: true, bytes: frames[0]?.bytes ?? standInPng(),
@@ -133,16 +134,16 @@ export async function makePeopleSet({ character, scenes, ratio = '4:5',
   return { ok: true, character, frames };
 }
 
-function frameOf({ i, p, ratio, cast, first, make, edit, scene }) {
+function frameOf({ i, p, ratio, cast, first, make, edit, scene, piece }) {
   if (cast) {
     if (!cast.refs) throw new Error(`no accepted person: ${cast.why}`);
     // the door adds the accepted person's own views
-    return edit({ prompt: p.prompt, ratio, refs: [], scene,
+    return edit({ prompt: p.prompt, ratio, refs: [], scene, piece,
       character: cast.id });
   }
-  if (i === 0) return make({ prompt: p.prompt, ratio });
+  if (i === 0) return make({ prompt: p.prompt, ratio, piece });
   if (first.standIn) return { standIn: true, bytes: first.bytes };
-  return edit({ prompt: p.prompt, ratio, refs: [{
+  return edit({ prompt: p.prompt, ratio, piece, refs: [{
     label: 'character-frame', bytes: first.bytes }] });
 }
 

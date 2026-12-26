@@ -1,6 +1,6 @@
 // What a ruled or doubted talk says about a document: whether a version of
 // it stands, for every user of it.
-import { TRIED } from './talk-held.mjs';
+import { PAID_TRIED } from './talk-held.mjs';
 import { ruledText } from './talk-state.mjs';
 
 /** True where a ruling stopped the work: the talk is over and what it was
@@ -33,7 +33,7 @@ function waitsOn(t, at) {
   if (!due(t) || m === null || (m[1] ?? m[3]) !== name) return false;
   const ruled = Number(m[2] ?? m[4]);
   return Number(version) === ruled
-    || (Number(version) > ruled && t.turns.some((x) => x.text === TRIED));
+    || (Number(version) > ruled && t.turns.some((x) => x.text === PAID_TRIED));
 }
 
 /** Why one talk leaves the document it is about not to be taken on. */

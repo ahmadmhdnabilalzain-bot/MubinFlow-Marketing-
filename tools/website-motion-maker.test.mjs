@@ -306,7 +306,9 @@ test('the judge gets a film as its note, never as frames (4ox)', async () => {
 test('a scene that names a file is refused', async () => {
   const bad = { ...spec, objects: [{ id: 'x', model: '/etc/a.glb' }] };
   const r = await maker({ motionRender: fakeRender, ask: async () => (
-    { text: JSON.stringify(bad) }) })(ctxOf(orderOf('made-3d')));
+    { text: JSON.stringify(bad) }) })(
+    // its own job: a job's finished film is taken up, never made again
+    { ...ctxOf(orderOf('made-3d')), jobNumber: 'INT-motion-named' });
   assert.match(r.message, /names a file/);
 });
 

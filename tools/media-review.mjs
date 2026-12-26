@@ -26,13 +26,15 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // call (failed or not) is added to the job's usage.jsonl.
 // The judgement is a talk with the maker (lib/media-talk.mjs): a
 // returned work holds its step until a new version is passed.
+import { writeAtomic } from './lib/atomic-write.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
 import { meteredSay } from "./lib/judge-talk.mjs";
 import { talkRules } from "./lib/talks.mjs";
-import { mediaTalk, returnedBy, reviewTalkFault, VERDICT_NOTE }
+import { keepJudgement, keptJudgement, mediaTalk, returnedBy,
+  reviewTalkFault, VERDICT_NOTE }
   from "./lib/media-talk.mjs";
 import { orderAsk } from "./lib/order-context.mjs";
 import { ensureReferences } from "./lib/ensure-references.mjs";
@@ -58,12 +60,12 @@ export function parseArgs(argv) {
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
     } else if (["--role", "--task", "--out", "--kit", "--business",
-      "--job", "--step", "--order", "--maker", "--piece"]
+      "--job", "--step", "--order", "--maker"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
-  for (const k of ["role", "task", "out", "maker", "piece"]) {
+  for (const k of ["role", "task", "out", "maker"]) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   return a;
@@ -264,16 +266,8 @@ export function sentNeeds(names, cwd = process.cwd()) {
     path.resolve(cwd, f)) };
 }
 
-export async function main() {
-  // the talk's rules are TypeScript: without the loader, stop before the
-  // judgement is paid for (this file is imported by the app, so no tsx here)
-  await talkRules().catch((e) => {
-    throw new Error(`run it with node --import tsx: ${e.message}`);
-  });
-  const a = parseArgs(process.argv.slice(2));
-  const bar = checkPremium(a.kit, a.refs);
-  await ensureReferences({ pack: [a.role],
-    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
+/** One paid judgement: its text, its verdict and its file's head. */
+async function bought(a, bar, ask) {
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
   console.log(`system text: ${sent.length} files, about `
@@ -289,7 +283,7 @@ export async function main() {
   try {
     c = await withUsage({ actions: ACTIONS,
       job: a.job, step: a.step, role: a.role },
-      () => orderAsk(claudeAsk, a.order)({ channel: 'media-review',
+      () => ask({ channel: 'media-review',
         model: REVIEW_MODEL, system,
         task, files }));
   } catch (e) {
@@ -307,18 +301,42 @@ export async function main() {
   const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
     + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
   const returned = pv ? pv.returned : returnedBy(r.text);
-  const { talk, line } = await mediaTalk({ a, text: r.text, returned,
+  return { text: r.text, returned, premium: pv?.returned,
+    review: r, sent, tail: wrapLong(tail),
+    paid: `cost USD ${usd} (${r.inputTokens} in, `
+      + `${r.outputTokens + r.thoughtTokens} out)` };
+}
+
+export async function main(argv = process.argv.slice(2), d = {}) {
+  // the talk's rules are TypeScript: without the loader, stop before the
+  // judgement is paid for (this file is imported by the app, so no tsx here)
+  await talkRules().catch((e) => {
+    throw new Error(`run it with node --import tsx: ${e.message}`);
+  });
+  const a = parseArgs(argv);
+  const bar = checkPremium(a.kit, a.refs);
+  await ensureReferences({ pack: [a.role],
+    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
+  // the order context goes with every call; `d.ask` stands in for tests
+  const ask = d.ask ? orderAsk(d.ask, a.order)
+    : orderAsk(claudeAsk, a.order);
+  const kept = keptJudgement(a);
+  const judged = kept ?? await bought(a, bar, ask);
+  const { talk, line, unlifted } = await mediaTalk({ a, text: judged.text,
+    returned: judged.returned,
     say: meteredSay({ job: a.job, step: a.step,
-      door: orderAsk(claudeAsk, a.order) }) });
-  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
-    + wrapLong(tail) + line);
-  console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
-    + `${r.outputTokens + r.thoughtTokens} out); ${line.trim()}`);
-  if (talk.state !== "confirmed" || line.includes(" stopped")) {
-    console.error(pv?.returned
+      door: ask }) });
+  if (!kept) keepJudgement(a, judged);
+  const { review: r } = judged;
+  writeAtomic(a.out, reviewFile(r, r.model, r.costUsd.toFixed(4),
+    judged.sent) + judged.tail + line);
+  console.log(`wrote ${a.out}; ${judged.paid}; ${line.trim()}`);
+  if (unlifted) console.log(unlifted);
+  if (talk.state !== "confirmed" || unlifted || line.includes(" stopped")) {
+    console.error(judged.premium
       ? "premium bar: RETURNED (not premium or no verdict)"
       : "RETURNED: the talk with the maker is not closed");
-    process.exit(3);
+    process.exitCode = 3;
   }
 }
 

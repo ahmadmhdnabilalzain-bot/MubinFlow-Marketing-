@@ -10,6 +10,7 @@
 // one made for an older English brief) it says the translation is
 // being made, never the English as if it were final.
 import { withActions } from './actions.mjs';
+import { atHome } from './talk-home.mjs';
 import crypto from 'node:crypto';
 import { flatten } from './owner-sign.mjs';
 import { arabicNameFaults, listOf } from './product-names.mjs';
@@ -117,6 +118,7 @@ export async function briefArabic(order, lines, version, deps) {
       fault: kept.fault, no: kept.no } });
   const held = () => ({ ...order, talks: kept.talks, ...marks(),
     briefArabicDraft: { sha, ar, open: kept.open } });
+  atHome(kept.talks, { on: order });
   if (gone.length) deps.keep?.(held());
   await confirmBrief({ id: sha, lines, ar, kept, ask: deps.ask,
     seat: BRIEF_ARABIC_SEAT, check, rows,

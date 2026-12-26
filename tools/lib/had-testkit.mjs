@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 
 /** A stand-in seat's yes to a ruling, as a real seat is asked to give it. */
 export const had = (words) => JSON.stringify({ confirmed: true, words });
@@ -64,3 +65,8 @@ export const liftingText = (q) => {
   const text = lifting(q.task);
   return text && { text, costUsd: 0, model: q.model, units: {} };
 };
+
+/** A list of talks that belongs to a job, as every road's does (LEDGER
+ * 5dp): a held talk in it files its row on an order in memory. */
+export const jobTalks = (talks = []) => atHome(talks,
+  { on: {}, job: 'J-test' });

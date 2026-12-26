@@ -4,6 +4,7 @@
 // from cost times a constant, and when a pack, agent, org or eval file
 // tells an agent that the price is cost times a number.
 import test from 'node:test';
+import { ledgerQuote } from './lib/ledger-quote.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,7 +93,7 @@ export function textProblems(rel, text) {
   const out = [];
   text.split('\n').forEach((line, i) => {
     for (const [re, why] of TEXT_RULES) {
-      if (!re.test(line)) continue;
+      if (!re.test(line) || ledgerQuote(rel, line)) continue;
       const bare = line.replace(/\b\d[\d,.]* ?[x×] ?\d[\d,.]*\b/g, '');
       if (TEXT_IGNORE.some((g) => g.test(line)) && !re.test(bare)) continue;
       out.push(`${rel}:${i + 1}: ${why}: ${line.trim().slice(0, 70)}`);
@@ -179,3 +180,14 @@ test('text about sizes and the fixed table passes', () => {
     assert.deepEqual(textProblems('skills/x/y.md', line), [], line);
   }
 });
+
+test('planted: in the register only the ledger\'s own words are a quote',
+  () => {
+    const own = '"animated. Every call is priced and summed, then x 5. ",';
+    assert.deepEqual(textProblems('org/rules-register.json', own), []);
+    for (const [file, line] of [
+      ['org/rules-register.json', '"The price is the sheet x 5 for all.",'],
+      ['org/prices-note.json', own]]) {
+      assert.equal(textProblems(file, line).length > 0, true, line);
+    }
+  });

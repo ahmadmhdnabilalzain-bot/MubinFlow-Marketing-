@@ -4,14 +4,14 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled, tookIt } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks, tookIt } from './lib/had-testkit.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 
 const ASK = '{"confirmed":false,"words":"Which hour?"}';
 
 /** `rulings`: [words, stands] in turn; `asks`: who asks, how many times. */
 async function run(rulings, asks, times = 1) {
-  const talks = [];
+  const talks = jobTalks();
   const acted = [];
   const heard = [];
   const seen = [];
@@ -133,6 +133,7 @@ for (const [name, back] of unanswered) {
       assert.deepEqual(confirmed, []);
       assert.notEqual(t.state, 'confirmed');
       assert.equal(t.stands, false);
+      assert.ok(asked.length > 2, 'no take-back was asked');
       assert.ok(asked.slice(2).every(Boolean), 'only the take-back');
     });
 }

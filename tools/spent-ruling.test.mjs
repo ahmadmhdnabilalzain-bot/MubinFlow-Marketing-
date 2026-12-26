@@ -10,7 +10,7 @@ import 'tsx';
 import { upSeats } from './lib/judge-talk.mjs';
 import { options } from './lib/lettering-draw.mjs';
 import { letterName } from './lib/lettering-pick.mjs';
-import { had, ruled, lifting } from './lib/had-testkit.mjs';
+import { had, ruled, lifting, jobTalks } from './lib/had-testkit.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 
 const put = (file, text) => {
@@ -54,7 +54,7 @@ const letter = (talks, proceed) => {
 
 test('lettering: tries spent, the manager decides the drawing', async () => {
   for (const proceed of [true, false]) {
-    const talks = [];
+    const talks = jobTalks();
     const got = await letter(talks, proceed);
     assert.equal(got.ok, proceed, JSON.stringify(got.faults));
     whole(talks[0], proceed);

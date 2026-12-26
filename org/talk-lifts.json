@@ -89,6 +89,11 @@
   ]
  },
  "none": [
+  "tools/lib/people-store.mjs",
+  "tools/lib/talk-rework.mjs",
+  "tools/lib/site-used-remake.mjs",
+  "tools/lib/hand-over-round.mjs",
+  "tools/lib/build-release.mjs",
   "tools/lib/picture-judge.mjs",
   "tools/lib/brief-arabic-make.mjs",
   "tools/lib/brief-arabic-talk.mjs",

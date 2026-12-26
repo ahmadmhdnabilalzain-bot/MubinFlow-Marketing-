@@ -10,6 +10,7 @@ import { documentMark, trailOf } from './approval-gate.mjs';
 import {
   recordProblems, recordsOf,
 } from './visual-flow-records.mjs';
+import { writeAtomic } from './atomic-write.mjs';
 
 /** Puts the made document and its records on the order; the client's
  * approval, where the row asks for it, leaves the artifact awaiting. */
@@ -58,7 +59,7 @@ export async function supersede(w, fileName, order, artifact, docFile) {
   const stem = path.join(dir, `${at.replace(/[:.]/g, '-')}-${artifact}`);
   fs.mkdirSync(dir, { recursive: true });
   if (fs.existsSync(docFile)) fs.copyFileSync(docFile, `${stem}.doc.json`);
-  fs.writeFileSync(`${stem}.records.json`, json({ records: old,
+  writeAtomic(`${stem}.records.json`, json({ records: old,
     awaiting: wait ?? null }));
   order.records = order.records.filter((r) => r.artifact !== artifact);
   order.awaiting = (order.awaiting ?? []).filter((a) =>
@@ -102,7 +103,7 @@ export async function file(w, fileName, order, artifact, made, life, deps) {
   fs.mkdirSync(path.dirname(docFile), { recursive: true });
   await supersede(w, fileName, order, artifact, docFile);
   const { envelope, body } = made.doc.record;
-  fs.writeFileSync(docFile, json({ envelope, body }));
+  writeAtomic(docFile, json({ envelope, body }));
   const state = filed(order, artifact, made, life, recs, docFile);
   await logRuns(w, artifact, recs, made.runs);
   deps.write(fileName, order);

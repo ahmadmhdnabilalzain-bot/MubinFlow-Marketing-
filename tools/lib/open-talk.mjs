@@ -5,7 +5,6 @@
 // its own (`SETTLED:`), by talks.mjs; nothing is confirmed for it. The
 // talk is kept in the job folder and holds delivery while it is open.
 import { cleared, newWords } from './talk-maker.mjs';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -221,12 +220,27 @@ function whichPiece(t, talk) {
   if (process.env.NODE_TEST_CONTEXT) throw new Error(`open talk: ${why}`);
 }
 
+/** The talk's identity: order, step, seat, colleague, piece and the
+ * question, so a run that asks it again finds it. A closed one of that
+ * identity is history: the next takes the number after it. */
+function identity(t, ask, question) {
+  const base = `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}@${
+    nameOf(t)}#${printOf(question)}`;
+  const all = load(t.seat.file);
+  for (let n = 1; ; n += 1) {
+    const id = n === 1 ? base : `${base}~${n}`;
+    const had = all.find((x) => x.id === id);
+    if (!had || unsettled(had)) return { id, had };
+  }
+}
+
 async function talkWith(t, ask) {
   const { marketingTalkOpen } = await talkRules();
+  const question = whole(ask.question.trim(), t.seat.id);
+  const { id, had } = identity(t, ask, question);
+  if (had) return run(t, had);
   const talk = marketingTalkOpen({ channel: 'open-talk', opener: t.seat.id,
-    id: `${t.seat.job}/${t.seat.step}/${t.seat.id}>${ask.to}#${nameOf(t)
-    }-${crypto.randomUUID().slice(0, 8)}`, client: t.seat.client,
-    to: ask.to, question: whole(ask.question.trim(), t.seat.id),
+    id, client: t.seat.client, to: ask.to, question,
     jobNumber: t.seat.job }, new Date().toISOString());
   const named = { ...talk, content: versionOf(t.o) };
   keep(t, named);
@@ -258,7 +272,7 @@ const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
 
 /** The talks on this piece not yet confirmed. */
 const openOn = (t) => load(t.seat.file).filter((x) => x.state
-  !== 'confirmed' && x.id.includes(`#${nameOf(t)}-`));
+  !== 'confirmed' && x.id.includes(`@${nameOf(t)}#`));
 
 /** Talks on this piece that a run left open are taken up before anything
  * else. A later run with other work is a new version of the piece: the old

@@ -7,13 +7,15 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
-import { heldRow } from './held-row.mjs';
-import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
+import { judgeTalk, ruledStop, talksAt, upSeats }
+  from './judge-talk.mjs';
+import { silentHeld } from './talk-ruling.mjs';
+import { atHome } from './talk-home.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
 import { withFile } from './file-lock.mjs';
 import { keepJson, LATER, readKept } from './talks.mjs';
-import { rowGone } from './held-file.mjs';
+import { rowGone, rowOn } from './held-file.mjs';
 import { whyRefused } from './lift-gate.mjs';
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
@@ -101,7 +103,7 @@ function holdFor(a, talk) {
 export function stampTalk(file, talk) {
   const text = fs.readFileSync(file, 'utf8')
     .replace(/Talk: \S+ \S+\s*$/, '');
-  fs.writeFileSync(file, text + talkLine(talk));
+  writeAtomic(file, text + talkLine(talk));
 }
 
 const takeOf = (media) => media.reduce((h, f) => h.update(
@@ -224,22 +226,49 @@ function fileRow(a, matter, why) {
 
 function writeRow(a, matter, why) {
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
-  const rows = order.approvals ?? [];
-  if (rows.some((r) => r.kind === 'held' && r.matter === matter)) return;
-  order.approvals = [...rows, heldRow({ order: a.job, matter,
-    seat: a.maker, at: new Date().toISOString(), why })];
+  const had = JSON.stringify(order.approvals);
+  rowOn(order, { order: a.job, matter, talk: matter, seat: a.maker, why });
+  if (JSON.stringify(order.approvals) === had) return;
   writeAtomic(a.order, `${JSON.stringify(order, null, 2)}\n`);
 }
 
-/** Runs the talk for one judgement: { talk, line } where `line` goes to
- * the review file's footer. `a`: the command's arguments. */
+const talksFile = (a) => path.join(path.dirname(path.resolve(a.out)),
+  `${a.job}-${a.step}.talks.json`);
+const stemOf = (a) => `${a.job}/${a.step}/media-review`;
+const judgedFile = (a) => talksFile(a).replace(/talks\.json$/,
+  `${pieceOf(a)}.judged.json`);
+
+/** A talk that only waits: for a yes, a new take on a ruling, or a person
+ * where nothing could be lifted. */
+const waits = (t) => !!t && (silentHeld(t) || unlifted(t)
+  || !['open', 'confirmed'].includes(t.state)
+  || (ruledStop(t) && !t.acted));
+
+export const keepJudgement = (a, judged) => writeAtomic(judgedFile(a),
+  JSON.stringify({ ...judged, take: takeOf([a.task, ...a.media]) }));
+
+/** The judgement already bought of this very work, while its talk waits;
+ * else undefined: the work is judged. */
+export function keptJudgement(a) {
+  if (!fs.existsSync(judgedFile(a))) return undefined;
+  const kept = JSON.parse(fs.readFileSync(judgedFile(a), 'utf8'));
+  const own = `${stemOf(a)}:${pieceOf(a)}@`;
+  const talk = talksAt(talksFile(a)).talks.findLast((t) =>
+    t.id.startsWith(own));
+  return kept.take === takeOf([a.task, ...a.media]) && waits(talk)
+    ? kept : undefined;
+}
+
+/** Runs the talk for one judgement: { talk, line, unlifted } where `line`
+ * goes to the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
-  const stem = `${a.job}/${a.step}/media-review`;
+  const stem = stemOf(a);
   const piece = pieceOf(a);
   let base;
-  const file = path.join(path.dirname(path.resolve(a.out)),
-    `${a.job}-${a.step}.talks.json`);
+  const file = talksFile(a);
   const { talks, save } = pieceStore(file, () => base);
+  // a held talk files its row on the order the command names, for its job
+  atHome(talks, { file: a.order ?? path.resolve(a.out), job: a.job });
   dropRows(a, file, `${stem}:${piece}@`);
   const lines = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
@@ -286,7 +315,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     }
   }
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
-  return { talk,
+  return { talk, unlifted: unlifted(talk) ? whyRefused(talk.id) : '',
     line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
 }
 

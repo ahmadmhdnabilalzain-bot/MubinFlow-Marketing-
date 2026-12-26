@@ -2,6 +2,8 @@
 // performs it; the craft gate and then the judge must pass it. Anything
 // unclear fails: no lettering, no lockup.
 import { keptRefused, whyRefused } from './lift-gate.mjs';
+import path from 'node:path';
+import { atHome } from './talk-home.mjs';
 import { FACES, draw, options } from './lettering-draw.mjs';
 import { letteringFaults } from './lettering-craft.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
@@ -158,6 +160,7 @@ export async function letterName({ name, face, about, symbol, ask, judge,
   if (!offered.length) {
     return { ok: false, faults: [`no change fits "${name}" in ${face}`] };
   }
+  if (dir) atHome(talks, { file: path.join(dir, 'held.json'), job });
   const kept = () => stillHeld(`lettering/${face}/${name}`,
     { talks, save, up, job, dir, made });
   const stuck = await kept();

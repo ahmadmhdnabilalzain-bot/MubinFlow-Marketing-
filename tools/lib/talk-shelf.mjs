@@ -2,6 +2,8 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { createHash } from 'node:crypto';
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -9,12 +11,29 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
 
+const safe = (s) => s.replace(/[^a-z0-9.-]+/gi, '_');
+
+/** The files a talk may be in, the one it takes first. A kept talk
+ * (`<id>~<n>`) keeps its `~`, which no live id's file name holds; where a
+ * name holds another id, this one adds a short print of its own; the last
+ * is the name files had before, found by the id inside. */
+function filesOf(dir, id) {
+  const kept = /^(.*)~(\d+)$/s.exec(id);
+  const plain = kept ? `${safe(kept[1])}~${kept[2]}` : safe(id);
+  const print = createHash('sha256').update(id).digest('hex').slice(0, 8);
+  return [...new Set([plain, `${plain}-${print}`, safe(id)])]
+    .map((name) => path.join(dir, `talk-${name}.json`));
+}
+
 export function talkShelf(dir) {
-  const file = (id) => path.join(dir,
-    `talk-${id.replace(/[^a-z0-9.-]+/gi, '_')}.json`);
+  const held = (id) => filesOf(dir, id)
+    .find((f) => readKept(f, undefined)?.id === id);
   return {
-    get: (id) => readKept(file(id), undefined),
-    put: (t) => keepJson(file(t.id), t),
+    get: (id) => readKept(held(id) ?? '', undefined),
+    put: (t) => {
+      const [plain, printed] = filesOf(dir, t.id);
+      keepJson(held(t.id) ?? (fs.existsSync(plain) ? printed : plain), t);
+    },
   };
 }
 
@@ -110,7 +129,8 @@ export function judgeSeats({ job, ask, models, service }) {
  * The floor files its own row (floor-hold.mjs), with its verdict file. */
 const backOn = (job, seats) => async (t, at) => {
   const { unfinished } = await import('./talk-unfinished.mjs');
-  const talks = [t];
+  // the floor's own row is the one kept; this list's is let go
+  const talks = atHome([t], { on: { approvals: [] }, job });
   try {
     await unfinished({ talks, order: job, matter: t.id,
       of: (x) => x.id === t.id, rule: seats.rule, have: seats.have,

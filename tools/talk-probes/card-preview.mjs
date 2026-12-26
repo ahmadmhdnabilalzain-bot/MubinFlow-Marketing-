@@ -24,8 +24,10 @@ const same = { logo: { differences: [] }, screens: ['client-home',
   'company-fleet'].map((id) => ({ id, differences: [] })) };
 const MARK = 'mubinflow-wordmark-paper.svg';
 
-/** `ok(n)`: whether reading n passes; `dies`: the remake fails. */
-async function run(ok, dies = false,
+/** `ok(n)`: whether reading n passes; `dies`: the remake fails;
+ * `stands`: what the manager rules of the picture; `seen`: what the
+ * reader finds wrong with the mark, a fault a ruling may lift. */
+async function run(ok, dies = false, stands = false, seen = [],
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'))) {
   for (const f of ['client-home.png', 'company-fleet.png', MARK]) {
     fs.writeFileSync(path.join(dir, f), PNG);
@@ -35,7 +37,7 @@ async function run(ok, dies = false,
   const ask = async (q) => {
     if (q.prompting) return standInWriter(q);
     if (q.task.startsWith(TALK_FORM.rule)) {
-      return { text: '{"stands":false,"words":"held"}' };
+      return { text: JSON.stringify({ stands, words: 'as seen' }) };
     }
     if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
     if (q.task.startsWith(FORM.confirm)) {
@@ -44,6 +46,7 @@ async function run(ok, dies = false,
     if (q.task.startsWith('The reader holds')) return { text: 'Noted.' };
     n += 1;
     return { costUsd: 0, text: JSON.stringify({ faults: [], ...same,
+      logo: { differences: seen },
       lines: ok(n) ? [card.headline, card.lead] : ['wrong'] }) };
   };
   const image = async () => {
@@ -64,7 +67,10 @@ export default async function probe() {
   const open = await run(() => false, true);
   const good = await run((n) => n > 1);
   const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'talk-card-'));
-  const never = await step(() => run(() => false, false, kept),
+  // both pictures carry a mark the reader faults and the manager lets
+  // stand: only the talk can hold this card
+  const never = await step(() => run(() => true, false, true,
+    ['the mark is tilted'], kept),
     (r) => (r.row.outcome === 'held' ? r.row.reasons.join('; ') : ''), SAME);
   return { block: open.row.outcome === 'held' ? open.row.reasons : [],
     confirmed: good.talk, third: never.talk };

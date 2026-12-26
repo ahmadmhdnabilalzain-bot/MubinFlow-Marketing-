@@ -21,6 +21,7 @@ export const dueAfter = (n: number) =>
  * time and its count, so it is told once and asked on one clock. */
 const note = (alarm: string, row: HeldResult["held"][number],
   at: string, was?: Noted): Noted => ({ alarm, matter: row.matter,
+  ...(row.history ? { said: row.at } : {}),
   ...(row.clock ? { clock: true, since: was?.since ?? at,
     tries: was?.tries ?? 0 } : {}) });
 
@@ -40,7 +41,8 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   rec.held = [];
   for (const row of r.held) {
     const was = before.find((h) => h.matter === row.matter);
-    if (was) {
+    // a row whose words changed since its alarm is told again
+    if (was && !(row.history && was.said !== row.at)) {
       rec.held.push(note(was.alarm, row, at, was));
       await toldUp(e, client, was.alarm, row, at);
       continue;
