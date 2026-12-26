@@ -154,3 +154,4 @@ jobs/*/internal/**/page-review.*
 clean-pool/websites/pictures/
 # the list of all jobs a live run tells on where no jobs folder is named
 /jobs/held.json
+/jobs/team-talks/

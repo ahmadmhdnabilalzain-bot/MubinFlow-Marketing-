@@ -85,18 +85,24 @@ export function releaseFile(file, words, by, matter, done = [], clock) {
   return done;
 }
 
-/** The release of a row of the list of all jobs; false where none is. */
+/** The talk of a team row opened with the words; false where nothing of
+ * its file was. */
+const openedAt = ({ talkFile }, words, by, matter, clock) => Boolean(talkFile
+  && releaseFile(talkFile, words, by, matter, [], clock).length);
+
+/** The release of a row of the list of all jobs: its talk is opened first,
+ * and only then the row goes. 'none' where there is no row, 'shut' where
+ * nothing opened and the row stays. */
 export function releaseTeamRow(matter, words, by) {
   const file = path.join(teamRoot(), 'held.json');
   return withFile(file, () => {
     const rows = heldList(file) ?? [];
     const mine = rows.filter((r) => r.matter === matter);
-    if (!mine.length) return false;
-    for (const { talkFile } of mine) {
-      if (talkFile) releaseFile(talkFile, words, by, matter);
-    }
-    writeList(file, rows.filter((r) => r.matter !== matter));
-    return true;
+    if (!mine.length) return 'none';
+    const opened = mine.filter((r) => openedAt(r, words, by, matter));
+    if (!opened.length) return 'shut';
+    writeList(file, rows.filter((r) => !opened.includes(r)));
+    return 'opened';
   });
 }
 
@@ -158,12 +164,10 @@ export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
-  // a row of the team's list names the file its talk lies in
-  for (const { talkFile } of mine) {
-    if (talkFile) {
-      releaseFile(talkFile, words, by, matter, [], said.clock);
-    }
-  }
+  // a row of the team's list names the file its talk lies in: one that
+  // opens nothing keeps its row
+  const shut = new Set(mine.filter((r) => r.talkFile
+    && !openedAt(r, words, by, matter, said.clock)).map((r) => r.talkFile));
   let stillHeld = false;
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {
@@ -182,6 +186,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   // a talk a dead run left open keeps its one row until it closes: the
   // clock only starts its step again
   changeRows(orderFile, job, matter, (r) => {
+    if (shut.has(r.talkFile)) return r;
     if (stillHeld) return { ...r, at: new Date().toISOString() };
     return said.clock && r.open ? r : rowAfter(dirs, matter, r);
   });

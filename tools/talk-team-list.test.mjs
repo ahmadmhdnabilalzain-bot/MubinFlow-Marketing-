@@ -2,7 +2,7 @@
 // tools see that row and can release it, and no order's run waits for it.
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -25,17 +25,17 @@ const order = (job) => {
 };
 
 // as a live run files it: in a test such a talk is refused instead
-const FILE = `import './tools/lib/ts-load.mjs';
+// a list no road ever filed: the row's write gives the talk a file
+const UNFILED = `import './tools/lib/ts-load.mjs';
 const { talkRow } = await import('./tools/lib/talk-row.mjs');
-talkRow({ id: 'x/1', channel: 'pair-judge', asker: 'copywriter',
-  to: 'creative-director', state: 'open', turns: [{ kind: 'ask',
-    by: 'copywriter', text: 'Is it usable?' }] });`;
+talkRow(JSON.parse(process.argv[1]));`;
 const run = (script, ...args) => {
   const { NODE_TEST_CONTEXT: _live, ...env } = process.env;
   execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module',
     '-e', script, ...args], { env });
 };
-const fileIt = () => run(FILE);
+const fileIt = () => run(UNFILED,
+  JSON.stringify({ ...quiet(), id: 'x/1' }));
 // a road with no job that still says which file holds its talks
 const FILE_AT = `import './tools/lib/ts-load.mjs';
 const { readKept } = await import('./tools/lib/talks.mjs');
@@ -85,16 +85,54 @@ test('releasing a row of the list opens the talk on its file', async () => {
   assert.deepEqual(list(), []);
 });
 
-test('the command the row prints opens the talk and takes the row away',
-  () => {
-    const file = path.join(root, 'pair-2.json');
-    fs.writeFileSync(file, JSON.stringify({ talks: [quiet()] }));
+/** The row's own command, its answer filled in, as a person pastes it into
+ * a new login shell somewhere else, with nothing set. */
+const paste = (why) => {
+  const line = why.slice(why.indexOf('To release it: ') + 15)
+    .replace("'<answer>'", "'Ask again.'");
+  return spawnSync('bash', ['-lc', line], { cwd: os.tmpdir(),
+    encoding: 'utf8', env: { HOME: os.homedir(), PATH: '/usr/bin:/bin' } });
+};
+const heldIn = (file) => held(readKept(file, {}).talks[0]);
+const ID = 'q $(touch x) \'y/1';
+
+test('the pasted command opens the talk and takes the row away', () => {
+  for (const [name, id] of [['pair-2', 'q/1'], ['pair-3', ID]]) {
+    const file = path.join(root, `${name}.json`);
+    fs.writeFileSync(file, JSON.stringify({ talks: [{ ...quiet(), id }] }));
     run(FILE_AT, file);
-    const [, matter] = /node tools\/team-release\.mjs "([^"]+)" --words/
-      .exec(list()[0].why);
-    execFileSync(process.execPath, ['tools/team-release.mjs', matter,
-      '--words', 'Ask again.', '--by', 'account-manager'],
-    { env: process.env });
-    assert.ok(!held(readKept(file, {}).talks[0]), 'the talk is still held');
+    const got = paste(list()[0].why);
+    assert.equal(got.status, 0, got.stderr);
+    assert.ok(!heldIn(file), 'the talk is still held');
     assert.deepEqual(list(), []);
-  });
+  }
+  for (const dir of ['.', os.tmpdir()]) {
+    assert.ok(!fs.existsSync(path.join(dir, 'x')), 'the id ran as code');
+  }
+});
+
+
+test('a talk whose road named no file has one, and is opened', () => {
+  run(UNFILED, JSON.stringify(quiet()));
+  const [row] = list();
+  assert.ok(heldIn(row.talkFile), 'the row carries the talk on a file');
+  const got = paste(row.why);
+  assert.equal(got.status, 0, got.stderr);
+  assert.ok(!heldIn(row.talkFile));
+  assert.deepEqual(list(), []);
+});
+
+test('a release that opens nothing keeps the row and says so', async () => {
+  run(UNFILED, JSON.stringify(quiet()));
+  const [row] = list();
+  fs.rmSync(row.talkFile);
+  const got = paste(row.why);
+  assert.equal(got.status, 1);
+  assert.match(got.stderr, /nothing was opened.*the row stays/s);
+  assert.equal(list().length, 1);
+  // and from an order's release too
+  await releaseRow(order('J4'), 'J4', { matter: row.matter,
+    words: 'Again.', by: 'account-manager' });
+  assert.equal(list().length, 1);
+  fs.rmSync(path.join(root, 'held.json'));
+});

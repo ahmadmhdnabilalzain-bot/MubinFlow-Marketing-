@@ -7,11 +7,19 @@ import { releaseTeamRow } from './lib/talk-release.mjs';
 const { values, positionals } = parseArgs({ allowPositionals: true,
   options: { words: { type: 'string' }, by: { type: 'string' } } });
 const [matter] = positionals;
+const fail = (why) => {
+  console.error(why);
+  process.exitCode = 1;
+};
 if (!matter || !values.words?.trim()) {
-  console.error('name the row and give --words "<answer>"');
-  process.exitCode = 1;
-} else if (!releaseTeamRow(matter, values.words,
-  values.by ?? 'account-manager')) {
-  console.error(`no row ${matter} on the list of all jobs`);
-  process.exitCode = 1;
-} else console.log(`released ${matter}`);
+  fail("name the row and give --words '<answer>'");
+} else {
+  const got = releaseTeamRow(matter, values.words,
+    values.by ?? 'account-manager');
+  if (got === 'none') fail(`no row ${matter} on the list of all jobs`);
+  else if (got === 'shut') {
+    fail(`nothing was opened for ${matter}: the row stays. Its talk file `
+      + 'is gone or holds no such held talk; run again the road that owns '
+      + 'the talk, or restore the file the row names (talkFile) and repeat.');
+  } else console.log(`released ${matter}`);
+}
