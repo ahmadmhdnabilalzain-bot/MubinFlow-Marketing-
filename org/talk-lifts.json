@@ -6,7 +6,9 @@
   "nothing: a ruling of \"stands\" lifts nothing there (lift-gate.mjs).",
   "none: it lifts no refusal of a piece; film-bar-talk.mjs holds every",
  "film its bar still faults, whatever was ruled; rule-filed.mjs reads a",
- "rule finding, which is hard and never cleared by \"stands\"."
+ "rule finding, which is hard and never cleared by \"stands\"; the brief's",
+ "Arabic is never lifted over its writer's no; picture-judge.mjs leaves",
+ "the lift to picture-talk.mjs."
  ],
  "lifts": {
   "tools/lib/hand-over.mjs": ["two-marks",
@@ -17,9 +19,6 @@
   ],
   "tools/lib/picture-talk.mjs": ["two-marks",
     "the director's return of a picture"
-  ],
-  "tools/lib/picture-judge.mjs": ["two-marks",
-    "the director's return: signed as approved"
   ],
   "tools/lib/people-door.mjs": ["two-marks",
     "the judge's no of taste on a take; never a",
@@ -90,6 +89,10 @@
   ]
  },
  "none": [
+  "tools/lib/picture-judge.mjs",
+  "tools/lib/brief-arabic-make.mjs",
+  "tools/lib/brief-arabic-talk.mjs",
+  "tools/lib/talk-unhad-verdict.mjs",
   "tools/lib/rule-filed.mjs",
   "tools/lib/film-bar-talk.mjs",
   "tools/lib/judge-talk.mjs",

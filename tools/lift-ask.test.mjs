@@ -154,3 +154,21 @@ for (const said of ['She does not look real.', 'The skin looks plastic.',
       assert.equal(got.lifted, false);
     });
 }
+
+test('a long sentence is read whole', async () => {
+  const review = `The frame is tight and ${'very '.repeat(30)}flat.`;
+  const q = review.slice(0, -1);
+  assert.equal((await both(review, [one(1, q, 'crop')])).lifted, true);
+});
+
+for (const [name, entry] of [
+  ['no kind', { fault: 'p' }], ['a kind off the list', { fault: 'p',
+    kind: 'vibe' }], ['an extra key', { fault: 'p', kind: 'crop',
+    hard: 1 }]]) {
+  test(`a seat's fault with ${name} is unread, held`, async () => {
+    const got = await both('Flat.', [{ n: 1, quote: 'Flat',
+      faults: [entry] }]);
+    assert.equal(got.lifted, false);
+    assert.equal(got.waiting, true);
+  });
+}

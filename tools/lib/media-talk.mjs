@@ -183,8 +183,11 @@ function pieceOf(a) {
  * one named after the piece and the print of the version judged. Another
  * piece's talk is never taken up. */
 function baseOf(talks, own, a) {
+  // a held take's talk is taken up for those bytes alone
+  const print = `${own}${takeOf(a.media).slice(0, 12)}`;
   const had = talks.findLast((t) => t.id.startsWith(own)
-    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)));
+    && (t.state !== 'confirmed' || (ruledStop(t) && !t.acted)
+      || (t.lifted === false && t.id.startsWith(print))));
   return had ? had.id.split('#')[0]
     : `${own}${takeOf(a.media).slice(0, 12)}`;
 }
@@ -276,6 +279,12 @@ export async function mediaTalk({ a, text, returned, say }) {
     accepted(back, takeOf(a.media));
   }
   dropRows(a, file, own);
+  // other bytes passed: the held take's row ends
+  if (talk?.state === 'confirmed' && !owed(talk) && !unlifted(talk)) {
+    for (const t of talks.filter((x) => x.id.startsWith(own))) {
+      rowGone(a.order, t.id);
+    }
+  }
   const asked = `${mark}-ask-${fileOf(talk?.id ?? '')}`;
   return { talk,
     line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };

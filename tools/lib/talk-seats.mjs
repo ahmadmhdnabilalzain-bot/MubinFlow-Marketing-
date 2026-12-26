@@ -33,7 +33,8 @@ export function talkFor(talks, id, version) {
   const mine = talksUnder(talks, id);
   const last = mine.at(-1);
   if (!last) return { id, open: false };
-  return unsettled(last) || spokeOf(last, version)
+  // a held one is its own version's: other bytes open a new talk
+  return (unsettled(last) && last.lifted !== false) || spokeOf(last, version)
     ? { id: last.id, open: true }
     : { id: `${id}#${mine.length + 1}`, open: false };
 }
