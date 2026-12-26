@@ -62,13 +62,11 @@ export async function marketingSupportPassed(env: MarketingSupportWaiting,
   if (held.outcome !== "owner") {
     return marketingSupportKept(env, e, held, pair);
   }
-  // the owner's line about management stays on what the client reads
+  // the owner's line about management stays on what the client reads;
+  // the owner's record is written once and keeps the first draft
   const od = await env.store.get(e.client, "owner-decision", `od-${e.id}`);
   if (!od.ok) return null;
   const ml = marketingManagementLine(od.record.promisedDays);
-  const full = { en: line(`${pair.en} ${ml.en}`),
-    ar: line(`${pair.ar} ${ml.ar}`) };
-  const w = await env.store.replace(e.client, "owner-decision",
-    { ...od.record, draft: full }, od.version);
-  return w.ok ? marketingSupportKept(env, e, held, full) : null;
+  return marketingSupportKept(env, e, held,
+    { en: line(`${pair.en} ${ml.en}`), ar: line(`${pair.ar} ${ml.ar}`) });
 }
