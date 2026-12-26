@@ -110,7 +110,7 @@ describe("no reference sites: three style directions", () => {
       benchmarks: [], directionPick: "made-up-style", ready: false }),
     turn("website", { benchmarks: [], directionPick: ids[1]! })]);
     await rig.chat.start(OPEN("website"));
-    const r = await rig.chat.reply(CLIENT, "I don't know what I want");
+    const r = await rig.chat.reply(CLIENT, "Show me what you suggest");
     expect(rig.seen[2]!.notice).toMatch(/directionPick is one of/);
     expect(r.ok && r.state.directionPicked).toBe(ids[1]);
     expect(r.ok && r.state.ready).toBe(true);

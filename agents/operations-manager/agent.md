@@ -563,7 +563,7 @@ tools:
       answer to another question"},words:{type: string,minLength: 1,maxLength:
       100000,pattern: *s2,aim: 4000,description:
       "the client's whole message, as typed, never a part of it"},question:
-      {type: string,minLength: 3,maxLength: 100000,pattern: *s2,aim: 600,
+      {type: string,minLength: 1,maxLength: 100000,pattern: *s2,aim: 600,
       description:
       "the words of the message of ours it answers, which asked about this \
       very thing"},material:{type: string,minLength: 1,maxLength: 2048,

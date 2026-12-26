@@ -49,9 +49,18 @@ export const needsProps = {
       around: str, file: bool } } },
   materials: { type: "array", description: "Files that passed the look, "
     + "each against its need. For a page you captured give `address` and "
-    + "the client's exact yes in `permission`.", items: { type: "object",
+    + "`clientSaid`: the client's answer to your question about that "
+    + "very page.", items: { type: "object",
     required: ["need", "name"], properties: { need: str, name: str,
-      address: str, permission: str } } },
+      address: str, clientSaid: { type: "object",
+        required: ["answer", "words", "question"], properties: {
+          answer: { enum: ["yes", "no", "unclear"], description: "yes "
+            + "only when the client plainly agreed to this page; no when "
+            + "it refused; unclear for anything else" },
+          words: { type: "string", description: "The client's whole "
+            + "latest message, as typed." },
+          question: { type: "string", description: "The words of your "
+            + "message that it answers." } } } } } },
   secretSeen: { type: "boolean", description: "True when the client's "
     + "last words held a password or other secret." },
 };

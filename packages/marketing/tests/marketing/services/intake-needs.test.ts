@@ -101,16 +101,28 @@ describe("real material", () => {
 
   it("captures a public page only on the client's own yes", () => {
     const up = { name: "a.png", ref: "r1", look };
-    const st = { uploads: [up], needs: [SCREENS], turns: [
-      { from: "client", text: "Yes, take them from demo.example.ae" }],
-    } as never;
-    const take = (permission?: string) => marketingNeedsTaken(st, {
-      materials: [{ need: "screens", name: "a.png",
-        address: "demo.example.ae", permission }] }, "2026-12-24T00:00:00Z");
-    expect(take().problems.join()).toContain("client's yes");
-    expect(take("please do").problems.join()).toContain("client's yes");
-    expect(take("Yes, take them").materials[0]).toMatchObject({
-      source: "public-capture", permission: "Yes, take them" });
+    const q = "May we capture demo.example.ae?";
+    const take = (words: string, clientSaid?: object) =>
+      marketingNeedsTaken({ uploads: [up], needs: [SCREENS], turns: [
+        { from: "agent", text: q }, { from: "client", text: words }],
+      } as never, { materials: [{ need: "screens", name: "a.png",
+        address: "demo.example.ae", clientSaid }] },
+      "2026-12-24T00:00:00Z");
+    const yes = "Yes, take them from demo.example.ae";
+    const said = (words: string, question = q, answer = "yes") =>
+      ({ answer, words, question });
+    expect(take(yes).problems.join()).toContain("client's yes");
+    // words never typed, and words cut out of a message
+    for (const w of ["please do", "Yes, take them"]) {
+      expect(take(yes, said(w)).problems.join()).toContain("client's yes");
+    }
+    for (const w of ["no", "absolutely not", "لا"]) {
+      expect(take(w, said(w)).materials).toEqual([]);
+    }
+    expect(take("ok", said("ok", "Do you like blue?")).materials)
+      .toEqual([]);
+    expect(take(yes, said(yes)).materials[0]).toMatchObject({
+      source: "public-capture", permission: yes });
   });
 });
 

@@ -95,7 +95,7 @@ const Turn = z.object({
   positioning: z.unknown().optional(),
   needs: z.unknown().optional(),
   materials: z.array(z.object({ need: z.string(), name: z.string(),
-    address: z.string().optional(), permission: z.string().optional() }))
+    address: z.string().optional(), clientSaid: z.unknown().optional() }))
     .optional(),
   secretSeen: z.boolean().optional(),
 });

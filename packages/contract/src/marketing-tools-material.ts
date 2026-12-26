@@ -25,9 +25,11 @@ export const MarketingClientWord = z.strictObject({
     + "plainly agreed to exactly this; no: they refused; unclear: "
     + "anything else, such as a doubt, a part, a condition or an answer "
     + "to another question"),
+  // bound: guard: a chat message, or what was asked in one
   words: text(1, 4000).describe("the client's whole message, as typed, "
     + "never a part of it"),
-  question: text(3, 600).describe("the words of the message of ours it "
+  // bound: guard: the question quoted, not the whole chat
+  question: text(1, 600).describe("the words of the message of ours it "
     + "answers, which asked about this very thing"),
 });
 export type MarketingClientWord = z.infer<typeof MarketingClientWord>;

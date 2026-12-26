@@ -3,28 +3,41 @@
 // an open must-have, a "met" that no file stands behind, a capture the
 // client never allowed, a way round that says nothing.
 import {
-  MarketingMaterial, MarketingNeed, type MarketingIntakeChatState,
+  MarketingClientWord, MarketingMaterial, MarketingNeed,
+  type MarketingIntakeChatState,
 } from "@payroll/contract";
+import { marketingClientRead } from "./client-word";
 import { marketingChatAddress } from "./intake-chat-fields";
 
 export type MarketingMaterialClaim = {
   need: string; name: string; address?: string | undefined;
-  permission?: string | undefined;
+  clientSaid?: unknown;
 };
 
-const squash = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
-
-/** Whether the client typed these words in some turn of the chat. */
-function typed(st: MarketingIntakeChatState, words: string): boolean {
-  const want = squash(words);
-  return want.length > 1 && st.turns.some((t) => t.from === "client"
-    && !t.text.startsWith("[the client uploaded")
-    && squash(t.text).includes(want));
+/** The client's own yes to capturing the page, from its latest message:
+ * the words, or why there is none. A no takes out what was captured. */
+function allowed(st: MarketingIntakeChatState, claim: unknown):
+  { words: string } | { why: string; no: boolean } {
+  const w = MarketingClientWord.safeParse(claim);
+  const why = (x: string, no = false) => ({ why: x, no });
+  if (!w.success) {
+    return why("give `clientSaid`: `answer`, `words` (the client's whole "
+      + "message) and `question` (yours that it answers)");
+  }
+  const r = marketingClientRead(st.turns, w.data);
+  if (!r.ok) return why(r.why);
+  if (!r.latest) return why("the client has written since");
+  return r.answer === "yes" ? { words: w.data.words }
+    : why(`the client's answer is ${r.answer}`, r.answer === "no");
 }
+
+/** The contract's ceiling of a capture's permission. */
+const PERMISSION_HELD = 400;
 
 /** The upload a claim names, checked, as material; or why not. */
 function materialOf(st: MarketingIntakeChatState,
-  c: MarketingMaterialClaim, at: string): MarketingMaterial | string {
+  c: MarketingMaterialClaim, at: string):
+  MarketingMaterial | string | { why: string; no: string } {
   const up = st.uploads.find((u) => u.name === c.name);
   if (!up) return `material "${c.name}": no such file was handed over`;
   if (!up.look) return `material "${c.name}": nobody has looked at it`;
@@ -39,12 +52,17 @@ function materialOf(st: MarketingIntakeChatState,
   }
   const address = marketingChatAddress(c.address);
   if (!address) return `material "${c.name}": not a web address`;
-  if (!c.permission || !typed(st, c.permission)) {
-    return `material "${c.name}": a page is captured only with the `
-      + "client's yes in the chat: quote their words in `permission`";
+  const may = allowed(st, c.clientSaid);
+  if ("why" in may) {
+    const why = `material "${c.name}": a page is captured only with the `
+      + `client's yes in the chat (${may.why})`;
+    return may.no ? { why, no: address } : why;
+  }
+  if (may.words.length > PERMISSION_HELD) {
+    return `material "${c.name}": ask for a short yes`;
   }
   return MarketingMaterial.parse({ ...base, source: "public-capture",
-    address, permission: c.permission });
+    address, permission: may.words });
 }
 
 /** Why one need cannot stand as written. */
@@ -68,10 +86,15 @@ export function marketingNeedsTaken(st: MarketingIntakeChatState,
   t: { needs?: unknown; materials?: MarketingMaterialClaim[] | undefined },
   at: string) {
   const problems: string[] = [];
-  const materials = [...(st.materials ?? [])];
+  let materials = [...(st.materials ?? [])];
   for (const c of t.materials ?? []) {
     const m = materialOf(st, c, at);
     if (typeof m === "string") { problems.push(m); continue; }
+    if ("why" in m) {
+      // a no is no refusal of the turn: the capture goes, the need waits
+      materials = materials.filter((x) => x.address !== m.no);
+      continue;
+    }
     if (!materials.some((x) => x.need === m.need && x.ref === m.ref)) {
       materials.push(m);
     }
