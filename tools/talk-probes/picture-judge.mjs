@@ -11,7 +11,7 @@ import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { DONE, MARK, reading, SAME, seesNew, step, walking }
+import { DONE, MARK, reading, SAME, seen, seesNew, step, walking }
   from './plant.mjs';
 import assert from 'node:assert/strict';
 import { FREES } from '../lib/picture-client.mjs';
@@ -112,6 +112,16 @@ function handPhoto({ dir, file }) {
     intake: { kind: 'chat', file: intake } }));
 }
 
+/** Where the ruling's words go on this road. Before: into the prompt of
+ * a step composed on the ruling, a flow since removed. Now: both makes are
+ * bought before the manager rules, so no maker call follows; the words are
+ * on the held row, whole, for whoever sends the next picture. */
+function wordsOnRow({ file }) {
+  const rows = read(file).approvals ?? [];
+  if (rows.some((r) => r.matter === `${STEP}/picture-refused`
+    && r.why.includes(MARK))) seen.reached += 1;
+}
+
 export default async function probe() {
   const good = await run((n) => n > 1);
   const kept = setUp();
@@ -121,6 +131,7 @@ export default async function probe() {
     handPhoto(kept);
     return run(() => false, kept);
   });
+  wordsOnRow(kept);
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),

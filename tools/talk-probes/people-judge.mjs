@@ -11,7 +11,7 @@ import { looksRealDoor, shotsLookMade }
   from '../lib/social-genfilm-people.mjs';
 import { FORM } from '../lib/talk-say.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { makes, reading, seesNew, step }
+import { makes, reading, seesNew, step, MARK, seen }
   from './plant.mjs';
 
 /** `real(n)`: whether the judge believes take n. */
@@ -58,5 +58,8 @@ export default async function probe() {
   // once more: the last take judged again, as it is on disk
   const never = await step(() => run(() => false, 4, kept),
     (r) => r.open.join('; '), () => run(() => false, 4, kept, 4));
+  // no seat is called after the ruling: a take is bought only on a person's
+  // release, and the words go back to the film road in its own sentence
+  if (never.said.some((x) => String(x).includes(MARK))) seen.reached += 1;
   return { block: stuck.open, confirmed: good.talk, third: never.talk };
 }
