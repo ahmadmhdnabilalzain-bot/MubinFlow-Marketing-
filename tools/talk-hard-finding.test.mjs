@@ -11,6 +11,7 @@ import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
 import { byRuling } from './lib/picture-talk.mjs';
 import { HARD_WORDS } from './lib/hard-words.mjs';
 import { HARD_KINDS } from './lib/may-lift.mjs';
+import { readRecord, writeReview } from './media-review.mjs';
 
 const HARDS = ['A real person\'s face, used without consent.',
   'The person looks under 18.', 'The claim "UAE number one" is unproven.',
@@ -20,6 +21,10 @@ const review = (finding, kind) => `The review.\nFindings: ${JSON.stringify(
   { findings: [{ finding, ...(kind === undefined ? {} : { kind }) }] })}`
   + '\nVERDICT: returned';
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'hard-'));
+
+/** The review filed as the tools file it: wrapped, its record beside. */
+const filed = (out, raw, tail = '') => writeReview(out, { text: raw,
+  inputTokens: 1, outputTokens: 1, thoughtTokens: 0 }, 'm', '0', [], tail);
 
 /** What a ruling of "stands" signs of a picture returned with `text`. */
 async function picture(text) {
@@ -31,7 +36,8 @@ async function picture(text) {
   const talk = { id: 'x/1', state: 'confirmed', stands: true, turns: [
     { by: 'managing-director', kind: 'ruling', text: 'It stands.' }] };
   const got = await byRuling({ file, step: 'website-visuals', made: {}, talk,
-    r: { version: 'v1', text },
+    r: { version: 'v1', out: path.join(dir, 'docs', 'review.md'),
+      text: filed(path.join(dir, 'docs', 'review.md'), text) },
     sign: (_made, how) => { signed.push(how); return { ok: true }; },
     flow: {}, jobNumber: 'J1', deps: {} });
   return { signed, got };
@@ -60,7 +66,10 @@ async function media(text) {
     got = await mediaTalk({ a, returned: true, say, text });
   }
   assert.equal(got.talk.stands, true, 'set-up: not ruled');
-  return { fault: reviewTalkFault(`${text}\n${got.line}`), rulings };
+  const out = path.join(dir, 'filed.md');
+  const whole = filed(out, text, got.line);
+  return { fault: reviewTalkFault(whole, readRecord(out)), rulings, got,
+    run: () => mediaTalk({ a, returned: true, say, text }) };
 }
 
 for (const hard of HARDS) {
@@ -108,11 +117,41 @@ test('every hard kind has a word the net catches, in both languages', () => {
 });
 
 test('a returned review is hard however its talk ended', () => {
-  const text = `${review('No consent.', 'consent')}\nTalk: x/1 confirmed\n`;
-  assert.match(reviewTalkFault(text), /cannot lift this: No consent\./);
+  const out = path.join(temp(), 'r.md');
+  const text = filed(out, review('No consent.', 'consent'),
+    'Talk: x/1 confirmed\n');
+  assert.match(reviewTalkFault(text, readRecord(out)),
+    /cannot lift this: No consent\./);
+  assert.match(reviewTalkFault(text), /cannot lift this/, 'no record');
   assert.equal(reviewTalkFault('Fine.\nVERDICT: approved\nTalk: x/1 '
     + 'confirmed\n'), '');
 });
+
+test('a long list is read whole: the wrap does not break it', async () => {
+  const text = review(`The frame is tight and ${'very '.repeat(30)}flat.`,
+    'crop');
+  assert.equal((await media(text)).fault, '');
+});
+
+for (const [lang, said] of [['English', 'The light is flat, the crop is '
+  + 'tight.'], ['Arabic', 'الإضاءة باهتة والقص ضيق.']]) {
+  test(`an ordinary taste refusal still lifts: ${lang}`, async () => {
+    const text = review(said, 'light');
+    assert.equal((await picture(text)).signed.length, 1);
+    assert.equal((await media(text)).fault, '');
+  });
+}
+
+test('a "stands" that lifts nothing keeps one row and buys nothing again',
+  async () => {
+    const hard = await media(review('No consent.', 'consent'));
+    const calls = hard.rulings.length;
+    for (let i = 0; i < 4; i += 1) {
+      const again = await hard.run();
+      assert.ok(again.unlifted.includes('No consent.'));
+    }
+    assert.equal(hard.rulings.length, calls, 'no new ruling');
+  });
 
 test('a matter of taste alone is the manager\'s to lift', async () => {
   const text = review('The frame feels tight.', 'crop');

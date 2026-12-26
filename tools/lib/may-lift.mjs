@@ -64,9 +64,11 @@ const needsOf = (hard) => {
   return found.join(' and ') || 'a new make';
 };
 
-/** Why "stands" lifts not all of `review`; '' where it does. */
-export function cannotLift(review) {
-  const hard = findingsOf(review).filter((f) => !mayLift(f));
+/** Why "stands" lifts not all of a review's `findings`, as its record
+ * holds them; '' where it does. No record is a hard one. */
+export function cannotLift(findings) {
+  const hard = (findings?.length ? findings : UNLISTED)
+    .filter((f) => !mayLift(f));
   return hard.length ? `the manager cannot lift this: ${hard
     .map((f) => f.finding).join('; ')}; needs: ${needsOf(hard)}` : '';
 }
