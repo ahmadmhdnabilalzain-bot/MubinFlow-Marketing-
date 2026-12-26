@@ -98,3 +98,11 @@ test('a cut paid record files its row before it throws', () => {
     assert.equal(made[0].matter, 'k.json');
   }
 });
+
+test('a paper named beside its order file is found there', () => {
+  const w = sound();
+  const order = { ...w.order, intake: { file: 'intake.json' } };
+  assert.deepEqual(unreadFaults(order, w.dir), []);
+  fs.rmSync(w.at.intake);
+  assert.match(unreadFaults(order, w.dir)[0], /intake.*cannot be read/);
+});
