@@ -3,8 +3,8 @@
 ## When to use
 
 Use when a client, a freelancer, a vendor or an old course proposes a
-shortcut to followers or engagement, and when reviewing a calendar or
-a creator brief. Each entry gives the rule, the reason and the
+shortcut to followers or engagement, and when reviewing a calendar. Each entry
+gives the rule, the reason and the
 replacement. Never run a rejected tactic, even at a client's request;
 escalate to the Account Manager.
 
@@ -13,14 +13,13 @@ escalate to the Account Manager.
 1. Engagement pods and groups (a group of friends or accounts who
    like and comment on each other's posts on a schedule). Meta's spam
    standard bars trading or exchanging for engagement. [S160]
-   Replace with: reply to real comments; brief creators to make content
-   people send to friends.
+   Replace with: reply to real comments; make content people send to friends.
 2. Follow and unfollow growth, mass following, mass liking, auto
    comments, auto DMs. The spam standard bars posting or engaging at
    very high frequency, by hand or automatically, and the terms bar
    collecting or using other people's login details. [S160][S170]
-   Replace with: genuine outbound engagement in the
-   the community-manager pack's warm-up routine.
+   Replace with: genuine outbound engagement in
+   the community pack's warm-up routine.
 3. Bought followers, likes, views or comments. Selling, buying or
    exchanging engagement is named in the spam standard. [S160]
    They also falsify every rate we report. Replace with: paid reach
@@ -54,8 +53,7 @@ escalate to the Account Manager.
 11. Engagement bait ("comment YES for the link") at scale, and
     misleading links or mimicked buttons. [S160] See
     [engagement](engagement-tactics.md).
-12. Priced by followers (a rate per 10,000 followers). Pay on expected
-    views and deliverables; see [creator scoring](creator-scoring.md).
+12. Priced by followers (a rate per 10,000 followers).
 
 ## How to say no
 
@@ -67,7 +65,4 @@ same result honestly." Give the replacement in the same message.
 
 - A vendor offers "organic growth" with no method named: ask for the
   method in writing; reject if it uses logins, automation or swaps.
-- A creator posts a gifted product without a label: ask for it to be
-  added the same day and log it.
 
-[bc]: ../playbooks/brand-collaborations.md

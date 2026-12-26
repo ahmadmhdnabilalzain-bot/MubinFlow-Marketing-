@@ -33,26 +33,13 @@
     },
     {
       "id": "send-proposal-price-or-contract-term",
-      "what": "Send a proposal, price or contract term",
+      "what": "Send a price or contract term",
       "owner": "managing-director",
       "kind": "sent-to-client",
       "level0": "person",
       "level1": "person",
       "level2": "person",
       "standing": null,
-      "person": "operator",
-      "inProduct": false,
-      "from": ["skills/managing-director/SKILL.md"]
-    },
-    {
-      "id": "send-monthly-scorecard-to-owner",
-      "what": "Send the monthly scorecard to the owner",
-      "owner": "managing-director",
-      "kind": "internal",
-      "level0": "person",
-      "level1": "person",
-      "level2": "standing",
-      "standing": "owner-scorecard-release",
       "person": "operator",
       "inProduct": false,
       "from": ["skills/managing-director/SKILL.md"]

@@ -2,14 +2,14 @@
 
 Verified: 2026-12-06
 
-**Trigger**: a `landing-page-spec` signed off by the performance-lead.
-**Inputs**: `landing-page-spec`, `copy-deliverable` (headline, body,
+**Trigger**: a page brief signed off by the performance-lead.
+**Inputs**: page brief, `copy-deliverable` (headline, body,
 form text, both languages), `design-deliverable` (layout, images,
 fonts), `brand-guidelines`, `measurement-plan`, `access-checklist`;
-when they exist, `cro-audit`, `experiment-plan` (variants to hook),
+when they exist, `cro-audit`, test plan (variants to hook),
 `seo-change-set` and the latest `optimisation-plan`.
-**Output**: `landing-page-build`
-([template](../templates/landing-page-build.md)) plus a
+**Output**: `website-build`
+([template](../templates/website-build.md)) plus a
 `qa-report` ([playbook](pre-launch-qa.md)).
 
 ## Steps
@@ -17,7 +17,7 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
 1. **Check the inputs.** Compare spec, copy and design: every section
    in the spec has copy and a design; the form fields match; the
    offer, price and claims match across all three. Done when you have a
-   list of gaps; send it to the owners (cro-specialist, copywriter,
+   list of gaps; send it to the owners (ppc-specialist, copywriter,
    graphic-designer) and wait. Never fill a gap with your own claim:
    regulated sectors (a clinic) need the approver's text.
 2. **Choose the stack.** Use [build choice](../frameworks/build-choice.md).
@@ -43,19 +43,16 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
 8. **Add Arabic** when specified: [bilingual RTL](bilingual-rtl-pages.md).
 9. **Add the consent gate and tracking**:
    [tracking](tracking-implementation.md).
-10. **Add test hooks**: `data-test` attributes and the experiment
-    event if the spec lists variants:
-    [A/B hooks](../frameworks/ab-test-hooks.md).
-11. **Add search basics**: title, description, canonical, `noindex` for
+10. **Add search basics**: title, description, canonical, `noindex` for
     paid-only pages unless told otherwise, social preview image, schema
     only if the `seo-change-set` asks.
-12. **Deploy to staging** with HTTP authentication and `noindex`.
+11. **Deploy to staging** with HTTP authentication and `noindex`.
     Done when the staging URL loads and a restore point of the
     previous live state exists. [staging](../frameworks/staging-and-rollback.md)
-13. **Run QA**: [pre-launch QA](pre-launch-qa.md). Fix what fails,
+12. **Run QA**: [pre-launch QA](pre-launch-qa.md). Fix what fails,
     re-run the failed items and the tracking test.
-14. **Write the hand-over notes**: [hand-over notes](handover-notes.md).
-15. **Submit the build** to the operations-manager with the
+13. **Write the hand-over notes**: [hand-over notes](handover-notes.md).
+14. **Submit the build** to the operations-manager with the
     `qa-report` for sign-off. Hand over the zip and
     guide; the client puts it live (4rz). Tell the ppc-specialist the URL
     once the client reports it.
@@ -63,9 +60,9 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
 ## Decision points
 
 - **Spec asks for a feature outside budget** (video background, three
-  chat tools): show the milliseconds it costs and ask the cro-specialist
-  to choose; keep the film and optimise it, and drop third-party extras
-  first (4xp).
+  chat tools): show the milliseconds it costs and ask whoever signed the spec
+  to choose; keep the film and optimise it, and drop third-party extras first
+  (4xp).
 - **Client wants the landing page inside their WordPress site**: use
   a lightweight template or a custom page template; disable the theme's
   global scripts for that page where the plugin allows; measure.

@@ -390,8 +390,8 @@
         "notApplicable": "MubinFlow sells services and software, no stocked goods."
       },
       "marginPercent": {
-        "askedOf": "costing-analyst (not the owner)",
-        "notKnown": "Not an input to this brief. Price is cost x 5 (4ch) or a fixed owner price (4hj, 4ho); the costing analyst holds margins (4hq about 70%, 4hs about 56%)."
+        "askedOf": "project-manager (not the owner)",
+        "notKnown": "Not an input to this brief. Price is cost x 5 (4ch) or a fixed owner price (4hj, 4ho); the project manager holds margins (4hq about 70%, 4hs about 56%)."
       },
       "offerTerms": {
         "commercialTerms": "Fixed AED price with no VAT line (4io); the order screen charges the price after the terms and work starts after the charge (org/product.json, order); ad spend is the client's own (4hn); the domain is the client's cost (4hs).",

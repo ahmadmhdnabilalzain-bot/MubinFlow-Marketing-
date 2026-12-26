@@ -10,7 +10,8 @@ import { dueSteps, owedOrders, type DueStep, type OwedOrder }
 import { readApi } from "../../server/api-call";
 import { siteDocsOf } from "../../server/client-docs";
 import { asksOf } from "../../server/data/mine-ask";
-import { truthOf, type OrderTruth } from "../../server/data/order-truth";
+import { truthOf, type Answers, type OrderTruth }
+  from "../../server/data/order-truth";
 import { paymentsOn } from "../../server/flags";
 import type { Seat } from "../../server/seat";
 import { docLine } from "./doc-words";
@@ -20,6 +21,8 @@ import { shownDir, shownLang }
   from "../../../../../org/client-arabic/lines";
 
 export type More = { owed: OwedOrder[]; steps: DueStep[]; docs: boolean;
+  /** Orders that wait for answers before they can be paid. */
+  answers: (Answers & { id: string })[];
   /** The orders could not be read: nothing can be said of them. */
   unread: boolean; rows: Orders["orders"];
   truth: Map<string, OrderTruth> };
@@ -42,8 +45,26 @@ export async function moreWaiting(seat: Seat): Promise<More> {
     s.href === "/client/brief") && await briefAsked(seat);
   return { docs: site?.canApprove === true, unread: !r.ok, rows, truth,
     steps: dueSteps(rows, stepOf, asked),
+    answers: rows.flatMap((o) => {
+      const a = truth.get(o.id)?.answers;
+      return a ? [{ id: o.id, ...a }] : [];
+    }),
     owed: owedOrders(rows, paymentsOn(),
       (id) => truth.get(id)?.payable ?? false) };
+}
+
+/** The held words of an order that waits for answers. */
+function AnswersDue({ count, href, lang, linkClass }:
+  Answers & { lang: "en" | "ar"; linkClass: string }) {
+  const line = (id: string, vars = {}) => <span
+    lang={shownLang(lang, `app-home.${id}`)}
+    dir={shownDir(lang, `app-home.${id}`)}>
+    {appLine("app-home", id, lang, vars)}</span>;
+  return <>
+    <h2 className="text-lg font-semibold">{line("answers-title")}</h2>
+    <p className="mt-1 text-sm">{line("answers-lead", { n: count })}</p>
+    <Link className={linkClass} href={href}>{line("answers-go")}</Link>
+  </>;
 }
 
 const go = "mt-3 inline-flex min-h-11 items-center font-medium "
@@ -51,7 +72,8 @@ const go = "mt-3 inline-flex min-h-11 items-center font-medium "
 
 export async function OwedCards({ more, client }:
   { more: More; client: string }) {
-  if (!more.docs && more.owed.length + more.steps.length === 0) {
+  if (!more.docs
+    && more.owed.length + more.answers.length + more.steps.length === 0) {
     return null;
   }
   const s = await getTranslations("me.plan.orderState");
@@ -65,6 +87,9 @@ export async function OwedCards({ more, client }:
       <p className="mt-1 text-sm">{p("waits")}</p>
       <Link className={go} href={`/checkout/${client}?order=${x.id}`}>
         {o("pay")}</Link></Card>)}
+    {more.answers.map((x) => <Card key={x.id} data-testid="answers-due">
+      <AnswersDue count={x.count} href={x.href} lang={lang}
+        linkClass={go} /></Card>)}
     {more.steps.map((x) => <Card key={x.href} data-testid="due-step">
       <h2 className="text-lg font-semibold">
         <StepWords id={x.id} line={x.line} lang={lang} /></h2>

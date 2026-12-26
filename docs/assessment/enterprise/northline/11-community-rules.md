@@ -1,6 +1,6 @@
 # Community rules: Northline Athletics
 
-Step: plan. Producer: community-manager. Reviewer: quality reviewer.
+Step: plan. Producer: social-media-manager. Reviewer: quality reviewer.
 Signer: account manager. Version 1. Setting "replies": the client
 chooses `agents` or `client` at set-up. This document assumes `agents`
 for routine replies only; until chosen, no reply is sent.

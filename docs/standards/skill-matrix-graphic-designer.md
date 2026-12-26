@@ -42,7 +42,7 @@ a person checked anything.
 
 The pack was rebuilt around studied work (idea sentence, make then
 filter, studied social, cards and profiles) and the choice note now
-sits in the template under Summary. Rows G18 to G20 are new and
+sits in the template under Summary. Rows G16 to G18 are new and
 teach those skills; G05 and G12 now name the judgement files they
 lean on. Where a row needs readers, they are automated readers on
 recorded answers (`LEDGER.md` 4er), so no row claims more than
@@ -50,7 +50,7 @@ recorded answers (`LEDGER.md` 4er), so no row claims more than
 
 ## Summary of state
 
-Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
+Built: 1 row. Partly built: 17. Not built: 0. Rows: 18.
 
 ## Rows
 
@@ -76,7 +76,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 - Mastery: a small set of sizes from one scale, line lengths that
   read, and a hierarchy of weight, not of colour.
-- Proof task: set a post, a banner and a one-page flyer from one scale.
+- Proof task: set a post, a slide and a letterhead from one scale.
 - Measured by: layout check minimum size and a scale test.
 - Pass line: every size is a step of the scale; no text under 24 px on
   a 1080 px canvas (running text in a Story 40 px); zero off-scale
@@ -93,7 +93,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 - Mastery: right-to-left pages that are mirrored by design, not flipped:
   reading order, numerals, mixed lines and joined letters right.
-- Proof task: lay out one bilingual post and one flyer, then run the
+- Proof task: lay out one bilingual post and one card, then run the
   Arabic copy check on every text line.
 - Measured by: arabic copy check (direction, digits) and layout check.
 - Pass line: zero direction or digit faults; zero words cut in either
@@ -168,7 +168,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 - Mastery: files a printer accepts: bleed, marks, colour profile,
   overprint and fonts embedded, with a proof the client can sign.
-- Proof task: make a print-ready flyer and a business card set and run
+- Proof task: make a print-ready letterhead and a business card set and run
   the preflight.
 - Measured by: brand-kit print preflight and the business-kit checks.
 - Pass line: preflight reports zero blocking faults; bleed 3 mm;
@@ -279,38 +279,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: Hand-off rules are in packs; no automated developer or printer trial
   exists. Size M.
 
-### G13. Big format and out of home
-
-- Mastery: Sets artwork for roll-ups, hoardings, vehicles and exhibition
-  stands: scale, bleed at size, viewing distance, low-resolution limits.
-- Proof task: Make a roll-up banner and a hoarding at stated viewing
-  distances.
-- Measured by: A size and distance check over the artwork (none exists).
-- Pass line: Type height meets the viewing distance for every size; bleed
-  and effective ppi are stated; files open as made.
-- State: not built
-- Backed by: skills/graphic-designer/frameworks/screens-at-distance.md,
-  skills/graphic-designer/frameworks/print.md
-- Gap: Pack text only; print preflight is built for card and A4 sizes. Size M.
-  Outdoor adverts are not a service we sell (4vi): advice only, or a size shown
-  inside an identity order.
-
-### G14. Packaging and labels
-
-- Mastery: Lays out a pack, label or sticker with dielines, bilingual
-  mandatory text and finishing marks.
-- Proof task: Make a label for a food fixture with a dieline and Arabic and
-  English mandatory text.
-- Measured by: A dieline and label-text check (none exists).
-- Pass line: Dieline kept; both languages present; every mandatory line
-  is listed as the client's to confirm.
-- State: not built
-- Backed by: skills/graphic-designer/frameworks/packaging-and-finishing.md,
-  skills/graphic-designer/frameworks/sector-fmcg.md
-- Gap: Pack text only; no dieline or label writer. Size L. Packaging is not a
-  service we sell (settled): advice only.
-
-### G15. Editable layered sources
+### G13. Editable layered sources
 
 - Mastery: A client's own designer can open and edit the social and ad
   artwork, with live type named by font and swatches by name.
@@ -325,11 +294,11 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
   format. No layered social file; no design application here to open one. Size
   L.
 
-### G16. Mandatory marks and disclosures on artwork
+### G14. Mandatory marks and disclosures on artwork
 
 - Mastery: Places the permit number, licence line, advertiser mark or paid
   label the audience and channel need, large enough to read.
-- Proof task: Run a real estate ad and an influencer post with and without
+- Proof task: Run a real estate ad and a paid post with and without
   their marks.
 - Measured by: engine preflight consent and endorsement gates.
 - Pass line: The missing mark is held with its place; present marks are at the
@@ -341,7 +310,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: The gates read copy; nothing measures a mark's size or place on the
   artwork. Size M.
 
-### G17. Batch production with automated checks
+### G15. Batch production with automated checks
 
 - Mastery: Turns one approved master into the whole weekly set for many
   clients, each checked before preview.
@@ -355,7 +324,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: Each check runs on one piece; no runner found that applies layout,
   safe-zone and contrast over a set and writes one report. Size M.
 
-### G18. One idea, routes and a reasoned pick
+### G16. One idea, routes and a reasoned pick
 
 - Mastery: every piece starts from an idea sentence a rival's name
   does not fit; the default is named and struck or kept with the
@@ -377,7 +346,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: No run on live readers yet; the key is written by hand and the
   readers see recorded answers only. Size S.
 
-### G19. Cards and small printed pieces
+### G17. Cards and small printed pieces
 
 - Mastery: a card, voucher, tag or invitation that works in a hand:
   one finish, one device, the stock and size chosen with the idea.
@@ -395,9 +364,9 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Gap: Preflight reads files, not the feel in the hand; no stock
   proof. Size M.
 
-### G20. Pieces with pages
+### G18. Pieces with pages
 
-- Mastery: a brochure, report or deck that holds pace across
+- Mastery: a presentation or deck that holds pace across
   spreads: one system, a rhythm of loud and quiet pages, read as a
   pair.
 - Proof task: lay out a six-page piece in both languages and check

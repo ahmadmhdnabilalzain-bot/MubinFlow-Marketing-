@@ -115,7 +115,7 @@ thinnest stroke 0.8 px), so the stacked lockup is the small form.
   as the rule above says, because the join is the thinnest part.
 - Lockup size, spacing and position are the lockup itself [S15202]:
   record the gap, the baseline offset and the order as one unit.
-- Apple advises against text in an app icon, since small text does not
+- Apple advises against text in an icon, since small text does not
   read and is not localised [S15206]. A bilingual lockup is never the
   icon; the icon takes the mark or one letter.
 

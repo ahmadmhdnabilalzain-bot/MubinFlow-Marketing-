@@ -62,6 +62,8 @@ const SignupOrderBase = z.strictObject({
   /** The study order whose payment is credited here, or, on a study
    * order, the order it was credited to. */
   creditFrom: text(1, 100).optional(),
+  /** A tier's services, as the intake list knows them (LEDGER 5dq). */
+  orderedServices: z.array(MarketingSignupService).optional(),
   creditedTo: text(1, 100).optional(),
   state: z.enum(["awaiting-payment", "payment-failed", "paid"]),
   session: text(1, 200).optional(),

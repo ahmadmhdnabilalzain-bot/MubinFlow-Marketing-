@@ -65,10 +65,10 @@ perPeriod: pkg.perPeriod });
 await confirmSocialBrief(recs, CLIENT, order, { business: 'Kestrel Bakery',
   sector: 'bakery', goals: 'sourdough orders', tone: 'warm', days: [] });
 
-// 1a. intake: the client's split of the 16 videos (4wn)
+// 1a. intake: the client's split of the 12 videos (5dj)
 if (two) {
   out('intake.split-refused', await setSplit(recs, CLIENT, order, 5, 5));
-  out('intake.split', await setSplit(recs, CLIENT, order, 6, 10));
+  out('intake.split', await setSplit(recs, CLIENT, order, 4, 8));
 }
 // 1b. intake: the first publishing day
 const now0 = iso(T_INTAKE);
@@ -109,7 +109,7 @@ const render = async ({ id, dir }) => {
     measures: { lengthMs: 2000, framesWritten: 30 }, frames: [0, 1000] };
 };
 const wired = await socialOrderWiring({ arabicGate: standInArabic,
-  records: recs, model: 'fake',
+  records: recs,
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
   pictures: picture, motion: { refusal: REAL.refusal, render },
   catalogue: 'CATALOGUE', describe: async () => ({ text: 'DESCRIPTION' }),

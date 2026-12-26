@@ -30,7 +30,8 @@ export function orderFileOf(dir, brief, sheet) {
   fs.mkdirSync(at, { recursive: true });
   const put = (f, text) => fs.writeFileSync(path.join(at, f), text);
   put('intake.json', JSON.stringify({ brief, deliverables: { list: ['logo',
-    'business cards', 'email signatures', 'stamps'] } }));
+    'business cards', 'email signatures', 'letterhead', 'presentation',
+    'stamps'] } }));
   put('business-read.md', `${sheet.tradeName.en}: ${sheet.about.en}\n`);
   put('order.json', JSON.stringify({
     intake: { file: path.join(at, 'intake.json') },
@@ -108,8 +109,8 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
   const at = path.join(dir, 'brief-talks.json');
   const { talks, save } = talksAt(at);
   fs.mkdirSync(jobDir, { recursive: true });
-  return () => writeBrief({ id: `${job}:logo-brief`, facts, agents: AGENTS,
-    talks, save, order: gateJob(job),
+  return () => writeBrief({ id: `${job}:logo-brief`, facts, job, agents: AGENTS,
+    talks, save,
     generate: generateWith, folder: { dir: jobDir },
     write: (c) => metered(`logo-brief-${c.step}`, 'client-onboarding',
       () => ask(c)),
@@ -137,7 +138,7 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
   if (signed) signBrief(jobDir, job, signed);
   const orderFile = orderFileOf(dir, brief, sheet);
   return { brief: briefWriter({ dir, job, orderFile,
-    facts: { brief, sheet } }), job: id,
+    facts: { brief, sheet } }),
   ask: routeWriter({ job: id, orderFile, dir: jobDir }),
     seatAsk: approver({ job: id, orderFile, dir: jobDir }),
     readBack: readBack({ job: id, dir: jobDir }),

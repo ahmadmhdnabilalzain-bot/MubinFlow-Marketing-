@@ -181,7 +181,8 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   - A new **logo designer** agent: the whole identity craft, Arabic
     and English marks, and every standard file format (vector, print,
     screen, favicon and app icon, colour spaces), with guidelines.
-  - A new **company profile and business kit** agent: company
+  - **Company profile and business kit**, the Brand Identity
+    Designer's: company
     profiles, stationery, cards, email signatures, decks, brochures
     and the kits a business needs, built on the existing brand kit.
   - Website, logo and company profile can each be bought on their
@@ -194,8 +195,8 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
     sets the site up fully, staging first, live only after the
     client's approval, then tells the client to change or remove the
     access.
-  - Built on the knowledge we already have. Studies in
-    `docs/briefs/round-29.md`, builds after.
+  - Built on the knowledge we already have. Studies
+    first, builds after.
 
 ### 4dw. Award-level websites from a short brief (owner, 2026-12-11)
 
@@ -347,7 +348,7 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   for the business cards design:
   https://www.designrush.com/best-designs/print/business-cards They
   have them per category of business which is useful"
-- **Meaning**: the business kit designer gets a library of business
+- **Meaning**: the brand identity designer gets a library of business
   card design patterns, grouped by business category, drawn from
   that gallery and other open sources as inspiration. The library
   records techniques (layout, type, colour, finish, stock, Arabic

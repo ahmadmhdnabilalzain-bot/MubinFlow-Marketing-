@@ -3,8 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { modelOfAgent } from './seat-model.mjs';
 
-const SONNET = 'claude-sonnet-5-6';
+/** A model with no price row (a stand-in's) is priced as this seat's. */
+const SONNET = modelOfAgent('account-manager');
 /** Characters to a token, the usual estimate for English. */
 const CHARS = 4;
 /** A shorter input is a stand-in's own stub, not the flow's prompt. */

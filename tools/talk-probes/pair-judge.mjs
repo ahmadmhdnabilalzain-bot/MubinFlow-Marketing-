@@ -7,7 +7,7 @@ import path from 'node:path';
 import { marketingFloorCompare } from
   '../../packages/contract/src/marketing-floor-verdict.ts';
 import { logoPairJudge } from '../lib/logo-pair.mjs';
-import { pairTalk } from '../lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled } from '../lib/pair-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
 
@@ -27,8 +27,9 @@ async function run(ours) {
           verdict: 'seen' }) })) };
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
       rival: { id: 'r' }, ours: still, theirs: still });
-    await pairTalk(file, v, { maker: 'logo-designer',
-      say: counted(async (who, c) => makerWords(c.task)) });
+    // the line every pair beat runs: the stop sets its exit code
+    stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer',
+      say: counted(async (who, c) => makerWords(c.task)) }));
   }
   const { talks } = read(file);
   t.done();

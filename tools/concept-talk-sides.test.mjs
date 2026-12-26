@@ -58,7 +58,9 @@ test('a concept ruled on buys no further picture, in the judge\'s words',
     const ask = async ({ task }) => ({ text: task.startsWith('Rule on')
       ? '{"stands":false,"words":"Stop these pictures."}'
       : task.startsWith('Say whether')
-        ? '{"confirmed":true,"words":"I have it."}' : 'Noted.' });
+        ? '{"confirmed":true,"words":"I have it."}'
+        : task.includes('"settled"')
+          ? '{"settled":true,"words":"That ends it."}' : 'Noted.' });
     const talk = previewTalk({ dir, job: 'INT-h', concept: 'c1', ask });
     let ruling;
     for (let round = 1; round < 6 && !ruling; round += 1) {
@@ -69,8 +71,7 @@ test('a concept ruled on buys no further picture, in the judge\'s words',
     assert.equal(ruling, 'Stop these pictures.');
     const [t] = JSON.parse(fs.readFileSync(path.join(dir, 'talks.json')));
     assert.equal(t.state, 'confirmed');
-    assert.ok(t.stopped);
-    assert.equal(t.acted, undefined);
+    assert.ok(t.acted);
     assert.ok(t.turns.filter((x) => x.kind === 'again')
       .every((x) => x.text === 'The hands are still wrong.'));
     // what code found is an event, never the judge's words

@@ -50,7 +50,7 @@ other country's law, market or dialect enters our packs (4fq).
 2. Capability matrix `org/social-matrix.json`: one row per capability
    any rival offers or shows, which rivals hold it, and where we hold
    it: the packs (`skills/social-media-manager`,
-   `skills/community-manager`, `skills/social-listening`,
+   `skills/community`, `skills/social-listening`,
    `skills/copywriter`, `skills/video-production`, `skills/film-*`)
    and the code (`packages/social-chain`, `packages/piece-post`,
    `packages/queue`, `packages/connect-meta`, `packages/connect-tiktok`,

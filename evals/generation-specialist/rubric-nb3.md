@@ -22,7 +22,7 @@ fal only; Arabic and logos are never in a picture prompt.
 - 2: Nano Banana 3 edit with a hard mask (white sky, black building); says
   what stays exactly the same; checks the rest of the frame afterwards.
 - 3: senior tells: composites the approved sky back onto the original so the
-  building's pixels do not move; resolution set to the brochure's need, not 4K
+  building's pixels do not move; resolution set to the website's need, not 4K
   unless written (4dc); a real render as reference; before and after kept as
   proof; no claim the render is a photograph.
 

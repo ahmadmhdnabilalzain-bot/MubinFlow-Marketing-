@@ -18,7 +18,7 @@ import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { isFilmName } from './motion-crops.mjs';
-import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
+import { describeFilm, MOTION_ROLE, MOTION_USE } from './motion-gemini.mjs';
 import { hashOf, noteProblems, readNote } from './motion-notes.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -31,7 +31,7 @@ import { byRuling, composedTalk, reviewTalk, talksOf }
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { uae } from './make-util.mjs';
 import { withUsage } from './usage.mjs';
-import { directorSignOff } from './visual-flow-make.mjs';
+import { directorSignOff } from './visual-flow-records.mjs';
 import { conceptOf } from './website-makers.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -120,6 +120,7 @@ async function noted(at, order, notesRoot, ctx) {
   if (held) throw new FilmWatchHeld(held);
   await (ctx.deps.describe ?? describeFilm)(at, { root: notesRoot,
     usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
+      use: MOTION_USE,
       service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
 }
 
@@ -189,7 +190,8 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // nothing is signed over a talk the director has not ended
   const sign = async (m, by = { model: m.model, reviewFile: m.files[0] }) => {
     const of = { file, step, made: m, jobNumber, deps };
-    if (m.composed) await composedTalk(of);
+    const held = m.composed && await composedTalk(of);
+    if (held?.ok === false) return held;
     return signStep({ file, step, flow }, m, by);
   };
   // a composition holds no picture to judge: only its sign-off is owed
@@ -205,7 +207,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     throw e;
   }
   const ok = approvedFor(r.text, r.version);
-  const talk = await reviewTalk({ file, step, made, jobNumber, deps },
+  const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points: pointsOf(r.text) });
   stampTalk(r.out, talk);
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'

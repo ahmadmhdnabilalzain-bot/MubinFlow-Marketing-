@@ -308,8 +308,7 @@
   "evidence": [
    "tools/rules-u06.test.mjs: 4dr tests",
    "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
-   "packages/marketing/tests/marketing/services/p19-consult.test.ts",
-   "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+   "packages/marketing/tests/marketing/services/p19-consult.test.ts"
   ]
  },
  {
@@ -357,8 +356,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/marketing/tests/marketing/services/billing-order.test.ts",
-   "packages/engine/tests/marketing/service-rules.test.ts"
+   "packages/signup/tests/pay-first.test.ts"
   ],
   "fix": "none"
  },
@@ -378,8 +376,7 @@
   "grade": "enforced",
   "evidence": [
    "packages/site-deploy/tests/golive.test.ts",
-   "packages/site-deploy/tests/dns.test.ts",
-   "packages/engine/tests/marketing/service-rules.test.ts"
+   "packages/site-deploy/tests/dns.test.ts"
   ],
   "fix": "none"
  },
@@ -399,9 +396,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/marketing/tests/marketing/services/billing-order.test.ts",
    "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
-   "packages/marketing/tests/marketing/services/paid-request.test.ts",
    "packages/signup/tests/terms-plain.test.ts",
    "packages/contract/src/marketing-product.ts"
   ],
@@ -435,7 +430,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u06.test.mjs: 4ed, 4ee tests",
-   "skills/business-kit-designer/sources.md"
+   "skills/business-kit/sources.md"
   ]
  },
  {
@@ -444,7 +439,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u06.test.mjs: 4ed, 4ee tests",
-   "skills/business-kit-designer/sources.md"
+   "skills/business-kit/sources.md"
   ]
  },
  {
@@ -906,40 +901,20 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u08b.test.mjs",
-   "skills/costing-analyst/scripts/field-work-quote.test.mjs",
+   "skills/costing/scripts/field-work-quote.test.mjs",
    "skills/client-onboarding/templates/client-brief.md"
   ],
   "fix": "test media source field"
  },
  {
   "id": "4ga",
-  "class": "rule",
-  "grade": "enforced",
+  "class": "superseded",
+  "grade": "n/a",
+  "why": "Closed by 5di: the agency sells no talent or UGC work",
   "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: serves /join/creator",
-   "apps/web/tests/talent-rules.test.ts: accounts and prices required",
-   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
-  ]
- },
- {
-  "id": "4gb",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "tools/rules-u09b.test.mjs",
-   "packages/engine/tests/marketing/ugc-4gb.test.ts"
+   "tools/five-services.test.mjs"
   ],
-  "fix": "build UGC chat and clocks"
- },
- {
-  "id": "4gc",
-  "class": "rule",
-  "grade": "enforced",
-  "evidence": [
-   "apps/web/tests/talent-join-page.test.ts: serves /join/shooter",
-   "apps/web/tests/talent-rules.test.ts: shooter needs price and sample",
-   "tools/rules-u08b.test.mjs: 4ga/4gc price tests"
-  ]
+  "supersededBy": "5di"
  },
  {
   "id": "4gd",
@@ -975,11 +950,11 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
+   "packages/signup/tests/pay-first.test.ts",
    "packages/spec-cost/tests/spec-cost.test.ts",
-   "packages/engine/tests/marketing/cost-parts.test.ts",
-   "packages/marketing/tests/marketing/services/billing-order.test.ts"
+   "packages/engine/tests/marketing/cost-parts.test.ts"
   ],
-  "fix": "Proved: no revision line (spec-cost, engine, billing-order)"
+  "fix": "Proved: no revision line (spec-cost, engine, signup)"
  },
  {
   "id": "4gh",

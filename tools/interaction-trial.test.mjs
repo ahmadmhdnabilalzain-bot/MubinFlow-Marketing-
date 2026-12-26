@@ -107,10 +107,15 @@ test('planted: a new page the director still faults is not acted',
     fs.appendFileSync(file, '<p>made again</p>');
     assert.match((await trial(file)).join(), /ruling stops/);
     assert.ok(!talksOf(dir)[0].acted, 'the director did not accept it');
-    const bought = looks;
+    assert.equal(looks, 4, 'one look for the one new page');
+    await trial(file);
+    assert.equal(looks, 4, 'the refused page is not read again');
     fs.appendFileSync(file, '<p>and again</p>');
+    await trial(file);
+    fs.appendFileSync(file, '<p>a third time</p>');
     assert.match((await trial(file)).join(), /ruling stops/);
-    assert.equal(looks, bought, 'nothing more is bought after a no');
+    assert.equal(looks, 5, 'two new pages in all, then held');
+    assert.ok(!talksOf(dir)[0].acted);
   });
 
 test('planted: a page that differs only in comments is no new page',
@@ -145,6 +150,10 @@ test('planted: the director says no on a later page: one held row',
     const trial = trialOf({ jobNumber: 'INT-t', order }, deps, PLAN);
     for (let n = 0; n < 3; n += 1) await trial(file);
     fs.appendFileSync(file, '<p>made again</p>');
+    await trial(file);
+    await trial(file);
+    assert.equal(order.approvals, undefined, 'one more page is left');
+    fs.appendFileSync(file, '<p>and again</p>');
     await trial(file);
     await trial(file);
     assert.ok(!talksOf(dir)[0].acted);

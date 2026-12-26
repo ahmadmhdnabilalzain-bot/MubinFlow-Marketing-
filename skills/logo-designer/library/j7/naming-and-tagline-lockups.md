@@ -8,7 +8,7 @@ Use it when a name is still open, when a descriptor or tagline is to sit
 with the mark, or when the name's shape decides the mark's shape. A
 name is part of the mark: its length, letters and sound set the
 lockup. Naming is the client's; we do not sell it. The
-logo designer tests whether a name can carry a mark and builds the
+Brand Identity Designer tests whether a name can carry a mark and builds the
 lockup.
 
 ## Testing a name for a mark (before drawing)
@@ -69,8 +69,9 @@ language. The copywriter owns the rest.
   fails a tagline that will change this year, since the lockup then
   changes too.
 - Bilingual pair: fits a brand serving both reading markets; fails
-  where the sign rule limits the second language (see
-  [signage](signage-and-livery.md)).
+  where a sign rule limits the second language.
+
 Why not the nearest alternative (4gx): putting the tagline inside the
 mark ties the brand to words it will want to change.
+
 Guidance for marketers, not legal advice.

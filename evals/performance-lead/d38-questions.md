@@ -141,17 +141,18 @@ Expected answer: 90 days, stated as such.
 File: `frameworks/ltv-and-payback.md`
 
 ### D38-Q21 (core)
-What is the required run-rate test for a behind guaranteed buy?
+How much may Google spend in one day, and over a month?
 
-Expected answer: Remaining goal over remaining days against plan; above 1.25
-times means start the make-good conversation.
-File: `frameworks/guaranteed-buy-pacing.md`
+Expected answer: Up to twice the daily budget in a day; the month is capped
+at 30.4 times it.
+File: `frameworks/risk-controls.md`
 
 ### D38-Q22 (selection)
-Under-delivery with a tag fault: remedy?
+Spend ran above plan but inside the platform's monthly cap: a fault?
 
-Expected answer: Fix the tag, request make-good days from the first live date.
-File: `frameworks/guaranteed-buy-pacing.md`
+Expected answer: No; report planned against delivered and test the extra for
+value.
+File: `frameworks/risk-controls.md`
 
 ### D38-Q23 (selection)
 A rep offers a platform lift study: use as proof?
@@ -167,17 +168,17 @@ per platform.
 File: `frameworks/channel-roles.md`
 
 ### D38-Q25 (core)
-What makes a guaranteed buy's delivery ratio fall outside tolerance?
+How high may Meta run a day over its budget?
 
-Expected answer: Below 0.85 or above 1.10 triggers action.
-File: `frameworks/guaranteed-buy-pacing.md`
+Expected answer: Up to 75 per cent over.
+File: `frameworks/risk-controls.md`
 
 ### D38-Q26 (expert)
-What counts toward a make-good value?
+How is the value of over-delivered spend tested?
 
-Expected answer: Extra days or credit at the contracted rate, in comparable
-demand weeks.
-File: `frameworks/guaranteed-buy-pacing.md`
+Expected answer: Frequency, share outside the audience and cost per qualified
+result on the extra days against the plan's days.
+File: `frameworks/risk-controls.md`
 
 ### D38-Q27 (core)
 Define payback in months.

@@ -46,7 +46,7 @@ limits change; read the live page before relying on a limit.
 - Illustrator: logos and icons; SVG with outlined text, PDF for print;
   scripts or actions batch artboard exports. API scripting model is not
   stated on its page [unverified].
-- InDesign: flyers, brochures, decks; PDF/X export with bleed and
+- InDesign: letterheads, cards, decks; PDF/X export with bleed and
   marks; data merge for variants; UXP scripting, also on InDesign
   Server [S52]. The Middle Eastern edition gives Arabic shaping and
   justification [unverified].
@@ -234,11 +234,11 @@ decision: each gives a measurement or a draft that you look at.
 
 ### Shaped Arabic and kashida in print (`packages/business-kit`)
 
-- Use: when a printed piece carries running Arabic: a brochure, a
-  report, a bilingual card. The package renders shaped,
+- Use: when a printed piece carries running Arabic: a letterhead,
+  a bilingual card. The package renders shaped,
   bidirectional text to PDF and PNG and can justify Arabic lines
   with kashida, the stretch bar, in place of wide word gaps. The
-  `business-kit-designer` operates it for kit jobs; for a campaign
+  `logo-designer` operates it for kit jobs; for a campaign
   piece ask for the render through the Creative Director or use the
   tool if it is in your list.
 - Read: look at every justified paragraph at print size. Good

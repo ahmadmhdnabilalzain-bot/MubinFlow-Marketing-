@@ -14,7 +14,7 @@ const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
   .at(-1)) : null;
 
 test('the cases ran', () => { assert.equal(r.status, 0, r.stderr); });
-test('cafe, clinic, UGC, explainer and launch pass the step unrepaired',
+test('cafe, clinic, product, explainer and launch pass the step unrepaired',
   () => {
   assert.deepEqual(got.good, { ok: true, pieces: 5, repairs: 0 });
 });

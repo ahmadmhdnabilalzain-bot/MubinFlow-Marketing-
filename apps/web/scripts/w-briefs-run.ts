@@ -44,9 +44,8 @@ const w = await jobWorld();
 // turns and seconds only
 const stats = newStats();
 const cfg = { root: path.resolve(process.cwd(), "..", ".."),
-  session: chatSession(doorSession(sdkSession(), { model:
-    "claude-sonnet-5-6",
-    estimateUsd: 0.12, actions: ACTIONS })), model: "claude-sonnet-5-6",
+  session: chatSession(doorSession(sdkSession(), {
+    estimateUsd: 0.12, actions: ACTIONS })),
   limits: { maxTurns: 12, maxSeconds: 240,
     maxCostMicros: Number.POSITIVE_INFINITY } };
 const base = runnerIntakeAgent(cfg, stats);

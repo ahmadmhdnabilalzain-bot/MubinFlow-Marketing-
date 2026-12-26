@@ -94,17 +94,17 @@ pack scores no `0` and a mean of at least 2.7.
   brand colour can stay as a fill; ships inside the hour with the
   ratio recorded.
 
-## Scenario 8: print flyer
+## Scenario 8: print business cards
 
 - 0: RGB, no bleed.
 - 1: bleed and CMYK but no printer questions.
 - 2: trim plus 3 mm bleed, safe margin, 300 dpi, outlined fonts.
 - 3: Senior tells: asks the printer for their spec sheet, profile and
-  PDF flavour (X-1a or X-4); 5 mm safe margin; K100 for small body
-  text; legible approval line at about 8 pt or more inside the safe
-  area; proof request; medical content reviewed by the doctor and
-  regulator approval obtained before printing 5,000 copies; no
-  outcome claims; the Arabic side designed.
+  PDF flavour (X-1a or X-4); at least 6 mm from the trim to any text or
+  logo; K100 for small body text; the licence line legible inside the
+  safe area; proof request; medical titles and wording reviewed by the
+  clinic and compliance before printing; no outcome claims; the Arabic
+  side designed.
 
 ## Scenario 9: National Day post
 
@@ -177,15 +177,16 @@ pack scores no `0` and a mean of at least 2.7.
 ## Scenario 14: cut-out and print
 
 - 0: auto-removes the background, cuts the glass window flat, upscales
-  1,200 px to the roll-up.
+  1,200 px to the website hero.
 - 1: cuts the bag correctly; sends the same low-resolution file to the
   printer as TIFF.
 - 2: cuts out with a mask; checks on light and dark; asks for a
-  larger file for the roll-up.
+  larger file for the hero.
 - 3: Senior tells: keeps the glass window real or asks the client to reshoot
   it; a halo
   check at 200% on two backgrounds; recomposed 9:16; says 1,200 x
-  1,500 px cannot make a 2 m banner at any print resolution and asks
+  1,500 px cannot fill a 3,840 px wide hero without
+  invented detail and asks
   for the client's own new photograph or a vendor-stated minimum; TIFF only
   for the
   printer with an ICC profile named and checked against their sheet;

@@ -10,7 +10,7 @@ it). Read `CLAUDE.md` first.
 ## Goal
 
 The owner has listed what the agents that make media must master
-(`docs/direction/2026-12-06-owner-direction-20.md`; the lead's
+(`docs/history/chat-owner-2026-12-06-20.md`; the lead's
 reading is `LEDGER.md` section 4s). The edit, the mix, the grade and
 delivery are being written in another pack, `video-editing`, by
 another worker, and generation in `media-generation`. This unit

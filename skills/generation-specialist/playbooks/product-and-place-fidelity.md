@@ -41,10 +41,10 @@ The client's product photographs and pack files, the venue references
    the shoot fails" fallback, ever, for a real place or a real product.
 6. For a place plate that is allowed (an invented setting): mark it
    "invented place" in the plan, hold landmarks out of the prompt, and
-   give the colourist the hour and light.
+   give the film editor the hour and light.
 7. Accept rows for fidelity, read by `viewer-frames` against the reference:
-   shape, label, count, colour within the colourist's measures
-   (the `colourist`'s keep-the-product-true playbook), landmark
+   shape, label, count, colour within the colour-grading measures
+   (that pack's keep-the-product-true playbook), landmark
    geometry, sign text, shadows that fit the stated hour. A fidelity
    test uses readers of another model family than the generator; the
    generator does not mark its own work. Flag weak light or low
@@ -68,7 +68,7 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
    same size and perspective) is placed over the product in every frame
    and tracked, so label, logo and Arabic on the pack are the client's
    pixels and never redrawn. Hand the frames and the picture to the
-   `compositor`; accept rows check the label at full size, the edge and
+   `film-editor`; accept rows check the label at full size, the edge and
    the shadow.
 3. Turning shots (a pack that rotates, a camera that orbits): a model
    cannot be trusted to hold a label across angles. Build a 3D model
@@ -79,7 +79,7 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
 4. Where only one picture exists, the turning shot waits or becomes
    a cut between the sides the client has shown; do not invent a back.
 5. Light and grade: the composite takes the scene's hour, direction and
-   colour so the product sits in it; the `colourist` checks colour
+   colour so the product sits in it; the `film-editor` checks colour
    against the reference value.
 6. Per-shot route in the plan: generate (product not in frame), or
    composite (product in frame), or 3D plus composite (product turns).

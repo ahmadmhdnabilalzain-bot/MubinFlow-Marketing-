@@ -17,12 +17,23 @@ export function rowOn(order, row) {
   if (!has(rows, row)) order.approvals = [...rows, rowOf(row)];
 }
 
+/** Takes away the rows on `matters`; true where there was one. */
+export function rowsOff(order, matters) {
+  const rows = order.approvals ?? [];
+  const left = rows.filter((r) => r.kind !== 'held'
+    || !matters.includes(r.matter));
+  if (left.length === rows.length) return false;
+  order.approvals = left;
+  return true;
+}
+
 /** `row`: { order (job number), matter, seat, why }. */
 export function fileHeld(file, row) {
   const order = readOrderFile(file);
   const rows = order.approvals ?? [];
   if (has(rows, row)) return;
-  const named = { ...row, order: row.order ?? order.jobNumber };
+  const named = { ...row, order: row.order ?? order.jobNumber
+    ?? order.orderId };
   writeOrderFile(file, { ...order, approvals: [...rows, rowOf(named)] });
 }
 

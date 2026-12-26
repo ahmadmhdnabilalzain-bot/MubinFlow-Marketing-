@@ -13,7 +13,7 @@ import {
 } from './plan-trace-seams.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { asImages, socialLook } from './seat-eyes.mjs';
-import { MOTION_ROLE } from './motion-gemini.mjs';
+import { MOTION_ROLE, MOTION_USE } from './motion-gemini.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
 import { piecePictures, usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
@@ -41,11 +41,13 @@ export function seniorSeam(k) {
       let sheet;
       // judged again as drawn: a wish may be newer than the piece
       const broken = await wishFaults?.(c, o, cur) ?? [];
-      if (broken.length) return { ok: false, reasons: broken };
-      const notes = await watchFor?.() ?? [];
-      const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
       const at = path.join(dir(c, o), `talks-${p.id}.json`);
       const { talks, save } = talksAt(at);
+      // held on a talk, nothing is made again, whatever else is wrong
+      const held = () => (talkProblems(talks).length ? { held: true } : {});
+      if (broken.length) return { ok: false, reasons: broken, ...held() };
+      const notes = await watchFor?.() ?? [];
+      const seatBrief = notes.length ? { ...b, watchFor: notes } : b;
       const ask = async (i) => {
         if (i.kind !== 'review') return k.talkAsk(i, JSON.stringify(cur));
         // the seat sees the post's picture; a film it judges from its
@@ -53,7 +55,8 @@ export function seniorSeam(k) {
         // measured, never frames (fix-seat-film, LEDGER 4or)
         const facts = await seatFacts(dir(c, o), film, (file) => describe(
           file, { usage: { job: jobOf(o), step: 'social-describe',
-            role: MOTION_ROLE, order: o, service: 'social-content',
+            role: MOTION_ROLE, use: MOTION_USE,
+              order: o, service: 'social-content',
             root: jobsRoot } }), cur);
         sheet = fileSheet(dir(c, o), p.id, facts) ?? sheet;
         // a shot of the plan the film does not show returns the piece
@@ -109,24 +112,25 @@ export function seniorSeam(k) {
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework, work: () => cur,
         secondRead: k.secondRead, body: cur, talks, save,
-        brief: JSON.stringify(b), job: jobOf(o), order: jobOf(o),
-        root: k.root });
-      if (r.why) return { ok: false, reasons: [r.why] };
+        brief: JSON.stringify(b), order: jobOf(o),
+        job: jobOf(o), root: k.root });
+      // signed off or held: approve() gives nothing else here
+      if (r.why) return { ok: false, reasons: [r.why], held: true };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
       // a piece whose calls opened no guide is not shown (4zt): it goes
       // back to be made again through the flow
       const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
         keepIn: dir(c, o), piece: p.id });
-      if (bare.length) return { ok: false, reasons: bare };
+      if (bare.length) return { ok: false, reasons: bare, ...held() };
       // a piece with a talk still open, a ruling unmet, is not handed on
       const open = talkProblems(talks);
-      if (open.length) return { ok: false, reasons: open };
+      if (open.length) return { ok: false, reasons: open, held: true };
       return r.status === 'signed-off' ? { ok: true, piece: { ...now,
         caption: cur.caption, ...(cur.left ? { left: cur.left } : {}),
           files: film ? filesOf(p.id, film)
           : now.files, ...(film ? { film: sheet ? { ...film,
           planSheet: sheet } : film } : {}) } }
-        : { ok: false, reasons };
+        : { ok: false, reasons, held: true };
     },
   };
   return { senior: (c, o, p) => bounded(c, o, p,

@@ -7,7 +7,7 @@ import type { MarketingHave } from "../../src/marketing/gates";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import type { MarketingNeed } from "../../src/marketing/common";
 
-const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
+const SCOPE = MarketingServiceId.options;
 const marketingCanStart = (id: MarketingArtifactId,
   have: readonly MarketingHave[], o: Partial<MarketingStartOptions> = {}) =>
   start(id, have, { scope: SCOPE, period: "2026-12-01-31d", conditions: [],

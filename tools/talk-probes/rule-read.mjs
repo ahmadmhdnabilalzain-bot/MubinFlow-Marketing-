@@ -4,12 +4,13 @@ import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
-import { ruled } from '../lib/had-testkit.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 
 const BAD = 'marked live';
 const SECTIONS = [{ id: 's/rules', sha: 'x', listed: ['a.md'],
   files: [{ path: 'a.md', sha: 'y', lines: 1, text: 'Rule A.' }] }];
-const opus = (j) => ({ text: JSON.stringify(j), model: 'claude-opus-5-6' });
+const opus = (j) => ({ text: JSON.stringify(j),
+  model: modelOfAgent('quality-reviewer') });
 const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
   fix: 'drop it' };
 
@@ -18,6 +19,9 @@ const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
 const ask = async (r) => {
   if (!r.system.startsWith('Rule read.')) {
     const words = 'The mark goes; the writer drops it.';
+    if (r.system.includes('"settled"')) {
+      return opus({ settled: true, words: 'The mark is gone.' });
+    }
     return opus(r.system.includes('"confirmed"')
       ? { confirmed: true, words } : { stands: true, words });
   }

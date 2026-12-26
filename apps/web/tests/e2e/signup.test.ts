@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { answerAndReturn } from "./answer-kit";
 import { chromium, pickTierForOrder, signInAs, startApp, type Server }
   from "./kit";
 
@@ -10,17 +11,27 @@ const PRICES = path.resolve(import.meta.dirname, "..", "..", "..", "..",
   "packages", "engine", "tests", "marketing", "frozen-prices.json");
 
 let app: Server;
+let folder: string;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 beforeAll(async () => {
-  const folder = mkdtempSync(path.join(tmpdir(), "web-signup-"));
-  app = await startApp(folder, 3130, { MARKETING_SIGNUP: "scripted",
-    MARKETING_SIGNUP_DEMO_TIERS: "1",
-    MARKETING_PRICES_FILE: PRICES });
+  folder = mkdtempSync(path.join(tmpdir(), "web-signup-"));
+  app = await up();
   browser = await chromium.launch();
 }, 240_000);
 afterAll(async () => { await browser?.close(); app?.stop(); });
 
 type Page = import("playwright").Page;
+
+const up = () => startApp(folder, 3130, { MARKETING_AUTH: "scripted",
+  MARKETING_SIGNUP: "scripted",
+  MARKETING_SIGNUP_DEMO_TIERS: "1", MARKETING_PRICES_FILE: PRICES });
+
+/** The client answers their order's list, then looks at it again. */
+async function answer(p: Page, client: string, email: string,
+  short = false) {
+  app = await answerAndReturn(p, { folder, client, email, short, app, up });
+  await p.waitForSelector("[data-testid=pay-step]");
+}
 
 /** Signs a made-up business up; lands on its own checkout page. */
 async function signUp(p: Page, email: string, business: string) {
@@ -39,9 +50,11 @@ async function signUp(p: Page, email: string, business: string) {
   return p.url().split("/checkout/")[1]!;
 }
 
-async function pay(p: Page, tier: string, result: "paid" | "failed") {
+async function pay(p: Page, client: string, email: string,
+  tier: string, result: "paid" | "failed") {
   await pickTierForOrder(p, tier);
   await p.waitForSelector("[data-testid=order]");
+  await answer(p, client, email);
   await p.click("form:has(input[name=order]) button");
   await p.waitForURL(/\/checkout\/hosted\//);
   await p.click(`button[value=${result}]`);
@@ -64,6 +77,7 @@ describe("sign-up, tier, payment, invoice", () => {
       expect(await p.locator("body").innerText()).not.toContain("Scripted");
       expect(await p.locator("[data-testid=gate]").innerText())
         .toContain("on hold");
+      await answer(p, client, "owner@example.test");
       await p.click("form:has(input[name=order]) button");
       await p.waitForURL(/\/checkout\/hosted\//);
       await p.click("button[value=paid]");
@@ -82,8 +96,8 @@ describe("sign-up, tier, payment, invoice", () => {
   it("a failed payment holds work and says so", async () => {
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
-    await signUp(p, "other@example.test", "Dune Studio");
-    await pay(p, "lean", "failed");
+    const client = await signUp(p, "other@example.test", "Dune Studio");
+    await pay(p, client, "other@example.test", "lean", "failed");
     await p.waitForURL(/\/checkout\/[^/?]+$/);
     const body = await p.locator("main").innerText();
     expect(body).toContain("did not go through");
@@ -91,16 +105,36 @@ describe("sign-up, tier, payment, invoice", () => {
     await ctx.close();
   }, 180_000);
 
+  it("one answer missing: no payment, and the way to give it",
+    async () => {
+      const ctx = await browser.newContext();
+      const p = await ctx.newPage();
+      const client = await signUp(p, "third@example.test", "Sidr Bakery");
+      await pickTierForOrder(p, "standard");
+      await p.waitForSelector("[data-testid=order]");
+      await answer(p, client, "third@example.test", true);
+      expect(await p.locator("form:has(input[name=order]) button")
+        .count()).toBe(0);
+      const step = await p.locator("[data-testid=pay-step]").innerText();
+      expect(step).toContain("Waiting for your answers");
+      expect(step).toMatch(/come back with: [^;.]+\./);
+      const mend = p.locator("[data-testid=pay-mend]");
+      expect(await mend.innerText()).toBe("Answer now");
+      expect(await mend.getAttribute("href")).toContain("/client/chat");
+      await ctx.close();
+    }, 180_000);
+
   it("a client sees only its own pages, and no session sees none",
     async () => {
-      const a = await browser.newContext();
-      const pa = await a.newPage();
-      const ca = await signUp(pa, "a@example.test", "Alpha Foods");
       const b = await browser.newContext();
       const pb = await b.newPage();
       const cb = await signUp(pb, "b@example.test", "Beta Foods");
-      await pay(pb, "lean", "paid");
+      await pay(pb, cb, "b@example.test", "lean", "paid");
       await pb.waitForURL(/\/invoices\//);
+      // signed up after the other has paid: the app restarts for that
+      const a = await browser.newContext();
+      const pa = await a.newPage();
+      const ca = await signUp(pa, "a@example.test", "Alpha Foods");
       const inv = (await pb.locator("main li span").first().innerText())
         .split(" ")[0]!;
       for (const url of [`/checkout/${cb}`, `/invoices/${cb}`]) {
@@ -137,7 +171,7 @@ describe("study progress and the study fee", () => {
     const p = await ctx.newPage();
     await signUp(p, "np@example.test", "Nofee Cafe");
     expect(await p.locator("[data-testid=progress-count]").innerText())
-      .toContain("0 of 11");
+      .toContain("0 of 9");
     expect(await p.locator("[data-testid=questions]").count()).toBe(1);
     expect(await p.locator("[data-testid=study-fee-card]").count())
       .toBe(0);

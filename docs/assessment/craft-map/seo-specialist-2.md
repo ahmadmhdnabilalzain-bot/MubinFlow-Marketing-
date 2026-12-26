@@ -35,7 +35,7 @@ Continues seo-specialist.md.
 - Other engines in the UAE (Bing, YouTube, marketplaces): **held**.
   `seo-specialist/frameworks/other-engines.md`
 - Marketplace, app store and feed SEO: **held**.
-  `seo-specialist/playbooks/marketplace-and-feed-seo.md`
+  `seo-specialist/playbooks/product-feed-seo.md`
 ### Strategy
 
 **AI search**
@@ -141,9 +141,9 @@ review generation and response, service
    area pages, category-page craft,
 vendor scorecard, rank-tracking
    design, brand mentions, Google Discover. Adds
-  
+
 `playbooks/local-pack-and-citations.md`, `playbooks/reviews-for-seo.md`,
-  
+
 `frameworks/rank-tracking-design.md`, `playbooks/discover-and-news.md`.
 2. Unit
 S2, technical recipes (9 topics): pagination decision table,

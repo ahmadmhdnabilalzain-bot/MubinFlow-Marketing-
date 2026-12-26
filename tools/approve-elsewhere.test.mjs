@@ -62,10 +62,26 @@ test('the social order still approves its post on its own road',
       talkAsk: standInTalk, written: () => w, clientFiles: async () => [],
       briefOf: async () => ({ languages: ['en'] }), langsOf: async () => ['en'],
       asWritten: async (_c, _o, _w, p) => p, seenBy: async (_c, _o, x) => x });
-    await senior('c', 'o', { id: 'p1', caption: w.caption, files: [] });
+    const got = await senior('c', 'o', { id: 'p1', caption: w.caption,
+      files: [] });
+    assert.equal(got.ok, true, JSON.stringify(got));
     assert.deepEqual(seats, ['creative-director']);
     const talks = path.join(jobs, 'talks-p1.json');
-    assert.ok(!fs.existsSync(talks)
-      || JSON.parse(fs.readFileSync(talks, 'utf8')).every((t) =>
-        t.state === 'confirmed'));
+    // a yes at once leaves nothing to talk about
+    assert.equal(fs.existsSync(talks), false);
+  });
+
+test('what takes the posts is refused naming them and their step',
+  async () => {
+    const { needsOf } = await import('./visual-flow.mjs');
+    // publishing-log has no seat in the matrix: it is never taken at all
+    for (const piece of ['campaign-build', 'video-brief']) {
+      const asked = [];
+      const r = await said(() => approveCommand('f', piece, {}, {
+        read: () => ({ signed: [], records: [] }), write: () => {},
+        needsOf, ask: async (i) => asked.push(i) }));
+      assert.match(r.text, /copy-deliverable is not signed off: the social/,
+        piece);
+      assert.equal(asked.length, 0);
+    }
   });

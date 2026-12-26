@@ -82,7 +82,8 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "meeting-decisions", "meeting-action", "council", "floor-guide",
   "team-queue", "intake-review", "floor-judge", "arabic-approve",
   "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
-  "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
+  "ad-reading", "intake-watch", "lesson", "build-review", "support",
+  "contact-check", "click-cap"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
 export { MARKETING_SAY_FULL, MARKETING_SAY_RULING, MARKETING_TALK_ASKS,
   MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }

@@ -57,7 +57,7 @@ route; a filmed shoot is planned to the same standard.
 * **Brief-to-plan translation for clients:** Plain words for a
   non-film client; what each choice costs, buys and risks.
 * **Direction of makers:** Briefing the generation specialist, editor,
-  colourist, sound designer and compositor from one plan, and checking
+  colour-grading, sound design and compositing from one plan, and checking
   their work against it.
 * **Change handling:** One free revision on clear feedback; a rework or
   new direction is a change order, paid first, with the cost said first.

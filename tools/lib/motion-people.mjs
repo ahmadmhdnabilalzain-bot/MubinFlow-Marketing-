@@ -4,8 +4,8 @@
 import { geminiRefusal } from './gemini-role.mjs';
 import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
 import { withUsage } from './usage.mjs';
-import { bytesForGemini, MOTION_MODEL, MOTION_ROLE, relayProblem }
-  from './motion-gemini.mjs';
+import { bytesForGemini, MOTION_MODEL, MOTION_ROLE, MOTION_USE,
+  relayProblem } from './motion-gemini.mjs';
 
 export const PEOPLE_PROMPT = 'You watch a short film shot for a colleague '
   + 'who cannot watch it. Write down, in English only, what you see of '
@@ -21,7 +21,8 @@ export const PEOPLE_PROMPT = 'You watch a short film shot for a colleague '
   + 'lower age. Answer with JSON only: {"youngest":0,"seen":["..."]}.';
 
 async function askViewer(file, prompt) {
-  const why = geminiRefusal({ role: MOTION_ROLE, provider: 'google',
+  const why = geminiRefusal({ role: MOTION_ROLE, use: MOTION_USE,
+    provider: 'google',
     model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
   const res = await geminiFetch(

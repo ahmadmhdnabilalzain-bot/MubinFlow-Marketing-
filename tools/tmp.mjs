@@ -32,6 +32,11 @@ function dirty(root) {
   }));
 }
 
+/** No test file of a tools run may take longer: a stuck one is named. */
+export const LIMIT = '--test-timeout=900000';
+export const limited = (args) => args.flatMap((a) => a === '--test'
+  && !args.some((x) => x.startsWith('--test-timeout')) ? [a, LIMIT] : [a]);
+
 /** Runs `cmd` with TMPDIR set to a new folder under `base`; resolves to
  * the exit code once the folder is gone. The name is short, because a
  * browser puts a socket inside it and socket paths are limited. */
@@ -75,7 +80,7 @@ if (process.argv[1]
     process.exit(2);
   }
   const { code, changed } = await checked(cmd,
-    tsx ? ['--import', 'tsx', ...args] : args);
+    limited(tsx ? ['--import', 'tsx', ...args] : args));
   for (const n of changed) {
     console.error(`a tools test left a tracked file changed: ${n}`);
   }

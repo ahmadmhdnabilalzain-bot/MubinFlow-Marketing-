@@ -5,89 +5,22 @@
 // an agent (4qp); the model call is injected (`ask`).
 import { heldRow } from './held-row.mjs';
 import { asksClient, freshRead, roadLine } from './second-read.mjs';
-import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
+import { nextSeat, seatFor } from './approvals.mjs';
 import { MARKETING_TALK_ROUNDS as ROUNDS }
   from '../../packages/contract/src/marketing-rounds.ts';
-import { answered, answerOpen, finishTalks, handUp, heldTalks, judged, makerOf,
-  actOn, openOf, raise, said, waiting, decided, ruledOn }
+import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
+  makerOf, actOn, openOf, raise, said, waiting, finishPiece, leftRuled }
   from './approval-talks.mjs';
-import { askConsult, askReview, STANCES, Unclear } from './approval-asks.mjs';
-
-function assertAgent(seat, agents) {
-  if (PERSON_WORDS.includes(seat) || !agents.has(seat)) {
-    throw new Error(`approval: "${seat}" is not an agent seat (4qp)`);
-  }
-}
-
-function file(run, rec) {
-  const row = { artifact: run.artifact, at: run.now(), costUsd: 0,
-    ...rec, decidedBy: rec.seat };
-  run.records.push(row);
-  return row;
-}
-
-/** The asker's next reading says what it made of the answer: it asks the
- * same colleague again, or has what it needs. */
-async function heard(run, seat, r) {
-  const t = openOf(run, 'approval-consult', seat);
-  if (!t) return;
-  const again = r.verdict === 'consult' && r.consult?.seat === t.to;
-  await judged(run, t, { settled: !again, words: again ? r.consult.question
-    : said(r.reasons) });
-}
-
-async function consult(run, seat, want) {
-  const m = run.matrix.matters[run.matter];
-  if (!m.consult.includes(want?.seat)) {
-    throw new Error(`approval: ${seat} may not consult ${want?.seat}`);
-  }
-  assertAgent(want.seat, run.agents);
-  const again = ruledOn(run, seat, want);
-  if (again?.up) {
-    await handUp(run, seat, again.up, want.question);
-    await answerOpen(run, run.talks.at(-1));
-  }
-  if (again) return !again.stop;
-  run.asked.add(`${want.seat}\n${want.question}`);
-  const talk = openOf(run, 'approval-consult', seat)
-    ?? await raise(run, 'approval-consult', seat, want.seat, want.question);
-  const a = await askConsult(run, seat, want);
-  await answered(run, talk, said(a.reasons));
-  const rec = file(run, { kind: 'consult', seat: want.seat, asker: seat,
-    question: want.question, verdict: a.stance, reasons: a.reasons ?? [],
-    costUsd: a.costUsd ?? 0 });
-  run.consults.push(rec);
-  return true;
-}
+import { talkProblems } from './talks.mjs';
+import { against, assertAgent, disagree, file, review }
+  from './approval-review.mjs';
+import { askConsult, Unclear } from './approval-asks.mjs';
 
 function escalate(run, seat, why) {
   const up = nextSeat(run.matrix, seat);
   file(run, { kind: 'escalation', seat, to: up, verdict: 'escalate',
     reasons: [why] });
   return up;
-}
-
-const against = (run) => run.talks.filter((t) => t.stands === false
-  && t.id.split(':')[1] === run.artifact).length;
-
-/** One seat's review, to its end: 'approve', 'return' or 'doubt'. */
-async function review(run, seat) {
-  for (;;) {
-    // the rulings against the work that this reading comes after
-    run.read = against(run);
-    const r = await askReview(run, seat);
-    const before = decided(run, seat);
-    await heard(run, seat, r);
-    if (r.verdict !== 'consult') return r;
-    // a ruling made just now is new: the seat reads once more
-    if (decided(run, seat) > before) continue;
-    if (!await consult(run, seat, r.consult)) return { stuck: true };
-  }
-}
-
-function disagree(run, verdict) {
-  return run.consults.filter((c) => STANCES.includes(verdict)
-    && c.verdict !== verdict);
 }
 
 /** The seat passed it: its own open points are settled by that. */
@@ -120,7 +53,7 @@ async function atSeat(run, seat) {
   for (;;) {
     const r = await review(run, seat);
     if (r.stuck) return { stuck: seat };
-    const bad = disagree(run, r.verdict);
+    const bad = r.ruled ? [] : disagree(run, r.verdict);
     const base = { seat, reasons: r.reasons ?? [], costUsd: r.costUsd ?? 0,
       consults: run.consults.map((c) => ({ seat: c.seat,
         question: c.question, stance: c.verdict, reasons: c.reasons })) };
@@ -167,7 +100,7 @@ async function afterHold(run, seat, opts) {
   const why = run.records.flatMap((x) => (x.kind === 'return'
     ? x.reasons : []));
   const { choice, second } = await freshRead({ artifact: run.artifact,
-    seat, order: opts.order, body: opts.body, brief: opts.brief,
+    seat, body: opts.body, brief: opts.brief,
     reasons: why, root: opts.root, job: opts.job, ask: opts.secondRead });
   const end = (status, more) => ({ status, by: seat,
     records: run.records, ...more });
@@ -225,15 +158,17 @@ export async function approve(opts) {
   const run = { artifact, matrix, ask, matter,
     agents: new Set(agents),
     rework: rework ?? (async () => {}), work: opts.work ?? (() => null),
-    records: [], consults: [], asked: new Set(),
+    records: [], consults: [], asked: new Set(), closing: new Set(),
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),
     maker: opts.maker ?? makerOf(artifact), talks: opts.talks ?? [],
-    save: opts.save,
+    save: opts.save, order: opts.order,
+    // the order the talks' held rows are kept on, where the caller has it
+    rows: opts.heldOn ?? {},
     open: (id) => run.talks.find((t) => t.id === id) };
   try {
-    return finished(run, opts, await climb(run, opts));
+    return await finished(run, opts, await climb(run, opts));
   } catch (e) {
     if (!(e instanceof Unclear)) throw e;
     // nothing goes back on a bare verdict: the matter waits
@@ -248,35 +183,82 @@ const actOnAll = async (run) => {
   for (const t of waiting(run)) await actOn(run, t);
 };
 
-/** A ruling an earlier run left unacted is taken up first: the maker
- * acts on it, and where the run stops at a return it stops here. */
-async function ruledBefore(run) {
+/** The seat a talk on the piece waits for where it holds; its row is
+ * then among the records. */
+async function talkHeld(run) {
+  try {
+    await finishPiece(run);
+  } catch (e) {
+    if (e.name !== 'TalkHeld') throw e;
+    const had = run.records.some((x) => x.matter === e.held.matter);
+    if (!had) run.records.push(e.held);
+    return e.held.seat;
+  }
+  return undefined;
+}
+
+const heldBy = (run, by) => ({ status: 'held', by, records: run.records });
+
+/** A ruled talk an earlier run left unfinished is taken up first, and
+ * nothing else is bought until it is finished: the missing confirmation is
+ * asked, then the maker acts. Where the run stops at a return it stops
+ * here; else the talk holds the piece with its reason. */
+async function ruledBefore(run, opts) {
+  const first = await talkHeld(run);
+  if (first) return heldBy(run, first);
   const due = waiting(run);
   await actOnAll(run);
-  return due.length && run.stopOnReturn && !waiting(run).length
+  const left = leftRuled(run);
+  if (left) {
+    const by = await talkHeld(run);
+    if (by) return heldBy(run, by);
+    run.records.push(heldRow({ order: opts.order, matter: run.artifact,
+      seat: left.to, at: run.now(),
+      why: `${run.artifact} is held: ${talkProblems([left])[0]}` }));
+    return heldBy(run, left.to);
+  }
+  return due.length && run.stopOnReturn
     ? { status: 'returned', by: due[0].asker, records: run.records }
     : undefined;
 }
 
+/** Held is never silent: where no talk or seat has filed a row, the piece
+ * gets one, so the alarm goes out and its release reads it again. */
+function withRow(run, opts, r) {
+  if (run.records.some((x) => x.kind === 'held')) return r;
+  run.records.push(heldRow({ order: opts.order, matter: run.artifact,
+    seat: r.by, at: run.now(), why: `${run.artifact} is held: `
+      + (r.why ?? `${r.by} sent it back for the last time`) }));
+  return r;
+}
+
 /** Nothing is signed off while a talk on it is unfinished. */
-function finished(run, opts, r) {
+async function finished(run, opts, r) {
+  const by = await talkHeld(run);
   const [left] = heldTalks(run.talks, run.artifact);
   const unread = against(run) > (run.read ?? 0);
-  if (r.status !== 'signed-off' || (!left && !unread)) return r;
-  const records = r.records.filter((x) => x.kind !== 'approval');
-  records.push(heldRow({ order: opts.order, matter: run.artifact,
-    seat: left?.to ?? r.by, at: run.now(), why: left
-      ? `${run.artifact} is held: ${left.to} has not finished talk ${left.id}`
-      : `${run.artifact} is held: the ruling against it came after ${r.by} `
-        + 'last read it' }));
-  return { status: 'held', by: left?.to ?? r.by, records };
+  const signed = r.status === 'signed-off';
+  if (!by && (!signed || (!left && !unread))) {
+    return r.status === 'held' ? withRow(run, opts, r) : r;
+  }
+  const records = run.records.filter((x) => x.kind !== 'approval');
+  // a held talk has its row already
+  if (!by) {
+    records.push(heldRow({ order: opts.order, matter: run.artifact,
+      seat: left?.to ?? r.by, at: run.now(), why: left
+        ? `${run.artifact} is held: ${left.to} has not finished talk `
+          + left.id
+        : `${run.artifact} is held: the ruling against it came after `
+          + `${r.by} last read it` }));
+  }
+  return { status: 'held', by: by ?? left?.to ?? r.by, records };
 }
 
 async function climb(run, opts) {
   const { artifact, matrix } = run;
-  await takenUp(run);
-  const back = await ruledBefore(run);
+  const back = await ruledBefore(run, opts);
   if (back) return back;
+  await takenUp(run);
   let seat = seatFor(matrix, artifact);
   for (let hops = 0; seat !== null && hops < 8; hops++) {
     assertAgent(seat, run.agents);

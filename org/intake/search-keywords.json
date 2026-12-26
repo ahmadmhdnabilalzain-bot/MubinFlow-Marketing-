@@ -1,53 +1,33 @@
 {
  "note": [
-  "Staged intake questions of the search-keywords order (LEDGER 4pj).",
-  "Each text is an array of lines, joined by a space (the",
-  "80-column rule). The contract mirrors the stage and field",
-  "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from.",
-  "The Arabic is kept in the gated store:",
-  "org/client-arabic/groups/intake-search-keywords.json."
+  "The lines of this service's intake list (LEDGER 5dq): what",
+  "must be in hand before payment. `with`: files whose lines it",
+  "also holds; a line here with the same id overrides theirs.",
+  "Arabic: org/client-arabic (held until written)."
  ],
- "service": "search-keywords",
- "name": {
-  "en": "Search keywords"
- },
- "needs": {
-  "site": false,
-  "brandSource": false
- },
+ "service": "search-keywords", "name": {"en": "Search keywords"},
+ "needs": {"site": false, "brandSource": false},
+ "with": ["every", "search-optimisation"],
  "stages": [
   {
-   "id": "business-goal",
-   "title": {
-    "en": "Business and goal"
-   },
+   "id": "business-goal", "title": {"en": "Business and goal"},
    "questions": [
     {
-     "id": "contact",
-     "field": "contact",
-     "required": true,
-     "source": "seo-specialist/playbooks/keyword-research.md",
+     "id": "contact", "source": "seo-specialist/playbooks/keyword-research.md",
      "en": [
       "What is your name, and what is the best number or email",
       "to reach you on?"
      ]
     },
     {
-     "id": "offer",
-     "field": "offer",
-     "required": true,
-     "source": "seo-specialist/playbooks/keyword-research.md",
+     "id": "offer", "source": "seo-specialist/playbooks/keyword-research.md",
      "en": [
       "In one plain sentence, what do you sell and who is your",
       "ideal buyer?"
      ]
     },
     {
-     "id": "goal",
-     "field": "goal",
-     "required": true,
-     "source": "seo-specialist/playbooks/keyword-research.md",
+     "id": "goal", "source": "seo-specialist/playbooks/keyword-research.md",
      "en": [
       "What should people searching for you do next: call,",
       "book, buy or read, and which searches matter most?"
@@ -55,8 +35,6 @@
     },
     {
      "id": "whyUs",
-     "field": "whyUs",
-     "required": true,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Why do your best customers choose you over your top two",
@@ -65,8 +43,6 @@
     },
     {
      "id": "buyer",
-     "field": "buyer",
-     "required": false,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Who buys from you, exactly: what kind of person or company,",
@@ -75,27 +51,18 @@
     },
     {
      "id": "today",
-     "field": "today",
-     "required": false,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
-      "Before they come to you, what do those buyers use or do",
-      "today?"
+      "Before they come to you, what do those buyers use or do", "today?"
      ]
     },
     {
      "id": "annoys",
-     "field": "annoys",
-     "required": false,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
-     "en": [
-      "What annoys them about doing it that way?"
-     ]
+     "en": ["What annoys them about doing it that way?"]
     },
     {
      "id": "proof",
-     "field": "proof",
-     "required": false,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "What can you show for it? A review, a photo, a number or",
@@ -104,8 +71,6 @@
     },
     {
      "id": "notReady",
-     "field": "notReady",
-     "required": false,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Is anything not ready yet that we must not talk about?",
@@ -115,65 +80,40 @@
    ]
   },
   {
-   "id": "taste-references",
-   "title": {
-    "en": "Taste and references"
-   },
+   "id": "taste-references", "title": {"en": "Taste and references"},
    "questions": [
     {
      "id": "references",
-     "records": "benchmarks",
-     "required": true,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
      "en": [
       "Name two or three sites that show up well in search for",
       "your field, or that you admire, and tell me what you",
-      "like about each.",
-      "No sites in mind? Say: show me three directions."
+      "like about each.", "No sites in mind? Say: show me three directions."
      ]
     },
     {
-     "id": "feel",
-     "field": "feel",
-     "required": true,
-     "source": "seo-specialist/playbooks/keyword-research.md",
+     "id": "feel", "source": "seo-specialist/playbooks/keyword-research.md",
+     "en": ["Which kind of search should we go after first?"],
      "choices": [
-      {
-       "en": "buyers ready to act"
-      },
-      {
-       "en": "questions people ask while they compare"
-      },
-      {
-       "en": "near-me and local searches"
-      }
-     ],
-     "en": [
-      "Which kind of search should we go after first?"
+      {"en": "buyers ready to act"},
+      {"en": "questions people ask while they compare"},
+      {"en": "near-me and local searches"}
      ]
     },
     {
-     "id": "assets",
-     "records": "assets",
-     "required": true,
-     "source": "seo-specialist/playbooks/content-gap-brief.md",
+     "id": "assets", "source": "seo-specialist/playbooks/content-gap-brief.md",
      "en": [
-      "Do you already have a keyword list, service pages and a",
-      "logo to use, or are we starting from scratch?"
+      "Which of these do you have, and which should we create:",
+      "a keyword list, service pages, a logo? Name each."
      ]
     }
    ]
   },
   {
-   "id": "scope",
-   "title": {
-    "en": "Scope"
-   },
+   "id": "scope", "title": {"en": "Scope"},
    "questions": [
     {
      "id": "services",
-     "field": "services",
-     "required": true,
      "source": "seo-specialist/playbooks/keyword-research.md",
      "en": [
       "List your main products or services, and any terms or",
@@ -181,19 +121,7 @@
      ]
     },
     {
-     "id": "areas",
-     "field": "areas",
-     "required": true,
-     "source": "seo-specialist/playbooks/local-seo.md",
-     "en": [
-      "Which emirates or areas matter, and do you serve one",
-      "place or several?"
-     ]
-    },
-    {
      "id": "language",
-     "field": "language",
-     "required": true,
      "source": "seo-specialist/playbooks/multilingual-seo.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
@@ -202,9 +130,6 @@
     },
     {
      "id": "deliverables",
-     "records": "deliverables",
-     "required": true,
-     "askLast": true,
      "source": "seo-specialist/playbooks/keyword-research.md",
      "en": [
       "Here is the exact list of what we will deliver. Please",
@@ -214,56 +139,34 @@
    ]
   },
   {
-   "id": "technical-launch",
-   "title": {
-    "en": "Technical and launch"
-   },
+   "id": "technical-launch", "title": {"en": "Technical and launch"},
    "questions": [
     {
-     "id": "site",
-     "field": "site",
-     "required": true,
-     "source": "seo-specialist/playbooks/search-console-settings.md",
-     "en": [
-      "What is your website address, and do you have Search",
-      "Console and analytics set up?"
-     ]
-    },
-    {
      "id": "tools",
-     "field": "tools",
-     "required": false,
      "source": "seo-specialist/playbooks/keyword-competitor-data.md",
-     "en": [
-      "Which tools or reports do you already use for keywords?"
-     ]
+     "en": ["Which tools or reports do you already use for keywords?"]
     },
     {
-     "id": "launch",
-     "field": "launch",
-     "required": true,
-     "source": "seo-specialist/playbooks/first-90-days.md",
-     "en": [
-      "By what date do you need the keyword map?"
-     ]
+     "id": "launch", "source": "seo-specialist/playbooks/first-90-days.md",
+     "en": ["By what date do you need the keyword map?"]
     }
    ]
   },
   {
-   "id": "local-details",
-   "title": {
-    "en": "Local details"
-   },
+   "id": "local-details", "title": {"en": "Local details"},
    "questions": [
     {
-     "id": "spellings",
-     "field": "spellings",
-     "required": true,
+     "id": "spellings", "field": "spellings", "required": true,
      "source": "seo-specialist/playbooks/multilingual-seo.md",
      "en": [
       "Do your buyers spell your name or services in several",
       "ways in Arabic or English? List the ones you know."
-     ]
+     ],
+     "what": "Spellings of the name or services",
+     "usedBy": ["search-keywords/search-set"],
+     "readFrom": ["site-text", "web-search"],
+     "inHand": "The list, or that there are none", "answer": "fact",
+     "ownYes": true
     }
    ]
   }
@@ -272,33 +175,17 @@
   "directions": [
    {
     "id": "buyer-intent-first",
-    "en": [
-     "Buyer-intent first: searches that end in a call or",
-     "a sale."
-    ]
+    "en": ["Buyer-intent first: searches that end in a call or", "a sale."]
    },
    {
     "id": "questions-and-topics",
-    "en": [
-     "Questions and topics: what people ask before they",
-     "choose."
-    ]
+    "en": ["Questions and topics: what people ask before they", "choose."]
    },
    {
     "id": "near-me-local",
-    "en": [
-     "Near-me and local: area names, opening hours,",
-     "maps."
-    ]
+    "en": ["Near-me and local: area names, opening hours,", "maps."]
    }
   ],
-  "assetKinds": [
-   "copy",
-   "photos",
-   "logo"
-  ],
-  "confirmWords": [
-   "Confirmed"
-  ]
+  "assetKinds": ["copy", "photos", "logo"], "confirmWords": ["Confirmed"]
  }
 }

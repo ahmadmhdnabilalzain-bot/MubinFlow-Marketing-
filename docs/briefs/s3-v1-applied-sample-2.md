@@ -8,7 +8,7 @@ limit: 180 minutes. Open no pull request. Do the work yourself.
 ## Goal
 
 The owner's test is the work, not the knowledge
-(`docs/direction/2026-12-06-owner-direction-21.md`,
+(`docs/history/chat-owner-2026-12-06-21.md`,
 `-27-blueprint.md`; `LEDGER.md` 4t and 4x). A first piece was made
 from the packs and the lead refused it: correct in measurement and
 in its Arabic lettering, weak as a picture. The packs have since

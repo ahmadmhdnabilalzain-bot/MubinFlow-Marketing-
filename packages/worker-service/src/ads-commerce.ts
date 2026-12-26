@@ -31,7 +31,7 @@ export const catalogueReady = (n: number, out: number, total: number,
 };
 /** The platforms that run a catalogue of products as ads. */
 export const CATALOGUE_PLATFORMS: AdsPlatform[] = ["meta", "tiktok",
-  "google", "snapchat", "pinterest"];
+  "google", "snapchat"];
 /** The share of a platform's approved allowance the catalogue takes, in
  * basis points; the rest stays with the platform's other ads. */
 export const SHARE_BP = 5000;

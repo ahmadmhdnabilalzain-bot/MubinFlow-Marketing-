@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it before a cut leaves one tool for another: to a colourist, a
-sound mixer, a compositor, another editor, or an archive. It extends
+Use it before a cut leaves one tool for another: to a grading artist, a
+sound mixer, a compositing artist, another editor, or an archive. It extends
 [conform and interchange](../../../video-editing/conform-and-interchange.md)
 with measured losses. Run here (14 Dec 2026): OpenTimelineIO 0.18.1 with
 OpenTimelineIO-Plugins from PyPI; the loss table below is what came back.
@@ -70,7 +70,7 @@ Run later the same day (same cut, same tool versions):
   clip`. The adapter writes clips whose media came from an AAF; a clip
   with only a file path has no mob id. Read side: it reads files made by
   an NLE. So "write an AAF from the cut" is not a route here; a
-  Pro Tools seat gets the sound designer's stems, and an AAF comes only
+  Pro Tools seat gets the sound pass's stems, and an AAF comes only
   from a person's own NLE [S14901].
 - EDL kept the 2x speed change as an `M2` line in this run and the marker
   as a `LOC` comment; the audio track was not written at all.
@@ -98,12 +98,12 @@ apart [S14900][S14902].
 - **Resolve to Premiere or the reverse**: carry FCP 7 XML for cuts and
   tracks; expect lost retimes, nested sequences flattened and effects
   dropped. List every retime by hand in the note [S14900].
-- **Any NLE to a colourist**: EDL plus a reference render; the grade
+- **Any NLE to a grading seat**: EDL plus a reference render; the grade
   works per shot and needs source in and out and reel names only.
 - **Any NLE to a Pro Tools mixer**: the NLE's AAF, with the media rules
   (embedded or linked, handle length) agreed first; an OTIO file does not
   reach Pro Tools [unverified].
-- **To the compositor**: an image sequence or a clip with a frame list;
+- **To compositing**: an image sequence or a clip with a frame list;
   an EDL for the range; no effect travels.
 - **Archive**: `.otio` plus the media list and a frame-numbered render;
   never the only copy as XML.
@@ -121,7 +121,7 @@ apart [S14900][S14902].
 
 - `.otio` master: fits every internal hand-over and the archive; does not
   fit a seat that cannot read it, because it reads only through plug-ins.
-- EDL: fits a picture-only cut sent to a colourist; its nearest
+- EDL: fits a picture-only cut sent to a grade; its nearest
   alternative, XML, is better when sound or titles must travel; why not
   EDL for those: it drops audio tracks and keeps no names.
 - FCP 7 XML: fits multi-track cuts into Resolve or Premiere; why not for

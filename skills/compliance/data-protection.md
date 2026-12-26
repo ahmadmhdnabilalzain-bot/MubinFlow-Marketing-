@@ -97,7 +97,7 @@ reading [unverified in this round]. No executive regulations were
 found published at 2026-11-25 [S29].
 
 What that means for marketing [judgment]:
-- Cold email, SMS and WhatsApp marketing rests on consent. Do not
+- Cold email, SMS and WhatsApp promotions rest on consent. Do not
   look for another basis.
 - Art 4(9) covers service messages about a contract (booking,
   delivery). A promotion is a separate purpose; get consent.
@@ -272,7 +272,7 @@ year's patient list for a Meta lookalike. Patient names and visits are health
 data [S28][S21]. Do not upload. Offer a consented enquirer list; ask Dr Reem and
 the client's lawyer in writing about any patient audience.
 
-Rimal Roastery (9,400 on Klaviyo, mainland): Layla wants a Ramadan
+Rimal Roastery (9,400 on its list, mainland): Layla wants a Ramadan
 promotion to all. Check consent by segment: a checkout opt-in with a
 timestamp is usable; a welcome form with no purpose line is not. Send
 to the proven segment only.

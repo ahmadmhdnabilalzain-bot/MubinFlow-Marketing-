@@ -73,16 +73,15 @@ shot, what is open and who it went to; or "Not applicable:" and why.
 | Item | Owner | Due |
 |------|-------|-----|
 Open issues, each one row: a fault that stays, a need that is not
-connected, a pass that waits, a decision still open. Owner is an agent
-id, `client` or a named person with their role; due is YYYY-MM-DD or a
-dash.
+connected, a pass that waits, a decision still open, and your own grade,
+sound and composite passes. Owner is an agent id, `client` or a named
+person with their role; due is YYYY-MM-DD or a dash.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-One row per consumer: `colourist`, `sound-designer`, `compositor`,
-`quality-reviewer`; give the timeline and the lock list; no condition
-inside a row; by is YYYY-MM-DD or a dash.
+One row per consumer (`quality-reviewer`); give the timeline and the
+lock list; no condition inside a row; by is YYYY-MM-DD or a dash.
 ```
 
 ## Choosing the depth of a rough cut
@@ -90,7 +89,7 @@ inside a row; by is YYYY-MM-DD or a dash.
 - **Full block, every field** fits a film with a grade, sound or composite
   pass to run beside it; the signature is the lock.
 - **Short block** (shots, length, rhythm, open issues; the rest written
-  "Not applicable:" with why) fits a same-day event film with no pass to
-  protect; see the [same-day playbook](../playbooks/same-day-event-edit.md).
+  "Not applicable:" with why) fits a small social edit with no pass to
+  protect.
 - **A new version, never an edit** after the signature: the next version
   is v+1 (see [picture lock](../frameworks/picture-lock.md)).

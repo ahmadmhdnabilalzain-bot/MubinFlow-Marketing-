@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { judgeStep, signRecord } from '../lib/picture-judge.mjs';
+import { modelOfAgent } from '../lib/seat-model.mjs';
 import { doneProblems } from '../lib/step-loop.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 
@@ -51,6 +52,8 @@ async function run(passes) {
       const version = /^Version: (\w+)$/m.exec(task)[1];
       text = `VERDICT: ${passes(readings) ? 'approved' : 'changes-asked'}`
         + `\nVersion: ${version}\n- the light is flat`;
+    } else if (task.startsWith('The manager ruled that the picture')) {
+      text = 'I will compose the step from the brand.';
     } else if (task.startsWith('Rule on this talk')) {
       text = ruled('the step is made without it.', false);
     }
@@ -90,7 +93,7 @@ export default async function probe() {
   const open = { ...good, talks: good.talks.map((x) =>
     ({ ...x, state: 'answered' })) };
   const rec = signRecord(open, good.records.at(-1),
-    { model: 'claude-opus-5-6', reviewFile: '/none' });
+    { model: modelOfAgent('creative-director'), reviewFile: '/none' });
   return { block: doneProblems(rec), confirmed: good.talks[0],
     third: never.talks[0] };
 }

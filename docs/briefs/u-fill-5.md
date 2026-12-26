@@ -39,10 +39,10 @@ the map names as thin and confirm what is missing.
 - L8 (S9700+): `m2-summary.md` units C3, C4 and C5, the copywriter's
   follow-on topics in the order its maps give (`copywriter.md`,
   `copywriter-2.md`). Pack: copywriter.
-- L9 (S9800+): `m2-summary.md` units T2, T3 and T4, the trend
-  analyst's follow-on topics in the order its map gives.
-  Pack: trend-analyst. Another unit is editing `trend-analyst/uae.md`
-  and `trend-analyst/frameworks/ramadan-hours.md`: do not touch them.
+- L9 (S9800+): `m2-summary.md` units T2, T3 and T4, the social media
+  manager's follow-on topics in the order its map gives.
+  Pack: social-media-manager. Another unit is editing `trends/uae.md`
+  and `trends/frameworks/ramadan-hours.md`: do not touch them.
 - L10 (S9900+): `m2-summary.md` units G3 and G4, the Gulf reader's
   follow-on topics in the order its map gives. Pack: gulf-reader.
   Culture files live in `library/g4/`; extend them, never duplicate

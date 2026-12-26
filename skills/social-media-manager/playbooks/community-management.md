@@ -90,3 +90,8 @@ the machine boundary is written.
 ## Effort
 
 Setup one day; running 30 to 60 minutes a day per active client.
+
+## Reusing a customer's post or photo
+
+Repost only with the person's written consent for that use, and never a
+child's face, a number plate or an identity document.

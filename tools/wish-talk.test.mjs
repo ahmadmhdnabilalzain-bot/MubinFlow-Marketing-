@@ -8,8 +8,15 @@ import { settleWishes, wishFaults } from './lib/wish-checks.mjs';
 const SEE = { say: 'Never use see.', ban: ['see'] };
 const check = (w) => wishFaults([SEE], w);
 const DIRECTOR = 'It keeps the wish now.';
-const say = async (seat, system) => (system.includes('Confirm or not')
-  ? JSON.stringify({ settled: true, words: DIRECTOR }) : 'I have it.');
+// the manager rules that the wish holds, in the shape a ruling must have
+const RULING = { stands: true, words: 'The wish holds: take the word out.' };
+const say = async (seat, system) => {
+  if (system.includes('Confirm or not')) {
+    return JSON.stringify({ settled: true, words: DIRECTOR });
+  }
+  return system.includes('Rule on this talk') ? JSON.stringify(RULING)
+    : 'I have it.';
+};
 
 test('code finds the breach as an event; the seats speak for themselves',
   async () => {

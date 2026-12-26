@@ -40,7 +40,7 @@ mood, warm analog glue" [S20].
    with just drums for one bar, then piano". Leaves room for a voice.
 2. Retail sting, 5 s: "Bright pop pluck motif, 120 BPM, ends on a clean
    stop at five seconds, no reverb tail".
-3. Podcast bed, 60 s: "Minimal acoustic, 70 BPM, fingerpicked guitar,
+3. Reel bed, 60 s: "Minimal acoustic, 70 BPM, fingerpicked guitar,
    very sparse, instrumental only, steady level for speech".
 4. Ramadan evening piece: "Gentle oud and soft percussion, 76 BPM,
    instrumental only, warm and reflective, no heavy drums" [judgment].

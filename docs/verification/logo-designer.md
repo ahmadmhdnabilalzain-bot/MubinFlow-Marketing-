@@ -1,6 +1,6 @@
 # Verification note: logo-designer
 
-A role pack for the Logo and Identity Designer, `skills/logo-designer/`,
+A role pack for the Brand Identity Designer, `skills/logo-designer/`,
 with its evals in `evals/logo-designer/`. Built from
 `docs/benchmarks/logo-identity/`.
 

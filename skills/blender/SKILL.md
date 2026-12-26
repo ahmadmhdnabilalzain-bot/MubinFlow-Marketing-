@@ -27,12 +27,11 @@ do not change that: they serve finishing such material.
 
 ## What this pack is for
 
-Every film the agency delivers is finished in Blender, driven by code,
-on a rented graphics-card machine (`LEDGER.md` 4bv). Held by the film
-editor, compositor, colourist, sound designer, generation specialist
-and quality reviewer. It is craft knowledge for a program that cannot
-see: every rule below is a number, a setting or a check an agent can
-run, with what only the viewer or reader panel can confirm marked as such.
+Every film the agency delivers is finished in Blender, driven by code, on a
+rented graphics-card machine (`LEDGER.md` 4bv). Held by the film editor,
+generation specialist and quality reviewer. It is craft knowledge for a program
+that cannot see: every rule below is a number, a setting or a check an agent
+can run, with what only the viewer or reader panel can confirm marked as such.
 
 The web developer does not run Blender. It reaches Blender through
 `media_render` and `media_make`, and reads the rest of this pack for

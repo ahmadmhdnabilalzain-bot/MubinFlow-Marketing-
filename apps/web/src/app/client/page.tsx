@@ -27,6 +27,7 @@ import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import { adsShownFor } from "../../server/ads-figures";
 import { docLine } from "../../components/client/doc-words";
+import { appLine } from "../../lib/app-lines";
 
 const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
   behind: "warn", "not-read": "neutral" };
@@ -56,7 +57,7 @@ export default async function ClientHome() {
   const adsShown = await adsShownFor(seat, seat.client);
   const timeline = await timelineOfClient(seat, seat.client);
   // the API lists the newest order first
-  const { rows, truth, owed, steps, unread } = more;
+  const { rows, truth, owed, steps, unread, answers } = more;
   const latest = rows[0];
   const payable = (id: string) => truth.get(id)?.payable ?? false;
   const mine = latest ? truth.get(latest.id) : undefined;
@@ -68,13 +69,15 @@ export default async function ClientHome() {
     line={at.line} lang={lang} /> } : null;
   const shut = !!latest && (mine?.ended ?? latest.stage) === "closed";
   const waitingUs = !!latest && latest.state !== "paid" && !mine?.ended
-    && !payable(latest.id);
-  const onTiles = waiting + owed.length + steps.length + (docs ? 1 : 0);
+    && !payable(latest.id) && !mine?.answers;
+  const onTiles = waiting + owed.length + answers.length + steps.length
+    + (docs ? 1 : 0);
   const one = onTiles === 1 && waiting === 1 ? await oneThing(seat) : null;
   const ps = await getTranslations("me.plan.orderState");
   const now = latest ? orderNow({ payment: latest.state, job: latest.job,
     kinds: [latest.stage], paymentsOn: pay,
-    payable: payable(latest.id) }) : null;
+    payable: payable(latest.id),
+    answersDue: !!mine?.answers }) : null;
   const ao = await getTranslations("app.orders");
   const ord = await getTranslations("me.tier.name");
   const closed = shut ? { title: ao("closedNew"),
@@ -85,9 +88,13 @@ export default async function ClientHome() {
     stages[now.stage] = ps(now.code === "payment-failed"
       ? "payment-failed" : "awaiting-payment");
   }
+  const due = now?.code === "answers-due" ? mine?.answers : undefined;
+  if (due) stages["received"] = appLine("app-home", "answers-title", lang);
   const order = latest && now ? { tier: ord.has(latest.tier as never)
     ? ord(latest.tier as never) : latest.tier, stage: now.stage,
-  job: latest.job, action: now.next === "pay" ? { label: tOrders("pay"),
+  job: latest.job, action: due ? { href: due.href,
+    label: appLine("app-home", "answers-go", lang) }
+    : now.next === "pay" ? { label: tOrders("pay"),
     href: `/checkout/${seat.client}?order=${latest.id}` } : null,
   period: range(locale, latest.period.start, latest.period.end) } : null;
   return <div className="app-rise">
@@ -101,7 +108,8 @@ export default async function ClientHome() {
     {unread && waiting === 0 && !docs ? null
       : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
         owed={owed} one={one} client={seat.client} step={step}
-        steps={steps.length} closed={closed} waitingUs={waitingUs} />}
+        steps={steps.length} closed={closed} waitingUs={waitingUs}
+        answers={answers} studying={latest?.state === "paid"} />}
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
@@ -146,7 +154,8 @@ export default async function ClientHome() {
       timeline.value.also] : []].map(({ also: _, order: id, job: _j,
       ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
         {...one} locale={locale} offer={truth.get(id ?? "")?.step
-          ?? undefined} payWord={tOrders("pay")} />)
+          ?? undefined} payWord={tOrders("pay")}
+        owes={truth.get(id ?? "")?.answers} />)
       : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }

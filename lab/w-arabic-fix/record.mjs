@@ -16,7 +16,7 @@ const JOB = 'INT-arabic-fix';
 const dir = jobDir(root, JOB);
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 1);
-const ctx = { job: JOB, step: 'record', role: 'motion-notes', root };
+const ctx = { job: JOB, step: 'record', role: 'film-editor', root };
 const raw = await withUsage(ctx, () => scribeRun(
   audioOf(process.env.ARFIX_SAMPLE)));
 const { text, ...rest } = raw;

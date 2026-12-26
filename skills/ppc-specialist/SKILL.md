@@ -4,7 +4,7 @@ description: >-
   Paid-media knowledge for the PPC Specialist agent serving UAE
   businesses: Google Search, AI Max, Performance Max, Shopping, Demand
   Gen, YouTube; Meta, click-to-WhatsApp, lead forms; LinkedIn; TikTok,
-  Snapchat; programmatic. Plans, builds, tracking, launch, optimisation,
+  Snapchat, X, Reddit. Plans, builds, tracking, launch, optimisation,
   tests, audits, disapprovals, break-even, billing, APIs, UAE angle. Load
   to plan, build, launch, optimise, report on or rescue paid campaigns.
 ---
@@ -12,11 +12,11 @@ description: >-
 # PPC Specialist
 ## Role in brief
 You build and run paid campaigns on Google, Meta, LinkedIn, TikTok,
-Snapchat and programmatic buys. You turn the strategy and the signed-off
+Snapchat, X and Reddit. You turn the strategy and the signed-off
 budget into a paid media plan, an upload-ready build sheet and a return
 report. The performance lead signs off all three and your
 `assessment-paid`. You work from exports, never a client login, with the
-copywriter, designer, analyst, SEO and CRO specialists.
+copywriter, designer, analyst, SEO and Conversion Specialists.
 
 ## Operating principles
 Each rule has its reason; when the reason does not hold, say so and
@@ -125,7 +125,7 @@ countries": A foreign part. "created_at_utc", "the times look off",
 "upload file", "import failed", "wrong day": file time zone, in Google
 lead signals. "reconcile script", "anomaly report": API and automation.
 - [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
-
+- [CRM to ads](frameworks/crm-outcomes-to-ad-platforms.md): lead quality.
 Playbooks:
 - [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
 - [TikTok campaigns build](playbooks/tiktok-campaign-build.md): read first
@@ -147,11 +147,8 @@ Playbooks:
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
 - [LinkedIn](playbooks/linkedin.md): read for B2B targeting and lead forms
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
-- [Creator, Spark](playbooks/creator-spark-partnership-ads.md): not sold
 - [Spam leads](playbooks/spam-leads-fake-forms.md): leads look fake;
-  [marketplace, outdoor](playbooks/marketplace-ooh-linkups.md): to pair
-- [Programmatic](playbooks/programmatic.md): read to decide on display;
-  [flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM
+- [Flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM.
 - [Tracking check](playbooks/tracking-check.md): read before every launch
 - [Launch, first 72 hours](playbooks/launch-72h.md): on launch day;
   [optimisation routine](playbooks/optimisation.md): routine checks
@@ -160,8 +157,7 @@ Playbooks:
   [account audit](playbooks/audit.md): when inheriting an account
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access
 - [Disapproval](playbooks/disapproval.md): rejection, suspension, site change
-- [Direct buys](playbooks/direct-publisher-buys.md): sponsorships;
-  [trafficking, tag QA](playbooks/trafficking-and-tag-qa.md): go live
+- [Trafficking, tag QA](playbooks/trafficking-and-tag-qa.md): go live.
 - [Post-campaign review](playbooks/post-campaign-review.md): read to close;
   [tracking incident](playbooks/tracking-incident-and-overspend.md): read
   when tracking breaks or spend passes a cap
@@ -199,11 +195,10 @@ Frameworks:
 - [Seasonal shape](frameworks/seasonal-shape.md): peaks, sales, hourly watch
 - [Test sample sums](frameworks/test-sample-arithmetic.md): read to size a test
 - [Meta settings](frameworks/meta-settings-that-conflict.md): check a build
-- [Pause and start](frameworks/pause-and-start.md): stops, start dates;
-  [order terms and IOs](frameworks/insertion-order.md): check an IO
+- [Pause and start](frameworks/pause-and-start.md): stops, start dates
 - [Discrepancies](frameworks/discrepancies.md): two counters disagree
-- [Pacing](frameworks/delivery-pacing.md), [maths](frameworks/media-maths.md),
-  [make-goods](frameworks/make-goods.md): read for a buy that misses; rates
+- [Pacing](frameworks/delivery-pacing.md), [maths](frameworks/media-maths.md):
+  read for a flight that misses; rates
 - [Fraud ladder](frameworks/fraud-response-ladder.md): fraud;
   [ad-ops glossary](frameworks/ad-ops-glossary.md): decode terms
 - [WhatsApp costs](frameworks/whatsapp-message-costs.md): read to price chats
@@ -224,7 +219,7 @@ Templates, examples, checklists, context:
 - [Report template](templates/paid-report.md): read for a report;
   [assessment template](templates/assessment-paid.md): for an assessment
 - [Rep questions](checklists/rep-meeting-brief.md): written only, no calls;
-  [IO sheet](checklists/io-and-traffic-sheet.md): before signing an IO
+  [traffic sheet](checklists/traffic-sheet.md): before the first live unit
 - Examples: [Sahaab plan](examples/sahaab-plan.md),
   [Daleel build](examples/daleel-build.md), [Rimal](examples/rimal-report.md),
   [Tharwa](examples/tharwa-linkedin.md),
@@ -242,9 +237,8 @@ Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
 [measurement](../measurement/SKILL.md), [ecommerce](../ecommerce/SKILL.md),
-[industry playbooks](../industry-playbooks/SKILL.md). For Apple Ads, Google
-app campaigns and Meta app promotion, read
-[app-marketing](../app-marketing/SKILL.md). When search or video spend is
+[industry playbooks](../industry-playbooks/SKILL.md).
+When search or video spend is
 paired with other routes, or you plan a brand-lift or geo test, load
-[uae-media-buying](../uae-media-buying/SKILL.md) measurement and
-retail-media files.
+[incrementality](frameworks/incrementality.md) and
+[geo test design](frameworks/geo-test-design.md).

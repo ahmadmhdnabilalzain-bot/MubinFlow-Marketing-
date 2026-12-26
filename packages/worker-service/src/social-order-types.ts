@@ -14,6 +14,10 @@ export type { Words };
 export type PieceFilm = { file?: string; contactSheet?: string;
   lengthMs?: number; frames?: number; width?: number; height?: number;
   frameTimesMs?: number[]; error?: string;
+  /** A motion reel: what the studio made it of. */
+  uses?: Record<string, unknown>;
+  /** A generated (cinematic) film: how it was made. */
+  route?: string;
   /** Held for parts or a take, not failed: no seat judges it. */
   unprepared?: boolean };
 
@@ -25,7 +29,10 @@ export type PieceFilm = { file?: string; contactSheet?: string;
 export type PieceDesign = { family?: string; shape?: string;
   look?: string | null; overlay?: unknown[]; sizes?: unknown[];
   variants?: unknown[]; loop?: unknown; trend?: string; seed?: number;
-  people?: string | boolean; skipped?: string[] };
+  people?: string | boolean; skipped?: string[];
+  /** The frames drawn: a design family counts `slides`, a layout
+   * `frames`. */
+  slides?: number; frames?: number };
 
 /** Words in the order's languages alone (4yz). */
 export type Caption = Partial<Words>;
@@ -188,7 +195,9 @@ export type ClientAct = { id: string; piece: string; at: string } & (
 /** The seat's answer: passed (with the piece as it was made good, when
  * the seat had it fixed on the way), or returned with reasons. */
 export type SeniorAnswer = { ok: true; piece?: SocialPiece }
-  | { ok: false; reasons: string[] };
+  | { ok: false; reasons: string[];
+    /** Held on a talk: nothing is to be made again. */
+    held?: boolean };
 
 /** A file the client attached to the order: what was kept of it. */
 export type SocialAttached = { id: string; kind: "glb" | "lottie" | "rive"

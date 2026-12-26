@@ -168,7 +168,7 @@ const CAP = { address: "https://bakery.example/menu" };
 
 describe("web_capture", () => {
   it.each(["web-developer", "creative-director", "graphic-designer",
-    "marketing-strategist", "seo-specialist", "cro-specialist",
+    "marketing-strategist", "seo-specialist",
     "quality-reviewer"])("lets %s capture the client's site", async (g) => {
     const log: string[] = [];
     const { host, r } = await rig(g, fakeWeb(log));
@@ -187,7 +187,8 @@ describe("web_capture", () => {
     expect(bytes.ok && Array.from(bytes.bytes)).toEqual(Array.from(PNG));
   });
   it("refuses every other role", async () => {
-    for (const g of ["copywriter", "account-manager", "ppc-specialist"]) {
+    for (const g of ["copywriter", "account-manager", "ppc-specialist",
+      "cro-specialist"]) {
       const log: string[] = [];
       const { host } = await rig(g, fakeWeb(log));
       const a = ask(await host.call("web_capture", CAP));

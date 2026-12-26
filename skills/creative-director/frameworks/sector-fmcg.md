@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10
 
-**Packaging and in-store sampling are advice only: not a service we
-sell.**
-
 Load for packaged food, drink, household and personal-care brands sold
 through shelves, marketplaces and quick commerce. Rules live in
 compliance and industry-playbooks.
@@ -44,7 +41,7 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
    variant name big. Arabic and English share the front only if each stays
    legible. Test a mock pack on a real shelf before sign-off (the client's
    team) ([production budgets](production-budgets.md)).
-3. **Retail-media creative** (marketplace, supermarket and quick-
+3. **Marketplace creative** (marketplace, supermarket and quick-
    commerce sponsored slots): the thumbnail is the ad. Product large,
    brand clear, one reason to buy, no clutter. Keep the same asset
    system so shelf, search tile and social read as one brand. See
@@ -57,16 +54,11 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
    preparation, the table at dusk, the sharing.
 5. **Many languages.** Residents shop in Arabic, English, Hindi, Urdu,
    Malayalam, Tagalog and more. Pack: Arabic and English as a rule;
-   local-language shelf talkers and social where the data shows the community
-   buys the product. Test comprehension per language by the attested-usage
+   local-language social where the data shows the community buys
+   the product. Test comprehension per language by the attested-usage
    method: two blind reads, a back-translation and two dated public sources per
    phrase.
-6. **Sampling and in-store activation.** A sampling idea earns its
-   cost if it creates a purchase on the spot: a clear offer, a
-   trained promoter, a stand that shows the pack from the aisle.
-   Brief the stand, the uniform, the script and the hygiene rules as
-   one design job. Capture a count of samples against sales to learn.
-7. **Claims on pack and ad** ("natural", "no added sugar", "high
+6. **Claims on pack and ad** ("natural", "no added sugar", "high
    protein") are regulated; the creative never adds a claim the pack
    does not hold. Nutrition and health words go to compliance.
 8. **Price promotion** is a separate message from the brand idea:
@@ -91,7 +83,7 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
 - The seasonal idea replaces the lead asset; recognition drops.
 - A pack that is beautiful at A4 and lost on a shelf.
 - A claim on social that the pack does not support.
-- Retail-media tiles that differ from the pack, so shoppers doubt it.
+- Marketplace tiles that differ from the pack, so shoppers doubt it.
 - A Ramadan film with a daytime food close-up.
 - A promoter without a script; samples given, nothing sold.
 - Arabic text set from a machine translation.
@@ -112,12 +104,12 @@ date read before acting.
 ## Hand-offs
 
 - copywriter `frameworks/sector-fmcg.md`: pack, shelf and
-  retail-media copy.
+  marketplace copy.
 - graphic-designer `frameworks/sector-fmcg.md`: packs,
   shelf strips, retail banners.
 - ecommerce and platform-specs packs: marketplace tile and listing specs.
 - video-production: product, food and sampling film.
-- ppc-specialist and measurement: retail-media and brand-lift tests.
+- ppc-specialist and measurement: marketplace and brand-lift tests.
 
 ## What the sources add, read 14 Dec 2026
 
@@ -139,14 +131,12 @@ date read before acting.
 - Limited-edition pack with one changed cue: fits a mature brand with a
   famous pack and a season or a flavour insight. Near alternative, a
   new identity for the season: why not, it breaks the asset that sells.
-- Retail-media creative first: fits a marketplace or quick-commerce
-  brand; the thumbnail is the ad. Not for a brand sold by sampling.
-- Sampling and in-store activation: fits a new variant with a clear
-  offer; count samples against sales.
+- Marketplace creative first: fits a marketplace or quick-commerce
+  brand; the thumbnail is the ad.
 - Brand film: fits a category leader with a large budget; a challenger
   with a small budget builds assets and availability first.
-- Many-language shelf talkers: fit categories where data shows the
-  community buys; not as a default.
+- Many-language posts: fit categories where data shows the community
+  buys; not as a default.
 
 ## More traps
 

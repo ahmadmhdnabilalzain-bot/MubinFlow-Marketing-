@@ -58,4 +58,11 @@ describe("the first chat's read-back writer", () => {
       .rejects.toThrow(/carries no order file/);
     expect(asked.length).toBe(before);
   }, 60_000);
+
+  it("is refused for an order that names no service", async () => {
+    const before = asked.length;
+    await expect(page({ order: {}, answers: {}, ...SECTOR }))
+      .rejects.toThrow(/names no service/);
+    expect(asked.length).toBe(before);
+  }, 60_000);
 });

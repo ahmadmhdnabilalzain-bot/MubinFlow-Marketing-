@@ -85,6 +85,7 @@ export async function decideOnOrder(order, subject, opts) {
     work: opts.work
       ?? (() => documentMark(order, subject)), stopOnReturn: opts.stopOnReturn,
     prior: opts.prior, order: order.jobNumber ?? order.orderId,
+    heldOn: order,
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });
   // the version decided on, taken by the caller before the run
   // a mark that the caller's own rework moves is read after the run

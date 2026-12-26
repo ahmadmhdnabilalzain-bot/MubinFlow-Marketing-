@@ -10,7 +10,7 @@ its result must be kept.
 ## Inputs
 
 The month's `performance-report` and, where the client runs the
-channel, `paid-report` and `lifecycle-report`; the tests running that
+channel, `paid-report`; the tests running that
 month; the reviewers' notes and the client's corrections of the month;
 the earlier `learning-log`. Template: `learning-log`.
 

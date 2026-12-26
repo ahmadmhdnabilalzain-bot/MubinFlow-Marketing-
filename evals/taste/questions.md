@@ -29,7 +29,7 @@ File: slop-design-sound.md
 ### Q4: Arabic copy pair, Saffron Row (restaurant), Gulf voice briefed
 A: «نقدم لكم تجربة طعام استثنائية تلبي جميع أذواقكم»
 B: «الطاولة جاهزة، والرز على النار.»
-Expected: B. A is formal brochure Arabic, a calque with no detail; B
+Expected: B. A is formal sales Arabic, a calque with no detail; B
   is concrete and in a home voice. Mark B for the attested-usage
   check.
 File: slop-arabic.md

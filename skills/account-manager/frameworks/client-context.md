@@ -10,7 +10,7 @@ Verified: 2026-12-11.
 At onboarding, at every sign-off, and whenever a client says "we
 never say that" or "we changed our price". Skip it for a one-off
 service order with no relationship (use the
-[standalone orders](../playbooks/standalone-service-orders.md) rules).
+[service orders](../playbooks/service-orders.md) rules).
 
 ## Why one file
 

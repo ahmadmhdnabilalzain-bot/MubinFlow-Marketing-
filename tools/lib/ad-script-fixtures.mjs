@@ -1,5 +1,5 @@
 // Three fictional scripts for the ad-script check and its proof run: a
-// cafe reel for reach, a clinic ad for revenue, a UGC product ad. No
+// cafe reel for reach, a clinic ad for revenue, a product ad. No
 // real business, person or figure: the businesses and files are made up.
 // Every proof file named here is a stand-in for a dated client file.
 
@@ -100,7 +100,7 @@ export const CLINIC = {
     after: 'You pick a time and get a confirmation message.' },
   versions: { name: 'clinic-ad-V1-H1-C1' } };
 
-export const UGC = {
+export const PRODUCT = {
   job: 'revenue', stage: 'product', lang: 'en',
   person: { trade: 'sales rep who drives between sites', place: 'Dubai',
     thisWeek: 'threw away two warm iced coffees from a parked car',
@@ -108,7 +108,7 @@ export const UGC = {
     whyNow: 'car interiors hit 60 degrees by noon' },
   concept: { persona: 'Dubai drivers with a long day on the road',
     angle: 'likelihood (outcome: it works in a hot car)',
-    offer: 'insulated travel mug, AED 89', format: 'UGC creator, 28 s' },
+    offer: 'insulated travel mug, AED 89', format: 'voice-over film, 28 s' },
   proofRefs: [proof('P1', 'proof/hot-car-test-log-2026-12-12.csv')],
   bigQuestion: 'Does iced coffee stay cold in a parked car at noon?',
   guess: 'Guess the hours. Hold the thought.',
@@ -145,7 +145,7 @@ export const UGC = {
   cta: { say: 'Order it from the link in this ad.',
     place: 'The shop page behind the ad link',
     after: 'You pick a colour and pay on the next screen.' },
-  versions: { name: 'ugc-mug-V1-H2-C1' } };
+  versions: { name: 'mug-V1-H2-C1' } };
 
 
 
@@ -252,7 +252,7 @@ export const LAUNCH = shell({ shape: 'launch', stage: 'product',
     place: 'Our Al Quoz cafe and the website',
     after: 'You can pick it up the same day.' } });
 
-export const GOOD = { CAFE, CLINIC, UGC, EXPLAINER, LAUNCH };
+export const GOOD = { CAFE, CLINIC, PRODUCT, EXPLAINER, LAUNCH };
 
 const mut = (base, f) => { const s = clone(base); f(s); return s; };
 

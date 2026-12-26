@@ -94,7 +94,7 @@ lens:     none; light is a palette and a contrast rule (one gold accent
           on a deep ground; contrast ratio at least 4.5:1, 7:1 headline)
 setting:  the plate, if any
 sound:    a beat grid (a soft tick per step, a chime at the goal), laid
-          by the sound designer, not generated with the picture
+          by the film editor, not generated with the picture
 end:      the bar full, the goal line held for a second
 limits:   figures and words from code; script direction both
 ```
@@ -144,7 +144,7 @@ a held frame, the bottle centred, space for the line and logo.
 subject:  the bottle = composited from images 1 to 3 | holds: shape,
           cap, label, colour; the plate is the empty surface only
 action:   light slides across the surface because the blind opens
-camera:   locked; no move (the compositor needs no tracking)
+camera:   locked; no move (the film editor needs no tracking)
 lens:     85 mm, height 0.2 m, shallow depth
 light:    window, left, amber, low; shadows fall right; stone colour
           bounces warm into them; a soft reflection on the stone
@@ -152,10 +152,10 @@ setting:  dark stone; a flat empty spot at the right height
 sound:    none generated; voice, bed and effects laid separately
 end:      light settled, empty spot centred
 limits:   no text, no label, no hand, no bottle drawn by the model
-refs:     images 1 to 3: the bottle, for the compositor
+refs:     images 1 to 3: the bottle, for the film editor
 ```
 The light direction and horizon are written into the plan for the
-compositor; the grain matches because the plate is made at final size.
+film editor; the grain matches because the plate is made at final size.
 
 **The Arabic line.** The actor reads it to a script as spoken: numbers as
 Arabic words, the brand name tested aloud, standard or colloquial
@@ -165,7 +165,7 @@ length). Voice enters 0.2 to 0.5 s after the first picture and ends at
 least 0.4 s before the last frame.
 
 **The bottle label.** Composited from the client's photograph at full
-size; the label is a row for the compositor, not for the model. Arabic
+size; the label is a row for the film editor, not for the model. Arabic
 print on the pack is never generated. If a turn of the bottle is wanted,
 a 3D build from the three photographs gives the pose, and the real
 pixels are laid over it; with three views only, no orbit past 90 to 120

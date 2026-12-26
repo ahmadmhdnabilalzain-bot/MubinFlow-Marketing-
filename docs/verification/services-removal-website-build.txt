@@ -1,0 +1,206 @@
+Website build takes over from the landing page build, 2026-12-25 07:40 UTC,
+tree 04bf4994dd. Tool door, site checks and grade rules run as
+code on an in-memory store with a stand-in media model. No model call and
+no live agent run: the brief allows no paid call.
+ ✓ tests/marketing/services/p1-web-plan.test.ts > media_make: a website build 
+with a generation plan > makes one asset of the signed plan, not plan-refused 76
+ms
+ ✓ tests/marketing/services/p1-web-plan.test.ts > media_make: a website build 
+with a generation plan > is plan-refused when the piece has no plan, and spends 
+nothing 11ms
+ ✓ tests/marketing/services/p1-web-plan.test.ts > media_make: a website build 
+with a generation plan > is plan-refused while the plan is not signed 12ms
+ ✓ tests/marketing/services/web-build-submit.test.ts > artifact_submit: the we
+bsite build and its site checks > is refused when the built pages fail, and noth
+ing is stored 109ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > passes the door in its own website build 72ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > is refused in any other document's task 13ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > is refused for a piece that is not its own 13ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_make: the web deve
+loper > never judges, in a website build or anywhere 12ms
+ ✓ tests/marketing/services/web-build-submit.test.ts > artifact_submit: the we
+bsite build and its site checks > is refused where nothing is built 17ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > renders the shot route in its website build 52ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > is refused the scene and composition routes 12ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > is refused in any other document's task 14ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > media_render: the web de
+veloper > is refused for a piece that is not its own 11ms
+ ✓ tests/marketing/services/web-media-gates.test.ts > the picture routes > hav
+e no fallback: every need is Nano Banana 3 (4pc) 3ms
+ ✓ tests/marketing/services/p1-web-start.test.ts > the website build to a made
+ picture > lets the plan start while the build is in progress 6ms
+ ✓ tests/marketing/services/p1-web-start.test.ts > the website build to a made
+ picture > then accepts the web developer's make from the signed plan 48ms
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > starts from a signed production plan, as before 8ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > waits for the production plan when there is nothing else 1ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > starts the site's plan from the website build 3ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > never starts another piece's plan from the website build 0ms
+ ✓ tests/marketing/needs-any-of.test.ts > a generation plan starts from a buil
+d in progress > does not start from a production plan only in draft 0ms
+ ✓ tests/marketing/needs-any-of.test.ts > only one document has an alternative
+ > lists one `anyOf` in the whole lifecycle 0ms
+ ✓ tests/marketing/website-qa.test.ts > a website order from build to launch >
+ starts the quality report on a build draft 13ms
+ ✓ tests/marketing/website-qa.test.ts > a website order from build to launch >
+ starts the quality report on a build in-review 1ms
+ ✓ tests/marketing/website-qa.test.ts > a website order from build to launch >
+ is ready to launch once the report is signed off 1ms
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+ ✓ tests/marketing-art-website-grade.test.ts > grade > accepts a premium recor
+d with three rounds 11ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > accepts agency-scale wi
+th an authored .glb 3ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > refuses agency-scale wi
+th no authored 3D 2ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > refuses agency-scale wh
+ose 3D file is not a model 2ms
+ ✓ tests/marketing-art-website-grade.test.ts > grade > refuses a grade that is
+ not listed 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses premium w
+ith the loop skipped 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses premium w
+ith two rounds 3ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses rounds ou
+t of number 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a last ro
+und that is not accept 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses an early 
+round that accepts 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a round w
+ith one film 2ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a round w
+ith no reference film 1ms
+ ✓ tests/marketing-art-website-grade.test.ts > review loop > refuses a critiqu
+e by anyone but the quality-reviewer 1ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+
+DELETED CASES, this unit (website build), each with its reason
+
+- contract/tests/marketing-art-landing-page-build.test.ts "accepts the pack's
+  example": document deleted; website-build has its own same-named case.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a missing
+  platform": a field of the deleted document; website-build has no such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a budget that
+  is text": a field of the deleted document; website-build has no such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a lab LCP in
+  the wrong shape": a field of the deleted document; website-build has no such
+  field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects upkeep that
+  is not Money": a field of the deleted document; website-build has no such
+  field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a restore
+  point that is words": a field of the deleted document; website-build has no
+  such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a page
+  direction that is not listed": a field of the deleted document; website-build
+  has no such field.
+- contract/tests/marketing-art-landing-page-build.test.ts "rejects a client
+  approval dated before the document": shared envelope rule, still proven in
+  marketing-envelope.test.ts.
+- engine chain "starts the QA report when the build is submitted": replaced by
+  website-qa.test.ts: it now starts on the website build.
+- engine needs-any-of "starts from a landing page build of the same piece":
+  replaced by "starts the site's plan from the website build".
+- engine needs-any-of "does not start from the build of another piece": replaced
+  by "never starts another piece's plan".
+- runner tool-subsets "more than 30 releasing documents": replaced by the 30
+  exact names.
+
+Cases renamed to the website build (not deleted): the web-media-gates,
+needs-any-of "lists ... anyOf" and org-web-plan cases.
+
+DELETED CASES, earlier passes of this share, by file and count. Every name
+is in the commit given (git show <id> -- <file>).
+
+
+afabf4853f: email, WhatsApp, CLV, mix model and experiment packages removed (not
+  one of the five services, LEDGER 5di).
+    1  clv/tests/audit-run.test.ts
+    5  clv/tests/words.test.ts
+    5  connect-email/tests/audit-send.test.ts
+   11  connect-email/tests/deliver.test.ts
+    1  connect-email/tests/live.test.ts
+    6  connect-email/tests/proof.test.ts
+    4  connect-email/tests/review-claim.test.ts
+    3  connect-email/tests/review-once.test.ts
+   18  connect-email/tests/rules.test.ts
+    6  connect-email/tests/spf-redirect.test.ts
+    7  connect-whatsapp/tests/audit-send.test.ts
+    2  connect-whatsapp/tests/claim.test.ts
+   14  connect-whatsapp/tests/edges.test.ts
+    1  connect-whatsapp/tests/live.test.ts
+   10  connect-whatsapp/tests/proof.test.ts
+    1  connect-whatsapp/tests/review-once.test.ts
+    9  email-build/tests/email.test.ts
+    8  email-build/tests/premium.test.ts
+    9  experiment-stats/tests/advanced.test.ts
+    2  experiment-stats/tests/audit-bayes.test.ts
+    3  experiment-stats/tests/math.test.ts
+   12  experiment-stats/tests/readouts.test.ts
+    1  host-prod/tests/ledger-claim.test.ts
+    2  host-prod/tests/ledgers.test.ts
+    1  mix-model/tests/audit-run.test.ts
+    6  mix-model/tests/words.test.ts
+    1  site-deploy/tests/audit-dns-form.test.ts
+    1  site-forms/tests/rules.test.ts
+    1  site-forms/tests/submit.test.ts
+    1  tools/no-email-marketing.test.mjs
+
+715e4251b8: UGC, talent sign-up and card holds removed (not one of the five
+  services).
+    1  apps/web/tests/change-guard.test.ts
+    3  apps/web/tests/service-chats.test.ts
+    1  apps/web/tests/start.test.ts
+    1  apps/web/tests/talent-join-page.test.ts
+   14  apps/web/tests/talent-rules.test.ts
+    1  apps/web/tests/talent-save.test.ts
+    2  apps/web/tests/talent-services-closed.test.ts
+    6  contract/tests/marketing-product-ugc.test.ts
+    4  contract/tests/marketing-talent.test.ts
+    2  engine/tests/marketing/audit-time.test.ts
+    3  engine/tests/marketing/proposal.test.ts
+    1  engine/tests/marketing/round2-engine-holidays.test.ts
+   11  engine/tests/marketing/ugc-4gb.test.ts
+    7  engine/tests/marketing/ugc-rules.test.ts
+    2  marketing/tests/marketing/services/audit-billing.test.ts
+    1  marketing/tests/marketing/services/round2-ugc.test.ts
+   17  marketing/tests/marketing/services/ugc.test.ts
+   10  pay-stripe/tests/hold.test.ts
+    6  signup/tests/hold.test.ts
+    2  signup/tests/talent-not-orderable.test.ts
+    1  tools/prices.test.mjs
+    2  tools/rules-u09b.test.mjs
+
+6289b6842d: the not-offered price list removed: the price table alone says what
+  is sold.
+    2  engine/tests/marketing/proposal.test.ts
+    1  tools/prices.test.mjs
+
+24131369de: a removed id is now "no service", tested as such; old wording of the
+  unpriced item.
+    3  engine/tests/marketing/proposal.test.ts
+
+d458422d2e: cost model and conversion page spec removed; lists and counts
+  restated on five services.
+    1  marketing/tests/marketing/services/as1-host.test.ts
+    1  marketing/tests/marketing/services/intake-fields-parity.test.ts
+    1  marketing/tests/marketing/services/p1-web-start.test.ts
+    1  marketing/tests/marketing/services/p1-winplan.test.ts
+
+c4dd91b114: counts and "coming later" restated on five services.
+    1  signup/tests/parts.test.ts
+    1  signup/tests/study.test.ts

@@ -6,7 +6,8 @@
 // is a store line: code holds no Arabic of its own. No volume, rank or
 // difficulty number is made: none was measured, and the files say so.
 import {
-  marketingClientArabicLines, marketingClientArabicShown,
+  marketingClientArabicLines, marketingClientShownLines,
+  marketingClientArabicShown,
   marketingClientLine,
 } from "@payroll/contract";
 import { named, type BriefIn, type FindingIn, type Words }
@@ -36,7 +37,7 @@ export type ThemeSet = { site: string; at: string;
   note?: string; writeFor?: string[] };
 
 export const MIN_TERMS = 10;
-const store = () => new Set(marketingClientArabicLines("search")
+const store = () => new Set(marketingClientShownLines("search")
   .map((l) => l.id));
 const has = (id: string) => store().has(`client.search.${id}`);
 const sector = (id: string): Words => marketingClientLine(`sectors.${id}`);

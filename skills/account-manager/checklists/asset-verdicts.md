@@ -30,9 +30,8 @@ decide whether the file shows it was cleared.
   evidence file plus the approver's signature on this wording.
   A superlative ("most advanced", "best", "only") needs substantiation
   the regulator accepts; ask the officer before the creative runs.
-- **"Painless" and safety words** in a creator's voice: the creator
-  is not the approver. Returned; the creator is told the allowed
-  wording in writing by the client.
+- **"Painless" and safety words** in a spoken line: the speaker is not the
+  approver. Returned with the allowed wording.
 - **Patient or customer photos**: written consent from each person,
   for this use, this media and this term. "Verbal" consent is no
   consent: hold the post until it is written; the signed ones can go
@@ -40,8 +39,6 @@ decide whether the file shows it was cleared.
 - **Offers and discounts**: the permit reference, the dates and the
   terms in both languages. No reference, no live offer; the page can
   be built with the offer off.
-- **Press notes**: every claim is held to the same rule; a press note
-  is an advertisement when it carries a claim for sale.
 - **Automated replies** (a booking message): live once the Arabic is
   checked by automated readers and the text states no claim.
 - [!] **A line the client disputes**: no person is offered as a reader;

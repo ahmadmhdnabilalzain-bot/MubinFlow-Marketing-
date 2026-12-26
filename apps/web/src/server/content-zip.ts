@@ -1,12 +1,13 @@
 // The content package's download (LEDGER 4gl): once the order is paid
 // the client takes the finished posts and reels as one zip, organised
-// for any scheduling tool, and is told plainly that the agency does not
-// post them. A zip of stored entries, no dependency.
+// for any scheduling tool, and is told that approved posts are scheduled
+// on the accounts they connect (4ul). A zip of stored entries, no dependency.
 import { createHash } from "node:crypto";
 import rejected from "../../../../org/rejected-pieces.json" with {
   type: "json" };
 import { crc32 } from "node:zlib";
-import { marketingClientArabicShown, marketingClientLine }
+import { marketingClientArabicShown, marketingClientLine,
+  marketingClientLineHeld }
   from "@payroll/contract";
 
 export type ContentPiece = {
@@ -22,29 +23,35 @@ export type ContentPiece = {
 };
 type Entry = { name: string; data: Buffer };
 
-export const NOT_POSTED = "We make your content; we do not post it. Post "
-  + "it yourself, or load it into any scheduling tool you use: "
-  + "schedule.csv lists each piece with its day and platform.";
+export const HOW_POSTED = "Once you approve a post, we schedule it on "
+  + "the accounts you connect. These files are yours too: schedule.csv "
+  + "lists each piece with its day and platform.";
 
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
   .replace(/^-|-$/g, "") || "x";
 const cell = (s: string) => `"${s.replace(/"/g, '""').replace(/\r?\n/g,
   " ")}"`;
 
+const GUIDE = ["title", "inside", "folders", "schedule", "standin",
+  "steps_title", "step1", "step2", "step3", "own", "changes"];
+/** Whether every line of the guide has Arabic to be shown. */
+const wholeArabic = () => marketingClientArabicShown("social")
+  && !GUIDE.some((k) => marketingClientLineHeld(`social.guide.${k}`));
+
 const part = (k: string, l: "en" | "ar") =>
   marketingClientLine(`social.guide.${k}`)[l];
 
 /** How to use the package, in English and then in Arabic (4rs): what
- * is inside, the three steps to use a post, and that we do not post.
- * The Arabic follows once its group has its gate record (4me); until
- * then the guide is the English alone. */
+ * is inside, the steps to post one elsewhere, and what we schedule.
+ * The Arabic follows only when every line of it may be shown (4me,
+ * 4wa); until then the guide is the English alone. */
 export function usageGuide(arabic = true): string {
   const one = (l: "en" | "ar") => [part("title", l), "",
     part("inside", l) + ":", `- ${part("folders", l)}`,
     `- ${part("schedule", l)}`, `- ${part("standin", l)}`, "",
     part("steps_title", l) + ":", part("step1", l), part("step2", l),
     part("step3", l), "", part("own", l), part("changes", l)].join("\n");
-  if (!arabic || !marketingClientArabicShown("social")) {
+  if (!arabic || !wholeArabic()) {
     return `${one("en")}\n`;
   }
   return `${one("en")}\n\n${"=".repeat(40)}\n\n${one("ar")}\n`;
@@ -53,7 +60,7 @@ export function usageGuide(arabic = true): string {
 /** The files of the package, in folders one for each piece. */
 export function contentEntries(pieces: ContentPiece[]): Entry[] {
   const out: Entry[] = [{ name: "README.txt",
-    data: Buffer.from(`${NOT_POSTED}\n`) },
+    data: Buffer.from(`${HOW_POSTED}\n`) },
   { name: "usage-guide.txt", data: Buffer.from(usageGuide(
     !pieces.every((p) => p.arabic === false))) }];
   const both = pieces.some((p) => p.captionAr !== undefined);

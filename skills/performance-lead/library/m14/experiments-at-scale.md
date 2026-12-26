@@ -4,7 +4,7 @@ Verified: 2026-12-14. Read when a client or specialist runs more than
 a handful of tests a quarter, reads a result early, or reports ten
 "winners" from one campaign. Method for one test sits in
 [when to call a lift test][lift] and [geo test power][geo]; the
-statistics of a landing-page test sit in the cro-specialist pack.
+statistics of a landing-page test sit in the ppc-specialist pack.
 This file is the programme: how a performance lead stops false wins.
 
 ## Rules

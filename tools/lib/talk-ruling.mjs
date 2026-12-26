@@ -90,7 +90,8 @@ export async function confirmHad(r, t, spec, at, file) {
     const no = r.marketingTalkRefused(now, who, said, at());
     if (!no.ok) return no;
     now = no.talk;
-    if (askedBefore(now, who)) {
+    // n: after a release no new ruling yet marks the first question
+    if (n || askedBefore(now, who)) {
       return holding(now, who, `${who} still asks: ${said}`);
     }
     const got = await answered(now, spec, now, file);
@@ -166,8 +167,17 @@ export const SILENT = 'The one who asked gave no answer on the new work.';
 const sinceRelease = (t) => (t.turns ?? []).slice((t.turns ?? [])
   .findLastIndex((x) => x.released) + 1);
 
-const refusals = (t) => sinceRelease(t)
-  .filter((x) => x.refusal && !askerNo(t, x));
+const refusals = (t) => {
+  const now = sinceRelease(t);
+  return now.slice(now.findLastIndex((x) => x.reasked) + 1)
+    .filter((x) => x.refusal && !askerNo(t, x));
+};
+
+/** The talk with its missing confirmation to be asked afresh by a later
+ * run: the askings are new, the tries at the ruled work stay used. */
+export const reasked = (t, at) => ({ ...t, asks: {}, turns: [...t.turns,
+  { by: t.to, kind: 'event', text: 'The confirmation is asked again.', at,
+    reasked: true }] });
 
 /** A counted try's mark, either kind. */
 const isTry = (x) => x.text === TRIED || x.text === FREE_TRIED;
@@ -207,7 +217,8 @@ export const held = (t) => silentHeld(t) || (t.ruler !== undefined
  * `words` filed as `by`'s own turn. Called by the answer to the talk-held
  * alarm and nothing else; the caller saves what it gets. */
 export function reopen(t, words, by = 'person') {
-  if (!held(t)) {
+  // a run that died while asking again left the row and no refusal yet
+  if (!held(t) && !t.turns.at(-1)?.reasked) {
     throw new Error(`talk ${t.id} is not held: nothing to reopen`);
   }
   const text = String(words ?? '').trim();

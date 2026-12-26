@@ -62,6 +62,9 @@ test('a product name typed as words is written as its slot', async () => {
 
 /** A reader that faults "modules" until the card no longer says it. */
 const reader = (asked) => async (q) => {
+  if (/^Talk\./.test(q.system)) {
+    return { model: q.model, text: ruleSeat(q, 'It stands now.') };
+  }
   if (!/^Rule read/.test(q.system)) {
     asked.push(q);
     const card = JSON.parse(/\{[\s\S]*?\n?\}(?=\n\n## What)/.exec(
@@ -206,3 +209,12 @@ test('5dg: the last read is a talk, and its mended card goes on',
     assert.doesNotMatch(out[0].card.lead, /Smart modules/);
     assert.equal(rec.ruleReads['card-b-1'].talks[0].state, 'confirmed');
   });
+
+test('a correction is the writer\'s adjust step, not a review', async () => {
+  const { o, d, card } = await one();
+  const asked = [];
+  await meaningRead(o, [card], { ...d, ask: reader(asked) }, SEAT);
+  const corrections = asked.filter((q) => MEND.test(q.task));
+  assert.deepEqual(corrections.map((q) => [q.step, q.model]),
+    [['adjust', MODELS.sonnet]]);
+});

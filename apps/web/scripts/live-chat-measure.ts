@@ -14,7 +14,7 @@ import { withUsage } from "../src/server/usage-context";
 process.env["MF_JOBS_ROOT"] = fs.mkdtempSync(path.join(os.tmpdir(),
   "live-chat-jobs-"));
 const w = await jobWorld();
-const { agent, reviewer, reader } = runnerChatPeople("claude-sonnet-5-6",
+const { agent, reviewer, reader } = runnerChatPeople(
   path.resolve(import.meta.dirname, "../../.."));
 
 let t0 = 0, last = 0;

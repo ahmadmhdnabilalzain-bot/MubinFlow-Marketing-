@@ -1,4 +1,4 @@
-// The AI-visibility files of the search pack (LEDGER 4rw): llms.txt,
+// The AI-visibility files of the search pack (LEDGER 5di): llms.txt,
 // llms-full.txt, a 40-question audit sheet and a readiness score. They
 // are made only from pages the geo audit read: no page read, no file.
 // The sheet's five engine columns stay blank: we have not asked any

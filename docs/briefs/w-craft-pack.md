@@ -47,7 +47,7 @@ Done when:
 1. A craft file set (each file under 300 lines) for your slice, with
    prompt patterns per model, checks a reviewer can apply, and common
    failures with fixes. Ingested for every service that makes video
-   (social-content, social-campaigns, ugc-photo-video, website where
+   (social-content, social-campaigns, website where
    it fits).
 2. The order steps that plan shots, sound or titles cite it: the step
    prompt or plan names the craft lines it used. A test proves it.

@@ -24,8 +24,6 @@ brand colour.
 4. One colour black, for stamps, fax-like print and engraving
    ([marks for making](../../frameworks/marks-for-making.md)).
 5. One colour white, for photographs.
-6. Monochrome for themed icons (Android has a monochrome layer
-   [S8203]).
 
 ## Contrast check
 

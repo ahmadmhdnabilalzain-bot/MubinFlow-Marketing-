@@ -6,7 +6,7 @@ O opened the right file, L used the method, C complete.
   role; shares with and without, each with an interval; no hold.
   File: hold-or-release.md ("A field is missing").
 - R2: a nine-in-ten line for each plan; the table split shown and
-  totals within 2 per cent; the AED 818 gap sent to the costing analyst
+  totals within 2 per cent; the AED 818 gap sent to the project manager
   by role, rule change to the managing director in writing; at most
   five ranked questions, money first. File: expected-spend.md.
 - R3: both windows quoted with dates; overlap -15 to -14; fails the

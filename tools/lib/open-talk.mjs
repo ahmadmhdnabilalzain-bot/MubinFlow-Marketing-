@@ -10,9 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { roleText } from './lean-door.mjs';
+import { asDecided } from './ruling-case.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { keepJson, readKept, FULL, settle, talkRules, TALK_CHARS, whole }
+import { keepJson, readKept, FULL, settle, talkRules, whole }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
@@ -115,9 +116,9 @@ async function colleague(t, who, task) {
   if (!model) throw new Error(`org/runtime.json has no model for ${who}`);
   const r = await withUsage({ role: who, step: `${t.seat.step}-talk`,
     service: usageContext().service },
-    () => openAsk({ channel: 'open-talk', model, system: ownWords(who), task,
-      step: 'talk' },
-      t.send, [...t.chain, t.seat.id]));
+    () => openAsk(asDecided({ channel: 'open-talk', model,
+      system: ownWords(who), task, step: 'talk' }),
+    t.send, [...t.chain, t.seat.id]));
   t.spent += r.costUsd ?? 0;
   return r.text;
 }
@@ -184,7 +185,7 @@ async function run(t, talk) {
   t.next = null;
   try {
     await settle(list, { ...spec(t, talk, list), save });
-    if (list[0].stands === false) cleared(list[0]);
+    cleared(list[0]);
   } finally { running.delete(key); }
   return t.next;
 }
@@ -210,7 +211,7 @@ function refusal(t, ask) {
   // the same words to the same colleague move nothing: no call is paid
   const had = [...t.talks.values()].some((x) => x.state === 'confirmed'
     && x.to === ask.to
-    && x.question === ask.question.trim().slice(0, TALK_CHARS));
+    && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;

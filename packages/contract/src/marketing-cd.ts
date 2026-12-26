@@ -95,7 +95,7 @@ export type MarketingCdMath = { rows: MarketingCdRow[]; base: number;
 
 /** 5bb: on a website 2 to 4 words is the aim and no word count alone
  * refuses a headline; printed and advert kinds keep their own limit. */
-const WEBSITE_KINDS: readonly string[] = ["page", "card-page"];
+const WEBSITE_KINDS: readonly string[] = ["page"];
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 

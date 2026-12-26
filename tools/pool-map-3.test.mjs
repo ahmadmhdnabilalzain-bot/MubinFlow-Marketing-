@@ -43,7 +43,7 @@ test("1: every org/*.json and docs/standards file is in a list", () => {
   const out = loadMap(REPO).leftOut;
   for (const f of ["org/judging-hold.json", "org/seat-work.json",
     "org/prices.json", "org/pack-services.json",
-    "org/pack-file-services.json", "docs/direction/", "docs/owner/",
+    "org/pack-file-services.json", "docs/owner/",
     "docs/plan/", "HANDOVER.md", "agents/"]) {
     assert.ok(out.some((o) => o.match === f && o.why.length > 8), f);
   }
@@ -151,22 +151,22 @@ test("3: every pack of the map serves what 4on says", () => {
   const rule = (d) => m.sources.find((r) => r.match === d && !r.pattern);
   // replies are the ads management service's (4uo); the connect and
   // publishing route serves both social services (4un)
-  assert.deepEqual(rule("skills/community-manager").services,
+  assert.deepEqual(rule("skills/community").services,
     ["social-campaigns"]);
   assert.deepEqual(rule("skills/zernio").services,
     ["social-content", "social-campaigns"]);
   assert.ok(rule("skills/film-editor").services
-    .includes("ugc-photo-video"));
+    .includes("pictures-and-video"));
   assert.ok(!rule("skills/web-developer").services
-    .includes("ugc-photo-video"));
+    .includes("pictures-and-video"));
   assert.ok(!rule("skills/studio-catalogue").services.includes("seo-geo"));
 });
 
 test("planted: a pack in a service 4on does not name fails", () => {
   const m = map();
-  m.sources.find((r) => r.match === "skills/community-manager")
+  m.sources.find((r) => r.match === "skills/community")
     .services = ["social-content", "social-campaigns"];
-  assert.match(packFaults(REPO, m)[0], /community-manager: map says/);
+  assert.match(packFaults(REPO, m)[0], /community: map says/);
   const n = map();
   n.sources = n.sources.filter((r) => r.match !== "skills/zernio"
     || r.pattern);
@@ -175,11 +175,16 @@ test("planted: a pack in a service 4on does not name fails", () => {
 
 // ---- 4. a scoped file sits in its services only ----
 
-test("4: the 29 scoped files are in their services only", () => {
+// the pinned count is the files that org/pack-file-services.json gives a
+// narrower service scope than their pack; a pin moves only with a page
+test("4: the scoped files are in their services only", () => {
   assert.deepEqual(fileFaults(REPO, loadMap(REPO)), []);
   const rows = JSON.parse(read("org/pack-file-services.json")).packs;
-  assert.equal(Object.values(rows).flat().flatMap((r) => r.files).length,
-    29);
+  const scoped = Object.entries(rows).flatMap(([pack, list]) =>
+    list.flatMap((r) => r.files.map((f) =>
+      (f.startsWith("skills/") ? f : `skills/${pack}/${f}`))));
+  assert.equal(scoped.length, 16);
+  for (const f of scoped) assert.ok(fs.existsSync(path.join(REPO, f)), f);
   assert.ok(fs.existsSync(path.join(REPO, "pool/social-content",
     "craft/skills/copywriter/playbooks/social-captions.md")));
   assert.ok(!fs.existsSync(path.join(REPO, "pool/website",

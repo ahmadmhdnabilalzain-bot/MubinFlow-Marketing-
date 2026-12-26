@@ -133,7 +133,8 @@ test("A: the reviewer confirms the adjusted reply before it is sent",
 
 test("A: two rounds, then the manager rules and the ruling is sent",
   async () => {
-    const { log, runs } = await chat([no, no]);
+    // two noes, the ruling, then the reviewer's yes to the ruled reply
+    const { log, runs } = await chat([no, no, yes]);
     const [t] = log.rec[0].talks;
     assert.equal(kinds(t).filter((k) => k === "again").length, 2);
     assert.ok(kinds(t).includes("ruling"));
@@ -314,9 +315,9 @@ test("a new rule round keeps an open talk and lets the reader end it",
     const out = await mendRound({ role: "copywriter",
       sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
         path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
-      ask: async () => ({ model: "claude-opus-5-6", text:
-        '{"findings":[],"notes":[],"setAside":null,'
-        + '"words":"I read it again."}' }),
+      ask: async (q) => ({ model: "claude-opus-5-6", text:
+        q.system.startsWith("Talk.") ? '{"settled":true,"words":"Clear."}'
+          : '{"findings":[],"notes":[],"setAside":null}' }),
       write: async (d) => d,
       drafts: [{ id: "c1", text: "Ours, ready.", talks: [open] }] });
     const { record } = out.get("c1");

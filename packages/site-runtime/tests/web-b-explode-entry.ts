@@ -3,8 +3,13 @@
 // section) and gives the test hooks to read what the page shows: the
 // progress the block publishes, the label boxes, the outline switch,
 // and picture numbers from a screenshot.
+import { FrameMeter } from "../src/scenes/form";
 import { mountExplode, type ExplodeController } from "../src/web-b/explode";
 import type { Env } from "../src/capabilities";
+
+// The frame budget has its own tests. Here a slow software renderer must
+// not end the block half way through what these tests are about.
+FrameMeter.prototype.over = () => false;
 
 const q = new URLSearchParams(location.search);
 const rtl = q.get("rtl") === "1";

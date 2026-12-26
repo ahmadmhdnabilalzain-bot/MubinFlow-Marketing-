@@ -79,8 +79,7 @@ unverified projects, from "Upload API".
   16:9. Make 1920 x 1080.
 - Shorts: 2160 x 3840 recommended by YouTube, 640 px minimum height;
   9:16. Make 1080 x 1920.
-- Podcast playlists: 1:1.
-- JPG or PNG; up to 50 MB on desktop, 10 MB for podcast on mobile.
+- JPG or PNG; up to 50 MB on desktop.
 - A vertical video with a 16:9 custom thumbnail is replaced by an
   auto-generated 4:5 thumbnail on the home, explore and
   subscription pages, so design vertical content with a 9:16 cover.

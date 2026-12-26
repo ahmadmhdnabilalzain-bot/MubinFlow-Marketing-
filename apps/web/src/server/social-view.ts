@@ -200,7 +200,7 @@ export async function actOn(seat: Seat, client: string, order: string,
   return yes(true);
 }
 
-/** The split of the 16 videos the client chose; refused in words. */
+/** The split of the 12 videos the client chose; refused in words. */
 export async function chooseSplit(seat: Seat, client: string,
   order: string, motion: number, cinematic: number) {
   const s = await seatFor(seat, client, ["client-owner"]);

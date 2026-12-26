@@ -38,7 +38,7 @@ for (const [name, prompt] of shots) {
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   try {
     const got = await withUsage({ job, step: `cap-${name}`,
-      role: "media-generation", planId },
+      role: "generation-specialist", planId },
     () => m.runFalOp({ ...c, planId }, op));
     if (got.ok === false) { log.push(`${name}: ${got.message}`); continue; }
     fs.writeFileSync(path.join(out, `${name}.png`),

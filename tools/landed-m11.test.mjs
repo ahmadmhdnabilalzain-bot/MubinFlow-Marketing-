@@ -6,19 +6,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { choose }
-  from '../skills/community-manager/scripts/channel-chooser.mjs';
+  from '../skills/community/scripts/channel-chooser.mjs';
 import { capacity }
   from '../skills/account-manager/scripts/capacity-check.mjs';
 import { clock }
   from '../skills/account-manager/scripts/approval-clock.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
-const CM = 'skills/community-manager';
+const CM = 'skills/community';
 const AM = 'skills/account-manager';
 const cmFiles = ['posts-pins-and-starters', 'comment-section-tactics',
-  'content-formats', 'creators-and-ambassadors-inside',
-  'choosing-channel-and-tool', 'filter-lists-by-platform',
-  'playbook-run-a-member-content-month', 'worked-examples'];
+  'content-formats',
+  'filter-lists-by-platform',
+  'worked-examples'];
 const amFiles = ['client-crisis-desk', 'capacity-promising',
   'client-workspace', 'choosing-by-client-type', 'choosing-report-format',
   'choosing-scope-option', 'playbook-run-a-client-crisis-desk',
@@ -36,9 +36,8 @@ test('files exist, are linked from their index and under the cap', () => {
 });
 
 test('method files carry a Choosing section', () => {
-  const methods = [...cmFiles.slice(0, 6).map((f) => `${CM}/library/m11/${f}`),
+  const methods = [...cmFiles.slice(0, 4).map((f) => `${CM}/library/m11/${f}`),
     ...amFiles.slice(0, 6).map((f) => `${AM}/library/m11/${f}`),
-    `${CM}/library/m11/playbook-run-a-member-content-month`,
     `${AM}/library/m11/playbook-run-a-client-crisis-desk`];
   for (const m of methods) {
     assert.match(read(`${m}.md`), /^## Choosing/m, m);
@@ -63,7 +62,7 @@ test('sources S11000 to S11003 are registered', () => {
 });
 
 test('30 or more questions, a third expert, 8 or more selection', () => {
-  const qs = read('evals/community-manager/m11-questions.md')
+  const qs = read('evals/community/m11-questions.md')
     + read('evals/account-manager/m11-questions.md');
   const heads = qs.match(/^### Q\d+.*$/gm);
   assert.ok(heads.length >= 30, `${heads.length}`);
@@ -85,7 +84,6 @@ test('the scripts give the documented answers', () => {
 test('craft maps show no thin or missing topic for these lines', () => {
   const am = read('docs/assessment/craft-map/account-manager.md');
   assert.match(am, /Topics: 65\. Held: 65\. Thin: 0\. Missing: 0\./);
-  const cm = read('docs/assessment/craft-map/community-manager.md');
+  const cm = read('docs/assessment/craft-map/community.md');
   assert.match(cm, /- Held: 70\n- Thin: 0\n- Missing: 0/);
-  assert.ok(cm.includes('library/m11/choosing-channel-and-tool.md'));
 });

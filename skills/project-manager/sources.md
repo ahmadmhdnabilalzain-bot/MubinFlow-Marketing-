@@ -669,15 +669,6 @@
 - tier: P
 - supports: blameless review; defined triggers; actions tracked
 
-## S15512
-- title: Managing incidents
-- publisher: Google SRE Book
-- url: https://sre.google/sre-book/managing-incidents/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: named roles, a living record, explicit handoff
-
 ## S34800
 - title: DOE Earned Value Management System Implementation Guide (V2.0),
   Guideline 27 (maintain estimate at completion) and Guideline 7 (earned

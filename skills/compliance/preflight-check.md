@@ -2,7 +2,7 @@
 
 Run this on every item before it is published, sent, scheduled or
 paid for: advert, post, story, email, SMS, WhatsApp template, landing
-page, creator brief, giveaway. The record it produces is the evidence
+page, giveaway. The record it produces is the evidence
 that the check happened. A fail at any gate stops the item; it does
 not become a note for later.
 

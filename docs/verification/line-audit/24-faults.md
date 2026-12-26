@@ -172,7 +172,7 @@ Line numbers are those of the text as read.
   Said: Plan, settings, readout, decision and next test, to the managing
   director.
   Now: Plan, settings, readout, decision and next test, to the performance-lead.
-  Why: org.json: the CRO specialist reports to the performance-lead
+  Why: org.json: the Conversion Specialist reports to the performance-lead
 - skills/cro-specialist/playbooks/experiment-plan.md, line 45.
   Said: 8. QA the variants on phone and desktop, English and Arabic, with the
   events firing.
@@ -394,7 +394,7 @@ Line numbers are those of the text as read.
   Why: an agent cannot know who Tharwa is
 - skills/copywriter/tools.md, line 145.
   Other units: tools.md of copywriter, seo-specialist, graphic-designer,
-  ppc-specialist, account-manager, arabic-editor, crm-email-specialist,
+  ppc-specialist, account-manager, arabic-editor, crm-email,
   social-media-manager say site_look gives twelve looks and six at a rival;
   code has 120 and 30.
 - skills/cro-specialist/tools.md, line 82.

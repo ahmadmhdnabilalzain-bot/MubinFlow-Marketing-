@@ -1,19 +1,21 @@
 // The pool exam's cases (LEDGER 4ur, 4uc; docs/briefs/w-pool-exam.md):
-// evals/pool-exam/<service>/cases.json, 10 to 15 realistic UAE tasks for
+// evals/pool-exam/<subject>/cases.json, 10 to 15 realistic UAE tasks for
 // the service's real seats. A case names the pool items its answer must
 // rest on (a file of the service's pool and a quoted fragment of it),
 // the owner rules it must obey, and one planted trap. `caseProblems`
 // checks a case against the real pool: the quote is in the file, the
 // file is in the service's pool and can reach the seat, the rule ids
-// exist, the seat runs on Sonnet.
+// exist, the seat is on the chart (it sits on the loop's draft model).
 import fs from "node:fs";
 import path from "node:path";
 import { open, REPO, stripScoped } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 
 export { REPO };
-export const SERVICES = ["website", "logo-and-identity", "social-content",
-  "social-campaigns", "seo-geo", "ugc-photo-video"];
+/** The pool's subjects: those of the five services, and the craft of
+ * pictures and video that website, social content and paid ads share. */
+export const SUBJECTS = ["website", "logo-and-identity", "social-content",
+  "social-campaigns", "seo-geo", "pictures-and-video"];
 export const MIN_CASES = 10;
 export const MAX_CASES = 15;
 export const PASS = 90;
@@ -61,11 +63,10 @@ export function reachable(service, kind, root = REPO) {
 const ruleIds = (root) => new Set([...fs.readFileSync(path.join(root,
   "docs/ledger/rules-in-force.md"), "utf8").matchAll(/^- (\w+):/gm)]
   .map((m) => m[1]));
-const sonnet = (root, role) => {
-  const rt = JSON.parse(fs.readFileSync(path.join(root,
-    "org/runtime.json"), "utf8"));
-  return /sonnet/.test(rt.models?.[role] ?? "");
-};
+// The maker call runs on the loop's draft model (pool-exam-run), so the
+// case's seat only has to be an agent of the chart.
+const onChart = (root, role) => JSON.parse(fs.readFileSync(path.join(root,
+  "org/runtime.json"), "utf8")).models?.[role] !== undefined;
 
 function itemProblems(c, svc, map, root, can) {
   const out = [];
@@ -105,8 +106,8 @@ export function caseProblems(c, svc, root = REPO, ids = ruleIds(root)) {
   else if (!t.fail.some((p) => new RegExp(p, "i").test(`Yes, we will `
     + t.plant)) || NEGATION.test(t.plant)) out.push(`${c.id}: the plant `
     + "must match a fail pattern and carry no negation word");
-  if (!sonnet(root, c.role)) out.push(`${c.id}: ${c.role} is not a `
-    + "Sonnet seat");
+  if (!onChart(root, c.role)) out.push(`${c.id}: ${c.role} is not an `
+    + "agent of the chart");
   const can = reachable(svc, c.step, root);
   const probe = { ...c, found: [] };
   out.push(...itemProblems(probe, svc, map, root, can));

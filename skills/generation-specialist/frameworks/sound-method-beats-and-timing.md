@@ -7,8 +7,8 @@ that tells a video model what is heard and when, the slots a voice must
 fit, and how clips and sound join. Method and routes:
 [sound method](sound-method.md). Numbers on the mix are in
 [loudness](sound-method-loudness.md); the finer rules of beat grids and
-pace are in the sound-designer's frameworks
-(`../../sound-designer/frameworks/beat-grid-and-sync.md`,
+pace are in the sound-design pack's frameworks
+(`../../sound-design/frameworks/beat-grid-and-sync.md`,
 `pace-and-breath.md`). Marked [judgment] where the number is ours.
 
 ## Sound beats
@@ -24,8 +24,8 @@ viewer notices. A 15 s film has four to six, never one per cut.
    visible change.
 3. **Line**: the one spoken or sung idea. One line per film beat; a
    key word on the turn.
-4. **Hit**: an impact or sting. At most one accent per 3 s [sound
-   designer principle 5].
+4. **Hit**: an impact or sting. At most one accent per 3 s [sound-design
+   principle 5].
 5. **Silence**: the half-beat when sound stops. Use once or twice; a
    silence needs a picture that holds it.
 6. **Out**: the end. Music ends on a beat or a bar line with a tail of
@@ -92,7 +92,7 @@ speech, no subtitles."
 A voice is made apart and must fit a slot measured in seconds.
 
 1. Set the slot from the shot list: start frame and end frame of the
-   line, from the sound-designer's
+   line, from the sound-design pack's
    `pace-and-breath.md`.
 2. Write the script as spoken ([Arabic voice](sound-method-arabic-voice.md)
    for the Arabic rules). A 15 s film carries about 30 to 38 English

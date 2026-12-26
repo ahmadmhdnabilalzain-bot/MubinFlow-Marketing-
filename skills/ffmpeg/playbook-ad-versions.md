@@ -20,7 +20,7 @@ a platform that publishes a new rule outranks this file.
 
 The approved master; the media plan's matrix of placement, ratio and
 length; the spec file per platform; the loudness target for ads from
-the sound designer; the caption files; the end-card artwork.
+the film editor; the caption files; the end-card artwork.
 
 ## Steps
 

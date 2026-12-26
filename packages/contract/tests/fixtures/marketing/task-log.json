@@ -97,8 +97,8 @@
         {
           "n": 8,
           "taskId": "T14",
-          "artifactId": "landing-page-spec",
-          "owner": "cro-specialist",
+          "artifactId": "website-brief",
+          "owner": "account-manager",
           "from": "queued",
           "to": "in-progress"
         },
@@ -137,8 +137,8 @@
         {
           "n": 13,
           "taskId": "T14",
-          "artifactId": "landing-page-spec",
-          "owner": "cro-specialist",
+          "artifactId": "website-brief",
+          "owner": "account-manager",
           "from": "in-progress",
           "to": "in-review"
         }

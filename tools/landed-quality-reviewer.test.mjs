@@ -11,8 +11,6 @@ import { nineInTen } from
   "../skills/quality-reviewer/scripts/nine-in-ten.mjs";
 import { flashWindow } from
   "../skills/quality-reviewer/scripts/flash-window.mjs";
-import { creatorPrice, shootPrice } from
-  "../skills/quality-reviewer/scripts/creator-price.mjs";
 
 const ROOT = "skills/quality-reviewer";
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
@@ -61,10 +59,6 @@ const FIXES = [
     ["platform re-encode flash test", "not checked: platform re-encode",
       "scripts/flash-window.mjs"],
     "platform re-encode flash test"],
-  ["F9", "checklists/creator-piece.md",
-    ["creator margin tiers", "scripts/creator-price.mjs",
-      "due on success"],
-    "creator margin tiers"],
 ];
 
 for (const [id, file, phrases, routerWord] of FIXES) {
@@ -93,7 +87,7 @@ test("F5: accept-rows refuses 'accept with a note'", () => {
 test("Router names the playbook for each task", () => {
   const s = flat("SKILL.md");
   for (const w of ["call to prayer", "disagree", "known failure", "bleed",
-    "two instruments", "colour reading", "creator price", "payout"]) {
+    "two instruments", "colour reading"]) {
     assert.ok(s.includes(w), `SKILL.md Router lacks "${w}"`);
   }
 });
@@ -155,8 +149,3 @@ test("flash-window: edge at exactly one second", () => {
   assert.equal(flashWindow(25, [0, 5, 10, 25]).verdict, "pass");
 });
 
-test("creator-price: tiers, not x5; shoot plus 20 per cent", () => {
-  assert.equal(creatorPrice(3000).client, 3600);
-  assert.equal(creatorPrice(450).client, 540);
-  assert.equal(shootPrice([1000, 500]).client, 1800);
-});

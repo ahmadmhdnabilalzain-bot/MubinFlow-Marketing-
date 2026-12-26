@@ -120,7 +120,7 @@ document richer ones, read on 2026-12-14:
 - **Adstock** (carry-over). Robyn's geometric form adds a share
   `theta` of last week's effect to this week's, so the long-run sum
   is 1 / (1 - theta): theta 0.75 inflates spend four times. Its
-  anecdotal weekly ranges: television 0.3 to 0.8, out-of-home, print
+  anecdotal weekly ranges: television 0.3 to 0.8, outdoor, print
   and radio 0.1 to 0.4, digital 0.0 to 0.3 [S14317]. Robyn also
   offers Weibull forms for a lagged peak, which suit long purchase
   windows such as property or cars [S14317].

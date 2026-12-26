@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ebac42b2ad",
+   "hash":"h948d1c0fab",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "ambition-index.md",
-   "hash":"613c257960",
+   "hash":"h613c257960",
    "tags":[
    "ambition","library","strategy","read","index","vision","every",
    "first"
@@ -28,9 +28,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c5fd4cb54a",
+   "hash":"h03ba2d6ceb",
    "tags":[
-   "support","https","published","publisher","retrieved","tier","title",
+   "support","title","https","published","publisher","retrieved","tier",
    "google"
   ],"sections":[
    [1,1,"Sources"],
@@ -75,123 +75,106 @@
    [314,2,"S48"],
    [324,2,"S49"],
    [336,2,"S50"],
-   [346,2,"S51"],
-   [356,2,"S52"],
-   [366,2,"S53"],
-   [376,2,"S54"],
-   [387,2,"S55"],
-   [397,2,"S56"],
-   [405,2,"S57"],
-   [415,2,"S58"],
-   [425,2,"S59"],
-   [434,2,"S60"],
-   [444,2,"S61"],
-   [454,2,"S62"],
-   [465,2,"S63"],
-   [475,2,"S64"],
-   [485,2,"S65"],
-   [495,2,"S66"],
-   [505,2,"S67"],
-   [515,2,"S68"],
-   [525,2,"S69"],
-   [535,2,"S70"],
-   [545,2,"S71"],
-   [555,2,"S72"],
-   [565,2,"S73"],
-   [573,2,"S74"],
-   [582,2,"S75"],
-   [591,2,"S76"],
-   [600,2,"S77"],
-   [609,2,"S78"],
-   [618,2,"S79"],
-   [627,2,"S80"],
-   [636,2,"S6400"],
-   [645,2,"S6401"],
-   [654,2,"S6402"],
-   [663,2,"S6403"],
-   [671,2,"S6404"],
-   [680,2,"S6405"],
-   [689,2,"S6406"],
-   [698,2,"S6407"],
-   [707,2,"S6408"],
-   [715,2,"S6409"],
-   [724,2,"S6410"],
-   [732,2,"S6411"],
-   [740,2,"S6412"],
-   [748,2,"S6413"],
-   [757,2,"S6414"],
-   [765,2,"S6415"],
-   [773,2,"S6416"],
-   [782,2,"S6417"],
-   [790,2,"S6418"],
-   [798,2,"S6419"],
-   [806,2,"S6420"],
-   [814,2,"S6421"],
-   [823,2,"S6422"],
-   [832,2,"S6423"],
-   [841,2,"S6424"],
-   [850,2,"S6425"],
-   [858,2,"S6426"],
-   [866,2,"S6427"],
-   [876,2,"S9200"],
-   [887,2,"S9201"],
-   [897,2,"S9202"],
-   [906,2,"S9203"],
-   [915,2,"S9204"],
-   [924,2,"S9205"],
-   [933,2,"S9206"],
-   [941,2,"S9207"],
-   [950,2,"S9208"],
-   [959,2,"S9209"],
-   [968,2,"S9210"],
-   [978,2,"S11320"],
-   [990,2,"S11321"],
-   [1000,2,"S11322"],
-   [1010,2,"S11323"],
-   [1020,2,"S11324"],
-   [1030,2,"S11325"],
-   [1040,2,"S13530"],
-   [1052,2,"S13531"],
-   [1063,2,"S13532"],
-   [1074,2,"S13533"],
-   [1084,2,"S15700"],
-   [1093,2,"S15701"],
-   [1102,2,"S15702"],
-   [1111,2,"S15703"],
-   [1120,2,"S15704"],
-   [1129,2,"S15705"],
-   [1138,2,"S15706"],
-   [1147,2,"S15707"],
-   [1156,2,"S15708"],
-   [1165,2,"S15709"],
-   [1174,2,"S18300"],
-   [1184,2,"S18301"],
-   [1194,2,"S18302"],
-   [1204,2,"S18303"],
-   [1214,2,"S18304"],
-   [1224,2,"S18305"],
-   [1233,2,"S18306"],
-   [1243,2,"S18307"],
-   [1254,2,"S18308"],
-   [1264,2,"S19600"],
-   [1275,2,"S19601"],
-   [1286,2,"S19602"],
-   [1297,2,"S19603"],
-   [1309,2,"S19604"],
-   [1320,2,"S19605"],
-   [1332,2,"S19606"],
-   [1346,2,"S19607"],
-   [1357,2,"S19608"],
-   [1370,2,"S19609"],
-   [1382,2,"S19610"],
-   [1394,2,"S35400"]
+   [346,2,"S52"],
+   [356,2,"S53"],
+   [366,2,"S58"],
+   [376,2,"S59"],
+   [385,2,"S61"],
+   [395,2,"S62"],
+   [406,2,"S63"],
+   [416,2,"S64"],
+   [426,2,"S65"],
+   [436,2,"S66"],
+   [446,2,"S67"],
+   [456,2,"S68"],
+   [466,2,"S69"],
+   [476,2,"S70"],
+   [486,2,"S71"],
+   [496,2,"S72"],
+   [506,2,"S73"],
+   [514,2,"S74"],
+   [523,2,"S75"],
+   [532,2,"S76"],
+   [541,2,"S77"],
+   [550,2,"S78"],
+   [559,2,"S79"],
+   [568,2,"S80"],
+   [577,2,"S6400"],
+   [586,2,"S6401"],
+   [595,2,"S6402"],
+   [604,2,"S6403"],
+   [612,2,"S6404"],
+   [621,2,"S6405"],
+   [630,2,"S6406"],
+   [639,2,"S6407"],
+   [648,2,"S6408"],
+   [656,2,"S6409"],
+   [665,2,"S6410"],
+   [673,2,"S6411"],
+   [681,2,"S6412"],
+   [689,2,"S6413"],
+   [698,2,"S6414"],
+   [706,2,"S6415"],
+   [714,2,"S6416"],
+   [723,2,"S6417"],
+   [731,2,"S6418"],
+   [739,2,"S6419"],
+   [747,2,"S6420"],
+   [755,2,"S6421"],
+   [764,2,"S6422"],
+   [773,2,"S6423"],
+   [782,2,"S6424"],
+   [791,2,"S6425"],
+   [799,2,"S6426"],
+   [807,2,"S6427"],
+   [817,2,"S9200"],
+   [828,2,"S9206"],
+   [836,2,"S9208"],
+   [845,2,"S11320"],
+   [857,2,"S11321"],
+   [867,2,"S11322"],
+   [877,2,"S11323"],
+   [887,2,"S11324"],
+   [897,2,"S11325"],
+   [907,2,"S13530"],
+   [919,2,"S13531"],
+   [930,2,"S13532"],
+   [941,2,"S13533"],
+   [951,2,"S15700"],
+   [960,2,"S15701"],
+   [969,2,"S15702"],
+   [978,2,"S15703"],
+   [987,2,"S15704"],
+   [996,2,"S15705"],
+   [1005,2,"S15706"],
+   [1014,2,"S15707"],
+   [1023,2,"S15708"],
+   [1032,2,"S15709"],
+   [1041,2,"S18300"],
+   [1051,2,"S18301"],
+   [1061,2,"S18302"],
+   [1071,2,"S18303"],
+   [1081,2,"S18304"],
+   [1091,2,"S18305"],
+   [1100,2,"S18306"],
+   [1110,2,"S18308"],
+   [1120,2,"S19601"],
+   [1131,2,"S19602"],
+   [1142,2,"S19603"],
+   [1154,2,"S19605"],
+   [1166,2,"S19606"],
+   [1180,2,"S19607"],
+   [1191,2,"S19608"],
+   [1204,2,"S19609"],
+   [1216,2,"S19610"],
+   [1228,2,"S35400"]
   ]},
   {"file":
    "submitting.md",
-   "hash":"0b8b8831de",
+   "hash":"h03bbb90616",
    "tags":[
    "account-manager","document","for-review","submitting","body","task",
-   "artifact","client's"
+   "social-media-manager","artifact"
   ],"sections":[
    [1,1,"Submitting, hand-offs and escalations"],
    [7,2,"1. Look up the signer, then choose as"],
@@ -201,7 +184,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"b11fc741ba",
+   "hash":"hb11fc741ba",
    "tags":[
    "forecasts","google","search","shows","impressions","keyword","tools",
    "account"
@@ -220,9 +203,10 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"4072c447bf",
+   "hash":"h9508bd7a24",
    "tags":[
-   "million","data","date","planning","skill","client's","market","packs"
+   "million","data","date","client's","planning","market","skill",
+   "whatsapp"
   ],"sections":[
    [1,1,"UAE: how the market changes strategy"],
    [10,2,"People and segments"],
@@ -233,13 +217,13 @@
    [97,2,"Rules that shape strategy"],
    [124,2,"Benchmarks when UAE data is scarce"],
    [133,2,"Shared packs for wider plans"],
-   [144,2,"Data law, pricing and AI notes"]
+   [140,2,"Data law, pricing and AI notes"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "arabic-automated-checks.md",
-   "hash":"20a074e54f",
+   "hash":"h20a074e54f",
    "tags":[
    "risk","checks","line","residual","arabic","owner","read","survey"
   ],"sections":[
@@ -250,7 +234,7 @@
   ]},
   {"file":
    "figures-not-given.md",
-   "hash":"a14c5a5944",
+   "hash":"ha14c5a5944",
    "tags":[
    "rate","needed","assumption","cent","cost","margin","show-up","booked"
   ],"sections":[
@@ -262,7 +246,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"5317e2c671",
+   "hash":"h4d8439ffac",
    "tags":[
    "arabic","carry","checked","date","line","appear","claims","every"
   ],"sections":[
@@ -277,7 +261,7 @@
   ]},
   {"file":
    "review-checks.md",
-   "hash":"cdd2aafc04",
+   "hash":"hcdd2aafc04",
    "tags":[
    "client","questions","channel","answered","document","every","figure",
    "holds"
@@ -290,7 +274,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"d73874782a",
+   "hash":"h27229151bd",
    "tags":[
    "document","dossier's","strategy","audience","choice","holds","names",
    "note"
@@ -301,7 +285,7 @@
  {"dir":"examples","files":[
   {"file":
    "audience-survey-daleel-home-care.md",
-   "hash":"7645f436c0",
+   "hash":"h7645f436c0",
    "tags":[
    "month","form","arabic","call","client","poll","research","stop"
   ],"sections":[
@@ -316,7 +300,7 @@
   ]},
   {"file":
    "borrowed-ratio-khayal-furniture.md",
-   "hash":"a8d3cc67dc",
+   "hash":"ha8d3cc67dc",
    "tags":[
    "entry","brands","award","benchmarked","case","cent","furniture",
    "khayal"
@@ -331,18 +315,18 @@
   ]},
   {"file":
    "calendar-shift-nujum-tutoring.md",
-   "hash":"824825f4bf",
+   "hash":"hb7051d1b3f",
    "tags":[
-   "february","march","days","month","year","cent","last","playbooks"
+   "february","march","days","month","year","cent","last","roadmap"
   ],"sections":[
    [1,1,"Example: calendar shift check, Nujum Tutoring"],
-   [10,2,"The strategy and its roadmap"],
-   [22,2,"The check"],
-   [39,2,"Re-weighting"]
+   [9,2,"The strategy and its roadmap"],
+   [21,2,"The check"],
+   [38,2,"Re-weighting"]
   ]},
   {"file":
    "competitor-watch-daleel.md",
-   "hash":"0490e61171",
+   "hash":"h0490e61171",
    "tags":[
    "monthly","read","rayyan","change","page","price","sanad","review"
   ],"sections":[
@@ -360,23 +344,8 @@
    [181,2,"Hand-off"]
   ]},
   {"file":
-   "creator-programme-rimal-roastery.md",
-   "hash":"e0885b481d",
-   "tags":[
-   "posts","creator","cent","days","checks","cost","permit","product"
-  ],"sections":[
-   [1,1,"Creator programme: Rimal Roastery (fictional)"],
-   [9,2,"Decision"],
-   [15,2,"Budget (month 2 to 4)"],
-   [24,2,"Shortlist rules"],
-   [30,2,"Contract list (per creator)"],
-   [40,2,"Measures and decisions"],
-   [52,2,"Hand-offs"],
-   [58,2,"Risk"]
-  ]},
-  {"file":
    "dossier-daleel-home-care.md",
-   "hash":"bfc8bb1ade",
+   "hash":"hc4911b611b",
    "tags":[
    "known","jobs","export","review","calls","contracts","month","price"
   ],"sections":[
@@ -397,7 +366,7 @@
   ]},
   {"file":
    "dossier-website-only-wadi-dental.md",
-   "hash":"fa325b3a62",
+   "hash":"h850521ed79",
    "tags":[
    "known","booked","read","owner","page","public","site","price"
   ],"sections":[
@@ -417,23 +386,8 @@
    [162,2,"Hand-off"]
   ]},
   {"file":
-   "effectiveness-case-rimal-roastery.md",
-   "hash":"e4714258ed",
-   "tags":[
-   "illustrative","monthly","orders","caused","cent","flow","list",
-   "reorder"
-  ],"sections":[
-   [1,1,"Example: effectiveness case, Rimal Roastery"],
-   [12,2,"1. Challenge and objectives"],
-   [20,2,"2. Insight and strategy"],
-   [27,2,"3. The idea and its execution"],
-   [33,2,"4. Results (illustrative)"],
-   [48,2,"5. Evidence and limits"],
-   [60,2,"What the strategist hands over"]
-  ]},
-  {"file":
    "forecast-gates-tamr-meal-box.md",
-   "hash":"3f129e4647",
+   "hash":"h3f129e4647",
    "tags":[
    "month","budget","cost","customer","trial","read","base","cent"
   ],"sections":[
@@ -445,7 +399,7 @@
   ]},
   {"file":
    "launch-uncertain-date-marjan-dunes.md",
-   "hash":"86b3be31c2",
+   "hash":"h45425d763c",
    "tags":[
    "date","licence","gates","tournament","pack","booked","days",
    "february"
@@ -463,7 +417,7 @@
   ]},
   {"file":
    "odds-and-reach-badiya-tours.md",
-   "hash":"683fc18d4f",
+   "hash":"h683fc18d4f",
    "tags":[
    "reach","costed","odds","test","cell","date","families","half"
   ],"sections":[
@@ -472,40 +426,29 @@
    [34,2,"Costed reach test"]
   ]},
   {"file":
-   "offline-plan-daleel-home-care.md",
-   "hash":"fa8ab9340b",
-   "tags":[
-   "plan","weeks","books","branded","calls","creative","dhabi","first"
-  ],"sections":[
-   [1,1,"Offline plan: Daleel Home Care (fictional)"],
-   [9,2,"Job and test"],
-   [13,2,"Plan"],
-   [24,2,"Measures"],
-   [31,2,"Risks"]
-  ]},
-  {"file":
    "pillars-tharwa-advisory.md",
-   "hash":"e3d1ff32e9",
+   "hash":"hbe7b7313bb",
    "tags":[
-   "client","partner","pillars","month","posts","ideas","call","cases"
+   "client","pillars","posts","ideas","month","partner","cases",
+   "checklists"
   ],"sections":[
    [1,1,"Content pillars (content-pillars)"],
-   [18,2,"Purpose and mix"],
-   [41,2,"Pillars"],
-   [51,3,"Pillar A, \"What changed and what you must do\""],
-   [67,3,"Pillar B, \"Inside a month-end close\""],
-   [77,3,"Pillar C, \"Founder money questions\""],
-   [88,3,"Pillar D, \"How we work\""],
-   [101,2,"Campaign ideas"],
-   [123,2,"Test slate"],
-   [129,2,"Voice notes"],
-   [138,2,"Not making"],
-   [145,2,"Open items"],
-   [153,2,"Hand-off"]
+   [17,2,"Purpose and mix"],
+   [39,2,"Pillars"],
+   [49,3,"Pillar A, \"What changed and what you must do\""],
+   [64,3,"Pillar B, \"Inside a month-end close\""],
+   [74,3,"Pillar C, \"Founder money questions\""],
+   [85,3,"Pillar D, \"How we work\""],
+   [98,2,"Campaign ideas"],
+   [113,2,"Test slate"],
+   [119,2,"Voice notes"],
+   [128,2,"Not making"],
+   [135,2,"Open items"],
+   [143,2,"Hand-off"]
   ]},
   {"file":
    "plan-for-a-non-marketer-noor-bakery.md",
-   "hash":"3d70b783ef",
+   "hash":"hc5e9c15d3a",
    "tags":[
    "pictures","piece","pieces","carousels","instagram","order","reels",
    "cakes"
@@ -518,7 +461,7 @@
   ]},
   {"file":
    "replan-lamsa-pilates.md",
-   "hash":"cebae8a0ae",
+   "hash":"hcebae8a0ae",
    "tags":[
    "days","arabic","pages","referral","step","pack","programme","booking"
   ],"sections":[
@@ -533,66 +476,66 @@
   ]},
   {"file":
    "roadmap-daleel-home-care.md",
-   "hash":"c2875ce0f3",
+   "hash":"h8fa419d6ae",
    "tags":[
    "test","owner","reviews","rule","booked","calls","capacity","date"
   ],"sections":[
    [1,1,"90-day roadmap (roadmap-90d)"],
-   [16,2,"Quarter"],
-   [24,2,"Phase 1: foundations"],
-   [38,2,"Phase 2: launch"],
-   [65,2,"Phase 3: optimise"],
-   [81,2,"Calendar overlay"],
-   [94,2,"Critical path"],
-   [98,2,"Review rhythm"],
-   [107,2,"Open items"],
-   [117,2,"Hand-off"]
+   [15,2,"Quarter"],
+   [23,2,"Phase 1: foundations"],
+   [37,2,"Phase 2: launch"],
+   [64,2,"Phase 3: optimise"],
+   [80,2,"Calendar overlay"],
+   [93,2,"Critical path"],
+   [97,2,"Review rhythm"],
+   [106,2,"Open items"],
+   [116,2,"Hand-off"]
   ]},
   {"file":
    "strategy-rimal-roastery.md",
-   "hash":"97d4523c86",
+   "hash":"h1cb50b3f83",
    "tags":[
    "customers","revenue","cost","order","page","month","subscriptions",
    "table"
   ],"sections":[
    [1,1,"Marketing strategy (marketing-strategy)"],
-   [21,2,"Page one: the strategy on a page"],
-   [50,2,"Objectives and KPI tree"],
-   [95,2,"Audience and positioning"],
-   [125,2,"Journey and channel plan"],
-   [157,2,"Brand and activation balance"],
-   [163,2,"Budget and forecast"],
-   [223,2,"Offer and pricing"],
-   [229,2,"Test-and-learn agenda"],
-   [254,2,"Reporting rhythm"],
-   [259,2,"Open items"],
-   [268,2,"Hand-off"]
+   [20,2,"Page one: the strategy on a page"],
+   [49,2,"Objectives and KPI tree"],
+   [94,2,"Audience and positioning"],
+   [124,2,"Journey and channel plan"],
+   [155,2,"Brand and activation balance"],
+   [161,2,"Budget and forecast"],
+   [221,2,"Offer and pricing"],
+   [227,2,"Test-and-learn agenda"],
+   [252,2,"Reporting rhythm"],
+   [257,2,"Open items"],
+   [266,2,"Hand-off"]
   ]},
   {"file":
    "strategy-sahaab-clinic.md",
-   "hash":"3975d761e2",
+   "hash":"h4038d22a74",
    "tags":[
    "booked","table","rate","search","month","cost","reviews","page"
   ],"sections":[
    [1,1,"Marketing strategy (marketing-strategy)"],
-   [23,2,"Page one: the strategy on a page"],
-   [49,2,"Objectives and KPI tree"],
-   [92,2,"Audience and positioning"],
-   [130,2,"Journey and channel plan"],
-   [160,2,"Brand and activation balance"],
-   [167,2,"Budget and forecast"],
-   [219,2,"Offer and pricing"],
-   [224,2,"Test-and-learn agenda"],
-   [245,2,"Reporting rhythm"],
-   [250,2,"Open items"],
-   [259,2,"Hand-off"]
+   [22,2,"Page one: the strategy on a page"],
+   [48,2,"Objectives and KPI tree"],
+   [91,2,"Audience and positioning"],
+   [129,2,"Journey and channel plan"],
+   [159,2,"Brand and activation balance"],
+   [166,2,"Budget and forecast"],
+   [218,2,"Offer and pricing"],
+   [223,2,"Test-and-learn agenda"],
+   [244,2,"Reporting rhythm"],
+   [249,2,"Open items"],
+   [258,2,"Hand-off"]
   ]},
   {"file":
    "test-sums-safar-luggage.md",
-   "hash":"cccff01740",
+   "hash":"hc3faea503d",
    "tags":[
-   "weeks","followers","points","hard-shell","margin","answered","area",
-   "cent"
+   "weeks","followers","points","hard-shell","margin","test","answered",
+   "area"
   ],"sections":[
    [1,1,"Example: sums before the test, Safar Luggage"],
    [9,2,"The geo test, first draft"],
@@ -602,25 +545,25 @@
   ]},
   {"file":
    "win-plan-rimal-roastery.md",
-   "hash":"29ed488f28",
+   "hash":"hf4a1812e79",
    "tags":[
    "leaders","finding","basis","discipline","reading","rests","figure",
    "none"
   ],"sections":[
    [1,1,"How we win (win-plan)"],
-   [21,2,"Field and leaders"],
-   [26,2,"Where each leader is strong"],
-   [38,2,"What none of them does"],
-   [43,2,"What we will do better"],
-   [67,2,"What we will not copy"],
-   [71,2,"Open items"],
-   [75,2,"Hand-off"]
+   [19,2,"Field and leaders"],
+   [24,2,"Where each leader is strong"],
+   [36,2,"What none of them does"],
+   [41,2,"What we will do better"],
+   [65,2,"What we will not copy"],
+   [69,2,"Open items"],
+   [73,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "ai-in-strategy-work.md",
-   "hash":"4cfa6d403a",
+   "hash":"h4cfa6d403a",
    "tags":[
    "model","data","checks","rules","alert","consented","name","scoring"
   ],"sections":[
@@ -635,7 +578,7 @@
   ]},
   {"file":
    "angle-log.md",
-   "hash":"62cc3a9f73",
+   "hash":"h62cc3a9f73",
    "tags":[
    "angle","test","lost","client","reads","result","manager","unclear"
   ],"sections":[
@@ -652,7 +595,7 @@
   ]},
   {"file":
    "audience-knowledge.md",
-   "hash":"3b35c335ab",
+   "hash":"h3b35c335ab",
    "tags":[
    "knows","explaining","step","segment","words","assumed","brief","done"
   ],"sections":[
@@ -666,7 +609,7 @@
   ]},
   {"file":
    "b2b-differences.md",
-   "hash":"8383cf14dc",
+   "hash":"h19896e3c7a",
    "tags":[
    "lead","client","buyer","months","qualified","tharwa","budgets",
    "buying"
@@ -675,29 +618,28 @@
    [5,2,"When to use"],
    [10,2,"What changes"],
    [32,2,"Rules"],
-   [49,2,"Worked mini-example"],
-   [62,2,"Failure modes"]
+   [48,2,"Worked mini-example"],
+   [60,2,"Failure modes"]
   ]},
   {"file":
    "behavioural-science.md",
-   "hash":"05b3db6148",
+   "hash":"h74a3ef23d0",
    "tags":[
-   "principle","test","work","effect","proof","barrier","behaviour",
-   "lifts"
+   "principle","test","work","effect","proof","barrier","lifts","page"
   ],"sections":[
    [1,1,"Consumer psychology and behavioural science"],
    [7,2,"When to use"],
    [14,2,"What the evidence supports, and how strongly"],
    [34,2,"Two frames to organise the ideas (read 2026-12-14)"],
-   [48,2,"Principles: how to apply, where oversold"],
-   [79,2,"How"],
-   [88,2,"Worked mini-example: Rimal Roastery"],
-   [100,2,"Choosing"],
-   [111,2,"Failure modes"]
+   [46,2,"Principles: how to apply, where oversold"],
+   [77,2,"How"],
+   [86,2,"Worked mini-example: Rimal Roastery"],
+   [98,2,"Choosing"],
+   [109,2,"Failure modes"]
   ]},
   {"file":
    "brand-and-activation.md",
-   "hash":"ebb3c4193e",
+   "hash":"hebb3c4193e",
    "tags":[
    "reach","brand","search","capture","split","budget","categories",
    "days"
@@ -715,24 +657,24 @@
   ]},
   {"file":
    "concept-generation-and-validation.md",
-   "hash":"398f63cdee",
+   "hash":"h7848463308",
    "tags":[
-   "buyers","contexts","test","category","concept","list","mentions",
-   "client"
+   "buyers","contexts","test","category","list","mentions","client",
+   "concept"
   ],"sections":[
    [1,1,"Concept generation and validation"],
    [7,2,"When to use, and when not"],
    [15,2,"The method in six moves"],
    [44,2,"Adjacencies and service wrappers"],
    [52,2,"Premium cues"],
-   [62,2,"Use of language models"],
-   [72,2,"Worked mini-example: Rimal Roastery (fixture)"],
-   [84,2,"Failure modes"],
-   [91,2,"Sources"]
+   [61,2,"Use of language models"],
+   [71,2,"Worked mini-example: Rimal Roastery (fixture)"],
+   [83,2,"Failure modes"],
+   [90,2,"Sources"]
   ]},
   {"file":
    "content-inventory-and-authorship.md",
-   "hash":"f7dce03f75",
+   "hash":"hf7dce03f75",
    "tags":[
    "staff","client","content","date","check","pages","reviews","authors"
   ],"sections":[
@@ -747,7 +689,7 @@
   ]},
   {"file":
    "content-planning.md",
-   "hash":"29c9693739",
+   "hash":"h29c9693739",
    "tags":[
    "pieces","rules","content","date","help","audience","planning",
    "calendar"
@@ -768,7 +710,7 @@
   ]},
   {"file":
    "creative-testing.md",
-   "hash":"38ce4bf9df",
+   "hash":"h38ce4bf9df",
    "tags":[
    "testing","reading","action","call","hook","frame","length","result"
   ],"sections":[
@@ -783,28 +725,10 @@
    [114,2,"Failure modes"]
   ]},
   {"file":
-   "creator-programme.md",
-   "hash":"994a4be3e7",
-   "tags":[
-   "post","creator","cent","creator's","brand","judgment","permit",
-   "programme"
-  ],"sections":[
-   [1,1,"Creator programme: tiers, budget, contract, measures"],
-   [9,2,"When to use"],
-   [23,2,"Step 1: decide whether creators beat brand posts"],
-   [37,2,"Tiers and what each is for"],
-   [81,2,"Budget share"],
-   [95,2,"Contract clauses (the senior list)"],
-   [157,2,"Measures"],
-   [174,2,"When the standard move is wrong"],
-   [186,2,"What to check first when results are bad"],
-   [195,2,"Worked mini-example: Rimal Roastery (fictional)"]
-  ]},
-  {"file":
    "crisis-and-complaint-response.md",
-   "hash":"870d5eeee5",
+   "hash":"he9d97fcde0",
    "tags":[
-   "post","hours","week","line","client's","claim","reads","reach"
+   "post","hours","week","client's","line","claim","reads","reach"
   ],"sections":[
    [1,1,"Crisis and complaint response: the first 72 hours and t…"],
    [7,2,"When to use"],
@@ -817,12 +741,12 @@
    [136,2,"Step 7: measures and pass lines"],
    [164,2,"30-day recovery"],
    [174,2,"Choosing"],
-   [188,2,"More traps"],
-   [194,2,"What not to do"]
+   [187,2,"More traps"],
+   [193,2,"What not to do"]
   ]},
   {"file":
    "decide-under-uncertainty.md",
-   "hash":"9b5390a2a7",
+   "hash":"hf696f5afb0",
    "tags":[
    "value","item","cent","first","test","chance","forecast","read"
   ],"sections":[
@@ -835,13 +759,13 @@
    [102,2,"Value per remaining day: a plan that slips"],
    [128,2,"Test it: an audience or conversion assumption"],
    [140,2,"Judgmental forecasts: rules from the primary text"],
-   [164,2,"Choosing"],
-   [174,2,"More traps"],
-   [179,2,"Post-mortem of a call"]
+   [162,2,"Choosing"],
+   [172,2,"More traps"],
+   [177,2,"Post-mortem of a call"]
   ]},
   {"file":
    "derive-the-plan.md",
-   "hash":"aa6aa77a44",
+   "hash":"hdd8ed4c2a2",
    "tags":[
    "platforms","client","pictures","formats","carousels","first","offer",
    "reels"
@@ -863,43 +787,24 @@
   ]},
   {"file":
    "emerging-channels.md",
-   "hash":"2cc0eb3025",
+   "hash":"h8d68b17cd3",
    "tags":[
-   "line","pilot","pass","channels","search","client","first","never"
+   "line","pilot","pass","channels","search","client","never","buyer"
   ],"sections":[
    [1,1,"Judging emerging and specialist channels"],
    [6,2,"The test (apply to each)"],
    [19,2,"The channels"],
-   [42,2,"Evidence read today"],
-   [56,2,"Choosing"],
-   [68,2,"More traps"],
-   [74,2,"Verdict rules"],
-   [86,2,"Output"],
-   [92,2,"Failure modes"],
-   [98,2,"Worked example: Sahaab Skin Clinic"]
-  ]},
-  {"file":
-   "events-and-sponsorship.md",
-   "hash":"f412e9fbc3",
-   "tags":[
-   "lead","cost","events","stand","follow-up","audience","list",
-   "organiser"
-  ],"sections":[
-   [1,1,"Events and sponsorship around the big UAE moments"],
-   [9,2,"When to use"],
-   [16,2,"Which moments"],
-   [26,2,"Decide in order"],
-   [47,2,"Sponsorship rules"],
-   [58,2,"Measurement"],
-   [68,2,"Choosing"],
-   [82,2,"More traps"],
-   [88,2,"When the standard move is wrong"],
-   [95,2,"What to check first when results are bad"],
-   [100,2,"Worked mini-example: Tharwa Advisory (fictional)"]
+   [39,2,"Evidence read today"],
+   [53,2,"Choosing"],
+   [65,2,"More traps"],
+   [71,2,"Verdict rules"],
+   [83,2,"Output"],
+   [89,2,"Failure modes"],
+   [95,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "forecast-peak-budget.md",
-   "hash":"f37df7c5cf",
+   "hash":"h2b9aafd817",
    "tags":[
    "cost","week","bookings","cent","peak","indexes","click","line"
   ],"sections":[
@@ -916,37 +821,37 @@
   ]},
   {"file":
    "funnel-conversion-diagnosis.md",
-   "hash":"bf2409b28f",
+   "hash":"h64f0ec207c",
    "tags":[
-   "step","funnel","call","first","page","s19602","booked","leaking"
+   "step","funnel","page","call","first","s19602","booked","leaking"
   ],"sections":[
    [1,1,"Funnel and conversion diagnosis"],
    [9,2,"When to use"],
    [14,2,"The five places demand leaks"],
    [36,2,"Method"],
-   [53,2,"Value of a point: the arithmetic (illustration, not a c…"],
-   [67,2,"Building the funnel in GA4 (read 2026-12-14 [S19602])"],
-   [94,2,"Choosing"],
-   [107,2,"Failure modes"],
-   [118,2,"Worked example: Sahaab Skin Clinic"]
+   [54,2,"Value of a point: the arithmetic (illustration, not a c…"],
+   [68,2,"Building the funnel in GA4 (read 2026-12-14 [S19602])"],
+   [93,2,"Choosing"],
+   [106,2,"Failure modes"],
+   [117,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "geo-test-power.md",
-   "hash":"55632b914b",
+   "hash":"haf01f24357",
    "tags":[
    "areas","weekly","effect","range","tests","cent","break-even","line"
   ],"sections":[
    [1,1,"Geo tests: matched areas, power and reading a range"],
    [6,2,"When to use"],
-   [14,2,"The design in five steps"],
-   [42,2,"The power arithmetic"],
-   [71,2,"Reading the range"],
-   [84,2,"Repeat test"],
-   [100,2,"Traps"]
+   [13,2,"The design in five steps"],
+   [41,2,"The power arithmetic"],
+   [70,2,"Reading the range"],
+   [83,2,"Repeat test"],
+   [99,2,"Traps"]
   ]},
   {"file":
    "growth-models.md",
-   "hash":"c6019a8d13",
+   "hash":"hc6019a8d13",
    "tags":[
    "funnel","loops","reviews","link","month","repeat","flywheel",
    "referrals"
@@ -962,7 +867,7 @@
   ]},
   {"file":
    "gulf-audience-research.md",
-   "hash":"72c4d2ae3f",
+   "hash":"h64fc188792",
    "tags":[
    "give","weighting","client","client's","group","arabic","interviews",
    "judgment"
@@ -978,28 +883,28 @@
   ]},
   {"file":
    "incrementality-and-budget-cuts.md",
-   "hash":"5a7b8fbde4",
+   "hash":"h4a777978b0",
    "tags":[
    "test","lines","return","platform","weeks","below","read","spend"
   ],"sections":[
    [1,1,"Break-even return, incremental return and budget cuts"],
    [9,2,"When to use"],
    [17,2,"The three returns"],
-   [33,2,"The break-even rule"],
-   [46,2,"What a cut does to margin"],
-   [67,2,"Reading a platform table"],
-   [96,2,"Reading a past pause"],
-   [117,2,"What to cut, protect and test"],
-   [130,3,"Cut order, dependency, repeat value, revisit trigger"],
-   [172,2,"Mix models"],
-   [180,2,"The calendar and the saving"],
-   [220,2,"What the data cannot tell you"],
-   [227,2,"Platform lift studies"],
-   [254,2,"Choosing"]
+   [32,2,"The break-even rule"],
+   [45,2,"What a cut does to margin"],
+   [66,2,"Reading a platform table"],
+   [95,2,"Reading a past pause"],
+   [116,2,"What to cut, protect and test"],
+   [129,3,"Cut order, dependency, repeat value, revisit trigger"],
+   [171,2,"Mix models"],
+   [179,2,"The calendar and the saving"],
+   [219,2,"What the data cannot tell you"],
+   [226,2,"Platform lift studies"],
+   [253,2,"Choosing"]
   ]},
   {"file":
    "jobs-to-be-done.md",
-   "hash":"abb71bd5e2",
+   "hash":"habb71bd5e2",
    "tags":[
    "interview","anxiety","buyers","forces","survey","people","s13531",
    "timeline"
@@ -1019,7 +924,7 @@
   ]},
   {"file":
    "kpi-targets.md",
-   "hash":"62225ac5c4",
+   "hash":"h62225ac5c4",
    "tags":[
    "target","cost","rate","booked","benchmark","leads","return","margin"
   ],"sections":[
@@ -1034,24 +939,8 @@
    [78,2,"Failure modes"]
   ]},
   {"file":
-   "lifecycle-strategy.md",
-   "hash":"e412d55a16",
-   "tags":[
-   "consent","cent","compliance","list","message","order","plan","email"
-  ],"sections":[
-   [1,1,"Lifecycle, CRM and retention strategy"],
-   [10,2,"When to use"],
-   [16,2,"How, in order"],
-   [56,2,"UAE points"],
-   [67,2,"WhatsApp rules that shape the plan, read 2026-12-14 [S1…"],
-   [83,2,"Choosing"],
-   [94,2,"More traps"],
-   [100,2,"Common failures"],
-   [107,2,"Worked example: Rimal Roastery"]
-  ]},
-  {"file":
    "market-sizing.md",
-   "hash":"968973da65",
+   "hash":"h968973da65",
    "tags":[
    "searches","market","goal","size","keyword","times","counts","figure"
   ],"sections":[
@@ -1068,25 +957,8 @@
    [144,2,"Numbers to keep"]
   ]},
   {"file":
-   "media-buying-brief.md",
-   "hash":"ed28392cd9",
-   "tags":[
-   "claim","audience","brief","reach","frequency","needs","permits",
-   "plans"
-  ],"sections":[
-   [1,1,"Media buying: the brief for the person who negotiates"],
-   [12,2,"When to use"],
-   [17,2,"The negotiation brief (one page)"],
-   [39,2,"Checking a vendor claim against measured results"],
-   [50,2,"Planning reach and frequency"],
-   [57,2,"Choosing"],
-   [68,2,"More traps"],
-   [73,2,"Failure modes"],
-   [79,2,"Worked example: Tharwa Advisory"]
-  ]},
-  {"file":
    "media-planning.md",
-   "hash":"c03968c5d7",
+   "hash":"hc03968c5d7",
    "tags":[
    "share","spend","reach","search","brand","frequency","client","market"
   ],"sections":[
@@ -1101,43 +973,27 @@
    [80,2,"Rival spend against share"]
   ]},
   {"file":
-   "meeting-craft.md",
-   "hash":"98d57f2a7f",
-   "tags":[
-   "number","idea","test","offers","first","meeting","cost","founder"
-  ],"sections":[
-   [1,1,"Meeting craft: when a founder or board pushes back"],
-   [8,2,"When to use"],
-   [13,2,"Before the meeting: pre-wire (prepared by the agent)"],
-   [34,2,"In the room (the client's lead, from the agent's script)"],
-   [45,2,"After: private follow-up"],
-   [52,2,"UAE points"],
-   [61,2,"Worked meeting pack (regulated sector, filled)"],
-   [75,2,"Failure modes"],
-   [81,2,"Worked example: Sahaab Skin Clinic"]
-  ]},
-  {"file":
    "micro-business-plan.md",
-   "hash":"09360b842a",
+   "hash":"hf37bc23a66",
    "tags":[
-   "orders","month","week","contribution","capacity","step","price",
-   "creator"
+   "orders","month","week","capacity","contribution","step","price",
+   "customer"
   ],"sections":[
    [1,1,"Micro-business plan: capacity first, a one-page 90 days"],
    [8,2,"When to use"],
-   [17,2,"Step 1: name the constraint first"],
-   [30,2,"Step 2: price is the first lever"],
-   [40,2,"Step 3: add capacity only after demand waits"],
-   [50,2,"Step 4: the asset is the repeat customer"],
-   [69,2,"Step 5: say no, with reasons"],
-   [86,2,"Step 6: the paper sheet"],
-   [92,2,"Step 7: three weekly actions"],
-   [100,2,"Licence and rules"],
-   [106,2,"The one page"]
+   [16,2,"Step 1: name the constraint first"],
+   [29,2,"Step 2: price is the first lever"],
+   [39,2,"Step 3: add capacity only after demand waits"],
+   [49,2,"Step 4: the asset is the repeat customer"],
+   [68,2,"Step 5: say no, with reasons"],
+   [81,2,"Step 6: the paper sheet"],
+   [87,2,"Step 7: three weekly actions"],
+   [95,2,"Licence and rules"],
+   [101,2,"The one page"]
   ]},
   {"file":
    "motivation-and-message.md",
-   "hash":"72a1959dd8",
+   "hash":"h72a1959dd8",
    "tags":[
    "lead","reason","emotional","buyer","rational","message","feels",
    "gifting"
@@ -1153,17 +1009,17 @@
   ]},
   {"file":
    "named-rejections.md",
-   "hash":"0daa8742f6",
+   "hash":"hf4f252c7a8",
    "tags":[
-   "creator","offer","rule","checked","compliance","fake","like","bought"
+   "offer","rule","checked","compliance","fake","like","claim","client"
   ],"sections":[
    [1,1,"Named rejections: what the agency will not do"],
    [7,2,"The list"],
-   [51,2,"How to refuse"]
+   [48,2,"How to refuse"]
   ]},
   {"file":
    "offer-pricing.md",
-   "hash":"2f4b9707c0",
+   "hash":"h2f4b9707c0",
    "tags":[
    "price","offer","test","cost","discount","first","contribution",
    "customers"
@@ -1179,7 +1035,7 @@
   ]},
   {"file":
    "offer-timing-and-live-pricing.md",
-   "hash":"7b0ede622d",
+   "hash":"h7b0ede622d",
    "tags":[
    "price","offer","pricing","read","rules","live","slow","client"
   ],"sections":[
@@ -1193,24 +1049,8 @@
    [84,2,"Worked mini-example: Sahaab Skin Clinic (fixture)"]
   ]},
   {"file":
-   "offline-and-earned-media.md",
-   "hash":"8d45512b24",
-   "tags":[
-   "weeks","arabic","search","site","area","first","judgment","lift"
-  ],"sections":[
-   [1,1,"Offline and earned media: out-of-home, radio, press"],
-   [12,2,"When to use, when not"],
-   [21,2,"Out-of-home and digital screens"],
-   [59,2,"Radio"],
-   [75,2,"Press and Arabic media relations"],
-   [96,2,"Choosing and sequencing"],
-   [105,2,"When the standard move is wrong"],
-   [113,2,"What to check first when results are bad"],
-   [120,2,"Worked mini-example: Daleel Home Care (fictional)"]
-  ]},
-  {"file":
    "one-forecast-and-reserve.md",
-   "hash":"88a0f2187a",
+   "hash":"h88a0f2187a",
    "tags":[
    "reserve","date","forecast","plan","figure","draw","line","paid"
   ],"sections":[
@@ -1225,7 +1065,7 @@
   ]},
   {"file":
    "organic-and-paid.md",
-   "hash":"a19e9f02db",
+   "hash":"h10d9e223c1",
    "tags":[
    "organic","paid","cleared","search","adapted","post","queries",
    "reaches"
@@ -1234,49 +1074,49 @@
    [5,2,"When to use"],
    [13,2,"What each is for"],
    [28,2,"Made for one, adapted for the other, or not crossed"],
-   [53,2,"What changes when a piece is adapted"],
-   [69,2,"Measuring them apart"],
-   [77,2,"Worked mini-example: Daleel Home Care (fictional)"],
-   [88,2,"Reading organic Search data, read 2026-12-14 [S15709]"],
-   [102,2,"Choosing"],
-   [115,2,"More traps"],
-   [121,2,"Failure modes"]
+   [52,2,"What changes when a piece is adapted"],
+   [68,2,"Measuring them apart"],
+   [76,2,"Worked mini-example: Daleel Home Care (fictional)"],
+   [87,2,"Reading organic Search data, read 2026-12-14 [S15709]"],
+   [101,2,"Choosing"],
+   [114,2,"More traps"],
+   [120,2,"Failure modes"]
   ]},
   {"file":
    "placements-beyond-feeds.md",
-   "hash":"8980019abd",
+   "hash":"hf58d1bf7b2",
    "tags":[
-   "brief","screens","sound","page","text","read","feeds","message"
+   "brief","feeds","read","sound","placement","version","idea","lines"
   ],"sections":[
    [1,1,"Where content is seen beyond social feeds"],
    [5,2,"When to use"],
    [12,2,"The brief questions that change with the place"],
-   [57,2,"What every brief gains"],
-   [68,2,"Decision rules"],
-   [77,2,"Worked mini-example: Sahaab Skin Clinic (fictional)"],
-   [85,2,"Choosing"],
-   [96,2,"More traps"],
-   [101,2,"Failure modes"]
+   [22,2,"What every brief gains"],
+   [33,2,"Decision rules"],
+   [41,2,"Worked mini-example: Sahaab Skin Clinic (fictional)"],
+   [47,2,"Choosing"],
+   [56,2,"More traps"],
+   [61,2,"Failure modes"]
   ]},
   {"file":
    "playbook-shapes.md",
-   "hash":"f1ceb2c9af",
+   "hash":"h49b75abc46",
    "tags":[
-   "traps","kpis","search","booked","capacity","tests","call","client's"
+   "traps","kpis","search","booked","capacity","tests","call","cost"
   ],"sections":[
    [1,1,"Playbook shapes"],
    [6,2,"1. Local service (Daleel Home Care)"],
    [17,2,"2. E-commerce (Rimal Roastery)"],
-   [28,2,"3. B2B lead generation (Tharwa Advisory)"],
-   [36,2,"4. Appointment-based (Sahaab Skin Clinic)"],
-   [49,2,"5. High-ticket or considered purchase"],
-   [57,2,"6. Capacity-limited micro-business"],
-   [70,2,"Using a shape"],
-   [78,2,"Failure modes"]
+   [27,2,"3. B2B lead generation (Tharwa Advisory)"],
+   [35,2,"4. Appointment-based (Sahaab Skin Clinic)"],
+   [48,2,"5. High-ticket or considered purchase"],
+   [56,2,"6. Capacity-limited micro-business"],
+   [68,2,"Using a shape"],
+   [76,2,"Failure modes"]
   ]},
   {"file":
    "read-the-evidence-and-keep-promises.md",
-   "hash":"306ac0a4aa",
+   "hash":"h306ac0a4aa",
    "tags":[
    "rules","share","cent","against","list","needs","profile","read"
   ],"sections":[
@@ -1289,10 +1129,10 @@
   ]},
   {"file":
    "recruitment-and-employer.md",
-   "hash":"4c51154f54",
+   "hash":"he20ccc0853",
    "tags":[
-   "page","recruitment","applications","candidates","content","hires",
-   "hiring","s15708"
+   "page","applications","candidates","recruitment","content","goal",
+   "hires","s15708"
   ],"sections":[
    [1,1,"Recruitment and employer content as a goal"],
    [5,2,"When to use"],
@@ -1304,12 +1144,11 @@
    [72,2,"Worked mini-example: Daleel Home Care (fictional)"],
    [82,2,"Google job search listing, read 2026-12-14 [S15708]"],
    [97,2,"Choosing"],
-   [108,2,"More traps"],
-   [114,2,"Failure modes"]
+   [106,2,"Failure modes"]
   ]},
   {"file":
    "redesign-or-not.md",
-   "hash":"6c83449f67",
+   "hash":"h6c83449f67",
    "tags":[
    "site","redesign","client","look","page","platform","works","failed"
   ],"sections":[
@@ -1325,7 +1164,7 @@
   ]},
   {"file":
    "research-methods.md",
-   "hash":"1e000ccdfb",
+   "hash":"h1e000ccdfb",
    "tags":[
    "arabic","decision","search","interviews","needs","shows","check",
    "client's"
@@ -1340,7 +1179,7 @@
   ]},
   {"file":
    "seasonality-planning.md",
-   "hash":"68cb75f2e8",
+   "hash":"h68cb75f2e8",
    "tags":[
    "month","weeks","peaks","demand","index","planning","capacity",
    "calendar"
@@ -1360,7 +1199,7 @@
   ]},
   {"file":
    "sequencing-and-refresh.md",
-   "hash":"2170a468c2",
+   "hash":"h2170a468c2",
    "tags":[
    "weeks","creative","refresh","audience","offer","frequency","reach",
    "different"
@@ -1376,7 +1215,7 @@
   ]},
   {"file":
    "stp-and-entry-points.md",
-   "hash":"945830c0c4",
+   "hash":"h945830c0c4",
    "tags":[
    "segment","availability","category","buyers","entry","points",
    "targeting","brands"
@@ -1394,7 +1233,7 @@
   ]},
   {"file":
    "strategy-kernel.md",
-   "hash":"2baf7bd847",
+   "hash":"h1dea27c24c",
    "tags":[
    "diagnosis","policy","strategy","actions","goal","tests","three",
    "review"
@@ -1412,7 +1251,7 @@
   ]},
   {"file":
    "test-and-learn.md",
-   "hash":"edaf0e4765",
+   "hash":"h9840c96830",
    "tags":[
    "tests","cent","s19603","change","lifts","assumptions","conversion",
    "measurement"
@@ -1424,33 +1263,32 @@
    [36,2,"Rules from the primary text (read 2026-12-14)"],
    [64,2,"Choosing"],
    [76,2,"Incrementality"],
-   [93,2,"Learning phases"],
-   [99,2,"The 60-day calibration"],
-   [105,2,"The risk log"],
-   [112,2,"Worked mini-example: Rimal Roastery"],
-   [126,2,"Failure modes"]
+   [92,2,"Learning phases"],
+   [98,2,"The 60-day calibration"],
+   [104,2,"The risk log"],
+   [111,2,"Worked mini-example: Rimal Roastery"],
+   [125,2,"Failure modes"]
   ]},
   {"file":
    "thought-leadership-and-partners.md",
-   "hash":"76751ae670",
+   "hash":"h4ecc90d972",
    "tags":[
-   "partner","case","leads","qualified","client","content","quarterly",
-   "introductions"
+   "case","content","qualified","anonymised","brands","buyers",
+   "compliance","consumer"
   ],"sections":[
-   [1,1,"Thought leadership and partner programmes"],
+   [1,1,"Thought leadership"],
    [7,2,"When to use"],
    [13,2,"Thought leadership: how to decide and run it"],
-   [38,2,"Partner, vendor and channel programmes"],
-   [58,2,"Choosing"],
-   [69,2,"More traps"],
-   [74,2,"Failure modes"],
-   [81,2,"Worked example: Tharwa Advisory"]
+   [35,2,"Choosing - Few buyers, long cycle, trust decides: named…"],
+   [42,2,"More traps"],
+   [47,2,"Failure modes"],
+   [52,2,"Worked example: Tharwa Advisory"]
   ]}
  ]},
  {"dir":"library/ambition","files":[
   {"file":
    "before-after-strategies.md",
-   "hash":"c3123c36d4",
+   "hash":"hc3123c36d4",
    "tags":[
    "route","second","metric","pass","booked","month","first","openings"
   ],"sections":[
@@ -1471,7 +1309,7 @@
   ]},
   {"file":
    "biggest-picture.md",
-   "hash":"a7d31fd4f3",
+   "hash":"ha7d31fd4f3",
    "tags":[
    "picture","constraints","strategy","client's","done","route","scope",
    "size"
@@ -1486,7 +1324,7 @@
   ]},
   {"file":
    "how-leaders-frame.md",
-   "hash":"0fb769b8b3",
+   "hash":"h0fb769b8b3",
    "tags":[
    "read","claim","first","page","route","size","category","leaders"
   ],"sections":[
@@ -1499,7 +1337,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6b5323b17a",
+   "hash":"h6b5323b17a",
    "tags":[
    "strategy","ambition-index","files","ambition",
    "before-after-strategies","best","biggest","biggest-picture"
@@ -1508,7 +1346,7 @@
   ]},
   {"file":
    "strategy-self-check.md",
-   "hash":"844c229fca",
+   "hash":"h844c229fca",
    "tags":[
    "test","five","picture","strategy","line","open","paragraph","pass"
   ],"sections":[
@@ -1523,7 +1361,7 @@
  {"dir":"library/g9","files":[
   {"file":
    "board-and-okrs-noor-clinic.md",
-   "hash":"836003409f",
+   "hash":"h836003409f",
    "tags":[
    "percent","first","clinic","group","invented","memo","approve","board"
   ],"sections":[
@@ -1534,7 +1372,7 @@
   ]},
   {"file":
    "board-memo.md",
-   "hash":"1000104fb0",
+   "hash":"h1000104fb0",
    "tags":[
    "board","decision","memo","cost","first","fits","number","plan"
   ],"sections":[
@@ -1547,22 +1385,22 @@
   ]},
   {"file":
    "brand-architecture.md",
-   "hash":"bf0669ee6a",
+   "hash":"h4754debfb7",
    "tags":[
    "names","brand","arabic","master","client","offer","parent",
    "sub-brands"
   ],"sections":[
    [1,1,"Brand architecture, extensions, sub-brands and Arabic n…"],
-   [11,2,"The three structures"],
-   [24,2,"Four tests before a sub-brand"],
-   [35,2,"Extensions"],
-   [45,2,"Mergers and acquisitions"],
-   [51,2,"Arabic and bilingual names"],
-   [64,2,"Choosing"]
+   [10,2,"The three structures"],
+   [23,2,"Four tests before a sub-brand"],
+   [34,2,"Extensions"],
+   [44,2,"Mergers and acquisitions"],
+   [50,2,"Arabic and bilingual names"],
+   [63,2,"Choosing"]
   ]},
   {"file":
    "brand-audit-dar-al-ward.md",
-   "hash":"e91badbff7",
+   "hash":"he91badbff7",
    "tags":[
    "logo","shops","site","arabic","daily","different","invented","page"
   ],"sections":[
@@ -1572,7 +1410,7 @@
   ]},
   {"file":
    "brand-audit.md",
-   "hash":"844262985c",
+   "hash":"h844262985c",
    "tags":[
    "audit","brand","list","assets","buyers","findings","promise","rivals"
   ],"sections":[
@@ -1584,7 +1422,7 @@
   ]},
   {"file":
    "brand-platform.md",
-   "hash":"55a1c5e599",
+   "hash":"h55a1c5e599",
    "tags":[
    "brand","buyers","purpose","identity","platform","three","values",
    "business"
@@ -1598,7 +1436,7 @@
   ]},
   {"file":
    "brand-tracking.md",
-   "hash":"d2be17074f",
+   "hash":"hd2be17074f",
    "tags":[
    "brand","client","wave","margin","read","points","category","change"
   ],"sections":[
@@ -1608,22 +1446,8 @@
    [45,2,"Choosing"]
   ]},
   {"file":
-   "brand-valuation.md",
-   "hash":"9311c1de1b",
-   "tags":[
-   "brand","valuation","adviser","client's","fits","range","read","side"
-  ],"sections":[
-   [1,1,"Brand valuation: what a client can and cannot say"],
-   [14,2,"The standard"],
-   [24,2,"Two views"],
-   [33,2,"A relief-from-royalty sketch"],
-   [45,2,"Price-premium read"],
-   [52,2,"Trap"],
-   [57,2,"Choosing"]
-  ]},
-  {"file":
    "budgeting-method.md",
-   "hash":"8e8b3fbfce",
+   "hash":"h8e8b3fbfce",
    "tags":[
    "budgeting","spend","client","share","tasks","zero-based","bottom-up",
    "fits"
@@ -1636,19 +1460,19 @@
   ]},
   {"file":
    "category-design.md",
-   "hash":"3ecb227c54",
+   "hash":"hd20783332e",
    "tags":[
    "category","factors","offers","s18308","buyers","canvas","client",
    "fits"
   ],"sections":[
    [1,1,"Category design and blue-ocean moves"],
-   [13,2,"Method"],
-   [36,2,"Starting point and traps"],
-   [45,2,"Choosing"]
+   [12,2,"Method"],
+   [34,2,"Starting point and traps"],
+   [43,2,"Choosing"]
   ]},
   {"file":
    "claims-and-cause.md",
-   "hash":"2e7b970bf4",
+   "hash":"h2e7b970bf4",
    "tags":[
    "cause","claims","client","green","marketing","link","words",
    "customers"
@@ -1661,7 +1485,7 @@
   ]},
   {"file":
    "customer-value-segments.md",
-   "hash":"e722c9b51f",
+   "hash":"he722c9b51f",
    "tags":[
    "value","customer","groups","buyers","monthly","segments","client",
    "lifetime"
@@ -1674,7 +1498,7 @@
   ]},
   {"file":
    "distinctive-assets.md",
-   "hash":"8e827408d8",
+   "hash":"h8e827408d8",
    "tags":[
    "assets","brand","fame","buyers","share","uniqueness","audit",
    "category"
@@ -1686,21 +1510,21 @@
   ]},
   {"file":
    "index.md",
-   "hash":"66e19b2524",
+   "hash":"h347a98f34a",
    "tags":[
    "read","brand","research","audit","price","strategy","budgeting",
    "design"
   ],"sections":[
    [1,1,"Research, brand and strategy toolkit: index (unit G9)"],
    [6,2,"Brand"],
-   [26,2,"Research"],
-   [41,2,"Strategy tools"],
-   [51,2,"Worked cases (invented UAE firms)"],
-   [57,2,"Scripts (in scripts/)"]
+   [22,2,"Research"],
+   [37,2,"Strategy tools"],
+   [47,2,"Worked cases (invented UAE firms)"],
+   [53,2,"Scripts (in scripts/)"]
   ]},
   {"file":
    "interview-method.md",
-   "hash":"99d57f49c8",
+   "hash":"h99d57f49c8",
    "tags":[
    "interviews","people","guide","questions","s18302","last","notes",
    "theme"
@@ -1713,7 +1537,7 @@
   ]},
   {"file":
    "mmm-scoping.md",
-   "hash":"745df296b8",
+   "hash":"h745df296b8",
    "tags":[
    "data","weekly","channels","daily","drivers","spends","tests","model"
   ],"sections":[
@@ -1727,21 +1551,8 @@
    [100,2,"Choosing"]
   ]},
   {"file":
-   "new-offer-stage-gate.md",
-   "hash":"726cf62bb7",
-   "tags":[
-   "gates","pilot","launch","read","s19604","concept","line","client"
-  ],"sections":[
-   [1,1,"New product or service: stages, gates, pilot and launch…"],
-   [13,2,"Stages and gates"],
-   [27,2,"What the source defines (read 2026-12-14)"],
-   [42,2,"Pilot design"],
-   [54,2,"Launch readiness"],
-   [66,2,"Choosing"]
-  ]},
-  {"file":
    "okrs.md",
-   "hash":"4073d823ab",
+   "hash":"h4073d823ab",
    "tags":[
    "results","team","s18300","against","okrs","week","goal","list"
   ],"sections":[
@@ -1753,7 +1564,7 @@
   ]},
   {"file":
    "price-research-sahm-tutoring.md",
-   "hash":"2e11019c29",
+   "hash":"h2e11019c29",
    "tags":[
    "price","pack","invented","margin","meter","case","centre","families"
   ],"sections":[
@@ -1764,19 +1575,19 @@
   ]},
   {"file":
    "price-research.md",
-   "hash":"df974475e0",
+   "hash":"hc613aa3ae8",
    "tags":[
-   "price","buyers","offers","meter","pricing","conjoint","fits","range"
+   "price","buyers","meter","offers","pricing","conjoint","fits","range"
   ],"sections":[
    [1,1,"Price research and price architecture"],
    [15,2,"Methods"],
-   [39,2,"What the price-meter source says (read 2026-12-14)"],
-   [58,2,"Price architecture"],
-   [71,2,"Choosing"]
+   [38,2,"What the price-meter source says (read 2026-12-14)"],
+   [57,2,"Price architecture"],
+   [70,2,"Choosing"]
   ]},
   {"file":
    "questionnaire-design.md",
-   "hash":"bbf80786c7",
+   "hash":"hbbf80786c7",
    "tags":[
    "arabic","question","words","forms","survey","answers","done","people"
   ],"sections":[
@@ -1789,7 +1600,7 @@
   ]},
   {"file":
    "research-plan.md",
-   "hash":"aabd4a1d99",
+   "hash":"haabd4a1d99",
    "tags":[
    "decision","research","client","interviews","plan","survey","fits",
    "price"
@@ -1802,7 +1613,7 @@
   ]},
   {"file":
    "sampling.md",
-   "hash":"fc5fe86b14",
+   "hash":"hfc5fe86b14",
    "tags":[
    "sample","margin","plus","minus","reads","list","fits","group"
   ],"sections":[
@@ -1814,7 +1625,7 @@
   ]},
   {"file":
    "strategy-tools.md",
-   "hash":"785ce26da6",
+   "hash":"h785ce26da6",
    "tags":[
    "forces","market","entry","five","tools","fits","pestle","same"
   ],"sections":[
@@ -1827,7 +1638,7 @@
   ]},
   {"file":
    "voice-strategy.md",
-   "hash":"4a5293a1eb",
+   "hash":"h4a5293a1eb",
    "tags":[
    "brand","guide","arabic","sliders","writes","fits","five","four"
   ],"sections":[
@@ -1840,161 +1651,35 @@
  ]},
  {"dir":"library/l3","files":[
   {"file":
-   "abm-najd-fleet-leasing.md",
-   "hash":"1b650e36d0",
-   "tags":[
-   "tiers","firms","fleet","salesperson","client's","list","accounts",
-   "agency"
-  ],"sections":[
-   [1,1,"Example: Najd Fleet Leasing builds an ABM list"],
-   [11,2,"Plan"],
-   [25,2,"Choice"]
-  ]},
-  {"file":
-   "abm-programme.md",
-   "hash":"6212c0970a",
-   "tags":[
-   "tiers","list","client","plan","plays","sales","firms","account"
-  ],"sections":[
-   [1,1,"Playbook: set up an ABM programme"],
-   [11,2,"Steps"],
-   [27,2,"Quality gate"],
-   [37,2,"Failure modes"],
-   [42,2,"Choosing"]
-  ]},
-  {"file":
-   "abm.md",
-   "hash":"9ecb3eb4f0",
-   "tags":[
-   "account","tiers","list","firms","sales","marketing","rule","client"
-  ],"sections":[
-   [1,1,"Account-based marketing and sales alignment"],
-   [13,2,"The method"],
-   [42,2,"The hand-off"],
-   [54,2,"Measures"],
-   [61,2,"Tools"],
-   [67,2,"Choosing"]
-  ]},
-  {"file":
-   "awareness-bahr-logistics.md",
-   "hash":"8529a1be06",
-   "tags":[
-   "drivers","awareness","campaign","capability","depot","fleet",
-   "incentive","invented"
-  ],"sections":[
-   [1,1,"Example: a road-safety awareness campaign for a fleet o…"],
-   [8,2,"Read"],
-   [23,2,"Choice"]
-  ]},
-  {"file":
-   "behaviour-change-campaigns.md",
-   "hash":"5e74e04074",
-   "tags":[
-   "behaviour","rule","client","functions","s9208","groups","capability",
-   "fits"
-  ],"sections":[
-   [1,1,"Government and public-awareness campaigns"],
-   [15,2,"The method"],
-   [50,2,"What the source defines (read 2026-12-14)"],
-   [71,2,"Traps from the source"],
-   [82,2,"Choosing"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"5fa3c91207",
+   "hash":"hbd549424e9",
    "tags":[
-   "read","plans","campaigns","public","skill","file","liability","list"
+   "read","file","multi-location","skill","assumed","businesses",
+   "campaigns","catchments"
   ],"sections":[
-   [1,1,"B2B, retail, PR, loyalty and public campaigns: index (u…"],
+   [1,1,"B2B, retail and public campaigns: index (unit L3)"],
    [6,2,"Frameworks"],
-   [25,2,"Playbooks"],
-   [33,2,"Worked examples (invented UAE businesses)"],
-   [39,2,"Script"]
-  ]},
-  {"file":
-   "loyalty-design.md",
-   "hash":"b430e7184d",
-   "tags":[
-   "points","reward","rule","cost","fits","liability","sales","scheme"
-  ],"sections":[
-   [1,1,"Loyalty, membership and referral design"],
-   [13,2,"The method"],
-   [61,2,"Measures"],
-   [69,2,"Choosing"]
-  ]},
-  {"file":
-   "loyalty-reset-hayat-bakeries.md",
-   "hash":"2a17c2bad1",
-   "tags":[
-   "percent","members","card","points","sales","option","shops","visits"
-  ],"sections":[
-   [1,1,"Example: Hayat Bakeries rebuilds its points card"],
-   [11,2,"Read"],
-   [26,2,"Choice"]
+   [13,2,"Playbooks"],
+   [16,2,"Worked examples (invented UAE businesses)"],
+   [19,2,"Script"]
   ]},
   {"file":
    "multi-location.md",
-   "hash":"33d13b37f4",
+   "hash":"ha8322e7b50",
    "tags":[
-   "site","local","rule","planning","profile","offer","outlets","brand"
+   "site","local","rule","profile","offer","outlets","planning","brand"
   ],"sections":[
    [1,1,"Multi-location, franchise and local-market planning"],
    [13,2,"The method"],
-   [44,2,"Measures"],
-   [50,2,"Choosing"],
-   [62,2,"Business Profile rules that shape the plan, read today"],
-   [78,2,"Choosing a profile set-up"],
-   [89,2,"More traps"]
-  ]},
-  {"file":
-   "operating-model.md",
-   "hash":"d3e662d1c8",
-   "tags":[
-   "agency","client","rule","tools","in-house","owner","cost","data"
-  ],"sections":[
-   [1,1,"Marketing operating model: team, agency roster, tools"],
-   [11,2,"The method"],
-   [47,2,"Choosing"]
-  ]},
-  {"file":
-   "pr-and-comms.md",
-   "hash":"189e0c859e",
-   "tags":[
-   "public","rule","client","advertising","fits","list","needs","news"
-  ],"sections":[
-   [1,1,"Public relations and corporate communications"],
-   [16,2,"The method"],
-   [60,2,"What the measurement source says (read 2026-12-14)"],
-   [76,2,"Choosing"]
-  ]},
-  {"file":
-   "pr-plan.md",
-   "hash":"fa0afe27f2",
-   "tags":[
-   "client's","comms","plan","publics","arabic","build","fits","playbook"
-  ],"sections":[
-   [1,1,"Playbook: build a PR and comms plan"],
-   [14,2,"Steps"],
-   [30,2,"Quality gate"],
-   [40,2,"Failure modes"],
-   [47,2,"Choosing"]
-  ]},
-  {"file":
-   "public-awareness-campaign.md",
-   "hash":"0284cfd6b3",
-   "tags":[
-   "behaviour","campaign","barrier","levers","fits","pilot","target",
-   "audience"
-  ],"sections":[
-   [1,1,"Playbook: a behaviour-change or awareness campaign"],
-   [10,2,"Steps"],
-   [23,2,"Quality gate"],
-   [30,2,"Failure modes"],
-   [35,2,"Choosing"]
+   [42,2,"Measures"],
+   [48,2,"Choosing"],
+   [60,2,"Business Profile rules that shape the plan, read today"],
+   [76,2,"Choosing a profile set-up"],
+   [87,2,"More traps"]
   ]},
   {"file":
    "regulated-sector-routine.md",
-   "hash":"8b649d36f1",
+   "hash":"h8b649d36f1",
    "tags":[
    "rule","claims","allowed","regulator","approval","client","compliance",
    "days"
@@ -2003,36 +1688,12 @@
    [11,2,"The routine"],
    [41,2,"Failure modes"],
    [46,2,"Choosing"]
-  ]},
-  {"file":
-   "store-plan.md",
-   "hash":"725994f61f",
-   "tags":[
-   "site","plan","page","three","visits","actions","budget","date"
-  ],"sections":[
-   [1,1,"Playbook and template: the store-level plan"],
-   [10,2,"The page"],
-   [25,2,"Steps"],
-   [32,2,"Quality gate"],
-   [39,2,"Failure modes"],
-   [44,2,"Choosing"]
-  ]},
-  {"file":
-   "trade-marketing.md",
-   "hash":"7b056e04ff",
-   "tags":[
-   "promotion","rule","client","listing","price","shelf","sale","terms"
-  ],"sections":[
-   [1,1,"Trade, retail and shopper marketing"],
-   [13,2,"The method"],
-   [46,2,"Measures"],
-   [52,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/m14","files":[
   {"file":
    "ai-use-in-strategy-outputs.md",
-   "hash":"15658c0935",
+   "hash":"h15658c0935",
    "tags":[
    "model","read","outputs","checked","data","source","agent","drafted"
   ],"sections":[
@@ -2045,20 +1706,20 @@
   ]},
   {"file":
    "choosing-channel-mix.md",
-   "hash":"86f8d98ab2",
+   "hash":"h13d320c6ec",
    "tags":[
-   "floor","channel","misfit","lists","reach","searching","budget","fits"
+   "channel","floor","misfit","searching","lists","reach","fits","budget"
   ],"sections":[
    [1,1,"Choosing the channel mix: fit, misfit and the why-not"],
    [9,2,"Rule"],
    [18,2,"Fit and misfit"],
-   [50,2,"How many channels a budget carries"],
-   [59,2,"Traps and when to depart"],
-   [66,2,"Choosing, written down"]
+   [35,2,"How many channels a budget carries"],
+   [44,2,"Traps and when to depart"],
+   [51,2,"Choosing, written down"]
   ]},
   {"file":
    "choosing-levers.md",
-   "hash":"f0be453b63",
+   "hash":"h7cf6e35da7",
    "tags":[
    "brand","activation","offer","search","levers","price","awareness",
    "category"
@@ -2073,7 +1734,7 @@
   ]},
   {"file":
    "community-motives.md",
-   "hash":"16609598cd",
+   "hash":"h16609598cd",
    "tags":[
    "language","segment","visitors","residents","motive","test","client",
    "interviews"
@@ -2088,7 +1749,7 @@
   ]},
   {"file":
    "example-najm-fitness-mix.md",
-   "hash":"19eea73c41",
+   "hash":"h19eea73c41",
    "tags":[
    "floors","cent","lever","search","trial","conversion","creators",
    "fitness"
@@ -2100,19 +1761,18 @@
   ]},
   {"file":
    "example-rawda-bakery-ladder.md",
-   "hash":"6c9c3a2349",
+   "hash":"h240ae7a914",
    "tags":[
-   "orders","bakery","capacity","week","channels","campaign","creator",
-   "floors"
+   "orders","bakery","capacity","week","channels","floors","rung","below"
   ],"sections":[
    [1,1,"Example: Rawda Bakery, which rung (fictional)"],
    [8,2,"The read"],
    [18,2,"Plan"],
-   [26,2,"Choosing, written down"]
+   [24,2,"Choosing, written down"]
   ]},
   {"file":
    "free-strategy-tools.md",
-   "hash":"c5a50e37e0",
+   "hash":"hc5a50e37e0",
    "tags":[
    "search","shows","canvas","google","kernel","read","strategy","tools"
   ],"sections":[
@@ -2128,7 +1788,7 @@
   ]},
   {"file":
    "growth-ladder.md",
-   "hash":"bb580db99e",
+   "hash":"hbb580db99e",
    "tags":[
    "rung","plan","channel","capacity","brand","monthly","move",
    "constraint"
@@ -2142,7 +1802,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"624f27269f",
+   "hash":"h65531e9f9b",
    "tags":[
    "read","channel","tools","levers","rule","rung","brand","checked"
   ],"sections":[
@@ -2155,7 +1815,7 @@
   ]},
   {"file":
    "playbook-channel-mix-decision.md",
-   "hash":"411c369caa",
+   "hash":"h411c369caa",
    "tags":[
    "channel","date","floor","lever","client","choosing","constraints",
    "hand-in"
@@ -2170,23 +1830,8 @@
  ]},
  {"dir":"playbooks","files":[
   {"file":
-   "annual-plan-360.md",
-   "hash":"adc9824d7f",
-   "tags":[
-   "dates","months","year","launch","moment","days","owned","calendar"
-  ],"sections":[
-   [1,1,"Playbook: the annual plan and the 360 launch"],
-   [7,2,"Trigger"],
-   [13,2,"Inputs"],
-   [20,2,"Steps"],
-   [58,2,"The 360 launch sequence"],
-   [95,2,"Common failures"],
-   [103,2,"Worked example: Rimal Roastery, Ramadan and Eid 2027"],
-   [117,2,"Effort"]
-  ]},
-  {"file":
    "audience-segmentation.md",
-   "hash":"339eb685f9",
+   "hash":"h339eb685f9",
    "tags":[
    "segment","customer","done","data","interview","value","audience",
    "channel"
@@ -2204,7 +1849,7 @@
   ]},
   {"file":
    "budget-forecast.md",
-   "hash":"ed90b77ec4",
+   "hash":"hed90b77ec4",
    "tags":[
    "cost","customers","targets","month","rates","done","budget","inputs"
   ],"sections":[
@@ -2222,7 +1867,7 @@
   ]},
   {"file":
    "capture-the-client-vision.md",
-   "hash":"620fb5b567",
+   "hash":"h620fb5b567",
    "tags":[
    "client","business","client's","read","company","line","main","agency"
   ],"sections":[
@@ -2240,7 +1885,7 @@
   ]},
   {"file":
    "choose-for-a-non-marketer.md",
-   "hash":"85e5eacd0a",
+   "hash":"h85e5eacd0a",
    "tags":[
    "line","done","formats","plan","platforms","budget","client","piece"
   ],"sections":[
@@ -2256,7 +1901,7 @@
   ]},
   {"file":
    "coaching-note.md",
-   "hash":"7f7ebb7a5b",
+   "hash":"h7f7ebb7a5b",
    "tags":[
    "note","account","draft","example","junior's","manager","next","page"
   ],"sections":[
@@ -2269,7 +1914,7 @@
   ]},
   {"file":
    "competitor-analysis.md",
-   "hash":"d40b67c3cd",
+   "hash":"hd40b67c3cd",
    "tags":[
    "rival","search","read","pages","share","client","five","review"
   ],"sections":[
@@ -2287,7 +1932,7 @@
   ]},
   {"file":
    "competitor-watch.md",
-   "hash":"0928da9c3b",
+   "hash":"h0928da9c3b",
    "tags":[
    "rivals","page","read","date","library","month","lists","reviews"
   ],"sections":[
@@ -2305,7 +1950,7 @@
   ]},
   {"file":
    "content-pillars-campaigns.md",
-   "hash":"c2d9547b1e",
+   "hash":"hc2d9547b1e",
    "tags":[
    "pillars","ideas","done","points","entry","content","plan","channels"
   ],"sections":[
@@ -2319,24 +1964,8 @@
    [97,2,"Effort"]
   ]},
   {"file":
-   "effectiveness-case.md",
-   "hash":"2b07170a23",
-   "tags":[
-   "results","test","case","report","shows","award","business","caused"
-  ],"sections":[
-   [1,1,"Playbook: an effectiveness case"],
-   [11,2,"Trigger"],
-   [16,2,"Evidence standards"],
-   [27,2,"Steps"],
-   [77,2,"Choosing"],
-   [86,2,"More traps"],
-   [91,2,"Quality gate"],
-   [96,2,"Failure modes"],
-   [102,2,"Worked example"]
-  ]},
-  {"file":
    "family-statements.md",
-   "hash":"0c76aef35e",
+   "hash":"h0c76aef35e",
    "tags":[
    "products","statements","name","family","live","coming","facts",
    "product's"
@@ -2349,7 +1978,7 @@
   ]},
   {"file":
    "gulf-audience-research.md",
-   "hash":"da27561fb4",
+   "hash":"h626444c37a",
    "tags":[
    "done","line","data","finding","frameworks","audience","margin",
    "method"
@@ -2358,15 +1987,15 @@
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [14,2,"Steps"],
-   [50,2,"Decision points"],
-   [58,2,"Quality gate"],
-   [63,2,"Output"],
-   [69,2,"Failure modes"],
-   [78,2,"Effort"]
+   [51,2,"Decision points"],
+   [59,2,"Quality gate"],
+   [64,2,"Output"],
+   [70,2,"Failure modes"],
+   [79,2,"Effort"]
   ]},
   {"file":
    "journey-channel-plan.md",
-   "hash":"feb5af8542",
+   "hash":"hfeb5af8542",
    "tags":[
    "channel","budget","done","test","steps","rules","segments","split"
   ],"sections":[
@@ -2381,7 +2010,7 @@
   ]},
   {"file":
    "launch-with-uncertain-date.md",
-   "hash":"d5a3e05744",
+   "hash":"h326f4bcf10",
    "tags":[
    "date","gates","done","booking","builder's","licence","inside","march"
   ],"sections":[
@@ -2389,15 +2018,15 @@
    [15,2,"Trigger"],
    [22,2,"Inputs"],
    [29,2,"Steps"],
-   [115,2,"Choosing"],
-   [126,2,"More traps"],
-   [136,2,"Quality gate"],
-   [143,2,"Failure modes"],
-   [152,2,"Effort"]
+   [110,2,"Choosing"],
+   [121,2,"More traps"],
+   [131,2,"Quality gate"],
+   [138,2,"Failure modes"],
+   [147,2,"Effort"]
   ]},
   {"file":
    "market-read-traffic.md",
-   "hash":"ea7d07d3ce",
+   "hash":"hea7d07d3ce",
    "tags":[
    "read","pages","rival","tools","dates","monthly","review","traffic"
   ],"sections":[
@@ -2410,25 +2039,8 @@
    [74,2,"Worked example: Daleel Home Care, Abu Dhabi"]
   ]},
   {"file":
-   "naming.md",
-   "hash":"f1435da62f",
-   "tags":[
-   "name","words","compliance","done","arabic","brand","checks","english"
-  ],"sections":[
-   [1,1,"Playbook: naming a brand, product or service"],
-   [10,2,"Trigger"],
-   [15,2,"Inputs"],
-   [20,2,"Steps"],
-   [47,2,"Screen rules"],
-   [57,2,"Spokesperson and portfolio fit [judgment]"],
-   [66,2,"Choosing"],
-   [77,2,"More traps"],
-   [82,2,"Failure modes"],
-   [88,2,"Effort"]
-  ]},
-  {"file":
    "objectives-kpi-tree.md",
-   "hash":"7008a7f163",
+   "hash":"h7008a7f163",
    "tags":[
    "target","baseline","measurement","done","goal","lead","tree",
    "capacity"
@@ -2447,7 +2059,7 @@
   ]},
   {"file":
    "positioning-messaging.md",
-   "hash":"237d8f17b1",
+   "hash":"ha098161abb",
    "tags":[
    "test","claim","done","customers","promise","proof","arabic",
    "differentiators"
@@ -2456,31 +2068,16 @@
    [8,2,"Trigger"],
    [13,2,"Inputs"],
    [21,2,"Steps"],
-   [61,2,"Choosing"],
-   [73,2,"More traps"],
-   [78,2,"Decision points"],
-   [88,2,"Quality gate"],
-   [94,2,"Failure modes"],
-   [101,2,"Effort"]
-  ]},
-  {"file":
-   "product-concept.md",
-   "hash":"c2f5345cf8",
-   "tags":[
-   "concept","done","test","line","customer","client","language","claims"
-  ],"sections":[
-   [1,1,"Playbook: product or service concept"],
-   [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [16,2,"Steps"],
-   [40,2,"Decision points"],
-   [49,2,"Quality gate"],
-   [55,2,"Failure modes"],
-   [61,2,"Effort"]
+   [60,2,"Choosing"],
+   [72,2,"More traps"],
+   [77,2,"Decision points"],
+   [87,2,"Quality gate"],
+   [93,2,"Failure modes"],
+   [100,2,"Effort"]
   ]},
   {"file":
    "review-refresh.md",
-   "hash":"ff180f2190",
+   "hash":"hff180f2190",
    "tags":[
    "days","done","reads","client","stop","targets","test","behind"
   ],"sections":[
@@ -2495,7 +2092,7 @@
   ]},
   {"file":
    "roadmap-90d.md",
-   "hash":"a94c46bc02",
+   "hash":"ha94c46bc02",
    "tags":[
    "month","client","tracking","approval","claim","done","dates","days"
   ],"sections":[
@@ -2514,7 +2111,7 @@
   ]},
   {"file":
    "situation-analysis.md",
-   "hash":"a6c16c4c43",
+   "hash":"ha6c16c4c43",
    "tags":[
    "done","reach","client","cost","share","budget","market","reading"
   ],"sections":[
@@ -2532,7 +2129,7 @@
   ]},
   {"file":
    "strategy-document.md",
-   "hash":"4763801f38",
+   "hash":"h4763801f38",
    "tags":[
    "done","month","page","claims","list","date","days","client"
   ],"sections":[
@@ -2549,7 +2146,7 @@
   ]},
   {"file":
    "team-briefing.md",
-   "hash":"cf1f215deb",
+   "hash":"hcf1f215deb",
    "tags":[
    "section","creative","done","artifacts","briefing","name",
    "performance","pointing"
@@ -2565,7 +2162,7 @@
   ]},
   {"file":
    "win-plan.md",
-   "hash":"5afabf3b7d",
+   "hash":"hce978254f3",
    "tags":[
    "reading","leader","client","figure","done","never","source","chosen"
   ],"sections":[
@@ -2577,7 +2174,7 @@
  {"dir":"templates","files":[
   {"file":
    "competitor-watch.md",
-   "hash":"64b9f01e70",
+   "hash":"h64b9f01e70",
    "tags":[
    "month","entry","read","line","page","rival","watch","advertised"
   ],"sections":[
@@ -2585,7 +2182,7 @@
   ]},
   {"file":
    "content-pillars.md",
-   "hash":"a917029d53",
+   "hash":"ha917029d53",
    "tags":[
    "ideas","pillars","table","campaign","line","stage","topics",
    "constraints"
@@ -2594,7 +2191,7 @@
   ]},
   {"file":
    "marketing-strategy.md",
-   "hash":"cd878336b0",
+   "hash":"h7258c333ca",
    "tags":[
    "table","monthly","date","line","names","budget","channel","client"
   ],"sections":[
@@ -2602,7 +2199,7 @@
   ]},
   {"file":
    "research-dossier.md",
-   "hash":"0552b0eb30",
+   "hash":"h32d2f15390",
    "tags":[
    "client","line","monthly","read","source","date","evidence","claims"
   ],"sections":[
@@ -2610,7 +2207,7 @@
   ]},
   {"file":
    "roadmap-90d.md",
-   "hash":"272082eab7",
+   "hash":"h272082eab7",
    "tags":[
    "date","review","table","days","test","milestones","number",
    "yyyy-mm-dd"
@@ -2619,7 +2216,7 @@
   ]},
   {"file":
    "win-plan.md",
-   "hash":"b87409f175",
+   "hash":"hb3f688dab3",
    "tags":[
    "reads","leader","client","figure","yyyy-mm-dd","entry","signed",
    "words"

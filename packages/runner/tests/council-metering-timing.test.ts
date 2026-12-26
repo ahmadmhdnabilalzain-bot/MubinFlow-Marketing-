@@ -83,7 +83,7 @@ describe("METERING: every council call is in the order's usage log", () => {
     const roles = new Set(got.map((l) => `${l.role}/${l.model}`));
     expect([...roles].sort()).toEqual([
       "creative-director/claude-opus-5-6",
-      "marketing-strategist/claude-sonnet-5-6",
+      "marketing-strategist/claude-opus-5-6",
       "web-developer/claude-sonnet-5-6"]);
   }, 60_000);
   it("logs a failed ask too, never silently", async () => {
@@ -113,7 +113,9 @@ describe("TIMING: a limit fits the phase and the model", () => {
       // the paid run: an Opus draft was at 70 s and 17 tool calls
       expect(by(0).maxSeconds).toBeGreaterThan(150);
       expect(by(0).maxTurns).toBeGreaterThan(40);
-      expect(by(1).maxSeconds).toBeLessThan(by(0).maxSeconds);
+      // the strategist sits on Opus too (5dh) and gets the same room
+      expect(by(1)).toEqual(by(0));
+      expect(by(2).maxSeconds).toBeLessThan(by(0).maxSeconds);
     }, 60_000);
   it("keeps every limit inside the council's own five minutes",
     async () => {

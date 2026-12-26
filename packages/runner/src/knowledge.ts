@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
-  Bm25, hashOf, queryTerms, sectionsOf, tagsOf, terms,
+  Bm25, hashOf, indexHash, queryTerms, sectionsOf, tagsOf, terms,
 } from "../../../tools/lib/knowledge-search.mjs";
 import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
 import { passes, type Filter, type Meta }
@@ -41,7 +41,7 @@ type IndexFile = { file: string; hash: string; tags: string[];
 type IndexDoc = { dirs: { dir: string; files: IndexFile[] }[] };
 
 function cut(text: string, entry: IndexFile, at: string): string[] {
-  if (hashOf(text) !== entry.hash) {
+  if (indexHash(text) !== entry.hash) {
     throw new KnowledgeRefusal(`the knowledge index is out of date for ${
       at}; run npm run gen`);
   }

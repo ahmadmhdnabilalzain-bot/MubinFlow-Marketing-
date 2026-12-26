@@ -6,9 +6,8 @@ you feel pulled to mend what you found.
 ## Who does what
 
 - The maker makes: the generation specialist writes the plan and its
-  requests; the film editor cuts; the colourist, sound designer and
-  compositor make their passes; the graphic designer makes the design
-  deliverable.
+  requests; the film editor cuts and makes the grade, sound and
+  composite passes; the graphic designer makes the design deliverable.
 - You review: the plan before money, each attempt, the design
   deliverable and the finished film.
 - The creative director signs. Your record is evidence for the sign-

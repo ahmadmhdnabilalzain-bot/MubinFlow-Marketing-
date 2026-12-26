@@ -66,7 +66,7 @@ describe("HubSpot reads", () => {
     expect(await r.crm.readContacts(CLIENT, { provider: "hubspot",
       cursor: "a&b=1" })).toMatchObject({ ok: false,
       code: "invalid-input" });
-    expect(await r.crm.readContacts(CLIENT, { provider: "klaviyo" }))
+    expect(await r.crm.readContacts(CLIENT, { provider: "pipedrive" }))
       .toMatchObject({ ok: false, code: "invalid-input" });
     expect(r.seen).toHaveLength(0);
   });

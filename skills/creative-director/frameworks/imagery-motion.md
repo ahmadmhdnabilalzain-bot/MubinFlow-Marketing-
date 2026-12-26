@@ -3,8 +3,8 @@
 ## When to use it
 
 Use it when defining a brand's photographic, illustration and motion
-language, or briefing an edit or an animation. Shoots are advice only:
-we sell none; we generate or use the client's own photographs. Skip it for
+language, or briefing an edit or an animation. We sell no shoot:
+we generate or use the client's own photographs. Skip it for
 pure text assets.
 
 ## Imagery direction: five decisions
@@ -56,7 +56,7 @@ guidelines, with a sentence on why each is in or out.
 4. **Logo animation.** 1 to 2 seconds; always end on a static frame
    of the full logo for at least 1 second.
 5. **Transitions.** Maximum two types per piece.
-6. **Sound.** A defined sonic logo, a music mood, and rules for
+6. **Sound.** A music mood and rules for
    silence ([story structures](story-structures.md)).
 7. **RTL motion.** Reveals and wipes move right-to-left for Arabic
    layouts; do not mirror media progress bars
@@ -64,12 +64,12 @@ guidelines, with a sentence on why each is in or out.
 8. **Accessibility.** No flashing more than three times in any
    second; captions on all video; offer reduced-motion in web.
 
-## Briefing an edit (or a client's own shoot)
+## Briefing an edit
 
-Give: the idea, the shot list tied to the story beats, reference
-frames, the colour grade, framing rules, wardrobe and set notes,
-talent consent plan, the cutdowns required, deliverables and
-formats ([production direction](../playbooks/production-direction.md)).
+Give: the idea, the shot list tied to the story beats, reference frames, the
+colour grade, framing rules, consent records for people shown, the cutdowns
+required, deliverables and formats ([production
+direction](../playbooks/production-direction.md)).
 
 ## Worked mini-example (Sahaab Skin Clinic)
 

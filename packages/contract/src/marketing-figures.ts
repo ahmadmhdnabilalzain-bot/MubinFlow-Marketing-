@@ -191,7 +191,7 @@ export type MarketingLearningNote = z.infer<typeof MarketingLearningNote>;
 export const MarketingAlarmKind = z.enum(["post-behind", "week-behind",
   "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
   "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions",
-  "rounds-near", "rounds-limit", "talk-held"]);
+  "talk-held"]);
 export type MarketingAlarmKind = z.infer<typeof MarketingAlarmKind>;
 
 /** An alarm: one for each kind and subject, raised once. The account

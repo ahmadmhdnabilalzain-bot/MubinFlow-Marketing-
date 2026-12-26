@@ -31,11 +31,9 @@ does the posting.
   Story, so put the meaning in the picture's visible text and the
   caption of the feed post [judgment]. See the Story caption rule in
   "Stories" [S40400].
-- Paid partnership, creator codes and AI labels:
-  [creator partnerships](creator-partnerships.md) and
-  [AI labels](ai-content-labels.md). API fields: `is_paid_partnership`,
-  `branded_content_sponsor_ids` (2 at most), `is_ai_generated` (not on
-  carousel children) [S37210].
+- Paid partnership and AI label API fields:
+  `is_paid_partnership`, `branded_content_sponsor_ids` (2 at most),
+  `is_ai_generated` (not on carousel children) [S37210].
 - Up to 3 collaborators on a feed image, Reel or carousel [S38].
 
 ## Caption add-ons: polls and comment prompts [S30000][S30001]

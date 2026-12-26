@@ -16,8 +16,6 @@ export type MarketingPaymentsCode =
   | "not-permitted" // no billing capability
   | "declined" // the provider said no
   | "timeout" // no answer in time; a retry with the key is safe
-  | "no-hold" // this provider cannot hold a payment (LEDGER 4nq)
-  | "not-held" // the hold is gone, or taken: it cannot be let go
   | "not-found" // no such charge or card
   | "client-mismatch" // the charge belongs to another client
   | "bad-signature"; // the event is not signed by the provider
@@ -37,21 +35,6 @@ export interface MarketingPayments {
   charge(cap: MarketingBillingCapability, client: string, input: {
     idempotencyKey: string; cardRef: string; amount: string;
   }): R<{ charge: MarketingProviderCharge }>;
-  /** Holds an amount on a saved card without taking it (LEDGER 4nq). */
-  authorise(cap: MarketingBillingCapability, client: string, input: {
-    idempotencyKey: string; cardRef: string; amount: string;
-  }): R<{ charge: MarketingProviderCharge }>;
-  /** Takes a held amount, once for one key. */
-  captureHold(cap: MarketingBillingCapability, client: string, input: {
-    idempotencyKey: string; providerRef: string; amount: string;
-  }): R<{ charge: MarketingProviderCharge }>;
-  /** Lets a held amount go, once for one key: the card was never
-   * debited, so this is not a refund. A taken amount cannot be let go. */
-  releaseHold(cap: MarketingBillingCapability, client: string, input: {
-    idempotencyKey: string; providerRef: string;
-  }): R<{ charge: MarketingProviderCharge }>;
-  /** How many days the provider keeps a hold, or `no-hold`. */
-  holdWindow(): R<{ days: number }>;
   /** Reads a charge. */
   readCharge(client: string, providerRef: string):
   R<{ charge: MarketingProviderCharge }>;

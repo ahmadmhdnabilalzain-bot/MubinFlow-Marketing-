@@ -1,3 +1,4 @@
+import { deliveredFault } from "./social-mix-delivered";
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -104,9 +105,11 @@ async function reviseOne(c: Ctx, p: PieceState) {
   const v = await vetted(c, { ...plain({ ...p, ...next }),
     ...(p.request ? { request: p.request } : {}),
     revised: roundsOf(p.revised) });
-  // a change that waits for parts or a take is a hold, not a failure
-  if (!("piece" in v) && v.unprepared) {
-    Object.assign(p, next, { status: "held", check: "unprepared",
+  // a change that waits for parts, a take or a talk is a hold, not a
+  // failure: a retry would buy the change again
+  if (!("piece" in v) && (v.unprepared || v.held)) {
+    Object.assign(p, next, { status: "held",
+      check: v.unprepared ? "unprepared" : "returned",
       reasons: v.reasons, checkedAt: c.at });
     await tellHold(c, p);
     return;
@@ -184,6 +187,13 @@ async function remindOne(c: Ctx, p: PieceState, since: string,
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
+  // only a mix that was sold holds the order: without one, rec.mix is
+  // the even share the month is made by
+  const sold = (await c.p.facts(c.client, c.order)).perPeriod;
+  const other = sold && c.rec.mix
+    && deliveredFault(c.rec.pieces, c.rec.mix);
+  if (other) return { ok: false, code: "failed",
+    message: `the order is held for our team: ${other}` };
   const r = await c.p.deliver(c.client, c.order,
     [...c.rec.pieces, ...c.rec.stories ?? []], c.at);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };

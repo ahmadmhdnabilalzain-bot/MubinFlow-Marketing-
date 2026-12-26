@@ -5,15 +5,17 @@
 // sites or a style direction, the assets flag, the confirmed
 // deliverable list), and the problems that stop a hand-over.
 import {
-  MARKETING_CHAT_ASKED, MARKETING_INTAKE_FIELDS,
+  MARKETING_INTAKE_FIELDS,
   type MarketingIntakeChatState,
   type MarketingIntakeScenario,
 } from "@payroll/contract";
 import { marketingPositioningProblems } from "./intake-chat-positioning";
 import {
-  marketingDeliverablesHash, marketingIntakeFieldsFor, marketingIntakeSet,
+  marketingDeliverablesHash,
 } from "./intake-chat-sets";
+import { marketingLinesMissing } from "./intake-lines";
 import { marketingNeedsProblems } from "./intake-needs";
+import { marketingLogoHoldsOf } from "./intake-logo";
 
 /** One clean line, whole: a caller that has a maximum refuses what passes
  * it. */
@@ -53,14 +55,7 @@ export function marketingChatScenario(
 }
 
 /** The required answers not yet given. */
-export function marketingChatMissing(st: MarketingIntakeChatState):
-string[] {
-  const need = [...MARKETING_INTAKE_FIELDS[st.service].required,
-    ...MARKETING_CHAT_ASKED,
-    ...marketingIntakeFieldsFor(marketingIntakeSet(st.service),
-      st.sector)];
-  return need.filter((f) => st.floor[f] === undefined);
-}
+export const marketingChatMissing = marketingLinesMissing;
 
 /** The deliverable list is confirmed: the client typed the word on
  * this very list. */
@@ -114,6 +109,7 @@ export function marketingChatProblems(st: MarketingIntakeChatState,
     out.push(...marketingPositioningProblems(st));
   }
   out.push(...marketingNeedsProblems(st));
+  out.push(...marketingLogoHoldsOf(st));
   const g = guardrailProblems(st);
   out.push(...(beforeConfirm && st.deliverables !== undefined
     ? g.filter((p) => !p.includes("confirming word")) : g));

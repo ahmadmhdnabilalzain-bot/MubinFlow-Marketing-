@@ -81,6 +81,10 @@ export default async function AdsPreview({ params, searchParams }: {
         : null}
       {c.text.ar ? <p className={SM} lang="ar" dir="rtl">{c.text.ar}</p>
         : null}
+      {c.film ? <p className={`mt-2 ${SM}`} dir="auto">
+        {held("filmNotShown")}{" "}
+        <a href={c.film} dir="ltr" className="underline"
+          rel="noreferrer">{c.film}</a></p> : null}
       <AdWords client={seat.client} order={order} plan={plan} ad={c}
         open={!v.moneyAsked} />
       {c.changing ? <p className={`mt-2 ${SM}`}

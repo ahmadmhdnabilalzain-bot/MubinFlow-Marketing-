@@ -34,7 +34,7 @@ rule and its composite route.
   that never shows an unseen side (front, slow push, macro on the
   visible cap) or a 3D model from the new photographs for the turn;
   generates product-free plates only (smoke, pour, light sweep) and the
-  real bottle is tracked in by the compositor; hands are out of frame
+  real bottle is tracked in by the film editor; hands are out of frame
   because six fingers is a known fault; repairs one change each: cap
   growth ends by compositing the cap's pixels, the pour flicker by a
   shorter shot, fewer particles in the wording and Video Deflicker, the

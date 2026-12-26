@@ -21,7 +21,7 @@ import {
 type Figures = Record<string, unknown>;
 type Out = { ok: boolean; message?: string } & Record<string, unknown>;
 
-const KINDS = ["campaign", "adset", "ad", "creative", "email"];
+const KINDS = ["campaign", "adset", "ad", "creative"];
 const str = (v: unknown): string | null => typeof v === "string" ? v : null;
 const bad = (message: string): Out => ({ ok: false, message });
 
@@ -29,8 +29,8 @@ function nameCheck(f: Figures): Out {
   const kind = str(f.kind);
   const name = str(f.name);
   if (kind === null || !KINDS.includes(kind) || name === null) {
-    return bad("name_check needs kind (campaign, adset, ad, creative or "
-      + "email) and name");
+    return bad("name_check needs kind (campaign, adset, ad or creative) "
+      + "and name");
   }
   const clients = Array.isArray(f.clients)
     ? f.clients.filter((c): c is string => typeof c === "string") : [];

@@ -39,27 +39,6 @@ Expected: 2+ years weekly data, 3+ channels with real spend variation,
   lift tests to calibrate, a decision it can change, upkeep.
 File: skills/marketing-analyst/frameworks/brand-measurement.md
 
-### Q44: In what order do sections of the effectiveness case run?
-Expected: Challenge and objectives; insight and strategy; the idea and
-  its execution; results; then evidence and limits.
-File: skills/marketing-analyst/templates/effectiveness-case.md
-
-### Q45: Sales rose after a campaign but the baseline is last calendar
-  year's same month. What is wrong?
-Expected: Align to Ramadan and Eid, not the date; add a noise band and a
-  control where possible.
-File: skills/marketing-analyst/playbooks/effectiveness-case.md
-
-### Q46: Who releases an effectiveness case used for an award?
-Expected: The client approves figures and names; the client releases the
-  entry (release level, LEDGER 4a). The analyst never submits.
-File: skills/marketing-analyst/playbooks/effectiveness-case.md
-
-### Q47: How many rival causes must a case test, and may targets be set
-  after the result?
-Expected: At least three; no, targets come from the dated plan.
-File: skills/marketing-analyst/templates/effectiveness-case.md
-
 ### Q48: What does a share-of-search figure of 18% mean and when does it
   fail?
 Expected: The brand's share of category brand searches; fails for small

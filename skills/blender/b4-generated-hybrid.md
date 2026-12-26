@@ -46,7 +46,7 @@ fits and why the near alternatives do not (4gx).
   pattern in a mashrabiya style, for example) [judgment].
 - Steps: generate square, at least 2048; make it tile (offset by half,
   blend the seam) or use it unrepeated on one object; derive roughness
-  by a compositor or a separate pass, not by hoping the model baked
+  in compositing or a separate pass, not by hoping the model baked
   it; connect colour through Image Texture to Principled Base Colour,
   set the colour space Non-Color for roughness, normal and height
   (`three-d-materials.md`, `colour-ocio-aces.md`).

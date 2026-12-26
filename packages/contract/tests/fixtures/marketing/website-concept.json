@@ -23,7 +23,7 @@
     ],
     "reviews": [],
     "signOff": {
-      "by": "creative-director",
+      "by": "managing-director",
       "date": "2026-12-18"
     },
     "openItems": [
@@ -43,7 +43,7 @@
       },
       {
         "item": "Risk: heavy pictures slow old phones",
-        "owner": "cro-specialist",
+        "owner": "web-developer",
         "due": "2027-01-22"
       },
       {
@@ -72,11 +72,6 @@
         "to": "web-developer",
         "next": "Plan the build from the page map",
         "by": "2027-01-19"
-      },
-      {
-        "to": "cro-specialist",
-        "next": "Review the page map for the order path",
-        "by": "2027-01-12"
       }
     ]
   },

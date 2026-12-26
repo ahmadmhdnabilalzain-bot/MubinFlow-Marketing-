@@ -49,7 +49,7 @@ the hero; the customer is, and the brand is the help that arrives.
 - A launch needing feeling and a face: a customer story (1, 2, 3).
 - A trust gap (new, unknown firm): founder story (6) with proof.
 - A proof gap for a considered buy: testimonial narrative (7) or a
-  [case study](case-study-and-white-paper.md).
+  [case study](website-case-study.md).
 - A feed caption: one scene and a turn (3), not a full arc.
 - A regulated product (finance, health): story shows the problem only;
   no outcome claim beyond the evidence file.

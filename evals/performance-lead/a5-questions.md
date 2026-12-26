@@ -23,14 +23,14 @@ conversions, re-read on four-week totals against the business count.
 File: playbooks/weekly-review.md (step 3b)
 
 ### Q3
-A publisher delivered 248,000 impressions on a 200,000 per-day-rate
-buy. How is it reported?
+A channel spent 24 per cent above plan but inside the monthly cap. How is
+it reported?
 
-Expected: ratio 1.24, extra free to the client, tested for value
+Expected: ratio 1.24 against the envelope, tested for value
 (frequency over the cap, cost per qualified result), a cause and one
 action; never headlined as "ahead of plan".
 
-File: frameworks/guaranteed-buy-pacing.md (Reporting over-delivery)
+File: frameworks/risk-controls.md (Reporting over-delivery)
 
 ### Q4
 A build has 11 headlines, a shared brand and non-brand budget, a

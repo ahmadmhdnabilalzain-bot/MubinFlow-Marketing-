@@ -13,6 +13,7 @@ import { defaultBrand } from './social-design-spec.mjs';
 import { socialMemory } from './social-order-memory.mjs';
 import { inTerms } from './social-order-terms.mjs';
 import { signedWriter } from './social-writer-seat.mjs';
+import { keepsForm } from './social-month-forms.mjs';
 import { gateCopy, writeBrief } from './social-order-text.mjs';
 import { languagesOf } from './social-languages.mjs';
 import { layoutStep } from './social-layout-seam.mjs';
@@ -25,8 +26,8 @@ export function contextDoors(k) {
     base, job, jobsRoot, catalogue, brandOf, hashtags, memory, filesGiven,
     designer, given, plainBrief, talkSeat
   } = k;
-  const agents = signedWriter(byPieceAgents(inTerms(
-    carryRetrieved(given))));
+  const agents = keepsForm(signedWriter(byPieceAgents(inTerms(
+    carryRetrieved(given)))));
   const jobOf = typeof job === 'function' ? job : () => job;
   // the client's own files (a 3D model, a Lottie, a Rive file, a clip),
   // attached on the order form: the writer is told their ids, the

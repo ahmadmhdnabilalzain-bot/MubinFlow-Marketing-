@@ -6,7 +6,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // (Claude, org/runtime.json), through tools/lib/claude-ask.mjs and the
 // usage gateway. The verdict is written for `visual-flow.mjs
 // visual-floor` and `owner-show.mjs`. Exit code 3 when it fails.
-//   node --import tsx tools/floor-all.mjs --kind card-page --job INT-x
+//   node --import tsx tools/floor-all.mjs --kind kit --job INT-x
 //     --subject <piece> --ours a.png [b.png ...] --out verdict.json
 //     [--seed n] [--runs n] [--capture dir] [--probe dir] [--film file]
 //     [--arabic yes|no]
@@ -58,7 +58,7 @@ const ACTIONS = ['judge:page-layout', 'judge:web-copy'];
 
 const CD_KINDS = Object.keys(rubric.kinds);
 /** The pool service each kind's judge calls name (4vc). */
-export const SERVICE_OF_KIND = { page: 'website', 'card-page': 'website',
+export const SERVICE_OF_KIND = { page: 'website',
   'app-screen': 'website', effect: 'website', post: 'social-content',
   story: 'social-content', ad: 'social-campaigns' };
 // An effect is asked about its picture in tools/effects-beat.mjs; every
@@ -227,6 +227,7 @@ export async function main(argv) {
       ...(cd ? { cd } : {}) } }));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
+  v.jobNumber = a.job;
   if (order) v.orderFile = order;
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `

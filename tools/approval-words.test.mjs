@@ -21,8 +21,8 @@ const seats = (queue, asked = []) => async (i) => {
   return { words: `${i.seat} says so.`, settled: true };
 };
 const run = (queue, talks = [], asked = []) => approve({ talks, agents,
-  artifact: 'copy-deliverable', matrix, ask: seats(queue, asked),
-  order: 'J-9' });
+  order: 'J1', artifact: 'copy-deliverable', matrix,
+  ask: seats(queue, asked) });
 const held = (got, why) => {
   assert.equal(got.status, 'held');
   assert.match(got.records.at(-1).why, why);

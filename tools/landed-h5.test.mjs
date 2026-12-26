@@ -1,16 +1,13 @@
 // Checks that unit H5 landed (LEDGER 4gt, 4gw, 4gx): the compositing
 // craft files, playbooks, examples, the check script, the evals, the
-// index and the craft map lines of the compositor pack.
+// index and the craft map lines of the compositing pack.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { check, blurPx } from '../skills/compositor/scripts/comp-check.mjs';
+import { check, blurPx } from '../skills/compositing/scripts/comp-check.mjs';
 
-const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
-
-const PACK = 'skills/compositor';
+const PACK = 'skills/compositing';
 const LIB = path.join(PACK, 'library/h5');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const lib = (n) => read(path.join(LIB, `${n}.md`));
@@ -18,7 +15,7 @@ const lib = (n) => read(path.join(LIB, `${n}.md`));
 const CRAFT = ['matte-craft-2', 'ai-matting', 'camera-match',
   'relight-with-depth', 'camera-solve-and-screens',
   'clean-plates-and-beauty', 'set-extension', 'element-library'];
-const TOOLS = ['tools-nuke', 'tools-fusion', 'tools-natron',
+const TOOLS = ['tools-fusion', 'tools-natron',
   'tools-open-code'];
 const PLAYBOOKS = ['matte-job', 'integration-match-job',
   'set-and-elements-job', 'clean-and-screen-job'];
@@ -50,14 +47,12 @@ test('craft and tool files carry the 4gt and 4gx parts', () => {
   }
 });
 
-test('methods that ran say so; paid tools need the owner', () => {
+test('methods that ran say so', () => {
   for (const n of ['matte-craft-2', 'camera-match', 'relight-with-depth',
     'camera-solve-and-screens', 'clean-plates-and-beauty',
     'tools-open-code']) {
     assert.match(lib(n), /Ran here/, n);
   }
-  assert.match(lib('tools-nuke'), OWN);
-  assert.match(lib('tools-nuke'), /Nothing was run in Nuke/);
   assert.match(lib('ai-matting'), /no model was run/);
 });
 
@@ -101,9 +96,9 @@ test('the script and its test exist and judge a limit', () => {
 });
 
 test('at least 30 questions: a third expert, 6 selection, all keyed', () => {
-  const dir = 'evals/compositor';
+  const dir = 'evals/compositing';
   const files = fs.readdirSync(dir).filter((f) =>
-    /^h5-questions(-\d)?\.md$/.test(f));
+    /^(h5-questions-\d|questions)\.md$/.test(f));
   assert.ok(files.length >= 1);
   const qs = files.flatMap((f) => {
     const t = read(path.join(dir, f));
@@ -131,7 +126,7 @@ test('the index links every file and the router has one item', () => {
 });
 
 test('the craft map marks the topics held with their files', () => {
-  const map = read('docs/assessment/craft-map/compositor.md');
+  const map = read('docs/assessment/craft-map/compositing.md');
   const want = {
     T08: 'matte-craft-2', T09: 'matte-craft-2', T10: 'matte-craft-2',
     T11: 'ai-matting', T13: 'matte-craft-2', T18: 'relight-with-depth',
@@ -152,7 +147,8 @@ test('the craft map marks the topics held with their files', () => {
     assert.match(entry, /HELD\./, t);
     assert.ok(entry.replace(/\s+/g, '').includes(`library/h5/${f}.md`), t);
   }
-  for (const t of ['T70', 'T71', 'T74']) {
+  // cut (5di): T70, the Nuke page
+  for (const t of ['T71', 'T74']) {
     const i = map.indexOf(`- ${t} `);
     assert.match(map.slice(i, i + 220).split('\n- ')[0], /not run/, t);
   }

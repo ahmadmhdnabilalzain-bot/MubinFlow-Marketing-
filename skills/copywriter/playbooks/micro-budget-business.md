@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 A shop, workshop or one-room service with a few thousand dirhams for
 everything, no media money and a multilingual street: the owner wants
-the Business Profile, captions, a catalogue, a flyer and a plan. Inputs:
+the Business Profile, captions, a catalogue and a plan. Inputs:
 the owner's words, the budget, the staff, what is sold, the languages
 the customers speak. The owner releases everything.
 
@@ -16,7 +16,7 @@ search, ads); the rest here is advice for the owner's own use.
 ## Facts that shape the work
 
 - Spend where one reader acts: the person searching nearby, the person
-  at the counter, the person with the flyer in hand. Each asset has
+  at the counter. Each asset has
   one action ([one job per piece](../SKILL.md)).
 - **Google Business Profile.** The description holds useful facts on
   services and products; it must not hold links, promotions, prices or
@@ -47,7 +47,7 @@ search, ads); the rest here is advice for the owner's own use.
 - **Choosing.** One asset a week, in this order: the Business Profile
   (a searcher nearby acts today), then the review card (it feeds the
   profile), then the WhatsApp catalogue (only if customers already
-  message), then a flyer. Skip a tool the owner will not keep up: an
+  message). Skip a tool the owner will not keep up: an
   unanswered catalogue costs more than none.
 - **Languages** (5bf): write the languages the client chose for the
   order, none added. One beyond English and Arabic (Urdu, Hindi,
@@ -80,23 +80,19 @@ search, ads); the rest here is advice for the owner's own use.
    description each, the price slot "AED [owner to supply]" and the
    time slot "[owner to confirm turnaround]". Done when no price or
    time is invented.
-6. **Write the flyer**: one A5, front and back, one action. Front: the
-   offer of service, the place, the action; back: the list, the hours,
-   the map line, the QR to WhatsApp. Done when a stranger names the
-   action after five seconds.
-7. **Answer the review request** by declining fake reviews in one
+6. **Answer the review request** by declining fake reviews in one
    sentence and giving the real route: a card with a QR to the review
    page handed with the finished item; a WhatsApp message after pickup
    ("Thank you for choosing us. If you were happy, a short review helps
    the next customer: [link]"), sent only to people who have chatted with
    the business, with no reward. Done when the owner can do it in
    two minutes.
-8. **Ask which languages** the order is in (5bf). Done when the plan
+7. **Ask which languages** the order is in (5bf). Done when the plan
    names the client's choice, and any beyond English and Arabic is
    marked "not Arabic-checked".
-9. **Set the first week** in order: Profile, catalogue, ten phrases,
-   review cards, flyer to print, captions begin.
-10. **Set the plan with three numbers**, each from a source the owner
+8. **Set the first week** in order: Profile, catalogue, ten phrases,
+   review cards, captions begin.
+9. **Set the plan with three numbers**, each from a source the owner
     can read: new WhatsApp chats a week (the Business app's chat list),
     walk-ins who say how they heard (a tally by the till), reviews
     gained (the review page). Calls: a paper tally. Done when a person
@@ -110,8 +106,6 @@ search, ads); the rest here is advice for the owner's own use.
 | Profile name | as on the sign; 75 | `[unverified]`, read the form |
 | Catalogue title | 40 characters | [judgment]; no platform limit read |
 | Instagram caption | 2,200 characters | [S38] |
-| A5 flyer, front | one action, 25 words | [judgment]; print area |
-| A5 flyer, back | list, hours, map line | [judgment]; 60 words |
 
 Method: before writing an asset, find its limit in this table; a
 `[unverified]` limit is read first (`web_fetch` on the help page, or
@@ -121,11 +115,10 @@ the owner reads the live form), and the date written beside it.
 
 | Item | AED, estimate |
 |---|---|
-| A5 flyer, 400, both sides, to quote | 400 |
 | Review cards with QR, 200, to quote | 120 |
 | Door and window vinyl, to quote | 500 |
 | Reserve for a reprint | 300 |
-| Total | 1,320 |
+| Total | 920 |
 
 The rest of the budget stays unspent. Nothing buys media: AED 2,800
 cannot buy a campaign, a video shoot or a reliable review count, so
@@ -151,13 +144,13 @@ languages, unchecked ones marked; metrics with sources the owner can read.
 ## Output
 
 `copy-deliverable`: Profile text, captions with order, catalogue,
-flyer, phrase collection sheet, budget, first-week
+phrase collection sheet, budget, first-week
 order and the three-number plan.
 
 ## Failure modes
 
 - Keywords in the business name.
-- A flyer with four actions.
+- A card with four actions.
 - Reviews bought or invented.
 - A catalogue item with a made-up price.
 - A language the client did not choose, or an unchecked one unmarked.

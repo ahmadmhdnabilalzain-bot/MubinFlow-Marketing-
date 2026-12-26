@@ -15,7 +15,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GATED = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gated-')),
   'gated.json');
 const SERVICES = ['website', 'logo-and-identity', 'social-content',
-  'social-campaigns', 'seo-geo', 'ugc-photo-video'];
+  'social-campaigns', 'seo-geo', 'pictures-and-video'];
 
 function orders(ids) {
   const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'lean-'));

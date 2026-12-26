@@ -11,8 +11,7 @@ import { MarketingStepId } from "./marketing-product-ids";
 import { MARKETING_PATH_CHARS, boundedText } from "./marketing-bounds";
 
 /** Who checks a motion concept before the creative director picks. */
-export const MARKETING_MOTION_REVIEWERS = ["quality-reviewer",
-  "cro-specialist"] as const;
+export const MARKETING_MOTION_REVIEWERS = ["quality-reviewer"] as const;
 
 /** One animation concept: how the layers move, scroll and enter. */
 const MotionConcept = z.strictObject({

@@ -66,21 +66,18 @@ within 0.5 LU of the control, with a variant table of what changed.
 File: `variants-and-sound-off.md`
 
 ### Q66
-What does the pack say about rhythm figures in a long piece?
+What is the "reset" in a reel, and how often does it come?
 
-Expected answer: They are a floor for change, not a call for
-interruptions; do not add cuts or zooms to reach them where the content
-holds the viewer; a shot of 20 s or more can be right. [judgment]
-File: `long-form.md`
+Expected answer: Every 8 to 12 seconds, a new shot type, zoom or sound
+accent, placed where the spoken point turns.
+File: `rhythm-by-format.md`
 
 ### Q67
-How do you fix a dense stretch in a long interview?
+A talking head in a reel holds 6 seconds with no change. What is the risk, and
+the limit?
 
-Expected answer: Count new ideas per minute; cut the least necessary idea or
-give it its own chapter, add an example or picture after about 90 s of
-explanation, and place a lighter passage between dense ones; do not speed
-the speech up. [judgment]
-File: `long-form.md`
+Expected answer: It loses people; no more than 4 s without a change.
+File: `rhythm-by-format.md`
 
 ### Q68
 A narration line says "our two-person roastery". The stock shows a large

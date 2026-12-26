@@ -100,31 +100,9 @@ column is what each channel can give you. Roles are in
 - **Social prospecting:** gentle decline; saturation shows as rising
   frequency and falling new-customer share. Evidence: step method,
   platform lift study if the minimums are met. Read in 4 weeks.
-- **Marketplace and retail media:** steep near the top of the results
-  page; spend beyond the relevant queries buys the shopper who would
-  have bought anyway. Evidence: paused-SKU test, total cost of sale
-  ([retail media](../../ecommerce/SKILL.md)).
-  Read in 14 days against the 14 before.
-- **Quick commerce and grocer media:** unknown until the network shows
-  sales for exposed against unexposed shoppers; assume a step cost
-  (minimum commitment) and no curve [judgment]. Evidence: network
-  report, if any, plus the five questions in
-  [quick commerce](../../ecommerce/SKILL.md).
-- **Out-of-home and screens** (advice only, 4vi): near-linear in faces and
-  plays, with diminishing reach after the first weeks of a flight. No click, so
-  evidence is a geo or time-based test and the play log
-  ([measurement](../../uae-media-buying/SKILL.md)).
-- **Connected TV:** reach grows fast, then repeats to the same
-  households; frequency is the curve. Evidence: brand lift, with the
-  minimum budget in the UAE media pack, and search volume in the
-  weeks after.
-- **Audio:** reach by station and daypart; below three spots a week
-  per listener the plan buys presence only [judgment]. Evidence: call
-  or code counts and a time-based test.
-- **Creators** (advice only, not sold yet): each creator is a fixed fee
-  with a variable result; the curve is across creators, not within one.
-  Evidence: codes and links as a floor, plus search volume on the brand
-  name.
+- **YouTube on TV screens:** reach grows fast, then repeats to the
+  same households; frequency is the curve. Evidence: brand lift and
+  search volume in the weeks after.
 
 Two rules follow. A channel with no click-based evidence is funded in
 a step the client can wait for and read; it is not tuned weekly. A

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { marketingBilling } from "../../../src/marketing";
 import { rig, uid } from "./kit";
 
 // the figures here are a frozen table: the real one holds none (5ca)
@@ -213,10 +214,17 @@ describe("billing: top-up", () => {
     async () => {
       const r = await rig();
       const cardRef = await r.card();
-      const a: any = await r.billing.topUp(top(r, { cardRef, pieces:
+      // a live order: the rig's own places test orders, which may use it
+      const live = marketingBilling(r.ports as never,
+        r.host.capabilities.billing, r.settings);
+      const held: any = await live.topUp(top(r, { cardRef, pieces:
+        [{ id: uid(3), item: "logo-identity" }] }));
+      expect(held).toMatchObject({ ok: false, code: "no-price" });
+      expect(held.message).toContain("price not set yet");
+      const none: any = await r.billing.topUp(top(r, { cardRef, pieces:
         [{ id: uid(3), item: "poster-print" }] }));
-      expect(a).toMatchObject({ ok: false, code: "no-price" });
-      expect(a.message).toContain("no price: the owner sets it");
+      expect(none).toMatchObject({ ok: false, code: "bad-input" });
+      expect(none.message).toContain("not a service of the agency");
       expect(await count(r, "top-up")).toBe(0);
       expect(r.host.test.payments.effects()).toBe(0);
     });
@@ -229,7 +237,7 @@ describe("billing: top-up", () => {
       .toMatchObject({ ok: false, code: "bad-input" });
     expect(await r.billing.topUp(top(r, { cardRef, pieces:
       [{ id: uid(3), item: "email-marketing" }] }))).toMatchObject(
-      { ok: false, code: "bad-amount" });
+      { ok: false, code: "bad-input" });
     expect(r.host.test.payments.effects()).toBe(0);
   });
   it("fixes its price when first asked: a retry uses the stored one",

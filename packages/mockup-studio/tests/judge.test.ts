@@ -63,7 +63,9 @@ describe("a mockup judge's long reason", () => {
       .replace('"reason":"b"', `"reason":"${long}"`)
       .replace('"verdict":"v"', `"verdict":"${long}"`);
     const v = await marketingMockupJudge(deps(text), input);
-    for (const lines of Object.values(v.reasons)) {
+    const reasons = Object.values(v.reasons);
+    expect(reasons).toHaveLength(3);
+    for (const lines of reasons) {
       expect(lines.join(" ")).toBe(long);
     }
   });

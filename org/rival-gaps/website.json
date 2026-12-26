@@ -3536,34 +3536,6 @@
    "proof": "docs/verification/rv-k-site-story.txt"
   },
   {
-   "id": "website.lusion.cap16",
-   "rival": "lusion",
-   "capability": "labs: experiments site and newsletter",
-   "theirBest": {
-    "url": "https://lusion.co",
-    "what": "labs.lusion.co and a newsletter sign-up.",
-    "evidence": [
-     "private:mubinflow-references/rival-captures/website/lusion/",
-     "refs branch w-w2-website-captures",
-     "study notes: docs/plan/website-rival-study.md",
-     "read 2026-12-20",
-     "re-read 2026-12-20: https://lusion.co",
-     "  3D and interactive web studio: design, motion, 3D and",
-     "  development for campaign launches and brand worlds. UAE",
-     "  service: none stated on the page read."
-    ]
-   },
-   "ours": "none",
-   "gap": "Excluded: no labs page or own newsletter (4tk).",
-   "unit": "W-SHOW whole-site bar of the showcase studios",
-   "status": "exception",
-   "exception": {
-    "ledger": "4tk",
-    "kind": "labs",
-    "why": "4tk: the owner skips labs and our own newsletter."
-   }
-  },
-  {
    "id": "website.lusion.cap17",
    "rival": "lusion",
    "capability": "showreel with sound",
@@ -3768,7 +3740,7 @@
    "exception": {
     "ledger": "4ue",
     "kind": "owner-exception",
-    "why": "Owner (4ue): web apps are not a launch service (4rw)."
+    "why": "Owner (4ue): web apps are not a launch service (5di)."
    }
   },
   {

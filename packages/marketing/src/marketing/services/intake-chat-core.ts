@@ -8,10 +8,11 @@ import {
 } from "./talks-n";
 import {
   marketingChatKey, marketingChatSplit, type MarketingIntakeChatState,
-  type MarketingIntakeReview,
+  type MarketingIntakeReview, adsMediaNote, adsNeedsNote,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingChatApply } from "./intake-chat-apply";
+import { marketingLogoUnsaid } from "./intake-logo";
 import {
   marketingPrefillFromProfile, marketingProfileKeep,
   marketingProfileRemember,
@@ -36,6 +37,8 @@ import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
+import { marketingChatBrowser, marketingClaimFault }
+  from "./intake-chat-web";
 import {
   asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
@@ -178,7 +181,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         marketingFactsText(files)}`;
       return "again";
     }
-    const owed = termsOf(t, theirsOf(r.cur, r.form));
+    const owed = termsOf(t, theirsOf(r.cur, r.form),
+      r.cur.service);
     if (!owed) return "on";
     r.notice = `owner terms refused this reply; say it again without `
       + `what they refuse: ${owed}`;
@@ -245,8 +249,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     // a secret is never kept, whether a pattern or the agent saw it
     const kept = t.secretSeen ? marketingLastBlanked(r.cur.turns)
       : r.cur.turns;
+    const say = r.cur.ready
+      ? marketingLogoUnsaid(t.say, r.cur.deliverables) : t.say;
     const told2 = secret || t.secretSeen
-      ? `${MARKETING_SECRET_SAID} ${t.say}` : t.say;
+      ? `${MARKETING_SECRET_SAID} ${say}` : say;
     const next = { ...r.cur, turns: [...kept,
       ...marketingWordTurns("agent" as const, told2, at),
       ...marketingWordTurns("agent" as const, back, at)] };
@@ -309,14 +315,16 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const files = marketingTurnFiles(st0);
     const known = [await marketingProfileShown(d.profile, st1),
       await marketingEarlierTalks(d.ports.store, st1,
-          st1.turns.filter((x) => x.from === "client").at(-1)?.text)]
+          st1.turns.filter((x) => x.from === "client").at(-1)?.text),
+      st1.service === "paid-social"
+        ? `${adsNeedsNote()}\n${adsMediaNote()}` : undefined]
       .filter(Boolean).join("\n") || undefined;
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
-      const input: MarketingIntakeAgentInput = inputOf(
+      const input: MarketingIntakeAgentInput = { ...inputOf(
         await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
-        known);
+        known), browse: marketingChatBrowser(d, r.cur) };
       d.step?.("studying");
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
@@ -340,6 +348,12 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     files: MarketingTurnFile[]): Promise<Go> {
     const f = faults(r, t, files);
     if (f !== "on") return f;
+    const unseen = await marketingClaimFault(d, r.cur, t.say);
+    if (unseen) {
+      if (++r.wrong > 1) { r.bad = [unseen]; return "refuse"; }
+      r.notice = unseen;
+      return "again";
+    }
     const k = await taken(r, t, at);
     r.reading = k === "review" && d.watch
       ? ask(r, t, { ...r.cur, ready: true }) : undefined;

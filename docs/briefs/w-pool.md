@@ -31,7 +31,7 @@ guidelines and the same brief.
      too big to inline (skills/ is 62 MB), so it is a pool every agent
      can search and read, by any agent, for any task.
 2. Selection is by KIND OF WORK, not by role. A logo job gives the
-   logo designer, the creative director, the colourist, the copywriter
+   logo designer, the creative director, the film editor, the copywriter
    and the quality reviewer the SAME rules set and the SAME pool
    starting slice. Kinds: logo, card, business kit, website, app,
    social, campaign, video, picture, copy, SEO/GEO, report. Map each
@@ -149,9 +149,7 @@ services of LEDGER 4rw, plus one shared section:
 3. social-content (social media content creation)
 4. seo-geo (SEO, GEO and related services)
 5. social-campaigns (scheduling and campaign management)
-6. ugc-photo-video (UGC, photography, videography; later launch,
-   held: its segment exists and is marked held)
-7. shared (used by more than one service: UAE market and Arabic,
+6. shared (used by more than one service: UAE market and Arabic,
    compliance, client journey and operations, quality and judging,
    design foundations, owner rulings that apply to all)
 

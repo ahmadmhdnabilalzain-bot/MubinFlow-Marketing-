@@ -20,7 +20,7 @@ relying on a limit.
 - It cannot tell that a shape came from a trace: no raw trace is
   delivered (5be), and that check is yours.
 - Round 32 adds EPS, JPG, WebP, an SVG favicon with
-  `site.webmanifest`, Android and iOS layers, avatar sets and PDF/X-4.
+  `site.webmanifest`, avatar sets and PDF/X-4.
   Read `manifest.json` of each build to see what was written.
 - Pitfall: a file edited by hand breaks the hash in the manifest;
   change the decision data and rebuild.
@@ -57,8 +57,7 @@ relying on a limit.
 
 ## Web and platform references
 
-- Android adaptive icons [S4], Apple app icons [S6] and the favicon
-  set [S3]: read the live page before quoting a size.
+- The favicon set [S3]: read the live page before quoting a size.
 
 ## The vector kit (`packages/vector-kit`)
 

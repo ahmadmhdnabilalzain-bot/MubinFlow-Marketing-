@@ -15,7 +15,7 @@ export type OneThing = { title: string; lead?: string | undefined;
  * only several together read "something waits", and are counted. */
 export async function HomeStatus({ waiting, openQuestions, docs = null,
   owed = [], one = null, client = "", step = null, steps, closed = null,
-  waitingUs = false }:
+  waitingUs = false, answers = [], studying = false }:
   { waiting: number; openQuestions: number;
     docs?: { title: string; action: string } | null;
     owed?: OwedOrder[]; one?: OneThing | null; client?: string;
@@ -27,7 +27,11 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     closed?: { title: string; go: { href: string; label: string } }
       | null;
     /** An order is placed and we have not started on it. */
-    waitingUs?: boolean }) {
+    waitingUs?: boolean;
+    /** Orders that wait for answers before they can be paid. */
+    answers?: { count: number; href: string }[];
+    /** A study really runs: only after payment. */
+    studying?: boolean }) {
   const a = await getTranslations("app.home");
   const q = await getTranslations("me.questions");
   const s = await getTranslations("me.plan.orderState");
@@ -42,7 +46,7 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
   const { kind, things } = bannerOf({ pay: owed.length, asks: waiting,
     docs: Boolean(docs), questions: openQuestions,
     step: Boolean(step), ...(steps ? { steps } : {}),
-    closed: Boolean(closed), waitingUs });
+    closed: Boolean(closed), waitingUs, answers: answers.length });
   const all = { href: "/client/waiting", label: a("needsAction") };
   const view = {
     several: () => ({ title: a("needsTitle"),
@@ -51,6 +55,9 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
       : "awaiting-payment"), lead: p("waits"), go: {
       href: `/checkout/${client}?order=${owed[0]!.id}`,
       label: o("pay") } }),
+    answers: () => ({ title: held("answers-title"),
+      lead: held("answers-lead", { n: answers[0]!.count }),
+      go: { href: answers[0]!.href, label: held("answers-go") } }),
     docs: () => ({ title: docs!.title, lead: w("lead"),
       go: { href: "/client/documents", label: docs!.action } }),
     one: () => ({ title: one?.title ?? w("otherTitle"),
@@ -62,7 +69,8 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
       go: closed!.go }),
     "waiting-us": () => ({ title: a("orderTitle"),
       lead: held("not-started"), go: null }),
-    ask: () => ({ title: q("title"), lead: q("lead"),
+    ask: () => ({ title: q("title"),
+      lead: studying ? q("lead") : held("ask-only"),
       go: { href: "/client/chat", label: q("open") } }),
     clear: () => ({ title: a("clearTitle"), lead: a("clearLead"),
       go: null }),

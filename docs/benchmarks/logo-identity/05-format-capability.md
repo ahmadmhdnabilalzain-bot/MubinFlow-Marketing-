@@ -1,6 +1,6 @@
 # 05. Formats: code, open tools, paid tools
 
-Read 2026-12-11. Rule from `docs/briefs/round-29.md`: only MIT, ISC,
+Read 2026-12-11. Rule of that study: only MIT, ISC,
 BSD or Apache-2.0 code as a dependency; anything else is an owner
 decision with its cost. Licences were read from the npm registry on
 2026-12-11 (`npm view <name> license version`); web facts are search

@@ -12,7 +12,7 @@ const root = new URL('..', import.meta.url).pathname;
 const matrix = loadApprovals(root);
 const agents = agentsOf(root);
 const A = 'website-concept';
-const base = { artifact: A, matrix, agents, order: 'J-9' };
+const base = { artifact: A, matrix, agents, order: 'J1' };
 const side = (i) => (i.kind === 'answer' ? { words: 'Mended.' }
   : i.kind === 'confirm' ? { settled: true, words: 'Taken.' }
     : i.kind === 'have' ? { confirmed: true, words: 'I have it.' } : null);
@@ -71,7 +71,7 @@ test('a consulted seat that gives no reason is asked again, then held',
   });
 
 test('the Account Manager is told of a held matter once', async () => {
-  const order = { orderId: 'J-9' };
+  const order = { jobNumber: 'J1' };
   const ask = async (i) => side(i) ?? { verdict: 'approve' };
   for (let n = 0; n < 3; n += 1) {
     await decideOnOrder(order, A, { matrix, agents, ask });

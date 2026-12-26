@@ -6,17 +6,21 @@
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { actAds, adsViewOf, type AdsSeams } from "../../packages/host-prod/src";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
+import { handInAdFiles } from "./ad-files";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
   queuedMessages, runJobs, standInCreatives, type AdsInbound, type JobEnv,
 } from "../../packages/worker-service/src";
 import { saveProfile } from "./profile";
+import { giveAdFiles } from
+  "../../packages/host-prod/tests/ads-files-kit";
 import { payAndStart, signUp, type World } from "./world";
 
 export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english",
     "emirati-arabic"], monthlyAdBudgetAed: 3000, tier: null,
+  accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
 
@@ -74,10 +78,12 @@ async function approvePlan(w: World, client: string, order: string) {
 export async function paidAdsClient(w: World, t: { did(s: string): void }) {
   const up = await signUp(w, "paid-social");
   if (!up.order) throw new Error(up.refused?.message ?? "no order");
+  await giveAdFiles(w.h, up.client);
   const saved = await adsFormStore(w.h.db, w.h.time.iso).save(up.client,
     up.order.id, FORM);
   if (!saved.ok) throw new Error(saved.why);
   t.did("ads-form-saved");
+  await handInAdFiles(w, up.client, FORM.platforms.map((p) => p.platform));
   await saveProfile(w, up.client);
   // paid on the 20th: the plan begins on the 21st, when the client acts
   w.clock.set(Date.UTC(2026, 11, 20, 9));

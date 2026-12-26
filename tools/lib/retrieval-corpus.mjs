@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hashOf } from './knowledge-search.mjs';
+import { hashOf, indexHash } from './knowledge-search.mjs';
 import { INDEX_DIR } from './knowledge-index.mjs';
 import { headingPaths, labelOf, metaOf } from './knowledge-meta.mjs';
 import { packServices, resolve } from './pool-packs.mjs';
@@ -46,7 +46,7 @@ function fileDocs(ctx, pack, dir, f) {
   const file = `${pack}/${rel}`;
   const text = fs.readFileSync(path.join(ctx.root, 'skills', pack, rel),
     'utf8');
-  if (hashOf(text) !== f.hash) {
+  if (indexHash(text) !== f.hash) {
     throw new Error(`the knowledge index is out of date for ${file}; `
       + 'run npm run gen');
   }

@@ -3,8 +3,8 @@ docs/standards/skill-matrix-project-manager.md
 docs/standards/skill-matrix-quality-reviewer.md
 docs/standards/skill-matrix-seo-specialist.md
 docs/standards/skill-matrix-social-media-manager.md
-docs/standards/skill-matrix-sound-designer.md
-docs/standards/skill-matrix-trend-analyst.md
+docs/standards/skill-matrix-sound-design.md
+docs/standards/skill-matrix-trends.md
 docs/standards/skill-matrix-web.md
 docs/standards/ui-bans-2.md
 docs/standards/ui-bans-3.md

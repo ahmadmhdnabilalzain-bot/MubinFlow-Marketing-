@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 
 const table = JSON.parse(readFileSync("org/prices.json", "utf8"));
 const rate = { aedPerUsd: "3.6725" } as never;
-// Costs in AED, Fable worst case, from skills/costing-analyst/frameworks.
+// Costs in AED, Fable worst case, from skills/costing/frameworks.
 const orders: [MarketingFixedItem, number][] = [
   ["social-package-2", 4255], ["seo-geo", 554], ["website", 518],
 ];

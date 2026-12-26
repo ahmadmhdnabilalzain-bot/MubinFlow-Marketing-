@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { recordMade } from './picture-record.mjs';
 import { run } from './concept-flow-kit.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 /** A previewOne that answers `outcomes[concept id]` ('passed' by
  * default), with the paths a real run records. */
@@ -31,5 +33,5 @@ export const fakeOne = (outcomes = {}) => async (c, i) => {
 
 /** `make concept-preview` on a prepared order, through the real command. */
 export const previewed = (w, outcomes, deps = {}) => run('make', w.file,
-  'concept-preview', { ...w.o, model: 'claude-sonnet-5-6' },
+  'concept-preview', { ...w.o, model: SONNET },
   { previewOne: fakeOne(outcomes), wordmark: '/x/wordmark.png', ...deps });

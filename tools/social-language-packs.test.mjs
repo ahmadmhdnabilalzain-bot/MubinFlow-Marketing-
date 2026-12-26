@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const PACKS = ['creative-director', 'social-media-manager', 'ppc-specialist',
-  'copywriter', 'graphic-designer', 'sound-designer',
-  'business-kit-designer', 'video-production'];
+  'copywriter', 'graphic-designer', 'sound-design',
+  'business-kit', 'video-production'];
 const ROOT = path.join(import.meta.dirname, '..', 'skills');
 const DEMAND = new RegExp('captions? (on video |)in both languages'
   + '|(captions|subtitles) in arabic and english on every'

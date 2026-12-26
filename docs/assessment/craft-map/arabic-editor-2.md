@@ -125,9 +125,9 @@ verbs, sentence
    length and word order, alif lam in names, neutral address
 patterns,
    back-translation method, readability. Adds
-  
+
 `frameworks/verb-and-preposition-usage.md`,
-  
+
 `frameworks/formal-case-endings.md`, `frameworks/readability.md`.
 3. Unit A3,
 quality system and tools (8 topics): MQM, TAUS and ISO 17100,
@@ -139,7 +139,7 @@ rules, UI strings, print proofing,
 `frameworks/mqm-scorecard.md`,
    `frameworks/translation-memory.md`,
 `frameworks/arabic-search-rules.md`,
-  
+
 `frameworks/ui-strings-and-print-proof.md`,
 `frameworks/speech-phoneme-hints.md`.
 4. Unit A4, culture lists for the editor

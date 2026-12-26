@@ -3,10 +3,10 @@
 // its beginner tells, the taste pack links it, every visual agent's
 // pack links it, and the senior-bar evals refuse a beginner draft.
 export const VISUAL_PACKS = ['graphic-designer', 'logo-designer',
-  'business-kit-designer', 'creative-director', 'web-developer',
+  'business-kit', 'creative-director', 'web-developer',
   'social-media-manager', 'quality-reviewer', 'motion-design',
-  'compositor', 'colourist', 'cro-specialist', 'generation-specialist'];
-export const EVAL_PACKS = ['graphic-designer', 'business-kit-designer',
+  'compositing', 'colour-grading', 'cro-specialist', 'generation-specialist'];
+export const EVAL_PACKS = ['graphic-designer', 'business-kit',
   'creative-director', 'quality-reviewer'];
 export const ROUTINE = 'skills/taste/reference-first.md';
 export const TELLS = ['plain stacked list', 'default type',

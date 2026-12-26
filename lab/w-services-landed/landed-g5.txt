@@ -1,0 +1,20 @@
+# node --test tools/landed-g5.test.mjs
+# run 2026-12-25T09:43Z on d567b7f305 plus this comment line
+# a test run only: no model or agent was run, cost USD 0
+TAP version 13
+# Subtest: 5 at least 30 questions, a third expert, 6 selection
+ok 1 - 5 at least 30 questions, a third expert, 6 selection
+  ---
+  duration_ms: 0.877785
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.485393
+# exit 0

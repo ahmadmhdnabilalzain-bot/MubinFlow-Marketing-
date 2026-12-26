@@ -16,7 +16,7 @@ Artifact ids consumed: `marketing-strategy`, `roadmap-90d`, `content-pillars`,
 `budget-allocation`, `client-brief` (Goal, target, ceiling, lead definition).
 
 The deliverables, the stakeholder map, the client's stated goal and budget, the
-`research-dossier` findings that support the argument, the `account-plan`, prior
+`research-dossier` findings that support the argument, prior
 objections from the client.
 
 ## Steps
@@ -66,8 +66,7 @@ objections from the client.
 - Client wants to "think about it": ask what information would make it a yes,
   and ask for a decision date.
 - Client asks for a lower price at this point: do not discount; offer a smaller
-  scope with the trade stated (see
-  [Negotiation and scope economics](../frameworks/negotiation-scope.md)).
+  scope with the trade stated.
 - A senior person who was not pre-wired objects: thank them, restate their
   concern, offer a written reply within two days, take no decision.
 - Government-linked or family-owned decision cycles: allow three to six weeks
@@ -88,7 +87,6 @@ reasons, cost, range and the decision wanted), the deck (bilingual if needed),
 and the client approval recorded on the artifact's header with who, when and
 where the proof is. The deck and any message to the client reach the
 client only when the client releases them (release level, LEDGER 4a).
-
 
 ## Failure modes
 

@@ -55,7 +55,7 @@ region needs a crop first.
 
 Generated clips can strobe. Count flashes per second, not index; see
 hearing and accessibility (
-`../../../sound-designer/library/hearing-accessibility/index.md`)
+`../../../sound-design/library/hearing-accessibility/index.md`)
 and `quality-reviewer/scripts/flash-window.mjs`. Run here: a 4 Hz square
 flash gives 8 transitions per second, four flashes: fail; 2 Hz gives two
 flashes: pass.

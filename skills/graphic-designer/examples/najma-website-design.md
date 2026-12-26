@@ -6,8 +6,7 @@
 - Status: signed off
 - Built from: `website-visuals` v1 (signed off, 2027-06-16);
   `website-copy` v1 (signed off, 2027-06-17)
-- Reviews: `quality-reviewer`: agree, 2027-06-19;
-  `cro-specialist`: agree, 2027-06-19
+- Reviews: `quality-reviewer`: agree, 2027-06-19
 - Sign-off: `creative-director`, 2027-06-19
 
 ## Pages
@@ -20,9 +19,7 @@
 | Page | By | Verdict | Note | Date |
 |------|----|---------|------|------|
 | home | quality-reviewer | agree | Words stay sharp | 2027-06-19 |
-| home | cro-specialist | agree | Button is above the fold | 2027-06-19 |
 | services | quality-reviewer | agree | The lead leads | 2027-06-19 |
-| services | cro-specialist | agree | Prices are readable | 2027-06-19 |
 
 ## Approval
 - Why: the pages keep the approved pictures as the centre and put every

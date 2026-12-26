@@ -14,7 +14,7 @@ and report differences.
   before work starts, never after the first dispute.
 - Counts what is promised: pieces, languages, platforms, months,
   rounds. A verb without a count ("support social") is a gap. Social media
-  is two separate services (4un): content creation and scheduling (16 or 30
+  is two separate services (4un): content creation and scheduling (12 or 24
   pieces a month, each also a story, scheduled and published through the
   client's connected accounts) and ads management (every ad platform; it
   runs the campaigns and answers comments and DMs, and makes no organic

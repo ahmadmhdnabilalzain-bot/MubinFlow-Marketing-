@@ -14,7 +14,7 @@
     {
       "id": "logo",
       "name": {
-        "en": "Logo and identity (business cards, email signatures, stamps)"
+        "en": "Logo, cards, signatures, stamps, letterhead and presentation"
       },
       "route": "/client/chat?service=logo",
       "launch": true,
@@ -44,42 +44,12 @@
     {
       "id": "social-campaigns",
       "name": {
-        "en": "Social media scheduling and campaign management"
+        "en": "Paid ads management"
       },
       "route": "/client/chat?service=social-campaigns",
       "launch": true,
       "open": true,
       "intake": "paid-social"
-    },
-    {
-      "id": "ugc",
-      "name": {
-        "en": "UGC"
-      },
-      "route": null,
-      "launch": false,
-      "open": false,
-      "intake": null
-    },
-    {
-      "id": "photography",
-      "name": {
-        "en": "Photography"
-      },
-      "route": null,
-      "launch": false,
-      "open": false,
-      "intake": null
-    },
-    {
-      "id": "videography",
-      "name": {
-        "en": "Videography"
-      },
-      "route": null,
-      "launch": false,
-      "open": false,
-      "intake": null
     }
   ]
 }

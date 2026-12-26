@@ -46,10 +46,7 @@ export function launchGated(key: string, port: PayPort): PayPort {
   if (held.length === 0) return port;
   console.error("live payments refused: the rival gate is not closed "
     + `for ${held.join(", ")} (node tools/rival-gaps-index.mjs)`);
-  const hold = port.hold && { ...port.hold, createHold: closed,
-    capture: closed };
   return { verify: port.verify, create: closed,
     ...(port.paidSince ? { paidSince: port.paidSince } : {}),
-    ...(port.expire ? { expire: port.expire } : {}),
-    ...(hold ? { hold } : {}) };
+    ...(port.expire ? { expire: port.expire } : {}) };
 }

@@ -1,11 +1,9 @@
 # Procurement forms, vendor onboarding and the spec-work policy
 
-Verified: 2026-12-13. Read when a large UAE buyer sends a supplier
-registration pack, a security questionnaire, a purchase order (PO) with
-its own terms, a request to score an In-Country Value (ICV) certificate,
-or a request for a free or reduced-fee pitch. Tender writing is in the
-[tender response playbook](../playbooks/tender-response.md); this file
-holds the forms and the policy behind them.
+Verified: 2026-12-13. Read when a large UAE buyer sends a supplier registration
+pack, a security questionnaire, a purchase order (PO) with its own terms, a
+request to score an In-Country Value (ICV) certificate, or a request for a free
+or reduced-fee pitch.
 
 Map: "Supplier pack" first; then "ICV"; then "Buyer terms against the
 agency's"; then "Spec-work policy"; then "Choosing".
@@ -23,7 +21,7 @@ Contents, in the order buyers ask:
 3. Bank letter or account details in the licence's name; one account
    per entity. The IBAN is checked against the licence name; a mismatch
    stops payment.
-4. Company profile, capability statement and three references, each
+4. Agency profile, capability statement and three references, each
    with the client's written consent (a case needs consent, see [IP and
    AI output](ip-and-ai-output-rights.md)).
 5. Signed code of conduct, anti-bribery and conflict-of-interest
@@ -93,16 +91,13 @@ The ANA and 4A's do not ban spec work; they ask the marketer to give a
 clear brief, scope and budget and to agree compensation and ownership
 first [S1]. The agency's policy:
 
-- No unpaid strategy, creative route or audit (see [pitch
-  qualification](pitch-qualification.md)).
-- A paid pitch is priced as the owner's fixed price line and paid in advance.
+- No unpaid strategy, creative route or audit.
 - A written credentials and method note is free; it uses past work with
   consent, never client-specific thinking. We hold no sessions.
 - A tender that requires free creative work: answer the compliance
   items, decline the free creative, say the reason in one
   sentence.
-- Ownership: an unpaid pitch idea stays the agency's; the paid pitch's
-  assignment follows [IP and AI output](ip-and-ai-output-rights.md).
+- Ownership: an unpaid pitch idea stays the agency's.
 
 When to depart: never for a session; we hold none. A written answer to
 a won account's question is free; anything designed is paid. Trap: the
@@ -111,9 +106,6 @@ it is issued before it starts.
 
 ## Choosing the response to a request for free work
 
-- **Paid pitch at the owner's fixed price**: fits a buyer with a budget and a
-  committee needing a visible idea. Misfit: a buyer who will not pay
-  for anything; do not pitch.
 - **Smaller first order**, paid first: fits an uncertain scope. No paid
   diagnostic is sold. Misfit: a buyer who has chosen the supplier and
   needs only a quote.

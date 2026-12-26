@@ -26,11 +26,10 @@ work for a sister company, "while you are at it".
 
 ## Inputs
 
-Artifact ids consumed: `work-request`, `proposal` (Scope of work, Exclusions,
-Change control), `roadmap-90d`, `status-report`, `agency-scorecard`,
-`account-plan`.
+Artifact ids consumed: `work-request`, the accepted order, `roadmap-90d`,
+`status-report`.
 
-The signed proposal and scope of work, the package hours or deliverable counts
+The accepted order and its scope, the package hours or deliverable counts
 used to date, the `roadmap-90d`, the Project Manager's effort estimate, the
 account health score.
 

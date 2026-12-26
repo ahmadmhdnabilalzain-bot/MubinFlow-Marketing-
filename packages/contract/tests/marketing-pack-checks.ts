@@ -20,7 +20,8 @@ const FRAME = ["Open items", "Hand-off"];
 export const MARKETING_PENDING_PACK_FIX: readonly string[] = [];
 
 const PACKS = JSON.parse(readFileSync(join(ROOT, "org", "packs.json"),
-  "utf8")).packs as Record<string, { awaitingPack?: boolean }>;
+  "utf8")).packs as Record<string,
+    { awaitingPack?: boolean; heldBy?: string }>;
 
 /** Artifact ids whose maker's pack is not written yet: the template and
  * the example come with that pack (org/packs.json `awaitingPack`). */
@@ -34,6 +35,15 @@ export const entryOf = (id: string) =>
 
 export const producerOf = (id: string) =>
   MARKETING_ARTIFACTS.find((a) => a.id === id)?.producer as string;
+
+/** The pack that holds the maker's template: its own, else a shared
+ * pack marked `heldBy` the maker. */
+export const packOf = (id: string) => {
+  const maker = producerOf(id);
+  const held = Object.keys(PACKS).filter((p) => PACKS[p]?.heldBy === maker);
+  return [maker, ...held].find((p) => existsSync(join(ROOT, "skills", p,
+    "templates", `${id}.md`))) ?? maker;
+};
 
 const FENCE = /^```[^\n]*\n([\s\S]*?)^```/gm;
 
@@ -58,7 +68,7 @@ export function titleBlock(text: string, id: string): string | undefined {
 export function templateProblems(
   id: string, entry: MarketingEntry = entryOf(id), source?: string,
 ): string[] {
-  const path = join(ROOT, "skills", producerOf(id), "templates", `${id}.md`);
+  const path = join(ROOT, "skills", packOf(id), "templates", `${id}.md`);
   const block = titleBlock(source ?? readFileSync(path, "utf8"), id);
   if (block === undefined) return ["no fenced block holds the title line"];
   const { sections, header, schema } = entry;
@@ -91,7 +101,7 @@ export function exampleProblems(
 ): string[] {
   const from = raw["_from"] as string | undefined;
   if (!from) return ["the fixture does not name its source in _from"];
-  const dir = `skills/${producerOf(id)}/examples/`;
+  const dir = `skills/${packOf(id)}/examples/`;
   if (!from.startsWith(dir)) return [`_from is not under ${dir}`];
   if (source === undefined && !existsSync(join(ROOT, from))) {
     return [`${from} does not exist`];

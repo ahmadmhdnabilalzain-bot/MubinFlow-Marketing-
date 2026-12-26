@@ -9,14 +9,12 @@ const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
 const PACKS = {
   "film-producer": {
-    files: ["voice-casting", "hybrid-plan", "dcp-delivery",
-      "clearance-log", "chain-of-title", "sector-plans",
-      "event-and-documentary-plan", "animation-planning",
-      "uae-rates-and-drones-today"],
-    playbooks: ["playbook-plan-a-hybrid-film",
-      "playbook-event-and-animation-brief"],
+    files: ["voice-casting", "clearance-log", "chain-of-title",
+      "sector-plans", "animation-planning"],
+    playbooks: [],
     script: "clearance-log-check",
-    topics: ["T26", "T53", "T60", "T65", "T68", "T72", "T73", "T74"],
+    sources: [10907, 10908, 10909, 10911],
+    topics: ["T26", "T53", "T65", "T68", "T72", "T73", "T74"],
   },
   "film-editor": {
     files: ["dialogue-premix", "music-fitting", "upscale-and-interpolate",
@@ -26,6 +24,7 @@ const PACKS = {
     playbooks: ["playbook-premix-dialogue-and-music",
       "playbook-seasonal-cutdown"],
     script: "flash-measure",
+    sources: [10900, 10901, 10902, 10903, 10904],
     topics: ["T37", "T38", "T51", "T56", "T68", "T70", "T76", "T78", "T79"],
   },
 };
@@ -50,12 +49,13 @@ test("1 every file has Choosing, a Verified line and a source", () => {
 test("2 sources are in range M10 and dated", () => {
   for (const pack of Object.keys(PACKS)) {
     const src = read(join("skills", pack, "sources.md"));
-    const at = src.indexOf("## S10900");
-    assert.ok(at > 0, `${pack} has no S10900`);
+    const first = PACKS[pack].sources[0];
+    const at = src.indexOf(`## S${first}`);
+    assert.ok(at > 0, `${pack} has no S${first}`);
     const block = src.slice(at);
     const ids = [...block.matchAll(/^## S(\d+)$/gm)].map((m) => +m[1])
       .filter((n) => n >= 10900 && n < 11000);
-    assert.ok(ids.length >= 5, `${pack} has ${ids.length} sources`);
+    assert.deepEqual(ids, PACKS[pack].sources);
     assert.ok(/retrieved: 2026-12-14/.test(block));
   }
 });
@@ -107,6 +107,14 @@ test("6 Router items exist and SKILL.md stays within 250", () => {
   }
 });
 
+// Lines cut with their pages (5di); the header keeps the first counts.
+const CUT = {
+  "film-producer": { T09: "HELD", T21: "THIN", T22: "HELD", T25: "HELD",
+    T27: "HELD", T37: "HELD", T44: "HELD", T60: "HELD", T64: "HELD",
+    T71: "HELD" },
+  "film-editor": { T05: "HELD" },
+};
+
 test("7 craft map lines for the topics are held", () => {
   for (const [pack, c] of Object.entries(PACKS)) {
     const map = read(join("docs/assessment/craft-map", `${pack}.md`));
@@ -119,7 +127,12 @@ test("7 craft map lines for the topics are held", () => {
       /Topics: (\d+)\. Held: (\d+)\. Thin: (\d+)\. Missing: (\d+)\./);
     const lines = [...map.matchAll(
       /^- T\d+ [^\n]*?: (HELD|THIN|MISSING)\./gm)].map((x) => x[1]);
-    assert.equal(+counts[1], lines.length);
-    assert.equal(+counts[2], lines.filter((x) => x === "HELD").length);
+    for (const id of Object.keys(CUT[pack])) {
+      assert.doesNotMatch(map, new RegExp(`^- ${id} `, "m"), id);
+    }
+    const cut = Object.values(CUT[pack]);
+    assert.equal(+counts[1], lines.length + cut.length);
+    assert.equal(+counts[2], [...lines, ...cut]
+      .filter((x) => x === "HELD").length);
   }
 });

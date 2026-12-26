@@ -1,5 +1,5 @@
-// Card gates for the two screen surfaces of the kit (LEDGER 4tb, the
-// standard's ruling 1): the digital card page and the email signature.
+// Card gates for the screen surface of the kit (LEDGER 4tb, the
+// standard's ruling 1): the email signature.
 // They read the records the generators make (packages/business-kit/src/
 // surface-rec.ts: lines and boxes in px) and return faults as
 // "ban-<item> <code>: <why>". Print-only items (mm margins, pt sizes,
@@ -9,7 +9,6 @@ import { arabicFaults, contrast, detailFaults, typeFaults } from
   './card-ban-text.mjs';
 
 const fault = (ban, code, msg) => `ban-${ban} ${code}: ${msg}`;
-export const MIN_INSET_PX = 20;
 export const MIN_CONTRAST = 4.5;
 const DEFAULT_RGB = { '#ff0000': 80, '#0000ff': 80, '#00ff00': 80 };
 const AR_PREFIX = new RegExp('^(\\u0627\\u0644\\u0647\\u0627\\u062a'
@@ -72,32 +71,6 @@ export function contrastFaults(r) {
       + `${contrast(a, b).toFixed(1)}:1 (${MIN_CONTRAST}:1 at least)`));
 }
 
-/** Items 53, 91: the QR is one ink on one ground, with no picture in the
- * middle, and carries no "Scan me" label. */
-export function qrFaults(r) {
-  const q = r.boxes.find((b) => b.role === 'qr');
-  if (!q) return [];
-  const out = [];
-  if (!q.hex || !q.bg) out.push(fault(91, 'qr-colour', 'the QR is not one '
-    + 'ink on one ground'));
-  if (q.logoInside) out.push(fault(91, 'qr-logo', 'a picture inside the QR'));
-  if (r.lines.some((l) => l.kind === 'qr'
-    && /scan\s*me|\u0627\u0645\u0633\u062d\u0646\u064a/i.test(l.text))) {
-    out.push(fault(53, 'qr-label', 'a "Scan me" label on the QR'));
-  }
-  return out;
-}
-
-/** Every fault of one digital card page. `store`: a shop or clinic. */
-export function digitalFaults(r, store = false) {
-  const out = [...textFaults(r, store), ...islandFaults(r),
-    ...directionFaults(r), ...defaultColourFaults(r), ...contrastFaults(r),
-    ...qrFaults(r)];
-  if (r.insetPx < MIN_INSET_PX) out.push(fault(2, 'inset', `content is `
-    + `${r.insetPx} px from the screen edge (${MIN_INSET_PX} at least)`));
-  return out;
-}
-
 /** Items 3, 12, 13, 16, 17, 22, 96, 97: a signature is the name, the
  * title, up to four contact lines and the logo, with nothing drawn. */
 export function sigContentFaults(r) {
@@ -147,7 +120,7 @@ const hexKey = (r) => [...new Set(r.hexes.map((x) => x.toLowerCase()))]
   .sort().join(' ');
 const named = (r, role) => r.lines.find((l) => l.role === role);
 
-/** Items 60, 68, 69, 87: the English and the Arabic of one person. */
+/** Items 60, 68, 87: the English and the Arabic of one person. */
 export function surfacePairFaults(en, ar) {
   if (!en || !ar) return [];
   const out = [], a = named(ar, 'name'), e = named(en, 'name');
@@ -157,8 +130,6 @@ export function surfacePairFaults(en, ar) {
   const le = en.boxes.find((b) => b.role === 'logo');
   if (la && le && la.hPx < le.hPx) out.push(fault(68, 'arabic-logo-smaller',
     `the Arabic logo is ${la.hPx} px high, the English ${le.hPx} px`));
-  if (ar.insetPx !== en.insetPx) out.push(fault(69, 'margins-differ',
-    `${en.insetPx} px and ${ar.insetPx} px from the edge`));
   if (hexKey(en) !== hexKey(ar)) out.push(fault(87, 'colours-differ',
     'the English and Arabic sides do not use the same colours'));
   return out;

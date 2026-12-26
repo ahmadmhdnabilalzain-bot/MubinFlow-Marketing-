@@ -99,9 +99,9 @@ pack, so touch no file it names.
   be checked.
 - Framework `picture-side-of-a-dub.md`: conform, lip-sync edits,
   subtitle and on-screen text timing for an Arabic version. The
-  sound designer owns the voice side; name the pointer.
+  film editor owns the voice side; name the pointer.
 
-## sound-designer (2.5 units)
+## film-editor (2.5 units)
 
 - Playbook `dub-an-arabic-film.md` (1): voice casting, timing to
   picture, lip-sync tolerance, mix and loudness, rights in voices.
@@ -111,7 +111,7 @@ pack, so touch no file it names.
   Anghami specs read live); sonic logo and brand sound; spatial
   mixes (Dolby and Apple pages).
 
-## colourist (1 unit)
+## film-editor (1 unit)
 
 - Playbook `deliver-hdr-or-not.md` and a verified table in
   `frameworks/hdr-and-wide-gamut.md`: what each platform accepts

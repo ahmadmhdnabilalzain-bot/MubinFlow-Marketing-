@@ -3,24 +3,26 @@
 // queues-and-limits.md), so every wait is an input, written with its
 // basis; a measured run replaces a figure here and nowhere else.
 import { readFileSync } from "node:fs";
+import { SONNET }
+  from './claude-pair.mjs';
 
 const limits = JSON.parse(readFileSync(new URL(
   "../../packages/queue/data/vendor-limits.json", import.meta.url),
 "utf8"));
 
 /** Anthropic's per-minute row of a tier, as the queue stores it. */
-export function modelRow(tier = "build", model = "claude-sonnet-5-6") {
+export function modelRow(tier = "build", model = SONNET) {
   const r = limits.rows.find((x) => x.model === model && x.tier === tier);
   if (!r) throw new Error(`no limit row for ${model} at ${tier}`);
   return { requests: r.requests, "input-tokens": r["input-tokens"],
     "output-tokens": r["output-tokens"], readOn: r.readOn };
 }
 
-/** What the order's pieces are made of (org/packages.json for
- * package 1; LEDGER 4wn for package 2: 6, 8 and 16 videos split 8/8). */
+/** What the order's pieces are made of (org/packages.json;
+ * LEDGER 5dj: package 2's 12 videos split 6 and 6). */
 export const MIX = {
-  1: { static: 4, carousel: 4, motion: 4, cinematic: 4 },
-  2: { static: 6, carousel: 8, motion: 8, cinematic: 8 },
+  1: { static: 3, carousel: 3, motion: 3, cinematic: 3 },
+  2: { static: 6, carousel: 6, motion: 6, cinematic: 6 },
 };
 
 /** Seconds each step waits, as the real vendor or machine would. */

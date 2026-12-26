@@ -115,7 +115,7 @@ function cdSection(kind) {
     + Object.entries(c.MARKETING_CD_DEDUCTIONS).map(([k, v]) =>
       `${k} ${v}`).join(', ') + '. Buzzwords, passive calls to action '
     + 'and focal points are counted by code and cannot be disputed. '
-    + (['page', 'card-page'].includes(kind)
+    + (kind === 'page'
       ? 'A website headline aims at 2 to 4 words; no word count alone '
         + 'refuses it. '
       : `A headline of ${c.MARKETING_CD_HEADLINE_FAIL} words or more `

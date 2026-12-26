@@ -65,7 +65,7 @@ judged, with the reason, for each axis the bar names.
 
 ## Findings
 Numbered, ranked. Each: timecode, item, seen, owner (`film-editor`,
-`colourist`, `sound-designer`, `compositor`, `graphic-designer`), one
+`graphic-designer`) with the cut or pass (grade, sound, composite), one
 change, re-review scope.
 
 ## Held items

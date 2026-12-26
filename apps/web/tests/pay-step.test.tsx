@@ -9,11 +9,12 @@ import en from "../src/messages/en.json";
 
 let lang: "en" | "ar" = "en";
 vi.mock("next-intl/server", () => ({
+  getLocale: async () => lang,
   getTranslations: async (ns: string) => {
-    const m = (lang === "en" ? en : ar) as unknown as
-      Record<string, Record<string, string>>;
-    const t = (k: string) => m[ns]![k]!;
-    t.has = (k: string) => k in m[ns]!;
+    const m = ns.split(".").reduce((o, k) => o[k],
+      (lang === "en" ? en : ar) as any) as Record<string, string>;
+    const t = (k: string) => m[k]!;
+    t.has = (k: string) => k in m;
     return t;
   } }));
 import { PayStep } from "../src/components/signup/pay-step";
@@ -35,12 +36,15 @@ describe("the payment step", () => {
     expect(ready).toContain(m.opens);
     expect(ready).toContain("<button");
     expect(ready).toContain(m.action);
-    for (const code of ["brief-not-confirmed", "payments-off",
+    for (const code of ["list-not-complete", "form-not-filled", "payments-off",
       "no-price"] as const) {
       const waiting = await html(code);
       expect(waiting, code).not.toContain("<button");
       expect(waiting, code).not.toContain("<form");
-      expect(waiting, code).toContain(m[code]);
+      const owed = ["list-not-complete", "form-not-filled"];
+      expect(waiting, code).toContain(owed.includes(code)
+        ? (l === "en" ? en : ar).signup.checkoutHeld.listNotComplete
+        : m[code as "payments-off"]);
       expect(waiting, code).toContain(m.waits);
       expect(waiting, code).toContain(`data-code="${code}"`);
     }

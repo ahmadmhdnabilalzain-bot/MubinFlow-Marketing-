@@ -77,10 +77,10 @@ Capability: agent and tool: verdict.
 - Staged still-life carousel: graphic-designer, Nano Banana: Close
 - Athlete as AI character, close up: generation-specialist: Close
 - Athlete in fast sport motion: generation-specialist: Gap
-- Film grade, high contrast: colourist: Close
-- Music and bass-drone mix: sound-designer, ElevenLabs: Close (no generated
+- Film grade, high contrast: colour-grading: Close
+- Music and bass-drone mix: sound-design, ElevenLabs: Close (no generated
   music in a client piece until the covering plan is in place)
-- Male voice-over, any language: sound-designer, ElevenLabs: Close
+- Male voice-over, any language: sound-design, ElevenLabs: Close
 - Caption copy, English: copywriter: Can today
 
 What closes each Gap or Close:
