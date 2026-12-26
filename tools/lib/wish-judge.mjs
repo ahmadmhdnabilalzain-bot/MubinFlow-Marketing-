@@ -1,11 +1,14 @@
 // How the wish judge is read and asked. A pass is said, never assumed:
 // an empty list of breaches and every wish put named as kept. Anything
-// else that names no breach is no answer: asked three times, then held on
-// the clock as a talk the judge is silent in, and never filed as passed.
-import fs from 'node:fs';
+// else that names no breach, a breach without words or a call that fails
+// is no answer: asked three times, then held on the clock as a talk the
+// judge is silent in, its row filed, and never filed as passed.
 import path from 'node:path';
-import { changeRows } from './held-rows.mjs';
-import { askUntil } from './talk-ask.mjs';
+import { fileHeldIn } from './held-file.mjs';
+import { heldError } from './held-row.mjs';
+import { changeRows, openRows } from './held-rows.mjs';
+import { objectOf, saidWords } from './strict-answer.mjs';
+import { ASKINGS, askUntil } from './talk-ask.mjs';
 import { due, woken } from './talk-due.mjs';
 import { heldFile } from './talk-say.mjs';
 import { silentHeld } from './talk-ruling.mjs';
@@ -16,7 +19,10 @@ const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven',
 
 /** The number of a wish as said, where it is one of the `count` put. */
 function wishNumber(v, count) {
-  const word = /^\s*(?:wish\s*)?([a-z]+|\d+)\s*$/i.exec(String(v))?.[1];
+  // Arabic-Indic digits, both sets, are numbers too
+  const said = String(v).replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
+    (d) => String(d.charCodeAt(0) & 0xf));
+  const word = /^\s*(?:wish\s*)?([a-z]+|\d+)\s*$/i.exec(said)?.[1];
   if (!word) return undefined;
   const n = /^\d+$/.test(word) ? Number(word)
     : NUMBERS.indexOf(word.toLowerCase()) + 1;
@@ -26,14 +32,11 @@ function wishNumber(v, count) {
 /** The breaches as [{n, why}], [] for a pass said in full, or undefined
  * where the reply cannot be read. */
 export function wishAnswer(text, count) {
-  let j;
-  try { j = JSON.parse(/\{[\s\S]*\}/.exec(String(text))[0]); } catch {
-    return undefined;
-  }
-  if (!Array.isArray(j.broken)) return undefined;
+  const j = objectOf(String(text), ['broken', 'kept']).value;
+  if (!j || !Array.isArray(j.broken)) return undefined;
   const broken = j.broken.map((b) => ({ n: wishNumber(b?.n, count),
-    why: typeof b?.why === 'string' ? b.why : '' }));
-  if (broken.some((b) => !b.n)) return undefined;
+    why: saidWords(b?.why) }));
+  if (broken.some((b) => !b.n || !b.why)) return undefined;
   if (broken.length) return broken;
   const kept = new Set((Array.isArray(j.kept) ? j.kept : [])
     .map((n) => wishNumber(n, count)));
@@ -55,26 +58,33 @@ function keeper(file, id) {
     drop: () => change((all) => all.filter((t) => t.id !== id)) };
 }
 
-/** The alarm row of an answered asking goes with its talk. */
-function dropRow(file, id) {
-  const dir = path.dirname(path.dirname(file));
-  const order = path.join(dir, 'order.json');
-  if (fs.existsSync(order)) {
-    changeRows(order, path.basename(dir), id, () => null);
-  }
-}
-
 const UNREAD = 'the check against the client\'s wishes gave no answer that '
   + 'can be read';
 
+/** The order's folder, where `file` lies under `talks/`. */
+const orderDir = (file) => path.dirname(path.dirname(file));
+
+/** The row of a held asking, made sure of, as the error that holds the
+ * piece: it names the row, so its road holds this piece and no other. */
+function holding(file, job, matter) {
+  const dir = orderDir(file);
+  fileHeldIn(dir, { order: job, matter, seat: SEATS.judge,
+    why: `${UNREAD}: the piece is held and asked again` });
+  const row = openRows(path.join(dir, 'order.json'), job)
+    .find((r) => r.matter === matter);
+  return Object.assign(heldError({ ...row, clock: true }),
+    { name: 'TalkHeld', wishUnread: true });
+}
+
 /** The judge's answer by `ask()`, read by `read`; where none comes, the
- * piece is held and this throws. */
-export async function askJudge({ file, mark, ask, read, now }) {
+ * piece is held and this throws. `file` holds the talk, `job` names the
+ * order its row holds. */
+export async function askJudge({ file, job, mark, ask, read, now }) {
   const at = now ?? (() => new Date().toISOString());
   const id = `wish-judge/${mark.slice(-40)}`;
+  if (file && !job) throw new Error('the wish check names no order');
   const store = file && keeper(file, id);
-  const filed = store?.get();
-  let talk = filed;
+  let talk = store?.get();
   if (!talk) {
     const r = await talkRules();
     talk = r.marketingTalkOpen({ id, client: 'us', channel: 'wish-check',
@@ -83,32 +93,34 @@ export async function askJudge({ file, mark, ask, read, now }) {
       question: 'A piece waits to be checked against the client\'s '
         + 'standing wishes.' }, at());
   } else if (silentHeld(talk)) {
-    if (!due(talk, at())) {
-      throw new Error(`${UNREAD}: the piece is held and asked again later`);
-    }
+    if (!due(talk, at())) throw holding(file, job, id);
     talk = woken(talk, at());
+  } else if (talk.turns.at(-1)?.reasked) {
+    // woken by the order's clock: one asking a wake
+    talk = { ...talk, asks: { [SEATS.judge]: ASKINGS - 1 } };
   }
-  if (!store) {
-    const got = read(await ask());
-    if (got === undefined) throw new Error(UNREAD);
-    return got;
-  }
-  // a first asking that is answered leaves no talk behind
-  let asked = 0;
-  const got = await askUntil(talk, SEATS.judge, ask, read, () => {
-    if (filed || asked++ > 0) store.put(talk);
-  });
+  // a call that fails or gives nothing has not answered
+  const answer = async () => {
+    try { return (await ask()) ?? undefined; } catch (e) {
+      if (e.held) throw e;
+      return undefined;
+    }
+  };
+  const got = await askUntil(talk, SEATS.judge, answer, read,
+    () => store?.put(talk));
   if (got === undefined) {
+    if (!store) throw new Error(UNREAD);
     const { marketingTalkHold } = await import(
       '../../packages/engine/src/marketing/talk-asked.ts');
     talk = marketingTalkHold(talk, SEATS.judge,
       `${SEATS.judge} gave no readable answer.`, at(), true);
     store.put(talk);
-    throw new Error(UNREAD);
+    throw holding(file, job, id);
   }
-  if (store.get()) {
+  if (store?.get()) {
+    // the row first: a death between leaves the talk, asked once more
+    changeRows(path.join(orderDir(file), 'order.json'), job, id, () => null);
     store.drop();
-    dropRow(file, id);
   }
   return got;
 }

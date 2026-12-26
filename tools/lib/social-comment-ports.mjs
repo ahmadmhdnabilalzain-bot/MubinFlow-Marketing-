@@ -109,10 +109,11 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       dir: jobDir(jobsRoot, jobOf(o)) }),
     /** What makes the piece be refused before the client sees it. */
     wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
+      job: jobOf(o ?? 'comments'),
       wishes: liveWishes(await readBook(profile, c)),
       ask: seat(c, 'creative-director', 'wish-check', o),
-      file: path.join(jobDir(jobsRoot, jobOf(o)), 'talks',
-        'wish-passed.json') }),
+      // beside the order's other talks, where its sweep and clock look
+      file: path.join(base, 'pieces', c, o, 'talks', 'wish-passed.json') }),
     // the seats of the talk about a refused piece
     wishSay: (c, o) => seatSay((r) => metered(c, r.role, 'wish-check', o,
       () => ask(r)), 'wish-check'),

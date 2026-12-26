@@ -92,19 +92,19 @@ const shownOf = (piece) => ({ words: clientWords(piece),
   slides: piece.design?.slides?.map((s) => s.picture).filter(Boolean) });
 
 /** How a judge's answer is read: a new reading asks anew. */
-const READING = 2;
+const READING = 3;
 
 /** Code first; the judge only for a piece code passes, and only once:
  * a pass is kept in `file` by the mark of the wishes and of what the judge
  * was shown, so a later run of the same buys nothing. */
 export async function refuseByWishes({ ask, model, wishes, piece, file,
-  now }) {
+  job, now }) {
   const found = wishFaults(wishes, piece);
   if (found.length || !ask || !wishes.length) return found;
   const mark = markOf({ reading: READING, wishes: wishes.map((w) => w.say),
     shown: shownOf(piece) });
   if (file && heldFile(file).passed?.includes(mark)) return found;
-  const judged = await askJudge({ file, mark, now, read: (x) => x,
+  const judged = await askJudge({ file, job, mark, now, read: (x) => x,
     ask: () => judgeWishes({ ask, model, wishes, piece }) });
   if (file && !judged.length) {
     // read again: other pieces filed passes while the judge was asked

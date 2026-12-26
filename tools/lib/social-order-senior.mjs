@@ -42,7 +42,13 @@ export function seniorSeam(k) {
       let reasons = [];
       let sheet;
       // judged again as drawn: a wish may be newer than the piece
-      const broken = await wishFaults?.(c, o, cur) ?? [];
+      let broken;
+      try { broken = await wishFaults?.(c, o, cur) ?? []; } catch (e) {
+        // no answer on this piece holds it alone, by its row
+        if (!e.wishUnread) throw e;
+        return { ok: false, held: true, reasons: [e.message],
+          rows: [e.held] };
+      }
       const at = path.join(dir(c, o), `talks-${p.id}.json`);
       const { talks, save } = talksAt(at);
       // held on a talk, nothing is made again, whatever else is wrong

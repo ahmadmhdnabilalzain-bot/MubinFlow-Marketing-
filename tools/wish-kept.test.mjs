@@ -17,7 +17,7 @@ function judge(answer = KEPT) {
     'talks', 'wish-passed.json');
   const calls = [];
   const run = (piece = PIECE, wishes = [WISH], now) => refuseByWishes({
-    piece, wishes, file, model: 'm', now, ask: async () => {
+    piece, wishes, file, job: 'INT-t', model: 'm', now, ask: async () => {
       calls.push(1);
       return { text: typeof answer === 'function' ? answer() : answer };
     } });
