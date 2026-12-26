@@ -110,8 +110,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     }
   }
   // the way out of a held talk; a refusal records nothing
-  if (reply !== "stop" && kind === "talk-held" && !await marketingTalkHeldRelease(store,
-    client, got.record, by, a.words, at)) {
+  if (reply !== "stop" && kind === "talk-held"
+    && !await marketingTalkHeldRelease(store, client, got.record, by,
+      a.words, at)) {
     return { ok: false,
       why: "no shelf keeps this talk; nothing was recorded" };
   }
