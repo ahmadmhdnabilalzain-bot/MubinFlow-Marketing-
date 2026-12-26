@@ -1,5 +1,6 @@
-// A paid take whose result was lost, on the team's screen: the step is
-// held with one row, the press buys one new take, and the row goes.
+// A take whose result was lost, on the team's screen: the step is held
+// with one row, one new take per row however often it is pressed, and
+// only the team may press.
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { marketingUnreadForget }
@@ -9,6 +10,7 @@ import {
 } from "../../../packages/marketing/tests/marketing/services/m2a-kit";
 import { release } from "../src/app/team/queue/actions";
 import TeamQueue from "../src/app/team/queue/page";
+import { buyNewTake } from "../src/server/team/lost-takes";
 
 const state = vi.hoisted(() => ({ lang: "en", ports: null as any,
   to: "" }));
@@ -18,8 +20,8 @@ vi.mock("../src/server/host", () => ({
   kit: async () => ({ ports: state.ports }) }));
 vi.mock("../src/server/owner/page", () => ({
   screenLang: async () => state.lang }));
-vi.mock("../src/server/team/access", () => ({
-  requireTeam: async () => seat, isTeamSeat: () => true,
+vi.mock("../src/server/team/access", async (real) => ({
+  ...await real<object>(), requireTeam: async () => seat,
   personOf: () => ({ id: "u1" }) }));
 vi.mock("../src/server/team/queue", () => ({
   teamQueue: async () => [], teamMove: async () => ({ ok: true }),
@@ -82,8 +84,8 @@ describe("a lost take on the team's screen", () => {
     expect(held).toHaveLength(first.length);
     const page = await screen();
     expect(takes(page)).toBe(first.length);
-    expect(page).toContain("The last take was paid and its result was "
-      + "lost; pressing buys ONE new take");
+    expect(page).toContain("The last take&#x27;s result was lost; it may "
+      + "already have been paid. Pressing buys ONE new take.");
     expect(await screen("ar")).toContain("الضغط يشتري محاولة جديدة واحدة");
     for (const id of first) {
       expect(x.cut.runs.filter((t) => t === id)).toHaveLength(1);
@@ -91,14 +93,35 @@ describe("a lost take on the team's screen", () => {
     const f = new FormData();
     f.set("client", CLIENT);
     f.set("subject", held[0].subject);
-    await release(f);
-    expect(state.to).toBe("/team/queue?r=ok");
+    // pressed twice at once, by the page's button and by two people:
+    // one take each
+    await Promise.all([release(f), release(f)]);
+    const two = await Promise.all([1, 2].map(() =>
+      buyNewTake(seat as never, CLIENT, held[1].subject)));
+    expect(two.filter(Boolean)).toHaveLength(1);
     for (let n = 0; n < 4; n += 1) await x.walk();
     const id = held[0].subject.slice(4);
     expect(x.cut.runs.filter((t) => t === id)).toHaveLength(2);
-    expect((await x.rows()).map((a: any) => a.subject))
-      .not.toContain(held[0].subject);
-    expect(takes(await screen())).toBe(first.length - 1);
+    const other = held[1].subject.slice(4);
+    expect(x.cut.runs.filter((t) => t === other)).toHaveLength(2);
+    const left = (await x.rows()).map((a: any) => a.subject);
+    expect(left).not.toContain(held[0].subject);
+    expect(left).not.toContain(held[1].subject);
+    expect(takes(await screen())).toBe(first.length - 2);
+  });
+
+  it.each([
+    ["a client's person", { signer: { userId: "c", role: "client" },
+      client: "c-1" }],
+    ["nobody", null],
+  ])("takes no press from %s", async (_n, who) => {
+    const x = await rig();
+    await x.walk();
+    x.cut.on = false;
+    for (let n = 0; n < 4; n += 1) await x.walk();
+    const [row] = await x.rows();
+    expect(await buyNewTake(who as never, CLIENT, row.subject)).toBe(false);
+    expect((await x.rows())[0].answer).toBeUndefined();
   });
 
   it("says so when the rows cannot be read", async () => {

@@ -88,9 +88,9 @@ export const WORDS = {
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
-  lostTake: l("The last take was paid and its result was lost; pressing "
-    + "buys ONE new take", "آخر محاولة دُفع ثمنها وضاعت نتيجتها؛ الضغط "
-    + "يشتري محاولة جديدة واحدة"),
+  lostTake: l("The last take's result was lost; it may already have been "
+    + "paid. Pressing buys ONE new take.", "ضاعت نتيجة آخر محاولة، وربما "
+    + "دُفع ثمنها فعلاً. الضغط يشتري محاولة جديدة واحدة."),
   buyTake: l("Buy one new take", "اشتروا محاولة جديدة واحدة"),
   client: l("Client", "العميل"), all: l("All clients", "كل العملاء"),
   apply: l("Show", "عرض"), order: l("Order", "الطلب"),

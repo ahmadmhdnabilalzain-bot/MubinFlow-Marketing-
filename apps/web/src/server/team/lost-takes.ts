@@ -1,4 +1,4 @@
-// A paid take whose result never reached the file holds its step with one
+// A take whose result never reached the file holds its step with one
 // row, and only a person answers it: the team's queue shows the row, and
 // one press allows one new take.
 import {

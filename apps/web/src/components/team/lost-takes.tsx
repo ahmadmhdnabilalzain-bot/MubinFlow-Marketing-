@@ -1,4 +1,4 @@
-// The takes that were paid and lost, each with the one press that buys
+// The takes whose result was lost, each with the one press that buys
 // one new take.
 import { release } from "../../app/team/queue/actions";
 import { WORDS } from "../../lib/team-words";
@@ -21,7 +21,6 @@ export function LostTakes({ all, lang, client }:
       <h2 className="app-t-h3">{say(WORDS.lostTake, lang)}</h2>
       <p className="app-t-small mt-1 flex flex-wrap gap-x-3">
         <span>{say(WORDS.client, lang)}: <bdi>{t.client}</bdi></span>
-        <bdi>{t.subject.replace(/^run /, "")}</bdi>
         <time dir="ltr" dateTime={t.at}>
           {t.at.slice(0, 16).replace("T", " ")}</time></p>
       <form action={release} className="mt-4">
