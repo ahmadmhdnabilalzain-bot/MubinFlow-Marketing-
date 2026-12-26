@@ -1,13 +1,15 @@
 // What the budget row of one running campaign says: the figure the
 // client asks beside the figure set, and the spend beside both. Words
 // only; nothing here reads or writes a store.
-import { gulfDate, type AdsRun } from "./ads-core";
+import { addDays, gulfDate, type AdsRun } from "./ads-core";
 import type { AdsPlatform, AdsPlatformPlan } from "./ads-ports";
 import type { RunState } from "./ads-run";
 
 export type BudgetSays = {
   /** The campaign spends, or is set, over what the client allows. */
-  over: boolean; figures: string };
+  over: boolean; figures: string;
+  /** The spend of two days running was not read: unknown, never 0. */
+  unread?: true };
 
 /** The daily figure the campaign is set to, as far as it is known. */
 const capOf = (r: AdsRun, was: AdsPlatformPlan) =>
@@ -27,6 +29,20 @@ function overSpend(r: AdsRun, x: AdsPlatform, cap: number,
     if (next && next[0] < today && v + next[1] > 2.5 * cap) {
       return `AED ${v} on ${d} and AED ${next[1]} on ${next[0]}`;
     }
+  }
+  return undefined;
+}
+
+/** The first two full days running whose spend was not read, since the
+ * start or any declared figure. */
+function unread(r: AdsRun, x: AdsPlatform, days: RunState["days"]) {
+  const hand = r.s.setByHand?.[x], today = gulfDate(r.at);
+  const from = hand ? addDays(gulfDate(hand.at), 1)
+    : gulfDate(r.s.launched[x]!.at);
+  const read = days[x] ?? {};
+  for (let d = from; addDays(d, 1) < today; d = addDays(d, 1)) {
+    const next = addDays(d, 1);
+    if (!(d in read) && !(next in read)) return `${d} and ${next}`;
   }
   return undefined;
 }
@@ -52,7 +68,12 @@ export function budgetSays(r: AdsRun, was: AdsPlatformPlan,
   }
   // the plan as it was, and nothing set by hand: nothing to say
   if (want === cap || (!hand && asked && asked.dailyAed === was.dailyAed
-    && asked.totalAed === was.totalAed)) return undefined;
+    && asked.totalAed === was.totalAed)) {
+    const gap = unread(r, x, days);
+    return gap ? { over: false, unread: true, figures: `the spend was not `
+      + `read on ${gap}, so what the campaign spends against AED ${cap} a `
+      + `day is not known: look on the platform ${tail}` } : undefined;
+  }
   return { over: false, figures: `agreed higher sum, not set yet: AED ${
     want} a day asked, the campaign is set to AED ${cap}: raise it on the `
     + `platform yourself, then answer done with the daily figure ${tail}` };

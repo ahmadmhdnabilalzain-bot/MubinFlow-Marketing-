@@ -51,10 +51,11 @@ export async function pauseClosed(e: JobEnv, p: AdsPorts, client: string,
     && countsLive(w)));
   const todo = all.filter((x) => !done.paused.includes(x));
   const unread = all.filter((x) => !(done.read ?? []).includes(x));
-  if (todo.length === 0 && unread.length === 0) return null;
   for (const x of all) {
-    await budgetClosed(e, client, order, x, stopped.includes(x), at);
+    const mine = now.filter((w) => w.platform === x);
+    if (mine.length) await budgetClosed(e, p, mine, at);
   }
+  if (todo.length === 0 && unread.length === 0) return null;
   done.paused = [...new Set([...done.paused, ...stopped])];
   await e.records.put(CLOSED, key, done);
   // the switch has told the client and the team of what still runs

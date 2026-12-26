@@ -12,7 +12,7 @@ import {
   addDays, gulfDate, makePlan, type AdsRun,
 } from "./ads-core";
 import { budgetSays } from "./ads-budget-say";
-import type { AdsPlan, AdsPlatform } from "./ads-ports";
+import type { AdsPlan, AdsPlatform, AdsPorts } from "./ads-ports";
 import { RUN, type RunState } from "./ads-run";
 import {
   countsLive, settle, switchKey, SWITCH, wanted, want, type Switch,
@@ -50,6 +50,15 @@ async function endRow(e: JobEnv, client: string, subject: string,
   why: string, at: string) {
   if (!await marketingHeldOver(e.host.ports.store, client, subject, why,
     at)) throw new Error(`${subject} could not be closed`);
+}
+
+/** The platform's own state says paused or ended: nothing short of it,
+ * a pause call's answer included, ends a row. */
+async function confirmed(p: AdsPorts, s: Switch) {
+  if (wanted(s) !== "ended" || countsLive(s) || !p.run.status) return false;
+  const seen = await p.run.status(s.client, s.order, s.platform,
+    s.built.campaignId).catch(() => "unknown");
+  return seen === "paused" || seen === "ended";
 }
 
 const campaignOf = (r: AdsRun, x: AdsPlatform) => r.e.records.get<Switch>(
@@ -95,7 +104,7 @@ async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
     }
     await declared(r, subject, x);
     const c = await campaignOf(r, x);
-    if (c && wanted(c) === "ended" && !countsLive(c)) {
+    if (c && await confirmed(r.p, c)) {
       await endRow(r.e, r.client, subject,
         "the campaign's pause is confirmed", r.at);
       continue;
@@ -104,7 +113,7 @@ async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
     over ||= says?.over === true;
     if (says) {
       await tellRow(r.e, r.client, subject, says.figures, r.at, aed,
-        says.over);
+        says.over || says.unread === true);
     } else {
       await endRow(r.e, r.client, subject,
         "the campaign and the budget agree again", r.at);
@@ -116,11 +125,13 @@ async function budgetRows(r: AdsRun, old: AdsPlan, now: AdsPlan) {
 
 /** A closed order's row ends with its campaign's confirmed pause; until
  * then it says the pause is not confirmed. */
-export async function budgetClosed(e: JobEnv, client: string,
-  order: string, x: AdsPlatform, stopped: boolean, at: string) {
+export async function budgetClosed(e: JobEnv, p: AdsPorts,
+  campaigns: Switch[], at: string) {
+  const { client, order, platform: x } = campaigns[0]!;
   const subject = subjectOf(order, x);
   if (!(await rowOf(e, client, subject)).ok) return;
-  if (stopped) {
+  const each = await Promise.all(campaigns.map((c) => confirmed(p, c)));
+  if (each.every(Boolean)) {
     return endRow(e, client, subject,
       "the campaign is paused: the order is closed", at);
   }

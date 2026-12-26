@@ -11,7 +11,11 @@ import { at, C, ORDER } from "./ads-kit";
 export async function live() {
   const r = await running(["meta"]);
   let h = 4;
-  const tick = async (hours = 1) => r.tick(at(h += hours));
+  // a pass of the worker: the spend is read, then the order is taken on
+  const tick = async (hours = 1) => {
+    await r.run(at(h += hours), false);
+    await r.tick(at(h));
+  };
   // the kit's form is shared: each change is a copy of its own
   const budget = (share: number) => {
     r.st.form = { ...r.st.form!, adBudget: { ...r.st.form!.adBudget,
@@ -43,6 +47,16 @@ export async function live() {
         reply: reply as MarketingAlarmReply });
   };
   const now = () => at(h);
+  /** The platform now says each campaign's state: live until paused. */
+  const reads = () => {
+    let seen: "live" | "paused" = "live";
+    const pause = r.ports.run.pause;
+    r.ports.run.pause = async (...a) => {
+      await pause(...a);
+      seen = "paused";
+    };
+    r.ports.run.status = async () => seen;
+  };
   return { ...r, tick, budget, rows, open, answer, say, state, starts,
-    now, store };
+    now, store, reads };
 }

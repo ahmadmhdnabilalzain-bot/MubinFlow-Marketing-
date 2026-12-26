@@ -130,6 +130,7 @@ describe("what the campaign spends is checked", () => {
   it("and a pause answered on that row really pauses", async () => {
     const t = await live();
     await spends(t, 1200, 1, 3);
+    t.reads();
     expect(await t.say(done(0))).toEqual({ ok: true });
     await t.tick();
     expect(t.paused()).toHaveLength(1);
@@ -147,6 +148,7 @@ describe("what the campaign spends is checked", () => {
 describe("a closed order's budget rows", () => {
   it("end when the pause is confirmed, saying so", async () => {
     const t = await lowered();
+    t.reads();
     await t.close();
     await adsCloseJobs(t.e, t.ports, C, day(3));
     expect(await t.open()).toEqual([]);
@@ -185,5 +187,42 @@ describe("over budget, nothing of ours starts", () => {
     t.budget(0.5);
     await Promise.all([t.tick(), t.tick()]);
     expect(await t.rows()).toHaveLength(1);
+  });
+});
+
+describe("a pause counts only as the platform says it", () => {
+  it("a done 0 with no reading of it leaves the row", async () => {
+    const t = await lowered();
+    await t.say(done(0));
+    await t.tick();
+    expect(t.paused()).toHaveLength(1);
+    await t.tick(30);
+    expect(await t.open()).toHaveLength(1);
+  });
+  it("and so does a closed order's pause", async () => {
+    const t = await lowered();
+    await t.close();
+    await adsCloseJobs(t.e, t.ports, C, day(3));
+    expect((await figures(t))[0]).toContain("not confirmed");
+    t.ports.run.status = async () => "paused";
+    await adsCloseJobs(t.e, t.ports, C, day(4));
+    expect(await t.open()).toEqual([]);
+  });
+});
+
+describe("a day with no reading is unknown, never nothing", () => {
+  it("one day is waited for, two running are told", async () => {
+    const t = await live();
+    t.t.fail.add("meta");
+    await t.tick(24);
+    expect(await t.rows()).toEqual([]);
+    await t.tick(24);
+    const [row] = await figures(t);
+    expect(row).toContain("not read");
+    expect((await t.state() as { overBudget?: true }).overBudget)
+      .toBeUndefined();
+    t.t.fail.delete("meta");
+    await t.tick(6);
+    expect(await t.open()).toEqual([]);
   });
 });

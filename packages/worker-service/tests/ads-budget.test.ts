@@ -4,6 +4,7 @@
 // or an agreeing budget ends it.
 import { describe, expect, it } from "vitest";
 import { adsCloseJobs } from "../src/ads-close";
+import { adsRunJobs } from "../src/ads-run";
 import { live } from "./ads-budget-kit";
 import { running } from "./ads-decisions-kit";
 import { at, C, FORM, ORDER, own, rig, START } from "./ads-kit";
@@ -37,6 +38,7 @@ describe("a lower budget on a running campaign", () => {
     const t = await live();
     t.budget(0.5);
     await t.tick();
+    if (aed === 0) t.reads();
     await t.answer({ do: "done", dailyAed: aed });
     for (let n = 0; n < 5; n += 1) await t.tick(20);
     expect(await t.open()).toEqual([]);
@@ -138,7 +140,10 @@ describe("a half-started order under a lower budget", () => {
       expect((await r.open()).length).toBeGreaterThan(0);
       r.budget(FORM.adBudget.monthlyAed);
       r.t.down = false;
-      for (let h = 31; h < 36; h += 1) await r.tick(at(h));
+      for (let h = 31; h < 36; h += 1) {
+        await adsRunJobs(r.e, r.ports, C, at(h), true);
+        await r.tick(at(h));
+      }
       expect(await r.step()).toBe("running");
       expect(await r.open()).toEqual([]);
     });
