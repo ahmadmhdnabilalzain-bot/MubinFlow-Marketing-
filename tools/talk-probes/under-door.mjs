@@ -30,14 +30,23 @@ const askedIn = (args) => {
 const textOf = (v) => (typeof v === 'string' ? v
   : typeof v?.text === 'string' ? v.text : JSON.stringify(v ?? null));
 
-export const underDoor = (seat, name) => (...args) => withUsage({ dir,
-  job: 'INT-probe', step: name, role: 'probe' }, async () => {
-  // a talk's question goes to the seat: the probes' worlds share talk ids
-  // and turns, and one scratch folder would answer one from another
-  if (inTalk() && !askedIn(args).work) return seat(...args);
+/** Which world of a probe an object stands for. */
+const worlds = new WeakMap();
+let count = 0;
+const worldOf = (o) => worlds.get(o) ?? worlds.set(o, count += 1).get(o);
+
+/** `work`: the seat makes (its call declares work in the flow). `world`:
+ * the object the probe's world is kept in, so that a talk's question is
+ * kept by that world's turn; with none it goes to the seat every time. */
+export const underDoor = (seat, name, { work, world } = {}) => (...args) =>
+  withUsage({ dir, job: 'INT-probe', role: 'probe',
+    step: world ? `${name}-${worldOf(world)}` : name }, async () => {
+  const made = work || askedIn(args).work;
+  if (inTalk() && !made && !world) return seat(...args);
   doorIn();
   let out;
-  const request = { ...askedIn(args), asked: plain(args) };
+  const request = { ...askedIn(args), asked: plain(args),
+    ...(made && { work: made }) };
   const door = await answered(request, async () => {
     out = await seat(...args);
     return { result: textOf(out), value: plain([out])[0] };
