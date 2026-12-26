@@ -52,14 +52,13 @@ export function marketingReplyTodo(a: MarketingAlarm): string {
     + `"reply" is not taken.`;
 }
 
-/** The step key of the `n`th asking. */
+/** The step key of the `n`th asking; `base` leaves room for it. */
 export const marketingAskKey = (base: string, n: number) =>
-  `${base.slice(0, 75)}-ask${n}`;
+  `${base}-ask${n}`;
 
 /** Whether `key` is a step of the alarm whose step key is `base`. */
 export const marketingKeyOf = (base: string, key: string | undefined) =>
-  key === base || (key !== undefined && /-ask\d$/.test(key)
-    && key.slice(0, -5) === base.slice(0, 75));
+  key?.replace(/-ask\d$/, "") === base;
 
 /** Which asking of the row is due at `now`: 1 to 3, or none. */
 export async function marketingAskDue(ops: MarketingStoreOps,

@@ -60,8 +60,7 @@ async function refused(env: Env, c: Chat, name: string,
   if (w.code === "invalid-record") {
     const road = c.st.safeRoad!;
     const why = `the line for ${name} could not be kept: ${w.message}`;
-    if (!await marketingHeldAlarm(env.store, c.st.client, `${name} line`,
-      name, why.slice(0, 400), env.now())) {
+    if (!await row(env, c.st.client, `${name} line`, name, why)) {
       throw new Error(`nobody was told: ${why}`);
     }
     const marked = await put(env, c, { ...road,
@@ -71,11 +70,29 @@ async function refused(env: Env, c: Chat, name: string,
   throw new Error(w.message);
 }
 
+/** A row of this road: the chat shelf takes its answer. */
+const row = (env: Env, client: string, subject: string, name: string,
+  figures: string) => marketingHeldAlarm(env.store, client, subject, name,
+  figures, env.now(), "chat");
+
+/** The open fault rows of a chat close once a pass works. */
+async function mended(env: Env, client: string, name: string) {
+  const l = await env.store.list(client, "alarm", (a) =>
+    a.subject.startsWith(`${name} fault`) && a.closedAt === undefined);
+  if (!l.ok) throw new Error(l.message);
+  for (const { record, version } of l.records) {
+    const w = await env.store.replace(client, "alarm",
+      { ...record, closedAt: env.now() }, version);
+    if (!w.ok) throw new Error(w.message);
+  }
+}
+
 /** One asking that sent nothing; `drop` where the line was not passed. */
-async function tried(env: Env, c: Chat, drop: boolean) {
+async function tried(env: Env, c: Chat, drop: boolean, faulted = false) {
   const road = c.st.safeRoad!;
   const late = { tries: [...road.late?.tries ?? [], env.now()],
-    ...(drop || !road.late?.draft ? {} : { draft: road.late.draft }) };
+    ...(drop || !road.late?.draft ? {} : { draft: road.late.draft }),
+    ...(faulted ? { faulted: true as const } : {}) };
   const w = await put(env, c, { ...road, late });
   if (!w.ok) throw new Error(w.message);
 }
@@ -121,19 +138,23 @@ export async function marketingWatchLate(env: Env,
   if (!l.ok) throw new Error(l.message);
   for (const { record: st, version } of l.records) {
     const name = `chat ${st.order}-${st.service}`.replace(/[^\w. -]/g, "-");
-    const told = await marketingHeldAlarm(env.store, client, name, name,
-      "a chat handed to a person still waits", env.now());
+    const told = await row(env, client, name, name,
+      "a chat handed to a person still waits");
     const c = { st, version };
     try {
       if (!told) throw new Error(`nobody was told of ${name}`);
       if (await step(env, ports, c, name)) out.acted += 1;
+      await mended(env, client, name);
     } catch (e) {
       out.failed += 1;
       // a refused line is already told and closed to further tries
       if (c.st.safeRoad?.late?.stuck) continue;
-      await marketingHeldAlarm(env.store, client, `${name} fault`, name,
-        `the line failed: ${String(e)}`.slice(0, 400), env.now());
-      await tried(env, c, false);
+      // one failed pass is waited out; the second in a row is told
+      if (c.st.safeRoad?.late?.faulted) {
+        await row(env, client, `${name} fault ${env.now().slice(0, 10)}`,
+          name, `the line failed twice running: ${String(e)}`);
+      }
+      await tried(env, c, false, true);
     }
   }
 }

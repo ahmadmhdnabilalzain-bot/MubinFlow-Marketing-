@@ -15,10 +15,11 @@ const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
   new Date(Date.parse(iso) + GULF_MS).toISOString().slice(0, 10);
 
-/** The step key of an alarm: its key made safe, cut to 80. */
+/** The step key of an alarm: its key made safe, cut to 74, which leaves
+ * room for the number of an asking. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
   "kind" | "subject">) => `alarm-${marketingAlarmKey(a)}`
-  .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 80).replace(/-$/, "");
+  .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 74).replace(/-$/, "");
 
 /** The ISO week before the one that holds `at`. */
 export function marketingWeekBefore(at: string): string {
