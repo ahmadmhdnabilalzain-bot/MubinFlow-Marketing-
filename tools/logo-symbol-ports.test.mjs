@@ -101,8 +101,10 @@ test('a lettering the judge does not clearly approve fails closed',
         ? '{"settled":false,"words":"It does not read."}'
       : `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
         + '"why":"it suits the name well"}');
-    const got = await letterPort({ d: { ask: seats(ask, []),
-      loop: loop(false) } })({ name: 'Mira', face: 'poppins' });
+    // a paid order has its folder: its held talk files a row there
+    const got = await letterPort({ job: 'J1', dir: tmp(), d: {
+      ask: seats(ask, []), loop: loop(false) } })({ name: 'Mira',
+      face: 'poppins' });
     assert.equal(got.ok, false);
   });
 

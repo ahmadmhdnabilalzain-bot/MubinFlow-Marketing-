@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { replyBook, replyTalk } from './lib/chat-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { judgeTalk } from './lib/judge-talk.mjs';
 import { config } from './lib/gen-loop-testkit.mjs';
 import { settle } from './lib/talks.mjs';
@@ -59,7 +59,7 @@ const lose = async () => { throw new Error('lost in the act'); };
 
 test('a new version does not open a talk over a ruling not acted on',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await assert.rejects(settle(talks, spec({ act: lose })), /lost/);
     await settle(talks, spec({ answer: 'other words', about: 'other',
       act: async () => 'Cut.' }));
@@ -70,7 +70,7 @@ test('a new version does not open a talk over a ruling not acted on',
 
 test('a judged piece acts on the ruling on record before a new talk',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     const up = { material: () => 'the draft',
       rule: spec().rule, have: spec().have, act: null };
     const judged = (over) => judgeTalk(talks, { base: 'j/1', channel: 'x',
@@ -88,7 +88,7 @@ test('a judged piece acts on the ruling on record before a new talk',
 
 test('a call that only opens a talk never marks its ruling as acted',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await assert.rejects(settle(talks, spec({ act: lose })), /lost/);
     await settle(talks, { id: 'k1', channel: 'x', read: async () => null,
       opener: 'creative-director', answerer: 'copywriter' });
@@ -99,7 +99,7 @@ test('a call that only opens a talk never marks its ruling as acted',
 
 test('a call that only opens a talk leaves a ruling still to be asked',
   async () => {
-    const talks = [];
+    const talks = jobTalks();
     await assert.rejects(settle(talks, spec({ rule: lose })), /lost/);
     assert.ok(talks[0].ruler);
     await settle(talks, { id: 'k1', channel: 'x', read: async () => null,

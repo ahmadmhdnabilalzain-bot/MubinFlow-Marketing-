@@ -15,6 +15,7 @@
 // It alone files and removes a talk's held row: one a talk, its matter the
 // talk's id (what a release reopens). 'none' or 'closed': go on. Held:
 // TalkHeld is thrown, the row in `.held`.
+import { atHomeIfNone } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { askUntil } from './talk-ask.mjs';
@@ -114,7 +115,7 @@ function rowsOf(o) {
     drop: (id) => changeRows(file, o.order, id, () => null) };
 }
 
-const waitsFor = (t) => (t.ruler && (managerOwes(t)
+export const waitsFor = (t) => (t.ruler && (managerOwes(t)
   || !t.turns.some((x) => x.kind === 'ruling')) ? t.ruler : t.to);
 
 /** The one row of a matter, filed once; it says how often the matter
@@ -139,6 +140,9 @@ export async function unfinished(o) {
   const rows = rowsOf(o);
   const key = o.key ?? ((id) => id);
   const { talks, save } = talksOf(o);
+  // the door files where this caller's rows lie, under its key
+  atHomeIfNone(talks, { job: o.order, key: o.key, ...(o.on ? { on: o.on }
+    : { rows: o.file ?? path.join(o.dir, 'order.json') }) });
   const at = o.at ?? (() => new Date().toISOString());
   const mine = () => talks.filter(about(o));
   const due = mine().filter((t) => pending(t, o.confirm));

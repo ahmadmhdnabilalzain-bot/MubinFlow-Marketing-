@@ -1,0 +1,91 @@
+// The one door a held talk files its row through (LEDGER 5dp): exactly one
+// row a talk, naming it and who owes the answer, gone once it closes. A
+// talk filed in no job tells nobody, which is refused aloud.
+import fs from 'node:fs';
+import path from 'node:path';
+import { changeRows, openRows } from './held-rows.mjs';
+import { homeOf } from './talk-home.mjs';
+import { noteTalk, waitsFor } from './talk-unfinished.mjs';
+
+const INSIDE = new Set(['docs', 'talks', 'arabic-talk']);
+
+/** The job of a talk's home: { dir, order }. The folder holding the order,
+ * else the job folder itself, whose rows go to held.json. */
+function jobOf({ file, job }) {
+  let at = path.dirname(file);
+  const own = INSIDE.has(path.basename(at)) ? path.dirname(at) : at;
+  for (let up = 0; up < 5; up += 1, at = path.dirname(at)) {
+    const order = path.join(at, 'order.json');
+    if (!fs.existsSync(order)) continue;
+    const got = JSON.parse(fs.readFileSync(order, 'utf8'));
+    const number = job ?? got.jobNumber ?? got.orderId;
+    return { dir: at, order: number ?? path.basename(at) };
+  }
+  return { dir: own, order: job ?? path.basename(own) };
+}
+
+// a road that keys its rows by piece says how: two pieces' talks share ids
+const matterOf = (home, talk) => home.key?.(talk.id) ?? talk.id;
+
+function rowsAt(home) {
+  if (home.on) {
+    return { on: home.on,
+      order: home.job ?? home.on.jobNumber ?? home.on.orderId };
+  }
+  if (home.dir) {
+    return { dir: home.dir, order: home.job ?? path.basename(home.dir) };
+  }
+  if (home.rows) return { file: home.rows, order: home.job };
+  return jobOf(home);
+}
+
+/** The door's own row of `talk`: a road may hold on a closed talk and say
+ * so under the same matter, and that row is the road's to lift. */
+const ours = (talk, matter) => (r) => r.kind === 'held'
+  && r.matter === matter && r.why.startsWith(`Talk ${talk.id} is held: `);
+
+const fileOf = (at) => at.file ?? path.join(at.dir, 'order.json');
+
+/** The door's rows of this talk, under any job. */
+const rowsHad = (at, mine) => (at.on ? at.on.approvals ?? []
+  : openRows(fileOf(at))).filter(mine);
+
+/** Takes the door's rows of this talk away, whatever job they name. */
+function drop(at, matter, mine) {
+  if (!at.on) {
+    changeRows(fileOf(at), undefined, matter, (r) => (mine(r) ? null : r));
+  } else if (at.on.approvals?.some(mine)) {
+    at.on.approvals = at.on.approvals.filter((r) => !mine(r));
+  }
+}
+
+export function talkRow(talk) {
+  // the live client chat is no job's work: its talks file no row
+  if (talk.channel === 'chat-reply') return;
+  const home = homeOf(talk);
+  if (!home) {
+    throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
+      + 'in no job, so its road must name one (talk-home atHome)');
+  }
+  const at = rowsAt(home);
+  const matter = matterOf(home, talk);
+  const mine = ours(talk, matter);
+  const [had, ...more] = rowsHad(at, mine);
+  // exactly one row a talk, naming who owes the answer now
+  if (had && !more.length && had.seat === waitsFor(talk)
+    && (!home.job || had.order === home.job)) return;
+  if (had) drop(at, matter, mine);
+  noteTalk(talk, { ...at, order: home.job ?? had?.order ?? at.order }, matter);
+}
+
+/** A closed talk's row goes: that one, no later talk's. */
+export function rowClosed(talk) {
+  const home = homeOf(talk);
+  if (!home) return false;
+  const at = rowsAt(home);
+  const matter = matterOf(home, talk);
+  const mine = ours(talk, matter);
+  const there = Boolean(home.on && at.on.approvals?.some(mine));
+  drop(at, matter, mine);
+  return there;
+}

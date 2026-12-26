@@ -1,6 +1,7 @@
 // The film script and the ideas after a ruling that does not let them
 // stand: acted on only by new work that passes its checks, made by a maker
 // given the ruling's words; else held, with nothing bought after it.
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -173,7 +174,7 @@ test('film: an unreadable rewrite counts as a try, and says why',
   });
 
 test('a maker not ready is asked again, however often', async () => {
-  const w = { page: 'first', calls: 0, talks: [] };
+  const w = { page: 'first', calls: 0, talks: jobTalks() };
   const run = () => settle(w.talks, { id: 'copy-review:1',
     channel: 'copy-review', opener: 'creative-director',
     answerer: 'copywriter', about: 'the heading', answer: 'the page',

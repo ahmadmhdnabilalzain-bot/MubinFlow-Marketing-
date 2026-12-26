@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { judgeTalk, ruledStop } from './lib/judge-talk.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
 import { pageTalk } from './lib/page-review-talk.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 
 test('a ruling to stop is not undone by judging again', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-ruling-'));
@@ -220,7 +220,7 @@ test('a run that dies on an accepted take still closes it', async (t) => {
 });
 
 test('no judged channel opens a new talk over a ruling to stop', async () => {
-  const talks = [];
+  const talks = jobTalks();
   // as upSeats gives them with no rework: the ruling is held
   const up = { act: async () => null,
     material: () => 'the draft',

@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { jobTalks } from './had-testkit.mjs';
 import { seedOrder } from '../live/web-assemble/seed.mjs';
 import { settle, LATER } from './talks.mjs';
 
@@ -13,7 +14,7 @@ export const RULING = 'State that no single man is ever addressed.';
 /** The talk as the used-source road leaves it once the manager rules. */
 async function ruledTalk(artifact) {
   const AT = `${artifact}@1`;
-  const talks = [];
+  const talks = jobTalks();
   const yes = async () => ({ confirmed: true, words: 'I have the ruling.' });
   await settle(talks, { id: `hand-over/${AT}>copywriter`,
     channel: 'hand-over', opener: 'copywriter', answerer: 'arabic-editor',

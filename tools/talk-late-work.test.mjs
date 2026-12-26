@@ -12,7 +12,7 @@ import { config, fakeModel, fakeRender, job }
 import { pictureJob } from './lib/judge-probe-job.mjs';
 import { runWire } from './lib/concept-wire.mjs';
 import { EDIT_SYSTEM } from './lib/edit-pass.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { run as barRun } from './lib/talk-bar-testkit.mjs';
 
 const dir = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
@@ -115,7 +115,7 @@ function wire(held, root, yes = false, stands = false) {
 }
 
 test('the concept edit: the second run asks for no five', async () => {
-  const held = { talks: [] };
+  const held = { talks: jobTalks() };
   const { first, second } = await twice(wire(held, dir('second-wire-')));
   assert.ok(first.includes('create'));
   assert.deepEqual(second, []);
@@ -123,7 +123,7 @@ test('the concept edit: the second run asks for no five', async () => {
 });
 
 test('the concept bar: the second run asks for no five', async () => {
-  const held = { talks: [] };
+  const held = { talks: jobTalks() };
   const root = dir('second-bar-');
   const { first, second } = await twice((made) => barRun({ lifts: false,
     held, root, over: ({ system, task }) => {
@@ -187,7 +187,7 @@ test('a late yes on the make talk: the same thing goes on', async () => {
 });
 
 test('a late yes on the concept edit: the same five go on', async () => {
-  const held = { talks: [] };
+  const held = { talks: jobTalks() };
   const root = dir('late-wire-');
   const { second, got } = await late((made, yes) => wire(held, root,
     yes, true)(made), () => held.approvals ?? []);
@@ -199,7 +199,7 @@ test('a late yes on the concept edit: the same five go on', async () => {
 });
 
 test('a late yes on an edit ruled against: reworked once', async () => {
-  const held = { talks: [] };
+  const held = { talks: jobTalks() };
   const root = dir('late-against-');
   const { second, got } = await late((made, yes) => wire(held, root,
     yes, false)(made), () => held.approvals ?? []);
@@ -208,7 +208,7 @@ test('a late yes on an edit ruled against: reworked once', async () => {
 });
 
 test('a late yes on the concept bar: nothing is made again', async () => {
-  const held = { talks: [] };
+  const held = { talks: jobTalks() };
   const root = dir('late-bar-');
   const { second, got } = await late((made, yes) => barRun({ lifts: false,
     held, root, over: ({ system, task }) => {

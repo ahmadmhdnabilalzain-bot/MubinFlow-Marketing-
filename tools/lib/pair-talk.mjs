@@ -7,7 +7,7 @@
 import { fileWork } from './ruling-case.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { unfinished } from './talk-unfinished.mjs';
+import { atHome } from './talk-home.mjs';
 import { judgeTalk, latestTalk, ruledMet, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -74,20 +74,6 @@ export function stopIfRuled(talk) {
   return talk;
 }
 
-/** The talk on file is looked at by the one helper: the confirmation still
- * missing is asked, and it files or removes the row on the beat's job. */
-async function follow(job, base, rec, { rule, have }, save, material) {
-  const root = process.env.MF_JOBS_ROOT;
-  if (!root || !job) return;
-  try {
-    await unfinished({ talks: rec.talks, save, order: job, matter: base,
-      dir: path.join(root, job), rule, have, material });
-  } catch (e) {
-    // `stopIfRuled` fails the command
-    if (e.name !== 'TalkHeld') throw e;
-  }
-}
-
 /** Runs the talk on the verdict `v` just filed in `file`. A beat that
  * words its verdict differently says what `passed`, what was found
  * (`words`), and names its own channel, piece and judge. */
@@ -98,12 +84,18 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
   rec.talks ??= [];
   const base = `${piece
     ?? file.split('/').pop().replace(/\.json$/, '')}/pair`;
+  // a held talk's row lies in the beat's own job folder
+  const root = process.env.MF_JOBS_ROOT;
+  atHome(rec.talks, root && job ? { dir: path.join(root, job), job }
+    : { file, job });
   const save = () => keepJson(file, rec);
   const had = latestTalk(rec.talks, base);
   // a ruling covers the points it was given: a win or the same points
   // filed again need no talk, new points are a new one
   const ruled = had?.ruler && !unsettled(had);
-  const again = ruled && (passed || had.turns.some((x) => x.text === words));
+  if (ruled && (passed || had.turns.some((x) => x.text === words))) {
+    return had;
+  }
   // a version still found wanting is the judge's no, in its filed words
   const check = (t, work) => askerCheck(t, async (task) => (passed
     ? say(opener, { ...await agentSeat(opener), channel: t.channel,
@@ -120,11 +112,6 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     about: `${handed} was handed over to be judged beside the rival's.`,
     look, up, save,
     material: () => fileWork(`${handed}\n${words ?? ''}`, file) };
-  const row = () => follow(job, base, rec, up, save, spec.material);
-  if (again) {
-    await row();
-    return had;
-  }
   let talk;
   try {
     talk = await judgeTalk(rec.talks, { ...spec, reopen: ruled });
@@ -134,6 +121,5 @@ export async function pairTalk(file, v, { maker, say, channel = 'pair-judge',
     console.log(`held: ${e.message}`);
   }
   save();
-  await row();
-  return latestTalk(rec.talks, base) ?? talk;
+  return talk;
 }

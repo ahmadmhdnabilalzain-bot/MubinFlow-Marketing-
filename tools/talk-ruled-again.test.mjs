@@ -4,14 +4,14 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { settle, talkProblems } from './lib/talks.mjs';
 
 const ASK = '{"confirmed":false,"words":"Which hour?"}';
 
 /** `rulings`: [words, stands] in turn; `asks`: who asks, how many times. */
 async function run(rulings, asks) {
-  const talks = [];
+  const talks = jobTalks();
   const acted = [];
   const heard = [];
   let n = 0;

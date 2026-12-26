@@ -4,6 +4,7 @@
 // them: code writes no sentence of its own. A source called wrong goes
 // to its maker and back; a fact the client gave, a fault in its own
 // document and silence hold the work for the Account Manager.
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
@@ -170,7 +171,8 @@ const openDoubt = (talks, source, agent) => {
  * (three rounds, then the manager): `{ words }`, the producer's last, or
  * `{ why }` the source may not be built on. */
 async function talked(ctx, agent, source, doubt) {
-  const talks = ctx.order.talks ??= [];
+  const talks = atHome(ctx.order.talks ??= [],
+    { on: ctx.order, job: ctx.jobNumber });
   const talk = await settle(talks, {
     id: idFor(talks, source, agent, doubt),
     channel: 'hand-over', opener: agent, answerer: source.maker,

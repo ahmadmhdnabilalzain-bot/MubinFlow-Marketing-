@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { handedOver } from './lib/gap-handover.mjs';
 import { openingReceipt } from './lib/opening-receipt.mjs';
 import { DIRECTOR, openingTalk } from './lib/opening-talk.mjs';
@@ -91,7 +91,7 @@ const GAP = { action: 'voice-over', is: 'a voice over', why: 'none' };
 const notes = (note, channel) => async (how) => {
   const s = seats(how);
   const got = await handedOver([{ gap: GAP, note,
-    near: [{ file: 'n.md', body: OLD }] }], { talks: [],
+    near: [{ file: 'n.md', body: OLD }] }], { talks: jobTalks(),
     maker: 'film-editor', say: async (_r, _s, t, ch) => (!channel
       || ch === channel ? s.seat(t) : '{"settled":true,"words":"Y"}') });
   return { ...s, got };

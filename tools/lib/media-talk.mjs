@@ -11,6 +11,7 @@ import { heldRow } from './held-row.mjs';
 import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
 import { agentSeat } from './talk-seats.mjs';
+import { atHome } from './talk-home.mjs';
 import { LATER } from './talks.mjs';
 import { rowGone } from './held-file.mjs';
 
@@ -116,6 +117,8 @@ const newTake = (marks, a, say, review) => Object.assign(async (order, t) => {
 export async function mediaTalk({ a, text, returned, say }) {
   const { talks, save } = talksAt(path.join(path.dirname(path.resolve(
     a.out)), `${a.job}-${a.step}.talks.json`));
+  // a held talk files its row on the order the command names, for its job
+  atHome(talks, { file: a.order ?? path.resolve(a.out), job: a.job });
   const lines = text.trim();
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
   const base = `${a.job}/${a.step}/media-review`;

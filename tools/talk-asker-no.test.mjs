@@ -4,7 +4,7 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
 import { held, onNewWork } from './lib/talk-ruling.mjs';
 import { askerCheck } from './lib/talk-seat.mjs';
 import { settle } from './lib/talks.mjs';
@@ -16,7 +16,7 @@ const yes = '{"settled":true,"words":"I work from it."}';
 /** `checks`: the asker's answer to each make in turn. */
 function world({ checks, free = false, rulings = [['Say the hour.', false]] }) {
   const made = [];
-  const talks = [];
+  const talks = jobTalks();
   let n = 0;
   let r = 0;
   const work = onNewWork(() => made.length, async () => {}, { free });

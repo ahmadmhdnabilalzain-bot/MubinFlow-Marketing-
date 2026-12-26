@@ -1,6 +1,7 @@
 // The come-back clock: a held talk with a silent side is asked again 10
 // minutes, 1 hour and then every 6 hours after it was held, by the order's
 // own run; nobody answers by hand. Only the missing confirmation is asked.
+import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,7 +32,7 @@ const material = () => 'the page';
 
 /** A talk of `channel`, ruled on and never confirmed. */
 async function left(channel) {
-  const talks = [];
+  const talks = jobTalks();
   await settle(talks, { id: `${channel}:p1`, channel,
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent: true,

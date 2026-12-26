@@ -2,6 +2,7 @@
 // (channel `floor-judge`), and the seats of one that goes up: the
 // managing director rules, then the judge and the maker each say they
 // have the ruling.
+import { atHome } from './talk-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HAVE_ASK, haveOf, keepJson, readKept }
@@ -89,7 +90,8 @@ export function judgeSeats({ job, ask, models, service }) {
  * The floor files its own row (floor-hold.mjs), with its verdict file. */
 const backOn = (job, seats) => async (t, at) => {
   const { unfinished } = await import('./talk-unfinished.mjs');
-  const talks = [t];
+  // the floor's own row is the one kept; this list's is let go
+  const talks = atHome([t], { on: { approvals: [] }, job });
   try {
     await unfinished({ talks, order: job, matter: t.id,
       of: (x) => x.id === t.id, rule: seats.rule, have: seats.have,
