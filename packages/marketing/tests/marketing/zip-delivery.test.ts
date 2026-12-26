@@ -65,7 +65,7 @@ describe("4tc: the handover waits for the domain", () => {
     const at = w.now();
     await w.store.create(C, "consult", { id: "k9", client: C,
       channel: "consult", asker: "copywriter", to: "web-developer",
-      askerTask: "t1", consultTask: "t2", n: 1, question: "Which?",
+      jobNumber: w.job, askerTask: "t1", consultTask: "t2", n: 1, question: "Which?",
       state: "open", askedAt: at,
       turns: [{ by: "copywriter", kind: "ask", text: "Which?", at }] });
     const d = await deliver(w);

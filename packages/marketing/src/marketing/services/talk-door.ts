@@ -25,6 +25,9 @@ export type MarketingAbout = {
   orders?: readonly (string | undefined)[];
   /** Plan periods: the sign-up orders they belong to are meant. */
   periods?: readonly (string | undefined)[];
+  /** The whole job or order goes: a talk naming it holds it, whatever
+   * document that talk is on. */
+  whole?: true;
 };
 
 export const MARKETING_TALK_OPEN = "talk-open";
@@ -61,12 +64,29 @@ function holds(t: MarketingTalk, a: MarketingAbout,
   m: { jobs: Set<string>; orders: Set<string> }): boolean {
   const refs = [...t.ref ? [t.ref] : [], ...t.refs ?? []];
   const itsJob = t.jobNumber !== undefined && m.jobs.has(t.jobNumber);
+  if (a.whole && (itsJob || t.jobNumber === undefined
+    && t.order !== undefined && m.orders.has(t.order))) return true;
   if (refs.length > 0) {
     return (t.jobNumber === undefined || m.jobs.size === 0 || itsJob)
       && refs.some((r) => a.artifacts?.includes(r.artifact) === true);
   }
   // a talk that names no document, job or order holds nothing going out
   return itsJob || (t.order !== undefined && m.orders.has(t.order));
+}
+
+/** Which talks hold the delivery of a job or an order: the same
+ * question, asked of all of it. Null: it could not be read. */
+export async function marketingTalkOfDelivery(ops: Reads, client: string,
+  job: string | undefined, order: string | undefined):
+  Promise<((t: MarketingTalk) => boolean) | null> {
+  const m = await meant(ops, client, { jobs: [job], orders: [order] });
+  if (!m) return null;
+  const d = await ops.list(client, "document",
+    (x) => x.jobNumber !== undefined && m.jobs.has(x.jobNumber));
+  if (!d.ok) return null;
+  const about: MarketingAbout = { whole: true,
+    artifacts: d.records.map((r) => r.record.envelope.artifact) };
+  return (t) => holds(t, about, m);
 }
 
 /** Why it may not go, or null. */

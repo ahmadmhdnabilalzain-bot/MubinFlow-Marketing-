@@ -144,10 +144,12 @@ describe("an alarm sent up", () => {
       expect((await delivered(one)).ok).toBe(true);
     });
 
-  it("holds every order where its subject has none", async () => {
+  it("holds no order where its subject has none", async () => {
     const r = await m2aRig();
     await sentUp(r, "grant-lapse");
     expect(await marketingTalkHold(r.ports.store, CLIENT, "C-0007-J001"))
+      .toBeNull();
+    expect(await marketingTalkHold(r.ports.store, CLIENT))
       .toContain("not confirmed");
   });
 

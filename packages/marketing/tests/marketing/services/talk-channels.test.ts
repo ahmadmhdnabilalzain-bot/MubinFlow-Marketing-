@@ -128,7 +128,7 @@ describe("each app channel is about an order or about the client", () => {
     }
   }, 30000);
   it.each(APP.filter((c) => c.about === "client").map((c) => c.id))(
-    "%s with no order holds every order until confirmed", async (id) => {
+    "%s with no order holds no order's delivery", async (id) => {
       const r = await m2aRig();
       const talk = marketingTalkOpen({ id: "t-1", client: CLIENT,
         // the alarm's talk is kept as an escalation
@@ -141,8 +141,11 @@ describe("each app channel is about an order or about the client", () => {
       const held = (job: string) =>
         marketingTalkHold(r.ports.store, CLIENT, job);
       for (const job of [JOB, "C-0001-J002"]) {
-        expect(await held(job)).toContain("t-1");
+        expect(await held(job)).toBeNull();
       }
+      // it is still open: asked of the whole client, it is named
+      expect(await marketingTalkHold(r.ports.store, CLIENT))
+        .toContain("t-1");
       const a = marketingTalkAnswer(talk, "creative-director", "This.",
         "2026-12-01T00:00:00Z");
       if (!a.ok) throw new Error(a.why);
@@ -150,6 +153,6 @@ describe("each app channel is about an order or about the client", () => {
         "2026-12-01T00:00:00Z");
       if (!c.ok) throw new Error(c.why);
       await r.ports.store.replace(CLIENT, "consult", c.talk, 1);
-      expect(await held(JOB)).toBeNull();
+      expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
     });
 });

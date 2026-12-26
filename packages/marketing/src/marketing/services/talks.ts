@@ -28,6 +28,7 @@ import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
 import { marketingTalkOldPast } from "./talks-before";
+import { marketingTalkOfDelivery } from "./talk-door";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -86,9 +87,10 @@ async function park(store: MarketingStore, task: MarketingTask):
     + "answer comes; end your run";
 }
 
-/** Whether a talk holds the delivery of job `job`, which is order
- * `order` (null: the job could not be read, so nothing is let by). */
-function holds(c: MarketingTalk & { order?: string | undefined },
+/** Whether a talk from before the talk rule holds the delivery of job
+ * `job`, which is order `order` (null: the job could not be read, so
+ * nothing is let by). One that names no job is the client's. */
+function heldOld(c: MarketingTalk & { order?: string | undefined },
   job: string | undefined, order: string | null | undefined) {
   // no job yet: a named order is let by another job's or order's talk;
   // asked of the whole client, every talk counts
@@ -100,9 +102,10 @@ function holds(c: MarketingTalk & { order?: string | undefined },
   return c.order === undefined || order === null || c.order === order;
 }
 
-/** The talks not confirmed that hold this order, as a sentence that
- * refuses delivery, or null. A talk that tells no order holds every
- * one. Without a job number, `of` names the order. */
+/** The talks not confirmed that hold this job or order, as a sentence
+ * that refuses delivery, or null: the doors' own question (talk-door).
+ * Without a job number, `of` names the order; with neither, every talk
+ * of the client is asked about. */
 export async function marketingTalkHold(ops: MarketingStoreOps,
   client: string, job?: string, of?: string): Promise<string | null> {
   const got = job === undefined ? undefined
@@ -114,10 +117,13 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   // an old question holds until it is asked anew; then that talk does
   const past = await marketingTalkOldPast(ops,
     all.records.map((r) => r.record), job);
+  const rule = job === undefined && of === undefined ? () => true
+    : await marketingTalkOfDelivery(ops, client, job, of);
+  if (rule === null) return UNREAD;
   const l = { records: all.records.filter(({ record: c }) => !past.has(c.id)
     && (marketingTalkBefore(c) || c.state !== "confirmed"
       || marketingTalkDue(c))
-    && holds(c, job, order)) };
+    && (marketingTalkBefore(c) ? heldOld(c, job, order) : rule(c))) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
