@@ -269,7 +269,8 @@ export const pickConcept: H = (p, seat, input) => asClient(p, seat,
     const b = PickBody.safeParse(input.body);
     if (!b.success) return fail(400, "bad-input", "pick one concept");
     const r = await p.pickConcept(s, c, String(input.id ?? ""),
-      { concept: b.data.concept, comments: b.data.comments ?? "" });
+      { concept: b.data.concept, comments: b.data.comments ?? "",
+        ...(b.data.print ? { print: b.data.print } : {}) });
     return r.ok ? give(Done, { ok: true }) : refuse(r);
   });
 

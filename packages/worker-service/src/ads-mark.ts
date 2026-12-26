@@ -13,6 +13,27 @@ export const adMark = (c: AdsCreative, rounds: number): string =>
     ...(c.film ? [c.film] : [])])).digest("hex").slice(0, 16);
 
 type Creative = AdsState["creatives"][string];
+
+/** What a page shows of one ad, and so what its yes covers: the words
+ * and round, and with media the print of the bytes on the page. */
+export const adShown = (c: Creative, print = c.print): string =>
+  adMark(c.creative, c.rounds)
+  + (c.creative.media ? `.${print ?? ""}` : "");
+
+/** What the money's yes covers where an ad has media: every ad as shown. */
+export function moneyShown(all: Creative[], now?: Map<string, string>) {
+  if (!all.some((c) => c.creative.media)) return undefined;
+  return createHash("sha256").update(all.map((c) => adShown(c,
+    now?.get(c.creative.id) ?? c.print)).sort().join()).digest("hex")
+    .slice(0, 16);
+}
+
+/** The prints of a platform's media ads as approved; none without media. */
+export function printOf(s: AdsState, platform: string) {
+  const mine = Object.values(s.creatives).filter((c) => c.creative.media
+    && c.creative.platform === platform);
+  return mine.length ? mine.map((c) => c.print).join() : undefined;
+}
 /** Reads the print of one media file. */
 export type MediaRead = (file: string) => Promise<string | undefined>;
 
@@ -68,6 +89,8 @@ export async function dropMoved(s: AdsState, at: string, read: MediaRead):
     delete c.told;
     delete c.approvedMark;
   }
+  // the money's yes was to what stood on the page then
+  if (moved.length > 0) delete s.money;
   return moved;
 }
 

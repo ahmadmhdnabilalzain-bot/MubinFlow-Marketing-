@@ -79,7 +79,7 @@ export async function partsOf(d: ZernioPortDeps, client: string,
     return { mend: "site" as const,
       why: "there is no website address to send people to" };
   }
-  if (need && !await d.address(client, c.media!.file)) {
+  if (need && !await d.address(client, c.media!.file, c.print)) {
     // checked before payment: here it has gone since
     return { mend: "media" as const, why: "your file is no longer there" };
   }

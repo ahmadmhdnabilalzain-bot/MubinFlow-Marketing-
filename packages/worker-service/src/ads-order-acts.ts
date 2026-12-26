@@ -5,7 +5,7 @@ import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
 import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
 import { type AdsAct } from "./ads-ports";
-import { adMark, approve } from "./ads-mark";
+import { adShown, approve, moneyShown } from "./ads-mark";
 
 /** The client's acts, each taken once. An act of another client's
  * sign-in counts for nothing; money counts only when it was asked and
@@ -27,7 +27,7 @@ export async function acts(r: AdsRun): Promise<void> {
     if (a.kind === "approve-creative" && c) {
       // never an ad being changed, nor a version no longer standing
       if (c.status !== "rewriting" && (a.shown === undefined
-        || a.shown === adMark(c.creative, c.rounds))) {
+        ? !c.creative.media : a.shown === adShown(c))) {
         approve(c, "client-signed-in");
       }
     } else if (a.kind === "edit" && c) {
@@ -95,10 +95,15 @@ function edit(r: AdsRun, c: AdsState["creatives"][string],
 }
 
 function money(r: AdsRun, a: { by: string; at: string; plan: string;
-  totalAed: number }) {
+  totalAed: number; shown?: string }) {
   const p = r.s.plan;
   if (!p || a.plan !== p.id || a.totalAed !== p.totalAed) {
     r.s.held.money = ["the approval does not match the plan"];
+    return;
+  }
+  const saw = moneyShown(Object.values(r.s.creatives));
+  if (saw !== undefined && a.shown !== saw) {
+    r.s.held.money = ["the approval is not of the ads as they stand"];
     return;
   }
   delete r.s.held.money;

@@ -16,6 +16,8 @@ creatives: { id: string; platform: string; text: { en: string; ar: string };
   /** No longer what was approved. */
   moved?: true;
   film?: string }[];
+/** What the page shows of the ads, where one has media. */
+moneyMark?: string;
 moneyAsked: boolean;
 moneyApproved: boolean };
 export type AdsSearch = { keywords: string[]; headlines: string[];
@@ -24,7 +26,8 @@ export type AdsWords = { en: string; ar: string; search?: AdsSearch };
 export type AdsAct = { kind: "approve-creative"; creative: string;
   shown: string }
   | { kind: "revise"; creative: string; note: string }
-  | { kind: "approve-money"; plan: string; totalAed: number };
+  | { kind: "approve-money"; plan: string; totalAed: number;
+    shown?: string };
 type Words = { en: string; ar: string };
 export type CauseView = { closed: boolean; lines: Record<"title"
   | "lead" | "about" | "all" | "note" | "send" | "saved" | "filed"

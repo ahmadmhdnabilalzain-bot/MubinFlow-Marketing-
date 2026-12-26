@@ -4,8 +4,9 @@ import { createHash } from "node:crypto";
 import { mendWords } from "./ads-mend-words";
 import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
 import {
-  addDays, gulfDate, makePlan, MAX_TRIES, tell, type AdsRun,
+  addDays, COLL, gulfDate, makePlan, MAX_TRIES, tell, type AdsRun,
 } from "./ads-core";
+import { printOf } from "./ads-mark";
 import * as say from "./ads-order-texts";
 import { type AdsMend, type AdsPlatform } from "./ads-ports";
 import { switchBuilt, want } from "./ads-switch";
@@ -21,7 +22,11 @@ export async function build(r: AdsRun): Promise<AdsGo> {
   }
   delete r.s.held.release;
   for (const pp of r.s.plan!.platforms) {
-    if (r.s.built[pp.platform]) continue;
+    const x = pp.platform, want = printOf(r.s, x);
+    const had = r.s.built[x];
+    if (had && want !== undefined && had.print !== want
+      && !r.s.launched[x]) await stale(r, x, had.campaignId);
+    if (r.s.built[x]) continue;
     // a share under the platform's own minimum is refused: nothing is
     // built, and the client is told once to raise the budget or drop it
     const f = r.s.plan!.forecast?.platforms.find((x) =>
@@ -36,14 +41,24 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     const w = r.p.writers[pp.platform];
     if (!w) { r.s.held[pp.platform] = ["no campaign writer for this "
       + "platform yet"]; waiting = true; continue; }
+    const cut = r.s.building?.[x];
+    if (cut !== undefined && cut !== want) await stale(r, x);
+    if (want !== undefined) {
+      // kept before anything is sent: a run that dies leaves its trace
+      (r.s.building ??= {})[x] = want;
+      await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
+    }
+    const n = r.s.remakes?.[x];
     const a = await w.build(r.client, r.order, { ...pp,
+      ...(n ? { remake: n } : {}),
       startDate: r.s.plan!.startDate, accountRef: r.s.linked.find((l) =>
         l.platform === pp.platform && l.accountId === pp.adAccountId)
-        ?.adAccountId ?? "" }, Object.values(
-      r.s.creatives).map((c) => c.creative).filter((c) =>
-      c.platform === pp.platform));
+        ?.adAccountId ?? "" }, Object.values(r.s.creatives)
+      .filter((c) => c.creative.platform === x).map((c) => ({
+        ...c.creative, ...(c.print ? { print: c.print } : {}) })));
     if (!a.ok) {
       r.s.held[pp.platform] = [a.why]; waiting = true;
+      if (a.retry) delete r.s.building?.[x];
       if (a.mend === "ended") { await renew(r, pp.platform); break; }
       const n = `build-${pp.platform}`;
       const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
@@ -58,8 +73,9 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     delete r.s.held[pp.platform];
     delete r.s.failures[`build-${pp.platform}`];
     await clearBuild(r, pp.platform);
-    r.s.built[pp.platform] = b;
-    await switchBuilt(r.e, r.client, r.order, b);
+    delete r.s.building?.[x];
+    r.s.built[x] = { ...b, ...(want !== undefined ? { print: want } : {}) };
+    await switchBuilt(r.e, r.client, r.order, r.s.built[x]!);
   }
   return waiting ? "wait" : "next";
 }
@@ -86,6 +102,26 @@ async function clearBuild(r: AdsRun, x: AdsPlatform) {
   }
 }
 
+/** A campaign made with other bytes is never started. It is named for a
+ * person to remove (nothing on a platform is deleted here), and the next
+ * one is made as a new campaign. No id: the run died before it had one. */
+async function stale(r: AdsRun, x: AdsPlatform, id?: string) {
+  if (id !== undefined) {
+    (r.s.retired ??= []).push({ platform: x, campaignId: id,
+      plan: r.s.plan!.id, replacedBy: r.s.plan!.id, at: r.at });
+    await retire(r, id);
+  }
+  const n = (r.s.remakes ??= {})[x] = (r.s.remakes[x] ?? 0) + 1;
+  delete r.s.built[x];
+  delete r.s.building?.[x];
+  await fileMatter(r.e, `${r.client}/${r.order}/ads-stale/${x}/${n}`, {
+    client: r.client, order: r.order, kind: "ads-held", at: r.at,
+    reasons: [(id !== undefined ? `The paused ${x} campaign ${id} `
+      : `A paused ${x} campaign of order ${r.order} may have been made `
+        + "that ") + "holds an earlier picture or film. It is never "
+      + "started. Remove it in the ad account."] });
+}
+
 export const retire = (r: AdsRun, campaignId: string) => want(r.e, r.client,
   r.order, campaignId, (s) => { s.holds.retired ??= r.at; });
 
@@ -104,7 +140,7 @@ export async function renew(r: AdsRun, x: AdsPlatform) {
     at: r.at });
     await retire(r, r.s.built[y]!.campaignId);
   }
-  Object.assign(r.s, { plan: next, planNo: no, built: {} });
+  Object.assign(r.s, { plan: next, planNo: no, built: {}, building: {} });
   delete r.s.money;
   delete r.s.moneyAsked;
   delete r.s.link;

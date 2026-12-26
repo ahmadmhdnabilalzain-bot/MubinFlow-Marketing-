@@ -74,6 +74,9 @@ export type AdsPlatformPlan = { platform: AdsPlatform; adAccountId: string;
    * account, given to the writer at the build. */
   startDate?: string; accountRef?: string;
   dailyAed: number; days: number; totalAed: number;
+  /** How often this campaign is made again for other bytes: a writer
+   * makes a new one, never the old one found again. */
+  remake?: number;
   /** The most one click may cost, as the ads specialist set it for
    * this order, and why. Only a platform that bids by the click has
    * one, and it is not built without it. */
@@ -105,6 +108,9 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   script?: AdScript;
   /** The client's own picture or film the ad is made with. */
   media?: { kind: "image" | "video"; file: string };
+  /** At a build: the sha256 of the media as approved; only those bytes
+   * may be sent. */
+  print?: string;
   /** A search ad's words: the client sees and approves every one. */
   search?: AdsSearchWords;
   /** A creative that names a shape MUST carry a script of that shape. */
@@ -123,7 +129,9 @@ export type AdsAct = { id: string; at: string; by: string;
   /** The client's own change to the words, already gated at the door. */
   | { kind: "edit"; creative: string; en: string; ar: string;
     search?: AdsSearchWords }
-  | { kind: "approve-money"; plan: string; totalAed: number });
+  | { kind: "approve-money"; plan: string; totalAed: number;
+    /** What the page showed of the ads (`moneyShown`). */
+    shown?: string });
 export type AdsRevision = { ok: true; round: number }
   | { ok: false; why: string };
 
@@ -152,6 +160,8 @@ export type AdsMoneyApproval = { plan: string; totalAed: number;
 /** A campaign as built: always paused; the limit it was built under. */
 export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
   status: "paused"; dailyAed: number; totalAed: number;
+  /** The prints of the media it was built with. */
+  print?: string;
   /** The platform was given no total: only the daily run holds it. */
   dailyOnly?: true };
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }

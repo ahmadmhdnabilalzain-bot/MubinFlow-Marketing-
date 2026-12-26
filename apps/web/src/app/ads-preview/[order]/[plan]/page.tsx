@@ -120,6 +120,8 @@ export default async function AdsPreview({ params, searchParams }: {
       ? <form action={approveBudget}><input type="hidden" name="order"
         value={order} /><input type="hidden" name="plan" value={plan} />
       <input type="hidden" name="total" value={v.plan.totalAed} />
+      {v.moneyMark ? <input type="hidden" name="shown"
+        value={v.moneyMark} /> : null}
       <Button type="submit" data-testid="approve-money">
         {t("approveMoney", { total: v.plan.totalAed })}</Button></form>
       : <p className={SM} data-testid="money-wait">{t("moneyWait")}</p>}

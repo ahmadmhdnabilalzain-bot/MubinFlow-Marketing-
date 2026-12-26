@@ -58,13 +58,12 @@ describe("media of the same name with other bytes", () => {
       await r.pay();
       r.st.linked = [own("meta"), own("tiktok")];
       await r.tick(START);
-      r.act({ kind: "approve-creative", creative: "cr-meta" });
-      r.act({ kind: "approve-creative", creative: "cr-tiktok" });
+      await r.yes("cr-meta");
+      await r.yes("cr-tiktok");
       await r.tick(at(1));
       const s: any = await r.records.get("ads-order", key);
       expect(s.creatives["cr-meta"].status).toBe("approved");
-      r.act({ kind: "approve-money", plan: s.plan.id,
-        totalAed: s.plan.totalAed, at: at(2) });
+      await r.yesMoney(at(2));
       r.st.bytes = now;
       await r.tick(at(3));
       expect(r.log.filter((l) => l.startsWith("start:"))).toEqual([]);

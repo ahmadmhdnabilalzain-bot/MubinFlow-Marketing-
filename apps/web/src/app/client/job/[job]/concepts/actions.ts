@@ -12,8 +12,9 @@ export async function pickAction(f: FormData) {
   const order = await orderOfJob(seat, seat.client, job);
   const base = `/client/job/${encodeURIComponent(job)}/concepts`;
   if (!order) redirect(`${base}?e=not-found`);
-  const r = await pickConcept(seat, seat.client, order, {
-    concept: String(f.get("concept") ?? ""),
+  const concept = String(f.get("concept") ?? "");
+  const r = await pickConcept(seat, seat.client, order, { concept,
+    print: String(f.get(`print:${concept}`) ?? ""),
     comments: String(f.get("comments") ?? "") });
   redirect(r.ok ? `${base}?r=ok` : `${base}?e=${r.code}`);
 }

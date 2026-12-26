@@ -45,6 +45,7 @@ export default async function Concepts({ params, searchParams }: {
             : ["unavailable", "agent-refused"].includes(q["e"])
               ? "errChat"
             : q["e"] === "remaking" ? "askedTitle"
+              : q["e"] === "changed" ? "checkingNew"
               : q["e"] === "locked" ? "errLocked" : "errOther")}</p>
       : null}
     {v?.finishing ? <p role="status" className="app-t-small mt-3"
@@ -65,6 +66,8 @@ export default async function Concepts({ params, searchParams }: {
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {v.concepts.map((c, i) => <li key={c.id}><label
             className="group relative block cursor-pointer">
+            <input type="hidden" name={`print:${c.id}`}
+              value={c.print ?? ""} />
             <input type="radio" name="concept" value={c.id} required
               className={"peer absolute inset-0 z-10 size-full "
                 + "cursor-pointer opacity-0"} />

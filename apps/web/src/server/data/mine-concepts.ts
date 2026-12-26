@@ -40,7 +40,7 @@ export type ConceptsView = { order: string; job: string | null;
   /** The card path: five ideas, each with one first screen. */
   cards: boolean;
   concepts: { id: string; headline: { en: string; ar: string };
-    image: string }[];
+    image: string; print?: string }[];
   pick: { concept: string; comments: string; at: string;
     by: string; changeUntil: string; secondsLeft: number } | null };
 
@@ -132,9 +132,10 @@ export async function conceptsOf(seat: Seat, client: string,
   more: !paid || p || finishing ? "unavailable"
     : waiting ? "asked" : more ? "used"
     : show.length > 0 ? "available" : "unavailable",
-  concepts: show.map((r) => ({ id: r.concept,
+  concepts: await Promise.all(show.map(async (r) => ({ id: r.concept,
+    ...await printed(k.value, client, r.image),
     headline: splitHeadline(r.headline),
-    image: `/client/job/${job}/concepts/image/${r.concept}` })) });
+    image: `/client/job/${job}/concepts/image/${r.concept}` }))) });
 }
 
 /** The bytes of one passed preview, for the signed-in client only. */
@@ -171,6 +172,12 @@ async function printOf(kit: import("../kit").HostKit, client: string,
     : undefined;
 }
 
+const printed = async (kit: import("../kit").HostKit, client: string,
+  ref: string | undefined) => {
+  const print = await printOf(kit, client, ref);
+  return print ? { print } : {};
+};
+
 /** Whether the picked concept's picture is the file that was picked. A
  * pick with no print cannot be told, so it waits while a talk is open. */
 async function pickedStands(kit: import("../kit").HostKit, client: string,
@@ -204,8 +211,8 @@ Promise<Result<Ground>> {
 
 /** Files the client's own pick: one per job, never changed. */
 export async function pickConcept(seat: Seat, client: string,
-  order: string, i: { concept: string; comments: string }):
-Promise<Result<true>> {
+  order: string, i: { concept: string; comments: string;
+    print?: string }): Promise<Result<true>> {
   const g = await groundOf(seat, client, order);
   if (!g.ok) return g;
   const { s, job, at } = g.value;
@@ -223,6 +230,10 @@ Promise<Result<true>> {
   const held = await readPickV(s, client, job);
   const print = await printOf(g.value.kit, client,
     set.rows.find((r) => r.concept === i.concept)?.image);
+  // the yes covers the picture the page showed, and no other
+  if (i.print !== undefined && i.print !== (print ?? "")) {
+    return no("changed", "a new version is being checked");
+  }
   const rec = { ...pickRecord(held?.record ?? null, { client, job, at,
     seat, shown, i }), ...(print ? { print } : {}) };
   if (held) {
