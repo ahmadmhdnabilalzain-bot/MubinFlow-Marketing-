@@ -3,11 +3,15 @@
 // talk filed in no job tells nobody, which is refused aloud.
 import fs from 'node:fs';
 import path from 'node:path';
+import { withFile } from './file-lock.mjs';
+import { heldList, writeList } from './held-list.mjs';
+import { heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
 import { homeOf } from './talk-home.mjs';
-import { afterTalk } from './held-join.mjs';
+import { afterTalk, joinRows } from './held-join.mjs';
 import { held } from './talk-ruling.mjs';
 import { waits } from './talk-state.mjs';
+import { talkProblems } from './talks.mjs';
 import { noteTalk, waitsFor } from './talk-unfinished.mjs';
 
 const INSIDE = new Set(['docs', 'talks', 'arabic-talk', 'people']);
@@ -43,10 +47,12 @@ function rowsAt(home) {
   return jobOf(home);
 }
 
-/** The door's own row of `talk`: a road may hold on a closed talk and say
- * so under the same matter, and that row is the road's to lift. */
-const ours = (talk, matter) => (r) => r.kind === 'held'
-  && r.matter === matter && r.why.startsWith(`Talk ${talk.id} is held: `);
+/** A row that only says `talk` is held, whoever filed it: the door's, or a
+ * step's marked as the talk's (held-join). A road may hold on a closed
+ * talk under the same matter: that reason is the road's to lift. */
+const ours = (talk, matter) => (r) => r.kind === 'held' && r.matter === matter
+  && (r.why.startsWith(`Talk ${talk.id} is held: `)
+    || (r.talk === talk.id && (r.owner === 'door' || r.owner === 'talk')));
 
 const fileOf = (at) => at.file ?? path.join(at.dir, 'order.json');
 
@@ -77,6 +83,46 @@ const added = (row = {}) => {
 const carries = (row, given) => Object.entries(given)
   .every(([k, v]) => JSON.stringify(row[k]) === JSON.stringify(v));
 
+/** Where a talk with no home is told on a live run: the list of the folder
+ * of all jobs. A throw there would follow paid asks; in a test it throws. */
+const allJobs = () => !process.env.NODE_TEST_CONTEXT
+  && process.env.MF_JOBS_ROOT;
+
+function homeless(talk) {
+  const root = allJobs();
+  if (!root) {
+    throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
+      + 'in no job, so its road must name one (talk-home atHome)');
+  }
+  fs.mkdirSync(root, { recursive: true });
+  const file = path.join(root, 'held.json');
+  withFile(file, () => keepRow(file, talk));
+}
+
+function keepRow(file, talk) {
+  const rows = heldList(file) ?? [];
+  if (rows.some(ours(talk, talk.id))) return;
+  // no order to name: the sweep reads this list and raises the alarm
+  const row = { ...heldRow({ order: 'none', matter: talk.id, talk: talk.id,
+    seat: waitsFor(talk), at: new Date().toISOString(),
+    why: `talk ${talk.id} is held: ${talkProblems([talk])[0]}` }),
+  order: null };
+  writeList(file, [...rows, row]);
+}
+
+function homelessClosed(talk) {
+  const root = allJobs();
+  if (!root) return false;
+  const file = path.join(root, 'held.json');
+  if (!fs.existsSync(file)) return false;
+  withFile(file, () => {
+    const rows = heldList(file) ?? [];
+    const left = rows.filter((r) => !ours(talk, talk.id)(r));
+    if (left.length < rows.length) writeList(file, left);
+  });
+  return false;
+}
+
 /** `nextRun`: the road's maker makes again in its normal next run, so a
  * ruled talk that only waits for that run files no row (LEDGER 5ef). Once
  * the run has not answered (tries used) it is held and has its row. */
@@ -86,10 +132,7 @@ export function talkRow(talk, { nextRun = false } = {}) {
     return;
   }
   const home = homeOf(talk);
-  if (!home || home.nowhere) {
-    throw new Error(`talk ${talk.id} is held and tells nobody: it is filed `
-      + 'in no job, so its road must name one (talk-home atHome)');
-  }
+  if (!home || home.nowhere) return homeless(talk);
   const at = rowsAt(home);
   const matter = matterOf(home, talk);
   const mine = ours(talk, matter);
@@ -103,17 +146,43 @@ export function talkRow(talk, { nextRun = false } = {}) {
     && had.reason === reason && carries(had, given)
     && (!home.job || had.order === home.job)) return;
   if (home.dir) fs.mkdirSync(home.dir, { recursive: true });
-  if (had) drop(at, matter, mine);
-  noteTalk(talk, { ...at, reason, keep: { ...added(had), ...given },
+  const to = { ...at, reason, keep: { ...added(had), ...given },
     // a name the door had to guess yields to the road that knows it
     guessed: home.job ? false : at.guessed ?? !home.on?.jobNumber,
-    order: home.job ?? had?.order ?? at.order }, matter);
+    order: home.job ?? had?.order ?? at.order };
+  if (!had) noteTalk(talk, to, matter);
+  else rewrite(at, matter, mine, composed(talk, to, matter));
+}
+
+/** The door's row as it now reads, filed nowhere yet. */
+function composed(talk, to, matter) {
+  const held = {};
+  noteTalk(talk, { ...to, on: held, file: undefined, dir: undefined },
+    matter);
+  return held.approvals[0];
+}
+
+/** `row` takes the place of the door's rows in one write each file, so a
+ * kill between never leaves the talk with none; a road's reason stays. */
+function rewrite(at, matter, mine, row) {
+  let placed = false;
+  const change = (r) => {
+    if (!mine(r)) return r;
+    const road = afterTalk(r);
+    const first = !placed;
+    placed = true;
+    if (first) return road ? joinRows(road, row) : row;
+    return road;
+  };
+  if (at.on) {
+    at.on.approvals = at.on.approvals.flatMap((r) => change(r) ?? []);
+  } else changeRows(fileOf(at), undefined, matter, change);
 }
 
 /** A closed talk's row goes: that one, no later talk's. */
 export function rowClosed(talk) {
   const home = homeOf(talk);
-  if (!home || home.nowhere) return false;
+  if (!home || home.nowhere) return homelessClosed(talk);
   const at = rowsAt(home);
   const matter = matterOf(home, talk);
   const mine = ours(talk, matter);

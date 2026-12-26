@@ -109,3 +109,12 @@ test('a person\'s answer to a shared row leaves the road\'s hold', async () => {
   await releaseRow(w.file, 'J-1', { matter: 'J-1/a', words: 'go', by: 'p' });
   assert.deepEqual(w.rows().map((r) => r.why), ['No build is left.']);
 });
+
+test('two roads\' reasons on one talk\'s matter both stand', () => {
+  const w = world();
+  w.step('J-1/a', { talk: 'J-1/a', seat: 'web-developer', why: 'one' });
+  w.step('J-1/a', { talk: 'J-1/a', seat: 'film-producer', why: 'two' });
+  const [row, ...more] = w.rows();
+  assert.deepEqual(more, []);
+  assert.equal(row.why, 'One. Two.');
+});

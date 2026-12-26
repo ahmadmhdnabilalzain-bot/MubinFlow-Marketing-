@@ -21,11 +21,12 @@ export function sameHold(a, b) {
 export const doorsRow = (r) => Boolean(r.talk)
   && r.why.startsWith(`Talk ${r.talk} is held: `);
 
-/** Whose a row's reason is: 'talk' (the door's), 'talk:<seat>' (a step
- * that says only what the talk says: `owner: 'talk'`) or the seat of a
- * road's own hold, which outlives the talk even where it names it. */
+/** Whose a row's reason is: 'talk' (the door's, and `owner: 'door'`, what
+ * unfinished() files for it), 'talk:<seat>' (a step that says only what
+ * the talk says: `owner: 'talk'`) or the seat of a road's own hold, which
+ * outlives the talk even where it names it. */
 const owner = (r) => {
-  if (doorsRow(r)) return 'talk';
+  if (doorsRow(r) || r.owner === 'door') return 'talk';
   return r.owner === 'talk' ? `talk:${r.seat}` : r.seat;
 };
 const dies = (x) => x.by === 'talk' || x.by.startsWith('talk:');
@@ -37,7 +38,8 @@ const reasonsOf = (r) => r.reasons
  * field of either kept. Each owner has one reason, its latest; a reason
  * that changed gives the row its new time (news to the alarm). */
 export function joinRows(had, row) {
-  if (!had.reasons && !row.reasons && doorsRow(had) === doorsRow(row)) {
+  if (!had.reasons && !row.reasons && doorsRow(had) === doorsRow(row)
+    && owner(had) === owner(row)) {
     // a road's words follow what is true now
     return !doorsRow(had) && had.why !== row.why
       ? { ...had, ...row } : { ...row, ...had };
