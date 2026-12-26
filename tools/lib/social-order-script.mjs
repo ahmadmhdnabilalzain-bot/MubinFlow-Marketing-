@@ -102,6 +102,8 @@ async function month(k, c, o, n, at, firstDay, mix) {
     const id = `p${i + 1}`;
     if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
     await k.keep(c, o, id, w);
+    if (w.unmade) return { ...k.asPiece(id, w, { standIn: false },
+      undefined), files: [], hook: hookOf(w) };
     const r = await k.picture(c, o, id, w, people[i]);
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };

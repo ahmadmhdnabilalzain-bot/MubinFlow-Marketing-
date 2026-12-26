@@ -26,7 +26,7 @@ import { inRuleStep } from './rule-binding.mjs';
 export function seniorSeam(k) {
   const {
     jobsRoot, catalogue, motion, describe, describePicture, wishFaults,
-    watchFor, agents, jobOf, door, matrix, names, dir, written, briefOf,
+    watchFor, late, agents, jobOf, door, matrix, names, dir, written, briefOf,
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
     madeFilm, clientFiles,
   } = k;
@@ -43,7 +43,7 @@ export function seniorSeam(k) {
       let sheet;
       // judged again as drawn: a wish may be newer than the piece
       let broken;
-      try { broken = await wishFaults?.(c, o, cur) ?? []; } catch (e) {
+      try { broken = await wishFaults?.(c, o, cur, p.id) ?? []; } catch (e) {
         // no answer on this piece holds it alone, by its row
         if (!e.wishUnread) throw e;
         return { ok: false, held: true, reasons: [e.message],
@@ -57,6 +57,12 @@ export function seniorSeam(k) {
         return { ok: false, reasons: broken, ...held(),
           ...(held().held ? { rows: pieceRows(dir(c, o), jobOf(o), p.id,
             'account-manager', broken.join('; ')) } : {}) };
+      }
+      // held at the wish check, it was not made yet: now it is
+      if (cur.unmade) {
+        p = await late(c, o, p);
+        now = await asWritten(c, o, cur, p);
+        film = p.film;
       }
       const notes = await watchFor?.() ?? [];
       const seatBrief = notes.length ? { ...b, watchFor: notes } : b;

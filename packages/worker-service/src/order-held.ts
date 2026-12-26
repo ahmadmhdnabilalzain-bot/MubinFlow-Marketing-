@@ -75,7 +75,10 @@ async function answered(e: JobEnv, client: string, held: Noted[],
     const got = await e.host.ports.store.get(client, "alarm",
       `talk-held/${h.alarm}`);
     const said = got.ok ? got.record.answer : undefined;
-    if (said) await take({ matter: h.matter, words: said.words,
+    // words cannot make a silent wish judge speak: they are kept on the
+    // alarm, and the clock goes on asking under the same alarm
+    const quiet = h.clock && h.matter.startsWith("wish-judge/");
+    if (said && !quiet) await take({ matter: h.matter, words: said.words,
       by: said.by }, h);
     else if (due(h, at)) await take({ matter: h.matter, words: "",
       by: "clock", clock: true }, h);

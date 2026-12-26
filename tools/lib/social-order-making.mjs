@@ -23,14 +23,23 @@ export function makingDoors(k) {
   const forPiece = (o, id, fn) => inPiece({ order: o, piece: id,
     runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') },
   () => withActions({ pieceId: id }, fn));
-  // a written piece made whole: kept, pictured, filmed
-  const whole = async (c, o, w, id, person, take = picture) => {
-    await keep(c, o, id, w);
+  const make = async (c, o, w, id, person, take) => {
     const r = await take(c, o, id, w, person);
     await samePicture(c, o, id);
     const m = await madeFilm(c, o, id, w, r.bytes);
     return asPiece(id, m.w, r, m.film);
   };
+  // a written piece made whole: kept, pictured, filmed; one held at the
+  // wish check is kept and nothing is paid for it yet
+  const whole = async (c, o, w, id, person, take = picture) => {
+    await keep(c, o, id, w);
+    return w.unmade ? { ...asPiece(id, w, { standIn: false }), files: [] }
+      : make(c, o, w, id, person, take);
+  };
+  // that piece, made when the judge has passed it (made again from the
+  // kept pictures, which are never paid twice)
+  const late = async (c, o, p) => ({ ...p,
+    ...await make(c, o, written(c, o, p.id), p.id, undefined, picture) });
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
     keep, forPiece,
     written, asPiece, door, agents, briefOf, catalogue, motion,
@@ -39,5 +48,5 @@ export function makingDoors(k) {
   const next = (c, o, w, id, person) => isFilm(w)
     ? scriptPiece(c, o, id, w, keep)
     : whole(c, o, w, id, person, pictured);
-  return { writeMonth, forPiece, whole, script, next };
+  return { writeMonth, forPiece, whole, late, script, next };
 }

@@ -18,6 +18,10 @@ const { keepReading } = await import('./lib/client-wishes.mjs');
 const { standInTalk } = await import('./lib/social-talk-standin.mjs');
 const { loadApprovals } = await import('./lib/approvals.mjs');
 const { inParallel } = await import('./lib/parallel.mjs');
+const { makingDoors } = await import('./lib/social-order-making.mjs');
+const { folderTalkProblems } = await import('./lib/talk-gate.mjs');
+const { answerAlarm } = await import(
+  '../packages/worker-service/src/index.ts');
 const { marketingMemoryStore } = await import(
   '../packages/marketing/src/marketing/index.ts');
 const { memoryRecords, runJobs, SERVICE_DEFAULTS } =
@@ -62,13 +66,17 @@ async function world(answer, road, life = {}) {
       return id === 'p2' ? { text: KEPT } : answer(calls.p1);
     } });
   const wishFaults = (...a) => ports().wishFaults(...a);
+  /** What the piece says now, and what was paid to picture each. */
+  const said = { p1: post('p1'), p2: post('p2') };
+  const paid = { p1: 0, p2: 0 };
   const k = stub({}, { count: 2 });
   const seam = seniorSeam({ jobsRoot: jobs, jobOf: () => JOB, wishFaults,
     motion: { refusal: async () => [] }, clientFiles: async () => [],
     agents: { seat: async () => SEAT_YES, repair: async (_b, w) => w },
     names: org.agents.map((a) => a.id), matrix: loadApprovals(`${root}/`),
     door: (_s, _r, _c, _o, fn) => fn(), dir: () => dir,
-    talkAsk: async (i) => standInTalk(i), written: (_c, _o, id) => post(id),
+    talkAsk: async (i) => standInTalk(i), written: (_c, _o, id) => said[id],
+    late: (c, o, p) => doors.late(c, o, p),
     briefOf: async () => ({ languages: ['en', 'ar'] }),
     langsOf: async () => ['en', 'ar'], gated: async (_c, _o, x) => x,
     asWritten: async (_c, _o, _w, p) => p, seenBy: async (_c, _o, x) => x,
@@ -78,13 +86,33 @@ async function world(answer, road, life = {}) {
     door: (_s, _r, _c, _o, fn) => fn(), agents: {}, gated: async () => ({}),
     briefOf: async () => ({}), catFor: async () => ({}), mem: { guards:
       () => ({}) } });
+  const picture = async (_c, _o, id) => {
+    const file = path.join(dir, `${id}.png`);
+    if (!fs.existsSync(file)) {
+      paid[id] += 1;
+      fs.writeFileSync(file, 'png');
+    }
+    return { bytes: fs.readFileSync(file), standIn: false,
+      files: [`${id}.png`] };
+  };
+  const doors = makingDoors({ jobsRoot: jobs, jobOf: () => JOB, picture,
+    pictured: picture, written: (_c, _o, id) => said[id], dir: () => dir,
+    keep: async (_c, _o, id, w) => { said[id] = w; },
+    asPiece: (id, w, r) => ({ ...k.piece(id), files: r.files }),
+    madeFilm: async (_c, _o, _i, w) => ({ w }), samePicture: async () => {},
+    briefOf: async () => ({ business: 'B' }) });
   const makeSet = (c, o, n) => heldMake(dir, JOB, async () => {
     const set = await k.ports.makeSet(c, o, n);
-    if (road === 'make') {
-      await inParallel(set.pieces, 4, (p) => vet.wished(c, o, p));
-    }
-    return set;
+    if (road === 'senior') return set;
+    const pieces = await inParallel(set.pieces, 4, async (p) => {
+      const w = await vet.wished(c, o, said[p.id], p.id);
+      return doors.whole(c, o, w, p.id);
+    });
+    return { ...set, pieces };
   });
+  k.piece = (id) => ({ id, kind: 'post', platform: 'instagram',
+    day: '2026-12-23', caption: post(id).caption, files: [`${id}.png`],
+    standIn: false });
   const socialOrders = { ...k.ports, ...seam, makeSet,
     release: (c, o, said) => releasePiece(dir, JOB, said) };
   const memory = marketingMemoryStore();
@@ -102,7 +130,14 @@ async function world(answer, road, life = {}) {
     new Date(T0 + min * 60_000).toISOString());
   const rows = () => { const f = path.join(dir, 'held.json');
     return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []; };
-  return { calls, rows, run, dir,
+  const reply = async (subject, words) => answerAlarm({ store,
+    now: async () => new Date(T0 + 3_600_000).toISOString() }, CLIENT,
+  'talk-held', subject, { kind: 'action', words });
+  return { calls, rows, run, dir, paid, said, answer: reply,
+    wish: (say) => keepReading(records, CLIENT, { wishes: [{ say,
+      replaces: [] }], facts: [] }, { words: say, at: '2026-12-21T09:00:00Z',
+      piece: 'p0', order: 'o0', service: 'social' }),
+    open: () => folderTalkProblems(dir),
     alarms: async () => (await store.list(CLIENT, 'alarm', () => true))
       .records.map((r) => r.record).filter((a) => a.kind === 'talk-held'),
     piece: async (id) => (await records.get('social-order',
@@ -195,3 +230,67 @@ for (const road of ['make', 'senior']) {
       }
     });
 }
+
+for (const change of ['the client adds a wish', 'the piece is mended']) {
+  test(`${change}: the held talk is taken over, no row or talk is left`,
+    async () => {
+      let ready = false;
+      const kept = change.includes('wish') ? '[1,2]' : '[1]';
+      const x = await world(() => ({ text: ready
+        ? `{"broken":[],"kept":${kept}}` : '{}' }), 'senior');
+      await x.day(0, 120);
+      assert.equal(x.rows().length, 1);
+      ready = true;
+      if (change.includes('wish')) await x.wish('No puns.');
+      else {
+        x.said.p1 = { ...x.said.p1, hashtags: ['#freshtoday'] };
+        ready = false;
+        const before = await x.alarms();
+        await x.day(135, 500);
+        ready = true;
+        assert.equal((await x.alarms()).length, before.length);
+      }
+      await x.day(510, 3000);
+      assert.equal((await x.piece('p1'))?.check, 'passed');
+      assert.deepEqual(x.rows(), []);
+      assert.deepEqual(x.open(), []);
+    });
+}
+
+test('a plain yes to the alarm buys no call and raises no other alarm',
+  async () => {
+    const x = await world(() => ({ text: '{}' }), 'senior');
+    await x.day(0, 30);
+    const [alarm] = await x.alarms();
+    const calls = x.calls.p1;
+    for (let n = 0; n < 8; n += 1) {
+      await x.answer(alarm.subject, 'Yes, fine.');
+      await x.run(31 + n);
+    }
+    assert.equal(x.calls.p1, calls);
+    assert.equal((await x.alarms()).length, 1);
+    assert.equal((await x.alarms())[0].answer.words, 'Yes, fine.');
+    await x.day(60, 8 * 60);
+    assert.ok(x.calls.p1 > calls, 'the clock goes on asking');
+    assert.equal((await x.alarms()).length, 1);
+  });
+
+test('an extra key is left alone', async () => {
+  const { wishAnswer } = await import('./lib/wish-judge.mjs');
+  assert.deepEqual(wishAnswer('{"broken":[],"kept":[1],"notes":"x"}', 1),
+    []);
+});
+
+test('a silent judge at the make step: nothing paid for that piece, then '
+  + 'it is made once', async () => {
+  let ready = false;
+  const x = await world(() => ({ text: ready ? KEPT : '{}' }), 'make');
+  await x.day(0, 8 * 60);
+  assert.deepEqual([x.paid.p1, x.paid.p2], [0, 1]);
+  assert.notEqual((await x.piece('p1'))?.check, 'passed');
+  ready = true;
+  await x.day(8 * 60 + 15, 20 * 60);
+  assert.equal((await x.piece('p1'))?.check, 'passed');
+  assert.deepEqual([x.paid.p1, x.paid.p2], [1, 1]);
+  assert.deepEqual((await x.piece('p1')).files, ['p1.png']);
+});

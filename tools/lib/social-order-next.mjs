@@ -116,11 +116,12 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
       await k.vetted(c, o, await k.fresh(c, o,
         gateCopy(w0, languagesOf(brief)), `p${(one?.n ?? i) + 1}`)),
       undefined, `p${(one?.n ?? i) + 1}`,
-      lineOf(one?.n ?? i) ?? '')))));
+      lineOf(one?.n ?? i) ?? '')), `p${(one?.n ?? i) + 1}`)));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
   // (one piece alone makes its own, from the same invented person)
-  const people = one ? {} : await peopleFrames({ ws: made, business: b.business,
+  const people = one ? {} : await peopleFrames({
+    ws: made.map((w) => (w.unmade ? {} : w)), business: b.business,
     order: o, job: k.jobOf(o), dir: jobDir(k.jobsRoot, k.jobOf(o)),
     door: k.peopleDoor });
   return { made, people, win };
@@ -148,12 +149,15 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
       return { ok: false, message: `${n}: not a piece of the month` };
     }
     try {
+      let unmade = false;
       const piece = await forPiece(o, `p${n + 1}`, async () => {
         const { made, people } = await writeMonth(c, o, month.count, at,
           month.firstDay, month.mix, { n, comments });
+        unmade = !!made[0].unmade;
         return whole(c, o, made[0], `p${n + 1}`, people[0]);
       });
-      const why = kindFault(piece);
+      // one held at the wish check is checked when it is made
+      const why = unmade ? '' : kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };
     } catch (e) { return { ok: false, message: String(e.message) }; }
   },

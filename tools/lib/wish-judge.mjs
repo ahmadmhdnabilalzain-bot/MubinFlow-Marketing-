@@ -32,7 +32,7 @@ function wishNumber(v, count) {
 /** The breaches as [{n, why}], [] for a pass said in full, or undefined
  * where the reply cannot be read. */
 export function wishAnswer(text, count) {
-  const j = objectOf(String(text), ['broken', 'kept']).value;
+  const j = objectOf(String(text)).value;
   if (!j || !Array.isArray(j.broken)) return undefined;
   const broken = j.broken.map((b) => ({ n: wishNumber(b?.n, count),
     why: saidWords(b?.why) }));
@@ -76,13 +76,41 @@ function holding(file, job, matter) {
     { name: 'TalkHeld', wishUnread: true });
 }
 
+/** The row and alarm of a piece's asking are one for the piece; each
+ * version of it, or of the wishes, has a talk of its own under them. */
+const matterOf = (of) => `wish-judge/${of}`;
+const talkOf = (of, mark) => `${matterOf(of)}#${mark.slice(-40)}`;
+
+const dropRows = (file, job, of) => changeRows(path.join(orderDir(file),
+  'order.json'), job, matterOf(of), () => null);
+
+/** The newest version takes the piece over: an older one's talk is closed
+ * as replaced, and its row goes where no talk of this one holds it.
+ * `mark` is the version now judged, none where it needs no judge. */
+export function retire(file, job, of, mark) {
+  const now = mark && talkOf(of, mark);
+  const held = heldFile(file);
+  const older = (t) => t.id.startsWith(`${matterOf(of)}#`) && t.id !== now;
+  const old = (held.talks ?? []).filter(older);
+  if (old.length) {
+    held.talks = held.talks.filter((t) => !older(t));
+    held.replaced = [...held.replaced ?? [], ...old.map((t) => ({
+      of: t.id, by: now ?? 'a version that needs no judge',
+      said: t.turns }))];
+    held.save();
+  }
+  if (!(held.talks ?? []).some((t) => t.id === now)) dropRows(file, job, of);
+}
+
 /** The judge's answer by `ask()`, read by `read`; where none comes, the
  * piece is held and this throws. `file` holds the talk, `job` names the
  * order its row holds. */
-export async function askJudge({ file, job, mark, ask, read, now }) {
+export async function askJudge({ file, job, of, mark, ask, read, now }) {
   const at = now ?? (() => new Date().toISOString());
-  const id = `wish-judge/${mark.slice(-40)}`;
-  if (file && !job) throw new Error('the wish check names no order');
+  if (file && !(job && of)) {
+    throw new Error('the wish check names no order or no piece');
+  }
+  const id = talkOf(of, mark);
   const store = file && keeper(file, id);
   let talk = store?.get();
   if (!talk) {
@@ -93,7 +121,7 @@ export async function askJudge({ file, job, mark, ask, read, now }) {
       question: 'A piece waits to be checked against the client\'s '
         + 'standing wishes.' }, at());
   } else if (silentHeld(talk)) {
-    if (!due(talk, at())) throw holding(file, job, id);
+    if (!due(talk, at())) throw holding(file, job, matterOf(of));
     talk = woken(talk, at());
   } else if (talk.turns.at(-1)?.reasked) {
     // woken by the order's clock: one asking a wake
@@ -115,11 +143,11 @@ export async function askJudge({ file, job, mark, ask, read, now }) {
     talk = marketingTalkHold(talk, SEATS.judge,
       `${SEATS.judge} gave no readable answer.`, at(), true);
     store.put(talk);
-    throw holding(file, job, id);
+    throw holding(file, job, matterOf(of));
   }
   if (store?.get()) {
     // the row first: a death between leaves the talk, asked once more
-    changeRows(path.join(orderDir(file), 'order.json'), job, id, () => null);
+    dropRows(file, job, of);
     store.drop();
   }
   return got;

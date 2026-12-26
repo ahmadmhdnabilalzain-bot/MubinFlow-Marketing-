@@ -96,22 +96,22 @@ export function vettingDoors(k) {
   // a written piece that breaks a standing wish goes back to the writer
   // until the judge reads it and finds no breach, else the order stops:
   // the client never sees it (4zh)
-  const wished = async (c, o, w0) => {
+  const wished = async (c, o, w0, id) => {
     if (!wishFaults) return w0;
     const key = createHash('sha256').update(JSON.stringify(w0))
       .digest('hex').slice(0, 16);
     const held = heldFile(path.join(dir(c, o), 'talks', `wish-${key}.json`));
     try {
       return await settleWishes(w0, { id: `${o}/wish-${key}`, held,
-        say: wishSay?.(c, o), check: (w) => wishFaults(c, o, w),
+        say: wishSay?.(c, o), check: (w) => wishFaults(c, o, w, id),
         mend: async (w, why) => gated(c, o, await door('social-repair',
           'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
             w, why, await catFor(c, o)))) });
     } catch (e) {
-      // no answer on this piece: the others go on, and the senior's
-      // check holds this one before anyone is shown it
+      // no answer on this piece: the others go on; nothing is paid for
+      // this one until the judge has spoken (the senior step makes it)
       if (!e.wishUnread) throw e;
-      return held.piece ?? w0;
+      return { ...held.piece ?? w0, unmade: true };
     }
   };
   return {

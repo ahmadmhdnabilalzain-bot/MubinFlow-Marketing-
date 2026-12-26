@@ -11,6 +11,8 @@ import { releaseFile, releaseRow } from './talk-release.mjs';
 const orderFile = (dir) => path.join(dir, 'order.json');
 const pieceFile = (dir, piece) => path.join(dir, `talks-${piece}.json`);
 const keyed = (file, id) => {
+  // the wish judge's talks of one piece share its row
+  if (path.basename(file) === 'wish-passed.json') return id.split('#')[0];
   const m = /^talks-(.+)\.json$/.exec(path.basename(file));
   return m ? `${m[1]}/${id}` : id;
 };

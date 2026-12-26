@@ -10,7 +10,7 @@ import { cleared, realWork } from './talk-maker.mjs';
 import { woken } from './talk-due.mjs';
 import { markOf } from './really-changed.mjs';
 import { silentHeld } from './talk-ruling.mjs';
-import { askJudge, wishAnswer } from './wish-judge.mjs';
+import { askJudge, retire, wishAnswer } from './wish-judge.mjs';
 import { ruledText } from './talk-state.mjs';
 import { talkProblems } from './talks.mjs';
 
@@ -98,13 +98,16 @@ const READING = 3;
  * a pass is kept in `file` by the mark of the wishes and of what the judge
  * was shown, so a later run of the same buys nothing. */
 export async function refuseByWishes({ ask, model, wishes, piece, file,
-  job, now }) {
+  job, of, now }) {
   const found = wishFaults(wishes, piece);
-  if (found.length || !ask || !wishes.length) return found;
+  const unjudged = found.length || !ask || !wishes.length;
+  if (file && unjudged) retire(file, job, of);
+  if (unjudged) return found;
   const mark = markOf({ reading: READING, wishes: wishes.map((w) => w.say),
     shown: shownOf(piece) });
+  if (file) retire(file, job, of, mark);
   if (file && heldFile(file).passed?.includes(mark)) return found;
-  const judged = await askJudge({ file, job, mark, now, read: (x) => x,
+  const judged = await askJudge({ file, job, of, mark, now, read: (x) => x,
     ask: () => judgeWishes({ ask, model, wishes, piece }) });
   if (file && !judged.length) {
     // read again: other pieces filed passes while the judge was asked
