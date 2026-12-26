@@ -106,3 +106,14 @@ test('the same words, another name or changed material: a new draft',
     await w.send({ message: 'm2' }, 'a question, with a new price sheet');
     assert.equal(w.drafts, 3 * one);
   });
+
+// the tools road names no message: each request is then its own piece
+test('unnamed requests never share an open talk', async () => {
+  const dir = temp();
+  const w = world({ dir, job: 'INT-two' });
+  w.pass = false;
+  await assert.rejects(w.send({}, 'translate the first question'));
+  await assert.rejects(w.send({}, 'translate the second question'));
+  assert.equal(fs.readdirSync(path.join(dir, 'talks')).length, 2);
+  assert.equal(rows(dir).length, 2);
+});

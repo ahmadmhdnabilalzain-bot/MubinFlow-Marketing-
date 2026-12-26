@@ -282,7 +282,8 @@ async function filedAsk(dir, { adj, verdict, answers,
     } else n += 1;
     return { text, model: a.model };
   };
-  await withUsage({ job: "INT-t", dir }, () => chatAsk(ask, { ask,
+  await withUsage({ job: "INT-t", dir, message: "m1" },
+    () => chatAsk(ask, { ask,
     services: ["support"], config: config(false),
     onRecord: (x) => rec.push(x) })({ task }));
   return { rec: rec[0], seen };

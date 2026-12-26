@@ -39,8 +39,8 @@ async function twice(passes) {
     }
     return { text, costUsd: 0, model: a.model };
   };
-  const send = (task = 'a question') => chatAsk(ask, { ask,
-    services: ['support'], config: config(false), usage: { dir },
+  const send = (task = 'a question', message = 'm1') => chatAsk(ask, { ask,
+    services: ['support'], config: config(false), usage: { dir, message },
     onRecord: (r) => seen.records.push(r) })({ task });
   await assert.rejects(send(), /the run stopped/);
   run = 2;
@@ -50,7 +50,7 @@ async function twice(passes) {
 test('a newer message: new words go out once the checker passes them',
   async () => {
     const { send, seen } = await twice(true);
-    assert.equal((await send('and another')).text, 'the second answer');
+    assert.equal((await send('and another', 'm2')).text, 'the second answer');
     assert.match(seen.checked.join(''), /the second answer/);
     const talk = seen.records[0].talks[0];
     assert.equal(talk.state, 'confirmed');
@@ -68,7 +68,7 @@ test('the same message again: only the open question is asked', async () => {
 
 test('words the checker does not pass are not sent', async () => {
   const { send, seen } = await twice(false);
-  await assert.rejects(send('and another'));
+  await assert.rejects(send('and another', 'm2'));
   assert.ok(seen.checked.length > 0);
   assert.deepEqual(seen.records, []);
 });

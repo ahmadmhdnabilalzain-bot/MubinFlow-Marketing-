@@ -225,9 +225,11 @@ export function chatAsk(ask, o = {}) {
     const gate = o.gate ?? ownerTerms([].concat(services));
     const base = `${carried(pool.segments)}\n\n${a.task}`;
     const cost = { usd: 0 };
-    const book = replyBook(ctx, tagOf(`${a.system ?? ""}|${a.work ?? ""}`));
-    if (!reviewHeld(cfg)) needsFolder(book);
     const name = turnMessage() ?? ctx.message;
+    // with no message named, the request is its own piece
+    const book = replyBook(ctx, tagOf(JSON.stringify([a.system, a.work,
+      name ? null : base])));
+    if (!reviewHeld(cfg)) needsFolder(book);
     const past = deliveredReply(!reviewHeld(cfg) && book.dir,
       [name, { ...a, task: base }]);
     const sent = past.read();
