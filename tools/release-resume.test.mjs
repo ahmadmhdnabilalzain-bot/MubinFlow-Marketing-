@@ -177,7 +177,9 @@ for (const [kind, more] of KINDS) {
     const now = rows();
     assert.equal(now.length, 1, 'the row stays one');
     assert.match(now[0].why, /released, tried, nothing came back/);
-    assert.match(now[0].why, /release once more or let it go/);
+    // the row names only a way that works: a new release buys (above)
+    assert.match(now[0].why, /release once more/);
+    assert.doesNotMatch(now[0].why, /let it go/);
     assert.notEqual(now[0].at, before.at, 'changed words are news');
   });
 }

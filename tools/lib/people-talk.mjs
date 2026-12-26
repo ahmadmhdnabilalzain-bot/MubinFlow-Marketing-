@@ -120,7 +120,7 @@ export function peopleTalks({ job, dir, ask }) {
     ...(refusal && { work: () => ({ refusal }) }) });
   // the words as things stand, a release that gave nothing said first
   const asNow = (base, why) => (gaveNothing(dir, base)
-    ? 'released, tried, nothing came back: release once more or let it go; '
+    ? 'released, tried, nothing came back: release once more; '
       + why : why);
   const how = (base) => 'no further take is bought; a person may release '
     + `one in people/releases.json: {"talk": "${base}", "by": "...", `
@@ -299,10 +299,11 @@ export function peopleTalks({ job, dir, ask }) {
   // what writes a talk takes its turn on that work; one that never stops
   // changing holds, and tells so
   return inTurns(port, ['heard', 'spent', 'replaced'],
-    (a) => `${path.resolve(dir)} ${idOf(a.key)}`, (a) => {
+    (a) => `${path.resolve(dir)} ${idOf(a.key)}`, (a, e) => {
       const base = idOf(a.key);
-      throw heldError(tellHeld(dir, base, 'the talk keeps changing while the '
-        + 'work waits on it: nothing more was written', job, undefined,
-      load().talks), how(base));
+      const why = e.lockWait ? e.message : 'the talk keeps changing while '
+        + 'the work waits on it: nothing more was written';
+      throw heldError(tellHeld(dir, base, why, job, undefined,
+        load().talks), how(base));
     });
 }

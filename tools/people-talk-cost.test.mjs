@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { tryLock } from './lib/file-lock.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
@@ -70,3 +71,15 @@ test('a talk that keeps changing ends held with a row, not on a throw',
     assert.equal(rows.length, 1);
     assert.match(rows[0].why, /keeps changing/);
   });
+
+test('a wait for the talk file that ends files a held row', async () => {
+  const w = order(() => {});
+  const file = path.join(w.dir, 'people', 'talks.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const release = tryLock(`${file}.lock`);
+  await assert.rejects(w.run(), (e) => Boolean(e.held));
+  release();
+  const rows = openRows(path.join(w.dir, 'order.json'));
+  assert.equal(rows.length, 1);
+  assert.match(rows[0].why, /is held by process \d+: waited/);
+});

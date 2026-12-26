@@ -68,10 +68,11 @@ export function inTurn(key, fn, stuck) {
   const run = async () => {
     for (let n = 1; ; n += 1) {
       try { return await onePass(fn); } catch (e) {
-        if (!e.moved) throw e;
-        if (n >= TRIES) {
+        // a wait that ended is told too: no work is lost in silence
+        if (!e.moved && !e.lockWait) throw e;
+        if (e.lockWait || n >= TRIES) {
           if (!stuck) throw e;
-          return stuck();
+          return stuck(e);
         }
       }
     }
@@ -85,7 +86,7 @@ export function inTurn(key, fn, stuck) {
 export function inTurns(port, names, keyOf, stuck) {
   for (const name of names) {
     const own = port[name];
-    port[name] = (a) => inTurn(keyOf(a), () => own(a), () => stuck(a));
+    port[name] = (a) => inTurn(keyOf(a), () => own(a), (e) => stuck(a, e));
   }
   return port;
 }

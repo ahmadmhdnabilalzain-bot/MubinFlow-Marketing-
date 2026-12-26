@@ -30,12 +30,43 @@ test('a dead holder is taken over at once', () => {
   assert.equal(typeof tryLock(file), 'function');
 });
 
-test('an empty lock is freed by its age, not before', () => {
+test('an empty or cut lock names nobody living: freed at once', () => {
+  for (const text of ['', '{"pid":']) {
+    const file = at();
+    fs.writeFileSync(file, text);
+    assert.equal(typeof tryLock(file), 'function');
+  }
+});
+
+test('a pid now used by another program holds nothing', () => {
   const file = at();
-  fs.writeFileSync(file, '');
-  assert.equal(tryLock(file), null);
-  old(file);
+  fs.writeFileSync(file, JSON.stringify({ pid: process.pid,
+    host: os.hostname(), start: '1' }));
   assert.equal(typeof tryLock(file), 'function');
+});
+
+test('a lock from before a restart holds nothing', () => {
+  const file = at();
+  fs.writeFileSync(file, JSON.stringify({ pid: process.pid,
+    host: os.hostname(), boot: 'another boot' }));
+  assert.equal(typeof tryLock(file), 'function');
+});
+
+test('an async body is refused before it runs', async () => {
+  const file = at().replace('.lock', '.json');
+  let ran = false;
+  assert.throws(() => withFile(file, async () => { ran = true; }),
+    /may not wait/);
+  await new Promise((r) => setImmediate(r));
+  assert.equal(ran, false);
+});
+
+test('no caller hands the lock an async body', () => {
+  const dir = new URL('./lib/', import.meta.url);
+  const bad = fs.readdirSync(dir).filter((f) => f.endsWith('.mjs')
+    && /withFile\([^;]{0,120}?,\s*async\b/.test(fs.readFileSync(
+      new URL(f, dir), 'utf8')));
+  assert.deepEqual(bad, []);
 });
 
 test('the wait ends, names the holder and writes nothing', () => {
