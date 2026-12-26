@@ -16,11 +16,16 @@ export default async function probe() {
       : standinSeat('Understood.')(agent, task);
   });
   const talks = [];
-  const remake = counted(async () => 'I moved the ring.');
+  // the ruled remake mends it: only the talk may hold the piece after
+  let moved = false;
+  const remake = counted(async () => {
+    moved = true;
+    return 'I moved the ring.';
+  });
   await step(() => clearCarried(['the ring is clipped'], { id: 'APP-1/held/x',
     talks,
     save: () => {}, up: upSeats(seat), remake,
-    look: async () => ['the ring is clipped'] }),
+    look: async () => (moved ? [] : ['the ring is clipped']) }),
     undefined, SAME).catch((e) => e);
   return { third: talks[0] };
 }

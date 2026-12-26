@@ -9,6 +9,8 @@ import { runHandOvers } from '../lib/hand-over.mjs';
 import { orderTalkProblems } from '../lib/talk-gate.mjs';
 import { directorSignOff } from '../lib/visual-flow-records.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
+import { counted } from './calls.mjs';
+import { SAME, step } from './plant.mjs';
 
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-probe-'));
@@ -45,6 +47,16 @@ export default async function probe() {
   await assert.rejects(runHandOvers(file, {}, { ask: async () => {
     throw new Error('the reader run failed');
   } }), /reader run failed/);
-  return { block: orderTalkProblems(read(file)),
-    confirmed: await run(() => true), third: await run(() => false) };
+  const block = orderTalkProblems(read(file));
+  const confirmed = await run(() => true);
+  // the never-content reader again, on a file the next run takes up
+  const never = order();
+  const ask = counted(seats(() => false));
+  const over = async () => {
+    await runHandOvers(never, {}, { ask });
+    return read(never);
+  };
+  const last = await step(over,
+    (o) => orderTalkProblems(o).join('; '), SAME);
+  return { block, confirmed, third: last.talks[0] };
 }
