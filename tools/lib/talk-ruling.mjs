@@ -13,9 +13,10 @@ import { askerNo, ruledText } from './talk-state.mjs';
 import { askLimit, NO_ANSWER, NO_WORD_ON_WORK,
   openQuestion, RULE_AGAIN, rulerAsks, sinceRelease }
   from './talk-manager.mjs';
-import { paidSent, watch } from './usage-watch.mjs';
-import { BY_OUTCOME, holding, LOST, noted, unmet }
+import { watch } from './usage-watch.mjs';
+import { broken, BY_OUTCOME, holding, LOST, noted, Refused, unmet }
   from './talk-by-outcome.mjs';
+export { broken, Refused };
 import { haveOf, LATER, ruleOf, takeBackOf, words }
   from './talks.mjs';
 import { acted, isOutcome, later, sameWork }
@@ -164,23 +165,6 @@ const orderOf = (t) => [ruledText(t),
   ...t.turns.filter((x) => x.released || askerNo(t, x))
     .map((x) => `${x.by}, ${x.released ? 'releasing the hold'
       : 'of the new work'}: ${x.text}`)].join('\n');
-
-/** A maker's readable no: an answer, so a try. */
-export class Refused extends Error {}
-
-/** A counted try whose reason is also said aloud to the caller. */
-const loud = (why) => ({ ...sameWork(why), loud: true });
-
-/** What a make that threw `e` answers, by the gate lines `sent`. The
- * maker's own "I cannot", or an answer that arrived and cannot be used, is
- * a try; so is a paid make sent. Nothing arriving is asked on the clock. */
-export function broken(e, sent) {
-  if (e instanceof Refused || String(e.answer ?? '').trim()) {
-    return loud(e.message);
-  }
-  if (paidSent(e, sent)) return { ...loud(e.message), lost: true };
-  return { ...later(e.message), failed: true };
-}
 
 /** A `spec.act` that only new work meets. `work()` is what stands, read
  * before and after `make(order, t)`; `make` may give the maker's own

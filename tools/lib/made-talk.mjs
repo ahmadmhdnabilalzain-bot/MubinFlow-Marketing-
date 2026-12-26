@@ -14,8 +14,8 @@ import { heldRowOf, ruling, seatsOf, TALK_FORM }
 import { ruledStop } from './judge-talk.mjs';
 import { broken } from './talk-ruling.mjs';
 import { watch } from './usage-watch.mjs';
-import { answerOrFile, lastPoints, makerWords, mendOrHold, quiet, readable }
-  from './talk-quiet.mjs';
+import { answerOrFile, lastPoints, makerWords, MEND_NOTE, mendOrHold, quiet,
+  readable } from './talk-quiet.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { LATER, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
@@ -136,7 +136,8 @@ export function earlierMade(ctx, seats, left) {
  * gave none: the make on them is bought, only the words are owed. */
 const wordsOwed = (t, maker, judge) => t.turns.slice(t.turns
   .findLastIndex((x) => x.by === judge && x.kind === 'again') + 1)
-  .some((x) => x.by === maker && x.silent);
+  .some((x) => x.by === maker && x.silent
+    && !x.text.startsWith(MEND_NOTE));
 
 /** `seats`: { say(seat, step, task, files), mend(plan, faults) }.
  * `make`: { left(), unread(), replaced(), read(faults), made(), sheet(),

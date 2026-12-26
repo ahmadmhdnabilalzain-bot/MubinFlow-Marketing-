@@ -2,6 +2,7 @@
 // is filed on the talk and the seat is asked again by the clock. A mend
 // that does not come through is tried twice over all runs, then held until
 // a release. A refusal of ours (the spend gate, a wrong model) is loud.
+import { arrived } from './answer-arrived.mjs';
 import { askUntil, BROKE } from './talk-ask.mjs';
 import { sinceRelease } from './talk-manager.mjs';
 import { silentHeld } from './talk-ruling.mjs';
@@ -50,7 +51,7 @@ export const makerWords = (reply) => {
   return got.kind === 'passed' ? got.words : undefined;
 };
 
-const MEND_NOTE = "The maker's mend did not come through";
+export const MEND_NOTE = "The maker's mend did not come through";
 
 /** `mend()` for `who`, or LATER. The second mend that fails, over all
  * runs, holds the talk until a person releases it: nothing more is paid.
@@ -61,11 +62,15 @@ export async function mendOrHold(t, who, mend, save, mine = () => true) {
     return await mend();
   } catch (e) {
     if (ours(e) || !mine(e)) throw e;
-    const again = sinceRelease(t).some((x) => x.by === who
-      && x.text.startsWith(MEND_NOTE));
+    // a broken mend that arrived is a try, two and then held; with nothing
+    // back it is a silence, asked again on the clock without end
+    const broke = arrived(e);
+    const again = broke && sinceRelease(t).some((x) => x.by === who
+      && !x.silent && x.text.startsWith(MEND_NOTE));
     t.turns.push({ by: who, kind: 'event', text: `${MEND_NOTE}: ${e.message}`,
       at: new Date().toISOString(),
-      ...(again ? { refusal: true, stays: true } : {}) });
+      ...(again ? { refusal: true, stays: true } : {}),
+      ...(broke ? {} : { refusal: true, silent: true }) });
     await save?.();
     return LATER;
   }

@@ -5,6 +5,7 @@
 // reads the new one (made-talk.mjs). The count is written before
 // each call, and what is on file is judged or taken, never bought again.
 import { judgedOnClock } from "./first-judging.mjs";
+import { gated } from "./make-gate.mjs";
 import { rowsFor } from "./gen-loop-part.mjs";
 import { fileHeldIn, rowGoneIn, rowOn, rowsOff } from "./held-file.mjs";
 import { changed } from "./really-changed.mjs";
@@ -90,11 +91,14 @@ async function buy(ctx, shelf, at, steps) {
     throw refusal(ctx, held(ctx, shelf,
       `${HELD_FOR}: bought ${at.n} times and nothing is on file`));
   }
-  let got;
-  for (let tries = 1; !got?.made; tries += 1) {
-    got = await attempt(ctx, shelf, at, steps);
-    if (got.error && tries >= MOST_TRIES) throw got.error;
-  }
+  const got = await gated(ctx, shelf, async () => {
+    let made;
+    for (let tries = 1; !made?.made; tries += 1) {
+      made = await attempt(ctx, shelf, at, steps);
+      if (made.error && tries >= MOST_TRIES) throw made.error;
+    }
+    return made;
+  });
   Object.assign(at, { made: got.made, faults: undefined, filed: at.n,
     status: "made" });
   shelf.put(at.filed,
@@ -129,8 +133,8 @@ const remake = (ctx, shelf, at, steps) => async (points, was) => {
   let mended;
   let plan;
   try {
-    mended = await steps.mend(at.plan, [{ what: points,
-      where: "the made thing", rule: "the make talk" }]);
+    mended = await gated(ctx, shelf, () => steps.mend(at.plan, [{
+      what: points, where: "the made thing", rule: "the make talk" }]));
     plan = await steps.fit(mended.text);
   } catch (e) {
     // marked, so that it is told from a vendor that did not make
