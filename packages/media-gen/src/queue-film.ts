@@ -88,7 +88,7 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
   if (open.busy) return providerWords(inProgress(`${name}: this work`));
   try {
     const record = c.jobs ? `${c.jobs}/${key}` : "";
-    const rec = open.rec ?? {};
+    const rec: Record<string, any> = open.rec ?? {};
     const done = (got: Queued): Done => ({ ok: true, got: { ...got,
       ...(record ? { record, stored: () => letGo([record]) } : {}) } });
     const had = rec.job as PaidJob | undefined;
