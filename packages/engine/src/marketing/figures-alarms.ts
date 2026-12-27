@@ -54,9 +54,9 @@ export const marketingRowOpen = (a: MarketingAlarm) =>
   a.closedAt === undefined;
 
 /** Rows only the thing they name ends: the records, the set-up, the chat,
- * the price, the packs of a task's work, a door an ads order needs. */
+ * the price, the packs of a task's work. */
 const STANDS_UNTIL_MENDED =
-  /^(setup|lost|chat|order-file|unpriced|services|ads-door) /;
+  /^(setup|lost|chat|order-file|unpriced|services) /;
 
 /** A held row words do not finish: a budget's needs its figure, a
  * client's row its answer, a fault its mending. */
