@@ -2,6 +2,7 @@
 // account manager's; the operations manager's once it was sent up), and
 // each week the analyst's learning note. They are steps like the rest:
 // one task each, made once, and closed when the record says it is done.
+import { createHash } from "node:crypto";
 import { marketingAlarmKey, type MarketingAlarm } from "@payroll/contract";
 import {
   marketingIsoWeekOf, type MarketingStep,
@@ -17,17 +18,25 @@ const GULF_MS = 4 * 3_600_000;
 const day = (iso: string) =>
   new Date(Date.parse(iso) + GULF_MS).toISOString().slice(0, 10);
 
-/** The step key of an alarm: its key made safe, cut to 74, which leaves
- * room for the number of an asking. */
+/** A step key is a task key of 80 at most; an asking adds `-askN`. */
+const KEY_ROOM = 72;
+
+/** The step key of an alarm: its key made safe. A longer one keeps its
+ * start and ends in a hash of the whole name, so no two rows share one. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
   "kind" | "subject" | "askings" | "history">) => {
-  let key = `alarm-${marketingAlarmKey(a)}`
-    .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 74).replace(/-$/, "");
+  const name = marketingAlarmKey(a);
   // opened again after it was closed: a step of its own, told anew
   const opened = a.history?.filter((h) => h.closedAt !== undefined).length;
-  if (opened) key = `${key}-o${opened}`;
   // asked again is a new matter for its owner
-  return a.askings?.length ? `${key}-a${a.askings.length}` : key;
+  const tail = (opened ? `-o${opened}` : "")
+    + (a.askings?.length ? `-a${a.askings.length}` : "");
+  const safe = `alarm-${name}`.replace(/[^A-Za-z0-9]+/g, "-")
+    .replace(/-$/, "");
+  if (safe.length + tail.length <= KEY_ROOM) return safe + tail;
+  const hash = createHash("sha256").update(name).digest("hex").slice(0, 12);
+  const head = safe.slice(0, KEY_ROOM - tail.length - hash.length - 1);
+  return `${head.replace(/-$/, "")}-${hash}${tail}`;
 };
 
 /** The ISO week before the one that holds `at`. */
@@ -37,6 +46,10 @@ export function marketingWeekBefore(at: string): string {
   return marketingIsoWeekOf(d.toISOString().slice(0, 10));
 }
 
+/** A task about an alarm row: it outlives the period it was made in. */
+export const marketingAlarmTask = (t: { key?: string | undefined }) =>
+  t.key?.startsWith("alarm-") === true;
+
 /** The figures' open steps at `now` for a client and a period. */
 export async function marketingFigureSteps(ops: MarketingStoreOps,
   client: string, period: string, now: string): Promise<MarketingStep[]> {
@@ -44,6 +57,11 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
   const alarms = await ops.list(client, "alarm", (a) =>
     a.answer === undefined
     && (a.closedAt === undefined || a.escalatedAt !== undefined));
+  // a matter is asked about once an opening: a later period finds the task
+  // already made, never a new one
+  const made = await ops.list(client, "task", (t) =>
+    t.artifact === "escalation" && marketingAlarmTask(t));
+  if (!made.ok) return out;
   for (const { record: a } of alarms.ok ? alarms.records : []) {
     // told not to send: the client waits and nobody is asked; a lost
     // take waits for a person, never for an agent
@@ -54,9 +72,12 @@ export async function marketingFigureSteps(ops: MarketingStoreOps,
       if (n === null) continue;
       key = marketingAskKey(key, n);
     }
-    out.push({ kind: "start", artifact: "escalation", version: 1, period,
-      key, by: a.escalatedAt === undefined
-        ? "account-manager" : "operations-manager" });
+    const by = a.escalatedAt === undefined
+      ? "account-manager" : "operations-manager";
+    const had = made.records.find((t) => t.record.key === key
+      && t.record.agent === by);
+    out.push({ kind: "start", artifact: "escalation", version: 1,
+      period: had?.record.period ?? period, key, by });
   }
   const week = marketingWeekBefore(now);
   const [note, judged, posts] = await Promise.all([

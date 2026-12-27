@@ -16,12 +16,13 @@ import { NO_JOB } from './job-name.mjs';
 
 const onOrder = (file) => Boolean(file) && fs.existsSync(file);
 
-/** Files the row anew, so it says why the gate stands now. */
-export function gateRow({ file, job, matter, seat, why }) {
+/** Files the row anew, so it says why the gate stands now. `clock`: the
+ * order's clock runs its step again (order-held.ts). */
+export function gateRow({ file, job, matter, seat, why, clock }) {
   closeGateRow({ file, matter });
   const row = { ...heldRow({ order: (onOrder(file) && job) || NO_JOB, matter,
     seat, why: `${why} If the job is given up: ${giveUpCommand(file, matter)
-    } #`, at: new Date().toISOString() }), gate: true };
+    } #`, clock, at: new Date().toISOString() }), gate: true };
   if (onOrder(file)) return fileHeld(file, row);
   const root = teamRoot();
   if (!root) throw new Error(`${matter} is held and tells nobody: ${why}`);

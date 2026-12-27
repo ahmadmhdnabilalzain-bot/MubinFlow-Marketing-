@@ -16,6 +16,7 @@
   },
   {
    "order": "mubinflow-social-1",
+   "client": "mubinflow-social-1",
    "service": "social-content",
    "what": "four pieces for MubinFlow - Marketing, one at a time",
    "why": "the social content service is judged on our own page",
