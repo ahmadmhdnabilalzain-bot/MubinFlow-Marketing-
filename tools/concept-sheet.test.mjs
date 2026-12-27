@@ -19,6 +19,7 @@ import { amendedWords, briefWords } from './lib/concept-sheet.mjs';
 import { rivalsOf } from './lib/concept-rivals.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { warnOver } from './lib/size-warn.mjs';
+import { filedAfresh } from './lib/refiled-testkit.mjs';
 
 const count = (text, needle) => text.split(needle).length - 1;
 
@@ -40,8 +41,8 @@ test('it carries every item of the brief exactly once', () => {
 });
 
 test('every sector pattern and kept colour once, taste and assets in',
-  () => {
-    const o = { ...ownOrder(), screenAssets: [{ id: 'm',
+  async () => {
+    const o = { ...await filedAfresh(ownOrder()), screenAssets: [{ id: 'm',
       product: 'MubinFlow - Marketing', file: 'x/marketing-home.png' }] };
     const s = conceptSheet(o).text;
     for (const n of o.sectorPatterns.names) {

@@ -5,7 +5,7 @@
 import { expect } from "vitest";
 import { type AdsSeams } from "../../packages/host-prod/src";
 import {
-  marketingFixture, marketingIntakeChat,
+  marketingFixture, marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
 } from "../../packages/marketing/src/marketing";
 import {
   queuedMessages, standInCreatives, type AdsPlatform, type JobEnv,
@@ -17,7 +17,7 @@ import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf }
+import { allOf, holding }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 export const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google"];
@@ -140,8 +140,9 @@ export async function briefChat(w: World, client: string, order: string,
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     form: async () => [`AED ${(await kept())!.adBudget.monthlyAed} a month`],
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, 2)] as never),
+    // consent lines stand as ones the client agreed earlier
+    agent: holding(async () => wholeTurn(
+      turns[Math.min(n++, 2)] as never)),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const st = await chat.start({ client, order, service: "paid-social" });
   const ref = `${client}/paid-social`;
@@ -150,7 +151,9 @@ export async function briefChat(w: World, client: string, order: string,
     + "@flourandfig.");
   const b = await chat.reply(ref, "Yes, send it.");
   // the client's own yes to the list: the till waits for it (5dp)
-  const yes = await chat.confirm(ref, "yes");
+  // no page here: the test declares that it shows no list
+  const yes = await chat.confirm(ref, "yes", false,
+    MARKETING_NO_LIST_SHOWN);
   if (!yes.ok) throw new Error(yes.message);
   return { st, a, b };
 }

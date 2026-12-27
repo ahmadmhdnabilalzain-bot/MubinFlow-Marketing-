@@ -1,5 +1,6 @@
 // `artifact_submit`: a new version by its producer, as a draft or into
 // review, through the status machine and the checks that guard it.
+import { marketingUnchanged } from "./changes-unchanged";
 import {
   MARKETING_OLD_COPY, marketingIsOldCopy,
   MarketingArtifactSubmitInput, type MarketingArtifactCheckInput,
@@ -149,6 +150,33 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
     envelope } };
 }
 
+/** `artifact_submit` with `unchanged`: the version before stands. */
+async function unchanged(env: MarketingToolEnv, i: Submit,
+  reason: string): Promise<MarketingToolAnswer> {
+  const { ports, run } = env;
+  const e = i.document.envelope;
+  const at = await ports.clock.now();
+  if (!at.ok) return refusal("store-failed", "no clock");
+  const key = (identityOf(env) as { key?: string }).key;
+  const r = await marketingFiling(env, async (tx: MarketingStoreOps) => {
+    // only the maker of this document, held to every check of a hand-in
+    const { faults, plan } = await marketingSubmitFaults(env, tx, i);
+    if (!plan) return marketingFaultsRefusal(faults);
+    const u = await marketingUnchanged(tx, { client: run.client,
+      artifact: e.artifact, version: e.version - 1, key, reason,
+      at: at.instant });
+    if (!u.ok) return u;
+    if (!await marketingActFiled(tx, run.client, u.envelope,
+      run.task.jobNumber,
+      { now: at.instant, period: run.task.period! })) {
+      return marketingRefuse("store-failed", "the talk was not updated");
+    }
+    return marketingOk({ artifact: e.artifact, version: e.version - 1,
+      status: u.envelope.status, unchanged: true });
+  });
+  return r.ok ? marketingOk({ output: r }) : refusal(r.code, r.message);
+}
+
 /** `artifact_submit`: a new version by its producer, as a draft or into
  * review, through the status machine. A refusal lists every fault of
  * the tool host's checks at once. */
@@ -156,6 +184,7 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
   i: Submit): Promise<MarketingToolAnswer> {
   const { ports, run } = env;
   await marketingCiteSweep(env);
+  if (i.unchanged) return unchanged(env, i, i.unchanged);
   const r = await marketingFiling(env,
     async (tx: MarketingStoreOps) => {
       const { faults, plan } = await marketingSubmitFaults(env, tx, i);

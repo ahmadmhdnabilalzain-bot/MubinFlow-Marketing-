@@ -76,6 +76,8 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}. `
     + "Call alarm_answer with kind, subject and an answer: an action "
     + "(what is being done) or a reason (why nothing is), in plain "
-    + "words. The client sees the alarm in these words: "
+    + "words. A row that says your answer with settled closes it stays "
+    + "open until you send settled: true with it. "
+    + "The client sees the alarm in these words: "
     + `"${a.clientWords}"`;
 }

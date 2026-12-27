@@ -46,14 +46,15 @@ export async function startChat(f: FormData) {
 export async function confirmChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "confirm", client: seat.client,
-    text: text(f, "text"), ...svc(f) }), f);
+    text: text(f, "text"), shown: text(f, "list") || undefined,
+    ...svc(f) }), f);
 }
 
 /** One click: the client approves the list above. */
 export async function approveChat(f: FormData) {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "approve", client: seat.client,
-    ...svc(f) }), f);
+    shown: text(f, "list") || undefined, ...svc(f) }), f);
 }
 
 export async function handOverChat(f: FormData) {

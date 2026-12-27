@@ -2,6 +2,7 @@
 // 4ro): one concept for both services, said back and confirmed once;
 // each service keeps its own rounds; no price is said; either half can
 // stand alone. The agent's words are scripted here (LEDGER 4sm).
+import { marketingMemoryStore } from "../../src/marketing";
 import { describe, expect, it } from "vitest";
 import {
   marketingComboChat, type ComboAgentTurn, type ComboChatState,
@@ -34,7 +35,8 @@ async function rig(orders: ComboRecord["orders"] = { logo: "o-l",
   let t = 0, n = 0;
   const seen: string[] = [];
   const chat = marketingComboChat({ records, tries: 2,
-    ports: { clock: { now: async () => ({ ok: true as const,
+    ports: { store: marketingMemoryStore(),
+      clock: { now: async () => ({ ok: true as const,
       instant: new Date(Date.UTC(2026, 11, 20, 9, 0, t++)).toISOString() }) }
     } as never,
     agent: async (i) => { seen.push(i.notice ?? "");
