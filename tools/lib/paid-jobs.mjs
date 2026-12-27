@@ -48,6 +48,21 @@ export function paidDirFor(orderDir, other = paidJobsDir()) {
   return own;
 }
 
+/** Whether the door holds anything asked at `place` for the order in
+ * `orderDir`: something there to collect. */
+export function askedAt(place, orderDir) {
+  const dir = paidDirFor(orderDir);
+  if (!fs.existsSync(dir)) return false;
+  return fs.readdirSync(dir).filter((n) => n.endsWith('.json')).some((n) => {
+    try {
+      return String(JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8'))
+        .piece).includes(place);
+    } catch {
+      return false;
+    }
+  });
+}
+
 /** The jobs folder the host keeps orders in. */
 export const jobsRootDir = (env = process.env) =>
   path.resolve(REPO, env.MF_JOBS_ROOT || 'jobs');

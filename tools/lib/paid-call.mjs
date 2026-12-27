@@ -30,7 +30,7 @@ function home() {
   const root = c.root ?? process.env.MF_JOBS_ROOT;
   if (!c.job) return null;
   const dir = c.dir ?? (root ? jobDir(root, c.job) : null);
-  return dir && { dir, job: c.job };
+  return dir && { dir, job: c.job, service: c.service };
 }
 
 /** One row a matter for the Account Manager, where the job has a folder. */
