@@ -31,3 +31,13 @@ export function nextSlot() {
   here.asked += 1;
   return `${here.name}#${here.asked}`;
 }
+
+const looking = new AsyncLocalStorage();
+
+/** Runs `fn` with its paid asks only looked up: what is saved is served and
+ * a job already sent is collected, and nothing is ever sent. `found.none`
+ * is set where the door had nothing of an ask. */
+export const onlyKept = (found, fn) => looking.run(found, fn);
+
+/** The look the ask is inside, where it is one. */
+export const lookingOnly = () => looking.getStore();
