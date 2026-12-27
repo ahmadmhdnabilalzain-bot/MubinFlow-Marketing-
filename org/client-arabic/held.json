@@ -904,6 +904,14 @@
    ]
   },
   "social": {
+   "lines.not-included": [
+    "Not included in your content: {list}. ",
+    "Our team can tell you more."
+   ],
+   "lines.delivery-missing": [
+    "Your content is ready to download. Not included: {list}. ",
+    "Our team can tell you more."
+   ],
    "lines.not-changed": [
     "We did not make this change. Your piece is as it was. ",
     "It goes out only when you approve it."

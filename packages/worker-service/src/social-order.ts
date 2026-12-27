@@ -31,7 +31,7 @@ import {
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
-import { socialLine } from "./social-order-lines";
+import { missingNames, socialLine } from "./social-order-lines";
 import { noteChange, promised } from "./social-promise";
 import {
   monthSilence, moveLate, showMonth, startMaking, watchWindow,
@@ -248,8 +248,13 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
   await c.e.records.put("social-delivery", `${c.client}/${c.order}`, {
     client: c.client, order: c.order, name: `${c.order}-content.zip`,
     ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at,
-    ...(c.rec.notMade && { notMade: c.rec.notMade }) });
-  await tell(c, "delivery", "stage", socialLine("delivery"),
+    // what was left out, never the manager's words: pages read this
+    ...(c.rec.notMade && { notMade: c.rec.notMade.map(({ id, form, day }) =>
+      ({ id, form, day })) }) });
+  await tell(c, "delivery", "stage", c.rec.notMade
+    ? socialLine("delivery-missing",
+      { list: missingNames(c.rec.notMade) })
+    : socialLine("delivery"),
     `/client/messages/download/${encodeURIComponent(c.order)}/1`);
   await tell(c, "done", "stage", socialLine("done"));
   await save(c);

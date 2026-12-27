@@ -21,7 +21,8 @@ const IDS = ["intake", "payment", "making",
   "preview-wait", "revised-wait", "reminder-wait", "month-ready-wait",
   "month-reminder-wait", "direction-choose-wait",
   "direction-reminder-wait", "window-changed",
-  "window-changed-wait", "not-changed"] as const;
+  "window-changed-wait", "not-changed", "not-included",
+  "delivery-missing"] as const;
 
 const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
@@ -36,6 +37,14 @@ function dayIn(iso: string, lang: "en" | "ar"): string {
     : "en-GB", { day: "numeric", month: "short", year: "numeric",
     timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 }
+
+const NAMED: Record<string, string> = { static: "post",
+  carousel: "carousel", motion: "video", cinematic: "video" };
+
+/** The pieces left out, as the client knows them. */
+export const missingNames = (gone: { form: string; day: string }[]) =>
+  gone.map((g) => `the ${NAMED[g.form] ?? "piece"} of ${
+    dayIn(g.day, "en")}`).join(", ");
 
 const word = (n: string, v: string | number, lang: "en" | "ar") =>
   ["day", "first", "to"].includes(n) ? dayIn(String(v), lang)

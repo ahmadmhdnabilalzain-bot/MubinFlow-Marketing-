@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { rowGoneIn } from './held-file.mjs';
-import { releasePaid } from './paid-call.mjs';
+import { releaseRow } from './talk-release.mjs';
 import { claim, paidDirFor, paidJobsDir } from './paid-jobs.mjs';
 
 const ofFilm = (rec, id) => {
@@ -41,7 +41,7 @@ function taken({ dir, key }) {
 
 /** `how`: 'released?' (was the door's own row answered), 'free' (release
  * what is held) or 'drop' (close its rows and buy nothing). */
-export function filmParts({ folder, job, id, how }) {
+export async function filmParts({ folder, job, id, how }) {
   const all = held({ folder, job, id });
   if (how === 'released?') {
     return all.some(({ rec }) => rec.released && !rec.acted);
@@ -49,11 +49,14 @@ export function filmParts({ folder, job, id, how }) {
   for (const one of all) {
     const matter = `paid:${one.key}`;
     const open = !one.rec.job && !one.rec.saved;
-    if (how === 'free' && open) {
-      releasePaid(matter, one.dir);
+    if (!open) continue;
+    // the one release every paid row has: one more take, its row closed
+    if (how === 'free') {
+      await releaseRow(path.join(one.rec.home.dir, 'order.json'), job,
+        { matter, words: 'go on: the piece\'s row', by: 'account-manager' });
       taken(one);
     }
-    if (open) rowGoneIn(one.rec.home.dir, matter);
+    rowGoneIn(one.rec.home.dir, matter);
   }
   return true;
 }
