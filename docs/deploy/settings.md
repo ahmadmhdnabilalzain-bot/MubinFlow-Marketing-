@@ -31,6 +31,9 @@ own (its value); the part that uses it is "not connected" without it.
   Without it: the voice check is off.
 - `MARKETING_HOST_CONFIG`: the host's configuration file (absolute). Without
   it: give the file as the command's argument instead.
+- `MF_LOCKS_SERVING`: set by the host itself once it answers /health, so no
+  wait on a file's lock holds the process; not set by hand. Without it: a lock
+  wait sleeps, as in a one-off command.
 - `MARKETING_APP_COMMAND`: command that runs the web app as a child; use
   exactly `cd ../../apps/web && NODE_OPTIONS="$NODE_OPTIONS --import=tsx" exec
   node_modules/.bin/next start`. Without it: no web pages are served, only
