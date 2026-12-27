@@ -13,6 +13,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { logoFiles } from './brand-source.mjs';
 import { paidImage } from './paid-job.mjs';
+import { paidJobsDir } from './paid-jobs.mjs';
 import { MODELS } from './people-door.mjs';
 import { FIRST_MODEL } from './picture-models.mjs';
 import { screenFolders } from './preview-screens.mjs';
@@ -170,7 +171,10 @@ async function noteCheck(d) {
   return got;
 }
 
-/** One image: `{ prompt, refs: [{ label, bytes }] }` to `{ png, costUsd }`.
+/** One image: `{ prompt, refs: [{ label, bytes }], work }` to `{ png,
+ * costUsd, stored? }`. `work` names the take: the paid door then keeps
+ * it, and the same work is collected and never sent twice; `stored()` is
+ * called once the bytes are filed.
  * The plan is made first; a refusal (a field, a size, a note copied)
  * throws in the plan's words before any money moves. */
 export async function makeImage(i, d = {}) {
@@ -187,7 +191,9 @@ export async function makeImage(i, d = {}) {
     facts: { inputPictures: i.refs.length } });
   if (op.ok === false) throw new Error(`image plan refused: ${op.message}`);
   const seen = { refusal: null };
-  const ctx = { ...await contextOf(d, seen), planId: i.planId };
+  const ctx = { ...await contextOf(d, seen), planId: i.planId,
+    ...(i.work ? { jobs: paidJobsDir(), work: i.work } : {}) };
+  let stored;
   // the caller's context stays whole: its job, step and service (4tz)
   const u = await import('./usage.mjs');
   const now = u.usageContext();
@@ -196,6 +202,7 @@ export async function makeImage(i, d = {}) {
   const answer = (got) => {
     if (got.ok === false) throw failed(got, seen, maker.edit, op.cost);
     if (!got.files?.[0]) throw new Error('no picture came back');
+    ({ stored } = got);
     return got;
   };
   // a purchase whose answer was lost is looked up, never made again
@@ -209,7 +216,7 @@ export async function makeImage(i, d = {}) {
       if (got.ok) return { png: asPng(got.files[0]) };
       return got.chargeUnknown ? { open: got.message } : { gone: true };
     } });
-  return { ...out, plan: op };
+  return { ...out, plan: op, ...(stored ? { stored } : {}) };
 }
 
 /** The error of a failed call; a lost answer carries its job. */
@@ -219,6 +226,7 @@ function failed(got, seen, endpoint, cost) {
       + 'nothing was sent');
   }
   return Object.assign(new Error(`image call failed: ${got.message}`),
+    got.state ? { state: got.state } : {},
     got.chargeUnknown ? { chargeUnknown: true, job: got.job ?? null,
       endpoint, costUsd: cost / 1e6 } : {});
 }

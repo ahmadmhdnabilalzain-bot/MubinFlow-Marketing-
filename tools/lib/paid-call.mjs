@@ -1,0 +1,230 @@
+// The one order of every paid call, on every road: under the work's lock,
+// saved bytes first, then the job by its id, and only then a send.
+//   intended -> sent (the job's id) -> arrived (its bytes, whole) -> let go
+//   by the piece that filed them.
+// States are declared, never read from words: done, working, unknown,
+// failed, lost. A job with an id is asked for until the provider says done
+// or failed; a look is never a try and never a purchase. A send with no id
+// is lost: never sent again by itself, held until a person's release, which
+// buys exactly one more. Every held state files one row.
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
+import { LOST } from './paid-asks.mjs';
+import { marking } from './paid-mark.mjs';
+import { badBytes } from './paid-bytes.mjs';
+import { claim, letGo, PAID_KEEP_MS, paidJobsDir, savedPaid, savePaid }
+  from './paid-jobs.mjs';
+import { dueAfter } from './talk-due.mjs';
+import { jobDir, usageContext } from './usage.mjs';
+
+/** Failures the provider names before the work is held. */
+export const MOST_FAILED = 2;
+/** The failed look from which a row stands. */
+export const ROW_FROM = 3;
+const SEAT = 'generation-specialist';
+
+function home() {
+  const c = usageContext();
+  const root = c.root ?? process.env.MF_JOBS_ROOT;
+  if (!c.job) return null;
+  const dir = c.dir ?? (root ? jobDir(root, c.job) : null);
+  return dir && { dir, job: c.job };
+}
+
+/** One row a matter for the Account Manager, where the job has a folder. */
+export function holdRow(matter, why, at = home()) {
+  if (at) {
+    fileHeldIn(at.dir, { order: at.job, matter, seat: SEAT, why });
+  }
+}
+
+const freed = (matter, at = home()) => at && rowGoneIn(at.dir, matter);
+
+/** A person's release, whatever held the send: exactly one more may go,
+ * and if that one fails too it is held again. A job already sent is only
+ * looked at, so there is nothing to release. */
+export function releasePaid(matter, dir = paidJobsDir()) {
+  const open = claim(dir, matter.replace(/^paid:/, ''));
+  try {
+    const rec = open.rec;
+    if (rec && !rec.job && !rec.saved) {
+      open.put({ released: true, failed: MOST_FAILED - 1 });
+    }
+  } finally {
+    open.done();
+  }
+}
+
+/** When the host's clock is next due, `since` the first time. */
+function clock(rec, now = Date.now()) {
+  const since = rec.since ?? new Date(now).toISOString();
+  const passed = (now - Date.parse(since)) / 60_000;
+  let n = 0;
+  while (dueAfter(n) <= passed) n += 1;
+  return { since, nextAt: new Date(Date.parse(since)
+    + dueAfter(n) * 60_000).toISOString() };
+}
+
+const refusal = (state, why) => ({ state, why,
+  no: { ok: false, code: 'render-refused', message: why } });
+
+/** What each way of not getting the file does: the one table, for every
+ * road. `x.failed` counts the provider's failures of this work. */
+const OUTCOME = {
+  // surely never left: no try, nothing bought, tried again by the clock
+  unsent(x, got, rec) {
+    x.open.put({ failed: x.failed, ...clock(rec, x.now()) });
+    const why = got.no?.code === 'not-connected'
+      ? `the key or the account was refused: ${got.why}` : got.why;
+    holdRow(x.matter, `not sent, it is tried again: ${why}`);
+    return got;
+  },
+  // the provider will not take this request: held at once, in its words
+  refused(x, got) {
+    const why = `the provider refused it: ${got.why}`;
+    x.open.put({ refused: why, failed: x.failed });
+    holdRow(x.matter, why);
+    return got;
+  },
+  // one try gone; at the last of them it is held
+  failed(x, got) {
+    x.failed += 1;
+    const why = `paid, provider says failed: ${got.why}`;
+    x.open.put({ failed: x.failed, why });
+    if (x.failed >= MOST_FAILED) holdRow(x.matter, why);
+    return got;
+  },
+  // out, and no id came back: never sent again by itself
+  lost(x, got) {
+    holdRow(x.matter, LOST);
+    return { state: 'lost', why: `${got.why ? `${got.why}; ` : ''}${LOST}` };
+  },
+  // at the provider and not here yet: asked again, told from the third
+  waiting(x, got, rec) {
+    const looks = (rec.looks ?? 0) + 1;
+    const at = clock(rec, x.now());
+    x.open.put({ job: x.job, failed: x.failed, looks, ...at,
+      keepMs: PAID_KEEP_MS });
+    if (looks >= ROW_FROM) {
+      holdRow(x.matter, `paid, still working since ${at.since}: ${got.why}`);
+    }
+    return got;
+  },
+};
+
+/** The saved files of a record, or null. An answer with no job id has one
+ * file, written whole the moment it came: it is proof on its own. */
+function keptFiles(record, rec) {
+  if (rec.saved) return savedPaid(record, rec.saved);
+  return record && rec.unknown ? savedPaid(record, 1) : null;
+}
+
+/** Files what came, whole. */
+function arrived(x, got, more) {
+  if (x.record) {
+    savePaid(x.record, got.files);
+    x.open.put({ ...more, saved: got.files.length, keepMs: PAID_KEEP_MS });
+  }
+  freed(x.matter);
+  return got;
+}
+
+/** One look at a job already sent: files it whole, or says where it is. */
+async function looked(x, job, rec) {
+  x.job = job;
+  const got = await x.look(job);
+  if (got.state === 'failed') return OUTCOME.failed(x, got);
+  if (got.state !== 'done') return OUTCOME.waiting(x, got, rec);
+  const bad = got.files.map((f, i) => badBytes(f, x.kind,
+    got.lengths?.[i])).find(Boolean);
+  if (bad) {
+    const why = `what came back is not the whole file (${bad}): it is `
+      + 'fetched again from the same job, not bought again';
+    return OUTCOME.waiting(x, { state: 'unknown', why, no: { ok: false,
+      code: 'render-refused', chargeUnknown: true, message: why } }, rec);
+  }
+  return { ...arrived(x, got, { job,
+    ...(got.units ? { units: got.units } : {}) }), job };
+}
+
+/** One send, marked as it leaves, and what it came to. */
+async function sendOnce(x, rec) {
+  const out = await marking(() => x.open.put({ unknown: true,
+    failed: x.failed }), x.send);
+  const sent = out.got;
+  if (sent.state === 'lost' && out.marked) return OUTCOME.lost(x, sent);
+  if (sent.no) {
+    const state = sent.state === 'refused' ? 'refused' : 'unsent';
+    return OUTCOME[state](x, { ...sent, state,
+      why: sent.why ?? sent.no.message }, rec);
+  }
+  if (sent.done) {
+    // paid, and there is no job to fetch it from again
+    const bad = sent.done.map((f) => badBytes(f, x.kind)).find(Boolean);
+    if (bad) return OUTCOME.lost(x, { why: bad });
+    return arrived(x, { state: 'done', files: sent.done }, {});
+  }
+  // sent: the host's sweep looks at it from ten minutes on
+  x.open.put({ job: sent.job, failed: x.failed, ...clock({}, x.now()),
+    keepMs: PAID_KEEP_MS });
+  return looked(x, sent.job, {});
+}
+
+/** `x`: { open (the claim), record ('' where nothing is kept), matter,
+ * kind (badBytes), send() -> { job } | { done: files } | { no, why,
+ * state: 'unsent' | 'refused' | 'lost' }, look(job) -> { state, files,
+ * lengths, units, why } }. Returns { state, files, units, why, no, after
+ * (sent after a release) }. */
+async function ordered(x) {
+  const rec = x.open.rec ?? {};
+  x.failed = rec.failed ?? 0;
+  const kept = keptFiles(x.record, rec);
+  if (kept) {
+    freed(x.matter);
+    return { state: 'done', files: kept, units: rec.units, job: rec.job };
+  }
+  if (rec.job) {
+    // the sweep looks when due, and never sends
+    if (x.due && x.now() < Date.parse(rec.nextAt)) {
+      return { state: 'working' };
+    }
+    const got = await looked(x, rec.job, rec);
+    if (got.state !== 'failed' || x.failed >= MOST_FAILED || x.due) {
+      return got;
+    }
+  } else if (rec.unknown) {
+    return OUTCOME.lost(x, {});
+  } else if (rec.refused) {
+    holdRow(x.matter, rec.refused);
+    return refusal('refused', rec.refused);
+  } else if (x.failed >= MOST_FAILED && !rec.released) {
+    holdRow(x.matter, rec.why);
+    return refusal('failed', rec.why);
+  }
+  for (;;) {
+    const got = await sendOnce(x, rec);
+    // a failure the provider names: a second at once, then held
+    if (got.state !== 'failed' || x.failed >= MOST_FAILED) {
+      return rec.released ? { ...got, after: 1 } : got;
+    }
+  }
+}
+
+/** `ordered`, under the lock of `key` in `jobs` (none: nothing is kept).
+ * `record` of the answer is what its caller lets go of once it has filed
+ * what it made. */
+export async function paidCall({ jobs, key, now = Date.now, ...x }) {
+  const open = claim(jobs, key);
+  if (open.busy) return { state: 'busy' };
+  try {
+    const record = jobs ? `${jobs}/${key}` : '';
+    // every record says whose it is and how to look: the sweep needs both
+    const put = (next) => open.put({ home: home(), how: x.how, ...next });
+    const got = await ordered({ ...x, now, open: { ...open, put }, record,
+      matter: `paid:${key}` });
+    return { ...got, record };
+  } finally {
+    open.done();
+  }
+}
+
+export { letGo };

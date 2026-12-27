@@ -9,10 +9,12 @@ import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows, teamRoot }
   from './held-rows.mjs';
+import { grant } from './paid-pictures.mjs';
+import { releasePaid } from './paid-call.mjs';
 import { refreshTalks } from './talk-seat.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 import { afterRelease } from './held-join.mjs';
-import { releasePaid } from './needed-file.mjs';
+import { releasePaid as releasePaidFile } from './needed-file.mjs';
 import { heldList, writeList } from './held-list.mjs';
 import { held, reasked, reopen, silent } from './talk-ruling.mjs';
 import { superseded } from './talk-superseded.mjs';
@@ -193,8 +195,16 @@ const waiting = (t) => {
 /** The release of one matter of the order; `seats` are the floor's. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
+  // a paid send with no answer: the release lets one more go
+  if (matter?.startsWith('paid:')) releasePaid(matter);
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
+  // a person's release of spent makes gives one more (paid-pictures.mjs)
+  const spent = said.clock ? [] : mine.filter((r) => r.makes);
+  if (spent.length && !(words?.trim() && by)) {
+    throw new Error(`${matter}: a release names who releases it and why`);
+  }
+  for (const f of new Set(spent.map((r) => r.makes))) grant(f, words, by);
   // a row of the team's list names the file its talk lies in: one that
   // opens nothing keeps its row
   const shut = new Set(mine.filter((r) => r.talkFile
@@ -215,15 +225,20 @@ export async function releaseRow(orderFile, job, said, seats) {
   }
   const dirs = heldDirs(orderFile, job);
   // a talk a dead run left open keeps its one row until it closes: the
-  // clock only starts its step again
+  // clock only starts its step again, and its look never takes away a row
+  // that waits on the spend gate
   // a paid file released as gone may be bought once more
   if (!said.clock) {
     openRows(orderFile, job).filter((r) => r.matter === matter)
-      .forEach((r) => releasePaid(r.why ?? ''));
+      .forEach((r) => releasePaidFile(r.why ?? ''));
   }
   changeRows(orderFile, job, matter, (r) => {
-    // a gate's row goes when the gate passes, never by words
-    if (r.gate || shut.has(r.talkFile)) return r;
+    // a gate's row goes when the gate passes, never by words; the clock's
+    // look only notes its time
+    if (r.gate) {
+      return said.clock ? { ...r, at: new Date().toISOString() } : r;
+    }
+    if (shut.has(r.talkFile)) return r;
     if (stillHeld) return { ...r, at: new Date().toISOString() };
     return said.clock && r.open ? r : rowAfter(dirs, matter, r);
   });

@@ -70,6 +70,8 @@
   "tools/lib/talk-unhad-verdict.mjs",
   "tools/lib/approval-talks.mjs",
   "tools/lib/card-preview-run.mjs",
+  "tools/lib/paid-call.mjs",
+  "tools/lib/paid-pictures.mjs",
   "tools/lib/card-talk-step.mjs",
   "tools/lib/cards-run.mjs",
   "tools/lib/comment-reading.mjs",

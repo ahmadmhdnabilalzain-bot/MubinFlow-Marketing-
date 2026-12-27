@@ -3,6 +3,7 @@
 // against it, counted over all the piece's talks as the makes are. A
 // release before the first ruling asks for no make, one on a talk ruled to
 // stand buys none, and a release read again before any try is the same one.
+// Previews keep their own count (paid-pictures.mjs), on purpose.
 import { isTry } from './talk-held.mjs';
 
 /** The turns from the first ruling against the piece on, talk by talk. */

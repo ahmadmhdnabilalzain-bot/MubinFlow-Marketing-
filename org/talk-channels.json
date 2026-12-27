@@ -1278,6 +1278,7 @@
     "packages/intake-reader/src/sdk-see.ts",
     "packages/runner/src/sdk-session.ts",
     "tools/lib/bar-keep.mjs",
+    "tools/lib/paid-pictures.mjs",
     "tools/lib/cache-check-live.mjs",
     "tools/lib/cache-check-static.mjs",
     "tools/lib/call-size.mjs",

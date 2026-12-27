@@ -2,9 +2,7 @@
 
 // A code check holds these whatever is ruled, so the missing confirmation
 // cannot be what lets them through: they must hold with both confirming too.
-export const NEVER_GOES_ON = {
-  'ruled-preview': 'a concept whose picture was ruled out never passes',
-};
+export const NEVER_GOES_ON = {};
 
 // Nothing is kept between runs, so there is no same command to run again.
 export const NO_SECOND_RUN = {};
