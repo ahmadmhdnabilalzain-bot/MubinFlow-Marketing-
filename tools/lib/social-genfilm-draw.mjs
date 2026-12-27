@@ -132,8 +132,11 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const make = (work) => {
     const ask = nextAsk(k, row, prompt, refs, had);
     return async () => {
-      const got = await parts.picture({ kind, entry, ...ask, piece: k.id, work,
-        same: refs.length > 0, shape: shapeOfFilm(k.film) });
+      // the piece is the picture wanted, not the film: candidates that
+      // share their words are each their own purchase
+      const got = await parts.picture({ kind, entry, ...ask, work,
+        piece: `${k.id} ${name}`, same: refs.length > 0,
+        shape: shapeOfFilm(k.film) });
       return { ...got, prompt: got.prompt ?? ask.prompt };
     };
   };
@@ -224,7 +227,9 @@ async function faceFor(k, c, i, lead) {
       put(k, name, bytes);
       good.push(bytes);
     } catch (e) {
-      if (!(e instanceof Held) && !e.held) throw e;
+      // a candidate whose answer was lost keeps its row and is not
+      // replaced: the judge chooses among those that came
+      if (!(e instanceof Held) && !e.held && e.state !== 'lost') throw e;
       last = e;
     }
   }
