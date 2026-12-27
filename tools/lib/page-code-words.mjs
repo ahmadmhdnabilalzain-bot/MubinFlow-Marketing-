@@ -4,7 +4,7 @@
 // code, known by its bytes (web-split.mjs): its lines are not the site's.
 import fs from 'node:fs';
 import path from 'node:path';
-import { engineFiles, sri } from './web-split.mjs';
+import { builtByUs } from './web-split.mjs';
 
 // one quoted string of a script, in any of the three quotes
 const STRING = new RegExp(['"((?:\\\\.|[^"\\\\\\n])*)"',
@@ -36,9 +36,7 @@ const READ = { '.html': inPage, '.htm': inPage, '.svg': inPage,
 
 /** Each sentence the code of the built folder holds, once. */
 export function codeWords(dir) {
-  const engine = engineFiles(dir);
-  const ours = (f) => engine[f.split(path.sep).join('/')]
-    === sri(fs.readFileSync(path.join(dir, f)));
+  const ours = (f) => builtByUs(fs.readFileSync(path.join(dir, f)));
   const files = fs.readdirSync(dir, { recursive: true }).map(String)
     .filter((f) => READ[path.extname(f).toLowerCase()]
       && fs.statSync(path.join(dir, f)).isFile() && !ours(f)).sort();

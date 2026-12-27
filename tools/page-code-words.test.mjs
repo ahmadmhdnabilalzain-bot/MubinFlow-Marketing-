@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { codeWords } from './lib/page-code-words.mjs';
-import { splitRuntime } from './lib/web-split.mjs';
+import { splitRuntime, sri } from './lib/web-split.mjs';
 
 const LIB = 'const e = "THREE.Matrix4: version 163 is not supported here";';
 const claim = (n) => `const n = "Guaranteed ${n}% returns every year";`;
@@ -34,6 +34,13 @@ test('a maker\'s own file is read whatever its name', () => {
   put(dir, 'mf-own.late.js', claim(50));
   assert.deepEqual(codeWords(dir), [claim(50), claim(40)]
     .map((c) => c.slice(11, -2)));
+});
+
+test('a list handed in with the build skips nothing', () => {
+  const dir = built();
+  put(dir, 'own.js', claim(70));
+  put(dir, '.engine.json', JSON.stringify({ 'own.js': sri(claim(70)) }));
+  assert.deepEqual(codeWords(dir), ['Guaranteed 70% returns every year']);
 });
 
 test('an engine file changed after it was written is read', () => {
