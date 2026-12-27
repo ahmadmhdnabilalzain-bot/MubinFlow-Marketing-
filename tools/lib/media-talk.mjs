@@ -11,7 +11,7 @@ import { judgeTalk, latestTalk, ruledStop, upSeats }
 import { baseOf, nameless, ownOf, pieceStore, takeOf, talksFile }
   from './media-piece.mjs';
 import { dropRows, fileRow, holdFor, owed } from './media-rows.mjs';
-import { fileOf, newTake, noteTake, rulingsOf }
+import { fileOf, newTake, noteTake, pieceRulings }
   from './media-take.mjs';
 import { accepted, returnedPrint, WITHDRAW_NOTE }
   from './media-withdrawal.mjs';
@@ -118,8 +118,8 @@ export async function mediaTalk({ a, text, returned, say }) {
       ? { ...bare, state: 'returned' } : bare;
     return { talk: held, line: talkLine(held) };
   }
-  noteTake(`${mark}-takes.json`, a, rulingsOf(talks.findLast((t) =>
-    t.id.split('#')[0] === base)));
+  const rulings = () => pieceRulings(talks, own);
+  noteTake(`${mark}-takes.json`, a, rulings());
   // a "stands" that lifted nothing is filed: the same take is not asked
   // about or bought again, however often it runs
   const spent = `${mark}-hard`;
@@ -136,7 +136,7 @@ export async function mediaTalk({ a, text, returned, say }) {
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     // the judge's own words only: what code adds is shown, never said by it
     look: async () => ({ settled: !returned, words: text.trim() }),
-    up: upSeats(say, newTake(mark, a, say, lines)), save });
+    up: upSeats(say, newTake(mark, a, say, lines, rulings)), save });
   const unlifted = hard && talk?.stands === true ? hard : '';
   if (unlifted) {
     fs.mkdirSync(path.dirname(spent), { recursive: true });
