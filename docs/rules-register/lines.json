@@ -36815,9 +36815,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:440",
+   "id": "org/talk-channels.json:439",
    "file": "org/talk-channels.json",
-   "line": 440,
+   "line": 439,
    "words": [
     "\"answerer\": \"the specialist, or who must mend the page\","
    ],
@@ -36832,9 +36832,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1073",
+   "id": "org/talk-channels.json:1072",
    "file": "org/talk-channels.json",
-   "line": 1073,
+   "line": 1072,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -36850,9 +36850,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1181",
+   "id": "org/talk-channels.json:1180",
    "file": "org/talk-channels.json",
-   "line": 1181,
+   "line": 1180,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","
@@ -36868,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1207",
+   "id": "org/talk-channels.json:1206",
    "file": "org/talk-channels.json",
-   "line": 1207,
+   "line": 1206,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -36886,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1220",
+   "id": "org/talk-channels.json:1219",
    "file": "org/talk-channels.json",
-   "line": 1220,
+   "line": 1219,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36904,9 +36904,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1229",
+   "id": "org/talk-channels.json:1232",
    "file": "org/talk-channels.json",
-   "line": 1229,
+   "line": 1232,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
@@ -36979,9 +36979,9 @@
    ]
   },
   {
-   "id": "org/talk-lifts.json:12",
+   "id": "org/talk-lifts.json:10",
    "file": "org/talk-lifts.json",
-   "line": 12,
+   "line": 10,
    "words": [
     "\"the judge's no of taste on a take; code refusals never ",
     "reach\","
