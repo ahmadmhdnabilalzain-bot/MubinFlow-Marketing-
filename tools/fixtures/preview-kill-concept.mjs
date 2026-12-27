@@ -34,7 +34,7 @@ export default async function run(dir, asked, called) {
       if (story === 'empty') return { text: '  ', costUsd: 0 };
       if (story === 'odd') return { text: 'Hmm, {not json', costUsd: 0 };
       return story === 'silent-talk' ? { text: '', costUsd: 0 }
-        : s.d.ask({ task: q.task, system: q.system });
+        : s.d.ask({ channel: q.channel, task: q.task, system: q.system });
     },
     image: async (a) => {
       if (real) return real(a);
