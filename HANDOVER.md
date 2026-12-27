@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T02:30Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T02:57Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,32 +91,32 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 02:30Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 02:57Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). Told: 03:15Z won't be met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
 - COURSE: every part goes onto core at once; mends follow as small
   commits ON core; tests run once, on the joined line.
-- core: closed-loop bac7ca18 holds all parts but may-lift. Next list:
-  told-walk 4a5bae4c, one-row-n tip, client-yes-b 0f1a6185 and outcomes
-  6fb56470 once read; failed-reads by hash, never its tip.
-- GitHub's whole check 52043370419 on a526a8f1: 5 parts red at 02:29Z
-  (types, both website-launch journeys, marketing, marketing-road), each
-  with its worker; the rest still runs. Then a new run on the next head.
-- may-lift-b 5c6a850a: a released finding becomes a ruled no; finished on
-  top by w-work-returned; test lift-released-roads (8 roads) decides.
-- OPEN MONEY: the count in gen-loop-make (grants: 2, plus 1 for each
-  release; key = place + grant), paid-collected. no-paid-repeat 0e6059d5:
-  NO, three cases; takes and films only.
-- OPEN TALKS: manager's 26 held consults on the marketing road (chat);
-  an old filed five with a silent director (one-row-n).
+- core: closed-loop d9ee1167. Next: arabic-loop 369fd753, outcomes
+  6435ebf8 YES, one-row-n b485d314, talks-d c2bee4fb, contact-check
+  69738ad2, failed-reads 1e9e0b6e, told-walk (joins core first).
+- GitHub's whole check 52046276778 on 67cca997: watched by the contact
+  worker, who mends its reds. tools/lead/prove.mjs (w-prove f6aea458) is
+  the whole proof in one command; a full run is going on 03275792.
+- may-lift-b 73002daf and w-work-returned 5abaa086 (reader: NO, copy and
+  double rows) land only together; test lift-released-roads, 8 roads.
+- OPEN MONEY: gen-loop-make's count and a place that must not hang on the
+  words (paid-collected); no-paid-repeat 968168ac with its reader.
+- OPEN TALKS: an app answer to a lost paid piece releases nothing
+  (app-core-join); chat-road's quiet talk without a task (chat).
+- Client pages adf3fa54: YES, real build. Whole website order: talks-d.
 - fourth: fourth-join de88b535, apart; core only after step 2 is on
   main; add the marketing road's documents (sent-back walk).
-- task 4: every-task c263c26b, 711 tasks; doors assigned to their
-  step's agent. To core after step 2.
+- task 4: every-task c263c26b, 712 tasks, 0 without an agent, by its
+  report; three proofs by run asked. To core after step 2.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
-  ac1f38f1, 4996eae0; w-held-answers; failed-reads 0b17e16a, faba1bda.
+  4996eae0, f6a1dea5 alone; w-held-answers; failed-reads 0b17e16a.
   Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
 
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
