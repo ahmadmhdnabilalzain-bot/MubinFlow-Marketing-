@@ -40,6 +40,10 @@ const workText = (work) => (typeof work === 'string' ? work
 
 /** Whether a "stands" lifts, over `ask(seat, task, channel)`: the one
  * place every road gets it from. */
-export const liftSeat = (ask) => (t, { work, save }) => liftAsk(t, { save,
-  reviewer: t.asker, taken: [t.asker, t.to, t.ruler], work: workText(work),
-  review: reviewOf(t), ask: (seat, task) => ask(seat, task, t.channel) });
+// `review`: a road whose talk holds more than findings names them itself
+export const liftSeat = (ask) => (t, { work, save, review }) => liftAsk(t, {
+  save,
+  reviewer: t.asker, taken: [t.asker, t.to, t.ruler],
+  work: workText(work),
+  review: review ?? reviewOf(t),
+  ask: (seat, task) => ask(seat, task, t.channel) });
