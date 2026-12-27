@@ -36,10 +36,12 @@ const toldUp = async (e: JobEnv, client: string, alarm: string,
 const shown = (text: string, max: number) => text.length <= max ? text
   : `${text.slice(0, max - 30)}… (+${text.length - max + 30} characters)`;
 
-/** A row's words; one that comes back quotes what was answered. */
-function figures(why: string, answered?: string): string {
+/** A row's words; one that comes back quotes what was answered and when
+ * it was tried: each opening reads new, so an answered row opens again. */
+function figures(why: string, answered?: string, tried?: string): string {
   const quote = answered === undefined ? ""
-    : ` Answered before: "${shown(answered, 90)}".`;
+    : ` Answered before: "${shown(answered, 90)}". Tried again ${
+      tried!.slice(0, 16).replace("T", " ")}.`;
   return shown(why, 400 - quote.length) + quote;
 }
 
@@ -72,7 +74,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     if (!known && answer !== undefined && !spent) subject = name + at;
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
       `job ${job}`, figures(`job ${job}: ${row.why}`, spent
-        ? answer.words : undefined), spent ? at : row.at, "run",
+        ? answer.words : undefined, at), spent ? at : row.at, "run",
         row.to)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
