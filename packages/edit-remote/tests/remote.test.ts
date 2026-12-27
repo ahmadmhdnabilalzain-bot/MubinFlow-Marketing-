@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { readTimeline } from "../../edit/src/timeline";
 import { gateway } from "../src/gateway";
 import { remoteBlenderEngine } from "../src/remote";
@@ -219,4 +219,46 @@ describe("the remote Blender engine pays once for one content", () => {
       await run(other);
       expect(pods(seen)).toBe(2);
     });
+});
+
+describe("a film kept before its record is let go", () => {
+  const pods = (seen: Seen) =>
+    seen.calls.filter((c) => c === "POST /v2/pods").length;
+  const rigged = async (work: string) => {
+    const env = await fakeEnv();
+    const { seen, http } = rig(env, true);
+    const jobs = fs.mkdtempSync(path.join(dir, "paid-"));
+    const run = async (width = 320, extra = {}) => {
+      const t = timeline();
+      t.canvas.width = width;
+      const e = await engine(env, http, { jobs, ...extra });
+      return e.render(t, { base: "/", work: path.join(dir, work),
+        mode: "final" });
+    };
+    return { seen, run };
+  };
+
+  it("dies while the film is copied: no second pod", async () => {
+    for (const [work, op] of [["die1", "copyFileSync"],
+      ["die2", "renameSync"]] as const) {
+      const { seen, run } = await rigged(work);
+      const spy = vi.spyOn(fs, op).mockImplementationOnce(() => {
+        throw new Error("the run dies here");
+      });
+      await run().catch(() => null);
+      spy.mockRestore();
+      expect((await run()).ok).toBe(true);
+      expect(pods(seen)).toBe(1);
+    }
+  });
+
+  it("asks a new renderer image anew, and keeps every content", async () => {
+    const { seen, run } = await rigged("many");
+    await run(320);
+    await run(640);
+    expect((await run(320)).ok).toBe(true);
+    expect(pods(seen)).toBe(2);
+    await run(320, { image: "example.com/renderer:next" });
+    expect(pods(seen)).toBe(3);
+  });
 });

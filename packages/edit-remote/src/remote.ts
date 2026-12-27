@@ -38,6 +38,8 @@ export type RemoteOptions = { gateway: Gateway; image?: string;
   /** Where open pods are recorded. With the platform's fetch it is the
    * home folder; a caller with its own `http` names it, or none. */
   jobs?: string; requestMs?: number;
+  /** Told what a pod brought back while its record still stands. */
+  fetched?: ((ran: Ran) => void) | undefined;
   /** Whose edit it is: one client never collects another's. */
   client?: string };
 
@@ -79,9 +81,11 @@ async function render(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   // where nothing is recorded (a stand-in), nothing is kept either
   const paid = !!o.jobs || !o.http;
   const had = paid ? kept(ro.work, key) : null;
-  const ran = had ?? await onPod(t, ro, o, ctx, { draft, stills });
+  const fetched = paid
+    ? (got: Ran) => keep(ro.work, key, got) : undefined;
+  const ran = had ?? await onPod(t, ro, { ...o, fetched }, ctx,
+    { draft, stills });
   if (!ran.ok) return ran;
-  if (paid && !had) keep(ro.work, key, ran);
   return finish(t, ro, ran, { draft, stills, info });
 }
 
@@ -190,7 +194,8 @@ async function runPod(o: RemoteOptions, ro: RenderOptions, id: string,
     const remote = { podId: pod.id, gpu: pod.gpu, usdPerHour:
       pod.usdPerHour, seconds, costUsd: costOf(pod.usdPerHour, seconds) };
     ran = !st.ok ? refuse(`the pod failed: ${st.error ?? "no reason"}`)
-      : await again(o, () => fetchResults(gw, ro, id, stills, remote));
+      : await again(o, () => fetchResults(gw, ro, id, stills, remote,
+        o.fetched));
     collected = ran.ok || !st.ok;
   } catch (e) {
     const left = await end(o, pod.id);
