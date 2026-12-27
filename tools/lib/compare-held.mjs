@@ -46,8 +46,8 @@ export function endCompare({ file }, kind) {
   const stamp = order.compareHeld?.[kind];
   if (!stamp) return;
   rowGone(file, matterOf(kind, stamp));
-  writeOrder(file, { ...readOrder(file),
-    compareHeld: without(order, kind) });
+  const fresh = readOrder(file);
+  writeOrder(file, { ...fresh, compareHeld: without(fresh, kind) });
 }
 
 /** Takes up what became of the row before the build `stamp` is compared:

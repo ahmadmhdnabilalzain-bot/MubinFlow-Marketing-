@@ -1,5 +1,12 @@
 [
   {
+    "who": ["the stand-in seat of a test kit reads the tail of a task to",
+      "know which question it answers; nothing of it is shown to anyone"],
+    "files": [
+      "lib/lost-still-kit.mjs"
+    ]
+  },
+  {
     "who": ["a test harness's child output in its own error message;",
       "the developer running that test, never a client or a seat"],
     "files": [

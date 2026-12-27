@@ -82,6 +82,7 @@
     "packages/marketing/src/marketing/services/orchestrator-run.ts",
     "tools/lib/hand-over.mjs",
     "tools/lib/site-used.mjs",
+    "tools/lib/site-used-asks.mjs",
     "tools/lib/draft-say.mjs",
     "packages/marketing/src/marketing/services/toolhost-docs-read.ts"
    ]
@@ -1562,6 +1563,7 @@
     "tools/talk-probes/ruled-ideas.mjs",
     "tools/lib/concept-testkit.mjs",
     "tools/lib/contact-testkit.mjs",
+    "tools/lib/lost-still-kit.mjs",
     "tools/lib/told-testkit.mjs",
     "tools/talk-probes/forever.mjs",
     "tools/lib/held-loops-testkit.mjs",

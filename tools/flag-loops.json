@@ -332,6 +332,10 @@
   {"loop": "await this.claims()",
    "ends": ["a load test: every pass claims a job and the jobs are finite"]}
  ],
+ "tools/lib/lost-still-kit.mjs": [
+  {"loop": "d < n && !(await run.state())?.delivered",
+   "ends": ["a test kit: the day in its head rises to the last asked"]}
+ ],
  "tools/lib/make-testkit.mjs": [
   {"loop": "more",
    "ends": ["a test kit: the page number rises to the last page"]},
@@ -391,7 +395,7 @@
   {"loop": "more",
    "ends": ["a test kit: the page number rises to the last page"]}
  ],
- "tools/lib/site-used.mjs": [
+ "tools/lib/site-used-asks.mjs": [
   {"loop": "!kept.answer && kept.asked < ASKINGS",
    "ends": ["the count in its head rises each pass: kept.asked"]}
  ],
