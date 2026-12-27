@@ -59,13 +59,13 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
   const key = JSON.stringify(brief);
   const file = beside?.('direction') ?? waitingAt();
   // the talk on file comes before new directions: only its word is asked
+  // a talk a person released is carried on by its own round below, which
+  // seats the maker: this look, which seats none, leaves that one alone
   const owed = () => unfinished({ talks, save, order, matter:
     'direction/campaign', ...(dir ? { dir } : { on: {} }),
-    of: (t) => t.id.startsWith('direction/campaign#'),
+    of: (t) => t.id.startsWith('direction/campaign#') && !sentBack(t),
     material: () => 'the three directions on the talk', ...bossTalk(say) });
-  // a talk a person released is carried on by its own round below, which
-  // seats the maker: the early look, which seats none, stands aside
-  const closed = talks.some(sentBack) ? 'none' : await owed();
+  const closed = await owed();
   const three = async (asked) => {
     let why = '';
     for (let tries = 0; ; tries++) {
