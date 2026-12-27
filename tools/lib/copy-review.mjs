@@ -6,6 +6,7 @@ import { changeRows } from './held-rows.mjs';
 import { sentBack, stillHolds } from './talk-state.mjs';
 import { talkProblems } from './talks.mjs';
 import { closeSentBack } from './sent-back.mjs';
+import { bare } from './same-words.mjs';
 import { stepLifted } from './generation-lift.mjs';
 import { reviewHeld } from './gen-loop-config.mjs';
 import { SCORE_FLOOR, scoreOf } from './make-rules.mjs';
@@ -66,9 +67,6 @@ async function resumed(pages, had, io) {
  * director's reading of those; `io.rule` and `io.have` the talk that
  * goes up; `io.save(record, pages)` files both as they come. `had`: the
  * record of an earlier review. */
-/** Words compared without spaces, case and punctuation. */
-const bare = (x) => String(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-
 /** True where a page still says, word for word, what a finding of it
  * quoted: it stands without asking. */
 const stillSays = (open, pages) => pages.some((p) => (open?.[p.name]?.faults

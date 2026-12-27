@@ -527,6 +527,30 @@ test('the refused wish piece back after a clean one: one row, no more buys',
     assert.equal(road.made.length, made, 'nothing more is bought');
   });
 
+/** The refused words again, one space and a full stop more. */
+const RESPACED = [['hand-over of the copy', handOverRoad, (road) => {
+  fs.writeFileSync(path.join(path.dirname(road.file), 'copy.md'),
+    `${FINDING} .`);
+}], ['the Arabic gate', gateRoad, (road) => {
+  road.line = { ...road.line, ar: `${road.line.ar} .` };
+}], ['the site copy', siteRoad, (road) => { road.ar = `${road.ar} .`; }],
+['the legal edit', legalRoad, (road) => { road.to = `${road.to} .`; }]];
+
+for (const [name, build, respace] of RESPACED) {
+  test(`the refused words respaced stay held: ${name}`, async () => {
+    const road = build();
+    const rows = await releasedOnce(road);
+    await road.run();
+    respace(road);
+    road.clean = true;
+    const paid = road.asked.length;
+    assert.equal(await road.run(), false, 'never out');
+    assert.equal(road.asked.length, paid, 'nobody is asked');
+    assert.equal(rows().length, 1,
+      JSON.stringify(rows().map((r) => r.matter)));
+  });
+}
+
 test('a refusal with no listed finding, released: held, one row', async () => {
   const road = pictureRoad();
   road.unlisted = true;
