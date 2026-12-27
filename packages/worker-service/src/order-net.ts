@@ -49,6 +49,10 @@ const website: Kind = { ...flow, held: (r, now) => {
   const o = r as unknown as OrderRecord;
   // the pick lock
   if (o.until && Date.parse(o.until) > now) return clear;
+  // a made step is taken to its judge by the next ticks' own turn
+  if (o.step === "ready-to-judge" && now - Date.parse(o.since) < 2 * HOUR) {
+    return clear;
+  }
   return o.waiting?.who === "client" || !o.waiting && isClientStep(o.step)
     ? client(o.since) : stuck(o.step);
 } };

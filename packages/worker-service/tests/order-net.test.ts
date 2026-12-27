@@ -288,5 +288,15 @@ describe("what counts as cared for", () => {
       expect(await r.rows(), kind).toHaveLength(0);
     }
   });
+
+  it("a made step waiting its turn with the judge raises no row for two "
+    + "hours, then one", async () => {
+    const r = rig();
+    await r.put("website-order", { step: "ready-to-judge", since: at(0) });
+    await r.day(0.04);
+    expect(await r.rows()).toHaveLength(0);
+    await r.day(0.1);
+    expect(await r.rows()).toHaveLength(1);
+  });
 });
 

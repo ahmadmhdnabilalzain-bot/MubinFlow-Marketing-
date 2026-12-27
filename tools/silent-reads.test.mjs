@@ -51,3 +51,21 @@ test('a design the order asks for that fails is thrown, not dropped',
       dir, draw });
     assert.deepEqual(plain.files, ['p1.png']);
   });
+
+test('a designer or seat that throws is the same failed design: it holds '
+  + 'its own piece', async () => {
+  const dir = tmp();
+  const w = { kind: 'post', design: {} };
+  const bad = [async () => { throw new Error('p1: the design was not '
+    + 'drawn: junk'); }, async () => { throw new Error('seat is down'); }];
+  for (const layout of bad) {
+    await assert.rejects(finishPost({ id: 'p1', w, r: { bytes: 'x' }, dir,
+      layout, draw: layout }), /^Error: the design asked for failed/);
+    await assert.rejects(finishPost({ id: 'p1', w, r: { bytes: 'x' }, dir,
+      draw: layout }), /^Error: the design asked for failed/);
+  }
+  const unread = async () => { throw Object.assign(new Error('unreadable: '
+    + 'x'), { unreadable: true }); };
+  await assert.rejects(finishPost({ id: 'p1', w, r: { bytes: 'x' }, dir,
+    draw: unread }), /^Error: unreadable/);
+});
