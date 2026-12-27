@@ -1,0 +1,151 @@
+// The approved words are held by code: a page that says other words is a
+// hard difference, though both seats call it taste. USD 0.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import './lib/ts-load.mjs';
+import { put, read, run, seat, TIGHTER, world }
+  from './lib/build-match-testkit.mjs';
+import { missingWords } from './lib/build-words.mjs';
+
+/** A world whose preview `c-1` was approved with `headline`. */
+function approved(headline, shows) {
+  const w = world();
+  const dir = path.dirname(w.file);
+  const doc = put(path.join(dir, 'preview.json'), JSON.stringify({ body: {
+    previews: [{ concept: 'c-1', headline }] } }));
+  const order = read(w.file);
+  order.records.push({ artifact: 'concept-preview', files: [doc] });
+  fs.writeFileSync(w.file, JSON.stringify(order));
+  const built = typeof shows === 'string'
+    ? { 'index.html': `<h1>${shows}</h1>` } : shows;
+  fs.rmSync(path.join(dir, 'build'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'build'));
+  for (const [name, body] of Object.entries(built)) {
+    put(path.join(dir, 'build', name), `<!doctype html><meta charset="utf-8">`
+      + `<meta name="viewport" content="width=device-width">${body}`);
+  }
+  return w;
+}
+const lost = (headline, shows) => {
+  const w = approved(headline, shows);
+  return missingWords({ ...read(w.file), buildMatch: [{ concept: 'c-1' }] },
+    w.file);
+};
+
+for (const [name, headline, shows] of [
+  ['case and spaces', 'Fresh bread at 7', 'FRESH\n  <em>bread</em> at 7'],
+  ['an entity', 'Salt & smoke', 'Salt &amp; smoke'],
+  ['Arabic', 'خبز طازج كل صباح', '<span>خبز طازج</span>  كل صباح']]) {
+  test(`the approved words are on the page: ${name}`, async () => {
+    assert.equal(await lost(headline, shows), undefined);
+  });
+}
+
+for (const [name, headline, shows] of [
+  ['other words', 'Fresh bread at 7', 'Warm bread at 7'],
+  ['another number', 'Open from 7', 'Open from 9'],
+  ['another price', 'Lunch for AED 35', 'Lunch for AED 3.5'],
+  ['other Arabic', 'خبز طازج كل صباح', 'خبز طازج كل مساء']]) {
+  test(`the page says ${name}: they are missing`, async () => {
+    assert.equal(await lost(headline, shows), headline);
+  });
+}
+
+const HEAD = 'Summer sale from AED 35';
+const AR = 'خبز طازج كل صباح';
+const h1 = (words, style = '') => `<h1 style="${style}">${words}</h1>`;
+const letters = [...HEAD].map((c) => c === ' ' ? ' '
+  : `<span style="display:inline-block">${c}</span>`).join('');
+const script = (words) => `<h1 id="h">Loading</h1><script>`
+  + `document.getElementById('h').textContent='${words}'</script>`;
+
+for (const [name, shows] of [
+  ['split mark-up', h1('Sum<b>mer</b> sale from AED&nbsp;<i>35</i>')],
+  ['one span per letter', h1(letters)],
+  ['text put there by a script', script(HEAD)],
+  ['a full stop and quotes round them', h1(`“${HEAD}.”`)],
+  ['two lines', h1('Summer sale<br>from AED 35')],
+  ['gradient letters', h1(HEAD, 'background:linear-gradient(red,blue);'
+    + '-webkit-background-clip:text;color:transparent')],
+  ['a fade on arrival', `<style>@keyframes in{from{opacity:0}}`
+    + `h1{animation:in 30s both}</style>${h1(HEAD)}`]]) {
+  test(`a visitor sees them: ${name}`, async () => {
+    assert.equal(await lost(HEAD, { 'index.html': shows }), undefined);
+  });
+}
+
+const other = h1('Warm bread');
+for (const [name, built] of [
+  ['a longer figure', { 'index.html': h1('Summer sale from AED 350') }],
+  ['a figure with thousands', { 'index.html': h1(`${HEAD},000`) }],
+  ['a longer word', { 'index.html': h1('Midsummer sale from AED 35') }],
+  ['display none', { 'index.html': other + h1(HEAD, 'display:none') }],
+  ['visibility hidden', { 'index.html': other
+    + h1(HEAD, 'visibility:hidden') }],
+  ['no opacity', { 'index.html': other
+    + `<div style="opacity:0">${h1(HEAD)}</div>` }],
+  ['off the page', { 'index.html': other
+    + h1(HEAD, 'position:absolute;left:-9999px') }],
+  ['one pixel', { 'index.html': other
+    + h1(HEAD, 'width:1px;height:1px;overflow:hidden') }],
+  ['no size', { 'index.html': other + h1(HEAD, 'font-size:0') }],
+  ['no colour', { 'index.html': other + h1(HEAD, 'color:transparent') }],
+  ['a template', { 'index.html': `${other}<template>${h1(HEAD)}</template>` }],
+  ['the title', { 'index.html': `<title>${HEAD}</title>${other}` }],
+  ['another page', { 'index.html': other, 'about.html': h1(HEAD) }],
+  ['a script that replaces them', { 'index.html':
+    `${h1(HEAD, '')}<script>document.querySelector('h1')`
+    + `.textContent='Warm bread'</script>` }],
+  ['hidden on a phone', { 'index.html': `<style>@media(max-width:600px){`
+    + `h1{display:none}}</style>${h1(HEAD)}` }],
+  ['no home page', { 'about.html': h1(HEAD) }],
+  ['an empty page', { 'index.html': '' }]]) {
+  test(`a visitor does not see them: ${name}`, async () => {
+    assert.equal(await lost(HEAD, built), HEAD);
+  });
+}
+
+test('Arabic: a longer word is another word', async () => {
+  assert.equal(await lost(AR, h1(`${AR}ا`)), AR);
+});
+
+test('Arabic is read on the Arabic home page where there is one', async () => {
+  const both = `${HEAD} | ${AR}`;
+  const home = h1(HEAD);
+  assert.equal(await lost(both, { 'index.html': home,
+    'ar/index.html': h1(AR) }), undefined);
+  assert.equal(await lost(both, { 'index.html': home + h1(AR),
+    'ar/index.html': h1('أهلا') }), AR);
+});
+
+test('English is read on en/ where the root only sends on', async () => {
+  const root = '<meta http-equiv="refresh" content="0; url=/en/">';
+  assert.equal(await lost(HEAD, { 'index.html': root,
+    'en/index.html': h1(HEAD) }), undefined);
+  assert.equal(await lost(HEAD, { 'index.html': h1(HEAD),
+    'en/index.html': h1('Warm bread') }), HEAD);
+});
+
+test('a page that cannot be read is never a pass', async () => {
+  const w = approved(HEAD, HEAD);
+  const order = { ...read(w.file), buildMatch: [{ concept: 'c-1' }] };
+  const broken = async () => { throw new Error('no browser'); };
+  assert.equal(await missingWords(order, w.file, broken), HEAD);
+  fs.rmSync(path.join(path.dirname(w.file), 'build'), { recursive: true });
+  assert.equal(await missingWords(order, w.file), HEAD);
+});
+
+test('both seats call other words taste: "stands" lifts nothing, one row',
+  async () => {
+    const w = approved('Fresh bread at 7', 'Warm bread at 7');
+    const ask = seat(['differs'], [], true, TIGHTER);
+    const still = { maker: async () => ({ ok: false, code: 'failed',
+      message: 'refused' }), flow: {} };
+    assert.notEqual((await run(w, { ask }, still)).ok, true);
+    await run(w, { ask }, still);
+    const held = (read(w.file).approvals ?? [])
+      .filter((r) => r.kind === 'held');
+    assert.equal(held.length, 1, JSON.stringify(held));
+  });
