@@ -3,11 +3,14 @@
 // tried again at the next hand-over, and it starts once.
 import { describe, expect, it } from "vitest";
 import {
-  marketingMemoryHost, marketingOpenJob, type MarketingIntakeAgent,
+  MARKETING_NO_LIST_SHOWN, marketingMemoryHost, marketingOpenJob,
+  type MarketingIntakeAgent,
   type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
 import { memoryRecords } from "@payroll/marketing-worker-service";
+import { marketingIntakeLine }
+  from "../../../packages/marketing/src/marketing/services/intake-lines";
 import { chatAct, type ChatPeople } from "../src/server/chat-run";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
@@ -21,9 +24,21 @@ function people(said: Record<string, string>): ChatPeople {
   let n = 0;
   const f = MARKETING_INTAKE_FIELDS[S];
   // read at each turn: the client may give a thing later
-  const floor = () => [...f.required, ...f.optional].map((field) => ({
+  const consent = (x: string) =>
+    marketingIntakeLine(S, x)?.answer === "consent";
+  // a consent is declared once, on the turn that heard the answer
+  let heard = false;
+  const lines = () => [...f.required, ...f.optional]
+    .filter((x) => !(heard && consent(x))).map((field) => ({
     field, value: said[field] ?? (field === "notReady" ? "nothing"
-      : `answer for ${field}`) }));
+      : `answer for ${field}`),
+    // a consent line says the answer and the question that asked for it
+    answer: "yes" as const, question: "Tell me about it." }));
+  const floor = () => {
+    const now = lines();
+    heard = true;
+    return now;
+  };
   return { reviewer: (async () => ({ enough: true, gaps: [] })) as
     MarketingIntakeReviewer,
   agent: (async () => n++ < 1 ? { say: "Tell me about it." }
@@ -45,7 +60,9 @@ async function handOver(said: Record<string, string>) {
     { kind, client: C, service: S, order: "o-1", ...more } as never);
   for (const [kind, more] of [["start", {}],
     ["reply", { text: "all, I like example.com" }],
-    ["confirm", { text: "Confirmed" }]] as const) {
+    ["confirm", { text: "Confirmed",
+      // the page showed no list to approve
+      shown: MARKETING_NO_LIST_SHOWN }]] as const) {
     const got = await act(kind, more);
     expect(got.ok, `${kind}: ${JSON.stringify(got)}`).toBe(true);
   }
@@ -96,7 +113,8 @@ describe("a search hand-over that starts no order", () => {
     for (const [kind, more] of [
       ["reopen", { text: "My site is example.ae" }],
       ["reply", { text: "all, I like example.com" }],
-      ["confirm", { text: "Confirmed" }], ["hand-over", {}]] as const) {
+      ["confirm", { text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN }],
+      ["hand-over", {}]] as const) {
       const got = await x.act(kind, more);
       expect(got.ok, `${kind}: ${JSON.stringify(got)}`).toBe(true);
     }
@@ -117,7 +135,8 @@ describe("a closed row that comes up again", () => {
     for (const [kind, more] of [
       ["reopen", { text: "Please try again" }],
       ["reply", { text: "all, I like example.com" }],
-      ["confirm", { text: "Confirmed" }], ["hand-over", {}]] as const) {
+      ["confirm", { text: "Confirmed", shown: MARKETING_NO_LIST_SHOWN }],
+      ["hand-over", {}]] as const) {
       expect((await x.act(kind, more)).ok).toBe(true);
     }
     expect(await x.rows()).toHaveLength(1);

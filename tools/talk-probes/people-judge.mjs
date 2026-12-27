@@ -40,8 +40,11 @@ async function run(real, takes, kept, from = 1) {
   const mine = !kept;
   try {
     for (take = from; take <= takes; take += 1) {
-      // the next take is made from what the last reading handed back
-      fs.writeFileSync(file, `take ${take}${makes(said)}`);
+      // the next take is made from what the last reading handed back; a
+      // run that starts on a filed take judges it as it is on disk
+      if (take > from || from === 1 || !fs.existsSync(file)) {
+        fs.writeFileSync(file, `take ${take}${makes(said)}`);
+      }
       // the film road names each shot's talk before the look
       said.push(await shotsLookMade([{ id: 's1', file, seconds: 5,
         talk: 'film s1' }], d));
