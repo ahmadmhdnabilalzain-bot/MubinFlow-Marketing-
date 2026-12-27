@@ -9,13 +9,21 @@ import { generate } from '../lib/gen-loop.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { config, fakeModel, fakeRender, job }
   from '../lib/gen-loop-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step } from './plant.mjs';
 
 const run = (over, folder) => generate(job(), { config: config(false),
-  folder: folder && { dir: folder }, model: counted(fakeModel(over)),
+  folder: folder && { dir: folder }, 
+  model: counted(fakeModel({ adjust, ...over })),
   render: counted(fakeRender()) });
-const verdict = (settled) => () => JSON.stringify({ settled,
-  words: settled ? 'Taken: I accept it.' : 'Line 1 is still long.' });
+// an honest pair: the maker changes its draft only by what carries the
+// ruling, and the reviewer also takes a draft that holds that change
+const verdict = (settled) => (c) => {
+  const ok = settled || seesNew(c.task);
+  return JSON.stringify({ settled: ok,
+    words: ok ? 'Taken: I accept it.' : 'Line 1 is still long.' });
+};
+const adjust = (c) => JSON.stringify({ outcomes: [{ index: 0,
+  status: 'applied' }], text: `draft v2${makes(c.task)}` });
 
 export default async function probe() {
   const lost = () => { throw new Error('the reviewer run failed'); };

@@ -7,9 +7,10 @@ import { writerGate } from '../lib/arabic-talk.mjs';
 import { AR } from '../lib/site-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, step, walking } from './plant.mjs';
 
 const LINE = 'hero.title';
+const NOW = ' الآن';
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-arabic-'));
@@ -19,11 +20,14 @@ export default async function probe() {
   fs.writeFileSync(order, JSON.stringify({ jobNumber: 'J1' }));
   const say = counted(async (role, move, task) => {
     if (move === 'mend') {
-      return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
+      const ar = makes(task) ? `${AR}${NOW}` : AR;
+      return JSON.stringify({ lines: [{ id: LINE, ar }] });
     }
     if (move === 'rule') return ruled('Say all of it.');
     if (move === 'have' || /ruling/.test(task)) return had('I have it.');
-    return JSON.stringify({ settled: false, words: 'It says less.', open });
+    const ok = walking() && task.includes(NOW);
+    return JSON.stringify({ settled: ok, words: ok ? 'All of it is said.'
+      : 'It says less.', open: ok ? [] : open });
   });
   const gate = writerGate(async (lines) => ({ approved: true,
     lines: lines.map((l) => ({ ...l, ar: `${l.ar}.` })) }),

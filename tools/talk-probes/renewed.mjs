@@ -8,9 +8,8 @@ const KEYS = new Set(('verdict status severity id rule ref kind step seat '
   + 'agent file path action choice pick type segment lang day platform '
   + 'confirmed settled stands to').split(' '));
 /** For each probe whose new work is one of set values: [from, to]. */
-const SWAPPED = { 'ruled-brief-arabic': ['التجاري.', 'التجاري الآن.'],
+const SWAPPED = {
   'lettering-judge': ['"cut-3"', '"cut-6"'],
-  'stranger-buyer': ['by six', 'by seven'],
   'module-review': ["'x'", "'y'"] };
 
 const json = (v) => { try { return JSON.parse(v); } catch { return null; } };
@@ -32,7 +31,10 @@ function swapped(v, [from, to]) {
 }
 
 /** Probes whose stand-in maker makes its own new work: left as made. */
-const OWN = new Set(['interaction-score']);
+const OWN = new Set(['interaction-score', 'arabic-pass', 'chat-reply',
+  'concept-judge',
+  'direction', 'loop-review', 'ruled-arabic-gate', 'ruled-brief-arabic',
+  'ruled-ideas', 'stranger-buyer']);
 /** `v` as new work, shaped as it came; `shaped` puts a read reply back. */
 export function renewed(v, n, shaped) {
   const probe = process.argv[2];

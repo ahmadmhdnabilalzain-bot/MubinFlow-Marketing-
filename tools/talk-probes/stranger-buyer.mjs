@@ -10,7 +10,8 @@ import { judgingDoors } from '../lib/social-order-judge.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading as looking, step } from './plant.mjs';
+import { makes, reading as looking, seesNew, step, walking }
+  from './plant.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -38,9 +39,11 @@ async function run({ takes, lost },
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-talk-'))) {
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   let reads = 0;
-  const writer = async (_b, was) => {
+  const writer = async (...given) => {
+    const [, was] = given;
     if (lost) throw new Error('the writer run failed');
-    return { ...was, caption: { en: `${was.caption.en} ` } };
+    return { ...was, caption: { en: `${was.caption.en} ${
+      makes(given).trim()}` } };
   };
   // the director says yes only to a version with no fault listed
   const verdict = (task) => {
@@ -53,7 +56,8 @@ async function run({ takes, lost },
     talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => BRIEF, brandFor: async () => ({}),
-    buyer: looking(counted(async () => reading(reads++ >= takes))),
+    buyer: looking(counted(async (...a) => reading(reads++ >= takes
+      || seesNew(a)))),
     resume: async (_c, _o, _k, _asked, make) => make(),
     refusedIdeas: () => [], gated: async (_c, _o, w) => w,
     setOfPiece: async () => ({ opening: false, used: [], things: [],
@@ -62,6 +66,12 @@ async function run({ takes, lost },
     agents: { repair: counted(writer), revise: counted(writer) },
     talkSay: () => counted(async (_role, step, task) => {
       if (step === 'read') return verdict(task);
+      // the director takes the new version only where it carries the change
+      if (step === 'confirm' && walking()) {
+        return JSON.stringify(seesNew(task)
+        ? { settled: true, words: 'The new work does it.' }
+        : { settled: false, words: 'It is as it was.' });
+      }
       return step === 'have' ? had('I have the ruling.')
         : ruled('The second version goes.');
     }) });

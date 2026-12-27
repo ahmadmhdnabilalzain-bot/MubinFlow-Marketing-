@@ -13,10 +13,13 @@ import { TALK_FORM } from '../lib/gen-loop-talk.mjs';
 import { inOrder, read, session } from '../lib/make-testkit.mjs';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading, step } from './plant.mjs';
+import { makes, reading, seesNew, step, walking } from './plant.mjs';
 
 const maker = (input) => session(counted(async (r) => {
   const doc = input();
+  // told the ruling, the maker changes the first concept, and only then
+  const change = walking() ? makes(r.first, r.system, r.task) : '';
+  if (change) doc.document.body.landingConcepts[0].centralIdea += change;
   await r.dispatch('artifact_check', doc);
   await r.dispatch('artifact_submit', doc);
   r.emit({ kind: 'message', text: 'Submitted for review.' });
@@ -30,6 +33,7 @@ function seats(verdicts, alike) {
       : a.task.startsWith(TALK_FORM.have) ? had('I have it.')
         // the distinctness judge never finds the five unlike enough
         : alike && a.system.startsWith('You judge whether two')
+          && !(walking() && seesNew(a.task))
           ? '{"difference": 2, "reason": "one story twice"}' : null;
     return words ? { text: words, model: a.model, costUsd: 0, units: {} }
       : base.ask(a);

@@ -8,7 +8,7 @@ import { chatAsk } from '../lib/gen-loop-chat.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step } from './plant.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
   where: 'all', rule: 'account-manager/bar' }], checked: [] });
@@ -26,10 +26,11 @@ async function run(settled,
   const ask = counted(async (a) => {
     // told the ruling, the maker comes back with a new reply: new work
     let text = JSON.stringify(a).includes('Say it shorter.')
-      ? 'the short answer' : 'the answer';
+      ? 'the short answer' : `the answer${makes(a)}`;
     if (a.system?.startsWith('Confirm or not')) {
       // shown the ruled reply, the reviewer takes it
-      const taken = String(a.task).includes('"reply":"the short answer"');
+      const taken = String(a.task).includes('"reply":"the short answer"')
+        || seesNew(a.task);
       text = JSON.stringify({ settled: settled || taken, words: 'as read' });
     } else if (a.system?.startsWith('Review this')) text = points;
     else if (a.system?.startsWith('Rule on')) {

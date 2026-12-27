@@ -8,7 +8,7 @@ import { fileTalks } from '../lib/talk-seat.mjs';
 import { resumer } from '../lib/social-order-sorted.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step, walking } from './plant.mjs';
 
 const P = { buyer: { say: 'The owner of a UAE florist', source: 'test' },
   today: [{ say: 'Orders sit in a phone', source: 'test' }],
@@ -27,11 +27,18 @@ export default async function probe() {
     const t = `${system}${task}`;
     if (/"confirmed"/.test(t)) return { text: had('I have it.') };
     if (/"stands"/.test(t)) return { text: ruled('Offer warmer ideas.') };
+    // the opener takes new ideas only where they carry the change
+    if (walking() && /Confirm or not/.test(t)) {
+      return { text: JSON.stringify(seesNew(task)
+        ? { settled: true, words: 'The new work does it.' }
+        : { settled: false, words: 'It is as it was.' }) };
+    }
     if (task.includes('<ideas>')) {
-      return { text: '{"pick":0,"why":"none is true"}' };
+      return { text: seesNew(task) ? '{"pick":1,"why":"this one is true"}'
+        : '{"pick":0,"why":"none is true"}' };
     }
     sets += 1;
-    return { text: JSON.stringify(ideas(`set ${sets}`)) };
+    return { text: JSON.stringify(ideas(`set ${sets}${makes(t)}`)) };
   });
   // the choice is kept as the order's own run keeps it (chooseIdea)
   const input = { brief: { positioning: P }, piece: 'p1' };

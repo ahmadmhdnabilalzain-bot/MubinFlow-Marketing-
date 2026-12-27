@@ -10,7 +10,7 @@ import { makeDirections } from '../lib/social-directions.mjs';
 import { fileTalks } from '../lib/talk-seat.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { makes, seesNew, step, walking } from './plant.mjs';
 
 const THREE = JSON.stringify({ pick: 1, options: [
   { say: 'Bread arrives before the first guest sits down', why: 'Mornings' },
@@ -24,17 +24,25 @@ function run({ takes, lost },
   const file = path.join(dir, 'talks.json');
   fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
   let reads = 0;
-  const say = async (_role, step) => {
+  const say = async (_role, step, task) => {
     if (step === 'have') return had('I have the ruling.');
     if (step === 'rule') return ruled('Work from the first direction.');
+    // the writer takes the directions on the new work only if changed
+    if (step === 'confirm' && walking()) {
+      return JSON.stringify(seesNew(task)
+        ? { settled: true, words: 'I write inside these.' }
+        : { settled: false, words: 'Which buyer moment comes first?' });
+    }
     if (step !== 'read') return 'Work from the first direction.';
     if (lost) throw new Error('the writer run failed');
-    return JSON.stringify(reads++ >= takes
+    return JSON.stringify(reads++ >= takes || seesNew(task)
       ? { settled: true, words: 'I write inside these.' }
       : { settled: false, words: 'Which buyer moment comes first?' });
   };
   const done = makeDirections({
-    ask: counted(async () => ({ text: THREE })),
+    // the director words the first direction anew only when told
+    ask: counted(async (a) => ({ text: THREE.replace('sits down',
+      `sits down${makes(a)}`) })),
     brief: {}, say: counted(say), order: 'J1', dir, ...fileTalks(file) });
   return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')),
     again: () => run({ takes, lost }, dir).done };

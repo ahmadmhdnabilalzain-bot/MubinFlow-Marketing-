@@ -12,10 +12,12 @@ import { websiteCopy } from '../lib/site-copy-doc.mjs';
 import { returnedCopy } from '../lib/site-copy-return.mjs';
 import { returnSeats, returnedOf } from '../lib/site-return-testkit.mjs';
 import { AR, FACTS, ORDER, ctxOf } from '../lib/site-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, step, walking } from './plant.mjs';
 
 const LINE = 'contactForm.send.ar';
 const ORDERED = 'Say it is the request.';
+// the change in Arabic words: the gate refuses a new figure in a line
+const NOW = ' الآن';
 
 /** One made-up order; `said(n)`: the writer's n-th reading, or a throw. */
 function world(said) {
@@ -25,14 +27,17 @@ function world(said) {
   let readings = 0;
   ctx.seat = async (spec) => {
     if (spec.step.startsWith('arabic-talk-confirm')) {
-      const settled = said(readings += 1);
+      const settled = said(readings += 1)
+        || (walking() && spec.task.includes(NOW));
       return JSON.stringify({ settled, words: settled
         ? 'Each line says what was meant.' : 'The button says less.',
       open: settled ? [] : [{ id: LINE, why: 'say it is the request' }] });
     }
     if (spec.step.startsWith('arabic-talk-mend')) {
       // after a ruling the line comes back changed: new work
-      const ar = spec.task.includes('which you follow') ? `${AR} الآن` : AR;
+      const told = walking() ? makes(spec.task)
+        : spec.task.includes('which you follow');
+      const ar = told ? `${AR}${NOW}` : AR;
       return JSON.stringify({ lines: [{ id: LINE, ar }] });
     }
     if (spec.step.startsWith('arabic-talk-rule')) {
