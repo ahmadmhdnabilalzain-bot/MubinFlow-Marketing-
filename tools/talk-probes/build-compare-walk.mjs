@@ -6,14 +6,16 @@ import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildMatchStep } from '../lib/build-match-step.mjs';
-import { fileSha } from '../lib/build-folder.mjs';
 import { config, stepAsk } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
-import { buildMaker } from '../lib/website-build-maker.mjs';
 import { counted } from './calls.mjs';
 import { makes, seesNew } from './plant.mjs';
+
+// these reach TypeScript: loaded after tsx has registered
+const { buildMatchStep } = await import('../lib/build-match-step.mjs');
+const { fileSha } = await import('../lib/build-folder.mjs');
+const { buildMaker } = await import('../lib/website-build-maker.mjs');
 
 const put = (file, text) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
