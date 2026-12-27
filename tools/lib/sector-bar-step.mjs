@@ -10,7 +10,7 @@ import { named } from './build-said.mjs';
 import path from 'node:path';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { buildUnread } from './build-needs.mjs';
-import { comparesSince, dropCompare, giveUpCompare, takeCompare }
+import { comparesSince, endCompare, giveUpCompare, takeCompare }
   from './compare-held.mjs';
 import { rowGone } from './held-file.mjs';
 import { askJudge } from './silent-judge.mjs';
@@ -303,7 +303,7 @@ export async function barCompareStep(ctx) {
   try {
     const out = await stepped(ctx);
     // passed or built anew: a row of a comparison given up is over
-    if (out.ok) dropCompare(ctx, BAR);
+    if (out.ok) endCompare(ctx, BAR);
     return out;
   } finally {
     // the last judging of a build: its old refusal may now be answered
@@ -385,7 +385,7 @@ async function stepped(ctx) {
   const entry = asked.got;
   writeOrder(file, fileCompare(readOrder(file), entry));
   // compared at last: a row that said it could not be is over
-  dropCompare(ctx, BAR);
+  endCompare(ctx, BAR);
   if (entry.weaker) {
     await unlessRound(ctx);
     return sendBack(ctx, entry);

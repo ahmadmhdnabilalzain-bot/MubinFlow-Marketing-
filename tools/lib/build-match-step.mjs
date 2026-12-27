@@ -11,7 +11,7 @@ import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { serverFile } from './site-build/pages/server.mjs';
 import { oneBuild, recover } from './site-build/swap.mjs';
 import { compareBuild } from './build-match-compare.mjs';
-import { comparesSince, dropCompare, giveUpCompare, takeCompare }
+import { comparesSince, endCompare, giveUpCompare, takeCompare }
   from './compare-held.mjs';
 import { fileMatch, matchDue } from './build-match.mjs';
 import {
@@ -354,7 +354,7 @@ export async function buildMatchStep(ctx) {
   try {
     const out = await stepped(ctx);
     // passed or built anew: a row of a comparison given up is over
-    if (out.ok) dropCompare(ctx, 'build-match');
+    if (out.ok) endCompare(ctx, 'build-match');
     return out;
   } finally {
     rowFiled(ctx, 'build-match');

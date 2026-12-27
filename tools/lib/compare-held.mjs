@@ -41,7 +41,7 @@ export function giveUpCompare({ file, jobNumber }, q) {
 }
 
 /** The row goes, with what the order keeps of it. */
-export function dropCompare({ file }, kind) {
+export function endCompare({ file }, kind) {
   const order = readOrder(file);
   const stamp = order.compareHeld?.[kind];
   if (!stamp) return;
@@ -57,7 +57,7 @@ export function takeCompare(ctx, { kind, key, stamp, clear = [] }) {
   const order = readOrder(ctx.file);
   const held = order.compareHeld?.[kind];
   if (!held) return;
-  if (held !== stamp) return dropCompare(ctx, kind);
+  if (held !== stamp) return endCompare(ctx, kind);
   if (openRows(ctx.file, ctx.jobNumber)
     .some((r) => r.matter === matterOf(kind, stamp))) return;
   const next = { ...order, compareHeld: without(order, kind),

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { treeOf } from './lib/talk-guard.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const FILES = /^(tellHeld|gateRow|fileHeld|fileHeldIn)$/;
+const FILES = /^(tellHeld|gateRow|fileHeld|fileHeldIn|rowOn)$/;
 const SKIP = /\.test\.|testkit|standin|probe/;
 
 /** How many rows `code` files with no word of a clock. */
