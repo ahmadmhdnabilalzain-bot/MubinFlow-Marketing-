@@ -100,6 +100,7 @@ function handPhoto({ dir, file }) {
   const row = read(file).approvals
     .find((r) => r.matter === `${STEP}/picture-refused`);
   assert.ok(row.why.includes(MARK), 'the row lacks the ruling');
+  seen.reached += 1;
   assert.ok(row.why.includes(FREES), 'the row lacks the way in');
   // under `old` the photo is the refused picture over again
   sendPhoto({ dir, file }, process.env.TALK_PLANT === 'old' ? 'picture 2'
@@ -122,8 +123,8 @@ function sendPhoto({ dir, file }, bytes = 'the shop') {
   fs.writeFileSync(photo, bytes);
   const intake = path.join(dir, 'intake.json');
   fs.writeFileSync(intake, JSON.stringify({ uploads: [{ name: 'shop.png',
-    ref: photo, look: { own: true, sharp: true, privateData: false,
-      shows: 'the shop' } }] }));
+    ref: photo, use: { allowed: true }, look: { own: true, sharp: true,
+      privateData: false, shows: 'the shop' } }] }));
   fs.writeFileSync(file, JSON.stringify({ ...read(file),
     intake: { kind: 'chat', file: intake } }));
 }

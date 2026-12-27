@@ -273,6 +273,14 @@ export async function carryOut(r, t, spec, at, file) {
   }
   // a make on file that nobody has read is read before any count
   const filed = act?.unread?.(t) === true;
+  // nothing new to try with: held with its row, and no try is spent
+  const idle = !filed && act?.idle?.(t);
+  const note = `${NOTHING_NEW} ${idle}`;
+  // said once: a talk that already says it waits without another turn
+  if (idle) {
+    return sinceRelease(t).some((x) => x.text === note) ? LATER
+      : holding(t, at, t.to, note);
+  }
   if (!filed && spent(t)) return LATER;
   // a `later` with a time: not asked before it
   if (t.notBefore && at() < t.notBefore) return LATER;
