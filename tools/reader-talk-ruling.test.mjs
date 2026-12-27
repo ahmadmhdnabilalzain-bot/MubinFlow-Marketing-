@@ -8,7 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { judgingDoors } from './lib/social-order-judge.mjs';
 import { fileTalks } from './lib/talk-seat.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
+import { openRows } from './lib/held-rows.mjs';
 
 const BRIEF = { business: 'Kestrel Bakery', offer: 'Bread for cafes',
   languages: ['en'], positioning: { buyer: { say: 'A cafe owner' },
@@ -62,7 +63,10 @@ async function run({ takes, stands, changes, spaced, reads: answer, dir = fs
       passed: [] }),
     door: async (_s, _r, _c, _o, fn) => fn(),
     agents: { repair: writer, revise: writer },
-    talkSay: () => async (_role, step) => {
+    talkSay: () => async (_role, step, task) => {
+      // a missing hour is no matter of taste: every sentence is hard
+      const lift = task && lifting(task, {});
+      if (lift) return lift;
       if (step === 'read') {
         asks.push(step);
         return answer ? answer(asks.length) : say(reads > takes, OWN);
@@ -74,7 +78,8 @@ async function run({ takes, stands, changes, spaced, reads: answer, dir = fs
     },
   });
   const done = designed('c', 'o', PIECE, '', 'p1', '', true);
-  return { done, orders, paid, asks, talks: () => talksOf().talks };
+  const rows = () => openRows(path.join(dir, 'order.json'));
+  return { done, orders, paid, asks, rows, talks: () => talksOf().talks };
 }
 
 test('a ruling that does not stand reaches the writer', async () => {
@@ -121,7 +126,9 @@ test('an answer with no confirmed field is asked again', async () => {
 test('the director\'s no holds against a reading that passes', async () => {
   const r = await run({ takes: 1, stands: true, changes: true,
     reads: () => say(false, OWN) });
-  await r.done;
+  await assert.rejects(r.done, /is ruled "stands", not lifted/);
+  assert.equal(r.talks()[0].notLifted, 'a finding is defect');
+  assert.deepEqual(r.rows().map((x) => x.talk), [r.talks()[0].id]);
   const turns = r.talks()[0].turns;
   const ruled = turns.findIndex((x) => x.kind === 'ruling');
   assert.ok(ruled > 0);

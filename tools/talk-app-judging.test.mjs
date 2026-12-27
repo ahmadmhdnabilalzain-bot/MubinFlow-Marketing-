@@ -13,9 +13,12 @@ import { load, newOrder, save } from './lib/app-look/order.mjs';
 import { contextOf } from './lib/app-look/seat.mjs';
 import { releaseHeld } from './lib/talk-release.mjs';
 import { standinSeat } from './lib/talk-standin.mjs';
-import { toTalk } from './lib/had-testkit.mjs';
+import { lifting, toTalk } from './lib/had-testkit.mjs';
 
 const FAULT = 'the ring is clipped';
+/** A clipped ring is a fault of the crop; a request is no fault. */
+const CLIPPED = { [FAULT]: 'crop', 'The ring is clipped': 'crop',
+  'Say it again': 'none' };
 
 /** An order folder with a picked direction; `state` is what seats see. */
 function world() {
@@ -32,11 +35,14 @@ function world() {
   const state = { yes: false, makes: 0 };
   const faults = (id) => (state.makes ? {} : { [id]: [FAULT] });
   const answer = (task) => {
+    const lift = lifting(task, CLIPPED);
+    if (lift) return lift;
     if (/"confirmed"/.test(task) && !state.yes) {
       return '{"confirmed":false,"words":"Say it again."}';
     }
     if (/"settled":true\|false/.test(task)) {
-      return JSON.stringify({ settled: state.yes, words: 'My word.' });
+      return JSON.stringify({ settled: state.yes,
+        words: state.yes ? 'My word.' : 'The ring is clipped.' });
     }
     if (/"stands"|"confirmed"/.test(task)) return toTalk(task, 'Agreed.');
     if (/Three directions/.test(task)) {

@@ -1,6 +1,6 @@
 // The talk on file is finished before anything is redone: only the missing
 // confirmation is asked, bounded over all runs, and a held one holds.
-import { jobTalks } from './lib/had-testkit.mjs';
+import { jobTalks, lifting } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,17 +12,22 @@ import { releaseRow } from './lib/talk-release.mjs';
 import { reopen } from './lib/talk-ruling.mjs';
 import { LATER, settle } from './lib/talks.mjs';
 import { unfinished } from './lib/talk-unfinished.mjs';
+import { liftSeat } from './lib/talk-seats.mjs';
 
 const YES = { confirmed: true, words: 'I have it.' };
 const rule = (stands) => async () => ({ stands, words: 'Cut it.' });
 const silent = async () => ({ words: '' });
+/** What was refused: a matter of colour. */
+const FLAT = 'the heading colour is flat';
+const lift = liftSeat(async (_seat, task) => lifting(task,
+  { [FLAT]: 'colour' }));
 
 /** A talk ruled on and never confirmed, as an earlier run left it. */
 async function left({ stands = true, have = silent, spent = true } = {}) {
   const talks = jobTalks();
   await settle(talks, { id: 'copy-review:p1', channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter',
-    about: 'the heading', answer: 'the page', spent,
+    about: FLAT, answer: 'the page', spent, lift,
     read: async () => LATER, again: async () => LATER,
     material: () => 'the page',
     rule: rule(stands), have, act: async () => LATER });
@@ -36,7 +41,7 @@ const atMinute = (n) => () => new Date(T0 + n * 60_000).toISOString();
 function run(talks, have = silent, stands = true,
   { minute = 11, order = {} } = {}) {
   const asked = [];
-  const done = unfinished({ talks, channel: 'copy-review', order: 'J1',
+  const done = unfinished({ talks, lift, channel: 'copy-review', order: 'J1',
     matter: 'p1', of: (t) => t.id.endsWith(':p1'), on: order,
     at: atMinute(minute),
     material: () => 'the page',
@@ -107,7 +112,8 @@ test('released through the alarm with a side still silent: held again, one '
     ...JSON.parse(fs.readFileSync(file, 'utf8')), talks }));
   fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks }));
   const rows = () => openRows(file, 'J1').map((x) => x.matter);
-  const go = (minute, have) => unfinished({ talks, save, order: 'J1', file,
+  const go = (minute, have) => unfinished({ talks, save, lift, file,
+    order: 'J1',
     matter: 'p1', at: atMinute(minute),
     material: () => 'the page',
     rule: rule(true), have });
@@ -192,7 +198,7 @@ test('a caller whose save reads the talks again: no crash, held or closed',
     talks.push({ ...structuredClone(talks[0]), id: 'copy-gate:p1' });
     const save = () => talks.splice(0, talks.length,
       ...JSON.parse(JSON.stringify(talks)));
-    const go = (minute, have) => unfinished({ talks, save, order: 'J1',
+    const go = (minute, have) => unfinished({ talks, save, lift, order: 'J1',
       matter: 'p1', of: () => true, on: {}, at: atMinute(minute),
       material: () => 'the page',
       rule: rule(true), have });
@@ -213,7 +219,8 @@ test('two released talks, a side still silent, a save that reads again: '
   const save = () => talks.splice(0, talks.length,
     ...JSON.parse(JSON.stringify(talks)));
   const order = {};
-  await assert.rejects(unfinished({ talks, save, order: 'J1', matter: 'p1',
+  await assert.rejects(unfinished({ talks, save, lift, order: 'J1',
+    matter: 'p1',
     of: () => true, on: order, at: atMinute(1),
     material: () => 'the page',
     rule: rule(true),
@@ -229,7 +236,7 @@ test('a run that died while asking again: the row is still releasable',
     const save = () => fs.writeFileSync(file, JSON.stringify({
       ...JSON.parse(fs.readFileSync(file, 'utf8')), talks }));
     fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1', talks }));
-    const go = (minute, have) => unfinished({ talks, save, order: 'J1',
+    const go = (minute, have) => unfinished({ talks, save, lift, order: 'J1',
       file, matter: 'p1', at: atMinute(minute),
       material: () => 'the page',
       rule: rule(true), have });

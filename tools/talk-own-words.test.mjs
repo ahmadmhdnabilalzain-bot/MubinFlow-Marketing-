@@ -10,7 +10,8 @@ import { test } from 'node:test';
 import { clearCarried } from './lib/app-look/carried.mjs';
 import { lookSeats, pointsOf } from './lib/app-look/review.mjs';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
-import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
+import { had, ruled, jobTalks, lifting }
+  from './lib/had-testkit.mjs';
 import { falDoor } from './lib/people-door.mjs';
 import { peopleTalks, storeOf } from './lib/people-talk.mjs';
 import { openGate } from './lib/pre-make.mjs';
@@ -123,11 +124,9 @@ async function place(people, judge,
         return { text: ruled('No person.', stands) };
       }
       if (c.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
-      // the second seat: only taste in the judge's words
-      if (c.task.includes('"faults"')) {
-        return { text: JSON.stringify({ faults: [{ fault: 'flat light',
-          kind: 'light', quote: 'Flat light.' }] }) };
-      }
+      // the two seats: flat light is taste, anything else is hard
+      const lift = lifting(c.task, { 'Flat light': 'light' });
+      if (lift) return { text: lift };
       return { text: c.task.includes('"settled"') ? judge(c)
         : 'I took them out.' };
     },
@@ -317,8 +316,10 @@ test('a no of taste on both takes: the manager may let one stand',
 test('a no that is not of taste is never lifted by a ruling', async () => {
   const got = await place([false, false], () => no('A hand at the edge.'),
     undefined, true);
-  assert.match(got.error?.message ?? '', /judge did not confirm/);
+  assert.match(got.error?.message ?? '', /is ruled "stands", not lifted/);
   assert.equal(got.talks[0].work.refusal, 'hard');
+  const rows = openRows(path.join(got.dir, 'order.json'));
+  assert.deepEqual(rows.map((x) => x.talk), [got.talks[0].id]);
 });
 
 test('a take refused for taste serves when the other shows a person',

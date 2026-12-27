@@ -46,8 +46,9 @@ export const ruleFolder = () => {
 export const seatsSay = { mode: undefined, asked: 0, walk: false };
 
 /** The two seats of a "stands" (lift-ask.mjs) as stand-ins: every sentence
- * of the review a finding of `kind`, its quote the sentence itself.
- * undefined for any other ask. */
+ * of the review a finding of `kind`, its quote the sentence itself. `kind`
+ * may name each sentence's own kind; one it does not name is hard, and
+ * 'none' finds no fault. undefined for any other ask. */
 /** A sentence that finds no fault: a real seat marks it "none". */
 const PRAISE = /^(read|the hook works well|الافتتاحية جميلة)$/i;
 
@@ -60,10 +61,16 @@ export function lifting(task, kind = 'mood') {
     .split('\n--- the work ---')[0].split('\n');
   return JSON.stringify({ verdict: 'fault', sentences: listed.map((line) => {
     const [, n, quote] = /^(\d+)\. (.*)$/.exec(line);
-    return { n: Number(n), quote, faults: PRAISE.test(quote) ? 'none'
-      : [{ fault: `point ${n}`, kind }] };
+    const own = typeof kind === 'string' ? kind : kind[quote] ?? 'defect';
+    return { n: Number(n), quote,
+      faults: own === 'none' || PRAISE.test(quote) ? 'none'
+        : [{ fault: `point ${n}`, kind: own }] };
   }) });
 }
+
+/** The concept bar's finding: five that look alike, a fault of style. */
+export const ALIKE = { 'the five look alike': 'style',
+  'they still look alike': 'style', 'Say it again': 'none' };
 
 /** The same answer in the shape a model door gives back, or undefined. */
 export const liftingText = (q) => {
