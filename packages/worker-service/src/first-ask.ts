@@ -2,6 +2,7 @@
 // exists. A throw or silence there is an unanswered ask like any other:
 // counted on a talk kept by the caller, asked again on the one clock, told
 // to the account manager once used up, and gone once it is answered.
+import { mute } from "./own-words";
 import {
   marketingTalkAsk, marketingTalkOpen, type MarketingTalk,
 } from "@payroll/engine/marketing";
@@ -59,7 +60,7 @@ export async function firstAsk<T>(o: FirstAsk, call: () => Promise<T>,
         await o.keep(x);
       });
     if (got === null) {
-      throw new Error(`${o.reader} gave no words of its own`);
+      throw mute(o.reader);
     }
     if (o.kept !== undefined || last !== t) {
       await o.keep(undefined);
