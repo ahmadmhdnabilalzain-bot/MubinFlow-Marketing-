@@ -1,6 +1,8 @@
 // The creative director's review of named pages, in one call. A page
 // under the floor goes back to its writer with the reasons, and the
 // director reads it again (copy-review-talk) until it is confirmed.
+import { sentBack } from './talk-state.mjs';
+import { closeSentBack } from './sent-back.mjs';
 import { stepLifted } from './generation-lift.mjs';
 import { reviewHeld } from './gen-loop-config.mjs';
 import { SCORE_FLOOR, scoreOf } from './make-rules.mjs';
@@ -62,8 +64,23 @@ async function resumed(pages, had, io) {
  * director's reading of those; `io.rule` and `io.have` the talk that
  * goes up; `io.save(record, pages)` files both as they come. `had`: the
  * record of an earlier review. */
+/** True where all that holds the pages is work handed back, and each page
+ * it was found on is another now. The same pages stay held on it. */
+function changedSince(talks, pages) {
+  const back = talks.filter(sentBack);
+  const other = (t) => JSON.parse(t.turns.find((x) => x.kind === 'answer')
+    ?.text ?? '[]').every((p) => JSON.stringify(p) !== JSON.stringify(
+    pages.find((q) => q.name === p.name)));
+  return back.length > 0 && back.every(other)
+    && talkProblems(talks.filter((t) => !sentBack(t))).length === 0;
+}
+
 export async function reviewPages(pages, had, io) {
-  if (talkProblems(had.talks ?? []).length > 0) return resumed(pages, had, io);
+  // handed back, and the pages it was found on are changed: judged fresh
+  const fresh = changedSince(had.talks ?? [], pages);
+  if (!fresh && talkProblems(had.talks ?? []).length > 0) {
+    return resumed(pages, had, io);
+  }
   const said = await io.ask(pages);
   const rows = io.baseline ? verdictsOf(said, pages, io.baseline)
     : scoresIn(said, pages.map((p) => p.name));
@@ -89,6 +106,10 @@ export async function reviewPages(pages, had, io) {
     record.sentBack.push(row.name);
     if (got.refused) record.refused[row.name] = got.refused;
     io.save?.(record, next);
+  }
+  if (fresh && Object.keys(record.open).length === 0) {
+    closeSentBack(record.talks, () => true, 'the changed pages',
+      io.home?.rows);
   }
   record.baseline = nextBaseline(rows, io.baseline);
   if (Object.keys(record.open).length > 0) await copyTalk(record, next, io);

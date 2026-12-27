@@ -4,6 +4,9 @@
 // cannot measure. Both run before the client sees the piece. A refused
 // piece is a talk with its writer (org/talk-channels.json, wish-check):
 // it ends when the judge reads the mended piece and finds no breach.
+import { sentBack } from './talk-state.mjs';
+import { closeSentBack } from './sent-back.mjs';
+import { homeOf } from './talk-home.mjs';
 import { dataOf, FORM, heldFile, seatTalk, verdictOf }
   from './talk-say.mjs';
 import { cleared, realWork } from './talk-maker.mjs';
@@ -130,6 +133,21 @@ async function askAgain(held, id) {
   await held.save?.();
 }
 
+/** A piece handed back and now changed: the director is shown the new one,
+ * and its yes closes the old talk. True where it did. */
+async function takenBack(held, piece, say) {
+  const back = held.talks.filter(sentBack);
+  if (!back.length || talkProblems(held.talks.filter((t) => !sentBack(t)))
+    .length) return false;
+  const v = verdictOf(await say(WISH_SEATS.judge, FORM.confirm,
+    dataOf({ piece: clientWords(piece) })));
+  const at = homeOf(held.talks)?.rows ?? back.map(homeOf).find(Boolean)?.rows;
+  if (v.settled !== true || !closeSentBack(held.talks, () => true,
+    'the new piece', at)) return false;
+  await held.save?.();
+  return true;
+}
+
 /** The piece as it may be shown. `check(piece)` -> why it is refused;
  * `mend(piece, why)` -> the writer's new one; `say` the seats' calls;
  * `held` { talks, piece, save }. The talk is settled first; then the
@@ -141,6 +159,7 @@ export async function settleWishes(piece, { check, mend, say, held = {},
   let why = await check(cur);
   const open = talkProblems(held.talks).length > 0;
   if (!why.length && !open) return cur;
+  if (!why.length && await takenBack(held, cur, say)) return cur;
   const set = async (next) => {
     cur = held.piece = next;
     await held.save?.();
