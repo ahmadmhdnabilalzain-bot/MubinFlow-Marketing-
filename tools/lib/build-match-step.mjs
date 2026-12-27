@@ -69,7 +69,7 @@ async function compare(file, jobNumber, deps) {
     role: 'creative-director', service: 'website', root: deps.jobsRoot,
     spend: order.spend }, () => deps.ask(a));
   const entry = await compareBuild(order, file, { version },
-    { ask, capture: deps.capture, model: deps.model });
+    { ask, capture: deps.capture, model: deps.model, seen: deps.seen });
   writeOrder(file, fileMatch(readOrder(file), entry));
   return entry;
 }

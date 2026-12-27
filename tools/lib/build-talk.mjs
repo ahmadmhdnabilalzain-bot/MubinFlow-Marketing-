@@ -74,9 +74,11 @@ function seatsOf({ file, jobNumber, deps }) {
   // a ruling call that throws is an unanswered ask, as silence is
   // other words than approved: hard by code, no seat is asked
   const lift = async (...a) => {
-    const lost = await missingWords(readOrder(file), file);
-    return (lost ? neverLifted(`the approved words "${lost}" are not seen `
-      + 'on the built page') : liftSeat(say))(...a);
+    const why = await missingWords(readOrder(file), file,
+      { read: deps.seen }).then((w) => w && `the approved words "${w}" are `
+      + 'not seen on the built page', (e) => 'the approved words cannot be '
+      + `read on the built page: ${e.message}`);
+    return (why ? neverLifted(why) : liftSeat(say))(...a);
   };
   return { say, lift,
     rule: (t) => say(t.ruler, `${t.ruler === t.asker ? FINAL

@@ -2,7 +2,7 @@
 // as a visitor sees it: where it does not show them, whole words and whole
 // figures, the difference is no matter of taste, whatever a seat calls it.
 // Case, spaces and punctuation do not count. A page that cannot be read
-// shows nothing.
+// is no answer.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
@@ -31,23 +31,24 @@ export function approvedWords(order, concept) {
 
 const ARABIC = /\p{Script=Arabic}/u;
 
-/** The first approved headline its home page (Arabic words: the Arabic one,
- * where the build has it) does not show at both widths; undefined where all
- * show, or none is approved. No build or no readable page: not shown. */
-export async function missingWords(order, file, read = seenText) {
-  const concept = list(order.buildMatch).at(-1)?.concept;
+/** The first headline approved for `concept` that its home page (Arabic
+ * words: the Arabic one, where the build has it) does not show at both
+ * widths; undefined where all show, or none is approved. Throws where no
+ * page can be read: that is no answer, and never a pass. */
+export async function missingWords(order, file,
+  { concept = list(order.buildMatch).at(-1)?.concept,
+    read = seenText } = {}) {
   const words = approvedWords(order, concept);
   if (!words.length) return undefined;
   const build = buildOf(order, file);
-  if (!build) return words[0];
+  if (!build) throw new Error('the order has no built page');
   const dir = path.resolve(path.dirname(file), build.dir);
   const home = (lang, else_) =>
     (fs.existsSync(path.join(dir, lang, 'index.html')) ? `${lang}/` : else_);
   const english = home('en', '');
   const arabic = home('ar', english);
   const pageOf = (w) => (ARABIC.test(w) ? arabic : english);
-  const seen = await read(dir, [...new Set(words.map(pageOf))])
-    .catch(() => ({}));
+  const seen = await read(dir, [...new Set(words.map(pageOf))]);
   return words.find((w) => !(seen[pageOf(w)]?.length
     && seen[pageOf(w)].every((t) => spaced(t).includes(spaced(w)))));
 }

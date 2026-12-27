@@ -38,6 +38,18 @@ function readSeen() {
 const capture = (file) => import(new URL(
   `../../packages/web-capture/src/${file}.ts`, import.meta.url).href);
 
+/** Scrolls through to the end and back, as a reader does, so that what is
+ * shown on arrival is shown; then the page settles. */
+async function reveal(page) {
+  const { walkInner, slowScroll, toTop } = await capture('scroll');
+  const step = Math.round((page.viewportSize()?.height ?? 800) / 2);
+  await walkInner(page, step, 120, 15000);
+  await slowScroll(page, { stepPx: step, pauseMs: 120, maxMs: 15000,
+    maxHeight: 30000 });
+  await toTop(page);
+  await page.waitForTimeout(500);
+}
+
 async function readOne(scene, browser, url, size, gate) {
   const sc = await scene.openPage(browser, { allowLocal: true }, url, size,
     ['127.0.0.1'], gate, 30000);
@@ -45,7 +57,7 @@ async function readOne(scene, browser, url, size, gate) {
     if (sc.status !== 200) return '';
     await sc.page.waitForLoadState('networkidle', { timeout: 4000 })
       .catch(() => undefined);
-    await sc.page.waitForTimeout(500);
+    await reveal(sc.page);
     return await sc.page.evaluate(readSeen);
   } finally { await sc.context.close().catch(() => undefined); }
 }

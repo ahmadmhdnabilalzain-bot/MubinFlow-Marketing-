@@ -107,6 +107,19 @@ for (const [name, built] of [
   });
 }
 
+const low = `<div style="height:3000px"></div>`
+  + `<h2 id="r" style="opacity:0;transition:opacity 20s">${HEAD}</h2>`
+  + `<div style="height:3000px"></div>`;
+const reveal = `<script>new IntersectionObserver((all, o) => all.forEach(`
+  + `(e) => { if (!e.isIntersecting) return; e.target.style.opacity = 1;`
+  + ` o.disconnect(); })).observe(document.getElementById('r'))</script>`;
+
+test('words revealed on scroll are seen once the page is scrolled',
+  async () => {
+    assert.equal(await lost(HEAD, { 'index.html': low + reveal }), undefined);
+    assert.equal(await lost(HEAD, { 'index.html': low }), HEAD);
+  });
+
 test('Arabic: a longer word is another word', async () => {
   assert.equal(await lost(AR, h1(`${AR}ا`)), AR);
 });
@@ -131,10 +144,11 @@ test('English is read on en/ where the root only sends on', async () => {
 test('a page that cannot be read is never a pass', async () => {
   const w = approved(HEAD, HEAD);
   const order = { ...read(w.file), buildMatch: [{ concept: 'c-1' }] };
-  const broken = async () => { throw new Error('no browser'); };
-  assert.equal(await missingWords(order, w.file, broken), HEAD);
+  const read_ = async () => { throw new Error('no browser'); };
+  await assert.rejects(missingWords(order, w.file, { read: read_ }),
+    /no browser/);
   fs.rmSync(path.join(path.dirname(w.file), 'build'), { recursive: true });
-  assert.equal(await missingWords(order, w.file), HEAD);
+  await assert.rejects(missingWords(order, w.file), /no built page/);
 });
 
 test('both seats call other words taste: "stands" lifts nothing, one row',
