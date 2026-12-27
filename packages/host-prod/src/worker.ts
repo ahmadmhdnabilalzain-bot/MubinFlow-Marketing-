@@ -21,7 +21,7 @@ import { jobPorts } from "./job-ports";
 import { wiringOf } from "./runner-wiring";
 import type { RunnerWiring } from "./runner-steps";
 import { serviceHost } from "./service-host";
-import { OPERATOR_BOOKS } from "@payroll/marketing-worker-service";
+import { MARKETING_OPERATOR_BOOKS } from "@payroll/marketing/marketing";
 import { unitStopped } from "./stopped";
 
 const MIN = 60_000;
@@ -37,7 +37,7 @@ export async function putPasses(h: ProdHost, now = h.time.ms()) {
     key: `alert:${slot.slice(0, 16)}` });
   const all = await h.ports.store.operatorViewClientIds();
   if (!all.ok) return 0;
-  const books = new Set([...OPERATOR_BOOKS, h.config.holder]);
+  const books = new Set([...MARKETING_OPERATOR_BOOKS, h.config.holder]);
   const clients = all.clients.filter((c) => !books.has(c));
   for (const client of clients) {
     await h.queue.enqueue({ client, kind: "alarm-pass",

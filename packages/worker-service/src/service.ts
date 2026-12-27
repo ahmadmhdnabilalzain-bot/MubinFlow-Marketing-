@@ -13,6 +13,7 @@ import { tellUnstarted } from "./order-begun";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
+  MARKETING_OPERATOR_BOOKS,
   marketingConsentDue, marketingMakePosts, marketingPublishingLog,
   marketingSilenceSweep, type MarketingSecondSeat,
 } from "@payroll/marketing/marketing";
@@ -65,10 +66,6 @@ export type TickReport = {
 };
 
 type Slots = { free: number; active: Set<Promise<void>> };
-
-/** The operator's own books hold records, but are never a client. */
-export const OPERATOR_BOOKS: readonly string[] = ["operator",
-  "operator-own"];
 
 export function createService(o: ServiceOptions) {
   const settings = serviceSettings(o.settings);
@@ -264,7 +261,8 @@ export function createService(o: ServiceOptions) {
       await keep.beat(now.at, { state: "idle", lastError: all.message });
       return report;
     }
-    const clients = all.clients.filter((c) => !OPERATOR_BOOKS.includes(c));
+    const clients = all.clients
+      .filter((c) => !MARKETING_OPERATOR_BOOKS.includes(c));
     report.clients = clients.length;
     const work: ClientWork[] = [];
     const busy = new Set(await host.busy?.().catch(() => []) ?? []);
