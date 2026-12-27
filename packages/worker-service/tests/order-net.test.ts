@@ -221,4 +221,32 @@ describe("what counts as cared for", () => {
       expect(await r.open()).toHaveLength(0);
       expect(await quiet({ ...still, step: "payment" })).toBe(true);
     });
+
+  it("a healthy order raises no row over forty days: a pick lock, a month "
+    + "being made, a shown piece in its window", async () => {
+    for (const [kind, rec, days] of [
+      ["website-order", { step: "pick-lock", since: at(0), until: at(40),
+        waiting: { who: "time", why: "pick lock" } }, 40],
+      ["social-order", social([piece("held", "todo")],
+        { made: false, making: { deadline: at(1), total: 1, made: 0 } }), 1],
+      ["ads-order", { step: "running", since: at(0), failures: {}, held: {},
+        creatives: {}, plan: { startDate: at(11) } }, 40],
+    ] as const) {
+      const r = rig();
+      await r.put(kind, rec);
+      for (let d = 0; d < days; d += 1) await r.day(d);
+      expect(await r.rows(), kind).toHaveLength(0);
+    }
+  });
+
+  it("says it is the client's turn where only they are waited on",
+    async () => {
+      const r = rig();
+      await r.put("website-order", { step: "approve", since: at(0),
+        waiting: { who: "client", why: "approve" } });
+      await r.day(4);
+      expect((await r.rows())[0]!.clientWords).toBe(
+        "We are waiting for your answer (order o1).");
+    });
 });
+

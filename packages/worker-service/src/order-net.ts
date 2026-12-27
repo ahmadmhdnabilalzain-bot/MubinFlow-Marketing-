@@ -38,14 +38,17 @@ const clear: Held = { stuck: [], client: null };
 const stuck = (name: string): Held => ({ stuck: [name], client: null });
 const client = (since: unknown): Held =>
   ({ stuck: [], client: typeof since === "string" ? since : "" });
+const YOURS = ", your answer";
 const BEFORE_PAYMENT = ["intake", "logo-job", "brief-confirm", "payment"];
 const flow = {
   unpaid: (r: Rec) => BEFORE_PAYMENT.includes(r.step ?? ""),
   ended: (r: Rec) => r.closed === true || r.done === true
     || r.delivered === true,
 };
-const website: Kind = { ...flow, held: (r) => {
+const website: Kind = { ...flow, held: (r, now) => {
   const o = r as unknown as OrderRecord;
+  // the pick lock
+  if (o.until && Date.parse(o.until) > now) return clear;
   return o.waiting?.who === "client" || !o.waiting && isClientStep(o.step)
     ? client(o.since) : stuck(o.step);
 } };
@@ -76,6 +79,11 @@ const social: Kind = { ...flow, held: (r, now) => {
         .sort()[0] ?? "";
     } else out.stuck.push(p.id);
   }
+  // a month being made is shown by the end of its making window
+  const making = o.making && !o.making.shownAt
+    && Date.parse(o.making.deadline) > now;
+  if (making && !(o.pieces ?? []).some((p) => p.status === "held"
+    && (p.check === "unprepared" || p.check === "returned"))) return clear;
   if (o.pieces?.length) {
     const ready = o.pieces.every((p) => p.status === "approved");
     return ready ? stuck("delivery") : out;
@@ -209,7 +217,9 @@ async function one(e: JobEnv, client: string, order: string,
   if (open && row.figures.startsWith(said)) return;
   // the same row, with how often it has been opened
   const times = row ? (row.history?.length ?? 0) + (open ? 1 : 2) : 1;
-  await marketingHeldAlarm(store, client, rowOf(order), `order ${order}`,
+  // the client's own line says whose turn it is
+  await marketingHeldAlarm(store, client, rowOf(order),
+    held.stuck.length ? `order ${order}` : `order ${order}${YOURS}`,
     marketingShown(times > 1 ? `${said} (time ${times})` : said, 400), at,
     "run", undefined, "step-stuck");
 }

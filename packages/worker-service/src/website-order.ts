@@ -117,6 +117,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         ahead: [...(st.ahead ?? [])] };
     }
     if (st.until !== undefined) {
+      rec = { ...rec, until: st.until };
       await keep(e, k, rk, rec, waitedFor(st));
       out.push({ job: `website-order:${order}`, slot: st.step,
         state: "waiting-time" });
