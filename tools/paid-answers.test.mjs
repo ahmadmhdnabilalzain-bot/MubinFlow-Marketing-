@@ -9,6 +9,7 @@ import { writeCap, withUsage } from './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
 import { answeredMedia, command, hasFile, hasSound }
   from './lib/paid-answers.mjs';
+import { endSilentAsks } from './lib/ask-over.mjs';
 import { HAVE_ASK, RULE_ASK } from './lib/talks.mjs';
 import { FORM } from './lib/talk-say.mjs';
 import { readAnswer } from './lib/gen-loop-answer.mjs';
@@ -30,6 +31,14 @@ const model = a[a.indexOf("--model") + 1];
 let inp = "";
 process.stdin.on("data", (d) => (inp += d));
 process.stdin.on("end", () => {
+  const away = !fs.existsSync(${JSON.stringify(path.join(dir, 'back'))});
+  if (away && inp.includes("SILENT")) {
+    // an overloaded service: what claude says when it can give no answer
+    console.log(JSON.stringify({ type: "result", is_error: true,
+      api_error_status: 529, result: "overloaded", session_id: "s",
+      usage: {} }));
+    return;
+  }
   fs.appendFileSync(${JSON.stringify(calls)}, "x");
   const n = fs.readFileSync(${JSON.stringify(calls)}, "utf8").length;
   const said = JSON.parse(inp).message.content.at(-1).text;
@@ -235,3 +244,33 @@ test('two asks at once: what one refuses is its own, not the other\'s',
       at('s'))));
     assert.equal(n, 0);
   });
+
+test('a seat with no answer keeps its mark: asked twice, then its clock',
+  async (t) => {
+    t.mock.timers.enable({ apis: ['Date'],
+      now: Date.parse('2026-12-01T06:00:00Z') });
+    const asks = ['SILENT bakery.'].map((task) =>
+      () => command(() => ask({ task })));
+    for (const one of asks) {
+      for (let n = 0; n < 4; n += 1) {
+        await assert.rejects(one(), { noAnswer: true });
+      }
+    }
+    fs.writeFileSync(path.join(dir, 'back'), '');
+    t.mock.timers.setTime(Date.parse('2026-12-09T06:00:00Z'));
+    for (const one of asks) assert.equal((await spent(one))[0], 1);
+  });
+
+test('a silent ask ended at delivery is never asked again', async () => {
+  fs.rmSync(path.join(dir, 'back'), { force: true });
+  const one = () => command(() => ask({ task: 'SILENT cake.' }));
+  for (let n = 0; n < 2; n += 1) {
+    await assert.rejects(one(), { noAnswer: true });
+  }
+  endSilentAsks(path.join(process.env.MF_JOBS_ROOT, 'internal',
+    'INT-kept'));
+  fs.writeFileSync(path.join(dir, 'back'), '');
+  const was = bought();
+  await assert.rejects(one(), (e) => Boolean(e.held));
+  assert.equal(bought(), was);
+});

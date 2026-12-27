@@ -328,6 +328,7 @@ async function one(c: Ctx) {
   await noteUnread(c.e.records, c.client, c.unread, c.at);
   c.rec.answerHours = answerOf(c);
   await teamChanges(c);
+  await letGo(c);
   if (c.rec.closed || c.rec.done
     || await isSocialClosed(c.e.records, c.client, c.order)) return;
   if (!f.briefConfirmed) return waitsOnClient(c, "intake");
@@ -411,6 +412,13 @@ async function finish(c: Ctx, was: boolean, complete: boolean) {
   }
   await watchUndelivered(c);
   await save(c);
+  await letGo(c);
+}
+
+/** A delivered order's left waits are ended, on each tick: a run that
+ * stopped after the delivery finishes it here, delivering nothing. */
+async function letGo(c: Ctx) {
+  if (c.rec.delivered) await c.p.over?.(c.client, c.order);
 }
 
 /** Takes each social order of a client forward as far as it goes. */

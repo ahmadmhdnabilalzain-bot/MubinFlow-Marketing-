@@ -7,7 +7,7 @@ import { talkProblems, talksAt } from './talks.mjs';
 import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { heldKeptFilm } from './social-film-kept.mjs';
-import { dropRows, heldAt, pieceRows, releasePiece }
+import { askedRowsOver, dropRows, heldAt, pieceRows, releasePiece }
   from './social-held.mjs';
 import {
   filesOf, isFilm, motionReasons, sameMotion, seatFacts
@@ -194,5 +194,6 @@ export function seniorSeam(k) {
     throw e;
   });
   return { senior: judged,
-  release: async (c, o, said) => releasePiece(dir(c, o), jobOf(o), said) };
+  release: async (c, o, said) => releasePiece(dir(c, o), jobOf(o), said),
+  over: async (c, o) => askedRowsOver(jobDir(jobsRoot, jobOf(o))) };
 }

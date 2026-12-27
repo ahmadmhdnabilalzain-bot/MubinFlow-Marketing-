@@ -315,6 +315,8 @@ export interface SocialOrderPorts {
   release?(client: string, order: string,
     said: { matter: string; words: string; by: string;
       clock?: boolean }): Promise<void>;
+  /** The order is delivered: what still waits on it is let go. */
+  over?(client: string, order: string): Promise<void>;
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;

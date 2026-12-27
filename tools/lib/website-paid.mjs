@@ -83,6 +83,16 @@ const renderOnce = (kept) => async (of, render) => {
   return r;
 };
 
+/** A reading of the words kept, so a silent render asks no seat again. */
+const readOnce = (kept) => async (of, ask) => {
+  const key = sha(['reading', of]);
+  const have = kept.read(key);
+  if (have) return have.text;
+  const text = await ask();
+  kept.write(key, { text });
+  return text;
+};
+
 export const refsKey = (refs) => refs.map((r) => sha(
   Buffer.from(r.bytes).toString('base64')));
 
@@ -102,10 +112,12 @@ function onOrder(orderFile, made) {
 export const forgetPaid = (orderFile, step) => store(orderFile, step).clear();
 
 /** Runs one maker over what it paid for before. `make({ ask, render })`
- * returns the maker's result. */
+ * returns the maker's result; `reading(of, ask)` keeps a prompt's second
+ * reading. */
 export async function paidOnce(orderFile, step, make) {
   const kept = store(orderFile, step);
-  const tools = { ask: askOnce(kept, new Map()), render: renderOnce(kept) };
+  const tools = { ask: askOnce(kept, new Map()), render: renderOnce(kept),
+    reading: readOnce(kept) };
   // filed since: a new make of this step is asked afresh
   if (orderFile && onOrder(orderFile, kept.read(MADE))) kept.clear();
   try {

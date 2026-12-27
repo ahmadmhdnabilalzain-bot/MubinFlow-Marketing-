@@ -22,6 +22,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { printOf } from './ask-print.mjs';
+import { noTry } from './social-order-terms.mjs';
 import { isSilence } from './seat-silence.mjs';
 import { diedAsking, fileRow, later, refuse, released, rowOff, sentMark }
   from './paid-row.mjs';
@@ -144,6 +145,8 @@ function filed(s, dir, print, free, renew, c) {
   let rec = fs.existsSync(file) ? onFile(file) : null;
   if (rec?.state === 'sent') rec = diedAsking(file, s.run, rec, dir, c);
   if (!rec || rec.state === 'spoken') return null;
+  // ended with its order's delivery: never asked again
+  if (rec.state === 'closed') throw later(c, rec.matter);
   // its row released: exactly one more is bought, at once
   if (rec.matter && rec.state !== 'accepted'
     && released(dir, c.job, rec.matter)) return null;
@@ -210,6 +213,7 @@ async function asked(s, dir, print, pay, how, question, task) {
     // a held run sent nothing; a refused key or credit bought nothing
     if (e.held || e.account || question) entry.undo();
     else refuse(Object.assign(entry, { silent: isSilence(e) || undefined }));
+    if (isSilence(e)) noTry(path.join(dir, 'words'));
     throw e;
   }
   // an answer that came and is refused counts, whether the check says no

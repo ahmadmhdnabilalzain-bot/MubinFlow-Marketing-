@@ -161,6 +161,8 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
       const why = unmade || piece.design?.failed ? '' : kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };
     } catch (e) {
+      // a silence is the order's clock's to run again: thrown on
+      if (e.noAnswer) throw e;
       // a comment not read yet holds the piece: no failed make
       return { ok: false, message: String(e.message),
         ...(e.held && { code: 'held', held: [e.held] }) };

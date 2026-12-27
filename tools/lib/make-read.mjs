@@ -1,5 +1,6 @@
 // The business read of an order (LEDGER 4jz): written by the strategist,
 // checked against the record (am-4, am-5), signed by the account manager.
+import { silentRow } from './silent-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -22,9 +23,12 @@ import { MARKETING_TALK_ROUNDS as ROUNDS }
 
 const rowOf = (file) => ({ file, matter: 'make-read/business-read' });
 
-const tell = (fileName, base, seat, why) => gateRow({ ...rowOf(fileName),
-  job: base.order.jobNumber, seat, why: `the business read was not made: ${
-    seat}: ${why}. Once it can run, make it again: ${commandNow()} #` });
+/** `silent`: the seat gave no answer, so the order's clock asks again. */
+const tell = (fileName, base, seat, why, silent) => gateRow(
+  (silent ? silentRow : (r) => r)({ ...rowOf(fileName),
+    job: base.order.jobNumber, seat,
+    why: `the business read was not made: ${seat}: ${why}. Once it can `
+      + `run, make it again: ${commandNow()} #` }));
 
 /** A read the writer could not give right: said, and on the order's row. */
 function unusable(fileName, base, faults) {
@@ -39,10 +43,10 @@ async function seatRun(fileName, base, seat, run) {
   try {
     r = await run();
   } catch (e) {
-    tell(fileName, base, seat, e.message);
+    tell(fileName, base, seat, e.message, true);
     throw e;
   }
-  if (!r.ok) tell(fileName, base, seat, r.why);
+  if (!r.ok) tell(fileName, base, seat, r.why, true);
   return r;
 }
 

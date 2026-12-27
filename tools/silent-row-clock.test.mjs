@@ -47,3 +47,50 @@ test('every held row without a clock is one that is listed', () => {
     'tools/fixtures/rows-without-clock.json'), 'utf8')).files;
   assert.deepEqual(found, listed);
 });
+
+const IMPORTS =
+  /(?:from\s+|(?:import|from)\(\s*)['"](\.[^'"]+\.mjs)['"]/g;
+
+/** Every tool the runner loads or spawns, and all they import. */
+function runnerReach() {
+  const named = tsSources().flatMap((f) =>
+    [...fs.readFileSync(path.join(ROOT, f), 'utf8')
+      .matchAll(/tools\/[\w/-]+\.mjs/g)].map((m) => m[0]));
+  const seen = new Set();
+  const walk = (file) => {
+    const at = path.join(ROOT, file);
+    if (seen.has(file) || !fs.existsSync(at)) return;
+    seen.add(file);
+    for (const m of fs.readFileSync(at, 'utf8')
+      // a static import, a dynamic one, or a command's own lazy `from(`
+      .matchAll(IMPORTS)) {
+      walk(path.posix.join(path.posix.dirname(file), m[1]));
+    }
+  };
+  named.forEach(walk);
+  return seen;
+}
+
+const tsSources = () => ['host-prod', 'worker-service', 'site-deploy']
+  .flatMap((p) => fs.readdirSync(path.join(ROOT, 'packages', p, 'src'),
+    { recursive: true }).map(String).filter((f) => f.endsWith('.ts'))
+    .map((f) => `packages/${p}/src/${f}`));
+
+test('a clock flag stands only where the runner comes to fire it', () => {
+  const reach = runnerReach();
+  const flagged = sources('tools').filter((f) =>
+    f !== 'tools/lib/silent-row.mjs' && /\bsilentRow\b/.test(
+      fs.readFileSync(path.join(ROOT, f), 'utf8')));
+  assert.ok(flagged.length > 0);
+  assert.deepEqual(flagged.filter((f) => !reach.has(f)), []);
+});
+
+test('a row of a command run by hand says the command', () => {
+  const { handRun } = JSON.parse(fs.readFileSync(path.join(ROOT,
+    'tools/fixtures/rows-without-clock.json'), 'utf8'));
+  for (const [file, command] of Object.entries(handRun)) {
+    const code = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.ok(code.includes(command), `${file} names "${command}"`);
+    assert.ok(!/\bsilentRow\b/.test(code), `${file} has no clock`);
+  }
+});

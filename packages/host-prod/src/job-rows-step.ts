@@ -126,6 +126,26 @@ async function carry(h: ProdHost, client: string, subject: string,
   if (!w.ok) throw new Error(w.message);
 }
 
+/** A wait ended by its order's delivery closes with the reason filed
+ * beside its list (ask-over.mjs). */
+async function closeEnded(h: ProdHost, client: string, file: string,
+  list: string) {
+  const at = path.join(folderOf(list), "closed.json");
+  if (!fs.existsSync(at)) return;
+  for (const r of JSON.parse(fs.readFileSync(at, "utf8")) as
+    (Row & { why: string })[]) {
+    // the order says whose the row is, as when it was raised
+    const owner = client === OWN && r.order
+      ? await ownerOfJob(h, r.order) ?? OWN : client;
+    const got = await h.ports.store.get(owner, "alarm",
+      `talk-held/${rowsPrefix(file)}${r.order} ${r.matter}`);
+    if (!got.ok || got.record.closedAt) continue;
+    const w = await h.ports.store.replace(owner, "alarm", { ...got.record,
+      closedAt: h.time.iso(), closedWhy: r.why }, got.version);
+    if (!w.ok) throw new Error(w.message);
+  }
+}
+
 /** Raises each row's alarm; their subjects go into `live`. A list that
  * cannot be read keeps what it told: its prefix goes into `live`. */
 async function tell(h: ProdHost, root: string, file: string,
@@ -151,6 +171,7 @@ async function tell(h: ProdHost, root: string, file: string,
       { ...record, closedAt: h.time.iso() }, version);
     if (!w.ok) throw new Error(w.message);
   }
+  await closeEnded(h, client, file, path.join(root, file));
   for (const r of rows) {
     if (r.kind !== "held" || !r.at) continue;
     const job = r.order ?? "job unknown";
