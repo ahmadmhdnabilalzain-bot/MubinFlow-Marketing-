@@ -163,6 +163,9 @@ for (const [name, change] of Object.entries(UNSEEN)) {
     assert.equal(got.outcome, 'fail');
     assert.ok(got.cd.piece.copy.includes(SAYS), got.cd.piece.copy.join());
     assert.deepEqual(got.cd.counts.invented, ['40']);
+    // the builder is told why, not only the judge's note
+    assert.match(done.returns.join(' | '),
+      /creative director: the number 40 is not in the brief/);
     assert.equal(pageReviewDue(o), true);
   });
 }

@@ -4,7 +4,6 @@
 // when the campaign's pause is confirmed. A raised budget may be declined
 // with words. Money over the budget is told again by the clock, and a
 // declared figure is checked against what the campaign then spends.
-import { createHash } from "node:crypto";
 import {
   marketingHeldAlarm, marketingHeldOver,
 } from "@payroll/marketing/marketing";
@@ -23,12 +22,9 @@ import {
   countsLive, settle, switchKey, SWITCH, wanted, want, type Switch,
 } from "./ads-switch";
 import type { JobEnv } from "./jobs";
+import { budgetSubject } from "./row-order";
 
 const WHAT = "your ad budget";
-const subjectOf = (order: string, x: AdsPlatform | "closed") => "ads budget "
-  + createHash("sha256").update(`${order}/${x}`).digest("hex")
-    .slice(0, 16);
-
 const rowOf = (e: JobEnv, client: string, subject: string) =>
   e.host.ports.store.get(client, "alarm", `talk-held/${subject}`);
 
@@ -157,7 +153,7 @@ async function stoppedRow(r: AdsRun, c: Switch, subject: string,
 /** One campaign's row; true where it spends over what is allowed. */
 async function oneRow(r: AdsRun, was: AdsPlatformPlan,
   next: AdsPlatformPlan | undefined, rs: RunState | null | undefined) {
-  const x = was.platform, subject = subjectOf(r.order, x);
+  const x = was.platform, subject = budgetSubject(r.order, x);
   const aed = next?.dailyAed ?? 0, before = r.s.agreed?.[x]?.aed;
   if (before !== aed) (r.s.agreed ??= {})[x] = { aed, at: r.at };
   await declared(r, subject, x);
@@ -224,7 +220,7 @@ export async function closedRaise(e: JobEnv, p: AdsPorts, client: string,
 export async function budgetClosed(e: JobEnv, p: AdsPorts,
   campaigns: Switch[], at: string, raise: Raise | undefined) {
   const { client, order, platform: x } = campaigns[0]!;
-  const subject = subjectOf(order, x);
+  const subject = budgetSubject(order, x);
   if (!(await rowOf(e, client, subject)).ok) return false;
   const each = await Promise.all(campaigns.map((c) => confirmed(p, c)));
   if (each.every(Boolean)) {
@@ -243,7 +239,7 @@ export async function budgetClosed(e: JobEnv, p: AdsPorts,
  * carries it, one row says a new order is needed. */
 export async function raisedAfterClose(e: JobEnv, client: string,
   order: string, raise: Raise | undefined, at: string) {
-  const subject = subjectOf(order, "closed");
+  const subject = budgetSubject(order, "closed");
   if (!raise) {
     return endRow(e, client, subject, "no raise is left to see to", at);
   }

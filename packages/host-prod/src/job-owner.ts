@@ -4,6 +4,8 @@
 // owner not found is never our own client by default (LEDGER 5ef).
 import { jobNorm, orderJobNames }
   from "@payroll/marketing-worker-service";
+import { ownOrderClient }
+  from "@payroll/marketing-worker-service/own-order";
 import type { ProdHost } from "./build";
 
 const OF_CLIENT = ["intake", "team", "read-back", "mail"];
@@ -33,6 +35,8 @@ async function holds(h: ProdHost, client: string, job: string) {
  * one, can be it. */
 export async function ownerOfJob(h: ProdHost, job: string):
   Promise<string | undefined> {
+  const own = ownOrderClient(job);
+  if (own) return own;
   const all = await h.ports.store.operatorViewClientIds();
   if (!all.ok) throw new Error("the clients could not be listed");
   const found: string[] = [];

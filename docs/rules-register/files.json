@@ -27158,7 +27158,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/chat-talk-clock.test.ts",
-    "packages/host-prod/tests/job-rows.test.ts"
+    "packages/host-prod/tests/job-rows-age.test.ts"
    ]
   },
   {
@@ -30655,12 +30655,11 @@
     "packages/marketing/src/marketing/services/orchestrator-f",
     "igures.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** A step key is a task key of 80 at most; an asking adds ",
-    "`-askN`. */ ⏎ // take waits for a person, never for an ",
-    "agent"
+    "`-askN`. */ ⏎ // already made, never a new one"
    ],
    "check": "code",
    "evidence": [
@@ -30834,10 +30833,13 @@
    "check": "code",
    "evidence": [
     [
+     "packages/marketing/tests/marketing/services/alarm-one-ta",
+     "sk.test.ts"
+    ],
+    [
      "packages/marketing/tests/marketing/services/alarm-step-k",
      "ey.test.ts"
-    ],
-    "packages/marketing/tests/marketing/services/m2a-return.test.ts"
+    ]
    ]
   },
   {
@@ -31991,12 +31993,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/alarm-step-k",
-     "ey.test.ts"
+     "packages/marketing/tests/marketing/services/alarm-one-ta",
+     "sk.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/alarm-writer",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/alarm-step-k",
+     "ey.test.ts"
     ]
    ]
   },
