@@ -87,15 +87,18 @@ export function followRows(order, job, now) {
   const before = JSON.stringify(order.approvals ?? []);
   const mine = (order.talks ?? [])
     .filter((t) => t.id.startsWith('hand-over/'));
-  const stays = (t) => held(t)
+  // a finding handed back at a release is owed until new work meets it
+  const owed = (t) => t.back && waits(t);
+  const stays = (t) => held(t) || owed(t)
     || (has(t) && (unlifted(t) || keptRefused(t)));
   // a ruling filed before lifting was asked holds, and its row says so
-  for (const t of mine.filter((x) => stays(x) && !held(x)
+  for (const t of mine.filter((x) => stays(x) && !held(x) && !owed(x)
     && !unlifted(x))) {
     rowOn(order, { order: job, matter: t.id, seat: t.to,
       why: refusedWhy(t) });
   }
-  for (const t of mine.filter((x) => held(x) || (stays(x) && unlifted(x)))) {
+  for (const t of mine.filter((x) => held(x) || owed(x)
+    || (stays(x) && unlifted(x)))) {
     const own = () => order.approvals?.find((r) => r.matter === t.id
       && r.talk === t.id);
     const spoken = wasRuled(t) && waits(t);
