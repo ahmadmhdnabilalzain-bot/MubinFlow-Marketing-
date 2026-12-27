@@ -1,6 +1,7 @@
 // What a row calls the job of a folder, where no caller named one: the
 // order file's number, else our own internal job's (`jobs/internal/INT-…`),
-// else "job unknown". Never a guess from any other folder's name.
+// else a client's own record (`clients/C-…`), else "job unknown". Never a
+// guess from any other folder's name.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -14,6 +15,8 @@ export function jobName(dir) {
   } catch { /* no order that reads: the folder says what it can */ }
   const at = path.resolve(dir);
   const name = path.basename(at);
-  return path.basename(path.dirname(at)) === 'internal'
-    && /^INT-[\w-]+$/.test(name) ? name : NO_JOB;
+  const kind = path.basename(path.dirname(at));
+  // a client may write before any order: the row is on their own record
+  if (kind === 'clients' && /^C-\d+$/.test(name)) return name;
+  return kind === 'internal' && /^INT-[\w-]+$/.test(name) ? name : NO_JOB;
 }
