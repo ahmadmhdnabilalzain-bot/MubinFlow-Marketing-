@@ -10,6 +10,8 @@ const APP = 'apps/web/src/app';
 // Routes that send no agency work.
 const NOT_WORK = {
   'api/pay/callback/route.ts': 'a payment answer',
+  // says sign-in cannot be read: its own line, or a redirect
+  'away/route.ts': 'our own waiting line, no file',
   'api/v1/[...path]/route.ts': 'data, no file bytes of its own',
   'invoices/[client]/[number]/route.ts': 'the invoice',
   // shown before release so the team can judge it: a client's session
