@@ -9,7 +9,8 @@ import path from "node:path";
 import {
   query, type Options, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
-import { heardFrom } from "../../../tools/lib/seat-silence.mjs";
+import { heardFrom, isSilence }
+  from "../../../tools/lib/seat-silence.mjs";
 import { onStop, turnBeat } from "../../../tools/lib/turn-stop.mjs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
@@ -241,7 +242,8 @@ export function sdkSession(exe?: string,
       }
     } catch (e) {
       f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
-        error: e instanceof Error ? e.message : "failed" };
+        error: e instanceof Error ? e.message : "failed",
+        ...(isSilence(e) ? { silent: true as const } : {}) };
     }
     for (const d of [home, o.cwd!]) {
       rmSync(d, { recursive: true, force: true });

@@ -15,6 +15,7 @@ import { actOn, answered, finishPiece, finishTalks, heldTalks, judged, openOf,
   raise, readOpen, waiting } from './approval-talks.mjs';
 import { meetHandedBack } from './approval-back.mjs';
 import { handInWhy } from './hand-in.mjs';
+import { noAnswer } from './seat-silence.mjs';
 import { rowOn } from './held-file.mjs';
 
 export const ROADS = ['another-road', 'smaller-scope', 'ask-client'];
@@ -62,6 +63,9 @@ export function choiceOf(text) {
     ...(c.road === 'ask-client' ? { ar: c.ar.trim() } : {}) };
 }
 
+/** The seat child's exit where its client gave nothing. */
+export const SILENT_EXIT = 75;
+
 /** One metered call of the seat through tools/claude-seat.mjs. */
 export async function askSenior({ root, seat, job, artifact, task }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'second-read-'));
@@ -79,8 +83,13 @@ export async function askSenior({ root, seat, job, artifact, task }) {
       let err = '';
       p.stderr.on('data', (d) => (err += d));
       p.on('error', fail);
-      p.on('close', (c) => (c === 0 ? done()
-        : fail(new Error(err.slice(-300) || 'the call ran out of time'))));
+      p.on('close', (c) => {
+        if (c === 0) return done();
+        const words = err.slice(-300) || 'the call ran out of time';
+        // no code: it was stopped at the time limit, with no answer
+        return fail(c === null || c === SILENT_EXIT
+          ? noAnswer(words) : new Error(words));
+      });
     });
     return choiceOf(fs.readFileSync(at('out.md'), 'utf8'));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

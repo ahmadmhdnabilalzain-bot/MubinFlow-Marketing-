@@ -21,7 +21,8 @@ import { estimateSeatTokens, estimateSeatUsd } from
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, jobDir, withUsage } from "./lib/usage.mjs";
 import { accepts, answered, doorIn } from "./lib/paid-answers.mjs";
-import { choiceOf } from "./lib/second-read.mjs";
+import { choiceOf, SILENT_EXIT } from "./lib/second-read.mjs";
+import { faultOf, isSilence, noAnswer } from "./lib/seat-silence.mjs";
 import { withScope } from "./lib/judging-hold.mjs";
 import { loopConfig } from "./lib/gen-loop-config.mjs";
 import {
@@ -68,10 +69,21 @@ function claude(model, system, task) {
     p.stdout.on("data", (d) => (out += d));
     p.stderr.on("data", (d) => (err += d));
     p.on("error", reject);
-    p.on("close", (c) => c === 0 ? resolve(out)
-      : reject(new Error(`claude exited ${c}: ${(err || out).slice(-300)}`)));
+    p.on("close", (c) => c === 0 && out.trim() ? resolve(out)
+      : reject(endedBy(c, out, err)));
     p.stdin.end(task);
   });
+}
+
+/** A client that gave no result, as its error: nothing at all, or typed
+ * trouble that passes by itself, is silence (lib/seat-silence.mjs). */
+function endedBy(code, out, err) {
+  const words = `claude exited ${code}: ${(err || out).slice(-300)}`;
+  if (!`${out}${err}`.trim()) return noAnswer(words);
+  let got;
+  try { got = JSON.parse(out); } catch { return new Error(words); }
+  return got.is_error
+    ? faultOf(words, { status: got.api_error_status }) : new Error(words);
 }
 
 /** Who reads an answer before it is kept (`--read`). */
@@ -244,6 +256,6 @@ async function seat(a, d) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main(process.argv.slice(2)).catch((e) => {
     console.error(e.message);
-    process.exit(1);
+    process.exit(isSilence(e) ? SILENT_EXIT : 1);
   });
 }

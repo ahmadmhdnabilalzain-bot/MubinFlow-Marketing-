@@ -4,6 +4,7 @@
 // package runner that runs one agent step against both. Nothing here
 // judges: it runs the producing role's agent and reads what the host
 // kept. Run under tsx; the packages' TypeScript loads on first use.
+import { isSilence, noAnswer } from './seat-silence.mjs';
 import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
 import { barless } from './sector-bar-door.mjs';
@@ -228,6 +229,23 @@ const unitsOf = (end) => runUnits(end.usage);
  * jobNumber, runsDir }. `deps.session`: a model session (a test's); the
  * real one is the Claude Agent SDK's. Returns { ok, why, run, text,
  * costUsd, events, log }. */
+/** `inner`, noting in `silence` where the seat gave nothing: the runner
+ * keeps a failed run's words alone, so the mark is taken here. */
+function hearing(inner) {
+  const got = { silence: undefined };
+  got.session = { run: async (r) => {
+    try {
+      const end = await inner.run(r);
+      if (end.silent) got.silence = end.error;
+      return end;
+    } catch (e) {
+      if (isSilence(e)) got.silence = e.message;
+      throw e;
+    }
+  } };
+  return got;
+}
+
 export async function runStep(w, spec, deps = {}) {
   const { createRunner, sdkSession } = await import(
     pkg('runner/src/index.ts'));
@@ -252,7 +270,8 @@ export async function runStep(w, spec, deps = {}) {
     ?? sdkSession(process.env.MARKETING_RUNNER_CLAUDE);
   // every paid call is metered under the order's job number (LEDGER
   // 4la), also a job of our own (INT-): a task names a store job only
-  const session = metered(inner, spec, deps, lc);
+  const heard = hearing(metered(inner, spec, deps, lc));
+  const session = heard.session;
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
     // a real order, not a test's session: the search must be whole
@@ -265,6 +284,10 @@ export async function runStep(w, spec, deps = {}) {
   const tools = w.tools.forRun({ client: w.client, agent: spec.agent,
     task, step });
   const res = await runner.run(w.client, { task, tools });
+  // a seat that gave nothing is no failed step: the job runner asks again
+  if (heard.silence !== undefined) {
+    throw noAnswer(`${spec.agent}: ${heard.silence}`);
+  }
   const said = events.filter((x) => x.kind === 'message'
     && x.role === 'assistant').map((x) => x.text);
   const out = { events, log: path.relative(process.cwd(), sink.file),

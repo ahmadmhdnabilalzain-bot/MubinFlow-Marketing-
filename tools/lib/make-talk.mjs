@@ -8,6 +8,7 @@ import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
+import { isSilence } from './seat-silence.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { laid, markOf } from './really-changed.mjs';
 import { onNewWork, stopped, Refused } from './talk-ruling.mjs';
@@ -251,6 +252,8 @@ export function makeTalks(w, artifact, maker, base, deps,
   };
   const safely = async (fn) => {
     try { return await fn(); } catch (e) {
+      // silence is the job runner's to ask again, never a said refusal
+      if (isSilence(e)) throw e;
       return `make-talk: ${artifact}: ${e.message}`;
     }
   };
