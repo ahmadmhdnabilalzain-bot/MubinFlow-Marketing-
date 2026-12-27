@@ -1,5 +1,5 @@
 // The concept preview, 'door-refused', killed at each write,
-// part 1 of 5.
+// part 6 of 8.
 import { killTests } from './lib/preview-kill-kit.mjs';
 
-killTests('concept', ['door-refused'], 0, 5);
+killTests('concept', ['door-refused'], 5, 8);

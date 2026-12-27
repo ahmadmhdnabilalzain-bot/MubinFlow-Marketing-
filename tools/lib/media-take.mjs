@@ -25,6 +25,10 @@ export const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
 export const rulingsOf = (t) => t?.turns.filter((x) => x.kind === 'ruling')
   .length ?? 0;
 
+/** The rulings given on one piece, over all its talks. */
+export const pieceRulings = (talks, own) => talks
+  .filter((t) => t.id.startsWith(own)).reduce((n, t) => n + rulingsOf(t), 0);
+
 /** Each take is noted, as it is filed, with how many rulings stood then:
  * that order says whether it can answer one, whatever its file's time. */
 export function noteTake(file, a, rulings) {
@@ -38,8 +42,8 @@ export function noteTake(file, a, rulings) {
 
 /** A changed file is the maker's new take: it meets the ruling once the
  * one who asked says so in own words. The same file closes nothing. */
-export const newTake = (marks, a, say, review) => Object.assign(async (
-  order, t) => {
+export const newTake = (marks, a, say, review, rulings) => Object.assign(
+  async (order, t) => {
   const mark = `${marks}-${fileOf(t.id)}`;
   const now = takeOf(a.media);
   // only a take made after the ruling is a try on it; a take filed
@@ -47,7 +51,7 @@ export const newTake = (marks, a, say, review) => Object.assign(async (
   const noted = readKept(`${marks}-takes.json`, {})[now];
   const ruled = Date.parse(t.turns.findLast((x) => x.kind === 'ruling').at);
   const early = noted === undefined ? a.media.every((f) => fs.statSync(f, {
-    throwIfNoEntry: false })?.mtimeMs < ruled) : noted < rulingsOf(t);
+    throwIfNoEntry: false })?.mtimeMs < ruled) : noted < rulings();
   const seen = textAt(mark, 'take mark') ?? '';
   if (now === seen) return LATER;
   const keep = () => {

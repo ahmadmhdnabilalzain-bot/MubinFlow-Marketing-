@@ -25,6 +25,13 @@ export default async function probe() {
   await assert.rejects(sop({ talks: open, rework: async (_a, why) => {
     if (why[0].startsWith('Second read')) throw new Error('the maker failed');
   }, ask: seats({ 'managing-director': [back] }) }), /maker failed/);
+  const second = (t) => t.find((x) => x.channel === 'second-read');
+  // the second read's talk alone: no other open talk may hold for it
+  const block = trailProblems({ talks: [second(open)] }, ROW, matrix);
+  // the maker is back: the same command ends both talks it left open
+  await sop({ talks: open, prior: () => 1,
+    ask: seats({ 'managing-director': [ok] }) });
+  assert.deepEqual(open.filter((t) => t.state !== 'confirmed'), []);
   const good = [];
   await sop({ talks: good,
     ask: seats({ 'managing-director': [back, back, back, ok] }) });
@@ -36,8 +43,5 @@ export default async function probe() {
   // director, with the ruling had, then passes the document
   await step(() => over(() => [back]), heldWords(never),
     () => over((yes) => [yes], { prior: () => 3 }));
-  const of = (t) => t.find((x) => x.channel === 'second-read');
-  // the second read's talk alone: no other open talk may hold for it
-  return { block: trailProblems({ talks: [of(open)] }, ROW, matrix),
-    confirmed: of(good), third: of(never) };
+  return { block, confirmed: second(good), third: second(never) };
 }

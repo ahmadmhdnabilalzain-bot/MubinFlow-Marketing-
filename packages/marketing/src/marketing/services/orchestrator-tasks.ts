@@ -20,6 +20,7 @@ import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import { marketingSentBackWait } from "./sent-back-wait";
+import { marketingClientRow } from "./consent-row";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
@@ -192,6 +193,17 @@ export async function marketingEnsureTask(store: MarketingStore,
   return r.ok ? r : marketingRefuse("store-failed", r.message);
 }
 
+/** A submit task whose document is still sent back. */
+async function sentBackStill(tx: MarketingStoreOps, client: string,
+  task: MarketingTask) {
+  if (task.step !== "submit") return false;
+  const l = await tx.list(client, "document", (d) =>
+    d.envelope.artifact === task.artifact
+    && d.envelope.version === task.version && d.key === task.key
+    && d.envelope.status === "changes-requested");
+  return l.ok && l.records.length > 0;
+}
+
 async function decide(tx: Parameters<Parameters<
   MarketingStore["transaction"]>[1]>[0], client: string,
 task: MarketingTask, version: number, runs: number,
@@ -216,9 +228,15 @@ retries: number, now: string): Promise<Step> {
       blockedReason: reason, blockedAt: now },
     version);
     if (!w.ok) return marketingRefuse("store-failed", w.message);
-    return say({ kind: "stopped", task: task.id, first: true,
-      why: open ? `it was run ${runs} times and did not finish`
-        : "it ran and the step is still open" });
+    const why = open ? `it was run ${runs} times and did not finish`
+      : "it ran and the step is still open";
+    // a returned document that is held is the account manager's too
+    if (await sentBackStill(tx, client, task) && !await marketingClientRow(
+      tx as MarketingStore, client, `held ${task.id}`,
+      `The returned ${task.artifact} is held: ${why}.`, now)) {
+      return marketingRefuse("store-failed", "the row could not be filed");
+    }
+    return say({ kind: "stopped", task: task.id, first: true, why });
   }
   return say({ kind: "stopped", task: task.id, first: false,
     why: task.state === "cancelled" ? "it was cancelled" : "it waits" });
