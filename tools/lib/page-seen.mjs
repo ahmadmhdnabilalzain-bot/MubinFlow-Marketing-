@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
+import { pictureAtRest, STEADY } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
@@ -161,8 +162,8 @@ async function take({ browser, site, dir, shots }, name, size) {
     });
     const shot = path.join(shots,
       `${name.replaceAll('/', '_')}-${size.name ?? size.width}.png`);
-    const rest = sha(await page.screenshot({ fullPage: true,
-      animations: 'disabled', path: shot }));
+    const rest = sha(await pictureAtRest(page, () => page.screenshot({
+      fullPage: true, animations: 'disabled', path: shot })));
     const states = size.rest ? { found: [] }
       : await statesOf({ page, quiet: () => quiet(at) },
         (n) => shot.replace(/png$/, `state${n}.png`));
@@ -269,6 +270,8 @@ async function looked(job) {
       return await lookOnce(job);
     } catch (e) {
       const said = e.message.split('\n')[0];
+      // a page that never comes to rest is the page's own answer
+      if (e.unrested) return { cannot: said };
       if (!BROKE.test(said)) {
         return { cannot: `a page would not open: ${said}` };
       }
@@ -285,7 +288,7 @@ async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
   let browser;
   try {
     const { chromium } = await import('playwright');
-    browser = await chromium.launch();
+    browser = await chromium.launch({ args: STEADY });
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
     const one = await takeAll(at(), pages, lanes, taking);

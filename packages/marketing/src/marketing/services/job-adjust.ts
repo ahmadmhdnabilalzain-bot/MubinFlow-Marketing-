@@ -160,6 +160,10 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
   const by = { kind: "agent", id: MARKETING_BUILD_REVIEWER } as const;
   const had = await env.store.get(k.client, "step-record",
     marketingStepRecordKey({ jobNumber: k.job, ...rk }));
+  // passed already, the round not yet marked done: nothing to open again
+  if (had.ok && had.record.done && had.record.verdict === "approved") {
+    return marketingOk();
+  }
   const r = !had.ok
     ? await marketingStartJobStep(env, rk, by,
       marketingModelOf(MARKETING_BUILD_REVIEWER), 1)

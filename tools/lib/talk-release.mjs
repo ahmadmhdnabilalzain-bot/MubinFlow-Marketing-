@@ -3,6 +3,7 @@
 // taken away. A floor piece goes by its verdict file (talk-reopen.mjs),
 // which asks its maker; one still held keeps its row under a new time.
 // `said.clock`: nobody answered; a silent talk is only asked again.
+import { wakeMet } from './page-met-wait.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { paidDirFor } from './paid-jobs.mjs';
@@ -241,6 +242,7 @@ async function chatHeld(dir, matter, chat) {
  * `seats.chat` what a chat talk is asked with. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
+  if (!said.clock) wakeMet(orderFile, matter);
   // a paid send with no answer: the release lets one more go
   if (matter?.startsWith('paid:')) {
     releasePaid(matter, paidDirFor(path.dirname(orderFile)));

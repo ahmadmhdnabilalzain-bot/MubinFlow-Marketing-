@@ -116,8 +116,10 @@ async function keep(ctx, verdict, seen) {
 /** What the order keeps of one review: its outcome and the reviewer's
  * own words. */
 function seenOf(order, verdict) {
+  // a hard fail says why; else the director's own note on the art
+  const hard = verdict.cd.math?.hardFails ?? [];
   const why = [...verdict.notes.slice(1), ...(verdict.cd.pass ? []
-    : [`creative director: ${verdict.cd.notes.art}`])];
+    : [`creative director: ${hard.join('; ') || verdict.cd.notes.art}`])];
   const returns = why.length ? why : ['below the references'];
   return { record: buildRecordOf(order).stamp, outcome: verdict.outcome,
     at: uae(Date.now()), returns, words: verdict.outcome === 'pass'
@@ -148,7 +150,9 @@ async function review(ctx, order) {
   // a ruling owed is met only when the reviewer says so of this build
   const ruled = verdict.outcome === 'pass'
     ? await pageMet(ctx, seatOf(ctx)) : null;
-  if (ruled?.silent) return { wait: holdMet(ctx, stamp, verdict, had) };
+  if (ruled?.silent) {
+    return { wait: holdMet(ctx, ruled.talk, stamp, verdict, had) };
+  }
   endMet(ctx);
   if (ruled && !ruled.met) {
     verdict = { ...verdict, outcome: 'fail', notes: [...verdict.notes,

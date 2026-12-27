@@ -6,7 +6,7 @@ import {
 import { DESK, PHONE } from "../../contract/src/site-widths.mjs";
 import type { MarketingFiles } from "@payroll/marketing/marketing";
 import { chromium, type Browser, type Page } from "playwright-core";
-import { findChromium } from "./chromium";
+import { findChromium, quietBuild } from "./chromium";
 import { type GuardOptions } from "./guard";
 import { type Net } from "./net";
 import type { Door } from "./proxy";
@@ -69,8 +69,9 @@ export async function window(browser: Browser, view: MarketingSiteView) {
 
 /** The browser, locked to the door. */
 export async function launch(o: SiteLookOptions, door: Door) {
-  const exe = o.chromium ?? findChromium();
-  if (!exe) throw new Failed("no Chromium was found on this machine");
+  const found = o.chromium ?? findChromium();
+  if (!found) throw new Failed("no Chromium was found on this machine");
+  const exe = o.chromium ?? quietBuild(found);
   return chromium.launch({ executablePath: exe,
     args: lock(door.address) });
 }

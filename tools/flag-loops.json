@@ -315,6 +315,10 @@
   {"loop": "i < 6 && !rowsAt(file).length",
    "ends": ["the count in its head rises each pass: i"]}
  ],
+ "tools/lib/lift-ask.mjs": [
+  {"loop": "n < 2 && !rows",
+   "ends": ["two asks at once, the count in its head; then the clock"]}
+ ],
  "tools/lib/load-engine.mjs": [
   {"loop": ["this.nextArrival < this.arrivals.length &&",
      "this.arrivals[this.nextArrival].at <= this.T"],

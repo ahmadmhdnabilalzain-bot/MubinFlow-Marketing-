@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import { releaseHeld } from "../src/release-hold";
 
 // LEDGER 4qh: a zip is held when nothing approved the build folder.
@@ -17,7 +18,8 @@ const host = () => {
       keys.add(p[0]!);
       return { rows };
     } },
-    ports: { notify: { put: async (_c: string, n: unknown) => {
+    ports: { store: marketingMemoryStore(),
+      notify: { put: async (_c: string, n: unknown) => {
       told.push(n); return { ok: true }; } } } };
   return { h: h as never, told };
 };
