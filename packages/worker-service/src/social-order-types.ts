@@ -88,7 +88,11 @@ export type SocialPiece = {
   timeSource?: "account-insights" | "default";
 };
 
-export type PieceStatus = "held" | "waiting" | "revising" | "approved";
+export const PIECE_STATUSES = ["held", "waiting", "revising",
+  "approved"] as const;
+export type PieceStatus = (typeof PIECE_STATUSES)[number];
+export const PIECE_CHECKS = ["todo", "passed", "returned", "script",
+  "unprepared"] as const;
 
 /** A piece and where it stands with the client. */
 export type PieceState = SocialPiece & { status: PieceStatus;
@@ -110,8 +114,7 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   /** Where the first set's check stands: not yet judged, passed, or
    * returned by the senior seat (held, with its reasons). A piece is
    * kept as it is made, so a crash and a retry never remake it. */
-  check?: "todo" | "passed" | "returned" | "script"
-    | "unprepared";
+  check?: (typeof PIECE_CHECKS)[number];
   reasons?: string[]; checkedAt?: string;
   /** The alarms of the talk that holds it, until answered. */
   talkHeld?: OrderRecord["held"];
