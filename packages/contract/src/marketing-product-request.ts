@@ -1,7 +1,8 @@
 // What a client's own user asked of the agency, in their words.
 import { MarketingEnvelope } from "./marketing-envelope";
 import { z } from "zod";
-import { marketingClientLine } from "./marketing-client-arabic";
+import { MARKETING_ASK_IN_CHAT, marketingClientLine }
+  from "./marketing-client-arabic";
 import { Timestamp } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
@@ -90,9 +91,13 @@ export const MarketingPostAnswer = z.strictObject({
 });
 export type MarketingPostAnswer = z.infer<typeof MarketingPostAnswer>;
 
-/** What a client reads over the reason a change was not made. */
-export const MARKETING_AS_IT_WAS_LINE =
-  marketingClientLine("request-routing.asItWas");
+const STAYS = marketingClientLine("request-routing.asItWas");
+const ASK = marketingClientLine(MARKETING_ASK_IN_CHAT);
+
+/** What a client reads where a change was not made: that it stays, and
+ * where to ask. */
+export const MARKETING_AS_IT_WAS_LINE = {
+  en: `${STAYS.en} ${ASK.en}`, ar: `${STAYS.ar} ${ASK.ar}` };
 
 /** What a client reads when a change is past the allowance: the page
  * shows this line, and the account manager is told they read it. */

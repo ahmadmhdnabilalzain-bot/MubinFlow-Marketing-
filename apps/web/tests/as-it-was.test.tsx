@@ -22,6 +22,10 @@ describe("a post given back as it was", () => {
   it("shows the line and the reason under their words", async () => {
     const html = renderToString(await Versions({ post }));
     const at = (x: string) => html.indexOf(x);
+    // the shared line says where to ask, and names no person (4qp)
+    expect(MARKETING_AS_IT_WAS_LINE.en)
+      .toContain("You can ask us about it in your chat.");
+    expect(MARKETING_AS_IT_WAS_LINE.en).not.toContain("team");
     expect(at(MARKETING_AS_IT_WAS_LINE.en)).toBeGreaterThan(at("oat milk"));
     expect(at("The menu says plant milk."))
       .toBeGreaterThan(at(MARKETING_AS_IT_WAS_LINE.en));
