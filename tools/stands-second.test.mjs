@@ -15,10 +15,11 @@ const JOB = 'J1';
 const ART = 'sop';
 const SILENCES = ['none', 'hung', 'empty'];
 
+// marked as the real seats' door marks silence: no answer, no failed try
 function silent(mode) {
-  if (mode === 'empty') return '';
-  throw new Error(mode === 'none' ? 'no such seat is available'
-    : 'the run timed out');
+  const why = { none: 'no such seat is available',
+    hung: 'the run timed out', empty: 'the seat gave no answer' };
+  throw Object.assign(new Error(why[mode]), { noAnswer: true });
 }
 
 function world(mode) {

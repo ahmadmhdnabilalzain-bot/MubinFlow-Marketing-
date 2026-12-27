@@ -26,10 +26,11 @@ const SILENCES = ["none", "hung", "empty"] as const;
 type Mode = typeof SILENCES[number];
 type Ask = { task: string };
 
-function silent(mode: Mode) {
-  if (mode === "empty") return "";
-  throw new Error(mode === "none" ? "no such seat is available"
-    : "the run timed out");
+// marked as the real seats' door marks silence: no answer, no failed try
+function silent(mode: Mode): never {
+  const why = { none: "no such seat is available",
+    hung: "the run timed out", empty: "the seat gave no answer" };
+  throw Object.assign(new Error(why[mode]), { noAnswer: true });
 }
 
 /** The model: the second seat is silent until `back`. */
