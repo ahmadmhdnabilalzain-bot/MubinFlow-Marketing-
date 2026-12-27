@@ -22,6 +22,7 @@ async function world() {
   await put("operator-own", "client-number" as never, {
     client: "operator-own", n: 1, owner: NEW, at });
   let broken = false;
+  const records = memoryRecords();
   const real = pilotHost(p);
   const faulty = Object.create(store) as typeof store;
   faulty.get = ((c: string, k: never, key: string) =>
@@ -30,7 +31,7 @@ async function world() {
       : store.get(c, k, key)) as never;
   faulty.many = undefined as never;
   const s = createService({ host: { ...real,
-    ports: { ...real.ports, store: faulty } }, records: memoryRecords() });
+    ports: { ...real.ports, store: faulty } }, records });
   const rows = async () => {
     const l = await store.list(NEW, "alarm", () => true);
     return l.ok ? l.records.map((x) => x.record.subject) : [];
@@ -46,6 +47,8 @@ async function world() {
     ? Promise.resolve({ ok: false, code: "not-found", message: "gone" })
     : get(c, k, key)) as never;
   return { p, rows, ticks, down: () => { broken = true; },
+    up: () => { broken = false; },
+    records,
     lose: (kind: string) => { lost = kind; }, store };
 }
 
@@ -73,6 +76,18 @@ describe("a client with no record yet", () => {
     w.down();
     await w.ticks(6);
     expect((await w.rows()).length).toBe(1);
+  });
+
+  it("goes on by itself once the read is good again", async () => {
+    const w = await world();
+    w.down();
+    await w.ticks(6);
+    w.up();
+    await w.ticks(3);
+    const l = await w.store.list(NEW, "alarm", () => true);
+    expect(l.ok && l.records.every((x) => x.record.closedAt)).toBe(true);
+    const status = await w.records.get("client-status", NEW);
+    expect((status as { state: string }).state).not.toBe("unreadable");
   });
 
   // onboarded by us, with no sign-up of their own: a record gone is lost

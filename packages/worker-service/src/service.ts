@@ -126,6 +126,9 @@ export function createService(o: ServiceOptions) {
     if (!r.ok) {
       report.waiting.push({ client: w.client, why: r.message });
       await keep.beat(since, { lastError: `${w.client}: ${r.message}` });
+      // what the client's row says turns with what holds it now
+      await keep.client(w.client, since, { state: "waiting",
+        why: r.message, open: w.agent.length });
       return;
     }
     report.ran += r.walk.ran.length;
