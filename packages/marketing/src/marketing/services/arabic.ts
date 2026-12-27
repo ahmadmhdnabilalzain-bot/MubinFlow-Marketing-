@@ -84,12 +84,14 @@ export function marketingArabic(
   };
   // LEDGER 4mn: Arabic speech is never sent to a viewer (Gemini): the
   // engine checks the Scribe transcript against the script instead.
-  // The operator is told once of what only they can supply.
+  // The operator is told once a file of what only they can supply.
   const advise = async (c: string, p: string,
-    ps: MarketingArabicProblem[]) => {
+    ps: MarketingArabicProblem[], file: string) => {
     const codes = ps.filter((x) => x.who === "operator").map((x) => x.what);
     if (codes.length === 0) return;
-    const key = marketingKeyedId("arabic-advice", c, p, ...codes.sort());
+    // a later file that still lacks it is a new opening, told as one
+    const key = marketingKeyedId("arabic-advice", c, p, file,
+      ...codes.sort());
     await ports.notify.put(c, { to: { kind: "operator" },
       kind: "operator-advice", refersTo: [p, ...codes.slice(0, 5)],
       idempotencyKey: key }).catch(() => undefined);
@@ -127,7 +129,7 @@ export function marketingArabic(
       const r = await run(d.value.client, d.value.piece);
       if (!r.ok) return marketingRefuse("store-failed" as const, r.message);
       const ps = r.problems as MarketingArabicProblem[];
-      await advise(d.value.client, d.value.piece, ps);
+      await advise(d.value.client, d.value.piece, ps, r.fileHash ?? "");
       if (r.carriesArabic) await trail(d.value.client, d.value.piece, r);
       return r;
     }),
