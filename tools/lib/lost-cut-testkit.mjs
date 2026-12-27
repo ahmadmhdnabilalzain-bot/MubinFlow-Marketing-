@@ -1,6 +1,7 @@
 // A card picture's send was lost and the manager said go on: the run after
 // it is killed at each write in turn, then clean runs follow. One yes is
 // at most one send; the step is filed with no row, or held on one row.
+// In parts, one test file each, so that every file ends within its limit.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -8,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-const RUN = new URL('./lib/lost-cut-run.mjs', import.meta.url).pathname;
+const RUN = new URL('./lost-cut-run.mjs', import.meta.url).pathname;
 // five cards are five sends, and the one lost
 const FIRST = 5;
 const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
@@ -59,22 +60,26 @@ async function fault(world, at) {
   return end.rows === 1 ? '' : `${where}; ${end.why}`;
 }
 
-test('cards: one go-on, a kill at every write, one send', async () => {
-  const worlds = await Promise.all(Array.from({ length: AT_ONCE }, held));
-  const [one] = worlds;
-  const clean = await run(one.root, 'go');
-  assert.equal(clean.filed, true, JSON.stringify(clean));
-  assert.equal(clean.sends, FIRST + 1);
-  assert.ok(clean.writes > 5);
-  const bad = [];
-  let next = 0;
-  await Promise.all(worlds.map(async (world) => {
-    while (next < clean.writes) {
-      const at = (next += 1);
-      const why = await fault(world, at);
-      if (why) bad.push(why);
-    }
-  }));
-  worlds.forEach((w) => w.gone());
-  assert.deepEqual(bad, [], `${clean.writes} writes`);
-});
+/** The kill at every write `at` with `at % of === part`. */
+export function cutCases(part, of) {
+  test(`cards: one go-on, a kill at each write, part ${part + 1} of ${of}`,
+    async () => {
+      const worlds = await Promise.all(Array.from({ length: AT_ONCE },
+        held));
+      const clean = await run(worlds[0].root, 'go');
+      assert.equal(clean.filed, true, JSON.stringify(clean));
+      assert.equal(clean.sends, FIRST + 1);
+      assert.ok(clean.writes > 5);
+      const bad = [];
+      const writes = Array.from({ length: clean.writes }, (_, i) => i + 1)
+        .filter((at) => at % of === part);
+      await Promise.all(worlds.map(async (world) => {
+        while (writes.length) {
+          const why = await fault(world, writes.shift());
+          if (why) bad.push(why);
+        }
+      }));
+      worlds.forEach((w) => w.gone());
+      assert.deepEqual(bad, [], `${clean.writes} writes`);
+    });
+}
