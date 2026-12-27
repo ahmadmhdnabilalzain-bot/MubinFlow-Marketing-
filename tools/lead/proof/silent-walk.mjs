@@ -29,6 +29,9 @@ fs.writeFileSync(hold, '{"held":false,"needs":[]}');
 process.env.MF_JUDGING_HOLD_FILE = hold;
 const { client: C } = OWN;
 let now = Date.parse('2026-12-23T06:00:00Z');
+// the whole process reads the walk's clock, as a server reads its own
+const { mock } = await import('node:test');
+mock.timers.enable({ apis: ['Date'], now });
 let back = false;
 let posts = 0;
 const iso = () => new Date(now).toISOString();
@@ -239,6 +242,7 @@ const matters = async () => (await queue.listQueue(records)).filter(
 async function day() {
   for (let k = 0; k < 8; k += 1) {
     now += k ? 60e3 : 17 * 3600e3;
+    mock.timers.setTime(now);
     await run.tick();
     const a = answer((await run.state())?.pieces ?? []);
     if (!a) return;
