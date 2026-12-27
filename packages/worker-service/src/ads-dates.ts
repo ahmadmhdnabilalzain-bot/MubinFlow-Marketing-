@@ -34,7 +34,7 @@ export async function fullDays(r: AdsRun, pp: AdsPlatformPlan,
   if (today <= (r.s.starts?.[x] ?? r.s.builtFor.start)) return true;
   const d = { startDate: today, endDate: addDays(today, pp.days - 1) };
   const place = `dates-${x}`, w = r.p.writers[x];
-  const may = await mayAsk(r, place, false);
+  const may = await mayAsk(r, place, !!w?.redate);
   if (may === "held") return false;
   // a person set them by hand and said so: there is no door to ask
   if (may === "goOn" && !w?.redate) {
