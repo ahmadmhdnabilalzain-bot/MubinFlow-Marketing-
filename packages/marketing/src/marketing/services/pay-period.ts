@@ -51,12 +51,21 @@ async function paidOrder(store: MarketingStore, client: string,
   return l.ok && l.records.length > 0;
 }
 
-/** A talk pays as the work it is about: its asker's task's period. Any
- * other task, and a talk whose work cannot be read, keeps `period`. */
+/** A talk pays as the work it is about: its asker's task's period; so does
+ * the maker it hands back to. Else, and where unread, `period`. */
 export async function marketingSubjectPeriod(store: MarketingStore,
   client: string, task: string, period: string): Promise<string> {
   const t = await store.get(client, "task", task);
-  if (!t.ok || !marketingTalkTask(t.record) || !t.record.key) return period;
+  if (!t.ok) return period;
+  if (!marketingTalkTask(t.record)) {
+    // walked on a day nothing plans, a maker its answered talk takes up
+    // again pays as its own work
+    if (!period.endsWith("-1d") || !t.record.period) return period;
+    const told = await store.list(client, "consult",
+      (c) => c.askerTask === task && c.state !== "open");
+    return told.ok && told.records.length > 0 ? t.record.period : period;
+  }
+  if (!t.record.key) return period;
   const c = await store.get(client, "consult", t.record.key);
   if (!c.ok) return period;
   const work = await store.get(client, "task", c.record.askerTask);

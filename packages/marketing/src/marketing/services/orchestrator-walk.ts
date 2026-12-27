@@ -117,7 +117,7 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
           period, at.instant));
       }
       s.steps.push(...await marketingConsultSteps(ports.store, client,
-        period));
+        period, talksOnly));
       if (at.ok) {
         await marketingUnmadeTold(ports.store, client, s.steps, at.instant);
       }

@@ -55,16 +55,12 @@ async function ran(setUp: boolean) {
       await new Promise((r) => setTimeout(r, 25));
     }
   })();
-  const walked = await serviceHost(h, BUILD_DONE).walk({ client: CLIENT,
+  await serviceHost(h, BUILD_DONE).walk({ client: CLIENT,
     period: TODAY, owner: "o", parallel: 1, maxRuns: 9,
     periodRuns: 99 } as never);
   await new Promise((r) => setTimeout(r, 500));
   stop.abort();
   await loop;
-  console.log("DBG walk", JSON.stringify(walked).slice(0, 300));
-  const units = (await h.db.query("select kind, state, held_reason "
-    + "from queue_units where kind = 'agent-run'")).rows;
-  console.log("DBG", setUp, sessions, JSON.stringify(units));
   return sessions;
 }
 
