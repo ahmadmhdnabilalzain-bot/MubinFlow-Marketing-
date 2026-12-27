@@ -207,11 +207,13 @@ const sitePicture = async ({ jobs, work, http }) => {
   const dir = path.join(work, 'site');
   const file = path.join(dir, 'order.json');
   if (!fs.existsSync(file)) websiteOrder(dir);
-  const make = makersFor({ live: true, jobsRoot: jobs, loop: config(false),
+  // a website maker, not a call of the people door
+  const concepts = makersFor({ live: true, jobsRoot: jobs,
+    loop: config(false),
     wordmark: path.join(dir, 'wm.png'), premake: openGate(),
     ask: stepAsk(seat), image: (a) => makeImage(a, { http,
       check: { notes: [], sections: [] } }) })['website-concept-pictures'];
-  const got = await make({ file, jobNumber: JOB,
+  const got = await concepts({ file, jobNumber: JOB,
     order: JSON.parse(fs.readFileSync(file, 'utf8')) });
   if (got.ok === false) throw new Error(got.message);
 };
