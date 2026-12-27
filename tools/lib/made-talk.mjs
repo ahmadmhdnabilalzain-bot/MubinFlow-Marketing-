@@ -28,7 +28,23 @@ export const HELD_FOR = 'held for the Account Manager';
  * maker then answers the judge in words and the talk goes on. */
 export const NO_MAKE = Symbol('no make left');
 const MADE_ON_RULING = 'It was made again on the ruling.';
-export const madeTalkId = (job) => `${job.id}/made`;
+// a job that makes one piece of many names it: its talk, row and release
+// are that piece's alone
+export const madeTalkId = (job) => (job.talkPiece
+  ? `${job.id}:${job.talkPiece}/made` : `${job.id}/made`);
+
+/** Talks kept under the job's shared name (before each piece had its own)
+ * take the piece's: the same talk, with what it has used. */
+export function ownTalks(talks, job) {
+  const old = `${job.id}/made`, own = madeTalkId(job);
+  let moved = false;
+  for (const t of talks) {
+    if (own === old || (t.id !== old && !t.id.startsWith(`${old}#`))) continue;
+    t.id = `${own}${t.id.slice(old.length)}`;
+    moved = true;
+  }
+  return moved ? old : undefined;
+}
 
 /** What was said, for a seat that reads the talk. */
 const said = (t) => t.turns.map((x) => `${x.by} (${x.kind}): ${x.text}`)

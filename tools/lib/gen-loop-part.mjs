@@ -1,6 +1,8 @@
 // The loop's part record: what the review talk needs to go on, filed in
 // the job's `talks/` folder with every turn (talks.mjs). A run that dies
 // mid-talk takes it up there: no draft or review is made or paid again.
+import { changeRows } from './held-rows.mjs';
+import { madeTalkId, ownTalks } from './made-talk.mjs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import v8 from 'node:v8';
@@ -48,6 +50,20 @@ const finished = (kept, of) => (kept?.done && kept.of === of
   ? { ...kept, content: v8.deserialize(Buffer.from(kept.made, 'base64')) }
   : null);
 
+/** A talk kept under the name every piece shared takes its piece's own,
+ * on file, and its row with it: read once, nothing bought again. */
+function takeOwnName(kept, { job, dir, file, folder }) {
+  let old;
+  for (const talks of [kept?.talks, kept?.record?.talks]) {
+    old = (talks && ownTalks(talks, job)) || old;
+  }
+  if (!old) return;
+  keepJson(file, kept);
+  changeRows(path.join(dir, 'order.json'),
+    folder?.job ?? usageContext().job ?? path.basename(dir), old,
+    (r) => ({ ...r, matter: madeTalkId(job) }));
+}
+
 /** { had, save(part), done(talks, made), finished(of), waiting, kept, rows,
  * job } of one job: `kept` files its rule read, `rows` (its folder) its
  * held rows, in `folder` ({ dir } or { job, root }) or the usage context's;
@@ -58,6 +74,7 @@ export function partOf(job, folder) {
   const name = job.id.replace(/[^\w.-]+/g, '_');
   const file = path.join(dir, 'talks', `loop-${name}-${madeFrom(job)}.json`);
   const kept = readKept(file, null);
+  takeOwnName(kept, { job, dir, file, folder });
   const waiting = waitingAt(file.replace(/\.json$/, '-waiting.json'));
   return { had: kept?.text === undefined ? null : kept,
     save: (part) => keepJson(file, part), waiting,

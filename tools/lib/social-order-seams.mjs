@@ -7,7 +7,6 @@
 // The parts live beside this file: context, draw, keep, judge, vet,
 // making, changes, senior and client (social-order-*.mjs).
 import { isFilm } from './social-film.mjs';
-import { filmParts } from './paid-film-parts.mjs';
 import { withUsage } from './usage.mjs';
 import { REAL } from './social-film.mjs';
 import { pictureOrStandIn } from './social-pictures.mjs';
@@ -111,9 +110,6 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   return asJob(ofItsPiece({
     ...script,
     ...nextSeam(writeMonth, next, forPiece),
-    // the paid door's own rows of a held piece: answered, freed, dropped
-    parts: (c, o, id, how) => filmParts({ folder: k.dir(c, o),
-      job: jobOf(o), id, how }),
     // the order form's door for a client's own file (pu-file-door)
     attachFile: (c, o, file) => attachFile(base, c, o, file),
     ...seniorSeam(k),
