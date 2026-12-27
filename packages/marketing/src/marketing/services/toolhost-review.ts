@@ -11,7 +11,9 @@ import {
   marketingAttentionHolds, marketingViewerFinds,
 } from "@payroll/engine/marketing";
 import { marketingViewerFloorOf } from "./viewer-floor";
-import { marketingFilmWatched } from "./film-watch-record";
+import {
+  marketingFilmWatched, marketingIsFile,
+} from "./film-watch-record";
 import { marketingPieceIdFor, marketingSlotKey } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingFinalsOf } from "./toolhost-render-ledger";
@@ -135,7 +137,8 @@ const FILM = /\.(mp4|mov|webm)$/i;
 
 /** What the viewer said of exactly this file; undefined: no report. */
 async function answersOf(r: Reads, client: string, file: string) {
-  const an = await r.list(client, "analysis", (a) => a.file === file);
+  const an = await r.list(client, "analysis",
+    (a) => marketingIsFile(a.file, file));
   const top = an.ok ? an.records.map((x) => x.record).sort((a, b) =>
     b.analysedAt.localeCompare(a.analysedAt))[0] : undefined;
   const v = top?.parts.viewerReport;
@@ -148,17 +151,10 @@ function doubted(answers: readonly Said[] | undefined, floor: number) {
     floor).length > 0 || marketingViewerFinds(answers, floor).length > 0;
 }
 
-/** The films a service film's post sends that nothing has passed: no
- * clean viewer report of those bytes and no watch of them. Null where
- * the post is not a service film's; "unreadable" where unknown. */
-export async function marketingUnpassedFilms(r: Reads, client: string,
-  post: string, piece: string):
-  Promise<string[] | "unreadable" | null> {
-  const got = await r.get(client, "post", post);
-  if (!got.ok) return got.code === "not-found" ? null : "unreadable";
-  const films = got.record.media.filter((f) => FILM.test(f));
-  if (films.length === 0 || !got.record.builtFrom.some((b) =>
-    b.artifact === "video-deliverable")) return null;
+/** Of the films meant, those nothing has passed: no clean viewer report
+ * of those bytes and no watch of them. Both roads that send use it. */
+async function unpassed(r: Reads, client: string, piece: string,
+  films: readonly string[]) {
   const floor = await marketingViewerFloorOf(r, client);
   const out: string[] = [];
   for (const file of films) {
@@ -168,6 +164,19 @@ export async function marketingUnpassedFilms(r: Reads, client: string,
   return out;
 }
 
+/** The films a service film's post sends that nothing has passed. Null
+ * where the post is not a service film's; "unreadable" where unknown. */
+export async function marketingUnpassedFilms(r: Reads, client: string,
+  post: string, piece: string):
+  Promise<string[] | "unreadable" | null> {
+  const got = await r.get(client, "post", post);
+  if (!got.ok) return got.code === "not-found" ? null : "unreadable";
+  const films = got.record.media.filter((f) => FILM.test(f));
+  if (films.length === 0 || !got.record.builtFrom.some((b) =>
+    b.artifact === "video-deliverable")) return null;
+  return unpassed(r, client, piece, films);
+}
+
 /** Whether the viewer's report on the latest final of the piece an
  * item names holds it for a person: a problem found or a confidence
  * below the floor on any question, one of the three attention
@@ -175,19 +184,24 @@ export async function marketingUnpassedFilms(r: Reads, client: string,
  * report is missing. A piece with no final rendered has nothing to
  * hold. Read from the stored jobs and analysis alone: what a signer
  * wrote of the viewer never lifts it, and a later final with a clear
- * report replaces it. Where `post` names a service film's post, it is
- * judged on the exact files that post sends instead. */
+ * report replaces it. Where `sent` names what goes out (a service
+ * film's post, or the SHA-256 of each film sent from elsewhere), those
+ * exact files are judged instead: a newer render answers for neither. */
 export async function marketingAttentionHoldOf(r: Reads, client: string,
-  item: Item, post?: string): Promise<boolean> {
-  if (post !== undefined && item?.type === "calendar-slot") {
-    const left = await marketingUnpassedFilms(r, client, post, item.id);
+  item: Item, sent?: string | readonly string[]): Promise<boolean> {
+  const slot = item?.type === "calendar-slot" ? item.id : undefined;
+  if (typeof sent === "string" && slot !== undefined) {
+    const left = await marketingUnpassedFilms(r, client, sent, slot);
     if (left !== null) return left === "unreadable" || left.length > 0;
   }
   const seen = await seenOf(r, client, item);
   if (seen === null) return false;
   if (seen === "unreadable") return true;
-  if (item?.type === "calendar-slot"
-    && await marketingFilmWatched(r, client, item.id, seen.file)) {
+  if (Array.isArray(sent) && sent.length > 0 && slot !== undefined) {
+    return (await unpassed(r, client, slot, sent)).length > 0;
+  }
+  if (slot !== undefined
+    && await marketingFilmWatched(r, client, slot, seen.file)) {
     return false;
   }
   return doubted(seen.answers,

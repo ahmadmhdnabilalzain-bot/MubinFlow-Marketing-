@@ -23,6 +23,20 @@ export const DUE = "2026-12-12T15:30:00.000Z";
 export const hashOf = (n: number) => String(n).repeat(64);
 export const WHO = { userId: "operator-u1", name: "u1" };
 
+/** The connected viewer answers every question, no problem. */
+export function cleanAnalysis(client: string, file: string, id: string,
+  at: string) {
+  const off = { status: "missing", why: "not run" };
+  const answers = MarketingViewerQuestionId.options.map((question) => ({
+    question, result: "answered", problemFound: false, answerData: "fine",
+    confidence: 0.99, range: { startMs: 0, endMs: 100 } }));
+  const parts = Object.fromEntries(Object.keys(
+    MarketingAnalysis.shape.parts.shape).map((k) => [k, off]));
+  return { id, client, file, analysedAt: at, parts: { ...parts,
+    viewerReport: { status: "present", report: { file, answers,
+      model: "viewer-a", cost: 0, reportedAt: at } } } };
+}
+
 /** `set`: a story set of two films, hashes 1 and 2. */
 export async function filmWorld(set = false) {
   const h = await workerHost();
@@ -134,20 +148,9 @@ export async function filmWorld(set = false) {
   };
   const fileOf = (n: number) =>
     `${client}/media/${hashOf(n).slice(0, 24)}.mp4`;
-  /** The connected viewer answers every question, no problem. */
   const cleanReport = async (n: number) => {
-    const file = fileOf(n);
-    const off = { status: "missing", why: "not run" };
-    const answers = MarketingViewerQuestionId.options.map((question) => ({
-      question, result: "answered", problemFound: false,
-      answerData: "fine", confidence: 0.99,
-      range: { startMs: 0, endMs: 100 } }));
-    const parts = Object.fromEntries(Object.keys(
-      MarketingAnalysis.shape.parts.shape).map((k) => [k, off]));
-    const w = await s.create(client, "analysis", { id: job(n + 700).id,
-      client, file, analysedAt: clock.peek(), parts: { ...parts,
-        viewerReport: { status: "present", report: { file, answers,
-          model: "viewer-a", cost: 0, reportedAt: clock.peek() } } } });
+    const w = await s.create(client, "analysis", cleanAnalysis(client,
+      fileOf(n), job(n + 700).id, clock.peek()));
     if (!w.ok) throw new Error(`analysis: ${w.message}`);
   };
   /** The next version of the film, rendered and released. */
