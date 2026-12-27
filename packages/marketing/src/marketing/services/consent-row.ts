@@ -40,7 +40,14 @@ const BY_HAND = "your answer with settled, once it is dealt with";
 
 /** A row that holds work until one of two answers: goOn or settled. */
 export const marketingHeldByTwo = (subject: string): boolean =>
-  subject.startsWith("maker ") || subject.startsWith("ceiling ");
+  subject.startsWith("maker ") || subject.startsWith("ceiling ")
+  || marketingRoundRow(subject);
+
+/** The row of a website adjust round that is held. It may also be
+ * answered with "stop", which keeps it held. */
+export const marketingRoundRow = (subject: string): boolean =>
+  subject.startsWith("run ")
+  && / (build-review|change-picture)\//.test(subject);
 
 /** A row no later event can close: the manager's "settled" does. */
 export const marketingClosedByHand = (subject: string): boolean =>

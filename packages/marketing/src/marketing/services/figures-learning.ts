@@ -12,7 +12,7 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import {
-  marketingClosedByHand, marketingHeldByTwo,
+  marketingClosedByHand, marketingHeldByTwo, marketingRoundRow,
 } from "./consent-row";
 import {
   MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
@@ -160,11 +160,14 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
   }
   // noted only would leave the work held with nothing to prompt anyone
-  if (two && !goOn && !settled) {
+  const round = marketingRoundRow(got.record.subject);
+  if (two && !goOn && !settled && !(round && a.reply?.do === "stop")) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
-      ? "what was there goes back to the client" : "close the row, work "
-      + "waits for the next period") + "); nothing was recorded" };
+      ? "what was there goes back to the client" : round
+        ? "closed, nothing is bought; reply stop keeps it held"
+        : "close the row, work waits for the next period")
+      + "); nothing was recorded" };
   }
   if (settled && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "

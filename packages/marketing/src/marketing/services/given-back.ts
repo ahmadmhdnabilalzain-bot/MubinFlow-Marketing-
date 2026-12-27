@@ -2,7 +2,8 @@
 // them is the one the manager wrote for them, and only that; a planned
 // time that has passed is lifted and nothing goes out until a new one.
 import {
-  marketingClientWordIn, marketingPayloadHash, type MarketingAction,
+  MARKETING_MODEL_NAME, marketingClientWordIn, marketingPayloadHash,
+  type MarketingAction,
   type MarketingClientChange, type MarketingPost,
 } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
@@ -16,7 +17,8 @@ export type MarketingGiven = { at: string; forClient?: string | undefined };
 
 /** Why the client cannot be shown these words. */
 export function marketingReasonUnfit(words: string): string | undefined {
-  const named = marketingClientWordIn(words);
+  const named = marketingClientWordIn(words)
+    ?? MARKETING_MODEL_NAME.exec(words)?.[0] ?? null;
   return named === null ? undefined : `the client reads this, and `
     + `"${named}" is a word of ours: say it without; nothing was recorded`;
 }
