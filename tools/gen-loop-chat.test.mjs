@@ -3,9 +3,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chatAsk, chatSession } from "./lib/gen-loop-chat.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { withUsage } from "./lib/usage.mjs";
 import { config } from "./lib/gen-loop-testkit.mjs";
 
+const folder = () => fs.mkdtempSync(path.join(os.tmpdir(), "chat-"));
 const END = { reason: "finished", turns: 1, costMicros: 1000,
   usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
 const TAKEN = (a) => ({ text:
@@ -30,7 +34,8 @@ async function go(held, o = {}, says = []) {
   const s = chatSession(inner(log, says), { services: ["support"],
     config: config(held), ask, gate: o.gate,
     onRecord: (r) => log.rec.push(r) });
-  const end = await withUsage({ job: "J", step: "chat", role: "am" },
+  const end = await withUsage({ job: "J", step: "chat", role: "am",
+    dir: folder(), message: "m1" },
     () => s.run({ first: "hello", model: "x",
       emit: (e) => log.said.push(e.text) }));
   return { log, end };
@@ -97,7 +102,8 @@ function asker(held, o = {}) {
     return { text: JSON.stringify(o.adj ?? { adjustments: [], checked: [
       { segment: "support/bar", reason: "read" }] }), costUsd: 0.01 }; };
   const ask = chatAsk(base, { services: ["support"], config: config(held),
-    ask: review, gate: o.gate, onRecord: (r) => log.rec.push(r) });
+    ask: review, gate: o.gate, usage: { dir: folder() },
+    onRecord: (r) => log.rec.push(r) });
   return { log, ask };
 }
 

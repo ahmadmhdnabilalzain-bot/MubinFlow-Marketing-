@@ -3,6 +3,7 @@
 // the shot, before the next shot is paid for. A shot that does not match
 // stops delivery: it is taken again once, inside the film's approved
 // cost, and if it still does not match the film is held with the reason.
+import { writeAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FIXES } from './social-genfilm-takes.mjs';
@@ -66,8 +67,8 @@ export async function faceGate({ s, got, took, file, ref, spent, approved,
   const two = file.replace(/\.mp4$/, '-take2.mp4');
   fs.copyFileSync(file, one);
   const again = await make(FIXES.face);
-  fs.writeFileSync(two, again.bytes);
-  fs.writeFileSync(file, again.bytes);
+  writeAtomic(two, again.bytes);
+  writeAtomic(file, again.bytes);
   const still = await faceFault(ref, file, s.spoken, d);
   if (still) held(s, `${still} on the second take too`);
   const c2 = again.costUsd ?? 0;

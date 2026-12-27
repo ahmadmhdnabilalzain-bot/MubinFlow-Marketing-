@@ -15,7 +15,7 @@ import { takeAdjustments } from
 import { adjustedIds, roundsUsed } from
   "../../../tools/lib/concept-more.mjs";
 import { CLIENT, jobWorld } from "./job-world";
-import { payOrder, seedPreviews } from "./concept-seed";
+import { payOrder, seedPreviews, shownPrint } from "./concept-seed";
 
 // LEDGER 4rq, 4rn, 4rk: the concept chat reaches the client's page, the
 // owner alone speaks, one adjustment of one concept is filed after the
@@ -137,7 +137,8 @@ describe("after the lock (4rn, 4rk)", () => {
   });
   it("refuses an adjustment of another concept once locked", async () => {
     const p = await pickConcept(w.owner, CLIENT, w.orderId,
-      { concept: "idea-1", comments: "" });
+      { concept: "idea-1", comments: "",
+  print: shownPrint("idea-1") });
     expect(p.ok).toBe(true);
     const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
     if (!g.ok) throw new Error("no pick");

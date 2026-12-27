@@ -13,6 +13,12 @@ const Ruling = z.object({ enough: z.boolean(), words: z.string().min(1) });
 const Have = z.object({ confirmed: z.boolean(),
   words: z.string().min(1) });
 
+const Back = z.object({ takeBack: z.boolean(), words: z.string().min(1) });
+const BACK: SessionTool = { name: "take_back", description: "Whether you "
+  + "take your earlier decision back, and why. Call once.",
+inputSchema: { type: "object", required: ["takeBack", "words"],
+  properties: { takeBack: { type: "boolean" }, words: str } } };
+
 const RULING: SessionTool = { name: "ruling", description: "Your ruling: "
   + "is the brief enough to start the work, and why. Final. Call once.",
 inputSchema: { type: "object", required: ["enough", "words"],
@@ -41,6 +47,7 @@ export function runnerIntakeRuler(cfg: IntakeAgentsConfig,
       "Two agents did not agree "
       + "whether a client's draft brief is enough. You rule; your ruling "
       + "is final.", RULING, Ruling, talk(t))),
+    takeBack: (t, question) => ask(t.ruler!, question, BACK, Back, talk(t)),
     have: (who, t) => ask(who, "A manager has ruled a talk of yours. The "
       + "ruling is final. Say whether you confirm it, in your own words.",
     HAVE, Have, talk(t)),

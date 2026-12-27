@@ -11,6 +11,7 @@ import {
   marketingMemoryHost, type MarketingIntakeAgent,
   type MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { memoryRecords } from "@payroll/marketing-worker-service";
 import {
   chatAct, chatView, type ChatPeople,
 } from "../src/server/chat-run";
@@ -44,7 +45,9 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   return [...f.required, ...f.optional].map((field) => ({ field,
-    value: field === "site" ? "none"
+    value: field === "site" ? (service === "search-optimisation"
+      ? "example.ae" : "none")
+      : field === "language" ? "English"
       : field === "notReady" ? "nothing" : `answer for ${field}` }));
 };
 const peopleFor = (service: MarketingIntakeService): ChatPeople => {
@@ -132,7 +135,7 @@ describe("the signed intake starts the order machine (5di)", () => {
         (j) => j.kind === s);
       const job = jobs.ok ? jobs.records[0]!.record : null;
       expect(job).not.toBeNull();
-      const p = peopleFor(s);
+      const p = { ...peopleFor(s), records: memoryRecords() };
       const st = await chatAct(ports, p, { kind: "start",
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",

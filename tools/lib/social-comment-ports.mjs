@@ -12,6 +12,7 @@ import { COMMENTS, fileComment, repliesOf, takeComment, unreadComments }
 import { readComment } from './comment-reading.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { jobDir } from './social-pictures.mjs';
+import { askHeld } from './wish-ask.mjs';
 import { makeDirections } from './social-directions.mjs';
 import { orderTalks } from './talk-seat.mjs';
 import { writeBrief } from './social-order-text.mjs';
@@ -39,7 +40,7 @@ const pieceFile = (base, c, o, id) => (o && id ? heldRecord(path.join(base,
   'pieces', c, o, `${id}.json`)) : undefined);
 
 export function commentPorts({ records, profile = records, ask, briefOf,
-  base, jobsRoot, jobOf,
+  base, jobsRoot, jobOf, now,
   model = loopModels(loopConfig()).draft }) {
   const metered = async (client, role, step, o, fn) => {
     const job = jobOf(o ?? 'comments');
@@ -80,12 +81,19 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     const talks = await records.get('comment-talks', key) ?? {};
     talks.talks ??= [];
     const save = () => records.put('comment-talks', key, talks);
-    return readComment({ model, comment: words, piece, service: 'social',
-      told: await briefOf(client, order),
-      ask: seat(client, 'account-manager', 'comment-read', order),
-      keep: { talks: talks.talks, save, id: `${key}/reading`,
-        reading: talks.reading,
-        hold: (r) => { talks.reading = r; return save(); } } });
+    const told = await briefOf(client, order);
+    const mark = key.split('/').at(-1);
+    // asked and counted on the clock: never again on every run
+    return askHeld('comment-sort', { job: jobOf(order),
+      matter: `comment-sort/${mark}`, seat: 'account-manager', now,
+      file: path.join(base, 'pieces', client, order, 'talks',
+        'comment-sort.json'),
+      ask: () => readComment({ model, comment: words, piece,
+        service: 'social', told,
+        ask: seat(client, 'account-manager', 'comment-read', order),
+        keep: { talks: talks.talks, save, id: `${key}/reading`,
+          reading: talks.reading,
+          hold: (r) => { talks.reading = r; return save(); } } }) });
   };
   return {
     sort,
@@ -115,9 +123,13 @@ export function commentPorts({ records, profile = records, ask, briefOf,
       order: jobOf(o),
       dir: jobDir(jobsRoot, jobOf(o)) }),
     /** What makes the piece be refused before the client sees it. */
-    wishFaults: async (c, o, piece) => refuseByWishes({ model, piece,
+    wishFaults: async (c, o, piece, of) => refuseByWishes({ model, piece,
+      of, now,
+      job: jobOf(o ?? 'comments'),
       wishes: liveWishes(await readBook(profile, c)),
-      ask: seat(c, 'creative-director', 'wish-check', o) }),
+      ask: seat(c, 'creative-director', 'wish-check', o),
+      // beside the order's other talks, where its sweep and clock look
+      file: path.join(base, 'pieces', c, o, 'talks', 'wish-passed.json') }),
     // the seats of the talk about a refused piece
     wishSay: (c, o) => seatSay((r) => metered(c, r.role, 'wish-check', o,
       () => ask(r)), 'wish-check'),

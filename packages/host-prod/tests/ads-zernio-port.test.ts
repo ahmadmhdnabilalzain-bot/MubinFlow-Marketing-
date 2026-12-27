@@ -245,3 +245,31 @@ describe("another client's ads form", () => {
     expect(w.sent).toEqual([]);
   });
 });
+
+describe("only the approved bytes are sent", () => {
+  const asked = (w: ReturnType<typeof world>, has: string) => {
+    w.d.address = async (_c, f, print) => print === undefined
+      || print === has ? `https://files.example/${f}` : undefined;
+  };
+  const one = (print: string) => [{ ...ad("meta", image)[0]!, print }];
+
+  it("sends nothing when the file is not the approved one", async () => {
+    const w = world();
+    asked(w, "b");
+    const made = await zernioCampaignPort(w.d, "meta")
+      .build(C, "o1", plan("meta"), one("a"));
+    expect(made).toMatchObject({ ok: false, mend: "media" });
+    expect(w.sent).toEqual([]);
+  });
+
+  it("makes a new campaign when it is made again", async () => {
+    const w = world();
+    asked(w, "a");
+    const port = zernioCampaignPort(w.d, "meta");
+    await port.build(C, "o1", plan("meta"), one("a"));
+    await port.build(C, "o1", { ...plan("meta"), remake: 1 }, one("a"));
+    expect(w.sent).toHaveLength(2);
+    const names = w.sent.map((s) => JSON.parse(s.body!).name);
+    expect(names[0]).not.toBe(names[1]);
+  });
+});

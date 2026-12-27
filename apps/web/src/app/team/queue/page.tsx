@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Item } from "../../../components/team/item";
+import { LostTakes } from "../../../components/team/lost-takes";
 import { Button, EmptyState } from "../../../components/app";
 import { Select } from "../../../components/client/select";
 import { REFUSED, WORDS } from "../../../lib/team-words";
 import { say } from "../../../owner/model";
 import { screenLang } from "../../../server/owner/page";
 import { personOf, requireTeam } from "../../../server/team/access";
+import { lostTakes } from "../../../server/team/lost-takes";
 import { teamQueue } from "../../../server/team/queue";
 
 /** The team's queue: by age, and by client when one is chosen. */
@@ -16,6 +18,7 @@ export default async function TeamQueue({ searchParams }:
   const lang = await screenLang();
   const all = await teamQueue(seat);
   const closed = q["view"] === "closed";
+  const takes = closed ? [] : await lostTakes(seat);
   const list = (all ?? []).filter((i) => closed
     === (i.state === "done" || i.state === "released")
     && (!q["client"] || i.client === q["client"]));
@@ -42,6 +45,7 @@ export default async function TeamQueue({ searchParams }:
     {q["e"] && REFUSED[q["e"]] ? <p role="alert"
       className="app-t-small mt-3 text-app-bad">
       {say(REFUSED[q["e"]]!, lang)}</p> : null}
+    <LostTakes all={takes} lang={lang} client={q["client"] ?? ""} />
     {all === null ? <p role="alert" data-testid="queue-failed"
       className="app-t-body mt-6 text-app-bad">{say(WORDS.failed, lang)}
     </p> : list.length === 0 ? <EmptyState className="mt-6" title={say(

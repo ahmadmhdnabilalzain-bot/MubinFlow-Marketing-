@@ -3,6 +3,7 @@
 // no other machine is ever touched.
 import { API, bundle, capAt, clear, graphql, laneName, lookAgain, pods,
   Unsure } from './rent.mjs';
+import { alone, forget, listed, rentedAlready, write } from './rental.mjs';
 
 export const VOLUME = 'mf-site-study';
 export const VOLUME_GB = 140;
@@ -49,16 +50,28 @@ export function keeperInput({ size, name, token, vol, idleMs, now }) {
     env: Object.entries(env).map(([key, value]) => ({ key, value })) };
 }
 
-export async function rentKeeper({ lane, token, idleMs, gql = graphql,
+export const keeperName = (lane) => KEEPER
+  + laneName(lane).replace(/^mf-site-visit-/, '');
+
+export async function rentKeeper(o) {
+  return alone(keeperName(o.lane), () => keeperNow(o));
+}
+
+async function keeperNow({ lane, token, idleMs, gql = graphql,
   now = Date.now(), cap = capAt, replaceId, replace = false, wait }) {
-  const name = KEEPER + laneName(lane).replace(/^mf-site-visit-/, '');
-  const me = await pods(gql);
+  const name = keeperName(lane);
+  const me = await listed(name, () => pods(gql));
   cap(me.clientBalance);
+  const had = !replace && rentedAlready(name, me, replaceId);
+  if (had) return had;
   await clear(name, me, { replace, replaceId, gql });
   const vol = await volume(gql);
+  write(name, { token, at: now, slot: `${lane}.store`, over: false,
+    stray: undefined });
   const why = [];
   for (const size of CPU_SIZES) {
     try {
+      write(name, { card: size });
       const d = await gql('mutation($i:deployCpuPodInput!){'
         + 'deployCpuPod(input:$i){id costPerHr}}', { i: keeperInput(
         { size, name, token, vol, idleMs, now }) })
@@ -73,5 +86,6 @@ export async function rentKeeper({ lane, token, idleMs, gql = graphql,
       why.push(`${size}: ${e.message}`);
     }
   }
+  forget(name);
   throw new Error(`no store machine rented:\n  ${why.join('\n  ')}`);
 }

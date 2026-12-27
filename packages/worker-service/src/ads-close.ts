@@ -11,6 +11,7 @@ import { readLast } from "./ads-run";
 import {
   countsLive, settleOrder, syncLaunched, want,
 } from "./ads-switch";
+import { budgetClosed, closedRaise, raisedAfterClose } from "./ads-budget-row";
 import { queueClientMessage } from "./client-messages";
 import { adsLine } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
@@ -19,6 +20,8 @@ import type { JobEnv, JobRan } from "./jobs";
 
 export const CLOSED = "ads-closed";
 export type ClosedRecord = { at: string; paused: AdsPlatform[];
+  /** The lowest month's budget seen since the order closed. */
+  lowest?: number;
   /** Platforms read a last time (or given up on after MAX_TRIES). */
   read?: AdsPlatform[]; tries?: number };
 
@@ -50,6 +53,17 @@ export async function pauseClosed(e: JobEnv, p: AdsPorts, client: string,
     && countsLive(w)));
   const todo = all.filter((x) => !done.paused.includes(x));
   const unread = all.filter((x) => !(done.read ?? []).includes(x));
+  const raise = s.plan
+    ? await closedRaise(e, p, client, order, s.plan, done) : undefined;
+  let carried = false;
+  for (const x of all) {
+    const mine = now.filter((w) => w.platform === x);
+    if (mine.length && await budgetClosed(e, p, mine, at, raise)) {
+      carried = true;
+    }
+  }
+  await raisedAfterClose(e, client, order, carried ? undefined : raise, at);
+  if (s.plan) await e.records.put(CLOSED, key, done);
   if (todo.length === 0 && unread.length === 0) return null;
   done.paused = [...new Set([...done.paused, ...stopped])];
   await e.records.put(CLOSED, key, done);

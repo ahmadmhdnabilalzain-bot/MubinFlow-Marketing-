@@ -84,6 +84,7 @@
         }
       ],
       "cadence": "monthly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false
     },
@@ -147,6 +148,7 @@
       ],
       "needsFields": ["budget.mediaMonthly"],
       "cadence": "monthly",
+      "holds": "plan",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "client",

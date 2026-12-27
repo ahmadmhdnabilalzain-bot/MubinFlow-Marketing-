@@ -6,7 +6,7 @@
 // so the same writer, vetting, pictures and film maker are used, and the
 // plan trace of the made film is held against the same plan the client
 // approved. With these present the worker service never calls makeSet.
-import { unreadKeptFilm } from './social-film-kept.mjs';
+import { heldKeptFilm } from './social-film-kept.mjs';
 import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { filmLanguageFaults, languagesOf, strayArabic }
@@ -101,8 +101,11 @@ async function month(k, c, o, n, at, firstDay, mix) {
     mix);
   const pieces = await inParallel(made, PARALLEL, async (w, i) => {
     const id = `p${i + 1}`;
-    if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
+    // a video held at the wish check shows no script until it passed
+    if (isFilm(w) && !w.unmade) return scriptPiece(c, o, id, w, k.keep);
     await k.keep(c, o, id, w);
+    if (w.unmade) return { ...k.asPiece(id, w, { standIn: false },
+      undefined), files: [], hook: hookOf(w) };
     const r = await k.picture(c, o, id, w, people[i]);
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
@@ -138,7 +141,7 @@ export function scriptSeams(k) {
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
       fileApproval(k.dir(c, o), p.id, w);
-      const lost = unreadKeptFilm(k.dir(c, o), p.id);
+      const lost = heldKeptFilm(k.dir(c, o), k.jobOf(o), p.id);
       if (lost) return { ...p, film: lost };
       const r = await k.pictured(c, o, p.id, w);
       await k.samePicture(c, o, p.id);

@@ -9,6 +9,10 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
+import {
+  marketingAnsweringTurns, marketingHolding, marketingRepliedWith,
+}
+  from "./chat-once";
 import { marketingPictureNames } from "./consent-pictures";
 import { marketingReadSaid, type MarketingSecondSeat }
   from "./consent-said";
@@ -64,7 +68,13 @@ export type MarketingConceptChatDeps = { ports: Ports;
   second?: MarketingSecondSeat | undefined;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
-  heard?: boolean; };
+  heard?: boolean;
+  /** The client messages the turn's reply answers, when the host
+   * names them: one reply to them is stored. */
+  /** The client messages the turn's words are, when the host names
+   * them: the client's turns are marked with them. */
+  saying?: (() => string[] | undefined) | undefined;
+  answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; adjustment?: number },
   string>;
 const MAX_CHANGE = 600;
@@ -116,7 +126,9 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     const n = await d.ports.clock.now();
     return n.ok ? n.instant : null;
   };
-  const save = async (c: MarketingConceptChat, had: number | null) => {
+  const save = async (chat: MarketingConceptChat, had: number | null) => {
+    const c = { ...chat, turns: marketingAnsweringTurns(chat.turns,
+      d.answers?.()) };
     const w = had === null ? await store.create(c.client, "concept-chat", c)
       : await store.replace(c.client, "concept-chat", c, had);
     return w.ok ? null : marketingRefuse("store-failed", w.message);
@@ -163,8 +175,11 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     }
     const base: MarketingConceptChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
+    const given = marketingRepliedWith(base.turns, d.answers?.());
+    if (given) return marketingOk({ say: given });
     const st: MarketingConceptChat = { ...base,
-      turns: d.heard ? base.turns : [...base.turns, ...said] };
+      turns: d.heard ? base.turns : [...base.turns,
+        ...marketingHolding(said, d.saying?.())] };
     let version = had.ok ? had.version : null;
     if (!d.heard) {
       // on file before anything reads it

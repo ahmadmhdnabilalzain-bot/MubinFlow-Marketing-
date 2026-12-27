@@ -1,7 +1,7 @@
-import { marketingFiling } from "./toolhost-types";
 // A move on a stored document, applied through the status machine:
 // the facts it needs are read in the transaction, and the document is
 // replaced there. Nothing here decides who may move it: the engine does.
+import { marketingAboutDocument, marketingTalkShut } from "./talk-door";
 import type {
   MarketingAgentId, MarketingEnvelope, MarketingStoredDocument,
 } from "@payroll/contract";
@@ -15,11 +15,14 @@ import {
   type MarketingStoreOps,
 } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingPickDoc, type MarketingDocAt } from "./doc-pick";
 import { marketingReadView, type MarketingView } from "./orchestrator-facts";
 import {
   MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
 } from "./orchestrator-reviewers";
-import type { MarketingToolEnv } from "./toolhost-types";
+import { marketingNoTalkRows, marketingRowsOver }
+  from "./standing-row";
+import { marketingFiling, type MarketingToolEnv } from "./toolhost-types";
 
 type Doc = MarketingStoredDocument;
 type Ports = Pick<MarketingPorts, "clock" | "audit">;
@@ -63,19 +66,20 @@ export function marketingMajorOf(v: MarketingView, artifact: string):
 
 type Ref = { artifact: string; version: number };
 
-/** The stored document a reference names. Where the same version is
- * held for more than one slot or period, the one this run's step is on. */
+/** Where a run is: its step, and the order of its task. */
+export const marketingRunAt = (run: { step: MarketingDocAt;
+  task: { jobNumber?: string | undefined; period?: string | undefined } }):
+  MarketingDocAt =>
+  ({ ...run.step, period: run.step.period ?? run.task.period,
+    jobNumber: run.task.jobNumber });
+
+/** The stored document a reference names, as every reader picks it. */
 export async function marketingFindDoc(ops: MarketingStoreOps,
-  client: string, ref: Ref, step: { artifact: string; period?: string;
-    key?: string }) {
+  client: string, ref: Ref, at: MarketingDocAt) {
   const l = await ops.list(client, "document", (d) =>
     d.envelope.artifact === ref.artifact
     && d.envelope.version === ref.version);
-  if (!l.ok) return null;
-  const mine = l.records.filter((r) => step.artifact === ref.artifact
-    && r.record.key === step.key && r.record.period === step.period);
-  return (mine[0] ?? l.records.sort((a, b) => (b.record.period ?? "")
-    .localeCompare(a.record.period ?? ""))[0]) ?? null;
+  return l.ok ? marketingPickDoc(l.records, at) : null;
 }
 
 // The host names the refusal of a sign-off the Arabic editor has not
@@ -96,11 +100,12 @@ export async function marketingMoveStored(env: MarketingToolEnv,
   also?: (tx: MarketingStoreOps, before: Doc, after: MarketingEnvelope) =>
     Promise<ReturnType<typeof marketingRefuse<string>> | null>) {
   const { ports, run } = env;
-  return marketingFiling(env, async (tx: MarketingStoreOps) => {
+  const done = await marketingFiling(env, async (tx: MarketingStoreOps) => {
     const view = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!view.ok) return marketingRefuse("facts-unreadable", view.message);
-    const got = await marketingFindDoc(tx, run.client, ref, run.step);
+    const got = await marketingFindDoc(tx, run.client, ref,
+      marketingRunAt(run));
     if (!got) return marketingRefuse("no-such-document",
       "no such document");
     const d = got.record;
@@ -108,6 +113,9 @@ export async function marketingMoveStored(env: MarketingToolEnv,
       return marketingRefuse("arabic-review-missing", "the Arabic "
         + "editor has not reviewed words that carry Arabic");
     }
+    const shut = move.kind === "release" ? await marketingTalkShut(tx,
+      run.client, marketingAboutDocument(d)) : null;
+    if (shut) return marketingRefuse("talk-open", shut);
     const facts = marketingMoveFacts(env, view.view, d,
       d.major ?? view.view.major);
     const moved = marketingApplyMove(d.envelope, move, facts);
@@ -122,4 +130,22 @@ export async function marketingMoveStored(env: MarketingToolEnv,
       [ref.artifact, String(ref.version), move.kind]);
     return a.ok ? marketingOk({ status: next.status }) : a;
   });
+  // a verdict that found its talk closes what was kept of one that did not
+  if (done.ok && also) {
+    await marketingRowsOver(ports.store, run.client, `no-talk ${
+      ref.artifact}@${ref.version} ${run.agent} `, "the verdict found its talk",
+    ports.clock);
+  }
+  // the verdict's words are kept for our team, outside what was undone
+  if (!done.ok && done.code === "no-talk") {
+    const now = await ports.clock.now();
+    // the words whole, in as many rows as they need
+    if (now.ok) {
+      await marketingNoTalkRows(ports.store, run.client,
+        `${ref.artifact}@${ref.version} ${run.agent}`,
+        `${run.agent}: ${done.message}`,
+        (now as { instant: string }).instant);
+    }
+  }
+  return done;
 }

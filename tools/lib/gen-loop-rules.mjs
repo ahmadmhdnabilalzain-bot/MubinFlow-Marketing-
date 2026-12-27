@@ -34,7 +34,7 @@ export async function ruleStep(ctx, draft, apply) {
     const a = await ports.model({ channel: "rule-read",
       step: "review", model: models.review,
       system: r.system, task: r.task, files: r.files,
-      segments: ctx.pool.segments, job });
+      segments: ctx.pool.segments, job, read: r.read });
     record.calls.push({ step: "rules", model: a.model ?? models.review,
       segments: ctx.pool.segments.map((s) => s.sha) });
     return { text: a.text, model: a.model ?? models.review };

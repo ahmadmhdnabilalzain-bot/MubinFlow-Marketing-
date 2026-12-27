@@ -81,6 +81,8 @@ export async function checkedPage(o: ReadBackAsk, ask: { write: Ask;
     rule: marketingRuling(async (t, seen) => ruling(await ask.check({
       role: t.ruler!, system: RULE, task: `${marketingSeenText(seen)}\n`
         + `The talk:\n${JSON.stringify(t.turns)}` }))),
+    takeBack: (t, question) => ask.check({ role: t.ruler!,
+      system: question, task: JSON.stringify(t.turns) }),
     have: async (who, t) => receiptOf(
       await (who === CHECKER ? ask.check : ask.write)({
         role: who, system: HAVE_FORM, task: t.answer! })),

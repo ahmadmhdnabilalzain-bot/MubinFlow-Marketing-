@@ -40,7 +40,8 @@ async function run(review) {
   return { faults, talks, again };
 }
 const score = (n) => () => JSON.stringify({ score: n, adjustments: n >= 90
-  ? [] : [{ what: 'sharper', where: 'lamp', rule: 'contrast' }] });
+  ? [] : [{ what: 'sharper', where: 'lamp', rule: 'contrast' }],
+  words: 'My verdict on the module.' });
 
 export default async function probe() {
   // the reviewer's run gives nothing after its first fault: left open

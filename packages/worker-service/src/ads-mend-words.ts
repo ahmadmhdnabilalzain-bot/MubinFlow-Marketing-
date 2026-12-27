@@ -15,10 +15,6 @@ const on = (id: string, x: AdsPlatform): Words =>
 export const mendWords = (x: AdsPlatform, mend: AdsMend): Words =>
   on(mend, x);
 
-/** A pause that did not go through: how the client stops it. */
-export const notPausedWords = (x: AdsPlatform): Words =>
-  on("notPaused", x);
-
 /** A start that did not go through: said as it is, no more. */
 export const notStartedWords = (x: AdsPlatform): Words =>
   on("notStarted", x);
