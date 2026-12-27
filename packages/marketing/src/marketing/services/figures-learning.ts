@@ -243,9 +243,9 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const listed = marketingNeedsGoOn(got.record)
     && !marketingRoundRow(got.record.subject);
   const part = partRow(got.record.subject);
+  const stopped = got.record.subject.startsWith(MARKETING_HELD);
   // a film turned down twice: goOn, settled or stop, and nothing else
   const film = subject.startsWith("film ");
-  const stopped = got.record.subject.startsWith(MARKETING_HELD);
   if (goOn && (!(two || listed || part || film || stopped
     || got.record.subject.startsWith("sent back ")) || settled)) {
     return { ok: false, why: "goOn is for a held row, and not with "
@@ -380,7 +380,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
     ...(closes ? { closedAt: at,
-      ...(part && { closedWhy: "settled" }) } : {}) }, got.version);
+      ...(settled && part && { closedWhy: "settled" }) } : {}) },
+    got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here
