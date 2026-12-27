@@ -35,16 +35,18 @@ export const unchanged = async (e: JobEnv, client: string,
 
 const NO = ["stop", "do-not-send"];
 
-/** A held row of the client was answered after `since`, or released by
- * that answer after it: whatever rests on it is tried now. A "stop" wakes
- * nothing. A read that fails leaves the rest standing. */
+/** A held row of the client was answered since `since`: whatever rests on
+ * it is tried now, once. A listed row counts from its release, not from
+ * the answer, so one answer is one try. A "stop" wakes nothing. A read
+ * that fails leaves the rest standing. */
 export async function talkAnswered(e: JobEnv, client: string,
   since: string): Promise<boolean> {
   try {
     const l = await e.host.ports.store.list(client, "alarm",
       (a) => a.kind === "talk-held" && a.answer !== undefined
         && !NO.includes(a.answer.reply?.do ?? "")
-        && ((a.closedAt ?? "") > since || a.answer.at > since));
+        && ((a.subject.startsWith("list ") ? a.closedAt : a.answer.at)
+          ?? "") > since);
     return l.ok && l.records.length > 0;
   } catch (x) {
     logError(x, { client, job: "talk-answered" });

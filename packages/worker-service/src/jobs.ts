@@ -240,11 +240,13 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const r = work ? await work().catch((x): JobResult => ({ ok: false,
       code: "failed", message: String((x as Error)?.message ?? x) }))
       : await attempt(e, row, client, slot, at, zone);
-    // a person's answer starts the give-up count anew
-    const counted = woken ? undefined : again;
-    const next = settle(e, counted, { job: name, client, slot,
-      failures: counted?.failures ?? 0, lastRunAt: at, state: "retrying" },
+    const next = settle(e, again, { job: name, client, slot,
+      failures: again?.failures ?? 0, lastRunAt: at, state: "retrying" },
     r, at, row.every === "order");
+    // the try an answer bought failed where it stood: the one row says so
+    if (woken && next.state === "gave-up") {
+      next.lastError = `the last answer did not help: ${next.lastError}`;
+    }
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
