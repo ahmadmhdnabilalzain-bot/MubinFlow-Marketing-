@@ -34,6 +34,7 @@ const NOT_PASSED: Record<string, string> = {
   timed: "the clock's runner runs the scheduler as its own step",
   settings: "the service's own defaults hold on the server",
   maySpend: "the service's own gate, from the store, holds",
+  promises: "the runner's own step keeps the promised days",
 };
 
 /** Jobs a host with no vendor or folder configured cannot run. */
