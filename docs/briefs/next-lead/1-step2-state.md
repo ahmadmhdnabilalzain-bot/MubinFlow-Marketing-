@@ -29,13 +29,16 @@ Each stands on the one before. The lead read the difference of each whole.
 | X | ec167fe44f | a test of every paid step that fails for good |
 | Y | 275d00a479 | test material without chance colours and noise |
 | Z | 22babf55bf | Y + the lead's records; never meant for main |
-| Z2 | HANDOVER.md | the mends of GitHub's reds of Y, and two faults |
+| Z2 | 0ba5f9887d | the mends of GitHub's reds of Y, and two faults |
 
-Z2 is the version meant for main. HANDOVER.md, section STEP 2, says whether
-it was finished and which hash it has; what its worker ran stands in
-`docs/verification/step2-core-state.md` on core.
+Z2 IS THE VERSION FOR MAIN. The lead read its whole difference on 27 December,
+23:42Z: nothing deleted, no test loosened. By its worker's run 4509 of 4512
+source and list tests passed: one red was mended in the head (4 of 4 after),
+`entry-point-form` passes alone and meets the temporary folder of
+`endless-loops` only when both run at once. What the worker ran and did not
+run: `docs/verification/step2-core-state.md` on core.
 
-## What Z2 has to hold
+## What Z2 mended
 
 Reds of GitHub's run 52178547237 on Y (all tools tests, plus `quick`):
 
@@ -106,10 +109,9 @@ types and the web build on Z2, and the extra list in the proof file.
 
 1. Read CLAUDE.md, HANDOVER.md, the four files of this folder. Make your own
    branch from `claude/exciting-albattani-mxrvhs`.
-2. `git fetch origin claude/w-closed-loop` and read
-   `docs/verification/step2-core-state.md` there. Is Z2 finished?
-   If not: brief ONE worker (Sonnet, on that branch) with the table above.
-   Small commits, nothing else.
+2. Read GitHub's run 52189576235 on Z2 (HANDOVER.md). A red there: brief ONE
+   worker (Sonnet, on `claude/w-closed-loop`), small commits, nothing else.
+   All green: go on with 3.
 3. Merge your records branch into core. `npm run gen:text` twice: the second
    run must change nothing. The last commit must NOT carry `[skip ci]`.
 4. Before the push, on the worker's machine: every test that reads the
