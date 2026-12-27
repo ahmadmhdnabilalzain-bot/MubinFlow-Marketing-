@@ -192,6 +192,18 @@ async function preload(ops: MarketingStoreOps, client: string,
   return over;
 }
 
+/** Still in set-up: a client who signed up themselves, who has paid or
+ * has never been worked for. Any other record not there was lost. */
+async function inSetUp(ops: MarketingStoreOps, client: string,
+  orders: readonly string[], documents: number): Promise<boolean> {
+  const account = await ops.get(client, "signup-account", client);
+  if (!account.ok && orders.length === 0) return false;
+  if (orders.includes("paid")) return true;
+  const tasks = await ops.list(client, "task");
+  return documents === 0 && tasks.ok && tasks.records.every((t) =>
+    ["consult", "escalation"].includes(t.record.artifact));
+}
+
 /** A client whose set-up is not done: no plan is made for them, and what
  * could be released is held as the most careful case. Nothing is stored. */
 function bareView(client: string, period: string, today: string,
@@ -226,7 +238,9 @@ export async function marketingReadView(ports: MarketingFactsPorts,
   // the switch is the system's own: gone by itself, it was lost
   if ([st, pr, own[3]!].some((x) => !x.ok)
     && own.every((x) => x.ok || x.code === "not-found")
-    && standing.ok && docs.ok && book.ok) {
+    && standing.ok && docs.ok && book.ok
+    && await inSetUp(ops, client, book.records.map((x) => x.record.state),
+      docs.records.length)) {
     return marketingOk({ view: bareView(client, period, day.date,
       docs.records.map((r) => r.record), book.records.map((x) => x.record),
       standing.records.map((r) => r.record)) });

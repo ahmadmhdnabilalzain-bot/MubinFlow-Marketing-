@@ -40,7 +40,13 @@ async function world() {
     for (let i = 1; i < n; i += 1) last = await s.tick();
     return last;
   };
-  return { p, rows, ticks, down: () => { broken = true; } };
+  let lost = "";
+  const get = faulty.get;
+  faulty.get = ((c: string, k: never, key: string) => k === lost
+    ? Promise.resolve({ ok: false, code: "not-found", message: "gone" })
+    : get(c, k, key)) as never;
+  return { p, rows, ticks, down: () => { broken = true; },
+    lose: (kind: string) => { lost = kind; }, store };
 }
 
 describe("a client with no record yet", () => {
@@ -68,4 +74,16 @@ describe("a client with no record yet", () => {
     await w.ticks(6);
     expect((await w.rows()).length).toBe(1);
   });
+
+  // onboarded by us, with no sign-up of their own: a record gone is lost
+  it.each(["profile", "content-choice", "settings"])(
+    "keeps its row where a set-up client loses its %s", async (kind) => {
+      const w = await world();
+      const PILOT = "pilot-bakery";
+      await addClient(w.p, PILOT);
+      w.lose(kind);
+      await w.ticks(6);
+      const l = await w.store.list(PILOT, "alarm", () => true);
+      expect(l.ok && l.records.length).toBe(1);
+    });
 });
