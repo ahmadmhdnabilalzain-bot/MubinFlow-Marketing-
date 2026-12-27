@@ -26,6 +26,16 @@ async function rig(to: "client" | "team") {
   if (!w.ok) throw new Error(w.message);
   const step = (now: string) =>
     askedRows(r.ports as never, records, r.client, now);
+  /** The account manager's own words, put at `at`. */
+  const said = async (at: string) => {
+    const a = await s.create(r.client, "alarm", { client: r.client,
+      kind: "talk-held", subject: `asked ${ID}`, raisedAt: AT,
+      answerBy: later(24), figures: "a question", clientWords: "A matter",
+      owner: "account-manager", shelf: "chat", answer: { by:
+        "account-manager", at, kind: "action", reply: { do: "own-reply" },
+      words: "Your logo?\nArabic: شعاركم؟" } });
+    if (!a.ok) throw new Error(a.message);
+  };
   const rows = async () => (await records.list<Row>("senior-queue"))
     .map((x) => x.value);
   const done = async (note: string) => {
@@ -33,7 +43,7 @@ async function rig(to: "client" | "team") {
     await records.put("senior-queue-work", f!.key,
       { of: f!.value.at, done: { note } });
   };
-  return { r, s, records, step, rows, done };
+  return { r, s, records, step, rows, done, said };
 }
 
 describe("a question for the team", () => {
@@ -54,7 +64,7 @@ describe("a question for the team", () => {
 });
 
 describe("a question for the client", () => {
-  it("reminds after a day and reaches the team after two", async () => {
+  it("tells once the words are there, reminds, then the team", async () => {
     const t = await rig("client");
     const told = async () => {
       const sw = await t.s.get(t.r.client, "switch", t.r.client);
@@ -65,9 +75,13 @@ describe("a question for the client", () => {
     };
     await t.step(later(23));
     expect(await told()).toHaveLength(0);
-    await t.step(later(25));
-    await t.step(later(26));
+    await t.said(later(20));
+    await t.step(later(23));
+    await t.step(later(24));
     expect(await told()).toHaveLength(1);
+    await t.step(later(45));
+    await t.step(later(46));
+    expect(await told()).toHaveLength(2);
     expect(await t.rows()).toEqual([]);
     await t.step(later(49));
     expect(await t.rows()).toMatchObject([{ status: "open" }]);

@@ -1,6 +1,6 @@
 // How many of the open questions the client can answer on the web: the
 // brief's are answered in the intake chat, so none once it takes no
-// reply; an agent's own question is always answered on the thread.
+// reply; what our work asks is always answered on the thread.
 import { marketingAsks } from "@payroll/marketing/marketing";
 import { threadOf } from "./data/mine-thread";
 import { kit } from "./host";
@@ -10,7 +10,7 @@ import type { Seat } from "./seat";
 async function asked(client: string): Promise<number> {
   try {
     const l = await marketingAsks((await kit()).ports.store, client);
-    return l.filter((a) => a.to === "client").length;
+    return l.filter((a) => a.say !== undefined).length;
   } catch (e) {
     console.error("the questions could not be read", e);
     return 0;

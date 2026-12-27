@@ -54,6 +54,7 @@ export default async function Messages({ searchParams }: {
     (talk) => chats.asides(seat.client, talk));
   const th = r.ok ? r.value : null;
   const teamQ = await openQuestionFor(seat, seat.client);
+  const asks = (lang === "ar" && teamQ?.askAr) || teamQ?.ask;
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
   const orders = await (await clientWorld()).book.orders(seat.client);
@@ -143,8 +144,8 @@ export default async function Messages({ searchParams }: {
         <p lang="en" dir="auto" className="font-medium">
           {teamQ.brief ? appLine("app-logo", "brief-title", lang)
             : appLine("app-client-chat", "team-question", lang)}</p>
-        {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
-          : "en"} className="whitespace-pre-line">{teamQ.ask}</p> : null}
+        {asks ? <p dir="auto" lang={ARABIC.test(asks) ? "ar" : "en"}
+          className="whitespace-pre-line">{asks}</p> : null}
         {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
           {appLine("app-logo", "brief-yes", lang)}</p> : null}
         {q.e === "new-order" ? <p role="alert" data-testid="new-order"

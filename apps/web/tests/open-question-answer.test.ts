@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 // Owner rule 4za: a client's words are never cut. An answer longer
 // than a profile line holds is refused, and nothing of it is kept.
 const h = vi.hoisted(() => ({ said: [] as string[], saved: 0,
-  asks: [] as { id: string; words: string; to: string }[],
+  asks: [] as { id: string; words: string; to: string;
+    say?: { en: string; ar: string; at: string } }[],
   given: [] as string[] }));
 vi.mock("@payroll/marketing/marketing", async (real) => ({
   ...await real<object>(), marketingAsks: async () => h.asks,
@@ -62,12 +63,14 @@ describe("a request on the thread", () => {
   });
 });
 
-describe("a question one of our agents asked the client", () => {
+describe("a question our work has for the client", () => {
   const ask = async (text: string) => {
     const { answerQuestion, openQuestionFor } =
       await import("../src/server/open-question");
-    h.asks = [{ id: "a1", words: "Which logo?", to: "client" },
-      { id: "t1", words: "Ours.", to: "team" }];
+    h.asks = [{ id: "t1", words: "Gate failed.", to: "client" },
+      { id: "a1", words: "Gate failed: art-director, cap $0.40.",
+        to: "client", say: { en: "Which logo?", ar: "أي شعار؟",
+          at: "2026-12-05T09:00:00Z" } }];
     h.given.length = 0;
     h.saved = 0;
     const q = await openQuestionFor({ client: "c1" } as never, "c1");
@@ -76,9 +79,10 @@ describe("a question one of our agents asked the client", () => {
     h.asks = [];
     return { q, code, given: h.given.slice(), saved: h.saved };
   };
-  it("is shown first and the words go to the agent", async () => {
+  it("shows the account manager's words and keeps the answer", async () => {
     expect(await ask("The blue one.")).toEqual({
-      q: { job: "a1", ask: "Which logo?", asked: true }, code: "ok",
+      q: { job: "a1", ask: "Which logo?", askAr: "أي شعار؟",
+        asked: true }, code: "ok",
       given: ["a1: The blue one."], saved: 0 });
   });
   it("keeps no card number and no cut answer", async () => {

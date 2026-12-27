@@ -1,15 +1,17 @@
 // The questions agents ask a person, at each clock step. The team's are
 // on the team's queue, and the note a person ends the row with is the
-// answer. The client's are reminded after a day and reach the team's
-// queue after two.
+// answer (on work that failed on an answer, a go-on). The client is told
+// once the account manager's words wait for them, reminded after a day,
+// and the team sees an unanswered one after two.
 import { MARKETING_REMINDER_HOURS, MARKETING_FIRST_WINDOW_HOURS }
   from "@payroll/engine/marketing";
-import { marketingAskAnswer, marketingAsks, type MarketingAsk }
+import { marketingAskAnswer, marketingAskGoOn, marketingAsks,
+  type MarketingAsk }
   from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
 import type { ServicePorts } from "./types";
 
-type Row = { status: string; at: string };
+type Row = { status: string; at: string; reasons: string[] };
 const HOUR = 3_600_000;
 
 /** Null where the tasks cannot be read: the walk holds the client and
@@ -18,14 +20,25 @@ const HOUR = 3_600_000;
 const asksOf = (ports: ServicePorts, client: string) =>
   marketingAsks(ports.store, client).catch(() => null);
 
-async function remind(ports: ServicePorts, client: string,
-  ask: MarketingAsk): Promise<void> {
+/** One inbox line to the client owner, made once for each `key`. */
+async function tell(ports: ServicePorts, client: string,
+  ask: MarketingAsk, key: string): Promise<void> {
   const sw = await ports.store.get(client, "switch", client);
   if (!sw.ok) return;
   await ports.notify.put(client, { to: { kind: "user",
     userId: sw.record.changedBy.userId, role: "client-owner" },
-  kind: "to-read", refersTo: [ask.id],
-  idempotencyKey: `remind-${ask.id}` });
+  kind: "to-read", refersTo: [ask.id], idempotencyKey: key });
+}
+
+/** Nothing is told before the account manager's words are there. */
+async function remind(ports: ServicePorts, client: string,
+  ask: MarketingAsk, now: string): Promise<void> {
+  if (!ask.say) return;
+  await tell(ports, client, ask, `asked-${ask.id}`);
+  const hours = (Date.parse(now) - Date.parse(ask.say.at)) / HOUR;
+  if (hours >= MARKETING_REMINDER_HOURS) {
+    await tell(ports, client, ask, `remind-${ask.id}`);
+  }
 }
 
 /** The team's row of one question, and the answer a person ended it
@@ -34,7 +47,7 @@ async function file(ports: ServicePorts, records: ServiceRecords,
   client: string, ask: MarketingAsk, now: string): Promise<void> {
   const key = `${client}/asked/${ask.id}`;
   const row = await records.get<Row>("senior-queue", key);
-  if (row?.status !== "open") {
+  if (row?.status !== "open" || row.reasons[0] !== ask.words) {
     await records.put("senior-queue", key, { client,
       order: ask.job ?? "-", seat: "account-manager", kind: "agent-asks",
       status: "open", at: now, reasons: [ask.words],
@@ -43,7 +56,10 @@ async function file(ports: ServicePorts, records: ServiceRecords,
   }
   const work = await records.get<{ of: string; done?: { note: string } }>(
     "senior-queue-work", key);
-  if (work?.of === row.at && work.done) {
+  if (work?.of !== row.at || !work.done) return;
+  if (ask.failed) {
+    await marketingAskGoOn(ports.store, client, ask.id, now);
+  } else {
     await marketingAskAnswer(ports.store, client, ask.id, work.done.note);
   }
 }
@@ -66,9 +82,7 @@ export async function askedRows(ports: ServicePorts,
   records: ServiceRecords, client: string, now: string): Promise<void> {
   for (const ask of await asksOf(ports, client) ?? []) {
     const hours = (Date.parse(now) - Date.parse(ask.at)) / HOUR;
-    if (ask.to === "client" && hours >= MARKETING_REMINDER_HOURS) {
-      await remind(ports, client, ask);
-    }
+    if (ask.to === "client") await remind(ports, client, ask, now);
     if (ask.to === "team" || hours >= MARKETING_FIRST_WINDOW_HOURS) {
       await file(ports, records, client, ask, now);
     }

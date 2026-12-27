@@ -14,6 +14,7 @@ import { marketingTalkPeriod } from "./talks-s";
 import {
   marketingClosedByHand, marketingHeldByTwo,
 } from "./consent-row";
+import { marketingAskedRefusal } from "./asked-client";
 import { marketingSentBackSettled } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
@@ -170,6 +171,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     got.version);
     return w.ok ? { ok: true } : { ok: false, why: "the alarm changed" };
   }
+  const unfit = marketingAskedRefusal(got.record, a);
+  if (unfit) return { ok: false, why: unfit };
   const refused = budgetRefusal(got.record, by, a.reply);
   if (refused !== undefined) return { ok: false, why: refused };
   if (marketingSilentRow(got.record)) {

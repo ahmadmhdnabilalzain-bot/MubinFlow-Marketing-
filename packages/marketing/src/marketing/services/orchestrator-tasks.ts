@@ -23,6 +23,7 @@ import { marketingSentBackWait } from "./sent-back-wait";
 import { MARKETING_WORDS_UNREAD, marketingWordsRead }
   from "./words-unread";
 import { marketingClientRow } from "./consent-row";
+import { marketingAskReopen, marketingAskTask } from "./asked-person";
 import {
   marketingTaskId, marketingTodoOf, type MarketingReturned,
 } from "./orchestrator-todo";
@@ -163,8 +164,11 @@ export async function marketingEnsureTask(store: MarketingStore,
       const which = await tx.list(client, "alarm", (a) =>
         a.answer !== undefined && a.subject.startsWith(`which-order ${id} `));
       if (!which.ok) return marketingRefuse("store-failed", which.message);
+      // after a go-on, an answer's work counts its runs anew
+      const since = marketingAskTask(got.record) ? got.record.createdAt : "";
       return decide(tx, client, got.record, got.version, Math.max(0,
-        runs.records.length - given - which.records.length), retries, now);
+        runs.records.filter((r) => r.record.startedAt >= since).length
+        - given - which.records.length), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
@@ -236,6 +240,13 @@ retries: number, now: string): Promise<Step> {
   }
   if (open || task.state === "done") {
     const reason = open ? "failed-run" as const : "no-progress" as const;
+    // work on a person's answer is not left stuck: the person is asked
+    if (marketingAskTask(task)) {
+      const back = await marketingAskReopen(tx, task, version);
+      return back.ok ? say({ kind: "stopped", task: task.id, first: true,
+        why: "the work on a person's answer failed" })
+        : marketingRefuse("store-failed", back.message);
+    }
     const w = await tx.replace(client, "task", { ...task, state: "blocked",
       blockedReason: reason, blockedAt: now },
     version);

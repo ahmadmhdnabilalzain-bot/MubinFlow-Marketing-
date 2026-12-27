@@ -1,8 +1,8 @@
 // What an agent asks a person is a stored row first, asked once, and the
 // answer reaches the agent's next task and wakes its work.
 import { describe, expect, it } from "vitest";
-import { marketingAskAnswer, marketingAsks, marketingConsultSteps,
-  marketingToolHost } from "../../../src/marketing";
+import { marketingAskAnswer, marketingAskGoOn, marketingAsks,
+  marketingConsultSteps, marketingToolHost } from "../../../src/marketing";
 import { CLIENT, m2aRig, PERIOD, runFor, type M2aRig } from "./m2a-kit";
 
 const AGENT = "marketing-strategist";
@@ -125,5 +125,86 @@ describe("a question for a person", () => {
     expect(read[0]).toContain("Blue.");
     const t = await r.ports.store.get(CLIENT, "task", open!.id);
     expect(t.ok && t.record.state).toBe("done");
+  });
+
+  it("releases the task that asked and no other", async () => {
+    const r = await m2aRig();
+    const one = await asking(r), two = await asking(r, 2);
+    const other = await runFor(r, AGENT, "start", "research-dossier", 3);
+    await ask(one.host);
+    await ask(two.host, "Which day do you open?");
+    for (const a of [one, two, other]) {
+      await a.host.call("task_update", { client: CLIENT, task: a.task.id,
+        status: "blocked", note: "Waiting." });
+    }
+    const first = (await marketingAsks(r.ports.store, CLIENT))
+      .find((q) => q.words === Q)!;
+    await marketingAskAnswer(r.ports.store, CLIENT, first.id, "Blue.");
+    const state = async (id: string) => {
+      const t = await r.ports.store.get(CLIENT, "task", id);
+      return t.ok ? t.record.state : "gone";
+    };
+    expect(await state(one.task.id)).toBe("queued");
+    expect(await state(two.task.id)).toBe("waiting-for-person");
+    expect(await state(other.task.id)).toBe("waiting-for-person");
+  });
+
+  it("waits again where the work on the answer fails, with a go-on",
+    async () => {
+      let finishes = false;
+      // the runner refuses the run: a failed run, as a crash is
+      const r = await m2aRig({ script: (t) => !t.key?.startsWith("ask-")
+        ? { calls: [] } : !finishes ? undefined : { calls: [] } });
+      await ask((await asking(r)).host);
+      const [open] = await marketingAsks(r.ports.store, CLIENT);
+      await marketingAskAnswer(r.ports.store, CLIENT, open!.id, "Blue.");
+      const walk = () => r.make().runClient({ client: CLIENT,
+        period: PERIOD });
+      for (let n = 0; n < 4; n += 1) await walk();
+      const [again] = await marketingAsks(r.ports.store, CLIENT);
+      expect(again).toMatchObject({ id: open!.id, to: "team",
+        failed: true });
+      expect(again!.words).toContain("the work on it failed");
+      finishes = true;
+      r.host.test.clock.advance(3_600_000);
+      const at = await r.ports.clock.now();
+      expect(await marketingAskGoOn(r.ports.store, CLIENT, open!.id,
+        at.ok ? at.instant : "")).toBe(true);
+      await walk();
+      const t = await r.ports.store.get(CLIENT, "task", open!.id);
+      expect(t.ok && t.record.state).toBe("done");
+      expect(t.ok && t.record.todo).toContain("Blue.");
+    });
+});
+
+const RAW = "Gate failed: art-director rejected v2 (run cap $0.40). "
+  + "Send the logo.";
+
+describe("a question for the client", () => {
+  it("shows only the account manager's words", async () => {
+    const r = await m2aRig();
+    await ask((await asking(r)).host, RAW, "missing-input");
+    const mine = async () => (await marketingAsks(r.ports.store,
+      CLIENT))[0]!;
+    expect((await mine()).say).toBeUndefined();
+    const desk = await r.ports.store.get(CLIENT, "alarm",
+      `talk-held/asked ${(await mine()).id}`);
+    expect(desk.ok && desk.record.clientWords).not.toContain("Gate");
+    const { host } = await runFor(r, "account-manager", "start",
+      "escalation");
+    const put = async (words: string, reply: object) => (await host.call(
+      "alarm_answer", { client: CLIENT, kind: "talk-held",
+        subject: `asked ${(await mine()).id}`,
+        answer: { kind: "action", words, reply } })) as Ans;
+    const own = { do: "own-reply" };
+    expect((await put(RAW, own)).ok).toBe(false);
+    expect((await put(`${RAW}\nArabic: ${RAW}`, own)).ok).toBe(false);
+    expect((await mine()).say).toBeUndefined();
+    const sent = await put("Could you send us your logo file?\n"
+      + "Arabic: هل يمكنكم إرسال ملف الشعار؟", own);
+    expect(sent.ok, sent.message).toBe(true);
+    expect((await mine()).say).toMatchObject({
+      en: "Could you send us your logo file?",
+      ar: "هل يمكنكم إرسال ملف الشعار؟" });
   });
 });

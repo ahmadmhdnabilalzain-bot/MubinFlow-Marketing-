@@ -1,6 +1,7 @@
 // The team's open question a client can answer on the message thread
 // once the intake is signed: a logo brief waiting for the client's yes,
-// a logo order's missing fact, what one of our agents asked them, then
+// a logo order's missing fact, what our work needs from them (in the
+// account manager's words, never an agent's), then
 // the signed brief's unanswered questions. A brief answer is kept with
 // the business facts and its date; more work is a new order, not an
 // answer, and a thing we do not make is said so. An agent's answer goes
@@ -25,8 +26,9 @@ export type OpenQuestion = { job: string;
   ask: string | null;
   /** `ask` is the logo brief itself, and the answer is their yes. */
   brief?: true;
-  /** An agent's own question: the answer goes back to its work. */
-  asked?: true };
+  /** The account manager's words for a question of our own work, and
+   * their Arabic: the answer goes back to the work that waits. */
+  asked?: true; askAr?: string };
 
 export async function openQuestionFor(seat: Seat, client: string):
 Promise<OpenQuestion | null> {
@@ -37,8 +39,11 @@ Promise<OpenQuestion | null> {
   const order = await orderAskingFact(seat, client);
   if (order) return { job: order, ask: null };
   const mine = (await marketingAsks((await kit()).ports.store, client))
-    .find((a) => a.to === "client");
-  if (mine) return { job: mine.id, ask: mine.words, asked: true };
+    .find((a) => a.say !== undefined);
+  if (mine) {
+    return { job: mine.id, ask: mine.say!.en, askAr: mine.say!.ar,
+      asked: true };
+  }
   const qs = await questionsOf(seat, client);
   const next = qs.ok ? qs.value?.groups.flatMap((g) => g.questions)
     .find((q) => q.answer === "") : undefined;

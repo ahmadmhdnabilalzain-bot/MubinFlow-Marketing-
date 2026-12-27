@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => ({ thread: null as unknown, down: false,
   question: null as unknown,
-  asks: [] as { to: string }[] }));
+  asks: [] as { say?: object }[] }));
 vi.mock("@payroll/marketing/marketing", () => ({
   marketingAsks: async () => h.asks }));
 vi.mock("../src/server/host", () => ({
@@ -42,10 +42,10 @@ describe("open questions on the home page", () => {
     h.down = true;
     expect(await count()).toBe(3);
   });
-  it("counts what an agent asked the client, whatever the chat", async () => {
+  it("counts what our work asks the client, whatever the chat", async () => {
     h.down = false;
     h.thread = chat(null);
-    h.asks = [{ to: "client" }, { to: "team" }];
+    h.asks = [{ say: {} }, {}];
     expect(await count()).toBe(1);
     h.asks = [];
   });
