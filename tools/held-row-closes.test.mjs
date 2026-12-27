@@ -28,7 +28,7 @@ function makeLoop() {
   const run = () => generate(job({ kind: 'picture', madeBy: 'gateway',
     premakeConfig: openGate(), shelf: { dir, take: true },
     task: `Make picture ${n += 1}.` }), { config: config(false),
-    folder: { job: 'J1' },
+    folder: { dir, job: 'J1' },
     model: fakeModel({ review,
       confirm: () => '{"settled":false,"words":"Still bent."}',
       adjust: () => JSON.stringify({ outcomes: [{ index: 0,

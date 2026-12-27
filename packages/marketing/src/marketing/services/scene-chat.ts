@@ -11,6 +11,10 @@ import {
   marketingAnsweringTurns, marketingHolding, marketingRepliedWith,
 }
   from "./chat-once";
+import { marketingPictureNames } from "./consent-pictures";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
+import type { MarketingDeclared } from "@payroll/contract";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import {
@@ -66,6 +70,8 @@ function checked(c: SceneControl, v: unknown): SceneValue {
 }
 
 export type SceneAgentInput = {
+  /** Pictures of theirs: `consent` speaks of every one. */
+  pictures?: string[] | undefined;
   /** The client's other talks, their own words (5bz). */
   earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
@@ -82,7 +88,8 @@ export type SceneAgentTurn = { say: string;
   kind?: "scene" | "fact" | "outside" | undefined;
   changes?: Record<string, unknown> | undefined;
   fact?: string | undefined; confirmed?: boolean | undefined;
-  withdrawn?: boolean | undefined };
+  withdrawn?: boolean | undefined;
+  consent?: MarketingDeclared | undefined };
 export type SceneAgent = (i: SceneAgentInput) => Promise<SceneAgentTurn>;
 
 export type SceneChatRecord = {
@@ -126,6 +133,8 @@ SceneChatState {
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingSceneChatDeps = { ports: Ports; agent: SceneAgent;
   schema: SceneSchema; state: SceneChatState; tries?: number;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingSecondSeat | undefined;
   /** The record already holds these words (a turn tried again): they
    * are not written a second time (5bz). */
   heard?: boolean;
@@ -205,12 +214,17 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     const given = marketingRepliedWith(had.turns, d.answers?.());
     if (given) return marketingOk({ say: given });
     const st: SceneChatRecord = { ...had,
-      turns: d.heard ? had.turns
-        : [...had.turns, ...marketingHolding(turns, d.saying?.())] };
+      turns: d.heard ? had.turns : [...had.turns,
+        ...marketingHolding(turns, d.saying?.())] };
+    // on file before anything reads it
+    if (!d.heard) await d.state.set(client, job, st);
     let notice: string | undefined;
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);
       if (t instanceof Error) return refuse(client, job, st, t.message);
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: client, chat: `scene-chat/${job}`, at: n.instant,
+          words: words, first: t.consent });
       const out = await conclude(client, job, st, t, by, n.instant);
       if (typeof out !== "string") return out;
       notice = out;
@@ -228,6 +242,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
         .filter((x) => x.from === "client")
         .at(-1)?.text);
     return d.agent({ ...(earlier ? { earlier } : {}),
+        pictures: await marketingPictureNames(d.ports, client),
         turns: st.turns.map((x) => ({ from: x.from,
       text: x.text })), pending: st.pending?.request, roundsLeft: left,
     levers: levers.map((l) => ({ key: l.control.key, lever: l.lever,

@@ -31,8 +31,10 @@ function world(said) {
       open: settled ? [] : [{ id: LINE, why: 'say it is the request' }] });
     }
     if (spec.step.startsWith('arabic-talk-mend')) {
-      // after a ruling the line comes back changed: new work
-      const ar = spec.task.includes('which you follow') ? `${AR} الآن` : AR;
+      // after a ruling the line comes back changed: new work; under `old`
+      // the seat gives its line as it was
+      const ar = spec.task.includes('which you follow')
+        && process.env.TALK_PLANT !== 'old' ? `${AR} الآن` : AR;
       return JSON.stringify({ lines: [{ id: LINE, ar }] });
     }
     if (spec.step.startsWith('arabic-talk-rule')) {

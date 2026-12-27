@@ -1,3 +1,7 @@
+import { MARKETING_NO_LIST_SHOWN }
+  from "@payroll/marketing/marketing";
+import { holding }
+  from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_SIGNUP_SERVICES,
@@ -16,6 +20,9 @@ import { SERVICE_HOOKS, startServiceOrder } from
 import { SERVICE_CHATS } from "../src/lib/service-chats";
 import { CLIENT, jobWorld } from "./job-world";
 import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
+
+// no page here: the test declares that it shows no list
+const shownNone = { shown: MARKETING_NO_LIST_SHOWN };
 
 // LEDGER 5di, 4rk, 4ri: the five services launch together, each with
 // its own chat and its own order machine started from the signed
@@ -47,13 +54,13 @@ const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
   return { reviewer: (async () => ({ enough: true, gaps: [] })) as
     MarketingIntakeReviewer,
-  agent: (async () => n++ < 1 ? { say: "Tell me about it." }
+  agent: holding((async () => n++ < 1 ? { say: "Tell me about it." }
     : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
       ready: true, floor: floorOf(service), needs: NEEDS,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" }, ...GUARD(service) }) as
-    MarketingIntakeAgent };
+    MarketingIntakeAgent) };
 };
 
 describe("sign-up takes each of the five services", () => {
@@ -133,7 +140,7 @@ describe("the signed intake starts the order machine (5di)", () => {
         client: CLIENT, order: job!.order ?? "o", service: s });
       const rp = await chatAct(ports, p, { kind: "reply",
         client: CLIENT, text: "all, I like example.com", service: s });
-      const cf = await chatAct(ports, p, { kind: "confirm",
+      const cf = await chatAct(ports, p, { kind: "confirm", ...shownNone,
         client: CLIENT, text: "Confirmed", service: s });
       expect([st.ok, rp.ok, cf.ok], JSON.stringify([st, rp, cf]))
         .toEqual([true, true, true]);

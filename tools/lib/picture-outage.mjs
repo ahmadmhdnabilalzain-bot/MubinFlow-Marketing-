@@ -2,8 +2,7 @@
 // submit) says nothing about the model asked. Such a pass counts no try;
 // the same model out OUTAGES_MAX times over does count, so a step is
 // never held for good and a silent provider is not paid without end.
-import { readOrder } from './card-record.mjs';
-import { writeOrderFile } from './hand-edit.mjs';
+import { readOrderFile as readOrder, writeOrderFile } from './hand-edit.mjs';
 
 export const OUTAGES_MAX = 3;
 const OUTAGE = new RegExp('HTTP (408|423|429|5\\d\\d)\\b|no answer came|'

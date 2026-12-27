@@ -2,6 +2,7 @@
 // given and what they give back, and what the service is built from.
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
+import type { MarketingSecondSeat } from "./consent-said";
 import type {
   MarketingBrowser, MarketingBrowserConfig,
 } from "./intake-chat-browse";
@@ -31,6 +32,8 @@ export type MarketingIntakeLooker = (i: { bytes: Uint8Array;
 
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
+  /** Pictures of theirs: `consent` speaks of every one. */
+  pictures?: string[] | undefined;
   state: MarketingIntakeChatState;
   /** Required answers still to be given. */
   floorMissing: string[];
@@ -110,6 +113,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   search?: MarketingBrowserConfig["search"];
   /** Looks at a picture the client hands over (runnerIntakeLooker). */
   looker?: MarketingIntakeLooker;
+  /** Reads the client's words alone, for consent. */
+  second?: MarketingSecondSeat | undefined;
   /** The social form record's answers; organic-social is gated by the
    * social topics only when it is given (the host wiring passes it). */
   social?: MarketingSocialPort;

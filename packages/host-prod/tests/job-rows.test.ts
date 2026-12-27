@@ -168,7 +168,9 @@ describe("a row that is gone", () => {
     // the list itself gone: what it told is closed with it
     fs.rmSync(path.join(root, "held.json"));
     await step();
-    expect((await alarms()).every((a) => a.closedAt)).toBe(true);
+    const closed = await alarms();
+    expect(closed).toHaveLength(2);
+    expect(closed.every((a) => a.closedAt)).toBe(true);
     await h.close();
   });
 });
@@ -208,5 +210,16 @@ describe("a row of a ruled talk that waits on work", () => {
       .toEqual([]);
     expect((await alarm())?.closedAt).toBeDefined();
     await h.close();
+  });
+});
+
+describe("a long reason", () => {
+  it("reaches the Account Manager whole", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    const why = `held: ${"the verb is wrong; ".repeat(40)}run it again.`;
+    put(root, `clients/${CLIENT}/jobs/j1/held.json`,
+      [{ ...row("J-1")[0], why }]);
+    expect((await pass(root)).map((a) => a.figures))
+      .toEqual([`job J-1: ${why}`]);
   });
 });

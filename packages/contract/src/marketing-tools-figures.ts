@@ -28,6 +28,8 @@ export const MarketingAlarmAnswerInput = z.strictObject({
     words: marketingProse(600).min(10),
     /** For a held piece: stop it, or let it go on. */
     reply: MarketingAlarmReply.optional(),
+    /** Closes a row nothing else can close; without it, only noted. */
+    settled: z.literal(true).optional(),
   }),
 });
 export type MarketingAlarmAnswerInput =

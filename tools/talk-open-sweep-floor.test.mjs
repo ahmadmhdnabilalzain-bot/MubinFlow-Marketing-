@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { afterEach, mock, test } from 'node:test';
 import './lib/ts-load.mjs';
+import { commandNow } from './lib/hand-in.mjs';
 import { handInOf, keepHandIn } from './lib/hand-in-note.mjs';
 import { holdRuled } from './lib/floor-hold.mjs';
 import { openRows } from './lib/held-rows.mjs';
@@ -80,14 +82,37 @@ test('a talk whose own file cannot be read keeps its row, whatever a copy says',
     assert.ok(openRows(w.file, 'INT-f').some((r) => r.talk === 'floor:v1'));
   });
 
-test('with no note the row still says which tool takes the piece', () => {
+test('with no note the row says who does what, and prints no command', () => {
   mock.timers.enable({ apis: ['Date'], now: START });
   const w = job();
   put(w.shelf, ruled);
   mock.timers.setTime(START + 11 * 60_000);
   sweepHeld(w.file, 'INT-f');
-  assert.match(openRows(w.file, 'INT-f')[0].why,
-    /Hand it in with: .*tools\/floor-gate\.mjs/);
+  const { why } = openRows(w.file, 'INT-f')[0];
+  assert.match(why, /maker .* floor gate \(tools\/floor-gate\.mjs\)/);
+  assert.doesNotMatch(why, /Hand it in with|\bnode\b|--/);
+});
+
+test('the command a row prints runs as copied in a new login shell', () => {
+  mock.timers.enable({ apis: ['Date'], now: START });
+  const w = job();
+  put(w.shelf, ruled);
+  const script = path.join(w.root, "a b's", 'args.cjs');
+  const got = path.join(w.root, 'got.json');
+  put(path.join(path.dirname(script), 'x.json'), {});
+  fs.writeFileSync(script, `require('fs').writeFileSync(`
+    + `${JSON.stringify(got)}, JSON.stringify(process.argv.slice(2)))`);
+  const typed = ['a b', "it's $(touch x)"];
+  keepHandIn(path.join(w.dir, 'floor'), ruled.id,
+    commandNow({}, [script, ...typed], process.cwd()));
+  mock.timers.setTime(START + 11 * 60_000);
+  sweepHeld(w.file, 'INT-f');
+  const line = openRows(w.file, 'INT-f')[0].why
+    .split('Hand it in with: ')[1];
+  const run = spawnSync('bash', ['-lc', line],
+    { env: { HOME: w.root }, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(fs.readFileSync(got, 'utf8')), typed);
 });
 
 test('two ids that read alike keep two notes', () => {

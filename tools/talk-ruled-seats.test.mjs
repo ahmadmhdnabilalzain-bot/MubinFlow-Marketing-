@@ -2,7 +2,7 @@
 // ruling's words, and only new work closes the talk.
 import { jobTalks } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { sheetTalk } from './lib/document-sheet-talk.mjs';
 import { readComment } from './lib/comment-reading.mjs';
 import { chooseViews } from './lib/screen-choice.mjs';
@@ -163,19 +163,26 @@ const dies = (done) => {
   };
 };
 
-test('screen: a run that dies after the new choice still acts', async () => {
+test('screen: a run that dies after the new choice still acts', async (t) => {
+  // a broken call is due again on the clock, ten minutes on
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
   const held = { rounds: [], talks: jobTalks() };
   held.save = dies(() => held.rounds.at(-1)?.views[0] === 'list');
   const d = director('vague', 1);
   const run = () => chooseViews({ name: 'P', does: 'd', screens: SCREENS },
     { held, ask: d.ask });
   await assert.rejects(run(), /the run died/);
+  mock.timers.setTime(Date.now() + 11 * 60_000);
   await run().catch(() => {});
   assert.equal(d.asked.length, 1, 'the saved choice is not paid for twice');
   assert.ok(held.talks[0].acted);
 });
 
-test('sheet: a run that dies after the mend still acts', async () => {
+test('sheet: a run that dies after the mend still acts', async (t) => {
+  // a broken call is due again on the clock, ten minutes on
+  mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
   const held = { talks: jobTalks(), sheet: ['one'] };
   held.save = dies(() => held.sheet.length === 2);
   let mends = 0;
@@ -186,6 +193,7 @@ test('sheet: a run that dies after the mend still acts', async () => {
     keep: (raw) => raw,
     ask: async (q) => ({ text: ofTask(q.system, q.task) }) });
   await assert.rejects(run(), /the run died/);
+  mock.timers.setTime(Date.now() + 11 * 60_000);
   await run();
   assert.equal(mends, 1);
   assert.ok(held.talks[0].acted);

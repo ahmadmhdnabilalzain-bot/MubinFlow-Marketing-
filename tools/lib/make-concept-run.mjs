@@ -11,7 +11,7 @@ import {
 } from './fresh-eyes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { documentMark, trailOf } from './approval-gate.mjs';
+import { trailOf } from './approval-gate.mjs';
 import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import {
@@ -44,7 +44,7 @@ import { cardConcept, pickedCard, sealCardLines }
 import { keepReviews, reviewBlock, reviewsOf, spendLift }
   from './expand-hold.mjs';
 import { refiled, sealedVersion } from './seal-version.mjs';
-import { currentOf, runOne } from './visual-flow-make.mjs';
+import { currentOf, ruledShared, runOne } from './visual-flow-make.mjs';
 import { logRuns, supersede } from './visual-flow-filing.mjs';
 import { recordProblems } from './visual-flow-records.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -372,7 +372,9 @@ async function loop(w, order, life, base, deps, c) {
     return r;
   };
   const remake = async (ruling) => {
-    const r = await made(revision(start, c, [ruling]));
+    const next = revision(start, c, [ruling]);
+    const r = await made({ ...next,
+      shared: ruledShared(next.shared, ruling) });
     if (!r.ok) throw new Error(`${r.role}: ${r.why}`);
   };
   let ruled;
@@ -551,7 +553,7 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
   order.signed = council.signed;
   order.records.push(rec);
   order.approvals = [...(order.approvals ?? []), trailOf(ART,
-    rec.role, rec.finished, documentMark(order, ART))];
+    rec.role, rec.finished, rec.docMark)];
   await logRuns(w, ART, [rec], made.runs.length > 0 ? made.runs.slice(-1)
     : [{ version: envelope.version }]);
   deps.write(fileName, order);

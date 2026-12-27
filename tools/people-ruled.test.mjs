@@ -1,5 +1,6 @@
 // A ruling on a refused picture that does not stand changes the next paid
 // take: the maker does what the manager said.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -52,7 +53,8 @@ test('4k: does not stand: the released take carries the ruling',
   async () => {
     const w = world(false);
     const { made } = await shot(w, 3);
-    assert.deepEqual(made.at(-1), ['change', ORDER]);
+    const [kind, sent] = made.at(-1);
+    assert.deepEqual([kind, wordsOf(sent)], ['change', ORDER]);
     const [t] = w.talks();
     assert.equal(t.state, 'confirmed');
     assert.ok(t.acted, 'the take made after the ruling is its act');

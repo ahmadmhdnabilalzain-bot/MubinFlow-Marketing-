@@ -75,14 +75,15 @@ for (const [name, how] of [['refuses', 'no'],
 }
 
 for (const free of [false, true]) {
-  test(`a make that throws twice (free: ${free}): two calls, it says so`,
-    async () => {
-      const w = world(() => 'silent', free);
-      await w.pass();
-      assert.equal(w.calls.length, 2);
-      assert.equal(w.rows().length, 1);
-      assert.match(talkProblems(w.talks)[0], /tried twice, nothing came back/);
-    });
+  test(`a make that keeps throwing (free: ${free}): no try, asked on the `
+    + 'clock, one row', async () => {
+    const w = world(() => 'silent', free);
+    await w.pass();
+    assert.deepEqual(w.calls.slice(0, 4), [0, 10, 60, 360]);
+    assert.ok(w.calls.at(-1) >= 24 * 60, `asked at ${w.calls}`);
+    assert.equal(w.rows().length, 1);
+    assert.equal(w.made, 0);
+  });
 }
 
 test('a maker that refuses is not said to have sent nothing', async () => {
@@ -99,9 +100,9 @@ test('the order clock wakes the row of a maker with a try left', async () => {
   await releaseRow(w.order, 'job-1', { matter: row.matter, words: 'clock',
     by: 'account-manager', clock: true });
   w.talks = JSON.parse(fs.readFileSync(path.join(w.dir, 'talks.json')));
-  // a minute on: not yet due by the talk's own times, woken by the row
-  await w.run(1);
-  assert.deepEqual(w.calls, [0, 1]);
+  // the clock's first time: ten minutes on
+  await w.run(10);
+  assert.deepEqual(w.calls, [0, 10]);
   assert.equal(w.made, 1);
 });
 

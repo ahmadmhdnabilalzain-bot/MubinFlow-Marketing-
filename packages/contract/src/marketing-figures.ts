@@ -13,6 +13,7 @@ import {
 } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 import { boundedText } from "./marketing-bounds";
+import { marketingData } from "./marketing-product-ids";
 
 /** The figures of an account in a day. */
 export const MARKETING_DAY_FIGURES = ["reach", "views", "profileVisits",
@@ -240,6 +241,15 @@ const AlarmRow = z.strictObject({
   /** What broke, as it was raised; no part of the row's print. */
   detail: text(1, 2000).optional(),
   clientWords: marketingProse(400),
+  /** What the client wrote in the newest asking, whole. */
+  words: marketingData(2000).optional(),
+  /** What the row held before the client asked again, newest first. */
+  // bound: rule: the newest fifty; each asking is also its own record
+  askings: z.array(z.strictObject({ at: Timestamp, until: Timestamp,
+    figures: text(1, 400), words: marketingData(2000).optional(),
+    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
+      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
+      .optional() })).max(50).optional(),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
   shelf: z.enum(["ads", "search", "run", "client-words", "chat"])

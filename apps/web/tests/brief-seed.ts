@@ -7,7 +7,7 @@ import { chatAct } from "../src/server/chat-run";
 import type { HostKit } from "../src/server/kit";
 import { CLIENT } from "./job-world";
 import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
-import { allOf }
+import { allOf, holding }
   from "../../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 export const LIST = ["A website of five pages in English and Arabic",
@@ -33,7 +33,7 @@ const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 
 export const people = { reviewer: (async () => ({ enough: true,
   gaps: [] })) as MarketingIntakeReviewer,
-agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
+agent: holding((async () => ({ say: `Send this? ${READ}`, ready: true,
   floor: FLOOR, needs: NEEDS,
   positioning: POSITIONING, brief: [{ heading: "Vision", text:
   "The most loved "
@@ -42,7 +42,7 @@ agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
   sector: { words: "A home bakery", id: "food-drink" },
   benchmarks: [{ url: "https://example.com/", like: "calm" }],
   assets: { copy: true, photos: false, logo: false },
-  deliverables: LIST })) as MarketingIntakeAgent };
+  deliverables: LIST })) as MarketingIntakeAgent) };
 
 export async function seedBrief(kit: HostKit, order: string) {
   const p = kit.ports;

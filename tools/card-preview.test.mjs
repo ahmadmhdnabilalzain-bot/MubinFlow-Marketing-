@@ -14,6 +14,7 @@ import { briefOf, GUIDES, promptFaults, recordFaults, standInWriter,
 import { ownOrder } from './lib/cards-test-kit.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
+import { grant } from './lib/paid-pictures.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
 import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
@@ -120,8 +121,11 @@ async function run(reads, more = {}) {
   let n = 0;
   let ruledOn = '';
   const d = { model: 'm',
-    image: async (a) => { sent.push(a); return { png: PNG,
-      costUsd: 0.1 }; },
+    image: async (a) => {
+      sent.push(a);
+      more.image?.(sent.length);
+      return { png: PNG, costUsd: 0.1 };
+    },
     ask: async (q) => {
       if (q.prompting) {
         asked.push(q);
@@ -158,6 +162,7 @@ async function run(reads, more = {}) {
         ...more1, lines: reads[Math.min(n++, reads.length - 1)] }) };
     } };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
+  more.before?.(out);
   const row = await previewCard({ ...card, planId: 'call-1', ...more },
     // our own order: its wordmark says so, so our screens are known
     { out, order: { brand: { logo: {
@@ -467,3 +472,55 @@ for (const when of ['after', 'during']) {
       assert.equal(heldRowsIn(r.out).length, 1);
     });
 }
+
+test('a picture call that throws once: the next run goes on', async () => {
+  const r = await run([good], { image: (n) => {
+    if (n === 1) throw new Error('the picture seat fell over');
+  } });
+  assert.equal(r.row.outcome, 'held');
+  for (const n of [1, 2]) {
+    const row = await r.again();
+    assert.equal(row.outcome, 'passed', `run ${n}: ${row.reasons}`);
+    assert.equal(r.sent.length, 2, 'the rerun buys exactly one');
+  }
+});
+
+// what the card run before this one left of a call that threw
+test('the releaser\'s words reach the writer of the released take',
+  async () => {
+    const r = await run([good.slice(1), good.slice(1), good]);
+    const before = r.asked.length;
+    grant(path.join(r.out, `pictures-${card.id}.json`),
+      'Set the lettering larger.', 'account-manager');
+    await r.again();
+    assert.ok(r.asked.length > before, 'the released take is written');
+    assert.ok(r.asked.slice(before).some((q) => q.task
+      .includes('Set the lettering larger.')));
+  });
+
+test('an empty take left in the ledger holds nothing up', async () => {
+  const r = await run([good], { before: (out) => fs.writeFileSync(path.join(
+    out, `pictures-${card.id}.json`), JSON.stringify({ pictures: [
+    { prompt: 'p', model: 'picture seat' }] })) });
+  assert.equal(r.row.outcome, 'passed', r.row.reasons.join('; '));
+  assert.equal((await r.again()).outcome, 'passed');
+  assert.equal(r.sent.length, 1, 'bought once');
+});
+
+test('a death while the card\'s row is written leaves no torn file',
+  async (t) => {
+    const real = fs.writeFileSync;
+    let out;
+    t.mock.method(fs, 'writeFileSync', (file, data, ...rest) => {
+      if (!String(file).includes('check.json')) {
+        return real(file, data, ...rest);
+      }
+      out = path.dirname(String(file));
+      real(file, String(data).slice(0, 10), ...rest);
+      throw new Error('the run died');
+    });
+    await assert.rejects(run([good]), /the run died/);
+    t.mock.restoreAll();
+    const check = path.join(out, 'check.json');
+    if (fs.existsSync(check)) JSON.parse(fs.readFileSync(check, 'utf8'));
+  });

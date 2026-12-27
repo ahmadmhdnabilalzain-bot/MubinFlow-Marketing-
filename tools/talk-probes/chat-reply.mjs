@@ -8,7 +8,8 @@ import { chatAsk } from '../lib/gen-loop-chat.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, PASSED, SAME, seesNew, step, walking }
+  from './plant.mjs';
 
 const points = JSON.stringify({ adjustments: [{ what: 'shorter',
   where: 'all', rule: 'account-manager/bar' }], checked: [] });
@@ -27,7 +28,15 @@ async function run(settled,
     // told the ruling, the maker comes back with a new reply: new work
     let text = JSON.stringify(a).includes('Say it shorter.')
       ? 'the short answer' : 'the answer';
-    if (a.system?.startsWith('Confirm or not')) {
+    if (walking() && !/^(Confirm or not|Review this|Rule on)/.test(a.system
+      ?? '') && !a.system?.includes('you have this ruling')) {
+      // the maker's reply carries the change only where told the ruling
+      text = `the answer${makes(a)}`;
+    }
+    if (walking() && a.system?.startsWith('Confirm or not')) {
+      text = seesNew(a.task) ? PASSED
+        : '{"settled":false,"words":"Not in the reply."}';
+    } else if (a.system?.startsWith('Confirm or not')) {
       // shown the ruled reply, the reviewer takes it
       const taken = String(a.task).includes('"reply":"the short answer"');
       text = JSON.stringify({ settled: settled || taken, words: 'as read' });

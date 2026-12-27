@@ -8,6 +8,16 @@ import { directorSignOff } from '../lib/visual-flow-records.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { SAME, step } from './plant.mjs';
+import { writerSays, writerStep } from './writer.mjs';
+import { endsHeld } from './held-end.mjs';
+import { released } from './shelf.mjs';
+
+// a run stopped as the ruling's yes is asked files that ask as silence: the
+// same command asks nobody, and a release (or the clock) brings it back
+const TALK = 'hand-over/website-copy@1>graphic-designer';
+endsHeld({ stop: { words: 'graphic-designer has not confirmed website-copy',
+  rows: [{ matter: TALK, talk: true, says: 'is held' }], asks: [0, 0],
+  open: 1 } }, () => released());
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-hand-'));
@@ -36,5 +46,11 @@ export default async function probe() {
   });
   await step(() => runHandOvers(file, {}, { ask }),
     (got) => [got].flat().join('; '), SAME).catch((e) => e);
-  return { third: JSON.parse(fs.readFileSync(file, 'utf8')).talks[0] };
+  // a website document is made again by make: its writer is asked there
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  await writerStep({ order, save: () => {}, cacheDir: dir,
+    seat: counted(async (s) => (s.step === 'used-check'
+      ? '{"settled":true,"words":"It is named now."}' : writerSays())) },
+  'website-copy');
+  return { third: order.talks[0] };
 }

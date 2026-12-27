@@ -6,6 +6,7 @@ import { planFalOp, resumeFalJob, runFalOp } from "../src";
 import { CLIENT, falQueue, json, scripted } from "./kit";
 
 const ctx = (http: unknown) => ({ client: CLIENT, planId: "plan-1",
+work: "piece",
   key: "id:secret", http, timeoutMs: 10_000, filmDelivery: "inline",
   sleep: async () => {}, ceilings: {}, references: [] }) as any;
 const op = () => planFalOp("nano_banana_3", "generate", { prompt: "a loaf" },

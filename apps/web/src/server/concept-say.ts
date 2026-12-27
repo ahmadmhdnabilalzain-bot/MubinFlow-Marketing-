@@ -3,6 +3,7 @@
 // who asks what is missing and files one adjustment of one concept
 // after the client's yes. There is no third set. Loaded by file address.
 import { turnAnswers, turnSaying } from "../../../../tools/lib/turn-stop.mjs";
+import { secondSeat } from "./second-seat";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -75,7 +76,8 @@ export async function conceptSay(k: HostKit, seat: Seat, client: string,
   job: string, words: string, body: Body, lockedTo?: string,
   heard = false) {
   const chat = marketingConceptChat({ ports: k.ports,
-    agent: await agentOf(), heard, answers: turnAnswers, saying: turnSaying });
+    agent: await agentOf(), heard, answers: turnAnswers, saying: turnSaying,
+    second: await secondSeat() });
   // the call names its job, step and role: the door (4sk) needs them
   return withOrder(client, () => withUsage({ job, step: "concept-chat",
     role: "account-manager", service: "website" },

@@ -11,7 +11,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
+import {
+  marketingIntakeChat, MARKETING_NO_LIST_SHOWN,
+} from "../../packages/marketing/src/marketing";
 import { allOrderWatch } from "../../packages/host-prod/src";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
@@ -27,7 +29,7 @@ import { confirmLogoBrief, payAndStart, signUp, world, type World }
   from "./world";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
-import { allOf }
+import { allOf, holding }
   from "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
@@ -77,8 +79,9 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
     sector: SECTOR, directionPick: "refined-wordmark", ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
+    // consent lines stand as ones the client agreed earlier
+    agent: holding(async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never)),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
@@ -89,7 +92,9 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
   for (const x of said) {
     expect((await chat.reply(ref, x)).ok).toBe(true);
   }
-  const yes = await chat.confirm(ref, SAY[l][3]!);
+  // no page here: the test declares that it shows no list
+  const yes = await chat.confirm(ref, SAY[l][3]!, false,
+    MARKETING_NO_LIST_SHOWN);
   expect(yes.ok, JSON.stringify(yes)).toBe(true);
   const hand = await chat.handOver(ref);
   if (!hand.ok) throw new Error(JSON.stringify(hand));

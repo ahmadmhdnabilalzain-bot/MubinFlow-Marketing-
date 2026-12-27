@@ -16,6 +16,7 @@ import { HAVE_ASK, haveOf, keepJson, readKept }
   from './talks.mjs';
 import { RULE_ASK, ruleOf } from './talks.mjs';
 import { TAKE_ASK, workOf } from './talk-take.mjs';
+import { orderOf } from './ruled-order.mjs';
 
 /** One file a key, made only by the first who asks, over processes. They
  * lie beside the talks' folder: whoever reads talks never meets one. */
@@ -143,10 +144,6 @@ async function dropFreed(root, job, dir) {
 
 const said = (t) => (t.turns ?? [])
   .map((x) => `${x.by} (${x.kind}): ${x.text}`).join('\n');
-
-/** The ruling, then what a person said in releasing each hold. */
-const orderOf = (t) => [t.turns.findLast((x) => x.kind === 'ruling')?.text,
-  ...t.turns.filter((x) => x.released).map((x) => x.text)].join('\n');
 
 /** The words of a `{"words": ...}` reply, or none. */
 function wordsOf(reply) {

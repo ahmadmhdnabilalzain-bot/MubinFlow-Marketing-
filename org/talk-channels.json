@@ -253,6 +253,7 @@
    "confirm": "the judge reads each new version: settled or open",
    "sites": [
     "tools/lib/made-talk.mjs",
+    "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
     "tools/lib/gen-loop.mjs"
    ]
@@ -412,7 +413,8 @@
    "opener": "the page reviewer",
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
+   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs",
+    "tools/lib/page-review-code.mjs"]
   },
   {
    "id": "copy-review",
@@ -438,7 +440,11 @@
    "answerer": "the specialist, or who must mend the page",
    "confirm": "the opener's own yes on the audit or the mended page",
    "sites": [
+    "tools/lib/contact-ask.mjs",
     "tools/lib/contact-check.mjs",
+    "tools/lib/contact-hard.mjs",
+    "tools/lib/contact-hold.mjs",
+    "tools/lib/contact-ruled.mjs",
     "tools/lib/contact-talk.mjs",
     "tools/talk-probes/contact-check.mjs"
    ]
@@ -632,7 +638,8 @@
     "tools/lib/talk-ruling.mjs",
     "tools/lib/talk-second.mjs",
     "tools/lib/talk-seat.mjs",
-    "tools/lib/talk-seats.mjs"
+    "tools/lib/talk-seats.mjs",
+    "tools/talk-probes/app-judging.mjs"
    ]
   },
   {
@@ -1187,6 +1194,23 @@
  ]
 },
   {
+    "why": "the tests' harness for the step-record roads; stand-ins only",
+    "files": ["tools/lib/told-testkit.mjs"]
+   },
+   {
+    "why": "the walk's planted kind that never ends; the walk goes red",
+    "files": ["tools/talk-probes/forever.mjs"]
+   },
+   {
+    "why": "make-judge walked to its end: the real loop, stand-in seats",
+    "files": ["tools/talk-probes/make-judge-take.mjs"]
+  },
+  {
+    "why": "asks a judge again through the caller's own door",
+    "files": ["tools/lib/unread-ask.mjs",
+      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
+  },
+  {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs",
       "tools/lib/told-testkit.mjs"]
@@ -1281,6 +1305,7 @@
     "packages/intake-reader/src/sdk-see.ts",
     "packages/runner/src/sdk-session.ts",
     "tools/lib/bar-keep.mjs",
+    "tools/lib/paid-pictures.mjs",
     "tools/lib/cache-check-live.mjs",
     "tools/lib/cache-check-static.mjs",
     "tools/lib/call-size.mjs",
@@ -1475,6 +1500,8 @@
     "tools/talk-probes/app-look.mjs",
     "tools/talk-probes/comment-reading.mjs",
     "tools/talk-probes/copy-review.mjs",
+    "tools/talk-probes/ruled-app-judging.mjs",
+    "tools/talk-probes/ruled-copy-command.mjs",
     "tools/talk-probes/document-sheet.mjs",
     "tools/talk-probes/film-seats.mjs",
     "tools/talk-probes/page-review.mjs",
@@ -1501,12 +1528,16 @@
     "tools/talk-probes/ruled-hand-over.mjs",
     "tools/talk-probes/ruled-ideas.mjs",
     "tools/lib/concept-testkit.mjs",
+    "tools/lib/contact-testkit.mjs",
+    "tools/lib/told-testkit.mjs",
+    "tools/talk-probes/forever.mjs",
     "tools/lib/held-loops-testkit.mjs",
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
     "tools/lib/open-talk-testkit.mjs",
     "tools/lib/talk-bar-testkit.mjs",
     "tools/lib/talk-silent-testkit.mjs",
+    "tools/lib/told-testkit.mjs",
     "tools/lib/sector-bar-step-testkit.mjs",
     "tools/lib/social-layout-lift-cases.mjs",
     "tools/lib/social-motion-files-film-cases.mjs",

@@ -12,7 +12,8 @@ import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
   from "./data/social-form-write";
 import { loadServer } from "./load";
-import { marketingKeyedId } from "@payroll/marketing/marketing";
+import { marketingIntakeJob, marketingKeyedId }
+  from "@payroll/marketing/marketing";
 import {
   chatAct, chatAnswered, chatTurns, chatView, noChatAgent, noChatReviewer,
   type ChatAct,
@@ -42,9 +43,9 @@ async function people(): Promise<Partial<ChatPeople>> {
     if (!chatOn()) return {};
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  const { agent, reviewer, reader, looker, watch } =
+  const { agent, reviewer, reader, looker, watch, second } =
     m.runnerChatPeople();
-  return (slot.__mubinChat = { agent, reviewer, reader, looker,
+  return (slot.__mubinChat = { agent, reviewer, reader, looker, second,
     watch: { read: watch.read, notify: tellSafeRoad } });
 }
 
@@ -139,6 +140,7 @@ export async function runChat(a: ChatAct,
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
+      ...(p.second ? { second: p.second } : {}),
       ...(p.watch ? { watch: p.watch } : {}),
       ...(p.ruler ? { ruler: p.ruler } : {}),
       ...(social ? { social } : {}),

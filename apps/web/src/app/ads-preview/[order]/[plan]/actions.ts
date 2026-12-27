@@ -3,6 +3,7 @@
 // ad, ask for a change, approve the budget. Each is the signed-in
 // client's own act, written through the host's one door; the page the
 // client lands on says what happened. No act is taken for anyone else.
+import { heard } from "../../../../server/heard";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
@@ -54,6 +55,8 @@ export async function changeAd(f: FormData) {
       text(f, "order"))}/${encodeURIComponent(text(f, "plan"))}`)
       + "?e=card");
   }
+  await heard((await requireClientPerson()).client, "ad-change",
+    text(f, "note"));
   return act(f, "change", () => {
     const note = text(f, "note");
     return note ? { kind: "revise", creative: text(f, "creative"), note }
@@ -109,6 +112,7 @@ export async function tellCause(f: FormData) {
   if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
   if (tooLong(text(f, "words"), "cause")) redirect(`${here}?e=too-long`);
   if (marketingCardRefusal(text(f, "words"))) redirect(`${here}?e=card`);
+  await heard(seat.client, "ad-cause", text(f, "words"));
   const door = await adsDoor();
   const r = door ? await door.cause({ client: seat.client,
     name: seat.signer.name }, order, { about: text(f, "about"),

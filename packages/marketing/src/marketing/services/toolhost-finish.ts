@@ -125,6 +125,15 @@ async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
     `the act was not recorded: ${kept.message}` };
 }
 
+/** The version of the design or video this run makes, which is what
+ * its export shows; unknown from any other task's run. */
+function madeFrom(env: MarketingToolEnv): { docVersion?: number } {
+  const { task, step } = env.run;
+  return /^(design|video)-deliverable$/.test(task.artifact)
+    ? { docVersion: step.kind === "start" ? step.version
+      : step.version + 1 } : {};
+}
+
 /** The act as a record: engine, device, machine time and file, and
  * the job's key: an act that ran again after a crash (even one that
  * was recorded before the crash) is recorded once. */
@@ -138,14 +147,15 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
   if (had.some((a) => a.key === j.key)) return { ok: true as const };
   const n = had.length + 1;
   if (j.act === "export-picture") {
-    return marketingKeepPictures(env, j, id, n, marketingRecordAct);
+    return marketingKeepPictures(env, j, id, n, marketingRecordAct,
+      madeFrom(env));
   }
   const bad = j.state !== "done" || j.looked === "problem";
   const file = j.out?.file ?? j.out?.frames[0]?.ref;
   return marketingRecordAct(env.ports.store, { client, piece: id, pass,
     n, act: j.act, engine: j.engine, device: j.out?.device ?? "none",
     machineMs: j.out?.machineMs ?? 0, key: j.key,
-    ...(file && !bad ? { file } : {}),
+    ...(file && !bad ? { file } : {}), ...madeFrom(env),
     ...(j.act === "export" && j.out?.delivered
       ? { profile: j.out.delivered } : {}),
     ...(j.act === "export" && i.rateClass ? { rateClass: i.rateClass } : {}),

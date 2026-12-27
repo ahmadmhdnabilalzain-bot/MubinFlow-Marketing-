@@ -16,6 +16,9 @@ import {
   marketingUnfiled,
 }
   from "./chat-once";
+import type { MarketingDeclared } from "@payroll/contract";
+import { marketingReadSaid, type MarketingSecondSeat }
+  from "./consent-said";
 import { marketingCardRefusal } from "./card-words";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -66,20 +69,23 @@ export type ComboAgentInput = {
   left: Partial<Record<ComboHalf, number>>;
   notice?: string | undefined;
 };
-export type ComboAgentTurn = { say: string; concept?: string | undefined;
+export type ComboAgentTurn = {
+  /** What the client's message said of pictures or pages. */
+  consent?: MarketingDeclared | undefined;
+  say: string; concept?: string | undefined;
   change?: { half: ComboHalf; matter: "taste" | "fact"; text: string }
   | undefined; confirmed?: boolean | undefined;
   withdrawn?: boolean | undefined };
 export type ComboAgent = (i: ComboAgentInput) => Promise<ComboAgentTurn>;
 
 export type ComboChatDeps = { records: ComboRecords;
-  ports: Pick<MarketingPorts, "clock">; agent: ComboAgent;
-  tries?: number;
-  /** The client messages the turn's reply answers, when the host
-   * names them: one reply to them is stored. */
+  ports: Pick<MarketingPorts, "clock" | "store">; agent: ComboAgent;
+  tries?: number; second?: MarketingSecondSeat | undefined;
   /** The client messages the turn's words are, when the host names
    * them: the client's turns are marked with them. */
   saying?: (() => string[] | undefined) | undefined;
+  /** The client messages the turn's reply answers: one reply to them is
+   * stored. */
   answers?: (() => string[] | undefined) | undefined; };
 type Answer = MarketingAnswer<{ say: string; filed?: "concept" | "change" },
   string>;
@@ -219,6 +225,9 @@ export function marketingComboChat(d: ComboChatDeps) {
     if (given) return marketingOk({ say: given });
     const turns = [...st.turns, ...marketingHolding(marketingWordTurns(
       "client" as const, said, at), d.saying?.())];
+    // on file before anything reads it
+    await d.records.put("combo-chat", `${client}/${id}`,
+      { ...st, turns });
     return turn({ combo, st: { ...st, turns }, by, at,
       said: marketingSaidFor(said), ctx });
   }
@@ -237,6 +246,11 @@ export function marketingComboChat(d: ComboChatDeps) {
       const t = await d.agent(input).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) { notice = t.message; break; }
+      // a no said here counts like one said anywhere
+      await marketingReadSaid({ ...d.ports, second: d.second },
+        { client: combo.client, chat: `combo-chat/${combo.id}`, at: x.at,
+          words: st.turns.filter((l) => l.from === "client").at(-1)?.text
+            ?? "", first: t.consent });
       const j = judge(t, input);
       if (j !== null) { notice = j; continue; }
       return conclude({ ...x, t });

@@ -15,7 +15,8 @@ test('the same post and picture get one stranger look', async (t) => {
   fs.writeFileSync(pic.path, 'one picture');
   let looks = 0;
   const { seenBy } = judgingDoors({ lay: true,
-    resume: resumer(root, () => 'J-1'), briefOf: async () => ({}),
+    resume: resumer(root, () => 'J-1'), dir: () => root,
+    jobOf: () => 'J-1', briefOf: async () => ({}),
     door: async (_s, _r, _c, _o, fn) => fn(),
     stranger: async () => {
       looks += 1;

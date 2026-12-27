@@ -107,7 +107,16 @@ export const MarketingIntakeUpload = z.strictObject({
    * logo is never read as the client's material. */
   field: z.enum(["rivalLogos"]).optional(),
   /** What an agent saw when it looked at a picture. */
-  look: MarketingUploadLook.optional() });
+  look: MarketingUploadLook.optional(),
+  /** The door's answer for this picture, written when the intake is
+   * filed. The order's tools read this and nothing else of it; absent,
+   * the picture is held. */
+  use: z.strictObject({ allowed: z.boolean(),
+    // bound: id: a sha-256 in hex, and a question's record id
+    print: z.string().max(64), consent: z.string().max(60).optional(),
+    why: marketingData(300).optional(),
+    /** Held now, and usable or unmarked before: made work may hold it. */
+    was: z.boolean().optional() }).optional() });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */
@@ -131,6 +140,8 @@ export const MarketingIntakeChatState = z.strictObject({
   scenario: MarketingIntakeScenario.nullable(),
   turns: z.array(Turn).max(MARKETING_RUNAWAY_ITEMS),
   floor: z.record(marketingData(40), At),
+  /** Consents the client refused, with the message that did. */
+  declined: z.record(marketingData(40), At).optional(),
   /** Answers already known, put in `floor` before the client spoke and
    * still to be confirmed or corrected by the client: field -> where it
    * came from. A field leaves this list when the client answers it. */

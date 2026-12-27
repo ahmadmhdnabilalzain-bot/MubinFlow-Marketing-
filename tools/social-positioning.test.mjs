@@ -98,7 +98,8 @@ test('an answer out of shape is asked again, then is no pass', async () => {
     const b = reads(bad);
     const a = await b.read({ positioning: P, w: POST });
     assert.equal(b.tasks.length, 2);
-    assert.match(buyerFaults(a).join(), /not passed/);
+    // no pass, and no fault either: the writer is not paid for silence
+    assert.throws(() => buyerFaults(a), /no readable answer/);
   }
   const again = reads('{}', JSON.stringify(FULL));
   assert.deepEqual(buyerFaults(await again.read({ positioning: P,

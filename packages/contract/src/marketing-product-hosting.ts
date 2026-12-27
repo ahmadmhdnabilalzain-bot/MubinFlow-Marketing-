@@ -4,6 +4,7 @@
 // changes, each round recorded. The final version needs the client's
 // recorded approval, and the job closes only once the site is live on
 // the client's own domain: handing over files alone does not close it.
+import { marketingData } from "./marketing-product-ids";
 import { z } from "zod";
 import { MarketingAnswersTo } from "./marketing-intake-chat";
 import { Timestamp, text } from "./primitives";
@@ -56,6 +57,8 @@ export const MarketingAdjustmentRound = z.strictObject({
   /** The rounds included, written with the round. */
   of: z.literal(MARKETING_REVISION_ROUNDS).optional(),
   request: text(1, 600),
+  /** What the client typed in asking it: theirs, never an order. */
+  said: marketingData(4000).optional(),
   askedAt: Timestamp,
   /** The paid new order this round was opened by (LEDGER 4ea); a
    * round with none is an included round. */

@@ -16,6 +16,7 @@ import {
   closeRound, endRound, keepRefused, roundBuild, roundOf, roundOpen,
   rowFiled, shownNow, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
+import { buildUnread } from './build-needs.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
@@ -98,8 +99,9 @@ async function repaired(ctx, note, refused) {
     const made = await maker({ step: BUILD, order, file, jobNumber,
       limits: limitsOf(order), guidelines: guidelinesOf(premakeConfig()),
       differences: note,
-      // a ruled build is given the page the ruling refused
-      ...(refused ? { refused } : {}) });
+      // a ruled build is given the page the ruling refused: the copy
+      // kept before this repair, where the caller only says it is ruled
+      ...(refused ? { refused: refused === true ? keep : refused } : {}) });
     if (made?.ok === false) return made;
     // the new build is the next version of the job's build document
     if (made.doc) made.doc.envelope.version = rec.n + 1;
@@ -159,10 +161,10 @@ const ruled = (ctx, why, last = false) => (!last && !spent(ctx.file)
     + 'One more build follows your ruling.', true, () => repairsLeft(ctx.file)
       || ruledYes(readOrder(ctx.file), 'build-match'))
   : buildRuled(ctx, 'build-match', `No further build will be made: ${why}.`));
-/** The builder's next repair of `entry`, the ruling's words with it. */
-const rebuild = (ctx, entry) => repair(ctx, withRuling(entry.note,
-  owedRuling(readOrder(ctx.file), 'build-match')), undefined,
-() => note(ctx.file, 'repair'));
+/** The builder's next repair of `entry`. No ruling is owed here: a ruled
+ * build is inRound's. */
+const rebuild = (ctx, entry) => repair(ctx, entry.note, undefined,
+  () => note(ctx.file, 'repair'));
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',
   buildRecordOf(readOrder(file)).stamp,
@@ -342,6 +344,8 @@ async function stepped(ctx) {
   const stamp = buildRecordOf(order)?.stamp;
   const why = blocked(order, ctx.deps);
   if (why) return { ...wait(why), waits: stamp };
+  const lost = buildUnread(file, ctx.jobNumber);
+  if (lost.length) return wait(lost.join('; '));
   const told = order.buildMatchTold;
   if (told?.record === stamp) {
     const still = await heldStill(ctx, told);

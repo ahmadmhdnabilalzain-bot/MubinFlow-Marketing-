@@ -47,7 +47,8 @@ export async function marketingPictureAsk(env: MarketingToolEnv,
 /** Each file of the export as an act of its own, in order: the
  * record says which placement it is for. */
 export async function marketingKeepPictures(env: MarketingToolEnv,
-  j: FinishJob, id: string, first: number, record: Record_) {
+  j: FinishJob, id: string, first: number, record: Record_,
+  of: { docVersion?: number }) {
   const pass = MARKETING_FINISH_PASS["export-picture"];
   const files = j.out?.pictures ?? [];
   const rows = j.state === "done" && files.length > 0 ? files
@@ -58,7 +59,7 @@ export async function marketingKeepPictures(env: MarketingToolEnv,
       piece: id, pass, n: first + k, act: "export-picture",
       engine: j.engine, device: j.out?.device ?? "none",
       machineMs: k === 0 ? j.out?.machineMs ?? 0 : 0,
-      ...(f ? { file: f.ref, profile: f.profile } : {}),
+      ...(f ? { file: f.ref, profile: f.profile } : {}), ...of,
       outcome: f ? "done" : j.state === "failed"
         || j.state === "not-connected" ? "failed" : "refused",
       ...(f ? {} : { reason: (j.message ?? "no file") }),

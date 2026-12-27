@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import { replyBook } from './lib/chat-book.mjs';
 import { replyTalk } from './lib/chat-talk.mjs';
 import { had, ruled, jobTalks } from './lib/had-testkit.mjs';
@@ -17,7 +17,10 @@ const acts = (t) => t.turns.filter((x) => x.kind === 'event'
   && /New work came|Cut/.test(x.text)).length;
 
 test('chat: a crash in the act, then other words: one talk, acted once',
-  async () => {
+  async (t) => {
+    // a broken call is due again on the clock, ten minutes on
+    mock.timers.enable({ apis: ['Date'], now: Date.now() });
+    t.after(() => mock.timers.reset());
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'due-'));
     const ctx = { dir, job: 'j', role: 'account-manager' };
     const say = async (_who, _model, system, task) => {
@@ -42,6 +45,7 @@ test('chat: a crash in the act, then other words: one talk, acted once',
       } });
     await assert.rejects(run('I made it shorter.', 'shorter one'),
       /lost in the act/);
+    mock.timers.setTime(Date.now() + 11 * 60_000);
     const out = await run('Here is another go.', 'quite another reply');
     const { talks } = replyBook(ctx, 'ask');
     assert.equal(talks.length, 1);

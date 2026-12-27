@@ -57,3 +57,4 @@ export {
   runnerSocialAgents, type FilmFacts, type Motion, type SeatAnswer,
   type SocialBrief, type WrittenPiece,
 } from "./social-agents";
+export { runnerConsentReader } from "./consent-reader";

@@ -49,7 +49,10 @@ export const limited = (args) => args.flatMap((a) => a === '--test'
 export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
   stdio = 'inherit' } = {}) {
   const dir = fs.mkdtempSync(path.join(base, 'mf-'));
-  const child = spawn(cmd, args, { stdio, env: { ...env, TMPDIR: dir } });
+  // paid records stay in this folder too, never the home folder's
+  const child = spawn(cmd, args, { stdio, env: { ...env, TMPDIR: dir,
+    MARKETING_PAID_JOBS: env.MARKETING_PAID_JOBS
+      ?? path.join(dir, 'paid-jobs') } });
   const pass = (s) => child.kill(s);
   const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'];
   for (const s of signals) process.on(s, pass);

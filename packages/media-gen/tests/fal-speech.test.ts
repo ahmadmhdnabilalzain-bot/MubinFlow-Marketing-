@@ -72,7 +72,8 @@ describe("a dub through fal", () => {
       expect(p.body).toMatchObject({ target_lang: "ar",
         source_lang: "en" });
       const s = speechQueue({ audio: { url: FILE } });
-      const c = { client: "x", planId: "p-1", key: "k", http: s.http,
+      const c = { client: "x", planId: "p-1",
+      work: "piece", key: "k", http: s.http,
         timeoutMs: 1000, sleep: async () => {}, ceilings: {},
         filmDelivery: "inline", references: [] } as CallContext;
       const got: any = await runFalDub(c, p);
@@ -87,7 +88,8 @@ describe("a dub whose store never happened", () => {
   it("is collected again, and released only when told", async () => {
     const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "speech-jobs-"));
     const s = speechQueue();
-    const ctx = { client: CLIENT, jobs, planId: "plan-1", key: "id:secret",
+    const ctx = { client: CLIENT, jobs, planId: "plan-1",
+    work: "piece", key: "id:secret",
       http: s.http, timeoutMs: 10_000, filmDelivery: "inline",
       sleep: async () => {}, ceilings: {}, references: [] } as never;
     const op = planFalDub({ film: MP4, seconds: 4, language: "ar" }) as never;

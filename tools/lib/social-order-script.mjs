@@ -6,6 +6,7 @@
 // so the same writer, vetting, pictures and film maker are used, and the
 // plan trace of the made film is held against the same plan the client
 // approved. With these present the worker service never calls makeSet.
+import { unreadKeptFilm } from './social-film-kept.mjs';
 import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { filmLanguageFaults, languagesOf, strayArabic }
@@ -140,6 +141,8 @@ export function scriptSeams(k) {
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
       fileApproval(k.dir(c, o), p.id, w);
+      const lost = unreadKeptFilm(k.dir(c, o), p.id);
+      if (lost) return { ...p, film: lost };
       const r = await k.pictured(c, o, p.id, w);
       await k.samePicture(c, o, p.id);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);

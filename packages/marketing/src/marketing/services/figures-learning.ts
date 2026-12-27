@@ -11,6 +11,7 @@ import {
 import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
+import { marketingClosedByHand } from "./consent-row";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -105,7 +106,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   client: string, kind: MarketingAlarmKind, subject: string, at: string,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
-    reply?: MarketingAlarmReply | undefined }):
+    reply?: MarketingAlarmReply | undefined; settled?: true | undefined }):
   Promise<{ ok: true } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
@@ -120,10 +121,17 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  if (got.record.answer !== undefined && !(declared && a.reply)) {
+  const { settled, ...answer } = a;
+  if (settled && !marketingClosedByHand(got.record.subject)) {
+    return { ok: false, why: "this row closes by itself: answer without "
+      + "settled; nothing was recorded" };
+  }
+  // a row only noted may still be settled later
+  if (got.record.answer !== undefined && !settled
+    && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
-  if (a.words.length > ANSWER_HELD) {
+  if (answer.words.length > ANSWER_HELD) {
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
@@ -171,8 +179,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const w = await store.replace(client, "alarm", { ...rest,
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
-    answer: { by, at, kind: a.kind, words: a.words,
-      ...(a.reply && { reply: a.reply }) } }, got.version);
+    answer: { by, at, ...answer },
+    ...(settled ? { closedAt: at } : {}) }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here

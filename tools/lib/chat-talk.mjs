@@ -4,9 +4,11 @@
 // rules; the maker applies the ruling and both sides confirm having it.
 import { LoopRefusal, reviewHeld } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM, verdict } from './gen-loop-talk.mjs';
-import { askUntil, onNewWork, SILENT, silent, silentHeld }
+import { spoken } from './seat-words.mjs';
+import { askUntil, onNewWork, Refused, SILENT, silent, silentHeld }
   from './talk-ruling.mjs';
-import { LATER, settle, talkProblems, unsettled } from './talks.mjs';
+import { LATER, settle, talkProblems, talksAt, unsettled }
+  from './talks.mjs';
 import { alone } from './chat-book.mjs';
 import { due } from './talk-due.mjs';
 import { copied, tagOf } from './chat-kept.mjs';
@@ -76,7 +78,7 @@ export async function replyTalk(o) {
     act: onNewWork(() => text, async (order, t) => {
       const was = text;
       if ((await adjust(order)).refused) {
-        throw new LoopRefusal('the ruling was not applied to the reply');
+        throw new Refused('the ruling was not applied to the reply');
       }
       if (text !== was && !await askerCheck(t, (task) => o.say(reviewer,
         cfg.models.review, TALK_FORM.confirm, task),

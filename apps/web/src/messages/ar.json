@@ -444,11 +444,13 @@
       "version": "النسخة {n}",
       "isNew": "نسخة جديدة",
       "withMaker": "عادت إلى صانعها. ستصلك نسخة جديدة.",
+      "withTeam": "لدى فريقنا. سنعود إليكم.",
       "yourComment": "ما طلبته في النسخة {n}",
       "stateLabel": {
         "draft": "قيد الإعداد",
         "ready": "جاهز",
         "changes-requested": "أُعيد إلى صانعه",
+        "with-team": "أُعيد، وهو لدى فريقنا",
         "scheduled": "محجوز للنشر",
         "publishing": "يُنشر الآن",
         "public": "منشور",

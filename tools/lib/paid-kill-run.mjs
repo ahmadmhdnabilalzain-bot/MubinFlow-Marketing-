@@ -1,0 +1,28 @@
+// One run of one paid road in its own process, with a fake fal and stub
+// seats: `node --import tsx paid-kill-run.mjs <road> <root> <killAt>`.
+// Prints one line: { ok, why, writes }.
+import path from 'node:path';
+import { killAt, real, writes } from './paid-kill-fs.mjs';
+import { fakeFal } from './paid-kill-fal.mjs';
+
+const [road, root, at] = process.argv.slice(2);
+const http = fakeFal(path.join(root, 'fal.log'));
+globalThis.fetch = async (url, o = {}) => {
+  const got = await http({ url: String(url), method: o.method ?? 'GET' });
+  return new Response(got.body, { status: got.status, headers: got.headers });
+};
+const work = path.join(root, 'work');
+const jobs = path.join(work, 'jobs');
+Object.assign(process.env, { MF_JOBS_ROOT: jobs, FAL_KEY: 'stand-in',
+  MARKETING_PAID_JOBS: path.join(work, 'paid-jobs') });
+const { ROADS } = await import('./paid-kill-roads.mjs');
+killAt(work, Number(at));
+let out;
+try {
+  await ROADS[road]({ jobs, work, http });
+  out = { ok: true };
+} catch (e) {
+  out = { ok: false, why: String(e?.message ?? e) };
+}
+real.writeSync(1, `\n@@${JSON.stringify({ ...out, writes: writes() })}\n`);
+process.exit(0);
