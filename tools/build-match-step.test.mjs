@@ -13,7 +13,7 @@ import { matchDue } from './lib/build-match.mjs';
 import { buildOf } from './lib/build-folder.mjs';
 import { launchDue } from './lib/site-launch-due.mjs';
 import { stateOf } from './lib/website-state.mjs';
-import { builder, capture, page, put, read, run, seat, world }
+import { builder, capture, page, put, read, run, seat, TIGHTER, world }
   from './lib/build-match-testkit.mjs';
 
 test('a matching build passes and the order moves on to approval',
@@ -214,12 +214,24 @@ test('a repair that builds the same page stops unpaid: our own code',
 test('a ruling that the build stands counts for its bytes only', async () => {
   const w = world();
   const asked = [];
-  const first = await run(w, { ask: seat(['differs'], asked, true) });
+  const first = await run(w,
+    { ask: seat(['differs'], asked, true, TIGHTER) });
   assert.equal(first.ok, true, first.message);
   put(path.join(w.dir, 'build', 'index.html'), page(99));
   const after = await run(w, { ask: seat(['differs'], asked, false) });
   assert.notEqual(after.ok, true, 'the old ruling lifts no other bytes');
 });
+
+test('"stands" does not lift other words than approved: one row',
+  async () => {
+    const w = world();
+    const ask = seat(['differs'], [], true);
+    assert.notEqual((await run(w, { ask })).ok, true);
+    await run(w, { ask });
+    const held = (read(w.file).approvals ?? [])
+      .filter((r) => r.kind === 'held');
+    assert.equal(held.length, 1, JSON.stringify(held));
+  });
 
 for (const how of ['match', 'stands']) {
   test(`after a ${how}: rewritten bytes are asked anew, the same are not`,
@@ -227,7 +239,7 @@ for (const how of ['match', 'stands']) {
       const w = world();
       const asked = [];
       const verdict = how === 'match' ? 'match' : 'differs';
-      const ask = seat([verdict], asked, true);
+      const ask = seat([verdict], asked, true, TIGHTER);
       assert.equal((await run(w, { ask })).ok, true);
       const env = { MARKETING_SITE_STAGING_ACCOUNT_ID: 'ours' };
       const built = () => ({ ...read(w.file), signed: ['website-build'] });
