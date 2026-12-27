@@ -9,7 +9,7 @@ const ROOT = new URL('../', import.meta.url);
 const list = JSON.parse(fs.readFileSync(new URL('org/talk-lifts.json',
   ROOT), 'utf8'));
 const MARK = new RegExp('\\.stands\\b(?!\\()|\\bruledStop\\(|\\bruledMet\\('
-  + '|\\bgoesOn\\(|\\.released\\b|\\.takeBack\\b');
+  + '|\\bgoesOn\\(|\\.released\\b|\\.takeBack\\b|\\bkeptRefused\\(');
 const COMMENT = /^\s*(\/\/|\*|\/\*)/;
 const SKIP = ['node_modules', 'talk-probes', 'fixtures'];
 
@@ -35,11 +35,17 @@ test('the list names no place that does not act, and none twice', () => {
   assert.equal(new Set(listed).size, listed.length);
 });
 
-test('each lifting place says by what kind, and what', () => {
+// the one question, by the two marks or by the gate that lifts nothing
+const ASKS = { 'two-marks': /\b(cannotLift|liftSeat|ruledOn)\(|\.lifted\b/,
+  nothing: /\bkeptRefused\(/ };
+
+test('each lifting place asks the one question, none unmarked', () => {
   const lifts = Object.entries(list.lifts);
   assert.ok(lifts.length, 'no lifting place is listed');
   for (const [file, [kind, ...what]] of lifts) {
-    assert.ok(['taste', 'quality', 'unmarked'].includes(kind), file);
+    assert.ok(Object.hasOwn(ASKS, kind), `${file}: ${kind}`);
+    assert.match(fs.readFileSync(new URL(file, ROOT), 'utf8'), ASKS[kind],
+      file);
     assert.ok(what.join(' ').trim(), file);
   }
 });

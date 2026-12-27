@@ -8,6 +8,7 @@
 // the ruling closes nothing. A ruling lifts a judgement only: a missing or
 // dead way, or a button that does not lead to the client's own action, is
 // a fact, and no ruling lets it through.
+import { keptRefused } from './lift-gate.mjs';
 import { TAKE_BACK_SHAPE, tookBack } from './talk-second.mjs';
 import { RULE_FORM } from './judge-talk.mjs';
 import { changeTalk, talkList as store, talksIn }
@@ -17,7 +18,8 @@ import { held, silentHeld } from './talk-ruling.mjs';
 import { due } from './talk-due.mjs';
 import { holds } from './talk-say.mjs';
 import { unfinished } from './talk-unfinished.mjs';
-import { mendTalk, upSeats } from './talk-seats.mjs';
+import { mendTalk, upSeats, liftSeat }
+  from './talk-seats.mjs';
 import { ruledText, waits } from './talk-state.mjs';
 import { answered, CHANNEL, isAsk, SPECIALIST, takeAnswer, Unread }
   from './contact-ask.mjs';
@@ -50,6 +52,7 @@ const heard = (file, who, run) => run().then((got) => {
 const above = (say, file) => {
   const up = upSeats((who, task) => say(who, 'contact-word', task));
   return { ...up,
+    lift: liftSeat((who, task) => say(who, 'contact-word', task)),
     reread: (t) => heard(file, t.asker, () => up.reread(t)),
     holds: (t, points) => heard(file, t.asker, () => up.holds(t, points)),
     mended: (who, t, points) => heard(file, who,
@@ -123,10 +126,11 @@ export async function unended({ file, say, jobNumber }) {
     && !reads(t) && (held(t) || (wasRuled(t) && !waits(t))))
     .map((t) => t.id));
   if (!ids.size) return null;
-  const { rule, have } = above(say, file);
+  const { rule, have, lift } = above(say, file);
   try {
     await unfinished({ ...kept, file, order: jobNumber, nextRun: true,
-      matter: 'the contact check', of: (t) => ids.has(t.id), rule, have });
+      matter: 'the contact check', of: (t) => ids.has(t.id), rule, have,
+      lift });
   } catch (e) {
     if (e.name !== 'TalkHeld') throw e;
     return e.message;
@@ -193,6 +197,7 @@ export function withRulings(file, findings) {
  * specialist called a fact. */
 export const letGo = (talks, f, dir) => talks.some((t) => t.to === f.owner
   && t.asker === SPECIALIST && !unsettled(t) && t.stands === true
+  && !keptRefused(t)
   && t.judged?.some((j) => j.page === f.page
     && j.words === quoted(f.evidence) && j.fault === quoted(f.problem)
     && j.print === printOf(dir, f.page)));

@@ -36868,9 +36868,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1206",
+   "id": "org/talk-channels.json:1210",
    "file": "org/talk-channels.json",
-   "line": 1206,
+   "line": 1210,
    "words": [
     "\"why\": \"the walk's planted kind that never ends; the walk ",
     "goes red\","
@@ -36886,9 +36886,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1219",
+   "id": "org/talk-channels.json:1223",
    "file": "org/talk-channels.json",
-   "line": 1219,
+   "line": 1223,
    "words": [
     "\"why\": \"the walks' stand-in for the model: it refuses or ",
     "passes a call\","
@@ -36904,9 +36904,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1232",
+   "id": "org/talk-channels.json:1236",
    "file": "org/talk-channels.json",
-   "line": 1232,
+   "line": 1236,
    "words": [
     "\"why\": \"what a message must hold; its caller's channel ",
     "does the asking\","
@@ -36979,18 +36979,33 @@
    ]
   },
   {
-   "id": "org/talk-lifts.json:10",
+   "id": "org/talk-lifts.json:11",
    "file": "org/talk-lifts.json",
-   "line": 10,
+   "line": 11,
    "words": [
-    "\"the judge's no of taste on a take; code refusals never ",
-    "reach\","
+    "\"rule finding, which is hard and never cleared by ",
+    "\\\"stands\\\"; the brief's\","
    ],
    "kinds": "all",
    "check": "code",
    "evidence": [
     "tools/hand-over-stands.test.mjs",
-    "tools/talk-lifts.test.mjs"
+    "tools/lift-walk.test.mjs"
+   ]
+  },
+  {
+   "id": "org/talk-lifts.json:12",
+   "file": "org/talk-lifts.json",
+   "line": 12,
+   "words": [
+    "\"Arabic is never lifted over its writer's no; ",
+    "picture-judge.mjs leaves\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/hand-over-stands.test.mjs",
+    "tools/lift-walk.test.mjs"
    ]
   },
   {

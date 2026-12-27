@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { reviewPages } from './lib/copy-review.mjs';
-import { had, ruled as ruling } from './lib/had-testkit.mjs';
+import { had, lifting, ruled as ruling }
+  from './lib/had-testkit.mjs';
 
 const page = (name, english) => ({ name, en: { english, heading: 'H' } });
 
@@ -11,6 +12,7 @@ const page = (name, english) => ({ name, en: { english, heading: 'H' } });
 function world(faults) {
   const sent = [];
   const rulings = [];
+  const order = {};
   const said = (tail) => Object.entries(faults()).map(([n, list]) =>
     `## ${n}\nSCORE: 71/100\n${list.map((f, i) => `${i + 1}. ${f}`)
       .join('\n')}${tail}`).join('\n');
@@ -22,12 +24,17 @@ function world(faults) {
     confirm: async (pages, open) => pages.map((p) => `## ${p.name}\n${
       open[p.name].faults.map((_, i) => `${i + 1}: mended`).join('\n')}`)
       .join('\n'),
-    rule: async () => {
+    home: { on: order, job: 'J-test' },
+    rule: async (_who, task) => {
+      // an unproven claim is no matter of taste: every sentence is hard
+      const lift = lifting(task, 'claim');
+      if (lift) return lift;
       rulings.push(1);
       return ruling('Keep it plain.');
     },
     have: async () => had('I have the ruling.') };
-  return { io, sent, ruled: rulings };
+  const rows = () => (order.approvals ?? []).map((x) => x.talk);
+  return { io, sent, rows, ruled: rulings };
 }
 
 const times = async (n, pages, io, had = {}) => {
@@ -38,21 +45,28 @@ const times = async (n, pages, io, had = {}) => {
   return got;
 };
 
-test('eight pages of five long faults: the fourth review runs', async () => {
-  const names = [...'ABCDEFGH'];
-  const faults = Object.fromEntries(names.map((n) => [n, [1, 2, 3, 4, 5]
-    .map((i) => `fault ${n}${i} ${'the claim is not proven '.repeat(9)}`)]));
-  const w = world(() => faults);
-  const pages = names.map((n) => page(n, n));
-  const got = await times(3, pages, w.io);
-  const paid = w.sent.length;
-  const after = await times(1, got.pages, w.io, got.record);
-  assert.equal(after.record.talks.length, 3);
-  assert.equal(w.sent.length, paid, 'the same faults pay no more');
-  assert.equal(after.record.settled.length, 40);
-});
+/** The third talk is ruled, not lifted, and has the only held row. */
+function held(w, record, why) {
+  const t = record.talks.at(-1);
+  assert.deepEqual([record.talks.length, t.lifted, t.notLifted],
+    [3, false, why]);
+  assert.deepEqual(w.rows(), [t.id]);
+}
 
-test('after a ruling a new fault reaches the writer, the ruled one not',
+test('eight pages of five long faults: ruled, and held with one row',
+  async () => {
+    const names = [...'ABCDEFGH'];
+    const faults = Object.fromEntries(names.map((n) => [n, [1, 2, 3, 4, 5]
+      .map((i) => `fault ${n}${i} ${'the claim is not proven '.repeat(9)}`)]));
+    const w = world(() => faults);
+    const got = await times(3, names.map((n) => page(n, n)), w.io);
+    const paid = w.sent.length;
+    const after = await times(1, got.pages, w.io, got.record);
+    held(w, after.record, 'the review speaks of a hard matter');
+    assert.equal(w.sent.length, paid, 'the same faults pay no more');
+  });
+
+test('a ruling lifts no unproven claim: nothing new is sent while it is held',
   async () => {
     let list = ['no proof'];
     const w = world(() => ({ B: list }));
@@ -61,9 +75,6 @@ test('after a ruling a new fault reaches the writer, the ruled one not',
     const paid = w.sent.length;
     list = ['no proof', 'the price is wrong'];
     const after = await times(1, got.pages, w.io, got.record);
-    assert.equal(w.sent.length, paid + 1);
-    assert.match(w.sent.at(-1)[1], /price is wrong/);
-    assert.doesNotMatch(w.sent.at(-1)[1], /no proof/);
-    assert.equal(after.record.talks.length, 4);
-    assert.equal(w.ruled.length, 1, 'a new matter starts its own rounds');
+    held(w, after.record, 'a finding is claim');
+    assert.equal(w.sent.length, paid);
   });
