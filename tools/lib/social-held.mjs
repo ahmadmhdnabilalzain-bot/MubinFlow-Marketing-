@@ -4,7 +4,7 @@
 import { faceAnswered } from './social-set-face.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileHeldIn } from './held-file.mjs';
+import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { changeRows, openRows, orderRows } from './held-rows.mjs';
 import { sweepHeld } from './held-sweep.mjs';
 import { writeAtomic } from './atomic-write.mjs';
@@ -41,6 +41,16 @@ export function pieceRows(dir, job, piece, seat, why) {
 export function dropRows(dir, job, piece) {
   for (const r of ofPiece(dir, job, piece)) {
     changeRows(orderFile(dir), job, r.matter, () => null);
+  }
+}
+
+/** The order is delivered: a paid ask still waiting for its seat in the
+ * job's folder `dir` is asked by nobody again, so its row goes. */
+export function askedRowsOver(dir) {
+  const file = path.join(dir, 'held.json');
+  if (!fs.existsSync(file)) return;
+  for (const r of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+    if (r.matter?.startsWith('answer ')) rowGoneIn(dir, r.matter);
   }
 }
 

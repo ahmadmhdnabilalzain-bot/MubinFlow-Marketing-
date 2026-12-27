@@ -264,6 +264,7 @@ async function deliverAll(c: Ctx): Promise<JobResult> {
     [...c.rec.pieces, ...c.rec.stories ?? []], c.at, c.rec.notMade);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };
   c.rec.delivered = true; c.rec.done = true; c.rec.step = "done";
+  await c.p.over?.(c.client, c.order);
   await c.e.records.put("social-delivery", `${c.client}/${c.order}`, {
     client: c.client, order: c.order, name: `${c.order}-content.zip`,
     ref: r.ref, sha256: r.sha256, bytes: r.bytes ?? 0, at: c.at,
