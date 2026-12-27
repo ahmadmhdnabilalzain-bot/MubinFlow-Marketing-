@@ -8,7 +8,7 @@ import { freshDb, host } from "../../../packages/host-prod/tests/kit";
 
 const state = vi.hoisted(() => ({ prod: undefined as unknown,
   paid: true, touched: [] as string[] }));
-vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({
+vi.mock("../src/server/signup", () => ({ clientWorld: async () => ({
   stampPackage: async () => {
     state.touched.push("package");
     return { ok: true };

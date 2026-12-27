@@ -92,6 +92,9 @@ export function standInOrder(dir, job = path.join(ROOT, ownSite()),
   // the business that receives the form's enquiries
   order.legalName = 'QuotesDone Technologies';
   order.socialLinks = SOCIAL;
+  // the lab's intake was filed before uploads carried the door's mark, so
+  // its names would be refused: the kit's order takes no upload from it
+  delete order.intake;
   order.screensDir = path.join(CLIENT, 'screens/insurance-brokers');
   // the second product's screens, registered as the order's own
   if (samples) order.screenAssets = MARKETING.map((id) => ({ id,

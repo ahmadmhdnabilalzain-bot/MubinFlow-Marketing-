@@ -50,6 +50,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@payroll/marketing-host-pg':
+        specifier: workspace:*
+        version: link:../../packages/host-pg
       '@napi-rs/canvas':
         specifier: 1.2.1
         version: 1.2.1
@@ -183,9 +186,6 @@ importers:
       '@electric-sql/pglite':
         specifier: 0.6.1
         version: 0.6.1
-      '@payroll/marketing-host-pg':
-        specifier: workspace:*
-        version: link:../../packages/host-pg
       '@payroll/marketing-pilot':
         specifier: workspace:*
         version: link:../../packages/pilot
@@ -770,6 +770,9 @@ importers:
 
   packages/cursor-library:
     dependencies:
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
       '@payroll/marketing-site-shaders':
         specifier: workspace:*
         version: link:../site-shaders
@@ -783,9 +786,6 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      esbuild:
-        specifier: 0.28.2
-        version: 0.28.2
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
@@ -2143,6 +2143,9 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
@@ -2153,9 +2156,6 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@payroll/engine':
-        specifier: workspace:*
-        version: link:../engine
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -2526,6 +2526,16 @@ importers:
         version: 4.23.15
 
   packages/site-shaders:
+    dependencies:
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      svelte:
+        specifier: 5.61.1
+        version: 5.61.1
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -2533,18 +2543,9 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
-      playwright-core:
-        specifier: 1.63.0
-        version: 1.63.0
-      react:
-        specifier: 19.3.1
-        version: 19.3.1
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
-      svelte:
-        specifier: 5.61.1
-        version: 5.61.1
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -2919,6 +2920,9 @@ importers:
       '@payroll/marketing-viewer-frames':
         specifier: workspace:*
         version: link:../viewer-frames
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 22.20.7

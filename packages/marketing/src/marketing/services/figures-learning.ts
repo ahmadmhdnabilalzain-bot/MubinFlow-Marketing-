@@ -11,7 +11,9 @@ import {
 import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
-import { marketingClosedByHand } from "./consent-row";
+import {
+  marketingClosedByHand, marketingHeldByTwo,
+} from "./consent-row";
 import { marketingSentBackSettled } from "./sent-back-settled";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
@@ -125,9 +127,17 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   const { settled, goOn, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
-  if (goOn && (!maker || settled)) {
-    return { ok: false, why: "goOn is for a held maker's row, and not "
-      + "with settled; nothing was recorded" };
+  const two = marketingHeldByTwo(got.record.subject);
+  if (goOn && (!two || settled)) {
+    return { ok: false, why: "goOn is for a held row, and not with "
+      + "settled; nothing was recorded" };
+  }
+  // noted only would leave the work held with nothing to prompt anyone
+  if (two && !goOn && !settled) {
+    return { ok: false, why: "this row holds work: answer with goOn: true "
+      + "(one run more) or settled: true (" + (maker
+      ? "what was there goes back to the client" : "close the row, work "
+      + "waits for the next period") + "); nothing was recorded" };
   }
   if (settled && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "

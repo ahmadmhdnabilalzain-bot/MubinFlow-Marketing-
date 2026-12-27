@@ -20,8 +20,8 @@ export function config(): AppConfig {
 /** The payment call-back, applied by the sign-up service once the kit
  * exists (the queue's unit of that kind calls it). */
 async function callback(body: string, signature: string) {
-  const { signupWorld } = await import("./signup");
-  const r = await (await signupWorld()).callback(body, signature);
+  const { clientWorld } = await import("./signup");
+  const r = await (await clientWorld()).callback(body, signature);
   return { ok: r.ok };
 }
 

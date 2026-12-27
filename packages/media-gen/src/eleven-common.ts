@@ -4,6 +4,7 @@
 // /music/compose and /docs/eleven-api/resources/errors, read on
 // 2026-12-06. The key goes in the `xi-api-key` header alone. The
 // pages state no billed figure in an answer, so cost is by table.
+import { STOPPED, stoppedNow } from "../../../tools/lib/stop-look.mjs";
 import { inProgress, jobKey, letGo, mayHaveBeenTaken, paidJobsDir,
   scope }
   from "../../../tools/lib/paid-jobs.mjs";
@@ -32,6 +33,10 @@ Promise<{ ok: true; bytes: Uint8Array; record?: string } | Failure> {
     how: { by: "answer", kind: "sound" },
     look: async () => ({ state: "unknown" }),
     send: async () => {
+      // a declared stop is looked for last, before the send
+      if (await stoppedNow()) {
+        return { state: "unsent", why: STOPPED, no: providerWords(STOPPED) };
+      }
       const r = await audioOf(c, path, body);
       if (r.ok) return { done: [r.bytes] };
       return { state: r.chargeUnknown ? "lost" : r.state ?? "refused",

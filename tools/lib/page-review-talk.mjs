@@ -15,6 +15,7 @@ import { buildOf } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { keptBytes } from './needed-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
+import { readSaid } from './strict-answer.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { goesOn, waits } from './talk-state.mjs';
@@ -227,11 +228,9 @@ function unread({ file, jobNumber }, files) {
   return { met: false, words };
 }
 
-function metOf(text) {
-  let o;
-  try { o = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]); } catch { o = {}; }
-  const words = typeof o.words === 'string' ? o.words.trim() : '';
-  return { met: o.met === true && words !== '', words };
+export function metOf(text) {
+  const read = readSaid(text, { key: 'met' });
+  return { met: read.kind === 'passed', words: read.words?.trim() ?? '' };
 }
 
 /** A page ruled on and not confirmed by both: the missing yes is asked in

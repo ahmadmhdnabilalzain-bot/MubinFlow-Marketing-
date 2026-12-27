@@ -18,8 +18,8 @@ async function sentBack(tx: MarketingStoreOps, a: Of) {
     c.about.type === "piece" && !!c.about.returned?.some((r) =>
       r.artifact === a.artifact && r.version === a.version
       && r.key === a.key));
-  if (!l.ok) return "unread" as const;
-  return l.records.at(-1)?.record;
+  return l.ok ? { ok: true as const, change: l.records.at(-1)?.record }
+    : l;
 }
 
 /** One row with what each maker said; the client is asked again. */
@@ -34,7 +34,8 @@ async function toldBoth(tx: MarketingStoreOps, c: MarketingClientChange,
   const fits = whole.length <= MARKETING_ROW_ROOM;
   const told = await marketingClientRow(tx as MarketingStore, c.client,
     `unchanged ${c.id}`, fits ? whole
-      : `${short} The makers' reasons and their words are below.`, at,
+      : `${short} The makers' reasons are whole on the post's answer and, `
+        + "with their words, below.", at,
     { words: fits ? c.wordsData : `${why}\n${c.wordsData}`, at });
   if (!told) throw new Error("the account manager could not be told");
 }
@@ -59,10 +60,9 @@ async function answered(tx: MarketingStoreOps, c: MarketingClientChange,
 /** Restores the version the client sent back with the post, as the
  * maker asked; a refusal where no post sent it back. */
 export async function marketingUnchanged(tx: MarketingStoreOps, a: Of) {
-  const change = await sentBack(tx, a);
-  const unread = () => marketingRefuse("store-failed",
-    "what the client sent back could not be read: ask again");
-  if (change === "unread") return unread();
+  const sent = await sentBack(tx, a);
+  if (!sent.ok) return marketingRefuse("store-failed", sent.message);
+  const change = sent.change;
   const returned = change?.about.type === "piece"
     ? change.about.returned : undefined;
   const part = returned?.find((r) =>
@@ -70,7 +70,7 @@ export async function marketingUnchanged(tx: MarketingStoreOps, a: Of) {
   const docs = await tx.list(a.client, "document", (d) =>
     d.envelope.artifact === a.artifact && d.envelope.version === a.version
     && d.key === a.key);
-  if (!docs.ok) return unread();
+  if (!docs.ok) return marketingRefuse("store-failed", docs.message);
   const doc = docs.records[0];
   if (!change || !part || !returned || !doc
     || doc.record.envelope.status !== "changes-requested") {
