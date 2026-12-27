@@ -41,7 +41,7 @@ const read = async (subject: string) => {
 const press = async (subject: string, choice: string, as: any = seat,
   seen?: string) => answerRow(as, { client: C, subject, press: choice,
   words: "Spoke to them.", seen: seen
-    ?? marketingRowSeen(await read(subject)) });
+    ?? marketingRowSeen(await read(subject)) }).then((r) => r.is);
 
 const LIST = "list 1a J-1 social-paper x";
 beforeEach(async () => {
@@ -92,7 +92,7 @@ describe("answering a row from the team's screen", () => {
     const said = (forClient: string) => read("maker 1 copy-deliverable")
       .then((r) => answerRow(seat as never, { client: C, press: "settled",
         subject: r.subject, words: "Leave it.", forClient,
-        seen: marketingRowSeen(r) }));
+        seen: marketingRowSeen(r) })).then((r) => r.is);
     expect(await said("Several agents worked on it.")).toBe("unfit");
     expect((await read("maker 1 copy-deliverable")).answer).toBeUndefined();
   });

@@ -55,6 +55,19 @@ function world(result: () => JobResult = () => HELD) {
     runs: () => runs };
 }
 
+describe("an answered row once the step has run", () => {
+  it("is closed, none left open on work done", async () => {
+    let held = true;
+    const w = world(() => (held ? HELD : { ok: true }) as JobResult);
+    await w.tick();
+    await w.answer((await w.alarms())[0]!.subject);
+    held = false;
+    for (let day = 1; day < 4; day += 1) await w.tick(day);
+    expect(w.runs()).toBeGreaterThan(1);
+    expect((await w.alarms()).filter((a) => !a.closedAt)).toEqual([]);
+  });
+});
+
 describe("a run that ends held", () => {
   it("raises one alarm with the job and the reason", async () => {
     const w = world();

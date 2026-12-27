@@ -99,6 +99,10 @@ const CLIENT_KINDS = new Set(["post-behind", "week-behind",
   "days-not-read", "grant-lapse", "spend-pace", "spend-daily-cap",
   "spend-lifetime-cap", "spend-cost-rise", "spend-no-conversions"]);
 
+const stillNeeded = (m: MarketingAlarm) => m.answer || !m.noted?.length
+  ? {} : { needs: m.shelf === "chat" ? "chat" as const
+    : "declared" as const, noted: m.noted };
+
 function alarmOf(m: MarketingAlarm, a: Audience, now: string,
   rivals: string[]): AlarmCard {
   const words = clean(a, m.clientWords, rivals) ?? "";
@@ -113,7 +117,7 @@ function alarmOf(m: MarketingAlarm, a: Audience, now: string,
       at: m.answer.at } } : {}),
     ...(a === "operator" ? { figures: m.figures,
       theirWords: [m.words, ...(m.askings ?? []).map((x) => x.words)]
-        .filter((x): x is string => !!x) } : {}) };
+        .filter((x): x is string => !!x), ...stillNeeded(m) } : {}) };
 }
 
 function noteOf(l: Loaded, a: Audience) {

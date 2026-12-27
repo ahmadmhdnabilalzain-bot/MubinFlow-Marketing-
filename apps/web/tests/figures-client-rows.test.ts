@@ -35,4 +35,17 @@ describe("the client's figures", () => {
   it("the operator still reads every row", () => {
     expect(view("operator").alarms).toHaveLength(ALL.length);
   });
+
+  it("says a noted chat row still waits, to the operator only", () => {
+    const noted = { ...row("talk-held", "chat o1-website"), shelf: "chat",
+      noted: [{ by: "account-manager", at: AT, words: "Looking." }] };
+    const card = (a: "client" | "operator") => buildFigures({ rows: [],
+      startsOn: "2026-10-01", standings: [], marks: [], judgements: [],
+      notes: [], alarms: [noted], titles: new Map(), rivals: [],
+      days: new Map() } as unknown as Loaded, a, "2026-12-20", AT, 30)
+      .alarms[0];
+    expect(card("operator")).toMatchObject({ open: true, needs: "chat",
+      noted: [{ by: "account-manager", at: AT, words: "Looking." }] });
+    expect(JSON.stringify(card("client") ?? {})).not.toContain("Looking.");
+  });
 });

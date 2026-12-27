@@ -2,11 +2,13 @@
 import { ago, PRESSES, WORDS } from "../../lib/team-words";
 import { say, type Lang } from "../../owner/model";
 import type { OpenRow } from "../../server/team/open-rows";
+import type { Refusal } from "../../server/team/refusal";
 import { answer } from "../../app/team/queue/actions";
 import { Button, Card, Input } from "../app";
 
-export function OpenRows({ all, lang, client }:
-  { all: OpenRow[] | null; lang: Lang; client: string }) {
+export function OpenRows({ all, lang, client, refusal }:
+  { all: OpenRow[] | null; lang: Lang; client: string;
+    refusal: Refusal | null }) {
   if (all === null) {
     return <p role="alert" data-testid="rows-failed"
       className="app-t-body mt-6 text-app-bad">
@@ -31,12 +33,14 @@ export function OpenRows({ all, lang, client }:
           {r.to ?? say(WORDS.aPerson, lang)}</bdi></span>
         <time dateTime={r.at}>{ago(r.at, Date.now(), lang)}</time>
       </p>
-      <RowAnswer row={r} lang={lang} />
+      <RowAnswer row={r} lang={lang}
+        typed={refusal?.subject === r.subject ? refusal.words : ""} />
     </Card>)}
   </section>;
 }
 
-function RowAnswer({ row, lang }: { row: OpenRow; lang: Lang }) {
+function RowAnswer({ row, lang, typed }:
+  { row: OpenRow; lang: Lang; typed: string }) {
   if (row.presses.length === 0) return null;
   return <form action={answer} className="mt-3 flex flex-wrap gap-2">
     {/* Enter presses a form's first button, and one here buys: a disabled
@@ -47,7 +51,8 @@ function RowAnswer({ row, lang }: { row: OpenRow; lang: Lang }) {
     <input type="hidden" name="seen" value={row.seen} />
     <label className="app-t-label grid w-full gap-1">
       {say(WORDS.reasonLine, lang)}
-      <Input name="words" required maxLength={600} dir="auto" /></label>
+      <Input name="words" required maxLength={600} dir="auto"
+        defaultValue={typed} /></label>
     {row.tells ? <label className="app-t-label grid w-full gap-1">
       {say(WORDS.forClient, lang)}
       <Input name="forClient" maxLength={600} dir="auto" /></label> : null}

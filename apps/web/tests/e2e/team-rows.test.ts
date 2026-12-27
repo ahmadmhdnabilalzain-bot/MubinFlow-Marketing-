@@ -28,7 +28,7 @@ describe("an open row on the team's page", () => {
     await p.goto(`${app.url}/team/queue`);
     await mainText(p);
     const rows = p.locator("[data-testid=open-row]");
-    expect(await rows.count()).toBe(2);
+    expect(await rows.count()).toBe(3);
     expect(await mainText(p)).toContain("a person of the team");
     const listed = rows.filter({ hasText: "social-paper" });
     expect(await listed.innerText()).toContain("buys the piece once more");
@@ -43,8 +43,16 @@ describe("an open row on the team's page", () => {
     expect(await listed.innerText()).not.toContain("I am checking");
     // only a row that gives something back says so
     const dealtRow = rows.filter({ hasText: "picture J-3" });
-    expect(await dealtRow.innerText()).toContain("Dealt with: close");
+    expect(await dealtRow.innerText()).toContain("Dealt with: close it");
     expect(await dealtRow.innerText()).not.toContain("give it back");
+    // a refused press shows the tool's own reason, and keeps the line
+    const none = rows.filter({ hasText: "maker 9" });
+    await none.locator("input[name=words]").fill("Give it back.");
+    await none.locator("button[value=settled]").click();
+    await p.waitForURL(/e=refused/, { timeout: 90_000 });
+    expect(await mainText(p)).toContain("nothing could be given back");
+    expect(await none.locator("input[name=words]").inputValue())
+      .toBe("Give it back.");
     await listed.locator("input[name=words]").fill("Do not buy it.");
     await listed.locator("button[value=stop]").click();
     await p.waitForURL(/r=ok/, { timeout: 90_000 });
@@ -54,7 +62,7 @@ describe("an open row on the team's page", () => {
     await dealt.locator("input[name=words]").fill("Spoke to them.");
     await dealt.locator("button[value=settled]").click();
     await p.waitForFunction(() => document
-      .querySelectorAll("[data-testid=open-row]").length === 1, null,
+      .querySelectorAll("[data-testid=open-row]").length === 2, null,
     { timeout: 90_000 });
     await ctx.close();
   }, 300_000);

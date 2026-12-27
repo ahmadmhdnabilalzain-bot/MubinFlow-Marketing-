@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireTeam } from "../../../server/team/access";
 import { answerRow } from "../../../server/team/answer-row";
 import { buyNewTake } from "../../../server/team/lost-takes";
+import { keepRefusal, plainWhy } from "../../../server/team/refusal";
 import { teamMove, teamRetryLaunch, type Move }
   from "../../../server/team/queue";
 
@@ -46,5 +47,9 @@ export async function answer(f: FormData) {
   const done = await answerRow(seat, { client: at("client"),
     subject: at("subject"), press: at("press"), words: at("words"),
     seen: at("seen"), forClient: at("forClient") });
-  redirect(`/team/queue?${done === "ok" ? "r=ok" : `e=${done}`}`);
+  if (done.why) {
+    await keepRefusal({ subject: at("subject"), words: at("words"),
+      why: plainWhy(done.why) });
+  }
+  redirect(`/team/queue?${done.is === "ok" ? "r=ok" : `e=${done.is}`}`);
 }

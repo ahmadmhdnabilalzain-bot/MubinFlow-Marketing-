@@ -1,5 +1,5 @@
 // Usage: tsx scripts/add-rows.ts <folder>
-// Two rows both managers were silent on, for the team's page.
+// Three rows both managers were silent on, for the team's page.
 import { openPilot } from "@payroll/marketing-pilot";
 import { CLIENT, ROOT, scripted } from
   "../../../packages/pilot/tests/kit";
@@ -9,7 +9,9 @@ async function main(folder: string) {
     parallel: 4 });
   if (!o.ok) throw new Error(o.message);
   const at = new Date(Date.now() - 6 * 86_400_000).toISOString();
-  for (const subject of ["picture J-3 p3", "list 1a J-1 social-paper x"]) {
+  // the maker row names a change that is not there: settling it is refused
+  for (const subject of ["picture J-3 p3", "list 1a J-1 social-paper x",
+    "maker 9 copy-deliverable"]) {
     const list = subject.startsWith("list ");
     const w = await (o.pilot.ports.store as any).create(CLIENT, "alarm", {
       client: CLIENT, kind: "talk-held", subject, raisedAt: at,

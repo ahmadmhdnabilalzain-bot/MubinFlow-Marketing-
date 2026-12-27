@@ -2,6 +2,7 @@
 // held row and the order rests. An answer to the alarm starts it again,
 // once; a silent talk's hold is also asked again by the clock. No other
 // hold is ever started by time.
+import { logError } from "./error-log";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingHeldToldUp,
 } from "@payroll/marketing/marketing";
@@ -73,7 +74,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
       `job ${job}`, figures(`job ${job}: ${row.why}`, spent
         ? answer.words : undefined), spent ? at : row.at, "run",
-        row.to)) {
+        row.to, undefined, undefined, undefined, order)) {
       throw new Error(`no alarm could be raised on order ${order}`);
     }
     rec.held.push(note(subject, row, at, spent ? was : undefined));
@@ -152,6 +153,23 @@ export async function closeRows(e: JobEnv, client: string,
   for (const h of held) {
     if (!await marketingHeldOver(e.host.ports.store, client, h.alarm, why,
       at)) throw new Error(`talk-held/${h.alarm} could not be closed`);
+  }
+}
+
+/** A step of the order ran: a row of its runs that a person answered is
+ * over, so none stays open on work done. A failure leaves it for the next
+ * step that runs; the step itself stands. */
+export async function closeAnswered(e: JobEnv, client: string,
+  order: string, at: string): Promise<void> {
+  try {
+    const l = await e.host.ports.store.list(client, "alarm", (a) =>
+      a.order === order && a.subject.startsWith("run ")
+      && a.answer !== undefined && a.closedAt === undefined);
+    if (!l.ok) throw new Error(l.message);
+    await closeRows(e, client, l.records.map((x) =>
+      ({ alarm: x.record.subject }) as Noted), "the step ran", at);
+  } catch (x) {
+    logError(x, { client, job: "close-answered" });
   }
 }
 

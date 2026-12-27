@@ -43,6 +43,7 @@ import { renewalStep } from "./runner-renewal";
 import { gateTalksStep } from "./gate-talks-step";
 import { talksWakeStep } from "./talks-wake-step";
 import { jobRowsStep } from "./job-rows-step";
+import { replyWaitStep } from "./reply-wait-step";
 import { siteBarStep, type BarPorts } from "./site-bar-step";
 import { chatTalkStep, type ChatSeats } from "./chat-talk-clock";
 import { sweepPaid } from "../../../tools/lib/paid-sweep.mjs";
@@ -288,7 +289,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h), gateTalksStep(h), talksWakeStep(h),
-    jobRowsStep(h),
+    jobRowsStep(h), replyWaitStep(h),
     chatTalkStep(h, w.env ?? process.env, w.chat, clientsOf(h)),
     // kept copies past their 30 days are deleted; apart from the
     // notices, so that neither's fault silences the other

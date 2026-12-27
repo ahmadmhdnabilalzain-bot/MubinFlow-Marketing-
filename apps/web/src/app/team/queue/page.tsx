@@ -10,6 +10,7 @@ import { screenLang } from "../../../server/owner/page";
 import { personOf, requireTeam } from "../../../server/team/access";
 import { openRows } from "../../../server/team/open-rows";
 import { lostTakes } from "../../../server/team/lost-takes";
+import { refusalKept } from "../../../server/team/refusal";
 import { teamQueue } from "../../../server/team/queue";
 
 /** The team's queue: by age, and by client when one is chosen. */
@@ -19,6 +20,7 @@ export default async function TeamQueue({ searchParams }:
   const q = await searchParams;
   const lang = await screenLang();
   const all = await teamQueue(seat);
+  const refusal = q["e"] === "refused" ? await refusalKept() : null;
   const closed = q["view"] === "closed";
   const takes = closed ? [] : await lostTakes(seat);
   // a lost take has its own card, with the button that answers it
@@ -51,9 +53,12 @@ export default async function TeamQueue({ searchParams }:
     </form>
     {q["e"] && REFUSED[q["e"]] ? <p role="alert"
       className="app-t-small mt-3 text-app-bad">
-      {say(REFUSED[q["e"]]!, lang)}</p> : null}
+      {say(REFUSED[q["e"]]!, lang)}
+      {refusal ? <span className="block" dir="auto">{refusal.why}</span>
+        : null}</p> : null}
     <LostTakes all={takes} lang={lang} client={q["client"] ?? ""} />
-    <OpenRows all={rows} lang={lang} client={q["client"] ?? ""} />
+    <OpenRows all={rows} lang={lang} client={q["client"] ?? ""}
+      refusal={refusal} />
     {all === null ? <p role="alert" data-testid="queue-failed"
       className="app-t-body mt-6 text-app-bad">{say(WORDS.failed, lang)}
     </p> : list.length === 0 ? rows?.length ? null
