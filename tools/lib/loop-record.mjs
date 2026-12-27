@@ -3,6 +3,7 @@
 // record the gateway asks for before each render it pays.
 import { craftMap, jobCraft } from './craft-handover.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
+import { MOST_FAILED } from './paid-call.mjs';
 import { buildRecord, fileRecord } from './prompt-record.mjs';
 
 /** What the second reading is asked for beside its adjustments. */
@@ -58,5 +59,8 @@ export function recordPlan(ctx, plan) {
     seat: ctx.job.seat ?? 'generation-loop',
     writerModel: ctx.models.draft, writerCallId: writer,
     reviewCallId: review, followed, guides: files,
-    adjustments: ctx.record.adjustments }), { draws: ctx.job.draws ?? 1 });
+    // each candidate may be sent as often as the paid door sends a take:
+    // its second send of a failed one is the same reviewed prompt
+    adjustments: ctx.record.adjustments }),
+  { draws: (ctx.job.draws ?? 1) * MOST_FAILED });
 }

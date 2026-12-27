@@ -101,7 +101,10 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
   const batchOf: MarketingReady[] = [];
   let bound = false;
   for (const t of todo.slice(0, most)) {
-    const used = await countRuns(e.ports, client, period) + batchOf.length;
+    const counted = await countRuns(e.ports, client, period);
+    // uncountable is not full: nothing runs, the unread row tells
+    if (counted === "unread") break;
+    const used = counted + batchOf.length;
     const ceiling = e.options.periodRuns;
     if (used >= limit || ceiling !== undefined
       && await marketingCeilingStops(e.ports.store, client, period, used,

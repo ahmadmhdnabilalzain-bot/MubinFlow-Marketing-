@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { atPlace } from "./lib/paid-place.mjs";
 import { exportGlb } from "./lib/asset-3d/glb.mjs";
 import { box, group, mat, mesh } from "./lib/asset-3d/shapes.mjs";
 import { finishProblems, groundGap } from "./lib/asset-3d/glb-check.mjs";
@@ -54,15 +58,17 @@ test("a picture and a mesh come from the call's answer", async () => {
 test("a fal call submits, polls and reads through the gateway seam",
   async () => {
     const sent = [];
-    const out = await falCall("m/x", { a: 1 }, { every: 1, fetchFn:
-      async (u, init) => {
+    const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "fal-"));
+    // a paid ask names its jobs folder and its piece
+    const out = await atPlace("glb-check", () => falCall("m/x", { a: 1 },
+      { every: 1, jobs, fetchFn: async (u) => {
         sent.push(String(u));
         const body = String(u).endsWith("/status") ? { status: "COMPLETED" }
           : String(u).endsWith("/response") ? { ok: 1 }
             : { status_url: "https://q/status", response_url:
               "https://q/response" };
         return new Response(JSON.stringify(body), { status: 200 });
-      } });
+      } }));
     assert.deepEqual(out, { ok: 1 });
     assert.deepEqual(sent, ["https://queue.fal.run/m/x", "https://q/status",
       "https://q/response"]);
