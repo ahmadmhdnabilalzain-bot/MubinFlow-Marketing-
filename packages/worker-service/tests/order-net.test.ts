@@ -300,5 +300,31 @@ describe("what counts as cared for", () => {
     await r.day(1);
     expect(await r.rows()).toHaveLength(1);
   });
+
+  it("a review of five hours on the judge's own job: no row; the same with "
+    + "its wake gone: one at the next pass", async () => {
+    const r = rig();
+    await r.put("website-order", { step: "ready-to-judge", since: at(0),
+      waiting: { who: "team", why: "the director's review" } });
+    const yes = async () => ({ ok: true, lease: {} });
+    const store = Object.assign(r.store, { acquireRunLease: yes,
+      renewRunLease: yes, releaseRunLease: yes });
+    const e = { records: r.records, owner: "t", ports: {},
+      settings: { retryMinutes: [30, 60, 240], leaseSeconds: 60 },
+      host: { ports: { store } } } as unknown as JobEnv;
+    const name = "website-order:o1:judge:1";
+    for (let m = 0; m <= 300; m += 10) {
+      const now = at(m / 1440);
+      await runSlot(e, { id: "website-order", every: "order" } as never, C,
+        "o1:judge:website-design:1", name, now, "Asia/Dubai",
+        async () => ({ ok: false, code: "not-connected",
+          message: "the director has not answered" }));
+      await orderNet(e, C, now);
+    }
+    expect(await r.rows()).toHaveLength(0);
+    await r.records.put("job-state", `${C}/${name}`, { job: name });
+    await orderNet(e, C, at(310 / 1440));
+    expect(await r.rows()).toHaveLength(1);
+  });
 });
 
