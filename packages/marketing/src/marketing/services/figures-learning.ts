@@ -98,7 +98,8 @@ function budgetRefusal(a: MarketingAlarm, by: string,
 }
 
 const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
-  + "release it, or change the work.";
+  + "release it, or change the work. Answer goOn: true (buys this piece "
+  + "once more) or reply stop (nothing is bought, it stays held).";
 
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;

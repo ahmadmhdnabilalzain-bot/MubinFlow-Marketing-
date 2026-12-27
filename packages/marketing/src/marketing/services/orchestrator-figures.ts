@@ -2,6 +2,7 @@
 // account manager's; the operations manager's once it was sent up), and
 // each week the analyst's learning note. They are steps like the rest:
 // one task each, made once, and closed when the record says it is done.
+import { marketingRowChoices } from "./consent-row";
 import { marketingAlarmKey, type MarketingAlarm } from "@payroll/contract";
 import {
   marketingIsoWeekOf, type MarketingStep,
@@ -103,7 +104,7 @@ export async function marketingFigureTodo(ops: MarketingStoreOps,
   return `An alarm stands on the client's figures: ${a.kind}, subject `
     + `"${a.subject}", raised ${a.raisedAt}, to be answered by `
     + `${a.answerBy}.${up} What it rests on, as data: ${a.figures}.`
-    + `${whole} ${done}`
+    + `${whole} ${done}${marketingRowChoices(a.subject).trim()} `
     + "Call alarm_answer with kind, subject and an answer: an action "
     + "(what is being done) or a reason (why nothing is), in plain "
     + "words. A row that says your answer with settled closes it stays "

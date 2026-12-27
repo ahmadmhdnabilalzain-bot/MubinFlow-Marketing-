@@ -47,6 +47,30 @@ export const marketingClosedByHand = (subject: string): boolean =>
   marketingHeldByTwo(subject) || SETTLES.some(([start, by]) =>
     by === BY_HAND && subject.startsWith(start));
 
+/** The answers a held row takes and what each does, for its task and its
+ * refusal; "" for a row that words answer. */
+export function marketingRowChoices(subject: string): string {
+  if (subject.startsWith("list ")) {
+    return ' This row holds a piece. Two answers only: "goOn": true (buys '
+      + 'this piece once more) or "reply":{"do":"stop"} (nothing is bought, '
+      + "it stays held). Words alone are noted and release nothing.";
+  }
+  if (marketingHeldByTwo(subject)) {
+    return ' Two answers only: "goOn": true (one run more) or "settled": '
+      + "true (the row is closed and no run more is made). Words alone are "
+      + "refused.";
+  }
+  if (/ (wish-judge|comment-sort|set-face)\//.test(subject)) {
+    const remake = subject.includes(" set-face/")
+      ? ' "reply":{"do":"remake"} (the named posts are made again),' : "";
+    return ` Declared replies only:${remake} "reply":{"do":"stop"} (it is `
+      + 'stopped) or "reply":{"do":"go-on"} (it goes on). Words alone are '
+      + "noted and decide nothing.";
+  }
+  return marketingClosedByHand(subject) ? ' Once it is done, answer with '
+    + '"settled": true (the row is closed); words alone leave it open.' : "";
+}
+
 /** What settles each kind of row, by how its subject begins. The answer
  * of a manager never says yes for the client. */
 const SETTLES = [["consent words ", "a new yes from the client on it"],

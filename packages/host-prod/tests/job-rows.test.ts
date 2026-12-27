@@ -268,12 +268,37 @@ describe("a social piece's row, and the answer to it", () => {
       "talk-held", alarm!.subject, h.time.iso(), "account-manager",
       { ...answer });
     expect(said).toEqual({ ok: false, why: "Nothing was bought. The piece "
-      + "is still waiting: release it, or change the work." });
+      + "is still waiting: release it, or change the work. Answer goOn: "
+      + "true (buys this piece once more) or reply stop (nothing is "
+      + "bought, it stays held)." });
     const [after] = await open(root, h);
     expect([after!.closedAt, after!.answer]).toEqual([undefined, undefined]);
     expect(after!.noted?.map((n) => n.words)).toEqual([answer.words]);
     expect(JSON.parse(fs.readFileSync(path.join(root, at), "utf8")))
       .toHaveLength(1);
+    await h.close();
+  });
+});
+
+describe("a manager who says yes in words only", () => {
+  it("is asked for the choice, and goOn then releases", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "job-rows-"));
+    put(root, `pieces/${CLIENT}/o-9/held.json`, [{ kind: "held",
+      order: "J-9", matter: "social-paper", seat: "account-manager",
+      to: "account-manager", clock: true, open: true, why: "p1.png is "
+        + "gone", at: "2026-12-26T10:00:00.000Z" }]);
+    const h = await host(await freshDb());
+    const [alarm] = await open(root, h);
+    const say = (more: object) => marketingAnswerAlarm(h.ports.store,
+      CLIENT, "talk-held", alarm!.subject, h.time.iso(),
+      "account-manager", { kind: "action", words: "Yes, buy it again.",
+        ...more });
+    const asked = await say({});
+    expect(asked.ok ? "" : asked.why).toContain("goOn: true");
+    expect((await say({ goOn: true })).ok).toBe(true);
+    await open(root, h);
+    expect(JSON.parse(fs.readFileSync(path.join(root,
+      `pieces/${CLIENT}/o-9/held.json`), "utf8"))).toEqual([]);
     await h.close();
   });
 });
