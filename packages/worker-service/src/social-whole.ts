@@ -13,8 +13,11 @@ export function notWhole(p: SocialPiece): string | null {
     const f = p.film;
     const there = f?.file && !f.error && p.files.includes(f.file)
       && f.frames !== 0 && f.lengthMs !== 0;
-    return there ? null : `the film is not there: ${
+    if (!there) return `the film is not there: ${
       f?.error || "no film file was made"}`;
+    // a reel that speaks is not finished without its voice
+    const lost = f.steps?.dialogue?.made?.error;
+    return lost ? `the spoken take is not there: ${lost}` : null;
   }
   if (form !== "carousel") return null;
   const drawn = p.design?.slides ?? p.design?.frames ?? 0;

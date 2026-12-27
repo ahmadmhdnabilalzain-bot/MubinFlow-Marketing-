@@ -17,6 +17,9 @@ const ENDS: [string, SocialPiece][] = [
   ["no film at all", video()],
   ["a file named and not among the files",
     { ...video({ file: "p1.mp4" }), files: ["p1.png"] }],
+  ["a voice film whose speech failed", video({ file: "p1.mp4",
+    frames: 90, steps: { dialogue: { made: {
+      error: "the voice was not made" } } } })],
   ["a carousel with a slide missing", { ...piece("p1"), kind: "carousel",
     form: "carousel", design: { slides: 3 }, files: ["p1.png",
       "p1-2.png"] }],
@@ -47,7 +50,7 @@ describe.each(ENDS)("a piece whose making ended: %s", (_name, made) => {
       .filter((x: any) => x.kind === "piece-held");
     expect(rows.map((x: any) => x.seat)).toEqual(["account-manager"]);
     expect(JSON.stringify(rows)).toMatch(made.kind === "reel"
-      ? /film is not there/ : /slide/);
+      ? /film is not there|spoken take is not there/ : /slide/);
   });
 });
 
