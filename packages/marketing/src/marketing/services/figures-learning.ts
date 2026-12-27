@@ -280,11 +280,11 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled: true or reply stop; nothing was recorded" };
   }
   // noted only would leave the work held with nothing to prompt anyone
-  const round = marketingRoundRow(got.record.subject);
-  if (two && !goOn && !settled && !(round && a.reply?.do === "stop")) {
+  const roundRow = marketingRoundRow(got.record.subject);
+  if (two && !goOn && !settled && !(roundRow && a.reply?.do === "stop")) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
-      ? "what was there goes back to the client" : round
+      ? "what was there goes back to the client" : roundRow
         ? "closed, nothing is bought; reply stop keeps it held"
         : "close the row, work waits for the next period")
       + "); nothing was recorded" };
