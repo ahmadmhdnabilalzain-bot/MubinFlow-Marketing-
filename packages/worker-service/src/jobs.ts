@@ -13,6 +13,7 @@ import { triage, wordsOf, triageKey, triageMatter }
 import { clearMatter, readBackMatter, freed, spendMark }
   from "./team-matter";
 import { logError } from "./error-log";
+import { isSilence } from "../../../tools/lib/seat-silence.mjs";
 import { isReading, notRead, SLOW_MINUTES, watchReading }
   from "./readings";
 import { portMatters } from "./port-matters";
@@ -134,9 +135,9 @@ async function eachPlatform(e: JobEnv, client: string, at: string,
 
 /** What a thrown error says of the run (tools/lib/seat-silence.mjs). */
 function codeOf(x: unknown) {
-  const e = x as { noAnswer?: boolean; unstartable?: boolean } | undefined;
-  if (e?.noAnswer) return "no-answer" as const;
-  return e?.unstartable ? "unstartable" as const : "failed" as const;
+  if (isSilence(x)) return "no-answer" as const;
+  return (x as { unstartable?: boolean } | undefined)?.unstartable
+    ? "unstartable" as const : "failed" as const;
 }
 
 /** The state after a result: done, waiting to retry, or given up. An

@@ -9,6 +9,13 @@ export const noAnswer = (message) => Object.assign(new Error(message),
 export const unstartable = (error) => Object.assign(new Error(
   `the seat could not be started: ${error.message}`), { unstartable: true });
 
+/** The one test of silence, for every road: only the mark says so, on the
+ * error or on the one it wraps (`cause`). It is put where the error is
+ * made, never read from its words. Any other throw is a failure, the
+ * caller's to count. */
+export const isSilence = (error) => Boolean(error)
+  && (error.noAnswer === true || isSilence(error.cause));
+
 /** How long a seat may give no output: twice the longest completed seat
  * call in our usage logs (1,128 s, a website concept). */
 export const QUIET_MS = 2 * 1128_000;

@@ -12,6 +12,7 @@ import { agentSeat } from './talk-seats.mjs';
 import { bossTalk, fileTalks, nextTalkId, verdictOf } from './talk-seat.mjs';
 import { cleared } from './talk-maker.mjs';
 import { openingRow, openingRowsOff } from './opening-row.mjs';
+import { isSilence } from './seat-silence.mjs';
 import { atHome } from './talk-home.mjs';
 import { latest, rework } from './talk-rework.mjs';
 import { settle, unsettled } from './talks.mjs';
@@ -71,7 +72,7 @@ export async function openingReceipt(ctx, deps, { actions, material }) {
   const ask = seats(ctx, deps, actions, spent);
   let silent = false;
   const say = (...a) => ask(...a).catch((e) => {
-    silent = true;
+    silent = isSilence(e);
     throw e;
   });
   const hash = crypto.createHash('sha256').update(material).digest('hex');
