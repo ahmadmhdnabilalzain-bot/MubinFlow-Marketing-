@@ -125,6 +125,8 @@ export function pictureRoad() {
   const dir = tmp();
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, '{"orderId":"o9","records":[]}\n');
+  const drawn = path.join(dir, 'drawn.png');
+  fs.writeFileSync(drawn, 'a picture');
   let calls = 0;
   const ask = async (q) => {
     calls += 1;
@@ -132,12 +134,14 @@ export function pictureRoad() {
       || q.system?.includes('Rule on') ? NO : '' };
   };
   const ctx = { file, step: 'website-visuals', jobNumber: JOB,
-    deps: { ask, jobsRoot: dir }, made: { role: 'graphic-designer' } };
+    deps: { ask, jobsRoot: dir },
+    made: { role: 'graphic-designer', files: [drawn] } };
   return { job: JOB, calls: () => calls, rows: () => openRows(file),
     run: async () => {
-      for (const version of [1, 2, 3, 4]) {
-        await reviewTalk(ctx, { version, ok: false, points: ['soft'] })
-          .catch(() => {});
+      // a version is the hash of the files judged, as versionOf gives it
+      for (const version of ['1', '2', '3', '4']) {
+        await reviewTalk(ctx, { version: version.repeat(64), ok: false,
+          points: ['soft'] });
       }
     } };
 }
