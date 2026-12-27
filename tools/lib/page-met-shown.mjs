@@ -1,29 +1,20 @@
 // The pictures the repair's question carries: every changed view, as it was
 // and is, with what a pointer or an opening newly brings up, and every
-// changed picture file, in as many asks as they need.
+// changed picture file, twenty to an ask; each names its page and width.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 
-// the changed views and the pictures one ask carries at most
-const SHOWN = 6;
+// the pictures one ask carries at most
 const MOST = 20;
 
-const cut = (list) => Array.from({ length: Math.ceil(list.length / MOST) },
-  (_, i) => list.slice(i * MOST, (i + 1) * MOST));
-
-/** The units (a view's pictures, or one file's) packed into asks. */
+/** The units filled into asks in order. A unit stays in one ask: a page as
+ * it was beside the page as it is, or one picture. */
 function packed(units) {
   const asks = [];
-  let views = 0;
-  for (const piece of units.flatMap(cut)) {
+  for (const unit of units) {
     const last = asks.at(-1);
-    if (!last || views === SHOWN || last.length + piece.length > MOST) {
-      asks.push([...piece]);
-      views = 1;
-    } else {
-      last.push(...piece);
-      views += 1;
-    }
+    if (last && last.length + unit.length <= MOST) last.push(...unit);
+    else asks.push([...unit]);
   }
   return asks.length ? asks : [[]];
 }
@@ -62,8 +53,21 @@ export function batchesOf({ was, now, views, files }) {
     const states = (now.views[k]?.states ?? []).filter((x) => !(was
       ?.views[k]?.states ?? []).some((y) => y.hash === x.hash))
       .map((x) => picture(`now ${k} ${x.name}`, x.shot, beside));
-    return [...rests, ...states];
+    return [rests, ...states.map((x) => [x])];
   };
-  return packed([...once([...new Set(views)].map(unit)),
+  return packed([...once([...new Set(views)].flatMap(unit)),
     ...files.map((f) => [f])]);
+}
+
+/** What the reviewer is told of parts the look did not try, their source
+ * with them, and of a look a person let go on. */
+export function untriedNote(look) {
+  const parts = new Map(Object.entries(look.views).flatMap(([k, v]) =>
+    (v.untried ?? []).map((u) => [`${k.split('@')[0]}, ${u.tag}\n${u.source}`,
+      u.kind])));
+  const tried = parts.size ? '\nThe hover and press states of these parts '
+    + 'were not tried by the tool; read their source:\n'
+    + [...parts].map(([at, kind]) => `--- ${kind} in ${at}`).join('\n') : '';
+  return look.note ? `${tried}\nThe tool could not tell the whole page (${
+    look.note}); a person told it to go on.` : tried;
 }

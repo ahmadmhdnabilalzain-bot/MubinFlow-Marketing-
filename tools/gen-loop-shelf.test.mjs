@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { openGate } from "./lib/pre-make.mjs";
 import { UsageRefusal } from "./lib/usage.mjs";
+import { noteLine } from "./lib/usage-watch.mjs";
 import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { ruled } from './lib/had-testkit.mjs';
@@ -28,6 +29,12 @@ function seat(judge) {
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }) });
 }
+/** A call that left for the maker and failed, as the gate writes it: only
+ * such a call is a make (gen-loop-make.mjs). */
+const lost = (why) => {
+  noteLine({ callId: `c-${Math.random()}`, provider: "fal" });
+  throw new Error(why);
+};
 const passes = () => [];
 const faulty = () => [FAULT];
 const vendor = (calls) => async (c) => {
@@ -84,7 +91,7 @@ test("a second make cut off is made alone, never the first", async () => {
   await assert.rejects(() => generate(job({ kind: "picture",
     madeBy: "gateway", premakeConfig: openGate(), shelf }), {
     config: config(false), model: seat(faulty), render: async (c) => {
-      if (n++) throw new Error("the maker is away");
+      if (n++) lost("the maker is away");
       return vendor(calls)(c); } }), /away/);
   await assert.rejects(() => run(shelf, faulty, calls), /made 2 times|twice/);
   assert.equal(calls.length, 1, "two counted: the failed call was one");
@@ -94,7 +101,7 @@ test("two failed calls are two: no third is bought", async () => {
   const shelf = taking();
   const away = () => generate(job({ kind: "picture", madeBy: "gateway",
     premakeConfig: openGate(), shelf }), { config: config(false),
-    model: seat(passes), render: async () => { throw new Error("away"); } });
+    model: seat(passes), render: async () => lost("away") });
   await assert.rejects(away, /away/);
   await assert.rejects(away, /away/);
   const calls = [];

@@ -180,6 +180,7 @@ async function take({ browser, site, dir, shots }, name, size) {
     return { words: sha(JSON.stringify([read.words, films, by])),
     picture: rest, shot,
     states: states.found.filter((x) => x.hash), over: states.over,
+    untried: states.untried,
       unshown: read.unshown };
   } finally {
     // a view already taken stands even where its context will not close
@@ -289,14 +290,13 @@ async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
     if (why) return { cannot: why };
     const views = Object.fromEntries(Object.keys(one)
       .map((k) => [k, agreed(one[k], two[k])]));
-    // a part of a page nobody can be shown is no pass
-    const over = Object.keys(views).find((k) => views[k].over);
-    if (over) return { cannot: `${over} holds more different effects than `
-      + 'can be shown' };
     const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
       code: codeOf(root), unshown };
+    // a part of a page nobody can be shown is no pass
+    const over = Object.keys(views).find((k) => views[k].over);
+    if (over) return { ...look, cannot: `${over} holds ${views[over].over}` };
     return keep ? keepLook(keep, look) : look;
   } finally {
     // a browser already gone has nothing to close

@@ -3,6 +3,7 @@
 // the queue for renewal. A sign-in that can no longer be renewed is
 // marked lapsed, the client is asked once to connect again, and it is
 // not tried again until they do.
+import { apart } from "./each-record";
 import { marketingClientLine } from "@payroll/contract";
 import {
   queueClientMessage,
@@ -39,23 +40,25 @@ export async function renewPass(h: ProdHost, now = h.time.ms()) {
   const day = new Date(now).toISOString().slice(0, 10);
   let put = 0;
   for (const client of all.clients) {
-    for (const platform of RENEWED) {
-      const c = await h.ports.store.get(client, "connection", platform);
-      if (!c.ok) continue;
-      if (c.record.state === "lapsed") {
-        await queueClientMessage({ host: serviceHost(h), records }, {
-          client, key: `reconnect/${platform}/${c.record.updatedAt}`,
-          ...marketingClientLine("connection.lapsed",
-            { platform: NAMES[platform] ?? platform }) } as never);
-        continue;
+    await apart(h, client, { kind: "grants", id: client }, async () => {
+      for (const platform of RENEWED) {
+        const c = await h.ports.store.get(client, "connection", platform);
+        if (!c.ok) continue;
+        if (c.record.state === "lapsed") {
+          await queueClientMessage({ host: serviceHost(h), records }, {
+            client, key: `reconnect/${platform}/${c.record.updatedAt}`,
+            ...marketingClientLine("connection.lapsed",
+              { platform: NAMES[platform] ?? platform }) } as never);
+          continue;
+        }
+        const end = c.record.lapsesOn;
+        if (c.record.state !== "linked"
+          || (end && Date.parse(`${end}T00:00:00Z`) - now > AHEAD)) continue;
+        await h.queue.enqueue({ client, kind: "grant-renewal",
+          key: `renew:${platform}:${day}`, payload: { platform } });
+        put += 1;
       }
-      const end = c.record.lapsesOn;
-      if (c.record.state !== "linked"
-        || (end && Date.parse(`${end}T00:00:00Z`) - now > AHEAD)) continue;
-      await h.queue.enqueue({ client, kind: "grant-renewal",
-        key: `renew:${platform}:${day}`, payload: { platform } });
-      put += 1;
-    }
+    });
   }
   return put;
 }

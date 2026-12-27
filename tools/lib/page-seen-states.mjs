@@ -6,6 +6,8 @@
 // (page-seen-effects.mjs); a view with more than EFFECTS different ones
 // cannot be told (page-seen.mjs).
 import { effectOf, painted, partOf, sha } from './page-seen-effects.mjs';
+import { groundOf } from './page-seen-ground.mjs';
+import { walled } from './page-seen-walled.mjs';
 
 /** Different effects shown on one view at most. */
 export const EFFECTS = 200;
@@ -66,8 +68,35 @@ function targetsOf() {
     [...found[how]].map((selector) => ({ how, selector })))];
 }
 
+const sessions = new WeakMap();
+
+/** Holds `:hover` on the part (or lets it go): a part that a hover moves
+ * from under the pointer would else snap back before it is seen. */
+async function hold(page, h, states) {
+  if (!sessions.has(page)) {
+    const made = await page.context().newCDPSession(page);
+    await made.send('DOM.enable');
+    await made.send('CSS.enable');
+    sessions.set(page, made);
+  }
+  const cdp = sessions.get(page);
+  await h.evaluate((el) => el.setAttribute('data-mf-held', ''));
+  const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+  const { nodeId } = await cdp.send('DOM.querySelector', {
+    nodeId: root.nodeId, selector: '[data-mf-held]' });
+  await h.evaluate((el) => el.removeAttribute('data-mf-held'));
+  // none for a part inside a shadow tree: the pointer alone tries it
+  if (nodeId) {
+    await cdp.send('CSS.forcePseudoState', { nodeId,
+      forcedPseudoClasses: states });
+  }
+}
+
 const DO = {
-  hover: async (page, h) => h.hover({ force: true, timeout: 2000 }),
+  hover: async (page, h) => {
+    await h.hover({ force: true, timeout: 2000 });
+    await hold(page, h, ['hover']);
+  },
   focus: async (page, h) => h.evaluate((el) =>
     el.focus({ preventScroll: true })),
   active: async (page, h) => {
@@ -83,7 +112,10 @@ const DO = {
 };
 
 const UNDO = {
-  hover: async (page) => page.mouse.move(-1, -1),
+  hover: async (page, h) => {
+    await hold(page, h, []);
+    await page.mouse.move(-1, -1);
+  },
   focus: async (page, h) => h.evaluate((el) => el.blur()),
   active: async (page) => {
     await page.mouse.move(-1, -1);
@@ -122,8 +154,10 @@ export async function statesOf({ page, quiet }, shot) {
   const shown = () => [...groups.values()].filter((g) => g.state);
   const more = (n) => (n > 1
     ? ` (and ${n - 1} more parts, the same effect)` : '');
-  const done = (over) => ({ over, found: shown().map(({ state, parts }) =>
-    ({ ...state, name: `${state.name}${more(parts.size)}` })) });
+  const untried = await walled(page);
+  const found = () => shown().map(({ state, parts }) =>
+    ({ ...state, name: `${state.name}${more(parts.size)}` }));
+  const done = (over) => ({ over, untried, found: found() });
   const targets = [...await page.evaluate(targetsOf),
     { how: 'hover', selector: SCRIPTED }];
   for (const { how, selector } of targets) {
@@ -136,12 +170,19 @@ export async function statesOf({ page, quiet }, shot) {
       const part = await h.evaluate(partOf);
       if (tried.has(`${how} ${part.n}`)) continue;
       tried.add(`${how} ${part.n}`);
+      const before = await groundOf(page, h);
       const rest = await page.evaluate(painted);
       const url = page.url();
       if (!await reached(how, page, h)) continue;
       await quiet();
       const got = effectOf(how, part, rest, await page.evaluate(painted));
-      const known = groups.get(got.key);
+      // a ground that cannot be pictured is nobody else's
+      // two are one only where their own pixels agree at rest and now: a
+      // ground that cannot be pictured is nobody else's
+      const now = got.changed.length ? await groundOf(page, h) : '';
+      const sure = before !== undefined && now !== undefined;
+      const key = sha(got.key + (sure ? `${before}>${now}` : part.n));
+      const known = groups.get(key);
       known?.parts.add(part.n);
       const fresh = !known && got.changed.length > 0;
       const file = shot(shown().length);
@@ -156,9 +197,11 @@ export async function statesOf({ page, quiet }, shot) {
       const state = seen !== sha(await picture()) || left.key === got.key
         ? { name: `${how} ${selector}`, shot: file, hash: got.hash }
         : undefined;
-      if (state && shown().length >= EFFECTS) return done(true);
-      groups.set(got.key, { state, parts: new Set([part.n]) });
+      if (state && shown().length >= EFFECTS) {
+        return done('more different effects than can be shown');
+      }
+      groups.set(key, { state, parts: new Set([part.n]) });
     }
   }
-  return done(false);
+  return done(undefined);
 }
