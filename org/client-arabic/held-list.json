@@ -745,7 +745,6 @@
   "social.lines.script-settled",
   "social.lines.scripts-closed",
   "social.lines.scripts-open",
-  "social.lines.slot-held",
   "social.lines.slot-moved",
   "social.lines.slot-script",
   "social.lines.window-changed",

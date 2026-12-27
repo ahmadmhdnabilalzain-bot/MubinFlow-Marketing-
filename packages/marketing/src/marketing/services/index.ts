@@ -274,3 +274,4 @@ export { marketingAskAnswer, marketingAskClose, marketingAskGoOn,
   from "./asked-row";
 export { marketingMessageKey } from "./consent-state";
 export * from "./consent-pictures";
+export * from "./record-apart";

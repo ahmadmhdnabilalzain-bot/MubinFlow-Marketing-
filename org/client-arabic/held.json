@@ -1047,11 +1047,6 @@
     "approved in time, so it was not published. It moves to {to} at ",
     "{time}."
    ],
-   "lines.slot-held": [
-    "Your post for {day} on {platform} is still with our team, so it ",
-    "was not published. Its new date comes with the post when we show ",
-    "it to you."
-   ],
    "lines.slot-script": [
     "Your video for {day} on {platform} was not published: we still ",
     "need your yes to its script. It moves to {to} at {time}."

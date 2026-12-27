@@ -18,6 +18,7 @@ import {
 import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
 import { postUnitOf, type PostPayload } from "@payroll/marketing-queue";
 import type { JobEnv, JobRan } from "./jobs";
+import { closeWhenOver } from "./schedule-close";
 import { campaign, monitor, report } from "./schedule-campaign";
 import {
   COLL, fresh, gateCtx, gateOf, gulf, HOUR, MAX_TRIES, POST_TRIES, spent,
@@ -100,7 +101,9 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
       ? new Date(x.publishAt) : undefined;
     const [t] = own ? [own]
       : freeInstants(STARTING_SLOTS, new Date(from), 1, taken);
-    if (!acc || !t) continue;
+    // a day shown that has passed: the client's yes gives the new one
+    const lapsed = x.publishAt !== undefined && !own && !x.approval;
+    if (!acc || !t || lapsed) continue;
     taken.push(t);
     r.s.planned[x.id] = { accountId: acc.accountId,
       publishAt: t.toISOString() };
@@ -234,7 +237,10 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
         if (name === "link") break;
       }
     }
-    if (waiting !== "link") await report(r);
+    if (waiting !== "link") {
+      await report(r);
+      await closeWhenOver(r);
+    }
     await filmItems(r);
   } catch (x) {
     s.failures[s.step] = (s.failures[s.step] ?? 0) + 1;

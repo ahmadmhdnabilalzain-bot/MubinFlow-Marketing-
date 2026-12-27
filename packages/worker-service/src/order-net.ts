@@ -113,19 +113,28 @@ const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
 
 const search: Kind = { ...flow,
   unpaid: (r) => (r as unknown as SearchOrder).paid === false,
-  ended: (r) => r.closed === true
+  ended: (r) => r.closed === true || r.done === true
     || nextStep(r as unknown as SearchOrder) === null,
   held: (r) => {
     const o = r as unknown as SearchOrder, next = nextStep(o)!;
     return next.who === "client" ? client(o.shownAt) : stuck(next.id);
   } };
 
-/** An approved post wakes its order at its own due time; no other does. */
+/** A post wakes its order at its own time, approved or handed to the
+ * publisher; after the posts, the report does. A post not yet approved is
+ * the client's turn. */
 const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   const o = r as unknown as ScheduleState;
-  const due = Object.entries(o.planned ?? {}).some(([id, p]) => !o.sent?.[id]
-    && o.approvals?.[id] && Date.parse(p.publishAt) > now);
-  return due ? clear : stuck(o.step);
+  const posts = Object.entries(o.planned ?? {});
+  const due = posts.some(([id, p]) => (o.sent?.[id] ? !o.sent[id].seen
+    : o.approvals?.[id]) && Date.parse(p.publishAt) > now);
+  if (due) return clear;
+  const asked = posts.find(([id]) => !o.sent?.[id] && !o.approvals?.[id]
+    && o.shownAt?.[id]);
+  if (asked) return client(o.shownAt![asked[0]]);
+  const report = o.reportAt && Date.parse(o.reportAt) > now
+    && posts.every(([id]) => o.sent?.[id]);
+  return report ? clear : stuck(o.step);
 } };
 
 /** Every order a client can buy. A logo order is kept as a website's. */
@@ -165,11 +174,16 @@ async function asked(e: JobEnv, client: string, order: string, now: number) {
     || own.some((a) => fresh(a.answer?.at)) };
 }
 
+/** A job of the order, whatever follows its name: the judge of a made
+ * step has a job of its own (`website-order:<order>:judge:2`). */
+const ofOrder = (job: string, order: string) =>
+  job.split(":").includes(order);
+
 /** The order's own job runs again by itself within the day. */
 async function retried(e: JobEnv, client: string, order: string,
   now: number) {
   const jobs = await e.records.list<JobState>("job-state", `${client}/`);
-  return jobs.some(({ value: j }) => j.job.endsWith(`:${order}`)
+  return jobs.some(({ value: j }) => ofOrder(j.job, order)
     && j.nextTryAt !== undefined && Date.parse(j.nextTryAt) > now
     && Date.parse(j.nextTryAt) - now <= DAY);
 }
@@ -241,6 +255,15 @@ async function one(e: JobEnv, client: string, order: string,
 
 const RECORDS = [...Object.keys(ORDER_KINDS), "logo-order-file"];
 
+/** The one answer to "what is this order called": its sign-up id, and the
+ * number of each job opened for it (a website's and a logo's records and
+ * jobs are filed by job number). */
+export const orderIds = (order: string,
+  jobs: readonly { record: { number: string;
+    order?: string | undefined } }[]) =>
+  [order, ...jobs.filter((j) => j.record.order === order)
+    .map((j) => j.record.number)];
+
 /** A paid order no machine has begun an hour after its payment. */
 async function unbegun(e: JobEnv, client: string, at: string) {
   const store = e.host.ports.store, now = Date.parse(at);
@@ -251,16 +274,25 @@ async function unbegun(e: JobEnv, client: string, at: string) {
   for (const { record: o } of paid.records) {
     if (o.state !== "paid" || !o.paidAt
       || now - Date.parse(o.paidAt) < HOUR) continue;
-    let begun = states.some((s) => s.value.job.endsWith(`:${o.id}`));
+    const ids = orderIds(o.id, jobs.records);
+    let begun = states.some((s) => ids.some((id) =>
+      ofOrder(s.value.job, id)));
     for (const c of RECORDS) {
-      begun ||= await e.records.get(c, `${client}/${o.id}`) !== undefined;
+      for (const id of ids) {
+        begun ||= await e.records.get(c, `${client}/${id}`) !== undefined;
+      }
     }
-    if (begun) continue;
+    if (begun) {
+      // a row filed before its machine began is over
+      await marketingHeldOver(store, client, rowOf(o.id),
+        "a machine has begun it", at);
+      continue;
+    }
     const got = await asked(e, client, o.id, now);
     // a row that names the order by its job number asks of it too
     let told = false;
-    for (const j of jobs.records.filter((x) => x.record.order === o.id)) {
-      told ||= (await asked(e, client, j.record.number, now))?.cared ?? true;
+    for (const id of ids.slice(1)) {
+      told ||= (await asked(e, client, id, now))?.cared ?? true;
     }
     if (got === null || got.cared || told) continue;
     const [row] = got.own;

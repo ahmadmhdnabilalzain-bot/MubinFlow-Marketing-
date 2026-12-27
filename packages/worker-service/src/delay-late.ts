@@ -16,7 +16,7 @@ type Piece = { id: string; day?: string; platform?: string };
 export type LateOrder = { client: string; kind: string; order: string;
   step: string; pieces: readonly Piece[]; stuck: readonly string[] };
 
-const postWords = (p: Piece): Words => {
+export const postWords = (p: Piece): Words => {
   const w = marketingClientLine("delay.post",
     { day: p.day ?? "-", platform: p.platform ?? "-" });
   return { en: w.en, ar: w.ar };
