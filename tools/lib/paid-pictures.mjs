@@ -105,28 +105,40 @@ const counted = (paid, drawn) => paid.pictures.filter((p) => !p.handed
 export const owed = (paid, talkFiles) => granted(paid, talkFiles)
   - (paid.base ?? 0) > (paid.taken ?? 0);
 
-/** What the person said in releasing the take now owed, for its writer. */
+/** What the writer of a released take is told: the person's own words,
+ * and after a refused prompt the refusal and which release this is. */
 export function releaserSays(paid, talkFiles) {
-  const words = owed(paid, talkFiles) && paid.grants.at(-1)?.words;
-  return words ? ['The person who released one more picture says, in '
-    + `their own words: "${words}"`] : [];
+  if (!owed(paid, talkFiles)) return [];
+  const words = paid.grants.at(-1)?.words;
+  return [...(paid.gate ? [`a person released one more try (release ${
+    granted(paid, talkFiles)}) after this refusal: ${paid.gate.why
+    .join('; ')}`] : []), ...words ? ['The person who released one more '
+    + `picture says, in their own words: "${words}"`] : []];
 }
 
-/** A prompt the gate refused twice: the piece is not written again. */
-export function refuseGate(paid, drawn, why) {
+/** `seat` for the writing of a piece. After a release every call is a
+ * new asking: a kept answer of an earlier one, a refusal above all, never
+ * stands for it. */
+export function releasedSeat(seat, paid, talkFiles) {
+  const release = granted(paid, talkFiles);
+  return release ? Object.assign((q) => seat({ ...q, release }),
+    { drop: seat.drop }) : seat;
+}
+
+/** A prompt the gate refused twice: the piece is not written again. A
+ * release that asked for this writing is spent on it. */
+export function refuseGate(paid, drawn, why, talkFiles) {
+  if (owed(paid, talkFiles)) paid.taken = (paid.taken ?? 0) + 1;
   paid.gate = { drawn, why };
   paid.save();
 }
 
-/** The faults that still hold such a piece; a person's release is spent
- * on writing it once more. */
+/** The faults that still hold such a piece; a person's release has it
+ * written once more. Nothing is spent here: the release is used up by
+ * the take it buys, or by the writing refused again. */
 export function gated(paid, drawn, talkFiles) {
   if (paid.gate?.drawn !== drawn) return undefined;
-  if (!owed(paid, talkFiles)) return paid.gate.why;
-  delete paid.gate;
-  paid.taken = (paid.taken ?? 0) + 1;
-  paid.save();
-  return undefined;
+  return owed(paid, talkFiles) ? undefined : paid.gate.why;
 }
 
 export const mayBuy = (paid, drawn, talkFiles) => counted(paid, drawn)
@@ -155,14 +167,19 @@ export const pendingOf = (paid, drawn) => paid.pictures
 function counting(paid, a) {
   if (!mayBuy(paid, a.drawn, a.talks)) return null;
   const released = owed(paid, a.talks)
-    && (a.forced || counted(paid, a.drawn).length >= TRIES);
+    && (a.forced || paid.gate?.drawn === a.drawn
+      || counted(paid, a.drawn).length >= TRIES);
+  // the take a refused prompt was written anew for lifts the refusal
+  const gate = released && paid.gate?.drawn === a.drawn
+    ? paid.gate : undefined;
   const entry = { drawn: a.drawn, era: paid.declared.length,
     prompt: a.prompt, model: 'picture seat', ...a.keep,
-    ...(released ? { released } : {}) };
+    ...(released ? { released } : {}), ...(gate ? { gate } : {}) };
   paid.pictures.push(entry);
   // named before it is bought, so that a later run finds it
   entry.to = a.name(paid.pictures.length);
   if (released) paid.taken = (paid.taken ?? 0) + 1;
+  if (gate) delete paid.gate;
   paid.save();
   return entry;
 }
@@ -171,6 +188,7 @@ function counting(paid, a) {
 function uncount(paid, entry) {
   paid.pictures.splice(paid.pictures.indexOf(entry), 1);
   if (entry.released) paid.taken -= 1;
+  if (entry.gate) paid.gate = entry.gate;
   paid.save();
 }
 

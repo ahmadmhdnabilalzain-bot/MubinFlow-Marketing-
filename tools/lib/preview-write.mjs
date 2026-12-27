@@ -9,7 +9,8 @@ import { isLength, leftOut, trimPrompt } from './preview-trim.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 import { guidesText, secondReading } from './prompt-write.mjs';
 import { keptPaid } from './needed-file.mjs';
-import { refusedWork, releaserSays, TRIES } from './paid-pictures.mjs';
+import { refusedWork, releaserSays, releasedSeat, TRIES }
+  from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 
 /** A refused prompt gets one rewrite; a judge's fail, one remake. */
@@ -34,7 +35,8 @@ function held(prompt, c, i) {
 async function reviewed(c, i, d, k, draft) {
   const got = await secondReading({ maker: ENDPOINT, prompt: draft.prompt,
     writerCallId: draft.callId, brief: draft.task, system: i.system,
-    ask: (q) => k.writer({ model: i.model, ...q }),
+    ask: (q) => releasedSeat(k.writer, k.paid, k.talks())({
+      model: i.model, ...q }),
     hold: (p) => held(p, c, i).faults });
   spend(i, k, got.costUsd);
   if (got.prompt) {
@@ -47,12 +49,13 @@ async function reviewed(c, i, d, k, draft) {
  * once with its faults. { prompt } or { faults }; each cost is spent. */
 export async function writePrompt(c, i, d, k) {
   const asked = [...k.fix, ...releaserSays(k.paid, k.talks())];
+  const writer = releasedSeat(k.writer, k.paid, k.talks());
   let fix = asked;
   for (let n = 0; n <= REVISIONS.gate; n++) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
     const no = k.refused && refusedWork(k.paid, k.refused);
-    const r = await k.writer({ work: 'concept-preview',
+    const r = await writer({ work: 'concept-preview',
       model: i.model, system: i.system,
       task: `${guidesText(ENDPOINT)}\n\n${task}${no ? `\n\n${no.text}`
         : ''}`, ...(no ? { files: no.files } : {}) });

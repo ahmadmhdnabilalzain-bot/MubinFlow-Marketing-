@@ -291,7 +291,8 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h), gateTalksStep(h), talksWakeStep(h),
-    jobRowsStep(h), supportPromiseStep(h), replyWaitStep(h),
+    jobRowsStep(h, process.env, w.order), supportPromiseStep(h),
+    replyWaitStep(h),
     chatTalkStep(h, w.env ?? process.env, w.chat, clientsOf(h)),
     // kept copies past their 30 days are deleted; apart from the
     // notices, so that neither's fault silences the other

@@ -79,7 +79,7 @@ async function make(c, i, d, k) {
   filePrompts(k);
   if (w.faults) {
     k.writer.drop();
-    refuseGate(k.paid, k.drawn, w.faults);
+    refuseGate(k.paid, k.drawn, w.faults, k.talks());
     return { kind: 'gate', plain: w.faults };
   }
   const img = await bought(k.paid, { drawn: k.drawn, prompt: w.prompt,
