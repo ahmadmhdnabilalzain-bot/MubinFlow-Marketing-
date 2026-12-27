@@ -23,6 +23,7 @@ import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
+import { meetChangeAsks } from './change-asks.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
@@ -158,6 +159,12 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
     await takeAdjustments(files[id], list, locked);
   };
+  /** A change asked of the built site is met, or held. */
+  const takeChanges = async (c, id) => {
+    if (!picks?.changeAsks) return;
+    const job = jobNumberOf(files[id], id);
+    meetChangeAsks(files[id], job, await picks.changeAsks(c, job));
+  };
   /** The answer to a question the senior seat asked joins the order. */
   const takeWords = async (c, id) => {
     if (!picks?.words) return;
@@ -195,6 +202,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
       }
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
+      if (!dry) await takeChanges(c, id);
       await takeWords(c, id);
       await takeActs(c, id);
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
