@@ -9,13 +9,12 @@ import {
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
 import { deskEngine } from "./chat-desk-engine";
-import { noteDesk } from "./desk-health";
+import { noteDesk, TICK_MS } from "./desk-health";
 import { kit } from "./host";
 import { talkStoreRefusal } from "./talk-store-start";
 import { loadServer } from "./load";
 import { records } from "./chat";
 
-const TICK_MS = 5_000;
 type Held = { desk?: Promise<ChatDesk>; timer?: NodeJS.Timeout };
 const slot = ((globalThis as unknown as { __mubinDesk?: Held })
   .__mubinDesk ??= {});
@@ -83,6 +82,7 @@ export function desk(): Promise<ChatDesk> {
  * takes up what was running. Safe to call again. */
 export function startChatDesk(): void {
   if (slot.timer) return;
+  noteDesk(false);
   slot.timer = setInterval(() => {
     void desk().then((d) => d.sweep()).then(() => noteDesk(false),
       (e) => {
