@@ -36,6 +36,8 @@ const taskOf = (args) => args.flatMap((a) => (typeof a === 'string' ? [a]
  * say. Under the walk of tools/lift-walk.test.mjs (`seatsSay.walk`) the
  * manager also says "stands" on every ruling. */
 function walked(args, out) {
+  // a stand-in that says its seats' answer is its own keeps it
+  if (out?.ownLift && !seatsSay.walk) return out;
   const task = taskOf(args);
   // outside the walk too: every probe's two seats answer, taste
   const both = task && lifting(task);
