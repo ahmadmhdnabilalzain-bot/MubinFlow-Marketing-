@@ -68,8 +68,8 @@ async function run(name, verdicts, alike, keep = {}) {
     'website-concept-talks.json'), 'utf8'));
   const ask = firstLooks(counted(seats(verdicts, alike)));
   // set before the first run, which may stop part way
-  keep.again = async (other) => ({ r: await make(w, {},
-    inOrder(maker(one)), other ?? ask) });
+  keep.again = async (judge = ask) => ({
+    r: await make(w, {}, inOrder(maker(one)), judge) });
   keep.talks = talks;
   // the fifth run is the one a ruling sends the maker back for
   const r = await make(w, {}, inOrder(maker(one), maker(one), maker(one),
