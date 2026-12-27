@@ -43,6 +43,19 @@
   "app.job.motionLive3d",
   "app.job.motionFilm",
   "app.job.motionMade3d",
-  "app.job.motionNotOffered"
+  "app.job.motionNotOffered",
+  "me.figures.alarms.kind.talk-held",
+  "me.figures.alarms.kind.spend-pace",
+  "me.figures.alarms.kind.spend-daily-cap",
+  "me.figures.alarms.kind.spend-lifetime-cap",
+  "me.figures.alarms.kind.spend-cost-rise",
+  "me.figures.alarms.kind.spend-no-conversions",
+  "me.figures.alarms.stillNeeds",
+  "me.figures.alarms.need.chat",
+  "me.figures.alarms.need.declared",
+  "me.figures.alarms.need.go-on",
+  "me.figures.alarms.noted",
+  "me.figures.alarms.by.account-manager",
+  "me.figures.alarms.by.operations-manager"
  ]
 }

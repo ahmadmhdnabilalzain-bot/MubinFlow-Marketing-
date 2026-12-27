@@ -634,13 +634,30 @@
           "post-behind": "A post did less than usual",
           "week-behind": "A week behind the path",
           "days-not-read": "Figures not read",
-          "grant-lapse": "Access about to end"
+          "grant-lapse": "Access about to end",
+          "talk-held": "A matter waiting on our team",
+          "spend-pace": "Ad spend off its pace",
+          "spend-daily-cap": "A day's ad spend passed its cap",
+          "spend-lifetime-cap": "Ad spend near the total budget",
+          "spend-cost-rise": "The cost of each result rose",
+          "spend-no-conversions": "Ad spend with no conversions"
         },
         "doing": "What we are doing",
         "waiting": "Your account manager answers by {by}.",
         "action": "Action",
         "reason": "Reason",
-        "escalated": "Sent up to the operations manager"
+        "escalated": "Sent up to the operations manager",
+        "stillNeeds": "Still needs: {what}",
+        "need": {
+          "chat": "your own reply, a decision not to send, or a change",
+          "declared": "one of the replies this row offers",
+          "go-on": "a go on, which buys one more run"
+        },
+        "noted": "Noted, not an answer",
+        "by": {
+          "account-manager": "Account manager",
+          "operations-manager": "Operations manager"
+        }
       },
       "sources": {
         "title": "Readings and their sources",

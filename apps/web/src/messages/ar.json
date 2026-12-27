@@ -634,13 +634,30 @@
           "post-behind": "منشور أقل من المعتاد",
           "week-behind": "أسبوع دون المسار",
           "days-not-read": "أرقام لم تُقرأ",
-          "grant-lapse": "الإذن على وشك الانتهاء"
+          "grant-lapse": "الإذن على وشك الانتهاء",
+          "talk-held": "A matter waiting on our team",
+          "spend-pace": "Ad spend off its pace",
+          "spend-daily-cap": "A day's ad spend passed its cap",
+          "spend-lifetime-cap": "Ad spend near the total budget",
+          "spend-cost-rise": "The cost of each result rose",
+          "spend-no-conversions": "Ad spend with no conversions"
         },
         "doing": "ما نفعله",
         "waiting": "يجيب مدير حسابك قبل {by}.",
         "action": "إجراء",
         "reason": "سبب",
-        "escalated": "رُفع إلى مدير العمليات"
+        "escalated": "رُفع إلى مدير العمليات",
+        "stillNeeds": "Still needs: {what}",
+        "need": {
+          "chat": "your own reply, a decision not to send, or a change",
+          "declared": "one of the replies this row offers",
+          "go-on": "a go on, which buys one more run"
+        },
+        "noted": "Noted, not an answer",
+        "by": {
+          "account-manager": "Account manager",
+          "operations-manager": "Operations manager"
+        }
       },
       "sources": {
         "title": "القراءات ومصادرها",
