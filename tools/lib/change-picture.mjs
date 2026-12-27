@@ -111,7 +111,8 @@ async function judged(c, step) {
 /** One picture of the ask: bought once, judged, and bought again only
  * where the judge refuses and the order's makes are not spent. */
 async function another(c, cr, step, request) {
-  const deps = { make: c.pictures.make(step) };
+  // each go on is one more buy than the order's own count
+  const deps = { make: c.pictures.make(step), extra: cr.grant ?? 0 };
   // the owner's holds, as the picture judge's own step reads them
   const held = heldWhy(judgingHeld(), c.pictures.judge?.loopCfg
     ?? loopConfig(), unlisted(readOrderFile(c.file).orderId,

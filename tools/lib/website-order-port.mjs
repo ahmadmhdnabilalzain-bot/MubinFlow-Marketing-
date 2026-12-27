@@ -25,6 +25,7 @@ import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { changeStep, meetChangeAsks } from './change-asks.mjs';
 import { changeRoundStep } from './change-round.mjs';
+import { answerRound, ROUND_ROW } from './change-answer.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 export const CHANGE = 'change-round';
@@ -191,8 +192,12 @@ export function websiteOrderPort(client, files, flow, dry = false,
   };
   const port = {
     orders: async () => Object.keys(files),
-    release: (c, id, said) => releaseRow(files[id],
-      jobNumberOf(files[id], id), said, makers.floorSeats),
+    release: (c, id, said) => (ROUND_ROW.test(said.matter)
+      && readJson(files[id]).changeRound
+      ? answerRound({ file: files[id], world: picks.world, client: c,
+        jobNumber: jobNumberOf(files[id], id) }, said)
+      : releaseRow(files[id], jobNumberOf(files[id], id), said,
+        makers.floorSeats)),
     state: async (c, id) => {
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);

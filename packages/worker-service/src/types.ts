@@ -183,7 +183,8 @@ export interface WebsiteOrderPorts {
    * again with these words. Absent: the order keeps none. */
   release?(client: string, order: string,
     said: { matter: string; words: string; by: string;
-      clock?: boolean }): Promise<void>;
+      clock?: boolean; goOn?: boolean; goOns?: number; stop?: boolean;
+      settled?: boolean }): Promise<void>;
   /** Runs the step through the flow's function and records it. */
   run(client: string, order: string, step: string, at: string):
   Promise<JobResult>;

@@ -1,7 +1,8 @@
 // A change that asks for another picture: one new picture for each ask,
 // passed by its own judge before the one build, or none and one row.
 import { describe, expect, it } from "vitest";
-import { changeWorld } from "./change-kit";
+import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
+import { changeWorld, CHANGE_CLIENT } from "./change-kit";
 import { stand, withPicture } from "./change-stand";
 
 const PICTURES = { asks: "pictures", pictures: ["hero.png"] };
@@ -77,4 +78,22 @@ describe("a change that asks for a picture", () => {
     expect((await t.w.rounds())[0]!.done).toBe(true);
     expect(t.counts()).toEqual([1, 1, 1]);
   }, 180_000);
+
+  it("go on, on a refused picture: one more buy", async () => {
+    const t = await world(PICTURES);
+    t.s.say.picture = "changes-asked";
+    await t.run();
+    expect(t.s.n.drawn).toHaveLength(1);
+    const l = await t.w.s.list(CHANGE_CLIENT, "alarm", (a) => !a.closedAt
+      && a.subject.includes("change-picture/1"));
+    if (!l.ok) throw new Error("unread");
+    const said = await marketingAnswerAlarm(t.w.s, CHANGE_CLIENT,
+      "talk-held", l.records[0]!.record.subject, t.w.h.time.iso(),
+      "account-manager", { kind: "action", words: "Go on.", goOn: true });
+    expect(said.ok).toBe(true);
+    t.s.say.picture = "approved";
+    await t.run(6);
+    expect(t.counts()).toEqual([2, 2, 1]);
+    expect((await t.w.rounds())[0]!.done).toBe(true);
+  }, 120_000);
 });
