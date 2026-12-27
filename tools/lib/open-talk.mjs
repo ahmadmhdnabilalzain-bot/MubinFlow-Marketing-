@@ -13,7 +13,8 @@ import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { actionContext } from './actions.mjs';
 import { rowGoneIn } from './held-file.mjs';
-import { stillOpen, takeUp, workMarks } from './open-talk-versions.mjs';
+import { clearJudged, stillOpen, takeUp, workMarks }
+  from './open-talk-versions.mjs';
 import { agentOf } from './model-door.mjs';
 import { bareQuestion } from './lift-ask.mjs';
 import { liftSeat } from './talk-seats.mjs';
@@ -236,7 +237,8 @@ function identity(t, ask, question) {
   for (let n = 1; ; n += 1) {
     const id = n === 1 ? base : `${base}~${n}`;
     const had = all.find((x) => x.id === id);
-    if (!had || unsettled(had)) return { id, had };
+    // a replaced talk is history too: the question is put again
+    if (!had || (unsettled(had) && !had.replacedBy)) return { id, had };
   }
 }
 
@@ -264,7 +266,7 @@ function refusal(t, ask) {
   if (ask.to === t.seat.id) return 'you cannot ask yourself';
   // the same words to the same colleague move nothing: no call is paid
   const had = [...t.talks.values()].some((x) => x.state === 'confirmed'
-    && x.to === ask.to
+    && !x.replacedBy && x.to === ask.to
     && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
   if (stillOpen(t, load(t.seat.file), ask.to)) {
@@ -280,7 +282,10 @@ async function converse(t) {
   let r = await takeUp(t, open) ?? await turn(t);
   for (let refused = 0; ;) {
     const ask = askedIn(r.text);
-    if (!ask) return r;
+    if (!ask) {
+      clearJudged(t, load(t.seat.file));
+      return r;
+    }
     const why = t.mute ? 'you cannot ask now, someone is waiting for your '
       + 'answer: answer' : refusal(t, ask);
     if (why) {

@@ -20,7 +20,7 @@ const open = (channel, id = 'x/1') => ({ id, channel, asker: 'a', to: 'b',
     kind: 'ask', text: 'no', at: 'a' }] });
 const gone = (channel) => superseded(open(channel), 'the release');
 const later = (channel) => ({ ...open(channel, 'x/1#2'),
-  state: 'confirmed' });
+  state: 'confirmed', askedAt: '9999' });
 
 test('a replaced talk passes nothing', () => {
   const t = gone('open-talk');
@@ -44,9 +44,11 @@ test('a later confirmed talk on the piece settles it', () => {
   const list = [gone('open-talk'), later('open-talk')];
   assert.deepEqual(talkProblems(list), []);
   assert.equal(openRuled(list), false);
-  // an earlier talk or another piece does not
-  assert.equal(talkProblems([later('open-talk'), gone('open-talk')]).length,
-    1);
+  // where it stands in the list says nothing; an older talk does not
+  assert.deepEqual(talkProblems([later('open-talk'), gone('open-talk')]),
+    []);
+  assert.equal(talkProblems([gone('open-talk'), { ...later('open-talk'),
+    askedAt: '0' }]).length, 1);
   assert.equal(talkProblems([gone('open-talk'), { ...later('open-talk'),
     id: 'y/1' }]).length, 1);
 });
