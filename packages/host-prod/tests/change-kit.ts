@@ -36,7 +36,7 @@ function orderFile(paid: boolean) {
 }
 
 export async function changeWorld(makers: object = {}, flow?: unknown,
-  paid = true) {
+  paid = true, order0?: string) {
   const clock = hand();
   const h = await host(await freshDb(), { now: clock });
   const s = h.ports.store, at = h.time.iso();
@@ -55,7 +55,7 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
       version: 1, builtFrom: [{ artifact: "client-brief", version: 1 }] },
     body: f["body"] } as never);
   if (!put.ok) throw new Error(put.message);
-  const file = orderFile(paid);
+  const file = order0 ?? orderFile(paid);
   const tools = (await loadTools())!;
   const order: OrderDeps = { tools, jobsRoot: jobs, makers, flow,
     files: (c) => (c === CLIENT ? { [JOB]: file } : {}) };
