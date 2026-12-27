@@ -5,6 +5,8 @@ import {
 } from "../../../src/marketing";
 import { preflightMaker }
   from "../../../../worker-service/src/ads-preflight";
+import { yesSigner }
+  from "../../../../worker-service/tests/ads-sign-kit";
 import { adsPreviewOver }
   from "../../../../worker-service/src/ads-preview";
 import { ADS_TALKS } from "../../../../worker-service/src/ads-talk";

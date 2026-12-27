@@ -109,6 +109,10 @@ describe("payment, then the start by itself", () => {
     expect(startMs, "started").toBeGreaterThan(0);
     if (maker) expect(calls.get(maker), maker).toBeLessThan(AT_MOST_MS);
     expect(await made()).toBe(true);
+    // the yes and the payment stand for level 1: nobody approved a plan
+    const sw = await w.h.ports.store.get(client, "switch", client);
+    expect(sw.ok && sw.record).toMatchObject({ planApproved: true,
+      level: 1 });
     const told = (await queuedMessages(pgRecords(w.db, w.h.time.iso),
       client)).map((m) => m.en).join("\n");
     if (service === "logo-identity") {

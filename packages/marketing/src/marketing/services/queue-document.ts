@@ -1,9 +1,6 @@
 // The client's approval and release of a document, through the status
 // machine. The engine judges every move; this applies its answer.
 import { marketingPeriodAt } from "./period-at";
-import {
-  marketingNameOnPlan, marketingUnpaidPlan,
-} from "./queue-paid-plan";
 import type {
   MarketingSigner, MarketingStandingRelease, MarketingVisualEvidence,
 } from "@payroll/contract";
@@ -88,10 +85,9 @@ const approve = (a: MarketingDocumentArgs): MarketingMove => ({
   date: a.today, proof: a.proof });
 
 /** The client approves a signed-off document. */
-export const marketingApproveDocument = async (
+export const marketingApproveDocument = (
   s: MarketingStoreOps, a: MarketingDocumentArgs,
-) => await marketingUnpaidPlan(s, a)
-  ?? applied(s, a, () => [approve(a)]);
+) => applied(s, a, () => [approve(a)]);
 
 function releaseMove(a: MarketingDocumentArgs, level: 0 | 1 | 2,
   records: MarketingStandingRelease[], withApproval: boolean): MarketingMove {
@@ -111,16 +107,12 @@ function releaseMove(a: MarketingDocumentArgs, level: 0 | 1 | 2,
 export async function marketingReleaseDocument(
   s: MarketingStoreOps, a: MarketingDocumentArgs,
 ): Promise<MarketingActAnswer<{ status: string }>> {
-  const shut = await marketingUnpaidPlan(s, a);
-  if (shut) return shut;
-  let out = await applied(s, a, (d) =>
+  const first = await applied(s, a, (d) =>
     [releaseMove(a, d.level, d.records, false)]);
-  if (!out.ok && out.message.startsWith("client-approval-not-given")) {
-    out = await applied(s, a, (d) =>
-      [releaseMove(a, d.level, d.records, true)]);
+  if (first.ok || !first.message.startsWith("client-approval-not-given")) {
+    return first;
   }
-  if (out.ok) await marketingNameOnPlan(s, a);
-  return out;
+  return applied(s, a, (d) => [releaseMove(a, d.level, d.records, true)]);
 }
 
 type Tier = { tier: string; contentForPeriod: string;

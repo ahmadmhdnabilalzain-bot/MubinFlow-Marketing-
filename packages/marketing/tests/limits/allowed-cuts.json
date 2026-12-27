@@ -12,6 +12,8 @@
  },
  "files": {
     "packages/worker-service/src/ads-preflight.ts": [1, "i"],
+    "packages/worker-service/src/ads-order-films.ts": [1, "d"],
+    "packages/host-prod/src/ads-film-report.ts": [1, "d"],
   "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
     "packages/signup/src/flow-parts.ts": [1, "i"],

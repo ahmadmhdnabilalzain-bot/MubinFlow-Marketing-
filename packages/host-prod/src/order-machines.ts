@@ -14,7 +14,9 @@ import {
   openAdsOrder, type AdsPorts, type JobEnv,
 } from "@payroll/marketing-worker-service";
 import { paymentRecord } from "@payroll/marketing-signup";
-import { marketingRecordPlanPayment } from "@payroll/marketing/marketing";
+import {
+  marketingRecordPaidBudget, marketingRecordPaidYes,
+} from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { tellReceived } from "./order-received";
@@ -150,9 +152,8 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
         await h.queue.enqueue({ client: p.client, kind: "profile-study",
           key: `study:${p.order}`, payload: { order: p.order } });
       }
-      // what the client chose and paid is the plan they approved: the
-      // run budget's gate reads it (once, named by the payment event)
-      await marketingRecordPlanPayment(h.ports.store, p);
+      // the paid event makes the period's budget for this order
+      await marketingRecordPaidBudget(h.ports.store, p);
       // the package includes scheduling (4ul): its record starts here,
       // over the order's own period (start and its days, 4uo)
       const so = await h.ports.store.get(p.client, "signup-order", p.order);
@@ -200,6 +201,9 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         + "payment event is on record for this order: nothing is paid" };
       // said at payment, whatever the work does next
       await tellReceived(h, client, order);
+      // paid and said yes to: level 1, before any work is run
+      await marketingRecordPaidYes(h.ports.store,
+        { client, order, at: h.time.iso() });
       let first: string | undefined, again = false;
       const said: string[] = [];
       for (const ev of events) {

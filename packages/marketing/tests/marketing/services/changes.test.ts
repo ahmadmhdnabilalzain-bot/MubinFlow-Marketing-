@@ -75,28 +75,28 @@ describe("saying no to a document", () => {
         period: "2026-12-01-31d" }, wordsData: "Say it more simply." });
   it("sends it back through the status machine", async () => {
     const r = await rigged();
-    const d = document("budget-allocation", r.client);
+    const d = document("client-brief", r.client);
     await r.host.ports.store.create(r.client, "document", d as any);
-    expect(await ask(r, r.owner, "budget-allocation"))
+    expect(await ask(r, r.owner, "client-brief"))
       .toMatchObject({ ok: true });
     const l: any = await r.host.ports.store.list(r.client, "document",
-      (x: any) => x.envelope.artifact === "budget-allocation");
+      (x: any) => x.envelope.artifact === "client-brief");
     expect(l.records[0].record.envelope.status).toBe("changes-requested");
     expect(l.records[0].record.envelope.signOff).toBeUndefined();
     // the same ask again is its own success; a new ask is refused
-    expect(await ask(r, r.owner, "budget-allocation"))
+    expect(await ask(r, r.owner, "client-brief"))
       .toMatchObject({ ok: true });
     expect(await r.changes.ask({ session: r.owner, client: r.client,
       id: uid(511), about: { type: "document",
-        artifact: "budget-allocation", version: 1,
+        artifact: "client-brief", version: 1,
         period: "2026-12-01-31d" }, wordsData: "Say it again." }))
       .toMatchObject({ ok: false, code: "rule-refused" });
   });
   it("is refused to a member and for a document not held", async () => {
     const r = await rigged();
-    const d = document("budget-allocation", r.client);
+    const d = document("client-brief", r.client);
     await r.host.ports.store.create(r.client, "document", d as any);
-    expect(await ask(r, r.member, "budget-allocation")).toMatchObject({
+    expect(await ask(r, r.member, "client-brief")).toMatchObject({
       ok: false, code: "wrong-role" });
     expect(await ask(r, r.owner, "content-calendar")).toMatchObject({
       ok: false, code: "not-found" });

@@ -35,7 +35,7 @@ async function order(r: Awaited<ReturnType<typeof m2aRig>>,
 describe("no agent step runs for an unpaid period but the brief", () => {
   it("holds every step, then goes on from the same one once paid",
     async () => {
-      const r = await m2aRig();
+      const r = await m2aRig({ paid: false });
       const first = await gated(r, false);
       expect(first.ok && first.walk.ran).toEqual([]);
       expect(await runsOf(r)).toBe(0);
@@ -50,7 +50,7 @@ describe("no agent step runs for an unpaid period but the brief", () => {
 
   it("lets the brief be written: the client confirms it before paying",
     async () => {
-      const r = await m2aRig();
+      const r = await m2aRig({ paid: false });
       const gate = (artifact: string) => marketingStepGate(
         r.ports.store as never, async () => ({ ok: false as const,
           reason: "payment: not paid" }),
@@ -74,7 +74,7 @@ describe("no agent step runs for an unpaid period but the brief", () => {
   });
 
   it("counts a paid order of the period as paid", async () => {
-    const r = await m2aRig();
+    const r = await m2aRig({ paid: false });
     const gate = marketingSpendGate(r.ports.store as never);
     expect((await gate(CLIENT, PERIOD)).ok).toBe(false);
     await order(r, { ...oldStudy("paid"), id: "o1", tier: "standard",

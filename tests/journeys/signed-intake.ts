@@ -117,7 +117,10 @@ export async function signedChat(w: World, client: string, order: string,
       if (!said.ok) throw new Error(said.message);
     }
   }
-  const yes = await chat.approve(ref);
+  // as the app does: the yes is put down to the signed-in owner
+  const terms = await w.h.ports.store.list(client, "terms");
+  const by = terms.ok ? terms.records[0]?.record.by.userId : undefined;
+  const yes = await chat.approve(ref, by ? { by } : {});
   if (!yes.ok) {
     const after = await chat.state(ref);
     throw new Error(`${yes.message} ${after.ok

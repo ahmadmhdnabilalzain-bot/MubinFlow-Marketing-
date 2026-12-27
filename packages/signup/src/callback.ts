@@ -1,7 +1,9 @@
 // The provider's call-back: verified first, acted on once. A paid
 // event opens the order and issues its invoice; a failed one holds
-// spending work and tells the client. The same event twice does
+// spending work and tells the client, and the third card failure of
+// one order is told to the Account Manager. The same event twice does
 // nothing the second time; a forged one does nothing at all.
+import { marketingClientLine } from "@payroll/contract";
 import type { Book, Order } from "./book";
 import { ensureInvoice, type Supplier } from "./invoice";
 import type { PayEvent, PayPort } from "./pay";
@@ -19,7 +21,14 @@ export type CallbackDeps = {
    * no `startedAt` (the first call threw), so it must keep one start
    * for one order. Never for a forged event or a failed payment. */
   onPaid?: (order: Order) => Promise<void>;
+  /** Called at the third card failure of one order and at each after
+   * it, so it must tell only once. */
+  onThirdFailure?: (client: string, order: Order) => Promise<void>;
 };
+
+/** What the client reads when their card fails: held in English. */
+const cardFailed = () =>
+  marketingClientLine("payment.card-failed").en;
 
 /** `applied` is false when the event had been handled before. */
 export async function handleCallback(d: CallbackDeps, body: string,
@@ -48,11 +57,26 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
     client: e.client, order: o.id, kind: e.kind, amountFils: e.amount,
     at }, (now) => nextOf(now, e, at));
   if (e.kind === "paid") await finishPaid(d, o.client, o.id);
+  if (e.kind === "declined" || e.kind === "failed") {
+    await thirdFailure(d, o.client, o.id);
+  }
   return { ok: true, applied: first };
 }
 
+/** Asked again by a redelivery, so a telling that failed is made. */
+async function thirdFailure(d: CallbackDeps, client: string,
+  id: string): Promise<void> {
+  const o = await d.book.order(client, id);
+  if (!o || o.state === "paid") return;
+  const card = cardFailed();
+  if (o.notices.filter((n) => n.text === card).length >= 3) {
+    await d.onThirdFailure?.(client, o);
+  }
+}
+
 /** The order of an event: by its page, else (a page made before the
- * order was priced again) by the signed order id, for money only. */
+ * order was priced again) by the signed order id, for money only. A
+ * declined card names no page of ours, only the order. */
 async function orderOf(book: Book, e: PayEvent):
 Promise<{ order: Order; current: boolean; closed?: boolean } | null> {
   const all = await book.orders(e.client);
@@ -62,7 +86,8 @@ Promise<{ order: Order; current: boolean; closed?: boolean } | null> {
   if (named?.closedPages?.includes(e.session)) {
     return { order: named, current: false, closed: true };
   }
-  return named && e.kind === "paid"
+  return named && (e.kind === "paid"
+    || (e.kind === "declined" && !named.replacedBy))
     ? { order: named, current: false } : null;
 }
 
@@ -88,7 +113,9 @@ const taken = (o: Order, session: string) =>
   || (o.differs ?? []).some((x) => x.session === session);
 
 function nextOf(o: Order, e: PayEvent, at: string): Order {
-  if (e.kind !== "paid") return o.state === "paid" ? o : failed(o, at);
+  if (e.kind !== "paid") {
+    return o.state === "paid" ? o : failed(o, e.kind, at);
+  }
   if (o.state !== "paid") return paid(atPageSum(o, e), at, e.invoice);
   // paid already, and this is another page: a second payment
   return o.session === e.session ? o : { ...o, differs: [
@@ -134,11 +161,13 @@ const paid = (o: Order, at: string, invoice?: PayEvent["invoice"]):
   notices: [...o.notices, { kind: "paid", at,
     text: "Payment received. Your work has opened." }] });
 
-const failed = (o: Order, at: string): Order =>
+/** A declined card leaves its page open (`card-declined`); a page
+ * that failed or ran out is over (`payment-failed`). */
+const failed = (o: Order, kind: PayEvent["kind"], at: string): Order =>
   ({ ...o, state: "payment-failed", notices: [...o.notices,
-    { kind: "payment-failed", at,
-      text: "Your payment did not go through. Work that spends is on "
-        + "hold until it does." }] });
+    { kind: kind === "declined" ? "card-declined" : "payment-failed", at,
+      text: kind === "expired" ? "Your payment did not go through. Work "
+        + "that spends is on hold until it does." : cardFailed() }] });
 
 /** What an order file holds for a payment (LEDGER 4qx): made here and
  * nowhere else, from an event the provider signed and the call-back

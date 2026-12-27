@@ -2,7 +2,7 @@
 // client's yes to the whole brief and the payment, as in the real flow.
 import { marketingPeriodFrom } from "@payroll/contract";
 import {
-  marketingRecordPlanPayment,
+  marketingRecordPaidBudget,
 } from "../../../src/marketing/services/pay-period";
 
 export const PERIOD = "2026-12-01-31d";
@@ -12,7 +12,8 @@ type Rig = { client: string; host: { ports: { store: Store } } };
 
 /** A paid order of this client, the yes given by `by`. */
 export async function paidOrder(r: Rig, o: { service?: string;
-  start?: string; days?: number; by?: string; id?: string } = {}) {
+  start?: string; days?: number; by?: string; id?: string;
+  package?: 1 | 2 } = {}) {
   const period = marketingPeriodFrom(o.start ?? "2026-12-01",
     o.days ?? 31)!;
   const at = "2026-12-01T09:00:00.000Z";
@@ -21,6 +22,7 @@ export async function paidOrder(r: Rig, o: { service?: string;
     id: o.id ?? `${r.client}-${period.start}-${period.days}d`,
     client: r.client, period, tier: "standard",
     service: o.service ?? "organic-social",
+    ...(o.package ? { package: o.package } : {}),
     lines: [{ kind: "service", description: "Plan", quantity: 1,
       unitFils: 100_000, netFils: 100_000 }],
     netFils: 100_000, grossFils: 100_000, state: "paid",
@@ -74,7 +76,7 @@ export async function paidPlan(r: Rig) {
     event.id, client: r.client, order, kind: "paid",
     amountFils: event.amountFils, at });
   if (!paid.ok) throw new Error(paid.message);
-  const made = await marketingRecordPlanPayment(store,
+  const made = await marketingRecordPaidBudget(store,
     { client: r.client, order, event, at });
   if (!made.ok) throw new Error(made.why);
 }

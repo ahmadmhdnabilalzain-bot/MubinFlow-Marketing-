@@ -7,6 +7,9 @@ import path from "node:path";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import type { Lang } from "./kit";
 import type { World } from "./world";
+import { answersOf } from "./signed-intake";
+import { opening, yesReviewer } from
+  "../../packages/marketing/tests/marketing/services/intake-chat-kit";
 import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
@@ -14,7 +17,7 @@ const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 /** The website set's required answers: pages, the goal (`action`) and
  * the language the site is in are the form's three facts. */
-const floor = (lang: Lang) => [
+const own = (lang: Lang) => [
   { field: "contact", value: "Noor, 0500000001" },
   { field: "language", value: lang === "ar" ? "Arabic first, English "
     + "second" : "English and Arabic" },
@@ -25,10 +28,16 @@ const floor = (lang: Lang) => [
   { field: "feel", value: "warm, trustworthy and approachable" },
   { field: "pages", value: "Home, shop, about, contact" },
   { field: "tools", value: "WhatsApp" },
-  { field: "domain", value: "Not yet" },
+  { field: "domain", value: "None yet: we will buy demobakery.ae" },
   { field: "launch", value: "Sunday 3 January" },
   { field: "enquiries", value: "WhatsApp, answered by Noor" },
   { field: "licence", value: "Trade licence number shown as given" }];
+/** The whole list, the walk's own words over the stand-in's. */
+const floor = (lang: Lang) => {
+  const mine = own(lang);
+  return [...answersOf("website")
+    .filter((f) => !mine.some((m) => m.field === f.field)), ...mine];
+};
 export const LIST = ["4 pages: home, shop, about, contact",
   "English and Arabic", "WhatsApp order link"];
 const BRIEF = [{ heading: "The business",
@@ -57,19 +66,21 @@ export async function briefChat(w: World, client: string, order: string,
   const brand = { ...BRAND, colours: colours.map((hex) => ({ hex,
     from: "client-upload" })) };
   const turns = [{ say: "What do you do, and who is it for?" },
-    { say: "Pages, the goal and the language?", sector: SECTOR,
-      floor: floor(lang), brief: BRIEF },
+    { say: "Pages, the goal and the language?", sector: SECTOR },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`, ready: true,
-      brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
+      floor: floor(lang), brief: BRIEF, brandSource: brand, ...GUARD,
+      sector: SECTOR, actions: [{ action: "Order a cake on WhatsApp",
+        target: "WhatsApp 0501234567" }] }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => wholeTurn(
-      turns[Math.min(n++, turns.length - 1)] as never),
-    reviewer: async () => ({ enough: true, gaps: [] }) });
+    agent: opening(async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never)),
+    reviewer: yesReviewer });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];
+  // the whole list is said in the message it is recorded from
   for (const words of ["We bake custom cakes in Dubai for families.",
-    "Home, shop, about, contact; orders by WhatsApp; both languages. "
+    `${floor(lang).map((f) => f.value).join(". ")}. `
       + "I like example.com/cakes.",
     "Yes, that is everything. I like example.com/cakes."]) {
     said.push(await chat.reply(client, words));

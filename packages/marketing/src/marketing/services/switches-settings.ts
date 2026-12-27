@@ -1,15 +1,11 @@
 // The client's two settings: who handles replies, and the Arabic
 // check. Each is the client owner's, kept with an audit entry. Turning
-// replies to the agents issues the reply rules; back to the client
-// ends them.
+// replies back to the client ends the reply rules that stand.
 import type { MarketingClientSettings } from "@payroll/contract";
-import { marketingStandingFromPlan } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingDoor, marketingKeyedId } from "./common";
 import { MarketingArabicIn, MarketingRepliesIn } from "./switches-input";
-import {
-  marketingStatedOf, type MarketingPlanOptions,
-} from "./plan-stated";
+import type { MarketingPlanOptions } from "./plan-stated";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
 import {
@@ -34,41 +30,14 @@ export function marketingSettingsApi(p: Ports, o: MarketingPlanOptions,
 
 const START = { replies: null, arabicCheck: true } as const;
 
-async function replyRules(s: MarketingStoreOps, o: MarketingPlanOptions,
-  client: string, today: string, replies: "client" | "agents"):
+async function endReplyRules(s: MarketingStoreOps, client: string):
   Promise<Said> {
   const held = await s.list(client, "standing-release");
-  const sw = await s.get(client, "switch", client);
-  const plans = await s.list(client, "plan-approval");
-  if (!held.ok || !sw.ok || !plans.ok) {
+  if (!held.ok) {
     return marketingActRefuse("facts-missing", "records cannot be read");
   }
-  const active = held.records.filter((r) => r.record.kind === "reply-rules"
+  const recs = held.records.filter((r) => r.record.kind === "reply-rules"
     && r.record.status === "active");
-  if (replies === "client") return end(s, client, active);
-  const plan = plans.records.map((x) => x.record)
-    .sort((a, b) => b.period.localeCompare(a.period))[0];
-  if (active.length > 0 || !sw.record.planApproved || !plan) {
-    return marketingOk({ already: true });
-  }
-  const stated = await marketingStatedOf(s, plan, o.stated);
-  const made = marketingStandingFromPlan({ approval: plan, replies,
-    level: sw.record.level, releasedOn: today,
-    existing: held.records.map((r) => r.record),
-    ...(stated ? { stated } : {}) });
-  const rec = made.ok ? made.create.find((r) => r.kind === "reply-rules")
-    : undefined;
-  if (!rec) return marketingOk({ already: true });
-  const w = await s.create(client, "standing-release", rec);
-  const u = await s.create(client, "standing-usage", { record: rec.id,
-    client, period: plan.period, amountSpent: "0.00", actionsPerDay: [] });
-  return w.ok && u.ok ? marketingOk({ already: false })
-    : marketingActRefuse("store-failed", "the reply rules were not kept");
-}
-
-async function end(s: MarketingStoreOps, client: string,
-  recs: { record: { id: string; status: string }; version: number }[]):
-  Promise<Said> {
   for (const r of recs) {
     const w = await s.replace(client, "standing-release",
       { ...r.record, status: "ended" }, r.version);
@@ -98,7 +67,12 @@ async function settingsStep(s: MarketingStoreOps, o: MarketingPlanOptions,
   if (which !== "replies") {
     return marketingOk({ already: false, version: w.version });
   }
-  const rules = await replyRules(s, o, i.client, today, i.replies!);
+  // the client's own yes is the only road to a standing rule: choosing
+  // the agents makes none, choosing themselves ends what stands
+  if (i.replies !== "client") {
+    return marketingOk({ already: false, version: w.version });
+  }
+  const rules = await endReplyRules(s, i.client);
   return rules.ok ? marketingOk({ already: false, version: w.version })
     : rules;
 }

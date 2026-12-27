@@ -18,7 +18,7 @@ import { livePayOnly } from "@payroll/marketing-pay-stripe";
 // one switch for the host and the web server
 import { paymentsOn } from "../../../apps/web/src/server/flags";
 import type { ProdHost } from "./build";
-import { checkoutHolds } from "./checkout-holds";
+import { cardFailedOf, checkoutHolds } from "./checkout-holds";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -61,7 +61,8 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
       kind: "website-order-start", key: `order:${order.id}`,
       payload: { order: order.id } });
   };
-  const paidWorld = { book, pay: chosen.port, supplier, now, onPaid };
+  const paidWorld = { book, pay: chosen.port, supplier, now, onPaid,
+    onThirdFailure: cardFailedOf(h) };
   const callback = (body: string, sig: string) =>
     handleCallback(paidWorld, body, sig);
   h.useCallback(callback);

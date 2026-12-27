@@ -5,7 +5,6 @@ import { action, uid } from "../kit";
 import {
   PLAN_DOCS, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
 } from "./people-kit";
-import { paidPlan } from "./paid-kit";
 
 const PLAN = (MARKETING_SCREENS.plan.documents as readonly
   { artifact: string }[]).map((d) => d.artifact);
@@ -24,55 +23,54 @@ async function fresh() {
 const audits = async (r: any, kind: string) =>
   ((await r.host.ports.audit.list(r.client)) as any).entries
     .filter((e: any) => e.kind === kind);
-/** The period's plan on record, its charge in this state. */
-async function charged(r: any, state: "pending" | "failed") {
-  await paidPlan(r);
-  const all: any = await r.host.ports.store.list(r.client, "charge");
-  const { record, version } = all.records[0];
-  const { invoice: _no, ...rest } = record;
-  const w = await r.host.ports.store.replace(r.client, "charge",
-    { ...rest, state }, version);
-  if (!w.ok) throw new Error(w.message);
-}
-
-describe("1. the plan's documents move only once the period is paid", () => {
+describe("1. our plan documents are the manager's to release", () => {
   const doc = (r: any, artifact: string, releasing: boolean) =>
     (releasing ? r.queue.releaseDocument : r.queue.approveDocument)({
       session: r.owner, client: r.client, artifact, version: 1 });
-  async function noneMoved(r: any) {
+  async function notTheClients(r: any, then: string) {
     for (const a of PLAN_DOCS) {
       for (const releasing of [false, true]) {
-        expect(await doc(r, a, releasing))
-          .toMatchObject({ ok: false, code: "not-in-force" });
+        expect((await doc(r, a, releasing) as any).ok).toBe(false);
       }
-      expect(await status(r, a)).toBe("signed-off");
+      expect(await status(r, a)).toBe(then);
     }
   }
-  it("the list is the contract's, six documents", () => {
+  it("the list is the contract's", () => {
     expect(PLAN.slice().sort()).toEqual(PLAN_DOCS.slice().sort());
   });
-  it("with nothing paid", async () => {
-    await noneMoved(await fresh());
+  it("the client can neither approve nor release one", async () => {
+    await notTheClients(await fresh(), "signed-off");
   });
-  it("with a charge pending", async () => {
-    const r = await fresh();
-    await charged(r, "pending");
-    await noneMoved(r);
+  it("its signing manager released each; nothing is asked", async () => {
+    const r = await plannedRig();
+    for (const a of PLAN_DOCS) expect(await status(r, a)).toBe("released");
+    await notTheClients(r, "released");
   });
-  it("with a charge failed", async () => {
-    const r = await fresh();
-    await charged(r, "failed");
-    await noneMoved(r);
+  it("the client can read each one", async () => {
+    const r = await plannedRig();
+    const docs = await list(r, "document");
+    for (const a of PLAN_DOCS) {
+      expect(docs.find((d: any) => d.envelope.artifact === a).body)
+        .toBeDefined();
+    }
   });
-  it("unpaid, another document still moves", async () => {
+  // a released plan is not sent back; the client's words take the road a
+  // request takes, to the Account Manager
+  it("a client who disagrees with one is heard: their words are kept as "
+    + "a request", async () => {
+    const r = await plannedRig();
+    const said = "I do not agree with the budget split.";
+    expect(await r.queue.request({ session: r.owner, client: r.client,
+      id: uid(90), wordsData: said })).toMatchObject({ ok: true });
+    expect((await list(r, "client-request"))
+      .map((x: any) => x.wordsData)).toContain(said);
+    expect(await status(r, "budget-allocation")).toBe("released");
+  });
+  it("another document still moves", async () => {
     const r = await fresh();
     await r.host.ports.store.create(r.client, "document",
       (await import("./people-kit")).document("client-brief", r.client));
     expect((await doc(r, "client-brief", false) as any).ok).toBe(true);
-  });
-  it("once paid, the client approves and releases each", async () => {
-    const r = await plannedRig();
-    for (const a of PLAN_DOCS) expect(await status(r, a)).toBe("released");
   });
 });
 
@@ -235,8 +233,8 @@ describe("8. free text is cleaned at the door", () => {
     });
 });
 
-describe("9. a pause needs no fact it cannot read", () => {
-  it("works when the switch says approved and no plan is stored",
+describe("9. the switches need no stored plan", () => {
+  it("pause and review change both work",
     async () => {
       const r = await peopleRig();
       await setSwitch(r, { planApproved: true });
@@ -245,6 +243,6 @@ describe("9. a pause needs no fact it cannot read", () => {
         reason: "check" })).toMatchObject({ ok: true, level: 0 });
       expect(await r.switches.setReview({ session: r.owner,
         client: r.client, review: "off" }))
-        .toMatchObject({ ok: false, code: "facts-missing" });
+        .toMatchObject({ ok: true, level: 0 });
     });
 });
