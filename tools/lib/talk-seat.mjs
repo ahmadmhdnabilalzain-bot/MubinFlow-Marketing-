@@ -4,6 +4,7 @@
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
 import { liftSeat } from './talk-seats.mjs';
+import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
@@ -57,7 +58,7 @@ export const bossTalk = (say) => ({
 /** The id of the talk on this matter: the open one, else the next. */
 export function nextTalkId(talks, prefix) {
   const mine = talks.filter((t) => t.id.startsWith(`${prefix}#`));
-  const open = mine.find(unsettled);
+  const open = stillHolds(mine)[0];
   return open ? open.id : `${prefix}#${mine.length + 1}`;
 }
 

@@ -18,7 +18,8 @@ async function sentBack(tx: MarketingStoreOps, a: Of) {
     c.about.type === "piece" && !!c.about.returned?.some((r) =>
       r.artifact === a.artifact && r.version === a.version
       && r.key === a.key));
-  return l.ok ? l.records.at(-1)?.record : undefined;
+  if (!l.ok) return "unread" as const;
+  return l.records.at(-1)?.record;
 }
 
 /** One row with what each maker said; the client is asked again. */
@@ -59,6 +60,9 @@ async function answered(tx: MarketingStoreOps, c: MarketingClientChange,
  * maker asked; a refusal where no post sent it back. */
 export async function marketingUnchanged(tx: MarketingStoreOps, a: Of) {
   const change = await sentBack(tx, a);
+  const unread = () => marketingRefuse("store-failed",
+    "what the client sent back could not be read: ask again");
+  if (change === "unread") return unread();
   const returned = change?.about.type === "piece"
     ? change.about.returned : undefined;
   const part = returned?.find((r) =>
@@ -66,7 +70,8 @@ export async function marketingUnchanged(tx: MarketingStoreOps, a: Of) {
   const docs = await tx.list(a.client, "document", (d) =>
     d.envelope.artifact === a.artifact && d.envelope.version === a.version
     && d.key === a.key);
-  const doc = docs.ok ? docs.records[0] : undefined;
+  if (!docs.ok) return unread();
+  const doc = docs.records[0];
   if (!change || !part || !returned || !doc
     || doc.record.envelope.status !== "changes-requested") {
     return marketingRefuse("unanswered-points", "`unchanged` answers only "

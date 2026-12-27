@@ -10,6 +10,7 @@ import { fileHeld } from './lib/held-file.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { judgeSeats, onGateShelf, talkShelf } from './lib/talk-shelf.mjs';
 import { held } from './lib/talk-ruling.mjs';
+import { unfinished } from './lib/talk-unfinished.mjs';
 import { had, lifting, ruled } from './lib/had-testkit.mjs';
 
 const { marketingTalkJudged } = await import(
@@ -62,7 +63,9 @@ test('two matters, each answered, land on their own talk', async () => {
   assert.equal(texts.length, 2);
   assert.match(texts[0], /Still crowded/);
   assert.match(texts[1], /too small/);
-  assert.match(opening(shelf.get('f1')), /too small/);
+  // a matter's talks are a line: the first stays, the next is `f1:2`
+  assert.match(opening(shelf.get('f1')), /Still crowded/);
+  assert.match(opening(shelf.get('f1:2')), /too small/);
 });
 
 test('a stop between the two writes loses nothing and copies once',
@@ -103,4 +106,21 @@ test('an earlier talk of the id does not drop the held one\'s row',
         why: 'f1 is held' });
     });
     assert.deepEqual(openRows(order, 'INT-x').map((r) => r.matter), ['f1']);
+  });
+
+test('a held later talk of the matter is taken up and stops the run',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-kept-line-'));
+    const w = await ruledShelf(dir);
+    await w.untilRuled('Still crowded.');
+    w.side.agrees = false;
+    let t;
+    for (let n = 0; n < 8 && !(t && held(t)); n += 1) {
+      t = await w.judge('The type is too small.');
+    }
+    assert.ok(held(t), 'the second talk is held');
+    await assert.rejects(unfinished({ shelf: w.shelf, id: 'f1', dir,
+      order: 'INT-x', matter: 'f1', rule: async () => ruled('Cut it.'),
+      have: async () => '{"confirmed":false,"words":"No."}' }),
+    { name: 'TalkHeld' });
   });

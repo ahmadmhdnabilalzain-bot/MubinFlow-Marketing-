@@ -37,7 +37,7 @@ export function takeOver(talks, sha, at = new Date().toISOString()) {
   const by = `${PREFIX}${sha}`;
   talks.forEach((t, i) => {
     if (!t.id.startsWith(PREFIX) || t.id.split('#')[0] === by
-      || !unsettled(t)) return;
+      || t.replacedBy || !unsettled(t)) return;
     gone.push(t.id);
     talks[i] = superseded(t, by, at);
   });

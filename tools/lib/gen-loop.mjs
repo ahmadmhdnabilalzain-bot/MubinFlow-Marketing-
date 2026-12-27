@@ -29,7 +29,8 @@ import { makeJudged, MOST_MAKES, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
 import { alone, partOf, rowsFor } from "./gen-loop-part.mjs";
 import { worded } from "./talks.mjs";
-import { unsettled } from './talk-state.mjs';
+import { unsettled, stillHolds }
+  from './talk-state.mjs';
 import { earlierMade } from './made-talk.mjs';
 import { claimGeneration } from "./generation-lift.mjs";
 import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
@@ -352,7 +353,7 @@ const heldMake = (ctx, text) => earlierMade(ctx,
 async function closed(ctx, adjusted) {
   const content = await finalStep(ctx, adjusted, ctx.media);
   // a part with a talk still open is kept: done, it would be made anew
-  if (!ctx.record.talks.some(unsettled)) {
+  if (!stillHolds(ctx.record.talks).length) {
     // a file the loop never saw: the work is not handed back as done
     ctx.part?.done(ctx.record.talks, ctx.record.unseenFiles ? {}
       : { of: ctx.of, content, record: ctx.record,
