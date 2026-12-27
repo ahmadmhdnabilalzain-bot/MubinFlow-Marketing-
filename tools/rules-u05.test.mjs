@@ -396,6 +396,7 @@ test('4cg: the service walk is gated on the owner-site flag', () => {
   const host = read('packages/host-prod/src/service-host.ts');
   const at = host.indexOf('walk: async');
   const call = host.indexOf('ownerSiteGate(r.client', at);
-  const open = host.indexOf('opened(h, r.client)', at);
+  // the client is opened inside planHeld, the walk's next step
+  const open = host.indexOf('planHeld(h, r.client', at);
   assert.ok(call > at && call < open, 'the gate runs before the walk');
 });

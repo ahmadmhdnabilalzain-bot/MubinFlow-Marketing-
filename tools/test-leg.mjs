@@ -13,11 +13,17 @@ import { checked } from './tmp.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+// a file that runs alone is timed: over ten minutes fails the leg
+const TIMED = ['--test-reporter=tap', '--test-reporter-destination=stdout',
+  '--test-reporter=./tools/lib/long-files.mjs',
+  '--test-reporter-destination=stdout'];
+
 export const toolsTests = (root = ROOT) =>
   fs.readdirSync(path.join(root, 'tools'))
     .filter((f) => f.endsWith('.test.mjs')).sort().map((f) => `tools/${f}`);
 
-const KILL_WALK = /(^|[/-])kill(ed)?[-.]/;
+// and the walks that run a process per write
+const KILL_WALK = /(^|[/-])kill(ed)?[-.]|^tools\/paid-(yes-|walk\.)/;
 export const isKillWalk = (file) => KILL_WALK.test(file);
 export const testsOf = (kills, root = ROOT) =>
   toolsTests(root).filter((f) => isKillWalk(f) === kills);
@@ -37,7 +43,8 @@ if (process.argv[1]
   if (process.argv.includes('--list')) console.log(files.join('\n'));
   else {
     console.log(`leg ${i} of ${n}: ${files.length} test files`);
-    const alone = kills ? ['--test-concurrency=1'] : [];
+    const one = kills ? ['--test-concurrency=1'] : [];
+    const alone = [...one, ...(kills ? TIMED : [])];
     const { code, changed } = await checked('node',
       ['--import', 'tsx', ...alone, '--test', ...files]);
     for (const f of changed) {

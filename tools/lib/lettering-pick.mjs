@@ -2,6 +2,7 @@
 // performs it; the craft gate and then the judge must pass it. Anything
 // unclear fails: no lettering, no lockup.
 import { keptRefused, whyRefused } from './lift-gate.mjs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { atHome } from './talk-home.mjs';
 import { FACES, draw, options } from './lettering-draw.mjs';
@@ -133,13 +134,28 @@ async function judged(run, { judge, talks, save, up, made }) {
   return { talk, now, file };
 }
 
+/** The order's folder above `dir`, where the talk's own door files its
+ * row; `dir` itself where no order lies above. One matter, one row. */
+const orderFolder = (dir) => {
+  for (let at = dir, up = 0; up < 3; up += 1, at = path.dirname(at)) {
+    if (fs.existsSync(path.join(at, 'order.json'))) return at;
+  }
+  return dir;
+};
+
+/** A ruled talk with its drawing on file is carried on by judged(), which
+ * seats the maker: the early look, which seats none, stands aside. */
+const carriesOn = (talks, base, made) => latestTalk(talks, base)?.ruler
+  !== undefined && made?.get(base) !== undefined;
+
 /** The faults where a talk on the drawing still misses a confirmation,
  * asked for that alone; the helper files and removes its row in `dir`.
  * A run with no order folder keeps its rows nowhere. */
 async function stillHeld(base, { talks, save, up, job, dir, made }) {
+  const rowsDir = dir && orderFolder(dir);
   try {
     await unfinished({ talks, save, order: job, matter: base,
-      ...(dir ? { dir } : { on: {} }), channel: 'lettering-judge',
+      ...(dir ? { dir: rowsDir } : { on: {} }), channel: 'lettering-judge',
       rule: up?.rule, have: up?.have, lift: up?.lift,
       material: () => made?.get(base)?.made.svg
         ?? 'No drawing was made in this run.' });
@@ -163,7 +179,8 @@ export async function letterName({ name, face, about, symbol, ask, judge,
   if (dir) atHome(talks, { file: path.join(dir, 'held.json'), job });
   const kept = () => stillHeld(`lettering/${face}/${name}`,
     { talks, save, up, job, dir, made });
-  const stuck = await kept();
+  const base = `lettering/${face}/${name}`;
+  const stuck = carriesOn(talks, base, made) ? undefined : await kept();
   if (stuck) return { ok: false, faults: stuck };
   const notes = [];
   const run = { name, face, about, symbol, ask, offered, notes, bad: 0 };

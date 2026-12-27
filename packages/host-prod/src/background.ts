@@ -13,7 +13,10 @@ export type BackgroundOptions = { wiring: RunnerWiring; id: string;
   env?: Record<string, string | undefined>; tickMs?: number;
   log?: (l: string) => void;
   /** Told the name of a half that failed, for the health address. */
-  stopped?: (name: string) => void };
+  stopped?: (name: string) => void;
+  /** A proof's stand-ins for the worker's model seats. */
+  seats?: Pick<NonNullable<Parameters<typeof serveWorker>[2]>,
+    "draft" | "watchSeats"> };
 
 /** Runs until the signal aborts. `MARKETING_RUNNER=off` or
  * `MARKETING_WORKER=off` leaves that half to a process of its own. A half
@@ -40,6 +43,6 @@ export async function serveBackground(h: ProdHost, signal: AbortSignal,
         wiring: { ...o.wiring, steps: [...(o.wiring.steps ?? []),
           tickWatchStep(h, env)] } })),
     env["MARKETING_WORKER"] === "off" ? undefined : guard("worker",
-      serveWorker(h, signal, { id: o.id, log })),
+      serveWorker(h, signal, { id: o.id, log, ...o.seats })),
   ]);
 }

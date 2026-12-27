@@ -26252,11 +26252,9 @@
     "* gives each test its own). The pool needs two connections ",
     "at least:"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-pg/tests/pg-restart-child.ts"
    ]
   },
   {
@@ -26475,6 +26473,18 @@
    "evidence": [
     "packages/host-prod/tests/ads-goal-table.test.ts",
     "packages/host-prod/tests/ads-new-writers.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-zernio-redate.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// back decides: days not taken are never called moved."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-zernio-redate.test.ts"
    ]
   },
   {
@@ -27528,6 +27538,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/web-child.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// The web app a host starts beside itself. It never ",
+    "outlives the host:"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/web-child.test.ts"
    ]
   },
   {
@@ -30105,6 +30128,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/intake-watch-sent.test.ts",
     [
      "packages/marketing/tests/marketing/services/intake-watch",
      "-figures.test.ts"
@@ -30410,6 +30434,21 @@
     "// one more line in the client's language, sent only if ",
     "the watch ⏎ // passes it and recorded on the safe road. ",
     "Once per alarm, never after"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-watch-sent.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// each language written must say something ⏎ // never ",
+    "\"sent\": the row is opened to be answered again"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -38802,6 +38841,19 @@
    ]
   },
   {
+   "id": "packages/site-look/src/session.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// the answer, never \"behind a sign-in\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-look/tests/launch-quiet.test.ts",
+    "packages/site-look/tests/review-frame-post.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-look/src/tags-report.ts",
    "rules": 1,
    "kinds": "website",
@@ -43363,7 +43415,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-cut.test.ts",
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-dates-cut.test.ts"
    ]
   },
   {
@@ -43395,7 +43447,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-crisis.ts",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "// the hold by a signed-in act; silence and a quiet ",
@@ -43433,6 +43485,21 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-forecast.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-launch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// start that keeps failing is made at most ",
+    "`MARKETING_TALK_ASKS` times;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

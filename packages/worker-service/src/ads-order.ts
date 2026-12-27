@@ -21,6 +21,8 @@ import {
   type CreativeState,
 } from "./ads-core";
 import { asked, closeAsks, watched } from "./ads-asks";
+import { clientWrote } from "./ads-client-wrote";
+import { fileStuck, launch } from "./ads-launch";
 import { made, sayChanged } from "./ads-order-shown";
 import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
@@ -131,57 +133,6 @@ async function ask(r: AdsRun): Promise<AdsGo> {
     c.status === "approved") ? "next" : "wait";
 }
 
-/** The start: after the approval and the payment gate, one platform at
- * a time, each recorded as it starts. */
-async function launch(r: AdsRun): Promise<AdsGo> {
-  const p = r.s.plan!, m = r.s.money!;
-  if (m.plan !== p.id || m.totalAed !== p.totalAed
-    || m.how !== "client-signed-in") {
-    throw new Error("no approval of this plan");
-  }
-  const ok = await r.p.maySpend(r.client, r.order, "launch");
-  if (!ok.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
-  // what the start rests on is stored before anything that can spend
-  await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
-  let all = true, there = false;
-  for (const pp of p.platforms) {
-    const built = r.s.built[pp.platform]!;
-    await switchBuilt(r.e, r.client, r.order, built);
-    await want(r.e, r.client, r.order, built.campaignId,
-      (s) => { s.approval = m; });
-    const s = await settle(r.e, r.p, r.client, r.order, built.campaignId,
-      r.at);
-    if (s && (s.ran || countsLive(s))) {
-      r.s.launched[pp.platform] ??= { at: s.ran ?? r.at };
-    }
-    // paused in the account, or its days run: the switch has said so
-    if (s?.outside || (s && over(s))) { there = true; continue; }
-    if (s?.observed === "live") continue;
-    all = false;
-    r.s.held[pp.platform] = [s?.refused?.why ?? "not started yet"];
-    if (s?.refused?.mend === "ended" && !s.ran) {
-      await renew(r, pp.platform);
-      return "wait";
-    }
-  }
-  if (!all) return "wait";
-  // client memory: the approved creatives are what was delivered
-  await fileHandOver(r.e.records, r.client, Object.values(r.s.creatives)
-    .filter((c) => c.status === "approved").map((c) => ({
-      id: `${r.order}/${c.creative.id}`, date: gulfDate(r.at),
-      channel: c.creative.platform, format: "ad",
-      idea: wordsKept(c.creative.text),
-      hook: wordsKept(c.creative.text)
-        .split(/(?<=[.!?\u061F])\s/)[0]! })));
-  if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
-  r.s.step = "running";
-  return "next";
-}
-
-/** The ad's words as memory keeps them: the English, else the Arabic
- * when the client chose Arabic alone (5bf). */
-const wordsKept = (t: { en: string; ar: string }) => t.en || t.ar;
-
 const STEPS: [AdsStep, (r: AdsRun) => Promise<AdsGo>][] = [["link", link],
   ["plan", plan], ["creatives", creatives], ["build", build],
   ["money", ask], ["launch", launch]];
@@ -221,7 +172,10 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   if (s.step !== "running") await syncLaunched(e, client, order, s);
   // the client's budget first: no early return skips it
   const before = JSON.stringify(s);
-  try { await budgetCheck(r); } catch (x) { return failed(r, x); }
+  try {
+    await clientWrote(r, rec.paidAt);
+    await budgetCheck(r);
+  } catch (x) { return failed(r, x); }
   if (s.step === "running") {
     if (JSON.stringify(s) !== before) await e.records.put(COLL, key, s);
     return { job, slot: "running", state: "done" };
@@ -284,6 +238,7 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   s.failures[s.step] = n;
   s.held[s.step] = [String((x as Error).message)];
   if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
+  if (s.step === "launch" && n >= MAX_TRIES) await fileStuck(r);
   await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
   return { job: `ads-order:${r.order}`, slot: s.step,
     state: n >= MAX_TRIES ? "gave-up" : "retrying",
