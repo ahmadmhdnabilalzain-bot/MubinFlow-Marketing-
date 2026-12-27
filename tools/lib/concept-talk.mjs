@@ -3,7 +3,7 @@
 // the same seat's reading of the new version confirms.
 import { keptRefused } from './lift-gate.mjs';
 import { orderText } from './ruled-order.mjs';
-import { ruledText, unsettled, stillHolds }
+import { ruledText, sentBack, stillHolds, unsettled }
   from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
@@ -55,6 +55,10 @@ const door = (base, deps) => ({ agent, ...q }) => withUsage({
  * anything is made or reviewed again and after the talk's own round. The
  * refusal where it stays missing; the helper files and removes its row. */
 export async function heldBefore(c, base, deps) {
+  // a talk a person released is carried on by the run's own round, which
+  // seats the maker: this early look, which seats none, stands aside
+  if (c.talks.talks.some((t) => sentBack(t)
+    && t.id.startsWith(`${base.job}/concept-`))) return undefined;
   const { rule, have, lift } = doorSeats(door(base, deps), RULING);
   try {
     for (const name of Object.keys(MATTERS)) {
