@@ -13,6 +13,7 @@ import { printOf } from './ask-print.mjs';
 import { talkProblems } from './talks.mjs';
 import { rowsOff } from './held-file.mjs';
 import { movedUnderAsk, movedWhy } from './handed-print.mjs';
+import { keptPaid } from './needed-file.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
@@ -37,7 +38,7 @@ export function documentMark(order, artifact) {
   // one file, not made on a ruling, keeps the mark its signatures hold
   if (rec.files.length === 1 && !rec.reworked) return first;
   return printOf(first, rec.reworked, rec.round, rec.files.slice(1).map((f) =>
-    [path.basename(f), fs.existsSync(f) ? fs.readFileSync(f) : null]));
+    [path.basename(f), keptPaid(f, 'filed paper', null)]));
 }
 
 /** The approvals of `seat` filed since the last return of `artifact`. */

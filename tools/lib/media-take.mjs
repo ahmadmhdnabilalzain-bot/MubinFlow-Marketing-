@@ -13,6 +13,11 @@ import { agentSeat } from './talk-seats.mjs';
 import { keepJson, LATER, readKept } from './talks.mjs';
 import { changedSays, changedSince, fileSaid, heldOnFile, rulable }
   from './work-print.mjs';
+import { keptPaid } from './needed-file.mjs';
+
+/** The text kept at `file`, null where there is none. */
+const textAt = (file, what) => keptPaid(file, what,
+  { dir: path.dirname(file) })?.toString('utf8') ?? null;
 
 /** A talk's id as part of a file name: each ruling keeps its own files. */
 export const fileOf = (id) => id.replace(/[^\w#.-]+/g, '_');
@@ -43,7 +48,7 @@ export const newTake = (marks, a, say, review) => Object.assign(async (
   const ruled = Date.parse(t.turns.findLast((x) => x.kind === 'ruling').at);
   const early = noted === undefined ? a.media.every((f) => fs.statSync(f, {
     throwIfNoEntry: false })?.mtimeMs < ruled) : noted < rulingsOf(t);
-  const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
+  const seen = textAt(mark, 'take mark') ?? '';
   if (now === seen) return LATER;
   const keep = () => {
     fs.mkdirSync(path.dirname(mark), { recursive: true });
@@ -91,10 +96,9 @@ export function alreadyConfirmed(a) {
   const talk = latestTalk(talksAt(file).talks,
     baseOf(talksAt(file).talks, a));
   const met = talksAt(file).talks.findLast((t) => t.acted
-    && fs.existsSync(metFile(a, t))
-    && fs.readFileSync(metFile(a, t), 'utf8') === takeOf(a.media));
+    && textAt(metFile(a, t), 'met mark') === takeOf(a.media));
   if (!met || (talk && talk !== met && !talk.acted)) return '';
-  const out = fs.existsSync(a.out) ? fs.readFileSync(a.out, 'utf8') : '';
+  const out = textAt(path.resolve(a.out), 'review file') ?? '';
   return out.includes(`Talk: ${met.id} confirmed`) ? met.id : '';
 }
 
@@ -119,8 +123,7 @@ export function noNewTake(a) {
     return fileSaid(talk);
   }
   const mark = `${marks}.ruled-take-${fileOf(talk.id)}`;
-  const seen = fs.existsSync(mark) && fs.readFileSync(mark, 'utf8')
-    === takeOf(a.media);
+  const seen = textAt(mark, 'take mark') === takeOf(a.media);
   if (changed && !seen) return '';
   holdFor(a, talk);
   return 'no new take was handed in: the ruled piece waits';

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { writeAtomic } from './atomic-write.mjs';
 import { fileHeld, fileHeldIn, rowGone, rowGoneIn } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { parseJson } from './own-record.mjs';
@@ -235,14 +236,37 @@ export function paidFile(bin, sha, at) {
   // the row names the file in a field: a path may hold any character
   keptRow(at, bin, [`${said}: releasing this row buys it once more`],
     { gone: [bin] });
-  throw Object.assign(new Error(said), { unreadable: true, unprepared: true });
+  throw Object.assign(new Error(said),
+    { unreadable: true, unprepared: true, gone: [bin] });
+}
+
+/** The ONE "bought before?" look for a file that is itself what was
+ * bought: its bytes, or null where it was never bought. keepBought() notes
+ * the buy beside it: noted and gone or not whole, it is held, never null. */
+export function boughtBytes(file, what, at) {
+  const sha = keptPaid(`${file}.bought`, 'record of the buy', at);
+  if (sha) return paidFile(file, sha.toString('utf8'), at);
+  return keptPaid(file, what, at);
+}
+
+export function keepBought(file, bytes) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  writeAtomic(file, bytes);
+  writeAtomic(`${file}.bought`, paidPrint(Buffer.from(bytes)));
 }
 
 /** A person released a row: each paid file it names as gone may be bought
  * once, its record set aside as released. */
 export function releasePaid(gone = []) {
   for (const bin of gone) {
-    const record = bin.replace(/\.bin$/, '.json');
+    if (fs.existsSync(`${bin}.bought`)) {
+      fs.renameSync(`${bin}.bought`, `${bin}.released`);
+      continue;
+    }
+    // a saved job file lies in paid/, its record one folder up
+    const record = bin.endsWith('.bin') ? bin.replace(/\.bin$/, '.json')
+      : path.join(path.dirname(path.dirname(bin)),
+        `${path.basename(bin).replace(/-\d+$/, '')}.json`);
     if (fs.existsSync(record)) fs.renameSync(record, `${record}.released`);
   }
 }

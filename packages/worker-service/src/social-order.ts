@@ -105,12 +105,15 @@ async function reviseOne(c: Ctx, p: PieceState) {
     await raiseHeld(c, p, changed.held);
     return changed.held;
   }
-  // it was read: its rows are over, but for one the making raises again
+  // it was read: a row not filed again is over, with its alarm; one that
+  // comes back keeps its alarm, so a person's answer still reaches it
   const over = async (still: { matter: string }[] = []) => {
-    await closeRows(c.e, c.client, (p.talkHeld ?? []).filter((h) =>
-      !still.some((s) => s.matter === h.matter)), "the change was read",
-    c.at);
-    delete p.talkHeld;
+    const again = new Set([...(changed.film?.rows ?? []), ...still]
+      .map((r) => r.matter));
+    await closeRows(c.e, c.client, (p.talkHeld ?? [])
+      .filter((h) => !again.has(h.matter)), "the change was read", c.at);
+    p.talkHeld = p.talkHeld?.filter((h) => again.has(h.matter));
+    if (!p.talkHeld?.length) delete p.talkHeld;
   };
   const { rescript, ...next } = changed;
   if (rescript) {

@@ -121,7 +121,7 @@ const OUTCOME = {
 /** The saved files of a record, or null. An answer with no job id has one
  * file, written whole the moment it came: it is proof on its own. */
 function keptFiles(record, rec) {
-  if (rec.saved) return savedPaid(record, rec.saved);
+  if (rec.saved) return savedPaid(record, rec.saved, true);
   return record && rec.unknown ? savedPaid(record, 1) : null;
 }
 
