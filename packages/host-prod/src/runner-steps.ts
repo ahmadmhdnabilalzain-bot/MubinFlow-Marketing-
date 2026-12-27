@@ -4,6 +4,7 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import { paidUnread } from "./unread-rows";
 import { readBackStep, type ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
 import {
@@ -224,7 +225,7 @@ RunnerStep {
   return { id: "paid", everyMs: MIN, run: async () => {
     if (!w.order) return [];
     const env = jobsEnv(h, w, owner), out: unknown[] = [];
-    await eachClient(await applyPayments(h.db, w.order.files),
+    await eachClient(await applyPayments(h, w.order.files),
       async (c) => {
         out.push(...await ranOrThrow(env, c, h.time.iso()));
       });
@@ -299,7 +300,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     // what was bought and never came back is looked at when due (reads
     // only) and collected; it never buys (tools/lib/paid-sweep.mjs)
     { id: "paid-sweep", everyMs: MIN, run: () =>
-      sweepPaid({ now: h.time.ms }) },
+      sweepPaid({ now: h.time.ms, told: paidUnread(h) }) },
     { id: "service-watch", everyMs: 5 * MIN, run: () =>
       watchService(pgRecords(h.db, h.time.iso), h.time.iso()) },
     { id: "notify-watch", everyMs: 5 * MIN, run: async () => {
