@@ -30,7 +30,8 @@ const rowOf = (task: MarketingTask, id: string, to: string, why: string,
   version: 1, key: marketingAskRowKey(to, id), builtFrom,
   period: task.period, state: "waiting-for-person", createdAt: now });
 
-/** The row of this matter: the same agent, order, document and words are one row,
+/** The row of this matter: the same agent, order, document and words are one
+  row,
  * and it keeps the answer until the work on it has ended. */
 async function stored(env: MarketingToolEnv, i: MarketingEscalateInput,
   to: MarketingAsk["to"], now: string): Promise<Stored | null> {
