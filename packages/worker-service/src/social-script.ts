@@ -19,6 +19,7 @@ import {
   heardAt, keepStory, save, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
+import { notWhole } from "./social-whole";
 import type {
   ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
@@ -307,7 +308,7 @@ export async function makeApproved(c: Ctx, after: Made) {
           s.made = true;
           // a film refused for unprepared parts is held with the parts
           // named (carry): no seat judges it and no writer is asked again
-          if (!p.film?.unprepared) keepStory(c.rec, p);
+          if (!p.film?.unprepared && !notWhole(p)) keepStory(c.rec, p);
           await save(c);
           await after(c, p);
           return { ok: true };
