@@ -8845,7 +8845,7 @@
    "file": "apps/web/src/app/client/job/[job]/concepts/actions.ts",
    "line": 10,
    "owners": [
-    "account-manager"
+    "creative-director"
    ],
    "how": "door-seats.ts /client/job/[job]/concepts",
    "held": "account-manager"
@@ -8856,7 +8856,7 @@
    "file": "apps/web/src/app/client/job/[job]/concepts/actions.ts",
    "line": 23,
    "owners": [
-    "account-manager"
+    "creative-director"
    ],
    "how": "door-seats.ts /client/job/[job]/concepts",
    "held": "account-manager"
@@ -8870,7 +8870,7 @@
    ],
    "line": 5,
    "owners": [
-    "account-manager"
+    "creative-director"
    ],
    "how": "door-seats.ts /client/job/[job]/concepts/image/[concept]",
    "held": "account-manager"
@@ -8892,7 +8892,7 @@
    "file": "apps/web/src/app/client/logo/[order]/idea/[id]/route.ts",
    "line": 12,
    "owners": [
-    "account-manager"
+    "logo-designer"
    ],
    "how": "door-seats.ts /client/logo/[order]/idea/[id]",
    "held": "account-manager"
@@ -8906,7 +8906,7 @@
    ],
    "line": 12,
    "owners": [
-    "account-manager"
+    "web-developer"
    ],
    "how": "door-seats.ts /client/messages/download/[job]/[version]",
    "held": "account-manager"
@@ -8917,7 +8917,7 @@
    "file": "apps/web/src/app/client/messages/piece/[order]/[piece]/route.ts",
    "line": 13,
    "owners": [
-    "account-manager"
+    "social-media-manager"
    ],
    "how": "door-seats.ts /client/messages/piece/[order]/[piece]",
    "held": "account-manager"
@@ -8928,7 +8928,7 @@
    "file": "apps/web/src/app/client/model/[job]/route.ts",
    "line": 76,
    "owners": [
-    "account-manager"
+    "generation-specialist"
    ],
    "how": "door-seats.ts /client/model/[job]",
    "held": "account-manager"
@@ -8939,7 +8939,7 @@
    "file": "apps/web/src/app/client/model/[job]/route.ts",
    "line": 101,
    "owners": [
-    "account-manager"
+    "generation-specialist"
    ],
    "how": "door-seats.ts /client/model/[job]",
    "held": "account-manager"
@@ -8961,7 +8961,7 @@
    "file": "apps/web/src/app/client/preview/[job]/tile/route.ts",
    "line": 21,
    "owners": [
-    "account-manager"
+    "web-developer"
    ],
    "how": "door-seats.ts /client/preview/[job]/tile",
    "held": "account-manager"
@@ -9071,7 +9071,7 @@
    "file": "apps/web/src/app/client/tune/[job]/route.ts",
    "line": 28,
    "owners": [
-    "account-manager"
+    "graphic-designer"
    ],
    "how": "door-seats.ts /client/tune/[job]",
    "held": "account-manager"
