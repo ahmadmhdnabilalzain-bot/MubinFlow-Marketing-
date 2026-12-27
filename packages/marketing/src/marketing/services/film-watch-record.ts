@@ -49,13 +49,20 @@ export async function marketingFilmVersion(r: Reads, client: string,
   return all.length === 0 ? undefined : Math.max(...all);
 }
 
+/** Whether a stored file is the one meant: its reference, or the
+ * SHA-256 of bytes sent from elsewhere (the reference names the bytes). */
+export const marketingIsFile = (ref: string, meant: string) => ref === meant
+  || /^[a-f0-9]{64}$/.test(meant) && ref.includes(meant.slice(0, 24));
+
 /** True where our team, or the client's own yes, passed exactly this
  * file of the version that stands now. Anything unread is unwatched. */
 export async function marketingFilmWatched(r: Reads, client: string,
   piece: string, file: string): Promise<boolean> {
   const version = await marketingFilmVersion(r, client, piece);
   if (version === undefined || version === "unread") return false;
-  const got = await r.get(client, "film-watch",
-    marketingFilmWatchKey({ piece, version, file }));
-  return got.ok && got.record.verdict === "goes-on";
+  const key = marketingSlotKey(piece);
+  const l = await r.list(client, "film-watch", (w) => w.piece === key
+    && w.version === version && w.verdict === "goes-on"
+    && marketingIsFile(w.file, file));
+  return l.ok && l.records.length > 0;
 }
