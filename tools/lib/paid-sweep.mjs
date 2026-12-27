@@ -67,7 +67,8 @@ export async function sweepPaid({ dir = paidJobsDir(), now = Date.now,
     const rec = read(path.join(at, `${key}.json`));
     if (!rec?.home || rec.saved || !(rec.job || rec.unknown)) continue;
     if (rec.job && now() < Date.parse(rec.nextAt)) continue;
-    const got = await withUsage({ job: rec.home.job, dir: rec.home.dir,
+    const { job, dir: folder, service } = rec.home;
+    const got = await withUsage({ job, dir: folder, service,
       step: 'paid-sweep' }, () => paidCall({ jobs: at, key, now,
       // the record is the piece: the sweep only looks, and never sends
       piece: rec.piece ?? key, how: rec.how, kind: rec.how.kind, due: true,
