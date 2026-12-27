@@ -98,3 +98,18 @@ describe("a client's change that needs parts", () => {
     expect(p.reasons).toEqual([HELD.error]);
   });
 });
+
+describe("a film a shot of which looks made", () => {
+  it("is held with one team row, over three days of ticks", async () => {
+    const why = "shot s1 looks made: waxy skin (LEDGER 4zj)";
+    const o = await approved(() => ({ unprepared: true, error: why }));
+    for (let i = 0; i < 3; i++) { o.r.hours(25); await o.r.tick(); }
+    // no talk row came with it, so the clock makes nothing again
+    expect(o.made()).toBe(1);
+    expect((await o.piece()).status).toBe("held");
+    const row = await o.r.rec.get("senior-queue",
+      "demo-bakery/o1/p9/held");
+    expect(row).toMatchObject({ kind: "piece-held", status: "open",
+      piece: "p9", reasons: [why] });
+  });
+});
