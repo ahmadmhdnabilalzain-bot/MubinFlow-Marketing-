@@ -1,7 +1,9 @@
-// A silent creative maker or campaign writer (LEDGER 4un, 5dg): asked at
-// most `MARKETING_TALK_ASKS` times in all, then one stored row for the
-// account manager with the order's id. Only the answer goOn buys one
-// more try; stop or settled buys none.
+// A call of the ads order that our side owes (the link, the plan, the
+// creative maker, a campaign writer) and that brings nothing (LEDGER
+// 4un, 5dg): made at most `MARKETING_TALK_ASKS` times in all, then one
+// stored row for the account manager with the order's id. Only the answer
+// goOn buys one more try; stop or settled buys none. A call is counted
+// before it is made, so one a dead process never heard of still counts.
 import { createHash } from "node:crypto";
 import { MARKETING_TALK_ASKS } from "@payroll/contract";
 import {
@@ -10,10 +12,10 @@ import {
 import { COLL, type AdsRun } from "./ads-core";
 import type { JobEnv } from "./jobs";
 
-/** `place` is `make`, or `build-<platform>`. */
+/** `place` is `link`, `plan`, `make` or `build-<platform>`. */
 export type AdsAsk = { n: number; go: number; row?: true;
-  /** A build left with no answer: it may or may not have been made. */
-  sent?: true };
+  /** A call begun and not heard of: the process may have died in it. */
+  open?: true };
 
 const START = "ads-ask ";
 
@@ -37,10 +39,31 @@ async function rowOf(r: AdsRun, place: string) {
   throw new Error(`the ${place} row could not be read`);
 }
 
-/** `goOn`: a person bought this one try. `held`: nothing is asked. */
-export async function mayAsk(r: AdsRun, place: string):
-  Promise<"go" | "goOn" | "held"> {
+/** Counts one call as begun; kept before anything is sent. */
+export async function begin(r: AdsRun, place: string): Promise<void> {
+  const a = askOf(r, place);
+  a.n += 1;
+  a.open = true;
+  await keepAsks(r);
+}
+
+const CUT = "a try was cut off before its end was known";
+
+/** `goOn`: a person bought this one try. `held`: nothing is asked. A try
+ * left open was cut off (the job's lease is ours, so no one else is on
+ * it): where it may not be made again by itself (`again`), or was the
+ * last, or was a person's, the row is raised again. */
+export async function mayAsk(r: AdsRun, place: string, again = true,
+  why = CUT): Promise<"go" | "goOn" | "held"> {
   const a = r.s.asks?.[place];
+  if (a?.open) {
+    delete a.open;
+    if (!again || a.row || a.n >= MARKETING_TALK_ASKS) {
+      await noAnswer(r, place, why, true);
+      await keepAsks(r);
+      return "held";
+    }
+  }
   if (!a?.row) return "go";
   const row = await rowOf(r, place);
   if (!row) {
@@ -50,24 +73,32 @@ export async function mayAsk(r: AdsRun, place: string):
   if (row.closedAt || row.answer?.reply?.do === "stop") return "held";
   const goOns = row.goOns ?? 0;
   if (goOns <= a.go) return "held";
+  // kept by `begin`, in the one write that marks the try as started
   a.go = goOns;
-  await keepAsks(r);
   return "goOn";
 }
 
-const WHAT = (place: string) => place === "make" ? "the ads are not made"
-  : `the ${place.slice("build-".length)} campaign is not confirmed built`;
+/** Reads and sums that cost nothing are never held back. */
+const FREE = ["link", "plan"];
 
-/** One asking that brought nothing. After the last one, or at once where
- * asking again could make a thing twice (`now`), the one row. */
+const WHAT: Record<string, string> = {
+  link: "the client's ad accounts are not read",
+  plan: "the plan is not made", make: "the ads are not made" };
+const what = (place: string) => WHAT[place]
+  ?? `the ${place.slice("build-".length)} campaign is not confirmed built`;
+
+/** A begun call brought nothing. After the last one, or at once where
+ * calling again could make a thing twice (`now`), the one row. */
 export async function noAnswer(r: AdsRun, place: string, why: string,
   now = false): Promise<void> {
   const a = askOf(r, place);
-  a.n += 1;
+  delete a.open;
   if (!now && !a.row && a.n < MARKETING_TALK_ASKS) return;
-  const tail = `Asked ${a.n} time${a.n === 1 ? "" : "s"}. Nothing is `
-    + "asked again by itself: answer goOn for one more try, or stop.";
-  const head = `order ${r.order}: ${WHAT(place)}: `;
+  const tail = `Asked ${a.n} time${a.n === 1 ? "" : "s"}. `
+    + (FREE.includes(place) ? "It is tried at every pass; this row closes "
+      + "when it works." : "Nothing is asked again by itself: answer goOn "
+      + "for one more try, or stop.");
+  const head = `order ${r.order}: ${what(place)}: `;
   const room = 400 - head.length - tail.length - 2;
   if (!await marketingHeldAlarm(r.e.host.ports.store, r.client,
     adsAskSubject(r.order, place), "your ads",
@@ -97,17 +128,45 @@ async function talkStands(r: AdsRun): Promise<boolean> {
   return rows.ok && rows.records.length > 0;
 }
 
-/** A call of the creative maker; null where nothing is asked now. */
-export async function ofMaker<T>(r: AdsRun, call: () => Promise<T>):
+/** One counted call of ours; null where nothing is asked now. An error
+ * that is the client's to mend (`theirs`), or that a talk already holds,
+ * raises no row of this kind. */
+export async function asked<T>(r: AdsRun, place: string,
+  call: () => Promise<T>, theirs: (x: unknown) => boolean = () => false):
   Promise<T | null> {
-  if (await mayAsk(r, "make") === "held") return null;
+  if (await mayAsk(r, place) === "held") return null;
+  await begin(r, place);
   try {
     const got = await call();
-    await heard(r, "make");
+    await heard(r, place);
     return got;
   } catch (x) {
-    if (!await talkStands(r)) {
-      await noAnswer(r, "make", String((x as Error).message));
+    const a = askOf(r, place);
+    delete a.open;
+    if (!theirs(x) && !await talkStands(r)) {
+      await noAnswer(r, place, String((x as Error).message));
+    } else if (!a.row) delete r.s.asks![place];
+    throw x;
+  }
+}
+
+/** The link and the plan: tried at every pass, and after the last
+ * failure one row stands until they work. An error that is the client's
+ * to mend or has its own row (`theirs`) raises none. */
+export async function watched<T>(r: AdsRun, place: "link" | "plan",
+  call: () => Promise<T>, theirs: (x: unknown) => boolean): Promise<T> {
+  try {
+    const got = await call();
+    await heard(r, place);
+    return got;
+  } catch (x) {
+    if (theirs(x) || await talkStands(r)) await heard(r, place);
+    else {
+      const a = askOf(r, place);
+      a.n += 1;
+      if (!a.row && a.n >= MARKETING_TALK_ASKS) {
+        await noAnswer(r, place, String((x as Error).message), true);
+      }
     }
     throw x;
   }

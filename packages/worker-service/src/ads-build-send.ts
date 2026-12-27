@@ -2,7 +2,7 @@
 // answer, or the writer cannot tell) is never sent again by itself: only
 // a writer that looks first is called again, at most as often as any
 // silent one (LEDGER 4un, 5di).
-import { askOf, heard, keepAsks, mayAsk, noAnswer } from "./ads-asks";
+import { begin, heard, mayAsk, noAnswer } from "./ads-asks";
 import type { AdsRun } from "./ads-core";
 import type {
   AdsBuildAnswer, AdsCampaignPort, AdsPlatformPlan,
@@ -28,15 +28,10 @@ function call(r: AdsRun, w: AdsCampaignPort, pp: AdsPlatformPlan,
 export async function sent(r: AdsRun, w: AdsCampaignPort,
   pp: AdsPlatformPlan): Promise<AdsBuildAnswer | null> {
   const place = `build-${pp.platform}`;
-  const may = await mayAsk(r, place);
+  const may = await mayAsk(r, place, w.looksFirst === true, NO_END);
   if (may === "held") return null;
-  if (r.s.asks?.[place]?.sent && may !== "goOn" && !w.looksFirst) {
-    await noAnswer(r, place, NO_END, true);
-    return null;
-  }
   // kept before anything is sent: a run that dies leaves its trace
-  askOf(r, place).sent = true;
-  await keepAsks(r);
+  await begin(r, place);
   let a: AdsBuildAnswer;
   try {
     a = await call(r, w, pp, may === "goOn");

@@ -20,7 +20,7 @@ import {
   tell, type AdsOrderRecord, type AdsRun, type AdsState, type AdsStep,
   type CreativeState,
 } from "./ads-core";
-import { closeAsks, ofMaker } from "./ads-asks";
+import { asked, closeAsks, watched } from "./ads-asks";
 import { made, sayChanged } from "./ads-order-shown";
 import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
@@ -69,7 +69,7 @@ _joined = true): Promise<AdsOrderRecord> {
  * released by a person only. */
 async function creatives(r: AdsRun): Promise<AdsGo> {
   if (!r.s.link) {
-    const shown = await ofMaker(r, () => made(r));
+    const shown = await asked(r, "make", () => made(r));
     if (!shown) {
       r.s.held.creatives = ["the ads are not made: it waits for the "
         + "account manager"];
@@ -251,7 +251,8 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
         shut = true;
         break;
       }
-      const went = await fn(r);
+      const went = name === "link" || name === "plan"
+        ? await watched(r, name, () => fn(r), theirs) : await fn(r);
       if (went !== "next") {
         waiting = name;
         shut = went === "held";
@@ -267,6 +268,12 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     : !shut && CLIENT.includes(waiting) ? "waiting-client"
       : Object.keys(s.held).length > 0 ? "held" : "waiting-time" };
 }
+
+/** A stranger's account is the client's to mend; a click cap has its own
+ * talk and row. */
+const theirs = (x: unknown) => x instanceof StrangerAccount
+  || /^the (click cap is held|ads specialist was asked)/
+    .test(String((x as Error).message));
 
 async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   const { s } = r, n = (s.failures[s.step] ?? 0) + 1;
