@@ -16,8 +16,9 @@ const DAYS = ["2026-12-30", "2027-01-06", "2027-01-13"];
 
 /** A three-post order run to approval, each post answered `slow` hours
  * after it is shown, then booked by the real scheduling order. */
-async function booked(oneByOne: boolean, slow: number) {
-  const s = stub({}, { oneByOne, count: 3, perPeriod: { static: 3 },
+async function booked(oneByOne: boolean, slow: number,
+  held = "") {
+  const s = stub({ senior: (p) => p.id === held ? ["too plain"] : [] }, { oneByOne, count: 3, perPeriod: { static: 3 },
     firstDay: DAYS[0]! });
   const make = (i: number) => ({ ...piece(`p${i + 1}`), day: DAYS[i]! });
   s.ports.makeNext = async (_c, _o, n) => ({ ok: true, piece: make(n) });
@@ -57,7 +58,10 @@ async function booked(oneByOne: boolean, slow: number) {
     r.hours(6);
   }
   const moves = (await r.keys()).filter((k) => /^p\d\/moved\//.test(k));
-  return { shown, moves, day: Object.fromEntries(Object.entries(planned)
+  const at = await r.state();
+  return { shown, moves, shownAt: Object.fromEntries(at.pieces.map(
+    (p: PieceState) => [p.id, p.shownAt])), pieces: at.pieces,
+  deadline: at.making?.deadline, day: Object.fromEntries(Object.entries(planned)
     .map(([id, p]) => [id, gulfDay(p.publishAt)])) };
 }
 
@@ -79,4 +83,18 @@ describe("the day shown is the day booked", () => {
         "p3/moved/1"].filter((k) => t.moves.includes(k)));
       expect(t.moves.length).toBeGreaterThan(0);
     });
+});
+
+describe("by the month, one post held from day 0", () => {
+  it("the rest are shown at the making deadline, and each still goes out "
+    + "on its own day, the earliest too", async () => {
+    const t = await booked(false, 0, "p1");
+    expect(t.pieces[0].status).toBe("held");
+    for (const id of ["p2", "p3"]) {
+      expect(Date.parse(t.shownAt[id])).toBeLessThanOrEqual(
+        Date.parse(t.deadline) + 6 * 3_600_000);
+      expect(t.day[id]).toBe(t.shown[id]);
+    }
+    expect(t.moves).toEqual([]);
+  });
 });
