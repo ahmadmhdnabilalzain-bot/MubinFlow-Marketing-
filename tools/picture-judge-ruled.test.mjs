@@ -1,5 +1,6 @@
 // picture-judge: once a ruled talk is not confirmed by both, repeated judge
 // runs sign nothing and make nothing, whatever the director now says.
+import { FOUND } from './lib/refused-testkit.mjs';
 import './lib/ts-load.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -46,7 +47,7 @@ async function road(stands, laterApproves) {
       seen.judged += 1;
       const version = /^Version: (\w+)$/m.exec(task)[1];
       text = `VERDICT: ${approve ? 'approved' : 'changes-asked'}\n`
-        + `Version: ${version}\n- the light is flat`;
+        + `Version: ${version}\n- the light is flat\n${FOUND}`;
     } else if (task.startsWith('The manager ruled')) {
       text = 'I will compose the step from the brand.';
     } else if (task.startsWith('Rule on this talk')) {

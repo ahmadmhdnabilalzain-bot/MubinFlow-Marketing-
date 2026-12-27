@@ -38,7 +38,17 @@ export async function ruledOrder(artifact = 'arabic-brand-sheet') {
   return { file, jobs: path.join(out, 'jobs') };
 }
 
+/** Each run comes at the clock's time: a call that broke is due again.
+ * Deleting `notBefore` skips the wait; the real-time run of a lost call
+ * stands behind it, run outside these tests. */
+function dueAgain(file) {
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const t of order.talks ?? []) delete t.notBefore;
+  fs.writeFileSync(file, JSON.stringify(order));
+}
+
 export function run({ file, jobs }, mode, clock, port = '') {
+  dueAgain(file);
   const kit = path.join(import.meta.dirname, 'site-ruled-testkit.mjs');
   const r = spawnSync(process.execPath, ['--import', 'tsx', kit, file, jobs,
     mode, ...(clock ? [clock] : [])], { encoding: 'utf8',

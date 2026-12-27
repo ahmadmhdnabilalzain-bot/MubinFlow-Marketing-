@@ -676,27 +676,27 @@
   },
   "website/craft": {
    "files": 1600,
-   "bytes": 10327584
+   "bytes": 10327645
   },
   "logo-and-identity/craft": {
    "files": 844,
-   "bytes": 5617908
+   "bytes": 5617969
   },
   "social-content/craft": {
    "files": 1499,
-   "bytes": 9770363
+   "bytes": 9770424
   },
   "seo-geo/craft": {
    "files": 885,
-   "bytes": 6062174
+   "bytes": 6062235
   },
   "social-campaigns/craft": {
    "files": 1499,
-   "bytes": 9854816
+   "bytes": 9854877
   },
   "pictures-and-video/craft": {
    "files": 1423,
-   "bytes": 9569774
+   "bytes": 9569835
   },
   "website/order-steps": {
    "files": 54,
@@ -20075,9 +20075,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "d66f953e7bb3e5a6",
+      "a11c93f47f8a547c",
       "craft",
-      8731
+      8792
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",

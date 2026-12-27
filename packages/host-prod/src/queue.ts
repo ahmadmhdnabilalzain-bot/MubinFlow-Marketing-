@@ -143,7 +143,7 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined },
     strictSearch: d.strictSearch === true,
-    services: storedServices(d.ports.store),
+    services: storedServices(d.ports.store), talks: d.ports.store,
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {

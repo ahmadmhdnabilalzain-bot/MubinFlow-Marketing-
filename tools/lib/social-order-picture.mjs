@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
+import { keptBytes } from './needed-file.mjs';
 import { monitored } from './social-monitors.mjs';
 
 const BARE = 'the carousel was not made as slides';
@@ -22,9 +23,8 @@ export const dropsSlides = (old, w) => bareCarousel(old) === ''
 /** `paidFor(file, make)`: the real picture kept at `file`, else made and
  * kept; a stand-in is never kept. */
 async function paidFor(file, make) {
-  if (fs.existsSync(file)) {
-    return { bytes: fs.readFileSync(file), standIn: false };
-  }
+  const had = keptBytes(file, 'kept picture');
+  if (had) return { bytes: had, standIn: false };
   const r = await make();
   if (!r.standIn) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -41,7 +41,8 @@ function keptSeer(see, fileOf) {
   return see && (async (bytes, n, phone) => {
     const file = fileOf('screens', `${n} ${sha(bytes)}`)
       .replace(/png$/, 'json');
-    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file));
+    const had = keptBytes(file, 'kept screens record');
+    if (had) return JSON.parse(had);
     const found = await see(bytes, n, phone);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     writeAtomic(file, JSON.stringify(found));

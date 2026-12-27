@@ -400,14 +400,20 @@ async function keepRuled(shelf: MarketingTalkShelf,
 export async function marketingTalkJudged(shelf: MarketingTalkShelf,
   v: MarketingTalkVerdict, seats?: MarketingTalkSeats):
   Promise<MarketingTalk | undefined> {
-  let was = await shelf.get(v.id);
-  let read: MarketingTalkVerdict | null = v;
+  const line = await marketingTalkLine(shelf, v.id);
+  let was = line.at(-1);
+  // a ruled talk that is over stays on the shelf: what is raised next is
+  // the next talk of the line
+  const over = was?.ruler !== undefined && was.state === "confirmed"
+    && !marketingTalkDue(was);
+  let read: MarketingTalkVerdict | null = over
+    ? { ...v, id: `${v.id}:${line.length + 1}` } : v;
   if (was !== undefined && seats?.back && stuck(was)) {
     was = await seats.back(was, v.at);
     await shelf.put(was);
   }
   if (was !== undefined && seats !== undefined) {
-    const mended = await makersWord(was, v, seats, shelf.put);
+    const mended = await makersWord(was, read ?? v, seats, shelf.put);
     was = mended.t;
     read = mended.v;
   }

@@ -24,8 +24,15 @@ import { orderTalks } from './talk-seat.mjs';
 export function contextDoors(k) {
   const {
     base, job, jobsRoot, catalogue, brandOf, hashtags, memory, filesGiven,
-    designer, given, plainBrief, talkSeat
+    designer, given, talkSeat
   } = k;
+  // a brief that cannot be read is said as that, never a bare fault
+  const plainBrief = async (c, o) => {
+    try { return await k.plainBrief(c, o); } catch (e) {
+      throw new Error(`unreadable: the client brief of order ${o} cannot `
+        + `be read (${e.message})`, { cause: e });
+    }
+  };
   const agents = keepsForm(signedWriter(byPieceAgents(inTerms(
     carryRetrieved(given)))));
   const jobOf = typeof job === 'function' ? job : () => job;

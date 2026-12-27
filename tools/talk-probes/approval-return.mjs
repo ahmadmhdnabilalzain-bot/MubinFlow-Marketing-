@@ -2,8 +2,9 @@
 import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
-import { back, matrix, ok, run, seats } from './approval-kit.mjs';
-import { step } from './plant.mjs';
+import { back, made, matrix, ok, run, seats }
+  from './approval-kit.mjs';
+import { step, walking } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 
 const ROW = { kind: 'sign-off', role: 'creative-director',
@@ -29,10 +30,13 @@ export default async function probe() {
   // the director returns three times, the seat above signs, the director
   // never is content: the matter goes up to a ruling
   const never = [];
-  const over = (o) => run({ talks: never, ask: seats({
-    'creative-director': [back], 'managing-director': [ok] }), ...o });
-  // the next run counts the returns on file, as the real command does
-  await step(() => over(), heldWords(never), () => over({ prior }));
+  const { doc, honest } = made();
+  const over = (o, says = back) => run({ talks: never, ...doc, ask: seats({
+    'creative-director': [says], 'managing-director': [ok] }, honest), ...o });
+  // the next run counts the returns on file, as the real command does; under
+  // the walk the director then reads the changed document
+  await step(() => over(), heldWords(never), () => over({ prior },
+    walking() ? honest : back));
   return { block: trailProblems({ talks: open }, ROW, matrix),
     confirmed: good[0], third: never[0] };
 }

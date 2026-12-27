@@ -8,7 +8,8 @@ import { seedBuild } from "../tests/job-stage-view";
 
 async function main() {
   const port = process.argv[2] ?? "3199";
-  const w = await jobWorld();
+  // the invented client has answered the website questions: a sale needs it
+  const w = await jobWorld({ list: true });
   await payByEvent(w.w, CLIENT, w.orderId);
   await seedBuild(w.kit, w.job, { url:
     `https://localhost:${port}/ (password, noindex)` });

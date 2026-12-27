@@ -51,14 +51,16 @@ async function writeScript(how) {
   const write = draftOf(ask);
   const file = path.join(dir, 'script.json');
   const onFile = path.join(home, 'ideas-on-file.json');
-  const again = { ask, write, door, brief: facts() };
+  // an unread buyer's row lies in the job folder, where the sweep looks
+  const hold = { root: path.join(process.env.MF_JOBS_ROOT, job), order: job };
+  const again = { ask, write, door, brief: facts(), hold };
   // `mend` takes up the talk on the filed script where it stopped
   // a script whose talk is still open is taken up, never written anew
   const open = fs.existsSync(file) && scriptHolds(json(file)).length > 0;
   const got = how === 'mend' || (how !== 'revise' && open) ? json(file)
     : how === 'revise' ? await reviseScript({ ...again, got: json(file),
       notes: fs.readFileSync(rest[0], 'utf8') })
-    : await writeFilmScript({ ask, write, door, brief: facts(),
+    : await writeFilmScript({ ask, write, door, brief: facts(), hold,
       kept: fileTalks(path.join(dir, 'talks.json')),
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   const save = () => keepJson(file, got);

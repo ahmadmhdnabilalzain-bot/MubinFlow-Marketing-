@@ -1,5 +1,6 @@
 // A consult ruled "does not stand" reaches the one who made the piece, on
 // the real logo order and the real approve command; stand-ins, no paid call.
+import { wordsOf } from './lib/refused-testkit.mjs';
 import 'tsx';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -88,7 +89,7 @@ test('approve: the seat on the record remakes it and the asker reads it',
     await c.run();
     const remake = c.log.find((i) => i.kind === 'remake');
     assert.equal(remake.seat, 'copywriter');
-    assert.equal(remake.question, RULING);
+    assert.equal(wordsOf(remake.question), RULING);
     const made = c.order().records.at(-1);
     assert.equal(made.role, 'copywriter');
     assert.equal(fs.readFileSync(made.files[0], 'utf8'),

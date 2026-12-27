@@ -29,7 +29,10 @@ function world() {
       adjust: () => JSON.stringify({ outcomes: [{ index: 0,
         status: 'applied', reason: 'straightened' }], text: 'draft v2' }),
       rule: () => ruled('It is used.', true),
-      have: () => NOT_HAD, ack: () => NOT_HAD }),
+      have: () => NOT_HAD,
+      // only the ruling is refused; the maker's round answer is its words
+      ack: (c) => (c.task.includes('--- the ruling ---') ? NOT_HAD
+        : 'I straightened it.') }),
     render: async () => {
       seen.makes += 1;
       return { content: 'made', model: 'm',

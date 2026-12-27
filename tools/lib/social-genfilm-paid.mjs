@@ -144,8 +144,6 @@ export function paidOnce(d, dir, id = 'film') {
         past.add(slot, key, args);
         ask.done();
         if (name === 'shot') memo.boughtNow(args.shot);
-        // the answer is kept: only now may the provider's job be let go
-        got.stored?.();
         return answerOf(got);
       } catch (e) {
         // a lost answer is looked up, not bought again

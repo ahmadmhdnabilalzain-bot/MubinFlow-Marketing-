@@ -16,6 +16,7 @@ import {
   closeRound, endRound, keepRefused, roundBuild, roundOf, roundOpen,
   rowFiled, shownNow, spentRound, takeRelease, unchanged
 } from './build-release.mjs';
+import { buildUnread } from './build-needs.mjs';
 import { noteTry, repairsSince, triedCount } from './build-tries.mjs';
 import { ruledOn } from './build-ruled.mjs';
 import { buildAsked, buildRuled, buildTalks, matched, owedRuling,
@@ -160,9 +161,12 @@ const ruled = (ctx, why, last = false) => (!last && !spent(ctx.file)
       || ruledYes(readOrder(ctx.file), 'build-match'))
   : buildRuled(ctx, 'build-match', `No further build will be made: ${why}.`));
 /** The builder's next repair of `entry`, the ruling's words with it. */
-const rebuild = (ctx, entry) => repair(ctx, withRuling(entry.note,
-  owedRuling(readOrder(ctx.file), 'build-match')), undefined,
-() => note(ctx.file, 'repair'));
+const rebuild = (ctx, entry) => {
+  const owed = owedRuling(readOrder(ctx.file), 'build-match');
+  // a ruled repair shows the builder the page that was refused
+  return repair(ctx, withRuling(entry.note, owed), owed ? true : undefined,
+    () => note(ctx.file, 'repair'));
+};
 /** True where the manager ruled that the build as it stands goes on. */
 const passed = (file) => ruledOn(readOrder(file), 'build-match',
   buildRecordOf(readOrder(file)).stamp,
@@ -342,6 +346,8 @@ async function stepped(ctx) {
   const stamp = buildRecordOf(order)?.stamp;
   const why = blocked(order, ctx.deps);
   if (why) return { ...wait(why), waits: stamp };
+  const lost = buildUnread(file, ctx.jobNumber);
+  if (lost.length) return wait(lost.join('; '));
   const told = order.buildMatchTold;
   if (told?.record === stamp) {
     const still = await heldStill(ctx, told);

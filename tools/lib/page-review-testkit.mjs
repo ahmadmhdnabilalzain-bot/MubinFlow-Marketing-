@@ -15,7 +15,8 @@ export function order(over = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'review-'));
   fs.mkdirSync(path.join(dir, 'build'));
   fs.writeFileSync(path.join(dir, 'build', 'index.html'),
-    '<h1>Run your brokerage from one place</h1><p>Words.</p>');
+    '<meta charset="utf-8"><h1>Run your brokerage from one place</h1>'
+    + '<p>Words.</p>');
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ orderId: 'r1', client: 'a-shop',
     sector: 'software', records: [{ artifact: 'website-build',
@@ -30,7 +31,9 @@ const site = (n) => ({ originality: n, points: Object.fromEntries(
 
 /** A judge scoring our letter `ours` and every other one 6. */
 const asker = (ours, set, talk) => async (q) => {
-  if (talk && (q.step === 'rule' || q.step === 'have')) return talk.door(q);
+  if (talk && ['rule', 'have', 'met'].includes(q.step)) {
+    return talk.door(q);
+  }
   if (q.step === 'rubric') return { text: set.rubric, costUsd: 0.1,
     model: 'judge-test' };
   const letters = /websites, ([A-Z, ]+), each/.exec(q.task)[1].split(', ');

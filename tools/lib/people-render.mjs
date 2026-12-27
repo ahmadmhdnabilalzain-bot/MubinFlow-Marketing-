@@ -2,7 +2,7 @@
 // table (4zm), the prompt read for age before it is sent, the call
 // planned, priced and metered.
 import { placeNow } from './paid-place.mjs';
-import { paidJobsDir }
+import { letGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { pictureFor } from './people-size.mjs';
 import { ACTIONS, admit, makeReader } from './people-read.mjs';
@@ -84,7 +84,9 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     throw Object.assign(new Error(got.message), { state: got.state });
   }
   if (!got.files?.[0]) throw new Error('no picture came back');
-  // the job is let go by whoever files the piece or the take
+  // the job is let go by whoever files the piece (gen-loop-make.mjs), or
+  // by the take's own caller, through `stored`
+  const paidRecords = got.record ? [got.record] : [];
   return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6,
-    paidRecords: got.record ? [got.record] : [], stored: got.stored };
+    paidRecords, stored: () => letGo(paidRecords) };
 }

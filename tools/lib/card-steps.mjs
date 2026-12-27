@@ -24,6 +24,7 @@ import { cardExpandStep } from './card-expand-step.mjs';
 import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
 import { onCardPath } from './card-path.mjs';
+import { papersUnread } from './needed-file.mjs';
 import { allowance } from './website-steps.mjs';
 import { stateOf } from './website-state.mjs';
 
@@ -108,6 +109,9 @@ export async function runCardStep(step, ctx) {
   if ((order.signed ?? []).includes(step)) {
     return { ok: true, note: `${step} already filed` };
   }
+  // no seat is asked on papers that cannot all be read
+  const unread = papersUnread(ctx.file, ctx.jobNumber);
+  if (unread.length) return fail('not-connected', unread.join('; '));
   const may = allowance(order, step);
   if (!may.ok) return fail('not-connected', may.reason);
   const at = stateOf(order, ctx.file).step;

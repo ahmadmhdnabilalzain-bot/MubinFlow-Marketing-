@@ -251,8 +251,10 @@
    "confirm": "the judge reads each new version: settled or open",
    "sites": [
     "tools/lib/made-talk.mjs",
+    "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
-    "tools/lib/gen-loop.mjs"
+    "tools/lib/gen-loop.mjs",
+    "tools/talk-probes/make-judge-take.mjs"
    ]
   },
   {
@@ -405,7 +407,8 @@
    "opener": "the page reviewer",
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
+   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs",
+    "tools/lib/page-review-code.mjs"]
   },
   {
    "id": "copy-review",
@@ -625,7 +628,8 @@
     "tools/lib/talk-ruling.mjs",
     "tools/lib/talk-second.mjs",
     "tools/lib/talk-seat.mjs",
-    "tools/lib/talk-seats.mjs"
+    "tools/lib/talk-seats.mjs",
+    "tools/talk-probes/app-judging.mjs"
    ]
   },
   {
@@ -1172,6 +1176,19 @@
  ],
  "noTalk": [
   {
+    "why": "the tests' harness for the step-record roads; stand-ins only",
+    "files": ["tools/lib/told-testkit.mjs"]
+   },
+   {
+    "why": "the walk's planted kind that never ends; the walk goes red",
+    "files": ["tools/talk-probes/forever.mjs"]
+   },
+   {
+    "why": "asks a judge again through the caller's own door",
+    "files": ["tools/lib/unread-ask.mjs",
+      "tools/lib/social-order-judge.mjs", "tools/judge-walk-testkit.mjs"]
+  },
+  {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
     "files": ["tools/lib/stand-in-ask.mjs"]
   },
@@ -1258,6 +1275,7 @@
     "packages/intake-reader/src/sdk-see.ts",
     "packages/runner/src/sdk-session.ts",
     "tools/lib/bar-keep.mjs",
+    "tools/lib/paid-pictures.mjs",
     "tools/lib/cache-check-live.mjs",
     "tools/lib/cache-check-static.mjs",
     "tools/lib/call-size.mjs",
@@ -1478,6 +1496,8 @@
     "tools/talk-probes/ruled-hand-over.mjs",
     "tools/talk-probes/ruled-ideas.mjs",
     "tools/lib/concept-testkit.mjs",
+    "tools/lib/told-testkit.mjs",
+    "tools/talk-probes/forever.mjs",
     "tools/lib/held-loops-testkit.mjs",
     "tools/lib/gen-loop-open-testkit.mjs",
     "tools/lib/motion-model-testkit.mjs",
