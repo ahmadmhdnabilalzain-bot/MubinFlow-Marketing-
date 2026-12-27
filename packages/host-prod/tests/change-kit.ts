@@ -36,7 +36,7 @@ function orderFile(paid: boolean) {
 }
 
 export async function changeWorld(makers: object = {}, flow?: unknown,
-  paid = true) {
+  paid = true, order0?: string) {
   const clock = hand();
   const h = await host(await freshDb(), { now: clock });
   const s = h.ports.store, at = h.time.iso();
@@ -55,7 +55,7 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
       version: 1, builtFrom: [{ artifact: "client-brief", version: 1 }] },
     body: f["body"] } as never);
   if (!put.ok) throw new Error(put.message);
-  const file = orderFile(paid);
+  const file = order0 ?? orderFile(paid);
   const tools = (await loadTools())!;
   const order: OrderDeps = { tools, jobsRoot: jobs, makers, flow,
     files: (c) => (c === CLIENT ? { [JOB]: file } : {}) };
@@ -65,15 +65,20 @@ export async function changeWorld(makers: object = {}, flow?: unknown,
     clock.add(10 * 60_000);
     return runnerTick(h, steps(), "w");
   };
+  const day = async () => {
+    clock.add(24 * 3_600_000);
+    return runnerTick(h, steps(), "w");
+  };
   const ask = async (words: string) => marketingAdjustmentAsked({ store: s,
     now: h.time.iso }, CLIENT, JOB, { kind: "client", id: "noor" }, words,
     undefined, undefined, [`say-${words}`]);
   const held = () => (JSON.parse(fs.readFileSync(file, "utf8")).approvals
-    ?? []) as { matter: string; to: string; why: string }[];
+    ?? []).filter((r: { kind?: string }) => r.kind === "held") as
+    { matter: string; to: string; why: string }[];
   const rounds = async () => {
     const r = await s.list(CLIENT, "job-adjustment");
     return r.ok ? r.records.map((x) => x.record) : [];
   };
   const readOrder = () => JSON.parse(fs.readFileSync(file, "utf8"));
-  return { h, s, file, tick, ask, held, rounds, order: readOrder };
+  return { h, s, file, tick, day, clock, ask, held, rounds, order: readOrder };
 }

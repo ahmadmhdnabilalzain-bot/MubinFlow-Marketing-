@@ -65,8 +65,14 @@ async function fault(at, paid) {
   }
 }
 
-export function yesCases(name) {
-  test(`${name}: one yes, a cut at every write, one send`, async () => {
+/** The cuts of `writes` that part `part` of `of` makes: every `of`th. */
+export const cutsOf = (writes, part, of) => Array.from({ length: writes },
+  (_, i) => i + 1).filter((at) => (at - 1) % of === part);
+
+/** `part` of `of` where one file would run too long
+ * (paid-yes-parts.test.mjs holds the parts to every write). */
+export function yesCases(name, part = 0, of = 1) {
+  test(`${name}: one yes, a cut at every write, one send`, async (t) => {
     under = name;
     const root = await said();
     const before = submits(log(root));
@@ -76,8 +82,12 @@ export function yesCases(name) {
     // a yes is one send; the 3D model still has its mesh to buy
     assert.equal(paid, name === 'model3d' || name === 'logo' ? 2 : 1);
     fs.rmSync(root, { recursive: true, force: true });
-    const bad = (await each(clean.writes, (at) => fault(at, paid)))
+    const cuts = cutsOf(clean.writes, part, of);
+    assert.ok(cuts.length > 0, 'no write was reached');
+    const bad = (await each(cuts.length, (n) => fault(cuts[n - 1], paid)))
       .filter(Boolean);
+    t.diagnostic(`${name}: ${cuts.length} of ${clean.writes} writes (part ${
+      part + 1} of ${of})`);
     assert.deepEqual(bad, [], `${clean.writes} writes`);
   });
 }

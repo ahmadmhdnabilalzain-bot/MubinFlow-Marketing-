@@ -1427,6 +1427,7 @@
       "bad-period": "Give the day the plan starts and how many days it runs.",
       "past-start": "The plan cannot start before today.",
       "bad-tier": "That tier cannot be ordered.",
+      "service-not-picked": "Which service is this order for?",
       "already-paid": "This package is paid.",
       "order-replaced": "Dates changed: old page closed. Pay this order.",
       "other": "Something did not work. Please try again.",
