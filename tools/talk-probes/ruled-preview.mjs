@@ -6,14 +6,21 @@ import path from 'node:path';
 import { previewTalk } from '../lib/preview-talk.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { step } from './plant.mjs';
+import { makes, seesNew, step, walking } from './plant.mjs';
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-preview-'));
   const ask = counted(async (q) => {
     const t = `${q.system}${q.task}`;
     if (/"confirmed"/.test(t)) return { text: had('I have it.') };
-    return { text: /"stands"/.test(t) ? ruled('No more pictures.')
+    if (/"stands"/.test(t)) return { text: ruled('No more pictures.') };
+    // on the walk: the writer told the ruling says what is made in its
+    // place, and the director's yes is only to words that carry it
+    if (walking() && t.includes('"settled"')) {
+      return { text: JSON.stringify({ settled: seesNew(q),
+        words: seesNew(q) ? 'That takes its place.' : 'Nothing is new.' }) };
+    }
+    return { text: makes(q) ? `A still of the cup alone.${makes(q)}`
       : 'The hand is cut off.' };
   });
   const talk = previewTalk({ dir, job: 'INT-x', concept: 'a', ask });

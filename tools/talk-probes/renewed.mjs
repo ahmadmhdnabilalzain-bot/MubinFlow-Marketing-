@@ -32,7 +32,7 @@ function swapped(v, [from, to]) {
 
 /** Probes whose stand-in maker makes its own new work: left as made. */
 const OWN = new Set(['interaction-score', 'rule-read',
-  'card-preview', 'film-seats']);
+  'card-preview', 'film-seats', 'ruled-preview']);
 /** `v` as new work, shaped as it came; `shaped` puts a read reply back. */
 export function renewed(v, n, shaped) {
   const probe = process.argv[2];
