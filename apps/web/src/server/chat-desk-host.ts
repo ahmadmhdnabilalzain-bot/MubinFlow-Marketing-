@@ -4,7 +4,7 @@
 import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import {
-  marketingKeyedId, marketingUseLineFinder,
+  marketingHeldAlarm, marketingKeyedId, marketingUseLineFinder,
 } from "@payroll/marketing/marketing";
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
@@ -34,24 +34,27 @@ async function judge(text: string, client: string) {
 /** One alert for each `id` in the host's book, which our screens list and
  * a restart keeps: the notices' own list lives in memory. A host that
  * keeps files has no book: the log and the health address say it. */
-async function alert(id: string, client: string | null, subject: string,
-  message: string) {
+async function alert(id: string, subject: string, message: string) {
   const book = (await kit()).prod?.alerts.book;
   // one for one cause and day (Gulf time), across restarts
   const day = new Date(Date.now() + 4 * 3_600_000).toISOString();
   const key = `work-stopped:${id}:${day.slice(0, 10)}`;
   if (!book || await book.get(key)) return;
   await book.put({ id: key, rule: "work-stopped", severity: "critical",
-    client, subject, message, raisedAt: new Date().toISOString(),
+    client: null, subject, message, raisedAt: new Date().toISOString(),
     sends: {} });
 }
 
 async function team(client: string, talk: string, cause: string) {
-  const k = await kit();
   console.error(`chat ${client}/${talk} keeps failing: ${cause}`);
-  await alert(`chat-talk:${client}/${talk}`, client, "chat talk stuck",
-    `chat ${client}/${talk} keeps failing: ${cause}`);
+  const k = await kit();
   const at = await k.ports.clock.now();
+  const now = at.ok ? at.instant : new Date().toISOString();
+  // the one held row of this chat, on the Account Manager's list
+  if (!await marketingHeldAlarm(k.ports.store, client, `chat ${talk}`,
+    "your chat with us",
+    `chat ${client}/${talk} keeps failing: ${cause}`.slice(0, 400), now,
+    "run")) console.error(`no held row for chat ${client}/${talk}`);
   const r = await k.ports.notify.put(client, { to: { kind: "operator" },
     kind: "to-read", refersTo: ["team-queue", "chat-turn"],
     idempotencyKey: marketingKeyedId("chat-turn", client,
@@ -107,7 +110,7 @@ export function startChatDesk(): void {
     if (told) return;
     told = true;
     console.error(`chat desk stopped: ${cause}`);
-    void alert("chat-desk", null, "chat desk stopped", "The chat desk "
+    void alert("chat-desk", "chat desk stopped", "The chat desk "
       + `cannot move talks, so held replies wait: ${cause}`).catch((e) => {
       told = false;
       console.error(`chat desk alert not sent: ${String(e)}`);

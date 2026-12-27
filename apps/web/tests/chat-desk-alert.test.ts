@@ -14,11 +14,28 @@ const book = { get: async (id: string) => kept.get(id),
   put: async (a: Row) => { kept.set(a.id, a); },
   list: async () => [...kept.values()] };
 let ticks = 0;
+// the client's alarms: the Account Manager's list
+type Alarm = { kind: string; subject: string; owner?: string };
+const alarms = new Map<string, Alarm>();
+const no = { ok: false, code: "not-found", message: "none" };
+const store = {
+  create: async (c: string, _k: string, a: Alarm) => {
+    const key = `${c}/${a.subject}`;
+    if (alarms.has(key)) return { ok: false, code: "exists", message: "" };
+    alarms.set(key, a);
+    return { ok: true };
+  },
+  get: async (c: string, _k: string, id: string) => {
+    const a = alarms.get(`${c}/${id.replace("talk-held/", "")}`);
+    return a ? { ok: true, record: a, version: 1 } : no;
+  },
+  update: async () => ({ ok: true }),
+  list: async () => ({ ok: true, records: [] }) };
 let team: DeskDeps["team"];
 
 vi.mock("../src/server/host", () => ({ kit: async () => ({
   prod: { alerts: { book } },
-  ports: { clock: { now: async () => ({ ok: true,
+  ports: { store, clock: { now: async () => ({ ok: true,
     instant: new Date().toISOString() }) },
   notify: { put: async () => ({ ok: true }) } } }) }));
 vi.mock("../src/server/desk-health", async (real) => ({
@@ -67,10 +84,14 @@ describe("what our team is told", () => {
         .toEqual(["chat desk stopped"]);
     }, 40_000);
 
-  it("keeps a failing talk's row there too", async () => {
-    await team("demo", "website", "its record is broken");
-    await team("demo", "website", "its record is broken");
-    expect((await book.list()).filter((a) => a.client === "demo"))
-      .toMatchObject([{ subject: "chat talk stuck" }]);
-  });
+  it("gives a failing talk one held row, the Account Manager's",
+    async () => {
+      await team("demo", "website", "its record is broken");
+      await team("demo", "website", "its record is broken");
+      expect([...alarms.values()]).toMatchObject([{ kind: "talk-held",
+        subject: "chat website", owner: "account-manager" }]);
+      // that row is the one: nothing beside it on the owner's screen
+      expect((await book.list()).filter((a) => a.client === "demo"))
+        .toEqual([]);
+    });
 });
