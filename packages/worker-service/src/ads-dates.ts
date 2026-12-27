@@ -24,7 +24,7 @@ async function ask(r: AdsRun, place: string, d: AdsDates, why: string) {
 /** The new days are on the plan and the client's page. */
 async function moved(r: AdsRun, pp: AdsPlatformPlan, d: AdsDates) {
   await heard(r, `dates-${pp.platform}`);
-  if (Object.keys(r.s.launched).length === 0) {
+  if (Object.keys(r.s.launched).every((x) => x === pp.platform)) {
     r.s.plan!.startDate = d.startDate;
   }
   (r.s.starts ??= {})[pp.platform] = d.startDate;

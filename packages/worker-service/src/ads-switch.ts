@@ -16,7 +16,7 @@ import {
   AnswerLost, StartRefused, type AdsBuilt, type AdsMend, type AdsMoneyApproval,
   type AdsPlatform, type AdsPorts, type AdsSeen,
 } from "./ads-ports";
-import { COLL, type AdsState } from "./ads-core";
+import { COLL, gulfDate, type AdsState } from "./ads-core";
 import type { JobEnv } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -33,6 +33,8 @@ export type Switch = { client: string; order: string;
   observed: AdsSeen;
   /** Stored before a start; cleared when the platform says otherwise. */
   starting?: string;
+  /** The first day its dates are good for: not started after it. */
+  from?: string;
   /** When it first counted as live. */
   ran?: string;
   /** We asked a pause and have not seen it live since. */
@@ -132,6 +134,7 @@ async function caughtUp(e: JobEnv, s: Switch) {
     switchKey(s.client, s.order, s.built.campaignId));
   if (!now) return;
   s.holds = now.holds;
+  if (now.from !== undefined) s.from = now.from;
   if (now.approval) s.approval = now.approval;
   else delete s.approval;
   if (now.unlinked && s.observed !== "live") s.unlinked = now.unlinked;
@@ -143,6 +146,9 @@ async function call(e: JobEnv, p: Doors, s: Switch,
   if (s.intent?.do !== to) s.intent = { do: to, id: randomUUID() };
   await caughtUp(e, s);
   if (to === "live" && wanted(s) !== "live") return;
+  // days already running out: the order moves them first, then starts
+  if (to === "live" && !s.ran && s.from !== undefined
+    && gulfDate(at) > s.from) return;
   // nothing of ours starts while the client's lower budget is not met
   if (to === "live" && (await e.records.get<AdsState>(COLL,
     `${s.client}/${s.order}`))?.overBudget) return;

@@ -11,7 +11,8 @@ import type { AdsBuilt, AdsPlatform } from "./ads-ports";
 import type { AdsGo } from "./ads-order-plan";
 import { renew } from "./ads-order-build";
 import {
-  countsLive, over, settle, switchBuilt, wanted, want, type Switch,
+  countsLive, over, settle, SWITCH, switchBuilt, switchKey, wanted, want,
+  type Switch,
 } from "./ads-switch";
 import {
   clearMatter, fileMatter, freed, spendMark,
@@ -49,6 +50,14 @@ async function mayStart(r: AdsRun, built: AdsBuilt) {
     + `/ads-${built.platform}/switch-${built.campaignId}`);
 }
 
+/** True only where the platform has said it runs, now or before. */
+async function running(r: AdsRun, built: AdsBuilt) {
+  const s = await r.e.records.get<Switch>(SWITCH,
+    switchKey(r.client, r.order, built.campaignId));
+  return s?.ran !== undefined || await r.p.run.status?.(r.client, r.order,
+    built.platform, built.campaignId).catch(() => "unknown") === "live";
+}
+
 /** Counts a start that failed with nothing anyone else is asked to mend. */
 function startTried(r: AdsRun, x: AdsPlatform, s: Switch | undefined) {
   const place = `start-${x}`;
@@ -81,7 +90,9 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
   let all = true, there = false;
   for (const pp of p.platforms) {
     const built = r.s.built[pp.platform]!;
-    if (!r.s.launched[pp.platform] && !await fullDays(r, pp, built)) {
+    // "launched" may only mean a start was tried: the platform's own
+    // answer says whether the days are already running
+    if (!await running(r, built) && !await fullDays(r, pp, built)) {
       all = false;
       r.s.held[pp.platform] = ["its days are not moved yet"];
       continue;
@@ -94,7 +105,11 @@ export async function launch(r: AdsRun): Promise<AdsGo> {
     }
     await switchBuilt(r.e, r.client, r.order, built);
     await want(r.e, r.client, r.order, built.campaignId,
-      (s) => { s.approval = m; });
+      (s) => {
+        s.approval = m;
+        s.from = r.s.starts?.[pp.platform] ?? r.s.builtFor?.start
+          ?? p.startDate;
+      });
     const s = await settle(r.e, r.p, r.client, r.order, built.campaignId,
       r.at);
     if (s && (s.ran || countsLive(s))) {
