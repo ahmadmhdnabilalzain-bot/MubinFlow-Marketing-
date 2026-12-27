@@ -12,6 +12,7 @@ import { lockedPick, storePicks, takeLockedPick } from
 import { approvedPictures, fileSha } from './lib/build-match.mjs';
 import { runBound } from './lib/website-steps.mjs';
 import { SEQUENCE } from './lib/website-state.mjs';
+import { conceptFingerprint } from './lib/concept-fingerprint.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 
 register();
@@ -207,3 +208,13 @@ for (const [name, previews, older] of [['two previews were made', true,
     assert.equal(read(r.file).picks.at(-1).print, undefined);
   });
 }
+
+// the tools' fingerprint of a concept set is the contract's own
+test('a concept set with layout and palette prints as the contract',
+  async () => {
+    const { marketingConceptFingerprint } = await import(
+      '../packages/contract/src/marketing-landing-concepts.ts');
+    const set = [{ id: 'c1', status: 'approved', headline: 'h',
+      layout: ['a', 'b'], palette: ['ink'], pagePicture: { prompt: 'p' } }];
+    assert.equal(conceptFingerprint(set), marketingConceptFingerprint(set));
+  });

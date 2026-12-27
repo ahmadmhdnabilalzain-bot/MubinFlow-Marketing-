@@ -1,6 +1,6 @@
 // The fingerprint of a concept set. A leaf of its own, so a seed that
 // only names the set loads nothing that reaches the talks.
-const list = (v) => (Array.isArray(v) ? v : []);
+const arr = (v) => (Array.isArray(v) ? v : []);
 
 /** The fingerprint of the approved set, the same as the contract's
  * (cyrb53 over the five as shown): a changed concept changes it. */
@@ -8,7 +8,7 @@ export function conceptFingerprint(list) {
   const text = [...list].filter((c) => c.status === 'approved')
     .sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id,
       c.centralIdea, c.headline, c.message, c.leadBelief, c.statement,
-      c.lookAndFeel, list(c.layout).join('>'), list(c.palette).join(','),
+      c.lookAndFeel, arr(c.layout).join('>'), arr(c.palette).join(','),
       c.heroTreatment, c.pagePicture?.prompt].join('|')).join('\n');
   let h1 = 0xdeadbeef;
   let h2 = 0x41c6ce57;
