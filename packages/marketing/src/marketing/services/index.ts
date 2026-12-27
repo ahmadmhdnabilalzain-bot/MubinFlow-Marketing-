@@ -184,6 +184,7 @@ export * from "./concept-chat";
 export * from "./scene-chat";
 export * from "./help-ticket";
 export * from "./support-entry";
+export * from "./support-promise";
 export * from "./support-answer";
 export * from "./operator-books";
 export * from "./own-order";

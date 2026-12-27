@@ -26,6 +26,8 @@ export const MarketingSupportEntry = z.strictObject({
   email: z.email().max(254),
   /** The order it is about, when the sender named one. */
   order: text(1, 80).optional(),
+  /** The help ticket raised with it, closed with it. */
+  ticket: text(1, 80).optional(),
   message: text(1, 2000),
   lang: Lang,
   at: Timestamp,

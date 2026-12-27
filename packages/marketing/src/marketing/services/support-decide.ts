@@ -9,6 +9,7 @@ import {
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStore } from "../ports/store";
+import { marketingSupportSettled } from "./support-close";
 
 export type MarketingDecision =
   | { kind: "approve" | "decline" }
@@ -35,6 +36,8 @@ export async function marketingDecide(env: Env, i: { client: string;
     "this decision was answered already");
   const e = await env.store.get(i.client, "support-entry", d.record.entry);
   if (!e.ok) return marketingRefuse("not-found", "the entry is gone");
+  if (e.record.state === "closed") return marketingRefuse("already-decided",
+    "the matter was answered and closed already");
   const text = i.kind === "reply"
     ? { en: one(i.en), ar: one(i.ar) } : WORDS[i.kind];
   if (!text.en || !text.ar) return marketingRefuse("invalid-input",
@@ -57,5 +60,8 @@ export async function marketingDecide(env: Env, i: { client: string;
   });
   if (!done.ok) return marketingRefuse(done.code === "exists"
     ? "already-decided" : "store-failed", done.message);
+  // the entry, its ticket and its rows close with the answer; a write
+  // that fails is made good by the next pass of the promise clock
+  await marketingSupportSettled(env.store, e.record, answer.at);
   return marketingOk({ answer });
 }

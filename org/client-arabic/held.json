@@ -24,6 +24,12 @@
     "is no refund. To go ahead, please place a new order."
    ]
   },
+  "support-answer": {
+   "stillWorking": [
+    "We are still working on your message. We will write to you as soon ",
+    "as we have the answer."
+   ]
+  },
   "support-entry": {
    "ackChat": [
     "We have your message and will reply here."

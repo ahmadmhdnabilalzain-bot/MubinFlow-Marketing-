@@ -38,6 +38,8 @@ export type MarketingSupportInput = {
   /** Who is asking: the signed-in person, or the visitor's network. */
   visitor: string;
   order?: string | undefined; message: string; lang: "en" | "ar";
+  /** The help ticket raised with it. */
+  ticket?: string | undefined;
   /** Written in an order's chat: it is answered there, not by mail. */
   chat?: true | undefined };
 
@@ -64,7 +66,8 @@ export async function marketingFileSupport(env: MarketingSupportEnv,
       + String(all.records.length + 1 + tries).padStart(4, "0");
     const parsed = Entry.safeParse({ id, client, signedIn: i.client !== null,
       topic: i.topic, email: i.email, ...(i.order ? { order: i.order }
-        : {}), message, lang: i.lang, at: env.now(),
+        : {}), ...(i.ticket ? { ticket: i.ticket } : {}), message,
+      lang: i.lang, at: env.now(),
       matter: route.matter, seat: route.seat,
       escalatesTo: route.escalatesTo,
       forward: forwardTo ? "queued" : "no-address", state: "open" });

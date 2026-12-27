@@ -322,9 +322,9 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
   // The help widget's tickets (LEDGER 4np), written once.
-  "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
+  "help-ticket": def(MarketingHelpTicket, (r) => r.id),
   // The support page's entries (LEDGER 4rm), written once.
-  "support-entry": def(MarketingSupportEntry, (r) => r.id, true),
+  "support-entry": def(MarketingSupportEntry, (r) => r.id),
   "support-reply": def(MarketingSupportReply, (r) => r.id, true),
   // What needs the owner's decision (refund, price, exception; 4td).
   "owner-decision": def(MarketingOwnerDecision, (r) => r.id, true),

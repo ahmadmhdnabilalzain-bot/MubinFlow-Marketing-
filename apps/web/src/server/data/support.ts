@@ -19,7 +19,9 @@ export type SupportIn = { topic: string; email?: string | undefined;
   /** A visitor's network address; a signed-in person is themselves. */
   visitor?: string | undefined;
   /** Written in an order's chat: counted apart from the support page. */
-  chat?: true };
+  chat?: true;
+  /** The help ticket raised with it. */
+  ticket?: string | undefined };
 
 /** A conversation runs longer than a form: this many times its counts,
  * still bounded, as each message is drafted and checked. */
@@ -68,6 +70,7 @@ export async function fileSupport(seat: Seat | null, client: string | null,
   { client: seat ? client : null, topic, email, order,
     visitor: seat?.signer.userId ?? i.visitor ?? "local",
     message: i.message.trim(), lang: i.lang,
-    ...(i.chat ? { chat: true as const } : {}) });
+    ...(i.chat ? { chat: true as const } : {}),
+    ...(i.ticket ? { ticket: i.ticket } : {}) });
   return r.ok ? yes({ ref: r.entry.id }) : no(r.code, r.message);
 }
