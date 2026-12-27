@@ -5,7 +5,8 @@
 // tools' own: no second one.
 import fs from "node:fs";
 import path from "node:path";
-import { marketingHeldAlarm } from "@payroll/marketing/marketing";
+import { marketingHeldAlarm, marketingHeldOver }
+  from "@payroll/marketing/marketing";
 import { clientFolders } from "../../../tools/lib/chat-folder.mjs";
 import { hasOpenChat, settleChatTalks }
   from "../../../tools/lib/chat-settle.mjs";
@@ -18,6 +19,18 @@ import { eachClient } from "./each-client";
 export type ChatSeats = { ask?: unknown; config?: unknown };
 
 const SIX_HOURS = 6 * 3_600_000;
+
+/** A row stored under the old name, with the hours in it, ends where the
+ * matter's one row now stands. */
+async function closeOld(h: ProdHost, client: string, start: string) {
+  const l = await h.ports.store.list(client, "alarm", (a) =>
+    a.subject.startsWith(start) && a.matter === undefined && !a.closedAt);
+  if (!l.ok) throw new Error(l.message);
+  for (const { record } of l.records) {
+    await marketingHeldOver(h.ports.store, client, record.subject,
+      "told on the matter's one row", h.time.iso());
+  }
+}
 
 async function run(h: ProdHost, client: string, dir: string,
   chat: ChatSeats | undefined) {
@@ -35,6 +48,7 @@ async function run(h: ProdHost, client: string, dir: string,
       `client ${client}: ${row.why}${stuck && again
         ? ` (held ${again * 6} hours)` : ""}`, row.at, "run", undefined,
       undefined, undefined, undefined, row.order, row.matter);
+    await closeOld(h, client, `run ${row.order} ${row.matter} held `);
   }
 }
 

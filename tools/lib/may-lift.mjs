@@ -10,13 +10,21 @@ import { objectOf, saidWords } from './strict-answer.mjs';
 export const TASTE_KINDS = Object.freeze(['composition', 'light', 'colour',
   'style', 'crop', 'mood']);
 export const HARD_KINDS = Object.freeze(Object.keys(HARD_WORDS));
+/** Hard kinds only a seat can name: no word list finds them in prose. */
+export const SEEN_KINDS = Object.freeze(['fact', 'safety']);
+/** Every kind a finding may name. */
+export const KINDS = Object.freeze([...TASTE_KINDS, ...HARD_KINDS,
+  ...SEEN_KINDS]);
+/** What the two that need it mean. */
+export const SEEN_NOTE = 'fact is a wrong date, phone, number, shop name or '
+  + 'opening hours; safety is a wrong or missing allergen or a health matter.';
 
 /** What a reviewer's task says of its findings. */
 export const FINDINGS_NOTE = 'When you return it, list every finding on a '
   + 'line of its own before the verdict line, exactly: Findings: {"findings": '
   + '[{"finding": "…", "kind": "…"}]}, one reason a finding, and nothing '
   + 'after it there. kind is one of: '
-  + `${[...TASTE_KINDS, ...HARD_KINDS].join(', ')}.`;
+  + `${KINDS.join(', ')}. ${SEEN_NOTE}`;
 
 const taste = (x) => TASTE_KINDS.includes(x?.kind);
 
@@ -75,7 +83,8 @@ export function findingsOf(review) {
 
 const NEEDS = [
   [['real-person', 'age', 'consent'], 'a make without that person'],
-  [['price-offer', 'text-arabic', 'claim'], 'a corrected make']];
+  [['price-offer', 'text-arabic', 'claim', ...SEEN_KINDS],
+    'a corrected make']];
 
 const needsOf = (hard) => {
   const found = NEEDS.filter(([kinds]) => hard.some((f) => kinds

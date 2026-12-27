@@ -11,7 +11,7 @@ export type MarketingRecipient = MarketingInboxItem["to"];
 
 /** Why Notify refused. */
 export type MarketingNotifyCode =
-  | "invalid-input" | "not-found" | "client-mismatch";
+  | "invalid-input" | "not-found" | "client-mismatch" | "store-failed";
 
 type R<T extends object> = Promise<MarketingAnswer<T, MarketingNotifyCode>>;
 
