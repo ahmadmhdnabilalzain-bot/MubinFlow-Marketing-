@@ -1,0 +1,78 @@
+// The answers a person may press on a row, by what the row is, and the
+// answer each press stands for. Every open held row takes words.
+import type { MarketingAlarm } from "@payroll/contract";
+import {
+  marketingDeclaredRow, marketingNeedsGoOn, marketingRound,
+} from "./figures-learning";
+import {
+  marketingClosedByHand, marketingHeldByTwo, marketingRoundRow,
+} from "./consent-row";
+import { MARKETING_DATE_ROW } from "./date-row";
+import { marketingTakeRow } from "./orchestrator-keep";
+
+export type MarketingRowPress = "goOn" | "settled" | "stop" | "go-on"
+  | "remake" | "do-not-send" | "date" | "words";
+export type MarketingRowButton = { press: MarketingRowPress;
+  /** Pressing buys the piece once more. */
+  paid: boolean };
+
+/** Settling such a row tells the client: theirs may be a written line. */
+export const marketingRowTells = (a: MarketingAlarm) =>
+  /^(maker|unmade|held|sent back) /.test(a.subject);
+
+const button = (press: MarketingRowPress, paid = false) => ({ press, paid });
+const BUY = button("goOn", true), DONE = button("settled");
+const STOP = button("stop");
+
+/** What a row takes beside words. */
+function choices(a: MarketingAlarm): MarketingRowButton[] {
+  const s = a.subject;
+  if (s.startsWith(MARKETING_DATE_ROW)) return [button("date")];
+  // a lost take's own card holds the press that buys
+  if (marketingTakeRow(s)) return [];
+  if (s.startsWith("film ") || marketingRoundRow(s)) return [BUY, DONE, STOP];
+  if (/ part-missing\//.test(s)) return [BUY, DONE, STOP];
+  if (marketingDeclaredRow(s)) {
+    return [...s.includes(" set-face/") ? [button("remake", true)] : [],
+      button("go-on"), STOP];
+  }
+  if (marketingNeedsGoOn(a)) {
+    const stopped = ["stop", "do-not-send"]
+      .includes(a.answer?.reply?.do ?? "");
+    return [BUY, ...stopped ? [] : [STOP]];
+  }
+  if (marketingHeldByTwo(s) || /^(held|sent back) /.test(s)) {
+    return [BUY, DONE];
+  }
+  if (a.shelf === "chat") return [button("do-not-send")];
+  return marketingClosedByHand(s) ? [DONE] : [];
+}
+
+export const marketingRowButtons = (a: MarketingAlarm):
+  MarketingRowButton[] => a.kind !== "talk-held" || a.closedAt !== undefined
+  ? [] : [...choices(a), button("words")];
+
+export type MarketingPressed = { words: string;
+  forClient?: string | undefined; date?: string | undefined;
+  /** The row's round as the person saw it. */
+  round?: number | undefined };
+
+/** The answer a press stands for, with the person's line. */
+export function marketingPressAnswer(press: MarketingRowPress,
+  p: MarketingPressed) {
+  const said = { kind: press === "stop" || press === "do-not-send"
+    ? "reason" as const : "action" as const, words: p.words,
+  ...p.forClient ? { forClient: p.forClient } : {} };
+  if (press === "goOn") {
+    return { ...said, goOn: true as const, round: p.round ?? 0 };
+  }
+  if (press === "settled") return { ...said, settled: true as const };
+  if (press === "date") return { ...said, date: p.date };
+  if (press === "words") return said;
+  return { ...said, reply: { do: press } };
+}
+
+/** What a person saw when they pressed: a second press finds it moved. */
+export const marketingRowSeen = (a: MarketingAlarm) => [a.closedAt ?? "",
+  a.answer?.at ?? "", a.goOns ?? 0, a.askings?.length ?? 0,
+  marketingRound(a), a.raisedAt, a.noted?.length ?? 0].join("|");

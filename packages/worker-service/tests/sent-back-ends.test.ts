@@ -120,7 +120,7 @@ describe("both managers silent, and a person answers the row", () => {
     // the road the team's screen takes
     const r = await m.store.transaction(CLIENT, (tx) => marketingAnswerRow(
       tx, CLIENT, held!, m.clock.at(), "operations-manager",
-      marketingPressAnswer("goOn", "Run it again.")));
+      marketingPressAnswer("goOn", { words: "Run it again." })));
     expect(r.ok).toBe(true);
     await days(m, 2);
     expect(await runsOf(m, "copy-deliverable")).toBe(4);

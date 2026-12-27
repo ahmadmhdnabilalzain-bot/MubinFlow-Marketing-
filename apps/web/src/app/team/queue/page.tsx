@@ -23,10 +23,7 @@ export default async function TeamQueue({ searchParams }:
   const refusal = q["e"] === "refused" ? await refusalKept() : null;
   const closed = q["view"] === "closed";
   const takes = closed ? [] : await lostTakes(seat);
-  // a lost take has its own card, with the button that answers it
-  const rows = closed ? [] : (await openRows(seat))?.filter((r) =>
-    !takes?.some((t) => t.client === r.client && t.subject === r.subject))
-    ?? null;
+  const rows = closed ? [] : await openRows(seat);
   const list = (all ?? []).filter((i) => closed
     === (i.state === "done" || i.state === "released")
     && (!q["client"] || i.client === q["client"]));

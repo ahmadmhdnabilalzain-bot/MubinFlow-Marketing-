@@ -6,7 +6,8 @@ import {
   marketingRowAtPerson, marketingRowOpen,
 } from "@payroll/engine/marketing";
 import {
-  marketingRowButtons, marketingRowSeen, marketingRowTells,
+  marketingRound, marketingRowButtons, marketingRowSeen,
+  marketingRowTells,
   type MarketingRowButton,
 } from "@payroll/marketing/marketing";
 import { kit } from "../host";
@@ -20,7 +21,11 @@ export type OpenRow = { client: string; subject: string;
   /** What was said on it so far; it stays open until it is closed. */
   said: string | null; seen: string; presses: MarketingRowButton[];
   /** Answering it may tell the client. */
-  tells: boolean };
+  tells: boolean; round: number;
+  /** Words kept on it that answered nothing, with who and when. */
+  noted: { by: string; at: string; words: string }[];
+  /** A date row's offered slot, as its field takes it. */
+  offered: string };
 
 const ORDER = /\b(C-\d{4}-J\d{3}|INT-[\w-]+|J-[\w-]+)/;
 /** Our own matters are filed under this client. */
@@ -34,7 +39,10 @@ const shown = (client: string, a: MarketingAlarm,
   words: [a.words, ...(a.askings ?? []).map((x) => x.words)]
     .filter((x): x is string => Boolean(x)),
   said: a.answer?.words ?? null, seen: marketingRowSeen(a),
-  presses: marketingRowButtons(a), tells: marketingRowTells(a) });
+  presses: marketingRowButtons(a), tells: marketingRowTells(a),
+  round: marketingRound(a), noted: a.noted ?? [],
+  offered: a.offered ? new Date(Date.parse(a.offered) + 4 * 3_600_000)
+    .toISOString().slice(0, 16) : "" });
 
 /** The open rows, the oldest first; null when they cannot be read. */
 export async function openRows(seat: Seat): Promise<OpenRow[] | null> {

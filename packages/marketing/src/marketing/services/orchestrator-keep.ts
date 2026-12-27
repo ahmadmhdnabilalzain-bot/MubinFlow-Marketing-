@@ -33,6 +33,11 @@ export const marketingRunSubject = (task: string) => `run ${task}`;
 export const marketingRunRow = (subject: string) =>
   subject.startsWith(marketingRunSubject(""));
 
+/** A take whose result never reached the file: a run's row that names no
+ * step of an order. Only a person answers it, since a yes may buy twice. */
+export const marketingTakeRow = (subject: string) =>
+  marketingRunRow(subject) && !subject.includes("/");
+
 export const marketingRunInstant = async (p: Ports) => {
   const now = await p.clock.now();
   return now.ok ? now.instant : "1970-01-01T00:00:00.000Z";

@@ -230,6 +230,12 @@ describe("a lost take's row", () => {
     const a = await h.host.call("alarm_answer", { client: CLIENT,
       kind: "talk-held", subject: row.subject, answer: { kind: "action",
         words: "Run it once more, please." } });
-    expect(a.ok).toBe(false);
+    // the words are kept, and the tool says who decides
+    expect(a).toMatchObject({ ok: true, output: { answered: false,
+      stillNeeded: expect.stringContaining("only a person decides") } });
+    const goOn = await h.host.call("alarm_answer", { client: CLIENT,
+      kind: "talk-held", subject: row.subject, answer: { kind: "action",
+        words: "Run it once more, please.", goOn: true } });
+    expect(goOn.ok).toBe(false);
   });
 });

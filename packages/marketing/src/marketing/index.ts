@@ -16,5 +16,7 @@ export { marketingReleaseDocument }
   from "./services/queue-document";
 export * from "./services/orchestrator-consult";
 export * from "./services/talks-a";
-export { marketingRunRow } from "./services/orchestrator-keep";
+export {
+  marketingRunRow, marketingTakeRow,
+} from "./services/orchestrator-keep";
 export * from "./services/take-press";

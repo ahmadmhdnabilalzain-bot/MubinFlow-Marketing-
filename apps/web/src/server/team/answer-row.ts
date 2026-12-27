@@ -2,8 +2,8 @@
 // the account manager's answer takes. A team seat only; a press on a row
 // that moved since it was shown does nothing.
 import {
-  marketingAnswerRow, marketingOk, marketingPressAnswer,
-  marketingReasonUnfit,
+  marketingAnswerRow, marketingNoteAlarm, marketingOk,
+  marketingPressAnswer, marketingReasonUnfit,
   marketingRowButtons, marketingRowSeen, type MarketingRowPress,
 } from "@payroll/marketing/marketing";
 import { kit } from "../host";
@@ -13,8 +13,13 @@ import { isTeamSeat } from "./access";
 export type RowPress = { client: string; subject: string; press: string;
   words: string; seen: string;
   /** What the client reads; empty for the usual line. */
-  forClient?: string };
-export type Answered = { is: "ok" | "refused" | "moved" | "no-words"
+  forClient?: string;
+  /** A "new date" row: `YYYY-MM-DDTHH:mm`, Gulf time. */
+  date?: string;
+  /** The row's round as it was shown. */
+  round?: number };
+export type Answered = { is: "ok" | "noted" | "refused" | "moved"
+  | "no-words"
   | "unfit" | "failed";
   /** The tool's own reason for a refusal. */
   why?: string };
@@ -41,13 +46,23 @@ export async function answerRow(seat: Seat, p: RowPress):
       const press = marketingRowButtons(row)
         .find((b) => b.press === p.press)?.press as MarketingRowPress;
       if (!press) { said.is = "refused"; return marketingOk({}); }
-      const w = await marketingAnswerRow(tx, p.client, row, now.instant,
-        row.escalatedAt ? "operations-manager" : "account-manager",
-        marketingPressAnswer(press, p.words.trim(), theirs));
-      said.is = w.ok ? "ok" : "refused";
-      if (!w.ok) said.why = w.message;
-      return w;
+      const by = row.escalatedAt ? "operations-manager" as const
+        : "account-manager" as const;
+      const w = await marketingAnswerRow(tx, p.client, row, now.instant, by,
+        marketingPressAnswer(press, { words: p.words.trim(),
+          forClient: theirs, round: p.round,
+          date: p.date ? `${p.date}:00+04:00` : undefined }));
+      if (w.ok && !w.refused) { said.is = "ok"; return w; }
+      said.why = w.ok ? w.refused! : w.message;
+      said.is = "refused";
+      // a note survives a refusal: the person's words stay on the row
+      const kept = w.ok ? w : await marketingNoteAlarm(tx, p.client,
+        row.kind, row.subject, now.instant, by, p.words.trim());
+      if (press === "words" && (kept.ok || "noted" in kept)) {
+        said.is = "noted";
+      }
+      return marketingOk({});
     });
-    return r.ok || said.is !== "ok" ? said : { is: "failed" };
+    return r.ok ? said : { is: "failed" };
   } catch { return { is: "failed" }; }
 }

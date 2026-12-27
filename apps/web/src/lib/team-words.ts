@@ -115,6 +115,8 @@ export const WORDS = {
   toAnswer: held("To answer"),
   aPerson: held("a person of the team"),
   saidOnIt: held("Said on it"),
+  noted: held("Noted, not an answer"),
+  newDate: held("The date it goes out (Gulf time)"),
   reasonLine: held("Your reason, in one line"),
   buysOnce: held("this buys the piece once more"),
   forClient: held("What the client reads (leave empty for the usual "
@@ -172,6 +174,7 @@ export const REFUSED: Record<string, L> = {
   moved: held("This row was answered or changed since the page was read; "
     + "nothing more was done."),
   refused: held("That answer is not taken for this row."),
+  noted: held("Your words are noted. The row stays open."),
   "no-words": held("Write your reason first."),
   unfit: held("The line for the client holds a word of ours. Put it in "
     + "their words."),
@@ -207,4 +210,6 @@ export const PRESSES = {
   "go-on": held("Let it go on"),
   remake: held("Make them again"),
   words: held("Send your answer"),
+  "do-not-send": held("Decide not to send"),
+  date: held("Set this date"),
 };

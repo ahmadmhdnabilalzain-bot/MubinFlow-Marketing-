@@ -2,7 +2,7 @@
 // row, and only a person answers it: the team's queue shows the row, and
 // one press allows one new take.
 import {
-  marketingOk, marketingPressTake, marketingRound, marketingRunRow,
+  marketingOk, marketingPressTake, marketingRound, marketingTakeRow,
 } from "@payroll/marketing/marketing";
 import { kit } from "../host";
 import type { Seat } from "../seat";
@@ -23,7 +23,7 @@ export async function lostTakes(seat: Seat): Promise<LostTake[] | null> {
     const out: LostTake[] = [];
     for (const client of all.clients) {
       const rows = await s.list(client, "alarm", (a) =>
-        marketingRunRow(a.subject) && a.closedAt === undefined
+        marketingTakeRow(a.subject) && a.closedAt === undefined
         && a.answer === undefined);
       if (!rows.ok) return null;
       out.push(...rows.records.map(({ record: a }) =>
@@ -39,7 +39,7 @@ export type Pressed = "allowed" | "closed" | "refused";
 /** The person's press. */
 export async function buyNewTake(seat: Seat, client: string,
   subject: string, round = 0): Promise<Pressed> {
-  if (!isTeamSeat(seat) || !marketingRunRow(subject)) return "refused";
+  if (!isTeamSeat(seat) || !marketingTakeRow(subject)) return "refused";
   try {
     const { ports } = await kit();
     const now = await ports.clock.now();

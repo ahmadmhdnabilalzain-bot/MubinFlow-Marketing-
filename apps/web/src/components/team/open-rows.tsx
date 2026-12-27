@@ -25,6 +25,10 @@ export function OpenRows({ all, lang, client, refusal }:
         className="app-t-body mt-2">{w}</blockquote>)}
       {r.said ? <p className="app-t-small mt-2" dir="auto">
         {say(WORDS.saidOnIt, lang)}: {r.said}</p> : null}
+      {r.noted.map((n) => <p key={`${n.at}${n.words}`} dir="auto"
+        className="app-t-small mt-1">{say(WORDS.noted, lang)}: {n.words}
+        {" "}(<bdi>{n.by}</bdi>, <time dateTime={n.at}>
+          {ago(n.at, Date.now(), lang)}</time>)</p>)}
       <p className="app-t-small mt-1 flex flex-wrap gap-x-3">
         <span>{say(WORDS.client, lang)}: <bdi>{r.client}</bdi></span>
         {r.order ? <span>{say(WORDS.order, lang)}: <bdi>{r.order}</bdi>
@@ -49,6 +53,7 @@ function RowAnswer({ row, lang, typed }:
     <input type="hidden" name="client" value={row.client} />
     <input type="hidden" name="subject" value={row.subject} />
     <input type="hidden" name="seen" value={row.seen} />
+    <input type="hidden" name="round" value={row.round} />
     <label className="app-t-label grid w-full gap-1">
       {say(WORDS.reasonLine, lang)}
       <Input name="words" required maxLength={600} dir="auto"
@@ -56,6 +61,11 @@ function RowAnswer({ row, lang, typed }:
     {row.tells ? <label className="app-t-label grid w-full gap-1">
       {say(WORDS.forClient, lang)}
       <Input name="forClient" maxLength={600} dir="auto" /></label> : null}
+    {row.presses.some((b) => b.press === "date")
+      ? <label className="app-t-label grid w-full gap-1">
+        {say(WORDS.newDate, lang)}
+        <Input type="datetime-local" name="date"
+          defaultValue={row.offered} /></label> : null}
     {row.presses.map((b) => <Button key={b.press} type="submit" size="sm"
       variant="secondary" name="press" value={b.press}>
       {say(b.press === "settled" && !row.tells ? PRESSES.close
