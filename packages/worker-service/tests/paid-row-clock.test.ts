@@ -6,9 +6,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingMemoryStore } from "@payroll/marketing/marketing";
 import { answeredMedia, command, hasFile }
-  // @ts-expect-error a tool module without types
   from "../../../tools/lib/paid-answers.mjs";
-// @ts-expect-error a tool module without types
 import { releaseRow } from "../../../tools/lib/talk-release.mjs";
 // @ts-expect-error a tool module without types
 import { withOutcome } from "../../../tools/lib/run-outcome.mjs";
