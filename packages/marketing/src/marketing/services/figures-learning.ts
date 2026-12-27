@@ -276,8 +276,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "nothing was bought. Read it and answer again with round: "
       + `${marketingRound(got.record)}.` };
   }
-  // a stop on a held piece is an answer: taken once, and not asked again
-  const stop = listed && no && !goOn && !settled;
+  // a stop on a held piece is an answer: taken once, and not asked again.
+  // On an order's own row it is only noted: undelivered work stays open
+  const stop = listed && no && !goOn && !settled
+    && subject.startsWith("list ");
   if (listed && !stop && (!goOn || no)) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },

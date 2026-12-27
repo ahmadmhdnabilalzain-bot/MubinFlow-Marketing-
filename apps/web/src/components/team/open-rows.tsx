@@ -67,6 +67,8 @@ function RowAnswer({ row, lang, typed }:
         {say(WORDS.newDate, lang)}
         <Input type="datetime-local" name="date"
           defaultValue={row.offered} /></label> : null}
+    {row.stopNoted ? <p className="app-t-small w-full">
+      {say(WORDS.stopNoted, lang)}</p> : null}
     {row.presses.map((b) => <Button key={b.press} type="submit" size="sm"
       variant="secondary" name="press" value={b.press}>
       {say(b.press === "settled" && !row.tells ? PRESSES.close

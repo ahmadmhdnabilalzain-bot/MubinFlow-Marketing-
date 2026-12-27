@@ -7,7 +7,7 @@ import {
 } from "@payroll/engine/marketing";
 import {
   marketingRound, marketingRowButtons, marketingRowSeen,
-  marketingRowTells,
+  marketingRowTells, marketingStopNoted,
   type MarketingRowButton,
 } from "@payroll/marketing/marketing";
 import { kit } from "../host";
@@ -24,6 +24,8 @@ export type OpenRow = { client: string; subject: string;
   tells: boolean; round: number;
   /** Words kept on it that answered nothing, with who and when. */
   noted: { by: string; at: string; words: string }[];
+  /** A stop here would only be noted. */
+  stopNoted: boolean;
   /** A date row's offered slot, as its field takes it. */
   offered: string };
 
@@ -41,6 +43,7 @@ const shown = (client: string, a: MarketingAlarm,
   said: a.answer?.words ?? null, seen: marketingRowSeen(a),
   presses: marketingRowButtons(a), tells: marketingRowTells(a),
   round: marketingRound(a), noted: a.noted ?? [],
+  stopNoted: marketingStopNoted(a),
   offered: a.offered ? new Date(Date.parse(a.offered) + 4 * 3_600_000)
     .toISOString().slice(0, 16) : "" });
 

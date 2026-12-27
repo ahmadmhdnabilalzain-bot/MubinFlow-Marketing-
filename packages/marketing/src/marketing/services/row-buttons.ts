@@ -20,6 +20,11 @@ export type MarketingRowButton = { press: MarketingRowPress;
 export const marketingRowTells = (a: MarketingAlarm) =>
   /^(maker|unmade|held|sent back) /.test(a.subject);
 
+/** An order's own held row, where a stop is only noted. */
+export const marketingStopNoted = (a: MarketingAlarm) =>
+  marketingNeedsGoOn(a) && a.subject.startsWith("run ")
+  && !marketingTakeRow(a.subject) && !marketingRoundRow(a.subject);
+
 const button = (press: MarketingRowPress, paid = false) => ({ press, paid });
 const BUY = button("goOn", true), DONE = button("settled");
 const STOP = button("stop");
@@ -37,6 +42,8 @@ function choices(a: MarketingAlarm): MarketingRowButton[] {
       button("go-on"), STOP];
   }
   if (marketingNeedsGoOn(a)) {
+    // on an order's own row a stop would only be noted: none is offered
+    if (!s.startsWith("list ")) return [BUY];
     const stopped = ["stop", "do-not-send"]
       .includes(a.answer?.reply?.do ?? "");
     return [BUY, ...stopped ? [] : [STOP]];

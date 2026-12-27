@@ -42,7 +42,10 @@ const KINDS: Kind[] = [
   ["too late p1", "client-words"], ["consent words k", "client-words"],
   ["consent asks k", "client-words"], ["piece k", "client-words"],
   ["pictures k", "client-words"], ["order pictures k", "client-words"],
-  ["unread 1a 2026", "run"], ["order-file o-9", "run"]];
+  ["unread 1a 2026", "run"], ["order-file o-9", "run"],
+  ["run J-9 paid:ab12 2026-12-20", "run"],
+  ["list 1a J-9 paid:ab12 2026-12-20", "run"],
+  ["run J-9 website-build/opening/talk 2026-12-20", "run"]];
 
 const rowOf = ([subject, shelf, more]: Kind) => ({ client: C,
   kind: "talk-held" as const, subject, raisedAt: AT, answerBy: AT,
@@ -56,6 +59,19 @@ async function world(kind: Kind) {
     `talk-held/${kind[0]}`)).record;
   return { read };
 }
+
+describe("rows that wait on a paid send or a build", () => {
+  it.each(["run J-9 paid:ab12 2026-12-20",
+    "run J-9 website-build/opening/talk 2026-12-20"])(
+    "%s: a go on button, and no stop that does nothing", async (s) => {
+      const w = await world([s, "run"]);
+      expect(marketingRowButtons(await w.read()).map((b) => b.press))
+        .toEqual(["goOn", "words"]);
+      const html = renderToStaticMarkup(await TeamQueue(
+        { searchParams: Promise.resolve({}) }));
+      expect(html).toContain("A stop is only noted here");
+    });
+});
 
 const table: string[] = [];
 describe.each(KINDS.map((k) => [k[0], k] as const))("row %s",

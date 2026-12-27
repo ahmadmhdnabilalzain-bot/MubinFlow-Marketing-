@@ -74,7 +74,7 @@ describe("a given-up order whose held row is answered", () => {
     w.hold("talk-1");
     await w.gaveUp();
     await w.tick(240);
-    // a stop is taken: nothing is bought, and it wakes nothing
+    // a stop on a list row is taken: nothing is bought, it wakes nothing
     expect((await w.answer(true)).got).toMatchObject({ ok: true });
     const ran = w.count().ran;
     await w.rows();

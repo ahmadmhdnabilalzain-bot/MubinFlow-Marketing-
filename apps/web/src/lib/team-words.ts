@@ -116,6 +116,8 @@ export const WORDS = {
   aPerson: held("a person of the team"),
   saidOnIt: held("Said on it"),
   noted: held("Noted, not an answer"),
+  stopNoted: held("A stop is only noted here: the order is not delivered, "
+    + "so this row stays open."),
   notices: held("Come to the team"),
   newDate: held("The date it goes out (Gulf time)"),
   reasonLine: held("Your reason, in one line"),

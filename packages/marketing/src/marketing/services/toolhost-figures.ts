@@ -36,10 +36,11 @@ const DATE_NEEDS = "noted, still open; answer with date: when the post "
 const PERSON_DECIDES = "noted, still open; only a person decides this, on "
   + "the team's page";
 
-const neededOn = (a: MarketingAlarm) => marketingTakeRow(a.subject)
-  ? PERSON_DECIDES : a.subject.startsWith("new date ")
-  ? DATE_NEEDS : a.shelf === "chat" ? CHAT_NEEDS
-  : marketingNeedsGoOn(a) ? GO_NEEDS : DECLARED_NEEDS;
+const neededOn = (a: MarketingAlarm) =>
+  marketingTakeRow(a.subject) || / paid:/.test(a.subject) ? PERSON_DECIDES
+    : a.subject.startsWith("new date ") ? DATE_NEEDS
+    : a.shelf === "chat" ? CHAT_NEEDS
+    : marketingNeedsGoOn(a) ? GO_NEEDS : DECLARED_NEEDS;
 
 /** `alarm_answer`: only the account manager, or the operations manager
  * for an alarm that was sent up. */
@@ -64,7 +65,8 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
   }
   // an order's run row may buy a run: a seat's words are noted on it,
   // and only a person presses Go on
-  const person = marketingTakeRow(i.subject);
+  // a yes on a lost take or a paid send may buy twice: a person's
+  const person = marketingTakeRow(i.subject) || / paid:/.test(i.subject);
   if (person && (i.answer.goOn || i.answer.reply)) {
     return marketingToolNo("not-your-document", "this row allows another "
       + "paid run: only a person answers it");
