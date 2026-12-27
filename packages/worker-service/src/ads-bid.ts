@@ -9,11 +9,14 @@ import type { AdsRun } from "./ads-core";
 import { changeMark } from "./stops";
 import { clearMatter, spendMark } from "./team-matter";
 import { triageKey, triageMatter } from "./triage";
+import { dueAfter } from "./order-held";
 
 /** The platforms whose writer takes a click cap. */
 export const BIDS_BY_CLICK: readonly string[] = ["youtube"];
 
 export const ASKS = 2;
+const SILENT = "the ads specialist gave no answer on the click cap; "
+  + "it is asked again by the clock";
 
 export async function setBids(r: AdsRun, plan: AdsPlan): Promise<void> {
   for (const line of plan.platforms) {
@@ -41,8 +44,20 @@ export async function bidOf(r: AdsRun, line: AdsPlatformPlan,
   const had = bids[slot];
   const tries = await triesLeft(r, job, step,
     was?.mark === mark ? was : undefined);
+  // a word from the client, or a new build, asks at once
+  const silent = had?.key === key && had.mark === mark
+    ? had.silent : undefined;
+  if (silent && Date.parse(r.at) - Date.parse(silent.since)
+    < dueAfter(silent.n - 1) * 60_000) {
+    throw new Error(SILENT);
+  }
   const asked = bids[slot] = { key, mark, at: r.at, tries: tries + 1 };
-  const said = await r.p.bid(r.client, r.order, line, note);
+  const said = await r.p.bid(r.client, r.order, line, note).catch(() => {
+    // no answer is no try on the work: the order's clock asks again
+    bids[slot] = { key, mark, at: r.at, tries, silent: { since:
+      silent?.since ?? r.at, n: (silent?.n ?? 0) + 1 } };
+    throw new Error(SILENT);
+  });
   if (!(said.aed > 0) || said.aed > line.dailyAed
     || !marketingSpoken(said.why)) {
     throw new Error("the click cap the ads specialist gave cannot be "
