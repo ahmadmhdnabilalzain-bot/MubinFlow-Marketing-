@@ -49,6 +49,8 @@ const NO_MAKER = {
   'made-talk': 'asks whether a ruling is there',
   'media-rows': 'the row a person reads',
   'media-take': 'counts rulings, to date a take',
+  'own-module-step': 'the reviewer reads the module against the ruling; '
+    + 'the maker has the engine\'s order',
   'picture-talk': 'the ruled review a person reads',
   'ruled-order': 'the one function',
   'screen-choice': 'asks whether a ruling is there',

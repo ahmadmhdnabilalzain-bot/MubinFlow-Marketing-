@@ -1,5 +1,5 @@
-// A ruled repair of a whole site: the seats that plan it are given every
-// refused page and a picture of the first, never the reviewer.
+// A ruled repair of a whole site: the seats that plan and write it are
+// given the refused build and its pictures; the reviewer no picture.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,25 +23,29 @@ test('the planning seats of a ruled site repair get the refused pages and '
     const make = buildMaker({ ...deps, live: true, loop: config(false),
       harden: false, qa: async () => [], premake: openGate(),
       ask: (c) => { calls.push(c); return seats(c); },
-      refusedLook: async (page) => [{ name: 'refused.png',
-        bytes: Buffer.from(`SHOT ${page}`) }] });
+      refusedShots: async (url) => [{ name: 'shot.png',
+        bytes: Buffer.from(`SHOT ${url}`) }] });
     const ctx = { step: 'website-build', order, file,
       jobNumber: 'INT-refused', guidelines: guidelinesOf(premake()) };
     const first = await make(ctx);
     assert.ok(first.records, first.message);
     const build = path.join(path.dirname(file), 'build');
-    const old = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
     calls.length = 0;
-    await make({ ...ctx, refused: true, differences: 'Cut the hero.' });
-    const given = (c) => (c.files ?? []).map((f) => String(f.bytes));
-    const planned = calls.filter((c) => given(c).includes(old));
-    assert.ok(planned.length, 'no seat was given the refused page');
-    assert.ok(planned.every((c) => c.step === 'draft'));
-    assert.ok(given(planned[0]).some((t) => t.startsWith('SHOT ')),
-      'no picture of the refused page');
-    const names = planned[0].files.map((f) => f.name);
-    const pages = fs.readdirSync(build, { recursive: true })
-      .filter((n) => String(n).endsWith('.html'));
-    for (const p of pages) assert.ok(names.includes(`refused/${p}`), p);
+    // the flow hands the folder kept of the build the ruling refused
+    const refused = path.join(dir, 'refused');
+    fs.cpSync(build, refused, { recursive: true });
+    await make({ ...ctx, refused, differences: 'Cut the hero.' });
+    const said = 'The ruling refused the site as it was built.';
+    const planned = calls.filter((c) => c.task.includes(said));
+    const pictured = (c) => (c.files ?? [])
+      .some((f) => f.name.startsWith('refused-'));
+    const draft = (unit) => calls.find((c) => c.step === 'draft'
+      && c.unit === unit);
+    assert.ok(draft('system').task.includes(said), 'the plan was not told');
+    assert.ok(pictured(draft('system')), 'the plan saw no picture');
+    assert.ok(pictured(draft('page-home')), 'the home page saw no picture');
+    assert.ok(!calls.some((c) => c.step === 'review' && pictured(c)));
+    assert.match(draft('page-home').task,
+      /The page as it was built and refused:/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
