@@ -8,6 +8,7 @@ import {
 } from "@payroll/contract";
 import { marketingAddWorkingDays } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
+import { marketingApart } from "./record-apart";
 import type { MarketingSupportDrafter } from "./support-answer";
 import { marketingSupportSettled, marketingSupportRowOf as rowOf }
   from "./support-close";
@@ -114,15 +115,25 @@ async function one(env: Env, draft: MarketingSupportDrafter,
   await line(env, e, day.passed, day.next);
 }
 
-/** One pass over every decision still waited for. */
+/** One pass over every decision still waited for: each client, and each
+ * of its decisions, on its own, so a record that does not read stops no
+ * other. */
 export async function marketingSupportPromises(env: Env,
   draft: MarketingSupportDrafter): Promise<void> {
   const all = await env.store.operatorViewClientIds();
   if (!all.ok) return;
   for (const client of all.clients) {
-    const open = await env.store.list(client, "owner-decision",
-      (d) => d.state === "open");
-    if (!open.ok) continue;
-    for (const { record } of open.records) await one(env, draft, record);
+    const apart = { store: env.store, now: env.now, holder: client };
+    await marketingApart(apart, client, { kind: "support", id: client },
+      async () => {
+        const open = await env.store.list(client, "owner-decision",
+          (d) => d.state === "open");
+        if (!open.ok) return;
+        for (const { record } of open.records) {
+          await marketingApart(apart, client,
+            { kind: "owner-decision", id: record.id },
+            () => one(env, draft, record));
+        }
+      });
   }
 }

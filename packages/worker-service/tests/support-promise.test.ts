@@ -134,4 +134,25 @@ describe("a promised day is kept by a clock", () => {
     expect(await r.closed()).toEqual(["closed", "closed"]);
     expect(await r.lines()).toHaveLength(0);
   });
+
+  it("one client's bad record stops no other's", async () => {
+    const r = await raised({ settles: false });
+    await r.days(7, 8);
+    const store = Object.assign(Object.create(r.store), {
+      operatorViewClientIds: async () => ({ ok: true,
+        clients: ["broken-shop", C] }),
+      list: async (c: string, col: string, of?: unknown) => {
+        if (c === "broken-shop" && col === "owner-decision") {
+          throw new Error("this record does not read");
+        }
+        return r.store.list(c as never, col as never, of as never);
+      } }) as typeof r.store;
+    await marketingSupportPromises({ store,
+      now: () => "2026-12-11T10:00:00.000Z" }, async () => ({ ok: true,
+      ...WORDS, settled: false }));
+    expect(await r.lines()).toHaveLength(1);
+    const rows = await r.store.list("broken-shop" as never, "alarm");
+    expect(rows.ok && rows.records.map((x) => x.record.subject))
+      .toEqual(["cannot-read support broken-shop"]);
+  });
 });
