@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { recordProblems } from '../lib/gen-loop-record.mjs';
 import { mendRound } from '../lib/rule-reader.mjs';
 import { ruled } from '../lib/had-testkit.mjs';
-import { step } from './plant.mjs';
+import { makes, seesNew, step, walking } from './plant.mjs';
 import { endsHeld } from './held-end.mjs';
 import { released } from './shelf.mjs';
 import { talkProblems } from '../lib/talks.mjs';
@@ -25,6 +25,13 @@ const fault = { file: 'a.md', line: 1, words: BAD, why: 'a mark',
 /** The reader finds the mark while it is there; a seat asked for a
  * ruling or to confirm one answers in words. */
 const ask = async (r) => {
+  // the reader's own yes on the reworked draft: on the walk only to the
+  // draft that carries the change
+  if (walking() && r.system.startsWith('Talk.')
+    && r.task.includes('"settled"')) {
+    return opus({ settled: seesNew(r.task), words: seesNew(r.task)
+      ? 'The mark is gone.' : 'The mark is there still.' });
+  }
   if (!r.system.startsWith('Rule read.')) {
     const words = 'The mark goes; the writer drops it.';
     if (r.system.includes('"settled"')) {
@@ -60,6 +67,13 @@ const held = (asks) => ({ words: 'blocked: a.md:1 "marked live"', asks,
 // the release's work: the writer once, and the two reads of its draft
 const freed = { goes: true, own: [STUCK], remade: 3 };
 
+/** An honest writer: it drops the mark only where what it is handed holds
+ * the ruling. */
+const honest = async (d, found) => {
+  const changed = makes(found);
+  return changed ? `${d.replace(BAD, 'ready')}${changed}` : d;
+};
+
 export default async function probe() {
   await assert.rejects(run(async () => {
     throw new Error('the writer run failed');
@@ -72,12 +86,13 @@ export default async function probe() {
   endsHeld({ stop: held([2, 1]), late: freed, quiet: freed },
     () => released());
   const never = await step(
-    async () => (kept = await got(run(async (d) => d, at))),
+    async () => (kept = await got(run(walking() ? honest : async (d) => d,
+      at))),
     (r) => (r.status === 'blocked' ? `blocked: ${why(r)}` : ''),
     // run again: the writer now does what was said to it
-    () => got(run(async (d) => d.replace(BAD, 'ready'), { ...at, drafts: [{
-      id: 'c1',
-      text: `Ours, ${BAD}.`, talks: kept?.talks }] })));
+    () => got(run(walking() ? honest : async (d) => d.replace(BAD, 'ready'),
+      { ...at, drafts: [{ id: 'c1', text: `Ours, ${BAD}.`,
+        talks: kept?.talks }] })));
   // the record gate on the same read, its talk filed unfinished
   const open = good.talks.map((t) => ({ ...t, state: 'answered' }));
   const gate = (talks) => recordProblems({ version: 2,
