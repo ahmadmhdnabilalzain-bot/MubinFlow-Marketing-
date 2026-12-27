@@ -82,5 +82,6 @@ it("checkout makes no order until a service is picked", async () => {
   expect(page).toContain('role="alert"');
   expect(page).toContain("Which service is this order for?</p>");
   const radios = page.match(/<input[^>]*name="service"[^>]*>/g)!;
+  expect(radios.length).toBeGreaterThan(0);
   expect(radios.every((r) => r.includes("required"))).toBe(true);
 });

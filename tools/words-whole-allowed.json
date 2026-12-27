@@ -1,4 +1,7 @@
 { "cuts": [
+  { "file": "marketing/src/marketing/services/orchestrator-figures.ts",
+    "has": "safe(`alarm-${marketingAlarmKey(a)}`).slice(0, 74)",
+    "why": "a step key, not a text: the form stored before is read by it" },
   { "file": "arabic-gate/src/record.ts",
     "has": "const base = `${r.subject.slice(0, 100)}:${role}`;",
     "why": "a meter subject: the usage ledger groups a judge role by it" },
@@ -38,6 +41,9 @@
   { "file": "marketing/src/marketing/services/intake-scrub.ts",
     "has": "return { words: cut(words, spans), seen: spans.length > 0 };",
     "why": "not a cut: the call of that secret removal, read by intake" },
+  { "file": "marketing/src/marketing/services/orchestrator-figures.ts",
+    "has": "safe(`alarm-${marketingAlarmKey(a)}`).slice(0, 74)",
+    "why": "a step key in the form stored before, read by the engine" },
   { "file": "marketing/src/marketing/services/orchestrator-meeting.ts",
     "has": "for (const t of todo.slice(0, most)) {",
     "why": "the tasks one run takes; the rest stay due for the next run" },
