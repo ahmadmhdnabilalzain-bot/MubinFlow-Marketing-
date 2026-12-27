@@ -236,6 +236,9 @@ const AlarmRow = z.strictObject({
   piece: text(1, 120).optional(),
   /** The job the subject belongs to; absent where it has none. */
   jobNumber: MarketingJobNumber.optional(),
+  /** The order the row is about, or a name of one of its jobs: an answer
+   * on it wakes that order. */
+  order: text(1, 100).optional(),
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),

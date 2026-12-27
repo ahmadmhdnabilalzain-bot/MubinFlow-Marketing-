@@ -1,5 +1,6 @@
 // The start-up check of the settings: one message names every setting
 // that is not there, before the host takes work. Never a value.
+import path from "node:path";
 import type { HostConfig } from "./config";
 import { usedSecrets } from "./config";
 import { SETTINGS, type Setting } from "./settings-list";
@@ -29,7 +30,13 @@ export function checkSettings(c: HostConfig, env: Env): SettingsReport {
   const must = (s: Setting) => s.need === "always"
     || (s.need === "production" && production);
   const line = (s: Setting) => `  ${s.name}: ${s.what}; without it: ${s.off}`;
-  const required = gone.filter(must), optional = gone.filter((s) => !must(s));
+  const jobs = env["MF_JOBS_ROOT"];
+  // a relative folder is another folder for each program's start
+  const relative = jobs && !path.isAbsolute(jobs)
+    ? [{ name: "MF_JOBS_ROOT", what: "must be an absolute path",
+      need: "always" as const, off: "every chat turn is refused" }] : [];
+  const required = [...gone.filter(must), ...relative];
+  const optional = gone.filter((s) => !must(s));
   const block = (title: string, list: Setting[]) => (list.length
     ? [title, ...list.map(line)] : []);
   const message = [

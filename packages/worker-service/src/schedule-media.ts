@@ -14,6 +14,10 @@ type Zernio = ReturnType<typeof createZernio>;
 const MEDIA = "schedule-media";
 export type Uploaded = { name: string; sha256: string; key: string };
 
+/** The SHA-256 of each film among a post's files. */
+export const filmsOf = (files: readonly MediaFile[] = []) =>
+  files.filter((f) => f.contentType.startsWith("video/")).map(shaOf);
+
 /** Uploads what has not been uploaded; the items to attach. */
 export async function attach(records: ServiceRecords, z: Zernio,
   client: string, files: readonly MediaFile[]) {

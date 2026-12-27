@@ -52,7 +52,8 @@ for (const stands of ['true', 'false']) {
     }
     const after = make('yes');
     assert.deepEqual(states(after), ['confirmed', 'confirmed']);
-    assert.ok(after.steps.every((s) => s.startsWith('talk-have')),
+    // a "stands" is confirmed by both, then its two seats are asked
+    assert.ok(after.steps.every((s) => /^talk-(have|lift)-/.test(s)),
       `only the confirmations are asked: ${after.steps.join()}`);
     // kept: it goes to the client; against: the writer is asked next
     assert.equal(after.refused, stands === 'false');

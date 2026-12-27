@@ -79,6 +79,9 @@ describe("a chat with no order", () => {
         return got;
       };
       expect((await alarms()).length).toBe(1);
+      // the row says whose it is: its folder
+      expect(JSON.stringify(await alarms()))
+        .toContain('"order":"INT-intake-client-3"');
       // a person switches the review hold on: said on the row, and told
       // to the Account Manager again every 6 hours, nobody asked
       const before = asked;

@@ -22,7 +22,7 @@ import {
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { withPictures } from "@payroll/marketing-vision";
 import {
-  createRunner, storedServices, type ModelSession,
+  createRunner, type ModelSession,
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
@@ -33,6 +33,7 @@ import { PAIR } from "../../../tools/lib/claude-pair.mjs";
 import { withJobCap } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
+import { servicesOrRow } from "./services-held";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -143,7 +144,8 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined },
     strictSearch: d.strictSearch === true,
-    services: storedServices(d.ports.store), talks: d.ports.store,
+    services: servicesOrRow(d.ports.store, () => new Date(d.now())
+      .toISOString()), talks: d.ports.store,
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const tools = (u: { payload: unknown }) => {

@@ -4,10 +4,12 @@
 import talkChannels from '../../org/talk-channels.json' with { type: 'json' };
 import talkLifts from '../../org/talk-lifts.json' with { type: 'json' };
 
-const { roads } = talkLifts;
+// `app`: roads outside the walk whose "stands" is asked all the same
+const { roads, app } = talkLifts;
 // the channels of the app's own engines: they set no lift mark
 const APP_ONLY = new Set(talkChannels.channels
-  .filter((c) => c.road === 'app' && !roads[c.id]).map((c) => c.id));
+    .filter((c) => c.road === 'app' && !roads[c.id] && !app.includes(c.id))
+  .map((c) => c.id));
 
 /** Confirmed, ruled "does not stand", and neither acted on nor stopped. */
 export const waits = (t) => t.state === 'confirmed' && t.stands === false
@@ -15,7 +17,8 @@ export const waits = (t) => t.state === 'confirmed' && t.stands === false
 
 /** Ruled "stands" and nothing lifted (lift-ask.mjs): the piece is held,
  * whatever road asks. */
-export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false;
+export const unlifted = (t) => t.state === 'confirmed' && t.lifted === false
+  && !t.acted;
 
 /** Released after a "stands" lifted nothing and not yet met: the refused
  * piece waits for one that puts it right, and a new piece replaces it. */

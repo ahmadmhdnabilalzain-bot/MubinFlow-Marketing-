@@ -23,7 +23,14 @@ export type WalkRequest = {
 };
 
 /** Where the service gets its work done. */
+/** Why a film cannot be posted on a platform, by the export's own checks
+ * of the finished file; null when it can. */
+export type FilmCheck = (client: string, file: string, platform: string,
+  kind: string) => Promise<string | null>;
+
 export interface ServiceHost {
+  /** Absent: no checker here (a stand-in host). */
+  filmCheck?: FilmCheck;
   /** The clock's pass over one client's due talks (the host's own). */
   wakeTalks?(client: string, clientAt?: string): Promise<void>;
   ports: ServicePorts;
@@ -45,6 +52,8 @@ export interface ServiceHost {
   /** Told each turn whether a client's work could be read: why not,
    * or null. A client never read is never walked, so it is alerted. */
   unreadable?(client: string, why: string | null): Promise<void>;
+  /** Puts a row nobody answered in time before the team, once for `id`. */
+  overdue?(client: string, id: string, message: string): Promise<void>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<
