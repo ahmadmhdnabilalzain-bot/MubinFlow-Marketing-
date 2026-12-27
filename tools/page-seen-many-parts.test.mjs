@@ -134,6 +134,35 @@ test('a shadow tree with nothing to click is looked at', async () => {
   assert.equal(got.cannot, undefined);
 });
 
+const template = (mode, inside) => `<div><template shadowrootmode="${mode}">`
+  + `${inside}</template></div>`;
+for (const [name, body] of [
+  ['a declarative closed shadow tree', template('closed', LINK)],
+  ['a hover rule on a span in a shadow tree', template('open',
+    '<style>.s:hover{color:#fff}</style><span class="s">Offer</span>')],
+  ['a style adopted by a closed tree', '<x-tag></x-tag><script>'
+    + 'const s = new CSSStyleSheet(); s.replaceSync("span:hover{color:red}");'
+    + 'customElements.define("x-tag", class extends HTMLElement {'
+    + 'connectedCallback() { const r = this.attachShadow({ mode: "closed" });'
+    + 'r.adoptedStyleSheets = [s]; r.innerHTML = "<span>Offer</span>"; } });'
+    + '</script>'],
+  ['a frame with something to click', '<iframe srcdoc="<a href=#x>Offer'
+    + '</a>"></iframe>'],
+]) {
+  test(`${name}: cannot say`, async () => {
+    const got = await looked(body);
+    assert.match(got.cannot ?? '', /(shadow tree|frame)/);
+  });
+}
+
+test('a link wrapped onto a dark line: its own picture', async () => {
+  const got = await hovers('<style>a:hover{color:#111}</style>' + links(3)
+    + '<p style="width:90px;line-height:30px;background:'
+    + 'linear-gradient(#fff 30px,#111 30px)"><a href="#w">Longer words '
+    + 'that wrap</a></p>');
+  assert.equal(got.length, 2, got.map((s) => s.name).join());
+});
+
 test('two equal reveals, one off the screen: two pictures', async () => {
   const card = '<div class="c">Card<span>Call us</span></div>';
   const got = await hovers('<style>.c span{display:none;position:absolute}'

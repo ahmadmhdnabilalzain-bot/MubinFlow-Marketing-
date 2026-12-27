@@ -14,7 +14,6 @@ import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
-import { ROOTS } from './page-seen-ground.mjs';
 import { LISTENED, statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 import { whereDiffers } from './page-seen-where.mjs';
@@ -65,7 +64,6 @@ async function opened(browser, origin, { width, height, scheme }) {
   });
   await context.addInitScript(DICE);
   await context.addInitScript(LISTENED);
-  await context.addInitScript(ROOTS);
   const page = await context.newPage();
   const busy = new Set();
   page.on('request', (r) => busy.add(r));

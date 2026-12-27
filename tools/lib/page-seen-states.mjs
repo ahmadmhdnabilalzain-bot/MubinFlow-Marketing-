@@ -6,7 +6,8 @@
 // (page-seen-effects.mjs); a view with more than EFFECTS different ones
 // cannot be told (page-seen.mjs).
 import { effectOf, painted, partOf, sha } from './page-seen-effects.mjs';
-import { groundOf, shadowed } from './page-seen-ground.mjs';
+import { groundOf } from './page-seen-ground.mjs';
+import { walled } from './page-seen-walled.mjs';
 
 /** Different effects shown on one view at most. */
 export const EFFECTS = 200;
@@ -155,11 +156,8 @@ export async function statesOf({ page, quiet }, shot) {
     ? ` (and ${n - 1} more parts, the same effect)` : '');
   const done = (over) => ({ over, found: shown().map(({ state, parts }) =>
     ({ ...state, name: `${state.name}${more(parts.size)}` })) });
-  const tag = await page.evaluate(shadowed);
-  if (tag) {
-    return { found: [], over: 'a shadow tree with something to click in it '
-      + `(${tag})` };
-  }
+  const shut = await walled(page);
+  if (shut) return { found: [], over: shut };
   const targets = [...await page.evaluate(targetsOf),
     { how: 'hover', selector: SCRIPTED }];
   for (const { how, selector } of targets) {
@@ -172,15 +170,18 @@ export async function statesOf({ page, quiet }, shot) {
       const part = await h.evaluate(partOf);
       if (tried.has(`${how} ${part.n}`)) continue;
       tried.add(`${how} ${part.n}`);
+      const before = await groundOf(page, h);
       const rest = await page.evaluate(painted);
       const url = page.url();
       if (!await reached(how, page, h)) continue;
       await quiet();
       const got = effectOf(how, part, rest, await page.evaluate(painted));
       // a ground that cannot be pictured is nobody else's
-      const ground = got.changed.length
-        ? await groundOf(page, h) ?? `part ${part.n}` : '';
-      const key = sha(got.key + ground);
+      // two are one only where their own pixels agree at rest and now: a
+      // ground that cannot be pictured is nobody else's
+      const now = got.changed.length ? await groundOf(page, h) : '';
+      const sure = before !== undefined && now !== undefined;
+      const key = sha(got.key + (sure ? `${before}>${now}` : part.n));
       const known = groups.get(key);
       known?.parts.add(part.n);
       const fresh = !known && got.changed.length > 0;
