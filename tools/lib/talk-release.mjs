@@ -10,6 +10,7 @@ import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows, teamRoot }
   from './held-rows.mjs';
+import { askNow } from './first-judging.mjs';
 import { grant } from './paid-pictures.mjs';
 import { releasePaid } from './paid-call.mjs';
 import { refreshTalks } from './talk-seat.mjs';
@@ -268,6 +269,10 @@ export async function releaseRow(orderFile, job, said, seats) {
     }
   }
   const dirs = heldDirs(orderFile, job);
+  // a person asks at once: no clock holds a judging back after that
+  if (!said.clock) {
+    for (const d of [path.dirname(orderFile), ...dirs]) askNow(d, matter);
+  }
   // a talk a dead run left open keeps its one row until it closes: the
   // clock only starts its step again, and its look never takes away a row
   // that waits on the spend gate
