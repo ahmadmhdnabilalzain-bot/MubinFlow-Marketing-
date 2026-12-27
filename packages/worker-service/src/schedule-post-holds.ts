@@ -1,12 +1,14 @@
 // A hold is not a try: the post is judged before it is queued, waits while
 // the cause stands, and goes on by itself once it clears. The client is
 // told once for each cause and the team has the matter.
+import { marketingClientLine } from "@payroll/contract";
+import { gulfDate } from "./ads-core";
 import { delayMatter, delayed, delayPassed, type Words } from "./delay-lines";
 import { tell, type ContentPiece, type Run } from "./schedule-core";
 import { clearMatter, fileMatter } from "./schedule-post-matter";
 import { filmsOf } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
-import * as say from "./schedule-order-texts";
+import { postWords } from "./delay-late";
 
 export const heldWhy = (why: string[]) => why.includes("send-failed")
   || why.includes("talk-not-confirmed")
@@ -16,6 +18,18 @@ export const heldWhy = (why: string[]) => why.includes("send-failed")
     : why.includes("tiktok-choices-missing")
     ? "your TikTok choices for it are missing"
     : "it did not pass our checks";
+
+/** The line of a post that waits, naming it by its day and platform. */
+export function heldPost(r: Run, piece: string, why: string): Words {
+  const slot = r.s.planned[piece];
+  const on = r.s.linked.find((a) => a.accountId === slot?.accountId);
+  const post = postWords({ id: piece, ...(slot ? {
+    day: gulfDate(slot.publishAt) } : {}),
+  ...(on ? { platform: on.platform } : {}) });
+  const line = (w: string) => marketingClientLine(
+    "schedule-order.heldPost", { post: w, why });
+  return { en: line(post.en).en, ar: line(post.ar).ar };
+}
 
 /** Whether the post waits; said and filed when it does. */
 export async function heldBeforeQueue(r: Run, x: ContentPiece):
@@ -37,7 +51,7 @@ export async function heldBeforeQueue(r: Run, x: ContentPiece):
   }
   r.s.held[x.id] = why;
   await fileMatter(r.e, r.client, r.order, x.id, why.join(", "), r.at);
-  await heldLine(r, x.id, why, say.held(x.id, heldWhy(why)));
+  await heldLine(r, x.id, why, heldPost(r, x.id, heldWhy(why)));
   return true;
 }
 

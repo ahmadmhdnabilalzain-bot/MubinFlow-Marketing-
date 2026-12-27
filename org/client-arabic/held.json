@@ -2963,6 +2963,9 @@
    ]
   },
   "schedule-order": {
+   "heldPost": [
+    "{post} was not sent: {why}. We are fixing it."
+   ],
    "postYourself": [
     "The post \"{id}\" could not be published. Please post it ",
     "yourself: the files and the caption are on your page."

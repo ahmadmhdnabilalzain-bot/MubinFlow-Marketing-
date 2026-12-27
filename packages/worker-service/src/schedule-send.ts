@@ -2,7 +2,7 @@
 // with a post unit, and how the order takes its result in. The send
 // writes only the post's own record, never the order's, so a tick and a
 // send cannot overwrite each other.
-import { heldLine } from "./schedule-post-holds";
+import { heldLine, heldPost } from "./schedule-post-holds";
 import {
   postTimeFault, zernioPlatform,
 } from "@payroll/marketing-connect-zernio";
@@ -58,7 +58,7 @@ async function notSent(r: Run, id: string, got: PostResult) {
   if (spent(r.s, id) && why.some((w) => w === "send-failed"
     || w.startsWith("zernio-"))) return handOver(r, id);
   await heldLine(r, id, held ? why : [String(r.s.attempts[id])],
-    say.held(id, heldWhy(why)));
+    heldPost(r, id, heldWhy(why)));
 }
 
 /** A post that went out, whole or in part: its record, the store's, and

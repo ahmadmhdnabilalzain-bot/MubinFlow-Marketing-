@@ -7,7 +7,7 @@
 // the order as far as it goes: link, calendar, approve, post, campaign,
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
-import { heldLine } from "./schedule-post-holds";
+import { heldLine, heldPost } from "./schedule-post-holds";
 import { delayMatter, delayed, delayPassed } from "./delay-lines";
 import { deliveryHold } from "./talk-hold";
 import { withOrderLock } from "./order-lock";
@@ -166,7 +166,7 @@ async function post(r: Run): Promise<"next" | "wait"> {
     if (!x.clear) {
       r.s.held[piece.id] = x.findings.map((f) => f.code);
       await heldLine(r, piece.id, r.s.held[piece.id]!,
-        say.held(piece.id, "it did not pass our checks"));
+        heldPost(r, piece.id, "it did not pass our checks"));
       continue;
     }
     if (await heldBeforeQueue(r, piece)) continue;
@@ -248,7 +248,6 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     if (s.failures[s.step]! === MAX_TRIES) {
       await delayed(e, client, {
         matter: delayMatter(job, s.step), at,
-        first: say.held(order, "we could not finish this step"),
         key: `schedule/${order}/gave-up/${s.step}` });
     }
     await e.records.put(COLL, key, s);
