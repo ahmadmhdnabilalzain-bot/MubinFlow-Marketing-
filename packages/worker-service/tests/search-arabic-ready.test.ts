@@ -3,8 +3,11 @@
 import { describe, expect, it, vi } from "vitest";
 
 const shown = vi.hoisted(() => ({ weekly: false }));
-vi.mock("../../../org/client-arabic/held.json",
-  () => ({ default: { lines: { search: {} } } }));
+// no search line is held; every other group stays as filed
+vi.mock("../../../org/client-arabic/held.json", async (real) => {
+  const m = await real<{ default: { lines: object } }>();
+  return { default: { lines: { ...m.default.lines, search: {} } } };
+});
 vi.mock("@payroll/contract", async (real) => ({
   ...await real<typeof import("@payroll/contract")>(),
   marketingClientArabicShown: (g: string) =>
