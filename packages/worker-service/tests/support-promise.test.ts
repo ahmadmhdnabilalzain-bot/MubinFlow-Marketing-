@@ -1,6 +1,6 @@
 // A day promised to a client is kept by the clock: the team hears half
-// way, the client reads one honest line when the day passes (three at
-// most), and one answer closes the entry, the ticket and the rows.
+// way, the client reads one honest line when the day passes (one a matter,
+// one a day, naming no new day), and one answer closes all of it.
 import { describe, expect, it } from "vitest";
 import {
   marketingAnswerAlarm, marketingAnswerSupport, marketingDecide,
@@ -62,38 +62,57 @@ async function raised(later: { settles: boolean }) {
     const k = await store.get(C, "help-ticket", t.ticket.id);
     return [e.ok && e.record.state, k.ok && k.record.state];
   };
-  return { store, id, days, lines, row, closed, list, asked };
+  // a second message of the same client, filed the same moment
+  const again = async () => {
+    const two = await marketingFileSupport({ limit: tryCounter(), store, now,
+      fallbackClient: C }, { client: C, topic: "complaint", visitor: "v-2",
+      lang: "en", email: "owner@placeholder.example",
+      message: "And the invoice is wrong." });
+    if (!two.ok) throw new Error(two.message);
+    return two.entry.id;
+  };
+  const all = async () => (await list("client-message"))
+    .filter((m) => m.id.startsWith("msg-wait-"));
+  return { store, id, days, lines, row, closed, list, asked, again, all };
 }
 
 describe("a promised day is kept by a clock", () => {
-  it("six days: the team half way, the client one line a passed day",
-    async () => {
-      const r = await raised({ settles: false });
-      await r.days(7, 7);
-      expect(await r.row("wait")).toBeUndefined();
-      await r.days(8, 8);
-      expect(await r.row("wait")).toMatchObject({
-        toldUp: [{ to: "operations-manager" }] });
-      expect(await r.lines()).toHaveLength(0);
-      await r.days(9, 12);
-      // two working days from Monday is Wednesday; the line goes Thursday
-      expect(await r.row("person")).toBeDefined();
-      expect((await r.lines()).map((m) => m.text.en)).toEqual([11, 15]
-        .map((d) => "We are still working on your message. We will write "
-          + `to you by ${d} December.`));
-      expect(await r.closed()).toEqual(["open", "open"]);
-    });
+  it("six days: the team half way, the client one line in all", async () => {
+    const r = await raised({ settles: false });
+    await r.days(7, 7);
+    expect(await r.row("wait")).toBeUndefined();
+    await r.days(8, 8);
+    expect(await r.row("wait")).toMatchObject({
+      toldUp: [{ to: "operations-manager" }] });
+    expect(await r.lines()).toHaveLength(0);
+    await r.days(9, 12);
+    // two working days from Monday is Wednesday; the line goes Thursday
+    expect(await r.row("person")).toBeDefined();
+    expect((await r.lines()).map((m) => m.text.en)).toEqual(["We are still "
+      + "working on your message. We will write to you as soon as we have "
+      + "the answer."]);
+    expect(await r.closed()).toEqual(["open", "open"]);
+  });
 
-  it("thirty days: three lines and no more", async () => {
+  it("thirty days: one line and no more, the team reminded", async () => {
     const r = await raised({ settles: false });
     await r.days(7, 36);
-    const lines = await r.lines();
-    expect(lines.map((m) => m.id)).toEqual([1, 2, 3].map((n) =>
-      `msg-wait-${r.id}-${n}`));
-    // nothing follows the last line, so it promises no day
-    expect(lines.map((m) => / by \d+ /.test(m.text.en)))
-      .toEqual([true, true, false]);
+    expect((await r.lines()).map((m) => m.id)).toEqual([`msg-wait-${r.id}`]);
+    const person = await r.row("person");
+    expect(person?.closedAt).toBeUndefined();
+    expect(person?.toldUp?.length).toBeGreaterThan(3);
   });
+
+  it("two messages of one client: one line that day, none later",
+    async () => {
+      const r = await raised({ settles: false });
+      const two = await r.again();
+      await r.days(7, 36);
+      expect((await r.all()).map((m) => m.to)).toHaveLength(1);
+      expect(await r.row("person")).toBeDefined();
+      expect((await r.list("alarm")).filter((a) => a.subject
+        === `support person ${two}`)).toHaveLength(1);
+    });
 
   it("answered on the desk: all closed, told once, no line after",
     async () => {
@@ -106,7 +125,7 @@ describe("a promised day is kept by a clock", () => {
       expect(await r.closed()).toEqual(["closed", "closed"]);
       expect((await r.row("person"))?.closedAt).toBeDefined();
       await r.days(13, 30);
-      expect(await r.lines()).toHaveLength(2);
+      expect(await r.lines()).toHaveLength(1);
       expect((await r.list("client-message")).filter((m) => m.reason
         === "owner-answer")).toHaveLength(1);
     });
@@ -125,6 +144,24 @@ describe("a promised day is kept by a clock", () => {
     expect((await r.list("client-message")).filter((m) => m.reason
       === "owner-answer").map((m) => m.text.en)).toEqual([WORDS.en]);
   });
+
+  it.each(["no-answer-needed", "do-not-send"] as const)(
+    "a person ends it on the row (%s): no further line, all closed",
+    async (does) => {
+      const r = await raised({ settles: false });
+      await r.days(7, 10);
+      const had = (await r.lines()).length;
+      expect(await marketingAnswerAlarm(r.store, C, "talk-held",
+        `support person ${r.id}`, "2026-12-10T19:00:00.000Z",
+        "operations-manager", { kind: "action",
+          words: "Settled by telephone.", reply: { do: does } }))
+        .toEqual({ ok: true });
+      await r.days(11, 30);
+      expect(await r.lines()).toHaveLength(had);
+      expect(await r.closed()).toEqual(["closed", "closed"]);
+      expect((await r.row("wait"))?.closedAt).toBeDefined();
+      expect((await r.row("person"))?.closedAt).toBeDefined();
+    });
 
   it("the agent's later answer reaches the client once", async () => {
     const r = await raised({ settles: true });

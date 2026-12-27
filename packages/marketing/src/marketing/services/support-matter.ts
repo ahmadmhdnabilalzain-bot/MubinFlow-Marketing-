@@ -56,7 +56,8 @@ export async function marketingSupportFinish(store: MarketingStore,
 }
 
 /** An answer that says nothing more goes to the client. */
-export const marketingSupportNo = (d?: MarketingSupportDeclared) =>
+export const marketingSupportNo = (
+  d?: Pick<MarketingSupportDeclared, "reply">) =>
   d?.reply?.do === "do-not-send" || d?.reply?.do === "no-answer-needed";
 
 /** True where the matter was declared not to be sent. */

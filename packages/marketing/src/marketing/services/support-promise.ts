@@ -1,7 +1,8 @@
 // The day a client was promised is kept by a clock (LEDGER 4td): half
 // way the operations manager has a row; a passed day puts the matter on
-// a person's row and tells the client one honest line, three at most;
-// the last names no day. An answer, on the desk or on a row, ends it.
+// a person's row and tells the client one honest line naming no new day,
+// one a matter and one a day; after it only the team is reminded. An
+// answer, or a person's word on a row, ends it.
 import {
   marketingClientLine, type MarketingOwnerDecision,
   type MarketingSupportEntry,
@@ -10,6 +11,7 @@ import { marketingAddWorkingDays } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports/store";
 import { marketingApart } from "./record-apart";
 import type { MarketingSupportDrafter } from "./support-answer";
+import { marketingSupportNo } from "./support-matter";
 import { marketingSupportSettled, marketingSupportRowOf as rowOf }
   from "./support-close";
 import { marketingDecide } from "./support-decide";
@@ -20,16 +22,12 @@ import { marketingHeldAlarm, marketingHeldToldUp } from "./talks-held";
 
 type Env = { store: MarketingStore; now: () => string };
 
-const LINES = 3;
 const UAE_MS = 4 * 3_600_000;
 const uaeDay = (at: string) =>
   new Date(Date.parse(at) + UAE_MS).toISOString().slice(0, 10);
 const endOf = (day: string) => Date.parse(`${day}T20:00:00.000Z`);
-const named = (day: string) => new Intl.DateTimeFormat("en-GB",
-  { day: "numeric", month: "long", timeZone: "UTC" })
-  .format(new Date(`${day}T00:00:00Z`));
 
-/** The promised days so far: each passed one, and the next. */
+/** The day first promised, and how many promised days have passed. */
 function promised(od: MarketingOwnerDecision, today: string) {
   const step = (day: string) =>
     marketingAddWorkingDays(day, od.promisedDays)!;
@@ -39,29 +37,35 @@ function promised(od: MarketingOwnerDecision, today: string) {
     next = step(next);
     passed += 1;
   }
-  return { first, next, passed };
+  return { first, passed };
 }
 
-/** A row on an entry, raised once and told to the operations manager. */
+/** A row on an entry, raised once; told to the operations manager, and
+ * again for each `count` more. */
 async function row(env: Env, e: MarketingSupportEntry,
-  name: "wait" | "person", why: string) {
+  name: "wait" | "person", why: string, count = 1) {
   const subject = rowOf(name, e.id);
   const had = await env.store.get(e.client, "alarm", `talk-held/${subject}`);
-  if (had.ok) return;
-  await marketingHeldAlarm(env.store, e.client, subject, "your message",
-    `support entry ${e.id}: ${why}. Answer on /decide/support.`,
-    env.now(), "run", undefined, undefined,
-    undefined, undefined, e.order);
-  await marketingHeldToldUp(env.store, e.client, subject, 1, env.now());
+  if (!had.ok) {
+    await marketingHeldAlarm(env.store, e.client, subject, "your message",
+      `support entry ${e.id}: ${why}. Answer on /decide/support.`,
+      env.now(), "run", undefined, undefined,
+      undefined, undefined, e.order);
+  }
+  await marketingHeldToldUp(env.store, e.client, subject, count, env.now());
 }
 
-/** An own reply written on either row, filed as the owner's answer. */
+/** What a person said on either row: an own reply is filed as the owner's
+ * answer; "no answer needed" or "do not send" ends the matter unsaid. */
 async function fromRow(env: Env, e: MarketingSupportEntry,
   od: MarketingOwnerDecision): Promise<boolean> {
   for (const name of ["person", "wait"] as const) {
     const got = await env.store.get(e.client, "alarm",
       `talk-held/${rowOf(name, e.id)}`);
     const said = got.ok ? got.record.answer : undefined;
+    if (marketingSupportNo(said)) {
+      return marketingSupportSettled(env.store, e, env.now());
+    }
     const words = said?.reply?.do === "own-reply"
       ? marketingSupportRead(said.words) : null;
     if (said && words) {
@@ -72,19 +76,15 @@ async function fromRow(env: Env, e: MarketingSupportEntry,
   return false;
 }
 
-/** One line to the client for a passed day, three in all. */
-async function line(env: Env, e: MarketingSupportEntry, passed: number,
-  next: string) {
-  let sent = 0;
-  while (sent < LINES && (await env.store.get(e.client, "client-message",
-    `msg-wait-${e.id}-${sent + 1}`)).ok) sent += 1;
-  if (sent >= Math.min(LINES, passed)) return;
-  // nothing is sent after the last line: it promises no day
-  const words = sent + 1 < LINES
-    ? marketingClientLine("support-answer.stillWorking",
-      { date: named(next) })
-    : marketingClientLine("support-answer.stillWorkingLast");
-  await marketingSupportQueue(env, e, `msg-wait-${e.id}-${sent + 1}`, words);
+/** The one honest line of a matter. A line queued to the client since
+ * this matter's day passed already speaks for it: one a day, not one a
+ * message. */
+async function line(env: Env, e: MarketingSupportEntry, passedDay: string) {
+  const had = await env.store.list(e.client, "client-message",
+    (m) => m.id.startsWith("msg-wait-") && uaeDay(m.at) > passedDay);
+  if (!had.ok || had.records.length) return;
+  await marketingSupportQueue(env, e, `msg-wait-${e.id}`,
+    marketingClientLine("support-answer.stillWorking"));
 }
 
 async function one(env: Env, draft: MarketingSupportDrafter,
@@ -111,8 +111,8 @@ async function one(env: Env, draft: MarketingSupportDrafter,
   await row(env, e, "wait", "no answer yet, half the promised time is gone");
   if (day.passed === 0) return;
   await row(env, e, "person",
-    `the day promised to the client (${day.first}) has passed`);
-  await line(env, e, day.passed, day.next);
+    `the day promised to the client (${day.first}) has passed`, day.passed);
+  await line(env, e, day.first);
 }
 
 /** One pass over every decision still waited for: each client, and each

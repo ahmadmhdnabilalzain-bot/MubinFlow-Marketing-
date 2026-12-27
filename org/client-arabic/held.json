@@ -10,10 +10,6 @@
  "lines": {
   "support-answer": {
    "stillWorking": [
-    "We are still working on your message. We will write to you by ",
-    "{date}."
-   ],
-   "stillWorkingLast": [
     "We are still working on your message. We will write to you as soon ",
     "as we have the answer."
    ]
