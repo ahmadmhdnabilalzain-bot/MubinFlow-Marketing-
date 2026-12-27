@@ -16,6 +16,8 @@ exec '${process.execPath}' '${repo}/tools/tests/walk-stand.mjs' "$@"
 `, { mode: 0o755 });
 const KINDS = (process.env.WALK_KINDS ?? 'site,social,card').split(',');
 const WIDE = Math.max(2, Math.min(6, os.cpus().length));
+// a walk too long for one file is run in parts: writes PART, PART + OF, ...
+const [PART, OF] = (process.env.WALK_PART ?? '1/1').split('/').map(Number);
 
 /** One run of `kind` in the world `at`, killed at write `kill`. */
 function run(kind, at, kill = 0) {
@@ -101,10 +103,11 @@ async function walk(kind) {
   assert.deepEqual(ledgerFaults(clean), [], `${kind}: a clean run's logs`);
   const bad = [];
   const lostAt = [];
-  let next = 1;
+  let next = PART;
   await Promise.all(Array.from({ length: WIDE }, async () => {
     while (next <= writes) {
-      const k = next++;
+      const k = next;
+      next += OF;
       const at = path.join(dir, `${kind}-${k}`);
       await run(kind, at, k);
       const lost = sentUnnamed(at);

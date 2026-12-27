@@ -16,9 +16,22 @@ const DOCS = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
 function maker(flow, makeDispatch, file, jobNumber) {
   return async (artifact, deps) => {
     process.exitCode = 0;
-    await makeDispatch('make', file, artifact,
-      { 'job-number': jobNumber }, { ...flow.makeDeps(), root, ...deps });
-    if (process.exitCode) throw new Error(`${artifact} was refused`);
+    const said = [];
+    const { log, error } = console;
+    const hear = (out) => (...words) => { said.push(words.join(' '));
+      out(...words); };
+    console.log = hear(log);
+    console.error = hear(error);
+    try {
+      await makeDispatch('make', file, artifact,
+        { 'job-number': jobNumber }, { ...flow.makeDeps(), root, ...deps });
+    } finally {
+      Object.assign(console, { log, error });
+    }
+    if (process.exitCode) {
+      throw new Error(`${artifact} was refused: ${said.slice(-12)
+        .join(' | ')}`);
+    }
   };
 }
 
