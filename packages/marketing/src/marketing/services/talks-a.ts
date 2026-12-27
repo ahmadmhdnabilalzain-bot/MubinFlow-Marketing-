@@ -21,7 +21,10 @@ import {
 import { marketingFitTodo } from "./orchestrator-todo";
 import { marketingTalkFollow } from "./talks";
 import { marketingHandOverTalkId } from "./talk-ids";
-import { marketingFindDoc } from "./toolhost-moves";
+import { marketingPickDoc } from "./doc-pick";
+import {
+  marketingKept, marketingKeptAll, marketingUnreadTell,
+} from "./talks-read";
 
 type Agent = MarketingTask["agent"];
 type Rows = NonNullable<MarketingUsedRows>;
@@ -43,23 +46,29 @@ const name = (r: MarketingRef) => `${r.artifact}@${r.version}`;
 const same = (a: MarketingRef, b: MarketingRef) =>
   a.artifact === b.artifact && a.version === b.version;
 
+const UNREAD = "the documents this task uses could not be read";
+
+/** The versions of a document; null when they could not be read. */
 async function docsOf(ops: MarketingStoreOps, client: string,
   artifact: string) {
-  const l = await ops.list(client, "document", (d) =>
+  const l = await marketingKeptAll(ops, client, "document", (d) =>
     d.envelope.artifact === artifact);
-  return l.ok ? l.records.map((r) => r.record) : [];
+  return l.is === "found" ? l.records.map((r) => r.record) : null;
 }
 
 /** What a task uses from another seat: not the piece it works on, and
- * nothing the agent made. */
+ * nothing the agent made; null when it could not be read. */
 async function usedBy(ops: MarketingStoreOps, task: MarketingTask) {
   const out: { ref: MarketingRef; doc: MarketingStoredDocument }[] = [];
   for (const ref of task.builtFrom) {
     // a document listed twice is used once
     if (ref.artifact === task.artifact
       || out.some((u) => same(u.ref, ref))) continue;
-    const doc = (await marketingFindDoc(ops, task.client, ref, task))
-      ?.record;
+    const found = await marketingKeptAll(ops, task.client, "document",
+      (d) => d.envelope.artifact === ref.artifact
+        && d.envelope.version === ref.version);
+    if (found.is === "unread") return null;
+    const doc = marketingPickDoc(found.records, task)?.record;
     if (doc && makerOf(doc) !== task.agent) out.push({ ref, doc });
   }
   return out;
@@ -68,7 +77,9 @@ async function usedBy(ops: MarketingStoreOps, task: MarketingTask) {
 /** The talk of each document the task uses, opened as handed over. */
 export async function marketingHandOverOpen(ops: MarketingStoreOps,
   task: MarketingTask, now: string): Promise<boolean> {
-  for (const { ref, doc } of await usedBy(ops, task)) {
+  const used = await usedBy(ops, task);
+  if (used === null) return false;
+  for (const { ref, doc } of used) {
     const maker = makerOf(doc);
     const talk = { ...marketingTalkOpen({
       id: talkId(task, doc), client: task.client,
@@ -88,11 +99,14 @@ export async function marketingHandOverOpen(ops: MarketingStoreOps,
 export async function marketingHandOverLeft(ops: MarketingStoreOps,
   task: MarketingTask): Promise<string[] | null> {
   const ids: string[] = [];
-  for (const { doc } of await usedBy(ops, task)) {
+  const used = await usedBy(ops, task);
+  if (used === null) return null;
+  for (const { doc } of used) {
     const id = talkId(task, doc);
-    const t = await ops.get(task.client, "consult", id);
-    if (!t.ok && t.code !== "not-found") return null;
-    if (t.ok && marketingTalkWaits(t.record).includes(task.agent)) {
+    const t = await marketingKept(ops, task.client, "consult", id);
+    if (t.is === "unread") return null;
+    if (t.is === "found"
+      && marketingTalkWaits(t.record).includes(task.agent)) {
       ids.push(id);
     }
   }
@@ -103,6 +117,8 @@ export async function marketingHandOverLeft(ops: MarketingStoreOps,
 export async function marketingHandOverTodo(ops: MarketingStoreOps,
   task: MarketingTask): Promise<string> {
   const used = await usedBy(ops, task);
+  // inside the write that makes the task: the throw refuses it whole
+  if (used === null) throw new Error(UNREAD);
   if (used.length === 0) return task.todo;
   const list = used.map((u) => `${name(u.ref)} (talk "${
     talkId(task, u.doc)}")`).join(", ");
@@ -114,9 +130,9 @@ export async function marketingHandOverTodo(ops: MarketingStoreOps,
 /** The run's task as stored; `none` for a run that holds no task, which
  * has nothing to join or confirm; `lost` when it could not be read. */
 async function stored(ops: MarketingStoreOps, t: MarketingTask) {
-  const got = await ops.get(t.client, "task", t.id);
-  if (got.ok) return got;
-  return got.code === "not-found" ? "none" : "lost";
+  const got = await marketingKept(ops, t.client, "task", t.id);
+  if (got.is === "found") return got;
+  return got.is === "none" ? "none" : "lost";
 }
 
 /** A document opened during the task joins what it is built from. */
@@ -146,8 +162,12 @@ export async function marketingHandOverMoved(ops: MarketingStoreOps,
   const got = await stored(ops, run);
   if (got === "none") return null;
   if (got === "lost") return "the task could not be read";
-  for (const { ref, doc } of await usedBy(ops, got.record)) {
-    const newer = (await docsOf(ops, run.client, ref.artifact))
+  const used = await usedBy(ops, got.record);
+  if (used === null) return UNREAD;
+  for (const { ref, doc } of used) {
+    const all = await docsOf(ops, run.client, ref.artifact);
+    if (all === null) return UNREAD;
+    const newer = all
       .filter((d) => d.key === doc.key && d.period === doc.period
         && PASSED.includes(d.envelope.status))
       .map((d) => d.envelope.version)
@@ -170,10 +190,14 @@ const sentence = (w: string) => w.trim().toLowerCase();
 async function unsaid(ops: MarketingStoreOps, task: MarketingTask,
   now: string) {
   const out: { ref: MarketingRef; t: MarketingTalk; version: number }[] = [];
-  for (const { ref, doc } of await usedBy(ops, task)) {
+  const used = await usedBy(ops, task);
+  if (used === null) return UNREAD;
+  for (const { ref, doc } of used) {
     const id = talkId(task, doc);
-    const got = await ops.get(task.client, "consult", id);
-    if (!got.ok) return `the hand-over of ${name(ref)} could not be read`;
+    const got = await marketingKept(ops, task.client, "consult", id);
+    if (got.is !== "found") {
+      return `the hand-over of ${name(ref)} could not be read`;
+    }
     if (got.record.state === "confirmed") continue;
     if (marketingQuestioned(got.record)) {
       await marketingHandOverHold(ops, task.client, task.id, [id], now);
@@ -217,19 +241,31 @@ function unheard(open: { ref: MarketingRef }[], rows: Rows) {
     : null;
 }
 
+/** The refusal, after any read that keeps failing is told. */
+async function unread(ops: MarketingStore, client: string, now: string,
+  why: string) {
+  await marketingUnreadTell(ops, client, now);
+  return why;
+}
+
 /** Why the work may not be handed in yet for want of the receiver's own
  * word, or null. A row marked `wrong` goes back to the maker. */
 export async function marketingHandOverRows(ops: MarketingStore,
   run: MarketingTask, rows: Rows, now: string): Promise<string | null> {
   const got = await stored(ops, run);
   if (got === "none") return null;
-  if (got === "lost") return "the task could not be read";
+  if (got === "lost") {
+    return unread(ops, run.client, now, "the task could not be read");
+  }
   const task = got.record;
   if (!await marketingHandOverOpen(ops, task, now)) {
-    return "the hand-over was not kept";
+    return unread(ops, run.client, now, "the documents this task uses "
+      + "could not be read, or the hand-over was not kept");
   }
   const open = await unsaid(ops, task, now);
-  if (typeof open === "string") return open;
+  if (typeof open === "string") {
+    return unread(ops, run.client, now, open);
+  }
   const bad = lacking(open, task.builtFrom, rows)
     ?? unheard(open, rows);
   if (bad !== null) return bad;
@@ -259,8 +295,8 @@ async function confirmOne(tx: MarketingStoreOps, task: MarketingTask,
   id: string, words: string | undefined, now: string) {
   const no = () => marketingRefuse("store-failed",
     "the hand-over was not kept");
-  const got = await tx.get(task.client, "consult", id);
-  if (!got.ok) return no();
+  const got = await marketingKept(tx, task.client, "consult", id);
+  if (got.is !== "found") return no();
   if (got.record.state === "confirmed") return null;
   if (words === undefined || marketingQuestioned(got.record)) return no();
   const m = marketingTalkConfirm(got.record, task.agent, words, now);
@@ -280,6 +316,7 @@ export async function marketingHandOverConfirm(ops: MarketingStore,
   const got = await stored(ops, run);
   if (typeof got === "string") return got === "none" ? undefined : null;
   const used = await usedBy(ops, got.record);
+  if (used === null) return null;
   if (used.length === 0) return undefined;
   return async (tx) => {
     for (const { ref, doc } of used) {

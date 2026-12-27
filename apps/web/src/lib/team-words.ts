@@ -88,6 +88,10 @@ export const WORDS = {
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
+  lostTake: l("The last take's result was lost; it may already have been "
+    + "paid. Pressing buys ONE new take.", "ضاعت نتيجة آخر محاولة، وربما "
+    + "دُفع ثمنها فعلاً. الضغط يشتري محاولة جديدة واحدة."),
+  buyTake: l("Buy one new take", "اشتروا محاولة جديدة واحدة"),
   client: l("Client", "العميل"), all: l("All clients", "كل العملاء"),
   apply: l("Show", "عرض"), order: l("Order", "الطلب"),
   piece: l("Piece", "القطعة"), recorded: l("What was recorded",
@@ -121,6 +125,8 @@ export const ACTS: Record<string, L> = {
   done: l("marked it done", "أنهاها"),
 };
 export const REFUSED: Record<string, L> = {
+  "month-closed": l("This month's work is closed; nothing was bought.",
+    "أُغلق عمل هذا الشهر؛ لم يُشترَ شيء."),
   taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
   done: l("This one is already closed.", "هذا البند مغلق."),
   changed: l("This changed since the page was read. Reload it.",

@@ -15,6 +15,10 @@ import type {
 import {
   marketingAboutHeld, marketingTalkHeldAlarm, marketingTalkHeldSubject,
 } from "./talks-held";
+import { marketingShown } from "./standing-row";
+import {
+  marketingKept, marketingKeptAll, marketingUnreadSaid,
+} from "./talks-read";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
 export const MARKETING_TALK_UNCLOSED = "ended with a talk still open";
@@ -23,15 +27,16 @@ export const MARKETING_TALK_UNCLOSED = "ended with a talk still open";
 export const marketingTalkTask = (t: MarketingTask) =>
   t.artifact === "consult" || t.artifact === "escalation";
 
-/** The talks that wait for the move of this task's agent. */
+/** The talks that wait for the move of this task's agent; null when
+ * they could not be read. */
 export async function marketingTalksOwed(ops: MarketingStoreOps,
   task: MarketingTask) {
-  const l = await ops.list(task.client, "consult", (c) =>
+  const l = await marketingKeptAll(ops, task.client, "consult", (c) =>
     (c.askerTask === task.id || c.consultTask === task.id)
     && (marketingTalkWaits(c).includes(task.agent)
       || (marketingTalkFiled(c) ? c.asker === task.agent
         : marketingTalkDue(c) && c.to === task.agent)));
-  return l.ok ? l.records.map((r) => r.record) : [];
+  return l.is === "found" ? l.records.map((r) => r.record) : null;
 }
 
 /** One hold of a talk: once the account manager releases it, the
@@ -57,6 +62,8 @@ async function turnsUsed(ops: MarketingStoreOps, client: string,
 export async function marketingTalkTurns(ops: MarketingStoreOps,
   task: MarketingTask) {
   const talks = await marketingTalksOwed(ops, task);
+  // unread: nothing is decided on the task
+  if (talks === null) return null;
   const used: number[] = [];
   for (const c of talks) {
     used.push(await turnsUsed(ops, task.client, task.agent, c));
@@ -94,16 +101,17 @@ async function silence(ops: MarketingStoreOps, client: string, id: string,
 export async function marketingTellUnclosed(
   p: { store: MarketingStoreOps; clock: Pick<MarketingClock, "now"> },
   client: string, taskId: string): Promise<void> {
-  const t = await p.store.get(client, "task", taskId);
-  if (!t.ok) return;
+  const t = await marketingKept(p.store, client, "task", taskId);
+  if (t.is !== "found") return;
   const owed = await marketingTalkTurns(p.store, t.record);
-  if (!owed.spent) return;
+  if (!owed?.spent) return;
   const now = await p.clock.now();
   if (!now.ok) throw new Error("no clock: a held talk was not told");
   for (const c of owed.talks) {
     await silence(p.store, client, c.id, t.record.agent, now.instant);
-    const what = `${c.asker} with ${c.to}: ${t.record.agent} ended its `
-      + "turns with the talk still open";
+    const what = marketingShown(`${c.asker} with ${c.to}: ${
+      t.record.agent} ended its turns with the talk still open`
+      + await marketingUnreadSaid(p.store, client), 400);
     if (!await marketingAboutHeld(p.store, c)
       && !await marketingTalkHeldAlarm(p.store as MarketingStore, client, c,
         what, now.instant, undefined, "talk-open")) {

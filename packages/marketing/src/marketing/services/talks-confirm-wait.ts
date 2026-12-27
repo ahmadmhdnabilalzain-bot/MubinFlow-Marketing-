@@ -11,6 +11,7 @@ import {
   MARKETING_TALK_UNCLOSED, marketingTalkTask, marketingTalkTurns,
   marketingTellUnclosed,
 } from "./talks-unclosed";
+import { marketingKeptAll } from "./talks-read";
 
 export const MARKETING_TALK_WAIT = "a talk on it is not confirmed yet";
 
@@ -36,9 +37,11 @@ async function unsettled(ops: MarketingStoreOps, task: MarketingTask) {
 /** Ends the waiting tasks whose talks are all confirmed. */
 export async function marketingConfirmedTasksEnd(ops: MarketingStore,
   client: string): Promise<void> {
-  const l = await ops.list(client, "task", (t) => t.state === "blocked"
-    && t.blockedNote === MARKETING_TALK_WAIT);
-  for (const { record: t } of l.ok ? l.records : []) {
+  const l = await marketingKeptAll(ops, client, "task", (t) =>
+    t.state === "blocked" && t.blockedNote === MARKETING_TALK_WAIT);
+  // unread: counted, and ended by a later pass
+  if (l.is === "unread") return;
+  for (const { record: t } of l.records) {
     if ((await unsettled(ops, t)).length === 0) {
       await marketingSetTask(ops, client, t.id, "done");
     }
@@ -50,7 +53,8 @@ export async function marketingConfirmedTasksEnd(ops: MarketingStore,
 export async function marketingAskAgain(p: MarketingOrchestratorPorts,
   task: MarketingTask) {
   const owed = await marketingTalkTurns(p.store, task);
-  if (!owed.spent) {
+  // unread talks decide nothing: queued, and no run starts over them
+  if (!owed?.spent) {
     await marketingSetTask(p.store, task.client, task.id, "queued");
     return;
   }
@@ -72,7 +76,7 @@ export async function marketingCloseRun(p: MarketingOrchestratorPorts,
     ? await unsettled(p.store, task) : [];
   if (open.length === 0) {
     await marketingSetTask(p.store, task.client, task.id, state);
-  } else if (owes && (await marketingTalkTurns(p.store, task)).spent) {
+  } else if (owes && (await marketingTalkTurns(p.store, task))?.spent) {
     await marketingAskAgain(p, task);
   } else {
     const now = await p.clock.now();

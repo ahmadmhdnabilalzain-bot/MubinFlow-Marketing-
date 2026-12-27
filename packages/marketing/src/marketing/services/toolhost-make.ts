@@ -314,7 +314,11 @@ async function looked(c: Ctx, row: MakeAttempt):
     "output-fault");
   const done: MakeAttempt = { ...row, looked: look.looked };
   await attempts.update(done);
-  await marketingAttemptAnswered(env, done, c.i.words, c.rows);
+  // unread: the words stay on the attempt until the talk reads again
+  if (!await marketingAttemptAnswered(env, done, c.i.words, c.rows)
+    && c.i.words) {
+    await attempts.update({ ...done, said: c.i.words });
+  }
   const a = await marketingAuditMove(env.ports, env.run.client,
     env.run.agent, ["make", row.key]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);

@@ -80,6 +80,9 @@ export const MarketingMediaAttempt = z.strictObject({
   reason: text(1, 300).optional(),
   replacedBy: z.number().int().min(2).optional(),
   looked: z.enum(["usable", "not-usable"]).optional(),
+  /** The maker's words to the reviewer, kept while their talk could not
+   * be read; filed with it at the next reading. */
+  said: z.string().min(1).optional(),
   madeAt: Timestamp,
 }).superRefine((a, ctx) => {
   if (["made", "accepted", "rejected"].includes(a.state) && !a.file) {

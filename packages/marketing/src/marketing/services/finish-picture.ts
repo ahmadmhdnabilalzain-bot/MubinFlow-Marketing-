@@ -5,6 +5,7 @@
 import { MARKETING_FINISH_PASS } from "@payroll/contract";
 import type { FinishJob } from "./finish-types";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
+import { marketingKeptAll } from "./talks-read";
 
 type Record_ = (store: MarketingToolEnv["ports"]["store"],
   input: unknown) => Promise<{ ok: boolean; message?: string }>;
@@ -12,12 +13,12 @@ type Record_ = (store: MarketingToolEnv["ports"]["store"],
 type Doc = { envelope: { version: number }; body: unknown };
 
 async function latest(env: MarketingToolEnv, artifact: string,
-  piece: string): Promise<Doc | undefined> {
-  const l = await env.ports.store.list(env.run.client, "document", (d) =>
-    d.envelope.artifact === artifact && d.key === piece);
-  return l.ok ? l.records.map((r) => r.record as unknown as Doc)
-    .sort((a, b) => b.envelope.version - a.envelope.version)[0]
-    : undefined;
+  piece: string): Promise<Doc | "unread" | undefined> {
+  const l = await marketingKeptAll(env.ports.store, env.run.client,
+    "document", (d) => d.envelope.artifact === artifact && d.key === piece);
+  if (l.is === "unread") return "unread";
+  return l.records.map((r) => r.record as unknown as Doc)
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
 type Plan = { piece?: { ratios?: string[] } };
@@ -28,11 +29,15 @@ type Design = { designSpecification?: { colour?: { swatches?:
  * the refusal. */
 export async function marketingPictureAsk(env: MarketingToolEnv,
   piece: string) {
+  const unread = () => marketingToolNo("store-failed", "the signed "
+    + "documents of this picture could not be read: try again");
   const plan = await latest(env, "production-plan", piece);
+  if (plan === "unread") return unread();
   const ratios = (plan?.body as Plan | undefined)?.piece?.ratios;
   if (!ratios?.length) return marketingToolNo("not-ready", "the signed "
     + "production plan names no ratio the picture is designed for");
   const design = await latest(env, "design-deliverable", piece);
+  if (design === "unread") return unread();
   const sw = (design?.body as Design | undefined)?.designSpecification
     ?.colour?.swatches ?? [];
   return { designedRatios: ratios, brandColours: sw.map((s) => ({

@@ -77,8 +77,9 @@ async function keep(store: MarketingStore,
     talk = r.talk;
   }
   const t = talk, day = at.slice(0, 10);
+  // the reading is paid for: its talk is kept under the day's period
   const period = await marketingPeriodAt(store, st.client, day)
-    ?? marketingDayPeriodKey(day);
+    .catch(() => null) ?? marketingDayPeriodKey(day);
   const w = await store.transaction(st.client, async (tx) => {
     let version = held?.version;
     if (version === undefined) {

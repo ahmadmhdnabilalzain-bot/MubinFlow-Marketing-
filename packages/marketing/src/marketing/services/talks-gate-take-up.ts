@@ -77,7 +77,8 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
     && (c.state !== "confirmed" || marketingTalkDue(c as MarketingTalk))
     && left(c as MarketingTalk, now));
   if (!l.ok) throw new Error(l.message);
-  const shelf = marketingStoreTalks(store, client);
+  const shelf = marketingStoreTalks(store, client, {},
+    () => new Date(now));
   let done = 0, failed = "";
   for (const { record } of l.records) {
     try {
@@ -99,7 +100,11 @@ export async function marketingGateTalksTakeUp(store: MarketingStore,
     } catch (x) {
       if (!(x instanceof Asked)) failed = `${record.id}: ${String(x)}`;
     }
-    const after = await shelf.get(record.id);
+    // unread here too: the other talks are still finished
+    let after: MarketingTalk | undefined;
+    try { after = await shelf.get(record.id); } catch (x) {
+      failed = `${record.id}: ${String(x)}`;
+    }
     // no run is left to send the text back: the account manager hears
     if (after && marketingTalkDue(after)) {
       await marketingTalkHeldAlarm(store, client, after,

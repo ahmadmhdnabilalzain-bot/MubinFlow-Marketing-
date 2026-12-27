@@ -23,19 +23,30 @@ import { marketingActHeld } from "./talks-acted";
 import { marketingNewBytes } from "./attempt-bytes";
 import { marketingTalkFollow } from "./talks";
 import type { MarketingToolEnv } from "./toolhost-types";
+import {
+  marketingKept, marketingKeptOrThrow, marketingUnreadTell,
+  MarketingUnread,
+} from "./talks-read";
 
 
-async function kept(store: MarketingStore, client: string, id: string):
-  Promise<MarketingTalk | undefined> {
-  const r = await store.get(client, "consult", id);
-  return r.ok ? r.record : undefined;
-}
+const kept = (store: Pick<MarketingStore, "get">, client: string,
+  id: string) => marketingKeptOrThrow(store, client, "consult", id);
+
+/** What a read that failed gives its caller; any other fault goes on. */
+const unread = <T>(x: unknown, then: (why: string) => T): T => {
+  if (x instanceof MarketingUnread) return then(x.message);
+  throw x;
+};
 
 /** Stored as it is, whether new or moved on. */
 async function save(store: MarketingStore, t: MarketingTalk) {
   return store.transaction(t.client, async (tx) => {
-    const now = await tx.get(t.client, "consult", t.id);
-    const w = now.ok ? await tx.replace(t.client, "consult", t, now.version)
+    const now = await marketingKept(tx, t.client, "consult", t.id);
+    if (now.is === "unread") {
+      return marketingRefuse("store-failed", now.why);
+    }
+    const w = now.is === "found"
+      ? await tx.replace(t.client, "consult", t, now.version)
       : await tx.create(t.client, "consult", t);
     return w.ok ? marketingOk({}) : marketingRefuse("store-failed",
       w.message);
@@ -45,8 +56,13 @@ async function save(store: MarketingStore, t: MarketingTalk) {
 /** A shelf in the store, under `client`: for the talks of a gate that
  * reads one client's piece, so that a restart takes them up. */
 export function marketingStoreTalks(store: MarketingStore, client: string,
-  of: { jobNumber?: string; order?: string } = {}): MarketingTalkShelf {
-  return { get: (id) => kept(store, client, id),
+  of: { jobNumber?: string; order?: string } = {},
+  now: () => Date = () => new Date()): MarketingTalkShelf {
+  // a shelf has no third answer: it throws, and the gate holds
+  return { get: (id) => kept(store, client, id).catch(async (x) => {
+    await marketingUnreadTell(store, client, now().toISOString());
+    throw x;
+  }),
     claim: async (id) => {
       const w = await store.create(client, "arabic-ask", { client, id });
       if (!w.ok && w.code !== "exists") {
@@ -105,7 +121,9 @@ const intakeIds = (client: string, order: string) => (n: number) =>
  * changed, as the onboarding agent's next turn gets them. */
 export async function marketingIntakeRuled(store: MarketingStore,
   client: string, order: string): Promise<string> {
-  const { t } = await latest(store, client, intakeIds(client, order));
+  // unread adds nothing to the notice; the gate itself holds
+  const t = await latest(store, client, intakeIds(client, order))
+    .then((x) => x.t, (x) => unread(x, () => undefined));
   if (!t || !marketingTalkDue(t)) return "";
   const ruled = t.turns!.filter((x) => x.kind === "ruling").at(-1)!.text;
   return ` The manager ruled that the brief does not stand: "${ruled}". `
@@ -127,9 +145,14 @@ const reworked = (t: MarketingTalk, work: unknown, made?: string) => {
 export async function marketingIntakeAsked(store: MarketingStore,
   c: { client: string; order: string; words?: string | undefined;
     work: unknown; at: string }):
-  Promise<{ open: string[]; silent: boolean }> {
-  const { t } = await latest(store, c.client,
-    intakeIds(c.client, c.order));
+  Promise<{ open: string[]; silent: boolean; unread?: string }> {
+  const read = await latest(store, c.client,
+    intakeIds(c.client, c.order)).catch((x) => unread(x, (why) => why));
+  if (typeof read === "string") {
+    await marketingUnreadTell(store, c.client, c.at);
+    return { open: [], silent: true, unread: read };
+  }
+  const { t } = read;
   if (!t) return { open: [], silent: false };
   // ruled not to stand: nothing is read until the brief is reworked
   if (marketingTalkDue(t)) {
@@ -147,7 +170,7 @@ export async function marketingIntakeAsked(store: MarketingStore,
 
 /** The reviewer's verdict moves the talk; it says whether the brief
  * may go on, ruled where it went up. */
-export async function marketingIntakeJudged(store: MarketingStore,
+async function judged(store: MarketingStore,
   c: { client: string; order: string; enough: boolean; gaps: string[];
     words?: string | undefined; made?: string | undefined; work: unknown;
     at: string },
@@ -202,6 +225,18 @@ export async function marketingIntakeJudged(store: MarketingStore,
   return { enough: enough && held === null, held };
 }
 
+export async function marketingIntakeJudged(store: MarketingStore,
+  c: { client: string; order: string; enough: boolean; gaps: string[];
+    words?: string | undefined; made?: string | undefined; work: unknown;
+    at: string },
+  ruler?: MarketingIntakeRuler):
+  Promise<{ enough: boolean; held: string | null }> {
+  return judged(store, c, ruler).catch((x) => unread(x, async (why) => {
+    await marketingUnreadTell(store, c.client, c.at);
+    return { enough: false, held: why };
+  }));
+}
+
 // ---- attempt-judge -------------------------------------------------
 
 const JUDGE = "quality-reviewer";
@@ -226,8 +261,11 @@ async function follow(env: MarketingToolEnv, t: MarketingTalk,
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingRefuse("store-failed", "no clock");
   const r = await env.ports.store.transaction(t.client, async (tx) => {
-    const had = await tx.get(t.client, "consult", t.id);
-    if (!had.ok) {
+    const had = await marketingKept(tx, t.client, "consult", t.id);
+    if (had.is === "unread") {
+      return marketingRefuse("store-failed", had.why);
+    }
+    if (had.is === "none") {
       const made = await tx.create(t.client, "consult", t);
       if (!made.ok) return marketingRefuse("store-failed", made.message);
     }
@@ -246,13 +284,27 @@ const stored = async (env: MarketingToolEnv,
   (await latest(env.ports.store, env.run.client,
     attemptIds(env.run.client, a.piece, a.asset))).t;
 
+/** Files the row of a read that keeps failing, by the run's clock. */
+async function tell(env: MarketingToolEnv) {
+  const now = await env.ports.clock.now();
+  if (now.ok) {
+    await marketingUnreadTell(env.ports.store, env.run.client, now.instant);
+  }
+}
+
 /** Why this call must carry `words`: a talk on the asset waits for the
  * caller's own answer (the maker) or confirmation (the reviewer). */
 export async function marketingAttemptOwes(env: MarketingToolEnv,
   i: Pick<MarketingMediaMakeInput, "piece" | "asset" | "words">):
   Promise<string | null> {
   if (i.words?.trim() || i.asset === undefined) return null;
-  const t = await stored(env, { piece: i.piece, asset: i.asset });
+  const read = await stored(env, { piece: i.piece, asset: i.asset })
+    .then((t) => ({ t }), (x) => unread(x, (why) => ({ why })));
+  if ("why" in read) {
+    await tell(env);
+    return `${read.why}: nothing is made or accepted; try again`;
+  }
+  const { t } = read;
   if (!t) return null;
   const rereads = marketingTalkDue(t) && marketingTalkFiled(t);
   if (t.ruler !== undefined && !rereads) return null;
@@ -285,21 +337,52 @@ async function reread(env: MarketingToolEnv, t: MarketingTalk,
   if (!accepted) await marketingActHeld(env.ports.store, m.talk, at);
 }
 
-/** The maker's next attempt answers the reviewer's refusal. */
+/** The maker's words on an open talk it owes an answer in. */
+const owes = (t: MarketingTalk, who: string) =>
+  t.state === "open" && t.ruler === undefined && t.to === who;
+
+/** Words kept over an unread talk are filed now that it reads. */
+async function fileSaid(env: MarketingToolEnv, a: MakeAttempt,
+  t: MarketingTalk | undefined) {
+  if (!a.said || !t || !owes(t, a.by ?? "generation-specialist")) return t;
+  const answered = marketingTalkMended(t, a.said, a.at);
+  if (answered === t) return t;
+  const filed = await follow(env, answered);
+  if (!filed.ok) {
+    throw new Error(`the words were not filed: ${filed.message}`);
+  }
+  return stored(env, a);
+}
+
+/** The maker's next attempt answers the reviewer's refusal. False where
+ * the talk could not be read: the caller keeps the words for later. */
 export async function marketingAttemptAnswered(env: MarketingToolEnv,
   a: MakeAttempt, words: string | undefined,
-  before: readonly MakeAttempt[]): Promise<void> {
-  const t = await stored(env, a);
-  if (t && marketingTalkDue(t)) return remade(env, t, a, before);
-  if (!t || t.state !== "open" || t.ruler !== undefined
-    || t.to !== env.run.agent) return;
+  before: readonly MakeAttempt[]): Promise<boolean> {
+  const read = await stored(env, a)
+    .then((t) => ({ t }), (x) => unread(x, () => null));
+  // unread: the talk stays open and owed, so it holds what it holds
+  if (read === null) {
+    await tell(env);
+    return false;
+  }
+  const { t } = read;
+  if (t && marketingTalkDue(t)) {
+    await remade(env, t, a, before);
+    return true;
+  }
+  if (!t || !owes(t, env.run.agent)) return true;
   // made from another task: the one asking for it is done, or it would
   // pay for the same thing again
   const answered = marketingTalkMended(t, words ?? "", a.at);
-  if (answered === t) return;
+  if (answered === t) return true;
   await follow(env, answered,
   t.consultTask === env.run.task.id ? undefined : t.consultTask);
+  return true;
 }
+
+const refusalOf = (a: MakeAttempt) =>
+  `Attempt ${a.attempt} of asset ${a.asset}, piece ${a.piece}, is refused`;
 
 /** The reviewer's verdict on an attempt: a refusal opens the talk or
  * asks again; an acceptance confirms it. `said` is the refusal in the
@@ -309,9 +392,19 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
   words?: string):
   Promise<void> {
   const ids = attemptIds(env.run.client, a.piece, a.asset);
-  const { id, t: was } = refused === null
-    ? await latest(env.ports.store, env.run.client, ids)
-    : await refusedOn(env.ports.store, env.run.client, ids);
+  const read = await (refused === null
+    ? latest(env.ports.store, env.run.client, ids)
+    : refusedOn(env.ports.store, env.run.client, ids))
+    .catch((x) => unread(x, (why) => why));
+  if (typeof read === "string") {
+    await tell(env);
+    throw new Error(`the verdict was not filed: ${read}`);
+  }
+  const { id } = read;
+  const was = await fileSaid(env, a, read.t);
+  // a retry after the decision was filed: this attempt is refused once
+  if (refused !== null && was?.turns.some((x) =>
+    x.text.startsWith(`${refusalOf(a)}:`))) return;
   const now = await env.ports.clock.now();
   if (!now.ok) return;
   if (was && marketingTalkDue(was) && marketingTalkFiled(was)) {
@@ -325,12 +418,15 @@ export async function marketingAttemptVerdict(env: MarketingToolEnv,
     channel: "attempt-judge", opener: JUDGE,
     answerer: a.by ?? "generation-specialist", at: now.instant, words,
     open: refused === null ? null : marketingSaid(refused.said),
-    ...(refused === null ? {} : { found: `Attempt ${a.attempt} of asset `
-      + `${a.asset}, piece ${a.piece}, is refused: ${refused.cause}` }) });
+    ...(refused === null ? {}
+      : { found: `${refusalOf(a)}: ${refused.cause}` }) });
   if (!t || (was && t === was)) return;
   const fresh = was === undefined || was.state === "confirmed";
-  await follow(env, fresh ? { ...t, askerTask: env.run.task.id,
+  const filed = await follow(env, fresh ? { ...t, askerTask: env.run.task.id,
     consultTask: env.run.task.id,
     ...(env.run.task.jobNumber === undefined ? {}
       : { jobNumber: env.run.task.jobNumber }) } : t);
+  if (!filed.ok) {
+    throw new Error(`the verdict was not filed: ${filed.message}`);
+  }
 }

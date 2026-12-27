@@ -34,7 +34,7 @@ async function silent() {
       agent: "marketing-strategist", task: TASK, model: "m",
       startedAt: AT, endedAt: AT, state: "done", actualCost: 0,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
-      errorData: marketingUnclosedMark(marks) } as never);
+      errorData: marketingUnclosedMark(marks!) } as never);
     expect(made.ok).toBe(true);
   }
   return { store, task };
@@ -44,7 +44,7 @@ describe("a silent seat", () => {
   it("is told to the account manager, and the answer releases it",
     async () => {
       const { store, task } = await silent();
-      expect((await marketingTalkTurns(store, task)).spent).toBe(true);
+      expect((await marketingTalkTurns(store, task))?.spent).toBe(true);
       const clock = { now: async () =>
         ({ ok: true as const, instant: AT }) };
       await marketingTellUnclosed({ store, clock: clock as never }, C, TASK);
@@ -54,6 +54,6 @@ describe("a silent seat", () => {
         .toEqual([["talk-held", "account-manager", "talk t"]]);
       expect(await marketingTalkHeldRelease(store, C, alarms[0]!,
         "account-manager", "Ask it once more.", AT)).toBe(true);
-      expect((await marketingTalkTurns(store, task)).spent).toBe(false);
+      expect((await marketingTalkTurns(store, task))?.spent).toBe(false);
     });
 });

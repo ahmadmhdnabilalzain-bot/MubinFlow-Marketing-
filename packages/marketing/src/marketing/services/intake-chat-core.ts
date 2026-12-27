@@ -123,8 +123,10 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const talk = { client: st.client, order: st.order, at };
     const work = reviewInput(
       await marketingWithoutRemoved(d.profile, st));
-    const { open, silent } = await marketingIntakeAsked(d.ports.store,
+    const asked = await marketingIntakeAsked(d.ports.store,
       { ...talk, words, work });
+    if (asked.unread) return { error: asked.unread };
+    const { open, silent } = asked;
     if (silent) return { silent: true as const };
     const input = { ...work, ...(open.length ? { open } : {}) };
     const ask = () => d.reviewer(input).catch(asError);

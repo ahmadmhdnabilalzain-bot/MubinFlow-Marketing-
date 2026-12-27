@@ -31,6 +31,7 @@ import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
 import { marketingHandOverFree } from "./talks-a-held";
 import { MARKETING_TALK_WAIT } from "./talks-confirm-wait";
 import { marketingTalkOldPast } from "./talks-before";
+import { marketingKeptAll } from "./talks-read";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
 type Agent = MarketingTask["agent"];
@@ -165,9 +166,11 @@ const silentOn = (t: MarketingTalk, x: MarketingTask) => {
 };
 
 async function waitingTask(tx: Tx, t: MarketingTalk, who: Agent) {
-  const l = await tx.list(t.client, "task",
+  const l = await marketingKeptAll(tx, t.client, "task",
     (x) => x.agent === who && silentOn(t, x));
-  return l.ok ? l.records[0] : null;
+  // unread is not "no task": a second matter would be opened beside it
+  if (l.is === "unread") throw new Error(l.why);
+  return l.records[0];
 }
 
 /** A held talk has one open matter: the same task is asked again, never

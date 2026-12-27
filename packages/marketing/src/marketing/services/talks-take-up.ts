@@ -27,6 +27,9 @@ import {
   MARKETING_TALK_WAIT, marketingConfirmedTasksEnd,
 } from "./talks-confirm-wait";
 import { marketingTalkSettle, marketingTalkStuck } from "./talks-alarm";
+import {
+  marketingKept, marketingKeptAll, marketingUnreadTell,
+} from "./talks-read";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
@@ -111,8 +114,8 @@ async function anew(tx: Tx, old: MarketingTalk, now: string) {
 /** Every such question of a client; how many were asked anew. */
 async function askAnew(store: MarketingStore, client: string,
   now: string): Promise<number> {
-  const l = await store.list(client, "consult");
-  const all = l.ok ? l.records.map((r) => r.record) : [];
+  const l = await marketingKeptAll(store, client, "consult");
+  const all = l.is === "found" ? l.records.map((r) => r.record) : [];
   const stuck = await marketingTalkOldStuck(store, all);
   for (const { talk, says, releases } of stuck) {
     if (releases && await marketingTalkSettle(store, talk)) continue;
@@ -164,18 +167,31 @@ async function oldNames(ops: MarketingStore, client: string,
  * task, which the orchestrator then runs. How many were. */
 export async function marketingTalksTakeUp(ops: MarketingStore,
   client: string, now: string): Promise<number> {
-  const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
-  if (!l.ok) return 0;
+  const taken = await takeUp(ops, client, now);
+  // the reads made here: a talk's own reads have the talk's row
+  await marketingUnreadTell(ops, client, now, (what) =>
+    what.startsWith("the consult ") || what.startsWith("the task record "));
+  return taken;
+}
+
+async function takeUp(ops: MarketingStore, client: string,
+  now: string): Promise<number> {
+  const l = await marketingKeptAll(ops, client, "consult",
+    (c) => c.state !== "confirmed");
+  if (l.is === "unread") return 0;
   await marketingConfirmedTasksEnd(ops, client);
   await marketingTalkRowsOver(ops, client, now);
   let taken = await askAnew(ops, client, now);
   // a task to act that ended without the act: never a silent hold
-  const owed = await ops.list(client, "consult", marketingTalkDue);
-  for (const { record } of owed.ok ? owed.records : []) {
+  const owed = await marketingKeptAll(ops, client, "consult",
+    marketingTalkDue);
+  for (const { record } of owed.is === "found" ? owed.records : []) {
     // cancelled work has its own one row, raised when it was confirmed
     if (marketingTalkDropped(record)) continue;
-    const t = await ops.get(client, "task", marketingActTask(record));
-    if (t.ok && ["done", "cancelled"].includes(t.record.state)) {
+    const t = await marketingKept(ops, client, "task",
+      marketingActTask(record));
+    if (t.is === "found"
+      && ["done", "cancelled"].includes(t.record.state)) {
       await marketingActHeld(ops, record, now);
     }
   }

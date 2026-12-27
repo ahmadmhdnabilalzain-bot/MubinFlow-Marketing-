@@ -97,3 +97,16 @@ export const MarketingAgentRun = z.strictObject({
   }
 });
 export type MarketingAgentRun = z.infer<typeof MarketingAgentRun>;
+
+/** A paid run on its way: written before it leaves, so that nothing is
+ * bought again where no result followed; the result is kept on it until
+ * the run and its cost are on the books. Key: the task. */
+export const MarketingRunStart = z.strictObject({
+  client: MarketingClientId,
+  id: MarketingId,
+  at: Timestamp,
+  /** The runs the task had on file when this one started. */
+  before: z.int().min(0),
+  run: MarketingAgentRun.optional(),
+});
+export type MarketingRunStart = z.infer<typeof MarketingRunStart>;

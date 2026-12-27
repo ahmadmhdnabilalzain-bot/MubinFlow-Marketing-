@@ -13,6 +13,9 @@ import type {
   MarketingStore, MarketingStoreOps,
 } from "../ports/store";
 
+/** An alarm on a read that kept failing has a subject starting so. */
+export const MARKETING_UNREAD = "unread ";
+
 /** A talk's own row: the talk takes the answer, no shelf is named. */
 export type MarketingTalkRow = { talk: MarketingTalk; subject: string };
 

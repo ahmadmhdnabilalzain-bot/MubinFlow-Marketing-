@@ -51,6 +51,6 @@ export function hostGate(o: { session: ModelSession; model: string;
   return { ports: { session: o.session, model: o.model,
     ruler: panelRuler(o.session, o.model),
     ...(o.now ? { now: o.now } : {}) },
-  talksOf: (client, of) => marketingStoreTalks(o.store, client, of),
+  talksOf: (client, of) => marketingStoreTalks(o.store, client, of, o.now),
   pieceOf: pieceFinder(o.store) };
 }

@@ -16,6 +16,7 @@ import { marketingOk, marketingRefuse, type MarketingStoreOps }
 import { marketingKeyedId } from "./common";
 import { marketingActsOf } from "./records-act";
 import { marketingPieceIdOf } from "./piece-id";
+import { marketingKeptAll } from "./talks-read";
 
 const CLASS = "publish-post-made-after-calendar-release";
 const HOUR = 3_600_000;
@@ -182,8 +183,9 @@ async function place(s: MarketingStoreOps, client: string, cal: Doc,
 export async function marketingMakePosts(store: Pick<
   import("../ports").MarketingStore, "get" | "list" | "transaction">,
 client: string): Promise<MarketingMadePost[]> {
-  const l = await store.list(client, "document");
-  if (!l.ok) return [];
+  const l = await marketingKeptAll(store, client, "document");
+  // unread: the next pass makes them; the walk tells after three
+  if (l.is === "unread") return [];
   const docs = l.records.map((x) => x.record);
   const cals = docs.filter((d) => d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");

@@ -1,6 +1,10 @@
 // A failed store read is never an answer: a ruling is not acted on over
 // it, and a talk whose task cannot be read or is gone is told and asked
 // again, never left to lie.
+import { marketingHeldOver }
+  from "../../../src/marketing/services/talks-held";
+import { marketingUnreadTell }
+  from "../../../src/marketing/services/talks-read";
 import { describe, expect, it } from "vitest";
 import { marketingTalkHold } from "../../../src/marketing";
 import { marketingTalksTakeUp } from
@@ -68,7 +72,23 @@ describe("the documents cannot be listed", () => {
     await walkAll(r, {}, false);
     expect((await talkOf(r, id)).acted).toBeUndefined();
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toContain(id);
-    expect(await rows(r)).toEqual([`talk ${id}`]);
+    // one cause, one open row: the talk's, naming what cannot be read
+    const open = async () => {
+      const l = await r.ports.store.list(CLIENT, "alarm",
+        (a) => !a.closedAt && !a.answer);
+      return l.ok ? l.records.map((x) => x.record) : [];
+    };
+    const [one, ...more] = await open();
+    expect(more).toEqual([]);
+    expect(one!.subject).toBe(`talk ${id}`);
+    expect(one!.figures).toContain("the document records could not be read");
+    // the talk's row ends, the documents still unread: theirs stands
+    await marketingHeldOver(r.ports.store, CLIENT, `talk ${id}`, "ended",
+      "2026-12-06T10:00:00.000Z");
+    await marketingUnreadTell(r.ports.store, CLIENT,
+      "2026-12-06T10:00:00.000Z");
+    expect((await open()).map((a) => a.subject))
+      .toEqual(["unread the document records"]);
   });
 });
 

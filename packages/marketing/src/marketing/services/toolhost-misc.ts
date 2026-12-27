@@ -21,6 +21,7 @@ import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingTalkCancelled } from "./talks";
+import { marketingKeptAll } from "./talks-read";
 
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
@@ -209,11 +210,13 @@ async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
 export async function marketingBriefFieldIn(env: MarketingToolEnv,
   said: string): Promise<string | null> {
   const { run, ports } = env;
-  const l = await ports.store.list(run.client, "document", (d) =>
-    d.envelope.artifact === "client-brief"
+  const l = await marketingKeptAll(ports.store, run.client, "document",
+    (d) => d.envelope.artifact === "client-brief"
     && SIGNED.includes(d.envelope.status));
-  const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
-    b.envelope.version - a.envelope.version)[0] : undefined;
+  // what the brief already asks is not known: nothing is raised
+  if (l.is === "unread") throw new Error(l.why);
+  const top = l.records.map((r) => r.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0];
   if (top === undefined) return null;
   const low = said.toLowerCase();
   const hit = marketingBriefAsks(top.body).find((a) => {

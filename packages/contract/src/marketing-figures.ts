@@ -293,6 +293,19 @@ export type MarketingAlarm = z.infer<typeof MarketingAlarm>;
 export const marketingAlarmKey = (a: { kind: string; subject: string }) =>
   `${a.kind}/${a.subject}`;
 
+/** A read that keeps failing: how often in a row, for one client. It
+ * is kept so that a restart does not start the count again. */
+export const MarketingReadFault = z.strictObject({
+  client: MarketingClientId,
+  id: text(1, 80),
+  what: text(1, 300),
+  count: z.int().min(1),
+  /** When this outage began: its row's words name it. */
+  since: Timestamp,
+  at: Timestamp,
+});
+export type MarketingReadFault = z.infer<typeof MarketingReadFault>;
+
 /** Where a target stands against its path. */
 export const MarketingStanding = z.enum(["ahead", "on-the-path", "behind",
   "not-read"]);

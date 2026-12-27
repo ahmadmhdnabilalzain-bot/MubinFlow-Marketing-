@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { queuedFinishJobs } from "./finish-jobs";
-import { queuedRunner } from "./queue-runner";
+import { oneBuy, queuedRunner } from "./queue-runner";
 import {
   marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
   type FinishPayload,
@@ -190,9 +190,11 @@ export function buildQueue(d: QueueDeps) {
   const inner = toolsOf(finish ? { ...d, tools: { ...d.tools,
     finish: finish.host } } : d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
+  const kept = async (c: string, run: string) =>
+    (await d.ports.store.get(c, "agent-run", run)).ok;
   const handlers: Record<string, Handler> = loggedAll(kindHandlers({
-    ports: d.ports,
-    cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
+    ports: d.ports, cap: d.cap, now: iso, alerts: d.alerts,
+    agent: oneBuy(agentOf(d, inner), d.db, kept),
     figures: { store: d.ports.store, read: (c, i) =>
       d.ports.connector.read(c, i), now: async () => iso() },
     ...(finish ? { finish: finish.act } : {}),
@@ -203,9 +205,7 @@ export function buildQueue(d: QueueDeps) {
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now, { tools: RUN,
       waitMs: d.config.queue.runWaitMs,
-      background: d.config.queue.background,
-      kept: async (c, run) =>
-        (await d.ports.store.get(c, "agent-run", run)).ok }),
+      background: d.config.queue.background, kept }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
       if (model.on) {
