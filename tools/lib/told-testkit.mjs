@@ -136,7 +136,8 @@ export function pictureRoad() {
   return { job: JOB, calls: () => calls, rows: () => openRows(file),
     run: async () => {
       for (const version of [1, 2, 3, 4]) {
-        await reviewTalk(ctx, { version, ok: false, points: ['soft'] })
+        await reviewTalk(ctx, { version: `${version}`.repeat(64), ok: false,
+          points: ['soft'] })
           .catch(() => {});
       }
     } };
