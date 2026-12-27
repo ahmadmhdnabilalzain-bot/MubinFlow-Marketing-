@@ -24,6 +24,7 @@ import {
 } from "./sent-back-settled";
 import { marketingPostGivenBack, marketingReasonUnfit } from "./given-back";
 import { marketingRunAsked } from "./run-asked";
+import { marketingAnswerUnsaid } from "./intake-watch-sent";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -355,6 +356,10 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     }
     const no = marketingReplyRefusal(got.record, a);
     if (no) return { ok: false, why: no };
+  }
+  if (got.record.shelf === "chat" && a.reply?.do === "own-reply") {
+    const unsaid = marketingAnswerUnsaid(a.words);
+    if (unsaid) return { ok: false, why: unsaid };
   }
   // a late line's row ends by the line reaching the client, or a declared
   // no; any other words are noted on it and it stays

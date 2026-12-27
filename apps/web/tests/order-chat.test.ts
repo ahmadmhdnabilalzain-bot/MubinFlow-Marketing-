@@ -189,3 +189,22 @@ it("offers the order to write about on a tab that takes none", async () => {
   expect(await elsewhereChat(w.owner, CLIENT, "website"))
     .toMatchObject({ service: { intake: "logo-identity" } });
 });
+
+it("takes each order's service from the order, never a default",
+  async () => {
+    const s = w.kit.ports.store;
+    const id = orders.get("paid-social")!;
+    const open = (service: string) => ordersToAsk(w.kit, w.owner, CLIENT,
+      service);
+    expect(await open("paid-social")).toContain(id);
+    expect(await open("website")).not.toContain(id);
+    const logo = orders.get("logo-identity")!;
+    expect(await open("logo-identity")).toContain(logo);
+    expect(await open("website")).not.toContain(logo);
+    const had = await s.get(CLIENT, "signup-order", id);
+    if (!had.ok) throw new Error(had.message);
+    const { service: _s, ...unnamed } = had.record;
+    await s.replace(CLIENT, "signup-order", unnamed as never, had.version);
+    expect(await open("website")).not.toContain(id);
+    expect(await open("paid-social")).not.toContain(id);
+  });

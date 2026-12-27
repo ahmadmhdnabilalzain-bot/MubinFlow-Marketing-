@@ -35,7 +35,8 @@ export async function ordersToAsk(k: HostKit, seat: Seat, client: string,
   const m = await moneyOf(seat, client);
   const open: string[] = [];
   for (const o of m.ok ? m.value.orders : []) {
-    if (!o.paidAt || (o.service ?? "website") !== service) continue;
+    // the order names its own service: one that names none has no chat
+    if (!o.paidAt || o.service !== service) continue;
     const done = await deliveredAt(k, client, o.id);
     if (done === undefined || now - done <= CHAT_DAYS_AFTER * DAY) {
       open.push(o.id);
