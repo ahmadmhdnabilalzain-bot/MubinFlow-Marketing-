@@ -1,7 +1,6 @@
 // A death at any write of the change round: the ticks after it still end
 // in one round, done once, with no row left standing.
 import { describe, expect, it } from "vitest";
-import { checkRound } from "../../../tools/lib/adjust-check.mjs";
 import { changeWorld, CHANGE_CLIENT, JOB } from "./change-kit";
 import { stand } from "./change-stand";
 
@@ -62,6 +61,10 @@ describe("the change round, killed", () => {
       const m = await import("@payroll/marketing/marketing");
       const world = { m, store: w.h.ports.store, client: CHANGE_CLIENT,
         job: JOB, env: { store: w.h.ports.store, now: w.h.time.iso } };
+      const tool = new URL("../../../tools/lib/adjust-check.mjs",
+        import.meta.url).href;
+      const { checkRound } = await import(tool) as {
+        checkRound(w: object, i: object, o: unknown): Promise<void> };
       const command = () => checkRound(world, { order: w.order(),
         file: w.file, round: 1, change: "Made larger." },
       s.makers["change-round"]);
