@@ -20,7 +20,7 @@ import { unknownRow } from "./paid-call.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
-import { neverAccepted, watch } from "./usage-watch.mjs";
+import { neverAccepted, paidSent, watch } from "./usage-watch.mjs";
 import { UsageRefusal } from "./usage.mjs";
 
 export const MOST_MAKES = 2;
@@ -128,14 +128,10 @@ async function attempt(ctx, shelf, at, steps) {
     // held or unsent by the paid layer: nothing was bought, it is a try
     const unbought = ['refused', 'unsent'].includes(e.state);
     if (!unbought && !neverAccepted(e, sent)) {
-      // spent only when its end is known: with something of it at the
-      // door the take is still under way, and is asked again
+      // with something of it at the door the take is still under way, and
+      // is asked again; with nothing there its end is known
       if (!e.state && !underWay(ctx, entry.n)) {
-        shelf.spent(entry);
-        if (!shelf.take) {
-          ctx.part?.waiting?.put({ ...(prior || { plan: at.plan }),
-            n: entry.n });
-        }
+        ended(ctx, shelf, at, { entry, prior, left: paidSent(e, sent) });
       }
       throw e;
     }
@@ -146,6 +142,20 @@ async function attempt(ctx, shelf, at, steps) {
     if (e instanceof UsageRefusal) throw e;
     (ctx.record.tries ??= []).push({ ...entry, why: e.message });
     return { error: e };
+  }
+}
+
+/** A make that failed with nothing at the door: spent where a call left,
+ * else no make at all (a silent maker, a fault before the send). */
+function ended(ctx, shelf, at, { entry, prior, left }) {
+  if (left) shelf.spent(entry);
+  else {
+    shelf.tried(entry);
+    ctx.record.makes.pop();
+  }
+  if (!shelf.take) {
+    ctx.part?.waiting?.put(left ? { ...(prior || { plan: at.plan }),
+      n: entry.n } : prior || { ...at });
   }
 }
 
