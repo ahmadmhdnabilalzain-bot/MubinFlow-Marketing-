@@ -150,11 +150,7 @@ async function review(ctx, order) {
     // a silent reviewer is no try: the clock asks again (silent-judge)
     const asked = await askJudge({ file: ctx.file, job: ctx.jobNumber,
       matter: `page-review:silent:${stamp}`, seat: 'creative-director',
-      what: 'page review' }, (heard) => {
-      const own = { ...ctx, deps: { ...ctx.deps,
-        ask: heard(ctx.deps.ask) } };
-      return judge(own, got, metered(own));
-    });
+      what: 'page review' }, () => judge(ctx, got, metered(ctx)));
     if (asked.silent) {
       return { wait: { ok: false, code: 'not-connected',
         message: `page review: held: ${asked.silent}` } };
