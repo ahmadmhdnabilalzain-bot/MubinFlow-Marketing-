@@ -510,7 +510,7 @@ tools:
       string,const: go-on}},required:[do],additionalProperties: false},{type:
       object,properties:{do:{type: string,const: remake}},required:[do],
       additionalProperties: false}]},settled: &s65 {type: boolean,const: true},
-      goOn: *s65,round: *s28,date: *s38},required:[kind,words],
+      goOn: *s65,date: *s38,round: *s28},required:[kind,words],
       additionalProperties: false}},required:[client,kind,subject,answer],
       additionalProperties: false}
   - type: custom

@@ -27,7 +27,8 @@ export async function setupRow(store: MarketingStore, client: string,
       at, "run");
     const got = await store.get(client, "alarm", `talk-held/${subject}`);
     const row = got.ok ? got.record : undefined;
-    if (!row || row.closedAt || row.answer
+    // words on it are a note: only the set-up itself ends it
+    if (!row || row.closedAt
       || Date.parse(at) < Date.parse(row.answerBy)) continue;
     await marketingHeldToldUp(store, client, subject, 1, at);
     await overdue?.(client, `work-stopped:${subject}:${row.raisedAt}`,

@@ -75,6 +75,13 @@ export async function AlarmsView({ alarms, operator }:
         {t("alarms.doing")}: </strong>{a.answer
         ? `${t(`alarms.${a.answer.kind}`)}: ${a.answer.words}`
         : t("alarms.waiting", { by: dateTime(locale, a.answerBy) })}</p>
+      {operator ? a.noted?.map((n) => <p key={n.at + n.words} dir="auto"
+        className="mt-1 break-words text-xs">{t("alarms.noted")}: {n.words}
+        {" "}({t(`alarms.by.${n.by}`)}, {dateTime(locale, n.at)})</p>)
+        : null}
+      {operator && a.needs ? <p className="mt-1 text-xs text-ink-2">
+        {t("alarms.stillNeeds",
+          { what: t(`alarms.need.${a.needs}`) })}</p> : null}
       {operator && a.figures ? <p lang="en" dir="ltr"
         className="mt-1 text-xs text-ink-2">{a.figures}</p> : null}
       {operator ? a.theirWords?.map((w, i) => <p key={i} dir="auto"

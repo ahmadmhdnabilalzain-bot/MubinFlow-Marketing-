@@ -7,13 +7,14 @@ import {
 } from "@payroll/contract";
 import {
   marketingIsoWeekOf, marketingNoteFindings, marketingNoteProblems,
-  type NotePost,
+  type NotePost, marketingRowWaits,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import {
   marketingClosedByHand, marketingHeldByTwo, marketingRoundRow,
+  MARKETING_GIVES_BACK,
 } from "./consent-row";
 import {
   MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
@@ -107,7 +108,11 @@ function budgetRefusal(a: MarketingAlarm, by: string,
 }
 
 const NOT_BOUGHT = "Nothing was bought. The piece is still waiting: "
-  + "release it, or change the work.";
+  + "release it, or change the work. Answer goOn: true (buys this piece "
+  + "once more) or reply stop (nothing is bought, it stays held).";
+
+const STOPPED = "Nothing more is wanted; nothing is bought and it stays "
+  + "held.";
 
 /** What an alarm's answer holds (the contract's ceiling). */
 const ANSWER_HELD = 600;
@@ -120,8 +125,10 @@ export const marketingDeclaredRow = (subject: string) =>
 const partRow = (subject: string) => / part-missing\//.test(subject);
 
 /** How often the row was answered and came back: the round a go-on names. */
-export const marketingRound = (a: Pick<MarketingAlarm, "history">) =>
-  (a.history ?? []).filter((h) => h.answer && !h.closedAt).length;
+export const marketingRound = (a: Pick<MarketingAlarm, "history">
+  & { subject?: string }) => (a.history ?? []).filter((h) => h.answer
+  // a machine's row counts per matter: closed rounds too, never back to 0
+  && (!h.closedAt || doorRow(a.subject ?? ""))).length;
 
 /** What an answer for a row already answered is told: the row open now,
  * of the same matter, where there is one. */
@@ -156,10 +163,16 @@ export async function marketingNoteAlarm(store: MarketingStoreOps,
     : { ok: false, why: "the alarm changed" };
 }
 
+/** A queued unit or a mail a machine gave up on (host-prod held-doors):
+ * words are a note, goOn wakes it, stop ends it. */
+const doorRow = (subject: string) => subject.startsWith("queue-unit ")
+  || subject.startsWith("mail-failed ");
+
 /** A job folder's row holds work, and so does an order's row unless it is
  * known to buy nothing: only `goOn` releases either. */
 export const marketingNeedsGoOn = (a: Pick<MarketingAlarm,
   "subject" | "byWords">) => a.subject.startsWith("list ")
+  || doorRow(a.subject)
   || (a.subject.startsWith("run ") && !marketingDeclaredRow(a.subject)
     && !a.byWords);
 
@@ -212,14 +225,19 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
-    goOn?: true | undefined; round?: number | undefined;
-    forClient?: string | undefined; date?: string | undefined }):
+    goOn?: true | undefined; forClient?: string | undefined;
+    date?: string | undefined; round?: number | undefined }):
   /** `noted`: the words are kept on the open row and nothing else moved;
    * a caller in a transaction commits, not refuses. */
-  Promise<{ ok: true } | { ok: false; why: string; noted?: true }> {
+  Promise<{ ok: true; note?: string }
+    | { ok: false; why: string; noted?: true }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
   if (!got.ok) return { ok: false, why: "no such alarm" };
+  // no door keeps words that say nothing as an answer
+  const unsaid = marketingAnswerUnsaid(a.words)
+    ?? (a.forClient ? marketingAnswerUnsaid(a.forClient) : undefined);
+  if (unsaid) return { ok: false, why: unsaid };
   if (kind === "talk-held" && subject.startsWith(MARKETING_DATE_ROW)) {
     return dateAnswer(store, got, at, by, a);
   }
@@ -237,7 +255,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && got.record.escalatedAt === undefined) {
     return { ok: false, why: "the alarm closed itself: its cause went away" };
   }
-  const { settled, goOn, round = 0, ...answer } = a;
+  const { settled, goOn, round: saw = 0, ...answer } = a;
   const maker = got.record.subject.startsWith("maker ");
   const two = marketingHeldByTwo(got.record.subject);
   // a round's row is one of two: it also takes settled and stop
@@ -259,17 +277,25 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "goOn: true (its maker runs once more); nothing was recorded" };
   }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
-  // a go-on answers one row of one round
-  if (listed && got.record.answer !== undefined) {
+  // a go-on answers one row of one round; a stop may still be followed
+  // an adjust round's row takes goOn again: each is one round more
+  const paid = listed;
+  if (paid && got.record.answer !== undefined
+    && got.record.answer.reply === undefined) {
     return { ok: false, why: await answeredRound(store, client, subject) };
   }
   // a go-on carries the round it saw: an older sight of the row buys nothing
-  if (listed && goOn && round !== marketingRound(got.record)) {
+  if (paid && goOn && saw !== marketingRound(got.record)) {
     return { ok: false, why: "The row has changed since it was read; "
       + "nothing was bought. Read it and answer again with round: "
       + `${marketingRound(got.record)}.` };
   }
-  if (listed && (!goOn || no)) {
+  // a stop on a held piece is an answer: taken once, and not asked again.
+  // On an order's own row it is only noted: undelivered work stays open
+  const stop = listed && no && !goOn && !settled
+    && subject.startsWith("list ");
+  if (listed && !stop && (!goOn || no)
+    && !(doorRow(got.record.subject) && a.reply?.do === "stop")) {
     const w = await store.replace(client, "alarm", { ...got.record,
       noted: [...got.record.noted ?? [], { by, at, words: a.words }] },
     got.version);
@@ -288,18 +314,27 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     && (roundRow || subject.startsWith("ads-ask "));
   if (two && !goOn && !settled && !stopStands) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
-      + "(one run more) or settled: true (" + (maker
-      ? "what was there goes back to the client" : roundRow
-        ? "closed, nothing is bought; reply stop keeps it held"
-        : "close the row, work waits for the next period")
-      + "); nothing was recorded" };
+      + (maker ? "(the maker works on it again) or settled: true ("
+        + `${MARKETING_GIVES_BACK})` : "(one run more) or settled: true ("
+        + (roundRow ? "closed, nothing is bought; reply stop keeps it held"
+          : "close the row, work waits for the next period") + ")")
+      + "; nothing was recorded" };
   }
   if (settled && !part && !marketingClosedByHand(got.record.subject)) {
     return { ok: false, why: "this row closes by itself: answer without "
       + "settled; nothing was recorded" };
   }
+  if (stop && ["stop", "do-not-send"]
+    .includes(got.record.answer?.reply?.do ?? "")) {
+    return { ok: true, note: STOPPED };
+  }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn && !stopped
+  // words ended nothing: once sent up, the operations manager answers
+  const up = by === "operations-manager"
+    && got.record.escalatedAt !== undefined
+    && marketingRowWaits(got.record);
+  if (got.record.answer !== undefined && !settled && !goOn && !stop && !up
+    && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
@@ -309,6 +344,12 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   const unfit = a.forClient && marketingReasonUnfit(a.forClient);
   if (unfit) return { ok: false, why: unfit };
+  if (stop) {
+    const w = await store.replace(client, "alarm", { ...got.record,
+      answer: { by, at, ...answer } }, got.version);
+    return w.ok ? { ok: true, note: STOPPED }
+      : { ok: false, why: "the alarm changed" };
+  }
   // a client's words on an ads order: only a reply or "settled" decides
   const wrote = subject.startsWith("ads-wrote ") && !settled;
   if ((declared || wrote) && a.reply === undefined
@@ -331,10 +372,6 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     }
     const no = marketingReplyRefusal(got.record, a);
     if (no) return { ok: false, why: no };
-  }
-  if (got.record.shelf === "chat" && a.reply?.do === "own-reply") {
-    const unsaid = marketingAnswerUnsaid(a.words);
-    if (unsaid) return { ok: false, why: unsaid };
   }
   // a late line's row ends by the line reaching the client, or a declared
   // no; any other words are noted on it and it stays

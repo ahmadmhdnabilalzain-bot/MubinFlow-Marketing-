@@ -97,6 +97,13 @@ function lastSaid(st: State): string {
   return parts.join(" ");
 }
 
+/** No chat is open only where there is none. One that could not be read
+ * is ours to try again: the client is never told it is not there. */
+export const marketingChatUnheld = (r: { code: string }) =>
+  r.code === "not-found"
+    ? marketingRefuse("no-chat", "no chat is open")
+    : marketingRefuse("store-failed", "the chat could not be read");
+
 export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** `ref` is a client, or `client/service` for a service's own chat. */
   const load = (ref: string) => {
@@ -446,7 +453,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The chat of a client that is still open. */
   async function open(client: string) {
     const held = await load(client);
-    if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+    if (!held.ok) return marketingChatUnheld(held);
     if (held.record.safeRoad) {
       return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
     }

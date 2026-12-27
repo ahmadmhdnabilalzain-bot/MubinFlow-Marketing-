@@ -4,6 +4,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingAlarmsToEscalate, marketingAlarmWords, marketingAnswerBy,
+  marketingRowWaits,
 } from "@payroll/engine/marketing";
 import {
   marketingAlarmUp, marketingAnswerAlarm, marketingDeclaredRow,
@@ -76,7 +77,8 @@ export async function escalateAlarms(d: FigureDeps, client: string):
     if (r.ok) await marketingAlarmUp(d.store, a, now);
   }
   for (const a of records) {
-    if (a.escalatedAt !== undefined && a.answer === undefined
+    if (a.escalatedAt !== undefined
+      && (a.answer === undefined || marketingRowWaits(a))
       && a.draft === undefined && a.waits === undefined) {
       await marketingAlarmUp(d.store, a, now);
     }

@@ -172,6 +172,8 @@ export const NO_WORK: Record<string, string> = {
     "money and orders, no work",
   "apps/web/src/app/sign-up/page.tsx":
     "sign-in, sign-up and public pages, no work",
+  "apps/web/src/app/away/route.ts":
+    "sign-in, sign-up and public pages, no work",
   "apps/web/src/app/sign-back/route.ts":
     "sign-in, sign-up and public pages, no work",
   "apps/web/src/app/sign-in/page.tsx":

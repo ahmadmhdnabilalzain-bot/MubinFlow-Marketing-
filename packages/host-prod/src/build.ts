@@ -1,6 +1,8 @@
 // The host, built from a configuration. One function; every part of
 // the product joined here and nowhere else. A part that is switched
 // off or has no secret is not made, and says so in the report.
+import { marketingUseUnreadRows } from "@payroll/marketing/marketing";
+import { unreadRows } from "./unread-rows";
 import { openShared, sharedFiles } from "./shared-file";
 import {
   marketingMemorySecrets, marketingRefuse, marketingOk,
@@ -15,7 +17,8 @@ import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKitFull, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
-import { chooseSession, pgBatchKeep } from "@payroll/marketing-queue";
+import { chooseSession, folderKeep, pgBatchKeep }
+  from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,
   newStats, runnerMailReader, runnerIntakeLooker,
@@ -252,6 +255,12 @@ async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
   // a sent batch's id is kept in the database, over a restart
   vendors.metered.batch = { ...vendors.metered.batch,
     keep: pgBatchKeep(db) };
+  // a run's answers are kept on the jobs volume until its end is
+  // written: the volume the configuration names, else the deployed one
+  const volume = c.jobs?.root ?? (d.env ?? process.env)["MF_JOBS_ROOT"];
+  if (volume) vendors.metered.answers = folderKeep(volume);
+  else console.warn("[model] no jobs folder is named: a run that dies "
+    + "would be asked again");
   const m = await chooseSession(vendors.metered, d.session
     ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
@@ -308,6 +317,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     Promise<{ ok: boolean; message?: string }> } = {};
   const model = await modelOf(config, d, vendors, parts, db);
   // a mail that states a sum is read before it is queued (5ca)
+  marketingUseUnreadRows(unreadRows(pgRecords(db, d.time.iso), d.time.iso));
   marketingUseMailReader(d.mailReader ?? runnerMailReader({
     root: d.root ?? "", session: model.session,
     limits: { maxTurns: 4, maxSeconds: 120, maxCostMicros: 150_000 } },
@@ -340,7 +350,9 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   const film = filmPart({ config, vault, parts, workspace: ws,
     ...(d.http?.media ? { http: d.http.media } : {}) });
   if (film) ports.film = film;
+  const kept = vendors.metered.answers;
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
+    ...(kept ? { answers: kept } : {}),
     tools: { ...toolParts(d, ports, vendors),
       // every picture is looked at before any use of it
       looker: runnerIntakeLooker({ root: d.root ?? "",

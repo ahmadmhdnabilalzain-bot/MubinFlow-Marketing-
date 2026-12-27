@@ -3,6 +3,9 @@
 import { clientLine } from "../../../../org/client-arabic/lines";
 import { l, type Lang, type L } from "../owner/model";
 
+/** 4wa: a line whose Arabic waits for the check shows its English. */
+const held = (en: string): L => l(en, en);
+
 export const KINDS: Record<string, L> = {
   "piece-held": l("A post is held and the client is waiting for it",
     "منشور محجوز والعميل بانتظاره"),
@@ -19,6 +22,10 @@ export const KINDS: Record<string, L> = {
     "قطعة معتمدة لم تتحول إلى منشور"),
   "issue-reply": l("A website client was asked what the issue is. "
     + "Read their answer", "سُئل عميل الموقع عن المشكلة. اقرأوا رده"),
+  "ads-door": l("A running ads order: comments under its ads cannot be "
+    + "read here. Read and answer them by hand",
+    "طلب إعلانات قيد التشغيل: لا يمكن قراءة التعليقات على إعلاناته هنا. "
+    + "اقرأوها وردوا عليها يدوياً"),
   "comment-unread": l("A client's comment could not be read",
     "تعذرت قراءة تعليق من العميل"),
   triage: l("A job gave up or ran slow. Read what was recorded",
@@ -108,6 +115,24 @@ export const kindWords = (kind: string, lang: Lang): string =>
 
 export const WORDS = {
   title: l("Team queue", "قائمة الفريق"),
+  openRows: held("Open matters of the agents"),
+  toAnswer: held("To answer"),
+  aPerson: held("a person of the team"),
+  saidOnIt: held("Said on it"),
+  noted: held("Noted, not an answer"),
+  draft: held("The reply that waits"),
+  carried: held("Answered, being carried out"),
+  toRow: held("Answer on its row"),
+  dailyAed: held("Daily figure now set, AED (0 if paused)"),
+  arabicReply: held("Your reply in Arabic"),
+  stopNoted: held("A stop is only noted here: the order is not delivered, "
+    + "so this row stays open."),
+  notices: held("Come to the team"),
+  newDate: held("The date it goes out (Gulf time)"),
+  reasonLine: held("Your reason, in one line"),
+  buysOnce: held("this buys the piece once more"),
+  forClient: held("What the client reads (leave empty for the usual "
+    + "line)"),
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
@@ -154,14 +179,24 @@ export const REFUSED: Record<string, L> = {
   done: l("This one is already closed.", "هذا البند مغلق."),
   changed: l("This changed since the page was read. Reload it.",
     "تغير هذا البند منذ قراءة الصفحة. أعيدوا تحميلها."),
+  "closes-itself": l("This closes by itself once the comments can be "
+    + "read, or the order stops.", "يُغلق هذا البند تلقائياً عند إمكان "
+    + "قراءة التعليقات أو توقف الطلب."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
   "note-long": l("Your note is over 500 letters. Shorten it.",
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),
   "not-found": WORDS.gone,
+  moved: held("This row was answered or changed since the page was read; "
+    + "nothing more was done."),
+  refused: held("That answer is not taken for this row."),
+  noted: held("Your words are noted. The row stays open."),
+  "no-words": held("Write your reason first."),
+  "no-date": held("Choose the date first."),
+  "no-arabic": held("Write the Arabic of your reply too."),
+  "no-figure": held("Write the daily figure first."),
+  unfit: held("The line for the client holds a word of ours. Put it in "
+    + "their words."),
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
-  moved: l("This row was answered or changed since the page was read; "
-    + "nothing more was done.", "أُجيب على هذا البند أو تغير منذ قراءة "
-    + "الصفحة؛ لم يُنفذ شيء إضافي."),
   "watch-it": clientLine("team-film.watchIt"),
   "film-no-words": clientLine("team-film.noWords"),
   "words-with-yes": clientLine("team-film.wordsWithYes"),
@@ -184,3 +219,34 @@ export function ago(at: string, now: number, lang: Lang): string {
     : min >= 60 ? f.format(-Math.floor(min / 60), "hour")
       : f.format(-min, "minute");
 }
+
+/** The answers a row takes, as its buttons name them. */
+export const PRESSES = {
+  goOn: held("Run it again"),
+  settled: held("Dealt with: give it back as it was"),
+  /** Settling a row that gives nothing back. */
+  close: held("Dealt with: close it"),
+  stop: held("Stop: buy nothing"),
+  "go-on": held("Let it go on"),
+  remake: held("Make them again"),
+  words: held("Record these words"),
+  dealt: held("Dealt with: check again"),
+  done: held("Done: the figure is set"),
+  "send-draft": held("Send the draft as it is"),
+  change: held("Have it redone as my words say"),
+  "own-reply": held("Send my own reply"),
+  "no-answer-needed": held("No answer needed"),
+  "do-not-send": held("Decide not to send"),
+  date: held("Set this date"),
+};
+
+/** What closes a row about a client's figures. */
+export const CLOSES: Record<string, L> = {
+  "days-not-read": held("Closes by itself when a day is read again."),
+  "grant-lapse": held("Closes by itself when the access is renewed."),
+  "week-behind": held("Closes by itself when the measure is back on its "
+    + "path."),
+  "post-behind": held("A post's result does not change: close it once it "
+    + "is dealt with."),
+  other: held("Nothing in the product closes this row yet."),
+};

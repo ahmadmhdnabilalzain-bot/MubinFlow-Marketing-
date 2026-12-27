@@ -12,6 +12,7 @@ import { marketingKeyedId } from "./common";
 import { marketingAlarmTalkId } from "./talks-alarm";
 import { marketingAlarmOfStep } from "./orchestrator-figures";
 import { marketingTalkReleased } from "./talks-held";
+import { marketingAnswerUnsaid } from "./intake-watch-sent";
 
 export const marketingSupportTalkId = (e: MarketingSupportEntry) =>
   marketingKeyedId("talk-support", e.client, e.id);
@@ -41,6 +42,24 @@ export async function marketingSupportDeclared(store: MarketingStore,
       ? [{ ...a.answer, silent: !a.draft && !a.waits,
         drafted: a.draft !== undefined }] : [])
     .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+}
+
+/** A send-like answer stored with words that say nothing is taken off
+ * its row, which is asked again; the words are kept as a note. */
+export async function marketingSupportUnsay(store: MarketingStore,
+  e: MarketingSupportEntry): Promise<boolean> {
+  for (const { record, version } of await marketingSupportRows(store, e)) {
+    const a = record.answer;
+    if (record.closedAt !== undefined || !a
+      || !["send-draft", "own-reply", "change"].includes(a.reply?.do ?? "")
+      || !marketingAnswerUnsaid(a.words)) continue;
+    const { answer: _gone, ...row } = record;
+    const w = await store.replace(e.client, "alarm", { ...row, noted:
+      [...row.noted ?? [], { by: a.by, at: a.at, words: a.words }] },
+    version);
+    if (!w.ok) return false;
+  }
+  return true;
 }
 
 /** Releases the talk of a row whose answer is on it and whose release

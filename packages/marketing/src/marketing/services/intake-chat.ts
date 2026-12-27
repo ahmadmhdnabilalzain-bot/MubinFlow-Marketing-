@@ -20,7 +20,7 @@ import {
   marketingPrefillFromProfile, marketingProfileLinks,
 } from "./intake-chat-profile";
 import { marketingOk, marketingRefuse } from "../ports";
-import { marketingChatCore } from "./intake-chat-core";
+import { marketingChatCore, marketingChatUnheld } from "./intake-chat-core";
 import {
   marketingChatClean, marketingChatProblems, marketingChatReviewed,
   marketingChatScenario,
@@ -154,7 +154,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     /** The agent tries again after it was refused. */
     async resume(client: string) {
       const held = await load(client);
-      if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+      if (!held.ok) return marketingChatUnheld(held);
       return advance(held.record, held.record);
     },
     state: (client: string) => load(client),
@@ -219,7 +219,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       if (card) return card;
       const held = await load(client);
       const at = await stamp(d.ports);
-      if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+      if (!held.ok) return marketingChatUnheld(held);
       const st = held.record;
       if (st.status === "open" || st.confirmedAt === undefined) {
         return marketingRefuse("not-confirmed", "the intake was never "

@@ -7,6 +7,7 @@ import { closeAnswered } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, talkAnswered, tellStillTrying,
+  tellWithTeam, WEEK_AT, delayKey, delayOver,
   unchanged,
 } from "./stops";
 import { triage, wordsOf, triageKey, triageMatter }
@@ -168,8 +169,12 @@ const after = (at: string, minutes: number) =>
 async function report(e: JobEnv, client: string, s: JobState,
   at: string) {
   if (s.failures === 3) await triage(e, client, s, at);
-  else if (s.failures === 4) {
-    await tellStillTrying(e, client, `delay/${s.job}/${s.slot}/still`, at,
+  else if (s.failures === WEEK_AT && s.nextTryAt !== undefined) {
+    await tellWithTeam(e, client,
+      await delayKey(e, client, s.job, s.slot), at);
+  } else if (s.failures === 4) {
+    await tellStillTrying(e, client,
+      `${await delayKey(e, client, s.job, s.slot)}/still`, at,
       wordsOf(s.job).en);
   }
 }
@@ -257,6 +262,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
+    if (next.state === "done") await delayOver(e, client, name, slot);
     // an order's step ran: the answered rows of its runs are over
     const order = name.split(":")[1];
     if (next.state === "done" && row.every === "order" && order) {

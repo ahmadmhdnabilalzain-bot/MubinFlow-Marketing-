@@ -39,3 +39,28 @@ test("a crash of the host ends its web child, non-zero", async () => {
   expect(alive(web)).toBe(false);
   fs.rmSync(dir, { recursive: true, force: true });
 }, 60_000);
+
+test("a host killed outright leaves no web child on its port", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "web-orphan-"));
+  const pid = path.join(dir, "pid");
+  const host = path.join(dir, "host.mts");
+  const from = path.join(__dirname, "../src/web-child.ts");
+  // the command runs a second process under its shell, as a server does
+  fs.writeFileSync(host, `
+    import fs from "node:fs";
+    import { startWebChild } from ${JSON.stringify(from)};
+    startWebChild("sleep 60 & echo $! > ${pid}; wait", process.env);
+    setInterval(() => {
+      if (fs.existsSync("${pid}") && fs.statSync("${pid}").size) {
+        process.kill(process.pid, "SIGKILL");
+      }
+    }, 50);
+  `);
+  const r = spawnSync(process.execPath, ["--import", "tsx", host],
+    { cwd: path.join(__dirname, ".."), stdio: "ignore", timeout: 30_000 });
+  expect(r.signal).toBe("SIGKILL");
+  const web = Number(fs.readFileSync(pid, "utf8"));
+  for (let i = 0; i < 50 && alive(web); i++) await sleep(100);
+  expect(alive(web)).toBe(false);
+  fs.rmSync(dir, { recursive: true, force: true });
+}, 60_000);

@@ -4,6 +4,7 @@
 // that moves the order within one tick; the zip, with its set-up guides,
 // when a site reaches delivery. The flow's functions are the repository's
 // own (tools/lib), loaded when the runner starts.
+import { apart, type Host } from "./each-record";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -184,7 +185,8 @@ export function writeAtomic(file: string, text: string): void {
     fs.renameSync(tmp, file);
   } catch (e) {
     fs.rmSync(tmp, { force: true });
-    throw e;
+    // a disk that will not take it is away, not a bad record
+    throw Object.assign(e as Error, { away: true });
   }
 }
 
@@ -231,22 +233,27 @@ function putOnFile(files: Files, e: { client: string; order: string;
 /** Puts every recorded payment on its order file, as the record the
  * call-back's builder makes; the clients whose order it moved. An order
  * a step is working on is left, with its row, for the next pass. */
-export async function applyPayments(db: SqlRunner, files: Files):
+export async function applyPayments(h: Host, files: Files):
 Promise<string[]> {
+  const db = h.db;
   const rows = (await db.query("select key, value from host_kv where area "
     + "= $1 order by updated_at", [area])).rows;
   const touched = new Set<string>();
   for (const r of rows) {
-    const e = JSON.parse(String(r.value)) as { client: string;
-      order: string; event: VerifiedEvent; at: string };
-    // no wait: the payment call-back comes through here too
-    const put = await ifOrderFileFree(db, e.client, async () => {
-      if (!putOnFile(files, e)) return;
-      touched.add(e.client);
-      await db.query("delete from host_kv where area = $1 and key = $2",
-        [area, String(r.key)]);
+    // the key starts with the client, also where the value is broken
+    const key = String(r.key), client = key.split("/")[0]!;
+    await apart(h, client, { kind: "payment", id: key }, async () => {
+      const e = JSON.parse(String(r.value)) as { client: string;
+        order: string; event: VerifiedEvent; at: string };
+      // no wait: the payment call-back comes through here too
+      const put = await ifOrderFileFree(db, e.client, async () => {
+        if (!putOnFile(files, e)) return;
+        touched.add(e.client);
+        await db.query("delete from host_kv where area = $1 and key = $2",
+          [area, key]);
+      });
+      if (!put) console.warn(`payment of ${e.client}: the order is busy`);
     });
-    if (!put) console.warn(`payment of ${e.client}: the order is busy`);
   }
   return [...touched];
 }

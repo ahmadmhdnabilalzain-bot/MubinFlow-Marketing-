@@ -9,7 +9,7 @@ describe("the migrations", () => {
     const first = await migrateAll(db);
     expect(first.host).toContain("001_records.sql");
     expect(first.queue).toEqual(["001_queue.sql", "002_batches.sql",
-      "003_untold.sql"]);
+      "003_untold.sql", "004_told.sql", "005_owed.sql"]);
     expect(first.own).toEqual(["101_host.sql", "102_secrets.sql"]);
     expect(first.isolated).toContain("queue_units");
     const again = await migrateAll(db);

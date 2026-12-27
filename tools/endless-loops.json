@@ -115,6 +115,6 @@
  "tools/lib/paid-call.mjs": ["x.failed >= MOST_FAILED"],
  "tools/lib/preview-run.mjs":
   ["if (no || !mayBuy(k.paid, k.drawn, k.talks())) break;"],
-  "tools/lib/page-seen.mjs": ["if (n === TRIES)"],
+  "tools/lib/page-seen-retry.mjs": ["if (n === TRIES)"],
   "packages/site-look/src/quiet-build.mjs": ["if (n >= TRIES)"]
 }

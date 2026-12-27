@@ -33,6 +33,16 @@ export const marketingRunSubject = (task: string) => `run ${task}`;
 export const marketingRunRow = (subject: string) =>
   subject.startsWith(marketingRunSubject(""));
 
+/** A take whose result never reached the file: its row names the run and
+ * nothing else. Only a person answers it, since a yes may buy twice. */
+export const marketingTakeRow = (subject: string) =>
+  marketingRunRow(subject) && !subject.includes("/")
+  && subject.split(" ").length === 2;
+
+/** A row no agent is asked about: a yes on it may buy twice. */
+export const marketingPersonRow = (subject: string) =>
+  marketingTakeRow(subject) || subject.includes(" paid:");
+
 export const marketingRunInstant = async (p: Ports) => {
   const now = await p.clock.now();
   return now.ok ? now.instant : "1970-01-01T00:00:00.000Z";

@@ -23,7 +23,7 @@ describe("4me: the scheduling messages", () => {
     const f = { reach: 900, engagements: 40, posts: 6 };
     for (const w of [say.linkAccounts(["Instagram", "Facebook"]),
       say.linkAccounts(["X"]), say.payFirst(), say.calendarReady(6, "d"),
-      say.silenceReminder("p1", "d"), say.posted("p1", "d"),
+      say.silenceReminder("p1", "d"),
       say.held("p1", "why"), say.campaignAsk(50, 5),
       say.campaignNear(10, 20), say.campaignStopped(20),
       say.report(g, { ...f, reachChange: 12 }),

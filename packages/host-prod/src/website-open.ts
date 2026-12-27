@@ -161,7 +161,7 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
   if (fs.existsSync(file)) {
     await alone(() => readyForDocs(h, d, p.client, file));
     await recordVerifiedPayment(h.db, p);
-    await applyPayments(h.db, filesIn(dir));
+    await applyPayments(h, filesIn(dir));
     return { ok: true, file, opened: false };
   }
   const ref = await signedRefOf(h, p.client, p.order);
@@ -190,6 +190,6 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
     await readyForDocs(h, d, p.client, file);
   });
   await recordVerifiedPayment(h.db, p);
-  await applyPayments(h.db, filesIn(dir));
+  await applyPayments(h, filesIn(dir));
   return { ok: true, file, opened: true };
 }

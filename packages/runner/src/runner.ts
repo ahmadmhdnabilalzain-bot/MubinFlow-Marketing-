@@ -294,8 +294,10 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
+      // what was asked and answered for this task is found by it
+      runKey: t.id,
       ...(marketingBatchable(t.artifact, tools.length, native.length)
-        ? { batch: true as const, runKey: t.id } : {}),
+        ? { batch: true as const } : {}),
       emit: (e) => {
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),

@@ -124,6 +124,18 @@ describe("what counts as cared for", () => {
         reasons: [] }))).toBe(true);
   });
 
+  it("never a matter that closes only by itself", async () => {
+    const r = rig();
+    await r.put("ads-order", { step: "running", since: at(-40),
+      failures: {}, held: {}, creatives: {} });
+    await r.records.put("senior-queue", `${C}/ads-door/o1`, { client: C,
+      order: "o1", kind: "ads-door", status: "open", at: at(0),
+      reasons: [] });
+    await r.day(0);
+    expect((await r.open()).map((x) => x.subject))
+      .toEqual(["stands-still o1"]);
+  });
+
   it("an answer under an hour old, and no longer", async () => {
     const r = rig();
     await r.put("social-order", still);
@@ -221,4 +233,110 @@ describe("what counts as cared for", () => {
       expect(await r.open()).toHaveLength(0);
       expect(await quiet({ ...still, step: "payment" })).toBe(true);
     });
+
+  it("a healthy order raises no row over forty days: a pick lock, a month "
+    + "being made, a shown piece in its window", async () => {
+    for (const [kind, rec, days] of [
+      ["website-order", { step: "pick-lock", since: at(0), until: at(40),
+        waiting: { who: "time", why: "pick lock" } }, 40],
+      ["social-order", social([piece("held", "todo")],
+        { made: false, making: { deadline: at(1), total: 1, made: 0 } }), 1],
+      ["ads-order", { step: "running", since: at(0), failures: {}, held: {},
+        creatives: {}, plan: { startDate: at(11) } }, 40],
+    ] as const) {
+      const r = rig();
+      await r.put(kind, rec);
+      for (let d = 0; d < days; d += 1) await r.day(d);
+      expect(await r.rows(), kind).toHaveLength(0);
+    }
+  });
+
+  it("says it is the client's turn where only they are waited on",
+    async () => {
+      const r = rig();
+      await r.put("website-order", { step: "approve", since: at(0),
+        waiting: { who: "client", why: "approve" } });
+      await r.day(4);
+      expect((await r.rows())[0]!.clientWords).toBe(
+        "We are waiting for your answer (order o1).");
+    });
+
+  it("a paid order with no record has one row an hour after payment",
+    async () => {
+      const r = rig();
+      const order = { id: "o1", state: "paid", paidAt: at(0) };
+      const real = r.store.list.bind(r.store);
+      Object.assign(r.store, { list: async (c: string, kind: string,
+        f?: never) => kind === "signup-order" ? { ok: true,
+        records: [{ record: order, version: 1 }] }
+        : real(c, kind as never, f) });
+      await r.day(0.02);
+      expect(await r.rows()).toHaveLength(0);
+      for (let d = 1; d < 40; d += 1) await r.day(d);
+      expect(await r.open()).toHaveLength(1);
+      expect(await r.rows()).toHaveLength(1);
+      await r.put("website-order", { step: "website-build", since: at(40),
+        done: true });
+      await r.day(41);
+      expect(await r.open()).toHaveLength(0);
+    });
+
+  it("finds a launched order by its job number too", async () => {
+    for (const kind of ["website-order", "logo-order", "social-order",
+      "search-order", "ads-order", "schedule-order", "logo-order-file"]) {
+      const r = rig();
+      const lists: Record<string, object[]> = {
+        "signup-order": [{ id: "ord_1", state: "paid", paidAt: at(0) }],
+        job: [{ number: "C-0001-J001", order: "ord_1" }] };
+      const real = r.store.list.bind(r.store);
+      Object.assign(r.store, { list: async (c: string, k: string,
+        f?: never) => lists[k] ? { ok: true, records: lists[k]!.map(
+        (record) => ({ record, version: 1 })) }
+        : real(c, k as never, f) });
+      await r.records.put(kind, `${C}/C-0001-J001`, { step: "pick",
+        since: at(0), done: true });
+      await r.day(0.2);
+      await r.day(2);
+      expect(await r.rows(), kind).toHaveLength(0);
+    }
+  });
+
+  it("a made step's judge has its own job: its near run counts", async () => {
+    const r = rig();
+    await r.put("website-order", { step: "ready-to-judge", since: at(0),
+      waiting: { who: "team", why: "the director's review" } });
+    await r.records.put("job-state", `${C}/website-order:o1:judge:1`, {
+      job: "website-order:o1:judge:1", nextTryAt: at(2 / 24) });
+    await r.day(0.04);
+    expect(await r.rows()).toHaveLength(0);
+    await r.day(1);
+    expect(await r.rows()).toHaveLength(1);
+  });
+
+  it("a review of five hours on the judge's own job: no row; the same with "
+    + "its wake gone: one at the next pass", async () => {
+    const r = rig();
+    await r.put("website-order", { step: "ready-to-judge", since: at(0),
+      waiting: { who: "team", why: "the director's review" } });
+    const yes = async () => ({ ok: true, lease: {} });
+    const store = Object.assign(r.store, { acquireRunLease: yes,
+      renewRunLease: yes, releaseRunLease: yes });
+    const e = { records: r.records, owner: "t", ports: {},
+      settings: { retryMinutes: [30, 60, 240], leaseSeconds: 60 },
+      host: { ports: { store } } } as unknown as JobEnv;
+    const name = "website-order:o1:judge:1";
+    for (let m = 0; m <= 300; m += 10) {
+      const now = at(m / 1440);
+      await runSlot(e, { id: "website-order", every: "order" } as never, C,
+        "o1:judge:website-design:1", name, now, "Asia/Dubai",
+        async () => ({ ok: false, code: "not-connected",
+          message: "the director has not answered" }));
+      await orderNet(e, C, now);
+    }
+    expect(await r.rows()).toHaveLength(0);
+    await r.records.put("job-state", `${C}/${name}`, { job: name });
+    await orderNet(e, C, at(310 / 1440));
+    expect(await r.rows()).toHaveLength(1);
+  });
 });
+

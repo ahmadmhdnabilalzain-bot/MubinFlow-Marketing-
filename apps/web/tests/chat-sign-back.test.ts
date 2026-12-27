@@ -33,11 +33,17 @@ describe("a session that died with its cookie in place", () => {
       { headers }));
     return res.headers.get("x-middleware-request-x-mf-back");
   };
-  it("is told the chat asked for, never a caller's own word", () => {
-    expect(passed("/client/chat?service=website",
-      { cookie: "mf_session=old" })).toBe("/client/chat?service=website");
-    expect(passed("/client/orders", { cookie: "mf_session=old",
-      "x-mf-back": "https://evil.example" })).toBeNull();
+  it.each(["/client", "/client/chat?service=website", "/client/orders",
+    "/client/messages", "/client/job/J1"])(
+    "is told %s was asked for, never a caller's own word", (p) => {
+      expect(passed(p, { cookie: "mf_session=old",
+        "x-mf-back": "https://evil.example" })).toBe(p);
+    });
+  it("passes nothing on for a page outside the client's", () => {
+    for (const p of ["/team/queue", "/clients", "/"]) {
+      expect(passed(p, { cookie: "mf_session=old",
+        "x-mf-back": "https://evil.example" })).toBeNull();
+    }
   });
   it("goes to sign-in with the chat kept", () => {
     const res = signBack(new NextRequest(

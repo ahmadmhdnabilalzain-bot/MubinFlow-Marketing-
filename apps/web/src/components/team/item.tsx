@@ -26,23 +26,35 @@ const Facts = ({ i, lang }: { i: QueueItem; lang: Lang }) =>
     <time dateTime={i.at}>{ago(i.at, Date.now(), lang)}</time>
   </p>;
 
+/** A matter about a row is answered on the row, never marked done: its
+ * key ends in the row's subject (a row-waits key names the kind first). */
+const rowOf = (i: QueueItem) =>
+  ["row-waits", "reply-waits", "tried-three-times"].includes(i.kind)
+    ? i.id.split("/").slice(i.kind === "row-waits" ? 3 : 2).join("/") : null;
+
 function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
   lang: Lang; from: string }) {
   const mine = i.takenBy?.id === me.id;
-  // a film is answered by watching it, never marked done
-  const isFilm = i.kind === "film-unwatched";
+  // a film is answered by watching it, and some matters close only by
+  // themselves: neither is marked done
+  const noDone = i.kind === "film-unwatched" || i.closesItself;
   const free = !i.takenBy || mine;
+  const row = rowOf(i);
   const field = `note-${i.id.replace(/\W+/g, "-")}`;
   return <form action={move} className="mt-4 grid gap-3">
     <input type="hidden" name="id" value={i.id} />
     <input type="hidden" name="at" value={i.at} />
     <input type="hidden" name="from" value={from} />
-    {free && !isFilm ? <Field id={field} label={say(WORDS.note, lang)}>
+    {row ? <Link data-testid="to-row" className="app-focus underline"
+      href={`/team/queue#row-${encodeURIComponent(row)}`}>
+      {say(WORDS.toRow, lang)}</Link> : null}
+    {free && !noDone && !row
+      ? <Field id={field} label={say(WORDS.note, lang)}>
       <Textarea name="note" dir="auto" maxLength={500} /></Field> : null}
     <div className="flex flex-wrap gap-2">
       {!i.takenBy ? <Submit name="move" value="take">
         {say(WORDS.take, lang)}</Submit> : null}
-      {free && !isFilm ? <Submit name="move" value="done"
+      {free && !noDone && !row ? <Submit name="move" value="done"
         variant="secondary">
         {say(WORDS.done, lang)}</Submit> : null}
       {i.takenBy && (mine || me.owner) ? <Submit name="move"

@@ -11,7 +11,7 @@ import { later, sameWork } from './talk-outcome.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
 import { otherWork } from './talk-second.mjs';
-import { ruledText } from './talk-state.mjs';
+import { ruledText, sentBack } from './talk-state.mjs';
 import { printsOf } from './work-print.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -137,7 +137,9 @@ export async function raise(run, channel, seat, answerer, about, more) {
  * held, TalkHeld with the talk's own row. */
 export const finishPiece = (run) => unfinished({ talks: run.talks,
   save: run.save, order: run.order, matter: run.artifact, ...run.rows,
-  at: run.now, of: (x) => x.id.split(':')[1] === run.artifact,
+  // a released talk goes to its maker: this look leaves that one alone
+  at: run.now, of: (x) => x.id.split(':')[1] === run.artifact
+    && !sentBack(x),
   rule: (x) => specOf(run, x).rule(x),
   have: (who, x) => specOf(run, x).have(who, x),
   lift: (x, work) => specOf(run, x).lift(x, work),

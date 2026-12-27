@@ -123,12 +123,13 @@ export function repliesStep(h: ProdHost, ports: AdsPorts,
       for (const order of await ports.order.orders(client)) {
         const key = `${client}/${order}`, at = h.time.iso();
         const s = await rec.get<AdsState>(ADS_ORDER_STATE, key);
-        if (!s || s.step !== "running") continue;
-        const on = Object.keys(s.launched) as AdsPlatform[];
-        const lost = dark(on);
-        await adsDoorRow(h.ports.store, client, order, lost.length > 0
+        const on = Object.keys(s?.launched ?? {}) as AdsPlatform[];
+        const lost = s?.step === "running" ? dark(on) : [];
+        // an order that no longer runs has nothing left unread
+        await adsDoorRow(rec, client, order, lost.length > 0
           && !(await ports.order.config(client, order)).closed ? lost : [],
         at);
+        if (!s || s.step !== "running") continue;
         const since = await rec.get<string>(SINCE, key)
           ?? Object.values(s.launched)[0]?.at ?? at;
         // not read while a talk is open: the window stays, so each
