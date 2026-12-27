@@ -5843,3 +5843,8 @@ The owner's words are in
   part". Confirms 4qt, 4rz and 4rx; the Cloudflare thought is not decided.
   Rule: every website client gets the files and a PDF guide that covers every
   common host, whatever host they name; we connect nothing.
+- **5ej** (2026-12-27) Owner, at 17:22 UTC: "You will finish step 2 fully
+  then stop. And then create a deep detailed handover". The rest of the five
+  tasks (the fourth merge, task 4, the clean-up) waits for their word.
+  Rule: the lead finishes step 2 fully, starts nothing after it, then writes
+  a deep, detailed hand-over and stops.

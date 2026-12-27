@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T16:02Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T17:23Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -13,7 +13,7 @@ what stands here or in the decisions.
 
 1. CLAUDE.md, this file, then `docs/handover/2026-12-26-decisions.md`: every
    order since 25 December in their words, what was promised, what is open,
-   the rulings, how to talk to them. Then LEDGER.md 5db to 5eg.
+   the rulings, how to talk to them. Then LEDGER.md 5db to 5ej.
 2. The PRIVATE file, sent to them in the chat on 26 December
    (mubinflow-private-handover-FINAL.zip): the lead's whole memory,
    the open faults with their places, proof notes, private word list, the
@@ -91,33 +91,29 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 16:02Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
-- OWNER, 12:56Z (5eh): wrap up the sub-sessions one by one, open no new
-  ones: 28 of 30 closed; open: core and one that stands still. ASKED: a
-  check every 30 minutes, not 5? No answer.
+Rows, 17:23Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+- OWNER, 17:22Z (5ej): "You will finish step 2 fully then stop. And then
+  create a deep detailed handover". So: no fourth merge, no task 4, no
+  clean-up, nothing new until their word; the hand-over is the last work.
+- OWNER, 12:56Z (5eh): no new sub-session; 28 of 30 closed; open: core
+  (closes last) and one that stands still. ASKED: a check every 30
+  minutes, not 5? No answer.
 - OWNER, 14:40Z (5ei): every website client gets the files and a PDF
   guide; we connect nothing; hosting is the last part, not now.
-- COURSE: finished, read parts onto core; one version; proof; main.
-- core: closed-loop d097fb2f pushed. T was c6953f89: the lead's host-prod
-  1314 passed, 0 failed; GitHub 52126348395 on T at 15:59Z: 43 green, 23
-  red, 7 to go; all read, mended or in U's list; 11 of them only the app
-  that did not start (the web build), so most screens are untested on T.
-- PUSH U, being made by core, not pushed (16:01Z): in it by core's word
-  site-live bdba0806, approved-stamp bb329a25, the Arabic record, most
-  reds, the search silence the lead had left out (silent-rig's six
-  commits). Left: silent-talks 57bcea13 (YES, never joined), words for
-  "reading-missed", four stand-ins without a stdin, the card walk in two
-  files, the screens on the built app, journeys, types, build, scans.
-- OPEN: a website order stopped at the page words on T (GitHub and the
-  lead's run); green on U by core's run, the reason not known yet.
-- BEFORE THE PROOF of U: compare every w-* branch of 27 Dec with it.
+- core: closed-loop 46ec479c = push U, 17:20Z, all listed parts inside
+  (checked by the lead). By core: types 137/137, web build, six journey
+  shards, 156 of 156 screens (on next dev). Running on it: GitHub
+  52144172254 and the lead's own types, build and host-prod.
+- Reds of it are mended on core only; then again types, build, host-prod,
+  GitHub. No red, no test loosened, before the merge.
+- BEFORE THE PROOF: compare every w-* branch of 27 Dec with it.
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
   80ecf4b7, a32916cb; page-fresh 70d3af48, talks-d 081140ba.
 - PROOF: w-prove a15e6052 (real server inside), the forty-day rig
   f421deaf, silent-rig 1c73f71a (search), lines-rig d1fa8e49; by the
   lead alone. Look at: a second preview mail; an ad writer silent.
-- After step 2: fourth-join 2d2dcba2 (clash map; add w-road-documents and
-  w-two-lanes 54b4740e); task 4, every-task 4c2ae234.
+- After their word: fourth-join 2d2dcba2 (clash map; w-road-documents and
+  w-two-lanes 54b4740e with it); task 4, every-task 4c2ae234.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.

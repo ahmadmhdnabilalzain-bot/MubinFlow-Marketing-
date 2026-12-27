@@ -2879,3 +2879,5 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5eh: no new sub-session is opened until the owner says so.
 - 5ei: every website client gets the files and a PDF guide that covers every
   common host, whatever host they name; we connect nothing.
+- 5ej: the lead finishes step 2 fully, starts nothing after it, then writes a
+  deep, detailed hand-over and stops.

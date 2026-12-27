@@ -1660,6 +1660,19 @@
   "added": "2026-12-27"
  },
  {
+  "id": "5ej",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Step 2 proven on main; then the deep hand-over; then stop."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-29",
+  "added": "2026-12-27"
+ },
+ {
   "id": "5ei",
   "grade": "partial",
   "unit": "w-site-live",

@@ -31718,6 +31718,27 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ej",
+   "source": {
+    "ledger": "5ej",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"You will finish step 2 fully then stop. And then create a ",
+    "deep detailed handover\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Step 2 proven on main; then the deep hand-over; then stop."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
