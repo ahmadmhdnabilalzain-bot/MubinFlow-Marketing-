@@ -33,7 +33,7 @@ describe("the package and what was not made", () => {
     const all = read(z.zip);
     expect(all).toContain("not-included.txt");
     expect(all).toContain("the video of 2026-12-24");
-    expect(all).toContain("Our team can tell you more");
+    expect(all).toContain("You can ask us about it in your chat");
     expect(all).not.toContain("slow to pay");
     const whole = contentZip({ paid: true, pieces: [piece] });
     expect(whole.ok && read(whole.zip).includes("not-included")).toBe(false);

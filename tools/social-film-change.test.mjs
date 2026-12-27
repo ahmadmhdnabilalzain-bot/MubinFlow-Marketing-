@@ -81,9 +81,12 @@ test('the host holds that piece on one row and shows the others',
     for (let n = 0; n < 4; n += 1) { r.hours(2); await r.tick(); }
     const rows = (await Promise.all(['p1', 'p2', 'p3'].map((id) => r.rec.get(
       'senior-queue', `demo-bakery/o1/${id}/held`)))).filter(Boolean);
-    assert.equal(rows.length, 1);
-    assert.deepEqual(rows[0].reasons, [held]);
+    // one row, the piece's own, which can be answered: no second note
+    assert.equal(rows.length, 0);
     const { pieces } = await r.state();
+    assert.deepEqual(pieces[0].talkHeld.map((h) => h.matter),
+      ['part-missing/p1']);
+    assert.deepEqual(pieces[0].reasons, [held]);
     assert.equal(pieces[0].status, 'held');
     assert.deepEqual(pieces.slice(1).map((x) => x.status),
       [piece('p2'), piece('p3')].map(() => 'waiting'));

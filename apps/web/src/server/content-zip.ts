@@ -6,8 +6,8 @@ import { createHash } from "node:crypto";
 import rejected from "../../../../org/rejected-pieces.json" with {
   type: "json" };
 import { crc32 } from "node:zlib";
-import { marketingClientArabicShown, marketingClientLine,
-  marketingClientLineHeld }
+import { MARKETING_ASK_IN_CHAT, marketingClientArabicShown,
+  marketingClientLine, marketingClientLineHeld }
   from "@payroll/contract";
 
 export type ContentPiece = {
@@ -159,7 +159,7 @@ export function contentZip(o: { paid: boolean; pieces: ContentPiece[];
     data: Buffer.from(["Not included in this package:",
       ...o.notMade.map((x) => `- the ${NAMED[x.form] ?? "piece"} of ${
         x.day}`),
-      "Our team can tell you more.", ""].join("\n")) });
+      marketingClientLine(MARKETING_ASK_IN_CHAT).en, ""].join("\n")) });
   const leak = contactLeakIn(entries.map((e) =>
     ({ name: e.name, bytes: e.data })));
   if (leak) return { ok: false, reason: `${leak} carries our private `

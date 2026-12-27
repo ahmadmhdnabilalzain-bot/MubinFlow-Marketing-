@@ -112,7 +112,7 @@ describe("settled on a held film", () => {
       expect(said(key!)).toHaveLength(1);
       expect(said(key!)[0]).toContain(`video of ${day}`);
       expect(said(key!)[0]).toMatch(/not included/i);
-      expect(said(key!)[0]).toContain("Our team can tell you more");
+      expect(said(key!)[0]).toContain("You can ask us about it in your chat");
     }
     expect([t.remade(), (await t.open()).length]).toEqual([0, 0]);
   });
