@@ -3,6 +3,7 @@
 // Account Manager; the run itself ends with the record's sentence.
 
 import { noteHeld } from './paid-held.mjs';
+import { HELD_TO } from './held-to.mjs';
 
 const sentence = (why) => {
   const s = String(why).replace(/\s+/g, ' ').trim().replace(/\.+$/, '');
@@ -29,7 +30,7 @@ export const heldRow = ({ order, matter, seat, why, at, piece, places,
       why}`);
   }
   noteHeld();
-  return { kind: 'held', order, matter, seat, to: 'account-manager',
+  return { kind: 'held', order, matter, seat, to: HELD_TO,
     why: sentence(why), at, ...(handUp && { handUp }),
     ...(piece && { piece, places }),
     // the order's clock asks it again (order-held.ts)

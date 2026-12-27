@@ -1,6 +1,7 @@
 // A talk whose seat has nothing to say holds its order, and the account
 // manager is told: one alarm each time it is held. Answering that alarm
 // in words is the way out; no time and no silent closing releases it.
+import { HELD_TO } from "../../../../../tools/lib/held-to.mjs";
 import { MarketingAlarm } from "@payroll/contract";
 import {
   marketingAlarmWords, marketingAnswerBy, marketingTalkNeedsPerson,
@@ -128,7 +129,7 @@ export async function marketingHeldAlarm(store: MarketingStore,
   | [subject: string, ...held: Held, shelf: Shelf, ...rest: Rest]):
 Promise<boolean> {
   const [named, what, figures, at, shelf,
-    owner = "account-manager", waitsOn, cause, asked, order, matter] = row;
+    owner = HELD_TO, waitsOn, cause, asked, order, matter] = row;
   const subject = typeof named === "string" ? named : named.subject;
   const ofTalk = typeof named === "string" ? undefined : named.talk.id;
   const first = await firstHold(store, client, subject);
