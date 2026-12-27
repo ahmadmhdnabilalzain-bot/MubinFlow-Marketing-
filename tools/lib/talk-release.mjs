@@ -265,11 +265,13 @@ export async function releaseRow(orderFile, job, said, seats) {
   let stillHeld = false;
   // the floor first: the walk below would reopen its talk unasked
   for (const file of new Set(verdicts)) {
-    if (waiting(floorTalk(file)) === 'ask') {
+    // the clock also owes a seat still silent over a "stands"
+    const owed = () => said.clock && floorTalk(file)?.liftWaits;
+    if (waiting(floorTalk(file)) === 'ask' || owed()) {
       await reopenAny({ file, words, by, clock: said.clock }, seats);
     }
     // its row stays until a word has come
-    stillHeld ||= !!waiting(floorTalk(file));
+    stillHeld ||= !!waiting(floorTalk(file)) || !!owed();
   }
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
