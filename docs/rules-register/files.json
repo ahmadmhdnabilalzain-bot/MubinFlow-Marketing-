@@ -26371,8 +26371,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-decisions.test.ts",
-    "packages/host-prod/tests/ads-doors.test.ts"
+    "packages/host-prod/tests/ads-budget-below.test.ts",
+    "packages/host-prod/tests/ads-decisions.test.ts"
    ]
   },
   {
@@ -26387,7 +26387,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/ads-door.test.ts",
-    "packages/host-prod/tests/ads-youtube-order.test.ts"
+    "packages/host-prod/tests/ads-maker-silent.test.ts"
    ]
   },
   {
@@ -26813,6 +26813,20 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/each-pass-more.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/job-rows-step.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the answer's own time: it lets one paid send go, never ",
+    "a second"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/each-pass.test.ts",
+    "packages/host-prod/tests/job-rows-number.test.ts"
    ]
   },
   {
@@ -32226,8 +32240,8 @@
      "ine.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/talk-share-n",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/judge-words.",
+     "test.ts"
     ]
    ]
   },
@@ -34571,7 +34585,7 @@
   },
   {
    "id": "packages/media-gen/src/runpod-studio-film.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// /run once and never again, GET /status/{id} with a ",
@@ -43577,7 +43591,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-forecast.test.ts",
+    "packages/worker-service/tests/ads-preview.test.ts"
    ]
   },
   {
@@ -43588,11 +43603,9 @@
     "// start that keeps failing is made at most ",
     "`MARKETING_TALK_ASKS` times;"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-launch-refused.test.ts"
    ]
   },
   {
@@ -45415,6 +45428,20 @@
    "evidence": [
     "packages/worker-service/tests/load-30.test.ts",
     "packages/worker-service/tests/load-kit.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/zip-store.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* only when they still hash to the name. Otherwise null. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/kept-folder.test.ts",
+    "packages/worker-service/tests/search-jobs.test.ts"
    ]
   },
   {
