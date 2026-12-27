@@ -10,6 +10,7 @@ import { withActions } from './lib/actions.mjs';
 import { had } from './lib/had-testkit.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { orderTalkProblems } from './lib/talk-gate.mjs';
+import { releaseRow } from './lib/talk-release.mjs';
 
 const ask = JSON.stringify({ ask: { to: 'web-developer',
   question: 'How long may the line be?' } });
@@ -81,6 +82,17 @@ test('another colleague confirms the new work: nothing holds', async () => {
     return JSON.stringify({ ask: { to: 'seo-specialist',
       question: 'Is the line found?' } });
   }, 'Write the second line.');
+  assert.deepEqual(problems(), []);
+  assert.deepEqual(rows(), []);
+});
+
+test('a person releases that row: judged, and it stays gone', async () => {
+  const { w, run, rows, problems } = await world();
+  await run(() => 'Built.', 'Write the second line.');
+  const [{ matter }] = rows();
+  await releaseRow(path.join(w.dir, 'order.json'), w.job, { matter,
+    words: 'I have read the new line.', by: 'account-manager' });
+  await run(() => 'Built.', 'Write the second line.');
   assert.deepEqual(problems(), []);
   assert.deepEqual(rows(), []);
 });
