@@ -81,5 +81,33 @@ test('three cuts before the send: one row in true words, nothing bought',
       /stopped three times before anything was bought/i);
   });
 
+// cut inside a make, before its send: the loop counts no make for it
+for (const road of ['parts', 'first', 'people', 'picture']) {
+  test(`${road}: two cuts inside a make cost nothing`, (t) => {
+    const whole = world(t, road);
+    assert.equal(whole.run().ok, true);
+    const w = world(t, road);
+    for (let i = 0; i < 2; i += 1) {
+      assert.ok(w.run({ DIE_READING: '1' }).killed);
+    }
+    assert.equal(w.sends(), 0);
+    const got = w.run();
+    assert.equal(got.ok, true, got.why);
+    assert.equal(w.sends(), whole.sends());
+    assert.deepEqual(w.rows(), []);
+  });
+}
+
+test('three cuts inside a make: one row, nothing bought', (t) => {
+  const w = world(t, 'first');
+  for (let i = 0; i < 3; i += 1) {
+    assert.ok(w.run({ DIE_READING: '1' }).killed);
+  }
+  for (let i = 0; i < 2; i += 1) assert.equal(w.run().ok, false);
+  assert.equal(w.sends(), 0);
+  assert.equal(w.rows().length, 1, JSON.stringify(w.rows()));
+  assert.match(w.rows()[0].why, /stopped three times before anything was/);
+});
+
 // every write of the road, before and after the send
 killCases('parts');
