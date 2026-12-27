@@ -98,6 +98,9 @@ describe("a client missing a record the walk needs", () => {
   it("is alerted again each time it goes missing", async () => {
     const { h, now } = await clocked();
     await budget(h, PERIOD);
+    // opened once: what is missing now was lost on our side
+    await h.ports.store.create(C, "switch", { ...marketingFixture(
+      "switch"), client: C } as never);
     const host = serviceHost(h);
     const missing = async (why: string | null) => {
       for (let i = 0; i < 5; i++) {
@@ -116,6 +119,21 @@ describe("a client missing a record the walk needs", () => {
     // two stops, and between them that the work moves again
     expect((await said(h)).map((t) => /moving again/.test(t)).sort())
       .toEqual([false, false, true]);
+    await h.close();
+  });
+});
+
+describe("a client who never set up", () => {
+  it("is alerted to the team, and told nothing", async () => {
+    const { h, now } = await clocked();
+    await budget(h, PERIOD);
+    const host = serviceHost(h);
+    for (let i = 0; i < 5; i++) {
+      await host.unreadable!(C, "a record of the client cannot be read");
+      now.add(10 * 60_000);
+    }
+    expect(await alerts(h)).toHaveLength(1);
+    expect(await told(h)).toBe(0);
     await h.close();
   });
 });

@@ -114,13 +114,19 @@ async function turnOf(e: JobEnv, client: string, job: string,
     : held.client !== null ? "client" : "date";
 }
 
-// the client never reads the same delay sentence twice in a day
+/** Whether this sentence stands: said today, nothing moved since. */
+async function stands(e: JobEnv, client: string, en: string, at: string) {
+  const said = (await queuedMessages(e.records, client))
+    .filter((m) => m.kind === "delay");
+  const last = said.filter((m) => m.en === en)
+    .map((m) => Date.parse(m.at)).sort((a, b) => b - a)[0];
+  return last !== undefined && Date.parse(at) - last < DAY
+    && !said.some((m) => m.key.endsWith("/on") && Date.parse(m.at) >= last);
+}
+
 async function send(e: JobEnv, client: string, key: string, at: string,
   w: Words) {
-  const today = (await queuedMessages(e.records, client)).some((m) =>
-    m.kind === "delay" && m.en === w.en
-      && Date.parse(at) - Date.parse(m.at) < DAY);
-  if (today) return;
+  if (await stands(e, client, w.en, at)) return;
   await queueClientMessage(e, { client, key, kind: "delay", at,
     en: w.en, ar: w.ar });
 }

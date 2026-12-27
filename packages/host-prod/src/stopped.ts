@@ -127,6 +127,9 @@ export async function readBlocked(h: ProdHost, client: string,
     "unreadable", `No work runs for ${client}: its records cannot be read `
     + `(${gone.length ? `missing: ${gone.join(", ")}` : why}) after ${t.n} `
     + "tries. The set-up of this client needs a look.");
+  // one who never set up and was never opened is not kept waiting by us:
+  // the set-up is theirs, and the alert above is the team's
+  if (gone.includes("switch") && gone.includes("profile")) return;
   await tellClient(h, client, "stopped-read",
     `stopped/unreadable/${t.since}`);
 }
