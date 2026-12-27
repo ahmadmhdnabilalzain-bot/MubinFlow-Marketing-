@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import './lib/gate-testkit.mjs';
-import { paidCall } from './lib/paid-call.mjs';
+import { paidCall, releasePaid } from './lib/paid-call.mjs';
 import { askedAt, paidJobsDir } from './lib/paid-jobs.mjs';
 import { atPiece, atPlace } from './lib/paid-place.mjs';
 
@@ -41,4 +41,15 @@ test('a record that cannot be read is not "nothing": it stops', () => {
   process.env.MARKETING_PAID_JOBS = dir;
   fs.writeFileSync(path.join(dir, 'ee.json'), '{"at":');
   assert.throws(() => askedAt('j1:step:1'), /cannot be read/);
+});
+
+test('a released record still names its place', async () => {
+  process.env.MARKETING_PAID_JOBS = fs.mkdtempSync(path.join(os.tmpdir(),
+    'asked-at-'));
+  await atPlace('j1:step:2', () => paidCall({ jobs: paidJobsDir(), key: 'f9',
+    piece: 'x', kind: 'json', look: async () => ({}),
+    send: async () => ({ state: 'refused', why: 'no', no: { message: 'no' } }),
+  }));
+  releasePaid('paid:f9', paidJobsDir());
+  assert.equal(askedAt('j1:step:2'), true);
 });

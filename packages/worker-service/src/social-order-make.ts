@@ -15,6 +15,7 @@ import {
 } from "./social-order-held";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
+import { notMade, notWhole } from "./social-whole";
 import {
   announceScripts, isVideo, planned, scripted, scriptWindow,
 } from "./social-script";
@@ -45,6 +46,9 @@ type Verdict = { piece: SocialPiece }
 /** The gates of words first, then the senior seat; a piece the seat
  * mends is read by the gates again. */
 async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
+  // the daily asking passes no piece that lacks a part either
+  const gone = notMade(p) ? null : notWhole(p);
+  if (gone) return { ok: false, reasons: [gone] };
   const rules = await c.p.captionRules?.(c.client, c.order);
   const before = await captionFaults(p, rules);
   if (before.length) return { ok: false, reasons: before };
@@ -62,10 +66,15 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
   let cur = piece;
   // a film held for its parts, from the first make, a change or a rework,
   // is held so: no seat is asked about it as an error
-  const held = () => cur.film?.unprepared ? { unprepared: true,
-    reasons: [cur.film.error ?? "the film is not prepared"],
-    // a kept file that cannot be read has rows: an alarm and a way out
-    ...(cur.film.rows ? { rows: cur.film.rows } : {}) } : undefined;
+  const held = (): Verdict | undefined => {
+    if (cur.film?.unprepared) return { unprepared: true,
+      reasons: [cur.film.error ?? "the film is not prepared"],
+      // a kept file that cannot be read has rows: an alarm and a way out
+      ...(cur.film.rows ? { rows: cur.film.rows } : {}) };
+    // any other missing part holds it too: no seat, no making again
+    const gone = notMade(cur) ? null : notWhole(cur);
+    return gone ? { held: true, reasons: [gone] } : undefined;
+  };
   for (let tries = 0; tries < 2; tries++) {
     const no = held();
     if (no) return no;

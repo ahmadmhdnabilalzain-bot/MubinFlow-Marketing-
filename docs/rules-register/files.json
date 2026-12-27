@@ -43139,12 +43139,12 @@
   },
   {
    "id": "packages/worker-service/src/ads-cap-talk.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* talk takes, a hash of the order, so two orders never ",
-    "share one. */ ⏎ // the recorded reason, never a note of ",
-    "waiting"
+    "share one. */ ⏎ * an aim, never a limit, so neither is ",
+    "left out. */"
    ],
    "check": "code",
    "evidence": [
@@ -44681,7 +44681,7 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "* so to the client, never dropped without a word. */ ⏎ * ",
@@ -44750,6 +44750,21 @@
    "evidence": [
     "packages/worker-service/tests/review-split.test.ts",
     "packages/worker-service/tests/social-month.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-whole.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// missing, whatever ended its making, is never made up by ",
+    "the others."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
