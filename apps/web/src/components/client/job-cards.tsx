@@ -116,7 +116,8 @@ export async function JobApproval({ v, job }: P) {
   const r = await getTranslations("refusal");
   // what was approved is no longer what stands: the button comes back
   const stale = Boolean(v.approval && v.shown
-    && v.approval.fingerprint !== v.shown);
+    && (v.approval.fingerprint !== v.shown
+      || (v.voidedAt && v.approval.at <= v.voidedAt)));
   const done = v.approval && !stale;
   // nothing is built yet, or the job is over: nothing to approve. The
   // build is what waits for payment: a built site can always be approved
