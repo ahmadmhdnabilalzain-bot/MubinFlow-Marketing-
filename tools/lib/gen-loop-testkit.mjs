@@ -45,6 +45,7 @@ export function fakeModel(over = {}, log = []) {
     rule: () => ruled("Keep draft v2."),
     have: () => had('I have the ruling.'),
     ack: () => had('I have the ruling.'),
+    lift: (c) => lifting(String(c.task)),
     // a talk's one step: a ruling asked there does not let it stand;
     // asked to confirm, the seat says yes in that form
     talk: (c) => {

@@ -12,7 +12,7 @@ const work = path.join(root, 'work');
 const jobs = path.join(work, 'jobs');
 const log = path.join(root, 'writes.log');
 Object.assign(process.env, { MF_JOBS_ROOT: jobs, FAL_KEY: 'stand-in',
-  MARKETING_PAID_JOBS: path.join(work, 'paid-jobs'), WRITE_LOG: log });
+  MARKETING_PAID_JOBS: path.join(work, 'paid-jobs'), WRITES: log });
 const serve = fakeFal(path.join(root, 'fal.log'));
 globalThis.fetch = async (url, o = {}) => {
   const method = o.method ?? 'GET';

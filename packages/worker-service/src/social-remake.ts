@@ -124,8 +124,9 @@ export async function partAnswered(c: Ctx, p: PieceState, again: Again) {
   const settled = row.closedAt !== undefined && row.closedWhy === "settled";
   // a held change is ended either way: the piece is what it was
   if (p.before && (settled || reply === "stop")) return endChange(c, p);
-  const door = (how: "released?" | "free" | "drop") =>
+  const door = (how: "released?" | "free" | "drop" | "covered") =>
     c.p.parts?.(c.client, c.order, p.id, how);
+  if (row.closedAt === undefined) await door("covered");
   if (settled) {
     // one matter, one row: the paid door's own goes with it
     await door("drop");

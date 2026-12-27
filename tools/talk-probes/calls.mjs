@@ -32,8 +32,10 @@ const taskOf = (args) => args.flatMap((a) => (typeof a === 'string' ? [a]
   : Object.values(a ?? {}))).find((v) => typeof v === 'string'
   && v.includes('--- the sentences ---'));
 
-/** The two seats answer as set, whatever the probe's own stand-in would
- * say. Under the walk of tools/lift-walk.test.mjs (`seatsSay.walk`) the
+const answersLift = (v) => /"verdict":"fault"/.test(text(v));
+
+/** The two seats answer as set where the probe's own stand-in gives them
+ * no answer. Under the walk of tools/lift-walk.test.mjs (`seatsSay.walk`) the
  * manager also says "stands" on every ruling. */
 function walked(args, out) {
   const task = taskOf(args);
@@ -41,6 +43,8 @@ function walked(args, out) {
   const both = task && lifting(task);
   if (!both && !seatsSay.walk) return out;
   const said = typeof out === 'string' ? out : out?.text;
+  // a probe that planted the two seats' own answer keeps it
+  if (!seatsSay.walk && answersLift(said ?? out)) return out;
   const give = (text) => (out && typeof out === 'object' && 'text' in out
     ? { ...out, text } : text);
   if (both) {

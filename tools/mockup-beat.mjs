@@ -106,8 +106,8 @@ export async function main(argv) {
   fs.mkdirSync(path.join(OUT, 'verdicts'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'verdicts', `${a.id}.json`),
     `${JSON.stringify(v, null, 1)}\n`);
-  holdJudged({ dir: path.join(OUT, 'verdicts'), job: JOB, kind: 'mockup',
-    subject: a.id }, v.talk);
+  await holdJudged({ dir: path.join(OUT, 'verdicts'), job: JOB,
+    kind: 'mockup', subject: a.id }, v.talk, judgeSeats({ job: JOB }));
   console.log(`${a.id} vs ${a.page} r${a.round}: ${v.outcome}; ours `
     + `${v.oursOverall}; falls ${v.falls.map((f) => `${f.criterion} `
       + `${f.ours}<${f.floor}`).join(', ') || 'none'}; USD ${v.costUsd}`);
