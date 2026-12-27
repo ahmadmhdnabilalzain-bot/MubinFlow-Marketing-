@@ -118,3 +118,13 @@ test('a match alone ends nothing: the row says a new build is judged',
     settleBuild(w.file, 'J1');
     assert.deepEqual(rows(w), []);
   });
+
+test('through the step itself the row says the new build is judged',
+  async () => {
+    const w = await refused();
+    handIn(w, page(77));
+    await match(w);
+    assert.equal(rows(w).length, 1, JSON.stringify(rows(w)));
+    assert.match(rows(w)[0].why, /new build is being judged/);
+    assert.doesNotMatch(rows(w)[0].why, /lifts nothing|not lifted/);
+  });

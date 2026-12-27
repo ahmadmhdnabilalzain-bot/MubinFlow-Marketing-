@@ -77,6 +77,8 @@ export const FULL = 'Give everything the other needs to do the work: each '
 export { unsettled };
 
 const heldBy = (t) => {
+  // another build is on its way through: that is what is waited for
+  if (unlifted(t) && t.judging) return 'waiting: a new build is being judged';
   if (unlifted(t)) return 'ruled "stands", not lifted';
   if (unasked(t)) return 'ruled "stands", not yet looked at';
   if (!waits(t)) {

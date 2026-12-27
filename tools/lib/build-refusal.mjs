@@ -15,15 +15,27 @@ const ofBuild = (t) => t.id.startsWith('build-match/');
 const JUDGING = 'the page is held: a new build is being judged; it has '
   + 'matched the picture, the page review and the bar are still to pass';
 
-/** The row of a refusal says that another build is on its way through. */
-function sayJudging(file, talks) {
-  const open = new Set(talks.filter((t) => ofBuild(t) && t.lifted === false
-    && !t.acted).map((t) => t.id));
-  for (const r of openRows(file).filter((x) => open.has(x.talk)
-    && !x.why.includes('a new build is being judged'))) {
-    changeRows(file, r.order, r.matter, (x) => (x.talk === r.talk
-      ? { ...x, why: JUDGING } : x));
+/** While another build is on its way through, the refusal's talk and its
+ * row say that and no longer the old refusal. True where a talk changed. */
+function sayJudging(file, talks, judging) {
+  let changed = false;
+  talks.forEach((t, i) => {
+    if (!ofBuild(t) || t.lifted !== false || t.acted) return;
+    if (Boolean(t.judging) === judging) return;
+    const { judging: _was, ...rest } = t;
+    talks[i] = judging ? { ...rest, judging: true } : rest;
+    changed = true;
+  });
+  const open = judging ? talks.filter((t) => ofBuild(t) && t.judging) : [];
+  for (const r of openRows(file)) {
+    if (!open.some((t) => t.id === r.talk) || r.why === JUDGING) continue;
+    changeRows(file, r.order, r.matter, (x) => {
+      if (x.talk !== r.talk) return x;
+      const { reasons: _old, ...row } = x;
+      return { ...row, why: JUDGING };
+    });
   }
+  return changed;
 }
 
 /** Closes or reopens the build's refusals by what is stored; the words of
@@ -45,8 +57,7 @@ export function settleBuild(file, jobNumber) {
     passed: matched && !pageReviewDue(order) && !barDue(order, file),
     refused: (t) => (t.refused ?? differed).includes(sha) };
   if (keepRefusal(talks, ofBuild, piece, file, jobNumber)) save();
-  if (matched && !piece.passed && !differed.includes(sha)) {
-    sayJudging(file, talks);
-  }
+  const judging = matched && !piece.passed && !differed.includes(sha);
+  if (sayJudging(file, talks, judging)) save();
   return refusedAgain(talks, ofBuild, piece, file, jobNumber);
 }
