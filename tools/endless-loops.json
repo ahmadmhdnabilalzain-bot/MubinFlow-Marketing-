@@ -1,4 +1,5 @@
 {
+  "packages/site-look/src/quiet-build.mjs": ["if (n >= TRIES) throw e"],
   "packages/marketing/src/marketing/services/toolhost-misc.ts": [
     "if (!t.ok || t.record.state !== \"confirmed\""
   ],
