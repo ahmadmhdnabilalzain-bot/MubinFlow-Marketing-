@@ -10,7 +10,9 @@ import {
   marketingPayloadHash, MARKETING_ACTION_CLASSES,
 } from "@payroll/contract";
 import { marketingPlanSlots } from "@payroll/engine/marketing";
-import type { MarketingStoreOps } from "@payroll/marketing/marketing";
+import {
+  marketingSlotKey, type MarketingStoreOps,
+} from "@payroll/marketing/marketing";
 import { filesOf, type Job } from "./approved-files";
 import { tooLong, wordsOf } from "./approved-words";
 
@@ -63,9 +65,9 @@ function dueOf(slot: string, at: string): string {
 type Slot = { slot: Body; content: Body; message: Body };
 
 function slotOf(calendar: Doc | undefined, piece: string): Slot | null {
-  const norm = (s: string) => s.replace(/_/g, "-");
   const row = (name: string) => (calendar?.body[name] as Body[]
-    | undefined)?.find((r) => norm(r.id) === norm(piece));
+    | undefined)?.find((r) =>
+    marketingSlotKey(r.id) === marketingSlotKey(piece));
   const slot = row("postSlots"), content = row("postContent");
   const message = row("postMessage");
   return slot && content && message ? { slot, content, message } : null;
@@ -119,7 +121,7 @@ async function hold(c: Ctx, post: Body, slot: Slot, id: string) {
   const w = await c.s.create(c.client, "action", { id, client: c.client,
     classId: CLASS, agent: "social-media-manager",
     platform: post.platform,
-    item: { type: "calendar-slot", id: slot.slot.id },
+    item: { type: "calendar-slot", id: marketingSlotKey(slot.slot.id) },
     carriesArabic: arabic(post.words),
     payload: { type: "post", ref: post.id, hash: hashOf(post) },
     dueAt: post.dueAt, notAfter: new Date(Date.parse(post.dueAt)

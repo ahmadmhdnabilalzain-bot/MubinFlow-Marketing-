@@ -11,7 +11,7 @@ import {
   marketingAttentionHolds, marketingViewerFinds,
 } from "@payroll/engine/marketing";
 import { marketingViewerFloorOf } from "./viewer-floor";
-import { marketingPieceIdFor } from "./piece-id";
+import { marketingPieceIdFor, marketingSlotKey } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingFinalsOf } from "./toolhost-render-ledger";
 import { marketingHashOfFile } from "./toolhost-render-final";
@@ -158,8 +158,10 @@ export async function marketingAttentionShown(r: Reads, client: string,
   if (seen === null || seen === "unreadable") return null;
   const mine = (q: string) => MARKETING_ATTENTION_QUESTIONS
     .includes(q as never);
+  const key = item?.type === "calendar-slot"
+    ? marketingSlotKey(item.id) : item?.id;
   const docs = await r.list(client, "document", (d) =>
-    d.envelope.artifact === "review-decision" && d.key === item?.id);
+    d.envelope.artifact === "review-decision" && d.key === key);
   const top = docs.ok ? docs.records.map((x) => x.record).sort((a, b) =>
     b.envelope.version - a.envelope.version)[0] : undefined;
   const rows = (top?.body as { attentionReview?: { onViewer?: unknown } })
