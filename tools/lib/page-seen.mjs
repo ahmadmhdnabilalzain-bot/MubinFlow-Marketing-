@@ -16,6 +16,7 @@ import { fileFor, serve } from './site-qa-serve.mjs';
 import { pictureAtRest, STEADY } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
+import { stillness } from './page-still.mjs';
 import { statesOf } from './page-seen-states.mjs';
 import { keepLook, keptLook } from './page-seen-shelf.mjs';
 import { whereDiffers } from './page-seen-where.mjs';
@@ -31,7 +32,8 @@ const LANES = 4;
 const DAY = new Date('2026-01-01T08:00:00Z');
 // and letters placed one by one, so an invisible mark between two of them
 // does not move the next by a part of a pixel
-const STILL = '*,*::before,*::after{animation:none!important;'
+// animations are ended or set aside one by one (page-still.mjs)
+const STILL = '*,*::before,*::after{'
   + 'transition:none!important;caret-color:transparent!important;'
   + 'font-kerning:none!important;font-variant-ligatures:none!important;'
   + 'text-rendering:geometricprecision!important}'
@@ -55,14 +57,14 @@ const filesOf = (dir) => sha(JSON.stringify(fs.readdirSync(dir,
   .sort().map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])));
 
 /** A page of this build alone: nothing from elsewhere is fetched. */
-async function opened(browser, origin, { width, height, scheme }) {
+async function opened(browser, origin, { width, height, scheme }, still) {
   const context = await browser.newContext({ viewport: { width, height },
     reducedMotion: 'reduce', deviceScaleFactor: 1,
     ...(scheme && { colorScheme: scheme }) });
   await context.route('**/*', (route) => {
     const url = route.request().url();
-    return url.startsWith(origin) || url.startsWith('data:')
-      ? route.continue() : route.abort();
+    if (url.startsWith(origin)) return still.route(route);
+    return url.startsWith('data:') ? route.continue() : route.abort();
   });
   await context.addInitScript(DICE);
   const page = await context.newPage();
@@ -148,7 +150,8 @@ async function take({ browser, site, dir, shots }, name, size) {
     return { words: sha(`on to ${onward[1].trim()}`), picture: '',
       states: [], unshown: [] };
   }
-  const at = await opened(browser, site.origin, size);
+  const still = stillness(dir);
+  const at = await opened(browser, site.origin, size, still);
   const { context, page } = at;
   try {
     const url = `${site.origin}/${encodeURI(name)}`;
@@ -163,13 +166,15 @@ async function take({ browser, site, dir, shots }, name, size) {
     });
     const shot = path.join(shots,
       `${name.replaceAll('/', '_')}-${size.name ?? size.width}.png`);
+    const mask = await still.freeze(page);
     const rest = sha(await pictureAtRest(page, () => page.screenshot({
-      fullPage: true, animations: 'disabled', path: shot })));
+      fullPage: true, animations: 'disabled', path: shot, mask })));
     const states = size.rest ? { found: [] }
       : await statesOf({ page, quiet: () => quiet(at) },
         (n) => shot.replace(/png$/, `state${n}.png`));
     // what was asked of elsewhere and refused shows, or not, in the pictures
-    return { words: sha(JSON.stringify([read.words, films])),
+    const by = await still.sources(page);
+    return { words: sha(JSON.stringify([read.words, films, by])),
     picture: rest, shot,
     states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
       ...(states.over ? ['some parts that open or react'] : [])] };
