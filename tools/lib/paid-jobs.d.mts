@@ -28,7 +28,6 @@ export function keptFrame(dir: string | undefined, key: string):
 export function keepFrame(dir: string | undefined, key: string,
   png: Uint8Array, meta: unknown): void;
 export function mayHaveBeenTaken(e: unknown): boolean;
-export const BEAT_MS: number;
 export function inProgress(what: string): string;
 export function scope(client?: string): string[];
 export function savePaid(record: string, files: Uint8Array[]): void;
