@@ -30,11 +30,6 @@ const alive = (pid) => {
     return e.code === 'EPERM';
   }
 };
-/** The askings this process has under way: a long-running worker stays
- * alive past a run that died while asking, and nobody then asks. */
-const underWay = new Set();
-const asking = (p) => (p.pid === process.pid ? underWay.has(p.token)
-  : alive(p.pid));
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** A judge that cannot be reached takes a turn on the same clock: the next
@@ -92,7 +87,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
   // the next move: wait for the asking under way, ask, or stop
   const claim = () => change((t) => {
     if (t.pending) {
-      if (asking(t.pending)) return { wait: t.pending.token };
+      if (alive(t.pending.pid)) return { wait: t.pending.token };
       // its process died with it: it ended without an answer
       t.asks += 1;
       delete t.pending;
@@ -137,7 +132,7 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     if (next.wait) {
       while (state()?.pending?.token === next.wait
-        && asking(state().pending)) await pause(50);
+        && alive(state().pending.pid)) await pause(50);
       const last = state()?.last;
       if (last?.token === next.wait) return readable(read(last.answer));
       why = state()?.why ?? why;
@@ -145,7 +140,6 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
     }
     let answer;
     let got;
-    underWay.add(next.token);
     try {
       answer = await ask(state().why !== undefined || Boolean(state().told));
       got = readable(read(answer));
@@ -169,24 +163,16 @@ export async function askRead({ root, order, matter, seat, ask, read, print,
       // the 10-minute try failed too: the Account Manager is told
       if (out.n >= 1 || out.row) throw heldError(downRow());
       throw e;
-    } finally {
-      underWay.delete(next.token);
     }
-    underWay.add(next.token);
-    let told;
-    try {
-      told = ended(next.token, (t) => {
-        const was = t.told;
-        const down = t.out?.row;
-        delete t.out;
-        Object.assign(t, { asks: 0, told: undefined, why: undefined,
-          last: { token: next.token, answer } },
-        key && { kept: { print: key, answer } });
-        return was || down;
-      });
-    } finally {
-      underWay.delete(next.token);
-    }
+    const told = ended(next.token, (t) => {
+      const was = t.told;
+      const down = t.out?.row;
+      delete t.out;
+      Object.assign(t, { asks: 0, told: undefined, why: undefined,
+        last: { token: next.token, answer } },
+      key && { kept: { print: key, answer } });
+      return was || down;
+    });
     if (told) {
       const people = path.join(root, 'people');
       withFile(path.join(people, 'held.json'),
