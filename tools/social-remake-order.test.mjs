@@ -33,7 +33,20 @@ function doors(fakes, seller, sent, counted) {
     mix: async () => {},
     // the same film gives the same last frame, as a real reading does
     lastFrame: async (_f, out) => fs.writeFileSync(out, standInPng()) };
+  // the finish doors of this host: each may be lost once, like a send
+  for (const [port, part, got] of [['effects', 'sound effects', []],
+    ['captions', 'captions', { words: 6, captions: 2, files: [] }]]) {
+    base[port] = async () => {
+      sent.push(part);
+      if (seller.lose === part) {
+        seller.lose = null;
+        throw new Error(`${part} lost`);
+      }
+      return got;
+    };
+  }
   const d = { ...base };
+  // the finish doors are this host's own, not paid sends
   for (const name of ['speech', 'shot', 'music']) {
     const real = base[name];
     d[name] = async (a) => {
@@ -79,7 +92,7 @@ async function held(lose, counted, score) {
   // the writer asks a score for its film
   const write = fakes.agents.write;
   if (score) fakes.agents.write = async (...a) => (await write(...a)).map(
-    (p) => (p.film ? { ...p, film: { ...p.film, score: {
+    (p) => (p.film ? { ...p, film: { ...p.film, captions: true, score: {
       prompt: 'A calm oud, unhurried' } } } : p));
   const seller = { lose };
   const sent = [];
@@ -182,37 +195,47 @@ for (const [lose, counted] of [['speech', true], ['shot s1', true],
   });
 }
 
-const music = 'music';
+// a finish is run again each time the film is put together: only the
+// paid parts must be bought no more than they were
+const paid = (sent) => sent.filter((x) => !['sound effects', 'captions']
+  .includes(x));
 
-test('music lost: the film waits on its row, never handed in', async () => {
-  const t = await held(music, true, true);
-  for (let i = 0; i < 6; i += 1) { await t.answer(); await t.tick(); }
-  assert.deepEqual([(await t.film()).status, (await t.run.state()).delivered],
-    ['held', undefined]);
-  assert.equal((await t.rows()).length, 1);
-  assert.equal(count(t.sent, music), 1);
-});
+for (const part of ['music', 'sound effects', 'captions']) {
+  test(`${part} lost: the film waits on its row, never handed in`,
+    async () => {
+      const t = await held(part, true, true);
+      for (let i = 0; i < 6; i += 1) {
+        await t.answer();
+        await t.tick();
+      }
+      assert.deepEqual([(await t.film()).status,
+        (await t.run.state()).delivered], ['held', undefined]);
+      assert.deepEqual((await t.film()).film.missing, [part]);
+      assert.equal((await t.rows()).length, 1);
+    });
 
-for (const [how, say] of [['goOn', { goOn: true }],
-  ['settled', { settled: true }]]) {
-  test(`music lost, ${how}`, async () => {
-    const t = await held(music, true, true);
-    const others = t.sent.filter((x) => x !== music).length;
-    const [row] = await t.rows();
-    await marketingAnswerAlarm(t.run.alarms, C, 'talk-held', row.subject,
-      t.now(), 'account-manager', { kind: 'action',
-        words: 'Internal: the oud can wait.', ...say });
-    for (let i = 0; i < 40 && !(await t.run.state()).delivered; i += 1) {
-      await t.tick();
-      await t.answer();
-    }
-    const rec = await t.run.state();
-    assert.equal(rec.delivered, true);
-    // one send of the music on goOn, none on settled, nothing else again
-    assert.equal(count(t.sent, music), how === 'goOn' ? 2 : 1);
-    assert.equal(t.sent.filter((x) => x !== music).length, others);
-    assert.deepEqual([await t.rows(), t.doorRows()], [[], []]);
-    const gone = (rec.notMade ?? []).map((x) => [x.id, x.part]);
-    assert.deepEqual(gone, how === 'goOn' ? [] : [['p3', 'music']]);
-  });
+  for (const [how, say] of [['goOn', { goOn: true }],
+    ['settled', { settled: true }]]) {
+    test(`${part} lost, ${how}`, async () => {
+      const t = await held(part, true, true);
+      const had = count(t.sent, part);
+      const rest = paid(t.sent).filter((x) => x !== part).length;
+      const [row] = await t.rows();
+      await marketingAnswerAlarm(t.run.alarms, C, 'talk-held', row.subject,
+        t.now(), 'account-manager', { kind: 'action',
+          words: 'Internal: it can wait.', ...say });
+      for (let i = 0; i < 40 && !(await t.run.state()).delivered; i += 1) {
+        await t.tick();
+        await t.answer();
+      }
+      const rec = await t.run.state();
+      assert.equal(rec.delivered, true);
+      // the part once more on goOn, not at all on settled; nothing else
+      assert.equal(count(t.sent, part), had + (how === 'goOn' ? 1 : 0));
+      assert.equal(paid(t.sent).filter((x) => x !== part).length, rest);
+      assert.deepEqual([await t.rows(), t.doorRows()], [[], []]);
+      const gone = (rec.notMade ?? []).map((x) => [x.id, x.part]);
+      assert.deepEqual(gone, how === 'goOn' ? [] : [['p3', part]]);
+    });
+  }
 }
