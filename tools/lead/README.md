@@ -44,3 +44,12 @@ Run them from the repository root. The browser ones need `pnpm install`.
 - `push.sh`: the only way the lead pushes. Runs the pool, line, name and
   weak-test checks side by side and pushes only when all pass.
   `bash tools/lead/push.sh`
+
+## Proving a hash
+
+- `prove.mjs <hash> [--only a,b] [--background] [--plant red,hang]`: a fresh
+  work tree of that hash, an install, then every part with its own log in
+  `../prove-<hash>/`; the table is `table.md` there. A part cut by its limit
+  is `NOT RUN`; the same command goes on after a restart.
+  `node tools/lead/prove.mjs origin/main --background`
+

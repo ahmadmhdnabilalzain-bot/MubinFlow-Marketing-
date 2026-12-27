@@ -1,0 +1,76 @@
+// tools/lead/prove.mjs: a red part fails, a cut part is NOT RUN, a restart
+// keeps verdicts only, and no key or live address reaches a part.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { argsOf, kept, PLANTS, prove } from './lead/prove.mjs';
+import { toolParts } from './lead/prove-parts.mjs';
+import { countsOf, runPart, safeEnv } from './lead/prove-run.mjs';
+import { tableOf } from './lead/prove-table.mjs';
+
+const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'prove-'));
+const node = (name, code, limit = 20) =>
+  ({ name, cwd: '.', limit, cmd: ['node', '-e', code] });
+const quiet = () => {};
+
+test('a red part fails and a hung one is not run', async () => {
+  const out = dir();
+  const rows = await prove([node('green', 'console.log("# pass 2")'),
+    PLANTS.red, PLANTS.hang], out, out, quiet);
+  assert.deepEqual(rows.map((r) => r.status),
+    ['PASS', 'FAIL', 'NOT RUN']);
+  assert.match(rows[2].why, /cut at 3 s/);
+  assert.match(tableOf('h', rows), /1 passed, 1 failed, 1 not run/);
+});
+
+test('a restart keeps verdicts and runs what was not run', async () => {
+  const out = dir();
+  const parts = [node('green', ''), PLANTS.hang];
+  await prove(parts, out, out, quiet);
+  assert.equal(kept(out, 'green').status, 'PASS');
+  assert.equal(kept(out, 'planted-hang'), undefined);
+  const said = [];
+  await prove(parts, out, out, (l) => said.push(l));
+  assert.deepEqual(said, ['green: PASS (kept)', 'planted-hang: NOT RUN']);
+});
+
+test('a part with no command is not run, never passed', async () => {
+  const got = await runPart({ name: 'x', cmd: null, why: 'none' }, '.',
+    dir());
+  assert.equal(got.status, 'NOT RUN');
+});
+
+test('no key and no live address reach a part', () => {
+  const env = safeEnv({ ANTHROPIC_API_KEY: 'k', GH_TOKEN: 't',
+    ANTHROPIC_BASE_URL: 'https://example.com', PATH: '/bin' });
+  assert.deepEqual(Object.keys(env).sort(),
+    ['ANTHROPIC_BASE_URL', 'NO_PROXY', 'PATH']);
+  assert.equal(env.ANTHROPIC_BASE_URL, 'http://127.0.0.1:9');
+});
+
+test('the counts of both runners are read', () => {
+  const tap = countsOf('ok 1 - a # TODO later\n# tests 3\n# pass 2\n'
+    + '# fail 0\n# todo 1\n');
+  assert.deepEqual([tap.tests, tap.pass, tap.todo, tap.todos],
+    [3, 2, 1, ['a']]);
+  const vit = countsOf('      Tests  1 failed | 4 passed (5)\n');
+  assert.deepEqual([vit.tests, vit.pass, vit.fail], [5, 4, 1]);
+});
+
+test('every tools test is in one part; six-orders is told', () => {
+  const files = ['tools/a.test.mjs', 'tools/talk-told-walk.test.mjs',
+    'tools/paid-kill-x.test.mjs', 'tools/six-orders.test.mjs'];
+  const parts = toolParts(files, { sixOrders: false });
+  const ran = parts.flatMap((p) => p.cmd ?? []).filter((c) =>
+    c.endsWith('.test.mjs'));
+  assert.deepEqual(ran.sort(), files.slice(0, 3).sort());
+  assert.match(parts.at(-1).why, /7eaf52c2/);
+});
+
+test('the command line', () => {
+  const a = argsOf(['abc', '--only', 'lines,names', '--plant', 'red']);
+  assert.deepEqual([a.hash, a.only, a.plant, a.background],
+    ['abc', ['lines', 'names'], ['red'], false]);
+});
