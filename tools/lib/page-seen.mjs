@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
+import { pictureAtRest } from './page-at-rest.mjs';
 import { readPage } from './page-seen-read.mjs';
 import { codeOf, otherwise } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
@@ -161,8 +162,8 @@ async function take({ browser, site, dir, shots }, name, size) {
     });
     const shot = path.join(shots,
       `${name.replaceAll('/', '_')}-${size.name ?? size.width}.png`);
-    const rest = sha(await page.screenshot({ fullPage: true,
-      animations: 'disabled', path: shot }));
+    const rest = sha(await pictureAtRest(page, () => page.screenshot({
+      fullPage: true, animations: 'disabled', path: shot })));
     const states = size.rest ? { found: [] }
       : await statesOf({ page, quiet: () => quiet(at) },
         (n) => shot.replace(/png$/, `state${n}.png`));
@@ -265,7 +266,8 @@ export async function seenOf(dir, { keep, lanes = LANES,
       code: codeOf(root), unshown };
     return keep ? keepLook(keep, look) : look;
   } catch (e) {
-    return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
+    const why = e.message.split('\n')[0];
+    return { cannot: e.unrested ? why : `a page would not open: ${why}` };
   } finally {
     await browser?.close();
     await site.close();
