@@ -26,7 +26,7 @@ import {
   marketingPositioningTaken, marketingPositioningUnshown,
 } from "./intake-chat-positioning";
 import {
-  marketingScopeAssets, marketingScopeBenchmarks,
+  marketingScopeAssets, marketingExamplesLine, marketingScopeBenchmarks,
   marketingScopeList, marketingScopeMissing, marketingScopeReadBack,
 } from "./intake-chat-scope";
 
@@ -220,7 +220,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     .filter(([k]) => !answered.has(k)));
   const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
     sec.sector ?? st.sector);
-  const next: MarketingIntakeChatState = { ...st, floor: f.floor,
+  const next: MarketingIntakeChatState = { ...st,
+    floor: marketingExamplesLine(f.floor, s.benchmarks, at),
     prefilled: left, readFrom: f.readFrom,
     brief: b.brief, scenario, ready: false,
     ...(sec.sector === undefined ? {} : { sector: sec.sector,
