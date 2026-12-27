@@ -49,6 +49,9 @@ export const neededFiles = (order) => [
   ['intake', order?.intake?.file],
   ['client brief', filedFile(order, 'client-brief')],
   ['product features', order?.productFeatures?.file],
+  ['business read', order?.businessRead?.file],
+  ['concept preview record', (order?.records ?? [])
+    .findLast((r) => r.artifact === 'concept-preview')?.files?.[0]],
 ].filter(([, f]) => f);
 
 /** The product features the order stores: `{ features, unread }`. */
