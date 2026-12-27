@@ -27,12 +27,13 @@ async function world() {
             date: "2026-12-06" } })) }, revision: "minor",
     wordsData: WORDS, at: AT } as never);
   if (!w.ok) throw new Error(w.message);
-  const answer = async (artifact: string, agent: string) => {
+  const answer = async (artifact: string, agent: string,
+    reason = "their words are about the text") => {
     const { host } = await runFor(r, agent, "submit", artifact, 1,
       { key: "k1" });
     return await host.call("artifact_submit", {
       ...submission(artifact, 2, "draft", CLIENT, true),
-      as: "draft", unchanged: "their words are about the text" }) as
+      as: "draft", unchanged: reason }) as
       { ok: boolean; message?: string };
   };
   const state = async () => {
@@ -80,4 +81,21 @@ describe("unchanged is an answer", () => {
     expect(s.rows).toHaveLength(1);
     expect(s.rows[0]).toContain(WORDS);
   });
+
+  it("cuts no maker's reason: the row carries it or says where it is",
+    async () => {
+      for (const reason of ["their words are about the text, and the "
+        + "picture itself already shows exactly what they asked us for",
+      "their words are about the text ".repeat(8).trim()]) {
+        const w = await world();
+        for (const part of PARTS) {
+          const a = await w.answer(part[0], part[1], reason);
+          expect(a.ok, a.message).toBe(true);
+        }
+        const [row] = (await w.state()).rows;
+        expect(row).not.toContain("…");
+        expect(row!.includes(reason)
+          || row!.includes("on the post's answer")).toBe(true);
+      }
+    });
 });

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
-import { fitting, heldOf, mayBuy, refusedWork }
+import { fitting, heldOf, mayBuy, refusedToo, refusedWork }
   from './paid-pictures.mjs';
 import { askOrSilent } from './talk-ask.mjs';
 import { onNewWork } from './talk-ruling.mjs';
@@ -111,8 +111,9 @@ export function talkCard(card, k, paid, first, ask, remake, handed) {
       if (!room()) {
         // the talk's row is the card's one row; a release of it is a
         // release like any other, and buys one more paid take
-        home.reason = `${wayIn(k.out, card)}. Or release this with your `
-          + 'words for one more paid take';
+        home.reason = 'No paid try is left, so no new picture was made'
+          + `${refusedToo(paid)}. ${wayIn(k.out, card)}. Or release this `
+          + 'with your words for one more paid take';
         // the maker hears a ruling once, though nothing more is bought
         if (paid.told !== (paid.round ?? 1)) {
           await wordOf(ask, MAKER, `${overruled(order)} No take is left and `
