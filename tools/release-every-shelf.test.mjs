@@ -22,7 +22,8 @@ const SHELVES = [
 ];
 /** Data files of the code, not shelves of talks. */
 const OTHER = ['../../org/talk-content.json', 'org/talk-work.json',
-  'org/talk-channels.json', 'tools/lib/talk-orders.json'];
+  'org/talk-channels.json', 'tools/lib/talk-orders.json',
+  '../../org/talk-channels.json', '../../org/talk-lifts.json'];
 
 const held = () => ({ id: 'copy', asker: 'creative-director',
   to: 'copywriter', state: 'answered', turns: [{ by: 'copywriter',
