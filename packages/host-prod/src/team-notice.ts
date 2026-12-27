@@ -8,6 +8,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { eachClient } from "./each-client";
 
 /** Every kind on the queue is told, unless it is named here. */
 export const NOT_TOLD: readonly string[] = [];
@@ -55,10 +56,12 @@ export async function tellRowsAtPerson(records: ServiceRecords,
   notify: ProdHost["ports"]["notify"], store: MarketingStoreOps,
   clients: () => Promise<readonly string[]>, at: string): Promise<number> {
   let told = 0;
-  for (const client of new Set([...await clients(), OWN])) {
+  const all = [...new Set([...await clients(), OWN])];
+  // one client's bad record stops no other's rows, and is then said
+  await eachClient(all, async (client) => {
     const rows = await store.list(client, "alarm",
       (a) => marketingRowAtPerson(a, at));
-    if (!rows.ok) continue;
+    if (!rows.ok) return;
     for (const { record: a } of rows.records) {
       const key = `row/${client}/${a.kind}/${a.subject}`;
       const was = await records.get<{ of?: string }>(TOLD, key);
@@ -71,6 +74,6 @@ export async function tellRowsAtPerson(records: ServiceRecords,
       await records.put(TOLD, key, { at, of: a.raisedAt });
       told++;
     }
-  }
+  });
   return told;
 }

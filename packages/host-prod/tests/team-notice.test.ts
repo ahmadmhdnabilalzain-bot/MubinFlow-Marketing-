@@ -94,6 +94,23 @@ describe("a row both managers were silent on reaches a person", () => {
     expect(sent).toEqual([["team-queue", "row", "picture J-3 p3"]]);
   });
 
+  it("tells a later client's row where one client's rows throw",
+    async () => {
+      const store = marketingMemoryStore();
+      await store.create("c2", "alarm", { ...row, client: "c2" } as never);
+      const broken = { ...store, list: async (c: string, ...rest: unknown[]) =>
+        c === "c1" ? Promise.reject(new Error("a bad record"))
+          : (store.list as Function)(c, ...rest) } as typeof store;
+      const sent: string[] = [];
+      const notify = { put: async (c: string) => {
+        sent.push(c); return { ok: true };
+      } } as never;
+      await expect(tellRowsAtPerson(memoryRecords(), notify, broken,
+        async () => ["c1", "c2"], "2026-12-23T06:00:00.000Z"))
+        .rejects.toThrow("c1: a bad record");
+      expect(sent).toEqual(["c2"]);
+    });
+
   it("tells nothing of a row that was closed", async () => {
     const store = marketingMemoryStore();
     await store.create("c1", "alarm", { ...row, closedAt: AT } as never);
