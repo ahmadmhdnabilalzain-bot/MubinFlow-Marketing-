@@ -117,4 +117,24 @@ describe("a talk not yet given a task", () => {
     await marketingTalksTakeUp(r.ports.store, CLIENT, later(2));
     expect(await rowsOf(r.ports.store)).toBe(2);
   });
+
+  it("closes that row once the task is placed", async () => {
+    const r = await m2aRig();
+    await r.ports.store.create(CLIENT, "alarm", held);
+    await marketingAlarmUp(r.ports.store, held, AT);
+    const open = async () => {
+      const got = await r.ports.store.list(CLIENT, "alarm",
+        (a) => !a.closedAt);
+      return got.ok ? got.records.length : -1;
+    };
+    for (let pass = 1; pass <= 3; pass += 1) {
+      await marketingTalksTakeUp(noTask(r.ports.store), CLIENT,
+        later(pass));
+    }
+    expect(await open()).toBe(2);
+    for (let pass = 4; pass <= 5; pass += 1) {
+      await marketingTalksTakeUp(r.ports.store, CLIENT, later(pass));
+    }
+    expect(await open()).toBe(1);
+  });
 });
