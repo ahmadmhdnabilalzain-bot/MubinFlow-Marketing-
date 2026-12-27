@@ -168,8 +168,17 @@ async function looked(x, job, rec) {
 async function sendOnce(x, rec) {
   const out = await marking(() => x.open.put({ unknown: true,
     failed: x.failed }), x.send);
-  const sent = out.got;
-  if (sent.state === 'lost' && out.marked) return OUTCOME.lost(x, sent);
+  try {
+    return await came(x, rec, out);
+  } finally {
+    out.settle();
+  }
+}
+
+/** What a send came to: its job or its answer is saved before anything
+ * else is written. */
+async function came(x, rec, { got: sent, marked, settle }) {
+  if (sent.state === 'lost' && marked) return OUTCOME.lost(x, sent);
   if (sent.no) {
     const state = sent.state === 'refused' ? 'refused' : 'unsent';
     return OUTCOME[state](x, { ...sent, state,
@@ -184,6 +193,7 @@ async function sendOnce(x, rec) {
   // sent: the host's sweep looks at it from ten minutes on
   x.open.put({ job: sent.job, failed: x.failed, ...clock({}, x.now()),
     keepMs: PAID_KEEP_MS });
+  settle();
   return looked(x, sent.job, {});
 }
 

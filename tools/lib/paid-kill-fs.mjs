@@ -24,6 +24,10 @@ export function killAt(root, at) {
         Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0,
           Math.floor(Math.random() * Number(process.env.PAUSE)));
       }
+      // WRITE_LOG: each write in order, for save-first-run.mjs
+      if (inside(target) && process.env.WRITE_LOG) {
+        real.appendFileSync(process.env.WRITE_LOG, `${op} ${target}\n`);
+      }
       if (inside(target) && (seen += 1) === at) {
         if (op === 'writeFileSync' && !a[2]?.flag) {
           const body = Buffer.from(a[1]);

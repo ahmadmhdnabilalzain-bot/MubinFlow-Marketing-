@@ -6,11 +6,26 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 const at = new AsyncLocalStorage();
 
 /** Runs `send` with `mark` to be written as its call goes out. Resolves to
- * { got, marked }. */
+ * { got, marked, settle }: the caller saves what came back, then settles
+ * what waited for that save. */
 export async function marking(mark, send) {
-  const slot = { mark, marked: false };
-  const got = await at.run(slot, send);
-  return { got, marked: slot.marked };
+  const slot = { mark, marked: false, waiting: [] };
+  const settle = () => slot.waiting.splice(0).forEach((f) => f());
+  try {
+    const got = await at.run(slot, send);
+    return { got, marked: slot.marked, settle };
+  } catch (e) {
+    settle();
+    throw e;
+  }
+}
+
+/** `fn` writes about a call. Once a send has left, the first write is the
+ * job's id or the finished answer: `fn` runs after it. */
+export function afterSave(fn) {
+  const slot = at.getStore();
+  if (slot?.marked) slot.waiting.push(AsyncLocalStorage.bind(fn));
+  else fn();
 }
 
 /** The call is about to leave: the mark is written, once. */

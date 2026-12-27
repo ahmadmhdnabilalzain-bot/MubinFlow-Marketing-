@@ -20,7 +20,7 @@
 import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { noteLine } from "./usage-watch.mjs";
 import { writeAtomic } from "./atomic-write.mjs";
-import { sending } from "./paid-mark.mjs";
+import { afterSave, sending } from "./paid-mark.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -713,8 +713,8 @@ export async function gatedFetch(url, init = {}) {
       res = await fetch(url, init);
       buf = Buffer.from(await res.arrayBuffer());
     } catch (err) {
-      append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
-        door }));
+      afterSave(() => append(dir, toLine(c, r, e, { ...failed(err, e, r),
+        order, callId, door })));
       throw err;
     }
     const headers = Object.fromEntries([...res.headers]
@@ -750,10 +750,11 @@ export async function gatedFetch(url, init = {}) {
     await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
   }
-  append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
-    door, outcome: good ? "ok" : "error",
+  const came = buf;
+  afterSave(() => append(dir, toLine(c, r, e, { ...a, status: res.status,
+    order, callId, door, outcome: good ? "ok" : "error",
     ...(good ? {} : { ...lost(e, r, res.status),
-      reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) }));
+      reason: `HTTP ${res.status} ${came.toString("utf8", 0, 200)}` }) })));
   return new Response(buf, { status: res.status, headers: res.headers });
 }
 

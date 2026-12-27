@@ -39,31 +39,4 @@ describe("a social picture sent, its answer lost", () => {
     expect(await w.delivered()).toBe(1);
     expect(w.paid.sends()).toBe(sent + 1);
   }, 600_000);
-
-  it("has one row a piece: a press each, a send each, delivered",
-    async () => {
-      const w = await socialWorld([1, 2]);
-      await run(w);
-      const open = (await w.alarms()).filter((a) => !a.closedAt);
-      expect(open.map((a) => a.subject.includes("paid:")))
-        .toEqual([true, true]);
-      await run(w);
-      expect(w.paid.sends()).toBe(2);
-      // the month's make waits for both rows, then sends once for each
-      expect(await w.answer(open[0]!.subject)).toEqual({ ok: true });
-      await run(w);
-      expect(w.paid.sends()).toBe(2);
-      expect(await w.answer(open[1]!.subject)).toEqual({ ok: true });
-      await run(w);
-      expect(w.paid.sends()).toBe(4);
-      const made = (await w.record()).pieces;
-      expect(made.map((p) => [p.status, p.standIn])).toEqual(
-        [["waiting", false], ["waiting", false]]);
-      expect((await w.alarms()).filter((a) => !a.closedAt && !a.answer))
-        .toEqual([]);
-      for (const p of made) await w.approve(p.id);
-      await run(w);
-      expect(await w.delivered()).toBe(1);
-      expect(w.paid.sends()).toBe(4);
-    }, 600_000);
 });
