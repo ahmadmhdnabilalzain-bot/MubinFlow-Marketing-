@@ -18,8 +18,17 @@ import { askAgain, judgeSeats, plain, talkShelf }
 import { held, reopen, silentHeld } from './talk-ruling.mjs';
 import { rowGoneIn } from './held-file.mjs';
 import { goesOn, waits } from './talk-state.mjs';
+import { jobDir } from './usage.mjs';
 
 const shelfOf = (out) => talkShelf(path.dirname(path.resolve(out)));
+
+/** The job's people folder: in the job's own folder, where its order's
+ * other rows are read, so that one talk never has two. */
+function peopleOf(root, job) {
+  const own = jobDir(root, job);
+  return path.join(own && fs.existsSync(own) ? own : path.join(root, job),
+    'people');
+}
 
 /** The held row of the job, filed once a talk. */
 export function standRow(a, t) {
@@ -28,7 +37,7 @@ export function standRow(a, t) {
     console.log('  no jobs folder: the held row is not filed');
     return;
   }
-  const file = path.join(root, a.job, 'people', 'held.json');
+  const file = path.join(peopleOf(root, a.job), 'held.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   // read and written in one turn of the list's lock
   withFile(file, () => fileRow(file, a, t));
@@ -44,7 +53,10 @@ function fileRow(file, a, t) {
   // a silent manager has nobody above: the operations manager is told
   const top = t.turns.findLast((x) => x.refusal)?.by === t.ruler;
   const row = heldRow({ order: a.job, matter: t.id, seat: t.ruler ?? t.to,
-    why: `${a.kind} ${a.subject} is held: ${why}`,
+    why: `${[a.kind, a.subject].filter(Boolean).join(' ')
+      || `the floor piece of ${t.id}`} is held: ${why}`,
+    // this is the talk's one row: the sweep rewrites it, adding no other
+    talk: t.id, owner: 'talk',
     at: new Date().toISOString() });
   // the release opens the talk by the verdict file (talk-release.mjs)
   // the order's clock asks a silent talk again (held-sweep.mjs)
@@ -55,20 +67,31 @@ function fileRow(file, a, t) {
     || (t.ruler !== undefined && !t.turns.some((x) => x.kind === 'ruling'));
   writeList(file, [...rows, { ...row, verdict: path.resolve(a.out),
     ...(top && { to: 'operations-manager' }),
+    // a row for a side that gave no answer: it goes when the side does
+    ...(held(t) && { shut: true }),
     ...(quiet && { clock: true }) }]);
   console.log(`  ${row.why}`);
 }
 
+/** True where the row of talk `id` stood for a side that gave no answer. */
+function stoodShut(root, job, id) {
+  if (!root || !job) return false;
+  const file = path.join(peopleOf(root, job), 'held.json');
+  return (heldList(file, job) ?? []).some((r) => r.matter === id && r.shut);
+}
+
 /** The ruled talk `talk` of the verdict `a`: the row where it is held,
  * else the ruling for the maker of the next piece. A piece still waited
- * for keeps its row too: a floor job may have no clock to notice. */
+ * for keeps its row too: a floor job may have no clock to notice. A side
+ * that comes back takes its row with it. */
 export function holdRuled(a, talk) {
   const t = shelfOf(a.out).get(talk.id) ?? talk;
   if (held(t)) return standRow(a, t);
   // no longer held, so its row goes; a stopped ruling keeps it
   const root = a.root ?? process.env.MF_JOBS_ROOT;
+  const back = stoodShut(root, a.job, t.id);
   if (t.stopped === undefined && root && a.job) {
-    rowGoneIn(path.join(root, a.job, 'people'), t.id.split('#')[0]);
+    rowGoneIn(peopleOf(root, a.job), t.id.split('#')[0]);
   }
   if (goesOn(t)) return undefined;
   // whoever tells of this talk says how the new piece is handed in
@@ -76,7 +99,7 @@ export function holdRuled(a, talk) {
     ? { MF_ORDER_FILE: a.order } : {}));
   console.log(`  ruled against: ${t.answer}\n  hand the piece the maker `
     + 'works again to the next judgement');
-  return waits(t) ? standRow(a, t) : undefined;
+  return waits(t) && !back ? standRow(a, t) : undefined;
 }
 
 /** The order a judging is for: the one named, else the job's own. */

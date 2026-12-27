@@ -121,7 +121,9 @@ test('open-talk: a later run with other work replaces the old talk',
     await w.run(seats, 'web-copy', 'PIECE-B');
     const [a] = w.talks();
     assert.equal(a.replacedBy, 'a new version of this piece');
-    assert.deepEqual(rowsOf(w), []);
+    // the old talk's row goes; nobody has judged the new work, so one row
+    assert.equal(rowsOf(w).length, 1);
+    assert.match(rowsOf(w)[0].why, /eplaced, not yet judged/);
   });
 
 test('open-talk: the release of a "which piece" row ends the hold',
