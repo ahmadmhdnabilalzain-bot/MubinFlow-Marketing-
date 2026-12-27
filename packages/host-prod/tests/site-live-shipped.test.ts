@@ -68,8 +68,8 @@ it("identical pages: live, told once, not again after restarts",
     expect(await w.told()).toEqual(["site-live"]);
   });
 
-it.each([["one page differs", () => "<h1>Parked</h1>"],
-  ["the domain does not answer", () => null]] as const)(
+it.each([["one page differs", (): string => "<h1>Parked</h1>"],
+  ["the domain does not answer", (): null => null]] as const)(
   "%s: not live, told once that we still wait", async (_n, served) => {
     const w = await world(served);
     await w.run(40);

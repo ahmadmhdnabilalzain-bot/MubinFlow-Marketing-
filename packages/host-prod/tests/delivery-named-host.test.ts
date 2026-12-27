@@ -51,10 +51,13 @@ async function due(named: string) {
     port: () => ({ orders: async () => [C],
       state: async () => ({ step: "hosting" }) }) } as never } as OrderDeps;
   const run = () => deliverDue(h as never, { ...d, builds,
-    deliver: (i) => marketingDeliverZip(w.env, agent, { client: C,
-      job: i.job, version: i.version, name: "Rimal Cafe", files: SITE,
-      reports: reportsFor(), rights: RIGHTS, pageRate: async () => [],
-      keep: (name) => { sent.push(name); return name; } }) });
+    deliver: async (i) => {
+      const r = await marketingDeliverZip(w.env, agent, { client: C,
+        job: i.job, version: i.version, name: "Rimal Cafe", files: SITE,
+        reports: reportsFor(), rights: RIGHTS, pageRate: async () => [],
+        keep: (name) => { sent.push(name); return name; } });
+      return r.ok ? { ok: true } : { ok: false, message: r.message };
+    } });
   const rows = async () => {
     const l = await w.store.list(C, "alarm");
     return l.ok ? l.records.map((x) => x.record).filter((a) =>
