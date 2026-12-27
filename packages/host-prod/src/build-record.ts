@@ -63,12 +63,19 @@ Promise<string | null> {
   return r.ok ? null : `${r.code}: ${r.message}`;
 }
 
+/** A change the client asked is being made: the client keeps seeing the
+ * build they were shown until the reviewer has passed the new one. */
+const unjudged = (file: string) => {
+  try { return !!JSON.parse(fs.readFileSync(file, "utf8")).changeRound; }
+  catch { return false; }
+};
+
 /** Saves and publishes the newest build unless that was done: idempotent
  * from the order file, so a step that failed after building, or a crash,
  * is made good at the next pass. */
 export async function syncBuild(h: ProdHost, s: Sync): Promise<void> {
   const built = newestBuild(s.file);
-  if (!built) return;
+  if (!built || unjudged(s.file)) return;
   const key = `${s.client}:${s.job}`;
   const seen = await h.db.query("select value from host_kv where area = "
     + "'runner-built' and key = $1", [key]);

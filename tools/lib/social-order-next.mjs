@@ -138,7 +138,7 @@ export function kindFault(p) {
  * too: the owner's lift for that piece reaches what they make anew. */
 export const ofItsPiece = (seams, forPiece) => ({ ...seams,
   ...Object.fromEntries(['senior', 'repair', 'revise', 'draft',
-    'direct'].map((k) => [k,
+    'direct', 'remake'].map((k) => [k,
     (c, o, p, ...rest) => forPiece(o, p.id,
       () => seams[k](c, o, p, ...rest))])) });
 
