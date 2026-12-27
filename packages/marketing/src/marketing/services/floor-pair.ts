@@ -30,7 +30,16 @@ export type MarketingEffectPairDeps = MarketingJudgeTalkDeps & {
   shuffle: <T>(items: T[]) => T[];
   now: () => string;
 };
+/** The pair judge's talk: one for each order, effect and rival. */
+export function marketingPairTalkId(job: string, effect: string,
+  rival: string): string {
+  if (!job) throw new Error("the pair judge's talk has no job");
+  return marketingFloorTalkId("pair", job, effect, rival);
+}
+
 export type MarketingEffectPairInput = {
+  /** The order (or internal run) the effect belongs to. */
+  job: string;
   /** The maker's own words on the piece it hands in. */
   words?: string;
   effect: string; round: number;
@@ -148,6 +157,8 @@ async function ask(d: MarketingEffectPairDeps, task: string,
 export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   i: MarketingEffectPairInput): Promise<MarketingEffectPairVerdict> {
   marketingEnsureReferences({ pack: ["creative-director"] });
+  // before anything is paid for
+  const id = marketingPairTalkId(i.job, i.effect, i.rival.id);
   const order = d.shuffle<"ours" | "rival">(["ours", "rival"]);
   const by = { ours: i.ours, rival: i.theirs };
   const files = { A: by[order[0]!].map((f, n) => blind("A", n, f)),
@@ -161,7 +172,7 @@ export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
     ours: at("ours").originality, floor: [at("rival").originality] });
   const when = d.now();
   const talk = await marketingFloorTalk(d, {
-    id: marketingFloorTalkId("pair", i.effect, i.rival.id),
+    id,
     maker: i.maker ?? "web-developer", version: `round ${i.round}`,
     at: when, words: a.verdict, made: i.words,
     open: c.falls.length === 0 ? null : c.falls.map((f) =>

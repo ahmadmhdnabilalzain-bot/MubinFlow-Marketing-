@@ -85,6 +85,12 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
   /** The window the client was told of this preview (promise.ts). */
   told?: number | null; from?: string | undefined;
+  /** The piece as it was before the change now asked for. */
+  before?: PieceState;
+  /** A change was asked and ended: only the client's yes approves. */
+  awaitsYes?: true;
+  /** The act that asked for that change. */
+  asked?: string;
   approvedBy?: "client" | "silence"; revised: number;
   /** When it was approved, by either. */
   approvedAt?: string;
@@ -250,7 +256,7 @@ export interface SocialOrderPorts {
     comments: string[], month: { count: number; firstDay?: string;
       mix?: Partial<Mix> | undefined }):
   Promise<{ ok: true; piece: SocialPiece }
-  | { ok: false; message: string }>;
+  | { ok: false; message: string; code?: "held"; held?: HeldRow[] }>;
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,
     script: Words): Promise<SocialPiece>;
@@ -267,7 +273,10 @@ export interface SocialOrderPorts {
   captionRules?(client: string, order: string):
   Promise<CaptionRules | undefined>;
   /** The senior seat's decision on a piece before the client sees it. */
-  senior(client: string, order: string, p: SocialPiece):
+  senior(client: string, order: string, p: SocialPiece,
+    /** True where a person has stopped the piece: asked right before
+     * anything is paid for it. */
+    stopped?: () => Promise<boolean>):
   Promise<SeniorAnswer>;
   /** The words that answered a held row's alarm, taken to its talk. */
   release?(client: string, order: string,
@@ -282,7 +291,7 @@ export interface SocialOrderPorts {
     /** A video whose words or scenes changed: not rendered; the client
      * approves this script first. */
     rescript?: { en: string; ar: string };
-  }>;
+  } | { held: HeldRow[] }>;
   /** Reads and keeps the client's comments (4zh). */
   comments?: CommentPort;
   /** Three campaign ideas in plain words (4zh); without it the order

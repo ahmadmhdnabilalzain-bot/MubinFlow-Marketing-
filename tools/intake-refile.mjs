@@ -4,6 +4,7 @@
 // the server name it:
 //   node --import tsx tools/intake-refile.mjs <order.json> --config <file>
 //   node --import tsx tools/intake-refile.mjs <order.json> --app <folder>
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

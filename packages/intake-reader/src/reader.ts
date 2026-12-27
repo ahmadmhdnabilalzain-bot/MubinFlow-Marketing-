@@ -68,7 +68,8 @@ async function run(
   const kept = await planOf(i.bytes, rec.extension);
   if (!kept) return { ok: false, reason: "unreadable" };
   rec.leftOut.push(...kept.leftOut);
-  const s = await seePages(see, kept.pages, i.purpose, lim, now);
+  const s = await seePages(see, kept.pages, i.purpose, i.client, lim,
+    now);
   rec.model = s.model; rec.costMicros = s.costMicros; rec.fields = s.fields;
   rec.leftOut.push(...s.notes);
   const c = compose({ pages: kept.pages, seen: s.seen, failed: s.failed,

@@ -235,7 +235,8 @@ export function paidFile(bin, sha, at) {
   // the row names the file in a field: a path may hold any character
   keptRow(at, bin, [`${said}: releasing this row buys it once more`],
     { gone: [bin] });
-  throw Object.assign(new Error(said), { unreadable: true, unprepared: true });
+  throw Object.assign(new Error(said),
+    { unreadable: true, unprepared: true, gone: [bin] });
 }
 
 /** A person released a row: each paid file it names as gone may be bought

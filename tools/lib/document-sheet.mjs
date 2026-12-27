@@ -52,8 +52,9 @@ const CHECKER = 'You check a fact sheet against the document it was made '
   + 'and list every fact a writer would need that the sheet lost or got '
   + 'wrong: for a wrong line, give the right fact in `lost` and the '
   + `number of that sheet line in \`wrong\`. ${COMMON} Answer with JSON `
-  + `only: {"lost":[${SHAPE}],"wrong":[2],"leftOut":[".."]}, with empty `
-  + `lists when nothing is lost or wrong. ${HONEST}`;
+  + `only: {"lost":[${SHAPE}],"wrong":[2],"leftOut":[".."],"words":`
+  + '"what you found, in your own words"}, with empty lists when nothing '
+  + 'is lost or wrong.' + ' ' + HONEST;
 
 /** The pages of a read document, in groups a seat reads whole. */
 export function chunksOf(text, size = CHUNK) {
@@ -118,6 +119,9 @@ const PAGE = (who, words) => 'This is a web page whose address the client '
   + 'What they wrote only tells whose page it is: write no fact from it, '
   + 'it is filed from their chat. Write facts from the page alone.\n';
 
+/** The step the writer's calls are filed under (org/talk-work.json). */
+const SHEET_WORK = 'client-brief';
+
 const lineOf = (f, i) => `${i + 1}. [${f.area}, page ${
   f.source.page ?? '?'}${f.product ? `, ${f.product}` : ''}] ${f.say}`;
 
@@ -129,36 +133,37 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id,
     return (got.facts ?? []).map((f) => factOf(f, leftOut, doc, kind))
       .filter(Boolean);
   };
-  const reply = async (role, system, extra) => (await ask({
-    channel: 'document-sheet', role, system,
-    task: task(name, chunk, extra, about) })).text;
-  const call = async (...q) => jsonOf(await reply(...q));
+  const reply = async (role, system, extra, work) => (await ask({
+    role, system, task: task(name, chunk, extra, about), work })).text;
+  // the writer makes and mends: that is work, kept as such
+  const write = async (system, extra) => jsonOf(await reply(SEATS.writer,
+    system, extra, SHEET_WORK));
   const shown = (sheet) => `\n\n[THE SHEET]\n${sheet.map(lineOf)
     .join('\n')}\n[END SHEET]`;
   // a sheet already paid for is taken up, not written again
   if (!held.sheet) {
-    held.sheet = keep(await call(SEATS.writer, WRITER, ''));
+    held.sheet = keep(await write(WRITER, ''));
     held.wrote = held.sheet.map((f) => f.say);
     await held.save?.();
   }
   const sheet = await sheetTalk(held, id, name, { ask, keep,
-    check: async (now) => {
+    check: async (now, more = '') => {
       const asked = async (again) => {
         const said = await reply(SEATS.checker, CHECKER,
-          again ? `${shown(now)}\n\n${AGAIN}` : shown(now));
+          (again ? `${shown(now)}\n\n${AGAIN}` : shown(now))
+            + more);
         const { value } = readable(readSheetCheck(said));
         return { ...value, said };
       };
       const got = hold ? (await askRead({ ...hold, seat: SEATS.checker,
         matter: `${hold.order}/unread-${id}`, ask: asked,
         read: (value) => ({ kind: 'passed', value }),
-        print: hash(JSON.stringify([chunk, now])) })).value
+        print: hash(JSON.stringify([chunk, now, more])) })).value
         : await asked();
       leftOut.push(...got.leftOut ?? []);
       return got;
     },
-    mend: (now, asked) => call(SEATS.writer, WRITER,
-      `${shown(now)}\n\n${asked}`) });
+    mend: (now, asked) => write(WRITER, `${shown(now)}\n\n${asked}`) });
   const first = new Set(held.wrote);
   return { facts: sheet.filter((f) => first.has(f.say)),
     lost: sheet.filter((f) => !first.has(f.say)),
@@ -176,8 +181,8 @@ const holdOf = (order) => (order && process.env.MF_JOBS_ROOT
  * run is taken up from. */
 export async function sheetOf({ ask: seat, name, text, doc, kind, who,
   words, service, order, keep = { state: {} } }) {
-  const ask = (q) => seat({ channel: 'document-sheet', ...q,
-    ...(service ? { service } : {}) });
+  const ask = (q) => seat({ ...(q.work ? {} : { channel: 'document-sheet' }),
+    ...q, ...(service ? { service } : {}) });
   const about = kind === 'link' ? PAGE(who, words) : '';
   const out = { facts: [], lost: [], leftOut: [] };
   keep.state.talks ??= [];

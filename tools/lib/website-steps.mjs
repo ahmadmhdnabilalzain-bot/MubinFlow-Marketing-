@@ -28,10 +28,12 @@ import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
 import { conceptOf } from './website-makers.mjs';
 import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
+import { writeAtomic } from './atomic-write.mjs';
+import { keepOrderFile } from './order-profile.mjs';
+import { pickedFaults } from './build-match.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
 import { writePlan } from './rich-media-record.mjs';
-import { writeAtomic } from './atomic-write.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -120,6 +122,16 @@ export async function runBound(step, ctx) {
   // never a second paid picture: the card's own is filed (4yg)
   if (step === 'website-concept-pictures' && onCardPath(order)) {
     return fillCardPictures(file);
+  }
+  // the build takes the picture the client picked, never a newer one
+  if (step === 'website-build') {
+    const unnoted = !order.picks?.at(-1)?.print;
+    const lost = pickedFaults(order, file);
+    if (lost.length > 0) return fail('not-connected', lost.join('; '));
+    if (unnoted && order.picks?.at(-1)?.print) {
+      writeAtomic(file, `${JSON.stringify(keepOrderFile(file, order),
+        null, 2)}\n`);
+    }
   }
   const held = await arabicHold(step, file, makers[ARABIC_GATE],
     jobNumber);

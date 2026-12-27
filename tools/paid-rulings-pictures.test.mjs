@@ -8,10 +8,15 @@ rulingCases('picture');
 rulingCases('logo');
 rulingCases('model3d');
 
+const LET_GO_EARLY = /keptThenLetGo\(|\.stored\?\.\(\)/;
+/** The makers, as `text` reads them, that let a job go themselves. */
+const earlyIn = (text) => ['logo-symbol-ports', 'people-render']
+  .filter((f) => LET_GO_EARLY.test(text(f)));
+
 test('a job is let go only after its piece is filed', () => {
-  for (const f of ['logo-symbol-ports', 'people-render']) {
-    const code = fs.readFileSync(
-      new URL(`./lib/${f}.mjs`, import.meta.url), 'utf8');
-    assert.doesNotMatch(code, /keptThenLetGo\(|\.stored\?\.\(\)/, f);
-  }
+  assert.deepEqual(earlyIn((f) => (f === 'people-render'
+    ? 'await got.stored?.();' : 'keptThenLetGo(got)')),
+  ['logo-symbol-ports', 'people-render']);
+  assert.deepEqual(earlyIn((f) => fs.readFileSync(
+    new URL(`./lib/${f}.mjs`, import.meta.url), 'utf8')), []);
 });

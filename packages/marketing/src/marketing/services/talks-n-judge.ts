@@ -4,7 +4,8 @@
 // mended piece, judged again, is the next answer. Give the same shelf to
 // the next round's judging, or the talk cannot be carried.
 import {
-  marketingTalkJudged, marketingTalkMemory, type MarketingTalk,
+  marketingTalkJudged, marketingTalkMemory, marketingTalkMute,
+  marketingTalkSilenced, type MarketingTalk,
   type MarketingTalkSeats, type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
@@ -44,12 +45,23 @@ export async function marketingFloorTalk(d: MarketingJudgeTalkDeps,
     words?: string | undefined; made?: string | undefined;
     version: string; at: string }): Promise<MarketingTalk | undefined> {
   if (i.open === undefined) return d.talks?.get(i.id);
-  return marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
+  const shelf = d.talks ?? marketingTalkMemory();
+  const verdict = {
     id: i.id, client: "mubinflow-floor", channel: "floor-judge",
     opener: MARKETING_FLOOR_JUDGE, answerer: i.maker,
     open: i.open === null ? null : i.words ?? "",
     ...(i.open === null ? {} : { found: i.open }), at: i.at,
     words: i.words, mended: i.made, handed: i.made,
     ...(i.made === undefined
-      ? { event: `the piece, ${i.version}, was made` } : {}) }, d.seats);
+      ? { event: `the piece, ${i.version}, was made` } : {}) } as const;
+  try {
+    return await marketingTalkJudged(shelf, verdict, d.seats);
+  } catch (e) {
+    // a silent manager loses no verdict: the talk is held for the clock
+    const t = await shelf.get(i.id);
+    if (!t?.ruler || !marketingTalkSilenced(t).includes(t.ruler)) throw e;
+    const held = marketingTalkMute(t, t.ruler, i.at);
+    await shelf.put(held);
+    return held;
+  }
 }

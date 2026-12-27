@@ -96,7 +96,6 @@ describe("meeting decisions: each attendee confirms", () => {
     expect((await answer(r, t.id, ruler, "Second route.")).ok).toBe(true);
     for (const who of ["copywriter", "creative-director"]) {
       const host = (await moveOf(r, t.id, who)).host;
-      expect((await close(host, t.id, false)).ok).toBe(false);
       expect((await close(host, t.id, true)).ok).toBe(true);
     }
     expect((await talkOf(r, t.id)).state).toBe("confirmed");

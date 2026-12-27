@@ -7,7 +7,7 @@ import {
 } from "./kit";
 
 const o = (script: Script, extra = {}) => ({
-  session: recorded(script), model: "m-test",
+  client: "demo", session: recorded(script), model: "m-test",
   now: () => new Date("2026-12-11T10:00:00Z"), ...extra });
 
 const allPass: Script = (w) => w === "back-translation" ? back()
@@ -182,7 +182,8 @@ describe("one piece's talk is not another's", () => {
     const bad = () => recorded((w) => w === "back-translation" ? back()
       : w === "compare" ? same : w === "editor"
         ? { verdict: "failed", words: "Stiff.", findings: [finding()] } : pass);
-    const read = (matter: string) => readPanel(PIECE, { session: bad(),
+    const read = (matter: string) => readPanel(PIECE, { client: "demo",
+        session: bad(),
       model: "m", talks, matter,
       rewrite: async () => ({ lines: PIECE.lines, words: "I changed it." }) });
     const one = await read("post-1");

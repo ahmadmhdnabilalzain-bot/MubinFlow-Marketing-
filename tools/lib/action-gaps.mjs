@@ -4,6 +4,7 @@
 // trusted body's own pages are read and made into a short provisional
 // guide. The gap is kept (no client text) for the audit step, and the
 // judge of the work reads the same guide.
+import { printOf } from "./ask-print.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -113,7 +114,7 @@ async function answers(near, task, gap, o) {
     + `guides say how to do this work: ${gap.is}? Reply with one word only, `
     + "YES or NO." };
   const file = path.join(o.dir, "judged",
-    `${createHash("sha256").update(q.task).digest("hex")}.json`);
+    `${printOf(q)}.json`);
   const had = textAt(file);
   if (had) return JSON.parse(had).yes;
   const said = await o.ask(q);

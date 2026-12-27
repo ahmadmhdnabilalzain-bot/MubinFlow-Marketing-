@@ -59,8 +59,8 @@ export const messageOf = (drafts) => drafts.map((d) =>
 async function readBatch(o, ctx, batch, drafts) {
   const asked = [batch.text, messageOf(drafts)];
   return keptRead(o.kept, asked, ctx.seen, () =>
-    readAnswer(async (task) => {
-    const a = await o.ask({ channel: 'rule-read',
+    readAnswer(async (task, read) => {
+    const a = await o.ask({ channel: 'rule-read', read,
       system: withStable(SYSTEM, [batch.text]), task,
       files: o.files ?? [] });
     if (!isOpus(a.model)) throw new LoopRefusal(`the rule reader was `

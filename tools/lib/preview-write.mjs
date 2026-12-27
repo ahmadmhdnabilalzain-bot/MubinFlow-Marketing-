@@ -7,6 +7,7 @@ import { conceptText, promptFaults, promptOf, targetOf, writerTask }
 import { isLength, leftOut, trimPrompt } from './preview-trim.mjs';
 import { ENDPOINT } from './preview-image.mjs';
 import { guidesText, secondReading } from './prompt-write.mjs';
+import { keptPaid } from './needed-file.mjs';
 import { refusedWork, releaserSays, TRIES } from './paid-pictures.mjs';
 import { talkShelf } from './talk-shelf.mjs';
 
@@ -100,7 +101,8 @@ async function judge(c, i, d, k, png) {
     round: k.round, sector: i.sector, ours: [png], concept:
       conceptText(c), out });
   const said = `${out}.answers.txt`;
-  const text = fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : '';
+  const text = keptPaid(said, 'judge\'s answers', { dir: k.dir })
+    ?.toString('utf8') ?? '';
   k.verdicts.push({ round: k.round, verdict });
   k.calls.judge += 1;
   if (text) fs.appendFileSync(path.join(k.dir, 'verdict.json.answers.txt'),

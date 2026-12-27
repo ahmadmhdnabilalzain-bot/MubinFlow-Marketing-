@@ -203,7 +203,8 @@ test('a brief not yet signed off is made again: the old document and '
     submits(brief(w, GOOD)), signs('demo-bakery', 'client-brief')));
   assert.equal(first.code, 0, first.out);
   const old = fs.readFileSync(out(w, 'client-brief'), 'utf8');
-  const again = await run('make', w.file, 'client-brief', w.o, inOrder(
+  const again = await run('make', w.file, 'client-brief', { ...w.o,
+    again: 'the director asked for another' }, inOrder(
     submits(brief(w, `${GOOD} Again.`, 2, [])),
     signs('demo-bakery', 'client-brief', 'pass', 2)));
   assert.equal(again.code, 0, again.out);
@@ -217,6 +218,49 @@ test('a brief not yet signed off is made again: the old document and '
   const kept = read(order.remakes[0].records);
   assert.equal(kept.records.length, 2);
   assert.match(order.remakes[0].doc, /superseded/);
+  assert.equal(order.remakes[0].why, 'the director asked for another');
+});
+
+/** A brief made and waiting; a session that fails if it is ever run. */
+const waiting = async (name) => {
+  const w = await withRead(name);
+  await run('make', w.file, 'client-brief', w.o, inOrder(
+    submits(brief(w, GOOD)), signs('demo-bakery', 'client-brief')));
+  return w;
+};
+const none = inOrder(session(async () => { throw new Error('no run'); }));
+
+test('a waiting brief run again with nothing changed buys nothing',
+  async () => {
+    const w = await waiting('waits');
+    const before = fs.readFileSync(w.file, 'utf8');
+    const again = await run('make', w.file, 'client-brief', w.o, none);
+    assert.equal(again.code, 0, again.out);
+    assert.match(again.out, /client-brief waits for the client/);
+    assert.equal(fs.readFileSync(w.file, 'utf8'), before);
+  });
+
+test('a waiting brief is made again when what it was made from changed',
+  async () => {
+    const w = await waiting('changed');
+    const order = read(w.file);
+    order.orderVersion = (order.orderVersion ?? 1) + 1;
+    fs.writeFileSync(w.file, JSON.stringify(order));
+    const again = await run('make', w.file, 'client-brief', w.o, inOrder(
+      submits(brief(w, `${GOOD} Changed.`, 2, [])),
+      signs('demo-bakery', 'client-brief', 'pass', 2)));
+    assert.equal(again.code, 0, again.out);
+    assert.deepEqual(read(w.file).awaiting.map((a) => a.version), [2]);
+  });
+
+test('--again with no why is refused', async () => {
+  const w = await waiting('nowhy');
+  for (const why of [true, '  ']) {
+    const again = await run('make', w.file, 'client-brief',
+      { ...w.o, again: why }, none);
+    assert.equal(again.code, 1);
+    assert.match(again.out, /REFUSED again-empty/);
+  }
 });
 
 test('a brief signed off is not made again', async () => {

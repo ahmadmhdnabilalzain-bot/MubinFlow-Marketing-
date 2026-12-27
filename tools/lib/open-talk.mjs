@@ -112,9 +112,10 @@ function taskNow(t, want) {
 }
 
 /** One call of the seat itself. */
-async function turn(t, want) {
+/** The seat's own next call; `named` where it only answers a talk. */
+async function turn(t, want, named) {
   const invite = t.mute ? undefined : inviteText(t.seat.id);
-  const r = await t.send({ ...t.o, task: taskNow(t, want),
+  const r = await t.send({ ...t.o, ...named, task: taskNow(t, want),
     ...(invite ? { invite } : {}) });
   t.calls += 1;
   t.spent += r.costUsd ?? 0;
@@ -190,8 +191,9 @@ const spec = (t, talk, list) => ({ id: talk.id, channel: 'open-talk',
     check: async (task) => (await turn(t, task)).text,
     save: () => { t.talks.set(talk.id, list[0]); keep(t, list[0]); } }),
   have: async (who, x) => (who === t.seat.id
+    // a question of the talk, not the seat's work: the talk counts it
     ? (await turn(t, `Talk ${x.id} was ruled on: ${x.answer}\n`
-      + HAVE_ASK)).text
+      + HAVE_ASK, { work: undefined, channel: 'open-talk' })).text
     : colleague(t, who, brief(t, x, HAVE_ASK))) });
 
 /** Takes one talk to its confirmation; the reply that came with the

@@ -16,8 +16,9 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { asDecided } from "./ruling-case.mjs";
+import { accepts, answered, doorIn } from "./paid-answers.mjs";
 import { gatedCommand } from "./usage.mjs";
-import { openAsk } from "./open-talk.mjs";
+import { askedIn, openAsk } from "./open-talk.mjs";
 import { unnamedProblem } from "./call-name.mjs";
 import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
@@ -123,7 +124,9 @@ function warmth(k, system, model) {
     : { prefix: k.prefix, warm: at(k.prefix) };
 }
 
-/** One seat call: { text, costUsd, model }. Throws when the model that
+/** One seat call: { text, costUsd, model }. `read(text)` is the caller's
+ * reading of the answer: the paid door files the answer only when it
+ * returns well (not false or nothing, no throw). Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. The
  * seat may ask colleagues first (open-talk.mjs).
  * `guides`: repository files every call of this step reads whole; they
@@ -139,7 +142,8 @@ export function claudeAsk(o) {
 /** The one metered call; `invite` tells the seat it may ask. */
 async function askOnce({ model, system = "", task, files = [],
   step, actions, actionText, notesRoot, guides = [], maker, queries,
-  cardWrite, invite, channel, work }) {
+  cardWrite, invite, channel, work, read }) {
+  doorIn();
   const alias = aliasOf(model);
   // a rule read goes with its own rules only, a blind read with
   // nothing but its line (rule-door.mjs)
@@ -160,7 +164,11 @@ async function askOnce({ model, system = "", task, files = [],
   // a run of several pages reads one text for its actions, so each of
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
-  return gatedCommand({ provider: "anthropic", model, query: task, queries,
+  let accept = () => {};
+  let reject = () => {};
+  let returned = () => {};
+  const out = await gatedCommand({ provider: "anthropic", model,
+    query: task, queries,
     named: { channel, work },
     ...(cardWrite ? { cardWrite: { system, files, guides } } : {}),
     actions, actionText: actionText ?? `${unstable(system)}
@@ -177,8 +185,13 @@ ${acted}`,
     // estimate and a call over it is flagged
     const content = contentOf(passages(k), files,
       notesRoot);
-    const j = await leadCache([k.prefix, full], model, (started) =>
-      run(model, full, content, started));
+    // the request is whole here: an accepted answer to it is not rebought
+    const door = await answered({ model, task, system: full, content,
+      channel, work, step }, () => leadCache([k.prefix, full], model,
+      (started) => run(model, full, content, started)),
+    (got) => Boolean(takenFrom(model, Object.keys(got.modelUsage ?? {}))));
+    const j = door.got;
+    ({ accept, reject, returned } = door);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
@@ -188,4 +201,11 @@ ${acted}`,
         // the pictures the call carried, for the usage line (fix-seat-sees)
         images: content.filter((b) => b.type === 'image').length } };
   });
+  // filed only now: the door's own checks of the answer have passed too.
+  // A seat's question to a colleague is read by the open talk itself
+  if ((invite && askedIn(out.text))
+    || await accepts(read, out.text)) accept();
+  else if (read) reject();
+  returned();
+  return out;
 }

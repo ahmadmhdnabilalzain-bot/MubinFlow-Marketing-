@@ -20,14 +20,14 @@ describe("the line is saved before it is read", () => {
     const w = await adjustWorld();
     void marketingAdjustChat({ ports: w.ports, agent: hang })
       .reply(w.client, w.job, WORDS, w.me);
-    await w.until("adjust-chat", WORDS);
+    await expect(w.until("adjust-chat", WORDS)).resolves.toBeUndefined();
   });
 
   it("concept chat", async () => {
     const w = await adjustWorld();
     void marketingConceptChat({ ports: w.ports, agent: hang })
       .reply(w.client, w.job, WORDS, w.me, { concepts: [], setsMade: 0 });
-    await w.until("concept-chat", WORDS);
+    await expect(w.until("concept-chat", WORDS)).resolves.toBeUndefined();
   });
 
   it("scene chat", async () => {
@@ -36,7 +36,7 @@ describe("the line is saved before it is read", () => {
       schema: marketingEditorSchema("beams" as never),
       state: marketingSceneStateStore(w.ports.store) })
       .reply(w.client, w.job, WORDS, w.me);
-    await w.until("scene-chat", WORDS);
+    await expect(w.until("scene-chat", WORDS)).resolves.toBeUndefined();
   });
 
   it("intake chat", async () => {

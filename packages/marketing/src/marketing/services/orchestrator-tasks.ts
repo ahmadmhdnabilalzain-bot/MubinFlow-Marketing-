@@ -116,6 +116,14 @@ function sectorOf(s: MarketingStep, v: MarketingView): string | null {
   return typeof sector === "string" ? sector : null;
 }
 
+async function latestJob(tx: Parameters<Parameters<
+  MarketingStore["transaction"]>[1]>[0], client: string) {
+  const l = await tx.list(client, "job");
+  const n = l.ok ? l.records.map((x) => x.record)
+    .sort((a, b) => b.n - a.n)[0]?.number : undefined;
+  return n === undefined ? { noOrder: true as const } : { jobNumber: n };
+}
+
 /** Makes the step's task if it is not there, in one transaction, and
  * says whether to run it. A task that ran and left its step open is
  * stopped, once. */
@@ -146,8 +154,12 @@ export async function marketingEnsureTask(store: MarketingStore,
           : { kind: "stopped", task: id, first: false,
             why: "it waits to be asked again" });
       }
-      return decide(tx, client, got.record, got.version,
-        Math.max(0, runs.records.length - given), retries, now);
+      // a run that ended at "which order" is no failed try either
+      const which = await tx.list(client, "alarm", (a) =>
+        a.answer !== undefined && a.subject.startsWith(`which-order ${id} `));
+      if (!which.ok) return marketingRefuse("store-failed", which.message);
+      return decide(tx, client, got.record, got.version, Math.max(0,
+        runs.records.length - given - which.records.length), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const sector = sectorOf(s, v);
@@ -155,9 +167,12 @@ export async function marketingEnsureTask(store: MarketingStore,
     const todo = figures ?? marketingTodoOf(s, openItems(s, v),
       await withTheirs(tx, client, s, returned(s, v)),
       marketingBriefLine(s, v) + (lessons?.() ?? ""));
-    const of = marketingOneJob(v.docs.filter((d) => built.some((b) =>
+    const named = marketingOneJob(v.docs.filter((d) => built.some((b) =>
       b.artifact === d.envelope.artifact
       && b.version === d.envelope.version)));
+    // a row's step is built from no document: it takes the client's job
+    const of = figures === undefined || named.jobNumber !== undefined
+      ? named : await latestJob(tx, client);
     const task: MarketingTask = { id, client, ...of, agent,
       artifact: s.artifact,
       step: s.kind, version: s.version,
@@ -186,6 +201,10 @@ retries: number, now: string): Promise<Step> {
   // a talk still owed has its own turns, whatever the retries
   const owed = marketingTalkTask(task)
     ? await marketingTalkTurns(tx, task) : undefined;
+  if (owed === null) {
+    return say({ kind: "stopped", task: task.id, first: false,
+      why: "its talks could not be read" });
+  }
   const begun = owed?.begun === true;
   if (!owed?.spent && ((open && (runs <= retries || begun))
     || (task.state === "done" && begun))) {

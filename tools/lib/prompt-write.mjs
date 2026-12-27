@@ -73,7 +73,7 @@ export async function secondReading({ ask, maker, prompt, writerCallId,
   brief = '', system = SYSTEM, hold = () => [] }) {
   const task = `${guidesText(maker)}\n\n${brief}\n\n## The draft\n${prompt}`
     + `\n\nRead the draft against the guides and the brief. ${SHAPE}`;
-  const r = await ask({ channel: 'rule-read', system, task, review: true,
+  const r = await ask({ work: 'generation-plan', system, task, review: true,
     draft: prompt, maker });
   const got = json(r.text);
   const costUsd = r.costUsd ?? 0;

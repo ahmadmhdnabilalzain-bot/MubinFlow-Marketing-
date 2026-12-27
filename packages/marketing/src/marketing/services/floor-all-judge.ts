@@ -33,7 +33,16 @@ export type MarketingVisualJudgeDeps = MarketingJudgeTalkDeps & {
   shuffle: <T>(items: T[]) => T[];
   now: () => string;
 };
+/** The visual judge's talk: one for each order, kind and subject. */
+export function marketingVisualTalkId(job: string, kind: string,
+  subject: string): string {
+  if (!job) throw new Error("the visual judge's talk has no job");
+  return marketingFloorTalkId("visual", job, kind, subject);
+}
+
 export type MarketingVisualJudgeInput = {
+  /** The order (or internal run) the piece belongs to. */
+  job: string;
   /** The maker's own words on the piece it hands in. */
   words?: string;
   kind: MarketingFloorPieceKind; subject: string; version: string;
@@ -178,7 +187,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
     originality: number | null; extra: Row }>();
   let ours: Row = {}; let oursOr: number | null = null;
   let cost = 0; let model = ""; let words: string | undefined;
-  const id = marketingFloorTalkId("visual", i.kind, i.subject);
+  const id = marketingVisualTalkId(i.job, i.kind, i.subject);
   for (let at = 0; at < ids.length; at += BATCH) {
     const group = ids.slice(at, at + BATCH);
     const order = d.shuffle([{ who: "ours", files: i.ours },
@@ -237,7 +246,7 @@ async function finish(d: MarketingVisualJudgeDeps,
     `${f.criterion} ${f.ours} under ${f.floor}`),
   ...aspectFalls.map((f) => `${f.aspect} falls short`)];
   const talk = await marketingFloorTalk(d, {
-    id: marketingFloorTalkId("visual", i.kind, i.subject),
+    id: marketingVisualTalkId(i.job, i.kind, i.subject),
     version: i.version, words: r.words, made: i.words,
     maker: i.maker ?? (i.kind === "page" ? "web-developer"
       : "graphic-designer"), at,

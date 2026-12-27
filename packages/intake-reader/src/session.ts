@@ -66,11 +66,13 @@ const fail = (out: Seen, send: PagePlan[], why: string) => {
 };
 
 async function call(
-  see: See, ask: Ask, lim: ReaderLimits, out: Seen,
+  see: See, ask: Ask, lim: ReaderLimits, out: Seen, client: string,
 ): Promise<SeeReply | null> {
   try {
     const r = await limited(lim.maxSeconds * 1000, (signal) => see({
-      system: SYSTEM, signal, maxCostMicros: lim.maxCostMicros,
+      system: SYSTEM, signal, maxCostMicros: lim.maxCostMicros, client,
+      takes: (got) => readAnswer(got.text,
+        ask.send.map((p) => p.n)) !== null,
       prompt: questionOf([...ask.given, ...ask.send]),
       parts: ask.send.flatMap(partsOf) }));
     out.costMicros += r.costMicros;
@@ -115,7 +117,7 @@ function fieldsOf(
 /** Sees the picture pages and lists fields; records what it cost. */
 export async function seePages(
   see: See | undefined, pages: readonly PagePlan[], purpose: string,
-  lim: ReaderLimits, now: () => number = Date.now,
+  client: string, lim: ReaderLimits, now: () => number = Date.now,
 ): Promise<Seen> {
   const out: Seen = { seen: new Map(), failed: new Map(), fields: [],
     model: null, costMicros: 0, notes: [] };
@@ -128,7 +130,7 @@ export async function seePages(
   const until = now() + lim.maxFileSeconds * 1000;
   for (const ask of asksOf(pages, fielded, lim.pagesPerQuestion)) {
     if (now() > until) { fail(out, ask.send, "time limit"); continue; }
-    const reply = await call(see, ask, lim, out);
+    const reply = await call(see, ask, lim, out, client);
     if (reply) found.push(...settle(reply, ask, out));
   }
   if (fielded) fieldsOf(found, pages, out);
