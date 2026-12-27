@@ -4,8 +4,7 @@
   "(tools/silent-row-clock.test.mjs). A row for a seat that gave no answer",
   "does not belong here: give it the clock and take it off.",
   "compare-held.mjs: a judge that FAILED three times waits for a person",
-  "by rule; a silent one has its clock (silent-judge.mjs).",
-  "Written for later: site-used.mjs counts a silence as an asking."
+  "by rule; a silent one has its clock (silent-judge.mjs)."
  ],
  "files": {
   "tools/fixtures/lock-writer.mjs": 2,

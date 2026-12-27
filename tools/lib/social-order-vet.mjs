@@ -11,6 +11,7 @@ import {
   requiredScriptReasons
 } from '../../packages/engine/src/marketing/ad-script.ts';
 import { sameScript } from './social-order-script.mjs';
+import { keptBytes } from './needed-file.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
 import { assertApproved } from './social-script-approval.mjs';
 import { assertWritten } from './social-writer-seat.mjs';
@@ -58,8 +59,9 @@ export function vettingDoors(k) {
   // video's is
   const plateOf = async (c, o, id, w) => {
     const file = path.join(dir(c, o), `${id}.png`);
-    return fs.existsSync(file) ? fs.readFileSync(file)
-      : (await stillOf(c, o, id, w)).bytes;
+    // unreadable is thrown, never absent: it would be bought again
+    return keptBytes(file, 'still of the film')
+      ?? (await stillOf(c, o, id, w)).bytes;
   };
   // a `film` ask is made by the generated film (soc-film): its doors
   // are the real ones unless `genPorts(c, o, dir)` gives a test's own

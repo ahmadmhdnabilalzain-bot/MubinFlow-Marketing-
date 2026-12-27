@@ -8,10 +8,11 @@ import { atHome } from './talk-home.mjs';
 import { later } from './talk-outcome.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeAtomic } from './atomic-write.mjs';
 import { askOrSilent } from './talk-ask.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { askerSigns } from './hand-over-round.mjs';
+import { silentRow } from './silent-row.mjs';
+import { ASKINGS, askedFor } from './site-used-asks.mjs';
 import { fileSource, replaced, sourceRemake, unmade }
   from './site-used-remake.mjs';
 import { rowOn, rowsOff } from './held-file.mjs';
@@ -24,7 +25,6 @@ import { holds } from './talk-say.mjs';
 // the host's refusal names them; the real-host test ties the two
 // (tools/site-used-wrong.test.mjs)
 const ASK = /own sentence for (.+?): what you took/;
-const ASKINGS = 3;
 const PART = 100_000;
 const CLIENT_GIVEN = new Set(['client-brief']);
 
@@ -77,13 +77,16 @@ export async function say(ctx, role, step, task) {
     ask: ctx.ask ?? orderAsk(claudeAsk, ctx.file) }, role, task);
 }
 
-function hold(ctx, artifact, why, seat, matter = `used/${artifact}`) {
+function hold(ctx, artifact, why, seat, matter = `used/${artifact}`,
+  clocked = false) {
   ctx.order.waits = { ...ctx.order.waits, [artifact]: why };
   // said for the Account Manager: the row the host tells them from
-  rowOn(ctx.order, {
+  const row = {
     order: ctx.jobNumber ?? ctx.order.jobNumber ?? ctx.orderNumber
       ?? ctx.order.orderId,
-    matter, seat, why });
+    matter, seat, why };
+  if (clocked) rowOn(ctx.order, silentRow(row));
+  else rowOn(ctx.order, row);
   ctx.save();
   return { hold: why };
 }
@@ -103,22 +106,12 @@ function read(text, names) {
       wrong: got[at].wrong })) };
 }
 
-/** The producer's answer: the one kept, else asked, every asking on
- * record before it is paid; undefined once all are used up. */
-async function spoken(ctx, agent, artifact, names, task) {
+/** The producer's answer: the one kept, else asked (site-used-asks.mjs). */
+function spoken(ctx, agent, artifact, names, task) {
   const file = path.join(ctx.cacheDir,
     `used-${artifact}-${keyOf(`${agent}\n${task}`)}.json`);
-  const kept = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8')) : { asked: 0 };
-  fs.mkdirSync(ctx.cacheDir, { recursive: true });
-  while (!kept.answer && kept.asked < ASKINGS) {
-    kept.asked += 1;
-    writeAtomic(file, `${JSON.stringify(kept)}\n`);
-    kept.answer = read(await say(ctx, agent, `used-${artifact}`, task),
-      names);
-    writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
-  }
-  return kept.answer;
+  return askedFor({ file, order: ctx.order, matter: `used/${artifact}` },
+    async () => read(await say(ctx, agent, `used-${artifact}`, task), names));
 }
 
 const handOver = (source, agent) => `hand-over/${source.at}>${agent}`;
@@ -261,13 +254,23 @@ const taskOf = (artifact, document, sources) => {
 export async function producerSays(ctx, artifact, agent, document,
   sources) {
   const names = sources.map((s) => s.at);
-  const got = await spoken(ctx, agent, artifact, names,
+  const asked = await spoken(ctx, agent, artifact, names,
     taskOf(artifact, document, sources));
   const tell = `for the Account Manager: ${agent}`;
-  if (!got) {
-    return hold(ctx, artifact, `${tell} gave no sentence on ${
-      names.join(', ')} in ${ASKINGS} askings (${artifact})`, agent);
+  if (asked.silent) {
+    return hold(ctx, artifact, `${tell} gave no answer on ${artifact} (${
+      asked.silent}); the clock asks again`, agent, undefined, true);
   }
+  if (asked.spent) {
+    // a silence before may have left a clocked row: this one has none
+    rowsOff(ctx.order, [`used/${artifact}`]);
+    const held = hold(ctx, artifact, `${tell} gave no sentence on ${
+      names.join(', ')} in ${ASKINGS} askings (${artifact}). A go-on on `
+      + 'this row asks three times anew; words alone ask nothing', agent);
+    asked.spent();
+    return held;
+  }
+  const got = asked.answer;
   if (got.own.wrong) {
     return hold(ctx, artifact, `${tell} says its own ${artifact} is `
       + `wrong: ${got.own.words}`, agent);
