@@ -1,6 +1,7 @@
 // A hold is not a try: the post is judged before it is queued, waits while
 // the cause stands, and goes on by itself once it clears. The client is
 // told once for each cause and the team has the matter.
+import { delayed, delayPassed, type Words } from "./delay-lines";
 import { tell, type ContentPiece, type Run } from "./schedule-core";
 import { clearMatter, fileMatter } from "./schedule-post-matter";
 import { filmsOf } from "./schedule-media";
@@ -30,11 +31,20 @@ export async function heldBeforeQueue(r: Run, x: ContentPiece):
   }
   if (why.length === 0) {
     await clearMatter(r.e, r.client, r.order, x.id, r.at);
+    await delayPassed(r.e, r.client, `schedule-order:${r.order}`,
+      `post-${x.id}`, r.at);
     return false;
   }
   r.s.held[x.id] = why;
   await fileMatter(r.e, r.client, r.order, x.id, why.join(", "), r.at);
-  await tell(r, `held/${x.id}/${why.join("-")}`,
-    say.held(x.id, heldWhy(why)));
+  await heldLine(r, x.id, why, say.held(x.id, heldWhy(why)));
   return true;
+}
+
+/** A post that waits is one matter, whatever its reasons become. */
+export async function heldLine(r: Run, piece: string,
+  why: readonly string[], line: Words) {
+  await delayed(r.e, r.client, { job: `schedule-order:${r.order}`,
+    slot: `post-${piece}`, at: r.at, person: true, first: line,
+    key: `schedule/${r.order}/held/${piece}/${why.join("-")}` });
 }
