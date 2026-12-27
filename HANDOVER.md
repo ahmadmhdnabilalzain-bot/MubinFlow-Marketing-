@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T03:50Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T04:15Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,33 +91,33 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 03:50Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 04:15Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). 03:15Z was not met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
 - COURSE: every part goes onto core at once; mends follow as small
   commits ON core; tests run once, on the joined line.
-- core: closed-loop c80bae12, holds paid collected 94ec748d. Next push:
-  contact-check d40862bd, then GitHub's whole check on that hash.
-- With readers: may-lift-b d21e8b15 (holds the refused work), told-walk
-  63b73100, slot-key ca10e8d8, approved-stamp 624e7fe8, page-fresh
-  9c295a91, paid-collected 367b784d. New client c3919e71: a NO, mending.
-- OPEN MONEY: five held kinds still buy on plain words (no-paid-repeat);
-  a film's three wanted faces bought once (lead face, one-row-n).
-- OPEN TALKS: client-yes-b (free round, date passed, reason shown);
-  consent-reds ddc0fc1e (one matter, one row, one goOn); adjust-round,
-  new: a client's change to a built website has no reader on the server.
-- Website tests on fec2ca82: 290 of 291 files green, one still to run.
-- App: app-core-join and the chat's send-back of a released post.
-- GOING LIVE: a new client stops before the tiers; set-up walk asked.
+- core: closed-loop db7763bf. Next: may-lift-b d21e8b15 alone, then
+  ef11773c, new-client aabb532d, approved-stamp 52f53a13. GitHub's run
+  52053578594 is on fbf077ca: known reds only so far.
+- With readers: paid-collected 367b784d + a775e40c, one-row-n d84edae2
+  (21 sends), no-paid-repeat d3611af1 (buys per kind), new-client
+  0bbcf39d, approved-stamp 9e18e13a, contact-check 6780ca10.
+- MENDING: told-walk (an answer = one try; owner from the order),
+  may-lift-b (old row buys 0; headline as a visitor sees it),
+  work-returned (one test), page-fresh (3 scans, asked on the clock).
+- MENDING: slot-key (film's rate class, late film, sent-back post),
+  client-yes-b, consent-reds, adjust-round (picture asks), app-core-join
+  (core first, then open rows on /team/queue), a safe-road chat's row.
+- GOING LIVE: a new client stops before the tiers, set-up done or not;
+  the table for the owner names each lock and each gap.
 - fourth: fourth-join c96d7307, apart; core only after step 2 is on
   main; add claude/w-road-documents (sent-back walk).
-- task 4: every-task 405188c5, 712 tasks, 0 without an agent, by its
-  report; three proofs by run asked. To core after step 2.
+- task 4: every-task 4c2ae234, 712 tasks, 0 without an agent, by its
+  report. To core after step 2.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
   4996eae0, f6a1dea5 alone; w-held-answers; failed-reads 0b17e16a.
-  Nine test files unsaved in q1oYhPWu9C1qiboFwj until the owner allows.
 
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
