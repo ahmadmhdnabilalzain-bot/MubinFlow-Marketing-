@@ -12,6 +12,7 @@ import { HARD_KINDS } from './lib/may-lift.mjs';
 import { mediaTalk, reviewTalkFault } from './lib/media-talk.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
 import { judgeStep } from './lib/picture-judge.mjs';
+import { judgeSeats } from './lib/talk-shelf.mjs';
 import { reviewOf } from './lib/talk-seats.mjs';
 import { reading } from './talk-probes/plant.mjs';
 
@@ -234,4 +235,18 @@ test('media: the verdict line is no finding, and hides none', async () => {
   assert.equal(marks(hidden), hidden);
   const got = await media('The light is flat.\nVerdict: returned');
   assert.equal(got.fault, '', 'plain taste ends');
+});
+
+test('the shelf\'s live seats can ask both marks', async () => {
+  const asked = [];
+  const ask = async (seat, task) => {
+    asked.push(seat);
+    return lifting(task, 'light');
+  };
+  const talk = { asker: 'creative-director', to: 'film-editor',
+    ruler: 'operations-manager', question: 'q', turns: [{ by:
+    'creative-director', kind: 'again', text: 'The light is flat.' }] };
+  const got = await judgeSeats({ ask }).lift(talk, { work: 'the take' });
+  assert.equal(got.lifted, true, got.why);
+  assert.equal(asked.length, 2);
 });
