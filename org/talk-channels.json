@@ -1187,6 +1187,10 @@
   }
  ],
  "noTalk": [
+  {
+   "why": "one reading of a client's change against a closed list of pictures",
+   "files": ["tools/lib/change-picture.mjs"]
+  },
 {
  "why": "the clock asks a talk already filed again; its channel is its row",
  "files": [
@@ -1303,6 +1307,10 @@
     "tools/rule-reach.mjs",
     "tools/social-briefing-ask.mjs"
    ]
+  },
+  {
+   "why": "asks nobody itself: runs its caller's own ask and keeps its silence",
+   "files": ["tools/lib/silent-judge.mjs"]
   },
   {
    "why": "the model door or meter itself; it passes no work between agents",

@@ -320,6 +320,8 @@ function refsLost(order, file, deps) {
 /** No comparison came of the tries: held, and the Account Manager told. */
 function uncompared({ file, jobNumber }, stamp) {
   const why = `the build could not be compared in ${COMPARES} tries`;
+  // given up for good: that is the one row from here
+  rowGone(file, `${BAR}:silent:`);
   fileHeld(file, { order: jobNumber, matter: `${BAR}:compare:${stamp}`,
     seat: 'creative-director',
     why: `${BAR} is held: ${why}; a new build is compared anew` });
@@ -373,7 +375,7 @@ async function stepped(ctx) {
       what: BAR }, () => compare(ctx, got));
   } catch (e) {
     // an answer that cannot be used is a try; a held door asked nothing
-    if (e.held) throw e;
+    if (e.held || e.account) throw e;
     note(file, 'compare');
     throw e;
   }

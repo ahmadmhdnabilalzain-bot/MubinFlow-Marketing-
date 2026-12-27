@@ -88,11 +88,20 @@ describe("a seat with no answer", () => {
       await o.tick(1.7);
       expect(o.runs).toEqual([0, 0.5, 1.5, 1.6]);
     });
-  it("that cannot start is the team's item at once", async () => {
-    const o = order(1e9, false, { unstartable: true });
-    await o.tick(0);
-    expect(await items(o)).toBe(1);
-    for (let h = 0.5; h < 24; h += 0.5) await o.tick(h);
-    expect(o.runs).toEqual([0]);
-  });
+  it("whose key or credit is refused is the team's item, no try burnt",
+    async () => {
+      const o = order(1e9, false, { account: true });
+      await o.tick(0);
+      expect(await items(o)).toBe(1);
+      for (let h = 0.5; h < 24; h += 0.5) await o.tick(h);
+      expect(o.runs).toEqual([0]);
+      const state = await o.records.list<{ failures: number }>(
+        "job-state", "");
+      expect(state[0]!.value.failures).toBe(0);
+      const [m] = await o.records.list<{ at: string }>("senior-queue", "");
+      await o.records.put("senior-queue-work", m!.key,
+        { of: m!.value.at, done: { at: m!.value.at } });
+      await o.tick(24);
+      expect(o.runs).toEqual([0, 24]);
+    });
 });

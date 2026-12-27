@@ -67,8 +67,8 @@ export type JobResult =
   /** A seat gave no answer: no try is counted, and the step is run again
    * by the order's clock for as long as the order is open. */
   | { ok: false; code: "no-answer"; message: string }
-  /** A seat that cannot be started: our fault, the team's item at once. */
-  | { ok: false; code: "unstartable"; message: string }
+  /** Key or credit refused: the team's item at once, no try counted. */
+  | { ok: false; code: "account"; message: string }
   /** The run ended held: it is not tried again until answered. */
   | { ok: false; code: "held"; message: string; held: HeldRow[] };
 
@@ -171,6 +171,8 @@ export type OrderState = {
   ahead?: string[];
   /** The order is finished. */
   done?: boolean;
+  /** Fixed lines the client is owed, told on every pass until written. */
+  owed?: { key: string; line: "asItWas" | "askInChat" }[];
   /** The order waits for this time, not for the client (the five
    * minutes in which a pick may be changed, LEDGER 4rn). */
   until?: string;
@@ -199,7 +201,8 @@ export interface WebsiteOrderPorts {
    * again with these words. Absent: the order keeps none. */
   release?(client: string, order: string,
     said: { matter: string; words: string; by: string;
-      clock?: boolean }): Promise<void>;
+      clock?: boolean; goOn?: boolean; goOns?: number; stop?: boolean;
+      settled?: boolean }): Promise<void>;
   /** Runs the step through the flow's function and records it. */
   run(client: string, order: string, step: string, at: string):
   Promise<JobResult>;

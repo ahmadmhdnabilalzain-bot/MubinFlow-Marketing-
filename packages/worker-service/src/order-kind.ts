@@ -20,6 +20,7 @@ export type OrderRecord = {
   /** The alarm a held run waits on; absent: not held. */
   held?: { alarm: string; matter: string; clock?: boolean;
     since?: string; tries?: number; woken?: boolean; stopped?: boolean;
+    goOns?: number;
     said?: string;
     /** Released by a "go on": held again, its row opens again. */
     released?: boolean }[];
