@@ -12,8 +12,6 @@
 // nothing was seen ("The image did not load" beside a clear pass: the
 // prompt's {"unable"} is the way; for the fourth merge), and a row that
 // says "nothing wrong" in some other way than NOTHING's.
-import { worded } from './talks.mjs';
-
 /** Added to what every judge is asked: an honest way out. */
 export const HONEST = 'Answer with the object alone, and put in it '
   + '"verdict": "pass | fault". If you could not see or read the piece, '
@@ -23,6 +21,12 @@ export const AGAIN = 'Your answer could not be read. Send the object '
   + 'alone, nothing beside it.';
 
 const unreadable = (why) => ({ kind: 'unreadable', why });
+
+/** Words hold a letter or a figure in some script: marks, dashes and
+ * invisible characters alone say nothing (LEDGER 5dp). */
+const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
+export const worded = (s) => typeof s === 'string'
+  && /[\p{L}\p{N}]/u.test(s.replace(BLANK, ''));
 const plain = (v) => v !== null && typeof v === 'object'
   && !Array.isArray(v);
 const FENCE = /^```[a-z]*\s*|\s*```$/gi;

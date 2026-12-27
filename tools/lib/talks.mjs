@@ -26,7 +26,7 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { asTalk, setKeepable } from './paid-held.mjs';
-import { aloneOf, objectOf, settledOf } from './strict-answer.mjs';
+import { aloneOf, objectOf, settledOf, worded } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
@@ -137,11 +137,7 @@ export const RULE_ASK = 'Reply with one JSON object only: {"stands": true or '
   + 'must now do"}. stands true: the work goes on as it is. stands false: the '
   + `maker does what you say before anything goes on or is paid. ${FULL}`;
 
-/** Words hold a letter or a figure in some script: marks, dashes and
- * invisible characters alone say nothing (LEDGER 5dp). */
-const BLANK = /[\p{Default_Ignorable_Code_Point}\u2800]/gu;
-export const worded = (s) => typeof s === 'string'
-  && /[\p{L}\p{N}]/u.test(s.replace(BLANK, ''));
+export { worded };
 
 /** The ruling as the seat gave it, text or object; null without a flag. */
 export function ruleOf(reply) {

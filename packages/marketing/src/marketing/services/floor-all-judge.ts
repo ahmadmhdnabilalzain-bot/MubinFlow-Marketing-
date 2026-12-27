@@ -7,6 +7,7 @@
 // call. Code compares (the contract), so the verdict is the same
 // whoever reads it; a reference with no pictures is "not seen" and
 // blocks the pass. The judge is a port: the model call is given in.
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 import {
   MARKETING_EXTRA_ASPECTS, MARKETING_FLOOR_CRITERIA,
   MARKETING_FLOOR_PICTURE_POINTS, MarketingVisualVerdict,
@@ -82,9 +83,9 @@ const num = (v: unknown) => typeof v === "number" && v >= 0 && v <= 10;
 export function marketingVisualParse(answer: string,
   letters: readonly string[], extras: readonly string[] = []):
   Record<string, Row> {
-  const m = /\{[\s\S]*\}/.exec(answer);
-  if (!m) throw new Error("floor judge: the answer had no scores");
-  const j = JSON.parse(m[0]) as Record<string, Row>;
+  const got = aloneOf(answer);
+  if (!got) throw new Error("floor judge: the answer had no scores");
+  const j = got as Record<string, Row>;
   for (const l of letters) {
     for (const x of extras) {
       const v = j[l]?.[x];

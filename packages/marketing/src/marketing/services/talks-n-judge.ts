@@ -3,6 +3,7 @@
 // the creative director's verdict confirms it or asks again, and the
 // mended piece, judged again, is the next answer. Give the same shelf to
 // the next round's judging, or the talk cannot be carried.
+import { aloneOf, saidWords } from "../../../../../tools/lib/strict-answer.mjs";
 import {
   marketingTalkJudged, marketingTalkLine, marketingTalkMemory,
   marketingTalkMute,
@@ -33,9 +34,7 @@ export const MARKETING_JUDGE_WORDS = 'Add to the same JSON object a key '
 
 /** The judge's own words in a reply, or null where it gave none. */
 export function marketingJudgeWords(text: string): string | null {
-  const m = /\{[\s\S]*\}/.exec(text);
-  const w = m ? (JSON.parse(m[0]) as { words?: unknown }).words : undefined;
-  return typeof w === "string" && w.trim() !== "" ? w.trim() : null;
+  return saidWords(aloneOf(text)?.["words"])?.trim() ?? null;
 }
 
 /** `open`: what is still wrong, null when content, undefined when this

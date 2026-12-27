@@ -9,6 +9,7 @@ export const MARKETING_MATCH_POINTS =
 export type MarketingMatch = { point: typeof MARKETING_MATCH_POINTS[number];
   met: boolean; note?: string };
 
+import { aloneOf } from "../../../../../tools/lib/strict-answer.mjs";
 /** The extra question for the candidate `letter`, with the concept. */
 export function marketingFloorMatchAsk(letter: string,
   concept: string): string[] {
@@ -31,9 +32,8 @@ export function marketingFloorMatchAsk(letter: string,
 export function marketingFloorMatches(answer: string,
   asked: boolean): MarketingMatch[] {
   if (!asked) return [];
-  const m = /\{[\s\S]*\}/.exec(answer);
-  const got = (JSON.parse(m?.[0] ?? "{}") as { match?: Record<string,
-    { met?: unknown; note?: unknown }> }).match ?? {};
+  const got = (aloneOf(answer) as { match?: Record<string,
+    { met?: unknown; note?: unknown }> } | null)?.match ?? {};
   return MARKETING_MATCH_POINTS.map((point) => {
     const x = got[point];
     if (typeof x?.met !== "boolean") {
