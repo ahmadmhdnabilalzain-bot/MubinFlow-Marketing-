@@ -116,3 +116,27 @@ test('a talk the release replaced: its later row releases for good',
     assert.deepEqual(problems(), []);
     assert.deepEqual(rows(), []);
   });
+
+test('a refused talk released as unclear does not go out on the same work',
+  async () => {
+    const { w, run, rows, problems } = await world();
+    const file = path.join(w.dir, 'talks', 'web-copy--copywriter.json');
+    const [talk] = w.talks();
+    fs.writeFileSync(file, JSON.stringify([{ ...talk, unclear: true,
+      state: 'confirmed', ruler: 'account-manager', stands: false }]));
+    fileHeldIn(w.dir, { order: w.job, matter: talk.id, why: 'which piece?',
+      seat: 'operations-manager', at: new Date().toISOString() });
+    const release = () => releaseRow(path.join(w.dir, 'order.json'), w.job,
+      { matter: talk.id, words: 'I have read it.', by: 'account-manager' });
+    for (let n = 0; n < 2; n += 1) {
+      await release();
+      await run(() => 'Built.', 'Write the first line.');
+    }
+    assert.equal(problems().length, 1);
+    assert.equal(rows().length, 1);
+    await run(() => 'Built.', 'Write the second line.');
+    await release();
+    await run(() => 'Built.', 'Write the second line.');
+    assert.deepEqual(problems(), []);
+    assert.deepEqual(rows(), []);
+  });
