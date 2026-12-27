@@ -13,7 +13,8 @@ import { onNewWork } from './talk-ruling.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { rowsAt } from './concept-edit-talk.mjs';
 import { askerCheck, checked } from './talk-seat.mjs';
-import { settle } from './talks.mjs';
+import { askOrSilent } from './talk-ask.mjs';
+import { LATER, settle } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
 export const JUDGE = 'creative-director';
@@ -49,6 +50,9 @@ function reworked(text, count) {
     return got.length === count && got.every((c) => c?.headline) ? got : null;
   } catch { return null; }
 }
+
+/** A silent judge is counted and holds: it is no broken answer. */
+const heard = (reply) => (String(reply ?? '').trim() ? reply : undefined);
 
 /** The bar's talk of `job` still on file, finished or held. */
 export const earlierBar = (job, file, call) => unfinished({
@@ -88,8 +92,12 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
     fact: `concepts ${narrow.join(', ')} ranked below the fresh set's best`,
     again: async (words) => (await say(maker,
       answerAsk(words, concepts))).text,
-    read: async (t, answer) => verdictOf((await say(JUDGE,
-      `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text),
+    read: async (t, answer) => {
+      const got = await askOrSilent(t, JUDGE, async () => (await say(JUDGE,
+        `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text,
+      heard, file.save);
+      return got === LATER ? LATER : verdictOf(got);
+    },
     ...upSeats(async (who, task) => (await say(who, task)).text, RULE) }));
   return wasRuled(talk) && !talk.stands ? narrow : [];
 }
