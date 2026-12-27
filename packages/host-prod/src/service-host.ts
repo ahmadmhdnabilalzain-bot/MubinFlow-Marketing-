@@ -2,6 +2,8 @@
 // orchestrator that walks one client, and the readers of figures. The
 // walk's agent runs, the due actions and the daily and post reads are
 // all units of the queue; the service only decides what is due.
+import type { FilmCheck } from "@payroll/marketing-worker-service";
+import { profileCheck } from "./check";
 import {
   marketingBilling, marketingMeter, marketingOrchestrator, marketingPlan,
 } from "@payroll/marketing/marketing";
@@ -18,6 +20,20 @@ import { holdOrders } from "./outside-tools";
 import { readBlocked, walkBlocked } from "./stopped";
 import { studyJobs } from "./study";
 
+/** The export's own checks on a finished film, before it becomes a post.
+ * The class is a film's (a reel, an ad, a talking piece): the file's
+ * measured frames must fit it. */
+function filmCheckOf(h: ProdHost): FilmCheck {
+  const check = profileCheck(h.time.day);
+  return async (client, file, platform, kind) => {
+    const f = await h.ports.files.read(client, file);
+    if (!f.ok) return `it could not be read: ${f.message}`;
+    const r = await check({ client, platform, kind, file, bytes: f.bytes,
+      rateClass: "film" });
+    return r.ok ? null : r.differences.join("; ");
+  };
+}
+
 /** The service's host: walks use the host's queued runner. */
 export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
   ServiceHost {
@@ -33,6 +49,7 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
   const plan = marketingPlan(h.ports, billing, h.capabilities.billing);
   return {
     ports: h.ports, run: h.capabilities.run,
+    filmCheck: filmCheckOf(h),
     payHeld: async (client) => {
       const r = await plan.payHeld(h.capabilities.billing, client);
       if (!r.ok) throw new Error(r.message);

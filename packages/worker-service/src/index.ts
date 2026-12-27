@@ -10,6 +10,7 @@ export {
 export type {
   JobPorts, JobResult, ServiceHost, ServicePorts, WalkRequest,
   WebsiteOrderPorts,
+  FilmCheck,
 } from "./types";
 export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";

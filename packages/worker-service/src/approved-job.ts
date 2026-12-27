@@ -52,7 +52,8 @@ export async function approvedPieces(e: JobEnv, client: string,
     return;
   }
   try {
-    for (const r of await storeApprovedPosts(s, client, at)) {
+    for (const r of await storeApprovedPosts(s, client, at,
+      e.host.filmCheck)) {
       if (r.state === "left") await fileLeft(e, client, r.piece, r.why, at);
       else out.push({ job: `piece-post:${r.piece}`, slot: r.piece,
         state: "done" });

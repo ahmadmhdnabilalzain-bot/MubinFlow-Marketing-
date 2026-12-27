@@ -27232,6 +27232,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/service-host.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* measured frames must fit it. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-host.test.ts",
+    "packages/host-prod/tests/review-join-scope.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/settings-check.ts",
    "rules": 2,
    "kinds": "all",
