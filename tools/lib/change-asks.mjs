@@ -31,8 +31,10 @@ const raise = (file, job, r) => {
       + 'taken it up.' });
 };
 
-/** `rounds`: the job's `job-adjustment` records. */
+/** `rounds`: the job's `job-adjustment` records; null where they could
+ * not be read, and what was seen is kept. */
 export function meetChangeAsks(file, job, rounds) {
+  if (rounds === null) return;
   const seen = readOrderFile(file).changeSeen ?? [];
   for (const r of rounds) {
     if (r.done) closeGateRow({ file, matter: askMatter(r.round) });

@@ -188,10 +188,15 @@ export const storePicks = (store, now) => ({
       && r.topic !== 'complaint' && r.topic !== 'payment');
     return l.ok ? l.records.map((x) => x.record) : [];
   },
+  // null: unread, never "none". The failed reads' one row tells it
   changeAsks: async (client, jobNumber) => {
-    const l = await store.list(client, 'job-adjustment',
+    const m = await import(new URL('../../packages/marketing/src/marketing/'
+      + 'index.ts', import.meta.url).href);
+    const l = await m.marketingKeptAll(store, client, 'job-adjustment',
       (r) => r.jobNumber === jobNumber);
-    return l.ok ? l.records.map((x) => x.record) : [];
+    await m.marketingUnreadTell(store, client, now(), (what) =>
+      what === 'the job-adjustment records');
+    return l.is === 'found' ? l.records.map((x) => x.record) : null;
   },
   adjustments: async (client, jobNumber) => {
     const l = await store.list(client, 'concept-adjustment',
