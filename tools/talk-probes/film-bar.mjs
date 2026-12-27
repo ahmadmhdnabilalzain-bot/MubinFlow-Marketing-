@@ -9,7 +9,7 @@ import path from 'node:path';
 import { comparedWithBar, readBar } from '../lib/film-bar.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
-import { reading, step } from './plant.mjs';
+import { makes, reading, seesNew, step } from './plant.mjs';
 
 const lines = (pass) => Object.fromEntries(readBar().aspects.map((a) =>
   [a.id, { pass, seen: pass ? `${a.id} is met` : `${a.id} is missing` }]));
@@ -22,7 +22,14 @@ function bench() {
   fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J1"}');
   let takes = 0;
   let captions = false;
-  const say = async (_role, step) => {
+  let owed = '';
+  const say = async (_role, step, ...asked) => {
+    // the editor cuts anew only where its ask held the ruling, and the
+    // director passes only that cut
+    owed ||= makes(asked);
+    if (step === 'confirm' && seesNew(fs.readFileSync(out))) {
+      return JSON.stringify({ settled: true, words: 'It is right now.' });
+    }
     if (step === 'have') return had('I have the ruling.');
     if (step === 'rule') return ruled('Meet every line.', false);
     captions = !captions;
@@ -30,9 +37,10 @@ function bench() {
   };
   // `same`: the command once more on the film as it is
   const run = (pass, same = false) => {
-    if (!same) fs.writeFileSync(out, `take ${takes += 1}`);
+    if (!same || owed) fs.writeFileSync(out, `take ${takes += 1}${owed}`);
     return comparedWithBar({ out, id: 'p1', dir, job: 'J1', d: {
-      compareBar: reading(counted(async () => ({ aspects: lines(pass) }))),
+      compareBar: reading(counted(async () => ({ aspects:
+        lines(pass || seesNew(fs.readFileSync(out))) }))),
       barSay: counted(say) } });
   };
   const talks = () => JSON.parse(fs.readFileSync(path.join(dir,

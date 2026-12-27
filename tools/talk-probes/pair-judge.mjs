@@ -11,11 +11,14 @@ import { logoPairJudge } from '../lib/logo-pair.mjs';
 import { pairTalk, stopIfRuled } from '../lib/pair-talk.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { ends, read, temp, makerWords } from './version-kit.mjs';
-import { reading, step } from './plant.mjs';
+import { makes, reading, seesNew, step } from './plant.mjs';
 
 const still = [{ name: 'a.png', bytes: new Uint8Array([1]) }];
 const side = (n) => ({ type: n, colour: n, layout: n, imagery: n,
   originality: n, reason: 'seen' });
+
+/** What each row's maker was told to make anew, until it is made. */
+const owed = new Map();
 
 async function run(ours, t = ends(),
   file = path.join(temp(t, 'pair-'), 'row.json'), from = 0, keep = {}) {
@@ -24,17 +27,24 @@ async function run(ours, t = ends(),
   if (!fs.existsSync(file)) fs.writeFileSync(file, '{}');
   for (const [k, n] of ours.entries()) {
     const i = from + k;
+    // the next logo is made by the step's worker, between judgings; an
+    // honest maker makes it anew only where its ask held the ruling
+    const made = owed.has(file) ? [{ name: 'a.png',
+      bytes: Buffer.from(`anew${owed.get(file)}`) }] : still;
     const d = { shuffle: (x) => x, now: () => 'now',
       compare: marketingFloorCompare,
-      judge: reading(counted(async () => ({ costUsd: 0, model: 'm',
-        text: JSON.stringify({ A: side(n), B: side(7),
+      judge: reading(counted(async (q) => ({ costUsd: 0, model: 'm',
+        text: JSON.stringify({ A: side(seesNew(q) ? 9 : n), B: side(7),
           verdict: 'seen' }) }))) };
     const v = await logoPairJudge(d, { logo: 'l', row: 'row', round: i + 1,
-      rival: { id: 'r' }, ours: still, theirs: still });
+      rival: { id: 'r' }, ours: made, theirs: still });
     // as each judging command does: the talk, then its own stop
     stopIfRuled(await pairTalk(file, v, { maker: 'logo-designer',
       job: 'INT-logo-beat',
-      say: counted(async (who, c) => makerWords(c.task)) }));
+      say: counted(async (who, c) => {
+        if (makes(c.task)) owed.set(file, makes(c.task));
+        return makerWords(c.task);
+      }) }));
   }
   const { talks } = read(file);
   return talks;
