@@ -8,6 +8,12 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "search-watch": {
+   "approve": "read your change set and approve it or send your comments",
+   "brief": "fill in the search form",
+   "fix": "say yes or no to the fixes we proposed",
+   "readback": "confirm what we read back to you"
+  },
   "logo-watch": {
    "facts": "send us these details for your logo files: {items}"
   },

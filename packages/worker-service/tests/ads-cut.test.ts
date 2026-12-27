@@ -180,7 +180,9 @@ describe("a link or a plan failing on our side", () => {
       await r.tick(at(26 * 24));
       const [f] = await adsOrderWatch(r.records, async () => [ORDER])
         .facts(C);
-      expect(f).toMatchObject({ waiting: true, waitingSince: at(24) });
+      // counted from a day later; the day we asked is still that day
+      expect(f).toMatchObject({ waiting: true, waitingSince: at(24),
+        askedAt: START });
     });
 
   it("a plan with no specialist joined has its row too", async () => {

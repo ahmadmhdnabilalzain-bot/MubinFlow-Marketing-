@@ -81,6 +81,16 @@ describe("4rg: thirty days of silence after payment closes the order",
         expect(ids(w, "nudge")).toHaveLength(nudges);
         expect(ids(w, "closed")).toHaveLength(1);
       });
+    it("says the day we asked, not the day the count starts from",
+      async () => {
+        const w = await orderWorld(true);
+        const was = w.deps.orders!;
+        w.deps.orders = { facts: async (c) => (await was.facts(c)).map(
+          (f) => ({ ...f, askedAt: "2026-11-20T09:00:00.000Z" })) };
+        for (let i = 0; i < 33; i++) { w.jump(DAY); await w.run(); }
+        const closing = w.channel.sent.find((m) => m.id.endsWith("closed"));
+        expect(closing?.en).toContain("on 20 November 2026 and");
+      });
     it("a client who acts on day 29 is not closed", async () => {
       const w = await orderWorld(true);
       w.jump(29 * DAY);

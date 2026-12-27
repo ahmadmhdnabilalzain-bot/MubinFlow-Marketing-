@@ -33,6 +33,8 @@ export type OrderFacts = { order: string; job?: string; paid: boolean;
   waiting: boolean; owes?: { en: string; ar: string };
   /** When it began to wait, and the client's last act (ISO). */
   waitingSince: string; lastClientActionAt: string;
+  /** The day the question was put, where the count starts later than it. */
+  askedAt?: string;
   approved: boolean; roundsUsed: number; lastRoundAt?: string };
 
 export interface OrderWatch {
@@ -89,7 +91,8 @@ async function closeIfSilent(env: MarketingJobEnv, f: OrderFacts,
   // no order is closed while a talk between agents is not confirmed
   if (await marketingTalkHold(env.store, client, f.job) !== null) return s;
   const r = await note(env, f, client, `${f.order}/closed`,
-    "order-closed", NOTES.closed(f.owes ?? OWES_WORDS, f.waitingSince),
+    "order-closed", NOTES.closed(f.owes ?? OWES_WORDS,
+    f.askedAt ?? f.waitingSince),
     "Order closed: 30 days of silence "
     + "since the client was asked, no refund");
   if (!r.ok) return s;
