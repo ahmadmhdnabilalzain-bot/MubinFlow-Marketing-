@@ -5,7 +5,7 @@ import { designRich } from './rich-media-record.mjs';
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
 import { motionOf, orderIsPaid } from './order-wiring.mjs';
-import { buildRecordOf } from './build-folder.mjs';
+import { approvalStands, buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
 import { barDue } from './sector-bar-compare.mjs';
 import { pageReviewDue } from './page-review.mjs';
@@ -74,8 +74,10 @@ export function stateOf(order, orderFile, floorReady = true) {
   else if (signed.includes('website-build')) {
     // the built site is compared with the approved picture first (4qh)
     // only our own site has a launch; a client's ends at the hand-over
-    step = order.approved ? (order.hosting && order.ownSite ? 'launch'
-      : 'hosting') : matchDue(order, orderFile) ? 'build-match'
+    const yes = approvalStands(order);
+    step = yes && !pageReviewDue(order) ? (order.hosting && order.ownSite
+      ? 'launch' : 'hosting')
+      : !yes && matchDue(order, orderFile) ? 'build-match'
       : contactDue(order) || barDue(order) || pageReviewDue(order)
         ? 'bar-compare' : 'approve';
   }

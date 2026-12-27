@@ -80,6 +80,7 @@ test('cPanel: stuck, live by one switch, and back', async () => {
   const { builtSite } = await import('./lib/build-folder.mjs');
   const built = builtSite(path.join(dir, 'b'));
   fs.writeFileSync(file, JSON.stringify({ ...order,
+    pageReviews: [{ record: at.stamp, outcome: 'pass' }],
     approved: { ...shown, stamp: at.stamp, at: '2026-12-23T09:00:00Z',
       version: 1 }, siteLaunch: { staging: { stamp: at.stamp,
       url: 'https://s.example', at: 't',

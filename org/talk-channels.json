@@ -413,8 +413,7 @@
    "opener": "the page reviewer",
    "answerer": "the maker of the site",
    "confirm": "the reviewer re-reads each faulted page",
-   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs",
-    "tools/lib/page-review-code.mjs"]
+   "sites": ["tools/lib/page-review.mjs", "tools/lib/page-review-talk.mjs"]
   },
   {
    "id": "copy-review",
