@@ -33,7 +33,7 @@ export async function marketingAnswerRow(tx: Tx, client: string,
 }
 
 export const MARKETING_ROW_PRESSES = ["goOn", "settled", "stop", "go-on",
-  "remake"] as const;
+  "remake", "words"] as const;
 export type MarketingRowPress = typeof MARKETING_ROW_PRESSES[number];
 export type MarketingRowButton = { press: MarketingRowPress;
   /** Pressing buys the piece once more. */
@@ -59,7 +59,9 @@ export function marketingRowButtons(a: MarketingAlarm):
     return [...s.includes(" set-face/") ? [button("remake", true)] : [],
       button("go-on"), button("stop")];
   }
-  return marketingClosedByHand(s) ? [button("settled")] : [];
+  if (marketingClosedByHand(s)) return [button("settled")];
+  // a held talk kept elsewhere: the person's words are its way out
+  return a.shelf === "client-words" ? [] : [button("words")];
 }
 
 /** The answer a press stands for, with the person's line. */
@@ -69,11 +71,12 @@ export function marketingPressAnswer(press: MarketingRowPress,
     : "action" as const, words };
   if (press === "goOn") return { ...said, goOn: true };
   if (press === "settled") return { ...said, settled: true };
+  if (press === "words") return said;
   return { ...said, reply: { do: press } };
 }
 
 /** What a person saw when they pressed: a second press finds it moved. */
 export const marketingRowSeen = (a: MarketingAlarm) => [a.closedAt ?? "",
   a.answer?.at ?? "", a.goOns ?? 0, a.askings?.length ?? 0,
-  a.raisedAt].join("|");
+  a.raisedAt, a.noted?.length ?? 0].join("|");
 

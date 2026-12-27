@@ -63,6 +63,19 @@ describe("answering a row from the team's screen", () => {
     }
   });
 
+  it("names who has it now, and takes words where only words do",
+    async () => {
+      await state.ports.store.create(C, "alarm", row("talk 9 @1",
+        { shelf: "search",
+          escalatedAt: "2026-12-15T09:00:00.000Z" }) as never);
+      const html = renderToStaticMarkup(await TeamQueue(
+        { searchParams: Promise.resolve({}) }));
+      // both managers silent: a person of the team
+      expect(html).toContain("a person of the team");
+      expect(html).not.toContain("<bdi>account-manager</bdi>");
+      expect(html).toContain("value=\"words\"");
+    });
+
   it("takes a goOn once, however often it is pressed", async () => {
     const seen = marketingRowSeen(await read("maker 1 copy-deliverable"));
     expect(await press("maker 1 copy-deliverable", "goOn", seat, seen))

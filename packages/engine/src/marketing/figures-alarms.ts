@@ -53,6 +53,12 @@ export function marketingAnswerBy(raisedAt: string): string {
 export const marketingRowOpen = (a: MarketingAlarm) =>
   a.closedAt === undefined;
 
+/** A held row words do not finish: a budget's needs its figure, a
+ * client's row its answer. */
+const wordsEndNothing = (a: MarketingAlarm) => a.agreedAed !== undefined
+  || (a.kind === "talk-held" && a.shelf === "client-words"
+    && !/^(maker|ceiling) /.test(a.subject));
+
 /** Whether the row still waits for someone. On a held row the account
  * manager's words alone end nothing (a figures alarm is answered by its
  * action or reason); a declared reply, a held talk's way out, a goOn or
@@ -60,10 +66,19 @@ export const marketingRowOpen = (a: MarketingAlarm) =>
 export function marketingRowWaits(a: MarketingAlarm): boolean {
   if (!marketingRowOpen(a)) return false;
   if (a.answer === undefined) return true;
-  if (a.answer.reply || a.answer.by !== "account-manager") return false;
-  // words end nothing that a budget row's "done" would
-  return a.agreedAed !== undefined || (a.kind === "talk-held"
-    && a.shelf === "client-words" && !/^(maker|ceiling) /.test(a.subject));
+  return !a.answer.reply && a.answer.by === "account-manager"
+    && wordsEndNothing(a);
+}
+
+/** Whether both managers were silent on it, so that it is a person's: sent
+ * up a business day ago and still waiting, or the operations manager too
+ * answered only in words. */
+export function marketingRowAtPerson(a: MarketingAlarm,
+  now: string): boolean {
+  if (!marketingRowOpen(a) || a.escalatedAt === undefined
+    || a.answer?.reply) return false;
+  if (a.answer?.by === "operations-manager") return wordsEndNothing(a);
+  return marketingRowWaits(a) && marketingAnswerBy(a.escalatedAt) <= now;
 }
 
 /** Alarms waiting past their time, to go to the operations manager. */

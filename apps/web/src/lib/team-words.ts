@@ -2,6 +2,9 @@
 // no client reads them.
 import { l, type Lang, type L } from "../owner/model";
 
+/** 4wa: a line whose Arabic waits for the check shows its English. */
+const held = (en: string): L => l(en, en);
+
 export const KINDS: Record<string, L> = {
   "piece-held": l("A post is held and the client is waiting for it",
     "منشور محجوز والعميل بانتظاره"),
@@ -102,12 +105,12 @@ export const kindWords = (kind: string, lang: Lang): string =>
 
 export const WORDS = {
   title: l("Team queue", "قائمة الفريق"),
-  openRows: l("Open matters of the agents", "مسائل الوكلاء المفتوحة"),
-  toAnswer: l("To answer", "المطلوب منه الرد"),
-  saidOnIt: l("Said on it", "ما قيل فيه"),
-  reasonLine: l("Your reason, in one line", "السبب، في سطر واحد"),
-  buysOnce: l("this buys the piece once more",
-    "يشتري القطعة مرة أخرى"),
+  openRows: held("Open matters of the agents"),
+  toAnswer: held("To answer"),
+  aPerson: held("a person of the team"),
+  saidOnIt: held("Said on it"),
+  reasonLine: held("Your reason, in one line"),
+  buysOnce: held("this buys the piece once more"),
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
@@ -158,12 +161,10 @@ export const REFUSED: Record<string, L> = {
   "note-long": l("Your note is over 500 letters. Shorten it.",
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),
   "not-found": WORDS.gone,
-  moved: l("This row was answered or changed since the page was read; "
-    + "nothing more was done.", "أُجيب على هذا البند أو تغير منذ قراءة "
-    + "الصفحة؛ لم يُنفذ شيء إضافي."),
-  refused: l("That answer is not taken for this row.",
-    "هذا الرد غير مقبول لهذا البند."),
-  "no-words": l("Write your reason first.", "اكتبوا السبب أولاً."),
+  moved: held("This row was answered or changed since the page was read; "
+    + "nothing more was done."),
+  refused: held("That answer is not taken for this row."),
+  "no-words": held("Write your reason first."),
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
 };
 
@@ -179,10 +180,10 @@ export function ago(at: string, now: number, lang: Lang): string {
 
 /** The answers a row takes, as its buttons name them. */
 export const PRESSES = {
-  goOn: l("Run it again", "أعيدوا تشغيله"),
-  settled: l("Dealt with: give it back as it was",
-    "تمت المعالجة: أعيدوه كما كان"),
-  stop: l("Stop: buy nothing", "أوقفوه: لا تشتروا شيئاً"),
-  "go-on": l("Let it go on", "دعوه يستمر"),
-  remake: l("Make them again", "أعيدوا صنعها"),
+  goOn: held("Run it again"),
+  settled: held("Dealt with: give it back as it was"),
+  stop: held("Stop: buy nothing"),
+  "go-on": held("Let it go on"),
+  remake: held("Make them again"),
+  words: held("Send your answer"),
 };

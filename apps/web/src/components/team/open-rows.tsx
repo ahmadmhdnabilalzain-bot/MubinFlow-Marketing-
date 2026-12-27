@@ -27,7 +27,8 @@ export function OpenRows({ all, lang, client }:
         <span>{say(WORDS.client, lang)}: <bdi>{r.client}</bdi></span>
         {r.order ? <span>{say(WORDS.order, lang)}: <bdi>{r.order}</bdi>
         </span> : null}
-        <span>{say(WORDS.toAnswer, lang)}: <bdi>{r.to}</bdi></span>
+        <span>{say(WORDS.toAnswer, lang)}: <bdi>
+          {r.to ?? say(WORDS.aPerson, lang)}</bdi></span>
         <time dateTime={r.at}>{ago(r.at, Date.now(), lang)}</time>
       </p>
       <RowAnswer row={r} lang={lang} />

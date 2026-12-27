@@ -27,7 +27,7 @@ import {
 } from "./runner-orders";
 import { pgRecords } from "./kv";
 import { teamDecideStep, type TeamSeat } from "./team-decide-step";
-import { tellTeam } from "./team-notice";
+import { tellRowsAtPerson, tellTeam } from "./team-notice";
 import { hostBackupStore } from "./sealed-backups";
 import { watchService } from "./service-watch";
 import { allOrderWatch } from "./order-watch";
@@ -305,6 +305,9 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
       // the team hears of each new job matter on its queue, once
       await tellTeam(pgRecords(h.db, h.time.iso), h.ports.notify,
         h.time.iso());
+      // and of each row both managers were silent on
+      await tellRowsAtPerson(pgRecords(h.db, h.time.iso), h.ports.notify,
+        h.ports.store, clientsOf(h), h.time.iso());
       return runNotifyWatch({ ...nd, ops: h.ports.store,
         clients: clientsOf(h) });
     } },

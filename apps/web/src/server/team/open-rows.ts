@@ -2,7 +2,9 @@
 // that only an agent is asked about is still seen by a person when that
 // agent cannot answer.
 import type { MarketingAlarm } from "@payroll/contract";
-import { marketingRowOpen } from "@payroll/engine/marketing";
+import {
+  marketingRowAtPerson, marketingRowOpen,
+} from "@payroll/engine/marketing";
 import {
   marketingRowButtons, marketingRowSeen, type MarketingRowButton,
 } from "@payroll/marketing/marketing";
@@ -10,7 +12,9 @@ import { kit } from "../host";
 import type { Seat } from "../seat";
 import { isTeamSeat } from "./access";
 
-export type OpenRow = { client: string; subject: string; to: string;
+export type OpenRow = { client: string; subject: string;
+  /** The seat that answers now; null once it is a person's. */
+  to: string | null;
   order: string | null; at: string; why: string; words: string[];
   /** What was said on it so far; it stays open until it is closed. */
   said: string | null; seen: string; presses: MarketingRowButton[] };
@@ -19,8 +23,10 @@ const ORDER = /\b(C-\d{4}-J\d{3}|INT-[\w-]+|J-[\w-]+)/;
 /** Our own matters are filed under this client. */
 const OWN = "us";
 
-const shown = (client: string, a: MarketingAlarm): OpenRow => ({ client,
-  subject: a.subject, to: a.owner, at: a.raisedAt, why: a.figures,
+const shown = (client: string, a: MarketingAlarm,
+  now: string): OpenRow => ({ client,
+  subject: a.subject, at: a.raisedAt, why: a.figures,
+  to: marketingRowAtPerson(a, now) ? null : a.escalatedTo ?? a.owner,
   order: ORDER.exec(a.subject)?.[0] ?? null,
   words: [a.words, ...(a.askings ?? []).map((x) => x.words)]
     .filter((x): x is string => Boolean(x)),
@@ -31,14 +37,16 @@ const shown = (client: string, a: MarketingAlarm): OpenRow => ({ client,
 export async function openRows(seat: Seat): Promise<OpenRow[] | null> {
   try {
     if (!isTeamSeat(seat)) return null;
-    const s = (await kit()).ports.store;
+    const { store: s, clock } = (await kit()).ports;
+    const read = await clock.now();
+    const now = read.ok ? read.instant : new Date().toISOString();
     const all = await s.operatorViewClientIds();
     if (!all.ok) return null;
     const out: OpenRow[] = [];
     for (const client of new Set([...all.clients, OWN])) {
       const rows = await s.list(client, "alarm", marketingRowOpen);
       if (!rows.ok) return null;
-      out.push(...rows.records.map((r) => shown(client, r.record)));
+      out.push(...rows.records.map((r) => shown(client, r.record, now)));
     }
     return out.sort((a, b) => a.at.localeCompare(b.at));
   } catch { return null; }
