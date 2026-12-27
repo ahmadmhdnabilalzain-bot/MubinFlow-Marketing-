@@ -196,7 +196,10 @@ Sign-up and payments:
 
 Paths the app writes and reads (set to a persistent disk):
 
-- `MARKETING_BUILDS_DIR`, `MARKETING_ZIPS_DIR`, `MF_JOBS_ROOT`,
+- `MF_JOBS_ROOT`: the jobs folder, where model calls are metered; every
+  chat turn is refused without it. **ready**: the image's start script
+  sets `/var/lib/marketing/jobs`; mount a volume there.
+- `MARKETING_BUILDS_DIR`, `MARKETING_ZIPS_DIR`,
   `MARKETING_SERVICE_FOLDER`, `MARKETING_PUSH_FILE`, `MF_REPO_ROOT`,
   `MARKETING_OPERATOR_CLIENT`. **missing**: choose the folders.
 - `MARKETING_PAID_JOBS`: the record of paid renders not yet collected,
