@@ -20,7 +20,7 @@
 import { STOPPED, stoppedNow } from './stop-look.mjs';
 import { noteLine } from "./usage-watch.mjs";
 import { writeAtomic } from "./atomic-write.mjs";
-import { sending } from "./paid-mark.mjs";
+import { answered, sending } from "./paid-mark.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -53,7 +53,8 @@ import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
-import { assertClaude, recordSpend, withTruth } from "./spend.mjs";
+import { assertClaude, importLines, recordSpend, withTruth }
+  from "./spend.mjs";
 import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
@@ -719,6 +720,10 @@ export async function gatedFetch(url, init = {}) {
     try {
       res = await fetch(url, init);
       buf = Buffer.from(await res.arrayBuffer());
+      answered(res.status, buf.toString("utf8"), () => toLine(c, r, e, {
+        ...readAnswer(r, e, res.status, Object.fromEntries(res.headers),
+          buf), status: res.status, order, callId, door,
+        outcome: res.ok ? "ok" : "error" }));
     } catch (err) {
       append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
         door }));
@@ -762,6 +767,15 @@ export async function gatedFetch(url, init = {}) {
     ...(good ? {} : { ...lost(e, r, res.status),
       reason: `HTTP ${res.status} ${buf.toString("utf8", 0, 200)}` }) }));
   return new Response(buf, { status: res.status, headers: res.headers });
+}
+
+/** The line a run died owing, after its answer and before its log: booked
+ * in the usage log and the spend ledger, each once, however often asked. */
+export function bookOwed(dir, owed) {
+  const had = readUsage(dir).find((l) => l.callId === owed.callId
+    && l.outcome !== "pending" && !l.corrects);
+  if (had) importLines([{ line: had, source: path.join(dir, USAGE_FILE) }]);
+  else append(dir, owed);
 }
 
 /** A job or machine that was paid for by an earlier call has ended: the

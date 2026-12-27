@@ -1,6 +1,7 @@
 // One paid call to fal's queue for the doors outside media-gen (speech to
 // text, the 3D model), in the one order of every paid call (paid-call.mjs).
 import { paidCall } from './paid-call.mjs';
+import { namedBy } from './paid-mark.mjs';
 import { nextSlot } from './paid-place.mjs';
 import { inProgress, jobKey, letGo, mayHaveBeenTaken, scope }
   from './paid-jobs.mjs';
@@ -19,9 +20,18 @@ export async function resultOf(res, read) {
   }
 }
 
+/** The job an answer to the submit names; nothing where a part is
+ * missing. */
+const named = (job) => (status, text) => {
+  if (status >= 300) return undefined;
+  const got = job(JSON.parse(text));
+  return Object.values(got).every(Boolean) ? got : undefined;
+};
+
 /** Sends; says what a send with no job id came to. */
 async function submit({ send, read, job }) {
   let res;
+  namedBy(named(job));
   try {
     res = await send();
   } catch (e) {

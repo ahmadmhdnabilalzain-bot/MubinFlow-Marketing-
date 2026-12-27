@@ -142,12 +142,13 @@ export function asPng(bytes) {
 async function seamOf(d, seen) {
   const { gatedHttp, UsageRefusal } = await import('./usage.mjs');
   const inner = d.http ?? gatedHttp;
-  return async (r) => {
+  // the gate marks the send itself, as it leaves: the wrapper says so too
+  return Object.assign(async (r) => {
     try { return await inner(r); } catch (e) {
       if (e instanceof UsageRefusal) seen.refusal = e;
       throw e;
     }
-  };
+  }, { marks: inner.marks });
 }
 
 /** The context of a media-gen call: the gateway is the seam; the key is

@@ -12,7 +12,8 @@ import {
   inProgress, jobKey, letGo, mayHaveBeenTaken, paidJobsDir, scope,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { paidCall } from "../../../tools/lib/paid-call.mjs";
-import { marked } from "../../../tools/lib/paid-mark.mjs";
+import { marked, namedBy }
+  from "../../../tools/lib/paid-mark.mjs";
 import { nextSlot } from "../../../tools/lib/paid-place.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import { makeRefusal } from "./make-gate";
@@ -121,6 +122,14 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
     ...(record ? { record, stored: () => letGo([record]) } : {}) } };
 }
 
+/** The job an answer to the submit names, on the provider's own hosts;
+ * null where it names none. */
+function jobOf(s: QueueSpec, status: number, j: Record<string, any> | null) {
+  const a = status < 300 && j ? s.addresses(j) : null;
+  return a && [a.status, a.result, a.cancel].every((u) => onHost(u, s.hosts))
+    ? a : null;
+}
+
 /** The one send: the job's id, or what stopped it. */
 async function submit(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>):
@@ -152,6 +161,7 @@ Promise<Sent> {
       thrown = e; throw e;
     }
   };
+  namedBy((status, text) => jobOf(s, status, JSON.parse(text)));
   const put = await submitOnce({ ...c, http }, { method: "POST", url:
       s.submitUrl,
     headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body),
@@ -181,10 +191,8 @@ Promise<Sent> {
     return { state: "unsent",
       no: providerWords(`${name} ${errorWords(sub, c.key)}`) };
   }
-  const sj = json(sub);
-  const a = sub.status < 300 && sj ? s.addresses(sj) : null;
-  if (!a || ![a.status, a.result, a.cancel].every((u) =>
-    onHost(u, s.hosts))) {
+  const a = jobOf(s, sub.status, json(sub));
+  if (!a) {
     const no = providerWords(`${name} ${errorWords(sub, c.key)}`);
     // an answer with no id, or a fault of theirs: it may have been taken
     const gone = sub.status >= 500 || sub.status < 300;
