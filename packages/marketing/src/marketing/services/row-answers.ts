@@ -3,7 +3,9 @@
 import type { MarketingAlarm } from "@payroll/contract";
 import { marketingDeclaredRow, marketingAnswerAlarm }
   from "./figures-learning";
-import { marketingClosedByHand, marketingHeldByTwo } from "./consent-row";
+import {
+  marketingClosedByHand, marketingHeldByTwo, marketingRoundRow,
+} from "./consent-row";
 import { marketingRunRow } from "./orchestrator-keep";
 import { marketingAlarmAnswered } from "./talks-alarm";
 import { marketingTalkPeriod } from "./talks-s";
@@ -35,6 +37,10 @@ export async function marketingAnswerRow(tx: Tx, client: string,
 export const MARKETING_ROW_PRESSES = ["goOn", "settled", "stop", "go-on",
   "remake", "words"] as const;
 export type MarketingRowPress = typeof MARKETING_ROW_PRESSES[number];
+/** Settling such a row tells the client: theirs may be a written line. */
+export const marketingRowTells = (a: MarketingAlarm) =>
+  /^(maker|unmade|held|sent back) /.test(a.subject);
+
 export type MarketingRowButton = { press: MarketingRowPress;
   /** Pressing buys the piece once more. */
   paid: boolean };
@@ -46,15 +52,20 @@ const button = (press: MarketingRowPress, paid = false) => ({ press, paid });
 export function marketingRowButtons(a: MarketingAlarm):
   MarketingRowButton[] {
   const s = a.subject;
-  if (a.kind !== "talk-held" || a.closedAt !== undefined
-    || marketingRunRow(s)) return [];
+  if (a.kind !== "talk-held" || a.closedAt !== undefined) return [];
+  // a website adjust round that is held
+  if (marketingRoundRow(s)) {
+    return [button("goOn", true), button("stop"), button("settled")];
+  }
+  if (marketingRunRow(s)) return [];
   if (s.startsWith("list ")) {
     const stopped = ["stop", "do-not-send"]
       .includes(a.answer?.reply?.do ?? "");
     return [button("goOn", true), ...stopped ? [] : [button("stop")]];
   }
-  if (marketingHeldByTwo(s)) return [button("goOn", true),
-    button("settled")];
+  if (marketingHeldByTwo(s) || /^(held|sent back) /.test(s)) {
+    return [button("goOn", true), button("settled")];
+  }
   if (marketingDeclaredRow(s)) {
     return [...s.includes(" set-face/") ? [button("remake", true)] : [],
       button("go-on"), button("stop")];
@@ -66,9 +77,9 @@ export function marketingRowButtons(a: MarketingAlarm):
 
 /** The answer a press stands for, with the person's line. */
 export function marketingPressAnswer(press: MarketingRowPress,
-  words: string): Answer {
+  words: string, forClient?: string): Answer {
   const said = { kind: press === "stop" ? "reason" as const
-    : "action" as const, words };
+    : "action" as const, words, ...forClient ? { forClient } : {} };
   if (press === "goOn") return { ...said, goOn: true };
   if (press === "settled") return { ...said, settled: true };
   if (press === "words") return said;

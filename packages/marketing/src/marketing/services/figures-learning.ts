@@ -12,9 +12,17 @@ import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
 import { marketingTalkPeriod } from "./talks-s";
 import {
-  marketingClosedByHand, marketingHeldByTwo, MARKETING_GIVES_BACK,
+  marketingClosedByHand, marketingHeldByTwo, marketingRoundRow,
+  MARKETING_GIVES_BACK,
 } from "./consent-row";
-import { marketingSentBackSettled } from "./sent-back-settled";
+import {
+  MARKETING_HELD, marketingHeldBack, marketingHeldQueued,
+} from "./held-again";
+import {
+  marketingSentBackSettled,
+} from "./sent-back-settled";
+import { marketingPostGivenBack, marketingReasonUnfit } from "./given-back";
+import { marketingRunAsked } from "./run-asked";
 import { marketingTalkHeldRelease } from "./talks-held";
 import {
   marketingReplyRefusal, marketingReplyRow, marketingSilentRow,
@@ -117,7 +125,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   by: "account-manager" | "operations-manager",
   a: { kind: "action" | "reason"; words: string;
     reply?: MarketingAlarmReply | undefined; settled?: true | undefined;
-    goOn?: true | undefined }):
+    goOn?: true | undefined; forClient?: string | undefined }):
   Promise<{ ok: true; note?: string } | { ok: false; why: string }> {
   const key = marketingAlarmKey({ kind, subject });
   const got = await store.get(client, "alarm", key);
@@ -137,9 +145,17 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   const two = marketingHeldByTwo(got.record.subject);
   // a job folder's row holds work too: only `goOn` releases it
   const listed = subject.startsWith("list ");
-  if (goOn && (!(two || listed) || settled)) {
+  const stopped = got.record.subject.startsWith(MARKETING_HELD);
+  if (goOn && (settled || !(two || stopped || listed
+    || got.record.subject.startsWith("sent back ")))) {
     return { ok: false, why: "goOn is for a held row, and not with "
       + "settled; nothing was recorded" };
+  }
+  // our own return: there is nothing of the client's to give back
+  if (stopped && !goOn && (!settled
+    || await marketingHeldBack(store, client, got.record.subject))) {
+    return { ok: false, why: "this row holds our own return: answer with "
+      + "goOn: true (its maker runs once more); nothing was recorded" };
   }
   const no = ["stop", "do-not-send"].includes(a.reply?.do ?? "");
   // a stop on a held piece is an answer: taken once, and not asked again
@@ -151,11 +167,13 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: w.ok ? NOT_BOUGHT : "the alarm changed" };
   }
   // noted only would leave the work held with nothing to prompt anyone
-  if (two && !goOn && !settled) {
+  const round = marketingRoundRow(got.record.subject);
+  if (two && !goOn && !settled && !(round && a.reply?.do === "stop")) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + (maker ? "(the maker works on it again) or settled: true ("
-        + `${MARKETING_GIVES_BACK})` : "(one run more) or settled: true "
-        + "(close the row, work waits for the next period)")
+        + `${MARKETING_GIVES_BACK})` : "(one run more) or settled: true ("
+        + (round ? "closed, nothing is bought; reply stop keeps it held"
+          : "close the row, work waits for the next period") + ")")
       + "; nothing was recorded" };
   }
   if (settled && !marketingClosedByHand(got.record.subject)) {
@@ -179,6 +197,8 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: `an answer is ${ANSWER_HELD} characters or `
       + "less; nothing was recorded" };
   }
+  const unfit = a.forClient && marketingReasonUnfit(a.forClient);
+  if (unfit) return { ok: false, why: unfit };
   if (stop) {
     const w = await store.replace(client, "alarm", { ...got.record,
       answer: { by, at, ...answer } }, got.version);
@@ -227,18 +247,36 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
   }
   // settling one nobody makes gives it back to the client too
   const back = maker || got.record.subject.startsWith("unmade ");
+  const given = { at, forClient: a.forClient };
   if (settled && back && !await marketingSentBackSettled(store, client,
-    got.record.subject, at, a.words)) {
+    got.record.subject, given)) {
     return { ok: false,
       why: "nothing could be given back; nothing was recorded" };
   }
+  const held = goOn && stopped
+    && await marketingHeldQueued(store, client, subject);
+  const stands = settled && subject.startsWith("sent back ");
+  if (goOn && subject.startsWith("sent back ")
+    && !await marketingRunAsked(store, client, subject,
+      (got.record.goOns ?? 0) + 1, at)) {
+    return { ok: false,
+      why: "no run could be asked; nothing was recorded" };
+  }
+  if (stands && !await marketingPostGivenBack(store, client, subject,
+    given)) {
+    return { ok: false,
+      why: "nothing could be given back; nothing was recorded" };
+  }
+  // the ceiling's row stays while what it holds back still waits; a held
+  // one closes on goOn and opens again if the run hands nothing in
+  const closes = held || settled && !subject.startsWith("ceiling ");
   const { closedAt, closedWhy, ...rest } = got.record;
   const w = await store.replace(client, "alarm", { ...rest,
     ...goOn ? { goOns: (got.record.goOns ?? 0) + 1 } : {},
     ...(takenBack ? {} : { ...closedAt && { closedAt },
       ...closedWhy && { closedWhy } }),
     answer: { by, at, ...answer },
-    ...(settled ? { closedAt: at } : {}) }, got.version);
+    ...(closes ? { closedAt: at } : {}) }, got.version);
   if (!w.ok) return { ok: false, why: "the alarm changed" };
   if (reply && kind === "talk-held") await release();
   // recorded first, so it is placed once; both doors come through here

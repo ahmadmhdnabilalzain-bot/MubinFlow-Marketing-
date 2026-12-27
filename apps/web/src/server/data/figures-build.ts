@@ -102,7 +102,10 @@ const CLIENT_KINDS = new Set(["post-behind", "week-behind",
 function alarmOf(m: MarketingAlarm, a: Audience, now: string,
   rivals: string[]): AlarmCard {
   const words = clean(a, m.clientWords, rivals) ?? "";
-  const ans = m.answer && clean(a, m.answer.words, rivals);
+  // a manager's words are the team's: a client reads only what was written
+  // for them
+  const theirs = a === "operator" ? m.answer?.words : m.answer?.forClient;
+  const ans = theirs && clean(a, theirs, rivals);
   return { kind: m.kind, subject: m.subject, raisedAt: m.raisedAt,
     answerBy: m.answerBy, words, open: !m.answer,
     escalated: m.escalatedAt !== undefined,

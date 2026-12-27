@@ -115,7 +115,8 @@ export function alarms() {
       clientWords: "A post did less than your own posts of its kind "
         + "usually do (reach). Your account manager is looking at why.",
       answer: { by: "account-manager", at: ago(100), kind: "action",
-        words: `We moved the next reel to the evening. ${MODEL_SENTENCE}`
+        words: "Moved the reel; our own note.",
+        forClient: `We moved the next reel to the evening. ${MODEL_SENTENCE}`
           + ` Do not copy @${RIVAL}.` } },
     { ...base, kind: "days-not-read", subject: "instagram/day",
       raisedAt: ago(200), answerBy: ago(170), escalatedAt: ago(170),

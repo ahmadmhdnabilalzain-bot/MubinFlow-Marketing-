@@ -85,6 +85,18 @@ describe("answering a row from the team's screen", () => {
     expect((await read("maker 1 copy-deliverable")).goOns).toBe(1);
   });
 
+  it("asks what the client reads only where they hear it", async () => {
+    const html = renderToStaticMarkup(await TeamQueue(
+      { searchParams: Promise.resolve({}) }));
+    expect(html.match(/name="forClient"/g)).toHaveLength(1);
+    const said = (forClient: string) => read("maker 1 copy-deliverable")
+      .then((r) => answerRow(seat as never, { client: C, press: "settled",
+        subject: r.subject, words: "Leave it.", forClient,
+        seen: marketingRowSeen(r) }));
+    expect(await said("Several agents worked on it.")).toBe("unfit");
+    expect((await read("maker 1 copy-deliverable")).answer).toBeUndefined();
+  });
+
   it("takes a stop: nothing bought, the row stays and says it", async () => {
     expect(await press(LIST, "stop")).toBe("ok");
     const after = await read(LIST);

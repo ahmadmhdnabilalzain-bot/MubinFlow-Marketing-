@@ -111,6 +111,8 @@ export const WORDS = {
   saidOnIt: held("Said on it"),
   reasonLine: held("Your reason, in one line"),
   buysOnce: held("this buys the piece once more"),
+  forClient: held("What the client reads (leave empty for the usual "
+    + "line)"),
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
@@ -165,6 +167,8 @@ export const REFUSED: Record<string, L> = {
     + "nothing more was done."),
   refused: held("That answer is not taken for this row."),
   "no-words": held("Write your reason first."),
+  unfit: held("The line for the client holds a word of ours. Put it in "
+    + "their words."),
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
 };
 

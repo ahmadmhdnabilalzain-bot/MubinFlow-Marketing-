@@ -1,6 +1,7 @@
 // What waits for the client: the queue service's own answer, newest
 // first, each document or piece with what is needed to show it as it
 // will appear. The queue decides who is asked; nothing here does.
+import { scrubForClient } from "../../client/figures";
 import { clientHeld } from "../made-work";
 import { docWaits, postWaits } from "../talk-shut";
 import { documentsOf } from "./docs";
@@ -18,7 +19,8 @@ type Entry = { client: string; kind: string; id: string; for: string;
   prepared: Record<string, any> };
 
 type Returns = Map<string,
-  { words: string; at: string; maker: boolean }[]>;
+  { words: string; at: string; maker: boolean;
+    asItWas?: { why?: string } }[]>;
 
 /** What the client has said to each piece it sent back, oldest first. */
 async function returnsOf(k: HostKit, client: string): Promise<Returns> {
@@ -27,11 +29,20 @@ async function returnsOf(k: HostKit, client: string): Promise<Returns> {
   // no maker has it where every part was left as it was
   const ours = new Set(a.ok ? a.records.filter((r) => r.record.givenBack)
     .map((r) => r.record.id) : []);
+  // a change not made, with why where the manager wrote it for the client
+  const stood = new Map(a.ok ? a.records.flatMap((r) => {
+    const stands = r.record.asItWas;
+    if (!stands) return [];
+    const why = scrubForClient(stands.reason ?? "", []);
+    return [[r.record.id, why ? { why } : {}] as const];
+  }) : []);
   const out: Returns = new Map();
   for (const c of l.ok ? l.records.map((r) => r.record) : []) {
     if (c.about.type !== "piece") continue;
     out.set(c.about.post, [...(out.get(c.about.post) ?? []),
-      { words: c.wordsData, at: c.at, maker: !!c.about.returned &&
+      { words: c.wordsData, at: c.at, ...stood.has(c.id)
+        ? { asItWas: stood.get(c.id)! } : {},
+      maker: !!c.about.returned &&
           !ours.has(c.id) }]);
   }
   for (const v of out.values()) v.sort((a, b) => a.at.localeCompare(b.at));
@@ -45,8 +56,10 @@ PostView | null {
   return { id: p.id, platform: String(p.platform), kind: String(p.kind),
     words: String(p.words ?? ""), media: Array.isArray(p.media)
       ? p.media.map(String) : [], dueAt: String(p.dueAt ?? ""),
-    state: String(p.state ?? ""), version: returned.length + 1,
-    returned: returned.map(({ words, at }) => ({ words, at })),
+    state: String(p.state ?? ""),
+    // one left as it was made no new version
+    version: returned.filter((r) => !r.asItWas).length + 1,
+    returned: returned.map(({ maker: _m, ...said }) => said),
     withMaker: returned.at(-1)?.maker === true };
 }
 

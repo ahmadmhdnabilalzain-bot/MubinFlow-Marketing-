@@ -45,6 +45,9 @@ function RowAnswer({ row, lang }: { row: OpenRow; lang: Lang }) {
     <label className="app-t-label grid w-full gap-1">
       {say(WORDS.reasonLine, lang)}
       <Input name="words" required maxLength={600} dir="auto" /></label>
+    {row.tells ? <label className="app-t-label grid w-full gap-1">
+      {say(WORDS.forClient, lang)}
+      <Input name="forClient" maxLength={600} dir="auto" /></label> : null}
     {row.presses.map((b) => <Button key={b.press} type="submit" size="sm"
       variant="secondary" name="press" value={b.press}>
       {say(PRESSES[b.press], lang)}

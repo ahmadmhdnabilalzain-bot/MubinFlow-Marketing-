@@ -40,16 +40,24 @@ const BY_HAND = "your answer with settled, once it is dealt with";
 
 /** A row that holds work until one of two answers: goOn or settled. */
 export const marketingHeldByTwo = (subject: string): boolean =>
-  subject.startsWith("maker ") || subject.startsWith("ceiling ");
+  subject.startsWith("maker ") || subject.startsWith("ceiling ")
+  || marketingRoundRow(subject);
+
+/** The row of a website adjust round that is held. It may also be
+ * answered with "stop", which keeps it held. */
+export const marketingRoundRow = (subject: string): boolean =>
+  subject.startsWith("run ")
+  && / (build-review|change-picture)\//.test(subject);
 
 /** A row no later event can close: the manager's "settled" does. */
 export const marketingClosedByHand = (subject: string): boolean =>
-  marketingHeldByTwo(subject) || SETTLES.some(([start, by]) =>
+  marketingHeldByTwo(subject) || subject.startsWith("held ")
+  || subject.startsWith("sent back ") || SETTLES.some(([start, by]) =>
     by === BY_HAND && subject.startsWith(start));
 
 /** What "settled" does to a piece the client sent back. */
-export const MARKETING_GIVES_BACK = "the client's piece goes back to the "
-  + "client as it was, your reason kept with it";
+export const MARKETING_GIVES_BACK = "the client's piece goes back to them "
+  + "as it was; your words stay with us";
 
 /** The answers a held row takes and what each does, for its task and its
  * refusal; "" for a row that words answer. */
@@ -92,14 +100,15 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["piece ", "a new version without it, or a new yes"],
   ["pictures ", "filing the intake again once they may be used"],
   ["picture ", BY_HAND],
-  ["sent back ", "a new version of the post"],
+  ["sent back ", "a new version of the post, goOn, or your settled"],
   ["too late ", BY_HAND], ["send ", BY_HAND],
   ["export ", "the new files being exported"],
   ["past allowance ", BY_HAND],
   ["unchanged ", BY_HAND],
   ["maker ", "the maker handing in, or your answer goOn or settled"],
   ["not taken ", BY_HAND],
-  ["held ", BY_HAND], ["unmade ", BY_HAND],
+  ["held ", "your answer with goOn"], ["unmade ", BY_HAND],
+  ["new date ", BY_HAND],
   ["unread ", "their words being read"],
   ["ceiling ", "your answer goOn or settled, or the next period"]] as const;
 

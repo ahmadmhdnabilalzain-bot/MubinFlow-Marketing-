@@ -16,6 +16,11 @@ export type MarketingClientLine = { readonly en: string;
 export type MarketingClientVars = Readonly<Record<string,
   string | number>>;
 
+/** The one line that says where to ask about something left out: every
+ * road that leaves a thing out says this and nothing about a person
+ * (4qp). */
+export const MARKETING_ASK_IN_CHAT = "order.ask-in-chat";
+
 /** English-only lines added after their group's gate (4wa). */
 const HELD: Store = held.lines;
 const AR: Store = { ...ar, ...marketingClientGroupFiles("ar") };

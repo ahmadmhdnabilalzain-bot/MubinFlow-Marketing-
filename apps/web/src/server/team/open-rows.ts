@@ -6,7 +6,8 @@ import {
   marketingRowAtPerson, marketingRowOpen,
 } from "@payroll/engine/marketing";
 import {
-  marketingRowButtons, marketingRowSeen, type MarketingRowButton,
+  marketingRowButtons, marketingRowSeen, marketingRowTells,
+  type MarketingRowButton,
 } from "@payroll/marketing/marketing";
 import { kit } from "../host";
 import type { Seat } from "../seat";
@@ -17,7 +18,9 @@ export type OpenRow = { client: string; subject: string;
   to: string | null;
   order: string | null; at: string; why: string; words: string[];
   /** What was said on it so far; it stays open until it is closed. */
-  said: string | null; seen: string; presses: MarketingRowButton[] };
+  said: string | null; seen: string; presses: MarketingRowButton[];
+  /** Answering it may tell the client. */
+  tells: boolean };
 
 const ORDER = /\b(C-\d{4}-J\d{3}|INT-[\w-]+|J-[\w-]+)/;
 /** Our own matters are filed under this client. */
@@ -31,7 +34,7 @@ const shown = (client: string, a: MarketingAlarm,
   words: [a.words, ...(a.askings ?? []).map((x) => x.words)]
     .filter((x): x is string => Boolean(x)),
   said: a.answer?.words ?? null, seen: marketingRowSeen(a),
-  presses: marketingRowButtons(a) });
+  presses: marketingRowButtons(a), tells: marketingRowTells(a) });
 
 /** The open rows, the oldest first; null when they cannot be read. */
 export async function openRows(seat: Seat): Promise<OpenRow[] | null> {

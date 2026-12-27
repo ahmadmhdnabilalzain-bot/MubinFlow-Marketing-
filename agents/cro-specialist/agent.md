@@ -170,8 +170,8 @@ tools:
     description: Pass or return a version you sign off or approve.
     input_schema: {type: object,properties:{used: *s8,client: *s1,ref: *s9,kind:
       {type: string,enum:[sign-off,approval,release]},decision:{type: string,
-      enum:[pass,return]},openItems: *s26,closes: *s20},required:[client,ref,
-      kind,decision,openItems],additionalProperties: false}
+      enum:[pass,return]},openItems: *s26,closes: *s20,changeMade: *s11},
+      required:[client,ref,kind,decision,openItems],additionalProperties: false}
   - type: custom
     name: release_request
     description: Ask to act outwardly, with what the action would do as its

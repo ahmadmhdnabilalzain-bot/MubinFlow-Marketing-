@@ -45,6 +45,6 @@ export async function answer(f: FormData) {
   const at = (k: string) => String(f.get(k) ?? "");
   const done = await answerRow(seat, { client: at("client"),
     subject: at("subject"), press: at("press"), words: at("words"),
-    seen: at("seen") });
+    seen: at("seen"), forClient: at("forClient") });
   redirect(`/team/queue?${done === "ok" ? "r=ok" : `e=${done}`}`);
 }
