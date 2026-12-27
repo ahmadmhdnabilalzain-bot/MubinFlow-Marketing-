@@ -30,7 +30,7 @@ const TOLD = {
   'concept-bar-talk.mjs': ['concept-bar-talk.mjs', 'unfinished'],
   'concept-edit-talk.mjs': ['concept-edit-talk.mjs', 'unfinished'],
   'concept-talk.mjs': ['concept-talk.mjs', 'unfinished'],
-  'contact-talk.mjs': ['contact-talk.mjs', 'homed'],
+  'contact-talk.mjs': ['contact-talks-file.mjs', 'homed'],
   'copy-review-talk.mjs': ['copy-review-talk.mjs', 'atHome'],
   'film-bar-talk.mjs': ['film-bar-talk.mjs', 'atHome'],
   'gen-loop-talk.mjs': ['gen-loop.mjs', 'atHome'],
