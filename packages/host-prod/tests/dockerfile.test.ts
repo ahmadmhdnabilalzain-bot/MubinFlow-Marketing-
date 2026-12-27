@@ -131,7 +131,9 @@ describe("production start and the jobs folder", () => {
     writeFileSync(path.join(bin, "node"),
       '#!/bin/sh\necho "jobs=$MF_JOBS_ROOT"\n', { mode: 0o755 });
     return spawnSync("sh", [start], { encoding: "utf8", env: {
-      PATH: `${bin}:${process.env["PATH"]}`, MF_JOBS_ROOT: jobs } });
+      PATH: `${bin}:${process.env["PATH"]}`, MF_JOBS_ROOT: jobs,
+      MARKETING_ZIPS_DIR: path.join(bin, "zips"),
+      MARKETING_BUILDS_DIR: path.join(bin, "builds") } });
   };
   it("makes the given folder and hands it to the host", () => {
     const dir = path.join(mkdtempSync(path.join(tmpdir(), "jobs-")), "j");
@@ -243,4 +245,29 @@ describe("GPU studio Dockerfile", () => {
       .filter((f) => !copied.includes(f));
     expect(missing).toEqual([]);
   });
+});
+
+describe("production start and the kept files", () => {
+  const start = fileURLToPath(new URL("../deploy/start.sh",
+    import.meta.url));
+  const run = (name: string, value: string) => {
+    const bin = mkdtempSync(path.join(tmpdir(), "start-"));
+    writeFileSync(path.join(bin, "node"),
+      `#!/bin/sh\necho "kept=$${name}"\n`, { mode: 0o755 });
+    return spawnSync("sh", [start], { encoding: "utf8", env: {
+      PATH: `${bin}:${process.env["PATH"]}`,
+      MF_JOBS_ROOT: path.join(bin, "jobs"),
+      MARKETING_ZIPS_DIR: path.join(bin, "zips"),
+      MARKETING_BUILDS_DIR: path.join(bin, "builds"), [name]: value } });
+  };
+  it.each(["MARKETING_ZIPS_DIR", "MARKETING_BUILDS_DIR"])(
+    "%s: handed on when absolute, refused when relative", (name) => {
+      const dir = path.join(mkdtempSync(path.join(tmpdir(), "kept-")), "k");
+      const ok = run(name, dir);
+      expect(ok.status, ok.stderr).toBe(0);
+      expect(ok.stdout).toContain(`kept=${dir}`);
+      const no = run(name, "kept-here");
+      expect(no.status).not.toBe(0);
+      expect(no.stderr).toMatch(new RegExp(`${name}.*absolute`));
+    });
 });

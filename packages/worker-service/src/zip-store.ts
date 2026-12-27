@@ -1,21 +1,19 @@
-// Where a delivered zip is kept (LEDGER 4qt): a folder on the host's
-// own disk, one file for each zip, named by its sha256, so a zip is
-// kept once however often it is delivered and a read can prove it is
-// the bytes the delivery record names. Not a temp folder: the folder
-// is MARKETING_ZIPS_DIR, or `zips` in the run folder. The reference
-// the delivery record keeps is `zips/<client>/<sha256>.zip`.
+// Where a delivered zip is kept (LEDGER 4qt): the kept zips folder, one
+// file for each zip, named by its sha256, so a zip is kept once however
+// often it is delivered and a read can prove it is the bytes the delivery
+// record names. The reference the delivery record keeps is
+// `zips/<client>/<sha256>.zip`.
 import { createHash } from "node:crypto";
 import {
   existsSync, mkdirSync, readFileSync, renameSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { keptFolder } from "./kept-folder";
 
 const CLIENT = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
 const REF = /^zips\/([A-Za-z0-9][A-Za-z0-9_.-]{0,79})\/([0-9a-f]{64})\.zip$/;
 
-const root = () => process.env["MARKETING_ZIPS_DIR"]
-  ?? path.join(process.env["MARKETING_RUN_FOLDER"] ?? process.cwd(),
-    "zips");
+const root = () => keptFolder("MARKETING_ZIPS_DIR");
 const sha = (b: Uint8Array) => createHash("sha256").update(b)
   .digest("hex");
 

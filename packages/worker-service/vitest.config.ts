@@ -1,4 +1,6 @@
 import { configDefaults, defineConfig } from "vitest/config";
+import { keptFolders }
+  from "../../tools/lib/test-kept-folders.mjs";
 
 // The service tests drive a whole pilot on real timers and leases:
 // run in parallel with each other they starve one another of CPU and
@@ -10,5 +12,7 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, ".claude/**"],
     fileParallelism: false, globalSetup: ["./tests/fresh-setup.ts"],
     // no test waits more than the longest walk (about a minute alone)
-    testTimeout: 150_000 },
+    testTimeout: 150_000,
+    // the folders the server and the web app share
+    env: keptFolders() },
 });

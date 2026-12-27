@@ -1057,7 +1057,7 @@
       "previewTitle": "مجموعة تغييراتك",
       "intro": "ما وجدناه في {site}، الأهم أولاً.",
       "preparing": "ما زلنا نُعدّها. سنراسلك عندما تصبح جاهزة.",
-      "downloadPack": "Download your pack",
+      "download": "Download your files",
       "approvedByClient": "اعتمدتها أنت.",
       "approvedBySilence": "اعتُمدت بعد {hours} ساعة من الصمت.",
       "silence": "إن لم تردّ خلال {hours} ساعة اعتمدناها.",
