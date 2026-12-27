@@ -74,12 +74,12 @@ function keptSeer(see, fileOf) {
 }
 
 /** `make(c, o, w, words, id, take)` pays the picture maker;
- * `finish(c, o, id, w, r)` lays the picture out. `cover(c, o, w)`: a picture drawn from the client's
- * own screens, or nothing. `scenes(c, o, w, cover, keep, pin)`: the
- * pictures of the slides that carry their own. `monitors(c, o)`: { desktop,
- * see } of the screens laid on photographed monitors. `chosen(c, o, w)`:
- * the take locked as the cover, or null. `standIns`: may a
- * labelled stand-in pass as a piece? */
+ * `finish(c, o, id, w, r)` lays the picture out. `cover(c, o, w)`: a
+ * picture drawn from the client's own screens, or nothing.
+ * `scenes(c, o, w, cover, keep, pin)`: the pictures of the slides that
+ * carry their own. `monitors(c, o)`: { desktop, see } of the screens laid
+ * on photographed monitors. `chosen(c, o, w)`: the take locked as the
+ * cover, or null. `standIns`: may a labelled stand-in pass as a piece? */
 export function pictureSteps({ make, finish, dir, standIns, cover,
   scenes, monitors, chosen, own }) {
   const picture = async (c, o, id, w, pre) => {
