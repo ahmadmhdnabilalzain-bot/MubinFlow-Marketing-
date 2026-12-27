@@ -10,6 +10,7 @@ import { mock, test } from 'node:test';
 import { generate } from './lib/gen-loop.mjs';
 import { config, fakeModel, job } from './lib/gen-loop-testkit.mjs';
 import { had, ruled } from './lib/had-testkit.mjs';
+import { placeNow } from './lib/paid-place.mjs';
 import { openGate } from './lib/pre-make.mjs';
 
 /** Minutes after the first run at which the order is run again. */
@@ -80,14 +81,20 @@ function scene({ seats, ends, triesOut = false }) {
     const what = job({ kind: 'picture', madeBy: 'web-developer',
       premakeConfig: openGate(), ...(take
         ? { shelf: { dir: path.join(dir, 'shelf'), take } } : {}) });
+    // the paid door, as the roads meet it: a purchase is filed under its
+    // place before it is sent, and the same place asked again collects it
+    const bought = new Map();
     const once = () => generate(what, { config: config(false),
       model: fakeModel(over), folder: { dir, job: 'INT-crash' },
       render: async () => {
         alive();
-        w.renders += 1;
+        const place = placeNow();
+        assert.ok(place, 'a render with no place could be bought twice');
+        if (!bought.has(place)) bought.set(place, w.renders += 1);
+        const n = bought.get(place);
         state.pending = true;
-        return { content: `made ${w.renders}`, model: 'm', files: [{
-          name: 'x.png', bytes: Buffer.from(`x${w.renders}`) }] };
+        return { content: `made ${n}`, model: 'm', files: [{
+          name: 'x.png', bytes: Buffer.from(`x${n}`) }] };
       } }).then(() => 'delivered', (e) => `held: ${e.message}`);
     let died = false;
     try {
