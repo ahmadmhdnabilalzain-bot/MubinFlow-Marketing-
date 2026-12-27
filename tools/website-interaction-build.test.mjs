@@ -111,7 +111,8 @@ const trialRun = (t, score, code) => {
   const ask = async (r) => {
     const say = (text) => ({ text, costUsd: 0 });
     if (r.task.startsWith('These are frames')) {
-      return say(JSON.stringify({ score, adjustments: [{ what: 'flat',
+      return say(JSON.stringify({ words: 'My verdict.', score,
+        adjustments: [{ what: 'flat',
         where: 'press', rule: 'idea' }] }));
     }
     if (r.task.startsWith('Rule on')) {
@@ -169,7 +170,8 @@ test('pages spent on a ruling: not kept, a held row; a later build hands '
   const ask = async (r) => {
     const say = (text) => ({ text, costUsd: 0 });
     if (r.task.startsWith('These are frames')) {
-      return say(JSON.stringify({ score, adjustments: [{ what: 'flat',
+      return say(JSON.stringify({ words: 'My verdict.', score,
+        adjustments: [{ what: 'flat',
         where: 'press', rule: 'idea' }] }));
     }
     if (r.task.startsWith('Rule on')) return say(ruled(RULING, false));
@@ -209,7 +211,8 @@ test('the director says no to the ruled page: the step refuses and buys '
   const ask = async (r) => {
     const say = (text) => ({ text, costUsd: 0 });
     if (r.task.startsWith('These are frames')) {
-      return say(JSON.stringify({ score: 70, adjustments: [{ what: 'flat',
+      return say(JSON.stringify({ words: 'My verdict.', score: 70,
+        adjustments: [{ what: 'flat',
         where: 'press', rule: 'idea' }] }));
     }
     if (r.task.startsWith('Rule on')) {
@@ -250,7 +253,8 @@ test('planted: after the ruling only a comment changes: the words go to '
   const ask = async (r) => {
     const say = (text) => ({ text, costUsd: 0 });
     if (r.task.startsWith('These are frames')) {
-      return say(JSON.stringify({ score: 70, adjustments: [{ what: 'flat',
+      return say(JSON.stringify({ words: 'My verdict.', score: 70,
+        adjustments: [{ what: 'flat',
         where: 'press', rule: 'idea' }] }));
     }
     if (r.task.startsWith('Rule on')) {

@@ -21,9 +21,10 @@ function floor(t, reply) {
     asked.push({ role, task });
     return reply(task);
   } });
-  const judge = (n, open, words) => marketingTalkJudged(shelf, { id: 'f1',
-    client: 'c', channel: 'floor-judge', opener: 'creative-director',
-    answerer: 'web-developer', at: `2026-01-0${n}T00:00:00Z`, open, words,
+  const judge = (n, open, words, at = `2026-01-0${n}T00:00:00Z`) =>
+    marketingTalkJudged(shelf, { id: 'f1', client: 'c',
+    channel: 'floor-judge', opener: 'creative-director',
+    answerer: 'web-developer', at, open, words,
     event: `the piece, round ${n}, was made` }, seats);
   return { judge, asked, shelf, seats };
 }
@@ -49,8 +50,12 @@ test('a silent maker is asked three times, then held', async (t) => {
   const got = await s.judge(2, null, 'It breathes now.');
   assert.equal(s.asked.length, 3);
   assert.ok(held(got));
-  await s.judge(3, null, 'It breathes now.');
+  // nine minutes on it is not due: nobody is asked
+  await s.judge(3, null, 'It breathes now.', '2026-01-02T00:09:00Z');
   assert.equal(s.asked.length, 3);
+  // past its time the silent maker is asked once, and no more that pass
+  await s.judge(3, null, 'It breathes now.', '2026-01-02T00:11:00Z');
+  assert.equal(s.asked.length, 4);
 });
 
 test('each asking is filed before it is made', async (t) => {

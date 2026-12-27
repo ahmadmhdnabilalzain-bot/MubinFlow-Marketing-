@@ -13,6 +13,8 @@ import { adsShownKey } from "../src/ads-preview";
 import type {
   AdsAct, AdsBuilt, AdsConfig, AdsLinked, AdsPlan, AdsPlatform, AdsPorts,
 } from "../src/ads-ports";
+import { adShown, moneyShown } from "../src/ads-mark";
+import type { AdsState } from "../src/ads-order";
 
 export const C = "demo-bakery", ORDER = "o1";
 export const START = "2026-12-01T09:00:00.000Z";
@@ -55,14 +57,24 @@ export function rig(o: Opt = {}) {
   const st = { linked: [] as AdsLinked[], acts: [] as AdsAct[],
     pay: o.pay ?? true, regulated: o.regulated ?? false,
     form: ("form" in o ? o.form : FORM) as MarketingAdsForm | undefined,
-    shows: 0, rounds: 0 };
+    shows: 0, rounds: 0,
+    bytes: undefined as string | undefined,
+    /** Tiktok's own file, where it has one. */
+    other: undefined as string | undefined,
+    /** The next build dies once its campaign is made. */
+    crash: false, sent: [] as string[] };
   const writer = (platform: AdsPlatform) => ({
-    build: async (_c: string, _o: string, p: AdsPlan["platforms"][number]) => {
+    build: async (_c: string, _o: string, p: AdsPlan["platforms"][number],
+      ads: { print?: string }[]) => {
       log.push(`build:${platform}`);
+      if (ads[0]?.print) st.sent.push(`${platform}:${ads[0].print}`);
+      if (st.crash) { st.crash = false; throw new Error("killed"); }
       if (o.limitAed !== undefined && p.totalAed > o.limitAed) {
         return { ok: false as const, why: "above the account's limit" };
       }
-      const built = { platform, campaignId: `${platform}-c1`,
+      const n = (p as { remake?: number }).remake;
+      const built = { platform,
+        campaignId: `${platform}-c1${n ? `-r${n}` : ""}`,
         status: (o.startsOnBuild ? "active" : "paused") as "paused",
         dailyAed: p.dailyAed, totalAed: p.totalAed } satisfies AdsBuilt;
       return { ok: true as const, built };
@@ -87,10 +99,15 @@ export function rig(o: Opt = {}) {
       return { link: `https://app.example/preview/${plan.id}`,
         creatives: plan.platforms.map((x) => ({ id: `cr-${x.platform}`,
           platform: x.platform,
-          text: { en: "Fresh bread", ar: "خبز طازج" } })) };
+          text: { en: "Fresh bread", ar: "خبز طازج" },
+          ...((x.platform === "meta" ? st.bytes : st.other) ? { media: {
+            kind: "image" as const, file: `files/c/${x.platform}.jpg` } }
+            : {}) })) };
     }, acts: async () => st.acts,
     revise: async () => st.rounds >= 2 ? { ok: false,
       why: "the two rounds are used" } : { ok: true, round: ++st.rounds } },
+    mediaPrint: async (_c, file) => (file.includes("tiktok")
+      ? st.other : st.bytes) || undefined,
     writers,
     run: { spend: async () => ({ spentAed: 0, results: 0 }),
       pause: async () => {}, totals: async () => ({ spendAed: 0, reach: 100,
@@ -113,7 +130,19 @@ export function rig(o: Opt = {}) {
   /** The client's messages, as the outbox holds them. */
   const msgs = async () => (await records.list<{ en: string; ar: string }>(
     "client-message")).map((x) => x.value);
-  return { ports, st, log, tick, pay, act, records, e, msgs };
+  const state = async () => (await records.get<AdsState>("ads-order",
+    `${C}/${ORDER}`))!;
+  /** The yes the page as it now stands would send. */
+  const yes = async (creative: string) => act({ kind: "approve-creative",
+    creative, shown: adShown((await state()).creatives[creative]!) });
+  const yesMoney = async (when: string) => {
+    const s = await state();
+    act({ kind: "approve-money", plan: s.plan!.id, at: when,
+      totalAed: s.plan!.totalAed,
+      shown: moneyShown(Object.values(s.creatives))! });
+  };
+  return { ports, st, log, tick, pay, act, yes, yesMoney, state, records, e,
+    msgs };
 }
 
 /** An hour count after the start, as an instant. */

@@ -118,6 +118,15 @@ const held = (r: CouncilRun, id: string) => new Hold(`the failure budget `
 type Reader<T> = (m: MarketingCouncilMember,
   a: MarketingCouncilAnswer) => T;
 
+const readable = (read: () => unknown): boolean => {
+  try {
+    read();
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 /** One member's answer, read by `read`. A wrong shape or a missed
  * reading check is asked once more with the exact problem; a second
  * failure is the member's failure. Whatever `read` throws is such a
@@ -129,7 +138,8 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
     const seen = seenBy(member, r.arabic, system, prompt);
     const a = await Promise.race([member.ask({ phase, ...seen,
       signal: r.ctl.signal,
-      retry: () => retryAllowed(r, member.id) }),
+      retry: () => retryAllowed(r, member.id),
+      takes: (got) => readable(() => read(member, got)) }),
     late(r.ctl.signal)]);
     spend(r, member.id, a);
     const files = r.read.get(member.id) ?? new Set<string>();

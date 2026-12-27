@@ -10,6 +10,7 @@
 // of what comes back is measured, not assumed; the clip's rights line
 // stays with the film's record. Every call is a port of `d`; tests
 // replace them; ./social-genfilm-ports.mjs holds the real ones.
+import { writeAtomic } from './atomic-write.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
 import { overLong } from './client-bounds.mjs';
 import { keptFrames } from './film-cut-rate.mjs';
@@ -84,7 +85,7 @@ export async function restyleFilm({ film, files, plate, id, dir, d,
       seconds, ratio: shape.made,
       ...(film.mode === 'motion' ? { plate } : {}) });
     const out = path.join(dir, `${id}.mp4`);
-    fs.writeFileSync(out, got.bytes);
+    writeAtomic(out, got.bytes);
     const kept = await keptFrames({ source: clip.path, out, seconds, d })
       .catch((e) => { throw new Error(`${e.message} (the call cost `
         + `USD ${got.costUsd ?? 0}; the result is kept at ${out})`); });

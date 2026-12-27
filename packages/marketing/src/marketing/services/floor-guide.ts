@@ -43,6 +43,7 @@ import { floorSentBack,
 import {
   FloorTalks, FLOOR_RULER_SYSTEM, type FloorTalkAsk,
 } from "./floor-guide-talks";
+import { FloorSilent } from "./floor-guide-resume";
 import { FloorBudget } from "./floor-guide-guard";
 import {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
@@ -206,6 +207,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   let draft: MarketingFloorDraft;
   let said: string;
   try { ({ draft, said } = await drafted(i, study, back, w)); } catch (e) {
+    if (e instanceof FloorSilent) talks.unheard();
     r.problems.push(`the writer gave no usable answer: ${String(e)}`);
     return { next: "held", why: r.problems[0] as string };
   }
@@ -244,6 +246,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     draft = talks.apply(draft);
     r.refused = sent.filter((v) => talks.refusedOpen(v.id));
   } catch (e) {
+    if (e instanceof FloorSilent) talks.unheard();
     r.problems.push(`the check gave no usable answer: ${String(e)}`);
     return { next: "held", why: r.problems.at(-1) as string };
   }
@@ -278,9 +281,10 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   const known = new Map<string, string>();
   let back: FloorBack | undefined;
   const cost = () => rounds.reduce((t, r) => t + r.costUsd, 0);
-  const talks = new FloorTalks(i.now ?? (() => new Date().toISOString()));
+  const talks = new FloorTalks(i.now ?? (() => new Date().toISOString()),
+    i.partsDir);
   const held = (why: string): MarketingFloorGuidelinesRun => ({
-    status: "held", rounds, costUsd: cost(), talks: talks.all(),
+    status: "held", rounds, costUsd: cost(), talks: talks.record(),
     why: talks.open().length === 0 ? why
       : `${why}; not confirmed, talks still open: ${talks.stuck()}` });
   let sent = 0;
@@ -325,5 +329,5 @@ function accept(i: MarketingFloorGuidelinesIn, study: MarketingFloorStudy,
   const files = marketingWriteFloorGuidelines(i.root, guidelines,
     i.floorDir ?? MARKETING_FLOOR_DIR);
   return { status: "accepted", guidelines, rounds, costUsd: cost, files,
-    talks: talks.all() };
+    talks: talks.record() };
 }

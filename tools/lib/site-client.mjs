@@ -63,11 +63,30 @@ function waitingDoc(file, order, artifact, mark) {
       byLanguage(artifact, JSON.parse(raw).body)) };
 }
 
+/** The version the client last approved, or nothing: it stays theirs to
+ * read while a newer one waits. */
+function approvedDoc(file, order, artifact) {
+  // only the copy kept at the client's own yes: any other file may have
+  // been written over by a version they never saw
+  const kept = order.clientApproved?.[artifact];
+  if (!kept) return {};
+  // any fault costs this one document its "approved", nothing else
+  try {
+    const at = path.resolve(path.dirname(path.resolve(file)), kept.file);
+    const raw = fs.readFileSync(waitFile(file, order, at), 'utf8');
+    const print = createHash('sha256').update(raw).digest('hex');
+    if (print !== kept.print) return { approvedFault: true };
+    return { approved: { version: kept.version, ...contentOf(artifact,
+      byLanguage(artifact, JSON.parse(raw).body)) } };
+  } catch { return { approvedFault: true }; }
+}
+
 function docState(file, order, step, artifact) {
   const due = step.due.find((d) => d.artifact === artifact);
   if (due) {
-    return waitingDoc(file, order, artifact,
-      order.awaiting.find((a) => a.artifact === artifact));
+    return { ...waitingDoc(file, order, artifact,
+      order.awaiting.find((a) => a.artifact === artifact)),
+    ...approvedDoc(file, order, artifact) };
   }
   if (step.approved.includes(artifact)) {
     return { artifact, state: 'approved' };

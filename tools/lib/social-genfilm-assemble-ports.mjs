@@ -4,6 +4,7 @@
 // faster-whisper words -> pysubs2 ASS -> burned in by ffmpeg, the film's
 // own sound copied). `o.words` replaces the transcription by a saved
 // word list (tests and offline proofs only). Run under tsx.
+import { wholeOutput } from './atomic-write.mjs';
 import { FPS } from './social-genfilm-rules.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
@@ -18,8 +19,8 @@ import { FONTS_DIR, RATIOS, ratioOf } from './captions-spec.mjs';
 
 const root = new URL('../../', import.meta.url).href;
 const ffmpeg = (args) => {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
-    { encoding: 'utf8' });
+  const r = wholeOutput(args, (a) => spawnSync('ffmpeg',
+    ['-y', '-v', 'error', ...a], { encoding: 'utf8' }));
   if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
 };
 const esc = (p) => p.replace(/\\/g, '\\\\').replace(/:/g, '\\:')

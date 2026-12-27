@@ -1,7 +1,7 @@
 // What the signed-in door refuses before it writes a client's act on an
 // ad (LEDGER 4un): an approval covers the version the page showed, and
 // words at the platform are not changed.
-import { adChanging, adMark } from "./ads-mark";
+import { adChanging, adShown, moneyShown } from "./ads-mark";
 import { COLL, type AdsState } from "./ads-order";
 import { adsActsOf } from "./ads-preview";
 import type { AdsAct } from "./ads-ports";
@@ -12,9 +12,13 @@ export type AdsRefusal = "changing" | "changed" | "already made";
 export async function adActRefusal(records: JobEnv["records"],
   client: string, order: string, a: { kind: AdsAct["kind"];
     creative?: string; shown?: string }): Promise<AdsRefusal | null> {
-  if (a.kind !== "approve-creative" && a.kind !== "revise") return null;
+  if (a.kind === "edit") return null;
   const s = await records.get<AdsState>(COLL,
     `${client}/${order}`);
+  if (a.kind === "approve-money") {
+    const saw = s ? moneyShown(Object.values(s.creatives)) : undefined;
+    return saw === undefined || a.shown === saw ? null : "changed";
+  }
   const c = s?.creatives[a.creative!];
   if (a.kind === "revise") {
     return c && s.built[c.creative.platform] ? "already made" : null;
@@ -23,5 +27,5 @@ export async function adActRefusal(records: JobEnv["records"],
   if (adChanging(s, await adsActsOf(records, client, order), a.creative!)) {
     return "changing";
   }
-  return a.shown === adMark(c.creative, c.rounds) ? null : "changed";
+  return a.shown === adShown(c) ? null : "changed";
 }

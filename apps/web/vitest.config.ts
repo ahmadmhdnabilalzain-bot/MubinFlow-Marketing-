@@ -11,5 +11,6 @@ export default defineConfig({
     // seconds alone, past the default five on a busy machine
     testTimeout: 30_000,
     exclude: [...configDefaults.exclude, ".claude/**"],
+    globalSetup: "tests/root-clean.ts",
     fileParallelism: false },
 });

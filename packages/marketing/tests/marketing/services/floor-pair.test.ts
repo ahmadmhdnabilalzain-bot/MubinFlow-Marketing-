@@ -1,6 +1,7 @@
 // The effect pair judge (LEDGER 4nh): a live effect beside a rival's
 // nearest piece, judged blind, compared in code by the contract.
 import { describe, expect, it } from "vitest";
+import { marketingTalkMemory } from "@payroll/engine/marketing";
 import {
   MARKETING_EFFECT_POINTS, marketingEffectPairJudge,
   marketingEffectPairParse, marketingEffectPairTask, marketingWrapLines,
@@ -24,7 +25,8 @@ function deps(o: number, r: number, oursFirst = true, calls: unknown[] = []):
         verdict: "one sentence" }), costUsd: 0.1, model: "claude-opus-5-5" };
     } };
 }
-const input = { effect: "orb", round: 1, ours: [png("o1"), png("o2")],
+const input = { job: "INT-effects", effect: "orb", round: 1,
+  ours: [png("o1"), png("o2")],
   theirs: [png("t1")], rival: { id: "horizonx", name: "HorizonX",
     piece: "tools-plasma-orb", url: "https://horizonx.so/tools" } };
 
@@ -121,5 +123,18 @@ describe("a judge's long reason", () => {
     const v = await marketingEffectPairJudge(d, input);
     expect(v.reasons.ours.join(" ")).toBe(long);
     expect(v.reasons.rival.join(" ")).toBe(long);
+  });
+});
+
+describe("the pair judge's talk", () => {
+  it("is each order's own, and needs the order", async () => {
+    const d = { ...deps(5, 8), talks: marketingTalkMemory() };
+    const of = (job: string) => marketingEffectPairJudge(d,
+      { ...input, job, words: `I made it for ${job}.` });
+    const one = await of("C-0001-J001");
+    const two = await of("C-0001-J002");
+    expect(two.talk!.id).not.toBe(one.talk!.id);
+    expect(JSON.stringify(two.talk)).not.toContain("C-0001-J001");
+    await expect(of("")).rejects.toThrow("job");
   });
 });

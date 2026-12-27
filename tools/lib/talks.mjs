@@ -25,16 +25,19 @@
 // A seat that has not acted yet answers LATER (null): the talk is kept
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
+import { asTalk, setKeepable } from './paid-held.mjs';
 import { objectOf } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { printOf } from './ask-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { fileSaid, onFile } from './work-print.mjs';
 import { readAs, writeRead } from './file-lock.mjs';
 import { leaseTalk } from './talk-lease.mjs';
 import { parseJson } from './own-record.mjs';
+import { spokenOf, unsaid } from './said-words.mjs';
 import { carryOut, confirmHad, failedTries, ruling, silentHeld }
   from './talk-ruling.mjs';
 import { due, woken } from './talk-due.mjs';
@@ -184,11 +187,20 @@ export function haveOf(reply) {
  * and a side's yes are kept: after anything else, asking again must reach
  * the seat (a kept no would be replayed on a released talk). */
 export function keepable(asked, answer) {
+  // an opener's reading of an answer is settled or not, in its own words
+  if (asked.includes('{"settled":true|false')) {
+    try {
+      const o = JSON.parse(/\{[\s\S]*\}/.exec(answer)[0]);
+      return typeof o.settled === 'boolean';
+    } catch { return false; }
+  }
   if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
   if (!asked.includes(HAVE_ASK)) return true;
   const h = haveOf(answer);
   return h.confirmed && !h.unread && h.words !== '';
 }
+
+setKeepable(keepable);
 
 export const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
@@ -209,7 +221,52 @@ const moved = (t, spec) => !unsettled(t)
     || (spec.handed !== undefined && !t.turns.some((x) => x.kind === 'event'
       && x.text === words(spec.handed, 'the event'))));
 
+/** The print of the work a talk is about, or null where it names none. */
+const workPrint = (spec) => {
+  // called on the spec: some of these read their own object, and a road
+  // that only takes a talk up may hold no work to read
+  let work;
+  try {
+    work = spec.material?.() ?? spec.work?.() ?? spec.shown?.();
+  } catch (e) {
+    if (!(e instanceof TypeError)) throw e;
+  }
+  return work === undefined ? null : printOf(work);
+};
+
+/** Puts the work's print on a confirmed talk; true where it changed. */
+const stamp = (talks, i, spec) => {
+  const print = talks[i].state === 'confirmed' ? workPrint(spec) : null;
+  if (!print || talks[i].settledOn === print) return false;
+  talks[i] = { ...talks[i], settledOn: print };
+  // the copy is still the list's talk: it keeps the list's home
+  fromList(talks, talks[i]);
+  return true;
+};
+
+/** True where the call brings an answer the talk does not hold. */
+const saysNew = (t, spec) => spec.answer !== undefined && !t.turns.some(
+  (u) => u.text === words(spec.answer, 'answer'));
+
+/** The talk that settled this very work, asked the same, or -1: finished
+ * work, with nothing new said about it, gets no new number. A new fact, or
+ * a finding the caller says is `found`, is put in a talk of its own. */
+const settledOver = (talks, spec) => {
+  if (spec.fact || spec.found) return -1;
+  const base = spec.id.replace(/#\d+$/, '');
+  const i = talks.findLastIndex((t) => t.id === base
+    || t.id.startsWith(`${base}#`));
+  const last = talks[i];
+  if (!last?.settledOn) return -1;
+  return !unsettled(last) && last.settledOn === workPrint(spec)
+    && !saysNew(last, spec)
+    && (spec.about === undefined || last.question === spec.about.trim())
+    ? i : -1;
+};
+
 async function opened(r, talks, spec, at) {
+  const done = settledOver(talks, spec);
+  if (done >= 0) return done;
   const same = talks.filter((t) => t.id === spec.id
     || t.id.startsWith(`${spec.id}#`));
   const last = same.at(-1);
@@ -280,14 +337,30 @@ async function move(r, t, spec, at, file) {
     const said = await spec.again(t.turns.at(-1).text, t);
     return said === LATER ? LATER : answerOf(r, t, said, at);
   }
-  const v = await spec.read(t, t.answer);
+  // a silent asker is read again only when the clock has woken it
+  if (silentHeld(t)) return LATER;
+  let v = await asTalk(() => spec.read(t, t.answer), t);
+  // a reply with no words of its own is asked once more
+  if (typeof v?.settled === 'boolean' && spokenOf(v) === undefined) {
+    const more = await asTalk(() => spec.read(t, t.answer,
+      { wordsWanted: true }), t);
+    // a reader of one call a run: what it gave is what there is
+    if (more !== LATER) v = more;
+  }
   if (v === LATER) return LATER;
   if (typeof v?.settled !== 'boolean') {
     throw new Error('talk: the opener did not say settled or not');
   }
+  const said = spokenOf(v);
+  // still none: the seat is silent, and code settles nothing for it
+  if (said === undefined) {
+    await file(unsaid(t, t.asker, at()));
+    return LATER;
+  }
   return v.settled
-    ? r.marketingTalkConfirm(t, t.asker, words(v.words, t.asker), at())
-    : r.marketingTalkAgain(t, t.asker, words(v.words, t.asker), at());
+    ? r.marketingTalkConfirm(t, t.asker, words(said, t.asker), at())
+    : r.marketingTalkAgain(t, t.asker, words(said, t.asker),
+      at());
 }
 
 /** Runs one talk as far as its seats act, to its confirmation. It is
@@ -335,6 +408,8 @@ async function settled(talks, spec, at) {
     // a row on the order in memory is saved with it
     if (told(talks[i], spec)) await spec.save?.();
   }
+  // the work may have moved since the move that confirmed it
+  if (stamp(talks, i, spec)) await kept(talks, i, spec);
   return talks[i];
 
   async function moves() {
@@ -349,6 +424,7 @@ async function settled(talks, spec, at) {
       if (spec.rounds && !m.talk.ruler && again >= spec.rounds) {
         talks[i] = r.marketingTalkRaise(m.talk).talk;
       }
+      stamp(talks, i, spec);
       await kept(talks, i, spec);
       if (m.stop) throw new Error(m.stop);
       if (m.held) break;

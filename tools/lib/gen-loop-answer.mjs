@@ -20,7 +20,8 @@ export async function readAnswer(ask, task, read) {
   let now = task;
   for (let n = 0; ; n += 1) {
     let text;
-    try { text = await ask(now); } catch (e) {
+    // the paid door files only what this reader takes
+    try { text = await ask(now, read); } catch (e) {
       if (!broke(e) || n === ANSWER_REPAIRS) throw e;
       now = rewordTask(task, e);
       continue;

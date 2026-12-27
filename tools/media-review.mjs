@@ -5,6 +5,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/media-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
 //     --maker <agent whose work this is> --piece <name of the piece>
+//     --order <the job's order file>
 //     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md
@@ -370,6 +371,14 @@ export async function main(argv = process.argv.slice(2), d = {}) {
     throw new Error(`run it with node --import tsx: ${e.message}`);
   });
   const a = parseArgs(argv);
+  // no order, no home for a held row: refused before anything is bought
+  if (!a.order) {
+    console.error('media-review: name the order with --order <the job\'s '
+      + 'order file>; a review with no order can hold nothing, so nothing '
+      + 'was asked');
+    process.exitCode = 1;
+    return;
+  }
   const met = alreadyConfirmed(a);
   if (met) {
     console.log(`already confirmed (${met}): nothing was asked`);

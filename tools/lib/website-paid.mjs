@@ -4,6 +4,7 @@
 // review, a restart or a passing fault replays them. A finished make
 // keeps them until the order holds its record (a stop while filing
 // never buys it twice); an answer our own code refuses clears them.
+import { writeAtomic } from './atomic-write.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +36,7 @@ function store(orderFile, step) {
     write(key, value, bytes) {
       fs.mkdirSync(folder(), { recursive: true });
       if (bytes) {
-        fs.writeFileSync(at(key, 'bin'), bytes);
+        writeAtomic(at(key, 'bin'), bytes);
         value = { ...value, sha: paidPrint(bytes) };
       }
       fs.writeFileSync(`${at(key, 'json')}.tmp`, JSON.stringify(value));

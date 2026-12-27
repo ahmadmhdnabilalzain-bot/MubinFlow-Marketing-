@@ -16,6 +16,9 @@ vi.mock("../src/server/seat", () => ({
     signer: { userId: "u" } }),
   currentSeat: async () => h.out ? null
     : { reader: "client", client: "c1" } }));
+// the release door is hand-out.test's subject, not this file's
+vi.mock("../src/server/release-ref", () => ({
+  handOut: async () => "clean" }));
 vi.mock("../src/server/services", () => ({ services: async () => ({}) }));
 vi.mock("../src/server/data/help", () => ({
   helpRaise: async () => ({ ok: false }) }));

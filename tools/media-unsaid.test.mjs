@@ -63,20 +63,25 @@ test('a score, a heading or "N/A" names nothing', () => {
   assert.equal(saysNothing('The logo is cut.\nVerdict: returned'), false);
 });
 
-test('with no order the row lies beside the review', async () => {
+test('with no order nothing is asked: the run is refused', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'unsaid-own-'));
   process.env.MF_JOBS_ROOT = dir;
   process.env.MF_SPEND_ROOT = path.join(dir, 'spend');
   fs.writeFileSync(path.join(dir, 'task.md'), 'Judge it.');
   fs.writeFileSync(path.join(dir, 'a.png'), 'take one');
-  const ask = async () => ({ text: 'Verdict: returned', costUsd: 0,
-    model: 'claude-opus-5-6', units: { tokensIn: 1, tokensOut: 1 } });
-  await main(['--role', 'creative-director', '--maker', 'film-editor',
-    '--task', path.join(dir, 'task.md'), '--out', path.join(dir, 'r.md'),
-    '--job', 'J1', '--step', 'pictures', '--piece', 'p1', '--media',
-    path.join(dir, 'a.png')], { ask });
+  let asked = 0;
+  const ask = async () => { asked += 1; return {}; };
+  const { error } = console;
+  const said = [];
+  console.error = (x) => said.push(x);
+  try {
+    await main(['--role', 'creative-director', '--maker', 'film-editor',
+      '--task', path.join(dir, 'task.md'), '--out', path.join(dir, 'r.md'),
+      '--job', 'J1', '--step', 'pictures', '--piece', 'p1', '--media',
+      path.join(dir, 'a.png')], { ask });
+  } finally { console.error = error; }
+  assert.equal(process.exitCode, 1);
   process.exitCode = 0;
-  const held = JSON.parse(fs.readFileSync(path.join(dir, 'held.json'),
-    'utf8'));
-  assert.match(JSON.stringify(held), /named nothing to change/);
+  assert.equal(asked, 0);
+  assert.match(said.join(' '), /--order/);
 });

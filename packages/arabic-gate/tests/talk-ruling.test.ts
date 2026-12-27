@@ -9,6 +9,7 @@ import { marketingArabicApproved, type MarketingApprovalDeps }
 import {
   MarketingArabicRecord, marketingArabicRecordProblems,
 } from "../src/record";
+import { ArabicTalks } from "../src/talks";
 import {
   CLEAN, failing, LINES, obeys, PASS, rewrite, seat,
 } from "./kit";
@@ -141,4 +142,29 @@ describe("a ruling that the text does not stand", () => {
       expect(marketingTalkDue(t)).toBe(true);
       expect(t.turns!.map((x) => x.text).join()).not.toContain("stays out");
     });
+});
+
+describe("a \"stands\" given to the writer's question", () => {
+  it("lifts nothing: the ruler is asked to take it back", async () => {
+    const talks = new ArabicTalks("t", NOW, marketingTalkMemory());
+    for (let n = 0; n < 4; n += 1) {
+      await talks.verdict("editor", "line a is wrong", `Still wrong ${n}.`);
+      await talks.answer(`I changed it ${n}.`);
+    }
+    const writer = seat("writer", "sonnet", []);
+    let receipts = 0;
+    writer.ask = async () => (receipts += 1) === 1
+      ? "CONFIRMED: no\nSAID: Which line?"
+      : "CONFIRMED: yes\nSAID: I have it.";
+    const ruler = seat("ruler", "opus", [ruled(false), ruled(true),
+      '{"takeBack": false, "words": "Change it."}']);
+    const editor = seat("arabic-editor", "sonnet",
+      ["CONFIRMED: yes\nSAID: I have it."]);
+    editor.ask = async () => "CONFIRMED: yes\nSAID: I have it.";
+    // no ruling lifts: finish gives nothing back
+    expect(await talks.finish({ editor, second: editor, writer, ruler }))
+      .toBeUndefined();
+    expect(ruler.asked).toHaveLength(3);
+    expect(ruler.asked[2]).toContain("take your earlier decision back");
+  });
 });

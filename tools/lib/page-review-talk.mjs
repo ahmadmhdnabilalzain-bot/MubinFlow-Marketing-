@@ -15,6 +15,7 @@ import { readOrderFile as readOrder } from './hand-edit.mjs';
 import { talksOn } from './order-talks.mjs';
 import { buildOf } from './build-folder.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
+import { keptBytes } from './needed-file.mjs';
 import { settle, talkProblems, unsettled } from './talks.mjs';
 import { talkSystem } from './talk-system.mjs';
 import { wasRuled } from './talk-ruled.mjs';
@@ -72,10 +73,9 @@ const PICTURE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
 
 /** The pictures that are other than they were, each as it was and is: a
  * view may hold neither. */
-function pictures(was, now) {
+export function pictures(was, now) {
   const at = (look, f) => {
-    const file = path.join(look.dir, f);
-    return fs.existsSync(file) ? fs.readFileSync(file) : null;
+    return keptBytes(path.join(look.dir, f), 'page picture');
   };
   return Object.keys({ ...was.code.text, ...now.code.text })
     .filter((f) => PICTURE.test(f) && was.code.text[f] !== now.code.text[f])

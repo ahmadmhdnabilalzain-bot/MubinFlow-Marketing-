@@ -31,7 +31,8 @@ async function run(score, builds, ruling = upWords, keep = {}) {
     ask: async (q) => ({ costUsd: 0, text: q.files && walking() && seen(q)
       ? '{"score":95,"adjustments":[]}' : q.files ? JSON.stringify({ score,
       adjustments: score >= 90 ? [] : [{ what: 'flat', where: 'press',
-        rule: 'idea' }] }) : ruling(q.task) }) };
+        rule: 'idea' }],
+      words: 'My verdict on the opening.' }) : ruling(q.task) }) };
   deps.ask = counted(deps.ask);
   const order = path.join(dir, 'order.json');
   fs.writeFileSync(order, '{"jobNumber":"INT-p"}');

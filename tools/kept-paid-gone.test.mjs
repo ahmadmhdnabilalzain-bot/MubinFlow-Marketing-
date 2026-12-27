@@ -11,8 +11,11 @@ import { paidOnce as film } from './lib/social-genfilm-paid.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { releaseRow } from './lib/talk-release.mjs';
 
+// the job folder's path holds spaces, as a client's may
 const world = () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-'));
+  const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kg-')),
+    'a job  of two words');
+  fs.mkdirSync(dir);
   fs.writeFileSync(path.join(dir, 'order.json'), '{"jobNumber":"J-1"}');
   return dir;
 };

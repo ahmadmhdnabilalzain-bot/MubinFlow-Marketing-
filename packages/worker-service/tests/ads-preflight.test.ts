@@ -56,7 +56,7 @@ function recorded(script = SCRIPT): ModelSession & { calls: number } {
   return s;
 }
 const readWith = (s: ModelSession): PanelRead => (q) => blindCheck(
-  { session: s, model: "stand-in", limits }, q);
+  { client: "demo", session: s, model: "stand-in", limits }, q);
 
 describe("the ads are ranked by the reader panel before spend", () => {
   it("puts the best first, ties in the maker's order, held last",

@@ -50,6 +50,7 @@
   },
   {
    "id": "alarm-up",
+   "filedAs": "escalation",
    "road": "app",
    "about": "client",
    "gate": "app-delivery",
@@ -193,6 +194,7 @@
   },
   {
    "id": "floor-guide",
+   "notClocked": "no order, nothing goes on, not clocked: a re-run resumes",
    "road": "app",
    "about": "client",
    "gate": "floor-write",
@@ -267,8 +269,13 @@
    "rounds": 2,
    "roundsWhy": "a client waits in a live chat: the manager rules after two",
    "sites": [
+    "tools/lib/chat-answered.mjs",
+    "tools/lib/chat-seat.mjs",
+    "tools/lib/chat-settle.mjs",
+    "tools/lib/chat-turn.mjs",
     "tools/lib/chat-talk.mjs",
-    "tools/lib/gen-loop-chat.mjs"
+    "tools/lib/gen-loop-chat.mjs",
+    "tools/lib/chat-ask.mjs"
    ]
   },
   {
@@ -750,7 +757,8 @@
    "opener": "the creative director, as wish judge",
    "answerer": "the copywriter",
    "confirm": "the judge reads the mended piece and finds no breach",
-   "sites": ["tools/lib/wish-checks.mjs"]
+   "sites": ["tools/lib/wish-checks.mjs",
+    "tools/lib/wish-judge.mjs"]
   },
   {
    "id": "document-sheet",
@@ -1070,6 +1078,7 @@
    ],
    "sites": [
     "packages/marketing/src/marketing/services/intake-watch-talk.ts",
+    "packages/marketing/src/marketing/services/intake-watch-after.ts",
     "packages/marketing/src/marketing/services/intake-chat-core.ts"
    ]
   },
@@ -1178,6 +1187,12 @@
   }
  ],
  "noTalk": [
+{
+ "why": "the clock asks a talk already filed again; its channel is its row",
+ "files": [
+  "packages/marketing/src/marketing/services/talks-wake.ts"
+ ]
+},
   {
     "why": "the second seat's one reading of a review before a ruling lifts",
     "files": ["tools/lib/lift-ask.mjs", "tools/lib/unread-ask.mjs"]
@@ -1207,7 +1222,8 @@
   },
   {
     "why": "the walks' stand-in for the model: it refuses or passes a call",
-    "files": ["tools/lib/stand-in-ask.mjs"]
+    "files": ["tools/lib/stand-in-ask.mjs",
+      "tools/lib/told-testkit.mjs"]
   },
   {
     "why": "marks a call as a ruling for the model door; it carries no words",
@@ -1215,7 +1231,8 @@
   },
   {
     "why": "what a message must hold; its caller's channel does the asking",
-    "files": ["packages/contract/src/marketing-talk-content.ts"]
+    "files": ["packages/contract/src/marketing-talk-content.ts",
+      "tools/lib/unread-ask.mjs"]
   },
   {
    "why": "reads a seat's verdict into the engine's moves for the channels",
@@ -1225,8 +1242,14 @@
    ]
   },
   {
+   "why": "asks a judge again through the caller's own door",
+   "files": ["tools/lib/unread-ask.mjs", "tools/lib/wish-ask.mjs"]
+  },
+  {
    "why": "one yes or no check of a file; nobody is answered",
-   "files": ["packages/reader-panel/src/blind.ts"]
+   "files": ["packages/reader-panel/src/blind.ts",
+        "packages/runner/src/intake-watch.ts"
+      ]
   },
   {
    "why": "measures our library or bench; no maker is answered in the run",

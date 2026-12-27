@@ -44,8 +44,11 @@ async function most(sameBack: boolean) {
           return rewrite("a", turn % 2
             ? "سجّل الدخول إلى حسابك." : "سجّل الدخول إلى حسابك هنا.");
         }),
-        ruler: seat("ruler", () => JSON.stringify(
-          { stands: coin(), words: "So." })),
+        // the take-back is a question of its own, with its own field
+        ruler: seat("ruler", (task) => JSON.stringify(
+          task.includes("take your earlier decision back")
+            ? { takeBack: coin(), words: "So." }
+            : { stands: coin(), words: "So." })),
         talks: marketingTalkMemory(), runTools: async () => CLEAN,
         now: () => "2026-12-25T09:00:00.000Z" } as never);
     } catch { /* a talk held for a person ends the run */ }
@@ -63,10 +66,14 @@ it("keeps the working limits and the calls of one text", {
     expect([MARKETING_ARABIC_MAX_REWRITES, MARKETING_TALK_ROUNDS,
       MARKETING_TALK_ASKS, MARKETING_TALK_RULING_ASKS])
       .toEqual([3, 3, 3, 2]);
-    // three rewrites, and the one a ruling sends back; no ruling lifts
-    expect(await most(false)).toEqual({ total: 38, editor: 5, second: 5,
-      writer: 4, ruler: 9, receipts: 18, rewrites: 4 });
-    // a writer that repeats itself is asked once more: the real most
-    expect(await most(true)).toEqual({ total: 36, editor: 5, second: 5,
-      writer: 5, ruler: 8, receipts: 16, rewrites: 5 });
+    // rewrites 5: three, the one a ruling sends back, and one more on the
+    // manager's own no. ruler 13: nine ruling questions and, over these
+    // seeded runs, at most four take-back questions (one for each "stands"
+    // after "does not stand")
+    // no ruling lifts a reader, so no lifted text is read again
+    expect(await most(false)).toEqual({ total: 42, editor: 5, second: 5,
+      writer: 4, ruler: 13, receipts: 18, rewrites: 4 });
+    // a writer that repeats itself is held sooner: fewer calls in one run
+    expect(await most(true)).toEqual({ total: 38, editor: 5, second: 5,
+      writer: 5, ruler: 11, receipts: 18, rewrites: 5 });
 });

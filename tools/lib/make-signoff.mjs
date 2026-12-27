@@ -1,6 +1,8 @@
 // The client's sign-off of a made document (LEDGER 4lm): the typed
 // confirming word alone.
 import { waitFile } from './wait-file.mjs';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { conceptDocFaults } from './concept-set.mjs';
 import { signoffProblems } from './make-rules.mjs';
@@ -16,12 +18,26 @@ import {
 } from './make-util.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 
+/** The exact words the client signed, in a file named by their print,
+ * written once: they stay readable while a later version waits. */
+function keepApproved(fileName, order, artifact, version, words) {
+  const print = createHash('sha256').update(words).digest('hex');
+  // named from the order's own folder, so a moved folder keeps it
+  const rel = path.join('approved', `${artifact}-${print}.json`);
+  const file = path.join(path.dirname(path.resolve(fileName)), rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (!fs.existsSync(file)) fs.writeFileSync(file, words, { flag: 'wx' });
+  order.clientApproved = { ...order.clientApproved,
+    [artifact]: { version, file: rel, print } };
+}
+
 /** What the client's approval puts on the order: the record, the
  * document file with its approval, the order's lists. */
 function signOrder(fileName, order, artifact, who, typed, doc, said) {
   const mark = order.awaiting.find((a) => a.artifact === artifact);
-  writeAtomic(waitFile(fileName, order, mark.doc), json({
-    envelope: doc.envelope, body: doc.body }));
+  const words = json({ envelope: doc.envelope, body: doc.body });
+  writeAtomic(waitFile(fileName, order, mark.doc), words);
+  keepApproved(fileName, order, artifact, mark.version ?? 1, words);
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
     // the whole sentence the word was in, with the question and date

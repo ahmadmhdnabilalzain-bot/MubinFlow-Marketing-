@@ -2,8 +2,11 @@
 // above both rules, both confirm, and the talk is in the store, so a
 // stopped run is taken up where it stood.
 import { describe, expect, it } from "vitest";
+import { marketingTalkOpen, marketingTalkUnheard, marketingTalkWakeAt }
+  from "@payroll/engine/marketing";
 import { marketingFixture, marketingGateActions, marketingTalkHold }
   from "@payroll/marketing/marketing";
+import { answerAlarm } from "@payroll/marketing-worker-service";
 import { hostGate } from "../src/gate";
 import { gateTalksStep } from "../src/gate-talks-step";
 import { freshDb, hand, host, CLIENT, START } from "./kit";
@@ -142,6 +145,70 @@ describe("the host's gate when the panel never agrees", () => {
       ? alarms.records.map((r) => r.record.subject) : [];
     expect(subjects).toHaveLength((await talks(h)).length);
     expect(new Set(subjects).size).toBe(subjects.length);
+    // each row carries its talk's own name, and answering it is taken
+    expect([...subjects].sort())
+      .toEqual((await talks(h)).map((t) => `talk ${t.id}`).sort());
+    const now = async () => new Date(clock()).toISOString();
+    for (const name of subjects) {
+      expect(await answerAlarm({ store: h.ports.store, now } as never,
+        CLIENT, "talk-held", name, { kind: "action",
+          words: "Ask again." }), name).toBe(true);
+    }
     await h.close();
   });
+  it("asks a silent writer itself at its slot, not the manager",
+    async () => {
+      const said: string[] = [];
+      const clock = hand();
+      const h = await world(session(said), clock);
+      let t = marketingTalkOpen({ id: "talk-quiet", client: CLIENT, n: 1,
+        channel: "reader-panel", opener: "arabic-editor", to: "copywriter",
+        askerTask: "a1", consultTask: "c1", question: "Stiff?" }, START);
+      while (!marketingTalkWakeAt(t)) {
+        t = marketingTalkUnheard(t, "copywriter", START);
+      }
+      await h.ports.store.create(CLIENT, "consult", t);
+      await gateTalksStep(h).run();
+      expect(said).toEqual([]);
+      clock.add(11 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual(["copywriter"]);
+      expect((await talks(h))[0]!.state).toBe("answered");
+      clock.add(31 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual(["copywriter", "arabic-editor"]);
+      await allConfirmed(h);
+      await h.close();
+    });
+  it("comes back to a writer that answered blank, by the live path",
+    async () => {
+      const said: string[] = [];
+      const inner = session(said, undefined, true);
+      let blank = true;
+      const s = { run: async (r: any) => {
+        if (blank && /^Seat: copywriter/.test(r.system)) {
+          said.push("blank");
+          await r.dispatch("submit_words",
+            { words: " ", confirmed: false });
+          return USE;
+        }
+        return inner.run(r);
+      } };
+      const clock = hand();
+      const h = await world(s, clock);
+      await run(h, s).catch(() => undefined);
+      // no mark is written here: the gate's own run left the silence
+      const due = (await talks(h)).filter((t) => marketingTalkWakeAt(t));
+      expect(due.length).toBeGreaterThan(0);
+      blank = false;
+      said.length = 0;
+      clock.add(5 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual([]);
+      clock.add(6 * 60_000);
+      await gateTalksStep(h).run();
+      expect(said).toEqual(due.map(() => "copywriter"));
+      await allConfirmed(h);
+      await h.close();
+    });
 });

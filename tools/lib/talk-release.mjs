@@ -159,6 +159,12 @@ export function releaseTeamRow(matter, words, by) {
   });
 }
 
+/** A file that cannot be looked at holds no talk to reopen; its own
+ * reader says what is wrong with it. */
+const isFile = (file) => {
+  try { return fs.statSync(file).isFile(); } catch { return false; }
+};
+
 /** The talk files of `dir` a bare row of `matter` speaks for. */
 function filesFor(dir, matter) {
   const rows = new Set(openRows(path.join(dir, 'order.json'))
@@ -170,7 +176,7 @@ function filesFor(dir, matter) {
   };
   return fs.readdirSync(dir, { recursive: true })
     .map((name) => path.join(dir, String(name)))
-    .filter((file) => fs.statSync(file).isFile() && !theirs(file));
+    .filter((file) => isFile(file) && !theirs(file));
 }
 
 export function releaseHeld(dir, words, by, matter, clock) {
@@ -212,7 +218,19 @@ const waiting = (t) => {
   return last?.released ? 'cut' : undefined;
 };
 
-/** The release of one matter of the order; `seats` are the floor's. */
+/** True where the chat talks of `dir` were run and `matter` still holds:
+ * only a talk confirmed with its reply sent holds nothing. What cannot be
+ * told (the hold switched on, a draft gone) is never "nothing held". */
+async function chatHeld(dir, matter, chat) {
+  if (!fs.existsSync(path.join(dir, 'talks'))) return false;
+  const { chatTalkOf, settleChatTalks } = await import('./chat-settle.mjs');
+  await settleChatTalks(dir, chat);
+  const t = chatTalkOf(dir, matter);
+  return !!t && !(t.state === 'confirmed' && t.sent);
+}
+
+/** The release of one matter of the order; `seats` are the floor's, and
+ * `seats.chat` what a chat talk is asked with. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
   // a paid send with no answer: the release lets one more go
@@ -243,6 +261,8 @@ export async function releaseRow(orderFile, job, said, seats) {
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
       releaseHeld(d, words, by, talkMatter(matter), said.clock);
+      // a chat talk has no step of its own to run again: it is run here
+      stillHeld ||= await chatHeld(d, matter, seats?.chat);
     }
   }
   const dirs = heldDirs(orderFile, job);
@@ -252,7 +272,7 @@ export async function releaseRow(orderFile, job, said, seats) {
   // a paid file released as gone may be bought once more
   if (!said.clock) {
     openRows(orderFile, job).filter((r) => r.matter === matter)
-      .forEach((r) => releasePaidFile(r.why ?? ''));
+      .forEach((r) => releasePaidFile(r.gone));
   }
   changeRows(orderFile, job, matter, (r) => {
     // a gate's row goes when the gate passes, never by words; the clock's

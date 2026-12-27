@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync }
   from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { createCanvas } from "@napi-rs/canvas";
 import { NextRequest } from "next/server";
 import { approvalOrder }
@@ -25,7 +26,10 @@ import {
   confirmSocialBrief, fileRecords, openSocialOrder, recordsPorts,
   socialTick,
 } from "../src/server/social-test-kit";
+import { Finishing } from "../src/components/client/finishing";
+import { logoDo } from "../src/server/logo-view";
 import { fileHeld } from "../src/server/made-work";
+import { fileTalkShut } from "../src/server/talk-shut";
 import { signPreviewLink } from "../src/lib/preview-link";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
 import { keepZip } from "../src/server/zip-store";
@@ -201,8 +205,10 @@ const picture = async () => (await (await import(
 
 /** What each route gives: true when the made work came out. */
 const ROUTES: Record<string, () => Promise<boolean>> = {
-  "/client/documents": async () =>
-    (await siteDocsOf(w.owner, CLIENT)) !== null,
+  "/client/documents": async () => {
+    const v = await siteDocsOf(w.owner, CLIENT);
+    return v !== null && !v.finishing;
+  },
   "/client/preview/[job]/tile": async () => await tile() === 200,
   "/client/tune/[job]": async () => await tuner() === 200,
   "/client/month/[order]": async () => {
@@ -243,7 +249,8 @@ const ROUTES: Record<string, () => Promise<boolean>> = {
   "/client/preview/[job]": async () => {
     const Page = (await import(
       "../src/app/client/preview/[job]/page")).default;
-    return Page(job()).then(() => true, () => false);
+    // a held preview is the one sentence, not the viewer
+    return Page(job()).then((x) => x.type !== Finishing, () => false);
   },
   "a post of the month": async () =>
     (await pieceOf(w.owner, CLIENT, SOCIAL, "p1")).ok,
@@ -260,4 +267,35 @@ describe("made work of an unpaid order", () => {
       expect(await out(), "unpaid").toBe(false);
     }, 60_000);
   }
+});
+
+// What was delivered stays with the client: the zip handed over.
+const DELIVERED = "/client/messages/download/[job]/[version]";
+
+describe("made work while a talk is open", () => {
+  const at = "2026-12-05T09:00:00Z";
+  beforeAll(async () => {
+    await paid(true);
+    const talk = marketingTalkOpen({ id: "talk-open", client: CLIENT,
+      n: 1, channel: "consult", opener: "copywriter",
+      to: "creative-director", askerTask: "a1", consultTask: "c1",
+      question: "Which one?" }, at);
+    const made = await w.kit.ports.store.create(CLIENT, "consult", talk);
+    expect(made.ok, JSON.stringify(made)).toBe(true);
+    ROUTES["/api/file/[client]/[...ref]"] = async () =>
+      !await fileTalkShut(w.kit.ports.store, CLIENT, AD_REF);
+  });
+  for (const route of Object.keys(ROUTES)) {
+    const gives = route === DELIVERED;
+    it(`${route} ${gives ? "stays" : "waits"}`, async () => {
+      expect(await ROUTES[route]!()).toBe(gives);
+    }, 60_000);
+  }
+
+  it("takes no new choice either", async () => {
+    expect(await actOn(w.owner, CLIENT, SOCIAL, "p1", { kind: "approve" }))
+      .toMatchObject({ ok: false, code: "finishing" });
+    expect(await logoDo(w.owner, CLIENT, LOGO,
+      { kind: "pick", concept: "c1-1" })).toBe("finishing");
+  });
 });

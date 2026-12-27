@@ -47,7 +47,8 @@ export default async function probe() {
   // that run stays held: its row is not the planted step's
   forget(lost.dir);
   assert.equal(lost.got.ok, false);
-  const good = await run(() => ({ score: 95, adjustments: [] }));
+  const good = await run(() => ({ score: 95, adjustments: [],
+    words: 'It holds up.' }));
   assert.equal(good.got.ok, true, good.got.message);
   const kept = scratch(ends());
   const never = await step(() => run(low, undefined, kept),

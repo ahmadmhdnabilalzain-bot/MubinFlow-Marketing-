@@ -7,6 +7,7 @@
 // number is a measure; none is a verdict on how the film looks. Every
 // call is a port of `d` (./social-genfilm-assemble-ports.mjs): a port
 // that is absent means the step is not run, and the record says so.
+import { writeAtomic } from './atomic-write.mjs';
 import { FPS } from './social-genfilm-rules.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -95,7 +96,7 @@ export async function bedOf({ film, seconds, id, dir, d }) {
   const m = await tried(() => d.music({ prompt: film.score.prompt,
     seconds }));
   if (m.verdict) return m;
-  fs.writeFileSync(file, m.bytes);
+  writeAtomic(file, m.bytes);
   const base = { file, costUsd: m.costUsd ?? 0 };
   if (!d.beats) return { ...base, note: 'no beat door on this host' };
   const g = await tried(() => d.beats(file));

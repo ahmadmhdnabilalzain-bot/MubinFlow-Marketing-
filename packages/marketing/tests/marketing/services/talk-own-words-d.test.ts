@@ -61,7 +61,7 @@ describe("the check of a changed site", () => {
 });
 
 describe("the reading of a draft brief", () => {
-  const at = { client: CLIENT, order: "ord-1", at:
+  const at = { work: {}, client: CLIENT, order: "ord-1", at:
     "2026-12-26T09:00:00.000Z", enough: false, gaps: [] };
   it("opens no talk on a refusal with no words", async () => {
     const r = await m2aRig();
@@ -96,7 +96,7 @@ describe("the refusal of a paid attempt", () => {
 });
 
 describe("the manager's ruling on a draft brief", () => {
-  const at = { client: CLIENT, order: "ord-1",
+  const at = { work: {}, client: CLIENT, order: "ord-1",
     at: "2026-12-26T09:00:00.000Z" };
   const ruled = async (enough: boolean) => {
     const r = await m2aRig();
@@ -106,9 +106,10 @@ describe("the manager's ruling on a draft brief", () => {
       have: async () => ({ confirmed: true, words: "Understood." }) };
     let j = { enough: false, held: null as string | null };
     for (let n = 1; n <= 4; n += 1) {
-      await marketingIntakeAsked(store, { ...at, words: `Draft ${n}.` });
+      await marketingIntakeAsked(store,
+        { ...at, work: 1, words: `Draft ${n}.` });
       j = await marketingIntakeJudged(store, { ...at, enough: false,
-        gaps: ["no audience"], words: "Still none." }, ruler);
+        work: 1, gaps: ["no audience"], words: "Still none." }, ruler);
     }
     const talk = async () => (await talks(store, "intake-review"))[0];
     return { store, j, talk };
@@ -126,13 +127,16 @@ describe("the manager's ruling on a draft brief", () => {
     const no = await ruled(false);
     expect(no.j.enough).toBe(false);
     expect(no.j.held).not.toBeNull();
-    expect((await marketingIntakeAsked(no.store, at)).silent).toBe(true);
+    expect((await marketingIntakeAsked(no.store,
+      { ...at, work: 1 })).silent).toBe(true);
     const asked = await marketingIntakeAsked(no.store,
-      { ...at, words: "I named who it is for." });
+      { ...at, work: 2, words: "I named who it is for." });
     expect(asked).toEqual({ open: ["Name who it is for."], silent: false });
-    expect((await no.talk()).acted).toBe(at.at);
+    expect((await no.talk()).acted).toBeUndefined();
     const j = await marketingIntakeJudged(no.store, { ...at, enough: true,
-      gaps: [], words: "Named now." });
+      gaps: [], words: "Named now.", work: 2,
+      made: "I named who it is for." });
     expect(j).toEqual({ enough: true, held: null });
+    expect((await no.talk()).acted).toBe(at.at);
   });
 });

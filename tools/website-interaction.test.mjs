@@ -46,7 +46,8 @@ test('the whole step, free: each agent, its model and its guides',
 
 test('planted: under 90 is adjusted and scored again', async (t) => {
   const d = deps(list, { review: (calls) => ({ score: calls.filter((c) =>
-    c.name === 'review').length > 1 ? 92 : 60, adjustments: [{ what: 'x',
+    c.name === 'review').length > 1 ? 92 : 60, words: 'My verdict.',
+  adjustments: [{ what: 'x',
     where: 'press', rule: 'way back' }] }) });
   assert.equal((await interactionStep(scratch(t).ctx, d)).ok, true);
   assert.deepEqual(d.calls.map((c) => c.name).slice(3),
@@ -57,7 +58,8 @@ test('planted: under 90 is adjusted and scored again', async (t) => {
 const under = (changes, passAt = 99) => {
   const count = (calls, n) => calls.filter((c) => c.name === n).length;
   return deps(list, { review: (calls) => ({ score: count(calls, 'review')
-    >= passAt ? 92 : 70, adjustments: [{ what: 'x', where: 'y',
+    >= passAt ? 92 : 70, words: 'My verdict.',
+  adjustments: [{ what: 'x', where: 'y',
     rule: 'z' }] }), adjust: (calls) => ({ ...planOf(), ...(changes
     ? { note: `take ${count(calls, 'adjust')}` } : {}) }) });
 };
@@ -252,3 +254,27 @@ test('planted: an answer that is not JSON is asked for again',
     assert.equal(got.ok, true, got.message);
     assert.ok(got.record.calls.some((r) => r.step.endsWith('select-repair')));
   });
+
+test('an answer its reader did not take is not kept: the next run asks '
+  + 'again', async (t) => {
+  const { ctx } = scratch(t);
+  const bad = deps(list, { intent: () => ({ nothing: true }) });
+  assert.equal((await interactionStep(ctx, bad)).ok, false);
+  assert.deepEqual(bad.calls.map((c) => c.name), ['intent', 'intent']);
+  const good = deps(list);
+  const got = await interactionStep(ctx, good);
+  assert.equal(got.ok, true, got.message);
+  assert.equal(good.calls[0].name, 'intent');
+});
+
+test('a ruler or side who gave nothing readable is asked again, never '
+  + 'replayed', async (t) => {
+  const { ctx } = scratch(t);
+  const mute = deps(list, { review: () => ({ score: 70, adjustments: [{
+    what: 'x', where: 'y', rule: 'z' }] }), adjust: (calls) => ({
+    ...planOf(), note: `take ${calls.length}` }), rule: () => ({}) });
+  assert.equal((await interactionStep(ctx, mute)).ok, false);
+  const dir = path.join(path.dirname(ctx.file), 'docs', 'interaction-calls');
+  assert.deepEqual(fs.readdirSync(dir).filter((f) => f.startsWith('talk-')),
+    []);
+});

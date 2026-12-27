@@ -23,7 +23,9 @@ export function bidderOf(ask: Ask | null,
       task: `Platform: ${line.platform}\nGoal: ${f.goal}\nPlaces: `
         + `${f.emirates.join(", ")}\nLanguages: ${f.languages.join(", ")}`
         + `\nDaily budget: AED ${line.dailyAed}\nDays: ${line.days}`
-        + (note ? `\nSaid against your last cap: ${note}` : "") });
+        + (note ? (line.bid ? `\nYour last cap: AED ${line.bid.aed}, `
+          + `because: ${line.bid.why}` : "")
+          + `\nSaid against your last cap: ${note}` : "") });
     try {
       const a = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? "") as {
         cpcAed?: unknown; reason?: unknown };

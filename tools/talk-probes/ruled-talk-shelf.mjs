@@ -6,7 +6,7 @@ import path from 'node:path';
 import { judgeSeats, talkShelf } from '../lib/talk-shelf.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
-import { step, walking } from './plant.mjs';
+import { makes, seesNew, step, walking } from './plant.mjs';
 import { talkProblems } from '../lib/talks.mjs';
 import { holdRuled } from '../lib/floor-hold.mjs';
 import { due } from '../lib/talk-due.mjs';
@@ -25,8 +25,13 @@ export default async function probe() {
   fs.writeFileSync(out, JSON.stringify({ talk: { id: 'f1' },
     orderFile: order, jobNumber: 'INT-x' }));
   const shelf = talkShelf(path.dirname(out));
+  // the piece the maker hands in next: changed only where told the ruling
+  let piece = 'the piece';
   const ask = counted(async (role, task) => {
-    if (task.includes('"takes"')) return '{"takes":true,"words":"I cut it."}';
+    if (task.includes('"takes"')) {
+      piece += makes(task);
+      return '{"takes":true,"words":"I cut it."}';
+    }
     return task.includes('"confirmed"') ? had('I have it.')
       : ruled('Cut the second panel.');
   });
@@ -49,13 +54,14 @@ export default async function probe() {
     .toISOString();
   // `passed`: the judge reads the ruled work and has no fault left; a
   // repeated no would be a new matter, not the held one
-  const judge = async (n, passed) => {
+  const judge = async (n, passed, handed) => {
     const talk = await marketingTalkJudged(shelf, { id: 'f1',
       client: 'c', channel: 'floor-judge', opener: 'creative-director',
       answerer: 'web-developer', at: passed ? nextAt() : at(),
       open: passed ? null : 'Still crowded.',
       words: passed ? 'Clear now.' : 'Still crowded.',
-      mended: n > 1 && !passed ? 'I moved it.' : undefined }, seats);
+      mended: n > 1 && !passed ? 'I moved it.' : undefined,
+      ...(handed && { event: 'A new piece was handed in.' }) }, seats);
     // as every floor tool does with its judged talk
     holdRuled(about, talk);
     return talk;
@@ -65,8 +71,8 @@ export default async function probe() {
     for (let n = 1; n <= 4; n += 1) third = await judge(n);
     return third;
   }, (t) => talkProblems([t]).join('; '), () => judge(4, true));
-  // This road asks the maker to say what it changes (talk-take.mjs) and
-  // never for the work: no new piece exists for the judge to pass
-  if (walking()) return { third: await judge(6) };
+  // the maker hands its piece to the next judgement (floor-hold.mjs):
+  // the judge passes only one that carries the change
+  if (walking()) return { third: await judge(6, seesNew(piece), true) };
   return { third };
 }
