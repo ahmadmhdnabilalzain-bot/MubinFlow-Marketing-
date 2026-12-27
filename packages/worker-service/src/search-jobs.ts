@@ -187,7 +187,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     save: (x) => e.records.put(COLLECTION, keyOf(x.client, x.id), x),
     held: (client) => deliveryHold(e, client, o.id), ...memory(e),
     talkStore: e.host.ports.store }, at,
-    p.rules);
+    p.rules, again || await wokenByHand(e, o, at));
   await marketingTalksHeldTold(e.host.ports.store, o.client, o.talks ?? [],
     `search order ${o.id}`, at, "search", o.id);
   await marketingTalkRowsDone(e.host.ports.store, o.client, o.talks ?? [],
@@ -215,6 +215,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     o.mark = await changeMark(e, o.client);
   }
   await matterOf(e, o, at);
+  await tellQuiet(e, o, at);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   await tellReport(e, o, at);
   await tellReport(e, o, at);
@@ -270,12 +271,34 @@ async function tellStop(e: JobEnv, o: SearchOrder, at: string) {
 const matterKey = (o: SearchOrder) =>
   `${o.client}/triage/search-order:${o.id}/stuck`;
 
-/** The team's matter of a stuck order, cleared once it goes on. */
-const matterOf = (e: JobEnv, o: SearchOrder, at: string) => (o.stuck
-  ? stoppedMatter(e, matterKey(o), { client: o.client, order: o.id,
-    kind: "triage", at, reasons: [`search-order:${o.id} stopped: ${o.stuck}`,
-      FREES] })
-  : clearMatter(e, matterKey(o)));
+/** What the team's matter says: why the order stands, or nothing where it
+ * goes on. */
+function standing(o: SearchOrder): string | null {
+  if (o.stuck) return `search-order:${o.id} stopped: ${o.stuck}`;
+  if (!o.quiet) return null;
+  return `search-order:${o.id} waits at ${o.quiet.step}: the seat gave no `
+    + "answer; the clock asks again";
+}
+
+/** The team's matter of an order that stands, cleared once it goes on. */
+const matterOf = (e: JobEnv, o: SearchOrder, at: string) => {
+  const why = standing(o);
+  return why ? stoppedMatter(e, matterKey(o), { client: o.client,
+    order: o.id, kind: "triage", at, reasons: [why, FREES] })
+    : clearMatter(e, matterKey(o));
+};
+
+/** A person marked the silent seat's matter done: ask at once. */
+const wokenByHand = async (e: JobEnv, o: SearchOrder, at: string) =>
+  Boolean(o.quiet) && await spendMark(e, matterKey(o), at);
+
+/** The client hears once, when a second asking went unanswered too, that
+ * the work is still on: no time is promised. */
+async function tellQuiet(e: JobEnv, o: SearchOrder, at: string) {
+  if ((o.quiet?.tries ?? 0) < 2) return;
+  await tellStillTrying(e, o.client, `delay/search/${o.id}/quiet`, at,
+    marketingClientLine("delay.work").en);
+}
 
 /** A stuck order rests, then has one more try by itself. */
 async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,

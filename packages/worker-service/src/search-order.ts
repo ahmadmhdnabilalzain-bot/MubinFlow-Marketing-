@@ -34,6 +34,7 @@ import {
   changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
+import { quietDue, quieted, unanswered, type Quiet } from "./search-quiet";
 
 export type Who = "client" | "agent";
 export type Step = { id: string; who: Who; seat?: string };
@@ -86,6 +87,8 @@ export type SearchOrder = {
   /** The AI-visibility files made from the pages the geo audit read. */
   geo?: Record<string, string>;
   stuck?: string;
+  /** A seat that has not answered: asked again by the clock. */
+  quiet?: Quiet;
   /** When it stopped, and how often it has tried again since it last
    * got further. */
   stuckAt?: string;
@@ -341,9 +344,11 @@ export function release(o: SearchOrder): void {
 }
 
 /** One tick: runs agent steps until the order needs the client, is
- * whole, or a step fails (retried next tick; stuck after three). */
+ * whole, or a step fails (retried next tick; stuck after three). A seat
+ * that gave no answer is asked when the clock is due, or at once where
+ * `woken`. */
 export async function tick(o: SearchOrder, p: SearchPorts, at: string,
-  r: Rules): Promise<{ ran: string[]; waitingFor: string | null;
+  r: Rules, woken = false): Promise<{ ran: string[]; waitingFor: string | null;
     held?: string }> {
   const ran: string[] = [];
   holdOldReturn(o, r, at);
@@ -354,11 +359,19 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
     if (s.who === "client") return { ran, waitingFor: s.id };
     const held = delivers(s.id) ? await p.held?.(o.client) : null;
     if (held) return { ran, waitingFor: null, held };
+    if (o.quiet?.step === s.id && !quietDue(o.quiet, at, woken)) break;
     try {
       await run(o, s, p, at, r);
       o.done.push(s.id);
       ran.push(s.id);
+      delete o.quiet;
     } catch (e) {
+      if (unanswered(e)) {
+        o.quiet = quieted(o.quiet, s.id, at);
+        o.log.push(`${s.id}: no answer: ${(e as Error).message}`);
+        break;
+      }
+      delete o.quiet;
       o.attempts[s.id] = (o.attempts[s.id] ?? 0) + 1;
       o.log.push(`${s.id}: ${(e as Error).message}`);
       if (o.attempts[s.id]! >= 3) o.stuck = `${s.id}: ${(e as Error).message}`;
