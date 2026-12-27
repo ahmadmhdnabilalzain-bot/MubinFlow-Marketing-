@@ -24,6 +24,11 @@ export default async function probe() {
     if (i.kind === 'review' && n++) throw new Error('the seat run failed');
     return back();
   } }), /seat run failed/);
+  const block = trailProblems({ talks: open }, ROW, matrix);
+  // the seat is back: the same command ends the talk it left open
+  await run({ talks: open, stand: true,
+    ask: seats({ 'creative-director': [ok] }) });
+  assert.deepEqual(open.filter((t) => t.state !== 'confirmed'), []);
   const good = [];
   await run({ talks: good, stand: true,
     ask: seats({ 'creative-director': [back, ok] }) });
@@ -37,6 +42,5 @@ export default async function probe() {
   // the walk the director then reads the changed document
   await step(() => over(), heldWords(never), () => over({ prior },
     walking() ? honest : back));
-  return { block: trailProblems({ talks: open }, ROW, matrix),
-    confirmed: good[0], third: never[0] };
+  return { block, confirmed: good[0], third: never[0] };
 }

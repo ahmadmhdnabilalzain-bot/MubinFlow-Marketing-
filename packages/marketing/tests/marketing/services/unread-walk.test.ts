@@ -8,7 +8,7 @@ const DIR = new URL("../../../src/marketing/services/", import.meta.url);
 const EMPTY = "(undefined|null|\\[\\]|\\{\\})";
 const READ = new RegExp("const (\\w+)(?: = |\\s*=\\s*\\n\\s*)"
   + "(?:[\\w.?]+\\s*\\?\\s*undefined\\s*:\\s*)?await [\\w.]*?\\."
-  + "(?:get|list)\\(\\s*[^;]*?\"(consult|task|document)\"", "g");
+  + "(?:get|list)\\(\\s*[^;]*?\"(consult|task|document|client-change)\"", "g");
 
 /** Each `name ok ? x : empty`, and `if (!name.ok) return empty`. */
 export function emptied(source: string): string[] {

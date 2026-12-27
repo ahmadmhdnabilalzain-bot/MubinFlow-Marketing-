@@ -134,8 +134,8 @@ test('a talk file nobody can read is an alarm, and its answer does not '
 });
 
 /** What a tool's talk carries that the contract has no room for. These
- * three and no other: the contract is strict, so a fourth fails. */
-const EXTRAS = ['channel', 'asks', 'readStopped'];
+ * four and no other: the contract is strict, so a fifth fails. */
+const EXTRAS = ['channel', 'asks', 'readStopped', 'settledOn'];
 
 function readsBack(t, why) {
   const rest = Object.fromEntries(Object.entries(t)
@@ -155,6 +155,6 @@ test('a talk of every tools kind reads by the talk contract: held, asked '
     // an alarm's answer is signed by a seat (the alarm contract's `by`)
     readsBack(reopen(t, WORDS, 'account-manager'), `${id} released`);
     readsBack({ ...t, readStopped: t.turns.length }, `${id} second read`);
-    assert.throws(() => readsBack({ ...t, fourth: 1 }, id), /fourth/);
+    assert.throws(() => readsBack({ ...t, fifth: 1 }, id), /fifth/);
   }
 });

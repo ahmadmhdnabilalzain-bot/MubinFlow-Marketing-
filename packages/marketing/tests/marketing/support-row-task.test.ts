@@ -161,9 +161,9 @@ describe("the task of a held reply's row", () => {
   it("never sends words with no letter or digit", async () => {
     expect(marketingSupportRead("..........\nArabic: ،،،،")).toBeNull();
     const x = await held("...", "...");
-    expect((await x.open()).every((a) => a.draft === undefined)).toBe(true);
-    // only the line about management may have gone: never the marks
-    expect((await x.sent()).join()).not.toContain("...");
+    await x.tick();
+    // the marks never go to the person
+    expect(await x.sent()).toEqual([]);
   });
 
   it("keeps the management line on the person's own reply", async () => {

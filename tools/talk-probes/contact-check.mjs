@@ -38,13 +38,16 @@ const AS_RULED = 'Read again, as ruled.';
 
 /** The stand-in seats; `signs` says yes or no to each asked signature. The
  * director signs a reading made with the ruling. */
-function seats(signs, findings = []) {
+function seats(signs, findings = [], mended = false) {
   const say = (body) => ({ costUsd: 0, model: 'm',
     text: typeof body === 'string' ? body : JSON.stringify(body) });
   const ask = counted(async (q) => {
     if (q.step === 'contact-sign') {
       return say(signs.shift() || q.task.includes(AS_RULED) ? { sign: true }
         : { sign: false, why: 'a page was missed' });
+    }
+    if (mended && q.step === 'contact-confirm') {
+      return say({ settled: true, words: 'It is put right.' });
     }
     if (q.step === 'contact-word') {
       return say(q.task.includes('"settled"')
@@ -67,14 +70,24 @@ function seats(signs, findings = []) {
 const check = ({ dir, file }, ask) => () => withOutcome(file, () =>
   contactStep({ file, jobNumber: 'J', deps: { ask, jobsRoot: dir } }), 'J');
 
-async function run(signs, findings = []) {
-  const w = world();
-  await check(w, seats(signs, findings))();
+async function run(signs, findings = [], w = world(), mended = false) {
+  await check(w, seats(signs, findings, mended))();
   return read(w.file).contactTalks;
 }
 
 export default async function probe() {
-  const open = await run([true], [VAGUE]);
+  const left = world();
+  const open = await run([true], [VAGUE], left);
+  const block = talkProblems(open);
+  // mended and built again: the same command ends the talk it left open
+  fs.mkdirSync(path.join(left.dir, 'c'));
+  fs.writeFileSync(path.join(left.dir, 'c/index.html'),
+    '<html><body><a href="tel:1">Call us</a></body></html>');
+  const order = JSON.parse(fs.readFileSync(left.file, 'utf8'));
+  order.records.push({ artifact: 'website-build', buildDir: 'c' });
+  fs.writeFileSync(left.file, JSON.stringify(order));
+  const after = await run([true], [], left, true);
+  assert.deepEqual(after.filter((t) => t.state !== 'confirmed'), []);
   const good = await run([false, true]);
   const w = world();
   const stuck = check(w, seats([false, false, false, false]));
@@ -82,5 +95,5 @@ export default async function probe() {
   const never = read(w.file).contactTalks;
   assert.equal(good.length, 1);
   assert.equal(never.length, 1);
-  return { block: talkProblems(open), confirmed: good[0], third: never[0] };
+  return { block, confirmed: good[0], third: never[0] };
 }

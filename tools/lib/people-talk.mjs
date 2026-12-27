@@ -74,7 +74,7 @@ export function peopleTalks({ job, dir, ask }) {
   };
   load();
   const door = ({ agent: _a, ...q }) => answered(dir, q, () => meteredAsk(
-    job, ask)({ step: 'talk', files: [], ...q }));
+    job, ask)({ step: 'talk', channel: 'people-judge', files: [], ...q }));
   const seats = doorSeats(door, RULING);
   const idOf = (key) => `${job}/made-${hash(String(key))}`;
   // a talk of an order already running, filed under a work's old key,

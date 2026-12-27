@@ -8,6 +8,7 @@ import {
   marketingClientQuote, marketingClientRow, MARKETING_ROW_ROOM,
 } from "./consent-row";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
+import { marketingWordsRead } from "./words-unread";
 
 /** Minutes after the first and the second run that ended with nothing;
  * with the run that began it, three. */
@@ -30,8 +31,10 @@ async function sentBack(tx: MarketingStoreOps, client: string,
   task: MarketingTask) {
   if (task.step !== "submit") return undefined;
   const l = await tx.list(client, "client-change", (c) => sends(c, task));
-  return l.ok ? l.records.map((r) => r.record)
-    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  // unread is never "nothing was sent back": the task waits
+  if (!l.ok) return "unread" as const;
+  return l.records.map((r) => r.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1);
 }
 
 const said = (what: string, runs: number) => runs < RUNS
@@ -62,6 +65,9 @@ export async function marketingSentBackWait(tx: MarketingStoreOps,
     || (task.state === "blocked" && task.blockedReason !== "consult");
   if (!ended || !runs.length) return undefined;
   const change = await sentBack(tx, client, task);
+  // a failed filing is tried again with the task, which waits either way
+  await marketingWordsRead(tx, client, task.id, change !== "unread", now);
+  if (change === "unread") return "waits";
   if (!change) return undefined;
   await told(tx, change, task, runs.length, now);
   const wait = WAIT_MINUTES[runs.length - 1];

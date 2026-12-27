@@ -1,6 +1,7 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { marketingCeilingStops } from "./run-ceiling";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingVisualKindOf } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
@@ -144,7 +145,7 @@ export type MarketingReady = { step: MarketingStep; task: MarketingTask;
  * will run; "bound" that the bound is reached. */
 export async function marketingPrepareStep(p: Ports, d: Deps,
   v: MarketingView, s: MarketingStep, w: MarketingWalk, limit: number,
-  retries = 1, reserved = 0, quiet = false, ceiling = limit):
+  retries = 1, reserved = 0, quiet = false, ceiling?: number):
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
@@ -170,9 +171,12 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   }
   // a step on another period's document is held to that period too
   const own = o.task.period;
+  if (ceiling !== undefined && await marketingCeilingStops(p.store,
+    v.client, own!, await countRuns(p, v.client, own!) + reserved,
+    ceiling, o.task.artifact, now.instant)) return "bound";
   if (await countRuns(p, v.client, v.period) + reserved >= limit
-    || own !== v.period
-      && await countRuns(p, v.client, own!) + reserved >= ceiling) {
+    || ceiling === undefined && own !== v.period
+      && await countRuns(p, v.client, own!) + reserved >= limit) {
     if (!quiet) await p.notify.put(v.client, { to: { kind: "operator" },
       kind: "operator-advice", refersTo: [marketingKeyedId("bound",
         v.client, v.period)],

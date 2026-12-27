@@ -15,7 +15,8 @@ const book = { get: async (id: string) => kept.get(id),
   list: async () => [...kept.values()] };
 let ticks = 0;
 // the client's alarms: the Account Manager's list
-type Alarm = { kind: string; subject: string; owner?: string };
+type Alarm = { kind: string; subject: string; owner?: string;
+  answer?: object; closedAt?: string };
 const alarms = new Map<string, Alarm>();
 const no = { ok: false, code: "not-found", message: "none" };
 const store = {
@@ -30,7 +31,9 @@ const store = {
     return a ? { ok: true, record: a, version: 1 } : no;
   },
   update: async () => ({ ok: true }),
-  list: async () => ({ ok: true, records: [] }) };
+  list: async (c: string, _k: string, f: (a: Alarm) => boolean) => ({
+    ok: true, records: [...alarms].filter(([k, a]) =>
+      k.startsWith(`${c}/`) && f(a)).map(([, a]) => a) }) };
 let team: DeskDeps["team"];
 
 vi.mock("../src/server/host", () => ({ kit: async () => ({
@@ -89,9 +92,25 @@ describe("what our team is told", () => {
       await team("demo", "website", "its record is broken");
       await team("demo", "website", "its record is broken");
       expect([...alarms.values()]).toMatchObject([{ kind: "talk-held",
-        subject: "chat website", owner: "account-manager" }]);
+        owner: "account-manager" }]);
+      expect(alarms.size).toBe(1);
       // that row is the one: nothing beside it on the owner's screen
       expect((await book.list()).filter((a) => a.client === "demo"))
         .toEqual([]);
+    });
+
+  it("raises a new row for a failure after an answer or a close",
+    async () => {
+      const open = () => [...alarms.values()]
+        .filter((a) => !a.answer && !a.closedAt);
+      open()[0]!.answer = { by: "account-manager" };
+      await new Promise((r) => setTimeout(r, 5));
+      await team("demo", "website", "its record is broken");
+      expect([alarms.size, open().length]).toEqual([2, 1]);
+      open()[0]!.closedAt = new Date().toISOString();
+      await new Promise((r) => setTimeout(r, 5));
+      await team("demo", "website", "its record is broken");
+      await team("demo", "website", "another reason");
+      expect([alarms.size, open().length]).toEqual([3, 1]);
     });
 });
