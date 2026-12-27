@@ -2,7 +2,6 @@
 // performs it; the craft gate and then the judge must pass it. Anything
 // unclear fails: no lettering, no lockup.
 import { keptRefused, whyRefused } from './lift-gate.mjs';
-import fs from 'node:fs';
 import path from 'node:path';
 import { atHome } from './talk-home.mjs';
 import { FACES, draw, options } from './lettering-draw.mjs';
@@ -134,14 +133,10 @@ async function judged(run, { judge, talks, save, up, made }) {
   return { talk, now, file };
 }
 
-/** The order's folder above `dir`, where the talk's own door files its
- * row; `dir` itself where no order lies above. One matter, one row. */
-const orderFolder = (dir) => {
-  for (let at = dir, up = 0; up < 3; up += 1, at = path.dirname(at)) {
-    if (fs.existsSync(path.join(at, 'order.json'))) return at;
-  }
-  return dir;
-};
+/** The order's folder, where the talk's own door files its row: the one
+ * above its `order-file`. A logo folder holds no order file to look for. */
+const orderFolder = (dir) => (path.basename(dir) === 'order-file'
+  ? path.dirname(dir) : dir);
 
 /** A ruled talk with its drawing on file is carried on by judged(), which
  * seats the maker: the early look, which seats none, stands aside. */

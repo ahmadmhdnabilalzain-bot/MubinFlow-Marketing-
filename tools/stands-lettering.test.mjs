@@ -26,10 +26,11 @@ function silent(mode) {
     : 'the run timed out');
 }
 
-function world(mode) {
+// `bare`: a logo folder, which holds no order file
+function world(mode, { bare = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'st-logo-'));
   const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, JSON.stringify({ jobNumber: JOB }));
+  if (!bare) fs.writeFileSync(file, JSON.stringify({ jobNumber: JOB }));
   const folder = path.join(dir, 'order-file');
   fs.mkdirSync(folder);
   const drawings = new Map();
@@ -81,6 +82,12 @@ for (const mode of SILENCES) {
       assert.equal(rows.length, 1, JSON.stringify([got.message, rows]));
       assert.equal(rows[0].clock, true, 'no clock will ask that seat again');
     });
+
+  test(`${mode}: one open row in a folder with no order file`, async () => {
+    const road = world(mode, { bare: true });
+    await road.run();
+    assert.equal(road.rows().length, 1, JSON.stringify(road.rows()));
+  });
 
   test(`${mode}: the silent seat answers late, the step goes on once`,
     async (t) => {
