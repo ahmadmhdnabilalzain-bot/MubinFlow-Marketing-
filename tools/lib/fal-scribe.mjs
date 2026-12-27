@@ -12,7 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { paidJobsDir } from './paid-jobs.mjs';
+import { jobKey, paidJobsDir } from './paid-jobs.mjs';
+import { atPlace, placeNow } from './paid-place.mjs';
 import { marked } from './paid-mark.mjs';
 import { queuedOnce, resultOf } from './paid-queue-door.mjs';
 import { gatedFetch } from './usage.mjs';
@@ -101,12 +102,12 @@ async function json(res, what) {
 
 /** Runs Scribe v2 on sound bytes; returns fal's output. `send` and
  * `sleep` are seams for tests; one paid POST, the rest are reads. The job
- * and its answer are kept in `jobs` (none with a stand-in `send`) until
- * the caller lets go of what `onRecord` names. */
+ * and its answer are kept in `jobs` until the caller lets go of what
+ * `onRecord` names. */
 export async function scribeRun(bytes, opts = {}) {
   const { send = gatedFetch, sleep = (ms) => new Promise(
     (r) => setTimeout(r, ms)), waitMs = WAIT_MS,
-  jobs = opts.send ? undefined : paidJobsDir(), onRecord } = opts;
+  jobs = paidJobsDir(), onRecord } = opts;
   const body = JSON.stringify(scribeInput(bytes, opts));
   const wait = async (q) => {
     for (let t = 0; ; t += POLL_MS) {
@@ -120,7 +121,10 @@ export async function scribeRun(bytes, opts = {}) {
     return resultOf(await send(q.response_url, { headers: AUTH }),
       (res) => json(res, 'response'));
   };
-  const got = await queuedOnce({ jobs, url: BASE, body, wait,
+  // the piece of a transcript is its sound, where no caller names one
+  const own = placeNow() ? (run) => run()
+    : (run) => atPlace(`transcript/${jobKey(body)}`, run);
+  const got = await own(() => queuedOnce({ jobs, url: BASE, body, wait,
     send: () => marked(send)(BASE, { method: 'POST', headers: AUTH, body }),
     read: (res) => json(res, 'submit'),
     job: (q) => {
@@ -129,7 +133,7 @@ export async function scribeRun(bytes, opts = {}) {
       }
       const { request_id, status_url, response_url } = q;
       return { request_id, status_url, response_url };
-    } });
+    } }));
   if (got.record) onRecord?.(got.record);
   return scribeOutput(got.answer);
 }

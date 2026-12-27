@@ -5,6 +5,7 @@
 // `said.clock`: nobody answered; a silent talk is only asked again.
 import fs from 'node:fs';
 import path from 'node:path';
+import { paidDirFor } from './paid-jobs.mjs';
 import { withFile } from './file-lock.mjs';
 import { reopenAny } from '../talk-reopen.mjs';
 import { changeRows, heldDirs, openRows, teamRoot }
@@ -209,7 +210,9 @@ const waiting = (t) => {
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
   // a paid send with no answer: the release lets one more go
-  if (matter?.startsWith('paid:')) releasePaid(matter);
+  if (matter?.startsWith('paid:')) {
+    releasePaid(matter, paidDirFor(path.dirname(orderFile)));
+  }
   const mine = openRows(orderFile, job).filter((r) => r.matter === matter);
   const verdicts = mine.filter((r) => r.verdict).map((r) => r.verdict);
   // a person's release of spent makes gives one more (paid-pictures.mjs)

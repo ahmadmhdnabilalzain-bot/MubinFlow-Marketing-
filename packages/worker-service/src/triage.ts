@@ -32,7 +32,8 @@ export const triageKey = (client: string, job: string, slot: string) =>
   `${client}/triage/${job}/${slot}`;
 
 /** The team's matter of a job that gave up. */
-export const triageMatter = (e: JobEnv, client: string, s: JobState,
+export const triageMatter = (e: JobEnv, client: string,
+  s: Pick<JobState, "job" | "slot" | "lastError">,
   at: string) => stoppedMatter(e, triageKey(client, s.job, s.slot), {
   client, kind: "triage", at, reasons: [`${s.job} gave up at ${s.slot}: `
     + String(s.lastError ?? "no error was recorded"), FREES] });

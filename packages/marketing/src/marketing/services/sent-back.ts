@@ -9,7 +9,7 @@ import type { MarketingStore, MarketingStoreOps } from "../ports";
  * words are pointed to, never cut. */
 export async function marketingSentBackRow(store: MarketingStoreOps,
   client: string, subject: string, what: string, words: string,
-  at: string, told = ""): Promise<void> {
+  at: string, told = "", again = false): Promise<void> {
   const head = `${what} Nothing makes it by itself: take it up.`;
   const after = told ? ` We told them: "${told}"` : "";
   const fits = [`${head} ${marketingClientQuote(words)}${after}`,
@@ -17,6 +17,6 @@ export async function marketingSentBackRow(store: MarketingStoreOps,
     `${head} Their words are on the record, on the client's change.`]
     .find((x) => x.length <= MARKETING_ROW_ROOM)!;
   const ok = await marketingClientRow(store as MarketingStore,
-      client, subject, fits, at);
+      client, subject, fits, at, again ? { words, at } : undefined);
   if (!ok) throw new Error("the account manager could not be told");
 }

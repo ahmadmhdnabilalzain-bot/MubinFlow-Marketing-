@@ -58,7 +58,7 @@ async function markOf(d: MarketingMarkDeps, s: Uploads,
   if (!bytes) return { allowed: false, print: "", why: "unreadable" };
   const look = await marketingLookGate(d.ports.store, { client: s.client,
     bytes, extension: u.name.split(".").pop()!.toLowerCase(),
-    name: u.name, at, seen: u.look, looker: d.looker });
+    name: u.name, at, since: u.at, seen: u.look, looker: d.looker });
   if (!look.ok) {
     return { allowed: false, print: look.print, why: look.why };
   }

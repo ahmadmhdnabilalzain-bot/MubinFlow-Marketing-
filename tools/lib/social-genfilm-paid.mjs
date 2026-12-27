@@ -11,8 +11,9 @@ import { writeAtomic } from './atomic-write.mjs';
 import { keptJson, paidFile, paidPrint } from './needed-file.mjs';
 import { openCall } from './paid-job.mjs';
 import { asking } from './paid-asks.mjs';
-import { alone, letGo, saveWhole } from './paid-jobs.mjs';
 import { NO_ANSWER } from './picture-identity.mjs';
+import { atPlace } from './paid-place.mjs';
+import { alone, letGo, saveWhole } from './paid-jobs.mjs';
 import { countDoor } from './social-genfilm-calls.mjs';
 import { heldRecord } from './paid-record.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
@@ -69,6 +70,7 @@ function bought(dir, id) {
     },
     /** Whether this film's own record says it bought `key`. */
     has: (slot, key) => Boolean(was[slot]?.keys.includes(key)),
+    takes: (slot) => was[slot]?.keys.length ?? 0,
     add(slot, key, args) {
       was[slot] = { keys: [...(was[slot]?.keys ?? []), key],
         parts: partsOf(args) };
@@ -136,7 +138,9 @@ export function paidOnce(d, dir, id = 'film') {
       // written down before it is asked for
       countDoor(dir, id, name, args, said ? [...changed, said] : changed);
       try {
-        const got = await d[name](args);
+        // the take: how often this shot of this film was bought before
+        const got = await atPlace(`film/${id}/${slot}/${past.takes(slot)}`,
+          () => d[name](args));
         keep(entry(key), got);
         past.add(slot, key, args);
         ask.done();
@@ -147,7 +151,8 @@ export function paidOnce(d, dir, id = 'film') {
         // only a provider's no counts: a look, a wait and a lost send
         // are not tries of the ask (paid-call.mjs)
         if (openCall(e)) ask.unsent(); else ask.failed(e);
-        const change = args.release && NO_ANSWER.test(e.message)
+        const change = args.release
+          && (e.state === 'lost' || NO_ANSWER.test(e.message))
           && memo.unmend(args.release);
         if (change) d.talk.unanswered(change.talk, change.slot, e);
         throw e;

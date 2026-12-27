@@ -2,6 +2,9 @@
 // any picture of theirs is there at all.
 import { marketingMessageKey } from "./consent-state";
 import { marketingHeldAlarm } from "./talks-held";
+import {
+  marketingRowAsked, marketingRowWords, type MarketingAsked,
+} from "./row-again";
 import type { MarketingStore } from "../ports";
 
 export async function marketingWordsRow(store: MarketingStore,
@@ -18,10 +21,19 @@ export async function marketingWordsRow(store: MarketingStore,
 
 /** A row about a client's words or pictures. It is on a shelf of its
  * own: the account manager's answer is taken, with no talk behind it. */
-export const marketingClientRow = (store: MarketingStore, client: string,
-  subject: string, figures: string, at: string) => marketingHeldAlarm(store,
-  client, subject, subject, `${figures}${settled(subject)}`, at,
-  "client-words");
+export async function marketingClientRow(store: MarketingStore,
+  client: string, subject: string, figures: string, at: string,
+  asked?: MarketingAsked): Promise<boolean> {
+  const full = `${figures}${settled(subject)}`;
+  if (asked && await marketingRowAsked(store, client, subject, full,
+    asked)) return true;
+  const told = await marketingHeldAlarm(store, client, subject, subject,
+    full, at, "client-words");
+  if (told && asked?.words) {
+    await marketingRowWords(store, client, subject, asked.words);
+  }
+  return told;
+}
 
 const BY_HAND = "your answer with settled, once it is dealt with";
 

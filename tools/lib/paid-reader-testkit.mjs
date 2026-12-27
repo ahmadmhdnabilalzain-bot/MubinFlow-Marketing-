@@ -1,21 +1,22 @@
-// What a provider can answer, over many runs of one piece: a paid make is
-// collected, never filed broken, never bought twice, and held with a row.
+// What a provider can answer, over many runs of one piece: the cases of one
+// road, for the paid-reader-<road> test files.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PIECE, seed } from './lib/paid-kill-roads.mjs';
-import { submits } from './lib/paid-kill-fal.mjs';
+import { PIECE, seed } from './paid-kill-roads.mjs';
+import { submits } from './paid-kill-fal.mjs';
 
-// the 3D model is two paid makes (a picture, its mesh); speech and music
+// the 3D model is two paid makes (a picture, its mesh), the logo two
+// candidates; speech and music
 // answer at once, so there is no job to wait for or fetch again
-const PAID = (road) => (road === 'model3d' ? 2 : 1);
+const PAID = (road) => (['model3d', 'logo'].includes(road) ? 2 : 1);
 const SYNC = ['speech', 'music'];
 // where the answer is a file fetched from the job
 const FILES = (road) => !SYNC.includes(road) && road !== 'words';
-const RUN = new URL('./lib/paid-reader-run.mjs', import.meta.url).pathname;
+const RUN = new URL('./paid-reader-run.mjs', import.meta.url).pathname;
 
 const run = (road, root, MODE = 'ok', HOURS = 0) => new Promise((done) => {
   const p = spawn(process.execPath, ['--import', 'tsx', RUN, road, root],
@@ -50,7 +51,7 @@ const piece = (road, root) => {
 const whole = (road, root) => new RegExp(`made-${PAID(road)}$`)
   .test(piece(road, root)?.toString('latin1') ?? '');
 
-for (const road of Object.keys(PIECE)) {
+export function readerCases(road) {
   for (const mode of SYNC.includes(road) ? [] : ['working', 'gone',
     'down']) {
     test(`${road}: ${mode} twice, then ready: collected`, async () => {

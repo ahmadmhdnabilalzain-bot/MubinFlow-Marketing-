@@ -138,3 +138,68 @@ describe("filmSite", () => {
       site: new Uint8Array([9]) })).toMatchObject({ site_b64: "CQ==" });
   });
 });
+
+// kept by what is rendered, not by any words: two at once are one job
+describe("filmSite, two runs at once", () => {
+  it("sends one job; the other is told it is under way", async () => {
+    const { deps, seen } = rig([done({})]);
+    const both: any[] = await Promise.all([filmSite(ASK, deps),
+      filmSite(ASK, deps)]);
+    expect(seen.filter((s) => s.url.endsWith("/run"))).toHaveLength(1);
+    expect(both.filter((r) => r.ok)).toHaveLength(1);
+  });
+});
+
+describe("filmSite pays once for one built page", () => {
+  const page = { ...ASK, url: undefined, site: new Uint8Array([1, 2, 3]) };
+  const sends = (seen: HttpRequest[]) =>
+    seen.filter((s) => s.url.endsWith("/run")).length;
+
+  it("two runs a chance gap apart, 20 rounds: one send each", async () => {
+    for (let i = 0; i < 20; i += 1) {
+      const { deps, seen } = rig([done({})]);
+      const site = new Uint8Array([4, i]);
+      const run = async (wait: number) => {
+        await new Promise((r) => setTimeout(r, wait));
+        const got: any = await filmSite({ ...page, site }, deps);
+        got.stored?.();
+      };
+      await Promise.all([run(0), run(Math.random() * 20)]);
+      expect(sends(seen)).toBe(1);
+    }
+  });
+
+  it("killed after the send: nothing is sent again", async () => {
+    const { deps, seen } = rig([done({})]);
+    const lost = { ...deps, http: async (r: HttpRequest) => {
+      await deps.http(r);
+      throw new Error("socket hang up");
+    } };
+    await filmSite(page, lost);
+    const again = await filmSite(page, deps);
+    expect(again.ok).toBe(false);
+    expect(sends(seen)).toBe(1);
+  });
+
+  it("killed before the film was stored: the rerun collects it", async () => {
+    const { deps, seen } = rig([done({})]);
+    await filmSite(page, deps);
+    expect((await filmSite(page, deps)).ok).toBe(true);
+    expect(sends(seen)).toBe(1);
+  });
+
+  it("stored: the same page again sends nothing, a rebuilt one once",
+    async () => {
+      const { deps, seen } = rig([done({})]);
+      const first: any = await filmSite(page, deps);
+      first.stored();
+      const again: any = await filmSite(page, deps);
+      expect(again).toMatchObject({ ok: true, gpu: true, seconds: 10,
+        renderer: first.renderer });
+      expect(Buffer.from(again.video).toString()).toBe("webm");
+      expect(again.frames).toHaveLength(2);
+      expect(sends(seen)).toBe(1);
+      await filmSite({ ...page, site: new Uint8Array([9]) }, deps);
+      expect(sends(seen)).toBe(2);
+    });
+});

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { readTimeline } from "../../edit/src/timeline";
 import { gateway } from "../src/gateway";
 import { remoteBlenderEngine } from "../src/remote";
@@ -158,5 +158,107 @@ describe("the remote Blender engine", () => {
       mode: "final" });
     expect(r.ok).toBe(false);
     expect(seen.calls).toEqual([]);
+  });
+});
+
+// kept by what is rendered, not by any words: two at once are one pod
+describe("the remote Blender engine, two runs at once", () => {
+  it("starts one pod; the other is told it is under way", async () => {
+    const env = await fakeEnv();
+    const { seen, http } = rig(env, true);
+    // the first pod's start is held until the second run has its answer
+    let posted = () => {}, go = () => {};
+    const started = new Promise<void>((r) => { posted = r; });
+    const gate = new Promise<void>((r) => { go = r; });
+    const held: typeof fetch = async (a, b) => {
+      const r = new Request(a, b);
+      if (r.method === "POST" && r.url.endsWith("/v2/pods")) {
+        posted();
+        await gate;
+      }
+      return http(r);
+    };
+    const jobs = fs.mkdtempSync(path.join(dir, "paid-"));
+    const run = async (work: string) => (await engine(env, held, { jobs }))
+      .render(timeline(), { base: "/", work: path.join(dir, work),
+        mode: "final" });
+    const first = run("t1");
+    await started;
+    const second = await run("t2");
+    go();
+    expect(second.ok).toBe(false);
+    expect((await first).ok).toBe(true);
+    expect(seen.calls.filter((c) => c === "POST /v2/pods"))
+      .toHaveLength(1);
+  });
+});
+
+describe("the remote Blender engine pays once for one content", () => {
+  const pods = (seen: Seen) =>
+    seen.calls.filter((c) => c === "POST /v2/pods").length;
+
+  it("answers a repeat from the film kept in its work folder",
+    async () => {
+      const env = await fakeEnv();
+      const { seen, http } = rig(env, true);
+      const jobs = fs.mkdtempSync(path.join(dir, "paid-"));
+      const work = path.join(dir, "again");
+      const run = async (t: ReturnType<typeof timeline>) =>
+        (await engine(env, http, { jobs })).render(t,
+          { base: "/", work, mode: "final" });
+      const first: any = await run(timeline());
+      // a caller may change the film it was given: the kept one is served
+      fs.writeFileSync(first.file, "changed by the caller");
+      const second: any = await run(timeline());
+      expect(second.ok).toBe(true);
+      expect(second.measures.sha256).toBe(first.measures.sha256);
+      expect(second.report.remote.costUsd).toBe(0);
+      expect(pods(seen)).toBe(1);
+      const other = timeline();
+      other.canvas.width = 640;
+      await run(other);
+      expect(pods(seen)).toBe(2);
+    });
+});
+
+describe("a film kept before its record is let go", () => {
+  const pods = (seen: Seen) =>
+    seen.calls.filter((c) => c === "POST /v2/pods").length;
+  const rigged = async (work: string) => {
+    const env = await fakeEnv();
+    const { seen, http } = rig(env, true);
+    const jobs = fs.mkdtempSync(path.join(dir, "paid-"));
+    const run = async (width = 320, extra = {}) => {
+      const t = timeline();
+      t.canvas.width = width;
+      const e = await engine(env, http, { jobs, ...extra });
+      return e.render(t, { base: "/", work: path.join(dir, work),
+        mode: "final" });
+    };
+    return { seen, run };
+  };
+
+  it("dies while the film is copied: no second pod", async () => {
+    for (const [work, op] of [["die1", "copyFileSync"],
+      ["die2", "renameSync"]] as const) {
+      const { seen, run } = await rigged(work);
+      const spy = vi.spyOn(fs, op).mockImplementationOnce(() => {
+        throw new Error("the run dies here");
+      });
+      await run().catch(() => null);
+      spy.mockRestore();
+      expect((await run()).ok).toBe(true);
+      expect(pods(seen)).toBe(1);
+    }
+  });
+
+  it("asks a new renderer image anew, and keeps every content", async () => {
+    const { seen, run } = await rigged("many");
+    await run(320);
+    await run(640);
+    expect((await run(320)).ok).toBe(true);
+    expect(pods(seen)).toBe(2);
+    await run(320, { image: "example.com/renderer:next" });
+    expect(pods(seen)).toBe(3);
   });
 });

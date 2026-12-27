@@ -14,7 +14,7 @@ import { CLIENT, json, scripted } from "./kit";
 beforeAll(() => injectGate(openGate()));
 const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), "asks-"));
 const ctx = (http: any, jobs: string): any => ({ client: CLIENT, key: "a:b",
-  http, jobs, timeoutMs: 100, sleep: async () => {}, planId: "p",
+  http, jobs, timeoutMs: 100, sleep: async () => {}, planId: "p", work: "piece",
   ceilings: {}, references: [], filmDelivery: "inline" });
 const posts = (seen: { method: string }[]) =>
   seen.filter((r) => r.method === "POST").length;

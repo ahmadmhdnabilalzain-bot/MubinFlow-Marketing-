@@ -14,8 +14,12 @@ const day = (iso: string) =>
 
 /** The step key of an alarm: its key made safe, cut to 80. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
-  "kind" | "subject">) => `alarm-${marketingAlarmKey(a)}`
-  .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 80).replace(/-$/, "");
+  "kind" | "subject" | "askings">) => {
+  const key = `alarm-${marketingAlarmKey(a)}`
+    .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 76).replace(/-$/, "");
+  // asked again is a new matter for its owner
+  return a.askings?.length ? `${key}-a${a.askings.length}` : key;
+};
 
 /** The ISO week before the one that holds `at`. */
 export function marketingWeekBefore(at: string): string {

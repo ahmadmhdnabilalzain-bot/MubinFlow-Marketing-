@@ -5,6 +5,10 @@ export type Claim = { rec: PaidRecord | null; held: boolean; busy: boolean;
   put(next: Record<string, unknown>): void; drop(): void; done(): void };
 export function paidJobsDir(env?: Record<string, string | undefined>):
   string;
+export function paidDirFor(orderDir?: string | null, other?: string):
+  string;
+export function jobsRootDir(env?: Record<string, string | undefined>):
+  string;
 export function jobKey(...parts: unknown[]): string;
 export function alive(pid: number): boolean;
 export function saveWhole(file: string, data: string | Uint8Array): void;

@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { crc32 } from 'node:zlib';
 import { tryLock } from './file-lock.mjs';
 import { heldRecord } from './paid-record.mjs';
@@ -16,11 +17,39 @@ import { usageContext } from './usage.mjs';
 export const UNKNOWN_HOLD_MS = 24 * 3_600_000;
 const FRAME_KEEP_MS = 7 * 24 * 3_600_000;
 
+// a folder named relative is read from the repository, never from where
+// a process happened to start: one order, one folder, one lock
+// (not `new URL('../../', ...)`: a web build reads that as an import)
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..');
+
 /** `MARKETING_PAID_JOBS`; else inside the jobs folder, which a server
  * keeps across deploys; else (a developer's machine) the home folder. */
-export const paidJobsDir = (env = process.env) => env.MARKETING_PAID_JOBS
-  || (env.MF_JOBS_ROOT ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
-    : path.join(os.homedir(), '.mubinflow', 'paid-jobs'));
+export const paidJobsDir = (env = process.env) => path.resolve(REPO,
+  env.MARKETING_PAID_JOBS || (env.MF_JOBS_ROOT
+    ? path.join(env.MF_JOBS_ROOT, '.paid-jobs')
+    : path.join(os.homedir(), '.mubinflow', 'paid-jobs')));
+
+let differed = false;
+
+/** Where an order's paid records live: in the order's own folder, whatever
+ * the environment or the start folder says; `other` (the environment's)
+ * only where there is no order file. */
+export function paidDirFor(orderDir, other = paidJobsDir()) {
+  const at = orderDir && path.resolve(REPO, orderDir);
+  if (!at || !fs.existsSync(path.join(at, 'order.json'))) return other;
+  const own = path.join(at, '.paid-jobs');
+  if (process.env.MARKETING_PAID_JOBS && !differed) {
+    differed = true;
+    console.warn('paid records stay in the order\'s own folder, not in '
+      + 'MARKETING_PAID_JOBS');
+  }
+  return own;
+}
+
+/** The jobs folder the host keeps orders in. */
+export const jobsRootDir = (env = process.env) =>
+  path.resolve(REPO, env.MF_JOBS_ROOT || 'jobs');
 
 export const jobKey = (...parts) => createHash('sha256')
   .update(JSON.stringify(parts)).digest('hex').slice(0, 32);
@@ -94,7 +123,7 @@ export function claim(dir, key) {
   let found;
   try { found = heldRecord(file) ?? null; } catch (e) {
     clearInterval(beat);
-    fs.rmSync(lock, { force: true });
+    release();
     throw e;
   }
   const old = found?.keepMs && Date.now() - found.at > found.keepMs;
@@ -154,9 +183,12 @@ export function savedPaid(record, n) {
 }
 
 /** Lets go of jobs whose bytes a piece's own record now holds: the record
- * first, so no record ever points at bytes that are gone. */
+ * first, so no record ever points at bytes that are gone. An ask named by
+ * its place stays until it expires: the same take asked again, by another
+ * run too, reads it, and the next take has its own name. */
 export function letGo(records = []) {
   for (const record of records) {
+    if (read(`${record}.json`)?.placed) continue;
     fs.rmSync(`${record}.json`, { force: true });
     for (let i = 0; fs.existsSync(savedAt(record, i)); i += 1) {
       fs.rmSync(savedAt(record, i), { force: true });

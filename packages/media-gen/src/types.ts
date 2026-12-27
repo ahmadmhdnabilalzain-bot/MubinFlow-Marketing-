@@ -137,6 +137,9 @@ export type CallContext = {
   /** Which piece of work this call is; a wanted second take of the same
    * words has another. */
   work?: string;
+  /** The place and take the bytes are for, where the caller counts takes
+   * itself: it alone names the paid record; the request must match it. */
+  piece?: string;
   /** The id of the pool-carrying plan call that wrote the prompt of this
    * render; a render with none is refused (LEDGER 4tz). */
   planId?: string;

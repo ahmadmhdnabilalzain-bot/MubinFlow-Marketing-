@@ -9,7 +9,7 @@ import {
 } from "./stops";
 import { triage, wordsOf, triageKey, triageMatter }
   from "./triage";
-import { clearMatter, readBackMatter, freed }
+import { clearMatter, readBackMatter, freed, spendMark }
   from "./team-matter";
 import { logError } from "./error-log";
 import { portMatters } from "./port-matters";
@@ -212,7 +212,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   const answered = was?.nextTryAt !== undefined
     && (await talkAnswered(e, client, was.lastRunAt ?? "")
       || (was.state === "gave-up" && await freed(e,
-        triageKey(client, name, slot), was.lastRunAt ?? "")));
+        triageKey(client, name, slot))));
   if (!answered && rests && was?.nextTryAt !== undefined
     && was.nextTryAt > at) {
     return null;
@@ -233,6 +233,9 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const again = await e.records.get<JobState>("job-state",
       key(client, name));
     if (again?.doneSlot === slot) return null;
+    if (again?.state === "gave-up") {
+      await spendMark(e, triageKey(client, name, slot), at);
+    }
     const r = work ? await work().catch((x): JobResult => ({ ok: false,
       code: "failed", message: String((x as Error)?.message ?? x) }))
       : await attempt(e, row, client, slot, at, zone);

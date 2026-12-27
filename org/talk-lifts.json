@@ -56,6 +56,8 @@
     "a card drop taken back"]
  },
  "none": [
+    "tools/lib/needed-file.mjs",
+    "tools/lib/social-genfilm-paid.mjs",
   "tools/lib/build-release.mjs",
   "tools/lib/hand-over-heard.mjs",
   "tools/lib/hand-over-round.mjs",
@@ -63,8 +65,6 @@
   "tools/lib/site-used-remake.mjs",
   "tools/lib/talk-rework.mjs",
   "tools/lib/adjust-check.mjs",
-  "tools/lib/gen-loop-make.mjs",
-  "tools/lib/gen-loop-part.mjs",
   "tools/lib/contact-hard.mjs",
   "tools/lib/contact-ruled.mjs",
   "tools/lib/media-rows.mjs",
@@ -103,7 +103,6 @@
   "tools/lib/brief-arabic-talk.mjs",
   "tools/lib/media-piece.mjs",
   "tools/lib/media-judged.mjs",
-  "tools/lib/make-count.mjs",
   "tools/lib/talk-asker.mjs",
   "tools/lib/talk-due.mjs",
   "tools/lib/talk-manager.mjs",

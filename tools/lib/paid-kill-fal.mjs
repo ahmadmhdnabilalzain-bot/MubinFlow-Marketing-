@@ -16,6 +16,8 @@ const box = (type, body) => {
 /** Whole small files, each ending in `made-<n>`: a cut one is not filed. */
 export function madeBytes(n, kind = 'png') {
   const tag = Buffer.from(`made-${n}`);
+  // long enough that a cut answer is a cut one
+  const pad = Buffer.alloc(16);
   if (kind === 'mp4') {
     const times = Buffer.alloc(20);
     times.writeUInt32BE(1000, 12);
@@ -26,8 +28,8 @@ export function madeBytes(n, kind = 'png') {
   if (kind === 'glb') {
     const head = Buffer.alloc(12);
     head.write('glTF');
-    head.writeUInt32LE(12 + tag.length, 8);
-    return Buffer.concat([head, tag]);
+    head.writeUInt32LE(12 + pad.length + tag.length, 8);
+    return Buffer.concat([head, pad, tag]);
   }
   const start = kind === 'mp3'
     ? Buffer.from([73, 68, 51, 3, 0, 0, 0, 0, 0, 0, 255, 251])
