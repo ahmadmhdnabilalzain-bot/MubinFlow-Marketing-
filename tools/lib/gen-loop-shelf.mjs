@@ -17,9 +17,9 @@ function folder(job) {
   return c.dir ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
 }
 
-/** One thing: its id, the task its sheet is written from, the model and
- * the reference files. */
-const keyOf = (job) => sha(JSON.stringify([job.id, job.task,
+/** One thing: its id, its place (with none, the task its sheet is written
+ * from), the model and the reference files. */
+const keyOf = (job) => sha(JSON.stringify([job.id, job.place ?? job.task,
   job.model ?? null, job.shelf?.refs ?? null,
   (job.files ?? []).map((f) => sha(f.bytes ?? String(f)))])).slice(0, 24);
 

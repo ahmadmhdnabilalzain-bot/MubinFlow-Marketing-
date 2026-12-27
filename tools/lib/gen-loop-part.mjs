@@ -31,11 +31,16 @@ export function rowsFor(ctx) {
 }
 
 /** What the job is made from: its task, its reference files' bytes, and
- * `of`, what a maker makes it from that neither says (size, references). */
-const madeFrom = (job) => tag(job.files?.length || job.of
-  ? JSON.stringify([job.task, (job.files ?? [])
-    .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : [])])
-  : job.task);
+ * `of`, what a maker makes it from that neither says (size, references).
+ * A job that names its `place` is told by that and never by the words of
+ * its task, which a model may draft anew in each run. */
+const madeFrom = (job) => {
+  const what = job.place ?? job.task;
+  return tag(job.files?.length || job.of
+    ? JSON.stringify([what, (job.files ?? [])
+      .map((f) => tag(f.bytes ?? String(f))), ...(job.of ? [job.of] : [])])
+    : what);
+};
 
 /** The finished part, where it was made of the same `of` (the input the
  * file's name does not carry): { record, content, extra }, else null. */

@@ -8,12 +8,14 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
+import "tsx";
+import { releaseHeld } from "./lib/talk-release.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "one-maker-"));
 const ARGS = ["--import", "tsx", "tools/fixtures/gen-loop-maker-run.mjs"];
-const run = (dir, calls) => promisify(execFile)(process.execPath,
-  [...ARGS, dir, calls], { cwd: ROOT });
+const run = (dir, calls, ...more) => promisify(execFile)(process.execPath,
+  [...ARGS, dir, calls, ...more], { cwd: ROOT });
 const bought = (calls) => fs.readFileSync(calls, "utf8").trim()
   .split("\n").length;
 const world = () => ({ dir: temp(), calls: path.join(temp(), "calls") });
@@ -33,6 +35,42 @@ test("two first runs at once buy what one run buys, 20 rounds",
       }
     }));
     assert.deepEqual(got, Array(20).fill(one));
+  });
+
+// a task with model-drafted notes is worded anew by each run: the work
+// is named by its place, never by its words
+const worded = (w, words, ...more) => run(w.dir, w.calls, "", words,
+  ...more);
+
+test("two runs worded differently buy what one buys, 24 rounds",
+  async () => {
+    const got = [];
+    const queue = Array.from({ length: 24 }, world);
+    await Promise.all([1, 2, 3, 4].map(async () => {
+      for (let w = queue.pop(); w; w = queue.pop()) {
+        await Promise.all([worded(w, "a mug, warm"),
+          worded(w, "a mug, bright")]);
+        got.push(bought(w.calls));
+      }
+    }));
+    assert.deepEqual(got, Array(24).fill(2));
+  });
+
+test("two jobs with the same words each buy their own", async () => {
+  const w = world();
+  await Promise.all(["job-1", "job-2"].map((id) =>
+    worded(w, "a mug", "board", id)));
+  assert.equal(bought(w.calls), 4);
+});
+
+test("a release opens one new take, however the next run words it",
+  async () => {
+    const w = world();
+    await worded(w, "a mug, warm");
+    releaseHeld(w.dir, "Once more.", "person", "job-1/made");
+    await worded(w, "a mug, bright");
+    await worded(w, "a mug, soft");
+    assert.equal(bought(w.calls), 3);
   });
 
 // killed at the render: that make is spent, the next buys the one left.

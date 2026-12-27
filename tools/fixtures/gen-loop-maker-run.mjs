@@ -8,7 +8,9 @@ import { generate } from "../lib/gen-loop.mjs";
 import { config, fakeModel, job } from "../lib/gen-loop-testkit.mjs";
 import { had, ruled } from "../lib/had-testkit.mjs";
 
-const [dir, calls, hang = ""] = process.argv.slice(2);
+// `words`: this run's own wording of the work at the one `place`
+const [dir, calls, hang = "", words, place = words && "board",
+  id] = process.argv.slice(2);
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const random = () => pause(Math.random() * 30);
 const stop = async (step) => {
@@ -22,7 +24,9 @@ const fake = fakeModel({
     ? [{ what: "bent", where: "left", rule: "bar" }] : [],
   checked: c.segments.map((s) => ({ segment: s.id, reason: "read" })) }),
   adjust: () => JSON.stringify({ outcomes: [{ index: 0, status:
-    "applied", reason: "moved" }], text: "draft v2" }),
+    "applied", reason: "moved" }],
+  // a new sheet each mend, so that it buys
+  text: `draft ${Math.random()}` }),
   confirm: () => '{"settled":false,"words":"Still bent."}',
   rule: () => ruled("It is used as it stands.", false),
   have: () => had("I have it."), ack: () => had("I have it."),
@@ -32,7 +36,8 @@ const model = async (c) => {
   return fake(c);
 };
 await generate(job({ kind: "picture", madeBy: "web-developer",
-  premakeConfig: openGate() }), { config: config(false), model,
+  premakeConfig: openGate(), ...(words ? { task: words, place } : {}),
+  ...(id ? { id } : {}) }), { config: config(false), model,
   folder: { dir, job: "INT-one" }, render: async () => {
     fs.appendFileSync(calls, `${process.pid}\n`);
     await stop("render");
