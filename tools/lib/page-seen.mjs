@@ -1,29 +1,38 @@
 // What a visitor can see of a built folder, asked of the pages themselves:
 // each page is opened in the browser at a laptop's and a phone's width,
-// motion off and fonts loaded, and its words, form fields, link targets,
-// films and picture are taken, and a picture of each thing a pointer, a
-// key or an opening brings up. Twice: a build whose two takes differ, or a
-// page that will not open, "cannot say". Only the same files are
-// "unchanged"; files that differ with nothing seen to differ are "cannot
-// say" as well.
+// motion off and fonts loaded, and its link targets, films and picture are
+// taken, and a picture of each thing a pointer, a key or an opening brings
+// up; at 900 px and in the dark, its picture at rest. Twice: a build whose
+// two takes differ, or a page that will not open, "cannot say". One build
+// against another is 'unchanged' (the same code, page-seen-code.mjs),
+// 'changed' (something seen or a link differs) or 'code' (the code differs
+// and nothing measured shows).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileFor, serve } from './site-qa-serve.mjs';
 import { readPage } from './page-seen-read.mjs';
+import { codeOf, otherwise } from './page-seen-code.mjs';
 import { statesOf } from './page-seen-states.mjs';
+import { keepLook, keptLook } from './page-seen-shelf.mjs';
 
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 export const SIZES = [{ width: 1440, height: 900 },
-  { width: 390, height: 844 }];
+  { width: 390, height: 844 },
+  // at rest only: a tablet's width, and the dark scheme
+  { width: 900, height: 900, name: '900', rest: true },
+  { width: 1440, height: 900, name: 'dark', scheme: 'dark', rest: true }];
+// views looked at side by side, each in its own context of one browser
+const LANES = 4;
 const DAY = new Date('2026-01-01T08:00:00Z');
 // and letters placed one by one, so an invisible mark between two of them
 // does not move the next by a part of a pixel
 const STILL = '*,*::before,*::after{animation:none!important;'
   + 'transition:none!important;caret-color:transparent!important;'
   + 'font-kerning:none!important;font-variant-ligatures:none!important;'
-  + 'text-rendering:geometricprecision!important}';
+  + 'text-rendering:geometricprecision!important}'
+  + 'html,body{scroll-behavior:auto!important}';
 // the same numbers on every take, so a shuffled list is not a change
 const DICE = () => {
   let s = 7;
@@ -42,18 +51,15 @@ const filesOf = (dir) => sha(JSON.stringify(fs.readdirSync(dir,
   .filter((f) => !JUNK.test(f) && fs.statSync(path.join(dir, f)).isFile())
   .sort().map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))])));
 
-/** A page of this build alone: nothing from elsewhere is fetched, and
- * what it asked for is part of what it is. */
-async function opened(browser, origin, size, asked) {
-  const context = await browser.newContext({ viewport: size,
-    reducedMotion: 'reduce', deviceScaleFactor: 1 });
+/** A page of this build alone: nothing from elsewhere is fetched. */
+async function opened(browser, origin, { width, height, scheme }) {
+  const context = await browser.newContext({ viewport: { width, height },
+    reducedMotion: 'reduce', deviceScaleFactor: 1,
+    ...(scheme && { colorScheme: scheme }) });
   await context.route('**/*', (route) => {
     const url = route.request().url();
-    if (url.startsWith(origin) || url.startsWith('data:')) {
-      return route.continue();
-    }
-    asked.add(url);
-    return route.abort();
+    return url.startsWith(origin) || url.startsWith('data:')
+      ? route.continue() : route.abort();
   });
   await context.addInitScript(DICE);
   const page = await context.newPage();
@@ -128,9 +134,18 @@ async function settled(at) {
   await atRest(at);
 }
 
+// a page that only sends the visitor on shows where to, and the page there
+// is looked at as itself
+const ONWARD = new RegExp('<meta[^>]+http-equiv=["\\x27]?refresh'
+  + '["\\x27]?[^>]+content=["\\x27]\\s*0\\s*;\\s*url=([^"\\x27]+)', 'i');
+
 async function take({ browser, site, dir, shots }, name, size) {
-  const asked = new Set();
-  const at = await opened(browser, site.origin, size, asked);
+  const onward = ONWARD.exec(fs.readFileSync(path.join(dir, name), 'utf8'));
+  if (onward) {
+    return { words: sha(`on to ${onward[1].trim()}`), picture: '',
+      states: [], unshown: [] };
+  }
+  const at = await opened(browser, site.origin, size);
   const { context, page } = at;
   try {
     const url = `${site.origin}/${encodeURI(name)}`;
@@ -144,29 +159,66 @@ async function take({ browser, site, dir, shots }, name, size) {
       return f ? sha(fs.readFileSync(f)) : u.slice(site.origin.length);
     });
     const shot = path.join(shots,
-      `${name.replaceAll('/', '_')}-${size.width}.png`);
+      `${name.replaceAll('/', '_')}-${size.name ?? size.width}.png`);
     const rest = sha(await page.screenshot({ fullPage: true,
       animations: 'disabled', path: shot }));
-    const states = await statesOf({ page, quiet: () => quiet(at) },
-      (n) => shot.replace(/png$/, `state${n}.png`));
-    const shown = [...new Set(states.found.map((x) => x.hash))].sort();
-    return { words: sha(JSON.stringify([read.words, films, [...asked]
-      .sort()])), picture: sha(JSON.stringify([rest, ...shown])), shot,
-    states: states.found, unshown: [...read.unshown,
+    const states = size.rest ? { found: [] }
+      : await statesOf({ page, quiet: () => quiet(at) },
+        (n) => shot.replace(/png$/, `state${n}.png`));
+    // what was asked of elsewhere and refused shows, or not, in the pictures
+    return { words: sha(JSON.stringify([read.words, films])),
+    picture: rest, shot,
+    states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
       ...(states.over ? ['some parts that open or react'] : [])] };
   } finally { await context.close(); }
 }
 
 /** One take of every page at every width: { "page@width": … }. */
-async function takeAll(at, pages) {
-  const out = {};
+const differs = (a, b) => ['words', 'picture']
+  .find((x) => a[x] !== b[x]);
+const keyOf = (name, size) => `${name}@${size.name ?? size.width}`;
+
+async function takeAll(at, pages, lanes, taking) {
+  const jobs = pages.flatMap((name) => SIZES.map((size) => ({ name, size })));
+  const got = [];
+  let next = 0;
+  const lane = async () => {
+    while (next < jobs.length) {
+      const i = next++;
+      got[i] = await taking(take, at, jobs[i].name, jobs[i].size);
+    }
+  };
+  await Promise.all(Array.from({ length: lanes }, lane));
+  return Object.fromEntries(jobs.map((j, i) =>
+    [keyOf(j.name, j.size), got[i]]));
+}
+
+/** A view whose two takes differ may only have moved under the load of the
+ * others: it is looked at again alone, with nothing else running, and that
+ * look must give two equal takes of its own. Why it still cannot be told,
+ * else undefined, with its takes put in `one` and `two`. */
+async function settledAlone(at, pages, { one, two }, taking) {
   for (const name of pages) {
     for (const size of SIZES) {
-      out[`${name}@${size.width}`] = await take(at, name, size);
+      const k = keyOf(name, size);
+      if (!differs(one[k], two[k])) continue;
+      one[k] = await taking(take, at(), name, size);
+      two[k] = await taking(take, at(), name, size);
+      const what = differs(one[k], two[k]);
+      if (what) return `two takes of the same build differ: ${k} (${what})`;
     }
   }
-  return out;
+  return undefined;
 }
+
+/** One view from its two takes: a state counts only where both found it
+ * showing the same, for one that shifts says nothing either way. */
+const agreed = (a, b) => {
+  const twice = new Set(b.states.map((x) => x.hash));
+  const states = a.states.filter((x) => twice.has(x.hash));
+  return { ...a, states, picture: sha(JSON.stringify([a.picture,
+    ...[...new Set(states.map((x) => x.hash))].sort()])) };
+};
 
 const marks = (all) => Object.entries(all)
   .map(([k, v]) => [k, v.words, v.picture]);
@@ -174,12 +226,17 @@ const marks = (all) => Object.entries(all)
 /** { mark, files, views, unshown } of the folder: the mark of what shows,
  * the print of what is served, and each view's pictures on disk. `unshown`
  * names what no picture holds, for the judge. { cannot: why } where no
- * honest answer can be given. */
-export async function seenOf(dir) {
+ * honest answer can be given. `keep`: a folder where looks are kept;
+ * `taking`: a test's hand on each take. */
+export async function seenOf(dir, { keep, lanes = LANES,
+  taking = (take, ...a) => take(...a) } = {}) {
   if (!fs.existsSync(dir)) return { cannot: 'the build is not on disk' };
   const root = path.resolve(dir);
   const pages = pagesIn(root);
   if (!pages.length) return { cannot: 'the build holds no page' };
+  const files = filesOf(root);
+  const had = keep && keptLook(keep, files);
+  if (had) return had;
   const site = await serve(root);
   let browser;
   try {
@@ -187,17 +244,17 @@ export async function seenOf(dir) {
     browser = await chromium.launch();
     const at = () => ({ browser, site, dir: root,
       shots: fs.mkdtempSync(path.join(os.tmpdir(), 'seen-shots-')) });
-    const one = await takeAll(at(), pages);
-    const two = await takeAll(at(), pages);
-    const moved = Object.keys(one).find((k) => one[k].words
-      !== two[k].words || one[k].picture !== two[k].picture);
-    if (moved) {
-      return { cannot: `two takes of the same build differ: ${moved}` };
-    }
-    const unshown = [...new Set(Object.values(one)
+    const one = await takeAll(at(), pages, lanes, taking);
+    const two = await takeAll(at(), pages, lanes, taking);
+    const why = await settledAlone(at, pages, { one, two }, taking);
+    if (why) return { cannot: why };
+    const views = Object.fromEntries(Object.keys(one)
+      .map((k) => [k, agreed(one[k], two[k])]));
+    const unshown = [...new Set(Object.values(views)
       .flatMap((v) => v.unshown))].sort();
-    return { mark: sha(JSON.stringify(marks(one))), files: filesOf(root),
-      views: one, unshown };
+    const look = { mark: sha(JSON.stringify(marks(views))), files, views,
+      code: codeOf(root), unshown };
+    return keep ? keepLook(keep, look) : look;
   } catch (e) {
     return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
   } finally {
@@ -206,12 +263,15 @@ export async function seenOf(dir) {
   }
 }
 
-/** 'unchanged' (the same files), 'changed' (something seen differs) or
- * 'cannot' (no honest answer), from one build's look to the other's. */
+/** 'unchanged', 'changed', 'code' (the code differs and nothing measured
+ * shows) or 'cannot' (no look), from one build's to the other's. */
 export function seenVerdict(was, now) {
   if (was.cannot || now.cannot) return 'cannot';
-  if (was.files === now.files) return 'unchanged';
-  return was.mark === now.mark ? 'cannot' : 'changed';
+  if (was.files && was.files === now.files) return 'unchanged';
+  if (was.mark !== now.mark) return 'changed';
+  // words someone reads, or a file a browser shows, changed unseen
+  if (was.code && otherwise(was.code.text, now.code.text)) return 'changed';
+  return was.code && was.code.print === now.code.print ? 'unchanged' : 'code';
 }
 
 /** The views added, removed and changed from one build to the other. */

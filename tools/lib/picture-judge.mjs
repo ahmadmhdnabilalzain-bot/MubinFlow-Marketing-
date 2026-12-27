@@ -33,8 +33,8 @@ import { fileGone, makeLeft, remake, roundOf }
   from './picture-remake.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
-import { byRuling, freeByPhoto, holdPicture, reviewTalk, talksOf }
-  from './picture-talk.mjs';
+import { byRuling, freeByPhoto, holdPicture, notMet, reviewTalk, talkId,
+  talksOf } from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
 import { goesOn } from './talk-state.mjs';
 import { markOf, uae } from './make-util.mjs';
@@ -90,7 +90,10 @@ export async function signStep({ file, step, flow, mark }, made,
     uae(Date.now()), mark), null, 2)}\n`);
   const why = await refusedBy(flow, ['step', file, recFile]);
   if (!signedNow(readOrder(file), step)) return unsignedResult(step, why);
-  rowGone(file, refusedMatter(step));
+  // a passed picture holds nothing of its own step: the refusal's row, the
+  // talk's and the unnamed finding's all go, whatever road left them
+  for (const matter of [refusedMatter(step), talkId(step),
+    findingsRow(step)]) rowGone(file, matter);
   return { ok: true };
 }
 
@@ -282,9 +285,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   const record = ok ? readRecord(r.out)
     : await recordOfReview(r, order, step, { file, jobNumber, deps });
   const points = record ? [record.answer] : [];
-  const talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
+  let talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points,
-      hard: cannotLift(record?.findings) !== '' });
+      hard: cannotLift(readRecord(r.out)?.findings) !== '' });
   stampTalk(r.out, talk);
   // gone while it was reviewed: held before anything is bought or signed
   const since = gone();
@@ -295,10 +298,16 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     return wait(step, 'remade on the ruling, waits for the creative '
       + 'director\'s review');
   }
+  // the director refuses the picture made on the ruling
+  if (!ok && talk?.acted && talk.stands === false) {
+    ctx.talk = talk = notMet(file, talk);
+  }
   // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
     && spokeOf(talk, r.version) && !(talk.stands !== false
-      && cannotLift(readRecord(r.out)?.findings))) return byRuling(ctx);
+      && cannotLift(readRecord(r.out)?.findings))) {
+    return byRuling(ctx);
+  }
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);

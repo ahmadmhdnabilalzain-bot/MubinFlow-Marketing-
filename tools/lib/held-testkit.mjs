@@ -1,5 +1,6 @@
 // Stand-ins for the held-row road: one website order under the real job
 // runner, the real port and the real store; only the step's work is made up.
+import { noteLine } from './usage-watch.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -26,6 +27,9 @@ export async function heldTalk(id) {
     rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => 'page', async () => {
+      // a paid make that was sent and broke: each is one of the two tries
+      noteLine({ callId: `held-${talks.length}-${Math.random()}`,
+        provider: 'fal' });
       throw new Error('OUTAGE 529');
     }) });
   for (let n = 0; n < 4; n += 1) await run().catch(() => {});

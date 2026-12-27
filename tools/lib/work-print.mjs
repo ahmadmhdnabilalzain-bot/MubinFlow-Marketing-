@@ -73,9 +73,16 @@ const lastChange = (t) => (t.turns ?? []).findLastIndex((x) => x.changed);
 export const releasedSince = (t) => lastChange(t) >= 0
   && t.turns.slice(lastChange(t)).some((x) => x.released);
 
+/** What every try's mark starts with. */
+export const TRIED = 'A try at the ruled work';
+
+/** A try at the ruled work since: the file was back, as ruled. */
+const triedSince = (t) => t.turns.slice(lastChange(t) + 1)
+  .some((x) => x.text?.startsWith(TRIED));
+
 /** True while the talk is held for a changed file. */
 export const onFile = (t) => !t.acted && lastChange(t) >= 0
-  && !releasedSince(t);
+  && !releasedSince(t) && !triedSince(t);
 
 /** What is said of the file of a talk held for it. */
 export const fileSaid = (t) => t.turns[lastChange(t)].text;
@@ -84,6 +91,8 @@ export const fileSaid = (t) => t.turns[lastChange(t)].text;
  * the talk until it is released; a later run goes on when the file is back. */
 export function heldOnFile(t, text, at) {
   const mark = { by: t.to, kind: 'event', text, at, changed: true };
+  // the same fault is said once; another one is said anew
+  const same = onFile(t) && fileSaid(t).split(':')[0] === text.split(':')[0];
   return { ok: true, held: true,
-    talk: onFile(t) ? t : { ...t, turns: [...t.turns, mark] } };
+    talk: same ? t : { ...t, turns: [...t.turns, mark] } };
 }

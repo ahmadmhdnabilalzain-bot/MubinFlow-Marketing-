@@ -11,6 +11,7 @@ import { findingsOf } from '../lib/may-lift.mjs';
 import { modelOfAgent } from '../lib/seat-model.mjs';
 import { ends, makerWords, temp } from './version-kit.mjs';
 import { step } from './plant.mjs';
+import { endsHeld } from './held-end.mjs';
 
 async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   take = 'a take') {
@@ -18,15 +19,15 @@ async function run(verdicts, t = ends(), dir = temp(t, 'media-'),
   if (!fs.existsSync(order)) fs.writeFileSync(order, '{"jobNumber":"J1"}');
   const a = { role: 'creative-director', maker: 'film-editor', job: 'J1',
     order,
-    step: 'pictures', media: [path.join(dir, 'a.png')],
+    step: 'pictures', piece: 'item-1', media: [path.join(dir, 'a.png')],
     out: path.join(dir, 'review.md') };
   fs.writeFileSync(a.media[0], take);
   let got;
   for (const v of verdicts) {
-    // a real refusal lists what it refuses; one that lists none is unsaid
-    const found = v === 'returned' ? `\nFindings: {"findings": [`
-      + `{"finding": "the light is flat", "kind": "light"}]}` : '';
-    const text = `Read.${found}\nVerdict: ${v}`;
+    // the same bytes pass after a return only by a declared withdrawal
+    const back = v === 'pass'
+      ? 'Withdrawn: yes\nBecause: it reads at full size.\n' : '';
+    const text = `Read.\n${back}Verdict: ${v}`;
     const { talk, line } = await mediaTalk({ a, text,
       returned: returnedBy(text), say: counted(async (who,
     c) => makerWords(c.task)) });
@@ -43,18 +44,28 @@ export default async function probe() {
   const open = await run(['returned']);
   const good = await run(['returned', 'pass']);
   assert.deepEqual(good.gate, []);
+  const late = /^(late|quiet)/.test(process.env.TALK_PLANT ?? '');
   const t = ends();
   const kept = temp(t, 'media-');
   let times = 3;
+  // "stands" lifts no finding of a review (may-lift.mjs): the talk stays
+  // closed by both, the judgement held, until a new make passes
+  let verdict = 'returned';
+  endsHeld({ stop: { words: 'the manager cannot lift this', rows: [{
+    matter: 'J1/pictures/media-review', talk: true,
+    says: 'cannot lift this: .*needs: a new make' }], asks: [2, 1],
+    open: 0 } },
+  () => { verdict = 'pass'; });
   const never = await step(() => run(Array(times).fill('returned'), t, kept),
     (n) => n.gate.join('; '), () => {
       times = 1;
       // `fresh`: the maker's new take is handed in by the same command
-      return process.env.TALK_PLANT === 'fresh'
-        ? run(['returned'], t, kept, 'another take')
-        : run(['returned'], t, kept);
+      if (process.env.TALK_PLANT === 'fresh') {
+        return run(['returned'], t, kept, 'another take');
+      }
+      return run([verdict], t, kept);
     });
-  assert.match(never.gate.join(), /ruling of talk .* stops/);
+  if (!late) assert.match(never.gate.join(), /ruling of talk .* stops/);
   // the talk as the last command left it
   const filed = JSON.parse(fs.readFileSync(path.join(kept,
     'J1-pictures.talks.json'), 'utf8'));

@@ -24,7 +24,7 @@ test('the take made after a late yes is judged', async () => {
   const ask = async (q) => {
     const say = (text) => ({ text, costUsd: 0, model: 'claude-opus-5-6',
       units: { tokensIn: 1, tokensOut: 1 } });
-    if (q.files) {
+    if (q.files && !q.task.startsWith('Confirm or not')) {
       state.reviews.push(String(q.files[0].bytes ?? ''));
       return say('The cut drags.\nVerdict: returned');
     }
@@ -38,7 +38,8 @@ test('the take made after a late yes is judged', async () => {
   };
   const argv = ['--role', 'creative-director', '--maker', 'film-editor',
     '--task', at('task.md', 'Judge the pictures.'), '--out',
-    at('review.md'), '--job', 'J1', '--step', 'pictures', '--media',
+    at('review.md'), '--job', 'J1', '--step', 'pictures', '--piece',
+    'p1', '--media',
     at('a.png', 'take one')];
   const run = async () => {
     await main(argv, { ask });
@@ -52,8 +53,9 @@ test('the take made after a late yes is judged', async () => {
   }
   assert.ok(state.asks.some((t) => t.includes('this ruling')), 'no ruling');
   state.yes = true;
-  releaseFile(at('J1-pictures.talks.json'), '', 'clock',
-    'J1/pictures/media-review', [], true);
+  const talks = at('J1-pictures.talks.json');
+  releaseFile(talks, '', 'clock', JSON.parse(fs.readFileSync(talks))[0].id,
+    [], true);
   // the next take is in place by the run that gets the yes
   at('a.png', 'the next take');
   const before = { reviews: state.reviews.length, asks: state.asks.length };

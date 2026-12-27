@@ -9,6 +9,15 @@ import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { SAME, step } from './plant.mjs';
 import { writerSays, writerStep } from './writer.mjs';
+import { endsHeld } from './held-end.mjs';
+import { released } from './shelf.mjs';
+
+// a run stopped as the ruling's yes is asked files that ask as silence: the
+// same command asks nobody, and a release (or the clock) brings it back
+const TALK = 'hand-over/website-copy@1>graphic-designer';
+endsHeld({ stop: { words: 'graphic-designer has not confirmed website-copy',
+  rows: [{ matter: TALK, talk: true, says: 'is held' }], asks: [0, 0],
+  open: 1 } }, () => released());
 
 export default async function probe() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ruled-hand-'));

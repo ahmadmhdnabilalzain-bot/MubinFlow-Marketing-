@@ -5,7 +5,7 @@
 import path from 'node:path';
 import { orderText } from './ruled-order.mjs';
 import { cleared } from './talk-maker.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle } from './talks.mjs';
 import { askerCheck, bossTalk, fileTalks, nextTalkId, verdictOf }
   from './talk-seat.mjs';
@@ -61,7 +61,8 @@ export async function studyReport({ dir, sheets, task, stills, claude }) {
         return JSON.stringify(got.verdict);
       }, {}, save);
       if (!taken) {
-        throw new Error(`${t.asker} did not take the work on the ruling`);
+        const No = t.turns.at(-1).silent ? Error : Refused;
+        throw new No(`${t.asker} did not take the work on the ruling`);
       }
       report = got.report;
     }),

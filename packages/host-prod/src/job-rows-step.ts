@@ -67,7 +67,7 @@ async function unreadOf(h: ProdHost, client: string, file: string) {
 async function raise(h: ProdHost, client: string, subject: string,
   what: string, figures: string, at: string) {
   if (!await marketingHeldAlarm(h.ports.store, client, subject, what,
-    figures.slice(0, 400), at, "run")) {
+    figures, at, "run")) {
     throw new Error(`no alarm could be raised: ${figures}`);
   }
 }

@@ -15,7 +15,8 @@ const OWN = /find(Last)?\(\(x\)\s*=>\s*x\.kind === 'ruling'\)\??\.text/;
 const ONE = /\b(orderText|orderOf|withRefused)\(/;
 
 /** Roads whose words go to a maker: each through the one function. */
-const MAKERS = ['build-talk', 'concept-talk', 'gap-handover',
+const MAKERS = ['brief-arabic-talk', 'build-talk', 'concept-talk',
+  'gap-handover',
   'interaction-trial', 'media-talk', 'opening-receipt', 'people-talk',
   'site-ruled',
   'social-ideas-first', 'study-talk', 'talk-ruling', 'talk-shelf',
@@ -30,6 +31,8 @@ const NO_MAKER = {
   'approval-same': 'shows the manager their own earlier rulings',
   'approval-talks': 'asks whether a ruling is there',
   'build-ruled': 'asks whether a ruling is there',
+  'card-preview-talk': 'shows the reader the ruling; the maker has the '
+    + 'engine\'s order',
   'card-held': 'asks whether a ruling is there',
   'card-preview-talk': 'the asker\'s check; the maker gets the order',
   'cards-talk': 'records why a card was dropped',
@@ -46,7 +49,10 @@ const NO_MAKER = {
   'talk-against': 'why a ruled document is not taken on',
   'talk-held': 'whether the talk is held',
   'ledger-digest': 'a ledger entry, no talk',
+  'make-count': 'counts releases after a ruling',
   'made-talk': 'asks whether a ruling is there',
+  'media-rows': 'the row a person reads',
+  'media-take': 'counts rulings, to date a take',
   'picture-talk': 'the ruled review a person reads',
   'ruled-order': 'the one function',
   'screen-choice': 'asks whether a ruling is there',
@@ -54,6 +60,8 @@ const NO_MAKER = {
   'talk-due': 'the clock',
   'talk-maker': 'marks what was ruled on',
   'talk-manager': 'what the manager is asked',
+  'talk-rework': 'reads the turns since the ruling; the writer has the '
+    + 'engine\'s order',
   'talk-ruled': 'asks whether a ruling is there',
   'talk-seats': 'gives the words to the roads named here',
   'media-rows': 'the row a person reads; the maker has the ruling',

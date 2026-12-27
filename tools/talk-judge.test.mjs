@@ -29,7 +29,8 @@ test('with no buyer the director is asked, not quoted by code', async (t) => {
   const talksOf = () => fileTalks(path.join(dir, 'talks.json'));
   let looks = 0;
   const asked = [];
-  const { designed } = judgingDoors({ dir: () => dir, talksOf,
+  const { designed } = judgingDoors({ dir: () => dir, jobOf: () => 'J-1',
+    talksOf,
     sidecar: () => path.join(dir, 'none.json'), filed: () => {},
     briefOf: async () => ({ business: 'Bakery', languages: ['en'] }),
     brandFor: async () => ({ screens: [], desktop: [] }), lay: true,

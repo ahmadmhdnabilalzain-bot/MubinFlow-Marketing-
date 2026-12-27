@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { runCardStep } from './lib/card-steps.mjs';
+import { changeRows, openRows } from './lib/held-rows.mjs';
 import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
 
 const step = (file, name, deps) => runCardStep(name, { file, deps,
@@ -41,6 +42,10 @@ test('still unreadable, the next run reads the kept picture', async () => {
   const held = await step(t.file, 'card-preview', t.deps);
   assert.equal(held.ok, false);
   assert.match(held.message, /no readable answer/);
+  assert.deepEqual(openRows(t.file, 'job-1').map((r) => r.clock), [true]);
+  // the clock releases the row: the next run reads the kept picture
+  changeRows(t.file, 'job-1', openRows(t.file, 'job-1')[0].matter,
+    () => null);
   assert.equal(t.images(), 5);
   const raw = path.join(path.dirname(t.file), 'docs', 'card-preview',
     t.id(), 'unread.txt');

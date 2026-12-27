@@ -66,13 +66,14 @@ export function openTalkWorld(root = fs.mkdtempSync(path.join(os.tmpdir(),
   const dir = jobDir(root, job);
   const seen = [];
   const run = async (say, step = 'web-copy',
-    task = 'Write the hero line of the home page.', role = 'copywriter') => {
+    task = 'Write the hero line of the home page.', role = 'copywriter',
+    files = []) => {
     useSpawn(fakeCommand(say, seen, role));
     try {
       return await withUsage({ job, root, step, role,
         service: 'social-content' }, () => claudeAsk({ model:
         'claude-sonnet-5-6', system: 'Answer in one line.', task,
-        channel: 'open-talk' }));
+        channel: 'open-talk', files }));
     } finally { useSpawn(null); }
   };
   return { root, job, dir, seen, run, usage: () => readUsage(dir) ?? [],

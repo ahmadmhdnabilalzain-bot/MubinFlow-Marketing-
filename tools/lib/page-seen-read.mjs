@@ -10,29 +10,28 @@ export function readPage() {
   // shows it (page-seen-states.mjs), or is not said to have changed
   const seen = (el) => el.checkVisibility({ visibilityProperty: true,
     opacityProperty: true });
+  // what a picture cannot hold: the words of the pages are in the pictures,
+  // so a text that shows nowhere there is not said to have changed
   const words = [plain(document.title)];
-  const walk = document.createTreeWalker(document.body,
-    NodeFilter.SHOW_TEXT);
-  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    if (n.parentElement.closest('script,style,noscript,template')) continue;
-    if (plain(n.data) && seen(n.parentElement)) words.push(plain(n.data));
+  // where a link goes, however it is written
+  const to = (u) => String(u).replace(location.origin, '');
+  for (const f of all('select').filter(seen)) {
+    words.push(['options', ...[...f.options].map((o) => plain(o.text))]
+      .join('|'));
   }
-  for (const f of all('input,select,textarea,button').filter(seen)) {
-    words.push(['field', f.tagName, f.type, f.name, plain(f.placeholder),
-      plain(f.value), f.required, ...[...f.options ?? []]
-        .map((o) => plain(o.text))].join('|'));
-  }
-  words.push(...all('a[href],area[href]').filter(seen).map((a) =>
-    `to ${plain(a.getAttribute('href'))}`));
+  // every link, on show now or once something is opened
+  words.push(...all('a[href],area[href]').map((a) => `to ${to(a.href)}`));
   words.push(...all('form[action]').filter(seen).map((f) =>
-    `post ${f.getAttribute('action')}`));
-  words.push(...all('[alt]').filter(seen).map((i) => `alt ${plain(i.alt)}`));
+    `post ${to(f.action)}`));
+  words.push(...all('[alt]').filter((i) => seen(i) && plain(i.alt))
+    .map((i) => `alt ${plain(i.alt)}`));
   const players = all('video,audio,video source,audio source')
     .filter((v) => v.getAttribute('src')
       && seen(v.closest('video,audio') ?? v));
-  words.push(...players.map((v) => `film ${v.getAttribute('src')}`));
+  words.push(...players.map((v) => `film ${to(v.src)}`));
   const unshown = [
     players.length && 'films (compared by their file, not watched)',
   ].filter(Boolean);
-  return { words, films: players.map((v) => v.currentSrc || v.src), unshown };
+  return { words, unshown,
+    films: players.map((v) => v.currentSrc || v.src) };
 }

@@ -2,6 +2,7 @@
 // website document and its writer answers each point. The reviewer's own
 // look at the new version confirms: it closes the point, or its review
 // agrees. Where it never looks again, one short call asks it.
+import { later } from './talk-outcome.mjs';
 import { openBlocking } from './site-revise.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
@@ -46,7 +47,7 @@ export async function answerReturns(ctx, facts, { artifact, version,
       again: async (_w, t) => (versionOf(t) >= version ? null
         : { event: handed, words: answer }), ...managerOf(ctx, facts),
       // a ruling waits for the writer's next version (site-ruled.mjs)
-      act: async () => LATER, save: ctx.save }));
+      act: async () => later('waits for the next version'), save: ctx.save }));
   }
   return kept;
 }
@@ -95,7 +96,7 @@ export async function closeReturns(ctx, facts, artifact, envelope) {
         task: `Point: ${t.question}\nStill open: ${words}\nTurn ${
           now.turns.length}` },
       ['done'])).done }), ...managerOf(ctx, facts),
-    act: async () => LATER, save: ctx.save }));
+    act: async () => later('waits for the next version'), save: ctx.save }));
   }
   return kept;
 }

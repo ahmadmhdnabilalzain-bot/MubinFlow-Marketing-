@@ -3,6 +3,7 @@
 // folder, so no other picture can stand in for the page. On an
 // owner-judged order the owner compares (4xe); else the creative
 // director's seat.
+import { judgingObject } from './judging-object.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,8 +36,7 @@ const printOf = (p) => p && `sha256:${crypto.createHash('sha256')
 export async function seatVerdict(sent, ask, model) {
   const r = await ask({ channel: 'build-compare',
     model, task: SEAT_TASK, step: 'review', files: sent.filter(Boolean) });
-  const found = /\{[\s\S]*\}/.exec(String(r.text ?? ''));
-  const v = found ? JSON.parse(found[0]) : {};
+  const v = judgingObject(String(r.text ?? '')) ?? {};
   if (!VERDICTS.includes(v.verdict)) {
     throw new Error('build match: the seat gave no match or differs');
   }

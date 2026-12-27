@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
 import { askerCheck } from './talk-seat.mjs';
-import { onNewWork } from './talk-ruling.mjs';
+import { onNewWork, Refused } from './talk-ruling.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const OPENER = 'copywriter';
@@ -36,7 +36,7 @@ async function redone(ctx, f, c, { words, turn }, check) {
   ['to']);
   const to = said.to.trim();
   if (!check(c, to)) {
-    throw new Error(`legal edit: "${to}" breaks the rule of the proposal`);
+    throw new Refused(`legal edit: "${to}" breaks the rule of the proposal`);
   }
   return to;
 }
@@ -100,7 +100,7 @@ export async function confirmEdits(ctx, f, changes, check) {
     const t = await settle(talks, { id, read: ask, material: () => c.to,
       ...moves(c, id) });
     const open = talkProblems([t]);
-    if (open.length) throw new Error(`legal edit: ${open.join('; ')}`);
+    if (open.length) throw new Refused(`legal edit: ${open.join('; ')}`);
     out.push({ ...c, to: lastAnswer(t) });
   }
   return out;

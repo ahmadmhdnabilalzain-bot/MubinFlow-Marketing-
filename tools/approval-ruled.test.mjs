@@ -139,12 +139,15 @@ test('4rd: a crash in the ruled rework stops the run, and the '
   + 'rerun takes the ruling up before anything is signed', async () => {
   const talks = [];
   const s = seats();
-  await assert.rejects(approve({ ...base, talks, ask: s.ask,
+  const at = (min) => () => new Date(Date.parse('2026-12-01T08:00:00Z')
+    + min * 60_000).toISOString();
+  await assert.rejects(approve({ ...base, talks, ask: s.ask, now: at(0),
     work: () => 1, rework: async (_a, reasons) => {
       if (ruled(reasons[0])) throw new Error('crashed');
     } }), /crashed/);
   const m = shop(true);
-  const r = await approve({ ...base, talks, stopOnReturn: true,
+  // a failed make comes back on the clock, ten minutes on
+  const r = await approve({ ...base, talks, stopOnReturn: true, now: at(10),
     work: m.work, rework: m.rework, ask: seats().ask });
   assert.equal(r.status, 'returned');
   assert.deepEqual(m.sent.map((r) => r.map(ruled)), [[true]]);

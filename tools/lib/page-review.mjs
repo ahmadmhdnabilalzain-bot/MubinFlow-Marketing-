@@ -18,8 +18,9 @@ import { blindSet } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { pageWords } from './page-review-words.mjs';
+import { nothingShows } from './page-review-code.mjs';
 import { buildMark, CannotSay, pageCannot, pageMet, pageOwed, pageRuleFirst,
-  pageTalk, pageTalkProblems, pageUnchanged, pageUnended, waitingReview }
+  pageTalk, pageTalkProblems, pageUnended, waitingReview }
   from './page-review-talk.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -127,13 +128,6 @@ const seatOf = (ctx) => {
   return (role, q) => ask(q, role);
 };
 
-/** The held answer for pages unchanged since a ruling, else null. */
-async function unchanged(ctx) {
-  const same = await pageUnchanged(ctx);
-  return same ? { ok: false, code: 'failed', told: true,
-    message: `page review: held: ${same}` } : null;
-}
-
 /** A new review of the build, kept; else why it waits. */
 async function review(ctx, order) {
   const got = pageReferences(barFor(order), ctx.deps);
@@ -178,11 +172,16 @@ async function reviewed(ctx, order) {
   await pageRuleFirst(ctx, seat);
   let seen = waitingReview(order, buildRecordOf(order).stamp);
   if (!seen) {
-    const same = await unchanged(ctx);
-    if (same) return same;
-    const made = await review(ctx, order);
+    const same = await nothingShows(ctx, order, seat);
+    if (same?.result) return same.result;
+    const made = same ?? await review(ctx, order);
     if (made.wait) return made.wait;
     seen = made.seen;
+    if (same) {
+      const now = readOrder(ctx.file);
+      writeOrder(ctx.file, { ...now,
+        pageReviews: [...list(now.pageReviews), seen] });
+    }
   }
   const ruling = await pageTalk(ctx, seen, seat);
   const held = await pageUnended(ctx, seat);

@@ -126,14 +126,14 @@ export async function openingTalk(ctx, deps, note) {
   const id = idOf(note);
   await wakeThrown(kept, id);
   const told = {};
-  const say = seatCall({ ctx, deps, id, told,
+  const seat = seatCall({ ctx, deps, id, told,
     silence: silenceOn(kept, id) });
-  const answer = (words) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${
-    words === note ? '' : `The director said: ${words}`}`);
-  const run = () => settle(kept.talks, { id, channel: CHANNEL,
+  // `say` is the seat's own reply to what the talk hands it
+  const run = (say) => settle(kept.talks, { id, channel: CHANNEL,
     opener: DIRECTOR, answerer: WRITER, about: note, save: kept.save,
     material: () => note,
-    again: answer,
+    again: (words) => say(WRITER, 'answer', `${USE}\n\n${note}\n\n${
+      words === note ? '' : `The director said: ${words}`}`),
     // the director wrote the note and writes it again; the writer, who
     // has to use it, takes it: nobody passes their own work
     act: untried(told, rework({ record: note, save: kept.save, by: DIRECTOR,
@@ -144,7 +144,7 @@ export async function openingTalk(ctx, deps, note) {
       `${CHECK}\n\nYour opening:\n${note}\n\nThe writer:\n${answer}`)),
     ...bossTalk(say) });
   let talk;
-  try { talk = cleared(await run()); }
+  try { talk = cleared(await run(seat)); }
   catch (e) {
     // the engine files a ruling step's silence: the throw is noted on it
     const mute = kept.talks.find((t) => t.id === id)?.turns

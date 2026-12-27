@@ -1,6 +1,7 @@
 // A talk held on ruled work starts again by `reopen`, the answer to the
 // talk-held alarm: fresh tries under the same limits, the releaser's words
 // on the talk and in the maker's order, the asker asked anew.
+import { noteLine } from './lib/usage-watch.mjs';
 import 'tsx';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -22,7 +23,11 @@ function world({ asker, dead = false }) {
     have: async () => had('I have it.'),
     act: onNewWork(() => w.page, async (order, t) => {
       w.orders.push(order);
-      if (w.dead) throw new Error('OUTAGE 529');
+      if (w.dead) {
+        // a paid make sent and broken: each is one of the two tries
+        noteLine({ callId: `c${w.orders.length}`, provider: 'fal' });
+        throw new Error('OUTAGE 529');
+      }
       const was = w.page;
       w.page = `try ${w.orders.length}`;
       const yes = await askerCheck(t, async () => {

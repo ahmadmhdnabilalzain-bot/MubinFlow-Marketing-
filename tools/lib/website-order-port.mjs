@@ -265,7 +265,8 @@ function barred(port, files) {
     root: process.env.MF_JOBS_ROOT },
   () => wrap(fn)(c, id, step));
   const told = (fn) => jobbed((c, id, step) => withOutcome(files[id],
-    () => fn(c, id, step), jobNumberOf(files[id], id)));
+    () => fn(c, id, step), jobNumberOf(files[id], id),
+    typeof step === 'string' ? step : undefined));
   return { ...port, state: wrap(port.state), judge: told(port.judge),
     run: told(port.run) };
 }

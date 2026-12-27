@@ -14,7 +14,7 @@ import { POINTS } from '../lib/page-review-verdict.mjs';
 import { config } from '../lib/gen-loop-testkit.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { reviewed } from '../lib/sector-bar-step.mjs';
-import { SAME, step } from './plant.mjs';
+import { makes, SAME, seesNew, step, walking } from './plant.mjs';
 
 const rubric = JSON.stringify({ scores: Object.fromEntries(
   aspectsAsked('page', []).map((a) => [a, 9])), critique: Object.fromEntries(
@@ -46,7 +46,7 @@ function world() {
   // the builder: what it answers is what stands built
   // each build shows words the last one did not
   const page = counted(async (q) => `<h1>Words.</h1><p>${
-    'Again. '.repeat(n += 1)}</p><!-- ${q.differences} -->`);
+    'Again. '.repeat(n += 1)}</p><!-- ${q.differences}${makes(q)} -->`);
   const builds = [];
   const maker = async (q) => {
     builds.push(q.differences);
@@ -74,6 +74,13 @@ function world() {
     if (q.step === 'rule') return {
       text: ruled('Mend the first screen.', false) };
     if (q.step === 'have') return { text: had('I have it and act on it.') };
+    // whether the page as it stands built meets the ruling
+    if (q.step === 'met') {
+      const built = () => fs.readFileSync(path.join(dir, 'build',
+        'index.html'), 'utf8');
+      return { text: JSON.stringify({ met: !walking() || seesNew(built()),
+        words: 'Read.' }) };
+    }
     const letters = /websites, ([A-Z, ]+), each/.exec(q.task)[1].split(', ');
     const own = q.files.find((f) => f.bytes.toString() === 'ours')
       .name.split('-')[1];
@@ -88,7 +95,8 @@ function world() {
       ({ name: s.store, sheets: { main: [sheet], phone: [sheet] } })),
     ask: counted(ask(ours, lost)), fileVerdict: async () => {} } });
   const run = (ours, lost) => pageReviewStep(ctx(ours, lost));
-  const back = () => reviewed(ctx(3));
+  // in the walk to `acted` the repair passes the score: `met` alone decides
+  const back = () => reviewed(ctx(walking() ? 9 : 3));
   return { run, back, build, builds, read, calls, file };
 }
 
@@ -120,7 +128,7 @@ export default async function probe() {
   assert.match(never.builds.at(-1), /^ruling: /);
   // a row of the failed ruling run is gone again: nothing is held
   assert.deepEqual(never.read().approvals ?? [], []);
-  await never.run(3);
+  await never.run(walking() ? 9 : 3);
   return { block, confirmed: talk(good), third: talk(never),
     spent: await noRepairLeft() };
 }

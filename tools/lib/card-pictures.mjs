@@ -86,7 +86,9 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
   const lines = deps.live ? jobLines(deps.jobsRoot, jobNumber) : undefined;
   const cards = shownCards(path.join(docsDir(file), 'concept-cards.json'),
     lines);
-  const i = inputs(order, file, deps);
+  // the held row of an unread picture names this job and lies with it
+  const i = { ...inputs(order, file, deps), jobNumber,
+    home: path.dirname(path.resolve(file)) };
   const c = { file, journal: path.join(docsDir(file), 'journal'), d: {
     image: onRecord(i.out, deps.image),
     ask: deps.ask, model: deps.readerModel } };

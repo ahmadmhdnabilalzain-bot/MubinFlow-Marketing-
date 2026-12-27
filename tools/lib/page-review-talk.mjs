@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { buildRecordOf } from './build-folder.mjs';
 import path from 'node:path';
 import { folderWork } from './ruling-case.mjs';
+import { textParts } from './page-seen-code.mjs';
 import { seenDiff, seenOf } from './page-seen.mjs';
 import { buildSystem } from '../media-review.mjs';
 import { readOrderFile as readOrder } from './hand-edit.mjs';
@@ -54,33 +55,65 @@ const folderOf = (file, buildDir) =>
 export class CannotSay extends Error {}
 
 /** What a visitor sees of one built folder, looked at once a step. */
-async function looked({ looks = new Map(), deps }, dir) {
-  if (!looks.has(dir)) looks.set(dir, (deps?.seen ?? seenOf)(dir));
+async function looked({ file, looks = new Map(), deps }, dir) {
+  if (!looks.has(dir)) {
+    looks.set(dir, (deps?.seen ?? seenOf)(dir,
+      { keep: path.join(path.dirname(file), 'looks') }));
+  }
   const seen = await looks.get(dir);
   if (seen.cannot) throw new CannotSay(seen.cannot);
-  return seen;
+  return { ...seen, dir };
+}
+
+const PICTURE = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
+
+/** The pictures that are other than they were, each as it was and is: a
+ * view may hold neither. */
+function pictures(was, now) {
+  const at = (look, f) => {
+    const file = path.join(look.dir, f);
+    return fs.existsSync(file) ? fs.readFileSync(file) : null;
+  };
+  return Object.keys({ ...was.code.text, ...now.code.text })
+    .filter((f) => PICTURE.test(f) && was.code.text[f] !== now.code.text[f])
+    .slice(0, 3).flatMap((f) => [['before', was], ['now', now]]
+      .map(([when, look]) => ({ name: `${when} ${f}`, bytes: at(look, f) }))
+      .filter((x) => x.bytes));
 }
 
 const newest = (order, file) =>
   folderOf(file, buildRecordOf(order).rec.buildDir);
 
-const marked = (seen) => `[build sha256:${seen.mark}+${seen.files}]`;
-const lookOf = (mark) => mark.split('+')[0];
+const marked = (seen) => `[build sha256:${seen.mark}+${seen.code.print}]`;
 
-const talked = (order) => pageTalks(order).flatMap((t) => t.turns)
-  .flatMap((x) => x.text.match(BUILDS) ?? []);
+/** Each build a page was refused on, with what it was refused for. */
+export const refusedMarks = (order) => pageTalks(order)
+  .filter((t) => t.state !== 'confirmed' || t.stands === false)
+  .flatMap((t) => t.turns.flatMap((x) => x.text.match(BUILDS) ?? [])
+    .map((mark) => ({ mark, why: t.answer ?? t.question })));
 
-/** The mark of the newest build in a talk: what shows of it and the print
- * of its files. Files that differ from an earlier build of the talk with
- * nothing seen to differ are neither a new build nor the same one. */
-export async function buildMark(ctx, order) {
-  const mark = marked(await looked(ctx, newest(order, ctx.file)));
-  if (talked(order).some((x) => x !== mark && lookOf(x) === lookOf(mark))) {
-    throw new CannotSay('the files differ from an earlier build, and nothing '
-      + 'that shows does');
+/** What a visitor sees of the newest build. */
+export const lookNow = (ctx, order) => looked(ctx, newest(order, ctx.file));
+
+/** The newest build of this mark still on disk, as seen. */
+export async function buildOfMark(ctx, order, is) {
+  const dirs = list(order.records)
+    .filter((r) => r.artifact === 'website-build' && r.buildDir)
+    .map((r) => folderOf(ctx.file, r.buildDir)).reverse();
+  for (const dir of dirs) {
+    const seen = await looked(ctx, dir).catch((e) => {
+      if (e instanceof CannotSay) return null;
+      throw e;
+    });
+    if (seen && is(marked(seen))) return seen;
   }
-  return mark;
+  return null;
 }
+
+/** The mark of the newest build in a talk: what shows of it, and its
+ * code without what says nothing. */
+export const buildMark = async (ctx, order) =>
+  marked(await looked(ctx, newest(order, ctx.file)));
 
 /** Held, and the Account Manager told, where a build cannot be read. */
 export function pageCannot({ file, jobNumber }, why) {
@@ -97,22 +130,6 @@ const ruledAgainst = (order) => new Set(pageTalks(order)
   .flatMap((t) => t.turns.slice(0, t.turns.findLastIndex(
     (x) => x.kind === 'ruling')))
   .flatMap((x) => x.text.match(BUILDS) ?? []));
-
-/** A new build record with files already ruled against: its row, which
- * tells the Account Manager, and why it is held; else null. No later
- * change in between makes these files new. */
-export async function pageUnchanged(ctx) {
-  const { file, jobNumber } = ctx;
-  const order = readOrder(file);
-  const against = ruledAgainst(order);
-  if (!against.size || !against.has(await buildMark(ctx, order))) return null;
-  const talk = pageTalks(order).findLast((t) => t.stands === false);
-  const why = `the pages have not changed since ${talk.ruler} ruled they `
-    + 'do not stand';
-  fileHeld(file, { order: jobNumber, matter: talk.id, seat: MAKER,
-    why: `the page is held: ${why}` });
-  return why;
-}
 
 /** A ruling that says "does not stand" and is not yet met. */
 const owed = (order) => pageTalks(order).findLast((t) => wasRuled(t)
@@ -140,26 +157,11 @@ export async function pageRuleFirst({ file }, ask) {
 const MET = 'Answer with JSON only: {"met": true or false, "words": "why, '
   + 'in your own words"}.';
 
-/** The newest build ruled against that is still on disk, as seen. */
-async function ruledBuild(ctx, order) {
-  const against = ruledAgainst(order);
-  const dirs = list(order.records)
-    .filter((r) => r.artifact === 'website-build' && r.buildDir)
-    .map((r) => folderOf(ctx.file, r.buildDir)).reverse();
-  for (const dir of dirs) {
-    const seen = await looked(ctx, dir).catch((e) => {
-      if (e instanceof CannotSay) return null;
-      throw e;
-    });
-    if (seen && against.has(marked(seen))) return seen;
-  }
-  return null;
-}
-
 /** What changed since that build, in words and in pictures. */
 async function sinceRuled(ctx, order) {
   const now = await looked(ctx, newest(order, ctx.file));
-  const was = await ruledBuild(ctx, order);
+  const against = ruledAgainst(order);
+  const was = await buildOfMark(ctx, order, (m) => against.has(m));
   const diff = was ? seenDiff(was, now) : null;
   const names = diff ? ['changed', 'added', 'removed']
     .map((k) => `${k}: ${diff[k].join(', ') || 'none'}`).join('\n')
@@ -172,11 +174,14 @@ async function sinceRuled(ctx, order) {
     ?.views[k]?.states ?? []).some((y) => y.hash === x.hash)).slice(0, 2)
     .map((x) => picture(`now ${k} ${x.name}.png`, x.shot));
   const files = views.slice(0, 6).flatMap((k) => [...[['before', was],
-    ['now', now]].filter(([, at]) => at?.views[k]).map(([when, at]) =>
+    ['now', now]].filter(([, at]) => at?.views[k]?.shot).map(([when, at]) =>
     picture(`${when} ${k}.png`, at.views[k].shot)), ...states(k)]);
+  if (was) files.push(...pictures(was, now));
   const unshown = now.unshown?.length
     ? `\nNot in the pictures: ${now.unshown.join('; ')}.` : '';
-  return { files, text: `${names}${unshown}` };
+  const read = was ? textParts(was.code.text, now.code.text)
+    : { parts: [], files: [], tooLong: false };
+  return { files, text: `${names}${unshown}`, read };
 }
 
 /** Whether the newest build meets the ruling still owed, in the
@@ -186,12 +191,30 @@ export async function pageMet(ctx, ask) {
   const talk = owed(order);
   if (!talk) return null;
   const since = await sinceRuled(ctx, order);
-  const reply = await ask(REVIEWER, { step: 'met', files: since.files,
-    system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
-    task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
-      + `changed ---\n${since.text}\nDoes the page as it now is meet the `
-      + 'ruling?' });
-  return metOf(reply.text);
+  const { parts, files, tooLong } = since.read;
+  if (tooLong) return unread(ctx, files);
+  // changed text is read to its end, an asking a part; one fault is a fault
+  const lines = parts.length ? parts.map((x, i) => `\nText files, the lines `
+    + `that differ, part ${i + 1} of ${parts.length}:\n${x}`) : [''];
+  let got;
+  for (const part of lines) {
+    const reply = await ask(REVIEWER, { step: 'met', files: since.files,
+      system: `${buildSystem(REVIEWER).text}\n\n${MET}`,
+      task: `--- the ruling ---\n${talk.answer}\n--- what a visitor can see `
+        + `changed ---\n${since.text}${part}\nDoes the page as it now is meet `
+        + 'the ruling?' });
+    got = metOf(reply.text);
+    if (!got.met) break;
+  }
+  return got;
+}
+
+/** More than can be read is never passed: the Account Manager is told. */
+function unread({ file, jobNumber }, files) {
+  const words = `the changed text is too long to be read: ${files.join(', ')}`;
+  fileHeld(file, { order: jobNumber, matter: `page-review:${jobNumber}:text`,
+    seat: MAKER, why: `the page is held: ${words}` });
+  return { met: false, words };
 }
 
 function metOf(text) {
