@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T08:27Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T08:57Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,32 +91,31 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 08:27Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 08:57Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:17Z: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). Not met; told 07:21Z: task 1 done, 2 to 5 not. ASKED:
   one Fable session that only reads? No answer; don't act, don't repeat.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop 7e6728b2 (push K); lead's typecheck 0, web build 0.
-  GitHub run 52077960785 on J 285c24d4: let it end, then a run on L.
-- PUSH L in its gate: K + seen words f8a18b74 + journey-legs 6faab7a1.
-- PUSH M: ads-silent 2d31fdc1 YES, silent-talks f942f31f YES (two servers
-  at a deploy still asked), doors-on-j 7444beec, approved-stamp d6260fd5,
-  one-row-n f58a4f15, core-reds 9f4ed94d YES (needs K joined).
-- WITH READERS: silent-judge 6b8222e8, silent-rows 08d85d31, talks-release
-  f861a570, talks-k-person 734fdf5c, lost-answer
-  b79ab4c9, app-core-join 3cf0a9b1.
-- MENDING: a hung seat (silent-judge), page-fresh 07095ba5 (a NO), silent-
-  social 5b7bbf7b, told-walk 84cff852, client-yes-b 39a59e2a (a NO),
-  adjust-scans, app-core-join (ads budget, words are a note), ticket-
-  promise, film-parts-walk, page join (talks-d: two takes of a page differ
-  at GitHub).
-- PROOF: w-prove e208f9e1 on K; step2-tests-list edab0d6c; w-proof-rigs.
+- core: closed-loop 7e6728b2 (push K); typecheck 0, web build 0. GitHub's
+  run on J ended: 49 green, 16 red, 1 at its limit; all named and owned.
+- PUSH L in its gate: K + journey-legs 2477612f + ads-silent 2d31fdc1 +
+  two probes of f209b83a. Then GitHub's run on it, by the lead.
+- PUSH M, YES: talks-k-person 7444beec, chat-k 9f065f4a, may-lift-b
+  de0a48ac. Seen words f8a18b74 waits for its author's comparison.
+- WITH READERS: adjust-scans ec143c8e, silent-rows 08d85d31, silent-talks
+  57bcea13, one-row-n b699f394, settle-kept 46ec7f39, talks-release
+  39aa27d2, silent-social 01cc7779, silent-judge 0881bf16, silent-rig
+  599d42ef.
+- MENDING (a NO): app-core-join c989a10a, client-yes-b 2d34be42, approved-
+  stamp d6260fd5, ticket-promise 29ec33a6, page-fresh 07095ba5; told-walk,
+  lost-answer, film-parts-walk, page join (talks-d) still being built.
+- PROOF: w-prove d68e1629 on K; step2-tests-list edab0d6c; w-proof-rigs.
 - GOING LIVE: a new client stops before the tiers, set-up done or not;
   every ready-made social design is held until judged again (4op); the
   server has no door yet for comments under ads or a shop's catalogue.
-- fourth: fourth-join c96d7307, after step 2 is on main; add
-  claude/w-road-documents. task 4: every-task 4c2ae234, after step 2.
+- fourth: fourth-join 2d2dcba2 with a clash map, after step 2 is on main;
+  add claude/w-road-documents. task 4: every-task 4c2ae234, after step 2.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
