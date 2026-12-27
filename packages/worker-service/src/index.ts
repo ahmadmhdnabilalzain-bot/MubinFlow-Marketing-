@@ -1,5 +1,5 @@
-export { createService, type Service, type ServiceOptions, type TickReport }
-  from "./service";
+export { createService, type Service,
+  type ServiceOptions, type TickReport } from "./service";
 export { pilotHost } from "./pilot-host";
 export { fileRecords, memoryRecords, profileStore, type ServiceRecords }
   from "./records";

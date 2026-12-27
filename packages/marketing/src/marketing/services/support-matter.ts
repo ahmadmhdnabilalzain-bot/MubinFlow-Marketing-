@@ -10,9 +10,8 @@ import {
 import type { MarketingStore } from "../ports/store";
 import { marketingKeyedId } from "./common";
 import { marketingAlarmTalkId } from "./talks-alarm";
-import { marketingAlarmStepKey } from "./orchestrator-figures";
+import { marketingAlarmOfStep } from "./orchestrator-figures";
 import { marketingTalkReleased } from "./talks-held";
-import { marketingKeyOf } from "./support-row";
 
 export const marketingSupportTalkId = (e: MarketingSupportEntry) =>
   marketingKeyedId("talk-support", e.client, e.id);
@@ -98,10 +97,10 @@ export async function marketingSupportEnd(env: { store: MarketingStore;
     if (!w.ok) return false;
   }
   // and the step each row placed, where it has not run
-  const keys = (await marketingSupportRows(env.store, e))
-    .map((x) => marketingAlarmStepKey(x.record));
+  const rows = (await marketingSupportRows(env.store, e))
+    .map((x) => x.record);
   const steps = await env.store.list(e.client, "task", (x) =>
-    x.state === "queued" && keys.some((k) => marketingKeyOf(k, x.key)));
+    x.state === "queued" && marketingAlarmOfStep(rows, x.key) !== undefined);
   if (!steps.ok || !await withdraw(env.store, e.client,
     steps.records.map((x) => x.record.id))) return false;
   const t = await env.store.get(e.client, "consult",

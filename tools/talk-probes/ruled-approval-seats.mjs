@@ -54,8 +54,9 @@ export default async function probe() {
   });
   // a review or a consult only reads
   const look = reading(answer);
+  // the two seats of a "stands" name a verdict too: they read no document
   const call = (a) => (/"(verdict|stance)"/.test(a.task)
-    ? look : answer)(a);
+    && !a.task.includes('--- the sentences ---') ? look : answer)(a);
   const talks = onDisk([]);
   // the order on file, decided and filed as `approve` does it
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'seats-')),

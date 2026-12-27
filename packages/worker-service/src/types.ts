@@ -52,6 +52,8 @@ export interface ServiceHost {
   /** Told each turn whether a client's work could be read: why not,
    * or null. A client never read is never walked, so it is alerted. */
   unreadable?(client: string, why: string | null): Promise<void>;
+  /** Puts a row nobody answered in time before the team, once for `id`. */
+  overdue?(client: string, id: string, message: string): Promise<void>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<

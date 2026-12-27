@@ -77,6 +77,9 @@ const render = async ({ id, dir }) => {
 const glog = [];
 const ports = fakePorts(glog);
 ports.join = async (files, o) => { fs.writeFileSync(o, 'film'); };
+// the host's two music doors: a film asked for music and short of it waits
+ports.music = async () => ({ bytes: Buffer.from('mp3'), costUsd: 0.01 });
+ports.mix = async () => {};
 const wired = await socialOrderWiring({ arabicGate: standInArabic,
   records: recs, model: 'fake',
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents, proof: true,

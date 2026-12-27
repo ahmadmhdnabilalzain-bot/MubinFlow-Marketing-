@@ -17,8 +17,9 @@ import { ownerSiteGate, type OwnerSiteFile } from "./owner-site";
 import { assumptionReopens } from "./reopens";
 import { socialBookPorts } from "./social-ports";
 import { holdOrders } from "./outside-tools";
-import { readBlocked, walkBlocked } from "./stopped";
+import { readBlocked, tellTeam } from "./stopped";
 import { studyJobs } from "./study";
+import { planHeld } from "./plan-held";
 
 /** The export's own checks on a finished film, before it becomes a post.
  * The class is a film's (a reel, an ad, a talking piece): the file's
@@ -39,11 +40,11 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
   ServiceHost {
   const meter = marketingMeter(h.ports, h.operator.read);
   const gate = spendGates(h.ports.store, h.time.ms).walk;
-  const orchestrator = (owner: string, maxRuns: number, parallel: number) =>
-    marketingOrchestrator(h.ports, { run: h.capabilities.run,
-      tools: h.queue.tools, meter, maySpend: gate }, { owner, maxRuns,
-      leaseSeconds: 60,
-      parallel, quietBound: true });
+  const orchestrator = (owner: string, maxRuns: number, parallel: number,
+    talksOnly = false) => marketingOrchestrator(h.ports, {
+    run: h.capabilities.run, tools: h.queue.tools, meter, maySpend: gate },
+  { owner, maxRuns, leaseSeconds: 60, parallel, quietBound: true,
+    talksOnly });
   const billing = marketingBilling(h.ports, h.capabilities.billing,
     h.operator.read);
   const plan = marketingPlan(h.ports, billing, h.capabilities.billing);
@@ -55,9 +56,8 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       if (!r.ok) throw new Error(r.message);
       return r.paid;
     },
+    // a talk waits for no set-up and no price: it is asked again and kept
     wakeTalks: async (client, clientAt) => {
-      const open = await opened(h, client);
-      if (!open.ok) return;
       const w = await orchestrator(`talks-${process.pid}`, 1, 1)
         .wakeTalks(client, clientAt);
       if (!w.ok) throw new Error(w.message);
@@ -69,15 +69,15 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
     walk: async (r) => {
       const first = ownerSiteGate(r.client, site);
       if (!first.ok) return first;
-      const open = await opened(h, r.client);
-      if (!open.ok) return open;
-      // no scope stored: a run placed now could only fail
-      const stuck = await walkBlocked(h, r.client, r.period);
-      if (stuck) {
-        // an unpaid client's intake talk does not wait for a plan
-        await orchestrator(r.owner, r.maxRuns, r.parallel)
-          .talkTurns(r.client);
-        return { ok: false, message: stuck };
+      // planned work waits where it cannot run; the talks never do
+      const held = await planHeld(h, r.client, r.period);
+      if (held) {
+        const o = orchestrator(r.owner, r.maxRuns, r.parallel, true);
+        if (held.talksWalk) {
+          await o.runClient({ client: r.client, period: r.period });
+        }
+        await o.talkTurns(r.client);
+        return { ok: false, message: held.why };
       }
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
@@ -90,9 +90,9 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
         : { ok: false, message: w.message };
     },
     unreadable: (client, why) => readBlocked(h, client, why),
+    overdue: (client, id, message) =>
+      tellTeam(h, id, client, "set-up", message),
     collect: async (client, period) => {
-      const open = await opened(h, client);
-      if (!open.ok) return;
       await orchestrator(`collect-${process.pid}`, 1, 1)
         .takeUp({ client, period });
     },

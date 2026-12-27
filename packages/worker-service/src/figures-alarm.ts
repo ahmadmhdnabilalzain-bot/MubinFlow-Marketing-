@@ -45,10 +45,15 @@ export async function answerAlarm(d: FigureDeps, client: string,
     const w = await marketingAnswerAlarm(tx, client, kind, subject, at,
       by, { ...a,
         words: a.words.trim() || a.reply?.do || "-" });
-    return w.ok ? marketingOk({})
+    // words noted on the open row are committed, not rolled back
+    return w.ok || w.noted ? marketingOk({})
       : marketingRefuse("already-decided", w.why);
   });
-  return r.ok;
+  if (!r.ok) return false;
+  // words a row only noted are no yes: the row is still open
+  const got = await d.store.get(client, "alarm",
+    marketingAlarmKey({ kind, subject }));
+  return got.ok && got.record.answer !== undefined;
 }
 
 /** Sends each unanswered alarm past its time to the operations manager,

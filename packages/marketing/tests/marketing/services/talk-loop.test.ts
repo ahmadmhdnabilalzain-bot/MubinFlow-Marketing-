@@ -6,6 +6,7 @@ import { marketingConsultSteps, marketingTalkHold }
 import { CLIENT, m2aRig, runFor, scriptOf } from "./m2a-kit";
 import { answer, asked, call, close, done, moveOf, Q, talkOf }
   from "./talk-kit";
+import { filedNo } from "./no-after-ruling";
 
 describe("consult: no end without the asker's confirmation", () => {
   it("refuses the asker's finish after the answer, then frees it",
@@ -67,6 +68,9 @@ describe("consult: no end without the asker's confirmation", () => {
       const ruler = (await talkOf(r, id)).ruler!;
       expect(ruler).toBeDefined();
       expect((await answer(r, id, ruler, "Warm, final.")).ok).toBe(true);
+      await filedNo(r.ports.store, CLIENT, id, "copywriter", "Still no.",
+        await close(r, id, "copywriter", false, "Still no."));
+      expect((await answer(r, id, ruler, "It stands.")).ok).toBe(true);
       expect((await close(r, id, "copywriter", true)).ok).toBe(true);
       expect((await talkOf(r, id)).state).toBe("answered");
       expect((await close(r, id, "marketing-strategist", true)).ok)

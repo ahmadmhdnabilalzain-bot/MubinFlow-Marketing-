@@ -37,6 +37,9 @@ describe("a held row of our own social order", () => {
       (a) => a.kind === "talk-held");
     expect(got.ok && got.records.map((r) => r.record.figures))
       .toEqual([expect.not.stringContaining("owner not found")]);
+    // the server does not run it: the row says how it is run again
+    expect(got.ok && got.records[0]!.record.figures)
+      .toContain("tools/social-order-run.mjs next --spend");
     fs.rmSync(dir, { recursive: true, force: true });
   }, 60_000);
 });
