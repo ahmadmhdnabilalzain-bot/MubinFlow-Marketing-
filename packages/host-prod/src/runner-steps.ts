@@ -4,7 +4,6 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
-import { marketingWatchSend } from "@payroll/marketing/marketing";
 import { readBackStep, type ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
 import {
@@ -276,18 +275,6 @@ function mailStep(h: ProdHost, w: RunnerWiring): RunnerStep {
   } };
 }
 
-/** What a person answered on a chat's row goes into that chat. */
-function chatAnswerStep(h: ProdHost): RunnerStep {
-  return { id: "chat-answers", everyMs: MIN, run: async () => {
-    const out = { acted: 0, failed: 0 };
-    const env = { store: h.ports.store, now: () => h.time.iso() };
-    for (const client of await clientsOf(h)()) {
-      await marketingWatchSend(env, client, out);
-    }
-    return out;
-  } };
-}
-
 /** Every step of the runner for this host. */
 export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
@@ -302,7 +289,7 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h), gateTalksStep(h), talksWakeStep(h),
-    jobRowsStep(h), replyWaitStep(h), chatAnswerStep(h),
+    jobRowsStep(h), replyWaitStep(h),
     chatTalkStep(h, w.env ?? process.env, w.chat, clientsOf(h)),
     // kept copies past their 30 days are deleted; apart from the
     // notices, so that neither's fault silences the other

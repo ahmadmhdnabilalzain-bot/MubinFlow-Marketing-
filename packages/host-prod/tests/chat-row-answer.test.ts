@@ -1,56 +1,93 @@
-// The answer a person typed on a chat's row reaches that chat through the
-// production runner, once: after a restart, and with two runners at once.
-import { describe, expect, it } from "vitest";
+// What the watch owes a waiting client reaches them through the host's
+// real start: a person's answer on the chat's row, and, where nobody
+// answered in time, the chat agent's own line. Each once, with two hosts
+// on one database and a restart. The seats are stand-ins.
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it, vi } from "vitest";
 import {
-  marketingAnswerAlarm, marketingSafeRoadRow,
+  marketingAnswerAlarm, marketingSafeRoadRow, type MarketingWatchAfter,
 } from "@payroll/marketing/marketing";
-import { runnerSteps, runnerTick, wiringOf } from "../src";
-import { CLIENT, freshDb, hand, host } from "./kit";
+import { serveBackground, wiringOf, type ProdHost } from "../src";
+import { CLIENT, ENV, freshDb, hand, host } from "./kit";
 
 const WORDS = "We start on Monday, and you will see it here.";
+const LINE = "We have your question and have not answered it yet.";
+const seats: MarketingWatchAfter = {
+  watch: async () => ({ ok: true, lost: false, reason: "", words: "ok" }),
+  write: async () => ({ en: LINE, ar: "وصلنا سؤالك ولم نرد بعد." }) };
 
-describe("a chat row's answer on the runner", () => {
-  it("is sent once across restarts and two runners", async () => {
-    const db = await freshDb();
-    const clock = hand();
-    const boot = () => host(db, { now: clock });
-    const first = await boot();
-    const at = first.time.iso();
-    const chat = { client: CLIENT, order: "o1", service: "website",
-      status: "open" as const, scenario: null, floor: {}, brief: {},
-      ready: false, briefVersion: 0, study: null, startedAt: at,
-      uploads: [], benchmarks: [],
-      safeRoad: { at, reason: "a price", turn: 1, told: true },
-      turns: [{ from: "client" as const, text: "How much is it?", at },
-        { from: "agent" as const, text: "A person has this.", at }] };
-    expect((await first.ports.store.create(CLIENT, "intake-chat",
-      chat as never)).ok).toBe(true);
-    expect(await marketingSafeRoadRow(first.ports.store, chat as never))
-      .toBe(true);
-    const rows = async (h = first) => {
-      const l = await h.ports.store.list(CLIENT, "alarm",
-        (a) => a.shelf === "chat");
-      return l.ok ? l.records.map((x) => x.record) : [];
-    };
-    clock.add(60_000);
-    expect(await marketingAnswerAlarm(first.ports.store, CLIENT,
-      "talk-held", (await rows())[0]!.subject, first.time.iso(),
-      "account-manager", { kind: "action", words: WORDS,
-        reply: { do: "own-reply" } })).toEqual({ ok: true });
-    // the press is stored; a new process does the sending
+async function world() {
+  vi.stubEnv("MF_JOBS_ROOT", mkdtempSync(path.join(tmpdir(), "jobs-")));
+  const db = await freshDb();
+  const clock = hand(Date.UTC(2026, 11, 7, 9), 1);
+  const session = { run: async () => { throw new Error("no model"); } };
+  const boot = () => host(db, { now: clock, session });
+  const h = await boot();
+  const at = h.time.iso();
+  const chat = { client: CLIENT, order: "o1", service: "website",
+    status: "open" as const, scenario: null, floor: {}, brief: {},
+    ready: false, briefVersion: 0, study: null, startedAt: at,
+    uploads: [], benchmarks: [],
+    safeRoad: { at, reason: "a price", turn: 1, told: true },
+    turns: [{ from: "client" as const, text: "How much is it?", at },
+      { from: "agent" as const, text: "A person has this.", at }] };
+  expect((await h.ports.store.create(CLIENT, "intake-chat",
+    chat as never)).ok).toBe(true);
+  expect(await marketingSafeRoadRow(h.ports.store, chat as never))
+    .toBe(true);
+  const said = async (x: ProdHost, text: string) => {
+    const l = await x.ports.store.list(CLIENT, "intake-chat");
+    return l.ok ? l.records[0]!.record.turns
+      .filter((t) => t.text === text).length : -1;
+  };
+  /** Both hosts up through the real start until `done`, then down. */
+  const up = async (done: (x: ProdHost) => Promise<boolean>) => {
+    const stop = new AbortController();
     const two = [await boot(), await boot()];
-    const tick = async (h: typeof first, id: string) => runnerTick(h,
-      runnerSteps(h, await wiringOf(h, {}), id)
-        .filter((s) => s.id === "chat-answers"), id);
-    clock.add(2 * 60_000);
-    await Promise.all(two.map((h, i) => tick(h, `r${i}`)));
-    clock.add(2 * 60_000);
-    const later = await boot();
-    await tick(later, "r9");
-    const got = await later.ports.store.list(CLIENT, "intake-chat");
-    expect(got.ok && got.records[0]!.record.turns
-      .filter((t) => t.text === WORDS)).toHaveLength(1);
-    expect((await rows(later))[0]!.closedWhy)
-      .toBe("your answer is in the chat");
-  }, 120_000);
+    const wirings = await Promise.all(two.map((x) =>
+      wiringOf(x, { ...ENV })));
+    const runs = two.map((x, i) => serveBackground(x, stop.signal, {
+      id: `host-${i}`, wiring: wirings[i]!, env: {},
+      seats: { watchSeats: seats } }));
+    let ok = false;
+    for (let n = 0; n < 300 && !ok; n++) {
+      await new Promise((r) => setTimeout(r, 100));
+      ok = await done(two[0]!);
+    }
+    await new Promise((r) => setTimeout(r, 500));
+    stop.abort();
+    await Promise.all(runs);
+    return ok;
+  };
+  return { h, clock, boot, up, said };
+}
+
+describe("the watch on the host's real start", () => {
+  it("sends a person's answer once, and again not after a restart",
+    async () => {
+      const w = await world();
+      w.clock.add(60_000);
+      const l = await w.h.ports.store.list(CLIENT, "alarm",
+        (a) => a.shelf === "chat");
+      expect(await marketingAnswerAlarm(w.h.ports.store, CLIENT,
+        "talk-held", l.ok ? l.records[0]!.record.subject : "",
+        w.h.time.iso(), "account-manager", { kind: "action", words: WORDS,
+          reply: { do: "own-reply" } })).toEqual({ ok: true });
+      expect(await w.up(async (x) => await w.said(x, WORDS) > 0))
+        .toBe(true);
+      w.clock.add(60 * 60_000);
+      await w.up(async () => false);
+      expect(await w.said(await w.boot(), WORDS)).toBe(1);
+    }, 200_000);
+
+  it("sends the late line once where nobody answered", async () => {
+    const w = await world();
+    w.clock.add(3 * 86_400_000);
+    expect(await w.up(async (x) => await w.said(x, LINE) > 0)).toBe(true);
+    w.clock.add(86_400_000);
+    await w.up(async () => false);
+    expect(await w.said(await w.boot(), LINE)).toBe(1);
+  }, 200_000);
 });
