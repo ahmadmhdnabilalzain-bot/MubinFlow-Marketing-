@@ -467,9 +467,9 @@ tools:
       spend-daily-cap,spend-lifetime-cap,spend-cost-rise,spend-no-conversions,
       talk-held]},subject: *s23,answer:{type: object,properties:{kind:{type:
       string,enum:[action,reason]},words:{type: string,minLength: 10,maxLength:
-      100000,pattern: *s34,aim: 600}},required:[kind,words],
-      additionalProperties: false}},required:[client,kind,subject,answer],
-      additionalProperties: false}
+      100000,pattern: *s34,aim: 600},settled:{type: boolean,const: true}},
+      required:[kind,words],additionalProperties: false}},required:[client,kind,
+      subject,answer],additionalProperties: false}
   - type: custom
     name: learning_note
     description: "Have the learning note of a week written from the 72-hour \

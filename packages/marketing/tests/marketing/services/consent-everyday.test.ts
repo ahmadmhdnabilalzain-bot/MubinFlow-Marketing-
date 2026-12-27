@@ -41,10 +41,14 @@ async function inUse() {
   return { t, up, heard, open };
 }
 
-describe("everyday messages", () => {
+// in halves: all twenty in one case passed the time limit on a busy machine
+const HALVES = [["English", EVERYDAY.slice(0, 10)],
+  ["Arabic and the rest", EVERYDAY.slice(10)]] as const;
+
+describe.each(HALVES)("everyday messages, %s", (_, words10) => {
   it("hold nothing on a page, with a picture in use", async () => {
     const x = await inUse();
-    for (const words of EVERYDAY) {
+    for (const words of words10) {
       await x.heard(words, "not_mentioned");
       expect((await x.up()).output.status, words).toBe("filed");
       expect(await x.open(), words).toBe(0);
@@ -53,7 +57,7 @@ describe("everyday messages", () => {
 
   it("hold nothing in the chat", async () => {
     const x = await inUse();
-    for (const words of EVERYDAY) {
+    for (const words of words10) {
       await x.t.said(words);
       expect((await x.up()).output.status, words).toBe("filed");
       expect(await x.open(), words).toBe(0);

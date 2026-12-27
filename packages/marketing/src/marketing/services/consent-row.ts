@@ -23,6 +23,12 @@ export const marketingClientRow = (store: MarketingStore, client: string,
   client, subject, subject, `${figures}${settled(subject)}`, at,
   "client-words");
 
+const BY_HAND = "your answer with settled, once it is dealt with";
+
+/** A row no later event can close: the manager's "settled" does. */
+export const marketingClosedByHand = (subject: string): boolean =>
+  SETTLES.some(([start, by]) => by === BY_HAND && subject.startsWith(start));
+
 /** What settles each kind of row, by how its subject begins. The answer
  * of a manager never says yes for the client. */
 const SETTLES = [["consent words ", "a new yes from the client on it"],
@@ -30,10 +36,10 @@ const SETTLES = [["consent words ", "a new yes from the client on it"],
   ["order pictures ", "your answer that none is in it, or a new yes"],
   ["piece ", "a new version without it, or a new yes"],
   ["pictures ", "filing the intake again once they may be used"],
-  ["picture ", "a new picture"],
+  ["picture ", BY_HAND],
   ["sent back ", "a new version of the post"],
   ["export ", "the new files being exported"],
-  ["past allowance ", "a new order"]] as const;
+  ["past allowance ", BY_HAND]] as const;
 
 const settled = (subject: string) => {
   const by = SETTLES.find(([start]) => subject.startsWith(start))?.[1];
