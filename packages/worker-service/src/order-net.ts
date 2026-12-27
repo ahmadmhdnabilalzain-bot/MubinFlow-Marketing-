@@ -7,8 +7,10 @@
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
-import { marketingPeriodKey, type MarketingPlanPeriod }
-  from "@payroll/contract";
+import { marketingAnswerBy } from "@payroll/engine/marketing";
+import {
+  marketingPeriodKey, type MarketingPlanPeriod, type MarketingTask,
+} from "@payroll/contract";
 import { PLAN_DAYS, type AdsState } from "./ads-core";
 import { logError } from "./error-log";
 import type { JobEnv, JobState } from "./jobs";
@@ -254,15 +256,24 @@ export const orderIds = (order: string,
 type Order = { service?: string | undefined; paidAt?: string | undefined;
   planned?: string | undefined; period?: MarketingPlanPeriod | undefined };
 
+/** A task that has moved, or is too young to have had to: filing one is
+ * not working it. */
+const worked = (t: MarketingTask, now: string) => t.state === "running"
+  || t.state === "done" || t.state === "waiting-for-person"
+  || (t.state === "blocked" && t.blockedReason === "consult")
+  // one working day to start in
+  || (t.state === "queued" && now < marketingAnswerBy(t.createdAt));
+
 /** A tier order, sold with no service, has no machine of its own: the
- * team's tasks for its period, filed since it was paid, are its start.
- * Null where the tasks cannot be read. */
-async function teamBegun(e: JobEnv, client: string, o: Order) {
+ * team's work on its period, filed since it was paid, is its start. Null
+ * where the tasks cannot be read. */
+async function teamBegun(e: JobEnv, client: string, o: Order, at: string) {
   const key = o.planned ?? (o.period && marketingPeriodKey(o.period));
   if (o.service !== undefined || !key) return false;
   const got = await e.host.ports.store.list(client, "task");
   return got.ok ? got.records.some(({ record: t }) => t.period === key
-    && Date.parse(t.createdAt) >= Date.parse(o.paidAt!)) : null;
+    && Date.parse(t.createdAt) >= Date.parse(o.paidAt!)
+    && worked(t, at)) : null;
 }
 
 /** A paid order no machine has begun an hour after its payment. */
@@ -283,7 +294,7 @@ async function unbegun(e: JobEnv, client: string, at: string) {
         begun ||= await e.records.get(c, `${client}/${id}`) !== undefined;
       }
     }
-    const team = begun ? false : await teamBegun(e, client, o);
+    const team = begun ? false : await teamBegun(e, client, o, at);
     if (team === null) continue;
     if (begun || team) {
       // a row filed before its machine began is over
