@@ -20,6 +20,7 @@ import { liftSeat } from './talk-seats.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
 import { keepJson, readKept, FULL, settle, talkRules, unsettled, whole }
   from './talks.mjs';
+import { waits } from './talk-state.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
 
@@ -272,9 +273,10 @@ function refusal(t, ask) {
 
 const jobOf = (t) => path.dirname(path.dirname(t.seat.file));
 
-/** The talks on this piece not yet confirmed. */
-const openOn = (t) => load(t.seat.file).filter((x) => x.state
-  !== 'confirmed' && x.id.includes(`@${nameOf(t)}#`));
+/** The talks on this piece still open: not confirmed, ruled and not acted
+ * on, or held on a "stands". */
+const openOn = (t) => load(t.seat.file).filter((x) => unsettled(x)
+  && x.id.includes(`@${nameOf(t)}#`));
 
 /** Talks on this piece that a run left open are taken up before anything
  * else. A later run with other work is a new version of the piece: the old
@@ -283,7 +285,8 @@ const openOn = (t) => load(t.seat.file).filter((x) => x.state
 async function takeUp(t) {
   let r = null;
   for (const x of openOn(t)) {
-    const other = x.content !== versionOf(t.o);
+    // a ruling still to be carried out is met by the new work, not dropped
+    const other = x.content !== versionOf(t.o) && !waits(x);
     if (running.has(`${t.seat.file}#${x.id}`)) {
       if (other && !actionContext().pieceId) whichPiece(t, x);
       continue;
