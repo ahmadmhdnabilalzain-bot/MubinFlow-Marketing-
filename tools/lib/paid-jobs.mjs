@@ -48,18 +48,20 @@ export function paidDirFor(orderDir, other = paidJobsDir()) {
   return own;
 }
 
+/** The place itself or a level below it, never a part of a name. */
+const within = (name, place) => name === place
+  || name.startsWith(`${place}/`) || name.startsWith(`${place}#`);
+
 /** Whether the door holds anything asked at `place` for the order in
- * `orderDir`: something there to collect. */
+ * `orderDir`: something there to collect. A record nobody can read may be
+ * that very thing: it stops the run, never says no. */
 export function askedAt(place, orderDir) {
   const dir = paidDirFor(orderDir);
   if (!fs.existsSync(dir)) return false;
   return fs.readdirSync(dir).filter((n) => n.endsWith('.json')).some((n) => {
-    try {
-      return String(JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8'))
-        .piece).includes(place);
-    } catch {
-      return false;
-    }
+    const rec = heldRecord(path.join(dir, n));
+    // a record from before it named its place is known by its label
+    return within(String(rec?.place ?? rec?.piece ?? ''), place);
   });
 }
 

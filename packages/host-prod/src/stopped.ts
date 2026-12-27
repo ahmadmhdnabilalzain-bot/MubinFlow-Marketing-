@@ -18,7 +18,7 @@ export const STUCK_AFTER_MS = 30 * 60_000;
 const STEP_TRIES = 3;
 
 /** One alert for each `id`, for our own team. */
-async function tellTeam(h: ProdHost, id: string, client: string | null,
+export async function tellTeam(h: ProdHost, id: string, client: string | null,
   subject: string, message: string): Promise<void> {
   if (await h.alerts.book.get(id)) return;
   await h.alerts.book.put({ id, rule: "work-stopped", severity: "critical",

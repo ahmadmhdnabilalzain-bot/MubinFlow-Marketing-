@@ -16,6 +16,7 @@ import { withUsage } from "./usage.mjs";
 import { promptOf } from './preview-prompt.mjs';
 import { withActions } from "./actions.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
+import { handing } from "./handed-files.mjs";
 import { fitPlan } from "./gen-loop-plan.mjs";
 import { current } from "./pre-make.mjs";
 import { guidelinesOf } from "./plan-guidelines.mjs";
@@ -69,13 +70,16 @@ async function ask(ctx, step, model, task, files = [], read = whole) {
   const want = MAKER_STEPS.includes(step) ? isSonnet : isOpus;
   if (!want(model)) throw wrongModel(`${step} runs on ${model}`);
   // the job's actions reach the door whichever seam the site wired
+  const unseen = () => { ctx.record.unseenFiles = true; };
+  const own = [...(ctx.job.files ?? []), ...(ctx.job.seen ?? []), ...files];
   const a = await withActions({ actions: ctx.job.actions,
-    kind: ctx.job.kind, model: ctx.job.model }, () => ctx.ports.model({
+    kind: ctx.job.kind, model: ctx.job.model }, () => handing(own, unseen,
+    () => ctx.ports.model({
     ...(step === "draft" || step === "adjust"
       ? { work: step } : { channel: "loop-review" }),
     step, model, system, carried: seg,
     task: `${seg}\n\n--- job ---\n${task}`, files,
-    segments: ctx.pool.segments, job: ctx.job, read }));
+    segments: ctx.pool.segments, job: ctx.job, read })));
   if (!want(a.model ?? model)) {
     throw wrongModel(`${step} was served by ${a.model}`);
   }
@@ -349,8 +353,10 @@ async function closed(ctx, adjusted) {
   const content = await finalStep(ctx, adjusted, ctx.media);
   // a part with a talk still open is kept: done, it would be made anew
   if (!ctx.record.talks.some(unsettled)) {
-    ctx.part?.done(ctx.record.talks, { of: ctx.of, content,
-      record: ctx.record, extra: ctx.ports.keep?.() });
+    // a file the loop never saw: the work is not handed back as done
+    ctx.part?.done(ctx.record.talks, ctx.record.unseenFiles ? {}
+      : { of: ctx.of, content, record: ctx.record,
+        extra: ctx.ports.keep?.() });
   }
   // the make's own talk, ending held, has its row filed at once
   else await heldMake(ctx, adjusted);

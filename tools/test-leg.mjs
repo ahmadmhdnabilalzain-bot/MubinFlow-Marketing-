@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // One leg of the tools tests, for CI legs that run side by side:
-//   node tools/test-leg.mjs <i>/<n> [--list]
+//   node tools/test-leg.mjs <i>/<n> [--list] [--kills]
 // Files are dealt like cards by name, so neighbouring suites (the site
 // builds, the film renders) land in different legs, and every file is
 // in exactly one leg. Same guard as test:tools (tools/tmp.mjs).
+// The kill walks (--kills) have legs of their own and run one file at a
+// time: each starts many processes and starves whatever runs beside it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,6 +17,11 @@ export const toolsTests = (root = ROOT) =>
   fs.readdirSync(path.join(root, 'tools'))
     .filter((f) => f.endsWith('.test.mjs')).sort().map((f) => `tools/${f}`);
 
+const KILL_WALK = /(^|[/-])kill(ed)?[-.]/;
+export const isKillWalk = (file) => KILL_WALK.test(file);
+export const testsOf = (kills, root = ROOT) =>
+  toolsTests(root).filter((f) => isKillWalk(f) === kills);
+
 export function legOf(files, i, n) {
   if (!(Number.isInteger(i) && Number.isInteger(n) && i >= 1 && i <= n)) {
     throw new Error(`no leg ${i} of ${n}`);
@@ -25,12 +32,14 @@ export function legOf(files, i, n) {
 if (process.argv[1]
   && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [i, n] = String(process.argv[2]).split('/').map(Number);
-  const files = legOf(toolsTests(), i, n);
+  const kills = process.argv.includes('--kills');
+  const files = legOf(testsOf(kills), i, n);
   if (process.argv.includes('--list')) console.log(files.join('\n'));
   else {
     console.log(`leg ${i} of ${n}: ${files.length} test files`);
+    const alone = kills ? ['--test-concurrency=1'] : [];
     const { code, changed } = await checked('node',
-      ['--import', 'tsx', '--test', ...files]);
+      ['--import', 'tsx', ...alone, '--test', ...files]);
     for (const f of changed) {
       console.error(`a test left a file changed: ${f}`);
     }

@@ -26495,8 +26495,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* that fails is logged, told to `stopped`, and never stops ",
-    "the other. */"
+    "* that fails is logged, alerted to our team, told to ",
+    "`stopped`, and never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28677,6 +28677,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/changes.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a part that could not be read is told by that name, ",
+    "never as taken"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/chat-words.ts",
    "rules": 3,
    "kinds": "all",
@@ -30615,7 +30630,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json"
+    "packages/marketing/tests/limits/allowed-cuts.json",
+    [
+     "packages/marketing/tests/marketing/services/row-long-wor",
+     "ds.test.ts"
+    ]
    ]
   },
   {
@@ -31309,17 +31328,32 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/sent-back.ts",
+   "id": "packages/marketing/src/marketing/services/sent-back-settled.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* words are pointed to, never cut. */"
+    "// again, and the client is asked again. Never silent."
    ],
    "check": "review",
    "reasonKey": "guidance",
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/sent-back.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* words are pointed to, never cut. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/row-long-wor",
+     "ds.test.ts"
+    ]
    ]
   },
   {
@@ -36405,11 +36439,12 @@
   },
   {
    "id": "packages/runner/src/kept-answer.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// session with any other tool or the web is never given ",
-    "to this."
+    "to this. ⏎ // a refused answer is never served to the next ",
+    "run"
    ],
    "check": "code",
    "evidence": [
