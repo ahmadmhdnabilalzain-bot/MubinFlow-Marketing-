@@ -255,8 +255,12 @@ async function modelOf(c: HostConfig, d: HostDeps, vendors: Vendors,
   // a sent batch's id is kept in the database, over a restart
   vendors.metered.batch = { ...vendors.metered.batch,
     keep: pgBatchKeep(db) };
-  // a run's answers are kept on the jobs volume until its end is written
-  if (c.jobs?.root) vendors.metered.answers = folderKeep(c.jobs.root);
+  // a run's answers are kept on the jobs volume until its end is
+  // written: the volume the configuration names, else the deployed one
+  const volume = c.jobs?.root ?? (d.env ?? process.env)["MF_JOBS_ROOT"];
+  if (volume) vendors.metered.answers = folderKeep(volume);
+  else console.warn("[model] no jobs folder is named: a run that dies "
+    + "would be asked again");
   const m = await chooseSession(vendors.metered, d.session
     ?? doorSession(sdkSession(), { estimateUsd: 0.12 }));
   if (m.mode === "metered") parts.on("vendor:model", m.why);
@@ -346,7 +350,9 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   const film = filmPart({ config, vault, parts, workspace: ws,
     ...(d.http?.media ? { http: d.http.media } : {}) });
   if (film) ports.film = film;
+  const kept = vendors.metered.answers;
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
+    ...(kept ? { answers: kept } : {}),
     tools: { ...toolParts(d, ports, vendors),
       // every picture is looked at before any use of it
       looker: runnerIntakeLooker({ root: d.root ?? "",

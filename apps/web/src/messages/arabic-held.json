@@ -56,6 +56,7 @@
   "me.figures.alarms.need.go-on",
   "me.figures.alarms.noted",
   "me.figures.alarms.by.account-manager",
-  "me.figures.alarms.by.operations-manager"
+  "me.figures.alarms.by.operations-manager",
+  "states.away.line"
  ]
 }
