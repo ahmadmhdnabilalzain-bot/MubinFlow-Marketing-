@@ -14,6 +14,7 @@ import { SearchFix } from "./search-fix";
 import { WordGuard }
   from "./word-guard";
 import { DOT } from "../../lib/format";
+import { DownloadButton } from "./download-button";
 
 type Found = Extract<SearchView, { found: true }>;
 // Arabic needs a roomier line and 14 px at least (the app's standard)
@@ -31,6 +32,10 @@ export async function SearchPreview({ v }: { v: Found }) {
       </Badge>
     </div>
     <p className={MUTED} dir="auto">{t("intro", { site: v.site })}</p>
+    {v.report ? <Card><div data-testid="search-report">
+      {v.report.split("\n\n").map((part, i) => <p key={i} dir="auto"
+        className={`mt-2 whitespace-pre-line first:mt-0 ${SM}`}>{part}</p>)}
+    </div></Card> : null}
     {v.state === "preparing" ? <p role="status" className={SM}>
       {t("preparing")}</p> : <ol className="grid gap-3">
       {v.items.map((i) => <li key={i.id}><Card>
@@ -49,6 +54,8 @@ export async function SearchPreview({ v }: { v: Found }) {
       {v.approvedBy === "silence"
         ? t("approvedBySilence", { hours: v.hours })
         : t("approvedByClient")}</p> : null}
+    {v.pack ? <DownloadButton href={
+      `/client/messages/pack/${encodeURIComponent(v.id)}`} /> : null}
     {v.state === "waiting" ? <div className="grid gap-3">
       <form action={approveSearch}>
         <input type="hidden" name="order" value={v.id} />

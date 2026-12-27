@@ -26,8 +26,8 @@ import {
 import { jobFailed, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
-import { clientApprove, clientComment, type CommentAnswer }
-  from "./search-client";
+import { clientApprove, clientComment, searchLine, searchReportLink,
+  type CommentAnswer } from "./search-client";
 import { fixAct } from "./search-fix-step";
 import { runWeekly, weeksDue } from "./search-weekly";
 import {
@@ -138,6 +138,16 @@ async function clientActs(e: JobEnv, client: string, id: string,
   return { ok: false, message: "message" in r ? r.message : r.why };
 }
 
+/** Says the filed report is ready, once: its key keeps a second send
+ * from being queued, and the order keeps that it was said. */
+async function tellReport(e: JobEnv, o: SearchOrder, at: string) {
+  if (!o.report || o.report.told) return;
+  await outbox(e)(o, `search/${o.id}/report`, "stage",
+    searchLine("report"), at, searchReportLink(o));
+  o.report.told = at;
+  await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+}
+
 const words = (id: string) => marketingClientLine(`search.${id}`);
 
 async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
@@ -194,6 +204,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
       marketingTalkReleased(e.host.ports.store, o.client, t)));
   }
   const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
+    save: (x) => e.records.put(COLLECTION, keyOf(x.client, x.id), x),
     held: (client) => deliveryHold(e, client, o.id), ...memory(e),
     talkStore: e.host.ports.store }, at,
     p.rules);
@@ -213,7 +224,7 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   else if (o.done.slice(was).some((id) => !fix(id))) {
     await say(e, o, "msg.working", at);
   }
-  if (!nextStep(o)) await say(e, o, "msg.done", at);
+  if (!nextStep(o, at)) await say(e, o, "msg.done", at);
   if (o.done.length > was) {
     delete o.stops;
     await delayPassed(e, o.client, delayMatter(delayJob(o), ""), at);
@@ -224,6 +235,8 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   }
   await matterOf(e, o, at);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  await tellReport(e, o, at);
+  await tellReport(e, o, at);
   if (o.stuck) {
     // the step alone names the slot; the whole reason is the why
     out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,

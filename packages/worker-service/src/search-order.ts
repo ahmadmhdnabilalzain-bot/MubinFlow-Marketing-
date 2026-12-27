@@ -101,9 +101,13 @@ export type SearchOrder = {
    * and who approved it. */
   shownAt?: string; reminded: boolean; stage: "first" | "final";
   revised: number; request?: string; approvedBy?: "client" | "silence";
-  zip?: { name: string; paths: string[] };
+  zip?: { name: string; paths: string[]; ref?: string };
   /** The fixes of the client's own WordPress, and where they stand. */
   fix?: FixState;
+  /** When the pack was handed over: the report's month runs from it. */
+  handedAt?: string;
+  /** The month's report as filed; `told` once the client was. */
+  report?: { text: string; madeAt: string; told?: string };
   /** The four weekly notes of a monthly order (S18). */
   weekly?: WeeklyState;
   /** Places that may write about the client, with pitches left unsent. */
@@ -154,9 +158,10 @@ export interface SearchPorts {
   takeBack?(set: ChangeSet, talk: MarketingTalk, question: string):
     Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
-  /** Keeps the delivery zip and its set-up guide. */
-  storeZip?(order: SearchOrder, name: string, bytes: Uint8Array):
-  Promise<void>;
+  /** Keeps the delivery zip and its set-up guide where the client can
+   * download it, and answers its reference. */
+  storeZip(order: SearchOrder, name: string, bytes: Uint8Array):
+  Promise<string>;
   /** Queues one message to the client, once per key (the outbox). */
   tell?(order: SearchOrder, key: string, kind: string,
     line: { en: string; ar: string }, at: string, link?: string):
@@ -170,6 +175,8 @@ export interface SearchPorts {
    * is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
+  /** Keeps the order as it stands, in the middle of a step. */
+  save?(order: SearchOrder): Promise<void>;
   /** Why no work may be delivered now (a talk not confirmed), or null.
    * The order job always gives it. */
   held?(client: string): Promise<string | null>;
@@ -192,10 +199,21 @@ export interface SearchPorts {
 }
 
 /** The step that runs next, or null when the order is whole. */
-export function nextStep(o: SearchOrder): Step | null {
+export function nextStep(o: SearchOrder, at?: string): Step | null {
   return SEARCH_STEPS.find((s) => !o.done.includes(s.id)
-    && (s.id !== "monthly-report" || o.monthly)
+    && (s.id !== "monthly-report" || o.monthly
+      && (at === undefined || reportDue(o, at)))
     && fixApplies(o, s.id)) ?? null;
+}
+
+/** Whether the first month after the hand-over is over: the report is
+ * of a month that has passed, so it is not made before. */
+export function reportDue(o: SearchOrder, at: string): boolean {
+  const from = o.handedAt ?? o.weekly?.from;
+  if (!from) return true;
+  const end = new Date(from);
+  end.setUTCMonth(end.getUTCMonth() + 1);
+  return Date.parse(at) >= end.getTime();
 }
 
 /** The client takes a step of theirs. Payment comes only from the
@@ -283,24 +301,34 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
       ...placementFiles(places), ...themeFiles(o.themes, langs) }, langs);
     await p.store(o, o.pack);
     const z = deliveryZip(o.pack, langs);
-    await p.storeZip?.(o, z.name, z.bytes);
-    o.zip = { name: z.name, paths: z.paths };
+    const ref = await p.storeZip(o, z.name, z.bytes);
+    o.zip = { name: z.name, paths: z.paths, ref };
+    o.handedAt = at;
     startWeekly(o, at);
     await p.tell?.(o, `search/${o.id}/delivery`, "stage",
       searchLine("delivery"), at, searchPreviewLink(o));
     await p.handedOver?.(o, at);
   } else if (s.id === "monthly-report") {
     if (!o.monthly || !p.report) throw new Error("no report sold");
-    // read once: a retried step never asks the model again (the cap)
-    o.facts ??= p.facts ? await p.facts(o) : noFacts();
-    const text = await p.report(o);
-    const langs = languagesOf(o);
-    // the bar line has English words only until its Arabic is gated
-    const bar = langs.includes("en") ? await p.barLine?.(o, at) : "";
-    o.log.push(bar ? `${text}\n\n${bar}` : text);
-    o.log.push(figuresText(o.facts, langs));
+    await monthly(o, p, at);
   }
   return true;
+}
+
+/** The month's report, made once and filed before anything is said of
+ * it: a retried step never asks the model again (the cap). */
+async function monthly(o: SearchOrder, p: SearchPorts, at: string) {
+  if (o.report) return;
+  o.facts ??= p.facts ? await p.facts(o) : noFacts();
+  const text = await p.report!(o);
+  const langs = languagesOf(o);
+  // the bar line has English words only until its Arabic is gated
+  const bar = langs.includes("en") ? await p.barLine?.(o, at) : "";
+  const parts = [bar ? `${text}\n\n${bar}` : text,
+    figuresText(o.facts, langs)];
+  o.report = { text: parts.join("\n\n"), madeAt: at };
+  o.log.push(...parts);
+  await p.save?.(o);
 }
 
 /** Lifts a stop for one more try: the failed step once. */
@@ -321,7 +349,7 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
   holdOldReturn(o, r, at);
   await watchSilence(o, p, at, r.regulated ?? false);
   for (let n = 0; n < 20 && !o.stuck && !o.closed; n += 1) {
-    const s = nextStep(o);
+    const s = nextStep(o, at);
     if (!s) return { ran, waitingFor: null };
     if (s.who === "client") return { ran, waitingFor: s.id };
     const held = delivers(s.id) ? await p.held?.(o.client) : null;

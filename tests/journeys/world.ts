@@ -22,8 +22,8 @@ import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { writeSearchForm } from "../../packages/host-prod/src/search-form";
-import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
+import { keepZip } from "../../packages/worker-service/src/zip-store";
 import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
   from "../../packages/worker-service/src";
 import { asMade } from "./made-logos";
@@ -99,7 +99,7 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   if (o.website) process.env["MF_JOBS_ROOT"] = jobsRoot;
   const records = pgRecords(h.db, h.time.iso);
   const standIns = standInMakers(records, logoEvents(records).list,
-    keepLogoZip);
+    keepZip);
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
     ...(o.website ? { MF_JOBS_ROOT: jobsRoot, MARKETING_BUILDS_DIR:
       fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-")) } : {}) },

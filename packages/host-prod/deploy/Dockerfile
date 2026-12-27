@@ -125,7 +125,9 @@ ENV REFRAME_PYTHON=/opt/marketing-py/bin/python \
 ENV MARKETING_PAID_JOBS=/var/lib/marketing/paid-jobs
 USER root
 RUN mkdir -p "$MARKETING_PAID_JOBS" /var/lib/marketing/jobs \
+    /var/lib/marketing/zips /var/lib/marketing/builds \
     && chown -R node /var/lib/marketing
-VOLUME ["/var/lib/marketing/paid-jobs", "/var/lib/marketing/jobs"]
+VOLUME ["/var/lib/marketing/paid-jobs", "/var/lib/marketing/jobs", \
+    "/var/lib/marketing/zips", "/var/lib/marketing/builds"]
 USER node
 CMD ["sh", "packages/host-prod/deploy/start.sh"]

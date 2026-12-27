@@ -7,20 +7,25 @@
 # without waiting, and a running step would be cut off.
 set -e
 cd "$(dirname "$0")/.."
-# Every chat turn is metered in the jobs folder: without one all of them
-# are refused. It defaults to a folder the image keeps on a disk.
+# Folders on a disk that is kept. Every chat turn is metered in the jobs
+# folder; the zips and the built sites are written by one program and read
+# by the other, and they start in different folders.
 : "${MF_JOBS_ROOT:=/var/lib/marketing/jobs}"
-export MF_JOBS_ROOT
-case "$MF_JOBS_ROOT" in
-  /*) ;;
-  *) echo "MF_JOBS_ROOT: $MF_JOBS_ROOT is not an absolute path. Not" \
-       "started." >&2
-     exit 1 ;;
-esac
-if ! mkdir -p "$MF_JOBS_ROOT" || [ ! -w "$MF_JOBS_ROOT" ]; then
-  echo "MF_JOBS_ROOT: $MF_JOBS_ROOT cannot be written. Not started:" \
-    "mount a disk there, or set it to a folder on the data disk." >&2
-  exit 1
-fi
+: "${MARKETING_ZIPS_DIR:=/var/lib/marketing/zips}"
+: "${MARKETING_BUILDS_DIR:=/var/lib/marketing/builds}"
+export MF_JOBS_ROOT MARKETING_ZIPS_DIR MARKETING_BUILDS_DIR
+for name in MF_JOBS_ROOT MARKETING_ZIPS_DIR MARKETING_BUILDS_DIR; do
+  eval "dir=\$$name"
+  case "$dir" in
+    /*) ;;
+    *) echo "$name: $dir is not an absolute path. Not started." >&2
+       exit 1 ;;
+  esac
+  if ! mkdir -p "$dir" || [ ! -w "$dir" ]; then
+    echo "$name: $dir cannot be written. Not started: mount a disk" \
+      "there, or set it to a folder on the data disk." >&2
+    exit 1
+  fi
+done
 node --import tsx src/cli.ts migrate
 exec node --import tsx src/cli.ts app

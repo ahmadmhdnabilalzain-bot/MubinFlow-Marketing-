@@ -1057,6 +1057,7 @@
       "previewTitle": "Your change set",
       "intro": "What we found on {site}, most important first.",
       "preparing": "We are still preparing it. We will message you soon.",
+      "download": "Download your files",
       "approvedByClient": "You approved it.",
       "approvedBySilence": "Approved after {hours} hours of silence.",
       "silence": "No reply in {hours} hours: we approve it.",

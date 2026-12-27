@@ -35,9 +35,13 @@ services:
     volumes:
       - "paid-jobs:/var/lib/marketing/paid-jobs"
       - "jobs:/var/lib/marketing/jobs"
+      - "zips:/var/lib/marketing/zips"
+      - "builds:/var/lib/marketing/builds"
     depends_on: [postgres]
 volumes:
   pgdata: {}
   objects: {}
   paid-jobs: {}
   jobs: {}
+  zips: {}
+  builds: {}

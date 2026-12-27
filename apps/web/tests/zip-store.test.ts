@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { marketingRecordAsset } from "@payroll/marketing/marketing";
-import { keepZip, readZip } from "../src/server/zip-store";
+import { keepZip, readZip } from "@payroll/marketing-worker-service";
 import { deliverSiteZip } from "../src/server/zip-deliver";
 import type { HostKit } from "../src/server/kit";
 import {

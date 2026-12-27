@@ -32,7 +32,7 @@ import { fileHeld } from "../src/server/made-work";
 import { fileTalkShut } from "../src/server/talk-shut";
 import { signPreviewLink } from "../src/lib/preview-link";
 import { CLIENT, jobWorld, markPaid } from "./job-world";
-import { keepZip } from "../src/server/zip-store";
+import { keepZip } from "@payroll/marketing-worker-service";
 import { createHash } from "node:crypto";
 import { asSold } from "./social-sold";
 

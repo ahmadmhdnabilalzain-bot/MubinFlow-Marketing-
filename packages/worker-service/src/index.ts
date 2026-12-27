@@ -84,7 +84,10 @@ export {
   recordClientStep as recordSearchStep, searchJobs, startSearchOrder,
 } from "./search-jobs";
 export { queuedMessages } from "./client-messages";
-export { searchPreviewLink } from "./search-client";
+export { deliveryZip, searchPreviewLink } from "./search-client";
+export { keepSearchZip } from "./search-adapters";
+export { keepZip, readZip } from "./zip-store";
+export { keptFolder } from "./kept-folder";
 export { arabicAloneReady } from "./search-set";
 export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
   from "./search-weekly";
