@@ -6,7 +6,7 @@
 // more line. Every other line says we write tomorrow at the latest, and
 // the team line, a day after the matter opened, is that line.
 import { marketingClientLine } from "@payroll/contract";
-import { queueClientMessage } from "./client-messages";
+import { queueClientMessage, queuedMessages } from "./client-messages";
 import { ORDER_KINDS } from "./order-net";
 import { timePhrase } from "./step-times";
 import type { JobEnv } from "./jobs";
@@ -63,13 +63,11 @@ const MOST = 3;
 const WHAT: Record<string, string> = {
   "website-order": "delay.website", "logo-order": "delay.logo",
   "ads-order": "delay.ads", "search-order": "delay.search",
-  "social-order": "delay.posts", "schedule-order": "delay.schedule",
-  "read-day": "delay.report", "rival-study": "delay.rivals" };
+  "social-order": "delay.posts", "schedule-order": "delay.schedule" };
 
 /** What a job's lines are about, in the client's words. */
 export const wordsOf = (job: string): Words => {
-  const kind = job.startsWith("read-post") ? "read-day"
-    : job.split(":")[0]!;
+  const kind = job.split(":")[0]!;
   return marketingBoth(WHAT[kind] ?? "delay.work");
 };
 
@@ -110,8 +108,13 @@ async function turnOf(e: JobEnv, client: string, job: string,
     : held.client !== null ? "client" : "date";
 }
 
+// the client never reads the same delay sentence twice in a day
 async function send(e: JobEnv, client: string, key: string, at: string,
   w: Words) {
+  const today = (await queuedMessages(e.records, client)).some((m) =>
+    m.kind === "delay" && m.en === w.en
+      && Date.parse(at) - Date.parse(m.at) < DAY);
+  if (today) return;
   await queueClientMessage(e, { client, key, kind: "delay", at,
     en: w.en, ar: w.ar });
 }
@@ -179,6 +182,8 @@ async function firstLine(e: JobEnv, client: string, base: string,
 /** A step is in trouble: what that lets the client hear, if anything. */
 export async function delayed(e: JobEnv, client: string, t: Trouble) {
   const { job } = t.matter;
+  // background work of ours (a study, a reading) keeps no client waiting
+  if (!job.includes(":") && !job.startsWith("stopped")) return;
   if (await clientsTurn(e, client, job, t.at)) return;
   const key = rk(client, t.matter);
   const had = await e.records.get<Kept>(COLLECTION, key);

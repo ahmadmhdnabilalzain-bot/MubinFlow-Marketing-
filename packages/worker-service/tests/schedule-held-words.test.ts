@@ -10,7 +10,7 @@ const run = { s: { planned: { p1: { accountId: "a1",
 linked: [{ accountId: "a1", platform: "instagram" }] } } as never;
 
 const line = (why: string) =>
-  "We did not send your post for 2026-12-28 on instagram: " + why
+  "We did not send your post for 28 Dec 2026 on Instagram: " + why
   + ". We are fixing it.";
 
 it.each(UGLY)("says only that it was stopped for %s", (raw) => {

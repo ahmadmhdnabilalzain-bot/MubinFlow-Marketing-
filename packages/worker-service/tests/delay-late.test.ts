@@ -76,7 +76,7 @@ describe("late on our side, every kind of order", () => {
     const lines = await forty("social-order", held, { 200: { ...held,
       pieces: [piece("p1", "approved"), piece("p2", "held")] } });
     expect(lines.filter((t) => /holding your post/.test(t))).toHaveLength(2);
-    expect(lines.filter((t) => /p1 on instagram is moving/.test(t)))
+    expect(lines.filter((t) => /p1 on Instagram is moving/.test(t)))
       .toHaveLength(1);
     expect(lines).toHaveLength(3);
     expect(new Set(lines).size).toBe(3);

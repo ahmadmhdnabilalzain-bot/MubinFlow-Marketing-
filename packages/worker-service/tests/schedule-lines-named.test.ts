@@ -46,6 +46,6 @@ describe("the scheduling service's client lines", () => {
 
   it("names a post by its day and platform", () => {
     expect(say.postYourself(post).en)
-      .toContain("your post for 2026-12-28 on instagram");
+      .toContain("your post for 28 Dec 2026 on Instagram");
   });
 });

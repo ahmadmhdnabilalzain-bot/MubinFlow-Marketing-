@@ -7,6 +7,7 @@ import { marketingClientLine } from "@payroll/contract";
 import { delayed, delayMatter, delayOpen, delayPassed, type Words }
   from "./delay-lines";
 import type { JobEnv } from "./jobs";
+import { dayIn, NAMES } from "./social-order-lines";
 
 const DAY = 86_400_000;
 const COLLECTION = "delay-late";
@@ -17,9 +18,10 @@ export type LateOrder = { client: string; kind: string; order: string;
   step: string; pieces: readonly Piece[]; stuck: readonly string[] };
 
 export const postWords = (p: Piece): Words => {
-  const w = marketingClientLine("delay.post",
-    { day: p.day ?? "-", platform: p.platform ?? "-" });
-  return { en: w.en, ar: w.ar };
+  const line = (lang: "en" | "ar") => marketingClientLine("delay.post", {
+    day: dayIn(p.day ?? "-", lang),
+    platform: NAMES[p.platform ?? ""] ?? p.platform ?? "-" });
+  return { en: line("en").en, ar: line("ar").ar };
 };
 
 /** The matter of one part: a held post is its own, any other part is the

@@ -14,7 +14,8 @@ const IDS = ["intake", "payment", "making",
   "making-one", "preview", "reminder",
   "silence", "revising", "revised", "revision-used", "delivery", "done",
   "hold", "busy-revising", "busy-approved", "month-making", "month-ready",
-  "month-reminder", "month-silence", "month-late", "slot-moved",
+  "month-reminder", "month-silence", "month-reminder-one",
+  "month-silence-one", "month-reminder-wait-one", "month-late", "slot-moved",
   "slot-waits", "slot-script-waits", "slot-script",
   "first-day-moved", "scripts-open", "scripts-closed", "script-returned",
   "script-approved", "script-settled", "script-ready",
@@ -27,14 +28,14 @@ const IDS = ["intake", "payment", "making",
   "window-changed-wait", "not-changed", "not-included",
   "delivery-missing", "ours-changed"] as const;
 
-const NAMES: Record<string, string> = { instagram: "Instagram",
+export const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
   x: "X", youtube: "YouTube", snapchat: "Snapchat", pinterest: "Pinterest",
   threads: "Threads" };
 
 /** A day as the reader says it: `28 Dec 2026`, and in Arabic words
  * with Western digits (the Gulf's habit in print). */
-function dayIn(iso: string, lang: "en" | "ar"): string {
+export function dayIn(iso: string, lang: "en" | "ar"): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-AE-u-nu-latn"
     : "en-GB", { day: "numeric", month: "short", year: "numeric",
@@ -77,6 +78,10 @@ export function makingLine(f: object, count: number): Words {
 export function socialLine(id: string, vars: Vars = {}): Words {
   // the reader's own reply to a comment: its words, not a stored line
   if (id === "answer") return asWritten(vars["answer"]);
+  // one post is "was" and "is", never "were" and "are"
+  if (vars["count"] === 1 && (IDS as readonly string[])
+    .includes(`${id}-one`)) return socialLine(`${id}-one`,
+    { ...vars, count: "one" });
   if (!(IDS as readonly string[]).includes(id)) {
     throw new Error(`no social line ${id}`);
   }

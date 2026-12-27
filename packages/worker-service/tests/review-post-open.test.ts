@@ -35,7 +35,7 @@ describe("a post read back as out", () => {
     await r.tick("2026-12-23T16:10:00.000Z");
     await r.tick("2026-12-23T16:20:00.000Z");
     expect((await messages(r, "posted/")).map((m) => m.en))
-      .toEqual(["Your post for 2026-12-23 on instagram is out."]);
+      .toEqual(["Your post for 23 Dec 2026 on Instagram is out."]);
   });
 
   it("retries a failed publish once, then hands it over", async () => {

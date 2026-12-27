@@ -899,6 +899,12 @@
    ]
   },
   "logo": {
+   "ask.facts": [
+    "answer the question we asked about your business"
+   ],
+   "ask.brief-approval": [
+    "read your design brief and say yes, or tell us what to change"
+   ],
    "auto.kit": [
     "your logo, cards, signatures, stamp, letterhead and ",
     "presentation"
@@ -1046,6 +1052,18 @@
     "Your post for {day} on {platform} was not ",
     "approved in time, so it was not published. It moves to {to} at ",
     "{time}."
+   ],
+   "lines.month-reminder-one": [
+    "A reminder: one of your posts is still waiting for you. With no ",
+    "answer it is approved for you in {left} hours."
+   ],
+   "lines.month-silence-one": [
+    "You did not answer in {hours} hours, so one of your posts was ",
+    "approved as agreed."
+   ],
+   "lines.month-reminder-wait-one": [
+    "A reminder: one of your posts is still waiting for you. It stays ",
+    "waiting until you answer."
    ],
    "lines.slot-waits": [
     "Your post for {day} on {platform} waits for your yes. It goes out ",
@@ -1597,9 +1615,6 @@
    ],
    "posts": [
     "your posts"
-   ],
-   "rivals": [
-    "the study of your competitors"
    ],
    "schedule": [
     "your posting schedule"

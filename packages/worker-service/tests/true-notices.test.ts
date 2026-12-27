@@ -85,7 +85,7 @@ describe("the notices of a step that gives up", () => {
     expect(sent).toEqual([k, `${k}/still`, `${k}/team`]);
   }, 120_000);
 
-  it("a day job that fails each day is one matter, not one a day",
+  it("a day job of ours that fails each day says nothing to the client",
     async () => {
       const records = sending(memoryRecords());
       const yes = async () => ({ ok: true, lease: {} });
@@ -110,12 +110,11 @@ describe("the notices of a step that gives up", () => {
         }
       };
       for (let d = 0; d < 40; d += 1) await day(d, false);
-      expect(await lines()).toBe(1);
+      // background work of ours: the client, on time, hears nothing
+      expect(await lines()).toBe(0);
       await day(40, true);
-      // it really ran, so the promise to say so is kept
-      expect(await lines()).toBe(2);
       for (let d = 41; d < 45; d += 1) await day(d, false);
-      expect(await lines()).toBe(3);
+      expect(await lines()).toBe(0);
     });
 });
 
