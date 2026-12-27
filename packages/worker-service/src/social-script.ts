@@ -296,7 +296,8 @@ export async function makeApproved(c: Ctx, after: Made) {
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (p) => {
       // held on a send: the row's answer first, then it is made
-      if (p.talkHeld && !await heldAnswered(c, p, () => save(c))) return;
+      if (p.talkHeld?.some((h) => h.matter.startsWith("paid:"))
+        && !await heldAnswered(c, p, () => save(c))) return;
       const ran = await runSlot(c.e, c.row, c.client, `${c.order}:video`,
         `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`
           + `:${p.scripting!.resumed ?? 0}`, c.at,

@@ -7,7 +7,8 @@ import { talkProblems, talksAt } from './talks.mjs';
 import { receiptFaults } from './social-receipt.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { heldKeptFilm } from './social-film-kept.mjs';
-import { dropRows, heldAt, pieceRows, releasePiece }
+import { dropRows, heldAt, holdingRedraw, pieceRows, redrawDone,
+  redrawOwed, releasePiece }
   from './social-held.mjs';
 import {
   filesOf, isFilm, motionReasons, sameMotion, seatFacts
@@ -32,7 +33,7 @@ export function seniorSeam(k) {
     jobsRoot, catalogue, motion, describe, describePicture, wishFaults,
     watchFor, late, agents, jobOf, door, matrix, names, dir, written, briefOf,
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
-    madeFilm, clientFiles, newFace,
+    madeFilm, clientFiles, newFace, filmOf, picture,
   } = k;
   // a post's review is part of its design; a film's is not (4vc)
   const bounded = (c, o, p, fn) => inRuleStep(
@@ -49,6 +50,14 @@ export function seniorSeam(k) {
       const waits = () => (cur.design?.people
         ? faceHeld(dir(c, o), jobOf(o)) : null);
       if (waits()) return waits();
+      // a redraw whose send got no answer is made again, then judged
+      const owed = redrawOwed(dir(c, o), jobOf(o), p.id);
+      if (owed && owed !== 'due') return owed;
+      if (owed) {
+        if (isFilm(cur)) film = await filmOf(c, o, p.id, cur);
+        else now = await picture(c, o, p.id, cur);
+        redrawDone(dir(c, o), p.id);
+      }
       // a kept film file that cannot be read is held before any remake
       const lost = isFilm(p) && heldKeptFilm(dir(c, o), jobOf(o), p.id);
       if (lost) {
@@ -188,8 +197,9 @@ export function seniorSeam(k) {
   };
   // everything paid for under the seat looks for a stop first; one that
   // meets it hands the piece back, to be held by the look before it passes
-  const judged = (c, o, p, stopped) => withStopLook(stopped, () => bounded(
-    c, o, p, () => seams.senior(c, o, p, stopped))).catch((e) => {
+  const judged = (c, o, p, stopped) => holdingRedraw(dir(c, o), jobOf(o),
+    p.id, () => withStopLook(stopped, () => bounded(
+      c, o, p, () => seams.senior(c, o, p, stopped)))).catch((e) => {
     if (String(e?.message).includes(STOPPED)) return { ok: true, piece: p };
     throw e;
   });
