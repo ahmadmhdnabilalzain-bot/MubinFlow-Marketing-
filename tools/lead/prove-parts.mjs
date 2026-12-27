@@ -51,6 +51,31 @@ export const NAMED = {
 const KILL = /(^|[/-])kill(ed)?[-.]/;
 const SIX = /(^|\/)six-orders/;
 
+const listPart = (name, cmd, limit) => part(name, cmd, limit,
+  { list: true });
+
+/** The repository files and npm scripts `p` names that are not there. */
+export function missingOf(p, tree) {
+  if (!p.cmd) return [];
+  const line = p.cmd.join(' ');
+  const has = (f) => fs.existsSync(path.join(tree, p.cwd, f));
+  const files = line.match(
+    /\b(tools|vitest|site-v2)[\w./-]*\.(mjs|sh|ts|txt|py)\b/g) ?? [];
+  const pack = path.join(tree, p.cwd, 'package.json');
+  const scripts = fs.existsSync(pack)
+    ? JSON.parse(fs.readFileSync(pack, 'utf8')).scripts ?? {} : {};
+  const run = [...line.matchAll(/\bnpm run ([\w:-]+)/g)].map((m) => m[1]);
+  return [...files.filter((f) => !has(f)),
+    ...run.filter((s) => !scripts[s]).map((s) => `npm script ${s}`)];
+}
+
+/** `parts`, each with a named thing missing turned into NOT RUN. */
+export const checked = (parts, tree) => parts.map((p) => {
+  const gone = missingOf(p, tree);
+  return gone.length ? { ...p, cmd: null,
+    why: `MISSING: ${gone.join(', ')}` } : p;
+});
+
 const legs = (files, n) => Array.from({ length: n }, (_, i) =>
   files.filter((_f, at) => at % n === i));
 
@@ -64,14 +89,15 @@ export function toolParts(files, { sixOrders }) {
   const kills = take(KILL);
   const named = Object.entries(NAMED).flatMap(([name, re]) => {
     const own = take(re);
-    return own.length ? [part(name, [...NODE, ...own], 60)] : [];
+    return [own.length ? listPart(name, [...NODE, ...own], 60)
+      : part(name, null, 1, { why: `MISSING: no test file for ${name}` })];
   });
   const rest = files.filter((f) => !taken.has(f));
   return [...named,
-    ...legs(kills, 10).map((own, i) => part(`kill-walks-${i + 1}`,
-      [...NODE, '--test-concurrency=1', ...own], 90)),
-    ...legs(rest, 8).map((own, i) => part(`tools-${i + 1}`,
-      [...NODE, ...own], 90)),
+    ...legs(kills, 10).map((own, i) => listPart(`kill-walks-${i + 1}`,
+      own.length ? [...NODE, '--test-concurrency=1', ...own] : null, 90)),
+    ...legs(rest, 8).map((own, i) => listPart(`tools-${i + 1}`,
+      own.length ? [...NODE, ...own] : null, 90)),
     ...(six.length ? [part('six-orders', null, 1,
       { why: 'needs 7eaf52c2, which this hash does not hold' })] : [])];
 }
@@ -80,17 +106,19 @@ const of = (n, make) => Array.from({ length: n }, (_, i) => make(i + 1));
 
 const CORE = ['contract', 'engine', 'marketing', 'marketing-road'];
 
+const list = { list: true };
+
 export const SUITES = [
   ...CORE.map((s) => sh(`core-${s}`, `CORE_SUITE=${s} npm run test:core`,
-    60)),
-  ...of(15, (i) => part(`packages-${i}`,
+    60, list)),
+  ...of(15, (i) => listPart(`packages-${i}`,
     ['node', 'tools/package-suites.mjs', `${i}/15`], 60)),
   sh('studio', 'pnpm --filter @payroll/marketing-studio assets && '
-    + 'pnpm --filter @payroll/marketing-studio test', 60),
-  ...of(4, (i) => part(`journeys-${i}`, ['node', 'tools/tmp.mjs', 'npx',
+    + 'pnpm --filter @payroll/marketing-studio test', 60, list),
+  ...of(4, (i) => listPart(`journeys-${i}`, ['node', 'tools/tmp.mjs', 'npx',
     'vitest', 'run', '-c', 'vitest.journeys.config.ts',
     `--shard=${i}/4`], 60)),
-  sh('site', 'cd site-v2 && npm ci && npm test', 20),
+  sh('site', 'cd site-v2 && npm ci && npm test', 20, list),
 ];
 
 // the tree scans of `npm run check`, one part each
@@ -101,24 +129,19 @@ const SCANS = ['intake:check', 'lines', 'names', 'ui-bans',
   'test:py'];
 
 /** Every kind of talk walked, where the tree has the table. */
-const talkTable = (tree) =>
-  (fs.existsSync(path.join(tree, 'tools', 'talk-table.mjs'))
-    ? [sh('talk-table', 'TALK_CLOCK=1 TALK_JOBS=3 node tools/tmp.mjs --tsx '
-      + 'node tools/talk-table.mjs --json', 40)] : []);
+const talkTable = sh('talk-table', 'TALK_CLOCK=1 TALK_JOBS=3 node '
+  + 'tools/tmp.mjs --tsx node tools/talk-table.mjs --json', 40,
+{ list: true, rows: true });
 
 export function partsOf(tree, { sixOrders = false } = {}) {
   const tools = fs.readdirSync(path.join(tree, 'tools'))
     .filter((f) => f.endsWith('.test.mjs')).sort()
     .map((f) => `tools/${f}`);
-  return [
+  return checked([
     part('typecheck', ['pnpm', 'run', 'typecheck'], 60),
     sh('web-build', 'pnpm --filter @payroll/marketing-web build', 40),
     ...SCANS.map((s) => npm(`scan-${s}`, s, 30)),
     part('scan-large-files', ['node', 'tools/check-large-files.mjs'], 10),
-    ...SUITES, ...toolParts(tools, { sixOrders }), ...talkTable(tree),
-  ];
+    ...SUITES, ...toolParts(tools, { sixOrders }), talkTable,
+  ], tree);
 }
-
-export const mayLiftNote = (parts) =>
-  (parts.some((p) => p.name === 'lift-released-roads') ? ''
-    : 'lift-released-roads: comes with may-lift (no file in this tree).');

@@ -12,26 +12,35 @@ export function safeEnv(env = process.env) {
     ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', NO_PROXY: '127.0.0.1' };
 }
 
-const last = (text, re) => {
-  const all = [...text.matchAll(re)];
-  return all.length ? Number(all.at(-1)[1]) : undefined;
-};
+// a part may run many suites: what each states is added up
+const sum = (ns) => (ns.length ? ns.reduce((a, b) => a + b, 0) : undefined);
 
 /** The counts and todo names a node:test or vitest log states. */
 export function countsOf(text) {
   const plain = text.replace(/\u001b\[[0-9;]*m/g, '');
-  const tap = (k) => last(plain, new RegExp(`^# ${k} (\\d+)$`, 'gm'));
-  const line = [...plain.matchAll(/^\s*Tests\s+(.+)$/gm)].at(-1)?.[1] ?? '';
-  const vit = (k) => (line ? Number(line.match(
-    new RegExp(`(\\d+) ${k}`))?.[1] ?? 0) : undefined);
+  const tap = (k) => [...plain.matchAll(
+    new RegExp(`^# ${k} (\\d+)$`, 'gm'))].map((m) => Number(m[1]));
+  const lines = [...plain.matchAll(/^\s*Tests\s+(.+)$/gm)]
+    .map((m) => m[1]);
+  const vit = (k) => lines.map((l) => Number(l.match(
+    new RegExp(`(\\d+) ${k}`))?.[1] ?? 0));
+  const both = (a, b) => sum([...tap(a), ...vit(b)]);
   return {
-    tests: tap('tests') ?? last(line, /\((\d+)\)/g),
-    pass: tap('pass') ?? vit('passed'), fail: tap('fail') ?? vit('failed'),
-    skipped: tap('skipped') ?? vit('skipped'),
-    todo: tap('todo') ?? vit('todo'),
+    tests: sum([...tap('tests'), ...tap('cases'), ...lines.flatMap((l) =>
+      [...l.matchAll(/\((\d+)\)/g)].map((m) => Number(m[1])))]),
+    pass: both('pass', 'passed'), fail: both('fail', 'failed'),
+    skipped: both('skipped', 'skipped'), todo: both('todo', 'todo'),
     todos: [...plain.matchAll(/^\s*(?:not )?ok \d+ - (.*?) # TODO/gm)]
       .map((m) => m[1]),
   };
+}
+
+/** The rows of a part that answers with one JSON list. */
+function listed(text) {
+  const from = text.indexOf('[\n');
+  try {
+    return JSON.parse(text.slice(from, text.lastIndexOf(']') + 1)).length;
+  } catch { return undefined; }
 }
 
 const kill = (pid) => {
@@ -57,12 +66,19 @@ export async function runPart(part, tree, out, env = {}) {
   });
   fs.closeSync(fd);
   const seconds = Math.round((Date.now() - from) / 1000);
-  const counts = countsOf(fs.readFileSync(log, 'utf8'));
+  const text = fs.readFileSync(log, 'utf8');
+  const counts = countsOf(text);
+  if (part.rows) counts.tests = listed(text);
   // killed from outside is no verdict either
   if (cut || code === null) {
     return { status: 'NOT RUN', why: cut ? `cut at ${part.limit} s`
       : 'killed', code, seconds, log, ...counts };
   }
   const ok = code === 0 && !counts.fail;
+  // a part made of a list never passes on an empty one
+  if (ok && part.list && !counts.tests) {
+    return { status: 'NOT RUN', why: 'says no case ran', code, seconds,
+      log, ...counts };
+  }
   return { status: ok ? 'PASS' : 'FAIL', code, seconds, log, ...counts };
 }

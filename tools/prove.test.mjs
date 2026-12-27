@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { argsOf, kept, PLANTS, prove } from './lead/prove.mjs';
-import { toolParts } from './lead/prove-parts.mjs';
+import { checked, toolParts } from './lead/prove-parts.mjs';
 import { countsOf, runPart, safeEnv } from './lead/prove-run.mjs';
 import { tableOf } from './lead/prove-table.mjs';
 
@@ -63,6 +63,8 @@ test('every tools test is in one part; six-orders is told', () => {
   const files = ['tools/a.test.mjs', 'tools/talk-told-walk.test.mjs',
     'tools/paid-kill-x.test.mjs', 'tools/six-orders.test.mjs'];
   const parts = toolParts(files, { sixOrders: false });
+  // a walk with no file of its name is told, never left out
+  assert.match(parts.find((p) => p.name === 'late-yes').why, /MISSING/);
   const ran = parts.flatMap((p) => p.cmd ?? []).filter((c) =>
     c.endsWith('.test.mjs'));
   assert.deepEqual(ran.sort(), files.slice(0, 3).sort());
@@ -73,4 +75,26 @@ test('the command line', () => {
   const a = argsOf(['abc', '--only', 'lines,names', '--plant', 'red']);
   assert.deepEqual([a.hash, a.only, a.plant, a.background],
     ['abc', ['lines', 'names'], ['red'], false]);
+});
+
+test('a list that ran no case does not pass', async () => {
+  const out = dir();
+  const [none, some] = await prove([
+    { ...node('none', 'console.log("# tests 0")'), list: true },
+    { ...node('some', 'console.log("# cases 2\\n# cases 3")'), list: true },
+  ], out, out, quiet);
+  assert.deepEqual([none.status, none.why], ['NOT RUN', 'says no case ran']);
+  assert.deepEqual([some.status, some.tests], ['PASS', 5]);
+});
+
+test('a named file or script that is not there is loud', () => {
+  const tree = dir();
+  fs.writeFileSync(path.join(tree, 'package.json'), '{"scripts":{"a":"x"}}');
+  const p = (cmd) => ({ name: 'p', cwd: '.', cmd });
+  const [file, script, fine] = checked([p(['node', 'tools/gone.mjs']),
+    p(['npm', 'run', 'b']), p(['npm', 'run', 'a'])], tree);
+  assert.deepEqual([file.cmd, file.why],
+    [null, 'MISSING: tools/gone.mjs']);
+  assert.equal(script.why, 'MISSING: npm script b');
+  assert.ok(fine.cmd);
 });

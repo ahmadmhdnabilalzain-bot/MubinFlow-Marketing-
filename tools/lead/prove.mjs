@@ -10,7 +10,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { browserEnv, MACHINE, mayLiftNote, partsOf, PER_TREE }
+import { browserEnv, MACHINE, partsOf, PER_TREE }
   from './prove-parts.mjs';
 import { runPart } from './prove-run.mjs';
 import { tableOf, todoDrift } from './prove-table.mjs';
@@ -118,7 +118,7 @@ export async function main(argv, root = process.cwd()) {
   const drift = todoDrift(root, a.base, hash);
   const write = (rows) => {
     const table = [tableOf(hash, [...setup, ...rows],
-      setup.length + all.length), mayLiftNote(all), drift]
+      setup.length + all.length), drift]
       .filter(Boolean).join('\n\n');
     fs.writeFileSync(path.join(out, 'table.md'), `${table}\n`);
     return table;
