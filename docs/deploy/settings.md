@@ -11,6 +11,9 @@ own (its value); the part that uses it is "not connected" without it.
 
 - `DATABASE_URL`: address of the PostgreSQL database (or the variable the
   configuration's database.urlEnv names). Without it: nothing runs.
+- `MF_JOBS_ROOT`: folder of the jobs, where model calls are metered; the
+  image's start script sets /var/lib/marketing/jobs. Without it: every chat
+  turn is refused, and no maker or model door is connected.
 
 ## Required in production
 
@@ -19,8 +22,6 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_ORDERS_DIR`: folder of the order files (absolute path); with
   staging on, the web app needs it too. Without it: no website order moves; no
   reminder or close runs.
-- `MF_JOBS_ROOT`: folder of the jobs, where model calls are metered. Without
-  it: no website maker or model door is connected.
 
 ## Optional
 

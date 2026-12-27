@@ -17,6 +17,9 @@ const rows = (need: Need, list: Row[]): Setting[] => list.map(
 const ALWAYS = rows("always", [
   ["DATABASE_URL", "address of the PostgreSQL database (or the variable "
     + "the configuration's database.urlEnv names)", "nothing runs"],
+  ["MF_JOBS_ROOT", "folder of the jobs, where model calls are metered; "
+    + "the image's start script sets /var/lib/marketing/jobs",
+  "every chat turn is refused, and no maker or model door is connected"],
 ]);
 
 const PRODUCTION = rows("production", [
@@ -25,8 +28,6 @@ const PRODUCTION = rows("production", [
   ["MARKETING_ORDERS_DIR", "folder of the order files (absolute path); "
     + "with staging on, the web app needs it too",
     "no website order moves; no reminder or close runs"],
-  ["MF_JOBS_ROOT", "folder of the jobs, where model calls are metered",
-    "no website maker or model door is connected"],
 ]);
 
 const HOST = rows("optional", [

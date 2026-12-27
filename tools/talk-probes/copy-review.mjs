@@ -8,7 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { reviewPages } from '../lib/copy-review.mjs';
 import { copyReviewProblems } from '../lib/copy-review-talk.mjs';
-import { had, ruled, seatsSay } from '../lib/had-testkit.mjs';
+import { had, ruled, tasteCase }
+  from '../lib/had-testkit.mjs';
 import { step } from './plant.mjs';
 import { named } from './copy-pages-named.mjs';
 
@@ -28,7 +29,7 @@ function world(verdict) {
   const io = { home: { rows: file, job: 'J-1' },
     save: (record) => fs.writeFileSync(kept,
     JSON.stringify(record)),
-  ask: async () => `## Home\nSCORE: 60/100\n1. ${seatsSay.walk
+  ask: async () => `## Home\nSCORE: 60/100\n1. ${tasteCase()
     ? 'The opening is heavy.' : 'The heading claims no proof.'}`,
   rewrite: async () => page(`version ${version += 1}`),
   confirm: async () => `## Home\n1: ${verdict(after)}`,
@@ -57,7 +58,7 @@ export default async function probe() {
   const done = await good.run(good.saved(), [page('version 2')]);
   assert.deepEqual(copyReviewProblems(good.file), []);
   const last = world((after) => (after ? 'mended'
-    : seatsSay.walk ? 'not, the opening is still heavy'
+    : tasteCase() ? 'not, the opening is still heavy'
       : 'not, the heading still claims it'));
   const never = await step(() => last.run(),
     () => copyReviewProblems(last.file).join('; '),

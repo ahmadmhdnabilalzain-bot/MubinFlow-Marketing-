@@ -170,6 +170,12 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
       tl)));
     const mw = ask(await sound.call("film_finish", wait(m.output.job)));
     expect(mw.output.state).toBe("done");
+    // a stored film has no edit list: it can be sent as it was watched
+    const listed = async (ref: string) => {
+      const f = await r.ports.files.read(CLIENT, ref);
+      return !f.ok || Buffer.from(f.bytes).includes("edts");
+    };
+    expect(await listed(mw.output.file)).toBe(false);
     // The export needs both passes: one is missing, then it is there.
     expect(said(await maker.call("film_finish", fin("export",
       "key-export-n", tl, { profile: "instagram.reel", rateClass: "film" }))))
@@ -226,6 +232,7 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     // The frames of the finished film, to look at.
     const file = await r.ports.files.read(CLIENT, ew.output.file);
     if (!file.ok) throw new Error(file.message);
+    expect(await listed(ew.output.file)).toBe(false);
     fs.writeFileSync(path.join(OUT, "film.mp4"), file.bytes);
     execFileSync("ffmpeg", ["-v", "error", "-y", "-i",
       path.join(OUT, "film.mp4"), "-vf", "fps=2,scale=270:480,tile=4x2",
