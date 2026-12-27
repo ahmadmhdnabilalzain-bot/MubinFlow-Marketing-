@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T13:55Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T14:30Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,31 +91,30 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 13:55Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 14:30Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 12:56Z (5eh): wrap up the sub-sessions one by one, open no new
-  ones. Each saves, reports, is closed (18 of 30 are); what is unfinished
-  goes on the list. ASKED: a check every 30 minutes, not 5? No answer.
+  ones: 26 of 30 closed; open: core, proof, the builds reader, one that
+  stands still. ASKED: a check every 30 minutes, not 5? No answer.
 - COURSE: finished, read parts onto core; one version; proof; main.
-- core: closed-loop a127b16a (push R): host-prod 1265 passed, 1 red;
-  GitHub's 52110278690: 48 green, 15 red, 3 cut off; every red read, one
-  mend still to write (owner-terms-gate's "posted"). Closes last.
-- S, in its last checks, all YES: one-row-n 24df487e, contact-check
-  709b6ed6, ticket-promise c81db510, page-fresh 1fb6cb6d, floor-clock
-  129d6c81, talks-release 12fb1979, road-alarm e3da7a4a, be19fa77;
-  seen-words ef7672ff (the website journeys; the stand-in's fault).
-- YES, for the push after S, in order: silent-judge 65189a6c, second-read
-  10b43b4e, spawn-limit e8e739c6, silent-social 30f16378, talks-k-person
-  8c279303, card-release 8ca65b7c, search-report f0dc3493; after money:
-  told-walk bcba7025.
-- WITH READERS: lost-answer ae42f90d (all money), site-film-row 612ba820,
-  approved-stamp e299188d; the website zip's download, not yet shown.
-- IN HAND: ads orders; the proof tools.
-- OPEN, NOT BEGUN, holds step 2: a site's own domain never counts as live
-  (hostIp unset; a client's own hosting needs no address check).
+- core: closed-loop 522d092e (push S; a555baf1 adds seen-words). The
+  lead's host-prod: 1287 passed, 1 red (a scan's list, mended in T).
+  GitHub's 52119563582 on it: road step 16 and website journeys red,
+  both mended after it. Closes last.
+- T, assembled (d556edbd, not pushed), all YES: lost-answer ae42f90d,
+  told-walk bcba7025, site-film-row 612ba820, silent-judge 65189a6c,
+  second-read 10b43b4e, silent-rig's 6b5cd4a2 and 89a2d0e1, spawn-limit
+  e8e739c6, silent-social 30f16378, card-release 8ca65b7c, search-report
+  f0dc3493, ads-silent e1f779b3, the YouTube preview's line, and the
+  week's warning (it closes only when a later week is good).
+- WITH ITS READER: approved-stamp bb329a25; the website zip's download.
+- IN HAND: site-live (proof's hand): live = the approved pages and HTTPS;
+  no address, since we never host (4qt).
 - NEVER to core: what carries 9b9953d2 without its undoing; one-row-n
   80ecf4b7, a32916cb; page-fresh 70d3af48.
-- PROOF: w-prove cd2d854c, the forty-day rig f421deaf, the real-server
-  run (32 cases, being filed); by the lead alone at the end.
+- PROOF: w-prove cd2d854c, the forty-day rig f421deaf, silent-rig
+  1c73f71a (search), lines-rig d1fa8e49, the real-server run (being
+  filed); by the lead alone at the end. Look at: a second preview mail
+  after a silent analyst; an ad writer silent after a go-on.
 - After step 2: fourth-join 2d2dcba2 (clash map; add w-road-documents and
   w-two-lanes 54b4740e); task 4, every-task 4c2ae234.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
