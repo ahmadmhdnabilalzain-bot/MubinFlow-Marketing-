@@ -3,6 +3,7 @@
 // A headline is seen where its letters stand, as whole words, and the screen
 // changes when their paint is taken away.
 import { placesOf } from './headline-places.mjs';
+import { pictureAtRest } from './page-at-rest.mjs';
 import * as inPage from './seen-page.mjs';
 import { serve } from './site-qa-serve.mjs';
 
@@ -34,12 +35,21 @@ async function painted(page, blank, place) {
   await page.evaluate(inPage.scrollToGlyphs, keys);
   // what fades in when it is scrolled to has begun
   await page.waitForTimeout(600);
+  const shoot = () => page.screenshot();
+  // a clock or a film that never stops is no reason to call words unseen:
+  // past the cap the page is taken as it is
+  const atRest = () => pictureAtRest(page, shoot).catch((e) => {
+    if (!e.unrested) throw e;
+    return shoot();
+  });
+  await atRest();
+  if (!await page.evaluate(inPage.boxesAtRest, keys)) return false;
+  // the animations are now at their end: the page rests once more
+  const before = (await atRest()).toString('base64');
   const boxes = await page.evaluate(inPage.boxesAtRest, keys);
   if (!boxes) return false;
-  const take = async () => (await page.screenshot()).toString('base64');
-  const before = await take();
   await page.evaluate(inPage.hideGlyphs, keys);
-  const after = await take();
+  const after = (await shoot()).toString('base64');
   await page.evaluate(inPage.showGlyphs);
   const width = await page.evaluate(() => window.innerWidth);
   return blank.evaluate(inPage.allChanged, { before, after, boxes, width });

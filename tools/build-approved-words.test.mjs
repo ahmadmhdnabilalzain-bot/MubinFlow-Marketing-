@@ -130,7 +130,23 @@ const spacedByMargin = `<h1>${HEAD.split(' ')
 const skipped = `<div style="height:4000px"></div>`
   + `<section style="content-visibility:auto">${h1(HEAD)}</section>`;
 
+// no animation the browser knows of: a script draws each step, anew each
+// time the words come into view
+const tween = `<div style="height:3000px"></div><h1 style="opacity:0">`
+  + `${HEAD}</h1><div style="height:3000px"></div><script>`
+  + `const h = document.querySelector('h1'); let run = 0;`
+  + `new IntersectionObserver(([e]) => { const mine = ++run; let at;`
+  + `h.style.opacity = 0; if (!e.isIntersecting) return;`
+  + `requestAnimationFrame(function step(now) { if (mine !== run) return;`
+  + `at ??= now; const t = Math.min(1, (now - at) / 6000);`
+  + `h.style.opacity = t * t; if (t < 1) requestAnimationFrame(step); });`
+  + `}).observe(h)</script>`;
+const ticking = `${h1(HEAD)}<p id="t">0</p><script>setInterval(() => {`
+  + `document.getElementById('t').textContent = Date.now() }, 50)</script>`;
+
 for (const [name, shows] of [
+  ['a fade a script draws', tween],
+  ['a clock that never stops beside them', ticking],
   ['fading in only while on screen', fading],
   ['words spaced by margin', spacedByMargin],
   ['content skipped until it is near', skipped],
