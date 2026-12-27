@@ -59,8 +59,9 @@ const names = (text: string, order: string) =>
 /** True where somebody is already asked about this order. */
 async function asked(e: JobEnv, client: string, order: string) {
   const store = e.host.ports.store;
-  const alarms = await store.list(client, "alarm",
-    (a) => !a.closedAt && !a.answer);
+  // an ads ask stands past its answer, until its own maker closes it
+  const alarms = await store.list(client, "alarm", (a) => !a.closedAt
+    && (!a.answer || a.subject.startsWith("ads-ask ")));
   // unread rows are not "no rows": the next tick looks again
   if (!alarms.ok) return true;
   if (alarms.records.some(({ record: a }) =>

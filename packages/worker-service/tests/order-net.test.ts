@@ -2,7 +2,7 @@
 // thirty days and a restart; a healthy or client-waiting order gets none.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingMemoryStore,
+  marketingAnswerAlarm, marketingHeldAlarm, marketingMemoryStore,
 } from "@payroll/marketing/marketing";
 import { orderNet } from "../src/order-net";
 import { memoryRecords } from "../src/records";
@@ -126,6 +126,18 @@ describe("an order that stands still", () => {
     for (let d = 32; d <= 34; d += 1) await orderNet(r.env(), C, at(d));
     const open = (await r.rows()).filter((x) => !x.closedAt && !x.answer);
     expect(open).toHaveLength(1);
+  });
+
+  it("adds none beside an answered ads ask that still stands", async () => {
+    const r = rig();
+    await r.put("social-order", STILL);
+    await marketingHeldAlarm(r.store, C, "ads-ask make o1", "order o1",
+      "waiting", at(0), "run");
+    await marketingAnswerAlarm(r.store, C, "talk-held",
+      "ads-ask make o1", at(0), "account-manager",
+      { kind: "reason", words: "stop" });
+    await r.month();
+    expect(await r.rows()).toHaveLength(1);
   });
 });
 
