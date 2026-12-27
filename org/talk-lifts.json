@@ -186,6 +186,7 @@
   "tools/lib/paid-call.mjs",
   "tools/lib/paid-pictures.mjs",
   "tools/lib/refused-kill-run.mjs",
+  "tools/lib/lost-takes.mjs",
   "tools/lib/cards-run.mjs",
   "tools/lib/comment-reading.mjs",
   "tools/lib/comment-take.mjs",
