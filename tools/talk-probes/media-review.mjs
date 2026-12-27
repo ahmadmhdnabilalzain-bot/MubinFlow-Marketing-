@@ -65,7 +65,8 @@ export default async function probe() {
   // closed by both, the judgement held, until a new make passes
   let verdict = 'returned';
   let take = 'a take';
-  const held = { words: 'unlifted|ruling of talk .* stops|cannot lift this|not acted on',
+  const held = { words: 'unlifted|ruling of talk .* stops|cannot lift this'
+    + '|not acted on',
     rows: [{
     matter: 'J1/pictures/media-review:item-1@9dcdf8802bad', talk: true,
     says: 'lifts nothing here|was not lifted and is to be met' }], asks: [2, 1],
