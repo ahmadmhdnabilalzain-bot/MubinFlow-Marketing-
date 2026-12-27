@@ -10,7 +10,7 @@ import { marketingOk, marketingRefuse } from "../ports";
 import {
   marketingAnswerAlarm, marketingMayAnswer, marketingWriteLearningNote,
 } from "./figures-learning";
-import { marketingAlarmAnswered } from "./talks-alarm";
+import { marketingAnswerRow } from "./row-answers";
 import { marketingReplyRow } from "./support-row";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -50,15 +50,8 @@ export async function marketingToolAlarm(env: MarketingToolEnv,
   const by = run.agent as "account-manager" | "operations-manager";
   // the answer and the move of its talk are stored together
   const r = await ports.store.transaction(run.client, async (tx) => {
-    const w = await marketingAnswerAlarm(tx, run.client, i.kind,
-      i.subject, now.instant, by, i.answer);
-    if (!w.ok) return marketingRefuse("already-decided", w.why);
-    const at = { now: now.instant, period: run.task.period! };
-    // a reply's row is answered by its declared field: no talk of its own
-    const bad = by === "operations-manager" && !marketingReplyRow(got.record)
-      ? await marketingAlarmAnswered(tx, got.record, i.answer.words, at)
-      : null;
-    return bad ?? marketingOk({ note: w.note });
+    return marketingAnswerRow(tx, run.client, got.record, now.instant, by,
+      i.answer, run.task.period!);
   });
   if (!r.ok) return marketingToolNo("already-decided", r.message);
   return marketingOk({ output: { answered: true, kind: i.kind,

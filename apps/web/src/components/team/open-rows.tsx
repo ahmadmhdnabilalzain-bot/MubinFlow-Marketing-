@@ -1,8 +1,9 @@
 // The agents' open rows, each with its words, client, order and age.
-import { ago, WORDS } from "../../lib/team-words";
+import { ago, PRESSES, WORDS } from "../../lib/team-words";
 import { say, type Lang } from "../../owner/model";
 import type { OpenRow } from "../../server/team/open-rows";
-import { Card } from "../app";
+import { answer } from "../../app/team/queue/actions";
+import { Button, Card, Input } from "../app";
 
 export function OpenRows({ all, lang, client }:
   { all: OpenRow[] | null; lang: Lang; client: string }) {
@@ -16,10 +17,12 @@ export function OpenRows({ all, lang, client }:
   return <section className="mt-6 grid gap-4">
     <h2 className="app-t-h2">{say(WORDS.openRows, lang)}</h2>
     {list.map((r) => <Card key={`${r.client}/${r.subject}`}
-      data-testid="open-row">
+      id={`row-${encodeURIComponent(r.subject)}`} data-testid="open-row">
       <p className="app-t-body" dir="auto">{r.why}</p>
       {r.words.map((w) => <blockquote key={w} dir="auto"
         className="app-t-body mt-2">{w}</blockquote>)}
+      {r.said ? <p className="app-t-small mt-2" dir="auto">
+        {say(WORDS.saidOnIt, lang)}: {r.said}</p> : null}
       <p className="app-t-small mt-1 flex flex-wrap gap-x-3">
         <span>{say(WORDS.client, lang)}: <bdi>{r.client}</bdi></span>
         {r.order ? <span>{say(WORDS.order, lang)}: <bdi>{r.order}</bdi>
@@ -27,6 +30,24 @@ export function OpenRows({ all, lang, client }:
         <span>{say(WORDS.toAnswer, lang)}: <bdi>{r.to}</bdi></span>
         <time dateTime={r.at}>{ago(r.at, Date.now(), lang)}</time>
       </p>
+      <RowAnswer row={r} lang={lang} />
     </Card>)}
   </section>;
+}
+
+function RowAnswer({ row, lang }: { row: OpenRow; lang: Lang }) {
+  if (row.presses.length === 0) return null;
+  return <form action={answer} className="mt-3 flex flex-wrap gap-2">
+    <input type="hidden" name="client" value={row.client} />
+    <input type="hidden" name="subject" value={row.subject} />
+    <input type="hidden" name="seen" value={row.seen} />
+    <label className="app-t-label grid w-full gap-1">
+      {say(WORDS.reasonLine, lang)}
+      <Input name="words" required maxLength={600} dir="auto" /></label>
+    {row.presses.map((b) => <Button key={b.press} type="submit" size="sm"
+      variant="secondary" name="press" value={b.press}>
+      {say(PRESSES[b.press], lang)}
+      {b.paid ? ` (${say(WORDS.buysOnce, lang)})` : ""}
+    </Button>)}
+  </form>;
 }

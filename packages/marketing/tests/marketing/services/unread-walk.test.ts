@@ -33,11 +33,9 @@ export function emptied(source: string): string[] {
 const STRICTER = "read as none, the check that follows refuses more";
 const SHOWN = "shown to a reader only; nothing is let through by it";
 const NAMED: Record<string, string> = {
-  "changes-post.ts l:document": "unread, the part is lost and a row is filed",
-  "changes-unchanged.ts docs:document": STRICTER,
-  "orchestrator-tasks.ts sent:document": "reads client changes: the "
-    + "maker's words are left out and its step still stands",
   "effort.ts c:consult": "the job a cost is booked to; nothing waits on it",
+  "sent-back-unmade.ts l:client-change":
+    "unread, no row is told this walk; the next walk reads again",
   "support-row.ts tasks:task": "null is its own answer: not counted yet",
   "talks-held.ts got:task": "unread, the row is filed: one more word",
   "talks-alarm.ts docs:document": "with no job the talk holds every order",

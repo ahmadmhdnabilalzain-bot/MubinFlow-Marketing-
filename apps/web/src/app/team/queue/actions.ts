@@ -3,6 +3,7 @@
 // answer goes back to the page as a code.
 import { redirect } from "next/navigation";
 import { requireTeam } from "../../../server/team/access";
+import { answerRow } from "../../../server/team/answer-row";
 import { buyNewTake } from "../../../server/team/lost-takes";
 import { teamMove, teamRetryLaunch, type Move }
   from "../../../server/team/queue";
@@ -37,4 +38,13 @@ export async function release(f: FormData) {
     String(f.get("subject") ?? ""));
   redirect(`/team/queue?${done === "allowed" ? "r=ok"
     : done === "closed" ? "e=month-closed" : "e=failed"}`);
+}
+
+export async function answer(f: FormData) {
+  const seat = await requireTeam();
+  const at = (k: string) => String(f.get(k) ?? "");
+  const done = await answerRow(seat, { client: at("client"),
+    subject: at("subject"), press: at("press"), words: at("words"),
+    seen: at("seen") });
+  redirect(`/team/queue?${done === "ok" ? "r=ok" : `e=${done}`}`);
 }

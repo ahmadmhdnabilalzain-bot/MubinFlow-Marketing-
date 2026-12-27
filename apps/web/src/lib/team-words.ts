@@ -99,6 +99,10 @@ export const WORDS = {
   title: l("Team queue", "قائمة الفريق"),
   openRows: l("Open matters of the agents", "مسائل الوكلاء المفتوحة"),
   toAnswer: l("To answer", "المطلوب منه الرد"),
+  saidOnIt: l("Said on it", "ما قيل فيه"),
+  reasonLine: l("Your reason, in one line", "السبب، في سطر واحد"),
+  buysOnce: l("this buys the piece once more",
+    "يشتري القطعة مرة أخرى"),
   lead: l("What is waiting for one of us, the longest first.",
     "ما ينتظر أحدنا، الأقدم أولاً."),
   open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
@@ -149,6 +153,12 @@ export const REFUSED: Record<string, L> = {
   "note-long": l("Your note is over 500 letters. Shorten it.",
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),
   "not-found": WORDS.gone,
+  moved: l("This row was answered or changed since the page was read; "
+    + "nothing more was done.", "أُجيب على هذا البند أو تغير منذ قراءة "
+    + "الصفحة؛ لم يُنفذ شيء إضافي."),
+  refused: l("That answer is not taken for this row.",
+    "هذا الرد غير مقبول لهذا البند."),
+  "no-words": l("Write your reason first.", "اكتبوا السبب أولاً."),
   failed: l("That was not saved. Try again.", "لم يُحفظ. أعيدوا المحاولة."),
 };
 
@@ -161,3 +171,13 @@ export function ago(at: string, now: number, lang: Lang): string {
     : min >= 60 ? f.format(-Math.floor(min / 60), "hour")
       : f.format(-min, "minute");
 }
+
+/** The answers a row takes, as its buttons name them. */
+export const PRESSES = {
+  goOn: l("Run it again", "أعيدوا تشغيله"),
+  settled: l("Dealt with: give it back as it was",
+    "تمت المعالجة: أعيدوه كما كان"),
+  stop: l("Stop: buy nothing", "أوقفوه: لا تشتروا شيئاً"),
+  "go-on": l("Let it go on", "دعوه يستمر"),
+  remake: l("Make them again", "أعيدوا صنعها"),
+};

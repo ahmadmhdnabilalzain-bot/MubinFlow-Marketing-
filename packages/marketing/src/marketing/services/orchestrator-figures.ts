@@ -5,7 +5,7 @@
 import { marketingRowChoices } from "./consent-row";
 import { marketingAlarmKey, type MarketingAlarm } from "@payroll/contract";
 import {
-  marketingIsoWeekOf, type MarketingStep,
+  marketingIsoWeekOf, type MarketingStep, marketingRowWaits,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import {
@@ -21,11 +21,15 @@ const day = (iso: string) =>
 /** The step key of an alarm: its key made safe, cut to 74, which leaves
  * room for the number of an asking. */
 export const marketingAlarmStepKey = (a: Pick<MarketingAlarm,
-  "kind" | "subject" | "askings">) => {
+  "kind" | "subject" | "askings">
+  & Partial<Pick<MarketingAlarm, "answer" | "escalatedAt">>) => {
   const key = `alarm-${marketingAlarmKey(a)}`
     .replace(/[^A-Za-z0-9]+/g, "-").slice(0, 74).replace(/-$/, "");
   // asked again is a new matter for its owner
-  return a.askings?.length ? `${key}-a${a.askings.length}` : key;
+  const asked = a.askings?.length ? `${key}-a${a.askings.length}` : key;
+  // and so is a row that went up after words said on it
+  return a.escalatedAt && a.answer?.by === "account-manager"
+    ? `${asked}-up` : asked;
 };
 
 /** The ISO week before the one that holds `at`. */
@@ -39,9 +43,11 @@ export function marketingWeekBefore(at: string): string {
 export async function marketingFigureSteps(ops: MarketingStoreOps,
   client: string, period: string, now: string): Promise<MarketingStep[]> {
   const out: MarketingStep[] = [];
+  // sent up, a row waits for the operations manager, words or none
   const alarms = await ops.list(client, "alarm", (a) =>
     a.answer === undefined
-    && (a.closedAt === undefined || a.escalatedAt !== undefined));
+      ? a.closedAt === undefined || a.escalatedAt !== undefined
+      : a.escalatedAt !== undefined && marketingRowWaits(a));
   for (const { record: a } of alarms.ok ? alarms.records : []) {
     // told not to send: the client waits and nobody is asked; a lost
     // take waits for a person, never for an agent

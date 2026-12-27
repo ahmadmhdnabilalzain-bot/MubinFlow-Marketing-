@@ -6,7 +6,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingIsoWeekOf, marketingNoteFindings, marketingNoteProblems,
-  type NotePost,
+  type NotePost, marketingRowWaits,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingActAgain } from "./talks-acted";
@@ -167,7 +167,11 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: true, note: STOPPED };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn && !stop
+  // words ended nothing: once sent up, the operations manager answers
+  const up = by === "operations-manager"
+    && got.record.escalatedAt !== undefined
+    && marketingRowWaits(got.record);
+  if (got.record.answer !== undefined && !settled && !goOn && !stop && !up
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }

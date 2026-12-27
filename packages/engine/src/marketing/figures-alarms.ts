@@ -49,19 +49,36 @@ export function marketingAnswerBy(raisedAt: string): string {
   return new Date(t).toISOString();
 }
 
-/** Alarms open and past their time, to go to the operations manager. */
+/** A row is open until it is closed: what is said on it stands beside. */
+export const marketingRowOpen = (a: MarketingAlarm) =>
+  a.closedAt === undefined;
+
+/** Whether the row still waits for someone. On a held row the account
+ * manager's words alone end nothing (a figures alarm is answered by its
+ * action or reason); a declared reply, a held talk's way out, a goOn or
+ * the operations manager's own answer end the waiting. */
+export function marketingRowWaits(a: MarketingAlarm): boolean {
+  if (!marketingRowOpen(a)) return false;
+  if (a.answer === undefined) return true;
+  if (a.answer.reply || a.answer.by !== "account-manager") return false;
+  // words end nothing that a budget row's "done" would
+  return a.agreedAed !== undefined || (a.kind === "talk-held"
+    && a.shelf === "client-words" && !/^(maker|ceiling) /.test(a.subject));
+}
+
+/** Alarms waiting past their time, to go to the operations manager. */
 export function marketingAlarmsToEscalate(alarms: readonly MarketingAlarm[],
   now: string): MarketingAlarm[] {
-  return alarms.filter((a) => a.answer === undefined
-    && a.closedAt === undefined && a.escalatedAt === undefined
+  return alarms.filter((a) => marketingRowWaits(a)
+    && a.escalatedAt === undefined
     // a reply's row is asked on its own clock and never sent up
     && a.draft === undefined && a.waits === undefined
     && a.answerBy <= now);
 }
 
-/** Alarms still open (no answer), oldest first. */
+/** Alarms still waiting, oldest first. */
 export const marketingOpenAlarms = (alarms: readonly MarketingAlarm[]) =>
-  alarms.filter((a) => a.answer === undefined && a.closedAt === undefined)
+  alarms.filter(marketingRowWaits)
     .sort((a, b) => a.raisedAt < b.raisedAt ? -1 : 1);
 
 /** A grant lapses soon when it ends within this many days. */

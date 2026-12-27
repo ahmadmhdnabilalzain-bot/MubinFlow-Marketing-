@@ -30,6 +30,7 @@ describe("a held row's task", () => {
     ["not taken p1", [/"settled": true/]],
   ] as const)("names the answers of %s", async (subject, names) => {
     const got = await task(subject);
+    expect(got).toContain(`subject "${subject}"`);
     for (const name of names) expect(got).toMatch(name);
   });
 });
