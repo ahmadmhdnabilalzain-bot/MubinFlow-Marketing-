@@ -25,13 +25,20 @@ export type MarketingFilmDone = "ok" | "moved" | "no-words" | "failed";
 
 const WAITS = ["held", "stored", "awaiting-holder"];
 
+/** A post whose time ran out with nobody answering: its film can still
+ * be answered, and is not sent. */
+export const marketingFilmLapsed = (a: MarketingAction) =>
+  a.state === "cancelled"
+  && (a.answerData as { code?: unknown } | null)?.code === "expired";
+
 /** The action and the film it would send, where both still stand as the
  * page showed them. */
 async function standing(tx: MarketingStoreOps, client: string,
   p: MarketingFilmAnswer) {
   const a = await tx.get(client, "action", p.action);
-  if (!a.ok || a.record.allowedBy.by !== "awaiting"
-    || !WAITS.includes(a.record.state) || !a.record.item) return null;
+  if (!a.ok || a.record.allowedBy.by !== "awaiting" || !a.record.item
+    || !(WAITS.includes(a.record.state)
+      || marketingFilmLapsed(a.record))) return null;
   const post = await tx.get(client, "post", a.record.payload.ref);
   const film = post.ok ? post.record.builtFrom.find((b) =>
     b.artifact === "video-deliverable") : undefined;
@@ -81,7 +88,9 @@ async function record(tx: MarketingStoreOps, client: string,
   if (!s) return marketingRefuse("moved", "it moved on");
   const bad = p.verdict === "not-good";
   const sentBack = bad && !await hadRound(tx, client, s.piece);
-  const late = !bad && Date.parse(now) > Date.parse(s.action.dueAt);
+  const gone = marketingFilmLapsed(s.action);
+  const late = !bad && (gone
+    || Date.parse(now) > Date.parse(s.action.dueAt));
   const w: MarketingFilmWatch = { client, piece: s.piece,
     version: p.version, file: p.file, verdict: p.verdict,
     action: p.action, by: p.by, at: now,
@@ -93,9 +102,9 @@ async function record(tx: MarketingStoreOps, client: string,
     return marketingRefuse(made.code === "exists" ? "moved" : "failed",
       made.message);
   }
-  const off = bad
+  const off = gone || (bad
     ? await cancel(tx, client, s, now, "refused", "film-not-good")
-    : !late || await cancel(tx, client, s, now, "expired", "expired");
+    : !late || await cancel(tx, client, s, now, "expired", "expired"));
   const back = !bad ? true : sentBack
     ? await toMaker(tx, client, p, s.piece, today)
     : await marketingFilmRow(tx, client, w, now);

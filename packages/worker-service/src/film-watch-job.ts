@@ -2,8 +2,8 @@
 // stands on the team's page, one item for each file of each version,
 // until it is answered. The client's own yes counts as watched.
 import {
-  marketingAttentionHoldOf, marketingFilmExpired, marketingFilmRounds,
-  marketingFilmSeenByClient,
+  marketingAttentionHoldOf, marketingFilmExpired, marketingFilmLapsed,
+  marketingFilmRounds, marketingFilmSeenByClient,
   type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
 import type { JobEnv } from "./jobs";
@@ -11,10 +11,7 @@ import type { JobEnv } from "./jobs";
 const OPEN = ["stored", "held", "awaiting-holder"];
 const QUEUE = "senior-queue";
 type Item = { status: string };
-type Act = Extract<Awaited<ReturnType<MarketingStoreOps["list"]>>,
-  { ok: true }>["records"][number]["record"] & { id: string;
-    state: string; allowedBy: { by: string }; payload: { ref: string;
-      type: string }; item?: { type: "calendar-slot"; id: string } };
+type Act = Parameters<typeof marketingFilmLapsed>[0];
 
 /** The film the action's post would send: its version and file. */
 async function filmOf(s: MarketingStoreOps, client: string, a: Act) {
@@ -37,10 +34,12 @@ async function closeOthers(e: JobEnv, prefix: string, keep?: string) {
 }
 
 async function one(e: JobEnv, s: MarketingStoreOps, client: string,
-  a: Act, at: string) {
+  a: Act, at: string, live: ReadonlySet<string>) {
   const prefix = `${client}/film/${a.id}/`;
   const film = await filmOf(s, client, a);
-  const waits = a.allowedBy.by === "awaiting" && OPEN.includes(a.state);
+  // lapsed unanswered, and no later asking of the same post took over
+  const waits = a.allowedBy.by === "awaiting" && (OPEN.includes(a.state)
+    || (marketingFilmLapsed(a) && !live.has(a.payload.ref)));
   if (film && a.allowedBy.by === "person" && a.item) {
     await marketingFilmSeenByClient(s, client, { action: a.id,
       piece: a.item.id, at, ...film });
@@ -68,9 +67,10 @@ async function answered(e: JobEnv, s: MarketingStoreOps, client: string) {
 export async function filmsWatched(e: JobEnv, s: MarketingStoreOps,
   client: string, at: string): Promise<void> {
   const l = await s.list(client, "action");
-  for (const { record } of l.ok ? l.records : []) {
-    const a = record as Act;
-    if (a.payload.type === "post") await one(e, s, client, a, at);
-  }
+  const posts = (l.ok ? l.records : []).map((r) => r.record as Act)
+    .filter((a) => a.payload.type === "post");
+  const live = new Set(posts.filter((a) => a.state !== "cancelled")
+    .map((a) => a.payload.ref));
+  for (const a of posts) await one(e, s, client, a, at, live);
   await answered(e, s, client);
 }

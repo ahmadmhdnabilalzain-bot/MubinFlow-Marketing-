@@ -3188,6 +3188,26 @@
     "We received a second payment for this order. Our team will ",
     "write to you about it."
    ]
+  },
+  "team-film": {
+    "film": [
+      "The film to watch"
+    ],
+    "words": [
+      "What is wrong with it (the client never sees this)"
+    ],
+    "goesOn": [
+      "Watched, goes on"
+    ],
+    "notGood": [
+      "Not good: send it back"
+    ],
+    "watchIt": [
+      "Watch the film and answer it here."
+    ],
+    "noWords": [
+      "Write what is wrong with it first."
+    ]
   }
  }
 }

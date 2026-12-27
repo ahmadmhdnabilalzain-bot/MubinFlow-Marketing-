@@ -3,6 +3,7 @@
 // answer goes back to the page as a code.
 import { redirect } from "next/navigation";
 import { requireTeam } from "../../../server/team/access";
+import { answerFilm } from "../../../server/team/film-answer";
 import { buyNewTake } from "../../../server/team/lost-takes";
 import { teamMove, teamRetryLaunch, type Move }
   from "../../../server/team/queue";
@@ -29,6 +30,16 @@ export async function retryLaunch(f: FormData) {
     String(f.get("order") ?? ""));
   redirect(`/team/queue/item?id=${encodeURIComponent(id)}&${
     done ? "r=ok" : "e=failed"}`);
+}
+
+export async function film(f: FormData) {
+  const seat = await requireTeam();
+  const at = (k: string) => String(f.get(k) ?? "");
+  const done = await answerFilm(seat, { id: at("id"), client: at("client"),
+    action: at("action"), version: Number(at("version")), file: at("file"),
+    press: at("press"), words: at("words") });
+  redirect(`/team/queue?${done === "ok" ? "r=ok" : `e=${
+    done === "no-words" ? "film-no-words" : done}`}`);
 }
 
 export async function release(f: FormData) {

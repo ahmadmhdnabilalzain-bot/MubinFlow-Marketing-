@@ -187,7 +187,9 @@ Promise<ApprovedPost | null> {
     return { piece: d.key!, post: had.id, state: "stored" };
   }
   if (same && live.payload.hash === hashOf(had)) return null;
-  if (live.state !== "held" || live.allowedBy?.by !== "awaiting") {
+  // the sender's sweep leaves an unanswered one "stored": still unanswered
+  if (!["held", "stored"].includes(live.state)
+    || live.allowedBy?.by !== "awaiting") {
     return same ? null
       : left(d, "a newer version is released after the answer");
   }
