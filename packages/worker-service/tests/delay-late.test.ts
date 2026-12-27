@@ -81,4 +81,20 @@ describe("late on our side, every kind of order", () => {
     expect(lines).toHaveLength(3);
     expect(new Set(lines).size).toBe(3);
   }, 60_000);
+
+  it("tells a paid logo order that no maker takes", async () => {
+    const r = rig();
+    await r.records.put("logo-order-file", `${C}/o1`, { client: C,
+      order: "o1" });
+    await r.records.put("logo-events", `${C}/o1`, [{ kind: "intake" },
+      { kind: "brief-confirmed" }, { kind: "paid" }]);
+    for (let h = 0; h <= 96; h += 1) {
+      const at = new Date(START + h * HOUR).toISOString();
+      await orderNet(r.e, C, at);
+      await delayFollow(r.e, C, at);
+    }
+    const lines = (await queuedMessages(r.records, C)).map((m) => m.en);
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toContain("holding your logo");
+  });
 });

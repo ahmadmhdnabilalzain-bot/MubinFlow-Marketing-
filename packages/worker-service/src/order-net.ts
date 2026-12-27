@@ -4,6 +4,8 @@
 // answer under an hour old, or a job running. A wait on the client is left
 // three days. In every other state, known or not, it has one row for the
 // account manager: the same row again, never a second, closed once cared for.
+import { CLIENT_STEPS, logoState } from "./logo-order";
+import { logoEvents } from "./logo-store";
 import { noticeLate } from "./delay-late";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
@@ -253,7 +255,8 @@ async function one(e: JobEnv, client: string, order: string,
     "run", undefined, "step-stuck");
 }
 
-const RECORDS = [...Object.keys(ORDER_KINDS), "logo-order-file"];
+const FILE = "logo-order-file";
+const RECORDS = [...Object.keys(ORDER_KINDS), FILE];
 
 /** The one answer to "what is this order called": its sign-up id, and the
  * number of each job opened for it (a website's and a logo's records and
@@ -304,9 +307,26 @@ async function unbegun(e: JobEnv, client: string, at: string) {
   }
 }
 
+/** A logo order whose makers cannot serve is listed to no job, so it has
+ * no record of its own: its events say whose turn it is. */
+async function unmade(e: JobEnv, client: string, at: string) {
+  for (const { key } of await e.records.list(FILE, `${client}/`)) {
+    const order = key.slice(client.length + 1);
+    if (await e.records.get("logo-order", key)) continue;
+    const step = logoState(await logoEvents(e.records).list(client, order),
+      at).step;
+    const ours = step !== "done"
+      && !(CLIENT_STEPS as readonly string[]).includes(step);
+    await noticeLate(e, { client, kind: "logo-order", order, step,
+      pieces: [], stuck: ours ? [step] : [] }, at);
+  }
+}
+
 /** Run at every tick, after the order machines had their turn. */
 export async function orderNet(e: JobEnv, client: string, at: string) {
   await unbegun(e, client, at).catch((x: unknown) =>
+    logError(x, { client, job: "order-net", ts: at }));
+  await unmade(e, client, at).catch((x: unknown) =>
     logError(x, { client, job: "order-net", ts: at }));
   for (const collection of Object.keys(ORDER_KINDS)) {
     for (const { key, value } of await e.records.list<Rec>(collection,
