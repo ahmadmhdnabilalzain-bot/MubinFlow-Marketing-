@@ -14,7 +14,7 @@ import { answered, answerOpen, finishTalks, handUp, heldTalks, judged,
   makerOf, actOn, openOf, raise, said, waiting, finishPiece, leftRuled }
   from './approval-talks.mjs';
 import { talkProblems } from './talks.mjs';
-import { unsettled } from './talk-state.mjs';
+import { sentBack as released, unsettled } from './talk-state.mjs';
 import { against, assertAgent, disagree, file, review }
   from './approval-review.mjs';
 import { askConsult, Unclear } from './approval-asks.mjs';
@@ -266,7 +266,10 @@ function handRows(run, opts) {
  * asked, then the maker acts. Where the run stops at a return it stops
  * here; else the talk holds the piece with its reason. */
 async function ruledBefore(run, opts) {
-  const first = await talkHeld(run);
+  // a talk a person released goes to its maker below: the early look,
+  // which seats none, stands aside
+  const freed = waiting(run).some(released);
+  const first = freed ? undefined : await talkHeld(run);
   if (first) return heldBy(run, first);
   const due = waiting(run);
   await actOnAll(run);
