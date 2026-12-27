@@ -7,6 +7,7 @@ import { appLine } from "../../../../lib/app-lines";
 import { pageTitle } from "../../../../lib/page-title";
 import { requireClientPerson } from "../../../../server/seat";
 import { adsDoor } from "./door";
+import { Finishing } from "../../../../components/client/finishing";
 import { CauseForm } from "./cause-form";
 import { PauseCard } from "./pause-card";
 import { approveAd, approveBudget, changeAd } from "./actions";
@@ -47,6 +48,9 @@ export default async function AdsPreview({ params, searchParams }: {
   const ready = v.creatives.every((c) => c.status === "approved"
     && !c.changing);
   return <div className="rise mx-auto grid max-w-2xl gap-4">
+    {v.finishing ? <Finishing /> : null}
+    {v.creatives.some((c) => c.moved)
+      ? <Finishing line="checkingNew" /> : null}
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
     {q.e === "edit" ? <p role="alert" data-testid="edit-failed"
@@ -116,6 +120,8 @@ export default async function AdsPreview({ params, searchParams }: {
       ? <form action={approveBudget}><input type="hidden" name="order"
         value={order} /><input type="hidden" name="plan" value={plan} />
       <input type="hidden" name="total" value={v.plan.totalAed} />
+      {v.moneyMark ? <input type="hidden" name="shown"
+        value={v.moneyMark} /> : null}
       <Button type="submit" data-testid="approve-money">
         {t("approveMoney", { total: v.plan.totalAed })}</Button></form>
       : <p className={SM} data-testid="money-wait">{t("moneyWait")}</p>}

@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { asTalk } from './paid-held.mjs';
+import { fileHeld, rowGone } from './held-file.mjs';
 import { closeGateRow, gateRow } from './gate-row.mjs';
 import { commandNow } from './hand-in.mjs';
 import { orderAsk } from './order-context.mjs';
@@ -62,16 +64,27 @@ const turns = (t) => (t?.turns ?? []).map((x) => ({ by: x.by,
   said: x.text }));
 
 /** The reviewer's verdict on the built site, or null. */
+const folderOf = (c) => path.resolve(path.dirname(c.file),
+  buildOf(c.order, c.file).dir);
+
 async function verdict(c, request, said) {
-  const dir = path.resolve(path.dirname(c.file),
-    buildOf(c.order, c.file).dir);
+  const dir = folderOf(c);
+  // the code hands over the build and keeps its hash; nobody types it
+  const { buildHash } = await import(pkg('host-prod/src/build-hash.ts'));
+  const handed = buildHash(dir) ?? undefined;
+  const { marketingBuildsJudged } = await import(
+    pkg('marketing/src/marketing/services/build-new.ts'));
+  const seen = await marketingBuildsJudged(c.w.store, c.w.client, c.job);
   const sheets = await (c.opts.walk ?? walkSite)(dir);
   const v = await seat(c, c.w.m.MARKETING_BUILD_REVIEWER, 'adjust-check',
     VERDICT, { asked: request, changed: c.change,
+      build: { folder: buildOf(c.order, c.file).dir,
+        sameAsOneJudgedBefore: seen?.includes(handed) ?? null },
       ...(said ? { theClientWrote: said } : {}),
       talk: turns((await talkOf(c)).t), page: pageWords(dir, c.order).piece },
     oursAlone(sheets));
-  return typeof v?.pass === 'boolean' && words(v) ? v : null;
+  return typeof v?.pass === 'boolean' && words(v)
+    ? { ...v, handed } : null;
 }
 
 /** A talk gone up: the manager rules, then each side confirms. */
@@ -91,8 +104,8 @@ async function rule(c) {
     t.ruler);
   const move = async (who, kind, system, step) => {
     const now = (await talkOf(c)).t;
-    const ask = () => seat(c, who, step, system,
-      { between: [t.asker, t.to], talk: turns(now) });
+    const ask = () => asTalk(() => seat(c, who, step, system,
+      { between: [t.asker, t.to], talk: turns(now) }), now);
     let ruled = null;
     // two askings for a ruling that says whether the change stands,
     // counted on the record over every run; then the talk is held
@@ -132,6 +145,28 @@ const refuse = (why) => {
   process.exitCode = 1;
 };
 
+const UNCHANGED = 'build-unchanged';
+
+/** After a ruling that the work does not stand, the same build brought
+ * back keeps that judgement: nobody is asked, one row says so. */
+async function sameBuild(c) {
+  const { t } = await talkOf(c);
+  if (!t) return false;
+  const { marketingBuildUnproven } = await import(
+    pkg('marketing/src/marketing/services/build-new.ts'));
+  const { buildHash } = await import(pkg('host-prod/src/build-hash.ts'));
+  const why = await marketingBuildUnproven(c.w.store, c.w.client, c.job,
+    t.id, buildHash(folderOf(c)) ?? undefined);
+  if (!why?.includes('has not changed')) {
+    rowGone(c.file, UNCHANGED);
+    return false;
+  }
+  fileHeld(c.file, { order: c.job, matter: UNCHANGED, open: true,
+    seat: 'account-manager', why: `round ${c.round}: ${why}` });
+  refuse(`${why}: held, the account manager is told`);
+  return true;
+}
+
 const rowOf = (c) => ({ file: c.file, job: c.job,
   matter: `build-review/${c.round}` });
 
@@ -158,6 +193,12 @@ async function checked(c) {
   const { w } = c;
   if (!buildOf(c.order, c.file)) return refuse('there is no built site');
   const k = { client: w.client, job: w.job, round: c.round };
+  // a ruling still unconfirmed is confirmed before anything is judged
+  const open = (await talkOf(c)).t;
+  if (open?.turns.some((x) => x.kind === 'ruling') && !await rule(c)) {
+    return refuse('the ruling is not confirmed yet: run again');
+  }
+  if (await sameBuild(c)) return;
   const made = await w.m.marketingAdjustmentMade(w.env, k,
     { kind: 'agent', id: w.m.MARKETING_BUILD_MAKER }, c.change ?? '');
   if (!made.ok) return refuse(made.message);
@@ -171,12 +212,14 @@ async function checked(c) {
   }
   const r = await w.m.marketingAdjustmentReviewed(w.env, k,
     { kind: 'agent', id: w.m.MARKETING_BUILD_REVIEWER },
-    v.pass ? 'approved' : 'changes-asked', words(v), c.change);
+    v.pass ? 'approved' : 'changes-asked', words(v), c.change, v.handed);
   if (!r.ok) return refuse(r.message);
   if (r.backToClient) {
     closeGateRow(rowOf(c));
     return console.log(`RECORDED round ${c.round} done`);
   }
+  // a pass that cannot be acted on: the round stays open
+  if (r.held) return refuse(`${r.held}: held, the account manager is told`);
   console.log(`CHANGES ASKED round ${c.round}: ${words(v)}`);
   // answered: nothing is waited for
   if (await rule(c)) return closeGateRow(rowOf(c));

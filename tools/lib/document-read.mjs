@@ -13,9 +13,11 @@ const root = path.resolve(import.meta.dirname, '../..');
 /** The metered seat call of the sheet's seats, each on its own agent's
  * model; a manager who rules on their talk is asked at the model named.
  * `call` stands in for the model in a test. */
-export const sheetAsk = ({ role, system, task, model }, call = claudeAsk) =>
-  call({ channel: 'document-sheet', model: model ?? modelOfAgent(role),
-    system, task });
+export const sheetAsk = ({ role, system, task, model, work },
+  call = claudeAsk) =>
+  // writing and mending a sheet are work; a question has the channel
+  call({ ...(work ? { work } : { channel: 'document-sheet' }),
+    model: model ?? modelOfAgent(role), system, task });
 
 export async function readFileText(file) {
   const { createIntakeReader, sdkSee } = await import(

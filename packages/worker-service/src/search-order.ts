@@ -6,6 +6,7 @@
 // 4rz), and a monthly report when it was sold. Every step is the
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
+import type { MarketingStore } from "@payroll/marketing/marketing";
 import type { MarketingLang } from "@payroll/contract";
 import type { MarketingSeen } from "@payroll/engine/marketing";
 import type { MarketingTalk } from "@payroll/engine/marketing";
@@ -80,6 +81,8 @@ export type SearchOrder = {
   /** The talks between the seats about this order: while one is not
    * confirmed nothing after it is shown or delivered. */
   talks?: MarketingTalk[];
+  /** A first approval still unanswered. */
+  asking?: MarketingTalk | undefined;
   /** The AI-visibility files made from the pages the geo audit read. */
   geo?: Record<string, string>;
   stuck?: string;
@@ -141,9 +144,15 @@ export interface SearchPorts {
   /** The ruling after three returns, and each side having it. */
   rule?(set: ChangeSet, talk: MarketingTalk, seen: MarketingSeen):
     Promise<Reply & { stands: boolean }>;
+  /** Where a first approval that is not answered is told and released;
+   * the service passes its own. */
+  talkStore?: MarketingStore | undefined;
   /** What the ruler is shown of the client's job besides the talk. */
   seen(order: SearchOrder, work: string): Promise<MarketingSeen>;
   have?(who: string, talk: MarketingTalk): Promise<TalkReceipt>;
+  /** The manager's raw reply to the take-back question. */
+  takeBack?(set: ChangeSet, talk: MarketingTalk, question: string):
+    Promise<unknown>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
   storeZip?(order: SearchOrder, name: string, bytes: Uint8Array):

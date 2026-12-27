@@ -25,7 +25,7 @@ export function lockedPick(rec, now) {
   if (!rec || !(Date.parse(now) >= Date.parse(rec.lockedAt))) return null;
   return { pick: rec.pick, order: rec.order, turnedDown: [],
     comments: rec.comments, by: { name: rec.by.name, role: 'client' },
-    at: rec.lockedAt };
+    at: rec.lockedAt, ...(rec.print ? { print: rec.print } : {}) };
 }
 
 /** On a card order the client's pick goes through the one card seam;

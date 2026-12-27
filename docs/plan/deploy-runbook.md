@@ -307,7 +307,17 @@ Per part, only when switched on:
       pnpm --filter @payroll/marketing-host-prod app <config.json>
       (with MARKETING_APP_COMMAND set to the web start command)
 
-  `GET /health` is on `health.appPort`. Watch both health addresses.
+  The web start command, exactly (the host runs it from
+  `packages/host-prod`; a package manager in between keeps the server
+  running after a stop):
+
+      cd ../../apps/web && \
+        NODE_OPTIONS="$NODE_OPTIONS --import=tsx" \
+        exec node_modules/.bin/next start
+
+  `GET /health` is on `health.appPort`. Watch both health addresses, and
+  the web app's own `/health`: each answers 503 and names what stopped (a
+  background half, or the chat desk that sends held replies).
 - Quiet hours are 22:00 to 08:00 Gulf time: only "your site is live"
   goes out in them.
 

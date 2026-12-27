@@ -10,6 +10,7 @@
 // Everything it files carries the actor {kind: "system"}.
 import {
   marketingOk, marketingSendQueued, marketingFollowUpTick,
+  marketingAboutNote, marketingTalkShut,
   type MarketingJobEnv, type MarketingSendChannel,
 } from "@payroll/marketing/marketing";
 import type { Http } from "./http";
@@ -121,7 +122,8 @@ async function liveDue(d: SchedulerDeps, client: string) {
   return marketingOk({ out });
 }
 
-type WorkerNote = { client: string; en: string; ar: string };
+type WorkerNote = { client: string; en: string; ar: string;
+  key: string; kind?: string };
 
 /** The worker's own queued notes (stage changes, delays) go to the
  * channel too, once each: a `<key>` in `client-message-handed` marks
@@ -136,7 +138,12 @@ async function handWorkerNotes(d: SchedulerDeps, client: string,
     if (m.client !== client
       || await d.records.get("client-message-handed", key)
       || await d.records.get("client-message-sent", key)) continue;
-    if (to === null) { c.held.push(key); continue; }
+    const about = await marketingAboutNote(d.env.store, client, m);
+    if (to === null || (about
+      && await marketingTalkShut(d.env.store, client, about))) {
+      c.held.push(key);
+      continue;
+    }
     const r = await d.channel.send({ id: `note/${key}`, client, to,
       subject: "A note from your marketing team", en: m.en, ar: m.ar });
     if (!r.ok) { c.held.push(key); continue; }

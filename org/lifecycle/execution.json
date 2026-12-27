@@ -55,6 +55,7 @@
     "trend-watch": {
       "needs": [{ "artifact": "research-dossier", "status": "signed-off" }],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false,
       "feeds": ["content-calendar"]
@@ -81,6 +82,7 @@
     "engagement-log": {
       "needs": [{ "artifact": "community-rules", "status": "signed-off" }],
       "cadence": "weekly",
+      "holds": "record",
       "clientApproval": "none",
       "release": false
     },

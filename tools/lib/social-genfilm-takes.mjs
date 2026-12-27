@@ -8,6 +8,7 @@
 // change between takes; a second failure is recorded, never retried
 // again. Every call is a port of `d` (`d.ladder` is nextStep). Free
 // logic: this file sends nothing itself.
+import { writeAtomic, copyAtomic } from './atomic-write.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -106,11 +107,11 @@ export async function retake({ s, got, file, id, make, speaker, d }) {
       `second take refused: ${String(e?.message ?? e)}` }],
     files: [] };
   }
-  fs.writeFileSync(two, again.bytes);
+  writeAtomic(two, again.bytes);
   const m2 = await measured({ file: two, s, speaker, d });
   const c2 = again.costUsd ?? 0;
   const second = asMeasured(m1, m2) && m2.flaws.length < m1.flaws.length;
-  fs.copyFileSync(second ? two : one, file);
+  copyAtomic(second ? two : one, file);
   return { got: { bytes: fs.readFileSync(file), costUsd: usd(c1, c2) },
     takes: [view(1, one, m1, c1, !second), view(2, two, m2, c2, second)],
     files: [path.basename(one), path.basename(two)] };

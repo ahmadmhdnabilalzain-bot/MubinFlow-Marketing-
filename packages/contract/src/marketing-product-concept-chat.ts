@@ -7,6 +7,7 @@
 // `concept-adjust` amendment (kind, action "change", name = concept id,
 // to = the change).
 import { z } from "zod";
+import { MarketingAnswersTo } from "./marketing-intake-chat";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
@@ -14,7 +15,8 @@ import { MARKETING_RUNAWAY_ITEMS, boundedText }
   from "./marketing-bounds";
 
 const Say = z.strictObject({ from: z.enum(["client", "agent"]),
-  text: text(1, 4000), at: Timestamp });
+  text: text(1, 4000), at: Timestamp, 
+  ids: MarketingAnswersTo, answers: MarketingAnswersTo });
 
 /** The chat about the concepts. Key: the job. `pending` is the one
  * adjustment the agent last said back and the client has not yet

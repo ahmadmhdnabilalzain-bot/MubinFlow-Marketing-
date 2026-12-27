@@ -9,6 +9,7 @@
 // folders the bundler cannot follow, and a page that imported it would
 // fail to build. The seat checks stay here, in the bundle's own host.
 import { orderHeld } from "./made-work";
+import { jobTalkShut, orderWaits } from "./talk-shut";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
@@ -50,13 +51,15 @@ export async function pieceOf(seat: Seat, client: string, order: string,
   piece: string): Promise<Result<PieceState>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
-  if (await orderHeld(s.value.ports.store, client, order)) {
+  if (await orderWaits(s.value.ports.store, client, order)) {
     return no("not-found", "there is no such post");
   }
   const p = (await (await node()).piecesOf(client, order))
     .find((x) => x.id === piece);
   return p ? yes(p) : no("not-found", "there is no such post");
 }
+
+const FINISHING = "your team is still finishing this";
 
 const TYPES: Record<string, string> = { png: "image/png",
   jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
@@ -91,7 +94,9 @@ export type Month = { pieces: PieceState[]; firstDay?: string;
   making?: Making; scripts?: SocialRecord["scripts"];
   direction?: SocialRecord["direction"];
   /** Hours a shown post waits; null: nothing without an answer. */
-  answerHours?: number | null };
+  answerHours?: number | null;
+  /** A talk holds the posts. */
+  finishing?: true };
 
 /** The month of an order of the seat's own client (4wm). */
 export async function monthOf(seat: Seat, client: string, order: string):
@@ -100,9 +105,11 @@ Promise<Result<Month>> {
   if (!s.ok) return s;
   if (!FILE.test(order)) return no("not-found", "there is no such order");
   const r = await (await node()).recordOf(client, order);
-  if (r && await orderHeld(s.value.ports.store, client, order)) {
-    return yes({ pieces: [], ...(r.firstDay
-      ? { firstDay: r.firstDay } : {}) });
+  const talk = r !== undefined && r !== null
+    && await jobTalkShut(s.value.ports.store, client, order);
+  if (r && (talk || await orderHeld(s.value.ports.store, client, order))) {
+    return yes({ pieces: [], ...(talk ? { finishing: true as const } : {}),
+      ...(r.firstDay ? { firstDay: r.firstDay } : {}) });
   }
   return r ? yes({ pieces: r.pieces, ...(r.firstDay
     ? { firstDay: r.firstDay } : {}), ...(r.making
@@ -158,6 +165,9 @@ export async function chooseDirection(seat: Seat, client: string,
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   if (!FILE.test(order)) return no("not-found", "there is no such order");
+  if (await jobTalkShut(s.value.ports.store, client, order)) {
+    return no("finishing", FINISHING);
+  }
   const card = marketingCardRefusal(text);
   if (card) return no(card.code, card.message);
   const r = await (await node()).recordOf(client, order);
@@ -179,6 +189,10 @@ export async function actOn(seat: Seat, client: string, order: string,
   piece: string, a: Act): Promise<Result<true>> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
+  if ((a.kind === "approve" || a.kind === "script-approve")
+    && await jobTalkShut(s.value.ports.store, client, order)) {
+    return no("finishing", FINISHING);
+  }
   const p = await pieceOf(seat, client, order, piece);
   if (!p.ok) return p;
   const script = a.kind === "script-approve" || a.kind === "script-edit";
@@ -212,6 +226,9 @@ export async function actOn(seat: Seat, client: string, order: string,
 export async function chooseSplit(seat: Seat, client: string,
   order: string, motion: number, cinematic: number) {
   const s = await seatFor(seat, client, ["client-owner"]);
-  if (!s.ok || !FILE.test(order)) return undefined;
+  if (!s.ok || !FILE.test(order)
+    || await jobTalkShut(s.value.ports.store, client, order)) {
+    return undefined;
+  }
   return (await node()).chooseSplit(client, order, motion, cinematic);
 }

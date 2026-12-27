@@ -70,7 +70,8 @@ const rowsOn = (file, matter) => (parseJson(fs.readFileSync(file, 'utf8'))
 /** One row on the order naming all of `faults`, renewed where they
  * changed; none left, the row goes. A run with no order file or no job
  * number only says it. */
-export function holdFor(orderFile, job, faults, matter = MATTER) {
+export function holdFor(orderFile, job, faults, matter = MATTER,
+  more = {}) {
   if (!fs.existsSync(orderFile)) return faults;
   const had = rowsOn(orderFile, matter);
   if (faults.length === 0) {
@@ -78,12 +79,12 @@ export function holdFor(orderFile, job, faults, matter = MATTER) {
     return faults;
   }
   const row = job && heldRow({ order: job, matter,
-    seat: 'account-manager', why: faults.join('; '), at: '' });
+    seat: 'account-manager', why: faults.join('; '), at: '', ...more });
   if (!row || had.some((r) => r.why === row.why)) return faults;
   if (had.length) rowGone(orderFile, matter);
   // the clock starts the step again; the row stays until all of them read
   fileHeld(orderFile, { order: job, matter, clock: true, open: true,
-    seat: 'account-manager', why: faults.join('; ') });
+    seat: 'account-manager', why: faults.join('; '), ...more });
   return faults;
 }
 
@@ -116,13 +117,15 @@ export function keptBytes(file, what) {
 
 /** holdFor() for the job folder `dir`, which may hold no order: its row
  * then lies on the folder's own list. */
-export function holdIn(dir, job, faults, matter) {
+export function holdIn(dir, job, faults, matter, more = {}) {
   const order = path.join(dir, 'order.json');
-  if (fs.existsSync(order)) return holdFor(order, job, faults, matter);
+  if (fs.existsSync(order)) {
+    return holdFor(order, job, faults, matter, more);
+  }
   rowGoneIn(dir, matter);
   if (faults.length) {
     fileHeldIn(dir, { order: job, matter, seat: 'account-manager',
-      clock: true, open: true, why: faults.join('; ') });
+      clock: true, open: true, why: faults.join('; '), ...more });
   }
   return faults;
 }
@@ -171,7 +174,8 @@ export const keptJson = (file, what, at) => keptPaid(file, what, at,
 /** The order a kept file belongs to: the one named, else the nearest
  * above its folder, else the job folder itself. Null where neither says a
  * number: the fault is then only thrown, to the caller's own row. */
-function orderOf({ order, dir }) {
+function orderOf({ order, dir, job }) {
+  if (job) return { dir: path.resolve(dir), job };
   let from = order ? path.dirname(order) : path.resolve(dir);
   for (let n = 0; n < 6; n += 1, from = path.dirname(from)) {
     const file = order ?? path.join(from, 'order.json');
@@ -199,7 +203,7 @@ function jobAbove(dir) {
   return null;
 }
 
-function keptRow(at, file, faults) {
+function keptRow(at, file, faults, more) {
   if (!at) return;
   const found = orderOf(at);
   if (!found) return;
@@ -207,8 +211,8 @@ function keptRow(at, file, faults) {
     // the path below the order: two files of one name keep two rows
     const home = found.file ? path.dirname(found.file) : found.dir;
     const matter = `kept:${path.relative(home, path.resolve(file))}`;
-    if (found.file) holdFor(found.file, found.job, faults, matter);
-    else holdIn(found.dir, found.job, faults, matter);
+    if (found.file) holdFor(found.file, found.job, faults, matter, more);
+    else holdIn(found.dir, found.job, faults, matter, more);
   } catch {
     // a folder nobody may write in takes no row: the fault is still thrown
   }
@@ -228,17 +232,17 @@ export function paidFile(bin, sha, at) {
   });
   if (bytes !== null) return bytes;
   const said = `unreadable: the paid file ${bin} cannot be read (it is gone)`;
-  keptRow(at, bin, [`${said}: releasing this row buys it once more`]);
+  // the row names the file in a field: a path may hold any character
+  keptRow(at, bin, [`${said}: releasing this row buys it once more`],
+    { gone: [bin] });
   throw Object.assign(new Error(said), { unreadable: true, unprepared: true });
 }
 
-/** A person released `why`: each paid file it says is gone may be bought
+/** A person released a row: each paid file it names as gone may be bought
  * once, its record set aside as released. */
-export function releasePaid(why) {
-  for (const [, stem] of why.matchAll(
-    /the paid file (\S+)\.bin cannot be read \(it is gone\)/gi)) {
-    if (fs.existsSync(`${stem}.json`)) {
-      fs.renameSync(`${stem}.json`, `${stem}.json.released`);
-    }
+export function releasePaid(gone = []) {
+  for (const bin of gone) {
+    const record = bin.replace(/\.bin$/, '.json');
+    if (fs.existsSync(record)) fs.renameSync(record, `${record}.released`);
   }
 }

@@ -31,7 +31,8 @@ export type MarketingReadFieldFound = {
 // answers text or a reason. Intake parses no file format itself.
 /** Turns a file's bytes into text. */
 export type MarketingIntakeReader = (input: {
-  bytes: Uint8Array; extension: string; purpose: MarketingIntakePurpose;
+  client: string; bytes: Uint8Array; extension: string; purpose:
+      MarketingIntakePurpose;
 }) => Promise<{ ok: true; text: string; truncated?: boolean;
   fields?: MarketingReadFieldFound[] }
   | { ok: false; reason: MarketingReaderReason }>;

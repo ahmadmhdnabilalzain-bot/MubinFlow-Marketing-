@@ -18,6 +18,7 @@ import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
 import { PIN_ENV, takenFrom }
   from "../../../tools/lib/claude-pair.mjs";
+import { keptAnswer } from "./kept-answer";
 import { gatedCommand, gatedReader } from "../../../tools/lib/usage.mjs";
 import { READER_MODEL } from "../../../tools/lib/reader-prompts.mjs";
 import { knowledgeMessage, knowledgeSystem } from "./door-session";
@@ -68,10 +69,13 @@ export function readKinds(text: string, n: number): string[] | null {
 /** Makes the sorter over a model client. */
 export function modelSorter(ask: AskModel): MarketingIntakeSorter {
   return {
-    async sort(_client, input): Promise<MarketingSorterAnswer> {
+    async sort(client, input): Promise<MarketingSorterAnswer> {
       try {
-        const kinds = readKinds(await ask(SYSTEM,
-          sorterPrompt(input.statements)), input.statements.length);
+        const prompt = sorterPrompt(input.statements);
+        const n = input.statements.length;
+        const kinds = readKinds(await keptAnswer(
+          { seat: "sorter", client, system: SYSTEM, prompt },
+          () => ask(SYSTEM, prompt), (t) => readKinds(t, n) !== null), n);
         return kinds ? { ok: true, kinds, textHash: input.textHash }
           : { ok: false, code: "invalid-input",
             message: "the answer was not the asked shape" };

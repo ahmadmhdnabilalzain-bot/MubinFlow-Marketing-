@@ -86,6 +86,21 @@ describe("answering the talk-held alarm", () => {
       expect(l).toHaveLength(2);
       expect(new Set(l.map((a) => a.subject)).size).toBe(2);
     });
+  it("held again, opens at once with its first date", async () => {
+    const { s, first } = await held();
+    const was = (await alarms(s))[0]!;
+    await answer(s, first);
+    const x = seats({ silent: RAISER });
+    for (let i = 0; i < 4; i += 1) {
+      await marketingTeamTalkRun(s, CLIENT, x.of, "2026-12-24T09:00:00Z");
+    }
+    const [old, now] = await alarms(s);
+    // the answer stays on its own row; the new hold is told
+    expect(old!.answer?.words).toBe(WORDS);
+    expect([now!.answer, now!.closedAt]).toEqual([undefined, undefined]);
+    expect([now!.raisedAt, now!.answerBy])
+      .toEqual([was.raisedAt, was.answerBy]);
+  });
   it("gives the manager its rulings afresh after three", async () => {
     const s = await opened();
     await run(s, seats({ no: true }).of, 5);
@@ -101,9 +116,12 @@ describe("answering the talk-held alarm", () => {
     if (!got.ok) throw new Error(got.message);
     await s.replace(CLIENT, "alarm",
       { ...got.record, closedAt: NOW() }, got.version);
+    expect((await answer(s, first)).ok).toBe(false);
     const x = seats();
     await run(s, x.of, 3);
     expect(x.asked).toEqual([]);
-    expect((await answer(s, first)).ok).toBe(false);
+    // still silent: the same row stands open again for words
+    expect((await alarms(s)).map((a) => [a.subject, a.closedAt]))
+      .toEqual([[first, undefined]]);
   });
 });

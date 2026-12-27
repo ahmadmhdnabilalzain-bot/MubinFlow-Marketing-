@@ -9,21 +9,21 @@
 import { randomUUID } from "node:crypto";
 import { queueClientMessage } from "./client-messages";
 import {
-  daysOverWords, mendWords, notPausedWords, notRestartedWords, notStartedWords,
+  daysOverWords, mendWords, notRestartedWords, notStartedWords,
 } from "./ads-mend-words";
 import { clearMatter, fileMatter } from "./team-matter";
 import {
   AnswerLost, StartRefused, type AdsBuilt, type AdsMend, type AdsMoneyApproval,
   type AdsPlatform, type AdsPorts, type AdsSeen,
 } from "./ads-ports";
-import type { AdsState } from "./ads-core";
+import { COLL, type AdsState } from "./ads-core";
 import type { JobEnv } from "./jobs";
 import type { ServiceRecords } from "./records";
 
 export const SWITCH = "ads-switch";
 /** Holds that end a campaign for good; `crisis` only pauses it. */
 export type Hold = "total" | "days" | "next-day" | "cost" | "unreadable"
-  | "closed" | "retired" | "crisis";
+  | "closed" | "retired" | "crisis" | "manager";
 export type Want = "paused" | "live" | "ended";
 export type Switch = { client: string; order: string;
   platform: AdsPlatform; built: AdsBuilt;
@@ -143,6 +143,9 @@ async function call(e: JobEnv, p: Doors, s: Switch,
   if (s.intent?.do !== to) s.intent = { do: to, id: randomUUID() };
   await caughtUp(e, s);
   if (to === "live" && wanted(s) !== "live") return;
+  // nothing of ours starts while the client's lower budget is not met
+  if (to === "live" && (await e.records.get<AdsState>(COLL,
+    `${s.client}/${s.order}`))?.overBudget) return;
   if (to === "live") s.starting ??= at;
   else s.paused ??= at;
   await keep(e, s);
@@ -228,8 +231,7 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   const words = outside ? notRestartedWords(s.platform)
     : s.ran && s.refused?.mend === "ended" ? daysOverWords(s.platform)
     : s.refused ? mendWords(s.platform, s.refused.mend)
-      : goal === "live" ? notStartedWords(s.platform)
-        : notPausedWords(s.platform);
+      : notStartedWords(s.platform);
   const why = outside ? "The campaign is paused in the client's own ad "
     + "account and was not started again. Start it only if the client "
     + "asks." : `A campaign should be ${goal} and is ${s.observed}. ${
@@ -239,6 +241,8 @@ async function said(e: JobEnv, s: Switch, goal: Want, at: string) {
   // days that passed before anything ran: the machine says it itself,
   // as it plans new ones
   if (s.refused?.mend === "ended" && !s.ran) return;
+  // a pause that failed is the team's matter, never the client's
+  if (goal !== "live") return;
   const what = outside ? "outside" : goal;
   await queueClientMessage(e, { client: s.client, kind: "stage", at,
     key: `ads/${s.order}/switch/${s.built.campaignId}/${what}/${since}`,

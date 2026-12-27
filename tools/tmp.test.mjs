@@ -97,3 +97,17 @@ test('a tools run carries a time limit per file', () => {
     ['--test', '--test-timeout=5']);
   assert.deepEqual(limited(['x.mjs']), ['x.mjs']);
 });
+
+test('a tools test that writes the shared list fails the run', async () => {
+  const root = planted();
+  // ignored by git, so only its own check can see it
+  fs.writeFileSync(path.join(root, '.gitignore'), 'jobs/\n');
+  git(root, 'add', '.gitignore');
+  git(root, 'commit', '-qm', 'two');
+  const got = await run(root, 'const fs=require("fs");'
+    + `fs.mkdirSync("${root}/jobs/team-talks",{recursive:true});`
+    + `fs.writeFileSync("${root}/jobs/held.json","[]")`);
+  assert.equal(got.code, 1);
+  assert.deepEqual(got.changed.sort(),
+    ['jobs/held.json', 'jobs/team-talks']);
+});

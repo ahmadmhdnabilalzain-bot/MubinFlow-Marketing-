@@ -163,14 +163,16 @@ describe("support: a matter passed up is confirmed back", () => {
   });
   const spoken = (t: { turns?: { kind: string; text: string }[]
     | undefined }) => (t.turns ?? []).filter((x) => x.kind !== "event");
-  it("to management: the answer is the seat's draft, not the code's line",
+  it("to management: the passing seat reads all the client would",
     async () => {
       const x = await supportTalk(false);
       const t = await only(x.r, "support");
-      expect(spoken(t).map((u) => u.text))
-        .toEqual(["We have sent it again."]);
+      const [said] = spoken(t).map((u) => u.text);
+      expect(said).toMatch(/^We have sent it again\..*management/);
+      expect(said).toContain("\nArabic: ");
     });
-  it("asks a seat with no words three times, then holds", async () => {
+  it("asks a seat with no words on the clock, told after the third",
+    async () => {
     let asked = 0;
     const x = await supportTalk(true, async (a) => {
       if (a.round === 1) {
@@ -180,11 +182,26 @@ describe("support: a matter passed up is confirmed back", () => {
       asked += 1;
       return { ok: true, en: " ", ar: " ", settled: true };
     });
-    const t = await only(x.r, "support");
-    expect([asked, spoken(t), t.state]).toEqual([3, [], "open"]);
-    const l = await x.r.ports.store.list(CLIENT, "alarm");
-    expect(l.ok && l.records.map((y) => y.record.kind))
-      .toContain("talk-held");
+    const rows = async () => {
+      const l = await x.r.ports.store.list(CLIENT, "alarm");
+      return l.ok ? l.records.map((y) => y.record.kind) : [];
+    };
+    const writer = async () => {
+      asked += 1;
+      return { ok: true as const, en: " ", ar: " ", settled: true };
+    };
+    expect([asked, await rows()]).toEqual([1, []]);
+    for (const minute of [5, 10, 60]) {
+      x.env.now = () => new Date(Date.parse("2026-12-06T09:00:00.000Z")
+        + minute * 60_000).toISOString();
+      await marketingAnswerSupport(x.env, writer);
+    }
+    expect([asked, await rows()]).toEqual([3, ["talk-held"]]);
+    const sent = await x.r.ports.store.list(CLIENT, "client-message",
+      (y) => y.reason === "support-reply");
+    // the line that management decides goes with the row, once
+    expect(sent.ok && sent.records).toHaveLength(1);
+    expect((await only(x.r, "support")).state).toBe("open");
   });
   it("files no answer for a seat that drafted nothing", async () => {
     const x = await supportTalk(true, async (a) => a.round === 1
@@ -204,19 +221,21 @@ describe("support: a matter passed up is confirmed back", () => {
     expect(got.ok && got.records.map((a) => [a.record.kind,
       a.record.owner])).toEqual([["talk-held", "account-manager"]]);
   });
-  it("tells it once, and only after a matter is passed up", async () => {
+  it("tells it once, a first seat's own reply too", async () => {
     const x = await supportTalk();
     await marketingAnswerSupport(x.env, drafts(true));
     expect(await talks(x.r)).toHaveLength(1);
     const y = await supportTalk(true, async () => ({ ok: true,
       en: "Here it is.", ar: "تفضل.", settled: true }));
-    expect(await talks(y.r)).toHaveLength(0);
+    const [own] = await talks(y.r);
+    expect([await talks(y.r).then((l) => l.length), own!.asker !== own!.to])
+      .toEqual([1, true]);
   });
   it("the seat above asked again answers again", async () => {
     const x = await supportTalk();
     const t = await only(x.r, "support");
     await close(x.r, t.id, t.asker, false, "Was it opened?");
-    expect((await answer(x.r, t.id, t.to, "Yes.")).ok).toBe(true);
+    expect((await answer(x.r, t.id, t.to, "Yes.\nArabic: نعم.")).ok).toBe(true);
     expect((await close(x.r, t.id, t.asker, true)).ok).toBe(true);
     expect(await hold(x.r)).toBe("");
   });

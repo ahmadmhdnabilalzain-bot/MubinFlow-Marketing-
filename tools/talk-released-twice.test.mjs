@@ -38,4 +38,6 @@ test('the list of all jobs is the repository\'s own by default', () => {
   assert.equal(allJobs({}), path.join(repo, 'jobs'));
   assert.equal(allJobs({ MF_JOBS_ROOT: '/x' }), '/x');
   assert.equal(allJobs({ NODE_TEST_CONTEXT: 'child' }), false);
+  // the package and web suites run under vitest: no list there either
+  assert.equal(allJobs({ VITEST: 'true' }), false);
 });

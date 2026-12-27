@@ -95,7 +95,8 @@ host.useStartOrder(orderStarter(host, await machinesOf(host, wiring,
   hostId(cmd!))));
 const ticker = (id: string) => serveRunner(host, stop.signal, { id,
   wiring, log: (l) => console.log(l) });
-const health = await startHealth(host, port, cmd!);
+const stopped: string[] = [];
+const health = await startHealth(host, port, cmd!, stopped);
 console.log(`${cmd} up; health on :${health.port}`);
 let child: ReturnType<typeof spawn> | undefined;
 if (cmd === "app") {
@@ -109,7 +110,8 @@ if (cmd === "app") {
   // the runner and the worker start with the app's host: nothing that is
   // timed may wait for a person, or for a second process to be set up
   const tick = serveBackground(host, stop.signal, { wiring,
-    id: hostId("app"), log: (l) => console.log(l) });
+    id: hostId("app"), log: (l) => console.log(l),
+    stopped: (name) => stopped.push(name) });
   await new Promise<void>((done) => stop.signal.addEventListener("abort",
     () => done(), { once: true }));
   child?.kill("SIGTERM");
