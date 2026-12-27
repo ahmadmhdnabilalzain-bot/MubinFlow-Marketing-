@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { withFile } from "../../../tools/lib/file-lock.mjs";
 import { memoryRecords } from "../src";
 import { runSlot, type JobEnv } from "../src/jobs";
-import type { JobRow } from "../src/schedule";
+import type { JobRow } from "../src/jobs-table";
 
 /** A lease store on the wall clock: one that is not renewed lapses. */
 function leases() {
@@ -61,7 +61,7 @@ const meets = {
     try {
       return await meets.thrown(file)();
     } catch (x) {
-      return { ok: false as const, code: "failed",
+      return { ok: false as const, code: "failed" as const,
         message: (x as Error).message };
     }
   },
