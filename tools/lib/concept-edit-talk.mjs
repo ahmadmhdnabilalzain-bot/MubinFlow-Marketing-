@@ -4,7 +4,7 @@
 // must go back, before the five go on. One short call reads all five.
 import { keptRefused } from './lift-gate.mjs';
 import crypto from 'node:crypto';
-import { jsonOf } from './gen-loop-record.mjs';
+import { settledOf } from './strict-answer.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { agentSeat, upSeats, wasRuled } from './talk-seats.mjs';
 import { cleared } from './talk-maker.mjs';
@@ -48,8 +48,8 @@ function readingOf(say, before, now, save) {
     const reply = await askOrSilent(t, OPENER, () => say(OPENER, task),
       heard, save);
     if (reply === LATER) return LATER;
-    const j = jsonOf(reply, 'the confirmation');
-    if (typeof j.settled !== 'boolean' || !String(j.words ?? '').trim()) {
+    const j = settledOf(reply);
+    if (!j) {
       throw new Error('the director said neither taken nor what goes back');
     }
     return j;

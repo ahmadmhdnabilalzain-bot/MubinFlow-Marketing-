@@ -7,7 +7,7 @@ import { keptRefused } from './lift-gate.mjs';
 import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { jsonOf } from './gen-loop-record.mjs';
+import { settledOf } from './strict-answer.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
 import { laid, markOf } from './really-changed.mjs';
 import { onNewWork, stopped, Refused } from './talk-ruling.mjs';
@@ -126,8 +126,8 @@ const askOpener = (c) => async (t) => {
   const by = t.asker === c.signedBy ? 'You have' : 'The seat above you has';
   const task = `${TALK_FORM.confirm}\n\n--- your points ---\n${t.question}`
     + `\n\n${by} since signed the document given above.`;
-  const j = jsonOf(await seatsOf(c)(t.asker, task), 'the confirmation');
-  if (typeof j.settled !== 'boolean' || !String(j.words ?? '').trim()) {
+  const j = settledOf(await seatsOf(c)(t.asker, task));
+  if (!j) {
     throw new Error('the confirmation says neither settled nor open');
   }
   return j;

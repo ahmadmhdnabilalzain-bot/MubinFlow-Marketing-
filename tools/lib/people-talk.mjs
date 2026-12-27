@@ -7,7 +7,7 @@ import { goesOn, ruledText, waits } from './talk-state.mjs';
 import { orderText } from './ruled-order.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { jsonOf } from './gen-loop-record.mjs';
+import { settledOf } from './strict-answer.mjs';
 import { meteredAsk } from './people-read.mjs';
 import { modelOfAgent } from './seat-model.mjs';
 import { agentSeat, askedTwice, doorSeats, filedAs, settleSoFar, spokeOf,
@@ -37,6 +37,13 @@ const JUDGE = 'quality-reviewer';
 const MAKER = 'generation-specialist';
 const NOBODY = 'This picture was asked with nobody and no part of a person '
   + 'in it.';
+/** The judge's "settled", said alone; anything else is no word. */
+const settledSaid = (text) => {
+  const got = settledOf(text);
+  if (!got) throw new Error('the judge\'s word is not one JSON object');
+  return got;
+};
+
 const RULING = ' A refused take is never shown, whatever you rule: say '
   + 'what is made in its place.';
 export const CLASS = `In the same object give "taste": ${TASTE_IS}`;
@@ -310,11 +317,10 @@ export function peopleTalks({ job, dir, ask }) {
       };
       return settle(store.talks, { ...spec(store, id, had.question),
         act: async (order, t) => ({ event, words: await say(t, order) }),
-        read: async (t) => jsonOf((await door({ model:
+        read: async (t) => settledSaid((await door({ model:
           modelOfAgent(JUDGE), task: `You refused a take: ${refusal(t)}\n${
             event}\nAnswer one JSON object: {"settled":true|false,"words":`
-          + `"…"}. ${holds('approval', 'change')}` })).text,
-          'the judge\'s word'),
+          + `"…"}. ${holds('approval', 'change')}` })).text),
         again: (_, now) => say(now) });
     },
   };

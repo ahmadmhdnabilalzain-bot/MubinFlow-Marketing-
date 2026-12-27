@@ -26,7 +26,7 @@
 // as it stands, holding the work, and a later run goes on. Where the
 // answer is itself a later act, `answer` is left out.
 import { asTalk, setKeepable } from './paid-held.mjs';
-import { objectOf } from './strict-answer.mjs';
+import { objectOf, settledOf } from './strict-answer.mjs';
 import { fromList, homed, homeOf, atHome } from './talk-home.mjs';
 import { rowClosed, talkRow } from './talk-row.mjs';
 import fs from 'node:fs';
@@ -192,10 +192,7 @@ export function haveOf(reply) {
 export function keepable(asked, answer) {
   // an opener's reading of an answer is settled or not, in its own words
   if (asked.includes('{"settled":true|false')) {
-    try {
-      const o = JSON.parse(/\{[\s\S]*\}/.exec(answer)[0]);
-      return typeof o.settled === 'boolean';
-    } catch { return false; }
+    return settledOf(answer) !== null;
   }
   if (asked.includes(RULE_ASK)) return ruleOf(answer) !== null;
   if (!asked.includes(HAVE_ASK)) return true;

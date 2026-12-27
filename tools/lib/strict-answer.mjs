@@ -175,6 +175,19 @@ export function objectOf(answer, { piece } = {}) {
   return { value, beside };
 }
 
+/** The answer's one object where nothing stands beside it, else null. */
+export function aloneOf(answer) {
+  const got = objectOf(answer);
+  return got.value && !got.beside ? got.value : null;
+}
+
+/** `{"settled": true|false, "words": "..."}` said alone, else null. */
+export function settledOf(answer) {
+  const o = aloneOf(answer);
+  return typeof o?.settled === 'boolean'
+    && saidWords(o.words) !== undefined ? o : null;
+}
+
 /** Why `got` (from objectOf) is no verdict of `kind` ('pass' | 'fault'),
  * or undefined. `keys`: what was asked for. */
 export function judged(got, kind, keys) {

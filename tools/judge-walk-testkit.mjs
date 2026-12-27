@@ -15,6 +15,11 @@ const returns = (name, fn, ...rest) => thrown(async (text) => {
 });
 
 export const READ = {
+  // an opener's "settled" ends a talk
+  'settled-said': thrown(async (t) =>
+    (await lib('strict-answer')).settledOf(t) !== null),
+  'talks-keepable': thrown(async (t) =>
+    (await lib('talks')).keepable('{"settled":true|false', t)),
   // a choice the round acts on: words only, or pictures on the list
   'change-picture': thrown(async (t) => ['words', 'pictures'].includes(
     (await lib('change-picture')).choiceOf(t, [{ name: 'hero.png' }])
@@ -127,6 +132,8 @@ const BLIND = [
 export const QUOTED = [...BLIND, ...BLIND.map((q) => (g) => q(signed(g)))];
 
 export const GOOD = {
+  'settled-said': say({ settled: true, words: 'I go on.' }),
+  'talks-keepable': say({ settled: true, words: 'I go on.' }),
   'change-picture': say({ asks: 'pictures', pictures: ['hero.png'] }),
   'prompt-write': say({ prompt: 'a loaf on a table', followed: [],
     adjustments: [] }),
