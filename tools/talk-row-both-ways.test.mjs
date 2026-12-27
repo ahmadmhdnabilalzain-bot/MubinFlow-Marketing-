@@ -32,7 +32,8 @@ function world() {
   // a page ruled not to stand, which pageHeld tells of
   fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J-1', talks: [{
     id: 'page-review:J-1:1', channel: 'page-review', ruler: 'x',
-    stands: false, state: 'confirmed', turns: [] }] }));
+    stands: false, state: 'confirmed',
+    turns: [{ by: 'x', kind: 'ruling', text: 'It does not stand.' }] }] }));
   const run = (step) => execFileSync(process.execPath,
     ['--import', 'tsx', '--input-type=module', '-e', SCRIPT, step, file],
     { stdio: 'pipe' });
