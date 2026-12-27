@@ -1,0 +1,6299 @@
+{
+ "note": "Generated: node tools/every-task.mjs --write",
+ "tasks": [
+  {
+   "kind": "clock-job",
+   "name": "read-day",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 19,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "read-post",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 21,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "pacing-watch",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 24,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "pacing-week",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 26,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "trend-watch",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 28,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "voice-watch",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 30,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "rival-study",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 32,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "website-order",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 34,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "logo-order",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 36,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "search-order",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 38,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "social-order",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 40,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "social-insights",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 42,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "schedule-order",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 44,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-order",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 46,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-run",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 48,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-close",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 50,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-report",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 52,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-figures",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 54,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-listen",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 57,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-commerce",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 59,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "ads-crisis",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 61,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "disk-clean",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 63,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "clock-job",
+   "name": "actions-due",
+   "file": "packages/worker-service/src/jobs-table.ts",
+   "line": 65,
+   "owners": [],
+   "how": "JOBS row names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "client-brief",
+   "file": "org/artifacts.json",
+   "line": 5,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "client-brief",
+   "file": "org/artifacts.json",
+   "line": 5,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "access-checklist",
+   "file": "org/artifacts.json",
+   "line": 16,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "access-checklist",
+   "file": "org/artifacts.json",
+   "line": 16,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "onboarding-pack",
+   "file": "org/artifacts.json",
+   "line": 32,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "onboarding-pack",
+   "file": "org/artifacts.json",
+   "line": 32,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "arabic-brand-sheet",
+   "file": "org/artifacts.json",
+   "line": 45,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "arabic-brand-sheet",
+   "file": "org/artifacts.json",
+   "line": 45,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "assessment-social",
+   "file": "org/artifacts.json",
+   "line": 66,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "assessment-social",
+   "file": "org/artifacts.json",
+   "line": 66,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "assessment-copy",
+   "file": "org/artifacts.json",
+   "line": 79,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "assessment-copy",
+   "file": "org/artifacts.json",
+   "line": 79,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "assessment-design",
+   "file": "org/artifacts.json",
+   "line": 92,
+   "owners": [
+    "graphic-designer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "assessment-design",
+   "file": "org/artifacts.json",
+   "line": 92,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "assessment-arabic",
+   "file": "org/artifacts.json",
+   "line": 105,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "assessment-arabic",
+   "file": "org/artifacts.json",
+   "line": 105,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "assessment-search",
+   "file": "org/artifacts.json",
+   "line": 118,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "assessment-search",
+   "file": "org/artifacts.json",
+   "line": 118,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "assessment-paid",
+   "file": "org/artifacts.json",
+   "line": 131,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "assessment-paid",
+   "file": "org/artifacts.json",
+   "line": 131,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "assessment-website",
+   "file": "org/artifacts.json",
+   "line": 144,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "assessment-website",
+   "file": "org/artifacts.json",
+   "line": 144,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "win-plan",
+   "file": "org/artifacts.json",
+   "line": 158,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "win-plan",
+   "file": "org/artifacts.json",
+   "line": 158,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "win-plan by creative-director",
+   "file": "org/artifacts.json",
+   "line": 158,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "win-plan by social-media-manager",
+   "file": "org/artifacts.json",
+   "line": 158,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "win-plan by performance-lead",
+   "file": "org/artifacts.json",
+   "line": 158,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "agency-recommendation",
+   "file": "org/artifacts.json",
+   "line": 176,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "agency-recommendation",
+   "file": "org/artifacts.json",
+   "line": 176,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "agency-recommendation by marketing-strategist",
+   "file": "org/artifacts.json",
+   "line": 176,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "research-dossier",
+   "file": "org/artifacts.json",
+   "line": 191,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "research-dossier",
+   "file": "org/artifacts.json",
+   "line": 191,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "competitor-watch",
+   "file": "org/artifacts.json",
+   "line": 207,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "competitor-watch",
+   "file": "org/artifacts.json",
+   "line": 207,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "marketing-strategy",
+   "file": "org/artifacts.json",
+   "line": 223,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "marketing-strategy",
+   "file": "org/artifacts.json",
+   "line": 223,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-approve",
+   "name": "marketing-strategy",
+   "file": "org/artifacts.json",
+   "line": 223,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "approval.by",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "marketing-strategy by creative-director",
+   "file": "org/artifacts.json",
+   "line": 223,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "roadmap-90d",
+   "file": "org/artifacts.json",
+   "line": 248,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "roadmap-90d",
+   "file": "org/artifacts.json",
+   "line": 248,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "content-pillars",
+   "file": "org/artifacts.json",
+   "line": 260,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "content-pillars",
+   "file": "org/artifacts.json",
+   "line": 260,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "measurement-plan",
+   "file": "org/artifacts.json",
+   "line": 274,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "measurement-plan",
+   "file": "org/artifacts.json",
+   "line": 274,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "budget-allocation",
+   "file": "org/artifacts.json",
+   "line": 290,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "budget-allocation",
+   "file": "org/artifacts.json",
+   "line": 290,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "project-plan",
+   "file": "org/artifacts.json",
+   "line": 304,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "project-plan",
+   "file": "org/artifacts.json",
+   "line": 304,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "status-report",
+   "file": "org/artifacts.json",
+   "line": 315,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "task-log",
+   "file": "org/artifacts.json",
+   "line": 327,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "work-request",
+   "file": "org/artifacts.json",
+   "line": 339,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "request-routing",
+   "file": "org/artifacts.json",
+   "line": 352,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "request-routing",
+   "file": "org/artifacts.json",
+   "line": 352,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "brand-guidelines",
+   "file": "org/artifacts.json",
+   "line": 365,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "brand-guidelines",
+   "file": "org/artifacts.json",
+   "line": 365,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "brand-guidelines by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 365,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "creative-direction",
+   "file": "org/artifacts.json",
+   "line": 386,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "creative-direction",
+   "file": "org/artifacts.json",
+   "line": 386,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "creative-brief",
+   "file": "org/artifacts.json",
+   "line": 400,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "review-decision",
+   "file": "org/artifacts.json",
+   "line": 416,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "disclosure-record",
+   "file": "org/artifacts.json",
+   "line": 432,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "copy-deliverable",
+   "file": "org/artifacts.json",
+   "line": 444,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "copy-deliverable",
+   "file": "org/artifacts.json",
+   "line": 444,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "copy-deliverable by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 444,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "design-deliverable",
+   "file": "org/artifacts.json",
+   "line": 464,
+   "owners": [
+    "graphic-designer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "design-deliverable",
+   "file": "org/artifacts.json",
+   "line": 464,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "design-deliverable by social-media-manager",
+   "file": "org/artifacts.json",
+   "line": 464,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "design-deliverable by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 464,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "design-deliverable by gulf-reader",
+   "file": "org/artifacts.json",
+   "line": 464,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "design-deliverable by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 464,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "production-plan",
+   "file": "org/artifacts.json",
+   "line": 483,
+   "owners": [
+    "film-producer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "production-plan",
+   "file": "org/artifacts.json",
+   "line": 483,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "generation-plan",
+   "file": "org/artifacts.json",
+   "line": 499,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "generation-plan",
+   "file": "org/artifacts.json",
+   "line": 499,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "generation-plan by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 499,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "rough-cut",
+   "file": "org/artifacts.json",
+   "line": 515,
+   "owners": [
+    "film-editor"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "rough-cut",
+   "file": "org/artifacts.json",
+   "line": 515,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "grade-pass",
+   "file": "org/artifacts.json",
+   "line": 526,
+   "owners": [
+    "film-editor"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "sound-pass",
+   "file": "org/artifacts.json",
+   "line": 537,
+   "owners": [
+    "film-editor"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "composite-pass",
+   "file": "org/artifacts.json",
+   "line": 548,
+   "owners": [
+    "film-editor"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "video-deliverable",
+   "file": "org/artifacts.json",
+   "line": 559,
+   "owners": [
+    "film-editor"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "video-deliverable",
+   "file": "org/artifacts.json",
+   "line": 559,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "video-deliverable by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 559,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "video-deliverable by social-media-manager",
+   "file": "org/artifacts.json",
+   "line": 559,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "video-deliverable by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 559,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "video-deliverable by gulf-reader",
+   "file": "org/artifacts.json",
+   "line": 559,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "content-calendar",
+   "file": "org/artifacts.json",
+   "line": 578,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "content-calendar",
+   "file": "org/artifacts.json",
+   "line": 578,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "content-calendar by creative-director",
+   "file": "org/artifacts.json",
+   "line": 578,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "trend-watch",
+   "file": "org/artifacts.json",
+   "line": 594,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "trend-watch",
+   "file": "org/artifacts.json",
+   "line": 594,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "trend-watch by marketing-strategist",
+   "file": "org/artifacts.json",
+   "line": 594,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "video-brief",
+   "file": "org/artifacts.json",
+   "line": 609,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "video-brief",
+   "file": "org/artifacts.json",
+   "line": 609,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "video-brief by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 609,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "community-rules",
+   "file": "org/artifacts.json",
+   "line": 626,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "community-rules",
+   "file": "org/artifacts.json",
+   "line": 626,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "community-rules by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 626,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "publishing-log",
+   "file": "org/artifacts.json",
+   "line": 640,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "engagement-log",
+   "file": "org/artifacts.json",
+   "line": 651,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "engagement-log",
+   "file": "org/artifacts.json",
+   "line": 651,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "engagement-log by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 651,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "engagement-log by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 651,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "seo-audit",
+   "file": "org/artifacts.json",
+   "line": 667,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "seo-audit",
+   "file": "org/artifacts.json",
+   "line": 667,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "keyword-map",
+   "file": "org/artifacts.json",
+   "line": 679,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "keyword-map",
+   "file": "org/artifacts.json",
+   "line": 679,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "seo-change-set",
+   "file": "org/artifacts.json",
+   "line": 692,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "seo-change-set",
+   "file": "org/artifacts.json",
+   "line": 692,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "paid-media-plan",
+   "file": "org/artifacts.json",
+   "line": 704,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "paid-media-plan",
+   "file": "org/artifacts.json",
+   "line": 704,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "campaign-build",
+   "file": "org/artifacts.json",
+   "line": 717,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "campaign-build",
+   "file": "org/artifacts.json",
+   "line": 717,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "campaign-build by marketing-analyst",
+   "file": "org/artifacts.json",
+   "line": 717,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "cro-audit",
+   "file": "org/artifacts.json",
+   "line": 731,
+   "owners": [
+    "cro-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "cro-audit",
+   "file": "org/artifacts.json",
+   "line": 731,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "qa-report",
+   "file": "org/artifacts.json",
+   "line": 743,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "qa-report",
+   "file": "org/artifacts.json",
+   "line": 743,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "qa-report by seo-specialist",
+   "file": "org/artifacts.json",
+   "line": 743,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-brief",
+   "file": "org/artifacts.json",
+   "line": 762,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-brief",
+   "file": "org/artifacts.json",
+   "line": 762,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-brief by marketing-strategist",
+   "file": "org/artifacts.json",
+   "line": 762,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-concept",
+   "file": "org/artifacts.json",
+   "line": 780,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-concept",
+   "file": "org/artifacts.json",
+   "line": 780,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-concept by marketing-strategist",
+   "file": "org/artifacts.json",
+   "line": 780,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "concept-cards",
+   "file": "org/artifacts.json",
+   "line": 797,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "card-preview",
+   "file": "org/artifacts.json",
+   "line": 810,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "concept-preview",
+   "file": "org/artifacts.json",
+   "line": 823,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "concept-preview",
+   "file": "org/artifacts.json",
+   "line": 823,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "concept-preview by creative-director",
+   "file": "org/artifacts.json",
+   "line": 823,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-copy",
+   "file": "org/artifacts.json",
+   "line": 838,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-copy",
+   "file": "org/artifacts.json",
+   "line": 838,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-copy by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 838,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-copy by gulf-reader",
+   "file": "org/artifacts.json",
+   "line": 838,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-concept-pictures",
+   "file": "org/artifacts.json",
+   "line": 856,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-concept-pictures",
+   "file": "org/artifacts.json",
+   "line": 856,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-concept-pictures by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 856,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-concept-pictures by marketing-strategist",
+   "file": "org/artifacts.json",
+   "line": 856,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-visuals",
+   "file": "org/artifacts.json",
+   "line": 875,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-visuals",
+   "file": "org/artifacts.json",
+   "line": 875,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-visuals by creative-director",
+   "file": "org/artifacts.json",
+   "line": 875,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-visuals by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 875,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-design",
+   "file": "org/artifacts.json",
+   "line": 892,
+   "owners": [
+    "graphic-designer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-design",
+   "file": "org/artifacts.json",
+   "line": 892,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-design by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 892,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "council-record",
+   "file": "org/artifacts.json",
+   "line": 908,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "council-record",
+   "file": "org/artifacts.json",
+   "line": 908,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "council-record by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 908,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-motion-choice",
+   "file": "org/artifacts.json",
+   "line": 924,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-motion-choice",
+   "file": "org/artifacts.json",
+   "line": 924,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-motion-choice by creative-director",
+   "file": "org/artifacts.json",
+   "line": 924,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-motion",
+   "file": "org/artifacts.json",
+   "line": 940,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-motion",
+   "file": "org/artifacts.json",
+   "line": 940,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-motion by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 940,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-build",
+   "file": "org/artifacts.json",
+   "line": 956,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-build",
+   "file": "org/artifacts.json",
+   "line": 956,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-build by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 956,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-build by cro-specialist",
+   "file": "org/artifacts.json",
+   "line": 956,
+   "owners": [
+    "cro-specialist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-build by seo-specialist",
+   "file": "org/artifacts.json",
+   "line": 956,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "website-build by creative-director",
+   "file": "org/artifacts.json",
+   "line": 956,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "website-launch",
+   "file": "org/artifacts.json",
+   "line": 978,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "website-launch",
+   "file": "org/artifacts.json",
+   "line": 978,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "optimisation-plan",
+   "file": "org/artifacts.json",
+   "line": 993,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "learning-log",
+   "file": "org/artifacts.json",
+   "line": 1008,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "learning-log",
+   "file": "org/artifacts.json",
+   "line": 1008,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "performance-dashboard",
+   "file": "org/artifacts.json",
+   "line": 1025,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "performance-dashboard",
+   "file": "org/artifacts.json",
+   "line": 1025,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "performance-report",
+   "file": "org/artifacts.json",
+   "line": 1037,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "performance-report",
+   "file": "org/artifacts.json",
+   "line": 1037,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "performance-report by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 1037,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "performance-report by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 1037,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "social-report",
+   "file": "org/artifacts.json",
+   "line": 1054,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "social-report",
+   "file": "org/artifacts.json",
+   "line": 1054,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "social-report by marketing-analyst",
+   "file": "org/artifacts.json",
+   "line": 1054,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "social-report by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 1054,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "ranking-report",
+   "file": "org/artifacts.json",
+   "line": 1070,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "ranking-report",
+   "file": "org/artifacts.json",
+   "line": 1070,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "paid-report",
+   "file": "org/artifacts.json",
+   "line": 1083,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "paid-report",
+   "file": "org/artifacts.json",
+   "line": 1083,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "paid-report by marketing-analyst",
+   "file": "org/artifacts.json",
+   "line": 1083,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "client-report",
+   "file": "org/artifacts.json",
+   "line": 1099,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "client-report",
+   "file": "org/artifacts.json",
+   "line": 1099,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "client-report by managing-director",
+   "file": "org/artifacts.json",
+   "line": 1099,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "client-report by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 1099,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "client-report by gulf-reader",
+   "file": "org/artifacts.json",
+   "line": 1099,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "client-update",
+   "file": "org/artifacts.json",
+   "line": 1116,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "client-update by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 1116,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "client-update by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 1116,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "escalation",
+   "file": "org/artifacts.json",
+   "line": 1132,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "usage-report",
+   "file": "org/artifacts.json",
+   "line": 1143,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "usage-report",
+   "file": "org/artifacts.json",
+   "line": 1143,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "usage-report by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 1143,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "sop",
+   "file": "org/artifacts.json",
+   "line": 1159,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "sop",
+   "file": "org/artifacts.json",
+   "line": 1159,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "logo-brief",
+   "file": "org/artifacts.json",
+   "line": 1170,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "logo-brief",
+   "file": "org/artifacts.json",
+   "line": 1170,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "logo-brief by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 1170,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "logo-brief by gulf-reader",
+   "file": "org/artifacts.json",
+   "line": 1170,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "logo-routes",
+   "file": "org/artifacts.json",
+   "line": 1187,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "logo-routes",
+   "file": "org/artifacts.json",
+   "line": 1187,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "logo-routes by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 1187,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "logo-routes by gulf-reader",
+   "file": "org/artifacts.json",
+   "line": 1187,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "logo-routes by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 1187,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "business-kit",
+   "file": "org/artifacts.json",
+   "line": 1204,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-sign-off",
+   "name": "business-kit",
+   "file": "org/artifacts.json",
+   "line": 1204,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "signOff",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "business-kit by arabic-editor",
+   "file": "org/artifacts.json",
+   "line": 1204,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "business-kit by gulf-reader",
+   "file": "org/artifacts.json",
+   "line": 1204,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-review",
+   "name": "business-kit by quality-reviewer",
+   "file": "org/artifacts.json",
+   "line": 1204,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "reviewers",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "document-make",
+   "name": "meeting-notes",
+   "file": "org/artifacts.json",
+   "line": 1221,
+   "owners": [
+    "project-manager"
+   ],
+   "how": "producer",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "brief",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 43,
+   "owners": [],
+   "how": "SEARCH_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "readback",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 43,
+   "owners": [],
+   "how": "SEARCH_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "payment",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 44,
+   "owners": [],
+   "how": "SEARCH_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "audit-technical",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 45,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "audit-onpage",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 46,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "audit-local",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 47,
+   "owners": [
+    "arabic-editor"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "audit-geo",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 48,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "themes",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 49,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "change-set",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 50,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "approval",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 51,
+   "owners": [
+    "performance-lead"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "preview",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 53,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "client-approval",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 54,
+   "owners": [],
+   "how": "SEARCH_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "handover",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 55,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "monthly-report",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 56,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "fix-proposal",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 58,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "fix-approval",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 59,
+   "owners": [],
+   "how": "SEARCH_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "fix-apply",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 60,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "search-step",
+   "name": "fix-rollback",
+   "file": "packages/worker-service/src/search-order.ts",
+   "line": 61,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "seat in SEARCH_STEPS",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "intake",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 42,
+   "owners": [],
+   "how": "CLIENT_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "brief-confirm",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 42,
+   "owners": [],
+   "how": "CLIENT_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "payment",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 42,
+   "owners": [],
+   "how": "CLIENT_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "facts",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 43,
+   "owners": [],
+   "how": "CLIENT_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "brief-approval",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 43,
+   "owners": [],
+   "how": "CLIENT_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "pick",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 43,
+   "owners": [],
+   "how": "CLIENT_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "review",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 43,
+   "owners": [],
+   "how": "CLIENT_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "brief",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 45,
+   "owners": [],
+   "how": "PAID_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "routes",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 45,
+   "owners": [],
+   "how": "PAID_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "routes-more",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 45,
+   "owners": [],
+   "how": "PAID_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "adjust",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 45,
+   "owners": [],
+   "how": "PAID_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "revise",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 46,
+   "owners": [],
+   "how": "PAID_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "logo-step",
+   "name": "kit",
+   "file": "packages/worker-service/src/logo-order.ts",
+   "line": 46,
+   "owners": [],
+   "how": "PAID_STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "schedule-step",
+   "name": "link",
+   "file": "packages/worker-service/src/schedule-order.ts",
+   "line": 180,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "schedule-step",
+   "name": "calendar",
+   "file": "packages/worker-service/src/schedule-order.ts",
+   "line": 180,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "schedule-step",
+   "name": "approve",
+   "file": "packages/worker-service/src/schedule-order.ts",
+   "line": 180,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "schedule-step",
+   "name": "post",
+   "file": "packages/worker-service/src/schedule-order.ts",
+   "line": 181,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "schedule-step",
+   "name": "campaign",
+   "file": "packages/worker-service/src/schedule-order.ts",
+   "line": 181,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "schedule-step",
+   "name": "monitor",
+   "file": "packages/worker-service/src/schedule-order.ts",
+   "line": 181,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "ads-step",
+   "name": "link",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 195,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "ads-step",
+   "name": "plan",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 196,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "ads-step",
+   "name": "creatives",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 196,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "ads-step",
+   "name": "build",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 196,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "ads-step",
+   "name": "money",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 197,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "ads-step",
+   "name": "launch",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 197,
+   "owners": [],
+   "how": "STEPS names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "agent-run",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 190,
+   "owners": [],
+   "how": "per unit",
+   "per": "the agent of the queued task (handlers.ts agentHandler)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "due-action",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 191,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "daily-read",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 192,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "post-read",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 193,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "alarm-pass",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 194,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "alert-pass",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 195,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "grant-renewal",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 196,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "payment-callback",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 197,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "website-order-start",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 198,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "finish-act",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 200,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "profile-study",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 201,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "queue-kind",
+   "name": "social-post",
+   "file": "packages/host-prod/src/config.ts",
+   "line": 202,
+   "owners": [],
+   "how": "the kind names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "ads-replies",
+   "file": "packages/host-prod/src/ads-replies-door.ts",
+   "line": 115,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "gate-talks",
+   "file": "packages/host-prod/src/gate-talks-step.ts",
+   "line": 10,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "job-rows",
+   "file": "packages/host-prod/src/job-rows-step.ts",
+   "line": 126,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "order-machine",
+   "name": "logo",
+   "file": "packages/host-prod/src/logo-wiring.ts",
+   "line": 118,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "order-machine",
+   "name": "search",
+   "file": "packages/host-prod/src/order-machines.ts",
+   "line": 62,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "order-machine",
+   "name": "logo",
+   "file": "packages/host-prod/src/order-machines.ts",
+   "line": 82,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "order-machine",
+   "name": "ads",
+   "file": "packages/host-prod/src/order-machines.ts",
+   "line": 101,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "order-machine",
+   "name": "website",
+   "file": "packages/host-prod/src/order-machines.ts",
+   "line": 118,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "order-machine",
+   "name": "social",
+   "file": "packages/host-prod/src/order-machines.ts",
+   "line": 135,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "read-back",
+   "file": "packages/host-prod/src/read-back-order.ts",
+   "line": 171,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "payments",
+   "file": "packages/host-prod/src/runner-payments.ts",
+   "line": 78,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "renewal-notice",
+   "file": "packages/host-prod/src/runner-renewal.ts",
+   "line": 33,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "scheduler",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 123,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "jobs",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 194,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "lessons-export",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 208,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "paid",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 219,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "tool-wait",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 234,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "delivery",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 251,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "mail-outbox",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 261,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "commerce-release",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 285,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "backup-sweep",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 289,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "paid-sweep",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 294,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "service-watch",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 296,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "notify-watch",
+   "file": "packages/host-prod/src/runner-steps.ts",
+   "line": 298,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "site-bar",
+   "file": "packages/host-prod/src/site-bar-step.ts",
+   "line": 90,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "team-decide",
+   "file": "packages/host-prod/src/team-decide-step.ts",
+   "line": 36,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "runner-step",
+   "name": "tick-watch",
+   "file": "packages/host-prod/src/tick-lease.ts",
+   "line": 92,
+   "owners": [],
+   "how": "the step names no agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "support-topic",
+   "name": "complaint",
+   "file": "packages/marketing/src/marketing/services/support-seats.ts",
+   "line": 12,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the route",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "support-topic",
+   "name": "payment",
+   "file": "packages/marketing/src/marketing/services/support-seats.ts",
+   "line": 14,
+   "owners": [
+    "managing-director"
+   ],
+   "how": "seat of the route",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "support-topic",
+   "name": "delivery",
+   "file": "packages/marketing/src/marketing/services/support-seats.ts",
+   "line": 16,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "seat of the route",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "support-topic",
+   "name": "account",
+   "file": "packages/marketing/src/marketing/services/support-seats.ts",
+   "line": 18,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the route",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "support-topic",
+   "name": "other",
+   "file": "packages/marketing/src/marketing/services/support-seats.ts",
+   "line": 20,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the route",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "talk",
+   "name": "consult",
+   "file": "org/talk-channels.json",
+   "line": 25,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the colleague named (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "escalation",
+   "file": "org/talk-channels.json",
+   "line": 41,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the agent asked (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "alarm-up",
+   "file": "org/talk-channels.json",
+   "line": 52,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (managing-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "hand-over",
+   "file": "org/talk-channels.json",
+   "line": 70,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker of it (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "review-point",
+   "file": "org/talk-channels.json",
+   "line": 89,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "override",
+   "file": "org/talk-channels.json",
+   "line": 107,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the signer (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "return",
+   "file": "org/talk-channels.json",
+   "line": 127,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "meeting-decisions",
+   "file": "org/talk-channels.json",
+   "line": 145,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the chair (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "meeting-action",
+   "file": "org/talk-channels.json",
+   "line": 161,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "each action owner (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "council",
+   "file": "org/talk-channels.json",
+   "line": 175,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the council chair (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "floor-guide",
+   "file": "org/talk-channels.json",
+   "line": 195,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (operations-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "team-queue",
+   "file": "org/talk-channels.json",
+   "line": 216,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the senior seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "open-talk",
+   "file": "org/talk-channels.json",
+   "line": 235,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "any agent of org/org.json it names (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "make-judge",
+   "file": "org/talk-channels.json",
+   "line": 245,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "chat-reply",
+   "file": "org/talk-channels.json",
+   "line": 260,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the agent that replies (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "templates-beat",
+   "file": "org/talk-channels.json",
+   "line": 275,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (operations-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "interface-beat",
+   "file": "org/talk-channels.json",
+   "line": 288,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (operations-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "loop-review",
+   "file": "org/talk-channels.json",
+   "line": 301,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "rule-read",
+   "file": "org/talk-channels.json",
+   "line": 339,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the writer of the piece (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "approval-return",
+   "file": "org/talk-channels.json",
+   "line": 358,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "approval-consult",
+   "file": "org/talk-channels.json",
+   "line": 376,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the consulted seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "second-read",
+   "file": "org/talk-channels.json",
+   "line": 387,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "page-review",
+   "file": "org/talk-channels.json",
+   "line": 402,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker of the site (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "copy-review",
+   "file": "org/talk-channels.json",
+   "line": 413,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "contact-check",
+   "file": "org/talk-channels.json",
+   "line": 428,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the specialist, or who must mend the page (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "site-return",
+   "file": "org/talk-channels.json",
+   "line": 446,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the writer (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "arabic-pass",
+   "file": "org/talk-channels.json",
+   "line": 468,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the Arabic seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "site-legal",
+   "file": "org/talk-channels.json",
+   "line": 494,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the Arabic seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "concept-judge",
+   "file": "org/talk-channels.json",
+   "line": 509,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the concept makers (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "cards-review",
+   "file": "org/talk-channels.json",
+   "line": 526,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the card writer (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "cards-drop",
+   "file": "org/talk-channels.json",
+   "line": 546,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the card writer (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "card-preview",
+   "file": "org/talk-channels.json",
+   "line": 559,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "picture-judge",
+   "file": "org/talk-channels.json",
+   "line": 573,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the generation seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "people-judge",
+   "file": "org/talk-channels.json",
+   "line": 596,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the picture or film maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "app-look",
+   "file": "org/talk-channels.json",
+   "line": 618,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the design seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "film-seats",
+   "file": "org/talk-channels.json",
+   "line": 639,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "film-bar",
+   "file": "org/talk-channels.json",
+   "line": 654,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the video viewer and maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "stranger-buyer",
+   "file": "org/talk-channels.json",
+   "line": 667,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the writer (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "direction",
+   "file": "org/talk-channels.json",
+   "line": 685,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the director seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "read-back",
+   "file": "org/talk-channels.json",
+   "line": 702,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (operations-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "build-compare",
+   "file": "org/talk-channels.json",
+   "line": 717,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the site maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "screen-choice",
+   "file": "org/talk-channels.json",
+   "line": 733,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the second viewer (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "wish-check",
+   "file": "org/talk-channels.json",
+   "line": 746,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "document-sheet",
+   "file": "org/talk-channels.json",
+   "line": 756,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the sheet writer (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "comment-reading",
+   "file": "org/talk-channels.json",
+   "line": 770,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (managing-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "study-sheet",
+   "file": "org/talk-channels.json",
+   "line": 786,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the video reader (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "guide-dropped",
+   "file": "org/talk-channels.json",
+   "line": 801,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the research seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "guide-research",
+   "file": "org/talk-channels.json",
+   "line": 813,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the research seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "opening-note",
+   "file": "org/talk-channels.json",
+   "line": 827,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "interaction-score",
+   "file": "org/talk-channels.json",
+   "line": 839,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (managing-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "module-review",
+   "file": "org/talk-channels.json",
+   "line": 849,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (operations-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "interaction-trial",
+   "file": "org/talk-channels.json",
+   "line": 859,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (operations-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "media-review",
+   "file": "org/talk-channels.json",
+   "line": 869,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the agent named by --maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "pair-judge",
+   "file": "org/talk-channels.json",
+   "line": 883,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "one of web-developer, logo-designer, per piece",
+   "choices": [
+    "web-developer",
+    "logo-designer"
+   ],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "lettering-judge",
+   "file": "org/talk-channels.json",
+   "line": 900,
+   "owners": [
+    "graphic-designer"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "intake-review",
+   "file": "org/talk-channels.json",
+   "line": 910,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (account-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "floor-judge",
+   "file": "org/talk-channels.json",
+   "line": 926,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "one of graphic-designer, web-developer, per piece",
+   "choices": [
+    "graphic-designer",
+    "web-developer"
+   ],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "arabic-approve",
+   "file": "org/talk-channels.json",
+   "line": 952,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "attempt-judge",
+   "file": "org/talk-channels.json",
+   "line": 968,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "one of web-developer, generation-specialist, per piece",
+   "choices": [
+    "web-developer",
+    "generation-specialist"
+   ],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "reader-panel",
+   "file": "org/talk-channels.json",
+   "line": 984,
+   "owners": [
+    "copywriter"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (creative-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "read-back-page",
+   "file": "org/talk-channels.json",
+   "line": 999,
+   "owners": [
+    "client-onboarding"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (account-manager)"
+  },
+  {
+   "kind": "talk",
+   "name": "search-change-set",
+   "file": "org/talk-channels.json",
+   "line": 1014,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (performance-lead)"
+  },
+  {
+   "kind": "talk",
+   "name": "ad-reading",
+   "file": "org/talk-channels.json",
+   "line": 1029,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the writer of the ad (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "click-cap",
+   "file": "org/talk-channels.json",
+   "line": 1044,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (performance-lead)"
+  },
+  {
+   "kind": "talk",
+   "name": "intake-watch",
+   "file": "org/talk-channels.json",
+   "line": 1059,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the chat agent (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "lesson",
+   "file": "org/talk-channels.json",
+   "line": 1077,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the one that decides it (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "build-review",
+   "file": "org/talk-channels.json",
+   "line": 1091,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the maker of the build (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "support",
+   "file": "org/talk-channels.json",
+   "line": 1109,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the seat above (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "studies-choice",
+   "file": "org/talk-channels.json",
+   "line": 1125,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "answerer of the channel",
+   "held": "the seat above (managing-director)"
+  },
+  {
+   "kind": "talk",
+   "name": "make-return",
+   "file": "org/talk-channels.json",
+   "line": 1139,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "its maker (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "concept-bar",
+   "file": "org/talk-channels.json",
+   "line": 1153,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the editor, or the maker when director-led (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "talk",
+   "name": "concept-edit",
+   "file": "org/talk-channels.json",
+   "line": 1166,
+   "owners": [],
+   "how": "answerer is a role",
+   "per": "the editor's seat (set at open)",
+   "choices": [],
+   "held": "the seat above the two"
+  },
+  {
+   "kind": "tool",
+   "name": "artifact_read",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 377,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "artifact_submit",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 380,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "artifact_check",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 382,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "artifact_patch",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 385,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "review_record",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 387,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "signoff_decide",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 389,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "release_request",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 391,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "task_update",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 395,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "escalate",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 399,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "consult",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 401,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "consult_answer",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 404,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "talk_close",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 407,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "talk_read",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 409,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "platform_read",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 411,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "intake_read",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 415,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "media_render",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 422,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "media_make",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 426,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "public_read",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 433,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "targets_project",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 439,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "site_check",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 446,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "site_workspace",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 453,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "site_speed",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 460,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "alarm_answer",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 466,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "learning_note",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 471,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "film_finish",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 477,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "site_look",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 485,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "site_survey",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 490,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "web_read",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 498,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "web_capture",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 506,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "order_pictures",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 516,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "brand_kit",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 522,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "ad_build",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 527,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "reply_send",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 531,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "comment_moderate",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 536,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "hour_to_post",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 541,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "ad_math",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 545,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "social_report",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 554,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "spend_watch",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 561,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "lesson_propose",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 567,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "lesson_decide",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 572,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "lesson_list",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 578,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "meeting_call",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 581,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "meeting_contribute",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 586,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "meeting_read",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 590,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "tool",
+   "name": "meeting_close",
+   "file": "packages/contract/src/marketing-tools.ts",
+   "line": 595,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run (toolhost.ts door)",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "intake",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 14,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "logo-job",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 15,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "pick",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 16,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "website-motion-choice",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 17,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "website-film-script",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 19,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "brief-confirm",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 20,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "payment",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 21,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "step-agents.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "approve",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 22,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "hosting",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 23,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-client-step",
+   "name": "launch",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 24,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "floor-guidelines",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 30,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "council-record",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 31,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "concept-cards",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 32,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "card-preview",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 33,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "website-concept",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 34,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "concept-preview",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 35,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "website-concept-pictures",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 36,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "website-visuals",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 37,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "website-design",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 38,
+   "owners": [
+    "graphic-designer"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "website-motion",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 39,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "website-build",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 40,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "producer of the document",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "build-match",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 41,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-step",
+   "name": "bar-compare",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 43,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "website-held-step",
+   "name": "ready-to-judge",
+   "file": "packages/worker-service/src/order-steps.ts",
+   "line": 55,
+   "owners": [],
+   "how": "no document and no step agent",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-replies-door.ts:93",
+   "file": "packages/host-prod/src/ads-replies-door.ts",
+   "line": 93,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "google-ads-doors.ts:61",
+   "file": "packages/host-prod/src/google-ads-doors.ts",
+   "line": 61,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "logo-host.ts:86",
+   "file": "packages/host-prod/src/logo-host.ts",
+   "line": 86,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "order-received.ts:13",
+   "file": "packages/host-prod/src/order-received.ts",
+   "line": 13,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "read-back-order.ts:134",
+   "file": "packages/host-prod/src/read-back-order.ts",
+   "line": 134,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "stopped.ts:31",
+   "file": "packages/host-prod/src/stopped.ts",
+   "line": 31,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "team-decide.ts:90",
+   "file": "packages/host-prod/src/team-decide.ts",
+   "line": 90,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "threads-renew.ts:46",
+   "file": "packages/host-prod/src/threads-renew.ts",
+   "line": 46,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-close.ts:60",
+   "file": "packages/worker-service/src/ads-close.ts",
+   "line": 60,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-commerce.ts:179",
+   "file": "packages/worker-service/src/ads-commerce.ts",
+   "line": 179,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-commerce.ts:220",
+   "file": "packages/worker-service/src/ads-commerce.ts",
+   "line": 220,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-core.ts:105",
+   "file": "packages/worker-service/src/ads-core.ts",
+   "line": 105,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-crisis.ts:150",
+   "file": "packages/worker-service/src/ads-crisis.ts",
+   "line": 150,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-figures.ts:85",
+   "file": "packages/worker-service/src/ads-figures.ts",
+   "line": 85,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-listen.ts:240",
+   "file": "packages/worker-service/src/ads-listen.ts",
+   "line": 240,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-order.ts:119",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 119,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-order.ts:212",
+   "file": "packages/worker-service/src/ads-order.ts",
+   "line": 212,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-preflight.ts:178",
+   "file": "packages/worker-service/src/ads-preflight.ts",
+   "line": 178,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-preview.ts:106",
+   "file": "packages/worker-service/src/ads-preview.ts",
+   "line": 106,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-preview.ts:124",
+   "file": "packages/worker-service/src/ads-preview.ts",
+   "line": 124,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-report.ts:194",
+   "file": "packages/worker-service/src/ads-report.ts",
+   "line": 194,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-run.ts:64",
+   "file": "packages/worker-service/src/ads-run.ts",
+   "line": 64,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "ads-switch.ts:243",
+   "file": "packages/worker-service/src/ads-switch.ts",
+   "line": 243,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "client-told.ts:64",
+   "file": "packages/worker-service/src/client-told.ts",
+   "line": 64,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "logo-acts.ts:40",
+   "file": "packages/worker-service/src/logo-acts.ts",
+   "line": 40,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "logo-acts.ts:52",
+   "file": "packages/worker-service/src/logo-acts.ts",
+   "line": 52,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "logo-acts.ts:75",
+   "file": "packages/worker-service/src/logo-acts.ts",
+   "line": 75,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "logo-client.ts:47",
+   "file": "packages/worker-service/src/logo-client.ts",
+   "line": 47,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "order-kind.ts:41",
+   "file": "packages/worker-service/src/order-kind.ts",
+   "line": 41,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "order-read-back.ts:92",
+   "file": "packages/worker-service/src/order-read-back.ts",
+   "line": 92,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "pacing-steps.ts:24",
+   "file": "packages/worker-service/src/pacing-steps.ts",
+   "line": 24,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "pacing-steps.ts:45",
+   "file": "packages/worker-service/src/pacing-steps.ts",
+   "line": 45,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "piece-mail.ts:28",
+   "file": "packages/worker-service/src/piece-mail.ts",
+   "line": 28,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "piece-mail.ts:32",
+   "file": "packages/worker-service/src/piece-mail.ts",
+   "line": 32,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "schedule-core.ts:109",
+   "file": "packages/worker-service/src/schedule-core.ts",
+   "line": 109,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "search-jobs.ts:75",
+   "file": "packages/worker-service/src/search-jobs.ts",
+   "line": 75,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "search-jobs.ts:142",
+   "file": "packages/worker-service/src/search-jobs.ts",
+   "line": 142,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "social-order-comments.ts:32",
+   "file": "packages/worker-service/src/social-order-comments.ts",
+   "line": 32,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "social-order-ctx.ts:48",
+   "file": "packages/worker-service/src/social-order-ctx.ts",
+   "line": 48,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "stops.ts:71",
+   "file": "packages/worker-service/src/stops.ts",
+   "line": 71,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "stops.ts:112",
+   "file": "packages/worker-service/src/stops.ts",
+   "line": 112,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "client-message",
+   "name": "triage.ts:55",
+   "file": "packages/worker-service/src/triage.ts",
+   "line": 55,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "every mail's seat: client-messages.ts",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "approval-run.mjs:211",
+   "file": "tools/lib/approval-run.mjs",
+   "line": 211,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "approval-run.mjs:245",
+   "file": "tools/lib/approval-run.mjs",
+   "line": 245,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "approval-run.mjs:269",
+   "file": "tools/lib/approval-run.mjs",
+   "line": 269,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "approval-run.mjs:283",
+   "file": "tools/lib/approval-run.mjs",
+   "line": 283,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "approval-run.mjs:302",
+   "file": "tools/lib/approval-run.mjs",
+   "line": 302,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "card-talk-step.mjs:126",
+   "file": "tools/lib/card-talk-step.mjs",
+   "line": 126,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "floor-hold.mjs:42",
+   "file": "tools/lib/floor-hold.mjs",
+   "line": 42,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "held-file.mjs:12",
+   "file": "tools/lib/held-file.mjs",
+   "line": 12,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "interaction-trial.mjs:173",
+   "file": "tools/lib/interaction-trial.mjs",
+   "line": 173,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "needed-file.mjs:80",
+   "file": "tools/lib/needed-file.mjs",
+   "line": 80,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "open-talk-versions.mjs:40",
+   "file": "tools/lib/open-talk-versions.mjs",
+   "line": 40,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "open-talk-versions.mjs:59",
+   "file": "tools/lib/open-talk-versions.mjs",
+   "line": 59,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "opening-row.mjs:12",
+   "file": "tools/lib/opening-row.mjs",
+   "line": 12,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "order-rows.mjs:157",
+   "file": "tools/lib/order-rows.mjs",
+   "line": 157,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "picture-talk.mjs:152",
+   "file": "tools/lib/picture-talk.mjs",
+   "line": 152,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "rule-filed.mjs:89",
+   "file": "tools/lib/rule-filed.mjs",
+   "line": 89,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "talk-shelf.mjs:62",
+   "file": "tools/lib/talk-shelf.mjs",
+   "line": 62,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "held-row",
+   "name": "talk-unfinished.mjs:168",
+   "file": "tools/lib/talk-unfinished.mjs",
+   "line": 168,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "answered by `to` of tools/lib/held-row.mjs",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "person-step",
+   "name": "marketing/services/toolhost-lesson.ts:250",
+   "file": "packages/marketing/src/marketing/services/toolhost-lesson.ts",
+   "line": 250,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "person-step",
+   "name": "marketing/services/toolhost-release.ts:83",
+   "file": "packages/marketing/src/marketing/services/toolhost-release.ts",
+   "line": 83,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "person-step",
+   "name": "marketing/services/toolhost-revision.ts:73",
+   "file": "packages/marketing/src/marketing/services/toolhost-revision.ts",
+   "line": 73,
+   "owners": [],
+   "how": "per call",
+   "per": "the agent of the calling run",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "checkout-holds.ts:86",
+   "file": "packages/host-prod/src/checkout-holds.ts",
+   "line": 86,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "answer-window.ts:49",
+   "file": "packages/worker-service/src/answer-window.ts",
+   "line": 49,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "answer-window.ts:69",
+   "file": "packages/worker-service/src/answer-window.ts",
+   "line": 69,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "approved-job.ts:12",
+   "file": "packages/worker-service/src/approved-job.ts",
+   "line": 12,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "schedule-campaign.ts:86",
+   "file": "packages/worker-service/src/schedule-campaign.ts",
+   "line": 86,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "social-month.ts:84",
+   "file": "packages/worker-service/src/social-month.ts",
+   "line": 84,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "social-order-make.ts:92",
+   "file": "packages/worker-service/src/social-order-make.ts",
+   "line": 92,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "social-order-make.ts:103",
+   "file": "packages/worker-service/src/social-order-make.ts",
+   "line": 103,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "social-promise.ts:72",
+   "file": "packages/worker-service/src/social-promise.ts",
+   "line": 72,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "social-script.ts:265",
+   "file": "packages/worker-service/src/social-script.ts",
+   "line": 265,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "team-matter.ts:42",
+   "file": "packages/worker-service/src/team-matter.ts",
+   "line": 42,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-matter",
+   "name": "team-matter.ts:96",
+   "file": "packages/worker-service/src/team-matter.ts",
+   "line": 96,
+   "owners": [
+    "operations-manager"
+   ],
+   "how": "seat of the filed matter",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "website-motion-maker.mjs",
+   "file": "tools/lib/website-motion-maker.mjs",
+   "line": 87,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "people-door.mjs",
+   "file": "tools/lib/people-door.mjs",
+   "line": 138,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "people-read.mjs:57",
+   "file": "tools/lib/people-read.mjs",
+   "line": 57,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "claude-seat.mjs",
+   "file": "tools/claude-seat.mjs",
+   "line": 17,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-pictures.mjs:92",
+   "file": "tools/lib/social-pictures.mjs",
+   "line": 92,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-pictures.mjs:144",
+   "file": "tools/lib/social-pictures.mjs",
+   "line": 144,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-pictures.mjs:213",
+   "file": "tools/lib/social-pictures.mjs",
+   "line": 213,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "bed-cast-seat.mjs:10",
+   "file": "tools/lib/bed-cast-seat.mjs",
+   "line": 10,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "voice-cast-seat.mjs:10",
+   "file": "tools/lib/voice-cast-seat.mjs",
+   "line": 10,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-genfilm-ports.mjs:174",
+   "file": "tools/lib/social-genfilm-ports.mjs",
+   "line": 174,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-genfilm-ports.mjs:191",
+   "file": "tools/lib/social-genfilm-ports.mjs",
+   "line": 191,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "website-makers.mjs",
+   "file": "tools/lib/website-makers.mjs",
+   "line": 42,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "motion-write.mjs:10",
+   "file": "tools/lib/motion-write.mjs",
+   "line": 10,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "role constant of the file",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "logo-symbol-ports.mjs",
+   "file": "tools/lib/logo-symbol-ports.mjs",
+   "line": 31,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "website-build-maker.mjs:76",
+   "file": "tools/lib/website-build-maker.mjs",
+   "line": 76,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "role constant of the file",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "site-build/step.mjs:31",
+   "file": "tools/lib/site-build/step.mjs",
+   "line": 31,
+   "owners": [
+    "web-developer"
+   ],
+   "how": "role constant of the file",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "site-seat.mjs",
+   "file": "tools/lib/site-seat.mjs",
+   "line": 29,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-film-seats.mjs",
+   "file": "tools/lib/social-film-seats.mjs",
+   "line": 12,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-layout-agent.mjs:28",
+   "file": "tools/lib/social-layout-agent.mjs",
+   "line": 28,
+   "owners": [
+    "graphic-designer"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "make-preview.mjs",
+   "file": "tools/lib/make-preview.mjs",
+   "line": 74,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "make-concept-run.mjs:145",
+   "file": "tools/lib/make-concept-run.mjs",
+   "line": 145,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "make-concept-run.mjs:448",
+   "file": "tools/lib/make-concept-run.mjs",
+   "line": 448,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "concept-wire.mjs",
+   "file": "tools/lib/concept-wire.mjs",
+   "line": 92,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "concept-distinct-paid.mjs:17",
+   "file": "tools/lib/concept-distinct-paid.mjs",
+   "line": 17,
+   "owners": [
+    "marketing-strategist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "approval-seats.mjs",
+   "file": "tools/lib/approval-seats.mjs",
+   "line": 8,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "picture-judge.mjs",
+   "file": "tools/lib/picture-judge.mjs",
+   "line": 28,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "read-back.mjs:33",
+   "file": "tools/lib/read-back.mjs",
+   "line": 33,
+   "owners": [
+    "quality-reviewer"
+   ],
+   "how": "role constant of the file",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "client-flow-commands.mjs:53",
+   "file": "tools/lib/client-flow-commands.mjs",
+   "line": 53,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "gen-loop-chat.mjs",
+   "file": "tools/lib/gen-loop-chat.mjs",
+   "line": 100,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "card-preview-command.mjs:150",
+   "file": "tools/lib/card-preview-command.mjs",
+   "line": 150,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "screen-choice-command.mjs",
+   "file": "tools/lib/screen-choice-command.mjs",
+   "line": 60,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "build-match-command.mjs:22",
+   "file": "tools/lib/build-match-command.mjs",
+   "line": 22,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "bar-judge.mjs:29",
+   "file": "tools/lib/bar-judge.mjs",
+   "line": 29,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role constant of the file",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "bar-fresh.mjs:67",
+   "file": "tools/lib/bar-fresh.mjs",
+   "line": 67,
+   "owners": [
+    "generation-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "study-claude.mjs",
+   "file": "tools/lib/study-claude.mjs",
+   "line": 9,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "asset-3d/photo-model.mjs",
+   "file": "tools/lib/asset-3d/photo-model.mjs",
+   "line": 1,
+   "owners": [],
+   "how": "the file names no seat",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "logo-live-run.mjs:72",
+   "file": "tools/logo-live-run.mjs",
+   "line": 72,
+   "owners": [
+    "logo-designer"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "social-briefing-ask.mjs:98",
+   "file": "tools/social-briefing-ask.mjs",
+   "line": 98,
+   "owners": [
+    "social-media-manager"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "cd-judge.mjs:80",
+   "file": "tools/cd-judge.mjs",
+   "line": 80,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "concept-bench.mjs:65",
+   "file": "tools/concept-bench.mjs",
+   "line": 65,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "floor-gate.mjs:158",
+   "file": "tools/floor-gate.mjs",
+   "line": 158,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "talk-shelf.mjs",
+   "file": "tools/lib/talk-shelf.mjs",
+   "line": 63,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "floor-all.mjs:197",
+   "file": "tools/floor-all.mjs",
+   "line": 197,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "floor-social.mjs:97",
+   "file": "tools/floor-social.mjs",
+   "line": 97,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "floor-social.mjs:130",
+   "file": "tools/floor-social.mjs",
+   "line": 130,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "floor-social.mjs:154",
+   "file": "tools/floor-social.mjs",
+   "line": 154,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "media-review.mjs",
+   "file": "tools/media-review.mjs",
+   "line": 69,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "props-judge.mjs:198",
+   "file": "tools/props-judge.mjs",
+   "line": 198,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "scenes-judge.mjs:84",
+   "file": "tools/scenes-judge.mjs",
+   "line": 84,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "effects-imagery-judge.mjs:126",
+   "file": "tools/effects-imagery-judge.mjs",
+   "line": 126,
+   "owners": [
+    "creative-director"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "server/chat-people.ts",
+   "file": "apps/web/src/server/chat-people.ts",
+   "line": 15,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "practice/sessions.ts",
+   "file": "packages/e2e-agency/src/practice/sessions.ts",
+   "line": 15,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "apps/web/scripts/w-briefs-run.ts",
+   "file": "apps/web/scripts/w-briefs-run.ts",
+   "line": 103,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "model-ask.ts",
+   "file": "packages/host-prod/src/model-ask.ts",
+   "line": 12,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "host.ts",
+   "file": "packages/pilot/src/host.ts",
+   "line": 1,
+   "owners": [],
+   "how": "the file names no seat",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "cli.ts",
+   "file": "packages/task-visitor/src/cli.ts",
+   "line": 1,
+   "owners": [],
+   "how": "the file names no seat",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "floor-seats.ts",
+   "file": "packages/runner/src/floor-seats.ts",
+   "line": 41,
+   "owners": [],
+   "how": "the caller passes the seat",
+   "per": "the seat the caller passes",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "ads-bidder.ts:22",
+   "file": "packages/host-prod/src/ads-bidder.ts",
+   "line": 22,
+   "owners": [
+    "ppc-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "ads-maker.ts:158",
+   "file": "packages/host-prod/src/ads-maker.ts",
+   "line": 158,
+   "owners": [
+    "gulf-reader"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "search-doors.ts:223",
+   "file": "packages/host-prod/src/search-doors.ts",
+   "line": 223,
+   "owners": [
+    "seo-specialist"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "search-doors.ts:253",
+   "file": "packages/host-prod/src/search-doors.ts",
+   "line": 253,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  },
+  {
+   "kind": "seat-call",
+   "name": "search-facts.ts:98",
+   "file": "packages/host-prod/src/search-facts.ts",
+   "line": 98,
+   "owners": [
+    "marketing-analyst"
+   ],
+   "how": "role at the call",
+   "held": "account-manager (held-row.mjs)"
+  }
+ ]
+}

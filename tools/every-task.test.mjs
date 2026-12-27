@@ -1,0 +1,103 @@
+// The owner's order (task 4): no task without a specific agent. The list
+// is derived from the code (tools/lib/every-task.mjs); a planted task
+// with no agent, an unknown agent or two owners turns it red.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import {
+  DATA, everyTask, faults, record, rosterOf, said,
+} from './lib/every-task.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const roster = rosterOf(root);
+const tasks = everyTask(root);
+
+/** The faults of the planted task `name`, the source `rel` changed. */
+function plant(rel, from, to, name) {
+  const text = read(rel);
+  assert.ok(text.includes(from), `${rel} has no ${from}`);
+  const found = everyTask(root, { [rel]: text.replace(from, to) })
+    .filter((t) => t.name === name);
+  assert.ok(found.length, `the planted task ${name} is not listed`);
+  return faults(found, roster).map((f) => f.why);
+}
+
+const JOBS = 'packages/worker-service/src/jobs-table.ts';
+const job = (who) => ['export const JOBS: readonly JobRow[] = [',
+  'export const JOBS: readonly JobRow[] = [\n  { id: "planted", '
+  + `every: "day", hour: 1,${who} what: "x" },`];
+const PLANTS = [
+  ['a job with no agent', '', 'no agent'],
+  ['a job with an unknown agent', ' agent: "ghost-agent",',
+    'unknown agent ghost-agent'],
+  ['a job with two owners',
+    ' agent: "copywriter", seat: "web-developer",',
+    'two owners copywriter, web-developer'],
+];
+for (const [what, who, why] of PLANTS) {
+  test(`planted: ${what} is found`, () => {
+    assert.deepEqual(plant(JOBS, ...job(who), 'planted'), [why]);
+  });
+}
+
+test('planted: a job with one rostered agent passes', () => {
+  assert.deepEqual(plant(JOBS, ...job(' agent: "copywriter",'),
+    'planted'), []);
+});
+
+test('planted: a runner step with no agent is found', () => {
+  assert.deepEqual(plant('packages/host-prod/src/runner-steps.ts',
+    '{ id: "commerce-release"', '{ id: "planted", everyMs: MIN, run: '
+    + '() => undefined },\n    { id: "commerce-release"', 'planted'),
+  ['no agent']);
+});
+
+test('planted: a talk answered by an unknown agent is found', () => {
+  assert.deepEqual(plant('org/talk-channels.json', '"channels": [',
+    '"channels": [\n  {"id": "planted", "answerer": "ghost-agent"},',
+    'planted'), ['unknown agent ghost-agent']);
+});
+
+test('planted: a talk with no answerer is found', () => {
+  assert.deepEqual(plant('org/talk-channels.json', '"channels": [',
+    '"channels": [\n  {"id": "planted"},', 'planted'), ['no agent']);
+});
+
+test('planted: a document with two producers is found', () => {
+  assert.deepEqual(plant('org/artifacts.json', '"artifacts": [',
+    '"artifacts": [\n  {"id": "planted", "producer": '
+    + '["copywriter", "web-developer"], "signOff": null},', 'planted'),
+  ['two owners copywriter, web-developer']);
+});
+
+test('planted: a step list given an agent table is read', () => {
+  const at = 'export const PAID_STEPS = ';
+  const rel = 'packages/worker-service/src/logo-order.ts';
+  const table = (who) => `const PAID_STEPS_AGENTS = { kit: "${who}" };\n`;
+  assert.deepEqual(plant(rel, at, table('logo-designer') + at, 'kit'), []);
+  assert.deepEqual(plant(rel, at, table('ghost-agent') + at, 'kit'),
+    ['unknown agent ghost-agent']);
+});
+
+test('every kind of source is read', () => {
+  const kinds = new Set(tasks.map((t) => t.kind));
+  for (const k of ['document-make', 'website-step', 'clock-job', 'talk',
+    'runner-step', 'queue-kind', 'order-machine', 'tool', 'seat-call',
+    'held-row', 'seat-matter', 'client-message', 'person-step',
+    'support-topic']) {
+    assert.ok(kinds.has(k), `no task of kind ${k}`);
+  }
+});
+
+test(`${DATA} is the list as generated`, () => {
+  assert.equal(read(DATA), record(tasks),
+    'run: node tools/every-task.mjs --write');
+});
+
+test('every task has exactly one agent of the roster', () => {
+  const bad = faults(tasks, roster).map(said);
+  assert.equal(bad.length, 0, `${bad.length} tasks:\n${bad.join('\n')}`);
+});
