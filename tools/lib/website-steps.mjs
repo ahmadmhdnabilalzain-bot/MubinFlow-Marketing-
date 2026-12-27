@@ -34,6 +34,7 @@ import { pickedFaults } from './build-match.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
 import { writePlan } from './rich-media-record.mjs';
+import { askJudge } from './silent-judge.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -144,10 +145,17 @@ export async function runBound(step, ctx) {
   const early = flow?.earlyFaults?.(order, step) ?? [];
   if (early.length > 0) return fail('not-connected', early.join('; '));
   // the owner's lift of the review hold reaches this step's generations
-  const made = await inStep({ order: orderIdOf(order, file),
+  // a maker who gives nothing back is silent, not refused: the clock asks
+  // it again on one row, and the order goes on once it answers
+  const asked = await askJudge({ file, job: jobNumber,
+    matter: `${step}:silent`, seat: step === 'website-build'
+      ? 'web-developer' : 'generation-specialist', what: step },
+  () => inStep({ order: orderIdOf(order, file),
     artifact: step, runsDir: path.join(path.dirname(file), 'lifts') },
   () => make({ step, order, file, jobNumber, limits: limitsOf(order),
-    guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) }));
+    guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) })));
+  if (asked.silent) return fail('not-connected', asked.silent);
+  const made = asked.got;
   if (made?.ok === false) return made;
   if (made?.waits) return { ok: true, note: made.message };
   if (step === 'floor-guidelines') return made?.ok === false ? made

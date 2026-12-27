@@ -1,8 +1,8 @@
-// A judge who gives no answer is no try on the work: nothing is counted
-// against it and nothing gives up. The clock asks again 10 minutes, one
-// hour and six hours after the first silence, then every six hours, on one
-// row; the answer closes it. A person's done or go-on takes the row, and
-// the next run asks at once.
+// A seat (a judge, a maker) who gives no answer is no try on the work:
+// nothing is counted against it and nothing gives up. The clock asks again
+// 10 minutes, one hour and six hours after the first silence, then every
+// six hours, on one row; the answer closes it. A person's done or go-on
+// takes the row, and the next run asks at once.
 import { fileHeld, rowGone } from './held-file.mjs';
 import { heldRow } from './held-row.mjs';
 import { openRows } from './held-rows.mjs';
@@ -18,6 +18,13 @@ const keep = (file, matter, state) => {
     [KEY]: state ? { ...rest, [matter]: state } : rest });
 };
 
+/** The order's clock says `matter` is due: its seat is asked at the next
+ * run, whatever this machine's time. */
+export function clockDue(file, matter) {
+  const state = readOrderFile(file)[KEY]?.[matter];
+  if (state) keep(file, matter, { ...state, clock: true });
+}
+
 /** Asks `ask(heard)` unless this judge's silence is not yet due again;
  * `heard(seat)` wraps the seat's call, so an answer is known from none:
  * the last call decides.
@@ -29,7 +36,7 @@ export async function askJudge(q, ask) {
   const state = readOrderFile(file)[KEY]?.[matter];
   const row = openRows(file, job).find((r) => r.matter === matter);
   // a person took the row: one real ask, whatever the clock says
-  if (state && row && Date.now() < Date.parse(state.since)
+  if (state && row && !state.clock && Date.now() < Date.parse(state.since)
     + dueAfter(state.n - 1) * 60_000) {
     return { silent: row.why };
   }
@@ -55,7 +62,7 @@ export async function askJudge(q, ask) {
     }
     const since = state?.since ?? new Date().toISOString();
     keep(file, matter, { since, n: (state?.n ?? 0) + 1 });
-    const why = `${what} is held: the judge gave no answer (${e.message}); `
+    const why = `${what} is held: the seat gave no answer (${e.message}); `
       + 'the clock asks again, and the order goes on once it answers';
     fileHeld(file, heldRow({ order: job, matter, seat, why, clock: true,
       open: true, at: new Date().toISOString() }));
