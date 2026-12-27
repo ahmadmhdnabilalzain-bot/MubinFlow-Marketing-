@@ -224,11 +224,6 @@ function sentOf(spec, r, k) {
 /** What a run's usage line records, with the cache figures. */
 const unitsOf = (end) => runUnits(end.usage);
 
-/** Runs one agent step: `spec` { agent, kind ('start'|'sign-off'|
- * 'submit'), artifact, version, name, todo, builtFrom, period, shared,
- * jobNumber, runsDir }. `deps.session`: a model session (a test's); the
- * real one is the Claude Agent SDK's. Returns { ok, why, run, text,
- * costUsd, events, log }. */
 /** `inner`, noting in `silence` where the seat gave nothing: the runner
  * keeps a failed run's words alone, so the mark is taken here. */
 function hearing(inner) {
@@ -246,6 +241,11 @@ function hearing(inner) {
   return got;
 }
 
+/** Runs one agent step: `spec` { agent, kind ('start'|'sign-off'|
+ * 'submit'), artifact, version, name, todo, builtFrom, period, shared,
+ * jobNumber, runsDir }. `deps.session`: a model session (a test's); the
+ * real one is the Claude Agent SDK's. Returns { ok, why, run, text,
+ * costUsd, events, log }. */
 export async function runStep(w, spec, deps = {}) {
   const { createRunner, sdkSession } = await import(
     pkg('runner/src/index.ts'));
