@@ -151,7 +151,7 @@ describe("tool host: escalate", () => {
     const box = await r.ports.notify.list(CLIENT, { kind: "operator" });
     expect(box.ok && box.items.length).toBe(0);
   });
-  it("hands a matter to a person as an inbox item, never a task",
+  it("hands a matter to a person as a row that waits, never a task to run",
     async () => {
       const r = await m2aRig();
       const { host } = await runFor(r, "copywriter", "start",
@@ -161,8 +161,13 @@ describe("tool host: escalate", () => {
         reason: "complaint" }));
       expect(a.output.to).toBe("operator");
       const after = await r.ports.store.list(CLIENT, "task");
-      expect(after.ok && before.ok && after.records.length)
-        .toBe(before.ok ? before.records.length : -1);
+      if (!after.ok || !before.ok) throw new Error("unread");
+      const had = new Set(before.records.map((x) => x.record.id));
+      expect(after.records.map((x) => x.record)
+        .filter((t) => !had.has(t.id))).toMatchObject([
+        { agent: "copywriter", state: "waiting-for-person" }]);
+      const talks = await r.ports.store.list(CLIENT, "consult");
+      expect(talks.ok && talks.records).toEqual([]);
       const m = ASK(await host.call("escalate", { ...body, to: "person" }));
       expect(m.output.to).toBe("user");
     });
