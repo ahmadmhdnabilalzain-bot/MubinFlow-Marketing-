@@ -200,9 +200,13 @@ export function releaseHeld(dir, words, by, matter, clock) {
   return done;
 }
 
-/** How much a copy of a talk says: its turns, then what the two seats said.
- * A verdict file keeps the talk as it was; its shelf goes on. */
-const says = (t) => t.turns.length * 2 + (t.lifted === undefined ? 0 : 1);
+/** How late a copy of a talk is, whatever file holds it: by its turns, then
+ * by how far the two seats got. A verdict file keeps the talk as it was. */
+function says(t) {
+  const seen = t.lifted === true || t.lifted === 'own' ? 3
+    : t.lifted === false && !t.liftWaits ? 2 : t.liftWaits ? 1 : 0;
+  return t.turns.length * 4 + seen;
+}
 
 /** The talk `id` as the fullest copy under the row has it, where it still
  * keeps its row (talk-ruling.mjs keepsRow). */
