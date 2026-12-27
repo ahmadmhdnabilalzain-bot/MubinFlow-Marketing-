@@ -11,7 +11,8 @@ import { fileHeldIn, rowGoneIn } from './held-file.mjs';
 import { LOST } from './paid-asks.mjs';
 import fs from 'node:fs';
 import { marking } from './paid-mark.mjs';
-import { collecting, placeNow, placeUnder } from './paid-place.mjs';
+import { collecting, lookingOnly, placeNow, placeUnder }
+  from './paid-place.mjs';
 import { badBytes } from './paid-bytes.mjs';
 import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
   savePaid }
@@ -218,6 +219,12 @@ async function ordered(x) {
   } else if (x.failed >= MOST_FAILED && !rec.released) {
     x.row(rec.why);
     return refusal('failed', rec.why);
+  }
+  const look = lookingOnly();
+  if (look) {
+    look.none = true;
+    return refusal('unsent', 'nothing is on file for this take, and it was '
+      + 'only looked for');
   }
   for (;;) {
     const got = await sendOnce(x, rec);

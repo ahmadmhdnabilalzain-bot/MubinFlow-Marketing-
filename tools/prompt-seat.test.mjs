@@ -117,7 +117,7 @@ const FILLED = {
   [`${L}/rule-talks.mjs who`]:
     [`${L}/rule-talks.mjs`, 'have: async (who, t)'],
   [`${L}/second-read.mjs seat`]:
-    [`${L}/second-read.mjs`, "'--role', seat]"],
+    [`${L}/second-read.mjs`, "'--role', seat, '--read',"],
   [`${L}/talk-say.mjs seat`]: [`${L}/talk-say.mjs`, 'role: seat,'],
 };
 
