@@ -27,8 +27,8 @@ export const MACHINE = [
 /** Once per work tree (.github/actions/checks-setup). */
 export const PER_TREE = [
   part('install', ['pnpm', 'install', '--frozen-lockfile'], 20),
-  sh('setup-fonts',
-    'pnpm --filter @payroll/marketing-studio assets --fonts', 15),
+  // the studio's media too: the road's tests need them (test-core's job)
+  sh('setup-fonts', 'pnpm --filter @payroll/marketing-studio assets', 30),
   npm('setup-pool', 'pool', 15),
 ];
 
@@ -100,6 +100,12 @@ const SCANS = ['intake:check', 'lines', 'names', 'ui-bans',
   'validate', 'gen:check', 'skips', 'noes', 'test:packs', 'test:files',
   'test:py'];
 
+/** Every kind of talk walked, where the tree has the table. */
+const talkTable = (tree) =>
+  (fs.existsSync(path.join(tree, 'tools', 'talk-table.mjs'))
+    ? [sh('talk-table', 'TALK_CLOCK=1 TALK_JOBS=3 node tools/tmp.mjs --tsx '
+      + 'node tools/talk-table.mjs --json', 40)] : []);
+
 export function partsOf(tree, { sixOrders = false } = {}) {
   const tools = fs.readdirSync(path.join(tree, 'tools'))
     .filter((f) => f.endsWith('.test.mjs')).sort()
@@ -109,7 +115,7 @@ export function partsOf(tree, { sixOrders = false } = {}) {
     sh('web-build', 'pnpm --filter @payroll/marketing-web build', 40),
     ...SCANS.map((s) => npm(`scan-${s}`, s, 30)),
     part('scan-large-files', ['node', 'tools/check-large-files.mjs'], 10),
-    ...SUITES, ...toolParts(tools, { sixOrders }),
+    ...SUITES, ...toolParts(tools, { sixOrders }), ...talkTable(tree),
   ];
 }
 
