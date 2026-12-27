@@ -1,6 +1,7 @@
 // A move on a stored document, applied through the status machine:
 // the facts it needs are read in the transaction, and the document is
 // replaced there. Nothing here decides who may move it: the engine does.
+import { marketingAboutDocument, marketingTalkShut } from "./talk-door";
 import type {
   MarketingAgentId, MarketingEnvelope, MarketingStoredDocument,
 } from "@payroll/contract";
@@ -112,6 +113,9 @@ export async function marketingMoveStored(env: MarketingToolEnv,
       return marketingRefuse("arabic-review-missing", "the Arabic "
         + "editor has not reviewed words that carry Arabic");
     }
+    const shut = move.kind === "release" ? await marketingTalkShut(tx,
+      run.client, marketingAboutDocument(d)) : null;
+    if (shut) return marketingRefuse("talk-open", shut);
     const facts = marketingMoveFacts(env, view.view, d,
       d.major ?? view.view.major);
     const moved = marketingApplyMove(d.envelope, move, facts);

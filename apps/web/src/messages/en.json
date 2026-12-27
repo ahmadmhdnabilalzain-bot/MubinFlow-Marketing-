@@ -1680,6 +1680,9 @@
     "no-price": "The price is not set yet. Your order waits here."
   },
   "appConcepts": {
+    "checkingNew": "A new version is being checked.",
+    "finishingNew": "A new version is being finished.",
+    "finishing": "Your team is still finishing this.",
     "title": "Choose your direction",
     "lead": "Five ideas for your website, each drawn as a full page.",
     "concept": "Idea {n}",

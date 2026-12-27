@@ -196,7 +196,9 @@ export {
 // A start refused for a reason the client is told (the writers).
 export { AnswerLost, StartRefused } from "./ads-ports";
 export { adActRefusal } from "./ads-act-gate";
-export { adChanging, adMark } from "./ads-mark";
+export { adChanging, adMark, adShown, approvedStill, moneyShown,
+  type MediaRead }
+  from "./ads-mark";
 export type { AdsMend } from "./ads-ports";
 export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";

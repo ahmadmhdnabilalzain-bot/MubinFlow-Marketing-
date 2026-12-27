@@ -144,6 +144,9 @@ export const MarketingConsult = z.strictObject({
   /** The job of the task that opened it; a talk with neither this nor
    * `order` holds every order of the client. */
   jobNumber: text(1, 70).optional(),
+  /** The one piece it is about that is no document: a post, a comment,
+   * a reply. Given by whoever opens the talk. */
+  piece: text(1, 120).optional(),
   /** The order an intake chat is for, told before that has a job. */
   order: boundedText(1, 100, "id").optional(),
   /** Which of that order's chats: one order has a chat a service. */

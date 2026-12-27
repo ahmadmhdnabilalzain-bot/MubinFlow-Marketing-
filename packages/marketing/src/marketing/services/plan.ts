@@ -34,7 +34,8 @@ type Ports = MarketingActPorts;
 
 /** Makes the plan approval, over billing's approval. */
 export function marketingPlan(
-  ports: Ports, billing: Pick<MarketingBilling, "approvePlan">,
+  ports: Ports,
+  billing: Pick<MarketingBilling, "approvePlan" | "payHeld">,
   cap: MarketingBillingCapability, options: MarketingPlanOptions = {},
 ) {
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
@@ -42,6 +43,10 @@ export function marketingPlan(
   return {
     /** The client owner approves the plan: its documents, then the charge. */
     approve: guard((i) => approve(ports, billing, cap, options, i)),
+    /** Takes the payments a talk held, then settles their plans. */
+    payHeld: async (c: MarketingBillingCapability, client: string) =>
+      billing.payHeld({ client }, async (h) => !h.plan || (await settle(
+        ports, options, c, { client, period: h.period })).ok),
     /** Applies the approval once the engine says the plan is in force.
      * Only the plan approval itself and billing's event path call it:
      * the caller holds the billing capability. */

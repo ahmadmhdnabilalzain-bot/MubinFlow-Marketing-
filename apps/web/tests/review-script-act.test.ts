@@ -7,6 +7,7 @@ const acts: Record<string, unknown>[] = [];
 vi.mock("../src/server/data/common", async (orig) => ({
   ...(await orig<typeof import("../src/server/data/common")>()),
   seatFor: async () => ({ ok: true, value: { ports: { store: {
+    list: async () => ({ ok: true, records: [] }),
     get: async () => ({ ok: false }) } } } }) }));
 vi.mock("../src/server/load", () => ({
   loadServer: async () => ({

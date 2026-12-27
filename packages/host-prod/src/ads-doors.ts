@@ -19,7 +19,9 @@ import { ADS_GOAL_DESTINATION, type MarketingAdsForm }
 import type { OrderWatch } from "@payroll/marketing-site-deploy";
 import {
   ADS_ORDER_STATE, ADS_ORDERS, adsOrderWatch, adsPreviewOver, adsReplies,
-  pauseClosed, recordAdsAct, adActRefusal, adChanging, adMark, adsActsOf,
+  pauseClosed, recordAdsAct, adActRefusal, adChanging, adShown, moneyShown,
+  adsActsOf,
+  approvedStill, type MediaRead,
   recordedReplyModel, rulesOf, serviceSettings,
   spendGates,
   type AdsAct, type AdsConfig, type AdsOrderPort, type AdsPlatform,
@@ -37,6 +39,7 @@ import { ADS_WIRED_DOORS, adsAccountsOver } from "./ads-accounts";
 import { withGoogleAds } from "./google-ads-doors";
 import { zernioWriters } from "./ads-zernio-doors";
 import { clientAssets } from "./ads-assets";
+import { mediaPrintOf } from "./ads-print";
 import { editOver, type AdsEdit } from "./ads-edit";
 import { adsFormStore } from "./ads-form";
 import {
@@ -349,7 +352,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
       ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
       ...s.writers }, run: s.run ?? await runOver(h, s, rec) });
-  const ports: AdsPorts = { order: holdOrders(h, "ads", order),
+  const ports: AdsPorts = { mediaPrint: mediaPrintOf(h),
+    order: holdOrders(h, "ads", order),
     accounts: google.accounts,
     bid: bidderOf(decide, (o) => forms.read(o)),
     ...(seat ? { capSeat: capSeatOf(seat) } : {}),
@@ -405,7 +409,8 @@ export type AdsActInput = Pick<AdsAct, "kind"> & (
   | { kind: "revise"; creative: string; note: string }
   | { kind: "edit"; creative: string; en: string; ar: string;
     search?: AdsSearchWords }
-  | { kind: "approve-money"; plan: string; totalAed: number });
+  | { kind: "approve-money"; plan: string; totalAed: number;
+    shown?: string });
 
 /** The client's act from the signed-in door: `signedInAs` is the
  * sign-in's own client, never typed. Written under the signed-in
@@ -437,20 +442,35 @@ Promise<{ ok: true } | { ok: false; why: string }> {
  * with its state and the changes left, and the money. No fee of ours. */
 export async function adsViewOf(h: ProdHost, client: string, order: string,
   plan: string) {
-  return viewOver(records(h), client, order, plan);
+  return viewOver(records(h), client, order, plan,
+    (file) => mediaPrintOf(h)(client, file));
 }
 
 /** The same view over any records. */
 export async function viewOver(rec: AdsRecords, client: string,
-  order: string, plan: string) {
+  order: string, plan: string, media?: MediaRead) {
   const s = await rec.get<AdsState>(ADS_ORDER_STATE, `${client}/${order}`);
   if (!s?.plan || s.plan.id !== plan) return null;
   const acts = await adsActsOf(rec, client, order);
+  // an ad whose words or bytes are no longer what was shown says so
+  const gone = new Set<string>();
+  // the bytes on the page now: its yes covers these
+  const now = new Map<string, string>();
+  for (const c of Object.values(s.creatives)) {
+    const file = c.creative.media?.file;
+    const on = media && file !== undefined ? await media(file) : c.print;
+    if (file !== undefined) now.set(c.creative.id, on ?? "");
+    if (!approvedStill(c) || c.moved || media && file !== undefined
+      && c.print !== undefined && on !== c.print) gone.add(c.creative.id);
+  }
+  const all = Object.values(s.creatives);
   return { plan: s.plan, creatives: Object.values(s.creatives).map((c) => ({
-    mark: adMark(c.creative, c.rounds),
+    mark: adShown(c, now.get(c.creative.id) ?? c.print),
     changing: adChanging(s, acts, c.creative.id),
     id: c.creative.id, platform: c.creative.platform,
-    text: c.creative.text, status: c.status,
+    text: c.creative.text,
+    status: gone.has(c.creative.id) ? "shown" : c.status,
+    ...(gone.has(c.creative.id) ? { moved: true as const } : {}),
     ...(c.creative.search ? { search: c.creative.search } : {}),
     ...(c.creative.media ? { media: c.creative.media } : {}),
     ...(c.creative.film ? { film: c.creative.film } : {}),
@@ -459,5 +479,6 @@ export async function viewOver(rec: AdsRecords, client: string,
   retired: (s.retired ?? []).map((x) => ({ platform: x.platform,
     status: "stopped" as const, replacedBy: x.replacedBy,
     words: adsLine("ads-order.retired") })),
+  moneyMark: moneyShown(all, now),
   moneyAsked: s.moneyAsked !== undefined, moneyApproved: !!s.money };
 }

@@ -3,7 +3,7 @@
 // walk's agent runs, the due actions and the daily and post reads are
 // all units of the queue; the service only decides what is due.
 import {
-  marketingMeter, marketingOrchestrator,
+  marketingBilling, marketingMeter, marketingOrchestrator, marketingPlan,
 } from "@payroll/marketing/marketing";
 import {
   figuresJobs, spendGates, unjoinedJobs, type JobPorts, type ServiceHost,
@@ -28,8 +28,16 @@ export function serviceHost(h: ProdHost, site?: OwnerSiteFile):
       tools: h.queue.tools, meter, maySpend: gate }, { owner, maxRuns,
       leaseSeconds: 60,
       parallel, quietBound: true });
+  const billing = marketingBilling(h.ports, h.capabilities.billing,
+    h.operator.read);
+  const plan = marketingPlan(h.ports, billing, h.capabilities.billing);
   return {
     ports: h.ports, run: h.capabilities.run,
+    payHeld: async (client) => {
+      const r = await plan.payHeld(h.capabilities.billing, client);
+      if (!r.ok) throw new Error(r.message);
+      return r.paid;
+    },
     wakeTalks: async (client, clientAt) => {
       const open = await opened(h, client);
       if (!open.ok) return;

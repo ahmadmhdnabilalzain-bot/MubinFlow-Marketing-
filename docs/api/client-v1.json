@@ -2463,6 +2463,9 @@
                           },
                           "image": {
                             "type": "string"
+                          },
+                          "print": {
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -2667,6 +2670,10 @@
                   "comments": {
                     "type": "string",
                     "maxLength": 600
+                  },
+                  "print": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
                   }
                 },
                 "required": [

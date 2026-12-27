@@ -11,6 +11,9 @@ import { marketingOk, type MarketingAnswer } from "../ports/common";
 import type { MarketingJobEnv } from "./job";
 import { marketingLogIn } from "./job";
 import { marketingSupportHash } from "./support-words";
+import {
+  MARKETING_LIVE_CHAT, marketingAboutMessage, marketingTalkShut,
+} from "./talk-door";
 
 /** What a channel is handed: one message, in both languages. */
 export type MarketingOutgoing = { id: string; client: string;
@@ -91,7 +94,9 @@ export async function marketingSendQueued(env: MarketingJobEnv,
     // the line that says the owner will answer, after they have
     if (await answeredSince(env, m)) continue;
     const addr = m.to ?? to;
-    if (addr === null || !await asPassed(env, m)) {
+    if (addr === null || !await asPassed(env, m)
+      || (!MARKETING_LIVE_CHAT.includes(m.reason) && await marketingTalkShut(
+        env.store, client, marketingAboutMessage(m)))) {
       out.held.push(m.id);
       continue;
     }

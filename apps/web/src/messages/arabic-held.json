@@ -2,6 +2,9 @@
  "note": ["4wa: app lines whose Arabic waits for the check; the page",
   "shows the English. A line leaves when a record covers it."],
  "keys": [
+  "appConcepts.finishing",
+  "appConcepts.finishingNew",
+  "appConcepts.checkingNew",
   "refusal.not-offered",
   "refusal.unread",
   "me.figures.compare.season.ramadan",

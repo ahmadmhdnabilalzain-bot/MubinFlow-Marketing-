@@ -218,6 +218,9 @@ const AlarmRow = z.strictObject({
   client: MarketingClientId,
   kind: MarketingAlarmKind,
   subject: text(1, 80),
+  /** The one piece the alarm is about (the late post); absent where it
+   * is about no one piece. */
+  piece: text(1, 120).optional(),
   /** The job the subject belongs to; absent where it has none. */
   jobNumber: MarketingJobNumber.optional(),
   raisedAt: Timestamp,

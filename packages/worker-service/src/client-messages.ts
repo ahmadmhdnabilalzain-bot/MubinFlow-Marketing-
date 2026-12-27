@@ -8,10 +8,13 @@ import {
 import type { ServiceRecords } from "./records";
 import type { ServicePorts } from "./types";
 import { ownerOf } from "./silence";
+import { fileMatter } from "./team-matter";
 
 export type ClientMessage = {
   client: string; key: string; kind: string; at: string;
   en: string; ar: string; queued: true;
+  /** Its in-app notice is put. */
+  told?: boolean;
   /** A page the client signs in to open (a piece's preview). */
   link?: string;
 };
@@ -115,17 +118,44 @@ export async function queueClientMessage(
   e: { host: { ports: ServicePorts }; records: ServiceRecords }, m: Omit<
     ClientMessage, "queued">): Promise<boolean> {
   const key = `${m.client}/${m.key}`;
-  if (await e.records.get(COLLECTION, key) !== undefined) return false;
+  const had = await e.records.get<ClientMessage>(COLLECTION, key);
+  if (had !== undefined) {
+    // a death between the two lost the notice: put by the same key
+    if (!had.told) await tell(e, key, had);
+    return false;
+  }
   await checkClientMessage(m);
   await e.records.put(COLLECTION, key, { ...m, queued: true });
-  const owner = await ownerOf(e.host.ports, m.client);
-  if (owner !== undefined) {
-    const id = marketingKeyedId("client-message", m.client, m.key);
-    await e.host.ports.notify.put(m.client, { to: { kind: "user",
-      userId: owner, role: "client-owner" }, kind: "to-read",
-    refersTo: [id], idempotencyKey: marketingKeyedId("tell-message", id) });
-  }
+  await tell(e, key, { ...m, queued: true });
   return true;
+}
+
+type Sending = { host: { ports: ServicePorts }; records: ServiceRecords };
+
+/** Puts a message's in-app notice and marks it put; the same key makes a
+ * second put the same notice. */
+async function tell(e: Sending, key: string, m: ClientMessage) {
+  const owner = await ownerOf(e.host.ports, m.client);
+  if (owner === undefined) return;
+  const id = marketingKeyedId("client-message", m.client, m.key);
+  await e.host.ports.notify.put(m.client, { to: { kind: "user",
+    userId: owner, role: "client-owner" }, kind: "to-read",
+  refersTo: [id], idempotencyKey: marketingKeyedId("tell-message", id) });
+  await e.records.put(COLLECTION, key, { ...m, told: true });
+}
+
+/** The notices a death lost: each message queued and not yet told. */
+export async function tellMissed(e: Sending, client: string) {
+  const all = await e.records.list<ClientMessage>(COLLECTION,
+    `${client}/`);
+  for (const { key, value: m } of all) {
+    if (m.told) continue;
+    // each by itself: one that fails gets a row and blocks no other
+    await tell(e, key, m).catch((x) => fileMatter(e as never,
+      `${client}/notice-lost/${m.key}`, { client, order: "-",
+        kind: "notice-lost", at: m.at, reasons: [`the notice of a message `
+          + `could not be put: ${String((x as Error)?.message ?? x)}`] }));
+  }
 }
 
 /** Every message queued so far, for the sender and for tests. */

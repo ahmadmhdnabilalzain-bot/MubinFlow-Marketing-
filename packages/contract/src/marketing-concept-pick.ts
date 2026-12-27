@@ -19,6 +19,8 @@ export const MarketingConceptPick = z.strictObject({
   jobNumber: MarketingJobNumber,
   /** The concept picked: what every later step builds. */
   pick: MarketingStepId,
+  /** The sha256 of the picture picked: only that file is shown so. */
+  print: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   /** Every concept shown, the pick first. */
   // bound: rule: 4ku, the pick is among five concepts
   order: z.array(MarketingStepId).min(1).max(MARKETING_PICK_MAX),

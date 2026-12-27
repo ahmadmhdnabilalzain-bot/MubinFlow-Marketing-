@@ -4,6 +4,7 @@
 // agent, in turn, within the limits. It does nothing that belongs to a
 // person. Nothing it needs lives in memory: kill it at any moment and
 // another process takes the work up when the leases lapse.
+import { tellMissed } from "./client-messages";
 import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
 import { idFrom, logError } from "./error-log";
@@ -11,12 +12,11 @@ import { idle } from "./idle";
 import { tellUnstarted } from "./order-begun";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
-import {
-  marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
-} from "@payroll/marketing/marketing";
-import {
-  approveBySilence, rulesOf, type SilenceDone,
-} from "./silence";
+import { marketingMakePosts, marketingPublishingLog, marketingSilenceSweep }
+  from "@payroll/marketing/marketing";
+import { talkHoldsStep } from "./talk-holds";
+import { approveBySilence, rulesOf, type SilenceDone }
+  from "./silence";
 import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
@@ -176,6 +176,13 @@ export function createService(o: ServiceOptions) {
       await reads.lost(client, r.message, now.at);
       return null;
     }
+    const freed = await talkHoldsStep(host.ports, records, client,
+      r.work.view.today, now.at, {
+        steps: [...r.work.agent, ...r.work.waiting],
+        payHeld: async (c) => await host.payHeld?.(c).catch((x) =>
+          (log(`${c}: held payment: ${String(x)}`), [])) ?? [] });
+    await tellMissed({ host, records }, client).catch((x) =>
+      log(`${client}: missed notices: ${String(x)}`));
     const done = await approveBySilence(host.ports, records, r.work, now.at);
     for (const d of done) report.silence.push({ ...d, client });
     const win = (await rulesOf(records, client, host.ports)).silenceHours;
@@ -188,7 +195,7 @@ export function createService(o: ServiceOptions) {
         why: `${m.slot}: ${m.why}` });
     }
     await marketingPublishingLog(host.ports.store, client, now.at);
-    if (done.length > 0) {
+    if (done.length + freed.length > 0) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;
     }

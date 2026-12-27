@@ -3,7 +3,7 @@ import { conceptImage, conceptsOf, moreConcepts, pickConcept } from
   "../src/server/data/mine-concepts";
 import { briefOf } from "../src/server/data/mine-brief";
 import { CLIENT, jobWorld } from "./job-world";
-import { payOrder, pictureOf, seedPreviews } from "./concept-seed";
+import { payOrder, pictureOf, seedPreviews, shownPrint } from "./concept-seed";
 import { seedBrief, people } from "./brief-seed";
 import { chatAct } from "../src/server/chat-run";
 import { splitHeadline } from "../src/lib/concept-rules";
@@ -18,7 +18,8 @@ beforeAll(async () => {
 }, 120_000);
 afterAll(async () => { await w?.kit.close(); });
 
-const say = { concept: "idea-3", comments: "The light and the colours" };
+const say = { concept: "idea-3", comments: "The light and the colours",
+  print: shownPrint("idea-3") };
 
 describe("no concept before payment (LEDGER 4re)", () => {
   it("shows none, serves none and takes no pick while unpaid", async () => {
@@ -116,7 +117,8 @@ describe("the pick", () => {
   it("refuses a concept that was held or never shown", async () => {
     for (const concept of ["idea-held", "idea-9"]) {
       const r = await pickConcept(w.owner, CLIENT, w.orderId,
-        { concept, comments: "" });
+        { concept, comments: "",
+  print: shownPrint(concept) });
       expect(r).toMatchObject({ ok: false, code: "not-shown" });
     }
   });
@@ -139,7 +141,8 @@ describe("the pick", () => {
   it("has no change window: a second pick is refused at once (4yc)",
     async () => {
       const r = await pickConcept(w.owner, CLIENT, w.orderId,
-        { concept: "idea-1", comments: "On second thought" });
+        { concept: "idea-1", comments: "On second thought",
+  print: shownPrint("idea-1") });
       expect(r).toMatchObject({ ok: false, code: "locked" });
       const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
       if (!g.ok) throw new Error("none");
