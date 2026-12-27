@@ -8232,6 +8232,17 @@
    "held": "account-manager"
   },
   {
+   "kind": "client-action",
+   "name": "asks-to-stop",
+   "file": "apps/web/src/server/stop-request.ts",
+   "line": 17,
+   "owners": [
+    "account-manager"
+   ],
+   "how": "seat of the row it files",
+   "held": "account-manager"
+  },
+  {
    "kind": "web-action",
    "name": "actions.ts#setLocale",
    "file": "apps/web/src/app/actions.ts",

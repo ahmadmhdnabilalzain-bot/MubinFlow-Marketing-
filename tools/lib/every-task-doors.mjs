@@ -40,6 +40,17 @@ export function webDoors(src, runtime) {
   });
 }
 
+/** A client who asks to stop, in a chat: the row is for the seat that
+ * file names. */
+export function stopRequest(src) {
+  const file = `${APP}server/stop-request.ts`;
+  const text = bare(src.read(file));
+  const who = /const TOLD = "([\w-]+)"/.exec(text)?.[1];
+  return [task('client-action', 'asks-to-stop', file,
+    lineAt(text, text.indexOf('export async function passStop')),
+    who ? [who] : [], 'seat of the row it files')];
+}
+
 /** Who calls into billing: the renewal step and the payment unit. */
 function billingCallers(src) {
   const host = 'packages/host-prod/src';

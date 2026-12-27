@@ -11,6 +11,7 @@ import { loadServer } from "./load";
 import { talkName, type TalkName } from "./chat-desk-engine";
 import { desk } from "./chat-desk-host";
 import { seatFor } from "./data/common";
+import { passStop } from "./stop-request";
 import type { Seat } from "./seat";
 
 type Client = Seat & { client: string };
@@ -71,6 +72,7 @@ async function keep(seat: Client, talk: string,
   const safe = marketingScrubbed(text);
   await (await desk()).post(seat.client, talk, { id: msg.id,
     text: safe.words, secret: safe.seen, by: seat.signer.userId });
+  await passStop(seat.client, msg.id, safe.words);
   return { ok: true };
 }
 
@@ -135,6 +137,7 @@ export async function postFiles(seat: Client, talk: string,
   await (await desk()).post(seat.client, talk, { id: msg.id,
     kind: "upload", text: safe.words, files: kept, secret: safe.seen,
     by: seat.signer.userId });
+  await passStop(seat.client, msg.id, safe.words);
   kick(seat.client, talk);
   return { ok: true };
 }
