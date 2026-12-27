@@ -61,6 +61,26 @@ describe("a start sent with no definite answer", () => {
       expect(t.rows[0]!.value.reasons[0]).toContain("meta-c1");
     });
 
+  it("accepted, then read paused for days: still unknown", async () => {
+    const r = rig();
+    let starts = 0;
+    for (const x of Object.values(r.ports.writers)) {
+      x!.start = async () => { starts++; };
+    }
+    r.ports.run.status = async () => "paused";
+    await r.pay();
+    r.st.linked = [own("meta"), own("tiktok")];
+    await r.tick(at(0));
+    for (const id of Object.keys((await r.state()).creatives)) {
+      await r.yes(id);
+    }
+    await r.tick(at(1));
+    await r.yesMoney(at(2));
+    for (let d = 0; d <= 5; d++) await r.tick(at(2 + d * DAY));
+    expect(starts).toBe(2);
+    expect(r.log.filter((l) => l.startsWith("redate:"))).toEqual([]);
+  });
+
   it.each([true, false])("a read that lags (plain %s): it is live",
     async (plain) => {
       const t = await lost("lags", plain);

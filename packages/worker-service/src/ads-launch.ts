@@ -58,8 +58,9 @@ async function mayBeRunning(r: AdsRun, built: AdsBuilt) {
   if (s?.ran !== undefined) return true;
   const read = await r.p.run.status?.(r.client, r.order, built.platform,
     built.campaignId).catch(() => "unknown") ?? "unknown";
+  // "paused" after a start the platform accepted proves nothing
   return read === "live" || (s !== undefined && unsure(s)
-    && read !== "paused" && read !== "ended");
+    && (s.taken === true || read !== "paused" && read !== "ended"));
 }
 
 /** Unknown for a day: one row for a person. Marked done, it says the
@@ -70,7 +71,10 @@ async function askUnknown(r: AdsRun, built: AdsBuilt,
   const key = `${r.client}/${r.order}/ads-${x}/unknown-${id}`;
   if (!s || !unsure(s)) return clearMatter(r.e, key);
   if (await bought(r, key)) {
-    await want(r.e, r.client, r.order, id, (w) => { delete w.sent; });
+    await want(r.e, r.client, r.order, id, (w) => {
+      delete w.sent;
+      delete w.taken;
+    });
     return;
   }
   if (Date.parse(r.at) - Date.parse(s.sent!) < 864e5) return;
