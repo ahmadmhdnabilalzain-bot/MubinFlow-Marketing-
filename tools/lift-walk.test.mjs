@@ -78,7 +78,7 @@ test('only the shared function sets a lift', () => {
   const sets = /\blifted\s*(:|=)\s*(true|false|got)/;
   assert.deepEqual(using(sets),
     ['lift-ask.mjs', 'talks.mjs']);
-  assert.deepEqual(using(/\bliftAsk\(/), ['lift-ask.mjs', 'talk-seats.mjs']);
+  assert.deepEqual(using(/\bliftAsk\(/), ['lift-ask.mjs', 'lift-seat.mjs']);
   assert.deepEqual(using(/\b(mayLift|cannotLift)\(/), ['brief-arabic-make.mjs',
     'may-lift.mjs']);
 });

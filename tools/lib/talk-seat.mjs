@@ -3,9 +3,9 @@
 // own seat, the "received and usable" talk, and a talk file on disk.
 // `say(role, step, task, channel)` asks the seat of `role` and answers its
 // text; the call it makes names that channel.
-import { liftSeat } from './talk-seats.mjs';
 import { stillHolds } from './talk-state.mjs';
 import { HONEST } from './strict-answer.mjs';
+import { liftSeat } from './lift-seat.mjs';
 import { talkRow } from './talk-row.mjs';
 import { atHome } from './talk-home.mjs';
 import { waitingAt } from './waiting-work.mjs';

@@ -48,6 +48,8 @@ async function run(takes, held = { talks: [] },
   const ctx = { job: 'INT-talk-edit', ownerJudged: true, vision: 'bread',
     leaders: '', study: '', brief: 'a bakery', council: '[]', rules: [],
     facts: {} };
+  // the talks have a folder, as the real five's do: a hold files its row
+  held.dir = root;
   return runWire({ ask: counted(ask), jobsRoot: root }, ctx,
     { directorLed: false, barRetries: 0 }, held);
 }

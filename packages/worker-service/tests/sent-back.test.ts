@@ -95,6 +95,9 @@ describe("a change the client asks", () => {
     expect(first).toMatchObject({ ok: true });
     const l = await m.store.list(CLIENT, "alarm",
       (a) => a.subject.startsWith("sent back "));
-    expect(l.ok && l.records[0]!.record.figures).toContain("on the record");
+    const row = l.ok ? l.records[0]!.record : undefined;
+    expect(row?.figures).toContain(
+      "Their words are shown whole with this row.");
+    expect(row?.words).toBe(long);
   }, 300_000);
 });

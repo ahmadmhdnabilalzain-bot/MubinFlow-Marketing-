@@ -1,7 +1,9 @@
 // The creative director's review of named pages, in one call. A page
 // under the floor goes back to its writer with the reasons, and the
 // director reads it again (copy-review-talk) until it is confirmed.
-import { sentBack } from './talk-state.mjs';
+import { fileHeld } from './held-file.mjs';
+import { changeRows } from './held-rows.mjs';
+import { sentBack, stillHolds } from './talk-state.mjs';
 import { closeSentBack } from './sent-back.mjs';
 import { stepLifted } from './generation-lift.mjs';
 import { reviewHeld } from './gen-loop-config.mjs';
@@ -9,7 +11,6 @@ import { SCORE_FLOOR, scoreOf } from './make-rules.mjs';
 import { baselineOf, verdictsOf } from './copy-faults.mjs';
 import { askedOf, copyTalk, isSettled, sendBack }
   from './copy-review-talk.mjs';
-import { talkProblems } from './talks.mjs';
 
 /** Why the review may not run under the owner's hold, or null. */
 export const reviewBlocked = (cfg, orderId, root) => (!reviewHeld(cfg)
@@ -75,11 +76,25 @@ function changedSince(talks, pages) {
     && talkProblems(talks.filter((t) => !sentBack(t))).length === 0;
 }
 
+const marked = (rows) => rows.some((r) => r.score < SCORE_FLOOR);
+const rowOf = (t, order) => ({ kind: 'held', order, matter: t.id,
+  seat: 'copywriter', to: 'account-manager',
+  why: `replaced, not yet judged: ${t.id}. The page came back unchanged.` });
+
 export async function reviewPages(pages, had, io) {
+  const holding = stillHolds(had.talks);
   // handed back, and the pages it was found on are changed: judged fresh
   const fresh = changedSince(had.talks ?? [], pages);
-  if (!fresh && talkProblems(had.talks ?? []).length > 0) {
+  if (!fresh && holding.some((t) => !t.replacedBy)) {
     return resumed(pages, had, io);
+  }
+  // only replaced talks hold: nobody has judged these pages, so they are
+  // read anew, and nothing an old ruling settled stands. The pages' rounds
+  // are kept: a fault seen a third time is the manager's again
+  const anew = !fresh && holding.length > 0;
+  // asked once since the release, and no new page came: it waits
+  if (anew && had.asked === JSON.stringify(pages)) {
+    return { pages, said: '', record: had, baseline: had.baseline };
   }
   const said = await io.ask(pages);
   const rows = io.baseline ? verdictsOf(said, pages, io.baseline)
@@ -88,7 +103,8 @@ export async function reviewPages(pages, had, io) {
   const record = { scores, sentBack: [...had.sentBack ?? []],
     refused: {}, talks: [...had.talks ?? []], open: {},
     // the faults a ruling settled, and each page's rounds since its last
-    settled: [...had.settled ?? []], rounds: { ...had.rounds } };
+    settled: anew || fresh ? [] : [...had.settled ?? []],
+    rounds: { ...had.rounds } };
   const next = [...pages];
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
@@ -112,6 +128,27 @@ export async function reviewPages(pages, had, io) {
       io.home?.rows);
   }
   record.baseline = nextBaseline(rows, io.baseline);
+  // the same pages again answer nothing: no talk opens on them, and the
+  // replaced one still holds
+  if (anew && marked(rows)
+    && JSON.stringify(next) === JSON.stringify(pages)) {
+    record.asked = JSON.stringify(pages);
+    io.save?.(record, next);
+    if (io.home) fileHeld(io.home.rows, rowOf(holding[0], io.home.job));
+    return { pages: next, said, record, baseline: record.baseline };
+  }
   if (Object.keys(record.open).length > 0) await copyTalk(record, next, io);
+  else if (anew && !marked(rows)) {
+    // new pages read with nothing to send back: judged, and the row goes
+    for (const t of record.talks) {
+      if (t.replacedBy) t.judged = true;
+    }
+    io.save?.(record, next);
+    if (io.home) {
+      for (const t of holding) {
+        changeRows(io.home.rows, io.home.job, t.id, () => null);
+      }
+    }
+  }
   return { pages: next, said, record, baseline: record.baseline };
 }

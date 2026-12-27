@@ -12,6 +12,7 @@
     "demo": "tsx scripts/make-demo-run.ts"
   },
   "dependencies": {
+    "@payroll/marketing-host-pg": "workspace:*",
     "@napi-rs/canvas": "1.2.1",
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
@@ -58,7 +59,6 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.1",
-    "@payroll/marketing-host-pg": "workspace:*",
     "@payroll/marketing-pilot": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
     "@types/fontkit": "2.0.9",

@@ -7,7 +7,7 @@ import { changed } from './really-changed.mjs';
 import { ruledText } from './talk-state.mjs';
 import fs from 'node:fs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
-import { liftAsk } from './lift-ask.mjs';
+import { liftSeat, reviewOf } from './lift-seat.mjs';
 import { caseText, verdictOf } from './talk-seat.mjs';
 import { FORM } from './talk-say.mjs';
 import { FULL, keepable, settle, talkRules, unsettled }
@@ -15,6 +15,8 @@ import { FULL, keepable, settle, talkRules, unsettled }
 
 export { talksAt } from './talks.mjs';
 import { wasRuled } from './talk-ruled.mjs';
+
+export { liftSeat, reviewOf };
 
 /** The answer is not there yet: the talk stays open and on file. */
 export class TalkWaits extends Error {}
@@ -125,47 +127,6 @@ export function readingOf(task) {
   const points = task.split('--- the points ---')[1].match(/^\d+\. /gm);
   return (text) => covering(text, points);
 }
-
-/** A judge that answers in data says its faults in these fields; the rest
- * is what it read off the work, not a finding. */
-const faultsIn = (said) => {
-  let o = said;
-  try { o = typeof said === 'string' ? JSON.parse(said) : said; } catch {
-    return said;
-  }
-  if (typeof o !== 'object' || o === null) return String(said);
-  const rows = Array.isArray(o) ? o : o.faults ?? o.adjustments
-    ?? Object.values(o);
-  return (Array.isArray(rows) ? rows : [rows]).map(faultsIn).join('\n');
-};
-
-/** The matter's opening line, where it holds findings: a line code wrote
- * to open the talk ("handed over to be judged") is no word of the
- * reviewer's once it has spoken its own. */
-const opening = (t) => (t.turns[0]?.kind === 'event'
-  && t.turns.some((x) => x.by === t.asker && x.kind === 'again')
-  ? [] : [t.question]);
-
-/** Lines code asked a review to carry: marks, no sentences of it. */
-const MARKS = new RegExp('^(?:[\\s>*_#`.-]*verdict:\\s*(?:pass|returned|'
-  + 'approved|changes-asked)[\\s*_`.]*|version: [0-9a-f]+|'
-  + '\\{"taste":\\s*(?:true|false)\\})$', 'gim');
-
-/** The reviewer's own words on the talk, whole. */
-export const reviewOf = (t) => [...opening(t), ...t.turns
-  .filter((x) => x.by === t.asker && x.kind === 'again').map((x) => x.text)]
-  .map(faultsIn)
-  // the numbers of a numbered no are no sentence of it
-  .join('\n').replace(MARKS, '').replace(/^\s*\d+[.)]\s*/gm, '');
-
-const workText = (work) => (typeof work === 'string' ? work
-  : work?.text ?? JSON.stringify(work ?? ''));
-
-/** Whether a "stands" lifts, over `ask(seat, task, channel)`: the one
- * place every road gets it from. */
-export const liftSeat = (ask) => (t, { work, save }) => liftAsk(t, { save,
-  reviewer: t.asker, taken: [t.asker, t.to, t.ruler], work: workText(work),
-  review: reviewOf(t), ask: (seat, task) => ask(seat, task, t.channel) });
 
 /** New work that passed meets every ruling still waiting on it, so no
  * talk goes on holding a piece that is good. `what` states what passed. */

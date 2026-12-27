@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { crc32 } from 'node:zlib';
 import { boughtBytes, keepBought } from './needed-file.mjs';
 import { monitored } from './social-monitors.mjs';
 
@@ -19,10 +20,25 @@ export const bareCarousel = (w) => w.kind !== 'carousel'
 export const dropsSlides = (old, w) => bareCarousel(old) === ''
   && bareCarousel(w) !== '';
 
+const PNG = '89504e47';
+
+/** Each chunk up to IEND is there with its own check sum; what a maker
+ * puts after IEND is no part of the picture. */
+function wholePng(b) {
+  for (let at = 8; at + 12 <= b.length;) {
+    const end = at + 8 + b.readUInt32BE(at);
+    if (end + 4 > b.length
+      || crc32(b.subarray(at + 4, end)) !== b.readUInt32BE(end)) return false;
+    if (b.toString('latin1', at + 4, at + 8) === 'IEND') return true;
+    at = end + 4;
+  }
+  return false;
+}
+
 /** A PNG or a JPEG that was cut lacks its closing mark: a run killed
  * before writes were whole may have left one. */
-const whole = (b) => (b.subarray(0, 4).toString('hex') === '89504e47'
-  ? b.subarray(-8).toString('hex') === '49454e44ae426082'
+const whole = (b) => (b.subarray(0, 4).toString('hex') === PNG
+  ? wholePng(b)
   : b.subarray(0, 2).toString('hex') !== 'ffd8'
     || b.subarray(-2).toString('hex') === 'ffd9');
 

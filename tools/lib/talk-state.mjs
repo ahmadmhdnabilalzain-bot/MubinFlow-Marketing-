@@ -1,12 +1,12 @@
 // What a talk's state means, apart from the engine that moves it: it
 // loads no code, so a tool that only asks this needs no TypeScript.
-import { readFileSync } from 'node:fs';
+// imported, not read: a bundled app has no org folder beside this file
+import talkChannels from '../../org/talk-channels.json' with { type: 'json' };
+import talkLifts from '../../org/talk-lifts.json' with { type: 'json' };
 
-const org = (name) => JSON.parse(readFileSync(new URL(`../../org/${name}`,
-  import.meta.url), 'utf8'));
-const { roads } = org('talk-lifts.json');
+const { roads } = talkLifts;
 // the channels of the app's own engines: they set no lift mark
-const APP_ONLY = new Set(org('talk-channels.json').channels
+const APP_ONLY = new Set(talkChannels.channels
   .filter((c) => c.road === 'app' && !roads[c.id]).map((c) => c.id));
 
 /** Confirmed, ruled "does not stand", and neither acted on nor stopped. */
@@ -47,9 +47,10 @@ export const unsettled = (t) => replaced(t) || t.state !== 'confirmed'
 const piece = (id) => String(id).split('#')[0];
 
 /** True where a settled talk of `talks` came after the replaced `t`. */
-const succeeded = (t, talks) => replaced(t) && talks.some((s, i) => (
+const succeeded = (t, talks) => replaced(t) && (t.judged
+  || talks.some((s, i) => (
   !unsettled(s) && (piece(s.id) === piece(t.replacedBy)
-    || (piece(s.id) === piece(t.id) && i > talks.indexOf(t)))));
+    || (piece(s.id) === piece(t.id) && i > talks.indexOf(t))))));
 
 /** The talks of `talks` that still hold their matter. */
 export const stillHolds = (talks) => (talks ?? [])

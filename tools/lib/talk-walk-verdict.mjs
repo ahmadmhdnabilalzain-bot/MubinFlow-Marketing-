@@ -21,9 +21,17 @@ const unproved = (run) => (run.channels
   && !run.channels.includes(CASE[run.id] ?? run.id)
   ? 'no talk of its own matter on file: the run proved nothing' : '');
 
+/** Why work that went on has not ended: a talk of it still open, or the
+ * run after it stopping. A road that states its own end says it itself. */
+const unended = (run) => {
+  if (run.end || run.again !== '') return '';
+  if (run.open?.length) return `went on with a talk open: ${run.open[0]}`;
+  return run.third ? `the run after it stops: ${run.third}` : '';
+};
+
 export function walkFault(run, mode) {
   // a road that states its own end is held to the rows it names there
   return yesFault(ended(run) && !run.end ? { ...run, misnamed: [] }
     : run, mode)
-    || unproved(run);
+    || unproved(run) || unended(run);
 }

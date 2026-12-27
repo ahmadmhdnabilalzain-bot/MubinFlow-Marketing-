@@ -79,7 +79,7 @@ export function peopleTalks({ job, dir, ask }) {
   };
   load();
   const door = ({ agent: _a, ...q }) => answered(dir, q, () => meteredAsk(
-    job, ask)({ step: 'talk', files: [], ...q }));
+    job, ask)({ step: 'talk', channel: 'people-judge', files: [], ...q }));
   // only a no of taste may be ruled through: no other asks the lift
   const seats = { ...doorSeats(door, RULING), lift: null };
   const idOf = (key) => `${job}/made-${hash(String(key))}`;
