@@ -16,9 +16,18 @@ export interface Pool {
   reels: string[]; silent: string; sharp: string[]; soft: string[];
 }
 
+/** ffmpeg's gradients take random colours unless both are given. */
+const colours = (i: number) => {
+  const hex = (n: number) => (n % 256).toString(16).padStart(2, "0");
+  const rgb = (a: number) => `0x${hex(a)}${hex(a * 3 + 85)}${
+    hex(a * 7 + 170)}`;
+  return `:c0=${rgb(i * 67 + 20)}:c1=${rgb(i * 29 + 140)}`;
+};
+
 function image(dir: string, name: string, seed: number, soft: boolean) {
   ff("-f", "lavfi", "-i", `gradients=size=320x320:seed=${seed}`
-    + ":duration=1:speed=0.01:type=linear", "-frames:v", "1", "-vf",
+    + `:duration=1:speed=0.01:type=linear${colours(seed)}`, "-frames:v", "1",
+  "-vf",
   `drawbox=x=${(seed * 13) % 200}:y=${(seed * 29) % 200}:w=90:h=60`
     + `:color=white:t=fill${soft ? ",gblur=sigma=14" : ""}`,
   path.join(dir, name));
@@ -35,7 +44,7 @@ export function makePool(dir: string): Pool {
   const reels = [reel("r0.mp4", "testsrc", 440),
     reel("r1.mp4", "testsrc2", 330)];
   ff("-f", "lavfi", "-i", `gradients=size=${SIZE}:rate=15:duration=3`
-    + ":seed=9", "-pix_fmt", "yuv420p", path.join(dir, "s0.mp4"));
+    + `:seed=9${colours(9)}`, "-pix_fmt", "yuv420p", path.join(dir, "s0.mp4"));
   return { reels, silent: path.join(dir, "s0.mp4"),
     sharp: [1, 2, 3, 4].map((n) => image(dir, `p${n}.jpg`, n + 20, false)),
     soft: [1, 2, 3].map((n) => image(dir, `q${n}.jpg`, n + 40, true)) };
