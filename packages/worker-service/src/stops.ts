@@ -5,7 +5,7 @@
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import { logError } from "./error-log";
-import { jobNorm, orderJobNames } from "./job-names";
+import { rowsOfOrder } from "./row-order";
 import { timePhrase } from "./step-times";
 import type { JobEnv, JobRan } from "./jobs";
 
@@ -36,26 +36,10 @@ export const unchanged = async (e: JobEnv, client: string,
 
 const NO = ["stop", "do-not-send"];
 
-/** True where the row's subject names another order of the client and not
- * this one. A row that names no order is every order's. */
-async function othersRow(e: JobEnv, client: string, order: string) {
-  const l = await e.host.ports.store.list(client, "signup-order");
-  if (!l.ok) throw new Error(l.message);
-  const names = (id: string) => [jobNorm(id), ...orderJobNames(id)];
-  const mine = names(order);
-  const theirs = l.records.flatMap((r) => names(r.record.id))
-    .filter((x) => !mine.includes(x));
-  return (subject: string) => {
-    const words = subject.split(/[ /]+/).map(jobNorm);
-    return !words.some((w) => mine.includes(w))
-      && words.some((w) => theirs.includes(w));
-  };
-}
-
 /** A person answered a row since `since`: what rests on it is tried now,
- * once. A listed row counts from its release, not from the answer, so one
- * answer is one try. A "stop" wakes nothing, nor does another order's row.
- * A read that fails leaves the rest standing. */
+ * once; an order only on a row of its own. A listed row counts from its
+ * release, not from the answer, so one answer is one try. A "stop" wakes
+ * nothing. A read that fails leaves the rest standing. */
 export async function talkAnswered(e: JobEnv, client: string,
   since: string, order?: string): Promise<boolean> {
   try {
@@ -66,8 +50,11 @@ export async function talkAnswered(e: JobEnv, client: string,
           ?? "") > since);
     if (!l.ok || !l.records.length) return false;
     if (order === undefined) return true;
-    const other = await othersRow(e, client, order);
-    return l.records.some((r) => !other(r.record.subject));
+    const mine = await rowsOfOrder(e, client, order);
+    for (const { record } of l.records) {
+      if (await mine(record)) return true;
+    }
+    return false;
   } catch (x) {
     logError(x, { client, job: "talk-answered" });
     return false;

@@ -141,7 +141,8 @@ export async function freeByPhoto(ctx) {
   const talk = talksUnder(onOrder(file, jobNumber).talks, talkId(step)).at(-1);
   if (!(talk?.stands === false && !talk.acted)) return filePhoto(ctx);
   await releaseRow(file, jobNumber, { matter: talk.id,
-    words: 'The client sent their own photo.', by: 'account-manager' },
+    words: 'The client sent their own photo.', by: 'account-manager',
+    system: true },
   doorSeats(door(ctx, readOrder(file)), RULING));
   return null;
 }

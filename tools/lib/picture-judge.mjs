@@ -286,7 +286,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // the maker is told the reviewer's whole answer, never a selection
   const record = ok ? readRecord(r.out)
     : await recordOfReview(r, order, step, { file, jobNumber, deps });
-  const points = record && !ok ? [record.answer] : [];
+  const points = record ? [record.answer] : [];
   let talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
     { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { jobDir } from './social-pictures.mjs';
 import { heldKeptFilm } from './social-film-kept.mjs';
+import { filmParts } from './paid-film-parts.mjs';
 import { filesOf, isFilm, sameMotion } from './social-film.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
@@ -30,9 +31,27 @@ export function clientSeams(k) {
     jobsRoot, catalogue, directAsk, lockSeat, agents, jobOf, door, dir,
     written, mem, briefOf, brandFor, langsOf, gated, lay, tagged, whoOf,
     doorOf, pictured, redesign, keep, asPiece, buyerLook, designed, vetted,
-    madeFilm, rewritten, reviewed, talksOf, talkSay,
+    madeFilm, rewritten, reviewed, talksOf, talkSay, filmOf,
+    picture, artOf, designOf,
   } = k;
   return {
+    // what the paid door holds for this film goes by the piece's own row
+    async parts(c, o, id, how) {
+      return filmParts({ folder: jobDir(jobsRoot, jobOf(o)), job: jobOf(o),
+        id, how });
+    },
+    // a piece held for a missing part is made again as written: no writer
+    // is asked, and what is kept and paid for is used again
+    async remake(c, o, p) {
+      const w = written(c, o, p.id);
+      if (!isFilm(w)) {
+        // every slide is drawn again over the kept art: nothing bought
+        const r = await picture(c, o, p.id, w, artOf(c, o, p.id, p));
+        return { ...p, files: r.files, design: designOf(w, r) };
+      }
+      const film = await filmOf(c, o, p.id, w);
+      return { ...p, film, files: filesOf(p.id, film) };
+    },
     async repair(c, o, p, reasons) {
       const lost = isFilm(p) && heldKeptFilm(dir(c, o), jobOf(o), p.id);
       if (lost) return { ...p, film: lost };
@@ -139,7 +158,7 @@ export function clientSeams(k) {
       if (!usesLayout(w)) throw new Error(`${p.id} has no kept design`);
       return { files: (await pictured(c, o, p.id, w)).files };
     },
-    async deliver(c, o, pieces) {
+    async deliver(c, o, pieces, _at, notMade) {
       const [main, second] = await langsOf(c, o);
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>
@@ -155,7 +174,7 @@ export function clientSeams(k) {
         arabic: p.caption.ar !== undefined,
         files: p.files.map((f) => ({ name: f,
           bytes: fs.readFileSync(path.join(dir(c, o), f)),
-          standIn: p.standIn })) })) });
+          standIn: p.standIn })) })), notMade });
       if (!z.ok) return { ok: false, message: z.reason };
       await mem.delivered(c, o, pieces);
       return { ok: true, ref: keepZip(c, z.zip), sha256: createHash(

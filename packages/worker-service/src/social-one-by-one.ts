@@ -43,7 +43,7 @@ async function makeOne(c: Ctx, n: number, f: SocialFacts) {
 }
 
 /** The senior seat's check, then the piece is shown to the owner. */
-async function carryAndShow(c: Ctx, p: PieceState) {
+export async function carryAndShow(c: Ctx, p: PieceState) {
   await carry(c, p);
   if (p.check === "passed" && p.status === "held") {
     // a video made again is a new message, not the first one repeated
