@@ -83,6 +83,13 @@ describe("a maker's run ends with nothing handed in", () => {
       expect(held).toHaveLength(1);
       expect(held[0]!.figures).toContain("held");
       expect(held[0]!.words).toBe(words);
+      // noted only would leave it held for ever: refused, row open
+      const noted = await marketingAnswerAlarm(m.store, CLIENT,
+        "talk-held", held[0]!.subject, m.clock.at(), "account-manager",
+        { kind: "action", words: "Spoke to them." });
+      expect(noted).toMatchObject({ ok: false });
+      expect(noted.ok ? "" : noted.why).toMatch(/goOn.*settled/);
+      expect((await rows(m, "maker "))[0]!.answer).toBeUndefined();
       expect(await answer(m, "goOn")).toEqual({ ok: true });
       await days(m, 2);
       expect(await runsOf(m, "copy-deliverable")).toBe(4);

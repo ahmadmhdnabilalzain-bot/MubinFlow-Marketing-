@@ -6,6 +6,9 @@ export type UsageCaller = {
   job?: string | undefined; step?: string | undefined;
   role?: string | undefined; root?: string | undefined;
   dir?: string | undefined; order?: string | undefined;
+  /** The client message a chat turn answers: its paid answers are kept
+   * under it (chat-ask.mjs, gen-loop-chat.mjs). */
+  message?: string | undefined;
   /** The service(s) of the call: the door refuses a call with none
    * (LEDGER 4tz). */
   service?: string | readonly string[] | undefined;

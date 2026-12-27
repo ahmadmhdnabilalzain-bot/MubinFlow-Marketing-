@@ -67,6 +67,44 @@ test('a filed five is reused for its brief only', async () => {
   }
 });
 
+test('a silent director on an old filed five leaves its row', async (t) => {
+  const root = dir('old-five-');
+  const file = path.join(root, 'wire.json');
+  const intake = path.join(root, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify({ brief: { line: 'a bakery' } }));
+  let silent = false;
+  const usual = seats([]);
+  const ask = async (q) => (silent && q.task.startsWith('Confirm or not.')
+    ? { text: '', model: q.model, costUsd: 0,
+      units: { tokensIn: 0, tokensOut: 0 } } : usual(q));
+  const was = process.env.MF_JUDGING_HOLD_FILE;
+  process.env.MF_JUDGING_HOLD_FILE = path.join(root, 'hold.json');
+  fs.writeFileSync(process.env.MF_JUDGING_HOLD_FILE,
+    JSON.stringify({ held: false, needs: [] }));
+  t.after(() => {
+    if (was === undefined) delete process.env.MF_JUDGING_HOLD_FILE;
+    else process.env.MF_JUDGING_HOLD_FILE = was;
+  });
+  const run = () => wired({ ask, jobsRoot: root, ensure: async () => {} },
+    { judgeBy: 'owner', intake: { file: intake } }, { picks: [] },
+    'INT-old', file);
+  await run();
+  // as filed before the edit had a talk
+  const old = JSON.parse(fs.readFileSync(file, 'utf8'));
+  delete old.talks;
+  fs.writeFileSync(file, JSON.stringify(old));
+  fs.rmSync(path.join(root, 'wire-talks.json'), { force: true });
+  silent = true;
+  await assert.rejects(run());
+  const rows = ['order.json', 'held.json'].map((f) => path.join(root, f))
+    .filter((f) => fs.existsSync(f)).flatMap((f) => {
+      const v = JSON.parse(fs.readFileSync(f, 'utf8'));
+      return Array.isArray(v) ? v : v.approvals ?? [];
+    });
+  assert.equal(rows.filter((r) => r.kind === 'held'
+    && r.matter.startsWith('INT-old/concept-edit:')).length, 1);
+});
+
 test('a make taken up is for its task and its reference files', () => {
   const at = { dir: dir('brief-part-') };
   const job = (bytes, task = 'draw a cup') => ({ id: 'job-1', task,
