@@ -46,7 +46,9 @@ export async function adsDoorRow(records: ServiceRecords, client: string,
   if (dark.length === 0) return releaseItem(records, id);
   const reasons = [`It promises that comments are read and answered, and `
     + `${adsUnreadWords(dark)}.`];
-  if (had?.status === "open" && had.reasons?.[0] === reasons[0]) return;
+  const same = had?.status === "open";
+  if (same && had.reasons?.[0] === reasons[0]) return;
+  // an open matter stays that matter, with whoever has taken it
   await records.put(TEAM_QUEUE, id, { client, order, kind: "ads-door",
-    status: "open", reasons, at });
+    status: "open", reasons, at: same ? had.at : at });
 }
