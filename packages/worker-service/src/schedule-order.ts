@@ -27,6 +27,7 @@ import { syncPosts } from "./schedule-send";
 import { confirmPosts } from "./schedule-post-confirm";
 import { askTiktok } from "./schedule-post-tiktok";
 import { heldBeforeQueue } from "./schedule-post-holds";
+import { filmItems } from "./film-order";
 import * as say from "./schedule-order-texts";
 
 export * from "./schedule-core";
@@ -228,6 +229,7 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
       }
     }
     if (waiting !== "link") await report(r);
+    await filmItems(r);
   } catch (x) {
     s.failures[s.step] = (s.failures[s.step] ?? 0) + 1;
     s.held[s.step] = [String((x as Error).message)];
