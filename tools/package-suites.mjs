@@ -17,9 +17,9 @@ export const COVERED = [...SUITES, "@payroll/marketing-studio"];
 export const UNMEASURED = 60;
 /** Too long for one shard: their test files are cut into this many
  * parts (vitest's own `--shard`), so every file still runs once. */
-export const PARTS = { "@payroll/marketing-web": 14,
-  "@payroll/marketing-host-prod": 3,
-  "@payroll/marketing-worker-service": 2 };
+export const PARTS = { "@payroll/marketing-web": 28,
+  "@payroll/marketing-host-prod": 6,
+  "@payroll/marketing-worker-service": 4 };
 /** Minutes one unit (a package, or a part of one) may take. */
 export const MINUTES = 15;
 
