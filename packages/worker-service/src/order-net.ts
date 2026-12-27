@@ -15,6 +15,7 @@ import { isClientStep } from "./order-steps";
 import {
   COLL as SCHEDULE, type ScheduleState,
 } from "./schedule-core";
+import { pieceTurn } from "./social-turn";
 import { nextStep, type SearchOrder } from "./search-order";
 import type { SocialRecord } from "./social-order-types";
 
@@ -71,7 +72,12 @@ const social: Kind = { ...flow, held: (r, now) => {
     const script = p.check === "script" && o.scripts
       && Date.parse(o.scripts.deadline) > now;
     if (script) continue;
-    const shown = p.status === "waiting"
+    // a script still open past its window is the client's, not stuck
+    if (pieceTurn(p) === "client-script") {
+      out.client ??= p.scripting!.openedAt;
+      continue;
+    }
+    const shown = pieceTurn(p) === "client-piece"
       ? shownFor(o, p.shownAt, now) : null;
     if (shown === "waits") continue;
     if (shown && typeof o.answerHours !== "number") {

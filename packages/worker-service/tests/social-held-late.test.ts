@@ -2,6 +2,7 @@
 // for nothing and no move is counted against them.
 import { expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
+import { pieceTurn } from "../src/social-turn";
 import { MIX1, monthRig } from "./social-month-kit";
 import { rig, stub } from "./social-order-kit";
 
@@ -26,6 +27,17 @@ it("a script that waits for the client is not said to be with us",
     expect(open.length).toBeGreaterThan(0);
     const all = (await k.msgs()).map((m) => m.en);
     expect(all.filter((t) => /still with our team/.test(t))).toEqual([]);
-    expect(all.filter((t) => /not approved in time/.test(t)).length)
+    expect(all.filter((t) => /need your yes to its script/.test(t)).length)
       .toBeGreaterThan(0);
   });
+
+it.each([
+  ["script open", "held", "open", "client-script"],
+  ["piece open", "waiting", undefined, "client-piece"],
+  ["held by us", "held", undefined, "us"],
+  ["both", "waiting", "open", "client-script"],
+  ["neither", "revising", "approved", "us"],
+])("whose turn: %s", (_n, status, script, turn) => {
+  expect(pieceTurn({ status, ...(script ? { scripting:
+    { status: script } } : {}) } as never)).toBe(turn);
+});

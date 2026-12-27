@@ -1039,6 +1039,10 @@
     "was not published. Its new date comes with the post when we ",
     "show it to you."
    ],
+   "lines.slot-script": [
+    "Your video for {day} on {platform} was not published: we still ",
+    "need your yes to its script. It moves to {to} at {time}."
+   ],
    "lines.first-day-moved": [
     "Your first publishing day is now {first}, so ",
     "that it stays 5 working days after your payment."

@@ -3,6 +3,7 @@
 // at once (one email with the preview link) so every piece's 48-hour
 // review clock starts together, and a piece not approved by its slot
 // is not published but moves to the next free slot.
+import { pieceTurn } from "./social-turn";
 import { faceAsked } from "./social-order-held";
 import {
   answerOf, heardAt, keepStory, lineFor, save, tell, type Ctx,
@@ -178,9 +179,7 @@ export async function moveLate(c: Ctx) {
   for (const p of c.rec.pieces) {
     if (p.status === "approved" || !p.publishAt
       || Date.parse(p.publishAt) > Date.parse(c.at)) continue;
-    // a video whose script waits for the client is their turn too
-    const was = p.day, theirs = p.status === "waiting"
-      || p.check === "script" && p.scripting?.status === "open";
+    const was = p.day, turn = pieceTurn(p), theirs = turn !== "us";
     const s = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
     if (theirs) p.moved = (p.moved ?? 0) + 1;
     Object.assign(p, s, { storyAt: new Date(Date.parse(s.publishAt)
@@ -192,7 +191,8 @@ export async function moveLate(c: Ctx) {
       continue;
     }
     await tell(c, `${p.id}/moved/${p.moved}`, "stage", socialLine(
-      "slot-moved", { day: was, platform: p.platform, to: s.day,
-        time: s.time }), monthLink(c));
+      turn === "client-script" ? "slot-script" : "slot-moved",
+      { day: was, platform: p.platform, to: s.day, time: s.time }),
+    monthLink(c));
   }
 }
