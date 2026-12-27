@@ -1,6 +1,9 @@
 // Returned work (talk-release.mjs) is over once another piece of the same
 // matter has passed a judge: its talk is closed as met and its row goes.
+import { fileHeld } from './held-file.mjs';
+import { heldRow } from './held-row.mjs';
 import { changeRows, openRows } from './held-rows.mjs';
+import { refusedWhy } from './lift-words.mjs';
 import { replaced, sentBack, unlifted, waits } from './talk-state.mjs';
 import { superseded } from './talk-superseded.mjs';
 
@@ -10,13 +13,6 @@ import { superseded } from './talk-superseded.mjs';
  * caller keeps and writes later. */
 export const closeSentBack = (talks, ofMatter, by, file, held) =>
   closeMet(sentBack, talks, ofMatter, by, file, held);
-
-/** As `closeSentBack`, and each "stands" that lifted nothing too: the one
- * way a new piece that passed ends the old refusal. `ofMatter` must leave
- * out the refused piece itself, which stays held. */
-export const closeRefused = (talks, ofMatter, by, file, held) =>
-  closeMet((t) => sentBack(t) || unlifted(t), talks, ofMatter, by, file,
-    held);
 
 function closeMet(over, talks, ofMatter, by, file, held) {
   let any = false;
@@ -35,6 +31,48 @@ function closeMet(over, talks, ofMatter, by, file, held) {
     any = true;
   });
   return any;
+}
+
+/** A "stands" refuses its bytes for ever, whatever becomes of its talk:
+ * the one place for it. `piece`: the one now handed in, `{ by, passed,
+ * refused(t) }`. Another piece that passed closes the talk and its row;
+ * the refused bytes back open it again, with its one row. All from what is
+ * stored, so any later run does what a dead one left owed. True where a
+ * talk changed. `answers`, asked for the refused bytes, is what still
+ * holds them. */
+export function keepRefusal(talks, ofTalk, piece, file, job) {
+  let changed = false;
+  talks.forEach((t, i) => {
+    const over = t.lifted === false || t.back === true;
+    if (!ofTalk(t) || !over) return;
+    const back = piece.refused(t);
+    if (back && t.answered) {
+      const { acted: _a, answered: _b, ...open } = t;
+      talks[i] = { ...open, again: true };
+      changed = true;
+    } else if (!back && piece.passed && !t.acted) {
+      const kept = { ...t, refused: piece.bytes?.(t) ?? t.refused,
+        answered: piece.by };
+      talks[i] = kept;
+      closeMet(() => true, talks, (x) => x === kept, piece.by, file);
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+/** The talk that refuses the bytes now handed in after another piece had
+ * passed, with its one row filed. */
+export function refusedAgain(talks, ofTalk, piece, file, job) {
+  const t = talks.find((x) => ofTalk(x) && x.again && x.lifted === false
+    && piece.refused(x));
+  if (!t) return undefined;
+  if (!openRows(file).some((r) => r.kind === 'held' && r.talk === t.id)) {
+    fileHeld(file, heldRow({ order: job, matter: t.id, seat: t.to,
+      talk: t.id, owner: 'talk', at: new Date().toISOString(),
+      why: refusedWhy(t) }));
+  }
+  return refusedWhy(t);
 }
 
 /** A talk of a place that a newer piece takes the place of. */

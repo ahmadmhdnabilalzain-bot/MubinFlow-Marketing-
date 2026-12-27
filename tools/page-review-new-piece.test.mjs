@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import './lib/ts-load.mjs';
+import { dyingAt } from './lib/dying-writes.mjs';
 import { lifting } from './lib/had-testkit.mjs';
 import { order, run } from './lib/page-review-testkit.mjs';
 
@@ -54,3 +55,48 @@ test('a new piece that passes is not held by the old talk', async () => {
   assert.deepEqual(got.done, { ok: true });
   assert.deepEqual(rows(got), []);
 });
+
+const words = 'A much better page';
+/** The bytes of the build the talk was refused on, handed in again. */
+function again(file, from, name) {
+  build(file, name, 'x');
+  fs.copyFileSync(path.join(path.dirname(file), from, 'index.html'),
+    path.join(path.dirname(file), name, 'index.html'));
+}
+const lastBuild = (got) => got.order.records.filter((r) => r.artifact
+  === 'website-build').at(-1).buildDir;
+
+test('the refused words back after a pass: held, one row', async () => {
+  const { file, got } = await refused();
+  const old = lastBuild(got);
+  build(file, 'better', words);
+  await run(file, 9, door);
+  again(file, old, 'back');
+  let last;
+  for (let n = 0; n < 3; n += 1) last = await run(file, 9, door);
+  assert.equal(last.done.ok, false);
+  assert.equal(rows(last).length, 1, JSON.stringify(rows(last)));
+  build(file, 'newer', 'Another much better page');
+  const after = await run(file, 9, door);
+  assert.deepEqual(after.done, { ok: true });
+  assert.deepEqual(rows(after), []);
+});
+
+test('a death at any write of the pass: the next run finishes it',
+  async () => {
+    const world = async () => {
+      const { file } = await refused();
+      build(file, 'better', words);
+      return file;
+    };
+    const clean = await world();
+    const writes = await dyingAt(0, () => run(clean, 9, door));
+    for (let at = 1; at <= writes; at += 1) {
+      const file = await world();
+      await dyingAt(at, () => run(file, 9, door));
+      await run(file, 9, door);
+      const got = await run(file, 9, door);
+      assert.deepEqual(got.done, { ok: true }, `write ${at} of ${writes}`);
+      assert.deepEqual(rows(got), [], `write ${at}`);
+    }
+  });
