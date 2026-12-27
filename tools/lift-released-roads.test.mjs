@@ -410,7 +410,9 @@ for (const [name, build] of ROADS) {
     assert.ok(row, 'the row is filed again');
     await releaseRow(road.file, JOB, { matter: row.matter,
       words: 'Try once more.', by: 'account-manager' });
+    const made = road.made.length;
     assert.equal(await road.run(), false, 'not out after the second');
+    assert.equal(road.made.length - made, 1, 'the maker is asked once more');
     assert.equal(await road.run(), false, 'nor on the run after');
     assert.equal(rows().length, 1, 'held with one row');
   });
