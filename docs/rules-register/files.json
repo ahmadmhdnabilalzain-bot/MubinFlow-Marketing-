@@ -26795,11 +26795,9 @@
     "// A matter our team must act on has a row on its list, ",
     "which a restart"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/delivery-named-host.test.ts"
    ]
   },
   {
@@ -27137,7 +27135,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/deliver-approved.test.ts",
-    "packages/host-prod/tests/delivery-refused.test.ts"
+    "packages/host-prod/tests/delivery-named-host.test.ts"
    ]
   },
   {
@@ -33373,8 +33371,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// Delivery to a client with no host (LEDGER 4qt): we ",
-    "never host the ⏎ * licence lines are read from the asset ",
+    "// Delivery of a finished site (LEDGER 4qt): we never ",
+    "host, so every ⏎ * licence lines are read from the asset ",
     "records, never given. A zip"
    ],
    "check": "review",
@@ -38403,11 +38401,12 @@
   },
   {
    "id": "packages/site-deploy/src/live-check.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "/** Runs the three checks; `passed` only when all three ",
-    "hold. */"
+    "// HTTPS answers there and each built page is served as ",
+    "built. We never ⏎ /** Runs the checks; `passed` only when ",
+    "all hold. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
