@@ -1,40 +1,58 @@
-// The rows a person has to take up, put on the team's queue, which tells
-// the team once: a held reply past its deadline, of which no agent is
-// asked again, and any row unanswered a day after it went up to the
-// Operations Manager. Each leaves it when the row is answered or closed.
+// What only a person can move goes on the team's queue, which tells the
+// team once, and leaves it when the row is answered or closed: a held
+// reply past its deadline (no agent is asked again), a matter answered
+// three times without success, and any row unanswered a day after it went
+// up to the Operations Manager.
 import {
-  clearMatter, fileMatter, TEAM_MATTERS,
+  answersOf, clearMatter, fileMatter, TEAM_MATTERS,
 } from "@payroll/marketing-worker-service";
+import type { MarketingAlarm } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { RunnerStep } from "./runner-steps";
 
-const REPLY = "reply-waits";
-const UP = "row-waits";
+const KIND = "reply-waits", STUCK = "tried-three-times", UP = "row-waits";
 const DAY = 86_400_000;
 
 type Env = Parameters<typeof fileMatter>[0];
 
+const TRIES = 3;
+
+/** What one row waits for, and since when; undefined where it does not. */
+function waits(a: MarketingAlarm, now: string) {
+  if (a.answer !== undefined || a.closedAt !== undefined) return undefined;
+  if (a.draft !== undefined && a.answerBy <= now) {
+    return { kind: KIND, at: a.answerBy,
+      why: "waits for a person, no agent is asked again" };
+  }
+  if (answersOf(a).times >= TRIES) {
+    return { kind: STUCK, at: a.raisedAt,
+      why: "answered three times without success" };
+  }
+  const paged = a.escalatedAt === undefined ? undefined
+    : new Date(Date.parse(a.escalatedAt) + DAY).toISOString();
+  if (a.draft === undefined && paged !== undefined && paged <= now) {
+    return { kind: UP, at: paged,
+      why: "unanswered a day after it was sent up" };
+  }
+  return undefined;
+}
+
 async function ofClient(h: ProdHost, env: Env, client: string,
   waiting: Set<string>) {
   const now = h.time.iso();
-  const dayAgo = new Date(Date.parse(now) - DAY).toISOString();
-  const got = await h.ports.store.list(client, "alarm", (a) =>
-    a.answer === undefined && a.closedAt === undefined
-    && (a.draft !== undefined ? a.answerBy <= now
-      : a.escalatedAt !== undefined && a.escalatedAt <= dayAgo));
+  const got = await h.ports.store.list(client, "alarm",
+    (a) => waits(a, now) !== undefined);
   if (!got.ok) throw new Error(got.message);
   for (const { record: a } of got.records) {
-    const reply = a.draft !== undefined;
-    const kind = reply ? REPLY : UP;
-    const key = `${client}/${kind}/${reply ? "" : `${a.kind}/`}${a.subject}`;
+    const w = waits(a, now)!;
+    // two kinds of row may share a subject
+    const of = w.kind === UP ? `${a.kind}/` : "";
+    const key = `${client}/${w.kind}/${of}${a.subject}`;
     waiting.add(key);
-    // `at` is when it became a person's, so one opening is told once
-    const at = reply ? a.answerBy : new Date(Date.parse(a.escalatedAt!)
-      + DAY).toISOString();
-    await fileMatter(env, key, { client, kind, at, reasons: [reply
-      ? `waits for a person, no agent is asked again: ${a.figures}`
-      : a.figures] });
+    // `at` is fixed for one opening, so each is told once
+    await fileMatter(env, key, { client, kind: w.kind, at: w.at,
+      reasons: [`${w.why}: ${a.figures}`] });
   }
 }
 
@@ -49,7 +67,7 @@ export function replyWaitStep(h: ProdHost): RunnerStep {
     }
     for (const { key, value } of await env.records.list<{ kind: string }>(
       TEAM_MATTERS)) {
-      if ([REPLY, UP].includes(value.kind) && !waiting.has(key)) {
+      if ([KIND, STUCK, UP].includes(value.kind) && !waiting.has(key)) {
         await clearMatter(env, key);
       }
     }

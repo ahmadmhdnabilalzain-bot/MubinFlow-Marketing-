@@ -46,6 +46,9 @@ test('read-back run again asks for the word, not the page', async (t) => {
   let pages = 0;
   let yes = false;
   const ask = async (a) => {
+    // the two seats of a "stands" are asked of the ruling: no page
+    const marks = liftingText(a);
+    if (marks) return marks;
     if (a.system.includes('Confirm or not')) return { text: NO('Not it.') };
     if (a.system.includes('Rule on')) return { text: ruled('Use it.') };
     if (a.system.includes('you have this ruling')) {
