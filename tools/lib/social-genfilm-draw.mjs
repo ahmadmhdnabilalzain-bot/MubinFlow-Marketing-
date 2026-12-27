@@ -14,8 +14,8 @@ import { ruledTake } from './people-brief.mjs';
 import { pictureKey } from './picture-identity.mjs';
 import { hearOnce, takeFiles, turnTake } from './people-shoot.mjs';
 import { pictureModel } from './people-render.mjs';
-import { freedTakes, noteLost } from './lost-takes.mjs';
-import { onlyKept } from './paid-place.mjs';
+import { freedTakes, noteLost, spendFreed } from './lost-takes.mjs';
+import { atDoor, cutAt, sending, sentOf } from './social-genfilm-sent.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
@@ -69,10 +69,15 @@ async function spentOn(k, what, row, lost, name) {
   const why = row.why
     ? `${what} was refused: ${row.why}${ruled}${gone ? `; ${gone}` : ''}`
     : `${what}: ${gone || 'no take came back'}${ruled}`;
+  return holdTake(k, row, why, lost.length
+    ? { piece: k.id, name, takes: lost } : null);
+}
+
+/** The film waits on this take, with its one row. */
+function holdTake(k, row, why, lost) {
+  const gate = k.d.parts.talk?.gate(row.talk);
   const held = k.d.parts.talk?.told({ key: row.talk, why });
-  if (held && lost.length) {
-    noteLost(k.dir, held.matter, { piece: k.id, name, takes: lost });
-  }
+  if (held && lost) noteLost(k.dir, held.matter, lost);
   if (held) throw heldError(held, gate.how);
   throw new Held(gate?.how ? `${why}; ${gate.how}` : why);
 }
@@ -90,19 +95,6 @@ function nextAsk(k, row, prompt, refs, ruled) {
     : prompt };
 }
 
-/** A counted take with no file, as the paid door still has it: saved, or
- * sent and collected, with nothing sent for it. Null where the door has
- * nothing: only then is it lost. */
-async function atDoor(look) {
-  const found = {};
-  try {
-    return await onlyKept(found, look);
-  } catch (e) {
-    if (!found.none) throw e;
-    return null;
-  }
-}
-
 /** One judged picture, else the film is held. Takes are counted first. */
 async function judgedPicture(k, what, name, { kind, prompt, entry,
   refs = [] }) {
@@ -114,7 +106,8 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     ratio: `${width}x${height}`,
     who: name.replace(/-try-\d+(?=\.png$)/, ''), words: `${kind} ${prompt}`,
     uploads: refs.map((bytes) => ({ bytes })) });
-  const row = k.made.takes[name] ??= { talk, n: 0 };
+  const row = k.made.takes[name] ??= { talk, n: 0, sent: [] };
+  sentOf(row);
   k.d.parts.talk?.formerly?.(talk, `${kind} ${prompt}`);
   // other inputs are another talk; what this picture was paid stays counted
   if (row.talk !== talk) {
@@ -124,7 +117,9 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   const files = takeFiles(k.dir, `film ${talk} ${name}`);
   let had = parts.talk?.gate(talk).order ?? null;
   /** Take `n`, from file where it is there: judged once, then kept. */
-  const look = async (n, make) => {
+  const look = (n, make) => sending(k, row, n, `${kind} picture`,
+    () => taken(n, make));
+  const taken = async (n, make) => {
     const t = await turnTake({ turn: `${n}`, files, make, carried: had,
       failed: (e) => parts.talk?.unanswered?.(talk, `${name}#${n}`, e),
       judge: (bytes) => parts.judge({ kind, bytes, entry, name }) });
@@ -152,10 +147,16 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
   for (let n = (row.from ?? 0) + 1; n <= row.n; n += 1) {
     const there = files.filed(`${n}`);
     const work = !there && parts.talk?.waiting?.(talk, `${name}#${n}`);
-    // a take a person freed is bought once, under its own number
-    const buy = work || freed.includes(n);
-    const t = there || buy ? await look(n, there ? undefined : make(work))
+    // a take a person freed is bought once, as a new spend
+    const again = !there && !work && freed.includes(n);
+    if (again) row.sent = row.sent.filter((x) => x !== n);
+    const unsent = !there && !work && !again && !row.sent.includes(n);
+    const stop = unsent && cutAt(k, row, n);
+    if (stop) return holdTake(k, row, `${what}: ${stop}`);
+    const t = there || work || again || unsent
+      ? await look(n, there ? undefined : make(work))
       : await atDoor(() => look(n, make()));
+    if (again) spendFreed(k.dir, name, n);
     if (!t) lost.push(n);
     else if (t.verdict.believed) return t.bytes;
   }
@@ -163,7 +164,6 @@ async function judgedPicture(k, what, name, { kind, prompt, entry,
     const next = make(may.work);
     row.n += 1;
     k.keep();
-    k.pay(parts.price, `${kind} picture`);
     const t = await look(row.n, next);
     if (t.verdict.believed) return t.bytes;
   }

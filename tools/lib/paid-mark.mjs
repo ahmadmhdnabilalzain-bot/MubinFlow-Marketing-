@@ -28,12 +28,19 @@ export function afterSave(fn) {
   else fn();
 }
 
+const noting = new AsyncLocalStorage();
+
+/** Runs `fn`, `note()` called as each of its paid sends has been marked. */
+export const notingSends = (note, fn) => noting.run(note, fn);
+
 /** The call is about to leave: the mark is written, once. */
 export function sending() {
   const slot = at.getStore();
   if (slot && !slot.marked) {
     slot.mark();
     slot.marked = true;
+    // after the mark: a death between is read at the door as sent
+    noting.getStore()?.();
   }
 }
 

@@ -32,3 +32,14 @@ export function freeTakes(dirs, matter) {
     return n + got.takes.length;
   }, 0);
 }
+
+/** A freed take that was bought is used up: one yes, one buy. */
+export function spendFreed(dir, name, take) {
+  const all = read(dir);
+  for (const x of Object.values(all)) {
+    if (x.released && x.name === name) {
+      x.takes = x.takes.filter((n) => n !== take);
+    }
+  }
+  save(dir, all);
+}
