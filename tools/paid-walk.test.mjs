@@ -68,24 +68,24 @@ const lines = (file) => fs.readFileSync(file, 'utf8').split('\n')
   .filter(Boolean).map((l) => JSON.parse(l));
 
 /** What the logs of a finished run have wrong about its picture calls:
- * each is booked once in the usage log, and the spend ledger holds the
- * same answers, none missing and none twice. */
+ * each picture sent is booked once in the usage log, and the spend ledger
+ * holds the same answers, none missing and none twice. A run that died
+ * before its send leaves a pending line for a call that never went. */
 function ledgerFaults(at) {
   const all = fs.readdirSync(path.join(at, 'root'), { recursive: true })
     .map((n) => path.join(at, 'root', n)).filter((n) => n.endsWith('.jsonl'));
   const of = (test) => all.filter(test).flatMap(lines)
-    .filter((l) => l.provider === 'fal');
+    .filter((l) => l.provider === 'fal' && l.outcome !== 'pending');
   const usage = of((f) => path.basename(f) === 'usage.jsonl');
   const spent = of((f) => path.basename(path.dirname(f)) === 'spend');
-  const ends = (rows, id) => rows.filter((l) => l.callId === id
-    && l.outcome !== 'pending').length;
-  return [...new Set(usage.map((l) => l.callId))].flatMap((id) => {
-    const booked = usage.filter((l) => l.callId === id
-      && l.outcome !== 'pending' && !l.corrects).length;
-    return booked === 1 && ends(spent, id) === ends(usage, id) ? []
-      : [`${id.slice(0, 8)}: booked ${booked}, usage ${ends(usage, id)}, `
-        + `spend ${ends(spent, id)}`];
-  });
+  const sent = fs.readFileSync(path.join(at, 'log'), 'utf8').split('\n')
+    .filter((l) => l.startsWith('picture ')).length;
+  const booked = usage.filter((l) => !l.corrects).map((l) => l.callId);
+  const by = (rows) => rows.map((l) => l.callId).sort().join();
+  return booked.length === sent && new Set(booked).size === sent
+    && by(spent) === by(usage) ? []
+    : [`sent ${sent}, booked ${booked.length}, usage ${usage.length}, `
+      + `spend ${spent.length}`];
 }
 
 async function walk(kind) {
