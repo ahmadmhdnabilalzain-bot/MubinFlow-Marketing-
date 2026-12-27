@@ -150,7 +150,7 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
         }
         if (!r.ok) why = r.message;
         if (!r.ok && r.code === "held") {
-          await holdRun(e, client, order, rec, r, at);
+          await holdRun(e, client, order, rec, r, at, st.step);
           await e.records.put(k.record, rk, rec);
         }
         if (!r.ok && OUR_SIDE.test(r.message)) {

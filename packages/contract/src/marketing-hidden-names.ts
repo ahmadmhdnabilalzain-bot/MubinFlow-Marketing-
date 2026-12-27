@@ -73,6 +73,11 @@ const SOURCES: readonly string[] = [
  * or runs, what it cost the agency, the time the machines took (4bn).
  * A figure the client knows ("cost per click") is no part of it. The
  * words are fixed; what a document says is the agent's own. */
+/** A model or maker named by its family: a page drops the sentence. */
+export const MARKETING_MODEL_NAME = new RegExp("\\b(claude|anthropic|gpt|"
+  + "openai|gemini|llama|mistral|opus|sonnet|haiku|fable|llm|language "
+  + "model)\\b", "i");
+
 export const MARKETING_MAKING_WORDS: readonly RegExp[] =
   SOURCES.map((x) => new RegExp(x, "iu"));
 

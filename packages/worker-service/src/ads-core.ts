@@ -15,6 +15,7 @@ import type {
 import * as say from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
 import { forecastPlan } from "./ads-forecast";
+import type { AdsAsk } from "./ads-asks";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -76,6 +77,8 @@ export type AdsState = { step: AdsStep; since: string;
   agreed?: Partial<Record<AdsPlatform, { aed: number; at: string }>>;
   /** The prints a build was sent with, until it is recorded. */
   building?: Partial<Record<AdsPlatform, string>>;
+  /** The askings of the maker and writers that brought nothing. */
+  asks?: Record<string, AdsAsk>;
   remakes?: Partial<Record<AdsPlatform, number>>;
   /** How often the money is asked again for changed files. */
   moneyAgain?: number;
@@ -164,11 +167,21 @@ export function makePlan(order: string, form: MarketingAdsForm,
     forecast: forecastPlan(plan, at) };
 }
 
+/** Whether the client is what the order waits for: never while a step of
+ * our side is open, so silence closes no order for our own fault. */
+function owedByClient(s: AdsState | undefined): boolean {
+  const step = s?.step ?? "link";
+  if (step === "link") return !s?.asks?.link;
+  if (step === "money") return !!s!.moneyAsked && !s!.money;
+  return step === "creatives" && !!s!.link && !s!.asks?.make
+    && Object.values(s!.creatives).some((c) => c.status === "shown");
+}
+
 /** What the scheduler's order rules read of an ads order (the shape of
- * `OrderFacts`): it waits on the client at the link, creatives and money
- * steps; `since` is when the present step began. The reminder every 24
- * hours, the 7-day question and the 30-day close follow from these facts
- * once the host joins this watch with `combineWatches`. */
+ * `OrderFacts`): it waits on the client at the link, at ads shown and at
+ * the money asked; `since` is when the present step began. The reminder
+ * every 24 hours, the 7-day question and the 30-day close follow from
+ * these facts once the host joins this watch with `combineWatches`. */
 export function adsOrderWatch(records: ServiceRecords,
   orders: (client: string) => Promise<string[]>) {
   const OWES: Record<string, say.Words> = {
@@ -184,8 +197,7 @@ export function adsOrderWatch(records: ServiceRecords,
         if (!rec || rec.closed) continue;
         const s = await records.get<AdsState>(COLL, key);
         const step = s?.step ?? "link", since = s?.since ?? rec.paidAt;
-        const waits = step === "link" || step === "creatives"
-          || step === "money";
+        const waits = owedByClient(s);
         out.push({ order, paid: true, waiting: waits,
           ...(waits ? { owes: OWES[step]! } : {}), waitingSince: since,
           lastClientActionAt: s?.lastClientAt ?? since,

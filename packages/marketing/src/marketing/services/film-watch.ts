@@ -106,7 +106,7 @@ async function record(tx: MarketingStoreOps, client: string,
     : !late || await cancel(tx, client, s, now, "expired", "expired"));
   const back = !bad ? true : sentBack
     ? await toMaker(tx, client, p, s.piece, today)
-    : await marketingFilmRow(tx, client, w, now);
+    : await marketingFilmRow(tx, client, w, rowSubject(w), now);
   return off && back ? marketingOk({ piece: s.piece })
     : marketingRefuse("failed", "a write was refused");
 }
@@ -117,12 +117,15 @@ const rowSubject = (w: { action: string; version: number }) =>
 /** A film turned down again has had its round: one open row, answered
  * like every paid row. The team's words stand on it for the team. */
 async function marketingFilmRow(tx: MarketingStoreOps, client: string,
-  w: MarketingFilmWatch, at: string): Promise<boolean> {
-  const subject = rowSubject(w);
+  w: { words?: string | undefined }, subject: string, at: string,
+  order?: string): Promise<boolean> {
   if (!await marketingHeldAlarm(tx as MarketingStore, client, subject,
     "a film of yours", "Our team turned this film down again. It is held. "
     + "Only goOn: true buys exactly one more round; settled leaves the "
-    + "piece out; stop keeps it held.", at, "run")) return false;
+    + "piece out; stop keeps it held.", at, "run",
+    // a social order's film names its order, so an answer wakes it; a
+    // monthly film is of no order
+    undefined, undefined, undefined, undefined, order)) return false;
   const got = await tx.get(client, "alarm", `talk-held/${subject}`);
   if (!got.ok) return false;
   const put = await tx.replace(client, "alarm",
@@ -234,4 +237,41 @@ export async function marketingFilmWords<B extends Back>(
     `our team watched the film and said: ${x.record.words}`);
   return said.length === 0 ? back
     : { ...back, notes: [...back.notes, ...said] };
+}
+
+/** A film of a social order, named by its bytes. Its record is the one
+ * place it is passed from: a second answer finds it there. */
+export type MarketingOrderFilm = { order: string; piece: string;
+  sha: string };
+
+export async function marketingAnswerOrderFilm(ports: Ports,
+  client: string, f: MarketingOrderFilm, verdict: "goes-on" | "not-good",
+  by: { userId: string; name: string }, words?: string):
+  Promise<MarketingFilmDone> {
+  if (verdict === "not-good" && !words?.trim()) return "no-words";
+  const now = await ports.clock.now();
+  if (!now.ok) return "failed";
+  const made = await ports.store.create(client, "film-watch", { client,
+    piece: marketingSlotKey(`${f.order}-${f.piece}`), version: 1,
+    file: f.sha, verdict, action: `${f.order}/${f.piece}`, by,
+    at: now.instant,
+    ...(verdict === "not-good" ? { words: words!.trim() } : {}) });
+  return made.ok ? "ok" : made.code === "exists" ? "moved" : "failed";
+}
+
+/** The row of a social order's film that its maker cannot be given by
+ * itself. Its goOn buys one more round, as on any film row. */
+export const marketingOrderFilmSubject = (order: string, piece: string) =>
+  `film order ${order}/${piece}`;
+
+export async function marketingOrderFilmRow(store: MarketingStoreOps,
+  client: string, order: string, piece: string, words: string,
+  at: string): Promise<void> {
+  const subject = marketingOrderFilmSubject(order, piece);
+  const had = await store.get(client, "alarm", `talk-held/${subject}`);
+  if (had.ok) return;
+  if (!await marketingFilmRow(store, client, { words }, subject, at,
+    order)) {
+    throw new Error("the account manager could not be told");
+  }
 }

@@ -7,6 +7,7 @@ import { REFUSED, WORDS } from "../../../lib/team-words";
 import { say } from "../../../owner/model";
 import { screenLang } from "../../../server/owner/page";
 import { personOf, requireTeam } from "../../../server/team/access";
+import { typedKept } from "../../../server/team/film-typed";
 import { lostTakes } from "../../../server/team/lost-takes";
 import { teamQueue } from "../../../server/team/queue";
 
@@ -17,6 +18,7 @@ export default async function TeamQueue({ searchParams }:
   const q = await searchParams;
   const lang = await screenLang();
   const all = await teamQueue(seat);
+  const typed = q["e"] ? await typedKept() : null;
   const closed = q["view"] === "closed";
   const takes = closed ? [] : await lostTakes(seat);
   const list = (all ?? []).filter((i) => closed
@@ -51,6 +53,7 @@ export default async function TeamQueue({ searchParams }:
     </p> : list.length === 0 ? <EmptyState className="mt-6" title={say(
       closed ? WORDS.noneClosed : WORDS.none, lang)} />
       : <div className="mt-6 grid gap-4">{list.map((i) => <Item key={i.id}
-        i={i} me={personOf(seat)} lang={lang} from="list" />)}</div>}
+        i={i} me={personOf(seat)} lang={lang} from="list"
+        typed={typed?.id === i.id ? typed.words : ""} />)}</div>}
   </>;
 }

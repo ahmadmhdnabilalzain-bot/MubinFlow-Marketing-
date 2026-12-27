@@ -28,7 +28,8 @@ async function ticks(kind: string, n: number) {
   good: good.records.length };
 }
 
-describe.each(["callback-event", "client-request", "task", "consult"])(
+describe.each(["callback-event", "client-request", "task", "consult",
+  "agent-run"])(
   "%s unreadable for one client", (kind) => {
     it("holds it, tells after three and lets the other go on",
       async () => {

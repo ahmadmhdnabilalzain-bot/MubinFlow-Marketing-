@@ -261,7 +261,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     // an order's step ran: the answered rows of its runs are over
     const order = name.split(":")[1];
     if (next.state === "done" && row.every === "order" && order) {
-      await closeAnswered(e, client, order, at);
+      await closeAnswered(e, client, order, at, slot.split(":")[1]);
     }
     if (next.state === "gave-up") await report(e, client, next, at);
     // failed again after it was marked done: a new matter
