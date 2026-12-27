@@ -4,7 +4,7 @@
 // the clock, and a promise to write again is kept once.
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
-import { delayed, delayFollow, delayPassed, type Trouble }
+import { delayed, delayFollow, delayPassed, delayTimed, type Trouble }
   from "../src/delay-lines";
 import { memoryRecords } from "../src/records";
 import { sending } from "./sender-kit";
@@ -97,5 +97,24 @@ describe("the delay lines of one matter", () => {
     }
     await r.read(0);
     expect(r.seen).toEqual([]);
+  });
+
+  it("follows a time told with the work once it is over", async () => {
+    const run = async (done: boolean) => {
+      const r = rig();
+      await (r.records as { put: Function }).put("website-order", `${C}/o1`,
+        { step: "build" });
+      await delayTimed(r.e, C, "website-order:o1", "build", at(1));
+      if (done) {
+        await delayPassed(r.e, C, "website-order:o1", "build", at(0));
+      }
+      for (let h = 0; h <= 40 * 24; h += 1) {
+        await delayFollow(r.e, C, at(h));
+        await r.read(h);
+      }
+      return r.seen.map((x) => [x.hour, kinds([x])[0]]);
+    };
+    expect(await run(false)).toEqual([[1, "short"], [25, "team"]]);
+    expect(await run(true)).toEqual([]);
   });
 });

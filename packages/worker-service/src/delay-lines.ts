@@ -151,9 +151,31 @@ export async function delayHeld(e: JobEnv, client: string, job: string,
   await delayed(e, client, { job, slot, at, person: true, quiet: true });
 }
 
+const DUE = "delay-due";
+type Due = { job: string; until: string | null };
+
+/** A line told the client how long the step takes: once that time is
+ * over and the step is still ours, the delay lines follow. */
+export async function delayTimed(e: JobEnv, client: string, job: string,
+  slot: string, until: string) {
+  await e.records.put(DUE, rk(client, job, slot), { job, until });
+}
+
+async function timesOver(e: JobEnv, client: string, at: string) {
+  for (const { key, value: d } of await e.records.list<Due>(DUE,
+    `${client}/`)) {
+    if (d.until === null || Date.parse(d.until) > Date.parse(at)) continue;
+    await e.records.put(DUE, key, { job: d.job, until: null });
+    if (await turnOf(e, client, d.job, at) !== "ours") continue;
+    await delayed(e, client, { job: d.job, at, person: true,
+      slot: key.slice(client.length + d.job.length + 2) });
+  }
+}
+
 /** Each tick: what a time told, or a day with a person, now calls for. */
 export async function delayFollow(e: JobEnv, client: string, at: string) {
   const now = Date.parse(at);
+  await timesOver(e, client, at);
   for (const { key, value: m } of await e.records.list<Matter>(COLLECTION,
     `${client}/`)) {
     if (!m.open || await clientsTurn(e, client, m.job, at)) continue;
@@ -178,6 +200,9 @@ export async function delayFollow(e: JobEnv, client: string, at: string) {
 export async function delayPassed(e: JobEnv, client: string, job: string,
   slot: string, at: string): Promise<void> {
   const key = rk(client, job, slot);
+  if ((await e.records.get<Due>(DUE, key))?.until) {
+    await e.records.put(DUE, key, { job, until: null });
+  }
   const m = await e.records.get<Matter>(COLLECTION, key);
   if (!m?.open) return;
   if (m.team || m.promised) {
