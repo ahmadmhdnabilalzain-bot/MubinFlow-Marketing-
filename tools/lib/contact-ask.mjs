@@ -10,6 +10,7 @@ import { readOrderFile as readOrder } from './hand-edit.mjs';
 import { homed } from './talk-home.mjs';
 import { due, woken } from './talk-due.mjs';
 import { held } from './talk-ruling.mjs';
+import { atPlace } from './talk-piece.mjs';
 import { modelOfSeat } from './talk-say.mjs';
 import { talkProblems, talkRules } from './talks.mjs';
 import { rowClosed } from './talk-row.mjs';
@@ -45,16 +46,18 @@ const seatCall = ({ file, jobNumber, deps }, role, failed) => (q) =>
   });
 
 /** One ask of `role`. `q`: { step, task, files }. `good(text)` says the
- * answer may be kept, under `ctx.of`, the build it is about. Gives the
- * text, '' where the call failed. */
-export async function askSeat(ctx, role, q, good) {
+ * answer may be kept, under `ctx.of`, the build it is about. `piece`: the
+ * matter asked about, its pieceId for an open talk. Gives the text, ''
+ * where the call failed. */
+export async function askSeat(ctx, role, q, good, piece = q.step) {
   const failed = {};
   const paid = seatCall(ctx, role, failed);
   const model = modelOfSeat(role, RUNTIME);
   const kept = keptAsk(path.join(path.dirname(ctx.file), 'contact-kept'),
     (k) => paid(k.q), (r) => good(r.text));
-  const said = await kept({ model, system: `${role} ${ctx.of ?? ''}`,
-    task: q.task, files: q.files, q: { model, ...q } });
+  const said = await atPlace(piece, () => kept({ model,
+    system: `${role} ${ctx.of ?? ''}`, task: q.task, files: q.files,
+    q: { model, ...q } }));
   return { text: said.text, failed: failed.why };
 }
 
@@ -80,7 +83,7 @@ export async function takeAnswer(ctx, ask) {
   let why;
   for (let n = 0; n < tries; n += 1) {
     const said = await askSeat(ctx, role, { step, task: `${task}${note}`,
-      files: [] }, (text) => Boolean(read(text).got));
+      files: [] }, (text) => Boolean(read(text).got), kind);
     const out = read(said.text);
     if (out.got) {
       answered(ctx.file, kind);

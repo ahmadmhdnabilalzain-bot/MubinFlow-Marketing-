@@ -29,7 +29,10 @@ export const save = (file, order) => writeAtomic(file,
 export function newOrder(file, over = {}) {
   if (fs.existsSync(file)) throw new Error(`${file} is already there`);
   fs.mkdirSync(dirOf(file), { recursive: true });
+  // the sector opens the bar every website call carries: our own app is a
+  // software platform
   const order = { client: CLIENT, kind: 'app-look', ownSite: true,
+    sector: 'software',
     job: `INT-${CLIENT}`, orderVersion: 1, signed: [], records: [],
     ...over };
   save(file, order);
