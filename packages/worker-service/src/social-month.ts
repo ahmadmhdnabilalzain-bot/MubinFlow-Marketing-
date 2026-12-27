@@ -178,7 +178,9 @@ export async function moveLate(c: Ctx) {
   for (const p of c.rec.pieces) {
     if (p.status === "approved" || !p.publishAt
       || Date.parse(p.publishAt) > Date.parse(c.at)) continue;
-    const was = p.day, theirs = p.status === "waiting";
+    // a video whose script waits for the client is their turn too
+    const was = p.day, theirs = p.status === "waiting"
+      || p.check === "script" && p.scripting?.status === "open";
     const s = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
     if (theirs) p.moved = (p.moved ?? 0) + 1;
     Object.assign(p, s, { storyAt: new Date(Date.parse(s.publishAt)

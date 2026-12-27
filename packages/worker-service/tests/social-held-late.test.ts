@@ -2,6 +2,7 @@
 // for nothing and no move is counted against them.
 import { expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
+import { MIX1, monthRig } from "./social-month-kit";
 import { rig, stub } from "./social-order-kit";
 
 it("a held piece past its date is said to be with us, once", async () => {
@@ -14,3 +15,17 @@ it("a held piece past its date is said to be with us, once", async () => {
   // forty days: every piece has passed its date, each said once
   expect(late).toHaveLength(3);
 });
+
+it("a script that waits for the client is not said to be with us",
+  async () => {
+    const k = monthRig({ regulated: true, plan: true,
+      mix: MIX1 });
+    for (let n = 0; n < 80; n += 1) { await k.tick(); k.hours(12); }
+    const open = (await k.state())!.pieces.filter(
+      (p) => p.scripting?.status === "open");
+    expect(open.length).toBeGreaterThan(0);
+    const all = (await k.msgs()).map((m) => m.en);
+    expect(all.filter((t) => /still with our team/.test(t))).toEqual([]);
+    expect(all.filter((t) => /not approved in time/.test(t)).length)
+      .toBeGreaterThan(0);
+  });
