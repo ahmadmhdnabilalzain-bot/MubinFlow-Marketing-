@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T12:07Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T12:37Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,33 +91,33 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 12:07Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 12:37Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:17Z: "expecting all 5 tasks to be done fully the way i
-  requested" (5eg). 10:00Z: "Progress on step 2?": told what is done and
-  the six open points. ASKED: one Fable session that only reads? No
-  answer; don't act, don't repeat.
+  requested" (5eg). 12:36Z: "Update": told all. ASKED: one Fable session
+  that only reads? No answer; don't act, don't repeat.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
 - core: closed-loop 6028895b (push Q), a BASE: the lead's whole host-prod
-  run on it is green (1239 passed, 4 skipped); GitHub's 52103773519 runs,
-  one red: packages/road, two alarms instead of one (proof worker).
-- R, being joined: approved-stamp b83e25ac, second-read 24e09573,
-  seen-words b0abd102, talks-release 59af8ada, contact-check 97161b97;
-  waits for concept 1e3a9712 + read-back 87e811a8 as one hash and for
-  app-core-join 3610b25c (host-prod on it runs here).
-- NEXT, YES: approved-stamp b0aa8b79.
-- MONEY, one hand (lost-answer): one joined hash on Q coming; told-walk
-  673d5ea9 is built on it and comes after it.
-- NEVER to core: what carries 9b9953d2; one-row-n 80ecf4b7, a32916cb;
-  page-fresh 70d3af48.
-- WITH READERS: one-row-n 03d2e20d; page-fresh 7b8be90d; talks-k-person
-  8eeffab8; talks-release 636215ac (films nobody watched).
-- MENDING: silent-judge joins P (many wait for it); silent-social age and
-  film rows; told-walk, one gap; doors, a promised time missed;
-  site-film-row; ads orders; spawn-limit; floor-clock.
-- PROOF: w-prove 34116252; the rig's host road: 21 sends each, 0 rows.
+  run is green (1239). GitHub's 52103773519: two real reds, packages/road
+  (two alarms, proof worker) and talk-floor-clock (one-row-n's hand); the
+  other reds are the time guard, mended in R.
+- R, local d5b35149, up when types are 0: approved-stamp bbca39fd,
+  second-read 24e09573, seen-words b0abd102, talks-release 636215ac,
+  contact-check 97161b97, page-fresh 7b8be90d, concept 1e3a9712 +
+  read-back 87e811a8, one-row-n 03d2e20d.
+- S, first: one-row-n 24df487e (lock + app-core-join 3610b25c, both green).
+- WITH READERS: lost-answer 2bb77076 (all money); page-fresh 1fb6cb6d;
+  talks-k-person 8c279303; one-row-n 24df487e.
+- MENDING: silent-judge e2e0a9ff, NO: third ask, catches; silent-social
+  f2864d79, age; card-release (a go-on on a refused prompt does nothing);
+  ads orders (YouTube preview, day 35); approved-stamp, rows close;
+  talks-release wording; ticket-promise, one line; site-film-row;
+  spawn-limit; told-walk 673d5ea9, one gap, after the money.
+- NEVER to core: what carries 9b9953d2 without e2e0a9ff's undoing;
+  one-row-n 80ecf4b7, a32916cb; page-fresh 70d3af48.
+- PROOF: w-prove 34116252; the media rig runs on 2bb77076.
 - After step 2: fourth-join 2d2dcba2 (clash map; add w-road-documents and
-  w-two-lanes); task 4, every-task 4c2ae234.
+  w-two-lanes 54b4740e); task 4, every-task 4c2ae234.
 Never `w-talks-d` 8a7df82c, never talks-l9 e6a5ca43 (it breaks the
 late-photo ruling: fourth merge, its last words say how).
 Fourth merge, new: the adjustment calls of build-review have no caller.
