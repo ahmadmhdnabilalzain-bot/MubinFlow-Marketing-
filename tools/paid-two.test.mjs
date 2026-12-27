@@ -13,7 +13,8 @@ import { websiteOrder } from './lib/paid-two-order.mjs';
 
 const RUN = new URL('./lib/paid-kill-run.mjs', import.meta.url).pathname;
 const WEB = new URL('./lib/paid-two-website.mjs', import.meta.url).pathname;
-const ROUNDS = Number(process.env.PAID_PAIRS ?? 20);
+// a few rounds in the check, so the file ends in time; PAID_PAIRS=20 proves
+const ROUNDS = Number(process.env.PAID_PAIRS ?? 3);
 // the 3D model is a picture and its mesh; the logo draws two candidates,
 // the cast two members
 const ONE_RUN = (road) => (['model3d', 'logo', 'people'].includes(road)

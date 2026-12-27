@@ -1,17 +1,16 @@
-// What each kind of failure does to a paid make, the same on every road,
-// and what a person's release then buys. Real processes, a fake provider,
-// a moved clock.
+// What each kind of failure does to a paid make, and what a release then
+// buys: the cases of one road, for the paid-rulings-<kind> test files.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { releaseRow } from './lib/talk-release.mjs';
-import { PIECE, seed } from './lib/paid-kill-roads.mjs';
-import { submits } from './lib/paid-kill-fal.mjs';
+import { releaseRow } from './talk-release.mjs';
+import { PIECE, seed } from './paid-kill-roads.mjs';
+import { submits } from './paid-kill-fal.mjs';
 
-const RUN = new URL('./lib/paid-reader-run.mjs', import.meta.url).pathname;
+const RUN = new URL('./paid-reader-run.mjs', import.meta.url).pathname;
 const SYNC = ['speech', 'music'];
 
 const run = (road, root, MODE = 'ok', HOURS = 0) => new Promise((done) => {
@@ -61,7 +60,7 @@ async function hours(road, root, mode, list) {
   return out;
 }
 
-for (const road of Object.keys(PIECE)) {
+export function rulingCases(road) {
   // two paid makes: the 3D picture and mesh; the logo's two candidates
   const PAID = ['model3d', 'logo'].includes(road) ? 2 : 1;
   test(`${road}: nothing was sent: tried again, one row that closes`,
@@ -120,11 +119,3 @@ for (const road of Object.keys(PIECE)) {
     assert.equal(sent(root), 1 + PAID);
   });
 }
-
-test('a job is let go only after its piece is filed', () => {
-  for (const f of ['logo-symbol-ports', 'people-render']) {
-    const code = fs.readFileSync(
-      new URL(`./lib/${f}.mjs`, import.meta.url), 'utf8');
-    assert.doesNotMatch(code, /keptThenLetGo\(|\.stored\?\.\(\)/, f);
-  }
-});

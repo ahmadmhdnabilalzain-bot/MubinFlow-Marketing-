@@ -81,6 +81,7 @@
   "tools/lib/ledger-digest.mjs",
   "tools/lib/made-talk.mjs",
   "tools/lib/make-talk.mjs",
+  "tools/lib/paid-call.mjs",
   "tools/lib/people-shoot.mjs",
   "tools/lib/people-store.mjs",
   "tools/lib/rule-talks.mjs",
