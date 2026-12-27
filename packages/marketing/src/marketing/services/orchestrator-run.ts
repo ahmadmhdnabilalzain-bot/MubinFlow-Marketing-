@@ -56,14 +56,12 @@ async function budgetOk(p: Ports, d: Deps, client: string,
 
 /** The runs made for the tasks of a period: the bound counts these. */
 export async function countRuns(p: Ports, client: string, period: string):
-  Promise<number> {
+  Promise<number | "unread"> {
   const t = await marketingKeptAll(p.store, client, "task",
     (x) => x.period === period);
   const r = await marketingKeptAll(p.store, client, "agent-run");
   // unread: the bound cannot be judged, so nothing runs; the row tells
-  if (t.is === "unread" || r.is === "unread") {
-    return Number.MAX_SAFE_INTEGER;
-  }
+  if (t.is === "unread" || r.is === "unread") return "unread";
   const ids = new Set(t.records.map((x) => x.record.id));
   return r.records.filter((x) => ids.has(x.record.task)).length;
 }
@@ -171,12 +169,17 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   }
   // a step on another period's document is held to that period too
   const own = o.task.period;
+  const inOwn = await countRuns(p, v.client, own!);
+  const inView = own === v.period ? inOwn
+    : await countRuns(p, v.client, v.period);
+  // uncountable is not full: nothing runs, and only the unread row tells
+  if (inOwn === "unread" || inView === "unread") return "stopped";
   if (ceiling !== undefined && await marketingCeilingStops(p.store,
-    v.client, own!, await countRuns(p, v.client, own!) + reserved,
-    ceiling, o.task.artifact, now.instant)) return "bound";
-  if (await countRuns(p, v.client, v.period) + reserved >= limit
+    v.client, own!, inOwn + reserved, ceiling, o.task.artifact,
+    now.instant)) return "bound";
+  if (inView + reserved >= limit
     || ceiling === undefined && own !== v.period
-      && await countRuns(p, v.client, own!) + reserved >= limit) {
+      && inOwn + reserved >= limit) {
     if (!quiet) await p.notify.put(v.client, { to: { kind: "operator" },
       kind: "operator-advice", refersTo: [marketingKeyedId("bound",
         v.client, v.period)],
