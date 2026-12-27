@@ -6,9 +6,9 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { tempDir } from './lib/cards-test-kit.mjs';
+import { tempDir } from './cards-test-kit.mjs';
 
-const repo = path.resolve(import.meta.dirname, '..');
+const repo = path.resolve(import.meta.dirname, '../..');
 const dir = tempDir('paid-walk-');
 fs.mkdirSync(path.join(dir, 'bin'));
 fs.writeFileSync(path.join(dir, 'bin', 'claude'), `#!/bin/sh

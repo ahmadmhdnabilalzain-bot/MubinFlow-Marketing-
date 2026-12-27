@@ -1,4 +1,4 @@
-// One real command of a walked run (paid-walk.test.mjs): `card` the card
+// One real command of a walked run (lib/paid-walk-kit.mjs): `card` the card
 // preview, `social` one social picture through its loop, `site` the
 // website concept pictures step. Only the model command and the network
 // are stand-ins; the paid doors are the product's own.

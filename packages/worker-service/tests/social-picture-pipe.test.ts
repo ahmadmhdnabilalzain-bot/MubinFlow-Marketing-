@@ -107,9 +107,13 @@ describe("a look on a 540 px frame", () => {
   const src = marketingFromRgba8(W, W, px);
   it("runs in under a second", () => {
     applyLook(src, "halftone-generator");
+    // the processor time the look itself takes: a busy machine stretches
+    // the clock, not this
+    const from = process.cpuUsage();
     const a = applyLook(src, "halftone-generator");
+    const used = process.cpuUsage(from);
     expect(a.ok).toBe(true);
-    if (a.ok) expect(a.ms).toBeLessThan(1000);
+    expect((used.user + used.system) / 1000).toBeLessThan(1000);
   });
   it("refuses a look that is not in the set", () => {
     expect(applyLook(src, "no-such-look").ok).toBe(false);
