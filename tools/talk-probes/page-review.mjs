@@ -91,7 +91,7 @@ export function world({ stands = false } = {}) {
       const built = () => fs.readFileSync(path.join(dir, 'build',
         'index.html'), 'utf8');
       return { text: JSON.stringify({ met: !walking() || seesNew(built()),
-        words: 'Read.' }) };
+        seen: true, words: 'Read.' }) };
     }
     const letters = /websites, ([A-Z, ]+), each/.exec(q.task)[1].split(', ');
     const own = q.files.find((f) => f.bytes.toString() === 'ours')

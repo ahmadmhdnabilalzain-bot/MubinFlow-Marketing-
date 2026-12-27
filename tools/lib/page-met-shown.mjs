@@ -1,14 +1,31 @@
 // The pictures the repair's question carries: every changed view, as it was
-// and is, with what a pointer or an opening newly brings up, six views to
-// an ask, and every changed picture file.
+// and is, with what a pointer or an opening newly brings up, and every
+// changed picture file, in as many asks as they need.
 import fs from 'node:fs';
 
-// the changed views one ask carries; the rest go in further asks
+// the changed views and the pictures one ask carries at most
 const SHOWN = 6;
+const MOST = 20;
 
-const inSixes = (list) => Array.from(
-  { length: Math.ceil(list.length / SHOWN) },
-  (_, i) => list.slice(i * SHOWN, (i + 1) * SHOWN));
+const cut = (list) => Array.from({ length: Math.ceil(list.length / MOST) },
+  (_, i) => list.slice(i * MOST, (i + 1) * MOST));
+
+/** The units (a view's pictures, or one file's) packed into asks. */
+function packed(units) {
+  const asks = [];
+  let views = 0;
+  for (const piece of units.flatMap(cut)) {
+    const last = asks.at(-1);
+    if (!last || views === SHOWN || last.length + piece.length > MOST) {
+      asks.push([...piece]);
+      views = 1;
+    } else {
+      last.push(...piece);
+      views += 1;
+    }
+  }
+  return asks.length ? asks : [[]];
+}
 
 const picture = (name, shot) => ({ name, bytes: fs.readFileSync(shot) });
 
@@ -22,6 +39,5 @@ export function batchesOf({ was, now, views, files }) {
     ['now', now]].filter(([, at]) => at?.views[k]?.shot).map(([when, at]) =>
     picture(`${when} ${k}.png`, at.views[k].shot)), ...states(k)])
     .filter((x) => x.length);
-  const batches = [...inSixes(shots).map((x) => x.flat()), ...inSixes(files)];
-  return batches.length ? batches : [[]];
+  return packed([...shots, ...files.map((f) => [f])]);
 }
