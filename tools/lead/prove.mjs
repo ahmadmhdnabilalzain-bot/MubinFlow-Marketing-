@@ -15,7 +15,8 @@ import { runPart } from './prove-run.mjs';
 import { tableOf, todoDrift } from './prove-table.mjs';
 
 const git = (cwd, ...a) =>
-  execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
+  execFileSync('git', a, { cwd, encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
 export function argsOf(argv) {
   const flag = (name) => {

@@ -21,7 +21,8 @@ export function tableOf(hash, rows, known = rows.length) {
     .join('\n');
 }
 
-const MARK = '(\\.todo\\(|todo:)';
+// a test's own mark, never a field that happens to be called todo
+const MARK = '(test|it|describe)(\\.todo\\(|\\(.*[{] *todo:)';
 
 /** The todo lines of `ref`, as `file: line`. */
 export function todosAt(root, ref) {
