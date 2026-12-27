@@ -316,7 +316,7 @@ function copyReviewRoad() {
   const road = { file, asked: [], made: [], clean: false, text: 'b' };
   const page = () => ({ name: 'B', en: { english: road.text, heading: 'H' } });
   const io = { home: { rows: file, job: JOB },
-    ask: async () => (road.clean ? '## B\nSCORE: 95/100\nfine'
+    ask: async () => (road.clean ? '## B\nSCORE: 95/100\n1. A small thing.'
       : `## B\nSCORE: 71/100\n1. ${FINDING}`),
     rewrite: async (_name, why) => {
       road.made.push(why);
