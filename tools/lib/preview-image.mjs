@@ -195,9 +195,12 @@ export async function makeImage(i, d = {}) {
   // the piece is the place and take, never the words; the paid key holds
   // the order as well, so a worded place is enough
   const piece = i.place ?? placeNow() ?? slotPlace();
+  if (!piece) {
+    throw new Error('a preview picture names its place and take: none was '
+      + 'given, so nothing was sent');
+  }
   const ctx = { ...await contextOf(d, seen), planId: i.planId,
-    jobs: paidJobsDir(), ...(piece ? { piece } : {}),
-    ...(i.work ? { work: i.work } : {}) };
+    jobs: paidJobsDir(), piece, ...(i.work ? { work: i.work } : {}) };
   let stored;
   // the caller's context stays whole: its job, step and service (4tz)
   const u = await import('./usage.mjs');

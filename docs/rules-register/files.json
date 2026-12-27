@@ -27340,7 +27340,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/form-kit.ts",
-    "packages/host-prod/tests/team-kit.ts"
+    "packages/host-prod/tests/read-back-intake-gone.test.ts"
    ]
   },
   {
@@ -33257,7 +33257,7 @@
   },
   {
    "id": "packages/media-gen/src/matte-runpod.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** Whose film it is: one client never collects another's. ",
@@ -33648,7 +33648,7 @@
   },
   {
    "id": "packages/media-gen/src/queue-film.ts",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// only to the hosts the spec names, never to the film's ",
@@ -33781,7 +33781,7 @@
   },
   {
    "id": "packages/media-gen/src/runpod-studio-film.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// /run once and never again, GET /status/{id} with a ",
@@ -34070,7 +34070,7 @@
   },
   {
    "id": "packages/media-gen/src/types.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "/** Limits the pages do not give, set by the host from a ",

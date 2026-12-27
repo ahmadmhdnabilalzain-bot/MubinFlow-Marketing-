@@ -9,7 +9,8 @@ import {
   changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
   unchanged,
 } from "./stops";
-import { clearMatter, FREES, freed, stoppedMatter } from "./team-matter";
+import { clearMatter, FREES, spendMark, stoppedMatter }
+  from "./team-matter";
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -231,7 +232,7 @@ async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
   // an answered talk, or the matter marked done, ends the rest
   const answered = await talkAnswered(e, o.client, since)
-    || await freed(e, matterKey(o), since);
+    || await spendMark(e, matterKey(o), at);
   let go = answered || Date.parse(at) >= due;
   // after a week of rest, only a change is worth paying for again
   if (go && !answered && await unchanged(e, o.client,
