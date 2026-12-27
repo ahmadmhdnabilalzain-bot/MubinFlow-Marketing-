@@ -48,7 +48,8 @@ function wait(c, cr, seat, why) {
   gateRow({ file: c.file, job: c.jobNumber, seat, clock: true,
     matter: reviewMatter(cr.round),
     why: `round ${cr.round} of the change: ${why}. It is asked again.` });
-  return { ok: true, note: `change-round: ${why}` };
+  return { ok: false, code: 'not-connected',
+    message: `change-round: ${why}` };
 }
 
 async function talkOf(c, w, round) {
