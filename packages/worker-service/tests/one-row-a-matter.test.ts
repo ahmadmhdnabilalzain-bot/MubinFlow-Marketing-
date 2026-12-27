@@ -3,9 +3,10 @@
 // answered and the newest reason. Never a second row.
 import { describe, expect, it } from "vitest";
 import {
-  marketingAnswerAlarm, marketingMemoryStore, marketingRound,
+  marketingAnswerAlarm, marketingHeldAlarm, marketingMemoryStore,
+  marketingRound,
 } from "@payroll/marketing/marketing";
-import { carried, holdRun } from "../src/order-held";
+import { carried, closeAnswered, holdRun } from "../src/order-held";
 import type { OrderRecord } from "../src/order-kind";
 import type { JobEnv } from "../src/jobs";
 
@@ -24,8 +25,9 @@ function world() {
     const l = await store.list(C, "alarm");
     return l.ok ? l.records.map((x) => x.record) : [];
   };
-  const goOn = async (day: number) => {
-    const [row] = await rows();
+  const goOn = async (day: number, matter?: string) => {
+    const row = (await rows()).find((a) => !a.answer && !a.closedAt
+      && (matter === undefined || a.matter === matter));
     expect(await marketingAnswerAlarm(store, C, "talk-held", row!.subject,
       at(day), "account-manager", { kind: "action", words: "Go on.",
         // the round of the row as it is read
@@ -37,7 +39,12 @@ function world() {
     holdRun(e, C, "o1", rec, { ok: false, code: "held", message: "",
       held: matters.map((matter) => ({ order: "o1", matter, why,
         at: at(day) })) }, at(day));
-  return { hold, holdOf, rows, goOn, rec };
+    const passed = (day: number) => closeAnswered(e, C, "o1", at(day));
+  /** A row as it was stored before rows named their matter. */
+  const old = (matter: string, day: number) => marketingHeldAlarm(store, C,
+    `run o1 ${matter} ${at(day)}`, "job o1", "job o1: silent", at(day),
+    "run");
+  return { hold, holdOf, rows, goOn, rec, passed, old };
 }
 
 describe("a matter that keeps failing", () => {
@@ -73,7 +80,8 @@ describe("a matter that keeps failing", () => {
       await w.hold(n * 3 + 1, "silent");
     }
     await w.goOn(14);
-    await w.holdOf(15, []);
+    // the step ran and passed
+    await w.passed(15);
     await w.hold(25, "a new fault");
     const open = (await w.rows()).filter((a) => !a.closedAt);
     expect(open.map((a) => a.figures)).toEqual(["job o1: a new fault"]);
@@ -93,4 +101,29 @@ describe("a matter that keeps failing", () => {
         expect(row!.matter).toBe(h.matter);
       }
     });
+
+  it("keeps the row of a matter a part report does not name", async () => {
+    const w = world();
+    await w.holdOf(1, ["shot/a", "shot/b"]);
+    for (let n = 1; n <= 3; n++) {
+      await w.goOn(n * 3, "shot/b");
+      // the run stops at a, before it comes to b again
+      await w.holdOf(n * 3 + 1, ["shot/a"]);
+      expect((await w.rows()).filter((a) => a.closedAt)).toEqual([]);
+      await w.holdOf(n * 3 + 2, ["shot/a", "shot/b"]);
+    }
+    const b = (await w.rows()).filter((a) => a.matter === "shot/b");
+    expect(b).toHaveLength(1);
+    expect(b[0]!.figures).toContain("Answered 3 times");
+  });
+
+  it("finds a row stored without its matter by its name", async () => {
+    const w = world();
+    await w.old("shot/a", 1);
+    await w.old("shot/a big", 1);
+    await w.holdOf(2, ["shot/a"]);
+    expect(await w.rows()).toHaveLength(2);
+    expect(w.rec.held![0]!.alarm)
+      .toBe("run o1 shot/a 2027-01-01T09:00:00.000Z");
+  });
 });
