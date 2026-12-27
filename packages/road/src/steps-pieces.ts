@@ -9,6 +9,7 @@ import { operatorLimits } from "./open-client";
 import { asAgent, drain, openService } from "./figures";
 import { enterPiece, stateVerdict } from "./pieces";
 import type { Road } from "./road";
+import { pgRecords } from "../../host-prod/src/kv";
 
 export async function makeMedia(r: Road) {
   const p: any = await makePicture(r.w, r.client, "piece-picture-1");
@@ -198,9 +199,15 @@ export async function silenceReleases(r: Road) {
   await twoWorkers(r, "due-3");
   const a: any = await w.ports.store.get(client, "action",
     r.pieces[3]!.action.id);
-  // the three films' own actions were left unanswered too: released by
-  // the same rule, and not sent before their slots
-  expect(rep.pieces).toHaveLength(4);
+  // the three films' own actions were left unanswered too: watched, they
+  // are released by the same rule and not sent before their slots; watched
+  // by nobody, each waits with an open row on our team's page
+  expect(rep.pieces).toHaveLength(r.watched ? 4 : 1);
+  const rows = (await pgRecords(w.h.db, w.h.time.iso).list<{ kind: string;
+    status: string }>("senior-queue", client))
+    .map((x) => x.value).filter((x) =>
+      x.kind === "film-unwatched" && x.status === "open");
+  expect(rows).toHaveLength(r.watched ? 0 : 3);
   expect(rep.pieces).toContainEqual(expect.objectContaining({ client,
     action: r.pieces[3]!.action.id, window: 48 }));
   expect(a.record.allowedBy).toEqual({ by: "silence-rule", setting:

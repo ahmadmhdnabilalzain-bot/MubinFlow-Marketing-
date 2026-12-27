@@ -1,5 +1,6 @@
 // A rig for the social month (LEDGER 4wm): a paid order on fake
 // makers, a clock the test moves, and the messages it queued.
+import { alarmStore } from "./social-alarm-store";
 import { JOBS } from "../src/jobs-table";
 import { socialOrderJobs } from "../src/social-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
@@ -121,14 +122,24 @@ export function monthRig(o: Kit) {
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: ports } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async (_c: string, col: string) => col === "settings"
-        && o.settings ? o.settings() : { ok: false },
+      store: alarmStore({ settings: o.settings,
         list: async () => ({ ok: true, records: [] }),
         acquireRunLease: async () => ({ ok: true }),
         renewRunLease: async () => ({ ok: true }),
-        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+        releaseRunLease: async () => ({ ok: true }) }) } } } as never;
   const row = JOBS.find((j) => j.id === "social-order")!;
-  return { rec, facts, calls, acts, ports,
+  const store = (e as { host: { ports: { store: ReturnType<
+    typeof alarmStore> } } }).host.ports.store;
+  /** The held row a piece waits on. */
+  const heldRow = async (piece: string) => {
+    const kept = await rec.get<Kept>("social-order", "demo-bakery/o1");
+    const note = kept!.pieces.find((p) => p.id === piece)!.talkHeld![0]!;
+    const got: any = await store.get("demo-bakery", "alarm",
+      `talk-held/${note.alarm}`);
+    return got.record as { subject: string; figures: string;
+      closedAt?: string };
+  };
+  return { heldRow, rec, facts, calls, acts, ports,
     now: () => new Date(t).toISOString(),
     tick: () => socialOrderJobs(e, row, "demo-bakery",
       new Date(t).toISOString(), "Asia/Dubai"),

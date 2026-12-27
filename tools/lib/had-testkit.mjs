@@ -49,6 +49,11 @@ export const seatsSay = { mode: undefined, asked: 0, walk: false };
  * of the review a finding of `kind`, its quote the sentence itself. `kind`
  * may name each sentence's own kind; one it does not name is hard, and
  * 'none' finds no fault. undefined for any other ask. */
+/** True where a walk needs the probe's finding to be one of taste, so that
+ * a "stands" may end it: the lift walk, and the late yes of a release. */
+export const tasteCase = () => seatsSay.walk
+  || /^(late|quiet)/.test(process.env.TALK_PLANT ?? '');
+
 /** A sentence that finds no fault: a real seat marks it "none". */
 const PRAISE = /^(read|the hook works well|الافتتاحية جميلة)$/i;
 

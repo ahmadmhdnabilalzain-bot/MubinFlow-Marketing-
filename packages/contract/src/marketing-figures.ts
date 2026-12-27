@@ -236,6 +236,9 @@ const AlarmRow = z.strictObject({
   piece: text(1, 120).optional(),
   /** The job the subject belongs to; absent where it has none. */
   jobNumber: MarketingJobNumber.optional(),
+  /** The order the row is about, or a name of one of its jobs: an answer
+   * on it wakes that order. */
+  order: text(1, 100).optional(),
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),
@@ -248,6 +251,8 @@ const AlarmRow = z.strictObject({
   /** The date a "new date" row offers. */
   offered: Timestamp.optional(),
   goOns: z.int().min(1).optional(),
+  // an order's row known to buy nothing: words alone release it
+  byWords: z.literal(true).optional(),
   /** What the row held before the client asked again, newest first. */
   askings: z.array(z.strictObject({ at: Timestamp, until: Timestamp,
     figures: text(1, 400), words: z.string().min(1).optional(),

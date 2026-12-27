@@ -1,4 +1,5 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
+import { marketingAlarmTask } from "./orchestrator-figures";
 import type { MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingCeilingStops } from "./run-ceiling";
@@ -21,6 +22,7 @@ import {
 } from "./orchestrator-tasks";
 import {
   marketingKeepRun, marketingRunInstant, marketingRunStarted,
+  marketingTalkUnpaid,
   marketingTellOnce as tellOnce,
 } from "./orchestrator-keep";
 import {
@@ -116,7 +118,8 @@ export async function marketingTakeUp(p: Ports, d: Deps, client: string,
   if (p.runner.collect === undefined) return n;
   const l = await marketingKeptAll(p.store, client, "task",
     (x) => x.state === "running"
-      && (x.period === period || x.artifact === "consult"));
+      && (x.period === period || x.artifact === "consult"
+        || marketingAlarmTask(x)));
   // unread: counted here, told by the walk
   if (l.is === "unread") return n;
   for (const t of l.records) {
@@ -231,6 +234,7 @@ export async function marketingStepPaid(p: Ports, d: Deps,
     "payment", at);
   w.stopped.push({ task: task.id, why: g.reason });
   await tellOnce(p, task.client, task.id, "unpaid", since);
+  await marketingTalkUnpaid(p, task, g.reason);
   return false;
 }
 

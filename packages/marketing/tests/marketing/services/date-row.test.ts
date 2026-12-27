@@ -193,7 +193,7 @@ it("a day another piece of the platform holds is refused", async () => {
     id: "22222222-2222-4222-8222-222222222222", dueAt: SET_UTC,
     undated: undefined } as never);
   const out = await w.say({ date: "2027-10-05T19:00:00+04:00" });
-  expect(out).toMatchObject({ ok: false, kept: true });
+  expect(out).toMatchObject({ ok: false, noted: true });
   expect(!out.ok && out.why).toContain("already has a piece");
   expect((await w.row()).closedAt).toBeUndefined();
   expect((await w.row()).noted!.at(-1)!.words).toBe("Looked at it.");

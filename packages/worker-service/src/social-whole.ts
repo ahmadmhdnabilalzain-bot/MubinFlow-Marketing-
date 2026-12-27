@@ -15,6 +15,8 @@ export function notWhole(p: SocialPiece): string | null {
       && f.frames !== 0 && f.lengthMs !== 0;
     if (!there) return `the film is not there: ${
       f?.error || "no film file was made"}`;
+    const short = (f.missing ?? []).filter((x) => !f.without?.includes(x));
+    if (short.length) return `the film waits for its ${short.join(", ")}`;
     // a reel that speaks is not finished without its voice
     const lost = f.steps?.dialogue?.made?.error;
     return lost ? `the spoken take is not there: ${lost}` : null;
