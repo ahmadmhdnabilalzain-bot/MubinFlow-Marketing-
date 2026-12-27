@@ -80,13 +80,17 @@ export async function layoutReasons(w, languages = languagesOf(),
 
 /** `lay({ c, o, id, w, art, dir })`: designs the piece or throws with
  * the reasons; a piece with no design is never passed as a photo. */
-export const layoutStep = ({ designer, door, briefOf, brandFor }) =>
+export const layoutStep = ({ designer, door, briefOf, brandFor,
+  silent }) =>
   async ({ c, o, id, w, art, scenes, dir }) => {
     const brief = await briefOf(c, o);
     const r = await makeLayout({ id, w, art, scenes, dir, brief,
       brand: await brandFor(c, o), business: brief.business,
       designer: (a) => door('social-design', 'graphic-designer', c, o,
-        () => designer(a)) });
+        () => designer(a)).catch((e) => {
+        silent?.(c, o);
+        throw e;
+      }) });
     if (!r.ok) throw new Error(`${id}: the design was not drawn: ${
       r.reasons.join('; ')}`);
     return r;

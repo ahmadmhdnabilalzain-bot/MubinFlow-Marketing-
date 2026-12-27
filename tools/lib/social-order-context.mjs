@@ -12,7 +12,7 @@ import { byPieceAgents } from './action-steps.mjs';
 import { carryRetrieved } from './plan-trace-seams.mjs';
 import { defaultBrand } from './social-design-spec.mjs';
 import { socialMemory } from './social-order-memory.mjs';
-import { inTerms } from './social-order-terms.mjs';
+import { inTerms, noTry } from './social-order-terms.mjs';
 import { signedWriter } from './social-writer-seat.mjs';
 import { keepsForm } from './social-month-forms.mjs';
 import { gateCopy, writeBrief } from './social-order-text.mjs';
@@ -84,7 +84,10 @@ export function contextDoors(k) {
   const langsOf = async (c, o) => languagesOf(await briefOf(c, o));
   // every answer of the writer passes this: the order's languages only
   const gated = async (c, o, w) => gateCopy(w, await langsOf(c, o));
-  const lay = designer && layoutStep({ designer, door, briefOf, brandFor });
+  // the writer's kept words are not used up by a silent designer
+  const lay = designer && layoutStep({ designer, door, briefOf, brandFor,
+    silent: (c, o) => noTry(path.join(jobDir(jobsRoot, jobOf(o)),
+      'words')) });
   const tagged = makeTagged({ hashtags, agents, door, briefOf,
     catalogue });
   // the order's talks between our agents, kept with its work, and the
