@@ -29,7 +29,10 @@ export type MarketingJobEnv = { store: MarketingStore; now: () => string;
   stands?: (client: string, job: string) => Promise<string | undefined>;
   /** Our own site only: the version the owner passed beside the sector's
    * references. Their pass answers for the floor verdicts of it. */
-  ownerPassed?: number };
+  ownerPassed?: number;
+  /** The order's approval no longer counts for its newest build: one
+   * given no later than this is not "already approved". */
+  voidedAt?: string };
 type Env = MarketingJobEnv;
 type By = MarketingJobBy;
 type Key = MarketingStepKey;
