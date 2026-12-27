@@ -89,7 +89,7 @@ test('a floor piece: released by its verdict, its maker asked',
     let talk;
     w.step(async () => { talk ??= await floorPiece(w); });
     assert.equal(await w.tick(0), 'held');
-    await w.answer((await w.alarms())[0].subject, true);
+    await w.answer((await w.alarms())[0].subject);
     w.step(async () => {});
     await w.tick(1);
     assert.equal(asked, 1);
@@ -104,7 +104,7 @@ test('a floor piece its maker still refuses raises a new alarm',
     let talk;
     w.step(async () => { talk ??= await floorPiece(w); });
     await w.tick(0);
-    await w.answer((await w.alarms())[0].subject, true);
+    await w.answer((await w.alarms())[0].subject);
     w.step(async () => {});
     assert.equal(await w.tick(1), 'held');
     assert.ok(held(talk()));
