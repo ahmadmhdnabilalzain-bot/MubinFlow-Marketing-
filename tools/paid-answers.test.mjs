@@ -30,8 +30,13 @@ const model = a[a.indexOf("--model") + 1];
 let inp = "";
 process.stdin.on("data", (d) => (inp += d));
 process.stdin.on("end", () => {
-  if (inp.includes("SILENT") && !fs.existsSync(${JSON.stringify(path.join(
-    dir, 'back'))})) process.exit(1);
+  const away = !fs.existsSync(${JSON.stringify(path.join(dir, 'back'))});
+  if (away && inp.includes("SILENT")) process.exit(1);
+  if (away && inp.includes("MUTE")) {
+    console.log(JSON.stringify({ type: "result", is_error: true,
+      result: "no answer", session_id: "s", usage: {} }));
+    return;
+  }
   fs.appendFileSync(${JSON.stringify(calls)}, "x");
   const n = fs.readFileSync(${JSON.stringify(calls)}, "utf8").length;
   const said = JSON.parse(inp).message.content.at(-1).text;
@@ -240,11 +245,13 @@ test('two asks at once: what one refuses is its own, not the other\'s',
 
 test('a seat with no answer is no try: no row, asked again, then read',
   async () => {
-    const one = () => command(() => ask({ task: 'SILENT bakery.' }));
-    for (let n = 0; n < 4; n += 1) {
-      await assert.rejects(one(), { noAnswer: true });
+    const asks = ['SILENT bakery.', 'MUTE bakery.'].map((task) =>
+      () => command(() => ask({ task })));
+    for (const one of asks) {
+      for (let n = 0; n < 4; n += 1) {
+        await assert.rejects(one(), { noAnswer: true });
+      }
     }
     fs.writeFileSync(path.join(dir, 'back'), '');
-    const [n] = await spent(one);
-    assert.equal(n, 1);
+    for (const one of asks) assert.equal((await spent(one))[0], 1);
   });

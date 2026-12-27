@@ -211,6 +211,10 @@ async function asked(s, dir, print, pay, how, question, task) {
     else refuse(entry);
     throw e;
   }
+  if (got?.is_error) {
+    entry.undo();
+    return plain(got);
+  }
   // an answer that came and is refused counts, whether the check says no
   // or throws: only a run that died is left as sent
   let good = false;
