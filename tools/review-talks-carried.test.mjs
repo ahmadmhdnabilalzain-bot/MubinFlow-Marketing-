@@ -3,12 +3,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clearCarried } from './lib/app-look/carried.mjs';
-import { had, toTalk } from './lib/had-testkit.mjs';
+import { had, lifting, toTalk } from './lib/had-testkit.mjs';
 import { FORM } from './lib/talk-say.mjs';
 import { HOLDS, upSeats } from './lib/talk-seats.mjs';
 import { noes } from './lib/talk-standin.mjs';
 
-const seats = () => upSeats(async (_role, task) => (task.startsWith(HOLDS)
+/** A clipped picture is a fault of the crop. */
+const CLIPPED = { 'It is still clipped': 'crop' };
+const seats = () => upSeats(async (_role, task) => lifting(task, CLIPPED)
+  ?? (task.startsWith(HOLDS)
   ? noes(task, 'It is still clipped.') : task.includes(FORM.confirm)
   ? '{"settled":true,"words":"It reads whole now."}'
   : /"stands"/.test(task) ? toTalk(task, 'It stays held.')

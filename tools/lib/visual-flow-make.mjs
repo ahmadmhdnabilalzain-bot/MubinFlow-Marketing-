@@ -219,7 +219,9 @@ export async function makeDoc(w, artifact, first, base, deps) {
         // after a second stop, which is final
         const up = raised ? {} : await talk.spent(life.signer, doc);
         if (!up.ruler || read.why.startsWith('make-second-stop:')) {
-          return { runs, why: up.why ?? read.why };
+          // a second stop is final and says so, whatever was ruled
+          return { runs, why: read.why.startsWith('make-second-stop:')
+            ? read.why : up.why ?? read.why };
         }
         raised = true;
         life = { ...life, signer: up.ruler };

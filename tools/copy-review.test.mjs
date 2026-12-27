@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { editedPage, editFiled } from './lib/copy-edits.mjs';
 import { reviewPages, reviewBlocked, scoresIn } from './lib/copy-review.mjs';
-import { had, ruled as ruling } from './lib/had-testkit.mjs';
+import { had, lifting, ruled as ruling }
+  from './lib/had-testkit.mjs';
+
+/** A page's prose scored low, and what only reports on it. */
+const PROSE = { x: 'style', y: 'style', '## A': 'none', '## B': 'none',
+  '1: not, the page is unchanged': 'style', '1: mended': 'none' };
 
 const page = (name, english) => ({ name, en: { english, heading: 'H' } });
 const edit = { page: 'B', from: 'and reels', to: '', why: 'not built' };
@@ -89,7 +94,8 @@ test('a refused rewrite is recorded and the other pages still go',
       ask: async () => '## A\nSCORE: 50/100\n1. x\n## B\nSCORE: 60/100\n1. y',
       confirm: async (pages) => pages.map((p) => `## ${p.name}\n1: ${
         p.name === 'A' ? 'not, the page is unchanged' : 'mended'}`).join('\n'),
-      rule: async () => ruling('The page stands until its facts are filed.'),
+      rule: async (_who, task) => lifting(task, PROSE)
+        ?? ruling('The page stands until its facts are filed.'),
       have: async () => had('I have the ruling.'),
       rewrite: async (name) => {
         if (name === 'A') throw new Error('still wrong after 2 repairs');

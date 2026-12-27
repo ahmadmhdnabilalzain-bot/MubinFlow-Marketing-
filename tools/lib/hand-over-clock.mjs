@@ -7,7 +7,7 @@ import { withFile } from './file-lock.mjs';
 import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
 import { followRows, rewriteDue } from './hand-over-heard.mjs';
 import { unfiled } from './hand-over-round.mjs';
-import { handOvers, runHandOvers } from './hand-over.mjs';
+import { handedOver, handOvers, runHandOvers } from './hand-over.mjs';
 import { SITE_DOCS } from './site-stale.mjs';
 import { due } from './talk-due.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
@@ -55,7 +55,12 @@ function dueNow(file, at) {
   const redone = new Set((order.records ?? [])
     .filter((r) => r.kind === 'make' && r.reworked).map((r) => r.artifact));
   const had = new Set((order.talks ?? []).map((t) => t.id));
-  return [...ids, ...lost, ...handOvers(order)
+  // ruled "stands" and the two seats still silent: asked again in time, a
+  // website document's hand-over too
+  const liftOwed = (order.talks ?? []).filter((t) => t.channel
+    === 'hand-over' && wasRuled(t) && t.stands === true
+    && t.liftWaits === true).map((t) => t.id);
+  return [...ids, ...liftOwed, ...lost, ...handOvers(order)
     .filter((h) => redone.has(h.artifact) && !SITE_DOCS.includes(h.artifact))
     .map((h) => `hand-over/${h.artifact}@${h.version}>${h.reader}`)
     .filter((id) => !had.has(id))];
@@ -71,6 +76,8 @@ export async function clockHandOvers(file, job, deps = {}) {
   }
   withFile(file, () => {
     const order = readOrderFile(file);
-    if (followRows(order, job)) writeOrderFile(file, order);
+    if (followRows(order, job, handedOver(order))) {
+      writeOrderFile(file, order);
+    }
   });
 }

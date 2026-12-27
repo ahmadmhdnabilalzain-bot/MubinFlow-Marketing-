@@ -14,7 +14,7 @@ import { movedUnderAsk, movedWhy } from './handed-print.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { bodyOf, declared, modelOf, readRecord, systemText, writeRecord,
   writeReview } from '../media-review.mjs';
-import { cannotLift, findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
+import { findingsOf, FINDINGS_NOTE } from './may-lift.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
 import { openRows } from './held-rows.mjs';
@@ -33,6 +33,7 @@ import { fileGone, makeLeft, remake, roundOf }
   from './picture-remake.mjs';
 import { fileHeld, rowGone } from './held-file.mjs';
 import { refusedMatter } from './picture-client.mjs';
+import { TASTE_IS, tasteOf } from './taste-class.mjs';
 import { byRuling, freeByPhoto, holdPicture, notMet, reviewTalk, talkId,
   talksOf } from './picture-talk.mjs';
 import { spokeOf, wasRuled } from './talk-seats.mjs';
@@ -135,6 +136,7 @@ const taskOf = (order, step, version) => [
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
   FINDINGS_NOTE,
+  `If you ask for changes, end with one line {"taste":true|false}: ${TASTE_IS}`,
 ].join('\n');
 
 /** Writes a film's note if it has none; refused while the owner holds
@@ -284,10 +286,9 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   // the maker is told the reviewer's whole answer, never a selection
   const record = ok ? readRecord(r.out)
     : await recordOfReview(r, order, step, { file, jobNumber, deps });
-  const points = record ? [record.answer] : [];
+  const points = record && !ok ? [record.answer] : [];
   let talk = await reviewTalk({ file, step, made, flow, jobNumber, deps },
-    { ...r, ok, points,
-      hard: cannotLift(readRecord(r.out)?.findings) !== '' });
+    { ...r, ok, points, taste: tasteOf(r.text) });
   stampTalk(r.out, talk);
   // gone while it was reviewed: held before anything is bought or signed
   const since = gone();
@@ -304,10 +305,7 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
   }
   // what a ruling cannot lift goes the way of any returned review
   if (!ok && wasRuled(talk) && talk.state === 'confirmed'
-    && spokeOf(talk, r.version) && !(talk.stands !== false
-      && cannotLift(readRecord(r.out)?.findings))) {
-    return byRuling(ctx);
-  }
+    && spokeOf(talk, r.version)) return byRuling(ctx);
   // ruled, and not ended by both: nothing is signed and nothing remade
   if (wasRuled(talk) && !goesOn(talk)) {
     return holdPicture(ctx, talk);

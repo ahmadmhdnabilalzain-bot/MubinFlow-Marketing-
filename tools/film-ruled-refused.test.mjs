@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { TALK_FORM } from './lib/gen-loop-talk.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { partsDoors, textList } from './lib/genfilm-parts-kit.mjs';
-import { had, ruled } from './lib/had-testkit.mjs';
+import { had, lifting, ruled } from './lib/had-testkit.mjs';
 import { openRows } from './lib/held-rows.mjs';
 import { keptRecord } from './lib/genfilm-prepared-kit.mjs';
 import { peopleTalks } from './lib/people-talk.mjs';
@@ -27,6 +27,9 @@ function world({ stands = false, refuses = () => true,
   keptRecord(record);
   let rulings = 0;
   const talk = peopleTalks({ job: 'J-9', dir, ask: async (c) => {
+    // the two seats of a "stands": the refusal here is of taste
+    const lift = lifting(c.task, 'light');
+    if (lift) return { text: lift };
     if (c.task.startsWith(TALK_FORM.rule)) {
       rulings += 1;
       return { text: ruled(ORDER, stands) };

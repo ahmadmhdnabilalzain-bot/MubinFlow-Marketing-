@@ -13,7 +13,6 @@ const out = (rec) => [...rec.readerDropped, ...rec.judgeDropped]
   .map((x) => x.id);
 const count = (t, kind) => moves(t).filter((k) => k === kind).length;
 const TALK = 'INT-talk-drop/drops-1-sector-led-quality-reviewer';
-const AGAIN = 'INT-talk-drop/drops-1-again-sector-led-quality-reviewer';
 const idsOf = (rec) => drops(rec).map((t) => t.id);
 /** One card dropped, and it is in none of the six kept. */
 const stoodDropped = (rec) => {
@@ -36,14 +35,16 @@ test('an agreeing writer costs two calls, and the drop stands',
     stoodDropped(rec);
   });
 
-test('a writer who objects and wins gets the card judged again',
+test('a writer who objects and wins: a card nobody could read stays held',
   async () => {
     const agreed = await run();
     const { rec } = await run({ agrees: false, stands: false });
-    assert.deepEqual(idsOf(rec), [TALK, AGAIN]);
+    assert.deepEqual(idsOf(rec), [TALK]);
     for (const t of drops(rec)) {
       assert.equal(t.state, 'confirmed');
       assert.equal(t.stands, false);
+      assert.deepEqual([t.lifted, t.notLifted],
+        [false, 'a finding is defect']);
       // the engine's ruler: the lowest seat above both sides
       assert.equal(t.turns.find((x) => x.kind === 'ruling').by,
         marketingTalkRuler(t.asker, t.to));
