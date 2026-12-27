@@ -52,7 +52,8 @@ test('a build looked at once is not looked at again', async () => {
 
 test('every file that looks is in the print a look is kept by', () => {
   const lib = fs.readdirSync(new URL('./lib/', import.meta.url))
-    .filter((f) => /^page-seen(-read|-states|-code)?\.mjs$/.test(f));
+    .filter((f) => !/shelf|testkit/.test(f)
+      && /^page-seen(-\w+)?\.mjs$/.test(f));
   assert.deepEqual(LOOKER.map((f) => f.slice(2)).sort(), lib.sort());
 });
 
