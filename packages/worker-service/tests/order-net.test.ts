@@ -9,8 +9,10 @@ import { ADS_STEPS } from "../src/ads-core";
 import { CLIENT_STEPS as LOGO_CLIENT, PAID_STEPS as LOGO_PAID }
   from "../src/logo-order";
 import { orderNet, ORDER_KINDS } from "../src/order-net";
+import { runSlot, type JobEnv } from "../src/jobs";
 import { AUTO_STEPS, CLIENT_STEPS } from "../src/order-steps";
 import { memoryRecords } from "../src/records";
+import { rig as rig0, stub } from "./social-order-kit";
 import { nextStep, SEARCH_STEPS } from "../src/search-order";
 import { PIECE_CHECKS, PIECE_STATUSES }
   from "../src/social-order-types";
@@ -23,7 +25,7 @@ const at = (days: number) => new Date(START + days * 86_400_000)
 function rig() {
   const store = marketingMemoryStore();
   const records = memoryRecords();
-  const env = () => ({ records, ports: {},
+  const env = () => ({ records, ports: {}, owner: "t",
     host: { ports: { store } } }) as never;
   const rows = async () => {
     const l = await store.list(C, "alarm");
@@ -37,10 +39,20 @@ function rig() {
   return { records, store, rows, open, day, put };
 }
 
-const social = (pieces: object[], more = {}) =>
-  ({ step: "make", since: at(0), made: true, pieces, ...more });
+// an order as the service makes it: its days, its dates, three pieces
+const made = async () => {
+  const k = rig0(stub());
+  await k.tick();
+  return await k.state() as Record<string, unknown> & { pieces: object[] };
+};
+const REAL = await made();
+const LATER = "2026-12-28";
+const social = (pieces: object[], more = {}) => ({ ...REAL,
+  answerHours: null, direction: undefined, scripts: undefined,
+  firstDay: LATER, pieces, ...more });
 const piece = (status: string, check = "passed", more = {}) =>
-  ({ id: "p1", status, check, ...more });
+  ({ ...REAL.pieces[0], status, check, day: LATER, from: LATER,
+    ...status === "waiting" ? { shownAt: at(-40) } : {}, ...more });
 const paid = (steps: string[]) => steps.filter((s) =>
   !["intake", "logo-job", "brief-confirm", "payment"].includes(s));
 
@@ -56,14 +68,17 @@ const STATES: Record<string, object[]> = {
       { step, since: at(-40), held: [{ alarm: "gone", matter: "m" }] }]),
   "logo-order": paid([...LOGO_CLIENT, ...LOGO_PAID])
     .map((step) => ({ step, since: at(-40) })),
-  "ads-order": ADS_STEPS.map((step) => ({ step, since: at(0), failures: {},
+  "ads-order": ADS_STEPS.map((step) => ({ step, since: at(-40), failures: {},
     held: {}, creatives: {} })),
   "search-order": paid(SEARCH_STEPS.map((s) => s.id)).map((id) => ({
-    paid: true, monthly: true, findings: [], done: SEARCH_STEPS.slice(0,
+    paid: true, shownAt: at(-40), monthly: true, findings: [],
+    done: SEARCH_STEPS.slice(0,
       SEARCH_STEPS.findIndex((s) => s.id === id)).map((s) => s.id) }))
     // a step that does not apply to this order leaves it finished
     .filter((o) => nextStep(o as never) !== null),
-  "schedule-order": [{ step: "post", since: at(0), planned: {}, sent: {} }],
+  "schedule-order": [{ step: "post", since: at(0), planned: {}, sent: {} },
+    { step: "post", since: at(0), sent: {}, approvals: {},
+      planned: { p1: { accountId: "a", publishAt: at(60) } } }],
 };
 
 describe("every state of every order", () => {
@@ -120,10 +135,67 @@ describe("what counts as cared for", () => {
     expect(await r.open()).toHaveLength(0);
     for (let d = 1; d <= 3; d += 1) await r.day(d);
     expect(await r.open()).toHaveLength(1);
-    expect(await r.rows()).toHaveLength(2);
+    expect(await r.rows()).toHaveLength(1);
+    expect((await r.open())[0]!.figures).toContain("(time 2)");
   });
 
-  it("a clock: near, a planned date or a review window", async () => {
+  it("a wait on the client is left three days, then told", async () => {
+    const r = rig();
+    await r.put("website-order", { step: "approve", since: at(0),
+      waiting: { who: "client", why: "approve" } });
+    for (let d = 0; d < 3; d += 1) await r.day(d);
+    expect(await r.rows()).toHaveLength(0);
+    for (let d = 3; d < 9; d += 1) await r.day(d);
+    const rows = await r.rows();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.figures).toContain("waiting for the client since "
+      + "2026-01-05");
+  });
+
+  it("a long build that crosses a tick raises no row", async () => {
+    const r = rig();
+    await r.put("website-order", { step: "website-build", since: at(0) });
+    const held = new Set<string>();
+    const store = Object.assign(r.store, {
+      acquireRunLease: async (_c: unknown, client: string, i:
+      { purpose: string }) => {
+        const k = `${client}|${i.purpose}`;
+        if (held.has(k)) return { ok: false, code: "lease-held" };
+        held.add(k);
+        return { ok: true, lease: {} };
+      },
+      renewRunLease: async () => ({ ok: true }),
+      releaseRunLease: async (_c: unknown, client: string, i:
+      { purpose: string }) => {
+        held.delete(`${client}|${i.purpose}`);
+        return { ok: true };
+      } });
+    const e = { records: r.records, owner: "o", ports: {},
+      settings: { retryMinutes: [1, 1, 1], leaseSeconds: 60 },
+      host: { ports: { store } } } as unknown as JobEnv;
+    await runSlot(e, { id: "website-order", every: "order" } as never, C,
+      "o1:website-build", "website-order:o1", at(0), "Asia/Dubai",
+      async () => {
+        await orderNet(e, C, at(0.1));
+        expect(await r.rows()).toHaveLength(0);
+        return { ok: true };
+      });
+    await orderNet(e, C, at(1));
+    expect(await r.rows()).toHaveLength(1);
+  });
+
+  it("no post day or start date quiets a piece that is not ready",
+    async () => {
+      for (const pieces of [[piece("held", "unprepared")],
+        [piece("approved"), piece("held", "unprepared", { id: "p2" })]]) {
+        const r = rig();
+        await r.put("social-order", social(pieces));
+        await r.day(0);
+        expect(await r.open()).toHaveLength(1);
+      }
+    });
+
+  it("a clock: a near run, a review window, an approved post", async () => {
     const job = (hours: number) => (r: ReturnType<typeof rig>) =>
       r.records.put("job-state", `${C}/social-order:o1`, {
         job: "social-order:o1", nextTryAt: at(hours / 24) });
@@ -131,8 +203,12 @@ describe("what counts as cared for", () => {
     expect(await quiet(still, job(168))).toBe(false);
     expect(await quiet(social([piece("waiting", "passed",
       { shownAt: at(0) })], { answerHours: 72 }))).toBe(true);
-    expect(await quiet({ ...still, scripts: { openedAt: at(0),
-      deadline: at(9), videoFrom: at(9) } })).toBe(true);
+    const r = rig();
+    await r.put("schedule-order", { step: "post", sent: {},
+      approvals: { p1: {} },
+      planned: { p1: { accountId: "a", publishAt: at(9) } } });
+    await r.day(0);
+    expect(await r.rows()).toHaveLength(0);
   });
 
   it("closes its row when the order ends, and owes unpaid nothing",

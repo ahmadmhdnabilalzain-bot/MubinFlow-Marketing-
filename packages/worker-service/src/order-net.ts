@@ -1,8 +1,9 @@
 // The net below every single mend. A paid order that is not delivered and
 // not ended is cared for only by: an open row or matter nobody has answered,
 // a clock that ends within a day or on a date the order's plan set, or an
-// answer under an hour old. In every other state, known or not, it has one
-// row "stands still" for the account manager, closed once it is cared for.
+// answer under an hour old, or a job running. A wait on the client is left
+// three days. In every other state, known or not, it has one row for the
+// account manager: the same row again, never a second, closed once cared for.
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
@@ -10,7 +11,10 @@ import { PLAN_DAYS, type AdsState } from "./ads-core";
 import { logError } from "./error-log";
 import type { JobEnv, JobState } from "./jobs";
 import type { OrderRecord } from "./order-kind";
-import { COLL as SCHEDULE } from "./schedule-core";
+import { isClientStep } from "./order-steps";
+import {
+  COLL as SCHEDULE, type ScheduleState,
+} from "./schedule-core";
 import { nextStep, type SearchOrder } from "./search-order";
 import type { SocialRecord } from "./social-order-types";
 
@@ -19,65 +23,98 @@ const DAY = 24 * HOUR;
 
 type Rec = Record<string, unknown> & { step?: string; closed?: boolean;
   done?: unknown; delivered?: boolean };
-/** How one kind of order is read; the rule itself is one for all. */
+/** What of an undelivered order nothing will wake (`stuck`, by name), and
+ * since when only the client is waited on ("" where nothing says). The
+ * clocks that count are named one by one here; no other date does. */
+type Held = { stuck: string[]; client: string | null };
 type Kind = {
   /** Nothing is owed yet: the client has not paid. */
   unpaid(r: Rec): boolean;
   ended(r: Rec): boolean;
-  /** Ends of windows the record holds only as a start. */
-  windows(r: Rec): number[];
+  held(r: Rec, now: number): Held;
 };
 
+const clear: Held = { stuck: [], client: null };
+const stuck = (name: string): Held => ({ stuck: [name], client: null });
+const client = (since: unknown): Held =>
+  ({ stuck: [], client: typeof since === "string" ? since : "" });
 const BEFORE_PAYMENT = ["intake", "logo-job", "brief-confirm", "payment"];
-const flow: Kind = {
-  unpaid: (r) => BEFORE_PAYMENT.includes(r.step ?? ""),
-  ended: (r) => r.closed === true || r.done === true || r.delivered === true,
-  windows: () => [],
+const flow = {
+  unpaid: (r: Rec) => BEFORE_PAYMENT.includes(r.step ?? ""),
+  ended: (r: Rec) => r.closed === true || r.done === true
+    || r.delivered === true,
 };
-/** A client's step of a website or logo order closes itself in 30 days. */
-const website: Kind = { ...flow, windows: (r) => {
+const website: Kind = { ...flow, held: (r) => {
   const o = r as unknown as OrderRecord;
-  return o.waiting?.who === "client" ? [Date.parse(o.since) + 30 * DAY] : [];
+  return o.waiting?.who === "client" || !o.waiting && isClientStep(o.step)
+    ? client(o.since) : stuck(o.step);
 } };
-/** A shown piece, or shown ideas, approve themselves after the window. */
-const social: Kind = { ...flow, windows: (r) => {
+
+/** The review window of what was shown; past it, nothing wakes it. */
+function shownFor(o: SocialRecord, shownAt: string | undefined,
+  now: number): Held | "waits" {
+  if (typeof o.answerHours !== "number") return client(shownAt);
+  return shownAt && Date.parse(shownAt) + o.answerHours * HOUR > now
+    ? "waits" : client(null);
+}
+
+/** Each piece by itself: a ready one never covers a stuck one, and its
+ * day of posting wakes nothing. */
+const social: Kind = { ...flow, held: (r, now) => {
   const o = r as unknown as SocialRecord;
-  if (typeof o.answerHours !== "number") return [];
-  const shown = [...o.pieces ?? [], ...o.direction ? [o.direction] : []]
-    .filter((p) => !("status" in p) || p.status === "waiting");
-  return shown.flatMap((p) => p.shownAt
-    ? [Date.parse(p.shownAt) + o.answerHours! * HOUR] : []);
+  const out: Held = { stuck: [], client: null };
+  for (const p of o.pieces ?? []) {
+    if (p.status === "approved") continue;
+    const script = p.check === "script" && o.scripts
+      && Date.parse(o.scripts.deadline) > now;
+    if (script) continue;
+    const shown = p.status === "waiting"
+      ? shownFor(o, p.shownAt, now) : null;
+    if (shown === "waits") continue;
+    if (shown && typeof o.answerHours !== "number") {
+      out.client = [out.client, shown.client].filter(Boolean)
+        .sort()[0] ?? "";
+    } else out.stuck.push(p.id);
+  }
+  if (o.pieces?.length) {
+    const ready = o.pieces.every((p) => p.status === "approved");
+    return ready ? stuck("delivery") : out;
+  }
+  if (!o.direction || o.direction.chosen) return stuck(o.step);
+  const ideas = shownFor(o, o.direction.shownAt, now);
+  return ideas === "waits" ? clear : ideas;
 } };
+
 /** A running campaign is watched to the end of the days its plan covers. */
-const ads: Kind = { ...flow, unpaid: () => false, windows: (r) => {
+const ads: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
   const o = r as unknown as AdsState;
+  if (["link", "creatives", "money"].includes(o.step)) return client(o.since);
   return o.step === "running" && o.plan
-    ? [Date.parse(o.plan.startDate) + PLAN_DAYS * DAY] : [];
+    && Date.parse(o.plan.startDate) + PLAN_DAYS * DAY > now
+    ? clear : stuck(o.step);
 } };
+
 const search: Kind = { ...flow,
   unpaid: (r) => (r as unknown as SearchOrder).paid === false,
   ended: (r) => r.closed === true
-    || nextStep(r as unknown as SearchOrder) === null };
+    || nextStep(r as unknown as SearchOrder) === null,
+  held: (r) => {
+    const o = r as unknown as SearchOrder, next = nextStep(o)!;
+    return next.who === "client" ? client(o.shownAt) : stuck(next.id);
+  } };
+
+/** An approved post wakes its order at its own due time; no other does. */
+const schedule: Kind = { ...flow, unpaid: () => false, held: (r, now) => {
+  const o = r as unknown as ScheduleState;
+  const due = Object.entries(o.planned ?? {}).some(([id, p]) => !o.sent?.[id]
+    && o.approvals?.[id] && Date.parse(p.publishAt) > now);
+  return due ? clear : stuck(o.step);
+} };
 
 /** Every order a client can buy. A logo order is kept as a website's. */
 export const ORDER_KINDS: Record<string, Kind> = { "social-order": social,
   "website-order": website, "logo-order": website, "ads-order": ads,
-  "search-order": search,
-  [SCHEDULE]: { ...flow, unpaid: () => false } };
-
-/** Fields that hold a date the client or the plan set. */
-const PLANNED = /deadline|until|from|day|date|publish|slot|^at$|^to$/i;
-const ISO = /^\d{4}-\d\d-\d\d(T[\d:.]+(Z|[+-]\d\d:\d\d))?$/;
-
-/** The record's own dates that the plan set. */
-function planned(v: unknown, name = ""): number[] {
-  if (typeof v === "string") {
-    return PLANNED.test(name) && ISO.test(v) ? [Date.parse(v)] : [];
-  }
-  if (v === null || typeof v !== "object") return [];
-  return Object.entries(v).flatMap(([k, x]) =>
-    planned(x, Array.isArray(v) ? name : k));
-}
+  "search-order": search, [SCHEDULE]: schedule };
 
 const names = (text: string, order: string) =>
   text.split(/[^\w-]+/).includes(order);
@@ -95,8 +132,7 @@ async function asked(e: JobEnv, client: string, order: string, now: number) {
   if (!alarms.ok) return null;
   const mine = alarms.records.map((x) => x.record).filter((a) =>
     names(`${a.subject} ${a.figures}`, order));
-  const own = mine.filter((a) => a.subject === rowOf(order)
-    || a.subject.startsWith(`${rowOf(order)} #`));
+  const own = mine.filter((a) => a.subject === rowOf(order));
   const other = mine.some((a) => !own.includes(a)
     && (!a.closedAt && !a.answer || fresh(a.answer?.at)));
   let matter = false;
@@ -112,47 +148,79 @@ async function asked(e: JobEnv, client: string, order: string, now: number) {
     || own.some((a) => fresh(a.answer?.at)) };
 }
 
-/** A clock that will wake the order: near, or on a planned date. */
-async function clocked(e: JobEnv, client: string, order: string, kind: Kind,
-  rec: Rec, now: number) {
-  const dated = [...planned(rec), ...kind.windows(rec)].some((t) => t > now);
-  if (dated) return true;
+/** The order's own job runs again by itself within the day. */
+async function retried(e: JobEnv, client: string, order: string,
+  now: number) {
   const jobs = await e.records.list<JobState>("job-state", `${client}/`);
   return jobs.some(({ value: j }) => j.job.endsWith(`:${order}`)
     && j.nextTryAt !== undefined && Date.parse(j.nextTryAt) > now
     && Date.parse(j.nextTryAt) - now <= DAY);
 }
 
-async function one(e: JobEnv, client: string, order: string, kind: Kind,
-  rec: Rec, at: string) {
+/** A job of this kind holds its lease: it is at work across this tick. */
+async function running(e: JobEnv, client: string, kind: string) {
+  const store = e.host.ports.store;
+  const mine = { owner: `${e.owner}-net`, purpose: `job-${kind}` };
+  const got = await store.acquireRunLease(e.host.run, client,
+    { ...mine, ttlSeconds: 1 });
+  if (!got.ok) return got.code === "lease-held";
+  await store.releaseRunLease(e.host.run, client, mine);
+  return false;
+}
+
+/** The words of a client wait past its three days; null within them. */
+async function awaited(e: JobEnv, client: string, order: string,
+  since: string, at: string) {
+  const key = `${client}/${order}`;
+  const seen = since || (await e.records.get<{ since: string }>("order-net",
+    key))?.since || at;
+  if (!since) await e.records.put("order-net", key, { since: seen });
+  return Date.parse(at) - Date.parse(seen) < 3 * DAY ? null
+    : `waiting for the client since ${seen.slice(0, 10)}: remind them.`;
+}
+
+async function one(e: JobEnv, client: string, order: string,
+  name: string, rec: Rec, at: string) {
   const store = e.host.ports.store, now = Date.parse(at);
+  const kind = ORDER_KINDS[name]!;
   const got = await asked(e, client, order, now);
   // unread rows are not "no rows": the next tick looks again
   if (got === null) return;
-  const open = got.own.filter((a) => !a.closedAt && !a.answer);
-  if (kind.ended(rec) || kind.unpaid(rec) || got.cared
-    || await clocked(e, client, order, kind, rec, now)) {
-    for (const a of open) {
-      await marketingHeldOver(store, client, a.subject,
+  const [row] = got.own;
+  const open = row && !row.closedAt && !row.answer;
+  const cared = kind.ended(rec) || kind.unpaid(rec) || got.cared
+    || await running(e, client, name)
+    || await retried(e, client, order, now);
+  const held = cared ? clear : kind.held(rec, now);
+  const why = held.stuck.length
+    ? `nothing wakes ${held.stuck.join(", ")}. Make what is missing or end `
+      + "the order."
+    : held.client === null ? null
+      : await awaited(e, client, order, held.client, at);
+  if (why === null) {
+    if (open) {
+      await marketingHeldOver(store, client, row.subject,
         "the order is cared for", at);
     }
     return;
   }
-  if (open.length > 0) return;
-  const n = got.own.length;
-  await marketingHeldAlarm(store, client,
-    n ? `${rowOf(order)} #${n + 1}` : rowOf(order), `order ${order}`,
-    marketingShown(`order ${order} stands still at ${rec.step ?? "its step"}:`
-      + " nothing is asked and no clock wakes it. Make what is missing or "
-      + "end the order.", 400), at, "run", undefined, "step-stuck");
+  const said = `order ${order} stands still at ${rec.step ?? "its step"}: `
+    + why;
+  if (open && row.figures.startsWith(said)) return;
+  // the same row, with how often it has been opened
+  const times = row ? (row.history?.length ?? 0) + (open ? 1 : 2) : 1;
+  await marketingHeldAlarm(store, client, rowOf(order), `order ${order}`,
+    marketingShown(times > 1 ? `${said} (time ${times})` : said, 400), at,
+    "run", undefined, "step-stuck");
 }
 
 /** Run at every tick, after the order machines had their turn. */
 export async function orderNet(e: JobEnv, client: string, at: string) {
-  for (const [collection, kind] of Object.entries(ORDER_KINDS)) {
+  for (const collection of Object.keys(ORDER_KINDS)) {
     for (const { key, value } of await e.records.list<Rec>(collection,
       `${client}/`)) {
-      await one(e, client, key.slice(client.length + 1), kind, value, at)
+      await one(e, client, key.slice(client.length + 1), collection, value,
+        at)
         .catch((x: unknown) =>
           logError(x, { client, job: "order-net", ts: at }));
     }
