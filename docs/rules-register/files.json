@@ -31141,18 +31141,19 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/queue-silence.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** The client's own setting: whole hours, \"never\", or ",
-    "absent for the ⏎ /** The date to keep for a screen shown ",
-    "at `now`: never earlier than"
+    "absent for the ⏎ /** What a held piece says in place of a ",
+    "silence date: silence never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/hv-attention",
+     "-hold.test.ts"
+    ]
    ]
   },
   {
