@@ -19,7 +19,8 @@ import { releaseRow } from './talk-release.mjs';
 import { TASTE_RULING } from './taste-class.mjs';
 import { atHome } from './talk-home.mjs';
 import { onNewWork } from './talk-ruling.mjs';
-import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder }
+import { doorSeats, filedAs, laterAnswer, settleSoFar, talkFor, talksUnder,
+  versionTag }
   from './talk-seats.mjs';
 import { LATER, talkProblems } from './talks.mjs';
 import { fileHeld } from './held-file.mjs';
@@ -97,10 +98,10 @@ export async function reviewTalk(ctx, { version, ok, points, taste }) {
   const store = onOrder(file, ctx.jobNumber);
   // handed back, and the director's yes to a picture it never saw: closed.
   // The same picture stays held on it
-  const seen = `[v ${version.slice(0, 12)}]`;
+  const seen = versionTag(version);
   if (ok && closeSentBack(store.talks, (t) => t.id.split('#')[0]
     === talkId(step) && !t.turns.some((x) => x.text.startsWith(seen)),
-  `picture ${version.slice(0, 12)}`, file)) store.save();
+  `picture ${String(version).slice(0, 12)}`, file)) store.save();
   const { id, open } = talkFor(store.talks, talkId(step), version);
   if (ok && !open) return null;
   const said = points.join('; ');
