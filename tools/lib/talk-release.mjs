@@ -65,9 +65,11 @@ function released(value, how, done) {
     if (value.readStopped !== undefined
       && value.id.split(':')[1] === how.matter) return heard(value, how, done);
     // replaced, whatever replaced it, and released by name: the person has
-    // judged it, unless a "no" is owed and no new work has come
+    // judged it, unless a "no" is owed on the very bytes it would pass
+    const refused = value.owedNo && (value.latest ?? value.content)
+      === value.content;
     if (value.replacedBy && !value.judged && how.matter
-      && !(value.owedNo && !value.newBytes) && how.wanted(value.id)) {
+      && !refused && how.wanted(value.id)) {
       return { ...heard(value, how, done), judged: `released by ${how.by}` };
     }
     // two works under one name: the release ends the older talk
