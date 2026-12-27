@@ -18,8 +18,8 @@ const makesMax = (talk) => 1 + REPAIRS + (talk.stands === false ? 1 : 0);
 const CHANGE = 'The site was built again for the change asked.';
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 export const reviewMatter = (round) => `build-review/${round}`;
-/** The row of a picture ask we buy nothing for: the client is told our
- * team has it (website-order.ts). */
+/** The row of a picture ask we buy nothing for: the client is told they
+ * can ask in their chat (website-order.ts). */
 export const pictureMatter = (round) => `change-picture/${round}`;
 
 /** What the port needs to hand the round's check. */

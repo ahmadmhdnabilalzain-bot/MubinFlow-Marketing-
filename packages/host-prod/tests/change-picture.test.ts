@@ -29,6 +29,10 @@ describe("a change that asks for a picture", () => {
     expect(t.counts()).toEqual([1, 1, 1]);
     expect(t.s.n.drawn[0]).toContain("a different picture");
     expect(t.rows()).toEqual([]);
+    // the same words sent again file no new ask and buy nothing
+    await t.w.ask("I would like a different picture.");
+    await t.run();
+    expect(t.counts()).toEqual([1, 1, 1]);
   }, 90_000);
 
   it("buys nothing for words only", async () => {
@@ -51,6 +55,8 @@ describe("a change that asks for a picture", () => {
     const said = await t.w.h.db.query("select value from host_kv where "
       + "area = 'svc/client-message' and key like '%waiting/change%'");
     expect(said.rows).toHaveLength(1);
+    expect(JSON.parse(String(said.rows[0]!.value)).en)
+      .toBe("You can ask us about it in your chat.");
   }, 90_000);
 
   it("refused by its judge: the makes it has, then one row", async () => {
