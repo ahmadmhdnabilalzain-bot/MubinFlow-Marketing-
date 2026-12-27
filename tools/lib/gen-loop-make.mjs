@@ -15,7 +15,7 @@ import { HELD_FOR, madeTalk, madeTalkId, NO_MAKE, stopped }
   from "./made-talk.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { alive, askedAt, jobKey, letGo } from "./paid-jobs.mjs";
-import { atPlace } from "./paid-place.mjs";
+import { atPlace, placeUnder } from "./paid-place.mjs";
 import { askerOwes } from "./talk-asker.mjs";
 import { mostMakes } from "./make-count.mjs";
 import { unsettled } from "./talk-state.mjs";
@@ -229,8 +229,11 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   // paid door waits for it or collects it, and never buys it twice
   // (a holder that died with nothing at the door has spent the take)
   if (at.open) {
-    if (alive(at.open) || askedAt(placeOf(ctx, at.n),
-      ctx.ports.folder?.dir)) {
+    // this very process already had its answer: it counts as it stands
+    if (at.open !== process.pid && (alive(at.open)
+      // the door names it within whatever place this loop already runs in
+      || askedAt([placeUnder(), placeOf(ctx, at.n)].filter(Boolean)
+        .join("/"), ctx.ports.folder?.dir))) {
       at.owed = at.n;
       at.n -= 1;
     }
