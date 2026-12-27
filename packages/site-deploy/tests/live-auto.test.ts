@@ -36,7 +36,6 @@ const local: Http = async (r) => {
   return { status: res.status, headers: {},
     body: new Uint8Array(await res.arrayBuffer()) };
 };
-const dns = (ip: string) => ({ a: async () => [ip], cname: async () => [] });
 
 async function world() {
   const store = marketingMemoryStore();
@@ -53,7 +52,6 @@ async function world() {
   return { env, store, job: j.ok ? j.job.number : "" };
 }
 const input = (job: string) => ({ jobNumber: job, domain: D, version: 1,
-  pointsAt: { type: "A" as const, content: "198.51.100.7" },
   pages: [{ path: "/", bytes: enc("<h1>Home</h1>") }] });
 
 describe("4qz: the live check runs without a person and no screen "
@@ -62,7 +60,7 @@ describe("4qz: the live check runs without a person and no screen "
     + "client once in both languages", async () => {
     const w = await world();
     const told: LiveNotice[] = [];
-    const deps = { http: local, resolver: dns("198.51.100.7"),
+    const deps = { http: local,
       tell: async (n: LiveNotice) => { told.push(n); } };
     body = "<h1>Old</h1>";
     const first = await runAutoLiveCheck(w.env, C, input(w.job), deps, 0);
@@ -85,7 +83,7 @@ describe("4qz: the live check runs without a person and no screen "
       const told: LiveNotice[] = [];
       body = "<h1>Old</h1>";
       const last = await runAutoLiveCheck(w.env, C, input(w.job),
-        { http: local, resolver: dns("198.51.100.7"),
+        { http: local,
           tell: async (n) => { told.push(n); } }, 99);
       expect(last).toMatchObject({ passed: false, retryInMs: null });
       expect(told.map((n) => n.kind)).toEqual(["waiting"]);

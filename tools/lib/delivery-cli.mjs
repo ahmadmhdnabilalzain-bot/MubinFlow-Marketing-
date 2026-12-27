@@ -232,9 +232,8 @@ async function liveCheck(w, o) {
   const pages = d.readBuild(path.resolve(o['pages-dir'] ?? '.'));
   const r = await d.marketingCheckLiveAndFile(w.env, w.client,
     { kind: 'system', id: 'live-check' },
-    { http: d.withTimeout(d.fetchHttp, 15000),
-      resolver: d.systemResolver }, { jobNumber: w.job, domain: o.domain,
-      pointsAt: { type: o.type ?? 'A', content: o['points-at'] },
+    { http: d.withTimeout(d.fetchHttp, 15000) },
+    { jobNumber: w.job, domain: o.domain,
       version: Number(o.version ?? 1), pages });
   console.log(`${r.result.passed ? 'LIVE' : 'NOT LIVE'} ${o.domain}`);
   for (const p of r.result.problems) console.log(`PROBLEM ${p}`);

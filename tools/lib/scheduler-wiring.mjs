@@ -10,7 +10,7 @@ import { fileRecords } from
   '../../packages/worker-service/src/records.ts';
 import { marketingFolderChannel } from
   '../../packages/marketing/src/marketing/index.ts';
-import { flowOrderWatch, readBuildOf, systemResolver } from
+import { flowOrderWatch, readBuildOf } from
   '../../packages/site-deploy/src/index.ts';
 import { CLIENT_STEPS } from
   '../../packages/worker-service/src/order-steps.ts';
@@ -18,10 +18,10 @@ import { orderIsPaid } from './order-wiring.mjs';
 import { websiteOrderPort } from './website-order-port.mjs';
 
 /** `host` is a file host (ports.store); `folder` holds the outbox and
- * the scheduler's records. `http` and `resolver` default to the real
- * ones; a scenario passes a local server and a scripted resolver. */
+ * the scheduler's records. `http` defaults to the real one; a scenario
+ * passes a local server. */
 export function schedulerDeps({ host, folder, builds, now, http,
-  resolver, channel, hostIp, records }) {
+  channel, records }) {
   const store = host.ports.store;
   return {
     env: { store, now },
@@ -41,14 +41,13 @@ export function schedulerDeps({ host, folder, builds, now, http,
         pages = readBuildOf({ root: builds, name: job.toLowerCase() });
       } catch { return null; }
       return pages.length === 0 ? null : { jobNumber: job, domain,
-        version: 1, pages, pointsAt: { type: 'A', content: hostIp ?? '' } };
+        version: 1, pages };
     },
     http: http ?? (async (r) => {
       const res = await gatedFetch(r.url, { redirect: 'manual' });
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
     }),
-    resolver: resolver ?? systemResolver,
   };
 }
 

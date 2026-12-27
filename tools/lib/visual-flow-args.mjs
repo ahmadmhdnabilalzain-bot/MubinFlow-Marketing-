@@ -92,7 +92,7 @@
 //     [--by owner --verdict passes|weaker --note ..]
 //     (LEDGER 5af: the site blind beside the sector's references)
 //   node --import tsx tools/visual-flow.mjs live-check <order.json>
-//     --domain d --points-at ip --pages-dir dir [--type A|CNAME]
+//     --domain d --pages-dir dir
 //     [--version n]   (the same functions as the web app's job page)
 //   node --import tsx tools/visual-flow.mjs launch <order.json>
 //     (what still stops the website launch closing)

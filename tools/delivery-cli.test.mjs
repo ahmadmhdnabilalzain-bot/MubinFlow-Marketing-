@@ -201,7 +201,7 @@ test('a failed live check is filed and keeps the launch refused', () => {
   assert.match(run(['approve', order, '--version', '2']),
     /RECORDED approval of version 2/);
   const out = run(['live-check', order, '--domain', 'nowhere.invalid',
-    '--points-at', '198.51.100.7', '--pages-dir', pages,
+    '--pages-dir', pages,
     '--version', '2']);
   assert.match(out, /NOT LIVE nowhere.invalid/);
   assert.match(out, /RECORDED the live check/);

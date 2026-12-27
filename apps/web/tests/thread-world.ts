@@ -113,14 +113,13 @@ export async function seedSiteLive(w: W, after: string) {
     emailOf: async () => "owner@kestrel.example",
     clients: async () => [CLIENT],
     liveInput: async (_c, job, domain) => ({ jobNumber: job, domain,
-      version: 1, pointsAt: { type: "A", content: "198.51.100.7" },
+      version: 1,
       pages: [{ path: "/", bytes: page }] }),
     http: async (r) => {
       const res = await fetch(`http://127.0.0.1:${port}`
         + new URL(r.url).pathname);
       return { status: res.status, headers: {},
         body: new Uint8Array(await res.arrayBuffer()) };
-    },
-    resolver: { a: async () => ["198.51.100.7"], cname: async () => [] } });
+    } });
   } finally { server.close(); }
 }

@@ -47,7 +47,6 @@ export async function orderWorld(paid: boolean) {
     emailOf: async () => "owner@demobakery.example",
     clients: async () => [C], liveInput: async () => null,
     http: async () => { throw new Error("no site"); },
-    resolver: { a: async () => [], cname: async () => [] },
     orders: storeOrderWatch(store, async () => said.v) };
   const run = () => runScheduler(deps);
   const jump = (ms: number) => { skew += ms; };

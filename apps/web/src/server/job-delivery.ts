@@ -14,10 +14,9 @@ import {
   type MarketingHostChoice, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
-  fetchHttp, liveRetryIn, readBuildOf, runAutoLiveCheck, systemResolver,
+  fetchHttp, liveRetryIn, readBuildOf, runAutoLiveCheck,
   withTimeout, type AutoLiveDeps, type Http, type HostingAnswer,
   type LiveNotice,
-  siteHostIp,
 } from "@payroll/marketing-site-deploy";
 import {
 
@@ -67,7 +66,7 @@ const buildsRoot = () => process.env["MARKETING_BUILDS_DIR"]
  * records and our operations address; null when they are not set. */
 export function hostingDeps(job: string, lang: Lang):
 HostingDeps | null {
-  const ip = siteHostIp();
+  const ip = process.env["MARKETING_SITE_HOST_IP"];
   const cname = process.env["MARKETING_SITE_HOST_CNAME"];
   const inviteTo = process.env["MARKETING_OPERATIONS_EMAIL"];
   if (!ip || !cname || !inviteTo) return null;
@@ -290,9 +289,8 @@ export async function approveFinal(k: HostKit, seat: Seat, client: string,
     proof: "the approve button on the job page" });
 }
 
-type LiveDeps = Pick<AutoLiveDeps, "http" | "resolver">;
-const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
-  resolver: systemResolver };
+type LiveDeps = Pick<AutoLiveDeps, "http">;
+const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000) };
 
 /** The live check (LEDGER 4qz): no person runs it and no screen
  * confirms it. It reads the domain the client named and the build
@@ -303,7 +301,6 @@ const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
 export async function autoLiveCheck(k: HostKit, client: string,
   job: string, attempt = 0, deps: LiveDeps = REAL) {
   const h = await k.ports.store.get(client, "job-hosting", job);
-  const host = hostingDeps(job, "en");
   if (!h.ok || !h.record.domain) return { ok: false as const,
     code: "no-hosting", message: "the domain is not named yet",
     retryInMs: liveRetryIn(attempt) };
@@ -324,8 +321,7 @@ export async function autoLiveCheck(k: HostKit, client: string,
     refersTo: [`site-${n.kind}`, job.toLowerCase()] });
   };
   return runAutoLiveCheck(envOf(k), client, { jobNumber: job,
-    domain: h.record.domain, pages, version: 1,
-    pointsAt: { type: "A", content: host?.records.ip ?? "" } },
+    domain: h.record.domain, pages, version: 1 },
   { ...deps, tell }, attempt);
 }
 

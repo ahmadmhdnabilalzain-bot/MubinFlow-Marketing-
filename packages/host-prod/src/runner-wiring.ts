@@ -25,7 +25,6 @@ import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
 import { hostReadBack } from "./read-back-wiring";
 import { websiteMakers } from "./website-makers";
-import { siteHostIp } from "@payroll/marketing-site-deploy";
 import { siteLaunchDoors } from "./site-launch";
 import { barPorts, type BarPorts } from "./site-bar-step";
 
@@ -220,7 +219,6 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     ...(social ? { social } : {}),
     ...(env.MARKETING_BUILDS_DIR ? { builds: env.MARKETING_BUILDS_DIR }
       : {}),
-    ...(siteHostIp(env) ? { hostIp: siteHostIp(env)! } : {}),
     ...(env.MARKETING_BASE_PATH !== undefined ? { base:
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
