@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T05:40Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T06:09Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,23 +91,22 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 05:40Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 06:09Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
   requested" (5eg). 03:15Z was not met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
 - COURSE: a part goes onto core after its reader's YES; mends follow as
   small commits ON core; tests run once, on the joined line.
-- core: closed-loop c4ca9bc5 (push F). Push G in its gate. GitHub run
-  52059035094 is on 00be; the next is on G or H, at the lead's word.
-- FOR H: floor-replay e437e5c6, paid-collected 1d978c71, new-client
-  d69535c2, website-release 77bb91c6, approved-stamp f4dc84bb,
-  kit-mends 59fe3be7.
-- With readers: film-watched after fffb1407 (NO), page-fresh 519e2361,
-  slot-key 5f24f484, ads-silent ed7979b5, app-core-join 766d6fa8,
-  core-jobsroot 5c8e9fa1, talks-k-person 6b476b54, talks-d 536be9c1.
-- MENDING: client-yes-b, talks-release (order net), told-walk (joins
-  core), film-lock, seen-words, contact-check, core-reds, firm-tests.
+- core: closed-loop 1887e8a4 (push G): typecheck 0, web build 0 by the
+  lead. GitHub run 52065651607 is on it. Push H (11 parts) in its gate.
+- FOR I: work-returned (joined with G), talks-d 536be9c1, core-reds
+  8387fe4b, journey-legs b8642bac, core-jobsroot 21dfb26c.
+- With readers: one-row-n 38410bed, told-walk 43d5d7cc, client-yes-b
+  e3cbe70c, slot-key 7c270703, talks-k-person 6b476b54, seen-words
+  63706eb0, adjust-round ef44aad2, app-core-join 76b69206.
+- MENDING: paid-collected (one yes, one send), no-paid-repeat, may-lift-b,
+  contact-check, talks-release, ads-silent, film-watched, page-fresh.
 - Tests changed by step 2: step2-tests-list b6b24c98.
 - GOING LIVE: a new client stops before the tiers, set-up done or not;
   every ready-made social design is held until judged again (4op).
