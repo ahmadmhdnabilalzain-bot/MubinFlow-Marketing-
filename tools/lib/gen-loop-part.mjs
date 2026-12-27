@@ -69,11 +69,8 @@ export function partOf(job, folder) {
     } };
 }
 
-/** `run()`, alone once a release is on the job's talk: two runs at once
- * buy the one take it gives, never two. Casting candidates, which ask
- * the same words on purpose, are not held up. */
-export function alone(part, run) {
-  const released = part?.had?.record.talks
-    ?.some((t) => t.turns.some((x) => x.released));
-  return released ? locked(part.lock, run) : run();
-}
+/** `run()`, the one maker of the job at that time: a second run waits,
+ * reads what the first filed and buys nothing of its own. With no folder
+ * there is no file to lock by. */
+export const alone = (part, run) => (part?.lock ? locked(part.lock, run)
+  : run());

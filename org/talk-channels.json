@@ -253,8 +253,7 @@
     "tools/lib/made-talk.mjs",
     "tools/lib/talk-quiet.mjs",
     "tools/lib/gen-loop-make.mjs",
-    "tools/lib/gen-loop.mjs",
-    "tools/talk-probes/make-judge-take.mjs"
+    "tools/lib/gen-loop.mjs"
    ]
   },
   {
@@ -1173,6 +1172,10 @@
   }
  ],
  "noTalk": [
+  {
+    "why": "make-judge walked to its end: the real loop, stand-in seats",
+    "files": ["tools/talk-probes/make-judge-take.mjs"]
+  },
   {
     "why": "asks a judge again through the caller's own door",
     "files": ["tools/lib/unread-ask.mjs",
