@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-27T02:57Z (lead). Owner: "Update handover every 30 minutes"
+Updated: 2026-12-27T03:22Z (lead). Owner: "Update handover every 30 minutes"
 and, at 06:08Z: "Update handover fully so that the next session continues
 directly without me repeating myself on any of the stuff we discussed".
 
@@ -91,29 +91,29 @@ typecheck are green and no reader's NO stands; check.yml on core; the tools
 reviewer reads the 58 once; the lead's proof on that exact version
 (decisions file, "Proof"); pull request; main; the same proof there.
 
-Rows, 02:57Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
+Rows, 03:22Z, claude/w-. YES = a reader's. Rulings: 2026-12-2*-rulings*.md.
 - OWNER, 01:15Z: "You have 2 hours max to solve step 2"; 01:17Z, going
   to sleep for 6 hours: "expecting all 5 tasks to be done fully the way i
-  requested" (5eg). Told: 03:15Z won't be met. Table of five on waking.
+  requested" (5eg). 03:15Z was not met. Table of five on waking.
 - Nobody asks them anything while they sleep; nothing is waiting on them.
 - COURSE: every part goes onto core at once; mends follow as small
   commits ON core; tests run once, on the joined line.
-- core: closed-loop d9ee1167. Next: arabic-loop 369fd753, outcomes
-  6435ebf8 YES, one-row-n b485d314, talks-d c2bee4fb, contact-check
-  69738ad2, failed-reads 1e9e0b6e, told-walk (joins core first).
-- GitHub's whole check 52046276778 on 67cca997: watched by the contact
-  worker, who mends its reds. tools/lead/prove.mjs (w-prove f6aea458) is
-  the whole proof in one command; a full run is going on 03275792.
-- may-lift-b 73002daf and w-work-returned 5abaa086 (reader: NO, copy and
-  double rows) land only together; test lift-released-roads, 8 roads.
-- OPEN MONEY: gen-loop-make's count and a place that must not hang on the
-  words (paid-collected); no-paid-repeat 968168ac with its reader.
-- OPEN TALKS: an app answer to a lost paid piece releases nothing
-  (app-core-join); chat-road's quiet talk without a task (chat).
-- Client pages adf3fa54: YES, real build. Whole website order: talks-d.
-- fourth: fourth-join de88b535, apart; core only after step 2 is on
-  main; add the marketing road's documents (sent-back walk).
-- task 4: every-task c263c26b, 712 tasks, 0 without an agent, by its
+- core: closed-loop 56c80eeb. Next push: client-yes-b dc6e73d7 YES,
+  told-walk c3d86657, contact-check 7ed2322c, one-row-n 24cee083 YES,
+  then page-fresh c3d25bf3 YES, approved-stamp 81eb085f (builds reader).
+- GitHub's whole check 52049283573 on 56c80eeb: the contact worker reads
+  it. tools/lead/prove.mjs (w-prove de544d2f) = the proof in one command.
+- may-lift-b d141b1c6 and w-work-returned 063b8bdf land only together;
+  open: kill after the maker, a client wish handed back, the text rule.
+- OPEN MONEY: paid-collected 080a1aa5 (walks on the join, then its
+  reader); no-paid-repeat ed27c66f NO; voiceCheck row: one-row-n.
+- OPEN TALKS: a paid client without set-up records: talks not run
+  (failed-reads worker, w-new-client); two silent managers -> a person's
+  page and answer (chat-road, app-core-join); held film (consent-reds).
+- GOING LIVE: a new client has nothing to order and no chat to write in.
+- fourth: fourth-join dcf6a713, apart; core only after step 2 is on
+  main; add claude/w-road-documents (sent-back walk).
+- task 4: every-task 54f5336c, 712 tasks, 0 without an agent, by its
   report; three proofs by run asked. To core after step 2.
 - Void: 6e5da063, 73c30b2b, 531967a1, 4e1b5e06, 47ed28e7, 1d7890cc,
   4996eae0, f6a1dea5 alone; w-held-answers; failed-reads 0b17e16a.
