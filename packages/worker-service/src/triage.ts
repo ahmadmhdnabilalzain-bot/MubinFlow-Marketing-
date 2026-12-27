@@ -3,9 +3,8 @@
 // record of what it did, and always queues a plain message to the
 // client that there is a delay and when to expect the work. No person
 // is asked: nothing is addressed to an operator.
-import { marketingClientLine } from "@payroll/contract";
 import { FREES, stoppedMatter } from "./team-matter";
-import { delayMatter, delayed } from "./delay-lines";
+import { delayMatter, delayed, wordsOf } from "./delay-lines";
 import type { JobEnv, JobState } from "./jobs";
 
 export const TRIAGE_SEAT = "operations-manager";
@@ -21,11 +20,6 @@ export type TriageRecord = {
 /** Minutes a client is told to expect work to resume after a delay
  * (LEDGER 4xm: no days, no dates for our own work). */
 export const DELAY_MINUTES = 60;
-
-export const wordsOf = (job: string): { en: string; ar: string } =>
-  marketingClientLine(job.startsWith("website-order") ? "delay.website"
-    : job.startsWith("read-post") || job === "read-day" ? "delay.report"
-      : "delay.work");
 
 export const triageKey = (client: string, job: string, slot: string) =>
   `${client}/triage/${job}/${slot}`;

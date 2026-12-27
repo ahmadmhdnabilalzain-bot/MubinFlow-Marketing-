@@ -46,7 +46,7 @@ async function walk(say: (h: number) => Trouble | "passed" | null) {
 }
 const kinds = (s: { text: string }[]) => s.map((x) =>
   /short delay/.test(x.text) ? "short" : /not been able/.test(x.text) ? "still"
-    : /holding your work/.test(x.text) ? "team"
+    : /holding your/.test(x.text) ? "team"
       : /moving again/.test(x.text) ? "on" : x.text);
 
 describe("the delay lines of one matter", () => {

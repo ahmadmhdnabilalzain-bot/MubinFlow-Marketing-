@@ -185,7 +185,9 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   const fix = (id: string) => id.startsWith("fix-");
   if (r.waitingFor && r.waitingFor !== "client-approval"
     && !fix(r.waitingFor)) {
-    await say(e, o, `msg.${r.waitingFor}`, at);
+    if (r.waitingFor !== "payment" || await unpaid(e, o)) {
+      await say(e, o, `msg.${r.waitingFor}`, at);
+    }
   }
   else if (o.done.slice(was).some((id) => !fix(id))) {
     await say(e, o, "msg.working", at);
@@ -226,6 +228,17 @@ async function weekly(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   for (const n of made) out.push({ job: `search-order:${o.id}`,
     slot: `weekly-${n}`, state: "done" });
+}
+
+/** Whether the order is still to be paid. A payment made at sign-up,
+ * before the order could take it, is taken onto the order here. */
+async function unpaid(e: JobEnv, o: SearchOrder): Promise<boolean> {
+  if (o.paid) return false;
+  const so = await e.host.ports.store.get(o.client, "signup-order", o.id);
+  if (!so.ok) return so.code === "not-found";
+  if (so.record.state !== "paid") return true;
+  clientStep(o, "payment", so.record.id);
+  return false;
 }
 
 const delayJob = (o: SearchOrder) => `search-order:${o.id}`;

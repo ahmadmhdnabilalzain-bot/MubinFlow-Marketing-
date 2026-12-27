@@ -2,14 +2,15 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
-import { delayMatter, delayed, delayHeld, delayPassed } from "./delay-lines";
+import { delayMatter, wordsOf, delayed, delayHeld, delayPassed }
+  from "./delay-lines";
 import { closeAnswered } from "./order-held";
 import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, talkAnswered, WEEK_AT,
   unchanged,
 } from "./stops";
-import { triage, wordsOf, triageKey, triageMatter }
+import { triage, triageKey, triageMatter }
   from "./triage";
 import { clearMatter, readBackMatter, freed, spendMark }
   from "./team-matter";

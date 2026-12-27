@@ -56,6 +56,25 @@ type Kept = { n: number; open: boolean; job: string; key?: string;
   since?: string; told?: true; until?: string; still?: true; team?: true;
   what?: Words; promised?: true };
 
+const WHAT: Record<string, string> = {
+  "website-order": "delay.website", "logo-order": "delay.logo",
+  "ads-order": "delay.ads", "search-order": "delay.search",
+  "social-order": "delay.posts", "schedule-order": "delay.schedule",
+  "read-day": "delay.report" };
+
+/** What a job's lines are about, in the client's words. */
+export const wordsOf = (job: string): Words => {
+  const kind = job.startsWith("read-post") ? "read-day"
+    : job.split(":")[0]!;
+  return marketingBoth(WHAT[kind] ?? "delay.work");
+};
+
+/** Whether the client is already told of some delay of this job. */
+export async function delayOpen(e: JobEnv, client: string, job: string) {
+  const all = await e.records.list<Kept>(COLLECTION, `${client}/${job}/`);
+  return all.some((m) => m.value.open);
+}
+
 const rk = (client: string, x: DelayMatter) =>
   `${client}/${x.job}/${x.step}`;
 
@@ -96,9 +115,15 @@ async function send(e: JobEnv, client: string, key: string, at: string,
 const withTeam = async (e: JobEnv, client: string, base: string,
   at: string, m: Kept) => {
   if (m.team) return;
-  await send(e, client, `${base}/team`, at,
-    marketingClientLine("order.looking-into-it"));
+  await send(e, client, `${base}/team`, at, named("delay.team", m));
   m.team = true;
+};
+
+/** A line that names its matter, so that no two matters read alike. */
+const named = (id: string, m: Pick<Kept, "what" | "job">): Words => {
+  const what = m.what ?? wordsOf(m.job);
+  return { en: marketingClientLine(id, { what: what.en }).en,
+    ar: marketingClientLine(id, { what: what.ar }).ar };
 };
 
 const stillTrying = async (e: JobEnv, client: string, base: string,
@@ -141,7 +166,7 @@ export async function delayed(e: JobEnv, client: string, t: Trouble) {
   const m: Kept = had?.open ? had : { n: had?.n ?? 0, open: true,
     job, since: t.at, ...(t.key ? { key: t.key } : {}) };
   const base = baseOf(t.matter, m);
-  m.what = t.what ?? m.what ?? marketingBoth("delay.work");
+  m.what = t.what ?? m.what ?? wordsOf(job);
   if (t.team) await withTeam(e, client, base, t.at, m);
   else if (t.quiet) { /* only the day is counted */ }
   else if (!m.told) {
@@ -150,10 +175,10 @@ export async function delayed(e: JobEnv, client: string, t: Trouble) {
   await e.records.put(COLLECTION, key, m);
 }
 
-const marketingBoth = (id: string): Words => {
+function marketingBoth(id: string): Words {
   const w = marketingClientLine(id);
   return { en: w.en, ar: w.ar };
-};
+}
 
 /** A step held on our side, with no failure to report: a silent judge,
  * say. A day of it and the client hears it is with our team. Where the
@@ -222,7 +247,7 @@ export async function delayPassed(e: JobEnv, client: string,
   if (!m?.open) return;
   if (m.team || m.promised) {
     await send(e, client, `${baseOf(matter, m)}/on`, at,
-      marketingBoth("order.carries-on"));
+      named("delay.moving", m));
   }
   await e.records.put(COLLECTION, key,
     { n: m.n + 1, open: false, job });

@@ -4,6 +4,7 @@
 // answer under an hour old, or a job running. A wait on the client is left
 // three days. In every other state, known or not, it has one row for the
 // account manager: the same row again, never a second, closed once cared for.
+import { noticeLate } from "./delay-late";
 import {
   marketingHeldAlarm, marketingHeldOver, marketingShown,
 } from "@payroll/marketing/marketing";
@@ -202,6 +203,12 @@ async function one(e: JobEnv, client: string, order: string,
   const got = await asked(e, client, order, now);
   // unread rows are not "no rows": the next tick looks again
   if (got === null) return;
+  // a monthly step waits for its date: the client is not kept waiting
+  await noticeLate(e, { client, kind: name, order, step: rec.step ?? "",
+    pieces: (rec as { pieces?: { id: string }[] }).pieces ?? [],
+    stuck: kind.ended(rec) || kind.unpaid(rec) ? []
+      : kind.held(rec, now).stuck.filter((x) => !x.startsWith("monthly")),
+  }, at);
   const [row] = got.own;
   const open = row && !row.closedAt && !row.answer;
   const cared = kind.ended(rec) || kind.unpaid(rec) || got.cared

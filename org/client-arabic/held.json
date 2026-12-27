@@ -1049,8 +1049,8 @@
    ],
    "lines.slot-held": [
     "Your post for {day} on {platform} is still with our team, so it ",
-    "was not published. Its new date comes with the post when we ",
-    "show it to you."
+    "was not published. Its new date comes with the post when we show ",
+    "it to you."
    ],
    "lines.slot-script": [
     "Your video for {day} on {platform} was not published: we still ",
@@ -1560,14 +1560,6 @@
     "Your order is waiting on our side, so work on this step is ",
     "not under way yet. We are working on it and you do not need ",
     "to do anything. We will tell you when work starts."
-   ],
-   "looking-into-it": [
-    "Something on our side is holding your work. We are working on ",
-    "it and you do not need to do anything. We will tell you when ",
-    "it carries on."
-   ],
-   "carries-on": [
-    "Your work is moving again."
    ]
   },
   "delay": {
@@ -1575,6 +1567,31 @@
     "We have not been able to finish {what} yet. We are still on it ",
     "and will write to you tomorrow at the latest. You do not need to ",
     "do anything."
+   ],
+   "team": [
+    "Something on our side is holding {what}. We are working on it and ",
+    "you do not need to do anything. We will tell you when it moves."
+   ],
+   "moving": [
+    "Good news: {what} is moving again."
+   ],
+   "logo": [
+    "your logo"
+   ],
+   "ads": [
+    "your ads"
+   ],
+   "search": [
+    "your search work"
+   ],
+   "posts": [
+    "your posts"
+   ],
+   "schedule": [
+    "your posting schedule"
+   ],
+   "post": [
+    "your post for {day} on {platform}"
    ],
    "short": [
     "There is a short delay with {what}. We are on it and will write ",

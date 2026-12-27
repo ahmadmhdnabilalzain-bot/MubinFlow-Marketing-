@@ -70,7 +70,7 @@ async function forty(kind: string, way: Way) {
 
 const SERVICES = Object.keys(WAITING);
 const THREE = [/short delay/, /not been able to finish/,
-  /holding your work/];
+  /holding your/];
 
 /** The order's record while the step waits on us. */
 const OURS: Record<string, object> = {
