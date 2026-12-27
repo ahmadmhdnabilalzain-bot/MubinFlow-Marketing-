@@ -32,7 +32,7 @@ export type QueueItem = { id: string; client: string;
   film: { action: string; version: number; file: string } | null };
 
 export type ActCode = "not-found" | "taken" | "done" | "note-needed"
-  | "note-long" | "changed" | "watch-it";
+  | "note-long" | "changed" | "watch-it" | "answer-row";
 export type Act = { ok: true } | { ok: false; code: ActCode };
 
 /** What was done on this filing of the matter. A later filing under
@@ -41,6 +41,8 @@ const current = (w: Work | undefined, of: string): Work =>
   w?.of === of ? w : { of, log: w?.log ?? [] };
 
 const FILM = "film-unwatched";
+/** A row of an alarm: it leaves by itself once the row is answered. */
+const ROWS = ["row-waits", "reply-waits", "tried-three-times"];
 const filmOf = (s: QueueSource): QueueItem["film"] =>
   s.kind === FILM && s.piece && s.version && s.file
     ? { action: s.piece, version: s.version, file: s.file } : null;
@@ -125,6 +127,10 @@ export async function finishItem(records: ServiceRecords, id: string,
   if (said.length > NOTE_MAX) return { ok: false, code: "note-long" };
   const src = await records.get<QueueSource>(TEAM_QUEUE, id);
   if (src?.kind === FILM) return { ok: false, code: "watch-it" };
+  // done here would leave its alarm open and told to nobody again
+  if (src && ROWS.includes(src.kind)) {
+    return { ok: false, code: "answer-row" };
+  }
   return act(records, id, (w) => others(w, who) ? "taken"
     : { ...w, done: { ...stamp(who, at), note: said },
       log: [...w.log, entry(who, at, "done", said)] }, seen);

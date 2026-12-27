@@ -13,6 +13,7 @@ import { workRound } from "@payroll/marketing-queue";
 import { putPasses } from "../src";
 import { pgRecords } from "../src/kv";
 import { runnerSteps } from "../src/runner-steps";
+import { finishItem, listQueue } from "../src/team-queue";
 import { CLIENT, freshDb, hand, host } from "./kit";
 
 const HOURS = 6 * 24;
@@ -71,6 +72,14 @@ it("moves every kind of row on, and keeps it one row", async () => {
     expect(hour - Math.max(...Object.values(up))).toBeGreaterThanOrEqual(24);
     expect(hour - Math.max(...Object.values(up))).toBeLessThanOrEqual(25);
   }
+  // "done" on the item would silence the row for good: it is refused
+  // aloud, and the item stays open
+  for (const item of await listQueue(records)) {
+    if (item.kind !== "row-waits") continue;
+    expect(await finishItem(records, item.id, { id: "am", name: "AM" },
+      "Seen.", h.time.iso())).toEqual({ ok: false, code: "answer-row" });
+  }
+  expect(await paged()).toBe(3);
   // answered: it leaves the team's queue
   for (const c of ["us", CLIENT]) {
     const got = await h.ports.store.list(c, "alarm");

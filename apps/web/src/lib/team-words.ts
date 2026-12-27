@@ -164,6 +164,7 @@ export const REFUSED: Record<string, L> = {
     + "nothing more was done.", "أُجيب على هذا البند أو تغير منذ قراءة "
     + "الصفحة؛ لم يُنفذ شيء إضافي."),
   "watch-it": clientLine("team-film.watchIt"),
+  "answer-row": clientLine("team-matter.answerRow"),
   "film-no-words": clientLine("team-film.noWords"),
 };
 

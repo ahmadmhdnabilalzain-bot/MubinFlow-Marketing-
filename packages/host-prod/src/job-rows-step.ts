@@ -10,15 +10,13 @@ import { marketingHeldAlarm, marketingShown }
 import type { ProdHost } from "./build";
 import { ownOrderClient }
   from "@payroll/marketing-worker-service/own-order";
+import { floorAnswered, type FloorRun } from "./floor-go-on";
 import { ownerOfJob } from "./job-owner";
 import type { RunnerStep } from "./runner-steps";
 
 type Row = { kind?: string; order?: string | null; matter?: string;
   why?: string; at?: string };
 type Env = Record<string, string | undefined>;
-/** The floor-guidelines command, as `floor-preflight.mjs` runs it. */
-export type FloorRun = (args: string[]) =>
-  Promise<{ code: number; out: string }>;
 
 const REPO = path.resolve(import.meta.dirname, "../../..");
 
@@ -107,6 +105,11 @@ async function carry(h: ProdHost, client: string, subject: string,
   const { answer, closedAt } = got.record;
   const no = ["stop", "do-not-send"].includes(answer?.reply?.do ?? "");
   if (!answer || closedAt || no) return;
+  // no order runs a floor talk of such a folder again: the go-on does
+  if (matter.startsWith("floor-guide/")) {
+    return floorAnswered(h, { client, subject, dir, job, matter },
+      floorRun);
+  }
   const { releasePiece } = await import(path.join(REPO,
     "tools/lib/social-held.mjs")) as { releasePiece: Release };
   await releasePiece(dir, job, { matter, words: answer.words,
@@ -114,12 +117,6 @@ async function carry(h: ProdHost, client: string, subject: string,
   const w = await h.ports.store.replace(client, "alarm",
     { ...got.record, closedAt: h.time.iso() }, got.version);
   if (!w.ok) throw new Error(w.message);
-  // no order runs a floor talk of such a folder again: the go-on does
-  if (!matter.startsWith("floor-guide/")) return;
-  const { floorGoOn } = await import(path.join(REPO,
-    "tools/lib/floor-guide-rows.mjs")) as
-    { floorGoOn: (job: string, run?: FloorRun) => Promise<void> };
-  await floorGoOn(job, floorRun);
 }
 
 /** Raises each row's alarm; their subjects go into `live`. A list that

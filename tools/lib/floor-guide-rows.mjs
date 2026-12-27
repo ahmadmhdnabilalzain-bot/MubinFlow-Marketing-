@@ -54,20 +54,9 @@ function rowOf(job, t, m) {
 }
 
 /** The one new run a go-on starts: the rehearsal (free) a live run asks
- * for, then the run. One that stops without filing a row files why. */
+ * for, then the run; its last line. The rows say how the talk stands. */
 export async function floorGoOn(job, run = runFloor) {
   let r = await run(['--rehearse']);
   if (r.code === 0) r = await run(['--job', job]);
-  if (r.code === 0) return;
-  const root = teamRoot();
-  const file = path.join(peopleOf(root, job), 'held.json');
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  withFile(file, () => {
-    const rows = heldList(file, job) ?? [];
-    if (rows.some((x) => x.matter.startsWith(MATTER))) return;
-    writeList(file, [...rows, heldRow({ order: job, matter: `${MATTER}run`,
-      seat: 'web-developer', at: new Date().toISOString(),
-      why: `floor-guidelines of ${job} did not run after the go-on: ${
-        r.out.trim().split('\n').at(-1)?.slice(0, 160)}` })]);
-  });
+  return r.out.trim().split('\n').at(-1)?.slice(0, 160) ?? '';
 }
