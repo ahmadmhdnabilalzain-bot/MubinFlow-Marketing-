@@ -28669,11 +28669,12 @@
     "// a returned document takes. Code never decides by the ",
     "client's words: ⏎ * to every post and never goes back. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/reads-that-f",
+     "ail.test.ts"
+    ]
    ]
   },
   {
@@ -30792,12 +30793,12 @@
     "packages/marketing/src/marketing/services/orchestrator-t",
     "asks.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// The task of a step: made once, run once, and never run ",
-    "again when ⏎ * 4pi): the sector the intake recorded on the ",
-    "client brief, never one"
+    "again when ⏎ // unread is never \"they said nothing\": the ",
+    "task waits"
    ],
    "check": "code",
    "evidence": [
@@ -30977,6 +30978,20 @@
      "packages/marketing/tests/marketing/services/policy-door.",
      "test.ts"
     ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/post-make.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"nothing was sent back\": the post waits"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31287,6 +31302,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/run-ceiling.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A period's ceiling of runs stops work, never silently: ",
+    "one row to the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/sampling-pick.ts",
    "rules": 1,
    "kinds": "all",
@@ -31333,6 +31363,20 @@
    "kinds": "all",
    "words": [
     "// again, and the client is asked again. Never silent."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/sent-back-wait.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// unread is never \"nothing was sent back\": the task waits"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31710,11 +31754,12 @@
     "/** \"I do not know the order\": held by a talk of any ",
     "order. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/reads-that-f",
+     "ail.test.ts"
+    ]
    ]
   },
   {
@@ -31938,6 +31983,10 @@
    ],
    "check": "code",
    "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/floor-talk-l",
+     "ine.test.ts"
+    ],
     [
      "packages/marketing/tests/marketing/services/talk-share-n",
      ".test.ts"
@@ -32903,6 +32952,22 @@
    "kinds": "all",
    "words": [
     "* in either case, with at most one full stop after it. */"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/reads-that-f",
+     "ail.test.ts"
+    ]
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/words-unread.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// What the client wrote could not be read: that is never ",
+    "\"they wrote"
    ],
    "check": "review",
    "reasonKey": "guidance",

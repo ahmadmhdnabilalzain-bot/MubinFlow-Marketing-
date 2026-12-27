@@ -2,7 +2,8 @@
 // judge or the creative director faulted, the maker makes again, and only
 // the same seat's reading of the new version confirms.
 import { orderText } from './ruled-order.mjs';
-import { ruledText, unsettled } from './talk-state.mjs';
+import { ruledText, unsettled, stillHolds }
+  from './talk-state.mjs';
 import { unfinished } from './talk-unfinished.mjs';
 import { readOrderFile } from './hand-edit.mjs';
 import { fileHeld } from './held-file.mjs';
@@ -142,7 +143,7 @@ export async function hearConcept(c, j, base, deps) {
     && path.relative(c.dir, path.resolve(review)).startsWith('..');
   if (review && !elsewhere) {
     stampTalk(review,
-      talks.find(unsettled) ?? talks.at(-1));
+      stillHolds(talks)[0] ?? talks.at(-1));
   }
   return up;
 }
