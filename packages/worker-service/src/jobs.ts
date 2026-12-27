@@ -13,6 +13,8 @@ import { triage, wordsOf, triageKey, triageMatter }
 import { clearMatter, readBackMatter, freed, spendMark }
   from "./team-matter";
 import { logError } from "./error-log";
+import { isReading, notRead, SLOW_MINUTES, watchReading }
+  from "./readings";
 import { portMatters } from "./port-matters";
 import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
@@ -42,6 +44,8 @@ export type JobState = {
   mark?: string;
   /** Times running a seat of this slot gave no answer. */
   silent?: number; silentSince?: string;
+  /** Since when the reading of this slot has failed (readings.ts). */
+  failingSince?: string;
   state: "done" | "retrying" | "not-connected" | "gave-up" | "held";
 };
 
@@ -171,6 +175,12 @@ function settle(e: JobEnv, was: JobState | undefined, base: JobState,
   const failures = r.code === "unstartable" ? Math.max(3, counted) : counted;
   const wait = e.settings.retryMinutes[Math.min(failures - 1,
     e.settings.retryMinutes.length - 1)]!;
+  if (isReading(base.job)) {
+    const since = was?.slot === base.slot ? was.failingSince ?? at : at;
+    return { ...base, failures, failingSince: since, lastError: r.message,
+      nextTryAt: after(at, failures < 3 ? wait : SLOW_MINUTES),
+      state: "retrying" };
+  }
   if (failures >= 3) return { ...base, failures, lastError: r.message,
     state: "gave-up", ...(again ? { nextTryAt:
       after(at, restMinutes(r.code === "unstartable" ? Infinity
@@ -232,7 +242,8 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
   const was = await e.records.get<JobState>("job-state", key(client, name));
   if (was?.doneSlot === slot) return null;
   // a new slot (a newer build) does not sit out the old one's rest
-  const rests = was?.state !== "gave-up" || was.slot === slot;
+  const rests = was === undefined || was.slot === slot
+    || (was.state !== "gave-up" && !isReading(name));
   // an answered talk, or the matter marked done, ends the rest
   const woken = was?.nextTryAt !== undefined
     && await talkAnswered(e, client, was.lastRunAt ?? "",
@@ -260,6 +271,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     const again = await e.records.get<JobState>("job-state",
       key(client, name));
     if (again?.doneSlot === slot) return null;
+    if (again && again.slot !== slot) await notRead(e, again, at);
     if (again?.state === "gave-up") {
       await spendMark(e, triageKey(client, name, slot), at);
     }
@@ -276,6 +288,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     await readBackMatter(e, next, again, at);
+    await watchReading(e, next, again, at);
     // an order's step ran: the answered rows of its runs are over
     const order = name.split(":")[1];
     if (next.state === "done" && row.every === "order" && order) {
@@ -311,10 +324,21 @@ async function postJobs(e: JobEnv, row: JobRow, client: string, at: string,
   const out: JobRan[] = [];
   const posts = await e.ports.posts(client, at);
   for (const p of posts) {
-    for (const h of row.marks ?? [row.afterHours!]) {
-      if (postReadyAt(p.publishedAt, h) > at) continue;
+    const ready = (row.marks ?? [row.afterHours!])
+      .filter((h) => postReadyAt(p.publishedAt, h) <= at);
+    for (const [i, h] of ready.entries()) {
+      const name = `read-post:${p.post}:${h}`;
+      // a later mark replaces one that could not be read
+      if (i < ready.length - 1) {
+        const was = await e.records.get<JobState>("job-state",
+          key(client, name));
+        if (was && was.doneSlot !== was.slot && was.failingSince) {
+          await notRead(e, was, at);
+          continue;
+        }
+      }
       const ran = await runSlot(e, row, client, `${p.post}:${h}`,
-        `read-post:${p.post}:${h}`, at, zone, () =>
+        name, at, zone, () =>
           e.ports.readPost(client, p.post, markOf(h)));
       if (ran) out.push(ran);
     }
