@@ -32,6 +32,8 @@ export function argsOf(argv) {
     background: argv.includes('--background') };
 }
 
+const HOST_SIX = 'packages/host-prod/tests/six-orders.test.ts';
+
 export const PLANTS = {
   red: { name: 'planted-red', cwd: '.', limit: 30,
     cmd: ['node', '-e', 'console.log("# fail 1");process.exit(1)'] },
@@ -109,8 +111,16 @@ export async function main(argv, root = process.cwd()) {
     lanes.push(await laneOf(root, hash, out, n));
   }
   const { tree } = lanes[0];
-  const all = [...partsOf(tree,
-    { sixOrders: holds(root, '7eaf52c2', hash) }),
+  const sixOrders = holds(root, '7eaf52c2', hash);
+  // without that guard the host's six orders is not run either: it is
+  // taken out of the runner's own trees, and the table says so
+  if (!sixOrders) {
+    for (const l of lanes) fs.rmSync(path.join(l.tree, HOST_SIX),
+      { force: true });
+  }
+  const all = [...partsOf(tree, { sixOrders }),
+  ...sixOrders ? [] : [{ name: 'host-six-orders', cmd: null,
+    why: `needs 7eaf52c2: ${HOST_SIX} is left out` }],
   ...a.plant.map((p) => PLANTS[p])];
   const asked = a.only ? all.filter((p) => a.only.includes(p.name)
     || p.name.startsWith('planted-')) : all;
