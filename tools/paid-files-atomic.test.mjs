@@ -7,6 +7,7 @@ import { copyAtomic, wholeOutput, writeAtomic }
   from './lib/atomic-write.mjs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const LIB = new URL('lib/', import.meta.url);
 /** Writes of bought bytes, and copies over a bought file, in place. */
@@ -23,12 +24,23 @@ test('the guard sees a write in place', () => {
     .length, 1);
 });
 
+const inPlace = (dir) => fs.readdirSync(dir)
+  .filter((n) => MAKERS.test(n) && n.endsWith('.mjs')
+    && !/cases|testkit/.test(n))
+  .flatMap((n) => [...fs.readFileSync(new URL(n, dir), 'utf8')
+    .matchAll(BOUGHT)].map((m) => `${n}: ${m[0].slice(0, 60)}`));
+
+/** A folder holding one planted file, as a URL the scans read. */
+function plantedLib(name, text) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'at-lib-'));
+  fs.writeFileSync(path.join(dir, name), text);
+  return pathToFileURL(`${dir}/`);
+}
+
 test('no bought file is written in place', () => {
-  const found = fs.readdirSync(LIB).filter((n) => MAKERS.test(n)
-    && n.endsWith('.mjs') && !/cases|testkit/.test(n))
-    .flatMap((n) => [...fs.readFileSync(new URL(n, LIB), 'utf8')
-      .matchAll(BOUGHT)].map((m) => `${n}: ${m[0].slice(0, 60)}`));
-  assert.deepEqual(found, []);
+  assert.equal(inPlace(plantedLib('film-new.mjs',
+    'fs.writeFileSync(file, got.bytes);')).length, 1);
+  assert.deepEqual(inPlace(LIB), []);
 });
 
 test('bytes and copies are written whole', (t) => {
@@ -58,16 +70,21 @@ test('a render that dies leaves no half file under the name', (t) => {
   assert.equal(fs.readFileSync(out, 'utf8'), 'whole');
 });
 
+const bareIn = (dir) => fs.readdirSync(dir).filter((n) => n.endsWith('.mjs')
+  && /^(social-genfilm|website-motion)/.test(n)
+  && !/cases|testkit/.test(n)).flatMap((n) => {
+  const text = fs.readFileSync(new URL(n, dir), 'utf8');
+  const bare = /(spawnSync|execFileSync)\('ffmpeg'/.test(text)
+    && !/wholeOutput\(/.test(text);
+  const copied = /copyFileSync\((out, film|graded, m\.file)/.test(text);
+  return [...(bare ? [`${n}: renders in place`] : []),
+    ...(copied ? [`${n}: copies over a film`] : [])];
+});
+
 test('the film\'s renders and copies go to a temp name first', () => {
-  const found = fs.readdirSync(LIB).filter((n) => n.endsWith('.mjs')
-    && /^(social-genfilm|website-motion)/.test(n)
-    && !/cases|testkit/.test(n)).flatMap((n) => {
-    const text = fs.readFileSync(new URL(n, LIB), 'utf8');
-    const bare = /(spawnSync|execFileSync)\('ffmpeg'/.test(text)
-      && !/wholeOutput\(/.test(text);
-    const copied = /copyFileSync\((out, film|graded, m\.file)/.test(text);
-    return [...(bare ? [`${n}: renders in place`] : []),
-      ...(copied ? [`${n}: copies over a film`] : [])];
-  });
-  assert.deepEqual(found, []);
+  assert.deepEqual(bareIn(plantedLib('social-genfilm-new.mjs',
+    "spawnSync('ffmpeg', a); fs.copyFileSync(out, film);")),
+  ['social-genfilm-new.mjs: renders in place',
+    'social-genfilm-new.mjs: copies over a film']);
+  assert.deepEqual(bareIn(LIB), []);
 });
