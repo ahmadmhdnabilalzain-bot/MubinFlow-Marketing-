@@ -279,9 +279,13 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
     return { ok: false, why: "this row holds a film: answer goOn: true, "
       + "settled: true or reply stop; nothing was recorded" };
   }
-  // noted only would leave the work held with nothing to prompt anyone
+  // noted only would leave the work held with nothing to prompt anyone; a
+  // stop on a round's row or an ads order's row is the decision, and the
+  // row stands
   const roundRow = marketingRoundRow(got.record.subject);
-  if (two && !goOn && !settled && !(roundRow && a.reply?.do === "stop")) {
+  const stands = a.reply?.do === "stop"
+    && (roundRow || subject.startsWith("ads-ask "));
+  if (two && !goOn && !settled && !stands) {
     return { ok: false, why: "this row holds work: answer with goOn: true "
       + "(one run more) or settled: true (" + (maker
       ? "what was there goes back to the client" : roundRow
@@ -294,7 +298,7 @@ export async function marketingAnswerAlarm(store: MarketingStoreOps,
       + "settled; nothing was recorded" };
   }
   // a row only noted may still be settled later
-  if (got.record.answer !== undefined && !settled && !goOn
+  if (got.record.answer !== undefined && !settled && !goOn && !stopped
     && !(declared && a.reply)) {
     return { ok: false, why: "the alarm is already answered" };
   }
