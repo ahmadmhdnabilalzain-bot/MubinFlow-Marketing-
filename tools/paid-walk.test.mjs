@@ -45,6 +45,49 @@ const paid = (at) => (fs.existsSync(path.join(at, 'log'))
   ? fs.readFileSync(path.join(at, 'log'), 'utf8').split('\n')
     .filter(Boolean).length : 0);
 
+/** Whether the run died with a send out and no id on disk: the one death
+ * nothing can recover from, as the provider cannot be asked for it. */
+function sentUnnamed(at) {
+  const jobs = path.join(at, 'root', 'paid');
+  const last = fs.existsSync(path.join(at, 'log'))
+    ? fs.readFileSync(path.join(at, 'log'), 'utf8').trim().split('\n').at(-1)
+    : '';
+  return last.startsWith('picture ') && fs.existsSync(jobs)
+    && fs.readdirSync(jobs).filter((n) => n.endsWith('.json')).some((n) => {
+      const r = JSON.parse(fs.readFileSync(path.join(jobs, n), 'utf8'));
+      return r.unknown === true && !r.job && !r.saved;
+    });
+}
+
+/** Its honest end: nothing sent again, and the piece held with the words
+ * that send a person to the provider's list. */
+const heldHonestly = (at, last, before) => paid(at) === before
+  && /sent, answer lost \(no answer came\)/.test(last.err);
+
+const lines = (file) => fs.readFileSync(file, 'utf8').split('\n')
+  .filter(Boolean).map((l) => JSON.parse(l));
+
+/** What the logs of a finished run have wrong about its picture calls:
+ * each picture sent is booked once in the usage log, and the spend ledger
+ * holds the same answers, none missing and none twice. A run that died
+ * before its send leaves a pending line for a call that never went. */
+function ledgerFaults(at) {
+  const all = fs.readdirSync(path.join(at, 'root'), { recursive: true })
+    .map((n) => path.join(at, 'root', n)).filter((n) => n.endsWith('.jsonl'));
+  const of = (test) => all.filter(test).flatMap(lines)
+    .filter((l) => l.provider === 'fal' && l.outcome !== 'pending');
+  const usage = of((f) => path.basename(f) === 'usage.jsonl');
+  const spent = of((f) => path.basename(path.dirname(f)) === 'spend');
+  const sent = fs.readFileSync(path.join(at, 'log'), 'utf8').split('\n')
+    .filter((l) => l.startsWith('picture ')).length;
+  const booked = usage.filter((l) => !l.corrects).map((l) => l.callId);
+  const by = (rows) => rows.map((l) => l.callId).sort().join();
+  return booked.length === sent && new Set(booked).size === sent
+    && by(spent) === by(usage) ? []
+    : [`sent ${sent}, booked ${booked.length}, usage ${usage.length}, `
+      + `spend ${spent.length}`];
+}
+
 async function walk(kind) {
   const clean = path.join(dir, `${kind}-clean`);
   const first = await run(kind, clean);
@@ -55,30 +98,44 @@ async function walk(kind) {
   const again = await run(kind, clean);
   assert.equal(again.code, 0, again.err.slice(-1500));
   assert.equal(paid(clean), bought, `${kind}: a clean rerun bought`);
+  assert.deepEqual(ledgerFaults(clean), [], `${kind}: a clean run's logs`);
   const bad = [];
+  const lostAt = [];
   let next = 1;
   await Promise.all(Array.from({ length: WIDE }, async () => {
     while (next <= writes) {
       const k = next++;
       const at = path.join(dir, `${kind}-${k}`);
       await run(kind, at, k);
+      const lost = sentUnnamed(at);
+      const before = paid(at);
       await run(kind, at);
       const last = await run(kind, at);
-      if (paid(at) > bought + 1 || last.code !== 0) {
+      const honest = lost && last.code !== 0
+        && heldHonestly(at, last, before);
+      if (honest) lostAt.push(k);
+      const books = last.code === 0 ? ledgerFaults(at) : [];
+      if (paid(at) > bought + 1 || (last.code !== 0 && !honest)
+        || books.length) {
         bad.push({ write: k, paid: paid(at), clean: bought,
-          end: last.code, why: last.err.split('\n')
+          end: last.code, books, why: last.err.split('\n')
             .find((l) => /Error/.test(l)) });
       }
     }
   }));
-  return { writes, bought, bad: bad.sort((a, b) => a.write - b.write) };
+  return { writes, bought, lostAt: lostAt.sort((a, b) => a - b),
+    bad: bad.sort((a, b) => a.write - b.write) };
 }
 
 for (const kind of KINDS) {
   test(`${kind}: killed at any write, nothing paid is bought again`,
     { timeout: 1_800_000 }, async () => {
       const got = await walk(kind);
-      console.log(`${kind}: ${got.writes} writes, ${got.bought} paid`);
+      console.log(`${kind}: ${got.writes} writes, ${got.bought} paid, `
+        + `held for a person at ${got.lostAt.join(' ') || 'none'}`);
       assert.deepEqual(got.bad, []);
+      // only the death between the answer and the id on disk: the
+      // record's own write and its move into place
+      assert.ok(got.lostAt.length <= 2, `lost at ${got.lostAt.join(' ')}`);
     });
 }

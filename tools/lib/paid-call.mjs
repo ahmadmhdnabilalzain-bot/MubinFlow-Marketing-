@@ -18,7 +18,7 @@ import { claim, letGo, PAID_KEEP_MS, paidDirFor, paidJobsDir, savedPaid,
   savePaid }
   from './paid-jobs.mjs';
 import { dueAfter } from './talk-due.mjs';
-import { jobDir, usageContext } from './usage.mjs';
+import { bookOwed, jobDir, usageContext } from './usage.mjs';
 
 /** Failures the provider names before the work is held. */
 export const MOST_FAILED = 2;
@@ -166,19 +166,13 @@ async function looked(x, job, rec) {
 
 /** One send, marked as it leaves, and what it came to. */
 async function sendOnce(x, rec) {
+  // the id first, before any log; the line still owed stays with it
+  const named = (job, owed) => x.open.put({ job, owed, failed: x.failed,
+    ...clock({}, x.now()), keepMs: PAID_KEEP_MS });
   const out = await marking(() => x.open.put({ unknown: true,
-    failed: x.failed }), x.send);
-  try {
-    return await came(x, rec, out);
-  } finally {
-    out.settle();
-  }
-}
-
-/** What a send came to: its job or its answer is saved before anything
- * else is written. */
-async function came(x, rec, { got: sent, marked, settle }) {
-  if (sent.state === 'lost' && marked) return OUTCOME.lost(x, sent);
+    failed: x.failed }), x.send, named);
+  const sent = out.got;
+  if (sent.state === 'lost' && out.marked) return OUTCOME.lost(x, sent);
   if (sent.no) {
     const state = sent.state === 'refused' ? 'refused' : 'unsent';
     return OUTCOME[state](x, { ...sent, state,
@@ -193,7 +187,6 @@ async function came(x, rec, { got: sent, marked, settle }) {
   // sent: the host's sweep looks at it from ten minutes on
   x.open.put({ job: sent.job, failed: x.failed, ...clock({}, x.now()),
     keepMs: PAID_KEEP_MS });
-  settle();
   return looked(x, sent.job, {});
 }
 
@@ -223,6 +216,8 @@ async function ordered(x) {
     return { state: 'done', files: kept, units: rec.units, job: rec.job };
   }
   if (rec.job) {
+    const dir = rec.home?.dir ?? home()?.dir;
+    if (rec.owed && dir) bookOwed(dir, rec.owed);
     // the sweep looks when due, and never sends
     if (x.due && x.now() < Date.parse(rec.nextAt)) {
       return { state: 'working' };
