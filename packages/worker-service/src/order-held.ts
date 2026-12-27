@@ -41,11 +41,14 @@ const shown = (text: string, max: number) => text.length <= max ? text
   : `${text.slice(0, max - 30)}… (+${text.length - max + 30} characters)`;
 
 /** A row's words; one that comes back says how often it was answered
- * without success, and quotes the last answer. */
-function figures(why: string, answered?: string, times = 1): string {
+ * without success, quotes the last answer and when it was tried: each
+ * opening reads new, so an answered row opens again. */
+function figures(why: string, answered?: string, times = 1,
+  tried?: string): string {
   const quote = answered === undefined ? ""
     : ` Answered ${times > 1 ? `${times} times, last` : "before"}: "${
-      shown(answered, 90)}".`;
+      shown(answered, 90)}". Tried again ${
+      tried!.slice(0, 16).replace("T", " ")}.`;
   return shown(why, 400 - quote.length) + quote;
 }
 
@@ -139,7 +142,7 @@ export async function holdRun(e: JobEnv, client: string, order: string,
     const { times, said } = answersOf(had);
     if (!await marketingHeldAlarm(e.host.ports.store, client, subject,
       `job ${job}`, figures(
-        `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`, said, times),
+        `job ${job}: ${row.why}${paid(row) ? GO_ON : ""}`, said, times, at),
       spent ? at : row.at, "run", row.to, undefined, undefined, undefined,
       order, row.matter)) {
       throw new Error(`no alarm could be raised on order ${order}`);

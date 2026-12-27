@@ -4,6 +4,7 @@
 //   home 'folder' (an order or job folder): the order tools' clock
 //     (lib/held-sweep.mjs, lib/talk-due.mjs, order-held.ts)
 //   home 'app' (the app's own talk records): the app's clock
+// A kind no clock takes up says why in the register (`notClocked`).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,6 +18,8 @@ const { marketingMemoryStore, marketingTalkHold } = await import(
   '../packages/marketing/src/marketing/index.ts');
 const { marketingTalkOpen } = await import(
   '../packages/engine/src/marketing/index.ts');
+const { FLOOR_TALKS_FILE, floorFiledTalks, floorResumed } = await import(
+  '../packages/marketing/src/marketing/services/floor-guide-resume.ts');
 const { channels } = JSON.parse(fs.readFileSync(new URL(
   '../org/talk-channels.json', import.meta.url), 'utf8'));
 
@@ -26,6 +29,7 @@ const ALSO_IN_FOLDERS = {
   'floor-judge': { only: false, test: 'tools/floor-release.test.mjs' },
 };
 const NOT_CLOCKED = {
+  'floor-guide': 'filed in its own run\'s talks.json: a re-run resumes',
   'read-back': 'not clocked, deleted in merge 3',
 };
 
@@ -46,6 +50,11 @@ test('each kind has a home and its one clock, or is named', () => {
     Object.keys(NOT_CLOCKED));
   const lost = table.filter((r) => r.home === 'app' && r.road !== 'app');
   assert.deepEqual(lost, []);
+});
+
+test('the register itself names what no clock takes up', () => {
+  assert.deepEqual(channels.filter((c) => c.notClocked).map((c) => c.id),
+    ['floor-guide']);
 });
 
 test('each name here is a kind, and each folder kind has its test', () => {
@@ -98,8 +107,15 @@ test('a talk of one home is never taken up by the other clock', async () => {
     /floor-judge:1/);
 });
 
-test('floor-guide is on the app clock', { todo: 'the clock for it is '
-  + 'built by another worker (8ec0cc298c and a read-back of talks.json)' },
-() => {
-  assert.fail('not built in this branch');
+// no app record and no job folder holds it, so what stands in for a
+// clock is the next run going on from the talk as it was filed
+test('a floor-guide talk held by silence is resumed by a re-run', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-'));
+  const held = silent('floor-guide');
+  fs.writeFileSync(path.join(dir, FLOOR_TALKS_FILE), JSON.stringify([held]));
+  const [ask] = held.turns;
+  const again = { ...held, turns: [{ ...ask, at: '2026-12-26T09:00:00Z' }] };
+  const resumed = floorResumed(floorFiledTalks(dir).get(held.id), again);
+  // the first asking keeps its time and the silence stays on the talk
+  assert.deepEqual(resumed.turns, held.turns);
 });

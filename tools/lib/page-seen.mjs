@@ -171,7 +171,10 @@ async function take({ browser, site, dir, shots }, name, size) {
     picture: rest, shot,
     states: states.found.filter((x) => x.hash), unshown: [...read.unshown,
       ...(states.over ? ['some parts that open or react'] : [])] };
-  } finally { await context.close(); }
+  } finally {
+    // a view already taken stands even where its context will not close
+    await context.close().catch(() => undefined);
+  }
 }
 
 /** One take of every page at every width: { "page@width": … }. */
@@ -247,6 +250,38 @@ export async function seenOf(dir, { keep, lanes = LANES,
   const had = keep && keptLook(keep, files);
   if (had) return had;
   const site = await serve(root);
+  try {
+    return await looked({ site, root, pages, files, keep, lanes, taking });
+  } finally {
+    await site.close();
+  }
+}
+
+/** A browser that failed, not a page: a fresh one may well answer. */
+const BROKE = new RegExp('Protocol error|(page|context|browser) has been '
+  + 'closed|Timeout|crash', 'i');
+const TRIES = 3;
+
+/** The look, with a fresh browser each time the last one failed. */
+async function looked(job) {
+  for (let n = 1; ; n += 1) {
+    try {
+      return await lookOnce(job);
+    } catch (e) {
+      const said = e.message.split('\n')[0];
+      if (!BROKE.test(said)) {
+        return { cannot: `a page would not open: ${said}` };
+      }
+      if (n === TRIES) {
+        return { cannot: `the browser failed ${TRIES} times: ${said}` };
+      }
+      console.log(`the browser failed (${n} of ${TRIES}), a new one: ${said}`);
+    }
+  }
+}
+
+/** One browser's look at every page: the look, or { cannot }. */
+async function lookOnce({ site, root, pages, files, keep, lanes, taking }) {
   let browser;
   try {
     const { chromium } = await import('playwright');
@@ -264,11 +299,9 @@ export async function seenOf(dir, { keep, lanes = LANES,
     const look = { mark: sha(JSON.stringify(marks(views))), files, views,
       code: codeOf(root), unshown };
     return keep ? keepLook(keep, look) : look;
-  } catch (e) {
-    return { cannot: `a page would not open: ${e.message.split('\n')[0]}` };
   } finally {
-    await browser?.close();
-    await site.close();
+    // a browser already gone has nothing to close
+    await browser?.close().catch(() => undefined);
   }
 }
 

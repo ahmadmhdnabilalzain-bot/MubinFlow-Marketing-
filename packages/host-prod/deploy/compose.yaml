@@ -32,9 +32,12 @@ services:
     environment:
       DATABASE_URL: postgres://marketing:marketing-local@postgres:5432/marketing
       MARKETING_PAID_JOBS: /var/lib/marketing/paid-jobs
-    volumes: ["paid-jobs:/var/lib/marketing/paid-jobs"]
+    volumes:
+      - "paid-jobs:/var/lib/marketing/paid-jobs"
+      - "jobs:/var/lib/marketing/jobs"
     depends_on: [postgres]
 volumes:
   pgdata: {}
   objects: {}
   paid-jobs: {}
+  jobs: {}

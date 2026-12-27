@@ -67,6 +67,8 @@ export type MarketingOrchestratorOptions = {
   parallel?: number;
   /** A bound that is reached tells the operator nothing: for a service
    * that cuts a walk short on purpose, to give another client its turn. */
+  /** Only the open talks run: no step of the plan is made. */
+  talksOnly?: boolean;
   quietBound?: boolean;
   /** Documents (artifact ids) the walk may take steps on; every step
    * on another document is left, and reported as left. Unset: all. */

@@ -11,6 +11,10 @@ import {
 } from "@payroll/marketing/marketing";
 import { sayNow } from "../chat-desk-post";
 import { answerQuestion } from "../open-question";
+import {
+  askedOfOrders, askOfOrder, elsewhereToAsk, openingService,
+  replyToOrder,
+} from "./order-chat";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
@@ -32,6 +36,10 @@ type To = { kind: "user"; userId: string;
 type Mark = { to: To; id: string };
 export type ReplyTarget = { chat: "intake"; job: null }
   | { chat: "adjust"; job: string }
+  /** A paid order with no other chat open: the job is the order. */
+  | { chat: "order"; job: string;
+    // every open order
+    jobs: string[] }
   /** The page that reads a paid order back waits for the client. */
   | { chat: "readback"; job: string };
 export type Thread = { entries: ThreadEntry[]; unread: number;
@@ -54,7 +62,7 @@ Promise<{ own: To; all: To[] }> {
 
 /** One inbox item for each message, made once (the key repeats), so a
  * message is unread until the client opens the thread. */
-type Said = Pick<MarketingClientMessage, "id" | "jobNumber" | "reason"
+export type Said = Pick<MarketingClientMessage, "id" | "jobNumber" | "reason"
   | "text" | "delivery" | "at" | "direction"> & { link?: string };
 
 async function messagesOf(k: HostKit, client: string, to: To,
@@ -129,7 +137,10 @@ async function gather(k: HostKit, seat: Seat, client: string,
     ...(x.key.endsWith("/delivery") ? { delivery: `${x.key.split("/")[1]
       }/v1` } : {}) }));
   const m = await messagesOf(k, client, a.own, [...(msgs.ok
-    ? msgs.records.map((x) => x.record) : []), ...svc]);
+    // our own forwarded copy is not the client's
+    ? msgs.records.map((x) => x.record)
+      .filter((x) => x.reason !== "support-forward") : []), ...svc,
+  ...await askedOfOrders(k, client)]);
   const n = await noticesOf(k, client, a.all, numbers);
   const input: ThreadInput = { intake: chat.ok ? { status:
     chat.record.status, turns: chat.record.turns } : null, adjust,
@@ -161,11 +172,28 @@ export async function threadOf(seat: Seat, client: string,
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
     : page ? { chat: "readback", job: page }
-      : job ? { chat: "adjust", job } : null;
+      : job ? { chat: "adjust", job }
+        : await replyToOrder(s.value, seat, client, service);
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null,
       list: g.chat.deliverables?.sha256 ?? null } : null });
+}
+
+export async function openingChat(seat: Seat, client: string):
+Promise<string> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return "website";
+  const t = await threadOf(seat, client);
+  return openingService(s.value, seat, client,
+    t.ok && t.value.reply !== null);
+}
+
+/** Another order to write about. */
+export async function elsewhereChat(seat: Seat, client: string,
+  not: string) {
+  const s = await seatFor(seat, client, OWN);
+  return s.ok ? elsewhereToAsk(s.value, seat, client, not) : null;
 }
 
 /** The client has opened the thread: its notices and messages are read. */
@@ -208,9 +236,11 @@ export async function threadSay(seat: Seat, client: string,
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  if (!r || r.chat !== to.chat || (r.chat !== "intake"
+  if (!r || r.chat !== to.chat || (r.chat === "order"
+    ? !r.jobs.includes(to.job ?? "") : r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
   if (r.chat === "readback") return confirmPage(seat, client, text);
+  if (r.chat === "order") return askOfOrder(seat, client, to.job!, text);
   const d = await sayNow({ ...seat, client }, r.chat === "intake"
     ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",

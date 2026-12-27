@@ -31,7 +31,9 @@ export async function raiseAlarm(d: FigureDeps, client: string,
 export async function answerAlarm(d: FigureDeps, client: string,
   kind: MarketingAlarmKind, subject: string,
   a: { kind: "action" | "reason"; words: string;
-    reply?: MarketingAlarmReply; goOn?: true },
+    reply?: MarketingAlarmReply; goOn?: true; round?: number;
+    /** A "new date" row: when the post goes out. */
+    date?: string },
   by: "account-manager" | "operations-manager" = "account-manager"):
   Promise<boolean> {
   // a held piece's declared reply counts with or without words; free
@@ -46,10 +48,10 @@ export async function answerAlarm(d: FigureDeps, client: string,
       by, { ...a,
         words: a.words.trim() || a.reply?.do || "-" });
     // words noted on the open row are committed, not rolled back
-    return w.ok || w.noted ? marketingOk({})
+    return w.ok || w.noted ? marketingOk({ refused: !w.ok })
       : marketingRefuse("already-decided", w.why);
   });
-  if (!r.ok) return false;
+  if (!r.ok || r.refused) return false;
   // words a row only noted are no yes: the row is still open
   const got = await d.store.get(client, "alarm",
     marketingAlarmKey({ kind, subject }));

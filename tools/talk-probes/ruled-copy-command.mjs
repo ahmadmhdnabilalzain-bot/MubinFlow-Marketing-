@@ -8,7 +8,7 @@ import path from 'node:path';
 import { talkSeatsOf } from '../lib/copy-review-command.mjs';
 import { reviewPages } from '../lib/copy-review.mjs';
 import { copyReviewProblems } from '../lib/copy-review-talk.mjs';
-import { had, ruled } from '../lib/had-testkit.mjs';
+import { had, ruled, tasteCase } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { step } from './plant.mjs';
 
@@ -30,12 +30,16 @@ export default async function probe() {
     return { text, costUsd: 0, model: q.model };
   });
   const ctx = { ask, jobNumber: 'J-1', jobsRoot: path.join(dir, 'jobs') };
-  const io = { save: (record) => fs.writeFileSync(kept,
+  fs.writeFileSync(file, '{"orderId":"o-1","records":[]}\n');
+  const io = { home: { rows: file, job: ctx.jobNumber },
+    save: (record) => fs.writeFileSync(kept,
     JSON.stringify(record)),
-  ask: counted(async () => '## Home\nSCORE: 60/100\n1. It claims no proof.'),
+  ask: counted(async () => `## Home\nSCORE: 60/100\n1. ${tasteCase()
+    ? 'The opening feels heavy.' : 'It claims no proof.'}`),
   rewrite: counted(async () => page(`version ${version += 1}`)),
   confirm: counted(async () => `## Home\n1: ${after ? 'mended'
-    : 'not, the heading still claims it'}`),
+    : tasteCase() ? 'not, the opening is still heavy'
+      : 'not, the heading still claims it'}`),
   ...talkSeatsOf(ctx, { orderId: 'o-1', spend: null }) };
   const run = (saved = {}) => reviewPages([page('version 1')], saved, io);
   const never = await step(() => run(),

@@ -3,6 +3,7 @@
 // told once for each cause and the team has the matter.
 import { tell, type ContentPiece, type Run } from "./schedule-core";
 import { clearMatter, fileMatter } from "./schedule-post-matter";
+import { filmsOf } from "./schedule-media";
 import { postHolds } from "./schedule-post-release";
 import * as say from "./schedule-order-texts";
 
@@ -22,7 +23,8 @@ export async function heldBeforeQueue(r: Run, x: ContentPiece):
   try {
     why = await postHolds(r.e, { client: r.client, order: r.order,
       piece: x.id, platform: x.platform, words: x.caption,
-      fingerprint: x.fingerprint, how: r.s.approvals[x.id]!.how, at: r.at });
+      fingerprint: x.fingerprint, how: r.s.approvals[x.id]!.how, at: r.at,
+      films: filmsOf(x.media, x.theirs) });
   } catch {
     return true; // a read failed: judged again at the next tick
   }

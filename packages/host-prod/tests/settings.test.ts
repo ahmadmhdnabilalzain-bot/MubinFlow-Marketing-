@@ -21,23 +21,37 @@ describe("the start-up check of the settings", () => {
   it("names every required one at once on a production host", () => {
     const r = checkSettings(config(), PROD);
     expect(r.ok).toBe(false);
-    expect(r.required).toEqual(["DATABASE_URL", "MARKETING_SECRETS_KEY",
-      "MARKETING_ORDERS_DIR", "MF_JOBS_ROOT"]);
+    expect(r.required).toEqual(["DATABASE_URL", "MF_JOBS_ROOT",
+      "MARKETING_SECRETS_KEY", "MARKETING_ORDERS_DIR"]);
     for (const n of r.required) expect(r.message).toContain(n);
     expect(r.message).toMatch(/VAPID_PUBLIC_KEY.*push is off/);
   });
-  it("needs only the database elsewhere, and prints no value", () => {
+  it("needs the database and the jobs folder elsewhere", () => {
     const r = checkSettings(config(), { DATABASE_URL: "postgres://s3cret" });
+    expect(r.required).toEqual(["MF_JOBS_ROOT"]);
+    expect(r.message).toMatch(/MF_JOBS_ROOT.*every chat turn is refused/);
+    expect(r.message).not.toContain("s3cret");
+  });
+  it("needs only those two, and prints no value", () => {
+    const r = checkSettings(config(), { DATABASE_URL: "postgres://s3cret",
+      MF_JOBS_ROOT: "/srv/jobs" });
     expect(r.ok).toBe(true);
     expect(r.optional).toContain("MARKETING_ORDERS_DIR");
     expect(r.message).not.toContain("s3cret");
+  });
+  it("refuses a jobs folder that is not an absolute path", () => {
+    const r = checkSettings(config(), { DATABASE_URL: "postgres://x",
+      MF_JOBS_ROOT: "jobs" });
+    expect(r.ok).toBe(false);
+    expect(r.required).toEqual(["MF_JOBS_ROOT"]);
+    expect(r.message).toMatch(/MF_JOBS_ROOT.*absolute path/);
   });
   it("uses the variables the configuration names", () => {
     const c = config({ database: { urlEnv: "MY_DB" },
       secrets: { "google-key": "GOOGLE_KEY" },
       vendors: { google: { on: true, keySecret: "google-key" } } });
     const r = checkSettings(c, {});
-    expect(r.required).toEqual(["MY_DB"]);
+    expect(r.required).toEqual(["MY_DB", "MF_JOBS_ROOT"]);
     expect(r.optional).toContain("GOOGLE_KEY");
   });
 });

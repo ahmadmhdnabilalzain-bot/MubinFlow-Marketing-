@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { register } from 'tsx/esm/api';
-import { folderSha } from './lib/build-folder.mjs';
+import { buildRecordOf, folderSha } from './lib/build-folder.mjs';
 import { launchPrint } from './lib/launch-print.mjs';
 import { takeClientActs } from './lib/pick-lock.mjs';
 import { siteLaunchStep } from './lib/site-launch-step.mjs';
@@ -24,11 +24,15 @@ function approvedOrder({ then, between } = {}) {
   fs.writeFileSync(`${build}.server.json`, '{"form":{"id":"contact"}}');
   const file = path.join(dir, 'order.json');
   // our own site's order: the only one that goes live
-  fs.writeFileSync(file, JSON.stringify({ client: 'demo-bakery',
+  const order = { client: 'demo-bakery',
     ownSite: true, orderId: 'mubinflow-ae-site',
     signed: ['website-build'], hostAccess: { ref: 'r', accountId: 'a' },
     records: [{ artifact: 'website-build', buildDir: 'build',
-      finished: '2030-01-01T09:00:00Z' }] }));
+      finished: '2030-01-01T09:00:00Z' }] };
+  // a build that may go out has passed its page review
+  order.pageReviews = [{ record: buildRecordOf(order).stamp,
+    outcome: 'pass' }];
+  fs.writeFileSync(file, JSON.stringify(order));
   const shown = launchPrint(read(file), file, { SITE_FORM_INBOX: then });
   between?.(build);
   takeClientActs(file, { approval: { approvedBy: { name: 'N' },
