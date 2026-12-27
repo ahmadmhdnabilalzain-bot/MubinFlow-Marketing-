@@ -31,7 +31,8 @@ async function run(score, builds, ruling = upWords, keep = {}) {
     ask: async (q) => ({ costUsd: 0, text: q.files && walking() && seen(q)
       ? '{"score":95,"adjustments":[]}' : q.files ? JSON.stringify({ score,
       adjustments: score >= 90 ? [] : [{ what: 'flat', where: 'press',
-        rule: 'idea' }] }) : ruling(q.task) }) };
+        rule: 'idea' }],
+      words: 'My verdict on the opening.' }) : ruling(q.task) }) };
   deps.ask = counted(deps.ask);
   const check = trialOf({ jobNumber: 'INT-p', order: {} }, deps, PLAN);
   // as the build loop does: the web developer makes each page, told the

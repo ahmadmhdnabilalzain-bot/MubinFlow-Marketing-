@@ -1,6 +1,6 @@
-// An unconfirmed talk on a reply holds it: a later run whose new draft
-// draws no review points sends only words the checker has read and passed
-// in its own words.
+// An unconfirmed talk on a reply holds it: the same message asks only the
+// open question on the kept draft. A newer message has its own draft and
+// talk, and nothing said about it touches the older one.
 import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,23 +40,28 @@ async function twice(passes) {
     }
     return { text, costUsd: 0, model: a.model };
   };
-  const send = () => chatAsk(ask, { ask, services: ['support'],
-    config: config(false), usage: { dir },
-    onRecord: (r) => seen.records.push(r) })({ task: 'a question' });
+  const send = (task = 'a question', message = 'm1') => chatAsk(ask, { ask,
+    services: ['support'], config: config(false), usage: { dir, message },
+    onRecord: (r) => seen.records.push(r) })({ task });
   await assert.rejects(send(), /the run stopped/);
   run = 2;
   return { send, seen, dir, checker };
 }
 
-// the same message again takes the reply already bought: the checker
-// still reads it before it goes out
-test('the held words go out only once the checker passes them', async () => {
+test('a newer message has its own talk; the older one stays', async () => {
   const { send, seen } = await twice(true);
+  assert.equal((await send('and another', 'm2')).text, 'the second answer');
+  assert.deepEqual(seen.records[0].talks, []);
+  assert.equal(seen.checked.length, 0, 'nothing is asked of the older');
+});
+
+test('the same message again: only the open question is asked', async () => {
+  const { send, seen, checker } = await twice(true);
+  const calls = checker.calls;
   assert.equal((await send()).text, 'the first answer');
+  assert.equal(checker.calls, calls + 1, 'the confirmation, nothing else');
   assert.match(seen.checked.join(''), /the first answer/);
-  const talk = seen.records[0].talks[0];
-  assert.equal(talk.state, 'confirmed');
-  assert.equal(talk.turns.at(-1).text, 'This may go out.');
+  assert.equal(seen.records[0].talks.length, 1);
 });
 
 test('words the checker does not pass are not sent', async () => {
@@ -91,50 +96,40 @@ test('a silent checker: nothing sent until the clock asks it again',
     await assert.rejects(send(), /nothing is sent/);
     assert.equal(checker.calls, calls);
     age(dir, 11);
-    const before = checker.calls;
     assert.equal((await send()).text, 'the first answer');
+    assert.equal(checker.calls, calls + 1);
     assert.equal(seen.checked.length, asked + 1);
-    assert.equal(checker.calls, before + 1, 'a wake buys only the check');
   });
 
-test('ten wakes of a silent checker buy ten checks and nothing else',
-  async () => {
-    const { send, dir, checker } = await twice(true);
-    checker.silent = true;
+/** The asks of ten wakes, seven hours apart, after a first held send. */
+async function tenWakes(silent) {
+  const { send, dir, checker } = await twice(false);
+  checker.silent = silent;
+  await assert.rejects(send());
+  const before = checker.prompts.length;
+  for (let n = 0; n < 10; n += 1) {
+    age(dir, 420);
     await assert.rejects(send());
-    const before = checker.calls;
-    for (let n = 0; n < 10; n += 1) {
-      age(dir, 420);
-      await assert.rejects(send());
-    }
-    assert.equal(checker.calls, before + 10);
-  });
+  }
+  return checker.prompts.slice(before);
+}
 
-test('words the checker has judged are not put to it again, ten wakes',
+test('words the checker has judged are not put to it again', async () => {
+  const asked = await tenWakes(false);
+  assert.equal(asked.filter((t) => t.includes('"settled"')).length, 0);
+});
+
+test('a silent checker is asked by the clock and nothing is drafted',
   async () => {
-    const { send, dir, checker } = await twice(false);
-    await assert.rejects(send());
-    const before = checker.prompts.length;
-    for (let n = 0; n < 10; n += 1) {
-      age(dir, 420);
-      await assert.rejects(send());
-    }
-    const asked = checker.prompts.slice(before);
-    // only the manager, who has not answered, is asked on the clock
+    const asked = await tenWakes(true);
     assert.equal(asked.length, 10);
-    assert.ok(asked.every((t) => t.includes('"stands"')));
+    assert.ok(asked.every((t) => t.includes('"settled"')));
   });
 
-test('a new message from the client is drafted anew', async () => {
-  const { dir, checker } = await twice(true);
-  const before = checker.calls;
-  const ask = async (a) => {
-    checker.calls += 1;
-    return { text: a.system?.startsWith('Review this') ? clean(a.task)
-      : 'a new answer', costUsd: 0, model: a.model };
-  };
-  const r = await chatAsk(ask, { ask, services: ['support'],
-    config: config(false), usage: { dir } })({ task: 'another question' });
-  assert.equal(r.text, 'a new answer');
-  assert.ok(checker.calls > before);
+test('no folder to keep the talk in: nothing is bought or sent', async () => {
+  let calls = 0;
+  const ask = async () => { calls += 1; return { text: 'x', costUsd: 0 }; };
+  await assert.rejects(chatAsk(ask, { ask, services: ['support'],
+    config: config(false) })({ task: 'a question' }), /no folder/);
+  assert.equal(calls, 0);
 });

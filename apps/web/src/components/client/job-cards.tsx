@@ -113,13 +113,16 @@ export async function JobChanges({ v, job, typed }:
 export async function JobApproval({ v, job }: P) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
+  const r = await getTranslations("refusal");
   // what was approved is no longer what stands: the button comes back
   const stale = Boolean(v.approval && v.shown
     && v.approval.fingerprint !== v.shown);
   const done = v.approval && !stale;
   // nothing is built yet, or the job is over: nothing to approve. The
   // build is what waits for payment: a built site can always be approved
-  if (!v.approval && (v.built === 0 || v.ended)) return null;
+  if (!v.approval && !v.cannotRead && (v.built === 0 || v.ended)) {
+    return null;
+  }
   return <Card data-testid="approval">
     <CardHeader level={2} title={t("approve.title")}
       {...(done ? {} : { hint: a(stale ? "approveAgain"
@@ -128,6 +131,8 @@ export async function JobApproval({ v, job }: P) {
       "app-t-body flex items-center gap-2 font-medium"}>
       <CheckCircle2 size={18} aria-hidden className="text-app-ok" />
       {t("approve.done", { v: v.approval.version })}</p>
+      : v.cannotRead ? <p className="app-t-body" data-testid="unread">
+        {r("unread")}</p>
       : v.ended ? null : <form action={approveFinal}><Hidden job={job} />
         <input type="hidden" name="shown" value={v.shown ?? ""} />
         <Submit className="w-full sm:w-auto">{t("approve.button")}</Submit>

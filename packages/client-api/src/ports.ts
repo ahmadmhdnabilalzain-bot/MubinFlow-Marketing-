@@ -109,7 +109,8 @@ export type ClientApiPorts = {
   Rd<ConceptsRead>;
   /** Files the client's own pick; refused for anyone else. */
   pickConcept(seat: ApiSeat, client: string, order: string,
-    pick: { concept: string; comments: string }): Rd<true>;
+    pick: { concept: string; comments: string; print?: string }):
+  Rd<true>;
   /** Asks for one more set of five (once for an order). */
   moreConcepts(seat: ApiSeat, client: string, order: string,
     why: string): Rd<true>;

@@ -74,7 +74,7 @@ test('a copy review seat is named', async () => {
 test('the fact sheet seats and their talk are named', async () => {
   const d = door((q) => json(q.task.includes('found the points')
     ? {} : { facts: [{ area: 'product', say: 'It sorts post', page: '1' }],
-      lost: [], wrong: [] }));
+      lost: [], wrong: [], words: 'Nothing is lost.' }));
   await sheetOf({ ask: d.ask, name: 'a.pdf', doc: 'd1',
     text: '[Page 1, text layer]\nIt sorts post.' });
   // the writer's calls are work; the reader is asked by the channel

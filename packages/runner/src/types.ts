@@ -81,7 +81,9 @@ export type SessionRequest = {
   batch?: true;
   /** The run, the same after a restart: a sent batch is kept by it. */
   runKey?: string;
-  dispatch(name: string, input: unknown): Promise<ToolReply>;
+  /** `again`: the chat loop's mend, whose words replace refused ones. */
+  dispatch(name: string, input: unknown, again?: boolean):
+    Promise<ToolReply>;
   emit(e: SessionEvent): void;
   /** Called once when the answer begins (the cache can then be read). */
   started?: () => void;

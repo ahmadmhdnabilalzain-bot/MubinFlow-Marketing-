@@ -4,6 +4,7 @@ import { MARKETING_CAMPAIGN_DOCUMENTS } from "@payroll/contract";
 import { marketingSlotKindOf } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingKeptAll } from "./talks-read";
 
 /** Where a piece's work came from: a client's request, a slot of a
  * released calendar, or a campaign of a released paid plan. */
@@ -43,10 +44,11 @@ export async function marketingPieceIdFor(ops: MarketingStoreOps,
  * content calendar of the client, or null when none names it. */
 export async function marketingSlotKindIn(ops: MarketingStoreOps,
   client: string, key: string): Promise<"video" | "picture" | null> {
-  const l = await ops.list(client, "document", (d) =>
+  const l = await marketingKeptAll(ops, client, "document", (d) =>
     d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");
-  if (!l.ok) return null;
+  // a wrong kind would name another piece: the step stops
+  if (l.is === "unread") throw new Error(l.why);
   for (const r of l.records) {
     const k = marketingSlotKindOf(r.record.body, key);
     if (k !== null) return k;

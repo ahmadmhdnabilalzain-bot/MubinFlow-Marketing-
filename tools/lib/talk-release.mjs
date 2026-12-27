@@ -212,7 +212,19 @@ const waiting = (t) => {
   return last?.released ? 'cut' : undefined;
 };
 
-/** The release of one matter of the order; `seats` are the floor's. */
+/** True where the chat talks of `dir` were run and `matter` still holds:
+ * only a talk confirmed with its reply sent holds nothing. What cannot be
+ * told (the hold switched on, a draft gone) is never "nothing held". */
+async function chatHeld(dir, matter, chat) {
+  if (!fs.existsSync(path.join(dir, 'talks'))) return false;
+  const { chatTalkOf, settleChatTalks } = await import('./chat-settle.mjs');
+  await settleChatTalks(dir, chat);
+  const t = chatTalkOf(dir, matter);
+  return !!t && !(t.state === 'confirmed' && t.sent);
+}
+
+/** The release of one matter of the order; `seats` are the floor's, and
+ * `seats.chat` what a chat talk is asked with. */
 export async function releaseRow(orderFile, job, said, seats) {
   const { matter, words, by } = said;
   // a paid send with no answer: the release lets one more go
@@ -243,6 +255,8 @@ export async function releaseRow(orderFile, job, said, seats) {
   if (!stillHeld) {
     for (const d of heldDirs(orderFile, job)) {
       releaseHeld(d, words, by, talkMatter(matter), said.clock);
+      // a chat talk has no step of its own to run again: it is run here
+      stillHeld ||= await chatHeld(d, matter, seats?.chat);
     }
   }
   const dirs = heldDirs(orderFile, job);

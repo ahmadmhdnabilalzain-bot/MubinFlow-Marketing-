@@ -4,6 +4,7 @@
 // next reading confirms it, in its own call. A third unsettled reading
 // goes to the manager above both, whose ruling each side confirms in its
 // own words.
+import { WORDS_AGAIN } from './said-words.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { held, onNewWork } from './talk-ruling.mjs';
 import { sameWork } from './talk-outcome.mjs';
@@ -79,12 +80,12 @@ export async function answerRead(o, s, write) {
 }
 
 /** The reader is asked, in its own call, whether the draft now stands. */
-async function confirmRead(o, s) {
+async function confirmRead(o, s, more = '') {
   const a = await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${READER} of a UAE marketing agency. ${
       FORM.confirm}`,
     task: `Your reading of the draft now found no fault.\n\n${
-      said(s.talks.at(-1))}\n\n--- the draft ---\n${s.draft.text}` });
+      said(s.talks.at(-1))}\n\n--- the draft ---\n${s.draft.text}${more}` });
   return verdictOf(a.text);
 }
 
@@ -92,13 +93,16 @@ async function confirmRead(o, s) {
 export async function hearRead(o, s, clear) {
   if (s.talks.at(-1)?.state !== 'answered') return;
   let read = false;
-  await step(o, s, { read: async () => {
-    if (read) return LATER;
+  const seat = !s.last.setAside?.reason && (clear || s.last.setAside);
+  await step(o, s, { read: async (_t, _answer, again) => {
+    // one reading a run; a seat that gave no words is asked once more
+    if (read && !(seat && again?.wordsWanted)) return LATER;
     read = true;
     if (s.last.setAside?.reason) {
       return { settled: true, words: s.last.setAside.reason };
     }
-    return clear || s.last.setAside ? confirmRead(o, s)
+    return seat
+      ? confirmRead(o, s, again?.wordsWanted ? `\n\n${WORDS_AGAIN}` : '')
       : { settled: false, words: faultsOf(s.last) };
   } });
 }

@@ -8,6 +8,7 @@ import { fileHeldIn, rowGoneIn, rowOn, rowsOff } from './held-file.mjs';
 import { heldList } from './held-list.mjs';
 import { CAP_FILE, UsageRefusal, usageContext } from './usage.mjs';
 import { waitingAt } from './waiting-work.mjs';
+import { keptPaid } from './needed-file.mjs';
 
 const AGAIN_MS = 6 * 3_600_000;
 
@@ -16,7 +17,8 @@ function capNow(dir) {
   const file = dir && path.join(dir, CAP_FILE);
   return JSON.stringify([usageContext().budgetUsd ?? null,
     process.env.MF_RUN_BUDGET_USD ?? null,
-    file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null]);
+    file ? keptPaid(file, 'cap file', { dir })?.toString('utf8') ?? null
+      : null]);
 }
 
 const rowsIn = (dir, on) => (dir ? [...heldList(path.join(dir, 'held.json'))

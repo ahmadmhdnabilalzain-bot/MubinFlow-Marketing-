@@ -18,7 +18,9 @@ import {
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingReadView, type MarketingView } from "./orchestrator-facts";
-import { marketingFindDoc, marketingMoveStored } from "./toolhost-moves";
+import {
+  marketingFindDoc, marketingMoveStored, marketingRunAt,
+} from "./toolhost-moves";
 import {
   marketingBuildPayload, type MarketingBuilt,
 } from "./toolhost-payload";
@@ -167,7 +169,7 @@ async function releasePolicy(env: MarketingToolEnv, tx: MarketingStoreOps,
   i: Input, b: MarketingBuilt, v: MarketingView) {
   if (!marketingPolicyApplies(i.action)) return { kind: "pass" as const };
   const g = b.body === undefined && i.ref !== undefined
-    ? await marketingFindDoc(tx, env.run.client, i.ref, env.run.step)
+    ? await marketingFindDoc(tx, env.run.client, i.ref, marketingRunAt(env.run))
     : null;
   return marketingPolicyDoor(tx, env.run.client,
     marketingWordsOf(b.body ?? g?.record.body), v.today);
@@ -219,7 +221,7 @@ async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
   const step = marketingStepCalls(env, i.ref);
   if (step) return step;
   const g = await marketingFindDoc(tx, env.run.client, i.ref,
-    env.run.step);
+    marketingRunAt(env.run));
   if (!g) return marketingToolNo("no-such-document", "none stored");
   return marketingDocumentReady(env, i.action, g.record,
     g.record.major ?? v.major);

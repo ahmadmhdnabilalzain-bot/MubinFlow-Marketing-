@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { PIECE, seed } from './paid-kill-roads.mjs';
 import { submits } from './paid-kill-fal.mjs';
+import { keptPaid } from './needed-file.mjs';
 
 // the 3D model is two paid makes (a picture, its mesh), the logo two
 // candidates; speech and music
@@ -46,7 +47,7 @@ const rows = (root) => fs.readdirSync(path.join(root, 'work'),
   }).filter((r) => r.kind === 'held');
 const piece = (road, root) => {
   const f = path.join(root, 'work', PIECE[road]);
-  return fs.existsSync(f) ? fs.readFileSync(f) : null;
+  return keptPaid(f, 'piece', null);
 };
 const whole = (road, root) => new RegExp(`made-${PAID(road)}$`)
   .test(piece(road, root)?.toString('latin1') ?? '');

@@ -57,6 +57,8 @@ export type MarketingLifecycleRow = {
   clientApproval: "always" | "none" | "unless-standing";
   release: boolean;
   cadence?: string;
+  /** A weekly or monthly kind's content: see the artifacts table. */
+  holds?: "plan" | "record";
   /** `client` is the client's own release; `agent` is the named seat's
    * (LEDGER 4qp); `show` is a release by showing. Never a person of ours. */
   releasedBy?: "client" | "agent" | "show";

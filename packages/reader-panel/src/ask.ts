@@ -3,6 +3,7 @@
 import type {
   ModelSession, RunLimits,
 } from "@payroll/marketing-runner";
+import { keptAnswer } from "@payroll/marketing-runner/kept-answer";
 import { z } from "zod";
 
 export type Asked<T> = {
@@ -10,6 +11,8 @@ export type Asked<T> = {
 };
 
 export type Ask = {
+  /** Whose piece is read. */
+  client: string;
   session: ModelSession; model: string; limits: RunLimits;
   /** Pictures the reader may open with `view_picture` (by number). */
   pictures?: string[];
@@ -36,12 +39,13 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
   const timer = setTimeout(() => ctl.abort(), a.limits.maxSeconds * 1000);
   const done = (error: string, cost: number): Asked<z.infer<S>> => ({
     error, seconds: (Date.now() - t0) / 1000, costMicros: cost });
-  try {
+  const offered = [{ name: tool, description: "Submits the answer, once.",
+    inputSchema: z.toJSONSchema(shape) as Record<string, unknown> },
+  ...(a.pictures?.length ? [VIEW_TOOL] : [])];
+  const pay = async () => {
     const end = await a.session.run({ system, first, model: a.model,
       limits: a.limits, native: [], signal: ctl.signal, emit: () => {},
-      tools: [{ name: tool, description: "Submits the answer, once.",
-        inputSchema: z.toJSONSchema(shape) as Record<string, unknown> },
-      ...(a.pictures?.length ? [VIEW_TOOL] : [])],
+      tools: offered,
       dispatch: async (name, input) => {
         if (name === "view_picture") return view(a.pictures, input);
         if (name !== tool || submitted !== undefined) {
@@ -49,10 +53,21 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
         }
         submitted = input;
         return { text: "Received.", images: [] };
-      } }).then((e) => e, (e: unknown) =>
+      } });
+    return { reason: end.reason, costMicros: end.costMicros,
+      submitted: submitted ?? null };
+  };
+  // kept only where the one tool hands the answer in
+  const once = offered.length > 1 ? pay() : keptAnswer(
+    { client: a.client, seat: "panel", model: a.model, system, first,
+        tools: offered }, pay,
+    (x) => shape.safeParse(x.submitted).success);
+  try {
+    const end = await once.then((e) => e, (e: unknown) =>
       e instanceof Error ? e : new Error("threw"));
     const secs = (Date.now() - t0) / 1000;
     if (end instanceof Error) return done(end.message, 0);
+    submitted = end.submitted ?? undefined;
     if (submitted === undefined) {
       return done(`no answer (${end.reason})`, end.costMicros);
     }

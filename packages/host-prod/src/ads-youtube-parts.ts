@@ -29,7 +29,7 @@ Promise<Parts> {
   if (!line.bid) return { mend: "other" as const,
     why: "the ads specialist has not set the click cap" };
   const file = c.media?.kind === "image" ? c.media.file : undefined;
-  if (!file || !await d.address(client, file)) {
+  if (!file || !await d.address(client, file, c.print)) {
     return { mend: "media" as const,
       why: "youtube needs your square logo and none is stored" };
   }

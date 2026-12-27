@@ -1,6 +1,7 @@
 // The client's logo order (LEDGER 4rf, 4rl, 4rn): the ideas as the
 // order's own files hold them, the pick, one more set, their own words
 // for a change, acceptance and the finished files.
+import { Finishing } from "../../../../components/client/finishing";
 import { getLocale } from "next-intl/server";
 import { Card, CardHeader } from "../../../../components/app";
 import { Refusal } from "../../../../components/refusal";
@@ -32,6 +33,7 @@ export default async function Logo({ params, searchParams }: {
   const said = q["r"] === "ok" ? "saved" : q["r"] ? `r-${q["r"]}` : null;
   const early = ["intake", "brief-confirm", "payment"].includes(v.step);
   return <div className="app-rise grid gap-5">
+    {v.finishing ? <Finishing /> : null}
     <h1 className="app-t-h1">{w("title")}</h1>
     {said ? <p role="status" className={"app-t-label rounded-app-control "
       + "bg-app-sunken px-4 py-3"}>{w(w.has(said) ? said : "r-other")}

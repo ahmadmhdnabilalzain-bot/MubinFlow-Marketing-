@@ -17,6 +17,7 @@ import { marketingOk, marketingRefuse, type MarketingStoreOps }
 import { marketingKeyedId } from "./common";
 import { marketingActsOf } from "./records-act";
 import { marketingPieceIdOf } from "./piece-id";
+import { marketingKeptAll } from "./talks-read";
 
 const CLASS = "publish-post-made-after-calendar-release";
 const HOUR = 3_600_000;
@@ -30,7 +31,9 @@ type Slot = { id: string; slot: string; platform: string };
 
 /** One slot's outcome. */
 export type MarketingMadePost = { slot: string; platform: string;
-  post?: string; why?: string };
+  post?: string; why?: string;
+  /** No file was exported: the post waits for one. */
+  noFile?: true };
 
 const keyOf = (id: string) => id.replace(/_/g, "-");
 const gulf = (t: string) => new Date(Date.parse(`${t.replace(" ", "T")}:00Z`)
@@ -152,8 +155,8 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
     : await filesFor(s, client, piece, slot.platform,
       kind === "carousel" || kind === "story",
       made?.envelope.version ?? 1);
-  if (!text && media.length === 0) return { ...out, why: "no file is "
-    + `exported for ${slot.platform}${unknown ? UNKNOWN : ""}` };
+  if (!text && media.length === 0) return { ...out, noFile: true,
+    why: `no file is exported for ${slot.platform}${unknown ? UNKNOWN : ""}` };
   if (classes.length > 1) return { ...out, why: "its films were exported "
     + `in two frame-rate classes: ${classes.join(" and ")}` };
   const words = copy ? wordsOf(copy, String(lang)) : undefined;
@@ -221,8 +224,9 @@ slot: Slot, made: MarketingMadePost | undefined) {
 export async function marketingMakePosts(store: Pick<
   import("../ports").MarketingStore, "get" | "list" | "transaction">,
 client: string): Promise<MarketingMadePost[]> {
-  const l = await store.list(client, "document");
-  if (!l.ok) return [];
+  const l = await marketingKeptAll(store, client, "document");
+  // unread: the next pass makes them; the walk tells after three
+  if (l.is === "unread") return [];
   const docs = l.records.map((x) => x.record);
   const cals = docs.filter((d) => d.envelope.artifact === "content-calendar"
     && d.envelope.status === "released");

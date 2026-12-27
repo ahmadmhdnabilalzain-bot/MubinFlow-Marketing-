@@ -52,4 +52,32 @@ describe("a held talk buys no make", () => {
       expect((await r.state())!.pieces[0]!.status).toBe("held");
       expect(await rows(r)).toHaveLength(1);
     });
+
+  it("a change whose reading is held is one row and one alarm, not tried "
+    + "again until the clock asks", async () => {
+    const s = stub({}, { count: 1 });
+    const r = rig(s);
+    await r.tick();
+    let asked = 0, ready = false;
+    const real = s.ports.revise;
+    s.ports.revise = async (...a) => {
+      asked++;
+      return ready ? real(...a) : { held: [{ order: "o1",
+        matter: "comment-sort/x", why: WHY, clock: true,
+        at: "2026-12-21T08:00:00Z" }] } as never;
+    };
+    act(s, { kind: "comment", piece: "p1", text: "warmer" } as never);
+    await r.tick();
+    r.hours(0);
+    await r.tick();
+    await r.tick();
+    expect(asked).toBe(1);
+    expect((await r.state())!.pieces[0]!.status).toBe("revising");
+    ready = true;
+    r.hours(2);
+    await r.tick();
+    await r.tick();
+    expect(asked).toBe(2);
+    expect((await r.state())!.pieces[0]!.status).not.toBe("revising");
+  });
 });

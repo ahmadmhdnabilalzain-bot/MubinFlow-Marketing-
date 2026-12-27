@@ -13,6 +13,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingAboutAction, marketingTalkShut } from "./talk-door";
 import { marketingAsked, marketingJudge } from "./queue-judge";
 import { marketingTx } from "./queue-seat";
 import {
@@ -163,6 +164,8 @@ async function one(ports: Ports, client: string, id: string,
     const v = marketingSilenceOnAction(marketingSilenceFacts(a,
       { persons: persons ?? [], now, regulated, window }));
     if (!v.approved) return marketingOk();
+    if (await marketingTalkShut(s, client,
+      await marketingAboutAction(s, a))) return marketingOk();
     const next: MarketingAction = { ...a,
       state: a.state === "held" ? "stored" : a.state, allowedBy: {
         by: "silence-rule", setting: "silenceApprovesAfterHours",

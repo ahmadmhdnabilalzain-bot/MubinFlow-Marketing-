@@ -35,3 +35,15 @@ test('one talk, or none, as a caller has it', () => {
   assert.equal(releasesOn(against(ruling, release)), 1);
   assert.equal(releasesOn(undefined), 0);
 });
+
+test('a release that answers a changed file buys nothing more', () => {
+  const changed = { kind: 'event', changed: true };
+  const talk = (turns) => ({ stands: false, turns: [{ kind: 'ruling' },
+    ...turns] });
+  const released = { kind: 'event', released: true };
+  assert.equal(releasesOn(talk([changed, released])), 0);
+  // the next release, with no file held, buys its one as ever
+  assert.equal(releasesOn(talk([changed, released,
+    { kind: 'event', text: PAID_TRIED },
+    released])), releasesOn(talk([released])));
+});

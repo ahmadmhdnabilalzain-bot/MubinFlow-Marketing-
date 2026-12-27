@@ -7,6 +7,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingTalkTask } from "./talks-unclosed";
+import { marketingKept, marketingKeptAll } from "./talks-read";
 
 /** The talks not ended of a client, whatever period they began in, as steps
  * of this one for the agents whose move they wait for: a move lost with
@@ -14,12 +15,13 @@ import { marketingTalkTask } from "./talks-unclosed";
  * stuck. An opener with another answer still out is not yet due. */
 export async function marketingConsultSteps(ops: MarketingStoreOps,
   client: string, period: string): Promise<MarketingStep[]> {
-  const l = await ops.list(client, "consult", (c) => c.state !== "confirmed");
-  if (!l.ok) return [];
+  const l = await marketingKeptAll(ops, client, "consult",
+    (c) => c.state !== "confirmed");
+  if (l.is === "unread") return [];
   // whatever period it was asked in: a talk does not end with a month
-  const tasks = await ops.list(client, "task",
+  const tasks = await marketingKeptAll(ops, client, "task",
     marketingTalkTask);
-  if (!tasks.ok) return [];
+  if (tasks.is === "unread") return [];
   const mine = new Map(tasks.records.map((t) => [t.record.id, t.record]));
   const notDue = (c: (typeof l.records)[number]["record"]) =>
     l.records.some(({ record: o }) => o.id !== c.id && o.state === "open"
@@ -41,13 +43,15 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
     }
   }
   // a ruling to act on: the talk has ended, its maker's task has not
-  const owed = await ops.list(client, "consult", marketingTalkDue);
-  for (const { record: c } of owed.ok ? owed.records : []) {
+  const owed = await marketingKeptAll(ops, client, "consult",
+    marketingTalkDue);
+  if (owed.is === "unread") return [...steps.values()];
+  for (const { record: c } of owed.records) {
     const read = marketingTalkFiled(c);
-    const t = await ops.get(client, "task", read ? c.askerTask
+    const t = await marketingKept(ops, client, "task", read ? c.askerTask
       : c.consultTask);
     // the maker's is a task on a document, the asker's one of the talk
-    if (!t.ok || t.record.agent !== (read ? c.asker : c.to)
+    if (t.is !== "found" || t.record.agent !== (read ? c.asker : c.to)
       || (!read && t.record.artifact === "consult")
       || ["done", "cancelled"].includes(t.record.state)) continue;
     const step: MarketingStep & { task: string } = {
