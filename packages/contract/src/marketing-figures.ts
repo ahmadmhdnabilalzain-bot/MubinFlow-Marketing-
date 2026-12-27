@@ -220,6 +220,8 @@ export type MarketingAlarmReply = z.infer<typeof MarketingAlarmReply>;
 /** What a person answered; a row that comes back keeps it in history. */
 const AlarmAnswer = z.strictObject({ by: MarketingAgentId, at: Timestamp,
   kind: z.enum(["action", "reason"]), words: marketingProse(600),
+  /** What the client reads; `words` are the team's own. */
+  forClient: marketingProse(600).optional(),
   reply: MarketingAlarmReply.optional() });
 
 /** An alarm: one for each kind and subject, raised once. The account
@@ -237,6 +239,11 @@ const AlarmRow = z.strictObject({
   /** The order the row is about, or a name of one of its jobs: an answer
    * on it wakes that order. */
   order: text(1, 100).optional(),
+  /** The held matter's whole name: what tells one matter's row from
+   * another's. */
+  matter: text(1, 200).optional(),
+  /** The order step that holds it: only that step, passing, ends it. */
+  step: text(1, 100).optional(),
   raisedAt: Timestamp,
   answerBy: Timestamp,
   figures: text(1, 400),
@@ -246,15 +253,15 @@ const AlarmRow = z.strictObject({
   /** What the client wrote in the newest asking, whole. */
   words: z.string().min(1).optional(),
   /** The runs the manager allowed past a held maker's three. */
+  /** The date a "new date" row offers. */
+  offered: Timestamp.optional(),
   goOns: z.int().min(1).optional(),
   // an order's row known to buy nothing: words alone release it
   byWords: z.literal(true).optional(),
   /** What the row held before the client asked again, newest first. */
   askings: z.array(z.strictObject({ at: Timestamp, until: Timestamp,
     figures: text(1, 400), words: z.string().min(1).optional(),
-    answer: z.strictObject({ by: MarketingAgentId, at: Timestamp,
-      kind: z.enum(["action", "reason"]), words: marketingProse(600) })
-      .optional() })).optional(),
+    answer: AlarmAnswer.optional() })).optional(),
   /** A held talk kept outside the talk records: who takes up its answer
    * at its own next pass. */
   shelf: z.enum(["ads", "search", "run", "client-words", "chat"])

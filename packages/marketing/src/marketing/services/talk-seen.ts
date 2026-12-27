@@ -24,15 +24,15 @@ async function chatted(store: Store, client: string): Promise<string[]> {
   return said.sort((a, b) => a.at.localeCompare(b.at)).map((t) => t.text);
 }
 
-/** The alarm of this miss. One that was answered with the words still
- * missing is done with: the next miss has its own, `#n`. */
-async function missing(store: Store, client: string): Promise<string> {
-  const name = `no words of client ${client}`;
-  for (let n = 1; ; n += 1) {
-    const subject = n > 1 ? `${name} #${n}` : name;
-    const got = await store.get(client, "alarm", `talk-held/${subject}`);
-    if (!got.ok || !got.record.answer) return subject;
-  }
+/** One row for the client's missing words: answered with them still
+ * missing, it opens again and says how often it was answered. */
+async function missing(store: Store, client: string) {
+  const subject = `no words of client ${client}`;
+  const got = await store.get(client, "alarm", `talk-held/${subject}`);
+  const times = !got.ok ? 0 : [...got.record.history ?? [], got.record]
+    .filter((x) => x.answer).length;
+  return { subject, note: times
+    ? ` Answered ${times} time(s), and they are still missing.` : "" };
 }
 
 /** The client's own words, whole: what they typed in a form, question
@@ -43,10 +43,10 @@ export async function marketingClientWords(store: Store, client: string,
     `${q}: ${typeof a === "string" ? a : JSON.stringify(a)}`);
   const said = await chatted(store, client);
   if (!filled.length && !said.length) {
+    const { subject, note } = await missing(store, client);
     const why = `client ${client} has no form answers and no chat message `
       + "on record: the account manager must get the client's words "
-      + "before this is ruled";
-    const subject = await missing(store, client);
+      + `before this is ruled${note}`;
     // the next pass reads the store again: this shelf keeps the answer
     if (!await marketingHeldAlarm(store, client, subject,
       `no words of client ${client}`, why, new Date().toISOString(),

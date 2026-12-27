@@ -6,6 +6,7 @@ import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   marketingClientQuote, marketingClientRow, MARKETING_ROW_ROOM,
 } from "./consent-row";
+import { marketingNewestBack } from "./newest-back";
 import { marketingKeptAll } from "./talks-read";
 import type { MarketingStore } from "../ports";
 
@@ -15,11 +16,12 @@ const sent = (c: MarketingClientChange) => c.about.type === "document"
 
 type Part = ReturnType<typeof sent>[number];
 
+/** Still waiting on a maker: returned, and no newer version filed. */
 async function stillBack(store: MarketingStore, client: string, p: Part) {
   const l = await store.list(client, "document", (d) =>
-    d.envelope.artifact === p.artifact && d.envelope.version === p.version
-    && d.key === p.key && d.envelope.status === "changes-requested");
-  return l.ok && l.records.length > 0;
+    d.envelope.artifact === p.artifact && d.key === p.key);
+  return l.ok && marketingNewestBack(l.records.map((r) => r.record))
+    .some((d) => d.envelope.version === p.version);
 }
 
 const made = (steps: readonly MarketingStep[], p: Part) => steps.some((s) =>

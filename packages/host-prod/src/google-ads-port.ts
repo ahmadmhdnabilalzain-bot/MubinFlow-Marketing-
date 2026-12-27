@@ -206,6 +206,7 @@ async function start(d: GadsPortDeps, client: string, order: string,
 
 export function googleCampaignPort(d: GadsPortDeps): AdsCampaignPort {
   return {
+    looksFirst: true,
     build: (client, order, p, creatives) =>
       build(d, client, order, p, creatives),
     start: (client, order, built, approval) =>
