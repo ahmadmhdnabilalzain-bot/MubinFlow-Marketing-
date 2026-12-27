@@ -133,9 +133,14 @@ async function dropFreed(root, job, dir) {
   const { orderRows, changeRows } = await import('./held-rows.mjs');
   const { held } = await import('./talk-ruling.mjs');
   const file = path.join(root, job, 'order.json');
-  for (const name of fs.readdirSync(dir)) {
-    const t = readKept(path.join(dir, name), undefined);
-    if (!t?.turns || held(t)) continue;
+  const talks = fs.readdirSync(dir)
+    .map((name) => readKept(path.join(dir, name), undefined))
+    .filter((t) => t?.turns);
+  // one held talk of a matter's line (`f1`, `f1:2`) keeps the matter's row
+  const matter = (t) => t.id.replace(/:\d+$/, '');
+  const still = new Set(talks.filter(held).map(matter));
+  for (const t of talks) {
+    if (still.has(matter(t))) continue;
     for (const r of orderRows(file, job)) {
       if (r.matter === t.id || r.matter.endsWith(`/${t.id}`)) {
         changeRows(file, job, r.matter, () => null);
