@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingAnswerAlarm } from "@payroll/marketing/marketing";
 import { adsOrderWatch } from "../src/ads-core";
-import { at, C, FORM, ORDER, own, rig, type Rig } from "./ads-kit";
+import { START, at, C, FORM, ORDER, own, rig, type Rig } from "./ads-kit";
 
 type Row = { subject: string; answer?: object; figures: string };
 type Kind = "make" | "build";
@@ -142,6 +142,28 @@ describe("a link or a plan failing on our side", () => {
         .facts(C);
       expect(f).toMatchObject({ waiting: true, waitingSince: back,
         lastClientActionAt: back });
+    });
+
+  it("time we were down after asking is none of the client's days",
+    async () => {
+      const r = rig();
+      r.st.linked = [];
+      await r.pay();
+      await r.tick(START);
+      const real = r.ports.accounts.linked;
+      r.ports.accounts.linked = async () => { throw new Error("down"); };
+      await ticks(r);
+      r.ports.accounts.linked = real;
+      const back = at(35 * 24);
+      await r.tick(back);
+      const [f] = await adsOrderWatch(r.records, async () => [ORDER])
+        .facts(C);
+      expect(f).toMatchObject({ waiting: true, waitingSince: back });
+      // and it holds there while nothing of ours fails again
+      await r.tick(at(36 * 24));
+      const [later] = await adsOrderWatch(r.records, async () => [ORDER])
+        .facts(C);
+      expect(later).toMatchObject({ waitingSince: back });
     });
 
   it("a plan with no specialist joined has its row too", async () => {
