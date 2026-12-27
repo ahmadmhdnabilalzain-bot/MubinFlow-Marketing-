@@ -56,6 +56,20 @@ test('the record is kept under the jobs root, across restarts', () => {
   }
 });
 
+/** A page that loads `file` as the builder's tag does. */
+const tag = (dir, file) => put(dir, 'index.html', `<script src="${file}" `
+  + `defer integrity="${sri(fs.readFileSync(path.join(dir, file)))}">`
+  + '</script>');
+
+test('a runtime the record does not know says: build it again', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'words-'));
+  // as built by an older builder, or with the record lost
+  put(dir, 'mf-runtime.js', `${LIB}//older`);
+  tag(dir, 'mf-runtime.js');
+  assert.throws(() => codeWords(dir), { rebuild: true,
+    message: /build it again: .*mf-runtime\.js/ });
+});
+
 test('a list handed in with the build skips nothing', () => {
   const dir = built();
   put(dir, 'own.js', claim(70));
