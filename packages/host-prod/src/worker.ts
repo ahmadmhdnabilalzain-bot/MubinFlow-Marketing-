@@ -4,14 +4,15 @@
 // holds a client with a lease of its own. The process also raises the
 // alarm and alert passes by the clock, each once for its slot.
 import { doorSession, runnerConsentReader } from "@payroll/marketing-runner";
-import type { MarketingSupportDrafter }
+import type { MarketingSupportDrafter, MarketingWatchAfter }
   from "@payroll/marketing/marketing";
 import {
   intervalBeat, releasePaidHeld, runWorker,
 } from "@payroll/marketing-queue";
 import path from "node:path";
 import {
-  createService, spendGates, supportHook, type JobPorts,
+  claudeWatchAfter, createService, spendGates, supportHook, watchAfterHook,
+  type JobPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { hostId } from "./host-id";
@@ -54,6 +55,8 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   o: { id?: string; log?: (l: string) => void; wiring?: RunnerWiring;
     /** A proof's stand-in for the seats that answer support. */
     draft?: MarketingSupportDrafter;
+    /** A proof's stand-in for the watch's two seats. */
+    watchSeats?: MarketingWatchAfter;
     /** A proof watches the ports through this; the host does not. */
     watch?: (p: JobPorts) => JobPorts } = {}): Promise<void> {
   const now = h.time.ms;
@@ -62,6 +65,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
   const root = path.resolve(import.meta.dirname, "../../..");
   // the same ports as the runner's: one place joins them (job-ports.ts)
   const ports = jobPorts(h, o.wiring ?? await wiringOf(h));
+  const jobsRoot = process.env["MF_JOBS_ROOT"] ?? path.join(root, "jobs");
   const service = createService({ host,
     jobs: o.watch ? o.watch(ports) : ports, owner: id,
     single: oneAtATime(h, id),
@@ -71,8 +75,11 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
       session: doorSession(h.session, { estimateUsd: 0.12,
         actions: ["client-message"] }), limits: { maxTurns: 4,
         maxSeconds: 120, maxCostMicros: 150_000 } }),
-    support: supportHook(host, { root, jobs: process.env["MF_JOBS_ROOT"]
-      ?? path.join(root, "jobs"), ...(o.draft ? { draft: o.draft } : {}) }),
+    support: supportHook(host, { root, jobs: jobsRoot,
+      ...(o.draft ? { draft: o.draft } : {}) }),
+    // the watch's ruled talks, the late line and a person's own answer
+    watched: watchAfterHook(host,
+      o.watchSeats ?? claudeWatchAfter(root, jobsRoot)),
     ...(o.log ? { log: o.log } : {}) });
   const passes = (async () => {
     while (!signal.aborted) {
