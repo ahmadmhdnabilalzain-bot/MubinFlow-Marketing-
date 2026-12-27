@@ -141,6 +141,25 @@ describe("one piece at a time, a video", () => {
   });
 });
 
+describe("a video whose maker keeps failing", () => {
+  it("is held on our side: the next piece is made meanwhile", async () => {
+    const r = videoRig();
+    r.facts.count = 2;
+    r.ports.makeNext = async (_c, _o, n) => ({ ok: true,
+      piece: { ...planPieces(MIX1)[n ? 0 : 8]!, id: `p${n + 1}` } });
+    r.ports.makeVideo = async () => { throw new Error("no render"); };
+    await r.tick();
+    r.act("script-approve");
+    for (let i = 0; i < 4; i++) {
+      await r.tick();
+      r.hours(2);
+    }
+    const now = (await r.state())!.pieces;
+    expect(now.map((p: { id: string; status: string }) =>
+      [p.id, p.status])).toEqual([["p1", "held"], ["p2", "waiting"]]);
+  });
+});
+
 describe("a comment on a made video (4xa)", () => {
   const made = async (changes: boolean) => {
     const r = videoRig();

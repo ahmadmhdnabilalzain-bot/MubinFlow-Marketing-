@@ -2,6 +2,7 @@
 // out on a platform. It takes the ports it needs and the worker
 // capability, asks the engine, and acts on the answer. Every method
 // parses its input at the door and answers `ok` or a refusal.
+import { marketingApart } from "./record-apart";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { MarketingClientId, MarketingId } from "@payroll/contract";
@@ -81,7 +82,11 @@ async function runAll(deps: Deps, cap: MarketingWorkerCapability,
   const appDone = await marketingWorkerShared(deps, v.clients);
   const results: MarketingWorkerResult[] = [];
   for (const client of await marketingWorkerOrder(deps, v.clients)) {
-    results.push(...await marketingWorkerOne(v.c, cap, client, appDone));
+    await marketingApart({ store: deps.store, holder: client,
+      now: () => new Date().toISOString() }, client,
+    { kind: "publishing", id: client }, async () => {
+      results.push(...await marketingWorkerOne(v.c, cap, client, appDone));
+    });
   }
   return marketingOk({ results });
 }

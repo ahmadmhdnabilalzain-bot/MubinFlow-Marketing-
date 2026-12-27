@@ -15,6 +15,21 @@ const on = (id: string, x: AdsPlatform): Words =>
 export const mendWords = (x: AdsPlatform, mend: AdsMend): Words =>
   on(mend, x);
 
+/** A pause the client asked for did not go through: how they stop it. */
+export const notPausedWords = (x: AdsPlatform): Words =>
+  on("notPaused", x);
+
+/** The pause the client asked for is confirmed. */
+export const stoppedNowWords = (): Words => line("stoppedNow");
+
+/** A closed order's last figures that could not be read. */
+export const lastUnreadWords = (names: string): Words =>
+  line("lastUnread", { name: names });
+
+/** The days are over and the team, not the machine, plans anew. */
+export const endedTeamWords = (x: AdsPlatform): Words =>
+  on("endedTeam", x);
+
 /** A start that did not go through: said as it is, no more. */
 export const notStartedWords = (x: AdsPlatform): Words =>
   on("notStarted", x);

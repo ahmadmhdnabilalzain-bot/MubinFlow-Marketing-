@@ -4,6 +4,7 @@ import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { lookDir, partFile } from '../lib/app-look/build.mjs';
 import { approved } from '../lib/app-look/judging.mjs';
 import { load, newOrder, save } from '../lib/app-look/order.mjs';
 import { contextOf } from '../lib/app-look/seat.mjs';
@@ -61,6 +62,9 @@ export default async function probe() {
       const next = path.join(dir, 'states-2.jpg');
       fs.writeFileSync(next, `picture${mark}`);
       rows[0] = { ...rows[0], file: next };
+      // the screens' version is their stylesheets: a change is one there
+      fs.mkdirSync(lookDir(file), { recursive: true });
+      fs.writeFileSync(partFile(file, 'system'), `/* ${mark} */`);
     }
     return [...rows];
   });

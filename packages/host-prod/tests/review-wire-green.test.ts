@@ -29,7 +29,7 @@ describe("payments kept across clients", () => {
         event: ev("e1"), at });
       await recordVerifiedPayment(db, { client: "b1", order: "ob",
         event: ev("e2"), at });
-      const moved = await applyPayments(db, filesIn(dir));
+      const moved = await applyPayments(await host(db), filesIn(dir));
       expect(moved).toEqual(["b1"]);
       const b = JSON.parse(fs.readFileSync(path.join(dir, "b1",
         "order.json"), "utf8"));

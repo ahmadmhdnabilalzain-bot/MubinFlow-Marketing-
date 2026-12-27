@@ -25,7 +25,8 @@ import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { settleBuild } from './build-refusal.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 import { changeStep, meetChangeAsks } from './change-asks.mjs';
-import { changeRoundStep } from './change-round.mjs';
+import { changeRoundStep, finish } from './change-round.mjs';
+import { answerRound, ROUND_ROW } from './change-answer.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 export const CHANGE = 'change-round';
@@ -166,7 +167,13 @@ export function websiteOrderPort(client, files, flow, dry = false,
   const takeChanges = async (c, id) => {
     if (!picks?.changeAsks) return;
     const job = jobNumberOf(files[id], id);
-    meetChangeAsks(files[id], job, await picks.changeAsks(c, job));
+    const rounds = await picks.changeAsks(c, job);
+    meetChangeAsks(files[id], job, rounds);
+    // a death between a round's close and the order file's is mended here
+    const cr = readJson(files[id]).changeRound;
+    if (cr && rounds?.some((r) => r.round === cr.round && r.done)) {
+      finish({ file: files[id] }, cr.round);
+    }
   };
   /** The answer to a question the senior seat asked joins the order. */
   const takeWords = async (c, id) => {
@@ -182,8 +189,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
   const takeActs = async (c, id) => {
     if (!picks?.acts || !readJson(files[id]).signed?.includes(
       'website-build')) return;
-    takeClientActs(files[id], await picks.acts(c,
-      jobNumberOf(files[id], id)));
+    const job = jobNumberOf(files[id], id);
+    takeClientActs(files[id], await picks.acts(c, job), job);
   };
   /** Where the domain stands goes back to the client's page. */
   const reportDomain = async (c, id) => {
@@ -192,8 +199,12 @@ export function websiteOrderPort(client, files, flow, dry = false,
   };
   const port = {
     orders: async () => Object.keys(files),
-    release: (c, id, said) => releaseRow(files[id],
-      jobNumberOf(files[id], id), said, makers.floorSeats),
+    release: (c, id, said) => (ROUND_ROW.test(said.matter)
+      && readJson(files[id]).changeRound
+      ? answerRound({ file: files[id], world: picks.world, client: c,
+        jobNumber: jobNumberOf(files[id], id) }, said)
+      : releaseRow(files[id], jobNumberOf(files[id], id), said,
+        makers.floorSeats)),
     state: async (c, id) => {
       // a ruling is met before the order goes on, wherever it stands
       if (!dry) reopenForRuling(files[id]);
@@ -215,9 +226,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
       await reportDomain(c, id);
-      return waiting ? { step: 'pick-lock', until: waiting }
+      const owed = readJson(files[id]).changeOwed;
+      const st = waiting ? { step: 'pick-lock', until: waiting }
         : changeStep(readJson(files[id]))
           ?? standing(readJson(files[id]), files[id]);
+      return owed ? { ...st, owed } : st;
     },
     maySpend: async (c, id, step) => allowance(readJson(files[id]), step),
     judge: async (c, id, step) => (dry
@@ -243,7 +256,8 @@ export function websiteOrderPort(client, files, flow, dry = false,
       if (step === 'change-round') {
         return changeRoundStep({ file: files[id], jobNumber, client: c,
           world: picks.world, flow,
-          maker: makers['website-build'], judge: makers[CHANGE] });
+          maker: makers['website-build'], judge: makers[CHANGE],
+          pictures: { make: (s) => makers[s], judge: makers[JUDGE] } });
       }
       // the built pages against the approved picture (4qh)
       if (step === 'build-match') {

@@ -36,6 +36,8 @@ export function nextSlot() {
   return `${here.name}#${here.asked}`;
 }
 
+export { notingSends } from './paid-mark.mjs';
+
 const looking = new AsyncLocalStorage();
 
 /** Runs `fn` with its paid asks only looked up: what is saved is served and

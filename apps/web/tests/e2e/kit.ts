@@ -71,16 +71,14 @@ export async function mainText(page: import("playwright").Page):
   return page.locator("main").innerText();
 }
 
-/** Chooses a tier for 30 days with no service named: the older pick
- * that goes to the order and its payment (the pay code stays in place
- * behind the payments switch, LEDGER 4qq). A pick with a service opens
- * the job and lands in its intake chat instead. */
+/** Chooses a tier for 30 days for one service and returns to the order
+ * at checkout (a pick opens the job and lands in its intake chat). */
 export async function pickTierForOrder(page: import("playwright").Page,
   tier: string): Promise<void> {
+  const checkout = page.url();
   await page.fill("input[name=days]", "30");
-  await page.evaluate(() => document.querySelectorAll(
-    "input[name=service]").forEach((r) => {
-    (r as HTMLInputElement).checked = false;
-  }));
+  await page.check("input[name=service][value=paid-social]");
   await page.click(`button[name=tier][value=${tier}]`);
+  await page.waitForURL(/\/client\/chat/, { timeout: 90_000 });
+  await page.goto(checkout);
 }
