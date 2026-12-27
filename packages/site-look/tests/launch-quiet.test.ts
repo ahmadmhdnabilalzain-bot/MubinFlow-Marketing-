@@ -3,7 +3,6 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
-import { findChromium } from "../src/chromium";
 import { launch, lock } from "../src/session";
 
 describe("the locked browser", () => {
@@ -17,7 +16,8 @@ describe("the locked browser", () => {
         "Translate", "AutofillServerCommunication"]));
   });
 
-  it.runIf(findChromium())("calls no host of its own", async () => {
+  // no browser here is a failure, never a skip
+  it("calls no host of its own", async () => {
     const asked: string[] = [];
     const door = createServer((q, r) => { asked.push(q.url!);
       r.end("<p>here</p>"); });
